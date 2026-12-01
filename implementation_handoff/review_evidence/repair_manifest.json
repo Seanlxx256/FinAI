@@ -1,0 +1,143 @@
+{
+  "run_id": "review-fixes-final",
+  "phase": "P1+P2 comparison",
+  "started_at": "2026-12-01T07:24:37+00:00",
+  "finished_at": "2026-12-01T07:25:48+00:00",
+  "git": {
+    "head_commit": null,
+    "git_available": false,
+    "status_exit_code": 128,
+    "dirty_tracked_paths": [],
+    "untracked_paths": [],
+    "dirty_diff_hash": null,
+    "worktree_clean": true,
+    "note": "read-only inspection; no staging, commit or push performed"
+  },
+  "code": {
+    "file_count": 44,
+    "sha256": "18a3a80b7254214c65ad5b17f5b369b20d309edbd6ac9e61ecb1dac3c6b9c5e6"
+  },
+  "dataset": {
+    "path": "data/cases/cases.json",
+    "sha256": "1b29e893b3277190b33e9cb8c1094a3eda069284b8d24258594c87bc5112ac3b",
+    "case_count": 91,
+    "case_id_hash": "8608cdc8a0612c4424ad45c6801fceadff567434636e40c5a19fc19441a3592c"
+  },
+  "snapshots": {
+    "snapshot_count": 841,
+    "unreadable_sidecars": [],
+    "manifest_sha256": "784ec47faa2ef18711b5afd24510514fef39baca00d809e2ad9eed2cd61c23f9",
+    "method": "sha256 over sorted (relpath, recorded sha256, byte length) triples"
+  },
+  "split_version": "legacy-91-regression-only",
+  "parser_version": "content-parse-2",
+  "rule_version": "v3.3-frozen",
+  "prompt_version": "ai-extract-prompt-2",
+  "schema_version": "ai-extract-2",
+  "model_id": [
+    "none"
+  ],
+  "sampling_parameters": {
+    "temperature": 0,
+    "max_output_tokens": 700
+  },
+  "feature_flags": {
+    "R0": "frozen candidate, P1 off, AI off",
+    "R1": "P1 on, AI off",
+    "H1": "P1 on, AI shadow enabled; model network disabled"
+  },
+  "budget_config": {
+    "max_ai_calls": 2,
+    "max_input_tokens": 6000,
+    "max_output_tokens": 2000,
+    "max_wall_time_s": 30.0
+  },
+  "price_table_version": null,
+  "environment": {
+    "python": "3.14.6",
+    "platform": "macOS-15.6.1-arm64-arm-64bit-Mach-O",
+    "optional_dependencies": {
+      "pypdf": false,
+      "lxml": false,
+      "charset_normalizer": false,
+      "chardet": false,
+      "fitz": false,
+      "PIL": false,
+      "pytesseract": false,
+      "playwright": false,
+      "openai": false,
+      "anthropic": false
+    },
+    "model_credential_env_names_present": [],
+    "model_credentials_available": false,
+    "third_party_required_by_core": false
+  },
+  "commands": [
+    {
+      "variant": "R0",
+      "started_at": "2026-12-01T07:24:37+00:00",
+      "argv": [
+        "python3",
+        "cli.py",
+        "hybrid-eval",
+        "--run-id",
+        "review-fixes-final",
+        "--variants",
+        "R0,R1,H1"
+      ],
+      "network": false,
+      "document_network": false,
+      "model_network_allowed": false,
+      "learning": false
+    },
+    {
+      "variant": "R1",
+      "started_at": "2026-12-01T07:24:56+00:00",
+      "argv": [
+        "python3",
+        "cli.py",
+        "hybrid-eval",
+        "--run-id",
+        "review-fixes-final",
+        "--variants",
+        "R0,R1,H1"
+      ],
+      "network": false,
+      "document_network": false,
+      "model_network_allowed": false,
+      "learning": false
+    },
+    {
+      "variant": "H1",
+      "started_at": "2026-12-01T07:25:26+00:00",
+      "argv": [
+        "python3",
+        "cli.py",
+        "hybrid-eval",
+        "--run-id",
+        "review-fixes-final",
+        "--variants",
+        "R0,R1,H1"
+      ],
+      "network": false,
+      "document_network": false,
+      "model_network_allowed": false,
+      "learning": false
+    }
+  ],
+  "artifacts": [
+    "comparison.json",
+    "comparison.md",
+    "R0/summary.json",
+    "R1/summary.json",
+    "H1/summary.json"
+  ],
+  "labeling_status": {
+    "human_reviewed_cases": 0,
+    "machine_attestation_cases": 7,
+    "pending_review_cases": 16,
+    "constructed_cases": 45,
+    "scenario_unlabelled_cases": 23,
+    "note": "no human sign-off; release rates are not accuracy and no correctness claim is made"
+  }
+}

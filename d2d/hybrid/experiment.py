@@ -16,12 +16,14 @@ from __future__ import annotations
 
 import collections
 import statistics
+import time
 from pathlib import Path
 
 from ..ai.budget import Budget, BudgetConfig
 from ..ai.cache import ExtractionCache
-from ..ai.client import EnvHttpClient
+from ..ai.client import EnvHttpClient, UnavailableClient
 from ..ai.ledger import Ledger
+from ..ai.optimizer import OptimizationAgent
 from ..ai.shadow import run_shadow
 from ..cases import case_to_claim
 from ..contract import REQUIRED_FIELDS
@@ -46,17 +48,24 @@ def _pct(xs, q):
 
 
 def run_variant(root: Path, cases: list[dict], variant: str, out_dir: Path,
-                *, ai_enabled: bool = False, store_parsed: bool = False) -> dict:
+                *, ai_enabled: bool = False, store_parsed: bool = False,
+                live_model: bool = False, model_client=None) -> dict:
     router = make_router(root, "replay")
     if variant in ("R1", "H1"):
         router.enable_p1()
     out_dir.mkdir(parents=True, exist_ok=True)
+    if store_parsed:
+        router.f.parsed_cache_dir = out_dir.parent / "parsed"
     rows = []
     ai_records = []
+    optimizer = OptimizationAgent() if ai_enabled else None
     parse_seen: dict[str, dict] = {}
     for c in cases:
+        started = time.monotonic()
+        ledger = Ledger()
         claim = case_to_claim(c)
         router.f.parse_records = []
+        router.f.parse_elapsed_ms = 0.0
         res = router.run(claim, CANDIDATE, learn=False)
         payload = res.to_dict()
         row = {
@@ -78,23 +87,32 @@ def run_variant(root: Path, cases: list[dict], variant: str, out_dir: Path,
             "evidence_count": len(payload["evidence"]),
         }
         if ai_enabled:
-            client = EnvHttpClient.from_env()
+            client = model_client or (EnvHttpClient.from_env() if live_model else UnavailableClient("offline_mode"))
             budget = Budget(BudgetConfig())
             cache = ExtractionCache(out_dir / "ai_cache")
-            ledger = Ledger()
+            ai_started = time.monotonic()
             shadow = run_shadow(claim, res.security, res.documents,
                                 _extractions_of(res),
                                 production_status=payload["status"],
                                 client=client, budget=budget, cache=cache,
                                 ledger=ledger, enabled=True)
             ai_records.append({"case_id": c["case_id"], **shadow})
+            optimizer.observe(c, shadow)
             row["ai_trigger"] = bool(shadow["gap"].get("trigger"))
             row["ai_shadow_status"] = shadow["shadow_status"]
             row["ai_status_changed"] = shadow["status_changed"]
             row["ai_skips"] = shadow["skipped_reasons"]
+            row["ai_elapsed_ms"] = round((time.monotonic() - ai_started) * 1000, 3)
+        ledger.network(0, sum(1 for a in payload["attempts"] if a["from_cache"]))
+        ledger.browser(0)
+        ledger.ocr(0)
+        row["cost"] = ledger.totals()
+        row["rule_elapsed_ms"] = payload["elapsed_ms"]
+        row["parse_elapsed_ms"] = round(router.f.parse_elapsed_ms, 3)
+        row["end_to_end_ms"] = round((time.monotonic() - started) * 1000, 3)
         rows.append(row)
         for rec in router.f.parse_records:
-            parse_seen.setdefault(rec["content_hash"], rec)
+            parse_seen.setdefault(rec["cache_key"], rec)
         (out_dir / f"{c['case_id']}.json").write_text(to_json(payload))
     if store_parsed and parse_seen:
         # Metadata only: the derived TEXT is not duplicated here. Full parse
@@ -104,11 +122,14 @@ def run_variant(root: Path, cases: list[dict], variant: str, out_dir: Path,
                                "contains_text": False,
                                "records": list(parse_seen.values())}))
     summary = summarise(rows, variant)
+    summary["parse_cache"] = {"hits": router.f.parse_cache_hits, "misses": router.f.parse_cache_misses}
+    (out_dir / "rows.json").write_text(to_json(rows))
     (out_dir / "summary.json").write_text(to_json(summary))
     if ai_records:
         (out_dir / "ai_shadow.json").write_text(to_json(ai_records))
         summary["ai"] = summarise_ai(ai_records)
         (out_dir / "summary.json").write_text(to_json(summary))
+        (out_dir / "optimization_report.json").write_text(to_json(optimizer.report()))
     return {"summary": summary, "rows": rows, "ai": ai_records}
 
 
@@ -151,9 +172,14 @@ def summarise(rows: list[dict], variant: str) -> dict:
         "retrieval_attempts_total": sum(r["retrieval_attempts"] for r in rows),
         "replay_cpu_ms_median": _pct([r["elapsed_ms"] for r in rows], 0.5),
         "replay_cpu_ms_p95": _pct([r["elapsed_ms"] for r in rows], 0.95),
+        "end_to_end_ms_median": _pct([r["end_to_end_ms"] for r in rows], 0.5),
+        "end_to_end_ms_p95": _pct([r["end_to_end_ms"] for r in rows], 0.95),
+        "parse_ms_median": _pct([r["parse_elapsed_ms"] for r in rows], 0.5),
+        "ai_ms_median": _pct([r["ai_elapsed_ms"] for r in rows if "ai_elapsed_ms" in r], 0.5),
+        "timing_scope": "end_to_end includes rule, AI, cache and verification; excludes result serialization",
         "status_counts": dict(collections.Counter(r["status"] for r in rows)),
         "metric_caveat": "release rate is NOT accuracy; no human labels exist for real cases",
-        "network": "replay only; no live request was made by this experiment",
+        "network": "document retrieval is replay; see AI summary for model requests",
         "learning": "disabled; no playbook was written",
     }
 
@@ -162,7 +188,7 @@ def summarise_ai(records: list[dict]) -> dict:
     triggered = [r for r in records if r["gap"].get("trigger")]
     skips = collections.Counter(s for r in records for s in r["skipped_reasons"])
     reasons = collections.Counter(x for r in triggered for x in r["gap"]["reasons"])
-    calls = sum(r.get("budget", {}).get("calls", 0) for r in records)
+    calls = sum(r.get("budget", {}).get("calls", 0) for r in records if r.get("simulated") is False)
     return {
         "cases_considered": len(records),
         "cases_where_fallback_would_fire": len(triggered),
@@ -173,7 +199,10 @@ def summarise_ai(records: list[dict]) -> dict:
                                     and not r.get("simulated") for r in records),
         "simulated": None,
         "verdict_changes": sum(1 for r in records if r["status_changed"]),
-        "capability_status": "integration only; no provider credentials in this environment",
+        "capability_status": "real model calls recorded; quality requires labels" if calls else "no real model calls made",
+        "model_ids": sorted({r.get("model_id", "none") for r in records}),
+        "prompt_versions": sorted({r["prompt_version"] for r in records}),
+        "schema_versions": sorted({r["schema_version"] for r in records}),
         "must_not_be_read_as": "a measurement of model extraction quality",
     }
 
@@ -251,12 +280,13 @@ def live_probe(root: Path, urls: list[str], out_dir: Path) -> dict:
 def render_comparison(cmp: dict) -> str:
     lines = ["# R0 / R1 / H1 comparison", "",
              "Same replay corpus, same frozen playbooks, learning disabled.", "",
-             "| Variant | Cases | Release % | Coverage % | Real release % | Attempts mean | CPU median | CPU P95 |",
-             "|---|---|---|---|---|---|---|---|"]
+             "| Variant | Cases | Release % | Coverage % | Real release % | Attempts mean | Rule median ms | Rule P95 ms | End to end median ms | End to end P95 ms |",
+             "|---|---|---|---|---|---|---|---|---|---|"]
     for k, s in cmp["variants"].items():
         lines.append(f"| {k} | {s['cases']} | {s['release_rate_pct']} | {s['coverage_pct']} | "
                      f"{s['real_release_rate_pct']} | {s['attempts_mean']} | "
-                     f"{s['replay_cpu_ms_median']} | {s['replay_cpu_ms_p95']} |")
+                     f"{s['replay_cpu_ms_median']} | {s['replay_cpu_ms_p95']} | "
+                     f"{s.get('end_to_end_ms_median')} | {s.get('end_to_end_ms_p95')} |")
     lines += ["", "Release rate is not accuracy. No human labels exist for the real cases.", ""]
     for variant, d in cmp["diffs"].items():
         lines += [f"## {variant} vs R0", "",

@@ -48,7 +48,7 @@ class Ledger:
 
     def model(self, *, input_tokens: int, output_tokens: int, usage_known: bool,
               model_id: str, simulated: bool, cached: bool = False) -> None:
-        amount = None
+        amount = 0.0 if cached else None
         if self.prices.configured and not simulated and not cached:
             amount = round(input_tokens / 1000 * self.prices.input_per_1k
                            + output_tokens / 1000 * (self.prices.output_per_1k or 0.0), 6)
@@ -64,20 +64,24 @@ class Ledger:
     def network(self, requests: int, cached_requests: int) -> None:
         self.entries.append(Entry("network", {"live_requests": requests,
                                               "cached_requests": cached_requests},
-                                  estimated=False, amount=None,
+                                  estimated=False, amount=(0.0 if requests == 0 else
+                                      requests * self.prices.per_request if self.prices.per_request is not None else None),
                                   currency=self.prices.currency,
                                   price_table_version=self.prices.version,
-                                  note="bandwidth not priced"))
+                                  note="runtime requests only; excludes data licensing and bandwidth"))
 
     def browser(self, renders: int) -> None:
         self.entries.append(Entry("browser", {"renders": renders}, estimated=False,
-                                  amount=None, currency=self.prices.currency,
+                                  amount=(0.0 if renders == 0 else renders * self.prices.per_browser_render
+                                          if self.prices.per_browser_render is not None else None), currency=self.prices.currency,
                                   price_table_version=self.prices.version,
                                   note="rendering unavailable in this environment"
                                   if renders == 0 else ""))
 
     def ocr(self, pages: int) -> None:
-        self.entries.append(Entry("ocr", {"pages": pages}, estimated=False, amount=None,
+        self.entries.append(Entry("ocr", {"pages": pages}, estimated=False,
+                                  amount=(0.0 if pages == 0 else pages * self.prices.per_ocr_page
+                                          if self.prices.per_ocr_page is not None else None),
                                   currency=self.prices.currency,
                                   price_table_version=self.prices.version,
                                   note="OCR unavailable in this environment" if pages == 0 else ""))
@@ -92,13 +96,16 @@ class Ledger:
 
     def totals(self) -> dict:
         money = [e.amount for e in self.entries if e.amount is not None]
+        complete = bool(self.entries) and all(e.amount is not None for e in self.entries)
         return {
             "entries": [asdict(e) for e in self.entries],
-            "amount_total": round(sum(money), 6) if money else None,
+            "amount_total": round(sum(money), 6) if complete else None,
+            "priced_subtotal": round(sum(money), 6) if money else None,
             "amount_currency": self.prices.currency if money else "",
-            "amount_computable": bool(money),
+            "amount_computable": complete,
+            "cost_scope": "recorded runtime units only; excludes fixed fees, licenses and unrecorded human work",
             "price_table_version": self.prices.version,
-            "not_computable_reason": "" if money else "no price table configured",
+            "not_computable_reason": "" if complete else "no price table configured" if not self.prices.configured else "some runtime units are unpriced",
             "estimated_entries": sum(1 for e in self.entries if e.estimated),
         }
 

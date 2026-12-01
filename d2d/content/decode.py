@@ -32,7 +32,7 @@ _XML_ENCODING = re.compile(rb"<\?xml[^>]+encoding\s*=\s*[\"']([\w.:-]+)", re.I)
 _FALLBACKS = ("cp1252", "iso-8859-15", "latin-1")
 
 
-def inflate(raw: bytes, content_encoding: str = "") -> tuple[bytes, str, list[str]]:
+def inflate(raw: bytes, content_encoding: str = "", *, max_bytes: int = 32_000_000) -> tuple[bytes, str, list[str]]:
     """Undo transport compression. Returns (bytes, encoding_applied, notes).
 
     Magic bytes are trusted over the header: servers do send gzip bodies with no
@@ -40,12 +40,20 @@ def inflate(raw: bytes, content_encoding: str = "") -> tuple[bytes, str, list[st
     to the text decoder.
     """
     notes: list[str] = []
+    def unpack(wbits):
+        decoder = zlib.decompressobj(wbits)
+        out = decoder.decompress(raw, max_bytes + 1)
+        if len(out) > max_bytes or decoder.unconsumed_tail:
+            raise ValueError("decompressed content exceeds size limit")
+        if not decoder.eof:
+            raise zlib.error("truncated compressed content")
+        return out
     declared = (content_encoding or "").strip().lower()
     if not raw:
         return raw, "none", notes
     if raw[:2] == b"\x1f\x8b":
         try:
-            out = zlib.decompress(raw, 16 + zlib.MAX_WBITS)
+            out = unpack(16 + zlib.MAX_WBITS)
             if declared not in ("", "gzip"):
                 notes.append(f"header said {declared!r} but body is gzip")
             return out, "gzip", notes
@@ -54,7 +62,7 @@ def inflate(raw: bytes, content_encoding: str = "") -> tuple[bytes, str, list[st
             return raw, "none", notes
     if raw[:2] in (b"\x78\x9c", b"\x78\x01", b"\x78\xda", b"\x78\x5e"):
         try:
-            out = zlib.decompress(raw)
+            out = unpack(zlib.MAX_WBITS)
             if declared not in ("", "deflate", "zlib"):
                 notes.append(f"header said {declared!r} but body is zlib")
             return out, "deflate", notes
@@ -65,7 +73,7 @@ def inflate(raw: bytes, content_encoding: str = "") -> tuple[bytes, str, list[st
         # Header claims compression but the body carries no recognised magic.
         # Try raw deflate once; otherwise keep the bytes and say so.
         try:
-            return zlib.decompress(raw, -zlib.MAX_WBITS), "deflate-raw", notes
+            return unpack(-zlib.MAX_WBITS), "deflate-raw", notes
         except zlib.error:
             notes.append(f"Content-Encoding {declared!r} declared but body is not compressed")
     return raw, "none", notes

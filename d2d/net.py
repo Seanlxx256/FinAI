@@ -23,6 +23,7 @@ import urllib.request
 from urllib.parse import urlsplit
 from datetime import datetime, timezone
 from pathlib import Path
+from collections import OrderedDict
 
 from .model import Outcome, ResearchAttempt, SourceDocument, SourceType
 from .robots import RobotsPolicy
@@ -96,6 +97,11 @@ class Fetcher:
         # UTF-8 decode it was measured with, so R0 stays byte-identical.
         self.content_parse = content_parse
         self.parse_records: list[dict] = []
+        self.parsed_cache_dir: Path | None = None
+        self._parsed_cache = OrderedDict()
+        self.parse_cache_hits = 0
+        self.parse_cache_misses = 0
+        self.parse_elapsed_ms = 0.0
         self._last_hit: dict[str, float] = {}
         self._denied: set[str] = set()
         # robots.txt is enforced here, at the single network entry point, so no
@@ -105,15 +111,38 @@ class Fetcher:
     # ---------------- P1 parse layer ----------------
     def _apply_parse(self, doc: SourceDocument, raw: bytes | None, meta: dict) -> None:
         """Derive text and quality from the immutable bytes, without touching them."""
-        from .content.parse import parse_document
+        from .content.parse import parse_document, parse_cache_key, write_parse_cache
         if raw is None:
             return
-        parsed = parse_document(
-            raw, url=doc.url, content_type=meta.get("content_type", ""),
-            content_encoding=meta.get("content_encoding", ""),
-            http_status=meta.get("http_status"),
-            legacy_sidecar="content_encoding" not in meta)
-        self.parse_records.append({k: v for k, v in parsed.items() if k != "text"})
+        started = time.monotonic()
+        key = parse_cache_key(raw, meta)
+        artifact = (self.parsed_cache_dir / key[:2] / f"{key}.json") if self.parsed_cache_dir else None
+        parsed = self._parsed_cache.pop(key, None)
+        if parsed is None and artifact and artifact.exists():
+            try:
+                row = json.loads(artifact.read_text())
+                if row.get("cache_key") == key and isinstance(row.get("text"), str):
+                    parsed = row
+            except (OSError, ValueError, AttributeError):
+                pass
+        if parsed is None:
+            self.parse_cache_misses += 1
+            parsed = parse_document(
+                raw, content_type=meta.get("content_type", ""),
+                content_encoding=meta.get("content_encoding", ""),
+                http_status=meta.get("http_status"),
+                legacy_sidecar="content_encoding" not in meta)
+            if artifact:
+                write_parse_cache(artifact, {**parsed, "cache_key": key})
+        else:
+            self.parse_cache_hits += 1
+        self._parsed_cache[key] = parsed
+        while len(self._parsed_cache) > 16:
+            self._parsed_cache.popitem(last=False)
+        self.parse_records.append({k: parsed[k] for k in (
+            "content_hash", "parser_version", "quality_status", "format", "text_chars")})
+        self.parse_records[-1].update(cache_key=key, artifact_path=str(artifact) if artifact else None,
+                                      url=doc.url)
         doc.content_quality = parsed["quality_status"]
         doc.quality_reasons = list(parsed["quality"]["reasons"])
         doc.parser_version = parsed["parser_version"]
@@ -126,6 +155,9 @@ class Fetcher:
         # A PDF with no text layer must not silently erase the old behaviour.
         if parsed["text"].strip():
             doc.text = parsed["text"]
+        elif parsed["quality_status"] in ("parse_failed", "binary_unhandled"):
+            doc.text = ""
+        self.parse_elapsed_ms += (time.monotonic() - started) * 1000
 
     # ---------------- cache helpers ----------------
     def _key(self, url: str) -> str:

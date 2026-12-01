@@ -20,6 +20,7 @@ import os
 import time
 import urllib.error
 import urllib.request
+import http.client
 from dataclasses import dataclass, field
 
 ENV_ENDPOINT = "QIS_MODEL_ENDPOINT"
@@ -29,6 +30,62 @@ ENV_ALLOW_HOSTS = "QIS_MODEL_ALLOWED_HOSTS"
 
 DEFAULT_ALLOWED_HOSTS = ("api.openai.com", "api.anthropic.com",
                          "generativelanguage.googleapis.com")
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    """Credentials never follow a redirect, including same-host redirects."""
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if fp is not None:
+            fp.close()
+        raise urllib.error.HTTPError(req.full_url, code, "model_redirect_refused", headers, None)
+
+
+class DeadlineSocket:
+    """Set a remaining-time timeout before every underlying socket read."""
+    def __init__(self, sock, deadline):
+        self.sock, self.deadline = sock, deadline
+
+    def __getattr__(self, name):
+        return getattr(self.sock, name)
+
+    def recv_into(self, *args):
+        remaining = self.deadline - time.monotonic()
+        if remaining <= 0:
+            raise TimeoutError("model response deadline exceeded")
+        self.sock.settimeout(remaining)
+        return self.sock.recv_into(*args)
+
+    def makefile(self, mode="r", buffering=None, **kwargs):
+        import io
+        import socket
+        if mode != "rb":
+            raise ValueError("model response requires binary reading")
+        # SocketIO owns a reference via the socket's makefile accounting.
+        self.sock._io_refs += 1
+        return io.BufferedReader(socket.SocketIO(self, "rb"))
+
+
+class DeadlineHTTPSConnection(http.client.HTTPSConnection):
+    def __init__(self, *args, deadline, **kwargs):
+        self.deadline = deadline
+        super().__init__(*args, **kwargs)
+
+    def connect(self):
+        remaining = self.deadline - time.monotonic()
+        if remaining <= 0:
+            raise TimeoutError("model connection deadline exceeded")
+        self.timeout = min(self.timeout, remaining)
+        super().connect()
+        self.sock = DeadlineSocket(self.sock, self.deadline)
+
+
+class DeadlineHTTPSHandler(urllib.request.HTTPSHandler):
+    def __init__(self, deadline):
+        super().__init__()
+        self.deadline = deadline
+
+    def https_open(self, req):
+        return self.do_open(lambda *a, **kw: DeadlineHTTPSConnection(*a, deadline=self.deadline, **kw), req)
 
 
 @dataclass
@@ -46,6 +103,7 @@ class ModelResponse:
     # Distinct from a call that was made and failed: it must not consume budget or
     # appear as spend in the cost ledger.
     skipped: bool = False
+    retryable: bool = False
 
     @property
     def ok(self) -> bool:
@@ -120,6 +178,8 @@ class EnvHttpClient:
             raise ValueError("model endpoint must be https")
         if parts.hostname not in allowed_hosts:
             raise ValueError(f"model host {parts.hostname!r} is not on the allowlist")
+        if parts.username or parts.password or parts.fragment or parts.port not in (None, 443):
+            raise ValueError("model endpoint must use port 443 without userinfo or fragment")
         if not api_key:
             raise ValueError("model credential is empty")
         self.endpoint = endpoint
@@ -152,21 +212,43 @@ class EnvHttpClient:
         })
         t0 = time.monotonic()
         try:
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
-                payload = json.loads(resp.read().decode("utf-8", "replace"))
-        except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError) as exc:
+            if timeout <= 0:
+                raise TimeoutError("model call has no remaining time")
+            opener = urllib.request.build_opener(NoRedirect(), DeadlineHTTPSHandler(t0 + timeout))
+            with opener.open(req, timeout=timeout) as resp:
+                raw = resp.read(2_000_001)
+                if len(raw) > 2_000_000:
+                    raise ValueError("model response exceeds size limit")
+                payload = json.loads(raw.decode("utf-8"))
+            if time.monotonic() - t0 > timeout:
+                raise TimeoutError("model response deadline exceeded")
+        except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
+            if isinstance(exc, urllib.error.HTTPError):
+                exc.close()
             return ModelResponse(error=redact(f"{type(exc).__name__}: {exc}", self._secrets),
                                  latency_ms=int((time.monotonic() - t0) * 1000),
-                                 model_id=self.model_id)
+                                 model_id=self.model_id,
+                                 retryable=(exc.code in (429, 500, 502, 503, 504)
+                                            if isinstance(exc, urllib.error.HTTPError)
+                                            else isinstance(exc, (urllib.error.URLError, TimeoutError))))
         latency = int((time.monotonic() - t0) * 1000)
-        usage = payload.get("usage") or {}
         try:
-            text = payload["choices"][0]["message"]["content"] or ""
+            if not isinstance(payload, dict):
+                raise TypeError("provider payload must be an object")
+            usage = payload.get("usage")
+            if usage is None:
+                usage = {}
+            text = payload["choices"][0]["message"]["content"]
             finish = payload["choices"][0].get("finish_reason", "")
-        except (KeyError, IndexError, TypeError):
-            return ModelResponse(error="provider response missing choices",
+            if not isinstance(text, str) or not isinstance(finish, str) or not isinstance(usage, dict):
+                raise TypeError("invalid provider field type")
+            known = "prompt_tokens" in usage and "completion_tokens" in usage
+            for k in ("prompt_tokens", "completion_tokens"):
+                if k in usage and (type(usage[k]) is not int or usage[k] < 0):
+                    raise ValueError("invalid provider token count")
+        except (KeyError, IndexError, TypeError, ValueError):
+            return ModelResponse(error="invalid_provider_response",
                                  latency_ms=latency, model_id=self.model_id)
-        known = "prompt_tokens" in usage and "completion_tokens" in usage
         return ModelResponse(
             text=text, input_tokens=int(usage.get("prompt_tokens", 0)),
             output_tokens=int(usage.get("completion_tokens", 0)),

@@ -1,0 +1,148 @@
+{
+  "unsupported_currency": {
+    "schema_ok": true,
+    "production_status": "BLOCKED",
+    "shadow_status": "VERIFIED",
+    "evidence": [
+      {
+        "field": "distribution_amount",
+        "value": "0.27",
+        "quote": "$0.27 per share",
+        "span": [
+          87,
+          102
+        ],
+        "doc_id": "doc00000001",
+        "extractor": "ai_amount_v1",
+        "url": "https://ir.test/release"
+      },
+      {
+        "field": "currency",
+        "value": "CAD",
+        "quote": "Apple Inc.",
+        "span": [
+          0,
+          10
+        ],
+        "doc_id": "doc00000001",
+        "extractor": "ai_currency_v1",
+        "url": "https://ir.test/release"
+      },
+      {
+        "field": "record_date",
+        "value": "2026-11-12",
+        "quote": "shareholders of record as of the close of business on November 12, 2026",
+        "span": [
+          183,
+          254
+        ],
+        "doc_id": "doc00000001",
+        "extractor": "ai_record_date_v1",
+        "url": "https://ir.test/release"
+      },
+      {
+        "field": "pay_date",
+        "value": "2026-11-16",
+        "quote": "payable on November 16, 2026",
+        "span": [
+          150,
+          178
+        ],
+        "doc_id": "doc00000001",
+        "extractor": "ai_pay_date_v1",
+        "url": "https://ir.test/release"
+      }
+    ]
+  },
+  "wrong_date_role": {
+    "ok": true,
+    "errors": [],
+    "events": [
+      {
+        "doc_id": "doc00000001",
+        "event_component": "regular",
+        "declaration_status": "declared",
+        "gross_or_net": "unknown",
+        "ambiguities": [],
+        "amount_raw": {
+          "value": "0.27",
+          "quote": "$0.27 per share",
+          "chunk_id": "doc00000-c1",
+          "span": [
+            87,
+            102
+          ],
+          "decimal": "0.27"
+        },
+        "currency_raw": null,
+        "per_share_unit": {
+          "value": "per share",
+          "quote": "per share",
+          "chunk_id": "doc00000-c1",
+          "span": [
+            93,
+            102
+          ]
+        },
+        "security_reference": {
+          "value": "Apple Inc.",
+          "quote": "Apple Inc.",
+          "chunk_id": "doc00000-c1",
+          "span": [
+            0,
+            10
+          ]
+        },
+        "date_roles": {
+          "record_date": {
+            "value": "2026-11-16",
+            "quote": "payable on November 16, 2026",
+            "chunk_id": "doc00000-c1",
+            "span": [
+              150,
+              178
+            ],
+            "date": "2026-11-16"
+          },
+          "pay_date": {
+            "value": "2026-11-16",
+            "quote": "payable on November 16, 2026",
+            "chunk_id": "doc00000-c1",
+            "span": [
+              150,
+              178
+            ],
+            "date": "2026-11-16"
+          }
+        }
+      }
+    ],
+    "shadow_status": "VERIFIED"
+  },
+  "unhashable_enum": {
+    "raised": "TypeError",
+    "message": "cannot use 'dict' as a set element (unhashable type: 'dict')"
+  },
+  "unhashable_chunk": {
+    "raised": "TypeError",
+    "message": "cannot use 'list' as a dict key (unhashable type: 'list')"
+  },
+  "cross_host_redirect": {
+    "target": "https://outside-allowlist.invalid/target",
+    "dummy_authorization_forwarded": true,
+    "network_requests": 0
+  },
+  "gzip_pdf": {
+    "plain_chars": 186,
+    "plain_quality": "ok",
+    "compressed_chars": 0,
+    "compressed_quality": "binary_unhandled",
+    "compressed_notes": [
+      "page order basis: object-number-fallback",
+      "printable ratio 0.0",
+      "font mapping: no font resources located",
+      "builtin decoder refused this text; install pypdf for a real reading",
+      "text extraction produced nothing usable; OCR status: unavailable"
+    ]
+  }
+}

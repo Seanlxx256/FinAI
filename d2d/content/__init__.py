@@ -5,4 +5,4 @@ a SECOND, versioned artefact from those bytes and records how it was produced, s
 a reviewer can tell a decoding loss from a genuine absence of content.
 """
 
-PARSER_VERSION = "content-parse-1"
+PARSER_VERSION = "content-parse-2"

@@ -57,6 +57,9 @@ class ExtractionCache:
         except (OSError, json.JSONDecodeError):
             self.misses += 1
             return None
+        if not isinstance(row, dict) or not isinstance(row.get("payload"), dict) or not isinstance(row["payload"].get("text"), str):
+            self.misses += 1
+            return None
         self.hits += 1
         return row
 

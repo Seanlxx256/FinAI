@@ -13,20 +13,53 @@ import hashlib
 import json
 import re
 from pathlib import Path
+import importlib.metadata
+import os
+import tempfile
 
 from ..textutil import html_to_text
 from . import PARSER_VERSION
-from .decode import decode_text
+from .decode import decode_text, inflate
 from .pdf import extract_pdf, ocr_availability
 from .quality import classify, sniff_format
 from .tables import extract_tables
 
 
+def parse_cache_key(raw: bytes, meta: dict) -> str:
+    try:
+        adapter = importlib.metadata.version("pypdf")
+    except importlib.metadata.PackageNotFoundError:
+        adapter = "builtin"
+    context = {k: meta.get(k) for k in ("content_type", "content_encoding", "http_status")}
+    context.update(raw_hash=hashlib.sha256(raw).hexdigest(), parser=PARSER_VERSION,
+                   pdf_adapter=adapter, legacy="content_encoding" not in meta)
+    return hashlib.sha256(json.dumps(context, sort_keys=True).encode()).hexdigest()
+
+
+def write_parse_cache(dest: Path, parsed: dict) -> None:
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=dest.parent,
+                                     delete=False) as f:
+        json.dump(parsed, f, ensure_ascii=False)
+        name = f.name
+    os.replace(name, dest)
+
+
 def parse_document(raw: bytes, *, url: str = "", content_type: str = "",
                    content_encoding: str = "", http_status: int | None = None,
                    legacy_sidecar: bool = False) -> dict:
-    fmt = sniff_format(raw, content_type)
     notes: list[str] = []
+    compression_error = False
+    try:
+        body, transport_encoding, transport_notes = inflate(raw, content_encoding)
+        notes.extend(transport_notes)
+        if raw.startswith(b"\x1f\x8b") and transport_encoding == "none":
+            compression_error = True
+    except ValueError as exc:
+        body, transport_encoding = b"", "rejected"
+        notes.append(str(exc))
+        compression_error = True
+    fmt = sniff_format(body, content_type)
     if legacy_sidecar:
         notes.append("legacy sidecar: Content-Encoding was not recorded at fetch time")
     pages: list[dict] = []
@@ -37,7 +70,7 @@ def parse_document(raw: bytes, *, url: str = "", content_type: str = "",
     if fmt in ("pdf", "image", "zip"):
         text = ""
         if fmt == "pdf":
-            pdf_info = extract_pdf(raw)
+            pdf_info = extract_pdf(body)
             text = pdf_info.get("text", "")
             pages = pdf_info.get("pages", [])
             notes.extend(pdf_info.get("notes", []))
@@ -48,7 +81,7 @@ def parse_document(raw: bytes, *, url: str = "", content_type: str = "",
                    "replacement_chars": 0, "replacement_ratio": 0.0,
                    "raw_bytes": len(raw), "decoded_bytes": len(raw), "notes": []}
     else:
-        decoded = decode_text(raw, content_type, content_encoding)
+        decoded = decode_text(body, content_type)
         notes.extend(decoded.get("notes", []))
         body = decoded["text"]
         if fmt == "html":
@@ -59,8 +92,13 @@ def parse_document(raw: bytes, *, url: str = "", content_type: str = "",
         else:
             text = re.sub(r"[ \t]+", " ", body).strip()
 
+    decoded["content_encoding_applied"] = transport_encoding
+    if compression_error:
+        text, pages, tables = "", [], []
     quality = classify(raw=raw, text=text, content_type=content_type,
                        http_status=http_status, decoded=decoded, format_hint=fmt)
+    if compression_error:
+        quality.update(quality_status="parse_failed", usable=False, reasons=notes)
     return {
         "parser_version": PARSER_VERSION,
         "url": url,

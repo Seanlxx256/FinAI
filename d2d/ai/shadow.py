@@ -16,14 +16,16 @@ from __future__ import annotations
 
 import json
 import re
+import time
 
-from ..extract import RawExtraction, has_distribution_content
+from ..extract import RawExtraction, has_distribution_content, PAY_RX, PAY_RX2, RECORD_RX, RECORD_RX2
+from ..textutil import parse_date
 from ..verify import verify
 from . import PROMPT_VERSION, SCHEMA_VERSION
 from .budget import Budget, BudgetConfig
 from .cache import ExtractionCache, cache_key
 from .chunks import select_chunks, selection_version
-from .client import UnavailableClient, estimate_tokens
+from .client import UnavailableClient, ModelResponse, estimate_tokens
 from .ledger import Ledger
 from .schema import validate
 
@@ -61,6 +63,7 @@ _SCHEMA_DOC = {
 }
 
 _AMOUNT_PAIR_RX = re.compile(r"(\d+\.\d{2,4})\s*per\s+share", re.I)
+_PER_SHARE_RATE_RX = re.compile(r"(?<![\d.,])(\d[\d,]*(?:\.\d+)?)\s*per\s+(?:(?:common|ordinary)\s+)?share\b", re.I)
 
 
 def detect_gap(docs, extractions, claim_fields: dict) -> dict:
@@ -114,15 +117,61 @@ def build_prompt(doc, chunks: list[dict], security_context: dict) -> tuple[str, 
     return SYSTEM_PROMPT, "\n".join(parts)
 
 
-def ground(event: dict, doc) -> list[RawExtraction]:
+def grounding_reasons(event: dict, security=None, doc=None) -> list[str]:
+    reasons = []
+    if event["declaration_status"] not in ("declared", "approved"):
+        reasons.append("declaration_not_final")
+    if event["event_component"] != "regular":
+        reasons.append("unsupported_component")
+    if event["ambiguities"]:
+        reasons.append("unresolved_ambiguity")
+    if event["gross_or_net"] == "net":
+        reasons.append("net_amount_not_supported")
+    if not event["per_share_unit"]:
+        reasons.append("per_share_unit_missing")
+    ref = event["security_reference"]
+    def normal(s):
+        return re.sub(r"[^a-z0-9]+", "", (s or "").casefold())
+    names = {normal(getattr(security, "ticker", "")), normal(getattr(security, "name", ""))} - {""}
+    if not ref or normal(ref["value"]) not in names:
+        reasons.append("security_identity_unproven")
+    if doc is not None:
+        amount = event["amount_raw"]
+        dates = {key: val for key, val in event["date_roles"].items() if key != "declaration_date"}
+        fields = [field for field in (amount, event["currency_raw"], *dates.values()) if field]
+        if fields:
+            lo = min(field["span"][0] for field in fields)
+            hi = max(field["span"][1] for field in fields)
+            region = doc.text[max(0, lo - 170):hi]
+            # Until an event-level table mapper is available, keep evidence in
+            # one local declaration and abstain when multiple rates could apply.
+            if hi - lo > 500 or len(list(_PER_SHARE_RATE_RX.finditer(region))) > 1:
+                reasons.append("event_binding_ambiguous")
+            for patterns in ((PAY_RX, PAY_RX2), (RECORD_RX, RECORD_RX2)):
+                if len({parse_date(m.group("d")) for rx in patterns for m in rx.finditer(region)}) > 1:
+                    reasons.append("multiple_event_dates")
+                    break
+            if amount:
+                start, end = amount["span"]
+                context = doc.text[max(0, start - 170):end]
+                if not re.search(r"\b(?:declared|declares|approved)\b[^.;]{0,130}\b(?:dividend|distribution)\b", context, re.I):
+                    reasons.append("declaration_context_unproven")
+                rates = list(_PER_SHARE_RATE_RX.finditer(context))
+                if len(rates) != 1 or rates[0].start() < len(context) - len(amount["quote"]):
+                    reasons.append("amount_event_binding_unproven")
+            currency = event["currency_raw"]
+            if currency:
+                same_amount = amount and amount["span"][0] <= currency["span"][0] and currency["span"][1] <= amount["span"][1]
+                if not same_amount and not re.search(r"\b(?:dividend|distribution)\b", currency["quote"], re.I):
+                    reasons.append("currency_event_binding_unproven")
+    return reasons
+
+
+def ground(event: dict, doc, security=None) -> list[RawExtraction]:
     """Turn a validated event into candidates the rule verifier understands."""
     out: list[RawExtraction] = []
-    if event["declaration_status"] == "proposed":
-        # A proposal is not a declaration. Recognise it, refuse to take a value.
+    if grounding_reasons(event, security, doc):
         return out
-    amb = list(event["ambiguities"])
-    if event["event_component"] in ("special", "supplemental"):
-        amb.append(f"component={event['event_component']}")
     a = event["amount_raw"]
     if a:
         out.append(RawExtraction("distribution_amount", a["decimal"], str(a["value"]),
@@ -137,6 +186,51 @@ def ground(event: dict, doc) -> list[RawExtraction]:
         out.append(RawExtraction(role, f["date"], str(f["value"]), f["quote"],
                                  tuple(f["span"]), f"ai_{role}_v1", "EXACT"))
     return out
+
+
+
+def request_model(client, system, user, max_out, budget, ledger):
+    """All issued calls, including transient retries, debit the same pool."""
+    calls = []
+    retry = False
+    while True:
+        res = budget.reserve(estimate_tokens(system + user), max_out)
+        if not res.ok:
+            return ModelResponse(error=res.reason, skipped=True), calls
+        if isinstance(client, UnavailableClient):
+            budget.cancel(res)
+            return client.complete(), calls
+        if not budget.note_request():
+            budget.cancel(res)
+            return ModelResponse(error="max_requests reached", skipped=True), calls
+        started = time.monotonic()
+        try:
+            resp = client.complete(system=system, user=user, max_output_tokens=max_out,
+                                   timeout=budget.call_timeout())
+            if not isinstance(resp, ModelResponse) or not isinstance(resp.text, str):
+                raise TypeError("invalid client response")
+            for val in (resp.input_tokens, resp.output_tokens, resp.latency_ms):
+                if type(val) is not int or val < 0:
+                    raise TypeError("invalid client usage")
+        except Exception as exc:
+            resp = ModelResponse(error=f"client_exception:{type(exc).__name__}",
+                                 latency_ms=int((time.monotonic() - started) * 1000))
+        if resp.skipped:
+            budget.cancel(res)
+            budget.requests -= 1
+            return resp, calls
+        it = resp.input_tokens if resp.usage_known else estimate_tokens(system + user)
+        ot = resp.output_tokens if resp.usage_known else (estimate_tokens(resp.text) if resp.text else 0)
+        budget.reconcile(res, input_tokens=it, output_tokens=ot, usage_known=resp.usage_known,
+                         latency_ms=resp.latency_ms, retry=retry)
+        ledger.model(input_tokens=it, output_tokens=ot, usage_known=resp.usage_known,
+                     model_id=resp.model_id or getattr(client, "model_id", "unknown"),
+                     simulated=resp.simulated)
+        calls.append({"error": resp.error, "latency_ms": resp.latency_ms,
+                      "retry": retry, "usage_known": resp.usage_known})
+        if resp.ok or not resp.retryable or budget.retries >= budget.cfg.max_retries:
+            return resp, calls
+        retry = True
 
 
 def run_shadow(claim, security, docs, extractions, *, production_status: str,
@@ -169,7 +263,11 @@ def run_shadow(claim, security, docs, extractions, *, production_status: str,
     by_id = {d.doc_id: d for d in docs}
     shadow_extractions = list(extractions)
     shadow_docs = list(docs)
-    for doc_id in gap["candidate_doc_ids"][:max_docs]:
+    # Repeated appearances of the same document must not consume the budget
+    # intended for distinct documents.
+    unique_ids = list(dict.fromkeys(gap["candidate_doc_ids"]))
+    record["duplicate_candidates_removed"] = len(gap["candidate_doc_ids"]) - len(unique_ids)
+    for doc_id in unique_ids[:max_docs]:
         doc = by_id[doc_id]
         chunks = select_chunks(doc.text, doc.doc_id)
         if not chunks:
@@ -182,7 +280,9 @@ def run_shadow(claim, security, docs, extractions, *, production_status: str,
         key = cache_key(content_hash=doc.sha256 or doc.doc_id,
                         parser_version=doc.parser_version or "legacy",
                         model_id=record["model_id"], context=sec_ctx,
-                        config={"max_docs": max_docs, "schema": SCHEMA_VERSION})
+                        config={"max_docs": max_docs, "schema": SCHEMA_VERSION,
+                                "client_type": type(client).__name__, "temperature": 0,
+                                "max_output_tokens": 700})
         attempt = {"doc_id": doc_id, "url": doc.url, "chunk_ids": list(chunk_map),
                    "cache_key": key, "cached": False}
         payload = cache.get(key) if cache else None
@@ -195,44 +295,20 @@ def run_shadow(claim, security, docs, extractions, *, production_status: str,
                          simulated=record["simulated"], cached=True)
         else:
             max_out = min(700, budget.cfg.max_output_tokens)
-            res = budget.reserve(estimate_tokens(system + user), max_out)
-            if not res.ok:
-                attempt["skipped"] = res.reason
-                record["skipped_reasons"].append(res.reason)
-                record["attempts"].append(attempt)
-                break
-            resp = client.complete(system=system, user=user,
-                                   max_output_tokens=max_out, timeout=budget.call_timeout())
-            if resp.skipped:
-                # No request was issued. Release the reservation, spend nothing,
-                # and record why the fallback could not run.
-                budget.reconcile(res, input_tokens=0, output_tokens=0,
-                                 usage_known=True, latency_ms=0)
-                budget.calls -= 1
-                attempt["skipped"] = resp.error
-                record["skipped_reasons"].append(resp.error)
-                record["attempts"].append(attempt)
-                record["no_request_issued"] = True
-                continue
-            budget.reconcile(res, input_tokens=resp.input_tokens or estimate_tokens(system + user),
-                             output_tokens=resp.output_tokens or estimate_tokens(resp.text),
-                             usage_known=resp.usage_known, latency_ms=resp.latency_ms)
+            resp, calls = request_model(client, system, user, max_out, budget, ledger)
+            attempt["model_calls"] = calls
             record["simulated"] = resp.simulated
-            ledger.model(input_tokens=resp.input_tokens or estimate_tokens(system + user),
-                         output_tokens=resp.output_tokens or estimate_tokens(resp.text),
-                         usage_known=resp.usage_known, model_id=resp.model_id or record["model_id"],
-                         simulated=resp.simulated)
-            attempt["latency_ms"] = resp.latency_ms
-            attempt["finish_reason"] = resp.finish_reason
             attempt["usage_known"] = resp.usage_known
-            if not resp.ok:
-                attempt["skipped"] = resp.error
-                record["skipped_reasons"].append(resp.error)
-                record["attempts"].append(attempt)
-                continue
-            if resp.finish_reason == "length":
-                attempt["skipped"] = "output_truncated"
-                record["skipped_reasons"].append("output_truncated")
+            attempt["finish_reason"] = resp.finish_reason
+            attempt["latency_ms"] = sum(c.get("latency_ms", 0) for c in calls)
+            if resp.skipped:
+                record["no_request_issued"] = not calls
+            why = resp.error if not resp.ok else (
+                "output_truncated" if resp.finish_reason == "length" else
+                "max_wall_time reached" if budget.remaining_time() <= 0 else "")
+            if why:
+                attempt["skipped"] = why
+                record["skipped_reasons"].append(why)
                 record["attempts"].append(attempt)
                 continue
             model_text = resp.text
@@ -250,13 +326,15 @@ def run_shadow(claim, security, docs, extractions, *, production_status: str,
             continue
         produced = []
         for ev in checked["events"]:
-            raws = ground(ev, doc)
+            rejections = grounding_reasons(ev, security, doc)
+            raws = ground(ev, doc, security)
             if raws:
                 shadow_extractions.append((doc, raws))
                 produced.extend(raws)
             attempt.setdefault("events", []).append(
                 {"component": ev["event_component"], "status": ev["declaration_status"],
-                 "ambiguities": ev["ambiguities"], "fields_grounded": len(raws)})
+                 "ambiguities": ev["ambiguities"], "fields_grounded": len(raws),
+                 "constraints": ev, "grounding_rejections": rejections})
         attempt["grounded_fields"] = len(produced)
         record["attempts"].append(attempt)
 

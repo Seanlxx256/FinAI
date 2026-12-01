@@ -1,0 +1,81 @@
+[
+  {
+    "name": "unit_tests",
+    "command": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 -m unittest discover -s tests -q",
+    "cwd": "<isolated checkout>",
+    "isolation": {
+      "copied_run_files": [
+        "comparison.json",
+        "review_queue.csv",
+        "freeze-v3.1.json"
+      ],
+      "data_symlinked": true,
+      "playbooks_copied": true,
+      "isolation": "code+results copied, corpus symlinked read-only"
+    },
+    "network": false,
+    "exit_code": 1,
+    "log": "implementation_handoff/review_evidence/checks/unit_tests.log",
+    "stdout_tail": [],
+    "stderr_tail": [
+      "----------------------------------------------------------------------",
+      "Ran 268 tests in 0.261s",
+      "",
+      "FAILED (failures=1)"
+    ]
+  },
+  {
+    "name": "sentinel_check",
+    "command": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 cli.py sentinel-check",
+    "cwd": "<isolated checkout>",
+    "isolation": {
+      "copied_run_files": [
+        "comparison.json",
+        "review_queue.csv",
+        "freeze-v3.1.json"
+      ],
+      "data_symlinked": true,
+      "playbooks_copied": true,
+      "isolation": "code+results copied, corpus symlinked read-only"
+    },
+    "network": false,
+    "exit_code": 0,
+    "log": "implementation_handoff/review_evidence/checks/sentinel_check.log",
+    "stdout_tail": [
+      "known bad shapes  : 8/8 still caught",
+      "standalone bad    : 3/3 still caught with no declaration present",
+      "",
+      "wrote /private/var/folders/cf/gxcyxkxn1w9g1640vqw0qb4h0000gn/T/qis-baseline-qiabuvjj/checkout/runs/sentinel-check.json"
+    ],
+    "stderr_tail": [],
+    "artifacts": [
+      "sentinel-check.json"
+    ]
+  },
+  {
+    "name": "consistency",
+    "command": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 cli.py consistency",
+    "cwd": "<isolated checkout>",
+    "isolation": {
+      "copied_run_files": [
+        "comparison.json",
+        "review_queue.csv",
+        "freeze-v3.1.json"
+      ],
+      "data_symlinked": true,
+      "playbooks_copied": true,
+      "isolation": "code+results copied, corpus symlinked read-only"
+    },
+    "network": false,
+    "exit_code": 0,
+    "log": "implementation_handoff/review_evidence/checks/consistency.log",
+    "stdout_tail": [
+      "checked 38 claims in README §0 against runs/comparison.json",
+      "verdict: PASS"
+    ],
+    "stderr_tail": [],
+    "artifacts": [
+      "consistency.json"
+    ]
+  }
+]

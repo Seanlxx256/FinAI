@@ -6,6 +6,6 @@ same ``verify()`` the rule path uses. A confident model, a valid schema and a
 verbatim quote are all necessary and none is sufficient.
 """
 
-SCHEMA_VERSION = "ai-extract-1"
-PROMPT_VERSION = "ai-extract-prompt-1"
+SCHEMA_VERSION = "ai-extract-2"
+PROMPT_VERSION = "ai-extract-prompt-2"
 CHUNK_SELECTION_VERSION = "chunk-select-1"

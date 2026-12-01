@@ -22,7 +22,7 @@ class BudgetConfig:
     max_requests: int = 40
     per_call_timeout_s: float = 20.0
     # Starting values from the handoff. Experimental, not a performance promise.
-    version: str = "budget-1"
+    version: str = "budget-2"
 
 
 @dataclass
@@ -53,7 +53,7 @@ class Budget:
         return time.monotonic() - self._t0
 
     def reserve(self, input_tokens: int, max_output_tokens: int) -> Reservation:
-        if self.calls >= self.cfg.max_ai_calls:
+        if self.calls + len(self._pending) >= self.cfg.max_ai_calls:
             return self._deny("max_ai_calls reached")
         if self.elapsed() >= self.cfg.max_wall_time_s:
             return self._deny("max_wall_time reached")
@@ -73,10 +73,7 @@ class Budget:
 
     def reconcile(self, res: Reservation, *, input_tokens: int, output_tokens: int,
                   usage_known: bool, latency_ms: int, retry: bool = False) -> None:
-        self.reserved_input = max(0, self.reserved_input - res.input_tokens)
-        self.reserved_output = max(0, self.reserved_output - res.max_output_tokens)
-        if res in self._pending:
-            self._pending.remove(res)
+        self.cancel(res)
         self.calls += 1
         if retry:
             self.retries += 1
@@ -85,6 +82,12 @@ class Budget:
         self.wall_s += latency_ms / 1000.0
         if not usage_known:
             self.estimated_usage_calls += 1
+
+    def cancel(self, res: Reservation) -> None:
+        if res in self._pending:
+            self._pending.remove(res)
+            self.reserved_input -= res.input_tokens
+            self.reserved_output -= res.max_output_tokens
 
     def note_request(self) -> bool:
         if self.requests >= self.cfg.max_requests:
@@ -97,7 +100,7 @@ class Budget:
         return max(0.0, self.cfg.max_wall_time_s - self.elapsed())
 
     def call_timeout(self) -> float:
-        return max(0.5, min(self.cfg.per_call_timeout_s, self.remaining_time()))
+        return min(self.cfg.per_call_timeout_s, self.remaining_time())
 
     def to_dict(self) -> dict:
         d = asdict(self.cfg)
@@ -107,5 +110,7 @@ class Budget:
                 "reserved_output_outstanding": self.reserved_output,
                 "model_wall_s": round(self.wall_s, 3),
                 "requests": self.requests,
+                "scope": "AI requests only; retrieval scheduling remains P3",
+                "input_token_limit_basis": "estimated before call; provider usage reconciled afterwards",
                 "estimated_usage_calls": self.estimated_usage_calls,
                 "exhausted_reasons": list(self.exhausted_reasons)}

@@ -885,38 +885,52 @@ def cmd_hybrid_baseline(args):
 
 
 def cmd_hybrid_eval(args):
-    """R0 / R1 / H1 over one replay corpus. Writes only under runs/hybrid/<run_id>/."""
+    """Document replay; model networking requires --live-model explicitly."""
     import json as _json
     from d2d.hybrid import experiment as ex
     from d2d.hybrid import baseline as bl
 
     run_id = args.run_id
     out = RUNS / "hybrid" / run_id
+    if (out / "manifest.json").exists():
+        raise SystemExit("run_id already has results; choose a new run_id to preserve evidence")
     out.mkdir(parents=True, exist_ok=True)
     cases = json.loads(CASES.read_text())["cases"]
     if args.limit:
         cases = cases[:args.limit]
     variants = tuple(v.strip() for v in args.variants.split(",") if v.strip())
     man = bl.build_manifest(ROOT, run_id, phase="P1+P2 comparison")
-    man["parser_version"] = "content-parse-1"
+    from d2d.content import PARSER_VERSION
+    from d2d.ai import PROMPT_VERSION, SCHEMA_VERSION
+    live_model = getattr(args, "live_model", False)
+    man["parser_version"] = PARSER_VERSION
     man["feature_flags"] = {"R0": "frozen candidate, P1 off, AI off",
                             "R1": "P1 on, AI off",
-                            "H1": "P1 on, AI shadow enabled, no provider credentials"}
+                            "H1": "P1 on, AI shadow enabled; model network " + ("explicitly allowed" if live_model else "disabled")}
+    man["prompt_version"] = PROMPT_VERSION if "H1" in variants else None
+    man["schema_version"] = SCHEMA_VERSION if "H1" in variants else None
+    man["sampling_parameters"] = {"temperature": 0, "max_output_tokens": 700} if "H1" in variants else None
     man["budget_config"] = {"max_ai_calls": 2, "max_input_tokens": 6000,
                             "max_output_tokens": 2000, "max_wall_time_s": 30.0}
     results = {}
     for v in variants:
         t0 = datetime.now(timezone.utc).isoformat(timespec="seconds")
         res = ex.run_variant(ROOT, cases, v, out / v,
-                             ai_enabled=(v == "H1"), store_parsed=(v != "R0"))
+                             ai_enabled=(v == "H1"), store_parsed=(v != "R0"), live_model=live_model)
         results[v] = res
         s = res["summary"]
         print(f"{v}: cases {s['cases']}  release {s['release_rate_pct']}%  "
               f"coverage {s['coverage_pct']}%  real release {s['real_release_rate_pct']}%  "
               f"attempts mean {s['attempts_mean']}")
         man["commands"].append({"variant": v, "started_at": t0,
-                                "command": f"python3 cli.py hybrid-eval --run-id {run_id} --variants {v}",
-                                "network": False, "learning": False})
+                                "argv": ["python3", "cli.py", "hybrid-eval", "--run-id", run_id,
+                                         "--variants", ",".join(variants)] + (["--live-model"] if live_model else [])
+                                        + (["--limit", str(args.limit)] if args.limit else []),
+                                "network": bool(res["summary"].get("ai", {}).get("real_model_calls", 0)),
+                                "document_network": False, "model_network_allowed": live_model,
+                                "learning": False})
+        if v == "H1":
+            man["model_id"] = res["summary"]["ai"]["model_ids"]
     if "R0" in results:
         cmp = ex.compare(results)
         bl.write_json(out / "comparison.json", cmp)
@@ -928,8 +942,26 @@ def cmd_hybrid_eval(args):
     man["finished_at"] = bl._now()
     man["labeling_status"]["note"] = ("no human sign-off; release rates are not accuracy and "
                                       "no correctness claim is made")
+    if "H1" in results:
+        man["artifacts"].append("H1/optimization_report.json")
     bl.write_json(out / "manifest.json", man)
     print(f"wrote {out}")
+
+
+def cmd_optimize_shadow(args):
+    from d2d.ai.optimizer import OptimizationAgent
+
+    cases = {case["case_id"]: case for case in json.loads(CASES.read_text())["cases"]}
+    records = json.loads(args.trace.read_text())
+    agent = OptimizationAgent()
+    seen = set()
+    for record in records:
+        case_id = record["case_id"]
+        if case_id not in cases or case_id in seen:
+            raise SystemExit(f"Unknown or duplicate case in trace: {case_id}")
+        seen.add(case_id)
+        agent.observe(cases[case_id], record)
+    print(to_json(agent.report()))
 
 
 def main():
@@ -1003,11 +1035,16 @@ def main():
     p.set_defaults(fn=cmd_hybrid_baseline)
 
     p = sub.add_parser("hybrid-eval",
-                       help="R0/R1/H1 comparison over the replay corpus (offline, no learning)")
+                       help="R0/R1/H1 document replay, offline unless --live-model is given")
     p.add_argument("--run-id", default="r0")
     p.add_argument("--variants", default="R0,R1,H1")
     p.add_argument("--limit", type=int, default=0)
+    p.add_argument("--live-model", action="store_true", help="explicitly allow provider requests for H1 shadow")
     p.set_defaults(fn=cmd_hybrid_eval)
+
+    p = sub.add_parser("optimize-shadow", help="replay rule candidates against a saved AI shadow trace")
+    p.add_argument("trace", type=Path)
+    p.set_defaults(fn=cmd_optimize_shadow)
 
     args = ap.parse_args()
     args.fn(args)

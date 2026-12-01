@@ -22,6 +22,7 @@ from datetime import date
 from decimal import Decimal, InvalidOperation
 
 from ..textutil import parse_date, date_window
+from ..extract import PAY_RX, PAY_RX2, RECORD_RX, RECORD_RX2, EX_RX
 from . import SCHEMA_VERSION
 
 TOP_KEYS = {"schema_version", "events"}
@@ -62,13 +63,13 @@ def _check_field(name: str, obj, chunks: dict[str, dict], errors: list[str]) -> 
         errors.append(f"{name}: missing keys {sorted(missing)}")
         return None
     cid = obj["chunk_id"]
-    if cid not in chunks:
+    if not isinstance(cid, str) or cid not in chunks:
         errors.append(f"{name}: chunk_id {cid!r} was never sent to the model")
         return None
     ch = chunks[cid]
     span = obj["span"]
     if (not isinstance(span, (list, tuple)) or len(span) != 2
-            or not all(isinstance(x, int) for x in span)):
+            or not all(type(x) is int for x in span)):
         errors.append(f"{name}: span must be two integers")
         return None
     a, b = span
@@ -76,6 +77,9 @@ def _check_field(name: str, obj, chunks: dict[str, dict], errors: list[str]) -> 
         errors.append(f"{name}: span {span} outside chunk of length {len(ch['text'])}")
         return None
     actual = ch["text"][a:b]
+    if not isinstance(obj["value"], str) or not isinstance(obj["quote"], str):
+        errors.append(f"{name}: value and quote must be strings")
+        return None
     if obj["quote"] != actual:
         errors.append(f"{name}: quote does not match the document characters at {span}")
         return None
@@ -91,12 +95,16 @@ def _check_amount(obj, chunks, errors) -> dict | None:
     if f is None:
         return None
     dec = _norm_number(f["value"])
-    if dec is None or dec <= 0:
+    if dec is None or not dec.is_finite() or dec <= 0:
         errors.append("amount_raw: value is not a positive decimal")
         return None
     quoted = {_norm_number(m.group(0)) for m in _NUM_RX.finditer(f["quote"])}
     if dec not in quoted:
         errors.append("amount_raw: value does not appear in its own quote (rewritten number)")
+        return None
+    per_share = re.finditer(r"(?<![\d.,])(\d[\d,]*(?:\.\d+)?)\s*per\s+(?:(?:common|ordinary)\s+)?share\b", f["quote"], re.I)
+    if dec not in {_norm_number(m.group(1)) for m in per_share}:
+        errors.append("amount_raw: amount is not explicitly per share in its own quote")
         return None
     f["decimal"] = dec
     return f
@@ -115,11 +123,20 @@ def _check_date(role: str, obj, chunks, errors) -> dict | None:
     if d not in found:
         errors.append(f"date_roles.{role}: date does not parse out of its own quote")
         return None
+    patterns = {"pay_date": (PAY_RX, PAY_RX2), "record_date": (RECORD_RX, RECORD_RX2),
+                "ex_date": (EX_RX,)}
+    if role in patterns and not any(parse_date(m.group("d")) == d
+                                   for rx in patterns[role] for m in rx.finditer(f["quote"])):
+        errors.append(f"date_roles.{role}: quote does not support this date role")
+        return None
+    if role == "declaration_date" and not re.search(r"\b(?:declared|declaration|announced)\b", f["quote"], re.I):
+        errors.append("declaration_date: missing declaration context")
+        return None
     f["date"] = d
     return f
 
 
-def validate(payload, chunks: dict[str, dict], *, expected_doc_id: str = "") -> dict:
+def _validate(payload, chunks: dict[str, dict], *, expected_doc_id: str = "") -> dict:
     """Returns {ok, errors, events}. Never raises on model output."""
     errors: list[str] = []
     if isinstance(payload, str):
@@ -154,14 +171,16 @@ def validate(payload, chunks: dict[str, dict], *, expected_doc_id: str = "") -> 
             continue
         if expected_doc_id and ev["doc_id"] != expected_doc_id:
             errors.append(f"events[{i}]: doc_id does not match the document sent")
-        if ev["event_component"] not in COMPONENTS:
+        if not isinstance(ev["doc_id"], str):
+            errors.append(f"events[{i}]: doc_id must be a string")
+        if not isinstance(ev["event_component"], str) or ev["event_component"] not in COMPONENTS:
             errors.append(f"events[{i}]: event_component not in {sorted(COMPONENTS)}")
-        if ev["declaration_status"] not in DECL_STATUS:
+        if not isinstance(ev["declaration_status"], str) or ev["declaration_status"] not in DECL_STATUS:
             errors.append(f"events[{i}]: declaration_status not in {sorted(DECL_STATUS)}")
-        if ev["gross_or_net"] not in GROSS_NET:
+        if not isinstance(ev["gross_or_net"], str) or ev["gross_or_net"] not in GROSS_NET:
             errors.append(f"events[{i}]: gross_or_net not in {sorted(GROSS_NET)}")
-        if not isinstance(ev["ambiguities"], list):
-            errors.append(f"events[{i}]: ambiguities must be a list")
+        if not isinstance(ev["ambiguities"], list) or not all(isinstance(a, str) for a in ev["ambiguities"]):
+            errors.append(f"events[{i}]: ambiguities must be a list of strings")
         roles = ev["date_roles"]
         if not isinstance(roles, dict) or set(roles) - DATE_ROLES:
             errors.append(f"events[{i}]: date_roles keys must be a subset of {sorted(DATE_ROLES)}")
@@ -170,6 +189,19 @@ def validate(payload, chunks: dict[str, dict], *, expected_doc_id: str = "") -> 
         currency = _check_field("currency_raw", ev["currency_raw"], chunks, errors)
         unit = _check_field("per_share_unit", ev["per_share_unit"], chunks, errors)
         sec = _check_field("security_reference", ev["security_reference"], chunks, errors)
+        if currency:
+            tokens = {"USD": r"\bUSD\b|\bUS\$|\bU\.S\.\s*dollars?\b",
+                      "CAD": r"\bCAD\b|\bC(?:A)?\$|\bCanadian dollars?\b",
+                      "EUR": r"\bEUR\b|€|\beuros?\b",
+                      "GBP": r"\bGBP\b|£|\bpounds? sterling\b"}
+            code = currency["value"].upper()
+            if code not in tokens or not re.search(tokens[code], currency["quote"], re.I):
+                errors.append("currency_raw: quote does not explicitly support this currency")
+        if unit and (not re.fullmatch(r"per\s+(?:(?:common|ordinary)\s+)?share", unit["value"], re.I)
+                     or not re.search(r"\bper\s+(?:(?:common|ordinary)\s+)?share\b", unit["quote"], re.I)):
+            errors.append("per_share_unit: unsupported unit")
+        if sec and (not sec["value"].strip() or sec["value"].casefold() not in sec["quote"].casefold()):
+            errors.append("security_reference: value does not appear in quote")
         dates = {}
         for role in DATE_ROLES:
             if role in roles:
@@ -186,3 +218,11 @@ def validate(payload, chunks: dict[str, dict], *, expected_doc_id: str = "") -> 
                        "per_share_unit": unit, "security_reference": sec,
                        "date_roles": dates})
     return {"ok": not errors, "errors": errors, "events": events}
+
+
+def validate(payload, chunks: dict[str, dict], *, expected_doc_id: str = "") -> dict:
+    """Untrusted model output never escapes as a parsing exception."""
+    try:
+        return _validate(payload, chunks, expected_doc_id=expected_doc_id)
+    except (TypeError, ValueError, KeyError, ArithmeticError, RecursionError):
+        return {"ok": False, "errors": ["invalid_output: unsupported nested value or structure"], "events": []}
