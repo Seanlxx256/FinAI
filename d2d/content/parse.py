@@ -18,7 +18,7 @@ import os
 import tempfile
 
 from ..textutil import html_to_text
-from . import PARSER_VERSION
+from . import EVIDENCE_TEXT_VERSION, PARSER_VERSION
 from .decode import decode_text, inflate
 from .pdf import extract_pdf, ocr_availability
 from .quality import classify, sniff_format
@@ -101,6 +101,7 @@ def parse_document(raw: bytes, *, url: str = "", content_type: str = "",
         quality.update(quality_status="parse_failed", usable=False, reasons=notes)
     return {
         "parser_version": PARSER_VERSION,
+        "evidence_text_version": EVIDENCE_TEXT_VERSION,
         "url": url,
         "content_hash": hashlib.sha256(raw).hexdigest(),
         "content_type": content_type,

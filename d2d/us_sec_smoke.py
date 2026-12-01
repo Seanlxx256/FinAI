@@ -82,6 +82,7 @@ def run_sec_smoke(root, client=None):
             "rule_competing_table_rows": table_rows,
             "ai_candidates": ai_candidates,
             "reference_coverage": attempt.get("reference_coverage"),
+            "table_alignment_issues": attempt.get("table_alignment_issues", []),
             "unresolved_table_rows": attempt.get("unresolved_table_rows", []),
             "ai_reference_reviews": attempt.get("events", []),
             "ai_rejected_candidates": rejected,

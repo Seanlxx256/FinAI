@@ -1,0 +1,186 @@
+{
+  "answer_origin": "public_source_corroboration",
+  "scope": "selected document; amount, component, record date, payment date",
+  "cases": [
+    {
+      "ticker": "CBC",
+      "input": {
+        "url": "https://www.sec.gov/Archives/edgar/data/2065601/000206560126000005/dividendstockrepurchpressr.htm",
+        "sha256": "fc69e6123f1baf94ff0790b35ecfdf6bdc50533c93aff9e89e94fa27cd0d68e3",
+        "publication_date": "2026-02-05",
+        "candidate_id": "2767dc9d859dafd75485bf3bf405339356e25bb931c1cf532bda047d193ab0c9"
+      },
+      "source_scope": "Only the current declared dividend in the SEC exhibit. Prior-quarter regular and special amounts mentioned as comparisons are outside the target.",
+      "answer_sources": [
+        {
+          "kind": "same_accession_form_8k",
+          "url": "https://www.sec.gov/Archives/edgar/data/2065601/000206560126000005/cbci-20260204.htm",
+          "locator": "Item 8.01, Board declaration dated February 4, 2026"
+        },
+        {
+          "kind": "vendor_corroboration",
+          "url": "https://lt.morningstar.com/1c6qh1t6k9/stockreport/default.aspx?ClientFund=0&CurrencyId=GBP&Id=0P0000SIR4&SecurityToken=0P0000SIR4%5D3%5D0%5DE0EXG%24XNAS&tab=1&vw=div",
+          "locator": "Cash dividend paid March 2, 2026"
+        }
+      ],
+      "events": [
+        {
+          "component": "regular",
+          "amount": "0.12",
+          "record_date": "2026-02-20",
+          "pay_date": "2026-03-02"
+        }
+      ]
+    },
+    {
+      "ticker": "PVH",
+      "input": {
+        "url": "https://www.sec.gov/Archives/edgar/data/78239/000121390026085690/ea030037001ex99-1.htm",
+        "sha256": "ada18ee8777b7ccfb6073b0916b048f61c5bc7cf15fc80249476865c7242ba73",
+        "publication_date": "2026-08-05",
+        "candidate_id": "2649398f8ace8f2b99065a8d471b6f053145b1d4b723957fb7c9550244eab888"
+      },
+      "source_scope": "Quarterly declaration in the selected release. The issuer page carries the same content as the SEC exhibit.",
+      "answer_sources": [
+        {
+          "kind": "issuer_publication_mirror",
+          "url": "https://www.pvh.com/news/press-releases/24046-pvh-corp-declares-quarterly-cash-dividend",
+          "locator": "August 5, 2026 release body"
+        }
+      ],
+      "events": [
+        {
+          "component": "regular",
+          "amount": "0.0375",
+          "record_date": "2026-09-02",
+          "pay_date": "2026-09-23"
+        }
+      ]
+    },
+    {
+      "ticker": "WEYS",
+      "input": {
+        "url": "https://www.sec.gov/Archives/edgar/data/106532/000110465926121978/weys-ex99d1.htm",
+        "sha256": "f862b60f094bffd1d1fdc695713edb22283b81b285449234f569d3050ebdba09",
+        "publication_date": "2026-11-03",
+        "candidate_id": "4bd53bcbfaa81701b4a639151597b56ceecaa766b9de7fda64c83b3e7259020d"
+      },
+      "source_scope": "Only the special dividend is announced with terms in the selected exhibit. The issuer history and 10-Q separately list a regular 0.28 dividend on the same dates.",
+      "answer_sources": [
+        {
+          "kind": "issuer_structured_dividend_history",
+          "url": "https://www.weycogroup.com/home/investor.html",
+          "locator": "Dividends table, row declared November 3, 2026 with amount 2.00"
+        },
+        {
+          "kind": "later_form_10q",
+          "url": "https://www.sec.gov/Archives/edgar/data/106532/000110465926123746/weys-20260930x10q.htm",
+          "locator": "Liquidity and Capital Resources, November 3, 2026 declarations"
+        }
+      ],
+      "events": [
+        {
+          "component": "special",
+          "amount": "2.00",
+          "record_date": "2026-11-17",
+          "pay_date": "2027-01-08"
+        }
+      ],
+      "out_of_document_events": [
+        {
+          "component": "regular",
+          "amount": "0.28",
+          "record_date": "2026-11-17",
+          "pay_date": "2027-01-08"
+        }
+      ]
+    },
+    {
+      "ticker": "PSEC",
+      "input": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1287032/000128703226000270/a2026-6x30xpsecearningsrel.htm",
+        "sha256": "fe4c416dc9f5fff0818bdc2f6f588f36110de38f9d97ead65d80b1b5031a83ff",
+        "publication_date": "2026-08-20",
+        "candidate_id": "efac9a16dd2b3eec9584d4addc48852026c66e3c13e2e5f7535ff05aec2f859e"
+      },
+      "source_scope": "The SEC exhibit announces two regular monthly distributions on common stock. The later answer source also identifies corresponding ex-dates, which are absent from this input and excluded from extraction scoring.",
+      "answer_sources": [
+        {
+          "kind": "issuer_structured_dividend_history",
+          "url": "https://www.prospectstreet.com/investors/common-stock-dividends/",
+          "locator": "Common stock table, two rows announced August 20, 2026"
+        },
+        {
+          "kind": "separate_form_10k",
+          "url": "https://www.sec.gov/Archives/edgar/data/1287032/000128703226000269/psec-20260630.htm",
+          "locator": "Monthly Cash Common Stockholder Distribution table for September/October 2026"
+        }
+      ],
+      "events": [
+        {
+          "component": "regular",
+          "amount": "0.035",
+          "record_date": "2026-09-28",
+          "pay_date": "2026-10-21"
+        },
+        {
+          "component": "regular",
+          "amount": "0.035",
+          "record_date": "2026-10-28",
+          "pay_date": "2026-11-18"
+        }
+      ],
+      "answer_fields_absent_from_input": [
+        {
+          "record_date": "2026-09-28",
+          "ex_date": "2026-09-28"
+        },
+        {
+          "record_date": "2026-10-28",
+          "ex_date": "2026-10-28"
+        }
+      ]
+    },
+    {
+      "ticker": "DOCU",
+      "input": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1261333/000126133326000021/docu-20260131.htm",
+        "sha256": "173a50cf846c1a6e93a192173f9f7c75a76a5159607c1de5cecba11cb947ea04",
+        "publication_date": "2026-03-18",
+        "candidate_id": "a8c51c681468b897f5242c8d26c4cb131fd12a13cd08e17dde5b79a96c20f362"
+      },
+      "source_scope": "Whole selected annual report. The issuer states it has never declared or paid a common-stock cash dividend.",
+      "answer_sources": [
+        {
+          "kind": "explicit_negative_statement",
+          "url": "https://www.sec.gov/Archives/edgar/data/1261333/000126133326000021/docu-20260131.htm",
+          "locator": "Item 5, Dividend Policy"
+        }
+      ],
+      "events": []
+    },
+    {
+      "ticker": "JBSS",
+      "input": {
+        "url": "https://www.sec.gov/Archives/edgar/data/880117/000119312526356919/R39.htm",
+        "sha256": "a911546b4610177b9bbefe28fc407f593d02bc680097655bf4ae39b7bd2a597f",
+        "publication_date": "2026-08-19",
+        "candidate_id": "25c62286807abdcd45ee716e308ad0e7df977bfcb7e93c882dec3c92725a0454"
+      },
+      "source_scope": "Only standalone XBRL R39 is evaluated. Its four rows were declared and paid before the filing.",
+      "answer_sources": [
+        {
+          "kind": "historical_table_scope",
+          "url": "https://www.sec.gov/Archives/edgar/data/880117/000119312526356919/R39.htm",
+          "locator": "Summary of Cash Dividends, historical fiscal 2026/2025 schedule"
+        },
+        {
+          "kind": "parent_filing_index",
+          "url": "https://www.sec.gov/Archives/edgar/data/880117/000119312526356919/0001193125-26-356919-index.htm",
+          "locator": "August 19, 2026 filing date"
+        }
+      ],
+      "events": []
+    }
+  ]
+}

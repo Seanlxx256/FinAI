@@ -78,13 +78,13 @@ def _candidate(doc):
 
 
 def discover(fetcher, tickers, start, end, *, issuer_registry=None,
-             max_filings=10, max_docs=3, max_ir_links=5):
+             max_filings=10, max_docs=3, max_ir_links=5, sec_adapter=None):
     if start > end:
         raise ValueError("discovery start must be on or before end")
     if min(max_filings, max_docs, max_ir_links) < 1:
         raise ValueError("discovery limits must be positive")
     registry = issuer_registry or {}
-    sec = SecAdapter(fetcher)
+    sec = sec_adapter or SecAdapter(fetcher)
     reports = []
     for ticker in dict.fromkeys(ticker.upper() for ticker in tickers):
         ticker_attempt_start = len(fetcher.recorder.attempts)

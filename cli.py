@@ -1108,6 +1108,37 @@ def cmd_discover_us_dividends(args):
     print(to_json(report))
 
 
+def cmd_us_batch(args):
+    import sqlite3
+    from d2d import us_batch
+
+    try:
+        work = None
+        if args.action == "init":
+            tickers = args.ticker + (args.universe.read_text().split() if args.universe else [])
+            us_batch.initialize(args.db, tickers, args.start, args.end,
+                                args.cache or [ROOT / "data" / "snapshots"],
+                                manifests=[json.loads(path.read_text()) for path in args.discovery],
+                                issuer_registry=args.issuer_registry, simulate_model=args.simulate_model)
+        elif args.action == "run":
+            work = us_batch.run(args.db, max_jobs=args.max_jobs, max_seconds=args.max_seconds,
+                               total_model_calls=args.total_model_calls,
+                               total_model_tokens=args.total_model_tokens,
+                               retry_snapshots=args.retry_snapshots)
+        result = us_batch.report(args.db)
+        if work is not None:
+            result["work_slice"] = work
+    except (OSError, ValueError, KeyError, TypeError, sqlite3.Error) as exc:
+        raise SystemExit(f"US dividend batch: {exc}") from exc
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=args.db.parent,
+                                     prefix=f"{args.db.name}.{args.action}-{stamp}-",
+                                     suffix=".json", delete=False) as file:
+        file.write(to_json(result) + "\n")
+    report_path = Path(file.name)
+    print(to_json({"report": str(report_path.resolve()), "summary": result["summary"], "work_slice": work}))
+
+
 def main():
     ap = argparse.ArgumentParser(description="Document-to-Data US-DIST")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -1246,6 +1277,27 @@ def main():
     p.add_argument("--max-docs", type=int, default=3)
     p.add_argument("--max-ir-links", type=int, default=5)
     p.set_defaults(fn=cmd_discover_us_dividends)
+
+    p = sub.add_parser("us-batch", help="resume an offline US dividend research batch")
+    p.add_argument("--db", type=Path, required=True)
+    actions = p.add_subparsers(dest="action", required=True)
+    init = actions.add_parser("init")
+    init.add_argument("--ticker", action="append", default=[])
+    init.add_argument("--universe", type=Path, help="whitespace-separated tickers")
+    init.add_argument("--start", required=True)
+    init.add_argument("--end", required=True)
+    init.add_argument("--cache", type=Path, action="append", help="repeat for additional pinned snapshot roots")
+    init.add_argument("--discovery", type=Path, action="append", default=[], help="same-window replay manifest")
+    init.add_argument("--issuer-registry", type=Path)
+    init.add_argument("--simulate-model", action="store_true")
+    run = actions.add_parser("run")
+    run.add_argument("--max-jobs", type=int, default=30)
+    run.add_argument("--max-seconds", type=float, default=30)
+    run.add_argument("--total-model-calls", type=int)
+    run.add_argument("--total-model-tokens", type=int)
+    run.add_argument("--retry-snapshots", action="store_true")
+    actions.add_parser("report")
+    p.set_defaults(fn=cmd_us_batch)
 
     args = ap.parse_args()
     args.fn(args)

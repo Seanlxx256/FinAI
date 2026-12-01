@@ -192,7 +192,7 @@ def _get(db, candidate_id):
     return row
 
 
-def _read_snapshot(candidate, cache_dir, *, raw=None):
+def _read_snapshot(candidate, cache_dir, *, raw=None, parse_snapshot=None):
     """Pin evidence to the original bytes. A refreshed URL cannot silently substitute."""
     key = _digest(candidate["url"].encode())
     base = Path(cache_dir) / key[:2] / key
@@ -203,13 +203,21 @@ def _read_snapshot(candidate, cache_dir, *, raw=None):
     metadata = json.loads(base.with_suffix(".json").read_text(encoding="utf-8"))
     if metadata.get("url") != candidate["url"] or metadata.get("sha256") != candidate["sha256"]:
         raise ValueError("snapshot sidecar does not match candidate provenance")
-    parsed = parse_document(raw, url=candidate["url"], content_type=metadata.get("content_type", ""),
-                            content_encoding=metadata.get("content_encoding", ""),
-                            http_status=metadata.get("http_status"),
-                            legacy_sidecar="content_encoding" not in metadata)
+    if parse_snapshot is not None:
+        parsed, _, _ = parse_snapshot(raw, metadata)
+    else:
+        parsed = parse_document(raw, url=candidate["url"], content_type=metadata.get("content_type", ""),
+                                content_encoding=metadata.get("content_encoding", ""),
+                                http_status=metadata.get("http_status"),
+                                legacy_sidecar="content_encoding" not in metadata)
     if not parsed["quality"]["usable"] or not parsed["text"]:
         raise ValueError("snapshot has no usable review text")
     return parsed
+
+
+def evidence_version_matches(parsed, version):
+    """Accept older pins against the identical canonical text, never against a changed text format."""
+    return version in (parsed["parser_version"], parsed["evidence_text_version"])
 
 
 def load_review_snapshot(db, candidate_id, cache_dir):
@@ -225,7 +233,7 @@ def load_review_snapshot(db, candidate_id, cache_dir):
     if scope and scope["retain_until"] <= _now():
         raise ValueError("evaluation document retention has expired")
     parsed = _read_snapshot(candidate, cache_dir)
-    if scope and scope["parser_version"] != parsed["parser_version"]:
+    if scope and not evidence_version_matches(parsed, scope["parser_version"]):
         raise ValueError("evaluation document parser changed since signoff")
     return candidate, parsed
 
@@ -334,7 +342,7 @@ def sign_discovery(db, submission, cache_dir):
                 raise ValueError("approval must contain at least one reviewed event")
             retained_until = _timestamp(_required(decision, "retain_until"))
             parsed = _read_snapshot(candidate, cache_dir)
-            if _required(decision, "parser_version") != parsed["parser_version"]:
+            if not evidence_version_matches(parsed, _required(decision, "parser_version")):
                 raise ValueError("parser version changed since review; reopen the candidate document")
             if complete:
                 scope_rows.append((key, parsed["parser_version"], retained_until))

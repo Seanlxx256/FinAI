@@ -325,9 +325,21 @@ def run_shadow(claim, security, docs, extractions, *, production_status: str,
         attempt = {"doc_id": doc_id, "url": doc.url, "chunk_ids": list(chunk_map),
                    "cache_key": key, "cached": False}
         if reference_mode:
+            table_rows = [(ref, detail) for ref, _, detail in sources.values() if detail is not None]
+            aligned = [ref for ref, (fields, _) in table_rows
+                       if {"amount", "record_date"} <= fields.keys()
+                       and {"pay_date", "ex_date"} & fields.keys()]
+            attempt["table_alignment_issues"] = [
+                {"source": ref, "reasons": errors or {"row": "required_fields_missing"}}
+                for ref, (_, errors) in table_rows
+                if (ref not in aligned or errors) and errors.get("row") != "summary_row"
+            ]
             attempt["reference_coverage"] = {
                 "paragraphs_sent": sum(len(key) == 1 for key in sources),
-                "table_rows_sent": sum(len(key) == 2 for key in sources),
+                "table_rows_detected": len(table_rows) + prepared.omitted_rows,
+                "table_rows_sent": len(table_rows),
+                "table_rows_aligned": len(aligned),
+                "table_summary_rows": sum(errors.get("row") == "summary_row" for _, (_, errors) in table_rows),
                 "table_rows_omitted_by_budget": prepared.omitted_rows,
             }
             if not sources:

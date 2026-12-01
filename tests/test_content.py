@@ -278,7 +278,8 @@ class TestTables(unittest.TestCase):
         self.assertEqual(data_row["cells"][3]["column_header"], "Amount")
         self.assertEqual(data_row["cells"][0]["column_header"], "Ex-Dividend Date")
         self.assertTrue(any("gross" in f["text"] for f in t["footnotes"]))
-        self.assertTrue(any("restated" in f["text"] for f in t["footnotes"]))
+        following = next(f for f in t["footnotes"] if "restated" in f["text"])
+        self.assertEqual(text[slice(*following["span"])], following["text"])
 
     def test_cell_spans_point_at_the_real_characters(self):
         text = html_to_text(self.HTML)

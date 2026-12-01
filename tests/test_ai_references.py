@@ -3,6 +3,7 @@ import unittest
 
 from d2d.ai.references import REFERENCE_SCHEMA_VERSION, build_reference_prompt, resolve_reference_output
 from d2d.content.parse import parse_document
+from d2d.extract import extract_dividend_table
 from test_ai_shadow import make_doc
 
 
@@ -14,6 +15,56 @@ def review(text, events, tables=()):
 
 
 class TestReferenceReview(unittest.TestCase):
+    def test_multilevel_headers_and_spans_feed_both_routes(self):
+        html = """<p>Regular cash dividends</p><table><thead>
+        <tr><th rowspan="2" colspan="2">Record Date</th><th colspan="4">Payment details</th></tr>
+        <tr><th colspan="2">Payment Date</th><th colspan="2">Amount Per Share</th></tr></thead><tbody>
+        <tr><td colspan="2">1/8/2027</td><td colspan="2">1/15/2027</td><td colspan="2">$0.27</td></tr>
+        <tr><td colspan="4">Total:</td><td colspan="2">$0.27</td></tr></tbody></table>"""
+        parsed = parse_document(html.encode(), content_type="text/html")
+        _, errors, results = review(parsed["text"], [{"table_id": "t1", "row_id": "r1", "component": "regular"}],
+                                    parsed["tables"])
+        row = results[0]
+        self.assertEqual(errors, [])
+        self.assertEqual(row["grounding_rejections"], [])
+        fields = row["field_evidence"]
+        self.assertEqual(fields["record_date"]["column_range"], [1, 2])
+        self.assertEqual(fields["pay_date"]["column_range"], [3, 4])
+        self.assertEqual(fields["amount"]["column_range"], [5, 6])
+        self.assertEqual(fields["amount"]["header_evidence"]["quote"], "Amount Per Share")
+        self.assertNotIn("currency", fields)
+        legacy = {e.field_name: str(e.value) for e in extract_dividend_table(html, parsed["text"])}
+        self.assertEqual(legacy["distribution_amount"], fields["amount"]["value"])
+        self.assertEqual(legacy["record_date"], fields["record_date"]["value"])
+        self.assertEqual(legacy["pay_date"], fields["pay_date"]["value"])
+
+    def test_repeated_cell_text_stays_at_each_original_source(self):
+        table = """<table><tr><th>Record Date</th><th>Pay Date</th><th>Amount Per Share</th></tr>
+        <tr><td>1/8/2027</td><td>1/15/2027</td><td>$0.27</td></tr></table>"""
+        html = f"<p>1/8/2027 1/15/2027 $0.27</p>{table}{table}"
+        parsed = parse_document(html.encode(), content_type="text/html")
+        events = [{"table_id": table_id, "row_id": "r1", "component": "regular"} for table_id in ("t1", "t2")]
+        _, errors, results = review(parsed["text"], events, parsed["tables"])
+        self.assertEqual(errors, [])
+        observed = [r["field_evidence"]["amount"]["span"][0] for r in results]
+        all_positions = [i for i in range(len(parsed["text"])) if parsed["text"].startswith("$0.27", i)]
+        self.assertEqual(observed, all_positions[1:])
+
+    def test_a_cell_crossing_date_roles_is_not_reused_for_both_dates(self):
+        html = b"""<table><tr><th>Record Date</th><th>Pay Date</th><th>Amount Per Share</th></tr>
+        <tr><td colspan="2">1/8/2027</td><td>$0.27</td></tr></table>"""
+        parsed = parse_document(html, content_type="text/html")
+        _, errors, results = review(parsed["text"], [{"table_id": "t1", "row_id": "r1", "component": "regular"}],
+                                    parsed["tables"])
+        self.assertEqual(errors, [])
+        row = results[0]
+        self.assertEqual(set(row["field_evidence"]), {"amount"})
+        self.assertEqual(row["field_errors"], {
+            "record_date": "cell_crosses_event_or_field_boundaries",
+            "pay_date": "cell_crosses_event_or_field_boundaries",
+        })
+        self.assertIn("event_fields_insufficient", row["grounding_rejections"])
+
     def test_equal_dates_in_two_columns_keep_distinct_spans(self):
         html = b"""<p>Regular Monthly Dividends</p><table>
         <tr><th>Ex-Dividend Date</th><th>Record Date</th><th>Payment Date</th><th>Amount Per Share</th></tr>

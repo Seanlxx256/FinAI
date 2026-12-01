@@ -111,12 +111,9 @@ class Fetcher:
         self.robots = RobotsPolicy(self.cache_dir.parent / "robots", USER_AGENT, opener=opener)
 
     # ---------------- P1 parse layer ----------------
-    def _apply_parse(self, doc: SourceDocument, raw: bytes | None, meta: dict) -> None:
-        """Derive text and quality from the immutable bytes, without touching them."""
+    def parse_snapshot(self, raw: bytes, meta: dict) -> tuple[dict, str, Path | None]:
+        """Reuse the versioned parse of the same bytes and transport metadata."""
         from .content.parse import parse_document, parse_cache_key, write_parse_cache
-        if raw is None:
-            return
-        started = time.monotonic()
         key = parse_cache_key(raw, meta)
         artifact = (self.parsed_cache_dir / key[:2] / f"{key}.json") if self.parsed_cache_dir else None
         parsed = self._parsed_cache.pop(key, None)
@@ -141,6 +138,14 @@ class Fetcher:
         self._parsed_cache[key] = parsed
         while len(self._parsed_cache) > 16:
             self._parsed_cache.popitem(last=False)
+        return parsed, key, artifact
+
+    def _apply_parse(self, doc: SourceDocument, raw: bytes | None, meta: dict) -> None:
+        """Derive text and quality from the immutable bytes, without touching them."""
+        if raw is None:
+            return
+        started = time.monotonic()
+        parsed, key, artifact = self.parse_snapshot(raw, meta)
         self.parse_records.append({k: parsed[k] for k in (
             "content_hash", "parser_version", "quality_status", "format", "text_chars")})
         self.parse_records[-1].update(cache_key=key, artifact_path=str(artifact) if artifact else None,

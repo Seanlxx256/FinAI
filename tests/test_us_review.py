@@ -8,6 +8,7 @@ from d2d import us_review, us_store
 from d2d.ai import SCHEMA_VERSION
 from d2d.ai.references import REFERENCE_SCHEMA_VERSION
 from d2d.ai.client import FixtureClient
+from d2d.content import EVIDENCE_TEXT_VERSION
 from d2d.us_pilot_eval import _compare_events, evaluate_pilot
 from d2d.net import Fetcher, Recorder
 from test_us_store import batch, event
@@ -142,6 +143,20 @@ class OfficialReviewTest(unittest.TestCase):
         result = evaluate_pilot(self.db, self.run_id, self.cache)
         self.assertEqual(result['documents_evaluated'], 0)
         self.assertIn('digest', result['documents_unavailable'][0]['reason'])
+
+    def test_prior_text_pins_survive_the_table_grid_upgrade(self):
+        signoff = self.signoff()
+        signoff['decisions'][0].update(parser_version=EVIDENCE_TEXT_VERSION, evaluation_complete=True)
+        us_review.sign_discovery(self.db, signoff, self.cache)
+        with self.db:
+            self.db.execute('UPDATE discovery_review_evidence SET parser_version=?', (EVIDENCE_TEXT_VERSION,))
+            self.db.execute('UPDATE discovery_evaluation_scope SET parser_version=?', (EVIDENCE_TEXT_VERSION,))
+        replay = evaluate_pilot(self.db, self.run_id, self.cache)
+        self.assertEqual(replay['documents_evaluated'], 1)
+        with self.db:
+            self.db.execute('UPDATE discovery_review_evidence SET parser_version=?', ('changed-text-version',))
+        rejected = evaluate_pilot(self.db, self.run_id, self.cache)
+        self.assertEqual(rejected['documents_evaluated'], 0)
 
     def test_scores_do_not_choose_a_candidate_using_the_expected_amount(self):
         labels = [{'label': event('reg')}, {'label': event('sp', component='special', amount='0.30')}]

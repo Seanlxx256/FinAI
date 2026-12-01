@@ -350,165 +350,57 @@ def classify_event(text: str) -> tuple[str, list[str]]:
     return "UNKNOWN", flags
 
 
-_TABLE_RX = re.compile(r"<table\b.*?</table>", re.I | re.S)
-_ROW_RX = re.compile(r"<tr\b[^>]*>(.*?)</tr>", re.I | re.S)
-_CELL_RX = re.compile(r"<t[hd]\b[^>]*>(.*?)</t[hd]>", re.I | re.S)
-
-_TABLE_COLS = {
-    "declarationdate": "declaration_date",
-    "recorddate": "record_date",
-    "paymentdate": "pay_date",
-    "payabledate": "pay_date",
-    "paydate": "pay_date",
-    "dividendpershare": "distribution_amount",
-    "amountpershare": "distribution_amount",
-    "dividendamount": "distribution_amount",
-    "exdividenddate": "ex_date",
-    # Short headers actually used by issuers. PepsiCo: Declared/Amount/Record/
-    # Payable/Type. Keys are stripped of hyphens too -- Main Street writes
-    # "Ex-Dividend Date", which normalised to "ex-dividenddate" and matched none
-    # of the entries above, so its whole table was skipped.
-    "declared": "declaration_date",
-    "declaration": "declaration_date",
-    "record": "record_date",
-    "payable": "pay_date",
-    "payment": "pay_date",
-    "paid": "pay_date",
-    "amount": "distribution_amount",
-    "exdividend": "ex_date",
-    "exdate": "ex_date",
-    "cashamount": "distribution_amount",
-    "pershare": "distribution_amount",
-}
-
-_PER_SHARE_HEADERS = {"dividendpershare", "amountpershare", "pershare"}
-_TABLE_AMOUNT = re.compile(
-    r"(?:(?P<prefix>US[$]|CA?[$]|USD|CAD|EUR|GBP|[$€£])\s*)?"
-    r"(?P<amount>[0-9]+(?:\.[0-9]+)?|\.[0-9]+)"
-    r"(?:\s+(?P<suffix>USD|CAD|EUR|GBP))?", re.I)
-_CURRENCY_CODES = {"US$": "USD", "C$": "CAD", "CA$": "CAD", "€": "EUR", "£": "GBP"}
-_STANDALONE_CURRENCY = {"$", "USD", "CAD", "EUR", "GBP", *_CURRENCY_CODES}
-
-
 def extract_dividend_table(raw_html: str, normalized: str,
                            anchor: dict | None = None, *,
                            competing_rows: list | None = None) -> list[RawExtraction]:
-    """Some issuers (e.g. Microsoft) disclose dividends as a table, not a sentence:
+    """Select a row on date agreement. The grid and field bindings are shared with shadow."""
+    from .content.tables import extract_tables
+    from .dividend_tables import dividend_table_rows
 
-        Declaration Date | Record Date | Payment Date | Dividend Per Share | Amount
-
-    Header keys are whitespace-normalised because block elements inside a cell
-    can concatenate words ('DividendPer Share'). Data rows are mapped by header
-    semantics, not by raw column index, because spacer and currency cells shift
-    positions. When several quarters are listed, the row is selected by the
-    claim's DATE anchor only -- never by the amount under test.
-    """
-    from .textutil import html_inline_text, date_window
-
-    best: list[RawExtraction] | None = None
     best_score = -1
     best_rows = {}
-    search_start = 0
-    for tbl in _TABLE_RX.findall(raw_html):
-        cols = None
-        amount_index = None
-        header_keys = []
-        for row in _ROW_RX.findall(tbl):
-            raw_cells = _CELL_RX.findall(row)
-            cells = [html_inline_text(x) for x in raw_cells]
-            if not any(cells):
-                continue
-            keys = [re.sub(r"[^a-z0-9]", "", c.lower()) for c in cells]
-            mapped = [_TABLE_COLS.get(k) for k in keys]
-            if "record_date" in mapped and "distribution_amount" in mapped:
-                explicit = [i for i, k in enumerate(keys) if k in _PER_SHARE_HEADERS]
-                amounts = explicit or [i for i, k in enumerate(mapped) if k == "distribution_amount"]
-                dates = [c for c in mapped if c in ("record_date", "pay_date", "ex_date")]
-                cols = mapped if len(amounts) == 1 and len(dates) == len(set(dates)) else None
-                amount_index = amounts[0]
-                header_keys = keys
-                continue
-            # A layout we cannot align safely needs a structured parser.
-            if cols is None or len(cells) != len(cols):
-                continue
-            if re.search(r"<sup\b", raw_cells[amount_index], re.I):
-                continue
-            match = _TABLE_AMOUNT.fullmatch(cells[amount_index])
-            if not match:
-                continue
-            val = Decimal(match["amount"])
-            if val <= 0:
-                continue
-            prefix, suffix = match["prefix"], match["suffix"]
-            if not prefix and not suffix and amount_index and not header_keys[amount_index - 1]:
-                # SEC inline tables can reserve a blank-header cell immediately
-                # before the mapped numeric column for its currency token.
-                neighbor = cells[amount_index - 1]
-                if neighbor.upper() in _STANDALONE_CURRENCY:
-                    prefix = neighbor
-            raw_currency = suffix or prefix
-            code = _CURRENCY_CODES.get(raw_currency.upper(), raw_currency.upper()) if raw_currency else ""
-            if prefix and suffix and prefix != "$" and _CURRENCY_CODES.get(prefix.upper(), prefix.upper()) != code:
-                continue
-            populated = [cell for cell in cells if cell]
-            pattern = r"\s+".join(re.escape(cell) for cell in populated)
-            located = re.search(pattern, normalized[search_start:])
-            if not located:
-                continue
-            row_text = located[0]
-            pos = search_start + located.start()
-            span = (pos, pos + len(row_text))
-            search_start = span[1]
-            local: dict[str, RawExtraction] = {}
-            for key, cell in zip(cols, cells):
-                if key not in ("record_date", "pay_date", "ex_date"):
-                    continue
-                dates = date_window(cell)
-                if len(dates) == 1:
-                    d, s0, s1 = dates[0]
-                    local[key] = RawExtraction(key, d, cell[s0:s1], row_text, span, "table_date_v2")
-            if "record_date" not in local or not {"pay_date", "ex_date"}.intersection(local):
-                continue
-            local["distribution_amount"] = RawExtraction(
-                "distribution_amount", val, match["amount"], row_text, span, "table_amount_v2")
-            if code:
-                derived = code == "$"
-                local["currency"] = RawExtraction(
-                    "currency", "USD" if derived else code, raw_currency, row_text, span,
-                    "currency_symbol_derived_v1" if derived else "currency_explicit_v2")
-            score = 0
-            if anchor:
-                for k in ("record_date", "pay_date"):
-                    a, g = anchor.get(k), local.get(k)
-                    if a and g:
-                        if a == g.value:
-                            score += 3
-                        elif abs((a - g.value).days) <= 3:
-                            score += 1
-                        else:
-                            score -= 4
-            if score > best_score:
-                best_score, best = score, list(local.values())
-                best_rows.clear()
-            if score == best_score:
-                # Identical rows are often repeated in mobile/desktop markup.
-                # Preserve distinct rows even when rates or dates are equal.
-                signature = tuple(c.casefold() for c in cells)
-                best_rows.setdefault(signature, {
-                    "quote": row_text, "span": list(span), "amount": str(val),
-                    "dates": {key: item.value.isoformat() for key, item in local.items()
-                              if key in ("record_date", "pay_date", "ex_date")},
-                })
-    if best is None:
-        return []
-    if anchor and best_score <= 0:
-        # No row matches the claimed event dates: do not offer a wrong quarter.
+    for row in dividend_table_rows(normalized, extract_tables(raw_html, normalized)):
+        fields = row["fields"]
+        if (not row["span"] or "distribution_amount" not in fields or "record_date" not in fields
+                or not {"pay_date", "ex_date"}.intersection(fields)
+                or row["errors"].get("currency") == "conflicting_currency_tokens"):
+            continue
+        score = 0
+        if anchor:
+            for key in ("record_date", "pay_date"):
+                if anchor.get(key) and key in fields:
+                    difference = abs((anchor[key] - fields[key]["value"]).days)
+                    score += 3 if difference == 0 else 1 if difference <= 3 else -4
+        if score > best_score:
+            best_score = score
+            best_rows.clear()
+        if score == best_score:
+            signature = tuple(cell["text"].casefold() for cell in row["cells"])
+            # Distinct announced components can share all their numerical values.
+            components = tuple(re.findall(r"\b(?:regular|special|supplemental)\b", row["context"].casefold()))
+            best_rows.setdefault((signature, components), row)
+    if not best_rows or (anchor and best_score <= 0):
         return []
     if len(best_rows) > 1:
         if competing_rows is not None:
-            competing_rows.extend(best_rows.values())
+            competing_rows.extend({
+                "quote": row["quote"], "span": row["span"], "amount": str(row["fields"]["distribution_amount"]["value"]),
+                "dates": {key: field["value"].isoformat() for key, field in row["fields"].items()
+                          if key in ("record_date", "pay_date", "ex_date")},
+            } for row in best_rows.values())
         return []
-    return best
+    row = next(iter(best_rows.values()))
+    extractions = []
+    for key, field in row["fields"].items():
+        if key == "declaration_date":
+            continue
+        if key == "currency":
+            extractor = "currency_symbol_derived_v1" if field.get("derived") else "currency_explicit_v2"
+        else:
+            extractor = "table_amount_v2" if key == "distribution_amount" else "table_date_v2"
+        extractions.append(RawExtraction(key, field["value"], field["raw"],
+                                         row["quote"], tuple(row["span"]), extractor))
+    return extractions
 
 
 def extract_from_document(doc, anchor: dict | None = None,

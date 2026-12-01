@@ -14,7 +14,7 @@ from .extract import extract_from_document
 from .model import Claim, Security, SourceDocument, SourceType
 from .net import normalize_url
 from .us_event import competing_dividends
-from .us_review import _digest, _sha256, load_review_snapshot, pilot_report
+from .us_review import _digest, _sha256, evidence_version_matches, load_review_snapshot, pilot_report
 
 
 _DATES = ("record_date", "pay_date", "ex_date")
@@ -155,7 +155,7 @@ def _validate_pins(parsed, labels):
     for row in labels:
         for field, pin in row["evidence"].items():
             lo, hi = pin["span"]
-            if (pin["parser_version"] != parsed["parser_version"] or not 0 <= lo < hi <= len(text)
+            if (not evidence_version_matches(parsed, pin["parser_version"]) or not 0 <= lo < hi <= len(text)
                     or _digest(text[lo:hi].encode()) != pin["quote_sha256"]):
                 raise ValueError(f"signed evidence no longer resolves for {row['source_event_id']}: {field}")
 

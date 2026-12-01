@@ -343,6 +343,15 @@ errors are recorded separately so independent proposals survive. The report
 also lists eligible table rows the model did not resolve, and distinguishes
 components corroborated by the source text from model proposals. Selection is
 bounded, so its coverage reflects the excerpts sent to the model.
+
+The HTML parser maps original cells to their logical row and column ranges,
+including `rowspan` and `colspan`. Rules and reference review use the same
+header-to-cell binding. Each bound table field carries its own document span,
+HTML boundary and supporting header span. Cross-role cells and incomplete
+layouts stay visible with a specific reason. The report tracks detected,
+aligned, summary and omitted rows within recognized dividend tables. Parser
+version 3 retains the canonical evidence text from version 2, so existing text
+pins remain valid when their quote hashes still match.
 The SEC smoke run and signed pilot evaluation use this protocol in shadow.
 This run reads the local snapshots and puts no claims or signed labels in the
 prompt. It leaves verification results and the database untouched. Use signed
@@ -363,3 +372,55 @@ python3 cli.py us-dividends --db us-dividends.sqlite evaluate-pilot RUN_ID \
 
 The historical `hybrid-eval` command accepts the same `--model-env` and
 `--live-model` flags. The model remains in shadow for both entry points.
+
+## Resumable US research batch
+
+`us-batch` runs discovery, deterministic document review, and optionally
+simulated model review as three persisted stages. Start with a whitespace-separated
+universe and a date window. The first snapshot directory supplies discovery.
+Additional directories supply pinned document versions. A same-window replay
+manifest can supply known documents for selected tickers, including manually
+pinned evaluation material.
+
+```bash
+DB=runs/model-local/us-batch/pilot.sqlite
+python3 cli.py us-batch --db "$DB" init --ticker AAPL --ticker MAIN \
+  --start 2026-10-01 --end 2026-11-30 --simulate-model
+python3 cli.py us-batch --db "$DB" run --max-jobs 100 --max-seconds 30
+python3 cli.py us-batch --db "$DB" run --total-model-calls 2 --total-model-tokens 4000
+python3 cli.py us-batch --db "$DB" report
+```
+
+Each command writes a full dated JSON report beside the SQLite database and
+prints the path. Run the same database again to resume. Discovery records each
+ticker's examined scope, missing submissions, or supplied pinned documents.
+Candidate links from multiple listings remain visible. The document stage runs
+once per SHA-256, verifies the bytes and sidecar of the selected evidence URL,
+and saves rule results for each associated publication date. The versioned parse
+cache reuses content with matching transport metadata across discovery and
+document review. If a pinned snapshot is restored, `run --retry-snapshots`
+requeues unavailable document jobs.
+
+The writer lock allows one active worker per database. `--max-jobs` and
+`--max-seconds` limit work scheduled in a given invocation. A local discovery
+or parse already in progress can extend past the time limit. The simulated
+model budgets are cumulative and can be increased. A reservation covers one
+call, estimated input and the output ceiling. Successful fixture calls settle
+against simulated usage. An interrupted reservation becomes `uncertain` when
+the job resumes and keeps its budget charge. The worker skips it on subsequent
+runs.
+
+The prototype prioritizes ambiguous or incomplete events, capped table
+inventories, and documents with source references but no rule event. A stable
+hash sample of otherwise complete results also enters the review queue.
+Snapshots without eligible excerpts and securities outside the available
+snapshot coverage remain visible in the report. A replay with no candidate
+offers no market-wide absence conclusion. Simulated proposals exercise the
+queue and grounding protocol. The signed pilot remains the accuracy test and
+the event store retains its separate import and signoff boundary.
+
+For a later window, initialize a new batch with the relevant snapshot scope.
+This prototype covers local recovery and replay. Live intake cursors,
+cross-window evidence reuse, and provider-wide budgets require their own
+versioned state and coverage measurements before connecting the research queue
+to real model calls.
