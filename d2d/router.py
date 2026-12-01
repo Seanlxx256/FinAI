@@ -73,6 +73,11 @@ class Router:
     DEFAULT_FLAGS = {"playbook": True, "date_aware": True, "event_aware": True,
                      "xbrl": True, "exhibits": True, "periodic_footnote": True,
                      "embedded": True, "window_retry": True}
+    # P1 capabilities are a separate switch set. They are NOT ablations of the
+    # frozen candidate: they start OFF so R0 reproduces exactly, and R1 turns
+    # them on. Keeping them out of DEFAULT_FLAGS preserves the invariant that
+    # every frozen mechanism is on by default.
+    P1_FLAGS = {"content_parse": True, "pdf_candidates": True, "memory_ttl": True}
 
     def __init__(self, fetcher: Fetcher, playbooks: PlaybookStore,
                  registry: dict[str, dict]):
@@ -80,8 +85,15 @@ class Router:
         self.pb = playbooks
         self.registry = registry
         self.flags = dict(self.DEFAULT_FLAGS)
+        self.flags.update({k: False for k in self.P1_FLAGS})
         self.sec = SecAdapter(fetcher)
         self.issuer = IssuerAdapter(fetcher, registry)
+        self.content_observations: list[dict] = []
+
+    def enable_p1(self) -> None:
+        """Turn on the P1 acquisition/parse layer for this router instance."""
+        self.flags.update(self.P1_FLAGS)
+        self.f.content_parse = True
 
     # ---------------- shared identity step ----------------
     def _resolve(self, ticker: str) -> Security:
@@ -172,12 +184,22 @@ class Router:
                     attempts=len(rec.attempts), url=self._winning_url(extractions),
                     forms=["8-K", "8-K/A", "10-Q", "10-K"],
                     dead_paths=dead_paths, extraction_gaps=gaps,
-                    issuer_unproductive=issuer_unproductive)
+                    issuer_unproductive=issuer_unproductive,
+                    observations=self.content_observations or None)
                 pb_written = True
         elif learn and route_version == CANDIDATE:
+            issuer_obs = None
+            if self.flags["memory_ttl"] and issuer_unproductive:
+                from .memory import observe
+                types = [o.get("failure_type") for o in self.content_observations]
+                issuer_obs = observe(self.issuer.home(claim.ticker),
+                                     types[0] if types else "no_distribution_content",
+                                     "no issuer document produced evidence this run").to_dict()
             self.pb.record_failure(claim.ticker, dead_paths=dead_paths,
                                    extraction_gaps=gaps,
-                                   issuer_unproductive=issuer_unproductive)
+                                   issuer_unproductive=issuer_unproductive,
+                                   observations=self.content_observations or None,
+                                   issuer_observation=issuer_obs)
 
         elapsed = int((time.monotonic() - t0) * 1000)
         return VerificationResult(
@@ -231,6 +253,13 @@ class Router:
         dead: list[str] = []
         gaps: list[str] = []
         issuer_unproductive = bool(pb.issuer_unproductive) if pb else False
+        if F["memory_ttl"] and pb is not None:
+            from .memory import issuer_suppressed
+            issuer_unproductive, why = issuer_suppressed(pb.issuer_memory)
+            rec.add("issuer_memory_check", SourceType.ISSUER.value, "",
+                    Outcome.MEMORY_CHECK, 0,
+                    detail=f"{pb.ir_home or 'issuer'}: {why}")
+        self.content_observations = []
         ex_date = claim.fields.get("ex_date")
         cf = claim.fields if F["event_aware"] else None
 
@@ -355,15 +384,27 @@ class Router:
                 if pb and pb.preferred_source == SourceType.ISSUER.value:
                     d, ex, info = self.issuer.replay(claim.ticker, security.name, pb, anchor=claim.fields)
                 else:
+                    known_dead = set(pb.dead_paths) if pb else None
+                    if F["memory_ttl"] and pb is not None:
+                        from .memory import dead_path_active
+                        known_dead = {u for u in (known_dead or set())
+                                      if dead_path_active(u, pb.path_memory)}
+                        # A legacy list with no matching observation is not a
+                        # licence to skip forever; only active entries survive.
+                        known_dead |= {r["url"] for r in pb.path_memory
+                                       if dead_path_active(r["url"], pb.path_memory)}
                     d, ex, info = self.issuer.explore(
                         claim.ticker, security.name, top_k=2,
-                        known_dead=set(pb.dead_paths) if pb else None,
+                        known_dead=known_dead,
                         anchor=claim.fields,
                         productive=list(pb.productive_paths) if pb else None,
-                        date_aware=F["date_aware"])
+                        date_aware=F["date_aware"],
+                        allow_pdf=F["pdf_candidates"],
+                        memory_aware=F["memory_ttl"])
                 docs.extend(d)
                 dead.extend(info.get("dead_paths", []))
                 gaps.extend(info.get("extraction_gaps", []))
+                self.content_observations.extend(info.get("observations", []))
                 if ex:
                     src_doc = next((x for x in d if x.ok and extract_from_document(x, claim.fields, embedded=F["embedded"])), None)
                     if src_doc:
@@ -371,7 +412,12 @@ class Router:
                 elif d and not ex and not info.get("extraction_gaps"):
                     # Only a genuine content absence justifies skipping the whole
                     # issuer site next time. An extractor gap does not.
-                    issuer_unproductive = True
+                    if F["memory_ttl"]:
+                        from .memory import may_suppress
+                        types = [o.get("failure_type") for o in info.get("observations", [])]
+                        issuer_unproductive = bool(types) and all(may_suppress(t) for t in types)
+                    else:
+                        issuer_unproductive = True
 
         # ---- Bounded corroboration probe ------------------------------------
         # Fields being covered is not the same as being cross-checked. When the

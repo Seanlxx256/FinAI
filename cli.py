@@ -835,6 +835,103 @@ def cmd_trace(args):
     print(f"wrote {out}")
 
 
+def cmd_hybrid_baseline(args):
+    """P0: pin the engineering baseline before touching acquisition or parsing.
+
+    Writes only under runs/hybrid/<run_id>/baseline/. The offline checks run in a
+    throwaway checkout, so runs/, playbooks/ and data/ stay untouched.
+    """
+    from d2d.hybrid import baseline as bl
+    from d2d.hybrid import taxonomy as tx
+    from d2d.hybrid import review as rv
+    from d2d.hybrid import protocol as pr
+
+    run_id = args.run_id
+    out = RUNS / "hybrid" / run_id / "baseline"
+    out.mkdir(parents=True, exist_ok=True)
+
+    man = bl.build_manifest(ROOT, run_id)
+    print(f"baseline run {run_id}")
+    print(f"  HEAD {man['git']['head_commit']}  worktree_clean={man['git']['worktree_clean']}")
+    print(f"  corpus {man['snapshots']['snapshot_count']} snapshots")
+
+    man["commands"] = bl.run_checks(ROOT, out)
+    for c in man["commands"]:
+        print(f"  {c['name']}: exit {c['exit_code']}")
+
+    tax = tx.build_taxonomy(ROOT)
+    bl.write_json(out / "failures.json", tax)
+    (out / "failures.md").write_text(tx.render_taxonomy(tax), encoding="utf-8")
+    print(f"  taxonomy: {tax['real_case_count']} real cases, "
+          f"primary causes {tax['primary_cause_counts']}")
+
+    rv_summary = rv.write_packets(ROOT, out)
+    print(f"  review packets: {rv_summary['field_rows']} field rows / "
+          f"{rv_summary['event_rows']} event rows, 0 signed")
+
+    proto = pr.write_protocol(ROOT, out)
+    print(f"  protocol {proto['protocol_version']} frozen")
+
+    man["finished_at"] = bl._now()
+    man["parser_version"] = tx.PROBE_VERSION
+    man["artifacts"] = sorted(p.name for p in out.iterdir() if p.name != "manifest.json")
+    man["labeling_status"]["review_queue"] = rv_summary
+    man["protocol"] = proto
+    man["checks_all_passed"] = all(c["exit_code"] == 0 for c in man["commands"])
+    bl.write_json(out / "manifest.json", man)
+    print(f"wrote {out}")
+    if not man["checks_all_passed"]:
+        raise SystemExit(1)
+
+
+def cmd_hybrid_eval(args):
+    """R0 / R1 / H1 over one replay corpus. Writes only under runs/hybrid/<run_id>/."""
+    import json as _json
+    from d2d.hybrid import experiment as ex
+    from d2d.hybrid import baseline as bl
+
+    run_id = args.run_id
+    out = RUNS / "hybrid" / run_id
+    out.mkdir(parents=True, exist_ok=True)
+    cases = json.loads(CASES.read_text())["cases"]
+    if args.limit:
+        cases = cases[:args.limit]
+    variants = tuple(v.strip() for v in args.variants.split(",") if v.strip())
+    man = bl.build_manifest(ROOT, run_id, phase="P1+P2 comparison")
+    man["parser_version"] = "content-parse-1"
+    man["feature_flags"] = {"R0": "frozen candidate, P1 off, AI off",
+                            "R1": "P1 on, AI off",
+                            "H1": "P1 on, AI shadow enabled, no provider credentials"}
+    man["budget_config"] = {"max_ai_calls": 2, "max_input_tokens": 6000,
+                            "max_output_tokens": 2000, "max_wall_time_s": 30.0}
+    results = {}
+    for v in variants:
+        t0 = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        res = ex.run_variant(ROOT, cases, v, out / v,
+                             ai_enabled=(v == "H1"), store_parsed=(v != "R0"))
+        results[v] = res
+        s = res["summary"]
+        print(f"{v}: cases {s['cases']}  release {s['release_rate_pct']}%  "
+              f"coverage {s['coverage_pct']}%  real release {s['real_release_rate_pct']}%  "
+              f"attempts mean {s['attempts_mean']}")
+        man["commands"].append({"variant": v, "started_at": t0,
+                                "command": f"python3 cli.py hybrid-eval --run-id {run_id} --variants {v}",
+                                "network": False, "learning": False})
+    if "R0" in results:
+        cmp = ex.compare(results)
+        bl.write_json(out / "comparison.json", cmp)
+        (out / "comparison.md").write_text(ex.render_comparison(cmp), encoding="utf-8")
+        for v, d in cmp["diffs"].items():
+            print(f"{v} vs R0: changed {len(d['changed_cases'])}, "
+                  f"improved {len(d['improved'])}, regressed {len(d['regressed'])}")
+        man["artifacts"] = ["comparison.json", "comparison.md"] + [f"{v}/summary.json" for v in variants]
+    man["finished_at"] = bl._now()
+    man["labeling_status"]["note"] = ("no human sign-off; release rates are not accuracy and "
+                                      "no correctness claim is made")
+    bl.write_json(out / "manifest.json", man)
+    print(f"wrote {out}")
+
+
 def main():
     ap = argparse.ArgumentParser(description="Document-to-Data US-DIST")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -899,6 +996,18 @@ def main():
     p.add_argument("--export", action="store_true")
     p.add_argument("--import", dest="import_file")
     p.set_defaults(fn=cmd_review)
+
+    p = sub.add_parser("hybrid-baseline",
+                       help="P0 baseline manifest, failure taxonomy, review packets, protocol")
+    p.add_argument("--run-id", default="r0")
+    p.set_defaults(fn=cmd_hybrid_baseline)
+
+    p = sub.add_parser("hybrid-eval",
+                       help="R0/R1/H1 comparison over the replay corpus (offline, no learning)")
+    p.add_argument("--run-id", default="r0")
+    p.add_argument("--variants", default="R0,R1,H1")
+    p.add_argument("--limit", type=int, default=0)
+    p.set_defaults(fn=cmd_hybrid_eval)
 
     args = ap.parse_args()
     args.fn(args)

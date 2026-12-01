@@ -1,0 +1,1457 @@
+{
+  "probe_version": "p0-observational",
+  "route": "v1-playbook",
+  "real_case_count": 23,
+  "missing_measure_files": [],
+  "primary_cause_counts": {
+    "none_verified": 12,
+    "discovery": 9,
+    "market_rule": 1,
+    "evidence_conflict": 1
+  },
+  "cases_touching_stage": {
+    "market_rule": 14,
+    "discovery": 9,
+    "event_match": 11,
+    "content_quality": 4,
+    "evidence_conflict": 1
+  },
+  "content_signal_counts": {
+    "js_shell": 2,
+    "template_shell": 6
+  },
+  "cases": [
+    {
+      "case_id": "AAPL-2026-11-12",
+      "ticker": "AAPL",
+      "route": "v1-playbook",
+      "status": "VERIFIED",
+      "reason_codes": [
+        "ALL_FIELDS_EVIDENCED"
+      ],
+      "missing_fields": [],
+      "primary_cause": null,
+      "secondary_causes": [
+        "market_rule"
+      ],
+      "causes": {
+        "market_rule": [
+          {
+            "why": "currency came from a bare-symbol US default, not a stated currency",
+            "evidence_ids": [
+              "fee4146a59549b44:currency:2006"
+            ]
+          }
+        ]
+      },
+      "attempts": 17,
+      "attempt_outcomes": {
+        "SKIPPED_DEAD_END": 1,
+        "CACHED": 13,
+        "SKIPPED_SUFFICIENT": 1,
+        "OK": 1,
+        "NO_FIELD_EVIDENCE": 1
+      },
+      "replay_corpus_gaps": [],
+      "replay_corpus_gap_note": "",
+      "appropriateness": "unlabelled",
+      "appropriateness_note": "no human sign-off exists for real cases; a block cannot be called correct or incorrect from code alone",
+      "probe_version": "p0-observational"
+    },
+    {
+      "case_id": "MSFT-2026-11-19",
+      "ticker": "MSFT",
+      "route": "v1-playbook",
+      "status": "VERIFIED",
+      "reason_codes": [
+        "ALL_FIELDS_EVIDENCED"
+      ],
+      "missing_fields": [],
+      "primary_cause": null,
+      "secondary_causes": [
+        "market_rule"
+      ],
+      "causes": {
+        "market_rule": [
+          {
+            "why": "currency came from a bare-symbol US default, not a stated currency",
+            "evidence_ids": [
+              "af98cce8ad78169b:currency:76338"
+            ]
+          }
+        ]
+      },
+      "attempts": 16,
+      "attempt_outcomes": {
+        "SKIPPED_DEAD_END": 1,
+        "CACHED": 13,
+        "SKIPPED_SUFFICIENT": 1,
+        "NO_FIELD_EVIDENCE": 1
+      },
+      "replay_corpus_gaps": [],
+      "replay_corpus_gap_note": "",
+      "appropriateness": "unlabelled",
+      "appropriateness_note": "no human sign-off exists for real cases; a block cannot be called correct or incorrect from code alone",
+      "probe_version": "p0-observational"
+    },
+    {
+      "case_id": "KO-2026-09-15",
+      "ticker": "KO",
+      "route": "v1-playbook",
+      "status": "VERIFIED",
+      "reason_codes": [
+        "ALL_FIELDS_EVIDENCED"
+      ],
+      "missing_fields": [],
+      "primary_cause": null,
+      "secondary_causes": [
+        "market_rule"
+      ],
+      "causes": {
+        "market_rule": [
+          {
+            "why": "currency came from a bare-symbol US default, not a stated currency",
+            "evidence_ids": [
+              "84231a4c04cd5f15:currency:213527"
+            ]
+          }
+        ]
+      },
+      "attempts": 8,
+      "attempt_outcomes": {
+        "SKIPPED_DEAD_END": 1,
+        "CACHED": 5,
+        "SKIPPED_SUFFICIENT": 1,
+        "NO_FIELD_EVIDENCE": 1
+      },
+      "replay_corpus_gaps": [],
+      "replay_corpus_gap_note": "",
+      "appropriateness": "unlabelled",
+      "appropriateness_note": "no human sign-off exists for real cases; a block cannot be called correct or incorrect from code alone",
+      "probe_version": "p0-observational"
+    },
+    {
+      "case_id": "JNJ-2026-11-24",
+      "ticker": "JNJ",
+      "route": "v1-playbook",
+      "status": "BLOCKED",
+      "reason_codes": [
+        "EVENT_IDENTITY_UNMATCHED",
+        "FIELD_MISSING",
+        "NON_CRITICAL_MISSING"
+      ],
+      "missing_fields": [
+        "distribution_amount",
+        "currency",
+        "ex_date",
+        "record_date",
+        "pay_date"
+      ],
+      "primary_cause": "discovery",
+      "secondary_causes": [
+        "event_match"
+      ],
+      "causes": {
+        "discovery": [
+          {
+            "why": "only other-event documents were retrieved",
+            "missing": [
+              "distribution_amount",
+              "currency",
+              "ex_date",
+              "record_date",
+              "pay_date"
+            ],
+            "wrong_event_docs": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000197/jnj-20260927.htm",
+                "fields": {
+                  "distribution_amount": "1.34",
+                  "currency": "USD",
+                  "pay_date": "2026-09-08",
+                  "record_date": "2026-08-25"
+                }
+              }
+            ],
+            "amount_only_channel": false
+          }
+        ],
+        "event_match": [
+          {
+            "why": "date anchoring rejected the retrieved documents",
+            "unmatched_docs": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000197/jnj-20260927.htm",
+                "why": "record_date differs by 91 days"
+              }
+            ],
+            "wrong_event_docs": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000197/jnj-20260927.htm",
+                "fields": {
+                  "distribution_amount": "1.34",
+                  "currency": "USD",
+                  "pay_date": "2026-09-08",
+                  "record_date": "2026-08-25"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "attempts": 13,
+      "attempt_outcomes": {
+        "SKIPPED_DEAD_END": 1,
+        "CACHED": 10,
+        "OK": 1,
+        "NO_FIELD_EVIDENCE": 1
+      },
+      "replay_corpus_gaps": [],
+      "replay_corpus_gap_note": "",
+      "appropriateness": "unlabelled",
+      "appropriateness_note": "no human sign-off exists for real cases; a block cannot be called correct or incorrect from code alone",
+      "probe_version": "p0-observational"
+    },
+    {
+      "case_id": "PG-2026-10-23",
+      "ticker": "PG",
+      "route": "v1-playbook",
+      "status": "BLOCKED",
+      "reason_codes": [
+        "NO_EVIDENCE_FOUND",
+        "FIELD_MISSING",
+        "NON_CRITICAL_MISSING"
+      ],
+      "missing_fields": [
+        "distribution_amount",
+        "currency",
+        "ex_date",
+        "record_date",
+        "pay_date"
+      ],
+      "primary_cause": "discovery",
+      "secondary_causes": [],
+      "causes": {
+        "discovery": [
+          {
+            "why": "no document describing this event was retrieved",
+            "missing": [
+              "distribution_amount",
+              "currency",
+              "ex_date",
+              "record_date",
+              "pay_date"
+            ],
+            "wrong_event_docs": [],
+            "amount_only_channel": false
+          }
+        ]
+      },
+      "attempts": 19,
+      "attempt_outcomes": {
+        "SKIPPED_DEAD_END": 1,
+        "CACHED": 16,
+        "OK": 1,
+        "NO_FIELD_EVIDENCE": 1
+      },
+      "replay_corpus_gaps": [],
+      "replay_corpus_gap_note": "",
+      "appropriateness": "unlabelled",
+      "appropriateness_note": "no human sign-off exists for real cases; a block cannot be called correct or incorrect from code alone",
+      "probe_version": "p0-observational"
+    },
+    {
+      "case_id": "O-2026-10-30",
+      "ticker": "O",
+      "route": "v1-playbook",
+      "status": "BLOCKED",
+      "reason_codes": [
+        "EVENT_IDENTITY_UNMATCHED",
+        "FIELD_MISSING",
+        "NON_CRITICAL_MISSING"
+      ],
+      "missing_fields": [
+        "distribution_amount",
+        "currency",
+        "ex_date",
+        "record_date",
+        "pay_date"
+      ],
+      "primary_cause": "discovery",
+      "secondary_causes": [
+        "event_match"
+      ],
+      "causes": {
+        "discovery": [
+          {
+            "why": "only other-event documents were retrieved",
+            "missing": [
+              "distribution_amount",
+              "currency",
+              "ex_date",
+              "record_date",
+              "pay_date"
+            ],
+            "wrong_event_docs": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/726728/000072672826000059/o-20260930.htm",
+                "fields": {
+                  "distribution_amount": "0.2715"
+                }
+              },
+              {
+                "url": "https://www.realtyincome.com/investors/press-releases/137th-common-stock-monthly-dividend-increase-declared-realty-income",
+                "fields": {
+                  "distribution_amount": "0.2740",
+                  "currency": "USD",
+                  "pay_date": "2026-12-15",
+                  "record_date": "2026-11-30"
+                }
+              }
+            ],
+            "amount_only_channel": false
+          }
+        ],
+        "event_match": [
+          {
+            "why": "date anchoring rejected the retrieved documents",
+            "unmatched_docs": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/726728/000072672826000059/o-20260930.htm",
+                "why": "no shared date anchor"
+              },
+              {
+                "url": "https://www.realtyincome.com/investors/press-releases/137th-common-stock-monthly-dividend-increase-declared-realty-income",
+                "why": "record_date differs by 31 days"
+              }
+            ],
+            "wrong_event_docs": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/726728/000072672826000059/o-20260930.htm",
+                "fields": {
+                  "distribution_amount": "0.2715"
+                }
+              },
+              {
+                "url": "https://www.realtyincome.com/investors/press-releases/137th-common-stock-monthly-dividend-increase-declared-realty-income",
+                "fields": {
+                  "distribution_amount": "0.2740",
+                  "currency": "USD",
+                  "pay_date": "2026-12-15",
+                  "record_date": "2026-11-30"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "attempts": 20,
+      "attempt_outcomes": {
+        "SKIPPED_DEAD_END": 1,
+        "CACHED": 17,
+        "OK": 1,
+        "NO_FIELD_EVIDENCE": 1
+      },
+      "replay_corpus_gaps": [],
+      "replay_corpus_gap_note": "",
+      "appropriateness": "unlabelled",
+      "appropriateness_note": "no human sign-off exists for real cases; a block cannot be called correct or incorrect from code alone",
+      "probe_version": "p0-observational"
+    },
+    {
+      "case_id": "MAIN-2026-11-06",
+      "ticker": "MAIN",
+      "route": "v1-playbook",
+      "status": "BLOCKED",
+      "reason_codes": [
+        "EVENT_IDENTITY_UNMATCHED",
+        "FIELD_MISSING",
+        "NON_CRITICAL_MISSING"
+      ],
+      "missing_fields": [
+        "distribution_amount",
+        "currency",
+        "ex_date",
+        "record_date",
+        "pay_date"
+      ],
+      "primary_cause": "discovery",
+      "secondary_causes": [
+        "event_match"
+      ],
+      "causes": {
+        "discovery": [
+          {
+            "why": "only other-event documents were retrieved",
+            "missing": [
+              "distribution_amount",
+              "currency",
+              "ex_date",
+              "record_date",
+              "pay_date"
+            ],
+            "wrong_event_docs": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1396440/000139644026000159/main-20260930.htm",
+                "fields": {
+                  "distribution_amount": "0.27"
+                }
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1396440/000139644026000156/main-q32026xearningsreleas.htm",
+                "fields": {
+                  "distribution_amount": "0.30",
+                  "currency": "USD"
+                }
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1396440/000139644026000142/main-q32026xdividendprxexx.htm",
+                "fields": {
+                  "distribution_amount": "0.30"
+                }
+              },
+              {
+                "url": "https://www.mainstcapital.com/investors/news-events/press-releases/detail/2774/main-street-announces-first-quarter-2027-regular-monthly",
+                "fields": {
+                  "distribution_amount": "0.30"
+                }
+              }
+            ],
+            "amount_only_channel": false
+          }
+        ],
+        "event_match": [
+          {
+            "why": "date anchoring rejected the retrieved documents",
+            "unmatched_docs": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1396440/000139644026000159/main-20260930.htm",
+                "why": "no shared date anchor"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1396440/000139644026000156/main-q32026xearningsreleas.htm",
+                "why": "no shared date anchor"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1396440/000139644026000142/main-q32026xdividendprxexx.htm",
+                "why": "no shared date anchor"
+              },
+              {
+                "url": "https://www.mainstcapital.com/investors/news-events/press-releases/detail/2774/main-street-announces-first-quarter-2027-regular-monthly",
+                "why": "no shared date anchor"
+              }
+            ],
+            "wrong_event_docs": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1396440/000139644026000159/main-20260930.htm",
+                "fields": {
+                  "distribution_amount": "0.27"
+                }
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1396440/000139644026000156/main-q32026xearningsreleas.htm",
+                "fields": {
+                  "distribution_amount": "0.30",
+                  "currency": "USD"
+                }
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1396440/000139644026000142/main-q32026xdividendprxexx.htm",
+                "fields": {
+                  "distribution_amount": "0.30"
+                }
+              },
+              {
+                "url": "https://www.mainstcapital.com/investors/news-events/press-releases/detail/2774/main-street-announces-first-quarter-2027-regular-monthly",
+                "fields": {
+                  "distribution_amount": "0.30"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "attempts": 22,
+      "attempt_outcomes": {
+        "SKIPPED_DEAD_END": 1,
+        "CACHED": 18,
+        "OK": 1,
+        "NO_SNAPSHOT": 1,
+        "NO_FIELD_EVIDENCE": 1
+      },
+      "replay_corpus_gaps": [
+        {
+          "seq": 20,
+          "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001396440/us-gaap/CommonStockDividendsPerShareDeclared.json"
+        }
+      ],
+      "replay_corpus_gap_note": "NO_SNAPSHOT means this experiment never warmed that URL; it is not evidence about the live site",
+      "appropriateness": "unlabelled",
+      "appropriateness_note": "no human sign-off exists for real cases; a block cannot be called correct or incorrect from code alone",
+      "probe_version": "p0-observational"
+    },
+    {
+      "case_id": "VZ-2026-10-09",
+      "ticker": "VZ",
+      "route": "v1-playbook",
+      "status": "BLOCKED",
+      "reason_codes": [
+        "NO_EVIDENCE_FOUND",
+        "FIELD_MISSING",
+        "NON_CRITICAL_MISSING"
+      ],
+      "missing_fields": [
+        "distribution_amount",
+        "currency",
+        "ex_date",
+        "record_date",
+        "pay_date"
+      ],
+      "primary_cause": "discovery",
+      "secondary_causes": [],
+      "causes": {
+        "discovery": [
+          {
+            "why": "no document describing this event was retrieved",
+            "missing": [
+              "distribution_amount",
+              "currency",
+              "ex_date",
+              "record_date",
+              "pay_date"
+            ],
+            "wrong_event_docs": [],
+            "amount_only_channel": false
+          }
+        ]
+      },
+      "attempts": 12,
+      "attempt_outcomes": {
+        "SKIPPED_DEAD_END": 1,
+        "CACHED": 9,
+        "OK": 1,
+        "NO_FIELD_EVIDENCE": 1
+      },
+      "replay_corpus_gaps": [],
+      "replay_corpus_gap_note": "",
+      "appropriateness": "unlabelled",
+      "appropriateness_note": "no human sign-off exists for real cases; a block cannot be called correct or incorrect from code alone",
+      "probe_version": "p0-observational"
+    },
+    {
+      "case_id": "PEP-2026-09-04",
+      "ticker": "PEP",
+      "route": "v1-playbook",
+      "status": "BLOCKED",
+      "reason_codes": [
+        "EVENT_IDENTITY_UNMATCHED",
+        "FIELD_MISSING",
+        "NON_CRITICAL_MISSING"
+      ],
+      "missing_fields": [
+        "ex_date",
+        "record_date",
+        "pay_date"
+      ],
+      "primary_cause": "discovery",
+      "secondary_causes": [
+        "content_quality",
+        "event_match"
+      ],
+      "causes": {
+        "content_quality": [
+          {
+            "why": "fetched page is a shell, error page or near-empty",
+            "docs": [
+              {
+                "doc_id": "82e6c0f78b09828a",
+                "url": "https://www.pepsico.com/investors/dividend-information",
+                "signals": [
+                  "js_shell"
+                ]
+              },
+              {
+                "doc_id": "45d533491a28d1f9",
+                "url": "https://www.pepsico.com/en/newsroom",
+                "signals": [
+                  "js_shell"
+                ]
+              }
+            ]
+          }
+        ],
+        "discovery": [
+          {
+            "why": "no document describing this event was retrieved",
+            "missing": [
+              "ex_date",
+              "record_date",
+              "pay_date"
+            ],
+            "wrong_event_docs": [],
+            "amount_only_channel": true
+          },
+          {
+            "why": "only an amount-only channel answered; the declaration itself was never read",
+            "corroboration_only_docs": [
+              "https://data.sec.gov/api/xbrl/companyconcept/CIK0000077476/us-gaap/CommonStockDividendsPerShareDeclared.json"
+            ],
+            "missing": [
+              "ex_date",
+              "record_date",
+              "pay_date"
+            ]
+          }
+        ],
+        "event_match": [
+          {
+            "why": "date anchoring rejected the retrieved documents",
+            "unmatched_docs": [],
+            "wrong_event_docs": []
+          }
+        ]
+      },
+      "attempts": 16,
+      "attempt_outcomes": {
+        "SKIPPED_DEAD_END": 1,
+        "CACHED": 13,
+        "OK": 2
+      },
+      "replay_corpus_gaps": [],
+      "replay_corpus_gap_note": "",
+      "appropriateness": "unlabelled",
+      "appropriateness_note": "no human sign-off exists for real cases; a block cannot be called correct or incorrect from code alone",
+      "probe_version": "p0-observational"
+    },
+    {
+      "case_id": "XOM-2026-11-16",
+      "ticker": "XOM",
+      "route": "v1-playbook",
+      "status": "VERIFIED",
+      "reason_codes": [
+        "ALL_FIELDS_EVIDENCED"
+      ],
+      "missing_fields": [],
+      "primary_cause": null,
+      "secondary_causes": [
+        "market_rule"
+      ],
+      "causes": {
+        "market_rule": [
+          {
+            "why": "currency came from a bare-symbol US default, not a stated currency",
+            "evidence_ids": [
+              "0b19b233c4844f38:currency:3308"
+            ]
+          }
+        ]
+      },
+      "attempts": 15,
+      "attempt_outcomes": {
+        "SKIPPED_DEAD_END": 1,
+        "CACHED": 10,
+        "SKIPPED_SUFFICIENT": 1,
+        "NO_FIELD_EVIDENCE": 2,
+        "NO_SNAPSHOT": 1
+      },
+      "replay_corpus_gaps": [
+        {
+          "seq": 13,
+          "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0002115436/us-gaap/CommonStockDividendsPerShareDeclared.json"
+        }
+      ],
+      "replay_corpus_gap_note": "NO_SNAPSHOT means this experiment never warmed that URL; it is not evidence about the live site",
+      "appropriateness": "unlabelled",
+      "appropriateness_note": "no human sign-off exists for real cases; a block cannot be called correct or incorrect from code alone",
+      "probe_version": "p0-observational"
+    },
+    {
+      "case_id": "HD-2026-09-03",
+      "ticker": "HD",
+      "route": "v1-playbook",
+      "status": "VERIFIED",
+      "reason_codes": [
+        "ALL_FIELDS_EVIDENCED"
+      ],
+      "missing_fields": [],
+      "primary_cause": null,
+      "secondary_causes": [
+        "event_match",
+        "market_rule"
+      ],
+      "causes": {
+        "event_match": [
+          {
+            "why": "date anchoring rejected the retrieved documents",
+            "unmatched_docs": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/354950/000162828026058715/hd-20260802.htm",
+                "why": "no shared date anchor"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/354950/000162828026038247/hd-20260503.htm",
+                "why": "no shared date anchor"
+              }
+            ],
+            "wrong_event_docs": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/354950/000162828026058715/hd-20260802.htm",
+                "fields": {
+                  "distribution_amount": "2.33",
+                  "currency": "USD"
+                }
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/354950/000162828026038247/hd-20260503.htm",
+                "fields": {
+                  "distribution_amount": "2.33",
+                  "currency": "USD"
+                }
+              }
+            ]
+          }
+        ],
+        "market_rule": [
+          {
+            "why": "currency came from a bare-symbol US default, not a stated currency",
+            "evidence_ids": [
+              "39282867e388cb60:currency:1683"
+            ]
+          }
+        ]
+      },
+      "attempts": 19,
+      "attempt_outcomes": {
+        "SKIPPED_DEAD_END": 1,
+        "CACHED": 16,
+        "OK": 1,
+        "NO_FIELD_EVIDENCE": 1
+      },
+      "replay_corpus_gaps": [],
+      "replay_corpus_gap_note": "",
+      "appropriateness": "unlabelled",
+      "appropriateness_note": "no human sign-off exists for real cases; a block cannot be called correct or incorrect from code alone",
+      "probe_version": "p0-observational"
+    },
+    {
+      "case_id": "IBM-2026-11-10",
+      "ticker": "IBM",
+      "route": "v1-playbook",
+      "status": "VERIFIED",
+      "reason_codes": [
+        "ALL_FIELDS_EVIDENCED"
+      ],
+      "missing_fields": [],
+      "primary_cause": null,
+      "secondary_causes": [
+        "market_rule"
+      ],
+      "causes": {
+        "market_rule": [
+          {
+            "why": "currency came from a bare-symbol US default, not a stated currency",
+            "evidence_ids": [
+              "28c42dce8427a215:currency:170338"
+            ]
+          }
+        ]
+      },
+      "attempts": 10,
+      "attempt_outcomes": {
+        "SKIPPED_DEAD_END": 1,
+        "CACHED": 7,
+        "SKIPPED_SUFFICIENT": 1,
+        "NO_FIELD_EVIDENCE": 1
+      },
+      "replay_corpus_gaps": [],
+      "replay_corpus_gap_note": "",
+      "appropriateness": "unlabelled",
+      "appropriateness_note": "no human sign-off exists for real cases; a block cannot be called correct or incorrect from code alone",
+      "probe_version": "p0-observational"
+    },
+    {
+      "case_id": "AVGO-2026-09-21",
+      "ticker": "AVGO",
+      "route": "v1-playbook",
+      "status": "VERIFIED",
+      "reason_codes": [
+        "ALL_FIELDS_EVIDENCED"
+      ],
+      "missing_fields": [],
+      "primary_cause": null,
+      "secondary_causes": [
+        "market_rule"
+      ],
+      "causes": {
+        "market_rule": [
+          {
+            "why": "currency came from a bare-symbol US default, not a stated currency",
+            "evidence_ids": [
+              "211970a693542073:currency:72453"
+            ]
+          }
+        ]
+      },
+      "attempts": 8,
+      "attempt_outcomes": {
+        "SKIPPED_DEAD_END": 1,
+        "CACHED": 5,
+        "SKIPPED_SUFFICIENT": 1,
+        "NO_FIELD_EVIDENCE": 1
+      },
+      "replay_corpus_gaps": [],
+      "replay_corpus_gap_note": "",
+      "appropriateness": "unlabelled",
+      "appropriateness_note": "no human sign-off exists for real cases; a block cannot be called correct or incorrect from code alone",
+      "probe_version": "p0-observational"
+    },
+    {
+      "case_id": "CSCO-2026-10-02",
+      "ticker": "CSCO",
+      "route": "v1-playbook",
+      "status": "VERIFIED",
+      "reason_codes": [
+        "ALL_FIELDS_EVIDENCED"
+      ],
+      "missing_fields": [],
+      "primary_cause": null,
+      "secondary_causes": [
+        "market_rule"
+      ],
+      "causes": {
+        "market_rule": [
+          {
+            "why": "currency came from a bare-symbol US default, not a stated currency",
+            "evidence_ids": [
+              "b34fa372f18cbd54:currency:252447"
+            ]
+          }
+        ]
+      },
+      "attempts": 10,
+      "attempt_outcomes": {
+        "SKIPPED_DEAD_END": 1,
+        "CACHED": 7,
+        "SKIPPED_SUFFICIENT": 1,
+        "OK": 1
+      },
+      "replay_corpus_gaps": [],
+      "replay_corpus_gap_note": "",
+      "appropriateness": "unlabelled",
+      "appropriateness_note": "no human sign-off exists for real cases; a block cannot be called correct or incorrect from code alone",
+      "probe_version": "p0-observational"
+    },
+    {
+      "case_id": "ADP-2026-09-11",
+      "ticker": "ADP",
+      "route": "v1-playbook",
+      "status": "BLOCKED",
+      "reason_codes": [
+        "EVENT_IDENTITY_UNMATCHED",
+        "FIELD_MISSING",
+        "NON_CRITICAL_MISSING"
+      ],
+      "missing_fields": [
+        "ex_date",
+        "record_date",
+        "pay_date"
+      ],
+      "primary_cause": "discovery",
+      "secondary_causes": [
+        "content_quality",
+        "event_match"
+      ],
+      "causes": {
+        "content_quality": [
+          {
+            "why": "fetched page is a shell, error page or near-empty",
+            "docs": [
+              {
+                "doc_id": "afc4b3dfa1f1db5b",
+                "url": "https://investors.adp.com/",
+                "signals": [
+                  "template_shell"
+                ]
+              },
+              {
+                "doc_id": "caa71c5bed43db02",
+                "url": "https://investors.adp.com/events-and-presentations/investor-day-2025/default.aspx",
+                "signals": [
+                  "template_shell"
+                ]
+              }
+            ]
+          }
+        ],
+        "discovery": [
+          {
+            "why": "no document describing this event was retrieved",
+            "missing": [
+              "ex_date",
+              "record_date",
+              "pay_date"
+            ],
+            "wrong_event_docs": [],
+            "amount_only_channel": true
+          },
+          {
+            "why": "only an amount-only channel answered; the declaration itself was never read",
+            "corroboration_only_docs": [
+              "https://data.sec.gov/api/xbrl/companyconcept/CIK0000008670/us-gaap/CommonStockDividendsPerShareDeclared.json"
+            ],
+            "missing": [
+              "ex_date",
+              "record_date",
+              "pay_date"
+            ]
+          }
+        ],
+        "event_match": [
+          {
+            "why": "date anchoring rejected the retrieved documents",
+            "unmatched_docs": [],
+            "wrong_event_docs": []
+          }
+        ]
+      },
+      "attempts": 16,
+      "attempt_outcomes": {
+        "SKIPPED_DEAD_END": 1,
+        "CACHED": 13,
+        "OK": 2
+      },
+      "replay_corpus_gaps": [],
+      "replay_corpus_gap_note": "",
+      "appropriateness": "unlabelled",
+      "appropriateness_note": "no human sign-off exists for real cases; a block cannot be called correct or incorrect from code alone",
+      "probe_version": "p0-observational"
+    },
+    {
+      "case_id": "AFL-2026-11-18",
+      "ticker": "AFL",
+      "route": "v1-playbook",
+      "status": "VERIFIED",
+      "reason_codes": [
+        "ALL_FIELDS_EVIDENCED"
+      ],
+      "missing_fields": [],
+      "primary_cause": null,
+      "secondary_causes": [
+        "market_rule"
+      ],
+      "causes": {
+        "market_rule": [
+          {
+            "why": "currency came from a bare-symbol US default, not a stated currency",
+            "evidence_ids": [
+              "8fb8cf67f32a74a4:currency:457120"
+            ]
+          }
+        ]
+      },
+      "attempts": 7,
+      "attempt_outcomes": {
+        "SKIPPED_DEAD_END": 1,
+        "CACHED": 4,
+        "SKIPPED_SUFFICIENT": 1,
+        "NO_FIELD_EVIDENCE": 1
+      },
+      "replay_corpus_gaps": [],
+      "replay_corpus_gap_note": "",
+      "appropriateness": "unlabelled",
+      "appropriateness_note": "no human sign-off exists for real cases; a block cannot be called correct or incorrect from code alone",
+      "probe_version": "p0-observational"
+    },
+    {
+      "case_id": "DUK-2026-11-13",
+      "ticker": "DUK",
+      "route": "v1-playbook",
+      "status": "BLOCKED",
+      "reason_codes": [
+        "EVENT_TYPE_CONFLICT"
+      ],
+      "missing_fields": [],
+      "primary_cause": "market_rule",
+      "secondary_causes": [
+        "content_quality"
+      ],
+      "causes": {
+        "content_quality": [
+          {
+            "why": "fetched page is a shell, error page or near-empty",
+            "docs": [
+              {
+                "doc_id": "07ae7f4375ea4ea2",
+                "url": "https://investors.duke-energy.com/",
+                "signals": [
+                  "template_shell"
+                ]
+              },
+              {
+                "doc_id": "2ebd3e1736ef05bf",
+                "url": "https://investors.duke-energy.com/stock-info/dividend-history/default.aspx",
+                "signals": [
+                  "template_shell"
+                ]
+              }
+            ]
+          }
+        ],
+        "market_rule": [
+          {
+            "why": "currency came from a bare-symbol US default, not a stated currency",
+            "evidence_ids": [
+              "2ebd3e1736ef05bf:currency:1631"
+            ]
+          },
+          {
+            "why": "event composition outside the supported US cash-dividend shape",
+            "event_flags": [
+              "STOCK_DISTRIBUTION"
+            ],
+            "event_shapes": [],
+            "note": "refusal is the designed behaviour; not a defect by itself"
+          }
+        ]
+      },
+      "attempts": 21,
+      "attempt_outcomes": {
+        "SKIPPED_DEAD_END": 1,
+        "CACHED": 18,
+        "OK": 1,
+        "NO_FIELD_EVIDENCE": 1
+      },
+      "replay_corpus_gaps": [],
+      "replay_corpus_gap_note": "",
+      "appropriateness": "unlabelled",
+      "appropriateness_note": "no human sign-off exists for real cases; a block cannot be called correct or incorrect from code alone",
+      "probe_version": "p0-observational"
+    },
+    {
+      "case_id": "EMR-2026-11-13",
+      "ticker": "EMR",
+      "route": "v1-playbook",
+      "status": "VERIFIED",
+      "reason_codes": [
+        "ALL_FIELDS_EVIDENCED"
+      ],
+      "missing_fields": [],
+      "primary_cause": null,
+      "secondary_causes": [
+        "event_match",
+        "market_rule"
+      ],
+      "causes": {
+        "event_match": [
+          {
+            "why": "date anchoring rejected the retrieved documents",
+            "unmatched_docs": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/32604/000003260426000054/emr-20260930.htm",
+                "why": "record_date differs by 44 days"
+              }
+            ],
+            "wrong_event_docs": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/32604/000003260426000054/emr-20260930.htm",
+                "fields": {
+                  "record_date": "2026-09-30"
+                }
+              }
+            ]
+          }
+        ],
+        "market_rule": [
+          {
+            "why": "currency came from a bare-symbol US default, not a stated currency",
+            "evidence_ids": [
+              "9eb16ec9eef83423:currency:324"
+            ]
+          }
+        ]
+      },
+      "attempts": 21,
+      "attempt_outcomes": {
+        "SKIPPED_DEAD_END": 1,
+        "CACHED": 17,
+        "SKIPPED_SUFFICIENT": 1,
+        "NO_FIELD_EVIDENCE": 2
+      },
+      "replay_corpus_gaps": [],
+      "replay_corpus_gap_note": "",
+      "appropriateness": "unlabelled",
+      "appropriateness_note": "no human sign-off exists for real cases; a block cannot be called correct or incorrect from code alone",
+      "probe_version": "p0-observational"
+    },
+    {
+      "case_id": "HSY-2026-11-16",
+      "ticker": "HSY",
+      "route": "v1-playbook",
+      "status": "BLOCKED",
+      "reason_codes": [
+        "EVENT_IDENTITY_UNMATCHED",
+        "FIELD_MISSING",
+        "NON_CRITICAL_MISSING"
+      ],
+      "missing_fields": [
+        "distribution_amount",
+        "currency",
+        "ex_date",
+        "record_date",
+        "pay_date"
+      ],
+      "primary_cause": "discovery",
+      "secondary_causes": [
+        "event_match"
+      ],
+      "causes": {
+        "discovery": [
+          {
+            "why": "only other-event documents were retrieved",
+            "missing": [
+              "distribution_amount",
+              "currency",
+              "ex_date",
+              "record_date",
+              "pay_date"
+            ],
+            "wrong_event_docs": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/47111/000162828026068136/hsy-20260927.htm",
+                "fields": {
+                  "pay_date": "2026-03-16",
+                  "record_date": "2026-02-17"
+                }
+              }
+            ],
+            "amount_only_channel": false
+          }
+        ],
+        "event_match": [
+          {
+            "why": "date anchoring rejected the retrieved documents",
+            "unmatched_docs": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/47111/000162828026068136/hsy-20260927.htm",
+                "why": "record_date differs by 272 days"
+              }
+            ],
+            "wrong_event_docs": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/47111/000162828026068136/hsy-20260927.htm",
+                "fields": {
+                  "pay_date": "2026-03-16",
+                  "record_date": "2026-02-17"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "attempts": 20,
+      "attempt_outcomes": {
+        "SKIPPED_DEAD_END": 1,
+        "CACHED": 16,
+        "OK": 1,
+        "NO_SNAPSHOT": 1,
+        "NO_FIELD_EVIDENCE": 1
+      },
+      "replay_corpus_gaps": [
+        {
+          "seq": 18,
+          "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000047111/us-gaap/CommonStockDividendsPerShareDeclared.json"
+        }
+      ],
+      "replay_corpus_gap_note": "NO_SNAPSHOT means this experiment never warmed that URL; it is not evidence about the live site",
+      "appropriateness": "unlabelled",
+      "appropriateness_note": "no human sign-off exists for real cases; a block cannot be called correct or incorrect from code alone",
+      "probe_version": "p0-observational"
+    },
+    {
+      "case_id": "ITW-2026-09-30",
+      "ticker": "ITW",
+      "route": "v1-playbook",
+      "status": "BLOCKED",
+      "reason_codes": [
+        "EVENT_IDENTITY_UNMATCHED",
+        "FIELD_MISSING",
+        "NON_CRITICAL_MISSING"
+      ],
+      "missing_fields": [
+        "ex_date",
+        "record_date",
+        "pay_date"
+      ],
+      "primary_cause": "discovery",
+      "secondary_causes": [
+        "content_quality",
+        "event_match"
+      ],
+      "causes": {
+        "content_quality": [
+          {
+            "why": "fetched page is a shell, error page or near-empty",
+            "docs": [
+              {
+                "doc_id": "7d3bd643f4150004",
+                "url": "https://investor.itw.com/",
+                "signals": [
+                  "template_shell"
+                ]
+              },
+              {
+                "doc_id": "14e78c27e04724dd",
+                "url": "https://investor.itw.com/stock-info/dividend-history/default.aspx",
+                "signals": [
+                  "template_shell"
+                ]
+              }
+            ]
+          }
+        ],
+        "discovery": [
+          {
+            "why": "no document describing this event was retrieved",
+            "missing": [
+              "ex_date",
+              "record_date",
+              "pay_date"
+            ],
+            "wrong_event_docs": [],
+            "amount_only_channel": true
+          },
+          {
+            "why": "only an amount-only channel answered; the declaration itself was never read",
+            "corroboration_only_docs": [
+              "https://data.sec.gov/api/xbrl/companyconcept/CIK0000049826/us-gaap/CommonStockDividendsPerShareDeclared.json"
+            ],
+            "missing": [
+              "ex_date",
+              "record_date",
+              "pay_date"
+            ]
+          }
+        ],
+        "event_match": [
+          {
+            "why": "date anchoring rejected the retrieved documents",
+            "unmatched_docs": [],
+            "wrong_event_docs": []
+          }
+        ]
+      },
+      "attempts": 17,
+      "attempt_outcomes": {
+        "SKIPPED_DEAD_END": 1,
+        "CACHED": 14,
+        "OK": 2
+      },
+      "replay_corpus_gaps": [],
+      "replay_corpus_gap_note": "",
+      "appropriateness": "unlabelled",
+      "appropriateness_note": "no human sign-off exists for real cases; a block cannot be called correct or incorrect from code alone",
+      "probe_version": "p0-observational"
+    },
+    {
+      "case_id": "NUE-2026-09-30",
+      "ticker": "NUE",
+      "route": "v1-playbook",
+      "status": "VERIFIED",
+      "reason_codes": [
+        "ALL_FIELDS_EVIDENCED"
+      ],
+      "missing_fields": [],
+      "primary_cause": null,
+      "secondary_causes": [
+        "event_match",
+        "market_rule"
+      ],
+      "causes": {
+        "event_match": [
+          {
+            "why": "date anchoring rejected the retrieved documents",
+            "unmatched_docs": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/73309/000119312526345891/nue-20260704.htm",
+                "why": "record_date differs by 92 days"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/73309/000119312526318190/d468854dex991.htm",
+                "why": "record_date differs by 92 days"
+              }
+            ],
+            "wrong_event_docs": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/73309/000119312526345891/nue-20260704.htm",
+                "fields": {
+                  "distribution_amount": "0.56",
+                  "currency": "USD",
+                  "pay_date": "2026-08-11",
+                  "record_date": "2026-06-30"
+                }
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/73309/000119312526318190/d468854dex991.htm",
+                "fields": {
+                  "distribution_amount": "0.56",
+                  "currency": "USD",
+                  "pay_date": "2026-08-11",
+                  "record_date": "2026-06-30"
+                }
+              }
+            ]
+          }
+        ],
+        "market_rule": [
+          {
+            "why": "currency came from a bare-symbol US default, not a stated currency",
+            "evidence_ids": [
+              "bf21ce3c9a9c8216:currency:4607"
+            ]
+          }
+        ]
+      },
+      "attempts": 13,
+      "attempt_outcomes": {
+        "SKIPPED_DEAD_END": 1,
+        "CACHED": 9,
+        "OK": 2,
+        "SKIPPED_SUFFICIENT": 1
+      },
+      "replay_corpus_gaps": [],
+      "replay_corpus_gap_note": "",
+      "appropriateness": "unlabelled",
+      "appropriateness_note": "no human sign-off exists for real cases; a block cannot be called correct or incorrect from code alone",
+      "probe_version": "p0-observational"
+    },
+    {
+      "case_id": "PAYX-2026-10-26",
+      "ticker": "PAYX",
+      "route": "v1-playbook",
+      "status": "VERIFIED",
+      "reason_codes": [
+        "ALL_FIELDS_EVIDENCED"
+      ],
+      "missing_fields": [],
+      "primary_cause": null,
+      "secondary_causes": [
+        "event_match",
+        "market_rule"
+      ],
+      "causes": {
+        "event_match": [
+          {
+            "why": "date anchoring rejected the retrieved documents",
+            "unmatched_docs": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/723531/000072353126000006/payx-20260831.htm",
+                "why": "pay_date differs by 839 days"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/723531/000072353126000004/payx-ex99_1.htm",
+                "why": "no shared date anchor"
+              }
+            ],
+            "wrong_event_docs": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/723531/000072353126000006/payx-20260831.htm",
+                "fields": {
+                  "pay_date": "2029-03-13"
+                }
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/723531/000072353126000004/payx-ex99_1.htm",
+                "fields": {
+                  "distribution_amount": "1.19",
+                  "currency": "USD"
+                }
+              }
+            ]
+          }
+        ],
+        "market_rule": [
+          {
+            "why": "currency came from a bare-symbol US default, not a stated currency",
+            "evidence_ids": [
+              "6855c031ba18ab1c:currency:1020"
+            ]
+          }
+        ]
+      },
+      "attempts": 19,
+      "attempt_outcomes": {
+        "SKIPPED_DEAD_END": 1,
+        "CACHED": 15,
+        "OK": 1,
+        "NO_FIELD_EVIDENCE": 2
+      },
+      "replay_corpus_gaps": [],
+      "replay_corpus_gap_note": "",
+      "appropriateness": "unlabelled",
+      "appropriateness_note": "no human sign-off exists for real cases; a block cannot be called correct or incorrect from code alone",
+      "probe_version": "p0-observational"
+    },
+    {
+      "case_id": "SYY-2026-10-02",
+      "ticker": "SYY",
+      "route": "v1-playbook",
+      "status": "BLOCKED",
+      "reason_codes": [
+        "EVENT_TYPE_CONFLICT",
+        "CONFLICTING_EVIDENCE"
+      ],
+      "missing_fields": [],
+      "primary_cause": "evidence_conflict",
+      "secondary_causes": [
+        "market_rule"
+      ],
+      "causes": {
+        "evidence_conflict": [
+          {
+            "why": "evidenced values disagree",
+            "reasons": [
+              "CONFLICTING_EVIDENCE"
+            ],
+            "conflict_fields": [
+              "ex_date"
+            ],
+            "resolutions": []
+          }
+        ],
+        "market_rule": [
+          {
+            "why": "currency came from a bare-symbol US default, not a stated currency",
+            "evidence_ids": [
+              "5535e2497f709a2e:currency:2814"
+            ]
+          },
+          {
+            "why": "event composition outside the supported US cash-dividend shape",
+            "event_flags": [
+              "STOCK_DISTRIBUTION"
+            ],
+            "event_shapes": [],
+            "note": "refusal is the designed behaviour; not a defect by itself"
+          }
+        ]
+      },
+      "attempts": 21,
+      "attempt_outcomes": {
+        "SKIPPED_DEAD_END": 1,
+        "CACHED": 18,
+        "OK": 1,
+        "NO_FIELD_EVIDENCE": 1
+      },
+      "replay_corpus_gaps": [],
+      "replay_corpus_gap_note": "",
+      "appropriateness": "unlabelled",
+      "appropriateness_note": "no human sign-off exists for real cases; a block cannot be called correct or incorrect from code alone",
+      "probe_version": "p0-observational"
+    }
+  ],
+  "interpretation_limits": [
+    "counts describe where the pipeline stopped, not how often it was wrong",
+    "no human labels exist, so precision/recall cannot be computed here",
+    "the 23 real cases were all exposed to rule tuning; they are regression, not holdout"
+  ]
+}

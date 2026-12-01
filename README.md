@@ -14,7 +14,12 @@ harness.
 
 ## 0. Current State (the only authoritative summary)
 
-**v3.2 · 2026-11-30 · 91 cases / 841 snapshots / 180 unit tests / sentinel PASS**
+**v3.2 · 2026-11-30 · 91 cases / 841 snapshots / 268 unit tests / sentinel PASS**
+
+The 268 tests are 180 frozen-pipeline tests plus 88 added by the P1/P2 handoff work
+(`tests/test_content.py`, `tests/test_ai_shadow.py`). The measured metrics below
+are unchanged: the new capabilities are off by default and the frozen route
+reproduces exactly. See `implementation_handoff/04_IMPLEMENTATION_LOG.md`.
 
 This section is the project's **only** statement of the current level. The design
 notes from §10 onward were written during earlier rounds; every number in them is a **round-specific** figure and does not describe the present
@@ -471,7 +476,9 @@ python3 cli.py sentinel-check                        # mandatory after any patte
 python3 cli.py robots                                # per-host policy state and allow/deny
 python3 cli.py consistency                           # verify README §0 against the report
 python3 cli.py freeze --tag v3.2                     # pin code/data/metric hashes
-python3 -m unittest discover -s tests -q             # 180 unit tests, no network
+python3 -m unittest discover -s tests -q             # 268 unit tests, no network
+python3 cli.py hybrid-baseline --run-id r0-20261201  # P0 baseline, taxonomy, review packets
+python3 cli.py hybrid-eval --run-id r0-20261201      # R0/R1/H1 over the replay corpus
 python3 tools/build_dashboard.py                     # rebuild the self-contained dashboard
 ```
 

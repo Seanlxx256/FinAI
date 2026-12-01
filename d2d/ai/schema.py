@@ -1,0 +1,188 @@
+"""Strict output schema plus the grounding gate that makes a quote mean something.
+
+A verbatim quote proves the characters exist. It does not prove the field is
+right. So every field is checked three ways:
+
+1. shape   - known keys only, enums closed, missing fields must be null;
+2. location- chunk_id must be one we actually sent, span must lie inside it, and
+             the quote must equal those exact characters;
+3. support - the value must be derivable from its own quote: an amount's digits
+             must appear in it, a date must parse out of it.
+
+Anything else is rejected with a named reason. Nothing is repaired, coerced or
+"best-effort" parsed, because a silently corrected model output is indistinguishable
+from a fabricated one.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from datetime import date
+from decimal import Decimal, InvalidOperation
+
+from ..textutil import parse_date, date_window
+from . import SCHEMA_VERSION
+
+TOP_KEYS = {"schema_version", "events"}
+EVENT_KEYS = {"security_reference", "event_component", "declaration_status",
+              "amount_raw", "currency_raw", "per_share_unit", "gross_or_net",
+              "date_roles", "ambiguities", "doc_id"}
+DATE_ROLES = {"ex_date", "record_date", "pay_date", "declaration_date"}
+COMPONENTS = {"regular", "special", "supplemental", "unknown"}
+DECL_STATUS = {"declared", "proposed", "approved", "announced", "unknown"}
+GROSS_NET = {"gross", "net", "unknown"}
+FIELD_KEYS = {"value", "quote", "chunk_id", "span"}
+
+_NUM_RX = re.compile(r"\d[\d,]*(?:\.\d+)?")
+
+
+class SchemaError(Exception):
+    pass
+
+
+def _norm_number(s: str) -> Decimal | None:
+    try:
+        return Decimal(str(s).replace(",", "").strip())
+    except (InvalidOperation, ValueError):
+        return None
+
+
+def _check_field(name: str, obj, chunks: dict[str, dict], errors: list[str]) -> dict | None:
+    if obj is None:
+        return None
+    if not isinstance(obj, dict):
+        errors.append(f"{name}: not an object")
+        return None
+    extra = set(obj) - FIELD_KEYS
+    if extra:
+        errors.append(f"{name}: unknown keys {sorted(extra)}")
+    missing = FIELD_KEYS - set(obj)
+    if missing:
+        errors.append(f"{name}: missing keys {sorted(missing)}")
+        return None
+    cid = obj["chunk_id"]
+    if cid not in chunks:
+        errors.append(f"{name}: chunk_id {cid!r} was never sent to the model")
+        return None
+    ch = chunks[cid]
+    span = obj["span"]
+    if (not isinstance(span, (list, tuple)) or len(span) != 2
+            or not all(isinstance(x, int) for x in span)):
+        errors.append(f"{name}: span must be two integers")
+        return None
+    a, b = span
+    if not (0 <= a < b <= len(ch["text"])):
+        errors.append(f"{name}: span {span} outside chunk of length {len(ch['text'])}")
+        return None
+    actual = ch["text"][a:b]
+    if obj["quote"] != actual:
+        errors.append(f"{name}: quote does not match the document characters at {span}")
+        return None
+    if not str(obj["quote"]).strip():
+        errors.append(f"{name}: empty quote")
+        return None
+    return {"value": obj["value"], "quote": obj["quote"], "chunk_id": cid,
+            "span": [ch["start"] + a, ch["start"] + b]}
+
+
+def _check_amount(obj, chunks, errors) -> dict | None:
+    f = _check_field("amount_raw", obj, chunks, errors)
+    if f is None:
+        return None
+    dec = _norm_number(f["value"])
+    if dec is None or dec <= 0:
+        errors.append("amount_raw: value is not a positive decimal")
+        return None
+    quoted = {_norm_number(m.group(0)) for m in _NUM_RX.finditer(f["quote"])}
+    if dec not in quoted:
+        errors.append("amount_raw: value does not appear in its own quote (rewritten number)")
+        return None
+    f["decimal"] = dec
+    return f
+
+
+def _check_date(role: str, obj, chunks, errors) -> dict | None:
+    f = _check_field(f"date_roles.{role}", obj, chunks, errors)
+    if f is None:
+        return None
+    try:
+        d = date.fromisoformat(str(f["value"]))
+    except ValueError:
+        errors.append(f"date_roles.{role}: value is not an ISO date")
+        return None
+    found = {x[0] for x in date_window(f["quote"])}
+    if d not in found:
+        errors.append(f"date_roles.{role}: date does not parse out of its own quote")
+        return None
+    f["date"] = d
+    return f
+
+
+def validate(payload, chunks: dict[str, dict], *, expected_doc_id: str = "") -> dict:
+    """Returns {ok, errors, events}. Never raises on model output."""
+    errors: list[str] = []
+    if isinstance(payload, str):
+        try:
+            payload = json.loads(payload)
+        except json.JSONDecodeError as exc:
+            return {"ok": False, "errors": [f"invalid_json: {exc.msg}"], "events": []}
+    if not isinstance(payload, dict):
+        return {"ok": False, "errors": ["output is not a JSON object"], "events": []}
+    extra = set(payload) - TOP_KEYS
+    if extra:
+        errors.append(f"unknown top-level keys {sorted(extra)}")
+    if payload.get("schema_version") != SCHEMA_VERSION:
+        errors.append(f"schema_version must be {SCHEMA_VERSION!r}")
+    raw_events = payload.get("events")
+    if not isinstance(raw_events, list):
+        errors.append("events must be a list")
+        return {"ok": False, "errors": errors, "events": []}
+
+    events = []
+    for i, ev in enumerate(raw_events):
+        pre = len(errors)
+        if not isinstance(ev, dict):
+            errors.append(f"events[{i}]: not an object")
+            continue
+        unknown = set(ev) - EVENT_KEYS
+        if unknown:
+            errors.append(f"events[{i}]: unknown keys {sorted(unknown)}")
+        absent = EVENT_KEYS - set(ev)
+        if absent:
+            errors.append(f"events[{i}]: missing keys {sorted(absent)}")
+            continue
+        if expected_doc_id and ev["doc_id"] != expected_doc_id:
+            errors.append(f"events[{i}]: doc_id does not match the document sent")
+        if ev["event_component"] not in COMPONENTS:
+            errors.append(f"events[{i}]: event_component not in {sorted(COMPONENTS)}")
+        if ev["declaration_status"] not in DECL_STATUS:
+            errors.append(f"events[{i}]: declaration_status not in {sorted(DECL_STATUS)}")
+        if ev["gross_or_net"] not in GROSS_NET:
+            errors.append(f"events[{i}]: gross_or_net not in {sorted(GROSS_NET)}")
+        if not isinstance(ev["ambiguities"], list):
+            errors.append(f"events[{i}]: ambiguities must be a list")
+        roles = ev["date_roles"]
+        if not isinstance(roles, dict) or set(roles) - DATE_ROLES:
+            errors.append(f"events[{i}]: date_roles keys must be a subset of {sorted(DATE_ROLES)}")
+            roles = {}
+        amount = _check_amount(ev["amount_raw"], chunks, errors)
+        currency = _check_field("currency_raw", ev["currency_raw"], chunks, errors)
+        unit = _check_field("per_share_unit", ev["per_share_unit"], chunks, errors)
+        sec = _check_field("security_reference", ev["security_reference"], chunks, errors)
+        dates = {}
+        for role in DATE_ROLES:
+            if role in roles:
+                d = _check_date(role, roles[role], chunks, errors)
+                if d:
+                    dates[role] = d
+        if len(errors) > pre:
+            continue
+        events.append({"doc_id": ev["doc_id"], "event_component": ev["event_component"],
+                       "declaration_status": ev["declaration_status"],
+                       "gross_or_net": ev["gross_or_net"],
+                       "ambiguities": list(ev["ambiguities"]),
+                       "amount_raw": amount, "currency_raw": currency,
+                       "per_share_unit": unit, "security_reference": sec,
+                       "date_roles": dates})
+    return {"ok": not errors, "errors": errors, "events": events}

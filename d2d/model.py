@@ -59,6 +59,10 @@ class Outcome(str, Enum):
     SKIPPED_SUFFICIENT = "SKIPPED_SUFFICIENT"
     SECURITY_MISMATCH = "SECURITY_MISMATCH"
     NO_SNAPSHOT = "NO_SNAPSHOT"
+    # A local decision about remembered failure, not a request to any site.
+    # Excluded from retrieval-attempt counts for the same reason as the other
+    # local skips: it must not make a policy look cheaper or dearer than it is.
+    MEMORY_CHECK = "MEMORY_CHECK"
 
 
 class Reason(str, Enum):
@@ -153,6 +157,16 @@ class SourceDocument:
     items: str = ""                       # 8-K item codes: 2.02/7.01 => furnished
     accession: str = ""
     is_synthetic: bool = False            # constructed perturbation, never real
+    # --- P1 content diagnostics. Empty unless the parse layer is enabled, so a
+    # run with the layer off produces exactly the record it always produced.
+    content_quality: str = ""             # ok / js_shell / error_page / parse_failed ...
+    quality_reasons: list[str] = field(default_factory=list)
+    parser_version: str = ""
+    encoding: str = ""
+    encoding_basis: str = ""
+    content_encoding_applied: str = ""
+    page_spans: list[dict] = field(default_factory=list)
+    table_count: int = 0
 
     @staticmethod
     def make_id(url: str, raw: bytes) -> str:

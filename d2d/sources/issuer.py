@@ -32,6 +32,10 @@ _BAD = ("javascript:", "mailto:", "#", ".pdf", ".zip", "twitter", "linkedin",
         "facebook", "youtube", "instagram", "privacy", "cookie", "terms",
         "careers", "contact-us", "sitemap", "login", "subscribe",
         "{{", "}}", "%7b%7b")
+# P1: a PDF is a document, not a dead end. Excluding it by extension threw away
+# entire issuer archives. The exclusion stays in the default profile so the frozen
+# route is unchanged; the parse-enabled route drops only this one entry.
+_PDF_EXCLUSION = ".pdf"
 
 
 def load_registry(path: Path) -> dict[str, dict]:
@@ -67,7 +71,8 @@ def link_date(url: str, label: str = "") -> date | None:
 
 
 def rank_links(home_url: str, raw_html: str, limit: int = 3,
-               anchor: dict | None = None) -> list[tuple[int, str, str]]:
+               anchor: dict | None = None,
+               allow_pdf: bool = False) -> list[tuple[int, str, str]]:
     """Score candidate IR links deterministically. Returns (score, url, label).
 
     With `anchor`, links are also scored on DATE PROXIMITY to the event. Without
@@ -75,12 +80,16 @@ def rank_links(home_url: str, raw_html: str, limit: int = 3,
     declaration was missed: the homepage's top link was the November release,
     describing a different quarter entirely. Keyword relevance cannot tell two
     dividend releases apart; their dates can.
+
+    `allow_pdf` keeps PDF candidates in the ranking. It changes discovery only;
+    scoring is untouched, so a PDF competes on the same terms as an HTML page.
     """
+    bad = tuple(b for b in _BAD if not (allow_pdf and b == _PDF_EXCLUSION))
     seen: dict[str, tuple[int, str]] = {}
     for href, label in _LINK_RX.findall(raw_html):
         h = href.strip()
         low = h.lower()
-        if any(b in low for b in _BAD):
+        if any(b in low for b in bad):
             continue
         url = urljoin(home_url, h)
         parts = urlsplit(url)
@@ -135,14 +144,17 @@ class IssuerAdapter:
     def explore(self, ticker: str, name: str | None, *, top_k: int = 3,
                 known_dead: set[str] | None = None, anchor: dict | None = None,
                 productive: list[str] | None = None,
-                date_aware: bool = False) -> tuple[list[SourceDocument], list[RawExtraction], dict]:
+                date_aware: bool = False,
+                allow_pdf: bool = False,
+                memory_aware: bool = False) -> tuple[list[SourceDocument], list[RawExtraction], dict]:
         """Homepage crawl. Records dead paths so later runs can skip them.
 
         A page that carries distribution content but defeats our extractor is
         recorded as an extraction gap, NOT as a dead path -- it stays revisitable.
         """
         info = {"strategy": "explore", "home": "", "candidates": 0,
-                "dead_paths": [], "extraction_gaps": [], "productive_url": ""}
+                "dead_paths": [], "extraction_gaps": [], "productive_url": "",
+                "observations": []}
         home = self.home(ticker)
         info["home"] = home
         if not home:
@@ -153,11 +165,16 @@ class IssuerAdapter:
         docs = [doc]
         if not doc.ok:
             info["dead_paths"].append(home)
+            if memory_aware:
+                info["observations"].append(self._observe(home, doc, has_content=False,
+                                                          extracted=False))
             return docs, [], info
 
         links = rank_links(home, self._raw(doc), limit=top_k * 3,
-                           anchor=anchor if date_aware else None)
+                           anchor=anchor if date_aware else None,
+                           allow_pdf=allow_pdf)
         info["candidates"] = len(links)
+        info["pdf_candidates"] = sum(1 for _s, u, _t in links if u.lower().endswith(".pdf"))
         dead = set(known_dead or ())
         # Paths that produced evidence before go first: that is the reusable
         # recipe the playbook is supposed to distil.
@@ -174,8 +191,12 @@ class IssuerAdapter:
             docs.append(d)
             if not d.ok:
                 info["dead_paths"].append(url)
+                if memory_aware:
+                    info["observations"].append(self._observe(url, d, False, False))
                 continue
             if not mentions_security(d.text, name, ticker):
+                if memory_aware:
+                    info["observations"].append(self._observe(url, d, False, False))
                 continue
             ex = extract_from_document(d, anchor)
             if ex:
@@ -184,6 +205,8 @@ class IssuerAdapter:
                 break
             if has_distribution_content(d.text):
                 info["extraction_gaps"].append(url)
+                if memory_aware:
+                    info["observations"].append(self._observe(url, d, True, False))
             else:
                 # Distinguish "site is dead" from "site renders client-side".
                 # Recording a JS shell as a dead path teaches the playbook to
@@ -200,7 +223,20 @@ class IssuerAdapter:
                     info.setdefault("js_shell_paths", []).append(url)
                 else:
                     info["dead_paths"].append(url)
+                if memory_aware:
+                    info["observations"].append(self._observe(url, d, False, False))
         return docs, found, info
+
+    @staticmethod
+    def _observe(url: str, doc: SourceDocument, has_content: bool, extracted: bool) -> dict:
+        from ..memory import classify_failure, observe
+        ftype = classify_failure(
+            ok=doc.ok, http_status=doc.http_status, error=doc.error or "",
+            quality_status=doc.content_quality or "", has_content=has_content,
+            extracted=extracted)
+        reason = (doc.error or "; ".join(doc.quality_reasons)
+                  or f"quality={doc.content_quality or 'unassessed'}")
+        return observe(url, ftype, reason).to_dict()
 
     def replay(self, ticker: str, name: str | None, pb: Playbook, anchor: dict | None = None) -> tuple[list[SourceDocument], list[RawExtraction], dict]:
         """Follow the recorded productive path directly."""

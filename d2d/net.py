@@ -84,18 +84,48 @@ class Recorder:
 
 class Fetcher:
     def __init__(self, cache_dir: Path, recorder: Recorder, mode: str = "live",
-                 max_age_hours: float = 24.0, timeout: float = 25.0):
+                 max_age_hours: float = 24.0, timeout: float = 25.0,
+                 content_parse: bool = False):
         self.cache_dir = Path(cache_dir)
         self.cache_dir.mkdir(parents=True, exist_ok=True)
         self.recorder = recorder
         self.mode = mode
         self.max_age_hours = max_age_hours
         self.timeout = timeout
+        # P1 opt-in. Off by default: the frozen route keeps the single-step
+        # UTF-8 decode it was measured with, so R0 stays byte-identical.
+        self.content_parse = content_parse
+        self.parse_records: list[dict] = []
         self._last_hit: dict[str, float] = {}
         self._denied: set[str] = set()
         # robots.txt is enforced here, at the single network entry point, so no
         # adapter can route around it. The policy cache sits beside the snapshots.
         self.robots = RobotsPolicy(self.cache_dir.parent / "robots", USER_AGENT)
+
+    # ---------------- P1 parse layer ----------------
+    def _apply_parse(self, doc: SourceDocument, raw: bytes | None, meta: dict) -> None:
+        """Derive text and quality from the immutable bytes, without touching them."""
+        from .content.parse import parse_document
+        if raw is None:
+            return
+        parsed = parse_document(
+            raw, url=doc.url, content_type=meta.get("content_type", ""),
+            content_encoding=meta.get("content_encoding", ""),
+            http_status=meta.get("http_status"),
+            legacy_sidecar="content_encoding" not in meta)
+        self.parse_records.append({k: v for k, v in parsed.items() if k != "text"})
+        doc.content_quality = parsed["quality_status"]
+        doc.quality_reasons = list(parsed["quality"]["reasons"])
+        doc.parser_version = parsed["parser_version"]
+        doc.encoding = parsed["encoding"] or ""
+        doc.encoding_basis = parsed["encoding_basis"] or ""
+        doc.content_encoding_applied = parsed["content_encoding_applied"] or ""
+        doc.page_spans = parsed["pages"]
+        doc.table_count = len(parsed["tables"])
+        # Only replace the text when the parse layer actually produced something.
+        # A PDF with no text layer must not silently erase the old behaviour.
+        if parsed["text"].strip():
+            doc.text = parsed["text"]
 
     # ---------------- cache helpers ----------------
     def _key(self, url: str) -> str:
@@ -124,6 +154,9 @@ class Fetcher:
             "url": url, "fetched_at": now_iso(), "http_status": status,
             "content_type": ctype, "sha256": hashlib.sha256(raw).hexdigest(),
             "bytes": len(raw),
+            # Recorded from P1 onward. Older sidecars lack it and the parse layer
+            # reports that as a limitation instead of assuming identity.
+            "content_encoding": getattr(self, "_last_content_encoding", "") or "",
         }
         meta_p.write_text(json.dumps(meta, indent=2))
         return meta
@@ -181,6 +214,8 @@ class Fetcher:
                                   int((time.monotonic() - t0) * 1000),
                                   meta["http_status"], f"snapshot age {age_h:.1f}h",
                                   from_cache=True)
+                if self.content_parse:
+                    self._apply_parse(doc, raw, meta)
                 return doc
 
         if self.mode == "replay":
@@ -221,13 +256,16 @@ class Fetcher:
         self.recorder.add(step, source_type.value, url, outcome, elapsed, status, err)
 
         text = self._decode(raw, ctype) if raw is not None else ""
-        return SourceDocument(
+        doc = SourceDocument(
             doc_id=SourceDocument.make_id(url, raw or b""), url=url,
             source_type=source_type, fetched_at=now_iso(), http_status=status,
             ok=bool(status and 200 <= status < 300),
             sha256=meta.get("sha256", ""), snapshot_path=str(self._paths(url)[0]) if meta else "",
             published_at=published_at, title=title, error=err, text=text,
             form=form, items=items, accession=accession)
+        if self.content_parse:
+            self._apply_parse(doc, raw, meta or {"content_type": ctype, "http_status": status})
+        return doc
 
     # ---------------- network ----------------
     def _network(self, url: str) -> tuple[bytes | None, int | None, str, str]:
@@ -252,6 +290,7 @@ class Fetcher:
             })
             try:
                 with urllib.request.urlopen(req, timeout=budget) as resp:
+                    self._last_content_encoding = resp.headers.get("Content-Encoding", "")
                     return (self._read_bounded(resp, budget), resp.status,
                             resp.headers.get("Content-Type", ""), "")
             except urllib.error.HTTPError as e:

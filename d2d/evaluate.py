@@ -78,7 +78,7 @@ def _covered(r: dict) -> bool:
     return all(f in have for f in REQUIRED_FIELDS)
 
 
-_SKIP_OUTCOMES = ("SKIPPED_DEAD_END", "SKIPPED_SUFFICIENT")
+_SKIP_OUTCOMES = ("SKIPPED_DEAD_END", "SKIPPED_SUFFICIENT", "MEMORY_CHECK")
 
 # ROBOTS_DISALLOWED is deliberately NOT in this tuple. The route did decide to
 # request that document; the compliance gate refused it locally. Excluding it
