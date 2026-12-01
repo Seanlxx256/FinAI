@@ -193,6 +193,13 @@ def _event(db, source_id, row, observed):
 
 
 def import_batch(db, batch):
+    with db:
+        db.execute("BEGIN IMMEDIATE")
+        return _import_batch(db, batch)
+
+
+def _import_batch(db, batch):
+    """Apply a batch inside the caller's open write transaction."""
     source_id = _required(batch, "source_id")
     role = _required(batch, "role")
     if role not in ("vendor", "official"):
@@ -203,36 +210,34 @@ def import_batch(db, batch):
     if not isinstance(rows, list):
         raise ValueError("events must be an array")
     digest = hashlib.sha256(_json(batch).encode()).hexdigest()
-    with db:
-        db.execute("BEGIN IMMEDIATE")
-        observed = _now()
-        db.execute("INSERT OR IGNORE INTO source(id,role,authorization_ref) VALUES (?,?,?)",
-                   (source_id, role, authorization))
-        source = db.execute("SELECT * FROM source WHERE id=?", (source_id,)).fetchone()
-        if (source["role"], source["authorization_ref"]) != (role, authorization):
-            raise ValueError("source role or authorization reference changed")
-        exists = db.execute("SELECT sha256 FROM import_batch WHERE source_id=? AND cursor=?",
-                            (source_id, cursor)).fetchone()
-        if exists:
-            if exists["sha256"] != digest:
-                raise ValueError("cursor already imported with different content")
-            return {"source_id": source_id, "cursor": cursor, "versions_added": 0,
-                    "revision_conflicts_added": 0, "already_imported": True}
-        if batch.get("previous_cursor") != source["cursor"]:
-            raise ValueError("previous_cursor does not match committed source cursor")
-        seen = set()
-        added = 0
-        conflicts = 0
-        for row in rows:
-            key = _required(row, "source_event_id")
-            if key in seen:
-                raise ValueError(f"duplicate event in batch: {key}")
-            seen.add(key)
-            result = _event(db, source_id, row, observed)
-            conflicts += result == "conflict"
-            added += result is True
-        db.execute("INSERT INTO import_batch VALUES (?,?,?,?)", (source_id, cursor, digest, observed))
-        db.execute("UPDATE source SET cursor=? WHERE id=?", (cursor, source_id))
+    observed = _now()
+    db.execute("INSERT OR IGNORE INTO source(id,role,authorization_ref) VALUES (?,?,?)",
+               (source_id, role, authorization))
+    source = db.execute("SELECT * FROM source WHERE id=?", (source_id,)).fetchone()
+    if (source["role"], source["authorization_ref"]) != (role, authorization):
+        raise ValueError("source role or authorization reference changed")
+    exists = db.execute("SELECT sha256 FROM import_batch WHERE source_id=? AND cursor=?",
+                        (source_id, cursor)).fetchone()
+    if exists:
+        if exists["sha256"] != digest:
+            raise ValueError("cursor already imported with different content")
+        return {"source_id": source_id, "cursor": cursor, "versions_added": 0,
+                "revision_conflicts_added": 0, "already_imported": True}
+    if batch.get("previous_cursor") != source["cursor"]:
+        raise ValueError("previous_cursor does not match committed source cursor")
+    seen = set()
+    added = 0
+    conflicts = 0
+    for row in rows:
+        key = _required(row, "source_event_id")
+        if key in seen:
+            raise ValueError(f"duplicate event in batch: {key}")
+        seen.add(key)
+        result = _event(db, source_id, row, observed)
+        conflicts += result == "conflict"
+        added += result is True
+    db.execute("INSERT INTO import_batch VALUES (?,?,?,?)", (source_id, cursor, digest, observed))
+    db.execute("UPDATE source SET cursor=? WHERE id=?", (cursor, source_id))
     return {"source_id": source_id, "cursor": cursor, "versions_added": added,
             "revision_conflicts_added": conflicts, "already_imported": False}
 

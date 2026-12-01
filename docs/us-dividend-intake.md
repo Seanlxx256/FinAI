@@ -118,6 +118,60 @@ timestamp. Use a registry and snapshots approved for the discovery task.
 For a separate SEC network run, specify `--live-sec --cache <separate-snapshot-directory>`
 and omit `--issuer-registry`. It uses HTTPS SEC hosts, denies redirects and
 enforces the existing robots gate. The bounds and source gaps are visible in
-the report. Review candidates, resolve security and event identities, and
-normalize them before importing them into the official feed. A candidate
-report does not claim that the selected filings cover every distribution.
+the report. A candidate report does not claim that the selected filings cover
+every distribution.
+
+## Review and signed import
+
+Save the discovery output, then queue it and inspect a candidate:
+
+```bash
+python3 cli.py us-dividends --db us-dividends.sqlite queue-discovery discovery.json
+python3 cli.py us-dividends --db us-dividends.sqlite review-candidates
+python3 cli.py us-dividends --db us-dividends.sqlite review-document CANDIDATE_ID
+python3 cli.py us-dividends --db us-dividends.sqlite sign-discovery signoff.json
+python3 cli.py us-dividends --db us-dividends.sqlite review-candidates --all
+```
+
+Use the same `--cache` that discovery used when opening or signing documents.
+The queue preserves the source, digest, run coverage and suggested fields.
+`review-document` checks the cached bytes, shows the normalized document
+alongside its suggestions and lists any signed evidence. `--offset` and
+`--limit` page through the text. Preserve the original authorized snapshots
+until review completes. If a refresh overwrote a queued snapshot, restore the
+matching bytes from a permitted copy or queue the new version for review.
+
+A signoff JSON object contains `submission_id`, `reviewer`, `source_id`,
+`authorization_ref` and `decisions`. Choose a stable official feed ID for
+`source_id`. Each decision contains `candidate_id`, `action` and an explanatory
+`note`. Choose `insufficient` or `out_of_scope` to close a candidate without
+creating an event. Choose `approve` to include:
+
+- `parser_version` from `review-document` and a permission-based `retain_until`.
+- `mirror_ids` if the reviewer confirmed other pending candidates for the same
+  ticker reproduce this disclosure. These references do not create independent
+  evidence or additional event records.
+- `events`, with one object per distinct event. Each object contains `event`
+  using the import contract above and `evidence` keyed by signed field. Keep the
+  same `source_event_id` for later revisions or cancellations. Assign separate
+  IDs to distinct events such as regular and special dividends.
+
+For each event, cite `state`, `security_id`, `component` and `published_at`,
+each supplied business date, and `amount`, `currency` and `amount_basis` for
+an announcement. Each citation uses `{"quote":"exact original excerpt", "span": [start,end]}`
+with zero-based character offsets into the **entire normalized document**.
+The end is exclusive, and offsets from a paged view must include that view's
+offset. The reviewer checks that each quote supports the field and that all
+fields belong to the same event. A date excerpt alone does not prove its role.
+
+Import commits the signoff, cursor, event versions and evidence references in
+one transaction. An exact resubmission returns the original result. A version
+conflict leaves the candidate pending. The database stores hashes and offsets
+without storing submitted quotes or document bodies in the review tables.
+Treat the `reviewer` value as an operator attestation. Restrict write access to
+the local database and the signoff command to authorized operators.
+
+After signing, use `reconcile` to compare the approved event list with the
+licensed vendor batch. Single-source rows and discrepancies still need an
+investigation outcome. Run the existing AI shadow workflow over separately
+labelled samples to measure supplementation and token cost.

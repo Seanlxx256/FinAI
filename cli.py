@@ -965,10 +965,11 @@ def cmd_optimize_shadow(args):
 
 
 def cmd_us_dividends(args):
-    from d2d import us_store
+    from d2d import us_review, us_store
 
     try:
         with us_store.connect(args.db) as db:
+            us_review.setup(db)
             if args.action == "import":
                 result = us_store.import_batch(db, json.loads(args.batch.read_text(encoding="utf-8")))
             elif args.action == "reconcile":
@@ -977,6 +978,15 @@ def cmd_us_dividends(args):
                 result = us_store.sync_status(db)
             elif args.action == "revision-conflicts":
                 result = us_store.revision_conflicts(db)
+            elif args.action == "queue-discovery":
+                result = us_review.enqueue_discovery(db, json.loads(args.report.read_text(encoding="utf-8")))
+            elif args.action == "review-candidates":
+                result = us_review.list_candidates(db, pending_only=not args.all)
+            elif args.action == "review-document":
+                result = us_review.read_document(db, args.candidate, args.cache,
+                                                 offset=args.offset, limit=args.limit)
+            elif args.action == "sign-discovery":
+                result = us_review.sign_discovery(db, json.loads(args.signoff.read_text(encoding="utf-8")), args.cache)
             else:
                 result = us_store.purge_expired_bodies(db, apply=args.apply)
     except (OSError, ValueError, KeyError, TypeError) as exc:
@@ -1100,6 +1110,16 @@ def main():
     actions.add_parser("purge-expired", help="preview raw document expiration").add_argument("--apply", action="store_true")
     actions.add_parser("status", help="show committed feed cursors and last successful import")
     actions.add_parser("revision-conflicts", help="list revisions held for review")
+    actions.add_parser("queue-discovery", help="enqueue official disclosure candidates").add_argument("report", type=Path)
+    actions.add_parser("review-candidates", help="list pending or signed discovery candidates").add_argument("--all", action="store_true")
+    review_document = actions.add_parser("review-document", help="read pinned candidate evidence and source offsets")
+    review_document.add_argument("candidate")
+    review_document.add_argument("--cache", type=Path, default=ROOT / "data" / "snapshots")
+    review_document.add_argument("--offset", type=int, default=0)
+    review_document.add_argument("--limit", type=int, default=8000)
+    sign = actions.add_parser("sign-discovery", help="commit reviewer decisions and approved official events")
+    sign.add_argument("signoff", type=Path)
+    sign.add_argument("--cache", type=Path, default=ROOT / "data" / "snapshots")
     p.set_defaults(fn=cmd_us_dividends)
 
     p = sub.add_parser("discover-us-dividends", help="find official disclosure candidates independently of claims")

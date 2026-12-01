@@ -1,0 +1,283 @@
+"""Review official disclosure candidates and sign them into the US event store."""
+
+import hashlib
+import json
+import re
+from decimal import Decimal, InvalidOperation
+from pathlib import Path
+
+from .content.parse import parse_document
+from .net import normalize_url
+from .textutil import date_window
+from .us_store import _import_batch, _json, _now, _required, _timestamp
+
+
+_SCHEMA = """
+CREATE TABLE IF NOT EXISTS discovery_run (
+    id TEXT PRIMARY KEY, queued_at TEXT NOT NULL, coverage TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS discovery_candidate (
+    id TEXT PRIMARY KEY, ticker TEXT NOT NULL, url TEXT NOT NULL,
+    sha256 TEXT NOT NULL, metadata TEXT NOT NULL, queued_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS discovery_run_candidate (
+    run_id TEXT NOT NULL REFERENCES discovery_run(id),
+    candidate_id TEXT NOT NULL REFERENCES discovery_candidate(id),
+    PRIMARY KEY(run_id,candidate_id)
+);
+CREATE TABLE IF NOT EXISTS discovery_signoff (
+    submission_id TEXT PRIMARY KEY, digest TEXT NOT NULL, reviewer TEXT NOT NULL,
+    signed_at TEXT NOT NULL, result TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS discovery_decision (
+    candidate_id TEXT PRIMARY KEY REFERENCES discovery_candidate(id),
+    submission_id TEXT NOT NULL REFERENCES discovery_signoff(submission_id),
+    action TEXT NOT NULL, primary_candidate_id TEXT NOT NULL REFERENCES discovery_candidate(id),
+    note TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS discovery_review_evidence (
+    candidate_id TEXT NOT NULL REFERENCES discovery_candidate(id),
+    event_id INTEGER NOT NULL, version INTEGER NOT NULL, field TEXT NOT NULL,
+    span_start INTEGER NOT NULL, span_end INTEGER NOT NULL,
+    quote_sha256 TEXT NOT NULL, parser_version TEXT NOT NULL,
+    PRIMARY KEY(candidate_id, event_id, version, field),
+    FOREIGN KEY(event_id,version) REFERENCES event_version(event_id,version)
+);
+"""
+
+
+def setup(db):
+    db.executescript(_SCHEMA)
+
+
+def _digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def _sha256(value):
+    if len(value) != 64 or any(c not in "0123456789abcdef" for c in value):
+        raise ValueError("expected a lowercase SHA256")
+    return value
+
+
+def enqueue_discovery(db, report):
+    """Queue document identities and evidence offsets. Keep source text in snapshots."""
+    queued = 0
+    skipped = []
+    run_id = _digest(_json(report).encode())
+    coverage = {key: report.get(key) for key in ("start", "end", "mode", "candidate_count")}
+    coverage["securities"] = [{key: security.get(key) for key in
+                               ("ticker", "sec", "ir", "documents_available", "attempt_counts")}
+                              for security in report["securities"]]
+    with db:
+        db.execute("BEGIN IMMEDIATE")
+        db.execute("INSERT OR IGNORE INTO discovery_run VALUES (?,?,?)",
+                   (run_id, _now(), _json(coverage)))
+        for security in report["securities"]:
+            ticker = _required(security, "ticker").upper()
+            for candidate in security["candidates"]:
+                if not candidate.get("sha256") or candidate.get("source_type") not in {"REGULATOR", "ISSUER"}:
+                    skipped.append({"ticker": ticker, "doc_id": candidate.get("doc_id"),
+                                    "reason": "official document digest required"})
+                    continue
+                digest = _sha256(_required(candidate, "sha256"))
+                url = normalize_url(_required(candidate, "url"))
+                key = _digest(_json([ticker, url, digest]).encode())
+                metadata = {k: candidate.get(k) for k in
+                            ("source_type", "accession", "publication_date", "fetched_at", "event_flags", "event_type_hint")}
+                metadata["field_suggestions"] = [
+                    {k: field.get(k) for k in ("field", "value", "span", "extractor")}
+                    for field in candidate.get("field_suggestions", [])
+                ]
+                metadata["competing_components"] = [
+                    {k: component.get(k) for k in ("component", "share_class", "currency_token", "amount", "span")}
+                    for component in candidate.get("competing_components", [])
+                ]
+                cursor = db.execute("INSERT OR IGNORE INTO discovery_candidate VALUES (?,?,?,?,?,?)",
+                                    (key, ticker, url, digest, _json(metadata), _now()))
+                queued += cursor.rowcount
+                db.execute("INSERT OR IGNORE INTO discovery_run_candidate VALUES (?,?)", (run_id, key))
+    return {"run_id": run_id, "queued": queued, "skipped": skipped}
+
+
+def list_candidates(db, *, pending_only=True):
+    sql = """SELECT c.*, d.action, d.submission_id, d.primary_candidate_id,
+                    s.reviewer, s.signed_at
+               FROM discovery_candidate c
+               LEFT JOIN discovery_decision d ON c.id=d.candidate_id
+               LEFT JOIN discovery_signoff s ON s.submission_id=d.submission_id"""
+    if pending_only:
+        sql += " WHERE d.action IS NULL"
+    rows = db.execute(sql + " ORDER BY c.queued_at,c.id")
+    return {"candidates": [{**dict(row), "metadata": json.loads(row["metadata"]),
+                            "status": row["action"] or "pending"} for row in rows]}
+
+
+def _get(db, candidate_id):
+    row = db.execute("SELECT * FROM discovery_candidate WHERE id=?", (candidate_id,)).fetchone()
+    if row is None:
+        raise ValueError(f"unknown discovery candidate: {candidate_id}")
+    return row
+
+
+def _read_snapshot(candidate, cache_dir):
+    """Pin evidence to the original bytes. A refreshed URL cannot silently substitute."""
+    key = _digest(candidate["url"].encode())
+    base = Path(cache_dir) / key[:2] / key
+    raw = base.with_suffix(".body").read_bytes()
+    if _digest(raw) != candidate["sha256"]:
+        raise ValueError("snapshot bytes differ from the queued digest")
+    metadata = json.loads(base.with_suffix(".json").read_text(encoding="utf-8"))
+    if metadata.get("url") != candidate["url"] or metadata.get("sha256") != candidate["sha256"]:
+        raise ValueError("snapshot sidecar does not match candidate provenance")
+    parsed = parse_document(raw, url=candidate["url"], content_type=metadata.get("content_type", ""),
+                            content_encoding=metadata.get("content_encoding", ""),
+                            http_status=metadata.get("http_status"),
+                            legacy_sidecar="content_encoding" not in metadata)
+    if not parsed["quality"]["usable"] or not parsed["text"]:
+        raise ValueError("snapshot has no usable review text")
+    return parsed
+
+
+def read_document(db, candidate_id, cache_dir, *, offset=0, limit=8000):
+    if offset < 0 or not 1 <= limit <= 24000:
+        raise ValueError("offset must be nonnegative and limit must be between 1 and 24000")
+    candidate = _get(db, candidate_id)
+    expiry = db.execute("""SELECT min(d.retain_until) FROM discovery_review_evidence r
+                             JOIN event_version v ON v.event_id=r.event_id AND v.version=r.version
+                             JOIN document_version d ON d.id=v.document_id
+                            WHERE r.candidate_id=?""", (candidate_id,)).fetchone()[0]
+    if expiry and expiry <= _now():
+        raise ValueError("approved document retention has expired")
+    parsed = _read_snapshot(candidate, cache_dir)
+    text = parsed["text"]
+    pins = db.execute("""SELECT e.source_id,e.source_event_id,r.version,r.field,
+                                r.span_start,r.span_end,r.quote_sha256,r.parser_version
+                           FROM discovery_review_evidence r JOIN event e ON r.event_id=e.id
+                          WHERE r.candidate_id=? ORDER BY e.id,r.version,r.field""", (candidate_id,))
+    runs = db.execute("""SELECT r.id,r.coverage FROM discovery_run r
+                          JOIN discovery_run_candidate c ON c.run_id=r.id
+                         WHERE c.candidate_id=? ORDER BY r.queued_at,r.id""", (candidate_id,))
+    return {"id": candidate_id, "ticker": candidate["ticker"], "url": candidate["url"],
+            "sha256": candidate["sha256"], "parser_version": parsed["parser_version"],
+            "offset": offset, "text": text[offset:offset + limit], "text_length": len(text),
+            "analysis": json.loads(candidate["metadata"]), "signed_evidence": [dict(row) for row in pins],
+            "discovery_runs": [{"id": row["id"], **json.loads(row["coverage"])} for row in runs]}
+
+
+def _pins(event, evidence, parsed):
+    fields = {"state", "security_id", "component", "published_at"}
+    if event.get("state") == "announced":
+        fields.update(("amount", "currency", "amount_basis"))
+    fields.update(key for key in ("record_date", "ex_date", "pay_date") if event.get(key) is not None)
+    if not isinstance(evidence, dict) or fields != set(evidence):
+        raise ValueError(f"evidence fields must be exactly: {', '.join(sorted(fields))}")
+    text = parsed["text"]
+    pins = []
+    for field, item in evidence.items():
+        span = item["span"]
+        if not isinstance(span, list) or len(span) != 2 or not all(type(n) is int for n in span):
+            raise ValueError(f"invalid source span for {field}")
+        start, end = span
+        if not 0 <= start < end <= len(text):
+            raise ValueError(f"source span outside document for {field}")
+        quote = text[start:end]
+        if not quote.strip() or item.get("quote") != quote:
+            raise ValueError(f"quote does not match the pinned document for {field}")
+        if field in ("record_date", "ex_date", "pay_date"):
+            if event[field] not in {d.isoformat() for d, _, _ in date_window(quote)}:
+                raise ValueError(f"review quote does not contain the signed date for {field}")
+        if field == "amount":
+            written = re.findall(r"(?<![\w.,-])(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)(?![\w.,])", quote)
+            try:
+                supported = Decimal(event[field]) in {Decimal(value) for value in written}
+            except (InvalidOperation, TypeError):
+                supported = False
+            if not supported:
+                raise ValueError("review quote does not contain the signed amount")
+        pins.append((field, start, end, _digest(quote.encode()), parsed["parser_version"]))
+    return pins
+
+
+def sign_discovery(db, submission, cache_dir):
+    """Commit decisions, event versions and evidence references as one transaction."""
+    submission_id = _required(submission, "submission_id")
+    reviewer = _required(submission, "reviewer")
+    source_id = _required(submission, "source_id")
+    authorization = _required(submission, "authorization_ref")
+    decisions = submission["decisions"]
+    if not isinstance(decisions, list) or not decisions:
+        raise ValueError("signoff requires one or more decisions")
+    digest = _digest(_json(submission).encode())
+    with db:
+        db.execute("BEGIN IMMEDIATE")
+        prior = db.execute("SELECT digest,result FROM discovery_signoff WHERE submission_id=?",
+                           (submission_id,)).fetchone()
+        if prior:
+            if prior["digest"] != digest:
+                raise ValueError("submission ID already signed with different content")
+            return {**json.loads(prior["result"]), "already_signed": True}
+        events, links, pin_rows, seen = [], [], [], set()
+        for decision in decisions:
+            candidate = _get(db, _required(decision, "candidate_id"))
+            key = candidate["id"]
+            action = _required(decision, "action")
+            note = _required(decision, "note")
+            if action not in {"approve", "insufficient", "out_of_scope"}:
+                raise ValueError("action must be approve, insufficient or out_of_scope")
+            related = decision.get("mirror_ids", [])
+            approved = decision.get("events", [])
+            if not isinstance(related, list) or not isinstance(approved, list):
+                raise ValueError("mirror_ids and events must be arrays")
+            if action != "approve" and (related or approved):
+                raise ValueError("only approval can link mirrors or import events")
+            for other_id in [key, *related]:
+                other = _get(db, other_id)
+                if other["ticker"] != candidate["ticker"]:
+                    raise ValueError("mirrored candidates must name the same ticker")
+                if other_id in seen or db.execute(
+                        "SELECT 1 FROM discovery_decision WHERE candidate_id=?", (other_id,)).fetchone():
+                    raise ValueError(f"candidate already included or signed: {other_id}")
+                seen.add(other_id)
+                links.append((other_id, action if other_id == key else "mirror", key, note))
+            if action != "approve":
+                continue
+            if not approved:
+                raise ValueError("approval must contain at least one reviewed event")
+            retained_until = _timestamp(_required(decision, "retain_until"))
+            parsed = _read_snapshot(candidate, cache_dir)
+            if _required(decision, "parser_version") != parsed["parser_version"]:
+                raise ValueError("parser version changed since review; reopen the candidate document")
+            for item in approved:
+                event = dict(item["event"])
+                if "document" in event:
+                    raise ValueError("official document is supplied by the candidate")
+                pins = _pins(event, item["evidence"], parsed)
+                event["document"] = {"url": candidate["url"], "sha256": candidate["sha256"],
+                                     "retain_until": retained_until}
+                events.append(event)
+                pin_rows.append((key, event["source_event_id"], pins))
+
+        imported = None
+        if events:
+            source = db.execute("SELECT cursor FROM source WHERE id=?", (source_id,)).fetchone()
+            imported = _import_batch(db, {"source_id": source_id, "role": "official",
+                                         "authorization_ref": authorization, "cursor": f"review:{submission_id}",
+                                         "previous_cursor": source["cursor"] if source else None, "events": events})
+            if imported["revision_conflicts_added"]:
+                raise ValueError("signoff conflicts with an existing revision; supply a proven publication time or source revision")
+        result = {"submission_id": submission_id, "reviewer": reviewer, "already_signed": False,
+                  "decisions": len(links), "reviewed_events": len(events), "official_import": imported}
+        db.execute("INSERT INTO discovery_signoff VALUES (?,?,?,?,?)",
+                   (submission_id, digest, reviewer, _now(), _json(result)))
+        db.executemany("INSERT INTO discovery_decision VALUES (?,?,?,?,?)",
+                       ((candidate_id, submission_id, action, primary, note)
+                        for candidate_id, action, primary, note in links))
+        for candidate_id, event_key, pins in pin_rows:
+            version = db.execute("""SELECT e.id, max(v.version) AS version
+                                      FROM event e JOIN event_version v ON v.event_id=e.id
+                                     WHERE e.source_id=? AND e.source_event_id=? GROUP BY e.id""",
+                                 (source_id, event_key)).fetchone()
+            db.executemany("INSERT INTO discovery_review_evidence VALUES (?,?,?,?,?,?,?,?)",
+                           ((candidate_id, version["id"], version["version"], *pin) for pin in pins))
+    return result
