@@ -187,10 +187,7 @@ python3 cli.py us-dividends --db us-dividends.sqlite review-pilot RUN_ID
 ```
 
 The report lists source coverage, priorities for pending candidates and an
-evaluation manifest of signed event versions with evidence references. Keep the
-manifest's labels separate from model input when running a replay. The current
-historical replay uses a separate case dataset. A runner that compares shadow
-output directly with the signed pilot manifest is still required.
+evaluation manifest of signed event versions with evidence references.
 
 The [first pilot report](../implementation_handoff/us_pilot_20261201.json)
 records the historical snapshot run. Start with MAIN's ordinary monthly and
@@ -199,3 +196,27 @@ level before signing them as mirrors. Check the AAPL declaration separately.
 The MAIN earnings documents and IR homepage need review for dates, scope and
 possible duplicate disclosure. Document candidates are counted separately until
 the reviewer resolves those relationships.
+
+## Score extraction against signed pilot events
+
+```bash
+python3 cli.py us-dividends --db us-dividends.sqlite evaluate-pilot RUN_ID
+```
+
+The command reloads each signed document and checks the digest, parser version
+and signed evidence offsets. It extracts once per document and compares only
+uniquely aligned candidates. Component and exact shared dates determine the
+alignment. Gold values enter only after extraction. The report separates rule
+coverage, AI field results, ambiguity and grounding rejections. It also lists
+the field transitions on the same cases and separates reported, estimated and
+simulated token use. Dates inferred by the production verifier are outside this
+raw extraction benchmark. Cancellations and unsupported amount bases are counted
+as excluded. A missing or invalid model response has no paired field score.
+
+The default run is offline. Add `--live-model` only for documents approved for
+the configured provider. It uses the existing QIS model environment settings.
+`--max-documents` bounds the number of documents, in addition to the existing
+per-document call and token budget. `--cache` identifies the snapshot location.
+Review output can contain excerpts and labels, so store it with the associated
+authorized evidence. This benchmark evaluates signed documents. Market coverage
+and vendor disagreements remain separate measurements.

@@ -4,6 +4,9 @@ import unittest
 from pathlib import Path
 
 from d2d import us_review, us_store
+from d2d.ai import SCHEMA_VERSION
+from d2d.ai.client import FixtureClient
+from d2d.us_pilot_eval import _scores, evaluate_pilot
 from d2d.net import Fetcher, Recorder
 from test_us_store import batch, event
 
@@ -113,3 +116,37 @@ class OfficialReviewTest(unittest.TestCase):
         result = us_review.sign_discovery(self.db, signoff, self.cache)
         self.assertIsNone(result['official_import'])
         self.assertEqual(len(us_review.list_candidates(self.db)['candidates']), 1)
+
+    def test_pilot_replay_scores_signed_versions_and_calls_once_per_document(self):
+        waiting = evaluate_pilot(self.db, self.run_id, self.cache)
+        self.assertEqual(waiting['documents_evaluated'], 0)
+        self.assertIsNone(waiting['ai_fields'])
+        us_review.sign_discovery(self.db, self.signoff(), self.cache)
+        result = evaluate_pilot(self.db, self.run_id, self.cache)
+        self.assertEqual((result['signed_event_versions'], result['documents_evaluated']), (2, 1))
+        self.assertIsNone(result['ai_fields'])
+        client = FixtureClient([{'schema_version': SCHEMA_VERSION, 'events': []}])
+        scored = evaluate_pilot(self.db, self.run_id, self.cache, client=client)
+        self.assertEqual(len(client.calls), 1)
+        self.assertEqual(scored['ai_fields'], {'missing': 10})
+        self.assertEqual(scored['model_usage']['simulated']['calls'], 1)
+        self.assertEqual(scored['model_usage']['reported'], {})
+        self.assertIsNone(scored['documents'][0]['shadow']['shadow_status'])
+
+    def test_pilot_replay_rejects_a_replaced_snapshot(self):
+        us_review.sign_discovery(self.db, self.signoff(), self.cache)
+        body, _ = self.fetcher._paths(self.primary['url'])
+        body.write_bytes(b'changed')
+        result = evaluate_pilot(self.db, self.run_id, self.cache)
+        self.assertEqual(result['documents_evaluated'], 0)
+        self.assertIn('digest', result['documents_unavailable'][0]['reason'])
+
+    def test_scores_do_not_choose_a_candidate_using_the_expected_amount(self):
+        labels = [{'label': event('reg')}, {'label': event('sp', component='special', amount='0.30')}]
+        amount_only = {'fields': {'amount': '0.30'}}
+        same_day = {'fields': {'record_date': '2026-11-12', 'amount': '0.30'}}
+        explicit = {'component': 'special', **same_day}
+        self.assertEqual([r['match'] for r in _scores(labels, [amount_only])], ['no_date_anchor'] * 2)
+        self.assertEqual([r['match'] for r in _scores(labels, [same_day])], ['ambiguous'] * 2)
+        scores = _scores(labels, [explicit])
+        self.assertEqual(scores[1]['fields']['amount']['status'], 'correct')

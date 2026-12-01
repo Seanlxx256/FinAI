@@ -199,9 +199,7 @@ def _read_snapshot(candidate, cache_dir):
     return parsed
 
 
-def read_document(db, candidate_id, cache_dir, *, offset=0, limit=8000):
-    if offset < 0 or not 1 <= limit <= 24000:
-        raise ValueError("offset must be nonnegative and limit must be between 1 and 24000")
+def load_review_snapshot(db, candidate_id, cache_dir):
     candidate = _get(db, candidate_id)
     expiry = db.execute("""SELECT min(d.retain_until) FROM discovery_review_evidence r
                              JOIN event_version v ON v.event_id=r.event_id AND v.version=r.version
@@ -209,7 +207,13 @@ def read_document(db, candidate_id, cache_dir, *, offset=0, limit=8000):
                             WHERE r.candidate_id=?""", (candidate_id,)).fetchone()[0]
     if expiry and expiry <= _now():
         raise ValueError("approved document retention has expired")
-    parsed = _read_snapshot(candidate, cache_dir)
+    return candidate, _read_snapshot(candidate, cache_dir)
+
+
+def read_document(db, candidate_id, cache_dir, *, offset=0, limit=8000):
+    if offset < 0 or not 1 <= limit <= 24000:
+        raise ValueError("offset must be nonnegative and limit must be between 1 and 24000")
+    candidate, parsed = load_review_snapshot(db, candidate_id, cache_dir)
     text = parsed["text"]
     pins = db.execute("""SELECT e.source_id,e.source_event_id,r.version,r.field,
                                 r.span_start,r.span_end,r.quote_sha256,r.parser_version

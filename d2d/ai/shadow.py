@@ -252,7 +252,7 @@ def run_shadow(claim, security, docs, extractions, *, production_status: str,
                client=None, budget: Budget | None = None,
                cache: ExtractionCache | None = None, ledger: Ledger | None = None,
                enabled: bool = False, max_docs: int = 1,
-               priority_ids=(), audit_sample=False) -> dict:
+               priority_ids=(), audit_sample=False, extraction_only=False) -> dict:
     """Never touches the production result. Returns an auditable shadow record."""
     client = client or UnavailableClient("client_not_configured")
     budget = budget or Budget(BudgetConfig())
@@ -354,7 +354,9 @@ def run_shadow(claim, security, docs, extractions, *, production_status: str,
         attempt["grounded_fields"] = len(produced)
         record["attempts"].append(attempt)
 
-    if len(shadow_extractions) == len(extractions):
+    if extraction_only:
+        record["note"] = "candidate extraction only; no verification verdict evaluated"
+    elif len(shadow_extractions) == len(extractions):
         record["shadow_status"] = production_status
         record["note"] = "no candidate survived grounding; shadow equals production"
     else:

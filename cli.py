@@ -984,6 +984,13 @@ def cmd_us_dividends(args):
                 result = us_review.list_candidates(db, pending_only=not args.all)
             elif args.action == "review-pilot":
                 result = us_review.pilot_report(db, args.run_id)
+            elif args.action == "evaluate-pilot":
+                from d2d.ai.client import EnvHttpClient
+                from d2d.us_pilot_eval import evaluate_pilot
+                registry = load_registry(ROOT / "data" / "issuers.json")
+                result = evaluate_pilot(db, args.run_id, args.cache, issuer_registry=registry,
+                                        client=EnvHttpClient.from_env() if args.live_model else None,
+                                        max_documents=args.max_documents)
             elif args.action == "review-document":
                 result = us_review.read_document(db, args.candidate, args.cache,
                                                  offset=args.offset, limit=args.limit)
@@ -1115,6 +1122,11 @@ def main():
     actions.add_parser("queue-discovery", help="enqueue official disclosure candidates").add_argument("report", type=Path)
     actions.add_parser("review-candidates", help="list pending or signed discovery candidates").add_argument("--all", action="store_true")
     actions.add_parser("review-pilot", help="show pilot coverage, review priority and signed evaluation data").add_argument("run_id")
+    evaluate = actions.add_parser("evaluate-pilot", help="score extraction against signed pilot evidence")
+    evaluate.add_argument("run_id")
+    evaluate.add_argument("--cache", type=Path, default=ROOT / "data" / "snapshots")
+    evaluate.add_argument("--max-documents", type=int, default=20)
+    evaluate.add_argument("--live-model", action="store_true", help="explicitly allow model calls for signed documents")
     review_document = actions.add_parser("review-document", help="read pinned candidate evidence and source offsets")
     review_document.add_argument("candidate")
     review_document.add_argument("--cache", type=Path, default=ROOT / "data" / "snapshots")
