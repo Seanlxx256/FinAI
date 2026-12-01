@@ -94,12 +94,13 @@ def looks_like_policy(body: str, content_type: str | None = None) -> bool:
 
 class RobotsPolicy:
     def __init__(self, cache_dir: Path, user_agent: str,
-                 max_age_hours: float = MAX_AGE_HOURS, timeout: float = 15.0):
+                 max_age_hours: float = MAX_AGE_HOURS, timeout: float = 15.0, *, opener=None):
         self.cache_dir = Path(cache_dir)
         self.cache_dir.mkdir(parents=True, exist_ok=True)
         self.user_agent = user_agent
         self.max_age_hours = max_age_hours
         self.timeout = timeout
+        self.opener = opener
         self._parsers: dict[str, RobotFileParser] = {}
         self._state: dict[str, str] = {}
         self._delay: dict[str, float | None] = {}
@@ -147,7 +148,8 @@ class RobotsPolicy:
         body, state = "", "unreachable"
         content_type = None
         try:
-            with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+            open_url = self.opener or urllib.request.urlopen
+            with open_url(req, timeout=self.timeout) as resp:
                 body = resp.read(262144).decode("utf-8", "replace")
                 content_type = resp.headers.get("Content-Type")
                 state = "parsed" if looks_like_policy(body, content_type) \

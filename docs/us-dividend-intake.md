@@ -79,7 +79,12 @@ coverage of each feed. A comparison is not a verification verdict.
 
 Pass a timezone-aware `--as-of` timestamp to use only versions both published
 and observed by that instant. Observation time is the actual import time.
-Loading a historical export today never backdates what the store knew.
+Loading a historical export today never backdates what the store knew. If the
+feed supplies a monotonic integer, pass it as `source_revision`. Conflicting
+payloads at the same publication time require a strictly higher revision from
+both versioned records. Otherwise the current event is preserved, the conflict
+is recorded and the cursor advances atomically. Read held versions with
+`python3 cli.py us-dividends --db us-dividends.sqlite revision-conflicts`.
 
 The purge command previews expired document bodies. Add `--apply` to clear
 those bodies and record the deletion date while retaining their hashes and
@@ -87,8 +92,32 @@ event links. This governs documents persisted by this intake. Backups and
 input exports need their own retention policy. Keep the database and licensed
 exports in the approved storage location outside Git.
 
-The production hedge against ambiguous HTML tables runs in the existing
-verifier. If two distinct rows tie for the claim's date anchors, the parser
-does not pick one based on amount or row order. Rows whose date or amount
-cannot be parsed, multi-row headers and complex footnotes still need broader
-table support and review.
+The verifier reads dates, amount and currency from their mapped table cells.
+When an explicit per-share column and a generic amount column both exist, it
+uses the per-share column. Tied rows and unaligned layouts require review.
+Complex headers and footnotes still need broader table support. Shadow review
+prioritizes ambiguous documents identified by the verifier and takes a stable
+10% sample of ordinary verified events as an additional audit.
+
+## Official disclosure discovery
+
+Run discovery independently of the vendor input:
+
+```bash
+python3 cli.py discover-us-dividends --ticker AAPL --ticker MAIN \
+  --start 2026-11-01 --end 2026-11-28 --issuer-registry data/issuers.json
+```
+
+The default is replay. The report includes the securities, filing window,
+coverage constraints, document digests, evidence suggestions and missing
+snapshots. SEC discovery reads the recent 8-K and 6-K index and selected
+exhibits. Issuer discovery reads configured homepages and ranked same-host
+links from the local snapshots. A URL date is a search hint, not a publication
+timestamp. Use a registry and snapshots approved for the discovery task.
+
+For a separate SEC network run, specify `--live-sec --cache <separate-snapshot-directory>`
+and omit `--issuer-registry`. It uses HTTPS SEC hosts, denies redirects and
+enforces the existing robots gate. The bounds and source gaps are visible in
+the report. Review candidates, resolve security and event identities, and
+normalize them before importing them into the official feed. A candidate
+report does not claim that the selected filings cover every distribution.

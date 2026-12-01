@@ -975,11 +975,36 @@ def cmd_us_dividends(args):
                 result = us_store.reconcile(db, args.vendor, args.official, as_of=args.as_of)
             elif args.action == "status":
                 result = us_store.sync_status(db)
+            elif args.action == "revision-conflicts":
+                result = us_store.revision_conflicts(db)
             else:
                 result = us_store.purge_expired_bodies(db, apply=args.apply)
     except (OSError, ValueError, KeyError, TypeError) as exc:
         raise SystemExit(f"US dividend store: {exc}") from exc
     print(to_json(result))
+
+
+def cmd_discover_us_dividends(args):
+    from datetime import date
+    from d2d.sources.issuer import load_registry
+    from d2d.us_discovery import discover, live_sec_fetcher
+
+    recorder = Recorder("us-official-discovery")
+    if args.live_sec:
+        if args.cache is None or args.cache.resolve().is_relative_to((ROOT / "data").resolve()):
+            raise SystemExit("--live-sec requires a separate --cache outside the frozen data tree")
+        if args.issuer_registry:
+            raise SystemExit("issuer discovery uses approved replay snapshots; run it without --live-sec")
+        fetcher = live_sec_fetcher(args.cache, recorder)
+    else:
+        fetcher = Fetcher(args.cache or ROOT / "data" / "snapshots", recorder, mode="replay", content_parse=True)
+    try:
+        report = discover(fetcher, args.ticker, date.fromisoformat(args.start), date.fromisoformat(args.end),
+                          issuer_registry=load_registry(args.issuer_registry) if args.issuer_registry else None,
+                          max_filings=args.max_filings, max_docs=args.max_docs, max_ir_links=args.max_ir_links)
+    except (OSError, ValueError, KeyError) as exc:
+        raise SystemExit(f"US official discovery: {exc}") from exc
+    print(to_json(report))
 
 
 def main():
@@ -1074,7 +1099,20 @@ def main():
     reconcile.add_argument("--as-of", help="ISO timestamp with timezone for point-in-time reconciliation")
     actions.add_parser("purge-expired", help="preview raw document expiration").add_argument("--apply", action="store_true")
     actions.add_parser("status", help="show committed feed cursors and last successful import")
+    actions.add_parser("revision-conflicts", help="list revisions held for review")
     p.set_defaults(fn=cmd_us_dividends)
+
+    p = sub.add_parser("discover-us-dividends", help="find official disclosure candidates independently of claims")
+    p.add_argument("--ticker", action="append", required=True)
+    p.add_argument("--start", required=True)
+    p.add_argument("--end", required=True)
+    p.add_argument("--cache", type=Path, help="snapshot directory; required and isolated for live SEC")
+    p.add_argument("--live-sec", action="store_true")
+    p.add_argument("--issuer-registry", type=Path, help="approved issuer homepages to examine in the local snapshot cache")
+    p.add_argument("--max-filings", type=int, default=10)
+    p.add_argument("--max-docs", type=int, default=3)
+    p.add_argument("--max-ir-links", type=int, default=5)
+    p.set_defaults(fn=cmd_discover_us_dividends)
 
     args = ap.parse_args()
     args.fn(args)

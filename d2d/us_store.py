@@ -40,6 +40,12 @@ CREATE TABLE IF NOT EXISTS event_version (
     PRIMARY KEY(event_id, version)
 );
 CREATE INDEX IF NOT EXISTS event_version_asof ON event_version(event_id, observed_at);
+CREATE TABLE IF NOT EXISTS revision_conflict (
+    id INTEGER PRIMARY KEY, event_id INTEGER NOT NULL REFERENCES event(id),
+    current_version INTEGER NOT NULL, observed_at TEXT NOT NULL,
+    published_at TEXT NOT NULL, payload TEXT NOT NULL,
+    document_id INTEGER REFERENCES document_version(id), reason TEXT NOT NULL
+);
 """
 
 _DATE_FIELDS = ("ex_date", "record_date", "pay_date")
@@ -120,6 +126,11 @@ def _event(db, source_id, row, observed):
         raise ValueError(f"security identity changed for {security_id}")
     published = _timestamp(_required(row, "published_at"))
     payload = {"state": _required(row, "state")}
+    revision = row.get("source_revision")
+    if revision is not None:
+        if type(revision) is not int or revision < 0:
+            raise ValueError("source_revision must be a nonnegative integer")
+        payload["source_revision"] = revision
     if payload["state"] not in {"announced", "cancelled"}:
         raise ValueError("state must be announced or cancelled")
     for key in _DATE_FIELDS:
@@ -163,6 +174,18 @@ def _event(db, source_id, row, observed):
         return False
     if previous and published < previous["published_at"]:
         raise ValueError(f"older publication cannot supersede {source_event_id}")
+    if previous:
+        previous_revision = json.loads(previous["payload"]).get("source_revision")
+        ordered = revision is not None and previous_revision is not None and revision > previous_revision
+        same_time = published == previous["published_at"]
+        revision_regressed = revision is not None and previous_revision is not None and not ordered
+        if (same_time and not ordered) or revision_regressed:
+            reason = "source_revision_not_newer" if revision_regressed else "same_publication_time"
+            db.execute("""INSERT INTO revision_conflict
+                       (event_id,current_version,observed_at,published_at,payload,document_id,reason)
+                       VALUES (?,?,?,?,?,?,?)""", (event["id"], previous["version"], observed,
+                                                    published, packed, document_id, reason))
+            return "conflict"
     db.execute("INSERT INTO event_version VALUES (?,?,?,?,?,?)",
                (event["id"], previous["version"] + 1 if previous else 1, observed,
                 published, packed, document_id))
@@ -193,20 +216,25 @@ def import_batch(db, batch):
         if exists:
             if exists["sha256"] != digest:
                 raise ValueError("cursor already imported with different content")
-            return {"source_id": source_id, "cursor": cursor, "versions_added": 0, "already_imported": True}
+            return {"source_id": source_id, "cursor": cursor, "versions_added": 0,
+                    "revision_conflicts_added": 0, "already_imported": True}
         if batch.get("previous_cursor") != source["cursor"]:
             raise ValueError("previous_cursor does not match committed source cursor")
         seen = set()
         added = 0
+        conflicts = 0
         for row in rows:
             key = _required(row, "source_event_id")
             if key in seen:
                 raise ValueError(f"duplicate event in batch: {key}")
             seen.add(key)
-            added += _event(db, source_id, row, observed)
+            result = _event(db, source_id, row, observed)
+            conflicts += result == "conflict"
+            added += result is True
         db.execute("INSERT INTO import_batch VALUES (?,?,?,?)", (source_id, cursor, digest, observed))
         db.execute("UPDATE source SET cursor=? WHERE id=?", (cursor, source_id))
-    return {"source_id": source_id, "cursor": cursor, "versions_added": added, "already_imported": False}
+    return {"source_id": source_id, "cursor": cursor, "versions_added": added,
+            "revision_conflicts_added": conflicts, "already_imported": False}
 
 
 def _current(db, source, cutoff):
@@ -316,3 +344,10 @@ def sync_status(db):
                              ON b.source_id=s.id AND b.cursor=s.cursor
                           ORDER BY s.id""")
     return {"sources": [dict(row) for row in rows]}
+
+
+def revision_conflicts(db):
+    rows = db.execute("""SELECT e.source_id, e.source_event_id, c.*
+                           FROM revision_conflict c JOIN event e ON e.id=c.event_id
+                          ORDER BY c.id""")
+    return {"conflicts": [{**dict(row), "payload": json.loads(row["payload"])} for row in rows]}

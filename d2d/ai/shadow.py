@@ -67,7 +67,7 @@ _AMOUNT_PAIR_RX = re.compile(r"(\d+\.\d{2,4})\s*per\s+share", re.I)
 _PER_SHARE_RATE_RX = re.compile(r"(?<![\d.,])(\d[\d,]*(?:\.\d+)?)\s*per\s+(?:(?:common|ordinary)\s+)?share\b", re.I)
 
 
-def detect_gap(docs, extractions, claim_fields: dict) -> dict:
+def detect_gap(docs, extractions, claim_fields: dict, *, priority_ids=(), audit_sample=False) -> dict:
     """Why the rule path needs help, or why it does not."""
     have = {e.field_name for _d, exs in extractions for e in exs}
     missing = [f for f in REQUIRED if f not in have]
@@ -78,8 +78,12 @@ def detect_gap(docs, extractions, claim_fields: dict) -> dict:
     candidates = []
     competing_ids = []
     for d in usable:
-        if not has_distribution_content(d.text):
+        is_priority = d.doc_id in priority_ids
+        if not is_priority and not has_distribution_content(d.text):
             continue
+        if is_priority:
+            reasons.append("verifier_event_ambiguity")
+            competing_ids.append(d.doc_id)
         if competing_dividends(d.text):
             reasons.append("competing_dividend_candidates")
             competing_ids.append(d.doc_id)
@@ -100,6 +104,10 @@ def detect_gap(docs, extractions, claim_fields: dict) -> dict:
     if not candidates:
         return {"trigger": False, "reasons": ["no_distribution_content_in_any_document"],
                 "note": "nothing to read; this is a discovery problem, not an extraction problem"}
+    if audit_sample:
+        reasons.append("verified_audit_sample")
+        evidence_docs = {doc.doc_id for doc, fields in extractions if fields}
+        candidates.sort(key=lambda doc: doc.doc_id not in evidence_docs)
     if not reasons:
         return {"trigger": False, "reasons": ["rules_already_complete"], "note": ""}
     return {"trigger": True, "reasons": sorted(set(reasons)),
@@ -243,7 +251,8 @@ def request_model(client, system, user, max_out, budget, ledger):
 def run_shadow(claim, security, docs, extractions, *, production_status: str,
                client=None, budget: Budget | None = None,
                cache: ExtractionCache | None = None, ledger: Ledger | None = None,
-               enabled: bool = False, max_docs: int = 1) -> dict:
+               enabled: bool = False, max_docs: int = 1,
+               priority_ids=(), audit_sample=False) -> dict:
     """Never touches the production result. Returns an auditable shadow record."""
     client = client or UnavailableClient("client_not_configured")
     budget = budget or Budget(BudgetConfig())
@@ -258,7 +267,7 @@ def run_shadow(claim, security, docs, extractions, *, production_status: str,
         "attempts": [], "ai_evidence": [], "skipped_reasons": [],
         "simulated": None,
     }
-    gap = detect_gap(docs, extractions, claim.fields)
+    gap = detect_gap(docs, extractions, claim.fields, priority_ids=priority_ids, audit_sample=audit_sample)
     record["gap"] = gap
     if not enabled:
         record["skipped_reasons"].append("ai_disabled_by_default")

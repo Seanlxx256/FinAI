@@ -15,6 +15,7 @@ simulated. No improvement percentage is claimed for H1.
 from __future__ import annotations
 
 import collections
+import hashlib
 import statistics
 import time
 from pathlib import Path
@@ -91,11 +92,16 @@ def run_variant(root: Path, cases: list[dict], variant: str, out_dir: Path,
             budget = Budget(BudgetConfig())
             cache = ExtractionCache(out_dir / "ai_cache")
             ai_started = time.monotonic()
+            ambiguity_ids = {item["doc_id"] for item in res.diagnostics.get("competing_dividend_candidates", [])}
+            # Stable 10% sample of real ordinary cases, independent of amount.
+            event_key = c.get("base_case_id") or claim.case_id
+            sample_bucket = int.from_bytes(hashlib.sha256(event_key.encode()).digest()[:8], "big") % 10
+            audit_sample = payload["status"] == "VERIFIED" and c.get("category") == "normal" and sample_bucket == 0
             shadow = run_shadow(claim, res.security, res.documents,
                                 _extractions_of(res),
                                 production_status=payload["status"],
                                 client=client, budget=budget, cache=cache,
-                                ledger=ledger, enabled=True)
+                                ledger=ledger, enabled=True, priority_ids=ambiguity_ids, audit_sample=audit_sample)
             ai_records.append({"case_id": c["case_id"], **shadow})
             optimizer.observe(c, shadow)
             row["ai_trigger"] = bool(shadow["gap"].get("trigger"))

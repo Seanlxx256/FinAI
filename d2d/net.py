@@ -86,13 +86,15 @@ class Recorder:
 class Fetcher:
     def __init__(self, cache_dir: Path, recorder: Recorder, mode: str = "live",
                  max_age_hours: float = 24.0, timeout: float = 25.0,
-                 content_parse: bool = False):
+                 content_parse: bool = False, *, opener=None, allowed_hosts=None):
         self.cache_dir = Path(cache_dir)
         self.cache_dir.mkdir(parents=True, exist_ok=True)
         self.recorder = recorder
         self.mode = mode
         self.max_age_hours = max_age_hours
         self.timeout = timeout
+        self.opener = opener
+        self.allowed_hosts = allowed_hosts
         # P1 opt-in. Off by default: the frozen route keeps the single-step
         # UTF-8 decode it was measured with, so R0 stays byte-identical.
         self.content_parse = content_parse
@@ -106,7 +108,7 @@ class Fetcher:
         self._denied: set[str] = set()
         # robots.txt is enforced here, at the single network entry point, so no
         # adapter can route around it. The policy cache sits beside the snapshots.
-        self.robots = RobotsPolicy(self.cache_dir.parent / "robots", USER_AGENT)
+        self.robots = RobotsPolicy(self.cache_dir.parent / "robots", USER_AGENT, opener=opener)
 
     # ---------------- P1 parse layer ----------------
     def _apply_parse(self, doc: SourceDocument, raw: bytes | None, meta: dict) -> None:
@@ -222,6 +224,13 @@ class Fetcher:
         t0 = time.monotonic()
         self._timeout_override = timeout
         url = normalize_url(url)
+        if self.allowed_hosts is not None:
+            parts = urlsplit(url)
+            if parts.scheme != "https" or parts.netloc not in self.allowed_hosts:
+                self.recorder.add(step, source_type.value, url, Outcome.ACCESS_DENIED,
+                                  0, detail="source not allowed for this fetcher")
+                return SourceDocument("", url, source_type, now_iso(), None, False,
+                                      error="source not allowed for this fetcher")
 
         if url in self._denied:
             self.recorder.add(step, source_type.value, url, Outcome.ACCESS_DENIED,
@@ -321,7 +330,8 @@ class Fetcher:
                 "Accept-Encoding": "identity",
             })
             try:
-                with urllib.request.urlopen(req, timeout=budget) as resp:
+                open_url = self.opener or urllib.request.urlopen
+                with open_url(req, timeout=budget) as resp:
                     self._last_content_encoding = resp.headers.get("Content-Encoding", "")
                     return (self._read_bounded(resp, budget), resp.status,
                             resp.headers.get("Content-Type", ""), "")

@@ -381,28 +381,13 @@ _TABLE_COLS = {
     "pershare": "distribution_amount",
 }
 
-_NUM_RX = re.compile(r"(?<![\w.])(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d*\.\d+|\d+)(?![\w])")
-
-
-def _per_share_from_row(row_text: str) -> tuple[Decimal, str] | None:
-    """Pick the per-share amount out of a row that also carries an aggregate
-    'Amount (in millions)' column. Rule: a decimal number, no thousands
-    separator, 0 < v < 100. Ambiguity yields None rather than a guess."""
-    cands = []
-    for mm in _NUM_RX.finditer(row_text):
-        tok = mm.group(1)
-        if "," in tok or "." not in tok:
-            continue
-        try:
-            v = Decimal(tok)
-        except InvalidOperation:
-            continue
-        if Decimal(0) < v < Decimal(100) and v not in cands:
-            cands.append((v, tok))
-    vals = {v for v, _ in cands}
-    if len(vals) != 1:
-        return None
-    return cands[0]
+_PER_SHARE_HEADERS = {"dividendpershare", "amountpershare", "pershare"}
+_TABLE_AMOUNT = re.compile(
+    r"(?:(?P<prefix>US[$]|CA?[$]|USD|CAD|EUR|GBP|[$€£])\s*)?"
+    r"(?P<amount>[0-9]+(?:\.[0-9]+)?|\.[0-9]+)"
+    r"(?:\s+(?P<suffix>USD|CAD|EUR|GBP))?", re.I)
+_CURRENCY_CODES = {"US$": "USD", "C$": "CAD", "CA$": "CAD", "€": "EUR", "£": "GBP"}
+_STANDALONE_CURRENCY = {"$", "USD", "CAD", "EUR", "GBP", *_CURRENCY_CODES}
 
 
 def extract_dividend_table(raw_html: str, normalized: str,
@@ -423,57 +408,74 @@ def extract_dividend_table(raw_html: str, normalized: str,
     best: list[RawExtraction] | None = None
     best_score = -1
     best_rows = {}
+    search_start = 0
     for tbl in _TABLE_RX.findall(raw_html):
-        rows = _ROW_RX.findall(tbl)
         cols = None
-        for row in rows:
-            cells = [c for c in (html_inline_text(x) for x in _CELL_RX.findall(row)) if c]
-            if not cells:
+        amount_index = None
+        header_keys = []
+        for row in _ROW_RX.findall(tbl):
+            raw_cells = _CELL_RX.findall(row)
+            cells = [html_inline_text(x) for x in raw_cells]
+            if not any(cells):
                 continue
             keys = [re.sub(r"[^a-z0-9]", "", c.lower()) for c in cells]
             mapped = [_TABLE_COLS.get(k) for k in keys]
             if "record_date" in mapped and "distribution_amount" in mapped:
-                cols = mapped
+                explicit = [i for i, k in enumerate(keys) if k in _PER_SHARE_HEADERS]
+                amounts = explicit or [i for i, k in enumerate(mapped) if k == "distribution_amount"]
+                dates = [c for c in mapped if c in ("record_date", "pay_date", "ex_date")]
+                cols = mapped if len(amounts) == 1 and len(dates) == len(set(dates)) else None
+                amount_index = amounts[0]
+                header_keys = keys
                 continue
-            if cols is None:
+            # A layout we cannot align safely needs a structured parser.
+            if cols is None or len(cells) != len(cols):
                 continue
-            row_text = " ".join(cells)
-            dates = date_window(row_text)
-            if len(dates) < 2:
+            if re.search(r"<sup\b", raw_cells[amount_index], re.I):
                 continue
-            amt = _per_share_from_row(row_text)
-            if amt is None:
+            match = _TABLE_AMOUNT.fullmatch(cells[amount_index])
+            if not match:
                 continue
-            date_cols = [c for c in cols if c in ("declaration_date", "record_date",
-                                                 "pay_date", "ex_date")]
-            if len(dates) < len(date_cols):
+            val = Decimal(match["amount"])
+            if val <= 0:
                 continue
+            prefix, suffix = match["prefix"], match["suffix"]
+            if not prefix and not suffix and amount_index and not header_keys[amount_index - 1]:
+                # SEC inline tables can reserve a blank-header cell immediately
+                # before the mapped numeric column for its currency token.
+                neighbor = cells[amount_index - 1]
+                if neighbor.upper() in _STANDALONE_CURRENCY:
+                    prefix = neighbor
+            raw_currency = suffix or prefix
+            code = _CURRENCY_CODES.get(raw_currency.upper(), raw_currency.upper()) if raw_currency else ""
+            if prefix and suffix and prefix != "$" and _CURRENCY_CODES.get(prefix.upper(), prefix.upper()) != code:
+                continue
+            populated = [cell for cell in cells if cell]
+            pattern = r"\s+".join(re.escape(cell) for cell in populated)
+            located = re.search(pattern, normalized[search_start:])
+            if not located:
+                continue
+            row_text = located[0]
+            pos = search_start + located.start()
+            span = (pos, pos + len(row_text))
+            search_start = span[1]
             local: dict[str, RawExtraction] = {}
-            pos = normalized.find(row_text)
-            if pos < 0:
-                # html_to_text spaces block elements differently; locate the row
-                # with a whitespace-tolerant pattern so the span stays real.
-                pat = r"\s+".join(re.escape(c) for c in cells)
-                mm = re.search(pat, normalized)
-                if mm:
-                    pos = mm.start()
-                    row_text = mm.group(0)
-            span = (pos, pos + len(row_text)) if pos >= 0 else (0, 0)
-            for key, (d, s0, s1) in zip(date_cols, dates):
-                tok = row_text[s0:s1]
-                if key != "declaration_date":
-                    # raw_value must be the literal source token, not the
-                    # normalised ISO date, or the citation cannot be checked
-                    # against the quote.
-                    local[key] = RawExtraction(key, d, tok, row_text, span,
-                                               "table_date_v1")
-            val, tok = amt
+            for key, cell in zip(cols, cells):
+                if key not in ("record_date", "pay_date", "ex_date"):
+                    continue
+                dates = date_window(cell)
+                if len(dates) == 1:
+                    d, s0, s1 = dates[0]
+                    local[key] = RawExtraction(key, d, cell[s0:s1], row_text, span, "table_date_v2")
+            if "record_date" not in local or not {"pay_date", "ex_date"}.intersection(local):
+                continue
             local["distribution_amount"] = RawExtraction(
-                "distribution_amount", val, tok, row_text, span, "table_amount_v1")
-            cur = "USD" if "$" in row_text else ""
-            if cur:
-                local["currency"] = RawExtraction("currency", cur, "$", row_text, span,
-                                                  "currency_symbol_derived_v1")
+                "distribution_amount", val, match["amount"], row_text, span, "table_amount_v2")
+            if code:
+                derived = code == "$"
+                local["currency"] = RawExtraction(
+                    "currency", "USD" if derived else code, raw_currency, row_text, span,
+                    "currency_symbol_derived_v1" if derived else "currency_explicit_v2")
             score = 0
             if anchor:
                 for k in ("record_date", "pay_date"):

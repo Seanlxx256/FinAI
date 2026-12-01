@@ -78,6 +78,22 @@ class USStoreTest(unittest.TestCase):
         self.assertEqual(report["counts"], {"ambiguous": 1})
         self.assertEqual(len(report["findings"][0]["official_candidates"]), 2)
 
+    def test_conflicting_same_timestamp_cannot_undo_a_cancellation(self):
+        self.ingest("vendor", [event("a")])
+        self.ingest("official", [event("b", state="cancelled", source_revision=3)])
+        result = self.ingest("official", [event("b", source_revision=2)], "1", "2")
+        self.assertEqual((result["versions_added"], result["revision_conflicts_added"]), (0, 1))
+        self.assertEqual(self.reconcile(as_of="2099-01-01T00:00:00Z")["findings"][0]["official"]["state"], "cancelled")
+        self.assertEqual(len(us_store.revision_conflicts(self.db)["conflicts"]), 1)
+        self.assertEqual(self.ingest("official", [event("b", source_revision=4)], "2", "3")["versions_added"], 1)
+
+    def test_same_timestamp_without_revision_is_held_and_batch_is_replayable(self):
+        self.ingest("official", [event("b", state="cancelled")])
+        result = self.ingest("official", [event("b")], "1", "2")
+        self.assertEqual(result["revision_conflicts_added"], 1)
+        self.assertTrue(self.ingest("official", [event("b")], "1", "2")["already_imported"])
+        self.assertEqual(len(us_store.revision_conflicts(self.db)["conflicts"]), 1)
+
     def test_retention_preview_then_purge_preserves_document_hash_and_event_link(self):
         text = " Announcement.\n"
         doc = {"url": "https://test.invalid/announcement", "text": text,
