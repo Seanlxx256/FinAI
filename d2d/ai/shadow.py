@@ -20,6 +20,7 @@ import time
 
 from ..extract import RawExtraction, has_distribution_content, PAY_RX, PAY_RX2, RECORD_RX, RECORD_RX2
 from ..textutil import parse_date
+from ..us_event import competing_dividends
 from ..verify import verify
 from . import PROMPT_VERSION, SCHEMA_VERSION
 from .budget import Budget, BudgetConfig
@@ -75,9 +76,13 @@ def detect_gap(docs, extractions, claim_fields: dict) -> dict:
                                             "access_challenge", "error_page")]
     reasons: list[str] = []
     candidates = []
+    competing_ids = []
     for d in usable:
         if not has_distribution_content(d.text):
             continue
+        if competing_dividends(d.text):
+            reasons.append("competing_dividend_candidates")
+            competing_ids.append(d.doc_id)
         amounts = {m.group(1) for m in _AMOUNT_PAIR_RX.finditer(d.text)}
         if len(amounts) > 1:
             reasons.append("multiple_amounts")
@@ -98,7 +103,9 @@ def detect_gap(docs, extractions, claim_fields: dict) -> dict:
     if not reasons:
         return {"trigger": False, "reasons": ["rules_already_complete"], "note": ""}
     return {"trigger": True, "reasons": sorted(set(reasons)),
-            "missing_fields": missing, "candidate_doc_ids": [d.doc_id for d in candidates]}
+            "missing_fields": missing,
+            "candidate_doc_ids": list(dict.fromkeys(competing_ids)) +
+                [d.doc_id for d in candidates if d.doc_id not in competing_ids]}
 
 
 def build_prompt(doc, chunks: list[dict], security_context: dict) -> tuple[str, str]:

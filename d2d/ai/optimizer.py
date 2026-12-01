@@ -57,7 +57,7 @@ class OptimizationAgent:
             "candidate": {
                 "id": "review_multiple_amounts_with_complete_rule_result",
                 "decision": "requires_review",
-                "description": "Try reducing model calls when the only trigger is multiple amounts and rules verified every required field.",
+                "description": "Audit cases where rules verified every field but multiple amounts triggered shadow. Explain the extra amounts before considering a routing change.",
                 "matched_cases": len(self.matches),
                 "distinct_base_cases": len({row["base_case_id"] for row in self.matches}),
                 "normal_cases": len(normal),

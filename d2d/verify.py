@@ -29,6 +29,7 @@ from .provenance import (LEGAL_FURNISHED, case_level, classify_origin,
                          is_amendment, legal_character)
 from .model import (Evidence, EvidenceMethod, FieldStatus, FieldVerification,
                     Reason, Security, SourceDocument, SourceType, Status)
+from .us_event import competing_dividends
 
 AUTHORITATIVE = (SourceType.REGULATOR, SourceType.ISSUER, SourceType.EXCHANGE)
 
@@ -282,6 +283,22 @@ def verify(claim, security: Security,
           "PASS" if matched else "FAIL",
           f"{len(matched)} matched / {len(diag['unmatched_docs'])} unmatched; "
           "anchored on record/pay dates only, never on the claimed amount")
+
+    competing = []
+    seen_documents = set()
+    for doc, _, _ in matched:
+        if doc.doc_id in seen_documents:
+            continue
+        seen_documents.add(doc.doc_id)
+        candidates = competing_dividends(doc.text or "")
+        if candidates:
+            competing.append({"doc_id": doc.doc_id, "url": doc.url, "candidates": candidates})
+    diag["competing_dividend_candidates"] = competing
+    if competing:
+        reasons.append(Reason.MULTIPLE_DIVIDEND_CANDIDATES)
+    check("unique_dividend_event", "IDENTITY", competing,
+          "FAIL" if competing else "PASS",
+          "competing declaration components require review" if competing else "no competing components detected")
 
     # Display order only. Any genuine conflict below still blocks regardless of
     # which document sorts first, so this cannot be used to prefer a convenient
@@ -553,6 +570,7 @@ def verify(claim, security: Security,
             or Reason.EVENT_TYPE_CONFLICT in reasons
             or Reason.UNRECOGNISED_EVENT_SHAPE in reasons
             or Reason.SECURITY_CLASS_MISMATCH in reasons
+            or Reason.MULTIPLE_DIVIDEND_CANDIDATES in reasons
             or Reason.EVENT_IDENTITY_UNMATCHED in reasons):
         status = Status.BLOCKED
     elif missing_other:
