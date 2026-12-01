@@ -26,7 +26,9 @@ class OfficialReviewTest(unittest.TestCase):
         self.primary = self.candidate('https://www.sec.gov/fixture', 'REGULATOR')
         self.mirror = self.candidate('https://issuer.test/fixture', 'ISSUER')
         self.report = {'securities': [{'ticker': 'EXM', 'candidates': [self.primary, self.mirror]}]}
-        self.assertEqual(us_review.enqueue_discovery(self.db, self.report)['queued'], 2)
+        queued = us_review.enqueue_discovery(self.db, self.report)
+        self.assertEqual(queued['queued'], 2)
+        self.run_id = queued['run_id']
         rows = us_review.list_candidates(self.db)['candidates']
         self.primary_id = next(row['id'] for row in rows if row['url'] == self.primary['url'])
         self.mirror_id = next(row['id'] for row in rows if row['url'] == self.mirror['url'])
@@ -61,6 +63,9 @@ class OfficialReviewTest(unittest.TestCase):
                                           self.reviewed(event('special', amount='0.30', component='special'), '0.30')]}]}
 
     def test_split_mirror_and_replay_reconcile_with_vendor(self):
+        before = us_review.pilot_report(self.db, self.run_id)
+        self.assertEqual(before['pending_candidates'], 2)
+        self.assertEqual(before['evaluation_status'], 'awaiting_signed_events')
         self.assertEqual(us_review.enqueue_discovery(self.db, self.report)['queued'], 0)
         self.assertNotIn('quote', us_review.list_candidates(self.db)['candidates'][0]['metadata']['field_suggestions'][0])
         us_store.import_batch(self.db, batch('vendor', [event('vendor-regular')]))
@@ -74,6 +79,11 @@ class OfficialReviewTest(unittest.TestCase):
         report = us_store.reconcile(self.db, 'vendor', 'official', as_of='2098-01-01T00:00:00Z')
         self.assertEqual(report['counts'], {'agreement': 1, 'official_only': 1})
         self.assertEqual(len(us_review.read_document(self.db, self.primary_id, self.cache)['signed_evidence']), 20)
+        pilot = us_review.pilot_report(self.db, self.run_id)
+        self.assertEqual(pilot['pending_candidates'], 0)
+        self.assertEqual(pilot['signed_event_versions'], 2)
+        self.assertEqual({e['label']['component'] for e in pilot['signed_evaluation_manifest']}, {'regular', 'special'})
+        self.assertTrue(all(e['candidate_id'] == self.primary_id for e in pilot['signed_evaluation_manifest']))
 
     def test_mutated_document_and_bad_pin_cannot_sign(self):
         signoff = self.signoff()

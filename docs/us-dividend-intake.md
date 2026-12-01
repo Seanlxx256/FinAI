@@ -175,3 +175,27 @@ After signing, use `reconcile` to compare the approved event list with the
 licensed vendor batch. Single-source rows and discrepancies still need an
 investigation outcome. Run the existing AI shadow workflow over separately
 labelled samples to measure supplementation and token cost.
+
+## Reproduce the first pilot
+
+Run the AAPL and MAIN discovery example above and save its output as
+`discovery.json`. Queue that report in the pilot database. Pass the returned
+`run_id` to:
+
+```bash
+python3 cli.py us-dividends --db us-dividends.sqlite review-pilot RUN_ID
+```
+
+The report lists source coverage, priorities for pending candidates and an
+evaluation manifest of signed event versions with evidence references. Keep the
+manifest's labels separate from model input when running a replay. The current
+historical replay uses a separate case dataset. A runner that compares shadow
+output directly with the signed pilot manifest is still required.
+
+The [first pilot report](../implementation_handoff/us_pilot_20261201.json)
+records the historical snapshot run. Start with MAIN's ordinary monthly and
+supplemental dividends. Compare the SEC exhibit and issuer release at the event
+level before signing them as mirrors. Check the AAPL declaration separately.
+The MAIN earnings documents and IR homepage need review for dates, scope and
+possible duplicate disclosure. Document candidates are counted separately until
+the reviewer resolves those relationships.

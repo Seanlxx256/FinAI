@@ -982,6 +982,8 @@ def cmd_us_dividends(args):
                 result = us_review.enqueue_discovery(db, json.loads(args.report.read_text(encoding="utf-8")))
             elif args.action == "review-candidates":
                 result = us_review.list_candidates(db, pending_only=not args.all)
+            elif args.action == "review-pilot":
+                result = us_review.pilot_report(db, args.run_id)
             elif args.action == "review-document":
                 result = us_review.read_document(db, args.candidate, args.cache,
                                                  offset=args.offset, limit=args.limit)
@@ -1112,6 +1114,7 @@ def main():
     actions.add_parser("revision-conflicts", help="list revisions held for review")
     actions.add_parser("queue-discovery", help="enqueue official disclosure candidates").add_argument("report", type=Path)
     actions.add_parser("review-candidates", help="list pending or signed discovery candidates").add_argument("--all", action="store_true")
+    actions.add_parser("review-pilot", help="show pilot coverage, review priority and signed evaluation data").add_argument("run_id")
     review_document = actions.add_parser("review-document", help="read pinned candidate evidence and source offsets")
     review_document.add_argument("candidate")
     review_document.add_argument("--cache", type=Path, default=ROOT / "data" / "snapshots")

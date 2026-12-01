@@ -113,6 +113,66 @@ def list_candidates(db, *, pending_only=True):
                             "status": row["action"] or "pending"} for row in rows]}
 
 
+def pilot_report(db, run_id):
+    """A run-scoped review queue and signed evidence manifest for evaluation."""
+    run = db.execute("SELECT coverage FROM discovery_run WHERE id=?", (run_id,)).fetchone()
+    if run is None:
+        raise ValueError(f"unknown discovery run: {run_id}")
+    coverage = json.loads(run["coverage"])
+    ids = {row[0] for row in db.execute(
+        "SELECT candidate_id FROM discovery_run_candidate WHERE run_id=?", (run_id,))}
+    queue = []
+    for candidate in list_candidates(db, pending_only=False)["candidates"]:
+        if candidate["id"] not in ids:
+            continue
+        meta = candidate.pop("metadata")
+        fields = sorted({item["field"] for item in meta["field_suggestions"] if item.get("field")})
+        if meta["competing_components"]:
+            review = "split_or_confirm_components"
+        elif {"distribution_amount", "record_date", "pay_date"}.issubset(fields):
+            review = "check_declaration_fields"
+        elif fields:
+            review = "look_for_missing_event_dates"
+        else:
+            review = "check_for_declaration"
+        queue.append({"id": candidate["id"], "ticker": candidate["ticker"], "url": candidate["url"],
+                      "sha256": candidate["sha256"], "status": candidate["status"],
+                      "source_type": meta["source_type"], "publication_date": meta["publication_date"],
+                      "review_action_hint": review, "suggested_fields": fields,
+                      "primary_candidate_id": candidate["primary_candidate_id"]})
+    priority = {"split_or_confirm_components": 0, "check_declaration_fields": 1,
+                "look_for_missing_event_dates": 2, "check_for_declaration": 3}
+    queue.sort(key=lambda item: (item["status"] != "pending", priority[item["review_action_hint"]], item["ticker"], item["url"]))
+
+    # Only signed event versions with indexed citations qualify. Direct official
+    # feed imports, rejected candidates and mirrors never add labelled events.
+    rows = db.execute("""SELECT e.source_id,e.source_event_id,e.security_id,v.version,v.payload,
+                                v.published_at,v.observed_at,r.candidate_id,r.field,r.span_start,
+                                r.span_end,r.quote_sha256,r.parser_version,c.sha256,s.reviewer,s.signed_at
+                           FROM discovery_review_evidence r
+                           JOIN discovery_run_candidate rc ON rc.candidate_id=r.candidate_id
+                           JOIN discovery_candidate c ON c.id=r.candidate_id
+                           JOIN discovery_decision d ON d.candidate_id=r.candidate_id
+                           JOIN discovery_signoff s ON s.submission_id=d.submission_id
+                           JOIN event_version v ON v.event_id=r.event_id AND v.version=r.version
+                           JOIN event e ON e.id=v.event_id
+                          WHERE rc.run_id=? ORDER BY e.id,v.version,r.field""", (run_id,))
+    events = {}
+    for row in rows:
+        key = (row["source_id"], row["source_event_id"], row["version"], row["candidate_id"])
+        item = events.setdefault(key, {k: row[k] for k in ("source_id", "source_event_id", "security_id",
+                                  "version", "published_at", "observed_at", "candidate_id", "sha256", "reviewer", "signed_at")})
+        item.setdefault("label", json.loads(row["payload"]))
+        item.setdefault("evidence", {})[row["field"]] = {
+            "span": [row["span_start"], row["span_end"]], "quote_sha256": row["quote_sha256"],
+            "parser_version": row["parser_version"]}
+    return {"run_id": run_id, "coverage": coverage, "queued_candidates": len(queue),
+            "pending_candidates": sum(row["status"] == "pending" for row in queue),
+            "signed_event_versions": len(events), "review_queue": queue,
+            "signed_evaluation_manifest": list(events.values()),
+            "evaluation_status": "ready_for_labelled_replay" if events else "awaiting_signed_events"}
+
+
 def _get(db, candidate_id):
     row = db.execute("SELECT * FROM discovery_candidate WHERE id=?", (candidate_id,)).fetchone()
     if row is None:
