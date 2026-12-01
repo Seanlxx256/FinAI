@@ -1,0 +1,206 @@
+"""robots.txt enforcement for every live request.
+
+Why this exists
+---------------
+The vendor declaration source publishes terms that forbid bots, scripts and
+other automated access, with an exception for crawlers that follow its
+robots.txt. Before this module the fetcher never read robots.txt at all, so
+that exception could not be claimed: the code was a script, not a
+robots-respecting crawler. Public visibility of a page is not permission to
+fetch it programmatically.
+
+Enforcement is deliberately placed at the single network entry point, so no
+adapter can bypass it by calling a different helper.
+
+Scope
+-----
+robots.txt governs requests to a site. It does not govern reading a snapshot
+already on our own disk, so replay mode performs no robots check -- it makes no
+request. Live mode always checks.
+
+Status handling follows RFC 9309:
+  200            parse and apply the rules -- but only if the body really is a
+                 policy file (see below)
+  404 / 410      no rules exist, everything allowed
+  other 4xx      no rules available, everything allowed
+  401 / 403      the whole site is off limits
+  5xx / network  unreachable, treated as off limits until it recovers
+
+The last two are the conservative direction: when we cannot read the policy we
+do not assume permission.
+
+Soft-404 bodies
+---------------
+A 200 is not by itself evidence that a policy was served. Some hosts answer
+/robots.txt with an HTML error page or an SPA shell and status 200. Parsing that
+as robots yields zero directives, which reads as "nothing disallowed" and lets
+every path through -- the opposite of the conservative direction, and silently.
+This was not hypothetical: investors.pepsico.com served a 112 KB HTML page and
+was being treated as an allow-all policy.
+
+So a 200 body is classified before it is trusted. HTML markup, or a non-empty
+body carrying no recognisable directive at all, becomes `not_a_policy` and is
+denied. An empty body, or one holding only comments, is a legitimate no-rules
+policy and stays allowed. The same classification runs when a cached body is
+loaded, so caches written before this fix are corrected without a refetch.
+"""
+
+import json
+import re
+import time
+import urllib.error
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.parse import urlsplit
+from urllib.robotparser import RobotFileParser
+
+# A robots.txt is a slow-changing policy document. Re-reading it on every case
+# would add a request per host per run for no benefit; a week is a reasonable
+# freshness window and is recorded so a reader can see when it was last checked.
+MAX_AGE_HOURS = 24.0 * 7
+
+# Clear HTML markup. A robots.txt comment uses '#', never an HTML tag, so any of
+# these near the top of the body means we were served a page, not a policy.
+_HTML_RX = re.compile(r"<\s*(?:!doctype\s+html|html|head|body|script|meta|title)\b",
+                      re.IGNORECASE)
+# Any directive defined by RFC 9309 plus the widely used legacy ones.
+_DIRECTIVE_RX = re.compile(
+    r"(?im)^\s*(?:user-agent|disallow|allow|sitemap|crawl-delay|host)\s*:")
+_HTML_CT_RX = re.compile(r"text/html|application/xhtml", re.IGNORECASE)
+
+
+def looks_like_policy(body: str, content_type: str | None = None) -> bool:
+    """Is this 200 body actually a robots policy rather than an error page?
+
+    Deliberately not a strict `text/plain` requirement: plenty of hosts serve a
+    genuine robots.txt as application/octet-stream or with no content-type at
+    all, and failing those closed would block readable policies for no reason.
+    What is rejected is positive evidence of a page -- HTML markup, or prose
+    with no directive in it.
+    """
+    if content_type and _HTML_CT_RX.search(content_type):
+        return False
+    head = body.lstrip("\ufeff \t\r\n")
+    if _HTML_RX.search(head[:4096]):
+        return False
+    # Empty, or comments only, is a valid policy that excludes nothing.
+    meaningful = [ln for ln in head.splitlines()
+                  if ln.strip() and not ln.lstrip().startswith("#")]
+    if not meaningful:
+        return True
+    return bool(_DIRECTIVE_RX.search(head))
+
+
+class RobotsPolicy:
+    def __init__(self, cache_dir: Path, user_agent: str,
+                 max_age_hours: float = MAX_AGE_HOURS, timeout: float = 15.0):
+        self.cache_dir = Path(cache_dir)
+        self.cache_dir.mkdir(parents=True, exist_ok=True)
+        self.user_agent = user_agent
+        self.max_age_hours = max_age_hours
+        self.timeout = timeout
+        self._parsers: dict[str, RobotFileParser] = {}
+        self._state: dict[str, str] = {}
+        self._delay: dict[str, float | None] = {}
+
+    def _paths(self, host: str) -> tuple[Path, Path]:
+        safe = host.replace(":", "_")
+        return self.cache_dir / f"{safe}.txt", self.cache_dir / f"{safe}.json"
+
+    def _load(self, host: str) -> None:
+        txt_p, meta_p = self._paths(host)
+        if txt_p.exists() and meta_p.exists():
+            try:
+                meta = json.loads(meta_p.read_text())
+                age = (time.time() - datetime.fromisoformat(
+                    meta["fetched_at"]).timestamp()) / 3600
+                if age <= self.max_age_hours:
+                    body = txt_p.read_text()
+                    state = meta.get("state", "parsed")
+                    # Re-classify on load: caches written before the soft-404
+                    # fix carry state="parsed" over an HTML body. Trusting the
+                    # stored label would keep the defect alive for a week.
+                    if state == "parsed" and not looks_like_policy(
+                            body, meta.get("content_type")):
+                        state = "not_a_policy"
+                    self._apply(host, body, state)
+                    return
+            except (OSError, json.JSONDecodeError, KeyError, ValueError):
+                pass
+        self._refresh(host)
+
+    def _apply(self, host: str, body: str, state: str) -> None:
+        rp = RobotFileParser()
+        rp.parse(body.splitlines())
+        self._parsers[host] = rp
+        self._state[host] = state
+        try:
+            self._delay[host] = rp.crawl_delay(self.user_agent)
+        except Exception:
+            self._delay[host] = None
+
+    def _refresh(self, host: str) -> None:
+        url = f"https://{host}/robots.txt"
+        req = urllib.request.Request(url, headers={"User-Agent": self.user_agent,
+                                                   "Accept-Encoding": "identity"})
+        body, state = "", "unreachable"
+        content_type = None
+        try:
+            with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+                body = resp.read(262144).decode("utf-8", "replace")
+                content_type = resp.headers.get("Content-Type")
+                state = "parsed" if looks_like_policy(body, content_type) \
+                    else "not_a_policy"
+        except urllib.error.HTTPError as e:
+            if e.code in (401, 403):
+                state = "denied"
+            elif 400 <= e.code < 500:
+                # Includes 404/410: the site publishes no rules, so nothing is
+                # excluded. This is the RFC's reading, not a convenience.
+                state = "absent"
+            else:
+                state = "unreachable"
+        except (OSError, TimeoutError, ValueError):
+            state = "unreachable"
+
+        txt_p, meta_p = self._paths(host)
+        txt_p.write_text(body)
+        meta_p.write_text(json.dumps(
+            {"host": host, "url": url, "state": state,
+             "content_type": content_type,
+             "fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds")},
+            indent=2))
+        self._apply(host, body, state)
+
+    def check(self, url: str) -> tuple[bool, str]:
+        """Return (allowed, reason). The reason is recorded on the attempt."""
+        host = urlsplit(url).netloc
+        if not host:
+            return False, "no host in url"
+        if host not in self._state:
+            self._load(host)
+        state = self._state.get(host, "unreachable")
+        if state == "denied":
+            return False, "robots.txt returned 401/403; whole host off limits"
+        if state == "unreachable":
+            return False, "robots.txt unreachable; not assuming permission"
+        if state == "not_a_policy":
+            return False, ("robots.txt returned 200 with a page, not a policy; "
+                           "not assuming permission")
+        if state == "absent":
+            return True, "no robots.txt published (4xx); nothing excluded"
+        rp = self._parsers[host]
+        if rp.can_fetch(self.user_agent, url):
+            return True, "allowed by robots.txt"
+        return False, "path disallowed by robots.txt"
+
+    def crawl_delay(self, url: str) -> float | None:
+        host = urlsplit(url).netloc
+        if host not in self._state:
+            self._load(host)
+        return self._delay.get(host)
+
+    def report(self) -> dict:
+        return {h: {"state": s, "crawl_delay": self._delay.get(h)}
+                for h, s in sorted(self._state.items())}

@@ -1,0 +1,321 @@
+"""Rate-limited HTTP with an on-disk snapshot cache and per-attempt logging.
+
+Two modes matter for the experiment:
+
+* live   - fetch from the network, write a snapshot, reuse it while fresh.
+* replay - never touch the network; serve only cached snapshots.
+
+Replay mode is what makes a baseline-vs-candidate comparison meaningful: both
+routes then see exactly the same bytes, so differences in elapsed time and
+attempt count are attributable to the routing policy rather than to the network.
+
+Access rules are respected: a 403 is recorded as ACCESS_DENIED and the URL is
+never retried; 429 backs off; only transient 5xx errors are retried, bounded.
+"""
+
+import hashlib
+import json
+import os
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from urllib.parse import urlsplit
+from datetime import datetime, timezone
+from pathlib import Path
+
+from .model import Outcome, ResearchAttempt, SourceDocument, SourceType
+from .robots import RobotsPolicy
+from .textutil import html_to_text
+
+# SEC's published access policy requires a declared User-Agent containing a
+# contact email address. A UA without one returns 403 -- that is a client
+# configuration failure, NOT an access denial and NOT evidence of absence.
+# Verified empirically against www.sec.gov during development.
+USER_AGENT = "QIS-DocumentToData-Research/0.1 (slxx256@example.com)"
+
+# Conservative per-host budgets. SEC publishes a 10 req/s ceiling; we stay well
+# below it so concurrent workers cannot collectively exceed the limit.
+_HOST_MIN_INTERVAL = {
+    "www.sec.gov": 0.55,
+    "data.sec.gov": 0.55,
+    "stockanalysis.com": 1.0,
+}
+_DEFAULT_MIN_INTERVAL = 1.0
+
+
+def now_iso() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def normalize_url(url: str) -> str:
+    """IRI -> URI. IR pages sometimes emit links containing non-ASCII glyphs,
+    which urllib refuses to encode. Percent-encode the path/query instead."""
+    try:
+        url.encode("ascii")
+        return url
+    except UnicodeEncodeError:
+        pass
+    parts = urllib.parse.urlsplit(url)
+    path = urllib.parse.quote(parts.path, safe="/%:@&=+$,~!*()'")
+    query = urllib.parse.quote(parts.query, safe="=&%?/:@+$,~!*()'")
+    frag = urllib.parse.quote(parts.fragment, safe="=&%?/:@+$,~!*()'")
+    return urllib.parse.urlunsplit((parts.scheme, parts.netloc, path, query, frag))
+
+
+class Recorder:
+    """Collects every research attempt made during one case run."""
+
+    def __init__(self, route_version: str):
+        self.route_version = route_version
+        self.attempts: list[ResearchAttempt] = []
+
+    def add(self, step: str, source_type: str, url: str, outcome: Outcome,
+            elapsed_ms: int, http_status: int | None = None, detail: str = "",
+            from_cache: bool = False) -> ResearchAttempt:
+        a = ResearchAttempt(
+            seq=len(self.attempts) + 1, route_version=self.route_version,
+            step=step, source_type=source_type, url=url, outcome=outcome,
+            elapsed_ms=elapsed_ms, http_status=http_status, detail=detail,
+            from_cache=from_cache)
+        self.attempts.append(a)
+        return a
+
+
+class Fetcher:
+    def __init__(self, cache_dir: Path, recorder: Recorder, mode: str = "live",
+                 max_age_hours: float = 24.0, timeout: float = 25.0):
+        self.cache_dir = Path(cache_dir)
+        self.cache_dir.mkdir(parents=True, exist_ok=True)
+        self.recorder = recorder
+        self.mode = mode
+        self.max_age_hours = max_age_hours
+        self.timeout = timeout
+        self._last_hit: dict[str, float] = {}
+        self._denied: set[str] = set()
+        # robots.txt is enforced here, at the single network entry point, so no
+        # adapter can route around it. The policy cache sits beside the snapshots.
+        self.robots = RobotsPolicy(self.cache_dir.parent / "robots", USER_AGENT)
+
+    # ---------------- cache helpers ----------------
+    def _key(self, url: str) -> str:
+        return hashlib.sha256(url.encode()).hexdigest()
+
+    def _paths(self, url: str) -> tuple[Path, Path]:
+        k = self._key(url)
+        sub = self.cache_dir / k[:2]
+        sub.mkdir(parents=True, exist_ok=True)
+        return sub / f"{k}.body", sub / f"{k}.json"
+
+    def _read_cache(self, url: str) -> tuple[bytes, dict] | None:
+        body_p, meta_p = self._paths(url)
+        if not body_p.exists() or not meta_p.exists():
+            return None
+        try:
+            meta = json.loads(meta_p.read_text())
+            return body_p.read_bytes(), meta
+        except (OSError, json.JSONDecodeError):
+            return None
+
+    def _write_cache(self, url: str, raw: bytes, status: int, ctype: str) -> dict:
+        body_p, meta_p = self._paths(url)
+        body_p.write_bytes(raw)
+        meta = {
+            "url": url, "fetched_at": now_iso(), "http_status": status,
+            "content_type": ctype, "sha256": hashlib.sha256(raw).hexdigest(),
+            "bytes": len(raw),
+        }
+        meta_p.write_text(json.dumps(meta, indent=2))
+        return meta
+
+    def has_snapshot(self, url: str) -> bool:
+        return self._read_cache(url) is not None
+
+    # ---------------- rate limiting ----------------
+    def _throttle(self, url: str) -> None:
+        host = urllib.parse.urlsplit(url).netloc
+        interval = _HOST_MIN_INTERVAL.get(host, _DEFAULT_MIN_INTERVAL)
+        # A published Crawl-delay is a floor we must not go below, even if our
+        # own budget is more permissive.
+        try:
+            published = self.robots.crawl_delay(url)
+        except Exception:
+            published = None
+        if published:
+            interval = max(interval, float(published))
+        last = self._last_hit.get(host, 0.0)
+        wait = interval - (time.monotonic() - last)
+        if wait > 0:
+            time.sleep(wait)
+        self._last_hit[host] = time.monotonic()
+
+    # ---------------- main entry ----------------
+    def fetch(self, url: str, *, source_type: SourceType, step: str,
+              published_at: str | None = None, title: str = "",
+              timeout: float | None = None, form: str = "", items: str = "",
+              accession: str = "") -> SourceDocument:
+        t0 = time.monotonic()
+        self._timeout_override = timeout
+        url = normalize_url(url)
+
+        if url in self._denied:
+            self.recorder.add(step, source_type.value, url, Outcome.ACCESS_DENIED,
+                              0, 403, "previously denied; not retried")
+            return SourceDocument("", url, source_type, now_iso(), 403, False,
+                                  error="access denied earlier in this run")
+
+        cached = self._read_cache(url)
+        if cached is not None:
+            raw, meta = cached
+            age_h = (time.time() - datetime.fromisoformat(meta["fetched_at"]).timestamp()) / 3600
+            if self.mode == "replay" or age_h <= self.max_age_hours:
+                text = self._decode(raw, meta.get("content_type", ""))
+                doc = SourceDocument(
+                    doc_id=SourceDocument.make_id(url, raw), url=url,
+                    source_type=source_type, fetched_at=meta["fetched_at"],
+                    http_status=meta["http_status"], ok=200 <= meta["http_status"] < 300,
+                    sha256=meta["sha256"], snapshot_path=str(self._paths(url)[0]),
+                    published_at=published_at, title=title, text=text,
+                    form=form, items=items, accession=accession)
+                self.recorder.add(step, source_type.value, url, Outcome.CACHED,
+                                  int((time.monotonic() - t0) * 1000),
+                                  meta["http_status"], f"snapshot age {age_h:.1f}h",
+                                  from_cache=True)
+                return doc
+
+        if self.mode == "replay":
+            self.recorder.add(step, source_type.value, url, Outcome.NO_SNAPSHOT,
+                              int((time.monotonic() - t0) * 1000),
+                              detail="replay mode and no cached snapshot")
+            return SourceDocument("", url, source_type, now_iso(), None, False,
+                                  error="no snapshot available in replay mode")
+
+        # Only live requests are gated. Reading our own snapshot is not a
+        # request to the site, so the cache branch above is deliberately exempt.
+        allowed, why = self.robots.check(url)
+        if not allowed:
+            self.recorder.add(step, source_type.value, url, Outcome.ROBOTS_DISALLOWED,
+                              int((time.monotonic() - t0) * 1000), detail=why)
+            return SourceDocument("", url, source_type, now_iso(), None, False,
+                                  error=f"robots: {why}")
+
+        raw, status, ctype, err = self._network(url)
+        elapsed = int((time.monotonic() - t0) * 1000)
+
+        if err == "denied":
+            self._denied.add(url)
+            outcome = Outcome.ACCESS_DENIED
+        elif status == 404:
+            outcome = Outcome.NOT_FOUND
+        elif err == "timeout":
+            outcome = Outcome.TIMEOUT
+        elif status is None or status >= 400:
+            outcome = Outcome.HTTP_ERROR
+        else:
+            outcome = Outcome.OK
+
+        meta = {}
+        if raw is not None and status and 200 <= status < 300:
+            meta = self._write_cache(url, raw, status, ctype)
+
+        self.recorder.add(step, source_type.value, url, outcome, elapsed, status, err)
+
+        text = self._decode(raw, ctype) if raw is not None else ""
+        return SourceDocument(
+            doc_id=SourceDocument.make_id(url, raw or b""), url=url,
+            source_type=source_type, fetched_at=now_iso(), http_status=status,
+            ok=bool(status and 200 <= status < 300),
+            sha256=meta.get("sha256", ""), snapshot_path=str(self._paths(url)[0]) if meta else "",
+            published_at=published_at, title=title, error=err, text=text,
+            form=form, items=items, accession=accession)
+
+    # ---------------- network ----------------
+    def _network(self, url: str) -> tuple[bytes | None, int | None, str, str]:
+        # Per-host circuit breaker. One unresponsive host used to stall the whole
+        # run: a warm pass sat for 14 minutes on an ESTABLISHED socket with no
+        # bytes arriving. After two timeouts a host is skipped for the rest of
+        # the run, which bounds the damage without abandoning the case.
+        host = urlsplit(url).netloc
+        trips = getattr(self, "_host_timeouts", None)
+        if trips is None:
+            trips = self._host_timeouts = {}
+        if trips.get(host, 0) >= 2:
+            return None, None, "", "host circuit open"
+        retries = 2
+        budget = getattr(self, "_timeout_override", None) or self.timeout
+        for attempt in range(retries + 1):
+            self._throttle(url)
+            req = urllib.request.Request(url, headers={
+                "User-Agent": USER_AGENT,
+                "Accept": "text/html,application/json,application/xhtml+xml,*/*",
+                "Accept-Encoding": "identity",
+            })
+            try:
+                with urllib.request.urlopen(req, timeout=budget) as resp:
+                    return (self._read_bounded(resp, budget), resp.status,
+                            resp.headers.get("Content-Type", ""), "")
+            except urllib.error.HTTPError as e:
+                if e.code in (401, 403):
+                    return None, e.code, "", "denied"
+                if e.code == 404:
+                    return None, 404, "", "not found"
+                if e.code == 429:
+                    time.sleep(min(2 ** attempt * 2.0, 8.0))
+                    continue
+                if 500 <= e.code < 600 and attempt < retries:
+                    time.sleep(1.5 * (attempt + 1))
+                    continue
+                return None, e.code, "", f"http {e.code}"
+            except TimeoutError:
+                trips[host] = trips.get(host, 0) + 1
+                # A timeout is transient, but retrying it multiplies wall-clock
+                # latency; bound it to a single retry, and none once the host
+                # has already shown it is not answering.
+                if attempt < 1 and trips[host] < 2:
+                    continue
+                return None, None, "", "timeout"
+            except OSError as e:
+                if attempt < retries:
+                    time.sleep(1.0)
+                    continue
+                return None, None, "", f"network: {e}"
+        return None, None, "", "exhausted retries"
+
+    @staticmethod
+    def _read_bounded(resp, budget: float, hard_cap: float = 45.0) -> bytes:
+        """Read the body under a TOTAL wall-clock deadline.
+
+        `urlopen(timeout=...)` bounds a single socket operation, not the whole
+        response. A server that dribbles bytes resets that timer on every read
+        and can hold the connection open indefinitely -- observed here as a
+        14-minute stall with an ESTABLISHED socket and no new snapshot. Chunked
+        reading with a total deadline turns that into a normal timeout.
+        """
+        deadline = time.monotonic() + min(max(budget * 2, budget), hard_cap)
+        chunks: list[bytes] = []
+        while True:
+            if time.monotonic() > deadline:
+                raise TimeoutError("total response deadline exceeded")
+            block = resp.read(65536)
+            if not block:
+                break
+            chunks.append(block)
+        return b"".join(chunks)
+
+    @staticmethod
+    def _decode(raw: bytes | None, ctype: str) -> str:
+        if raw is None:
+            return ""
+        text = raw.decode("utf-8", "replace")
+        if "json" in ctype or text.lstrip()[:1] in ("{", "["):
+            return text
+        return html_to_text(text)
+
+    def fetch_json(self, url: str, *, source_type: SourceType, step: str):
+        doc = self.fetch(url, source_type=source_type, step=step)
+        if not doc.ok:
+            return None, doc
+        try:
+            return json.loads(doc.text), doc
+        except json.JSONDecodeError:
+            return None, doc

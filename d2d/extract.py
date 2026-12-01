@@ -1,0 +1,868 @@
+"""Deterministic field extraction with verbatim evidence spans.
+
+Every extractor returns the value AND the exact slice of document text that
+supports it. Nothing here calls a model, so the same bytes always produce the
+same fields -- a prerequisite for a reproducible routing experiment.
+"""
+
+import re
+from dataclasses import dataclass
+from decimal import Decimal, InvalidOperation
+from datetime import date, timedelta
+from pathlib import Path
+
+from .textutil import parse_date
+
+DATE_FRAG = (r"(?:[A-Za-z]{3,9}\.?\s+\d{1,2}(?:st|nd|rd|th)?,?\s+\d{4}"
+             r"|\d{4}-\d{2}-\d{2}"
+             r"|\d{1,2}(?:st|nd|rd|th)?\s+[A-Za-z]{3,9}\.?,?\s+\d{4})")
+
+AMOUNT_RX = re.compile(
+    r"dividend(?:s)?\s+(?:of\s+|in\s+the\s+amount\s+of\s+)?"
+    r"(?P<cur>US\$|USD\s?|C\$|CAD\s?|EUR\s?|\u20ac|\$)?\s*"
+    r"(?P<amt>\d*\.\d+|\d+(?:\.\d+)?)"
+    r"\s*(?P<per>per\s+(?:common\s+|ordinary\s+)?share)", re.I)
+
+# Dividend-increase releases say "to X from Y", never "dividend of X".
+# Realty Income's 137th increase was missed entirely for this reason.
+#
+# The trailing "from Y" was later dropped: Emerson writes "declared a 7%
+# quarterly cash dividend increase to $0.595 per share ... payable December 10"
+# with no prior rate quoted at all. Requiring "from" lost the amount while the
+# independent date regexes still fired, producing the tell-tale signature of
+# SUPPORTED dates next to a MISSING amount.
+INCREASE_RX = re.compile(
+    r"dividend\s+(?:increase\s+)?to\s+(?P<cur>US\$|USD\s?|C\$|CAD\s?|\$)?\s*"
+    r"(?P<amt>\d*\.\d+|\d+(?:\.\d+)?)\s*"
+    r"(?P<per>per\s+(?:common\s+|ordinary\s+)?share)", re.I)
+
+# Issuers insert the security between "dividend" and the amount:
+#   Paychex: "a regular quarterly cash dividend on Paychex common stock of
+#             $1.19 per share, payable on November 25, 2026"
+# The gap is bounded and must end in a stock/share noun, so this cannot reach
+# across into an unrelated figure. The value itself stays strict: digits
+# followed immediately by "per share".
+STOCK_QUALIFIED_RX = re.compile(
+    r"dividend(?:s)?\s+(?:on|for)\s+(?:[\w.&'\u2019\-]+\s+){0,5}?"
+    r"(?:common\s+stock|common\s+shares|ordinary\s+shares|capital\s+stock)\s+of\s+"
+    r"(?P<cur>US\$|USD\s?|C\$|CAD\s?|EUR\s?|\u20ac|\$)?\s*"
+    r"(?P<amt>\d*\.\d+|\d+(?:\.\d+)?)\s*"
+    r"(?P<per>per\s+(?:common\s+|ordinary\s+)?share)", re.I)
+
+# "a quarterly cash dividend of $0.27" without an immediate "per share"
+AMOUNT_RX_LOOSE = re.compile(
+    r"(?:cash\s+)?dividend\s+of\s+(?P<cur>US\$|USD\s?|C\$|CAD\s?|\$)?\s*"
+    r"(?P<amt>\d*\.\d+|\d+(?:\.\d+)?)", re.I)
+
+PAY_RX = re.compile(r"(?:payable|paid)\s+(?:on\s+|to\s+shareholders\s+on\s+)?(?P<d>" + DATE_FRAG + r")", re.I)
+PAY_RX2 = re.compile(r"payment\s+date\s+(?:of\s+|is\s+|will\s+be\s+)?(?P<d>" + DATE_FRAG + r")", re.I)
+
+RECORD_RX = re.compile(
+    r"(?:share\s?holders|stock\s?holders|share\s?owners|holders|owners)\s+of\s+record\s+"
+    # filers insert a security qualifier here, e.g. XOM: "of record of common
+    # stock at the close of business on November 16, 2026"
+    r"(?:of\s+(?:the\s+)?(?:common\s+stock|capital\s+stock|our\s+common\s+stock)\s+)?"
+    r"(?:as\s+of\s+|at\s+|on\s+)?(?:the\s+close\s+of\s+business\s+(?:on\s+|of\s+)?)?"
+    r"(?P<d>" + DATE_FRAG + r")", re.I)
+RECORD_RX2 = re.compile(r"record\s+date\s+(?:of\s+|is\s+|will\s+be\s+)?(?P<d>" + DATE_FRAG + r")", re.I)
+
+EX_RX = re.compile(
+    r"ex[-\s]?(?:dividend\s+)?date\s+(?:of\s+|is\s+|will\s+be\s+)?(?P<d>" + DATE_FRAG + r")", re.I)
+
+DECLARED_RX = re.compile(r"\b(declared|declares|announced|announces|approved)\b", re.I)
+SPECIAL_RX = re.compile(r"\bspecial\s+(?:cash\s+)?dividend\b", re.I)
+STOCK_DIV_RX = re.compile(r"\b(stock\s+dividend|share\s+dividend|stock\s+split|share\s+split)\b", re.I)
+ROC_RX = re.compile(r"\breturn\s+of\s+capital\b", re.I)
+
+_SENT_BREAK = re.compile(r"(?<=[.;])\s+")
+
+
+@dataclass
+class RawExtraction:
+    field_name: str
+    value: object
+    raw_value: str
+    quote: str
+    span: tuple[int, int]
+    extractor: str
+    # EXACT = about this event; RATE_ONLY = a standing rate for another period.
+    period_scope: str = "EXACT"
+
+
+_BOUNDARY_RX = re.compile(r"(?:\.\s)|(?:[\u2022\u25cf\u00b7\|\n\r\t])")
+
+
+def _sentence_around(text: str, start: int, end: int, pad: int = 320) -> str:
+    """The declaration sentence only.
+
+    Press releases list declarations as bullets with no terminal period, so
+    splitting on ". " alone ran the quote into neighbouring marketing text. That
+    made the same release look different on sec.gov and on the issuer site, and
+    defeated same-declaration detection. Bullets, pipes and newlines are
+    boundaries too.
+    """
+    lo = max(0, start - pad)
+    hi = min(len(text), end + pad)
+    left = None
+    for m in _BOUNDARY_RX.finditer(text, lo, start):
+        left = m
+    right = _BOUNDARY_RX.search(text, end, hi)
+    lo = left.end() if left else lo
+    hi = right.start() if right else hi
+    return text[lo:hi].strip()
+
+
+# An annualised rate is not a per-payment distribution. PepsiCo's 10-Q says
+# "a 4% increase in our annualized dividend to $5.92 per share from $5.69";
+# the increase pattern happily read 5.92 as the dividend. Reject on wording.
+_ANNUALISED_RX = re.compile(
+    r"\bannual(?:ized|ised|ized)?\b|\bper\s+annum\b|\bfull[\s-]year\b", re.I)
+
+
+def _first_usable_amount(text: str):
+    """First amount match whose own sentence is not an annual/aggregate figure."""
+    for rx in (AMOUNT_RX, INCREASE_RX, STOCK_QUALIFIED_RX, AMOUNT_RX_LOOSE):
+        for mm in rx.finditer(text):
+            q = _sentence_around(text, mm.start(), mm.end())
+            if _ANNUALISED_RX.search(q) or _ANNUAL_TOTAL_RX.search(q):
+                continue
+            return mm
+    return None
+
+
+def _values_eq_str(a: str, b) -> bool:
+    try:
+        return Decimal(a) == Decimal(str(b))
+    except Exception:
+        return False
+
+
+def _amount(cur: str | None, amt: str) -> tuple[Decimal, str, bool]:
+    """Returns (value, currency, currency_is_explicit)."""
+    try:
+        val = Decimal(amt)
+    except InvalidOperation:
+        raise ValueError(f"unparseable amount {amt!r}")
+    c = (cur or "").strip().upper().replace(" ", "")
+    if c in ("US$", "USD"):
+        return val, "USD", True
+    if c in ("C$", "CAD"):
+        return val, "CAD", True
+    if c in ("EUR", "\u20ac"):
+        return val, "EUR", True
+    if c == "$":
+        # Bare '$' is ambiguous in isolation; treated as a derivation, not a quote.
+        return val, "USD", False
+    return val, "", False
+
+
+def extract_dividend_fields(text: str) -> list[RawExtraction]:
+    out: list[RawExtraction] = []
+    if not text:
+        return out
+
+    # Guard against silently picking one of several distributions in the same
+    # document (e.g. a regular monthly plus a supplemental dividend). When the
+    # per-share amount is ambiguous we emit no amount evidence at all, which
+    # forces an explicit unresolved state rather than a guess.
+    amounts = []
+    for mm in AMOUNT_RX.finditer(text):
+        try:
+            v, _, _ = _amount(mm.groupdict().get("cur"), mm.group("amt"))
+        except ValueError:
+            continue
+        if v not in amounts:
+            amounts.append(v)
+    ambiguous = len(amounts) > 1
+
+    # An ambiguity caused by a named supplemental/special component is not the
+    # same as an unexplained ambiguity. Emit every distinct per-share amount with
+    # its own quote so the adjudicator can recognise SCOPE_DIFFERENCE and refuse,
+    # instead of the extractor silently dropping the field and hiding the issue.
+    # Scoped: a stray "additional" 80 pages away must not turn a plain
+    # declaration into a multi-component one and emit every number in the file.
+    _scope_named = any(_SCOPE_NAMED_RX.search(text[lo:hi])
+                       for lo, hi in declaration_windows(text))
+    if ambiguous and _scope_named:
+        seen = set()
+        for mm in AMOUNT_RX.finditer(text):
+            try:
+                val, ccy, explicit = _amount(mm.groupdict().get("cur"), mm.group("amt"))
+            except ValueError:
+                continue
+            if val in seen:
+                continue
+            seen.add(val)
+            span = (mm.start(), mm.end())
+            quote = _sentence_around(text, *span)
+            out.append(RawExtraction("distribution_amount", val, mm.group("amt"),
+                                     quote, span, "amount_per_share_multi_component_v1"))
+        return out + _dates_and_currency(text)
+
+    # When several per-share numbers appear, a declaration verb identifies which
+    # one is THE declaration. Realty Income's 10-Q lists every monthly increase
+    # in a table plus one "we declared a dividend of $0.2715" subsequent event;
+    # without this the ambiguity guard discarded the whole document.
+    if ambiguous and not _scope_named:
+        declared = []
+        for mm in AMOUNT_RX.finditer(text):
+            q = _sentence_around(text, mm.start(), mm.end())
+            if _ANNUALISED_RX.search(q) or _ANNUAL_TOTAL_RX.search(q):
+                continue
+            if DECLARED_RX.search(q):
+                try:
+                    v, _, _ = _amount(mm.groupdict().get("cur"), mm.group("amt"))
+                except ValueError:
+                    continue
+                if v not in declared:
+                    declared.append(v)
+        if len(declared) == 1:
+            ambiguous = False
+            m = next(mm for mm in AMOUNT_RX.finditer(text)
+                     if _values_eq_str(mm.group("amt"), declared[0]))
+            val, ccy, explicit = _amount(m.groupdict().get("cur"), m.group("amt"))
+            span = (m.start(), m.end())
+            quote = _sentence_around(text, *span)
+            out.append(RawExtraction("distribution_amount", val, m.group("amt"),
+                                     quote, span, "amount_declared_disambiguated_v1"))
+            out.extend(_dates_and_currency(text))
+            out.extend(_explicit_currency(text))
+            return out
+
+    m = _first_usable_amount(text)
+    if m and not ambiguous:
+        val, ccy, explicit = _amount(m.groupdict().get("cur"), m.group("amt"))
+        span = (m.start(), m.end())
+        quote = _sentence_around(text, *span)
+        out.append(RawExtraction("distribution_amount", val, m.group("amt"),
+                                 quote, span, "amount_per_share_v1"))
+        if ccy:
+            out.append(RawExtraction("currency", ccy,
+                                     (m.groupdict().get("cur") or "").strip(),
+                                     quote, span,
+                                     "currency_explicit_v1" if explicit
+                                     else "currency_symbol_derived_v1"))
+
+    out.extend(_dates_and_currency(text))
+    out.extend(_explicit_currency(text))
+    return out
+
+
+_SCOPE_NAMED_RX = re.compile(r"\b(?:supplemental|special|additional|extra)\b", re.I)
+
+# Explicit currency statements. Without these, `currency` could only ever be a
+# DERIVATION from a bare "$", so a source saying CAD in words went unnoticed.
+_CCY_WORDS = (
+    (re.compile(r"\b(?:in|paid\s+in|payable\s+in)\s+Canadian\s+dollars\b", re.I), "CAD"),
+    (re.compile(r"\b(?:in|paid\s+in|payable\s+in)\s+(?:U\.?S\.?|United\s+States)\s+dollars\b", re.I), "USD"),
+    (re.compile(r"\b(?:in|paid\s+in|payable\s+in)\s+euros?\b", re.I), "EUR"),
+    (re.compile(r"\(\s*(CAD|USD|EUR|GBP|CHF|JPY|HKD|AUD)\s*\)"), None),
+    (re.compile(r"\b(?:C\$|US\$|CA\$)"), None),
+)
+
+
+def _explicit_currency(text: str) -> list[RawExtraction]:
+    """Currency stated for THIS distribution, not anywhere in the filing.
+
+    Scanning the whole document read PepsiCo's euro-denominated bond notes
+    ("these notes, issued in euros") and returned EUR for a USD dividend.
+    Same failure class as the whole-document shape sentinel: a 10-K mentions
+    many currencies, most of them nothing to do with the distribution.
+    """
+    out = []
+    wins = declaration_windows(text)
+    if not wins:
+        return out
+    for lo, hi in wins:
+        region = text[lo:hi]
+        for rx, fixed in _CCY_WORDS:
+            m = rx.search(region)
+            if not m:
+                continue
+            tok = m.group(0)
+            if fixed:
+                code = fixed
+            else:
+                g = (m.group(1) if m.groups() else tok).upper().replace(" ", "")
+                code = {"C$": "CAD", "CA$": "CAD", "US$": "USD"}.get(g, g)
+            span = (lo + m.start(), lo + m.end())
+            quote = _sentence_around(region, m.start(), m.end())
+            if not _DIV_WORD_RX.search(quote):
+                continue
+            if any(o.value == code for o in out):
+                continue
+            out.append(RawExtraction("currency", code, tok, quote, span,
+                                     "currency_explicit_statement_v1"))
+    return out
+
+
+def _dates_and_currency(text: str) -> list[RawExtraction]:
+    out: list[RawExtraction] = []
+    for rx, name, tag in ((PAY_RX, "pay_date", "pay_payable_v1"),
+                          (PAY_RX2, "pay_date", "pay_paymentdate_v1"),
+                          (RECORD_RX, "record_date", "record_holders_v1"),
+                          (RECORD_RX2, "record_date", "record_recorddate_v1"),
+                          (EX_RX, "ex_date", "ex_explicit_v1")):
+        if any(o.field_name == name for o in out):
+            continue
+        mm = rx.search(text)
+        if not mm:
+            continue
+        d = parse_date(mm.group("d"))
+        if d is None:
+            continue
+        span = (mm.start(), mm.end())
+        out.append(RawExtraction(name, d, mm.group("d"),
+                                 _sentence_around(text, *span), span, tag))
+    out.extend(_explicit_currency(text))
+    return out
+
+
+def classify_event(text: str) -> tuple[str, list[str]]:
+    """Return an event-type suggestion plus flags, without overwriting the claim.
+
+    Flags are read from the declaration neighbourhood, not the whole page.
+    Paychex's press release was classified STOCK_DISTRIBUTION because the IR
+    navigation menu contains a link titled "Stock Split History". That refused
+    ex-date derivation and blocked a case whose four other fields were all
+    supported. Whole-document scanning was already measured and rejected for
+    the shape sentinel; this function had not been converted.
+
+    When no declaration window exists there is no amount to anchor on, so the
+    whole text is still scanned. That is the conservative direction: a document
+    describing only a stock distribution must not lose its flag just because it
+    quotes no cash figure.
+    """
+    wins = declaration_windows(text)
+    region = " ".join(text[lo:hi] for lo, hi in wins) if wins else text
+    flags: list[str] = []
+    if SPECIAL_RX.search(region):
+        flags.append("SPECIAL_DIVIDEND")
+    if ROC_RX.search(region):
+        flags.append("RETURN_OF_CAPITAL")
+    if STOCK_DIV_RX.search(region):
+        flags.append("STOCK_DISTRIBUTION")
+    has_cash_amount = _first_usable_amount(text) is not None
+    if has_cash_amount and DECLARED_RX.search(text):
+        return "CASH_DISTRIBUTION", flags
+    if has_cash_amount:
+        return "CASH_DISTRIBUTION_UNDECLARED", flags
+    return "UNKNOWN", flags
+
+
+_TABLE_RX = re.compile(r"<table\b.*?</table>", re.I | re.S)
+_ROW_RX = re.compile(r"<tr\b[^>]*>(.*?)</tr>", re.I | re.S)
+_CELL_RX = re.compile(r"<t[hd]\b[^>]*>(.*?)</t[hd]>", re.I | re.S)
+
+_TABLE_COLS = {
+    "declarationdate": "declaration_date",
+    "recorddate": "record_date",
+    "paymentdate": "pay_date",
+    "payabledate": "pay_date",
+    "paydate": "pay_date",
+    "dividendpershare": "distribution_amount",
+    "amountpershare": "distribution_amount",
+    "dividendamount": "distribution_amount",
+    "exdividenddate": "ex_date",
+    # Short headers actually used by issuers. PepsiCo: Declared/Amount/Record/
+    # Payable/Type. Keys are stripped of hyphens too -- Main Street writes
+    # "Ex-Dividend Date", which normalised to "ex-dividenddate" and matched none
+    # of the entries above, so its whole table was skipped.
+    "declared": "declaration_date",
+    "declaration": "declaration_date",
+    "record": "record_date",
+    "payable": "pay_date",
+    "payment": "pay_date",
+    "paid": "pay_date",
+    "amount": "distribution_amount",
+    "exdividend": "ex_date",
+    "exdate": "ex_date",
+    "cashamount": "distribution_amount",
+    "pershare": "distribution_amount",
+}
+
+_NUM_RX = re.compile(r"(?<![\w.])(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d*\.\d+|\d+)(?![\w])")
+
+
+def _per_share_from_row(row_text: str) -> tuple[Decimal, str] | None:
+    """Pick the per-share amount out of a row that also carries an aggregate
+    'Amount (in millions)' column. Rule: a decimal number, no thousands
+    separator, 0 < v < 100. Ambiguity yields None rather than a guess."""
+    cands = []
+    for mm in _NUM_RX.finditer(row_text):
+        tok = mm.group(1)
+        if "," in tok or "." not in tok:
+            continue
+        try:
+            v = Decimal(tok)
+        except InvalidOperation:
+            continue
+        if Decimal(0) < v < Decimal(100) and v not in cands:
+            cands.append((v, tok))
+    vals = {v for v, _ in cands}
+    if len(vals) != 1:
+        return None
+    return cands[0]
+
+
+def extract_dividend_table(raw_html: str, normalized: str,
+                           anchor: dict | None = None) -> list[RawExtraction]:
+    """Some issuers (e.g. Microsoft) disclose dividends as a table, not a sentence:
+
+        Declaration Date | Record Date | Payment Date | Dividend Per Share | Amount
+
+    Header keys are whitespace-normalised because block elements inside a cell
+    can concatenate words ('DividendPer Share'). Data rows are mapped by header
+    semantics, not by raw column index, because spacer and currency cells shift
+    positions. When several quarters are listed, the row is selected by the
+    claim's DATE anchor only -- never by the amount under test.
+    """
+    from .textutil import html_inline_text, date_window
+
+    best: list[RawExtraction] | None = None
+    best_score = -1
+    for tbl in _TABLE_RX.findall(raw_html):
+        rows = _ROW_RX.findall(tbl)
+        cols = None
+        for row in rows:
+            cells = [c for c in (html_inline_text(x) for x in _CELL_RX.findall(row)) if c]
+            if not cells:
+                continue
+            keys = [re.sub(r"[^a-z0-9]", "", c.lower()) for c in cells]
+            mapped = [_TABLE_COLS.get(k) for k in keys]
+            if "record_date" in mapped and "distribution_amount" in mapped:
+                cols = mapped
+                continue
+            if cols is None:
+                continue
+            row_text = " ".join(cells)
+            dates = date_window(row_text)
+            if len(dates) < 2:
+                continue
+            amt = _per_share_from_row(row_text)
+            if amt is None:
+                continue
+            date_cols = [c for c in cols if c in ("declaration_date", "record_date",
+                                                 "pay_date", "ex_date")]
+            if len(dates) < len(date_cols):
+                continue
+            local: dict[str, RawExtraction] = {}
+            pos = normalized.find(row_text)
+            if pos < 0:
+                # html_to_text spaces block elements differently; locate the row
+                # with a whitespace-tolerant pattern so the span stays real.
+                pat = r"\s+".join(re.escape(c) for c in cells)
+                mm = re.search(pat, normalized)
+                if mm:
+                    pos = mm.start()
+                    row_text = mm.group(0)
+            span = (pos, pos + len(row_text)) if pos >= 0 else (0, 0)
+            for key, (d, s0, s1) in zip(date_cols, dates):
+                tok = row_text[s0:s1]
+                if key != "declaration_date":
+                    # raw_value must be the literal source token, not the
+                    # normalised ISO date, or the citation cannot be checked
+                    # against the quote.
+                    local[key] = RawExtraction(key, d, tok, row_text, span,
+                                               "table_date_v1")
+            val, tok = amt
+            local["distribution_amount"] = RawExtraction(
+                "distribution_amount", val, tok, row_text, span, "table_amount_v1")
+            cur = "USD" if "$" in row_text else ""
+            if cur:
+                local["currency"] = RawExtraction("currency", cur, "$", row_text, span,
+                                                  "currency_symbol_derived_v1")
+            score = 0
+            if anchor:
+                for k in ("record_date", "pay_date"):
+                    a, g = anchor.get(k), local.get(k)
+                    if a and g:
+                        if a == g.value:
+                            score += 3
+                        elif abs((a - g.value).days) <= 3:
+                            score += 1
+                        else:
+                            score -= 4
+            if score > best_score:
+                best_score, best = score, list(local.values())
+        if best is not None and best_score > 0:
+            break
+    if best is None:
+        return []
+    if anchor and best_score <= 0:
+        # No row matches the claimed event dates: do not offer a wrong quarter.
+        return []
+    return best
+
+
+def extract_from_document(doc, anchor: dict | None = None,
+                          embedded: bool = True) -> list[RawExtraction]:
+    """Sentence extraction first; fall back to table extraction for fields the
+    sentences did not supply. `anchor` carries the claim's DATES only, used to
+    pick the right row when a document lists several quarters."""
+    out = extract_dividend_fields(doc.text)
+    have = {e.field_name for e in out}
+    if {"distribution_amount", "record_date", "pay_date"}.issubset(have):
+        return out
+    raw = ""
+    if getattr(doc, "snapshot_path", ""):
+        p = Path(doc.snapshot_path)
+        if p.exists():
+            raw = p.read_bytes().decode("utf-8", "replace")
+    if not raw:
+        return out
+    for e in extract_dividend_table(raw, doc.text, anchor):
+        if e.field_name not in have:
+            out.append(e)
+            have.add(e.field_name)
+
+    # ---- Fallback: the page renders client-side -----------------------------
+    # HTTP 200 with a large body and no readable dividend text usually means the
+    # table is built by JS. The rows are still in the bytes, inside a JSON
+    # payload. Recover the markup and run the SAME extractors and rules on it.
+    if embedded and not {"distribution_amount", "record_date", "pay_date"}.issubset(have):
+        from .embedded import recover_html
+        from .textutil import html_to_text
+        rec_html = recover_html(raw)
+        if rec_html:
+            rec_text = html_to_text(rec_html)
+            for e in extract_dividend_fields(rec_text):
+                if e.field_name not in have:
+                    e.extractor += "+embedded"
+                    out.append(e)
+                    have.add(e.field_name)
+            for e in extract_dividend_table(rec_html, rec_text, anchor):
+                if e.field_name not in have:
+                    e.extractor += "+embedded"
+                    out.append(e)
+                    have.add(e.field_name)
+    return out
+
+
+def mentions_security(text: str, name: str | None, ticker: str) -> bool:
+    """Loose identity check for non-SEC sources. SEC identity is structural (CIK)."""
+    hay = text.lower()
+    if ticker and re.search(r"\b" + re.escape(ticker.lower()) + r"\b", hay):
+        return True
+    if name:
+        core = re.sub(r"\b(inc|corp|corporation|company|co|ltd|plc|holdings|group)\b\.?",
+                      "", name.lower()).strip(" ,.")
+        core = re.sub(r"\s+", " ", core)
+        if len(core) >= 4 and core in hay:
+            return True
+    return False
+
+# --------------------------------------------------------------------------
+# Content presence vs extraction success.
+#
+# MAIN's IR page carries "$0.27 Per Share" regular monthly plus "$0.30 Per
+# Share" supplemental, but the multi-amount ambiguity guard (correctly) refuses
+# to guess a single value. Returning "no evidence" there must NOT be recorded
+# as "this page has nothing" -- that permanently skips a productive page.
+# --------------------------------------------------------------------------
+_MONEY_PER_SHARE_RX = re.compile(
+    r"(?:US\$|C\$|\$)\s?\d+\.\d{2,4}\s*(?:per\s+share|a\s+share|/\s*share)", re.I)
+_DIVIDEND_WORD_RX = re.compile(r"\bdividend|\bdistribution\b", re.I)
+
+
+def has_distribution_content(text: str) -> bool:
+    """True when the document plausibly carries a distribution declaration.
+
+    Deliberately looser than the extractors: it only decides whether a retrieval
+    target is worth revisiting, never what the field values are.
+    """
+    if not _DIVIDEND_WORD_RX.search(text):
+        return False
+    return bool(_MONEY_PER_SHARE_RX.search(text)
+                or AMOUNT_RX.search(text)
+                or AMOUNT_RX_LOOSE.search(text))
+
+
+# --------------------------------------------------------------------------
+# Unrecognised event-shape sentinel
+#
+# The field contract can only catch "the values disagree". It cannot catch
+# "this is not the kind of event the AF formula assumes". An optional/scrip
+# dividend has a perfectly clean amount, currency and two dates -- every field
+# check passes -- yet Ulysses 5.a (cash) is the wrong formula for it.
+#
+# This sentinel is a VETO, not an extractor: it never produces a field value and
+# never resolves anything. It only decides whether to abstain. Same design rule
+# as has_distribution_content(): recognition may be loose, valuation may not.
+#
+# Patterns are deliberately multi-word. Bare "elect" would fire on "election of
+# directors" in almost every 8-K; bare "optional" on boilerplate. Every pattern
+# below was checked against the real snapshot corpus for false positives.
+# --------------------------------------------------------------------------
+SHAPE_PATTERNS: tuple[tuple[str, re.Pattern], ...] = (
+    ("CASH_OR_STOCK_ELECTION",
+     re.compile(r"\belect(?:ion)?\s+(?:to\s+)?(?:receive|take)\b"
+                r"|\bin\s+cash\s+or\s+in\s+(?:newly\s+issued\s+)?shares\b"
+                r"|\b(?:cash|shares)\s+or\s+(?:in\s+)?(?:newly\s+issued\s+)?(?:shares|stock)\b",
+                re.I)),
+    # A plain DRIP is deliberately NOT a veto: most plans buy shares on the open
+    # market and leave the cash dividend untouched. Mentioning one is not an
+    # anomaly. Only an election to take NEWLY ISSUED shares instead of cash is,
+    # which CASH_OR_STOCK_ELECTION and SCRIP_ALTERNATIVE already cover.
+    ("SCRIP_ALTERNATIVE",
+     re.compile(r"\bscrip\s+(?:dividend|alternative|option)\b"
+                r"|\bin\s+lieu\s+of\s+(?:a\s+)?cash\s+dividend\b", re.I)),
+    ("STOCK_SETTLED_DIVIDEND",
+     re.compile(r"\b(?:satisfied|settled|paid)\s+by\s+(?:the\s+)?issue\s+of\s+"
+                r"(?:new\s+|additional\s+)?shares\b", re.I)),
+    # "the annual dividend will be paid in four quarterly installments" is
+    # ordinary practice, not an anomaly -- excluded via _ANNUAL_TOTAL_RX below.
+    ("INSTALMENT_PAYMENT",
+     re.compile(r"\b(?:two|three|four|equal)\s+(?:equal\s+)?inst(?:al|all)ments?\b"
+                r"|\bpaid\s+in\s+inst(?:al|all)ments?\b", re.I)),
+    ("CONDITIONAL_DECLARATION",
+     re.compile(r"\bsubject\s+to\s+(?:the\s+)?"
+                r"(?:shareholder|stockholder|board|regulatory|approval)"
+                r"\w*\s+approval\b"
+                r"|\bremains?\s+subject\s+to\s+approval\b"
+                r"|\bconditional\s+upon\s+(?:shareholder|approval)\b", re.I)),
+    # A quote can be reproduced perfectly and still not entail the claim.
+    # "expects to declare $0.27" contains the same amount, currency and pay date
+    # as "has declared $0.27", so field comparison passes and the case used to
+    # reach VERIFIED. Measured before this existed: expects / proposed /
+    # recommends all returned VERIFIED on an otherwise-identical declaration.
+    # Only "subject to shareholder approval" was caught, which is the one
+    # phrasing an issuer rarely uses in a press release.
+    #
+    # Every alternative below was scanned against all 704 real snapshots inside
+    # the declaration window before being added: zero hits. That is the same
+    # measurement that killed whole-document scanning twice already.
+    ("NON_FINAL_DECLARATION",
+     re.compile(r"\b(?:expects?|expected|intends?|anticipated?|anticipates?|plans?)"
+                r"\s+to\s+declare\b"
+                r"|\b(?:board|directors)\s+(?:has\s+|have\s+)?proposed\b"
+                r"|\bproposed\s+(?:cash\s+|quarterly\s+|regular\s+|special\s+|annual\s+)?dividend\b"
+                r"|\brecommend(?:s|ed|ing)?\s+(?:a\s+|the\s+|that\s+the\s+board\s+approve\s+a\s+)?"
+                r"(?:cash\s+|quarterly\s+|regular\s+|special\s+)?dividend\b"
+                r"|\bfor\s+(?:shareholder|stockholder)\s+approval\b"
+                r"|\bpending\s+(?:shareholder|stockholder|board|regulatory)\s+approval\b"
+                r"|\bwould\s+be\s+payable\b"
+                r"|\bif\s+approved\b", re.I)),
+)
+
+
+_ANNUAL_TOTAL_RX = re.compile(r"\bannual\s+(?:dividend|distribution)\b", re.I)
+_DIV_WORD_RX = re.compile(r"\b(?:dividend|distribution)\b", re.I)
+
+# A pending-declaration phrase can appear in a sentence that is NOT about the
+# event being verified: a withdrawal, a shareholder vote that failed, or a
+# closed prior year. Two real constructions were measured being blocked by such
+# an aside sitting next to a genuine declaration:
+#   "... has declared $0.27 ... Shareholders last year rejected a proposed
+#    dividend of $0.50."
+#   "... has declared $0.27 ... The Company no longer expects to declare a
+#    special dividend."
+# Both should verify; the aside is not the declaration.
+#
+# The suppression is deliberately double-gated. A qualified sentence is ignored
+# ONLY when the same region also carries an unnegated final declaration. So a
+# document whose sole content is "no longer expects to declare" stays BLOCKED --
+# there the phrase really is the whole story. Bare "previously" is NOT a
+# qualifier: "previously proposed, shareholders vote next month" is still pending.
+_NEGATED_OR_CLOSED_RX = re.compile(
+    r"\bno\s+longer\b"
+    r"|\b(?:does|do|did|will|shall|has|have|had)\s+not\b"
+    r"|\b(?:doesn't|don't|didn't|won't|hasn't|haven't)\b"
+    r"|\bnever\b"
+    r"|\b(?:reject(?:s|ed|ing)?|withdrew|withdrawn|withdraws?|abandoned|"
+    r"rescinded|cancelled|canceled|voted\s+down|declined\s+to)\b"
+    r"|\blast\s+(?:year|quarter)\b|\bprior\s+year\b|\bin\s+(?:19|20)\d{2}\b",
+    re.I)
+
+# A final declaration is a completed act, stated without negation. Present or
+# perfect tense only; "will be approved" and "if approved" are not final.
+_FINAL_DECL_RX = re.compile(
+    r"\b(?:has|have)\s+(?:declared|approved|authorized|authorised)\b"
+    r"|\bdeclared\s+a\b|\bdeclares\s+a\b"
+    r"|\b(?:board|directors)\b[^|]{0,80}?\b(?:declared|declares|approved)\b"
+    r"|\btoday\s+(?:announced|declared)\b", re.I)
+
+
+def _has_final_declaration(region: str) -> bool:
+    for m in _DIV_WORD_RX.finditer(region):
+        sent = _sentence_around(region, m.start(), m.end())
+        if _FINAL_DECL_RX.search(sent) and not _NEGATED_OR_CLOSED_RX.search(sent):
+            return True
+    return False
+
+
+def declaration_windows(text: str, pad: int = 420) -> list[tuple[int, int]]:
+    """Text regions that actually state a per-share distribution.
+
+    Scanning the whole document was measured and rejected: 35 of 474 real
+    snapshots matched, and almost all were director-compensation elections,
+    Form 4 insider purchases, severance instalments or IR navigation links.
+    A 7.4% false-positive rate would block healthy cases.
+
+    So the sentinel only reads the neighbourhood of an actual per-share amount.
+    No amount, no scan.
+    """
+    wins = []
+    for rx in (AMOUNT_RX, INCREASE_RX, STOCK_QUALIFIED_RX, AMOUNT_RX_LOOSE):
+        for m in rx.finditer(text):
+            lo = max(0, m.start() - pad)
+            hi = min(len(text), m.end() + pad)
+            if wins and any(lo < b and hi > a for a, b in wins):
+                continue
+            wins.append((lo, hi))
+        if wins:
+            break
+    return wins
+
+
+def event_shape_flags(text: str) -> list[dict]:
+    """Recognised-but-unsupported event shapes, scoped to the declaration.
+
+    A hit means the declaration describes something the five-field cash contract
+    does not model. It does NOT mean the extracted values are wrong, and this
+    function never produces a value.
+    """
+    out = []
+    if not text:
+        return out
+    seen = set()
+    for lo, hi in declaration_windows(text):
+        region = text[lo:hi]
+        for name, rx in SHAPE_PATTERNS:
+            m = rx.search(region)
+            if not m:
+                continue
+            quote = _sentence_around(region, m.start(), m.end())
+            # The shape must be about the distribution itself, not about some
+            # other election or payment schedule that happens to sit nearby.
+            if not _DIV_WORD_RX.search(quote):
+                continue
+            if name == "INSTALMENT_PAYMENT" and _ANNUAL_TOTAL_RX.search(quote):
+                continue
+            if (name == "NON_FINAL_DECLARATION"
+                    and _NEGATED_OR_CLOSED_RX.search(quote)
+                    and _has_final_declaration(region)):
+                continue
+            if name in seen:
+                continue
+            seen.add(name)
+            out.append({"shape": name, "token": m.group(0), "quote": quote})
+    return out
+
+
+# --------------------------------------------------------------------------
+# Security class, scoped to the declaration.
+#
+# Resolving ticker -> CIK proves the ISSUER, not the security. A preferred or
+# Class B distribution carries a different per-share amount and a different AF
+# input, so matching it against a common-stock claim is a wrong-security
+# verification even when every field agrees.
+#
+# Deliberately narrow: "Class A common stock" is still common and must not fire.
+# Scanned against all 704 real snapshots before being added: zero hits.
+# --------------------------------------------------------------------------
+NON_COMMON_RX = re.compile(
+    r"\bpreferred\s+(?:stock|shares|securities)\b"
+    r"|\bpreference\s+shares\b"
+    r"|\bdepositary\s+(?:shares|receipts)\b"
+    r"|\bclass\s+[B-Z]\s+(?:common\s+)?(?:stock|shares)\b", re.I)
+
+
+def security_class_flags(text: str) -> list[dict]:
+    """Declarations that are explicitly about a non-common security."""
+    out = []
+    if not text:
+        return out
+    seen = set()
+    for lo, hi in declaration_windows(text):
+        region = text[lo:hi]
+        m = NON_COMMON_RX.search(region)
+        if not m:
+            continue
+        quote = _sentence_around(region, m.start(), m.end())
+        if not _DIV_WORD_RX.search(quote):
+            continue
+        tok = m.group(0).lower()
+        if tok in seen:
+            continue
+        seen.add(tok)
+        out.append({"token": m.group(0), "quote": quote})
+    return out
+
+
+# --------------------------------------------------------------------------
+# Periodic-report footnote channel (amount only)
+#
+# A 10-Q/10-K is filed and SOX-certified, and it is a DIFFERENT document from
+# the 8-K release -- not another copy of it. That makes it the only realistic
+# route to genuinely independent corroboration in this corpus.
+#
+# But a footnote states an amount for a PERIOD, not a declaration with dates.
+# So this channel emits the amount and nothing else. It can never anchor event
+# identity, and it can never supply record/pay/ex dates.
+# --------------------------------------------------------------------------
+PERIODIC_AMOUNT_RX = (
+    # "Cash dividends declared per common share were $1.4800 and $1.4225 for
+    #  the 12 weeks ended ... respectively"  -> first value is the current period
+    re.compile(r"cash\s+dividends?\s+declared\s+per\s+(?:common\s+)?share\s+"
+               r"(?:were|was)\s+(?P<cur>\$|US\$)?\s*(?P<amt>\d*\.\d+|\d+)", re.I),
+    # "the Company's quarterly cash dividend was $0.27 per share"
+    re.compile(r"(?:quarterly|monthly|regular)\s+cash\s+dividend\s+was\s+"
+               r"(?P<cur>\$|US\$)?\s*(?P<amt>\d*\.\d+|\d+)\s+per\s+(?:common\s+)?share",
+               re.I),
+    # "Dividends declared per common share $1.06"
+    re.compile(r"dividends?\s+declared\s+per\s+(?:common\s+)?share\s+"
+               r"(?P<cur>\$|US\$)?\s*(?P<amt>\d*\.\d+|\d+)", re.I),
+)
+
+
+_PERIOD_END_RX = re.compile(
+    r"(?:\d+\s+weeks?\s+ended|quarter\s+ended|month\s+ended|as\s+of)\s+"
+    r"(?P<d>[A-Z][a-z]+\.?\s+\d{1,2},?\s+\d{4})", re.I)
+_PERIOD_LEN_RX = re.compile(r"(\d+)\s+weeks?\s+ended|(month)\s+ended", re.I)
+
+
+def extract_periodic_amount(text: str, anchor=None) -> list[RawExtraction]:
+    """Amount-only evidence from a periodic report. Never dates.
+
+    Annualised rates and multi-period aggregates are rejected: a footnote often
+    lists current and prior year side by side, and only the first is the current
+    period. Anything ambiguous is dropped rather than guessed.
+
+    `anchor` is the event's record/pay date. A footnote is EXACT-scope only when
+    its own stated period contains that date; otherwise it merely establishes
+    the standing rate (RATE_ONLY) and must not be counted as confirming this
+    declaration. PepsiCo's footnote covers the 12 weeks ended 13 Jun 2026 while
+    the event under test is the September payment -- same rate, other period.
+    """
+    out: list[RawExtraction] = []
+    if not text:
+        return out
+    for rx in PERIODIC_AMOUNT_RX:
+        m = rx.search(text)
+        if not m:
+            continue
+        quote = _sentence_around(text, m.start(), m.end())
+        if _ANNUALISED_RX.search(quote):
+            continue
+        try:
+            val, ccy, _explicit = _amount(m.groupdict().get("cur"), m.group("amt"))
+        except ValueError:
+            continue
+        if val <= 0:
+            continue
+        scope = "RATE_ONLY"
+        pm = _PERIOD_END_RX.search(quote)
+        if pm and anchor is not None:
+            pend = parse_date(pm.group("d"))
+            if pend:
+                lm = _PERIOD_LEN_RX.search(quote)
+                days = 31 if (lm and lm.group(2)) else (
+                    int(lm.group(1)) * 7 if lm else 100)
+                if pend - timedelta(days=days) <= anchor <= pend:
+                    scope = "EXACT"
+        out.append(RawExtraction("distribution_amount", val, m.group("amt"),
+                                 quote, (m.start(), m.end()),
+                                 "amount_periodic_footnote_v1", scope))
+        break
+    return out

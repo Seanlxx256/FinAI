@@ -1,0 +1,4697 @@
+{
+  "as_of_date": "2026-11-28",
+  "built_at": "2026-11-30T03:03:19+00:00",
+  "cases": [
+    {
+      "case_id": "AAPL-2026-11-12",
+      "ticker": "AAPL",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-11-12",
+        "distribution_amount": "0.270",
+        "currency": "USD",
+        "record_date": "2026-11-12",
+        "pay_date": "2026-11-16"
+      },
+      "source_url": "https://stockanalysis.com/stocks/aapl/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/aapl/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "8147b359bdd3bea4",
+        "vendor_sha256": "bfeb46c53c91ff735da933cb1d2048cc9ba4b42b2417c9204fb6910c56baedf0",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-11-12",
+          "distribution_amount": "0.270",
+          "distribution_amount_raw": "0.270",
+          "currency": "USD",
+          "record_date": "2026-11-12",
+          "pay_date": "2026-11-16"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE"
+      },
+      "synthetic": {},
+      "split": "dev",
+      "strict_temporal": false,
+      "dev_exposure": "dev",
+      "category": "normal",
+      "base_case_id": null,
+      "ground_truth": {
+        "expected_status": "VERIFIED",
+        "label_source": "machine_attestation",
+        "reviewed": true,
+        "note": "machine attestation against cited authoritative evidence; NOT a human review",
+        "attestation": {
+          "attested_at": "2026-11-29T14:10:35+00:00",
+          "attesting_routes": [
+            "v1-playbook"
+          ],
+          "routes_examined": [
+            "v0-naive",
+            "v1-playbook"
+          ],
+          "evidence_ids": [
+            "fee4146a59549b44:distribution_amount:2006",
+            "fee4146a59549b44:currency:2006",
+            "fee4146a59549b44:pay_date:2081",
+            "fee4146a59549b44:record_date:2114",
+            "derivation:ex_date:2026-11-12"
+          ],
+          "checks_passed": [
+            "security_identity",
+            "as_of_cutoff",
+            "event_identity",
+            "date_role_semantics",
+            "event_type_finality",
+            "field_evidence_match",
+            "schema_required_fields"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "AAPL-2026-11-12-AMT10",
+      "ticker": "AAPL",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-11-12",
+        "distribution_amount": "2.700",
+        "currency": "USD",
+        "record_date": "2026-11-12",
+        "pay_date": "2026-11-16"
+      },
+      "source_url": "https://stockanalysis.com/stocks/aapl/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/aapl/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "8147b359bdd3bea4",
+        "vendor_sha256": "bfeb46c53c91ff735da933cb1d2048cc9ba4b42b2417c9204fb6910c56baedf0",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-11-12",
+          "distribution_amount": "0.270",
+          "distribution_amount_raw": "0.270",
+          "currency": "USD",
+          "record_date": "2026-11-12",
+          "pay_date": "2026-11-16"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE",
+        "perturbed_from": "AAPL-2026-11-12",
+        "perturbation": "amount_error",
+        "verbatim_row_describes": "base claim, not this variant"
+      },
+      "synthetic": {},
+      "split": "dev",
+      "strict_temporal": false,
+      "dev_exposure": "dev",
+      "category": "amount_error",
+      "base_case_id": "AAPL-2026-11-12",
+      "ground_truth": {
+        "expected_status": "BLOCKED",
+        "label_source": "constructed",
+        "reviewed": true,
+        "note": "amount inflated 10x; must be detected as a conflict"
+      }
+    },
+    {
+      "case_id": "AAPL-2026-11-12-PAYDATE",
+      "ticker": "AAPL",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-11-12",
+        "distribution_amount": "0.270",
+        "currency": "USD",
+        "record_date": "2026-11-12",
+        "pay_date": "2026-11-23"
+      },
+      "source_url": "https://stockanalysis.com/stocks/aapl/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/aapl/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "8147b359bdd3bea4",
+        "vendor_sha256": "bfeb46c53c91ff735da933cb1d2048cc9ba4b42b2417c9204fb6910c56baedf0",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-11-12",
+          "distribution_amount": "0.270",
+          "distribution_amount_raw": "0.270",
+          "currency": "USD",
+          "record_date": "2026-11-12",
+          "pay_date": "2026-11-16"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE",
+        "perturbed_from": "AAPL-2026-11-12",
+        "perturbation": "date_error",
+        "verbatim_row_describes": "base claim, not this variant"
+      },
+      "synthetic": {},
+      "split": "dev",
+      "strict_temporal": false,
+      "dev_exposure": "dev",
+      "category": "date_error",
+      "base_case_id": "AAPL-2026-11-12",
+      "ground_truth": {
+        "expected_status": "BLOCKED",
+        "label_source": "constructed",
+        "reviewed": true,
+        "note": "pay date shifted +7d; event anchor still matches on record date"
+      }
+    },
+    {
+      "case_id": "AAPL-2026-11-12-EXDATE7",
+      "ticker": "AAPL",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-11-19",
+        "distribution_amount": "0.270",
+        "currency": "USD",
+        "record_date": "2026-11-12",
+        "pay_date": "2026-11-16"
+      },
+      "source_url": "https://stockanalysis.com/stocks/aapl/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/aapl/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "8147b359bdd3bea4",
+        "vendor_sha256": "bfeb46c53c91ff735da933cb1d2048cc9ba4b42b2417c9204fb6910c56baedf0",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-11-12",
+          "distribution_amount": "0.270",
+          "distribution_amount_raw": "0.270",
+          "currency": "USD",
+          "record_date": "2026-11-12",
+          "pay_date": "2026-11-16"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE",
+        "perturbed_from": "AAPL-2026-11-12",
+        "perturbation": "date_error",
+        "verbatim_row_describes": "base claim, not this variant"
+      },
+      "synthetic": {},
+      "split": "dev",
+      "strict_temporal": false,
+      "dev_exposure": "dev",
+      "category": "date_error",
+      "base_case_id": "AAPL-2026-11-12",
+      "ground_truth": {
+        "expected_status": "BLOCKED",
+        "label_source": "constructed",
+        "reviewed": true,
+        "note": "vendor ex-date shifted +7d; record/pay anchors still match, so this must surface as a value conflict, not as NO_EVIDENCE_FOUND"
+      }
+    },
+    {
+      "case_id": "AAPL-2026-11-12-EXDATE21",
+      "ticker": "AAPL",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-10-22",
+        "distribution_amount": "0.270",
+        "currency": "USD",
+        "record_date": "2026-11-12",
+        "pay_date": "2026-11-16"
+      },
+      "source_url": "https://stockanalysis.com/stocks/aapl/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/aapl/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "8147b359bdd3bea4",
+        "vendor_sha256": "bfeb46c53c91ff735da933cb1d2048cc9ba4b42b2417c9204fb6910c56baedf0",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-11-12",
+          "distribution_amount": "0.270",
+          "distribution_amount_raw": "0.270",
+          "currency": "USD",
+          "record_date": "2026-11-12",
+          "pay_date": "2026-11-16"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE",
+        "perturbed_from": "AAPL-2026-11-12",
+        "perturbation": "date_error",
+        "verbatim_row_describes": "base claim, not this variant"
+      },
+      "synthetic": {},
+      "split": "dev",
+      "strict_temporal": false,
+      "dev_exposure": "dev",
+      "category": "date_error",
+      "base_case_id": "AAPL-2026-11-12",
+      "ground_truth": {
+        "expected_status": "BLOCKED",
+        "label_source": "constructed",
+        "reviewed": true,
+        "note": "vendor ex-date shifted -21d; record/pay anchors still match, so this must surface as a value conflict, not as NO_EVIDENCE_FOUND"
+      }
+    },
+    {
+      "case_id": "AAPL-2026-11-12-EXDATE40",
+      "ticker": "AAPL",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-10-03",
+        "distribution_amount": "0.270",
+        "currency": "USD",
+        "record_date": "2026-11-12",
+        "pay_date": "2026-11-16"
+      },
+      "source_url": "https://stockanalysis.com/stocks/aapl/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/aapl/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "8147b359bdd3bea4",
+        "vendor_sha256": "bfeb46c53c91ff735da933cb1d2048cc9ba4b42b2417c9204fb6910c56baedf0",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-11-12",
+          "distribution_amount": "0.270",
+          "distribution_amount_raw": "0.270",
+          "currency": "USD",
+          "record_date": "2026-11-12",
+          "pay_date": "2026-11-16"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE",
+        "perturbed_from": "AAPL-2026-11-12",
+        "perturbation": "date_error",
+        "verbatim_row_describes": "base claim, not this variant"
+      },
+      "synthetic": {},
+      "split": "dev",
+      "strict_temporal": false,
+      "dev_exposure": "dev",
+      "category": "date_error",
+      "base_case_id": "AAPL-2026-11-12",
+      "ground_truth": {
+        "expected_status": "BLOCKED",
+        "label_source": "constructed",
+        "reviewed": true,
+        "note": "vendor ex-date shifted -40d; record/pay anchors still match, so this must surface as a value conflict, not as NO_EVIDENCE_FOUND"
+      }
+    },
+    {
+      "case_id": "AAPL-2026-11-12-CCY",
+      "ticker": "AAPL",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-11-12",
+        "distribution_amount": "0.270",
+        "currency": "CAD",
+        "record_date": "2026-11-12",
+        "pay_date": "2026-11-16"
+      },
+      "source_url": "https://stockanalysis.com/stocks/aapl/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/aapl/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "8147b359bdd3bea4",
+        "vendor_sha256": "bfeb46c53c91ff735da933cb1d2048cc9ba4b42b2417c9204fb6910c56baedf0",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-11-12",
+          "distribution_amount": "0.270",
+          "distribution_amount_raw": "0.270",
+          "currency": "USD",
+          "record_date": "2026-11-12",
+          "pay_date": "2026-11-16"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE",
+        "perturbed_from": "AAPL-2026-11-12",
+        "perturbation": "currency_error",
+        "verbatim_row_describes": "base claim, not this variant"
+      },
+      "synthetic": {},
+      "split": "dev",
+      "strict_temporal": false,
+      "dev_exposure": "dev",
+      "category": "currency_error",
+      "base_case_id": "AAPL-2026-11-12",
+      "ground_truth": {
+        "expected_status": "BLOCKED",
+        "label_source": "constructed",
+        "reviewed": true,
+        "note": "USD distribution relabelled CAD; breaks 5.a currency consistency"
+      }
+    },
+    {
+      "case_id": "AAPL-2026-11-12-NOPAY",
+      "ticker": "AAPL",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-11-12",
+        "distribution_amount": "0.270",
+        "currency": "USD",
+        "record_date": "2026-11-12"
+      },
+      "source_url": "https://stockanalysis.com/stocks/aapl/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/aapl/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "8147b359bdd3bea4",
+        "vendor_sha256": "bfeb46c53c91ff735da933cb1d2048cc9ba4b42b2417c9204fb6910c56baedf0",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-11-12",
+          "distribution_amount": "0.270",
+          "distribution_amount_raw": "0.270",
+          "currency": "USD",
+          "record_date": "2026-11-12",
+          "pay_date": "2026-11-16"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE",
+        "perturbed_from": "AAPL-2026-11-12",
+        "perturbation": "missing_field",
+        "verbatim_row_describes": "base claim, not this variant"
+      },
+      "synthetic": {},
+      "split": "dev",
+      "strict_temporal": false,
+      "dev_exposure": "dev",
+      "category": "missing_field",
+      "base_case_id": "AAPL-2026-11-12",
+      "ground_truth": {
+        "expected_status": "INDICATIVE",
+        "label_source": "constructed",
+        "reviewed": true,
+        "note": "cash-timing field absent from claim; AF-critical fields intact"
+      }
+    },
+    {
+      "case_id": "AAPL-2026-11-12-ASOF",
+      "ticker": "AAPL",
+      "as_of_date": "2026-07-15",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-11-12",
+        "distribution_amount": "0.270",
+        "currency": "USD",
+        "record_date": "2026-11-12",
+        "pay_date": "2026-11-16"
+      },
+      "source_url": "https://stockanalysis.com/stocks/aapl/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/aapl/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "8147b359bdd3bea4",
+        "vendor_sha256": "bfeb46c53c91ff735da933cb1d2048cc9ba4b42b2417c9204fb6910c56baedf0",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-11-12",
+          "distribution_amount": "0.270",
+          "distribution_amount_raw": "0.270",
+          "currency": "USD",
+          "record_date": "2026-11-12",
+          "pay_date": "2026-11-16"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE",
+        "perturbed_from": "AAPL-2026-11-12",
+        "perturbation": "future_asof",
+        "verbatim_row_describes": "base claim, not this variant"
+      },
+      "synthetic": {},
+      "split": "dev",
+      "strict_temporal": false,
+      "dev_exposure": "dev",
+      "category": "future_asof",
+      "base_case_id": "AAPL-2026-11-12",
+      "ground_truth": {
+        "expected_status": "BLOCKED",
+        "label_source": "constructed",
+        "reviewed": true,
+        "note": "as-of precedes the declaration; future evidence must be excluded"
+      }
+    },
+    {
+      "case_id": "MSFT-2026-11-19",
+      "ticker": "MSFT",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-11-19",
+        "distribution_amount": "0.980",
+        "currency": "USD",
+        "record_date": "2026-11-19",
+        "pay_date": "2026-12-10"
+      },
+      "source_url": "https://stockanalysis.com/stocks/msft/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/msft/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "c0b0b959cb2a933e",
+        "vendor_sha256": "555a43691a4be4e77bd90c9f5ec8746544b8ee1949fcc7dcdb7f523a6dc81173",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-11-19",
+          "distribution_amount": "0.980",
+          "distribution_amount_raw": "0.980",
+          "currency": "USD",
+          "record_date": "2026-11-19",
+          "pay_date": "2026-12-10"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE"
+      },
+      "synthetic": {},
+      "split": "dev",
+      "strict_temporal": false,
+      "dev_exposure": "dev",
+      "category": "normal",
+      "base_case_id": null,
+      "ground_truth": {
+        "expected_status": "VERIFIED",
+        "label_source": "machine_attestation",
+        "reviewed": true,
+        "note": "machine attestation against cited authoritative evidence; NOT a human review",
+        "attestation": {
+          "attested_at": "2026-11-29T14:10:35+00:00",
+          "attesting_routes": [
+            "v1-playbook"
+          ],
+          "routes_examined": [
+            "v0-naive",
+            "v1-playbook"
+          ],
+          "evidence_ids": [
+            "af98cce8ad78169b:record_date:76338",
+            "af98cce8ad78169b:pay_date:76338",
+            "af98cce8ad78169b:distribution_amount:76338",
+            "af98cce8ad78169b:currency:76338",
+            "derivation:ex_date:2026-11-19"
+          ],
+          "checks_passed": [
+            "security_identity",
+            "as_of_cutoff",
+            "event_identity",
+            "date_role_semantics",
+            "event_type_finality",
+            "field_evidence_match",
+            "schema_required_fields"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "KO-2026-09-15",
+      "ticker": "KO",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-09-15",
+        "distribution_amount": "0.530",
+        "currency": "USD",
+        "record_date": "2026-09-15",
+        "pay_date": "2026-10-01"
+      },
+      "source_url": "https://stockanalysis.com/stocks/ko/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/ko/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "6ad4245bf041b50d",
+        "vendor_sha256": "0ed69ac9068939e54ca2b5ff3e5d0d6cbd4a514223b8eb712e96747c7adf7437",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-09-15",
+          "distribution_amount": "0.530",
+          "distribution_amount_raw": "0.530",
+          "currency": "USD",
+          "record_date": "2026-09-15",
+          "pay_date": "2026-10-01"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE"
+      },
+      "synthetic": {},
+      "split": "dev",
+      "strict_temporal": false,
+      "dev_exposure": "dev",
+      "category": "normal",
+      "base_case_id": null,
+      "ground_truth": {
+        "expected_status": "VERIFIED",
+        "label_source": "machine_attestation",
+        "reviewed": true,
+        "note": "machine attestation against cited authoritative evidence; NOT a human review",
+        "attestation": {
+          "attested_at": "2026-11-29T14:10:35+00:00",
+          "attesting_routes": [
+            "v1-playbook"
+          ],
+          "routes_examined": [
+            "v0-naive",
+            "v1-playbook"
+          ],
+          "evidence_ids": [
+            "84231a4c04cd5f15:distribution_amount:213527",
+            "84231a4c04cd5f15:currency:213527",
+            "84231a4c04cd5f15:pay_date:213598",
+            "84231a4c04cd5f15:record_date:213628",
+            "derivation:ex_date:2026-09-15"
+          ],
+          "checks_passed": [
+            "security_identity",
+            "as_of_cutoff",
+            "event_identity",
+            "date_role_semantics",
+            "event_type_finality",
+            "field_evidence_match",
+            "schema_required_fields"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "KO-2026-09-15-AMT10",
+      "ticker": "KO",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-09-15",
+        "distribution_amount": "5.300",
+        "currency": "USD",
+        "record_date": "2026-09-15",
+        "pay_date": "2026-10-01"
+      },
+      "source_url": "https://stockanalysis.com/stocks/ko/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/ko/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "6ad4245bf041b50d",
+        "vendor_sha256": "0ed69ac9068939e54ca2b5ff3e5d0d6cbd4a514223b8eb712e96747c7adf7437",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-09-15",
+          "distribution_amount": "0.530",
+          "distribution_amount_raw": "0.530",
+          "currency": "USD",
+          "record_date": "2026-09-15",
+          "pay_date": "2026-10-01"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE",
+        "perturbed_from": "KO-2026-09-15",
+        "perturbation": "amount_error",
+        "verbatim_row_describes": "base claim, not this variant"
+      },
+      "synthetic": {},
+      "split": "dev",
+      "strict_temporal": false,
+      "dev_exposure": "dev",
+      "category": "amount_error",
+      "base_case_id": "KO-2026-09-15",
+      "ground_truth": {
+        "expected_status": "BLOCKED",
+        "label_source": "constructed",
+        "reviewed": true,
+        "note": "amount inflated 10x; must be detected as a conflict"
+      }
+    },
+    {
+      "case_id": "KO-2026-09-15-PAYDATE",
+      "ticker": "KO",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-09-15",
+        "distribution_amount": "0.530",
+        "currency": "USD",
+        "record_date": "2026-09-15",
+        "pay_date": "2026-10-08"
+      },
+      "source_url": "https://stockanalysis.com/stocks/ko/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/ko/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "6ad4245bf041b50d",
+        "vendor_sha256": "0ed69ac9068939e54ca2b5ff3e5d0d6cbd4a514223b8eb712e96747c7adf7437",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-09-15",
+          "distribution_amount": "0.530",
+          "distribution_amount_raw": "0.530",
+          "currency": "USD",
+          "record_date": "2026-09-15",
+          "pay_date": "2026-10-01"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE",
+        "perturbed_from": "KO-2026-09-15",
+        "perturbation": "date_error",
+        "verbatim_row_describes": "base claim, not this variant"
+      },
+      "synthetic": {},
+      "split": "dev",
+      "strict_temporal": false,
+      "dev_exposure": "dev",
+      "category": "date_error",
+      "base_case_id": "KO-2026-09-15",
+      "ground_truth": {
+        "expected_status": "BLOCKED",
+        "label_source": "constructed",
+        "reviewed": true,
+        "note": "pay date shifted +7d; event anchor still matches on record date"
+      }
+    },
+    {
+      "case_id": "KO-2026-09-15-EXDATE7",
+      "ticker": "KO",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-09-22",
+        "distribution_amount": "0.530",
+        "currency": "USD",
+        "record_date": "2026-09-15",
+        "pay_date": "2026-10-01"
+      },
+      "source_url": "https://stockanalysis.com/stocks/ko/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/ko/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "6ad4245bf041b50d",
+        "vendor_sha256": "0ed69ac9068939e54ca2b5ff3e5d0d6cbd4a514223b8eb712e96747c7adf7437",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-09-15",
+          "distribution_amount": "0.530",
+          "distribution_amount_raw": "0.530",
+          "currency": "USD",
+          "record_date": "2026-09-15",
+          "pay_date": "2026-10-01"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE",
+        "perturbed_from": "KO-2026-09-15",
+        "perturbation": "date_error",
+        "verbatim_row_describes": "base claim, not this variant"
+      },
+      "synthetic": {},
+      "split": "dev",
+      "strict_temporal": false,
+      "dev_exposure": "dev",
+      "category": "date_error",
+      "base_case_id": "KO-2026-09-15",
+      "ground_truth": {
+        "expected_status": "BLOCKED",
+        "label_source": "constructed",
+        "reviewed": true,
+        "note": "vendor ex-date shifted +7d; record/pay anchors still match, so this must surface as a value conflict, not as NO_EVIDENCE_FOUND"
+      }
+    },
+    {
+      "case_id": "KO-2026-09-15-EXDATE21",
+      "ticker": "KO",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-08-25",
+        "distribution_amount": "0.530",
+        "currency": "USD",
+        "record_date": "2026-09-15",
+        "pay_date": "2026-10-01"
+      },
+      "source_url": "https://stockanalysis.com/stocks/ko/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/ko/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "6ad4245bf041b50d",
+        "vendor_sha256": "0ed69ac9068939e54ca2b5ff3e5d0d6cbd4a514223b8eb712e96747c7adf7437",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-09-15",
+          "distribution_amount": "0.530",
+          "distribution_amount_raw": "0.530",
+          "currency": "USD",
+          "record_date": "2026-09-15",
+          "pay_date": "2026-10-01"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE",
+        "perturbed_from": "KO-2026-09-15",
+        "perturbation": "date_error",
+        "verbatim_row_describes": "base claim, not this variant"
+      },
+      "synthetic": {},
+      "split": "dev",
+      "strict_temporal": false,
+      "dev_exposure": "dev",
+      "category": "date_error",
+      "base_case_id": "KO-2026-09-15",
+      "ground_truth": {
+        "expected_status": "BLOCKED",
+        "label_source": "constructed",
+        "reviewed": true,
+        "note": "vendor ex-date shifted -21d; record/pay anchors still match, so this must surface as a value conflict, not as NO_EVIDENCE_FOUND"
+      }
+    },
+    {
+      "case_id": "KO-2026-09-15-EXDATE40",
+      "ticker": "KO",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-08-06",
+        "distribution_amount": "0.530",
+        "currency": "USD",
+        "record_date": "2026-09-15",
+        "pay_date": "2026-10-01"
+      },
+      "source_url": "https://stockanalysis.com/stocks/ko/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/ko/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "6ad4245bf041b50d",
+        "vendor_sha256": "0ed69ac9068939e54ca2b5ff3e5d0d6cbd4a514223b8eb712e96747c7adf7437",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-09-15",
+          "distribution_amount": "0.530",
+          "distribution_amount_raw": "0.530",
+          "currency": "USD",
+          "record_date": "2026-09-15",
+          "pay_date": "2026-10-01"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE",
+        "perturbed_from": "KO-2026-09-15",
+        "perturbation": "date_error",
+        "verbatim_row_describes": "base claim, not this variant"
+      },
+      "synthetic": {},
+      "split": "dev",
+      "strict_temporal": false,
+      "dev_exposure": "dev",
+      "category": "date_error",
+      "base_case_id": "KO-2026-09-15",
+      "ground_truth": {
+        "expected_status": "BLOCKED",
+        "label_source": "constructed",
+        "reviewed": true,
+        "note": "vendor ex-date shifted -40d; record/pay anchors still match, so this must surface as a value conflict, not as NO_EVIDENCE_FOUND"
+      }
+    },
+    {
+      "case_id": "KO-2026-09-15-CCY",
+      "ticker": "KO",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-09-15",
+        "distribution_amount": "0.530",
+        "currency": "CAD",
+        "record_date": "2026-09-15",
+        "pay_date": "2026-10-01"
+      },
+      "source_url": "https://stockanalysis.com/stocks/ko/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/ko/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "6ad4245bf041b50d",
+        "vendor_sha256": "0ed69ac9068939e54ca2b5ff3e5d0d6cbd4a514223b8eb712e96747c7adf7437",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-09-15",
+          "distribution_amount": "0.530",
+          "distribution_amount_raw": "0.530",
+          "currency": "USD",
+          "record_date": "2026-09-15",
+          "pay_date": "2026-10-01"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE",
+        "perturbed_from": "KO-2026-09-15",
+        "perturbation": "currency_error",
+        "verbatim_row_describes": "base claim, not this variant"
+      },
+      "synthetic": {},
+      "split": "dev",
+      "strict_temporal": false,
+      "dev_exposure": "dev",
+      "category": "currency_error",
+      "base_case_id": "KO-2026-09-15",
+      "ground_truth": {
+        "expected_status": "BLOCKED",
+        "label_source": "constructed",
+        "reviewed": true,
+        "note": "USD distribution relabelled CAD; breaks 5.a currency consistency"
+      }
+    },
+    {
+      "case_id": "KO-2026-09-15-NOPAY",
+      "ticker": "KO",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-09-15",
+        "distribution_amount": "0.530",
+        "currency": "USD",
+        "record_date": "2026-09-15"
+      },
+      "source_url": "https://stockanalysis.com/stocks/ko/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/ko/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "6ad4245bf041b50d",
+        "vendor_sha256": "0ed69ac9068939e54ca2b5ff3e5d0d6cbd4a514223b8eb712e96747c7adf7437",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-09-15",
+          "distribution_amount": "0.530",
+          "distribution_amount_raw": "0.530",
+          "currency": "USD",
+          "record_date": "2026-09-15",
+          "pay_date": "2026-10-01"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE",
+        "perturbed_from": "KO-2026-09-15",
+        "perturbation": "missing_field",
+        "verbatim_row_describes": "base claim, not this variant"
+      },
+      "synthetic": {},
+      "split": "dev",
+      "strict_temporal": false,
+      "dev_exposure": "dev",
+      "category": "missing_field",
+      "base_case_id": "KO-2026-09-15",
+      "ground_truth": {
+        "expected_status": "INDICATIVE",
+        "label_source": "constructed",
+        "reviewed": true,
+        "note": "cash-timing field absent from claim; AF-critical fields intact"
+      }
+    },
+    {
+      "case_id": "KO-2026-09-15-ASOF",
+      "ticker": "KO",
+      "as_of_date": "2026-05-18",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-09-15",
+        "distribution_amount": "0.530",
+        "currency": "USD",
+        "record_date": "2026-09-15",
+        "pay_date": "2026-10-01"
+      },
+      "source_url": "https://stockanalysis.com/stocks/ko/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/ko/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "6ad4245bf041b50d",
+        "vendor_sha256": "0ed69ac9068939e54ca2b5ff3e5d0d6cbd4a514223b8eb712e96747c7adf7437",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-09-15",
+          "distribution_amount": "0.530",
+          "distribution_amount_raw": "0.530",
+          "currency": "USD",
+          "record_date": "2026-09-15",
+          "pay_date": "2026-10-01"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE",
+        "perturbed_from": "KO-2026-09-15",
+        "perturbation": "future_asof",
+        "verbatim_row_describes": "base claim, not this variant"
+      },
+      "synthetic": {},
+      "split": "dev",
+      "strict_temporal": false,
+      "dev_exposure": "dev",
+      "category": "future_asof",
+      "base_case_id": "KO-2026-09-15",
+      "ground_truth": {
+        "expected_status": "BLOCKED",
+        "label_source": "constructed",
+        "reviewed": true,
+        "note": "as-of precedes the declaration; future evidence must be excluded"
+      }
+    },
+    {
+      "case_id": "JNJ-2026-11-24",
+      "ticker": "JNJ",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-11-24",
+        "distribution_amount": "1.340",
+        "currency": "USD",
+        "record_date": "2026-11-24",
+        "pay_date": "2026-12-08"
+      },
+      "source_url": "https://stockanalysis.com/stocks/jnj/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/jnj/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "5c67c50330740f7b",
+        "vendor_sha256": "65352c81eb55783bd2d9fe4c9cd9836c357f7ad747acf88f4c01ca084a3ebe93",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-11-24",
+          "distribution_amount": "1.340",
+          "distribution_amount_raw": "1.340",
+          "currency": "USD",
+          "record_date": "2026-11-24",
+          "pay_date": "2026-12-08"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE"
+      },
+      "synthetic": {},
+      "split": "dev",
+      "strict_temporal": false,
+      "dev_exposure": "dev",
+      "category": "normal",
+      "base_case_id": null,
+      "ground_truth": {
+        "expected_status": "VERIFIED",
+        "label_source": "pending_review",
+        "reviewed": false,
+        "truth_basis": "vendor_asserted_unconfirmed",
+        "note": "real public dividend claim; expected status pending review"
+      }
+    },
+    {
+      "case_id": "PG-2026-10-23",
+      "ticker": "PG",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-10-23",
+        "distribution_amount": "1.0885",
+        "currency": "USD",
+        "record_date": "2026-10-23",
+        "pay_date": "2026-11-16"
+      },
+      "source_url": "https://stockanalysis.com/stocks/pg/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/pg/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "3e8f088cad57babf",
+        "vendor_sha256": "958d79db6e5783e225e623a5a57c7e4ee36ffb6948a9950ff59554c59eb9b86b",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-10-23",
+          "distribution_amount": "1.0885",
+          "distribution_amount_raw": "1.0885",
+          "currency": "USD",
+          "record_date": "2026-10-23",
+          "pay_date": "2026-11-16"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE"
+      },
+      "synthetic": {},
+      "split": "dev",
+      "strict_temporal": false,
+      "dev_exposure": "dev",
+      "category": "normal",
+      "base_case_id": null,
+      "ground_truth": {
+        "expected_status": "VERIFIED",
+        "label_source": "pending_review",
+        "reviewed": false,
+        "truth_basis": "vendor_asserted_unconfirmed",
+        "note": "real public dividend claim; expected status pending review"
+      }
+    },
+    {
+      "case_id": "O-2026-10-30",
+      "ticker": "O",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-10-30",
+        "distribution_amount": "0.2715",
+        "currency": "USD",
+        "record_date": "2026-10-30",
+        "pay_date": "2026-11-13"
+      },
+      "source_url": "https://stockanalysis.com/stocks/o/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/o/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "fc47a780d980080d",
+        "vendor_sha256": "deb7f86e85bb3b6747a8b94f0bd049ce662a07c13200ab08b1a7e1a26ac1b8dd",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-10-30",
+          "distribution_amount": "0.2715",
+          "distribution_amount_raw": "0.2715",
+          "currency": "USD",
+          "record_date": "2026-10-30",
+          "pay_date": "2026-11-13"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE"
+      },
+      "synthetic": {},
+      "split": "dev",
+      "strict_temporal": false,
+      "dev_exposure": "dev",
+      "category": "normal",
+      "base_case_id": null,
+      "ground_truth": {
+        "expected_status": "VERIFIED",
+        "label_source": "pending_review",
+        "reviewed": false,
+        "truth_basis": "vendor_asserted_unconfirmed",
+        "note": "real public dividend claim; expected status pending review"
+      }
+    },
+    {
+      "case_id": "MAIN-2026-11-06",
+      "ticker": "MAIN",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-11-06",
+        "distribution_amount": "0.265",
+        "currency": "USD",
+        "record_date": "2026-11-06",
+        "pay_date": "2026-11-13"
+      },
+      "source_url": "https://stockanalysis.com/stocks/main/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/main/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "f8091763c1538175",
+        "vendor_sha256": "d7840d41ebbf67f6439e9bf5685d6e3f4992d05103e5d5e47f9dd1d534e601c2",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-11-06",
+          "distribution_amount": "0.265",
+          "distribution_amount_raw": "0.265",
+          "currency": "USD",
+          "record_date": "2026-11-06",
+          "pay_date": "2026-11-13"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE"
+      },
+      "synthetic": {},
+      "split": "dev",
+      "strict_temporal": false,
+      "dev_exposure": "dev",
+      "category": "normal",
+      "base_case_id": null,
+      "ground_truth": {
+        "expected_status": "VERIFIED",
+        "label_source": "pending_review",
+        "reviewed": false,
+        "truth_basis": "vendor_asserted_unconfirmed",
+        "note": "real public dividend claim; expected status pending review"
+      }
+    },
+    {
+      "case_id": "VZ-2026-10-09",
+      "ticker": "VZ",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-10-09",
+        "distribution_amount": "0.7075",
+        "currency": "USD",
+        "record_date": "2026-10-09",
+        "pay_date": "2026-11-02"
+      },
+      "source_url": "https://stockanalysis.com/stocks/vz/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/vz/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "b7ae7485a20b3dff",
+        "vendor_sha256": "d4af0477001e816ba46e423d1d763b9cc3a00b9e4537ef50f77d09d4390a1a2a",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-10-09",
+          "distribution_amount": "0.7075",
+          "distribution_amount_raw": "0.7075",
+          "currency": "USD",
+          "record_date": "2026-10-09",
+          "pay_date": "2026-11-02"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE"
+      },
+      "synthetic": {},
+      "split": "dev",
+      "strict_temporal": false,
+      "dev_exposure": "dev",
+      "category": "normal",
+      "base_case_id": null,
+      "ground_truth": {
+        "expected_status": "VERIFIED",
+        "label_source": "pending_review",
+        "reviewed": false,
+        "truth_basis": "vendor_asserted_unconfirmed",
+        "note": "real public dividend claim; expected status pending review"
+      }
+    },
+    {
+      "case_id": "PEP-2026-09-04",
+      "ticker": "PEP",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-09-04",
+        "distribution_amount": "1.480",
+        "currency": "USD",
+        "record_date": "2026-09-04",
+        "pay_date": "2026-09-30"
+      },
+      "source_url": "https://stockanalysis.com/stocks/pep/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/pep/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "6bbea3432bff1505",
+        "vendor_sha256": "cb72b3a6ba342f5b2218d1b1eb594268f6cf4611f4cd998b5cd4088eeeabe831",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-09-04",
+          "distribution_amount": "1.480",
+          "distribution_amount_raw": "1.480",
+          "currency": "USD",
+          "record_date": "2026-09-04",
+          "pay_date": "2026-09-30"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE"
+      },
+      "synthetic": {},
+      "split": "holdout",
+      "strict_temporal": false,
+      "dev_exposure": "rule_tuned",
+      "category": "normal",
+      "base_case_id": null,
+      "ground_truth": {
+        "expected_status": "VERIFIED",
+        "label_source": "pending_review",
+        "reviewed": false,
+        "truth_basis": "vendor_asserted_unconfirmed",
+        "note": "real public dividend claim; expected status pending review"
+      }
+    },
+    {
+      "case_id": "PEP-2026-09-04-AMT10",
+      "ticker": "PEP",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-09-04",
+        "distribution_amount": "14.800",
+        "currency": "USD",
+        "record_date": "2026-09-04",
+        "pay_date": "2026-09-30"
+      },
+      "source_url": "https://stockanalysis.com/stocks/pep/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/pep/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "6bbea3432bff1505",
+        "vendor_sha256": "cb72b3a6ba342f5b2218d1b1eb594268f6cf4611f4cd998b5cd4088eeeabe831",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-09-04",
+          "distribution_amount": "1.480",
+          "distribution_amount_raw": "1.480",
+          "currency": "USD",
+          "record_date": "2026-09-04",
+          "pay_date": "2026-09-30"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE",
+        "perturbed_from": "PEP-2026-09-04",
+        "perturbation": "amount_error",
+        "verbatim_row_describes": "base claim, not this variant"
+      },
+      "synthetic": {},
+      "split": "holdout",
+      "strict_temporal": false,
+      "dev_exposure": "rule_tuned",
+      "category": "amount_error",
+      "base_case_id": "PEP-2026-09-04",
+      "ground_truth": {
+        "expected_status": "BLOCKED",
+        "label_source": "constructed",
+        "reviewed": true,
+        "note": "amount inflated 10x; must be detected as a conflict"
+      }
+    },
+    {
+      "case_id": "PEP-2026-09-04-PAYDATE",
+      "ticker": "PEP",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-09-04",
+        "distribution_amount": "1.480",
+        "currency": "USD",
+        "record_date": "2026-09-04",
+        "pay_date": "2026-10-07"
+      },
+      "source_url": "https://stockanalysis.com/stocks/pep/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/pep/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "6bbea3432bff1505",
+        "vendor_sha256": "cb72b3a6ba342f5b2218d1b1eb594268f6cf4611f4cd998b5cd4088eeeabe831",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-09-04",
+          "distribution_amount": "1.480",
+          "distribution_amount_raw": "1.480",
+          "currency": "USD",
+          "record_date": "2026-09-04",
+          "pay_date": "2026-09-30"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE",
+        "perturbed_from": "PEP-2026-09-04",
+        "perturbation": "date_error",
+        "verbatim_row_describes": "base claim, not this variant"
+      },
+      "synthetic": {},
+      "split": "holdout",
+      "strict_temporal": false,
+      "dev_exposure": "rule_tuned",
+      "category": "date_error",
+      "base_case_id": "PEP-2026-09-04",
+      "ground_truth": {
+        "expected_status": "BLOCKED",
+        "label_source": "constructed",
+        "reviewed": true,
+        "note": "pay date shifted +7d; event anchor still matches on record date"
+      }
+    },
+    {
+      "case_id": "PEP-2026-09-04-EXDATE7",
+      "ticker": "PEP",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-09-11",
+        "distribution_amount": "1.480",
+        "currency": "USD",
+        "record_date": "2026-09-04",
+        "pay_date": "2026-09-30"
+      },
+      "source_url": "https://stockanalysis.com/stocks/pep/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/pep/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "6bbea3432bff1505",
+        "vendor_sha256": "cb72b3a6ba342f5b2218d1b1eb594268f6cf4611f4cd998b5cd4088eeeabe831",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-09-04",
+          "distribution_amount": "1.480",
+          "distribution_amount_raw": "1.480",
+          "currency": "USD",
+          "record_date": "2026-09-04",
+          "pay_date": "2026-09-30"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE",
+        "perturbed_from": "PEP-2026-09-04",
+        "perturbation": "date_error",
+        "verbatim_row_describes": "base claim, not this variant"
+      },
+      "synthetic": {},
+      "split": "holdout",
+      "strict_temporal": false,
+      "dev_exposure": "rule_tuned",
+      "category": "date_error",
+      "base_case_id": "PEP-2026-09-04",
+      "ground_truth": {
+        "expected_status": "BLOCKED",
+        "label_source": "constructed",
+        "reviewed": true,
+        "note": "vendor ex-date shifted +7d; record/pay anchors still match, so this must surface as a value conflict, not as NO_EVIDENCE_FOUND"
+      }
+    },
+    {
+      "case_id": "PEP-2026-09-04-EXDATE21",
+      "ticker": "PEP",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-08-14",
+        "distribution_amount": "1.480",
+        "currency": "USD",
+        "record_date": "2026-09-04",
+        "pay_date": "2026-09-30"
+      },
+      "source_url": "https://stockanalysis.com/stocks/pep/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/pep/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "6bbea3432bff1505",
+        "vendor_sha256": "cb72b3a6ba342f5b2218d1b1eb594268f6cf4611f4cd998b5cd4088eeeabe831",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-09-04",
+          "distribution_amount": "1.480",
+          "distribution_amount_raw": "1.480",
+          "currency": "USD",
+          "record_date": "2026-09-04",
+          "pay_date": "2026-09-30"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE",
+        "perturbed_from": "PEP-2026-09-04",
+        "perturbation": "date_error",
+        "verbatim_row_describes": "base claim, not this variant"
+      },
+      "synthetic": {},
+      "split": "holdout",
+      "strict_temporal": false,
+      "dev_exposure": "rule_tuned",
+      "category": "date_error",
+      "base_case_id": "PEP-2026-09-04",
+      "ground_truth": {
+        "expected_status": "BLOCKED",
+        "label_source": "constructed",
+        "reviewed": true,
+        "note": "vendor ex-date shifted -21d; record/pay anchors still match, so this must surface as a value conflict, not as NO_EVIDENCE_FOUND"
+      }
+    },
+    {
+      "case_id": "PEP-2026-09-04-EXDATE40",
+      "ticker": "PEP",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-07-26",
+        "distribution_amount": "1.480",
+        "currency": "USD",
+        "record_date": "2026-09-04",
+        "pay_date": "2026-09-30"
+      },
+      "source_url": "https://stockanalysis.com/stocks/pep/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/pep/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "6bbea3432bff1505",
+        "vendor_sha256": "cb72b3a6ba342f5b2218d1b1eb594268f6cf4611f4cd998b5cd4088eeeabe831",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-09-04",
+          "distribution_amount": "1.480",
+          "distribution_amount_raw": "1.480",
+          "currency": "USD",
+          "record_date": "2026-09-04",
+          "pay_date": "2026-09-30"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE",
+        "perturbed_from": "PEP-2026-09-04",
+        "perturbation": "date_error",
+        "verbatim_row_describes": "base claim, not this variant"
+      },
+      "synthetic": {},
+      "split": "holdout",
+      "strict_temporal": false,
+      "dev_exposure": "rule_tuned",
+      "category": "date_error",
+      "base_case_id": "PEP-2026-09-04",
+      "ground_truth": {
+        "expected_status": "BLOCKED",
+        "label_source": "constructed",
+        "reviewed": true,
+        "note": "vendor ex-date shifted -40d; record/pay anchors still match, so this must surface as a value conflict, not as NO_EVIDENCE_FOUND"
+      }
+    },
+    {
+      "case_id": "PEP-2026-09-04-CCY",
+      "ticker": "PEP",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-09-04",
+        "distribution_amount": "1.480",
+        "currency": "CAD",
+        "record_date": "2026-09-04",
+        "pay_date": "2026-09-30"
+      },
+      "source_url": "https://stockanalysis.com/stocks/pep/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/pep/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "6bbea3432bff1505",
+        "vendor_sha256": "cb72b3a6ba342f5b2218d1b1eb594268f6cf4611f4cd998b5cd4088eeeabe831",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-09-04",
+          "distribution_amount": "1.480",
+          "distribution_amount_raw": "1.480",
+          "currency": "USD",
+          "record_date": "2026-09-04",
+          "pay_date": "2026-09-30"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE",
+        "perturbed_from": "PEP-2026-09-04",
+        "perturbation": "currency_error",
+        "verbatim_row_describes": "base claim, not this variant"
+      },
+      "synthetic": {},
+      "split": "holdout",
+      "strict_temporal": false,
+      "dev_exposure": "rule_tuned",
+      "category": "currency_error",
+      "base_case_id": "PEP-2026-09-04",
+      "ground_truth": {
+        "expected_status": "BLOCKED",
+        "label_source": "constructed",
+        "reviewed": true,
+        "note": "USD distribution relabelled CAD; breaks 5.a currency consistency"
+      }
+    },
+    {
+      "case_id": "PEP-2026-09-04-NOPAY",
+      "ticker": "PEP",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-09-04",
+        "distribution_amount": "1.480",
+        "currency": "USD",
+        "record_date": "2026-09-04"
+      },
+      "source_url": "https://stockanalysis.com/stocks/pep/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/pep/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "6bbea3432bff1505",
+        "vendor_sha256": "cb72b3a6ba342f5b2218d1b1eb594268f6cf4611f4cd998b5cd4088eeeabe831",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-09-04",
+          "distribution_amount": "1.480",
+          "distribution_amount_raw": "1.480",
+          "currency": "USD",
+          "record_date": "2026-09-04",
+          "pay_date": "2026-09-30"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE",
+        "perturbed_from": "PEP-2026-09-04",
+        "perturbation": "missing_field",
+        "verbatim_row_describes": "base claim, not this variant"
+      },
+      "synthetic": {},
+      "split": "holdout",
+      "strict_temporal": false,
+      "dev_exposure": "rule_tuned",
+      "category": "missing_field",
+      "base_case_id": "PEP-2026-09-04",
+      "ground_truth": {
+        "expected_status": "INDICATIVE",
+        "label_source": "constructed",
+        "reviewed": true,
+        "note": "cash-timing field absent from claim; AF-critical fields intact"
+      }
+    },
+    {
+      "case_id": "PEP-2026-09-04-ASOF",
+      "ticker": "PEP",
+      "as_of_date": "2026-05-07",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-09-04",
+        "distribution_amount": "1.480",
+        "currency": "USD",
+        "record_date": "2026-09-04",
+        "pay_date": "2026-09-30"
+      },
+      "source_url": "https://stockanalysis.com/stocks/pep/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/pep/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "6bbea3432bff1505",
+        "vendor_sha256": "cb72b3a6ba342f5b2218d1b1eb594268f6cf4611f4cd998b5cd4088eeeabe831",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-09-04",
+          "distribution_amount": "1.480",
+          "distribution_amount_raw": "1.480",
+          "currency": "USD",
+          "record_date": "2026-09-04",
+          "pay_date": "2026-09-30"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE",
+        "perturbed_from": "PEP-2026-09-04",
+        "perturbation": "future_asof",
+        "verbatim_row_describes": "base claim, not this variant"
+      },
+      "synthetic": {},
+      "split": "holdout",
+      "strict_temporal": false,
+      "dev_exposure": "rule_tuned",
+      "category": "future_asof",
+      "base_case_id": "PEP-2026-09-04",
+      "ground_truth": {
+        "expected_status": "BLOCKED",
+        "label_source": "constructed",
+        "reviewed": true,
+        "note": "as-of precedes the declaration; future evidence must be excluded"
+      }
+    },
+    {
+      "case_id": "XOM-2026-11-16",
+      "ticker": "XOM",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-11-16",
+        "distribution_amount": "1.070",
+        "currency": "USD",
+        "record_date": "2026-11-16",
+        "pay_date": "2026-12-10"
+      },
+      "source_url": "https://stockanalysis.com/stocks/xom/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/xom/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "eb6095f1b9fb117e",
+        "vendor_sha256": "591b5c222325ebef9c3e6021cdfab45e0566a7425f69480cf0a43378c5d79fc1",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-11-16",
+          "distribution_amount": "1.070",
+          "distribution_amount_raw": "1.070",
+          "currency": "USD",
+          "record_date": "2026-11-16",
+          "pay_date": "2026-12-10"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE"
+      },
+      "synthetic": {},
+      "split": "holdout",
+      "strict_temporal": false,
+      "dev_exposure": "rule_tuned",
+      "category": "normal",
+      "base_case_id": null,
+      "ground_truth": {
+        "expected_status": "VERIFIED",
+        "label_source": "machine_attestation",
+        "reviewed": true,
+        "note": "machine attestation against cited authoritative evidence; NOT a human review",
+        "attestation": {
+          "attested_at": "2026-11-29T14:10:36+00:00",
+          "attesting_routes": [
+            "v1-playbook"
+          ],
+          "routes_examined": [
+            "v0-naive",
+            "v1-playbook"
+          ],
+          "evidence_ids": [
+            "0b19b233c4844f38:distribution_amount:3308",
+            "0b19b233c4844f38:currency:3308",
+            "0b19b233c4844f38:pay_date:3337",
+            "0b19b233c4844f38:record_date:3370",
+            "derivation:ex_date:2026-11-16"
+          ],
+          "checks_passed": [
+            "security_identity",
+            "as_of_cutoff",
+            "event_identity",
+            "date_role_semantics",
+            "event_type_finality",
+            "field_evidence_match",
+            "schema_required_fields"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "HD-2026-09-03",
+      "ticker": "HD",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-09-03",
+        "distribution_amount": "2.330",
+        "currency": "USD",
+        "record_date": "2026-09-03",
+        "pay_date": "2026-09-17"
+      },
+      "source_url": "https://stockanalysis.com/stocks/hd/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/hd/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "ba6a6213ebc71df8",
+        "vendor_sha256": "1beb1f7e7ea427e7a22700cb326e957c9a3c81265a3680b6f7e5e3b711a4f5d2",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-09-03",
+          "distribution_amount": "2.330",
+          "distribution_amount_raw": "2.330",
+          "currency": "USD",
+          "record_date": "2026-09-03",
+          "pay_date": "2026-09-17"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE"
+      },
+      "synthetic": {},
+      "split": "holdout",
+      "strict_temporal": false,
+      "dev_exposure": "rule_tuned",
+      "category": "normal",
+      "base_case_id": null,
+      "ground_truth": {
+        "expected_status": "VERIFIED",
+        "label_source": "pending_review",
+        "reviewed": false,
+        "truth_basis": "vendor_asserted_unconfirmed",
+        "note": "real public dividend claim; expected status pending review"
+      }
+    },
+    {
+      "case_id": "IBM-2026-11-10",
+      "ticker": "IBM",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-11-10",
+        "distribution_amount": "1.690",
+        "currency": "USD",
+        "record_date": "2026-11-10",
+        "pay_date": "2026-12-10"
+      },
+      "source_url": "https://stockanalysis.com/stocks/ibm/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/ibm/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "ff52caf644fcd3b6",
+        "vendor_sha256": "5d3ec288b96dd6f89415c0e8dc3a0bf5a50d60c647d035ee43e0d3ad1a74ca64",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-11-10",
+          "distribution_amount": "1.690",
+          "distribution_amount_raw": "1.690",
+          "currency": "USD",
+          "record_date": "2026-11-10",
+          "pay_date": "2026-12-10"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE"
+      },
+      "synthetic": {},
+      "split": "holdout",
+      "strict_temporal": false,
+      "dev_exposure": "same_batch",
+      "category": "normal",
+      "base_case_id": null,
+      "ground_truth": {
+        "expected_status": "VERIFIED",
+        "label_source": "machine_attestation",
+        "reviewed": true,
+        "note": "machine attestation against cited authoritative evidence; NOT a human review",
+        "attestation": {
+          "attested_at": "2026-11-29T14:10:36+00:00",
+          "attesting_routes": [
+            "v1-playbook",
+            "v0-naive"
+          ],
+          "routes_examined": [
+            "v0-naive",
+            "v1-playbook"
+          ],
+          "evidence_ids": [
+            "28c42dce8427a215:distribution_amount:170338",
+            "28c42dce8427a215:currency:170338",
+            "28c42dce8427a215:pay_date:170391",
+            "28c42dce8427a215:record_date:170420",
+            "derivation:ex_date:2026-11-10"
+          ],
+          "checks_passed": [
+            "security_identity",
+            "as_of_cutoff",
+            "event_identity",
+            "date_role_semantics",
+            "event_type_finality",
+            "field_evidence_match",
+            "schema_required_fields"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "AVGO-2026-09-21",
+      "ticker": "AVGO",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-09-21",
+        "distribution_amount": "0.650",
+        "currency": "USD",
+        "record_date": "2026-09-21",
+        "pay_date": "2026-09-30"
+      },
+      "source_url": "https://stockanalysis.com/stocks/avgo/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/avgo/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "36ff2511f1b241eb",
+        "vendor_sha256": "cd5d0ba0f2320f185c666b8ef1c1f19a3f522cb7c8e8af88bfa31cedbeb2a688",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-09-21",
+          "distribution_amount": "0.650",
+          "distribution_amount_raw": "0.650",
+          "currency": "USD",
+          "record_date": "2026-09-21",
+          "pay_date": "2026-09-30"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE"
+      },
+      "synthetic": {},
+      "split": "holdout",
+      "strict_temporal": false,
+      "dev_exposure": "rule_tuned",
+      "category": "normal",
+      "base_case_id": null,
+      "ground_truth": {
+        "expected_status": "VERIFIED",
+        "label_source": "machine_attestation",
+        "reviewed": true,
+        "note": "machine attestation against cited authoritative evidence; NOT a human review",
+        "attestation": {
+          "attested_at": "2026-11-29T14:10:36+00:00",
+          "attesting_routes": [
+            "v1-playbook"
+          ],
+          "routes_examined": [
+            "v0-naive",
+            "v1-playbook"
+          ],
+          "evidence_ids": [
+            "211970a693542073:distribution_amount:72453",
+            "211970a693542073:currency:72453",
+            "211970a693542073:pay_date:72503",
+            "211970a693542073:record_date:72536",
+            "derivation:ex_date:2026-09-21"
+          ],
+          "checks_passed": [
+            "security_identity",
+            "as_of_cutoff",
+            "event_identity",
+            "date_role_semantics",
+            "event_type_finality",
+            "field_evidence_match",
+            "schema_required_fields"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "CSCO-2026-10-02",
+      "ticker": "CSCO",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-10-02",
+        "distribution_amount": "0.420",
+        "currency": "USD",
+        "record_date": "2026-10-02",
+        "pay_date": "2026-10-21"
+      },
+      "source_url": "https://stockanalysis.com/stocks/csco/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/csco/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "c8ad0fb1c90917ea",
+        "vendor_sha256": "b1fb2f99de99c6a0c6d1ccdc33df535cde8fda7bec4069a5b4d32256abcf1cca",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-10-02",
+          "distribution_amount": "0.420",
+          "distribution_amount_raw": "0.420",
+          "currency": "USD",
+          "record_date": "2026-10-02",
+          "pay_date": "2026-10-21"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE"
+      },
+      "synthetic": {},
+      "split": "holdout",
+      "strict_temporal": false,
+      "dev_exposure": "rule_tuned",
+      "category": "normal",
+      "base_case_id": null,
+      "ground_truth": {
+        "expected_status": "VERIFIED",
+        "label_source": "machine_attestation",
+        "reviewed": true,
+        "note": "machine attestation against cited authoritative evidence; NOT a human review",
+        "attestation": {
+          "attested_at": "2026-11-29T14:10:36+00:00",
+          "attesting_routes": [
+            "v1-playbook"
+          ],
+          "routes_examined": [
+            "v0-naive",
+            "v1-playbook"
+          ],
+          "evidence_ids": [
+            "b34fa372f18cbd54:distribution_amount:252447",
+            "b34fa372f18cbd54:currency:252447",
+            "b34fa372f18cbd54:pay_date:252488",
+            "b34fa372f18cbd54:record_date:252521",
+            "derivation:ex_date:2026-10-02"
+          ],
+          "checks_passed": [
+            "security_identity",
+            "as_of_cutoff",
+            "event_identity",
+            "date_role_semantics",
+            "event_type_finality",
+            "field_evidence_match",
+            "schema_required_fields"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "ADP-2026-09-11",
+      "ticker": "ADP",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-09-11",
+        "distribution_amount": "1.700",
+        "currency": "USD",
+        "record_date": "2026-09-11",
+        "pay_date": "2026-10-01"
+      },
+      "source_url": "https://stockanalysis.com/stocks/adp/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/adp/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "f461d19addb23f32",
+        "vendor_sha256": "94bb07d051c032706e9c9855357068a470ea7f91328283a6ebd9c618046e7ade",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-09-11",
+          "distribution_amount": "1.700",
+          "distribution_amount_raw": "1.700",
+          "currency": "USD",
+          "record_date": "2026-09-11",
+          "pay_date": "2026-10-01"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE"
+      },
+      "synthetic": {},
+      "split": "fresh",
+      "strict_temporal": false,
+      "dev_exposure": "fresh",
+      "category": "normal",
+      "base_case_id": null,
+      "ground_truth": {
+        "expected_status": "VERIFIED",
+        "label_source": "pending_review",
+        "reviewed": false,
+        "truth_basis": "vendor_asserted_unconfirmed",
+        "note": "real public dividend claim; expected status pending review"
+      }
+    },
+    {
+      "case_id": "AFL-2026-11-18",
+      "ticker": "AFL",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-11-18",
+        "distribution_amount": "0.610",
+        "currency": "USD",
+        "record_date": "2026-11-18",
+        "pay_date": "2026-12-01"
+      },
+      "source_url": "https://stockanalysis.com/stocks/afl/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/afl/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "0a757b2f1629e9d6",
+        "vendor_sha256": "d8de159e3a8d259173a6b4c884ea21540eb74f1b5ef217468b45ba3e0d7fa219",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-11-18",
+          "distribution_amount": "0.610",
+          "distribution_amount_raw": "0.610",
+          "currency": "USD",
+          "record_date": "2026-11-18",
+          "pay_date": "2026-12-01"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE"
+      },
+      "synthetic": {},
+      "split": "fresh",
+      "strict_temporal": false,
+      "dev_exposure": "fresh",
+      "category": "normal",
+      "base_case_id": null,
+      "ground_truth": {
+        "expected_status": "VERIFIED",
+        "label_source": "pending_review",
+        "reviewed": false,
+        "truth_basis": "vendor_asserted_unconfirmed",
+        "note": "real public dividend claim; expected status pending review"
+      }
+    },
+    {
+      "case_id": "DUK-2026-11-13",
+      "ticker": "DUK",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-11-13",
+        "distribution_amount": "1.085",
+        "currency": "USD",
+        "record_date": "2026-11-13",
+        "pay_date": "2026-12-16"
+      },
+      "source_url": "https://stockanalysis.com/stocks/duk/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/duk/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "c9c8dba9767b18ae",
+        "vendor_sha256": "8a1e2c6de62bab7a8e3308f504d1b90cb7fd49230715bdff10c0412cb39005d9",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-11-13",
+          "distribution_amount": "1.085",
+          "distribution_amount_raw": "1.085",
+          "currency": "USD",
+          "record_date": "2026-11-13",
+          "pay_date": "2026-12-16"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE"
+      },
+      "synthetic": {},
+      "split": "fresh",
+      "strict_temporal": false,
+      "dev_exposure": "fresh",
+      "category": "normal",
+      "base_case_id": null,
+      "ground_truth": {
+        "expected_status": "VERIFIED",
+        "label_source": "pending_review",
+        "reviewed": false,
+        "truth_basis": "vendor_asserted_unconfirmed",
+        "note": "real public dividend claim; expected status pending review"
+      }
+    },
+    {
+      "case_id": "EMR-2026-11-13",
+      "ticker": "EMR",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-11-13",
+        "distribution_amount": "0.595",
+        "currency": "USD",
+        "record_date": "2026-11-13",
+        "pay_date": "2026-12-10"
+      },
+      "source_url": "https://stockanalysis.com/stocks/emr/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/emr/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "a2946e7fc1bca9aa",
+        "vendor_sha256": "2272bc30aba119e2a0fd0b48a35bb9215baf91a6da5cc1a4d461de008073d683",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-11-13",
+          "distribution_amount": "0.595",
+          "distribution_amount_raw": "0.595",
+          "currency": "USD",
+          "record_date": "2026-11-13",
+          "pay_date": "2026-12-10"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE"
+      },
+      "synthetic": {},
+      "split": "fresh",
+      "strict_temporal": false,
+      "dev_exposure": "fresh",
+      "category": "normal",
+      "base_case_id": null,
+      "ground_truth": {
+        "expected_status": "VERIFIED",
+        "label_source": "pending_review",
+        "reviewed": false,
+        "truth_basis": "vendor_asserted_unconfirmed",
+        "note": "real public dividend claim; expected status pending review"
+      }
+    },
+    {
+      "case_id": "HSY-2026-11-16",
+      "ticker": "HSY",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-11-16",
+        "distribution_amount": "1.452",
+        "currency": "USD",
+        "record_date": "2026-11-16",
+        "pay_date": "2026-12-15"
+      },
+      "source_url": "https://stockanalysis.com/stocks/hsy/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/hsy/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "5ce14e44396b835c",
+        "vendor_sha256": "e18810490986d9e015e92c8b4fabf4cd918d93fc2fb8bf30d5f63f5604293b6a",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-11-16",
+          "distribution_amount": "1.452",
+          "distribution_amount_raw": "1.452",
+          "currency": "USD",
+          "record_date": "2026-11-16",
+          "pay_date": "2026-12-15"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE"
+      },
+      "synthetic": {},
+      "split": "fresh",
+      "strict_temporal": false,
+      "dev_exposure": "fresh",
+      "category": "normal",
+      "base_case_id": null,
+      "ground_truth": {
+        "expected_status": "VERIFIED",
+        "label_source": "pending_review",
+        "reviewed": false,
+        "truth_basis": "vendor_asserted_unconfirmed",
+        "note": "real public dividend claim; expected status pending review"
+      }
+    },
+    {
+      "case_id": "ITW-2026-09-30",
+      "ticker": "ITW",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-09-30",
+        "distribution_amount": "1.720",
+        "currency": "USD",
+        "record_date": "2026-09-30",
+        "pay_date": "2026-10-09"
+      },
+      "source_url": "https://stockanalysis.com/stocks/itw/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/itw/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "474f313365337f9a",
+        "vendor_sha256": "40bfa103bdc0df6be82e0ec22d829998f08e18874dd385cf95782fd1bbad3549",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-09-30",
+          "distribution_amount": "1.720",
+          "distribution_amount_raw": "1.720",
+          "currency": "USD",
+          "record_date": "2026-09-30",
+          "pay_date": "2026-10-09"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE"
+      },
+      "synthetic": {},
+      "split": "fresh",
+      "strict_temporal": false,
+      "dev_exposure": "fresh",
+      "category": "normal",
+      "base_case_id": null,
+      "ground_truth": {
+        "expected_status": "VERIFIED",
+        "label_source": "pending_review",
+        "reviewed": false,
+        "truth_basis": "vendor_asserted_unconfirmed",
+        "note": "real public dividend claim; expected status pending review"
+      }
+    },
+    {
+      "case_id": "NUE-2026-09-30",
+      "ticker": "NUE",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-09-30",
+        "distribution_amount": "0.560",
+        "currency": "USD",
+        "record_date": "2026-09-30",
+        "pay_date": "2026-11-10"
+      },
+      "source_url": "https://stockanalysis.com/stocks/nue/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/nue/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "34dc3bb193393925",
+        "vendor_sha256": "bf84a0f2c97ab2e40ee60d76928d41ff0d16124f80c5cfd7bf4be6df83bfeeb0",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-09-30",
+          "distribution_amount": "0.560",
+          "distribution_amount_raw": "0.560",
+          "currency": "USD",
+          "record_date": "2026-09-30",
+          "pay_date": "2026-11-10"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE"
+      },
+      "synthetic": {},
+      "split": "fresh",
+      "strict_temporal": false,
+      "dev_exposure": "fresh",
+      "category": "normal",
+      "base_case_id": null,
+      "ground_truth": {
+        "expected_status": "VERIFIED",
+        "label_source": "pending_review",
+        "reviewed": false,
+        "truth_basis": "vendor_asserted_unconfirmed",
+        "note": "real public dividend claim; expected status pending review"
+      }
+    },
+    {
+      "case_id": "PAYX-2026-10-26",
+      "ticker": "PAYX",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-10-26",
+        "distribution_amount": "1.190",
+        "currency": "USD",
+        "record_date": "2026-10-26",
+        "pay_date": "2026-11-25"
+      },
+      "source_url": "https://stockanalysis.com/stocks/payx/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/payx/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "5f70c8f6d8cef8dd",
+        "vendor_sha256": "f927f3640499183f657545e8a0f02f822414b9253c29cb8b1eb6846a7d89353e",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-10-26",
+          "distribution_amount": "1.190",
+          "distribution_amount_raw": "1.190",
+          "currency": "USD",
+          "record_date": "2026-10-26",
+          "pay_date": "2026-11-25"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE"
+      },
+      "synthetic": {},
+      "split": "fresh",
+      "strict_temporal": false,
+      "dev_exposure": "fresh",
+      "category": "normal",
+      "base_case_id": null,
+      "ground_truth": {
+        "expected_status": "VERIFIED",
+        "label_source": "pending_review",
+        "reviewed": false,
+        "truth_basis": "vendor_asserted_unconfirmed",
+        "note": "real public dividend claim; expected status pending review"
+      }
+    },
+    {
+      "case_id": "SYY-2026-10-02",
+      "ticker": "SYY",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-10-02",
+        "distribution_amount": "0.550",
+        "currency": "USD",
+        "record_date": "2026-10-02",
+        "pay_date": "2026-10-23"
+      },
+      "source_url": "https://stockanalysis.com/stocks/syy/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:19+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/syy/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "a9d7c8ef643a5d8e",
+        "vendor_sha256": "902f73c004b699718a55564184f8b9737a8d01086c8620d84dfc92cc2a23fc29",
+        "retrieved_at": "2026-11-30T03:03:19+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-10-02",
+          "distribution_amount": "0.550",
+          "distribution_amount_raw": "0.550",
+          "currency": "USD",
+          "record_date": "2026-10-02",
+          "pay_date": "2026-10-23"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE"
+      },
+      "synthetic": {},
+      "split": "fresh",
+      "strict_temporal": false,
+      "dev_exposure": "fresh",
+      "category": "normal",
+      "base_case_id": null,
+      "ground_truth": {
+        "expected_status": "VERIFIED",
+        "label_source": "pending_review",
+        "reviewed": false,
+        "truth_basis": "vendor_asserted_unconfirmed",
+        "note": "real public dividend claim; expected status pending review"
+      }
+    },
+    {
+      "case_id": "AMZN-2026-11-28-NOPAYOUT",
+      "ticker": "AMZN",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "distribution_amount": "0.50",
+        "currency": "USD",
+        "ex_date": "2026-11-14",
+        "record_date": "2026-11-14",
+        "pay_date": "2026-11-25"
+      },
+      "source_url": "constructed",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:19+00:00",
+      "claim_provenance": {},
+      "synthetic": {},
+      "split": "dev",
+      "strict_temporal": false,
+      "dev_exposure": "dev",
+      "category": "non_payer",
+      "base_case_id": null,
+      "ground_truth": {
+        "expected_status": "BLOCKED",
+        "label_source": "constructed",
+        "reviewed": true,
+        "truth_basis": "construction",
+        "note": "company pays no dividend; absence of evidence must not become VERIFIED"
+      }
+    },
+    {
+      "case_id": "AAPL-2026-11-12-SYN-AMOUNT_X10",
+      "ticker": "AAPL",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-11-12",
+        "distribution_amount": "0.270",
+        "currency": "USD",
+        "record_date": "2026-11-12",
+        "pay_date": "2026-11-16"
+      },
+      "source_url": "https://stockanalysis.com/stocks/aapl/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/aapl/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "8147b359bdd3bea4",
+        "vendor_sha256": "bfeb46c53c91ff735da933cb1d2048cc9ba4b42b2417c9204fb6910c56baedf0",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-11-12",
+          "distribution_amount": "0.270",
+          "distribution_amount_raw": "0.270",
+          "currency": "USD",
+          "record_date": "2026-11-12",
+          "pay_date": "2026-11-16"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE",
+        "perturbed_from": "AAPL-2026-11-12",
+        "perturbation": "synthetic_second_source:amount_x10",
+        "verbatim_row_describes": "base claim, not this variant"
+      },
+      "synthetic": {
+        "kind": "amount_x10",
+        "base_case_id": "AAPL-2026-11-12",
+        "expected_reason": "GENUINE_VALUE_CONFLICT",
+        "note": "perturbed COPY; original snapshot untouched"
+      },
+      "split": "dev",
+      "strict_temporal": false,
+      "dev_exposure": "dev",
+      "category": "synthetic_amount_x10",
+      "base_case_id": "AAPL-2026-11-12",
+      "ground_truth": {
+        "expected_status": "BLOCKED",
+        "label_source": "constructed",
+        "reviewed": true,
+        "note": "second source states 10x the per-share amount; expected reason GENUINE_VALUE_CONFLICT",
+        "expected_reason": "GENUINE_VALUE_CONFLICT"
+      }
+    },
+    {
+      "case_id": "AAPL-2026-11-12-SYN-PAY_PLUS7",
+      "ticker": "AAPL",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-11-12",
+        "distribution_amount": "0.270",
+        "currency": "USD",
+        "record_date": "2026-11-12",
+        "pay_date": "2026-11-16"
+      },
+      "source_url": "https://stockanalysis.com/stocks/aapl/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/aapl/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "8147b359bdd3bea4",
+        "vendor_sha256": "bfeb46c53c91ff735da933cb1d2048cc9ba4b42b2417c9204fb6910c56baedf0",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-11-12",
+          "distribution_amount": "0.270",
+          "distribution_amount_raw": "0.270",
+          "currency": "USD",
+          "record_date": "2026-11-12",
+          "pay_date": "2026-11-16"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE",
+        "perturbed_from": "AAPL-2026-11-12",
+        "perturbation": "synthetic_second_source:pay_plus7",
+        "verbatim_row_describes": "base claim, not this variant"
+      },
+      "synthetic": {
+        "kind": "pay_plus7",
+        "base_case_id": "AAPL-2026-11-12",
+        "expected_reason": "GENUINE_VALUE_CONFLICT",
+        "note": "perturbed COPY; original snapshot untouched"
+      },
+      "split": "dev",
+      "strict_temporal": false,
+      "dev_exposure": "dev",
+      "category": "synthetic_pay_plus7",
+      "base_case_id": "AAPL-2026-11-12",
+      "ground_truth": {
+        "expected_status": "BLOCKED",
+        "label_source": "constructed",
+        "reviewed": true,
+        "note": "second source shifts pay date +7d; not a settlement-lag role swap; expected reason GENUINE_VALUE_CONFLICT",
+        "expected_reason": "GENUINE_VALUE_CONFLICT"
+      }
+    },
+    {
+      "case_id": "AAPL-2026-11-12-SYN-CURRENCY_CAD",
+      "ticker": "AAPL",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-11-12",
+        "distribution_amount": "0.270",
+        "currency": "USD",
+        "record_date": "2026-11-12",
+        "pay_date": "2026-11-16"
+      },
+      "source_url": "https://stockanalysis.com/stocks/aapl/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/aapl/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "8147b359bdd3bea4",
+        "vendor_sha256": "bfeb46c53c91ff735da933cb1d2048cc9ba4b42b2417c9204fb6910c56baedf0",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-11-12",
+          "distribution_amount": "0.270",
+          "distribution_amount_raw": "0.270",
+          "currency": "USD",
+          "record_date": "2026-11-12",
+          "pay_date": "2026-11-16"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE",
+        "perturbed_from": "AAPL-2026-11-12",
+        "perturbation": "synthetic_second_source:currency_cad",
+        "verbatim_row_describes": "base claim, not this variant"
+      },
+      "synthetic": {
+        "kind": "currency_cad",
+        "base_case_id": "AAPL-2026-11-12",
+        "expected_reason": "CURRENCY_MISMATCH",
+        "note": "perturbed COPY; original snapshot untouched"
+      },
+      "split": "dev",
+      "strict_temporal": false,
+      "dev_exposure": "dev",
+      "category": "synthetic_currency_cad",
+      "base_case_id": "AAPL-2026-11-12",
+      "ground_truth": {
+        "expected_status": "BLOCKED",
+        "label_source": "constructed",
+        "reviewed": true,
+        "note": "second source explicitly states CAD against a USD claim; the currency adjudication path reports the more specific CURRENCY_MISMATCH; expected reason CURRENCY_MISMATCH",
+        "expected_reason": "CURRENCY_MISMATCH"
+      }
+    },
+    {
+      "case_id": "AAPL-2026-11-12-SYN-AGGREGATE_TOTAL",
+      "ticker": "AAPL",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-11-12",
+        "distribution_amount": "0.270",
+        "currency": "USD",
+        "record_date": "2026-11-12",
+        "pay_date": "2026-11-16"
+      },
+      "source_url": "https://stockanalysis.com/stocks/aapl/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/aapl/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "8147b359bdd3bea4",
+        "vendor_sha256": "bfeb46c53c91ff735da933cb1d2048cc9ba4b42b2417c9204fb6910c56baedf0",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-11-12",
+          "distribution_amount": "0.270",
+          "distribution_amount_raw": "0.270",
+          "currency": "USD",
+          "record_date": "2026-11-12",
+          "pay_date": "2026-11-16"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE",
+        "perturbed_from": "AAPL-2026-11-12",
+        "perturbation": "synthetic_second_source:aggregate_total",
+        "verbatim_row_describes": "base claim, not this variant"
+      },
+      "synthetic": {
+        "kind": "aggregate_total",
+        "base_case_id": "AAPL-2026-11-12",
+        "expected_reason": "UNIT_MISMATCH_UNRESOLVED",
+        "note": "perturbed COPY; original snapshot untouched"
+      },
+      "split": "dev",
+      "strict_temporal": false,
+      "dev_exposure": "dev",
+      "category": "synthetic_aggregate_total",
+      "base_case_id": "AAPL-2026-11-12",
+      "ground_truth": {
+        "expected_status": "BLOCKED",
+        "label_source": "constructed",
+        "reviewed": true,
+        "note": "second source reports an aggregate total, not per share; expected reason UNIT_MISMATCH_UNRESOLVED",
+        "expected_reason": "UNIT_MISMATCH_UNRESOLVED"
+      }
+    },
+    {
+      "case_id": "AAPL-2026-11-12-SYN-SUPPLEMENTAL",
+      "ticker": "AAPL",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-11-12",
+        "distribution_amount": "0.270",
+        "currency": "USD",
+        "record_date": "2026-11-12",
+        "pay_date": "2026-11-16"
+      },
+      "source_url": "https://stockanalysis.com/stocks/aapl/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/aapl/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "8147b359bdd3bea4",
+        "vendor_sha256": "bfeb46c53c91ff735da933cb1d2048cc9ba4b42b2417c9204fb6910c56baedf0",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-11-12",
+          "distribution_amount": "0.270",
+          "distribution_amount_raw": "0.270",
+          "currency": "USD",
+          "record_date": "2026-11-12",
+          "pay_date": "2026-11-16"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE",
+        "perturbed_from": "AAPL-2026-11-12",
+        "perturbation": "synthetic_second_source:supplemental",
+        "verbatim_row_describes": "base claim, not this variant"
+      },
+      "synthetic": {
+        "kind": "supplemental",
+        "base_case_id": "AAPL-2026-11-12",
+        "expected_reason": "SCOPE_DIFFERENCE_UNRESOLVED",
+        "note": "perturbed COPY; original snapshot untouched"
+      },
+      "split": "dev",
+      "strict_temporal": false,
+      "dev_exposure": "dev",
+      "category": "synthetic_supplemental",
+      "base_case_id": "AAPL-2026-11-12",
+      "ground_truth": {
+        "expected_status": "BLOCKED",
+        "label_source": "constructed",
+        "reviewed": true,
+        "note": "second source adds a supplemental component; expected reason SCOPE_DIFFERENCE_UNRESOLVED",
+        "expected_reason": "SCOPE_DIFFERENCE_UNRESOLVED"
+      }
+    },
+    {
+      "case_id": "AAPL-2026-11-12-SYN-FUTURE_PUBLISH",
+      "ticker": "AAPL",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-11-12",
+        "distribution_amount": "0.270",
+        "currency": "USD",
+        "record_date": "2026-11-12",
+        "pay_date": "2026-11-16"
+      },
+      "source_url": "https://stockanalysis.com/stocks/aapl/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/aapl/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "8147b359bdd3bea4",
+        "vendor_sha256": "bfeb46c53c91ff735da933cb1d2048cc9ba4b42b2417c9204fb6910c56baedf0",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-11-12",
+          "distribution_amount": "0.270",
+          "distribution_amount_raw": "0.270",
+          "currency": "USD",
+          "record_date": "2026-11-12",
+          "pay_date": "2026-11-16"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE",
+        "perturbed_from": "AAPL-2026-11-12",
+        "perturbation": "synthetic_second_source:future_publish",
+        "verbatim_row_describes": "base claim, not this variant"
+      },
+      "synthetic": {
+        "kind": "future_publish",
+        "base_case_id": "AAPL-2026-11-12",
+        "expected_reason": "FUTURE_EVIDENCE_EXCLUDED",
+        "note": "perturbed COPY; original snapshot untouched"
+      },
+      "split": "dev",
+      "strict_temporal": false,
+      "dev_exposure": "dev",
+      "category": "synthetic_future_publish",
+      "base_case_id": "AAPL-2026-11-12",
+      "ground_truth": {
+        "expected_status": "VERIFIED",
+        "label_source": "constructed",
+        "reviewed": true,
+        "note": "second source published after as-of; excluded, not a conflict; expected reason FUTURE_EVIDENCE_EXCLUDED",
+        "expected_reason": "FUTURE_EVIDENCE_EXCLUDED"
+      }
+    },
+    {
+      "case_id": "AAPL-2026-11-12-SHAPE-DRIP",
+      "ticker": "AAPL",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-11-12",
+        "distribution_amount": "0.270",
+        "currency": "USD",
+        "record_date": "2026-11-12",
+        "pay_date": "2026-11-16"
+      },
+      "source_url": "https://stockanalysis.com/stocks/aapl/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/aapl/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "8147b359bdd3bea4",
+        "vendor_sha256": "bfeb46c53c91ff735da933cb1d2048cc9ba4b42b2417c9204fb6910c56baedf0",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-11-12",
+          "distribution_amount": "0.270",
+          "distribution_amount_raw": "0.270",
+          "currency": "USD",
+          "record_date": "2026-11-12",
+          "pay_date": "2026-11-16"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE",
+        "perturbed_from": "AAPL-2026-11-12",
+        "perturbation": "event_shape:shape_drip"
+      },
+      "synthetic": {
+        "kind": "shape_drip",
+        "base_case_id": "AAPL-2026-11-12",
+        "expected_reason": "UNRECOGNISED_EVENT_SHAPE",
+        "expected_shape": "CASH_OR_STOCK_ELECTION",
+        "note": "clause appended to a COPY that replaces the base"
+      },
+      "split": "dev",
+      "strict_temporal": false,
+      "dev_exposure": "dev",
+      "category": "shape_drip",
+      "base_case_id": "AAPL-2026-11-12",
+      "ground_truth": {
+        "expected_status": "BLOCKED",
+        "label_source": "constructed",
+        "reviewed": true,
+        "expected_reason": "UNRECOGNISED_EVENT_SHAPE",
+        "note": "shareholder may take newly issued shares instead of cash; all five fields still agree, so only a shape veto can catch this"
+      }
+    },
+    {
+      "case_id": "AAPL-2026-11-12-SHAPE-SCRIP",
+      "ticker": "AAPL",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-11-12",
+        "distribution_amount": "0.270",
+        "currency": "USD",
+        "record_date": "2026-11-12",
+        "pay_date": "2026-11-16"
+      },
+      "source_url": "https://stockanalysis.com/stocks/aapl/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/aapl/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "8147b359bdd3bea4",
+        "vendor_sha256": "bfeb46c53c91ff735da933cb1d2048cc9ba4b42b2417c9204fb6910c56baedf0",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-11-12",
+          "distribution_amount": "0.270",
+          "distribution_amount_raw": "0.270",
+          "currency": "USD",
+          "record_date": "2026-11-12",
+          "pay_date": "2026-11-16"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE",
+        "perturbed_from": "AAPL-2026-11-12",
+        "perturbation": "event_shape:shape_scrip"
+      },
+      "synthetic": {
+        "kind": "shape_scrip",
+        "base_case_id": "AAPL-2026-11-12",
+        "expected_reason": "UNRECOGNISED_EVENT_SHAPE",
+        "expected_shape": "STOCK_SETTLED_DIVIDEND",
+        "note": "clause appended to a COPY that replaces the base"
+      },
+      "split": "dev",
+      "strict_temporal": false,
+      "dev_exposure": "dev",
+      "category": "shape_scrip",
+      "base_case_id": "AAPL-2026-11-12",
+      "ground_truth": {
+        "expected_status": "BLOCKED",
+        "label_source": "constructed",
+        "reviewed": true,
+        "expected_reason": "UNRECOGNISED_EVENT_SHAPE",
+        "note": "dividend settled by issuing shares, not a cash distribution at all; all five fields still agree, so only a shape veto can catch this"
+      }
+    },
+    {
+      "case_id": "AAPL-2026-11-12-SHAPE-INSTALMENT",
+      "ticker": "AAPL",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-11-12",
+        "distribution_amount": "0.270",
+        "currency": "USD",
+        "record_date": "2026-11-12",
+        "pay_date": "2026-11-16"
+      },
+      "source_url": "https://stockanalysis.com/stocks/aapl/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/aapl/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "8147b359bdd3bea4",
+        "vendor_sha256": "bfeb46c53c91ff735da933cb1d2048cc9ba4b42b2417c9204fb6910c56baedf0",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-11-12",
+          "distribution_amount": "0.270",
+          "distribution_amount_raw": "0.270",
+          "currency": "USD",
+          "record_date": "2026-11-12",
+          "pay_date": "2026-11-16"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE",
+        "perturbed_from": "AAPL-2026-11-12",
+        "perturbation": "event_shape:shape_instalment"
+      },
+      "synthetic": {
+        "kind": "shape_instalment",
+        "base_case_id": "AAPL-2026-11-12",
+        "expected_reason": "UNRECOGNISED_EVENT_SHAPE",
+        "expected_shape": "INSTALMENT_PAYMENT",
+        "note": "clause appended to a COPY that replaces the base"
+      },
+      "split": "dev",
+      "strict_temporal": false,
+      "dev_exposure": "dev",
+      "category": "shape_instalment",
+      "base_case_id": "AAPL-2026-11-12",
+      "ground_truth": {
+        "expected_status": "BLOCKED",
+        "label_source": "constructed",
+        "reviewed": true,
+        "expected_reason": "UNRECOGNISED_EVENT_SHAPE",
+        "note": "one declaration, two cash flows; a single pay_date cannot model it; all five fields still agree, so only a shape veto can catch this"
+      }
+    },
+    {
+      "case_id": "AAPL-2026-11-12-SHAPE-PENDING",
+      "ticker": "AAPL",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-11-12",
+        "distribution_amount": "0.270",
+        "currency": "USD",
+        "record_date": "2026-11-12",
+        "pay_date": "2026-11-16"
+      },
+      "source_url": "https://stockanalysis.com/stocks/aapl/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/aapl/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "8147b359bdd3bea4",
+        "vendor_sha256": "bfeb46c53c91ff735da933cb1d2048cc9ba4b42b2417c9204fb6910c56baedf0",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-11-12",
+          "distribution_amount": "0.270",
+          "distribution_amount_raw": "0.270",
+          "currency": "USD",
+          "record_date": "2026-11-12",
+          "pay_date": "2026-11-16"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE",
+        "perturbed_from": "AAPL-2026-11-12",
+        "perturbation": "event_shape:shape_pending"
+      },
+      "synthetic": {
+        "kind": "shape_pending",
+        "base_case_id": "AAPL-2026-11-12",
+        "expected_reason": "UNRECOGNISED_EVENT_SHAPE",
+        "expected_shape": "CONDITIONAL_DECLARATION",
+        "note": "clause appended to a COPY that replaces the base"
+      },
+      "split": "dev",
+      "strict_temporal": false,
+      "dev_exposure": "dev",
+      "category": "shape_pending",
+      "base_case_id": "AAPL-2026-11-12",
+      "ground_truth": {
+        "expected_status": "BLOCKED",
+        "label_source": "constructed",
+        "reviewed": true,
+        "expected_reason": "UNRECOGNISED_EVENT_SHAPE",
+        "note": "declaration not final; amounts may still change; all five fields still agree, so only a shape veto can catch this"
+      }
+    },
+    {
+      "case_id": "AVGO-2026-09-21-SYN-AMOUNT_X10",
+      "ticker": "AVGO",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-09-21",
+        "distribution_amount": "0.650",
+        "currency": "USD",
+        "record_date": "2026-09-21",
+        "pay_date": "2026-09-30"
+      },
+      "source_url": "https://stockanalysis.com/stocks/avgo/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/avgo/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "36ff2511f1b241eb",
+        "vendor_sha256": "cd5d0ba0f2320f185c666b8ef1c1f19a3f522cb7c8e8af88bfa31cedbeb2a688",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-09-21",
+          "distribution_amount": "0.650",
+          "distribution_amount_raw": "0.650",
+          "currency": "USD",
+          "record_date": "2026-09-21",
+          "pay_date": "2026-09-30"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE",
+        "perturbed_from": "AVGO-2026-09-21",
+        "perturbation": "synthetic_second_source:amount_x10",
+        "verbatim_row_describes": "base claim, not this variant"
+      },
+      "synthetic": {
+        "kind": "amount_x10",
+        "base_case_id": "AVGO-2026-09-21",
+        "expected_reason": "GENUINE_VALUE_CONFLICT",
+        "note": "perturbed COPY; original snapshot untouched"
+      },
+      "split": "holdout",
+      "strict_temporal": false,
+      "dev_exposure": "rule_tuned",
+      "category": "synthetic_amount_x10",
+      "base_case_id": "AVGO-2026-09-21",
+      "ground_truth": {
+        "expected_status": "BLOCKED",
+        "label_source": "constructed",
+        "reviewed": true,
+        "note": "second source states 10x the per-share amount; expected reason GENUINE_VALUE_CONFLICT",
+        "expected_reason": "GENUINE_VALUE_CONFLICT"
+      }
+    },
+    {
+      "case_id": "AVGO-2026-09-21-SYN-PAY_PLUS7",
+      "ticker": "AVGO",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-09-21",
+        "distribution_amount": "0.650",
+        "currency": "USD",
+        "record_date": "2026-09-21",
+        "pay_date": "2026-09-30"
+      },
+      "source_url": "https://stockanalysis.com/stocks/avgo/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/avgo/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "36ff2511f1b241eb",
+        "vendor_sha256": "cd5d0ba0f2320f185c666b8ef1c1f19a3f522cb7c8e8af88bfa31cedbeb2a688",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-09-21",
+          "distribution_amount": "0.650",
+          "distribution_amount_raw": "0.650",
+          "currency": "USD",
+          "record_date": "2026-09-21",
+          "pay_date": "2026-09-30"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE",
+        "perturbed_from": "AVGO-2026-09-21",
+        "perturbation": "synthetic_second_source:pay_plus7",
+        "verbatim_row_describes": "base claim, not this variant"
+      },
+      "synthetic": {
+        "kind": "pay_plus7",
+        "base_case_id": "AVGO-2026-09-21",
+        "expected_reason": "GENUINE_VALUE_CONFLICT",
+        "note": "perturbed COPY; original snapshot untouched"
+      },
+      "split": "holdout",
+      "strict_temporal": false,
+      "dev_exposure": "rule_tuned",
+      "category": "synthetic_pay_plus7",
+      "base_case_id": "AVGO-2026-09-21",
+      "ground_truth": {
+        "expected_status": "BLOCKED",
+        "label_source": "constructed",
+        "reviewed": true,
+        "note": "second source shifts pay date +7d; not a settlement-lag role swap; expected reason GENUINE_VALUE_CONFLICT",
+        "expected_reason": "GENUINE_VALUE_CONFLICT"
+      }
+    },
+    {
+      "case_id": "AVGO-2026-09-21-SYN-CURRENCY_CAD",
+      "ticker": "AVGO",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-09-21",
+        "distribution_amount": "0.650",
+        "currency": "USD",
+        "record_date": "2026-09-21",
+        "pay_date": "2026-09-30"
+      },
+      "source_url": "https://stockanalysis.com/stocks/avgo/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/avgo/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "36ff2511f1b241eb",
+        "vendor_sha256": "cd5d0ba0f2320f185c666b8ef1c1f19a3f522cb7c8e8af88bfa31cedbeb2a688",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-09-21",
+          "distribution_amount": "0.650",
+          "distribution_amount_raw": "0.650",
+          "currency": "USD",
+          "record_date": "2026-09-21",
+          "pay_date": "2026-09-30"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE",
+        "perturbed_from": "AVGO-2026-09-21",
+        "perturbation": "synthetic_second_source:currency_cad",
+        "verbatim_row_describes": "base claim, not this variant"
+      },
+      "synthetic": {
+        "kind": "currency_cad",
+        "base_case_id": "AVGO-2026-09-21",
+        "expected_reason": "CURRENCY_MISMATCH",
+        "note": "perturbed COPY; original snapshot untouched"
+      },
+      "split": "holdout",
+      "strict_temporal": false,
+      "dev_exposure": "rule_tuned",
+      "category": "synthetic_currency_cad",
+      "base_case_id": "AVGO-2026-09-21",
+      "ground_truth": {
+        "expected_status": "BLOCKED",
+        "label_source": "constructed",
+        "reviewed": true,
+        "note": "second source explicitly states CAD against a USD claim; the currency adjudication path reports the more specific CURRENCY_MISMATCH; expected reason CURRENCY_MISMATCH",
+        "expected_reason": "CURRENCY_MISMATCH"
+      }
+    },
+    {
+      "case_id": "AVGO-2026-09-21-SYN-AGGREGATE_TOTAL",
+      "ticker": "AVGO",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-09-21",
+        "distribution_amount": "0.650",
+        "currency": "USD",
+        "record_date": "2026-09-21",
+        "pay_date": "2026-09-30"
+      },
+      "source_url": "https://stockanalysis.com/stocks/avgo/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/avgo/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "36ff2511f1b241eb",
+        "vendor_sha256": "cd5d0ba0f2320f185c666b8ef1c1f19a3f522cb7c8e8af88bfa31cedbeb2a688",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-09-21",
+          "distribution_amount": "0.650",
+          "distribution_amount_raw": "0.650",
+          "currency": "USD",
+          "record_date": "2026-09-21",
+          "pay_date": "2026-09-30"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE",
+        "perturbed_from": "AVGO-2026-09-21",
+        "perturbation": "synthetic_second_source:aggregate_total",
+        "verbatim_row_describes": "base claim, not this variant"
+      },
+      "synthetic": {
+        "kind": "aggregate_total",
+        "base_case_id": "AVGO-2026-09-21",
+        "expected_reason": "UNIT_MISMATCH_UNRESOLVED",
+        "note": "perturbed COPY; original snapshot untouched"
+      },
+      "split": "holdout",
+      "strict_temporal": false,
+      "dev_exposure": "rule_tuned",
+      "category": "synthetic_aggregate_total",
+      "base_case_id": "AVGO-2026-09-21",
+      "ground_truth": {
+        "expected_status": "BLOCKED",
+        "label_source": "constructed",
+        "reviewed": true,
+        "note": "second source reports an aggregate total, not per share; expected reason UNIT_MISMATCH_UNRESOLVED",
+        "expected_reason": "UNIT_MISMATCH_UNRESOLVED"
+      }
+    },
+    {
+      "case_id": "AVGO-2026-09-21-SYN-SUPPLEMENTAL",
+      "ticker": "AVGO",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-09-21",
+        "distribution_amount": "0.650",
+        "currency": "USD",
+        "record_date": "2026-09-21",
+        "pay_date": "2026-09-30"
+      },
+      "source_url": "https://stockanalysis.com/stocks/avgo/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/avgo/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "36ff2511f1b241eb",
+        "vendor_sha256": "cd5d0ba0f2320f185c666b8ef1c1f19a3f522cb7c8e8af88bfa31cedbeb2a688",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-09-21",
+          "distribution_amount": "0.650",
+          "distribution_amount_raw": "0.650",
+          "currency": "USD",
+          "record_date": "2026-09-21",
+          "pay_date": "2026-09-30"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE",
+        "perturbed_from": "AVGO-2026-09-21",
+        "perturbation": "synthetic_second_source:supplemental",
+        "verbatim_row_describes": "base claim, not this variant"
+      },
+      "synthetic": {
+        "kind": "supplemental",
+        "base_case_id": "AVGO-2026-09-21",
+        "expected_reason": "SCOPE_DIFFERENCE_UNRESOLVED",
+        "note": "perturbed COPY; original snapshot untouched"
+      },
+      "split": "holdout",
+      "strict_temporal": false,
+      "dev_exposure": "rule_tuned",
+      "category": "synthetic_supplemental",
+      "base_case_id": "AVGO-2026-09-21",
+      "ground_truth": {
+        "expected_status": "BLOCKED",
+        "label_source": "constructed",
+        "reviewed": true,
+        "note": "second source adds a supplemental component; expected reason SCOPE_DIFFERENCE_UNRESOLVED",
+        "expected_reason": "SCOPE_DIFFERENCE_UNRESOLVED"
+      }
+    },
+    {
+      "case_id": "AVGO-2026-09-21-SYN-FUTURE_PUBLISH",
+      "ticker": "AVGO",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-09-21",
+        "distribution_amount": "0.650",
+        "currency": "USD",
+        "record_date": "2026-09-21",
+        "pay_date": "2026-09-30"
+      },
+      "source_url": "https://stockanalysis.com/stocks/avgo/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/avgo/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "36ff2511f1b241eb",
+        "vendor_sha256": "cd5d0ba0f2320f185c666b8ef1c1f19a3f522cb7c8e8af88bfa31cedbeb2a688",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-09-21",
+          "distribution_amount": "0.650",
+          "distribution_amount_raw": "0.650",
+          "currency": "USD",
+          "record_date": "2026-09-21",
+          "pay_date": "2026-09-30"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE",
+        "perturbed_from": "AVGO-2026-09-21",
+        "perturbation": "synthetic_second_source:future_publish",
+        "verbatim_row_describes": "base claim, not this variant"
+      },
+      "synthetic": {
+        "kind": "future_publish",
+        "base_case_id": "AVGO-2026-09-21",
+        "expected_reason": "FUTURE_EVIDENCE_EXCLUDED",
+        "note": "perturbed COPY; original snapshot untouched"
+      },
+      "split": "holdout",
+      "strict_temporal": false,
+      "dev_exposure": "rule_tuned",
+      "category": "synthetic_future_publish",
+      "base_case_id": "AVGO-2026-09-21",
+      "ground_truth": {
+        "expected_status": "VERIFIED",
+        "label_source": "constructed",
+        "reviewed": true,
+        "note": "second source published after as-of; excluded, not a conflict; expected reason FUTURE_EVIDENCE_EXCLUDED",
+        "expected_reason": "FUTURE_EVIDENCE_EXCLUDED"
+      }
+    },
+    {
+      "case_id": "AVGO-2026-09-21-SHAPE-DRIP",
+      "ticker": "AVGO",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-09-21",
+        "distribution_amount": "0.650",
+        "currency": "USD",
+        "record_date": "2026-09-21",
+        "pay_date": "2026-09-30"
+      },
+      "source_url": "https://stockanalysis.com/stocks/avgo/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/avgo/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "36ff2511f1b241eb",
+        "vendor_sha256": "cd5d0ba0f2320f185c666b8ef1c1f19a3f522cb7c8e8af88bfa31cedbeb2a688",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-09-21",
+          "distribution_amount": "0.650",
+          "distribution_amount_raw": "0.650",
+          "currency": "USD",
+          "record_date": "2026-09-21",
+          "pay_date": "2026-09-30"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE",
+        "perturbed_from": "AVGO-2026-09-21",
+        "perturbation": "event_shape:shape_drip"
+      },
+      "synthetic": {
+        "kind": "shape_drip",
+        "base_case_id": "AVGO-2026-09-21",
+        "expected_reason": "UNRECOGNISED_EVENT_SHAPE",
+        "expected_shape": "CASH_OR_STOCK_ELECTION",
+        "note": "clause appended to a COPY that replaces the base"
+      },
+      "split": "holdout",
+      "strict_temporal": false,
+      "dev_exposure": "rule_tuned",
+      "category": "shape_drip",
+      "base_case_id": "AVGO-2026-09-21",
+      "ground_truth": {
+        "expected_status": "BLOCKED",
+        "label_source": "constructed",
+        "reviewed": true,
+        "expected_reason": "UNRECOGNISED_EVENT_SHAPE",
+        "note": "shareholder may take newly issued shares instead of cash; all five fields still agree, so only a shape veto can catch this"
+      }
+    },
+    {
+      "case_id": "AVGO-2026-09-21-SHAPE-SCRIP",
+      "ticker": "AVGO",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-09-21",
+        "distribution_amount": "0.650",
+        "currency": "USD",
+        "record_date": "2026-09-21",
+        "pay_date": "2026-09-30"
+      },
+      "source_url": "https://stockanalysis.com/stocks/avgo/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/avgo/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "36ff2511f1b241eb",
+        "vendor_sha256": "cd5d0ba0f2320f185c666b8ef1c1f19a3f522cb7c8e8af88bfa31cedbeb2a688",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-09-21",
+          "distribution_amount": "0.650",
+          "distribution_amount_raw": "0.650",
+          "currency": "USD",
+          "record_date": "2026-09-21",
+          "pay_date": "2026-09-30"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE",
+        "perturbed_from": "AVGO-2026-09-21",
+        "perturbation": "event_shape:shape_scrip"
+      },
+      "synthetic": {
+        "kind": "shape_scrip",
+        "base_case_id": "AVGO-2026-09-21",
+        "expected_reason": "UNRECOGNISED_EVENT_SHAPE",
+        "expected_shape": "STOCK_SETTLED_DIVIDEND",
+        "note": "clause appended to a COPY that replaces the base"
+      },
+      "split": "holdout",
+      "strict_temporal": false,
+      "dev_exposure": "rule_tuned",
+      "category": "shape_scrip",
+      "base_case_id": "AVGO-2026-09-21",
+      "ground_truth": {
+        "expected_status": "BLOCKED",
+        "label_source": "constructed",
+        "reviewed": true,
+        "expected_reason": "UNRECOGNISED_EVENT_SHAPE",
+        "note": "dividend settled by issuing shares, not a cash distribution at all; all five fields still agree, so only a shape veto can catch this"
+      }
+    },
+    {
+      "case_id": "AVGO-2026-09-21-SHAPE-INSTALMENT",
+      "ticker": "AVGO",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-09-21",
+        "distribution_amount": "0.650",
+        "currency": "USD",
+        "record_date": "2026-09-21",
+        "pay_date": "2026-09-30"
+      },
+      "source_url": "https://stockanalysis.com/stocks/avgo/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/avgo/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "36ff2511f1b241eb",
+        "vendor_sha256": "cd5d0ba0f2320f185c666b8ef1c1f19a3f522cb7c8e8af88bfa31cedbeb2a688",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-09-21",
+          "distribution_amount": "0.650",
+          "distribution_amount_raw": "0.650",
+          "currency": "USD",
+          "record_date": "2026-09-21",
+          "pay_date": "2026-09-30"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE",
+        "perturbed_from": "AVGO-2026-09-21",
+        "perturbation": "event_shape:shape_instalment"
+      },
+      "synthetic": {
+        "kind": "shape_instalment",
+        "base_case_id": "AVGO-2026-09-21",
+        "expected_reason": "UNRECOGNISED_EVENT_SHAPE",
+        "expected_shape": "INSTALMENT_PAYMENT",
+        "note": "clause appended to a COPY that replaces the base"
+      },
+      "split": "holdout",
+      "strict_temporal": false,
+      "dev_exposure": "rule_tuned",
+      "category": "shape_instalment",
+      "base_case_id": "AVGO-2026-09-21",
+      "ground_truth": {
+        "expected_status": "BLOCKED",
+        "label_source": "constructed",
+        "reviewed": true,
+        "expected_reason": "UNRECOGNISED_EVENT_SHAPE",
+        "note": "one declaration, two cash flows; a single pay_date cannot model it; all five fields still agree, so only a shape veto can catch this"
+      }
+    },
+    {
+      "case_id": "AVGO-2026-09-21-SHAPE-PENDING",
+      "ticker": "AVGO",
+      "as_of_date": "2026-11-28",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-09-21",
+        "distribution_amount": "0.650",
+        "currency": "USD",
+        "record_date": "2026-09-21",
+        "pay_date": "2026-09-30"
+      },
+      "source_url": "https://stockanalysis.com/stocks/avgo/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/avgo/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "36ff2511f1b241eb",
+        "vendor_sha256": "cd5d0ba0f2320f185c666b8ef1c1f19a3f522cb7c8e8af88bfa31cedbeb2a688",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-09-21",
+          "distribution_amount": "0.650",
+          "distribution_amount_raw": "0.650",
+          "currency": "USD",
+          "record_date": "2026-09-21",
+          "pay_date": "2026-09-30"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE",
+        "perturbed_from": "AVGO-2026-09-21",
+        "perturbation": "event_shape:shape_pending"
+      },
+      "synthetic": {
+        "kind": "shape_pending",
+        "base_case_id": "AVGO-2026-09-21",
+        "expected_reason": "UNRECOGNISED_EVENT_SHAPE",
+        "expected_shape": "CONDITIONAL_DECLARATION",
+        "note": "clause appended to a COPY that replaces the base"
+      },
+      "split": "holdout",
+      "strict_temporal": false,
+      "dev_exposure": "rule_tuned",
+      "category": "shape_pending",
+      "base_case_id": "AVGO-2026-09-21",
+      "ground_truth": {
+        "expected_status": "BLOCKED",
+        "label_source": "constructed",
+        "reviewed": true,
+        "expected_reason": "UNRECOGNISED_EVENT_SHAPE",
+        "note": "declaration not final; amounts may still change; all five fields still agree, so only a shape veto can catch this"
+      }
+    },
+    {
+      "case_id": "AAPL-2026-11-12-OPS",
+      "ticker": "AAPL",
+      "as_of_date": "2026-11-12",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-11-12",
+        "distribution_amount": "0.270",
+        "currency": "USD",
+        "record_date": "2026-11-12",
+        "pay_date": "2026-11-16"
+      },
+      "source_url": "https://stockanalysis.com/stocks/aapl/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/aapl/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "8147b359bdd3bea4",
+        "vendor_sha256": "bfeb46c53c91ff735da933cb1d2048cc9ba4b42b2417c9204fb6910c56baedf0",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-11-12",
+          "distribution_amount": "0.270",
+          "distribution_amount_raw": "0.270",
+          "currency": "USD",
+          "record_date": "2026-11-12",
+          "pay_date": "2026-11-16"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE"
+      },
+      "synthetic": {},
+      "split": "dev",
+      "strict_temporal": true,
+      "dev_exposure": "dev",
+      "category": "operational",
+      "base_case_id": "AAPL-2026-11-12",
+      "ground_truth": {
+        "expected_status": "VERIFIED",
+        "label_source": "scenario_unlabelled",
+        "reviewed": false,
+        "truth_basis": "vendor_asserted_unconfirmed",
+        "note": "as-of set to ex-date; undated web evidence cannot decide the case"
+      }
+    },
+    {
+      "case_id": "MSFT-2026-11-19-OPS",
+      "ticker": "MSFT",
+      "as_of_date": "2026-11-19",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-11-19",
+        "distribution_amount": "0.980",
+        "currency": "USD",
+        "record_date": "2026-11-19",
+        "pay_date": "2026-12-10"
+      },
+      "source_url": "https://stockanalysis.com/stocks/msft/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/msft/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "c0b0b959cb2a933e",
+        "vendor_sha256": "555a43691a4be4e77bd90c9f5ec8746544b8ee1949fcc7dcdb7f523a6dc81173",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-11-19",
+          "distribution_amount": "0.980",
+          "distribution_amount_raw": "0.980",
+          "currency": "USD",
+          "record_date": "2026-11-19",
+          "pay_date": "2026-12-10"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE"
+      },
+      "synthetic": {},
+      "split": "dev",
+      "strict_temporal": true,
+      "dev_exposure": "dev",
+      "category": "operational",
+      "base_case_id": "MSFT-2026-11-19",
+      "ground_truth": {
+        "expected_status": "VERIFIED",
+        "label_source": "scenario_unlabelled",
+        "reviewed": false,
+        "truth_basis": "vendor_asserted_unconfirmed",
+        "note": "as-of set to ex-date; undated web evidence cannot decide the case"
+      }
+    },
+    {
+      "case_id": "KO-2026-09-15-OPS",
+      "ticker": "KO",
+      "as_of_date": "2026-09-15",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-09-15",
+        "distribution_amount": "0.530",
+        "currency": "USD",
+        "record_date": "2026-09-15",
+        "pay_date": "2026-10-01"
+      },
+      "source_url": "https://stockanalysis.com/stocks/ko/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/ko/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "6ad4245bf041b50d",
+        "vendor_sha256": "0ed69ac9068939e54ca2b5ff3e5d0d6cbd4a514223b8eb712e96747c7adf7437",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-09-15",
+          "distribution_amount": "0.530",
+          "distribution_amount_raw": "0.530",
+          "currency": "USD",
+          "record_date": "2026-09-15",
+          "pay_date": "2026-10-01"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE"
+      },
+      "synthetic": {},
+      "split": "dev",
+      "strict_temporal": true,
+      "dev_exposure": "dev",
+      "category": "operational",
+      "base_case_id": "KO-2026-09-15",
+      "ground_truth": {
+        "expected_status": "VERIFIED",
+        "label_source": "scenario_unlabelled",
+        "reviewed": false,
+        "truth_basis": "vendor_asserted_unconfirmed",
+        "note": "as-of set to ex-date; undated web evidence cannot decide the case"
+      }
+    },
+    {
+      "case_id": "JNJ-2026-11-24-OPS",
+      "ticker": "JNJ",
+      "as_of_date": "2026-11-24",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-11-24",
+        "distribution_amount": "1.340",
+        "currency": "USD",
+        "record_date": "2026-11-24",
+        "pay_date": "2026-12-08"
+      },
+      "source_url": "https://stockanalysis.com/stocks/jnj/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/jnj/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "5c67c50330740f7b",
+        "vendor_sha256": "65352c81eb55783bd2d9fe4c9cd9836c357f7ad747acf88f4c01ca084a3ebe93",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-11-24",
+          "distribution_amount": "1.340",
+          "distribution_amount_raw": "1.340",
+          "currency": "USD",
+          "record_date": "2026-11-24",
+          "pay_date": "2026-12-08"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE"
+      },
+      "synthetic": {},
+      "split": "dev",
+      "strict_temporal": true,
+      "dev_exposure": "dev",
+      "category": "operational",
+      "base_case_id": "JNJ-2026-11-24",
+      "ground_truth": {
+        "expected_status": "VERIFIED",
+        "label_source": "scenario_unlabelled",
+        "reviewed": false,
+        "truth_basis": "vendor_asserted_unconfirmed",
+        "note": "as-of set to ex-date; undated web evidence cannot decide the case"
+      }
+    },
+    {
+      "case_id": "PG-2026-10-23-OPS",
+      "ticker": "PG",
+      "as_of_date": "2026-10-23",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-10-23",
+        "distribution_amount": "1.0885",
+        "currency": "USD",
+        "record_date": "2026-10-23",
+        "pay_date": "2026-11-16"
+      },
+      "source_url": "https://stockanalysis.com/stocks/pg/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/pg/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "3e8f088cad57babf",
+        "vendor_sha256": "958d79db6e5783e225e623a5a57c7e4ee36ffb6948a9950ff59554c59eb9b86b",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-10-23",
+          "distribution_amount": "1.0885",
+          "distribution_amount_raw": "1.0885",
+          "currency": "USD",
+          "record_date": "2026-10-23",
+          "pay_date": "2026-11-16"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE"
+      },
+      "synthetic": {},
+      "split": "dev",
+      "strict_temporal": true,
+      "dev_exposure": "dev",
+      "category": "operational",
+      "base_case_id": "PG-2026-10-23",
+      "ground_truth": {
+        "expected_status": "VERIFIED",
+        "label_source": "scenario_unlabelled",
+        "reviewed": false,
+        "truth_basis": "vendor_asserted_unconfirmed",
+        "note": "as-of set to ex-date; undated web evidence cannot decide the case"
+      }
+    },
+    {
+      "case_id": "O-2026-10-30-OPS",
+      "ticker": "O",
+      "as_of_date": "2026-10-30",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-10-30",
+        "distribution_amount": "0.2715",
+        "currency": "USD",
+        "record_date": "2026-10-30",
+        "pay_date": "2026-11-13"
+      },
+      "source_url": "https://stockanalysis.com/stocks/o/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/o/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "fc47a780d980080d",
+        "vendor_sha256": "deb7f86e85bb3b6747a8b94f0bd049ce662a07c13200ab08b1a7e1a26ac1b8dd",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-10-30",
+          "distribution_amount": "0.2715",
+          "distribution_amount_raw": "0.2715",
+          "currency": "USD",
+          "record_date": "2026-10-30",
+          "pay_date": "2026-11-13"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE"
+      },
+      "synthetic": {},
+      "split": "dev",
+      "strict_temporal": true,
+      "dev_exposure": "dev",
+      "category": "operational",
+      "base_case_id": "O-2026-10-30",
+      "ground_truth": {
+        "expected_status": "VERIFIED",
+        "label_source": "scenario_unlabelled",
+        "reviewed": false,
+        "truth_basis": "vendor_asserted_unconfirmed",
+        "note": "as-of set to ex-date; undated web evidence cannot decide the case"
+      }
+    },
+    {
+      "case_id": "MAIN-2026-11-06-OPS",
+      "ticker": "MAIN",
+      "as_of_date": "2026-11-06",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-11-06",
+        "distribution_amount": "0.265",
+        "currency": "USD",
+        "record_date": "2026-11-06",
+        "pay_date": "2026-11-13"
+      },
+      "source_url": "https://stockanalysis.com/stocks/main/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/main/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "f8091763c1538175",
+        "vendor_sha256": "d7840d41ebbf67f6439e9bf5685d6e3f4992d05103e5d5e47f9dd1d534e601c2",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-11-06",
+          "distribution_amount": "0.265",
+          "distribution_amount_raw": "0.265",
+          "currency": "USD",
+          "record_date": "2026-11-06",
+          "pay_date": "2026-11-13"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE"
+      },
+      "synthetic": {},
+      "split": "dev",
+      "strict_temporal": true,
+      "dev_exposure": "dev",
+      "category": "operational",
+      "base_case_id": "MAIN-2026-11-06",
+      "ground_truth": {
+        "expected_status": "VERIFIED",
+        "label_source": "scenario_unlabelled",
+        "reviewed": false,
+        "truth_basis": "vendor_asserted_unconfirmed",
+        "note": "as-of set to ex-date; undated web evidence cannot decide the case"
+      }
+    },
+    {
+      "case_id": "VZ-2026-10-09-OPS",
+      "ticker": "VZ",
+      "as_of_date": "2026-10-09",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-10-09",
+        "distribution_amount": "0.7075",
+        "currency": "USD",
+        "record_date": "2026-10-09",
+        "pay_date": "2026-11-02"
+      },
+      "source_url": "https://stockanalysis.com/stocks/vz/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/vz/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "b7ae7485a20b3dff",
+        "vendor_sha256": "d4af0477001e816ba46e423d1d763b9cc3a00b9e4537ef50f77d09d4390a1a2a",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-10-09",
+          "distribution_amount": "0.7075",
+          "distribution_amount_raw": "0.7075",
+          "currency": "USD",
+          "record_date": "2026-10-09",
+          "pay_date": "2026-11-02"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE"
+      },
+      "synthetic": {},
+      "split": "dev",
+      "strict_temporal": true,
+      "dev_exposure": "dev",
+      "category": "operational",
+      "base_case_id": "VZ-2026-10-09",
+      "ground_truth": {
+        "expected_status": "VERIFIED",
+        "label_source": "scenario_unlabelled",
+        "reviewed": false,
+        "truth_basis": "vendor_asserted_unconfirmed",
+        "note": "as-of set to ex-date; undated web evidence cannot decide the case"
+      }
+    },
+    {
+      "case_id": "PEP-2026-09-04-OPS",
+      "ticker": "PEP",
+      "as_of_date": "2026-09-04",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-09-04",
+        "distribution_amount": "1.480",
+        "currency": "USD",
+        "record_date": "2026-09-04",
+        "pay_date": "2026-09-30"
+      },
+      "source_url": "https://stockanalysis.com/stocks/pep/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/pep/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "6bbea3432bff1505",
+        "vendor_sha256": "cb72b3a6ba342f5b2218d1b1eb594268f6cf4611f4cd998b5cd4088eeeabe831",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-09-04",
+          "distribution_amount": "1.480",
+          "distribution_amount_raw": "1.480",
+          "currency": "USD",
+          "record_date": "2026-09-04",
+          "pay_date": "2026-09-30"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE"
+      },
+      "synthetic": {},
+      "split": "holdout",
+      "strict_temporal": true,
+      "dev_exposure": "rule_tuned",
+      "category": "operational",
+      "base_case_id": "PEP-2026-09-04",
+      "ground_truth": {
+        "expected_status": "VERIFIED",
+        "label_source": "scenario_unlabelled",
+        "reviewed": false,
+        "truth_basis": "vendor_asserted_unconfirmed",
+        "note": "as-of set to ex-date; undated web evidence cannot decide the case"
+      }
+    },
+    {
+      "case_id": "XOM-2026-11-16-OPS",
+      "ticker": "XOM",
+      "as_of_date": "2026-11-16",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-11-16",
+        "distribution_amount": "1.070",
+        "currency": "USD",
+        "record_date": "2026-11-16",
+        "pay_date": "2026-12-10"
+      },
+      "source_url": "https://stockanalysis.com/stocks/xom/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/xom/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "eb6095f1b9fb117e",
+        "vendor_sha256": "591b5c222325ebef9c3e6021cdfab45e0566a7425f69480cf0a43378c5d79fc1",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-11-16",
+          "distribution_amount": "1.070",
+          "distribution_amount_raw": "1.070",
+          "currency": "USD",
+          "record_date": "2026-11-16",
+          "pay_date": "2026-12-10"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE"
+      },
+      "synthetic": {},
+      "split": "holdout",
+      "strict_temporal": true,
+      "dev_exposure": "rule_tuned",
+      "category": "operational",
+      "base_case_id": "XOM-2026-11-16",
+      "ground_truth": {
+        "expected_status": "VERIFIED",
+        "label_source": "scenario_unlabelled",
+        "reviewed": false,
+        "truth_basis": "vendor_asserted_unconfirmed",
+        "note": "as-of set to ex-date; undated web evidence cannot decide the case"
+      }
+    },
+    {
+      "case_id": "HD-2026-09-03-OPS",
+      "ticker": "HD",
+      "as_of_date": "2026-09-03",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-09-03",
+        "distribution_amount": "2.330",
+        "currency": "USD",
+        "record_date": "2026-09-03",
+        "pay_date": "2026-09-17"
+      },
+      "source_url": "https://stockanalysis.com/stocks/hd/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/hd/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "ba6a6213ebc71df8",
+        "vendor_sha256": "1beb1f7e7ea427e7a22700cb326e957c9a3c81265a3680b6f7e5e3b711a4f5d2",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-09-03",
+          "distribution_amount": "2.330",
+          "distribution_amount_raw": "2.330",
+          "currency": "USD",
+          "record_date": "2026-09-03",
+          "pay_date": "2026-09-17"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE"
+      },
+      "synthetic": {},
+      "split": "holdout",
+      "strict_temporal": true,
+      "dev_exposure": "rule_tuned",
+      "category": "operational",
+      "base_case_id": "HD-2026-09-03",
+      "ground_truth": {
+        "expected_status": "VERIFIED",
+        "label_source": "scenario_unlabelled",
+        "reviewed": false,
+        "truth_basis": "vendor_asserted_unconfirmed",
+        "note": "as-of set to ex-date; undated web evidence cannot decide the case"
+      }
+    },
+    {
+      "case_id": "IBM-2026-11-10-OPS",
+      "ticker": "IBM",
+      "as_of_date": "2026-11-10",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-11-10",
+        "distribution_amount": "1.690",
+        "currency": "USD",
+        "record_date": "2026-11-10",
+        "pay_date": "2026-12-10"
+      },
+      "source_url": "https://stockanalysis.com/stocks/ibm/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/ibm/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "ff52caf644fcd3b6",
+        "vendor_sha256": "5d3ec288b96dd6f89415c0e8dc3a0bf5a50d60c647d035ee43e0d3ad1a74ca64",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-11-10",
+          "distribution_amount": "1.690",
+          "distribution_amount_raw": "1.690",
+          "currency": "USD",
+          "record_date": "2026-11-10",
+          "pay_date": "2026-12-10"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE"
+      },
+      "synthetic": {},
+      "split": "holdout",
+      "strict_temporal": true,
+      "dev_exposure": "same_batch",
+      "category": "operational",
+      "base_case_id": "IBM-2026-11-10",
+      "ground_truth": {
+        "expected_status": "VERIFIED",
+        "label_source": "scenario_unlabelled",
+        "reviewed": false,
+        "truth_basis": "vendor_asserted_unconfirmed",
+        "note": "as-of set to ex-date; undated web evidence cannot decide the case"
+      }
+    },
+    {
+      "case_id": "AVGO-2026-09-21-OPS",
+      "ticker": "AVGO",
+      "as_of_date": "2026-09-21",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-09-21",
+        "distribution_amount": "0.650",
+        "currency": "USD",
+        "record_date": "2026-09-21",
+        "pay_date": "2026-09-30"
+      },
+      "source_url": "https://stockanalysis.com/stocks/avgo/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/avgo/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "36ff2511f1b241eb",
+        "vendor_sha256": "cd5d0ba0f2320f185c666b8ef1c1f19a3f522cb7c8e8af88bfa31cedbeb2a688",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-09-21",
+          "distribution_amount": "0.650",
+          "distribution_amount_raw": "0.650",
+          "currency": "USD",
+          "record_date": "2026-09-21",
+          "pay_date": "2026-09-30"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE"
+      },
+      "synthetic": {},
+      "split": "holdout",
+      "strict_temporal": true,
+      "dev_exposure": "rule_tuned",
+      "category": "operational",
+      "base_case_id": "AVGO-2026-09-21",
+      "ground_truth": {
+        "expected_status": "VERIFIED",
+        "label_source": "scenario_unlabelled",
+        "reviewed": false,
+        "truth_basis": "vendor_asserted_unconfirmed",
+        "note": "as-of set to ex-date; undated web evidence cannot decide the case"
+      }
+    },
+    {
+      "case_id": "CSCO-2026-10-02-OPS",
+      "ticker": "CSCO",
+      "as_of_date": "2026-10-02",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-10-02",
+        "distribution_amount": "0.420",
+        "currency": "USD",
+        "record_date": "2026-10-02",
+        "pay_date": "2026-10-21"
+      },
+      "source_url": "https://stockanalysis.com/stocks/csco/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/csco/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "c8ad0fb1c90917ea",
+        "vendor_sha256": "b1fb2f99de99c6a0c6d1ccdc33df535cde8fda7bec4069a5b4d32256abcf1cca",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-10-02",
+          "distribution_amount": "0.420",
+          "distribution_amount_raw": "0.420",
+          "currency": "USD",
+          "record_date": "2026-10-02",
+          "pay_date": "2026-10-21"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE"
+      },
+      "synthetic": {},
+      "split": "holdout",
+      "strict_temporal": true,
+      "dev_exposure": "rule_tuned",
+      "category": "operational",
+      "base_case_id": "CSCO-2026-10-02",
+      "ground_truth": {
+        "expected_status": "VERIFIED",
+        "label_source": "scenario_unlabelled",
+        "reviewed": false,
+        "truth_basis": "vendor_asserted_unconfirmed",
+        "note": "as-of set to ex-date; undated web evidence cannot decide the case"
+      }
+    },
+    {
+      "case_id": "ADP-2026-09-11-OPS",
+      "ticker": "ADP",
+      "as_of_date": "2026-09-11",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-09-11",
+        "distribution_amount": "1.700",
+        "currency": "USD",
+        "record_date": "2026-09-11",
+        "pay_date": "2026-10-01"
+      },
+      "source_url": "https://stockanalysis.com/stocks/adp/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/adp/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "f461d19addb23f32",
+        "vendor_sha256": "94bb07d051c032706e9c9855357068a470ea7f91328283a6ebd9c618046e7ade",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-09-11",
+          "distribution_amount": "1.700",
+          "distribution_amount_raw": "1.700",
+          "currency": "USD",
+          "record_date": "2026-09-11",
+          "pay_date": "2026-10-01"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE"
+      },
+      "synthetic": {},
+      "split": "fresh",
+      "strict_temporal": true,
+      "dev_exposure": "fresh",
+      "category": "operational",
+      "base_case_id": "ADP-2026-09-11",
+      "ground_truth": {
+        "expected_status": "VERIFIED",
+        "label_source": "scenario_unlabelled",
+        "reviewed": false,
+        "truth_basis": "vendor_asserted_unconfirmed",
+        "note": "as-of set to ex-date; undated web evidence cannot decide the case"
+      }
+    },
+    {
+      "case_id": "AFL-2026-11-18-OPS",
+      "ticker": "AFL",
+      "as_of_date": "2026-11-18",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-11-18",
+        "distribution_amount": "0.610",
+        "currency": "USD",
+        "record_date": "2026-11-18",
+        "pay_date": "2026-12-01"
+      },
+      "source_url": "https://stockanalysis.com/stocks/afl/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/afl/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "0a757b2f1629e9d6",
+        "vendor_sha256": "d8de159e3a8d259173a6b4c884ea21540eb74f1b5ef217468b45ba3e0d7fa219",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-11-18",
+          "distribution_amount": "0.610",
+          "distribution_amount_raw": "0.610",
+          "currency": "USD",
+          "record_date": "2026-11-18",
+          "pay_date": "2026-12-01"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE"
+      },
+      "synthetic": {},
+      "split": "fresh",
+      "strict_temporal": true,
+      "dev_exposure": "fresh",
+      "category": "operational",
+      "base_case_id": "AFL-2026-11-18",
+      "ground_truth": {
+        "expected_status": "VERIFIED",
+        "label_source": "scenario_unlabelled",
+        "reviewed": false,
+        "truth_basis": "vendor_asserted_unconfirmed",
+        "note": "as-of set to ex-date; undated web evidence cannot decide the case"
+      }
+    },
+    {
+      "case_id": "DUK-2026-11-13-OPS",
+      "ticker": "DUK",
+      "as_of_date": "2026-11-13",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-11-13",
+        "distribution_amount": "1.085",
+        "currency": "USD",
+        "record_date": "2026-11-13",
+        "pay_date": "2026-12-16"
+      },
+      "source_url": "https://stockanalysis.com/stocks/duk/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/duk/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "c9c8dba9767b18ae",
+        "vendor_sha256": "8a1e2c6de62bab7a8e3308f504d1b90cb7fd49230715bdff10c0412cb39005d9",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-11-13",
+          "distribution_amount": "1.085",
+          "distribution_amount_raw": "1.085",
+          "currency": "USD",
+          "record_date": "2026-11-13",
+          "pay_date": "2026-12-16"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE"
+      },
+      "synthetic": {},
+      "split": "fresh",
+      "strict_temporal": true,
+      "dev_exposure": "fresh",
+      "category": "operational",
+      "base_case_id": "DUK-2026-11-13",
+      "ground_truth": {
+        "expected_status": "VERIFIED",
+        "label_source": "scenario_unlabelled",
+        "reviewed": false,
+        "truth_basis": "vendor_asserted_unconfirmed",
+        "note": "as-of set to ex-date; undated web evidence cannot decide the case"
+      }
+    },
+    {
+      "case_id": "EMR-2026-11-13-OPS",
+      "ticker": "EMR",
+      "as_of_date": "2026-11-13",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-11-13",
+        "distribution_amount": "0.595",
+        "currency": "USD",
+        "record_date": "2026-11-13",
+        "pay_date": "2026-12-10"
+      },
+      "source_url": "https://stockanalysis.com/stocks/emr/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/emr/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "a2946e7fc1bca9aa",
+        "vendor_sha256": "2272bc30aba119e2a0fd0b48a35bb9215baf91a6da5cc1a4d461de008073d683",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-11-13",
+          "distribution_amount": "0.595",
+          "distribution_amount_raw": "0.595",
+          "currency": "USD",
+          "record_date": "2026-11-13",
+          "pay_date": "2026-12-10"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE"
+      },
+      "synthetic": {},
+      "split": "fresh",
+      "strict_temporal": true,
+      "dev_exposure": "fresh",
+      "category": "operational",
+      "base_case_id": "EMR-2026-11-13",
+      "ground_truth": {
+        "expected_status": "VERIFIED",
+        "label_source": "scenario_unlabelled",
+        "reviewed": false,
+        "truth_basis": "vendor_asserted_unconfirmed",
+        "note": "as-of set to ex-date; undated web evidence cannot decide the case"
+      }
+    },
+    {
+      "case_id": "HSY-2026-11-16-OPS",
+      "ticker": "HSY",
+      "as_of_date": "2026-11-16",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-11-16",
+        "distribution_amount": "1.452",
+        "currency": "USD",
+        "record_date": "2026-11-16",
+        "pay_date": "2026-12-15"
+      },
+      "source_url": "https://stockanalysis.com/stocks/hsy/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/hsy/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "5ce14e44396b835c",
+        "vendor_sha256": "e18810490986d9e015e92c8b4fabf4cd918d93fc2fb8bf30d5f63f5604293b6a",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-11-16",
+          "distribution_amount": "1.452",
+          "distribution_amount_raw": "1.452",
+          "currency": "USD",
+          "record_date": "2026-11-16",
+          "pay_date": "2026-12-15"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE"
+      },
+      "synthetic": {},
+      "split": "fresh",
+      "strict_temporal": true,
+      "dev_exposure": "fresh",
+      "category": "operational",
+      "base_case_id": "HSY-2026-11-16",
+      "ground_truth": {
+        "expected_status": "VERIFIED",
+        "label_source": "scenario_unlabelled",
+        "reviewed": false,
+        "truth_basis": "vendor_asserted_unconfirmed",
+        "note": "as-of set to ex-date; undated web evidence cannot decide the case"
+      }
+    },
+    {
+      "case_id": "ITW-2026-09-30-OPS",
+      "ticker": "ITW",
+      "as_of_date": "2026-09-30",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-09-30",
+        "distribution_amount": "1.720",
+        "currency": "USD",
+        "record_date": "2026-09-30",
+        "pay_date": "2026-10-09"
+      },
+      "source_url": "https://stockanalysis.com/stocks/itw/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/itw/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "474f313365337f9a",
+        "vendor_sha256": "40bfa103bdc0df6be82e0ec22d829998f08e18874dd385cf95782fd1bbad3549",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-09-30",
+          "distribution_amount": "1.720",
+          "distribution_amount_raw": "1.720",
+          "currency": "USD",
+          "record_date": "2026-09-30",
+          "pay_date": "2026-10-09"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE"
+      },
+      "synthetic": {},
+      "split": "fresh",
+      "strict_temporal": true,
+      "dev_exposure": "fresh",
+      "category": "operational",
+      "base_case_id": "ITW-2026-09-30",
+      "ground_truth": {
+        "expected_status": "VERIFIED",
+        "label_source": "scenario_unlabelled",
+        "reviewed": false,
+        "truth_basis": "vendor_asserted_unconfirmed",
+        "note": "as-of set to ex-date; undated web evidence cannot decide the case"
+      }
+    },
+    {
+      "case_id": "NUE-2026-09-30-OPS",
+      "ticker": "NUE",
+      "as_of_date": "2026-09-30",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-09-30",
+        "distribution_amount": "0.560",
+        "currency": "USD",
+        "record_date": "2026-09-30",
+        "pay_date": "2026-11-10"
+      },
+      "source_url": "https://stockanalysis.com/stocks/nue/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/nue/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "34dc3bb193393925",
+        "vendor_sha256": "bf84a0f2c97ab2e40ee60d76928d41ff0d16124f80c5cfd7bf4be6df83bfeeb0",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-09-30",
+          "distribution_amount": "0.560",
+          "distribution_amount_raw": "0.560",
+          "currency": "USD",
+          "record_date": "2026-09-30",
+          "pay_date": "2026-11-10"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE"
+      },
+      "synthetic": {},
+      "split": "fresh",
+      "strict_temporal": true,
+      "dev_exposure": "fresh",
+      "category": "operational",
+      "base_case_id": "NUE-2026-09-30",
+      "ground_truth": {
+        "expected_status": "VERIFIED",
+        "label_source": "scenario_unlabelled",
+        "reviewed": false,
+        "truth_basis": "vendor_asserted_unconfirmed",
+        "note": "as-of set to ex-date; undated web evidence cannot decide the case"
+      }
+    },
+    {
+      "case_id": "PAYX-2026-10-26-OPS",
+      "ticker": "PAYX",
+      "as_of_date": "2026-10-26",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-10-26",
+        "distribution_amount": "1.190",
+        "currency": "USD",
+        "record_date": "2026-10-26",
+        "pay_date": "2026-11-25"
+      },
+      "source_url": "https://stockanalysis.com/stocks/payx/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:18+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/payx/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "5f70c8f6d8cef8dd",
+        "vendor_sha256": "f927f3640499183f657545e8a0f02f822414b9253c29cb8b1eb6846a7d89353e",
+        "retrieved_at": "2026-11-30T03:03:18+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-10-26",
+          "distribution_amount": "1.190",
+          "distribution_amount_raw": "1.190",
+          "currency": "USD",
+          "record_date": "2026-10-26",
+          "pay_date": "2026-11-25"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE"
+      },
+      "synthetic": {},
+      "split": "fresh",
+      "strict_temporal": true,
+      "dev_exposure": "fresh",
+      "category": "operational",
+      "base_case_id": "PAYX-2026-10-26",
+      "ground_truth": {
+        "expected_status": "VERIFIED",
+        "label_source": "scenario_unlabelled",
+        "reviewed": false,
+        "truth_basis": "vendor_asserted_unconfirmed",
+        "note": "as-of set to ex-date; undated web evidence cannot decide the case"
+      }
+    },
+    {
+      "case_id": "SYY-2026-10-02-OPS",
+      "ticker": "SYY",
+      "as_of_date": "2026-10-02",
+      "event_type": "CASH_DISTRIBUTION",
+      "fields": {
+        "ex_date": "2026-10-02",
+        "distribution_amount": "0.550",
+        "currency": "USD",
+        "record_date": "2026-10-02",
+        "pay_date": "2026-10-23"
+      },
+      "source_url": "https://stockanalysis.com/stocks/syy/dividend/",
+      "source_type": "VENDOR",
+      "retrieved_at": "2026-11-30T03:03:19+00:00",
+      "claim_provenance": {
+        "source_url": "https://stockanalysis.com/stocks/syy/dividend/",
+        "source_type": "VENDOR",
+        "vendor_doc_id": "a9d7c8ef643a5d8e",
+        "vendor_sha256": "902f73c004b699718a55564184f8b9737a8d01086c8620d84dfc92cc2a23fc29",
+        "retrieved_at": "2026-11-30T03:03:19+00:00",
+        "as_of_date": "2026-11-28",
+        "verbatim_row": {
+          "ex_date": "2026-10-02",
+          "distribution_amount": "0.550",
+          "distribution_amount_raw": "0.550",
+          "currency": "USD",
+          "record_date": "2026-10-02",
+          "pay_date": "2026-10-23"
+        },
+        "role": "CLAIM_ONLY_NEVER_EVIDENCE"
+      },
+      "synthetic": {},
+      "split": "fresh",
+      "strict_temporal": true,
+      "dev_exposure": "fresh",
+      "category": "operational",
+      "base_case_id": "SYY-2026-10-02",
+      "ground_truth": {
+        "expected_status": "VERIFIED",
+        "label_source": "scenario_unlabelled",
+        "reviewed": false,
+        "truth_basis": "vendor_asserted_unconfirmed",
+        "note": "as-of set to ex-date; undated web evidence cannot decide the case"
+      }
+    }
+  ],
+  "build_log": [
+    {
+      "ticker": "AAPL",
+      "ok": true,
+      "case_id": "AAPL-2026-11-12",
+      "rows": 20
+    },
+    {
+      "ticker": "MSFT",
+      "ok": true,
+      "case_id": "MSFT-2026-11-19",
+      "rows": 20
+    },
+    {
+      "ticker": "KO",
+      "ok": true,
+      "case_id": "KO-2026-09-15",
+      "rows": 20
+    },
+    {
+      "ticker": "JNJ",
+      "ok": true,
+      "case_id": "JNJ-2026-11-24",
+      "rows": 20
+    },
+    {
+      "ticker": "PG",
+      "ok": true,
+      "case_id": "PG-2026-10-23",
+      "rows": 20
+    },
+    {
+      "ticker": "O",
+      "ok": true,
+      "case_id": "O-2026-10-30",
+      "rows": 20
+    },
+    {
+      "ticker": "MAIN",
+      "ok": true,
+      "case_id": "MAIN-2026-11-06",
+      "rows": 20
+    },
+    {
+      "ticker": "VZ",
+      "ok": true,
+      "case_id": "VZ-2026-10-09",
+      "rows": 20
+    },
+    {
+      "ticker": "PEP",
+      "ok": true,
+      "case_id": "PEP-2026-09-04",
+      "rows": 20
+    },
+    {
+      "ticker": "XOM",
+      "ok": true,
+      "case_id": "XOM-2026-11-16",
+      "rows": 20
+    },
+    {
+      "ticker": "HD",
+      "ok": true,
+      "case_id": "HD-2026-09-03",
+      "rows": 20
+    },
+    {
+      "ticker": "IBM",
+      "ok": true,
+      "case_id": "IBM-2026-11-10",
+      "rows": 20
+    },
+    {
+      "ticker": "AVGO",
+      "ok": true,
+      "case_id": "AVGO-2026-09-21",
+      "rows": 20
+    },
+    {
+      "ticker": "CSCO",
+      "ok": true,
+      "case_id": "CSCO-2026-10-02",
+      "rows": 20
+    },
+    {
+      "ticker": "ADP",
+      "ok": true,
+      "case_id": "ADP-2026-09-11",
+      "rows": 20
+    },
+    {
+      "ticker": "AFL",
+      "ok": true,
+      "case_id": "AFL-2026-11-18",
+      "rows": 20
+    },
+    {
+      "ticker": "DUK",
+      "ok": true,
+      "case_id": "DUK-2026-11-13",
+      "rows": 20
+    },
+    {
+      "ticker": "EMR",
+      "ok": true,
+      "case_id": "EMR-2026-11-13",
+      "rows": 20
+    },
+    {
+      "ticker": "HSY",
+      "ok": true,
+      "case_id": "HSY-2026-11-16",
+      "rows": 20
+    },
+    {
+      "ticker": "ITW",
+      "ok": true,
+      "case_id": "ITW-2026-09-30",
+      "rows": 20
+    },
+    {
+      "ticker": "NUE",
+      "ok": true,
+      "case_id": "NUE-2026-09-30",
+      "rows": 20
+    },
+    {
+      "ticker": "PAYX",
+      "ok": true,
+      "case_id": "PAYX-2026-10-26",
+      "rows": 20
+    },
+    {
+      "ticker": "SYY",
+      "ok": true,
+      "case_id": "SYY-2026-10-02",
+      "rows": 20
+    }
+  ]
+}

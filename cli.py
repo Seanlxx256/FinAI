@@ -1,0 +1,908 @@
+#!/usr/bin/env python3
+"""Command line entry point for the Document-to-Data US-DIST reproduction.
+
+    python3 cli.py cases   --as-of 2026-11-28
+    python3 cli.py warm
+    python3 cli.py train
+    python3 cli.py eval
+    python3 cli.py run     --ticker AAPL --route v1-playbook
+    python3 cli.py review  --case AAPL-2026-11-12
+"""
+
+import argparse
+import re
+from datetime import datetime, timezone
+import json
+import shutil
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
+
+from d2d import cases as casemod
+from d2d.evaluate import (build_latency_map, compare, make_router,
+                          markdown_report, metrics, run_phase)
+from d2d.model import to_json
+from d2d.net import Fetcher, Recorder, USER_AGENT, now_iso
+from urllib.parse import urlsplit
+from d2d.playbook import PlaybookStore
+from d2d.router import BASELINE, CANDIDATE, Router
+from d2d.sources.issuer import load_registry
+from d2d.sources.vendor import build_claim
+
+CASES = ROOT / "data" / "cases" / "cases.json"
+RUNS = ROOT / "runs"
+
+
+def cmd_cases(args):
+    f = Fetcher(ROOT / "data" / "snapshots", Recorder("cases"), mode=args.mode)
+    payload = casemod.build(f, args.as_of, CASES)
+    print(f"built {len(payload['cases'])} cases -> {CASES}")
+    for row in payload["build_log"]:
+        print(" ", row)
+    counts = {}
+    for c in payload["cases"]:
+        counts[c["category"]] = counts.get(c["category"], 0) + 1
+    print("categories:", counts)
+
+
+def cmd_warm(args):
+    cs = casemod.load(CASES)
+    r = make_router(ROOT, "live")
+    print(f"warming snapshots for {len(cs)} cases, both routes, learn=False")
+    res = run_phase(cs, r, (BASELINE, CANDIDATE), learn=False,
+                    out_dir=RUNS / "warm", tag="warm")
+    print(f"warm phase done: {len(res)} runs")
+
+
+def cmd_train(args):
+    if args.reset:
+        pbdir = ROOT / "playbooks"
+        for p in pbdir.glob("*.json"):
+            p.unlink()
+        print("playbooks reset")
+    cs = [c for c in casemod.load(CASES) if c["split"] == "dev"]
+    r = make_router(ROOT, "replay")
+    print(f"training playbooks on {len(cs)} dev cases (replay, learn=True)")
+    run_phase(cs, r, (CANDIDATE,), learn=True, out_dir=RUNS / "train", tag="train")
+    for pb in PlaybookStore(ROOT / "playbooks").all():
+        print(f"  {pb.ticker}: source={pb.preferred_source} "
+              f"successes={pb.successes} mean_attempts={pb.mean_attempts:.1f} "
+              f"issuer_unproductive={pb.issuer_unproductive}")
+
+
+def cmd_eval(args):
+    cs = casemod.load(CASES)
+    r = make_router(ROOT, "replay")
+    print(f"measuring {len(cs)} cases in replay mode, learn=False")
+    res = run_phase(cs, r, (BASELINE, CANDIDATE), learn=False,
+                    out_dir=RUNS / "measure", tag="measure")
+    base = [x for x in res if x["route_version"] == BASELINE]
+    cand = [x for x in res if x["route_version"] == CANDIDATE]
+    latency = build_latency_map(RUNS / "warm")
+
+    def split_cmp(name):
+        b = [x for x in base if x["split"] == name]
+        c = [x for x in cand if x["split"] == name]
+        return compare(b, c, latency, seen_hosts)
+
+    from d2d.evaluate import _dev_domains
+    seen_hosts = _dev_domains(cand)
+    cmp_all = compare(base, cand, latency, seen_hosts)
+    cmp_dev = split_cmp("dev")
+    cmp_hold = split_cmp("holdout")
+    cmp_fresh = split_cmp("fresh")
+    protocol = {
+        "mode": "replay (identical snapshots for both routes)",
+        "warm": "live, both routes, all cases, learn=False",
+        "train": "replay, candidate, dev split only, learn=True",
+        "measure": "replay, both routes, all cases, learn=False",
+        "cases": len(cs),
+        "dev_cases": sum(1 for c in cs if c["split"] == "dev"),
+        "holdout_cases": sum(1 for c in cs if c["split"] == "holdout"),
+    }
+    (RUNS / "comparison.json").write_text(to_json(
+        {"protocol": protocol, "all": cmp_all, "dev": cmp_dev, "holdout": cmp_hold,
+         "fresh": cmp_fresh}))
+    abl = None
+    ap = RUNS / "ablation.json"
+    if ap.exists():
+        abl = json.loads(ap.read_text())
+    md = markdown_report(cmp_all, cmp_dev, cmp_hold, protocol, cmp_fresh, abl)
+    (RUNS / "report.md").write_text(md)
+    print(md)
+    print(f"\nwrote {RUNS/'report.md'} and {RUNS/'comparison.json'}")
+
+
+_REVIEW_COLS = ["priority", "case_id", "ticker", "split", "category",
+                "system_status", "reason_codes", "current_label",
+                "claim_amount", "claim_currency", "claim_ex_date",
+                "claim_record_date", "claim_pay_date",
+                "human_verdict", "human_note"]
+
+
+def _review_export():
+    """Write a sign-off queue a person can actually work through.
+
+    Two files, because reading and filling are different jobs:
+      review_dossier.md -- every claim, every cited URL and the exact quote,
+                           so the judgement can be made without running code
+      review_queue.csv  -- the same cases with two empty columns to fill in
+
+    Priority is by risk, not by convenience: a VERIFIED output is the only kind
+    that can be a false verification, so it goes first; a blocked real payer is
+    next, because that is where over-abstention hides.
+    """
+    import csv
+    cs = casemod.load(CASES)
+    rows, dossier = [], []
+    for c in cs:
+        cid = c["case_id"]
+        p = RUNS / "measure" / f"{cid}__{CANDIDATE}.json"
+        if not p.exists():
+            p = RUNS / "measure" / f"{cid}__{BASELINE}.json"
+        if not p.exists():
+            continue
+        r = json.loads(p.read_text())
+        gt = r["ground_truth"]
+        if gt.get("label_source") == "human_review":
+            continue
+        # P1/P2 are for REAL events whose truth is independent of us. A
+        # constructed case is one we built, so it can be neither a false
+        # verification of a real event nor an over-abstention on one. The import
+        # side already refuses to relabel constructed cases; putting them in P2
+        # would make the queue contradict its own acceptance rule.
+        # AMZN-NOPAYOUT is category non_payer but label_source constructed --
+        # category alone is not sufficient to call a case real.
+        constructed = gt.get("label_source") == "constructed"
+        real = r.get("category") in ("normal", "non_payer") and not constructed
+        if r["status"] == "VERIFIED":
+            prio = 1 if real else 3
+        elif real:
+            prio = 2
+        else:
+            prio = 4
+        cf = r["claim_fields"]
+        rows.append({
+            "priority": prio, "case_id": cid,
+            "ticker": r["security"].get("ticker", ""),
+            "split": r.get("split", ""), "category": r.get("category", ""),
+            "system_status": r["status"],
+            "reason_codes": ";".join(r["reason_codes"]),
+            "current_label": gt.get("label_source", ""),
+            "claim_amount": cf.get("distribution_amount", ""),
+            "claim_currency": cf.get("currency", ""),
+            "claim_ex_date": cf.get("ex_date", ""),
+            "claim_record_date": cf.get("record_date", ""),
+            "claim_pay_date": cf.get("pay_date", ""),
+            "human_verdict": "", "human_note": ""})
+        dossier.append((prio, r))
+
+    rows.sort(key=lambda x: (x["priority"], x["case_id"]))
+    dossier.sort(key=lambda x: (x[0], x[1]["case_id"]))
+    RUNS.mkdir(parents=True, exist_ok=True)
+    csv_p = RUNS / "review_queue.csv"
+    with csv_p.open("w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=_REVIEW_COLS)
+        w.writeheader()
+        w.writerows(rows)
+
+    L = ["# Human sign-off dossier", "",
+         "Fill `human_verdict` (VERIFIED / INDICATIVE / BLOCKED) and `human_note`",
+         "in `review_queue.csv`, then run `python3 cli.py review --import runs/review_queue.csv`.",
+         "A verdict with an empty note is rejected: the note is the audit trail.",
+         "",
+         "Priority 1 = system VERIFIED a real event (false-verification risk).",
+         "Priority 2 = real event not verified (over-abstention risk).",
+         "Priority 3/4 = constructed or scenario cases.",
+         "Constructed cases never appear in P1/P2: the import step refuses to",
+         "relabel them, so queueing them for sign-off would be a dead end.", ""]
+    for prio, r in dossier:
+        L += [f"## [P{prio}] {r['case_id']}", "",
+              f"- system status: **{r['status']}**  reasons: {', '.join(r['reason_codes']) or 'none'}",
+              f"- current label: {r['ground_truth'].get('label_source','')}",
+              f"- claim: {r['claim_fields']}", "", "| field | claimed | found | status |",
+              "|---|---|---|---|"]
+        for f in r["fields"]:
+            L.append(f"| {f['field_name']} | {f['claimed']} | {f['found']} | {f['status']} |")
+        L += ["", "Evidence:"]
+        docs = {d["doc_id"]: d for d in r["documents"]}
+        for e in r["evidence"]:
+            d = docs.get(e["doc_id"], {})
+            L += [f"- **{e['field_name']}** = {e['value']} ({e['method']}, {e['source_type']})",
+                  f"  - published: {e['published_at']}",
+                  f"  - url: {d.get('url','?')}",
+                  f"  - quote: {e['quote'][:400]}"]
+        if not r["evidence"]:
+            L.append("- (no evidence records)")
+        L.append("")
+    md_p = RUNS / "review_dossier.md"
+    md_p.write_text("\n".join(L), encoding="utf-8")
+    by_p = {}
+    for x in rows:
+        by_p[x["priority"]] = by_p.get(x["priority"], 0) + 1
+    print(f"{len(rows)} cases awaiting human sign-off")
+    for k in sorted(by_p):
+        print(f"  P{k}: {by_p[k]}")
+    print(f"\nwrote {csv_p}\nwrote {md_p}")
+
+
+def _review_import(path: Path):
+    """Read a filled queue back in. Only a human verdict becomes human_review."""
+    import csv
+    if not path.exists():
+        raise SystemExit(f"no such file: {path}")
+    with path.open(newline="", encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh))
+    valid = {"VERIFIED", "INDICATIVE", "BLOCKED"}
+    cs = json.loads(CASES.read_text())
+    index = {c["case_id"]: c for c in cs["cases"]}
+    applied, skipped = [], []
+    for row in rows:
+        verdict = (row.get("human_verdict") or "").strip().upper()
+        if not verdict:
+            continue
+        cid = row.get("case_id", "")
+        note = (row.get("human_note") or "").strip()
+        if verdict not in valid:
+            skipped.append((cid, f"verdict {verdict!r} not in {sorted(valid)}"))
+            continue
+        if not note:
+            skipped.append((cid, "empty human_note; a sign-off needs a reason"))
+            continue
+        c = index.get(cid)
+        if c is None:
+            skipped.append((cid, "not in cases.json"))
+            continue
+        if c["ground_truth"].get("label_source") == "constructed":
+            # Constructed expectations follow from how the case was built. A
+            # human overriding one means the construction is wrong, which is a
+            # different fix; do not let it silently become a human label.
+            skipped.append((cid, "constructed case; fix the construction instead"))
+            continue
+        c["ground_truth"] = {"expected_status": verdict,
+                             "label_source": "human_review",
+                             "reviewed": True, "note": note}
+        applied.append((cid, verdict))
+    if applied:
+        CASES.write_text(json.dumps(cs, indent=2, ensure_ascii=False))
+    print(f"applied {len(applied)} human labels")
+    for cid, v in applied:
+        print(f"  {cid} -> {v}")
+    if skipped:
+        print(f"\nskipped {len(skipped)}:")
+        for cid, why in skipped:
+            print(f"  {cid}: {why}")
+    if applied:
+        print("\nre-run `python3 cli.py eval` to refresh the metrics")
+
+
+_NUM_RX = re.compile(r"-?\d+(?:\.\d+)?")
+
+# README §0 row label -> (metric key, denominator key or None)
+_CONSISTENCY_ROWS = {
+    "Real payer cases VERIFIED": ("real_payer_verified_pct", "real_payer_cases"),
+    "Real complete-field coverage": ("real_payer_coverage_pct", "real_payer_cases"),
+    "Retrieval attempts (mean)": ("retrieval_attempts_mean", "cases"),
+    "Retrieval attempts (total)": ("retrieval_attempts_total", "cases"),
+    "Modelled live latency (median)": ("modeled_live_ms_median", "cases"),
+    "Replay CPU (median)": ("elapsed_ms_median", "cases"),
+    "Appropriate abstention": ("appropriate_abstention_pct", "abstention_cases"),
+    "Constructed conflict status accuracy": ("conflict_status_accuracy_pct",
+                                             "constructed_conflict_cases"),
+    "False verification rate": ("false_verification_rate_pct", "verified_outputs"),
+    "False verification upper 95% (mixed)": ("false_verification_upper95_pct",
+                                             "verified_outputs"),
+    "False verification upper 95% (real events only)": ("false_verification_real_upper95_pct",
+                                                        "verified_outputs_real"),
+    "Over-abstention upper bound (real events)": ("over_abstention_real_upper_bound_pct",
+                                                  "real_payer_cases"),
+}
+
+
+def _first_num(cell: str):
+    m = _NUM_RX.search(cell.replace(",", ""))
+    return float(m.group(0)) if m else None
+
+
+def cmd_consistency(args):
+    """Check README §0 against runs/comparison.json, cell by cell.
+
+    A hand-maintained summary drifts from the generated report the moment
+    either changes. This makes the drift a failing command rather than a
+    surprise found by a reviewer three rounds later.
+    """
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    try:
+        sec = readme[readme.index("## 0. Current State"):readme.index("## 1. System boundary")]
+    except ValueError:
+        raise SystemExit("README has no §0 Current State section")
+    cmp_path = RUNS / "comparison.json"
+    if not cmp_path.exists():
+        raise SystemExit("no runs/comparison.json; run `cli.py eval` first")
+    data = json.loads(cmp_path.read_text())
+    allm = data["all"]
+
+    problems, checked = [], 0
+    seen = set()
+    for line in sec.splitlines():
+        if not line.startswith("|"):
+            continue
+        cells = [c.strip() for c in line.strip("|").split("|")]
+        if len(cells) < 4:
+            continue
+        label = cells[0].replace("**", "").strip()
+        if label not in _CONSISTENCY_ROWS:
+            continue
+        key, dkey = _CONSISTENCY_ROWS[label]
+        seen.add(label)
+        for route, cell in (("baseline", cells[1]), ("candidate", cells[2])):
+            got = _first_num(cell)
+            want = allm[route].get(key)
+            checked += 1
+            if want is None:
+                problems.append(f"{label} [{route}]: metric {key} missing from report")
+            elif got is None or abs(got - float(want)) > 0.011:
+                problems.append(f"{label} [{route}]: README {got} != report {want}")
+        if dkey:
+            got_d = _first_num(cells[3])
+            want_d = allm["candidate"].get(dkey)
+            checked += 1
+            if want_d is not None and got_d != float(want_d):
+                problems.append(f"{label} [denominator]: README {got_d} != report {want_d}")
+
+    for label in _CONSISTENCY_ROWS:
+        if label not in seen:
+            problems.append(f"{label}: row missing from README §0")
+
+    # Scale claims in the version line.
+    n_snap = sum(1 for _ in (ROOT / "data" / "snapshots").glob("*/*.json"))
+    m = re.search(r"(\d+)\s+unit tests", sec)
+    if m:
+        import unittest
+        suite = unittest.defaultTestLoader.discover(str(ROOT / "tests"))
+        n_tests = suite.countTestCases()
+        checked += 1
+        if int(m.group(1)) != n_tests:
+            problems.append(f"unit tests: README {m.group(1)} != actual {n_tests}")
+    m = re.search(r"(\d+)\s+snapshots", sec)
+    if m:
+        checked += 1
+        if int(m.group(1)) != n_snap:
+            problems.append(f"snapshots: README {m.group(1)} != actual {n_snap}")
+
+    out = {"checked_at": now_iso(), "cells_checked": checked,
+           "problems": problems, "verdict": "PASS" if not problems else "FAIL"}
+    (RUNS / "consistency.json").write_text(to_json(out))
+    print(f"checked {checked} claims in README §0 against runs/comparison.json")
+    if problems:
+        for p in problems:
+            print("  MISMATCH", p)
+        raise SystemExit(1)
+    print("verdict: PASS")
+
+
+def cmd_freeze(args):
+    """Pin a reproducible version: code, data, metrics, and how to replay it."""
+    import hashlib
+
+    def sha(p: Path) -> str:
+        return hashlib.sha256(p.read_bytes()).hexdigest()
+
+    code = {}
+    for p in sorted((ROOT / "d2d").rglob("*.py")) + [ROOT / "cli.py"]:
+        code[str(p.relative_to(ROOT))] = sha(p)
+    tests = {str(p.relative_to(ROOT)): sha(p)
+             for p in sorted((ROOT / "tests").glob("*.py"))}
+    snaps = sorted((ROOT / "data" / "snapshots").glob("*/*.json"))
+    agg = hashlib.sha256()
+    for p in snaps:
+        agg.update(p.name.encode())
+        body = p.with_suffix(".body")
+        if body.exists():
+            agg.update(json.loads(p.read_text()).get("sha256", "").encode())
+    data = {
+        "cases.json": sha(CASES),
+        "issuers.json": sha(ROOT / "data" / "issuers.json"),
+        "snapshot_count": len(snaps),
+        "snapshot_manifest_sha256": agg.hexdigest(),
+        "playbooks": {p.name: sha(p) for p in sorted((ROOT / "playbooks").glob("*.json"))},
+    }
+    cmp_data = json.loads((RUNS / "comparison.json").read_text())
+    keep = ("real_payer_cases", "real_payer_verified_pct", "real_payer_coverage_pct",
+            "cases", "retrieval_attempts_mean", "retrieval_attempts_total",
+            "modeled_live_ms_median", "modeled_live_ms_p95", "elapsed_ms_median",
+            "appropriate_abstention_pct", "abstention_cases",
+            "conflict_status_accuracy_pct", "verified_outputs", "verified_outputs_real",
+            "false_verification_real_upper95_pct", "over_abstention_real_upper_bound_pct",
+            "human_reviewed_cases", "distinct_base_events", "constructed_share_pct")
+    metrics = {g: {r: {k: cmp_data[g][r].get(k) for k in keep}
+                   for r in ("baseline", "candidate")}
+               for g in ("all", "dev", "holdout", "fresh") if g in cmp_data}
+    sent = json.loads((RUNS / "sentinel-check.json").read_text()) \
+        if (RUNS / "sentinel-check.json").exists() else {}
+    cons = json.loads((RUNS / "consistency.json").read_text()) \
+        if (RUNS / "consistency.json").exists() else {}
+
+    manifest = {
+        "version": args.tag, "frozen_at": now_iso(),
+        "python": sys.version.split()[0],
+        "third_party_dependencies": [],
+        "code_sha256": code, "tests_sha256": tests, "data": data,
+        "metrics": metrics,
+        "sentinel_verdict": sent.get("verdict"),
+        "consistency_verdict": cons.get("verdict"),
+        "reproduce": [
+            "python3 cli.py cases --mode replay   # offline, from local snapshots",
+            "python3 cli.py train --reset",
+            "python3 cli.py eval",
+            "python3 cli.py ablate",
+            "python3 cli.py sentinel-check",
+            "python3 -m unittest discover -s tests -q",
+            "python3 cli.py consistency",
+        ],
+        "known_limitations": [
+            "human_reviewed_cases = 0; no independent business sign-off yet",
+            "dev/holdout/fresh all touched by rule changes; no pristine split",
+            "part of this round's gain is a shared extractor fix, so it lifts "
+            "baseline too and is NOT routing improvement",
+            "robots.txt access control implemented; data usage rights unconfirmed",
+            "one investors.pepsico.com snapshot was fetched while a soft-404 "
+            "robots body was misread as allow-all; its acquisition is unconfirmed "
+            "even though the gate is now fixed",
+            "candidate regresses on tail latency and on fresh-issuer retrieval cost",
+        ],
+    }
+    dest = RUNS / f"freeze-{args.tag}.json"
+    dest.write_text(to_json(manifest))
+    print(f"froze {args.tag}: {len(code)} code files, {len(snaps)} snapshots")
+    print(f"  sentinel={manifest['sentinel_verdict']} consistency={manifest['consistency_verdict']}")
+    print(f"wrote {dest}")
+
+
+def cmd_robots(args):
+    """Show the access policy actually in force for every host we touch.
+
+    The vendor source forbids automated access except for crawlers that follow
+    robots.txt, so "we follow it" has to be demonstrable, not asserted. This
+    writes the policy state and the per-host verdicts to runs/robots.json.
+    """
+    f = Fetcher(ROOT / "data" / "snapshots", Recorder("robots"), mode="live")
+    if args.refresh:
+        for host in list(f.robots._state):
+            f.robots._refresh(host)
+    hosts = sorted({urlsplit(u).netloc for u in _known_hosts()})
+    rows = []
+    for h in hosts:
+        ok, why = f.robots.check(f"https://{h}/")
+        rows.append({"host": h, "root_allowed": ok, "reason": why})
+    out = {"checked_at": now_iso(), "user_agent": USER_AGENT,
+           "policy": f.robots.report(), "hosts": rows,
+           "note": "live requests are gated by robots.txt; replay reads only "
+                   "local snapshots and makes no request"}
+    (RUNS / "robots.json").write_text(to_json(out))
+    for r in rows:
+        print(f"  {r['host']:28s} {'ALLOW' if r['root_allowed'] else 'DENY ':5s} {r['reason']}")
+    print(f"\nwrote {RUNS/'robots.json'}")
+
+
+def _known_hosts() -> list[str]:
+    urls = ["https://www.sec.gov/files/company_tickers.json",
+            "https://data.sec.gov/submissions/CIK0000320193.json",
+            "https://stockanalysis.com/stocks/aapl/dividend/"]
+    reg = ROOT / "data" / "issuers.json"
+    if reg.exists():
+        for row in json.loads(reg.read_text()).values():
+            u = row.get("ir_home") or "" if isinstance(row, dict) else ""
+            if u:
+                urls.append(u)
+    return urls
+
+
+def cmd_ablate(args):
+    """Disable one candidate mechanism at a time, on identical snapshots.
+
+    The candidate bundles several changes. Without this, "which improvement
+    paid" is unanswerable and the assignment's single-improvement framing is
+    not actually demonstrated.
+    """
+    from d2d.evaluate import metrics, build_latency_map
+    cs = [c for c in casemod.load(CASES) if c["category"] != "operational"]
+    lat = build_latency_map(RUNS / "warm")
+    out = {}
+    variants = [("full", None)] + [(k, k) for k in Router.DEFAULT_FLAGS]
+    for name, off in variants:
+        r = make_router(ROOT, "replay")
+        if off:
+            r.flags[off] = False
+        res = run_phase(cs, r, (CANDIDATE,), learn=False,
+                        out_dir=RUNS / "ablation" / name, tag=name)
+        m = metrics(res, lat)
+        out[name] = {k: m.get(k) for k in
+                     ("real_payer_verified_pct", "real_payer_coverage_pct",
+                      "real_payer_cases", "retrieval_attempts_mean",
+                      "complete_field_coverage_pct", "over_abstention_real_upper_bound_pct")}
+        print(f"{name:20s} REAL VERIFIED {out[name]['real_payer_verified_pct']}%  "
+              f"coverage {out[name]['real_payer_coverage_pct']}%  "
+              f"attempts {out[name]['retrieval_attempts_mean']}")
+    (RUNS / "ablation.json").write_text(to_json(out))
+    print(f"\nwrote {RUNS/'ablation.json'}")
+
+
+def cmd_run(args):
+    reg = load_registry(ROOT / "data" / "issuers.json")
+    f = Fetcher(ROOT / "data" / "snapshots", Recorder("run"), mode=args.mode)
+    if args.case:
+        cs = casemod.load(CASES)
+        match = [c for c in cs if c["case_id"] == args.case]
+        if not match:
+            print("case not found")
+            return
+        claim = casemod.case_to_claim(match[0])
+    else:
+        claim, info = build_claim(f, args.ticker, args.as_of)
+        if claim is None:
+            print("no claim:", info)
+            return
+    r = make_router(ROOT, args.mode)
+    res = r.run(claim, args.route, learn=not args.no_learn)
+    print(json.dumps(res.summary(), ensure_ascii=False, indent=2))
+    print("\nATTEMPTS")
+    for a in res.attempts:
+        print(f"  {a.seq:2d} {a.step:24s} {a.outcome.value:20s} "
+              f"{str(a.http_status):5s} {a.elapsed_ms:6d}ms {a.url[:90]}")
+    print("\nEVIDENCE")
+    for e in res.evidence:
+        print(f"  {e.field_name:22s} {str(e.value):14s} {e.method.value:11s} {e.extractor}")
+        print(f"      {e.quote[:180]}")
+    out = RUNS / "single" / f"{claim.case_id}__{args.route}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(to_json(res.to_dict()))
+    print(f"\nwrote {out}")
+
+
+def cmd_review(args):
+    if args.export:
+        return _review_export()
+    if args.import_file:
+        return _review_import(Path(args.import_file))
+    if not args.case:
+        raise SystemExit("give --case, or --export, or --import FILE")
+    p = RUNS / "measure" / f"{args.case}__{CANDIDATE}.json"
+    if not p.exists():
+        p = RUNS / "measure" / f"{args.case}__{BASELINE}.json"
+    if not p.exists():
+        print("no run artifact; run eval first")
+        return
+    r = json.loads(p.read_text())
+    print(f"CASE {r['case_id']}  claim={r['claim_fields']}")
+    print(f"system status: {r['status']}  reasons={r['reason_codes']}")
+    print(f"current label: {r['ground_truth']}")
+    print("\nFIELD VERIFICATION")
+    for f in r["fields"]:
+        print(f"  {f['field_name']:22s} claimed={str(f['claimed']):14s} "
+              f"found={str(f['found']):14s} {f['status']:10s} {f['reason']}")
+    print("\nEVIDENCE")
+    docs = {d["doc_id"]: d for d in r["documents"]}
+    for e in r["evidence"]:
+        d = docs.get(e["doc_id"], {})
+        print(f"  [{e['field_name']}] {e['method']} via {e['source_type']}")
+        print(f"    url: {d.get('url','?')}")
+        print(f"    published: {e['published_at']}  quote: {e['quote'][:200]}")
+    if args.mark:
+        cs = json.loads(CASES.read_text())
+        for c in cs["cases"]:
+            if c["case_id"] == args.case:
+                c["ground_truth"] = {"expected_status": args.mark,
+                                     "label_source": "human_review",
+                                     "reviewed": True,
+                                     "note": args.note or "confirmed against cited evidence"}
+        CASES.write_text(json.dumps(cs, indent=2, ensure_ascii=False))
+        print(f"\nlabelled {args.case} as {args.mark}")
+
+
+def _attest_problems(r: dict) -> list[str]:
+    """Independent evidence checks. Deliberately route-agnostic."""
+    docs = {d["doc_id"]: d for d in r["documents"]}
+    problems = []
+    if r["status"] != "VERIFIED":
+        problems.append(f"status is {r['status']}, not VERIFIED")
+    for f in r["fields"]:
+        if f["status"] not in ("SUPPORTED", "DERIVED"):
+            problems.append(f"{f['field_name']} is {f['status']}")
+    if not r["evidence"]:
+        problems.append("no evidence")
+    for e in r["evidence"]:
+        if e["source_type"] not in ("REGULATOR", "ISSUER", "EXCHANGE"):
+            problems.append(f"{e['field_name']}: non-authoritative source")
+        if not e["quote"] or not e["span"]:
+            problems.append(f"{e['field_name']}: citation missing quote/span")
+        if e["method"] == "QUOTATION":
+            if e["raw_value"] and e["raw_value"] not in e["quote"]:
+                problems.append(f"{e['field_name']}: raw token absent from quote")
+            if not e["published_at"]:
+                problems.append(f"{e['field_name']}: quotation without publication date")
+        elif not e["derivation_rule"]:
+            problems.append(f"{e['field_name']}: derivation without a stated rule")
+    return problems
+
+
+def cmd_attest(args):
+    """Machine attestation against cited evidence -- NOT a manual review.
+
+    Both routes are examined. Attesting only the candidate would select the
+    labelled set on candidate success and bias the comparison upward; a case
+    the baseline verifies must be equally eligible for a label.
+    """
+    runs = {}
+    for route in (CANDIDATE, BASELINE):
+        p = RUNS / "measure" / f"{args.case}__{route}.json"
+        if p.exists():
+            runs[route] = json.loads(p.read_text())
+    if not runs:
+        raise SystemExit(f"no run artifact for {args.case}; run `eval` first")
+
+    verdicts = {rt: _attest_problems(r) for rt, r in runs.items()}
+    passing = [rt for rt, pb in verdicts.items() if not pb]
+
+    for rt, r in runs.items():
+        print(f"[{rt}] status {r['status']}")
+        for pb in verdicts[rt]:
+            print("   -", pb)
+    r = runs[passing[0]] if passing else runs[CANDIDATE if CANDIDATE in runs else BASELINE]
+    docs = {d["doc_id"]: d for d in r["documents"]}
+    print("\nEVIDENCE")
+    for e in r["evidence"]:
+        d = docs.get(e["doc_id"], {})
+        print(f"  [{e['field_name']}] {e['value']} {e['method']} "
+              f"{e['source_type']} published={e['published_at']}")
+        print(f"    {d.get('url','?')}")
+        print(f"    quote: {e['quote'][:150]}")
+
+    if not passing:
+        print("\nATTESTATION REFUSED by every route; case stays pending_review")
+        return
+    if not args.apply:
+        print(f"\nconditions met via {passing}; re-run with --apply "
+              f"to write label_source=machine_attestation")
+        return
+
+    cs = json.loads(CASES.read_text())
+    for c in cs["cases"]:
+        if c["case_id"] == args.case:
+            c["ground_truth"] = {
+                "expected_status": "VERIFIED",
+                "label_source": "machine_attestation",
+                "reviewed": True,
+                "note": ("machine attestation against cited authoritative evidence; "
+                         "NOT a human review"),
+                "attestation": {
+                    "attested_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                    "attesting_routes": passing,
+                    "routes_examined": sorted(runs),
+                    "evidence_ids": [e["evidence_id"] for e in r["evidence"]],
+                    "checks_passed": [c2["check_id"] for c2 in
+                                      (r.get("diagnostics") or {}).get("checks", [])
+                                      if c2["result"] == "PASS"],
+                },
+            }
+    CASES.write_text(json.dumps(cs, indent=2, ensure_ascii=False))
+    print(f"\nattested {args.case} as machine_attestation via {passing} "
+          f"(excluded from manual-review metric)")
+
+
+def cmd_sentinel_check(args):
+    """Guard the hand-written shape patterns against silent weakening."""
+    from d2d.sentinel_check import run_check, render
+    res = run_check(ROOT, scan_corpus=not args.quick)
+    print(render(res))
+    dest = RUNS / "sentinel-check.json"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(json.dumps(res, indent=2, ensure_ascii=False))
+    print(f"\nwrote {dest}")
+    if res["verdict"] != "PASS":
+        raise SystemExit(1)
+
+
+def cmd_corroborate(args):
+    """Spend one extra issuer visit to test whether a second doc is independent."""
+    from d2d.corroborate import probe
+    from d2d.evaluate import make_router
+    from d2d.cases import case_to_claim, load
+    path = RUNS / "measure" / f"{args.case}__{args.route}.json"
+    if not path.exists():
+        raise SystemExit(f"no run artifact at {path}; run `eval` first")
+    r = json.loads(path.read_text())
+    cases = load(ROOT / "data" / "cases" / "cases.json")
+    c = next((x for x in cases if x["case_id"] == args.case), None)
+    if not c:
+        raise SystemExit(f"unknown case {args.case}")
+    router = make_router(ROOT, args.mode)
+    claim = case_to_claim(c)
+    sec = router._resolve(claim.ticker)
+    out = probe(ROOT, claim, sec, r, router.f)
+    print(json.dumps(out, indent=2, ensure_ascii=False))
+    dest = RUNS / "corroboration" / f"{args.case}.json"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(json.dumps(out, indent=2, ensure_ascii=False))
+    print(f"\nwrote {dest}")
+
+
+def cmd_trace(args):
+    """Task 1 walkthrough: the five things the assignment asks you to trace."""
+    path = RUNS / "measure" / f"{args.case}__{args.route}.json"
+    if not path.exists():
+        raise SystemExit(f"no run artifact at {path}; run `eval` first")
+    r = json.loads(path.read_text())
+    docs = {d["doc_id"]: d for d in r["documents"]}
+    L = []
+    A = L.append
+
+    A(f"# Task 1 walkthrough: {r['case_id']}")
+    A("")
+    A(f"Route `{r['route_version']}` · final status **{r['status']}** · "
+      f"split `{r['split']}` · category `{r['category']}`")
+    A("")
+
+    A("## 1. Original Input & Claim")
+    prov = r.get("claim_provenance") or {}
+    A(f"- Security: {r['security']['ticker']} / CIK {r['security']['cik']} "
+      f"({r['security']['resolution_note']})")
+    A(f"- as-of: {prov.get('as_of_date') or r.get('as_of_date','')}")
+    A(f"- Claim source: {prov.get('source_url','')} ({prov.get('source_type','')}, "
+      f"role {prov.get('role','')})")
+    if prov.get("vendor_sha256"):
+        A(f"- Claim snapshot sha256: `{prov['vendor_sha256']}`")
+    if prov.get("perturbed_from"):
+        A(f"- **Constructed perturbation**: `{prov['perturbation']}` applied to {prov['perturbed_from']}; "
+          f"the verbatim row below describes the base case, not this variant")
+    A("")
+    A("| Field | Claimed |")
+    A("|---|---|")
+    for k, v in r["claim_fields"].items():
+        A(f"| {k} | {v} |")
+    if prov.get("verbatim_row"):
+        A("")
+        A("Vendor verbatim row: `" + json.dumps(prov["verbatim_row"], ensure_ascii=False) + "`")
+    A("")
+
+    A("## 2. Route & Retrieved Documents")
+    A(f"{len(r['attempts'])} retrieval attempts, {len(r['documents'])} documents retrieved.")
+    A("")
+    A("| # | Step | Outcome | URL |")
+    A("|---|---|---|---|")
+    for i, a in enumerate(r["attempts"], 1):
+        A(f"| {i} | {a['step']} | {a['outcome']} | {a['url'] or '—'} |")
+    A("")
+
+    A("## 3. Supporting Evidence")
+    A("| Field | Value | Method | Source | Extractor | Quotation |")
+    A("|---|---|---|---|---|---|")
+    for e in r["evidence"]:
+        q = (e["quote"] or "").replace("|", "\\|")
+        if len(q) > 110:
+            q = q[:110] + "…"
+        A(f"| {e['field_name']} | {e['value']} | {e['method']} | {e['source_type']} "
+          f"| {e['extractor']} | {q} |")
+    A("")
+    for e in r["evidence"]:
+        d = docs.get(e["doc_id"], {})
+        A(f"- `{e['field_name']}` → {d.get('url','?')} "
+          f"(span {e['span']}, published_at {e['published_at']})")
+    A("")
+
+    A("## 4. Validation Checks")
+    A("| Layer | Check | Result | Detail |")
+    A("|---|---|---|---|")
+    for c in (r.get("diagnostics") or {}).get("checks", []):
+        det = (c["detail"] or "").replace("|", "\\|")
+        A(f"| {c['layer']} | {c['check_id']} | {c['result']} | {det} |")
+    dg = r.get("diagnostics") or {}
+    for key, title in (("excluded_future_docs", "Excluded: published after the as-of date"),
+                       ("unmatched_docs", "Excluded: event identity unmatched"),
+                       ("date_role_problems", "Date-role problems")):
+        if dg.get(key):
+            A("")
+            A(f"{title}: `{json.dumps(dg[key], ensure_ascii=False)}`")
+    A("")
+
+    A("## 5. Final Output")
+    A(f"Status **{r['status']}**, reason codes: {', '.join(r['reason_codes'])}")
+    A("")
+    A("| Field | Claimed | Found | Status | AF-critical |")
+    A("|---|---|---|---|---|")
+    for f in r["fields"]:
+        A(f"| {f['field_name']} | {f['claimed']} | {f['found']} | {f['status']} "
+          f"| {'yes' if f['critical'] else 'no'} |")
+    imp = r.get("downstream_impact")
+    A("")
+    if imp and not imp.get("error"):
+        A("### Downstream impact (Ulysses 5.a, reference price 100)")
+        A(f"- AF (from the claimed amount): {imp['af_claimed']}")
+        A(f"- AF (from the evidenced amount): {imp['af_evidenced']}")
+        A(f"- **Relative holdings error: {imp['relative_holdings_error_pct']}%**")
+    else:
+        A("Downstream impact: the claimed and evidenced amounts agree, or are not comparable; no AF deviation.")
+    A("")
+    gt = r["ground_truth"]
+    A(f"Ground truth: expected {gt['expected_status']}, label source `{gt['label_source']}`"
+      f"({'labelled' if gt.get('reviewed') else 'not reviewed'})")
+
+    out = RUNS / "traces" / f"{r['case_id']}__{r['route_version']}.md"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text("\n".join(L) + "\n")
+    print(f"wrote {out}")
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Document-to-Data US-DIST")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    p = sub.add_parser("cases"); p.add_argument("--as-of", default="2026-11-28")
+    p.add_argument("--mode", default="live"); p.set_defaults(fn=cmd_cases)
+
+    p = sub.add_parser("warm"); p.set_defaults(fn=cmd_warm)
+
+    p = sub.add_parser("train"); p.add_argument("--reset", action="store_true")
+    p.set_defaults(fn=cmd_train)
+
+    p = sub.add_parser("eval"); p.set_defaults(fn=cmd_eval)
+
+    p = sub.add_parser("run")
+    p.add_argument("--ticker", default="AAPL"); p.add_argument("--case")
+    p.add_argument("--as-of", default="2026-11-28")
+    p.add_argument("--route", default=CANDIDATE, choices=[BASELINE, CANDIDATE])
+    p.add_argument("--mode", default="live", choices=["live", "replay"])
+    p.add_argument("--no-learn", action="store_true")
+    p.set_defaults(fn=cmd_run)
+
+    p = sub.add_parser("attest")
+    p.add_argument("--case", required=True)
+    p.add_argument("--apply", action="store_true")
+    p.set_defaults(fn=cmd_attest)
+
+    p = sub.add_parser("sentinel-check")
+    p.add_argument("--quick", action="store_true",
+                   help="skip the 474-snapshot corpus scan; fixtures only")
+    p.set_defaults(fn=cmd_sentinel_check)
+
+    p = sub.add_parser("ablate")
+    p.set_defaults(fn=cmd_ablate)
+
+    p = sub.add_parser("consistency")
+    p.set_defaults(fn=cmd_consistency)
+
+    p = sub.add_parser("freeze")
+    p.add_argument("--tag", default="v3.1")
+    p.set_defaults(fn=cmd_freeze)
+
+    p = sub.add_parser("robots")
+    p.add_argument("--refresh", action="store_true")
+    p.set_defaults(fn=cmd_robots)
+
+    p = sub.add_parser("corroborate")
+    p.add_argument("--case", required=True)
+    p.add_argument("--route", default=CANDIDATE, choices=[BASELINE, CANDIDATE])
+    p.add_argument("--mode", default="replay", choices=["replay", "live"])
+    p.set_defaults(fn=cmd_corroborate)
+
+    p = sub.add_parser("trace")
+    p.add_argument("--case", required=True)
+    p.add_argument("--route", default=CANDIDATE, choices=[BASELINE, CANDIDATE])
+    p.set_defaults(fn=cmd_trace)
+
+    p = sub.add_parser("review")
+    p.add_argument("--case")
+    p.add_argument("--mark", choices=["VERIFIED", "INDICATIVE", "BLOCKED"])
+    p.add_argument("--note")
+    p.add_argument("--export", action="store_true")
+    p.add_argument("--import", dest="import_file")
+    p.set_defaults(fn=cmd_review)
+
+    args = ap.parse_args()
+    args.fn(args)
+
+
+if __name__ == "__main__":
+    main()
