@@ -197,6 +197,15 @@ The MAIN earnings documents and IR homepage need review for dates, scope and
 possible duplicate disclosure. Document candidates are counted separately until
 the reviewer resolves those relationships.
 
+The [unsigned review draft](../implementation_handoff/us_pilot_review_draft_20261201.json)
+records the evidence from the first review pass. It identifies three MAIN regular
+monthly events, one MAIN supplemental event and one AAPL ordinary dividend.
+The AAPL release establishes the record and payment dates. Its ex-date still
+requires separate support or an explicitly recorded derivation. Bare dollar
+symbols and SEC acceptance timestamps remain distinguishable from a quoted
+ISO currency and the issuer’s publication time. Confirm those distinctions,
+the security IDs and retention policy before constructing the signoff file.
+
 ## Score extraction against signed pilot events
 
 ```bash
