@@ -406,7 +406,8 @@ def _per_share_from_row(row_text: str) -> tuple[Decimal, str] | None:
 
 
 def extract_dividend_table(raw_html: str, normalized: str,
-                           anchor: dict | None = None) -> list[RawExtraction]:
+                           anchor: dict | None = None, *,
+                           competing_rows: list | None = None) -> list[RawExtraction]:
     """Some issuers (e.g. Microsoft) disclose dividends as a table, not a sentence:
 
         Declaration Date | Record Date | Payment Date | Dividend Per Share | Amount
@@ -421,6 +422,7 @@ def extract_dividend_table(raw_html: str, normalized: str,
 
     best: list[RawExtraction] | None = None
     best_score = -1
+    best_rows = {}
     for tbl in _TABLE_RX.findall(raw_html):
         rows = _ROW_RX.findall(tbl)
         cols = None
@@ -485,12 +487,21 @@ def extract_dividend_table(raw_html: str, normalized: str,
                             score -= 4
             if score > best_score:
                 best_score, best = score, list(local.values())
-        if best is not None and best_score > 0:
-            break
+                best_rows.clear()
+            if score == best_score:
+                # Identical rows are often repeated in mobile/desktop markup.
+                # Preserve distinct rows even when rates or dates are equal.
+                signature = tuple(c.casefold() for c in cells)
+                best_rows.setdefault(signature, {"quote": row_text, "span": list(span),
+                                                 "amount": str(val)})
     if best is None:
         return []
     if anchor and best_score <= 0:
         # No row matches the claimed event dates: do not offer a wrong quarter.
+        return []
+    if len(best_rows) > 1:
+        if competing_rows is not None:
+            competing_rows.extend(best_rows.values())
         return []
     return best
 

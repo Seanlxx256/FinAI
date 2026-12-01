@@ -1,0 +1,94 @@
+import hashlib
+import unittest
+from unittest.mock import patch
+
+from d2d import us_store
+
+
+def event(key, **changes):
+    return {
+        "source_event_id": key, "security_id": "SECURITY-1", "mic": "XNAS",
+        "share_class": "common", "published_at": "2026-11-01T13:00:00Z",
+        "state": "announced", "component": "regular", "amount_basis": "gross_per_share",
+        "amount": "0.270", "currency": "USD",
+        "ex_date": "2026-11-12", "record_date": "2026-11-12",
+        "pay_date": "2026-11-16", **changes,
+    }
+
+
+def batch(role, rows, previous=None, cursor="1"):
+    return {"source_id": role, "role": role, "authorization_ref": "fixture",
+            "previous_cursor": previous, "cursor": cursor, "events": rows}
+
+
+class USStoreTest(unittest.TestCase):
+    def setUp(self):
+        ctx = us_store.connect(":memory:")
+        self.db = ctx.__enter__()
+        self.addCleanup(ctx.__exit__, None, None, None)
+
+    def ingest(self, role, rows, previous=None, cursor="1"):
+        return us_store.import_batch(self.db, batch(role, rows, previous, cursor))
+
+    def reconcile(self, **kwargs):
+        return us_store.reconcile(self.db, "vendor", "official", **kwargs)
+
+    def test_exact_once_and_rollback_include_cursor(self):
+        self.ingest("vendor", [event("a")])
+        self.assertTrue(self.ingest("vendor", [event("a")])["already_imported"])
+        with self.assertRaisesRegex(ValueError, "different content"):
+            self.ingest("vendor", [event("a", amount="0.28")])
+        with self.assertRaisesRegex(ValueError, "positive decimal"):
+            self.ingest("vendor", [event("b"), event("c", amount="bad")], "1", "2")
+        self.assertEqual(self.db.execute("SELECT count(*) FROM event").fetchone()[0], 1)
+        self.assertEqual(self.ingest("vendor", [event("b")], "1", "2")["versions_added"], 1)
+        with self.assertRaisesRegex(ValueError, "previous_cursor"):
+            self.ingest("vendor", [], "1", "3")
+
+    def test_revision_and_cancel_are_visible_at_the_correct_observation_time(self):
+        with patch.object(us_store, "_now", return_value="2026-11-02T00:00:00.000000+00:00"):
+            self.ingest("vendor", [event("a")])
+            self.ingest("official", [event("b", amount="0.27")])
+        with patch.object(us_store, "_now", return_value="2026-11-10T00:00:00.000000+00:00"):
+            self.ingest("official", [event("b", amount="0.30", published_at="2026-11-09T13:00:00Z")], "1", "2")
+        with patch.object(us_store, "_now", return_value="2026-11-15T00:00:00.000000+00:00"):
+            cancel = event("b", state="cancelled", published_at="2026-11-14T13:00:00Z")
+            for key in ("component", "amount_basis", "record_date", "ex_date", "pay_date"):
+                del cancel[key]
+            self.ingest("official", [cancel], "2", "3")
+        for day, status in ((5, "agreement"), (12, "field_difference"), (16, "field_difference")):
+            report = self.reconcile(as_of=f"2026-11-{day:02d}T00:00:00Z")
+            self.assertEqual(report["counts"], {status: 1})
+        final = self.reconcile(as_of="2026-11-16T00:00:00Z")
+        self.assertEqual(final["findings"][0]["official"]["state"], "cancelled")
+        self.assertIn("state", final["findings"][0]["differences"])
+
+    def test_same_day_special_and_other_share_class_remain_unpaired(self):
+        self.ingest("vendor", [event("a"), event("v-only", security_id="OTHER")])
+        self.ingest("official", [event("b", amount="0.30"), event("special", component="special"),
+                                 event("class-b", security_id="SECURITY-B", share_class="class B")])
+        report = self.reconcile(as_of="2099-01-01T00:00:00Z")
+        self.assertEqual(report["counts"], {"field_difference": 1, "vendor_only": 1, "official_only": 2})
+        self.assertEqual(report["findings"][0]["differences"]["amount"]["official"], "0.30")
+
+    def test_an_unknown_component_prevents_pairing_a_competing_exact_match(self):
+        self.ingest("vendor", [event("a")])
+        self.ingest("official", [event("b"), event("c", component="unknown")])
+        report = self.reconcile(as_of="2099-01-01T00:00:00Z")
+        self.assertEqual(report["counts"], {"ambiguous": 1})
+        self.assertEqual(len(report["findings"][0]["official_candidates"]), 2)
+
+    def test_retention_preview_then_purge_preserves_document_hash_and_event_link(self):
+        text = " Announcement.\n"
+        doc = {"url": "https://test.invalid/announcement", "text": text,
+               "retain_until": "2026-11-04T00:00:00Z"}
+        with patch.object(us_store, "_now", return_value="2026-11-02T00:00:00.000000+00:00"):
+            self.ingest("official", [event("b", document=doc)])
+        with patch.object(us_store, "_now", return_value="2026-11-05T00:00:00.000000+00:00"):
+            self.assertEqual(len(us_store.purge_expired_bodies(self.db)["documents"]), 1)
+            self.assertIsNotNone(self.db.execute("SELECT body FROM document_version").fetchone()[0])
+            us_store.purge_expired_bodies(self.db, apply=True)
+        row = self.db.execute("SELECT body,sha256 FROM document_version").fetchone()
+        self.assertIsNone(row["body"])
+        self.assertEqual(row["sha256"], hashlib.sha256(text.encode()).hexdigest())
+        self.assertEqual(self.db.execute("SELECT document_id FROM event_version").fetchone()[0], 1)

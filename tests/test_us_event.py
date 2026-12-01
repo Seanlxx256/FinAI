@@ -1,14 +1,38 @@
 import unittest
+import tempfile
+from pathlib import Path
 
 from d2d.ai.shadow import detect_gap
-from d2d.extract import extract_dividend_fields
+from d2d.extract import extract_dividend_fields, extract_dividend_table
 from d2d.model import Reason, Security, Status
 from d2d.us_event import competing_dividends
 from d2d.verify import verify
+from d2d.textutil import html_to_text
 from test_ai_shadow import DOC_TEXT, make_claim, make_doc
 
 
 class CompetingDividendTest(unittest.TestCase):
+    def test_tied_table_rows_cannot_be_selected_by_claimed_amount(self):
+        table = ("<table><tr><th>Record Date</th><th>Payment Date</th>"
+                 "<th>Dividend Per Share</th><th>Type</th></tr>"
+                 "<tr><td>November 12, 2026</td><td>November 16, 2026</td><td>$0.27</td><td>Regular</td></tr>"
+                 "<tr><td>November 12, 2026</td><td>November 16, 2026</td><td>$0.30</td><td>Special</td></tr></table>")
+        html = f"<p>{DOC_TEXT}</p>{table}"
+        text = html_to_text(html)
+        claim = make_claim()
+        rows = []
+        self.assertEqual(extract_dividend_table(html, text, claim.fields, competing_rows=rows), [])
+        self.assertEqual([row["amount"] for row in rows], ["0.27", "0.30"])
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "announcement.body"
+            path.write_text(html)
+            doc = make_doc(text)
+            doc.snapshot_path = str(path)
+            result = verify(claim, Security(ticker="AAPL", resolved=True), [doc],
+                            [(doc, extract_dividend_fields(DOC_TEXT))])
+        self.assertEqual(result["status"], Status.BLOCKED)
+        self.assertIn(Reason.MULTIPLE_DIVIDEND_CANDIDATES, result["reasons"])
+
     def test_complete_but_wrong_claim_cannot_resolve_shared_dates(self):
         for label in ("special", "supplemental"):
             with self.subTest(component=label):

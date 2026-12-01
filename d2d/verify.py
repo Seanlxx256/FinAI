@@ -18,11 +18,12 @@ Hard rules
 import re
 from datetime import date
 from decimal import Decimal
+from pathlib import Path
 
 from .contract import (CRITICAL_FIELDS, FIELD_BY_NAME, REQUIRED_FIELDS,
                        check_date_roles, derive_ex_date, af_delta)
 from .extract import (RawExtraction, classify_event, event_shape_flags,
-                      security_class_flags)
+                      security_class_flags, extract_dividend_table)
 from .provenance import (LEGAL_FURNISHED, case_level, classify_origin,
                          corroboration_level, declaration_fingerprint,
                          declaration_key, display_rank,
@@ -291,6 +292,15 @@ def verify(claim, security: Security,
             continue
         seen_documents.add(doc.doc_id)
         candidates = competing_dividends(doc.text or "")
+        # A successful prose parse can hide a competing table. Recheck the
+        # original table even if the production extractor returned early.
+        if doc.snapshot_path and not doc.is_synthetic:
+            try:
+                raw = Path(doc.snapshot_path).read_bytes().decode("utf-8", "replace")
+            except OSError:
+                raw = ""
+            if "<table" in raw.lower():
+                extract_dividend_table(raw, doc.text or "", claim.fields, competing_rows=candidates)
         if candidates:
             competing.append({"doc_id": doc.doc_id, "url": doc.url, "candidates": candidates})
     diag["competing_dividend_candidates"] = competing

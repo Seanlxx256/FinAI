@@ -964,6 +964,24 @@ def cmd_optimize_shadow(args):
     print(to_json(agent.report()))
 
 
+def cmd_us_dividends(args):
+    from d2d import us_store
+
+    try:
+        with us_store.connect(args.db) as db:
+            if args.action == "import":
+                result = us_store.import_batch(db, json.loads(args.batch.read_text(encoding="utf-8")))
+            elif args.action == "reconcile":
+                result = us_store.reconcile(db, args.vendor, args.official, as_of=args.as_of)
+            elif args.action == "status":
+                result = us_store.sync_status(db)
+            else:
+                result = us_store.purge_expired_bodies(db, apply=args.apply)
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        raise SystemExit(f"US dividend store: {exc}") from exc
+    print(to_json(result))
+
+
 def main():
     ap = argparse.ArgumentParser(description="Document-to-Data US-DIST")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -1045,6 +1063,18 @@ def main():
     p = sub.add_parser("optimize-shadow", help="replay rule candidates against a saved AI shadow trace")
     p.add_argument("trace", type=Path)
     p.set_defaults(fn=cmd_optimize_shadow)
+
+    p = sub.add_parser("us-dividends", help="import and reconcile versioned US dividend event feeds")
+    p.add_argument("--db", required=True, type=Path)
+    actions = p.add_subparsers(dest="action", required=True)
+    actions.add_parser("import", help="import one authorized feed batch").add_argument("batch", type=Path)
+    reconcile = actions.add_parser("reconcile", help="compare a vendor and official feed")
+    reconcile.add_argument("--vendor", required=True)
+    reconcile.add_argument("--official", required=True)
+    reconcile.add_argument("--as-of", help="ISO timestamp with timezone for point-in-time reconciliation")
+    actions.add_parser("purge-expired", help="preview raw document expiration").add_argument("--apply", action="store_true")
+    actions.add_parser("status", help="show committed feed cursors and last successful import")
+    p.set_defaults(fn=cmd_us_dividends)
 
     args = ap.parse_args()
     args.fn(args)
