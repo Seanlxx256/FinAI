@@ -494,8 +494,11 @@ def extract_dividend_table(raw_html: str, normalized: str,
                 # Identical rows are often repeated in mobile/desktop markup.
                 # Preserve distinct rows even when rates or dates are equal.
                 signature = tuple(c.casefold() for c in cells)
-                best_rows.setdefault(signature, {"quote": row_text, "span": list(span),
-                                                 "amount": str(val)})
+                best_rows.setdefault(signature, {
+                    "quote": row_text, "span": list(span), "amount": str(val),
+                    "dates": {key: item.value.isoformat() for key, item in local.items()
+                              if key in ("record_date", "pay_date", "ex_date")},
+                })
     if best is None:
         return []
     if anchor and best_score <= 0:

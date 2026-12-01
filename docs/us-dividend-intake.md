@@ -155,6 +155,14 @@ creating an event. Choose `approve` to include:
   using the import contract above and `evidence` keyed by signed field. Keep the
   same `source_event_id` for later revisions or cancellations. Assign separate
   IDs to distinct events such as regular and special dividends.
+- `evaluation_complete: true` if the reviewer checked the document for all
+  in-scope announcements and included them in the signoff.
+
+For a negative evaluation sample, use `action: "no_new_dividend"` after reading
+the entire document. Include the reason in `note`, plus `parser_version` and
+`retain_until`. This signs the pinned snapshot for evaluation and creates no
+official event. A historical payout listed for comparison can be a negative
+sample if the document makes no new announcement.
 
 For each event, cite `state`, `security_id`, `component` and `published_at`,
 each supplied business date, and `amount`, `currency` and `amount_basis` for
@@ -212,20 +220,146 @@ the security IDs and retention policy before constructing the signoff file.
 python3 cli.py us-dividends --db us-dividends.sqlite evaluate-pilot RUN_ID
 ```
 
-The command reloads each signed document and checks the digest, parser version
-and signed evidence offsets. It extracts once per document and compares only
-uniquely aligned candidates. Component and exact shared dates determine the
-alignment. Gold values enter only after extraction. The report separates rule
-coverage, AI field results, ambiguity and grounding rejections. It also lists
-the field transitions on the same cases and separates reported, estimated and
-simulated token use. Dates inferred by the production verifier are outside this
-raw extraction benchmark. Cancellations and unsupported amount bases are counted
-as excluded. A missing or invalid model response has no paired field score.
+The command reloads each signed snapshot and checks its digest, parser version
+and evidence offsets. It prepares one set of paragraph and table references
+for both the rules and the reference model. The rules select expressly labelled,
+current declarations; an unclassified amount/date candidate stays visible. AI
+selects references independently. Signed values enter only after extraction.
+The scorer matches on same-role dates and uses component to resolve ties. It
+records incorrect amount/date values, wrong and missing classifications, missed
+events and ambiguous matches. Extra candidates count as false positives only
+on signed complete disclosures or signed negative samples. Older partial
+signoffs can still measure recall against their known events.
+
+The paired report shows additional correct events, recovered misses, lost
+correct events, and the tokens per net additional correct event when that
+denominator is positive. A missing currency lowers field completeness.
+A conflicting currency also lowers event correctness. Unavailable responses
+and truncations have separate status counts. Reported, estimated and simulated
+usage stay separate. Cancellations and unsupported amount bases are excluded
+from event scoring.
 
 The default run is offline. Add `--live-model` only for documents approved for
-the configured provider. It uses the existing QIS model environment settings.
-`--max-documents` bounds the number of documents, in addition to the existing
-per-document call and token budget. `--cache` identifies the snapshot location.
+the configured provider. See [Model environment setup](#model-environment-setup).
+`--compare-legacy` adds the old quote-based model schema as a third arm on the
+same snapshots, with separate usage and validity counts. Each model arm can
+make one request per document, with no retry and a 700-token output cap.
+`--max-documents` bounds the sample size. Use repeated `--exclude-sha256`
+arguments for tuning snapshots. Keep alternate versions and mirrors of tuning
+announcements out of a held-out run. `--cache` identifies the snapshot location.
 Review output can contain excerpts and labels, so store it with the associated
 authorized evidence. This benchmark evaluates signed documents. Market coverage
 and vendor disagreements remain separate measurements.
+
+## Model environment setup
+
+To enter an OpenAI key without saving it to a file, run
+`./tools/check_model.zsh` from a terminal. Paste the key at the hidden prompt
+and press Enter. The script checks the configuration and then sends one neutral
+probe using `gpt-4.1-mini` over the system curl on macOS. A key entered at the
+script's prompt is scoped to that invocation. It reaches curl through standard
+input.
+
+To reuse a key in the current Zsh session, read it once at a hidden prompt and
+export it. Both modes of `tools/check_model.zsh` reuse the exported value.
+
+```zsh
+read -rs 'QIS_MODEL_API_KEY?OpenAI API key: ' && { print; export QIS_MODEL_API_KEY; }
+./tools/check_model.zsh --sec-shadow
+```
+
+Use `unset QIS_MODEL_API_KEY` to remove the value from that shell before ending
+the session.
+
+The client sends Chat Completions requests with bearer authentication. Copy the
+template when setting up a new checkout:
+
+```bash
+install -m 600 .env.qis.example .env.qis
+```
+
+Open `.env.qis` locally and fill in `QIS_MODEL_ID` and `QIS_MODEL_API_KEY`. The
+template uses the OpenAI Chat Completions endpoint. For another approved,
+compatible endpoint, set its full HTTPS URL and add its hostname to
+`QIS_MODEL_ALLOWED_HOSTS`. Put a key in the credential field, never in the
+endpoint URL. The file is ignored by Git. The parser reads literal assignments
+and applies process environment variables as overrides. It does not source the
+file as a shell script.
+
+- `QIS_MODEL_PROFILE=completion_tokens` sends `max_completion_tokens` and leaves
+  temperature unset. The sample file uses this profile.
+- `QIS_MODEL_PROFILE=chat` sends `max_tokens` and temperature `0`. It is the
+  default for existing environment-only configurations.
+
+Verify settings before sending the first request:
+
+```bash
+python3 cli.py model-check --model-env .env.qis
+python3 cli.py model-check --model-env .env.qis --live
+```
+
+The first command performs local validation. The second makes one bounded
+request asking for a fixed JSON object and sends no project documents. It
+reports status, latency and reported token counts. An incomplete or rejected
+configuration exits before any provider request.
+
+On macOS, if Python has no default CA bundle or directory and no explicit
+trust-store environment override, the client can load the system CA bundle
+at `/etc/ssl/cert.pem`. Certificate and hostname verification remain active.
+The local check reports the selected trust store and loaded CA count. A live
+check distinguishes certificate, DNS, timeout and HTTP errors without showing
+the provider's raw response or the credential.
+
+If the network uses a certificate trusted by macOS but missing from Python's
+bundle, set `QIS_MODEL_TRANSPORT=macos_curl` on macOS. This uses the system curl's
+native TLS trust, with certificate and hostname checks still enabled. The
+interactive script already selects it. To use the same path in later shadow
+runs, export that setting or add it to your private model environment file.
+
+Try extraction on two pinned SEC exhibits after the connectivity check:
+
+```bash
+python3 cli.py sec-shadow-smoke    # offline preview and rule output
+tools/check_model.zsh --sec-shadow
+```
+
+The script prompts with terminal echo disabled if the session has no key. To
+use a private file instead, run
+`python3 cli.py sec-shadow-smoke --live-model --model-env .env.qis`.
+The live run sends selected original paragraphs and tables from the AAPL and
+MAIN exhibits, with at most one request and 700 output tokens per exhibit and
+no retries. In `ai-reference-1`, the model proposes a dividend component and
+references a paragraph or a table row. For example:
+
+```json
+{"schema_version":"ai-reference-1","events":[{"table_id":"t2","row_id":"r1","component":"regular"}]}
+```
+
+QIS parses the supported amount and dates from the identified paragraph or
+from the columns of that exact row. The report includes the original snippet,
+document span, and table, row, and column IDs for each supported field. A bare
+dollar symbol leaves the currency unspecified. Invalid references and field
+errors are recorded separately so independent proposals survive. The report
+also lists eligible table rows the model did not resolve, and distinguishes
+components corroborated by the source text from model proposals. Selection is
+bounded, so its coverage reflects the excerpts sent to the model.
+The SEC smoke run and signed pilot evaluation use this protocol in shadow.
+This run reads the local snapshots and puts no claims or signed labels in the
+prompt. It leaves verification results and the database untouched. Use signed
+pilot evaluation below to measure extraction accuracy.
+
+Live `model-check`, `sec-shadow-smoke` and `evaluate-pilot` runs automatically save one JSON
+report per invocation under `runs/model-local/`. The terminal prints the
+report path. File names include the command and a UTC timestamp. The directory
+is Git-ignored and the reports contain sanitized diagnostics and extraction
+results without API keys or raw provider bodies.
+
+After the smoke check passes, signed pilot documents can be evaluated with:
+
+```bash
+python3 cli.py us-dividends --db us-dividends.sqlite evaluate-pilot RUN_ID \
+  --model-env .env.qis --live-model --compare-legacy --max-documents 2
+```
+
+The historical `hybrid-eval` command accepts the same `--model-env` and
+`--live-model` flags. The model remains in shadow for both entry points.

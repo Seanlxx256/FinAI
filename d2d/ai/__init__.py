@@ -7,5 +7,5 @@ verbatim quote are all necessary and none is sufficient.
 """
 
 SCHEMA_VERSION = "ai-extract-2"
-PROMPT_VERSION = "ai-extract-prompt-2"
-CHUNK_SELECTION_VERSION = "chunk-select-1"
+PROMPT_VERSION = "ai-extract-prompt-4"
+CHUNK_SELECTION_VERSION = "chunk-select-2"

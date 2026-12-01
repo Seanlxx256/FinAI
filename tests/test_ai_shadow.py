@@ -93,6 +93,20 @@ class TestSchemaGrounding(unittest.TestCase):
         self.assertTrue(r["ok"], r["errors"])
         self.assertEqual(r["events"][0]["amount_raw"]["decimal"], Decimal("0.27"))
 
+    def test_quote_only_fields_are_located_exactly_and_never_guessed(self):
+        payload = good_payload(self.doc, self.chunks)
+        amount = payload["events"][0]["amount_raw"]
+        original_span = amount.pop("span")
+        accepted = validate(payload, self.cmap)
+        self.assertEqual(accepted["events"][0]["amount_raw"]["span"], original_span)
+        cid = amount["chunk_id"]
+        for text, reason in ((DOC_TEXT + " " + amount["quote"], "occurs more than once"),
+                             (DOC_TEXT.replace(amount["quote"], "$0.28 per share"), "does not appear")):
+            with self.subTest(reason=reason):
+                checked = validate(payload, {cid: {**self.cmap[cid], "text": text}})
+                self.assertFalse(checked["ok"])
+                self.assertTrue(any(reason in error for error in checked["errors"]), checked["errors"])
+
     def test_fabricated_quote_is_rejected(self):
         p = good_payload(self.doc, self.chunks)
         p["events"][0]["amount_raw"]["quote"] = "a cash dividend of $9.99 per share"
@@ -136,10 +150,17 @@ class TestSchemaGrounding(unittest.TestCase):
 
     def test_missing_field_must_be_null_not_absent(self):
         p = good_payload(self.doc, self.chunks)
-        del p["events"][0]["currency_raw"]
+        del p["events"][0]["amount_raw"]
         r = validate(p, self.cmap)
         self.assertFalse(r["ok"])
         self.assertTrue(any("missing keys" in e for e in r["errors"]))
+
+    def test_omitted_currency_produces_no_currency_evidence(self):
+        payload = good_payload(self.doc, self.chunks)
+        del payload["events"][0]["currency_raw"]
+        checked = validate(payload, self.cmap)
+        self.assertTrue(checked["ok"], checked["errors"])
+        self.assertIsNone(checked["events"][0]["currency_raw"])
 
     def test_truncated_json_is_rejected_without_raising(self):
         r = validate('{"schema_version": "ai-extract-1", "events": [{"doc', self.cmap)
@@ -163,6 +184,16 @@ class TestSchemaGrounding(unittest.TestCase):
 
 
 class TestPromptIsolation(unittest.TestCase):
+    def test_selection_preserves_payment_terms_and_separate_issuer_reference(self):
+        text = ("x" * 800 + " The board has declared a cash dividend of $0.27 per share. "
+                + "x" * 380 + " The dividend is payable on November 16, 2026. "
+                + "x" * 2800 + " Apple Inc. ")
+        chunks = select_chunks(text, "apple", identity_terms=("Apple Inc.", "AAPL"))
+        self.assertTrue(any("declared a cash dividend" in ch["text"]
+                            and "payable on November 16, 2026" in ch["text"] for ch in chunks))
+        self.assertTrue(any("Apple Inc." in ch["text"] for ch in chunks))
+        self.assertLessEqual(sum(len(ch["text"]) for ch in chunks), 4000)
+
     def test_prompt_carries_no_claimed_amount_or_date(self):
         doc = make_doc()
         claim = make_claim()

@@ -1,12 +1,14 @@
 import copy
+import json
 import tempfile
 import unittest
 from pathlib import Path
 
 from d2d import us_review, us_store
 from d2d.ai import SCHEMA_VERSION
+from d2d.ai.references import REFERENCE_SCHEMA_VERSION
 from d2d.ai.client import FixtureClient
-from d2d.us_pilot_eval import _scores, evaluate_pilot
+from d2d.us_pilot_eval import _compare_events, evaluate_pilot
 from d2d.net import Fetcher, Recorder
 from test_us_store import batch, event
 
@@ -125,7 +127,7 @@ class OfficialReviewTest(unittest.TestCase):
         result = evaluate_pilot(self.db, self.run_id, self.cache)
         self.assertEqual((result['signed_event_versions'], result['documents_evaluated']), (2, 1))
         self.assertIsNone(result['ai_fields'])
-        client = FixtureClient([{'schema_version': SCHEMA_VERSION, 'events': []}])
+        client = FixtureClient([{'schema_version': REFERENCE_SCHEMA_VERSION, 'events': []}])
         scored = evaluate_pilot(self.db, self.run_id, self.cache, client=client)
         self.assertEqual(len(client.calls), 1)
         self.assertEqual(scored['ai_fields'], {'missing': 10})
@@ -146,7 +148,96 @@ class OfficialReviewTest(unittest.TestCase):
         amount_only = {'fields': {'amount': '0.30'}}
         same_day = {'fields': {'record_date': '2026-11-12', 'amount': '0.30'}}
         explicit = {'component': 'special', **same_day}
-        self.assertEqual([r['match'] for r in _scores(labels, [amount_only])], ['no_date_anchor'] * 2)
-        self.assertEqual([r['match'] for r in _scores(labels, [same_day])], ['ambiguous'] * 2)
-        scores = _scores(labels, [explicit])
+        compare = lambda candidates: _compare_events(labels, candidates, complete=True)['events']
+        self.assertEqual([r['status'] for r in compare([amount_only])], ['missed'] * 2)
+        self.assertEqual([r['status'] for r in compare([same_day])], ['ambiguous'] * 2)
+        scores = compare([explicit])
         self.assertEqual(scores[1]['fields']['amount']['status'], 'correct')
+
+    def test_event_errors_and_unsigned_extras_are_separate(self):
+        labels = [{'label': event('reg')}]
+        wrong_component = {'component': 'special', 'fields': {'amount': '0.270', 'record_date': '2026-11-12'}}
+        extra = {'component': 'regular', 'fields': {'amount': '0.50', 'record_date': '2026-12-12'}}
+        partial = _compare_events(labels, [wrong_component, extra], complete=False)
+        self.assertEqual(partial['events'][0]['component_status'], 'different')
+        self.assertEqual(partial['counts']['incorrect_events'], 1)
+        self.assertEqual(partial['counts']['unmatched_unconfirmed_candidates'], 1)
+        self.assertNotIn('false_positive_candidates', partial['counts'])
+        full = _compare_events(labels, [wrong_component, extra], complete=True)
+        self.assertEqual(full['counts']['false_positive_candidates'], 1)
+
+    def test_legacy_arm_has_separate_usage_and_exclusions_precede_calls(self):
+        signoff = self.signoff()
+        signoff['decisions'][0]['evaluation_complete'] = True
+        us_review.sign_discovery(self.db, signoff, self.cache)
+        client = FixtureClient([{'schema_version': schema, 'events': []}
+                                for schema in (REFERENCE_SCHEMA_VERSION, SCHEMA_VERSION)])
+        excluded = evaluate_pilot(self.db, self.run_id, self.cache, client=client, compare_legacy=True,
+                                  exclude_sha256=[self.primary['sha256']])
+        self.assertEqual(excluded['documents_excluded_by_sha256'], 1)
+        self.assertFalse(client.calls)
+        result = evaluate_pilot(self.db, self.run_id, self.cache, client=client, compare_legacy=True)
+        self.assertEqual(len(client.calls), 2)
+        self.assertTrue(result['documents'][0]['evaluation_complete'])
+        self.assertEqual(result['model_usage']['simulated']['calls'], 1)
+        self.assertEqual(result['legacy_model_usage']['simulated']['calls'], 1)
+        self.assertEqual(result['paired_legacy_vs_reference_ai']['documents'], 1)
+
+    def test_signed_historical_table_counts_a_model_false_positive(self):
+        html = b'''<p>Historical Regular Dividends</p><table>
+        <tr><th>Declared</th><th>Record Date</th><th>Payment Date</th><th>Amount Per Share</th></tr>
+        <tr><td>10/1/2026</td><td>10/8/2026</td><td>10/15/2026</td><td>$0.27</td></tr></table>'''
+        url = 'https://www.sec.gov/fixture-negative'
+        meta = self.fetcher._write_cache(url, html, 200, 'text/html')
+        queued = us_review.enqueue_discovery(self.db, {'securities': [{'ticker': 'EXM', 'candidates': [{
+            'url': url, 'source_type': 'REGULATOR', 'sha256': meta['sha256'], 'publication_date': '2026-11-01',
+        }]}]})
+        candidate = next(row for row in us_review.list_candidates(self.db)['candidates'] if row['url'] == url)
+        parsed = us_review.read_document(self.db, candidate['id'], self.cache)
+        signoff = self.signoff()
+        signoff['decisions'] = [{'candidate_id': candidate['id'], 'action': 'no_new_dividend',
+                                 'note': 'Fixture contains a historical dividend only',
+                                 'parser_version': parsed['parser_version'], 'retain_until': '2099-01-01T00:00:00Z'}]
+        signed = us_review.sign_discovery(self.db, signoff, self.cache)
+        self.assertIsNone(signed['official_import'])
+        client = FixtureClient([{'schema_version': REFERENCE_SCHEMA_VERSION, 'events': [
+            {'table_id': 't1', 'row_id': 'r1', 'component': 'regular'},
+        ]}])
+        scored = evaluate_pilot(self.db, queued['run_id'], self.cache, client=client)
+        self.assertEqual(scored['signed_event_versions'], 0)
+        self.assertEqual(scored['documents_evaluated'], 1)
+        self.assertEqual(scored['arm_summaries']['reference_ai']['false_positive_candidates'], 1)
+        self.assertEqual(scored['paired_rule_vs_reference_ai']['rules_false_positive_candidates'], 0)
+
+    def test_new_classification_is_a_gain_without_claiming_a_missed_event(self):
+        declaration = ("The board declared a cash dividend of $0.27 per share. "
+                       "The dividend is payable on November 16, 2026, to shareholders of record "
+                       "as of November 12, 2026, and the ex-dividend date is November 12, 2026.")
+        url = 'https://www.sec.gov/fixture-classification'
+        body = f'<p>{_TEXT}</p><p>{declaration}</p>'.encode()
+        meta = self.fetcher._write_cache(url, body, 200, 'text/html')
+        queued = us_review.enqueue_discovery(self.db, {'securities': [{'ticker': 'EXM', 'candidates': [{
+            'url': url, 'source_type': 'REGULATOR', 'sha256': meta['sha256'], 'publication_date': '2026-11-01',
+        }]}]})
+        candidate = next(row for row in us_review.list_candidates(self.db)['candidates'] if row['url'] == url)
+        self.document = us_review.read_document(self.db, candidate['id'], self.cache)
+        signoff = self.signoff()
+        decision = signoff['decisions'][0]
+        decision.update(candidate_id=candidate['id'], mirror_ids=[], events=decision['events'][:1])
+        us_review.sign_discovery(self.db, signoff, self.cache)
+
+        class Reviewer(FixtureClient):
+            def complete(self, **kwargs):
+                prompt = json.loads(kwargs['user'])
+                ref = next(p['paragraph_id'] for p in prompt['paragraphs'] if 'board declared' in p['text'])
+                self._responses.append({'schema_version': REFERENCE_SCHEMA_VERSION, 'events': [
+                    {'paragraph_id': ref, 'component': 'regular'},
+                ]})
+                return super().complete(**kwargs)
+
+        report = evaluate_pilot(self.db, queued['run_id'], self.cache, client=Reviewer([]))
+        paired = report['paired_rule_vs_reference_ai']
+        self.assertEqual(paired['event_transitions'], {'incomplete_to_correct': 1})
+        self.assertEqual(paired['recovered_missed_events'], 0)
+        self.assertEqual(paired['net_correct_events'], 1)
+        self.assertEqual(paired['tokens_per_net_correct_event']['basis'], 'simulated')

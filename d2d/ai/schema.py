@@ -3,15 +3,14 @@
 A verbatim quote proves the characters exist. It does not prove the field is
 right. So every field is checked three ways:
 
-1. shape   - known keys only, enums closed, missing fields must be null;
-2. location- chunk_id must be one we actually sent, span must lie inside it, and
-             the quote must equal those exact characters;
+1. shape   - known keys only, enums closed, absent evidence is null;
+2. location- chunk_id must be one we actually sent. The quote must match exactly
+             once if no span was supplied, or match at the supplied span;
 3. support - the value must be derivable from its own quote: an amount's digits
              must appear in it, a date must parse out of it.
 
-Anything else is rejected with a named reason. Nothing is repaired, coerced or
-"best-effort" parsed, because a silently corrected model output is indistinguishable
-from a fabricated one.
+Anything else is rejected with a named reason. Values and quotes are never
+repaired or coerced.
 """
 
 from __future__ import annotations
@@ -29,6 +28,7 @@ TOP_KEYS = {"schema_version", "events"}
 EVENT_KEYS = {"security_reference", "event_component", "declaration_status",
               "amount_raw", "currency_raw", "per_share_unit", "gross_or_net",
               "date_roles", "ambiguities", "doc_id"}
+REQUIRED_EVENT_KEYS = EVENT_KEYS - {"currency_raw"}
 DATE_ROLES = {"ex_date", "record_date", "pay_date", "declaration_date"}
 COMPONENTS = {"regular", "special", "supplemental", "unknown"}
 DECL_STATUS = {"declared", "proposed", "approved", "announced", "unknown"}
@@ -58,7 +58,7 @@ def _check_field(name: str, obj, chunks: dict[str, dict], errors: list[str]) -> 
     extra = set(obj) - FIELD_KEYS
     if extra:
         errors.append(f"{name}: unknown keys {sorted(extra)}")
-    missing = FIELD_KEYS - set(obj)
+    missing = (FIELD_KEYS - {"span"}) - set(obj)
     if missing:
         errors.append(f"{name}: missing keys {sorted(missing)}")
         return None
@@ -67,7 +67,24 @@ def _check_field(name: str, obj, chunks: dict[str, dict], errors: list[str]) -> 
         errors.append(f"{name}: chunk_id {cid!r} was never sent to the model")
         return None
     ch = chunks[cid]
-    span = obj["span"]
+    quote = obj["quote"]
+    if not isinstance(obj["value"], str) or not isinstance(quote, str):
+        errors.append(f"{name}: value and quote must be strings")
+        return None
+    if not quote.strip():
+        errors.append(f"{name}: empty quote")
+        return None
+    if "span" in obj:
+        span = obj["span"]
+    else:
+        start = ch["text"].find(quote)
+        if start < 0:
+            errors.append(f"{name}: quote does not appear in the named chunk")
+            return None
+        if ch["text"].find(quote, start + 1) >= 0:
+            errors.append(f"{name}: quote occurs more than once in the named chunk")
+            return None
+        span = [start, start + len(quote)]
     if (not isinstance(span, (list, tuple)) or len(span) != 2
             or not all(type(x) is int for x in span)):
         errors.append(f"{name}: span must be two integers")
@@ -76,17 +93,10 @@ def _check_field(name: str, obj, chunks: dict[str, dict], errors: list[str]) -> 
     if not (0 <= a < b <= len(ch["text"])):
         errors.append(f"{name}: span {span} outside chunk of length {len(ch['text'])}")
         return None
-    actual = ch["text"][a:b]
-    if not isinstance(obj["value"], str) or not isinstance(obj["quote"], str):
-        errors.append(f"{name}: value and quote must be strings")
-        return None
-    if obj["quote"] != actual:
+    if quote != ch["text"][a:b]:
         errors.append(f"{name}: quote does not match the document characters at {span}")
         return None
-    if not str(obj["quote"]).strip():
-        errors.append(f"{name}: empty quote")
-        return None
-    return {"value": obj["value"], "quote": obj["quote"], "chunk_id": cid,
+    return {"value": obj["value"], "quote": quote, "chunk_id": cid,
             "span": [ch["start"] + a, ch["start"] + b]}
 
 
@@ -165,7 +175,7 @@ def _validate(payload, chunks: dict[str, dict], *, expected_doc_id: str = "") ->
         unknown = set(ev) - EVENT_KEYS
         if unknown:
             errors.append(f"events[{i}]: unknown keys {sorted(unknown)}")
-        absent = EVENT_KEYS - set(ev)
+        absent = REQUIRED_EVENT_KEYS - set(ev)
         if absent:
             errors.append(f"events[{i}]: missing keys {sorted(absent)}")
             continue
@@ -186,7 +196,7 @@ def _validate(payload, chunks: dict[str, dict], *, expected_doc_id: str = "") ->
             errors.append(f"events[{i}]: date_roles keys must be a subset of {sorted(DATE_ROLES)}")
             roles = {}
         amount = _check_amount(ev["amount_raw"], chunks, errors)
-        currency = _check_field("currency_raw", ev["currency_raw"], chunks, errors)
+        currency = _check_field("currency_raw", ev.get("currency_raw"), chunks, errors)
         unit = _check_field("per_share_unit", ev["per_share_unit"], chunks, errors)
         sec = _check_field("security_reference", ev["security_reference"], chunks, errors)
         if currency:

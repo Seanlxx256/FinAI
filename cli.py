@@ -15,6 +15,7 @@ from datetime import datetime, timezone
 import json
 import shutil
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -890,6 +891,8 @@ def cmd_hybrid_eval(args):
     from d2d.hybrid import experiment as ex
     from d2d.hybrid import baseline as bl
 
+    live_model = getattr(args, "live_model", False)
+    model_client = _configured_model(args.model_env) if live_model else None
     run_id = args.run_id
     out = RUNS / "hybrid" / run_id
     if (out / "manifest.json").exists():
@@ -902,21 +905,25 @@ def cmd_hybrid_eval(args):
     man = bl.build_manifest(ROOT, run_id, phase="P1+P2 comparison")
     from d2d.content import PARSER_VERSION
     from d2d.ai import PROMPT_VERSION, SCHEMA_VERSION
-    live_model = getattr(args, "live_model", False)
     man["parser_version"] = PARSER_VERSION
     man["feature_flags"] = {"R0": "frozen candidate, P1 off, AI off",
                             "R1": "P1 on, AI off",
                             "H1": "P1 on, AI shadow enabled; model network " + ("explicitly allowed" if live_model else "disabled")}
     man["prompt_version"] = PROMPT_VERSION if "H1" in variants else None
     man["schema_version"] = SCHEMA_VERSION if "H1" in variants else None
-    man["sampling_parameters"] = {"temperature": 0, "max_output_tokens": 700} if "H1" in variants else None
+    if "H1" in variants:
+        profile = model_client.profile if model_client else None
+        man["sampling_parameters"] = {"request_profile": profile, "max_output_tokens": 700,
+                                       "transport": model_client.transport if model_client else None,
+                                       "temperature": 0 if profile == "chat" else None}
     man["budget_config"] = {"max_ai_calls": 2, "max_input_tokens": 6000,
                             "max_output_tokens": 2000, "max_wall_time_s": 30.0}
     results = {}
     for v in variants:
         t0 = datetime.now(timezone.utc).isoformat(timespec="seconds")
         res = ex.run_variant(ROOT, cases, v, out / v,
-                             ai_enabled=(v == "H1"), store_parsed=(v != "R0"), live_model=live_model)
+                             ai_enabled=(v == "H1"), store_parsed=(v != "R0"),
+                             live_model=live_model, model_client=model_client)
         results[v] = res
         s = res["summary"]
         print(f"{v}: cases {s['cases']}  release {s['release_rate_pct']}%  "
@@ -925,6 +932,7 @@ def cmd_hybrid_eval(args):
         man["commands"].append({"variant": v, "started_at": t0,
                                 "argv": ["python3", "cli.py", "hybrid-eval", "--run-id", run_id,
                                          "--variants", ",".join(variants)] + (["--live-model"] if live_model else [])
+                                        + (["--model-env", str(args.model_env)] if live_model and args.model_env else [])
                                         + (["--limit", str(args.limit)] if args.limit else []),
                                 "network": bool(res["summary"].get("ai", {}).get("real_model_calls", 0)),
                                 "document_network": False, "model_network_allowed": live_model,
@@ -985,12 +993,14 @@ def cmd_us_dividends(args):
             elif args.action == "review-pilot":
                 result = us_review.pilot_report(db, args.run_id)
             elif args.action == "evaluate-pilot":
-                from d2d.ai.client import EnvHttpClient
                 from d2d.us_pilot_eval import evaluate_pilot
+                if args.compare_legacy and not args.live_model:
+                    raise ValueError("--compare-legacy requires --live-model")
                 registry = load_registry(ROOT / "data" / "issuers.json")
                 result = evaluate_pilot(db, args.run_id, args.cache, issuer_registry=registry,
-                                        client=EnvHttpClient.from_env() if args.live_model else None,
-                                        max_documents=args.max_documents)
+                                        client=_configured_model(args.model_env) if args.live_model else None,
+                                        max_documents=args.max_documents, compare_legacy=args.compare_legacy,
+                                        exclude_sha256=args.exclude_sha256)
             elif args.action == "review-document":
                 result = us_review.read_document(db, args.candidate, args.cache,
                                                  offset=args.offset, limit=args.limit)
@@ -1000,7 +1010,79 @@ def cmd_us_dividends(args):
                 result = us_store.purge_expired_bodies(db, apply=args.apply)
     except (OSError, ValueError, KeyError, TypeError) as exc:
         raise SystemExit(f"US dividend store: {exc}") from exc
-    print(to_json(result))
+    if args.action == "evaluate-pilot":
+        _report_model_run("evaluate-pilot", result, live=args.live_model)
+    else:
+        print(to_json(result))
+
+
+def _configured_model(path):
+    from d2d.ai.config import configure
+
+    client, report = configure(path)
+    if client is None:
+        print(to_json(report), file=sys.stderr)
+        raise SystemExit("model configuration is not ready; run model-check")
+    return client
+
+
+def _report_model_run(command, report, *, live):
+    if live:
+        directory = RUNS / "model-local"
+        directory.mkdir(mode=0o700, parents=True, exist_ok=True)
+        timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")
+        temporary = None
+        try:
+            with tempfile.NamedTemporaryFile(
+                mode="w", encoding="utf-8", dir=directory, prefix=f".{command}-{timestamp}-",
+                suffix=".json", delete=False,
+            ) as stream:
+                temporary = Path(stream.name)
+                stream.write(to_json(report) + "\n")
+            path = directory / temporary.name[1:]
+            temporary.replace(path)
+        finally:
+            if temporary is not None:
+                temporary.unlink(missing_ok=True)
+        print(f"Saved report: {path}", file=sys.stderr)
+    print(to_json(report))
+
+
+def cmd_model_check(args):
+    from d2d.ai.config import configure, smoke_test
+
+    client, report = configure(args.model_env)
+    if client is None:
+        _report_model_run("model-check", report, live=args.live)
+        raise SystemExit(2)
+    if args.live:
+        probe = smoke_test(client)
+        report.update(network_requests=probe["network_requests"], smoke_test=probe)
+    _report_model_run("model-check", report, live=args.live)
+    if args.live and probe["status"] != "passed":
+        raise SystemExit(1)
+
+
+def cmd_sec_shadow_smoke(args):
+    from d2d.ai.config import configure
+    from d2d.us_sec_smoke import run_sec_smoke
+
+    client = None
+    report = {}
+    if args.live_model:
+        client, configuration = configure(args.model_env)
+        report["model_configuration"] = configuration
+        if client is None:
+            _report_model_run("sec-shadow-smoke", report, live=True)
+            raise SystemExit(2)
+    try:
+        report.update(run_sec_smoke(ROOT, client))
+    except (OSError, ValueError, KeyError) as exc:
+        if args.live_model:
+            report.update(status="smoke_error", detail=str(exc))
+            _report_model_run("sec-shadow-smoke", report, live=True)
+        raise SystemExit(f"SEC shadow smoke: {exc}") from exc
+    _report_model_run("sec-shadow-smoke", report, live=args.live_model)
 
 
 def cmd_discover_us_dividends(args):
@@ -1102,7 +1184,18 @@ def main():
     p.add_argument("--variants", default="R0,R1,H1")
     p.add_argument("--limit", type=int, default=0)
     p.add_argument("--live-model", action="store_true", help="explicitly allow provider requests for H1 shadow")
+    p.add_argument("--model-env", type=Path, help="private QIS model settings file")
     p.set_defaults(fn=cmd_hybrid_eval)
+
+    p = sub.add_parser("model-check", help="validate local model settings; optionally send one smoke request")
+    p.add_argument("--model-env", type=Path, help="private QIS model settings file")
+    p.add_argument("--live", action="store_true", help="send one neutral JSON probe to the model")
+    p.set_defaults(fn=cmd_model_check)
+
+    p = sub.add_parser("sec-shadow-smoke", help="try bounded shadow extraction on two public SEC snapshots")
+    p.add_argument("--model-env", type=Path, help="private QIS model settings file")
+    p.add_argument("--live-model", action="store_true", help="send SEC document excerpts to the configured model")
+    p.set_defaults(fn=cmd_sec_shadow_smoke)
 
     p = sub.add_parser("optimize-shadow", help="replay rule candidates against a saved AI shadow trace")
     p.add_argument("trace", type=Path)
@@ -1127,6 +1220,11 @@ def main():
     evaluate.add_argument("--cache", type=Path, default=ROOT / "data" / "snapshots")
     evaluate.add_argument("--max-documents", type=int, default=20)
     evaluate.add_argument("--live-model", action="store_true", help="explicitly allow model calls for signed documents")
+    evaluate.add_argument("--model-env", type=Path, help="private QIS model settings file")
+    evaluate.add_argument("--compare-legacy", action="store_true",
+                          help="add one legacy-schema call per signed document; requires --live-model")
+    evaluate.add_argument("--exclude-sha256", action="append", default=[], metavar="SHA256",
+                          help="exclude a tuning snapshot by digest; repeat for multiple digests")
     review_document = actions.add_parser("review-document", help="read pinned candidate evidence and source offsets")
     review_document.add_argument("candidate")
     review_document.add_argument("--cache", type=Path, default=ROOT / "data" / "snapshots")

@@ -43,6 +43,10 @@ CREATE TABLE IF NOT EXISTS discovery_review_evidence (
     PRIMARY KEY(candidate_id, event_id, version, field),
     FOREIGN KEY(event_id,version) REFERENCES event_version(event_id,version)
 );
+CREATE TABLE IF NOT EXISTS discovery_evaluation_scope (
+    candidate_id TEXT PRIMARY KEY REFERENCES discovery_decision(candidate_id),
+    parser_version TEXT NOT NULL, retain_until TEXT NOT NULL
+);
 """
 
 
@@ -166,11 +170,19 @@ def pilot_report(db, run_id):
         item.setdefault("evidence", {})[row["field"]] = {
             "span": [row["span_start"], row["span_end"]], "quote_sha256": row["quote_sha256"],
             "parser_version": row["parser_version"]}
+    evaluation_documents = [dict(row) for row in db.execute("""
+        SELECT s.candidate_id, d.action, s.parser_version, s.retain_until
+        FROM discovery_evaluation_scope s
+        JOIN discovery_decision d ON d.candidate_id=s.candidate_id
+        JOIN discovery_run_candidate rc ON rc.candidate_id=s.candidate_id
+        WHERE rc.run_id=? ORDER BY s.candidate_id
+    """, (run_id,))]
     return {"run_id": run_id, "coverage": coverage, "queued_candidates": len(queue),
             "pending_candidates": sum(row["status"] == "pending" for row in queue),
             "signed_event_versions": len(events), "review_queue": queue,
             "signed_evaluation_manifest": list(events.values()),
-            "evaluation_status": "ready_for_labelled_replay" if events else "awaiting_signed_events"}
+            "evaluation_documents": evaluation_documents,
+            "evaluation_status": "ready_for_labelled_replay" if events or evaluation_documents else "awaiting_signed_events"}
 
 
 def _get(db, candidate_id):
@@ -180,11 +192,12 @@ def _get(db, candidate_id):
     return row
 
 
-def _read_snapshot(candidate, cache_dir):
+def _read_snapshot(candidate, cache_dir, *, raw=None):
     """Pin evidence to the original bytes. A refreshed URL cannot silently substitute."""
     key = _digest(candidate["url"].encode())
     base = Path(cache_dir) / key[:2] / key
-    raw = base.with_suffix(".body").read_bytes()
+    if raw is None:
+        raw = base.with_suffix(".body").read_bytes()
     if _digest(raw) != candidate["sha256"]:
         raise ValueError("snapshot bytes differ from the queued digest")
     metadata = json.loads(base.with_suffix(".json").read_text(encoding="utf-8"))
@@ -207,7 +220,14 @@ def load_review_snapshot(db, candidate_id, cache_dir):
                             WHERE r.candidate_id=?""", (candidate_id,)).fetchone()[0]
     if expiry and expiry <= _now():
         raise ValueError("approved document retention has expired")
-    return candidate, _read_snapshot(candidate, cache_dir)
+    scope = db.execute("SELECT parser_version, retain_until FROM discovery_evaluation_scope WHERE candidate_id=?",
+                       (candidate_id,)).fetchone()
+    if scope and scope["retain_until"] <= _now():
+        raise ValueError("evaluation document retention has expired")
+    parsed = _read_snapshot(candidate, cache_dir)
+    if scope and scope["parser_version"] != parsed["parser_version"]:
+        raise ValueError("evaluation document parser changed since signoff")
+    return candidate, parsed
 
 
 def read_document(db, candidate_id, cache_dir, *, offset=0, limit=8000):
@@ -281,14 +301,18 @@ def sign_discovery(db, submission, cache_dir):
             if prior["digest"] != digest:
                 raise ValueError("submission ID already signed with different content")
             return {**json.loads(prior["result"]), "already_signed": True}
-        events, links, pin_rows, seen = [], [], [], set()
+        events, links, pin_rows, scope_rows, seen = [], [], [], [], set()
         for decision in decisions:
             candidate = _get(db, _required(decision, "candidate_id"))
             key = candidate["id"]
             action = _required(decision, "action")
             note = _required(decision, "note")
-            if action not in {"approve", "insufficient", "out_of_scope"}:
-                raise ValueError("action must be approve, insufficient or out_of_scope")
+            if action not in {"approve", "insufficient", "out_of_scope", "no_new_dividend"}:
+                raise ValueError("action must be approve, insufficient, out_of_scope or no_new_dividend")
+            complete = decision.get("evaluation_complete", False)
+            if type(complete) is not bool or (complete and action != "approve"):
+                raise ValueError("evaluation_complete requires an approval of all in-scope events")
+            complete = complete or action == "no_new_dividend"
             related = decision.get("mirror_ids", [])
             approved = decision.get("events", [])
             if not isinstance(related, list) or not isinstance(approved, list):
@@ -304,14 +328,16 @@ def sign_discovery(db, submission, cache_dir):
                     raise ValueError(f"candidate already included or signed: {other_id}")
                 seen.add(other_id)
                 links.append((other_id, action if other_id == key else "mirror", key, note))
-            if action != "approve":
+            if action != "approve" and not complete:
                 continue
-            if not approved:
+            if action == "approve" and not approved:
                 raise ValueError("approval must contain at least one reviewed event")
             retained_until = _timestamp(_required(decision, "retain_until"))
             parsed = _read_snapshot(candidate, cache_dir)
             if _required(decision, "parser_version") != parsed["parser_version"]:
                 raise ValueError("parser version changed since review; reopen the candidate document")
+            if complete:
+                scope_rows.append((key, parsed["parser_version"], retained_until))
             for item in approved:
                 event = dict(item["event"])
                 if "document" in event:
@@ -337,6 +363,7 @@ def sign_discovery(db, submission, cache_dir):
         db.executemany("INSERT INTO discovery_decision VALUES (?,?,?,?,?)",
                        ((candidate_id, submission_id, action, primary, note)
                         for candidate_id, action, primary, note in links))
+        db.executemany("INSERT INTO discovery_evaluation_scope VALUES (?,?,?)", scope_rows)
         for candidate_id, event_key, pins in pin_rows:
             version = db.execute("""SELECT e.id, max(v.version) AS version
                                       FROM event e JOIN event_version v ON v.event_id=e.id

@@ -17,19 +17,100 @@ from __future__ import annotations
 
 import json
 import os
+import socket
+import ssl
+import subprocess
+import sys
 import time
 import urllib.error
 import urllib.request
 import http.client
 from dataclasses import dataclass, field
+from pathlib import Path
 
 ENV_ENDPOINT = "QIS_MODEL_ENDPOINT"
 ENV_API_KEY = "QIS_MODEL_API_KEY"
 ENV_MODEL_ID = "QIS_MODEL_ID"
 ENV_ALLOW_HOSTS = "QIS_MODEL_ALLOWED_HOSTS"
+ENV_PROFILE = "QIS_MODEL_PROFILE"
+ENV_TRANSPORT = "QIS_MODEL_TRANSPORT"
 
-DEFAULT_ALLOWED_HOSTS = ("api.openai.com", "api.anthropic.com",
-                         "generativelanguage.googleapis.com")
+DEFAULT_ALLOWED_HOSTS = ("api.openai.com",)
+REQUEST_PROFILES = {"chat", "completion_tokens"}
+_SYSTEM_CURL = "/usr/bin/curl"
+_MAX_RESPONSE_BYTES = 2_000_000
+
+
+class ModelTransportError(OSError):
+    def __init__(self, kind):
+        super().__init__(kind)
+        self.kind = kind
+
+
+def _macos_post(endpoint, api_key, body, timeout):
+    """Use system curl's native trust. Pass credentials through stdin only."""
+    # curl config accepts double-quoted values and escaped backslashes/quotes.
+    config = ('header = ' + json.dumps('Authorization: Bearer ' + api_key) + '\n'
+              'data-binary = ' + json.dumps(body.decode('ascii')) + '\n')
+    env = {k: v for k, v in os.environ.items() if k not in (ENV_API_KEY, "OPENAI_API_KEY")}
+    try:
+        result = subprocess.run(
+            [_SYSTEM_CURL, "--disable", "--silent", "--show-error", "--proto", "=https",
+             "--connect-timeout", str(timeout), "--max-time", str(timeout),
+             "--max-filesize", str(_MAX_RESPONSE_BYTES), "--header", "Content-Type: application/json",
+             "--config", "-", "--write-out", "\n%{http_code}", "--url", endpoint],
+            input=config.encode('ascii'), capture_output=True, timeout=timeout, env=env)
+    except subprocess.TimeoutExpired:
+        raise TimeoutError("model response deadline exceeded") from None
+    if result.returncode:
+        known = {6: "dns_lookup_failed", 7: "connection_failed", 28: "request_timeout",
+                 35: "tls_error", 51: "tls_certificate_verification_failed",
+                 60: "tls_certificate_verification_failed", 63: "response_too_large",
+                 77: "tls_trust_store_error"}
+        raise ModelTransportError(known.get(result.returncode, "provider_or_transport_error"))
+    raw, separator, status = result.stdout.rpartition(b"\n")
+    if not separator or len(status) != 3 or not status.isdigit() or len(raw) > _MAX_RESPONSE_BYTES:
+        raise ValueError("invalid provider response")
+    code = int(status)
+    if not 200 <= code < 300:
+        raise urllib.error.HTTPError(endpoint, code, "model request rejected", None, None)
+    return raw
+
+
+def model_tls_context():
+    """Keep verification active when macOS Python has no default CA bundle."""
+    context = ssl.create_default_context()
+    paths = ssl.get_default_verify_paths()
+    system_bundle = Path("/etc/ssl/cert.pem")
+    explicit_trust = any(os.environ.get(name) for name in ("SSL_CERT_FILE", "SSL_CERT_DIR"))
+    if (sys.platform == "darwin" and not explicit_trust and not paths.cafile and not paths.capath
+            and system_bundle.is_file()):
+        context.load_verify_locations(cafile=str(system_bundle))
+        return context, "macos_system_bundle"
+    return context, "python_default"
+
+
+def _request_error(exc):
+    if isinstance(exc, ModelTransportError):
+        return exc.kind
+    if isinstance(exc, urllib.error.HTTPError):
+        return f"http_{exc.code}"
+    reason = exc.reason if isinstance(exc, urllib.error.URLError) else exc
+    if isinstance(reason, ssl.SSLCertVerificationError):
+        return "tls_certificate_verification_failed"
+    if isinstance(reason, ssl.SSLError):
+        return "tls_error"
+    if isinstance(reason, socket.gaierror):
+        return "dns_lookup_failed"
+    if isinstance(reason, TimeoutError):
+        return "request_timeout"
+    if isinstance(reason, ConnectionRefusedError):
+        return "connection_refused"
+    if isinstance(reason, ConnectionResetError):
+        return "connection_reset"
+    if isinstance(reason, ValueError):
+        return "invalid_provider_response"
+    return "provider_or_transport_error"
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -80,8 +161,8 @@ class DeadlineHTTPSConnection(http.client.HTTPSConnection):
 
 
 class DeadlineHTTPSHandler(urllib.request.HTTPSHandler):
-    def __init__(self, deadline):
-        super().__init__()
+    def __init__(self, deadline, *, context=None):
+        super().__init__(context=context)
         self.deadline = deadline
 
     def https_open(self, req):
@@ -104,6 +185,7 @@ class ModelResponse:
     # appear as spend in the cost ledger.
     skipped: bool = False
     retryable: bool = False
+    error_kind: str = ""
 
     @property
     def ok(self) -> bool:
@@ -171,17 +253,25 @@ class EnvHttpClient:
     """Real provider call. Constructed only with explicit enablement + credentials."""
 
     def __init__(self, endpoint: str, api_key: str, model_id: str,
-                 allowed_hosts: tuple[str, ...] = DEFAULT_ALLOWED_HOSTS):
+                 allowed_hosts: tuple[str, ...] = DEFAULT_ALLOWED_HOSTS, *, profile: str = "chat",
+                 transport: str = "python"):
         from urllib.parse import urlsplit
         parts = urlsplit(endpoint)
         if parts.scheme != "https":
             raise ValueError("model endpoint must be https")
         if parts.hostname not in allowed_hosts:
             raise ValueError(f"model host {parts.hostname!r} is not on the allowlist")
-        if parts.username or parts.password or parts.fragment or parts.port not in (None, 443):
-            raise ValueError("model endpoint must use port 443 without userinfo or fragment")
-        if not api_key:
-            raise ValueError("model credential is empty")
+        if parts.username or parts.password or parts.query or parts.fragment or parts.port not in (None, 443):
+            raise ValueError("model endpoint must use port 443 without credentials, query or fragment")
+        if not api_key or not api_key.isascii() or not api_key.isprintable() or any(c.isspace() for c in api_key):
+            raise ValueError("model credential must be nonempty printable ASCII without whitespace")
+        if profile not in REQUEST_PROFILES:
+            raise ValueError("unsupported model request profile")
+        self.profile = profile
+        if transport != "python" and (transport != "macos_curl" or sys.platform != "darwin"
+                                      or not Path(_SYSTEM_CURL).is_file()):
+            raise ValueError("unsupported model transport")
+        self.transport = transport
         self.endpoint = endpoint
         self.model_id = model_id
         self._key = api_key
@@ -196,36 +286,44 @@ class EnvHttpClient:
             return UnavailableClient("no_credentials")
         extra = tuple(h.strip() for h in os.environ.get(ENV_ALLOW_HOSTS, "").split(",") if h.strip())
         try:
-            return cls(endpoint, key, model, DEFAULT_ALLOWED_HOSTS + extra)
+            return cls(endpoint, key, model, DEFAULT_ALLOWED_HOSTS + extra,
+                       profile=os.environ.get(ENV_PROFILE, "chat"),
+                       transport=os.environ.get(ENV_TRANSPORT, "python"))
         except ValueError as exc:
             return UnavailableClient(f"configuration_rejected: {exc}")
 
     def complete(self, *, system: str, user: str, max_output_tokens: int,
                  timeout: float) -> ModelResponse:
-        body = json.dumps({"model": self.model_id,
-                           "messages": [{"role": "system", "content": system},
-                                        {"role": "user", "content": user}],
-                           "max_tokens": max_output_tokens, "temperature": 0}).encode()
-        req = urllib.request.Request(self.endpoint, data=body, headers={
-            "Content-Type": "application/json",
-            "Authorization": "Bearer " + self._key,
-        })
+        request = {"model": self.model_id,
+                   "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
+        if self.profile == "completion_tokens":
+            request["max_completion_tokens"] = max_output_tokens
+        else:
+            request.update(max_tokens=max_output_tokens, temperature=0)
+        body = json.dumps(request).encode()
         t0 = time.monotonic()
         try:
             if timeout <= 0:
                 raise TimeoutError("model call has no remaining time")
-            opener = urllib.request.build_opener(NoRedirect(), DeadlineHTTPSHandler(t0 + timeout))
-            with opener.open(req, timeout=timeout) as resp:
-                raw = resp.read(2_000_001)
-                if len(raw) > 2_000_000:
-                    raise ValueError("model response exceeds size limit")
-                payload = json.loads(raw.decode("utf-8"))
+            if self.transport == "macos_curl":
+                raw = _macos_post(self.endpoint, self._key, body, timeout)
+            else:
+                req = urllib.request.Request(self.endpoint, data=body, headers={
+                    "Content-Type": "application/json", "Authorization": "Bearer " + self._key})
+                context, _ = model_tls_context()
+                opener = urllib.request.build_opener(NoRedirect(), DeadlineHTTPSHandler(t0 + timeout, context=context))
+                with opener.open(req, timeout=timeout) as resp:
+                    raw = resp.read(_MAX_RESPONSE_BYTES + 1)
+            if len(raw) > _MAX_RESPONSE_BYTES:
+                raise ValueError("model response exceeds size limit")
+            payload = json.loads(raw.decode("utf-8"))
             if time.monotonic() - t0 > timeout:
                 raise TimeoutError("model response deadline exceeded")
         except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
             if isinstance(exc, urllib.error.HTTPError):
                 exc.close()
             return ModelResponse(error=redact(f"{type(exc).__name__}: {exc}", self._secrets),
+                                 error_kind=_request_error(exc),
                                  latency_ms=int((time.monotonic() - t0) * 1000),
                                  model_id=self.model_id,
                                  retryable=(exc.code in (429, 500, 502, 503, 504)
@@ -248,6 +346,7 @@ class EnvHttpClient:
                     raise ValueError("invalid provider token count")
         except (KeyError, IndexError, TypeError, ValueError):
             return ModelResponse(error="invalid_provider_response",
+                                 error_kind="invalid_provider_response",
                                  latency_ms=latency, model_id=self.model_id)
         return ModelResponse(
             text=text, input_tokens=int(usage.get("prompt_tokens", 0)),

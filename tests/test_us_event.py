@@ -67,6 +67,10 @@ class CompetingDividendTest(unittest.TestCase):
         rows = []
         self.assertEqual(extract_dividend_table(html, text, claim.fields, competing_rows=rows), [])
         self.assertEqual([row["amount"] for row in rows], ["0.27", "0.30"])
+        for row in rows:
+            self.assertEqual(row["dates"], {"record_date": "2026-11-12", "pay_date": "2026-11-16"})
+            start, end = row["span"]
+            self.assertEqual(text[start:end], row["quote"])
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "announcement.body"
             path.write_text(html)

@@ -18,10 +18,11 @@ _KEYWORDS = ("dividend", "distribution", "declared", "declares", "per share",
 
 _WINDOW = 1200
 _STRIDE = 900
+_DECLARATION = re.compile(r"\b(?:declared|declares|approved)\b[^.;]{0,120}\b(?:dividends?|distributions?)\b", re.I)
 
 
 def select_chunks(text: str, doc_id: str, *, max_chunks: int = 3,
-                  max_chars: int = 4000) -> list[dict]:
+                  max_chars: int = 4000, identity_terms=()) -> list[dict]:
     if not text.strip():
         return []
     scored: list[tuple[int, int, int]] = []
@@ -41,6 +42,19 @@ def select_chunks(text: str, doc_id: str, *, max_chunks: int = 3,
     if not scored:
         return []
     scored.sort(key=lambda t: (-t[0], t[1]))
+    declaration = _DECLARATION.search(text)
+    if declaration:
+        # Keep the following payment terms or schedule in the same excerpt.
+        start = max(0, declaration.start() - 1100)
+        end = min(len(text), start + min(2600, max_chars))
+        priority = [(0, start, end)]
+        if not any(term and term.casefold() in text[start:end].casefold() for term in identity_terms):
+            for term in identity_terms:
+                match = re.search(r"\b" + re.escape(term), text, re.I) if term else None
+                if match:
+                    priority.append((0, max(0, match.start() - 40), min(len(text), match.end() + 40)))
+                    break
+        scored = priority + scored
     chosen: list[tuple[int, int]] = []
     used = 0
     for _s, a, b in scored:
