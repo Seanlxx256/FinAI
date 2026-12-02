@@ -110,7 +110,7 @@ class Router:
                         resolution_note="unresolved")
 
     # ---------------- public entry ----------------
-    def run(self, claim, route_version: str, learn: bool = True) -> VerificationResult:
+    def run(self, claim, route_version: str, learn: bool = True, *, captured=(), retired=()) -> VerificationResult:
         """learn=False runs the policy without writing playbooks. Used when
         warming the snapshot cache, so that held-out issuers stay unseen."""
         rec = Recorder(route_version)
@@ -172,6 +172,21 @@ class Router:
                         detail=f"constructed perturbation {spec['kind']}; "
                                f"original snapshot untouched")
 
+        known = {(doc.url,doc.sha256) for doc in docs if doc.ok}
+        for doc in captured:
+            if (doc.url,doc.sha256) not in known:
+                docs.append(doc)
+                extractions.append((doc,extract_from_document(doc,claim.fields)))
+                known.add((doc.url,doc.sha256))
+                rec.add("monitor_snapshot",doc.source_type.value,doc.url,Outcome.CACHED,0,
+                        detail=f"pinned monitor capture {doc.sha256}",from_cache=True)
+        if retired:
+            for doc in docs:
+                if doc.sha256 in retired:
+                    rec.add("superseded_source",doc.source_type.value,doc.url,Outcome.NO_FIELD_EVIDENCE,0,
+                            detail=f"retired snapshot {doc.sha256}",from_cache=True)
+            docs = [doc for doc in docs if doc.sha256 not in retired]
+            extractions = [(doc,fields) for doc,fields in extractions if doc.sha256 not in retired]
         outcome = verify(claim, security, docs, extractions)
 
         if learn and route_version == CANDIDATE and outcome["status"].value in ("VERIFIED", "INDICATIVE"):

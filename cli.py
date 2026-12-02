@@ -533,12 +533,24 @@ def cmd_ablate(args):
 
 def cmd_run(args):
     from d2d.coordinator import REVIEW_REQUIRED, has_escalation
-    from d2d.publication import claim_key, read_current, publish, export_current
+    from d2d.publication import claim_key, read_current, publish, export_current, retired_sources
 
-    client = _configured_model(args.model_env) if args.live_model else None
+    client = getattr(args,"model_client",None)
+    if client is None and args.live_model:
+        client = _configured_model(args.model_env)
     reg = load_registry(ROOT / "data" / "issuers.json")
     f = Fetcher(ROOT / "data" / "snapshots", Recorder("run"), mode=args.mode)
-    if args.case:
+    if getattr(args, "claim_file", None):
+        incoming = json.loads(args.claim_file.read_text())
+        if incoming.get("synthetic") or incoming.get("source_type","VENDOR") != "VENDOR":
+            raise ValueError("incoming claims must be vendor records")
+        if not re.fullmatch(r"[A-Z0-9][A-Z0-9.-]{0,19}", incoming["ticker"]):
+            raise ValueError("invalid vendor ticker")
+        if incoming["event_type"] != "CASH_DISTRIBUTION":
+            raise ValueError("US claim verification currently supports cash distributions")
+        claim = casemod.case_to_claim(incoming)
+        claim.strict_temporal = True
+    elif args.case:
         cs = casemod.load(CASES)
         match = [c for c in cs if c["case_id"] == args.case]
         if not match:
@@ -550,23 +562,54 @@ def cmd_run(args):
         if claim is None:
             print("no claim:", info)
             return
+    if (not claim.case_id or Path(claim.case_id).name != claim.case_id
+            or claim.case_id in (".", "..")):
+        raise ValueError("case ID must be a single filename component")
     r = make_router(ROOT, args.mode)
-    journal = RUNS / "single" / "escalations.sqlite"
+    journal = getattr(args,"decisions_db",None) or RUNS / "single" / "escalations.sqlite"
     key = claim_key(claim)
     previous = read_current(journal, key)
     expected_revision = previous["coordination"]["revision"] if previous else 0
-    learn = not args.no_learn and client is None and not has_escalation(journal, claim)
-    res = r.run(claim, args.route, learn=learn)
+    learn = not getattr(args,"prepare_review",False) and not args.no_learn and client is None and not has_escalation(journal, claim)
+    inputs = {}
+    if getattr(args,"monitor_root",None):
+        from d2d.us_monitor import captured_documents
+        inputs["captured"] = captured_documents(args.monitor_root,claim)
+    retired = retired_sources(journal)
+    if retired:
+        inputs["retired"] = retired
+    res = r.run(claim,args.route,learn=learn,**inputs)
     payload = res.to_dict()
     shadow = None
-    if client is not None:
+    operational = bool(getattr(args,"claim_file",None))
+    if client is not None or operational:
         from d2d.ai.shadow import run_shadow
         from d2d.hybrid.experiment import rule_extractions
+        priority = [entry["doc_id"] for entry in res.diagnostics.get("competing_dividend_candidates",[])]
+        from d2d.review_policy import matches
+        policies = matches(Path(journal).parent / "review-policy.sqlite",res.documents) if operational else []
+        priority.extend(p["doc_id"] for p in policies)
         shadow = run_shadow(claim, res.security, res.documents, rule_extractions(res),
-                            production_status=res.status.value, client=client,
-                            enabled=True, audit_sample=True)
-    publish(journal, claim, payload, shadow, expected_revision)
-    out = RUNS / "single" / f"{claim.case_id}__{args.route}.json"
+                            production_status=res.status.value, client=client, priority_ids=priority,
+                            enabled=client is not None, audit_sample=not operational)
+        shadow["routing_policies"] = policies
+        shadow["required_review"] = operational and bool(
+            {"multiple_amounts","competing_dividend_candidates","verifier_event_ambiguity"}
+            .intersection(shadow["gap"]["reasons"]))
+    review = None
+    if getattr(args,"prepare_review",False):
+        from d2d.decision_ops import review_packet
+        print(to_json(review_packet(previous,payload,claim)))
+        return
+    if getattr(args, "signed_review", None):
+        from d2d.decision_ops import review_packet, signed_review
+        review = signed_review(journal, json.loads(args.signed_review.read_text()), payload["documents"])
+        if review["recheck_sha256"] != review_packet(previous,payload,claim)["recheck_sha256"]:
+            raise ValueError("claim, proposed terms or evidence changed after review")
+        if review["claim_key"] != key:
+            raise ValueError("reviewed claim differs from the rechecked claim")
+    publish(journal, claim, payload, shadow, expected_revision, review=review)
+    out = Path(journal).parent / f"{claim.case_id}__{args.route}.json"
     payload = export_current(journal, key, out)
     current = payload["coordination"]
     summary = {"case_id": payload["case_id"], "status": current["status"],
@@ -589,6 +632,27 @@ def cmd_run(args):
             print(f"  {e['field_name']:22s} {str(e['value']):14s} {e['method']:11s} {e['extractor']}")
             print(f"      {e['quote'][:180]}")
     print(f"\nwrote {out}")
+    return summary
+
+
+def cmd_decision_ops(args):
+    from d2d.decision_ops import dashboard, import_observations, operate, overview, sync_official_versions, sync_reconciliation, ticket_action
+
+    if args.action == "ticket":
+        return print(to_json(ticket_action(args.db,json.loads(args.submission.read_text()))))
+    if args.action == "import-history":
+        return print(to_json(import_observations(args.db,args.directory)))
+    if args.action == "dashboard":
+        return dashboard(args.db,args.port)
+    if args.action == "current":
+        return print(to_json(overview(args.db)))
+    if args.action == "sync-reconciliation":
+        return print(to_json(sync_reconciliation(args.db,args.events_db,args.vendor,args.official)))
+    if args.action == "sync-official":
+        return print(to_json(sync_official_versions(args.db,args.events_db)))
+
+    print(to_json(operate(args.db, args.action, **{k: getattr(args, k, None)
+                  for k in ("key", "consumer", "revision", "digest", "change")})))
 
 
 def cmd_current_decision(args):
@@ -1151,23 +1215,50 @@ def cmd_discover_us_dividends(args):
     print(to_json(report))
 
 
+def cmd_monitor(args):
+    from d2d.us_monitor import command
+    from types import SimpleNamespace
+    from contextlib import redirect_stdout
+    from io import StringIO
+
+    model = None
+    if args.live_model:
+        from d2d.ai.shared_client import SharedClient
+        model = SharedClient(args.root / "model-ledger.sqlite",_configured_model(args.model_env),
+                             args.total_model_calls,args.total_model_tokens)
+
+    def investigate(path, journal):
+        with redirect_stdout(StringIO()):
+            return cmd_run(SimpleNamespace(claim_file=path, decisions_db=journal, monitor_root=args.root, case=None,
+                                           live_model=bool(model), model_client=model, mode="live", no_learn=True, route=CANDIDATE))
+    def prepare(path,journal):
+        with redirect_stdout(StringIO()) as output:
+            cmd_run(SimpleNamespace(claim_file=path,decisions_db=journal,monitor_root=args.root,case=None,
+                                    live_model=False,mode="replay",no_learn=True,route=CANDIDATE,prepare_review=True))
+        return json.loads(output.getvalue())
+
+    command(args, model, investigate, prepare)
+
+
 def cmd_us_batch(args):
     import sqlite3
     from d2d import us_batch
 
     try:
         work = None
+        model = _configured_model(args.model_env) if getattr(args, "live_model", False) else None
         if args.action == "init":
             tickers = args.ticker + (args.universe.read_text().split() if args.universe else [])
             us_batch.initialize(args.db, tickers, args.start, args.end,
                                 args.cache or [ROOT / "data" / "snapshots"],
                                 manifests=[json.loads(path.read_text()) for path in args.discovery],
-                                issuer_registry=args.issuer_registry, simulate_model=args.simulate_model)
+                                issuer_registry=args.issuer_registry, simulate_model=args.simulate_model,
+                                live_model_id=model.model_id if model else None)
         elif args.action == "run":
             work = us_batch.run(args.db, max_jobs=args.max_jobs, max_seconds=args.max_seconds,
                                total_model_calls=args.total_model_calls,
                                total_model_tokens=args.total_model_tokens,
-                               retry_snapshots=args.retry_snapshots)
+                               retry_snapshots=args.retry_snapshots, model_client=model)
         result = us_batch.report(args.db)
         if work is not None:
             result["work_slice"] = work
@@ -1197,6 +1288,11 @@ def main():
     p = sub.add_parser("eval"); p.set_defaults(fn=cmd_eval)
 
     p = sub.add_parser("run")
+    p.add_argument("--decisions-db", type=Path, help="operational claim journal")
+    p.add_argument("--claim-file", type=Path, help="vendor record in case JSON format")
+    p.add_argument("--monitor-root",type=Path,help="include hash-checked issuer captures from this monitor")
+    p.add_argument("--prepare-review", action="store_true", help="emit the exact recheck packet for a frozen claim")
+    p.add_argument("--signed-review", type=Path, help="enrolled local reviewer decision on this recheck")
     p.add_argument("--ticker", default="AAPL"); p.add_argument("--case")
     p.add_argument("--as-of", default="2026-11-28")
     p.add_argument("--route", default=CANDIDATE, choices=[BASELINE, CANDIDATE])
@@ -1206,6 +1302,29 @@ def main():
     p.add_argument("--model-env", type=Path, help="private CA Evidence model settings file")
     p.set_defaults(fn=cmd_run)
 
+    p = sub.add_parser("decision-ops", help="inspect versions, handle source changes and acknowledge delivery")
+    p.add_argument("--db", type=Path, default=RUNS / "single" / "escalations.sqlite")
+    ops = p.add_subparsers(dest="action", required=True)
+    ops.add_parser("ticket").add_argument("submission",type=Path)
+    ops.add_parser("import-history").add_argument("--directory", type=Path, required=True)
+    ops.add_parser("current")
+    ops.add_parser("dashboard").add_argument("--port", type=int, default=8765)
+    ops.add_parser("sync-official").add_argument("--events-db", type=Path, required=True)
+    recon = ops.add_parser("sync-reconciliation")
+    for flag in ("vendor","official"):
+        recon.add_argument("--"+flag,required=True)
+    recon.add_argument("--events-db",type=Path,required=True)
+    ops.add_parser("history").add_argument("--claim-key", dest="key", required=True)
+    ops.add_parser("changes").add_argument("--consumer", required=True)
+    ack = ops.add_parser("ack")
+    ack.add_argument("--consumer", required=True)
+    ack.add_argument("--claim-key", dest="key", required=True)
+    ack.add_argument("--revision", type=int, required=True)
+    ops.add_parser("impact").add_argument("--sha256", dest="digest", required=True)
+    correction = ops.add_parser("source-change")
+    correction.add_argument("--sha256", dest="digest", required=True)
+    correction.add_argument("--change-id", dest="change", required=True)
+    p.set_defaults(fn=cmd_decision_ops)
     p = sub.add_parser("current-decision", help="read the latest committed single-claim decision")
     p.add_argument("--claim-key", required=True)
     p.add_argument("--db", type=Path, default=RUNS / "single" / "escalations.sqlite")
@@ -1331,6 +1450,53 @@ def main():
     p.add_argument("--max-ir-links", type=int, default=5)
     p.set_defaults(fn=cmd_discover_us_dividends)
 
+    from d2d.review_policy import transition
+    p = sub.add_parser("review-policy",help="propose, activate or retire a scoped AI review rule")
+    p.add_argument("--db",type=Path,required=True)
+    p.add_argument("action",choices=["propose","activate","retire"])
+    p.add_argument("submission",type=Path)
+    p.set_defaults(fn=lambda a: print(to_json(transition(a.db,a.action,json.loads(a.submission.read_text())))))
+
+    from d2d.forward_coverage import command as coverage_command
+    p = sub.add_parser("us-coverage", help="sign independent window answers and score disclosure discovery")
+    p.add_argument("--db",type=Path,required=True)
+    p.add_argument("--cohort",type=Path,default=ROOT/"implementation_handoff/us_forward_discovery/cohort.json")
+    actions = p.add_subparsers(dest="action",required=True)
+    sign = actions.add_parser("sign")
+    sign.add_argument("--issuer-registry",type=Path)
+    sign.add_argument("--answer",type=Path,required=True)
+    sign.add_argument("--cache",type=Path,required=True)
+    score = actions.add_parser("score")
+    score.add_argument("--batch",type=Path,action="append",required=True)
+    p.set_defaults(fn=coverage_command)
+
+    from d2d.us_monitor import inspect_queue
+    p = sub.add_parser("monitor-queue",help="inspect monitoring progress or retry an exhausted window")
+    p.add_argument("--root",type=Path,required=True)
+    ops = p.add_subparsers(dest="action",required=True)
+    ops.add_parser("status")
+    retry = ops.add_parser("retry")
+    for key in ("ticker","day","reason"):
+        retry.add_argument("--"+key,required=True)
+    p.set_defaults(fn=lambda a: print(to_json(inspect_queue(a))))
+    from datetime import date
+    p = sub.add_parser("us-monitor", help="poll completed US disclosure windows and queue official candidates")
+    p.add_argument("--root", type=Path, required=True)
+    p.add_argument("--decisions-db", type=Path, help="synchronize signed corrections to the operational journal")
+    p.add_argument("--universe", type=Path, required=True)
+    p.add_argument("--start", type=date.fromisoformat, required=True)
+    p.add_argument("--through", type=date.fromisoformat)
+    p.add_argument("--max-jobs", type=int, default=10)
+    p.add_argument("--cohort", type=Path, help="registered issuer CIKs for independent SEC lookup")
+    p.add_argument("--reconcile",nargs=2,metavar=("VENDOR_ID","OFFICIAL_ID"),help="registered sources to reconcile each cycle")
+    p.add_argument("--vendor-inbox", type=Path, help="trusted directory of normalized vendor claim JSON")
+    p.add_argument("--interval", type=int, help="seconds between work slices; omit for a single slice")
+    p.add_argument("--issuer-registry", type=Path, help="issuer homepages approved for same-host polling")
+    p.add_argument("--live-model", action="store_true")
+    p.add_argument("--model-env", type=Path)
+    p.add_argument("--total-model-calls", type=int, default=0)
+    p.add_argument("--total-model-tokens", type=int, default=0)
+    p.set_defaults(fn=cmd_monitor)
     p = sub.add_parser("us-batch", help="resume an offline US dividend research batch")
     p.add_argument("--db", type=Path, required=True)
     actions = p.add_subparsers(dest="action", required=True)
@@ -1342,12 +1508,17 @@ def main():
     init.add_argument("--cache", type=Path, action="append", help="repeat for additional pinned snapshot roots")
     init.add_argument("--discovery", type=Path, action="append", default=[], help="same-window replay manifest")
     init.add_argument("--issuer-registry", type=Path)
-    init.add_argument("--simulate-model", action="store_true")
+    model_mode = init.add_mutually_exclusive_group()
+    model_mode.add_argument("--simulate-model", action="store_true")
+    model_mode.add_argument("--live-model", action="store_true")
+    init.add_argument("--model-env", type=Path)
     run = actions.add_parser("run")
     run.add_argument("--max-jobs", type=int, default=30)
     run.add_argument("--max-seconds", type=float, default=30)
     run.add_argument("--total-model-calls", type=int)
     run.add_argument("--total-model-tokens", type=int)
+    run.add_argument("--live-model", action="store_true")
+    run.add_argument("--model-env", type=Path)
     run.add_argument("--retry-snapshots", action="store_true")
     actions.add_parser("report")
     p.set_defaults(fn=cmd_us_batch)

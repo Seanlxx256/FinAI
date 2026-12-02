@@ -239,6 +239,12 @@ def request_model(client, system, user, max_out, budget, ledger):
         except Exception as exc:
             resp = ModelResponse(error=f"client_exception:{type(exc).__name__}",
                                  latency_ms=int((time.monotonic() - started) * 1000))
+        if resp.cached:
+            budget.cancel(res)
+            budget.requests -= 1
+            ledger.model(input_tokens=0,output_tokens=0,usage_known=True,model_id=resp.model_id,
+                         cached=True,simulated=resp.simulated)
+            return resp,calls
         if resp.skipped:
             budget.cancel(res)
             budget.requests -= 1

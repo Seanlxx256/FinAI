@@ -184,6 +184,7 @@ class ModelResponse:
     # Distinct from a call that was made and failed: it must not consume budget or
     # appear as spend in the cost ledger.
     skipped: bool = False
+    cached: bool = False
     retryable: bool = False
     error_kind: str = ""
 

@@ -4,6 +4,7 @@ from collections import Counter
 from dataclasses import asdict
 from datetime import date
 from pathlib import Path
+import re
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, build_opener
 
@@ -29,13 +30,15 @@ def live_sec_fetcher(cache_dir, recorder):
                    allowed_hosts={"www.sec.gov", "data.sec.gov"}, content_parse=True)
 
 
-def _links(fetcher, entry, start, end, limit):
+def _links(fetcher, entry, start, end, limit, *, approved_live=False):
     """Inspect approved, already captured IR pages. Link dates are hints."""
     result = {"scope": "replay of configured IR homepage, same-host links only", "complete": False}
     home = entry.get("ir_home")
     if not home:
         return [], {**result, "status": "not_configured"}
-    if fetcher.mode != "replay":
+    if approved_live:
+        result["scope"] = "approved IR homepage and ranked same-host releases"
+    if fetcher.mode != "replay" and not approved_live:
         return [], {**result, "status": "requires_historical_snapshot_replay"}
     home_doc = fetcher.fetch(home, source_type=SourceType.ISSUER, step="official_ir_home")
     if not home_doc.ok or not home_doc.snapshot_path:
@@ -78,7 +81,7 @@ def _candidate(doc):
 
 
 def discover(fetcher, tickers, start, end, *, issuer_registry=None,
-             max_filings=10, max_docs=3, max_ir_links=5, sec_adapter=None):
+             max_filings=10, max_docs=3, max_ir_links=5, sec_adapter=None, ir_fetcher=None, registered_ciks=None, max_archive_pages=0):
     if start > end:
         raise ValueError("discovery start must be on or before end")
     if min(max_filings, max_docs, max_ir_links) < 1:
@@ -88,7 +91,8 @@ def discover(fetcher, tickers, start, end, *, issuer_registry=None,
     reports = []
     for ticker in dict.fromkeys(ticker.upper() for ticker in tickers):
         ticker_attempt_start = len(fetcher.recorder.attempts)
-        match, _ = sec.resolve(ticker)
+        known = (registered_ciks or {}).get(ticker)
+        match = {"cik_str":int(known)} if known else sec.resolve(ticker)[0]
         docs = []
         coverage = {"scope": "EDGAR recent current reports and selected exhibits", "complete": False}
         if not match:
@@ -96,10 +100,36 @@ def discover(fetcher, tickers, start, end, *, issuer_registry=None,
         else:
             cik = int(match["cik_str"])
             sub, _ = sec.submissions(cik)
+            if known:
+                coverage.update(identity_source="registered_cohort",cik=str(cik))
             if not sub:
                 coverage["status"] = "submissions_unavailable"
+            elif known and str(sub.get("cik","")).lstrip("0") != str(cik):
+                coverage["status"] = "registered_identity_mismatch"
             else:
                 recent = sec._recent(sub)
+                if max_archive_pages:
+                    segments = [segment for segment in sub["filings"].get("files",[])
+                                if segment.get("filingFrom","") <= end.isoformat() and
+                                segment.get("filingTo","9999") >= start.isoformat()]
+                    gaps = []
+                    seen = {f["accessionNumber"] for f in recent}
+                    for segment in segments[:max_archive_pages]:
+                        name = segment.get("name","")
+                        if not re.fullmatch(rf"CIK{cik:010d}-submissions-[0-9]+\.json",name):
+                            gaps.append("invalid_archive_name")
+                            continue
+                        page,_ = fetcher.fetch_json("https://data.sec.gov/submissions/"+name,
+                                                    source_type=SourceType.REGULATOR,step="sec_submissions_archive")
+                        if not isinstance(page,dict) or not isinstance(page.get("form"),list):
+                            gaps.append(name)
+                            continue
+                        for filing in sec._recent({"filings":{"recent":page}}):
+                            if filing["accessionNumber"] not in seen:
+                                recent.append(filing)
+                                seen.add(filing["accessionNumber"])
+                    coverage.update(archive_pages_selected=len(segments),archive_page_gaps=gaps,
+                                    archive_page_limit_reached=len(segments)>max_archive_pages)
                 dated = [(date.fromisoformat(filing["filingDate"]), filing)
                          for filing in recent if filing.get("filingDate")]
                 chosen = sorted(((day, filing) for day, filing in dated
@@ -114,7 +144,8 @@ def discover(fetcher, tickers, start, end, *, issuer_registry=None,
                                 budget_limited=len(chosen) > max_filings, max_documents_per_filing=max_docs)
                 for _, filing in chosen[:max_filings]:
                     docs.extend(sec.filing_documents(cik, filing, exhibits=True, max_docs=max_docs))
-        ir_docs, ir = _links(fetcher, registry.get(ticker, {}), start, end, max_ir_links)
+        ir_docs, ir = _links(ir_fetcher or fetcher, registry.get(ticker, {}), start, end, max_ir_links,
+                             approved_live=ir_fetcher is not None)
         unique_docs = {doc.doc_id: doc for doc in docs + ir_docs if doc.doc_id}
         candidates = []
         for doc in unique_docs.values():

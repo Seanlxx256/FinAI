@@ -31,7 +31,7 @@ from .us_store import _json
 
 _OUTPUT_LIMIT = 512
 _POLICY_VERSION = "us-batch-2"
-_REPLAY_MANIFEST_MODES = {"replay", "holdout-sec-snapshot", "holdout-evaluation-replay"}
+_REPLAY_MANIFEST_MODES = {"replay", "monitor-capture", "holdout-sec-snapshot", "holdout-evaluation-replay"}
 _VERSIONS = [_POLICY_VERSION, PARSER_VERSION, CHUNK_SELECTION_VERSION,
              REFERENCE_PROMPT_VERSION, REFERENCE_SCHEMA_VERSION]
 
@@ -204,7 +204,9 @@ def _connect(path, *, writer=False, create=False):
 
 
 def initialize(path, tickers, start, end, caches, *, manifests=(), issuer_registry=None,
-               simulate_model=False):
+               simulate_model=False, live_model_id=None):
+    if simulate_model and live_model_id:
+        raise ValueError("choose a simulated or live model")
     start, end = date.fromisoformat(start), date.fromisoformat(end)
     tickers = sorted({ticker.strip().upper() for ticker in tickers if ticker.strip()})
     if not tickers or start > end:
@@ -227,6 +229,7 @@ def initialize(path, tickers, start, end, caches, *, manifests=(), issuer_regist
     config = _json({"start": start.isoformat(), "end": end.isoformat(), "caches": caches,
                     "registry": load_registry(issuer_registry) if issuer_registry else {},
                     "simulate_model": simulate_model, "versions": _VERSIONS,
+                    **({"live_model_id": live_model_id} if live_model_id else {}),
                     "discovery_limits": _DISCOVERY_LIMITS})
     seeds = [(ticker, _json(supplied[ticker]) if ticker in supplied else None) for ticker in tickers]
     with _connect(path, writer=True, create=True) as db, db:
@@ -241,7 +244,7 @@ def initialize(path, tickers, start, end, caches, *, manifests=(), issuer_regist
         batch_audit.append(db, "batch_initialized", config_sha256=batch_audit.digest(json.loads(config)),
                            universe=tickers, seeds_sha256=batch_audit.digest(seeds),
                            manifest_seed_count=len(supplied), versions=_VERSIONS,
-                           real_model_allowed=False, network_allowed=False)
+                           real_model_allowed=bool(live_model_id), network_allowed=bool(live_model_id))
 
 
 def _stage_discovery(db, row, result, config, elapsed_ms):
@@ -391,22 +394,24 @@ def _model_route(digest, result, prepared):
     return None
 
 
-def _stage_document(db, digest, result, prepared, simulate, elapsed_ms):
+def _stage_document(db, digest, result, prepared, enable_model, elapsed_ms, *, live=False):
     decision = "snapshot_unavailable"
     if prepared is not None:
         result["model_route"] = _model_route(digest, result, prepared)
         decision = result["model_route"] or ("no_usable_references" if not prepared.sources else "rule_only")
-        if simulate and result["model_route"]:
+        if enable_model and result["model_route"]:
             bundle = {"system": prepared.system, "user": prepared.user,
                       "sources": list(prepared.sources.values())}
+            prompt = prepared.system + prepared.user
+            estimate = len(prompt.encode("utf-8")) + 128 if live else estimate_tokens(prompt)
             db.execute("INSERT INTO model(digest,prepared,estimated_input,priority) VALUES (?,?,?,?)",
-                       (digest, _json(bundle), estimate_tokens(prepared.system + prepared.user),
+                       (digest, _json(bundle), estimate,
                         _MODEL_ROUTES.index(result["model_route"])))
     db.execute("UPDATE document SET status=?,result=?,elapsed_ms=? WHERE digest=?",
                ("done" if prepared is not None else "snapshot_unavailable", _json(result), elapsed_ms, digest))
     batch_audit.append(db, "document_recorded", digest=digest, decision=decision,
                        snapshot_attempts=result["snapshot_attempts"], result_sha256=batch_audit.digest(result),
-                       model_enqueued=bool(prepared is not None and simulate and result["model_route"]))
+                       model_enqueued=bool(prepared is not None and enable_model and result["model_route"]))
 
 
 def _fixture_model(bundle, timeout):
@@ -425,7 +430,26 @@ def _fixture_model(bundle, timeout):
             "errors": errors, "events": events}
 
 
-def _run_one_model(db, limits, deadline):
+def _live_model(bundle, client, timeout):
+    response = client.complete(system=bundle["system"], user=bundle["user"],
+                               max_output_tokens=_OUTPUT_LIMIT, timeout=timeout)
+    if response.skipped:
+        return {"deferred":response.error_kind or "model_unavailable"}
+    if not response.ok:
+        raise OSError(response.error_kind or "provider_error")
+    sources = {(source["paragraph_id"],) if "paragraph_id" in source else
+               (source["table_id"], source["row_id"]): (source, context, table)
+               for source, context, table in bundle["sources"]}
+    if response.finish_reason != "stop":
+        valid, errors, events = False, ["incomplete_model_response"], []
+    else:
+        valid, errors, events = resolve_reference_output(response.text, sources)
+    return {"model_id": response.model_id, "usage_basis": "cached" if response.cached else "reported" if response.usage_known else "reserved",
+            "input_tokens": response.input_tokens, "output_tokens": response.output_tokens,
+            "schema_ok": valid, "errors": errors, "events": events}
+
+
+def _run_one_model(db, limits, deadline, client=None):
     spent = db.execute("SELECT count(*),coalesce(sum(charge),0) FROM model WHERE status!='pending'").fetchone()
     if spent[0] >= limits[0]:
         return "model_call_budget" if db.execute(
@@ -448,21 +472,27 @@ def _run_one_model(db, limits, deadline):
                    (charge, row["digest"]))
         batch_audit.append(db, "model_reserved", actor="scheduler", digest=row["digest"],
                            charge=charge, estimated_input=row["estimated_input"], output_limit=_OUTPUT_LIMIT,
-                           prompt_sha256=batch_audit.digest(bundle), provider="fixture")
+                           prompt_sha256=batch_audit.digest(bundle), provider=client.model_id if client else "fixture")
     try:
-        result = _fixture_model(bundle, max(0, deadline - time.monotonic()))
+        timeout = max(0, deadline - time.monotonic())
+        result = _live_model(bundle, client, timeout) if client else _fixture_model(bundle, timeout)
     except OSError as exc:
         with db:
             db.execute("UPDATE model SET status='uncertain',prepared=NULL WHERE digest=?", (row["digest"],))
             batch_audit.append(db, "model_uncertain", actor="scheduler", digest=row["digest"],
                                charge=charge, reason=type(exc).__name__)
         return "worked"
+    if result.get("deferred"):
+        with db:
+            db.execute("UPDATE model SET status='pending',charge=0 WHERE digest=?",(row["digest"],))
+            batch_audit.append(db,"model_deferred",actor="scheduler",digest=row["digest"],reason=result["deferred"])
+        return result["deferred"]
     with db:
         db.execute("""UPDATE model SET status='done',prepared=NULL,charge=?,result=?,elapsed_ms=?
                       WHERE digest=?""",
-                   (result["input_tokens"] + result["output_tokens"], _json(result),
+                   (charge if result["usage_basis"] == "reserved" else result["input_tokens"] + result["output_tokens"], _json(result),
                     round((time.monotonic() - start) * 1000), row["digest"]))
-        batch_audit.append(db, "model_recorded", actor="fixture_model", digest=row["digest"],
+        batch_audit.append(db, "model_recorded", actor="live_model" if client else "fixture_model", digest=row["digest"],
                            result_sha256=batch_audit.digest(result), usage_basis=result["usage_basis"],
                            input_tokens=result["input_tokens"], output_tokens=result["output_tokens"],
                            schema_ok=result["schema_ok"])
@@ -470,7 +500,7 @@ def _run_one_model(db, limits, deadline):
 
 
 def run(path, *, max_jobs=30, max_seconds=30, total_model_calls=None,
-        total_model_tokens=None, retry_snapshots=False):
+        total_model_tokens=None, retry_snapshots=False, model_client=None, slice_model_ceiling=None):
     if not 1 <= max_jobs or not 0 < max_seconds < float("inf"):
         raise ValueError("work slice limits must be positive and finite")
     start = time.monotonic()
@@ -487,8 +517,11 @@ def run(path, *, max_jobs=30, max_seconds=30, total_model_calls=None,
                        zip(current, (total_model_calls, total_model_tokens)))
         if any(new < old for old, new in zip(current, limits)):
             raise ValueError("total model budgets can only increase")
-        if any(limits) and not config["simulate_model"]:
-            raise ValueError("model budgets require a batch initialized with --simulate-model")
+        live_id = config.get("live_model_id")
+        if live_id != getattr(model_client, "model_id", None):
+            raise ValueError("run the batch with the model selected at initialization")
+        if any(limits) and not (config["simulate_model"] or live_id):
+            raise ValueError("model budgets require an enabled batch model")
         with db:
             db.execute("UPDATE batch SET model_calls=?, model_tokens=?", limits)
             batch_audit.append(db, "slice_started", actor="scheduler", max_jobs=max_jobs, max_seconds=max_seconds,
@@ -501,6 +534,10 @@ def run(path, *, max_jobs=30, max_seconds=30, total_model_calls=None,
             if retry_snapshots:
                 count = db.execute("UPDATE document SET status='pending' WHERE status='snapshot_unavailable'").rowcount
                 batch_audit.append(db, "snapshots_requeued", actor="scheduler", documents=count)
+        if slice_model_ceiling is not None:
+            limits = tuple(min(local,shared) for local,shared in zip(limits,slice_model_ceiling))
+            with db:
+                batch_audit.append(db,"shared_budget_applied",actor="scheduler",calls=limits[0],tokens=limits[1])
         recorder = Recorder(_POLICY_VERSION)
         fetchers = [_PinnedCache(cache, recorder, mode="replay", content_parse=True)
                     for cache in config["caches"]]
@@ -539,11 +576,11 @@ def run(path, *, max_jobs=30, max_seconds=30, total_model_calls=None,
             if row is not None:
                 result, prepared = _read_document(db, row["digest"], fetchers)
                 with db:
-                    _stage_document(db, row["digest"], result, prepared, config["simulate_model"],
-                                    round((time.monotonic() - started) * 1000))
+                    _stage_document(db, row["digest"], result, prepared, config["simulate_model"] or live_id,
+                                    round((time.monotonic() - started) * 1000), live=bool(live_id))
                 done["document"] += 1
                 continue
-            reason = _run_one_model(db, limits, deadline)
+            reason = _run_one_model(db, limits, deadline, model_client) if model_client else _run_one_model(db, limits, deadline)
             if reason != "worked":
                 break
             done["model"] += 1
@@ -576,10 +613,16 @@ def report(path):
         for row in db.execute("SELECT digest,status,estimated_input,charge,result,elapsed_ms FROM model ORDER BY digest"):
             models.append({**dict(row), "result": json.loads(row["result"]) if row["result"] else None})
         usage = Counter()
+        reported = Counter()
+        live = bool(json.loads(batch["config"]).get("live_model_id"))
         for row in models:
             if row["status"] == "done":
-                usage.update({key: row["result"][key] for key in ("input_tokens", "output_tokens")})
-        return {"mode": "offline_replay", "real_model_calls": 0, "config": json.loads(batch["config"]),
+                if row["result"]["usage_basis"] == "reserved":
+                    continue
+                counter = reported if live else usage
+                counter.update({key: row["result"][key] for key in ("input_tokens", "output_tokens")})
+        return {"mode": "pinned_sources_live_model" if live else "offline_replay",
+                "real_model_calls": sum(row["status"] == "done" and row["result"]["usage_basis"]!="cached" for row in models) if live else 0, "config": json.loads(batch["config"]),
                 "audit": _verified_audit(db, json.loads(batch["config"])),
                 "summary": {
                     "securities": len(coverage),
@@ -592,6 +635,8 @@ def report(path):
                                                  if d["status"] == "done" and d["result"]["model_route"])),
                     "model_jobs": dict(Counter(row["status"] for row in models)),
                     "simulated_usage": dict(usage),
+                    **({"reported_usage": dict(reported), "uncertain_model_jobs": sum(
+                        row["status"] in ("in_flight", "uncertain") for row in models)} if live else {}),
                     "model_budget": {"total_calls": batch["model_calls"], "total_tokens": batch["model_tokens"],
                                      "reserved_or_spent_calls": sum(row["status"] != "pending" for row in models),
                                      "reserved_or_spent_tokens": sum(row["charge"] for row in models)},

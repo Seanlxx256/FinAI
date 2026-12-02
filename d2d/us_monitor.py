@@ -1,0 +1,332 @@
+"""Single-worker durable polling of US disclosure windows."""
+from contextlib import closing
+from datetime import date, datetime, timedelta
+import fcntl
+import json
+from pathlib import Path
+import sqlite3
+import time
+from zoneinfo import ZoneInfo
+
+from .net import Fetcher, Recorder
+from urllib.parse import urlsplit
+from urllib.request import build_opener
+from .us_discovery import _NoRedirect
+from .sources.issuer import load_registry
+from .us_discovery import discover, live_sec_fetcher
+from . import us_batch
+from .us_review import enqueue_discovery, setup
+from .us_store import connect, _json
+
+_SCHEMA = """
+CREATE TABLE IF NOT EXISTS watch(ticker TEXT PRIMARY KEY, next_day TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS job(ticker TEXT, day TEXT, state TEXT NOT NULL DEFAULT 'pending',
+ tries INTEGER NOT NULL DEFAULT 0, due REAL NOT NULL DEFAULT 0, PRIMARY KEY(ticker,day));
+CREATE TABLE IF NOT EXISTS research_slice(batch TEXT PRIMARY KEY,at REAL,error TEXT);
+CREATE TABLE IF NOT EXISTS research(ticker TEXT, day TEXT, number INTEGER, batch TEXT UNIQUE,
+ state TEXT NOT NULL, PRIMARY KEY(ticker,day,number));
+CREATE TABLE IF NOT EXISTS attempt(ticker TEXT, day TEXT, number INTEGER, started REAL NOT NULL,
+ finished REAL, report TEXT, cache TEXT, PRIMARY KEY(ticker,day,number));
+"""
+
+
+def tick(root, tickers, start, *, through=None, max_jobs=10, registry=None, model=None, model_calls=0, model_tokens=0, registry_path=None, registered_ciks=None):
+    root = Path(root).resolve()
+    root.mkdir(parents=True, exist_ok=True)
+    yesterday = datetime.now(ZoneInfo("America/New_York")).date() - timedelta(days=1)
+    end = through or yesterday
+    if max_jobs < 1 or start > end or end > yesterday or not tickers:
+        raise ValueError("provide a nonempty universe and completed US calendar days")
+    with (root / "worker.lock").open("a") as lock, closing(sqlite3.connect(root / "monitor.sqlite")) as db:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        db.executescript(_SCHEMA)
+        with db:
+            db.execute("CREATE TABLE IF NOT EXISTS settings(id INTEGER PRIMARY KEY,model TEXT)")
+            desired_model = model.model_id if model else ""
+            db.execute("INSERT OR IGNORE INTO settings VALUES (1,?)",(desired_model,))
+            if db.execute("SELECT model FROM settings WHERE id=1").fetchone()[0] != desired_model:
+                raise ValueError("monitor model changed; use a separate root")
+            for ticker in sorted(set(tickers)):
+                db.execute("INSERT OR IGNORE INTO watch VALUES (?,?)", (ticker, start.isoformat()))
+                cursor = date.fromisoformat(db.execute("SELECT next_day FROM watch WHERE ticker=?", (ticker,)).fetchone()[0])
+                while cursor <= end:
+                    db.execute("INSERT OR IGNORE INTO job(ticker,day) VALUES (?,?)", (ticker,cursor.isoformat()))
+                    cursor += timedelta(days=1)
+                db.execute("UPDATE watch SET next_day=? WHERE ticker=?", (cursor.isoformat(),ticker))
+            # A released OS lock proves the former worker exited. A GET may be safely retried.
+            db.execute("UPDATE attempt SET finished=?,report=? WHERE finished IS NULL",
+                       (time.time(),_json({"reason":"worker_interrupted"})))
+            db.execute("UPDATE job SET state=CASE WHEN tries>=3 THEN 'needs_review' ELSE 'pending' END WHERE state='running'")
+        for _ in range(max_jobs):
+            row = db.execute("""SELECT ticker,day,tries FROM job WHERE state='pending' AND due<=?
+                              ORDER BY tries,day,ticker LIMIT 1""", (time.time(),)).fetchone()
+            if not row:
+                break
+            ticker,day,tries = row
+            number = tries+1
+            cache = root / "captures" / day / str(number) / ticker / "snapshots"
+            with db:
+                db.execute("UPDATE job SET tries=?,state='running' WHERE ticker=? AND day=?", (number,ticker,day))
+                db.execute("INSERT INTO attempt(ticker,day,number,started,cache) VALUES (?,?,?,?,?)",
+                           (ticker,day,number,time.time(),str(cache)))
+            try:
+                recorder = Recorder("us-monitor")
+                entry = (registry or {}).get(ticker, {})
+                ir_fetcher = None
+                if entry.get("ir_home"):
+                    home = urlsplit(entry["ir_home"])
+                    if home.scheme != "https" or not home.hostname:
+                        raise ValueError("approved issuer homepage must use HTTPS")
+                    ir_fetcher = Fetcher(cache,recorder,opener=build_opener(_NoRedirect()).open,
+                                         allowed_hosts={home.hostname},content_parse=True)
+                captured = discover(live_sec_fetcher(cache, recorder), [ticker],
+                                    date.fromisoformat(day)-timedelta(days=1), date.fromisoformat(day),
+                                    issuer_registry=registry, ir_fetcher=ir_fetcher, registered_ciks=registered_ciks, max_archive_pages=4)
+                result = captured["securities"][0]
+                with connect(root / "events.sqlite") as store:
+                    setup(store)
+                    queued = enqueue_discovery(store, captured)
+                if queued["queued"] and db.execute("SELECT 1 FROM sqlite_master WHERE name='intake'").fetchone():
+                    # Newly captured evidence wakes exhausted claims for this issuer.
+                    with db:
+                        db.execute("""UPDATE intake SET status='pending',due=0,tries=0 WHERE
+                                      status='needs_evidence' AND json_valid(body)
+                                      AND json_extract(CAST(body AS TEXT),'$.ticker')=?""",(ticker,))
+                sec = result["sec"]
+                gaps = (sec["status"] != "examined" or sec.get("budget_limited") or sec.get("start_precedes_recent")
+                        or sec.get("archive_page_gaps") or sec.get("archive_page_limit_reached")
+                        or (ir_fetcher and result["ir"].get("status") == "home_unavailable")
+                        or result["ir"].get("budget_limited")
+                        or any(a["outcome"] not in ("OK","CACHED") for a in result["attempts"]))
+                report = {"discovery":captured, "review_queue":queued}
+                if captured["candidate_count"]:
+                    batch = cache.parent / "research.sqlite"
+                    us_batch.initialize(batch,[ticker],captured["start"],captured["end"],[cache],
+                                        manifests=[dict(captured,mode="monitor-capture")],
+                                        issuer_registry=registry_path,live_model_id=desired_model or None)
+                    with db:
+                        db.execute("INSERT OR IGNORE INTO research VALUES (?,?,?,?,?)",
+                                   (ticker,day,number,str(batch),"pending"))
+            except (OSError, ValueError, KeyError, IndexError, sqlite3.Error) as exc:
+                gaps, report = True, {"error_type":type(exc).__name__, "error":str(exc)}
+            state = ("needs_review" if number >= 3 else "pending") if gaps else "examined_configured_scope"
+            with db:
+                db.execute("UPDATE attempt SET finished=?,report=? WHERE ticker=? AND day=? AND number=?",
+                           (time.time(),_json(report),ticker,day,number))
+                db.execute("UPDATE job SET state=?,due=? WHERE ticker=? AND day=?",
+                           (state,time.time()+min(3600,60*2**number),ticker,day))
+        # Account for every sibling batch, including reservations made before a crash.
+        rows = db.execute("""SELECT r.batch,state FROM research r LEFT JOIN research_slice s ON s.batch=r.batch
+                             ORDER BY coalesce(s.at,0),day,ticker,number""").fetchall()
+        costs = {}
+        for path,_ in rows:
+            with closing(sqlite3.connect(Path(path).as_uri()+"?mode=ro",uri=True)) as ledger:
+                costs[path] = ledger.execute("SELECT count(*),coalesce(sum(charge),0) FROM model WHERE status!='pending'").fetchone()
+        pending = [(path,state) for path,state in rows if state not in ("complete","needs_review")]
+        for path,state in pending[:max_jobs]:
+            other_calls = sum(v[0] for k,v in costs.items() if k != path)
+            other_tokens = sum(v[1] for k,v in costs.items() if k != path)
+            allowance = (max(0,model_calls-other_calls), max(0,model_tokens-other_tokens))
+            try:
+                result = us_batch.run(path,max_jobs=10,model_client=model,
+                                      total_model_calls=model_calls,total_model_tokens=model_tokens,
+                                      slice_model_ceiling=allowance)
+            except (OSError,ValueError,sqlite3.Error) as exc:
+                with db:
+                    db.execute("INSERT OR REPLACE INTO research_slice VALUES (?,?,?)",(path,time.time(),str(exc)))
+                    db.execute("UPDATE research SET state='needs_review' WHERE batch=?",(path,))
+                continue
+            with db:
+                db.execute("INSERT OR REPLACE INTO research_slice VALUES (?,?,NULL)",(path,time.time()))
+            with closing(sqlite3.connect(Path(path).as_uri()+"?mode=ro",uri=True)) as ledger:
+                costs[path] = ledger.execute("SELECT count(*),coalesce(sum(charge),0) FROM model WHERE status!='pending'").fetchone()
+            with db:
+                db.execute("UPDATE research SET state=? WHERE batch=?",
+                           ("complete" if result["stop_reason"]=="idle" else result["stop_reason"],path))
+        return {"windows":dict(db.execute("SELECT state,count(*) FROM job GROUP BY state")),
+                "research":dict(db.execute("SELECT state,count(*) FROM research GROUP BY state")),
+                "reserved_or_spent_calls":sum(v[0] for v in costs.values()),
+                "reserved_or_spent_tokens":sum(v[1] for v in costs.values())}
+
+
+
+def command(args, model=None, investigate=None, prepare=None):
+    if min(args.total_model_calls,args.total_model_tokens)<0 or (not model and (args.total_model_calls or args.total_model_tokens)):
+        raise ValueError("positive budgets require a configured live model")
+    if args.interval is not None and args.interval < 1:
+        raise ValueError("interval must be positive")
+    tickers = args.universe.read_text().upper().split()
+    import re
+    if any(not re.fullmatch(r"[A-Z0-9][A-Z0-9.-]{0,19}", t) for t in tickers):
+        raise ValueError("invalid watchlist ticker")
+    registry = load_registry(args.issuer_registry) if args.issuer_registry else {}
+    ciks = json.loads(args.cohort.read_text())["issuers"] if args.cohort else {}
+    if args.cohort and not set(tickers)<=ciks.keys():
+        raise ValueError("watchlist ticker missing from registered cohort")
+    while True:
+        summary = tick(args.root,tickers,args.start,through=args.through,max_jobs=args.max_jobs,registry=registry, registry_path=args.issuer_registry,model=model,
+                              model_calls=args.total_model_calls, model_tokens=args.total_model_tokens,registered_ciks=ciks)
+        journal = args.decisions_db or args.root / "decisions.sqlite"
+        if args.vendor_inbox:
+            if not args.vendor_inbox.is_dir():
+                raise ValueError("vendor inbox must exist")
+            summary["vendor_intake"] = process_inbox(args.root,args.vendor_inbox,journal,args.max_jobs,investigate)
+        if journal.is_file() and (args.root / "events.sqlite").is_file():
+            from .decision_ops import sync_official_versions
+            summary["corrections"] = sync_official_versions(journal,args.root / "events.sqlite")
+            if args.reconcile:
+                from .decision_ops import sync_reconciliation
+                summary["reconciliation"] = sync_reconciliation(journal,args.root / "events.sqlite",*args.reconcile)
+        if journal.is_file() and prepare:
+            summary["review_packets"] = prepare_holds(args.root,journal,args.max_jobs,prepare)
+        if model:
+            summary["provider_ledger"] = model.usage()
+        print(json.dumps(summary),flush=True)
+        if args.interval is None:
+            return
+        time.sleep(args.interval)
+
+
+def process_inbox(root, inbox, journal, max_jobs, run_claim):
+    """Consume normalized vendor claims. Persist immutable inputs and retry evidence gaps."""
+    import hashlib
+    root = Path(root)
+    with (root / "intake.lock").open("a") as lock, closing(sqlite3.connect(root/"monitor.sqlite")) as db:
+        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        db.execute("""CREATE TABLE IF NOT EXISTS intake(
+            digest TEXT PRIMARY KEY, name TEXT, body TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending',
+            tries INTEGER NOT NULL DEFAULT 0, due REAL NOT NULL DEFAULT 0, detail TEXT)""")
+        with db:
+            for file in sorted(Path(inbox).glob("*.json")):
+                raw = file.read_bytes()
+                digest = hashlib.sha256(raw).hexdigest()
+                db.execute("INSERT OR IGNORE INTO intake(digest,name,body) VALUES (?,?,?)",
+                           (digest,file.name,raw))
+        for digest,raw,tries in db.execute("""SELECT digest,body,tries FROM intake
+                WHERE status='pending' AND due<=? ORDER BY tries,rowid LIMIT ?""",(time.time(),max_jobs)).fetchall():
+            path = root/"inbox-snapshots"/(digest+".json")
+            path.parent.mkdir(exist_ok=True)
+            path.write_bytes(raw)
+            try:
+                incoming = json.loads(raw)
+                if not isinstance(incoming,dict) or not isinstance(incoming.get("claim_provenance"),dict):
+                    raise ValueError("expected a normalized vendor claim")
+                if not incoming.get("claim_provenance",{}).get("source_record"):
+                    raise ValueError("a stable vendor record ID and revision are required")
+                detail = run_claim(path,journal)
+                state = detail["status"]
+                if state == "PENDING_EVIDENCE":
+                    state = "needs_evidence" if tries >= 2 else "pending"
+            except (OSError, ValueError, TypeError, KeyError, sqlite3.Error, ArithmeticError) as exc:
+                detail = {"error":str(exc),"type":type(exc).__name__}
+                state = "needs_review" if tries>=2 else "pending"
+            with db:
+                db.execute("UPDATE intake SET status=?,tries=tries+1,due=?,detail=? WHERE digest=?",
+                           (state,time.time()+120*2**tries,_json(detail),digest))
+        return dict(db.execute("SELECT status,count(*) FROM intake GROUP BY status"))
+
+
+def inspect_queue(args):
+    path = args.root / "monitor.sqlite"
+    with closing(sqlite3.connect(path.resolve().as_uri()+"?mode=rw", uri=True)) as db, db:
+        db.row_factory = sqlite3.Row
+        if args.action=="status":
+            return {"windows":[dict(r) for r in db.execute("SELECT * FROM job ORDER BY day,ticker")],
+                    "research":[dict(r) for r in db.execute("SELECT * FROM research ORDER BY day,ticker")],
+                    "attempts":[dict(r) for r in db.execute(
+                        "SELECT ticker,day,number,started,finished,cache FROM attempt ORDER BY started DESC LIMIT 200")]}
+        db.execute("BEGIN IMMEDIATE")
+        row = db.execute("SELECT state,tries FROM job WHERE ticker=? AND day=?",(args.ticker,args.day)).fetchone()
+        if not row or row["state"]!="needs_review" or not args.reason.strip():
+            raise ValueError("requeue requires an exhausted window and a reason")
+        db.execute("CREATE TABLE IF NOT EXISTS requeue(ticker TEXT,day TEXT,at REAL,reason TEXT)")
+        db.execute("INSERT INTO requeue VALUES (?,?,?,?)",(args.ticker,args.day,time.time(),args.reason))
+        db.execute("UPDATE job SET state='pending',due=0 WHERE ticker=? AND day=?",(args.ticker,args.day))
+        return {"ticker":args.ticker,"day":args.day,"state":"pending"}
+
+
+def captured_documents(root, claim):
+    """Replay the original issuer-scoped captures as additional verifier inputs."""
+    import hashlib
+    from .model import SourceDocument, SourceType
+    from .us_review import _read_snapshot, load_review_snapshot
+    root = Path(root).resolve()
+    if not (root/"monitor.sqlite").is_file():
+        return []
+    documents = {}
+    with closing(sqlite3.connect((root/"monitor.sqlite").as_uri()+"?mode=ro",uri=True)) as db:
+        attempts = db.execute("SELECT cache,report FROM attempt WHERE ticker=? AND report IS NOT NULL ORDER BY day DESC,number DESC",
+                              (claim.ticker,))
+        for cache,raw in attempts:
+            capture = json.loads(raw).get("discovery",{})
+            for row in capture.get("securities",[]):
+                for item in row["candidates"]:
+                    url,sha = item["url"], item["sha256"]
+                    if (url,sha) in documents or (item["publication_date"] or item["fetched_at"] or "")[:10] > claim.as_of_date:
+                        continue
+                    store = root/"events.sqlite"
+                    if store.is_file():
+                        from .batch_audit import digest
+                        from .net import normalize_url
+                        candidate_id = digest([claim.ticker,normalize_url(url),sha])
+                        with closing(sqlite3.connect(store.as_uri()+"?mode=ro",uri=True)) as events:
+                            events.row_factory = sqlite3.Row
+                            _,parsed = load_review_snapshot(events,candidate_id,cache)
+                    else:
+                        parsed = _read_snapshot(item,cache)
+                    key = hashlib.sha256(url.encode()).hexdigest()
+                    original = Path(cache)/key[:2]/(key+".body")
+                    documents[url,sha] = SourceDocument(item["doc_id"],url,SourceType(item["source_type"]),
+                        item["fetched_at"],200,True,sha256=sha,snapshot_path=str(original),
+                        published_at=item["publication_date"],accession=item["accession"] or "",
+                        text=parsed["text"],parser_version=parsed["parser_version"],
+                        content_quality=parsed["quality_status"])
+    return list(documents.values())
+
+def prepare_holds(root, journal, limit, prepare):
+    """Recheck changed cases and stage evidence for a human, preserving the freeze."""
+    from .decision_ops import overview
+    from .publication import read_current
+    root = Path(root)
+    with (root/"reviews.lock").open("a") as lock, closing(sqlite3.connect(root/"monitor.sqlite")) as db:
+        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        db.execute("""CREATE TABLE IF NOT EXISTS review_packet(
+            claim_key TEXT, revision INTEGER, at REAL, path TEXT, error TEXT,
+            PRIMARY KEY(claim_key,revision))""")
+        staged = 0
+        for row in overview(journal):
+            if staged>=limit:
+                break
+            key,rev = row["claim_key"],row["revision"]
+            if row["status"]!="REVIEW_REQUIRED" or db.execute(
+                    "SELECT 1 FROM review_packet WHERE claim_key=? AND revision=? AND (error IS NULL OR at>?)",
+                    (key,rev,time.time()-3600)).fetchone():
+                continue
+            current = read_current(journal,key)
+            if current["coordination"]["revision"]!=rev:
+                continue
+            claim = current["claim"]
+            if not claim.get("source_record"):
+                continue
+            folder = root/"reviews"/key/str(rev)
+            folder.mkdir(parents=True,exist_ok=True)
+            original = folder/"claim.json"
+            original.write_text(_json({"case_id":claim["case_id"],"ticker":claim["ticker"],
+                "event_type":claim["event_type"],"source_url":claim["source_url"],"fields":claim["fields"],
+                "as_of_date":claim["as_of"],"claim_provenance":{"source_record":claim["source_record"]}}))
+            output = folder/"recheck.json"
+            error = None
+            try:
+                packet = prepare(original,journal)
+                if packet["revision"]!=rev:
+                    raise ValueError("claim changed while gathering the review packet")
+                tmp = folder/"recheck.tmp"
+                tmp.write_text(_json(packet))
+                tmp.replace(output)
+            except (OSError,ValueError,KeyError,TypeError,sqlite3.Error) as exc:
+                error = str(exc)
+            with db:
+                db.execute("INSERT OR REPLACE INTO review_packet VALUES (?,?,?,?,?)",
+                           (key,rev,time.time(),str(output) if not error else None,error))
+            staged += 1
+        return staged
