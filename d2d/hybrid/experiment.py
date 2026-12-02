@@ -18,6 +18,7 @@ import collections
 import hashlib
 import statistics
 import time
+from datetime import date
 from pathlib import Path
 
 from ..ai.budget import Budget, BudgetConfig
@@ -28,6 +29,7 @@ from ..ai.optimizer import OptimizationAgent
 from ..ai.shadow import run_shadow
 from ..cases import case_to_claim
 from ..contract import REQUIRED_FIELDS
+from ..coordinator import REVIEW_REQUIRED, coordinate
 from ..evaluate import make_router
 from ..model import to_json
 from ..router import CANDIDATE
@@ -98,7 +100,7 @@ def run_variant(root: Path, cases: list[dict], variant: str, out_dir: Path,
             sample_bucket = int.from_bytes(hashlib.sha256(event_key.encode()).digest()[:8], "big") % 10
             audit_sample = payload["status"] == "VERIFIED" and c.get("category") == "normal" and sample_bucket == 0
             shadow = run_shadow(claim, res.security, res.documents,
-                                _extractions_of(res),
+                                rule_extractions(res),
                                 production_status=payload["status"],
                                 client=client, budget=budget, cache=cache,
                                 ledger=ledger, enabled=True, priority_ids=ambiguity_ids, audit_sample=audit_sample)
@@ -109,6 +111,16 @@ def run_variant(root: Path, cases: list[dict], variant: str, out_dir: Path,
             row["ai_status_changed"] = shadow["status_changed"]
             row["ai_skips"] = shadow["skipped_reasons"]
             row["ai_elapsed_ms"] = round((time.monotonic() - ai_started) * 1000, 3)
+            current = coordinate(out_dir / "escalations.sqlite", claim, payload, shadow)
+            row["status"] = current["status"]
+            row["escalation_ids"] = current["escalation_ids"]
+            payload["coordination"] = current
+            if current["status"] == REVIEW_REQUIRED:
+                payload["status"] = REVIEW_REQUIRED
+                payload.update(reason_codes=["RULE_AGENT_DISAGREEMENT"], fields=[], evidence=[],
+                               downstream_impact=None)
+                row["reasons"] = payload["reason_codes"]
+                row["fields"] = {}
         ledger.network(0, sum(1 for a in payload["attempts"] if a["from_cache"]))
         ledger.browser(0)
         ledger.ocr(0)
@@ -139,7 +151,7 @@ def run_variant(root: Path, cases: list[dict], variant: str, out_dir: Path,
     return {"summary": summary, "rows": rows, "ai": ai_records}
 
 
-def _extractions_of(res):
+def rule_extractions(res):
     """Rebuild (doc, raws) pairs from the evidence the rule path already produced.
 
     Shadow only needs to know which fields are already covered; rebuilding from
@@ -152,8 +164,9 @@ def _extractions_of(res):
         d = by_doc.get(e.doc_id)
         if d is None:
             continue
+        value = date.fromisoformat(e.value) if e.field_name.endswith("_date") and isinstance(e.value, str) else e.value
         grouped.setdefault(e.doc_id, []).append(
-            RawExtraction(e.field_name, e.value, e.raw_value, e.quote,
+            RawExtraction(e.field_name, value, e.raw_value, e.quote,
                           tuple(e.span) if e.span else (0, 0), e.extractor,
                           e.period_scope))
     return [(by_doc[k], v) for k, v in grouped.items()]

@@ -1,32 +1,10 @@
 # CA Evidence 多市场规则与 AI 协作实施交接
 
-本文件夹供实施 AI 执行、用户跟踪以及独立评估 AI 核查。目标是在保留现有证据验证能力的基础上，改进文档采集，增加受控的 AI 后备路径，并逐步支持加拿大和欧洲现金分红。
+当前实施入口是[长期公司行动研究系统实施指南](operating_guide/README.md)。从美国普通股现金派息的唯一发布事务开始，依次推进人工结案、修订传播和长期监控。每包按指南列出的失败样例与可复现证据验收。
 
-交接日期：2026 年 12 月 1 日。参考代码提交：`d848a021f726a7104a6f2adffde33166f02e2210`。创建交接时 `git status --short` 无输出。这里记录的是实施计划，未表示相关功能已实现或评测通过。
+## 历史计划和评审记录
 
-## 阅读与执行顺序
-
-1. 阅读仓库适用的 AGENTS.md（如存在）和根目录 README.md §0，核对当前状态。
-2. 阅读 [01_SYSTEM_PLAN.md](01_SYSTEM_PLAN.md)，理解边界、架构和成本设计。
-3. 按 [02_WORK_PACKAGES.md](02_WORK_PACKAGES.md) 的依赖顺序实施。
-4. 按 [03_ACCEPTANCE.md](03_ACCEPTANCE.md) 提供可复现证据。
-5. 每完成一个阶段更新 [04_IMPLEMENTATION_LOG.md](04_IMPLEMENTATION_LOG.md)。
-6. 交付后评估 AI 按 [05_REVIEW_PROTOCOL.md](05_REVIEW_PROTOCOL.md) 核查实际代码和结果，填写 [06_REVIEW_REPORT.md](06_REVIEW_REPORT.md)。
-
-## 给实施 AI 的启动指令
-
-```text
-请读取 implementation_handoff/README.md 及其链接的全部计划、任务和验收文档。
-先确认当前代码与交接基线的差异，再依次执行 P0、P1、P2。
-本次默认实施范围是美国采集改进、AI 提取 shadow 路径、统一验证和成本记录。
-P3 至 P6 为后续阶段，不要把同时覆盖全部市场当作第一轮完成条件。
-保留现有证据标准、访问控制和纯规则运行方式；AI 默认关闭。
-不得把模拟模型、构造数据或自动标签结果声称为真实模型效果或人工真值。
-先记录基线与失败分布，再实施代码；需要人工标签时生成复核材料并标记待复核，继续不依赖标签的工程工作。
-每个阶段更新 04_IMPLEMENTATION_LOG.md，记录实际改动、命令、退出码、结果路径和未完成项。
-只有满足 03_ACCEPTANCE.md 的对应条款才能将阶段标为完成。
-完成后提供变更清单与证据入口，供另一个 AI 独立复核。
-```
+2026 年 12 月 1 日的 [系统方案](01_SYSTEM_PLAN.md)、[工作包](02_WORK_PACKAGES.md) 和[验收协议](03_ACCEPTANCE.md)记录当时的采集和 AI 试点。实施记录见 [04_IMPLEMENTATION_LOG.md](04_IMPLEMENTATION_LOG.md)，独立复核可参考 [05_REVIEW_PROTOCOL.md](05_REVIEW_PROTOCOL.md) 和 [06_REVIEW_REPORT.md](06_REVIEW_REPORT.md)。后续工作按新指南的依赖顺序执行。
 
 ## 工作范围与记录规则
 

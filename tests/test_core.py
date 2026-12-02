@@ -492,15 +492,15 @@ class TestEventShapeSentinel(unittest.TestCase):
     BASE = ("The Board declared a dividend of $0.27 per share, payable on "
             "November 16, 2026 to holders of record on November 12, 2026.")
 
-    def _verify(self, text):
+    def _verify(self, text, *, source="REGULATOR", ok=True, resolved=True):
         from datetime import date as _d
         from d2d.model import SourceDocument, SourceType, Claim, Security
         from d2d.extract import extract_from_document
         from d2d.verify import verify
         doc = SourceDocument(
             doc_id="d1", url="https://www.sec.gov/x.htm",
-            source_type=SourceType.REGULATOR, fetched_at="2026-11-28T00:00:00Z",
-            http_status=200, ok=True, sha256="", snapshot_path="",
+            source_type=SourceType(source), fetched_at="2026-11-28T00:00:00Z",
+            http_status=200 if ok else 503, ok=ok, sha256="", snapshot_path="",
             published_at="2026-11-02", title="8-K", text=text,
             form="8-K", items="8.01")
         claim = Claim(case_id="T", ticker="T", as_of_date="2026-11-28",
@@ -508,12 +508,34 @@ class TestEventShapeSentinel(unittest.TestCase):
                               "currency": "USD", "record_date": _d(2026, 11, 12),
                               "pay_date": _d(2026, 11, 16),
                               "ex_date": _d(2026, 11, 12)})
-        sec = Security(ticker="T", cik="1", name="T", resolved=True)
+        sec = Security(ticker="T", cik="1", name="T", resolved=resolved)
         ex = extract_from_document(doc, claim.fields)
         return verify(claim, sec, [doc], [(doc, ex)])
 
     def test_plain_cash_dividend_still_verifies(self):
         self.assertEqual(self._verify(self.BASE)["status"].value, "VERIFIED")
+
+    def test_claim_without_comparable_official_evidence_remains_pending(self):
+        cases = [(self.BASE, {"source": "VENDOR"}), (self.BASE, {"ok": False}),
+                 (self.BASE, {"resolved": False}), ("", {}),
+                 (self.BASE.replace("November", "October"), {})]
+        for body, options in cases:
+            with self.subTest(body=body, options=options):
+                out = self._verify(body, **options)
+                self.assertEqual(out["status"].value, "PENDING_EVIDENCE")
+                gate = next(row for row in out["diagnostics"]["checks"]
+                            if row["check_id"] == "independent_evidence_comparison")
+                self.assertEqual(gate["result"], "PENDING")
+
+    def test_partial_official_evidence_and_official_conflict_are_distinct(self):
+        partial = self.BASE.replace(", payable on November 16, 2026", "")
+        out = self._verify(partial)
+        self.assertEqual(out["status"].value, "INDICATIVE")
+        conflict = self._verify(self.BASE.replace("$0.27", "$0.50"))
+        self.assertEqual(conflict["status"].value, "BLOCKED")
+        amount = next(field for field in conflict["fields"] if field.field_name == "distribution_amount")
+        self.assertEqual(amount.status.value, "CONFLICT")
+        self.assertTrue(amount.evidence_ids)
 
     def test_elective_dividend_blocked_despite_all_fields_agreeing(self):
         out = self._verify(

@@ -201,7 +201,11 @@ def _read_snapshot(candidate, cache_dir, *, raw=None, parse_snapshot=None):
     if _digest(raw) != candidate["sha256"]:
         raise ValueError("snapshot bytes differ from the queued digest")
     metadata = json.loads(base.with_suffix(".json").read_text(encoding="utf-8"))
-    if metadata.get("url") != candidate["url"] or metadata.get("sha256") != candidate["sha256"]:
+    if (not isinstance(metadata, dict) or metadata.get("url") != candidate["url"]
+            or metadata.get("sha256") != candidate["sha256"]
+            or not isinstance(metadata.get("content_type", ""), str)
+            or not isinstance(metadata.get("content_encoding", ""), str)
+            or metadata.get("http_status") is not None and type(metadata["http_status"]) is not int):
         raise ValueError("snapshot sidecar does not match candidate provenance")
     if parse_snapshot is not None:
         parsed, _, _ = parse_snapshot(raw, metadata)

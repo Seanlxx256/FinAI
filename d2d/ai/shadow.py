@@ -421,10 +421,20 @@ def run_shadow(claim, security, docs, extractions, *, production_status: str,
         outcome = verify(claim, security, shadow_docs, shadow_extractions)
         record["shadow_status"] = outcome["status"].value
         record["shadow_reasons"] = [r.value for r in outcome["reasons"]]
+        record["shadow_fields"] = [
+            {"field_name": field.field_name, "found": field.found,
+             "status": field.status.value, "evidence_ids": field.evidence_ids}
+            for field in outcome["fields"]
+        ]
+        record["evidence_gate"] = next(
+            row for row in outcome["diagnostics"]["checks"]
+            if row["check_id"] == "independent_evidence_comparison")
         record["ai_evidence"] = [
-            {"field": e.field_name, "value": str(e.value), "quote": e.quote,
+            {"evidence_id": e.evidence_id, "field": e.field_name,
+             "value": str(e.value), "quote": e.quote,
              "span": list(e.span) if e.span else None, "doc_id": e.doc_id,
-             "extractor": e.extractor, "url": by_id.get(e.doc_id).url if e.doc_id in by_id else ""}
+             "extractor": e.extractor,
+             "url": by_id[e.doc_id].url, "sha256": by_id[e.doc_id].sha256}
             for e in outcome["evidence"] if e.extractor.startswith("ai_")]
         record["status_changed"] = record["shadow_status"] != production_status
     record["budget"] = budget.to_dict()

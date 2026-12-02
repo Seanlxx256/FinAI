@@ -333,9 +333,9 @@ def build(fetcher: Fetcher, as_of: str, out_path: Path,
                        "pay_date": date.fromisoformat(as_of) - timedelta(days=3)},
                source_url="constructed", source_type=SourceType.VENDOR,
                retrieved_at=now_iso())
-    npc = claim_to_case(np, "dev", category="non_payer", expected="BLOCKED",
+    npc = claim_to_case(np, "dev", category="non_payer", expected="PENDING_EVIDENCE",
                         label_source="constructed",
-                        note="company pays no dividend; absence of evidence must not become VERIFIED")
+                        note="constructed claim without independent same-event evidence")
     cases.append(npc)
 
     # Attach constructed conflicts to an attested dev case and an attested

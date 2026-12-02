@@ -21,6 +21,7 @@ import json
 
 
 class Status(str, Enum):
+    PENDING_EVIDENCE = "PENDING_EVIDENCE"  # workflow state before a business verdict
     VERIFIED = "VERIFIED"
     INDICATIVE = "INDICATIVE"
     BLOCKED = "BLOCKED"

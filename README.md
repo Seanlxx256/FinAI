@@ -191,9 +191,11 @@ Public dividend table  ──►  Claim (a record to be verified)
                 └───────────────┬───────────────┘
                            Extraction (deterministic, with source spans)
                                 │
-                           Verification (four layers)
+                           Evidence gate (same security and event)
                                 │
-                VERIFIED / INDICATIVE / BLOCKED + evidence chain + diff report
+                Unmet: PENDING_EVIDENCE (research status)
+                Met: compare claimed fields with cited evidence
+                     → VERIFIED / INDICATIVE / BLOCKED + audit trail
 ```
 
 **The claim source is never evidence.** This is the system's first hard rule.
@@ -212,6 +214,8 @@ For live sources that require an identified crawler, set
 `CA_EVIDENCE_HTTP_USER_AGENT` to your project name and contact email.
 The [architecture and rollout report](implementation_handoff/architecture/CA-Evidence%20公司行动架构与实施报告.docx)
 describes the current US workflow and the planned corporate action coverage.
+The [runtime flow diagrams](docs/runtime-flow.md) show data dependencies and
+the decision and recovery branches for each module.
 
 ---
 
@@ -259,9 +263,16 @@ relevant exhibits as well as primary filings.
 
 ## 3. Three-state decision rules
 
+The three business verdicts require a resolved security and a comparison
+between at least one claimed field and independent, same-event official
+evidence. A vendor claim is the comparison input. Missing sources, failed
+retrieval, or evidence for another event leave the claim at
+`PENDING_EVIDENCE`. The audit records the gate, source references and the
+comparison evidence IDs.
+
 ```
 Any field CONFLICT                          → BLOCKED
-Security identity unresolved / event clash  → BLOCKED
+Evidence identifies an unsupported event   → BLOCKED
 Any AF-critical field without evidence      → BLOCKED
 Only cash-timing fields missing             → INDICATIVE
 All required fields evidenced and agreed    → VERIFIED

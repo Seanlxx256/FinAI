@@ -532,6 +532,10 @@ def cmd_ablate(args):
 
 
 def cmd_run(args):
+    from d2d.coordinator import REVIEW_REQUIRED, has_escalation
+    from d2d.publication import claim_key, read_current, publish, export_current
+
+    client = _configured_model(args.model_env) if args.live_model else None
     reg = load_registry(ROOT / "data" / "issuers.json")
     f = Fetcher(ROOT / "data" / "snapshots", Recorder("run"), mode=args.mode)
     if args.case:
@@ -547,20 +551,59 @@ def cmd_run(args):
             print("no claim:", info)
             return
     r = make_router(ROOT, args.mode)
-    res = r.run(claim, args.route, learn=not args.no_learn)
-    print(json.dumps(res.summary(), ensure_ascii=False, indent=2))
-    print("\nATTEMPTS")
-    for a in res.attempts:
-        print(f"  {a.seq:2d} {a.step:24s} {a.outcome.value:20s} "
-              f"{str(a.http_status):5s} {a.elapsed_ms:6d}ms {a.url[:90]}")
-    print("\nEVIDENCE")
-    for e in res.evidence:
-        print(f"  {e.field_name:22s} {str(e.value):14s} {e.method.value:11s} {e.extractor}")
-        print(f"      {e.quote[:180]}")
+    journal = RUNS / "single" / "escalations.sqlite"
+    key = claim_key(claim)
+    previous = read_current(journal, key)
+    expected_revision = previous["coordination"]["revision"] if previous else 0
+    learn = not args.no_learn and client is None and not has_escalation(journal, claim)
+    res = r.run(claim, args.route, learn=learn)
+    payload = res.to_dict()
+    shadow = None
+    if client is not None:
+        from d2d.ai.shadow import run_shadow
+        from d2d.hybrid.experiment import rule_extractions
+        shadow = run_shadow(claim, res.security, res.documents, rule_extractions(res),
+                            production_status=res.status.value, client=client,
+                            enabled=True, audit_sample=True)
+    publish(journal, claim, payload, shadow, expected_revision)
     out = RUNS / "single" / f"{claim.case_id}__{args.route}.json"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(to_json(res.to_dict()))
+    payload = export_current(journal, key, out)
+    current = payload["coordination"]
+    summary = {"case_id": payload["case_id"], "status": current["status"],
+               "claim_key": key, "revision": current["revision"], "route": payload["route_version"],
+               "escalation_ids": current["escalation_ids"], "reasons": payload["reason_codes"],
+               "attempts": len(payload["attempts"]), "elapsed_ms": payload["elapsed_ms"],
+               "network_attempts": sum(1 for a in payload["attempts"] if not a["from_cache"] and
+                                       a["outcome"] not in ("SKIPPED_DEAD_END", "SKIPPED_SUFFICIENT")),
+               "fields": {f["field_name"]: f["status"] for f in payload["fields"]}}
+    print(to_json(summary))
+    print("\nATTEMPTS")
+    for a in payload["attempts"]:
+        print(f"  {a['seq']:2d} {a['step']:24s} {a['outcome']:20s} "
+              f"{str(a['http_status']):5s} {a['elapsed_ms']:6d}ms {a['url'][:90]}")
+    print("\nEVIDENCE")
+    if current["status"] == REVIEW_REQUIRED:
+        print("  Evidence for human review: python3 cli.py review-escalations")
+    else:
+        for e in payload["evidence"]:
+            print(f"  {e['field_name']:22s} {str(e['value']):14s} {e['method']:11s} {e['extractor']}")
+            print(f"      {e['quote'][:180]}")
     print(f"\nwrote {out}")
+
+
+def cmd_current_decision(args):
+    from d2d.publication import read_current
+
+    current = read_current(args.db, args.claim_key)
+    if current is None:
+        raise SystemExit("No published decision for this claim key")
+    print(to_json(current))
+
+
+def cmd_review_escalations(args):
+    from d2d.coordinator import list_escalations
+
+    print(to_json({"escalations": list_escalations(args.db)}))
 
 
 def cmd_review(args):
@@ -1159,7 +1202,17 @@ def main():
     p.add_argument("--route", default=CANDIDATE, choices=[BASELINE, CANDIDATE])
     p.add_argument("--mode", default="live", choices=["live", "replay"])
     p.add_argument("--no-learn", action="store_true")
+    p.add_argument("--live-model", action="store_true", help="run bounded AI review before releasing the claim result")
+    p.add_argument("--model-env", type=Path, help="private CA Evidence model settings file")
     p.set_defaults(fn=cmd_run)
+
+    p = sub.add_parser("current-decision", help="read the latest committed single-claim decision")
+    p.add_argument("--claim-key", required=True)
+    p.add_argument("--db", type=Path, default=RUNS / "single" / "escalations.sqlite")
+    p.set_defaults(fn=cmd_current_decision)
+    p = sub.add_parser("review-escalations", help="list claims held for evidence review")
+    p.add_argument("--db", type=Path, default=RUNS / "single" / "escalations.sqlite")
+    p.set_defaults(fn=cmd_review_escalations)
 
     p = sub.add_parser("attest")
     p.add_argument("--case", required=True)

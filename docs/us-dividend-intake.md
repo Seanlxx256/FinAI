@@ -390,8 +390,10 @@ The historical `hybrid-eval` command accepts the same `--model-env` and
 
 `us-batch` runs discovery, deterministic document review, and optionally
 simulated model review as three persisted stages. Start with a whitespace-separated
-universe and a date window. The first snapshot directory supplies discovery.
-Additional directories supply pinned document versions. A same-window replay
+universe and a date window. Discovery tries approved snapshot directories in
+configuration order. The next directory is tried when a snapshot is missing,
+unreadable, fails its digest check, or contains an invalid SEC index.
+A same-window replay
 manifest can supply known documents for selected tickers, including manually
 pinned evaluation material.
 
@@ -405,8 +407,12 @@ python3 cli.py us-batch --db "$DB" report
 ```
 
 Each command writes a full dated JSON report beside the SQLite database and
-prints the path. Run the same database again to resume. Discovery records each
-ticker's examined scope, missing submissions, or supplied pinned documents.
+prints the path. Run the same database again to resume work within its registered
+scope. Discovery records candidate hits, coverage gaps, and no candidate in the
+examined scope. It preserves every permitted cache attempt, the selected
+snapshot digest, and the reason for fallback. The local hash chain ties the
+batch inputs and saved stage results to the journal. Save its final head
+outside the local database to independently checkpoint it.
 Candidate links from multiple listings remain visible. The document stage runs
 once per SHA-256, verifies the bytes and sidecar of the selected evidence URL,
 and saves rule results for each associated publication date. The versioned parse
@@ -421,7 +427,8 @@ model budgets are cumulative and can be increased. A reservation covers one
 call, estimated input and the output ceiling. Successful fixture calls settle
 against simulated usage. An interrupted reservation becomes `uncertain` when
 the job resumes and keeps its budget charge. The worker skips it on subsequent
-runs.
+runs. A fixture timeout likewise preserves the reservation and the worker
+continues with the next eligible document.
 
 The prototype prioritizes ambiguous or incomplete events, capped table
 inventories, and documents with source references but no rule event. A stable

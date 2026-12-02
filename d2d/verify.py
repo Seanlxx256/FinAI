@@ -189,7 +189,7 @@ def verify(claim, security: Security,
     cutoff = date.fromisoformat(claim.as_of_date)
     usable: list[tuple[SourceDocument, list[RawExtraction]]] = []
     for doc, exs in extractions:
-        if doc.source_type not in AUTHORITATIVE or not exs:
+        if doc.source_type not in AUTHORITATIVE or not doc.ok or not exs:
             # An authoritative page we fetched successfully but read NOTHING
             # from used to vanish here without a trace. That made "the amount
             # disappeared" undiagnosable: it looked identical to "the source
@@ -203,7 +203,8 @@ def verify(claim, security: Security,
                     diag["excluded_future_docs"].append(doc.url)
                     continue
             except ValueError:
-                pass
+                diag["availability_unproven_docs"].append(doc.url)
+                continue
         elif getattr(claim, "strict_temporal", False):
             # No publication timestamp. In operational mode we cannot claim the
             # content existed at the event date, so it cannot decide the case.
@@ -513,9 +514,7 @@ def verify(claim, security: Security,
     # The cash dividend adjustment model does not apply. Field agreement is not evidence
     # that the event is the kind we model.
     shapes: list[dict] = []
-    for doc in docs:
-        if doc.source_type not in AUTHORITATIVE or not doc.ok:
-            continue
+    for doc, _, _ in matched:
         for f in event_shape_flags(doc.text or ""):
             shapes.append({**f, "doc_id": doc.doc_id, "url": doc.url,
                            "is_synthetic": doc.is_synthetic})
@@ -576,12 +575,27 @@ def verify(claim, security: Security,
     if missing_other:
         reasons.append(Reason.NON_CRITICAL_MISSING)
 
-    if (Reason.SECURITY_UNRESOLVED in reasons or conflicts or missing_critical
-            or Reason.EVENT_TYPE_CONFLICT in reasons
-            or Reason.UNRECOGNISED_EVENT_SHAPE in reasons
-            or Reason.SECURITY_CLASS_MISMATCH in reasons
-            or Reason.MULTIPLE_DIVIDEND_CANDIDATES in reasons
-            or Reason.EVENT_IDENTITY_UNMATCHED in reasons):
+    matched_doc_ids = {doc.doc_id for doc, _, _ in matched}
+    compared = [f for f in fields if f.evidence_ids]
+    compared_ids = {evidence_id for f in compared for evidence_id in f.evidence_ids}
+    comparison_evidence = [e for e in all_evidence
+                           if e.doc_id in matched_doc_ids and e.evidence_id in compared_ids]
+    evidence_ready = bool(security.resolved and comparison_evidence)
+    comparison_docs = {e.doc_id for e in comparison_evidence}
+    check("independent_evidence_comparison", "EVIDENCE_GATE",
+          {"policy": "claim-evidence-gate-1",
+           "documents": [{"doc_id": doc.doc_id, "url": doc.url, "sha256": doc.sha256,
+                          "source_type": doc.source_type.value}
+                         for doc, _, _ in matched if doc.doc_id in comparison_docs],
+           "evidence_ids": sorted({e.evidence_id for e in comparison_evidence})},
+          "PASS" if evidence_ready else "PENDING",
+          "Requires resolved security and a claimed field compared with same-event official evidence")
+
+    diag["blocking_checks"] = [entry["check_id"] for entry in diag["checks"]
+                               if entry["result"] == "FAIL"]
+    if not evidence_ready:
+        status = Status.PENDING_EVIDENCE
+    elif missing_critical or diag["blocking_checks"]:
         status = Status.BLOCKED
     elif missing_other:
         status = Status.INDICATIVE

@@ -1,11 +1,14 @@
 import hashlib
 import json
 from pathlib import Path
+import sqlite3
 import tempfile
 import unittest
 from unittest.mock import patch
 
 from d2d import us_batch
+from d2d.net import Fetcher, Recorder
+from d2d.sources.sec import TICKER_MAP_URL, SUBMISSIONS_URL
 
 
 class USBatchTests(unittest.TestCase):
@@ -72,10 +75,76 @@ class USBatchTests(unittest.TestCase):
         with patch.object(us_batch, "_fixture_model") as call:
             self.assertEqual(us_batch.run(self.db, total_model_calls=2)["jobs_completed"], {})
             call.assert_not_called()
-        summary = us_batch.report(self.db)["summary"]
+        report = us_batch.report(self.db)
+        summary = report["summary"]
         self.assertEqual(summary["model_jobs"], {"uncertain": 1})
         self.assertEqual(summary["model_budget"]["reserved_or_spent_calls"], 1)
         self.assertGreaterEqual(summary["model_budget"]["reserved_or_spent_tokens"], 512)
+        uncertain = [entry for entry in report["audit"]["entries"] if entry["action"] == "model_uncertain"]
+        self.assertEqual([entry["reason"] for entry in uncertain], ["interrupted_before_result_commit"])
+
+    def test_snapshot_fallback_and_source_gap_are_independently_audited(self):
+        fallback = self.root / "fallback"
+        fallback.mkdir()
+        primary_writer = Fetcher(self.cache, Recorder("test"), mode="replay")
+        fallback_writer = Fetcher(fallback, Recorder("test"), mode="replay")
+        mapping = {"0": {"ticker": "AAA", "cik_str": 1}, "1": {"ticker": "BBB", "cik_str": 2}}
+        for writer in (primary_writer, fallback_writer):
+            writer._write_cache(TICKER_MAP_URL, json.dumps(mapping).encode(), 200, "application/json")
+        body, _ = primary_writer._paths(TICKER_MAP_URL)
+        body.write_bytes(b"corrupted")
+        url = SUBMISSIONS_URL.format(cik=1)
+        primary_writer._write_cache(url, b'{"filings":[]}', 200, "application/json")
+        recent = {"form": ["10-Q"], "filingDate": ["2026-05-05"],
+                  "accessionNumber": ["0000000001-26-000001"], "primaryDocument": ["abc.htm"]}
+        fallback_writer._write_cache(url, json.dumps({"filings": {"recent": recent}}).encode(),
+                                     200, "application/json")
+        us_batch.initialize(self.db, ["AAA", "BBB"], "2026-06-01", "2026-06-30", [self.cache, fallback])
+        self.assertEqual(us_batch.run(self.db)["jobs_completed"], {"discovery": 2})
+        report = us_batch.report(self.db)
+        self.assertEqual(report["audit"]["status"], "verified")
+        self.assertEqual(report["summary"]["discovery_outcomes"],
+                         {"no_candidate_in_examined_scope": 1, "source_gap": 1})
+        decisions = report["coverage"][0]["recovery_decisions"]
+        self.assertEqual([(d["cache_slot"], d["action"], d["reason"]) for d in decisions], [
+            (1, "try_next_approved_cache", "snapshot_pin_invalid"), (2, "selected", None),
+            (1, "try_next_approved_cache", "index_payload_invalid"), (2, "selected", None)])
+
+    def test_audit_detects_tampering(self):
+        self.initialize([], [])
+        us_batch.run(self.db)
+        with sqlite3.connect(self.db) as db:
+            with self.assertRaisesRegex(sqlite3.IntegrityError, "append-only"):
+                db.execute("UPDATE batch_audit SET payload='{}' WHERE seq=1")
+            db.execute("DROP TRIGGER audit_no_update")
+            db.execute("UPDATE batch_audit SET payload='{}' WHERE seq=1")
+        with self.assertRaisesRegex(ValueError, "invalid batch audit chain"):
+            us_batch.report(self.db)
+
+    def test_audit_rejects_unlogged_result_changes(self):
+        self.initialize([], [])
+        us_batch.run(self.db)
+        with sqlite3.connect(self.db) as db:
+            db.execute("UPDATE discovery SET result='{}' WHERE ticker='AAA'")
+        with self.assertRaisesRegex(ValueError, "discovery results do not match"):
+            us_batch.report(self.db)
+
+    def test_fixture_timeout_keeps_reservation_and_continues_with_next_document(self):
+        self.initialize([self.snapshot("first", "0.50"), self.snapshot("second", "0.20")], [])
+        original = us_batch._fixture_model
+        with patch.object(us_batch, "_fixture_model",
+                          side_effect=[TimeoutError("fixture timeout"),
+                                       {"input_tokens": 10, "output_tokens": 2,
+                                        "usage_basis": "simulated", "schema_ok": True}]):
+            self.assertEqual(us_batch.run(self.db, total_model_calls=2, total_model_tokens=5000)
+                             ["jobs_completed"]["model"], 2)
+        with patch.object(us_batch, "_fixture_model", wraps=original) as call:
+            us_batch.run(self.db, total_model_calls=3)
+            call.assert_not_called()
+        report = us_batch.report(self.db)
+        self.assertEqual(report["summary"]["model_jobs"], {"done": 1, "uncertain": 1})
+        uncertainty = [entry for entry in report["audit"]["entries"] if entry["action"] == "model_uncertain"]
+        self.assertEqual([entry["reason"] for entry in uncertainty], ["TimeoutError"])
 
     def test_missing_snapshot_stays_visible_and_can_be_restored(self):
         candidate = self.snapshot("missing", "0.50", write=False)
