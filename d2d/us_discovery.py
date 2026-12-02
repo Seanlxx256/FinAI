@@ -2,9 +2,10 @@
 
 from collections import Counter
 from dataclasses import asdict
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 import re
+import json
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, build_opener
 
@@ -30,6 +31,26 @@ def live_sec_fetcher(cache_dir, recorder):
                    allowed_hosts={"www.sec.gov", "data.sec.gov"}, content_parse=True)
 
 
+def _issuer_publication_day(raw, url):
+    """Use the publisher's release date only when its NewsArticle identifies this URL."""
+    days = set()
+    for block in re.findall(rb"""<script\b[^>]*\btype=["']application/ld\+json["'][^>]*>(.*?)</script\s*>""",
+                            raw, re.I | re.S):
+        try:
+            data = json.loads(block)
+        except (ValueError, UnicodeError):
+            continue
+        nodes = data if isinstance(data, list) else [data]
+        for item in nodes:
+            if not isinstance(item, dict) or item.get("@type") != "NewsArticle" or item.get("url") != url:
+                continue
+            try:
+                days.add(datetime.fromisoformat(item["datePublished"]).date())
+            except (KeyError, ValueError, TypeError):
+                return None
+    return next(iter(days)) if len(days) == 1 else None
+
+
 def _links(fetcher, entry, start, end, limit, *, approved_live=False):
     """Inspect approved, already captured IR pages. Link dates are hints."""
     result = {"scope": "replay of configured IR homepage, same-host links only", "complete": False}
@@ -52,9 +73,19 @@ def _links(fetcher, entry, start, end, limit, *, approved_live=False):
         if hint is None or start <= hint <= end:
             links.append((url, label))
     docs = [home_doc]
+    dated_articles = []
     for url, label in links[:limit]:
-        docs.append(fetcher.fetch(url, source_type=SourceType.ISSUER,
-                                  step="official_ir_announcement", title=label))
+        doc = fetcher.fetch(url, source_type=SourceType.ISSUER, step="official_ir_announcement", title=label)
+        day = _issuer_publication_day(Path(doc.snapshot_path).read_bytes(), url) if doc.ok and doc.snapshot_path else None
+        if day:
+            included = start <= day <= end
+            dated_articles.append({"url": url, "sha256": doc.sha256, "published": day.isoformat(),
+                                   "basis": "NewsArticle.datePublished", "in_window": included})
+            if not included:
+                continue
+            doc.published_at = day.isoformat()
+        docs.append(doc)
+    result["dated_articles"] = dated_articles
     return docs, {**result, "status": "examined", "candidate_links": len(links),
                   "links_attempted": min(len(links), limit), "budget_limited": len(links) > limit}
 
