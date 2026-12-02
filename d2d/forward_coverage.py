@@ -1,4 +1,5 @@
 """Score independent official-event discovery at the disclosure stage."""
+from collections import Counter
 from contextlib import closing
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
@@ -7,15 +8,53 @@ import hashlib
 import json
 from pathlib import Path
 import sqlite3
-from urllib.parse import urlsplit
+from html.parser import HTMLParser
+from urllib.parse import urldefrag, urljoin, urlsplit
 
 from .decision_ops import authorized_reviewer
 from .us_review import _read_snapshot, _pins
 from .us_store import _json, _now
+from .textutil import parse_date
 
 _SCHEMA = """CREATE TABLE IF NOT EXISTS window_answer(
  cohort TEXT, ticker TEXT, window TEXT, version INTEGER, signed_at TEXT, answer TEXT,
  PRIMARY KEY(cohort,ticker,window,version))"""
+
+
+class _ArchiveLinks(HTMLParser):
+    def __init__(self, url):
+        super().__init__()
+        self.url = url
+        self.links = set()
+
+    def handle_starttag(self, tag, attrs):
+        href = dict(attrs).get("href")
+        if tag == "a" and href:
+            self.links.add(urldefrag(urljoin(self.url, href)).url)
+
+
+def _issuer_review(answer, ir_home, window):
+    """The independent reviewer attests enumeration. Every page and release must be pinned."""
+    review = answer.get("issuer_archive_review")
+    if not isinstance(review, dict) or not ir_home:
+        raise ValueError("a complete combined reference requires a registered issuer archive review")
+    pages = review.get("pages")
+    releases = review.get("releases")
+    if (not isinstance(pages, list) or not pages
+            or not isinstance(releases, list) or review.get("pagination_checked") is not True
+            or review.get("start") != window["start"] or review.get("end") != window["end"]):
+        raise ValueError("attest pagination and the exact issuer window; enumerate archive pages and releases")
+    inventory = {e["url"] for e in answer["inventory"]}
+    for url in pages + releases:
+        if (not isinstance(url, str) or url not in inventory or urlsplit(url).scheme != "https"
+                or urlsplit(url).netloc != urlsplit(ir_home).netloc):
+            raise ValueError("issuer archive review requires pinned same-host sources")
+    if len(set(pages + releases)) != len(pages + releases):
+        raise ValueError("duplicate issuer archive pages or releases")
+    if not isinstance(review.get("boundary_evidence"), dict):
+        raise ValueError("provide dated issuer archive boundary evidence")
+    return {"boundary_evidence": review["boundary_evidence"], "start": window["start"], "end": window["end"],
+            "pages": pages, "releases": releases, "pagination_checked": True}
 
 
 def sign(path, cohort, cohort_hash, answer, cache, registry=None):
@@ -36,7 +75,12 @@ def sign(path, cohort, cohort_hash, answer, cache, registry=None):
     ir = (registry or {}).get(ticker,{}).get("ir_home","")
     ir_host = urlsplit(ir).hostname
     archive_pattern = re.compile(rf"https://data\.sec\.gov/submissions/CIK{cik:010d}-submissions-[0-9]+\.json")
+    combined = bool(ir or cohort.get("protocol_version") == "us-forward-discovery-1")
+    issuer_review = _issuer_review(answer, ir, window) if combined and not answer["gaps"] else None
     required_pages = set()
+    current_reports = []
+    inventory_urls = {entry["url"] for entry in answer["inventory"]}
+    page_links = {}
     def official(url):
         parts = urlsplit(url)
         return parts.scheme=="https" and (url==sec_index or archive_pattern.fullmatch(url) or
@@ -53,16 +97,33 @@ def sign(path, cohort, cohort_hash, answer, cache, registry=None):
         if (not raw or meta["url"]!=url or meta["sha256"]!=entry["sha256"] or meta.get("http_status")!=200
                 or hashlib.sha256(raw).hexdigest()!=entry["sha256"] or not official(url)):
             raise ValueError("reviewed inventory does not match the saved source")
-        if not answer["gaps"]:
+        dynamic_index = (not issuer_review or url == sec_index
+                         or archive_pattern.fullmatch(url) or url in issuer_review["pages"])
+        if not answer["gaps"] and dynamic_index:
             captured = datetime.fromisoformat(meta.get("fetched_at", ""))
             cutoff = date.fromisoformat(window["end"]) + timedelta(days=1)
             if captured.tzinfo is None or captured.astimezone(ZoneInfo("America/New_York")).date() < cutoff:
                 raise ValueError("inventory was not captured after the complete disclosure window")
+        if issuer_review and url in issuer_review["pages"] + issuer_review["releases"]:
+            parsed = _read_snapshot(entry, cache, raw=raw)
+            if url in issuer_review["pages"]:
+                links = _ArchiveLinks(url)
+                links.feed(raw.decode("utf-8", "replace"))
+                page_links[url] = links.links
+                if url == issuer_review["pages"][-1]:
+                    boundary = issuer_review["boundary_evidence"]
+                    quote = boundary.get("quote")
+                    day = parse_date(quote) if isinstance(quote, str) else None
+                    if (not day or day.isoformat() > window["start"] or quote not in parsed["text"]
+                            or boundary.get("url") != url):
+                        raise ValueError("oldest reviewed archive page needs a dated quote reaching the window start")
         if archive_pattern.fullmatch(url):
             page = json.loads(raw)
             if (not isinstance(page.get("form"), list) or not isinstance(page.get("filingDate"), list)
                     or len(page["filingDate"]) != len(page["form"])):
                 raise ValueError("invalid historical submissions page")
+            if issuer_review:
+                current_reports.append(page)
         if url == sec_index:
             index = json.loads(raw)
             if int(index["cik"]) != cik or not isinstance(index["filings"]["recent"]["form"],list):
@@ -72,11 +133,32 @@ def sign(path, cohort, cohort_hash, answer, cache, registry=None):
                     or len(recent["filingDate"]) != len(recent["form"])
                     or not isinstance(index["filings"].get("files"), list)):
                 raise ValueError("incomplete SEC submissions inventory")
+            if issuer_review:
+                current_reports.append(recent)
             for segment in index["filings"].get("files", []):
                 if segment["filingFrom"] <= window["end"] and segment["filingTo"] >= window["start"]:
                     required_pages.add("https://data.sec.gov/submissions/" + segment["name"])
     if not answer["gaps"] and required_pages.difference(entry["url"] for entry in answer["inventory"]):
         raise ValueError("matching historical filing indexes are missing")
+    if issuer_review:
+        pages = issuer_review["pages"]
+        if any(b not in page_links[a] for a, b in zip(pages, pages[1:])):
+            raise ValueError("issuer archive pagination links do not connect the pinned pages")
+        if set(issuer_review["releases"]).difference(set.union(*page_links.values())):
+            raise ValueError("reviewed issuer releases must be linked from the archive pages")
+        for page in current_reports:
+            for i, form in enumerate(page["form"]):
+                if form not in ("8-K", "6-K", "8-K/A", "6-K/A") or not window["start"] <= page["filingDate"][i] <= window["end"]:
+                    continue
+                accession = page["accessionNumber"][i]
+                base = f"https://www.sec.gov/Archives/edgar/data/{cik}/{accession.replace('-', '')}/"
+                directories = {base + name for name in ("index.json", accession + "-index.htm", accession + "-index.html")}
+                primary = page["primaryDocument"][i]
+                mirror_path = "/" + accession + "/" + primary
+                mirror = any(urlsplit(u).hostname == ir_host and urlsplit(u).path.endswith(mirror_path)
+                             for u in inventory_urls)
+                if not inventory_urls.intersection(directories) or not (base + primary in inventory_urls or mirror):
+                    raise ValueError("combined reference needs a filing directory and primary document for " + accession)
     for item in answer["events"]:
         event = item["event"]
         if (not window["start"]<=date.fromisoformat(event["published_at"][:10]).isoformat()<=window["end"]
@@ -84,9 +166,14 @@ def sign(path, cohort, cohort_hash, answer, cache, registry=None):
             raise ValueError("event is duplicated or outside the scope")
         if not official(item["document"]["url"]):
             raise ValueError("event must cite a registered issuer or SEC disclosure")
+        if issuer_review and item["document"]["url"] not in inventory_urls:
+            raise ValueError("include the reviewed event document in the combined reference inventory")
         ids.add(event["source_event_id"])
         _pins(event,item["evidence"],_read_snapshot(item["document"],cache))
-    packed = _json(dict(answer, inventory_policy=2))
+    record = dict(answer, inventory_policy=3, issuer_archive_review=issuer_review)
+    if answer["gaps"] and answer.get("issuer_archive_review"):
+        record["partial_issuer_archive_review"] = answer["issuer_archive_review"]
+    packed = _json(record)
     with closing(sqlite3.connect(path)) as db,db:
         db.execute(_SCHEMA)
         db.execute("BEGIN IMMEDIATE")
@@ -99,6 +186,40 @@ def sign(path, cohort, cohort_hash, answer, cache, registry=None):
             raise ValueError("window was signed at another version")
         db.execute("INSERT INTO window_answer VALUES (?,?,?,?,?,?)",(*key,version+1,_now(),packed))
         return {"version":version+1,"events":len(ids),"gaps":answer["gaps"]}
+
+
+def _scope_observation(row, docs):
+    gaps = list(row.get("coverage_gaps", []))
+    if any(d["status"] not in ("done", "pending") for d in docs):
+        gaps.append("document_unavailable")
+    sec, ir = row.get("sec", {}), row.get("ir", {})
+    if sec.get("archive_page_gaps") or sec.get("archive_page_limit_reached"):
+        gaps.append("sec_archive_incomplete")
+    decisions = row.get("recovery_decisions", [])
+    unreadable = [{"url": d["url"], "sha256": d.get("sha256"), "quality": d.get("content_quality")}
+                  for d in decisions if d.get("reason") == "snapshot_unusable"]
+    return {"unreadable_snapshots": unreadable, "gaps": gaps, "issuer_status": ir.get("status"),
+            "zero_links_reason": ir.get("zero_links_reason"), "issuer_candidate_links": ir.get("candidate_links"),
+            "issuer_links_attempted": ir.get("links_attempted"), "sec_oldest_filing": sec.get("recent_list_oldest"),
+            "candidate_documents_read": sum(d["status"] == "done" for d in docs),
+            "deferred_requests": [v["url"] for v in decisions if v["action"] == "defer"]}
+
+
+def _reference_status(answer, combined, ir_home):
+    if not answer:
+        return "unsigned"
+    if answer["gaps"]:
+        return "reference_gap"
+    version = answer.get("inventory_policy")
+    if version not in (2, 3):
+        return "requires_resign"
+    if combined:
+        review = answer.get("issuer_archive_review")
+        if version != 3 or not review:
+            return "requires_resign"
+        if ir_home and urlsplit(review["pages"][0]).netloc != urlsplit(ir_home).netloc:
+            return "requires_resign"
+    return "signed"
 
 
 def score(path,cohort,cohort_hash,reports):
@@ -121,7 +242,13 @@ def score(path,cohort,cohort_hash,reports):
                 state = "source_gap"
             else:
                 state = "completed"
-            runs[key] = state, {doc["digest"] for doc in docs if doc["status"] == "done"}
+            observation = _scope_observation(row, docs)
+            if state == "completed" and observation["gaps"]:
+                state = "source_gap"
+            selected = {(v["url"], v["sha256"]) for v in row.get("recovery_decisions", [])
+                        if row.get("origin") == "cache_discovery" and v["action"] == "selected"}
+            runs[key] = (state, {doc["digest"] for doc in docs if doc["status"] == "done"},
+                         observation, selected, data["config"].get("registry", {}).get(row["ticker"], {}).get("ir_home"))
     answers = {}
     if Path(path).is_file():
         with closing(sqlite3.connect(Path(path).resolve().as_uri()+"?mode=ro",uri=True)) as db:
@@ -131,14 +258,38 @@ def score(path,cohort,cohort_hash,reports):
     found = expected = 0
     for w in cohort["windows"]:
         for ticker in cohort["issuers"]:
-            item = {"ticker":ticker,"window":w["id"]}
+            item = {"ticker":ticker,"window":w["id"], "start": w["start"], "end": w["end"]}
             a = answers.get((ticker,w["id"]))
-            state,hits = runs.get((ticker,w["start"],w["end"]), ("missing_run",set()))
-            item["run_status"] = state
-            if not a or a["gaps"] or a.get("inventory_policy") != 2:
-                item["status"] = "unsigned" if not a else "reference_gap" if a["gaps"] else "requires_resign"
+            state, hits, observation, selected, ir_home = runs.get(
+                (ticker,w["start"],w["end"]), ("missing_run", set(), {}, set(), None))
+            combined = bool(ir_home or cohort.get("protocol_version") == "us-forward-discovery-1")
+            review = a.get("issuer_archive_review") if a else None
+            reference = _reference_status(a, combined, ir_home)
+            scan = "finished" if state in ("source_gap", "completed") else state
+            scope = "known_gaps" if observation.get("gaps") else "not_assessed"
+            if scan == "finished":
+                scope = "known_gaps" if state == "source_gap" else "unproven"
+                if scope == "unproven" and reference == "signed":
+                    needed = {(v["url"], v["sha256"]) for v in a["inventory"]}
+                    if needed and needed <= selected:
+                        scope = "reviewed_inventory_matched"
+                    else:
+                        scope = "known_gaps"
+                        selected_urls = {url for url, _ in selected}
+                        observation["missing_reviewed_urls"] = sorted(url for url, _ in needed if url not in selected_urls)
+                        observation["different_snapshot_urls"] = sorted(url for url, _ in needed - selected if url in selected_urls)
+            if scan == "finished" and observation["issuer_candidate_links"] == 0 and not observation["zero_links_reason"]:
+                observation["zero_links_reason"] = "no_in_scope_ranked_links" if observation["issuer_status"] == "examined" else "unknown"
+            if review:
+                observation["reviewed_issuer_archive"] = review
+            item.update(run_status=state, execution_status=scan, source_status=scope,
+                        reference_status=reference, source_observation=observation)
+            if reference != "signed":
+                item["status"] = reference
             elif state != "completed":
                 item["status"] = state
+            elif scope != "reviewed_inventory_matched":
+                item["status"] = "source_gap"
             else:
                 events = a["events"]
                 n = sum(x["document"]["sha256"] in hits for x in events)
@@ -148,7 +299,10 @@ def score(path,cohort,cohort_hash,reports):
             rows.append(item)
     return {"registered":len(rows),"scored":sum(x["status"]=="scored" for x in rows),
             "expected_events":expected,"events_with_source_found":found,
-            "event_disclosure_recall":found/expected if expected else None,"windows":rows}
+            "event_disclosure_recall":found/expected if expected else None,
+            "status_counts": {key: dict(Counter(row[key] for row in rows))
+                              for key in ("execution_status", "source_status", "reference_status")},
+            "windows":rows}
 
 
 def command(args):

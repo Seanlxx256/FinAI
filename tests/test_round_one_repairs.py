@@ -33,10 +33,11 @@ class AcceptanceRepairs(unittest.TestCase):
         key = hashlib.sha256(url.encode()).hexdigest()
         base = self.root/key[:2]/key
         base.parent.mkdir(exist_ok=True)
-        raw = json.dumps(body).encode()
+        raw = body if isinstance(body, bytes) else json.dumps(body).encode()
         digest = hashlib.sha256(raw).hexdigest()
         base.with_suffix(".body").write_bytes(raw)
-        metadata = {"url":url,"sha256":digest,"fetched_at":when,"http_status":200}
+        metadata = {"url":url,"sha256":digest,"fetched_at":when,"http_status":200,
+                    "content_type":"text/html" if isinstance(body, bytes) else "application/json"}
         base.with_suffix(".json").write_text(json.dumps(metadata))
         return {"url":url,"sha256":digest}
 
@@ -68,7 +69,8 @@ class AcceptanceRepairs(unittest.TestCase):
             self.assertEqual(result["windows"][0]["status"],status)
             self.assertEqual(result["scored"],count)
         check("not_started",0)
-        data["coverage"] = [{"ticker":"AA","coverage_gaps":[]}]
+        data["coverage"] = [{"ticker":"AA","origin":"cache_discovery","coverage_gaps":[], "recovery_decisions":[
+            dict(self.answer["inventory"][0],action="selected")]}]
         data["documents"] = [{"status":"pending","digest":"one","links":[{"ticker":"AA"}]}]
         check("partial",0)
         data["documents"][0]["status"] = "snapshot_unavailable"
@@ -78,6 +80,47 @@ class AcceptanceRepairs(unittest.TestCase):
         with closing(sqlite3.connect(self.root/"reference.sqlite")) as db, db:
             db.execute("UPDATE window_answer SET answer=json_remove(answer,'$.inventory_policy')")
         check("requires_resign",0)
+
+    def test_zero_ranked_links_requires_independent_archive_and_matching_pins(self):
+        home, older = "https://issuer.test/news", "https://issuer.test/news?page=2"
+        registry = {"AA": {"ir_home": home}}
+        db = self.root / "reference.sqlite"
+        timestamp = "2026-11-18T12:00:00Z"
+        def archive(url, date_text, link=""):
+            body = ("<html><article>" + date_text + " Official investor releases for this issuer. " * 10
+                    + link + "</article></html>").encode()
+            return self.snapshot(url, body, timestamp)
+        index = self.snapshot(self.index, self.body, timestamp)
+        page_two = archive(older, "October 30, 2026")
+        self.answer["inventory"] = [index, archive(home, "November 14, 2026"), page_two]
+        config = dict(self.window, registry=registry)
+        row = {"ticker":"AA", "origin":"cache_discovery", "sec":{"status":"examined"}, "ir":{"status":"examined",
+               "candidate_links":0,"links_attempted":0}, "recovery_decisions":[]}
+        data = {"audit":{"status":"verified"}, "config":config, "coverage":[row], "documents":[]}
+        def observe():
+            with patch("d2d.us_batch.report", return_value=data):
+                return score(db,self.cohort,"hash",["batch"])["windows"][0]
+        self.assertEqual((observe()["execution_status"], observe()["source_status"], observe()["reference_status"]),
+                         ("finished","unproven","unsigned"))
+        with patch("d2d.forward_coverage.authorized_reviewer"):
+            with self.assertRaisesRegex(ValueError, "registered issuer archive"):
+                sign(db,self.cohort,"hash",self.answer,self.root,registry)
+            self.answer["issuer_archive_review"] = {"start":self.window["start"],"end":self.window["end"],
+                "pagination_checked":True,"pages":[home, older],"releases":[],
+                "boundary_evidence":{"url":older,"quote":"October 30, 2026"}}
+            with self.assertRaisesRegex(ValueError,"pagination links"):
+                sign(db,self.cohort,"hash",self.answer,self.root,registry)
+            page_one = archive(home, "November 14, 2026", '<a href="?page=2">Older releases</a>')
+            self.answer["inventory"] = [index,page_one,page_two]
+            sign(db,self.cohort,"hash",self.answer,self.root,registry)
+        row["recovery_decisions"] = [dict(v,action="selected") for v in (index,page_one)]
+        self.assertEqual(observe()["status"], "source_gap")
+        self.assertEqual(observe()["source_observation"]["missing_reviewed_urls"], [older])
+        row["recovery_decisions"].append(dict(page_two,action="selected",sha256="f"*64))
+        self.assertEqual(observe()["source_observation"]["different_snapshot_urls"], [older])
+        row["recovery_decisions"][-1].update(page_two)
+        self.assertEqual((observe()["reference_status"],observe()["source_status"],observe()["status"]),
+                         ("signed","reviewed_inventory_matched","scored"))
 
     def test_policy_validation_requires_independent_bytes_and_source_metadata(self):
         db = self.root/"policy.sqlite"

@@ -165,7 +165,8 @@ class _DiscoveryReplay:
             self.decisions.append({"step": step, "url": url, "cache_slot": slot,
                                    "action": "try_next_approved_cache" if reason and slot < len(self.fetchers)
                                    else "selected" if not reason else "defer",
-                                   "reason": reason, "sha256": doc.sha256 or None})
+                                   "reason": reason, "sha256": doc.sha256 or None,
+                                   "content_quality": doc.content_quality or None})
             if not reason:
                 return data, doc
         doc.ok = False

@@ -66,12 +66,26 @@ def _links(fetcher, entry, start, end, limit, *, approved_live=False):
         return [], {**result, "status": "home_unavailable"}
     raw = Path(home_doc.snapshot_path).read_bytes().decode("utf-8", "replace")
     links = []
-    for _, url, label in rank_links(home, raw, limit=None, allow_pdf=True):
+    ranked = rank_links(home, raw, limit=None, allow_pdf=True)
+    same_host_links = 0
+    for _, url, label in ranked:
         if urlsplit(url).netloc != urlsplit(home).netloc or url == home:
             continue
+        same_host_links += 1
         hint = link_date(url, label)
         if hint is None or start <= hint <= end:
             links.append((url, label))
+    if not links:
+        if not ranked:
+            result["zero_links_reason"] = "no_ranked_disclosure_links"
+        elif all(url == home for _, url, _ in ranked):
+            result["zero_links_reason"] = "only_archive_self_link"
+        elif not same_host_links:
+            result["zero_links_reason"] = "no_eligible_same_host_links"
+        else:
+            result["zero_links_reason"] = "all_dated_links_outside_window"
+    result["ranked_links"] = len(ranked)
+    result["same_host_links"] = same_host_links
     docs = [home_doc]
     dated_articles = []
     for url, label in links[:limit]:
