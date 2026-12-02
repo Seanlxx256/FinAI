@@ -549,7 +549,6 @@ def cmd_run(args):
         if incoming["event_type"] != "CASH_DISTRIBUTION":
             raise ValueError("US claim verification currently supports cash distributions")
         claim = casemod.case_to_claim(incoming)
-        claim.strict_temporal = True
     elif args.case:
         cs = casemod.load(CASES)
         match = [c for c in cs if c["case_id"] == args.case]
@@ -562,26 +561,30 @@ def cmd_run(args):
         if claim is None:
             print("no claim:", info)
             return
+    operational = not args.case or bool(getattr(args, "claim_file", None))
+    if operational:
+        claim.strict_temporal = True
     if (not claim.case_id or Path(claim.case_id).name != claim.case_id
             or claim.case_id in (".", "..")):
         raise ValueError("case ID must be a single filename component")
     r = make_router(ROOT, args.mode)
-    journal = getattr(args,"decisions_db",None) or RUNS / "single" / "escalations.sqlite"
+    if not operational and getattr(args, "decisions_db", None):
+        raise ValueError("research fixtures use the isolated case-replay journal")
+    journal = getattr(args,"decisions_db",None) or RUNS / ("single" if operational else "case-replay") / "escalations.sqlite"
     key = claim_key(claim)
     previous = read_current(journal, key)
     expected_revision = previous["coordination"]["revision"] if previous else 0
-    learn = not getattr(args,"prepare_review",False) and not args.no_learn and client is None and not has_escalation(journal, claim)
+    learn = operational and not getattr(args,"prepare_review",False) and not args.no_learn and client is None and not has_escalation(journal, claim)
     inputs = {}
     if getattr(args,"monitor_root",None):
         from d2d.us_monitor import captured_documents
         inputs["captured"] = captured_documents(args.monitor_root,claim)
-    retired = retired_sources(journal)
+    retired = retired_sources(journal, key)
     if retired:
         inputs["retired"] = retired
     res = r.run(claim,args.route,learn=learn,**inputs)
     payload = res.to_dict()
     shadow = None
-    operational = bool(getattr(args,"claim_file",None))
     if client is not None or operational:
         from d2d.ai.shadow import run_shadow
         from d2d.hybrid.experiment import rule_extractions

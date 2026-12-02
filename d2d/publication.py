@@ -2,6 +2,8 @@
 from contextlib import closing
 import json
 import os
+import re
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 import sqlite3
 import tempfile
@@ -24,6 +26,10 @@ CREATE TABLE IF NOT EXISTS claim_publication (
 );
 CREATE TABLE IF NOT EXISTS source_change (
     old_sha256 TEXT NOT NULL, change_id TEXT NOT NULL, observed_at TEXT NOT NULL,
+    PRIMARY KEY(old_sha256,change_id)
+);
+CREATE TABLE IF NOT EXISTS event_change (
+    old_sha256 TEXT NOT NULL, change_id TEXT NOT NULL, scope TEXT NOT NULL,
     PRIMARY KEY(old_sha256,change_id)
 );
 CREATE TABLE IF NOT EXISTS decision_ack (
@@ -57,14 +63,53 @@ def read_current(path, key):
         return json.loads(row[2]) if row else None
 
 
-def retired_sources(path):
+def affected_component(payload, digest, scope):
+    """Exclude only a uniquely evidenced sibling in the same official disclosure."""
+    doc_ids = {d["doc_id"] for d in payload.get("documents", []) if d.get("sha256") == digest}
+    quotes = [e.get("quote", "") for e in payload.get("evidence", []) if e.get("doc_id") in doc_ids]
+    labels = {label for quote in quotes for label in
+              re.findall(r"\b(regular|special|supplemental)\b(?=(?: cash)? (?:dividend|distribution)\b)", quote.lower())}
+    if len(labels) != 1 or labels.intersection(scope["components"]) or "unknown" in scope["components"]:
+        return True
+    label = next(iter(labels))
+    siblings = [entry for entry in scope["siblings"] if entry["component"] == label]
+    if len(siblings) != 1 or not siblings[0].get("amount"):
+        return True
+    try:
+        amount = Decimal(siblings[0]["amount"])
+        if amount != Decimal(str(payload["claim"]["fields"].get("distribution_amount"))):
+            return True
+    except InvalidOperation:
+        return True
+    # A mere occurrence of a component word elsewhere in a long quote is insufficient.
+    pattern = rf"\b{label}(?: cash)? (?:dividend|distribution)(?: of)?\s+\$?([0-9]+(?:\.[0-9]+)?) per share\b"
+    for quote in quotes:
+        match = re.fullmatch(r"(?:a |the )?" + pattern + r"[.]?", quote.strip().lower())
+        if match and Decimal(match.group(1)) == amount:
+            return False
+    return True
+
+
+def retired_sources(path, key=None):
     path = Path(path).resolve()
     if not path.is_file():
         return set()
     with closing(sqlite3.connect(path.as_uri()+"?mode=ro",uri=True)) as db:
         if not db.execute("SELECT 1 FROM sqlite_master WHERE name='source_change'").fetchone():
             return set()
-        return {row[0] for row in db.execute("SELECT DISTINCT old_sha256 FROM source_change")}
+        hashes = {row[0] for row in db.execute("SELECT DISTINCT old_sha256 FROM source_change")}
+        if key and db.execute("SELECT 1 FROM sqlite_master WHERE name='claim_publication'").fetchone():
+            row = _latest(db, key)
+            if row:
+                prior = json.loads(row[2])
+                # A scoped hold retires the evidence for this claim only.
+                for ticket in prior["coordination"]["escalation_ids"]:
+                    entry = db.execute("SELECT payload FROM escalation WHERE id=?", (ticket,)).fetchone()
+                    if entry:
+                        digest = json.loads(entry[0])["finding"].get("old_sha256")
+                        if digest:
+                            hashes.add(digest)
+        return hashes
 
 
 def publish(path, claim, rule, shadow, expected_revision, *, review=None):
@@ -114,7 +159,11 @@ def publish(path, claim, rule, shadow, expected_revision, *, review=None):
                 db.execute("INSERT INTO review_resolution VALUES (?,?,?,?,?,?)",
                            (ticket, key, revision, review["reviewer"], review["reason"], now_iso()))
         for doc in rule["documents"]:
-            for change, in db.execute("SELECT change_id FROM source_change WHERE old_sha256=?", (doc["sha256"],)):
+            changes = [row[0] for row in db.execute("SELECT change_id FROM source_change WHERE old_sha256=?", (doc["sha256"],))]
+            for change,scope in db.execute("SELECT change_id,scope FROM event_change WHERE old_sha256=?", (doc["sha256"],)):
+                if affected_component(dict(rule,claim=_claim_input(claim)),doc["sha256"],json.loads(scope)):
+                    changes.append(change)
+            for change in changes:
                 finding = {"source_change":change,"old_sha256":doc["sha256"]}
                 ticket = _digest([key,finding])
                 # Even a new claim must not publish using a previously retired source.

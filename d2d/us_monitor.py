@@ -20,6 +20,7 @@ from .us_store import connect, _json
 
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS watch(ticker TEXT PRIMARY KEY, next_day TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS watch_change(seq INTEGER PRIMARY KEY, ticker TEXT NOT NULL, active INTEGER NOT NULL, at REAL NOT NULL);
 CREATE TABLE IF NOT EXISTS job(ticker TEXT, day TEXT, state TEXT NOT NULL DEFAULT 'pending',
  tries INTEGER NOT NULL DEFAULT 0, due REAL NOT NULL DEFAULT 0, PRIMARY KEY(ticker,day));
 CREATE TABLE IF NOT EXISTS research_slice(batch TEXT PRIMARY KEY,at REAL,error TEXT);
@@ -46,20 +47,27 @@ def tick(root, tickers, start, *, through=None, max_jobs=10, registry=None, mode
             db.execute("INSERT OR IGNORE INTO settings VALUES (1,?)",(desired_model,))
             if db.execute("SELECT model FROM settings WHERE id=1").fetchone()[0] != desired_model:
                 raise ValueError("monitor model changed; use a separate root")
-            for ticker in sorted(set(tickers)):
-                db.execute("INSERT OR IGNORE INTO watch VALUES (?,?)", (ticker, start.isoformat()))
+            if "active" not in {r[1] for r in db.execute("PRAGMA table_info(watch)")}:
+                db.execute("ALTER TABLE watch ADD COLUMN active INTEGER NOT NULL DEFAULT 1")
+            requested = set(tickers)
+            active = {r[0] for r in db.execute("SELECT ticker FROM watch WHERE active=1")}
+            db.executemany("INSERT INTO watch_change(ticker,active,at) VALUES (?,?,?)",
+                           [(t,int(t in requested),time.time()) for t in sorted(active ^ requested)])
+            db.executemany("UPDATE watch SET active=0 WHERE ticker=?", [(t,) for t in active-requested])
+            for ticker in sorted(requested):
+                db.execute("INSERT OR IGNORE INTO watch(ticker,next_day) VALUES (?,?)", (ticker, start.isoformat()))
                 cursor = date.fromisoformat(db.execute("SELECT next_day FROM watch WHERE ticker=?", (ticker,)).fetchone()[0])
                 while cursor <= end:
                     db.execute("INSERT OR IGNORE INTO job(ticker,day) VALUES (?,?)", (ticker,cursor.isoformat()))
                     cursor += timedelta(days=1)
-                db.execute("UPDATE watch SET next_day=? WHERE ticker=?", (cursor.isoformat(),ticker))
+                db.execute("UPDATE watch SET active=1,next_day=? WHERE ticker=?", (cursor.isoformat(),ticker))
             # A released OS lock proves the former worker exited. A GET may be safely retried.
             db.execute("UPDATE attempt SET finished=?,report=? WHERE finished IS NULL",
                        (time.time(),_json({"reason":"worker_interrupted"})))
             db.execute("UPDATE job SET state=CASE WHEN tries>=3 THEN 'needs_review' ELSE 'pending' END WHERE state='running'")
         for _ in range(max_jobs):
             row = db.execute("""SELECT ticker,day,tries FROM job WHERE state='pending' AND due<=?
-                              ORDER BY tries,day,ticker LIMIT 1""", (time.time(),)).fetchone()
+                              AND ticker IN (SELECT ticker FROM watch WHERE active=1) ORDER BY tries,day,ticker LIMIT 1""", (time.time(),)).fetchone()
             if not row:
                 break
             ticker,day,tries = row
@@ -116,13 +124,13 @@ def tick(root, tickers, start, *, through=None, max_jobs=10, registry=None, mode
                 db.execute("UPDATE job SET state=?,due=? WHERE ticker=? AND day=?",
                            (state,time.time()+min(3600,60*2**number),ticker,day))
         # Account for every sibling batch, including reservations made before a crash.
-        rows = db.execute("""SELECT r.batch,state FROM research r LEFT JOIN research_slice s ON s.batch=r.batch
+        rows = db.execute("""SELECT r.batch,state,w.active FROM research r JOIN watch w USING(ticker) LEFT JOIN research_slice s ON s.batch=r.batch
                              ORDER BY coalesce(s.at,0),day,ticker,number""").fetchall()
         costs = {}
-        for path,_ in rows:
+        for path,_,_ in rows:
             with closing(sqlite3.connect(Path(path).as_uri()+"?mode=ro",uri=True)) as ledger:
                 costs[path] = ledger.execute("SELECT count(*),coalesce(sum(charge),0) FROM model WHERE status!='pending'").fetchone()
-        pending = [(path,state) for path,state in rows if state not in ("complete","needs_review")]
+        pending = [(path,state) for path,state,active in rows if active and state not in ("complete","needs_review")]
         for path,state in pending[:max_jobs]:
             other_calls = sum(v[0] for k,v in costs.items() if k != path)
             other_tokens = sum(v[1] for k,v in costs.items() if k != path)
@@ -143,7 +151,8 @@ def tick(root, tickers, start, *, through=None, max_jobs=10, registry=None, mode
             with db:
                 db.execute("UPDATE research SET state=? WHERE batch=?",
                            ("complete" if result["stop_reason"]=="idle" else result["stop_reason"],path))
-        return {"windows":dict(db.execute("SELECT state,count(*) FROM job GROUP BY state")),
+        return {"paused_tickers": [r[0] for r in db.execute("SELECT ticker FROM watch WHERE active=0 ORDER BY ticker")],
+                "windows":dict(db.execute("SELECT state,count(*) FROM job GROUP BY state")),
                 "research":dict(db.execute("SELECT state,count(*) FROM research GROUP BY state")),
                 "reserved_or_spent_calls":sum(v[0] for v in costs.values()),
                 "reserved_or_spent_tokens":sum(v[1] for v in costs.values())}
@@ -155,15 +164,15 @@ def command(args, model=None, investigate=None, prepare=None):
         raise ValueError("positive budgets require a configured live model")
     if args.interval is not None and args.interval < 1:
         raise ValueError("interval must be positive")
-    tickers = args.universe.read_text().upper().split()
     import re
-    if any(not re.fullmatch(r"[A-Z0-9][A-Z0-9.-]{0,19}", t) for t in tickers):
-        raise ValueError("invalid watchlist ticker")
-    registry = load_registry(args.issuer_registry) if args.issuer_registry else {}
-    ciks = json.loads(args.cohort.read_text())["issuers"] if args.cohort else {}
-    if args.cohort and not set(tickers)<=ciks.keys():
-        raise ValueError("watchlist ticker missing from registered cohort")
     while True:
+        tickers = args.universe.read_text().upper().split()
+        if any(not re.fullmatch(r"[A-Z0-9][A-Z0-9.-]{0,19}", t) for t in tickers):
+            raise ValueError("invalid watchlist ticker")
+        registry = load_registry(args.issuer_registry) if args.issuer_registry else {}
+        ciks = json.loads(args.cohort.read_text())["issuers"] if args.cohort else {}
+        if args.cohort and not set(tickers)<=ciks.keys():
+            raise ValueError("watchlist ticker missing from registered cohort")
         summary = tick(args.root,tickers,args.start,through=args.through,max_jobs=args.max_jobs,registry=registry, registry_path=args.issuer_registry,model=model,
                               model_calls=args.total_model_calls, model_tokens=args.total_model_tokens,registered_ciks=ciks)
         journal = args.decisions_db or args.root / "decisions.sqlite"

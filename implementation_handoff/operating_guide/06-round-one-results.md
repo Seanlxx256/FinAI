@@ -41,3 +41,11 @@ python3 cli.py us-coverage --db runs/us-monitor/reference.sqlite score \
   --batch runs/model-local/us-forward-discovery/audited/early.sqlite \
   --batch runs/model-local/us-forward-discovery/audited/late.sqlite
 ```
+
+## 第一轮补验：同一公告内的更正范围
+
+此前五项是首批复现清单。补验基于 b8999d9（与 d0b8844 之间的 cli.py 和 d2d 代码无差异）。本轮累计六项可复现行为，其中 F5 的期望处置仍待运营确定。
+
+**F6 高：更正一笔派息会连带冻结同公告内另一笔。** 隔离夹具向发布模块提供两条已核验申报，各自引用同一公告中的常规派息或特别派息条款。通过事件库导入两个正式事件，再只向常规派息导入金额更正，执行官方版本同步。事件库的版本数分别为 2 和 1；发布库的两个当前状态却都从 VERIFIED 变成 REVIEW_REQUIRED。两条历史记录均可读取。该实验测量更正传播，不测量提取准确率。[复现程序](../../runs/module-acceptance/d0b8844/round-1/probe_scope.py) · [实际输出](../../runs/module-acceptance/d0b8844/round-1/probe_scope.json)
+
+影响是无关事件被暂停、审核量增加；本例没有观察到错金额被放行。下一轮纳入更正传播工作包，分别验收“明确更正单一组成”和“整份公告撤回”：前者只重核受影响申报，后者才应覆盖全部依赖该原件的申报。范围无法判明时保留冻结并记录原因。

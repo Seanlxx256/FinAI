@@ -9,7 +9,7 @@ import sqlite3
 
 from .coordinator import REVIEW_REQUIRED, _SCHEMA, _canonical, _digest
 from .net import now_iso
-from .publication import _PUBLICATIONS
+from .publication import _PUBLICATIONS, affected_component
 
 
 def review_packet(previous, rule, claim):
@@ -58,7 +58,7 @@ def signed_review(path, submission, documents):
     return {k: submission[k] for k in ("tickets", "revision", "reviewer", "reason", "documents", "claim_key", "recheck_sha256")}
 
 
-def operate(path, action, *, key=None, consumer=None, revision=None, digest=None, change=None):
+def operate(path, action, *, key=None, consumer=None, revision=None, digest=None, change=None, event_scope=None):
     with closing(sqlite3.connect(Path(path).resolve().as_uri() + "?mode=rw", uri=True)) as db, db:
         db.executescript(_SCHEMA + _PUBLICATIONS)
         db.execute("BEGIN IMMEDIATE")
@@ -83,17 +83,22 @@ def operate(path, action, *, key=None, consumer=None, revision=None, digest=None
         if action == "source-change":
             if not change or not change.strip():
                 raise ValueError("source change ID required")
-            db.execute("INSERT OR IGNORE INTO source_change VALUES (?,?,?)",(digest,change,now_iso()))
+            if event_scope is None:
+                db.execute("INSERT OR IGNORE INTO source_change VALUES (?,?,?)",(digest,change,now_iso()))
+            else:
+                db.execute("INSERT OR IGNORE INTO event_change VALUES (?,?,?)",(digest,change,_canonical(event_scope)))
         affected = []
         for key, revision, raw in db.execute("""SELECT p.claim_key,p.revision,p.payload
                 FROM claim_publication p WHERE revision=(SELECT max(q.revision) FROM claim_publication q
                 WHERE q.claim_key=p.claim_key) AND EXISTS
                 (SELECT 1 FROM json_each(p.payload,'$.documents') WHERE json_extract(value,'$.sha256')=?)""",
                                               (digest,)).fetchall():
+            payload = json.loads(raw)
+            if event_scope and not affected_component(payload,digest,event_scope):
+                continue
             affected.append(key)
             if action == "impact":
                 continue
-            payload = json.loads(raw)
             _freeze(db, payload, {"source_change":change,"old_sha256":digest}, "SOURCE_CHANGE_REQUIRES_REVIEW")
         return {"affected_claims": affected}
 
@@ -157,16 +162,24 @@ def sync_official_versions(path, events_db):
     unlinked = []
     with closing(sqlite3.connect(Path(events_db).resolve().as_uri()+"?mode=ro",uri=True)) as events:
         rows = events.execute("""
-            SELECT e.source_id,e.source_event_id,v.version,old.sha256
+            SELECT e.source_id,e.source_event_id,v.version,old.sha256,p.payload,e.security_id,v.payload
             FROM event_version v JOIN event e ON e.id=v.event_id
             JOIN source s ON s.id=e.source_id AND s.role='official'
             JOIN event_version p ON p.event_id=v.event_id AND p.version=v.version-1
             LEFT JOIN document_version old ON old.id=p.document_id
             ORDER BY e.id,v.version""")
-        for source, event, version, old in rows:
+        for source, event, version, old, prior, security, replacement in rows:
             change = _canonical([source,event,version])
             if old:
-                result = operate(path,"source-change",digest=old,change=change)
+                others = events.execute("""SELECT DISTINCT e.id,e.security_id,v.payload FROM event e
+                    JOIN event_version v ON v.event_id=e.id JOIN document_version d ON d.id=v.document_id
+                    WHERE e.source_id=? AND e.source_event_id<>? AND d.sha256=?""",(source,event,old))
+                others = list(others)
+                same_security = all(sid == security for _, sid, _ in others)
+                components = {json.loads(prior)["component"], json.loads(replacement)["component"]}
+                scope = {"components": sorted(components),
+                         "siblings": [json.loads(body) for _, _, body in others] if same_security else []}
+                result = operate(path,"source-change",digest=old,change=change,event_scope=scope)
                 affected.update(result["affected_claims"])
             else:
                 unlinked.append({"source":source,"event":event,"version":version})

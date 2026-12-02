@@ -50,12 +50,17 @@ def transition(path, action, item):
                 examples = item["validation"]
                 if {r["expect_review"] for r in examples}!={True,False}:
                     raise ValueError("both positive and negative independent examples required")
+                if len({r["sha256"] for r in examples}) != len(examples):
+                    raise ValueError("validation documents must have distinct content hashes")
                 import hashlib
                 for r in examples:
                     raw = Path(r["document"]).read_bytes()
                     if (type(r["expect_review"]) is not bool or hashlib.sha256(raw).hexdigest()!=r["sha256"]
                             or r["sha256"]==body["example_sha256"]):
                         raise ValueError("invalid or reused validation snapshot")
+                    meta = json.loads(Path(r["document"]).with_suffix(".json").read_text())
+                    if (meta.get("url"),meta.get("sha256"),meta.get("content_type")) != (r["url"],r["sha256"],r["content_type"]):
+                        raise ValueError("validation source metadata does not match capture")
                     from .content.parse import parse_document
                     parsed = parse_document(raw,url=r["url"],content_type=r["content_type"])
                     if not parsed["quality"]["usable"] or _matches(body,r["url"],parsed["text"])!=r["expect_review"]:

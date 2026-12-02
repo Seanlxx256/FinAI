@@ -1,6 +1,8 @@
 """Score independent official-event discovery at the disclosure stage."""
 from contextlib import closing
-from datetime import date
+from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
+import re
 import hashlib
 import json
 from pathlib import Path
@@ -33,9 +35,11 @@ def sign(path, cohort, cohort_hash, answer, cache, registry=None):
     sec_index = f"https://data.sec.gov/submissions/CIK{cik:010d}.json"
     ir = (registry or {}).get(ticker,{}).get("ir_home","")
     ir_host = urlsplit(ir).hostname
+    archive_pattern = re.compile(rf"https://data\.sec\.gov/submissions/CIK{cik:010d}-submissions-[0-9]+\.json")
+    required_pages = set()
     def official(url):
         parts = urlsplit(url)
-        return parts.scheme=="https" and (url==sec_index or
+        return parts.scheme=="https" and (url==sec_index or archive_pattern.fullmatch(url) or
               (parts.hostname=="www.sec.gov" and parts.path.startswith(f"/Archives/edgar/data/{cik}/")) or
               (ir_host and parts.hostname==ir_host))
     if sec_index not in {entry["url"] for entry in answer["inventory"]} and not answer["gaps"]:
@@ -49,10 +53,30 @@ def sign(path, cohort, cohort_hash, answer, cache, registry=None):
         if (not raw or meta["url"]!=url or meta["sha256"]!=entry["sha256"] or meta.get("http_status")!=200
                 or hashlib.sha256(raw).hexdigest()!=entry["sha256"] or not official(url)):
             raise ValueError("reviewed inventory does not match the saved source")
+        if not answer["gaps"]:
+            captured = datetime.fromisoformat(meta.get("fetched_at", ""))
+            cutoff = date.fromisoformat(window["end"]) + timedelta(days=1)
+            if captured.tzinfo is None or captured.astimezone(ZoneInfo("America/New_York")).date() < cutoff:
+                raise ValueError("inventory was not captured after the complete disclosure window")
+        if archive_pattern.fullmatch(url):
+            page = json.loads(raw)
+            if (not isinstance(page.get("form"), list) or not isinstance(page.get("filingDate"), list)
+                    or len(page["filingDate"]) != len(page["form"])):
+                raise ValueError("invalid historical submissions page")
         if url == sec_index:
             index = json.loads(raw)
             if int(index["cik"]) != cik or not isinstance(index["filings"]["recent"]["form"],list):
                 raise ValueError("the submissions snapshot does not identify this issuer")
+            recent = index["filings"]["recent"]
+            if not answer["gaps"] and (not isinstance(recent.get("filingDate"), list)
+                    or len(recent["filingDate"]) != len(recent["form"])
+                    or not isinstance(index["filings"].get("files"), list)):
+                raise ValueError("incomplete SEC submissions inventory")
+            for segment in index["filings"].get("files", []):
+                if segment["filingFrom"] <= window["end"] and segment["filingTo"] >= window["start"]:
+                    required_pages.add("https://data.sec.gov/submissions/" + segment["name"])
+    if not answer["gaps"] and required_pages.difference(entry["url"] for entry in answer["inventory"]):
+        raise ValueError("matching historical filing indexes are missing")
     for item in answer["events"]:
         event = item["event"]
         if (not window["start"]<=date.fromisoformat(event["published_at"][:10]).isoformat()<=window["end"]
@@ -62,7 +86,7 @@ def sign(path, cohort, cohort_hash, answer, cache, registry=None):
             raise ValueError("event must cite a registered issuer or SEC disclosure")
         ids.add(event["source_event_id"])
         _pins(event,item["evidence"],_read_snapshot(item["document"],cache))
-    packed = _json(answer)
+    packed = _json(dict(answer, inventory_policy=2))
     with closing(sqlite3.connect(path)) as db,db:
         db.execute(_SCHEMA)
         db.execute("BEGIN IMMEDIATE")
@@ -88,8 +112,16 @@ def score(path,cohort,cohort_hash,reports):
             key = (row["ticker"],data["config"]["start"],data["config"]["end"])
             if key in runs:
                 raise ValueError("two supplied runs cover the same security window")
-            runs[key] = {d["digest"] for d in data["documents"] if d["status"]=="done" and
-                         any(link["ticker"]==row["ticker"] for link in d["links"])}
+            docs = [doc for doc in data["documents"] if any(link["ticker"] == row["ticker"] for link in doc["links"])]
+            if row.get("status") == "pending":
+                state = "not_started"
+            elif any(doc["status"] == "pending" for doc in docs):
+                state = "partial"
+            elif row.get("coverage_gaps") or any(doc["status"] != "done" for doc in docs):
+                state = "source_gap"
+            else:
+                state = "completed"
+            runs[key] = state, {doc["digest"] for doc in docs if doc["status"] == "done"}
     answers = {}
     if Path(path).is_file():
         with closing(sqlite3.connect(Path(path).resolve().as_uri()+"?mode=ro",uri=True)) as db:
@@ -101,9 +133,12 @@ def score(path,cohort,cohort_hash,reports):
         for ticker in cohort["issuers"]:
             item = {"ticker":ticker,"window":w["id"]}
             a = answers.get((ticker,w["id"]))
-            hits = runs.get((ticker,w["start"],w["end"]))
-            if not a or a["gaps"] or hits is None:
-                item["status"] = "unsigned" if not a else "reference_gap" if a["gaps"] else "missing_run"
+            state,hits = runs.get((ticker,w["start"],w["end"]), ("missing_run",set()))
+            item["run_status"] = state
+            if not a or a["gaps"] or a.get("inventory_policy") != 2:
+                item["status"] = "unsigned" if not a else "reference_gap" if a["gaps"] else "requires_resign"
+            elif state != "completed":
+                item["status"] = state
             else:
                 events = a["events"]
                 n = sum(x["document"]["sha256"] in hits for x in events)
