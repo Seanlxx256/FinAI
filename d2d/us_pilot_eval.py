@@ -24,10 +24,13 @@ _USAGE_BASES = ("reported", "estimated", "simulated")
 
 
 def _reference_candidate(event):
-    return {"component": event["component"],
+    candidate = {"component": event["component"],
             "fields": {key: evidence["value"] for key, evidence in event["field_evidence"].items() if key in _FIELDS},
             "source": event["source"], "field_evidence": event["field_evidence"],
             "component_basis": event["component_basis"], "field_errors": event["field_errors"]}
+    if "binding_spans" in event:
+        candidate["binding_spans"] = event["binding_spans"]
+    return candidate
 
 
 def _ai_candidates(shadow):

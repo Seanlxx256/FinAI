@@ -227,7 +227,7 @@ has this right — do not break it.
 
 Forcing two sources doubles attempts. Use a risk tier to decide whether to pay.
 
-The risk driver hangs directly on Ulysses 5.a. The dividend adjustment factor:
+The illustrative dividend impact diagnostic uses this adjustment factor:
 
 ```latex
 AF_{t-1}^i = \frac{Price_{t-1}^i}{Price_{t-1}^i - Dist_t^i \times (1 - Tax_t^i)}
@@ -439,9 +439,9 @@ Without this batch, the nine adjudication classes in §6 are untested code.
 - **12 real cases were still unlabelled by a human.** Conflict Resolution Precision
   needs human labels; until then only numerator and denominator can be reported, not
   a percentage.
-- **The 5.c split-formula contradiction is unresolved** (A/B applied to a reverse
-  split is off by 11×). This design covers 5.a dividends only; the convention must be
-  confirmed with the counterparty before extending to splits.
+- **The split contract remains to be implemented.** Store old and new units
+  separately and validate ratio direction against the announcement before
+  computing any downstream adjustment.
 
 ---
 
@@ -693,7 +693,7 @@ Seven real corporate actions the system had not seen were fed in:
 
 Root cause: **the architecture abstained when fields disagreed, not when the nature of
 the event changed.** An optional dividend's amount, currency and both dates are all
-clean and all four layers pass, but the Ulysses 5.a cash formula does not apply at all.
+clean and all four layers may pass even when the cash adjustment model is inapplicable.
 **Field agreement does not mean the event type is right.**
 
 "Amount pending approval" was blocked at the time, but not because
@@ -786,11 +786,10 @@ less evidence.
 - **May not self-learn:** what event this is, which AF formula applies, how tax is
   withheld. The cost of being wrong is a holdings amount, and it is not reversible.
 
-The living evidence is in the document itself: Ulysses 5.c writes both `1+SplitRatio`
-and the A/B convention for the split formula; a 10-for-1 reverse split reads literally
-as 1.1 where 0.1 is correct — **an 11× difference in holdings**. If a human-written
-spec is not self-consistent, letting the system induce the correct convention from data
-is gambling with money.
+For example, a one-for-ten reverse split converts ten old shares into one new
+share before any treatment of fractional shares. Confusing the two quantities
+changes the holdings calculation. Define the units in the contract and require
+original evidence for both sides of the ratio.
 
 **Do not extend the playbook's learning ability into the second class.** The value of a
 pure rule-based core is precisely that its failure modes are predictable and

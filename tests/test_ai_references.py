@@ -7,9 +7,12 @@ from d2d.extract import extract_dividend_table
 from test_ai_shadow import make_doc
 
 
-def review(text, events, tables=()):
+def review(text, events, tables=(), *, published_at=None):
+    doc = make_doc(text)
+    if published_at is not None:
+        doc.published_at = published_at
     _, _, sources, _ = build_reference_prompt(
-        make_doc(text), [{"text": text, "start": 0}], tables)
+        doc, [{"text": text, "start": 0}], tables)
     return resolve_reference_output(
         json.dumps({"schema_version": REFERENCE_SCHEMA_VERSION, "events": events}), sources)
 
@@ -107,3 +110,137 @@ class TestReferenceReview(unittest.TestCase):
         self.assertTrue(ok, errors)
         self.assertEqual(events[0]["field_errors"], {"record_date": "ambiguous_date"})
         self.assertEqual(set(events[0]["field_evidence"]), {"amount", "pay_date"})
+
+    def test_linked_amount_and_payment_keep_independent_spans(self):
+        cases = [
+            ("The board declared a quarterly cash dividend. A quarterly cash dividend of $0.12 "
+             "per common share will be paid on March 2, 2026, to stockholders of record on February 20, 2026.",
+             "regular", "0.12", "2026-03-02", "2026-02-20", 2),
+            ("The board declared a special cash dividend of $2.00 per share. "
+             "The Company's total cash outlay for this special dividend will be approximately $19 million. "
+             "The dividend will be paid on January 8, 2027, to shareholders of record on November 17, 2026.",
+             "special", "2.00", "2027-01-08", "2026-11-17", 2),
+            ("The IBM board of directors approved a regular quarterly cash dividend of $1.69 per common share, "
+             "to stockholders of record on November 10, 2026. With payment of the December 10, 2026 dividend, "
+             "IBM will have paid consecutive quarterly dividends every year since 1916.",
+             "regular", "1.69", "2026-12-10", "2026-11-10", 2),
+        ]
+        for text, component, amount, pay, record, spans in cases:
+            with self.subTest(component=component, amount=amount):
+                ok, errors, rows = review(text, [{"paragraph_id": "p1", "component": component}],
+                                          published_at="2026-02-01")
+                self.assertTrue(ok)
+                self.assertEqual(errors, [])
+                row = rows[0]
+                self.assertEqual(row["grounding_rejections"], [])
+                self.assertEqual(len(row["binding_spans"]), spans)
+                self.assertEqual({k: f["value"] for k, f in row["field_evidence"].items()},
+                                 {"amount": amount, "pay_date": pay, "record_date": record})
+                for field in row["field_evidence"].values():
+                    start, end = field["span"]
+                    self.assertEqual(text[start:end], field["quote"])
+                    self.assertTrue(any(a <= start < end <= b for a, b in row["binding_spans"]))
+
+    def test_stops_at_distinct_declarations_historical_text_and_class_changes(self):
+        anchor = "The board declared a regular cash dividend of $0.27 per share. "
+        continuations = [
+            "Another issuer held a meeting. The dividend is payable on December 10, 2026.",
+            "The dividend was previously announced. The dividend is payable on December 10, 2026.",
+            "The special dividend will be paid on December 10, 2026.",
+            "The dividend will be paid on December 10, 2026 by a different issuer.",
+            "The dividend is payable on December 10, 2026, to preferred holders.",
+            "The dividend is payable on December 10, 2026, to holders of Class A common stock.",
+            "The dividend is payable on December 10, 2026 and the supplemental distribution will be paid on December 15, 2026.",
+            "The board declared a special cash dividend of $0.45 per share. "
+            "The dividend is payable on December 10, 2026.",
+        ]
+        for text in continuations:
+            with self.subTest(continuation=text):
+                _, _, rows = review(anchor + text, [{"paragraph_id": "p1", "component": "regular"}])
+                self.assertEqual(set(rows[0]["field_evidence"]), {"amount"})
+                self.assertIn("event_fields_insufficient", rows[0]["grounding_rejections"])
+        _, _, rows = review(anchor + continuations[-1], [{"paragraph_id": "p2", "component": "special"}])
+        self.assertEqual(set(rows[0]["field_evidence"]), {"amount"})
+
+    def test_withholds_conflicting_payment_without_losing_other_fields(self):
+        text = ("The board declared a regular cash dividend of $0.27 per share, payable on November 16, 2026, "
+                "to stockholders of record on November 12, 2026. The dividend is payable on November 18, 2026.")
+        _, _, rows = review(text, [{"paragraph_id": "p1", "component": "regular"}])
+        self.assertEqual(rows[0]["field_errors"], {"pay_date": "ambiguous_date"})
+        self.assertEqual(set(rows[0]["field_evidence"]), {"amount", "record_date"})
+
+    def test_qualification_keeps_fields_under_review(self):
+        text = ("The board declared a regular cash dividend of $0.27 per share, payable on November 16, 2026, "
+                "to stockholders of record on November 12, 2026. Payment remains subject to board approval.")
+        _, _, rows = review(text, [{"paragraph_id": "p1", "component": "regular"}])
+        self.assertEqual(rows[0]["field_errors"]["binding"], "conditional_or_cancelled_followup")
+        self.assertIn("current_declaration_unproven", rows[0]["grounding_rejections"])
+
+    def test_stitched_earlier_payment_is_not_a_new_announcement(self):
+        text = ("The board declared a regular cash dividend of $0.27 per share. "
+                "The dividend is payable on November 16, 2026 to stockholders of record on November 12, 2026.")
+        doc = make_doc(text)
+        doc.published_at = "2026-11-20"
+        _, _, sources, _ = build_reference_prompt(doc, [{"text": text, "start": 0}], [])
+        _, _, rows = resolve_reference_output(
+            json.dumps({"schema_version": REFERENCE_SCHEMA_VERSION,
+                        "events": [{"paragraph_id": "p1", "component": "regular"}]}), sources)
+        self.assertEqual(rows[0]["field_evidence"]["pay_date"]["value"], "2026-11-16")
+        self.assertIn("current_declaration_unproven", rows[0]["grounding_rejections"])
+
+    def test_dual_amount_and_transfer_register_have_separate_pins(self):
+        text = ("The Board declared a regular dividend of two dollars and thirty-five cents (US$2.35) per share, "
+                "payable on December 10, 2026, to holders of common shares as listed on the stock transfer records "
+                "of the issuer at the close of business on November 18, 2026.")
+        _, _, rows = review(text, [{"paragraph_id": "p1", "component": "regular"}])
+        fields = rows[0]["field_evidence"]
+        self.assertEqual({k: row["value"] for k, row in fields.items()}, {
+            "amount": "2.35", "currency": "USD", "record_date": "2026-11-18", "pay_date": "2026-12-10",
+        })
+        for row in fields.values():
+            start, end = row["span"]
+            self.assertEqual(text[start:end], row["quote"])
+        conflicting = text.replace("US$2.35", "US$2.53")
+        _, _, rows = review(conflicting, [{"paragraph_id": "p1", "component": "regular"}])
+        self.assertEqual(rows[0]["field_errors"]["amount"], "written_numeric_amount_conflict")
+        self.assertEqual(rows[0]["field_evidence"], {})
+
+    def test_completed_board_authorization_and_cash_payment_date(self):
+        declaration = ("The Board of Directors authorized a regular dividend in the amount of $0.42 per share, "
+                       "payable in cash on December 15, 2026, to holders of record as of November 30, 2026")
+        selection = [{"paragraph_id": "p1", "component": "regular"}]
+        _, _, rows = review(declaration + ".", selection)
+        self.assertEqual(rows[0]["grounding_rejections"], [])
+        self.assertEqual(rows[0]["field_evidence"]["pay_date"]["value"], "2026-12-15")
+        for unproven in (
+            "If " + declaration + ".",
+            declaration + ", subject to shareholder approval.",
+            declaration.replace("a regular dividend", "a preferred dividend") + ".",
+            "The Board has authorized a repurchase program for common stock and described a prior dividend of "
+            "$0.42 per share, payable in cash on December 15, 2026, to holders of record on November 30, 2026.",
+        ):
+            with self.subTest(unproven=unproven):
+                _, _, rows = review(unproven, selection)
+                self.assertTrue(rows[0]["grounding_rejections"])
+
+    def test_from_rate_is_comparison_and_additional_rate_remains_ambiguous(self):
+        text = ("The Board declared an increase in its common stock monthly cash dividend "
+                "to $0.2740 per share from $0.2715 per share. "
+                "The dividend is payable on December 15, 2026, to holders of record on November 30, 2026.")
+        selection = [{"paragraph_id": "p1", "component": "regular"}]
+        _, _, rows = review(text, selection)
+        fields = rows[0]["field_evidence"]
+        self.assertEqual(fields["amount"]["value"], "0.2740")
+        self.assertEqual(fields["pay_date"]["value"], "2026-12-15")
+        self.assertNotIn("0.2715", fields["amount"]["quote"])
+        ambiguous = text.replace("from $0.2715 per share", "and a special dividend of $0.2715 per share")
+        _, _, rows = review(ambiguous, selection)
+        self.assertEqual(rows[0]["field_errors"]["amount"], "ambiguous_per_share_rate")
+        self.assertNotIn("amount", rows[0]["field_evidence"])
+
+    def test_transfer_reference_without_holder_cutoff_is_not_a_record_date(self):
+        text = ("The Board declared a regular dividend of $0.55 per share, payable on December 15, 2026. "
+                "The transfer records were reviewed on November 30, 2026.")
+        _, _, rows = review(text, [{"paragraph_id": "p1", "component": "regular"}])
+        self.assertEqual(rows[0]["field_evidence"]["pay_date"]["value"], "2026-12-15")
+        self.assertNotIn("record_date", rows[0]["field_evidence"])

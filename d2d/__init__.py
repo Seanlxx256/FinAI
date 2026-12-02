@@ -1,8 +1,7 @@
-"""Document-to-Data: evidence-based Corporate Action verification (US-DIST).
+"""CA Evidence, an independent corporate actions research and verification project.
 
-A from-scratch, dependency-free reproduction of the research-and-verification
-framework described in the project introduction, with the field contract
-reverse-derived from the Ulysses calculation specification.
+The current verifier covers US cash distributions (US-DIST) and supports
+offline replay of public disclosures.
 """
 
 __version__ = "0.1.0"

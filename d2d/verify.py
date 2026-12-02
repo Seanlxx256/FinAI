@@ -510,7 +510,7 @@ def verify(claim, security: Security,
     # ---- Event shape veto ----
     # Runs OUTSIDE the field contract on purpose. An optional or scrip dividend
     # has a clean amount, currency and two dates: every field check passes, yet
-    # Ulysses 5.a (cash) is the wrong formula. Field agreement is not evidence
+    # The cash dividend adjustment model does not apply. Field agreement is not evidence
     # that the event is the kind we model.
     shapes: list[dict] = []
     for doc in docs:
@@ -589,7 +589,7 @@ def verify(claim, security: Security,
         status = Status.VERIFIED
         reasons.append(Reason.ALL_FIELDS_EVIDENCED)
 
-    # ---- Downstream impact ranking (Ulysses 5.a) ----
+    # ---- Illustrative cash dividend impact ranking ----
     impact = None
     amt = next((f for f in fields if f.field_name == "distribution_amount"), None)
     if amt and amt.claimed is not None and amt.found is not None:

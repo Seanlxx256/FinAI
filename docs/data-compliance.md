@@ -134,13 +134,13 @@ introduced later.
 
 ---
 
-## 3. Approved external wording
+## 3. External wording
 
 **May say:** robots.txt access control is implemented; the fetch layer uniformly
 enforces Disallow and Crawl-delay; policy state and per-host decisions are auditable.
 
-**May not say:** data compliance is solved / a compliance review is complete / the
-data is free to use inside UBS systems.
+**Claims requiring separate approval:** completion of a compliance review and
+rights to use the data in any specific deployment or distribution.
 
 **Suggested wording:**
 > robots.txt access control is implemented; data-use rights (applicability of the

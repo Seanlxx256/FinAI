@@ -84,7 +84,7 @@ Status **BLOCKED**, reason codes: CONFLICTING_EVIDENCE
 | record_date | 2026-11-12 | 2026-11-12 | SUPPORTED | no |
 | pay_date | 2026-11-16 | 2026-11-16 | SUPPORTED | no |
 
-### Downstream impact (Ulysses 5.a, reference price 100)
+### Illustrative cash dividend impact (assumed price 100)
 - AF (from the claimed amount): 1.027749229188078108941418294
 - AF (from the evidenced amount): 1.002707309736287977539356262
 - **Relative holdings error: 2.4974%**

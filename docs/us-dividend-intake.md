@@ -264,38 +264,38 @@ To reuse a key in the current Zsh session, read it once at a hidden prompt and
 export it. Both modes of `tools/check_model.zsh` reuse the exported value.
 
 ```zsh
-read -rs 'QIS_MODEL_API_KEY?OpenAI API key: ' && { print; export QIS_MODEL_API_KEY; }
+read -rs 'CA_EVIDENCE_MODEL_API_KEY?OpenAI API key: ' && { print; export CA_EVIDENCE_MODEL_API_KEY; }
 ./tools/check_model.zsh --sec-shadow
 ```
 
-Use `unset QIS_MODEL_API_KEY` to remove the value from that shell before ending
+Use `unset CA_EVIDENCE_MODEL_API_KEY` to remove the value from that shell before ending
 the session.
 
 The client sends Chat Completions requests with bearer authentication. Copy the
 template when setting up a new checkout:
 
 ```bash
-install -m 600 .env.qis.example .env.qis
+install -m 600 .env.ca-evidence.example .env.ca-evidence
 ```
 
-Open `.env.qis` locally and fill in `QIS_MODEL_ID` and `QIS_MODEL_API_KEY`. The
+Open `.env.ca-evidence` locally and fill in `CA_EVIDENCE_MODEL_ID` and `CA_EVIDENCE_MODEL_API_KEY`. The
 template uses the OpenAI Chat Completions endpoint. For another approved,
 compatible endpoint, set its full HTTPS URL and add its hostname to
-`QIS_MODEL_ALLOWED_HOSTS`. Put a key in the credential field, never in the
+`CA_EVIDENCE_MODEL_ALLOWED_HOSTS`. Put a key in the credential field, never in the
 endpoint URL. The file is ignored by Git. The parser reads literal assignments
 and applies process environment variables as overrides. It does not source the
 file as a shell script.
 
-- `QIS_MODEL_PROFILE=completion_tokens` sends `max_completion_tokens` and leaves
+- `CA_EVIDENCE_MODEL_PROFILE=completion_tokens` sends `max_completion_tokens` and leaves
   temperature unset. The sample file uses this profile.
-- `QIS_MODEL_PROFILE=chat` sends `max_tokens` and temperature `0`. It is the
+- `CA_EVIDENCE_MODEL_PROFILE=chat` sends `max_tokens` and temperature `0`. It is the
   default for existing environment-only configurations.
 
 Verify settings before sending the first request:
 
 ```bash
-python3 cli.py model-check --model-env .env.qis
-python3 cli.py model-check --model-env .env.qis --live
+python3 cli.py model-check --model-env .env.ca-evidence
+python3 cli.py model-check --model-env .env.ca-evidence --live
 ```
 
 The first command performs local validation. The second makes one bounded
@@ -311,7 +311,7 @@ check distinguishes certificate, DNS, timeout and HTTP errors without showing
 the provider's raw response or the credential.
 
 If the network uses a certificate trusted by macOS but missing from Python's
-bundle, set `QIS_MODEL_TRANSPORT=macos_curl` on macOS. This uses the system curl's
+bundle, set `CA_EVIDENCE_MODEL_TRANSPORT=macos_curl` on macOS. This uses the system curl's
 native TLS trust, with certificate and hostname checks still enabled. The
 interactive script already selects it. To use the same path in later shadow
 runs, export that setting or add it to your private model environment file.
@@ -325,7 +325,7 @@ tools/check_model.zsh --sec-shadow
 
 The script prompts with terminal echo disabled if the session has no key. To
 use a private file instead, run
-`python3 cli.py sec-shadow-smoke --live-model --model-env .env.qis`.
+`python3 cli.py sec-shadow-smoke --live-model --model-env .env.ca-evidence`.
 The live run sends selected original paragraphs and tables from the AAPL and
 MAIN exhibits, with at most one request and 700 output tokens per exhibit and
 no retries. In `ai-reference-1`, the model proposes a dividend component and
@@ -335,7 +335,7 @@ references a paragraph or a table row. For example:
 {"schema_version":"ai-reference-1","events":[{"table_id":"t2","row_id":"r1","component":"regular"}]}
 ```
 
-QIS parses the supported amount and dates from the identified paragraph or
+CA Evidence parses the supported amount and dates from the identified paragraph or
 from the columns of that exact row. The report includes the original snippet,
 document span, and table, row, and column IDs for each supported field. A bare
 dollar symbol leaves the currency unspecified. Invalid references and field
@@ -343,6 +343,19 @@ errors are recorded separately so independent proposals survive. The report
 also lists eligible table rows the model did not resolve, and distinguishes
 components corroborated by the source text from model proposals. Selection is
 bounded, so its coverage reflects the excerpts sent to the model.
+
+For prose, a paragraph reference can identify a bounded group consisting of
+the declaration and its immediately linked terms. Each field keeps its own
+original span, and the review records the sentence spans used for binding.
+A distinct event, security mismatch, or historical context interrupts the
+binding. Conflicting dates are omitted from the candidate, and an explicit
+qualification leaves the declaration pending in shadow. The prompt version
+identifies the updated reference inventory.
+
+The US prose grounder validates paired written and numeric amounts, separates
+explicit old rates from the newly declared rate, and checks board authorization
+independently of amount and date roles. Amount conflicts and uncertain scopes
+stay visible in research diagnostics.
 
 The HTML parser maps original cells to their logical row and column ranges,
 including `rowspan` and `colspan`. Rules and reference review use the same
@@ -367,7 +380,7 @@ After the smoke check passes, signed pilot documents can be evaluated with:
 
 ```bash
 python3 cli.py us-dividends --db us-dividends.sqlite evaluate-pilot RUN_ID \
-  --model-env .env.qis --live-model --compare-legacy --max-documents 2
+  --model-env .env.ca-evidence --live-model --compare-legacy --max-documents 2
 ```
 
 The historical `hybrid-eval` command accepts the same `--model-env` and

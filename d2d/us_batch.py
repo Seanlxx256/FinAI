@@ -165,13 +165,16 @@ def _read_document(db, digest, fetchers):
                 failures.append("unreadable")
                 continue
             source_type = next(link["source_type"] for link in links if link["url"] == url)
+            publication_dates = sorted({link["published"] for link in links})
+            evidence_dates = {link["published"] for link in links if link["url"] == url and link["published"]}
             doc = SourceDocument(digest, url, SourceType(source_type), "", 200, True,
-                                 sha256=digest, text=parsed["text"])
+                                 sha256=digest, text=parsed["text"],
+                                 published_at=next(iter(evidence_dates)) if len(evidence_dates) == 1 else None)
             # Document-level selection is independent of ticker and vendor claim.
             chunks = select_chunks(doc.text, doc.doc_id)
             prepared = ReferenceInput(chunks, *build_reference_prompt(doc, chunks, parsed["tables"]))
             reviews = {day: rule_reference_reviews(prepared, day)
-                       for day in sorted({link["published"] for link in links})}
+                       for day in publication_dates}
             result = {"evidence_url": url, "rules_by_publication_date": reviews,
                       "omitted_rows": prepared.omitted_rows, "references": len(prepared.sources)}
             return result, prepared

@@ -375,9 +375,8 @@ it.
 
 ### 16.7 The AF impact figure takes assumed inputs
 
-`tax` defaults to 0 and price is fixed at 100, whereas 5.a requires the withholding
-rate for the issuer's place of incorporation (0 for a short position). No rate table
-is implemented. Every output now carries:
+`tax` defaults to 0 and price is fixed at 100 for this sensitivity analysis.
+Actual withholding requires market, position and holder context. Every output carries:
 
 - `illustrative: true`
 - `price_basis` / `tax_rate` / `tax_basis: assumed_zero_no_incorporation_rate_table`
@@ -645,7 +644,7 @@ again requires another batch of issuers never touched before.
 - `_SOURCE_RANK` grading by domain was known to be wrong; the code was not yet changed
 - Three-state time anchoring, T1/T2 risk tiering and `AttemptRole=LEAD` still
   unimplemented
-- The A/B contradiction in the 5.c split formula unresolved
+- The split event contract and explicit old-to-new ratio direction remained unimplemented
 - The review's suggested Agent Planner is **within already-rejected scope** (this
   project is defined as pure rules, no LLM); the review itself also argued against
   doing it first

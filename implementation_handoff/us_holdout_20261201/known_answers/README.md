@@ -18,7 +18,7 @@
 ## 复跑
 
 ```zsh
-cd /Users/slxx256/Desktop/QIS
+# Run from the repository root
 PYTHONDONTWRITEBYTECODE=1 python3 implementation_handoff/us_holdout_20261201/known_answers/replay.py
 ```
 

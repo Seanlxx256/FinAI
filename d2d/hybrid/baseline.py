@@ -140,7 +140,7 @@ def environment_info() -> dict:
     cred_names = sorted(k for k in os.environ
                         if any(t in k.upper() for t in
                                ("OPENAI", "ANTHROPIC", "AZURE_", "DASHSCOPE",
-                                "DEEPSEEK", "MOONSHOT", "ARK_API", "QIS_MODEL")))
+                                "DEEPSEEK", "MOONSHOT", "ARK_API", "CA_EVIDENCE_MODEL")))
     return {
         "python": sys.version.split()[0],
         "platform": platform.platform(),
@@ -183,7 +183,7 @@ def _isolated_checkout(root: Path, dest: Path) -> dict:
 def run_checks(root: Path, out_dir: Path) -> list[dict]:
     out_dir.mkdir(parents=True, exist_ok=True)
     results = []
-    with tempfile.TemporaryDirectory(prefix="qis-baseline-") as td:
+    with tempfile.TemporaryDirectory(prefix="ca-evidence-baseline-") as td:
         iso = Path(td) / "checkout"
         iso.mkdir()
         note = _isolated_checkout(root, iso)

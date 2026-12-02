@@ -159,7 +159,7 @@ def make_variants(base: dict) -> list[dict]:
     v["fields"]["currency"] = "CAD"
     v["ground_truth"] = {"expected_status": "BLOCKED", "label_source": "constructed",
                          "reviewed": True,
-                         "note": "USD distribution relabelled CAD; breaks 5.a currency consistency"}
+                         "note": "USD distribution relabelled CAD, causing a currency mismatch"}
     out.append(v)
 
     v = deepcopy(base)

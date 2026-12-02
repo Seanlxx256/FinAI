@@ -492,7 +492,7 @@ def has_distribution_content(text: str) -> bool:
 # The field contract can only catch "the values disagree". It cannot catch
 # "this is not the kind of event the AF formula assumes". An optional/scrip
 # dividend has a perfectly clean amount, currency and two dates -- every field
-# check passes -- yet Ulysses 5.a (cash) is the wrong formula for it.
+# check passes even though the cash dividend adjustment model is inapplicable.
 #
 # This sentinel is a VETO, not an extractor: it never produces a field value and
 # never resolves anything. It only decides whether to abstain. Same design rule

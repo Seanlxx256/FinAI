@@ -91,7 +91,7 @@ class TestDates(unittest.TestCase):
         self.assertTrue(problems)
 
 
-class TestUlyssesFormula(unittest.TestCase):
+class TestCashDividendAdjustment(unittest.TestCase):
     def test_5a_matches_document_example(self):
         af = af_dividend(Decimal("100"), Decimal("2"), Decimal("0"))
         self.assertAlmostEqual(float(af), 100 / 98, places=9)
@@ -1106,7 +1106,7 @@ class TestHostCircuitBreaker(unittest.TestCase):
     def test_open_circuit_short_circuits_without_network(self):
         from pathlib import Path as _P
         from d2d.net import Fetcher, Recorder
-        f = Fetcher(_P("/tmp/qis-circuit-test"), Recorder("t"), mode="live")
+        f = Fetcher(_P("/tmp/ca-evidence-circuit-test"), Recorder("t"), mode="live")
         f._host_timeouts = {"slow.example": 2}
         raw, status, ctype, err = f._network("https://slow.example/page")
         self.assertIsNone(raw)
@@ -1115,7 +1115,7 @@ class TestHostCircuitBreaker(unittest.TestCase):
     def test_healthy_host_is_not_blocked(self):
         from pathlib import Path as _P
         from d2d.net import Fetcher, Recorder
-        f = Fetcher(_P("/tmp/qis-circuit-test"), Recorder("t"), mode="live")
+        f = Fetcher(_P("/tmp/ca-evidence-circuit-test"), Recorder("t"), mode="live")
         f._host_timeouts = {"slow.example": 2}
         self.assertEqual(f._host_timeouts.get("other.example", 0), 0)
 
@@ -1405,7 +1405,7 @@ class TestRobotsCompliance(unittest.TestCase):
         (d / f"{host}.json").write_text(json.dumps(
             {"host": host, "state": state,
              "fetched_at": datetime.now(timezone.utc).isoformat()}))
-        return RobotsPolicy(d, "QIS-Test/0.1 (test@example.com)")
+        return RobotsPolicy(d, "CA-Evidence-Test/0.1 (test@example.com)")
 
     def test_vendor_terms_exception_is_actually_earned(self):
         # The vendor forbids automation except for crawlers that follow
@@ -1509,7 +1509,7 @@ class TestRobotsSoft404(unittest.TestCase):
         if ctype:
             meta["content_type"] = ctype
         (d / f"{host}.json").write_text(json.dumps(meta))
-        return RobotsPolicy(d, "QIS-Test/0.1 (test@example.com)")
+        return RobotsPolicy(d, "CA-Evidence-Test/0.1 (test@example.com)")
 
     def test_cached_html_labelled_parsed_is_denied_on_load(self):
         # The stored label says parsed; the body says otherwise. The body wins,
@@ -1676,7 +1676,7 @@ class TestRealOnlyConfidenceBound(unittest.TestCase):
         import inspect
         import importlib.util
         spec = importlib.util.spec_from_file_location(
-            "qis_cli", Path(__file__).resolve().parents[1] / "cli.py")
+            "ca_evidence_cli", Path(__file__).resolve().parents[1] / "cli.py")
         cli = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(cli)
         src = inspect.getsource(cli._review_import)
@@ -1929,7 +1929,7 @@ class TestFreezeAndConsistency(unittest.TestCase):
     def _cli(self):
         import importlib.util
         spec = importlib.util.spec_from_file_location(
-            "qis_cli2", Path(__file__).resolve().parents[1] / "cli.py")
+            "ca_evidence_cli2", Path(__file__).resolve().parents[1] / "cli.py")
         m = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(m)
         return m

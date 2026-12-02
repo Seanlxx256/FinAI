@@ -22,7 +22,7 @@ CSWC 的 8-K 封面确认 CSWC 是纳斯达克上市普通股。签核草案按�
 从 [签核草案](signoff.template.json) 复制出 `signoff.json`。审核人填写署名、提交 ID、来源 ID、授权依据和保留期限，确认 CSWC 的内部证券 ID、币种及全部四笔后，将其 `evaluation_complete` 设为 `true`。审核人确认 JBSS 全文结论后保留 `no_new_dividend`。
 
 ```zsh
-cd /Users/slxx256/Desktop/QIS
+# Run from the repository root
 PAIR_DIR="$PWD/implementation_handoff/us_holdout_20261201/first_pair"
 LOCAL_DIR="$PWD/runs/model-local/us-holdout-20261201"
 PAIR_RUN=f830407651a56f2f43ea48a1cbd4ddcf9ba04a411868da0c6c1418b928fe4aa8
@@ -32,11 +32,11 @@ python3 cli.py us-dividends --db "$LOCAL_DIR/review.sqlite" review-pilot "$PAIR_
 python3 cli.py us-dividends --db "$LOCAL_DIR/review.sqlite" \
   sign-discovery "$PAIR_DIR/signoff.json" --cache "$LOCAL_DIR/snapshots"
 
-QIS_MODEL_ENDPOINT=https://api.openai.com/v1/chat/completions \
-QIS_MODEL_ID=gpt-4.1-mini QIS_MODEL_PROFILE=chat QIS_MODEL_TRANSPORT=macos_curl \
+CA_EVIDENCE_MODEL_ENDPOINT=https://api.openai.com/v1/chat/completions \
+CA_EVIDENCE_MODEL_ID=gpt-4.1-mini CA_EVIDENCE_MODEL_PROFILE=chat CA_EVIDENCE_MODEL_TRANSPORT=macos_curl \
 python3 cli.py us-dividends --db "$LOCAL_DIR/review.sqlite" \
   evaluate-pilot "$PAIR_RUN" --cache "$LOCAL_DIR/snapshots" \
   --live-model --compare-legacy --max-documents 2
 ```
 
-真实评估命令使用当前终端导出的 `QIS_MODEL_API_KEY`，两份文件总计最多四次模型请求。运行结果自动保存到 `runs/model-local/`，可从最新的 `evaluate-pilot-*.json` 读取。
+真实评估命令使用当前终端导出的 `CA_EVIDENCE_MODEL_API_KEY`，两份文件总计最多四次模型请求。运行结果自动保存到 `runs/model-local/`，可从最新的 `evaluate-pilot-*.json` 读取。

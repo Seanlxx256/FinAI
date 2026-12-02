@@ -1,0 +1,82 @@
+"""Bounded US dividend prose terms used by the shared reference grounder."""
+
+import re
+from decimal import Decimal
+
+from ..extract import AMOUNT_RX, DATE_FRAG, INCREASE_RX, STOCK_QUALIFIED_RX
+
+
+BOARD_AUTHORIZATION = re.compile(
+    r"\b(?:the\s+)?(?:board(?:\s+of\s+directors)?|directors)\s+"
+    r"(?:(?:has|have)\s+)?authori[sz]ed\s+(?:a|the|its)\s+"
+    r"(?:(?:regular|ordinary|quarterly|monthly|annual|special|supplemental|cash)\s+){0,4}"
+    r"dividend\b", re.I)
+AUTHORIZATION = re.compile(r"\bauthori[sz]ed\b", re.I)
+INCREASE_DECLARATION = re.compile(
+    r"\b(?:declared|declares|approved)\s+an\s+increase\s+in\s+(?:its|the)\s+"
+    r"(?:(?:common stock|common share|quarterly|monthly|annual|regular|cash)\s+){0,5}dividend\b", re.I)
+TRANSFER_RECORD_DATE = re.compile(
+    r"\b(?:holders|shareholders|stockholders)\s+of\s+(?:the\s+)?(?:common (?:stock|shares)|ordinary shares)"
+    r"\s+as\s+(?:shown|listed|recorded)\s+on\s+(?:the\s+)?(?:stock\s+)?transfer\s+records"
+    r"(?:\s+of\s+(?:the\s+)?(?:company|corporation|issuer))?\s+"
+    r"(?:as\s+of\s+|at\s+)?(?:the\s+close\s+of\s+business\s+(?:on\s+|of\s+)?)"
+    rf"(?P<d>{DATE_FRAG})(?!\d)", re.I)
+CASH_PAYMENT_DATE = re.compile(
+    rf"\b(?:payable|will\s+be\s+paid)\s+in\s+cash\s+on\s+(?P<d>{DATE_FRAG})(?!\d)", re.I)
+
+_PER_SHARE = r"per\s+(?:(?:common|ordinary|preferred)\s+)?share\b"
+_NUMBER = r"(?:\d*\.\d+|\d+(?:\.\d+)?)"
+_CURRENCY = r"US\$|USD|C\$|CAD|EUR|€|\$"
+_RATE = re.compile(rf"{_NUMBER}\)?\s*{_PER_SHARE}", re.I)
+_OLD_RATE = re.compile(rf"\s+from\s+(?:{_CURRENCY})?\s*{_NUMBER}\s*{_PER_SHARE}", re.I)
+_DUAL_RATE = re.compile(
+    r"\bdividends?\s+(?:of\s+|in\s+the\s+amount\s+of\s+)?"
+    r"(?P<words>[a-z]+(?:[ -][a-z]+){0,12})\s*"
+    rf"\(\s*(?P<cur>{_CURRENCY})\s*(?P<amt>{_NUMBER})\s*\)\s*{_PER_SHARE}", re.I)
+_WORD_VALUES = {word: number for number, word in enumerate(
+    "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split())}
+_TENS = {word: number * 10 for number, word in enumerate(
+    "twenty thirty forty fifty sixty seventy eighty ninety".split(), start=2)}
+
+
+def _small_number(words):
+    parts = words.replace("-", " ").split()
+    if len(parts) == 1:
+        return _WORD_VALUES.get(parts[0], _TENS.get(parts[0]))
+    if len(parts) == 2 and parts[0] in _TENS and 1 <= _WORD_VALUES.get(parts[1], 0) <= 9:
+        return _TENS[parts[0]] + _WORD_VALUES[parts[1]]
+    return None
+
+
+def _written_dollars(words):
+    match = re.fullmatch(r"(?:(?P<d>[a-z -]+?)\s+dollars?(?:\s+and\s+|$))?(?:(?P<c>[a-z -]+?)\s+cents?)?", words)
+    if not match or not any(match.groupdict().values()):
+        return None
+    dollars = _small_number(match["d"]) if match["d"] else 0
+    cents = _small_number(match["c"]) if match["c"] else 0
+    if dollars is None or cents is None:
+        return None
+    return Decimal(dollars) + Decimal(cents) / 100
+
+
+def scan_rates(text):
+    """Identify new and prior rates without removing any original text."""
+    rates = {(m.start(), m.end()): m
+             for pattern in (AMOUNT_RX, INCREASE_RX, STOCK_QUALIFIED_RX, _DUAL_RATE)
+             for m in pattern.finditer(text)}
+    old_spans = []
+    errors = []
+    for match in rates.values():
+        if "words" in match.groupdict():
+            written = _written_dollars(match["words"].casefold())
+            if written is None:
+                errors.append("written_amount_unsupported")
+            elif (match["cur"].upper() not in {"$", "US$", "USD", "C$", "CAD"}
+                  or written != Decimal(match["amt"])):
+                errors.append("written_numeric_amount_conflict")
+        if INCREASE_RX.fullmatch(match[0]):
+            old = _OLD_RATE.match(text, match.end())
+            if old is not None:
+                old_spans.append(old.span())
+    count = sum(not any(a <= hit.start() < b for a, b in old_spans) for hit in _RATE.finditer(text))
+    return list(rates.values()), count, errors

@@ -819,7 +819,7 @@ def cmd_trace(args):
     imp = r.get("downstream_impact")
     A("")
     if imp and not imp.get("error"):
-        A("### Downstream impact (Ulysses 5.a, reference price 100)")
+        A("### Illustrative cash dividend impact (assumed price 100)")
         A(f"- AF (from the claimed amount): {imp['af_claimed']}")
         A(f"- AF (from the evidenced amount): {imp['af_evidenced']}")
         A(f"- **Relative holdings error: {imp['relative_holdings_error_pct']}%**")
@@ -1140,7 +1140,7 @@ def cmd_us_batch(args):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Document-to-Data US-DIST")
+    ap = argparse.ArgumentParser(description="CA Evidence | Corporate Actions Research and Verification")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     p = sub.add_parser("cases"); p.add_argument("--as-of", default="2026-11-28")
@@ -1215,16 +1215,16 @@ def main():
     p.add_argument("--variants", default="R0,R1,H1")
     p.add_argument("--limit", type=int, default=0)
     p.add_argument("--live-model", action="store_true", help="explicitly allow provider requests for H1 shadow")
-    p.add_argument("--model-env", type=Path, help="private QIS model settings file")
+    p.add_argument("--model-env", type=Path, help="private CA Evidence model settings file")
     p.set_defaults(fn=cmd_hybrid_eval)
 
     p = sub.add_parser("model-check", help="validate local model settings; optionally send one smoke request")
-    p.add_argument("--model-env", type=Path, help="private QIS model settings file")
+    p.add_argument("--model-env", type=Path, help="private CA Evidence model settings file")
     p.add_argument("--live", action="store_true", help="send one neutral JSON probe to the model")
     p.set_defaults(fn=cmd_model_check)
 
     p = sub.add_parser("sec-shadow-smoke", help="try bounded shadow extraction on two public SEC snapshots")
-    p.add_argument("--model-env", type=Path, help="private QIS model settings file")
+    p.add_argument("--model-env", type=Path, help="private CA Evidence model settings file")
     p.add_argument("--live-model", action="store_true", help="send SEC document excerpts to the configured model")
     p.set_defaults(fn=cmd_sec_shadow_smoke)
 
@@ -1251,7 +1251,7 @@ def main():
     evaluate.add_argument("--cache", type=Path, default=ROOT / "data" / "snapshots")
     evaluate.add_argument("--max-documents", type=int, default=20)
     evaluate.add_argument("--live-model", action="store_true", help="explicitly allow model calls for signed documents")
-    evaluate.add_argument("--model-env", type=Path, help="private QIS model settings file")
+    evaluate.add_argument("--model-env", type=Path, help="private CA Evidence model settings file")
     evaluate.add_argument("--compare-legacy", action="store_true",
                           help="add one legacy-schema call per signed document; requires --live-model")
     evaluate.add_argument("--exclude-sha256", action="append", default=[], metavar="SHA256",

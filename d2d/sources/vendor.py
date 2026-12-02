@@ -1,16 +1,7 @@
-"""Vendor-surrogate adapter: builds the CLAIM to be verified.
+"""Build a claim from a public dividend table.
 
-Role in the architecture
-------------------------
-In the real system the claim arrives from AMC / Aspire vendor feeds. Those are
-licensed and not reachable here, so a public market-data site plays the same
-structural role: a secondary source that is usually right, sometimes wrong, and
-is never itself acceptable as evidence.
-
-Bloomberg / Reuters are deliberately not used: their data is licensed and
-paywalled, and the project's own data-governance section flags redistribution
-and caching restrictions. A public dividend table gives the same experimental
-signal without those issues.
+The claim is a secondary record to check against documentary evidence.
+Authorized structured feeds use the separate event-store import interface.
 """
 
 import re

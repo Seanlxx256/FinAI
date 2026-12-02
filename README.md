@@ -1,16 +1,17 @@
-# Document-to-Data — US-DIST Evidence Validation
+# CA Evidence Corporate Actions Research and Verification
 
-A **zero-third-party-dependency** Python implementation of a Document-to-Data
-research and validation framework, scoped to one route: **US-DIST**, cash
-dividends on US-listed securities. It ships with a repeatable paired-evaluation
-harness.
+CA Evidence is an independent Python project for finding, extracting, and verifying
+corporate actions from documentary evidence. The implemented verification
+scope is **US-DIST**, cash distributions on US-listed securities. The core
+supports offline replay without third-party packages.
 
 - **Execution core: pure rule-based Python.** Retrieval, extraction and
   verification are all deterministic. No LLM anywhere in the decision path.
 - **Data: real public documents.** A public equity website's dividend table
   supplies the *claim to be validated*; SEC EDGAR and issuer IR sites supply the
   *authoritative evidence*.
-- **Field contract: derived from the Ulysses calculation spec §5.a**, not invented.
+- **Field contract:** CA Evidence defines the evidence and decision rules for cash
+  distributions. Review reports include a separate illustrative impact calculation.
 
 ## 0. Current State (the only authoritative summary)
 
@@ -180,8 +181,7 @@ rate — see §4.3.
 ## 1. System boundary
 
 ```
-Public equity website  ──►  Claim (to be validated; the AMC / Aspire vendor feed
-                            in the real system)
+Public dividend table  ──►  Claim (a record to be verified)
                                 │
                            Router (chooses the research path)
                                 │
@@ -198,22 +198,33 @@ Public equity website  ──►  Claim (to be validated; the AMC / Aspire vendo
 
 **The claim source is never evidence.** This is the system's first hard rule.
 
-Bloomberg / Reuters are not used: their data is behind licences and paywalls, and
-the project document's own data-governance section flags redistribution and
-caching constraints. A public dividend table supplies the same structural signal
-for the experiment without those issues.
+The example claim adapter reads a public dividend table. Offline replay uses
+local cases and snapshots. The separate event store can also import JSON
+batches from authorized vendor and official sources. Review access, retention
+and redistribution rights for each source and use case.
+
+Historical freeze manifests record the input hashes from their original
+revisions. The current project can be replayed without an enterprise system,
+vendor account, or model credential. Live model shadow evaluation is optional
+and accepts an explicitly configured compatible endpoint.
+
+For live sources that require an identified crawler, set
+`CA_EVIDENCE_HTTP_USER_AGENT` to your project name and contact email.
+The [architecture and rollout report](implementation_handoff/architecture/CA-Evidence%20公司行动架构与实施报告.docx)
+describes the current US workflow and the planned corporate action coverage.
 
 ---
 
-## 2. Where the field contract comes from
+## 2. The cash distribution evidence contract
 
-Ulysses §5.a:
+The illustrative cash dividend adjustment model:
 
     AF_{t-1}^i = Price_{t-1}^i / (Price_{t-1}^i − Dist_t^i × (1 − Tax_t^i))
 
-Only three CA fields enter this formula: amount, currency, effective date. The
-other variables (Price, PriceFX, ActNOSH, Fee, Rate, Spread, DCF) come from market
-and reference data and are **out of scope for document validation**.
+Three event fields determine whether the calculation applies: amount, currency,
+and effective date. Currency determines comparability and the date anchors the
+reference price. The price and tax rate are assumed inputs in the review report.
+The evidence contract determines the verification status.
 
 Accordingly the US-DIST required fields split into two tiers
 (`d2d/contract.py`):
@@ -236,15 +247,13 @@ only:
 
 There is no ex-date — the exchange's settlement rule determines it. So `ex_date`
 may be established by **explicit derivation** (under T+1 the record date equals
-the ex-date) rather than a quotation. This matches step 4 of the project workflow:
-"supporting quotation **or explicit derivation**". The evidence record's `method`
-field distinguishes `QUOTATION` from `DERIVATION`.
+the ex-date) rather than a quotation when the documented market rule applies. The evidence
+record's `method` field distinguishes `QUOTATION` from `DERIVATION`.
 
 **(2) The declaration hides in an exhibit.** Apple's 2026-11-09 8-K is a notes
 issuance; the dividend sits in **EX-99.1** of the 2026-11-02 earnings 8-K. A
-primary-document-only strategy can never see it. This is the concrete form of the
-project document's lesson that some dividend announcements have no standalone
-SEC filing.
+primary-document-only strategy misses the declaration. The route examines
+relevant exhibits as well as primary filings.
 
 ---
 
@@ -484,7 +493,7 @@ python3 -m unittest discover -s tests -q             # 342 unit tests; pypdf com
 python3 cli.py hybrid-baseline --run-id r0-20261201  # P0 baseline, taxonomy, review packets
 python3 cli.py hybrid-eval --run-id <new-run-id>     # document and model offline; add --live-model for provider calls
 python3 cli.py optimize-shadow runs/hybrid/r0-20261201/H1/ai_shadow.json
-python3 cli.py model-check --model-env .env.qis     # offline settings check
+python3 cli.py model-check --model-env .env.ca-evidence     # offline settings check
 python3 cli.py sec-shadow-smoke                      # offline SEC preview; live via tools/check_model.zsh --sec-shadow
 python3 tools/build_dashboard.py                     # rebuild the self-contained dashboard
 ```
@@ -509,7 +518,7 @@ Artifacts:
 - `runs/robots.json` — per-host robots state and allow/deny decisions
 - `runs/review_queue.csv` / `runs/review_dossier.md` — signing queue and dossier
 - `runs/freeze-v3.2.json` — reproducibility pin
-- `dashboard/QIS_dashboard.html` — self-contained English dashboard, six views plus case detail
+- `dashboard/ca-evidence-dashboard.html` — self-contained English dashboard, six views plus case detail
 - `data/robots/` — robots.txt cache
 
 ---
@@ -519,7 +528,7 @@ Artifacts:
 ```
 d2d/
   model.py        data objects, three states, reason codes, evidence methods
-  contract.py     US-DIST field contract (from Ulysses 5.a) + AF impact function
+  contract.py     US-DIST evidence contract and illustrative dividend impact
   textutil.py     deterministic text and date parsing
   net.py          rate-limited HTTP, snapshot cache, live/replay, attempt log
   robots.py       robots.txt policy state machine, enforced at the single entry point
@@ -562,15 +571,15 @@ d2d/
   `pending_review`, so a status improvement on a real case does **not** appear in
   the correctness figures, only in the per-case table. This is deliberate: machine
   adjudication is not passed off as human review.
-- **Not implemented:** CA-DIST, merger / split / rights routes, downstream Ulysses
-  integration. The field contract reserves structure for 5.b–5.h, but this version
-  implements 5.a only.
+- **Planned:** additional event contracts for mergers, splits, and rights,
+  together with versioned downstream delivery.
 - **The IR registry is curated reference data.** In a real system it comes from
   the Security Master.
 - **No per-case total deadline.** A single URL times out at 25 s with one retry;
   a slow host can stall a whole case. One ~8-minute stall was observed during warm.
-- **Ulysses 5.c contradicts itself** on the split formula (A/B written both ways;
-  a 10-for-1 reverse split reads literally as 1.1 where 0.1 is correct). Unresolved.
+- **Split modeling requires explicit ratio direction.** A one-for-ten reverse
+  split means one new share for ten old shares. The future split contract
+  must store both counts and distinguish holdings from price adjustments.
 
 ---
 
@@ -681,8 +690,8 @@ built but does not yet have enough real samples to exercise.
 Seven real corporate-action shapes the system had not modelled were tested; four
 were **silently released**: optional dividends (DRIP electing new shares), scrip
 dividends, instalment payments, and declarations pending approval. Their amount,
-currency and both dates all matched, so all four layers passed. But Ulysses 5.a is
-a cash formula and does not apply to a scrip dividend at all.
+currency and both dates all matched, so all four layers passed. A scrip
+dividend requires its own evidence contract and adjustment model.
 
 **Root cause: the architecture abstained when fields disagreed, not when the
 nature of the event changed.**
@@ -932,9 +941,9 @@ This is the boundary of what may self-learn:
 - **May not learn:** event semantics, AF formula mapping, tax rates. The cost of
   being wrong is a holdings amount, and it is not reversible.
 
-Ulysses 5.c contradicts itself on the split formula. If a human-written spec is not
-self-consistent, letting the system induce the convention from data is gambling
-with money.
+Split ratio direction belongs in the event contract. A one-for-ten reverse
+split must explicitly identify which count applies to old shares and which
+applies to new shares. That mapping requires reviewed evidence and versioned tests.
 
 ### 10.12 Drift monitoring: four leading indicators visible the same day
 

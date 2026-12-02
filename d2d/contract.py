@@ -1,12 +1,13 @@
-"""US-DIST field contract, reverse-derived from the Ulysses calculation spec.
+"""CA Evidence evidence contract for US cash distributions.
 
-Source of truth: Ulysses Related Document s5.a (Dividends and Other Distributions)
+The review report uses an illustrative cash dividend adjustment model:
 
     AF_{t-1}^i = Price_{t-1}^i / (Price_{t-1}^i - Dist_t^i * (1 - Tax_t^i))
 
-Only a small set of CA fields actually enter the calculation. Everything else
-(Price, PriceFX, ActNOSH, Fee, Rate, Spread, DCF) comes from market / reference
-data and is out of scope for document verification.
+The distribution amount, currency and effective date determine which cash
+distribution can be used in the model. Reference price and withholding are
+scenario inputs. The calculation ranks discrepancies for review and is
+independent of the evidence checks that determine verification status.
 
 Criticality tiers
 -----------------
@@ -19,9 +20,8 @@ Ex-date note
 ------------
 US issuer press releases normally state the record date and the payable date but
 NOT the ex-date, which is set by exchange settlement convention. Ex-date is
-therefore allowed to be evidenced by DERIVATION (record date under T+1) rather
-than requiring a verbatim quotation. This mirrors workflow step 4 of the project
-introduction: "supporting quotation OR explicit derivation".
+therefore allowed to be evidenced by an explicit derivation when the
+supported US settlement convention applies and its inputs are evidenced.
 """
 
 from dataclasses import dataclass
@@ -45,9 +45,9 @@ QUOT_OR_DERIV = (EvidenceMethod.QUOTATION, EvidenceMethod.DERIVATION)
 
 US_DIST_FIELDS: tuple[FieldSpec, ...] = (
     FieldSpec("distribution_amount", "decimal", True, QUOT,
-              "Per-share cash distribution. Enters 5.a as Dist_t."),
+              "Per-share cash distribution. Used as the amount in the illustrative model."),
     FieldSpec("currency", "currency", True, QUOT_OR_DERIV,
-              "Currency of the distribution. Must match the currency of Price_{t-1} in 5.a."),
+              "Currency of the distribution. The illustrative price and amount use the same currency."),
     FieldSpec("ex_date", "date", True, QUOT_OR_DERIV,
               "Effective calculation date t for the adjustment. Usually derived from record date."),
     FieldSpec("record_date", "date", False, QUOT,
@@ -224,10 +224,10 @@ def quantise_like(value: Decimal, reference_raw: str) -> Decimal:
 # This is what ranks the human review queue, instead of a model confidence score.
 # --------------------------------------------------------------------------
 def af_dividend(price: Decimal, dist: Decimal, tax: Decimal = Decimal("0")) -> Decimal:
-    """Ulysses 5.a adjustment factor."""
+    """Illustrative adjustment factor for a same-currency cash dividend."""
     denom = price - dist * (Decimal(1) - tax)
     if denom <= 0:
-        raise ValueError("non-positive denominator in 5.a; distribution exceeds price")
+        raise ValueError("cash dividend adjustment requires a positive post-distribution price")
     return price / denom
 
 
@@ -245,10 +245,8 @@ def af_delta(price: Decimal, claimed_dist: Decimal, evidenced_dist: Decimal,
         "af_evidenced": str(af_true),
         "relative_holdings_error": str(rel),
         "relative_holdings_error_pct": str((rel * 100).quantize(Decimal("0.0001"))),
-        # The inputs are assumptions, not market data. Say so on every output
-        # rather than only in a key name: 5.a's tax term is meant to be the
-        # withholding rate of the issuer's country of incorporation (0 for a
-        # short position), and no such rate table is implemented here.
+        # Record scenario assumptions on each output. Withholding depends on
+        # the applicable market, position and holder context.
         "price_basis": f"assumed {price}",
         "tax_rate": str(tax),
         "tax_basis": "assumed_zero_no_incorporation_rate_table",

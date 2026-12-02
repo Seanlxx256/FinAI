@@ -48,7 +48,7 @@
 - **Configuration and versions**: parser `content-parse-1`, schema `ai-extract-1`,
   prompt `ai-extract-prompt-1`, chunk selection `chunk-select-1`, budget `budget-1`,
   price table `none`, rule version `v3.3-frozen`, model id `none`.
-- **Exact reproduction commands** (working directory `/Users/slxx256/Desktop/QIS`):
+- **Exact reproduction commands** (working directory `the project root`):
   ```bash
   python3 cli.py hybrid-baseline --run-id r0-20261201   # offline; isolated checkout for the checks
   python3 cli.py hybrid-eval     --run-id r0-20261201   # offline replay; learning disabled

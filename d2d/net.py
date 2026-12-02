@@ -29,11 +29,8 @@ from .model import Outcome, ResearchAttempt, SourceDocument, SourceType
 from .robots import RobotsPolicy
 from .textutil import html_to_text
 
-# SEC's published access policy requires a declared User-Agent containing a
-# contact email address. A UA without one returns 403 -- that is a client
-# configuration failure, NOT an access denial and NOT evidence of absence.
-# Verified empirically against www.sec.gov during development.
-USER_AGENT = "QIS-DocumentToData-Research/0.1 (slxx256@example.com)"
+# Operators can supply the contact required for live source access.
+USER_AGENT = os.environ.get("CA_EVIDENCE_HTTP_USER_AGENT", "CA-Evidence-Research/0.1")
 
 # Conservative per-host budgets. SEC publishes a 10 req/s ceiling; we stay well
 # below it so concurrent workers cannot collectively exceed the limit.

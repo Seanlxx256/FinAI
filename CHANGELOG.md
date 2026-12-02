@@ -34,7 +34,7 @@ change.**
 payloads inside `runs/*.json`. Those are fetched bytes; the apparent CJK in them is
 compressed content decoded as UTF-8, not Chinese prose. Rewriting them would
 falsify the evidence corpus. The three `.pages` reference documents and
-`QIS_US-DIST_项目汇报.docx` are also unchanged — the report still holds first-round
+`CA-Evidence_US-DIST_项目汇报.docx` are also unchanged — the report still holds first-round
 data and needs a rebuild, not a translation.
 
 ---

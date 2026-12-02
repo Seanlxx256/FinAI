@@ -33,7 +33,7 @@
 SEC 正文和申报索引的原始字节、元数据及 SQLite 队列保存在 Git 忽略的 `runs/model-local/us-holdout-20261201/`。如果换工作区，按证据草案里的 SEC 链接和 SHA-256 恢复快照，原始字节必须与已记录哈希相符。
 
 ```zsh
-cd /Users/slxx256/Desktop/QIS
+# Run from the repository root
 REVIEW_DIR="$PWD/runs/model-local/us-holdout-20261201"
 PILOT_ID=5e835ae8a8676e74838e2661d86622a9035304afd63f122a904eb86fd27331d9
 python3 cli.py us-dividends --db "$REVIEW_DIR/review.sqlite" review-pilot "$PILOT_ID"

@@ -73,7 +73,7 @@ def configure(path=None, environ=None):
             ca_count = context.cert_store_stats()["x509_ca"]
     except (OSError, UnicodeError, ValueError):
         return None, {"configuration": "invalid", "network_requests": 0,
-                      "detail": "check file access, private permissions, literal QIS_MODEL settings and endpoint format"}
+                      "detail": "check file access, private permissions, literal CA_EVIDENCE_MODEL settings and endpoint format"}
     return client, {"configuration": "ready", "endpoint_host": urlsplit(client.endpoint).hostname,
                     "model_id": client.model_id, "request_profile": client.profile, "network_requests": 0,
                     "transport": client.transport, "tls_trust_store": trust_store, "tls_ca_count": ca_count}
@@ -83,7 +83,7 @@ def smoke_test(client):
     """Send one fixed, non-document prompt and report only non-sensitive diagnostics."""
     response = client.complete(
         system="Reply with exactly one JSON object and no surrounding text.",
-        user='Return {"qis_probe":"ok"}.',
+        user='Return {"ca_evidence_probe":"ok"}.',
         max_output_tokens=128,
         timeout=15,
     )
@@ -93,7 +93,7 @@ def smoke_test(client):
             received = json.loads(response.text)
         except (ValueError, TypeError):
             pass
-    passed = received == {"qis_probe": "ok"}
+    passed = received == {"ca_evidence_probe": "ok"}
     if passed:
         status = "passed"
     elif not response.ok:

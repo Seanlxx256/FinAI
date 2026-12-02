@@ -6,23 +6,43 @@ from collections import Counter
 from dataclasses import dataclass
 from datetime import date
 
-from ..extract import (
-    AMOUNT_RX, EX_RX, INCREASE_RX, PAY_RX, PAY_RX2, RECORD_RX, RECORD_RX2,
-    STOCK_QUALIFIED_RX, _amount, _has_final_declaration, event_shape_flags,
-)
+from ..extract import (DATE_FRAG, EX_RX, NON_COMMON_RX, PAY_RX, PAY_RX2, RECORD_RX, RECORD_RX2,
+                       _amount, _has_final_declaration, event_shape_flags)
 from ..dividend_tables import dividend_table_rows
 from ..textutil import parse_date
 from .chunks import select_chunks
+from .dividend_terms import (AUTHORIZATION, BOARD_AUTHORIZATION, CASH_PAYMENT_DATE, INCREASE_DECLARATION,
+                             TRANSFER_RECORD_DATE, scan_rates)
 from .schema import COMPONENTS
 
 
 REFERENCE_SCHEMA_VERSION = "ai-reference-1"
-REFERENCE_PROMPT_VERSION = "ai-reference-prompt-2"
+REFERENCE_PROMPT_VERSION = "ai-reference-prompt-4"
 _DIVIDEND = re.compile(r"\b(?:dividends?|distributions?)\b", re.I)
-_FOLLOWUP = re.compile(r"the (?:cash )?(?:dividend|distribution) (?:is|will be) (?:payable|paid)\b", re.I)
-_PER_SHARE_RATE = re.compile(r"\d+(?:\.\d+)?\s*per\s+(?:(?:common|ordinary|preferred)\s+)?share\b", re.I)
+_EVENT_MENTION = re.compile(r"(?<!ex[- ])\b(?:dividends?|distributions?)\b", re.I)
 _COMPONENT = re.compile(r"\b(regular|ordinary|special|supplemental)\b[^.;]{0,60}?\bdividends?\b", re.I)
-_DATE_PATTERNS = {"record_date": (RECORD_RX, RECORD_RX2), "pay_date": (PAY_RX, PAY_RX2), "ex_date": (EX_RX,)}
+_DATE_PATTERNS = {"record_date": (RECORD_RX, RECORD_RX2, TRANSFER_RECORD_DATE),
+                  "pay_date": (PAY_RX, PAY_RX2, CASH_PAYMENT_DATE), "ex_date": (EX_RX,)}
+_DIVIDEND_PHRASE = (r"(?:(?:regular|ordinary|quarterly|monthly|annual|special|supplemental|cash)\s+){0,4}"
+                    r"(?:dividend|distribution)")
+_ANCHOR = re.compile(rf"\b(?:declared|declares|approved)\s+(?:a|the|its)\s+{_DIVIDEND_PHRASE}\b", re.I)
+_AMOUNT_FOLLOWUP = re.compile(rf"^(?:a|the|this)\s+{_DIVIDEND_PHRASE}\s+of\b", re.I)
+_PAY_FOLLOWUP = re.compile(rf"^(?:the|this)\s+{_DIVIDEND_PHRASE}\s+(?:is|will be)\s+(?:payable|paid)\b", re.I)
+_PAYMENT_OF_DIVIDEND = re.compile(rf"^with payment of the\s+(?P<d>{DATE_FRAG})\s+dividend\s*,", re.I)
+_OUTLAY = re.compile(
+    rf"^(?:the company[’']s\s+)?total cash outlay for this\s+{_DIVIDEND_PHRASE}\s+"
+    r"(?:is|will be)\s+(?:approximately\s+)?\$[\d,.]+\s+(?:million|billion)\.$", re.I)
+_BOUNDARIES = re.compile(r"(?<=[.!?])\s+|[;•●|]+\s*")
+_CONTEXT_SHIFT = re.compile(
+    r"\b(?:historical|previous(?:ly)?|prior|last (?:quarter|year)|another|separate|different|"
+    r"contingent|subject to|conditional|pending|proposed|respectively|subsidiar(?:y|ies))\b", re.I)
+_CLASS = re.compile(r"\bclass\s+([a-z0-9]+)\s+(?:common\s+)?(?:stock|shares?)\b", re.I)
+_OTHER_SECURITY = re.compile(r"\b(?:preferred|preference|depositar(?:y|ies)|ADRs?|ADSs?)\b", re.I)
+_CADENCE = re.compile(r"\b(?:quarterly|monthly|annual)\b", re.I)
+_QUALIFYING_SUBJECT = re.compile(rf"^(?:(?:the|this)\s+)?(?:{_DIVIDEND_PHRASE}|payment)\b", re.I)
+_QUALIFICATION = re.compile(
+    r"\b(?:contingent|conditional|subject to|pending|if approved|cancelled|canceled|withdrawn|rescinded)\b", re.I)
+_AUTH_CONTEXT = re.compile(r"\b(?:expected|expects?|could|might|may|would|if|never)\b", re.I)
 _MAX_ROWS = 24
 _NONCURRENT_TABLE = re.compile(r"\b(?:history|historical|prior|previously|proposed|pending|cancelled|canceled)\b", re.I)
 
@@ -36,25 +56,102 @@ class ReferenceInput:
     omitted_rows: int
 
 
-def _paragraphs(chunks):
+def _declaration_anchor(text):
+    return _ANCHOR.search(text) or BOARD_AUTHORIZATION.search(text) or INCREASE_DECLARATION.search(text)
+
+
+def _final_declaration(text):
+    if BOARD_AUTHORIZATION.search(text):
+        return not (_AUTH_CONTEXT.search(text) or _CONTEXT_SHIFT.search(text) or _QUALIFICATION.search(text))
+    # A repurchase authorization elsewhere in the sentence cannot establish
+    # that a dividend has also been declared.
+    return _has_final_declaration(AUTHORIZATION.sub("", text))
+
+
+def _continuation(anchor, sentence, amount_present, bridged, previous_declaration):
+    payment = _PAYMENT_OF_DIVIDEND.match(sentence)
+    lead = payment[0] if payment else sentence
+    anchor_classes = set(_CLASS.findall(anchor.casefold()))
+    following_classes = set(_CLASS.findall(sentence.casefold()))
+    if (_CONTEXT_SHIFT.search(sentence) or _declaration_anchor(sentence) or _OTHER_SECURITY.search(sentence)
+            or event_shape_flags(sentence)
+            or not following_classes <= anchor_classes
+            or len(_EVENT_MENTION.findall(lead)) != 1):
+        return None
+    anchor_types = _source_components(anchor, table=False)
+    following_types = _source_components(sentence, table=False)
+    if not following_types <= anchor_types:
+        return None
+    if not set(_CADENCE.findall(lead.casefold())) <= set(_CADENCE.findall(anchor.casefold())):
+        return None
+    if previous_declaration and not following_types - _source_components(previous_declaration, table=False):
+        return None
+    _, rate_count, rate_errors = scan_rates(sentence)
+    if not amount_present and _AMOUNT_FOLLOWUP.match(sentence) and rate_count == 1 and not rate_errors:
+        return "amount"
+    if amount_present and not bridged and _OUTLAY.fullmatch(sentence):
+        return "outlay"
+    if amount_present and not rate_count and (
+            payment or _PAY_FOLLOWUP.match(sentence) and any(
+                pattern.search(sentence) for patterns in _DATE_PATTERNS.values() for pattern in patterns)):
+        return "dates"
+    return None
+
+
+def _paragraphs(chunks, published_at):
     for chunk in chunks:
         text = chunk["text"]
-        ends = [0, *(m.end() for m in re.finditer(r"(?<=[.;!?])\s+", text)), len(text)]
-        for index, (start, end) in enumerate(zip(ends, ends[1:])):
-            sentence = text[start:end]
-            if not _DIVIDEND.search(sentence):
+        bounds = [0, *(m.end() for m in _BOUNDARIES.finditer(text)), len(text)]
+        sentences = []
+        for a, b in zip(bounds, bounds[1:]):
+            raw = text[a:b]
+            start = a + len(raw) - len(raw.lstrip())
+            sentences.append({"text": raw.strip(), "start": start})
+        consumed = set()
+        for index, anchor in enumerate(sentences):
+            sentence, start = anchor["text"], anchor["start"]
+            if index in consumed or not _DIVIDEND.search(sentence) or len(sentence) > 720:
                 continue
-            # A payment sentence sometimes refers back to the immediately
-            # preceding declaration ("The dividend is payable ...").
-            if _FOLLOWUP.match(sentence) and index and _PER_SHARE_RATE.search(text[ends[index - 1]:start]):
-                continue
-            if index + 2 < len(ends) and _PER_SHARE_RATE.search(sentence) and _FOLLOWUP.match(text[end:]):
-                end = ends[index + 2]
-            quote = text[start:end].strip()
-            if len(quote) > 720:
-                continue
-            start += len(sentence) - len(sentence.lstrip())
-            yield {"text": quote, "start": chunk["start"] + start}
+            group = [anchor]
+            bridged = False
+            qualifier = None
+            _, amount_count, rate_errors = scan_rates(sentence)
+            has_amount = amount_count == 1
+            declaration = _declaration_anchor(sentence)
+            previous = sentences[index - 1]["text"] if index else ""
+            rival = previous if _declaration_anchor(previous) else ""
+            if (declaration and len(_EVENT_MENTION.findall(sentence[declaration.start():])) == 1
+                    and _final_declaration(sentence) and not rate_errors and
+                    not (_CONTEXT_SHIFT.search(sentence) or NON_COMMON_RX.search(sentence)
+                         or _OTHER_SECURITY.search(sentence) or event_shape_flags(sentence)) and amount_count <= 1):
+                for next_index in range(index + 1, min(index + 4, len(sentences))):
+                    following = sentences[next_index]
+                    end = following["start"] + len(following["text"])
+                    if not sentences[next_index - 1]["text"].endswith(".") or end - start > 720:
+                        break
+                    if _QUALIFYING_SUBJECT.match(following["text"]) and _QUALIFICATION.search(following["text"]):
+                        qualifier = following
+                        break
+                    role = _continuation(sentence, following["text"], has_amount, bridged, rival)
+                    if role is None:
+                        break
+                    if role == "outlay":
+                        bridged = True
+                        continue
+                    consumed.add(next_index)
+                    group.append(following)
+                    if role == "amount":
+                        has_amount = True
+            paragraph = {"text": sentence, "start": chunk["start"] + start}
+            if len(group) > 1 or qualifier is not None:
+                last = qualifier or group[-1]
+                paragraph.update(text=text[start:last["start"] + len(last["text"])],
+                                 sentences=[{**item, "start": chunk["start"] + item["start"]} for item in group],
+                                 published_at=published_at)
+                if qualifier is not None:
+                    paragraph["binding_qualifier"] = [chunk["start"] + qualifier["start"],
+                                                      chunk["start"] + qualifier["start"] + len(qualifier["text"])]
+            yield paragraph
 
 
 def _evidence(value, quote, span, source):
@@ -90,7 +187,7 @@ def _table_rows(doc_text, tables):
 def build_reference_prompt(doc, chunks, tables):
     sources = {}
     paragraphs = []
-    for index, paragraph in enumerate(_paragraphs(chunks), start=1):
+    for index, paragraph in enumerate(_paragraphs(chunks, doc.published_at), start=1):
         reference = {"paragraph_id": f"p{index}"}
         paragraphs.append({**reference, "text": paragraph["text"]})
         sources[tuple(reference.values())] = (reference, paragraph, None)
@@ -132,29 +229,77 @@ def prepare_reference_input(doc, security, tables):
     return ReferenceInput(chunks, *build_reference_prompt(doc, chunks, tables))
 
 
-def _prose_fields(paragraph, reference):
-    text, start = paragraph["text"], paragraph["start"]
+def _prose_fields(paragraph, reference, *, published_at=None, trace=None):
+    sentences = paragraph.get("sentences", [paragraph])
     fields, errors = {}, {}
-    rates = {(match.start(), match.end()): match for pattern in (AMOUNT_RX, INCREASE_RX, STOCK_QUALIFIED_RX)
-             for match in pattern.finditer(text)}
-    if (not _has_final_declaration(text) or event_shape_flags(text)
-            or len(rates) != 1 or len(_PER_SHARE_RATE.findall(text)) != 1):
-        return fields, {"amount": "unproven_or_ambiguous_declaration"}
-    match = next(iter(rates.values()))
-    value, currency, explicit = _amount(match["cur"], match["amt"])
-    if value <= 0:
-        return fields, {"amount": "unsupported_amount"}
-    fields["amount"] = _evidence(value, match[0], (start + match.start(), start + match.end()), reference)
-    if explicit:
-        fields["currency"] = fields["amount"] | {"value": currency}
+    rates = []
+    rate_count = 0
+    rate_errors = []
+    for item in sentences:
+        matches, count, issues = scan_rates(item["text"])
+        rates.extend((item["start"], match) for match in matches)
+        rate_count += count
+        rate_errors.extend(issues)
+    anchor = sentences[0]["text"]
+    declaration = _final_declaration(anchor)
+    unsupported = event_shape_flags(paragraph["text"])
+    non_common = bool(NON_COMMON_RX.search(anchor) or _OTHER_SECURITY.search(anchor))
+    if rate_errors:
+        amount_error = rate_errors[0]
+    elif len(rates) != 1 or rate_count != 1:
+        amount_error = "ambiguous_per_share_rate" if rate_count > 1 else "per_share_amount_unbound"
+    else:
+        start, match = rates[0]
+        value, currency, explicit = _amount(match["cur"], match["amt"])
+        amount_error = None if value > 0 else "unsupported_amount"
+        if amount_error is None:
+            fields["amount"] = _evidence(value, match[0], (start + match.start(), start + match.end()), reference)
+            if explicit:
+                fields["currency"] = fields["amount"] | {"value": currency}
     for role, patterns in _DATE_PATTERNS.items():
-        matches = {date: match for pattern in patterns for match in pattern.finditer(text)
-                   if (date := parse_date(match["d"])) is not None}
+        matches = {}
+        for index, item in enumerate(sentences):
+            role_patterns = patterns
+            if index and _PAYMENT_OF_DIVIDEND.match(item["text"]):
+                role_patterns = (_PAYMENT_OF_DIVIDEND,) if role == "pay_date" else ()
+            for pattern in role_patterns:
+                for hit in pattern.finditer(item["text"]):
+                    if parsed := parse_date(hit["d"]):
+                        matches.setdefault(parsed, (hit, item["start"]))
         if len(matches) > 1:
             errors[role] = "ambiguous_date"
         elif matches:
-            value, match = next(iter(matches.items()))
+            value, (match, start) = next(iter(matches.items()))
             fields[role] = _evidence(value, match[0], (start + match.start(), start + match.end()), reference)
+    if trace is not None:
+        match = _declaration_anchor(anchor)
+        trace.update(source=reference,
+                     declaration={"recognized": declaration, "supported_security": not non_common,
+                                  "unsupported_shapes": [item["shape"] for item in unsupported]},
+                     rate={"current_count": rate_count, "error": amount_error,
+                           "matches": [{"quote": hit[0], "span": [start + hit.start(), start + hit.end()]}
+                                       for start, hit in rates]},
+                     date_fields={role: fields[role] for role in _DATE_PATTERNS if role in fields},
+                     date_errors=dict(errors))
+        if match:
+            start = sentences[0]["start"]
+            trace["declaration"].update(quote=match[0], span=[start + match.start(), start + match.end()])
+    if not declaration or unsupported or non_common:
+        return {}, {"amount": "unproven_or_unsupported_declaration"}
+    if amount_error:
+        return {}, {"amount": amount_error}
+    if len(sentences) > 1 or BOARD_AUTHORIZATION.search(anchor) or TRANSFER_RECORD_DATE.search(paragraph["text"]):
+        record = fields.get("record_date", {}).get("value")
+        pay = fields.get("pay_date", {}).get("value")
+        date_hint = paragraph.get("published_at") if published_at is None else published_at
+        publication = parse_date(date_hint or "")
+        if publication and any(value < publication.isoformat() for value in (record, pay) if value):
+            errors["binding"] = "announcement_after_event_date"
+        if record and pay and pay < record:
+            fields.pop("pay_date")
+            errors["pay_date"] = "payment_precedes_record_date"
+    if paragraph.get("binding_qualifier") or _QUALIFICATION.search(anchor):
+        errors["binding"] = "conditional_or_cancelled_followup"
     return fields, errors
 
 
@@ -164,30 +309,45 @@ def _source_components(text, *, table):
     return {"regular" if label.lower() == "ordinary" else label.lower() for label in _COMPONENT.findall(text)}
 
 
-def _event_review(reference, fields, errors, component, labels):
+def _event_review(reference, fields, errors, component, labels, paragraph):
     rejections = []
     if "amount" not in fields or not fields.keys() & _DATE_PATTERNS.keys():
         rejections.append("event_fields_insufficient")
     if component == "unknown":
         rejections.append("component_needs_review")
-    return {"component": component, "fields_grounded": len(fields), "source": reference,
+    if "binding" in errors:
+        rejections.append("current_declaration_unproven")
+    result = {"component": component, "fields_grounded": len(fields), "source": reference,
             "component_basis": ("unproven" if component == "unknown" else
                                 "source_label" if labels == {component} else "model_proposal"),
             "field_evidence": fields, "field_errors": errors, "grounding_rejections": rejections}
+    if "sentences" in paragraph:
+        result["binding_spans"] = [[item["start"], item["start"] + len(item["text"])]
+                                   for item in paragraph["sentences"]]
+        if paragraph.get("binding_qualifier"):
+            result["binding_spans"].append(paragraph["binding_qualifier"])
+    return result
 
 
-def rule_reference_reviews(source_input, published_at):
+def rule_reference_reviews(source_input, published_at, *, diagnostics=None):
     """Select explicit events from the same bounded paragraph/row inventory as the model."""
     publication = parse_date(published_at or "")
     results = []
     for reference, paragraph, table_fields in source_input.sources.values():
         is_table = table_fields is not None
-        fields, errors = table_fields if is_table else _prose_fields(paragraph, reference)
+        if is_table:
+            fields, errors = table_fields
+        else:
+            trace = {} if diagnostics is not None else None
+            fields, errors = _prose_fields(paragraph, reference, published_at=published_at, trace=trace)
+            if trace and (trace["declaration"].get("quote") or trace["rate"]["matches"]):
+                diagnostics.append({**trace, "field_errors": errors,
+                                    "grounded_fields": sorted(fields)})
         if "amount" not in fields or not fields.keys() & _DATE_PATTERNS.keys():
             continue
         labels = _source_components(paragraph["text"], table=is_table)
         component = next(iter(labels)) if len(labels) == 1 else "unknown"
-        review = _event_review(reference, fields, errors, component, labels)
+        review = _event_review(reference, fields, errors, component, labels, paragraph)
         if is_table:
             declared = fields.get("declaration_date", {}).get("value")
             pays = fields.get("pay_date", {}).get("value")
@@ -255,5 +415,5 @@ def resolve_reference_output(model_text, sources):
         if len(labels) == 1 and component not in labels and component != "unknown":
             component = "unknown"
             field_errors["component"] = "component_conflicts_with_source"
-        result.append(_event_review(reference, fields, field_errors, component, labels))
+        result.append(_event_review(reference, fields, field_errors, component, labels, paragraph))
     return True, errors, result

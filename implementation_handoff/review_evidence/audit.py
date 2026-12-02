@@ -23,7 +23,7 @@ for p in (ROOT / "data/snapshots").rglob("*.body"):
     if hashlib.sha256(p.read_bytes()).hexdigest() != m["sha256"]:
         bad.append(str(p.relative_to(ROOT)))
 results = {}
-with tempfile.TemporaryDirectory(prefix="qis-independent-review-") as td:
+with tempfile.TemporaryDirectory(prefix="ca-evidence-independent-review-") as td:
     iso = Path(td) / "checkout"
     iso.mkdir()
     bl._isolated_checkout(ROOT, iso)

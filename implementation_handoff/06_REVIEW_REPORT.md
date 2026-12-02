@@ -74,7 +74,7 @@ P3 至 P6 属后续范围，不因尚未实施扣除首轮交付。当前没有�
 
 位置：`cli.py:1008`，`d2d/hybrid/experiment.py:81`，`cli.py:918`。
 
-hybrid-eval 默认包含 H1，H1 直接读取 EnvHttpClient.from_env。一旦环境已配置 QIS_MODEL_ENDPOINT、KEY、ID，该“offline”命令会访问 provider，manifest 却仍写 network=false，feature_flags 和 capability_status 仍写无凭据。当前提交没有真实调用；问题影响未来有凭据环境的开销控制和记录准确性。
+hybrid-eval 默认包含 H1，H1 直接读取 EnvHttpClient.from_env。一旦环境已配置 CA_EVIDENCE_MODEL_ENDPOINT、KEY、ID，该“offline”命令会访问 provider，manifest 却仍写 network=false，feature_flags 和 capability_status 仍写无凭据。当前提交没有真实调用；问题影响未来有凭据环境的开销控制和记录准确性。
 
 修复验收：新增显式真实模型开关，默认离线；manifest 按实际客户端填写联网属性、模型、提示、schema、采样配置及能力状态，不能硬编码运行事实。
 

@@ -3,7 +3,7 @@
 
     python3 tools/build_dashboard.py
 
-Reads runs/* and data/cases/cases.json, emits dashboard/QIS_dashboard.html.
+Reads runs/* and data/cases/cases.json, emits dashboard/ca-evidence-dashboard.html.
 
 Design notes
 ------------
@@ -30,7 +30,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 RUNS = ROOT / "runs"
 OUT_DIR = ROOT / "dashboard"
-OUT = OUT_DIR / "QIS_dashboard.html"
+OUT = OUT_DIR / "ca-evidence-dashboard.html"
 
 QUOTE_MAX = 420
 CJK = re.compile(r"[\u3000-\u303f\u4e00-\u9fff\uff00-\uffef]")
@@ -252,7 +252,7 @@ HTML = r"""<!DOCTYPE html>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>QIS · US-DIST Evidence Validation Dashboard</title>
+<title>CA Evidence · US-DIST Evidence Validation Dashboard</title>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 :root{
@@ -366,7 +366,7 @@ pre{background:#fafbfc;border:1px solid var(--line);border-radius:8px;padding:12
 <body>
 <header>
   <div class="bar">
-    <div class="brand"><b>QIS · US-DIST</b><span id="verline"></span></div>
+    <div class="brand"><b>CA Evidence · US-DIST</b><span id="verline"></span></div>
     <nav id="nav"></nav>
   </div>
 </header>
@@ -393,7 +393,7 @@ const SPLIT_LABEL={dev:"dev (contaminated)",holdout:"holdout (contaminated)",fre
 const GROUP_LABEL={all:"All cases",dev:"dev",holdout:"holdout",fresh:"fresh"};
 
 /* ===== human labels: stored locally in this browser ===== */
-const LS_KEY="qis_review_v31";
+const LS_KEY="ca_evidence_review_v31";
 function loadMarks(){ try{return JSON.parse(localStorage.getItem(LS_KEY)||"{}")}catch(e){return {}} }
 function saveMarks(m){ try{localStorage.setItem(LS_KEY,JSON.stringify(m))}catch(e){} }
 let MARKS = loadMarks();

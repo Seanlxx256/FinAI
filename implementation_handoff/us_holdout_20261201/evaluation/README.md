@@ -21,7 +21,7 @@ PSEC 的同一张表宣告了两笔普通股现金派息，每股均为 0.0350�
 签核使用同一队列和快照目录。先用 `review-pilot` 检查应有 8 份完备签核文件和 5 笔已签事件。若审核结果改变了样本范围，以最终签核结果更新批次说明。
 
 ```zsh
-cd /Users/slxx256/Desktop/QIS
+# Run from the repository root
 LOCAL_DIR="$PWD/runs/model-local/us-holdout-20261201"
 EVAL_DIR="$PWD/implementation_handoff/us_holdout_20261201/evaluation"
 EVAL_RUN=f3f154bd742adc12348fa40094b34b78e498bf17834fe2648f8d0895d45fbdd3
@@ -31,11 +31,11 @@ python3 cli.py us-dividends --db "$LOCAL_DIR/review.sqlite" \
   sign-discovery "$EVAL_DIR/signoff.json" --cache "$LOCAL_DIR/snapshots"
 python3 cli.py us-dividends --db "$LOCAL_DIR/review.sqlite" review-pilot "$EVAL_RUN"
 
-QIS_MODEL_ENDPOINT=https://api.openai.com/v1/chat/completions \
-QIS_MODEL_ID=gpt-4.1-mini QIS_MODEL_PROFILE=chat QIS_MODEL_TRANSPORT=macos_curl \
+CA_EVIDENCE_MODEL_ENDPOINT=https://api.openai.com/v1/chat/completions \
+CA_EVIDENCE_MODEL_ID=gpt-4.1-mini CA_EVIDENCE_MODEL_PROFILE=chat CA_EVIDENCE_MODEL_TRANSPORT=macos_curl \
 python3 cli.py us-dividends --db "$LOCAL_DIR/review.sqlite" \
   evaluate-pilot "$EVAL_RUN" --cache "$LOCAL_DIR/snapshots" \
   --live-model --compare-legacy --max-documents 8
 ```
 
-真实评估使用终端已有的 `QIS_MODEL_API_KEY`，最多 16 次请求。报告自动写入 `runs/model-local/evaluate-pilot-*.json`。比较纯规则、新版引用审核和旧版引文提取的漏报、误报、分类变化和 token，保留各组的有效样本数。
+真实评估使用终端已有的 `CA_EVIDENCE_MODEL_API_KEY`，最多 16 次请求。报告自动写入 `runs/model-local/evaluate-pilot-*.json`。比较纯规则、新版引用审核和旧版引文提取的漏报、误报、分类变化和 token，保留各组的有效样本数。

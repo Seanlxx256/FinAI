@@ -20,7 +20,7 @@ _SETTINGS = {ENV_ENDPOINT: "https://api.openai.com/v1/chat/completions",
 class ModelConfigurationTest(unittest.TestCase):
     def test_private_file_loads_with_environment_override_and_no_secret_in_status(self):
         with tempfile.TemporaryDirectory() as tmp:
-            path = Path(tmp) / ".env.qis"
+            path = Path(tmp) / ".env.ca-evidence"
             path.write_text("".join(f"{key}={value}\n" for key, value in _SETTINGS.items()))
             path.chmod(0o600)
             client, status = configure(path, {ENV_MODEL_ID: "env-model"})
@@ -47,7 +47,7 @@ class ModelConfigurationTest(unittest.TestCase):
         client, _ = configure(environ=env)
         mock = MagicMock()
         mock.open.return_value.__enter__.return_value.read.return_value = json.dumps({
-            "choices": [{"message": {"content": '{"qis_probe":"ok"}'}, "finish_reason": "stop"}],
+            "choices": [{"message": {"content": '{"ca_evidence_probe":"ok"}'}, "finish_reason": "stop"}],
             "usage": {"prompt_tokens": 20, "completion_tokens": 8},
         }).encode()
         with patch("d2d.ai.client.urllib.request.build_opener", return_value=mock):
@@ -66,7 +66,7 @@ class ModelConfigurationTest(unittest.TestCase):
         report = smoke_test(client)
         self.assertEqual(report["status"], "http_401")
         self.assertNotIn(_DUMMY, json.dumps(report))
-        self.assertIn("qis_probe", client.complete.call_args.kwargs["user"])
+        self.assertIn("ca_evidence_probe", client.complete.call_args.kwargs["user"])
 
     def test_macos_fallback_certificates_keep_default_verification_context(self):
         context = MagicMock()
@@ -90,7 +90,7 @@ class ModelConfigurationTest(unittest.TestCase):
 
     def test_native_transport_passes_secret_only_through_process_stdin(self):
         env = {**_SETTINGS, ENV_TRANSPORT: 'macos_curl'}
-        body = b'{"choices":[{"message":{"content":"{\\"qis_probe\\":\\"ok\\"}"},"finish_reason":"stop"}]}\n200'
+        body = b'{"choices":[{"message":{"content":"{\\"ca_evidence_probe\\":\\"ok\\"}"},"finish_reason":"stop"}]}\n200'
         with patch('d2d.ai.client.sys.platform', 'darwin'), \
                 patch('d2d.ai.client.Path.is_file', return_value=True), \
                 patch.dict('os.environ', {ENV_API_KEY: _DUMMY, 'OPENAI_API_KEY': _DUMMY}), \
