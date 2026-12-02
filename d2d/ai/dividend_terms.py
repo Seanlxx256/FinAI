@@ -28,6 +28,10 @@ _PER_SHARE = r"per\s+(?:(?:common|ordinary|preferred)\s+)?share\b"
 _NUMBER = r"(?:\d*\.\d+|\d+(?:\.\d+)?)"
 _CURRENCY = r"US\$|USD|C\$|CAD|EUR|€|\$"
 _RATE = re.compile(rf"{_NUMBER}\)?\s*{_PER_SHARE}", re.I)
+# A percentage is a change in the dividend, not the payable per-share rate.
+RAISED_RATE = re.compile(
+    r"\b(?:raised|increased)\s+its\s+(?:(?:quarterly|monthly|annual|ordinary|regular|cash)\s+){0,4}"
+    rf"dividend\s+by\s+{_NUMBER}\s*%\s+to\s+(?P<cur>{_CURRENCY})\s*(?P<amt>{_NUMBER})\s+{_PER_SHARE}", re.I)
 _OLD_RATE = re.compile(rf"\s+from\s+(?:{_CURRENCY})?\s*{_NUMBER}\s*{_PER_SHARE}", re.I)
 _DUAL_RATE = re.compile(
     r"\bdividends?\s+(?:of\s+|in\s+the\s+amount\s+of\s+)?"
@@ -62,7 +66,7 @@ def _written_dollars(words):
 def scan_rates(text):
     """Identify new and prior rates without removing any original text."""
     rates = {(m.start(), m.end()): m
-             for pattern in (AMOUNT_RX, INCREASE_RX, STOCK_QUALIFIED_RX, _DUAL_RATE)
+             for pattern in (AMOUNT_RX, INCREASE_RX, STOCK_QUALIFIED_RX, _DUAL_RATE, RAISED_RATE)
              for m in pattern.finditer(text)}
     old_spans = []
     errors = []

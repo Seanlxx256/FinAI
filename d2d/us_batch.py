@@ -30,7 +30,7 @@ from .us_review import _read_snapshot, _sha256
 from .us_store import _json
 
 _OUTPUT_LIMIT = 512
-_POLICY_VERSION = "us-batch-3"
+_POLICY_VERSION = "us-batch-4"
 _REPLAY_MANIFEST_MODES = {"replay", "monitor-capture", "holdout-sec-snapshot", "holdout-evaluation-replay"}
 _VERSIONS = [_POLICY_VERSION, PARSER_VERSION, CHUNK_SELECTION_VERSION,
              REFERENCE_PROMPT_VERSION, REFERENCE_SCHEMA_VERSION]

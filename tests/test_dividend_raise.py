@@ -1,0 +1,32 @@
+import unittest
+from d2d.ai.chunks import select_chunks
+from d2d.ai.references import ReferenceInput, build_reference_prompt, rule_reference_reviews
+from d2d.model import SourceDocument, SourceType
+
+
+class RaisedDividend(unittest.TestCase):
+    sentence = ("Issuer raised its quarterly ordinary dividend by 11% to $0.93 per share, "
+                "effective with the fourth-quarter dividend, payable Dec. 1, 2026, "
+                "to stockholders of record at the close of business on Nov. 16, 2026.")
+
+    def reviews(self, text, publication="2026-11-05"):
+        doc = SourceDocument("doc", "https://issuer.test/release", SourceType.ISSUER, "", 200, True, text=text)
+        chunks = select_chunks(text, doc.doc_id)
+        return rule_reference_reviews(ReferenceInput(chunks, *build_reference_prompt(doc, chunks, [])), publication)
+
+    def test_rate_and_dates_preserve_source_offsets_despite_adjacent_eps(self):
+        text = "Reported earnings per share of $3.34. " + self.sentence
+        event, = self.reviews(text)
+        fields = event["field_evidence"]
+        self.assertEqual({k:v["value"] for k,v in fields.items()},
+                         {"amount":"0.93","pay_date":"2026-12-01","record_date":"2026-11-16"})
+        self.assertEqual(event["grounding_rejections"], [])
+        for field in fields.values():
+            self.assertEqual(text[slice(*field["span"])],field["quote"])
+
+    def test_historical_conditional_or_unrelated_payment_is_not_accepted(self):
+        for phrase in ["Previously, ", "If approved, ", "The board denied that "]:
+            with self.subTest(phrase=phrase):
+                self.assertFalse(self.reviews(phrase+self.sentence))
+        self.assertFalse(self.reviews(self.sentence.replace("effective with the fourth-quarter dividend", "with a bond coupon")))
+        self.assertTrue(self.reviews(self.sentence, "2026-12-10")[0]["grounding_rejections"])

@@ -7,11 +7,11 @@ from dataclasses import dataclass
 from datetime import date
 
 from ..extract import (DATE_FRAG, EX_RX, NON_COMMON_RX, PAY_RX, PAY_RX2, RECORD_RX, RECORD_RX2,
-                       _amount, _has_final_declaration, event_shape_flags)
+                       _amount, _has_final_declaration, _NEGATED_OR_CLOSED_RX, event_shape_flags)
 from ..dividend_tables import dividend_table_rows
 from ..textutil import parse_date
 from .chunks import select_chunks
-from .dividend_terms import (AUTHORIZATION, BOARD_AUTHORIZATION, CASH_PAYMENT_DATE, INCREASE_DECLARATION,
+from .dividend_terms import (RAISED_RATE, AUTHORIZATION, BOARD_AUTHORIZATION, CASH_PAYMENT_DATE, INCREASE_DECLARATION,
                              TRANSFER_RECORD_DATE, scan_rates)
 from .schema import COMPONENTS
 
@@ -33,6 +33,9 @@ _OUTLAY = re.compile(
     rf"^(?:the company[’']s\s+)?total cash outlay for this\s+{_DIVIDEND_PHRASE}\s+"
     r"(?:is|will be)\s+(?:approximately\s+)?\$[\d,.]+\s+(?:million|billion)\.$", re.I)
 _BOUNDARIES = re.compile(r"(?<=[.!?])\s+|[;•●|]+\s*")
+_MONTH_END = re.compile(r"\b(?:Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\.$", re.I)
+_RATE_TO_PAYMENT = re.compile(
+    r"\s*,?\s*(?:effective with the (?:first|second|third|fourth)[- ]quarter dividend\s*,?\s*)?", re.I)
 _CONTEXT_SHIFT = re.compile(
     r"\b(?:historical|previous(?:ly)?|prior|last (?:quarter|year)|another|separate|different|"
     r"contingent|subject to|conditional|pending|proposed|respectively|subsidiar(?:y|ies))\b", re.I)
@@ -57,10 +60,16 @@ class ReferenceInput:
 
 
 def _declaration_anchor(text):
-    return _ANCHOR.search(text) or BOARD_AUTHORIZATION.search(text) or INCREASE_DECLARATION.search(text)
+    return _ANCHOR.search(text) or BOARD_AUTHORIZATION.search(text) or INCREASE_DECLARATION.search(text) or RAISED_RATE.search(text)
 
 
 def _final_declaration(text):
+    if raised := RAISED_RATE.search(text):
+        payment_start = _RATE_TO_PAYMENT.match(text, raised.end()).end()
+        return bool(PAY_RX.match(text, payment_start) and not (
+            _AUTH_CONTEXT.search(text[:payment_start]) or _CONTEXT_SHIFT.search(text)
+            or _NEGATED_OR_CLOSED_RX.search(text) or _QUALIFICATION.search(text)
+            or re.search(r"\b(?:not|denied|whether|if)\b", text, re.I)))
     if BOARD_AUTHORIZATION.search(text):
         return not (_AUTH_CONTEXT.search(text) or _CONTEXT_SHIFT.search(text) or _QUALIFICATION.search(text))
     # A repurchase authorization elsewhere in the sentence cannot establish
@@ -101,7 +110,9 @@ def _continuation(anchor, sentence, amount_present, bridged, previous_declaratio
 def _paragraphs(chunks, published_at):
     for chunk in chunks:
         text = chunk["text"]
-        bounds = [0, *(m.end() for m in _BOUNDARIES.finditer(text)), len(text)]
+        bounds = [0, *(m.end() for m in _BOUNDARIES.finditer(text)
+                       if not (_MONTH_END.search(text, max(0, m.start()-6), m.start())
+                               and re.match(r"\d{1,2}\b", text[m.end():m.end()+3]))), len(text)]
         sentences = []
         for a, b in zip(bounds, bounds[1:]):
             raw = text[a:b]
@@ -288,7 +299,7 @@ def _prose_fields(paragraph, reference, *, published_at=None, trace=None):
         return {}, {"amount": "unproven_or_unsupported_declaration"}
     if amount_error:
         return {}, {"amount": amount_error}
-    if len(sentences) > 1 or BOARD_AUTHORIZATION.search(anchor) or TRANSFER_RECORD_DATE.search(paragraph["text"]):
+    if len(sentences) > 1 or RAISED_RATE.search(anchor) or BOARD_AUTHORIZATION.search(anchor) or TRANSFER_RECORD_DATE.search(paragraph["text"]):
         record = fields.get("record_date", {}).get("value")
         pay = fields.get("pay_date", {}).get("value")
         date_hint = paragraph.get("published_at") if published_at is None else published_at

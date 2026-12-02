@@ -36,3 +36,5 @@ python3 cli.py us-coverage --db runs/us-monitor/reference.sqlite score \
 ## 后续补证
 
 [最新覆盖、发行人原件、申报镜像及同快照回放](followup/README.md)。上文数字为首次回放的基线；每个单窗口文件的 followup 节包含后来取得的材料。
+
+[最新一轮：COP 金额与日期绑定、发行人档案分页和 SEC 展品定位](terms-and-pages/README.md)
