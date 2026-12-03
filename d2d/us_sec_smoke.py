@@ -22,14 +22,14 @@ _FIXTURES = {
 _MAX_OUTPUT_TOKENS = 700
 
 
-def run_sec_smoke(root, client=None):
-    """Read two pinned EDGAR documents without a vendor or signed claim."""
+def load_sec_documents(root, tickers):
+    """Validate each requested EDGAR fixture against its pinned review reference."""
     pilot_path = root / "implementation_handoff" / "us_pilot_20261201.json"
     review_queue = json.loads(pilot_path.read_text(encoding="utf-8"))["review_queue"]
     cache = root / "data" / "snapshots"
     documents = []
-    # Validate both local snapshots before using any model quota.
-    for ticker, (name, url) in _FIXTURES.items():
+    for ticker in tickers:
+        name, url = _FIXTURES[ticker]
         reference = next((row for row in review_queue if row["ticker"] == ticker and row["url"] == url
                           and row["source_type"] == "REGULATOR"), None)
         if reference is None:
@@ -47,6 +47,12 @@ def run_sec_smoke(root, client=None):
         table_rows = []
         extract_dividend_table(raw.decode("utf-8", "replace"), doc.text, competing_rows=table_rows)
         documents.append((Security(ticker=ticker, name=name, resolved=True), doc, table_rows, parsed["tables"]))
+    return documents
+
+
+def run_sec_smoke(root, client=None):
+    """Read two pinned EDGAR documents without a vendor or signed claim."""
+    documents = load_sec_documents(root, _FIXTURES)
     reports = []
     model_calls = 0
     usage = {key: Counter() for key in ("reported", "estimated", "simulated")}

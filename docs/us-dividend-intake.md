@@ -465,6 +465,8 @@ Use `us-coverage packets` to prepare a source-first inventory for the different 
 
 Real model requests from the monitor, claim reviews, document batches, pilot, hybrid evaluation, SEC smoke test, model connectivity probe and recall experiments share a private SQLite ledger at `runs/model-local/llm-usage.sqlite`. Recording starts with the first call on this build. Historic run reports retain their original denominators. Fixtures and offline simulations have separate run reports.
 
+For the single-stock live acceptance check, run `python3 tools/check_aapl_usage.py` in your terminal. It uses the configured client and prompts privately if only the key is missing. One AAPL SEC snapshot is submitted with a 256-token output limit. The numeric provider receipt, transport outcome and reconciliation are written to `runs/model-local/usage-ledger-acceptance/aapl-live/`. After a request is reserved, running the command again only reconciles that request. The day and AAPL contributions are calculated on a copy of the ledger by comparing the totals with and without that entry. An unfinished entry or a missing provider receipt leaves the result unconfirmed.
+
 ```sh
 python3 cli.py model-usage --group day --day 2026-12-03
 python3 cli.py model-usage --group day-ticker --day 2026-12-03

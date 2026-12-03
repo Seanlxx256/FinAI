@@ -270,6 +270,7 @@ class EnvHttpClient:
             raise ValueError("unsupported model transport")
         self.transport = transport
         self.usage_store = UsageStore(parts.hostname, model_id, usage_db, prices)
+        self.usage_receipt_sink = None
         self.endpoint = endpoint
         self.model_id = model_id
         self._key = api_key
@@ -381,6 +382,14 @@ class EnvHttpClient:
         if not isinstance(payload, dict):
             raise TypeError("provider payload must be an object")
         usage = payload.get("usage")
+        if self.usage_receipt_sink is not None and isinstance(usage, dict):
+            # Preserve only numeric billing fields, before normalizing the response into a ledger entry.
+            receipt = {k: usage[k] for k in ("prompt_tokens", "completion_tokens", "total_tokens")
+                       if type(usage.get(k)) is int}
+            details = usage.get("prompt_tokens_details")
+            if isinstance(details, dict) and type(details.get("cached_tokens")) is int:
+                receipt["prompt_tokens_details"] = {"cached_tokens": details["cached_tokens"]}
+            self.usage_receipt_sink(receipt)
         if usage is None:
             usage = {}
         if not isinstance(usage, dict):
