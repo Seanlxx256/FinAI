@@ -128,6 +128,28 @@ class CoordinatorTests(unittest.TestCase):
         self.claim.case_id += "-alias"
         self.assertEqual(read_current(self.db, claim_key(self.claim)), held)
 
+    def test_success_sample_requires_comparable_amount_and_date_or_human(self):
+        from d2d.review_policy import success_sample
+        selected = success_sample("0"*64, "VERIFIED")
+        self.assertTrue(selected["selected"])
+        self.assertFalse(success_sample("0"*7+"1"+"0"*56, "VERIFIED")["selected"])
+        self.assertFalse(success_sample("0"*64, "BLOCKED")["selected"])
+        shadow = {"shadow_status":"VERIFIED","required_review":True,"success_sample":selected,
+                  "ai_evidence":[], "shadow_fields":[], "skipped_reasons":["shared_budget_exhausted"]}
+        state = coordinate(self.db,self.claim,self.rule,shadow)
+        self.assertEqual(state["status"], REVIEW_REQUIRED)
+        [ticket] = list_escalations(self.db)
+        self.assertEqual(ticket["finding"]["reasons"], ["shared_budget_exhausted"])
+        self.assertEqual(ticket["shadow"]["success_sample"], selected)
+        shadow["skipped_reasons"] = []
+        for field in ("distribution_amount","record_date"):
+            matched = next(f for f in self.rule["fields"] if f["field_name"] == field)
+            shadow["shadow_fields"].append(dict(matched, evidence_ids=[field]))
+            shadow["ai_evidence"].append({"evidence_id":field,"doc_id":self.rule_doc.doc_id,"field":field,"sha256":self.rule_doc.sha256,
+                                          "quote":"fixture","span":[1,8]})
+            result = coordinate(self.root/(field+".sqlite"),self.claim,self.rule,shadow)
+            self.assertEqual(result["status"], REVIEW_REQUIRED if field == "distribution_amount" else "VERIFIED")
+
     def test_conflicting_fields_escalate_even_when_verdicts_match(self):
         shadow = self.shadow()
         # A preexisting block can hide a newly contradictory evidenced field.

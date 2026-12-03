@@ -102,6 +102,22 @@ class USStoreTest(unittest.TestCase):
             self.ingest("official", [event("b", document=doc)])
         with patch.object(us_store, "_now", return_value="2026-11-05T00:00:00.000000+00:00"):
             self.assertEqual(len(us_store.purge_expired_bodies(self.db)["documents"]), 1)
+            from d2d.net import Fetcher, Recorder
+            from d2d.content.parse import parse_cache_key
+            from pathlib import Path
+            import tempfile
+            with tempfile.TemporaryDirectory() as tmp:
+                cache = Path(tmp)/"snapshots"
+                reader = Fetcher(cache,Recorder("retention"),mode="replay")
+                raw = text.encode()
+                meta = reader._write_cache(doc["url"],raw,200,"text/plain",official=True)
+                key = parse_cache_key(raw,meta)
+                parsed = Path(tmp)/"parsed"/key[:2]/(key+".json")
+                parsed.parent.mkdir(parents=True);parsed.write_text("{}")
+                result=us_store.cache_retention_audit(self.db,[cache],[Path(tmp)/"parsed"])
+                self.assertEqual(result["registrations_with_copies"],1)
+                self.assertEqual(len(result["findings"][0]["located_copies"]),3)
+                self.assertEqual(result["filesystem_deletions"],0)
             self.assertIsNotNone(self.db.execute("SELECT body FROM document_version").fetchone()[0])
             us_store.purge_expired_bodies(self.db, apply=True)
         row = self.db.execute("SELECT body,sha256 FROM document_version").fetchone()

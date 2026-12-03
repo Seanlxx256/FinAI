@@ -22,7 +22,7 @@ Status handling follows RFC 9309:
   200            parse and apply the rules -- but only if the body really is a
                  policy file (see below)
   404 / 410      no rules exist, everything allowed
-  other 4xx      no rules available, everything allowed
+  other 4xx      unresolved, retry later
   401 / 403      the whole site is off limits
   5xx / network  unreachable, treated as off limits until it recovers
 
@@ -103,6 +103,7 @@ class RobotsPolicy:
         self.opener = opener
         self._parsers: dict[str, RobotFileParser] = {}
         self._state: dict[str, str] = {}
+        self._detail: dict[str, str] = {}
         self._delay: dict[str, float | None] = {}
 
     def _paths(self, host: str) -> tuple[Path, Path]:
@@ -116,7 +117,8 @@ class RobotsPolicy:
                 meta = json.loads(meta_p.read_text())
                 age = (time.time() - datetime.fromisoformat(
                     meta["fetched_at"]).timestamp()) / 3600
-                if age <= self.max_age_hours:
+                retry_hours = min(self.max_age_hours, 0.25) if meta.get("state") == "unreachable" else self.max_age_hours
+                if age <= retry_hours:
                     body = txt_p.read_text()
                     state = meta.get("state", "parsed")
                     # Re-classify on load: caches written before the soft-404
@@ -125,6 +127,7 @@ class RobotsPolicy:
                     if state == "parsed" and not looks_like_policy(
                             body, meta.get("content_type")):
                         state = "not_a_policy"
+                    self._detail[host] = meta.get("detail", "")
                     self._apply(host, body, state)
                     return
             except (OSError, json.JSONDecodeError, KeyError, ValueError):
@@ -146,6 +149,7 @@ class RobotsPolicy:
         req = urllib.request.Request(url, headers={"User-Agent": self.user_agent,
                                                    "Accept-Encoding": "identity"})
         body, state = "", "unreachable"
+        detail = ""
         content_type = None
         try:
             open_url = self.opener or urllib.request.urlopen
@@ -155,24 +159,26 @@ class RobotsPolicy:
                 state = "parsed" if looks_like_policy(body, content_type) \
                     else "not_a_policy"
         except urllib.error.HTTPError as e:
+            e.close()
+            detail = f"http_{e.code}"
             if e.code in (401, 403):
                 state = "denied"
-            elif 400 <= e.code < 500:
-                # Includes 404/410: the site publishes no rules, so nothing is
-                # excluded. This is the RFC's reading, not a convenience.
+            elif e.code in (404, 410):
                 state = "absent"
             else:
                 state = "unreachable"
-        except (OSError, TimeoutError, ValueError):
+        except (OSError, TimeoutError, ValueError) as exc:
+            detail = type(getattr(exc, "reason", exc)).__name__
             state = "unreachable"
 
         txt_p, meta_p = self._paths(host)
         txt_p.write_text(body)
         meta_p.write_text(json.dumps(
             {"host": host, "url": url, "state": state,
-             "content_type": content_type,
+             "content_type": content_type, "detail": detail,
              "fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds")},
             indent=2))
+        self._detail[host] = detail
         self._apply(host, body, state)
 
     def check(self, url: str) -> tuple[bool, str]:
@@ -186,7 +192,8 @@ class RobotsPolicy:
         if state == "denied":
             return False, "robots.txt returned 401/403; whole host off limits"
         if state == "unreachable":
-            return False, "robots.txt unreachable; not assuming permission"
+            detail = self._detail.get(host)
+            return False, "robots.txt unreachable; not assuming permission" + (f" ({detail})" if detail else "")
         if state == "not_a_policy":
             return False, ("robots.txt returned 200 with a page, not a policy; "
                            "not assuming permission")

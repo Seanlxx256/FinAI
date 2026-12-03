@@ -10,7 +10,7 @@ from .model import FieldStatus, Status, _dec_default
 from .net import now_iso
 from .verify import _values_equal
 
-POLICY = "claim-coordinator-2"
+POLICY = "claim-coordinator-3"
 REVIEW_REQUIRED = "REVIEW_REQUIRED"
 
 _SCHEMA = """
@@ -139,9 +139,34 @@ def _coordinate_locked(db, claim, rule, shadow):
     business_input = _business_input(claim_input)
     key = _digest(_identity(business_input))
     finding = _finding(rule, shadow)
-    if (not finding and shadow and shadow.get("required_review") and not shadow.get("ai_evidence")
-            and rule["status"] in ("VERIFIED", "INDICATIVE")):
-        finding = {"review_incomplete": True, "reasons":shadow.get("skipped_reasons",[])}
+    written = (rule.get("diagnostics") or {}).get("written_amount_conflicts", [])
+    if written and rule["status"] != "PENDING_EVIDENCE":
+        finding = dict(finding or {}, written_numeric_disagreement=written)
+    if not finding and shadow and shadow.get("required_review") and rule["status"] in ("VERIFIED", "INDICATIVE"):
+        used_ids = {(eid,field["field_name"]) for field in shadow.get("shadow_fields", [])
+                    if field.get("status") in ("SUPPORTED","CONFLICT","DERIVED")
+                    for eid in field.get("evidence_ids", [])}
+        sources = {(d["doc_id"],d.get("sha256")) for d in rule["documents"]
+                   if d.get("ok") and not d.get("is_synthetic")
+                   and d.get("source_type") in ("ISSUER","REGULATOR","EXCHANGE")}
+        by_doc = {}
+        for evidence in shadow.get("ai_evidence", []):
+            if ((evidence.get("evidence_id"),evidence.get("field")) in used_ids
+                    and (evidence.get("doc_id"),evidence.get("sha256")) in sources
+                    and evidence.get("span") and evidence.get("quote")):
+                by_doc.setdefault(evidence["doc_id"], set()).add(evidence["field"])
+        sampled = shadow.get("success_sample", {}).get("selected")
+        complete = bool(by_doc)
+        if sampled:
+            complete = any("distribution_amount" in fields and fields & {"pay_date","record_date","ex_date"}
+                           for fields in by_doc.values())
+        policy_docs = {r["doc_id"] for r in shadow.get("routing_policies",[])}
+        if policy_docs.difference(by_doc):
+            complete = False
+        if not complete:
+            finding = {"review_incomplete": True, "reasons":shadow.get("skipped_reasons") or
+                       ["policy_document_unreviewed" if policy_docs.difference(by_doc) else
+                        "sample_needs_amount_and_date" if sampled else "no_comparable_ai_evidence"]}
     result = {"policy": POLICY, "claim_key": key, "status": Status(rule["status"]).value,
               "escalation_ids": []}
     if finding:
@@ -151,7 +176,7 @@ def _coordinate_locked(db, claim, rule, shadow):
         rule_audit["documents"] = documents
         shadow_audit = {k: shadow[k] for k in (
             "model_id", "prompt_version", "schema_version", "shadow_reasons",
-            "shadow_fields", "evidence_gate", "ai_evidence") if k in shadow}
+            "shadow_fields", "evidence_gate", "ai_evidence", "success_sample","routing_policies") if k in (shadow or {})}
         payload = {"claim": claim_input, "policy": POLICY, "finding": finding,
                    "rule": rule_audit, "shadow": shadow_audit}
         db.execute("INSERT OR IGNORE INTO escalation VALUES (?,?,?,?)",

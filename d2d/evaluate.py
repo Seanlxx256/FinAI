@@ -39,9 +39,9 @@ def _now():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
-def make_router(root: Path, mode: str) -> Router:
-    f = Fetcher(root / "data" / "snapshots", Recorder("init"), mode=mode)
-    reg = load_registry(root / "data" / "issuers.json")
+def make_router(root: Path, mode: str, *, fetcher=None, registry=None) -> Router:
+    f = fetcher if fetcher is not None else Fetcher(root / "data" / "snapshots", Recorder("init"), mode=mode)
+    reg = registry if registry is not None else load_registry(root / "data" / "issuers.json")
     return Router(f, PlaybookStore(root / "playbooks"), reg)
 
 

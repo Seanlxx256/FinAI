@@ -91,8 +91,11 @@ def rank_links(home_url: str, raw_html: str, limit: int = 3,
         low = h.lower()
         if any(b in low for b in bad):
             continue
-        url = urljoin(home_url, h)
-        parts = urlsplit(url)
+        try:
+            url = urljoin(home_url, h)
+            parts = urlsplit(url)
+        except ValueError:
+            continue
         if parts.scheme not in ("http", "https"):
             continue
         text = re.sub(r"<[^>]+>", " ", label).lower()
@@ -137,9 +140,8 @@ class IssuerAdapter:
         return self.registry.get(ticker.upper(), {}).get("ir_home", "")
 
     def _raw(self, doc: SourceDocument) -> str:
-        if doc.snapshot_path and Path(doc.snapshot_path).exists():
-            return Path(doc.snapshot_path).read_bytes().decode("utf-8", "replace")
-        return ""
+        from ..content.decode import snapshot_markup
+        return snapshot_markup(doc)
 
     def explore(self, ticker: str, name: str | None, *, top_k: int = 3,
                 known_dead: set[str] | None = None, anchor: dict | None = None,

@@ -1933,7 +1933,8 @@ class TestReportConsistency(unittest.TestCase):
         p = Path(__file__).resolve().parents[1] / "runs" / "review_queue.csv"
         if not p.exists():
             self.skipTest("run `cli.py review --export` first")
-        rows = list(csv.DictReader(p.open()))
+        with p.open(newline="", encoding="utf-8") as review_queue:
+            rows = list(csv.DictReader(review_queue))
         bad = [r["case_id"] for r in rows
                if r["priority"] in ("1", "2")
                and r["current_label"] == "constructed"]

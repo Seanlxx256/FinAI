@@ -12,6 +12,7 @@ from html.parser import HTMLParser
 from urllib.parse import urldefrag, urljoin, urlsplit
 
 from .decision_ops import authorized_reviewer
+from .snapshots import pinned_pair
 from .us_review import _read_snapshot, _pins
 from .us_store import _json, _now
 from .textutil import parse_date
@@ -73,6 +74,11 @@ def sign(path, cohort, cohort_hash, answer, cache, registry=None):
     cik = int(cohort["issuers"][ticker])
     sec_index = f"https://data.sec.gov/submissions/CIK{cik:010d}.json"
     ir = (registry or {}).get(ticker,{}).get("ir_home","")
+    if "issuer_archives" in cohort:
+        frozen = cohort["issuer_archives"][ticker]
+        if ir and ir!=frozen:
+            raise ValueError("issuer archive differs from pre-registration")
+        ir = frozen
     ir_host = urlsplit(ir).hostname
     archive_pattern = re.compile(rf"https://data\.sec\.gov/submissions/CIK{cik:010d}-submissions-[0-9]+\.json")
     combined = bool(ir or cohort.get("protocol_version") == "us-forward-discovery-1")
@@ -83,17 +89,24 @@ def sign(path, cohort, cohort_hash, answer, cache, registry=None):
     page_links = {}
     def official(url):
         parts = urlsplit(url)
-        return parts.scheme=="https" and (url==sec_index or archive_pattern.fullmatch(url) or
+        return parts.scheme=="https" and parts.netloc==parts.hostname and not parts.fragment and (url==sec_index or archive_pattern.fullmatch(url) or
               (parts.hostname=="www.sec.gov" and parts.path.startswith(f"/Archives/edgar/data/{cik}/")) or
               (ir_host and parts.hostname==ir_host))
     if sec_index not in {entry["url"] for entry in answer["inventory"]} and not answer["gaps"]:
         raise ValueError("a complete US window needs the registered issuer submissions snapshot")
+    cache_dirs = list(cache) if isinstance(cache,(list,tuple)) else [cache]
+    sources = {}
     for entry in answer["inventory"]:
         url = entry["url"]
-        key = hashlib.sha256(url.encode()).hexdigest()
-        base = Path(cache)/key[:2]/key
-        raw = base.with_suffix(".body").read_bytes()
-        meta = json.loads(base.with_suffix(".json").read_text())
+        for directory in cache_dirs:
+            try:
+                raw, meta, _ = pinned_pair(directory,url,entry["sha256"])
+                break
+            except (FileNotFoundError,ValueError):
+                continue
+        else:
+            raise ValueError("reviewed inventory does not match the saved source")
+        sources[url,entry["sha256"]] = directory
         if (not raw or meta["url"]!=url or meta["sha256"]!=entry["sha256"] or meta.get("http_status")!=200
                 or hashlib.sha256(raw).hexdigest()!=entry["sha256"] or not official(url)):
             raise ValueError("reviewed inventory does not match the saved source")
@@ -105,7 +118,7 @@ def sign(path, cohort, cohort_hash, answer, cache, registry=None):
             if captured.tzinfo is None or captured.astimezone(ZoneInfo("America/New_York")).date() < cutoff:
                 raise ValueError("inventory was not captured after the complete disclosure window")
         if issuer_review and url in issuer_review["pages"] + issuer_review["releases"]:
-            parsed = _read_snapshot(entry, cache, raw=raw)
+            parsed = _read_snapshot(entry, directory, raw=raw)
             if url in issuer_review["pages"]:
                 links = _ArchiveLinks(url)
                 links.feed(raw.decode("utf-8", "replace"))
@@ -169,7 +182,19 @@ def sign(path, cohort, cohort_hash, answer, cache, registry=None):
         if issuer_review and item["document"]["url"] not in inventory_urls:
             raise ValueError("include the reviewed event document in the combined reference inventory")
         ids.add(event["source_event_id"])
-        _pins(event,item["evidence"],_read_snapshot(item["document"],cache))
+        document = item["document"]
+        directory = sources.get((document["url"],document["sha256"]))
+        if issuer_review and not directory:
+            raise ValueError("event document version differs from the reviewed inventory")
+        for root in [directory] if directory else cache_dirs:
+            try:
+                parsed = _read_snapshot(document,root)
+                break
+            except (OSError,ValueError):
+                continue
+        else:
+            raise ValueError("reviewed event snapshot unavailable")
+        _pins(event,item["evidence"],parsed)
     record = dict(answer, inventory_policy=3, issuer_archive_review=issuer_review)
     if answer["gaps"] and answer.get("issuer_archive_review"):
         record["partial_issuer_archive_review"] = answer["issuer_archive_review"]
@@ -229,6 +254,8 @@ def score(path,cohort,cohort_hash,reports):
         data = report(batch)
         if data["audit"]["status"]!="verified":
             raise ValueError("require an audited batch")
+        if data["config"].get("cohort_sha256", cohort_hash) != cohort_hash:
+            raise ValueError("batch was frozen against a different cohort")
         for row in data["coverage"]:
             key = (row["ticker"],data["config"]["start"],data["config"]["end"])
             if key in runs:
@@ -256,12 +283,15 @@ def score(path,cohort,cohort_hash,reports):
                 answers[t,w] = json.loads(body)
     rows = []
     found = expected = 0
+    all_expected = all_found = signed_windows = 0
+    signed_execution = Counter()
     for w in cohort["windows"]:
         for ticker in cohort["issuers"]:
             item = {"ticker":ticker,"window":w["id"], "start": w["start"], "end": w["end"]}
             a = answers.get((ticker,w["id"]))
             state, hits, observation, selected, ir_home = runs.get(
                 (ticker,w["start"],w["end"]), ("missing_run", set(), {}, set(), None))
+            ir_home = cohort.get("issuer_archives",{}).get(ticker,ir_home)
             combined = bool(ir_home or cohort.get("protocol_version") == "us-forward-discovery-1")
             review = a.get("issuer_archive_review") if a else None
             reference = _reference_status(a, combined, ir_home)
@@ -284,6 +314,20 @@ def score(path,cohort,cohort_hash,reports):
                 observation["reviewed_issuer_archive"] = review
             item.update(run_status=state, execution_status=scan, source_status=scope,
                         reference_status=reference, source_observation=observation)
+            if reference == "signed":
+                # A missing source, missing run or manually supplied manifest must not
+                # remove an independently established event from the service denominator.
+                signed_windows += 1
+                signed_execution[scan] += 1
+                discovered = {digest for _, digest in selected} & hits
+                events = a["events"]
+                seen = [event["event"]["source_event_id"] for event in events
+                        if event["document"]["sha256"] in discovered]
+                item["end_to_end"] = {"expected_events": len(events), "found_event_ids": seen,
+                                      "not_found_event_ids": [event["event"]["source_event_id"] for event in events
+                                                              if event["document"]["sha256"] not in discovered]}
+                all_expected += len(events)
+                all_found += len(seen)
             if reference != "signed":
                 item["status"] = reference
             elif state != "completed":
@@ -300,6 +344,10 @@ def score(path,cohort,cohort_hash,reports):
     return {"registered":len(rows),"scored":sum(x["status"]=="scored" for x in rows),
             "expected_events":expected,"events_with_source_found":found,
             "event_disclosure_recall":found/expected if expected else None,
+            "end_to_end":{"signed_windows":signed_windows, "execution_status":dict(signed_execution),
+                          "expected_events":all_expected, "events_with_source_found":all_found,
+                          "events_not_found":all_expected-all_found,
+                          "event_disclosure_recall":all_found/all_expected if all_expected else None},
             "status_counts": {key: dict(Counter(row[key] for row in rows))
                               for key in ("execution_status", "source_status", "reference_status")},
             "windows":rows}
@@ -309,6 +357,11 @@ def command(args):
     raw = args.cohort.read_bytes()
     cohort, digest = json.loads(raw), hashlib.sha256(raw).hexdigest()
     from .sources.issuer import load_registry
+    if args.action=="packets":
+        from .review_inventory import build
+        result = build(args.cohort,args.cache,args.output,
+                       load_registry(args.issuer_registry) if args.issuer_registry else {})
+        return print(json.dumps(result,indent=2))
     result = (sign(args.db,cohort,digest,json.loads(args.answer.read_text()),args.cache,
                    load_registry(args.issuer_registry) if args.issuer_registry else {})
               if args.action=="sign" else score(args.db,cohort,digest,args.batch))

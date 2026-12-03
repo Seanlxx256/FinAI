@@ -28,6 +28,8 @@ from collections import OrderedDict
 from .model import Outcome, ResearchAttempt, SourceDocument, SourceType
 from .robots import RobotsPolicy
 from .textutil import html_to_text
+from .transport import source_opener
+from . import snapshots
 
 # Operators can supply the contact required for live source access.
 USER_AGENT = os.environ.get("CA_EVIDENCE_HTTP_USER_AGENT", "CA-Evidence-Research/0.1")
@@ -92,6 +94,8 @@ class Fetcher:
         self.timeout = timeout
         self.opener = opener
         self.allowed_hosts = allowed_hosts
+        self.hosts_by_source = None
+        self.read_only_fallbacks = ()
         # P1 opt-in. Off by default: the frozen route keeps the single-step
         # UTF-8 decode it was measured with, so R0 stays byte-identical.
         self.content_parse = content_parse
@@ -175,17 +179,30 @@ class Fetcher:
 
     def _read_cache(self, url: str) -> tuple[bytes, dict] | None:
         body_p, meta_p = self._paths(url)
+        with snapshots.read_lock(body_p):
+            return self._read_pair(url,body_p,meta_p)
+
+    def _read_pair(self,url,body_p,meta_p):
+        self.cache_pin_invalid = False
         if not body_p.exists() or not meta_p.exists():
             return None
         try:
             meta = json.loads(meta_p.read_text())
-            return body_p.read_bytes(), meta
-        except (OSError, json.JSONDecodeError):
+            raw = body_p.read_bytes()
+            if (not isinstance(meta, dict) or meta.get("url") != url
+                    or meta.get("sha256") != hashlib.sha256(raw).hexdigest()
+                    or not isinstance(meta.get("content_type",""),str)
+                    or not isinstance(meta.get("content_encoding",""),str)
+                    or type(meta.get("http_status")) is not int
+                    or not datetime.fromisoformat(meta["fetched_at"]).tzinfo):
+                raise ValueError("inconsistent snapshot metadata")
+            return raw, meta
+        except (OSError, ValueError, KeyError, TypeError):
+            self.cache_pin_invalid = True
             return None
 
-    def _write_cache(self, url: str, raw: bytes, status: int, ctype: str) -> dict:
+    def _write_cache(self, url: str, raw: bytes, status: int, ctype: str, *, official=False) -> dict:
         body_p, meta_p = self._paths(url)
-        body_p.write_bytes(raw)
         meta = {
             "url": url, "fetched_at": now_iso(), "http_status": status,
             "content_type": ctype, "sha256": hashlib.sha256(raw).hexdigest(),
@@ -194,8 +211,22 @@ class Fetcher:
             # reports that as a limitation instead of assuming identity.
             "content_encoding": getattr(self, "_last_content_encoding", "") or "",
         }
-        meta_p.write_text(json.dumps(meta, indent=2))
+        with snapshots.write_lock(body_p):
+            if official:
+                previous = self._read_pair(url,body_p,meta_p)
+                if previous and previous[1]["sha256"] != meta["sha256"]:
+                    snapshots.preserve(body_p, *previous)
+                snapshots.preserve(body_p, raw, meta)
+            snapshots.atomic_write(body_p, raw)
+            snapshots.atomic_write(meta_p, json.dumps(meta, indent=2).encode())
         return meta
+
+    def snapshot_body(self, url, meta):
+        current = self._paths(url)[0]
+        archived = snapshots.version_base(current.with_suffix(""), meta["sha256"]).with_suffix(".body")
+        if archived.is_file() and hashlib.sha256(archived.read_bytes()).hexdigest()==meta["sha256"]:
+            return archived
+        return current
 
     def has_snapshot(self, url: str) -> bool:
         return self._read_cache(url) is not None
@@ -228,7 +259,8 @@ class Fetcher:
         url = normalize_url(url)
         if self.allowed_hosts is not None:
             parts = urlsplit(url)
-            if parts.scheme != "https" or parts.netloc not in self.allowed_hosts:
+            role_hosts = self.hosts_by_source.get(source_type,set()) if self.hosts_by_source is not None else self.allowed_hosts
+            if parts.scheme != "https" or parts.netloc not in self.allowed_hosts or parts.netloc not in role_hosts:
                 self.recorder.add(step, source_type.value, url, Outcome.ACCESS_DENIED,
                                   0, detail="source not allowed for this fetcher")
                 return SourceDocument("", url, source_type, now_iso(), None, False,
@@ -241,6 +273,19 @@ class Fetcher:
                                   error="access denied earlier in this run")
 
         cached = self._read_cache(url)
+        cached_path = None
+        if cached is None:
+            for directory in self.read_only_fallbacks:
+                base = snapshots.url_base(directory,url)
+                try:
+                    meta = json.loads(base.with_suffix(".json").read_bytes())
+                    raw,meta,cached_path = snapshots.pinned_pair(directory,url,meta["sha256"])
+                    if type(meta["http_status"]) is not int or datetime.fromisoformat(meta["fetched_at"]).tzinfo is None:
+                        continue
+                except (OSError,ValueError,TypeError,KeyError):
+                    continue
+                cached = raw,meta
+                break
         if cached is not None:
             raw, meta = cached
             age_h = (time.time() - datetime.fromisoformat(meta["fetched_at"]).timestamp()) / 3600
@@ -250,7 +295,7 @@ class Fetcher:
                     doc_id=SourceDocument.make_id(url, raw), url=url,
                     source_type=source_type, fetched_at=meta["fetched_at"],
                     http_status=meta["http_status"], ok=200 <= meta["http_status"] < 300,
-                    sha256=meta["sha256"], snapshot_path=str(self._paths(url)[0]),
+                    sha256=meta["sha256"], snapshot_path=str(cached_path or self.snapshot_body(url,meta)),
                     published_at=published_at, title=title, text=text,
                     form=form, items=items, accession=accession)
                 self.recorder.add(step, source_type.value, url, Outcome.CACHED,
@@ -270,6 +315,9 @@ class Fetcher:
 
         # Only live requests are gated. Reading our own snapshot is not a
         # request to the site, so the cache branch above is deliberately exempt.
+        if self.opener is None:
+            self.opener = source_opener(restrict_redirects=self.allowed_hosts is not None)
+            self.robots.opener = self.opener
         allowed, why = self.robots.check(url)
         if not allowed:
             self.recorder.add(step, source_type.value, url, Outcome.ROBOTS_DISALLOWED,
@@ -287,14 +335,15 @@ class Fetcher:
             outcome = Outcome.NOT_FOUND
         elif err == "timeout":
             outcome = Outcome.TIMEOUT
-        elif status is None or status >= 400:
+        elif status is None or not 200 <= status < 300:
             outcome = Outcome.HTTP_ERROR
         else:
             outcome = Outcome.OK
 
         meta = {}
         if raw is not None and status and 200 <= status < 300:
-            meta = self._write_cache(url, raw, status, ctype)
+            official = source_type in (SourceType.ISSUER,SourceType.REGULATOR,SourceType.EXCHANGE)
+            meta = self._write_cache(url, raw, status, ctype, official=official)
 
         self.recorder.add(step, source_type.value, url, outcome, elapsed, status, err)
 
@@ -303,7 +352,7 @@ class Fetcher:
             doc_id=SourceDocument.make_id(url, raw or b""), url=url,
             source_type=source_type, fetched_at=now_iso(), http_status=status,
             ok=bool(status and 200 <= status < 300),
-            sha256=meta.get("sha256", ""), snapshot_path=str(self._paths(url)[0]) if meta else "",
+            sha256=meta.get("sha256", ""), snapshot_path=str(self.snapshot_body(url,meta)) if meta else "",
             published_at=published_at, title=title, error=err, text=text,
             form=form, items=items, accession=accession)
         if self.content_parse:
@@ -317,6 +366,8 @@ class Fetcher:
         # bytes arriving. After two timeouts a host is skipped for the rest of
         # the run, which bounds the damage without abandoning the case.
         host = urlsplit(url).netloc
+        if host in getattr(self, "_limited_hosts", set()):
+            return None, 429, "", "rate limit still active for this collection"
         trips = getattr(self, "_host_timeouts", None)
         if trips is None:
             trips = self._host_timeouts = {}
@@ -338,13 +389,17 @@ class Fetcher:
                     return (self._read_bounded(resp, budget), resp.status,
                             resp.headers.get("Content-Type", ""), "")
             except urllib.error.HTTPError as e:
+                e.close()
                 if e.code in (401, 403):
                     return None, e.code, "", "denied"
                 if e.code == 404:
                     return None, 404, "", "not found"
                 if e.code == 429:
-                    time.sleep(min(2 ** attempt * 2.0, 8.0))
-                    continue
+                    if not hasattr(self, "_limited_hosts"):
+                        self._limited_hosts = set()
+                    self._limited_hosts.add(host)
+                    retry_after = e.headers.get("Retry-After") if e.headers else None
+                    return None, 429, "", "rate limited" + (f"; retry-after {retry_after}" if retry_after else "")
                 if 500 <= e.code < 600 and attempt < retries:
                     time.sleep(1.5 * (attempt + 1))
                     continue

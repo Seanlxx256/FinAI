@@ -31,7 +31,8 @@ def parse_cache_key(raw: bytes, meta: dict) -> str:
     except importlib.metadata.PackageNotFoundError:
         adapter = "builtin"
     context = {k: meta.get(k) for k in ("content_type", "content_encoding", "http_status")}
-    context.update(raw_hash=hashlib.sha256(raw).hexdigest(), parser=PARSER_VERSION,
+    from .quality import QUALITY_VERSION
+    context.update(raw_hash=hashlib.sha256(raw).hexdigest(), parser=PARSER_VERSION, quality=QUALITY_VERSION,
                    pdf_adapter=adapter, legacy="content_encoding" not in meta)
     return hashlib.sha256(json.dumps(context, sort_keys=True).encode()).hexdigest()
 

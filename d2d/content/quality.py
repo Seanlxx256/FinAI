@@ -23,6 +23,11 @@ import re
 from ..embedded import is_template_shell, looks_js_rendered
 
 _TITLE_RX = re.compile(r"<title[^>]*>(.*?)</title>", re.I | re.S)
+QUALITY_VERSION = "content-quality-2"
+# The policy may list a widget host on every page from an issuer. That
+# declaration alone says nothing about whether the current response is a challenge.
+_CSP_META_RX = re.compile(
+    r"""<meta\b(?=[^<>]*\bhttp-equiv\s*=\s*["']Content-Security-Policy["'])[^<>]*>""", re.I)
 _SOFT_ERROR_RX = re.compile(
     r"\b(?:404|403|401|500|502|503)\b[^<]{0,40}\b(?:error|not found|forbidden|denied|"
     r"unavailable|bad gateway)\b"
@@ -60,7 +65,8 @@ def classify(*, raw: bytes, text: str, content_type: str = "",
     if not raw:
         return _rec("no_bytes", ["empty response body"], title, raw, text, decoded)
 
-    if _CHALLENGE_RX.search(body[:20000]) or _CHALLENGE_RX.search(title):
+    head = _CSP_META_RX.sub("", body[:20000])
+    if _CHALLENGE_RX.search(head) or _CHALLENGE_RX.search(title):
         return _rec("access_challenge", ["anti-bot interstitial served instead of content"],
                     title, raw, text, decoded)
 

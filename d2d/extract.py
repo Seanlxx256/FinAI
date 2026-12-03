@@ -23,6 +23,52 @@ AMOUNT_RX = re.compile(
     r"(?P<amt>\d*\.\d+|\d+(?:\.\d+)?)"
     r"\s*(?P<per>per\s+(?:common\s+|ordinary\s+)?share)", re.I)
 
+# Some declarations write the amount in words and repeat it in parentheses.
+# Require the two representations to agree before exposing an amount candidate.
+_WORD_AMOUNT_RX = re.compile(
+    r"\bdividend of (?:(?P<dollars>[a-z]+(?:[- ][a-z]+)?) dollars?(?: and )?)?"
+    r"(?:(?P<cents>[a-z]+(?:[- ][a-z]+)?) cents?)?\s*\("
+    r"(?P<cur>US\$|USD\s*|\$)\s*(?P<amt>\d+(?:\.\d+)?)\)\s*"
+    r"(?P<per>per\s+(?:common\s+|ordinary\s+)?share)\b",re.I)
+_SMALL_NUMBERS = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+_TENS = dict(zip("twenty thirty forty fifty sixty seventy eighty ninety".split(),range(20,100,10)))
+
+
+def _two_digit_number(value):
+    if not value:
+        return 0
+    words = value.lower().replace("-"," ").split()
+    if len(words)==1:
+        return _SMALL_NUMBERS.index(words[0]) if words[0] in _SMALL_NUMBERS else _TENS.get(words[0])
+    if len(words)==2 and words[0] in _TENS and words[1] in _SMALL_NUMBERS[1:10]:
+        return _TENS[words[0]]+_SMALL_NUMBERS.index(words[1])
+    return None
+
+
+def _written_value(match):
+    dollars, cents = (_two_digit_number(match.group(k)) for k in ("dollars","cents"))
+    if (match.group("dollars") or match.group("cents")) and dollars is not None and cents is not None:
+        return Decimal(dollars)+Decimal(cents)/100
+    return None
+
+
+def written_amount_conflicts(text):
+    conflicts = []
+    for match in _WORD_AMOUNT_RX.finditer(text):
+        written = _written_value(match)
+        if written is not None and written != Decimal(match.group("amt")):
+            conflicts.append({"written":str(written),"numeric":match.group("amt"),
+                              "quote":match.group(),"span":list(match.span())})
+    return conflicts
+
+
+def _strict_amounts(text):
+    yield from AMOUNT_RX.finditer(text)
+    for match in _WORD_AMOUNT_RX.finditer(text):
+        if _written_value(match) == Decimal(match.group("amt")):
+            yield match
+
+
 # Dividend-increase releases say "to X from Y", never "dividend of X".
 # Realty Income's 137th increase was missed entirely for this reason.
 #
@@ -65,6 +111,10 @@ RECORD_RX = re.compile(
     r"(?:as\s+of\s+|at\s+|on\s+)?(?:the\s+close\s+of\s+business\s+(?:on\s+|of\s+)?)?"
     r"(?P<d>" + DATE_FRAG + r")", re.I)
 RECORD_RX2 = re.compile(r"record\s+date\s+(?:of\s+|is\s+|will\s+be\s+)?(?P<d>" + DATE_FRAG + r")", re.I)
+
+TRANSFER_RECORD_RX = re.compile(
+    r"holders of (?:common (?:stock|shares)|ordinary shares) as shown on the transfer records "
+    r"of the (?:company|corporation) (?:at the close of business )?on (?P<d>"+DATE_FRAG+r")",re.I)
 
 EX_RX = re.compile(
     r"ex[-\s]?(?:dividend\s+)?date\s+(?:of\s+|is\s+|will\s+be\s+)?(?P<d>" + DATE_FRAG + r")", re.I)
@@ -121,8 +171,8 @@ _ANNUALISED_RX = re.compile(
 
 def _first_usable_amount(text: str):
     """First amount match whose own sentence is not an annual/aggregate figure."""
-    for rx in (AMOUNT_RX, INCREASE_RX, STOCK_QUALIFIED_RX, AMOUNT_RX_LOOSE):
-        for mm in rx.finditer(text):
+    for find in (_strict_amounts, INCREASE_RX.finditer, STOCK_QUALIFIED_RX.finditer, AMOUNT_RX_LOOSE.finditer):
+        for mm in find(text):
             q = _sentence_around(text, mm.start(), mm.end())
             if _ANNUALISED_RX.search(q) or _ANNUAL_TOTAL_RX.search(q):
                 continue
@@ -166,7 +216,7 @@ def extract_dividend_fields(text: str) -> list[RawExtraction]:
     # per-share amount is ambiguous we emit no amount evidence at all, which
     # forces an explicit unresolved state rather than a guess.
     amounts = []
-    for mm in AMOUNT_RX.finditer(text):
+    for mm in _strict_amounts(text):
         try:
             v, _, _ = _amount(mm.groupdict().get("cur"), mm.group("amt"))
         except ValueError:
@@ -185,7 +235,7 @@ def extract_dividend_fields(text: str) -> list[RawExtraction]:
                        for lo, hi in declaration_windows(text))
     if ambiguous and _scope_named:
         seen = set()
-        for mm in AMOUNT_RX.finditer(text):
+        for mm in _strict_amounts(text):
             try:
                 val, ccy, explicit = _amount(mm.groupdict().get("cur"), mm.group("amt"))
             except ValueError:
@@ -205,7 +255,7 @@ def extract_dividend_fields(text: str) -> list[RawExtraction]:
     # without this the ambiguity guard discarded the whole document.
     if ambiguous and not _scope_named:
         declared = []
-        for mm in AMOUNT_RX.finditer(text):
+        for mm in _strict_amounts(text):
             q = _sentence_around(text, mm.start(), mm.end())
             if _ANNUALISED_RX.search(q) or _ANNUAL_TOTAL_RX.search(q):
                 continue
@@ -218,7 +268,7 @@ def extract_dividend_fields(text: str) -> list[RawExtraction]:
                     declared.append(v)
         if len(declared) == 1:
             ambiguous = False
-            m = next(mm for mm in AMOUNT_RX.finditer(text)
+            m = next(mm for mm in _strict_amounts(text)
                      if _values_eq_str(mm.group("amt"), declared[0]))
             val, ccy, explicit = _amount(m.groupdict().get("cur"), m.group("amt"))
             span = (m.start(), m.end())
@@ -302,6 +352,7 @@ def _dates_and_currency(text: str) -> list[RawExtraction]:
                           (PAY_RX2, "pay_date", "pay_paymentdate_v1"),
                           (RECORD_RX, "record_date", "record_holders_v1"),
                           (RECORD_RX2, "record_date", "record_recorddate_v1"),
+                          (TRANSFER_RECORD_RX, "record_date", "transfer_record_date_v1"),
                           (EX_RX, "ex_date", "ex_explicit_v1")):
         if any(o.field_name == name for o in out):
             continue
@@ -412,11 +463,8 @@ def extract_from_document(doc, anchor: dict | None = None,
     have = {e.field_name for e in out}
     if {"distribution_amount", "record_date", "pay_date"}.issubset(have):
         return out
-    raw = ""
-    if getattr(doc, "snapshot_path", ""):
-        p = Path(doc.snapshot_path)
-        if p.exists():
-            raw = p.read_bytes().decode("utf-8", "replace")
+    from .content.decode import snapshot_markup
+    raw = snapshot_markup(doc)
     if not raw:
         return out
     for e in extract_dividend_table(raw, doc.text, anchor):
@@ -611,8 +659,8 @@ def declaration_windows(text: str, pad: int = 420) -> list[tuple[int, int]]:
     No amount, no scan.
     """
     wins = []
-    for rx in (AMOUNT_RX, INCREASE_RX, STOCK_QUALIFIED_RX, AMOUNT_RX_LOOSE):
-        for m in rx.finditer(text):
+    for find in (_strict_amounts, INCREASE_RX.finditer, STOCK_QUALIFIED_RX.finditer, AMOUNT_RX_LOOSE.finditer):
+        for m in find(text):
             lo = max(0, m.start() - pad)
             hi = min(len(text), m.end() + pad)
             if wins and any(lo < b and hi > a for a, b in wins):

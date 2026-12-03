@@ -10,8 +10,6 @@ from zoneinfo import ZoneInfo
 
 from .net import Fetcher, Recorder
 from urllib.parse import urlsplit
-from urllib.request import build_opener
-from .us_discovery import _NoRedirect
 from .sources.issuer import load_registry
 from .us_discovery import discover, live_sec_fetcher
 from . import us_batch
@@ -24,6 +22,7 @@ CREATE TABLE IF NOT EXISTS watch_change(seq INTEGER PRIMARY KEY, ticker TEXT NOT
 CREATE TABLE IF NOT EXISTS job(ticker TEXT, day TEXT, state TEXT NOT NULL DEFAULT 'pending',
  tries INTEGER NOT NULL DEFAULT 0, due REAL NOT NULL DEFAULT 0, PRIMARY KEY(ticker,day));
 CREATE TABLE IF NOT EXISTS research_slice(batch TEXT PRIMARY KEY,at REAL,error TEXT);
+CREATE TABLE IF NOT EXISTS research_cost(batch TEXT PRIMARY KEY, version TEXT, calls INTEGER, tokens INTEGER);
 CREATE TABLE IF NOT EXISTS research(ticker TEXT, day TEXT, number INTEGER, batch TEXT UNIQUE,
  state TEXT NOT NULL, PRIMARY KEY(ticker,day,number));
 CREATE TABLE IF NOT EXISTS attempt(ticker TEXT, day TEXT, number INTEGER, started REAL NOT NULL,
@@ -57,7 +56,10 @@ def tick(root, tickers, start, *, through=None, max_jobs=10, registry=None, mode
             for ticker in sorted(requested):
                 db.execute("INSERT OR IGNORE INTO watch(ticker,next_day) VALUES (?,?)", (ticker, start.isoformat()))
                 cursor = date.fromisoformat(db.execute("SELECT next_day FROM watch WHERE ticker=?", (ticker,)).fetchone()[0])
-                while cursor <= end:
+                # Materialize a bounded catch-up horizon per issuer; the durable cursor
+                # advances only for days actually enqueued.
+                slice_end = min(end,cursor+timedelta(days=29))
+                while cursor <= slice_end:
                     db.execute("INSERT OR IGNORE INTO job(ticker,day) VALUES (?,?)", (ticker,cursor.isoformat()))
                     cursor += timedelta(days=1)
                 db.execute("UPDATE watch SET active=1,next_day=? WHERE ticker=?", (cursor.isoformat(),ticker))
@@ -85,7 +87,7 @@ def tick(root, tickers, start, *, through=None, max_jobs=10, registry=None, mode
                     home = urlsplit(entry["ir_home"])
                     if home.scheme != "https" or not home.hostname:
                         raise ValueError("approved issuer homepage must use HTTPS")
-                    ir_fetcher = Fetcher(cache,recorder,opener=build_opener(_NoRedirect()).open,
+                    ir_fetcher = Fetcher(cache,recorder,
                                          allowed_hosts={home.hostname},content_parse=True)
                 captured = discover(live_sec_fetcher(cache, recorder), [ticker],
                                     date.fromisoformat(day)-timedelta(days=1), date.fromisoformat(day),
@@ -104,7 +106,7 @@ def tick(root, tickers, start, *, through=None, max_jobs=10, registry=None, mode
                 gaps = (sec["status"] != "examined" or sec.get("budget_limited") or sec.get("start_precedes_recent")
                         or sec.get("archive_page_gaps") or sec.get("archive_page_limit_reached")
                         or (ir_fetcher and result["ir"].get("status") == "home_unavailable")
-                        or result["ir"].get("budget_limited")
+                        or result["ir"].get("budget_limited") or result["ir"].get("archive_stop") == "page_unavailable"
                         or any(a["outcome"] not in ("OK","CACHED") for a in result["attempts"]))
                 report = {"discovery":captured, "review_queue":queued}
                 if captured["candidate_count"]:
@@ -126,37 +128,71 @@ def tick(root, tickers, start, *, through=None, max_jobs=10, registry=None, mode
         # Account for every sibling batch, including reservations made before a crash.
         rows = db.execute("""SELECT r.batch,state,w.active FROM research r JOIN watch w USING(ticker) LEFT JOIN research_slice s ON s.batch=r.batch
                              ORDER BY coalesce(s.at,0),day,ticker,number""").fetchall()
-        costs = {}
-        for path,_,_ in rows:
-            with closing(sqlite3.connect(Path(path).as_uri()+"?mode=ro",uri=True)) as ledger:
-                costs[path] = ledger.execute("SELECT count(*),coalesce(sum(charge),0) FROM model WHERE status!='pending'").fetchone()
-        pending = [(path,state) for path,state,active in rows if active and state not in ("complete","needs_review")]
+        costs, unknown = {}, set()
+        for path,state,_ in rows:
+            try:
+                costs[path] = _research_cost(db,path,cache_terminal=state=="complete")
+            except (sqlite3.Error,OSError) as exc:
+                unknown.add(path)
+                with db:
+                    db.execute("INSERT OR REPLACE INTO research_slice VALUES (?,?,?)",
+                               (path,time.time(),"research ledger unavailable: "+type(exc).__name__))
+        pending = [(path,state) for path,state,active in rows if active and path not in unknown
+                   and state not in ("complete","needs_review")]
         for path,state in pending[:max_jobs]:
             other_calls = sum(v[0] for k,v in costs.items() if k != path)
             other_tokens = sum(v[1] for k,v in costs.items() if k != path)
             allowance = (max(0,model_calls-other_calls), max(0,model_tokens-other_tokens))
+            if unknown:
+                allowance = (0,0)
             try:
                 result = us_batch.run(path,max_jobs=10,model_client=model,
                                       total_model_calls=model_calls,total_model_tokens=model_tokens,
                                       slice_model_ceiling=allowance)
             except (OSError,ValueError,sqlite3.Error) as exc:
+                # A provider reservation may have committed before the batch failed.
+                # Account for it before allowing another sibling to spend.
+                try:
+                    costs[path] = _research_cost(db,path,cache_terminal=False)
+                except (sqlite3.Error,OSError):
+                    unknown.add(path)
                 with db:
                     db.execute("INSERT OR REPLACE INTO research_slice VALUES (?,?,?)",(path,time.time(),str(exc)))
                     db.execute("UPDATE research SET state='needs_review' WHERE batch=?",(path,))
                 continue
             with db:
                 db.execute("INSERT OR REPLACE INTO research_slice VALUES (?,?,NULL)",(path,time.time()))
-            with closing(sqlite3.connect(Path(path).as_uri()+"?mode=ro",uri=True)) as ledger:
-                costs[path] = ledger.execute("SELECT count(*),coalesce(sum(charge),0) FROM model WHERE status!='pending'").fetchone()
+            try:
+                costs[path] = _research_cost(db,path,cache_terminal=result["stop_reason"]=="idle")
+            except (sqlite3.Error,OSError):
+                unknown.add(path)
             with db:
                 db.execute("UPDATE research SET state=? WHERE batch=?",
                            ("complete" if result["stop_reason"]=="idle" else result["stop_reason"],path))
         return {"paused_tickers": [r[0] for r in db.execute("SELECT ticker FROM watch WHERE active=0 ORDER BY ticker")],
                 "windows":dict(db.execute("SELECT state,count(*) FROM job GROUP BY state")),
                 "research":dict(db.execute("SELECT state,count(*) FROM research GROUP BY state")),
+                "unreadable_cost_ledgers":sorted(unknown),
                 "reserved_or_spent_calls":sum(v[0] for v in costs.values()),
                 "reserved_or_spent_tokens":sum(v[1] for v in costs.values())}
-
+def _research_cost(db, path, *, cache_terminal):
+    version = []
+    for file in (Path(path), Path(path+"-wal")):
+        if file == Path(path) or file.exists():
+            s = file.stat()
+            version.append((s.st_ino,s.st_size,s.st_mtime_ns))
+    stamp = _json(version)
+    if cache_terminal:
+        cached = db.execute("SELECT calls,tokens FROM research_cost WHERE batch=? AND version=?",
+                            (path,stamp)).fetchone()
+        if cached:
+            return cached
+    with closing(sqlite3.connect(Path(path).as_uri()+"?mode=ro",uri=True)) as ledger:
+        costs = ledger.execute("SELECT count(*),coalesce(sum(charge),0) FROM model WHERE status!='pending'").fetchone()
+    if cache_terminal:
+        with db:
+            db.execute("INSERT OR REPLACE INTO research_cost VALUES (?,?,?,?)",(path,stamp,*costs))
+    return costs
 
 
 def command(args, model=None, investigate=None, prepare=None):
@@ -237,8 +273,11 @@ def process_inbox(root, inbox, journal, max_jobs, run_claim):
 
 def inspect_queue(args):
     path = args.root / "monitor.sqlite"
-    with closing(sqlite3.connect(path.resolve().as_uri()+"?mode=rw", uri=True)) as db, db:
+    read_only = args.action in ("status","health")
+    with closing(sqlite3.connect(path.resolve().as_uri()+("?mode=ro" if read_only else "?mode=rw"), uri=True)) as db, db:
         db.row_factory = sqlite3.Row
+        if args.action=="health":
+            return _health(db,args.root)
         if args.action=="status":
             return {"windows":[dict(r) for r in db.execute("SELECT * FROM job ORDER BY day,ticker")],
                     "research":[dict(r) for r in db.execute("SELECT * FROM research ORDER BY day,ticker")],
@@ -254,9 +293,40 @@ def inspect_queue(args):
         return {"ticker":args.ticker,"day":args.day,"state":"pending"}
 
 
+def _health(db,root):
+    import math
+    now = time.time()
+    today = datetime.fromtimestamp(now,ZoneInfo("America/New_York")).date()
+    states = dict(db.execute("""SELECT state,count(*) FROM job JOIN watch USING(ticker)
+                                WHERE active=1 GROUP BY state"""))
+    oldest, ready = db.execute("""SELECT min(day),coalesce(sum(due<=?),0) FROM job JOIN watch USING(ticker)
+                                  WHERE active=1 AND state='pending'""",(now,)).fetchone()
+    recent = db.execute("""SELECT finished-started,json_extract(report,'$.reason')
+        FROM attempt WHERE finished IS NOT NULL ORDER BY finished DESC LIMIT 1000""").fetchall()
+    durations = sorted(max(0,r[0]) for r in recent if r[1]!="worker_interrupted")
+    def percentile(fraction):
+        return round(durations[math.ceil(fraction*len(durations))-1],3) if durations else None
+    ledger = Path(root)/"model-ledger.sqlite"
+    usage = []
+    if ledger.is_file():
+        with closing(sqlite3.connect(ledger.resolve().as_uri()+"?mode=ro",uri=True)) as model:
+            usage = [{"state":s,"calls":n,"charged_or_reserved_tokens":t} for s,n,t in model.execute(
+                "SELECT state,count(*),sum(charge) FROM reservation GROUP BY state")]
+    return {"observed_at":datetime.fromtimestamp(now,ZoneInfo("UTC")).isoformat(),
+            "active_securities":db.execute("SELECT count(*) FROM watch WHERE active=1").fetchone()[0],
+            "active_window_states":states,"ready_to_run":ready,"oldest_pending_day":oldest,
+            "oldest_pending_age_days":(today-date.fromisoformat(oldest)).days if oldest else None,
+            "oldest_active_enqueue_cursor":db.execute("SELECT min(next_day) FROM watch WHERE active=1").fetchone()[0],
+            "research_states":dict(db.execute("SELECT state,count(*) FROM research GROUP BY state")),
+            "attempt_sample":len(recent),"completed_duration_sample":len(durations),
+            "elapsed_seconds_p50":percentile(.5),"elapsed_seconds_p95":percentile(.95),
+            "interrupted_in_sample":sum(r[1]=="worker_interrupted" for r in recent),
+            "shared_model_usage":usage}
+
+
 def captured_documents(root, claim):
     """Replay the original issuer-scoped captures as additional verifier inputs."""
-    import hashlib
+    from .snapshots import pinned_pair
     from .model import SourceDocument, SourceType
     from .us_review import _read_snapshot, load_review_snapshot
     root = Path(root).resolve()
@@ -283,8 +353,7 @@ def captured_documents(root, claim):
                             _,parsed = load_review_snapshot(events,candidate_id,cache)
                     else:
                         parsed = _read_snapshot(item,cache)
-                    key = hashlib.sha256(url.encode()).hexdigest()
-                    original = Path(cache)/key[:2]/(key+".body")
+                    _, _, original = pinned_pair(cache,url,sha)
                     documents[url,sha] = SourceDocument(item["doc_id"],url,SourceType(item["source_type"]),
                         item["fetched_at"],200,True,sha256=sha,snapshot_path=str(original),
                         published_at=item["publication_date"],accession=item["accession"] or "",

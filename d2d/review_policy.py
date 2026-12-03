@@ -19,6 +19,13 @@ BEGIN SELECT RAISE(ABORT,'routing history is immutable'); END;
 """
 
 
+def success_sample(claim_key, rule_status):
+    """Reproduce the operator's sample from the durable claim key across retries."""
+    bucket = int(claim_key[:8], 16) % 10
+    return {"policy":"us-verified-sample-1", "bucket":bucket, "buckets":10,
+            "eligible":rule_status == "VERIFIED", "selected":rule_status == "VERIFIED" and bucket == 0}
+
+
 def transition(path, action, item):
     name = item["id"]
     if not isinstance(name,str) or not name.strip():

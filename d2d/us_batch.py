@@ -28,9 +28,10 @@ from .sources.sec import SecAdapter
 from .us_discovery import discover
 from .us_review import _read_snapshot, _sha256
 from .us_store import _json
+from .implementation import fingerprint
 
 _OUTPUT_LIMIT = 512
-_POLICY_VERSION = "us-batch-4"
+_POLICY_VERSION = "us-batch-6"
 _REPLAY_MANIFEST_MODES = {"replay", "monitor-capture", "holdout-sec-snapshot", "holdout-evaluation-replay"}
 _VERSIONS = [_POLICY_VERSION, PARSER_VERSION, CHUNK_SELECTION_VERSION,
              REFERENCE_PROMPT_VERSION, REFERENCE_SCHEMA_VERSION]
@@ -60,7 +61,8 @@ CREATE TABLE IF NOT EXISTS model (
 """
 _MODEL_ROUTES = ("incomplete_or_ambiguous", "bounded_inventory", "no_rule_event", "audit_sample")
 _SEC_HOSTS = {"www.sec.gov", "data.sec.gov"}
-_DISCOVERY_LIMITS = {"max_filings": 10, "max_docs": 3, "max_ir_links": 5}
+_DISCOVERY_LIMITS = {"max_filings": 10, "max_docs": 3, "max_ir_links": 5,
+                     "max_ir_pages": 3, "max_archive_pages": 4}
 
 
 class _PinnedCache(Fetcher):
@@ -73,6 +75,8 @@ class _PinnedCache(Fetcher):
         self.pin_error = None
         cached = super()._read_cache(url)
         if cached is None:
+            if self.cache_pin_invalid:
+                self.pin_error = "snapshot_pin_invalid"
             return None
         raw, meta = cached
         try:
@@ -86,6 +90,14 @@ class _PinnedCache(Fetcher):
             self.pin_error = "snapshot_pin_invalid"
             return None
         return raw, meta
+
+
+def _has_pdf_header(path):
+    try:
+        with Path(path).open("rb") as source:
+            return source.read(5) == b"%PDF-"
+    except OSError:
+        return False
 
 
 def _valid_sec_index(data, step):
@@ -162,11 +174,19 @@ class _DiscoveryReplay:
                         pass
                     if not _valid_sec_index(data, step):
                         reason = "index_payload_invalid"
+            alternate = None
+            if doc.sha256 and doc.content_quality in ("js_shell","template_shell"):
+                alternate = "render"
+            elif doc.sha256 and doc.content_quality == "binary_unhandled" and (
+                    urlsplit(url).path.lower().endswith(".pdf") or doc.snapshot_path and
+                    _has_pdf_header(doc.snapshot_path)):
+                alternate = "ocr"
             self.decisions.append({"step": step, "url": url, "cache_slot": slot,
                                    "action": "try_next_approved_cache" if reason and slot < len(self.fetchers)
                                    else "selected" if not reason else "defer",
                                    "reason": reason, "sha256": doc.sha256 or None,
-                                   "content_quality": doc.content_quality or None})
+                                   "content_quality": doc.content_quality or None,
+                                   **({"offline_review":alternate} if alternate else {})})
             if not reason:
                 return data, doc
         doc.ok = False
@@ -205,7 +225,7 @@ def _connect(path, *, writer=False, create=False):
 
 
 def initialize(path, tickers, start, end, caches, *, manifests=(), issuer_registry=None,
-               simulate_model=False, live_model_id=None):
+               simulate_model=False, live_model_id=None, cohort=None):
     if simulate_model and live_model_id:
         raise ValueError("choose a simulated or live model")
     start, end = date.fromisoformat(start), date.fromisoformat(end)
@@ -227,8 +247,30 @@ def initialize(path, tickers, start, end, caches, *, manifests=(), issuer_regist
             if ticker in supplied and supplied[ticker] != row:
                 raise ValueError(f"conflicting discovery manifests for {ticker}")
             supplied[ticker] = row
-    config = _json({"start": start.isoformat(), "end": end.isoformat(), "caches": caches,
-                    "registry": load_registry(issuer_registry) if issuer_registry else {},
+    registration = {}
+    registry = load_registry(issuer_registry) if issuer_registry else {}
+    if cohort:
+        raw = Path(cohort).read_bytes()
+        scope = json.loads(raw)
+        windows = {(w["start"],w["end"]) for w in scope["windows"]}
+        if (scope.get("market") != "US" or (start.isoformat(),end.isoformat()) not in windows
+                or set(tickers).difference(scope["issuers"])):
+            raise ValueError("batch must be inside its registered US cohort and window")
+        ciks = {ticker:scope["issuers"][ticker] for ticker in tickers}
+        if any(type(cik) is not int or cik <= 0 for cik in ciks.values()):
+            raise ValueError("registered cohort requires positive numeric CIKs")
+        registration = {"cohort_sha256":hashlib.sha256(raw).hexdigest(),"registered_ciks":ciks}
+        if "issuer_archives" in scope:
+            frozen = scope["issuer_archives"]
+            if any(not isinstance(frozen.get(t),str) or urlsplit(frozen[t]).scheme!="https" for t in tickers):
+                raise ValueError("missing registered official issuer archive")
+            if issuer_registry and any(registry.get(t,{}).get("ir_home")!=frozen[t] for t in tickers):
+                raise ValueError("issuer archive differs from pre-registration")
+            registry = {t:{**registry.get(t,{}),"ir_home":frozen[t]} for t in tickers}
+        if scope.get("closed_windows_only"):
+            registration["closed_windows_only"] = True
+    config = _json({"start": start.isoformat(), "end": end.isoformat(), "caches": caches, **registration,
+                    "registry": registry, "implementation_sha256":fingerprint(),
                     "simulate_model": simulate_model, "versions": _VERSIONS,
                     **({"live_model_id": live_model_id} if live_model_id else {}),
                     "discovery_limits": _DISCOVERY_LIMITS})
@@ -286,7 +328,7 @@ def _stage_discovery(db, row, result, config, elapsed_ms):
     gaps = [key for key in ("start_precedes_recent", "budget_limited") if sec.get(key)]
     if sec.get("status") != "examined":
         gaps.append(sec.get("status", "sec_scope_unavailable"))
-    if ir.get("status") == "home_unavailable" or ir.get("budget_limited"):
+    if ir.get("status") == "home_unavailable" or ir.get("budget_limited") or ir.get("archive_stop") == "page_unavailable":
         gaps.append("ir_snapshot_or_budget_gap")
     if any(item["action"] == "defer" for item in summary.get("recovery_decisions", [])):
         gaps.append("source_attempt_deferred")
@@ -510,8 +552,14 @@ def run(path, *, max_jobs=30, max_seconds=30, total_model_calls=None,
     with _connect(path, writer=True) as db:
         batch = db.execute("SELECT * FROM batch").fetchone()
         config = json.loads(batch["config"])
+        if config.get("closed_windows_only"):
+            from zoneinfo import ZoneInfo
+            if datetime.now(ZoneInfo("America/New_York")).date() <= date.fromisoformat(config["end"]):
+                raise ValueError("registered US disclosure window has not closed")
         if config["versions"] != _VERSIONS:
             raise ValueError("batch policy version changed; initialize a new batch for replay")
+        if config.get("implementation_sha256") and config["implementation_sha256"]!=fingerprint():
+            raise ValueError("installed implementation differs from the frozen batch; initialize a new replay")
         _verified_audit(db, config)
         current = (batch["model_calls"], batch["model_tokens"])
         limits = tuple(old if new is None else new for old, new in
@@ -561,7 +609,7 @@ def run(path, *, max_jobs=30, max_seconds=30, total_model_calls=None,
                     attempt_start, decision_start = len(recorder.attempts), len(replay.decisions)
                     try:
                         result = discover(replay, [row["ticker"]], *window,
-                                          issuer_registry=config["registry"], sec_adapter=sec,
+                                          issuer_registry=config["registry"], sec_adapter=sec, registered_ciks=config.get("registered_ciks"),
                                           **config["discovery_limits"])["securities"][0]
                     except (OSError, ValueError, KeyError, IndexError) as exc:
                         result = {"ticker": row["ticker"], "candidates": [],

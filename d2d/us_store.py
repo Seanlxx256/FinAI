@@ -6,6 +6,7 @@ from datetime import date, datetime, timezone
 from decimal import Decimal, InvalidOperation
 import hashlib
 import json
+from pathlib import Path
 import re
 import sqlite3
 
@@ -327,6 +328,39 @@ def reconcile(db, vendor_id, official_id, *, as_of=None):
     return {"as_of": cutoff, "vendor_source": vendor_id, "official_source": official_id,
             "counts": dict(Counter(row["status"] for row in findings)), "findings": findings,
             "note": "Feed agreement is not a verification verdict. Unpaired rows are investigation leads."}
+
+
+def cache_retention_audit(db, caches, parsed_caches=()):
+    """Locate residual copies of registered expired originals in explicitly named local stores."""
+    from .snapshots import pinned_pair, url_base, version_base
+    from .content.parse import parse_cache_key
+    cutoff = _now()
+    findings = []
+    for source,url,sha,until in db.execute("""SELECT source_id,url,sha256,retain_until FROM document_version
+            WHERE retain_until<=? ORDER BY url,sha256,source_id""",(cutoff,)):
+        copies = set()
+        active = db.execute("""SELECT count(*) FROM document_version WHERE url=? AND sha256=?
+                               AND retain_until>?""",(url,sha,cutoff)).fetchone()[0]
+        for cache in caches:
+            base = url_base(cache,url)
+            for candidate in (base,version_base(base,sha)):
+                body = candidate.with_suffix(".body")
+                if body.is_file() and hashlib.sha256(body.read_bytes()).hexdigest()==sha:
+                    copies.add(str(body))
+            try:
+                raw,meta,_ = pinned_pair(cache,url,sha)
+            except (OSError, ValueError):
+                continue
+            key = parse_cache_key(raw,meta)
+            for path in parsed_caches:
+                artifact = Path(path)/key[:2]/(key+".json")
+                if artifact.is_file():
+                    copies.add(str(artifact))
+        findings.append({"source":source,"url":url,"sha256":sha,"expired_at":until,
+                         "other_active_registrations":active,"located_copies":sorted(copies)})
+    return {"observed_at":cutoff,"cache_roots":[str(c) for c in caches],"parsed_roots":[str(c) for c in parsed_caches],
+            "expired_registrations":len(findings),"registrations_with_copies":sum(bool(f["located_copies"]) for f in findings),
+            "findings":findings,"filesystem_deletions":0}
 
 
 def purge_expired_bodies(db, *, apply=False):

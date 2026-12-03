@@ -197,27 +197,83 @@ def overview(path):
         return [dict(claim_key=k,revision=v,committed_at=t,ticker=s,status=st) for k,v,t,s,st in rows]
 
 
+def _decision_detail(payload):
+    from html import escape
+    from urllib.parse import urlsplit
+    def safe_url(url):
+        url = url or ""
+        if urlsplit(url).scheme=="https" and urlsplit(url).hostname:
+            return '<a rel="noreferrer" href="'+escape(url,quote=True)+'">'+escape(url)+'</a>'
+        return escape(url)
+    def html(value):
+        return escape(str(value)) if value is not None else "—"
+    claim, gate = payload["claim"],payload["coordination"]
+    fields = {f["field_name"]:f for f in payload.get("fields",[])}
+    table = []
+    for name,value in claim.get("fields",{}).items():
+        field = fields.get(name,{})
+        table.append("<tr><td>"+html(name)+"</td><td>"+html(value)+"</td><td>"+html(field.get("found"))+
+                     "</td><td>"+html(field.get("status"))+"</td></tr>")
+    documents = {d["doc_id"]:d for d in payload.get("documents",[])}
+    quotes = []
+    for item in payload.get("evidence",[]):
+        doc = documents.get(item.get("doc_id"),{})
+        quotes.append("<li><strong>"+html(item.get("field_name"))+"</strong> "+html(item.get("quote"))+
+                      "<br>"+safe_url(doc.get("url"))+"<br><code>"+html(doc.get("sha256"))+"</code></li>")
+    sample = (payload.get("shadow_audit") or {}).get("success_sample") or {}
+    if gate["status"]=="REVIEW_REQUIRED":
+        message = "<p>Publication is on hold. A reviewer must resolve the open case.</p>"
+    elif gate["status"]=="PENDING_EVIDENCE":
+        message = "<p>Comparable official evidence is still missing.</p>"
+    else:
+        message = ""
+    review = html(", ".join(payload.get("reason_codes",[]))) or "—"
+    return ("<a href='/'>All decisions</a><h1>"+html(claim["ticker"])+" · "+html(gate["status"])+"</h1>"+
+            "<p>Revision "+html(gate["revision"])+" · As of "+html(claim["as_of"])+"</p>"+message+
+            "<p>Vendor claim "+safe_url(claim.get("source_url"))+"</p>"+
+            "<table><tr><th>Field</th><th>Vendor value</th><th>Official value</th><th>Comparison</th></tr>"+
+            "".join(table)+"</table><h2>Evidence</h2>"+("<ul>"+"".join(quotes)+"</ul>" if quotes else
+            "<p>No field evidence has been released for this revision.</p>")+"<h2>Review</h2><p>"+review+"</p>"+
+            ("<p>Success sample · "+("selected" if sample.get("selected") else "not selected")+"</p>" if sample.get("eligible") else "")+
+            "".join("<p>Review ticket <code>"+html(x)+"</code></p>" for x in gate.get("escalation_ids",[])))
+
+
 def dashboard(path, port):
     from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
     from html import escape
+    import re
+    from .publication import read_current
 
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
-            if self.path.split("?")[0] != "/":
-                self.send_error(404)
-                return
+            route = self.path.split("?")[0]
+            detail = re.fullmatch(r"/case/([0-9a-f]{64})",route)
             try:
-                rows = overview(path)
+                if detail:
+                    case = read_current(path,detail[1])
+                    if case is None:
+                        self.send_error(404)
+                        return
+                    content = _decision_detail(case)
+                elif route=="/":
+                    cells = []
+                    for row in overview(path):
+                        key=escape(row["claim_key"],quote=True)
+                        cells.append('<tr><td><a href="/case/'+key+'">'+escape(str(row["ticker"]))+'</a></td>'+
+                                     "".join("<td>"+escape(str(row[k]))+"</td>" for k in
+                                             ("status","revision","committed_at"))+"</tr>")
+                    content = ("<h1>Current claim decisions</h1><table><tr><th>Security</th><th>Decision</th>"
+                               "<th>Revision</th><th>Committed (UTC)</th></tr>"+"".join(cells)+"</table>")
+                else:
+                    self.send_error(404)
+                    return
             except sqlite3.Error:
                 self.send_error(503,"Decision journal unavailable")
                 return
-            cells = "".join("<tr>"+"".join("<td>"+escape(str(value))+"</td>" for value in
-                            (r["ticker"], r["status"], r["revision"], r["committed_at"],r["claim_key"]))+"</tr>" for r in rows)
-            page = ("<!doctype html><html lang=en><meta charset=utf-8><title>Current claim decisions</title>"
-                    "<style>body{font:16px system-ui;margin:4%;color:#193c32}td,th{padding:.65em;text-align:left;"
-                    "border-bottom:1px solid #ddd}table{border-collapse:collapse}</style>"
-                    "<h1>Current claim decisions</h1><p>Latest committed revision per claim. Refresh to update.</p>"
-                    "<table><tr><th>Security<th>Decision<th>Revision<th>Committed (UTC)<th>Claim key</tr>"+cells+"</table></html>").encode()
+            page = ("<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width, initial-scale=1'>"
+                    "<title>Current claim decisions</title><style>body{font:16px system-ui;margin:4%;color:#193c32;max-width:76rem}"
+                    "td,th{padding:.65em;text-align:left;border-bottom:1px solid #ddd}table{border-collapse:collapse}"
+                    "a,code{overflow-wrap:anywhere}li{margin-bottom:1em}</style>"+content+"</html>").encode()
             self.send_response(200)
             self.send_header("Content-Type","text/html; charset=utf-8")
             self.send_header("Cache-Control","no-store")

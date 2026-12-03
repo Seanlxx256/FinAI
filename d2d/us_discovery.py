@@ -6,33 +6,56 @@ from datetime import date, datetime
 from pathlib import Path
 import re
 import json
-from urllib.parse import urlsplit
-from urllib.request import HTTPRedirectHandler, build_opener
+from html import unescape
+from html.parser import HTMLParser
+from urllib.parse import parse_qsl, urldefrag, urljoin, urlsplit
 
+from .content.decode import decode_text, inflate
 from .extract import classify_event, extract_from_document, has_distribution_content
 from .model import SourceType
 from .net import Fetcher
 from .sources.issuer import link_date, rank_links
 from .sources.sec import SecAdapter
+from .textutil import date_window
 from .us_event import competing_dividends
 
 
 _FORMS = {"8-K", "8-K/A", "6-K", "6-K/A"}
 
 
-class _NoRedirect(HTTPRedirectHandler):
-    def redirect_request(self, req, fp, code, msg, headers, newurl):
-        return None
-
-
 def live_sec_fetcher(cache_dir, recorder):
-    opener = build_opener(_NoRedirect()).open
-    return Fetcher(cache_dir, recorder, opener=opener,
+    return Fetcher(cache_dir, recorder,
                    allowed_hosts={"www.sec.gov", "data.sec.gov"}, content_parse=True)
 
 
-def _issuer_publication_day(raw, url):
-    """Use the publisher's release date only when its NewsArticle identifies this URL."""
+class _PublicationMarkup(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.identities = set()
+        self.declared = set()
+        self.times = set()
+        self.visible = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        prop = (attrs.get("property") or attrs.get("itemprop") or "").lower()
+        if tag == "link" and "canonical" in (attrs.get("rel") or "").lower().split():
+            self.identities.add(attrs.get("href") or "")
+        if tag == "meta" and prop == "og:url":
+            self.identities.add(attrs.get("content") or "")
+        if prop in {"datepublished", "article:published_time"}:
+            self.declared.add(attrs.get("content") or attrs.get("datetime") or "")
+        if tag == "time" and attrs.get("datetime"):
+            self.times.add(attrs["datetime"])
+
+    def handle_data(self, data):
+        if re.search(r"^\s*(?:released|published)\s+",data,re.I):
+            self.visible.extend(d for d, _, _ in date_window(data))
+
+
+def _issuer_publication(raw, url):
+    """Return one unambiguous publisher date, with the exact basis used."""
+    raw, _, _ = inflate(raw)
     days = set()
     for block in re.findall(rb"""<script\b[^>]*\btype=["']application/ld\+json["'][^>]*>(.*?)</script\s*>""",
                             raw, re.I | re.S):
@@ -41,71 +64,184 @@ def _issuer_publication_day(raw, url):
         except (ValueError, UnicodeError):
             continue
         nodes = data if isinstance(data, list) else [data]
+        if isinstance(data,dict) and isinstance(data.get("@graph"),list):
+            nodes = [*nodes,*data["@graph"]]
         for item in nodes:
             if not isinstance(item, dict) or item.get("@type") != "NewsArticle" or item.get("url") != url:
                 continue
             try:
                 days.add(datetime.fromisoformat(item["datePublished"]).date())
             except (KeyError, ValueError, TypeError):
-                return None
-    return next(iter(days)) if len(days) == 1 else None
+                return None, None
+    parser = _PublicationMarkup()
+    parser.feed(decode_text(raw, "")["text"])
+    basis = "NewsArticle.datePublished" if days else None
+    if parser.identities and all(urljoin(url,key).rstrip("/")==url.rstrip("/") for key in parser.identities):
+        try:
+            explicit = {datetime.fromisoformat(value).date() for value in parser.declared}
+            corroborated = {datetime.fromisoformat(value).date() for value in parser.times} & set(parser.visible)
+        except ValueError:
+            return None, None
+        days.update(explicit | corroborated)
+        basis = basis or ("publisher.datePublished" if explicit else "time.datetime + visible release date")
+    return (next(iter(days)), basis) if len(days) == 1 else (None, None)
 
 
-def _links(fetcher, entry, start, end, limit, *, approved_live=False):
-    """Inspect approved, already captured IR pages. Link dates are hints."""
-    result = {"scope": "replay of configured IR homepage, same-host links only", "complete": False}
+def _issuer_publication_day(raw, url):
+    return _issuer_publication(raw,url)[0]
+
+
+def _archive_position(url):
+    parts = urlsplit(url)
+    path = parts.path.rstrip("/")
+    query = []
+    number = None
+    match = re.search(r"/page/([0-9]{1,6})$", path, re.I)
+    if match:
+        path, number = path[:match.start()], int(match.group(1))
+    for key, value in parse_qsl(parts.query, keep_blank_values=True):
+        if key.lower() in {"page", "paged", "pagenumber"} and re.fullmatch(r"[0-9]{1,6}", value):
+            number = int(value)
+        else:
+            query.append((key, value))
+    return (parts.scheme, parts.netloc, path, tuple(sorted(query))), number
+
+
+class _ArchiveNavigation(HTMLParser):
+    """Only follow publisher-linked pagination on the current HTTPS archive."""
+    def __init__(self, url):
+        super().__init__()
+        self.url = url
+        self.position, self.number = _archive_position(url)
+        self.pages = set()
+        self.forward = []
+        self.cards = []
+        self.link_days = {}
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag in ("li", "article", "tr"):
+            self.cards.append((tag, set(), set()))
+        if self.cards and attrs.get("datetime"):
+            try:
+                day = date.fromisoformat(attrs["datetime"][:10])
+                self.cards[-1][2].add(day)
+            except ValueError:
+                pass
+        if tag not in ("a", "link") or not attrs.get("href"):
+            return
+        try:
+            url = urldefrag(urljoin(self.url, attrs["href"])).url
+            position, number = _archive_position(url)
+        except ValueError:
+            return
+        if self.cards and tag == "a":
+            self.cards[-1][1].add(url)
+        if position[:2] != self.position[:2] or position[0] != "https":
+            return
+        rel = (attrs.get("rel") or "").lower().split()
+        numbered = position == self.position and number is not None
+        if not numbered and "next" not in rel:
+            return
+        self.pages.add(url)
+        if url != self.url and (not numbered or self.number is None or number > self.number):
+            self.forward.append(("next" not in rel, number if number is not None else 0, url))
+
+    def handle_endtag(self, tag):
+        if not self.cards or self.cards[-1][0] != tag:
+            return
+        _, links, days = self.cards.pop()
+        if len(days) == 1:
+            for link in links:
+                self.link_days.setdefault(link, set()).update(days)
+
+
+def _links(fetcher, entry, start, end, limit, *, max_pages=3, approved_live=False):
+    """Use separate bounded budgets for archive pages and article reads."""
+    result = {"scope":"configured issuer archive and same-host articles", "complete":False,
+              "archive_pages":[], "archive_stop":None}
     home = entry.get("ir_home")
     if not home:
-        return [], {**result, "status": "not_configured"}
-    if approved_live:
-        result["scope"] = "approved IR homepage and ranked same-host releases"
+        return [], {**result, "status":"not_configured"}
     if fetcher.mode != "replay" and not approved_live:
-        return [], {**result, "status": "requires_historical_snapshot_replay"}
-    home_doc = fetcher.fetch(home, source_type=SourceType.ISSUER, step="official_ir_home")
-    if not home_doc.ok or not home_doc.snapshot_path:
-        return [], {**result, "status": "home_unavailable"}
-    raw = Path(home_doc.snapshot_path).read_bytes().decode("utf-8", "replace")
-    links = []
-    ranked = rank_links(home, raw, limit=None, allow_pdf=True)
-    same_host_links = 0
-    for _, url, label in ranked:
-        if urlsplit(url).netloc != urlsplit(home).netloc or url == home:
-            continue
-        same_host_links += 1
-        hint = link_date(url, label)
-        if hint is None or start <= hint <= end:
-            links.append((url, label))
-    if not links:
-        if not ranked:
+        return [], {**result, "status":"requires_historical_snapshot_replay"}
+    url = home
+    visited, navigation, ranked_urls = set(), set(), set()
+    links = {}
+    same_host = set()
+    while url:
+        visited.add(url)
+        doc = fetcher.fetch(url, source_type=SourceType.ISSUER,
+                            step="official_ir_home" if url == home else "official_ir_archive_page")
+        if not doc.ok or not doc.snapshot_path or doc.content_quality not in ("", "ok"):
+            result["archive_stop"] = "page_unavailable"
+            result["unavailable_page"] = url
+            if url == home:
+                return [], {**result, "status":"home_unavailable"}
+            break
+        raw, _, _ = inflate(Path(doc.snapshot_path).read_bytes())
+        markup = decode_text(raw, "")["text"]
+        nav = _ArchiveNavigation(url)
+        nav.feed(markup)
+        navigation.update(nav.pages)
+        result["archive_pages"].append({"url":url, "sha256":doc.sha256})
+        for score, href, label in rank_links(url, markup, limit=None, allow_pdf=True):
+            href = urldefrag(unescape(href)).url
+            ranked_urls.add(href)
+            if urlsplit(href).scheme != "https" or urlsplit(href).netloc != urlsplit(home).netloc:
+                continue
+            if href in visited or href in navigation:
+                continue
+            same_host.add(href)
+            days = nav.link_days.get(href, set())
+            hint = next(iter(days)) if len(days) == 1 else link_date(href, label)
+            if hint is None or start <= hint <= end:
+                rank = (hint is None, -score, len(visited), href)
+                if href not in links or rank < links[href][0]:
+                    links[href] = (rank, label)
+        next_url = next((candidate for _, _, candidate in sorted(nav.forward) if candidate not in visited), None)
+        if not next_url:
+            result["archive_stop"] = "no_next_link"
+            break
+        if len(visited) >= max_pages:
+            result.update(archive_stop="page_budget", next_page=next_url)
+            break
+        url = next_url
+    ranked = sorted((rank, label) for href,(rank,label) in links.items() if href not in navigation | visited)
+    if not ranked:
+        if not ranked_urls:
             result["zero_links_reason"] = "no_ranked_disclosure_links"
-        elif all(url == home for _, url, _ in ranked):
-            result["zero_links_reason"] = "only_archive_self_link"
-        elif not same_host_links:
+        elif ranked_urls <= visited | navigation:
+            result["zero_links_reason"] = "only_archive_self_link" if ranked_urls == {home} else "only_archive_navigation"
+        elif not same_host:
             result["zero_links_reason"] = "no_eligible_same_host_links"
         else:
             result["zero_links_reason"] = "all_dated_links_outside_window"
-    result["ranked_links"] = len(ranked)
-    result["same_host_links"] = same_host_links
-    docs = [home_doc]
-    dated_articles = []
-    for url, label in links[:limit]:
-        doc = fetcher.fetch(url, source_type=SourceType.ISSUER, step="official_ir_announcement", title=label)
-        day = _issuer_publication_day(Path(doc.snapshot_path).read_bytes(), url) if doc.ok and doc.snapshot_path else None
+    docs, dated = [], []
+    for (_, _, _, href), label in ranked[:limit]:
+        doc = fetcher.fetch(href, source_type=SourceType.ISSUER, step="official_ir_announcement", title=label)
+        if not doc.ok or not doc.snapshot_path or doc.content_quality not in ("", "ok"):
+            continue
+        day, basis = _issuer_publication(Path(doc.snapshot_path).read_bytes(), href)
         if day:
             included = start <= day <= end
-            dated_articles.append({"url": url, "sha256": doc.sha256, "published": day.isoformat(),
-                                   "basis": "NewsArticle.datePublished", "in_window": included})
+            dated.append({"url":href, "sha256":doc.sha256, "published":day.isoformat(),
+                          "basis":basis, "in_window":included})
             if not included:
                 continue
             doc.published_at = day.isoformat()
+        elif re.search(r"(?:historical[^/]*dividend|dividend[-_/]history)",urlsplit(href).path,re.I):
+            result.setdefault("background_pages", []).append({"url":href, "sha256":doc.sha256})
+            continue
         docs.append(doc)
-    result["dated_articles"] = dated_articles
-    return docs, {**result, "status": "examined", "candidate_links": len(links),
-                  "links_attempted": min(len(links), limit), "budget_limited": len(links) > limit}
+    result.update(status="examined", ranked_links=len(ranked_urls), same_host_links=len(same_host),
+                  candidate_links=len(ranked), links_attempted=min(len(ranked),limit), dated_articles=dated,
+                  budget_limited=len(ranked)>limit or result["archive_stop"]=="page_budget")
+    return docs, result
 
 
 def _candidate(doc):
-    if not doc.ok or not has_distribution_content(doc.text or ""):
+    if not doc.ok or doc.content_quality not in ("", "ok") or not has_distribution_content(doc.text or ""):
         return None
     event_type, flags = classify_event(doc.text)
     fields = extract_from_document(doc)
@@ -126,10 +262,11 @@ def _candidate(doc):
 
 
 def discover(fetcher, tickers, start, end, *, issuer_registry=None,
-             max_filings=10, max_docs=3, max_ir_links=5, sec_adapter=None, ir_fetcher=None, registered_ciks=None, max_archive_pages=0):
+             max_filings=10, max_docs=3, max_ir_links=5, sec_adapter=None, ir_fetcher=None, registered_ciks=None, max_archive_pages=0,
+             max_ir_pages=3):
     if start > end:
         raise ValueError("discovery start must be on or before end")
-    if min(max_filings, max_docs, max_ir_links) < 1:
+    if min(max_filings, max_docs, max_ir_links, max_ir_pages) < 1:
         raise ValueError("discovery limits must be positive")
     registry = issuer_registry or {}
     sec = sec_adapter or SecAdapter(fetcher)
@@ -190,7 +327,7 @@ def discover(fetcher, tickers, start, end, *, issuer_registry=None,
                 for _, filing in chosen[:max_filings]:
                     docs.extend(sec.filing_documents(cik, filing, exhibits=True, max_docs=max_docs))
         ir_docs, ir = _links(ir_fetcher or fetcher, registry.get(ticker, {}), start, end, max_ir_links,
-                             approved_live=ir_fetcher is not None)
+                             max_pages=max_ir_pages, approved_live=ir_fetcher is not None)
         unique_docs = {doc.doc_id: doc for doc in docs + ir_docs if doc.doc_id}
         candidates = []
         for doc in unique_docs.values():

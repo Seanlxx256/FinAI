@@ -81,6 +81,31 @@ class AcceptanceRepairs(unittest.TestCase):
             db.execute("UPDATE window_answer SET answer=json_remove(answer,'$.inventory_policy')")
         check("requires_resign",0)
 
+    def test_end_to_end_recall_counts_signed_misses_and_excludes_supplied_documents(self):
+        db = self.root / "reference.sqlite"
+        self.answer["inventory"] = [self.snapshot(self.index, self.body, "2026-11-18T05:00:00Z")]
+        self.sign()
+        # Scoring fixture: the two independently labelled events have distinct source bytes.
+        events = [{"event":{"source_event_id":key},"document":{"sha256":key}} for key in ("one","two")]
+        with closing(sqlite3.connect(db)) as connection, connection:
+            connection.execute("UPDATE window_answer SET answer=json_set(answer,'$.events',json(?))",
+                               (json.dumps(events),))
+        row = {"ticker":"AA","origin":"cache_discovery","coverage_gaps":["source_attempt_deferred"],
+               "recovery_decisions":[{"url":"https://issuer.test/release","sha256":"one","action":"selected"}]}
+        batch = {"audit":{"status":"verified"},"config":self.window,"coverage":[row],
+                 "documents":[{"digest":"one","status":"done","links":[{"ticker":"AA"}]}]}
+        def observe():
+            with patch("d2d.us_batch.report", return_value=batch):
+                return score(db, self.cohort, "hash", ["batch"])
+        result = observe()
+        self.assertEqual(result["scored"], 0)
+        self.assertEqual(result["end_to_end"]["event_disclosure_recall"], 0.5)
+        self.assertEqual(result["windows"][0]["end_to_end"]["not_found_event_ids"], ["two"])
+        row["origin"] = "manifest"
+        self.assertEqual(observe()["end_to_end"]["events_with_source_found"], 0)
+        self.assertEqual(score(db,self.cohort,"hash",[])["end_to_end"]["execution_status"], {"missing_run":1})
+        self.assertIsNone(score(db,self.cohort,"another-cohort",[])["end_to_end"]["event_disclosure_recall"])
+
     def test_zero_ranked_links_requires_independent_archive_and_matching_pins(self):
         home, older = "https://issuer.test/news", "https://issuer.test/news?page=2"
         registry = {"AA": {"ir_home": home}}

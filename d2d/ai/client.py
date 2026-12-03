@@ -27,6 +27,7 @@ import urllib.request
 import http.client
 from dataclasses import dataclass, field
 from pathlib import Path
+from ..transport import verified_tls_context as model_tls_context
 
 ENV_ENDPOINT = "CA_EVIDENCE_MODEL_ENDPOINT"
 ENV_API_KEY = "CA_EVIDENCE_MODEL_API_KEY"
@@ -75,19 +76,6 @@ def _macos_post(endpoint, api_key, body, timeout):
     if not 200 <= code < 300:
         raise urllib.error.HTTPError(endpoint, code, "model request rejected", None, None)
     return raw
-
-
-def model_tls_context():
-    """Keep verification active when macOS Python has no default CA bundle."""
-    context = ssl.create_default_context()
-    paths = ssl.get_default_verify_paths()
-    system_bundle = Path("/etc/ssl/cert.pem")
-    explicit_trust = any(os.environ.get(name) for name in ("SSL_CERT_FILE", "SSL_CERT_DIR"))
-    if (sys.platform == "darwin" and not explicit_trust and not paths.cafile and not paths.capath
-            and system_bundle.is_file()):
-        context.load_verify_locations(cafile=str(system_bundle))
-        return context, "macos_system_bundle"
-    return context, "python_default"
 
 
 def _request_error(exc):

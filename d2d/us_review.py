@@ -7,7 +7,9 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 from .content.parse import parse_document
+from .decision_ops import authorized_reviewer
 from .net import normalize_url
+from .snapshots import pinned_pair
 from .textutil import date_window
 from .us_store import _import_batch, _json, _now, _required, _timestamp
 
@@ -194,13 +196,7 @@ def _get(db, candidate_id):
 
 def _read_snapshot(candidate, cache_dir, *, raw=None, parse_snapshot=None):
     """Pin evidence to the original bytes. A refreshed URL cannot silently substitute."""
-    key = _digest(candidate["url"].encode())
-    base = Path(cache_dir) / key[:2] / key
-    if raw is None:
-        raw = base.with_suffix(".body").read_bytes()
-    if _digest(raw) != candidate["sha256"]:
-        raise ValueError("snapshot bytes differ from the queued digest")
-    metadata = json.loads(base.with_suffix(".json").read_text(encoding="utf-8"))
+    raw, metadata, _ = pinned_pair(cache_dir, candidate["url"], candidate["sha256"], supplied_raw=raw)
     if (not isinstance(metadata, dict) or metadata.get("url") != candidate["url"]
             or metadata.get("sha256") != candidate["sha256"]
             or not isinstance(metadata.get("content_type", ""), str)
@@ -280,9 +276,34 @@ def _pins(event, evidence, parsed):
         quote = text[start:end]
         if not quote.strip() or item.get("quote") != quote:
             raise ValueError(f"quote does not match the pinned document for {field}")
+        if field=="currency":
+            currencies = set(re.findall(r"\b(?:USD|CAD|EUR|GBP|AUD|JPY|CHF)\b",quote.upper()))
+            if currencies and currencies != {event[field]}:
+                raise ValueError("review quote names a different or ambiguous currency")
+        if field in ("component","amount") and event.get("component") in ("regular","special","supplemental"):
+            components = {word.lower() for word in re.findall(r"\b(regular|special|supplemental)\b",quote,re.I)}
+            if components and components != {event["component"]}:
+                raise ValueError("review quote names a different or ambiguous dividend component")
         if field in ("record_date", "ex_date", "pay_date"):
-            if event[field] not in {d.isoformat() for d, _, _ in date_window(quote)}:
+            dates = date_window(quote)
+            if event[field] not in {d.isoformat() for d, _, _ in dates}:
                 raise ValueError(f"review quote does not contain the signed date for {field}")
+            roles = set()
+            prior = 0
+            for day, begin, finish in sorted(dates,key=lambda t:t[1]):
+                if day.isoformat() == event[field]:
+                    prefix = quote[prior:begin]
+                    labels = list(re.finditer(r"\b(record|payable|payment|paid|ex[- ]dividend|ex[- ]date)\b",
+                                              prefix,re.I))
+                    if labels:
+                        marker = labels[-1].group().lower()
+                        if marker.startswith("ex"):
+                            roles.add("ex_date")
+                        else:
+                            roles.add("record_date" if marker=="record" else "pay_date")
+                prior = finish
+            if roles and field not in roles:
+                raise ValueError(f"reviewed date is attributed to a different role than {field}")
         if field == "amount":
             written = re.findall(r"(?<![\w.,-])(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)(?![\w.,])", quote)
             try:
@@ -298,7 +319,10 @@ def _pins(event, evidence, parsed):
 def sign_discovery(db, submission, cache_dir):
     """Commit decisions, event versions and evidence references as one transaction."""
     submission_id = _required(submission, "submission_id")
-    reviewer = _required(submission, "reviewer")
+    store_path = next(row[2] for row in db.execute("PRAGMA database_list") if row[1] == "main")
+    if not store_path:
+        raise ValueError("discovery signoff requires a persistent event store and its reviewer roster")
+    reviewer = authorized_reviewer(store_path, _required(submission, "reviewer"))
     source_id = _required(submission, "source_id")
     authorization = _required(submission, "authorization_ref")
     decisions = submission["decisions"]

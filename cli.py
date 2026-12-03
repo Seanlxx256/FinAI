@@ -532,14 +532,22 @@ def cmd_ablate(args):
 
 
 def cmd_run(args):
-    from d2d.coordinator import REVIEW_REQUIRED, has_escalation
+    from urllib.parse import urlsplit
+    from d2d.model import SourceType
+    from d2d.coordinator import REVIEW_REQUIRED
     from d2d.publication import claim_key, read_current, publish, export_current, retired_sources
 
     client = getattr(args,"model_client",None)
     if client is None and args.live_model:
         client = _configured_model(args.model_env)
-    reg = load_registry(ROOT / "data" / "issuers.json")
-    f = Fetcher(ROOT / "data" / "snapshots", Recorder("run"), mode=args.mode)
+    operational = not args.case or bool(getattr(args,"claim_file",None))
+    if not operational and getattr(args, "decisions_db", None):
+        raise ValueError("research fixtures use the isolated case-replay journal")
+    journal = getattr(args,"decisions_db",None) or RUNS / ("single" if operational else "case-replay") / "escalations.sqlite"
+    reg = load_registry(getattr(args,"issuer_registry",None) or ROOT / "data" / "issuers.json")
+    if operational:
+        f = Fetcher(Path(journal).parent / "snapshots",Recorder("run"),mode=args.mode,allowed_hosts={"stockanalysis.com"})
+        f.read_only_fallbacks = (ROOT/"data"/"snapshots",)
     if getattr(args, "claim_file", None):
         incoming = json.loads(args.claim_file.read_text())
         if incoming.get("synthetic") or incoming.get("source_type","VENDOR") != "VENDOR":
@@ -561,20 +569,25 @@ def cmd_run(args):
         if claim is None:
             print("no claim:", info)
             return
-    operational = not args.case or bool(getattr(args, "claim_file", None))
     if operational:
         claim.strict_temporal = True
     if (not claim.case_id or Path(claim.case_id).name != claim.case_id
             or claim.case_id in (".", "..")):
         raise ValueError("case ID must be a single filename component")
-    r = make_router(ROOT, args.mode)
-    if not operational and getattr(args, "decisions_db", None):
-        raise ValueError("research fixtures use the isolated case-replay journal")
-    journal = getattr(args,"decisions_db",None) or RUNS / ("single" if operational else "case-replay") / "escalations.sqlite"
+    if operational:
+        issuer_host = urlsplit(reg.get(claim.ticker,{}).get("ir_home","")).netloc
+        f.hosts_by_source = {SourceType.REGULATOR:{"www.sec.gov","data.sec.gov"},SourceType.VENDOR:{"stockanalysis.com"},
+                             SourceType.ISSUER:{issuer_host} if issuer_host else set(),SourceType.EXCHANGE:{"api.nasdaq.com"}}
+        f.allowed_hosts = set().union(*f.hosts_by_source.values())
+        r = make_router(ROOT,args.mode,fetcher=f,registry=reg)
+        r.enable_p1()
+    else:
+        r = make_router(ROOT,args.mode)
     key = claim_key(claim)
     previous = read_current(journal, key)
     expected_revision = previous["coordination"]["revision"] if previous else 0
-    learn = operational and not getattr(args,"prepare_review",False) and not args.no_learn and client is None and not has_escalation(journal, claim)
+    if operational:
+        r.operational_journal = journal
     inputs = {}
     if getattr(args,"monitor_root",None):
         from d2d.us_monitor import captured_documents
@@ -582,22 +595,28 @@ def cmd_run(args):
     retired = retired_sources(journal, key)
     if retired:
         inputs["retired"] = retired
-    res = r.run(claim,args.route,learn=learn,**inputs)
+    res = r.run(claim,args.route,learn=False,**inputs)
     payload = res.to_dict()
+    if operational:
+        from d2d.implementation import fingerprint
+        payload.setdefault("diagnostics",{})["implementation_sha256"] = fingerprint()
     shadow = None
     if client is not None or operational:
         from d2d.ai.shadow import run_shadow
         from d2d.hybrid.experiment import rule_extractions
         priority = [entry["doc_id"] for entry in res.diagnostics.get("competing_dividend_candidates",[])]
-        from d2d.review_policy import matches
+        from d2d.review_policy import matches, success_sample
         policies = matches(Path(journal).parent / "review-policy.sqlite",res.documents) if operational else []
+        sampling = success_sample(key, res.status.value) if operational else None
         priority.extend(p["doc_id"] for p in policies)
         shadow = run_shadow(claim, res.security, res.documents, rule_extractions(res),
                             production_status=res.status.value, client=client, priority_ids=priority,
-                            enabled=client is not None, audit_sample=not operational)
+                            enabled=client is not None, audit_sample=not operational or sampling["selected"])
         shadow["routing_policies"] = policies
+        if operational:
+            shadow["success_sample"] = sampling
         shadow["required_review"] = operational and bool(
-            {"multiple_amounts","competing_dividend_candidates","verifier_event_ambiguity"}
+            policies or sampling["selected"] or {"multiple_amounts","competing_dividend_candidates","verifier_event_ambiguity"}
             .intersection(shadow["gap"]["reasons"]))
     review = None
     if getattr(args,"prepare_review",False):
@@ -611,7 +630,8 @@ def cmd_run(args):
             raise ValueError("claim, proposed terms or evidence changed after review")
         if review["claim_key"] != key:
             raise ValueError("reviewed claim differs from the rechecked claim")
-    publish(journal, claim, payload, shadow, expected_revision, review=review)
+    publish(journal, claim, payload, shadow, expected_revision, review=review,
+            learn_route=operational and not args.no_learn and args.route == CANDIDATE)
     out = Path(journal).parent / f"{claim.case_id}__{args.route}.json"
     payload = export_current(journal, key, out)
     current = payload["coordination"]
@@ -649,6 +669,9 @@ def cmd_decision_ops(args):
         return dashboard(args.db,args.port)
     if args.action == "current":
         return print(to_json(overview(args.db)))
+    if args.action == "deliver":
+        from d2d.delivery import deliver
+        return print(to_json(deliver(args.db,args.sink,args.consumer,args.limit)))
     if args.action == "sync-reconciliation":
         return print(to_json(sync_reconciliation(args.db,args.events_db,args.vendor,args.official)))
     if args.action == "sync-official":
@@ -1118,6 +1141,8 @@ def cmd_us_dividends(args):
                 result = us_review.sign_discovery(db, json.loads(args.signoff.read_text(encoding="utf-8")), args.cache)
             else:
                 result = us_store.purge_expired_bodies(db, apply=args.apply)
+                if args.audit_cache:
+                    result["filesystem_inventory"] = us_store.cache_retention_audit(db,args.audit_cache,args.audit_parsed)
     except (OSError, ValueError, KeyError, TypeError) as exc:
         raise SystemExit(f"US dividend store: {exc}") from exc
     if args.action == "evaluate-pilot":
@@ -1233,10 +1258,12 @@ def cmd_monitor(args):
     def investigate(path, journal):
         with redirect_stdout(StringIO()):
             return cmd_run(SimpleNamespace(claim_file=path, decisions_db=journal, monitor_root=args.root, case=None,
-                                           live_model=bool(model), model_client=model, mode="live", no_learn=True, route=CANDIDATE))
+                                           issuer_registry=args.issuer_registry,
+                                           live_model=bool(model), model_client=model, mode="live", no_learn=False, route=CANDIDATE))
     def prepare(path,journal):
         with redirect_stdout(StringIO()) as output:
             cmd_run(SimpleNamespace(claim_file=path,decisions_db=journal,monitor_root=args.root,case=None,
+                                    issuer_registry=args.issuer_registry,
                                     live_model=False,mode="replay",no_learn=True,route=CANDIDATE,prepare_review=True))
         return json.loads(output.getvalue())
 
@@ -1255,7 +1282,7 @@ def cmd_us_batch(args):
             us_batch.initialize(args.db, tickers, args.start, args.end,
                                 args.cache or [ROOT / "data" / "snapshots"],
                                 manifests=[json.loads(path.read_text()) for path in args.discovery],
-                                issuer_registry=args.issuer_registry, simulate_model=args.simulate_model,
+                                issuer_registry=args.issuer_registry, cohort=args.cohort, simulate_model=args.simulate_model,
                                 live_model_id=model.model_id if model else None)
         elif args.action == "run":
             work = us_batch.run(args.db, max_jobs=args.max_jobs, max_seconds=args.max_seconds,
@@ -1301,10 +1328,27 @@ def main():
     p.add_argument("--route", default=CANDIDATE, choices=[BASELINE, CANDIDATE])
     p.add_argument("--mode", default="live", choices=["live", "replay"])
     p.add_argument("--no-learn", action="store_true")
+    p.add_argument("--issuer-registry",type=Path,help="approved US issuer IR homes for this operational claim")
     p.add_argument("--live-model", action="store_true", help="run bounded AI review before releasing the claim result")
     p.add_argument("--model-env", type=Path, help="private CA Evidence model settings file")
     p.set_defaults(fn=cmd_run)
 
+    from d2d.decision_assurance import command as assurance_command
+    p = sub.add_parser("decision-assurance", help="freeze and independently score operational claim revisions")
+    p.add_argument("--journal", type=Path, required=True)
+    p.add_argument("--scope", type=Path, required=True)
+    actions = p.add_subparsers(dest="action",required=True)
+    freeze = actions.add_parser("freeze")
+    freeze.add_argument("--registry",type=Path,required=True)
+    freeze.add_argument("--identity-cache",type=Path,default=ROOT/"data"/"snapshots",
+                        help="use the pinned SEC ticker map to establish independent issuer identity")
+    freeze.add_argument("--limit",type=int,default=200)
+    signed = actions.add_parser("sign")
+    signed.add_argument("--reference",type=Path,required=True)
+    signed.add_argument("--answer",type=Path,required=True)
+    signed.add_argument("--cache",type=Path,action="append",required=True)
+    actions.add_parser("score").add_argument("--reference",type=Path,required=True)
+    p.set_defaults(fn=assurance_command)
     p = sub.add_parser("decision-ops", help="inspect versions, handle source changes and acknowledge delivery")
     p.add_argument("--db", type=Path, default=RUNS / "single" / "escalations.sqlite")
     ops = p.add_subparsers(dest="action", required=True)
@@ -1319,6 +1363,10 @@ def main():
     recon.add_argument("--events-db",type=Path,required=True)
     ops.add_parser("history").add_argument("--claim-key", dest="key", required=True)
     ops.add_parser("changes").add_argument("--consumer", required=True)
+    delivery = ops.add_parser("deliver", help="copy exact revisions to a separate SQLite consumer and acknowledge")
+    delivery.add_argument("--consumer", required=True)
+    delivery.add_argument("--sink", type=Path, required=True)
+    delivery.add_argument("--limit", type=int, default=100)
     ack = ops.add_parser("ack")
     ack.add_argument("--consumer", required=True)
     ack.add_argument("--claim-key", dest="key", required=True)
@@ -1415,7 +1463,10 @@ def main():
     reconcile.add_argument("--vendor", required=True)
     reconcile.add_argument("--official", required=True)
     reconcile.add_argument("--as-of", help="ISO timestamp with timezone for point-in-time reconciliation")
-    actions.add_parser("purge-expired", help="preview raw document expiration").add_argument("--apply", action="store_true")
+    purge = actions.add_parser("purge-expired", help="preview raw document expiration")
+    purge.add_argument("--apply", action="store_true")
+    purge.add_argument("--audit-cache",type=Path,action="append",default=[],help="locate expired URL and version copies")
+    purge.add_argument("--audit-parsed",type=Path,action="append",default=[],help="also locate current-parser artifacts")
     actions.add_parser("status", help="show committed feed cursors and last successful import")
     actions.add_parser("revision-conflicts", help="list revisions held for review")
     actions.add_parser("queue-discovery", help="enqueue official disclosure candidates").add_argument("report", type=Path)
@@ -1453,12 +1504,41 @@ def main():
     p.add_argument("--max-ir-links", type=int, default=5)
     p.set_defaults(fn=cmd_discover_us_dividends)
 
+    from d2d.experience import command as experience_command
+    p = sub.add_parser("experience-candidates",help="identify repeated pinned field reads on calibration documents")
+    p.add_argument("--trace",type=Path,required=True)
+    p.add_argument("--cache",type=Path,action="append",required=True)
+    p.add_argument("--minimum",type=int,default=2)
+    p.set_defaults(fn=experience_command)
     from d2d.review_policy import transition
     p = sub.add_parser("review-policy",help="propose, activate or retire a scoped AI review rule")
     p.add_argument("--db",type=Path,required=True)
     p.add_argument("action",choices=["propose","activate","retire"])
     p.add_argument("submission",type=Path)
     p.set_defaults(fn=lambda a: print(to_json(transition(a.db,a.action,json.loads(a.submission.read_text())))))
+
+    from d2d.us_refill import command as refill_command
+    from d2d.source_review import command as source_review
+    p = sub.add_parser("source-review", help="read one pinned PDF page or HTML snapshot offline for human review")
+    p.add_argument("kind", choices=("ocr","render"))
+    p.add_argument("--cache", required=True, type=Path)
+    p.add_argument("--url", required=True)
+    p.add_argument("--sha256", required=True)
+    p.add_argument("--output", required=True, type=Path)
+    p.add_argument("--page", type=int, default=1)
+    p.set_defaults(fn=source_review)
+    p = sub.add_parser("us-refill", help="plan or collect missing official URLs from audited batches")
+    p.add_argument("--render-report",type=Path,action="append",default=[],
+                   help="consider same-issuer article hints from a matching archived shell")
+    p.add_argument("--previous-capture", type=Path, action="append", default=[],
+                   help="carry earlier reservations and stopped hosts into this collection")
+    p.add_argument("--batch", type=Path, action="append", required=True)
+    p.add_argument("--fetch", action="store_true")
+    p.add_argument("--output", type=Path)
+    p.add_argument("--max-targets", type=int, default=12)
+    p.add_argument("--per-host", type=int, default=2)
+    p.add_argument("--seconds", type=int, default=120, help="time slice for starting new source lookups")
+    p.set_defaults(fn=refill_command)
 
     from d2d.forward_coverage import command as coverage_command
     p = sub.add_parser("us-coverage", help="sign independent window answers and score disclosure discovery")
@@ -1468,7 +1548,11 @@ def main():
     sign = actions.add_parser("sign")
     sign.add_argument("--issuer-registry",type=Path)
     sign.add_argument("--answer",type=Path,required=True)
-    sign.add_argument("--cache",type=Path,required=True)
+    sign.add_argument("--cache",type=Path,required=True,action="append")
+    packets = actions.add_parser("packets", help="prepare unsigned source inventories without machine labels")
+    packets.add_argument("--issuer-registry",type=Path)
+    packets.add_argument("--cache",type=Path,action="append",required=True)
+    packets.add_argument("--output",type=Path,required=True)
     score = actions.add_parser("score")
     score.add_argument("--batch",type=Path,action="append",required=True)
     p.set_defaults(fn=coverage_command)
@@ -1478,6 +1562,7 @@ def main():
     p.add_argument("--root",type=Path,required=True)
     ops = p.add_subparsers(dest="action",required=True)
     ops.add_parser("status")
+    ops.add_parser("health", help="bounded operational metrics for the active watchlist")
     retry = ops.add_parser("retry")
     for key in ("ticker","day","reason"):
         retry.add_argument("--"+key,required=True)
@@ -1511,6 +1596,7 @@ def main():
     init.add_argument("--cache", type=Path, action="append", help="repeat for additional pinned snapshot roots")
     init.add_argument("--discovery", type=Path, action="append", default=[], help="same-window replay manifest")
     init.add_argument("--issuer-registry", type=Path)
+    init.add_argument("--cohort", type=Path, help="bind a preregistered US window and issuer CIKs to this batch")
     model_mode = init.add_mutually_exclusive_group()
     model_mode.add_argument("--simulate-model", action="store_true")
     model_mode.add_argument("--live-model", action="store_true")

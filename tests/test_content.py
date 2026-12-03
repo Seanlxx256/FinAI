@@ -164,6 +164,15 @@ class TestQuality(unittest.TestCase):
         self.assertEqual(q["quality_status"], "access_challenge")
         self.assertIn("do not retry", next_action(q["quality_status"]))
 
+    def test_policy_metadata_can_mention_recaptcha_on_a_readable_article(self):
+        meta = b'<meta content="default-src https://recaptcha.net" http-equiv="Content-Security-Policy">'
+        article = b'<p>Quarterly results and declared cash dividend for shareholders.</p>' * 12
+        def quality(contents):
+            return parse_document(b"<html><head>"+meta+b"</head><body>"+contents+b"</body></html>",
+                                  content_type="text/html",http_status=200)["quality_status"]
+        self.assertEqual(quality(article), "ok")
+        self.assertEqual(quality(b"Checking your browser before accessing"), "access_challenge")
+
     def test_js_shell_is_degraded_not_dead(self):
         raw = (b"<html><body><div id=\"root\"></div>"
                + b"<script>window.__PRELOADED_STATE__={};</script>" + b" " * 2500

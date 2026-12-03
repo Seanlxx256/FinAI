@@ -176,8 +176,10 @@ Import commits the signoff, cursor, event versions and evidence references in
 one transaction. An exact resubmission returns the original result. A version
 conflict leaves the candidate pending. The database stores hashes and offsets
 without storing submitted quotes or document bodies in the review tables.
-Treat the `reviewer` value as an operator attestation. Restrict write access to
-the local database and the signoff command to authorized operators.
+Discovery signoff authenticates the effective OS user against the event store's
+adjacent `reviewers.json`, including on repeated submissions. The submitted
+`reviewer` must match that account. Protect the roster and database with local
+filesystem permissions, as for claim review and window-reference signoff.
 
 After signing, use `reconcile` to compare the approved event list with the
 licensed vendor batch. Single-source rows and discrepancies still need an
@@ -444,3 +446,17 @@ This prototype covers local recovery and replay. Live intake cursors,
 cross-window evidence reuse, and provider-wide budgets require their own
 versioned state and coverage measurements before connecting the research queue
 to real model calls.
+
+## Independent review of a vendor claim revision
+
+Freeze the exact versions and store the blind file where the independent reviewer can read it. The freeze derives issuer CIKs from a pinned SEC identity map. Supply the approved issuer IR registry for the pilot. The command prints a semantic scope digest that the reviewer must return.
+
+```sh
+python3 cli.py decision-assurance --journal "$DECISION_JOURNAL" --scope "$BLIND_SCOPE" freeze --registry "$ISSUER_REGISTRY" --identity-cache "$IDENTITY_CACHE"
+python3 cli.py decision-assurance --journal "$DECISION_JOURNAL" --scope "$BLIND_SCOPE" sign --reference "$REFERENCE_DB" --answer "$INDEPENDENT_ANSWER" --cache "$OFFICIAL_CACHE"
+python3 cli.py decision-assurance --journal "$DECISION_JOURNAL" --scope "$BLIND_SCOPE" score --reference "$REFERENCE_DB"
+```
+
+Each answer names `reviewer`, `scope_sha256`, `claim_key`, `revision`, `expected_reference_version` (zero for an initial answer), `expected_status`, `reason` and a `comparisons` array. Each comparison names a frozen claim `field` and its literal `claimed` value, the field-level `result` (`supported`, `conflict` or `inconclusive`), official `url`, `sha256`, `published_at` as YYYY-MM-DD, `span` as two canonical character offsets and the exact `quote`. Repeat the `--cache` argument to use multiple approved snapshot stores. A reference of VERIFIED needs affirmative support for every populated critical field. PENDING_EVIDENCE and UNASSESSABLE need `coverage_gaps`. UNASSESSABLE stays outside the accuracy denominator. The independent reference database and its reviewer roster are separate from the production decision journal.
+
+Use `us-coverage packets` to prepare a source-first inventory for the different task of finding every disclosure in a window. Use `us-coverage sign` for window-level answers. Signing a claim reference, approving an official event version and signing completeness of a disclosure window are three separate actions.

@@ -79,6 +79,21 @@ def inflate(raw: bytes, content_encoding: str = "", *, max_bytes: int = 32_000_0
     return raw, "none", notes
 
 
+def snapshot_markup(doc):
+    """Read the same stored entity used for text extraction, including compression and charset."""
+    from pathlib import Path
+    if not doc.snapshot_path:
+        return ""
+    try:
+        raw = Path(doc.snapshot_path).read_bytes()
+    except OSError:
+        return ""
+    data, _, _ = inflate(raw)
+    if data.startswith(b"%PDF-"):
+        return ""
+    return decode_text(data)["text"]
+
+
 def _norm_charset(name: str) -> str:
     n = name.strip().lower().replace("_", "-")
     aliases = {"utf8": "utf-8", "utf-8mb4": "utf-8", "iso8859-1": "iso-8859-1",

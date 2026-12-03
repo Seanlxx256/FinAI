@@ -43,18 +43,22 @@ _ESCAPES = {b"n": b"\n", b"r": b"\r", b"t": b"\t", b"b": b"\b",
 
 
 def ocr_availability() -> dict:
-    out = {"ocr": "unavailable", "render": "unavailable", "reasons": []}
-    try:
-        import pytesseract  # noqa: F401
-        from PIL import Image  # noqa: F401
-        out["ocr"] = "available"
-    except Exception:
-        out["reasons"].append("pytesseract/PIL not installed; scanned pages cannot be read")
-    try:
-        import playwright  # noqa: F401
-        out["render"] = "available"
-    except Exception:
-        out["reasons"].append("playwright not installed; dynamic rendering not possible")
+    import os
+    import shutil
+    import sys
+    from pathlib import Path
+    out = {"ocr":"unavailable","render":"unavailable","reasons":[],
+           "execution":"source-review runs the independent offline reader on request"}
+    if sys.platform=="darwin" and shutil.which("swift"):
+        out.update(ocr="available",ocr_engine="apple-vision")
+    else:
+        out["reasons"].append("the configured Apple Vision OCR reader is unavailable")
+    roots = [Path(__file__).resolve().parents[2]/"node_modules"]
+    roots.extend(Path(p) for p in os.environ.get("NODE_PATH","").split(os.pathsep) if p)
+    if shutil.which("node") and any((p/"playwright"/"package.json").is_file() for p in roots):
+        out.update(render="available",render_engine="playwright-chromium-offline")
+    else:
+        out["reasons"].append("offline rendering requires Node.js, Playwright and Chromium")
     return out
 
 

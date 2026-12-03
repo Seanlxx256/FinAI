@@ -1,5 +1,7 @@
 import copy
 import json
+import os
+import pwd
 import tempfile
 import unittest
 from pathlib import Path
@@ -25,7 +27,11 @@ class OfficialReviewTest(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.cache = Path(tmp.name) / 'snapshots'
         self.fetcher = Fetcher(self.cache, Recorder('test'), mode='replay')
-        ctx = us_store.connect(':memory:')
+        self.reviewer = pwd.getpwuid(os.geteuid()).pw_name
+        self.roster = Path(tmp.name) / 'reviewers.json'
+        self.roster.write_text(json.dumps([self.reviewer]))
+        self.roster.chmod(0o600)
+        ctx = us_store.connect(Path(tmp.name) / 'events.sqlite')
         self.db = ctx.__enter__()
         self.addCleanup(ctx.__exit__, None, None, None)
         us_review.setup(self.db)
@@ -59,7 +65,7 @@ class OfficialReviewTest(unittest.TestCase):
         }}
 
     def signoff(self):
-        return {'submission_id': 'fixture-approval', 'reviewer': 'test fixture reviewer',
+        return {'submission_id': 'fixture-approval', 'reviewer': self.reviewer,
                 'source_id': 'official', 'authorization_ref': 'fixture',
                 'decisions': [{'candidate_id': self.primary_id, 'mirror_ids': [self.mirror_id],
                                'action': 'approve', 'note': 'fixture contains both components',
@@ -67,6 +73,17 @@ class OfficialReviewTest(unittest.TestCase):
                                'retain_until': '2099-01-01T00:00:00Z',
                                'events': [self.reviewed(event('reg'), '0.27'),
                                           self.reviewed(event('special', amount='0.30', component='special'), '0.30')]}]}
+
+    def test_unauthorized_signoff_leaves_queue_and_official_feed_unchanged(self):
+        self.roster.write_text('[]')
+        with self.assertRaisesRegex(ValueError, 'not an enrolled reviewer'):
+            us_review.sign_discovery(self.db, self.signoff(), self.cache)
+        self.assertEqual(len(us_review.list_candidates(self.db)['candidates']), 2)
+        self.assertEqual(self.db.execute('SELECT count(*) FROM event').fetchone()[0], 0)
+        self.roster.write_text(json.dumps([self.reviewer]))
+        us_review.sign_discovery(self.db, self.signoff(), self.cache)
+        with self.assertRaisesRegex(ValueError, 'not an enrolled reviewer'):
+            us_review.sign_discovery(self.db, dict(self.signoff(), reviewer='other-fixture-account'), self.cache)
 
     def test_split_mirror_and_replay_reconcile_with_vendor(self):
         before = us_review.pilot_report(self.db, self.run_id)
@@ -103,6 +120,22 @@ class OfficialReviewTest(unittest.TestCase):
             us_review.sign_discovery(self.db, signoff, self.cache)
         self.assertEqual(self.db.execute('SELECT count(*) FROM source').fetchone()[0], 0)
         self.assertEqual(len(us_review.list_candidates(self.db)['candidates']), 2)
+
+    def test_signed_record_date_cannot_cite_ex_dividend_label_even_when_both_dates_match(self):
+        review = self.signoff()
+        pins = review["decisions"][0]["events"][0]["evidence"]
+        pins["record_date"] = pins["ex_date"]
+        with self.assertRaisesRegex(ValueError,"different role"):
+            us_review.sign_discovery(self.db,review,self.cache)
+        self.assertEqual(self.db.execute("SELECT count(*) FROM event").fetchone()[0],0)
+
+    def test_signed_currency_and_component_cannot_contradict_the_source(self):
+        for field,value in (("currency","CAD"),("component","special")):
+            with self.subTest(field=field):
+                review = self.signoff()
+                review["decisions"][0]["events"][0]["event"][field] = value
+                with self.assertRaisesRegex(ValueError,"review quote names"):
+                    us_review.sign_discovery(self.db,review,self.cache)
 
     def test_ingest_conflict_leaves_review_pending(self):
         us_store.import_batch(self.db, batch('official', [event('reg', amount='0.99')]))

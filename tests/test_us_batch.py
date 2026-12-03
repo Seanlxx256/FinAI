@@ -1,5 +1,6 @@
 import hashlib
 import json
+from contextlib import closing
 from pathlib import Path
 import sqlite3
 import tempfile
@@ -113,7 +114,7 @@ class USBatchTests(unittest.TestCase):
     def test_audit_detects_tampering(self):
         self.initialize([], [])
         us_batch.run(self.db)
-        with sqlite3.connect(self.db) as db:
+        with closing(sqlite3.connect(self.db)) as db, db:
             with self.assertRaisesRegex(sqlite3.IntegrityError, "append-only"):
                 db.execute("UPDATE batch_audit SET payload='{}' WHERE seq=1")
             db.execute("DROP TRIGGER audit_no_update")
@@ -124,7 +125,7 @@ class USBatchTests(unittest.TestCase):
     def test_audit_rejects_unlogged_result_changes(self):
         self.initialize([], [])
         us_batch.run(self.db)
-        with sqlite3.connect(self.db) as db:
+        with closing(sqlite3.connect(self.db)) as db, db:
             db.execute("UPDATE discovery SET result='{}' WHERE ticker='AAA'")
         with self.assertRaisesRegex(ValueError, "discovery results do not match"):
             us_batch.report(self.db)

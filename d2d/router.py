@@ -89,6 +89,7 @@ class Router:
         self.sec = SecAdapter(fetcher)
         self.issuer = IssuerAdapter(fetcher, registry)
         self.content_observations: list[dict] = []
+        self.operational_journal = None
 
     def enable_p1(self) -> None:
         """Turn on the P1 acquisition/parse layer for this router instance."""
@@ -263,8 +264,19 @@ class Router:
     # ---------------- candidate ----------------
     def _run_candidate(self, claim, security, docs, extractions, rec):
         F = self.flags
-        pb = self.pb.load(claim.ticker) if F["playbook"] else None
+        hint = None
+        if self.operational_journal is not None:
+            from .publication import route_hint
+            pb = None
+            if F["playbook"] and security.resolved:
+                hint = route_hint(self.operational_journal, claim.ticker, security.cik, as_of=claim.as_of_date)
+        else:
+            pb = self.pb.load(claim.ticker) if F["playbook"] else None
         pb_used = pb.ticker if pb else None
+        if hint:
+            pb_used = f"publication:{hint['claim_key']}:{hint['revision']}"
+            rec.add("official_source_preference", hint["source"], "", Outcome.MEMORY_CHECK, 0,
+                    detail=f"{pb_used} snapshot={hint['doc_sha256']}", from_cache=True)
         dead: list[str] = []
         gaps: list[str] = []
         issuer_unproductive = bool(pb.issuer_unproductive) if pb else False
@@ -285,7 +297,7 @@ class Router:
                 detail="playbook/route policy: alert id lookup historically unproductive")
 
         order = ["REGULATOR", "ISSUER"]
-        if pb and pb.preferred_source == SourceType.ISSUER.value:
+        if (pb and pb.preferred_source == SourceType.ISSUER.value) or (hint and hint["source"]=="ISSUER"):
             order = ["ISSUER", "REGULATOR"]
         if issuer_unproductive:
             order = [s for s in order if s != "ISSUER"]

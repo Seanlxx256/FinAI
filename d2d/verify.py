@@ -22,7 +22,7 @@ from pathlib import Path
 
 from .contract import (CRITICAL_FIELDS, FIELD_BY_NAME, REQUIRED_FIELDS,
                        check_date_roles, derive_ex_date, af_delta)
-from .extract import (RawExtraction, classify_event, event_shape_flags,
+from .extract import (RawExtraction, classify_event, event_shape_flags, written_amount_conflicts,
                       security_class_flags, extract_dividend_table)
 from .provenance import (LEGAL_FURNISHED, case_level, classify_origin,
                          corroboration_level, declaration_fingerprint,
@@ -189,6 +189,9 @@ def verify(claim, security: Security,
     cutoff = date.fromisoformat(claim.as_of_date)
     usable: list[tuple[SourceDocument, list[RawExtraction]]] = []
     for doc, exs in extractions:
+        if doc.content_quality and doc.content_quality != "ok":
+            diag.setdefault("unusable_content_docs", []).append({"url":doc.url, "quality":doc.content_quality})
+            continue
         if doc.source_type not in AUTHORITATIVE or not doc.ok or not exs:
             # An authoritative page we fetched successfully but read NOTHING
             # from used to vanish here without a trace. That made "the amount
@@ -292,14 +295,14 @@ def verify(claim, security: Security,
         if doc.doc_id in seen_documents:
             continue
         seen_documents.add(doc.doc_id)
+        for conflict in written_amount_conflicts(doc.text or ""):
+            diag.setdefault("written_amount_conflicts",[]).append(dict(conflict,doc_id=doc.doc_id,sha256=doc.sha256))
         candidates = competing_dividends(doc.text or "")
         # A successful prose parse can hide a competing table. Recheck the
         # original table even if the production extractor returned early.
         if doc.snapshot_path and not doc.is_synthetic:
-            try:
-                raw = Path(doc.snapshot_path).read_bytes().decode("utf-8", "replace")
-            except OSError:
-                raw = ""
+            from .content.decode import snapshot_markup
+            raw = snapshot_markup(doc)
             if "<table" in raw.lower():
                 extract_dividend_table(raw, doc.text or "", claim.fields, competing_rows=candidates)
         if candidates:

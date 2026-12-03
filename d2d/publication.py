@@ -36,6 +36,14 @@ CREATE TABLE IF NOT EXISTS decision_ack (
     consumer TEXT NOT NULL, claim_key TEXT NOT NULL, revision INTEGER NOT NULL,
     acknowledged_at TEXT NOT NULL, PRIMARY KEY(consumer,claim_key,revision)
 );
+CREATE TABLE IF NOT EXISTS delivery_stream(id INTEGER PRIMARY KEY CHECK(id=1), stream TEXT NOT NULL);
+INSERT OR IGNORE INTO delivery_stream VALUES(1,lower(hex(randomblob(16))));
+CREATE TABLE IF NOT EXISTS route_observation (
+    claim_key TEXT NOT NULL, revision INTEGER NOT NULL, ticker TEXT NOT NULL,
+    cik TEXT NOT NULL, source TEXT NOT NULL, doc_sha256 TEXT NOT NULL,
+    PRIMARY KEY(claim_key, revision)
+);
+CREATE INDEX IF NOT EXISTS route_by_security ON route_observation(ticker,cik);
 CREATE TRIGGER IF NOT EXISTS publication_no_update BEFORE UPDATE ON claim_publication
 BEGIN SELECT RAISE(ABORT, 'published decisions are immutable'); END;
 CREATE TRIGGER IF NOT EXISTS publication_no_delete BEFORE DELETE ON claim_publication
@@ -112,7 +120,49 @@ def retired_sources(path, key=None):
         return hashes
 
 
-def publish(path, claim, rule, shadow, expected_revision, *, review=None):
+def route_hint(path, ticker, cik, *, as_of):
+    """A current, recent, grounded release can suggest which official source to try first."""
+    path = Path(path).resolve()
+    if not path.is_file() or not cik:
+        return None
+    with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)) as db:
+        if not db.execute("SELECT 1 FROM sqlite_master WHERE name='route_observation'").fetchone():
+            return None
+        db.row_factory = sqlite3.Row
+        row = db.execute("""SELECT h.claim_key,h.revision,h.source,h.doc_sha256
+            FROM route_observation h JOIN claim_publication p USING(claim_key,revision)
+            WHERE h.ticker=? AND h.cik=? AND date(p.committed_at)>=date('now','-90 days')
+              AND json_extract(p.payload,'$.claim.as_of')<=?
+              AND NOT EXISTS (SELECT 1 FROM claim_publication n WHERE n.claim_key=p.claim_key
+                              AND n.revision>p.revision)
+            ORDER BY p.rowid DESC LIMIT 1""",(ticker,str(cik).zfill(10),as_of)).fetchone()
+        return dict(row) if row else None
+
+
+def _record_route(db, claim, payload):
+    gate = payload["coordination"]
+    security = payload.get("security") or {}
+    if gate["status"] != "VERIFIED" or not security.get("resolved") or not security.get("cik"):
+        return
+    matches = {eid for f in payload.get("fields", []) if f.get("field_name") == "distribution_amount"
+               and f.get("status")=="SUPPORTED"
+               for eid in f.get("evidence_ids", [])}
+    docs = {d["doc_id"]:d for d in payload["documents"]}
+    for ev in payload["evidence"]:
+        doc = docs.get(ev.get("doc_id"), {})
+        if (ev.get("evidence_id") not in matches or not ev.get("quote") or not ev.get("span")
+                or ev.get("is_synthetic") or doc.get("is_synthetic") or not doc.get("ok")
+                or doc.get("source_type") not in ("ISSUER","REGULATOR")
+                or not re.fullmatch(r"[0-9a-f]{64}",doc.get("sha256",""))
+                or ev.get("period_scope") != "EXACT"):
+            continue
+        db.execute("INSERT OR IGNORE INTO route_observation VALUES (?,?,?,?,?,?)",
+                   (gate["claim_key"],gate["revision"],claim.ticker,str(security["cik"]).zfill(10),
+                    doc["source_type"],doc["sha256"]))
+        return
+
+
+def publish(path, claim, rule, shadow, expected_revision, *, review=None, learn_route=False):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     with closing(sqlite3.connect(path)) as db, db:
@@ -194,6 +244,7 @@ def publish(path, claim, rule, shadow, expected_revision, *, review=None):
             for ticket in gate["escalation_ids"]:
                 item = json.loads(db.execute("SELECT payload FROM escalation WHERE id=?", (ticket,)).fetchone()[0])["finding"]
                 reasons.add("SOURCE_CHANGE_REQUIRES_REVIEW" if "source_change" in item else
+                            "OFFICIAL_AMOUNT_REPRESENTATIONS_CONFLICT" if item.get("written_numeric_disagreement") else
                             "REQUIRED_REVIEW_INCOMPLETE" if item.get("review_incomplete") else
                             "RECONCILIATION_REQUIRES_REVIEW" if "reconciliation" in item else "RULE_AGENT_DISAGREEMENT")
             payload.update(reason_codes=sorted(reasons), fields=[], evidence=[],
@@ -204,10 +255,13 @@ def publish(path, claim, rule, shadow, expected_revision, *, review=None):
                 "coordination", "fields", "evidence", "reason_codes", "route_version", "security",
                 "downstream_impact", "case_corroboration_level", "corroboration")}
             identity["sources"] = [(d["doc_id"], d["sha256"]) for d in rule["documents"]]
+            if (rule.get("diagnostics") or {}).get("implementation_sha256"):
+                identity["implementation_sha256"] = rule["diagnostics"]["implementation_sha256"]
             if shadow:
                 identity["review"] = {k: shadow.get(k) for k in (
                     "shadow_status", "model_id", "prompt_version", "schema_version",
-                    "shadow_fields", "ai_evidence", "skipped_reasons")}
+                    "shadow_fields", "ai_evidence", "skipped_reasons", "success_sample", "routing_policies",
+                    "required_review")}
         fingerprint = _digest([identity, record] if record else identity)
         if review:
             payload["signed_review"] = review
@@ -217,6 +271,8 @@ def publish(path, claim, rule, shadow, expected_revision, *, review=None):
         encoded = _canonical(payload)
         db.execute("INSERT INTO claim_publication VALUES (?,?,?,?,?)",
                    (key, revision + 1, fingerprint, now_iso(), encoded))
+        if learn_route:
+            _record_route(db,claim,payload)
         return json.loads(encoded)
 
 
