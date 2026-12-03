@@ -181,6 +181,13 @@ class RobotsPolicy:
         self._detail[host] = detail
         self._apply(host, body, state)
 
+    def advertised_sitemaps(self, url):
+        """Use only the policy already inspected by a previous approved request."""
+        host = urlsplit(url).netloc
+        if self._state.get(host) != "parsed":
+            return []
+        return list(self._parsers[host].site_maps() or [])[:1024]
+
     def check(self, url: str) -> tuple[bool, str]:
         """Return (allowed, reason). The reason is recorded on the attempt."""
         host = urlsplit(url).netloc

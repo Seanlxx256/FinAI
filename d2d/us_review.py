@@ -73,7 +73,7 @@ def enqueue_discovery(db, report):
     run_id = _digest(_json(report).encode())
     coverage = {key: report.get(key) for key in ("start", "end", "mode", "candidate_count")}
     coverage["securities"] = [{key: security.get(key) for key in
-                               ("ticker", "sec", "ir", "documents_available", "attempt_counts")}
+                               ("ticker", "sec", "ir", "research_agent", "review_leads", "documents_available", "attempt_counts")}
                               for security in report["securities"]]
     with db:
         db.execute("BEGIN IMMEDIATE")

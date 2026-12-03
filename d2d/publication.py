@@ -32,6 +32,10 @@ CREATE TABLE IF NOT EXISTS event_change (
     old_sha256 TEXT NOT NULL, change_id TEXT NOT NULL, scope TEXT NOT NULL,
     PRIMARY KEY(old_sha256,change_id)
 );
+CREATE TABLE IF NOT EXISTS research_objection (
+    id TEXT PRIMARY KEY, ticker TEXT NOT NULL, state TEXT NOT NULL, detail TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS research_objection_by_ticker ON research_objection(ticker,state);
 CREATE TABLE IF NOT EXISTS decision_ack (
     consumer TEXT NOT NULL, claim_key TEXT NOT NULL, revision INTEGER NOT NULL,
     acknowledged_at TEXT NOT NULL, PRIMARY KEY(consumer,claim_key,revision)
@@ -162,6 +166,21 @@ def _record_route(db, claim, payload):
         return
 
 
+def matching_research_issues(db,claim,documents):
+    """Bind a research objection to exact bytes or both dates for this issuer's dividend."""
+    kind=(claim.get('event_type') or '').upper()
+    if kind and 'DIVIDEND' not in kind and 'DISTRIBUTION' not in kind:return []
+    hashes={d.get('sha256') for d in documents if d.get('sha256')}
+    fields=claim.get('fields',{})
+    dates=(str(fields.get('record_date','')),str(fields.get('pay_date','')))
+    result=[]
+    for issue,detail in db.execute("SELECT id,detail FROM research_objection WHERE ticker=? AND state='open'",(claim['ticker'],)):
+        d=json.loads(detail)
+        if hashes.intersection(d['documents']) or (all(dates) and list(dates) in d['dated_events']):
+            result.append({'research_issue':issue,'case_id':d['case_id'],'reason':d['reason'],'affected_documents':d['documents']})
+    return result
+
+
 def publish(path, claim, rule, shadow, expected_revision, *, review=None, learn_route=False):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -189,6 +208,9 @@ def publish(path, claim, rule, shadow, expected_revision, *, review=None, learn_
             if (record["revision"] == prior["revision"] and
                     _canonical(_business_input(previous["claim"])) != _canonical(_business_input(_claim_input(claim)))):
                 raise ValueError("different claim content for the same source revision")
+        research_findings=matching_research_issues(db,_claim_input(claim),rule['documents'])
+        if review and research_findings:
+            raise ValueError("linked primary-source research objection is still open")
         if review:
             if not previous or revision != review["revision"] or previous["status"] != REVIEW_REQUIRED:
                 raise ValueError("review does not match the current frozen revision")
@@ -203,6 +225,9 @@ def publish(path, claim, rule, shadow, expected_revision, *, review=None, learn_
                     raise ValueError("review belongs to another operator")
                 finding = json.loads(db.execute("SELECT payload FROM escalation WHERE id=?",
                                                 (ticket,)).fetchone()[0])["finding"]
+                if finding.get("research_issue") and db.execute("SELECT 1 FROM research_objection WHERE id=? AND state='open'",
+                                                            (finding["research_issue"],)).fetchone():
+                    raise ValueError("linked primary-source research objection is still open")
                 obsolete = finding.get("old_sha256")
                 if obsolete and obsolete in review["documents"].values():
                     raise ValueError("recheck still relies on the superseded source")
@@ -222,6 +247,9 @@ def publish(path, claim, rule, shadow, expected_revision, *, review=None, learn_
                 item = {"claim":_claim_input(claim),"finding":finding}
                 db.execute("INSERT OR IGNORE INTO escalation VALUES (?,?,?,?)",
                            (ticket,key,now_iso(),_canonical(item)))
+        for finding in research_findings:
+            db.execute("INSERT OR IGNORE INTO escalation VALUES (?,?,?,?)",
+                       (_digest([key,finding]),key,now_iso(),_canonical({'claim':_claim_input(claim),'finding':finding})))
         gate = _coordinate_locked(db, claim, rule, shadow)
         if previous and previous["status"] == REVIEW_REQUIRED and gate["escalation_ids"] and not review:
             if (set(previous["coordination"]["escalation_ids"]) == set(gate["escalation_ids"])

@@ -10,6 +10,11 @@ from .usage import local_event, new_id, scope
 from ..batch_audit import digest
 from ..us_store import _now
 
+def cumulative_allowance(total,position,size):
+    """Release a proportional tranche for each new issuer; unused earlier slots carry forward."""
+    if type(total) is not int or total<0 or not 1<=position<=size:raise ValueError('invalid basket allowance')
+    return (total*position+size-1)//size
+
 
 class SharedClient:
     def __init__(self, path, client, calls, tokens):

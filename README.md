@@ -1005,3 +1005,23 @@ Two review comments were overturned by measurement and are worth remembering:
   un-negated final declaration exists in the same region; a standalone sentence
   still blocks. A full 841-snapshot scan showed **zero verdict changes**; the fix
   addresses a latent path.
+
+## Watchlist history and US acceptance report
+
+Use `python3 cli.py ca-history --help` for market-date, date-role and point-in-time queries. The [46-stock acceptance report and operating guide](reports/jglo-us-46/latest-2026-12-03/README.md) includes the frozen research catalog, the autonomous discovery result, and the separate signed event view.
+
+### Independent US dividend discovery acceptance
+
+The [active research agent report](reports/active-research-agent/README.md) separates official documents found, field agreement, unresolved evidence and model usage. To research a single stock with the configured provider, run:
+
+```sh
+python3 tools/run_independent_discovery.py --ticker ADP --query latest-known \
+  --lookback-days 90 --research-policy agent --model required \
+  --out runs/model-local/adp-latest
+python3 tools/research_cases.py --db runs/model-local/adp-latest/events.sqlite show --ticker ADP
+```
+
+Use a new output directory for each capture. Supply `--resume` to continue the same protocol and implementation. An explicitly installed local Ollama model can be selected with `--local-model MODEL_TAG` in place of `--model required`. Each run records which provider actually answered. The fixed lookback is part of the answer's scope.
+
+[Discovery protocol, observed gaps and evaluation results](reports/independent-discovery-repair/README.md).
+The capture command takes symbols and a disclosure window, uses registered identities and official landing pages, and seals its results before a separate grader reads reference observations. An incomplete source search stays open. The 46-stock research set is a development comparison. Prospective evaluation uses a separate, pre-registered disclosure window.

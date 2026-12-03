@@ -537,6 +537,9 @@ def cmd_run(args):
     from d2d.coordinator import REVIEW_REQUIRED
     from d2d.publication import claim_key, read_current, publish, export_current, retired_sources
 
+    audit_model = getattr(args, "audit_model", False)
+    if audit_model and not args.live_model:
+        raise ValueError("--audit-model requires --live-model")
     client = getattr(args,"model_client",None)
     if client is None and args.live_model:
         client = _configured_model(args.model_env)
@@ -592,6 +595,8 @@ def cmd_run(args):
     if getattr(args,"monitor_root",None):
         from d2d.us_monitor import captured_documents
         inputs["captured"] = captured_documents(args.monitor_root,claim)
+    if getattr(args, "research_documents", None):
+        inputs["captured"] = [*inputs.get("captured", ()), *args.research_documents]
     retired = retired_sources(journal, key)
     if retired:
         inputs["retired"] = retired
@@ -609,15 +614,26 @@ def cmd_run(args):
         policies = matches(Path(journal).parent / "review-policy.sqlite",res.documents) if operational else []
         sampling = success_sample(key, res.status.value) if operational else None
         priority.extend(p["doc_id"] for p in policies)
+        from d2d.ai.budget import Budget, BudgetConfig
+        audit_budget = Budget(BudgetConfig(max_ai_calls=1, max_retries=0, max_requests=1)) if audit_model else None
+        audit_targets = ()
+        if audit_model and getattr(args, "audit_primary_urls", None):
+            targets = [d for d in res.documents if d.url in args.audit_primary_urls and d.ok and d.text
+                       and d.content_quality in ("", "ok")]
+            if not targets:
+                raise ValueError("no readable pinned primary disclosure for this one-call audit")
+            audit_targets = tuple(d.doc_id for d in targets)
         shadow = run_shadow(claim, res.security, res.documents, rule_extractions(res),
-                            usage_task="monitor-claim" if getattr(args, "monitor_root", None) else "claim-review",
+                            only_model_doc_ids=audit_targets,
+                            budget=audit_budget,
+                            usage_task=getattr(args, "usage_task", None) or ("monitor-claim" if getattr(args, "monitor_root", None) else "claim-review"),
                             production_status=res.status.value, client=client, priority_ids=priority,
-                            enabled=client is not None, audit_sample=not operational or sampling["selected"])
+                            enabled=client is not None, audit_sample=audit_model or not operational or sampling["selected"])
         shadow["routing_policies"] = policies
         if operational:
-            shadow["success_sample"] = sampling
+            shadow["success_sample"] = dict(sampling, selected=True, reason="explicit_acceptance_audit") if audit_model else sampling
         shadow["required_review"] = operational and bool(
-            policies or sampling["selected"] or {"multiple_amounts","competing_dividend_candidates","verifier_event_ambiguity"}
+            audit_model or policies or sampling["selected"] or {"multiple_amounts","competing_dividend_candidates","verifier_event_ambiguity"}
             .intersection(shadow["gap"]["reasons"]))
     review = None
     if getattr(args,"prepare_review",False):
@@ -1263,9 +1279,12 @@ def cmd_monitor(args):
     from io import StringIO
 
     model = None
-    if args.live_model:
+    if args.live_model or getattr(args,"local_model",None):
         from d2d.ai.shared_client import SharedClient
-        model = SharedClient(args.root / "model-ledger.sqlite",_configured_model(args.model_env),
+        from d2d.ai.local_client import LocalResearchClient
+        if args.live_model and getattr(args,"local_model",None): raise ValueError("choose a single model transport")
+        transport=LocalResearchClient(args.local_model) if getattr(args,"local_model",None) else _configured_model(args.model_env)
+        model = SharedClient(args.root / "model-ledger.sqlite",transport,
                              args.total_model_calls,args.total_model_tokens)
 
     def investigate(path, journal):
@@ -1320,6 +1339,9 @@ def main():
     ap = argparse.ArgumentParser(description="CA Evidence | Corporate Actions Research and Verification")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
+    from d2d.history import bind_cli
+    bind_cli(sub)
+
     p = sub.add_parser("cases"); p.add_argument("--as-of", default="2026-11-28")
     p.add_argument("--mode", default="live"); p.set_defaults(fn=cmd_cases)
 
@@ -1344,6 +1366,7 @@ def main():
     p.add_argument("--issuer-registry",type=Path,help="approved US issuer IR homes for this operational claim")
     p.add_argument("--live-model", action="store_true", help="run bounded AI review before releasing the claim result")
     p.add_argument("--model-env", type=Path, help="private CA Evidence model settings file")
+    p.add_argument("--audit-model", action="store_true", help="require a bounded real-model audit on an eligible disclosure (one call, no retries)")
     p.set_defaults(fn=cmd_run)
 
     from d2d.decision_assurance import command as assurance_command
@@ -1604,6 +1627,9 @@ def main():
     p.add_argument("--cohort", type=Path, help="registered issuer CIKs for independent SEC lookup")
     p.add_argument("--reconcile",nargs=2,metavar=("VENDOR_ID","OFFICIAL_ID"),help="registered sources to reconcile each cycle")
     p.add_argument("--vendor-inbox", type=Path, help="trusted directory of normalized vendor claim JSON")
+    p.add_argument("--local-model", help="installed loopback Ollama model tag for monitoring")
+    p.add_argument("--search-index",choices=("issuer","gdelt"),default="issuer")
+    p.add_argument("--research-policy", choices=("baseline","rules","agent"), default="agent")
     p.add_argument("--interval", type=int, help="seconds between work slices; omit for a single slice")
     p.add_argument("--issuer-registry", type=Path, help="issuer homepages approved for same-host polling")
     p.add_argument("--live-model", action="store_true")

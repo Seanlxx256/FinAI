@@ -185,6 +185,44 @@ def sync_official_versions(path, events_db):
                 unlinked.append({"source":source,"event":event,"version":version})
     return {"affected_claims":sorted(affected),"missing_document_links":unlinked}
 
+def sync_research_holds(path,events_db):
+    """Propagate directly related investigation disputes into the sole claim publication gate."""
+    from .research_resolution import current_cases
+    from .publication import matching_research_issues
+    from .batch_audit import digest as issue_digest
+    reasons={'rule_model_conflict','model_found_event_missing_from_rules','model_omitted_rule_event','official_terms_conflict'}
+    rows=[]
+    with closing(sqlite3.connect(Path(events_db).resolve().as_uri()+"?mode=ro",uri=True)) as src:
+        src.execute('BEGIN')
+        for case in current_cases(src):
+            for issue,reason,raw,state in src.execute('SELECT issue_id,reason,detail,state FROM research_human_hold WHERE case_id=?',(case['case_id'],)):
+                if reason not in reasons:continue
+                detail=json.loads(raw)
+                if issue_digest(detail)!=issue:raise ValueError('research hold hash mismatch')
+                hashes=set(detail.get('documents',[]))|({detail['sha256']} if detail.get('sha256') else set())
+                terms=set()
+                for d in case['documents']:
+                    if d['sha256'] not in hashes:continue
+                    for e in d.get('rule_events',[])+d.get('model_events',[]):
+                        f=e['fields']
+                        if all(f.get(k,{}).get('value') for k in ('record_date','pay_date')):
+                            terms.add((f['record_date']['value'],f['pay_date']['value']))
+                obj=dict(case_id=case['case_id'],reason=reason,documents=sorted(hashes),dated_events=sorted(terms))
+                rows.append((_digest([case['case_id'],issue]),case['ticker'],state,_canonical(obj)))
+    if not rows:return dict(objections=0,affected_claims=[])
+    affected=set()
+    with closing(sqlite3.connect(path)) as db,db:
+        db.executescript(_SCHEMA+_PUBLICATIONS);db.execute('BEGIN IMMEDIATE')
+        db.executemany('INSERT OR REPLACE INTO research_objection VALUES (?,?,?,?)',rows)
+        for ticker in sorted({r[1] for r in rows}):
+            for key,raw in db.execute("""SELECT claim_key,payload FROM claim_publication p WHERE
+                revision=(SELECT max(q.revision) FROM claim_publication q WHERE q.claim_key=p.claim_key)
+                AND json_extract(payload,'$.claim.ticker')=?""",(ticker,)).fetchall():
+                payload=json.loads(raw)
+                for finding in matching_research_issues(db,payload['claim'],payload['documents']):
+                    _freeze(db,payload,finding,'RESEARCH_DISAGREEMENT_REQUIRES_REVIEW');affected.add(key)
+    return dict(objections=len(rows),affected_claims=sorted(affected))
+
 
 def overview(path):
     with closing(sqlite3.connect(Path(path).resolve().as_uri()+"?mode=ro",uri=True)) as db:

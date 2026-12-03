@@ -13,6 +13,8 @@ from urllib.parse import urlsplit
 from .sources.issuer import load_registry
 from .us_discovery import discover, live_sec_fetcher
 from . import us_batch
+from .research_agent import investigate as research_window
+from .research_resolution import build_cases,publish_research_states
 from .us_review import enqueue_discovery, setup
 from .us_store import connect, _json
 
@@ -30,9 +32,14 @@ CREATE TABLE IF NOT EXISTS attempt(ticker TEXT, day TEXT, number INTEGER, starte
 """
 
 
-def tick(root, tickers, start, *, through=None, max_jobs=10, registry=None, model=None, model_calls=0, model_tokens=0, registry_path=None, registered_ciks=None):
+def tick(root, tickers, start, *, through=None, max_jobs=10, registry=None, model=None, model_calls=0, model_tokens=0, registry_path=None, registered_ciks=None, research_policy="agent", search_index="issuer"):
     root = Path(root).resolve()
     root.mkdir(parents=True, exist_ok=True)
+    from .ai.shared_client import SharedClient
+    if min(model_calls,model_tokens)<0 or research_policy not in ('baseline','rules','agent') or search_index not in ('issuer','gdelt'):
+        raise ValueError('invalid monitor policy or budget')
+    if model and not isinstance(model,SharedClient):
+        model=SharedClient(root/'model-ledger.sqlite',model,model_calls,model_tokens)
     yesterday = datetime.now(ZoneInfo("America/New_York")).date() - timedelta(days=1)
     end = through or yesterday
     if max_jobs < 1 or start > end or end > yesterday or not tickers:
@@ -67,6 +74,9 @@ def tick(root, tickers, start, *, through=None, max_jobs=10, registry=None, mode
             db.execute("UPDATE attempt SET finished=?,report=? WHERE finished IS NULL",
                        (time.time(),_json({"reason":"worker_interrupted"})))
             db.execute("UPDATE job SET state=CASE WHEN tries>=3 THEN 'needs_review' ELSE 'pending' END WHERE state='running'")
+        index_recorder=Recorder("monitor-search-index")
+        index_fetcher=(Fetcher(root/"search-index"/"snapshots",index_recorder,mode="live",allowed_hosts={"api.gdeltproject.org"},
+                        timeout=6,content_parse=False) if search_index=="gdelt" else None)
         for _ in range(max_jobs):
             row = db.execute("""SELECT ticker,day,tries FROM job WHERE state='pending' AND due<=?
                               AND ticker IN (SELECT ticker FROM watch WHERE active=1) ORDER BY tries,day,ticker LIMIT 1""", (time.time(),)).fetchone()
@@ -92,10 +102,26 @@ def tick(root, tickers, start, *, through=None, max_jobs=10, registry=None, mode
                 captured = discover(live_sec_fetcher(cache, recorder), [ticker],
                                     date.fromisoformat(day)-timedelta(days=1), date.fromisoformat(day),
                                     issuer_registry=registry, ir_fetcher=ir_fetcher, registered_ciks=registered_ciks, max_archive_pages=4)
+                if research_policy!="baseline":
+                    fs={home.netloc:ir_fetcher} if ir_fetcher else {}
+                    for u in entry.get("official_archives",[]):
+                        host=urlsplit(u).netloc
+                        if host and host not in fs:fs[host]=Fetcher(cache,recorder,allowed_hosts={host},timeout=6,content_parse=True)
+                    captured=research_window(captured,entry=entry,fetchers=fs,db_path=cache.parent/"research-actions.sqlite",
+                                             mode=research_policy,model=model if model_calls and model_tokens else None,index_fetcher=index_fetcher)
                 result = captured["securities"][0]
                 with connect(root / "events.sqlite") as store:
                     setup(store)
                     queued = enqueue_discovery(store, captured)
+                    if not captured["candidate_count"]:
+                        empty=build_cases([result],{"documents":[],"model":[]},cache,[captured["start"],captured["end"]])
+                        publish_research_states(store,empty)
+                    else:
+                        contested=[c for c in result['candidates'] if c.get('discovery_context')]
+                        if contested:
+                            early=build_cases([{**result,'candidates':contested}],{'documents':[],'model':[]},
+                                              cache,[captured['start'],captured['end']])
+                            publish_research_states(store,early)
                 if queued["queued"] and db.execute("SELECT 1 FROM sqlite_master WHERE name='intake'").fetchone():
                     # Newly captured evidence wakes exhausted claims for this issuer.
                     with db:
@@ -104,6 +130,8 @@ def tick(root, tickers, start, *, through=None, max_jobs=10, registry=None, mode
                                       AND json_extract(CAST(body AS TEXT),'$.ticker')=?""",(ticker,))
                 sec = result["sec"]
                 gaps = (sec["status"] != "examined" or sec.get("budget_limited") or sec.get("start_precedes_recent")
+                        or result.get("review_leads") or result["ir"].get("unresolved_navigation") or result["ir"].get("unresolved_articles")
+                        or (result.get("research_agent",{}).get("actions") and not result["research_agent"]["coverage_complete"])
                         or sec.get("archive_page_gaps") or sec.get("archive_page_limit_reached")
                         or (ir_fetcher and result["ir"].get("status") == "home_unavailable")
                         or result["ir"].get("budget_limited") or result["ir"].get("archive_stop") == "page_unavailable"
@@ -149,6 +177,14 @@ def tick(root, tickers, start, *, through=None, max_jobs=10, registry=None, mode
                 result = us_batch.run(path,max_jobs=10,model_client=model,
                                       total_model_calls=model_calls,total_model_tokens=model_tokens,
                                       slice_model_ceiling=allowance)
+                if result["stop_reason"]=="idle":
+                    receipt=db.execute("SELECT a.report,a.cache FROM attempt a JOIN research r USING(ticker,day,number) WHERE r.batch=?",(path,)).fetchone()
+                    if receipt and receipt[0]:
+                        capture=json.loads(receipt[0]).get("discovery")
+                        if capture:
+                            final=build_cases(capture["securities"],us_batch.report(path),Path(receipt[1]),
+                                              [capture["start"],capture["end"]],model=model if model_calls and model_tokens else None)
+                            with connect(root/"events.sqlite") as store:publish_research_states(store,final)
             except (OSError,ValueError,sqlite3.Error) as exc:
                 # A provider reservation may have committed before the batch failed.
                 # Account for it before allowing another sibling to spend.
@@ -205,13 +241,24 @@ def command(args, model=None, investigate=None, prepare=None):
         tickers = args.universe.read_text().upper().split()
         if any(not re.fullmatch(r"[A-Z0-9][A-Z0-9.-]{0,19}", t) for t in tickers):
             raise ValueError("invalid watchlist ticker")
-        registry = load_registry(args.issuer_registry) if args.issuer_registry else {}
-        ciks = json.loads(args.cohort.read_text())["issuers"] if args.cohort else {}
+        from .security_master import defaults
+        from .snapshots import atomic_write
+        from .batch_audit import digest
+        builtin,homes=defaults()
+        registered = load_registry(args.issuer_registry) if args.issuer_registry else homes
+        registry={t:registered[t] for t in tickers if t in registered}
+        # Preserve the origin list used for this iteration. A watchlist update cannot change earlier batches.
+        effective_registry=args.root/'registries'/(digest(registry)+'.json')
+        if not effective_registry.exists():atomic_write(effective_registry,_json(registry).encode())
+        ciks = json.loads(args.cohort.read_text())["issuers"] if args.cohort else {t:builtin[t] for t in tickers if t in builtin}
         if args.cohort and not set(tickers)<=ciks.keys():
             raise ValueError("watchlist ticker missing from registered cohort")
-        summary = tick(args.root,tickers,args.start,through=args.through,max_jobs=args.max_jobs,registry=registry, registry_path=args.issuer_registry,model=model,
-                              model_calls=args.total_model_calls, model_tokens=args.total_model_tokens,registered_ciks=ciks)
+        summary = tick(args.root,tickers,args.start,through=args.through,max_jobs=args.max_jobs,registry=registry, registry_path=effective_registry,model=model,
+                              model_calls=args.total_model_calls, model_tokens=args.total_model_tokens,registered_ciks=ciks,research_policy=getattr(args,"research_policy","agent"),search_index=getattr(args,"search_index","issuer"))
         journal = args.decisions_db or args.root / "decisions.sqlite"
+        if (args.root/"events.sqlite").is_file():
+            from .decision_ops import sync_research_holds
+            summary["research_objections"]=sync_research_holds(journal,args.root/"events.sqlite")
         if args.vendor_inbox:
             if not args.vendor_inbox.is_dir():
                 raise ValueError("vendor inbox must exist")

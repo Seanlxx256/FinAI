@@ -166,7 +166,9 @@ class _DiscoveryReplay:
             if reason is None:
                 if not doc.ok:
                     reason = doc.error or "snapshot_http_status"
-                elif doc.content_quality != USABLE:
+                elif doc.content_quality != USABLE and not (
+                        source == SourceType.ISSUER and step in {"official_ir_home","official_ir_archive_page"}
+                        and doc.content_quality in {"js_shell","template_shell"}):
                     reason = "snapshot_unusable"
                 elif index:
                     try:
@@ -333,6 +335,16 @@ def _stage_discovery(db, row, result, config, elapsed_ms):
         gaps.append("ir_snapshot_or_budget_gap")
     if any(item["action"] == "defer" for item in summary.get("recovery_decisions", [])):
         gaps.append("source_attempt_deferred")
+    if summary.get("review_leads") or ir.get("unresolved_articles") or ir.get("unresolved_navigation"):
+        gaps.append("unresolved_discovery_leads")
+    if sec.get("archive_page_gaps") or sec.get("archive_page_limit_reached"):
+        gaps.append("sec_archive_gap")
+    # A failure in the first cache can be repaired by a later approved cache.
+    # Replay records the final decision for each lookup. Live manifests instead
+    # report the transport attempts directly.
+    if "recovery_decisions" not in result and any(
+            a.get("outcome") not in {"OK","CACHED"} for a in result.get("attempts",[])):
+        gaps.append("source_attempt_incomplete")
     if rejected:
         gaps.append("candidate_rejected")
     summary["coverage_gaps"] = gaps
@@ -409,9 +421,17 @@ def _read_document(db, digest, fetchers):
             # Document-level selection is independent of ticker and vendor claim.
             chunks = select_chunks(doc.text, doc.doc_id)
             prepared = ReferenceInput(chunks, *build_reference_prompt(doc, chunks, parsed["tables"]))
-            reviews = {day: rule_reference_reviews(prepared, day)
-                       for day in publication_dates}
+            reviews, unresolved = {}, {}
+            for day in publication_dates:
+                trace = []
+                reviews[day] = rule_reference_reviews(prepared, day, diagnostics=trace)
+                if not reviews[day] and trace:
+                    unresolved[day] = [{"source": t["source"], "field_errors": t["field_errors"],
+                                        "declaration_recognized": t["declaration"]["recognized"],
+                                        "rate_spans": [m["span"] for m in t["rate"]["matches"]],
+                                        "date_roles": sorted(t["date_fields"])} for t in trace]
             result = {"evidence_url": url, "rules_by_publication_date": reviews,
+                      "unresolved_rules_by_publication_date": unresolved,
                       "omitted_rows": prepared.omitted_rows, "references": len(prepared.sources),
                       "snapshot_attempts": attempts}
             return result, prepared
@@ -443,6 +463,8 @@ def _stage_document(db, digest, result, prepared, enable_model, elapsed_ms, *, l
     if prepared is not None:
         result["model_route"] = _model_route(digest, result, prepared)
         decision = result["model_route"] or ("no_usable_references" if not prepared.sources else "rule_only")
+        if result["model_route"]:
+            result["review_next_step"] = "queue_model_review" if enable_model else "manual_evidence_review"
         if enable_model and result["model_route"]:
             bundle = {"system": prepared.system, "user": prepared.user,
                       "sources": list(prepared.sources.values())}

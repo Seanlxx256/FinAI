@@ -273,7 +273,8 @@ def run_shadow(claim, security, docs, extractions, *, production_status: str,
                cache: ExtractionCache | None = None, ledger: Ledger | None = None,
                enabled: bool = False, max_docs: int = 1,
                priority_ids=(), audit_sample=False, extraction_only=False,
-               max_output_tokens=700, reference_inputs=None, usage_task="claim-review", usage_task_id=None) -> dict:
+               max_output_tokens=700, reference_inputs=None, usage_task="claim-review", usage_task_id=None,
+               only_model_doc_ids=()) -> dict:
     """Never touches the production result. Returns an auditable shadow record."""
     client = client or UnavailableClient("client_not_configured")
     budget = budget or Budget(BudgetConfig())
@@ -308,6 +309,12 @@ def run_shadow(claim, security, docs, extractions, *, production_status: str,
     # intended for distinct documents.
     unique_ids = list(dict.fromkeys(gap["candidate_doc_ids"]))
     record["duplicate_candidates_removed"] = len(gap["candidate_doc_ids"]) - len(unique_ids)
+    if only_model_doc_ids:
+        allowed = set(only_model_doc_ids)
+        unique_ids = [doc_id for doc_id in unique_ids if doc_id in allowed]
+        record["audit_target_doc_ids"] = sorted(allowed)
+        if not unique_ids:
+            record["skipped_reasons"].append("requested_document_not_eligible")
     for doc_id in unique_ids[:max_docs]:
         doc = by_id[doc_id]
         prepared = reference_inputs[doc_id] if reference_mode else None

@@ -31,7 +31,8 @@ class OfficialDiscoveryTest(unittest.TestCase):
             put(base + 'ex99-1.htm', DOC_TEXT)
             home = 'https://ir.example.test/'
             put(home, '<a href="/news/2026-11-03-dividend">Dividend release</a>')
-            put(home + 'news/2026-11-03-dividend', DOC_TEXT)
+            put(home + 'news/2026-11-03-dividend', '<link rel="canonical" href="/news/2026-11-03-dividend">'
+                '<meta property="article:published_time" content="2026-11-03">' + DOC_TEXT)
             report = discover(fetcher, ['AAPL'], date(2026, 11, 1), date(2026, 11, 30),
                               issuer_registry={'AAPL': {'ir_home': home}})
         issuer = report['securities'][0]

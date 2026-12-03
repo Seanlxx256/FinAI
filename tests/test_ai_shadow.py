@@ -375,6 +375,23 @@ class TestShadowBehaviour(unittest.TestCase):
         self.sec = Security(ticker="AAPL", name="Apple Inc.", resolved=True)
         self.claim = make_claim()
 
+    def test_audit_sends_only_requested_original_even_with_other_candidates(self):
+        import copy
+        other=copy.copy(self.doc)
+        other.doc_id='a-different-filing'
+        client=FixtureClient([good_payload(self.doc,select_chunks(self.doc.text,self.doc.doc_id))])
+        result=run_shadow(self.claim,self.sec,[other,self.doc],[],production_status="BLOCKED",
+            client=client,enabled=True,audit_sample=True,only_model_doc_ids=[self.doc.doc_id],
+            budget=Budget(BudgetConfig(max_ai_calls=1,max_requests=1,max_retries=0)))
+        self.assertEqual(len(client.calls),1)
+        self.assertEqual([a['doc_id'] for a in result['attempts']],[self.doc.doc_id])
+        self.assertNotIn("verifier_event_ambiguity",result["gap"]["reasons"])
+        client=FixtureClient([])
+        result=run_shadow(self.claim,self.sec,[other],[],production_status="BLOCKED",client=client,
+            enabled=True,audit_sample=True,only_model_doc_ids=[self.doc.doc_id])
+        self.assertEqual(client.calls,[])
+        self.assertIn("requested_document_not_eligible",result["skipped_reasons"])
+
     def test_disabled_by_default_does_nothing(self):
         rec = run_shadow(self.claim, self.sec, [self.doc], [], production_status="BLOCKED")
         self.assertFalse(rec["enabled"])

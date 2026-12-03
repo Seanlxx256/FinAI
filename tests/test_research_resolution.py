@@ -1,0 +1,140 @@
+from contextlib import closing
+import json,sqlite3
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+from d2d.ai.client import FixtureClient,ModelResponse
+from d2d.ai.local_client import LocalResearchClient
+from d2d.ai.shared_client import SharedClient,cumulative_allowance
+from d2d.ai.usage import scope,report as usage_report
+from d2d.net import Fetcher,Recorder
+from d2d.research_resolution import (semantic_check,passage_terms,build_cases,grounded_rows,compare,valid_span,
+                                      publish_research_states,current_cases,acknowledge_signed_hold)
+from d2d.us_review import setup
+from d2d.model import Claim
+from d2d.publication import publish
+from d2d.decision_ops import sync_research_holds,overview
+
+class SourceReply:
+    def __init__(self,payload,status=200):
+        self.data=json.dumps(payload).encode();self.status=status
+    def read(self,n):return self.data[:n]
+class Transport:
+    def __init__(self,payload,status=200):self.payload=payload;self.status=status;self.requests=[]
+    def request(self,*args,**kwargs):self.requests.append((args,kwargs))
+    def getresponse(self):return SourceReply(self.payload,self.status)
+    def close(self):pass
+
+class ResolutionTests(unittest.TestCase):
+    def setUp(self):
+        tmp=TemporaryDirectory();self.addCleanup(tmp.cleanup);self.d=Path(tmp.name)
+    def test_early_issuers_cannot_exhaust_the_whole_basket(self):
+        allowed=[cumulative_allowance(24,k,46) for k in range(1,47)]
+        self.assertEqual((allowed[0],allowed[22],allowed[-1]),(1,12,24))
+        self.assertEqual(allowed,sorted(allowed))
+    def test_local_receipts_budgets_cache_and_error_are_attributed(self):
+        ledger=self.d/'ledger.sqlite';client=LocalResearchClient('example:small',usage_db=ledger)
+        paid=SharedClient(self.d/'limits.sqlite',client,2,5000)
+        tx=Transport(dict(model='example:small',done=True,done_reason='stop',message={'content':'{"pick":1}'},
+                          prompt_eval_count=27,eval_count=5))
+        with scope(task='research-planning',task_id='case',tickers=['SYN']),patch('d2d.ai.local_client.http.client.HTTPConnection',return_value=tx):
+            r=paid.complete(system='select',user='A',max_output_tokens=20,timeout=1)
+            hit=paid.complete(system='select',user='A',max_output_tokens=20,timeout=1)
+            self.assertTrue(r.ok and r.usage_known and hit.cached);self.assertEqual(len(tx.requests),1)
+            tx.status=503
+            failed=paid.complete(system='select',user='B',max_output_tokens=20,timeout=1)
+            skipped=paid.complete(system='select',user='C',max_output_tokens=20,timeout=1)
+            self.assertFalse(failed.ok);self.assertTrue(skipped.skipped)
+        with closing(sqlite3.connect(ledger)) as db:
+            self.assertEqual(db.execute("select input_tokens,output_tokens,cost_nusd,tickers from llm_event where state='succeeded'").fetchone(),
+                             (27,5,0,'["SYN"]'))
+            self.assertEqual(dict(db.execute('select state,count(*) from llm_event group by state')),
+                             {'succeeded':1,'failed':1,'cache_hit':1,'suppressed':1})
+    def test_model_context_must_quote_exact_span(self):
+        text='The directors declared a dividend of US$2.30 per share on common stock.'
+        q='declared a dividend of US$2.30 per share';c={'publication_date':'2031-03-05','sha256':'a'*64,
+            'field_suggestions':[{'field':'distribution_amount','quote':'US$2.30','span':[text.index('US$'),text.index('US$')+7]}]}
+        model=FixtureClient([dict(kind='current',passage=1,quote=q),dict(kind='current',passage=1,quote=q+' on Friday')])
+        ok=semantic_check(model,'ZX','case',c,text);bad=semantic_check(model,'ZX','case',c,text)
+        self.assertEqual(ok['status'],'grounded_proposal');self.assertTrue(valid_span(text,q,ok['span']))
+        self.assertEqual(bad['status'],'unusable')
+    def test_independent_model_read_keeps_only_grounded_per_share_and_date_roles(self):
+        q='A dividend of US$1.25 per share is payable on May 2, 2031 to shareholders of record on April 26, 2031.'
+        proposals={'amount':['1.25','US$1.25 per share'],'pay_date':['2031-05-02','payable on May 2, 2031'],
+                   'record_date':['2031-04-26','shareholders of record on April 26, 2031']}
+        terms,errors=passage_terms(q,11,proposals)
+        self.assertEqual(errors,[]);self.assertEqual(set(terms),set(proposals))
+        self.assertTrue(all(valid_span(' '*11+q,f['quote'],f['span']) for f in terms.values()))
+        bad=proposals|{'pay_date':['2031-04-26','shareholders of record on April 26, 2031'],'amount':['12.50','US$1.25 per share']}
+        self.assertEqual(passage_terms(q,0,bad)[1],['amount','pay_date'])
+        scores,rejected=passage_terms(q,0,{'amount':['$1.25'],'pay_date':'2031-05-02','record_date':['2031-04-26']})
+        self.assertEqual(rejected,[]);self.assertEqual(set(scores),set(proposals))
+        self.assertTrue(all(v['alignment']=='unique_role_in_selected_quote' for v in scores.values()))
+        self.assertEqual(passage_terms(q,0,{'pay_date':['2031-04-26']})[1],['pay_date'])
+    def test_same_event_disagreement_requires_human(self):
+        fields=lambda a:{'amount':{'value':a,'span':[0,1],'quote':a}}
+        one=dict(source={'paragraph_id':'p1'},component='regular',fields=fields('1'))
+        other={**one,'fields':fields('2')}
+        self.assertIn('rule_model_conflict',compare([one],[other]))
+        self.assertEqual(compare([one],[one]),set())
+        self.assertIn('model_found_event_missing_from_rules',compare([],[one]))
+        second={**one,'source':{'paragraph_id':'p2'},'component':'special'}
+        self.assertIn('model_omitted_rule_event',compare([one,second],[one],review_completed=True))
+        self.assertNotIn('model_omitted_rule_event',compare([one,second],[one,second],review_completed=True))
+        self.assertNotIn('model_omitted_rule_event',compare([one,second],[]))
+    def test_changed_snapshot_never_produces_a_verdict(self):
+        row={'ticker':'ZX','candidates':[dict(url='https://issuer.test/a',publication_date='2032-01-09',sha256='b'*64)]}
+        c=build_cases([row],{'documents':[],'model':[]},self.d,['2032-01-01','2032-01-31'])[0]
+        self.assertEqual(c['state'],'human_review_required');self.assertIsNone(c['official_verdict'])
+        self.assertIn('missing_or_changed_evidence',[v['reason'] for v in c['issues']])
+    def test_state_history_and_signed_hold_are_case_and_evidence_specific(self):
+        c={'ticker':'ZX','case_id':'c','window':['2032-01-01','2032-01-31'],
+           'issues':[{'reason':'rule_model_conflict','sha256':'d1','url':'https://issuer.test/a'}],
+           'state':'human_review_required','documents':[{'sha256':'d1','issues':[]}],'official_verdict':None}
+        with closing(sqlite3.connect(self.d/'queue.sqlite')) as db:
+            setup(db)
+            out=publish_research_states(db,[c]);issue=out[0]['open_review_ids'][0]
+            cleared={**c,'issues':[],'state':'awaiting_event_signoff'}
+            self.assertEqual(publish_research_states(db,[cleared])[0]['state'],'human_review_required')
+            with self.assertRaises(ValueError):acknowledge_signed_hold(db,'c',issue,['unsigned'])
+            # Simulate the existing independently authorized signoff store.
+            db.execute("insert into discovery_candidate values (?,?,?,?,?,?)",('id','ZX','https://issuer.test/a','d1','{}','at'))
+            db.execute("insert into discovery_signoff values (?,?,?,?,?)",('signed','digest','reviewer','at','{}'))
+            db.execute("insert into discovery_decision values (?,?,?,?,?)",('id','signed','approve','id','ok'));db.commit()
+            self.assertEqual(acknowledge_signed_hold(db,'c',issue,['signed'])['state'],'independent_review_recorded')
+            self.assertEqual(publish_research_states(db,[cleared])[0]['state'],'independent_review_recorded')
+            self.assertEqual(len(current_cases(db,'ZX')),1)
+            self.assertIsNone(current_cases(db,'ZX')[0]['official_verdict'])
+    def test_ordinary_missing_fields_can_recover_automatically_on_rechecked_bytes(self):
+        c={'ticker':'ZX','case_id':'c','window':['2032-01-01','2032-01-31'],'state':'human_review_required',
+           'issues':[{'reason':'terms_incomplete','sha256':'d1'}],'documents':[{'sha256':'d1','issues':['terms_incomplete']}]}
+        with closing(sqlite3.connect(':memory:')) as db:
+            publish_research_states(db,[c])
+            c.update(state='awaiting_event_signoff',issues=[],documents=[{'sha256':'d1','issues':[]}])
+            self.assertEqual(publish_research_states(db,[c])[0]['open_review_ids'],[])
+            publish_research_states(db,[c])
+            self.assertEqual(db.execute('SELECT count(*) FROM research_transition').fetchone()[0],2)
+            with self.assertRaises(sqlite3.IntegrityError):db.execute('DELETE FROM research_case_version')
+            db.execute("UPDATE research_case_current SET revision='tampered'")
+            with self.assertRaises(ValueError):current_cases(db)
+
+    def test_disputed_official_document_freezes_existing_and_future_matching_claims(self):
+        doc='d'*64;events=self.d/'events.sqlite';journal=self.d/'decisions.sqlite'
+        rule={'status':'VERIFIED','route_version':'fixture','fields':[],'reason_codes':[],
+              'evidence':[],'documents':[{'doc_id':'doc','sha256':doc}]}
+        one=Claim('a','XYZ','2032-01-11',fields={'amount':'1.10'})
+        publish(journal,one,rule,None,0)
+        other_stock=Claim('b','UVZ','2032-01-11',fields={'amount':'1.10'})
+        publish(journal,other_stock,rule,None,0)
+        c=dict(ticker='XYZ',case_id='investigation',window=['2032-01-01','2032-01-31'],state='human_review_required',
+               issues=[{'reason':'model_omitted_rule_event','sha256':doc}],
+               documents=[{'sha256':doc,'issues':['model_omitted_rule_event']}])
+        with closing(sqlite3.connect(events)) as db:publish_research_states(db,[c])
+        for _ in range(2):self.assertEqual(len(sync_research_holds(journal,events)['affected_claims']),1)
+        by={x['ticker']:x for x in overview(journal)}
+        self.assertEqual((by['XYZ']['status'],by['XYZ']['revision']),('REVIEW_REQUIRED',2))
+        self.assertEqual(by['UVZ']['status'],'VERIFIED')
+        future=Claim('c','XYZ','2032-01-14',fields={'amount':'1.20'})
+        self.assertEqual(publish(journal,future,rule,None,0)['status'],'REVIEW_REQUIRED')

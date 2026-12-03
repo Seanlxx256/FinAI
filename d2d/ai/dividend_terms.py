@@ -8,7 +8,7 @@ from ..extract import AMOUNT_RX, DATE_FRAG, INCREASE_RX, STOCK_QUALIFIED_RX
 
 BOARD_AUTHORIZATION = re.compile(
     r"\b(?:the\s+)?(?:board(?:\s+of\s+directors)?|directors)\s+"
-    r"(?:(?:has|have)\s+)?authori[sz]ed\s+(?:a|the|its)\s+"
+    r"(?:(?:has|have)\s+)?authori[sz]ed\s+(?:(?:the\s+)?payment\s+of\s+)?(?:a|the|its)\s+"
     r"(?:(?:regular|ordinary|quarterly|monthly|annual|special|supplemental|cash)\s+){0,4}"
     r"dividend\b", re.I)
 AUTHORIZATION = re.compile(r"\bauthori[sz]ed\b", re.I)

@@ -11,6 +11,8 @@ from html.parser import HTMLParser
 from urllib.parse import parse_qsl, urldefrag, urljoin, urlsplit
 
 from .content.decode import decode_text, inflate
+from .content.official_article import analyze as analyze_article, same_article
+from .disclosure_inputs import EntryLinks, dateline_days, exact_day, feed_entries, preferred_headline
 from .extract import classify_event, extract_from_document, has_distribution_content
 from .model import SourceType
 from .net import Fetcher
@@ -38,12 +40,12 @@ class _PublicationMarkup(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
-        prop = (attrs.get("property") or attrs.get("itemprop") or "").lower()
+        prop = (attrs.get("property") or attrs.get("itemprop") or attrs.get("name") or "").lower()
         if tag == "link" and "canonical" in (attrs.get("rel") or "").lower().split():
             self.identities.add(attrs.get("href") or "")
         if tag == "meta" and prop == "og:url":
             self.identities.add(attrs.get("content") or "")
-        if prop in {"datepublished", "article:published_time"}:
+        if prop in {"datepublished", "article:published_time", "articledate", "dc.date.issued", "dcterms.issued"}:
             self.declared.add(attrs.get("content") or attrs.get("datetime") or "")
         if tag == "time" and attrs.get("datetime"):
             self.times.add(attrs["datetime"])
@@ -72,19 +74,28 @@ def _issuer_publication(raw, url):
             try:
                 days.add(datetime.fromisoformat(item["datePublished"]).date())
             except (KeyError, ValueError, TypeError):
-                return None, None
+                return None, "publication_metadata_invalid"
     parser = _PublicationMarkup()
-    parser.feed(decode_text(raw, "")["text"])
+    markup = decode_text(raw, "")["text"]
+    try:parser.feed(markup);parser.close()
+    except (ValueError,AssertionError):return None,"publication_metadata_invalid"
     basis = "NewsArticle.datePublished" if days else None
-    if parser.identities and all(urljoin(url,key).rstrip("/")==url.rstrip("/") for key in parser.identities):
+    if parser.identities and not same_article(url,parser.identities):
+        return None, "publisher_identity_mismatch"
+    if parser.identities and same_article(url,parser.identities):
         try:
-            explicit = {datetime.fromisoformat(value).date() for value in parser.declared}
+            explicit = {exact_day(value) for value in parser.declared}
+            if None in explicit: return None, "publication_metadata_invalid"
             corroborated = {datetime.fromisoformat(value).date() for value in parser.times} & set(parser.visible)
         except ValueError:
-            return None, None
-        days.update(explicit | corroborated)
-        basis = basis or ("publisher.datePublished" if explicit else "time.datetime + visible release date")
-    return (next(iter(days)), basis) if len(days) == 1 else (None, None)
+            return None, "publication_metadata_invalid"
+        _, visible_header = analyze_article(markup,url)
+        header_days = {exact_day(v) for v in visible_header if v}
+        if None in header_days:return None,"publication_metadata_invalid"
+        wire = dateline_days(markup)
+        days.update(explicit | corroborated | wire | header_days)
+        basis = basis or ("publisher.datePublished" if explicit else "publisher article date header" if header_days else "publisher dateline" if wire else "time.datetime + visible release date")
+    return (next(iter(days)), basis) if len(days) == 1 else (None, "publisher_dates_disagree" if days else None)
 
 
 def _issuer_publication_day(raw, url):
@@ -168,12 +179,18 @@ def _links(fetcher, entry, start, end, limit, *, max_pages=3, approved_live=Fals
     url = home
     visited, navigation, ranked_urls = set(), set(), set()
     links = {}
+    alternate_feeds = []
+    feed_dates = {}
+    hubs = set()
+    listing_dates = {}
+    navigation_only = {"template_shell", "js_shell"}
     same_host = set()
     while url:
         visited.add(url)
         doc = fetcher.fetch(url, source_type=SourceType.ISSUER,
                             step="official_ir_home" if url == home else "official_ir_archive_page")
-        if not doc.ok or not doc.snapshot_path or doc.content_quality not in ("", "ok"):
+        if not doc.ok or not doc.snapshot_path or doc.content_quality not in ("", "ok", *navigation_only):
+            result["unavailable_reason"] = doc.error or doc.content_quality or "no_snapshot"
             result["archive_stop"] = "page_unavailable"
             result["unavailable_page"] = url
             if url == home:
@@ -183,6 +200,11 @@ def _links(fetcher, entry, start, end, limit, *, max_pages=3, approved_live=Fals
         markup = decode_text(raw, "")["text"]
         nav = _ArchiveNavigation(url)
         nav.feed(markup)
+        feeds = EntryLinks(url)
+        feeds.feed(markup)
+        alternate_feeds.extend(f for f in feeds.feeds if f not in alternate_feeds)
+        if doc.content_quality in navigation_only:
+            result.setdefault("navigation_only_pages", []).append({"url":url,"quality":doc.content_quality,"sha256":doc.sha256})
         navigation.update(nav.pages)
         result["archive_pages"].append({"url":url, "sha256":doc.sha256})
         for score, href, label in rank_links(url, markup, limit=None, allow_pdf=True):
@@ -192,14 +214,22 @@ def _links(fetcher, entry, start, end, limit, *, max_pages=3, approved_live=Fals
                 continue
             if href in visited or href in navigation:
                 continue
+            if re.fullmatch(r"(?:all |latest |view all )?(?:news|news releases|press releases|financial releases|newsroom)(?: archive)?", label.strip(), re.I):
+                hubs.add(href)
+                navigation.add(href)
+                continue
             same_host.add(href)
             days = nav.link_days.get(href, set())
             hint = next(iter(days)) if len(days) == 1 else link_date(href, label)
+            if days:
+                listing_dates.setdefault(href,set()).update(days)
             if hint is None or start <= hint <= end:
-                rank = (hint is None, -score, len(visited), href)
+                rank = (hint is None, -score, -hint.toordinal() if hint else 0, href)
                 if href not in links or rank < links[href][0]:
                     links[href] = (rank, label)
         next_url = next((candidate for _, _, candidate in sorted(nav.forward) if candidate not in visited), None)
+        if not next_url and not alternate_feeds:
+            next_url = next(iter(sorted(hubs - visited)), None)
         if not next_url:
             result["archive_stop"] = "no_next_link"
             break
@@ -207,7 +237,22 @@ def _links(fetcher, entry, start, end, limit, *, max_pages=3, approved_live=Fals
             result.update(archive_stop="page_budget", next_page=next_url)
             break
         url = next_url
-    ranked = sorted((rank, label) for href,(rank,label) in links.items() if href not in navigation | visited)
+    # Spend at most one unused archive-page read on an advertised feed. The feed
+    # itself never becomes evidence. Apply the same origin and access controls.
+    if alternate_feeds and len(visited)<max_pages:
+        feed = alternate_feeds[0]
+        fdoc = fetcher.fetch(feed,source_type=SourceType.ISSUER,step="official_ir_feed")
+        result["feed"] = {"url":feed,"sha256":fdoc.sha256,"ok":fdoc.ok}
+        if fdoc.ok and fdoc.snapshot_path and fdoc.content_quality not in ("access_challenge","error_page","http_error"):
+            body,_,_=inflate(Path(fdoc.snapshot_path).read_bytes())
+            for href,title,pub in feed_entries(body,feed):
+                if pub is not None: feed_dates.setdefault(href,set()).add(pub)
+                if pub is None or not start<=pub<=end or not re.search(r"dividend|distribution|quarterly results|financial results|earnings",title,re.I): continue
+                score = 22 if re.search(r"dividend|distribution",title,re.I) else 12
+                rank=(False,-score,-pub.toordinal(),href)
+                if href not in links or rank<links[href][0]:links[href]=(rank,title)
+                same_host.add(href);ranked_urls.add(href)
+    ranked = sorted((rank, label) for href,(rank,label) in links.items() if href not in navigation | visited | set(alternate_feeds))
     if not ranked:
         if not ranked_urls:
             result["zero_links_reason"] = "no_ranked_disclosure_links"
@@ -217,12 +262,26 @@ def _links(fetcher, entry, start, end, limit, *, max_pages=3, approved_live=Fals
             result["zero_links_reason"] = "no_eligible_same_host_links"
         else:
             result["zero_links_reason"] = "all_dated_links_outside_window"
+    if not ranked and (result.get("navigation_only_pages") or result.get("zero_links_reason") in {
+            "no_ranked_disclosure_links","only_archive_self_link","only_archive_navigation","no_eligible_same_host_links"}):
+        result["unresolved_navigation"] = True
     docs, dated = [], []
     for (_, _, _, href), label in ranked[:limit]:
         doc = fetcher.fetch(href, source_type=SourceType.ISSUER, step="official_ir_announcement", title=label)
         if not doc.ok or not doc.snapshot_path or doc.content_quality not in ("", "ok"):
+            result.setdefault("unresolved_articles",[]).append({"url":href,"sha256":doc.sha256,
+                        "reason":doc.error or doc.content_quality or "missing_article_bytes"})
             continue
         day, basis = _issuer_publication(Path(doc.snapshot_path).read_bytes(), href)
+        corroborators = feed_dates.get(href,set()) | listing_dates.get(href,set())
+        conflict = basis if not day else None
+        if len(corroborators)>1 or (day and corroborators and corroborators!={day}):
+            conflict = "publisher_dates_disagree"
+        if conflict:
+            result.setdefault("unresolved_articles",[]).append({"url":href,"sha256":doc.sha256,"reason":conflict})
+            continue
+        if not day and len(feed_dates.get(href,set()))==1:
+            day = next(iter(feed_dates[href])); basis="publisher RSS/Atom entry"
         if day:
             included = start <= day <= end
             dated.append({"url":href, "sha256":doc.sha256, "published":day.isoformat(),
@@ -288,6 +347,9 @@ def discover(fetcher, tickers, start, end, *, issuer_registry=None,
                 coverage["status"] = "submissions_unavailable"
             elif known and str(sub.get("cik","")).lstrip("0") != str(cik):
                 coverage["status"] = "registered_identity_mismatch"
+            elif (known and isinstance(sub.get("tickers"),list) and sub["tickers"] and
+                    ticker.replace(".","-") not in {str(t).upper().replace(".","-") for t in sub["tickers"]}):
+                coverage["status"] = "registered_ticker_mismatch"
             else:
                 recent = sec._recent(sub)
                 if max_archive_pages:
@@ -329,13 +391,20 @@ def discover(fetcher, tickers, start, end, *, issuer_registry=None,
         ir_docs, ir = _links(ir_fetcher or fetcher, registry.get(ticker, {}), start, end, max_ir_links,
                              max_pages=max_ir_pages, approved_live=ir_fetcher is not None)
         unique_docs = {doc.doc_id: doc for doc in docs + ir_docs if doc.doc_id}
-        candidates = []
+        candidates, unresolved = [], []
         for doc in unique_docs.values():
             candidate = _candidate(doc)
             if candidate:
-                candidates.append(candidate)
+                reason = ("issuer_identity_conflict" if coverage.get("status") in ("registered_identity_mismatch","registered_ticker_mismatch") else
+                          "different_security_class" if preferred_headline(doc) else
+                          "publication_date_unresolved" if not doc.published_at else None)
+                if reason:
+                    unresolved.append({"url":doc.url,"sha256":doc.sha256,"doc_id":doc.doc_id,"reason":reason})
+                else:
+                    candidates.append(candidate)
         rows = fetcher.recorder.attempts[ticker_attempt_start:]
         reports.append({"ticker": ticker, "sec": coverage, "ir": ir, "candidates": candidates,
+                        "review_leads":unresolved,
                         "documents_available": sum(doc.ok for doc in unique_docs.values()),
                         "attempt_counts": dict(Counter(attempt.outcome.value for attempt in rows)),
                         "attempts": [asdict(attempt) for attempt in rows]})

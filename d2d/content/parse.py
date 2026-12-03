@@ -19,6 +19,7 @@ import tempfile
 
 from ..textutil import html_to_text
 from . import EVIDENCE_TEXT_VERSION, PARSER_VERSION
+from .official_article import analyze as analyze_article, VERSION as ARTICLE_VERSION
 from .decode import decode_text, inflate
 from .pdf import extract_pdf, ocr_availability
 from .quality import classify, sniff_format
@@ -32,7 +33,7 @@ def parse_cache_key(raw: bytes, meta: dict) -> str:
         adapter = "builtin"
     context = {k: meta.get(k) for k in ("content_type", "content_encoding", "http_status")}
     from .quality import QUALITY_VERSION
-    context.update(raw_hash=hashlib.sha256(raw).hexdigest(), parser=PARSER_VERSION, quality=QUALITY_VERSION,
+    context.update(article_version=ARTICLE_VERSION,source_url=meta.get('url',''),raw_hash=hashlib.sha256(raw).hexdigest(), parser=PARSER_VERSION, quality=QUALITY_VERSION,
                    pdf_adapter=adapter, legacy="content_encoding" not in meta)
     return hashlib.sha256(json.dumps(context, sort_keys=True).encode()).hexdigest()
 
@@ -100,9 +101,19 @@ def parse_document(raw: bytes, *, url: str = "", content_type: str = "",
                        http_status=http_status, decoded=decoded, format_hint=fmt)
     if compression_error:
         quality.update(quality_status="parse_failed", usable=False, reasons=notes)
+    projected=False
+    if fmt=="html" and quality["quality_status"]=="template_shell" and not compression_error:
+        scoped,_=analyze_article(body,url)
+        if scoped:
+            fragment,scoped_text=scoped
+            checked=classify(raw=fragment.encode(),text=scoped_text,content_type="text/html",http_status=http_status,
+                             decoded={**decoded,"text":fragment},format_hint="html")
+            if checked["quality_status"]=="ok":
+                text=scoped_text; tables=extract_tables(fragment,text); quality=checked;projected=True
+                notes.append("Single publisher article body extracted from templated surrounding navigation")
     return {
-        "parser_version": PARSER_VERSION,
-        "evidence_text_version": EVIDENCE_TEXT_VERSION,
+        "parser_version": ARTICLE_VERSION if projected else PARSER_VERSION,
+        "evidence_text_version": ARTICLE_VERSION if projected else EVIDENCE_TEXT_VERSION,
         "url": url,
         "content_hash": hashlib.sha256(raw).hexdigest(),
         "content_type": content_type,

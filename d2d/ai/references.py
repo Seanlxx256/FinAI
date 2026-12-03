@@ -64,6 +64,8 @@ def _declaration_anchor(text):
 
 
 def _final_declaration(text):
+    if re.search(r"\b(?:previously|already|formerly)\s+(?:announced|approved|authori[sz]ed|declared)\b",text,re.I):
+        return False
     if raised := RAISED_RATE.search(text):
         payment_start = _RATE_TO_PAYMENT.match(text, raised.end()).end()
         return bool(PAY_RX.match(text, payment_start) and not (
@@ -71,7 +73,9 @@ def _final_declaration(text):
             or _NEGATED_OR_CLOSED_RX.search(text) or _QUALIFICATION.search(text)
             or re.search(r"\b(?:not|denied|whether|if)\b", text, re.I)))
     if BOARD_AUTHORIZATION.search(text):
-        return not (_AUTH_CONTEXT.search(text) or _CONTEXT_SHIFT.search(text) or _QUALIFICATION.search(text))
+        return not (_AUTH_CONTEXT.search(text) or _CONTEXT_SHIFT.search(text) or _QUALIFICATION.search(text)
+                    or _NEGATED_OR_CLOSED_RX.search(text) or re.search(
+                        r"\b(?:not|already|reaffirm(?:s|ed)?|reiterat(?:es|ed)|reminder|confirmation of|would have)\b",text,re.I))
     # A repurchase authorization elsewhere in the sentence cannot establish
     # that a dividend has also been declared.
     return _has_final_declaration(AUTHORIZATION.sub("", text))

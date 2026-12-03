@@ -108,6 +108,16 @@ class OfficialReviewTest(unittest.TestCase):
         self.assertEqual({e['label']['component'] for e in pilot['signed_evaluation_manifest']}, {'regular', 'special'})
         self.assertTrue(all(e['candidate_id'] == self.primary_id for e in pilot['signed_evaluation_manifest']))
 
+    def test_signed_history_reads_actual_signoff_and_preserves_concurrent_components(self):
+        from contextlib import closing
+        from d2d.history import signed_view,query
+        us_review.sign_discovery(self.db,self.signoff(),self.cache)
+        with closing(signed_view(self.cache.parent/'events.sqlite')) as mem:
+            rows=query(mem,latest=True)
+            self.assertEqual({r['terms']['component'] for r in rows},{'regular','special'})
+            self.assertTrue(all(r['url']==self.primary['url'] and len(r['terms']['evidence'])==10 for r in rows))
+            self.assertEqual(len(query(mem,on='pay_date',start='2026-11-16',end='2026-11-16')),2)
+
     def test_mutated_document_and_bad_pin_cannot_sign(self):
         signoff = self.signoff()
         corrupted = copy.deepcopy(signoff)

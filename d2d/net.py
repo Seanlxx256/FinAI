@@ -16,6 +16,7 @@ never retried; 429 backs off; only transient 5xx errors are retried, bounded.
 import hashlib
 import json
 import os
+import re
 import time
 import urllib.error
 import urllib.parse
@@ -40,6 +41,7 @@ _HOST_MIN_INTERVAL = {
     "www.sec.gov": 0.55,
     "data.sec.gov": 0.55,
     "stockanalysis.com": 1.0,
+    "api.gdeltproject.org": 6.0,
 }
 _DEFAULT_MIN_INTERVAL = 1.0
 
@@ -53,7 +55,8 @@ def normalize_url(url: str) -> str:
     which urllib refuses to encode. Percent-encode the path/query instead."""
     try:
         url.encode("ascii")
-        return url
+        # Some issuer archives publish PDF hrefs with literal ASCII spaces.
+        return url.replace(" ", "%20")
     except UnicodeEncodeError:
         pass
     parts = urllib.parse.urlsplit(url)
@@ -61,6 +64,21 @@ def normalize_url(url: str) -> str:
     query = urllib.parse.quote(parts.query, safe="=&%?/:@+$,~!*()'")
     frag = urllib.parse.quote(parts.fragment, safe="=&%?/:@+$,~!*()'")
     return urllib.parse.urlunsplit((parts.scheme, parts.netloc, path, query, frag))
+
+
+def public_location(url, location):
+    """Expose a publisher's same-origin public path as a lead. Never follow a redirect here."""
+    if not isinstance(location,str) or not location or len(location)>1800 or re.search(r'[\x00-\x20\\]',location):
+        return None
+    try:
+        target=urllib.parse.urldefrag(urllib.parse.urljoin(url,location)).url
+        a,b=urlsplit(url),urlsplit(target)
+        if (a.scheme!='https' or b.scheme!='https' or b.netloc!=a.netloc or b.username or b.password or
+                b.query or target==url or re.search(r'/(?:login|sign[-_]?in|account|auth|logout|subscribe|checkout)(?:/|$)',b.path,re.I)):
+            return None
+        return normalize_url(target)
+    except (ValueError,UnicodeError):
+        return None
 
 
 class Recorder:
@@ -389,6 +407,10 @@ class Fetcher:
                     return (self._read_bounded(resp, budget), resp.status,
                             resp.headers.get("Content-Type", ""), "")
             except urllib.error.HTTPError as e:
+                if e.code in (301,302,303,307,308):
+                    location=public_location(url,e.headers.get('Location') if e.headers else None)
+                    e.close()
+                    return None,e.code,"",f"http {e.code}"+(f" same-origin location {location}" if location else "")
                 e.close()
                 if e.code in (401, 403):
                     return None, e.code, "", "denied"
