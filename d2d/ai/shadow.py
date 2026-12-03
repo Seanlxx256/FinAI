@@ -28,6 +28,7 @@ from .cache import ExtractionCache, cache_key
 from .chunks import select_chunks, selection_version
 from .client import UnavailableClient, ModelResponse, estimate_tokens
 from .ledger import Ledger
+from .usage import local_event, new_id, scope
 from .references import REFERENCE_PROMPT_VERSION, REFERENCE_SCHEMA_VERSION, resolve_reference_output
 from .schema import validate
 
@@ -217,6 +218,8 @@ def request_model(client, system, user, max_out, budget, ledger):
     """All issued calls, including transient retries, debit the same pool."""
     calls = []
     retry = False
+    operation = new_id()
+    previous = None
     while True:
         res = budget.reserve(estimate_tokens(system + user), max_out)
         if not res.ok:
@@ -229,8 +232,9 @@ def request_model(client, system, user, max_out, budget, ledger):
             return ModelResponse(error="max_requests reached", skipped=True), calls
         started = time.monotonic()
         try:
-            resp = client.complete(system=system, user=user, max_output_tokens=max_out,
-                                   timeout=budget.call_timeout())
+            with scope(operation=operation, attempt=len(calls) + 1, retry_of=previous):
+                resp = client.complete(system=system, user=user, max_output_tokens=max_out,
+                                       timeout=budget.call_timeout())
             if not isinstance(resp, ModelResponse) or not isinstance(resp.text, str):
                 raise TypeError("invalid client response")
             for val in (resp.input_tokens, resp.output_tokens, resp.latency_ms):
@@ -257,7 +261,8 @@ def request_model(client, system, user, max_out, budget, ledger):
                      model_id=resp.model_id or getattr(client, "model_id", "unknown"),
                      simulated=resp.simulated)
         calls.append({"error": resp.error, "latency_ms": resp.latency_ms,
-                      "retry": retry, "usage_known": resp.usage_known})
+                      "retry": retry, "usage_known": resp.usage_known, "usage_event_id": resp.usage_event_id})
+        previous = resp.usage_event_id
         if resp.ok or not resp.retryable or budget.retries >= budget.cfg.max_retries:
             return resp, calls
         retry = True
@@ -268,7 +273,7 @@ def run_shadow(claim, security, docs, extractions, *, production_status: str,
                cache: ExtractionCache | None = None, ledger: Ledger | None = None,
                enabled: bool = False, max_docs: int = 1,
                priority_ids=(), audit_sample=False, extraction_only=False,
-               max_output_tokens=700, reference_inputs=None) -> dict:
+               max_output_tokens=700, reference_inputs=None, usage_task="claim-review", usage_task_id=None) -> dict:
     """Never touches the production result. Returns an auditable shadow record."""
     client = client or UnavailableClient("client_not_configured")
     budget = budget or Budget(BudgetConfig())
@@ -354,15 +359,22 @@ def run_shadow(claim, security, docs, extractions, *, production_status: str,
                 record["attempts"].append(attempt)
                 continue
         payload = cache.get(key) if cache else None
+        attribution = dict(task=usage_task, task_id=usage_task_id or claim.case_id,
+                           tickers=(claim.ticker,), document_id=doc.sha256 or doc_id)
         if payload is not None:
             attempt["cached"] = True
             model_text = payload["payload"].get("text", "")
             record["simulated"] = bool(payload.get("simulated"))
+            with scope(**attribution):
+                attempt["usage_event_id"] = local_event(client, key, "extraction",
+                                                        origin=payload["payload"].get("usage_event_id"))
             ledger.model(input_tokens=0, output_tokens=0, usage_known=True,
                          model_id=record["model_id"],
                          simulated=record["simulated"], cached=True)
         else:
-            resp, calls = request_model(client, system, user, max_out, budget, ledger)
+            with scope(**attribution):
+                resp, calls = request_model(client, system, user, max_out, budget, ledger)
+            attempt["usage_event_id"] = resp.usage_event_id
             attempt["model_calls"] = calls
             record["simulated"] = resp.simulated
             attempt["usage_known"] = resp.usage_known
@@ -380,7 +392,7 @@ def run_shadow(claim, security, docs, extractions, *, production_status: str,
                 continue
             model_text = resp.text
             if cache:
-                cache.put(key, {"text": model_text}, model_id=record["model_id"],
+                cache.put(key, {"text": model_text, "usage_event_id": resp.usage_event_id}, model_id=record["model_id"],
                           simulated=resp.simulated)
         attempt["model_output_chars"] = len(model_text)
         if reference_mode:

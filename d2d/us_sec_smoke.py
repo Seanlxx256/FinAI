@@ -57,6 +57,7 @@ def run_sec_smoke(root, client=None):
                                      max_output_tokens=_MAX_OUTPUT_TOKENS))
         prepared = prepare_reference_input(doc, security, parsed_tables)
         shadow = run_shadow(claim, security, [doc], [(doc, baseline)], production_status="unscored",
+                            usage_task="sec-shadow-smoke",
                             client=client if client is not None else UnavailableClient("offline_mode"),
                             enabled=True, budget=budget, priority_ids={doc.doc_id}, extraction_only=True,
                             max_output_tokens=_MAX_OUTPUT_TOKENS, reference_inputs={doc.doc_id: prepared})

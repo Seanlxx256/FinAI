@@ -101,6 +101,7 @@ def run_variant(root: Path, cases: list[dict], variant: str, out_dir: Path,
             audit_sample = payload["status"] == "VERIFIED" and c.get("category") == "normal" and sample_bucket == 0
             shadow = run_shadow(claim, res.security, res.documents,
                                 rule_extractions(res),
+                                usage_task="hybrid-eval", usage_task_id=f"{out_dir.parent.name}/{variant}/{claim.case_id}",
                                 production_status=payload["status"],
                                 client=client, budget=budget, cache=cache,
                                 ledger=ledger, enabled=True, priority_ids=ambiguity_ids, audit_sample=audit_sample)

@@ -111,8 +111,8 @@ class ClientRegression(unittest.TestCase):
         response.__enter__.return_value.read.return_value = json.dumps(payload).encode()
         opener = MagicMock()
         opener.open.return_value = response
-        with patch('d2d.ai.client.urllib.request.build_opener', return_value=opener) as build:
-            result = EnvHttpClient('https://api.openai.com/test', 'DUMMY', 'test').complete(
+        with tempfile.TemporaryDirectory() as tmp, patch('d2d.ai.client.urllib.request.build_opener', return_value=opener) as build:
+            result = EnvHttpClient('https://api.openai.com/test', 'DUMMY', 'test', usage_db=Path(tmp)/'usage.db').complete(
                 system='s', user='u', max_output_tokens=10, timeout=1)
         self.assertTrue(any(isinstance(h, NoRedirect) for h in build.call_args.args))
         return result

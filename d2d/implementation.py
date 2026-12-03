@@ -8,7 +8,7 @@ from pathlib import Path
 # routing, the final decision or the interpretation of its audit record.
 _FILES = (
     "../cli.py","ai/__init__.py","ai/budget.py","ai/chunks.py","ai/dividend_terms.py",
-    "ai/references.py","ai/schema.py","ai/shadow.py","ai/shared_client.py",
+    "ai/references.py","ai/schema.py","ai/shadow.py","ai/shared_client.py","ai/client.py","ai/usage.py",
     "content/decode.py","content/parse.py","content/pdf.py","content/quality.py","content/tables.py",
     "contract.py","coordinator.py","extract.py","net.py","provenance.py","publication.py",
     "review_policy.py","robots.py","router.py","snapshots.py","sources/issuer.py","sources/sec.py",

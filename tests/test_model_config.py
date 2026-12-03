@@ -18,6 +18,13 @@ _SETTINGS = {ENV_ENDPOINT: "https://api.openai.com/v1/chat/completions",
 
 
 class ModelConfigurationTest(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        env = patch.dict("os.environ", {"CA_EVIDENCE_MODEL_USAGE_DB": str(Path(directory.name) / "usage.db")})
+        env.start()
+        self.addCleanup(env.stop)
+
     def test_private_file_loads_with_environment_override_and_no_secret_in_status(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / ".env.ca-evidence"

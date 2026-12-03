@@ -67,6 +67,29 @@ class USBatchTests(unittest.TestCase):
         self.assertEqual(summary["model_budget"]["reserved_or_spent_calls"], 2)
         self.assertEqual(summary["model_budget"]["reserved_or_spent_tokens"], sum(summary["simulated_usage"].values()))
 
+    def test_live_client_attributes_one_document_to_both_batch_tickers(self):
+        from d2d.ai.client import EnvHttpClient, ModelResponse
+        from d2d.ai.usage import report
+        ledger = self.root / "usage.sqlite"
+        client = EnvHttpClient("https://api.openai.com/v1/chat/completions", "dummy", "gpt-4.1-mini", usage_db=ledger)
+        primary = self.snapshot("first", "0.50")
+        mirror = self.snapshot("mirror", "0.50", write=False)
+        manifest = {"mode": "replay", "start": "2026-06-01", "end": "2026-06-30",
+                    "securities": [{"ticker": ticker, "sec": {"status": "examined"}, "candidates": [source]}
+                                   for ticker, source in [("AAA", primary), ("BBB", mirror)]]}
+        us_batch.initialize(self.db, ["AAA", "BBB"], manifest["start"], manifest["end"], [self.cache],
+                            manifests=[manifest], live_model_id=client.model_id)
+        response = ModelResponse(text="{}", model_id=client.model_id, finish_reason="stop",
+                                 usage_known=True, input_tokens=45, output_tokens=3)
+        with patch.object(client, "_send", return_value=response) as send:
+            us_batch.run(self.db, total_model_calls=2, total_model_tokens=10000, model_client=client)
+            us_batch.run(self.db, model_client=client)
+            send.assert_called_once()
+        item, = report(ledger, group="events")["rows"]
+        self.assertEqual((item["task"], item["task_id"], item["tickers"], item["document_id"]),
+                         ("us-batch", str(self.db.resolve()), ["AAA", "BBB"], primary["sha256"]))
+        self.assertEqual(item["id"], response.usage_event_id)
+
     def test_interrupted_request_retains_reservation_without_resend(self):
         self.initialize([self.snapshot("first", "0.50")], [])
         with patch.object(us_batch, "_fixture_model", side_effect=KeyboardInterrupt):

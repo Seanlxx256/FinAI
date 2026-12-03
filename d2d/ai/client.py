@@ -15,10 +15,12 @@ the run.
 
 from __future__ import annotations
 
+import io
 import json
 import os
 import socket
 import ssl
+import sqlite3
 import subprocess
 import sys
 import time
@@ -28,6 +30,7 @@ import http.client
 from dataclasses import dataclass, field
 from pathlib import Path
 from ..transport import verified_tls_context as model_tls_context
+from .usage import UsageStore, read_prices, request_hash
 
 ENV_ENDPOINT = "CA_EVIDENCE_MODEL_ENDPOINT"
 ENV_API_KEY = "CA_EVIDENCE_MODEL_API_KEY"
@@ -74,7 +77,7 @@ def _macos_post(endpoint, api_key, body, timeout):
         raise ValueError("invalid provider response")
     code = int(status)
     if not 200 <= code < 300:
-        raise urllib.error.HTTPError(endpoint, code, "model request rejected", None, None)
+        raise urllib.error.HTTPError(endpoint, code, "model request rejected", None, io.BytesIO(raw))
     return raw
 
 
@@ -175,6 +178,11 @@ class ModelResponse:
     cached: bool = False
     retryable: bool = False
     error_kind: str = ""
+    cached_input_tokens: int | None = None
+    service_tier: str = ""
+    usage_event_id: str | None = None
+    input_reported: bool = False
+    output_reported: bool = False
 
     @property
     def ok(self) -> bool:
@@ -243,7 +251,7 @@ class EnvHttpClient:
 
     def __init__(self, endpoint: str, api_key: str, model_id: str,
                  allowed_hosts: tuple[str, ...] = DEFAULT_ALLOWED_HOSTS, *, profile: str = "chat",
-                 transport: str = "python"):
+                 transport: str = "python", usage_db=None, prices=None):
         from urllib.parse import urlsplit
         parts = urlsplit(endpoint)
         if parts.scheme != "https":
@@ -261,6 +269,7 @@ class EnvHttpClient:
                                       or not Path(_SYSTEM_CURL).is_file()):
             raise ValueError("unsupported model transport")
         self.transport = transport
+        self.usage_store = UsageStore(parts.hostname, model_id, usage_db, prices)
         self.endpoint = endpoint
         self.model_id = model_id
         self._key = api_key
@@ -283,6 +292,32 @@ class EnvHttpClient:
 
     def complete(self, *, system: str, user: str, max_output_tokens: int,
                  timeout: float) -> ModelResponse:
+        estimate = estimate_tokens(system + user)
+        fingerprint = request_hash(self.model_id, self.profile, system, user, max_output_tokens)
+        try:
+            try:
+                prices = read_prices(self.usage_store.prices)
+            except (ValueError, KeyError, TypeError, OSError):
+                reason = "invalid_price_table"
+                event = self.usage_store.start(fingerprint, state="suppressed", reason=reason)
+                return ModelResponse(skipped=True, error=reason, error_kind=reason, model_id=self.model_id,
+                                     usage_event_id=event)
+            event = self.usage_store.start(fingerprint, input_estimate=estimate, output_limit=max_output_tokens)
+        except (OSError, sqlite3.Error):
+            return ModelResponse(skipped=True, error="usage_ledger_unavailable", error_kind="usage_ledger_unavailable",
+                                 model_id=self.model_id)
+        try:
+            response = self._send(system, user, max_output_tokens, timeout)
+        except Exception:
+            # No exception body or provider content belongs in the usage database.
+            self.usage_store.finish(event, ModelResponse(error="transport failed", error_kind="client_exception",
+                                                         model_id=self.model_id), estimate, prices)
+            raise
+        response.usage_event_id = event
+        self.usage_store.finish(event, response, estimate, prices)
+        return response
+
+    def _send(self, system, user, max_output_tokens, timeout):
         request = {"model": self.model_id,
                    "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
         if self.profile == "completion_tokens":
@@ -309,36 +344,59 @@ class EnvHttpClient:
             if time.monotonic() - t0 > timeout:
                 raise TimeoutError("model response deadline exceeded")
         except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
+            latency = int((time.monotonic() - t0) * 1000)
+            response = ModelResponse(model_id=self.model_id, latency_ms=latency)
             if isinstance(exc, urllib.error.HTTPError):
-                exc.close()
-            return ModelResponse(error=redact(f"{type(exc).__name__}: {exc}", self._secrets),
-                                 error_kind=_request_error(exc),
-                                 latency_ms=int((time.monotonic() - t0) * 1000),
-                                 model_id=self.model_id,
-                                 retryable=(exc.code in (429, 500, 502, 503, 504)
-                                            if isinstance(exc, urllib.error.HTTPError)
-                                            else isinstance(exc, (urllib.error.URLError, TimeoutError))))
+                try:
+                    if time.monotonic() - t0 < timeout:
+                        raw_error = exc.read(_MAX_RESPONSE_BYTES + 1)
+                        if len(raw_error) <= _MAX_RESPONSE_BYTES:
+                            response = self._provider_usage(json.loads(raw_error), latency)
+                except (OSError, ValueError, KeyError, TypeError, http.client.HTTPException):
+                    pass
+                finally:
+                    exc.close()
+            response.error = redact(f"{type(exc).__name__}: {exc}", self._secrets)
+            response.error_kind = _request_error(exc)
+            response.retryable = (exc.code in (429, 500, 502, 503, 504) if isinstance(exc, urllib.error.HTTPError)
+                                  else isinstance(exc, (urllib.error.URLError, TimeoutError)))
+            return response
         latency = int((time.monotonic() - t0) * 1000)
         try:
-            if not isinstance(payload, dict):
-                raise TypeError("provider payload must be an object")
-            usage = payload.get("usage")
-            if usage is None:
-                usage = {}
+            response = self._provider_usage(payload, latency)
+        except (KeyError, TypeError, ValueError):
+            return ModelResponse(error="invalid_provider_response", error_kind="invalid_provider_response",
+                                 latency_ms=latency, model_id=self.model_id)
+        try:
             text = payload["choices"][0]["message"]["content"]
             finish = payload["choices"][0].get("finish_reason", "")
-            if not isinstance(text, str) or not isinstance(finish, str) or not isinstance(usage, dict):
-                raise TypeError("invalid provider field type")
-            known = "prompt_tokens" in usage and "completion_tokens" in usage
-            for k in ("prompt_tokens", "completion_tokens"):
-                if k in usage and (type(usage[k]) is not int or usage[k] < 0):
-                    raise ValueError("invalid provider token count")
-        except (KeyError, IndexError, TypeError, ValueError):
-            return ModelResponse(error="invalid_provider_response",
-                                 error_kind="invalid_provider_response",
-                                 latency_ms=latency, model_id=self.model_id)
-        return ModelResponse(
-            text=text, input_tokens=int(usage.get("prompt_tokens", 0)),
-            output_tokens=int(usage.get("completion_tokens", 0)),
-            usage_known=known, latency_ms=latency, finish_reason=finish,
-            model_id=payload.get("model", self.model_id))
+            if not isinstance(text, str) or not isinstance(finish, str):
+                raise TypeError("invalid provider content")
+            response.text, response.finish_reason = text, finish
+        except (KeyError, IndexError, TypeError):
+            response.error = response.error_kind = "invalid_provider_response"
+        return response
+
+    def _provider_usage(self, payload, latency):
+        if not isinstance(payload, dict):
+            raise TypeError("provider payload must be an object")
+        usage = payload.get("usage")
+        if usage is None:
+            usage = {}
+        if not isinstance(usage, dict):
+            raise TypeError("invalid provider usage")
+        for key in ("prompt_tokens", "completion_tokens"):
+            if key in usage and (type(usage[key]) is not int or usage[key] < 0):
+                raise ValueError("invalid provider token count")
+        details = usage.get("prompt_tokens_details") or {}
+        cached = details.get("cached_tokens") if isinstance(details, dict) else None
+        if cached is not None and (type(cached) is not int or not 0 <= cached <= usage.get("prompt_tokens", 0)):
+            raise ValueError("invalid cached token count")
+        model = payload.get("model", self.model_id)
+        tier = payload.get("service_tier") or "default"
+        if not isinstance(model, str) or not isinstance(tier, str):
+            raise ValueError("invalid model or service tier")
+        return ModelResponse(input_tokens=usage.get("prompt_tokens", 0), output_tokens=usage.get("completion_tokens", 0),
+                             usage_known="prompt_tokens" in usage and "completion_tokens" in usage,
+                             latency_ms=latency, cached_input_tokens=cached, input_reported="prompt_tokens" in usage,
+                             output_reported="completion_tokens" in usage, service_tier=tier, model_id=model)

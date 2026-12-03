@@ -135,6 +135,7 @@ def _model_usage(shadow):
 
 def _run_arm(claim, security, doc, baseline, client, *, prepared=None):
     shadow = run_shadow(claim, security, [doc], [(doc, baseline)], production_status="unscored",
+                        usage_task="pilot-reference" if prepared is not None else "pilot-legacy",
                         client=client, budget=Budget(BudgetConfig(max_ai_calls=1, max_retries=0, max_requests=1)),
                         enabled=True, priority_ids={doc.doc_id}, extraction_only=True,
                         reference_inputs={doc.doc_id: prepared} if prepared is not None else None)

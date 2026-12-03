@@ -505,11 +505,15 @@ python3 cli.py hybrid-baseline --run-id r0-20261201  # P0 baseline, taxonomy, re
 python3 cli.py hybrid-eval --run-id <new-run-id>     # document and model offline; add --live-model for provider calls
 python3 cli.py optimize-shadow runs/hybrid/r0-20261201/H1/ai_shadow.json
 python3 cli.py model-check --model-env .env.ca-evidence     # offline settings check
+python3 cli.py model-usage --group day                     # project-wide model usage and estimated USD
+python3 cli.py model-usage --group ticker                  # tokens and cost attributed to each stock
+python3 cli.py model-usage --group events --ticker AAPL    # individual attempts, failures, retries and cache hits
 python3 cli.py sec-shadow-smoke                      # offline SEC preview; live via tools/check_model.zsh --sec-shadow
 python3 tools/build_dashboard.py                     # rebuild the self-contained dashboard
 ```
 
 See [US dividend feed intake](docs/us-dividend-intake.md) for the SQLite import, reconciliation and retention workflow.
+The [model usage guide](docs/us-dividend-intake.md#model-usage-accounting) explains daily totals, unknown charges and shared-document allocation.
 
 `review --import` rejects an empty note, an illegal verdict, an unknown case id,
 and any `constructed` case ("fix the construction instead"). It writes only when

@@ -610,6 +610,7 @@ def cmd_run(args):
         sampling = success_sample(key, res.status.value) if operational else None
         priority.extend(p["doc_id"] for p in policies)
         shadow = run_shadow(claim, res.security, res.documents, rule_extractions(res),
+                            usage_task="monitor-claim" if getattr(args, "monitor_root", None) else "claim-review",
                             production_status=res.status.value, client=client, priority_ids=priority,
                             enabled=client is not None, audit_sample=not operational or sampling["selected"])
         shadow["routing_policies"] = policies
@@ -1198,6 +1199,18 @@ def cmd_model_check(args):
         raise SystemExit(1)
 
 
+def cmd_model_usage(args):
+    from zoneinfo import ZoneInfoNotFoundError
+    from d2d.ai.usage import db_path, report
+    try:
+        result = report(args.db or db_path(), group=args.group, day=args.day, ticker=args.ticker,
+                        task=args.task, task_id=args.task_id, operation=args.operation, event_id=args.event,
+                        timezone_name=args.timezone, limit=args.limit)
+    except (ValueError, ZoneInfoNotFoundError) as exc:
+        raise SystemExit(f"model-usage: {exc}") from exc
+    print(to_json(result))
+
+
 def cmd_sec_shadow_smoke(args):
     from d2d.ai.config import configure
     from d2d.us_sec_smoke import run_sec_smoke
@@ -1445,6 +1458,19 @@ def main():
     p.add_argument("--model-env", type=Path, help="private CA Evidence model settings file")
     p.add_argument("--live", action="store_true", help="send one neutral JSON probe to the model")
     p.set_defaults(fn=cmd_model_check)
+
+    p = sub.add_parser("model-usage", help="inspect LLM attempts, cache hits, tokens and estimated USD")
+    p.add_argument("--db", type=Path, help="usage database (default: project-wide local ledger)")
+    p.add_argument("--group", choices=("day", "ticker", "day-ticker", "events"), default="day")
+    p.add_argument("--day", help="local calendar date in YYYY-MM-DD format")
+    p.add_argument("--timezone", default="Asia/Shanghai", help="IANA timezone for day boundaries")
+    p.add_argument("--ticker", help="filter by associated ticker")
+    p.add_argument("--task", help="filter by task type")
+    p.add_argument("--task-id", help="filter by case, batch or experiment identifier")
+    p.add_argument("--event", help="filter by a usage event ID, including a cache origin or prior attempt")
+    p.add_argument("--operation", help="show a linked retry sequence")
+    p.add_argument("--limit", type=int, default=100, help="maximum detail rows, newest first")
+    p.set_defaults(fn=cmd_model_usage)
 
     p = sub.add_parser("sec-shadow-smoke", help="try bounded shadow extraction on two public SEC snapshots")
     p.add_argument("--model-env", type=Path, help="private CA Evidence model settings file")

@@ -168,18 +168,24 @@ def live_state(args, manifest_bytes):
 
 
 def run_model(prepared, digest, client, checkpoint, args):
+    from d2d.ai.usage import local_event, new_id, scope
     calls, save = checkpoint
     if digest in calls:
-        return calls[digest]
+        row = calls[digest]
+        reason = None if row["status"] in {"scored", "truncated", "invalid_output"} else "checkpoint_" + row["status"]
+        local_event(client, digest, "replay_checkpoint", origin=row.get("usage_event_id"), reason=reason)
+        return row
     estimate = estimate_tokens(prepared.system + prepared.user)
     reserved = estimate + _OUTPUT_LIMIT
     if len(calls) >= args.max_calls or sum(row["charge"] for row in calls.values()) + reserved > args.token_budget:
         return {"status": "deferred_by_budget"}
-    calls[digest] = {"status": "in_flight", "charge": reserved}
+    origin = new_id()
+    calls[digest] = {"status": "in_flight", "charge": reserved, "usage_event_id": origin}
     save()
-    response = client.complete(system=prepared.system, user=prepared.user,
-                               max_output_tokens=_OUTPUT_LIMIT, timeout=20)
-    result = {"status": "failed", "charge": reserved}
+    with scope(event_id=origin):
+        response = client.complete(system=prepared.system, user=prepared.user,
+                                   max_output_tokens=_OUTPUT_LIMIT, timeout=20)
+    result = {"status": "failed", "charge": reserved, "usage_event_id": response.usage_event_id}
     if response.skipped:
         result.update(status="skipped", charge=0)
     else:
@@ -274,7 +280,10 @@ def evaluate(args):
                       "risk_oracle": score(case, merge(rules, ideal) if route else rules)}
             model = {"status": "offline" if prepared.sources else "no_sources"}
             if client is not None and prepared.sources:
-                model = run_model(prepared, case["input"]["sha256"], client, checkpoint, args)
+                from d2d.ai.usage import scope
+                with scope(task="us-batch-recall", task_id=args.output.stem, tickers=(case["ticker"],),
+                           document_id=case["input"]["sha256"]):
+                    model = run_model(prepared, case["input"]["sha256"], client, checkpoint, args)
             if client is not None:
                 if model["status"] in {"scored", "no_sources"}:
                     scores["full_ai"] = score(case, model.get("candidates", []))

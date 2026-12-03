@@ -16,6 +16,7 @@ from . import batch_audit
 from .ai import CHUNK_SELECTION_VERSION
 from .ai.chunks import select_chunks
 from .ai.client import FixtureClient, estimate_tokens
+from .ai.usage import scope
 from .ai.references import (REFERENCE_PROMPT_VERSION, REFERENCE_SCHEMA_VERSION,
                             ReferenceInput, build_reference_prompt, resolve_reference_output,
                             rule_reference_reviews)
@@ -487,12 +488,13 @@ def _live_model(bundle, client, timeout):
         valid, errors, events = False, ["incomplete_model_response"], []
     else:
         valid, errors, events = resolve_reference_output(response.text, sources)
-    return {"model_id": response.model_id, "usage_basis": "cached" if response.cached else "reported" if response.usage_known else "reserved",
+    return {"model_id": response.model_id, "usage_event_id": response.usage_event_id,
+            "usage_basis": "cached" if response.cached else "reported" if response.usage_known else "reserved",
             "input_tokens": response.input_tokens, "output_tokens": response.output_tokens,
             "schema_ok": valid, "errors": errors, "events": events}
 
 
-def _run_one_model(db, limits, deadline, client=None):
+def _run_one_model(db, limits, deadline, client=None, *, task_id=None):
     spent = db.execute("SELECT count(*),coalesce(sum(charge),0) FROM model WHERE status!='pending'").fetchone()
     if spent[0] >= limits[0]:
         return "model_call_budget" if db.execute(
@@ -518,7 +520,13 @@ def _run_one_model(db, limits, deadline, client=None):
                            prompt_sha256=batch_audit.digest(bundle), provider=client.model_id if client else "fixture")
     try:
         timeout = max(0, deadline - time.monotonic())
-        result = _live_model(bundle, client, timeout) if client else _fixture_model(bundle, timeout)
+        if client:
+            symbols = [r[0] for r in db.execute("SELECT DISTINCT ticker FROM occurrence WHERE digest=?",
+                                                (row["digest"],))]
+            with scope(task="us-batch", task_id=task_id, document_id=row["digest"], tickers=symbols):
+                result = _live_model(bundle, client, timeout)
+        else:
+            result = _fixture_model(bundle, timeout)
     except OSError as exc:
         with db:
             db.execute("UPDATE model SET status='uncertain',prepared=NULL WHERE digest=?", (row["digest"],))
@@ -629,7 +637,7 @@ def run(path, *, max_jobs=30, max_seconds=30, total_model_calls=None,
                                     round((time.monotonic() - started) * 1000), live=bool(live_id))
                 done["document"] += 1
                 continue
-            reason = _run_one_model(db, limits, deadline, model_client) if model_client else _run_one_model(db, limits, deadline)
+            reason = _run_one_model(db, limits, deadline, model_client, task_id=str(Path(path).resolve()))
             if reason != "worked":
                 break
             done["model"] += 1
