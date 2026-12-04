@@ -5,7 +5,8 @@ import fcntl
 import hashlib
 import json
 from pathlib import Path
-from run_independent_discovery import ROOT,_work,reference_data,save
+from run_independent_discovery import ROOT,RESEARCH_LIMITS,_work,reference_data,save
+from d2d.ai.config import configure
 from d2d.ai.local_client import LocalResearchClient
 from d2d.discovery_isolation import isolated_inputs
 from d2d.snapshots import atomic_write,pinned_pair,preserve,url_base
@@ -40,19 +41,37 @@ def stage(sources,out):
                             conflict_policy='first supplied sealed corpus wins for a given URL'))
 def main(a):
     if a.start>a.end or min(a.max_model_calls,a.max_model_tokens)<0:raise ValueError('invalid window or budget')
+    expected=getattr(a,'openai_model',None)
+    if expected:
+        if a.local_model or a.research_policy!='agent':raise ValueError('OpenAI replay requires the agent policy and one provider')
+        model,cfg=configure(getattr(a,'model_env',None) or ROOT/'.env.ca-evidence')
+        if not model or model.model_id!=expected or cfg.get('endpoint_host')!='api.openai.com':
+            raise ValueError('the required OpenAI model is unavailable or differs from the configured model')
+        a.expected_model=expected
+    else:
+        model=LocalResearchClient(a.local_model) if a.local_model else None
+        cfg={'configuration':'ready_local' if model else 'disabled'}
     root=a.out.resolve();root.mkdir(parents=True,exist_ok=False)
     with (root/'worker.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         a.raw_replay_sha256=stage(a.source,root)
-        model=LocalResearchClient(a.local_model) if a.local_model else None
         with isolated_inputs(ROOT,root,model.usage_store.path if model else None):
             ids,homes=reference_data(a.symbols.read_text().split(),None)
-            _work(a,model,{'configuration':'ready_local' if model else 'disabled'},ids,homes,root,False)
+            _work(a,model,cfg,ids,homes,root,False)
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for k in ('out','symbols'):p.add_argument('--'+k,type=Path,required=True)
     p.add_argument('--source',type=Path,action='append',required=True)
     for k in ('start','end'):p.add_argument('--'+k,type=date.fromisoformat,required=True)
     p.add_argument('--local-model');p.add_argument('--research-policy',choices=('baseline','rules','agent'),default='agent')
+    p.add_argument('--openai-model',help='explicit model for a paid replay of frozen source pages')
+    p.add_argument('--model-env',type=Path)
+    p.add_argument('--search-index',choices=('issuer','gdelt'),default='issuer')
+    p.add_argument('--planning-trigger',choices=('evidence','menu'),default='evidence')
+    p.add_argument('--planner-max-calls',type=int)
+    p.add_argument('--planner-max-tokens',type=int)
+    p.add_argument('--max-research-actions',type=int,default=RESEARCH_LIMITS['max_actions'])
+    p.add_argument('--max-research-seconds',type=int,default=RESEARCH_LIMITS['max_seconds'])
+    p.add_argument('--research-rounds',type=int,default=1)
     p.add_argument('--max-model-calls',type=int,default=24);p.add_argument('--max-model-tokens',type=int,default=90000)
     main(p.parse_args())

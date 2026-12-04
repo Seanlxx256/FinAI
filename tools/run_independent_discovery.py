@@ -6,8 +6,10 @@ from zoneinfo import ZoneInfo
 import hashlib
 import fcntl
 import sqlite3
+import time
 from contextlib import closing
 import json
+import os
 from pathlib import Path
 import re
 import sys
@@ -17,15 +19,17 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from d2d import us_batch, batch_audit
 from d2d.research_agent import investigate, LIMITS as RESEARCH_LIMITS
-from d2d.research_resolution import build_cases,publish_research_states
+from d2d.research_resolution import build_cases,publish_research_states,review_work
 from d2d.ai.shared_client import SharedClient,cumulative_allowance
 from d2d.ai.local_client import LocalResearchClient
 from d2d.ai.config import configure
 from d2d.discovery_isolation import isolated_inputs
+from d2d.disclosure_search import BRAVE_HOST, brave_opener
 from d2d.implementation import fingerprint
 from d2d.net import Fetcher, Recorder
 from d2d.snapshots import atomic_write
 from d2d.us_discovery import discover
+from d2d.disclosure_evidence import collect_listing_source
 from d2d.us_review import enqueue_discovery, setup
 from d2d.us_store import connect
 
@@ -47,7 +51,7 @@ def reference_data(symbols_path, registry):
     identities, archives = registry/'watchlist.json', registry/'ir.json'
     ciks = json.loads(identities.read_bytes())['issuers'] if identities.exists() else {}
     ciks=builtin|ciks
-    homes = builtin_homes|(json.loads(archives.read_bytes()) if archives.exists() else {})
+    homes=builtin_homes|(json.loads(archives.read_bytes()) if archives.exists() else {})
     ids, entry = {}, {}
     for t in symbols:
         url = homes.get(t,{}).get('ir_home')
@@ -83,12 +87,25 @@ def run(a):
         private = ROOT/'.env.ca-evidence'
         model, cfg = configure(a.model_env or (private if private.is_file() else None))
         if a.model == 'required' and not model: raise ValueError('model configuration incomplete')
+    expected=getattr(a,'expected_model',None)
+    if expected and (not model or model.model_id!=expected or cfg.get('endpoint_host')!='api.openai.com'):
+        raise ValueError('the required OpenAI model is unavailable or differs from the configured model')
     ledger = model.usage_store.path if model else None
     with isolated_inputs(ROOT, a.out, ledger):
         return _capture(a, model, cfg)
 
 def _capture(a, model, cfg):
     ids, entry = reference_data(a.symbols, a.registry)
+    web_search = getattr(a, 'web_search', 'off')
+    web_opener = None
+    if web_search == 'brave':
+        if getattr(a, 'research_policy', 'agent') == 'baseline':
+            raise ValueError('Brave Search requires an active research policy')
+        if not getattr(a, 'raw_replay_sha256', None):
+            key = os.environ.get('BRAVE_SEARCH_API_KEY', '').strip()
+            if not key:
+                raise ValueError('set BRAVE_SEARCH_API_KEY before enabling Brave Search')
+            web_opener = brave_opener(key)
     root = a.out.resolve()
     resume=getattr(a,'resume',False)
     root.mkdir(parents=True, exist_ok=resume)
@@ -96,9 +113,9 @@ def _capture(a, model, cfg):
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         if resume and not (root/'protocol.json').is_file() and any(x.name!='worker.lock' for x in root.iterdir()):
             raise ValueError('cannot resume a directory without an original protocol')
-        return _work(a,model,cfg,ids,entry,root,resume)
+        return _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener)
 
-def _work(a,model,cfg,ids,entry,root,resume):
+def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
     start = datetime.now(timezone.utc)
     cache = root/'snapshots'
     corpus=getattr(a,'raw_replay_sha256',None)
@@ -115,19 +132,43 @@ def _work(a,model,cfg,ids,entry,root,resume):
                     f.robots._apply(host,body,'not_a_policy' if state=='parsed' and not looks_like_policy(body,m.get('content_type')) else state)
         return f
     policy=getattr(a,'research_policy','agent')
+    planning_trigger=getattr(a,'planning_trigger','evidence')
+    research_rounds=getattr(a,'research_rounds',1)
+    if not 1<=research_rounds<=10:raise ValueError('research rounds must be in 1..10')
     max_calls=getattr(a,'max_model_calls',5);max_tokens=getattr(a,'max_model_tokens',24000)
     if min(max_calls,max_tokens)<0:raise ValueError('negative model budget')
+    planner_calls=getattr(a,'planner_max_calls',None)
+    planner_tokens=getattr(a,'planner_max_tokens',None)
+    if planner_calls is None:planner_calls=max_calls//2
+    if planner_tokens is None:planner_tokens=max_tokens//2
+    if not (0<=planner_calls<=max_calls and 0<=planner_tokens<=max_tokens):
+        raise ValueError('planner allowance must fit within the global budget')
+    if getattr(a,'expected_model',None) and (policy!='agent' or planner_calls>=max_calls or planner_tokens>=max_tokens):
+        raise ValueError('an expected live agent model requires a reserved document-review allowance')
     actions=getattr(a,'max_research_actions',RESEARCH_LIMITS['max_actions'])
-    limits={**RESEARCH_LIMITS,'max_actions':actions}
+    limits={**RESEARCH_LIMITS,'max_actions':actions,
+            'max_plans':getattr(a,'max_research_plans',RESEARCH_LIMITS['max_plans']),
+            'max_seconds':getattr(a,'max_research_seconds',RESEARCH_LIMITS['max_seconds'])}
+    if not (0<=actions<=20 and 0<=limits['max_plans']<=20 and 0<limits['max_seconds']<=300):
+        raise ValueError('research limits exceed the supported bounds')
+    discovery_limits={k:getattr(a,k,v) for k,v in LIMITS.items()}
+    if any(not 1<=v<=20 for v in discovery_limits.values()):
+        raise ValueError('discovery limits must be in 1..20')
     definition = dict(query=getattr(a,'query','window'),window=[str(a.start), str(a.end)], tickers=list(ids),
                     source_registry={t:[ids[t],entry[t].get('ir_home')] for t in ids},registry_sha256=batch_audit.digest(entry),
                     isolation_sha256=hashlib.sha256((ROOT/'d2d/discovery_isolation.py').read_bytes()).hexdigest(),
-                    limits=LIMITS,search_index=getattr(a,"search_index","issuer"),research_policy=policy,research_limits=limits,
+                    limits=discovery_limits,search_index=getattr(a,"search_index","issuer"),research_policy=policy,research_limits=limits,
+                    planning_trigger=planning_trigger,
+                    research_rounds=research_rounds,
                     planner_allocation='cumulative_per_security',model_configuration=cfg.get('configuration'),
+                    planner_calls_cap=planner_calls,planner_tokens_cap=planner_tokens,
+                    reserved_document_calls=max_calls-planner_calls,reserved_document_tokens=max_tokens-planner_tokens,
+                    expected_model=getattr(a,'expected_model',None),
                     live_model_id=model.model_id if model else None, model_calls_cap=max_calls, model_token_cap=max_tokens,
                     acquisition='frozen raw source replay' if corpus else 'fresh live official sources', implementation_sha256=fingerprint(),
                     runner_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
     if corpus:definition['raw_corpus_sha256']=corpus
+    if web_search!='off':definition['web_search']=web_search
     if resume and (root/'protocol.json').exists():
         sealed=json.loads((root/'protocol.json').read_bytes())
         if {k:v for k,v in sealed.items() if k!='started'}!=definition:raise ValueError('resume protocol mismatch')
@@ -145,10 +186,22 @@ def _work(a,model,cfg,ids,entry,root,resume):
     rec = Recorder('independent-us-discovery')
     sec = fetcher(allowed_hosts={'www.sec.gov','data.sec.gov'}, timeout=6,content_parse=True)
     index=fetcher(allowed_hosts={'api.gdeltproject.org'},timeout=6,content_parse=False) if getattr(a,'search_index','issuer')=='gdelt' else None
+    web=fetcher(allowed_hosts={BRAVE_HOST},timeout=6,opener=web_opener) if web_search=='brave' else None
+    publisher=fetcher(allowed_hosts={'www.nasdaq.com'},timeout=6,content_parse=True) if policy!='baseline' else None
     manifests = []
     with connect(root/'events.sqlite') as db:
         setup(db)
         for pos,t in enumerate(ids,1):  # serial SEC requests share the rate limiter and robots decisions
+            output=root/'issuers'/f'{t}.json'
+            if resume and output.with_suffix('.sha256').exists():
+                prior=output.read_bytes()
+                if hashlib.sha256(prior).hexdigest()!=output.with_suffix('.sha256').read_text().strip():
+                    raise RuntimeError('completed issuer manifest changed')
+                result=json.loads(prior)
+                enqueue_discovery(db,result)
+                manifests.append(result)
+                continue
+            capture_started=time.monotonic()
             home = entry[t].get('ir_home')
             ir = fetcher(allowed_hosts={urlsplit(home).hostname},timeout=6,content_parse=True) if home else None
             captures=root/'initial'/f'{t}.json'
@@ -163,7 +216,7 @@ def _work(a,model,cfg,ids,entry,root,resume):
                     if hashlib.sha256(data).hexdigest()!=captures.with_suffix('.sha256').read_text().strip():raise RuntimeError('initial capture modified')
                     result=json.loads(data)
                 else:
-                    result = discover(sec,[t],a.start,a.end,issuer_registry=entry,registered_ciks=ids,ir_fetcher=ir,**LIMITS)
+                    result = discover(sec,[t],a.start,a.end,issuer_registry=entry,registered_ciks=ids,ir_fetcher=ir,**discovery_limits)
             except (OSError,ValueError,KeyError,IndexError) as e:
                 from dataclasses import asdict
                 result = dict(start=str(a.start),end=str(a.end),securities=[dict(ticker=t,
@@ -175,28 +228,54 @@ def _work(a,model,cfg,ids,entry,root,resume):
             if not captures.exists() or not resume:
                 sha=save(captures,result);atomic_write(captures.with_suffix('.sha256'),(sha+'\n').encode())
             if policy!='baseline':
-                planner=SharedClient(root/'model-budget.sqlite',model,cumulative_allowance((max_calls*2+1)//3,pos,len(ids)),
-                                     cumulative_allowance(max_tokens*2//3,pos,len(ids))) if model else None
+                planner=SharedClient(root/'model-budget.sqlite',model,cumulative_allowance(planner_calls,pos,len(ids)),
+                                     cumulative_allowance(planner_tokens,pos,len(ids))) if model else None
                 fs={urlsplit(home).netloc:ir} if home else {}
                 for alt in entry[t].get('official_archives',[]):
                     host=urlsplit(alt).netloc
                     if host not in fs:fs[host]=fetcher(allowed_hosts={host},timeout=6,content_parse=True)
-                result=investigate(result,entry=entry[t],fetchers=fs,db_path=journal,mode=policy,model=planner,limits=limits,index_fetcher=index)
-            save(root/'issuers'/f'{t}.json',result)
+                seed=result
+                continuation=False
+                while True:
+                    result=investigate(seed,entry=entry[t],fetchers=fs,db_path=journal,mode=policy,model=planner,
+                                       limits=limits,index_fetcher=index,publisher_fetcher=publisher,evidence_cache=cache,
+                                       web_fetcher=web,planning_trigger=planning_trigger,continue_search=continuation)
+                    checkpoint=result['securities'][0]['research_agent']
+                    if checkpoint['continuation']['state']!='ready' or checkpoint['rounds']>=research_rounds:
+                        break
+                    continuation=True
+                collect_listing_source(sec,result['securities'][0])
+            result['acquisition_elapsed_ms']=round(1000*(time.monotonic()-capture_started))
+            sha=save(output,result)
+            atomic_write(output.with_suffix('.sha256'),(sha+'\n').encode())
             enqueue_discovery(db,result)
             manifests.append(result)
+            if getattr(a,'progress',False):
+                print(json.dumps(dict(stage='issuer_captured',position=pos,total=len(ids),ticker=t,
+                                      candidate_documents=result['candidate_count'],
+                                      acquisition_elapsed_ms=result['acquisition_elapsed_ms'])),flush=True)
     batch = root/'research.sqlite'
     us_batch.initialize(batch,ids,str(a.start),str(a.end),[cache],manifests=manifests,
                         issuer_registry=root/'issuer-registry.json',live_model_id=model.model_id if model else None)
-    work = us_batch.run(batch,max_jobs=len(ids)+len(ids)*(LIMITS['max_filings']*LIMITS['max_docs']+LIMITS['max_ir_links'])+10,
-                        max_seconds=300,total_model_calls=max_calls if model else 0,total_model_tokens=max_tokens if model else 0,
-                        model_client=worker)
+    jobs=len(ids)+2*sum(m['candidate_count'] for m in manifests)+10
+    work=us_batch.run(batch,max_jobs=jobs,max_seconds=300,total_model_calls=max_calls if model else 0,
+                      total_model_tokens=max_tokens if model else 0,model_client=worker)
+    completed=Counter(work['jobs_completed'])
+    while work['stop_reason'] in ('time_limit','job_limit') and any(work['jobs_completed'].values()):
+        work=us_batch.run(batch,max_jobs=jobs,max_seconds=300,total_model_calls=max_calls if model else 0,
+                          total_model_tokens=max_tokens if model else 0,model_client=worker)
+        completed.update(work['jobs_completed'])
+    work['jobs_completed']=dict(completed)
     research = us_batch.report(batch)
     research_sha = save(root/'research.json',research)
     rows = [r['securities'][0] for r in manifests]
-    provisional=build_cases(rows,research,cache,[str(a.start),str(a.end)],model=worker)
-    with connect(root/'events.sqlite') as db:cases=publish_research_states(db,provisional)
+    timings={}
+    provisional=build_cases(rows,research,cache,[str(a.start),str(a.end)],model=worker,timings=timings)
+    with connect(root/'events.sqlite') as db:
+        cases=publish_research_states(db,provisional)
+        queue=review_work(db)
     case_sha=save(root/'case-results.json',cases)
+    queue_sha=save(root/'review-queue.json',queue)
     elapsed=(datetime.now(timezone.utc)-start).total_seconds()
     agents=[r['research_agent'] for r in rows if 'research_agent' in r]
     usage=worker.usage() if worker else []
@@ -205,11 +284,17 @@ def _work(a,model,cfg,ids,entry,root,resume):
                    new_candidate_documents=sum(r['added_candidates'] for r in agents),research_actions=sum(r['actions'] for r in agents),
                    planner_calls=sum(r['planner_calls'] for r in agents),model_selected_actions=sum(r['model_selections'] for r in agents),
                    shared_model_usage=usage,document_model_calls=research['real_model_calls'],tickers=len(ids),tickers_with_candidates=sum(bool(r['candidates']) for r in rows),
+                   planner_calls_cap=planner_calls, reserved_document_calls=max_calls-planner_calls,
+                   navigation_and_read_actions=dict(sum((Counter(x.get('actions_by_type',{})) for x in agents),Counter())),
+                   continuation=dict(Counter(x.get('continuation',{}).get('state','unknown') for x in agents)),
+                   attributed_release_leads=sum(len(r.get('attributed_release_leads',[])) for r in rows),
+                   review_queue=dict(Counter(item['kind'] for item in queue)),
                    candidates=sum(len(r['candidates']) for r in rows), review_leads=sum(len(r['review_leads']) for r in rows),
                    issuer_status=dict(Counter(r['ir']['status'] for r in rows)),wall_seconds=round(elapsed,2),
                    model_configuration=cfg['configuration'],real_model_calls=sum(u['calls'] for u in usage),
                    batch_outcomes=research['summary']['discovery_outcomes'],work_slice=work)
     digest = save(root/'predictions.json',dict(protocol_sha256=protocol_sha,research_sha256=research_sha,case_results_sha256=case_sha,
+                   review_queue_sha256=queue_sha,case_build_elapsed_ms=timings,
                    summary=summary,rows=[dict(ticker=r['ticker'],candidates=r['candidates'],
                    review_leads=r['review_leads'],evidence_log_sha256=hashlib.sha256((root/'issuers'/f"{r['ticker']}.json").read_bytes()).hexdigest()) for r in rows]))
     atomic_write(root/'predictions.sha256',(digest+'\n').encode())
@@ -227,11 +312,21 @@ if __name__=='__main__':
     p.add_argument('--out',type=Path,required=True)
     p.add_argument('--model',choices=('auto','required','off'),default='auto')
     p.add_argument('--model-env',type=Path)
+    p.add_argument('--expected-model',help='fail unless this exact OpenAI model is configured')
     p.add_argument('--search-index',choices=('issuer','gdelt'),default='issuer')
+    p.add_argument('--web-search',choices=('off','brave'),default='off',
+                   help='enable search fallback using BRAVE_SEARCH_API_KEY in the environment')
     p.add_argument('--local-model',help='explicit installed Ollama model tag; loopback only')
     p.add_argument('--research-policy',choices=('baseline','rules','agent'),default='agent')
+    p.add_argument('--planning-trigger',choices=('evidence','menu'),default='evidence')
     p.add_argument('--max-model-calls',type=int,default=5);p.add_argument('--max-model-tokens',type=int,default=24000)
+    p.add_argument('--planner-max-calls',type=int);p.add_argument('--planner-max-tokens',type=int)
     p.add_argument('--max-research-actions',type=int,default=RESEARCH_LIMITS['max_actions'])
+    p.add_argument('--max-research-seconds',type=int,default=RESEARCH_LIMITS['max_seconds'])
+    p.add_argument('--max-research-plans',type=int,default=RESEARCH_LIMITS['max_plans'])
+    for key,value in LIMITS.items():p.add_argument('--'+key.replace('_','-'),type=int,default=value)
+    p.add_argument('--progress',action='store_true')
+    p.add_argument('--research-rounds',type=int,default=3,help='run up to this many slices while untried permitted actions remain')
     p.add_argument('--resume',action='store_true')
     args=p.parse_args()
     if args.tickers:args.symbols=[t.strip().upper() for t in args.tickers]

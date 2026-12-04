@@ -381,16 +381,22 @@ class Fetcher:
     def _network(self, url: str) -> tuple[bytes | None, int | None, str, str]:
         # Per-host circuit breaker. One unresponsive host used to stall the whole
         # run: a warm pass sat for 14 minutes on an ESTABLISHED socket with no
-        # bytes arriving. After two timeouts a host is skipped for the rest of
-        # the run, which bounds the damage without abandoning the case.
+        # bytes arriving. Wait before probing again so a transient outage
+        # cannot prevent later securities from reaching the host.
         host = urlsplit(url).netloc
         if host in getattr(self, "_limited_hosts", set()):
             return None, 429, "", "rate limit still active for this collection"
         trips = getattr(self, "_host_timeouts", None)
         if trips is None:
             trips = self._host_timeouts = {}
+        reopen_at = getattr(self, "_host_probe_after", None)
+        if reopen_at is None:
+            reopen_at = self._host_probe_after = {}
         if trips.get(host, 0) >= 2:
-            return None, None, "", "host circuit open"
+            if time.monotonic() < reopen_at.get(host, float("inf")):
+                return None, None, "", "host circuit open"
+            # Permit only one half-open request. A failed probe restores cooldown.
+            trips[host] = 1
         retries = 2
         budget = getattr(self, "_timeout_override", None) or self.timeout
         for attempt in range(retries + 1):
@@ -404,8 +410,10 @@ class Fetcher:
                 open_url = self.opener or urllib.request.urlopen
                 with open_url(req, timeout=budget) as resp:
                     self._last_content_encoding = resp.headers.get("Content-Encoding", "")
-                    return (self._read_bounded(resp, budget), resp.status,
-                            resp.headers.get("Content-Type", ""), "")
+                    raw = self._read_bounded(resp, budget)
+                    trips.pop(host, None)
+                    reopen_at.pop(host, None)
+                    return raw, resp.status, resp.headers.get("Content-Type", ""), ""
             except urllib.error.HTTPError as e:
                 if e.code in (301,302,303,307,308):
                     location=public_location(url,e.headers.get('Location') if e.headers else None)
@@ -426,15 +434,14 @@ class Fetcher:
                     time.sleep(1.5 * (attempt + 1))
                     continue
                 return None, e.code, "", f"http {e.code}"
-            except TimeoutError:
-                trips[host] = trips.get(host, 0) + 1
-                # A timeout is transient, but retrying it multiplies wall-clock
-                # latency; bound it to a single retry, and none once the host
-                # has already shown it is not answering.
-                if attempt < 1 and trips[host] < 2:
-                    continue
-                return None, None, "", "timeout"
             except OSError as e:
+                if isinstance(e, TimeoutError) or isinstance(getattr(e,"reason",None), TimeoutError):
+                    trips[host] = trips.get(host, 0) + 1
+                    if trips[host] >= 2:
+                        reopen_at[host] = time.monotonic() + 45
+                    if attempt < 1 and trips[host] < 2:
+                        continue
+                    return None, None, "", "timeout"
                 if attempt < retries:
                     time.sleep(1.0)
                     continue

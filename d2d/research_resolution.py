@@ -13,6 +13,7 @@ from .ai.schema import _check_amount,_check_date
 from .textutil import date_window
 from .batch_audit import digest
 from .content.parse import parse_document
+from .disclosure_evidence import common_classes, currency_codes, verified_listing
 from .snapshots import pinned_pair
 from .us_store import _json, _now
 
@@ -22,6 +23,8 @@ CREATE TABLE IF NOT EXISTS research_case_version(case_id TEXT NOT NULL, revision
 CREATE TABLE IF NOT EXISTS research_case_current(case_id TEXT PRIMARY KEY,revision TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS research_human_hold(case_id TEXT NOT NULL, issue_id TEXT NOT NULL,
  reason TEXT NOT NULL,detail TEXT NOT NULL,state TEXT NOT NULL,PRIMARY KEY(case_id,issue_id));
+CREATE TABLE IF NOT EXISTS research_work_owner(
+ work_id TEXT PRIMARY KEY, owner TEXT NOT NULL, claimed_at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS research_transition(seq INTEGER PRIMARY KEY,case_id TEXT NOT NULL,
  previous TEXT,revision TEXT NOT NULL,created TEXT NOT NULL);
 CREATE INDEX IF NOT EXISTS research_transition_by_case ON research_transition(case_id,seq);
@@ -129,9 +132,13 @@ def grounded_rows(events,text):
     found=[]
     for e in events:
         fields={k:v for k,v in e.get('field_evidence',{}).items() if valid_span(text,v.get('quote'),v.get('span'))}
-        found.append(dict(component=e.get('component','unknown'),source=e.get('source',{}),fields=fields,
+        result=dict(component=e.get('component','unknown'),source=e.get('source',{}),fields=fields,
              issues=sorted(set(e.get('grounding_rejections',[]))|set(e.get('field_errors',{}).values())|
-                    ({'unanchored_field'} if len(fields)!=len(e.get('field_evidence',{})) else set()))))
+                    ({'unanchored_field'} if len(fields)!=len(e.get('field_evidence',{})) else set())))
+        security=e.get('class_scope') or {}
+        if valid_span(text,security.get('quote'),security.get('span')):
+            result['class_scope']=security
+        found.append(result)
     return found
 def _values(r):return {k:v['value'] for k,v in r['fields'].items()}
 def _sig(r):return _json(r.get('source',{}))
@@ -158,13 +165,78 @@ def compare(rule,model,*,review_completed=False):
             issues.add('rule_model_conflict')
     return issues
 
-def build_cases(rows,research,cache,window,*,model=None):
+
+def bind_listing(events,listing):
+    if not listing:
+        return
+    for event in events:
+        scope=event.get('class_scope')
+        if scope and listing['share_class'] in common_classes(scope['quote']):
+            event['security_listing']=listing
+            required={'multiple_common_classes_require_identity_binding','security_class_unresolved'}
+            event['issues']=[issue for issue in event['issues'] if issue not in required]
+
+
+def add_currency_evidence(items):
+    """Attach an exact official event's foreign-document evidence for review."""
+    terms = ('amount','record_date','pay_date')
+    for target in items:
+        target['issues']=[reason for reason in target['issues'] if reason!='official_currency_conflict']
+        for event in target['rule_events']:
+            event.pop('currency_conflict',None)
+            event.pop('currency_corroboration',None)
+            values=_values(event)
+            if ('currency' in values or event['component']=='unknown' or event['issues']
+                or not all(values.get(k) for k in terms)):
+                continue
+            matches={}
+            for doc in items:
+                if doc['sha256']==target['sha256'] or doc['publication_date']!=target['publication_date']:
+                    continue
+                if {'unmatched_document_identity','missing_or_changed_evidence'} & set(doc['issues']):
+                    continue
+                for candidate in doc['rule_events']:
+                    same_scope=('class_scope' not in event and 'class_scope' not in candidate or
+                                event.get('security_listing') and candidate.get('security_listing') and
+                                event['security_listing']['share_class']==candidate['security_listing']['share_class'])
+                    if not same_scope or candidate['issues'] or candidate['component']!=event['component']:
+                        continue
+                    other=_values(candidate)
+                    proof=candidate['fields'].get('currency')
+                    if (proof and currency_codes(proof['quote'])=={proof['value']} and
+                        all(term_equal(k,values[k],other.get(k)) for k in terms)):
+                        matches[(doc['sha256'],tuple(proof['span']))]=dict(url=doc['url'],sha256=doc['sha256'],
+                                                                         **proof)
+            codes={p['value'] for p in matches.values()}
+            if len(codes)==1:
+                event['currency_corroboration']=dict(value=next(iter(codes)),sources=list(matches.values()))
+            elif len(codes)>1:
+                event['currency_conflict']=list(matches.values())
+                target['issues']=sorted(set(target['issues'])|{'official_currency_conflict'})
+
+def missing_event_terms(event):
+    required={'amount','currency','pay_date','record_date'}
+    supported=set(event['fields'])
+    if event.get('currency_corroboration'):
+        supported.add('currency')
+    return required-supported
+
+def needs_context_review(issues, rule):
+    """Context review cannot resolve currency or assign a dividend component."""
+    if not issues:return False
+    task_has_only_currency_or_component=(issues<={'terms_incomplete','component_needs_review'}
+        and rule and all(missing_event_terms(event)<={'currency'} for event in rule))
+    return not task_has_only_currency_or_component
+
+def build_cases(rows,research,cache,window,*,model=None,timings=None):
     docs={d['digest']:d for d in research['documents']}
     models={d['digest']:d for d in research['model']}
     cases=[]
     for row in rows:
+        began=time.monotonic()
         t=row['ticker'];case_id=digest(['US','common-stock cash dividend',t,*window])
         pending=[];items=[]
+        listings={}
         for c in row['candidates']:
             sha,url=c['sha256'],c['url'];issues=set();risk=None
             try:text=pinned_text(cache,url,sha)
@@ -183,10 +255,28 @@ def build_cases(rows,research,cache,window,*,model=None):
                     issues.add('unanchored_discovery_proposal')
             reply=m.get('result') or {}
             ai=grounded_rows(reply.get('events',[]),text) if reply.get('schema_ok') else []
+            published=c['publication_date']
+            if row.get('listing_source') and any('class_scope' in event for event in rule+ai):
+                if published not in listings:
+                    listings[published]=verified_listing(cache,row['listing_source'],t,row.get('sec',{}).get('cik'),published)
+                bind_listing(rule+ai,listings[published])
             required=bool(result.get('model_route'))
+            review_completed=bool(reply.get('schema_ok') and not reply.get('errors') and ai)
+            if not required:
+                review_status="not_required"
+            elif review_completed:
+                review_status="completed"
+            elif m.get("status")=="uncertain":
+                review_status="provider_failed_or_uncertain"
+            elif m.get("status")=="done":
+                review_status="unusable_model_output"
+            elif m.get("status")=="pending":
+                review_status="pending_budget_or_execution"
+            else:
+                review_status="model_not_scheduled"
             issues.update(compare(rule,ai,review_completed=required and reply.get('schema_ok') is True))
             if any(r['issues'] for r in ai):issues.add('model_grounding_incomplete')
-            if required and (not reply.get('schema_ok') or reply.get('errors') or not ai):
+            if required and not review_completed:
                 issues.add('required_document_review_incomplete')
             if not rule:issues.add('no_grounded_rule_event')
             for r in rule:
@@ -194,7 +284,7 @@ def build_cases(rows,research,cache,window,*,model=None):
                 if not {'amount','currency','pay_date','record_date'}<=r['fields'].keys():issues.add('terms_incomplete')
             if required and reply.get('schema_ok') and rule and not any(
                 r['fields'] and not r['issues'] for r in ai):issues.add('model_grounding_incomplete')
-            if issues and text:
+            if text and needs_context_review(issues,rule):
                 risk=(proposal if proposal and 'unanchored_discovery_proposal' not in issues
                       else semantic_check(model,t,case_id,c,text))
                 if risk['status']=='grounded_proposal':
@@ -208,9 +298,34 @@ def build_cases(rows,research,cache,window,*,model=None):
                             f=r['fields'][k];a,b=f['span']
                             if max(a,risk['span'][0])<min(b,risk['span'][1]) and not term_equal(k,f['value'],terms[k]['value']):
                                 issues.add('rule_model_conflict')
-            for reason in sorted(issues):pending.append(dict(reason=reason,sha256=sha,url=url))
+                elif risk.get('called') or risk.get('reason') not in ('no_model','no_context'):
+                    issues.add('context_review_incomplete')
+            if (required and not rule and not result.get('unresolved_rules_by_publication_date',{}).get(published) and
+                    not any(f['field']=='distribution_amount' for f in c.get('field_suggestions',[])) and
+                    reply.get('schema_ok') is True and not reply.get('errors') and
+                    reply.get('events')==[] and risk and risk['status']=='grounded_proposal' and
+                    risk['kind']=='historical' and issues=={'no_grounded_rule_event','required_document_review_incomplete'}):
+                # A grounded historical recap can close this document review only.
+                issues.clear()
+                review_status='completed_historical'
             items.append(dict(url=url,sha256=sha,publication_date=c['publication_date'],rule_events=rule,model_events=ai,
-                              context_assessment=risk,issues=sorted(issues)))
+                              context_assessment=risk,issues=sorted(issues),
+                              document_review=dict(status=review_status,route=result.get('model_route'),
+                                                   receipt_id=reply.get('usage_event_id'))))
+        add_currency_evidence(items)
+        for item in items:
+            missing=sorted({term for event in item['rule_events'] for term in missing_event_terms(event)})
+            if item['rule_events']:
+                item['missing_terms']=missing
+                if not missing:
+                    item['issues']=[reason for reason in item['issues'] if reason!='terms_incomplete']
+            for reason in item['issues']:
+                if reason=='official_currency_conflict':
+                    digests={source['sha256'] for event in item['rule_events']
+                             for source in event.get('currency_conflict',[])}
+                    pending.append(dict(reason=reason,documents=sorted(digests|{item['sha256']})))
+                else:
+                    pending.append(dict(reason=reason,sha256=item['sha256'],url=item['url']))
         # Flag material discrepancies only for putatively identical components in distinct receipts.
         for i,one in enumerate(items):
             for two in items[i+1:]:
@@ -222,11 +337,17 @@ def build_cases(rows,research,cache,window,*,model=None):
                         if (a.get('record_date') and a.get('pay_date') and (a['record_date'],a['pay_date'])==(b.get('record_date'),b.get('pay_date')) and
                                 any(a[k]!=b[k] for k in {'amount','currency'}&a.keys()&b.keys())):
                             pending.append(dict(reason='official_terms_conflict',documents=[one['sha256'],two['sha256']]))
-        state='needs_evidence' if not items else 'human_review_required' if pending else 'awaiting_event_signoff'
+        active_items=[d for d in items if d['document_review']['status']!='completed_historical']
+        state='human_review_required' if pending else 'awaiting_event_signoff' if active_items else 'needs_evidence'
         cases.append(dict(ticker=t,case_id=case_id,window=list(window),state=state,scope_complete=False,
-            latest_known_candidate_publication=max((i['publication_date'] for i in items if i['publication_date']),default=None),
+            latest_known_candidate_publication=max((i['publication_date'] for i in active_items if i['publication_date']),default=None),
             official_verdict=None,documents=items,issues=pending,search_stop=row.get('research_agent',{}).get('stop','baseline'),
-            research_audit_head=row.get('research_agent',{}).get('audit_head')))
+            search_continuation=row.get('research_agent',{}).get('continuation'),
+            research_followup=row.get('research_agent',{}).get('remaining_evidence_need'),
+            research_audit_head=row.get('research_agent',{}).get('audit_head'),
+            attributed_release_leads=row.get('attributed_release_leads',[])))
+        if timings is not None:
+            timings[t]=round(1000*(time.monotonic()-began))
     return cases
 
 def save_case_revision(db,key,payload):
@@ -254,22 +375,32 @@ def publish_research_states(db,cases):
                            (key,digest(issue),issue['reason'],_json(issue),'open'))
             still={digest(issue) for issue in c['issues']}
             checked={d['sha256'] for d in c['documents'] if not d['issues']}
-            persistent={'rule_model_conflict','official_terms_conflict','model_found_event_missing_from_rules','model_omitted_rule_event'}
+            reviewed={d['sha256'] for d in c['documents'] if d.get('document_review',{}).get('status')
+                      in ('completed','completed_historical')}
+            terms_checked={d['sha256'] for d in c['documents'] if d.get('missing_terms')==[]}
+            context_checked={d['sha256'] for d in c['documents']
+                             if (d.get('context_assessment') or {}).get('status')=='grounded_proposal'}
+            persistent={'rule_model_conflict','official_terms_conflict','official_currency_conflict',
+                        'model_found_event_missing_from_rules','model_omitted_rule_event'}
             for old_id,reason,detail,state in db.execute("SELECT issue_id,reason,detail,state FROM research_human_hold WHERE case_id=?",(key,)).fetchall():
                 if state=='rechecked' and old_id in still:
                     db.execute("UPDATE research_human_hold SET state='open' WHERE case_id=? AND issue_id=?",(key,old_id))
-                if state=='open' and reason not in persistent and old_id not in still and json.loads(detail).get('sha256') in checked:
+                proof={'required_document_review_incomplete':reviewed,'terms_incomplete':terms_checked|checked,
+                       'context_review_incomplete':context_checked|checked}.get(reason,checked)
+                if state=='open' and reason not in persistent and old_id not in still and json.loads(detail).get('sha256') in proof:
                     db.execute("UPDATE research_human_hold SET state='rechecked' WHERE case_id=? AND issue_id=?",(key,old_id))
             holds=[r[0] for r in db.execute("SELECT issue_id FROM research_human_hold WHERE case_id=? AND state='open' ORDER BY issue_id",(key,))]
             c['open_review_ids']=holds
             if holds:c['state']='human_review_required'
             elif c['issues']:c['state']='independent_review_recorded'
-            elif c['documents']:
+            elif c['state']=='awaiting_event_signoff':
                 signed_docs=set()
                 for (detail,) in db.execute("SELECT detail FROM research_human_hold WHERE case_id=? AND state='closed'",(key,)):
                     item=json.loads(detail);signed_docs.update(item.get('documents',[]))
                     if item.get('sha256'):signed_docs.add(item['sha256'])
-                if {d['sha256'] for d in c['documents']}<=signed_docs:c['state']='independent_review_recorded'
+                active={d['sha256'] for d in c['documents']
+                        if d.get('document_review',{}).get('status')!='completed_historical'}
+                if active and active<=signed_docs:c['state']='independent_review_recorded'
             version=save_case_revision(db,key,c)
             published.append(dict(c,revision=version))
     return published
@@ -289,6 +420,97 @@ def current_cases(db,ticker=None):
         if digest(item)!=version:raise ValueError('research case version mismatch')
         if not ticker or item['ticker']==ticker.upper():out.append(dict(item,revision=version))
     return sorted(out,key=lambda c:(c['ticker'],c['window']))
+
+def _shared_review_key(case, reason, references):
+    if len(references)!=1 or reason not in ('terms_incomplete','component_needs_review'):
+        return None
+    doc=next((d for d in case['documents'] if d['sha256'] in references),None)
+    if not doc or len(doc.get('rule_events',[]))!=1:
+        return None
+    event=doc['rule_events'][0]
+    if set(event.get('issues',[]))-{'component_needs_review'}:
+        return None
+    fields=_values(event)
+    if not all(fields.get(k) for k in ('amount','record_date','pay_date')):
+        return None
+    if event.get('class_scope') and not event.get('security_listing'):
+        return None
+    return digest([case['case_id'],reason,doc['publication_date'],event['component'],
+                   (event.get('security_listing') or {}).get('share_class'),
+                   str(Decimal(str(fields['amount'])).normalize()),fields['record_date'],fields['pay_date'],
+                   fields.get('currency'),doc.get('missing_terms')])
+
+def review_work(db,ticker=None):
+    """List current source gaps and human holds with stable, claimable work identifiers."""
+    cases=current_cases(db,ticker)
+    if not cases:
+        return []
+    owners={}
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name='research_work_owner'").fetchone():
+        owners={key:dict(owner=owner,claimed_at=at)
+                for key,owner,at in db.execute("SELECT work_id,owner,claimed_at FROM research_work_owner")}
+    work=[]
+    for case in cases:
+        shared={}
+        key=case["case_id"]
+        base=dict(ticker=case["ticker"],window=case["window"],case_id=key,revision=case["revision"])
+        if case["state"]=="needs_evidence":
+            work_id=digest([key,"official_evidence"])
+            checkpoint=case.get("search_continuation") or {}
+            work.append(dict(base,work_id=work_id,kind="source_recovery",stop=case["search_stop"],
+                             continuation=checkpoint.get("state"),pending_actions=len(checkpoint.get("frontier",[])),
+                             attributed_release_leads=case.get("attributed_release_leads",[]),assignment=owners.get(work_id)))
+        for issue,reason,raw in db.execute("""SELECT issue_id,reason,detail FROM research_human_hold
+                                             WHERE case_id=? AND state='open' ORDER BY issue_id""",(key,)):
+            work_id=digest([key,issue])
+            detail=json.loads(raw)
+            refs=set(detail.get("documents",[]))|{detail.get("sha256")}
+            sources=[{k:d[k] for k in ("url","sha256","publication_date","document_review","missing_terms") if k in d}
+                     for d in case["documents"] if d["sha256"] in refs]
+            job=dict(base,work_id=work_id,issue_id=issue,kind="human_review",reason=reason,
+                     detail=detail,sources=sources,assignment=owners.get(work_id))
+            if (followup:=case.get('research_followup')) and followup.get('document') in refs:
+                job['research_followup']=followup
+            group=_shared_review_key(case,reason,refs) if work_id not in owners else None
+            if not group:
+                work.append(job)
+                continue
+            if group not in shared:
+                shared[group]=dict(job,work_id=group,issue_ids=[issue],assignment=owners.get(group))
+            else:
+                shared[group]['issue_ids'].append(issue)
+                shared[group]['sources'].extend(sources)
+                if job.get('research_followup'):
+                    shared[group]['research_followup']=job['research_followup']
+        work.extend(shared.values())
+        if case["state"]=="awaiting_event_signoff":
+            active=[d for d in case["documents"] if d.get('document_review',{}).get('status')!='completed_historical']
+            work_id=digest([key,"independent_signoff",sorted(d["sha256"] for d in active)])
+            work.append(dict(base,work_id=work_id,kind="independent_signoff",assignment=owners.get(work_id),
+                             sources=[{k:d[k] for k in ("url","sha256") if k in d} for d in active]))
+    return work
+
+
+def claim_review_work(db,work_id,owner,*,release=False):
+    if not owner or not owner.strip():
+        raise ValueError("an operator name is required")
+    db.executescript(SCHEMA)
+    with db:
+        db.execute("BEGIN IMMEDIATE")
+        work=next((item for item in review_work(db) if item["work_id"]==work_id),None)
+        if not work:
+            raise ValueError("work item is no longer open")
+        assignment=work.get("assignment")
+        if assignment and assignment["owner"]!=owner:
+            raise ValueError("work item belongs to another operator")
+        if release:
+            db.execute("DELETE FROM research_work_owner WHERE work_id=?",(work_id,))
+            work["assignment"]=None
+        elif not assignment:
+            at=_now()
+            db.execute("INSERT INTO research_work_owner VALUES (?,?,?)",(work_id,owner,at))
+            work["assignment"]=dict(owner=owner,claimed_at=at)
+        return work
 
 def acknowledge_signed_hold(db,case_id,issue_id,submission_ids):
     """Close only an already independently signed issue. Never create an event or a claim verdict."""

@@ -83,12 +83,9 @@ def _issuer_publication(raw, url):
     if parser.identities and not same_article(url,parser.identities):
         return None, "publisher_identity_mismatch"
     if parser.identities and same_article(url,parser.identities):
-        try:
-            explicit = {exact_day(value) for value in parser.declared}
-            if None in explicit: return None, "publication_metadata_invalid"
-            corroborated = {datetime.fromisoformat(value).date() for value in parser.times} & set(parser.visible)
-        except ValueError:
-            return None, "publication_metadata_invalid"
+        explicit = {exact_day(value) for value in parser.declared}
+        if None in explicit: return None, "publication_metadata_invalid"
+        corroborated = {exact_day(value) for value in parser.times} & set(parser.visible)
         _, visible_header = analyze_article(markup,url)
         header_days = {exact_day(v) for v in visible_header if v}
         if None in header_days:return None,"publication_metadata_invalid"
@@ -320,6 +317,18 @@ def _candidate(doc):
     }
 
 
+def _select_dividend_filings(chosen, limit):
+    recent = chosen[:limit]
+    if len(chosen) <= limit or limit == 1:
+        return recent
+    # Keep the latest filing for coverage. Prioritize earnings and other-event
+    # disclosures for the remaining slots without excluding untagged filings.
+    prioritized = sorted(chosen[1:], key=lambda pair: not bool(
+        re.search(r'(?<![\d.])(?:2\.02|8\.01)(?![\d.])', pair[1].get('items') or '')))
+    accessions = {filing['accessionNumber'] for _, filing in [recent[0], *prioritized[:limit-1]]}
+    return [pair for pair in chosen if pair[1]['accessionNumber'] in accessions]
+
+
 def discover(fetcher, tickers, start, end, *, issuer_registry=None,
              max_filings=10, max_docs=3, max_ir_links=5, sec_adapter=None, ir_fetcher=None, registered_ciks=None, max_archive_pages=0,
              max_ir_pages=3):
@@ -386,8 +395,22 @@ def discover(fetcher, tickers, start, end, *, issuer_registry=None,
                                 older_index_not_examined=bool(sub.get("filings", {}).get("files")),
                                 start_precedes_recent=oldest is None or start < oldest,
                                 budget_limited=len(chosen) > max_filings, max_documents_per_filing=max_docs)
-                for _, filing in chosen[:max_filings]:
+                for _, filing in _select_dividend_filings(chosen, max_filings):
                     docs.extend(sec.filing_documents(cik, filing, exhibits=True, max_docs=max_docs))
+                sec_attempts = fetcher.recorder.attempts[ticker_attempt_start:]
+                allowed = {'OK', 'CACHED'}
+                coverage['retrieval'] = {
+                    'filing_indexes_read': sum(a.step=='sec_filing_index' and a.outcome.value in allowed
+                                               for a in sec_attempts),
+                    'filing_indexes_unavailable': sum(a.step=='sec_filing_index' and a.outcome.value not in allowed
+                                                       for a in sec_attempts),
+                    'documents_read': sum(doc.ok and bool(doc.sha256) and doc.content_quality in ('', 'ok')
+                                          and bool(doc.text.strip()) for doc in docs),
+                    'document_access_failures': dict(Counter(
+                        a.outcome.value for a in sec_attempts if a.step in ('sec_primary_document', 'sec_exhibit_document')
+                        and a.outcome.value not in allowed)),
+                    'unselected_filings': max(0, len(chosen)-max_filings),
+                }
         ir_docs, ir = _links(ir_fetcher or fetcher, registry.get(ticker, {}), start, end, max_ir_links,
                              max_pages=max_ir_pages, approved_live=ir_fetcher is not None)
         unique_docs = {doc.doc_id: doc for doc in docs + ir_docs if doc.doc_id}

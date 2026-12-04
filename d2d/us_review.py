@@ -277,9 +277,9 @@ def _pins(event, evidence, parsed):
         if not quote.strip() or item.get("quote") != quote:
             raise ValueError(f"quote does not match the pinned document for {field}")
         if field=="currency":
-            currencies = set(re.findall(r"\b(?:USD|CAD|EUR|GBP|AUD|JPY|CHF)\b",quote.upper()))
-            if currencies and currencies != {event[field]}:
-                raise ValueError("review quote names a different or ambiguous currency")
+            from .disclosure_evidence import currency_codes
+            if currency_codes(quote) != {event[field]}:
+                raise ValueError("review quote names no currency, a different currency, or multiple currencies")
         if field in ("component","amount") and event.get("component") in ("regular","special","supplemental"):
             components = {word.lower() for word in re.findall(r"\b(regular|special|supplemental)\b",quote,re.I)}
             if components and components != {event["component"]}:

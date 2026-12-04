@@ -1141,6 +1141,22 @@ class TestHostCircuitBreaker(unittest.TestCase):
         f._host_timeouts = {"slow.example": 2}
         self.assertEqual(f._host_timeouts.get("other.example", 0), 0)
 
+    def test_elapsed_cooldown_probes_once_and_reopens_on_timeout(self):
+        from unittest.mock import Mock, patch
+        from d2d.net import Fetcher, Recorder
+        f=Fetcher(Path("/tmp/ca-evidence-circuit-test"),Recorder("t"),opener=Mock(side_effect=TimeoutError))
+        host="slow.example"
+        url=f"https://{host}/release"
+        f._host_timeouts={host:2}
+        f._host_probe_after={host:100}
+        with patch("d2d.net.time.monotonic",return_value=99):
+            self.assertEqual(f._network(url)[3],"host circuit open")
+        f.opener.assert_not_called()
+        with patch("d2d.net.time.monotonic",return_value=100), patch.object(f,"_throttle"):
+            self.assertEqual(f._network(url)[3],"timeout")
+            self.assertEqual(f._network(url)[3],"host circuit open")
+        f.opener.assert_called_once()
+
 
 class TestOperationalTimeAnchor(unittest.TestCase):
     """An undated web page cannot prove it existed at the event date."""

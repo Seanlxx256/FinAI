@@ -33,3 +33,19 @@ class ScopedPublisherArticleTests(unittest.TestCase):
     def test_conflicting_metadata_prevents_window_assignment(self):
         html=markup().replace('</head>','<meta property="article:published_time" content="2032-01-02"></head>')
         self.assertEqual(_issuer_publication(html.encode(),URL),(None,'publisher_dates_disagree'))
+
+    def test_scoped_date_header_survives_invalid_machine_timestamp(self):
+        html=markup().replace('<span class="module_date-text">January 9, 2032</span>',
+                              '<time class="article-time" datetime="2032-01-109 12:01">January 9, 2032</time>')
+        self.assertEqual(_issuer_publication(html.encode(),URL),(date(2032,1,9),'publisher article date header'))
+        conflict=html.replace('2032-01-109 12:01','2032-01-10 12:01')
+        self.assertEqual(_issuer_publication(conflict.encode(),URL),(None,'publisher_dates_disagree'))
+
+    def test_generic_date_class_only_has_authority_inside_press_release_header(self):
+        html=(f'<link rel="canonical" href="{URL}"><div class="press-release-page-header">'
+              '<p class="cardText date">January 9, 2032</p></div><div class="date">January 10, 2032</div>')
+        self.assertEqual(_issuer_publication(html.encode(),URL),(date(2032,1,9),'publisher article date header'))
+        article=html.replace('<div class="press-release-page-header">','<div data-component-name="ArticleHero">')
+        article=article.replace('<p class="cardText date">January 9, 2032</p>',
+                                '<time datetime="2032-01-09T00:00:00Z">January 9, 2032</time>')
+        self.assertEqual(_issuer_publication(article.encode(),URL),(date(2032,1,9),'publisher article date header'))

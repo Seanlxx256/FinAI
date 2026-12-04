@@ -147,6 +147,14 @@ class OfficialReviewTest(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError,"review quote names"):
                     us_review.sign_discovery(self.db,review,self.cache)
 
+    def test_signed_currency_requires_quote_with_a_denomination(self):
+        review = self.signoff()
+        evidence = review["decisions"][0]["events"][0]["evidence"]
+        evidence["currency"] = evidence["amount"]
+        with self.assertRaisesRegex(ValueError, "no currency"):
+            us_review.sign_discovery(self.db, review, self.cache)
+        self.assertEqual(self.db.execute("SELECT count(*) FROM event").fetchone()[0], 0)
+
     def test_ingest_conflict_leaves_review_pending(self):
         us_store.import_batch(self.db, batch('official', [event('reg', amount='0.99')]))
         with self.assertRaisesRegex(ValueError, 'signoff conflicts'):

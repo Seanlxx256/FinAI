@@ -19,6 +19,7 @@ _KEYWORDS = ("dividend", "distribution", "declared", "declares", "per share",
 _WINDOW = 1200
 _STRIDE = 900
 _DECLARATION = re.compile(r"\b(?:declared|declares|approved)\b[^.;]{0,120}\b(?:dividends?|distributions?)\b", re.I)
+_PAYMENT_TERMS = re.compile(r"\b(?:payable|paid|distributed|holders of record|stockholders of record|shareholders of record)\b", re.I)
 
 
 def select_chunks(text: str, doc_id: str, *, max_chunks: int = 3,
@@ -42,11 +43,17 @@ def select_chunks(text: str, doc_id: str, *, max_chunks: int = 3,
     if not scored:
         return []
     scored.sort(key=lambda t: (-t[0], t[1]))
-    declaration = _DECLARATION.search(text)
+    declarations = list(_DECLARATION.finditer(text))
+    declaration = max(declarations, key=lambda match: (
+        bool(_PAYMENT_TERMS.search(text[match.end():match.end() + 420])),
+        match[0].split()[0].lower() in ("declared", "approved"),
+        -match.start(),
+    ), default=None)
     if declaration:
         # Keep the following payment terms or schedule in the same excerpt.
-        start = max(0, declaration.start() - 1100)
-        end = min(len(text), start + min(2600, max_chars))
+        width = min(2600, max_chars)
+        start = max(0, min(declaration.start() - width // 3, len(text) - width))
+        end = min(len(text), start + width)
         priority = [(0, start, end)]
         if not any(term and term.casefold() in text[start:end].casefold() for term in identity_terms):
             for term in identity_terms:

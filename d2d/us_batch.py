@@ -14,11 +14,10 @@ from urllib.parse import urlsplit
 
 from . import batch_audit
 from .ai import CHUNK_SELECTION_VERSION
-from .ai.chunks import select_chunks
 from .ai.client import FixtureClient, estimate_tokens
 from .ai.usage import scope
 from .ai.references import (REFERENCE_PROMPT_VERSION, REFERENCE_SCHEMA_VERSION,
-                            ReferenceInput, build_reference_prompt, resolve_reference_output,
+                            prepare_reference_input, resolve_reference_output,
                             rule_reference_reviews)
 from .content import PARSER_VERSION
 from .content.quality import USABLE
@@ -419,8 +418,7 @@ def _read_document(db, digest, fetchers):
                                  sha256=digest, text=parsed["text"],
                                  published_at=next(iter(evidence_dates)) if len(evidence_dates) == 1 else None)
             # Document-level selection is independent of ticker and vendor claim.
-            chunks = select_chunks(doc.text, doc.doc_id)
-            prepared = ReferenceInput(chunks, *build_reference_prompt(doc, chunks, parsed["tables"]))
+            prepared = prepare_reference_input(doc, None, parsed["tables"])
             reviews, unresolved = {}, {}
             for day in publication_dates:
                 trace = []

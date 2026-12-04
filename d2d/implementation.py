@@ -10,7 +10,7 @@ _FILES = (
     "../cli.py","ai/__init__.py","ai/budget.py","ai/chunks.py","ai/dividend_terms.py",
     "ai/references.py","ai/schema.py","ai/shadow.py","ai/shared_client.py","ai/client.py","ai/usage.py",
     "content/decode.py","content/official_article.py","content/parse.py","content/pdf.py","content/quality.py","content/tables.py",
-    "contract.py","coordinator.py","decision_ops.py","disclosure_inputs.py","extract.py","net.py","provenance.py","publication.py","us_monitor.py","security_master.py",
+    "contract.py","coordinator.py","decision_ops.py","disclosure_inputs.py","disclosure_evidence.py","extract.py","net.py","provenance.py","publication.py","us_monitor.py","security_master.py","release_recovery.py",
     "review_policy.py","research_agent.py","research_tools.py","research_resolution.py","disclosure_search.py","ai/local_client.py","robots.py","router.py","snapshots.py","sources/issuer.py","sources/sec.py",
     "sources/vendor.py","transport.py","us_batch.py","us_discovery.py","us_event.py","us_review.py","verify.py",
 )

@@ -11,7 +11,8 @@ from d2d.ai.shared_client import SharedClient,cumulative_allowance
 from d2d.ai.usage import scope,report as usage_report
 from d2d.net import Fetcher,Recorder
 from d2d.research_resolution import (semantic_check,passage_terms,build_cases,grounded_rows,compare,valid_span,
-                                      publish_research_states,current_cases,acknowledge_signed_hold)
+                                      publish_research_states,current_cases,acknowledge_signed_hold,
+                                      review_work,claim_review_work)
 from d2d.us_review import setup
 from d2d.model import Claim
 from d2d.publication import publish
@@ -34,6 +35,59 @@ class ResolutionTests(unittest.TestCase):
         allowed=[cumulative_allowance(24,k,46) for k in range(1,47)]
         self.assertEqual((allowed[0],allowed[22],allowed[-1]),(1,12,24))
         self.assertEqual(allowed,sorted(allowed))
+
+    def test_document_review_work_is_claimable_and_closes_independently(self):
+        document=dict(sha256='doc',url='https://issuer.test/news',publication_date='2032-01-05',
+                      document_review={'status':'pending_budget_or_execution'},
+                      issues=['required_document_review_incomplete','terms_incomplete'])
+        issues=[dict(reason=reason,sha256='doc',url=document['url']) for reason in document['issues']]
+        case=dict(case_id='test',ticker='ZX',window=['2032-01-01','2032-01-31'],
+                  state='human_review_required',documents=[document],issues=issues)
+        with closing(sqlite3.connect(':memory:')) as db:
+            publish_research_states(db,[case])
+            pending=next(w for w in review_work(db) if w['reason']=='required_document_review_incomplete')
+            self.assertEqual(pending['sources'][0]['document_review']['status'],'pending_budget_or_execution')
+            wid=pending['work_id']
+            self.assertEqual(claim_review_work(db,wid,'operator')['assignment']['owner'],'operator')
+            with self.assertRaisesRegex(ValueError,'another operator'):
+                claim_review_work(db,wid,'other')
+            claim_review_work(db,wid,'operator',release=True)
+            self.assertIsNone(next(w for w in review_work(db) if w['work_id']==wid)['assignment'])
+            reviewed=dict(document,document_review={'status':'completed'},issues=['terms_incomplete'])
+            publish_research_states(db,[dict(case,documents=[reviewed],issues=issues[1:])])
+            self.assertEqual([w['reason'] for w in review_work(db)],['terms_incomplete'])
+
+    def test_grounded_historical_review_closes_only_the_document(self):
+        url='https://issuer.test/past-results'
+        sha='a'*64
+        body='During the prior quarter the company increased its dividend. It announced the earlier dividend in August.'
+        row=dict(ticker='ZX',candidates=[dict(url=url,sha256=sha,publication_date='2032-01-05')])
+        research=dict(documents=[dict(digest=sha,result=dict(evidence_url=url,model_route='no_rule_event'))],
+                      model=[dict(digest=sha,status='done',result=dict(schema_ok=True,errors=[],events=[]))])
+        with patch('d2d.research_resolution.pinned_text',return_value=body):
+            model=FixtureClient([dict(kind='historical',passage=1,quote=body)])
+            result=build_cases([row],research,self.d,['2032-01-01','2032-01-31'],model=model)[0]
+        self.assertEqual(result['state'],'needs_evidence')
+        self.assertEqual(result['documents'][0]['document_review']['status'],'completed_historical')
+        self.assertFalse(result['issues'])
+        self.assertIsNone(result['official_verdict'])
+
+    def test_duplicate_official_documents_share_review_work_and_keep_both_holds(self):
+        values={'amount':'1.25','record_date':'2032-01-12','pay_date':'2032-01-26'}
+        event=dict(component='regular',fields={k:{'value':v} for k,v in values.items()},issues=[])
+        docs=[dict(sha256=d,url=f'https://issuer.test/{d}',publication_date='2032-01-05',
+                   missing_terms=['currency'],rule_events=[event],issues=['terms_incomplete']) for d in ('one','two')]
+        issues=[dict(reason='terms_incomplete',sha256=d['sha256'],url=d['url']) for d in docs]
+        case=dict(case_id='grouped-review',ticker='ZX',window=['2032-01-01','2032-01-31'],
+                  state='human_review_required',documents=docs,issues=issues)
+        with closing(sqlite3.connect(':memory:')) as db:
+            rows=publish_research_states(db,[case])
+            self.assertEqual(len(rows[0]['open_review_ids']),2)
+            job,=review_work(db)
+            self.assertEqual(set(job['issue_ids']),set(rows[0]['open_review_ids']))
+            self.assertEqual({d['sha256'] for d in job['sources']},{'one','two'})
+            claim_review_work(db,job['work_id'],'operator')
+            self.assertEqual(review_work(db)[0]['assignment']['owner'],'operator')
     def test_local_receipts_budgets_cache_and_error_are_attributed(self):
         ledger=self.d/'ledger.sqlite';client=LocalResearchClient('example:small',usage_db=ledger)
         paid=SharedClient(self.d/'limits.sqlite',client,2,5000)

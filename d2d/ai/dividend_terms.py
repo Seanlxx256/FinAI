@@ -27,16 +27,49 @@ CASH_PAYMENT_DATE = re.compile(
 _PER_SHARE = r"per\s+(?:(?:common|ordinary|preferred)\s+)?share\b"
 _NUMBER = r"(?:\d*\.\d+|\d+(?:\.\d+)?)"
 _CURRENCY = r"US\$|USD|C\$|CAD|EUR|€|\$"
-_RATE = re.compile(rf"{_NUMBER}\)?\s*{_PER_SHARE}", re.I)
+_RATE = re.compile(rf"{_NUMBER}(?:\s*\))?\s*{_PER_SHARE}", re.I)
 # A percentage is a change in the dividend, not the payable per-share rate.
 RAISED_RATE = re.compile(
     r"\b(?:raised|increased)\s+its\s+(?:(?:quarterly|monthly|annual|ordinary|regular|cash)\s+){0,4}"
     rf"dividend\s+by\s+{_NUMBER}\s*%\s+to\s+(?P<cur>{_CURRENCY})\s*(?P<amt>{_NUMBER})\s+{_PER_SHARE}", re.I)
 _OLD_RATE = re.compile(rf"\s+from\s+(?:{_CURRENCY})?\s*{_NUMBER}\s*{_PER_SHARE}", re.I)
+_PRIOR_DIVIDEND = re.compile(
+    r"\ban\s+(?:increase|decrease)\s+from\s+the\s+(?:prior|previous)\s+"
+    r"(?:(?:regular|ordinary|quarterly|monthly|annual|cash)\s+){0,4}dividend\s+of\s+"
+    rf"(?:{_CURRENCY})?\s*{_NUMBER}\s*{_PER_SHARE}", re.I)
+
+def prior_dividend_comparison(text):
+    """Find a comparator after an explicit declaration of a new per-share rate."""
+    comparisons=list(_PRIOR_DIVIDEND.finditer(text))
+    if len(comparisons)==1 and re.search(r"\b(?:declared|declares)\b",text[:comparisons[0].start()],re.I):
+        prior=comparisons[0]
+        if len(list(_RATE.finditer(text,0,prior.start())))==1:
+            return prior
+    return None
+_BOARD_INCREASE_ACT = re.compile(
+    r"\b(?:board(?:\s+of\s+directors)?|directors)\s+(?:(?:has|have)\s+)?"
+    r"approved\s+(?:an?\s+)?(?:\d+(?:\.\d+)?%\s+)?increase\s+in\s+"
+    r"(?:[\w’'-]+\s+){0,6}(?:cash\s+)?dividend\s*,?\s+(?=to\b)", re.I)
+BOARD_INCREASE_RATE = re.compile(
+    rf"\bto\s+(?P<cur>{_CURRENCY})\s*(?P<amt>{_NUMBER})\s+(?P<per>{_PER_SHARE})", re.I)
+
+
+def board_increase_terms(text):
+    """Select the new rate only when an approval and immediate to/from pair appear."""
+    approval = _BOARD_INCREASE_ACT.search(text)
+    if not approval:
+        return None
+    new = BOARD_INCREASE_RATE.match(text, approval.end())
+    old = _OLD_RATE.match(text, new.end()) if new else None
+    return (approval, new, old) if old else None
 _DUAL_RATE = re.compile(
     r"\bdividends?\s+(?:of\s+|in\s+the\s+amount\s+of\s+)?"
     r"(?P<words>[a-z]+(?:[ -][a-z]+){0,12})\s*"
     rf"\(\s*(?P<cur>{_CURRENCY})\s*(?P<amt>{_NUMBER})\s*\)\s*{_PER_SHARE}", re.I)
+_DENOMINATED_RATE = re.compile(
+    rf"\bdividends?\s+(?:of\s+)?\$?\s*(?P<amt>{_NUMBER})\s+"
+    rf"(?P<cur>USD|CAD|EUR|GBP|AUD|JPY|CHF|U\.?\s*S\.? dollars?|Canadian dollars?|Australian dollars?)"
+    rf"\s+(?P<per>{_PER_SHARE})", re.I)
 _WORD_VALUES = {word: number for number, word in enumerate(
     "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split())}
 _TENS = {word: number * 10 for number, word in enumerate(
@@ -66,10 +99,17 @@ def _written_dollars(words):
 def scan_rates(text):
     """Identify new and prior rates without removing any original text."""
     rates = {(m.start(), m.end()): m
-             for pattern in (AMOUNT_RX, INCREASE_RX, STOCK_QUALIFIED_RX, _DUAL_RATE, RAISED_RATE)
+             for pattern in (AMOUNT_RX, INCREASE_RX, STOCK_QUALIFIED_RX, _DUAL_RATE, RAISED_RATE, _DENOMINATED_RATE)
              for m in pattern.finditer(text)}
     old_spans = []
+    if prior:=prior_dividend_comparison(text):
+        old_spans.append(prior.span())
+        rates={key:match for key,match in rates.items() if not prior.start()<=match.start()<prior.end()}
     errors = []
+    if increased := board_increase_terms(text):
+        _, new, old = increased
+        rates[new.span()] = new
+        old_spans.append(old.span())
     for match in rates.values():
         if "words" in match.groupdict():
             written = _written_dollars(match["words"].casefold())
@@ -82,5 +122,7 @@ def scan_rates(text):
             old = _OLD_RATE.match(text, match.end())
             if old is not None:
                 old_spans.append(old.span())
-    count = sum(not any(a <= hit.start() < b for a, b in old_spans) for hit in _RATE.finditer(text))
+    observed = {hit.start() for hit in _RATE.finditer(text)}
+    observed.update(match.start("amt") for match in _DENOMINATED_RATE.finditer(text))
+    count = sum(not any(a <= start < b for a, b in old_spans) for start in observed)
     return list(rates.values()), count, errors

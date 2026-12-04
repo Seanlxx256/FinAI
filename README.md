@@ -1023,5 +1023,7 @@ python3 tools/research_cases.py --db runs/model-local/adp-latest/events.sqlite s
 
 Use a new output directory for each capture. Supply `--resume` to continue the same protocol and implementation. An explicitly installed local Ollama model can be selected with `--local-model MODEL_TAG` in place of `--model required`. Each run records which provider actually answered. The fixed lookback is part of the answer's scope.
 
+For a web-search fallback, supply `BRAVE_SEARCH_API_KEY` through your terminal environment and add `--web-search brave`. The fallback searches when sitemap navigation repeats, an article returns a template, or the official navigation runs out. Ranked hits and the search response digest are saved in the case journal. Results on registered official origins go through the usual original-document reader. Results on other origins remain journaled leads for source review.
+
 [Discovery protocol, observed gaps and evaluation results](reports/independent-discovery-repair/README.md).
 The capture command takes symbols and a disclosure window, uses registered identities and official landing pages, and seals its results before a separate grader reads reference observations. An incomplete source search stays open. The 46-stock research set is a development comparison. Prospective evaluation uses a separate, pre-registered disclosure window.

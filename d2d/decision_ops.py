@@ -190,7 +190,8 @@ def sync_research_holds(path,events_db):
     from .research_resolution import current_cases
     from .publication import matching_research_issues
     from .batch_audit import digest as issue_digest
-    reasons={'rule_model_conflict','model_found_event_missing_from_rules','model_omitted_rule_event','official_terms_conflict'}
+    reasons={'rule_model_conflict','model_found_event_missing_from_rules','model_omitted_rule_event',
+             'official_terms_conflict','official_currency_conflict'}
     rows=[]
     with closing(sqlite3.connect(Path(events_db).resolve().as_uri()+"?mode=ro",uri=True)) as src:
         src.execute('BEGIN')

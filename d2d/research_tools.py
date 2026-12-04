@@ -20,9 +20,12 @@ TYPES={"read_release","search_archive","search_feed","search_sitemap","search_si
 _NEWS=re.compile(r"\b(?:news(?:room)?|press releases?|financial releases?|media releases?|financial reports?|investor relations|quarterly results|earnings)\b",re.I)
 _RATE=re.compile(r"\b(?:dividends?|distributions?)\b",re.I)
 _BACKGROUND=re.compile(r"dividend (?:history|calculator|reinvestment|yield|policy)|(?:historical|past) dividends",re.I)
+_DIVIDEND_HISTORY=re.compile(r"\b(?:dividends? (?:and stock )?history|(?:historical|past) dividends)\b",re.I)
+_INVESTOR_FAQ=re.compile(r"\b(?:faq|faqs|frequently asked questions)\b",re.I)
 _ACTION=re.compile(r"\b(?:declar\w+|announc\w+|authori[sz]\w+|quarterly|regular|special|approv\w+|increase\w*|board|payable|cash|results|earnings)\b",re.I)
 _DENY_PATH=re.compile(r'/(?:login|logout|signin|subscribe|unsubscribe|cart|checkout|account|auth)(?:[/?]|$)',re.I)
 _ASSET=re.compile(r'\.(?:png|gif|svg|jpe?g|zip|exe|js|css|mp[34]|docx?|xlsx?)$',re.I)
+_ENTRY_DATE=re.compile(r'^\s*Published(?:\s+on)?\s*:?[ \t]+([^|]+?)(?:\s*\|.*)?$',re.I)
 
 def legal(home,url):
     """Constrain both proposed and executed links to the registered publisher."""
@@ -43,8 +46,14 @@ def action(kind,url,label,source,rank,*,published=None,kind_hint=None):
 class Links(HTMLParser):
     def __init__(self):
         super().__init__();self.items=[];self.anchor=None;self.form=None;self.search=[];self.feeds=[]
+        self.article=None;self.dated_articles=[]
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
+        if tag=='article':
+            self.article=([],set())
+        if self.article is not None and (a.get('itemprop') or '').lower()=='datepublished':
+            if day:=exact_day(a.get('datetime') or a.get('content')):
+                self.article[1].add(day)
         if tag=='a' and a.get('href'):self.anchor=[a['href'],a.get('aria-label') or a.get('title') or '']
         if tag=='link' and 'alternate' in (a.get('rel') or '').lower().split() and (a.get('type') or '').lower() in ('application/rss+xml','application/atom+xml') and a.get('href'):
             self.feeds.append(a['href'])
@@ -56,9 +65,18 @@ class Links(HTMLParser):
                 self.form[1].append(name)
     def handle_data(self,t):
         if self.anchor and len(self.anchor[1])<300:self.anchor[1]+=' '+t
+        if self.article is not None and (match:=_ENTRY_DATE.fullmatch(t)):
+            if day:=exact_day(match[1]):
+                self.article[1].add(day)
     def handle_endtag(self,tag):
         if tag=='a' and self.anchor:
-            self.items.append(tuple(self.anchor));self.anchor=None
+            self.items.append(tuple(self.anchor))
+            if self.article is not None:self.article[0].append(self.anchor[0])
+            self.anchor=None
+        if tag=='article' and self.article is not None:
+            hrefs,days=self.article
+            if hrefs and days:self.dated_articles.append((hrefs,days))
+            self.article=None
         if tag=='form' and self.form is not None:
             if len(self.form[1])==1:self.search.append((self.form[0],self.form[1][0]))
             self.form=None
@@ -69,6 +87,9 @@ def terms(url,label):
 def classified(url,label,source,start,end,*,published=None,sitemap=False):
     words=terms(url,label)
     if not words:return None
+    if not sitemap and (_DIVIDEND_HISTORY.search(words) or
+                        (_INVESTOR_FAQ.search(words) and re.search(r'\binvestors?\b',words))):
+        return action('search_archive',url,'Investor FAQ or dividend history',source,79)
     if _BACKGROUND.search(words):
         return action('search_archive',url,'Issuer dividend history; look for original release links',source,44)
     # The URL can prioritize where to look. It cannot supply a publication date.
@@ -97,10 +118,22 @@ def markup_options(raw,url,home,start,end,source):
     raw,_,_=inflate(raw,max_bytes=10_000_000)
     if len(raw)>10_000_000:return []
     parser=Links();parser.feed(decode_text(raw,'')['text']);items=[]
+    listing_dates={}
+    for hrefs,days in parser.dated_articles:
+        targets={legal(home,origin_link(url,href)) for href in hrefs}-{None}
+        if len(targets)==1:
+            listing_dates.setdefault(targets.pop(),set()).update(days)
     for href,label in parser.items:
         target=legal(home,origin_link(url,href))
         if target and target!=url:
             v=classified(target,' '.join(label.split())[:180],source,start,end)
+            dates=listing_dates.get(target,set())
+            if v and v['tool']=='read_release' and len(dates)==1:
+                day=next(iter(dates))
+                if not start<=day<=end:continue
+                v['rank']+=24
+                v['timing_hint']='publisher listing '+day.isoformat()
+                v['listing_date']=day.isoformat()
             if v:items.append(v)
     for href in parser.feeds:
         if target:=legal(home,origin_link(url,href)):
@@ -147,8 +180,10 @@ def xml_options(raw,url,home,start,end,source):
 def ranked(options):
     dedup={}
     for x in options:
-        if x and (x['id'] not in dedup or x['rank']>dedup[x['id']]['rank']):dedup[x['id']]=x
-    return sorted(dedup.values(),key=lambda x:(-x['rank'],x['url'],x['id']))[:160]
+        previous=dedup.get(x['id']) if x else None
+        if x and (not previous or (x['rank'],bool(x['label']))>(previous['rank'],bool(previous['label']))):dedup[x['id']]=x
+    return sorted(dedup.values(),key=lambda x:(-x['rank'],-(exact_day(x.get('listing_date')) or date.min).toordinal(),
+                                               x['url'],x['id']))[:160]
 
 def redirect_option(url,error,home,tool,label):
     if not isinstance(error,str):return None
@@ -165,6 +200,31 @@ def reread_option(url,sha,day):
 def reviewable(text):
     return bool(re.search(r'\b(?:dividends?|distributions?|cash payout|return of capital)\b',text,re.I)
                 and re.search(r'\b(?:shares?|stockholders?|shareholders?|board|directors)\b',text,re.I))
+
+def assess_candidate(candidate, cache):
+    """Reuse the batch grounder immediately, from the exact captured official bytes."""
+    from .ai.references import prepare_reference_input, rule_reference_reviews
+    from .us_review import _read_snapshot
+
+    url,sha,day=(candidate[k] for k in ('url','sha256','publication_date'))
+    base=dict(url=url,sha256=sha,publication_date=day)
+    if cache is None or candidate.get('source_type') not in (SourceType.REGULATOR.value,SourceType.ISSUER.value):
+        return dict(base,status='unavailable',events=[])
+    try:
+        parsed=_read_snapshot(candidate,cache)
+    except (OSError,ValueError,KeyError,TypeError):
+        return dict(base,status='unavailable',events=[])
+    doc=SourceDocument(sha,url,SourceType(candidate['source_type']),"",200,True,
+                       sha256=sha,text=parsed['text'],published_at=day)
+    prepared=prepare_reference_input(doc,None,parsed['tables'])
+    traces=[]
+    events=rule_reference_reviews(prepared,day,diagnostics=traces)
+    return dict(base,status='assessed',events=[
+        dict(component=e['component'],fields={k:v['value'] for k,v in e['field_evidence'].items()},
+             class_scope=(e.get('class_scope') or {}).get('quote'),
+             binding_errors=sorted(set(e.get('field_errors',{}).values()) |
+                                   set(e.get('grounding_rejections',[]))))
+        for e in events], unbound_declaration=any(t['declaration']['recognized'] for t in traces) and not events)
 
 def inspect_pinned(spec,home,cache,start,end,model,ticker,case_id):
     from .research_resolution import semantic_check
@@ -249,7 +309,13 @@ def execute(spec,home,fetcher,start,end):
         obs['options']=ranked(options);return obs
     if kind in ('search_site','search_archive'):
         if doc.content_quality not in ('','ok','js_shell','template_shell'):return obs
-        obs['options']=ranked(markup_options(raw,url,home,start,end,doc.sha256));obs['outcome']='publisher_links'
+        options=markup_options(raw,url,home,start,end,doc.sha256)
+        if kind=='search_archive' and not any(item['tool']=='read_release' for item in options):
+            for sitemap in fetcher.robots.advertised_sitemaps(url)[:12]:
+                if target:=legal(home,sitemap):
+                    options.append(action('search_sitemap',target,'Read publisher-advertised sitemap',
+                                          'publisher robots.txt',80))
+        obs['options']=ranked(options);obs['outcome']='publisher_links'
         return obs
     if doc.content_quality not in ('','ok'):return obs
     cand=_candidate(doc)

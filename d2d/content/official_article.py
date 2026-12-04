@@ -1,4 +1,5 @@
 """Identify a single fully present press-release body inside otherwise templated publisher navigation."""
+from datetime import datetime
 from html.parser import HTMLParser
 from urllib.parse import urljoin,urlsplit
 import re
@@ -9,7 +10,8 @@ VOID={'area','base','br','col','embed','hr','img','input','link','meta','param',
 _RELATED=re.compile(r'(?:^|[-_ ])(?:related|recommended|carousel|teaser|index-item|sidebar|footer)(?:$|[-_ ])')
 _CONTAINER=re.compile(r'(?:^|\s)(?:module-news-details|evergreen-news-details-item|news-detail|press-release|article)(?:$|\s)')
 _BODY=re.compile(r'(?:^|\s)(?:article-body|release-body|press-release-body|evergreen-news-body|bw-release-body)(?:$|\s)')
-_DATE=re.compile(r'(?:^|\s)(?:article-date|module_date-text|evergreen-news-date-text|press-release-date)(?:$|\s)')
+_DATE=re.compile(r'(?:^|\s)(?:article-date|article-time|module_date-text|evergreen-news-date-text|press-release-date)(?:$|\s)')
+_PRESS_HEADER={'press-release-page-header','cmp-press-release-page-header','press-release-page-header-contents'}
 def same_article(url,identities):
     """An old HTTP canonical is tolerated only if an HTTPS publisher identity corroborates the exact path."""
     if not identities:return False
@@ -32,18 +34,27 @@ class Article(HTMLParser):
         a=dict(attrs);cl=(a.get('class') or '').lower()
         parents=self.stack[-1] if self.stack else {}
         forbidden=bool(parents.get('forbidden') or tag in {'nav','aside','footer','script','style','template','noscript'} or _RELATED.search(cl))
-        context=parents.get('context') or bool(_CONTAINER.search(cl)) or tag=='article'
+        press_header=(parents.get('press_header') or bool(_PRESS_HEADER.intersection(cl.split()))
+                      or (a.get('data-component-name') or '').lower()=='articlehero')
+        context=parents.get('context') or press_header or bool(_CONTAINER.search(cl)) or tag=='article'
         body=parents.get('body');day=parents.get('day')
         if tag=='link' and 'canonical' in (a.get('rel') or '').lower().split():self.identities.add(a.get('href') or '')
         if tag=='meta' and (a.get('property') or '').lower()=='og:url':self.identities.add(a.get('content') or '')
         if not forbidden and body is None and ((a.get('itemprop') or '').lower()=='articlebody' or _BODY.search(cl) or context and 'module_body' in cl.split()):
             body=len(self.bodies);self.bodies.append({'markup':[],'paragraphs':0})
-        if not forbidden and day is None and context and _DATE.search(cl):
+        if not forbidden and day is None and context and (
+                _DATE.search(cl) or press_header and (tag=='time' or 'date' in cl.split())):
+            # A valid machine date corroborates the scoped visible header. Some
+            # templates emit invalid timestamp attributes; the visible date
+            # remains available to the caller for cross-checking.
+            if tag=='time' and (stamp:=a.get('datetime')):
+                try:self.dates.append([datetime.fromisoformat(stamp).date().isoformat()])
+                except ValueError:pass
             day=len(self.dates);self.dates.append([])
         if body is not None and not forbidden:
             self.bodies[body]['markup'].append(self.get_starttag_text() or '')
             self.bodies[body]['paragraphs']+=tag=='p'
-        if tag not in VOID:self.stack.append(dict(tag=tag,forbidden=forbidden,context=context,body=body,day=day))
+        if tag not in VOID:self.stack.append(dict(tag=tag,forbidden=forbidden,context=context,press_header=press_header,body=body,day=day))
     def handle_startendtag(self,t,a):
         self.handle_starttag(t,a)
         if t not in VOID:self.handle_endtag(t)

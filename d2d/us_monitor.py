@@ -12,9 +12,12 @@ from .net import Fetcher, Recorder
 from urllib.parse import urlsplit
 from .sources.issuer import load_registry
 from .us_discovery import discover, live_sec_fetcher
+from .disclosure_evidence import collect_listing_source
 from . import us_batch
+from .batch_audit import digest
+from .implementation import fingerprint
 from .research_agent import investigate as research_window
-from .research_resolution import build_cases,publish_research_states
+from .research_resolution import build_cases,current_cases,publish_research_states
 from .us_review import enqueue_discovery, setup
 from .us_store import connect, _json
 
@@ -25,11 +28,35 @@ CREATE TABLE IF NOT EXISTS job(ticker TEXT, day TEXT, state TEXT NOT NULL DEFAUL
  tries INTEGER NOT NULL DEFAULT 0, due REAL NOT NULL DEFAULT 0, PRIMARY KEY(ticker,day));
 CREATE TABLE IF NOT EXISTS research_slice(batch TEXT PRIMARY KEY,at REAL,error TEXT);
 CREATE TABLE IF NOT EXISTS research_cost(batch TEXT PRIMARY KEY, version TEXT, calls INTEGER, tokens INTEGER);
+CREATE TABLE IF NOT EXISTS discovery_configuration(ticker TEXT PRIMARY KEY, signature TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS research(ticker TEXT, day TEXT, number INTEGER, batch TEXT UNIQUE,
  state TEXT NOT NULL, PRIMARY KEY(ticker,day,number));
 CREATE TABLE IF NOT EXISTS attempt(ticker TEXT, day TEXT, number INTEGER, started REAL NOT NULL,
  finished REAL, report TEXT, cache TEXT, PRIMARY KEY(ticker,day,number));
 """
+
+_RUNNABLE = ("pending","continuation_ready","waiting_sources")
+
+def _continuation_delay(state,number):
+    if state=="continuation_ready":
+        return 30
+    if state=="waiting_sources":
+        return min(86400,120*2**min(number-1,10))
+    return 0
+
+def _previous_search(db,ticker,day,number,configuration):
+    row=db.execute("SELECT cache,report FROM attempt WHERE ticker=? AND day=? AND number=?",
+                   (ticker,day,number-1)).fetchone()
+    if not row or not row[1]:
+        return None
+    receipt=json.loads(row[1])
+    if receipt.get("search_configuration")!=configuration or not receipt.get("discovery_seed"):
+        return None
+    cache=Path(row[0])
+    if (receipt.get("continuation",{}).get("state")=="ready" or receipt.get("reason")=="worker_interrupted"
+        ) and (cache.parent/"research-actions.sqlite").is_file():
+        return cache,receipt["discovery_seed"]
+    return None
 
 
 def tick(root, tickers, start, *, through=None, max_jobs=10, registry=None, model=None, model_calls=0, model_tokens=0, registry_path=None, registered_ciks=None, research_policy="agent", search_index="issuer"):
@@ -40,10 +67,18 @@ def tick(root, tickers, start, *, through=None, max_jobs=10, registry=None, mode
         raise ValueError('invalid monitor policy or budget')
     if model and not isinstance(model,SharedClient):
         model=SharedClient(root/'model-ledger.sqlite',model,model_calls,model_tokens)
+    planner=None
+    if model and model_calls and model_tokens:
+        planner=SharedClient(model.path,model.client,min(model.calls,model_calls//2),min(model.tokens,model_tokens//2))
     yesterday = datetime.now(ZoneInfo("America/New_York")).date() - timedelta(days=1)
     end = through or yesterday
     if max_jobs < 1 or start > end or end > yesterday or not tickers:
         raise ValueError("provide a nonempty universe and completed US calendar days")
+    def configuration_for(ticker):
+        return digest([(registry or {}).get(ticker,{}),(registered_ciks or {}).get(ticker),
+                       research_policy,search_index,fingerprint(),getattr(planner,'model_id',None),
+                       getattr(planner,'calls',None),getattr(planner,'tokens',None)])
+
     with (root / "worker.lock").open("a") as lock, closing(sqlite3.connect(root / "monitor.sqlite")) as db:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         db.executescript(_SCHEMA)
@@ -62,6 +97,12 @@ def tick(root, tickers, start, *, through=None, max_jobs=10, registry=None, mode
             db.executemany("UPDATE watch SET active=0 WHERE ticker=?", [(t,) for t in active-requested])
             for ticker in sorted(requested):
                 db.execute("INSERT OR IGNORE INTO watch(ticker,next_day) VALUES (?,?)", (ticker, start.isoformat()))
+                signature=configuration_for(ticker)
+                prior=db.execute("SELECT signature FROM discovery_configuration WHERE ticker=?",(ticker,)).fetchone()
+                if prior and prior[0]!=signature:
+                    db.execute("""UPDATE job SET state='pending',due=0 WHERE ticker=?
+                                  AND state IN ('waiting_sources','continuation_ready')""",(ticker,))
+                db.execute("INSERT OR REPLACE INTO discovery_configuration VALUES (?,?)",(ticker,signature))
                 cursor = date.fromisoformat(db.execute("SELECT next_day FROM watch WHERE ticker=?", (ticker,)).fetchone()[0])
                 # Materialize a bounded catch-up horizon per issuer; the durable cursor
                 # advances only for days actually enqueued.
@@ -71,27 +112,36 @@ def tick(root, tickers, start, *, through=None, max_jobs=10, registry=None, mode
                     cursor += timedelta(days=1)
                 db.execute("UPDATE watch SET active=1,next_day=? WHERE ticker=?", (cursor.isoformat(),ticker))
             # A released OS lock proves the former worker exited. A GET may be safely retried.
-            db.execute("UPDATE attempt SET finished=?,report=? WHERE finished IS NULL",
-                       (time.time(),_json({"reason":"worker_interrupted"})))
-            db.execute("UPDATE job SET state=CASE WHEN tries>=3 THEN 'needs_review' ELSE 'pending' END WHERE state='running'")
+            db.execute("""UPDATE attempt SET finished=?,report=json_set(coalesce(report,'{}'),'$.reason','worker_interrupted')
+                          WHERE finished IS NULL""",(time.time(),))
+            db.execute("UPDATE job SET state='pending',due=? WHERE state='running'",(time.time(),))
+            # Earlier releases stopped discovery after three attempts. Those windows
+            # remain open and now use the same cooled-down source retry as new work.
+            db.execute("UPDATE job SET state='waiting_sources',due=max(due,?) WHERE state='needs_review'",
+                       (time.time()+120,))
         index_recorder=Recorder("monitor-search-index")
         index_fetcher=(Fetcher(root/"search-index"/"snapshots",index_recorder,mode="live",allowed_hosts={"api.gdeltproject.org"},
                         timeout=6,content_parse=False) if search_index=="gdelt" else None)
         for _ in range(max_jobs):
-            row = db.execute("""SELECT ticker,day,tries FROM job WHERE state='pending' AND due<=?
-                              AND ticker IN (SELECT ticker FROM watch WHERE active=1) ORDER BY tries,day,ticker LIMIT 1""", (time.time(),)).fetchone()
+            row = db.execute("""SELECT ticker,day,tries FROM job WHERE state IN (?,?,?) AND due<=?
+                              AND ticker IN (SELECT ticker FROM watch WHERE active=1)
+                              ORDER BY due,tries,day,ticker LIMIT 1""", (*_RUNNABLE,time.time())).fetchone()
             if not row:
                 break
             ticker,day,tries = row
             number = tries+1
-            cache = root / "captures" / day / str(number) / ticker / "snapshots"
+            attempt_root=root/"captures"/day/str(number)/ticker
+            entry=(registry or {}).get(ticker,{})
+            configuration=configuration_for(ticker)
+            previous=_previous_search(db,ticker,day,number,configuration)
+            cache,seed=previous or (attempt_root/"snapshots",None)
+            report={"search_configuration":configuration}
             with db:
                 db.execute("UPDATE job SET tries=?,state='running' WHERE ticker=? AND day=?", (number,ticker,day))
                 db.execute("INSERT INTO attempt(ticker,day,number,started,cache) VALUES (?,?,?,?,?)",
                            (ticker,day,number,time.time(),str(cache)))
             try:
                 recorder = Recorder("us-monitor")
-                entry = (registry or {}).get(ticker, {})
                 ir_fetcher = None
                 if entry.get("ir_home"):
                     home = urlsplit(entry["ir_home"])
@@ -99,23 +149,34 @@ def tick(root, tickers, start, *, through=None, max_jobs=10, registry=None, mode
                         raise ValueError("approved issuer homepage must use HTTPS")
                     ir_fetcher = Fetcher(cache,recorder,
                                          allowed_hosts={home.hostname},content_parse=True)
-                captured = discover(live_sec_fetcher(cache, recorder), [ticker],
+                sec_fetcher = live_sec_fetcher(cache, recorder)
+                seed = seed or discover(sec_fetcher, [ticker],
                                     date.fromisoformat(day)-timedelta(days=1), date.fromisoformat(day),
                                     issuer_registry=registry, ir_fetcher=ir_fetcher, registered_ciks=registered_ciks, max_archive_pages=4)
+                captured=seed
                 if research_policy!="baseline":
+                    report["discovery_seed"]=seed
+                    with db:
+                        db.execute("UPDATE attempt SET report=? WHERE ticker=? AND day=? AND number=?",
+                                   (_json(report),ticker,day,number))
                     fs={home.netloc:ir_fetcher} if ir_fetcher else {}
                     for u in entry.get("official_archives",[]):
                         host=urlsplit(u).netloc
                         if host and host not in fs:fs[host]=Fetcher(cache,recorder,allowed_hosts={host},timeout=6,content_parse=True)
                     captured=research_window(captured,entry=entry,fetchers=fs,db_path=cache.parent/"research-actions.sqlite",
-                                             mode=research_policy,model=model if model_calls and model_tokens else None,index_fetcher=index_fetcher)
+                                             mode=research_policy,model=planner,index_fetcher=index_fetcher,evidence_cache=cache,
+                                             continue_search=bool(previous),
+                                             publisher_fetcher=Fetcher(cache,recorder,allowed_hosts={"www.nasdaq.com"},
+                                                                       timeout=6,content_parse=True))
+                    collect_listing_source(sec_fetcher,captured["securities"][0])
                 result = captured["securities"][0]
                 with connect(root / "events.sqlite") as store:
                     setup(store)
                     queued = enqueue_discovery(store, captured)
                     if not captured["candidate_count"]:
                         empty=build_cases([result],{"documents":[],"model":[]},cache,[captured["start"],captured["end"]])
-                        publish_research_states(store,empty)
+                        existing={c['case_id'] for c in current_cases(store,ticker) if c['documents']}
+                        publish_research_states(store,[c for c in empty if c['case_id'] not in existing])
                     else:
                         contested=[c for c in result['candidates'] if c.get('discovery_context')]
                         if contested:
@@ -136,9 +197,11 @@ def tick(root, tickers, start, *, through=None, max_jobs=10, registry=None, mode
                         or (ir_fetcher and result["ir"].get("status") == "home_unavailable")
                         or result["ir"].get("budget_limited") or result["ir"].get("archive_stop") == "page_unavailable"
                         or any(a["outcome"] not in ("OK","CACHED") for a in result["attempts"]))
-                report = {"discovery":captured, "review_queue":queued}
-                if captured["candidate_count"]:
-                    batch = cache.parent / "research.sqlite"
+                continuation=result.get("research_agent",{}).get("continuation",{})
+                report.update(discovery=captured,review_queue=queued,continuation=continuation)
+                if captured["candidate_count"] and continuation.get("state")!="ready":
+                    batch = attempt_root / "research.sqlite"
+                    attempt_root.mkdir(parents=True,exist_ok=True)
                     us_batch.initialize(batch,[ticker],captured["start"],captured["end"],[cache],
                                         manifests=[dict(captured,mode="monitor-capture")],
                                         issuer_registry=registry_path,live_model_id=desired_model or None)
@@ -146,13 +209,19 @@ def tick(root, tickers, start, *, through=None, max_jobs=10, registry=None, mode
                         db.execute("INSERT OR IGNORE INTO research VALUES (?,?,?,?,?)",
                                    (ticker,day,number,str(batch),"pending"))
             except (OSError, ValueError, KeyError, IndexError, sqlite3.Error) as exc:
-                gaps, report = True, {"error_type":type(exc).__name__, "error":str(exc)}
-            state = ("needs_review" if number >= 3 else "pending") if gaps else "examined_configured_scope"
+                gaps = True
+                report.update(error_type=type(exc).__name__,error=str(exc))
+            if report.get("continuation",{}).get("state")=="ready":
+                state="continuation_ready"
+            elif gaps:
+                state="waiting_sources"
+            else:
+                state="examined_configured_scope"
             with db:
                 db.execute("UPDATE attempt SET finished=?,report=? WHERE ticker=? AND day=? AND number=?",
                            (time.time(),_json(report),ticker,day,number))
                 db.execute("UPDATE job SET state=?,due=? WHERE ticker=? AND day=?",
-                           (state,time.time()+min(3600,60*2**number),ticker,day))
+                           (state,time.time()+_continuation_delay(state,number),ticker,day))
         # Account for every sibling batch, including reservations made before a crash.
         rows = db.execute("""SELECT r.batch,state,w.active FROM research r JOIN watch w USING(ticker) LEFT JOIN research_slice s ON s.batch=r.batch
                              ORDER BY coalesce(s.at,0),day,ticker,number""").fetchall()
@@ -177,7 +246,9 @@ def tick(root, tickers, start, *, through=None, max_jobs=10, registry=None, mode
                 result = us_batch.run(path,max_jobs=10,model_client=model,
                                       total_model_calls=model_calls,total_model_tokens=model_tokens,
                                       slice_model_ceiling=allowance)
-                if result["stop_reason"]=="idle":
+                stalled=result["stop_reason"] in ("model_call_budget","model_token_budget","model_unavailable",
+                    "shared_budget_exhausted","previous_request_uncertain","usage_ledger_unavailable")
+                if result["stop_reason"]=="idle" or stalled:
                     receipt=db.execute("SELECT a.report,a.cache FROM attempt a JOIN research r USING(ticker,day,number) WHERE r.batch=?",(path,)).fetchone()
                     if receipt and receipt[0]:
                         capture=json.loads(receipt[0]).get("discovery")
@@ -204,7 +275,7 @@ def tick(root, tickers, start, *, through=None, max_jobs=10, registry=None, mode
                 unknown.add(path)
             with db:
                 db.execute("UPDATE research SET state=? WHERE batch=?",
-                           ("complete" if result["stop_reason"]=="idle" else result["stop_reason"],path))
+                           ("complete" if result["stop_reason"]=="idle" else "needs_review" if stalled else result["stop_reason"],path))
         return {"paused_tickers": [r[0] for r in db.execute("SELECT ticker FROM watch WHERE active=0 ORDER BY ticker")],
                 "windows":dict(db.execute("SELECT state,count(*) FROM job GROUP BY state")),
                 "research":dict(db.execute("SELECT state,count(*) FROM research GROUP BY state")),
@@ -332,8 +403,8 @@ def inspect_queue(args):
                         "SELECT ticker,day,number,started,finished,cache FROM attempt ORDER BY started DESC LIMIT 200")]}
         db.execute("BEGIN IMMEDIATE")
         row = db.execute("SELECT state,tries FROM job WHERE ticker=? AND day=?",(args.ticker,args.day)).fetchone()
-        if not row or row["state"]!="needs_review" or not args.reason.strip():
-            raise ValueError("requeue requires an exhausted window and a reason")
+        if not row or row["state"] not in ("needs_review","waiting_sources","continuation_ready") or not args.reason.strip():
+            raise ValueError("requeue requires a waiting window and a reason")
         db.execute("CREATE TABLE IF NOT EXISTS requeue(ticker TEXT,day TEXT,at REAL,reason TEXT)")
         db.execute("INSERT INTO requeue VALUES (?,?,?,?)",(args.ticker,args.day,time.time(),args.reason))
         db.execute("UPDATE job SET state='pending',due=0 WHERE ticker=? AND day=?",(args.ticker,args.day))
@@ -347,7 +418,7 @@ def _health(db,root):
     states = dict(db.execute("""SELECT state,count(*) FROM job JOIN watch USING(ticker)
                                 WHERE active=1 GROUP BY state"""))
     oldest, ready = db.execute("""SELECT min(day),coalesce(sum(due<=?),0) FROM job JOIN watch USING(ticker)
-                                  WHERE active=1 AND state='pending'""",(now,)).fetchone()
+                                  WHERE active=1 AND state IN (?,?,?)""",(now,*_RUNNABLE)).fetchone()
     recent = db.execute("""SELECT finished-started,json_extract(report,'$.reason')
         FROM attempt WHERE finished IS NOT NULL ORDER BY finished DESC LIMIT 1000""").fetchall()
     durations = sorted(max(0,r[0]) for r in recent if r[1]!="worker_interrupted")

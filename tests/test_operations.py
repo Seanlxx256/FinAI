@@ -1,9 +1,11 @@
 """Safety regressions for the US pilot's operational entry points."""
 from datetime import date
+from contextlib import closing
 import json
 from pathlib import Path
 import tempfile
 import unittest
+import sqlite3
 from unittest.mock import patch
 
 from d2d.ai.client import FixtureClient
@@ -64,3 +66,49 @@ class Operations(unittest.TestCase):
         self.assertTrue(client.complete(**args).ok)
         self.assertTrue(client.complete(**dict(args,user="second document")).skipped)
         self.assertEqual(sum(x["calls"] for x in client.usage()),1)
+
+    def test_monitor_reuses_seed_and_journal_after_navigation_limit(self):
+        day=date(2026,11,4)
+        captures=[]
+        def discover(fetcher,tickers,start,end,**kwargs):
+            return {"start":str(start),"end":str(end),"mode":"live","candidate_count":0,
+                    "securities":[{"ticker":tickers[0],"sec":{"status":"examined"},"ir":{},
+                                   "candidates":[],"attempts":[]}]}
+        def search(seed,**kwargs):
+            captures.append(dict(kwargs,seed=seed))
+            kwargs['db_path'].touch()
+            state='waiting_sources' if kwargs['continue_search'] else 'ready'
+            row=dict(seed['securities'][0],research_agent=dict(actions=1,coverage_complete=False,
+                     stop='navigation_budget',continuation=dict(state=state,frontier=[])))
+            return dict(seed,securities=[row])
+        with patch('d2d.us_monitor.discover',side_effect=discover) as initial,patch('d2d.us_monitor.research_window',side_effect=search):
+            self.assertEqual(tick(self.root,['AAPL'],day,through=day,max_jobs=1)['windows'],{'continuation_ready':1})
+            with closing(sqlite3.connect(self.root/'monitor.sqlite')) as db, db:
+                db.execute('UPDATE job SET due=0')
+            self.assertEqual(tick(self.root,['AAPL'],day,through=day,max_jobs=1)['windows'],{'waiting_sources':1})
+        self.assertEqual(initial.call_count,1)
+        self.assertTrue(captures[1]['continue_search'])
+        self.assertEqual(captures[0]['seed'],captures[1]['seed'])
+        self.assertEqual(captures[0]['db_path'],captures[1]['db_path'])
+
+    def test_source_wait_remains_active_after_three_attempts_and_configuration_change_wakes_it(self):
+        day=date(2026,11,4)
+        def discover(fetcher,tickers,start,end,**kwargs):
+            return {"start":str(start),"end":str(end),"mode":"live","candidate_count":0,
+                    "securities":[{"ticker":tickers[0],"sec":{"status":"submissions_unavailable"},
+                                   "ir":{},"candidates":[],"attempts":[]}]}
+        with patch('d2d.us_monitor.discover',side_effect=discover) as initial:
+            for _ in range(4):
+                self.assertEqual(tick(self.root,['AAPL'],day,through=day,max_jobs=1,research_policy='baseline')['windows'],
+                                 {'waiting_sources':1})
+                with closing(sqlite3.connect(self.root/'monitor.sqlite')) as db, db:
+                    self.assertGreater(db.execute('SELECT due FROM job').fetchone()[0],0)
+                    db.execute('UPDATE job SET due=0')
+            with closing(sqlite3.connect(self.root/'monitor.sqlite')) as db, db:
+                db.execute('UPDATE job SET due=?',(2**40,))
+            self.assertEqual(tick(self.root,['AAPL'],day,through=day,max_jobs=1,research_policy='baseline')['windows'],
+                             {'waiting_sources':1})
+            self.assertEqual(initial.call_count,4)
+            tick(self.root,['AAPL'],day,through=day,max_jobs=1,research_policy='baseline',
+                 registry={'AAPL':{'ir_home':'https://investor.example.com/'}})
+            self.assertEqual(initial.call_count,5)
