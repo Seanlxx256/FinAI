@@ -43,6 +43,30 @@ class GroundTruthBuildTest(unittest.TestCase):
         # Decimal-equivalent amounts still count as equal.
         self.assertTrue(_gt.align_dividend(record, {**claim, "distribution_amount": "0.500"}))
         self.assertIsNone(_gt.align_dividend(record, {}))
+        # A different record date is a different period, not a comparable conflict.
+        self.assertIsNone(_gt.align_dividend(record, {**claim, "record_date": "2026-11-07"}))
+
+    def test_parse_finai_terms(self):
+        parsed = _gt.parse_finai_terms("现金派息", "每股 $0.98，登记 2027-02-18，支付 2027-03-11")
+        self.assertEqual(parsed, {"amount_per_share": "0.98",
+                                  "record_date": "2027-02-18", "payment_date": "2027-03-11"})
+        self.assertIsNone(_gt.parse_finai_terms("股份回购授权", "获授权回购额度 $750,000,000"))
+
+    def test_from_finai_stock_dividend_and_buyback(self):
+        dividend = _gt.from_finai_stock({
+            "ticker": "MSFT", "types": "现金派息", "disclosed": "2026-12-02",
+            "terms": "每股 $0.98，登记 2027-02-18，支付 2027-03-11",
+            "urls": ["https://news.microsoft.com/x"],
+        })
+        self.assertEqual(dividend["family"], "CASH_DIVIDEND")
+        self.assertEqual(dividend["terms"]["amount_per_share"], "0.98")
+        self.assertEqual(dividend["dates"]["record_date"], "2027-02-18")
+        buyback = _gt.from_finai_stock({
+            "ticker": "BURL", "types": "股份回购授权", "disclosed": "2026-11-24",
+            "terms": "获授权回购额度 $750,000,000", "urls": ["https://burl/x"],
+        })
+        self.assertEqual(buyback["family"], "OUT_OF_SCOPE")
+        self.assertNotIn("amount_per_share", buyback["terms"])
 
     def test_latest_dividend(self):
         records = [

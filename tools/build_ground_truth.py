@@ -1,10 +1,11 @@
 """Build the 46-stock corporate-action ground-truth candidate.
 
 Consolidates the teammate's sourced holdings-history (46 events with citations)
-into a canonical per-ticker ground-truth candidate and cross-checks it against
-FinAI's JGLO research records and supplier claims. The output is a PROVISIONAL
-reference: every record is sourced but not yet independently signed off, so
-``signoff`` stays ``pending`` until a human attests each event.
+and FinAI's JGLO research records into a canonical per-ticker ground-truth
+candidate, then cross-checks dividends against FinAI's supplier claims. The
+output is a PROVISIONAL reference: every record is sourced but not yet
+independently signed off, so ``signoff`` stays ``pending`` until a human attests
+each event.
 
 Run from the repository root::
 
@@ -63,7 +64,7 @@ def normalize(event):
 
 
 def load_finai_stocks(results_file):
-    """Ticker -> FinAI research record (verdict, qualification, types, disclosed)."""
+    """Ticker -> FinAI research record (verdict, qualification, types, terms)."""
     rows = json.loads(results_file.read_text(encoding="utf-8"))["stocks"]
     return {row["ticker"]: row for row in rows}
 
@@ -87,18 +88,68 @@ def latest_dividend(records):
 
 def align_dividend(record, claim_fields):
     """True/False/None: does the sourced dividend agree with the FinAI claim on
-    amount, record and pay date? None when there is no comparable claim."""
+    amount and pay date? None when there is no comparable claim (a different
+    dividend period or missing claim fields)."""
     if record is None or not claim_fields:
         return None
     if not all(claim_fields.get(k) for k in ("record_date", "pay_date", "distribution_amount")):
         return None
+    if record["dates"].get("record_date") != claim_fields.get("record_date"):
+        return None  # a different dividend period, not a comparable conflict
     amount_ok = _decimal(record["terms"].get("amount_per_share")) == _decimal(claim_fields["distribution_amount"])
-    record_ok = record["dates"].get("record_date") == claim_fields.get("record_date")
     pay_ok = record["dates"].get("payment_date") == claim_fields.get("pay_date")
-    return amount_ok and record_ok and pay_ok
+    return amount_ok and pay_ok
+
+
+def parse_finai_terms(types, terms):
+    """Extract (amount, record_date, pay_date) from FinAI's human-readable terms."""
+    if not types or "现金派息" not in types:
+        return None
+    amount = re.search(r"每股 \$?([\d.]+)", terms or "")
+    record = re.search(r"登记 (\d{4}-\d{2}-\d{2})", terms or "")
+    pay = re.search(r"支付 (\d{4}-\d{2}-\d{2})", terms or "")
+    return {
+        "amount_per_share": amount.group(1) if amount else None,
+        "record_date": record.group(1) if record else None,
+        "payment_date": pay.group(1) if pay else None,
+    }
+
+
+def from_finai_stock(stock):
+    """Build a canonical record for a ticker covered only by FinAI's research row."""
+    ticker = stock["ticker"]
+    types = stock.get("types") or ""
+    terms = stock.get("terms") or ""
+    disclosed = stock.get("disclosed")
+    source_url = (stock.get("urls") or [None])[0]
+    parsed = parse_finai_terms(types, terms)
+    if parsed:
+        dates = {role: value for role, value in (
+            ("announcement_date", disclosed), ("record_date", parsed["record_date"]),
+            ("payment_date", parsed["payment_date"])) if value}
+        gt_terms = {"amount_per_share": parsed["amount_per_share"], "currency": "USD"}
+        return {
+            "ticker": ticker, "family": "CASH_DIVIDEND",
+            "event_id": f"{ticker.lower()}-div-finai-{disclosed or 'undated'}",
+            "dates": dates, "terms": gt_terms,
+            "source": {"source_url": source_url, "source_title": types,
+                       "observed_on": disclosed, "public_date": disclosed},
+            "provenance": "finai-jglo-stocks", "signoff": "pending",
+        }
+    # A non-dividend corporate action (e.g. a buyback) outside the five families.
+    return {
+        "ticker": ticker, "family": "OUT_OF_SCOPE",
+        "event_id": f"{ticker.lower()}-other-{disclosed or 'undated'}",
+        "dates": {"announcement_date": disclosed} if disclosed else {},
+        "terms": {"description": terms} if terms else {},
+        "source": {"source_url": source_url, "source_title": types,
+                   "observed_on": disclosed, "public_date": disclosed},
+        "provenance": "finai-jglo-stocks", "signoff": "pending",
+    }
 
 
 def main():
+    universe = [line.strip() for line in UNIVERSE.read_text().split() if line.strip()]
     events = [normalize(e) for e in json.loads(HOLDINGS.read_text(encoding="utf-8"))["events"]]
     stocks = load_finai_stocks(RESULTS)
     claims = load_finai_claims(CLAIMS_DIR)
@@ -110,30 +161,46 @@ def main():
         record["finai_verdict"] = stock.get("verdict")
         record["finai_qualification"] = stock.get("qualification")
 
+    # Fill universe members that the holdings-history does not cover.
+    missing = sorted(set(universe) - set(by_ticker))
+    for ticker in missing:
+        stock = stocks.get(ticker)
+        if stock is None:
+            continue
+        record = from_finai_stock(stock)
+        record["finai_verdict"] = stock.get("verdict")
+        record["finai_qualification"] = stock.get("qualification")
+        events.append(record)
+        by_ticker[ticker].append(record)
+    still_missing = sorted(set(universe) - set(by_ticker))
+
     # Cross-check the latest sourced dividend per ticker against the FinAI claim.
-    matches, mismatches, no_claim = [], [], []
+    matches, mismatches, no_claim, different_period = [], [], [], []
     for ticker, records in sorted(by_ticker.items()):
         latest = latest_dividend(records)
-        match = align_dividend(latest, claims.get(ticker))
-        if match is True:
-            matches.append(ticker)
-        elif match is False:
-            mismatches.append(ticker)
-        elif latest is not None:
+        if latest is None:
+            continue
+        claim = claims.get(ticker) or {}
+        if not all(claim.get(k) for k in ("record_date", "pay_date", "distribution_amount")):
             no_claim.append(ticker)
+            continue
+        if latest["dates"].get("record_date") != claim.get("record_date"):
+            different_period.append(ticker)
+            continue
+        match = align_dividend(latest, claim)
+        (matches if match is True else mismatches).append(ticker)
 
     family_counts = Counter(r["family"] for r in events)
-    universe = [line.strip() for line in UNIVERSE.read_text().split() if line.strip()]
-    missing = sorted(set(universe) - set(by_ticker))
     payload = {
         "as_of": date.today().isoformat(), "universe": len(universe),
-        "covered_tickers": len(by_ticker), "missing_tickers": missing,
+        "covered_tickers": len(by_ticker), "missing_tickers": still_missing,
         "signoff": "pending_independent_review",
         "source": ["teammate-holdings-history", "finai-jglo-stocks-and-claims"],
         "family_counts": dict(family_counts),
         "alignment": {
             "latest_dividend_match": sorted(matches),
             "latest_dividend_mismatch": sorted(mismatches),
+            "latest_dividend_different_period": sorted(different_period),
             "latest_dividend_no_comparable_claim": sorted(no_claim),
             "finai_verdicts": dict(Counter(r["finai_verdict"] for r in events)),
         },
@@ -141,14 +208,16 @@ def main():
     }
     OUTPUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    print(f"universe: {len(universe)}  covered: {len(by_ticker)}  events: {len(events)}  (signoff: 0 signed / {len(events)} pending)")
-    if missing:
-        print(f"missing from holdings-history: {missing}")
+    print(f"universe: {len(universe)}  covered: {len(by_ticker)}  events: {len(events)}  (signoff: 0 / {len(events)} pending)")
+    if still_missing:
+        print(f"still missing: {still_missing}")
     print("family_counts:", dict(family_counts))
-    print(f"latest-dividend cross-check: match {len(matches)} / mismatch {len(mismatches)} / no-claim {len(no_claim)}")
+    print(f"latest-dividend cross-check: match {len(matches)} / mismatch {len(mismatches)} / different-period {len(different_period)} / no-claim {len(no_claim)}")
     print("finai verdicts:", dict(Counter(r["finai_verdict"] for r in events)))
     if mismatches:
         print("mismatched tickers:", sorted(mismatches))
+    if different_period:
+        print("different-period tickers (research newer than claim):", sorted(different_period))
     print(f"wrote {OUTPUT}")
 
 

@@ -1,23 +1,18 @@
 {
   "as_of": "2026-12-07",
   "universe": 46,
-  "covered_tickers": 41,
-  "missing_tickers": [
-    "BURL",
-    "MA",
-    "MSFT",
-    "NVDA",
-    "PLTR"
-  ],
+  "covered_tickers": 46,
+  "missing_tickers": [],
   "signoff": "pending_independent_review",
   "source": [
     "teammate-holdings-history",
     "finai-jglo-stocks-and-claims"
   ],
   "family_counts": {
-    "CASH_DIVIDEND": 38,
+    "CASH_DIVIDEND": 41,
     "STOCK_SPLIT": 3,
-    "CASH_MERGER": 5
+    "CASH_MERGER": 5,
+    "OUT_OF_SCOPE": 2
   },
   "alignment": {
     "latest_dividend_match": [
@@ -44,6 +39,7 @@
       "MS",
       "MU",
       "NEE",
+      "NVDA",
       "SCHW",
       "SYK",
       "UNH",
@@ -57,13 +53,18 @@
       "YUMC"
     ],
     "latest_dividend_mismatch": [],
+    "latest_dividend_different_period": [
+      "MA",
+      "MSFT"
+    ],
     "latest_dividend_no_comparable_claim": [],
     "finai_verdicts": {
-      "PENDING_EVIDENCE": 24,
+      "PENDING_EVIDENCE": 25,
       "BLOCKED": 11,
-      "VERIFIED": 3,
+      "VERIFIED": 4,
       "REVIEW_REQUIRED": 2,
-      "无派息 claim": 6
+      "无派息 claim": 8,
+      "INDICATIVE": 1
     }
   },
   "events": [
@@ -1249,6 +1250,120 @@
         "evidence_text": "AutoZone acquired the outstanding stock of IMC effective September 27, 2014. Cash flows used for the acquisition were $75.7 million."
       },
       "provenance": "teammate-holdings-history",
+      "signoff": "pending",
+      "finai_verdict": "无派息 claim",
+      "finai_qualification": "研究记录，未独立签核"
+    },
+    {
+      "ticker": "BURL",
+      "family": "OUT_OF_SCOPE",
+      "event_id": "burl-other-2026-11-24",
+      "dates": {
+        "announcement_date": "2026-11-24"
+      },
+      "terms": {
+        "description": "获授权回购额度 $750,000,000"
+      },
+      "source": {
+        "source_url": "https://www.burlingtoninvestors.com/node/14221/pdf#page=2",
+        "source_title": "股份回购授权",
+        "observed_on": "2026-11-24",
+        "public_date": "2026-11-24"
+      },
+      "provenance": "finai-jglo-stocks",
+      "signoff": "pending",
+      "finai_verdict": "无派息 claim",
+      "finai_qualification": "研究记录，未独立签核"
+    },
+    {
+      "ticker": "MA",
+      "family": "CASH_DIVIDEND",
+      "event_id": "ma-div-finai-2026-12-01",
+      "dates": {
+        "announcement_date": "2026-12-01",
+        "record_date": "2027-01-08",
+        "payment_date": "2027-02-09"
+      },
+      "terms": {
+        "amount_per_share": "1.00",
+        "currency": "USD"
+      },
+      "source": {
+        "source_url": "https://investor.mastercard.com/investor-news/investor-news-details/2026/Mastercard-Board-of-Directors-Announces-Quarterly-Dividend-and-16-Billion-Share-Repurchase-Program/default.aspx",
+        "source_title": "现金派息、股份回购授权",
+        "observed_on": "2026-12-01",
+        "public_date": "2026-12-01"
+      },
+      "provenance": "finai-jglo-stocks",
+      "signoff": "pending",
+      "finai_verdict": "PENDING_EVIDENCE",
+      "finai_qualification": "研究记录，未独立签核"
+    },
+    {
+      "ticker": "MSFT",
+      "family": "CASH_DIVIDEND",
+      "event_id": "msft-div-finai-2026-12-02",
+      "dates": {
+        "announcement_date": "2026-12-02",
+        "record_date": "2027-02-18",
+        "payment_date": "2027-03-11"
+      },
+      "terms": {
+        "amount_per_share": "0.98",
+        "currency": "USD"
+      },
+      "source": {
+        "source_url": "https://news.microsoft.com/source/2026/12/02/microsoft-announces-quarterly-dividend-30/",
+        "source_title": "现金派息",
+        "observed_on": "2026-12-02",
+        "public_date": "2026-12-02"
+      },
+      "provenance": "finai-jglo-stocks",
+      "signoff": "pending",
+      "finai_verdict": "VERIFIED",
+      "finai_qualification": "研究记录，未独立签核"
+    },
+    {
+      "ticker": "NVDA",
+      "family": "CASH_DIVIDEND",
+      "event_id": "nvda-div-finai-2026-11-17",
+      "dates": {
+        "announcement_date": "2026-11-17",
+        "record_date": "2026-12-02",
+        "payment_date": "2026-12-23"
+      },
+      "terms": {
+        "amount_per_share": "0.25",
+        "currency": "USD"
+      },
+      "source": {
+        "source_url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027",
+        "source_title": "现金派息",
+        "observed_on": "2026-11-17",
+        "public_date": "2026-11-17"
+      },
+      "provenance": "finai-jglo-stocks",
+      "signoff": "pending",
+      "finai_verdict": "INDICATIVE",
+      "finai_qualification": "研究记录，未独立签核"
+    },
+    {
+      "ticker": "PLTR",
+      "family": "OUT_OF_SCOPE",
+      "event_id": "pltr-other-2026-02-17",
+      "dates": {
+        "announcement_date": "2026-02-17"
+      },
+      "terms": {
+        "description": "披露回购计划于 2026-01 终止"
+      },
+      "source": {
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000011/pltr-20251231.htm",
+        "source_title": "回购计划终止",
+        "observed_on": "2026-02-17",
+        "public_date": "2026-02-17"
+      },
+      "provenance": "finai-jglo-stocks",
       "signoff": "pending",
       "finai_verdict": "无派息 claim",
       "finai_qualification": "研究记录，未独立签核"
