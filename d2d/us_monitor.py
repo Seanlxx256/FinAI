@@ -8,7 +8,7 @@ import sqlite3
 import time
 from zoneinfo import ZoneInfo
 
-from .net import Fetcher, Recorder
+from .net import Fetcher, Recorder, SourceAccessBatch
 from urllib.parse import urlsplit
 from .sources.issuer import load_registry
 from .us_discovery import discover, live_sec_fetcher
@@ -128,9 +128,10 @@ def tick(root, tickers, start, *, through=None, max_jobs=10, registry=None, mode
             # remain open and now use the same cooled-down source retry as new work.
             db.execute("UPDATE job SET state='waiting_sources',due=max(due,?) WHERE state='needs_review'",
                        (time.time()+120,))
+        access_batch = SourceAccessBatch()
         index_recorder=Recorder("monitor-search-index")
         index_fetcher=(Fetcher(root/"search-index"/"snapshots",index_recorder,mode="live",allowed_hosts={"api.gdeltproject.org"},
-                        timeout=6,content_parse=False) if search_index=="gdelt" else None)
+                        timeout=6,content_parse=False,access_batch=access_batch) if search_index=="gdelt" else None)
         for _ in range(max_jobs):
             row = db.execute("""SELECT ticker,day,tries FROM job WHERE state IN (?,?,?) AND due<=?
                               AND ticker IN (SELECT ticker FROM watch WHERE active=1)
@@ -157,8 +158,8 @@ def tick(root, tickers, start, *, through=None, max_jobs=10, registry=None, mode
                     if home.scheme != "https" or not home.hostname:
                         raise ValueError("approved issuer homepage must use HTTPS")
                     ir_fetcher = Fetcher(cache,recorder,
-                                         allowed_hosts={home.hostname},content_parse=True)
-                sec_fetcher = live_sec_fetcher(cache, recorder)
+                                         allowed_hosts={home.hostname},content_parse=True,access_batch=access_batch)
+                sec_fetcher = live_sec_fetcher(cache, recorder, access_batch=access_batch)
                 seed = seed or discover(sec_fetcher, [ticker],
                                     date.fromisoformat(day)-timedelta(days=1), date.fromisoformat(day),
                                     issuer_registry=registry, ir_fetcher=ir_fetcher, registered_ciks=registered_ciks, max_archive_pages=4)
@@ -171,9 +172,9 @@ def tick(root, tickers, start, *, through=None, max_jobs=10, registry=None, mode
                     fs={home.netloc:ir_fetcher} if ir_fetcher else {}
                     for u in entry.get("official_archives",[]):
                         host=urlsplit(u).netloc
-                        if host and host not in fs:fs[host]=Fetcher(cache,recorder,allowed_hosts={host},timeout=6,content_parse=True)
+                        if host and host not in fs:fs[host]=Fetcher(cache,recorder,allowed_hosts={host},timeout=6,content_parse=True,access_batch=access_batch)
                     def source_fetcher(**kwargs):
-                        return Fetcher(cache,recorder,**kwargs)
+                        return Fetcher(cache,recorder,access_batch=access_batch,**kwargs)
                     linked_fetcher,confirmed_fetcher=issuer_fetcher_factories(source_fetcher)
                     captured=research_window(captured,entry=entry,fetchers=fs,db_path=cache.parent/"research-actions.sqlite",
                                              mode=research_policy,model=planner,index_fetcher=index_fetcher,evidence_cache=cache,
@@ -182,7 +183,7 @@ def tick(root, tickers, start, *, through=None, max_jobs=10, registry=None, mode
                                              sec_fetcher=sec_fetcher,web_model=web_model,
                                              identity_fetcher=source_fetcher(allowed_hosts={"www.nasdaq.com","www.nyse.com"},
                                                                             timeout=6,content_parse=True),
-                                             publisher_fetcher=Fetcher(cache,recorder,allowed_hosts={"www.nasdaq.com"},
+                                             publisher_fetcher=source_fetcher(allowed_hosts={"www.nasdaq.com"},
                                                                        timeout=6,content_parse=True))
                     collect_listing_source(sec_fetcher,captured["securities"][0])
                 result = captured["securities"][0]
@@ -296,6 +297,7 @@ def tick(root, tickers, start, *, through=None, max_jobs=10, registry=None, mode
                 "windows":dict(db.execute("SELECT state,count(*) FROM job GROUP BY state")),
                 "research":dict(db.execute("SELECT state,count(*) FROM research GROUP BY state")),
                 "unreadable_cost_ledgers":sorted(unknown),
+                "source_access":access_batch.report(),
                 "reserved_or_spent_calls":sum(v[0] for v in costs.values()),
                 "reserved_or_spent_tokens":sum(v[1] for v in costs.values())}
 def _research_cost(db, path, *, cache_terminal):

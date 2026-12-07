@@ -59,6 +59,8 @@ def audit(root,ledger,case_replay=None):
     frozen=read_sealed(root/'predictions.json',seal);proto=read_sealed(root/'protocol.json',frozen['protocol_sha256'])
     if frozen.get('review_queue_sha256'):
         read_sealed(root/'review-queue.json',frozen['review_queue_sha256'])
+    if frozen.get('source_access_sha256'):
+        read_sealed(root/'source-access.json',frozen['source_access_sha256'])
     if proto.get('raw_corpus_sha256'):
         archive=read_sealed(root/'source-inventory.json',proto['raw_corpus_sha256'])
         for url,sha in archive['aliases'].items():pinned_pair(root/'snapshots',url,sha)

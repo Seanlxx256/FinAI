@@ -23,6 +23,7 @@ import urllib.parse
 import urllib.request
 from urllib.parse import urlsplit
 from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from collections import OrderedDict
 
@@ -100,10 +101,59 @@ class Recorder:
         return a
 
 
+class SourceAccessBatch:
+    """Share live access failures across serial fetchers in one collection batch."""
+
+    def __init__(self):
+        self.host_failures = {}
+        self.denied_urls = {}
+        self.last_hit = {}
+        self.skipped = 0
+        self.failures = []
+
+    def hold(self, route, url, outcome, status, reason, *, seconds=None, whole_host=False):
+        host = urlsplit(url).netloc
+        key = (route, host) if whole_host else (route, url)
+        until = time.monotonic() + seconds if seconds is not None else None
+        record = dict(route=route, host=host, initiating_url=url, outcome=outcome.value,
+                      http_status=status, reason=reason, scope="host" if whole_host else "url",
+                      retry_after_seconds=seconds, observed_at=now_iso())
+        (self.host_failures if whole_host else self.denied_urls)[key] = (until, record)
+        self.failures.append(record)
+
+    def blocked(self, route, url):
+        for table, key in ((self.host_failures, (route, urlsplit(url).netloc)),
+                           (self.denied_urls, (route, url))):
+            if saved := table.get(key):
+                until, record = saved
+                if until is None or time.monotonic() < until:
+                    return record
+                del table[key]
+        return None
+
+    def report(self):
+        return {"failures": self.failures, "shared_skips": self.skipped}
+
+
+def _retry_delay(value):
+    if value:
+        try:
+            if value.isascii() and value.isdigit():
+                delay = int(value)
+                return max(1, delay) if delay <= 365 * 86400 else None
+            when = parsedate_to_datetime(value)
+            if when.tzinfo is not None:
+                return max(1, int((when - datetime.now(timezone.utc)).total_seconds()) + 1)
+        except (ValueError, OverflowError, TypeError, IndexError):
+            pass
+    return 60
+
+
 class Fetcher:
     def __init__(self, cache_dir: Path, recorder: Recorder, mode: str = "live",
                  max_age_hours: float = 24.0, timeout: float = 25.0,
-                 content_parse: bool = False, *, opener=None, allowed_hosts=None):
+                 content_parse: bool = False, *, opener=None, allowed_hosts=None,
+                 access_batch=None, access_route="default"):
         self.cache_dir = Path(cache_dir)
         self.cache_dir.mkdir(parents=True, exist_ok=True)
         self.recorder = recorder
@@ -123,8 +173,9 @@ class Fetcher:
         self.parse_cache_hits = 0
         self.parse_cache_misses = 0
         self.parse_elapsed_ms = 0.0
-        self._last_hit: dict[str, float] = {}
-        self._denied: set[str] = set()
+        self.access_batch = access_batch or SourceAccessBatch()
+        self.access_route = access_route
+        self._last_hit = self.access_batch.last_hit
         # robots.txt is enforced here, at the single network entry point, so no
         # adapter can route around it. The policy cache sits beside the snapshots.
         self.robots = RobotsPolicy(self.cache_dir.parent / "robots", USER_AGENT, opener=opener)
@@ -284,12 +335,6 @@ class Fetcher:
                 return SourceDocument("", url, source_type, now_iso(), None, False,
                                       error="source not allowed for this fetcher")
 
-        if url in self._denied:
-            self.recorder.add(step, source_type.value, url, Outcome.ACCESS_DENIED,
-                              0, 403, "previously denied; not retried")
-            return SourceDocument("", url, source_type, now_iso(), 403, False,
-                                  error="access denied earlier in this run")
-
         cached = self._read_cache(url)
         cached_path = None
         if cached is None:
@@ -333,11 +378,23 @@ class Fetcher:
 
         # Only live requests are gated. Reading our own snapshot is not a
         # request to the site, so the cache branch above is deliberately exempt.
+        if hold := self.access_batch.blocked(self.access_route, url):
+            self.access_batch.skipped += 1
+            why = f"shared {hold['scope']} failure: {hold['reason']}"
+            self.recorder.add(step, source_type.value, url, Outcome(hold["outcome"]),
+                              int((time.monotonic() - t0) * 1000), hold["http_status"], why)
+            return SourceDocument("", url, source_type, now_iso(), hold["http_status"], False, error=why)
         if self.opener is None:
             self.opener = source_opener(restrict_redirects=self.allowed_hosts is not None)
             self.robots.opener = self.opener
         allowed, why = self.robots.check(url)
         if not allowed:
+            policy = self.robots.report().get(urlsplit(url).netloc, {})
+            state = policy.get("state")
+            if state in ("denied", "unreachable", "not_a_policy"):
+                delay = 900 if state == "unreachable" else None
+                self.access_batch.hold(self.access_route, url, Outcome.ROBOTS_DISALLOWED, None,
+                                       why, seconds=delay, whole_host=True)
             self.recorder.add(step, source_type.value, url, Outcome.ROBOTS_DISALLOWED,
                               int((time.monotonic() - t0) * 1000), detail=why)
             return SourceDocument("", url, source_type, now_iso(), None, False,
@@ -347,8 +404,8 @@ class Fetcher:
         elapsed = int((time.monotonic() - t0) * 1000)
 
         if err == "denied":
-            self._denied.add(url)
             outcome = Outcome.ACCESS_DENIED
+            self.access_batch.hold(self.access_route, url, outcome, status, err)
         elif status == 404:
             outcome = Outcome.NOT_FOUND
         elif err == "timeout":
@@ -357,6 +414,9 @@ class Fetcher:
             outcome = Outcome.HTTP_ERROR
         else:
             outcome = Outcome.OK
+
+        if err == "timeout" or (status and 500 <= status < 600) or err.startswith("network:"):
+            self.access_batch.hold(self.access_route, url, outcome, status, err, seconds=45, whole_host=True)
 
         meta = {}
         if raw is not None and status and 200 <= status < 300:
@@ -379,12 +439,8 @@ class Fetcher:
 
     # ---------------- network ----------------
     def _network(self, url: str) -> tuple[bytes | None, int | None, str, str]:
-        # Per-host circuit breaker. One unresponsive host used to stall the whole
-        # run: a warm pass sat for 14 minutes on an ESTABLISHED socket with no
-        # bytes arriving. Wait before probing again so a transient outage
-        # cannot prevent later securities from reaching the host.
         host = urlsplit(url).netloc
-        if host in getattr(self, "_limited_hosts", set()):
+        if (hold := self.access_batch.blocked(self.access_route, url)) and hold["http_status"] == 429:
             return None, 429, "", "rate limit still active for this collection"
         trips = getattr(self, "_host_timeouts", None)
         if trips is None:
@@ -395,7 +451,6 @@ class Fetcher:
         if trips.get(host, 0) >= 2:
             if time.monotonic() < reopen_at.get(host, float("inf")):
                 return None, None, "", "host circuit open"
-            # Permit only one half-open request. A failed probe restores cooldown.
             trips[host] = 1
         retries = 2
         budget = getattr(self, "_timeout_override", None) or self.timeout
@@ -425,11 +480,11 @@ class Fetcher:
                 if e.code == 404:
                     return None, 404, "", "not found"
                 if e.code == 429:
-                    if not hasattr(self, "_limited_hosts"):
-                        self._limited_hosts = set()
-                    self._limited_hosts.add(host)
                     retry_after = e.headers.get("Retry-After") if e.headers else None
-                    return None, 429, "", "rate limited" + (f"; retry-after {retry_after}" if retry_after else "")
+                    reason = "rate limited" + (f"; retry-after {retry_after}" if retry_after else "")
+                    self.access_batch.hold(self.access_route, url, Outcome.HTTP_ERROR, 429, reason,
+                                           seconds=_retry_delay(retry_after), whole_host=True)
+                    return None, 429, "", reason
                 if 500 <= e.code < 600 and attempt < retries:
                     time.sleep(1.5 * (attempt + 1))
                     continue

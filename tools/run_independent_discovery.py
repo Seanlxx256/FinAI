@@ -26,7 +26,7 @@ from d2d.ai.config import configure
 from d2d.discovery_isolation import isolated_inputs
 from d2d.disclosure_search import BRAVE_HOST, brave_opener
 from d2d.implementation import fingerprint
-from d2d.net import Fetcher, Recorder
+from d2d.net import Fetcher, Recorder, SourceAccessBatch
 from d2d.snapshots import atomic_write
 from d2d.research_tools import issuer_fetcher_factories
 from d2d.us_discovery import discover
@@ -127,8 +127,10 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
     cache = root/'snapshots'
     corpus=getattr(a,'raw_replay_sha256',None)
     cache.mkdir(exist_ok=resume or bool(corpus))
+    access_batch = SourceAccessBatch()
+
     def fetcher(**kwargs):
-        f=Fetcher(cache,rec,mode='replay' if corpus else 'live',**kwargs)
+        f=Fetcher(cache,rec,access_batch=access_batch,mode='replay' if corpus else 'live',**kwargs)
         if corpus:
             from d2d.robots import looks_like_policy
             for host in kwargs.get('allowed_hosts',set()):
@@ -275,6 +277,7 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
                 print(json.dumps(dict(stage='issuer_captured',position=pos,total=len(ids),ticker=t,
                                       candidate_documents=result['candidate_count'],
                                       acquisition_elapsed_ms=result['acquisition_elapsed_ms'])),flush=True)
+    access_sha = save(root/'source-access.json', access_batch.report())
     batch = root/'research.sqlite'
     us_batch.initialize(batch,ids,str(a.start),str(a.end),[cache],manifests=manifests,
                         issuer_registry=root/'issuer-registry.json',live_model_id=model.model_id if model else None)
@@ -315,7 +318,7 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
                    model_configuration=cfg['configuration'],real_model_calls=sum(u['calls'] for u in usage),
                    batch_outcomes=research['summary']['discovery_outcomes'],work_slice=work)
     digest = save(root/'predictions.json',dict(protocol_sha256=protocol_sha,research_sha256=research_sha,case_results_sha256=case_sha,
-                   review_queue_sha256=queue_sha,case_build_elapsed_ms=timings,
+                   review_queue_sha256=queue_sha,source_access_sha256=access_sha,case_build_elapsed_ms=timings,
                    summary=summary,rows=[dict(ticker=r['ticker'],candidates=r['candidates'],
                    review_leads=r['review_leads'],evidence_log_sha256=hashlib.sha256((root/'issuers'/f"{r['ticker']}.json").read_bytes()).hexdigest()) for r in rows]))
     atomic_write(root/'predictions.sha256',(digest+'\n').encode())

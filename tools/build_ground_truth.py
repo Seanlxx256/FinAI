@@ -12,6 +12,7 @@ Run from the repository root::
     python3 tools/build_ground_truth.py
 """
 
+import hashlib
 import json
 import re
 from collections import Counter, defaultdict
@@ -48,16 +49,38 @@ def normalize(event):
     family = event.get("event_type")
     if family not in FAMILIES:
         raise ValueError(f"unknown event_type: {family}")
-    dates = {role: event[role] for role in ("announcement_date", "record_date", "payment_date")
-             if event.get(role) is not None}
+    fields = event.get("fields") or {}
+    date_roles = ("announcement_date", "board_approval_date", "disclosure_date",
+                  "record_date", "payment_date", "ex_date", "effective_date",
+                  "legal_effective_date", "market_effective_date", "distribution_date", "completion_date")
+    dates = {role: value for role in date_roles
+             if (value := event.get(role) or fields.get(role))}
     terms = {}
     amount = parse_amount(event.get("amount_per_share"))
     if amount is not None:
         terms["amount_per_share"] = amount
-        terms["currency"] = "USD"
+    for key in ("currency", "target", "cash_consideration", "pre_split_amount_per_share", "amount_basis"):
+        if fields.get(key) is not None:
+            terms[key] = fields[key]
+    if fields.get("split_ratio"):
+        terms["new_per_old"] = fields["split_ratio"]
+    if state := fields.get("state"):
+        terms["transaction_status"] = state.lower()
+        if terms["transaction_status"] != "completed":
+            dates.pop("completion_date", None)
+    group = {}
+    installment = re.fullmatch(r"([1-9]\d*) of ([1-9]\d*)", str(fields.get("installment") or ""))
+    if installment and event.get("source_url") and dates.get("announcement_date"):
+        index, total = map(int, installment.groups())
+        if index <= total:
+            key = json.dumps([event["ticker"], family, dates["announcement_date"], event["source_url"]])
+            group["declaration_id"] = "declaration:" + hashlib.sha256(key.encode()).hexdigest()[:24]
+            terms.update(installment_number=index, installment_count=total)
+            if amount := parse_amount(fields.get("total_declared_per_share")):
+                terms["declaration_total_per_share"] = amount
     return {
         "ticker": event["ticker"], "family": family, "event_id": event["event_id"],
-        "dates": dates, "terms": terms,
+        "dates": dates, "terms": terms, **group,
         "source": {k: event.get(k) for k in ("source_url", "source_title", "source_access",
                                              "observed_on", "public_date", "locator", "evidence_text")},
         "provenance": "teammate-holdings-history", "signoff": "pending",
@@ -128,7 +151,7 @@ def from_finai_stock(stock):
         dates = {role: value for role, value in (
             ("announcement_date", disclosed), ("record_date", parsed["record_date"]),
             ("payment_date", parsed["payment_date"])) if value}
-        gt_terms = {"amount_per_share": parsed["amount_per_share"], "currency": "USD"}
+        gt_terms = {"amount_per_share": parsed["amount_per_share"]} if parsed["amount_per_share"] else {}
         return {
             "ticker": ticker, "family": "CASH_DIVIDEND",
             "event_id": f"{ticker.lower()}-div-finai-{disclosed or 'undated'}",
@@ -149,45 +172,10 @@ def from_finai_stock(stock):
     }
 
 
-_DATE_ROLE_BY_FAMILY = {
-    "STOCK_SPLIT": "effective_date", "CASH_MERGER": "completion_date",
-    "MERGER": "completion_date", "SPIN_OFF": "completion_date",
-}
-
-
-def _event_id_date(event_id):
-    """Extract a YYYY-MM-DD (or year) from a trailing date in an event id."""
-    match = re.search(r"((?:19|20)\d{2}(?:0[1-9]|1[0-2])(?:[0-2]\d|3[01]))$", event_id or "")
-    if match:
-        s = match.group(1)
-        return f"{s[:4]}-{s[4:6]}-{s[6:8]}"
-    match = re.search(r"((?:19|20)\d{2})$", event_id or "")
-    if match:
-        return f"{match.group(1)}-01-01"
-    return None
-
-
-def fill_missing_dates(events):
-    """Give marker-only rare events (split/merger/spin-off) a structured date
-    derived from their event id, so they land inside/outside the right window
-    instead of staying undated."""
-    for event in events:
-        if event.get("dates"):
-            continue
-        role = _DATE_ROLE_BY_FAMILY.get(event.get("family"))
-        if role is None:
-            continue
-        value = _event_id_date(event.get("event_id"))
-        if value:
-            event["dates"] = {role: value}
-    return events
-
-
 def main():
     universe = [line.strip() for line in UNIVERSE.read_text().split() if line.strip()]
     events = [normalize(e) for e in json.loads(HOLDINGS.read_text(encoding="utf-8"))["events"]]
     events += json.loads(BACKFILL.read_text(encoding="utf-8"))["events"]
-    fill_missing_dates(events)
     stocks = load_finai_stocks(RESULTS)
     claims = load_finai_claims(CLAIMS_DIR)
 

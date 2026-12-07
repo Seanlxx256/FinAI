@@ -25,9 +25,9 @@ from .us_event import competing_dividends
 _FORMS = {"8-K", "8-K/A", "6-K", "6-K/A"}
 
 
-def live_sec_fetcher(cache_dir, recorder):
+def live_sec_fetcher(cache_dir, recorder, *, access_batch=None):
     return Fetcher(cache_dir, recorder,
-                   allowed_hosts={"www.sec.gov", "data.sec.gov"}, content_parse=True)
+                   allowed_hosts={"www.sec.gov", "data.sec.gov"}, content_parse=True, access_batch=access_batch)
 
 
 class _PublicationMarkup(HTMLParser):

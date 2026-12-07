@@ -25,7 +25,7 @@ class GroundTruthBuildTest(unittest.TestCase):
     def test_normalize_dividend(self):
         record = _gt.normalize(_dividend())
         self.assertEqual(record["family"], "CASH_DIVIDEND")
-        self.assertEqual(record["terms"], {"amount_per_share": "0.50", "currency": "USD"})
+        self.assertEqual(record["terms"], {"amount_per_share": "0.50"})
         self.assertEqual(record["dates"]["record_date"], "2026-11-06")
         self.assertEqual(record["signoff"], "pending")
 
@@ -33,6 +33,23 @@ class GroundTruthBuildTest(unittest.TestCase):
         record = _gt.normalize({"ticker": "AMD", "event_type": "CASH_MERGER", "event_id": "amd-x"})
         self.assertEqual(record["family"], "CASH_MERGER")
         self.assertEqual(record["terms"], {})
+
+    def test_identifier_suffix_does_not_supply_a_date(self):
+        marker = {"ticker": "EXM", "event_type": "CASH_MERGER", "event_id": "exm-20260401"}
+        pending = _gt.normalize({**marker, "fields": {"state": "Pending", "completion_date": "2026-04-01",
+                                                       "disclosure_date": "2026-04-01"}})
+        self.assertEqual(pending["dates"], {"disclosure_date": "2026-04-01"})
+        self.assertEqual(pending["terms"]["transaction_status"], "pending")
+        self.assertEqual(_gt.normalize(marker)["dates"], {})
+        completed = _gt.normalize({**marker, "fields": {"state": "Completed", "completion_date": "2026-04-02"}})
+        self.assertEqual(completed["dates"], {"completion_date": "2026-04-02"})
+
+    def test_publication_and_board_approval_are_distinct(self):
+        row = _gt.normalize({**_dividend(), "announcement_date": "2026-10-28",
+                             "board_approval_date": "2026-10-27", "public_date": "2026-10-30"})
+        self.assertEqual(row["dates"]["announcement_date"], "2026-10-28")
+        self.assertEqual(row["dates"]["board_approval_date"], "2026-10-27")
+        self.assertEqual(row["source"]["public_date"], "2026-10-30")
 
     def test_align_dividend(self):
         record = _gt.normalize(_dividend())

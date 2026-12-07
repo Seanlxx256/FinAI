@@ -371,6 +371,15 @@ def _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetc
     denied_origins={urlsplit(a['url']).netloc for a in row['attempts']
                     if a.get('step')=='official_ir_home' and
                     (a.get('outcome') in ('ROBOTS_DISALLOWED','ACCESS_DENIED') or a.get('http_status') in (401,403,429))}
+    cache_owner = next(iter(fetchers.values()), publisher_fetcher)
+    cache = evidence_cache if evidence_cache is not None else cache_owner.cache_dir if cache_owner else None
+    can_register = sibling_fetcher_factory or issuer_fetcher_factory
+    sec_denied = any(urlsplit(a['url']).netloc == 'www.sec.gov'
+                     and a['outcome'] == 'ROBOTS_DISALLOWED' and a.get('detail') != 'path disallowed by robots.txt'
+                     for a in row['attempts'])
+    exchange_option = profile_option(row, cache) if cache is not None and identity_fetcher and can_register else None
+    disclosure_option = filing_option(row, cache, end) if cache is not None and sec_fetcher and can_register and not sec_denied else None
+    origin_options = [option for option in (exchange_option, disclosure_option) if option]
     if len(history)==1:
         initial=[];primary=next(iter(sources.values()),None)
         if primary:
@@ -382,6 +391,9 @@ def _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetc
                 initial.append(action('search_archive',legal(home,home),'Registered official archive','security master',88))
         if web_index.available(index_fetcher):
             for host in sources.keys()-denied_origins:initial.extend(web_index.search_options(host,start,end))
+        if not row['candidates'] and not (sources.keys() - denied_origins):
+            # Exchange and filing identity checks are useful with no web-search or model results.
+            initial.extend(origin_options)
         if row.get('sec',{}).get('status') in ('registered_identity_mismatch','registered_ticker_mismatch'):
             initial=[]
         _write(db,'inventory',options=ranked(initial))
@@ -413,20 +425,13 @@ def _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetc
             options.extend(e['options'])
     assessments={(e['assessment']['url'],e['assessment']['sha256']):e['assessment']
                  for e in history if e['action']=='evidence_assessed'}
-    cache_owner=next(iter(fetchers.values()),publisher_fetcher)
-    cache=evidence_cache if evidence_cache is not None else cache_owner.cache_dir if cache_owner else None
     original_hosts = set(sources)
     logged_links = {e['host'] for e in history if e['action']=='official_origin_linked'}
-    add_sibling_fetcher = sibling_fetcher_factory or issuer_fetcher_factory
+    add_sibling_fetcher = can_register
 
     leads = {}
-    exchange_option = profile_option(row,cache) if cache is not None and identity_fetcher and add_sibling_fetcher else None
-    sec_denied=any(urlsplit(a['url']).netloc=='www.sec.gov' and a['outcome'] in ('ROBOTS_DISALLOWED','ACCESS_DENIED')
-                   for a in row['attempts'])
     if sec_denied:
         blocked_hosts.add('www.sec.gov')
-    disclosure_option=filing_option(row,cache,end) if cache is not None and sec_fetcher and add_sibling_fetcher and not sec_denied else None
-    origin_options=[x for x in (exchange_option,disclosure_option) if x]
 
     def advance_origin(obs):
         for lead in obs.get('unregistered_leads',()):
@@ -501,6 +506,9 @@ def _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetc
             and (option['tool']!='search_sitemap' or sitemap_reads[urlsplit(option['url']).netloc]<_SITEMAP_CAP_PER_ORIGIN)
             and (urlsplit(option["url"]).netloc in fetchers or option["tool"] in _INDEX_ACTIONS)
             for option in options)
+        if not known and not (sources.keys() - blocked_hosts - denied_origins):
+            known_ids = {item['id'] for item in options}
+            options.extend(item for item in origin_options if item['id'] not in known_ids)
         if publisher_allowed and not known and not publisher_added and (denied_origins or blocked_hosts or source_exhausted):
             fallbacks=[action("search_publisher_archive",publisher_index(row["ticker"]),
                               "Read Nasdaq publisher directory","registered publisher archive",64)]
@@ -592,8 +600,10 @@ def _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetc
         if count>=budget['max_actions']:stop='action_budget';break
         if time.monotonic()>=deadline:stop='time_budget';break
         if not menu:
-            stop=('origin_confirmation_unresolved' if leads and not (sources.keys()-blocked_hosts-denied_origins)
-                  else 'no_new_permitted_leads')
+            tried_identity = any(_visit_key(candidate['url']) in seen for candidate in origin_options)
+            stop = ('origin_confirmation_unresolved'
+                    if (leads or tried_identity) and not (sources.keys() - blocked_hosts - denied_origins)
+                    else 'no_new_permitted_leads')
             break
         if navigation>=navigation_cap:
             menu=[x for x in menu if _action_type(x["tool"])=="read"]
@@ -663,7 +673,10 @@ def _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetc
         except (OSError,ValueError,TypeError,KeyError) as exc:
             obs=dict(url=spec['url'],outcome='tool_error_'+type(exc).__name__,options=[],candidate=None,lead=None)
         attempts=f.recorder.attempts[offset:] if f is not None else []
-        if obs['outcome'] in ('access_challenge','denied') or any(a.outcome.value in ('ACCESS_DENIED','ROBOTS_DISALLOWED') or a.http_status==429 for a in attempts):
+        if (obs['outcome'] == 'access_challenge' or any(
+                a.http_status == 429 or (a.outcome.value == 'ROBOTS_DISALLOWED'
+                and a.detail != 'path disallowed by robots.txt')
+                or a.detail.startswith('shared host failure:') for a in attempts)):
             obs['suspend_host']=urlsplit(spec['url']).netloc
         if obs.get('suspend_host'):
             blocked_hosts.add(obs['suspend_host'])

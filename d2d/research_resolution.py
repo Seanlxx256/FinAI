@@ -135,6 +135,8 @@ def grounded_rows(events,text):
         result=dict(component=e.get('component','unknown'),source=e.get('source',{}),fields=fields,
              issues=sorted(set(e.get('grounding_rejections',[]))|set(e.get('field_errors',{}).values())|
                     ({'unanchored_field'} if len(fields)!=len(e.get('field_evidence',{})) else set())))
+        if 'declaration_span' in e:
+            result['declaration_span']=e['declaration_span']
         if 'component_basis' in e:
             result['component_basis']=e['component_basis']
         component_quote=e.get('component_evidence') or {}

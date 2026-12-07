@@ -1,7 +1,8 @@
 """Migrate data/ground-truth-46.json into the versioned SQLite store.
 
 The store defaults to ``data/ground-truth.sqlite``. Import is idempotent: the
-same event_id never creates a second row. Supplier claims are also bound to
+same event_id never creates a second row. Changed unsigned candidates get a new
+version. Supplier claims are also bound to
 ground-truth events so the expected verdict is answerable per claim.
 
 Run from the repository root::
@@ -16,7 +17,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from d2d.ground_truth_db import bind_claim, connect, counts, import_from_file
+from d2d.ground_truth_db import bind_claim, connect, counts, import_from_file, refresh_unsigned_candidates
+from d2d.research_resolution import term_equal
 
 GT = ROOT / "data/ground-truth-46.json"
 
@@ -39,18 +41,25 @@ def bind_supplier_claims(db, gt):
             continue
         fields = claim.get("fields", {})
         event_id, diffs = None, {}
-        for event in by_ticker.get(ticker, []):
-            if event["family"] != "CASH_DIVIDEND":
-                continue
-            if event.get("dates", {}).get("record_date") == fields.get("record_date"):
-                event_id = event["event_id"]
-                amt = event.get("terms", {}).get("amount_per_share")
-                if amt is not None and amt != fields.get("distribution_amount"):
-                    diffs["amount"] = {"claim": fields.get("distribution_amount"), "event": amt}
-                pay = event.get("dates", {}).get("payment_date")
-                if pay != fields.get("pay_date"):
-                    diffs["pay_date"] = {"claim": fields.get("pay_date"), "event": pay}
-                break
+        record = fields.get("record_date")
+        matches = [event for event in by_ticker.get(ticker, []) if record and event["family"] == "CASH_DIVIDEND"
+                   and event.get("dates", {}).get("record_date") == record]
+        if len(matches) > 1:
+            # A shared record date cannot identify an installment. Require
+            # corroborating payment and rate terms before binding a claim.
+            matches = [event for event in matches if fields.get("pay_date") and fields.get("distribution_amount")
+                       and event["dates"].get("payment_date") == fields["pay_date"]
+                       and term_equal("amount", event.get("terms", {}).get("amount_per_share"),
+                                      fields["distribution_amount"])]
+        if len(matches) == 1:
+            event = matches[0]
+            event_id = event["event_id"]
+            amt = event.get("terms", {}).get("amount_per_share")
+            if amt is not None and not term_equal("amount", amt, fields.get("distribution_amount")):
+                diffs["amount"] = {"claim": fields.get("distribution_amount"), "event": amt}
+            pay = event.get("dates", {}).get("payment_date")
+            if pay != fields.get("pay_date"):
+                diffs["pay_date"] = {"claim": fields.get("pay_date"), "event": pay}
         expected = _VERDICT.get(verdict, "PENDING_EVIDENCE")  # "无派息 claim" -> pending
         bind_claim(db, source, sid, 1, expected, event_id=event_id, field_differences=diffs)
         bound += 1
@@ -68,6 +77,7 @@ def main():
     db = connect(args.db)
     try:
         added = import_from_file(db, GT)
+        refreshed = refresh_unsigned_candidates(db, gt["events"])
         bound = bind_supplier_claims(db, gt)
     finally:
         db.close()
@@ -78,7 +88,7 @@ def main():
     finally:
         db.close()
 
-    print(f"imported {added} new events; bound {bound} supplier claims")
+    print(f"imported {added} new events; refreshed {refreshed} candidates; bound {bound} supplier claims")
     print(f"store: {args.db}")
     for table, n in c.items():
         print(f"  {table:22s} {n}")

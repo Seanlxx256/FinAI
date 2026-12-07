@@ -5,6 +5,7 @@ import re
 from collections import Counter
 from dataclasses import dataclass
 from datetime import date
+from itertools import islice
 
 from ..extract import (DATE_FRAG, EX_RX, NON_COMMON_RX, PAY_RX, PAY_RX2, RECORD_RX, RECORD_RX2,
                        _amount, _has_final_declaration, _NEGATED_OR_CLOSED_RX, event_shape_flags)
@@ -12,13 +13,14 @@ from ..dividend_tables import dividend_table_rows
 from ..disclosure_evidence import currency_codes
 from ..textutil import parse_date
 from .chunks import select_chunks
+from .dividend_schedules import schedule_rows
 from .dividend_terms import (RAISED_RATE, AUTHORIZATION, BOARD_AUTHORIZATION, CASH_PAYMENT_DATE, INCREASE_DECLARATION,
                              TRANSFER_RECORD_DATE, board_increase_terms, prior_dividend_comparison, scan_rates)
 from .schema import COMPONENTS
 
 
 REFERENCE_SCHEMA_VERSION = "ai-reference-1"
-REFERENCE_PROMPT_VERSION = "ai-reference-prompt-5"
+REFERENCE_PROMPT_VERSION = "ai-reference-prompt-6"
 _DIVIDEND = re.compile(r"\b(?:dividends?|distributions?)\b", re.I)
 _EVENT_MENTION = re.compile(r"(?<!ex[- ])\b(?:dividends?|distributions?)\b", re.I)
 _COMPONENT = re.compile(r"\b(regular|ordinary|special|supplemental)\b[^.;]{0,60}?\bdividends?\b", re.I)
@@ -252,12 +254,19 @@ def _table_rows(doc_text, tables):
 def build_reference_prompt(doc, chunks, tables):
     sources = {}
     paragraphs = []
-    for index, paragraph in enumerate(_paragraphs(chunks, doc.published_at), start=1):
+    schedules = list(islice(schedule_rows(doc.text, tables, doc.published_at), _MAX_ROWS + 1))
+    for index, paragraph in enumerate([*_paragraphs(chunks, doc.published_at), *schedules[:_MAX_ROWS]], start=1):
         reference = {"paragraph_id": f"p{index}"}
-        paragraphs.append({**reference, "text": paragraph["text"]})
+        display = {**reference, "text": paragraph["text"]}
+        if "schedule_fields" in paragraph:
+            start, end = paragraph["declaration_span"]
+            display["schedule_context"] = doc.text[start:end]
+            paragraph["document_text"] = doc.text
+            paragraph["published_at"] = doc.published_at
+        paragraphs.append(display)
         sources[tuple(reference.values())] = (reference, paragraph, None)
     grids = {}
-    omitted = 0
+    omitted = max(0, len(schedules) - _MAX_ROWS)
     for reference, context, columns, cells, fields, errors in _table_rows(doc.text, tables):
         if len(sources) - len(paragraphs) >= _MAX_ROWS:
             omitted += 1
@@ -298,6 +307,13 @@ def prepare_reference_input(doc, security, tables):
 
 
 def _prose_fields(paragraph, reference, *, published_at=None, trace=None):
+    if schedule := paragraph.get("schedule_fields"):
+        # Pre-grounded schedules were bound while reading the original document.
+        publication = parse_date(published_at or paragraph["published_at"] or "")
+        if not publication or schedule["record_date"][0] < publication.isoformat():
+            return {}, {"binding": "announcement_after_event_date"}
+        return {name: _evidence(value, paragraph["document_text"][a:b], (a, b), reference)
+                for name, (value, (a, b)) in schedule.items()}, {}
     sentences = paragraph.get("sentences", [paragraph])
     fields, errors = {}, {}
     rates = []
@@ -439,6 +455,8 @@ def _event_review(reference, fields, errors, component, labels, paragraph):
         anchor = paragraph.get("sentences", [paragraph])[0]
         result["class_scope"] = _evidence("common_classes",anchor["text"],
                                            (anchor["start"],anchor["start"]+len(anchor["text"])),reference)
+    if group := paragraph.get("declaration_span"):
+        result["declaration_span"] = group
     if "sentences" in paragraph:
         result["binding_spans"] = [[item["start"], item["start"] + len(item["text"])]
                                    for item in paragraph["sentences"]]

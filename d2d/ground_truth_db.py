@@ -20,10 +20,9 @@ import json
 import re
 import sqlite3
 from contextlib import closing
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
-
-from .ground_truth import classify
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS securities (
@@ -191,37 +190,43 @@ def _split_component(terms):
     return None
 
 
-def import_event(db, record):
-    """Insert one candidate event + version, preserving original fields verbatim.
-
-    Idempotent: importing the same event_id again changes nothing.
-    """
-    ticker = record["ticker"]
+def _event_identity(record):
     family = record["family"]
-    if family not in _FAMILY_COMPONENT:
-        family = "OTHER_CORPORATE_ACTION"
-    coarse, default_component = _FAMILY_COMPONENT[family]
-    component = record.get("component") or default_component
+    coarse, _ = _FAMILY_COMPONENT.get(family, ("OTHER_CORPORATE_ACTION", None))
+    component = record.get("component")
     if coarse == "STOCK_SPLIT" and component is None:
         component = _split_component(record.get("terms") or {})
+    return _security_id(record["ticker"]), coarse, component
 
-    sec = _security_id(ticker)
+
+def _candidate_content(record):
+    dates = record.get("dates") or {}
+    terms = record.get("terms") or {}
+    state = terms.get("transaction_status")
+    status = "pending" if state == "pending" else "announced"
+    if state and state != "completed":
+        dates = {role: value for role, value in dates.items() if role != "completion_date"}
+    return dates, terms, status
+
+
+def import_event(db, record):
+    """Insert a candidate and its first version. An existing ID is unchanged."""
+    sec, coarse, component = _event_identity(record)
+    dates, terms, status = _candidate_content(record)
     db.execute(
-        "INSERT OR IGNORE INTO securities (id, ticker) VALUES (?, ?)", (sec, ticker))
+        "INSERT OR IGNORE INTO securities (id, ticker) VALUES (?, ?)", (sec, record["ticker"]))
 
     db.execute(
-        "INSERT OR IGNORE INTO events (id, security_id, family, component, state) "
-        "VALUES (?, ?, ?, ?, 'candidate')",
-        (record["event_id"], sec, coarse, component))
+        "INSERT OR IGNORE INTO events (id, security_id, family, component, declaration_id, parent_event_id, state) "
+        "VALUES (?, ?, ?, ?, ?, ?, 'candidate')",
+        (record["event_id"], sec, coarse, component, record.get("declaration_id"), record.get("parent_event_id")))
 
-    # Preserve dates/terms as-is: absent fields stay absent, not defaulted.
-    dates = json.dumps(record.get("dates") or {}, sort_keys=True, ensure_ascii=False)
-    terms = json.dumps(record.get("terms") or {}, sort_keys=True, ensure_ascii=False)
     db.execute(
         "INSERT OR IGNORE INTO event_versions "
-        "(event_id, version, status, dates, terms, observed_at) "
-        "VALUES (?, 1, 'announced', ?, ?, ?)",
-        (record["event_id"], dates, terms, record.get("source", {}).get("observed_on")))
+        "(event_id, version, status, dates, terms, observed_at, published_at) "
+        "VALUES (?, 1, ?, ?, ?, ?, ?)",
+        (record["event_id"], status, _json_object(dates), _json_object(terms),
+         record.get("source", {}).get("observed_on"), record.get("source", {}).get("public_date")))
 
     # The source document is registered but not yet pinned: sha256 stays NULL
     # until a reviewer captures the original bytes.
@@ -251,9 +256,57 @@ def import_from_file(db, path):
     return import_events(db, payload["events"])
 
 
+def _json_object(value):
+    return json.dumps(value, sort_keys=True, ensure_ascii=False)
+
+
+def refresh_unsigned_candidates(db, records):
+    """Append corrected heads from the source feed and preserve prior versions."""
+    refreshed = 0
+    with db:
+        db.execute("BEGIN IMMEDIATE")
+        for record in records:
+            event_id = record["event_id"]
+            current = db.execute(
+                """SELECT e.*, v.version, v.dates, v.terms, v.status, v.published_at
+                   FROM events e JOIN event_versions v ON v.event_id=e.id
+                   WHERE e.id=? AND e.state='candidate'
+                     AND NOT EXISTS(SELECT 1 FROM reviews r WHERE r.target_type='event' AND r.target_id=e.id)
+                     AND NOT EXISTS(SELECT 1 FROM field_evidence f WHERE f.event_id=e.id)
+                   ORDER BY v.version DESC LIMIT 1""", (event_id,)).fetchone()
+            if current is None:
+                continue
+            sec, family, component = _event_identity(record)
+            if (sec, family) != (current["security_id"], current["family"]):
+                raise ValueError(f"candidate identity changed: {event_id}")
+            dates, terms, status = _candidate_content(record)
+            source = record.get("source") or {}
+            published = source.get("public_date")
+            declaration, parent = record.get("declaration_id"), record.get("parent_event_id")
+            if (dates, terms, status, component, declaration, parent) == (
+                    json.loads(current["dates"]), json.loads(current["terms"]), current["status"],
+                    current["component"], current["declaration_id"], current["parent_event_id"]):
+                continue
+            db.execute(
+                """INSERT INTO event_versions
+                   (event_id, version, status, published_at, observed_at, dates, terms, change_reason)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, 'candidate_source_correction')""",
+                (event_id, current["version"] + 1, status, published, source.get("observed_on"),
+                 _json_object(dates), _json_object(terms)))
+            db.execute("UPDATE events SET component=?, declaration_id=?, parent_event_id=? WHERE id=?",
+                       (component, declaration, parent, event_id))
+            if url := source.get("source_url"):
+                db.execute("""INSERT INTO documents (id, url, source_type, published_at)
+                              SELECT ?, ?, 'ISSUER', ?
+                              WHERE NOT EXISTS(SELECT 1 FROM documents WHERE url=? AND published_at IS ?)""",
+                           (f"doc:{event_id}:v{current['version'] + 1}", url, published, url, published))
+            refreshed += 1
+    return refreshed
+
+
 def what_happened(db, ticker=None, family=None):
     """Events (latest version) with their terms, optionally filtered."""
-    sql = ("SELECT e.id, e.security_id, e.family, e.component, e.state, "
+    sql = ("SELECT e.id, e.security_id, e.family, e.component, e.state, e.declaration_id, e.parent_event_id, "
            "v.version, v.status, v.dates, v.terms, v.change_reason "
            "FROM events e JOIN event_versions v ON v.event_id = e.id "
            "WHERE v.version = (SELECT max(version) FROM event_versions w WHERE w.event_id = e.id)")
@@ -494,68 +547,145 @@ def release_checksum(db, task_id, release_version):
     return row["checksum"] if row else None
 
 
-_PRIMARY_DATE = ("announcement_date", "record_date", "completion_date", "effective_date",
-                 "scheduled_trade_date", "market_effective_date", "distribution_date")
+_IDENTITY_DATES = ("announcement_date", "record_date", "payment_date", "completion_date",
+                   "effective_date", "legal_effective_date", "scheduled_trade_date",
+                   "market_effective_date", "distribution_date")
+_DISTINGUISHERS = ("announcement_date", "record_date", "payment_date", "installment_number", "component", "amount_per_share")
 
 
-def _event_key(security_id, family, dates):
-    for role in _PRIMARY_DATE:
-        value = (dates or {}).get(role)
-        if value:
-            return (security_id, family, role, value)
-    return (security_id, family, None, None)
+def _benchmark_fields(event):
+    dates = dict(event.get("dates") or {})
+    terms = dict(event.get("terms") or {})
+    for alias, role in (("publication_date", "announcement_date"), ("pay_date", "payment_date")):
+        if alias in dates:
+            value = dates.pop(alias)
+            if role in dates and dates[role] != value:
+                raise ValueError(f"conflicting {alias} and {role}")
+            dates[role] = value
+    if "amount" in terms and "amount_per_share" not in terms:
+        terms["amount_per_share"] = terms.pop("amount")
+    if (component := event.get("component")) not in (None, "unknown"):
+        terms["component"] = component
+    return dates, terms
+
+
+def _field_equal(field, expected, actual):
+    if field.endswith("_per_share"):
+        try:
+            amount = Decimal(str(expected))
+            return amount.is_finite() and amount == Decimal(str(actual))
+        except (InvalidOperation, ValueError):
+            return False
+    return expected == actual
+
+
+def _in_benchmark_window(event, task_input):
+    role = task_input.get("date_role")
+    start, end = task_input.get("start"), task_input.get("end")
+    if not role or not (start or end):
+        return True
+    role = {"publication_date": "announcement_date", "pay_date": "payment_date"}.get(role, role)
+    if role == "completion_date" and event["status"] == "pending":
+        return False
+    value = event["dates"].get(role)
+    if not value:
+        return False
+    return date.fromisoformat(start or "0001-01-01") <= date.fromisoformat(value) <= date.fromisoformat(end or "9999-12-31")
+
+
+def _pair_weight(ref, agent, *, discriminators):
+    rd, rt = ref["dates"], ref["terms"]
+    ad, at = agent["dates"], agent["terms"]
+    matching_dates = {role for role in _IDENTITY_DATES if rd.get(role) and rd[role] == ad.get(role)}
+    if not matching_dates:
+        return 0
+    # An explicitly different public declaration now represents another event.
+    if rd.get("announcement_date") and ad.get("announcement_date") and "announcement_date" not in matching_dates:
+        return 0
+    expected, actual = rd | rt, ad | at
+    common = [f for f in _DISTINGUISHERS if expected.get(f) is not None and actual.get(f) is not None]
+    matches = {f for f in common if _field_equal(f, expected[f], actual[f])}
+    if discriminators and not matches.intersection(discriminators):
+        return 0
+    return 1 + len(matching_dates) + 3 * len(matches) - min(len(common) - len(matches), 1)
+
+
+def _match_group(reference, pool):
+    """Consume a prediction once; identical duplicates remain extra."""
+    values = [ref["dates"] | ref["terms"] for ref in reference]
+    discriminators = set()
+    for field in _DISTINGUISHERS:
+        known = [row[field] for row in values if row.get(field) is not None]
+        if known and any(not _field_equal(field, known[0], value) for value in known[1:]):
+            discriminators.add(field)
+    remaining = dict(enumerate(pool))
+    matches = []
+    # Give the strongest independently aligned pair first use of a prediction.
+    while reference and remaining:
+        pairs = [(_pair_weight(ref, agent, discriminators=discriminators), i, j)
+                 for i, ref in enumerate(reference) for j, agent in remaining.items()]
+        strength, i, j = max(pairs, key=lambda pair: pair[0])
+        if strength <= 0:
+            break
+        contenders = {r for w, r, p in pairs if p == j and w == strength}
+        if len(contenders) > 1:
+            # A shared date/amount with no remaining way to identify the row
+            # cannot turn an ambiguous prediction into a correct installment.
+            del remaining[j]
+            continue
+        matches.append((reference.pop(i), remaining.pop(j)))
+    return matches
 
 
 def score_benchmark(db, task_id, release_version, agent_events):
-    """Compare an Agent's output against a frozen reference release.
-
-    ``agent_events`` is a list of dicts ``{security_id, family, dates, terms}``
-    (the Agent's normalized output). Returns event recall, field accuracy and
-    extra/missed counts. It does not open the reference early: the release is
-    read only after the Agent output is supplied.
-    """
+    """Score normalized Agent output against a frozen set of known events."""
     row = db.execute(
-        "SELECT reference_events FROM benchmark_releases WHERE task_id=? AND release_version=?",
+        """SELECT r.reference_events, t.input FROM benchmark_releases r
+           JOIN benchmark_tasks t ON t.id=r.task_id WHERE r.task_id=? AND r.release_version=?""",
         (task_id, release_version)).fetchone()
     if row is None:
         raise ValueError(f"unknown release {task_id}:{release_version}")
-    ref_ids = json.loads(row["reference_events"])
-
+    task_input = json.loads(row["input"])
     reference = []
-    for item in ref_ids:
+    for item in json.loads(row["reference_events"]):
         rec = db.execute(
-            "SELECT e.security_id, e.family, v.dates, v.terms FROM events e "
-            "JOIN event_versions v ON v.event_id = e.id AND v.version = ? "
-            "WHERE e.id = ?", (item["version"], item["event_id"])).fetchone()
-        if rec is not None:
-            reference.append({"event_id": item["event_id"], "security_id": rec["security_id"],
-                              "family": rec["family"], "dates": json.loads(rec["dates"]),
-                              "terms": json.loads(rec["terms"])})
+            """SELECT e.security_id, e.family, e.component, e.declaration_id, v.status, v.dates, v.terms
+               FROM events e JOIN event_versions v ON v.event_id=e.id AND v.version=? WHERE e.id=?""",
+            (item["version"], item["event_id"])).fetchone()
+        if rec is None:
+            raise ValueError(f"release reference is missing: {item['event_id']}")
+        normalized = dict(rec, event_id=item["event_id"], dates=json.loads(rec["dates"]), terms=json.loads(rec["terms"]))
+        normalized["dates"], normalized["terms"] = _benchmark_fields(normalized)
+        if _in_benchmark_window(normalized, task_input):
+            reference.append(normalized)
 
-    pool = {_event_key(e.get("security_id"), e.get("family"), e.get("dates")): e
-            for e in agent_events}
-    matched, missed, field_scores = [], [], []
-    for ref in reference:
-        key = _event_key(ref["security_id"], ref["family"], ref["dates"])
-        agent = pool.pop(key, None)
-        if agent is None:
-            missed.append(ref["event_id"])
-            continue
-        matched.append(ref["event_id"])
-        for field in ("amount_per_share", "currency"):
-            rv = ref["terms"].get(field)
-            av = (agent.get("terms") or {}).get(field)
-            if rv is not None:
-                field_scores.append(rv == av)
-        for field in ("record_date", "payment_date", "completion_date", "effective_date"):
-            rv = ref["dates"].get(field)
-            av = (agent.get("dates") or {}).get(field)
-            if rv is not None:
-                field_scores.append(rv == av)
+    matches = []
+    pending_refs = {}
+    predictions = {}
+    for event in reference:
+        pending_refs.setdefault((event["security_id"], event["family"]), []).append(event)
+    for event in agent_events:
+        dates, terms = _benchmark_fields(event)
+        family, _ = _FAMILY_COMPONENT.get(event.get("family"), (event.get("family"), None))
+        predictions.setdefault((event.get("security_id"), family), []).append({"dates": dates, "terms": terms})
+    for identity, refs in pending_refs.items():
+        matches.extend(_match_group(list(refs), predictions.get(identity, [])))
 
-    n = len(reference)
-    return {"reference_events": n, "matched_events": len(matched),
-            "missed_events": len(missed), "extra_events": len(pool),
-            "event_recall": len(matched) / n if n else None,
+    field_scores = []
+    matched_ids = {r["event_id"] for r, _ in matches}
+    for ref, agent in matches:
+        expected = ref["dates"] | ref["terms"]
+        actual = agent["dates"] | agent["terms"]
+        for field, value in expected.items():
+            if value is not None:
+                field_scores.append(_field_equal(field, value, actual.get(field)))
+    declarations = {r["declaration_id"] or r["event_id"] for r in reference}
+    hit_declarations = {r["declaration_id"] or r["event_id"] for r, _ in matches}
+    count = len(reference)
+    missed = [r["event_id"] for r in reference if r["event_id"] not in matched_ids]
+    return {"reference_events": count, "matched_events": len(matches),
+            "missed_events": len(missed), "extra_events": len(agent_events) - len(matches),
+            "event_recall": len(matches) / count if count else None,
             "field_accuracy": sum(field_scores) / len(field_scores) if field_scores else None,
-            "missed_event_ids": missed}
+            "field_count": len(field_scores), "missed_event_ids": missed,
+            "reference_declarations": len(declarations), "matched_declarations": len(hit_declarations)}

@@ -41,6 +41,7 @@ def issuer_fetcher_factories(fetcher):
         @lru_cache(maxsize=None)
         def bind(host):
             return fetcher(allowed_hosts={host},timeout=6,content_parse=True,
+                           access_route="issuer-confirmed" if allow_proxy else "issuer-public-direct",
                            opener=source_opener(restrict_redirects=True,public_only=True,
                                                 allow_configured_proxy=allow_proxy))
         return bind

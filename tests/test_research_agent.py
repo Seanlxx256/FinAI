@@ -298,6 +298,30 @@ class InvestigatorTests(unittest.TestCase):
                 from d2d.issuer_origin import pinned_origins
                 self.assertEqual(pinned_origins(self.cache,self.case['securities'][0],profile,meta['sha256']),{})
 
+    def test_rules_switch_to_exchange_bound_issuer_after_sec_robots_denial(self):
+        identity = 'https://data.sec.gov/submissions/CIK0000001234.json'
+        meta = self.put(identity, json.dumps({'cik': 1234, 'tickers': ['STXQ'], 'exchanges': ['Nasdaq'],
+                                             'name': 'Fixture Issuer Inc.'}), 'application/json')
+        row = self.case['securities'][0]
+        row['sec'] = dict(status='examined', cik='1234', identity_sha256=meta['sha256'])
+        row['attempts'] = [dict(url='https://www.sec.gov/Archives/edgar/data/1234/filing',
+                                step='sec_filing_index', outcome='ROBOTS_DISALLOWED',
+                                detail='robots.txt returned 401/403; whole host off limits')]
+        profile = 'https://www.nasdaq.com/market-activity/stocks/stxq'
+        self.put(profile, f'<main><h1>Fixture Issuer Inc. Common Stock (STXQ)</h1>'
+                          f'<p>An official listed company profile for investors.</p>'
+                          f'<a href="{self.home}">Company Website</a></main>')
+        self.controls()
+        self.put(self.home, '<html><body><h1>Investors</h1><p>Official releases</p>'
+                            '<a href="/quarterly-dividend">Board declares regular cash dividend</a></body></html>')
+        result = investigate(self.case, entry={}, fetchers={}, mode='rules',
+                             db_path=self.root/'fallback.sqlite', identity_fetcher=self.f,
+                             issuer_fetcher_factory=lambda host: self.f, evidence_cache=self.cache)
+        self.assertEqual([c['url'] for c in result['securities'][0]['candidates']],
+                         [self.base+'/quarterly-dividend'])
+        self.assertEqual([a.url for a in self.f.recorder.attempts[:3]],
+                         [profile, self.home, self.base+'/quarterly-dividend'])
+
     def test_sec_website_confirmation_is_bound_to_the_primary_annual_filing_and_date(self):
         from d2d.issuer_origin import execute_profile, filing_option, pinned_origins
         identity='https://data.sec.gov/submissions/CIK0000001234.json'

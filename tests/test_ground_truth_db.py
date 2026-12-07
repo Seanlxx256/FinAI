@@ -6,7 +6,7 @@ from d2d.ground_truth_db import (add_field_evidence, bind_claim, connect, counts
                                  coverage_state, create_benchmark_task,
                                  expected_verdict, field_evidence_for,
                                  freeze_release, import_event, import_events,
-                                 release_checksum, score_benchmark, sign_coverage,
+                                 refresh_unsigned_candidates, release_checksum, score_benchmark, sign_coverage,
                                  sign_event, signoff_state, what_happened)
 
 
@@ -68,6 +68,24 @@ class GroundTruthDbTest(unittest.TestCase):
     def test_import_events_reports_new_count(self):
         self.assertEqual(import_events(self.db, [_dividend("AAPL"), _dividend("MSFT")]), 2)
         self.assertEqual(import_events(self.db, [_dividend("AAPL")]), 0)  # already there
+
+    def test_refresh_preserves_history_and_leaves_reviewed_records_untouched(self):
+        record = {"ticker": "AAA", "family": "CASH_MERGER", "event_id": "aaa-2026",
+                  "dates": {"completion_date": "2026-01-01"}, "terms": {}}
+        import_events(self.db, [record])
+        updated = {**record, "dates": {"disclosure_date": "2026-04-01"},
+                   "terms": {"transaction_status": "pending"}}
+        self.assertEqual(refresh_unsigned_candidates(self.db, [updated]), 1)
+        self.assertEqual(refresh_unsigned_candidates(self.db, [updated]), 0)
+        head = what_happened(self.db, ticker="AAA")[0]
+        self.assertEqual((head["version"], head["status"]), (2, "pending"))
+        self.assertNotIn("completion_date", head["dates"])
+        old = self.db.execute("SELECT dates FROM event_versions WHERE event_id=? AND version=1",
+                              (record["event_id"],)).fetchone()
+        self.assertEqual(json.loads(old["dates"])["completion_date"], "2026-01-01")
+        sign_event(self.db, record["event_id"], "reviewer", "a" * 64)
+        self.assertEqual(refresh_unsigned_candidates(self.db, [record]), 0)
+        self.assertEqual(what_happened(self.db, ticker="AAA")[0]["version"], 2)
 
     def test_signoff_validates_and_goes_stale_on_term_change(self):
         rec = _dividend()
