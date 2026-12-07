@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% set roles = {'announcement_date':'公告日', 'record_date':'登记日', 'ex_date':'除息日', 'pay_date':'公告所列付款日', 'effective_date':'生效日', 'legal_effective_date':'法律生效日', 'market_effective_date':'市场生效日', 'scheduled_trade_date':'计划按新比例交易', 'distribution_date':'分配日', 'completion_date':'完成日', 'disclosure_date':'进展披露日', 'filing_date':'申报日', 'cancellation_date':'取消日'} %}
+{% set families = {'CASH_DIVIDEND':'现金分红','STOCK_SPLIT':'正向拆股','REVERSE_STOCK_SPLIT':'反向拆股','SPIN_OFF':'分拆','CASH_MERGER':'现金并购'} %}
+{% set states = {'VERIFIED':'核验通过','INDICATIVE':'部分条款有依据','BLOCKED':'字段核验受阻','SOURCE_SUPPORTED':'官方原文支持','LEAD_REVIEW':'线索待复核'} %}
+{% set access = {'ARCHIVED':'已归档','WEB_INSPECTED':'已查看官方原文','SEARCH_RESULT':'搜索结果','SEARCH_SNIPPET':'搜索摘要','ACCESS_DENIED':'本地请求被拒绝（403）'} %}
+{% set terms = {'amount_per_share':'每股金额','currency':'币种','split_ratio':'拆股比例','target':'标的','state':'交易状态','share_class':'股份类别','currency_symbol':'原币种符号','cash_consideration':'现金对价'} %}
+{% block title %}{{ '各公司最近一次 CA' if latest else '近期 CA 事件' }}{% endblock %}
+{% macro dates(items) %}
+  {% for m in items %}<div><time datetime="{{ m.date }}">{{ m.date }}</time> <span class="subtle">{{ roles.get(m.role, m.role|label) }}</span>{% if m.date > result.as_of %} <small>计划</small>{% endif %}</div>{% endfor %}
+{% endmacro %}
+{% macro sources(items) %}
+  {% for s in items if s.url|official_link %}
+    <div><a href="{{ s.url|official_link }}" target="_blank" rel="noopener noreferrer">{{ s.title or s.url|source_name }}</a> <small class="subtle">{{ access.get(s.access, s.access|label) }}</small></div>
+    {% if s.quote or s.locator or s.published_date %}<details><summary>原文依据</summary><div class="proof small">
+      {% if s.published_date %}<p>公开日期 {{ s.published_date }}</p>{% elif s.observed_on %}<p>查阅日期 {{ s.observed_on }}，原始公开日待证</p>{% endif %}
+      {% if s.quote %}<p>{{ s.quote }}</p>{% endif %}
+      {% if s.locator %}<p>{{ s.locator|value }}</p>{% endif %}
+      {% if s.sha256 %}<p>SHA-256 {{ s.sha256 }}</p>{% endif %}
+    </div></details>{% endif %}
+  {% endfor %}
+{% endmacro %}
+{% macro event_cells(row) %}
+  <td><strong>{{ families[row.family] }}</strong><br><span class="subtle small">{{ states.get(row.status, row.status) }}</span>
+    {% if row.time_basis == 'OBSERVED_OFFICIAL_PAGE' or row.time_basis == 'CONTEMPORARY_ONLY' %}<div class="small subtle">原始公开日待证</div>{% endif %}
+    {% if row.library_id %}<div><a href="{{ url_for('detail', event_id=row.library_id) }}">事件档案</a></div>{% endif %}
+    {% if row.cell_id %}<div><a href="{{ url_for('daily_ca', day=row.check_date, run=row.run_id, cell=row.cell_id) }}">检索记录</a></div>{% endif %}
+  </td>
+  <td>{{ dates(row.milestones) }}{% if not row.milestones %}<span class="subtle">日期待证</span>{% endif %}</td>
+  <td>{% for name, value in row.terms.items() %}<div>{{ terms.get(name, name|label) }} <strong>{{ value|value }}</strong></div>{% endfor %}
+    {% if row.missing %}<details><summary>待核字段</summary>{{ row.missing|map('label')|join(' · ') }}</details>{% endif %}
+  </td>
+  <td class="wrap-cell">{{ sources(row.sources) }}</td>
+{% endmacro %}
+{% macro recent_table(rows) %}
+<div class="table-wrap"><table><thead><tr><th>公司</th><th>窗口内节点</th><th>事件</th><th>全部日期</th><th>条款</th><th>官方来源</th></tr></thead><tbody>
+{% for row in rows %}<tr><td><strong>{{ row.ticker }}</strong></td><td>{{ dates(row.window_milestones) }}{% if not row.window_milestones %}日期待证{% endif %}</td>{{ event_cells(row) }}</tr>
+{% else %}<tr><td colspan="6" class="empty">当前条件下暂无记录</td></tr>{% endfor %}
+</tbody></table></div>
+{% endmacro %}
+{% block content %}
+<header class="page-head"><div>
+  <h1>{{ '各公司最近一次 CA' if latest else '近期 CA 事件' }}</h1>
+  {% if latest %}<p>截至美东 {{ result.as_of }}，每家公司按已知事件最新到达的日期选取。未来日期标记为计划。</p>
+  {% else %}<p>美东 {{ result.window_start }} 至 {{ result.as_of }}。只要公告或一个事件节点落在窗口内，就列出该事件。</p>{% endif %}
+  <p class="small">范围为股票池对应的普通股。公告所列付款日是公布的日程，实际到账需另外核对。</p>
+</div></header>
+<nav class="proof-links" aria-label="CA 事件视图">
+  <a class="button {{ 'secondary' if latest }}" href="{{ url_for('ca_activity', latest=false, day=result.as_of, run=result.run_id) }}">近期 CA 事件</a>
+  <a class="button {{ 'secondary' if not latest }}" href="{{ url_for('ca_activity', latest=true, day=result.as_of, run=result.run_id) }}">各公司最近一次 CA</a>
+  <a class="button secondary" href="{{ url_for('daily_ca', day=result.as_of, run=result.run_id) }}">检查矩阵</a>
+</nav>
+<section class="panel">
+  <form method="get" class="filters">
+    <input type="hidden" name="day" value="{{ result.as_of }}">
+    <input type="hidden" name="run" value="{{ result.run_id }}">
+    <label>公司或股票代码<input name="q" value="{{ query }}" maxlength="80"></label>
+    {% if not latest %}<label>日期范围<select name="window">
+      <option value="full" {{ 'selected' if request.args.get('window') != 'day' }}>本轮完整窗口</option>
+      <option value="day" {{ 'selected' if request.args.get('window') == 'day' }}>仅检查日</option>
+    </select></label>{% endif %}
+    <button class="button secondary">筛选</button>
+  </form>
+  {% if latest %}
+  <div class="panel-title"><h2>{{ result.counts.with_latest }} / {{ result.counts.companies }} 家有可列的已知事件</h2></div>
+  <div class="table-wrap"><table><thead><tr><th>公司</th><th>最近节点</th><th>事件</th><th>全部日期</th><th>条款</th><th>官方来源</th></tr></thead><tbody>
+  {% for company in companies %}
+    {% for row in company.latest %}
+    <tr><td><strong>{{ company.ticker }}</strong><br><small>{{ company.issuer }}</small></td>
+      <td>{{ dates(row.milestones|selectattr('date','equalto',row.date)|list) }}</td>{{ event_cells(row) }}</tr>
+    {% else %}
+    <tr><td><strong>{{ company.ticker }}</strong><br><small>{{ company.issuer }}</small></td><td colspan="5" class="subtle">最近事件尚无足够证据
+      {% for note in company.search_notes if note.source_url|official_link %}<div>{{ note.reason }} <a href="{{ note.source_url|official_link }}">{{ note.source_title or '来源' }}</a></div>{% endfor %}
+    </td></tr>
+    {% endfor %}
+    {% for row in company.leads %}
+      <tr><td><strong>{{ company.ticker }}</strong></td><td>待复核线索</td>{{ event_cells(row) }}</tr>
+    {% endfor %}
+  {% endfor %}
+  </tbody></table></div>
+  {% else %}
+    <div class="panel-title"><h2>有官方证据的窗口内事件（{{ recent|length }}）</h2></div>
+    {{ recent_table(recent) }}
+    <div class="panel-title"><h2>待复核线索（{{ leads|length }}）</h2></div>
+    {{ recent_table(leads) }}
+  {% endif %}
+</section>
+{% endblock %}

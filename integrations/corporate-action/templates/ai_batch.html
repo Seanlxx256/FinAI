@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% from "_proof.html" import proof_card %}
+{% block title %}Portfolio AI evaluation{% endblock %}
+{% block content %}
+<header class="page-head"><div><h1>Portfolio AI evaluation</h1><p>{{ manifest.window|join(' to ') }} · {{ manifest.mode|lower|label }}</p></div>
+<a class="button secondary" href="{{ url_for('ai_retrieval') }}">Two-case pilot</a></header>
+<section class="panel padded">
+<h2>Coverage and cost</h2>
+<dl class="compact-stats">
+<div><dt>Securities checked</dt><dd>{{ metrics.securities }}</dd></div>
+<div><dt>Coverage cells</dt><dd>{{ metrics.coverage_cells }}</dd></div>
+{% for state,count in metrics.coverage_states.items() %}<div><dt>{{ state|lower|label }}</dt><dd>{{ count }}</dd></div>{% endfor %}
+<div><dt>Tasks</dt><dd>{{ metrics.task_count }}</dd></div>
+<div><dt>Pending review</dt><dd>{{ metrics.pending_review }}</dd></div>
+<div><dt>Live model calls</dt><dd>{{ metrics.token_usage.live_calls }}</dd></div>
+<div><dt>Recorded search tasks</dt><dd>{{ metrics.token_usage.recorded_search_tasks }}</dd></div>
+<div><dt>Total measured tokens</dt><dd>{{ metrics.token_usage.total_tokens if metrics.token_usage.total_tokens is not none else 'Unavailable' }}</dd></div>
+<div><dt>Tokens per verified field increment</dt><dd>{{ metrics.token_per_increment.FIELD_COMPLETED if metrics.token_per_increment.FIELD_COMPLETED is not none else 'Unavailable' }}</dd></div>
+<div><dt>Task P95</dt><dd>{{ metrics.task_elapsed_ms.p95 }} ms</dd></div>
+{% for name,count in metrics.C_minus_B_verified.items() %}<div><dt>C over B · {{ name|lower|label }}</dt><dd>{{ count }}</dd></div>{% endfor %}
+</dl><p class="subtle">Coverage states describe the checked sources. An empty index cannot establish absence of an event.</p>
+</section>
+{% if metrics.acquisition_audit %}
+<section class="panel padded"><h2>Acquisition audit</h2>
+<dl class="compact-stats">
+<div><dt>Securities with comparable issuer tables</dt><dd>{{ metrics.acquisition_audit.issuer_table_securities }}</dd></div>
+<div><dt>Securities sampled for unread SEC filings</dt><dd>{{ metrics.acquisition_audit.sec_sample_securities }}</dd></div>
+<div><dt>Eligible low-score SEC filings without an archived body</dt><dd>{{ metrics.acquisition_audit.sec_eligible_unarchived }}</dd></div>
+{% for name,count in metrics.acquisition_audit.states.items() %}<div><dt>{{ name|lower|label }}</dt><dd>{{ count }}</dd></div>{% endfor %}
+</dl><p class="subtle">Filter by security to inspect official table rows and the sampled SEC filings and exhibits.</p>
+{% if audit %}<details><summary>{{ ticker }} · {{ audit|length }} audit records</summary>
+<div class="table-wrap"><table><thead><tr><th>Check</th><th>Date</th><th>Amount or score</th><th>Evidence</th></tr></thead>
+<tbody>{% for entry in audit %}<tr>
+<td>{{ entry.state|lower|label }}{% if entry.task_id %} · <a href="{{ url_for('ai_batch_report', run=run_id, ticker=ticker, task=entry.task_id) }}">Review task</a>{% endif %}</td>
+<td>{{ entry.record_date or entry.filed or '—' }}</td>
+<td>{{ entry.amount if entry.amount is defined else (entry.score if entry.score is defined else '—') }}</td>
+<td>{% if entry.url %}<a href="{{ entry.url|official_link }}">Official source</a>{% endif %}
+{% if entry.sha256 %} · <a href="{{ url_for('snapshot', digest=entry.sha256) }}">Archived source</a>{% endif %}
+{% if entry.filing_index %} · <a href="{{ entry.filing_index|official_link }}">Filing index &amp; exhibits</a>{% endif %}
+{% for event_id in entry.matches or [] %} · <a href="{{ url_for('detail', event_id=event_id) }}">Event</a>{% endfor %}</td>
+</tr>{% endfor %}</tbody></table></div></details>{% endif %}
+</section>
+{% endif %}
+<section class="panel table-panel">
+<div class="panel-title"><h2>Matched evaluation</h2></div>
+<div class="table-wrap"><table><thead><tr><th scope="col">Metric</th><th scope="col">A · Baseline</th><th scope="col">B · Local follow-up</th><th scope="col">C · AI-assisted</th></tr></thead><tbody>
+{% for key in ('event_precision','event_recall','field_precision','field_correct_fill','evidence_validity','automatic_error_rate') %}
+<tr><th scope="row">{{ key|label }}</th>{% for mode in ('A','B','C') %}{% set item=metrics.adjudicated_metrics[mode][key] %}<td>{{ '%0.1f%%'|format(100 * item.value) if item.value is not none else 'No labels' }}{% if item.denominator %} ({{ item.numerator }}/{{ item.denominator }}){% endif %}</td>{% endfor %}</tr>
+{% endfor %}
+<tr><th scope="row">Historical cutoff violations</th>{% for mode in ('A','B','C') %}<td>{{ metrics.adjudicated_metrics[mode].cutoff_violations if metrics.adjudicated_metrics[mode].cutoff_violations is not none else 'Not independently scored' }}</td>{% endfor %}</tr>
+</tbody></table></div></section>
+{% if selected %}
+<section class="panel padded"><h2>{{ selected.ticker }} · {{ selected.field|label }}</h2><p>{{ selected.kind|lower|label }} · Evidence cutoff {{ selected.as_of }}</p>
+{% if selected.event_id %}<p><a href="{{ url_for('detail', event_id=selected.event_id) }}">Open baseline event</a></p>{% endif %}
+{% if selected.C.verified_increment %}{{ proof_card(selected.C.verified_increment.proof) }}{% endif %}
+{% for attempt in attempts %}<div class="field"><div class="field-title"><strong>Stage {{ attempt.stage }} · {{ attempt.kind|lower|label }}</strong><span>{{ attempt.status or '' }}</span></div>
+{% if attempt.url|official_link %}<a href="{{ attempt.url|official_link }}">Official source</a>{% endif %}
+{% if attempt.sha256 %}<a href="{{ url_for('snapshot', digest=attempt.sha256) }}">Download snapshot</a>{% endif %}
+<details><summary>Attempt data</summary><pre>{{ attempt|tojson(indent=2) }}</pre></details></div>{% endfor %}
+<details><summary>Full task and A/B/C data</summary><pre>{{ selected|tojson(indent=2) }}</pre></details>
+<h3>Task review</h3>
+<form class="review-form" method="post" action="{{ url_for('save_ai_batch_review', run_id=run_id, task_id=selected.task_id) }}">
+<input type="hidden" name="csrf" value="{{ csrf }}">
+<label>Decision<select name="action" required><option value="">Choose an action</option>{% for value,caption in decisions.items() %}<option value="{{ value }}">{{ caption }}</option>{% endfor %}</select></label>
+<label>Reason<textarea name="note" required maxlength="2000" rows="3"></textarea></label>
+<button class="button" type="submit">Save task review</button>
+</form>
+{% for entry in history %}<article class="review-record"><strong>{{ decisions[entry.action] }}</strong><span class="subtle small">{{ entry.created_at }}</span><p>{{ entry.note }}</p></article>{% endfor %}
+</section>{% endif %}
+<section class="panel table-panel">
+<form class="filters" method="get"><input type="hidden" name="run" value="{{ run_id }}">
+<label>Security<input name="ticker" value="{{ ticker }}" placeholder="WMT"></label>
+<label>Task type<select name="kind"><option value="">All</option>{% for name in metrics.tasks_by_kind %}<option {% if name==kind %}selected{% endif %} value="{{ name }}">{{ name|lower|label }}</option>{% endfor %}</select></label>
+<button class="button" type="submit">Filter</button></form>
+<div class="panel-title"><h2>{{ total }} tasks</h2><span>Page {{ page }}</span></div>
+<div class="table-wrap"><table><thead><tr><th scope="col">Security</th><th scope="col">Task</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead><tbody>
+{% for row in rows %}<tr><td>{{ row.ticker }}</td><td><a href="{{ url_for('ai_batch_report', run=run_id, ticker=ticker, kind=kind, page=page, task=row.task_id) }}">{{ row.field|label }}</a></td>{% for mode in ('A','B','C') %}<td>{{ row[mode].outcome|lower|label }}</td>{% endfor %}</tr>
+{% endfor %}</tbody></table></div>
+<div class="panel-title">{% if page>1 %}<a href="{{ url_for('ai_batch_report', run=run_id, ticker=ticker, kind=kind, page=page-1) }}">Previous</a>{% endif %}{% if page*50<total %}<a href="{{ url_for('ai_batch_report', run=run_id, ticker=ticker, kind=kind, page=page+1) }}">Next</a>{% endif %}</div>
+</section>
+{% if coverage %}<section class="panel padded"><details><summary>{{ ticker }} coverage cells</summary><pre>{{ coverage|tojson(indent=2) }}</pre></details></section>{% endif %}
+{% endblock %}

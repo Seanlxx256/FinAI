@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Overview{% endblock %} · CA Evidence</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+  {% if config.get('PUBLIC_EXPORT') %}<meta name="robots" content="noindex,nofollow"><script defer src="{{ url_for('static', filename='published.js') }}"></script>{% endif %}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="layout">
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark" aria-hidden="true"></span><span>CA Evidence<small>Corporate actions</small></span></a>
+    <nav aria-label="Workspace">
+      {% for endpoint, caption, symbol in [('dashboard','Overview','◫'),('events','Event library','≡'),('filings','SEC filings','▤'),('reviews','Review queue','◇'),('coverage','Source coverage','▥'),('runs','Run history','◷')] %}
+      <a href="{{ url_for(endpoint if endpoint != 'reviews' else 'review_queue') }}" {% if active == endpoint %}aria-current="page"{% endif %}><span aria-hidden="true" class="nav-icon">{{ symbol }}</span>{{ caption }}</a>
+      {% endfor %}
+      {% if has_ai_report %}<a href="{{ url_for('ai_retrieval') }}" {% if active == 'ai' %}aria-current="page"{% endif %}><span aria-hidden="true" class="nav-icon">⊕</span>AI retrieval</a>{% endif %}
+      {% if has_daily_matrix %}
+      {% if has_activity %}<a href="{{ url_for('ca_t1') }}" {% if active == 't1' %}aria-current="page"{% endif %}><span aria-hidden="true" class="nav-icon">✓</span>T−1 生效日报</a>{% endif %}
+      {% if has_activity %}<a href="{{ url_for('ca_activity', latest=false) }}" {% if active == 'activity' %}aria-current="page"{% endif %}><span aria-hidden="true" class="nav-icon">◷</span>CA 事件</a>{% endif %}
+      <a href="{{ url_for('daily_ca') }}" {% if active == 'daily' %}aria-current="page"{% endif %}><span aria-hidden="true" class="nav-icon">⊞</span>Daily CA checks</a>
+      {% endif %}
+    </nav>
+    <div class="side-note"><strong>{{ 'Shareable snapshot' if config.get('PUBLIC_EXPORT') else 'Local workspace' }}</strong><span>Official source snapshots</span><span>AMC not connected</span></div>
+  </aside>
+  <main id="main" class="main">
+    <header class="topbar"><span>Research workspace</span><span class="environment"><i></i> {{ 'Published archive' if config.get('PUBLIC_EXPORT') else 'Local archive' }}</span></header>
+    <div class="content">{% block content %}{% endblock %}</div>
+  </main>
+</div>
+</body>
+</html>
+

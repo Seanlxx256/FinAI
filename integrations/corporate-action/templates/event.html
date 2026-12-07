@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% from "_proof.html" import proof_card %}
+{% block title %}{{ event.ticker }} · {{ event.event_type_label }}{% endblock %}
+{% block content %}
+<p class="breadcrumb"><a href="{{ url_for('events') }}">Event library</a> / {{ event.ticker }}</p>
+<header class="page-head"><div><h1>{{ event.ticker }} <span class="thin">{{ event.event_type_label }}</span></h1>
+<p>{{ event|date_role }} {{ event.effective_anchor }}{% if event.as_of %} · Evidence cutoff {{ event.as_of }}{% endif %}</p></div>
+<span class="status large {{ event.status|lower }}">{{ event.status|title }}</span></header>
+{% if event.version_id != current.version_id %}<p class="notice">Historical evidence version. <a href="{{ url_for('detail', event_id=event.event_id) }}">View current evidence</a></p>{% endif %}
+{% if event.missing or event.review_fields or event.flags %}
+<div class="notice">
+{% if event.missing %}<div><strong>Missing evidence</strong> {{ event.missing|map('label')|join(', ') }}</div>{% endif %}
+{% if event.review_fields %}<div><strong>Needs review</strong> {{ event.review_fields|map('label')|join(', ') }}</div>{% endif %}
+{% if event.flags %}<div><strong>Event flags</strong> {{ event.flags|map('lower')|map('label')|join(', ') }}</div>{% endif %}
+</div>
+{% endif %}
+<div class="detail-grid">
+<div class="stack">
+<section class="panel padded"><h2>Event fields</h2>
+{% for name, value, evidence in field_rows %}
+<div class="field"><div class="field-title"><span>{{ name|label }}</span><strong>{{ value|value }}</strong></div>
+{% if evidence %}<details><summary>{{ evidence|length }} evidence item{{ 's' if evidence|length != 1 else '' }}</summary>{% for proof in evidence %}{{ proof_card(proof) }}{% endfor %}</details>{% endif %}</div>
+{% endfor %}
+</section>
+{% if distributions %}
+<section class="panel padded"><h2>Distribution components</h2>
+{% for row in distributions %}
+<div class="field"><div class="field-title"><span>{{ row.type|lower|label }}</span><strong>{{ row.currency_symbol }}{{ row.amount_per_share }} per share</strong></div>
+<p class="subtle small">Ex-date {{ row.ex_date }} · Record {{ row.record_date }} · Payment {{ row.pay_date }}</p>{{ proof_card(row.evidence) }}</div>
+{% endfor %}
+</section>
+{% endif %}
+{% if extra or event.documents %}
+<section class="panel padded"><h2>Official documents</h2>
+<p class="small"><a href="{{ url_for('filings', q=event.ticker) }}">Browse SEC filings for {{ event.ticker }}</a></p>
+{% for proof in extra %}{{ proof_card(proof) }}{% endfor %}
+{% for doc in event.documents or [] %}
+<div class="field"><div class="field-title"><span>{{ doc.role|label }}</span><strong>{{ doc.availability|default('Archived')|title }}</strong></div>
+{% if doc.published_date %}<p class="small subtle">Published {{ doc.published_date }}</p>{% endif %}
+{{ proof_card(doc) }}</div>
+{% endfor %}
+</section>
+{% endif %}
+{% if event.checks %}<section class="panel padded"><h2>Verification checks</h2>
+<dl class="compact-stats">{% for check in event.checks %}<div><dt>{{ (check.field or check.document or check.rule or 'Check')|label }}</dt><dd>{{ check.result|lower|label }}</dd></div>{% endfor %}</dl></section>{% endif %}
+</div>
+<div class="stack">
+<section class="panel padded" id="review"><h2>Manual review</h2>
+{% if config.get('PUBLIC_EXPORT') %}
+<p class="subtle">This shareable snapshot shows the verification outcome and evidence gaps. Saved review decisions are available in the local workspace.</p>
+{% else %}
+<p class="subtle">Decisions are recorded against this evidence version. Machine verification remains visible.</p>
+{% if event.version_id == current.version_id %}
+<form class="review-form" method="post" action="{{ url_for('save_review', event_id=event.event_id) }}">
+<input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="version" value="{{ event.version_id }}">
+<label>Decision<select name="action" required><option value="">Choose an action</option>{% for value, caption in decisions.items() %}<option value="{{ value }}">{{ caption }}</option>{% endfor %}</select></label>
+<label>Reason<textarea name="note" required maxlength="2000" rows="4" placeholder="Record the source or issue behind your decision"></textarea></label>
+<button type="submit" class="button">Save review</button>
+</form>
+{% endif %}
+{% if history %}<h3>Review history</h3>{% endif %}
+{% for entry in history %}
+<article class="review-record"><strong>{{ decisions[entry.action] }}</strong><span class="subtle small">{{ entry.created_at|replace('T',' ') }}{% if entry.version_id != current.version_id %} · Earlier version{% endif %}</span><p>{{ entry.note }}</p></article>
+{% endfor %}
+{% endif %}
+</section>
+<section class="panel padded"><h2>Evidence versions</h2><ul class="version-list">
+{% if config.get('PUBLIC_EXPORT') %}<li><code>{{ current.version_id[:12] }}</code><span>Published snapshot</span></li>
+{% else %}{% for version in versions %}<li><a href="{{ url_for('detail', event_id=event.event_id, version=version.version_id) }}">{{ version.version_id[:12] }}</a>{% if version.version_id == current.version_id %}<span>Current</span>{% endif %}</li>{% endfor %}{% endif %}
+</ul></section>
+</div></div>
+{% endblock %}
+

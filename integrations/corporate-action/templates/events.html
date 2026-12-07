@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }}{% endblock %}
+{% block content %}
+<header class="page-head"><div><h1>{{ page_title }}</h1><p>{% if queue %}Evidence gaps, discrepancies, and event classifications open for review.{% else %}Search the archived evidence by security, event type, or verification status.{% endif %}</p></div>
+{% if not queue %}<a class="button secondary" href="{{ url_for('export_events', **filters) }}" data-event-export>Export CSV</a>{% endif %}</header>
+<section class="panel table-panel">
+{% if not queue %}
+<form class="filters" method="get" data-local-filter="events">
+  <label>Search <input name="q" type="search" value="{{ filters.q }}" placeholder="Ticker, event, or date"></label>
+  <label>Event type <select name="type"><option value="">All types</option>{% for kind in kinds %}<option value="{{ kind }}" {% if kind == filters.type %}selected{% endif %}>{{ kind|lower|label }}</option>{% endfor %}</select></label>
+  <label>Verification <select name="status"><option value="">All outcomes</option>{% for status in statuses %}<option {% if status == filters.status %}selected{% endif %} value="{{ status }}">{{ status|title }}</option>{% endfor %}</select></label>
+  <button class="button" type="submit">Apply filters</button><a class="text-link reset" href="{{ url_for('events') }}">Clear</a>
+</form>
+{% endif %}
+<div class="panel-title"><h2><span data-row-count>{{ events|length }}</span> {% if queue %}open reviews{% else %}event records{% endif %}</h2></div>
+{% include "_event_table.html" %}
+</section>
+{% endblock %}
+

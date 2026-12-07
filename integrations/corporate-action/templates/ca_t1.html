@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% set families = {'CASH_DIVIDEND':'现金分红','STOCK_SPLIT':'正向拆股','REVERSE_STOCK_SPLIT':'反向拆股','SPIN_OFF':'分拆','CASH_MERGER':'现金并购'} %}
+{% set roles = {'ex_date':'除息','pay_date':'付款日程','market_effective_date':'市场生效','scheduled_trade_date':'计划交易日','completion_date':'完成／交割','distribution_date':'分配'} %}
+{% set states = {'OFFICIAL_DATE':'官方日期已到 · 执行待证','EXECUTION_CONFIRMED':'有执行证据','SCHEDULED':'已排期','MISSING_BUSINESS_DATE':'业务日期待证','EVENT_LEAD':'候选待核'} %}
+{% set actions = {'AMEND':'修订','CANCEL':'取消','CONFIRM':'执行确认'} %}
+{% block title %}T−1 生效日报{% endblock %}
+{% macro links(row) %}
+  {% for source in row.sources if source.url|official_link %}
+    <div><a href="{{ source.url|official_link }}">{{ source.title or source.url|source_name }}</a></div>
+  {% endfor %}
+  {% for change in row.versions if change.source_url|official_link %}
+    <div><a href="{{ change.source_url|official_link }}">{{ actions[change.action] }} · {{ change.public_date }}</a></div>
+  {% endfor %}
+  {% if row.cell_id %}<a href="{{ url_for('daily_ca', day=report.target, run=report.run_id, cell=row.cell_id) }}">检索记录</a>{% endif %}
+{% endmacro %}
+{% macro result_table(title, rows) %}
+<section class="panel">
+  <div class="panel-title"><h2>{{ title }}（{{ rows|length }}）</h2></div>
+  <div class="table-wrap"><table><thead><tr><th>日期</th><th>公司</th><th>事件</th><th>条款</th><th>状态</th><th>证据</th></tr></thead><tbody>
+    {% for row in rows %}
+    <tr><td>{{ row.date or '待证' }}</td><td><strong>{{ row.ticker }}</strong></td>
+      <td>{{ families[row.family] }}{% if row.role %} · {{ roles[row.role] }}{% endif %}</td>
+      <td>{{ row.terms|value }}{% if row.dates %}<details><summary>全部日期</summary>{{ row.dates|value }}</details>{% endif %}</td>
+      <td>{{ states.get(row.state or row.reason, row.state or row.reason) }}</td><td>{{ links(row) }}</td></tr>
+    {% else %}<tr><td colspan="6" class="empty">当前已收集证据下暂无可列记录</td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+{% endmacro %}
+{% block content %}
+<header class="page-head"><div><h1>T−1 生效日报</h1>
+<p>目标日 {{ report.target }}（美东） · 披露检查截至 {{ report.disclosure_through }} · {{ report.coverage.companies }} 家公司</p>
+<p class="small">以业务日期查询事件库。付款日程与实际到账分别记录。来源覆盖见检查矩阵。</p></div>
+<a class="button secondary" href="{{ url_for('daily_ca', day=report.target, run=report.run_id) }}">检查矩阵</a></header>
+{{ result_table('目标日到期', report.events) }}
+{% if report.changes %}
+<section class="panel padded"><h2>事件变更</h2><ul>{% for row in report.changes %}
+<li>{{ row.ticker }} · {{ families[row.family] }} · {{ row.change.public_date }} · {{ actions[row.change.action] }}
+  {% if row.change.before %}（{{ row.change.before|value }} → {{ row.change.dates|value }} {{ row.change.terms|value }}）{% endif %}
+  <a href="{{ row.change.source_url|official_link }}">官方来源</a></li>
+{% endfor %}</ul></section>
+{% endif %}
+{% if report.unlinked_revisions %}<p class="notice">待关联修订 unlinked_revisions · {{ report.unlinked_revisions|join(', ') }}</p>{% endif %}
+{{ result_table('待复核', report.unresolved) }}
+{{ result_table('未来事件待办', report.watchlist) }}
+{% if report.verification_counts is defined %}
+<section class="panel">
+<div class="panel-title"><h2>事件核验队列</h2>
+<span>核验通过 {{ report.verification_counts.get('VERIFIED', 0) }} · 核验受阻 {{ report.verification_counts.get('BLOCKED', 0) }} · 待正式核验 {{ report.verification_counts.get('AWAITING_VERIFICATION', 0) }}</span></div>
+<div class="table-wrap"><table><thead><tr><th>公司</th><th>事件</th><th>日期</th><th>核验状态</th><th>待核字段</th><th>证据</th></tr></thead><tbody>
+{% for row in report.verification_queue %}
+<tr><td>{{ row.ticker }}</td><td>{{ families[row.family] }}</td><td>{{ row.dates|value }}</td>
+<td>{{ '核验受阻' if row.verification_status == 'BLOCKED' else '待正式核验' }}</td>
+<td>{{ row.verification_gaps|map('label')|join(' · ') }}</td><td>{{ links(row) }}</td></tr>
+{% endfor %}
+</tbody></table></div>
+</section>
+{% endif %}
+{% endblock %}
