@@ -100,7 +100,13 @@ class DividendRegistryTest(unittest.TestCase):
             obs = execute(action('search_archive',PARENT,'Dividend History','test',90),HOME,fetcher,
                           date(2026,1,1),date(2026,1,31))
             self.assertEqual(obs['registry_rows'],2)
-            self.assertIsNone(obs['candidate'])
+            # The dividend-history table now also promotes the window row to a
+            # candidate, independent of the registry binding below.
+            self.assertIsNotNone(obs['candidate'])
+            self.assertEqual(obs['candidate']['event_type_hint'],'CASH_DISTRIBUTION')
+            amount=next(s for s in obs['candidate']['field_suggestions'] if s['field']=='distribution_amount')
+            currency=next(s for s in obs['candidate']['field_suggestions'] if s['field']=='currency')
+            self.assertEqual((amount['value'],currency['value']),('0.25','USD'))
             attach_dividend_registries([self.doc],[obs['dividend_registry']],cache)
         proof, = self.event['official_registry_matches']
         self.assertEqual(proof['cells']['currency']['value'],'USD')
