@@ -64,6 +64,7 @@ class HistoryTest(unittest.TestCase):
             s.execute("INSERT INTO discovery_decision VALUES('c','s','approve','c','scope')")
             s.execute("INSERT INTO discovery_review_evidence VALUES('c',1,1,'amount',0,1,'q','p')")
             s.commit()
-            with closing(signed_view(dbfile)) as m:self.assertEqual(query(m)[0]['disclosed_on'],'2026-12-03')
+            # An orphaned signature and quote cannot stand in for an authenticated original.
+            with closing(signed_view(dbfile)) as m:self.assertFalse(query(m))
             s.execute("INSERT INTO event_version VALUES(1,2,?,?,?,NULL)",(T2,T2,json.dumps({'state':'cancelled'})));s.commit()
             with closing(signed_view(dbfile)) as m:self.assertFalse(query(m))

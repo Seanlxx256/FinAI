@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import os
 import re
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
@@ -45,6 +46,21 @@ CREATE TABLE IF NOT EXISTS discovery_review_evidence (
     PRIMARY KEY(candidate_id, event_id, version, field),
     FOREIGN KEY(event_id,version) REFERENCES event_version(event_id,version)
 );
+CREATE TABLE IF NOT EXISTS discovery_signed_event (
+    candidate_id TEXT NOT NULL REFERENCES discovery_candidate(id),
+    event_id INTEGER NOT NULL, version INTEGER NOT NULL,
+    submission_id TEXT NOT NULL REFERENCES discovery_signoff(submission_id), sha256 TEXT NOT NULL,
+    FOREIGN KEY(event_id,version) REFERENCES event_version(event_id,version),
+    PRIMARY KEY(candidate_id,event_id,version)
+);
+CREATE TRIGGER IF NOT EXISTS signed_event_no_update BEFORE UPDATE ON discovery_signed_event
+BEGIN SELECT RAISE(ABORT,'signed event commitments are immutable'); END;
+CREATE TRIGGER IF NOT EXISTS signed_event_no_delete BEFORE DELETE ON discovery_signed_event
+BEGIN SELECT RAISE(ABORT,'signed event commitments are immutable'); END;
+CREATE TABLE IF NOT EXISTS discovery_snapshot_location (
+    candidate_id TEXT NOT NULL REFERENCES discovery_candidate(id), cache_root TEXT NOT NULL,
+    PRIMARY KEY(candidate_id,cache_root)
+);
 CREATE TABLE IF NOT EXISTS discovery_evaluation_scope (
     candidate_id TEXT PRIMARY KEY REFERENCES discovery_decision(candidate_id),
     parser_version TEXT NOT NULL, retain_until TEXT NOT NULL
@@ -58,6 +74,18 @@ def setup(db):
 
 def _digest(data):
     return hashlib.sha256(data).hexdigest()
+
+
+SIGNED_EVENT_CONTRACT = "us-signed-event-1"
+
+
+def signed_event_digest(row, candidate_id, submission_id, reviewer, signed_at, pins):
+    """Bind the approved normalized terms, source evidence and stable security/event identity."""
+    data = {k: row[k] for k in ("source_id", "source_event_id", "security_id", "mic", "share_class",
+                                "version", "published_at", "observed_at", "url", "sha256")}
+    data.update(contract=SIGNED_EVENT_CONTRACT, candidate_id=candidate_id, submission_id=submission_id,
+                reviewer=reviewer, signed_at=signed_at, pins=sorted(pins), terms=json.loads(row["payload"]))
+    return _digest(_json(data).encode())
 
 
 def _sha256(value):
@@ -194,9 +222,10 @@ def _get(db, candidate_id):
     return row
 
 
-def _read_snapshot(candidate, cache_dir, *, raw=None, parse_snapshot=None):
+def _read_snapshot(candidate, cache_dir, *, raw=None, parse_snapshot=None, recover_immutable=False):
     """Pin evidence to the original bytes. A refreshed URL cannot silently substitute."""
-    raw, metadata, _ = pinned_pair(cache_dir, candidate["url"], candidate["sha256"], supplied_raw=raw)
+    raw, metadata, _ = pinned_pair(cache_dir, candidate["url"], candidate["sha256"], supplied_raw=raw,
+                                   recover_immutable=recover_immutable)
     if (not isinstance(metadata, dict) or metadata.get("url") != candidate["url"]
             or metadata.get("sha256") != candidate["sha256"]
             or not isinstance(metadata.get("content_type", ""), str)
@@ -329,6 +358,8 @@ def sign_discovery(db, submission, cache_dir):
     if not isinstance(decisions, list) or not decisions:
         raise ValueError("signoff requires one or more decisions")
     digest = _digest(_json(submission).encode())
+    # Keep only a relocation-friendly pointer. The original bytes remain in the approved cache.
+    cache_root = os.path.relpath(Path(cache_dir).resolve(), Path(store_path).resolve().parent)
     with db:
         db.execute("BEGIN IMMEDIATE")
         prior = db.execute("SELECT digest,result FROM discovery_signoff WHERE submission_id=?",
@@ -336,6 +367,14 @@ def sign_discovery(db, submission, cache_dir):
         if prior:
             if prior["digest"] != digest:
                 raise ValueError("submission ID already signed with different content")
+            # An authorized replay can rebind a migrated store to identical approved originals.
+            for candidate in db.execute("""SELECT c.* FROM discovery_candidate c
+                      JOIN discovery_decision d ON d.candidate_id=c.id
+                      WHERE d.submission_id=? AND d.action='approve'""", (submission_id,)):
+                if not db.execute("""SELECT 1 FROM discovery_snapshot_location
+                          WHERE candidate_id=? AND cache_root=?""", (candidate["id"], cache_root)).fetchone():
+                    load_review_snapshot(db, candidate["id"], cache_dir)
+                    db.execute("INSERT INTO discovery_snapshot_location VALUES (?,?)", (candidate["id"], cache_root))
             return {**json.loads(prior["result"]), "already_signed": True}
         events, links, pin_rows, scope_rows, seen = [], [], [], [], set()
         for decision in decisions:
@@ -393,18 +432,28 @@ def sign_discovery(db, submission, cache_dir):
             if imported["revision_conflicts_added"]:
                 raise ValueError("signoff conflicts with an existing revision; supply a proven publication time or source revision")
         result = {"submission_id": submission_id, "reviewer": reviewer, "already_signed": False,
-                  "decisions": len(links), "reviewed_events": len(events), "official_import": imported}
+                  "decisions": len(links), "reviewed_events": len(events), "official_import": imported,
+                  "event_commitment": SIGNED_EVENT_CONTRACT}
+        signed_at = _now()
         db.execute("INSERT INTO discovery_signoff VALUES (?,?,?,?,?)",
-                   (submission_id, digest, reviewer, _now(), _json(result)))
+                   (submission_id, digest, reviewer, signed_at, _json(result)))
         db.executemany("INSERT INTO discovery_decision VALUES (?,?,?,?,?)",
                        ((candidate_id, submission_id, action, primary, note)
                         for candidate_id, action, primary, note in links))
+        db.executemany("INSERT OR IGNORE INTO discovery_snapshot_location VALUES (?,?)",
+                       ((candidate_id, cache_root) for candidate_id, _, _ in pin_rows))
         db.executemany("INSERT INTO discovery_evaluation_scope VALUES (?,?,?)", scope_rows)
         for candidate_id, event_key, pins in pin_rows:
-            version = db.execute("""SELECT e.id, max(v.version) AS version
+            version = db.execute("""SELECT e.id,e.source_id,e.source_event_id,e.security_id,sec.mic,sec.share_class,
+                                           v.version,v.payload,v.published_at,v.observed_at,doc.url,doc.sha256
                                       FROM event e JOIN event_version v ON v.event_id=e.id
-                                     WHERE e.source_id=? AND e.source_event_id=? GROUP BY e.id""",
+                                      JOIN security sec ON sec.id=e.security_id
+                                      JOIN document_version doc ON doc.id=v.document_id AND doc.source_id=e.source_id
+                                     WHERE e.source_id=? AND e.source_event_id=? ORDER BY v.version DESC LIMIT 1""",
                                  (source_id, event_key)).fetchone()
+            db.execute("INSERT INTO discovery_signed_event VALUES (?,?,?,?,?)",
+                       (candidate_id, version["id"], version["version"], submission_id,
+                        signed_event_digest(version, candidate_id, submission_id, reviewer, signed_at, pins)))
             db.executemany("INSERT INTO discovery_review_evidence VALUES (?,?,?,?,?,?,?,?)",
                            ((candidate_id, version["id"], version["version"], *pin) for pin in pins))
     return result

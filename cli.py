@@ -1343,6 +1343,8 @@ def main():
     bind_cli(sub)
     from d2d.us_t1 import bind_cli as bind_t1_report
     bind_t1_report(sub.add_parser("us-t1",help="report US dividend announcements, dates and revisions from the official store"))
+    from d2d.us_event_export import bind_cli as bind_event_export
+    bind_event_export(sub.add_parser("us-event-export", help="export signed, conflict-free US dividend event versions"))
 
     p = sub.add_parser("cases"); p.add_argument("--as-of", default="2026-11-28")
     p.add_argument("--mode", default="live"); p.set_defaults(fn=cmd_cases)

@@ -1010,7 +1010,7 @@ Two review comments were overturned by measurement and are worth remembering:
 
 Use `python3 cli.py ca-history --help` for market-date, date-role and point-in-time queries. The [46-stock acceptance report and operating guide](reports/jglo-us-46/latest-2026-12-03/README.md) includes the frozen research catalog, the autonomous discovery result, and the separate signed event view.
 
-Use [`python3 cli.py us-t1`](docs/us-t1-report.md) to report first announcements, ex-dates, scheduled payments, and amendments from the monitor's selected official dividend source.
+Use [`python3 cli.py us-t1`](docs/us-t1-report.md) for a formal business-date report. Its default event sections, `ca-history --signed-store` and `us-event-export` share the same original-document, signed-version and conflict checks. A dispute holds only the related distribution. The `--operational` option on `us-t1` shows source-reported schedules for investigation. Downstream systems can use `us-event-export` to replace a source's released events with a complete snapshot at a fixed cutoff. The [integration review and next acceptance steps](docs/merge-review-2026-12-07.md) explain the scope of the combined branch.
 
 ### Independent US dividend discovery acceptance
 

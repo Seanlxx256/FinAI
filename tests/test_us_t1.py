@@ -10,7 +10,7 @@ from d2d.us_store import connect, import_batch
 from d2d.us_t1 import build_report
 
 
-class USBusinessDateReportTests(unittest.TestCase):
+class USOperationalBusinessDateReportTests(unittest.TestCase):
     def setUp(self):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
@@ -35,13 +35,13 @@ class USBusinessDateReportTests(unittest.TestCase):
             return import_batch(db, batch)
 
     def report(self, *, cutoff=None, source="official"):
-        return build_report(self.database, source, self.day, as_of=cutoff or self.second)
+        return build_report(self.database, source, self.day, as_of=cutoff or self.second, operational=True)
 
     def test_earlier_disclosure_preserves_separate_ex_and_payment_dates(self):
         self.intake("one", self.first)
         report = self.report()
         self.assertEqual([(row["date_role"], row["status"]) for row in report["due"]],
-                         [("ex_date", "official_date")])
+                         [("ex_date", "source_reported_date")])
         self.assertEqual([(row["date_role"], row["business_date"]) for row in report["watchlist"]],
                          [("pay_date", "2026-12-23")])
         self.assertEqual(report["due"][0]["source_url"], "https://example.com/dividend")
