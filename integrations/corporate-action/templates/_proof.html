@@ -1,0 +1,11 @@
+{% macro proof_card(proof) %}
+<article class="proof">
+{% if proof.quote %}<blockquote>{{ proof.quote }}</blockquote>{% endif %}
+{% if proof.cells %}<p>{{ proof.cells|join(' · ') }}</p>{% endif %}
+{% if proof.locator %}<p class="subtle small">{{ proof.method|default('Official archive')|lower|label }} · {{ proof.locator|value }}</p>{% endif %}
+<div class="proof-links">
+{% if proof.url|official_link %}<a href="{{ proof.url|official_link }}" target="_blank" rel="noopener">{{ proof.url|source_name }}</a>{% endif %}
+{% if proof.sha256 %}{% if not config.get('PUBLIC_EXPORT') %}<a href="{{ url_for('snapshot', digest=proof.sha256) }}">Download snapshot</a>{% endif %}<span class="small subtle" title="{{ proof.sha256 }}">SHA-256 {{ proof.sha256[:12] }}</span>{% endif %}
+</div>
+</article>
+{% endmacro %}

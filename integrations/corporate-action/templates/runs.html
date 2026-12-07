@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Run history{% endblock %}
+{% block content %}
+<header class="page-head"><div><h1>Run history</h1><p>Collection checkpoints, retrieval ranking, and follow-up outcomes from the local archive.</p></div></header>
+<div class="stack">
+<section class="panel table-panel"><div class="panel-title"><h2>Collection runs</h2></div>
+<div class="table-wrap"><table><thead><tr><th>Mode</th><th>Scope</th><th>Started</th><th>Finished</th><th>Securities</th><th>Source outcomes</th></tr></thead><tbody>
+{% for run in summary.collection_runs|reverse %}<tr><td class="bold">{{ run.mode|title }}</td><td>{{ run.input_scope|label }}</td><td class="numeric">{{ run.started_at[:19]|replace('T',' ') }}</td><td class="numeric">{{ run.finished_at[:19]|replace('T',' ') }}</td><td>{{ run.tickers }}</td><td class="wrap-cell">{% for status, count in run.statuses.items() %}<span class="run-count">{{ status|lower|label }} {{ count }}</span>{% endfor %}</td></tr>{% endfor %}
+</tbody></table></div></section>
+<section class="panel table-panel"><div class="panel-title"><h2>Filing retrieval evaluation</h2><span>Target rank within each security</span></div>
+<div class="table-wrap"><table><thead><tr><th>Security</th><th>Target filing</th><th>Sample</th><th>Rank</th><th>Top 10</th></tr></thead><tbody>
+{% for row in summary.label_evaluation.cases %}<tr><td class="ticker">{{ row.ticker }}</td><td>{% if row.source|official_link %}<a href="{{ row.source|official_link }}" target="_blank" rel="noopener">{{ row.event }}</a>{% else %}{{ row.event }}{% endif %}</td><td>{{ row.segment|title }}</td><td>{{ row.rank|default('—', true) }}</td><td>{{ 'Yes' if row.top_10_hit else 'No' }}</td></tr>{% endfor %}
+</tbody></table></div></section>
+<section class="panel table-panel"><div class="panel-title"><h2>Document follow-ups</h2><span>{{ summary.discovered_documents.archived }} archived / {{ summary.discovered_documents.attempted }} attempted</span></div>
+<div class="table-wrap"><table><thead><tr><th>Security</th><th>Candidate</th><th>Latest status</th><th>Request detail</th></tr></thead><tbody>
+{% for row in followups %}<tr><td class="ticker">{{ row.ticker }}</td><td>{% if row.url|official_link %}<a href="{{ row.url|official_link }}" target="_blank" rel="noopener">Open candidate</a>{% else %}—{% endif %}</td><td><span class="status {{ row.status|lower }}">{{ row.status|lower|label }}</span></td><td class="wrap-cell subtle">{{ row.error or '—' }}</td></tr>{% endfor %}
+</tbody></table></div></section>
+</div>
+{% endblock %}
+

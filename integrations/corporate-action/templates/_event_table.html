@@ -1,0 +1,16 @@
+<div class="table-wrap"><table class="event-table">
+  <thead><tr><th scope="col">Security</th><th scope="col">Event type</th><th scope="col">Event date</th><th scope="col">Verification</th><th scope="col">Evidence gap / review</th></tr></thead>
+  <tbody>
+  {% for event in events %}
+  <tr data-event data-ticker="{{ event.ticker }}" data-issuer="{{ event.issuer|default('') }}" data-type="{{ event.event_type }}" data-status="{{ event.status }}" data-date="{{ event.effective_anchor }}">
+    <td><a class="ticker" href="{{ url_for('detail', event_id=event.event_id) }}">{{ event.ticker }}</a></td>
+    <td><a class="row-link" href="{{ url_for('detail', event_id=event.event_id) }}">{{ event.event_type_label }}</a></td>
+    <td class="numeric">{{ event.effective_anchor }}<small class="cell-note">{{ event|date_role }}</small></td>
+    <td><span class="status {{ event.status|lower }}">{{ event.status|title }}</span></td>
+    <td class="subtle">{% set gaps = event.get('missing', []) + event.get('review_fields', []) %}
+      {% if gaps %}{{ gaps[:2]|map('label')|join(', ') }}{% if gaps|length > 2 %} +{{ gaps|length - 2 }}{% endif %}
+      {% elif event.get('flags') %}{{ event.flags[0]|lower|label }}{% else %}—{% endif %}</td>
+  </tr>
+  {% else %}<tr><td colspan="5" class="empty">No events match the current selection.</td></tr>{% endfor %}
+  </tbody>
+</table></div>

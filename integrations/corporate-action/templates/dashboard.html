@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div><p class="hero-kicker">CORPORATE ACTION RESEARCH</p><h1>Evidence overview</h1><p>Explore official disclosures, verification outcomes, and cases that need review.</p></div>
+  <div class="hero-date"><span>Research window</span><strong>{{ summary.window[0] }} <span>to</span> {{ summary.window[1] }}</strong></div>
+</section>
+<section class="metrics" aria-label="Key metrics">
+  <a class="metric" href="{{ url_for('coverage') }}"><span>SEC index coverage</span><strong>{{ summary.sec_indexed_securities }}<small> / {{ summary.securities }}</small></strong><footer>Sample securities indexed</footer></a>
+  <a class="metric" href="{{ url_for('events') }}"><span>Event records</span><strong>{{ total }}</strong><footer>Excludes quarterly XBRL signals</footer></a>
+  <a class="metric" href="{{ url_for('events', status='VERIFIED') }}"><span>Verified records</span><strong class="green-text">{{ counts.get('VERIFIED', 0) }}</strong><footer>Verified within each case’s scope</footer></a>
+  <a class="metric" href="{{ url_for('review_queue') }}"><span>Review queue</span><strong class="amber-text">{{ pending_count }}</strong><footer>Open evidence or classification items</footer></a>
+</section>
+<section class="insights">
+  <div class="panel">
+    <div class="panel-title"><h2>Verification outcomes</h2><span>{{ total }} records</span></div>
+    <div class="breakdown">
+      {% for status in statuses %}
+      <a class="breakdown-row" href="{{ url_for('events', status=status) }}">
+        <span>{{ status|title }}</span><progress class="{{ status|lower }}" value="{{ counts.get(status, 0) }}" max="{{ total or 1 }}" aria-label="{{ status }}"></progress><strong>{{ counts.get(status, 0) }}</strong>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="panel">
+    <div class="panel-title"><h2>Candidate retrieval</h2><a class="text-link" href="{{ url_for('filings') }}">Browse SEC filings</a></div>
+    <dl class="compact-stats">
+      <div><dt>Target filings indexed</dt><dd>{{ summary.label_evaluation.indexed_hits }} / {{ summary.label_evaluation.sample }}</dd></div>
+      <div><dt>Targets in top 10</dt><dd>{{ summary.label_evaluation.top_10_hits }} / {{ summary.label_evaluation.sample }}</dd></div>
+      <div><dt>Follow-up pages archived</dt><dd>{{ summary.discovered_documents.archived }} / {{ summary.discovered_documents.attempted }}</dd></div>
+    </dl>
+    <p class="panel-foot">An archived page still needs a relevant statement to support an event.</p>
+  </div>
+</section>
+<section class="panel table-panel">
+  <div class="panel-title"><h2>Recent event records</h2><a class="text-link" href="{{ url_for('events') }}">Open event library</a></div>
+  {% include "_event_table.html" %}
+</section>
+{% if latest %}<p class="endnote">Latest incremental run started {{ latest.started_at[:19]|replace('T',' ') }}. <a href="{{ url_for('runs') }}">View run results</a></p>{% endif %}
+{% endblock %}
+
