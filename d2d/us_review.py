@@ -345,6 +345,30 @@ def _pins(event, evidence, parsed):
     return pins
 
 
+def _require_component_binding(event, evidence):
+    """A component-specific value must be attributable to this event's component.
+
+    A bare amount like ``0.30`` on a page that also announces a different component
+    cannot be signed as this component's amount merely because the number is present.
+    The reviewer either cites a span whose text names the component, or records an
+    explicit ``component`` binding on the value's evidence.
+    """
+    component = event.get("component")
+    if component not in ("regular", "special", "supplemental"):
+        return
+    for field in ("amount", "amount_basis"):
+        item = evidence.get(field)
+        if item is None:
+            continue
+        quote = item.get("quote", "")
+        named = {word.lower() for word in re.findall(r"\b(regular|special|supplemental)\b", quote, re.I)}
+        if named:
+            if named != {component}:
+                raise ValueError(f"{field} review quote names a different or ambiguous dividend component")
+        elif item.get("component") != component:
+            raise ValueError(f"{field} evidence is not bound to the signed component")
+
+
 def sign_discovery(db, submission, cache_dir):
     """Commit decisions, event versions and evidence references as one transaction."""
     submission_id = _required(submission, "submission_id")
@@ -418,6 +442,7 @@ def sign_discovery(db, submission, cache_dir):
                 if "document" in event:
                     raise ValueError("official document is supplied by the candidate")
                 pins = _pins(event, item["evidence"], parsed)
+                _require_component_binding(event, item["evidence"])
                 event["document"] = {"url": candidate["url"], "sha256": candidate["sha256"],
                                      "retain_until": retained_until}
                 events.append(event)

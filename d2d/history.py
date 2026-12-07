@@ -98,6 +98,11 @@ def query(db, *, market='US', ticker=None, event_type=None, scope='ca', on='disc
     if known_at:
         where+=' AND observed_at<=?'
         args.append(stamp(known_at))
+    if published_through:
+        # Select eligible versions before taking the latest head: a disclosure that
+        # was later revised past the cutoff must not erase the qualifying older version.
+        where+=" AND json_extract(payload,'$.disclosed_on')<=?"
+        args.append(published_through)
     result=[]
     sql=f'''SELECT payload,observed_at FROM (SELECT payload, observed_at, row_number() OVER
             (PARTITION BY market,security_id,event_id ORDER BY observed_at DESC) AS n
@@ -105,8 +110,7 @@ def query(db, *, market='US', ticker=None, event_type=None, scope='ca', on='disc
     for payload, observed in db.execute(sql,args):
         row=json.loads(payload)
         if ((row.get('state')=='withdrawn' and (not include_withdrawn or on!='disclosed')) or (scope!='all' and row['scope']!=scope) or
-            (ticker and row['ticker']!=ticker) or (event_type and row['event_type']!=event_type) or
-            (published_through and row['disclosed_on']>published_through)): continue
+            (ticker and row['ticker']!=ticker) or (event_type and row['event_type']!=event_type)): continue
         dates=({'disclosed':[row['disclosed_on']]} if on=='disclosed' else
                {k:v for k,v in row['dates'].items() if k!='approval_date'} if on=='occurs' else
                {on:row['dates'].get(on,[])})
@@ -114,10 +118,13 @@ def query(db, *, market='US', ticker=None, event_type=None, scope='ca', on='disc
         matches={k:v for k,v in matches.items() if v}
         if matches: result.append(dict(row,matched_dates=matches,observed_at=observed))
     if latest:
-        # A calendar range restricts qualifying records. All same-day disclosures survive.
+        # `latest` means "latest disclosure" for disclosure/occurs queries, and
+        # "latest matched date" for a specific date role such as pay_date.
+        def latest_date(r):
+            return r['disclosed_on'] if on in ('disclosed','occurs') else max(r['matched_dates'].get(on,['']))
         newest={}
-        for r in result: newest[r['security_id']]=max(r['disclosed_on'],newest.get(r['security_id'],''))
-        result=[r for r in result if r['disclosed_on']==newest[r['security_id']]]
+        for r in result: newest[r['security_id']]=max(latest_date(r),newest.get(r['security_id'],''))
+        result=[r for r in result if latest_date(r)==newest[r['security_id']]]
     return sorted(result,key=lambda r:(r['disclosed_on'],r['ticker'],r['event_id']),reverse=True)
 
 def bind_cli(sub):

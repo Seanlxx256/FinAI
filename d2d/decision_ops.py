@@ -183,6 +183,35 @@ def sync_official_versions(path, events_db):
                 affected.update(result["affected_claims"])
             else:
                 unlinked.append({"source":source,"event":event,"version":version})
+        # A same-publication-time conflict adds a revision_conflict row, not a new version.
+        # Freeze claims bound to the contested signed version so a frozen official event
+        # cannot leave its supplier claim silently VERIFIED.
+        conflicts = events.execute("""
+            SELECT e.source_id,e.source_event_id,c.current_version,c.payload,e.security_id,
+                   v.payload AS prior_payload, d.sha256 AS old_sha256
+            FROM revision_conflict c JOIN event e ON e.id=c.event_id
+            JOIN source s ON s.id=e.source_id AND s.role='official'
+            JOIN event_version v ON v.event_id=c.event_id AND v.version=c.current_version
+            LEFT JOIN document_version d ON d.id=v.document_id
+            ORDER BY c.id""")
+        for source, event, version, replacement, security, prior, old in conflicts:
+            change = _canonical(["conflict", source, event, version])
+            if old:
+                others = events.execute("""SELECT DISTINCT e.id,e.security_id,v.payload FROM event e
+                    JOIN event_version v ON v.event_id=e.id JOIN document_version d ON d.id=v.document_id
+                    WHERE e.source_id=? AND e.source_event_id<>? AND d.sha256=?""",(source,event,old))
+                others = list(others)
+                same_security = all(sid == security for _, sid, _ in others)
+                try:
+                    components = {json.loads(prior).get("component"), json.loads(replacement).get("component")}
+                except (TypeError, ValueError):
+                    components = set()
+                scope = {"components": sorted(components),
+                         "siblings": [json.loads(body) for _, _, body in others] if same_security else []}
+                result = operate(path,"source-change",digest=old,change=change,event_scope=scope)
+                affected.update(result["affected_claims"])
+            else:
+                unlinked.append({"source":source,"event":event,"version":version,"kind":"conflict"})
     return {"affected_claims":sorted(affected),"missing_document_links":unlinked}
 
 def sync_research_holds(path,events_db):
