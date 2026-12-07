@@ -56,6 +56,17 @@ class USBusinessDateReportTests(unittest.TestCase):
         earlier = self.report(cutoff="2026-12-03T22:00:00+00:00")
         self.assertEqual(earlier["due"][0]["version"], 1)
 
+    def test_new_announcements_use_the_market_date_and_keep_the_original_version(self):
+        announced_at = "2026-12-04T02:00:00.000000+00:00"
+        self.intake("one", announced_at, published_at=announced_at, ex_date="2026-12-10")
+        self.intake("two", self.second, previous="one", published_at=self.second, ex_date="2026-12-11")
+        report = self.report()
+        original, = report["announced"]
+        self.assertEqual((report["coverage"], original["ex_date"], original["current_version"]),
+                         ("not_established", "2026-12-10", 2))
+        self.assertEqual(report["due"], [])
+        self.assertIn("2026-12-11", [row["business_date"] for row in report["watchlist"]])
+
     def test_cancellation_excludes_due_and_records_change(self):
         self.intake("one", self.first)
         self.intake("two", self.second, previous="one", published_at=self.second, state="cancelled")

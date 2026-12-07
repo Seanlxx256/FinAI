@@ -40,7 +40,7 @@ ENV_PROFILE = "CA_EVIDENCE_MODEL_PROFILE"
 ENV_TRANSPORT = "CA_EVIDENCE_MODEL_TRANSPORT"
 
 DEFAULT_ALLOWED_HOSTS = ("api.openai.com",)
-REQUEST_PROFILES = {"chat", "completion_tokens"}
+REQUEST_PROFILES = {"chat", "completion_tokens", "responses_web"}
 _SYSTEM_CURL = "/usr/bin/curl"
 _MAX_RESPONSE_BYTES = 2_000_000
 
@@ -183,6 +183,7 @@ class ModelResponse:
     usage_event_id: str | None = None
     input_reported: bool = False
     output_reported: bool = False
+    web_search_calls: int | None = 0
 
     @property
     def ok(self) -> bool:
@@ -264,6 +265,8 @@ class EnvHttpClient:
             raise ValueError("model credential must be nonempty printable ASCII without whitespace")
         if profile not in REQUEST_PROFILES:
             raise ValueError("unsupported model request profile")
+        if profile == "responses_web" and endpoint != "https://api.openai.com/v1/responses":
+            raise ValueError("web search requires the official OpenAI Responses endpoint")
         self.profile = profile
         if transport != "python" and (transport != "macos_curl" or sys.platform != "darwin"
                                       or not Path(_SYSTEM_CURL).is_file()):
@@ -275,6 +278,14 @@ class EnvHttpClient:
         self.model_id = model_id
         self._key = api_key
         self._secrets = [api_key]
+
+    def web_search_client(self):
+        from urllib.parse import urlsplit
+        if urlsplit(self.endpoint).hostname != 'api.openai.com':
+            raise ValueError('OpenAI web search requires the existing OpenAI credential')
+        return EnvHttpClient('https://api.openai.com/v1/responses', self._key, self.model_id,
+                             profile='responses_web', transport=self.transport,
+                             usage_db=self.usage_store.path, prices=self.usage_store.prices)
 
     @classmethod
     def from_env(cls):
@@ -319,9 +330,15 @@ class EnvHttpClient:
         return response
 
     def _send(self, system, user, max_output_tokens, timeout):
+        web = self.profile == 'responses_web'
         request = {"model": self.model_id,
                    "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
-        if self.profile == "completion_tokens":
+        if web:
+            request = dict(model=self.model_id, instructions=system, input=user, store=False,
+                           max_output_tokens=max_output_tokens, max_tool_calls=1, tool_choice='required',
+                           tools=[{"type":"web_search","search_context_size":"low"}],
+                           include=["web_search_call.action.sources"])
+        elif self.profile == "completion_tokens":
             request["max_completion_tokens"] = max_output_tokens
         else:
             request.update(max_tokens=max_output_tokens, temperature=0)
@@ -359,6 +376,8 @@ class EnvHttpClient:
                     exc.close()
             response.error = redact(f"{type(exc).__name__}: {exc}", self._secrets)
             response.error_kind = _request_error(exc)
+            if web:
+                response.web_search_calls = None
             response.retryable = (exc.code in (429, 500, 502, 503, 504) if isinstance(exc, urllib.error.HTTPError)
                                   else isinstance(exc, (urllib.error.URLError, TimeoutError)))
             return response
@@ -367,7 +386,9 @@ class EnvHttpClient:
             response = self._provider_usage(payload, latency)
         except (KeyError, TypeError, ValueError):
             return ModelResponse(error="invalid_provider_response", error_kind="invalid_provider_response",
-                                 latency_ms=latency, model_id=self.model_id)
+                                 latency_ms=latency, model_id=self.model_id, web_search_calls=None if web else 0)
+        if web:
+            return self._web_sources(payload, response)
         try:
             text = payload["choices"][0]["message"]["content"]
             finish = payload["choices"][0].get("finish_reason", "")
@@ -376,6 +397,41 @@ class EnvHttpClient:
             response.text, response.finish_reason = text, finish
         except (KeyError, IndexError, TypeError):
             response.error = response.error_kind = "invalid_provider_response"
+        return response
+
+    def _web_sources(self, payload, response):
+        output = payload.get('output')
+        calls = [item for item in output if isinstance(item,dict) and item.get('type')=='web_search_call'] if isinstance(output,list) else []
+        response.web_search_calls = len(calls) if isinstance(output,list) else None
+        completed = [call for call in calls if call.get('status')=='completed']
+        hits = {}
+        for item in output if isinstance(output,list) else []:
+            if not isinstance(item,dict) or item.get('type')!='message' or not isinstance(item.get('content'),list):
+                continue
+            for part in item['content']:
+                if not isinstance(part,dict) or not isinstance(part.get('annotations'),list):
+                    continue
+                for citation in part['annotations']:
+                    if isinstance(citation,dict) and citation.get('type')=='url_citation' and isinstance(citation.get('url'),str):
+                        hits[citation['url']] = citation.get('title') or ''
+        for call in completed:
+            action = call.get('action')
+            sources = action.get('sources') if isinstance(action,dict) else None
+            if isinstance(sources,list):
+                for source in sources:
+                    if isinstance(source,dict) and isinstance(source.get('url'),str):
+                        hits.setdefault(source['url'], '')
+        approved = [{"url": url, "title": title[:200] if isinstance(title,str) else ''}
+                    for url,title in hits.items() if 0<len(url)<=2050]
+        status = payload.get('status')
+        status = status if status in ('completed','incomplete','failed','cancelled','queued','in_progress') else 'unknown'
+        response.text = redact(json.dumps(dict(results=approved[:64], source_count=len(hits),
+                                               retained_count=min(64,len(approved)),
+                                               response_status=status)), self._secrets)
+        if not completed or status not in ('completed','incomplete') or (status=='incomplete' and not approved):
+            response.error = response.error_kind = 'web_search_not_completed'
+            return response
+        response.finish_reason = 'stop'
         return response
 
     def _provider_usage(self, payload, latency):
@@ -394,6 +450,10 @@ class EnvHttpClient:
             usage = {}
         if not isinstance(usage, dict):
             raise TypeError("invalid provider usage")
+        if self.profile == 'responses_web':
+            usage = {target:usage[source] for target,source in (
+                ('prompt_tokens','input_tokens'), ('completion_tokens','output_tokens'),
+                ('prompt_tokens_details','input_tokens_details')) if source in usage}
         for key in ("prompt_tokens", "completion_tokens"):
             if key in usage and (type(usage[key]) is not int or usage[key] < 0):
                 raise ValueError("invalid provider token count")

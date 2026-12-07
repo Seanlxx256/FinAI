@@ -10,6 +10,8 @@ from .usage import local_event, new_id, scope
 from ..batch_audit import digest
 from ..us_store import _now
 
+WEB_SEARCH_RESERVATION = 16_000
+
 def cumulative_allowance(total,position,size):
     """Release a proportional tranche for each new issuer; unused earlier slots carry forward."""
     if type(total) is not int or total<0 or not 1<=position<=size:raise ValueError('invalid basket allowance')
@@ -32,6 +34,10 @@ class SharedClient:
     def complete(self, *, system, user, max_output_tokens, timeout):
         key = digest([self.model_id,system,user,max_output_tokens])
         reserve = len(system.encode()) + len(user.encode()) + max_output_tokens + 128
+        if getattr(self.client,'profile',None)=='responses_web':
+            # The provider adds retrieved context to billed input. This is
+            # a local reservation estimate, reconciled against the receipt.
+            reserve = max(reserve,WEB_SEARCH_RESERVATION)
         with closing(sqlite3.connect(self.path)) as db, db:
             db.execute("BEGIN IMMEDIATE")
             row = db.execute("SELECT state,result,origin_id FROM reservation WHERE request=?",(key,)).fetchone()

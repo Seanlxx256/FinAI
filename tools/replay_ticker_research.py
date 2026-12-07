@@ -51,13 +51,14 @@ def main(a):
     else:
         model=LocalResearchClient(a.local_model) if a.local_model else None
         cfg={'configuration':'ready_local' if model else 'disabled'}
+    symbols=a.symbols.read_text().split()
     root=a.out.resolve();root.mkdir(parents=True,exist_ok=False)
     with (root/'worker.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         a.raw_replay_sha256=stage(a.source,root)
         with isolated_inputs(ROOT,root,model.usage_store.path if model else None):
-            ids,homes=reference_data(a.symbols.read_text().split(),None)
-            _work(a,model,cfg,ids,homes,root,False)
+            ids,homes=reference_data(symbols,None)
+            _work(a,model,cfg,ids,homes,root,False,'off',None)
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for k in ('out','symbols'):p.add_argument('--'+k,type=Path,required=True)

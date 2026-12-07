@@ -1,31 +1,50 @@
 """Read-only issuer research tools. Navigation artifacts never become CA evidence."""
 from datetime import date
+from functools import lru_cache
 from html.parser import HTMLParser
 import hashlib
 import json
 from pathlib import Path
 import re
-from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
 from xml.etree import ElementTree as ET
 
 from .content.decode import inflate, decode_text
+from .dividend_registry import html_registry_rows, registry_rows
 from .disclosure_inputs import exact_day, feed_entries, origin_link, preferred_headline
 from .model import SourceDocument, SourceType
 from .net import normalize_url, public_location
 from .snapshots import pinned_pair
 from .sources.issuer import link_date
+from .sources.sec import SecAdapter
+from .transport import source_opener
 from .us_discovery import _candidate, _issuer_publication
 
 TYPES={"read_release","search_archive","search_feed","search_sitemap","search_site"}
-_NEWS=re.compile(r"\b(?:news(?:room)?|press releases?|financial releases?|media releases?|financial reports?|investor relations|quarterly results|earnings)\b",re.I)
+_NEWS=re.compile(r"\b(?:news(?:room)?|press releases?|financial releases?|media releases?|financial reports?|financial results|investor relations|quarterly results|earnings)\b",re.I)
 _RATE=re.compile(r"\b(?:dividends?|distributions?)\b",re.I)
 _BACKGROUND=re.compile(r"dividend (?:history|calculator|reinvestment|yield|policy)|(?:historical|past) dividends",re.I)
-_DIVIDEND_HISTORY=re.compile(r"\b(?:dividends? (?:and stock )?history|(?:historical|past) dividends)\b",re.I)
+_DIVIDEND_HISTORY=re.compile(r"\b(?:dividends? (?:and stock |payment )?history|(?:cash )?distribution history|(?:historical|past) dividends)\b",re.I)
+DIVIDEND_REGISTRY_READ = 'read_issuer_dividend_registry'
 _INVESTOR_FAQ=re.compile(r"\b(?:faq|faqs|frequently asked questions)\b",re.I)
+_CURRENT_ARCHIVE = re.compile(r'^(?:latest news|all news|company news|newsroom|press releases|all press releases|investor news)$',re.I)
+_SITEMAP_DISCLOSURE = re.compile(r'\b(?:investors?|ir|press|news(?:room)?|dividends?|financial|releases?)\b',re.I)
+_SITEMAP_GENERAL = re.compile(r'/(?:[a-z]{2}(?:-[a-z]{2})?/)?sitemap(?:[-_.]?(?:index|\d+))?(?:\.xml)?/?$',re.I)
 _ACTION=re.compile(r"\b(?:declar\w+|announc\w+|authori[sz]\w+|quarterly|regular|special|approv\w+|increase\w*|board|payable|cash|results|earnings)\b",re.I)
 _DENY_PATH=re.compile(r'/(?:login|logout|signin|subscribe|unsubscribe|cart|checkout|account|auth)(?:[/?]|$)',re.I)
 _ASSET=re.compile(r'\.(?:png|gif|svg|jpe?g|zip|exe|js|css|mp[34]|docx?|xlsx?)$',re.I)
 _ENTRY_DATE=re.compile(r'^\s*Published(?:\s+on)?\s*:?[ \t]+([^|]+?)(?:\s*\|.*)?$',re.I)
+
+def issuer_fetcher_factories(fetcher):
+    """Build the same direct and confirmed-origin transports for all runners."""
+    def scoped(allow_proxy):
+        @lru_cache(maxsize=None)
+        def bind(host):
+            return fetcher(allowed_hosts={host},timeout=6,content_parse=True,
+                           opener=source_opener(restrict_redirects=True,public_only=True,
+                                                allow_configured_proxy=allow_proxy))
+        return bind
+    return scoped(False),scoped(True)
 
 def legal(home,url):
     """Constrain both proposed and executed links to the registered publisher."""
@@ -46,9 +65,18 @@ def action(kind,url,label,source,rank,*,published=None,kind_hint=None):
 class Links(HTMLParser):
     def __init__(self):
         super().__init__();self.items=[];self.anchor=None;self.form=None;self.search=[];self.feeds=[]
-        self.article=None;self.dated_articles=[]
+        self.article=None;self.dated_articles=[];self.article_copies=[]
+        self.in_head=False
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
+        if tag=='head':
+            self.in_head=True
+        if tag=='link' and self.in_head and a.get('href'):
+            rel=(a.get('rel') or '').lower().split()
+            media=(a.get('type') or '').lower()
+            language=(a.get('hreflang') or '').lower().split('-', 1)[0]
+            if 'canonical' in rel or ('alternate' in rel and media=='text/html' and language in ('', 'en')):
+                self.article_copies.append((a['href'], 'canonical' if 'canonical' in rel else 'alternate'))
         if tag=='article':
             self.article=([],set())
         if self.article is not None and (a.get('itemprop') or '').lower()=='datepublished':
@@ -69,6 +97,8 @@ class Links(HTMLParser):
             if day:=exact_day(match[1]):
                 self.article[1].add(day)
     def handle_endtag(self,tag):
+        if tag=='head':
+            self.in_head=False
         if tag=='a' and self.anchor:
             self.items.append(tuple(self.anchor))
             if self.article is not None:self.article[0].append(self.anchor[0])
@@ -84,7 +114,18 @@ class Links(HTMLParser):
 def terms(url,label):
     return re.sub(r'[^a-z0-9]+',' ',(urlsplit(url).path+' '+label).lower()).strip()
 
+def sitemap_option(url,label,source):
+    path = urlsplit(url).path
+    if _SITEMAP_DISCLOSURE.search(terms(url,label)):
+        return action('search_sitemap',url,label,source,88)
+    if _SITEMAP_GENERAL.fullmatch(path):
+        return action('search_sitemap',url,label,source,46)
+    return None
+
+
 def classified(url,label,source,start,end,*,published=None,sitemap=False):
+    if sitemap:
+        return sitemap_option(url,label,source)
     words=terms(url,label)
     if not words:return None
     if not sitemap and (_DIVIDEND_HISTORY.search(words) or
@@ -92,26 +133,31 @@ def classified(url,label,source,start,end,*,published=None,sitemap=False):
         return action('search_archive',url,'Investor FAQ or dividend history',source,79)
     if _BACKGROUND.search(words):
         return action('search_archive',url,'Issuer dividend history; look for original release links',source,44)
+    if not sitemap and _CURRENT_ARCHIVE.fullmatch(' '.join(label.split())):
+        return action('search_archive',url,label,source,108)
     # The URL can prioritize where to look. It cannot supply a publication date.
     hint=link_date(url,label)
     hints=[str(y) for y in range(start.year,end.year+1)]
     if published and not start<=date.fromisoformat(published)<=end:return None
     bonus=8 if hint and start<=hint<=end else 4 if any(y in words for y in hints) else 0
     if hint and not start<=hint<=end:bonus=-42
-    if sitemap:
-        priority=65 if _NEWS.search(words) or 'post' in words or 'release' in words else 35
-        return action('search_sitemap',url,label,source,priority+bonus)
     if _RATE.search(words):
         rank=95 if _ACTION.search(words) else 55
         if re.search(r'\b(?:preferred|preference|depositary)\b',words):rank-=32
-        return action('read_release',url,label,source,rank+bonus,published=published)
+        candidate = action('read_release',url,label,source,rank+bonus,published=published)
+        if hint:
+            candidate['url_date_hint'] = hint.isoformat()
+        return candidate
     if _NEWS.search(words):
         if re.search(r"\b(?:conference calls?|webcasts?|to announce|will (?:announce|release|report)|date of release|contact|faq)\b",words):
             return None
         article=(bool(hint) or bool(re.search(r'\b(?:reports|announces|releases|posts)\b.*\b(?:earnings|results)\b',words))
                  or bool(re.search(r'/news-(?:details|release[s]?)/.+/.+',urlsplit(url).path,re.I)))
-        return action('read_release' if article else 'search_archive',url,label,source,69+bonus if article else 59+bonus,
-                      published=published)
+        candidate = action('read_release' if article else 'search_archive',url,label,source,
+                           69+bonus if article else 59+bonus,published=published)
+        if article and hint:
+            candidate['url_date_hint'] = hint.isoformat()
+        return candidate
     return None
 
 def markup_options(raw,url,home,start,end,source):
@@ -136,8 +182,9 @@ def markup_options(raw,url,home,start,end,source):
                 v['listing_date']=day.isoformat()
             if v:items.append(v)
     for href in parser.feeds:
-        if target:=legal(home,origin_link(url,href)):
+        if (target:=legal(home,origin_link(url,href))) and 'comments' not in urlsplit(target).path.split('/'):
             items.append(action('search_feed',target,'Publisher feed',source,82))
+    items.extend(linked_dividend_registries(raw,url,source))
     for href,key in parser.search:
         target=legal(home,origin_link(url,href or url))
         if not target:continue
@@ -182,8 +229,10 @@ def ranked(options):
     for x in options:
         previous=dedup.get(x['id']) if x else None
         if x and (not previous or (x['rank'],bool(x['label']))>(previous['rank'],bool(previous['label']))):dedup[x['id']]=x
-    return sorted(dedup.values(),key=lambda x:(-x['rank'],-(exact_day(x.get('listing_date')) or date.min).toordinal(),
-                                               x['url'],x['id']))[:160]
+    return sorted(dedup.values(),key=lambda x:(-x['rank'],
+                   -(exact_day(x.get('listing_date') or x.get('search_date_hint') or x.get('url_date_hint'))
+                     or date.min).toordinal(),
+                   x.get('search_rank',0),x['url'],x['id']))[:160]
 
 def redirect_option(url,error,home,tool,label):
     if not isinstance(error,str):return None
@@ -191,6 +240,232 @@ def redirect_option(url,error,home,tool,label):
     target=public_location(url,m[1]) if m else None
     if not target or not legal(home,target):return None
     return action(tool,target,label,'recorded publisher HTTP redirect from '+url,92)
+
+
+def article_copy_options(raw, url, home, label, sha, start, end):
+    """Read document-level same-origin HTML links from a captured release shell."""
+    parser = Links()
+    parser.feed(decode_text(inflate(raw, max_bytes=5_000_000)[0], '')['text'])
+    options = []
+    for href, relation in parser.article_copies:
+        target = legal(home, origin_link(url, href))
+        if not target or target == url:
+            continue
+        # Require an article path even if the template attaches other alternate
+        # representations to a generic landing page.
+        candidate = classified(target, '', sha, start, end)
+        if not candidate or candidate['tool'] != 'read_release':
+            continue
+        options.append({**action('read_release', target, label, sha, 117 if relation=='canonical' else 116),
+                        'copy_of': url, 'copy_relation': relation})
+    return ranked(options)[:2]
+
+
+def _linked_https(base, href):
+    try:
+        target = urljoin(base, href)
+        parts = urlsplit(target)
+        if re.fullmatch(r'(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,63}', parts.netloc):
+            return legal(target,target)
+    except ValueError:
+        return None
+    return None
+
+
+def linked_news_sites(raw, url):
+    """Follow named corporate navigation to a direct sibling of a registered www origin."""
+    host = urlsplit(url).netloc
+    if not re.fullmatch(r'www\.[a-z0-9-]+\.(?:com|org|net)', host):
+        return {}
+    parent = host.removeprefix('www.')
+    parser = Links()
+    parser.feed(decode_text(inflate(raw,max_bytes=5_000_000)[0],'')['text'])
+    sites = {}
+    for href, label in parser.items:
+        label = ' '.join(label.casefold().split())
+        if label not in ('company news','newsroom','press releases','investor relations','investor news'):
+            continue
+        if not (target := _linked_https(url,href)):
+            continue
+        sibling = urlsplit(target).netloc
+        if sibling != host and sibling.endswith('.'+parent) and sibling.count('.')==host.count('.'):
+            sites.setdefault(sibling,normalize_url(urlunsplit(urlsplit(target)._replace(query=''))))
+    return sites
+
+
+def linked_dividend_registries(raw, parent, sha):
+    """A workbook must be directly advertised by the issuer on its dividend history page."""
+    host = urlsplit(parent).netloc
+    if not _DIVIDEND_HISTORY.search(terms(parent,'')):
+        return []
+    domain = host.removeprefix('www.')
+    sibling_ok = re.fullmatch(r'[a-z0-9-]+\.(?:com|org|net)', domain)
+    parser = Links()
+    parser.feed(decode_text(inflate(raw,max_bytes=5_000_000)[0],'')['text'])
+    matches = set()
+    for href, label in parser.items:
+        if not href or len(href)>1800 or re.search(r'[\x00-\x20\\]',href):
+            continue
+        try:
+            target = urljoin(parent,href)
+            parts = urlsplit(target)
+        except ValueError:
+            continue
+        target_host = parts.netloc
+        if (parts.scheme != 'https' or parts.query or parts.fragment
+                or _DENY_PATH.search(parts.path) or '\\' in target):
+            continue
+        related = target_host == host or (sibling_ok and target_host.endswith('.'+domain)
+                                           and target_host.count('.') == domain.count('.')+1)
+        if (related and _DIVIDEND_HISTORY.search(terms(target,label)) and
+                re.search(r'\.xlsx\b', parts.path+' '+label, re.I)):
+            matches.add(normalize_url(target))
+    return [
+        {**action(DIVIDEND_REGISTRY_READ,url,'Read issuer dividend history workbook',sha,125),
+         'registry_parent':parent}
+        for url in sorted(matches)[:3]
+    ]
+
+
+def reproduce_dividend_registry(cache, ref):
+    if ref.get('format')=='html_table':
+        if not _DIVIDEND_HISTORY.search(terms(ref['url'],'')):
+            raise ValueError('URL is not an issuer dividend history page')
+        body, meta, _ = pinned_pair(cache,ref['url'],ref['sha256'])
+        if meta.get('http_status') != 200:
+            raise ValueError('incomplete dividend registry response')
+        from .content.parse import parse_document
+        return html_registry_rows(parse_document(
+            body,url=ref['url'],content_type=meta.get('content_type',''),
+            content_encoding=meta.get('content_encoding',''),http_status=200))
+    parent = ref['parent']
+    raw, _, _ = pinned_pair(cache,parent['url'],parent['sha256'])
+    if not any(option['url']==ref['url'] for option in linked_dividend_registries(raw,parent['url'],parent['sha256'])):
+        raise ValueError('registry lacks a direct link from the pinned dividend history page')
+    body, meta, _ = pinned_pair(cache,ref['url'],ref['sha256'])
+    if meta.get('http_status') != 200:
+        raise ValueError('incomplete dividend registry response')
+    return registry_rows(inflate(body,max_bytes=2_000_000)[0])
+
+
+def execute_dividend_registry(spec, home, fetcher):
+    parent, sha, url = spec['registry_parent'],spec['origin'],spec['url']
+    if legal(home,parent)!=parent:
+        raise ValueError('registry referring page is outside the issuer scope')
+    raw, _, _ = pinned_pair(fetcher.cache_dir,parent,sha)
+    if spec not in linked_dividend_registries(raw,parent,sha):
+        raise ValueError('unapproved issuer workbook')
+    doc = fetcher.fetch(url,source_type=SourceType.ISSUER,step='research_read_issuer_dividend_registry')
+    obs = dict(url=url,sha256=doc.sha256 or None,options=[],candidate=None,lead=None,
+               outcome=doc.error or 'issuer_dividend_registry_unusable')
+    if doc.ok and doc.sha256:
+        ref = dict(url=url,sha256=doc.sha256,parent=dict(url=parent,sha256=sha))
+        try:
+            rows = reproduce_dividend_registry(fetcher.cache_dir,ref)
+        except ValueError as exc:
+            obs['registry_parse_error'] = str(exc)
+        else:
+            obs.update(outcome='issuer_dividend_registry',dividend_registry=ref,registry_rows=len(rows))
+    return obs
+
+
+def linked_release_pdf(raw, url, sha, start, end):
+    """Allow only a uniquely identified PDF explicitly offered for this article."""
+    day, _ = _issuer_publication(raw,url)
+    if not day or not start <= day <= end:
+        return None
+    path = urlsplit(url).path.rstrip('/')
+    stem = re.sub(r'/(?:default|index)\.[a-z]+$', '', path, flags=re.I).rsplit('/',1)[-1].lower()
+    if len(stem) < 16 or not _RATE.search(stem.replace('-',' ')):
+        return None
+    parser = Links()
+    parser.feed(decode_text(inflate(raw,max_bytes=5_000_000)[0],'')['text'])
+    matches = set()
+    for href, label in parser.items:
+        if not re.search(r'\b(?:download|pdf)\b',label,re.I) or not (target:=_linked_https(url,href)):
+            continue
+        filename = urlsplit(target).path.rsplit('/',1)[-1].lower()
+        if filename in (stem+'.pdf', f'{stem}-{day.year}.pdf'):
+            matches.add(target)
+    if len(matches)!=1:
+        return None
+    target = matches.pop()
+    return {**action('read_linked_release_pdf',target,'Download issuer-linked announcement PDF',sha,118,
+                     published=day.isoformat()),'copy_of':url,'copy_relation':'issuer_download'}
+
+
+def execute_linked_release_pdf(spec, home, fetcher, start, end):
+    parent, sha = spec['copy_of'], spec['origin']
+    if legal(home,parent)!=parent:
+        raise ValueError('PDF referring page is outside the issuer scope')
+    raw, _, _ = pinned_pair(fetcher.cache_dir,parent,sha)
+    if linked_release_pdf(raw,parent,sha,start,end)!=spec:
+        raise ValueError('PDF is not the unique issuer-linked announcement')
+    url = spec['url']
+    doc = fetcher.fetch(url,source_type=SourceType.ISSUER,step='research_read_linked_release_pdf')
+    obs = dict(url=url,sha256=doc.sha256 or None,options=[],candidate=None,lead=None,
+               outcome=doc.error or 'linked_pdf_unusable',
+               issuer_link=dict(url=parent,sha256=sha,publication_date=spec['published']))
+    if not doc.ok or not doc.sha256:
+        return obs
+    body, _, _ = pinned_pair(fetcher.cache_dir,url,doc.sha256)
+    if not inflate(body,max_bytes=10_000_000)[0].startswith(b'%PDF-'):
+        return obs
+    if (candidate:=_candidate(doc)) and not preferred_headline(doc):
+        candidate['publication_date']=spec['published']
+        candidate['issuer_publication_reference']=obs['issuer_link']
+        obs.update(candidate=candidate,outcome='official_candidate',publication_basis='dated issuer page linked this PDF')
+    return obs
+
+
+def sec_release_options(hits,row,cache,start,end):
+    """Bind search URLs to the issuer's exact SEC filing metadata before use."""
+    identity = row['sec']
+    if identity.get('status')!='examined' or not identity.get('identity_sha256') or cache is None:
+        return []
+    sha = identity['identity_sha256']
+    try:
+        cik = int(identity['cik'])
+        identity_url = f'https://data.sec.gov/submissions/CIK{cik:010d}.json'
+        raw,_,_ = pinned_pair(cache,identity_url,sha)
+        profile = json.loads(raw)
+        if (str(profile['cik']).lstrip('0')!=str(cik) or not isinstance(profile['tickers'],list)
+                or row['ticker'] not in profile['tickers']):
+            return []
+        filings = {f['accessionNumber'].replace('-',''):f for f in SecAdapter._recent(profile)}
+    except (AttributeError, IndexError, KeyError, OSError, TypeError, ValueError):
+        return []
+    pattern = re.compile(rf'/Archives/edgar/data/{cik}/(\d{{18}})/([A-Za-z0-9_.-]+\.(?:html?|pdf))',re.I)
+    results = []
+    for hit in hits:
+        url = hit.get('normalized_url')
+        if not url:
+            continue
+        parts = urlsplit(url)
+        found = pattern.fullmatch(parts.path)
+        if parts.scheme!='https' or parts.netloc!='www.sec.gov' or parts.query or parts.fragment or not found:
+            continue
+        filing = filings.get(found[1],{})
+        day = exact_day(filing.get('filingDate'))
+        if not day or not start<=day<=end or filing.get('form') not in ('8-K','8-K/A','6-K','6-K/A','10-Q','10-Q/A'):
+            continue
+        results.append({**action('read_indexed_sec_release',url,'Read SEC filing or exhibit',sha,109,published=str(day)),
+                        'filing':filing,'sec_identity_url':identity_url})
+    return ranked(results)
+
+
+def execute_indexed_sec_release(spec,row,fetcher,start,end):
+    if sec_release_options([{'normalized_url':spec['url']}],row,fetcher.cache_dir,start,end)!=[spec]:
+        raise ValueError('SEC search URL is not bound to a scoped filing')
+    filing = spec['filing']
+    doc = fetcher.fetch(spec['url'],source_type=SourceType.REGULATOR,step='research_read_indexed_sec_release',
+                        published_at=spec['published'],form=filing['form'],items=filing.get('items') or '',
+                        accession=filing['accessionNumber'])
+    candidate = _candidate(doc) if not preferred_headline(doc) else None
+    return dict(url=doc.url,sha256=doc.sha256 or None,options=[],candidate=candidate,lead=None,
+                outcome='official_candidate' if candidate else doc.error or 'no_dividend_evidence',
+                sec_identity=dict(url=spec['sec_identity_url'],sha256=spec['origin']))
+
 
 def reread_option(url,sha,day):
     opt=action('inspect_primary_passage',url,'Inspect original wording the rules did not select',sha,91,published=day)
@@ -262,11 +537,8 @@ def initial_options(row,home,start,end,cache,fetcher):
     for href in index_urls:
         u=legal(home,href)
         if not u:continue
-        words=terms(u,'')
-        strong=bool(re.search(r"\b(?:investors?|ir|financial|dividends?|news|releases?|press)\b",words))
-        root_map=urlsplit(u).path.count('/')<=1
-        rank=88 if strong else 65 if root_map else 28
-        items.append(action('search_sitemap',u,'Publisher sitemap '+urlsplit(u).path[-80:],'publisher robots.txt',rank))
+        if option:=sitemap_option(u,urlsplit(u).path[-80:],'publisher robots.txt'):
+            items.append(option)
     items=ranked(items)[:12]
     known={(c['url'],c['sha256']) for c in row.get('candidates',[])+row.get('review_leads',[])}
     for c in row['ir'].get('dated_articles',[]):
@@ -312,11 +584,18 @@ def execute(spec,home,fetcher,start,end):
         options=markup_options(raw,url,home,start,end,doc.sha256)
         if kind=='search_archive' and not any(item['tool']=='read_release' for item in options):
             for sitemap in fetcher.robots.advertised_sitemaps(url)[:12]:
-                if target:=legal(home,sitemap):
-                    options.append(action('search_sitemap',target,'Read publisher-advertised sitemap',
-                                          'publisher robots.txt',80))
+                if (target:=legal(home,sitemap)) and (option:=sitemap_option(target,'','publisher robots.txt')):
+                    options.append(option)
         obs['options']=ranked(options);obs['outcome']='publisher_links'
+        if kind=='search_archive' and _DIVIDEND_HISTORY.search(terms(url,'')):
+            ref=dict(url=url,sha256=doc.sha256,format='html_table')
+            if rows:=reproduce_dividend_registry(fetcher.cache_dir,ref):
+                obs.update(dividend_registry=ref,registry_rows=len(rows))
         return obs
+    if doc.content_quality in ('js_shell', 'template_shell'):
+        obs['options'] = article_copy_options(raw,url,home,spec['label'],doc.sha256,start,end)
+        if option:=linked_release_pdf(raw,url,doc.sha256,start,end):
+            obs['options'].append(option)
     if doc.content_quality not in ('','ok'):return obs
     cand=_candidate(doc)
     day,basis=_issuer_publication(raw,url)

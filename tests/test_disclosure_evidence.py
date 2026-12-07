@@ -3,7 +3,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from d2d.disclosure_evidence import currency_codes, verified_listing
-from d2d.research_resolution import add_currency_evidence, bind_listing
+from d2d.research_resolution import add_component_evidence, add_currency_evidence, bind_listing
 from d2d.net import Fetcher, Recorder
 
 
@@ -58,3 +58,32 @@ class DisclosureEvidenceTests(unittest.TestCase):
         add_currency_evidence([base,a,conflicting])
         self.assertIn("official_currency_conflict",base["issues"])
         self.assertNotIn("currency_corroboration",ev)
+
+    def test_component_proof_requires_one_exact_event_and_carries_the_currency_source(self):
+        def doc(name,component,*,day="2031-03-01",ex_date="2031-03-11",explicit=False):
+            fields = {k:{"value":v} for k,v in dict(amount="0.27",record_date="2031-03-12",
+                      pay_date="2031-03-25",ex_date=ex_date).items()}
+            issues = ["component_needs_review"] if component=="unknown" else []
+            event = dict(component=component,fields=fields,issues=issues.copy())
+            if explicit:
+                event["component_evidence"]=dict(value=component,quote=f"{component} cash dividend",span=[0,21])
+                fields["currency"]=dict(value="USD",quote="US$0.27",span=[25,32])
+            return dict(sha256=name,url=f"https://issuer.test/{name}",publication_date=day,
+                        rule_events=[event],model_events=[],issues=issues)
+        base=doc("base","unknown")
+        other=doc("other","regular",explicit=True)
+        wrong_ex_date=doc("wrong-ex-date","special",ex_date="2031-03-10",explicit=True)
+        wrong_day=doc("wrong-day","special",day="2031-03-02",explicit=True)
+        inferred=doc("model-like","regular")
+        add_component_evidence([base,wrong_ex_date,wrong_day,inferred])
+        self.assertEqual(base["rule_events"][0]["component"],"unknown")
+        add_component_evidence([base,other,wrong_ex_date,wrong_day,inferred])
+        add_currency_evidence([base,other,wrong_ex_date,wrong_day,inferred])
+        event=base["rule_events"][0]
+        self.assertEqual(event["component_basis"],"corroborated_official")
+        self.assertEqual(event["component_corroboration"][0]["sha256"],"other")
+        self.assertEqual(event["currency_corroboration"]["sources"][0]["sha256"],"other")
+        contested=doc("contested","unknown")
+        add_component_evidence([contested,other,doc("special","special",explicit=True)])
+        self.assertIn("official_component_conflict",contested["issues"])
+        self.assertEqual(contested["rule_events"][0]["component"],"unknown")

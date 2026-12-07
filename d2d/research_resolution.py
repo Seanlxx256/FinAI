@@ -135,6 +135,11 @@ def grounded_rows(events,text):
         result=dict(component=e.get('component','unknown'),source=e.get('source',{}),fields=fields,
              issues=sorted(set(e.get('grounding_rejections',[]))|set(e.get('field_errors',{}).values())|
                     ({'unanchored_field'} if len(fields)!=len(e.get('field_evidence',{})) else set())))
+        if 'component_basis' in e:
+            result['component_basis']=e['component_basis']
+        component_quote=e.get('component_evidence') or {}
+        if valid_span(text,component_quote.get('quote'),component_quote.get('span')):
+            result['component_evidence']=component_quote
         security=e.get('class_scope') or {}
         if valid_span(text,security.get('quote'),security.get('span')):
             result['class_scope']=security
@@ -177,36 +182,72 @@ def bind_listing(events,listing):
             event['issues']=[issue for issue in event['issues'] if issue not in required]
 
 
+def _matching_official_events(items,target,event):
+    terms = ('amount','record_date','pay_date')
+    values = _values(event)
+    if not all(values.get(k) for k in terms):
+        return
+    unusable = {'unmatched_document_identity','missing_or_changed_evidence'}
+    if unusable.intersection(target['issues']):
+        return
+    for doc in items:
+        if doc['sha256']==target['sha256'] or doc['publication_date']!=target['publication_date']:
+            continue
+        if unusable.intersection(doc['issues']):
+            continue
+        for candidate in doc['rule_events']:
+            same_scope=('class_scope' not in event and 'class_scope' not in candidate or
+                        event.get('security_listing') and candidate.get('security_listing') and
+                        event['security_listing']['share_class']==candidate['security_listing']['share_class'])
+            other = _values(candidate)
+            if (same_scope and not candidate['issues'] and all(term_equal(k,values[k],other.get(k)) for k in terms)
+                    and not any(values[k]!=other[k] for k in {'ex_date','currency'} & values.keys() & other.keys())):
+                yield doc,candidate
+
+
+def add_component_evidence(items):
+    """An unlabeled candidate needs an explicit category from the same official event."""
+    for target in items:
+        if len(target['rule_events'])!=1:
+            continue
+        for event in target['rule_events']:
+            if event['component']!='unknown' or set(event['issues'])!={'component_needs_review'}:
+                continue
+            labels = {}
+            for doc,candidate in _matching_official_events(items,target,event):
+                proof = candidate.get('component_evidence')
+                if len(doc['rule_events'])==1 and proof and proof['value']==candidate['component']:
+                    labels[(doc['sha256'],tuple(proof['span']))] = dict(url=doc['url'],sha256=doc['sha256'],**proof)
+            kinds = {proof['value'] for proof in labels.values()}
+            if len(kinds)>1:
+                target['issues']=sorted(set(target['issues'])|{'official_component_conflict'})
+            elif len(kinds)==1:
+                event['component'] = kinds.pop()
+                event['component_basis'] = 'corroborated_official'
+                event['component_corroboration'] = list(labels.values())
+                event['issues'].remove('component_needs_review')
+                target['issues']=sorted(set(target['issues'])|compare(target['rule_events'],target['model_events']))
+        if target['rule_events'] and not any(e['component']=='unknown' for e in target['rule_events']):
+            target['issues']=[reason for reason in target['issues'] if reason!='component_needs_review']
+
+
 def add_currency_evidence(items):
     """Attach an exact official event's foreign-document evidence for review."""
-    terms = ('amount','record_date','pay_date')
     for target in items:
         target['issues']=[reason for reason in target['issues'] if reason!='official_currency_conflict']
         for event in target['rule_events']:
             event.pop('currency_conflict',None)
             event.pop('currency_corroboration',None)
             values=_values(event)
-            if ('currency' in values or event['component']=='unknown' or event['issues']
-                or not all(values.get(k) for k in terms)):
+            if 'currency' in values or event['component']=='unknown' or event['issues']:
                 continue
             matches={}
-            for doc in items:
-                if doc['sha256']==target['sha256'] or doc['publication_date']!=target['publication_date']:
+            for doc,candidate in _matching_official_events(items,target,event):
+                if candidate['component']!=event['component']:
                     continue
-                if {'unmatched_document_identity','missing_or_changed_evidence'} & set(doc['issues']):
-                    continue
-                for candidate in doc['rule_events']:
-                    same_scope=('class_scope' not in event and 'class_scope' not in candidate or
-                                event.get('security_listing') and candidate.get('security_listing') and
-                                event['security_listing']['share_class']==candidate['security_listing']['share_class'])
-                    if not same_scope or candidate['issues'] or candidate['component']!=event['component']:
-                        continue
-                    other=_values(candidate)
-                    proof=candidate['fields'].get('currency')
-                    if (proof and currency_codes(proof['quote'])=={proof['value']} and
-                        all(term_equal(k,values[k],other.get(k)) for k in terms)):
-                        matches[(doc['sha256'],tuple(proof['span']))]=dict(url=doc['url'],sha256=doc['sha256'],
-                                                                         **proof)
+                proof=candidate['fields'].get('currency')
+                if proof and currency_codes(proof['quote'])=={proof['value']}:
+                    matches[(doc['sha256'],tuple(proof['span']))]=dict(url=doc['url'],sha256=doc['sha256'],**proof)
             codes={p['value'] for p in matches.values()}
             if len(codes)==1:
                 event['currency_corroboration']=dict(value=next(iter(codes)),sources=list(matches.values()))
@@ -220,6 +261,64 @@ def missing_event_terms(event):
     if event.get('currency_corroboration'):
         supported.add('currency')
     return required-supported
+
+def registry_matches(doc, event, registries):
+    """Corroborate a pinned declaration, never create one from a history row."""
+    if (len(doc['rule_events']) != 1 or event.get('class_scope') or
+            set(doc['issues']) & {'unmatched_document_identity','missing_or_changed_evidence'} or
+            set(event['issues']) - {'component_needs_review'}):
+        return []
+    values = _values(event)
+    terms = ('amount','ex_date','record_date','pay_date')
+    if not all(values.get(field) for field in terms):
+        return []
+    matches = []
+    for ref, rows in registries:
+        found = [row for row in rows if row['identity']['announcement']==doc['publication_date']
+                 and all(term_equal(field,values[field],row['identity'][field]) for field in terms)]
+        if len(found)==1:
+            matches.append({'source':ref,**found[0]})
+    return matches
+
+
+def registry_terms(matches):
+    """Summarize only explicit terms, separately from the research and publication decisions."""
+    result = {}
+    for field, key in (('currency','currencies'),('component','components'),('cadence','cadence')):
+        if key=='cadence':
+            values = {match[key] for match in matches if match[key]}
+        else:
+            values = {value for match in matches for value in match[key]}
+        result[field] = {'status':'conflict' if len(values)>1 else 'supported' if values else 'not_stated',
+                         'values':sorted(values)}
+    return result
+
+
+def attach_dividend_registries(items, refs, cache):
+    from .research_tools import reproduce_dividend_registry
+    registries = []
+    for ref in refs:
+        try:
+            rows = reproduce_dividend_registry(cache,ref)
+        except (ValueError,OSError,TypeError,KeyError):
+            continue
+        registries.append((ref,rows))
+    for doc in items:
+        for event in doc['rule_events']:
+            matches = registry_matches(doc,event,registries)
+            if not matches:
+                continue
+            event['official_registry_matches'] = matches
+            terms = registry_terms(matches)
+            event['official_registry_terms'] = terms
+            currencies = set(terms['currency']['values'])
+            components = set(terms['component']['values'])
+            currency = _values(event).get('currency') or event.get('currency_corroboration',{}).get('value')
+            if len(currencies)>1 or currency and currencies and currencies!={currency}:
+                doc['issues'] = sorted(set(doc['issues']) | {'official_registry_currency_conflict'})
+            if len(components)>1 or event['component']!='unknown' and components and components!={event['component']}:
+                doc['issues'] = sorted(set(doc['issues']) | {'official_registry_component_conflict'})
+
 
 def needs_context_review(issues, rule):
     """Context review cannot resolve currency or assign a dividend component."""
@@ -312,7 +411,9 @@ def build_cases(rows,research,cache,window,*,model=None,timings=None):
                               context_assessment=risk,issues=sorted(issues),
                               document_review=dict(status=review_status,route=result.get('model_route'),
                                                    receipt_id=reply.get('usage_event_id'))))
+        add_component_evidence(items)
         add_currency_evidence(items)
+        attach_dividend_registries(items,row.get('dividend_registries',[]),cache)
         for item in items:
             missing=sorted({term for event in item['rule_events'] for term in missing_event_terms(event)})
             if item['rule_events']:
@@ -345,6 +446,7 @@ def build_cases(rows,research,cache,window,*,model=None,timings=None):
             search_continuation=row.get('research_agent',{}).get('continuation'),
             research_followup=row.get('research_agent',{}).get('remaining_evidence_need'),
             research_audit_head=row.get('research_agent',{}).get('audit_head'),
+            **({'source_confirmation':row['source_confirmation']} if 'source_confirmation' in row else {}),
             attributed_release_leads=row.get('attributed_release_leads',[])))
         if timings is not None:
             timings[t]=round(1000*(time.monotonic()-began))
@@ -381,6 +483,7 @@ def publish_research_states(db,cases):
             context_checked={d['sha256'] for d in c['documents']
                              if (d.get('context_assessment') or {}).get('status')=='grounded_proposal'}
             persistent={'rule_model_conflict','official_terms_conflict','official_currency_conflict',
+                        'official_registry_currency_conflict','official_registry_component_conflict',
                         'model_found_event_missing_from_rules','model_omitted_rule_event'}
             for old_id,reason,detail,state in db.execute("SELECT issue_id,reason,detail,state FROM research_human_hold WHERE case_id=?",(key,)).fetchall():
                 if state=='rechecked' and old_id in still:

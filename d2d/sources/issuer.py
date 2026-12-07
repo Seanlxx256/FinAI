@@ -45,6 +45,7 @@ def load_registry(path: Path) -> dict[str, dict]:
 
 
 _URL_ISO_RX = re.compile(r"(20\d{2})-(\d{2})-(\d{2})")
+_URL_PATH_DATE_RX = re.compile(r"/(20\d{2})/(\d{2})/(\d{2})(?:/|$)")
 _URL_MDY_RX = re.compile(r"(?<!\d)(\d{1,2})-(\d{1,2})-(20\d{2})(?!\d)")
 _URL_COMPACT_RX = re.compile(r"(?<!\d)(20\d{2})(\d{2})(\d{2})(?!\d)")
 
@@ -56,9 +57,10 @@ def link_date(url: str, label: str = "") -> date | None:
     SEC documents use `hd-20260802.htm`, and many sites print it in the anchor
     text. Reading it costs nothing and tells us which PERIOD a link is about.
     """
-    for rx, order in ((_URL_ISO_RX, "ymd"), (_URL_COMPACT_RX, "ymd"),
-                      (_URL_MDY_RX, "mdy")):
-        m = rx.search(url)
+    path = urlsplit(url).path
+    for rx, order in ((_URL_PATH_DATE_RX, "ymd"), (_URL_ISO_RX, "ymd"),
+                      (_URL_COMPACT_RX, "ymd"), (_URL_MDY_RX, "mdy")):
+        m = rx.search(path if rx is _URL_PATH_DATE_RX else url)
         if not m:
             continue
         a, b, c = (int(x) for x in m.groups())

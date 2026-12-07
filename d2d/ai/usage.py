@@ -93,6 +93,11 @@ class UsageStore:
         os.close(os.open(self.path, os.O_CREAT | os.O_WRONLY, 0o600))
         with closing(sqlite3.connect(self.path, timeout=10)) as db, db:
             db.executescript(_SCHEMA)
+            if 'web_search_calls' not in {row[1] for row in db.execute('PRAGMA table_info(llm_event)')}:
+                db.execute('BEGIN IMMEDIATE')
+                if 'web_search_calls' not in {row[1] for row in db.execute('PRAGMA table_info(llm_event)')}:
+                    db.execute('ALTER TABLE llm_event ADD COLUMN web_search_calls INTEGER DEFAULT 0')
+                db.commit()
             yield db
 
     def start(self, fingerprint, *, input_estimate=None, output_limit=None, state="started",
@@ -134,19 +139,21 @@ class UsageStore:
         rate = rates.get((self.provider, model, tier))
         cost = None
         cached = response.cached_input_tokens
-        if rate is not None and inputs is not None and outputs is not None:
+        search_calls = response.web_search_calls
+        if rate is not None and inputs is not None and outputs is not None and search_calls is not None:
             discounted = cached or 0
             # USD per million tokens times 1000 gives integer nanodollars per token.
             amount = ((inputs - discounted) * Decimal(str(rate["input"])) +
                       discounted * Decimal(str(rate["cached_input"])) + outputs * Decimal(str(rate["output"])))
-            cost = int((amount * 1000).to_integral_value(rounding=ROUND_HALF_UP))
+            # OpenAI non-preview web search fees are in addition to billed model tokens.
+            cost = int((amount * 1000).to_integral_value(rounding=ROUND_HALF_UP)) + search_calls * 10_000_000
         with self.connect() as db:
             db.execute("""UPDATE llm_event SET finished=?,returned_model=?,service_tier=?,state=?,basis=?,
                 input_tokens=?,output_tokens=?,input_basis=?,output_basis=?,cached_input_tokens=?,latency_ms=?,error_kind=?,
-                price_version=?,rate=?,cost_nusd=? WHERE id=? AND state='started'""",
+                price_version=?,rate=?,cost_nusd=?,web_search_calls=? WHERE id=? AND state='started'""",
                        (utcnow(), model, tier, "succeeded" if response.ok else "failed", basis,
                         inputs, outputs, input_basis, output_basis, cached, response.latency_ms, response.error_kind or None,
-                        version, json.dumps(rate) if rate else None, cost, event))
+                        version, json.dumps(rate) if rate else None, cost, search_calls, event))
 
 
 def local_event(client, fingerprint, layer, *, origin=None, reason=None):
@@ -223,6 +230,8 @@ def report(path, *, group="day", day=None, ticker=None, task=None, task_id=None,
                 bucket[row["state"]] += 1
                 if row["basis"] != "local":
                     bucket["api_attempts"] += 1
+                    if "web_search_calls" in row.keys() and row["web_search_calls"] is not None:
+                        bucket["web_search_calls"] += share(row["web_search_calls"],index,len(owners))
                 if row["retry_of"] or row["attempt"] > 1:
                     bucket["retry_steps"] += 1
                 if len(symbols) > 1:
@@ -241,7 +250,7 @@ def report(path, *, group="day", day=None, ticker=None, task=None, task_id=None,
     for (stamp, stock), bucket in sorted(aggregates.items(), key=lambda pair: tuple(v or "" for v in pair[0])):
         subtotal = money(bucket.pop("cost", 0))
         record = {field: bucket[field] for field in (
-            "api_attempts", "succeeded", "failed", "started", "cache_hit", "suppressed", "retry_steps",
+            "api_attempts", "web_search_calls", "succeeded", "failed", "started", "cache_hit", "suppressed", "retry_steps",
             "shared_events", "reported_input_tokens", "reported_output_tokens", "estimated_input_tokens",
             "estimated_output_tokens", "unknown_usage_events", "unpriced_events")}
         if group != "ticker":

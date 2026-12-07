@@ -349,7 +349,7 @@ def discover(fetcher, tickers, start, end, *, issuer_registry=None,
             coverage["status"] = "unresolved_sec_identity"
         else:
             cik = int(match["cik_str"])
-            sub, _ = sec.submissions(cik)
+            sub, submission = sec.submissions(cik)
             if known:
                 coverage.update(identity_source="registered_cohort",cik=str(cik))
             if not sub:
@@ -360,6 +360,8 @@ def discover(fetcher, tickers, start, end, *, issuer_registry=None,
                     ticker.replace(".","-") not in {str(t).upper().replace(".","-") for t in sub["tickers"]}):
                 coverage["status"] = "registered_ticker_mismatch"
             else:
+                if getattr(submission, 'sha256', None):
+                    coverage['identity_sha256'] = submission.sha256
                 recent = sec._recent(sub)
                 if max_archive_pages:
                     segments = [segment for segment in sub["filings"].get("files",[])

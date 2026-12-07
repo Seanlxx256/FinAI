@@ -26,6 +26,21 @@ class DividendReferenceRecovery(unittest.TestCase):
         self.assertEqual(fields["pay_date"]["value"], "2031-02-12")
         self.assertEqual(fields["record_date"]["value"], "2031-01-29")
 
+    def test_standalone_ex_date_and_explicit_currency_bind_into_one_event(self):
+        text = ("The board declared a quarterly dividend of $1.23 per share of common stock. "
+                "The dividend is payable February 12, 2031 to shareholders of record on Jan. 29, 2031. "
+                "The ex-dividend date will be Jan. 28, 2031.")
+        [event] = self.read(text)
+        self.assertEqual(event["field_evidence"]["ex_date"]["value"],"2031-01-28")
+        self.assertEqual(event["component"],"unknown")
+        self.assertNotIn("currency",event["field_evidence"])
+        [event] = self.read(text+" The dividend will be paid in U.S. dollars.")
+        self.assertEqual(event["field_evidence"]["currency"]["value"],"USD")
+        [event] = self.read(text.replace("quarterly dividend","regular quarterly dividend"))
+        self.assertEqual(event["component_evidence"]["quote"],"regular quarterly dividend")
+        separate = text.replace("The ex-dividend date", "About the issuer. The ex-dividend date")
+        self.assertNotIn("ex_date",self.read(separate)[0]["field_evidence"])
+
     def test_dated_issuer_payment_schedule_needs_both_ordered_dates(self):
         sentence = ("The company will pay its next quarterly cash dividend of $0.62 per share "
                     "on February 12, 2031, to shareholders of record on January 29, 2031.")
