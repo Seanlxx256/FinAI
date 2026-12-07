@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from d2d.contract import prev_business_day
 from d2d.official_release import load_release
 
 
@@ -14,6 +15,12 @@ MARKET_ZONE = ZoneInfo("America/New_York")
 DISPLAY_FIELDS = ("source_event_id", "security_id", "version", "published_at",
                   "observed_at", "amount", "currency", "component", "amount_basis",
                   "record_date", "ex_date", "pay_date", "document_sha256")
+
+
+def default_target_day(today=None):
+    """The previous completed NYSE session for the given NY date (today by default)."""
+    today = today or datetime.now(MARKET_ZONE).date()
+    return prev_business_day(today)
 
 
 def _item(row):
@@ -99,7 +106,7 @@ def bind_cli(parser):
     inputs.add_argument("--database", type=Path, help="Monitor's events.sqlite")
     inputs.add_argument("--monitor-root",type=Path,help="US monitor output directory")
     parser.add_argument("--source", required=True, help="Registered official source ID")
-    parser.add_argument("--day", type=date.fromisoformat, required=True, help="Target US market date")
+    parser.add_argument("--day", type=date.fromisoformat, help="Target US market date; defaults to the previous completed NYSE session")
     parser.add_argument("--as-of", help="Timezone-aware evidence cutoff for historical replay")
     parser.add_argument("--operational", action="store_true", help="Include unsigned source schedules for investigation only")
     parser.set_defaults(fn=report_command)
@@ -107,7 +114,8 @@ def bind_cli(parser):
 
 def report_command(args):
     database = args.database if args.database is not None else args.monitor_root/"events.sqlite"
-    print(json.dumps(build_report(database, args.source, args.day, as_of=args.as_of, operational=args.operational),
+    target = args.day if args.day is not None else default_target_day()
+    print(json.dumps(build_report(database, args.source, target, as_of=args.as_of, operational=args.operational),
                      ensure_ascii=True, indent=2))
 
 

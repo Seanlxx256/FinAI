@@ -7,7 +7,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from d2d.us_store import connect, import_batch
-from d2d.us_t1 import build_report
+from d2d.us_t1 import build_report, default_target_day
 
 
 class USOperationalBusinessDateReportTests(unittest.TestCase):
@@ -18,6 +18,15 @@ class USOperationalBusinessDateReportTests(unittest.TestCase):
         self.day = date(2026, 12, 3)
         self.first = "2026-11-17T13:00:00.000000+00:00"
         self.second = "2026-12-04T13:00:00.000000+00:00"
+
+    def test_default_target_day_uses_previous_completed_session(self):
+        from d2d.contract import is_business_day
+        # Monday 2026-12-07 -> prior Friday; Sunday -> the same Friday.
+        self.assertEqual(default_target_day(today=date(2026, 12, 7)), date(2026, 12, 4))
+        self.assertEqual(default_target_day(today=date(2026, 12, 6)), date(2026, 12, 4))
+        # New Year's Day 2026 is a Thursday holiday; the prior session is Wed 2025-12-31.
+        self.assertEqual(default_target_day(today=date(2026, 1, 2)), date(2025, 12, 31))
+        self.assertTrue(is_business_day(default_target_day(today=date(2026, 12, 7))))
 
     def intake(self, cursor, observed_at, *, previous=None, role="official", **terms):
         row = {
