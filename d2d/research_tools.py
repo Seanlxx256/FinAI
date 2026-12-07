@@ -652,6 +652,9 @@ def _table_candidate(doc, start, end):
     fields = window_row["fields"]
     decl = (fields.get("declaration_date") or {}).get("value")
     record = (fields.get("record_date") or {}).get("value")
+    # Let downstream date-window checks see the row's date even though the page
+    # itself carries no publication date.
+    doc.published_at = (decl or record).isoformat()
     suggestions = [
         {"field": key, "value": str(field["value"]),
          "quote": field.get("raw") or window_row["quote"], "span": list(window_row["span"]),
