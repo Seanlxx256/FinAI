@@ -10,6 +10,11 @@ from .textutil import date_window, html_to_text
 
 def origin_link(base, href):
     try:
+        # A scheme-relative host (e.g. "www.apple.com/path", missing "https://")
+        # is an off-site absolute URL, not a relative path. urljoin would silently
+        # fold it into the current directory and produce a nonsense same-host URL.
+        if href and re.match(r"^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}(?:/|$)", href, re.I):
+            return None
         url = urldefrag(urljoin(base,href)).url
         p = urlsplit(url)
         if p.scheme=='https' and p.netloc==urlsplit(base).netloc and not p.username and not p.password:

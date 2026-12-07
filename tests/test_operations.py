@@ -10,9 +10,9 @@ from unittest.mock import patch
 
 from d2d.ai.client import FixtureClient
 from d2d.ai.shared_client import SharedClient
-from d2d.decision_ops import operate, overview
+from d2d.decision_ops import operate, overview, human_decision, transition_history
 from d2d.model import Claim
-from d2d.publication import claim_key, publish
+from d2d.publication import claim_key, publish, read_current
 from d2d.us_monitor import tick
 
 
@@ -45,6 +45,35 @@ class Operations(unittest.TestCase):
         operate(path,"ack",key=key,revision=1,consumer="books")
         self.assertEqual(len(operate(path,"changes",consumer="books")),2)
         self.assertEqual(len(operate(path,"changes",consumer="other")),3)
+
+    def test_human_decision_updates_status_and_preserves_transition(self):
+        import os
+        import pwd
+        path = self.root / "decisions.sqlite"
+        claim = Claim("one","AAPL","2026-12-01",fields={"amount":"0.20"})
+        rule = {"status":"INDICATIVE","route_version":"fixture","fields":[],"reason_codes":[],
+                "evidence":[],"documents":[]}
+        key = claim_key(claim)
+        publish(path,claim,rule,None,0)
+        self.assertEqual(read_current(path,key)["status"],"INDICATIVE")
+        reviewer = pwd.getpwuid(os.geteuid()).pw_name
+        roster = self.root / "reviewers.json"
+        roster.write_text(json.dumps([reviewer]))
+        roster.chmod(0o600)
+        updated = human_decision(path, claim, "VERIFIED", reviewer, "Confirmed against the issuer 8-K")
+        self.assertEqual(updated["status"], "VERIFIED")
+        self.assertEqual(read_current(path, key)["status"], "VERIFIED")
+        history = transition_history(path, claim)
+        self.assertEqual([h["status"] for h in history], ["INDICATIVE", "VERIFIED"])
+        self.assertEqual(history[1]["transition"]["from"], "INDICATIVE")
+        self.assertEqual(history[1]["transition"]["to"], "VERIFIED")
+        self.assertEqual(history[1]["transition"]["reviewer"], reviewer)
+        # A no-op decision and an unauthorized reviewer must both be rejected.
+        with self.assertRaisesRegex(ValueError, "must change the current status"):
+            human_decision(path, claim, "VERIFIED", reviewer, "already verified")
+        with self.assertRaisesRegex(ValueError, "not an enrolled reviewer"):
+            human_decision(path, claim, "BLOCKED", "someone-else", "nope")
+
 
     def test_monitor_resumes_without_duplicate_window(self):
         def discover(fetcher, tickers, start, end, **kwargs):
@@ -90,6 +119,25 @@ class Operations(unittest.TestCase):
         self.assertTrue(captures[1]['continue_search'])
         self.assertEqual(captures[0]['seed'],captures[1]['seed'])
         self.assertEqual(captures[0]['db_path'],captures[1]['db_path'])
+
+    def test_monitor_uses_the_discovery_transports_and_a_shared_openai_budget(self):
+        class Provider(FixtureClient):
+            def web_search_client(self):
+                return FixtureClient([])
+
+        day = date(2026,11,4)
+        seed = dict(start="2026-11-03",end="2026-11-04",candidate_count=0,securities=[
+            dict(ticker="AAPL",sec={"status":"examined"},ir={},candidates=[],attempts=[])])
+        with patch('d2d.us_monitor.discover',return_value=seed), \
+             patch('d2d.us_monitor.research_window',return_value=seed) as work:
+            tick(self.root,['AAPL'],day,through=day,model=Provider([]),model_calls=4,model_tokens=32_000,
+                 web_search='openai')
+        kwargs = work.call_args.kwargs
+        self.assertEqual(kwargs['identity_fetcher'].allowed_hosts,{'www.nasdaq.com','www.nyse.com'})
+        self.assertEqual(kwargs['sec_fetcher'].cache_dir,kwargs['evidence_cache'])
+        self.assertEqual(kwargs['model'].path,kwargs['web_model'].path)
+        self.assertEqual(kwargs['web_model'].tokens,16_000)
+        self.assertIsNotNone(kwargs['sibling_fetcher_factory'])
 
     def test_source_wait_remains_active_after_three_attempts_and_configuration_change_wakes_it(self):
         day=date(2026,11,4)

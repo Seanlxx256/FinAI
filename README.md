@@ -1010,7 +1010,11 @@ Two review comments were overturned by measurement and are worth remembering:
 
 Use `python3 cli.py ca-history --help` for market-date, date-role and point-in-time queries. The [46-stock acceptance report and operating guide](reports/jglo-us-46/latest-2026-12-03/README.md) includes the frozen research catalog, the autonomous discovery result, and the separate signed event view.
 
+Use [`python3 cli.py us-t1`](docs/us-t1-report.md) for a formal business-date report. Its default event sections, `ca-history --signed-store` and `us-event-export` share the same original-document, signed-version and conflict checks. A dispute holds only the related distribution. The `--operational` option on `us-t1` shows source-reported schedules for investigation. Downstream systems can use `us-event-export` to replace a source's released events with a complete snapshot at a fixed cutoff. The [integration review and next acceptance steps](docs/merge-review-2026-12-07.md) explain the scope of the combined branch.
+
 ### Independent US dividend discovery acceptance
+
+The [frozen US dividend acceptance cohort](reports/us-dividend-acceptance-01/README.md) separates source acquisition, event and field matching, negative coverage, publication authority, and model usage.
 
 The [active research agent report](reports/active-research-agent/README.md) separates official documents found, field agreement, unresolved evidence and model usage. To research a single stock with the configured provider, run:
 
@@ -1024,6 +1028,16 @@ python3 tools/research_cases.py --db runs/model-local/adp-latest/events.sqlite s
 Use a new output directory for each capture. Supply `--resume` to continue the same protocol and implementation. An explicitly installed local Ollama model can be selected with `--local-model MODEL_TAG` in place of `--model required`. Each run records which provider actually answered. The fixed lookback is part of the answer's scope.
 
 For a web-search fallback, supply `BRAVE_SEARCH_API_KEY` through your terminal environment and add `--web-search brave`. The fallback searches when sitemap navigation repeats, an article returns a template, or the official navigation runs out. Ranked hits and the search response digest are saved in the case journal. Results on registered official origins go through the usual original-document reader. Results on other origins remain journaled leads for source review.
+
+Use `--web-search openai` with a configured OpenAI model that supports Responses web search to use the existing OpenAI key for both planning and search. Each search request is limited to one built-in tool call and shares the planner's call and token budgets. The case journal records the provider links and usage receipt. Search remains a discovery tool. Official excerpts still come from pinned issuer or regulator originals. The web-search tool charge is included in the known per-request estimate.
+
+Independent discovery can extend issuer scope using a website from the pinned SEC ticker and CIK record, or a newsroom link to a corporate sibling host found on an already approved issuer page. The case journal records the source URL and digest. A dated release wrapper can also authorize a uniquely linked PDF for that same release. This grants access to the exact PDF, while the normal discovery and review stages still check the content. New linked destinations use only public addresses and direct TLS without redirects.
+
+When a search produces an unknown company-site lead, independent discovery also checks the listing exchange profile and, where accessible, the issuer's primary SEC annual filing. An explicit website from those pinned originals can authorize subsequent reads for that issuer. Search hits and profiles without proof remain review leads. A confirmed site still goes through its own robots policy and disclosure checks.
+
+OpenAI discovery reserves capacity for one web search per ticker before permitting optional planning. Each search reserves 16,000 local tokens or the larger prompt estimate, and the ledger reconciles with actual provider usage. The reservation is an estimate. A batch whose research budget cannot cover the initial search reservations fails before sending model requests.
+
+The long-running monitor uses the same official-source confirmation and download paths. OpenAI search is opt-in through `us-monitor --live-model --web-search openai` with `--total-model-calls` and `--total-model-tokens`. Its planning and web search share the monitor's persistent research allowance. The independent batch runner reserves searches across a fixed input list.
 
 [Discovery protocol, observed gaps and evaluation results](reports/independent-discovery-repair/README.md).
 The capture command takes symbols and a disclosure window, uses registered identities and official landing pages, and seals its results before a separate grader reads reference observations. An incomplete source search stays open. The 46-stock research set is a development comparison. Prospective evaluation uses a separate, pre-registered disclosure window.

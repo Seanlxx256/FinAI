@@ -38,6 +38,72 @@ def authorized_reviewer(path, name):
     return reviewer
 
 
+def human_decision(path, claim, status, reviewer, reason):
+    """Record an authorized human status change and append it to the journal.
+
+    The prior revision stays as the audit trail of the original status; the new
+    revision carries the human's status. The from_status -> to_status transition
+    is stored immutably so replays can reconstruct the decision history.
+    """
+    from .publication import claim_key
+    authorized_reviewer(path, reviewer)
+    if status not in ("VERIFIED", "INDICATIVE", "BLOCKED"):
+        raise ValueError("human decision must produce VERIFIED, INDICATIVE or BLOCKED")
+    if not isinstance(reason, str) or not reason.strip():
+        raise ValueError("a human decision requires a rationale")
+    key = claim_key(claim)
+    with closing(sqlite3.connect(Path(path).resolve().as_uri() + "?mode=rw", uri=True)) as db, db:
+        db.executescript(_SCHEMA + _PUBLICATIONS)
+        db.execute("BEGIN IMMEDIATE")
+        row = db.execute("SELECT revision, payload FROM claim_publication "
+                         "WHERE claim_key=? ORDER BY revision DESC LIMIT 1", (key,)).fetchone()
+        if row is None:
+            raise ValueError("claim has not been published")
+        previous = json.loads(row[1])
+        from_status = previous["status"]
+        if from_status not in ("VERIFIED", "INDICATIVE", "BLOCKED"):
+            raise ValueError("a hold is resolved through the review path; human_decision changes a business status")
+        if from_status == status:
+            raise ValueError("human decision must change the current status")
+        revision = row[0] + 1
+        decided_at = now_iso()
+        gate = dict(previous["coordination"], status=status, revision=revision)
+        payload = dict(previous, coordination=gate, status=status,
+                       human_decision={"reviewer": reviewer, "reason": reason,
+                                       "from_status": from_status, "to_status": status,
+                                       "decided_at": decided_at})
+        db.execute("INSERT INTO human_decision VALUES (?,?,?,?,?,?,?)",
+                   (key, revision, from_status, status, reviewer, reason, decided_at))
+        db.execute("INSERT INTO claim_publication VALUES (?,?,?,?,?)",
+                   (key, revision, _digest([key, from_status, status, reviewer, reason, decided_at]),
+                    decided_at, _canonical(payload)))
+        return json.loads(_canonical(payload))
+
+
+def transition_history(path, claim):
+    """List a claim's status chain, marking each human decision with its transition."""
+    from .publication import claim_key
+    key = claim_key(claim)
+    with closing(sqlite3.connect(Path(path).resolve().as_uri() + "?mode=ro", uri=True)) as db:
+        if not db.execute("SELECT 1 FROM sqlite_master WHERE name='claim_publication'").fetchone():
+            return []
+        rows = db.execute("SELECT revision, committed_at, payload FROM claim_publication "
+                          "WHERE claim_key=? ORDER BY revision", (key,)).fetchall()
+        decisions = {r: (f, t, reviewer, reason, at) for r, f, t, reviewer, reason, at in db.execute(
+            "SELECT revision, from_status, to_status, reviewer, reason, decided_at "
+            "FROM human_decision WHERE claim_key=?", (key,))} if db.execute(
+                "SELECT 1 FROM sqlite_master WHERE name='human_decision'").fetchone() else {}
+        result = []
+        for revision, committed_at, raw in rows:
+            payload = json.loads(raw)
+            entry = {"revision": revision, "status": payload["status"], "committed_at": committed_at}
+            if revision in decisions:
+                f, t, reviewer, reason, at = decisions[revision]
+                entry["transition"] = {"from": f, "to": t, "reviewer": reviewer, "reason": reason, "decided_at": at}
+            result.append(entry)
+        return result
+
+
 def signed_review(path, submission, documents):
     """Bind a local operator's approval to the exact official bytes used in recheck."""
     authorized_reviewer(path, submission["reviewer"])
@@ -183,6 +249,35 @@ def sync_official_versions(path, events_db):
                 affected.update(result["affected_claims"])
             else:
                 unlinked.append({"source":source,"event":event,"version":version})
+        # A same-publication-time conflict adds a revision_conflict row, not a new version.
+        # Freeze claims bound to the contested signed version so a frozen official event
+        # cannot leave its supplier claim silently VERIFIED.
+        conflicts = events.execute("""
+            SELECT e.source_id,e.source_event_id,c.current_version,c.payload,e.security_id,
+                   v.payload AS prior_payload, d.sha256 AS old_sha256
+            FROM revision_conflict c JOIN event e ON e.id=c.event_id
+            JOIN source s ON s.id=e.source_id AND s.role='official'
+            JOIN event_version v ON v.event_id=c.event_id AND v.version=c.current_version
+            LEFT JOIN document_version d ON d.id=v.document_id
+            ORDER BY c.id""")
+        for source, event, version, replacement, security, prior, old in conflicts:
+            change = _canonical(["conflict", source, event, version])
+            if old:
+                others = events.execute("""SELECT DISTINCT e.id,e.security_id,v.payload FROM event e
+                    JOIN event_version v ON v.event_id=e.id JOIN document_version d ON d.id=v.document_id
+                    WHERE e.source_id=? AND e.source_event_id<>? AND d.sha256=?""",(source,event,old))
+                others = list(others)
+                same_security = all(sid == security for _, sid, _ in others)
+                try:
+                    components = {json.loads(prior).get("component"), json.loads(replacement).get("component")}
+                except (TypeError, ValueError):
+                    components = set()
+                scope = {"components": sorted(components),
+                         "siblings": [json.loads(body) for _, _, body in others] if same_security else []}
+                result = operate(path,"source-change",digest=old,change=change,event_scope=scope)
+                affected.update(result["affected_claims"])
+            else:
+                unlinked.append({"source":source,"event":event,"version":version,"kind":"conflict"})
     return {"affected_claims":sorted(affected),"missing_document_links":unlinked}
 
 def sync_research_holds(path,events_db):

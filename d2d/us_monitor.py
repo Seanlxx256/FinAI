@@ -8,7 +8,7 @@ import sqlite3
 import time
 from zoneinfo import ZoneInfo
 
-from .net import Fetcher, Recorder
+from .net import Fetcher, Recorder, SourceAccessBatch
 from urllib.parse import urlsplit
 from .sources.issuer import load_registry
 from .us_discovery import discover, live_sec_fetcher
@@ -18,6 +18,7 @@ from .batch_audit import digest
 from .implementation import fingerprint
 from .research_agent import investigate as research_window
 from .research_resolution import build_cases,current_cases,publish_research_states
+from .research_tools import issuer_fetcher_factories
 from .us_review import enqueue_discovery, setup
 from .us_store import connect, _json
 
@@ -59,24 +60,32 @@ def _previous_search(db,ticker,day,number,configuration):
     return None
 
 
-def tick(root, tickers, start, *, through=None, max_jobs=10, registry=None, model=None, model_calls=0, model_tokens=0, registry_path=None, registered_ciks=None, research_policy="agent", search_index="issuer"):
+def tick(root, tickers, start, *, through=None, max_jobs=10, registry=None, model=None, model_calls=0, model_tokens=0,
+         registry_path=None, registered_ciks=None, research_policy="agent", search_index="issuer", web_search="off"):
     root = Path(root).resolve()
     root.mkdir(parents=True, exist_ok=True)
-    from .ai.shared_client import SharedClient
-    if min(model_calls,model_tokens)<0 or research_policy not in ('baseline','rules','agent') or search_index not in ('issuer','gdelt'):
+    from .ai.shared_client import SharedClient, WEB_SEARCH_RESERVATION
+    if (min(model_calls,model_tokens)<0 or research_policy not in ('baseline','rules','agent')
+            or search_index not in ('issuer','gdelt') or web_search not in ('off','openai')):
         raise ValueError('invalid monitor policy or budget')
     if model and not isinstance(model,SharedClient):
         model=SharedClient(root/'model-ledger.sqlite',model,model_calls,model_tokens)
     planner=None
     if model and model_calls and model_tokens:
         planner=SharedClient(model.path,model.client,min(model.calls,model_calls//2),min(model.tokens,model_tokens//2))
+    web_model=None
+    if web_search=='openai':
+        if (research_policy=='baseline' or not planner or planner.calls<1 or planner.tokens<WEB_SEARCH_RESERVATION
+                or not callable(getattr(planner.client,'web_search_client',None))):
+            raise ValueError('monitor OpenAI search needs a live OpenAI model, an active research policy and a funded search reservation')
+        web_model=SharedClient(planner.path,planner.client.web_search_client(),planner.calls,planner.tokens)
     yesterday = datetime.now(ZoneInfo("America/New_York")).date() - timedelta(days=1)
     end = through or yesterday
     if max_jobs < 1 or start > end or end > yesterday or not tickers:
         raise ValueError("provide a nonempty universe and completed US calendar days")
     def configuration_for(ticker):
         return digest([(registry or {}).get(ticker,{}),(registered_ciks or {}).get(ticker),
-                       research_policy,search_index,fingerprint(),getattr(planner,'model_id',None),
+                       research_policy,search_index,web_search,fingerprint(),getattr(planner,'model_id',None),
                        getattr(planner,'calls',None),getattr(planner,'tokens',None)])
 
     with (root / "worker.lock").open("a") as lock, closing(sqlite3.connect(root / "monitor.sqlite")) as db:
@@ -119,9 +128,10 @@ def tick(root, tickers, start, *, through=None, max_jobs=10, registry=None, mode
             # remain open and now use the same cooled-down source retry as new work.
             db.execute("UPDATE job SET state='waiting_sources',due=max(due,?) WHERE state='needs_review'",
                        (time.time()+120,))
+        access_batch = SourceAccessBatch()
         index_recorder=Recorder("monitor-search-index")
         index_fetcher=(Fetcher(root/"search-index"/"snapshots",index_recorder,mode="live",allowed_hosts={"api.gdeltproject.org"},
-                        timeout=6,content_parse=False) if search_index=="gdelt" else None)
+                        timeout=6,content_parse=False,access_batch=access_batch) if search_index=="gdelt" else None)
         for _ in range(max_jobs):
             row = db.execute("""SELECT ticker,day,tries FROM job WHERE state IN (?,?,?) AND due<=?
                               AND ticker IN (SELECT ticker FROM watch WHERE active=1)
@@ -148,8 +158,8 @@ def tick(root, tickers, start, *, through=None, max_jobs=10, registry=None, mode
                     if home.scheme != "https" or not home.hostname:
                         raise ValueError("approved issuer homepage must use HTTPS")
                     ir_fetcher = Fetcher(cache,recorder,
-                                         allowed_hosts={home.hostname},content_parse=True)
-                sec_fetcher = live_sec_fetcher(cache, recorder)
+                                         allowed_hosts={home.hostname},content_parse=True,access_batch=access_batch)
+                sec_fetcher = live_sec_fetcher(cache, recorder, access_batch=access_batch)
                 seed = seed or discover(sec_fetcher, [ticker],
                                     date.fromisoformat(day)-timedelta(days=1), date.fromisoformat(day),
                                     issuer_registry=registry, ir_fetcher=ir_fetcher, registered_ciks=registered_ciks, max_archive_pages=4)
@@ -162,11 +172,18 @@ def tick(root, tickers, start, *, through=None, max_jobs=10, registry=None, mode
                     fs={home.netloc:ir_fetcher} if ir_fetcher else {}
                     for u in entry.get("official_archives",[]):
                         host=urlsplit(u).netloc
-                        if host and host not in fs:fs[host]=Fetcher(cache,recorder,allowed_hosts={host},timeout=6,content_parse=True)
+                        if host and host not in fs:fs[host]=Fetcher(cache,recorder,allowed_hosts={host},timeout=6,content_parse=True,access_batch=access_batch)
+                    def source_fetcher(**kwargs):
+                        return Fetcher(cache,recorder,access_batch=access_batch,**kwargs)
+                    linked_fetcher,confirmed_fetcher=issuer_fetcher_factories(source_fetcher)
                     captured=research_window(captured,entry=entry,fetchers=fs,db_path=cache.parent/"research-actions.sqlite",
                                              mode=research_policy,model=planner,index_fetcher=index_fetcher,evidence_cache=cache,
                                              continue_search=bool(previous),
-                                             publisher_fetcher=Fetcher(cache,recorder,allowed_hosts={"www.nasdaq.com"},
+                                             issuer_fetcher_factory=linked_fetcher,sibling_fetcher_factory=confirmed_fetcher,
+                                             sec_fetcher=sec_fetcher,web_model=web_model,
+                                             identity_fetcher=source_fetcher(allowed_hosts={"www.nasdaq.com","www.nyse.com"},
+                                                                            timeout=6,content_parse=True),
+                                             publisher_fetcher=source_fetcher(allowed_hosts={"www.nasdaq.com"},
                                                                        timeout=6,content_parse=True))
                     collect_listing_source(sec_fetcher,captured["securities"][0])
                 result = captured["securities"][0]
@@ -280,6 +297,7 @@ def tick(root, tickers, start, *, through=None, max_jobs=10, registry=None, mode
                 "windows":dict(db.execute("SELECT state,count(*) FROM job GROUP BY state")),
                 "research":dict(db.execute("SELECT state,count(*) FROM research GROUP BY state")),
                 "unreadable_cost_ledgers":sorted(unknown),
+                "source_access":access_batch.report(),
                 "reserved_or_spent_calls":sum(v[0] for v in costs.values()),
                 "reserved_or_spent_tokens":sum(v[1] for v in costs.values())}
 def _research_cost(db, path, *, cache_terminal):
@@ -325,7 +343,9 @@ def command(args, model=None, investigate=None, prepare=None):
         if args.cohort and not set(tickers)<=ciks.keys():
             raise ValueError("watchlist ticker missing from registered cohort")
         summary = tick(args.root,tickers,args.start,through=args.through,max_jobs=args.max_jobs,registry=registry, registry_path=effective_registry,model=model,
-                              model_calls=args.total_model_calls, model_tokens=args.total_model_tokens,registered_ciks=ciks,research_policy=getattr(args,"research_policy","agent"),search_index=getattr(args,"search_index","issuer"))
+                              model_calls=args.total_model_calls, model_tokens=args.total_model_tokens,registered_ciks=ciks,
+                              research_policy=getattr(args,"research_policy","agent"),search_index=getattr(args,"search_index","issuer"),
+                              web_search=getattr(args,"web_search","off"))
         journal = args.decisions_db or args.root / "decisions.sqlite"
         if (args.root/"events.sqlite").is_file():
             from .decision_ops import sync_research_holds

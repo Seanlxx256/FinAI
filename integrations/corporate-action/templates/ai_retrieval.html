@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% from "_proof.html" import proof_card %}
+{% block title %}AI retrieval{% endblock %}
+{% block content %}
+<header class="page-head"><div><h1>AI retrieval</h1><p>Compare fixed ranking, evidence-gap rules, and AI-assisted discovery on two official-document cases.</p></div></header>
+{% if has_batch %}<p><a class="button secondary" href="{{ url_for('ai_batch_report') }}">Open portfolio evaluation</a></p>{% endif %}
+<section class="panel table-panel"><div class="panel-title"><h2>Pilot outcomes</h2><span>{{ comparison.scoped_search_queries }} recorded search queries · Model tokens {{ comparison.token_usage if comparison.token_usage is not none else 'unavailable' }}</span></div>
+<div class="table-wrap"><table><thead><tr><th>Security</th><th>Evidence gap</th><th>Fixed ranking</th><th>Gap rules</th><th>AI retrieval</th><th>Saved-path replay</th></tr></thead>
+<tbody>{% for case in comparison.cases %}<tr><td>{% if case.event_id in current_event_ids %}<a class="ticker" href="{{ url_for('detail', event_id=case.event_id) }}">{{ case.ticker }}</a>{% else %}<span class="ticker">{{ case.ticker }}</span>{% endif %}</td><td>{{ case.gap|label }}</td><td>{{ case.fixed_rank.outcome|lower|label }}</td><td>{{ case.gap_rules.outcome|lower|label }}</td><td><span class="status {{ 'verified' if case.ai.outcome == 'SUPPORTED' else 'indicative' }}">{{ case.ai.outcome|lower|label }}</span></td><td>{{ case.profile_replay.outcome|lower|label if case.profile_replay else '—' }}</td></tr>{% endfor %}</tbody></table></div></section>
+<div class="stack">
+{% for case in comparison.cases %}
+  <section class="panel padded">
+    <h2>{{ case.ticker }} · {{ case.gap|label }}</h2>
+    <p class="subtle">Evidence cutoff {{ case.as_of }}</p>
+    {% if case.ai.reason %}<p>{{ case.ai.reason }}</p>{% endif %}
+    {% if case.gap_rules.error %}<p class="small subtle">Structured rule follow-up · <a href="{{ case.gap_rules.url|official_link }}" target="_blank" rel="noopener">{{ case.gap_rules.url|source_name }}</a> · {{ case.gap_rules.fetch_state|lower|label }} · {{ case.gap_rules.error }}</p>{% endif %}
+    {% for candidate in case.ai.get('candidates', []) %}
+      <div class="field"><div class="field-title"><a href="{{ candidate.url|official_link }}" target="_blank" rel="noopener">{{ candidate.url|source_name }}</a><strong>{{ candidate.outcome|lower|label }}</strong></div>
+      {% if candidate.effective_date %}<p>Effective date {{ candidate.effective_date }} · {{ candidate.new_per_old|value }}</p>{% endif %}
+      {% if candidate.proof %}{{ proof_card(candidate.proof) }}{% endif %}
+      {% if candidate.publication %}<p class="small subtle">Available on {{ candidate.publication.filed }}{% if candidate.publication.evidence.url %} · <a href="{{ candidate.publication.evidence.url|official_link }}" target="_blank" rel="noopener">Publication evidence</a>{% endif %}</p>{% endif %}
+      {% if candidate.sec_filing_identity %}<p class="small subtle"><a href="{{ candidate.sec_filing_identity.url|official_link }}" target="_blank" rel="noopener">SEC submissions data</a> · {{ candidate.sec_filing_identity.accession }}</p>{% endif %}
+      {% if candidate.error %}<p class="small subtle">{{ candidate.error }}</p>{% endif %}</div>
+    {% endfor %}
+    {% for candidate in case.ai.get('observed', []) %}
+      <div class="field"><a href="{{ candidate.url|official_link }}" target="_blank" rel="noopener">{{ candidate.url|source_name }}</a><p class="small subtle">{{ candidate.reason }}</p></div>
+    {% endfor %}
+    {% if case.cutoff_control %}<p class="small subtle">Earlier-cutoff replay: {{ case.cutoff_control.outcome|lower|label }} on {{ case.cutoff_control.as_of }}.</p>{% endif %}
+    {% if case.profile_replay and case.profile_replay.outcome == 'SUPPORTED' %}
+      <p class="small subtle">Saved-path replay used {{ case.profile_replay.planner_calls }} planner calls and {{ case.profile_replay.web_fetches }} new downloads. Local verification took {{ case.profile_replay.verification_elapsed_seconds }} s.{% if case.profile_replay.pages_examined %} PDF pages parsed: {{ case.profile_replay.pages_examined }}.{% endif %}</p>
+    {% endif %}
+    <details><summary>Recorded search queries</summary><ul>{% for query in case.get('planned_queries', []) %}<li>{{ query }}</li>{% endfor %}</ul></details>
+  </section>
+{% endfor %}
+</div>
+{% endblock %}

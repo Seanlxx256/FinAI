@@ -20,14 +20,15 @@ sys.path.insert(0, str(ROOT))
 from d2d import us_batch, batch_audit
 from d2d.research_agent import investigate, LIMITS as RESEARCH_LIMITS
 from d2d.research_resolution import build_cases,publish_research_states,review_work
-from d2d.ai.shared_client import SharedClient,cumulative_allowance
+from d2d.ai.shared_client import SharedClient,WEB_SEARCH_RESERVATION,cumulative_allowance
 from d2d.ai.local_client import LocalResearchClient
 from d2d.ai.config import configure
 from d2d.discovery_isolation import isolated_inputs
 from d2d.disclosure_search import BRAVE_HOST, brave_opener
 from d2d.implementation import fingerprint
-from d2d.net import Fetcher, Recorder
+from d2d.net import Fetcher, Recorder, SourceAccessBatch
 from d2d.snapshots import atomic_write
+from d2d.research_tools import issuer_fetcher_factories
 from d2d.us_discovery import discover
 from d2d.disclosure_evidence import collect_listing_source
 from d2d.us_review import enqueue_discovery, setup
@@ -98,9 +99,15 @@ def _capture(a, model, cfg):
     ids, entry = reference_data(a.symbols, a.registry)
     web_search = getattr(a, 'web_search', 'off')
     web_opener = None
-    if web_search == 'brave':
-        if getattr(a, 'research_policy', 'agent') == 'baseline':
-            raise ValueError('Brave Search requires an active research policy')
+    if web_search != 'off' and getattr(a, 'research_policy', 'agent') == 'baseline':
+        raise ValueError('web search requires an active research policy')
+    if web_search == 'openai':
+        if getattr(a,'raw_replay_sha256',None):
+            raise ValueError('OpenAI web search requires a live search run')
+        if not callable(getattr(model,'web_search_client',None)):
+            raise ValueError('OpenAI web search needs the configured OpenAI model and credential')
+        web_opener = model.web_search_client()
+    elif web_search == 'brave':
         if not getattr(a, 'raw_replay_sha256', None):
             key = os.environ.get('BRAVE_SEARCH_API_KEY', '').strip()
             if not key:
@@ -120,8 +127,10 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
     cache = root/'snapshots'
     corpus=getattr(a,'raw_replay_sha256',None)
     cache.mkdir(exist_ok=resume or bool(corpus))
+    access_batch = SourceAccessBatch()
+
     def fetcher(**kwargs):
-        f=Fetcher(cache,rec,mode='replay' if corpus else 'live',**kwargs)
+        f=Fetcher(cache,rec,access_batch=access_batch,mode='replay' if corpus else 'live',**kwargs)
         if corpus:
             from d2d.robots import looks_like_policy
             for host in kwargs.get('allowed_hosts',set()):
@@ -143,6 +152,9 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
     if planner_tokens is None:planner_tokens=max_tokens//2
     if not (0<=planner_calls<=max_calls and 0<=planner_tokens<=max_tokens):
         raise ValueError('planner allowance must fit within the global budget')
+    if web_search=='openai' and (planner_calls<len(ids) or planner_tokens<WEB_SEARCH_RESERVATION*len(ids)):
+        raise ValueError(f'OpenAI discovery needs {len(ids)} planner calls and at least '
+                         f'{WEB_SEARCH_RESERVATION*len(ids)} planner tokens to reserve one search per ticker')
     if getattr(a,'expected_model',None) and (policy!='agent' or planner_calls>=max_calls or planner_tokens>=max_tokens):
         raise ValueError('an expected live agent model requires a reserved document-review allowance')
     actions=getattr(a,'max_research_actions',RESEARCH_LIMITS['max_actions'])
@@ -169,6 +181,7 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
                     runner_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
     if corpus:definition['raw_corpus_sha256']=corpus
     if web_search!='off':definition['web_search']=web_search
+    if web_search=='openai':definition['planner_allocation']='cumulative_with_one_search_reserved_per_security'
     if resume and (root/'protocol.json').exists():
         sealed=json.loads((root/'protocol.json').read_bytes())
         if {k:v for k,v in sealed.items() if k!='started'}!=definition:raise ValueError('resume protocol mismatch')
@@ -188,6 +201,7 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
     index=fetcher(allowed_hosts={'api.gdeltproject.org'},timeout=6,content_parse=False) if getattr(a,'search_index','issuer')=='gdelt' else None
     web=fetcher(allowed_hosts={BRAVE_HOST},timeout=6,opener=web_opener) if web_search=='brave' else None
     publisher=fetcher(allowed_hosts={'www.nasdaq.com'},timeout=6,content_parse=True) if policy!='baseline' else None
+    identity=fetcher(allowed_hosts={'www.nasdaq.com','www.nyse.com'},timeout=6,content_parse=True) if policy!='baseline' else None
     manifests = []
     with connect(root/'events.sqlite') as db:
         setup(db)
@@ -228,18 +242,27 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
             if not captures.exists() or not resume:
                 sha=save(captures,result);atomic_write(captures.with_suffix('.sha256'),(sha+'\n').encode())
             if policy!='baseline':
-                planner=SharedClient(root/'model-budget.sqlite',model,cumulative_allowance(planner_calls,pos,len(ids)),
-                                     cumulative_allowance(planner_tokens,pos,len(ids))) if model else None
+                call_cap=cumulative_allowance(planner_calls,pos,len(ids))
+                token_cap=cumulative_allowance(planner_tokens,pos,len(ids))
+                web_model=None
+                if web_search=='openai':
+                    web_model=SharedClient(root/'model-budget.sqlite',web_opener,call_cap,token_cap)
+                    call_cap=max(0,call_cap-1)
+                    token_cap=max(0,token_cap-WEB_SEARCH_RESERVATION)
+                planner=SharedClient(root/'model-budget.sqlite',model,call_cap,token_cap) if model else None
                 fs={urlsplit(home).netloc:ir} if home else {}
                 for alt in entry[t].get('official_archives',[]):
                     host=urlsplit(alt).netloc
                     if host not in fs:fs[host]=fetcher(allowed_hosts={host},timeout=6,content_parse=True)
+                bind_linked_origin,bind_corporate_sibling=issuer_fetcher_factories(fetcher)
                 seed=result
                 continuation=False
                 while True:
                     result=investigate(seed,entry=entry[t],fetchers=fs,db_path=journal,mode=policy,model=planner,
                                        limits=limits,index_fetcher=index,publisher_fetcher=publisher,evidence_cache=cache,
-                                       web_fetcher=web,planning_trigger=planning_trigger,continue_search=continuation)
+                                       web_fetcher=web,web_model=web_model,planning_trigger=planning_trigger,continue_search=continuation,
+                                       issuer_fetcher_factory=bind_linked_origin,
+                                       sibling_fetcher_factory=bind_corporate_sibling,sec_fetcher=sec,identity_fetcher=identity)
                     checkpoint=result['securities'][0]['research_agent']
                     if checkpoint['continuation']['state']!='ready' or checkpoint['rounds']>=research_rounds:
                         break
@@ -254,6 +277,7 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
                 print(json.dumps(dict(stage='issuer_captured',position=pos,total=len(ids),ticker=t,
                                       candidate_documents=result['candidate_count'],
                                       acquisition_elapsed_ms=result['acquisition_elapsed_ms'])),flush=True)
+    access_sha = save(root/'source-access.json', access_batch.report())
     batch = root/'research.sqlite'
     us_batch.initialize(batch,ids,str(a.start),str(a.end),[cache],manifests=manifests,
                         issuer_registry=root/'issuer-registry.json',live_model_id=model.model_id if model else None)
@@ -294,7 +318,7 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
                    model_configuration=cfg['configuration'],real_model_calls=sum(u['calls'] for u in usage),
                    batch_outcomes=research['summary']['discovery_outcomes'],work_slice=work)
     digest = save(root/'predictions.json',dict(protocol_sha256=protocol_sha,research_sha256=research_sha,case_results_sha256=case_sha,
-                   review_queue_sha256=queue_sha,case_build_elapsed_ms=timings,
+                   review_queue_sha256=queue_sha,source_access_sha256=access_sha,case_build_elapsed_ms=timings,
                    summary=summary,rows=[dict(ticker=r['ticker'],candidates=r['candidates'],
                    review_leads=r['review_leads'],evidence_log_sha256=hashlib.sha256((root/'issuers'/f"{r['ticker']}.json").read_bytes()).hexdigest()) for r in rows]))
     atomic_write(root/'predictions.sha256',(digest+'\n').encode())
@@ -314,8 +338,8 @@ if __name__=='__main__':
     p.add_argument('--model-env',type=Path)
     p.add_argument('--expected-model',help='fail unless this exact OpenAI model is configured')
     p.add_argument('--search-index',choices=('issuer','gdelt'),default='issuer')
-    p.add_argument('--web-search',choices=('off','brave'),default='off',
-                   help='enable search fallback using BRAVE_SEARCH_API_KEY in the environment')
+    p.add_argument('--web-search',choices=('off','openai','brave'),default='off',
+                   help='web search fallback using the configured OpenAI key or BRAVE_SEARCH_API_KEY')
     p.add_argument('--local-model',help='explicit installed Ollama model tag; loopback only')
     p.add_argument('--research-policy',choices=('baseline','rules','agent'),default='agent')
     p.add_argument('--planning-trigger',choices=('evidence','menu'),default='evidence')

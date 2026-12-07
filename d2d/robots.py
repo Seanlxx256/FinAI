@@ -46,7 +46,10 @@ loaded, so caches written before this fix are corrected without a refetch.
 """
 
 import json
+import errno
 import re
+import socket
+import ssl
 import time
 import urllib.error
 import urllib.request
@@ -54,6 +57,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 from urllib.robotparser import RobotFileParser
+from .transport import PublicAddressUnavailable
 
 # A robots.txt is a slow-changing policy document. Re-reading it on every case
 # would add a request per host per run for no benefit; a week is a reasonable
@@ -168,7 +172,18 @@ class RobotsPolicy:
             else:
                 state = "unreachable"
         except (OSError, TimeoutError, ValueError) as exc:
-            detail = type(getattr(exc, "reason", exc)).__name__
+            reason = getattr(exc, 'reason', exc)
+            code = getattr(reason, 'errno', None)
+            if isinstance(reason, PublicAddressUnavailable):
+                detail = 'public_address_unavailable'
+            elif isinstance(reason, socket.gaierror):
+                detail = 'dns_resolution_failed'
+            elif isinstance(reason, ssl.SSLError):
+                detail = 'tls_'+type(reason).__name__
+            elif isinstance(reason, TimeoutError):
+                detail = 'connection_deadline'
+            else:
+                detail = errno.errorcode.get(code,type(reason).__name__)
             state = "unreachable"
 
         txt_p, meta_p = self._paths(host)

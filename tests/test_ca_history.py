@@ -40,6 +40,16 @@ class HistoryTest(unittest.TestCase):
         self.assertEqual(len(query(self.db,on='pay_date',start='2027-02-01',end='2027-02-01')),3)
         self.assertEqual(len(query(self.db,scope='governance')),1)
         self.assertEqual(len(query(self.db,published_through='2026-12-01')),1)
+
+    def test_role_latest_uses_matched_date_and_published_through_selects_eligible_version(self):
+        put(self.db,[row('A',disclosed_on='2026-06-01',dates={'pay_date':['2026-06-25']})],'2026-06-01T14:00:00Z')
+        put(self.db,[row('B',disclosed_on='2026-06-05',dates={'pay_date':['2026-06-20']})],'2026-06-05T14:00:00Z')
+        latest=query(self.db,on='pay_date',latest=True)
+        self.assertEqual([r['event_id'] for r in latest],['A'])
+        self.assertEqual(latest[0]['matched_dates'],{'pay_date':['2026-06-25']})
+        put(self.db,[row('A',disclosed_on='2026-06-08',dates={'pay_date':['2026-06-26']})],'2026-06-08T14:00:00Z')
+        self.assertEqual([r['event_id'] for r in query(self.db,published_through='2026-06-03')],['A'])
+        self.assertEqual([r['event_id'] for r in query(self.db,known_at='2026-06-03T23:59:59Z')],['A'])
     def test_invalid_import_atomic(self):
         for patch in [{'url':'https://stockanalysis.com/claim'},{'source_kind':'vendor'},
                       {'dates':{'effective_date':['2026-02-30']}},{'status':'VERIFIED'}]:
@@ -64,6 +74,7 @@ class HistoryTest(unittest.TestCase):
             s.execute("INSERT INTO discovery_decision VALUES('c','s','approve','c','scope')")
             s.execute("INSERT INTO discovery_review_evidence VALUES('c',1,1,'amount',0,1,'q','p')")
             s.commit()
-            with closing(signed_view(dbfile)) as m:self.assertEqual(query(m)[0]['disclosed_on'],'2026-12-03')
+            # An orphaned signature and quote cannot stand in for an authenticated original.
+            with closing(signed_view(dbfile)) as m:self.assertFalse(query(m))
             s.execute("INSERT INTO event_version VALUES(1,2,?,?,?,NULL)",(T2,T2,json.dumps({'state':'cancelled'})));s.commit()
             with closing(signed_view(dbfile)) as m:self.assertFalse(query(m))

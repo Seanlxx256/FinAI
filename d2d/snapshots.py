@@ -64,7 +64,7 @@ def preserve(base, raw, meta):
     return body
 
 
-def pinned_pair(directory, url, sha, *, supplied_raw=None):
+def _pinned_pair(directory, url, sha, *, supplied_raw=None):
     base = url_base(directory, url)
     version = version_base(base, sha)
     current = base.with_suffix(".json")
@@ -87,3 +87,23 @@ def pinned_pair(directory, url, sha, *, supplied_raw=None):
     if meta.get("url") != url or meta.get("sha256") != sha:
         raise ValueError("snapshot sidecar does not match candidate provenance")
     return raw, meta, base.with_suffix(".body")
+
+
+def pinned_pair(directory, url, sha, *, supplied_raw=None, recover_immutable=False):
+    """Verify the requested pair. A formal reader can recover the exact immutable pair on disk."""
+    try:
+        return _pinned_pair(directory, url, sha, supplied_raw=supplied_raw)
+    except (OSError, ValueError):
+        if not recover_immutable or supplied_raw is not None:
+            raise
+        original = url_base(directory, url)
+        archived = version_base(original, sha)
+        # Never combine a broken latest-by-URL sidecar with an archived body.
+        with read_lock(original):
+            raw = archived.with_suffix(".body").read_bytes()
+            meta = json.loads(archived.with_suffix(".json").read_bytes())
+        if hashlib.sha256(raw).hexdigest() != sha:
+            raise ValueError("snapshot bytes differ from the queued digest")
+        if not isinstance(meta, dict) or meta.get("url") != url or meta.get("sha256") != sha:
+            raise ValueError("snapshot sidecar does not match candidate provenance")
+        return raw, meta, archived.with_suffix(".body")

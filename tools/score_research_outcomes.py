@@ -18,10 +18,15 @@ def matches(refs,cases,window):
     for ref in refs:
         t=ref['ticker']
         if t not in by or ref['event_type']!='cash_dividend' or not window[0]<=ref['disclosed_on']<=window[1]:continue
+        alternate = {(item['url'],item['published']) for item in ref.get('equivalent_publications', [])
+                     if window[0]<=item['published']<=window[1]}
+        reference_urls = {ref['url'], *(url for url,_ in alternate)}
         expected=expected_terms(ref);strict=[];partial=[];same_url=False
         for doc in by[t]['documents']:
-            same_url |= doc['url']==ref['url']
-            if not expected or doc.get('publication_date')!=ref['disclosed_on']:continue
+            same_url |= doc['url'] in reference_urls
+            if not expected or (doc.get('publication_date')!=ref['disclosed_on']
+                                and (doc['url'],doc.get('publication_date')) not in alternate):
+                continue
             full=set();three=set()
             if any(issue in doc.get('issues',[]) for issue in ('missing_or_changed_evidence','unmatched_document_identity')):continue
             # Compare whole tuples per source event. Never combine different model/rule segments or releases.

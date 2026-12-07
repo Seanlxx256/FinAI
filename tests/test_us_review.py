@@ -59,10 +59,14 @@ class OfficialReviewTest(unittest.TestCase):
                    'published_at': '2026-11-01', 'amount': amount, 'currency': 'USD',
                    'amount_basis': 'gross per share', 'ex_date': 'Ex-dividend 2026-11-12',
                    'record_date': 'record 2026-11-12', 'pay_date': 'payment 2026-11-16'}
-        return {'event': item, 'evidence': {
-            key: {'quote': value, 'span': [document.index(value), document.index(value) + len(value)]}
-            for key, value in phrases.items()
-        }}
+        component = 'regular' if amount == '0.27' else 'special'
+        evidence = {key: {'quote': value, 'span': [document.index(value), document.index(value) + len(value)]}
+                    for key, value in phrases.items()}
+        # Component-specific values carry an explicit binding so a reviewer cannot
+        # borrow the same page's other component amount as this component's amount.
+        for field in ('amount', 'amount_basis'):
+            evidence[field]['component'] = component
+        return {'event': item, 'evidence': evidence}
 
     def signoff(self):
         return {'submission_id': 'fixture-approval', 'reviewer': self.reviewer,
@@ -146,6 +150,37 @@ class OfficialReviewTest(unittest.TestCase):
                 review["decisions"][0]["events"][0]["event"][field] = value
                 with self.assertRaisesRegex(ValueError,"review quote names"):
                     us_review.sign_discovery(self.db,review,self.cache)
+
+    def test_signed_amount_must_bind_the_signed_component(self):
+        # A reviewer selecting the special distribution's amount for the regular
+        # distribution must be rejected, even though both amounts are on the same page.
+        signoff = self.signoff()
+        regular, special = signoff["decisions"][0]["events"]
+        regular["event"]["amount"] = special["event"]["amount"]
+        regular["evidence"]["amount"] = special["evidence"]["amount"]
+        with self.assertRaisesRegex(ValueError, "bound to the signed component"):
+            us_review.sign_discovery(self.db, signoff, self.cache)
+        self.assertEqual(self.db.execute("SELECT count(*) FROM event").fetchone()[0], 0)
+
+    def test_conflicting_official_version_freezes_the_bound_claim(self):
+        from d2d import decision_ops, publication
+        from d2d.model import Claim
+        us_review.sign_discovery(self.db, self.signoff(), self.cache)
+        journal = self.cache.parent / 'decisions.sqlite'
+        claim = Claim('c', 'EXM', '2026-12-03', fields={'distribution_amount': '0.270'})
+        rule = dict(status='VERIFIED', route_version='fixture', fields=[], reason_codes=[],
+                    documents=[dict(doc_id='d', sha256=self.primary['sha256'])],
+                    evidence=[dict(doc_id='d', quote='Regular gross per share USD 0.27')])
+        publication.publish(journal, claim, rule, None, 0)
+        cursor = self.db.execute("select cursor from source where id='official'").fetchone()[0]
+        result = us_store.import_batch(self.db, batch('official', [event('reg', amount='0.28')], cursor, 'same-time'))
+        self.assertEqual(result['revision_conflicts_added'], 1)
+        receipt = decision_ops.sync_official_versions(journal, self.cache.parent / 'events.sqlite')
+        key = publication.claim_key(claim)
+        self.assertEqual(publication.read_current(journal, key)['status'], 'REVIEW_REQUIRED')
+        self.assertIn(key, receipt['affected_claims'])
+
+
 
     def test_signed_currency_requires_quote_with_a_denomination(self):
         review = self.signoff()

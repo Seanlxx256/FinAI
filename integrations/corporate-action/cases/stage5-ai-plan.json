@@ -1,0 +1,50 @@
+{
+  "engine": "Codex with web search",
+  "mode": "interactive_ai_plan",
+  "token_usage": null,
+  "token_usage_reason": "The built-in web search tool does not expose model token counts.",
+  "case_plans": [
+    {
+      "case_id": "wmt-split-completion",
+      "queries": [
+        "site:corporate.walmart.com OR site:stock.walmart.com Walmart \"On February 23, 2024\" \"effected\" \"split\" Walmart annual report proxy common stock",
+        "site:corporate.walmart.com Walmart \"completed\" \"stock split\" February 23 2024 annual report"
+      ],
+      "decision": "CANDIDATES",
+      "candidates": [
+        {
+          "url": "https://stock.walmart.com/sec-filings/all-sec-filings/content/0000104169-24-000056/wmt-20240131.htm",
+          "accession": "0000104169-24-000056",
+          "role": "ISSUER_HOSTED_SEC_FILING",
+          "reason": "The issuer hosts the 10-K identified in EDGAR. Its text appears to include a retrospective statement of the split taking effect."
+        },
+        {
+          "url": "https://corporate.walmart.com/content/dam/corporate/documents/newsroom/2024/04/25/walmart-releases-2024-annual-report-and-proxy-statement/walmart-inc-2024-annual-report.pdf",
+          "accession": "0000104169-24-000056",
+          "role": "ISSUER_ANNUAL_PDF",
+          "reason": "Walmart's dated annual report release links to its published PDF. The report includes a retrospective completion statement."
+        }
+      ]
+    },
+    {
+      "case_id": "aapl-ex-date",
+      "queries": [
+        "Apple AAPL May 12 2025 dividend ex-dividend date official exchange notice site:nasdaqtrader.com OR site:sec.gov OR site:apple.com 0.26",
+        "AAPL 2025-05-12 \"ex-dividend\" site:nasdaq.com Apple 0.26 corporate action"
+      ],
+      "decision": "ABSTAIN",
+      "candidates": [],
+      "observed": [
+        {
+          "url": "https://investor.apple.com/dividend-history/",
+          "reason": "The matching dividend row gives the record date and payment date, with no ex-date column."
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000057/aapl-20250329.htm",
+          "reason": "The quarterly filing corroborates the announced rate; it does not establish an explicit ex-date for this payment."
+        }
+      ],
+      "reason": "The search did not locate a dated, first-party notice explicitly supporting the ex-date under the selected cutoff."
+    }
+  ]
+}

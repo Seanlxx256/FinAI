@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Source coverage{% endblock %}
+{% block content %}
+<header class="page-head"><div><h1>Source coverage</h1><p>See which official sources are archived and how the latest request ended.</p></div></header>
+<section class="panel table-panel">
+<form class="filters" method="get" data-local-filter="coverage"><label>Security<input name="q" value="{{ query }}" placeholder="e.g. WMT" type="search"></label><button class="button">Filter</button><a class="text-link reset" href="{{ url_for('coverage') }}">Clear</a></form>
+<div class="panel-title"><h2><span data-row-count>{{ rows|length }}</span> securities</h2><span>{{ summary.historical_index_shards.archived }} / {{ summary.historical_index_shards.required }} historical SEC shards archived</span></div>
+<div class="table-wrap"><table><thead><tr><th>Security</th><th>Source</th><th>Latest status</th><th>Snapshot</th><th>Indexed filings</th><th>Request detail</th></tr></thead><tbody>
+{% for row in rows %}{% for role, source in row.sources.items() %}
+<tr data-source data-ticker="{{ row.ticker }}"><td><a class="ticker" href="{{ url_for('events', q=row.ticker) }}">{{ row.ticker }}</a></td>
+<td>{% if source.url|official_link %}<a class="row-link" href="{{ source.url|official_link }}" target="_blank" rel="noopener">{{ source_labels.get(role, 'Issuer website') }}</a>{% else %}{{ source_labels.get(role, role|label) }}{% endif %}</td>
+<td><span class="status {{ source.state|lower }}">{{ source.state|lower|label }}</span></td>
+<td>{% if source.has_snapshot and source.sha256 %}{% if config.get('PUBLIC_EXPORT') %}Archived{% else %}<a href="{{ url_for('snapshot', digest=source.sha256) }}">Archived</a>{% endif %}{% else %}—{% endif %}</td>
+<td>{{ row.gov_candidates if role == 'submissions' else '—' }}</td><td class="subtle wrap-cell">{{ source.error|default('—') }}</td></tr>
+{% endfor %}{% else %}<tr><td colspan="6" class="empty">No matching securities.</td></tr>{% endfor %}
+</tbody></table></div>
+</section>
+{% endblock %}
+

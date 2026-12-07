@@ -52,6 +52,15 @@ CREATE TRIGGER IF NOT EXISTS publication_no_update BEFORE UPDATE ON claim_public
 BEGIN SELECT RAISE(ABORT, 'published decisions are immutable'); END;
 CREATE TRIGGER IF NOT EXISTS publication_no_delete BEFORE DELETE ON claim_publication
 BEGIN SELECT RAISE(ABORT, 'published decisions are immutable'); END;
+CREATE TABLE IF NOT EXISTS human_decision (
+    claim_key TEXT NOT NULL, revision INTEGER NOT NULL, from_status TEXT NOT NULL,
+    to_status TEXT NOT NULL, reviewer TEXT NOT NULL, reason TEXT NOT NULL,
+    decided_at TEXT NOT NULL, PRIMARY KEY(claim_key, revision)
+);
+CREATE TRIGGER IF NOT EXISTS human_decision_no_update BEFORE UPDATE ON human_decision
+BEGIN SELECT RAISE(ABORT, 'human decisions are immutable'); END;
+CREATE TRIGGER IF NOT EXISTS human_decision_no_delete BEFORE DELETE ON human_decision
+BEGIN SELECT RAISE(ABORT, 'human decisions are immutable'); END;
 """
 
 

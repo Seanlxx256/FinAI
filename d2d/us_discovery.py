@@ -25,9 +25,9 @@ from .us_event import competing_dividends
 _FORMS = {"8-K", "8-K/A", "6-K", "6-K/A"}
 
 
-def live_sec_fetcher(cache_dir, recorder):
+def live_sec_fetcher(cache_dir, recorder, *, access_batch=None):
     return Fetcher(cache_dir, recorder,
-                   allowed_hosts={"www.sec.gov", "data.sec.gov"}, content_parse=True)
+                   allowed_hosts={"www.sec.gov", "data.sec.gov"}, content_parse=True, access_batch=access_batch)
 
 
 class _PublicationMarkup(HTMLParser):
@@ -186,6 +186,13 @@ def _links(fetcher, entry, start, end, limit, *, max_pages=3, approved_live=Fals
         visited.add(url)
         doc = fetcher.fetch(url, source_type=SourceType.ISSUER,
                             step="official_ir_home" if url == home else "official_ir_archive_page")
+        # A same-origin redirect (e.g. issuer IR home -> /investor-relations) is a
+        # normal landing, not an unavailable home. Follow it once.
+        if url == home and not doc.ok:
+            m = re.fullmatch(r"http (?:301|302|303|307|308) same-origin location (\S+)", doc.error or "")
+            if m and m.group(1) not in visited:
+                url = m.group(1)
+                continue
         if not doc.ok or not doc.snapshot_path or doc.content_quality not in ("", "ok", *navigation_only):
             result["unavailable_reason"] = doc.error or doc.content_quality or "no_snapshot"
             result["archive_stop"] = "page_unavailable"
@@ -349,7 +356,7 @@ def discover(fetcher, tickers, start, end, *, issuer_registry=None,
             coverage["status"] = "unresolved_sec_identity"
         else:
             cik = int(match["cik_str"])
-            sub, _ = sec.submissions(cik)
+            sub, submission = sec.submissions(cik)
             if known:
                 coverage.update(identity_source="registered_cohort",cik=str(cik))
             if not sub:
@@ -360,6 +367,8 @@ def discover(fetcher, tickers, start, end, *, issuer_registry=None,
                     ticker.replace(".","-") not in {str(t).upper().replace(".","-") for t in sub["tickers"]}):
                 coverage["status"] = "registered_ticker_mismatch"
             else:
+                if getattr(submission, 'sha256', None):
+                    coverage['identity_sha256'] = submission.sha256
                 recent = sec._recent(sub)
                 if max_archive_pages:
                     segments = [segment for segment in sub["filings"].get("files",[])

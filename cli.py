@@ -1341,6 +1341,10 @@ def main():
 
     from d2d.history import bind_cli
     bind_cli(sub)
+    from d2d.us_t1 import bind_cli as bind_t1_report
+    bind_t1_report(sub.add_parser("us-t1",help="report US dividend announcements, dates and revisions from the official store"))
+    from d2d.us_event_export import bind_cli as bind_event_export
+    bind_event_export(sub.add_parser("us-event-export", help="export signed, conflict-free US dividend event versions"))
 
     p = sub.add_parser("cases"); p.add_argument("--as-of", default="2026-11-28")
     p.add_argument("--mode", default="live"); p.set_defaults(fn=cmd_cases)
@@ -1629,6 +1633,7 @@ def main():
     p.add_argument("--vendor-inbox", type=Path, help="trusted directory of normalized vendor claim JSON")
     p.add_argument("--local-model", help="installed loopback Ollama model tag for monitoring")
     p.add_argument("--search-index",choices=("issuer","gdelt"),default="issuer")
+    p.add_argument("--web-search",choices=("off","openai"),default="off",help="opt in to bounded OpenAI web discovery")
     p.add_argument("--research-policy", choices=("baseline","rules","agent"), default="agent")
     p.add_argument("--interval", type=int, help="seconds between work slices; omit for a single slice")
     p.add_argument("--issuer-registry", type=Path, help="issuer homepages approved for same-host polling")

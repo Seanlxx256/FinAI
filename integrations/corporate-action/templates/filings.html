@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}SEC filings{% endblock %}
+{% block content %}
+<header class="page-head"><div><h1>SEC filings</h1><p>Open the primary filing or use the SEC filing index to find exhibits and related documents.</p></div></header>
+<section class="panel table-panel">
+  <form class="filters" method="get" data-local-filter="filings">
+    <label>Search <input name="q" type="search" value="{{ query }}" placeholder="Ticker or accession number"></label>
+    <label>Form <select name="form"><option value="">All forms</option>{% for form in forms %}<option value="{{ form }}" {% if form == requested_form %}selected{% endif %}>{{ form }}</option>{% endfor %}</select></label>
+    <button type="submit" class="button">Apply filters</button><a class="text-link reset" href="{{ url_for('filings') }}">Clear</a>
+  </form>
+  <div class="panel-title"><h2><span data-row-count>{{ rows|length }}</span> filings</h2><span>Indexed entries can be opened at SEC even when no snapshot was archived.</span></div>
+  <div class="table-wrap"><table><thead><tr><th scope="col">Security</th><th scope="col">Filed</th><th scope="col">Form</th><th scope="col">Accession</th><th scope="col">Official links</th><th scope="col">Collection</th></tr></thead>
+  <tbody>{% for row in rows %}
+    <tr data-filing data-ticker="{{ row.ticker }}" data-form="{{ row.form }}" data-search="{{ row.ticker }} {{ row.accession }} {{ row.label or '' }}">
+      <td class="ticker">{{ row.ticker }}</td><td class="numeric">{{ row.filed }}</td><td>{{ row.form }}</td><td class="numeric">{{ row.accession }}</td>
+      <td><div class="proof-links"><a href="{{ row.url|official_link }}" target="_blank" rel="noopener">Primary filing</a>{% if row.filing_index %}<a href="{{ row.filing_index }}" target="_blank" rel="noopener">Filing index &amp; exhibits</a>{% endif %}</div></td>
+      <td><span class="status {{ row.followup|lower }}">{{ row.followup|lower|label }}</span></td>
+    </tr>
+  {% else %}<tr><td colspan="6" class="empty">No filings match these filters.</td></tr>{% endfor %}</tbody></table></div>
+</section>
+{% endblock %}

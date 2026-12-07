@@ -6,8 +6,9 @@ import json
 from pathlib import Path
 import re
 import sqlite3
-from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
+
+from .provenance import official_reference_host
 
 DEFAULT_DB = Path("runs/model-local/ca-history.sqlite")
 ROLES = ("record_date", "ex_date", "pay_date", "effective_date", "meeting_date",
@@ -60,12 +61,8 @@ def put(db, rows, observed_at, *, _signed_read=False, _in_transaction=False):
                 raise ValueError('signed data must come from the official store')
             if row.get('scope') not in ('ca','governance') or row.get('state','active') not in ('active','withdrawn'):
                 raise ValueError('invalid scope/state')
-            url=urlsplit(row['url'])
-            if url.scheme!='https' or not url.hostname or url.username or url.password:
-                raise ValueError('invalid source URL')
-            if url.hostname=='stockanalysis.com' or url.hostname.endswith('.stockanalysis.com'):
-                raise ValueError('vendor alert cannot be official evidence')
-            if row['source_kind']=='sec_index' and (url.hostname!='data.sec.gov' or
+            host=official_reference_host(row['url'])
+            if row['source_kind']=='sec_index' and (host!='data.sec.gov' or
                    not re.fullmatch('[0-9a-f]{64}',row.get('index_sha256',''))):
                 raise ValueError('missing official SEC index provenance')
             day(row['disclosed_on'])
@@ -101,6 +98,11 @@ def query(db, *, market='US', ticker=None, event_type=None, scope='ca', on='disc
     if known_at:
         where+=' AND observed_at<=?'
         args.append(stamp(known_at))
+    if published_through:
+        # Select eligible versions before taking the latest head: a disclosure that
+        # was later revised past the cutoff must not erase the qualifying older version.
+        where+=" AND json_extract(payload,'$.disclosed_on')<=?"
+        args.append(published_through)
     result=[]
     sql=f'''SELECT payload,observed_at FROM (SELECT payload, observed_at, row_number() OVER
             (PARTITION BY market,security_id,event_id ORDER BY observed_at DESC) AS n
@@ -108,8 +110,7 @@ def query(db, *, market='US', ticker=None, event_type=None, scope='ca', on='disc
     for payload, observed in db.execute(sql,args):
         row=json.loads(payload)
         if ((row.get('state')=='withdrawn' and (not include_withdrawn or on!='disclosed')) or (scope!='all' and row['scope']!=scope) or
-            (ticker and row['ticker']!=ticker) or (event_type and row['event_type']!=event_type) or
-            (published_through and row['disclosed_on']>published_through)): continue
+            (ticker and row['ticker']!=ticker) or (event_type and row['event_type']!=event_type)): continue
         dates=({'disclosed':[row['disclosed_on']]} if on=='disclosed' else
                {k:v for k,v in row['dates'].items() if k!='approval_date'} if on=='occurs' else
                {on:row['dates'].get(on,[])})
@@ -117,10 +118,13 @@ def query(db, *, market='US', ticker=None, event_type=None, scope='ca', on='disc
         matches={k:v for k,v in matches.items() if v}
         if matches: result.append(dict(row,matched_dates=matches,observed_at=observed))
     if latest:
-        # A calendar range restricts qualifying records. All same-day disclosures survive.
+        # `latest` means "latest disclosure" for disclosure/occurs queries, and
+        # "latest matched date" for a specific date role such as pay_date.
+        def latest_date(r):
+            return r['disclosed_on'] if on in ('disclosed','occurs') else max(r['matched_dates'].get(on,['']))
         newest={}
-        for r in result: newest[r['security_id']]=max(r['disclosed_on'],newest.get(r['security_id'],''))
-        result=[r for r in result if r['disclosed_on']==newest[r['security_id']]]
+        for r in result: newest[r['security_id']]=max(latest_date(r),newest.get(r['security_id'],''))
+        result=[r for r in result if latest_date(r)==newest[r['security_id']]]
     return sorted(result,key=lambda r:(r['disclosed_on'],r['ticker'],r['event_id']),reverse=True)
 
 def bind_cli(sub):
@@ -156,45 +160,27 @@ def run_query(args):
     print(json.dumps({'source':('signed_official_versions' if args.signed_store else 'research_observations'),'start':start,'end':end,'on':args.on,'count':len(rows),'completeness':'not_established','zero_means':'no matching recorded events in this view','records':rows},ensure_ascii=False,indent=2))
 
 def signed_view(path,known_at=None):
-    """Read the authoritative US store on demand. A superseding unsigned head is withheld."""
-    src=sqlite3.connect(Path(path).resolve().as_uri()+'?mode=ro',uri=True)
-    mem=sqlite3.connect(':memory:');mem.executescript(SCHEMA)
-    cutoff=stamp(known_at) if known_at else '9999'
+    """Project the same eligible official heads that feed the formal report and export."""
+    from .official_release import load_release
+    result = load_release(path, as_of=known_at, heads_only=True)
+    mem = sqlite3.connect(':memory:')
     try:
-        # Pin the version before joining evidence. Never revive an older signed version
-        # after an unsigned correction, cancellation or loss of evidence at the current head.
-        src.row_factory=sqlite3.Row
-        rows=src.execute("""WITH heads AS (
-          SELECT v.*,row_number() OVER(PARTITION BY event_id ORDER BY version DESC) n
-          FROM event_version v WHERE v.observed_at<=? AND v.published_at<=?)
-          SELECT e.security_id,e.source_id,e.source_event_id,h.published_at,h.observed_at,h.payload,h.version,
-                 c.url,c.ticker,c.sha256,s.reviewer,s.signed_at,r.field,r.quote_sha256
-          FROM heads h JOIN event e ON e.id=h.event_id
-          JOIN source a ON a.id=e.source_id AND a.role='official'
-          JOIN discovery_review_evidence r ON r.event_id=e.id AND r.version=h.version
-          JOIN discovery_candidate c ON c.id=r.candidate_id
-          JOIN discovery_decision d ON d.candidate_id=c.id
-          JOIN discovery_signoff s ON s.submission_id=d.submission_id
-          WHERE h.n=1 AND s.signed_at<=?
-          ORDER BY e.id,c.id,r.field""",(cutoff,cutoff,cutoff))
-        grouped={}
-        for r in rows:
-            key=(r['source_id'],r['source_event_id'])
-            if key not in grouped:grouped[key]=(r,[])
-            grouped[key][1].append({'field':r['field'],'quote_sha256':r['quote_sha256'],'document_sha256':r['sha256'],'url':r['url']})
-        for key,(r,refs) in grouped.items():
-            terms=json.loads(r['payload'])
-
-            # Publication in the event store is an instant. Use the market day.
-            d=datetime.fromisoformat(r['published_at']).astimezone(ZoneInfo('America/New_York')).date().isoformat()
-            row=dict(market='US',security_id=r['security_id'],ticker=r['ticker'],event_id=json.dumps(key),
-                event_type='cash_dividend',disclosed_on=d,scope='ca',url=r['url'],source_kind='signed_official',
-                state='withdrawn' if terms['state']=='cancelled' else 'active',
-                dates={k:[terms[k]] for k in ROLES if terms.get(k)},
-                terms=dict(terms,source_version=r['version'],signed_by=r['reviewer'],evidence=refs))
-            put(mem,[row],max(stamp(r['observed_at']),stamp(r['signed_at'])),_signed_read=True)
+        mem.executescript(SCHEMA)
+        for row in result["heads"]:
+            if not row["eligible"]:
+                continue
+            terms = row["terms"]
+            disclosed = datetime.fromisoformat(row["published_at"]).astimezone(ZoneInfo("America/New_York")).date()
+            item = dict(market="US", security_id=row["security_id"], ticker=row["ticker"],
+                        event_id=json.dumps([row["source_id"], row["source_event_id"]]),
+                        event_type="cash_dividend", disclosed_on=disclosed.isoformat(), scope="ca",
+                        url=row["source_url"], source_kind="signed_official",
+                        state="withdrawn" if terms["state"] == "cancelled" else "active",
+                        dates={k:[terms[k]] for k in ROLES if terms.get(k)},
+                        terms=dict(terms, source_version=row["version"], signed_by=row["reviewer"],
+                                   signed_at=row["signed_at"], evidence=row["evidence"]))
+            put(mem, [item], max(stamp(row["observed_at"]), stamp(row["signed_at"])), _signed_read=True)
     except BaseException:
         mem.close()
         raise
-    finally:src.close()
     return mem
