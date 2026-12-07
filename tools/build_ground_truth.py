@@ -24,6 +24,7 @@ HOLDINGS = ROOT / "integrations/corporate-action/data/ca-overview/holdings-histo
 CLAIMS_DIR = ROOT / "reports/jglo-us-46/latest-2026-12-03/claims"
 RESULTS = ROOT / "reports/jglo-us-46/latest-2026-12-03/results.json"
 UNIVERSE = ROOT / "data/watchlists/jglo-us-46/universe.txt"
+BACKFILL = ROOT / "data/rare-events-backfill.json"
 OUTPUT = ROOT / "data/ground-truth-46.json"
 
 FAMILIES = {"CASH_DIVIDEND", "STOCK_SPLIT", "REVERSE_STOCK_SPLIT", "SPIN_OFF", "CASH_MERGER"}
@@ -151,6 +152,7 @@ def from_finai_stock(stock):
 def main():
     universe = [line.strip() for line in UNIVERSE.read_text().split() if line.strip()]
     events = [normalize(e) for e in json.loads(HOLDINGS.read_text(encoding="utf-8"))["events"]]
+    events += json.loads(BACKFILL.read_text(encoding="utf-8"))["events"]
     stocks = load_finai_stocks(RESULTS)
     claims = load_finai_claims(CLAIMS_DIR)
 
@@ -161,9 +163,22 @@ def main():
         record["finai_verdict"] = stock.get("verdict")
         record["finai_qualification"] = stock.get("qualification")
 
-    # Fill universe members that the holdings-history does not cover.
-    missing = sorted(set(universe) - set(by_ticker))
-    for ticker in missing:
+    # Fill dividend gaps keyed on "has no CASH_DIVIDEND" so a backfilled split or
+    # merger does not mask a missing dividend.
+    dividend_tickers = {r["ticker"] for r in events if r["family"] == "CASH_DIVIDEND"}
+    for ticker in sorted(set(universe) - dividend_tickers):
+        stock = stocks.get(ticker)
+        if stock is None:
+            continue
+        record = from_finai_stock(stock)
+        if record["family"] != "CASH_DIVIDEND":
+            continue  # non-dividend rows are only used for fully-uncovered tickers
+        record["finai_verdict"] = stock.get("verdict")
+        record["finai_qualification"] = stock.get("qualification")
+        events.append(record)
+        by_ticker[ticker].append(record)
+    # Fully-uncovered tickers still get their FinAI record (e.g. a buyback).
+    for ticker in sorted(set(universe) - set(by_ticker)):
         stock = stocks.get(ticker)
         if stock is None:
             continue
