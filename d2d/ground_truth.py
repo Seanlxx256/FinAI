@@ -6,6 +6,8 @@ while rare events (splits, bonus, rights, spin-offs, mergers) live in a multi-ye
 registry keyed by occurrence rather than a per-window scan.
 """
 
+import datetime
+
 # The evaluation target taxonomy. "stock split or bonus" is split into forward
 # split, reverse split and bonus issue so each record has one unambiguous type.
 GROUND_TRUTH_FAMILIES = (
@@ -67,10 +69,18 @@ WINDOW_DATE_ROLES = {
 
 
 def event_window_date(event, family):
-    """The date that places ``event`` on its family's window, or None."""
+    """The date that places ``event`` on its family's window, or None.
+
+    Only well-formed ISO dates are returned; a malformed value (e.g. 2026-02-31)
+    is treated as missing rather than silently matching the window.
+    """
     for role in WINDOW_DATE_ROLES.get(family, ()):
         value = (event.get("dates") or {}).get(role)
         if value:
+            try:
+                datetime.date.fromisoformat(value)
+            except (TypeError, ValueError):
+                continue
             return value
     return None
 
@@ -78,8 +88,8 @@ def event_window_date(event, family):
 def in_window(event, family):
     """True/False/None: is the event inside its family window?
 
-    None means the event has no window-relevant date, so its window membership is
-    unknown rather than negative.
+    None means the event has no well-formed window-relevant date, so its window
+    membership is unknown rather than negative.
     """
     value = event_window_date(event, family)
     if value is None:

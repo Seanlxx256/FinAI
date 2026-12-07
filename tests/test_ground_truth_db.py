@@ -2,7 +2,8 @@ import json
 import unittest
 from pathlib import Path
 
-from d2d.ground_truth_db import connect, counts, import_event, import_events, what_happened
+from d2d.ground_truth_db import (connect, counts, import_event, import_events,
+                                 sign_event, signoff_state, what_happened)
 
 
 def _dividend(ticker="AAPL", **kw):
@@ -63,6 +64,32 @@ class GroundTruthDbTest(unittest.TestCase):
     def test_import_events_reports_new_count(self):
         self.assertEqual(import_events(self.db, [_dividend("AAPL"), _dividend("MSFT")]), 2)
         self.assertEqual(import_events(self.db, [_dividend("AAPL")]), 0)  # already there
+
+    def test_signoff_validates_and_goes_stale_on_term_change(self):
+        rec = _dividend()
+        import_event(self.db, rec)
+        # A malformed hash and an unknown event are both rejected.
+        with self.assertRaises(ValueError):
+            sign_event(self.db, rec["event_id"], "alice", "not-a-hash")
+        with self.assertRaises(ValueError):
+            sign_event(self.db, "no-such-event", "alice", "a" * 64)
+        # A valid signoff binds to the current version.
+        sign_event(self.db, rec["event_id"], "alice", "a" * 64,
+                   citations=[{"field": "amount_per_share", "quote": "0.27"}])
+        self.assertEqual(signoff_state(self.db, rec["event_id"]), "signed")
+        # Changing the terms makes the old signoff stale, not signed.
+        self.db.execute("UPDATE event_versions SET terms=? WHERE event_id=?",
+                        (json.dumps({"amount_per_share": "999.00"}), rec["event_id"]))
+        self.db.commit()
+        self.assertEqual(signoff_state(self.db, rec["event_id"]), "stale")
+
+    def test_signoff_requires_roster(self):
+        rec = _dividend()
+        import_event(self.db, rec)
+        roster = Path("/tmp/roster-test.json")
+        roster.write_text(json.dumps(["bob"]))
+        with self.assertRaises(ValueError):
+            sign_event(self.db, rec["event_id"], "alice", "a" * 64, roster_path=roster)
 
 
 if __name__ == "__main__":

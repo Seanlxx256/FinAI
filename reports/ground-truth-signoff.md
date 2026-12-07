@@ -1,12 +1,13 @@
 # 46-stock corporate-action ground truth — signoff checklist
 
-- universe: 46  events: 61  signed: 0  pending: 61
-- signoff records persist in `data/ground-truth-signoffs.json` (reviewer, time, original hash, note).
+- universe: 46  events: 61  signed: 0  stale: 0  unsigned: 61
+- ✓ signed (version + original hash bound) · ⚠ stale (terms changed since signoff) · ☐ unsigned
+- signoff lives in the SQLite store (`ground-truth.sqlite`); this checklist is regenerated, never overwritten.
 - A family with no in-window candidate is NOT_CHECKED, not a confirmed negative.
 
 ## REGULAR_DIVIDEND (41)
 
-| ✓ | ticker | event_id | dates | terms | source |
+| state | ticker | event_id | dates | terms | source |
 |---|---|---|---|---|---|
 | ☐ | AAPL | aapl-div-2026-11-12 | announcement=2026-11-02 payment=2026-11-16 record=2026-11-12 | 0.27 USD | https://www.apple.com/ie/newsroom/2026/11/apple-reports-fourth-quarter-results/ |
 | ☐ | ABBV | abbv-div-2026-10-15 | announcement=2026-09-10 payment=2026-11-16 record=2026-10-15 | 1.73 USD | https://news.abbvie.com/2026-09-10-AbbVie-Declares-Quarterly-Dividend |
@@ -62,16 +63,16 @@
 
 ## STOCK_SPLIT (8)
 
-| ✓ | ticker | event_id | dates | terms | source |
+| state | ticker | event_id | dates | terms | source |
 |---|---|---|---|---|---|
 | ☐ | AMZN | amzn-split-20220606 | scheduled_trade=2022-06-06 | 20:1 | https://www.nasdaq.com/articles/amazon-just-split-2-more-companies-splitting-in-2022 |
-| ☐ | ANET | anet-split-20241203 |  |  | https://investors.arista.com/Communications/Press-Releases-and-Events/Press-Release-Detail/2024/Arista-Networks-Completes-Four-for-One-Stock-Split-2024-UzV4VbnUJu/default.aspx |
+| ☐ | ANET | anet-split-20241203 | effective=2024-12-03 |  | https://investors.arista.com/Communications/Press-Releases-and-Events/Press-Release-Detail/2024/Arista-Networks-Completes-Four-for-One-Stock-Split-2024-UzV4VbnUJu/default.aspx |
 | ☐ | APH | aph-split-20240531 | announcement=2024-05-20 record=2024-05-31 | 2:1 | https://www.amphenol.com/search?q=amphenol%20stock%20splits |
 | ☐ | AVGO | avgo-split-20240715 | effective=2024-07-12 record=2024-07-11 scheduled_trade=2024-07-15 | 10:1 | https://www.nasdaq.com/articles/broadcom-nasdaq-avgo-soars-10-1-stock-split |
-| ☐ | CRWD | crwd-split-20260701 |  |  | https://ir.crowdstrike.com/news-releases/news-release-details/crowdstrike-reports-second-quarter-fiscal-year-2027-financial |
+| ☐ | CRWD | crwd-split-20260701 | effective=2026-07-01 |  | https://ir.crowdstrike.com/news-releases/news-release-details/crowdstrike-reports-second-quarter-fiscal-year-2027-financial |
 | ☐ | GOOGL | googl-split-20220718 | distribution=2022-07-15 scheduled_trade=2022-07-18 | 20:1 | https://www.nasdaq.com/articles/alphabet-and-amazon-stock-splits%3a-heres-what-you-should-know-beforehand |
 | ☐ | NVDA | nvda-split-20240610 | announcement=2024-05-22 effective=2024-06-10 record=2024-06-06 | 10:1 | https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2025 |
-| ☐ | TSLA | tsla-split-20220824 |  |  | https://www.sec.gov/Archives/edgar/data/1318605/000156459022028207/tsla-ex991_6.htm |
+| ☐ | TSLA | tsla-split-20220824 | effective=2022-08-24 |  | https://www.sec.gov/Archives/edgar/data/1318605/000156459022028207/tsla-ex991_6.htm |
 
 ## REVERSE_STOCK_SPLIT — NOT_CHECKED
 
@@ -95,27 +96,27 @@
 
 ## SPIN_OFF (3)
 
-| ✓ | ticker | event_id | dates | terms | source |
+| state | ticker | event_id | dates | terms | source |
 |---|---|---|---|---|---|
 | ☐ | JNJ | jnj-spinoff-kenvue-20230823 | completion=2023-08-23 | JNJ->KVUE | https://www.sec.gov/Archives/edgar/data/200406/000020040623000086/jnj-20230823.htm |
 | ☐ | MMM | mmm-spinoff-solventum-20240401 | completion=2024-04-01 | MMM->SOLV | https://investors.3m.com/financials/sec-filings/content/0001628280-24-014795/exhibit991-8xk.htm |
-| ☐ | WDC | wdc-spinoff-sandisk-20250224 | completion=2025-02-24 | WDC->SNDK | https://www.westerndigital.com/company/newsroom/press-releases/2025/2025-02-24-western-digital-completes-planned-company-separation |
+| ☐ | WDC | wdc-spinoff-sandisk-20250221 | completion=2025-02-21 scheduled_trade=2025-02-24 | WDC->SNDK | https://www.sec.gov/Archives/edgar/data/106040/000119312525033383/d847507d8k.htm |
 
 ## MERGER (7)
 
-| ✓ | ticker | event_id | dates | terms | source |
+| state | ticker | event_id | dates | terms | source |
 |---|---|---|---|---|---|
-| ☐ | AMD | amd-silo-20240809 |  |  | https://ir.amd.com/sec-filings/filter/annual-filings/content/0000002488-25-000012/0000002488-25-000012.pdf#page=71 |
-| ☐ | AMZN | amzn-onem-20230222 |  |  | https://www.sec.gov/Archives/edgar/data/1018724/000101872423000008/amzn-20230331.htm |
+| ☐ | AMD | amd-silo-20240809 | completion=2024-08-09 |  | https://ir.amd.com/sec-filings/filter/annual-filings/content/0000002488-25-000012/0000002488-25-000012.pdf#page=71 |
+| ☐ | AMZN | amzn-onem-20230222 | completion=2023-02-22 |  | https://www.sec.gov/Archives/edgar/data/1018724/000101872423000008/amzn-20230331.htm |
 | ☐ | AVGO | avgo-merger-vmware-20231122 | completion=2023-11-22 | AVGO+VMW | https://www.broadcom.com/company/news/product-releases/61541 |
-| ☐ | AZO | azo-imc-20140927 |  |  | https://www.sec.gov/Archives/edgar/data/866787/000119312515353476/d73676d10k.htm |
-| ☐ | EW | ew-autus-20260206 |  |  | https://www.sec.gov/Archives/edgar/data/1099800/000109980026000054/ew-20260930.htm |
-| ☐ | JNJ | jnj-ollin-2026 |  |  | https://www.sec.gov/Archives/edgar/data/200406/000020040626000201/jnj-20261201.htm |
+| ☐ | AZO | azo-imc-20140927 | completion=2014-09-27 |  | https://www.sec.gov/Archives/edgar/data/866787/000119312515353476/d73676d10k.htm |
+| ☐ | EW | ew-autus-20260206 | completion=2026-02-06 |  | https://www.sec.gov/Archives/edgar/data/1099800/000109980026000054/ew-20260930.htm |
+| ☐ | JNJ | jnj-ollin-2026 | completion=2026-01-01 |  | https://www.sec.gov/Archives/edgar/data/200406/000020040626000201/jnj-20261201.htm |
 | ☐ | MSFT | msft-merger-activision-20231013 | completion=2023-10-13 | MSFT+ATVI | https://microsoft.gcs-web.com/static-files/752abd16-3aa8-4014-a8cd-ca8de26fb76a |
 
 ## OTHER_CORPORATE_ACTION (2)
 
-| ✓ | ticker | event_id | dates | terms | source |
+| state | ticker | event_id | dates | terms | source |
 |---|---|---|---|---|---|
 | ☐ | BURL | burl-other-2026-11-24 | announcement=2026-11-24 | 获授权回购额度 $750,000,000 | https://www.burlingtoninvestors.com/node/14221/pdf#page=2 |
 | ☐ | PLTR | pltr-other-2026-02-17 | announcement=2026-02-17 | 披露回购计划于 2026-01 终止 | https://www.sec.gov/Archives/edgar/data/1321655/000132165526000011/pltr-20251231.htm |

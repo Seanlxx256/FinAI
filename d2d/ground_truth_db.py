@@ -15,7 +15,9 @@ source preserved. Unknown fields stay NULL rather than being defaulted (no
 component is NOT ``regular``, a bare ``$`` is NOT ``USD``).
 """
 
+import hashlib
 import json
+import re
 import sqlite3
 from contextlib import closing
 from datetime import datetime, timezone
@@ -279,3 +281,76 @@ def counts(db):
                   "benchmark_tasks", "benchmark_releases"):
         out[table] = db.execute(f"SELECT count(*) AS n FROM {table}").fetchone()["n"]
     return out
+
+
+def _version_fingerprint(version, dates, terms):
+    return hashlib.sha256(
+        json.dumps([version, dates, terms], sort_keys=True, ensure_ascii=False).encode()
+    ).hexdigest()
+
+
+def authorized_reviewer(roster_path, reviewer):
+    """Validate a reviewer against a roster file (a JSON list of allowed names)."""
+    roster = json.loads(Path(roster_path).read_text(encoding="utf-8"))
+    if not isinstance(roster, list) or reviewer not in roster:
+        raise ValueError(f"reviewer {reviewer!r} is not in the roster")
+
+
+def sign_event(db, event_id, reviewer, original_sha256, *, citations=None, note="",
+               roster_path=None):
+    """Record a signoff bound to the event's current version.
+
+    The signoff becomes ``stale`` if the version's dates/terms change later,
+    because the stored fingerprint no longer matches. ``original_sha256`` must be
+    a real 64-hex digest; ``citations`` are the field-level references.
+    """
+    if roster_path is not None:
+        authorized_reviewer(roster_path, reviewer)
+    if not re.fullmatch(r"[0-9a-f]{64}", original_sha256 or ""):
+        raise ValueError("original_sha256 must be a 64-character lowercase hex digest")
+    if citations is not None and not isinstance(citations, list):
+        raise ValueError("citations must be a list of field citations")
+    row = db.execute(
+        "SELECT e.id, v.version, v.dates, v.terms FROM events e "
+        "JOIN event_versions v ON v.event_id = e.id "
+        "WHERE e.id = ? ORDER BY v.version DESC LIMIT 1", (event_id,)).fetchone()
+    if row is None:
+        raise ValueError(f"unknown event: {event_id}")
+    version = row["version"]
+    dates = json.loads(row["dates"])
+    terms = json.loads(row["terms"])
+    fingerprint = _version_fingerprint(version, dates, terms)
+    summary = {"original_sha256": original_sha256, "citations": citations or [],
+               "fingerprint": fingerprint}
+    review_id = hashlib.sha256(
+        json.dumps([event_id, version, reviewer, fingerprint], sort_keys=True).encode()
+    ).hexdigest()[:16]
+    db.execute(
+        "INSERT OR REPLACE INTO reviews "
+        "(id, target_type, target_id, version, reviewer, reviewed_at, conclusion, reason, evidence_summary) "
+        "VALUES (?, 'event', ?, ?, ?, ?, 'approved', ?, ?)",
+        (review_id, event_id, version, reviewer, _now(), note,
+         json.dumps(summary, sort_keys=True, ensure_ascii=False)))
+    db.commit()
+    return review_id
+
+
+def signoff_state(db, event_id):
+    """Return the signoff state for an event: unsigned / signed / stale."""
+    review = db.execute(
+        "SELECT version, evidence_summary FROM reviews "
+        "WHERE target_type='event' AND target_id=? "
+        "ORDER BY version DESC LIMIT 1", (event_id,)).fetchone()
+    if review is None:
+        return "unsigned"
+    current = db.execute(
+        "SELECT version, dates, terms FROM event_versions WHERE event_id=? "
+        "ORDER BY version DESC LIMIT 1", (event_id,)).fetchone()
+    if current is None:
+        return "unsigned"
+    summary = json.loads(review["evidence_summary"])
+    fingerprint = _version_fingerprint(
+        current["version"], json.loads(current["dates"]), json.loads(current["terms"]))
+    if fingerprint != summary.get("fingerprint"):
+        return "stale"
+    return "signed"

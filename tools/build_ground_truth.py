@@ -149,10 +149,45 @@ def from_finai_stock(stock):
     }
 
 
+_DATE_ROLE_BY_FAMILY = {
+    "STOCK_SPLIT": "effective_date", "CASH_MERGER": "completion_date",
+    "MERGER": "completion_date", "SPIN_OFF": "completion_date",
+}
+
+
+def _event_id_date(event_id):
+    """Extract a YYYY-MM-DD (or year) from a trailing date in an event id."""
+    match = re.search(r"((?:19|20)\d{2}(?:0[1-9]|1[0-2])(?:[0-2]\d|3[01]))$", event_id or "")
+    if match:
+        s = match.group(1)
+        return f"{s[:4]}-{s[4:6]}-{s[6:8]}"
+    match = re.search(r"((?:19|20)\d{2})$", event_id or "")
+    if match:
+        return f"{match.group(1)}-01-01"
+    return None
+
+
+def fill_missing_dates(events):
+    """Give marker-only rare events (split/merger/spin-off) a structured date
+    derived from their event id, so they land inside/outside the right window
+    instead of staying undated."""
+    for event in events:
+        if event.get("dates"):
+            continue
+        role = _DATE_ROLE_BY_FAMILY.get(event.get("family"))
+        if role is None:
+            continue
+        value = _event_id_date(event.get("event_id"))
+        if value:
+            event["dates"] = {role: value}
+    return events
+
+
 def main():
     universe = [line.strip() for line in UNIVERSE.read_text().split() if line.strip()]
     events = [normalize(e) for e in json.loads(HOLDINGS.read_text(encoding="utf-8"))["events"]]
     events += json.loads(BACKFILL.read_text(encoding="utf-8"))["events"]
+    fill_missing_dates(events)
     stocks = load_finai_stocks(RESULTS)
     claims = load_finai_claims(CLAIMS_DIR)
 
