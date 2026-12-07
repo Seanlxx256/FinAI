@@ -6,8 +6,8 @@ from d2d.ground_truth_db import (add_field_evidence, bind_claim, connect, counts
                                  coverage_state, create_benchmark_task,
                                  expected_verdict, field_evidence_for,
                                  freeze_release, import_event, import_events,
-                                 release_checksum, sign_coverage, sign_event,
-                                 signoff_state, what_happened)
+                                 release_checksum, score_benchmark, sign_coverage,
+                                 sign_event, signoff_state, what_happened)
 
 
 def _dividend(ticker="AAPL", **kw):
@@ -151,6 +151,35 @@ class GroundTruthDbTest(unittest.TestCase):
         # Freezing the same content again is stable; different content differs.
         other = freeze_release(self.db, "t1", 2, [{"event_id": "e2", "version": 1}], ["doc:b"])
         self.assertNotEqual(checksum, other)
+
+    def test_score_benchmark_measures_recall_and_accuracy(self):
+        rec = _dividend()
+        import_event(self.db, rec)
+        create_benchmark_task(self.db, "t1", "give_text", {"ticker": "AAPL"}, {})
+        freeze_release(self.db, "t1", 1, [{"event_id": rec["event_id"], "version": 1}], [])
+        sec = "US:AAPL:COMMON"
+        dates = {"announcement_date": "2026-11-02", "record_date": "2026-11-12",
+                 "payment_date": "2026-11-16"}
+        # Perfect agent: recall 1.0, field accuracy 1.0, no extras.
+        good = score_benchmark(self.db, "t1", 1, [{"security_id": sec, "family": "CASH_DIVIDEND",
+                                                   "dates": dates,
+                                                   "terms": {"amount_per_share": "0.27", "currency": "USD"}}])
+        self.assertEqual(good["event_recall"], 1.0)
+        self.assertEqual(good["field_accuracy"], 1.0)
+        self.assertEqual(good["extra_events"], 0)
+        # Wrong amount: field accuracy drops but recall stays 1.0.
+        wrong_amt = score_benchmark(self.db, "t1", 1, [{"security_id": sec, "family": "CASH_DIVIDEND",
+                                                        "dates": dates, "terms": {"amount_per_share": "9.99"}}])
+        self.assertEqual(wrong_amt["event_recall"], 1.0)
+        self.assertLess(wrong_amt["field_accuracy"], 1.0)
+        # Missing event: recall 0 and one extra (the agent found a different event).
+        missing = score_benchmark(self.db, "t1", 1, [{"security_id": "US:MSFT:COMMON",
+                                                      "family": "CASH_DIVIDEND",
+                                                      "dates": {"record_date": "2026-11-19"},
+                                                      "terms": {}}])
+        self.assertEqual(missing["event_recall"], 0.0)
+        self.assertEqual(missing["extra_events"], 1)
+        self.assertEqual(missing["missed_event_ids"], [rec["event_id"]])
 
 
 if __name__ == "__main__":

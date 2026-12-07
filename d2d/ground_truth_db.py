@@ -492,3 +492,70 @@ def release_checksum(db, task_id, release_version):
         "SELECT checksum FROM benchmark_releases WHERE task_id=? AND release_version=?",
         (task_id, release_version)).fetchone()
     return row["checksum"] if row else None
+
+
+_PRIMARY_DATE = ("announcement_date", "record_date", "completion_date", "effective_date",
+                 "scheduled_trade_date", "market_effective_date", "distribution_date")
+
+
+def _event_key(security_id, family, dates):
+    for role in _PRIMARY_DATE:
+        value = (dates or {}).get(role)
+        if value:
+            return (security_id, family, role, value)
+    return (security_id, family, None, None)
+
+
+def score_benchmark(db, task_id, release_version, agent_events):
+    """Compare an Agent's output against a frozen reference release.
+
+    ``agent_events`` is a list of dicts ``{security_id, family, dates, terms}``
+    (the Agent's normalized output). Returns event recall, field accuracy and
+    extra/missed counts. It does not open the reference early: the release is
+    read only after the Agent output is supplied.
+    """
+    row = db.execute(
+        "SELECT reference_events FROM benchmark_releases WHERE task_id=? AND release_version=?",
+        (task_id, release_version)).fetchone()
+    if row is None:
+        raise ValueError(f"unknown release {task_id}:{release_version}")
+    ref_ids = json.loads(row["reference_events"])
+
+    reference = []
+    for item in ref_ids:
+        rec = db.execute(
+            "SELECT e.security_id, e.family, v.dates, v.terms FROM events e "
+            "JOIN event_versions v ON v.event_id = e.id AND v.version = ? "
+            "WHERE e.id = ?", (item["version"], item["event_id"])).fetchone()
+        if rec is not None:
+            reference.append({"event_id": item["event_id"], "security_id": rec["security_id"],
+                              "family": rec["family"], "dates": json.loads(rec["dates"]),
+                              "terms": json.loads(rec["terms"])})
+
+    pool = {_event_key(e.get("security_id"), e.get("family"), e.get("dates")): e
+            for e in agent_events}
+    matched, missed, field_scores = [], [], []
+    for ref in reference:
+        key = _event_key(ref["security_id"], ref["family"], ref["dates"])
+        agent = pool.pop(key, None)
+        if agent is None:
+            missed.append(ref["event_id"])
+            continue
+        matched.append(ref["event_id"])
+        for field in ("amount_per_share", "currency"):
+            rv = ref["terms"].get(field)
+            av = (agent.get("terms") or {}).get(field)
+            if rv is not None:
+                field_scores.append(rv == av)
+        for field in ("record_date", "payment_date", "completion_date", "effective_date"):
+            rv = ref["dates"].get(field)
+            av = (agent.get("dates") or {}).get(field)
+            if rv is not None:
+                field_scores.append(rv == av)
+
+    n = len(reference)
+    return {"reference_events": n, "matched_events": len(matched),
+            "missed_events": len(missed), "extra_events": len(pool),
+            "event_recall": len(matched) / n if n else None,
+            "field_accuracy": sum(field_scores) / len(field_scores) if field_scores else None,
+            "missed_event_ids": missed}
