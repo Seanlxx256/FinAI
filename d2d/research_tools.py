@@ -575,15 +575,15 @@ def _table_candidate(doc, start, end):
     if not raw:
         return None
     rows = list(dividend_table_rows(doc.text, extract_tables(raw, doc.text)))
-    window_row = None
+    # The current dividend is the most recently declared row inside the window,
+    # not the first grid row (grids may be sorted ascending).
+    window_row, best_day = None, None
     for row in rows:
-        for role in ("declaration_date", "record_date"):
-            value = (row["fields"].get(role) or {}).get("value")
-            if value is not None and start <= value <= end:
-                window_row = row
-                break
-        if window_row:
-            break
+        decl = (row["fields"].get("declaration_date") or {}).get("value")
+        record = (row["fields"].get("record_date") or {}).get("value")
+        day = decl or record
+        if day is not None and start <= day <= end and (best_day is None or day > best_day):
+            best_day, window_row = day, row
     if window_row is None:
         return None
     fields = window_row["fields"]
