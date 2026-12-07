@@ -83,8 +83,13 @@ def main():
         sys.exit(1)
 
     journals = run / "case-journals"
-    done = len(list(journals.glob("*.sqlite"))) if journals.is_dir() else 0
-    locks = len(list(journals.glob("*.lock"))) if journals.is_dir() else 0
+    done_files = list(journals.glob("*.sqlite")) if journals.is_dir() else []
+    done = len(done_files)
+    done_stems = {p.stem for p in done_files}
+    # A lock without its journal is a ticker still in flight; stale locks from
+    # completed tickers must not count.
+    locks = len([p for p in journals.glob("*.lock")
+                 if p.stem not in done_stems]) if journals.is_dir() else 0
     total = _total(run) or 46
 
     bar = "█" * done + "░" * max(0, total - done)
