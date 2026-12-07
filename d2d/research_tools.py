@@ -349,7 +349,56 @@ def reproduce_dividend_registry(cache, ref):
     return registry_rows(inflate(body,max_bytes=2_000_000)[0])
 
 
-def execute_dividend_registry(spec, home, fetcher):
+def _registry_candidate(doc, rows, start, end):
+    """A candidate from the xlsx/registry row dated inside the window."""
+    from datetime import date
+    window_row, best_day = None, None
+    for row in rows:
+        identity = row.get("identity", {})
+        for key in ("announcement", "record_date"):
+            value = identity.get(key)
+            if not value:
+                continue
+            try:
+                day = date.fromisoformat(value)
+            except ValueError:
+                continue
+            if start <= day <= end and (best_day is None or day > best_day):
+                best_day, window_row = day, row
+            break
+    if window_row is None:
+        return None
+    identity = window_row["identity"]
+    suggestions = []
+    for src, dst in (("amount", "distribution_amount"), ("record_date", "record_date"),
+                     ("pay_date", "pay_date")):
+        if identity.get(src):
+            cell = window_row.get("cells", {}).get(src, {})
+            suggestions.append({"field": dst, "value": identity[src],
+                                "quote": cell.get("value") or identity[src],
+                                "span": [], "extractor": "registry_v2"})
+    for currency in window_row.get("currencies", []):
+        suggestions.append({"field": "currency", "value": currency, "quote": currency,
+                            "span": [], "extractor": "registry_v2"})
+        break
+    return {
+        "status": "needs_event_review",
+        "doc_id": doc.doc_id, "source_type": doc.source_type.value,
+        "url": doc.url, "sha256": doc.sha256, "accession": doc.accession or None,
+        "publication_date": identity.get("announcement") or identity.get("record_date"),
+        "fetched_at": doc.fetched_at,
+        "event_type_hint": "CASH_DISTRIBUTION", "event_flags": ["DIVIDEND_REGISTRY"],
+        "competing_components": [
+            {"quote": "", "span": [], "amount": r["identity"].get("amount"),
+             "dates": {k: r["identity"][k] for k in ("record_date", "pay_date", "ex_date")
+                       if k in r["identity"]}}
+            for r in rows if r.get("identity", {}).get("amount")
+        ],
+        "field_suggestions": suggestions,
+    }
+
+
+def execute_dividend_registry(spec, home, fetcher, start=None, end=None):
     parent, sha, url = spec['registry_parent'],spec['origin'],spec['url']
     if legal(home,parent)!=parent:
         raise ValueError('registry referring page is outside the issuer scope')
@@ -367,6 +416,8 @@ def execute_dividend_registry(spec, home, fetcher):
             obs['registry_parse_error'] = str(exc)
         else:
             obs.update(outcome='issuer_dividend_registry',dividend_registry=ref,registry_rows=len(rows))
+            if start is not None and end is not None and (cand := _registry_candidate(doc, rows, start, end)):
+                obs.update(candidate=cand)
     return obs
 
 
@@ -571,10 +622,22 @@ def _table_candidate(doc, start, end):
     from .content.decode import snapshot_markup
     from .content.tables import extract_tables
     from .dividend_tables import dividend_table_rows
+    from .embedded import recover_html
+    from .textutil import html_to_text
     raw = snapshot_markup(doc)
     if not raw:
         return None
-    rows = list(dividend_table_rows(doc.text, extract_tables(raw, doc.text)))
+    text = doc.text
+    rows = list(dividend_table_rows(text, extract_tables(raw, text)))
+    if not rows:
+        # JS-rendered page: recover the table from the embedded JSON payload and
+        # run the same table parser over the recovered markup.
+        rec_html = recover_html(raw)
+        if rec_html:
+            text = html_to_text(rec_html)
+            rows = list(dividend_table_rows(text, extract_tables(rec_html, text)))
+    if not rows:
+        return None
     # The current dividend is the most recently declared row inside the window,
     # not the first grid row (grids may be sorted ascending).
     window_row, best_day = None, None

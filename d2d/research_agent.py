@@ -657,7 +657,7 @@ def _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetc
         try:
             obs=(execute_indexed_sec_release(spec,row,f,start,end) if spec['tool']==_SEC_RELEASE
                  else execute_profile(spec,row,f,end) if spec['tool'] in _ORIGIN_ACTIONS
-                 else execute_dividend_registry(spec,sources[urlsplit(spec['registry_parent']).netloc],f)
+                 else execute_dividend_registry(spec,sources[urlsplit(spec['registry_parent']).netloc],f,start,end)
                  if spec['tool']==DIVIDEND_REGISTRY_READ
                  else execute_linked_release_pdf(spec,sources[urlsplit(spec['copy_of']).netloc],f,start,end) if spec['tool']==_LINKED_PDF
                  else web_index.execute_openai_web(spec,accessible_sources,web_model,row['ticker'],case_id,start,end,
