@@ -71,11 +71,11 @@ def load_finai_stocks(results_file):
 
 
 def load_finai_claims(directory):
-    """Ticker -> structured supplier claim fields."""
+    """Ticker -> {fields, case_id} for the supplier claim."""
     claims = {}
     for path in sorted(directory.glob("*.json")):
         row = json.loads(path.read_text(encoding="utf-8"))
-        claims[row["ticker"]] = row.get("fields", {})
+        claims[row["ticker"]] = {"fields": row.get("fields", {}), "case_id": row.get("case_id")}
     return claims
 
 
@@ -221,8 +221,12 @@ def main():
     # verdict belongs to one claim/event version, not to every event of a ticker.
     supplier_claims = {}
     for ticker in sorted(set(universe)):
+        entry = claims.get(ticker) or {}
         supplier_claims[ticker] = {
-            "fields": claims.get(ticker) or {},
+            "source": "stockanalysis",
+            "source_event_id": entry.get("case_id"),
+            "claim_version": 1,
+            "fields": entry.get("fields", {}),
             "verdict": (stocks.get(ticker) or {}).get("verdict"),
             "qualification": (stocks.get(ticker) or {}).get("qualification"),
         }
@@ -233,7 +237,7 @@ def main():
         latest = latest_dividend(records)
         if latest is None:
             continue
-        claim = claims.get(ticker) or {}
+        claim = (claims.get(ticker) or {}).get("fields", {})
         if not all(claim.get(k) for k in ("record_date", "pay_date", "distribution_amount")):
             no_claim.append(ticker)
             continue
