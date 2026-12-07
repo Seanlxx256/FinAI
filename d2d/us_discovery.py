@@ -186,6 +186,13 @@ def _links(fetcher, entry, start, end, limit, *, max_pages=3, approved_live=Fals
         visited.add(url)
         doc = fetcher.fetch(url, source_type=SourceType.ISSUER,
                             step="official_ir_home" if url == home else "official_ir_archive_page")
+        # A same-origin redirect (e.g. issuer IR home -> /investor-relations) is a
+        # normal landing, not an unavailable home. Follow it once.
+        if url == home and not doc.ok:
+            m = re.fullmatch(r"http (?:301|302|303|307|308) same-origin location (\S+)", doc.error or "")
+            if m and m.group(1) not in visited:
+                url = m.group(1)
+                continue
         if not doc.ok or not doc.snapshot_path or doc.content_quality not in ("", "ok", *navigation_only):
             result["unavailable_reason"] = doc.error or doc.content_quality or "no_snapshot"
             result["archive_stop"] = "page_unavailable"
