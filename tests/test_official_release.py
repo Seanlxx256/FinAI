@@ -119,3 +119,32 @@ class OfficialReleaseTest(unittest.TestCase):
                 SELECT id FROM event WHERE source_event_id='reg')""")
         self.assertIn("invalid_event_payload", self.heads()["reg"]["reasons"])
         self.assertTrue(self.heads()["special"]["eligible"])
+
+    def test_signed_vendor_and_insecure_links_cannot_break_or_enter_any_formal_view(self):
+        from contextlib import closing
+        from datetime import date
+        from d2d import history, us_t1, us_event_export
+
+        f = self.f
+        bad_sources = ["https://dividend.stockanalysis.com./claim", "http://issuer.test/disclosure",
+                       "https://service@issuer.test/disclosure"]
+        for i, url in enumerate(bad_sources):
+            candidate = f.candidate(url, "ISSUER")
+            us_review.enqueue_discovery(f.db, {"securities": [{"ticker": "EXM", "candidates": [candidate]}]})
+            cid = next(r["id"] for r in us_review.list_candidates(f.db)["candidates"] if r["url"] == url)
+            submission = f.signoff()
+            section = submission["decisions"][0]
+            section.update(candidate_id=cid, mirror_ids=[], events=section["events"][:1])
+            section["events"][0]["event"]["source_event_id"] = f"bad-source-{i}"
+            submission["submission_id"] = f"mistaken-approval-{i}"
+            us_review.sign_discovery(f.db, submission, f.cache)
+        result = self.heads()
+        for i in range(len(bad_sources)):
+            self.assertIn("ineligible_official_source", result[f"bad-source-{i}"]["reasons"])
+        valid = {"reg", "special"}
+        with closing(history.signed_view(self.database)) as mem:
+            self.assertEqual({json.loads(e["event_id"])[1] for e in history.query(mem)}, valid)
+        self.assertEqual({r["source_event_id"] for r in us_t1.build_report(
+            self.database, "official", date(2026,11,12))["due"]}, valid)
+        self.assertEqual({r["source_event_id"] for r in us_event_export.build_export(
+            self.database, "official")["events"]}, valid)

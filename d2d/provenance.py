@@ -19,8 +19,22 @@ above an issuer web page on the strength of the sec.gov domain is wrong.
 import hashlib
 import re
 from dataclasses import dataclass, field
+from urllib.parse import urlsplit
 
 from .model import EvidenceMethod, SourceDocument, SourceType
+
+
+def official_reference_host(url):
+    """Reject ineligible official-evidence URLs. An acceptable host is not proof of authorship."""
+    if not isinstance(url, str):
+        raise ValueError("invalid source URL")
+    parts = urlsplit(url)
+    host = (parts.hostname or "").rstrip(".")
+    if parts.scheme != "https" or not host or parts.username is not None or parts.password is not None:
+        raise ValueError("invalid source URL")
+    if host == "stockanalysis.com" or host.endswith(".stockanalysis.com"):
+        raise ValueError("vendor alert cannot be official evidence")
+    return host
 
 
 class OriginClass:

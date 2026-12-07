@@ -7,6 +7,7 @@ from pathlib import Path
 import sqlite3
 
 from .content.parse import parse_document
+from .provenance import official_reference_host
 from .us_review import SIGNED_EVENT_CONTRACT, _pins, _read_snapshot, evidence_version_matches, signed_event_digest
 from .us_store import _json, _now, _timestamp
 
@@ -175,6 +176,11 @@ def load_release(database, *, source=None, as_of=None, heads_only=False):
             for cid, group in pins[key].items():
                 # Each valid candidate must independently cover this one event version.
                 c = group[0]
+                try:
+                    official_reference_host(c["url"])
+                except ValueError:
+                    failure = "ineligible_official_source"
+                    continue
                 if ((c["url"], c["sha256"]) != (r["url"], r["sha256"])
                         or hashlib.sha256(_json([c["ticker"], c["url"], c["sha256"]]).encode()).hexdigest() != cid):
                     continue

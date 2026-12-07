@@ -6,8 +6,9 @@ import json
 from pathlib import Path
 import re
 import sqlite3
-from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
+
+from .provenance import official_reference_host
 
 DEFAULT_DB = Path("runs/model-local/ca-history.sqlite")
 ROLES = ("record_date", "ex_date", "pay_date", "effective_date", "meeting_date",
@@ -60,12 +61,8 @@ def put(db, rows, observed_at, *, _signed_read=False, _in_transaction=False):
                 raise ValueError('signed data must come from the official store')
             if row.get('scope') not in ('ca','governance') or row.get('state','active') not in ('active','withdrawn'):
                 raise ValueError('invalid scope/state')
-            url=urlsplit(row['url'])
-            if url.scheme!='https' or not url.hostname or url.username or url.password:
-                raise ValueError('invalid source URL')
-            if url.hostname=='stockanalysis.com' or url.hostname.endswith('.stockanalysis.com'):
-                raise ValueError('vendor alert cannot be official evidence')
-            if row['source_kind']=='sec_index' and (url.hostname!='data.sec.gov' or
+            host=official_reference_host(row['url'])
+            if row['source_kind']=='sec_index' and (host!='data.sec.gov' or
                    not re.fullmatch('[0-9a-f]{64}',row.get('index_sha256',''))):
                 raise ValueError('missing official SEC index provenance')
             day(row['disclosed_on'])
