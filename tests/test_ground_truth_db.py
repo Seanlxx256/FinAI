@@ -2,8 +2,10 @@ import json
 import unittest
 from pathlib import Path
 
-from d2d.ground_truth_db import (connect, counts, import_event, import_events,
-                                 sign_event, signoff_state, what_happened)
+from d2d.ground_truth_db import (bind_claim, connect, counts, coverage_state,
+                                 expected_verdict, import_event, import_events,
+                                 sign_coverage, sign_event, signoff_state,
+                                 what_happened)
 
 
 def _dividend(ticker="AAPL", **kw):
@@ -90,6 +92,40 @@ class GroundTruthDbTest(unittest.TestCase):
         roster.write_text(json.dumps(["bob"]))
         with self.assertRaises(ValueError):
             sign_event(self.db, rec["event_id"], "alice", "a" * 64, roster_path=roster)
+
+    def test_coverage_signoff_requires_sources_and_gaps(self):
+        self.db.execute("INSERT OR IGNORE INTO securities (id, ticker) VALUES ('US:AAPL:COMMON', 'AAPL')")
+        self.db.execute("INSERT OR IGNORE INTO securities (id, ticker) VALUES ('US:MSFT:COMMON', 'MSFT')")
+        args = dict(security_id="US:AAPL:COMMON", family="CASH_DIVIDEND",
+                    date_role="announcement_date", window_start="2025-12-01",
+                    window_end="2026-11-30", reviewer="alice")
+        # A "checked" status without sources is rejected.
+        with self.assertRaises(ValueError):
+            sign_coverage(self.db, status="checked_no_event", **args)
+        # checked_with_gaps needs gaps; checked_no_event must have none.
+        with self.assertRaises(ValueError):
+            sign_coverage(self.db, status="checked_with_gaps",
+                          checked_sources=["sec"], **args)
+        with self.assertRaises(ValueError):
+            sign_coverage(self.db, status="checked_no_event",
+                          checked_sources=["sec"], gaps=["robots"], **args)
+        # Valid full-check-no-event -> the only window-level negative.
+        sign_coverage(self.db, status="checked_no_event", checked_sources=["sec"], **args)
+        self.assertEqual(coverage_state(self.db, "US:AAPL:COMMON", "CASH_DIVIDEND",
+                                        "2025-12-01", "2026-11-30"), "checked_no_event")
+        # Unrecorded cell defaults to not_checked.
+        self.assertEqual(coverage_state(self.db, "US:MSFT:COMMON", "CASH_DIVIDEND",
+                                        "2025-12-01", "2026-11-30"), "not_checked")
+
+    def test_bind_claim_verdict_is_per_claim(self):
+        with self.assertRaises(ValueError):
+            bind_claim(self.db, "vendor", "row1", 1, "BOGUS")
+        bind_claim(self.db, "vendor", "row1", 1, "VERIFIED", event_id="e1",
+                   field_differences={"amount": {"claim": "0.27", "event": "0.27"}})
+        bind_claim(self.db, "vendor", "row2", 1, "BLOCKED", event_id=None)
+        self.assertEqual(expected_verdict(self.db, "vendor", "row1"), "VERIFIED")
+        self.assertEqual(expected_verdict(self.db, "vendor", "row2"), "BLOCKED")
+        self.assertIsNone(expected_verdict(self.db, "vendor", "row3"))
 
 
 if __name__ == "__main__":

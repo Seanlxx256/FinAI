@@ -354,3 +354,81 @@ def signoff_state(db, event_id):
     if fingerprint != summary.get("fingerprint"):
         return "stale"
     return "signed"
+
+
+COVERAGE_STATUSES = ("not_checked", "checked_with_gaps", "checked_has_event", "checked_no_event")
+
+
+def sign_coverage(db, security_id, family, date_role, window_start, window_end, status,
+                  reviewer, *, checked_sources=None, gaps=None, roster_path=None):
+    """Record a coverage assessment for one (security, family, window) cell.
+
+    Only ``checked_no_event`` is a window-level negative, and it requires the
+    actually-checked official sources with no recorded access gap.
+    """
+    if roster_path is not None:
+        authorized_reviewer(roster_path, reviewer)
+    if status not in COVERAGE_STATUSES:
+        raise ValueError(f"status must be one of {COVERAGE_STATUSES}")
+    checked_sources = checked_sources or []
+    gaps = gaps or []
+    if status == "not_checked" and checked_sources:
+        raise ValueError("not_checked cannot list checked sources")
+    if status != "not_checked" and not checked_sources:
+        raise ValueError(f"{status} requires the actually-checked official sources")
+    if status == "checked_with_gaps" and not gaps:
+        raise ValueError("checked_with_gaps requires recorded access gaps")
+    if status == "checked_no_event" and gaps:
+        raise ValueError("checked_no_event cannot also have access gaps")
+    cid = hashlib.sha256(
+        json.dumps([security_id, family, date_role, window_start, window_end], sort_keys=True).encode()
+    ).hexdigest()[:16]
+    db.execute(
+        "INSERT OR REPLACE INTO coverage_assessments "
+        "(id, security_id, family, date_role, window_start, window_end, status, "
+        " checked_sources, gaps, reviewed_by, reviewed_at) "
+        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        (cid, security_id, family, date_role, window_start, window_end, status,
+         json.dumps(checked_sources, sort_keys=True), json.dumps(gaps, sort_keys=True),
+         reviewer, _now()))
+    db.commit()
+    return cid
+
+
+def coverage_state(db, security_id, family, window_start, window_end):
+    """The current coverage status for a cell, or 'not_checked' if unrecorded."""
+    row = db.execute(
+        "SELECT status FROM coverage_assessments "
+        "WHERE security_id=? AND family=? AND window_start=? AND window_end=? "
+        "ORDER BY reviewed_at DESC LIMIT 1",
+        (security_id, family, window_start, window_end)).fetchone()
+    return row["status"] if row else "not_checked"
+
+
+def bind_claim(db, source, source_event_id, claim_version, expected_verdict, *,
+               event_id=None, fields=None, field_differences=None):
+    """Bind a supplier claim (and its expected verdict) to a ground-truth event.
+
+    ``expected_verdict`` belongs to THIS claim only; a signed event or another
+    claim's VERIFIED does not endorse it.
+    """
+    if expected_verdict not in ("VERIFIED", "INDICATIVE", "BLOCKED", "PENDING_EVIDENCE", "REVIEW_REQUIRED"):
+        raise ValueError(f"unknown expected verdict: {expected_verdict}")
+    db.execute(
+        "INSERT OR REPLACE INTO claim_references "
+        "(id, source, source_event_id, claim_version, event_id, field_differences, expected_verdict) "
+        "VALUES (?, ?, ?, ?, ?, ?, ?)",
+        (f"{source}:{source_event_id}:{claim_version}", source, source_event_id,
+         claim_version, event_id,
+         json.dumps(field_differences or {}, sort_keys=True, ensure_ascii=False),
+         expected_verdict))
+    db.commit()
+
+
+def expected_verdict(db, source, source_event_id, claim_version=1):
+    """The expected verdict for one supplier claim (None if unrecorded)."""
+    row = db.execute(
+        "SELECT expected_verdict FROM claim_references "
+        "WHERE source=? AND source_event_id=? AND claim_version=?",
+        (source, source_event_id, claim_version)).fetchone()
+    return row["expected_verdict"] if row else None
