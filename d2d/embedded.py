@@ -100,6 +100,7 @@ def looks_js_rendered(raw_html: str) -> bool:
 
 
 _TEMPLATE_RX = re.compile(r"\{\{[#/^]?\s*\w+\s*\}\}")
+_SCRIPT_STYLE_RX = re.compile(r"<(?:script|style)\b[^>]*>.*?</(?:script|style)>", re.I | re.S)
 
 
 def is_template_shell(raw_html: str) -> bool:
@@ -117,4 +118,7 @@ def is_template_shell(raw_html: str) -> bool:
     """
     if not raw_html:
         return False
-    return len(_TEMPLATE_RX.findall(raw_html)) >= 3
+    # `{{...}}` inside <script>/<style> are client template strings (form errors,
+    # UI copy), not dividend cells with missing values. Only visible markup counts.
+    stripped = _SCRIPT_STYLE_RX.sub("", raw_html)
+    return len(_TEMPLATE_RX.findall(stripped)) >= 3

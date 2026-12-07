@@ -1089,6 +1089,16 @@ class TestTemplateShellDetection(unittest.TestCase):
             "{{DividendAmount}}", "1.34").replace("{{Currency}}", "USD")
         self.assertFalse(is_template_shell(real))
 
+    def test_script_template_strings_do_not_make_it_a_shell(self):
+        # Apple's dividend-history page ships {{...}} placeholders only inside a
+        # <script> error template, while the real dividend rows are present.
+        from d2d.embedded import is_template_shell
+        html = ('<script>var t = "<span>{{errorMessage}}</span> {{name}} {{message}}";</script>'
+                '<table><tr><th>Declared</th><th>Record</th><th>Payable</th><th>Amount</th></tr>'
+                '<tr><td>November 2, 2026</td><td>November 12, 2026</td>'
+                '<td>November 16, 2026</td><td>$0.27</td></tr></table>')
+        self.assertFalse(is_template_shell(html))
+
     def test_headers_alone_do_not_make_it_readable(self):
         from d2d.extract import extract_dividend_table
         from d2d.textutil import html_to_text
