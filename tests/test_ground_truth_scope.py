@@ -1,7 +1,8 @@
 import unittest
 
 from d2d.ground_truth import (GROUND_TRUTH_FAMILIES, RARE_FAMILIES, RARE_WINDOW,
-                              REGULAR_FAMILIES, REGULAR_WINDOW, classify, window_for)
+                              REGULAR_FAMILIES, REGULAR_WINDOW, classify,
+                              event_window_date, in_window, window_for)
 
 
 class GroundTruthScopeTest(unittest.TestCase):
@@ -28,6 +29,20 @@ class GroundTruthScopeTest(unittest.TestCase):
     def test_families_partition(self):
         self.assertEqual(set(REGULAR_FAMILIES) | set(RARE_FAMILIES),
                          set(GROUND_TRUTH_FAMILIES) - {"OTHER_CORPORATE_ACTION"})
+
+    def test_in_window_filters_by_family_date(self):
+        # A dividend announced inside the 12-month regular window.
+        self.assertTrue(in_window({"dates": {"announcement_date": "2026-11-02"}}, "REGULAR_DIVIDEND"))
+        # INTC's 2024 dividend and MSFT's Dec-2026 announcement fall outside.
+        self.assertFalse(in_window({"dates": {"announcement_date": "2024-08-01"}}, "REGULAR_DIVIDEND"))
+        self.assertFalse(in_window({"dates": {"announcement_date": "2026-12-02"}}, "REGULAR_DIVIDEND"))
+        # A spin-off inside the 5-year rare registry.
+        self.assertTrue(in_window({"dates": {"completion_date": "2023-08-23"}}, "SPIN_OFF"))
+        # AZO's 2014 merger predates the registry.
+        self.assertFalse(in_window({"dates": {"completion_date": "2014-09-27"}}, "MERGER"))
+        # An event with no window-relevant date is UNKNOWN, not negative.
+        self.assertIsNone(in_window({"dates": {}}, "STOCK_SPLIT"))
+        self.assertIsNone(event_window_date({"dates": {}}, "STOCK_SPLIT"))
 
 
 if __name__ == "__main__":

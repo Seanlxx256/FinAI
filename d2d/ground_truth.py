@@ -46,3 +46,43 @@ def classify(family, component=None, terms=None):
 
 def window_for(family):
     return "regular" if family in REGULAR_FAMILIES else "rare"
+
+
+# The date role(s) that decide whether an event falls inside its window. Regular
+# recurring events use announcement_date; rare events use their effective or
+# completion date. Events carrying none of these dates are UNKNOWN, not negative.
+WINDOW_DATE_ROLES = {
+    "REGULAR_DIVIDEND": ("announcement_date",),
+    "SPECIAL_DIVIDEND": ("announcement_date",),
+    "RETURN_OF_CAPITAL": ("announcement_date",),
+    "PARTIAL_BUYBACK": ("announcement_date",),
+    "STOCK_SPLIT": ("effective_date", "scheduled_trade_date", "record_date"),
+    "REVERSE_STOCK_SPLIT": ("market_effective_date", "effective_date"),
+    "SPIN_OFF": ("completion_date", "effective_date"),
+    "MERGER": ("completion_date",),
+    "BONUS_ISSUE": ("record_date",),
+    "RIGHTS_ISSUE": ("record_date",),
+    "OTHER_CORPORATE_ACTION": ("announcement_date",),
+}
+
+
+def event_window_date(event, family):
+    """The date that places ``event`` on its family's window, or None."""
+    for role in WINDOW_DATE_ROLES.get(family, ()):
+        value = (event.get("dates") or {}).get(role)
+        if value:
+            return value
+    return None
+
+
+def in_window(event, family):
+    """True/False/None: is the event inside its family window?
+
+    None means the event has no window-relevant date, so its window membership is
+    unknown rather than negative.
+    """
+    value = event_window_date(event, family)
+    if value is None:
+        return None
+    start, end = REGULAR_WINDOW if window_for(family) == "regular" else RARE_WINDOW
+    return start <= value <= end

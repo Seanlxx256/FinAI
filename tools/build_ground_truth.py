@@ -159,9 +159,6 @@ def main():
     by_ticker = defaultdict(list)
     for record in events:
         by_ticker[record["ticker"]].append(record)
-        stock = stocks.get(record["ticker"], {})
-        record["finai_verdict"] = stock.get("verdict")
-        record["finai_qualification"] = stock.get("qualification")
 
     # Fill dividend gaps keyed on "has no CASH_DIVIDEND" so a backfilled split or
     # merger does not mask a missing dividend.
@@ -173,8 +170,6 @@ def main():
         record = from_finai_stock(stock)
         if record["family"] != "CASH_DIVIDEND":
             continue  # non-dividend rows are only used for fully-uncovered tickers
-        record["finai_verdict"] = stock.get("verdict")
-        record["finai_qualification"] = stock.get("qualification")
         events.append(record)
         by_ticker[ticker].append(record)
     # Fully-uncovered tickers still get their FinAI record (e.g. a buyback).
@@ -183,11 +178,19 @@ def main():
         if stock is None:
             continue
         record = from_finai_stock(stock)
-        record["finai_verdict"] = stock.get("verdict")
-        record["finai_qualification"] = stock.get("qualification")
         events.append(record)
         by_ticker[ticker].append(record)
     still_missing = sorted(set(universe) - set(by_ticker))
+
+    # Supplier claims and their verdicts live separately from event answers: a
+    # verdict belongs to one claim/event version, not to every event of a ticker.
+    supplier_claims = {}
+    for ticker in sorted(set(universe)):
+        supplier_claims[ticker] = {
+            "fields": claims.get(ticker) or {},
+            "verdict": (stocks.get(ticker) or {}).get("verdict"),
+            "qualification": (stocks.get(ticker) or {}).get("qualification"),
+        }
 
     # Cross-check the latest sourced dividend per ticker against the FinAI claim.
     matches, mismatches, no_claim, different_period = [], [], [], []
@@ -210,14 +213,14 @@ def main():
         "as_of": date.today().isoformat(), "universe": len(universe),
         "covered_tickers": len(by_ticker), "missing_tickers": still_missing,
         "signoff": "pending_independent_review",
-        "source": ["teammate-holdings-history", "finai-jglo-stocks-and-claims"],
+        "source": ["teammate-holdings-history", "finai-jglo-stocks-and-claims", "research-backfill"],
         "family_counts": dict(family_counts),
+        "supplier_claims": supplier_claims,
         "alignment": {
             "latest_dividend_match": sorted(matches),
             "latest_dividend_mismatch": sorted(mismatches),
             "latest_dividend_different_period": sorted(different_period),
             "latest_dividend_no_comparable_claim": sorted(no_claim),
-            "finai_verdicts": dict(Counter(r["finai_verdict"] for r in events)),
         },
         "events": events,
     }
@@ -228,7 +231,7 @@ def main():
         print(f"still missing: {still_missing}")
     print("family_counts:", dict(family_counts))
     print(f"latest-dividend cross-check: match {len(matches)} / mismatch {len(mismatches)} / different-period {len(different_period)} / no-claim {len(no_claim)}")
-    print("finai verdicts:", dict(Counter(r["finai_verdict"] for r in events)))
+    print("supplier verdicts:", dict(Counter(v["verdict"] for v in supplier_claims.values())))
     if mismatches:
         print("mismatched tickers:", sorted(mismatches))
     if different_period:

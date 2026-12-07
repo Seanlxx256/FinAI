@@ -1,8 +1,8 @@
 # 46-stock corporate-action ground truth — signoff checklist
 
-- universe: 46  events: 60  signoff: pending_independent_review
-- A record is signed when an independent reviewer attests it against the cited source.
-- Confirmed-negative families still get a row: re-open one by supplying a counter-example.
+- universe: 46  events: 61  signed: 0  pending: 61
+- signoff records persist in `data/ground-truth-signoffs.json` (reviewer, time, original hash, note).
+- A family with no in-window candidate is NOT_CHECKED, not a confirmed negative.
 
 ## REGULAR_DIVIDEND (41)
 
@@ -50,21 +50,15 @@
 | ☐ | YUM | yum-div-2026-11-27 | announcement=2026-11-13 payment=2026-12-11 record=2026-11-27 | 0.75 USD | https://investors.yum.com/news-events/financial-releases/news-details/2026/Yum-Brands-Inc--Declares-Quarterly-Dividend-of-0-75-Per-Share-0bee54233/default.aspx |
 | ☐ | YUMC | yumc-div-2026-12-01 | announcement=2026-11-03 payment=2026-12-22 record=2026-12-01 | 0.29 USD | https://yumchinaholdingsinc.gcs-web.com/static-files/73f7551f-2a0d-436e-bc8a-6ca630d022bb#page=28 |
 
-## SPECIAL_DIVIDEND — CONFIRMED NEGATIVE
+## SPECIAL_DIVIDEND — NOT_CHECKED
 
-- searched 2024-2026 special dividends; occurrences (COST, W.R. Berkley, AES) are outside the 46
+- No in-window candidate yet; absence is unproven until the official
+  directory is checked per stock with recorded coverage.
 
-| ✓ | ticker | basis |
-|---|---|---|
-| ☐ | all 46 | searched, no occurrence in window |
+## RETURN_OF_CAPITAL — NOT_CHECKED
 
-## RETURN_OF_CAPITAL — CONFIRMED NEGATIVE
-
-- not observed among the 46 megacaps over the window
-
-| ✓ | ticker | basis |
-|---|---|---|
-| ☐ | all 46 | searched, no occurrence in window |
+- No in-window candidate yet; absence is unproven until the official
+  directory is checked per stock with recorded coverage.
 
 ## STOCK_SPLIT (8)
 
@@ -79,44 +73,33 @@
 | ☐ | NVDA | nvda-split-20240610 | announcement=2024-05-22 effective=2024-06-10 record=2024-06-06 | 10:1 | https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2025 |
 | ☐ | TSLA | tsla-split-20220824 |  |  | https://www.sec.gov/Archives/edgar/data/1318605/000156459022028207/tsla-ex991_6.htm |
 
-## REVERSE_STOCK_SPLIT — CONFIRMED NEGATIVE
+## REVERSE_STOCK_SPLIT — NOT_CHECKED
 
-- reverse splits are small-cap distress events (e.g. DuPont 1:3, outside the 46); the 46 are megacaps that split forward
+- No in-window candidate yet; absence is unproven until the official
+  directory is checked per stock with recorded coverage.
 
-| ✓ | ticker | basis |
-|---|---|---|
-| ☐ | all 46 | searched, no occurrence in window |
+## BONUS_ISSUE — NOT_CHECKED
 
-## BONUS_ISSUE — CONFIRMED NEGATIVE
+- No in-window candidate yet; absence is unproven until the official
+  directory is checked per stock with recorded coverage.
 
-- bonus shares are a non-US convention; absent from the 46
+## RIGHTS_ISSUE — NOT_CHECKED
 
-| ✓ | ticker | basis |
-|---|---|---|
-| ☐ | all 46 | searched, no occurrence in window |
+- No in-window candidate yet; absence is unproven until the official
+  directory is checked per stock with recorded coverage.
 
-## RIGHTS_ISSUE — CONFIRMED NEGATIVE
+## PARTIAL_BUYBACK — NOT_CHECKED
 
-- rights offerings are a non-US convention; absent from the 46 US megacaps
+- No in-window candidate yet; absence is unproven until the official
+  directory is checked per stock with recorded coverage.
 
-| ✓ | ticker | basis |
-|---|---|---|
-| ☐ | all 46 | searched, no occurrence in window |
-
-## PARTIAL_BUYBACK — CONFIRMED NEGATIVE
-
-- the 46 run open-market repurchases, not tender offers; no partial-tender observed
-
-| ✓ | ticker | basis |
-|---|---|---|
-| ☐ | all 46 | searched, no occurrence in window |
-
-## SPIN_OFF (2)
+## SPIN_OFF (3)
 
 | ✓ | ticker | event_id | dates | terms | source |
 |---|---|---|---|---|---|
-| ☐ | JNJ | jnj-spinoff-kenvue-20230504 | completion=2023-05-04 | JNJ->KVUE | https://www.sec.gov/Archives/edgar/data/1944048/000162828023027014/kvue-20230803.htm |
+| ☐ | JNJ | jnj-spinoff-kenvue-20230823 | completion=2023-08-23 | JNJ->KVUE | https://www.sec.gov/Archives/edgar/data/200406/000020040623000086/jnj-20230823.htm |
 | ☐ | MMM | mmm-spinoff-solventum-20240401 | completion=2024-04-01 | MMM->SOLV | https://investors.3m.com/financials/sec-filings/content/0001628280-24-014795/exhibit991-8xk.htm |
+| ☐ | WDC | wdc-spinoff-sandisk-20250224 | completion=2025-02-24 | WDC->SNDK | https://www.westerndigital.com/company/newsroom/press-releases/2025/2025-02-24-western-digital-completes-planned-company-separation |
 
 ## MERGER (7)
 
