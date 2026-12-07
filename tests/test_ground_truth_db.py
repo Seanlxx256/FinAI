@@ -2,10 +2,12 @@ import json
 import unittest
 from pathlib import Path
 
-from d2d.ground_truth_db import (bind_claim, connect, counts, coverage_state,
-                                 expected_verdict, import_event, import_events,
-                                 sign_coverage, sign_event, signoff_state,
-                                 what_happened)
+from d2d.ground_truth_db import (add_field_evidence, bind_claim, connect, counts,
+                                 coverage_state, create_benchmark_task,
+                                 expected_verdict, field_evidence_for,
+                                 freeze_release, import_event, import_events,
+                                 release_checksum, sign_coverage, sign_event,
+                                 signoff_state, what_happened)
 
 
 def _dividend(ticker="AAPL", **kw):
@@ -126,6 +128,29 @@ class GroundTruthDbTest(unittest.TestCase):
         self.assertEqual(expected_verdict(self.db, "vendor", "row1"), "VERIFIED")
         self.assertEqual(expected_verdict(self.db, "vendor", "row2"), "BLOCKED")
         self.assertIsNone(expected_verdict(self.db, "vendor", "row3"))
+
+    def test_field_evidence_is_pinned_and_idempotent(self):
+        rec = _dividend()
+        import_event(self.db, rec)
+        doc_id = f"doc:{rec['event_id']}"
+        add_field_evidence(self.db, rec["event_id"], 1, "amount_per_share", doc_id,
+                           [0, 4], "0.27", association="regular")
+        add_field_evidence(self.db, rec["event_id"], 1, "amount_per_share", doc_id,
+                           [0, 4], "0.27", association="regular")  # idempotent
+        rows = field_evidence_for(self.db, rec["event_id"])
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["field"], "amount_per_share")
+        self.assertEqual(rows[0]["quote"], "0.27")
+        self.assertEqual(rows[0]["association"], "regular")
+
+    def test_benchmark_freeze_is_reproducible(self):
+        create_benchmark_task(self.db, "t1", "give_text", {"ticker": "AAPL"},
+                              {"metrics": ["recall", "field_accuracy"]})
+        checksum = freeze_release(self.db, "t1", 1, [{"event_id": "e1", "version": 1}], ["doc:a"])
+        self.assertEqual(release_checksum(self.db, "t1", 1), checksum)
+        # Freezing the same content again is stable; different content differs.
+        other = freeze_release(self.db, "t1", 2, [{"event_id": "e2", "version": 1}], ["doc:b"])
+        self.assertNotEqual(checksum, other)
 
 
 if __name__ == "__main__":

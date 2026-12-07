@@ -71,7 +71,6 @@ CREATE TABLE IF NOT EXISTS documents (
 );
 
 CREATE TABLE IF NOT EXISTS field_evidence (
-    id INTEGER PRIMARY KEY,
     event_id TEXT NOT NULL,
     version INTEGER NOT NULL,
     field TEXT NOT NULL,
@@ -80,6 +79,7 @@ CREATE TABLE IF NOT EXISTS field_evidence (
     span_end INTEGER,
     quote TEXT,
     association TEXT,               -- which installment/row/component this field belongs to
+    PRIMARY KEY (event_id, version, field, doc_id),
     FOREIGN KEY (event_id, version) REFERENCES event_versions(event_id, version)
 );
 
@@ -432,3 +432,63 @@ def expected_verdict(db, source, source_event_id, claim_version=1):
         "WHERE source=? AND source_event_id=? AND claim_version=?",
         (source, source_event_id, claim_version)).fetchone()
     return row["expected_verdict"] if row else None
+
+
+def add_field_evidence(db, event_id, version, field, doc_id, span, quote, *, association=None):
+    """Pin one field to a document span/quote. Idempotent per (event, version, field)."""
+    if not isinstance(span, (list, tuple)) or len(span) != 2:
+        raise ValueError("span must be a [start, end] pair")
+    db.execute(
+        "INSERT OR IGNORE INTO field_evidence "
+        "(event_id, version, field, doc_id, span_start, span_end, quote, association) "
+        "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+        (event_id, version, field, doc_id, span[0], span[1], quote, association))
+    db.commit()
+
+
+def field_evidence_for(db, event_id, version=None):
+    """The field citations pinned for an event version."""
+    if version is None:
+        version = db.execute(
+            "SELECT max(version) AS v FROM event_versions WHERE event_id=?", (event_id,)).fetchone()["v"]
+    rows = db.execute(
+        "SELECT field, doc_id, span_start, span_end, quote, association "
+        "FROM field_evidence WHERE event_id=? AND version=? ORDER BY field",
+        (event_id, version)).fetchall()
+    return [dict(r) for r in rows]
+
+
+def create_benchmark_task(db, task_id, task_type, input, scoring_rules):
+    """Register a scoring task (give_text / give_ticker / t1_single_day)."""
+    if task_type not in ("give_text", "give_ticker", "t1_single_day"):
+        raise ValueError(f"unknown task type: {task_type}")
+    db.execute(
+        "INSERT OR REPLACE INTO benchmark_tasks (id, task_type, input, scoring_rules, frozen_at) "
+        "VALUES (?, ?, ?, ?, ?)",
+        (task_id, task_type, json.dumps(input, sort_keys=True, ensure_ascii=False),
+         json.dumps(scoring_rules, sort_keys=True, ensure_ascii=False), _now()))
+    db.commit()
+
+
+def freeze_release(db, task_id, release_version, reference_events, document_manifest):
+    """Freeze a reference release with a content checksum for reproducible scoring."""
+    checksum = hashlib.sha256(
+        json.dumps([task_id, release_version, reference_events, document_manifest],
+                   sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+    db.execute(
+        "INSERT OR REPLACE INTO benchmark_releases "
+        "(id, task_id, release_version, reference_events, document_manifest, checksum, frozen_at) "
+        "VALUES (?, ?, ?, ?, ?, ?, ?)",
+        (f"{task_id}:{release_version}", task_id, release_version,
+         json.dumps(reference_events, sort_keys=True, ensure_ascii=False),
+         json.dumps(document_manifest, sort_keys=True, ensure_ascii=False),
+         checksum, _now()))
+    db.commit()
+    return checksum
+
+
+def release_checksum(db, task_id, release_version):
+    row = db.execute(
+        "SELECT checksum FROM benchmark_releases WHERE task_id=? AND release_version=?",
+        (task_id, release_version)).fetchone()
+    return row["checksum"] if row else None
