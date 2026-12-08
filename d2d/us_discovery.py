@@ -327,6 +327,24 @@ def _candidate(doc):
     }
 
 
+def _stale_candidate(candidate, start):
+    """True when a candidate's extracted event dates predate the window start.
+
+    A press-release listing can carry a recent page date while quoting dividends
+    from years earlier; the page-date window check alone admits those as current.
+    A record/pay date before the window start is unambiguously stale.
+    """
+    for suggestion in candidate.get("field_suggestions", []):
+        if suggestion.get("field") not in ("record_date", "pay_date"):
+            continue
+        try:
+            if date.fromisoformat(suggestion["value"]) < start:
+                return True
+        except (ValueError, TypeError):
+            continue
+    return False
+
+
 def _select_dividend_filings(chosen, limit):
     recent = chosen[:limit]
     if len(chosen) <= limit or limit == 1:
@@ -438,6 +456,9 @@ def discover(fetcher, tickers, start, end, *, issuer_registry=None,
                           "publication_date_unresolved" if not doc.published_at else None)
                 if reason:
                     unresolved.append({"url":doc.url,"sha256":doc.sha256,"doc_id":doc.doc_id,"reason":reason})
+                elif _stale_candidate(candidate, start):
+                    unresolved.append({"url":doc.url,"sha256":doc.sha256,"doc_id":doc.doc_id,
+                                       "reason":"stale_event_dates"})
                 else:
                     candidates.append(candidate)
         rows = fetcher.recorder.attempts[ticker_attempt_start:]

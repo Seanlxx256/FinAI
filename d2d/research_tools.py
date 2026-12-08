@@ -18,7 +18,7 @@ from .snapshots import pinned_pair
 from .sources.issuer import link_date
 from .sources.sec import SecAdapter
 from .transport import source_opener
-from .us_discovery import _candidate, _issuer_publication
+from .us_discovery import _candidate, _issuer_publication, _stale_candidate
 
 TYPES={"read_release","search_archive","search_feed","search_sitemap","search_site"}
 _NEWS=re.compile(r"\b(?:news(?:room)?|press releases?|financial releases?|media releases?|financial reports?|financial results|investor relations|quarterly results|earnings)\b",re.I)
@@ -737,7 +737,7 @@ def execute(spec,home,fetcher,start,end):
         if not cand:
             obs['outcome']='no_dividend_evidence';return obs
     reason=('different_security_class' if preferred_headline(doc) else (basis or 'publication_date_unresolved') if not day
-            else 'outside_disclosure_window' if not start<=day<=end else None)
+            else 'outside_disclosure_window' if not start<=day<=end else 'stale_event_dates' if _stale_candidate(cand,start) else None)
     if reason:
         obs.update(outcome=reason,lead=dict(url=url,sha256=doc.sha256,doc_id=doc.doc_id,reason=reason))
     else:
