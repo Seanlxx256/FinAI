@@ -246,6 +246,61 @@ def choose(menu, task, model, timeout):
 def _write(db, action_name, **values):
     with db:batch_audit.append(db,action_name,**values)
 
+def _critic_reread(db, row, cache, start, end, model, budget):
+    """The model reviews the whole state and reads documents the rules left empty.
+
+    The rules-first loop only reaches the model through a narrow menu. This pass
+    is different: when the rules produced no candidate but documents were read,
+    the model reads those documents directly. It is the critic the rules cannot
+    be, not a second extractor on the same document.
+    """
+    if model is None or row.get('candidates'):
+        return 0
+    from .research_resolution import pinned_text, semantic_check
+    seen = set()
+    added = 0
+    for attempt in row.get('attempts', []):
+        if added >= budget.get('critic_reads', 2):
+            break
+        if attempt.get('outcome') not in ('OK', 'CACHED'):
+            continue
+        url, sha = attempt.get('url'), attempt.get('sha256')
+        if not url or not sha or (url, sha) in seen:
+            continue
+        seen.add((url, sha))
+        try:
+            text = pinned_text(cache, url, sha)
+        except (OSError, TypeError, ValueError, KeyError):
+            continue
+        if not text:
+            continue
+        candidate = {'url': url, 'sha256': sha,
+                     'publication_date': attempt.get('published') or ''}
+        try:
+            read = semantic_check(model, row['ticker'], url, candidate, text)
+        except (ValueError, TypeError, KeyError):
+            continue
+        terms = read.get('proposed_terms') or {}
+        if read.get('status') != 'grounded_proposal' or 'distribution_amount' not in terms:
+            _write(db, 'critic_read', url=url, outcome=read.get('status', 'rejected'))
+            continue
+        row.setdefault('candidates', []).append({
+            'status': 'needs_event_review', 'doc_id': attempt.get('doc_id'),
+            'source_type': attempt.get('source_type') or 'ISSUER',
+            'url': url, 'sha256': sha, 'accession': attempt.get('accession'),
+            'publication_date': attempt.get('published') or '',
+            'fetched_at': attempt.get('fetched_at') or '',
+            'event_type_hint': 'CASH_DISTRIBUTION',
+            'event_flags': ['MODEL_CRITIC_READ'], 'competing_components': [],
+            'field_suggestions': [
+                {'field': field, 'value': detail.get('value'), 'quote': detail.get('quote'),
+                 'span': detail.get('span'), 'extractor': 'model_critic_v1'}
+                for field, detail in terms.items()],
+        })
+        added += 1
+        _write(db, 'critic_read', url=url, outcome='candidate_added')
+    return added
+
 def _apply(row,entries,case_id,stop,head,before):
     existing={(c['url'],c['sha256']) for c in row['candidates']}
     leads={(c['url'],c['sha256'],c['reason']) for c in row.get('review_leads',[])}
@@ -358,6 +413,14 @@ def investigate(report, *, entry, fetchers, db_path, mode='agent', model=None,li
         if resume or not entries or entries[-1]['action']!='case_stopped':
             _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetcher,publisher_fetcher,web_fetcher,archives,
                   evidence_cache,planning_trigger,issuer_fetcher_factory,web_model,sibling_fetcher_factory,sec_fetcher,identity_fetcher)
+            # The rules finished. Let the model review the whole state: if the
+            # rules produced nothing but documents were read, the model reads
+            # them directly instead of only choosing from a rules-made menu.
+            if mode == 'agent' and model is not None:
+                critic_cache = evidence_cache if evidence_cache is not None else \
+                    (next(iter(fetchers.values())).cache_dir if fetchers else None)
+                if critic_cache is not None:
+                    _critic_reread(db, row, critic_cache, start, end, model, budget)
         audit=batch_audit.read(db);entries=audit['entries'];stop=entries[-1]['reason']
         row=_apply(row,entries,case_id,stop,audit['head'],before)
     return {**report,'securities':[row],'candidate_count':len(row['candidates'])}
