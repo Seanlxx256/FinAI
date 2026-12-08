@@ -164,6 +164,35 @@ class _ArchiveNavigation(HTMLParser):
                 self.link_days.setdefault(link, set()).update(days)
 
 
+_ARCHIVED_PAGE_DATE_RX = re.compile(
+    r"(?:January|February|March|April|May|June|July|August|September|October|November|December)"
+    r"\s+\d{1,2},\s+20\d\d")
+
+
+def _archived_document(href, start, end):
+    """An archived release as a SourceDocument, for the article-fetch fallback."""
+    from .wayback import lookup, text
+    snapshot = lookup(href, start.isoformat())
+    if not snapshot:
+        return None
+    archived = text(snapshot["url"])
+    if not archived or not (archived.get("text") or "").strip():
+        return None
+    from .model import SourceDocument
+    from .textutil import parse_date
+    published = None
+    match = _ARCHIVED_PAGE_DATE_RX.search(archived["text"])
+    if match:
+        day = parse_date(match.group(0))
+        if day and start <= day <= end:
+            published = day.isoformat()
+    return SourceDocument(
+        doc_id=SourceDocument.make_id(href, archived["text"].encode()),
+        url=href, source_type=SourceType.ISSUER, fetched_at="",
+        http_status=200, ok=True, sha256=archived["sha256"], snapshot_path="",
+        published_at=published, text=archived["text"], content_quality="ok", error="")
+
+
 _ARCHIVE_URL_RX = re.compile(r"^https?://web\.archive\.org/web/\d+(?:[a-z]{2}_)?/(https?://.+)$", re.I)
 
 
@@ -348,10 +377,19 @@ def _links(fetcher, entry, start, end, limit, *, max_pages=3, approved_live=Fals
     for (_, _, _, href), label in ranked[:limit]:
         doc = fetcher.fetch(href, source_type=SourceType.ISSUER, step="official_ir_announcement", title=label)
         if not doc.ok or not doc.snapshot_path or doc.content_quality not in ("", "ok"):
-            result.setdefault("unresolved_articles",[]).append({"url":href,"sha256":doc.sha256,
-                        "reason":doc.error or doc.content_quality or "missing_article_bytes"})
-            continue
-        day, basis = _issuer_publication(Path(doc.snapshot_path).read_bytes(), href)
+            # The issuer's own release may still be readable from the archive.
+            archived = _archived_document(href, start, end)
+            if archived is None:
+                result.setdefault("unresolved_articles",[]).append({"url":href,"sha256":doc.sha256,
+                            "reason":doc.error or doc.content_quality or "missing_article_bytes"})
+                continue
+            doc = archived
+            result.setdefault("archived_articles",[]).append({"url":href,"sha256":doc.sha256})
+        if doc.snapshot_path:
+            day, basis = _issuer_publication(Path(doc.snapshot_path).read_bytes(), href)
+        else:
+            from datetime import date as _date
+            day, basis = (_date.fromisoformat(doc.published_at) if doc.published_at else None), "archived_page_date"
         corroborators = feed_dates.get(href,set()) | listing_dates.get(href,set())
         conflict = basis if not day else None
         if len(corroborators)>1 or (day and corroborators and corroborators!={day}):

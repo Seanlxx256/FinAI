@@ -710,7 +710,11 @@ def _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetc
         if (add_sibling_fetcher is None or cache is None or obs['outcome']!='publisher_links'
                 or not obs.get('sha256') or urlsplit(obs['url']).netloc not in original_hosts):
             return
-        body, _, _ = pinned_pair(cache,obs['url'],obs['sha256'])
+        try:
+            body, _, _ = pinned_pair(cache,obs['url'],obs['sha256'])
+        except OSError:
+            # An archived page has no live snapshot on disk to link from.
+            return
         for host, home in linked_news_sites(body,obs['url']).items():
             if host in sources:
                 continue

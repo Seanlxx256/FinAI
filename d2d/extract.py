@@ -598,7 +598,12 @@ def extract_from_document(doc, anchor: dict | None = None,
     if {"distribution_amount", "record_date", "pay_date"}.issubset(have):
         return out
     from .content.decode import snapshot_markup
-    raw = snapshot_markup(doc)
+    # A synthetic document (e.g. one rebuilt from the archive) has no snapshot
+    # on disk; the sentence extraction above is all it can offer.
+    try:
+        raw = snapshot_markup(doc)
+    except OSError:
+        return out
     if not raw:
         return out
     for e in extract_dividend_table(raw, doc.text, anchor):
