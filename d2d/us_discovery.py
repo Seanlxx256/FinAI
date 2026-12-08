@@ -234,7 +234,7 @@ def _archived_home_markup(home, start, max_drift_days=120):
     return None
 
 
-def _links(fetcher, entry, start, end, limit, *, max_pages=3, approved_live=False):
+def _links(fetcher, entry, start, end, limit, *, max_pages=3, approved_live=False, announcement=None):
     """Use separate bounded budgets for archive pages and article reads."""
     result = {"scope":"configured issuer archive and same-host articles", "complete":False,
               "archive_pages":[], "archive_stop":None}
@@ -335,6 +335,20 @@ def _links(fetcher, entry, start, end, limit, *, max_pages=3, approved_live=Fals
                 rank=(False,-score,-pub.toordinal(),href)
                 if href not in links or rank<links[href][0]:links[href]=(rank,title)
                 same_host.add(href);ranked_urls.add(href)
+    # The task supplies the announcement date, and many issuers put it in the
+    # article URL, so the archive index can name the release directly instead of
+    # hoping a home-page capture predates it.
+    if announcement:
+        from .wayback import cdx
+        _host = urlsplit(home).netloc
+        for _url in cdx(f"https://{_host}/{announcement}*", limit=20):
+            if _url in links or _url in visited or _url in navigation:
+                continue
+            if legal(home, _url) != _url:
+                continue
+            links[_url] = ((True, 0, 0, _url), "archived dated article")
+            ranked_urls.add(_url)
+            same_host.add(_url)
     ranked = sorted((rank, label) for href,(rank,label) in links.items() if href not in navigation | visited | set(alternate_feeds))
     # A release-shaped path (news-details / a dated article URL) is the page that
     # announces a dividend; navigation pages are not. Re-order stably after the
@@ -552,7 +566,7 @@ def _select_dividend_filings(chosen, limit):
     return [pair for pair in chosen if pair[1]['accessionNumber'] in accessions]
 
 
-def discover(fetcher, tickers, start, end, *, issuer_registry=None,
+def discover(fetcher, tickers, start, end, *, announcement=None, issuer_registry=None,
              max_filings=10, max_docs=3, max_ir_links=5, sec_adapter=None, ir_fetcher=None, registered_ciks=None, max_archive_pages=0,
              max_ir_pages=3):
     if start > end:
@@ -647,6 +661,7 @@ def discover(fetcher, tickers, start, end, *, issuer_registry=None,
                     'unselected_filings': max(0, len(chosen)-max_filings),
                 }
         ir_docs, ir = _links(ir_fetcher or fetcher, registry.get(ticker, {}), start, end, max_ir_links,
+                             announcement=announcement,
                              max_pages=max_ir_pages, approved_live=ir_fetcher is not None)
         unique_docs = {doc.doc_id: doc for doc in docs + ir_docs if doc.doc_id}
         candidates, unresolved = [], []
