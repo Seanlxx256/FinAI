@@ -16,6 +16,7 @@ import urllib.error
 import urllib.parse
 import time
 import urllib.request
+from pathlib import Path
 
 USER_AGENT = "FinAI corporate-action research (research@finai.example)"
 CA_BUNDLE = "/etc/ssl/cert.pem"
@@ -53,6 +54,33 @@ def lookup(url: str, timestamp: str = "", timeout: float = 20.0):
 
 
 _CDX_CACHE: dict = {}
+_CDX_PATH = Path(__file__).resolve().parents[1] / "data" / "wayback-cdx.json"
+_CDX_LOADED = False
+
+
+def _load_cdx_cache():
+    """A pre-warmed on-disk cache: the live API is rate-limited per IP, so the
+    index is queried offline and re-used at run time."""
+    global _CDX_LOADED
+    if _CDX_LOADED:
+        return
+    _CDX_LOADED = True
+    try:
+        for key, value in json.loads(_CDX_PATH.read_text()).items():
+            _prefix, _, _limit = key.rpartition("|")
+            try:
+                _CDX_CACHE[(_prefix, int(_limit))] = list(value)
+            except (TypeError, ValueError):
+                continue
+    except (OSError, ValueError):
+        pass
+
+
+def save_cdx_cache():
+    _CDX_PATH.parent.mkdir(parents=True, exist_ok=True)
+    _CDX_PATH.write_text(json.dumps({f"{prefix}|{limit}": urls
+                                     for (prefix, limit), urls in _CDX_CACHE.items()},
+                                    indent=1, sort_keys=True))
 
 
 def cdx(prefix: str, limit: int = 40, timeout: float = 25.0):
@@ -61,6 +89,7 @@ def cdx(prefix: str, limit: int = 40, timeout: float = 25.0):
     The run knows the task's announcement date, so the issuer's dated article
     URLs for that day can be looked up directly instead of guessing the slug.
     """
+    _load_cdx_cache()
     cache_key = (prefix, limit)
     if cache_key in _CDX_CACHE:
         return _CDX_CACHE[cache_key]
