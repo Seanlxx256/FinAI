@@ -908,6 +908,19 @@ def _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetc
         advance_origin(obs)
         add_linked_sites(obs)
         if candidate:=obs.get('candidate'):
+            # Only primary sources answer: SEC filings and the issuer's own host.
+            # A press wire or an article is recorded as a rejected lead, never a
+            # candidate, because the official source carries the same fact.
+            from .source_tier import source_tier
+            _tier = candidate.get('source_tier')
+            if _tier is None:
+                _tier = source_tier(candidate.get('url') or '', set(sources.keys()))
+                candidate['source_tier'] = _tier
+            if _tier != 1:
+                _write(db, 'non_primary_rejected', step=step, source_tier=_tier,
+                       url=candidate.get('url'))
+                candidate = None
+        if candidate:
             # The rules' fields are hints. The model confirms or replaces them,
             # then the grounding veto in semantic_check still applies.
             candidate, review_state = _review_hints(model, row['ticker'], candidate,
