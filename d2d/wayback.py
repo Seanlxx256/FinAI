@@ -83,7 +83,7 @@ def save_cdx_cache():
                                     indent=1, sort_keys=True))
 
 
-def cdx(prefix: str, limit: int = 40, timeout: float = 25.0):
+def cdx(prefix: str, limit: int = 40, timeout: float = 25.0, url_filter: str = ""):
     """URLs archived under a prefix (e.g. https://host/2026-09-10*).
 
     The run knows the task's announcement date, so the issuer's dated article
@@ -95,15 +95,16 @@ def cdx(prefix: str, limit: int = 40, timeout: float = 25.0):
         return _CDX_CACHE[cache_key]
     api = ("http://web.archive.org/cdx/search/cdx?url="
            + urllib.parse.quote(prefix, safe="*/:?=&")
-           + f"&output=json&limit={limit}&collapse=urlkey&filter=statuscode:200")
+           + f"&output=json&limit={limit}&collapse=urlkey&filter=statuscode:200"
+           + (f"&filter=original:{urllib.parse.quote(url_filter, safe='.*?^$()[]{}|\\+')}" if url_filter else ""))
     rows = None
-    for attempt in range(3):
+    for attempt in range(4):
         try:
             rows = json.loads(_get(api, timeout=timeout))
             break
         except (OSError, ValueError, urllib.error.HTTPError):
             rows = None
-            time.sleep(4.0 * (attempt + 1))
+            time.sleep(8.0 * (attempt + 1))
     if rows is None or not isinstance(rows, list) or len(rows) < 2:
         # Do not cache a throttled empty answer; a later query may succeed.
         return []
