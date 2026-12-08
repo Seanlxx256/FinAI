@@ -458,6 +458,15 @@ def discover(fetcher, tickers, start, end, *, issuer_registry=None,
                                 older_index_not_examined=bool(sub.get("filings", {}).get("files")),
                                 start_precedes_recent=oldest is None or start < oldest,
                                 budget_limited=len(chosen) > max_filings, max_documents_per_filing=max_docs)
+                selected = {f['accessionNumber'] for _, f in _select_dividend_filings(chosen, max_filings)}
+                # Give the research agent the filing list, not only its size: the
+                # item codes are what tell a dividend declaration (8.01) apart
+                # from an earnings release (2.02).
+                coverage['filings'] = [
+                    {'filed': day.isoformat(), 'form': filing.get('form'),
+                     'items': (filing.get('items') or '').strip(), 'accession': filing['accessionNumber'],
+                     'selected': filing['accessionNumber'] in selected}
+                    for day, filing in chosen][:20]
                 for _, filing in _select_dividend_filings(chosen, max_filings):
                     docs.extend(sec.filing_documents(cik, filing, exhibits=True, max_docs=max_docs))
                 sec_attempts = fetcher.recorder.attempts[ticker_attempt_start:]
