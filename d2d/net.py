@@ -33,8 +33,10 @@ from .textutil import html_to_text
 from .transport import source_opener
 from . import snapshots
 
-# Operators can supply the contact required for live source access.
-USER_AGENT = os.environ.get("CA_EVIDENCE_HTTP_USER_AGENT", "CA-Evidence-Research/0.1")
+# Operators can supply the contact required for live source access. The
+# placeholder below satisfies SEC's declared-User-Agent requirement; replace
+# with a real contact address before production.
+USER_AGENT = os.environ.get("CA_EVIDENCE_HTTP_USER_AGENT", "CA-Evidence-Research/0.1 (research@finai.example)")
 
 # Conservative per-host budgets. SEC publishes a 10 req/s ceiling; we stay well
 # below it so concurrent workers cannot collectively exceed the limit.

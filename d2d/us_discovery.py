@@ -295,6 +295,9 @@ def _links(fetcher, entry, start, end, limit, *, max_pages=3, approved_live=Fals
             doc.published_at = day.isoformat()
         elif re.search(r"(?:historical[^/]*dividend|dividend[-_/]history)",urlsplit(href).path,re.I):
             result.setdefault("background_pages", []).append({"url":href, "sha256":doc.sha256})
+            # A dividend-history table/registry is evidence, not just background:
+            # promote the window-dated row to a candidate document.
+            docs.append(doc)
             continue
         docs.append(doc)
     result.update(status="examined", ranked_links=len(ranked_urls), same_host_links=len(same_host),
@@ -426,6 +429,9 @@ def discover(fetcher, tickers, start, end, *, issuer_registry=None,
         candidates, unresolved = [], []
         for doc in unique_docs.values():
             candidate = _candidate(doc)
+            if not candidate:
+                from .research_tools import _table_candidate
+                candidate = _table_candidate(doc, start, end)
             if candidate:
                 reason = ("issuer_identity_conflict" if coverage.get("status") in ("registered_identity_mismatch","registered_ticker_mismatch") else
                           "different_security_class" if preferred_headline(doc) else

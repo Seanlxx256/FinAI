@@ -349,7 +349,56 @@ def reproduce_dividend_registry(cache, ref):
     return registry_rows(inflate(body,max_bytes=2_000_000)[0])
 
 
-def execute_dividend_registry(spec, home, fetcher):
+def _registry_candidate(doc, rows, start, end):
+    """A candidate from the xlsx/registry row dated inside the window."""
+    from datetime import date
+    window_row, best_day = None, None
+    for row in rows:
+        identity = row.get("identity", {})
+        for key in ("announcement", "record_date"):
+            value = identity.get(key)
+            if not value:
+                continue
+            try:
+                day = date.fromisoformat(value)
+            except ValueError:
+                continue
+            if start <= day <= end and (best_day is None or day > best_day):
+                best_day, window_row = day, row
+            break
+    if window_row is None:
+        return None
+    identity = window_row["identity"]
+    suggestions = []
+    for src, dst in (("amount", "distribution_amount"), ("record_date", "record_date"),
+                     ("pay_date", "pay_date")):
+        if identity.get(src):
+            cell = window_row.get("cells", {}).get(src, {})
+            suggestions.append({"field": dst, "value": identity[src],
+                                "quote": cell.get("value") or identity[src],
+                                "span": [], "extractor": "registry_v2"})
+    for currency in window_row.get("currencies", []):
+        suggestions.append({"field": "currency", "value": currency, "quote": currency,
+                            "span": [], "extractor": "registry_v2"})
+        break
+    return {
+        "status": "needs_event_review",
+        "doc_id": doc.doc_id, "source_type": doc.source_type.value,
+        "url": doc.url, "sha256": doc.sha256, "accession": doc.accession or None,
+        "publication_date": identity.get("announcement") or identity.get("record_date"),
+        "fetched_at": doc.fetched_at,
+        "event_type_hint": "CASH_DISTRIBUTION", "event_flags": ["DIVIDEND_REGISTRY"],
+        "competing_components": [
+            {"quote": "", "span": [], "amount": r["identity"].get("amount"),
+             "dates": {k: r["identity"][k] for k in ("record_date", "pay_date", "ex_date")
+                       if k in r["identity"]}}
+            for r in rows if r.get("identity", {}).get("amount")
+        ],
+        "field_suggestions": suggestions,
+    }
+
+
+def execute_dividend_registry(spec, home, fetcher, start=None, end=None):
     parent, sha, url = spec['registry_parent'],spec['origin'],spec['url']
     if legal(home,parent)!=parent:
         raise ValueError('registry referring page is outside the issuer scope')
@@ -367,6 +416,8 @@ def execute_dividend_registry(spec, home, fetcher):
             obs['registry_parse_error'] = str(exc)
         else:
             obs.update(outcome='issuer_dividend_registry',dividend_registry=ref,registry_rows=len(rows))
+            if start is not None and end is not None and (cand := _registry_candidate(doc, rows, start, end)):
+                obs.update(candidate=cand)
     return obs
 
 
@@ -561,6 +612,74 @@ def initial_options(row,home,start,end,cache,fetcher):
         except (OSError,ValueError,TypeError):continue
     return ranked(items)
 
+def _table_candidate(doc, start, end):
+    """A candidate built from the dividend-history row dated inside the window.
+
+    The grid lists many quarters, so ``extract_dividend_table`` cannot select one
+    without an anchor. Pick the row by its declaration/record date and expose all
+    rows as competing components for downstream review.
+    """
+    from .content.decode import snapshot_markup
+    from .content.tables import extract_tables
+    from .dividend_tables import dividend_table_rows
+    from .embedded import recover_html
+    from .textutil import html_to_text
+    raw = snapshot_markup(doc)
+    if not raw:
+        return None
+    text = doc.text
+    rows = list(dividend_table_rows(text, extract_tables(raw, text)))
+    if not rows:
+        # JS-rendered page: recover the table from the embedded JSON payload and
+        # run the same table parser over the recovered markup.
+        rec_html = recover_html(raw)
+        if rec_html:
+            text = html_to_text(rec_html)
+            rows = list(dividend_table_rows(text, extract_tables(rec_html, text)))
+    if not rows:
+        return None
+    # The current dividend is the most recently declared row inside the window,
+    # not the first grid row (grids may be sorted ascending).
+    window_row, best_day = None, None
+    for row in rows:
+        decl = (row["fields"].get("declaration_date") or {}).get("value")
+        record = (row["fields"].get("record_date") or {}).get("value")
+        day = decl or record
+        if day is not None and start <= day <= end and (best_day is None or day > best_day):
+            best_day, window_row = day, row
+    if window_row is None:
+        return None
+    fields = window_row["fields"]
+    decl = (fields.get("declaration_date") or {}).get("value")
+    record = (fields.get("record_date") or {}).get("value")
+    # Let downstream date-window checks see the row's date even though the page
+    # itself carries no publication date.
+    doc.published_at = (decl or record).isoformat()
+    suggestions = [
+        {"field": key, "value": str(field["value"]),
+         "quote": field.get("raw") or window_row["quote"], "span": list(window_row["span"]),
+         "extractor": "table_amount_v2" if key == "distribution_amount" else "table_date_v2"}
+        for key, field in fields.items()
+        if key in ("distribution_amount", "record_date", "pay_date", "currency")
+    ]
+    return {
+        "status": "needs_event_review",
+        "doc_id": doc.doc_id, "source_type": doc.source_type.value,
+        "url": doc.url, "sha256": doc.sha256, "accession": doc.accession or None,
+        "publication_date": (decl or record).isoformat(),
+        "fetched_at": doc.fetched_at,
+        "event_type_hint": "CASH_DISTRIBUTION", "event_flags": ["DIVIDEND_TABLE"],
+        "competing_components": [
+            {"quote": r["quote"], "span": r["span"],
+             "amount": str(r["fields"]["distribution_amount"]["value"]),
+             "dates": {k: f["value"].isoformat() for k, f in r["fields"].items()
+                       if k in ("record_date", "pay_date", "ex_date")}}
+            for r in rows if "distribution_amount" in r["fields"]
+        ],
+        "field_suggestions": suggestions,
+    }
+
+
 def execute(spec,home,fetcher,start,end):
     url=spec['url'];kind=spec['tool']
     if kind not in TYPES or legal(home,url)!=url:raise ValueError("out-of-scope tool action")
@@ -592,6 +711,10 @@ def execute(spec,home,fetcher,start,end):
             ref=dict(url=url,sha256=doc.sha256,format='html_table')
             if rows:=reproduce_dividend_registry(fetcher.cache_dir,ref):
                 obs.update(dividend_registry=ref,registry_rows=len(rows))
+            # The dividend-history table itself is evidence, not just navigation:
+            # promote the window-dated row to a candidate.
+            if doc.content_quality in ('', 'ok') and (cand := _table_candidate(doc, start, end)):
+                obs.update(outcome='official_candidate', candidate=cand)
         return obs
     if doc.content_quality in ('js_shell', 'template_shell'):
         obs['options'] = article_copy_options(raw,url,home,spec['label'],doc.sha256,start,end)
