@@ -515,7 +515,11 @@ def investigate(report, *, entry, fetchers, db_path, mode='agent', model=None,li
                 fetchers[host] = issuer_fetcher_factory(host)
             added_origins[host] = proof
     definition=dict(ticker=row['ticker'],window=[str(start),str(end)],scope='US common-stock dividend disclosures',
-                    input_sha256=batch_audit.digest(row),origins=sources,budget=budget,
+                    input_sha256=batch_audit.digest(row),origins=sources,
+                    # The wall-clock allowance is a scheduling detail, not part of the
+                    # case identity: a continuation round runs on whatever time is
+                    # left and must resume the same journal.
+                    budget={key: value for key, value in budget.items() if key != 'max_seconds'},
                     policy=mode,planning_trigger=planning_trigger,search_index='gdelt' if index_fetcher else None,
                     model_id=getattr(model,'model_id',None),implementation=fingerprint(),
                     publisher_archive=_PUBLISHER_HOME if publisher_fetcher else None,archives=archives)
