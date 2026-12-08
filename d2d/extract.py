@@ -134,7 +134,10 @@ AMOUNT_RX_LOOSE = re.compile(
     r"(?:cash\s+)?dividend\s+of\s+(?P<cur>US\$|USD\s?|C\$|CAD\s?|\$)?\s*"
     r"(?P<amt>\d*\.\d+|\d+(?:\.\d+)?)", re.I)
 
-PAY_RX = re.compile(r"(?:payable|paid)\s+(?:on\s+|to\s+shareholders\s+on\s+)?(?P<d>" + DATE_FRAG + r")", re.I)
+PAY_RX = re.compile(r"(?:payable|paid)\s+"
+                     # "payable on or about January 8, 2027" is common (HPE).
+                     r"(?:(?:on|before)(?:\s+or\s+(?:about|before|approximately|thereabouts?))?\s+"
+                     r"|to\s+shareholders\s+on\s+)?(?P<d>" + DATE_FRAG + r")", re.I)
 PAY_RX2 = re.compile(r"payment\s+date\s+(?:of\s+|is\s+|will\s+be\s+)?(?P<d>" + DATE_FRAG + r")", re.I)
 
 RECORD_RX = re.compile(
