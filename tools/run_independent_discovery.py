@@ -308,9 +308,8 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
             if _announcement:
                 for _security in result.get('securities', []):
                     for _candidate in _security.get('candidates', []):
-                        _suggestions = _candidate.get('field_suggestions') or []
-                        if any(s.get('field') == 'announcement_date' for s in _suggestions):
-                            continue
+                        _suggestions = [s for s in (_candidate.get('field_suggestions') or [])
+                                        if s.get('field') != 'announcement_date']
                         _suggestions.append({'field': 'announcement_date', 'value': str(_announcement),
                                              'quote': '', 'span': [],
                                              'extractor': 'task_announcement_date_v1'})
