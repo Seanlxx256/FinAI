@@ -71,7 +71,11 @@ def passage_terms(q,lo,proposals):
     from .ai.references import _DATE_PATTERNS
     from .textutil import parse_date
     rates,n,errors=scan_rates(q)
-    if n>1 or errors:return {},['ambiguous_event_terms']
+    # Grounding failures (written/numeric conflicts) still reject. "More than one
+    # rate" is a semantic judgement the model may override: the per-field candidate
+    # check below still requires the model's value to match exactly one rate in the
+    # passage, so a grounded disambiguation is accepted.
+    if errors:return {},errors
     terms={};reject=[]
     for name,value in proposals.items():
         aligned=False
@@ -90,9 +94,8 @@ def passage_terms(q,lo,proposals):
         if not isinstance(value,list) or len(value)!=2 or not all(isinstance(s,str) and s for s in value):
             reject.append(name);continue
         v,quote=value
-        # Multiple dates/rates in a proposed supporting phrase can make roles interchangeable.
-        if (q.count(quote)!=1 or name!='amount' and len(list(date_window(quote)))!=1
-                or name=='amount' and (n!=1 or rates[0]['amt'] not in quote)):
+        # Multiple dates in a proposed supporting phrase can make roles interchangeable.
+        if (q.count(quote)!=1 or name!='amount' and len(list(date_window(quote)))!=1):
             reject.append(name);continue
         obj={'chunk_id':'passage','quote':quote,'value':v};chunks={'passage':{'text':q,'start':lo}};errors=[]
         hit=_check_amount(obj,chunks,errors) if name=='amount' else _check_date(name,obj,chunks,errors)

@@ -327,6 +327,51 @@ def _candidate(doc):
     }
 
 
+def _installment_candidates(doc):
+    """A document announcing one dividend paid in several installments -> one candidate each.
+
+    The total ("$2.00 per share payable in two installments of $1.00") is not the
+    event amount; each installment with its own record/pay date is a separate event.
+    """
+    if not doc.ok or doc.content_quality not in ("", "ok"):
+        return []
+    from .extract import extract_installments
+    installments = extract_installments(doc.text or "")
+    if len(installments) < 2:
+        return []
+    base = {"status": "needs_event_review", "doc_id": doc.doc_id,
+            "source_type": doc.source_type.value, "url": doc.url, "sha256": doc.sha256,
+            "accession": doc.accession or None, "publication_date": doc.published_at,
+            "fetched_at": doc.fetched_at, "event_type_hint": "CASH_DISTRIBUTION",
+            "event_flags": ["MULTI_INSTALLMENT"], "competing_components": []}
+    return [{**base, "field_suggestions": [
+        {"field": "distribution_amount", "value": inst["amount"], "quote": "", "span": [],
+         "extractor": "installment_v1"},
+        {"field": "record_date", "value": inst["record_date"], "quote": "", "span": [],
+         "extractor": "installment_v1"},
+        {"field": "pay_date", "value": inst["pay_date"], "quote": "", "span": [],
+         "extractor": "installment_v1"},
+    ]} for inst in installments]
+
+
+def _stale_candidate(candidate, start):
+    """True when a candidate's extracted event dates predate the window start.
+
+    A press-release listing can carry a recent page date while quoting dividends
+    from years earlier; the page-date window check alone admits those as current.
+    A record/pay date before the window start is unambiguously stale.
+    """
+    for suggestion in candidate.get("field_suggestions", []):
+        if suggestion.get("field") not in ("record_date", "pay_date"):
+            continue
+        try:
+            if date.fromisoformat(suggestion["value"]) < start:
+                return True
+        except (ValueError, TypeError):
+            continue
+    return False
+
+
 def _select_dividend_filings(chosen, limit):
     recent = chosen[:limit]
     if len(chosen) <= limit or limit == 1:
@@ -428,16 +473,22 @@ def discover(fetcher, tickers, start, end, *, issuer_registry=None,
         unique_docs = {doc.doc_id: doc for doc in docs + ir_docs if doc.doc_id}
         candidates, unresolved = [], []
         for doc in unique_docs.values():
-            candidate = _candidate(doc)
-            if not candidate:
-                from .research_tools import _table_candidate
-                candidate = _table_candidate(doc, start, end)
-            if candidate:
+            doc_candidates = _installment_candidates(doc)
+            if not doc_candidates:
+                candidate = _candidate(doc)
+                if not candidate:
+                    from .research_tools import _table_candidate
+                    candidate = _table_candidate(doc, start, end)
+                doc_candidates = [candidate] if candidate else []
+            for candidate in doc_candidates:
                 reason = ("issuer_identity_conflict" if coverage.get("status") in ("registered_identity_mismatch","registered_ticker_mismatch") else
                           "different_security_class" if preferred_headline(doc) else
                           "publication_date_unresolved" if not doc.published_at else None)
                 if reason:
                     unresolved.append({"url":doc.url,"sha256":doc.sha256,"doc_id":doc.doc_id,"reason":reason})
+                elif _stale_candidate(candidate, start):
+                    unresolved.append({"url":doc.url,"sha256":doc.sha256,"doc_id":doc.doc_id,
+                                       "reason":"stale_event_dates"})
                 else:
                     candidates.append(candidate)
         rows = fetcher.recorder.attempts[ticker_attempt_start:]

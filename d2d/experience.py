@@ -83,3 +83,69 @@ def proposals(trace,caches,*,minimum=2):
 
 def command(args):
     print(json.dumps(proposals(json.loads(args.trace.read_bytes()),args.cache,minimum=args.minimum),indent=2))
+
+
+_AMOUNT_TOKEN = r"(?P<amt>\d*\.\d+|\d+(?:\.\d+)?)"
+_CUR_TOKEN = r"(?P<cur>US\$|USD\s?|C\$|CAD\s?|\$)?\s*"
+_DATE_TOKEN = r"(?P<d>[A-Z][a-z]+\.?\s+\d{1,2},?\s+\d{4}|\d{4}-\d{2}-\d{2})"
+
+
+def _phrase(part):
+    words = [re.escape(w) for w in part.split()]
+    return r"\s+".join(words)
+
+
+def compile_pattern(field, text_pattern):
+    """Compile a mined template into an extractor regex, or None if not a field we emit."""
+    if field == "amount":
+        token, prefix = "{amount}", _CUR_TOKEN + _AMOUNT_TOKEN
+    elif field in ("ex_date", "record_date", "pay_date", "declaration_date", "announcement"):
+        token, prefix = "{date}", _DATE_TOKEN
+    else:
+        return None
+    parts = text_pattern.split(token)
+    body = ""
+    for i, p in enumerate(parts):
+        body += _phrase(p)
+        if i < len(parts) - 1:
+            body += r"\s+" + prefix
+            if parts[i + 1].strip():
+                body += r"\s+"
+    if not body or token not in text_pattern:
+        return None
+    return re.compile(body, re.I)
+
+
+def activate(path, proposals):
+    """Persist mined patterns as active extractor rules, returning the count written.
+
+    The activation is reversible: rules live in a plain JSON file next to the
+    mined trace, so an operator can inspect or clear them. ``minimum`` has
+    already enforced that a pattern repeats across distinct sources.
+    """
+    from pathlib import Path
+    path = Path(path)
+    active = []
+    for proposal in proposals:
+        rx = compile_pattern(proposal["field"], proposal["text_pattern"])
+        if rx is None:
+            continue
+        active.append({"field": proposal["field"], "text_pattern": proposal["text_pattern"],
+                       "pattern": rx.pattern, "source_versions": proposal["source_versions"],
+                       "issuers": proposal["issuers"], "id": proposal["id"]})
+    path.write_text(json.dumps({"policy": "us-dividend-learned-patterns-1", "patterns": active},
+                               ensure_ascii=False, indent=2))
+    return len(active)
+
+
+def load_activated(path):
+    """Return compiled regexes for every active learned pattern, grouped by field."""
+    from pathlib import Path
+    path = Path(path)
+    if not path.is_file():
+        return {}
+    data = json.loads(path.read_text())
+    out = {}
+    for item in data.get("patterns", []):
+        out.setdefault(item["field"], []).append(re.compile(item["pattern"], re.I))
+    return out
