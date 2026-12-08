@@ -21,7 +21,7 @@ robots.txt allows every path this project targets.
 | `fetch_json` cannot bypass the gate | delegates to the same `fetch` | `test_gate_sits_on_the_shared_fetch_path` in `tests` |
 | Honour a published Crawl-delay | takes `max(built-in interval, Crawl-delay)` | same module |
 | Do not allow when the policy cannot be read | 5xx / network error → deny; 401/403 → deny the whole host | state-machine tests |
-| **Do not allow a 200 whose body is not a policy file** (v3.2) | HTML markup or no valid directive → `not_a_policy` → deny; re-classified on cache load | `TestRobotsSoft404`, 6 tests |
+| **Do not allow a 200 whose body is not a policy file** (v3.2; body-only since v3.4) | The body decides: HTML markup or no valid directive → `not_a_policy` → deny; a body with line-anchored directives is accepted even when served `text/html`, an empty body excludes nothing; re-classified on cache load | `TestRobotsSoft404`, 6 tests |
 | replay issues no requests | reads local snapshots only; no gate and no network | `cases --mode replay` rebuilds 91 cases with zero differences |
 
 The target path `https://stockanalysis.com/stocks/{ticker}/dividend/` is not among

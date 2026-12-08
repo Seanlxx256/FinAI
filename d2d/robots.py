@@ -78,13 +78,11 @@ def looks_like_policy(body: str, content_type: str | None = None) -> bool:
     """Is this 200 body actually a robots policy rather than an error page?
 
     Deliberately not a strict `text/plain` requirement: plenty of hosts serve a
-    genuine robots.txt as application/octet-stream or with no content-type at
-    all, and failing those closed would block readable policies for no reason.
-    What is rejected is positive evidence of a page -- HTML markup, or prose
-    with no directive in it.
+    genuine robots.txt as application/octet-stream, as text/html, or with no
+    content-type at all, and failing those closed would block readable policies
+    for no reason. What is rejected is positive evidence of a page in the body
+    itself -- HTML markup, or prose with no directive in it.
     """
-    if content_type and _HTML_CT_RX.search(content_type):
-        return False
     head = body.lstrip("\ufeff \t\r\n")
     if _HTML_RX.search(head[:4096]):
         return False

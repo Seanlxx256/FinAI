@@ -1593,15 +1593,20 @@ class TestRobotsSoft404(unittest.TestCase):
                      "Page Not Available\nPlease try again later."):
             self.assertFalse(looks_like_policy(body), repr(body))
 
-    def test_html_content_type_overrides_a_body_holding_directives(self):
-        # An HTML error page can quote "Disallow:" in prose. The content-type is
-        # positive evidence of a page and takes precedence.
+    def test_html_content_type_does_not_override_a_clean_policy_body(self):
+        # Many hosts serve a genuine robots.txt with text/html by mistake; the
+        # body carries line-anchored directives and no markup, so it IS a policy.
         from d2d.robots import looks_like_policy
-        self.assertFalse(looks_like_policy("User-agent: *\nDisallow:\n", "text/html"))
+        self.assertTrue(looks_like_policy("User-agent: *\nDisallow:\n", "text/html"))
+        # Positive evidence of a page in the body still wins over a stray
+        # "Disallow:" quoted inside HTML markup.
+        self.assertFalse(looks_like_policy(
+            "<!doctype html><html><body>Disallow: /x</body></html>", "text/html"))
         import tempfile
         with tempfile.TemporaryDirectory() as tmp:
-            p = self._seed(tmp, "User-agent: *\nDisallow:\n", ctype="text/html; charset=utf-8")
+            p = self._seed(tmp, "User-agent: *\nDisallow: /x\n", ctype="text/html; charset=utf-8")
             self.assertFalse(p.check("https://soft404.example/x")[0])
+            self.assertTrue(p.check("https://soft404.example/ok")[0])
 
     def test_live_fetch_refuses_a_soft404_host_without_touching_network(self):
         import tempfile
