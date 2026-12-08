@@ -10,6 +10,7 @@ import time
 from contextlib import closing
 import json
 import os
+import signal
 from pathlib import Path
 import re
 import sys
@@ -243,8 +244,18 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
                     if hashlib.sha256(data).hexdigest()!=captures.with_suffix('.sha256').read_text().strip():raise RuntimeError('initial capture modified')
                     result=json.loads(data)
                 else:
-                    result = discover(sec,[t],a.start,a.end,issuer_registry=entry,registered_ciks=ids,ir_fetcher=ir,
-                                      announcement=getattr(a,'announcement_date',None),**discovery_limits)
+                    # Discovery has no internal wall clock of its own; a JS-heavy
+                    # issuer can otherwise spend minutes rendering pages. Bound it
+                    # here and let the normal failure path record the gap.
+                    _previous = signal.signal(signal.SIGALRM,
+                        lambda *_args: (_ for _ in ()).throw(TimeoutError("discovery deadline")))
+                    signal.alarm(int(getattr(a, 'max_discovery_seconds', 150) or 150))
+                    try:
+                        result = discover(sec,[t],a.start,a.end,issuer_registry=entry,registered_ciks=ids,ir_fetcher=ir,
+                                          announcement=getattr(a,'announcement_date',None),**discovery_limits)
+                    finally:
+                        signal.alarm(0)
+                        signal.signal(signal.SIGALRM, _previous)
             except (OSError,ValueError,KeyError,IndexError) as e:
                 from dataclasses import asdict
                 result = dict(start=str(a.start),end=str(a.end),securities=[dict(ticker=t,
@@ -378,6 +389,8 @@ if __name__=='__main__':
                    help='1 = the model chooses every step (its reasoning is the audit trail)')
     for key,value in LIMITS.items():p.add_argument('--'+key.replace('_','-'),type=int,default=value)
     p.add_argument('--progress',action='store_true')
+    p.add_argument('--max-discovery-seconds',type=int,default=150,
+                   help='wall-clock cap on the discovery phase of one ticker')
     p.add_argument('--announcement-date',default=None,
                    help='the task announcement date (YYYY-MM-DD); enables archive index lookup')
     p.add_argument('--research-rounds',type=int,default=3,help='run up to this many slices while untried permitted actions remain')
