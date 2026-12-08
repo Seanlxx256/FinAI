@@ -136,6 +136,8 @@ def main():
     parser.add_argument("--max-model-calls", type=int, default=40)
     parser.add_argument("--max-model-tokens", type=int, default=60000)
     parser.add_argument("--only", help="comma-separated tickers to run")
+    parser.add_argument("--review-candidates", type=int, default=0,
+                        help="1 = the model confirms or replaces each extractor candidate")
     parser.add_argument("--skip-run", action="store_true", help="evaluate existing runs only")
     args = parser.parse_args()
 
@@ -166,6 +168,7 @@ def main():
                 "--web-search", "off",
                 "--max-filings", "4", "--max-docs", "2",
                 "--max-research-actions", "20", "--max-research-seconds", "120",
+                "--review-candidates", str(args.review_candidates),
             ]
             subprocess.run(command, capture_output=True, text=True)
         ok, got, missing, optional_missing = evaluate(target, incident)
