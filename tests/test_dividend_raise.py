@@ -46,10 +46,14 @@ class InstallmentDividend(unittest.TestCase):
         from d2d.extract import extract_installments
         disney = ("the board declared a dividend of $2.00 per share, payable in two installments of $1.00 per share "
                   "on January 22, 2027 (record date December 16, 2026) and on July 13, 2027 (record date June 11, 2027).")
-        self.assertEqual(extract_installments(disney), [
+        installments = extract_installments(disney)
+        self.assertEqual([{k: item[k] for k in ("amount", "record_date", "pay_date")}
+                          for item in installments], [
             {"amount": "1", "record_date": "2026-12-16", "pay_date": "2027-01-22"},
             {"amount": "1", "record_date": "2027-06-11", "pay_date": "2027-07-13"},
         ])
+        self.assertEqual([(i["declaration_total"], i["installment_count"], i["installment_number"])
+                          for i in installments], [("2", 2, 1), ("2", 2, 2)])
         four = ("declared a quarterly dividend of $4.00 per share, payable in four installments of $1.00 per share "
                 "on March 1, 2027 (record date February 10, 2027) and on June 1, 2027 (record date May 10, 2027) "
                 "and on September 1, 2027 (record date August 10, 2027) and on December 1, 2027 (record date November 10, 2027).")

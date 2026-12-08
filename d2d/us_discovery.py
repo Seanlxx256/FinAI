@@ -319,12 +319,20 @@ def _candidate(doc):
         "publication_date": doc.published_at, "fetched_at": doc.fetched_at,
         "event_type_hint": event_type, "event_flags": flags,
         "competing_components": amounts,
-        "field_suggestions": [
+        "field_suggestions": _with_announcement(doc, [
             {"field": item.field_name, "value": str(item.value), "quote": item.quote,
              "span": list(item.span), "extractor": item.extractor}
             for item in fields
-        ],
+        ]),
     }
+
+
+def _with_announcement(doc, suggestions):
+    """The declaration/announcement date is a GT field, not just a search window."""
+    if doc.published_at and not any(s["field"] == "announcement_date" for s in suggestions):
+        suggestions = suggestions + [{"field": "announcement_date", "value": doc.published_at,
+                                      "quote": "", "span": [], "extractor": "publication_date_v1"}]
+    return suggestions
 
 
 def _installment_candidates(doc):
@@ -346,13 +354,19 @@ def _installment_candidates(doc):
             "fetched_at": doc.fetched_at, "event_type_hint": "CASH_DISTRIBUTION",
             "event_flags": ["MULTI_INSTALLMENT"]}
     first = installments[0]
-    candidate = {**base, "field_suggestions": [
+    candidate = {**base, "field_suggestions": _with_announcement(doc, [
         {"field": "distribution_amount", "value": first["amount"], "quote": "", "span": [],
          "extractor": "installment_v1"},
         {"field": "record_date", "value": first["record_date"], "quote": "", "span": [],
          "extractor": "installment_v1"},
         {"field": "pay_date", "value": first["pay_date"], "quote": "", "span": [],
-         "extractor": "installment_v1"}],
+         "extractor": "installment_v1"},
+        {"field": "declaration_total", "value": first["declaration_total"], "quote": "", "span": [],
+         "extractor": "installment_v1"},
+        {"field": "installment_count", "value": first["installment_count"], "quote": "", "span": [],
+         "extractor": "installment_v1"},
+        {"field": "installment_number", "value": first["installment_number"], "quote": "", "span": [],
+         "extractor": "installment_v1"}]),
         "competing_components": [
             {"quote": "", "span": [], "amount": inst["amount"],
              "dates": {"record_date": inst["record_date"], "pay_date": inst["pay_date"]}}

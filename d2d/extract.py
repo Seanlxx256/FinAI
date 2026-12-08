@@ -427,6 +427,7 @@ def extract_installments(text: str) -> list[dict]:
     if not match:
         return []
     per = Decimal(match.group("per"))
+    total = Decimal(match.group("total"))
     if per <= 0:
         return []
     tail = text[match.end():match.end() + 700]
@@ -437,7 +438,15 @@ def extract_installments(text: str) -> list[dict]:
         if pay and record:
             out.append({"amount": format(per.normalize(), "f"),
                         "record_date": record.isoformat(), "pay_date": pay.isoformat()})
-    return out if len(out) >= 2 else []
+    if len(out) < 2:
+        return []
+    # The declaration total and the installment position are fields in their own
+    # right: "a dividend of $2.00 payable in two installments of $1.00".
+    for index, installment in enumerate(out, 1):
+        installment["declaration_total"] = format(total.normalize(), "f")
+        installment["installment_count"] = len(out)
+        installment["installment_number"] = index
+    return out
 
 
 def classify_event(text: str) -> tuple[str, list[str]]:
