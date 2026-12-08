@@ -407,6 +407,39 @@ def _dates_and_currency(text: str) -> list[RawExtraction]:
     return out
 
 
+_INSTALLMENT_RX = re.compile(
+    r"dividend\s+(?:of\s+|in\s+the\s+amount\s+of\s+)?(?:US\$|USD\s?|\$)?\s*(?P<total>\d+(?:\.\d+)?)\s+per\s+share"
+    r"[^.]{0,140}?payable\s+in\s+(?P<count>\d+|two|three|four|five)\s+installments?\s+of\s+"
+    r"(?:US\$|USD\s?|\$)?\s*(?P<per>\d+(?:\.\d+)?)\s+per\s+share", re.I)
+_INSTALLMENT_DATES_RX = re.compile(
+    rf"on\s+({DATE_FRAG})\s*\(\s*record\s+date\s+({DATE_FRAG})\s*\)", re.I)
+
+
+def extract_installments(text: str) -> list[dict]:
+    """One declaration paid in several installments -> one term set per installment.
+
+    Example: "declared a dividend of $2.00 per share, payable in two installments
+    of $1.00 per share on January 22, 2027 (record date December 16, 2026) and on
+    July 13, 2027 (record date June 11, 2027)". The total is not the event amount;
+    each installment is its own event. Returns [] when the text is not this shape.
+    """
+    match = _INSTALLMENT_RX.search(text or "")
+    if not match:
+        return []
+    per = Decimal(match.group("per"))
+    if per <= 0:
+        return []
+    tail = text[match.end():match.end() + 700]
+    out = []
+    for dates in _INSTALLMENT_DATES_RX.finditer(tail):
+        pay = parse_date(dates.group(1))
+        record = parse_date(dates.group(2))
+        if pay and record:
+            out.append({"amount": format(per.normalize(), "f"),
+                        "record_date": record.isoformat(), "pay_date": pay.isoformat()})
+    return out if len(out) >= 2 else []
+
+
 def classify_event(text: str) -> tuple[str, list[str]]:
     """Return an event-type suggestion plus flags, without overwriting the claim.
 

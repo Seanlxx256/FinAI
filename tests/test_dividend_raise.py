@@ -39,3 +39,22 @@ class RaisedDividend(unittest.TestCase):
                          {"amount": "1.82", "pay_date": "2027-02-16", "record_date": "2027-01-15"})
         self.assertFalse(self.reviews(self.sentence.replace("effective with the fourth-quarter dividend", "with a bond coupon")))
         self.assertTrue(self.reviews(self.sentence, "2026-12-10")[0]["grounding_rejections"])
+
+
+class InstallmentDividend(unittest.TestCase):
+    def test_two_installments_generalise_across_issuers(self):
+        from d2d.extract import extract_installments
+        disney = ("the board declared a dividend of $2.00 per share, payable in two installments of $1.00 per share "
+                  "on January 22, 2027 (record date December 16, 2026) and on July 13, 2027 (record date June 11, 2027).")
+        self.assertEqual(extract_installments(disney), [
+            {"amount": "1", "record_date": "2026-12-16", "pay_date": "2027-01-22"},
+            {"amount": "1", "record_date": "2027-06-11", "pay_date": "2027-07-13"},
+        ])
+        four = ("declared a quarterly dividend of $4.00 per share, payable in four installments of $1.00 per share "
+                "on March 1, 2027 (record date February 10, 2027) and on June 1, 2027 (record date May 10, 2027) "
+                "and on September 1, 2027 (record date August 10, 2027) and on December 1, 2027 (record date November 10, 2027).")
+        self.assertEqual(len(extract_installments(four)), 4)
+
+    def test_plain_dividend_is_not_an_installment(self):
+        from d2d.extract import extract_installments
+        self.assertEqual(extract_installments("declared a dividend of $0.25 per share payable in June 2027."), [])
