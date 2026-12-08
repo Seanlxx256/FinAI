@@ -477,8 +477,10 @@ def _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetc
                 if not primary or not accession:
                     continue
                 url = f"https://www.sec.gov/Archives/edgar/data/{cik}/{accession}/{primary}"
-                initial.append(action('read_indexed_sec_release', url, 'Read unread 8.01 SEC filing',
-                                      sec_identity.get('identity_sha256'), 109, published=filing.get('filed')))
+                # Bind through the same validator the executor re-runs, so the
+                # option carries the filing metadata the read needs.
+                if cache is not None:
+                    initial.extend(sec_release_options([{'normalized_url': url}], row, cache, start, end))
         if not row['candidates'] and not (sources.keys() - denied_origins):
             # Exchange and filing identity checks are useful with no web-search or model results.
             initial.extend(origin_options)
