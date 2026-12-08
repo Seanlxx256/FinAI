@@ -164,6 +164,25 @@ class _ArchiveNavigation(HTMLParser):
                 self.link_days.setdefault(link, set()).update(days)
 
 
+_ARCHIVE_URL_RX = re.compile(r"^https?://web\.archive\.org/web/\d+(?:[a-z]{2}_)?/(https?://.+)$", re.I)
+
+
+def _unarchive(href):
+    """Wayback rewrites links to web.archive.org/web/<ts>/<original>; undo that
+    so the link points at the issuer again and passes the same-host filter."""
+    match = _ARCHIVE_URL_RX.match(href or "")
+    return match.group(1) if match else href
+
+
+def _archived_home_markup(home, start):
+    """The issuer's own home page from the archive, for link discovery."""
+    from .wayback import html, lookup
+    snapshot = lookup(home, start.isoformat())
+    if not snapshot:
+        return None
+    return html(snapshot["url"])
+
+
 def _links(fetcher, entry, start, end, limit, *, max_pages=3, approved_live=False):
     """Use separate bounded budgets for archive pages and article reads."""
     result = {"scope":"configured issuer archive and same-host articles", "complete":False,
@@ -197,11 +216,20 @@ def _links(fetcher, entry, start, end, limit, *, max_pages=3, approved_live=Fals
             result["unavailable_reason"] = doc.error or doc.content_quality or "no_snapshot"
             result["archive_stop"] = "page_unavailable"
             result["unavailable_page"] = url
-            if url == home:
+            if url != home:
+                break
+            # A refused IR home is not the end: the archive holds the same page,
+            # so its links still lead to the issuer's own releases.
+            archived = _archived_home_markup(home, start)
+            if archived is None:
                 return [], {**result, "status":"home_unavailable"}
-            break
-        raw, _, _ = inflate(Path(doc.snapshot_path).read_bytes())
-        markup = decode_text(raw, "")["text"]
+            markup, doc_sha = archived["html"], archived["sha256"]
+            result["archive_stop"] = "home_from_archive"
+            result["home_archived"] = True
+        else:
+            raw, _, _ = inflate(Path(doc.snapshot_path).read_bytes())
+            markup = decode_text(raw, "")["text"]
+            doc_sha = doc.sha256
         nav = _ArchiveNavigation(url)
         nav.feed(markup)
         feeds = EntryLinks(url)
@@ -210,9 +238,9 @@ def _links(fetcher, entry, start, end, limit, *, max_pages=3, approved_live=Fals
         if doc.content_quality in navigation_only:
             result.setdefault("navigation_only_pages", []).append({"url":url,"quality":doc.content_quality,"sha256":doc.sha256})
         navigation.update(nav.pages)
-        result["archive_pages"].append({"url":url, "sha256":doc.sha256})
+        result["archive_pages"].append({"url":url, "sha256":doc_sha})
         for score, href, label in rank_links(url, markup, limit=None, allow_pdf=True):
-            href = urldefrag(unescape(href)).url
+            href = urldefrag(unescape(_unarchive(href))).url
             ranked_urls.add(href)
             if urlsplit(href).scheme != "https" or urlsplit(href).netloc != urlsplit(home).netloc:
                 continue
@@ -295,7 +323,7 @@ def _links(fetcher, entry, start, end, limit, *, max_pages=3, approved_live=Fals
             _nav.feed(_markup)
             navigation.update(_nav.pages)
             for _score, _href, _label in rank_links(_root, _markup, limit=None, allow_pdf=True):
-                _href = urldefrag(unescape(_href)).url
+                _href = urldefrag(unescape(_unarchive(_href))).url
                 if urlsplit(_href).scheme != "https" or urlsplit(_href).netloc != urlsplit(home).netloc:
                     continue
                 # A dividend history is classified as navigation, but it is the

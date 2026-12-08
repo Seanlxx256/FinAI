@@ -51,6 +51,17 @@ def lookup(url: str, timestamp: str = "", timeout: float = 20.0):
     return {"url": closest["url"], "timestamp": closest.get("timestamp")}
 
 
+def html(url: str, timeout: float = 30.0):
+    """Return the archived page's raw HTML, for navigation link extraction."""
+    try:
+        raw = _get(url, timeout=timeout)
+    except (OSError, urllib.error.HTTPError, ValueError):
+        return None
+    from .content.decode import decode_text
+    import hashlib
+    return {"html": decode_text(raw, "")["text"], "sha256": hashlib.sha256(raw).hexdigest(), "url": url}
+
+
 def text(url: str, timeout: float = 30.0):
     """Fetch an archived page and return its readable text."""
     try:
