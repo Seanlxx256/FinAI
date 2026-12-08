@@ -260,9 +260,15 @@ def _links(fetcher, entry, start, end, limit, *, max_pages=3, approved_live=Fals
     # The dividend history is the canonical row source. It often ranks below the
     # news links and would be starved by the article limit, so promote it to the
     # front instead of letting the news ranking decide.
+    # A dividend registry/history page carries every period's row and is the
+    # canonical source, but it usually has no publication date, so the dated
+    # press releases outrank it and the article limit starves it. Promote any
+    # undated link whose path mentions a dividend, whatever the site calls the
+    # page ("dividend-history", "dividends-and-stock-history", ...).
     _history = [(rank, label) for href, (rank, label) in links.items()
                 if href not in navigation | visited | set(alternate_feeds)
-                and re.search(r"(?:historical[^/]*dividend|dividend[-_/]history)", urlsplit(href).path, re.I)]
+                and rank[0]
+                and re.search(r"dividend", urlsplit(href).path, re.I)]
     if _history:
         _history_set = {rank for rank, _ in _history}
         ranked = _history + [(rank, label) for rank, label in ranked if rank not in _history_set]
@@ -294,8 +300,7 @@ def _links(fetcher, entry, start, end, limit, *, max_pages=3, approved_live=Fals
                     continue
                 # A dividend history is classified as navigation, but it is the
                 # canonical row source here, so keep it instead of skipping it.
-                _dividend = bool(re.search(r"(?:historical[^/]*dividend|dividend[-_/]history)",
-                                           urlsplit(_href).path, re.I))
+                _dividend = bool(re.search(r"dividend", urlsplit(_href).path, re.I))
                 if _href in visited or (_href in navigation and not _dividend):
                     continue
                 same_host.add(_href)
