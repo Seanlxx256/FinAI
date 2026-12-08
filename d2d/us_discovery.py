@@ -341,7 +341,9 @@ def _links(fetcher, entry, start, end, limit, *, max_pages=3, approved_live=Fals
     if announcement:
         from .wayback import cdx
         _host = urlsplit(home).netloc
-        for _url in cdx(f"https://{_host}/{announcement}*", limit=20):
+        _found = cdx(f"https://{_host}/{announcement}*", limit=20)
+        result["cdx_urls"] = _found[:10]
+        for _url in _found:
             if _url in links or _url in visited or _url in navigation:
                 continue
             if legal(home, _url) != _url:
