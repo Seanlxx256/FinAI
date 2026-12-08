@@ -249,6 +249,56 @@ def choose(menu, task, model, timeout):
 def _write(db, action_name, **values):
     with db:batch_audit.append(db,action_name,**values)
 
+def _review_hints(model, ticker, candidate, cache, budget):
+    """Treat the rules' fields as hints; the model decides the final answer.
+
+    The extractor proposes an amount and dates from one sentence. The model reads
+    the same passage and either confirms them or replaces them with values it can
+    ground verbatim. Rules keep the grounding veto below: a model value without a
+    real quote and span is dropped.
+    """
+    if model is None or budget.get("review_candidates", 0) == 0:
+        return candidate, None
+    from .research_resolution import pinned_text, semantic_check
+    url, sha = candidate.get("url"), candidate.get("sha256")
+    if not url or not sha:
+        return candidate, None
+    try:
+        text = pinned_text(cache, url, sha)
+    except (OSError, TypeError, ValueError, KeyError):
+        return candidate, None
+    if not text:
+        return candidate, None
+    try:
+        read = semantic_check(model, ticker, url, candidate, text)
+    except (ValueError, TypeError, KeyError):
+        return candidate, None
+    terms = read.get("proposed_terms") or {}
+    if read.get("status") != "grounded_proposal" or not terms:
+        return candidate, read.get("status")
+    # Replace the hinted field with the model's grounded reading of the same field.
+    by_field = {s["field"]: s for s in candidate.get("field_suggestions", [])}
+    changed = []
+    for name, detail in terms.items():
+        field = {"amount": "distribution_amount", "record_date": "record_date",
+                 "pay_date": "pay_date"}.get(name, name)
+        value = detail.get("value")
+        if value is None:
+            continue
+        if by_field.get(field, {}).get("value") == str(value):
+            continue
+        by_field[field] = {"field": field, "value": str(value),
+                           "quote": detail.get("quote") or "",
+                           "span": list(detail.get("span") or []),
+                           "extractor": "model_review_v1"}
+        changed.append(field)
+    if not changed:
+        return candidate, "confirmed"
+    reviewed = {**candidate, "field_suggestions": list(by_field.values()),
+                "event_flags": list(dict.fromkeys([*candidate.get("event_flags", []), "MODEL_REVIEWED"]))}
+    return reviewed, "replaced:" + ",".join(changed)
+
+
 def _critic_reread(db, row, cache, start, end, model, budget):
     """The model reviews the whole state and reads documents the rules left empty.
 
@@ -799,6 +849,12 @@ def _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetc
         advance_origin(obs)
         add_linked_sites(obs)
         if candidate:=obs.get('candidate'):
+            # The rules' fields are hints. The model confirms or replaces them,
+            # then the grounding veto in semantic_check still applies.
+            candidate, review_state = _review_hints(model, row['ticker'], candidate,
+                                                    f.cache_dir, budget)
+            if review_state:
+                _write(db, 'candidate_reviewed', step=step, state=review_state)
             known.append(candidate)
             key=(candidate['url'],candidate['sha256'])
             if key not in assessments:

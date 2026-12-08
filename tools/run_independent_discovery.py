@@ -160,7 +160,8 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
     actions=getattr(a,'max_research_actions',RESEARCH_LIMITS['max_actions'])
     limits={**RESEARCH_LIMITS,'max_actions':actions,
             'max_plans':getattr(a,'max_research_plans',RESEARCH_LIMITS['max_plans']),
-            'max_seconds':getattr(a,'max_research_seconds',RESEARCH_LIMITS['max_seconds'])}
+            'max_seconds':getattr(a,'max_research_seconds',RESEARCH_LIMITS['max_seconds']),
+            'review_candidates':int(getattr(a,'review_candidates',0) or 0)}
     if not (0<=actions<=20 and 0<=limits['max_plans']<=20 and 0<limits['max_seconds']<=300):
         raise ValueError('research limits exceed the supported bounds')
     discovery_limits={k:getattr(a,k,v) for k,v in LIMITS.items()}
@@ -358,6 +359,8 @@ if __name__=='__main__':
     p.add_argument('--max-research-actions',type=int,default=RESEARCH_LIMITS['max_actions'])
     p.add_argument('--max-research-seconds',type=int,default=RESEARCH_LIMITS['max_seconds'])
     p.add_argument('--max-research-plans',type=int,default=RESEARCH_LIMITS['max_plans'])
+    p.add_argument('--review-candidates',type=int,default=0,
+                   help='1 = let the model confirm or replace each extractor candidate')
     for key,value in LIMITS.items():p.add_argument('--'+key.replace('_','-'),type=int,default=value)
     p.add_argument('--progress',action='store_true')
     p.add_argument('--research-rounds',type=int,default=3,help='run up to this many slices while untried permitted actions remain')
