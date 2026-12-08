@@ -49,6 +49,51 @@ def _norm_number(s: str) -> Decimal | None:
         return None
 
 
+def _normalized_span(text: str, quote: str):
+    """Locate a quote despite formatting, never despite meaning.
+
+    Whitespace runs, HTML entities and unicode compatibility forms are normalised
+    on BOTH sides before comparing. A reworded or fabricated quote still fails,
+    so this tolerance cannot wash a hallucination through the gate.
+    """
+    import html as _html
+    import unicodedata
+
+    chars, index, prev_space = [], [], True
+    for position, ch in enumerate(text):
+        normalised = unicodedata.normalize("NFKC", ch)
+        if normalised.isspace():
+            if prev_space:
+                continue
+            chars.append(" ")
+            index.append(position)
+            prev_space = True
+        else:
+            chars.append(normalised)
+            index.append(position)
+            prev_space = False
+    normalised_text = "".join(chars)
+
+    qchars, qprev_space = [], True
+    for ch in _html.unescape(quote):
+        normalised = unicodedata.normalize("NFKC", ch)
+        if normalised.isspace():
+            if qprev_space:
+                continue
+            qchars.append(" ")
+            qprev_space = True
+        else:
+            qchars.append(normalised)
+            qprev_space = False
+    normalised_quote = "".join(qchars).strip()
+    if not normalised_quote:
+        return None
+    position = normalised_text.find(normalised_quote)
+    if position < 0 or normalised_text.find(normalised_quote, position + 1) >= 0:
+        return None
+    return (index[position], index[position + len(normalised_quote) - 1] + 1)
+
+
 def _check_field(name: str, obj, chunks: dict[str, dict], errors: list[str]) -> dict | None:
     if obj is None:
         return None
@@ -78,13 +123,17 @@ def _check_field(name: str, obj, chunks: dict[str, dict], errors: list[str]) -> 
         span = obj["span"]
     else:
         start = ch["text"].find(quote)
-        if start < 0:
-            errors.append(f"{name}: quote does not appear in the named chunk")
-            return None
-        if ch["text"].find(quote, start + 1) >= 0:
+        if start >= 0 and ch["text"].find(quote, start + 1) >= 0:
             errors.append(f"{name}: quote occurs more than once in the named chunk")
             return None
-        span = [start, start + len(quote)]
+        if start < 0:
+            fixed = _normalized_span(ch["text"], quote)
+            if fixed is None:
+                errors.append(f"{name}: quote does not appear in the named chunk")
+                return None
+            span = [fixed[0], fixed[1]]
+        else:
+            span = [start, start + len(quote)]
     if (not isinstance(span, (list, tuple)) or len(span) != 2
             or not all(type(x) is int for x in span)):
         errors.append(f"{name}: span must be two integers")
@@ -94,8 +143,11 @@ def _check_field(name: str, obj, chunks: dict[str, dict], errors: list[str]) -> 
         errors.append(f"{name}: span {span} outside chunk of length {len(ch['text'])}")
         return None
     if quote != ch["text"][a:b]:
-        errors.append(f"{name}: quote does not match the document characters at {span}")
-        return None
+        fixed = _normalized_span(ch["text"], quote)
+        if fixed is None:
+            errors.append(f"{name}: quote does not match the document characters at {span}")
+            return None
+        a, b = fixed
     return {"value": obj["value"], "quote": quote, "chunk_id": cid,
             "span": [ch["start"] + a, ch["start"] + b]}
 

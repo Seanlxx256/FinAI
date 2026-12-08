@@ -2031,3 +2031,25 @@ class TestFreezeAndConsistency(unittest.TestCase):
                     - a["baseline"]["real_payer_verified_pct"], 2)
         self.assertEqual(gap, 30.43)
         self.assertLess(gap, a["candidate"]["real_payer_verified_pct"])
+
+
+class GroundingTolerance(unittest.TestCase):
+    """Formatting differences must not fail a real quote; fabrication still must."""
+
+    TEXT = ("The board declared a dividend of $0.32 per share to shareholders "
+            "of record on December 4, 2026.")
+
+    def test_formatting_differences_still_ground(self):
+        from d2d.ai.schema import _normalized_span
+        for quote in ("dividend of $0.32 per share",
+                      "dividend of  $0.32  per share",
+                      "dividend of&nbsp;$0.32 per share",
+                      "dividend of\n$0.32\r\nper share"):
+            self.assertIsNotNone(_normalized_span(self.TEXT, quote), repr(quote))
+
+    def test_fabricated_or_reworded_quotes_are_rejected(self):
+        from d2d.ai.schema import _normalized_span
+        for quote in ("dividend of $0.99 per share",
+                      "declared a payout of $0.32 per share",
+                      ""):
+            self.assertIsNone(_normalized_span(self.TEXT, quote), repr(quote))
