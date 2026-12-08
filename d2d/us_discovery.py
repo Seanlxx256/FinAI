@@ -411,7 +411,9 @@ def _installment_candidates(doc):
          "extractor": "installment_v1"}]),
         "competing_components": [
             {"quote": "", "span": [], "amount": inst["amount"],
-             "dates": {"record_date": inst["record_date"], "pay_date": inst["pay_date"]}}
+             "dates": {"record_date": inst["record_date"], "pay_date": inst["pay_date"]},
+             "installment_count": inst["installment_count"],
+             "installment_number": inst["installment_number"]}
             for inst in installments[1:]]}
     return [candidate]
 

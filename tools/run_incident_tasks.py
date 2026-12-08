@@ -111,6 +111,20 @@ def evaluate(candidate_dir, incident):
         fields.setdefault("announcement_date", payload.get("publication_date"))
         fields["ticker"] = ticker
         found.append(fields)
+        # A declaration with more than one tranche stores the other tranches as
+        # competing components. They are real answers for their own event, so a
+        # second announcement date must be scored against them too.
+        for component in payload.get("competing_components") or []:
+            if not isinstance(component, dict):
+                continue
+            alternative = dict(fields)
+            if component.get("amount") is not None:
+                alternative["distribution_amount"] = component["amount"]
+            for name, value in (component.get("dates") or {}).items():
+                alternative[name] = value
+            if component.get("installment_number") is not None:
+                alternative["installment_number"] = component["installment_number"]
+            found.append(alternative)
     conn.close()
     core, optional = incident["core"], incident["optional"]
     best_missing = list(core)
