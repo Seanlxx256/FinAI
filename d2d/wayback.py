@@ -37,8 +37,10 @@ def _get(url: str, timeout: float = 25.0) -> bytes:
 
 def lookup(url: str, timestamp: str = "", timeout: float = 20.0):
     """Return {url, timestamp} for the closest archived copy, or None."""
+    # The availability API wants a compact YYYYMMDD timestamp; accept ISO too.
+    stamp = (timestamp or "").replace("-", "")
     api = ("https://archive.org/wayback/available?url=" + urllib.parse.quote(url, safe="")
-           + (f"&timestamp={urllib.parse.quote(timestamp)}" if timestamp else ""))
+           + (f"&timestamp={urllib.parse.quote(stamp)}" if stamp else ""))
     try:
         payload = json.loads(_get(api, timeout=timeout))
     except (OSError, ValueError, urllib.error.HTTPError):
