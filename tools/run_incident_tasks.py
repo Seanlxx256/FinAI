@@ -204,14 +204,26 @@ def main():
                 "--step-critic", str(args.step_critic),
                 "--llm-planner", str(args.llm_planner),
             ]
+            # Run in its own process group: a timeout must kill the renderer
+            # grandchildren too, or their pipes keep the parent waiting forever.
+            process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                       text=True, start_new_session=True)
             try:
-                finished = subprocess.run(command, capture_output=True, text=True, timeout=300)
+                stdout, stderr = process.communicate(timeout=300)
+                returncode = process.returncode
             except subprocess.TimeoutExpired:
+                import os as _os
+                import signal as _signal
+                try:
+                    _os.killpg(_os.getpgid(process.pid), _signal.SIGKILL)
+                except (ProcessLookupError, PermissionError):
+                    process.kill()
+                process.communicate()
                 print(f"  {slug} runner exceeded 300s and was killed")
-                finished = None
-            if finished is not None and finished.returncode != 0:
-                print(f"  {slug} runner exited {finished.returncode}: "
-                      f"{(finished.stderr or finished.stdout or '').strip()[-500:]}")
+                stdout, stderr, returncode = "", "", None
+            if returncode not in (None, 0):
+                print(f"  {slug} runner exited {returncode}: "
+                      f"{(stderr or stdout or '').strip()[-500:]}")
         ok, got, missing, optional_missing = evaluate(target, incident)
         results.append({**incident, "success": ok, "missing": missing,
                         "optional_missing": optional_missing, "got": got})
