@@ -443,6 +443,16 @@ def _apply(row,entries,case_id,stop,head,before):
             attributed[evidence["sha256"]]=evidence
         if registry := obs.get('dividend_registry'):
             registries[(registry['url'],registry['sha256'])]=registry
+        if candidate:
+            # A document that states its own publication date has told us the
+            # announcement date too. Fill it here because this is the persisted
+            # copy that downstream storage sees.
+            _suggestions = candidate.get('field_suggestions') or []
+            _published = candidate.get('publication_date')
+            if _published and not any(s.get('field') == 'announcement_date' for s in _suggestions):
+                candidate = {**candidate, 'field_suggestions': _suggestions + [
+                    {'field': 'announcement_date', 'value': _published, 'quote': '',
+                     'span': [], 'extractor': 'publication_date_v2'}]}
         if candidate and (candidate['url'],candidate['sha256']) not in existing:
             row['candidates'].append(candidate);existing.add((candidate['url'],candidate['sha256']));new+=1
         if lead and lead['reason']=='outside_disclosure_window':
