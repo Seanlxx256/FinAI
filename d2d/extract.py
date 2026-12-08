@@ -62,11 +62,25 @@ def written_amount_conflicts(text):
     return conflicts
 
 
+_LEARNED = None
+
+
+def _learned_patterns():
+    """Active patterns mined from prior model-only field reads (see experience)."""
+    global _LEARNED
+    if _LEARNED is None:
+        from .experience import load_activated
+        _LEARNED = load_activated(Path(__file__).resolve().parent.parent / "data" / "learned_field_patterns.json")
+    return _LEARNED
+
+
 def _strict_amounts(text):
     yield from AMOUNT_RX.finditer(text)
     for match in _WORD_AMOUNT_RX.finditer(text):
         if _written_value(match) == Decimal(match.group("amt")):
             yield match
+    for rx in _learned_patterns().get("amount", []):
+        yield from rx.finditer(text)
 
 
 # Dividend-increase releases say "to X from Y", never "dividend of X".
@@ -365,6 +379,21 @@ def _dates_and_currency(text: str) -> list[RawExtraction]:
         span = (mm.start(), mm.end())
         out.append(RawExtraction(name, d, mm.group("d"),
                                  _sentence_around(text, *span), span, tag))
+    for name, tag in (("pay_date", "learned_pay_v1"), ("record_date", "learned_record_v1"),
+                      ("ex_date", "learned_ex_v1")):
+        if any(o.field_name == name for o in out):
+            continue
+        for rx in _learned_patterns().get(name, []):
+            mm = rx.search(text)
+            if not mm:
+                continue
+            d = parse_date(mm.group("d"))
+            if d is None:
+                continue
+            span = (mm.start(), mm.end())
+            out.append(RawExtraction(name, d, mm.group("d"),
+                                     _sentence_around(text, *span), span, tag))
+            break
     out.extend(_explicit_currency(text))
     return out
 
