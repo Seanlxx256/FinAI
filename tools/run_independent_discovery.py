@@ -162,7 +162,8 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
             'max_plans':getattr(a,'max_research_plans',RESEARCH_LIMITS['max_plans']),
             'max_seconds':getattr(a,'max_research_seconds',RESEARCH_LIMITS['max_seconds']),
             'review_candidates':int(getattr(a,'review_candidates',0) or 0),
-            'step_critic':int(getattr(a,'step_critic',0) or 0)}
+            'step_critic':int(getattr(a,'step_critic',0) or 0),
+            'llm_planner':int(getattr(a,'llm_planner',0) or 0)}
     if not (0<=actions<=20 and 0<=limits['max_plans']<=20 and 0<limits['max_seconds']<=300):
         raise ValueError('research limits exceed the supported bounds')
     discovery_limits={k:getattr(a,k,v) for k,v in LIMITS.items()}
@@ -364,6 +365,8 @@ if __name__=='__main__':
                    help='1 = let the model confirm or replace each extractor candidate')
     p.add_argument('--step-critic',type=int,default=0,
                    help='1 = review every step and record the verdict in the audit trail')
+    p.add_argument('--llm-planner',type=int,default=0,
+                   help='1 = the model chooses every step (its reasoning is the audit trail)')
     for key,value in LIMITS.items():p.add_argument('--'+key.replace('_','-'),type=int,default=value)
     p.add_argument('--progress',action='store_true')
     p.add_argument('--research-rounds',type=int,default=3,help='run up to this many slices while untried permitted actions remain')

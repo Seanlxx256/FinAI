@@ -142,6 +142,8 @@ def main():
                         help="1 = review every step and record the verdict in the audit trail")
     parser.add_argument("--limit", type=int, default=0,
                         help="run only the first N incidents")
+    parser.add_argument("--llm-planner", type=int, default=0,
+                        help="1 = the model chooses every step and records its reasoning")
     parser.add_argument("--skip-run", action="store_true", help="evaluate existing runs only")
     args = parser.parse_args()
 
@@ -179,6 +181,7 @@ def main():
                 "--max-research-actions", "20", "--max-research-seconds", "120",
                 "--review-candidates", str(args.review_candidates),
                 "--step-critic", str(args.step_critic),
+                "--llm-planner", str(args.llm_planner),
             ]
             subprocess.run(command, capture_output=True, text=True)
         ok, got, missing, optional_missing = evaluate(target, incident)
