@@ -55,7 +55,7 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 from urllib.robotparser import RobotFileParser
 from .transport import PublicAddressUnavailable
 
@@ -174,6 +174,16 @@ class RobotsPolicy:
                 if e.code == 429 and _attempt < _RETRIES:
                     time.sleep(_BACKOFF_SECONDS * (_attempt + 1))
                     continue
+                # A robots.txt may sit behind a same-host redirect (AbbVie
+                # answers /robots.txt with a 302). Follow it; the fetcher's
+                # no-redirect guard is for source pages, not the policy file.
+                location = e.headers.get("Location") if getattr(e, "headers", None) else None
+                if e.code in (301, 302, 303, 307, 308) and location and _attempt < _RETRIES:
+                    target = urljoin(url, location)
+                    if urlsplit(target).netloc == host:
+                        req = urllib.request.Request(target, headers={
+                            "User-Agent": self.user_agent, "Accept-Encoding": "identity"})
+                        continue
                 if e.code in (401, 403):
                     state = "denied"
                 elif e.code in (404, 410):
