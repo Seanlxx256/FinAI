@@ -949,7 +949,12 @@ def _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetc
         # A refused or unreachable live source is not the end: the issuer's own
         # page may still be readable from the archive, and it is still primary.
         _outcome = obs.get('outcome') or ''
-        if (not obs.get('candidate') and isinstance(_outcome, str)
+        # The archive is a network call of its own; only try it when the step
+        # still has time and the action is a real read, so it cannot turn a
+        # refused fetch into a wall-clock stall.
+        _time_left = deadline - time.monotonic()
+        if (not obs.get('candidate') and isinstance(_outcome, str) and _time_left > 90
+                and spec.get('tool') in ('read_release', 'search_official_domain', 'search_archive')
                 and (_outcome.startswith(('robots', 'http ', 'unavailable', 'access_challenge', 'tls_'))
                      or _outcome.startswith('tool_error'))):
             _archived = _archived_candidate(spec['url'], start, end)
