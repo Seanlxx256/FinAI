@@ -151,6 +151,20 @@ def _retry_delay(value):
     return 60
 
 
+_MONTH_RX = re.compile(r"\b(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.?\s+\d{1,2},?\s+\d{4}", re.I)
+_PER_SHARE_RX = re.compile(r"(?:\$|USD\s?)\s*\d+(?:\.\d+)?\s*(?:USD|per\s+share)?|\b\d+\.\d{2,4}\s*USD\b", re.I)
+
+
+def _dividend_page_without_data(doc) -> bool:
+    """A dividend page whose rows arrive from an API: wording present, data absent."""
+    text = doc.text or ""
+    if "dividend" not in doc.url.lower() and "dividend" not in text[:4000].lower():
+        return False
+    if not re.search(r"\bdividends?\b", text, re.I):
+        return False
+    return not (_PER_SHARE_RX.search(text) and _MONTH_RX.search(text))
+
+
 class Fetcher:
     def __init__(self, cache_dir: Path, recorder: Recorder, mode: str = "live",
                  max_age_hours: float = 24.0, timeout: float = 25.0,
@@ -180,6 +194,7 @@ class Fetcher:
         self._last_hit = self.access_batch.last_hit
         # robots.txt is enforced here, at the single network entry point, so no
         # adapter can route around it. The policy cache sits beside the snapshots.
+        self.render_js_shells = os.environ.get("CA_EVIDENCE_RENDER_JS", "1") == "1"
         self.robots = RobotsPolicy(self.cache_dir.parent / "robots", USER_AGENT, opener=opener)
 
     # ---------------- P1 parse layer ----------------
@@ -236,7 +251,35 @@ class Fetcher:
             doc.text = parsed["text"]
         elif parsed["quality_status"] in ("parse_failed", "binary_unhandled"):
             doc.text = ""
+        if self.mode != "replay" and self.render_js_shells and (
+                (parsed["quality_status"] == "js_shell" and not parsed["text"].strip())
+                or _dividend_page_without_data(doc)):
+            self._render_js_shell(doc)
         self.parse_elapsed_ms += (time.monotonic() - started) * 1000
+
+    def _render_js_shell(self, doc) -> bool:
+        from .content.render import render_html
+        dom, note = render_html(doc.url)
+        if not dom:
+            if self.parse_records:
+                self.parse_records[-1]["render"] = note
+            return False
+        rendered_raw = dom.encode("utf-8")
+        meta = self._write_cache(doc.url, rendered_raw, 200,
+                                 "text/html; charset=utf-8", official=True)
+        parsed, _, _ = self.parse_snapshot(rendered_raw, meta)
+        doc.sha256 = meta["sha256"]
+        doc.snapshot_path = str(self.snapshot_body(doc.url, meta))
+        doc.text = parsed["text"]
+        doc.content_quality = parsed["quality_status"]
+        doc.quality_reasons = list(parsed["quality"]["reasons"]) + ["rendered client-side"]
+        doc.parser_version = parsed["parser_version"]
+        doc.page_spans = parsed["pages"]
+        doc.table_count = len(parsed["tables"])
+        if self.parse_records:
+            self.parse_records[-1].update(render=note, rendered_sha256=meta["sha256"],
+                                          rendered_text_chars=len(parsed["text"]))
+        return True
 
     # ---------------- cache helpers ----------------
     def _key(self, url: str) -> str:
