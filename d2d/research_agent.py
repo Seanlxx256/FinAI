@@ -839,7 +839,7 @@ def _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetc
         # menu and the grounding veto. Without it the model is called only on a
         # planning trigger (the historical behaviour).
         use=model if (mode=='agent' and len(menu)>1 and plans<budget['max_plans']
-                      and (trigger or budget.get('llm_planner', 0))) else None
+                      and (budget.get('llm_planner', 0) or (trigger and trigger_key not in triggered))) else None
         if planning_trigger=='menu' and mode=='agent' and len(menu)>1 and plans<budget['max_plans']:
             use=model
         if not (sources.keys()-blocked_hosts-denied_origins) and menu[0]['tool'] in (_ORIGIN_ACTIONS | {web_index.WEB_ACTION}):
