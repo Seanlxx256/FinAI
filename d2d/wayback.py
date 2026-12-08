@@ -1,0 +1,63 @@
+"""Read the archived copy of a primary source when the live one refuses us.
+
+The archive returns the ISSUER'S OWN page as it was published, so the evidence
+tier does not change: this is still the primary document, only served from a
+different host. It is a fallback, never the first choice.
+
+    archived = wayback.lookup(url, timestamp)
+    if archived: text = wayback.text(archived.url)
+"""
+
+from __future__ import annotations
+
+import json
+import ssl
+import urllib.error
+import urllib.parse
+import urllib.request
+
+USER_AGENT = "FinAI corporate-action research (research@finai.example)"
+CA_BUNDLE = "/etc/ssl/cert.pem"
+
+
+def _context():
+    context = ssl.create_default_context()
+    try:
+        context.load_verify_locations(cafile=CA_BUNDLE)
+    except (OSError, ssl.SSLError):
+        pass
+    return context
+
+
+def _get(url: str, timeout: float = 25.0) -> bytes:
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(request, timeout=timeout, context=_context()) as response:
+        return response.read(4_000_000)
+
+
+def lookup(url: str, timestamp: str = "", timeout: float = 20.0):
+    """Return {url, timestamp} for the closest archived copy, or None."""
+    api = ("https://archive.org/wayback/available?url=" + urllib.parse.quote(url, safe="")
+           + (f"&timestamp={urllib.parse.quote(timestamp)}" if timestamp else ""))
+    try:
+        payload = json.loads(_get(api, timeout=timeout))
+    except (OSError, ValueError, urllib.error.HTTPError):
+        return None
+    closest = (payload.get("archived_snapshots") or {}).get("closest") or {}
+    if not closest.get("available") or not closest.get("url"):
+        return None
+    return {"url": closest["url"], "timestamp": closest.get("timestamp")}
+
+
+def text(url: str, timeout: float = 30.0):
+    """Fetch an archived page and return its readable text."""
+    try:
+        raw = _get(url, timeout=timeout)
+    except (OSError, urllib.error.HTTPError, ValueError):
+        return None
+    from .content.decode import decode_text
+    from .content.parse import parse_document
+    body = decode_text(raw, "")["text"]
+    parsed = parse_document(body.encode("utf-8"), url=url)
+    return {"text": parsed["text"], "url": url, "sha256": __import__("hashlib").sha256(raw).hexdigest(),
+            "quality": parsed["quality_status"]}

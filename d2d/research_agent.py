@@ -421,6 +421,47 @@ def _critic_reread(db, row, cache, start, end, model, budget):
         _write(db, 'critic_read', url=url, outcome='candidate_added')
     return added
 
+_PAGE_DATE_RX = re.compile(
+    r"(?:January|February|March|April|May|June|July|August|September|October|November|December)"
+    r"\s+\d{1,2},\s+20\d\d")
+
+
+def _archived_candidate(url, start, end):
+    """Read the issuer's own page from the archive when the live site refuses us.
+
+    The archive serves the issuer's published page itself, so the evidence stays
+    primary; it is a fallback for an unreachable live source, never a substitute.
+    """
+    from . import wayback
+    snapshot = wayback.lookup(url, start.isoformat())
+    if not snapshot:
+        return None
+    doc = wayback.text(snapshot["url"])
+    if not doc or not (doc.get("text") or "").strip():
+        return None
+    from .extract import extract_dividend_fields
+    from .textutil import parse_date
+    fields = extract_dividend_fields(doc["text"])
+    if not fields:
+        return None
+    suggestions = [{"field": item.field_name, "value": str(item.value), "quote": item.quote,
+                    "span": list(item.span), "extractor": item.extractor + "_archived"}
+                   for item in fields]
+    published = None
+    match = _PAGE_DATE_RX.search(doc["text"])
+    if match:
+        day = parse_date(match.group(0))
+        if day and start <= day <= end:
+            published = day.isoformat()
+            suggestions.append({"field": "announcement_date", "value": published, "quote": "",
+                                "span": [], "extractor": "archived_page_date_v1"})
+    return {"status": "needs_event_review", "source_type": "ISSUER", "source_tier": 1,
+            "url": url, "sha256": doc["sha256"], "accession": None,
+            "publication_date": published, "fetched_at": None,
+            "event_type_hint": "CASH_DISTRIBUTION", "event_flags": ["ARCHIVED"],
+            "field_suggestions": suggestions}
+
+
 def _apply(row,entries,case_id,stop,head,before):
     existing={(c['url'],c['sha256']) for c in row['candidates']}
     leads={(c['url'],c['sha256'],c['reason']) for c in row.get('review_leads',[])}
@@ -905,6 +946,16 @@ def _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetc
         except (OSError,ValueError,TypeError,KeyError) as exc:
             obs=dict(url=spec['url'],outcome='tool_error_'+type(exc).__name__,options=[],candidate=None,lead=None)
         attempts=f.recorder.attempts[offset:] if f is not None else []
+        # A refused or unreachable live source is not the end: the issuer's own
+        # page may still be readable from the archive, and it is still primary.
+        _outcome = obs.get('outcome') or ''
+        if (not obs.get('candidate') and isinstance(_outcome, str)
+                and (_outcome.startswith(('robots', 'http ', 'unavailable', 'access_challenge', 'tls_'))
+                     or _outcome.startswith('tool_error'))):
+            _archived = _archived_candidate(spec['url'], start, end)
+            if _archived:
+                obs['candidate'] = _archived
+                obs['outcome'] = 'archived_source'
         if (obs['outcome'] == 'access_challenge' or any(
                 a.http_status == 429 or (a.outcome.value == 'ROBOTS_DISALLOWED'
                 and a.detail != 'path disallowed by robots.txt')
