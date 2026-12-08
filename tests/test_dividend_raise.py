@@ -58,3 +58,12 @@ class InstallmentDividend(unittest.TestCase):
     def test_plain_dividend_is_not_an_installment(self):
         from d2d.extract import extract_installments
         self.assertEqual(extract_installments("declared a dividend of $0.25 per share payable in June 2027."), [])
+
+
+class RecordDatePhrasing(unittest.TestCase):
+    def test_clock_time_parenthetical_is_not_a_date(self):
+        from d2d.extract import extract_dividend_fields
+        text = ("The dividend is payable on September 30, 2026 to stockholders of record at the close of "
+                "business (5:00 p.m. Eastern Time) on September 2, 2026.")
+        fields = {f.field_name: str(f.value) for f in extract_dividend_fields(text)}
+        self.assertEqual(fields.get("record_date"), "2026-09-02")

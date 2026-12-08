@@ -131,7 +131,7 @@ RECORD_RX = re.compile(
     # filers insert a security qualifier here, e.g. XOM: "of record of common
     # stock at the close of business on November 16, 2026"
     r"(?:of\s+(?:the\s+)?(?:(?:(?-i:[A-Z][A-Z0-9]{0,8}(?:[.-][A-Z0-9]{1,3})?)|our)\s+)?(?:common\s+stock|capital\s+stock)\s+)?"
-    r"(?:as\s+of\s+|at\s+|on\s+)?(?:the\s+close\s+of\s+business\s+(?:on\s+|of\s+)?)?"
+    r"(?:as\s+of\s+|at\s+|on\s+)?(?:the\s+close\s+of\s+business\s*(?:\([^)]{0,80}\))?\s*(?:on\s+|of\s+)?)?"
     r"(?P<d>" + DATE_FRAG + r")", re.I)
 RECORD_RX2 = re.compile(r"record\s+date\s+(?:of\s+|is\s+|will\s+be\s+)?(?P<d>" + DATE_FRAG + r")", re.I)
 
