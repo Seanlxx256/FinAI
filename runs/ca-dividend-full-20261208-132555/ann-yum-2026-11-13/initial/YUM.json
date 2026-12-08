@@ -1,0 +1,156 @@
+{
+  "candidate_count": 0,
+  "end": "2026-11-13",
+  "mode": "monitor-capture",
+  "note": "Candidate coverage only. Review against source text and normalize stable event identities before official feed import.",
+  "securities": [
+    {
+      "attempt_counts": {
+        "HTTP_ERROR": 3,
+        "OK": 3
+      },
+      "attempts": [
+        {
+          "detail": "",
+          "elapsed_ms": 2195,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 1,
+          "source_type": "REGULATOR",
+          "step": "sec_submissions",
+          "url": "https://data.sec.gov/submissions/CIK0001041061.json"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 2695,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 2,
+          "source_type": "ISSUER",
+          "step": "official_ir_home",
+          "url": "https://investors.yum.com/news-events/financial-releases/default.aspx"
+        },
+        {
+          "detail": "http 301 same-origin location https://investors.yum.com/news-events/financial-releases/",
+          "elapsed_ms": 9616,
+          "from_cache": false,
+          "http_status": 301,
+          "outcome": "HTTP_ERROR",
+          "route_version": "independent-us-discovery",
+          "seq": 3,
+          "source_type": "ISSUER",
+          "step": "official_ir_archive_page",
+          "url": "https://investors.yum.com/news-events/financial-releases"
+        },
+        {
+          "detail": "http 301 same-origin location https://investors.yum.com/stock/dividend-history/",
+          "elapsed_ms": 9468,
+          "from_cache": false,
+          "http_status": 301,
+          "outcome": "HTTP_ERROR",
+          "route_version": "independent-us-discovery",
+          "seq": 4,
+          "source_type": "ISSUER",
+          "step": "official_ir_announcement",
+          "url": "https://investors.yum.com/stock/dividend-history"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 12902,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 5,
+          "source_type": "ISSUER",
+          "step": "official_ir_announcement",
+          "url": "https://investors.yum.com/stock/dividend-history/default.aspx"
+        },
+        {
+          "detail": "http 301 same-origin location https://investors.yum.com/stock/dsp-and-drip/",
+          "elapsed_ms": 6953,
+          "from_cache": false,
+          "http_status": 301,
+          "outcome": "HTTP_ERROR",
+          "route_version": "independent-us-discovery",
+          "seq": 6,
+          "source_type": "ISSUER",
+          "step": "official_ir_announcement",
+          "url": "https://investors.yum.com/stock/dsp-and-drip"
+        }
+      ],
+      "candidates": [],
+      "documents_available": 1,
+      "ir": {
+        "archive_pages": [
+          {
+            "sha256": "46a5dd6e98c8065c5d9de230a0f60484cf105aefeec8556c8d9e48575a033069",
+            "url": "https://investors.yum.com/news-events/financial-releases/default.aspx"
+          }
+        ],
+        "archive_stop": "page_unavailable",
+        "background_pages": [
+          {
+            "sha256": "b1c19a9e3e0022f1ccaae805a28b6129f4257aefc32e3b909c9c9a1a140640e4",
+            "url": "https://investors.yum.com/stock/dividend-history/default.aspx"
+          }
+        ],
+        "budget_limited": true,
+        "candidate_links": 8,
+        "complete": false,
+        "dated_articles": [],
+        "links_attempted": 3,
+        "ranked_links": 13,
+        "same_host_links": 8,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "examined",
+        "unavailable_page": "https://investors.yum.com/news-events/financial-releases",
+        "unavailable_reason": "http 301 same-origin location https://investors.yum.com/news-events/financial-releases/",
+        "unresolved_articles": [
+          {
+            "reason": "http 301 same-origin location https://investors.yum.com/stock/dividend-history/",
+            "sha256": "",
+            "url": "https://investors.yum.com/stock/dividend-history"
+          },
+          {
+            "reason": "http 301 same-origin location https://investors.yum.com/stock/dsp-and-drip/",
+            "sha256": "",
+            "url": "https://investors.yum.com/stock/dsp-and-drip"
+          }
+        ]
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "1041061",
+        "complete": false,
+        "filings_attempted": 0,
+        "identity_sha256": "b077989261adb5de5552beacc8b6a6f4828f7b10972e410e3cec1cacaebc8395",
+        "identity_source": "registered_cohort",
+        "matching_filings": 0,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2016-10-14",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 0,
+          "filing_indexes_read": 0,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "ticker": "YUM"
+    }
+  ],
+  "start": "2026-11-13"
+}

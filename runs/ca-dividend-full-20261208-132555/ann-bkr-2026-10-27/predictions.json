@@ -1,0 +1,133 @@
+{
+  "case_build_elapsed_ms": {
+    "BKR": 6265
+  },
+  "case_results_sha256": "89b94b57bce25effcbba960a69b69f62754925bdd85949167949e89160937861",
+  "protocol_sha256": "1cf64708c335291725d4ef7f682ef1d4be09043a98922bd22a5f2a4e7634ba08",
+  "research_sha256": "bcd16d7c1e5d786db0f0cd08979ca4adf5b2131f7e3eaf33d5c96a74c0351d2b",
+  "review_queue_sha256": "cf7c47866b2e566f34ee74389f7ae4041c1b7eef1fab4b2f0e43b8da98c63415",
+  "rows": [
+    {
+      "candidates": [
+        {
+          "accession": null,
+          "competing_components": [],
+          "doc_id": "f99ccd2aa11597af",
+          "event_flags": [],
+          "event_type_hint": "CASH_DISTRIBUTION",
+          "fetched_at": "2026-12-08T05:30:52+00:00",
+          "field_suggestions": [
+            {
+              "extractor": "amount_per_share_v1",
+              "field": "distribution_amount",
+              "quote": "27, 2026 (GLOBE NEWSWIRE) -- Baker Hughes (NASDAQ: BKR) announced today that the Baker Hughes Board of Directors declared a quarterly cash dividend of $0.23 per share of Class A common stock payable on Nov",
+              "span": [
+                1422,
+                1449
+              ],
+              "value": "0.23"
+            },
+            {
+              "extractor": "currency_symbol_derived_v1",
+              "field": "currency",
+              "quote": "27, 2026 (GLOBE NEWSWIRE) -- Baker Hughes (NASDAQ: BKR) announced today that the Baker Hughes Board of Directors declared a quarterly cash dividend of $0.23 per share of Class A common stock payable on Nov",
+              "span": [
+                1422,
+                1449
+              ],
+              "value": "USD"
+            },
+            {
+              "extractor": "pay_payable_v1",
+              "field": "pay_date",
+              "quote": "27, 2026 (GLOBE NEWSWIRE) -- Baker Hughes (NASDAQ: BKR) announced today that the Baker Hughes Board of Directors declared a quarterly cash dividend of $0.23 per share of Class A common stock payable on Nov. 20, 2026, to holders of record on Nov",
+              "span": [
+                1474,
+                1498
+              ],
+              "value": "2026-11-20"
+            },
+            {
+              "extractor": "record_holders_v1",
+              "field": "record_date",
+              "quote": "20, 2026, to holders of record on Nov. 10, 2026",
+              "span": [
+                1503,
+                1537
+              ],
+              "value": "2026-11-10"
+            }
+          ],
+          "publication_date": "2026-10-27",
+          "sha256": "7d9b09d3dd6d4c6c466a516e0d429a187965ba5172e94768f3549b5d3f158a6e",
+          "source_type": "ISSUER",
+          "status": "needs_event_review",
+          "url": "https://investors.bakerhughes.com/news/press-releases/news-details/2026/Baker-Hughes-Declares-Quarterly-Dividend-9b1492e78/default.aspx"
+        }
+      ],
+      "evidence_log_sha256": "000b112dbe8ccbb6dd31f6f4fe8e5d8b0d174e3d5f61bb702d2e3045ce5ff74e",
+      "review_leads": [],
+      "ticker": "BKR"
+    }
+  ],
+  "source_access_sha256": "8ae8d0adaf7967a5d65dd25e3f91eece3e184b9844536e9d93610d0eed03fd08",
+  "summary": {
+    "attributed_release_leads": 0,
+    "batch_outcomes": {
+      "candidate_found": 1
+    },
+    "candidates": 1,
+    "case_states": {
+      "human_review_required": 1
+    },
+    "context_calls": 1,
+    "continuation": {
+      "waiting_sources": 1
+    },
+    "document_model_calls": 1,
+    "initial_candidates": 0,
+    "issuer_status": {
+      "examined": 1
+    },
+    "model_configuration": "ready",
+    "model_selected_actions": 2,
+    "navigation_and_read_actions": {
+      "navigate": 10,
+      "read": 4
+    },
+    "new_candidate_documents": 1,
+    "planner_calls": 2,
+    "planner_calls_cap": 3,
+    "real_model_calls": 5,
+    "research_actions": 14,
+    "research_policy": "agent",
+    "reserved_document_calls": 3,
+    "review_leads": 0,
+    "review_queue": {
+      "human_review": 3
+    },
+    "shared_model_usage": [
+      {
+        "calls": 5,
+        "state": "done",
+        "tokens": 14863
+      }
+    ],
+    "tickers": 1,
+    "tickers_with_candidates": 1,
+    "wall_seconds": 156.63,
+    "work_slice": {
+      "elapsed_ms": 7554,
+      "jobs_completed": {
+        "discovery": 1,
+        "document": 1,
+        "model": 1
+      },
+      "parse_cache": {
+        "hits": 0,
+        "misses": 1
+      },
+      "stop_reason": "idle"
+    }
+  }
+}

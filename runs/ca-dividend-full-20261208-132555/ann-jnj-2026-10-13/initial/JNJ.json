@@ -1,0 +1,166 @@
+{
+  "candidate_count": 0,
+  "end": "2026-10-13",
+  "mode": "monitor-capture",
+  "note": "Candidate coverage only. Review against source text and normalize stable event identities before official feed import.",
+  "securities": [
+    {
+      "attempt_counts": {
+        "HTTP_ERROR": 1,
+        "OK": 7
+      },
+      "attempts": [
+        {
+          "detail": "",
+          "elapsed_ms": 2285,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 1,
+          "source_type": "REGULATOR",
+          "step": "sec_submissions",
+          "url": "https://data.sec.gov/submissions/CIK0000200406.json"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 1771,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 2,
+          "source_type": "REGULATOR",
+          "step": "sec_filing_index",
+          "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000189/index.json"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 1611,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 3,
+          "source_type": "REGULATOR",
+          "step": "sec_exhibit_document",
+          "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000189/a2026q3exhibit991.htm"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 1809,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 4,
+          "source_type": "REGULATOR",
+          "step": "sec_exhibit_document",
+          "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000189/a2026q3exhibit992.htm"
+        },
+        {
+          "detail": "http 301 same-origin location https://www.investor.jnj.com/overview/default.aspx",
+          "elapsed_ms": 2013,
+          "from_cache": false,
+          "http_status": 301,
+          "outcome": "HTTP_ERROR",
+          "route_version": "independent-us-discovery",
+          "seq": 5,
+          "source_type": "ISSUER",
+          "step": "official_ir_home",
+          "url": "https://www.investor.jnj.com/"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 10619,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 6,
+          "source_type": "ISSUER",
+          "step": "official_ir_archive_page",
+          "url": "https://www.investor.jnj.com/overview/default.aspx"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 10260,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 7,
+          "source_type": "ISSUER",
+          "step": "official_ir_announcement",
+          "url": "https://www.investor.jnj.com/stock-info/dividend-history/default.aspx"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 9542,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 8,
+          "source_type": "ISSUER",
+          "step": "official_ir_announcement",
+          "url": "https://www.investor.jnj.com/pipeline/2026-Key-events/default.aspx"
+        }
+      ],
+      "candidates": [],
+      "documents_available": 4,
+      "ir": {
+        "archive_pages": [
+          {
+            "sha256": "7cc3ba3317d05bf03e34edcabbed3c557959aabe8da1f61017ae8637653e1db5",
+            "url": "https://www.investor.jnj.com/overview/default.aspx"
+          }
+        ],
+        "archive_stop": "no_next_link",
+        "background_pages": [
+          {
+            "sha256": "e9c51ac704afd75fadcc0b5eea746981ea1bff64fa2461b74304a259f1b46add",
+            "url": "https://www.investor.jnj.com/stock-info/dividend-history/default.aspx"
+          }
+        ],
+        "budget_limited": false,
+        "candidate_links": 2,
+        "complete": false,
+        "dated_articles": [],
+        "links_attempted": 2,
+        "ranked_links": 6,
+        "same_host_links": 2,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "examined"
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "200406",
+        "complete": false,
+        "filings_attempted": 1,
+        "identity_sha256": "451ee55f1edad40883c7dd50b7fa9aebdc30cdffdbb79842397730ffa1eaf3dc",
+        "identity_source": "registered_cohort",
+        "matching_filings": 1,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2018-09-13",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 2,
+          "filing_indexes_read": 1,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "ticker": "JNJ"
+    }
+  ],
+  "start": "2026-10-13"
+}

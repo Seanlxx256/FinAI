@@ -1,0 +1,657 @@
+{
+  "audit": {
+    "entries": [
+      {
+        "action": "batch_initialized",
+        "actor": "rule",
+        "at": "2026-12-08T05:40:42.697942+00:00",
+        "config_sha256": "6193cf9ced0c0ec98f9c7aacd7951a6594d1abacd72db0568cbc256cfe02d01b",
+        "entry_hash": "1cfaeb97961bb8ecd82a15b6b9e229a20b3c17bb292cbbc8180afdb251fb7798",
+        "manifest_seed_count": 1,
+        "network_allowed": true,
+        "previous_hash": "",
+        "real_model_allowed": true,
+        "seeds_sha256": "472cc901457820e0ea37a622c165d7ab93e421f4babff5a9e0b8dd4326cece5b",
+        "seq": 1,
+        "universe": [
+          "SYK"
+        ],
+        "versions": [
+          "us-batch-6",
+          "content-parse-3",
+          "chunk-select-3",
+          "ai-reference-prompt-6",
+          "ai-reference-1"
+        ]
+      },
+      {
+        "action": "slice_started",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:40:42.710439+00:00",
+        "entry_hash": "5a1f2a1dcb482eeda8bde2175acacf1e2e9030f1c1fdb082733ed4fbd373bc1e",
+        "max_jobs": 13,
+        "max_model_calls": 6,
+        "max_model_tokens": 48000,
+        "max_seconds": 300,
+        "previous_hash": "1cfaeb97961bb8ecd82a15b6b9e229a20b3c17bb292cbbc8180afdb251fb7798",
+        "retry_snapshots": false,
+        "seq": 2
+      },
+      {
+        "action": "discovery_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T05:40:42.719952+00:00",
+        "attempts": [
+          {
+            "detail": "",
+            "elapsed_ms": 2424,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 1,
+            "source_type": "REGULATOR",
+            "step": "sec_submissions",
+            "url": "https://data.sec.gov/submissions/CIK0000310764.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 3393,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 2,
+            "source_type": "ISSUER",
+            "step": "official_ir_home",
+            "url": "https://investors.stryker.com/home/default.aspx"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 9821,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 3,
+            "source_type": "ISSUER",
+            "step": "official_ir_archive_page",
+            "url": "https://investors.stryker.com/press-releases/default.aspx"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 10491,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 4,
+            "source_type": "ISSUER",
+            "step": "official_ir_announcement",
+            "url": "https://investors.stryker.com/rss/PressRelease.aspx"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 9116,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 5,
+            "source_type": "ISSUER",
+            "step": "official_ir_announcement",
+            "url": "https://investors.stryker.com/stock-information/dividend-history/default.aspx"
+          },
+          {
+            "detail": "http 301 same-origin location https://investors.stryker.com/home/default.aspx",
+            "elapsed_ms": 9306,
+            "from_cache": false,
+            "http_status": 301,
+            "outcome": "HTTP_ERROR",
+            "route_version": "independent-us-discovery",
+            "seq": 6,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://investors.stryker.com/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 5541,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 7,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://investors.stryker.com/financial-information/quarterly-results/default.aspx"
+          },
+          {
+            "detail": "not found",
+            "elapsed_ms": 9549,
+            "from_cache": false,
+            "http_status": 404,
+            "outcome": "NOT_FOUND",
+            "route_version": "independent-us-discovery",
+            "seq": 8,
+            "source_type": "ISSUER",
+            "step": "research_search_sitemap",
+            "url": "https://investors.stryker.com/sitemap.xml"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1246,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 9,
+            "source_type": "ISSUER",
+            "step": "research_read_release",
+            "url": "https://investors.stryker.com/press-releases/news-details/2026/Stryker-declares-an-0-88-per-share-quarterly-dividend-cabaf911d/default.aspx"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 9825,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 10,
+            "source_type": "ISSUER",
+            "step": "research_read_release",
+            "url": "https://investors.stryker.com/press-releases/news-details/2026/Stryker-declares-an-0-88-per-share-quarterly-dividend-acbf45a80/default.aspx"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 9847,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 11,
+            "source_type": "ISSUER",
+            "step": "research_read_release",
+            "url": "https://investors.stryker.com/press-releases/news-details/2026/Stryker-declares-an-0-88-per-share-quarterly-dividend/default.aspx"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 10647,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 12,
+            "source_type": "ISSUER",
+            "step": "research_read_release",
+            "url": "https://investors.stryker.com/press-releases/news-details/2026/Stryker-declares-an-0-88-per-share-quarterly-dividend/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 9826,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 13,
+            "source_type": "ISSUER",
+            "step": "research_read_release",
+            "url": "https://investors.stryker.com/press-releases/news-details/2025/Stryker-declares-an-0-88-per-share-quarterly-dividend/default.aspx"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+            "elapsed_ms": 15629,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 14,
+            "source_type": "VENDOR",
+            "step": "search_publisher_archive",
+            "url": "https://www.nasdaq.com/market-activity/stocks/syk/press-releases"
+          }
+        ],
+        "candidate_links": [
+          {
+            "digest": "4e3598fca4d1ed38e0e0769a76fce6e0d2d147f83325d0b4e769e49e9418b500",
+            "new_occurrence": true,
+            "url": "https://investors.stryker.com/press-releases/news-details/2026/Stryker-declares-an-0-88-per-share-quarterly-dividend-cabaf911d/default.aspx"
+          }
+        ],
+        "entry_hash": "bda28f7ce9f0a71146e60820b04aed9f5ade1b7309d17637857a9c6e846eba38",
+        "previous_hash": "5a1f2a1dcb482eeda8bde2175acacf1e2e9030f1c1fdb082733ed4fbd373bc1e",
+        "rejected": [],
+        "seq": 3,
+        "summary": {
+          "attempt_counts": {
+            "HTTP_ERROR": 1,
+            "NOT_FOUND": 1,
+            "OK": 11,
+            "ROBOTS_DISALLOWED": 1
+          },
+          "candidate_links": 1,
+          "coverage_gaps": [
+            "source_attempt_incomplete"
+          ],
+          "discovery_outcome": "candidate_found",
+          "documents_available": 2,
+          "ir": {
+            "archive_pages": [
+              {
+                "sha256": "952056df660a6849ff6b5083a0abcebe30b59b1f424c2fa833e343e5547e5878",
+                "url": "https://investors.stryker.com/home/default.aspx"
+              },
+              {
+                "sha256": "f3be66866bb5eaeaba335673ef243226e54b86c07ab5c8c8b3612c1761dba4a5",
+                "url": "https://investors.stryker.com/press-releases/default.aspx"
+              }
+            ],
+            "archive_stop": "no_next_link",
+            "background_pages": [
+              {
+                "sha256": "db7275d0d85c8d3a63967b29154eef643dc7c96e5b61eb42389fccae8c87ae60",
+                "url": "https://investors.stryker.com/stock-information/dividend-history/default.aspx"
+              }
+            ],
+            "budget_limited": false,
+            "candidate_links": 2,
+            "complete": false,
+            "dated_articles": [],
+            "links_attempted": 2,
+            "ranked_links": 4,
+            "same_host_links": 2,
+            "scope": "configured issuer archive and same-host articles",
+            "status": "examined"
+          },
+          "origin": "manifest",
+          "rejected_links": 0,
+          "research_agent": {
+            "actions": 11,
+            "actions_by_type": {
+              "navigate": 6,
+              "read": 5
+            },
+            "added_candidates": 1,
+            "audit_head": "1e5c3f66a58208f9630879cd76ec38d92cf7c73d4a8a9ef20786234e1c8a6323",
+            "authority": "research_only",
+            "case_id": "98374d1cef58a9470969cc32489f0c7c08c8a88b63485d25d9acdcd73312d573",
+            "continuation": {
+              "blocked_hosts": [
+                "www.nasdaq.com"
+              ],
+              "frontier": [],
+              "state": "waiting_sources"
+            },
+            "coverage_complete": false,
+            "initial_candidates": 0,
+            "model_selections": 2,
+            "planner_calls": 2,
+            "planner_reported_tokens": {
+              "input": 847,
+              "output": 26
+            },
+            "remaining_evidence_need": {
+              "action": "find_corroborating_official_terms",
+              "document": "4e3598fca4d1ed38e0e0769a76fce6e0d2d147f83325d0b4e769e49e9418b500",
+              "missing": [
+                "currency"
+              ],
+              "published": "2026-08-05"
+            },
+            "rounds": 1,
+            "stop": "time_budget"
+          },
+          "research_exclusions": [
+            {
+              "doc_id": "ef08b6ef73d1f392",
+              "reason": "outside_disclosure_window",
+              "sha256": "9c4d2aabcb8e604ef3910556fd0a8169c3c08ce671abebd5683e28020e876129",
+              "url": "https://investors.stryker.com/press-releases/news-details/2026/Stryker-declares-an-0-88-per-share-quarterly-dividend-acbf45a80/default.aspx"
+            },
+            {
+              "doc_id": "8fca5d8c063cfecb",
+              "reason": "outside_disclosure_window",
+              "sha256": "9d42a9a62123e6c911593e6fa47298ade7332d08a790e7f442ef0e72e9eafb73",
+              "url": "https://investors.stryker.com/press-releases/news-details/2026/Stryker-declares-an-0-88-per-share-quarterly-dividend/default.aspx"
+            },
+            {
+              "doc_id": "748cf2f3080d82ad",
+              "reason": "outside_disclosure_window",
+              "sha256": "2520a9335057917bafb766cb025dcf6bcbf00d0242d290ca6d296077c860e403",
+              "url": "https://investors.stryker.com/press-releases/news-details/2026/Stryker-declares-an-0-88-per-share-quarterly-dividend/"
+            },
+            {
+              "doc_id": "051f8d27cf344cc0",
+              "reason": "outside_disclosure_window",
+              "sha256": "f8845600a6b2ee1214c2a769be06cf2b96df42daa14914da85fec1e2c0f42edf",
+              "url": "https://investors.stryker.com/press-releases/news-details/2025/Stryker-declares-an-0-88-per-share-quarterly-dividend/default.aspx"
+            }
+          ],
+          "review_leads": [],
+          "sec": {
+            "archive_page_gaps": [],
+            "archive_page_limit_reached": false,
+            "archive_pages_selected": 0,
+            "budget_limited": false,
+            "cik": "310764",
+            "complete": false,
+            "filings_attempted": 0,
+            "identity_sha256": "c44e4c7955e19a3c3dce1763684454359b5c50cc99733a586d5c06a7da268ac4",
+            "identity_source": "registered_cohort",
+            "matching_filings": 0,
+            "max_documents_per_filing": 2,
+            "older_index_not_examined": true,
+            "recent_list_oldest": "2017-03-23",
+            "retrieval": {
+              "document_access_failures": {},
+              "documents_read": 0,
+              "filing_indexes_read": 0,
+              "filing_indexes_unavailable": 0,
+              "unselected_filings": 0
+            },
+            "scope": "EDGAR recent current reports and selected exhibits",
+            "start_precedes_recent": false,
+            "status": "examined"
+          },
+          "source_confirmation": {
+            "checks": [],
+            "unresolved_leads": [
+              {
+                "label": "",
+                "search_rank": 10,
+                "url": "https://www.stockwatch.com/News/Item/U-z9804219-U%21SYK-20260805/U/SYK"
+              },
+              {
+                "label": "",
+                "search_rank": 12,
+                "url": "https://www.gngresearch.com/news/briefs/stryker-declares-0-88-quarterly-dividend-185eda/"
+              }
+            ]
+          },
+          "ticker": "SYK"
+        },
+        "ticker": "SYK"
+      },
+      {
+        "action": "document_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T05:40:42.765196+00:00",
+        "decision": "no_usable_references",
+        "digest": "4e3598fca4d1ed38e0e0769a76fce6e0d2d147f83325d0b4e769e49e9418b500",
+        "entry_hash": "5d783c8e42d381065f1d36274b78d90c2404a4a6bc343dff5a382ac975a475b1",
+        "model_enqueued": false,
+        "previous_hash": "bda28f7ce9f0a71146e60820b04aed9f5ade1b7309d17637857a9c6e846eba38",
+        "result_sha256": "63d348202cff98d867df0c007c5ec0e7600c8fc922dcd692a9bb594e9e1a1f4f",
+        "seq": 4,
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "4e3598fca4d1ed38e0e0769a76fce6e0d2d147f83325d0b4e769e49e9418b500",
+            "outcome": "selected",
+            "url": "https://investors.stryker.com/press-releases/news-details/2026/Stryker-declares-an-0-88-per-share-quarterly-dividend-cabaf911d/default.aspx"
+          }
+        ]
+      },
+      {
+        "action": "slice_stopped",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:40:42.768240+00:00",
+        "elapsed_ms": 63,
+        "entry_hash": "ec2c5b211e0b401fa9879664c4955caf7d0e8ffb298dd4e5f45d89e5dde276cc",
+        "jobs_completed": {
+          "discovery": 1,
+          "document": 1
+        },
+        "parse_cache": {
+          "hits": 0,
+          "misses": 1
+        },
+        "previous_hash": "5d783c8e42d381065f1d36274b78d90c2404a4a6bc343dff5a382ac975a475b1",
+        "seq": 5,
+        "stop_reason": "idle"
+      }
+    ],
+    "head": "ec2c5b211e0b401fa9879664c4955caf7d0e8ffb298dd4e5f45d89e5dde276cc",
+    "status": "verified"
+  },
+  "config": {
+    "caches": [
+      "E:\\work\\_UBS\\combined-ca\\runs\\ca-dividend-full-20261208-132555\\ann-syk-2026-08-05\\snapshots"
+    ],
+    "discovery_limits": {
+      "max_archive_pages": 4,
+      "max_docs": 3,
+      "max_filings": 10,
+      "max_ir_links": 5,
+      "max_ir_pages": 3
+    },
+    "end": "2026-08-05",
+    "implementation_sha256": "f736ef0fb9579daac28c7ffd41b565fa79b86d7ea2a38c224fbb93af83393894",
+    "live_model_id": "gpt-6.1-sol",
+    "registry": {
+      "SYK": {
+        "ir_home": "https://investors.stryker.com/home/default.aspx"
+      }
+    },
+    "simulate_model": false,
+    "start": "2026-08-05",
+    "versions": [
+      "us-batch-6",
+      "content-parse-3",
+      "chunk-select-3",
+      "ai-reference-prompt-6",
+      "ai-reference-1"
+    ]
+  },
+  "coverage": [
+    {
+      "attempt_counts": {
+        "HTTP_ERROR": 1,
+        "NOT_FOUND": 1,
+        "OK": 11,
+        "ROBOTS_DISALLOWED": 1
+      },
+      "candidate_links": 1,
+      "coverage_gaps": [
+        "source_attempt_incomplete"
+      ],
+      "discovery_outcome": "candidate_found",
+      "documents_available": 2,
+      "elapsed_ms": 0,
+      "ir": {
+        "archive_pages": [
+          {
+            "sha256": "952056df660a6849ff6b5083a0abcebe30b59b1f424c2fa833e343e5547e5878",
+            "url": "https://investors.stryker.com/home/default.aspx"
+          },
+          {
+            "sha256": "f3be66866bb5eaeaba335673ef243226e54b86c07ab5c8c8b3612c1761dba4a5",
+            "url": "https://investors.stryker.com/press-releases/default.aspx"
+          }
+        ],
+        "archive_stop": "no_next_link",
+        "background_pages": [
+          {
+            "sha256": "db7275d0d85c8d3a63967b29154eef643dc7c96e5b61eb42389fccae8c87ae60",
+            "url": "https://investors.stryker.com/stock-information/dividend-history/default.aspx"
+          }
+        ],
+        "budget_limited": false,
+        "candidate_links": 2,
+        "complete": false,
+        "dated_articles": [],
+        "links_attempted": 2,
+        "ranked_links": 4,
+        "same_host_links": 2,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "examined"
+      },
+      "origin": "manifest",
+      "rejected_links": 0,
+      "research_agent": {
+        "actions": 11,
+        "actions_by_type": {
+          "navigate": 6,
+          "read": 5
+        },
+        "added_candidates": 1,
+        "audit_head": "1e5c3f66a58208f9630879cd76ec38d92cf7c73d4a8a9ef20786234e1c8a6323",
+        "authority": "research_only",
+        "case_id": "98374d1cef58a9470969cc32489f0c7c08c8a88b63485d25d9acdcd73312d573",
+        "continuation": {
+          "blocked_hosts": [
+            "www.nasdaq.com"
+          ],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 0,
+        "model_selections": 2,
+        "planner_calls": 2,
+        "planner_reported_tokens": {
+          "input": 847,
+          "output": 26
+        },
+        "remaining_evidence_need": {
+          "action": "find_corroborating_official_terms",
+          "document": "4e3598fca4d1ed38e0e0769a76fce6e0d2d147f83325d0b4e769e49e9418b500",
+          "missing": [
+            "currency"
+          ],
+          "published": "2026-08-05"
+        },
+        "rounds": 1,
+        "stop": "time_budget"
+      },
+      "research_exclusions": [
+        {
+          "doc_id": "ef08b6ef73d1f392",
+          "reason": "outside_disclosure_window",
+          "sha256": "9c4d2aabcb8e604ef3910556fd0a8169c3c08ce671abebd5683e28020e876129",
+          "url": "https://investors.stryker.com/press-releases/news-details/2026/Stryker-declares-an-0-88-per-share-quarterly-dividend-acbf45a80/default.aspx"
+        },
+        {
+          "doc_id": "8fca5d8c063cfecb",
+          "reason": "outside_disclosure_window",
+          "sha256": "9d42a9a62123e6c911593e6fa47298ade7332d08a790e7f442ef0e72e9eafb73",
+          "url": "https://investors.stryker.com/press-releases/news-details/2026/Stryker-declares-an-0-88-per-share-quarterly-dividend/default.aspx"
+        },
+        {
+          "doc_id": "748cf2f3080d82ad",
+          "reason": "outside_disclosure_window",
+          "sha256": "2520a9335057917bafb766cb025dcf6bcbf00d0242d290ca6d296077c860e403",
+          "url": "https://investors.stryker.com/press-releases/news-details/2026/Stryker-declares-an-0-88-per-share-quarterly-dividend/"
+        },
+        {
+          "doc_id": "051f8d27cf344cc0",
+          "reason": "outside_disclosure_window",
+          "sha256": "f8845600a6b2ee1214c2a769be06cf2b96df42daa14914da85fec1e2c0f42edf",
+          "url": "https://investors.stryker.com/press-releases/news-details/2025/Stryker-declares-an-0-88-per-share-quarterly-dividend/default.aspx"
+        }
+      ],
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "310764",
+        "complete": false,
+        "filings_attempted": 0,
+        "identity_sha256": "c44e4c7955e19a3c3dce1763684454359b5c50cc99733a586d5c06a7da268ac4",
+        "identity_source": "registered_cohort",
+        "matching_filings": 0,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2017-03-23",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 0,
+          "filing_indexes_read": 0,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "source_confirmation": {
+        "checks": [],
+        "unresolved_leads": [
+          {
+            "label": "",
+            "search_rank": 10,
+            "url": "https://www.stockwatch.com/News/Item/U-z9804219-U%21SYK-20260805/U/SYK"
+          },
+          {
+            "label": "",
+            "search_rank": 12,
+            "url": "https://www.gngresearch.com/news/briefs/stryker-declares-0-88-quarterly-dividend-185eda/"
+          }
+        ]
+      },
+      "ticker": "SYK"
+    }
+  ],
+  "documents": [
+    {
+      "digest": "4e3598fca4d1ed38e0e0769a76fce6e0d2d147f83325d0b4e769e49e9418b500",
+      "elapsed_ms": 40,
+      "links": [
+        {
+          "published": "2026-08-05",
+          "source_type": "ISSUER",
+          "ticker": "SYK",
+          "url": "https://investors.stryker.com/press-releases/news-details/2026/Stryker-declares-an-0-88-per-share-quarterly-dividend-cabaf911d/default.aspx"
+        }
+      ],
+      "result": {
+        "evidence_url": "https://investors.stryker.com/press-releases/news-details/2026/Stryker-declares-an-0-88-per-share-quarterly-dividend-cabaf911d/default.aspx",
+        "model_route": null,
+        "omitted_rows": 0,
+        "references": 0,
+        "rules_by_publication_date": {
+          "2026-08-05": []
+        },
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "4e3598fca4d1ed38e0e0769a76fce6e0d2d147f83325d0b4e769e49e9418b500",
+            "outcome": "selected",
+            "url": "https://investors.stryker.com/press-releases/news-details/2026/Stryker-declares-an-0-88-per-share-quarterly-dividend-cabaf911d/default.aspx"
+          }
+        ],
+        "unresolved_rules_by_publication_date": {}
+      },
+      "status": "done"
+    }
+  ],
+  "mode": "pinned_sources_live_model",
+  "model": [],
+  "real_model_calls": 0,
+  "summary": {
+    "discovery_outcomes": {
+      "candidate_found": 1
+    },
+    "document_jobs": {
+      "done": 1
+    },
+    "model_budget": {
+      "reserved_or_spent_calls": 0,
+      "reserved_or_spent_tokens": 0,
+      "total_calls": 6,
+      "total_tokens": 48000
+    },
+    "model_jobs": {},
+    "model_routes": {},
+    "occurrences": 1,
+    "reported_usage": {},
+    "sec_status": {
+      "examined": 1
+    },
+    "securities": 1,
+    "simulated_usage": {},
+    "uncertain_model_jobs": 0
+  }
+}

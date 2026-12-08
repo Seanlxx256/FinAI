@@ -1,0 +1,640 @@
+{
+  "audit": {
+    "entries": [
+      {
+        "action": "batch_initialized",
+        "actor": "rule",
+        "at": "2026-12-08T02:53:15.825421+00:00",
+        "config_sha256": "6d8edb843ff56df282c8c42311d6dc4fb1d43c6b4c03c7c47be5a0f07347da3f",
+        "entry_hash": "ee680fdcd82ecbe004dd223fdf245de5a780be968fce5c05fb9da0964ba58f33",
+        "manifest_seed_count": 1,
+        "network_allowed": false,
+        "previous_hash": "",
+        "real_model_allowed": false,
+        "seeds_sha256": "d30c3fb4a3c32a108eec3f55b70e01bcbb91d09e4d43e1b199ce85142abc804a",
+        "seq": 1,
+        "universe": [
+          "APH"
+        ],
+        "versions": [
+          "us-batch-6",
+          "content-parse-3",
+          "chunk-select-3",
+          "ai-reference-prompt-6",
+          "ai-reference-1"
+        ]
+      },
+      {
+        "action": "slice_started",
+        "actor": "scheduler",
+        "at": "2026-12-08T02:53:15.831601+00:00",
+        "entry_hash": "995e150adb1811c975e444478fb6288a4c45618d8a9671799a18cbb63d872582",
+        "max_jobs": 13,
+        "max_model_calls": 0,
+        "max_model_tokens": 0,
+        "max_seconds": 300,
+        "previous_hash": "ee680fdcd82ecbe004dd223fdf245de5a780be968fce5c05fb9da0964ba58f33",
+        "retry_snapshots": false,
+        "seq": 2
+      },
+      {
+        "action": "discovery_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T02:53:15.838222+00:00",
+        "attempts": [
+          {
+            "detail": "",
+            "elapsed_ms": 2755,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 1,
+            "source_type": "REGULATOR",
+            "step": "sec_submissions",
+            "url": "https://data.sec.gov/submissions/CIK0000820313.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 2162,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 2,
+            "source_type": "REGULATOR",
+            "step": "sec_filing_index",
+            "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926091969/index.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1156,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 3,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926091969/tm2622441d1_ex99-1.htm"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1358,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 4,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926091969/tm2622441d1_8k.htm"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 2440,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 5,
+            "source_type": "ISSUER",
+            "step": "official_ir_home",
+            "url": "https://investors.amphenol.com/news-and-events/financial-news/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 10056,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 6,
+            "source_type": "ISSUER",
+            "step": "official_ir_announcement",
+            "url": "https://investors.amphenol.com/stock-information/dividend-and-stock-split-history/default.aspx"
+          },
+          {
+            "detail": "timeout",
+            "elapsed_ms": 21965,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "TIMEOUT",
+            "route_version": "independent-us-discovery",
+            "seq": 7,
+            "source_type": "VENDOR",
+            "step": "research_search_index",
+            "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=dividend+currency+per+share+2026+domainis%3Ainvestors.amphenol.com&mode=ArtList&format=json&maxrecords=15&startdatetime=20260806040000&enddatetime=20260807035959&sort=DateDesc"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1295,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 8,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://investors.amphenol.com/resources/investor-faq/default.aspx"
+          },
+          {
+            "detail": "shared host failure: timeout",
+            "elapsed_ms": 0,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "TIMEOUT",
+            "route_version": "independent-us-discovery",
+            "seq": 9,
+            "source_type": "VENDOR",
+            "step": "research_search_index",
+            "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=dividend+domainis%3Ainvestors.amphenol.com&mode=ArtList&format=json&maxrecords=15&startdatetime=20260806040000&enddatetime=20260807035959&sort=DateDesc"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 10051,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 10,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://investors.amphenol.com/home/default.aspx"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 9800,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 11,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://investors.amphenol.com/news-and-events/events/default.aspx"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 9933,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 12,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://investors.amphenol.com/news-and-events/financial-news/default.aspx"
+          },
+          {
+            "detail": "not found",
+            "elapsed_ms": 9648,
+            "from_cache": false,
+            "http_status": 404,
+            "outcome": "NOT_FOUND",
+            "route_version": "independent-us-discovery",
+            "seq": 13,
+            "source_type": "ISSUER",
+            "step": "research_search_sitemap",
+            "url": "https://investors.amphenol.com/sitemap.xml"
+          }
+        ],
+        "candidate_links": [
+          {
+            "digest": "944eed146153d56d632b51ea1c720c2929e7c2c8282b848cbda7c67c38bd3ebe",
+            "new_occurrence": true,
+            "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926091969/tm2622441d1_ex99-1.htm"
+          }
+        ],
+        "entry_hash": "99962a281c2f74326fd5734f8d0a52a3ee5b466b26309103c4ba4817638ed493",
+        "previous_hash": "995e150adb1811c975e444478fb6288a4c45618d8a9671799a18cbb63d872582",
+        "rejected": [],
+        "seq": 3,
+        "summary": {
+          "attempt_counts": {
+            "NOT_FOUND": 1,
+            "OK": 10,
+            "TIMEOUT": 2
+          },
+          "candidate_links": 1,
+          "coverage_gaps": [
+            "source_attempt_incomplete"
+          ],
+          "discovery_outcome": "candidate_found",
+          "documents_available": 3,
+          "ir": {
+            "archive_pages": [
+              {
+                "sha256": "ba04babbc3e960375c211c995f78ee450cbfdb3eaab2c87d499fd8e50c1a0481",
+                "url": "https://investors.amphenol.com/news-and-events/financial-news/"
+              }
+            ],
+            "archive_stop": "no_next_link",
+            "budget_limited": false,
+            "candidate_links": 1,
+            "complete": false,
+            "dated_articles": [],
+            "links_attempted": 1,
+            "ranked_links": 4,
+            "same_host_links": 1,
+            "scope": "configured issuer archive and same-host articles",
+            "status": "examined"
+          },
+          "origin": "manifest",
+          "rejected_links": 0,
+          "research_agent": {
+            "actions": 7,
+            "actions_by_type": {
+              "navigate": 7
+            },
+            "added_candidates": 0,
+            "audit_head": "b4f4627ace8596391735ad6a8fee2c25efd0742be1fbab5af761ee0b367fa12b",
+            "authority": "research_only",
+            "case_id": "7924ccaf5e631dc177326c308ca655d2e13f86471a2642e0d9a7f97f8a56e1a7",
+            "continuation": {
+              "blocked_hosts": [
+                "api.gdeltproject.org"
+              ],
+              "frontier": [],
+              "state": "waiting_sources"
+            },
+            "coverage_complete": false,
+            "initial_candidates": 1,
+            "model_selections": 0,
+            "planner_calls": 0,
+            "planner_reported_tokens": {},
+            "remaining_evidence_need": {
+              "action": "find_corroborating_official_terms",
+              "component": "unknown",
+              "component_unresolved": true,
+              "document": "944eed146153d56d632b51ea1c720c2929e7c2c8282b848cbda7c67c38bd3ebe",
+              "event_key": "5937e2d4bf4583770cffd1dc253ff09c1c75f0ed75f85ab402a5a5730ee8ffef",
+              "fields": {
+                "amount": "0.125",
+                "amount_basis": "post_split",
+                "cadence": "quarterly",
+                "pay_date": "2026-10-14",
+                "pre_split_amount_per_share": "0.25",
+                "record_date": "2026-09-22"
+              },
+              "missing": [
+                "currency"
+              ],
+              "published": "2026-08-06"
+            },
+            "rounds": 2,
+            "stop": "no_new_permitted_leads"
+          },
+          "review_leads": [],
+          "sec": {
+            "archive_page_gaps": [],
+            "archive_page_limit_reached": false,
+            "archive_pages_selected": 0,
+            "budget_limited": false,
+            "cik": "820313",
+            "complete": false,
+            "filings_attempted": 1,
+            "identity_sha256": "f239615e0cfd424e692610fea1fcc1fcd212c304163ff9551621023eb24d9255",
+            "identity_source": "registered_cohort",
+            "matching_filings": 1,
+            "max_documents_per_filing": 2,
+            "older_index_not_examined": true,
+            "recent_list_oldest": "2014-08-12",
+            "retrieval": {
+              "document_access_failures": {},
+              "documents_read": 2,
+              "filing_indexes_read": 1,
+              "filing_indexes_unavailable": 0,
+              "unselected_filings": 0
+            },
+            "scope": "EDGAR recent current reports and selected exhibits",
+            "start_precedes_recent": false,
+            "status": "examined"
+          },
+          "ticker": "APH"
+        },
+        "ticker": "APH"
+      },
+      {
+        "action": "document_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T02:53:15.849650+00:00",
+        "decision": "incomplete_or_ambiguous",
+        "digest": "944eed146153d56d632b51ea1c720c2929e7c2c8282b848cbda7c67c38bd3ebe",
+        "entry_hash": "1d2c1006a4cd53e2c2bfe74a3b7396e1bb1153c67249a237d1ceee5d9eb26224",
+        "model_enqueued": false,
+        "previous_hash": "99962a281c2f74326fd5734f8d0a52a3ee5b466b26309103c4ba4817638ed493",
+        "result_sha256": "6ff05fdd6e18f85200d9039ec8c526deb1f69842e46c608284f2e6c6754ea680",
+        "seq": 4,
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "944eed146153d56d632b51ea1c720c2929e7c2c8282b848cbda7c67c38bd3ebe",
+            "outcome": "selected",
+            "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926091969/tm2622441d1_ex99-1.htm"
+          }
+        ]
+      },
+      {
+        "action": "slice_stopped",
+        "actor": "scheduler",
+        "at": "2026-12-08T02:53:15.851790+00:00",
+        "elapsed_ms": 22,
+        "entry_hash": "640938642700c745e66ead41ca5cdfb356b2e5250a46e9199d0c99f3b78039e9",
+        "jobs_completed": {
+          "discovery": 1,
+          "document": 1
+        },
+        "parse_cache": {
+          "hits": 0,
+          "misses": 1
+        },
+        "previous_hash": "1d2c1006a4cd53e2c2bfe74a3b7396e1bb1153c67249a237d1ceee5d9eb26224",
+        "seq": 5,
+        "stop_reason": "idle"
+      }
+    ],
+    "head": "640938642700c745e66ead41ca5cdfb356b2e5250a46e9199d0c99f3b78039e9",
+    "status": "verified"
+  },
+  "config": {
+    "caches": [
+      "E:\\work\\_UBS\\combined-ca\\runs\\ca-a-live-bcc7cf3-20261208\\aph-rules\\snapshots"
+    ],
+    "discovery_limits": {
+      "max_archive_pages": 4,
+      "max_docs": 3,
+      "max_filings": 10,
+      "max_ir_links": 5,
+      "max_ir_pages": 3
+    },
+    "end": "2026-08-06",
+    "implementation_sha256": "f736ef0fb9579daac28c7ffd41b565fa79b86d7ea2a38c224fbb93af83393894",
+    "registry": {
+      "APH": {
+        "ir_home": "https://investors.amphenol.com/news-and-events/financial-news/"
+      }
+    },
+    "simulate_model": false,
+    "start": "2026-08-06",
+    "versions": [
+      "us-batch-6",
+      "content-parse-3",
+      "chunk-select-3",
+      "ai-reference-prompt-6",
+      "ai-reference-1"
+    ]
+  },
+  "coverage": [
+    {
+      "attempt_counts": {
+        "NOT_FOUND": 1,
+        "OK": 10,
+        "TIMEOUT": 2
+      },
+      "candidate_links": 1,
+      "coverage_gaps": [
+        "source_attempt_incomplete"
+      ],
+      "discovery_outcome": "candidate_found",
+      "documents_available": 3,
+      "elapsed_ms": 0,
+      "ir": {
+        "archive_pages": [
+          {
+            "sha256": "ba04babbc3e960375c211c995f78ee450cbfdb3eaab2c87d499fd8e50c1a0481",
+            "url": "https://investors.amphenol.com/news-and-events/financial-news/"
+          }
+        ],
+        "archive_stop": "no_next_link",
+        "budget_limited": false,
+        "candidate_links": 1,
+        "complete": false,
+        "dated_articles": [],
+        "links_attempted": 1,
+        "ranked_links": 4,
+        "same_host_links": 1,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "examined"
+      },
+      "origin": "manifest",
+      "rejected_links": 0,
+      "research_agent": {
+        "actions": 7,
+        "actions_by_type": {
+          "navigate": 7
+        },
+        "added_candidates": 0,
+        "audit_head": "b4f4627ace8596391735ad6a8fee2c25efd0742be1fbab5af761ee0b367fa12b",
+        "authority": "research_only",
+        "case_id": "7924ccaf5e631dc177326c308ca655d2e13f86471a2642e0d9a7f97f8a56e1a7",
+        "continuation": {
+          "blocked_hosts": [
+            "api.gdeltproject.org"
+          ],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 1,
+        "model_selections": 0,
+        "planner_calls": 0,
+        "planner_reported_tokens": {},
+        "remaining_evidence_need": {
+          "action": "find_corroborating_official_terms",
+          "component": "unknown",
+          "component_unresolved": true,
+          "document": "944eed146153d56d632b51ea1c720c2929e7c2c8282b848cbda7c67c38bd3ebe",
+          "event_key": "5937e2d4bf4583770cffd1dc253ff09c1c75f0ed75f85ab402a5a5730ee8ffef",
+          "fields": {
+            "amount": "0.125",
+            "amount_basis": "post_split",
+            "cadence": "quarterly",
+            "pay_date": "2026-10-14",
+            "pre_split_amount_per_share": "0.25",
+            "record_date": "2026-09-22"
+          },
+          "missing": [
+            "currency"
+          ],
+          "published": "2026-08-06"
+        },
+        "rounds": 2,
+        "stop": "no_new_permitted_leads"
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "820313",
+        "complete": false,
+        "filings_attempted": 1,
+        "identity_sha256": "f239615e0cfd424e692610fea1fcc1fcd212c304163ff9551621023eb24d9255",
+        "identity_source": "registered_cohort",
+        "matching_filings": 1,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2014-08-12",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 2,
+          "filing_indexes_read": 1,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "ticker": "APH"
+    }
+  ],
+  "documents": [
+    {
+      "digest": "944eed146153d56d632b51ea1c720c2929e7c2c8282b848cbda7c67c38bd3ebe",
+      "elapsed_ms": 9,
+      "links": [
+        {
+          "published": "2026-08-06",
+          "source_type": "REGULATOR",
+          "ticker": "APH",
+          "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926091969/tm2622441d1_ex99-1.htm"
+        }
+      ],
+      "result": {
+        "evidence_url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926091969/tm2622441d1_ex99-1.htm",
+        "model_route": "incomplete_or_ambiguous",
+        "omitted_rows": 0,
+        "references": 4,
+        "review_next_step": "manual_evidence_review",
+        "rules_by_publication_date": {
+          "2026-08-06": [
+            {
+              "component": "unknown",
+              "component_basis": "unproven",
+              "declaration_span": [
+                931,
+                1158
+              ],
+              "field_errors": {},
+              "field_evidence": {
+                "amount": {
+                  "quote": "$0.125 per share",
+                  "source": {
+                    "paragraph_id": "p4"
+                  },
+                  "span": [
+                    1048,
+                    1064
+                  ],
+                  "value": "0.125"
+                },
+                "amount_basis": {
+                  "quote": "$0.125 per share post-split) to be paid on October 14, 2026 to shareholders of record as of September 22, 2026",
+                  "source": {
+                    "paragraph_id": "p4"
+                  },
+                  "span": [
+                    1048,
+                    1158
+                  ],
+                  "value": "post_split"
+                },
+                "cadence": {
+                  "quote": "third quarter 2026 ",
+                  "source": {
+                    "paragraph_id": "p4"
+                  },
+                  "span": [
+                    963,
+                    982
+                  ],
+                  "value": "quarterly"
+                },
+                "pay_date": {
+                  "quote": "October 14, 2026",
+                  "source": {
+                    "paragraph_id": "p4"
+                  },
+                  "span": [
+                    1091,
+                    1107
+                  ],
+                  "value": "2026-10-14"
+                },
+                "pre_split_amount_per_share": {
+                  "quote": "$0.25 per share",
+                  "source": {
+                    "paragraph_id": "p4"
+                  },
+                  "span": [
+                    1028,
+                    1043
+                  ],
+                  "value": "0.25"
+                },
+                "record_date": {
+                  "quote": "September 22, 2026",
+                  "source": {
+                    "paragraph_id": "p4"
+                  },
+                  "span": [
+                    1140,
+                    1158
+                  ],
+                  "value": "2026-09-22"
+                }
+              },
+              "fields_grounded": 6,
+              "grounding_rejections": [
+                "component_needs_review"
+              ],
+              "source": {
+                "paragraph_id": "p4"
+              }
+            }
+          ]
+        },
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "944eed146153d56d632b51ea1c720c2929e7c2c8282b848cbda7c67c38bd3ebe",
+            "outcome": "selected",
+            "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926091969/tm2622441d1_ex99-1.htm"
+          }
+        ],
+        "unresolved_rules_by_publication_date": {}
+      },
+      "status": "done"
+    }
+  ],
+  "mode": "offline_replay",
+  "model": [],
+  "real_model_calls": 0,
+  "summary": {
+    "discovery_outcomes": {
+      "candidate_found": 1
+    },
+    "document_jobs": {
+      "done": 1
+    },
+    "model_budget": {
+      "reserved_or_spent_calls": 0,
+      "reserved_or_spent_tokens": 0,
+      "total_calls": 0,
+      "total_tokens": 0
+    },
+    "model_jobs": {},
+    "model_routes": {
+      "incomplete_or_ambiguous": 1
+    },
+    "occurrences": 1,
+    "sec_status": {
+      "examined": 1
+    },
+    "securities": 1,
+    "simulated_usage": {}
+  }
+}

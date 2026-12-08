@@ -1,0 +1,146 @@
+{
+  "case_build_elapsed_ms": {
+    "YUM": 25
+  },
+  "case_results_sha256": "9430166a74cc0ac61349af96b6dcc502716c38756c7b196d23294bd3ec3271c4",
+  "protocol_sha256": "39b113257ecaebccd52c60c92db386ebe54ee413174e30c121538e4793e75999",
+  "research_sha256": "27995017dfe95ce090fd157021a4a9a2822c9e6e2ac6eb8f9de87f99bd851e67",
+  "review_queue_sha256": "fef4c00c970655e28675992909a6849bd4714d81dfce2181db40f6b0b418a14e",
+  "rows": [
+    {
+      "candidates": [
+        {
+          "accession": null,
+          "competing_components": [
+            {
+              "amount": "0.75",
+              "component": "ordinary",
+              "currency_token": "$",
+              "quote": "Quarterly Dividend of $0.75 Per Share",
+              "share_class": "",
+              "span": [
+                2393,
+                2430
+              ]
+            },
+            {
+              "amount": "0.75",
+              "component": "ordinary",
+              "currency_token": "$",
+              "quote": "dividend of $0.75 per share of common stock",
+              "share_class": "common",
+              "span": [
+                2595,
+                2638
+              ]
+            }
+          ],
+          "doc_id": "7870d86b67ccf49f",
+          "event_flags": [],
+          "event_type_hint": "CASH_DISTRIBUTION",
+          "fetched_at": "2026-12-08T06:08:17+00:00",
+          "field_suggestions": [
+            {
+              "extractor": "amount_per_share_v1",
+              "field": "distribution_amount",
+              "quote": "Declares Quarterly Dividend of $0.75 Per Share 11/13/2026 Download the PDF version PDF Format (opens in new window) LOUISVILLE, Ky.--(BUSINESS WIRE)-- Yum! Brands, Inc",
+              "span": [
+                2403,
+                2430
+              ],
+              "value": "0.75"
+            },
+            {
+              "extractor": "currency_symbol_derived_v1",
+              "field": "currency",
+              "quote": "Declares Quarterly Dividend of $0.75 Per Share 11/13/2026 Download the PDF version PDF Format (opens in new window) LOUISVILLE, Ky.--(BUSINESS WIRE)-- Yum! Brands, Inc",
+              "span": [
+                2403,
+                2430
+              ],
+              "value": "USD"
+            },
+            {
+              "extractor": "record_holders_v1",
+              "field": "record_date",
+              "quote": "The quarterly cash dividend will be distributed December 11, 2026, to shareholders of record at the close of business on November 27, 2026",
+              "span": [
+                2710,
+                2778
+              ],
+              "value": "2026-11-27"
+            }
+          ],
+          "publication_date": "2026-11-13",
+          "sha256": "31a00c10f20e0b453cbb81bf6d8ba4eb320f07490def88b498a40356c61634c8",
+          "source_type": "ISSUER",
+          "status": "needs_event_review",
+          "url": "https://investors.yum.com/news-events/financial-releases/news-details/2026/Yum-Brands-Inc--Declares-Quarterly-Dividend-of-0-75-Per-Share-0bee54233/default.aspx"
+        }
+      ],
+      "evidence_log_sha256": "21503ac0d6f2201230d4d8f3f197e9fcbbc39608d787df3e60750168cdb30a57",
+      "review_leads": [],
+      "ticker": "YUM"
+    }
+  ],
+  "source_access_sha256": "76d5667f679641d25165935e2d0f7f32d7e0161d89ff8aab999abfb4fd7016a3",
+  "summary": {
+    "attributed_release_leads": 0,
+    "batch_outcomes": {
+      "candidate_found": 1
+    },
+    "candidates": 1,
+    "case_states": {
+      "human_review_required": 1
+    },
+    "context_calls": 0,
+    "continuation": {
+      "waiting_sources": 1
+    },
+    "document_model_calls": 1,
+    "initial_candidates": 0,
+    "issuer_status": {
+      "examined": 1
+    },
+    "model_configuration": "ready",
+    "model_selected_actions": 2,
+    "navigation_and_read_actions": {
+      "navigate": 13,
+      "read": 1
+    },
+    "new_candidate_documents": 1,
+    "planner_calls": 2,
+    "planner_calls_cap": 3,
+    "real_model_calls": 4,
+    "research_actions": 14,
+    "research_policy": "agent",
+    "reserved_document_calls": 3,
+    "review_leads": 0,
+    "review_queue": {
+      "human_review": 2
+    },
+    "shared_model_usage": [
+      {
+        "calls": 4,
+        "state": "done",
+        "tokens": 14463
+      }
+    ],
+    "tickers": 1,
+    "tickers_with_candidates": 1,
+    "wall_seconds": 215.44,
+    "work_slice": {
+      "elapsed_ms": 5710,
+      "jobs_completed": {
+        "discovery": 1,
+        "document": 1,
+        "model": 1
+      },
+      "parse_cache": {
+        "hits": 0,
+        "misses": 1
+      },
+      "stop_reason": "idle"
+    }
+  }
+}

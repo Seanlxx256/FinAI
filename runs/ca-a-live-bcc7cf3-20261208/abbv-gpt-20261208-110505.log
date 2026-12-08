@@ -1,0 +1,17 @@
+Windows research launcher: file locks, closed-file atomic replacement, reviewer authentication disabled
+Traceback (most recent call last):
+  File "<stdin>", line 41, in <module>
+  File "<frozen runpy>", line 294, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "tools/run_independent_discovery.py", line 357, in <module>
+    run(args)
+    ~~~^^^^^^
+  File "tools/run_independent_discovery.py", line 96, in run
+    return _capture(a, model, cfg)
+  File "tools/run_independent_discovery.py", line 123, in _capture
+    return _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener)
+  File "tools/run_independent_discovery.py", line 156, in _work
+    raise ValueError(f'OpenAI discovery needs {len(ids)} planner calls and at least '
+                     f'{WEB_SEARCH_RESERVATION*len(ids)} planner tokens to reserve one search per ticker')
+ValueError: OpenAI discovery needs 1 planner calls and at least 16000 planner tokens to reserve one search per ticker

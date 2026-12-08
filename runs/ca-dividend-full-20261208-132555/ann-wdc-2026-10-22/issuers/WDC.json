@@ -1,0 +1,332 @@
+{
+  "acquisition_elapsed_ms": 69997,
+  "candidate_count": 1,
+  "end": "2026-10-22",
+  "mode": "monitor-capture",
+  "note": "Candidate coverage only. Review against source text and normalize stable event identities before official feed import.",
+  "securities": [
+    {
+      "attempt_counts": {
+        "OK": 5,
+        "ROBOTS_DISALLOWED": 2
+      },
+      "attempts": [
+        {
+          "detail": "",
+          "elapsed_ms": 2308,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 1,
+          "source_type": "REGULATOR",
+          "step": "sec_submissions",
+          "url": "https://data.sec.gov/submissions/CIK0000106040.json"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 2799,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 2,
+          "source_type": "REGULATOR",
+          "step": "sec_filing_index",
+          "url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/index.json"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 2020,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 3,
+          "source_type": "REGULATOR",
+          "step": "sec_exhibit_document",
+          "url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/a4ex991-pressreleaseq127.htm"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 1326,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 4,
+          "source_type": "REGULATOR",
+          "step": "sec_exhibit_document",
+          "url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/wdc-20261022.htm"
+        },
+        {
+          "detail": "robots.txt returned 401/403; whole host off limits",
+          "elapsed_ms": 793,
+          "from_cache": false,
+          "http_status": null,
+          "outcome": "ROBOTS_DISALLOWED",
+          "route_version": "independent-us-discovery",
+          "seq": 5,
+          "source_type": "ISSUER",
+          "step": "official_ir_home",
+          "url": "https://investor.wdc.com/investor-relations"
+        },
+        {
+          "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+          "elapsed_ms": 15638,
+          "from_cache": false,
+          "http_status": null,
+          "outcome": "ROBOTS_DISALLOWED",
+          "route_version": "independent-us-discovery",
+          "seq": 6,
+          "source_type": "EXCHANGE",
+          "step": "research_confirm_issuer_origin",
+          "url": "https://www.nasdaq.com/market-activity/stocks/wdc"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 2757,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 7,
+          "source_type": "REGULATOR",
+          "step": "research_confirm_issuer_origin_from_filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026057139/wdc-20260703.htm"
+        }
+      ],
+      "candidates": [
+        {
+          "accession": "0001628280-26-066882",
+          "competing_components": [],
+          "doc_id": "516b52b34327bc2d",
+          "event_flags": [],
+          "event_type_hint": "CASH_DISTRIBUTION",
+          "fetched_at": "2026-12-08T05:41:03+00:00",
+          "field_suggestions": [
+            {
+              "extractor": "amount_per_share_v1",
+              "field": "distribution_amount",
+              "quote": "Dividend WD’s Board of Directors declared a cash dividend of $0.175 per share of the company’s common stock, which will be paid on December 17, 2026 to stockholders of record as of the close of business on December 4, 2026",
+              "span": [
+                3715,
+                3743
+              ],
+              "value": "0.175"
+            },
+            {
+              "extractor": "currency_symbol_derived_v1",
+              "field": "currency",
+              "quote": "Dividend WD’s Board of Directors declared a cash dividend of $0.175 per share of the company’s common stock, which will be paid on December 17, 2026 to stockholders of record as of the close of business on December 4, 2026",
+              "span": [
+                3715,
+                3743
+              ],
+              "value": "USD"
+            },
+            {
+              "extractor": "pay_payable_v1",
+              "field": "pay_date",
+              "quote": "Dividend WD’s Board of Directors declared a cash dividend of $0.175 per share of the company’s common stock, which will be paid on December 17, 2026 to stockholders of record as of the close of business on December 4, 2026",
+              "span": [
+                3789,
+                3814
+              ],
+              "value": "2026-12-17"
+            },
+            {
+              "extractor": "record_holders_v1",
+              "field": "record_date",
+              "quote": "Dividend WD’s Board of Directors declared a cash dividend of $0.175 per share of the company’s common stock, which will be paid on December 17, 2026 to stockholders of record as of the close of business on December 4, 2026",
+              "span": [
+                3818,
+                3888
+              ],
+              "value": "2026-12-04"
+            }
+          ],
+          "publication_date": "2026-10-22",
+          "sha256": "a38e81d1a1ec031ec694c98ca3bc05d0895fac17a05d9d14986f02b2c7d48d76",
+          "source_type": "REGULATOR",
+          "status": "needs_event_review",
+          "url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/a4ex991-pressreleaseq127.htm"
+        }
+      ],
+      "documents_available": 2,
+      "ir": {
+        "archive_pages": [],
+        "archive_stop": "page_unavailable",
+        "complete": false,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "home_unavailable",
+        "unavailable_page": "https://investor.wdc.com/investor-relations",
+        "unavailable_reason": "robots: robots.txt returned 401/403; whole host off limits"
+      },
+      "research_agent": {
+        "actions": 5,
+        "actions_by_type": {
+          "navigate": 3,
+          "read": 2
+        },
+        "added_candidates": 0,
+        "audit_head": "643259becffdace41e86b42fb44742958144a1200c1c440d306a5478d49baa86",
+        "authority": "research_only",
+        "case_id": "26b6e19f96f043d9a508a5d3ea9a12198ae98a97d930e4a9f2191fbf8747000a",
+        "continuation": {
+          "blocked_hosts": [
+            "investor.wdc.com",
+            "www.nasdaq.com"
+          ],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 1,
+        "model_selections": 0,
+        "planner_calls": 0,
+        "planner_reported_tokens": {},
+        "remaining_evidence_need": {
+          "action": "find_corroborating_official_terms",
+          "component": "unknown",
+          "component_unresolved": true,
+          "document": "a38e81d1a1ec031ec694c98ca3bc05d0895fac17a05d9d14986f02b2c7d48d76",
+          "event_key": "052d7e694474c433e64d68aa3023df91a79d9b35bc4e02a2120f7965944ccfca",
+          "fields": {
+            "amount": "0.175",
+            "pay_date": "2026-12-17",
+            "record_date": "2026-12-04"
+          },
+          "missing": [
+            "currency"
+          ],
+          "published": "2026-10-22"
+        },
+        "rounds": 1,
+        "stop": "no_new_permitted_leads"
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "106040",
+        "complete": false,
+        "filings_attempted": 1,
+        "identity_sha256": "fd804070ff55cfc6051e3b23d8c6913942b4d3ec7d78dcd68c1b410b2cb3ef95",
+        "identity_source": "registered_cohort",
+        "matching_filings": 1,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2019-03-08",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 2,
+          "filing_indexes_read": 1,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "source_confirmation": {
+        "checks": [
+          {
+            "confirmed_origins": {},
+            "outcome": "robots: robots.txt unreachable; not assuming permission (connection_deadline)",
+            "sha256": null,
+            "url": "https://www.nasdaq.com/market-activity/stocks/wdc"
+          },
+          {
+            "confirmed_origins": {
+              "www.westerndigital.com": {
+                "home": "https://www.westerndigital.com",
+                "profile_sha256": "ce2821edcec66412d24ec31dd0d5caf8f01092d36521d94725a26c05bdc4a802",
+                "profile_url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026057139/wdc-20260703.htm",
+                "quote": "our website at www.westerndigital.com",
+                "security_identity": {
+                  "sha256": "fd804070ff55cfc6051e3b23d8c6913942b4d3ec7d78dcd68c1b410b2cb3ef95",
+                  "url": "https://data.sec.gov/submissions/CIK0000106040.json"
+                },
+                "source_label": "website",
+                "span": [
+                  41547,
+                  41584
+                ]
+              }
+            },
+            "outcome": "issuer_origin_confirmed",
+            "sha256": "ce2821edcec66412d24ec31dd0d5caf8f01092d36521d94725a26c05bdc4a802",
+            "url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026057139/wdc-20260703.htm"
+          }
+        ],
+        "unresolved_leads": [
+          {
+            "label": "Investor FAQ or dividend history",
+            "search_rank": 1,
+            "url": "https://investor.wdc.com/stock-information/dividend-history"
+          },
+          {
+            "label": "Investor FAQ or dividend history",
+            "search_rank": 7,
+            "url": "https://wdc.gcs-web.com/stock-information/dividend-history"
+          },
+          {
+            "label": "Investor FAQ or dividend history",
+            "search_rank": 16,
+            "url": "https://wdc.gcs-web.com/resources/investor-faqs"
+          },
+          {
+            "label": "",
+            "search_rank": 17,
+            "url": "https://www.quantellect.ai/us/stocks/nasdaq/wdc/dividends"
+          },
+          {
+            "label": "",
+            "search_rank": 19,
+            "url": "https://stockanalysis.com/stocks/wdc/dividend/"
+          },
+          {
+            "label": "",
+            "search_rank": 21,
+            "url": "https://ycharts.com/companies/WDC/dividend"
+          },
+          {
+            "label": "Investor FAQ or dividend history",
+            "search_rank": 22,
+            "url": "https://www.dividendinvestor.com/dividend-history-detail/wdc/"
+          },
+          {
+            "label": "",
+            "search_rank": 23,
+            "url": "https://wdc.gcs-web.com/news-releases/news-release-details/wd-reports-fiscal-first-quarter-2027-financial-results"
+          },
+          {
+            "label": "",
+            "search_rank": 24,
+            "url": "https://www.reddit.com/r/dividends/comments/1t19g6b/western_digital_wdc_dividend_increase_2026/"
+          },
+          {
+            "label": "",
+            "search_rank": 25,
+            "url": "https://www.kiplinger.com/investing/stocks/dividend-stocks/best-dividend-stocks-you-can-count-on"
+          },
+          {
+            "label": "",
+            "search_rank": 26,
+            "url": "https://www.kiplinger.com/investing/etfs/best-monthly-dividend-etfs"
+          },
+          {
+            "label": "",
+            "search_rank": 27,
+            "url": "https://en.wikipedia.org/wiki/Dividend"
+          }
+        ]
+      },
+      "ticker": "WDC"
+    }
+  ],
+  "start": "2026-10-22"
+}

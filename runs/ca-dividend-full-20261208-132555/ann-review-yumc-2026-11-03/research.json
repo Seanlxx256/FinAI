@@ -1,0 +1,685 @@
+{
+  "audit": {
+    "entries": [
+      {
+        "action": "batch_initialized",
+        "actor": "rule",
+        "at": "2026-12-08T06:05:50.449111+00:00",
+        "config_sha256": "a1b81b9652c708d4dc0ba3847d8555c52a1f7e85d22b9ae7f589d366078fc97c",
+        "entry_hash": "5cff64f979be7a126e1441186d84afea121fb6a4f06d121915dc1ca3cbd5ed8d",
+        "manifest_seed_count": 1,
+        "network_allowed": true,
+        "previous_hash": "",
+        "real_model_allowed": true,
+        "seeds_sha256": "878ea29974df6aafbe544eebd5ed10e6bf1a7091ef7ada2e612e2f563c5a8e3c",
+        "seq": 1,
+        "universe": [
+          "YUMC"
+        ],
+        "versions": [
+          "us-batch-6",
+          "content-parse-3",
+          "chunk-select-3",
+          "ai-reference-prompt-6",
+          "ai-reference-1"
+        ]
+      },
+      {
+        "action": "slice_started",
+        "actor": "scheduler",
+        "at": "2026-12-08T06:05:50.462157+00:00",
+        "entry_hash": "ad8fbcb640eebe7f4222174b0d64aab3c3775f66f6481e86cd2cd56c08759d9d",
+        "max_jobs": 13,
+        "max_model_calls": 6,
+        "max_model_tokens": 48000,
+        "max_seconds": 300,
+        "previous_hash": "5cff64f979be7a126e1441186d84afea121fb6a4f06d121915dc1ca3cbd5ed8d",
+        "retry_snapshots": false,
+        "seq": 2
+      },
+      {
+        "action": "discovery_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T06:05:50.470778+00:00",
+        "attempts": [
+          {
+            "detail": "",
+            "elapsed_ms": 2299,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 1,
+            "source_type": "REGULATOR",
+            "step": "sec_submissions",
+            "url": "https://data.sec.gov/submissions/CIK0001673358.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1845,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 2,
+            "source_type": "REGULATOR",
+            "step": "sec_filing_index",
+            "url": "https://www.sec.gov/Archives/edgar/data/1673358/000119312526444429/index.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 4666,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 3,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/1673358/000119312526444429/yumc-ex99_1.htm"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1054,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 4,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/1673358/000119312526444429/yumc-ex99_2.htm"
+          },
+          {
+            "detail": "robots.txt returned 401/403; whole host off limits",
+            "elapsed_ms": 864,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 5,
+            "source_type": "ISSUER",
+            "step": "official_ir_home",
+            "url": "https://ir.yumchina.com/financial-news"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 2175,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 6,
+            "source_type": "EXCHANGE",
+            "step": "research_confirm_issuer_origin",
+            "url": "https://www.nyse.com/quote/XNYS:YUMC"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 2949,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 7,
+            "source_type": "REGULATOR",
+            "step": "research_confirm_issuer_origin_from_filing",
+            "url": "https://www.sec.gov/Archives/edgar/data/1673358/000119312526082824/yumc-20251231.htm"
+          }
+        ],
+        "candidate_links": [
+          {
+            "digest": "722977cc4cea90498c86fb610ce1e5344482f23a3ff448a3eff2cc772d3902b5",
+            "new_occurrence": true,
+            "url": "https://www.sec.gov/Archives/edgar/data/1673358/000119312526444429/yumc-ex99_1.htm"
+          }
+        ],
+        "entry_hash": "5f7a92e7b1c3ca24a376d98277e8dbcc643565d07d8c93d6f405490bcff79842",
+        "previous_hash": "ad8fbcb640eebe7f4222174b0d64aab3c3775f66f6481e86cd2cd56c08759d9d",
+        "rejected": [],
+        "seq": 3,
+        "summary": {
+          "attempt_counts": {
+            "OK": 6,
+            "ROBOTS_DISALLOWED": 1
+          },
+          "candidate_links": 1,
+          "coverage_gaps": [
+            "ir_snapshot_or_budget_gap",
+            "source_attempt_incomplete"
+          ],
+          "discovery_outcome": "candidate_found",
+          "documents_available": 2,
+          "ir": {
+            "archive_pages": [],
+            "archive_stop": "page_unavailable",
+            "complete": false,
+            "scope": "configured issuer archive and same-host articles",
+            "status": "home_unavailable",
+            "unavailable_page": "https://ir.yumchina.com/financial-news",
+            "unavailable_reason": "robots: robots.txt returned 401/403; whole host off limits"
+          },
+          "origin": "manifest",
+          "rejected_links": 0,
+          "research_agent": {
+            "actions": 4,
+            "actions_by_type": {
+              "navigate": 2,
+              "read": 2
+            },
+            "added_candidates": 0,
+            "audit_head": "75d74d74f3429c5dd663c6236a0973be977de29dc54183a8b7ecf086d12b4398",
+            "authority": "research_only",
+            "case_id": "ce49a88138ae9397ed9212fbbaad818d1632c2736af9a47975006760ebdf7e43",
+            "continuation": {
+              "blocked_hosts": [
+                "ir.yumchina.com"
+              ],
+              "frontier": [],
+              "state": "waiting_sources"
+            },
+            "coverage_complete": false,
+            "initial_candidates": 1,
+            "model_selections": 0,
+            "planner_calls": 0,
+            "planner_reported_tokens": {},
+            "remaining_evidence_need": {
+              "action": "find_corroborating_official_terms",
+              "component": "unknown",
+              "component_unresolved": true,
+              "document": "722977cc4cea90498c86fb610ce1e5344482f23a3ff448a3eff2cc772d3902b5",
+              "event_key": "6909da8678cbe181b4712bca4b250fe33aaa19b6e232e7c45bf83cc4f1a23bd8",
+              "fields": {
+                "amount": "0.29",
+                "pay_date": "2026-12-22",
+                "record_date": "2026-12-01"
+              },
+              "missing": [
+                "currency"
+              ],
+              "published": "2026-11-03"
+            },
+            "rounds": 1,
+            "stop": "origin_confirmation_unresolved"
+          },
+          "review_leads": [],
+          "sec": {
+            "archive_page_gaps": [],
+            "archive_page_limit_reached": false,
+            "archive_pages_selected": 0,
+            "budget_limited": false,
+            "cik": "1673358",
+            "complete": false,
+            "filings_attempted": 1,
+            "identity_sha256": "d5f00d58b32869ec95f9e0f487bbb08c8691f79b87ed6e13d9136fd41766add8",
+            "identity_source": "registered_cohort",
+            "matching_filings": 1,
+            "max_documents_per_filing": 2,
+            "older_index_not_examined": true,
+            "recent_list_oldest": "2018-02-13",
+            "retrieval": {
+              "document_access_failures": {},
+              "documents_read": 2,
+              "filing_indexes_read": 1,
+              "filing_indexes_unavailable": 0,
+              "unselected_filings": 0
+            },
+            "scope": "EDGAR recent current reports and selected exhibits",
+            "start_precedes_recent": false,
+            "status": "examined"
+          },
+          "source_confirmation": {
+            "checks": [
+              {
+                "confirmed_origins": {},
+                "outcome": "issuer_origin_unconfirmed",
+                "sha256": "7761061e4aa61f54bca0b2d9791483f868107422854695106137f96b081b00f9",
+                "url": "https://www.nyse.com/quote/XNYS:YUMC"
+              },
+              {
+                "confirmed_origins": {},
+                "outcome": "issuer_origin_unconfirmed",
+                "sha256": "58a3b467da17ce888f4f9e6917c659decf3030e778681365171e10aab9c583ce",
+                "url": "https://www.sec.gov/Archives/edgar/data/1673358/000119312526082824/yumc-20251231.htm"
+              }
+            ],
+            "unresolved_leads": [
+              {
+                "label": "Investor FAQ or dividend history",
+                "search_rank": 1,
+                "url": "https://ir.yumchina.com/dividend-history"
+              },
+              {
+                "label": "Investor FAQ or dividend history",
+                "search_rank": 4,
+                "url": "https://ir.yumchina.com/dividend-history/"
+              },
+              {
+                "label": "",
+                "search_rank": 8,
+                "url": "https://stockanalysis.com/stocks/yumc/dividend/"
+              },
+              {
+                "label": "Investor FAQ or dividend history",
+                "search_rank": 10,
+                "url": "https://yumchinaholdingsinc.gcs-web.com/zh-hant/dividend-history/"
+              },
+              {
+                "label": "",
+                "search_rank": 11,
+                "url": "https://www.nasdaq.com/press-release/yum-china-reports-third-quarter-2026-results-2026-11-03"
+              },
+              {
+                "label": "",
+                "search_rank": 12,
+                "url": "https://yumchinaholdingsinc.gcs-web.com/news-releases/news-release-details/yum-china-announces-disclosure-under-hong-kong-stock-exchange-22"
+              },
+              {
+                "label": "",
+                "search_rank": 13,
+                "url": "https://bestshares.com/stocks/YUMC/dividends"
+              },
+              {
+                "label": "",
+                "search_rank": 14,
+                "url": "https://ycharts.com/companies/YUMC/dividend"
+              },
+              {
+                "label": "",
+                "search_rank": 15,
+                "url": "https://seg.etnet.com.hk/www/eng/stocks/realtime/quote_dividend.php?code=09987"
+              },
+              {
+                "label": "",
+                "search_rank": 16,
+                "url": "https://www.gurufocus.com/stock/YUMC/dividend"
+              }
+            ]
+          },
+          "ticker": "YUMC"
+        },
+        "ticker": "YUMC"
+      },
+      {
+        "action": "document_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T06:05:52.004974+00:00",
+        "decision": "incomplete_or_ambiguous",
+        "digest": "722977cc4cea90498c86fb610ce1e5344482f23a3ff448a3eff2cc772d3902b5",
+        "entry_hash": "52870283662857cdda9fdcbd7533440578dde3d2696de913bc67ff602e61d02c",
+        "model_enqueued": true,
+        "previous_hash": "5f7a92e7b1c3ca24a376d98277e8dbcc643565d07d8c93d6f405490bcff79842",
+        "result_sha256": "e7db54e80b227ea2531f0b92c381205f232e0f56cd7158108a6827972300fbfc",
+        "seq": 4,
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "722977cc4cea90498c86fb610ce1e5344482f23a3ff448a3eff2cc772d3902b5",
+            "outcome": "selected",
+            "url": "https://www.sec.gov/Archives/edgar/data/1673358/000119312526444429/yumc-ex99_1.htm"
+          }
+        ]
+      },
+      {
+        "action": "model_reserved",
+        "actor": "scheduler",
+        "at": "2026-12-08T06:05:52.009390+00:00",
+        "charge": 2236,
+        "digest": "722977cc4cea90498c86fb610ce1e5344482f23a3ff448a3eff2cc772d3902b5",
+        "entry_hash": "942f88ce2a7fd330fc8df39d8ec55a7b6731c0132eed33498f8f185a19bdde8c",
+        "estimated_input": 1724,
+        "output_limit": 512,
+        "previous_hash": "52870283662857cdda9fdcbd7533440578dde3d2696de913bc67ff602e61d02c",
+        "prompt_sha256": "1bbffa86d0898d202817284258136c1532f82c33ee579efb98c91a3435efe667",
+        "provider": "gpt-6.1-sol",
+        "seq": 5
+      },
+      {
+        "action": "model_uncertain",
+        "actor": "scheduler",
+        "at": "2026-12-08T06:05:53.860494+00:00",
+        "charge": 2236,
+        "digest": "722977cc4cea90498c86fb610ce1e5344482f23a3ff448a3eff2cc772d3902b5",
+        "entry_hash": "3dbb66f8b8a41eaa8b6b4b87a2c3e4b5f053c228af5fa3564a372b7c1420492d",
+        "previous_hash": "942f88ce2a7fd330fc8df39d8ec55a7b6731c0132eed33498f8f185a19bdde8c",
+        "reason": "OSError",
+        "seq": 6
+      },
+      {
+        "action": "slice_stopped",
+        "actor": "scheduler",
+        "at": "2026-12-08T06:05:53.863614+00:00",
+        "elapsed_ms": 3408,
+        "entry_hash": "5a57f485f3811ba4505843fcf0800dc11a981eb2098f9b2e74c9032ba74e8484",
+        "jobs_completed": {
+          "discovery": 1,
+          "document": 1,
+          "model": 1
+        },
+        "parse_cache": {
+          "hits": 0,
+          "misses": 1
+        },
+        "previous_hash": "3dbb66f8b8a41eaa8b6b4b87a2c3e4b5f053c228af5fa3564a372b7c1420492d",
+        "seq": 7,
+        "stop_reason": "idle"
+      }
+    ],
+    "head": "5a57f485f3811ba4505843fcf0800dc11a981eb2098f9b2e74c9032ba74e8484",
+    "status": "verified"
+  },
+  "config": {
+    "caches": [
+      "E:\\work\\_UBS\\combined-ca\\runs\\ca-dividend-full-20261208-132555\\ann-review-yumc-2026-11-03\\snapshots"
+    ],
+    "discovery_limits": {
+      "max_archive_pages": 4,
+      "max_docs": 3,
+      "max_filings": 10,
+      "max_ir_links": 5,
+      "max_ir_pages": 3
+    },
+    "end": "2026-11-03",
+    "implementation_sha256": "f736ef0fb9579daac28c7ffd41b565fa79b86d7ea2a38c224fbb93af83393894",
+    "live_model_id": "gpt-6.1-sol",
+    "registry": {
+      "YUMC": {
+        "ir_home": "https://ir.yumchina.com/financial-news"
+      }
+    },
+    "simulate_model": false,
+    "start": "2026-11-03",
+    "versions": [
+      "us-batch-6",
+      "content-parse-3",
+      "chunk-select-3",
+      "ai-reference-prompt-6",
+      "ai-reference-1"
+    ]
+  },
+  "coverage": [
+    {
+      "attempt_counts": {
+        "OK": 6,
+        "ROBOTS_DISALLOWED": 1
+      },
+      "candidate_links": 1,
+      "coverage_gaps": [
+        "ir_snapshot_or_budget_gap",
+        "source_attempt_incomplete"
+      ],
+      "discovery_outcome": "candidate_found",
+      "documents_available": 2,
+      "elapsed_ms": 0,
+      "ir": {
+        "archive_pages": [],
+        "archive_stop": "page_unavailable",
+        "complete": false,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "home_unavailable",
+        "unavailable_page": "https://ir.yumchina.com/financial-news",
+        "unavailable_reason": "robots: robots.txt returned 401/403; whole host off limits"
+      },
+      "origin": "manifest",
+      "rejected_links": 0,
+      "research_agent": {
+        "actions": 4,
+        "actions_by_type": {
+          "navigate": 2,
+          "read": 2
+        },
+        "added_candidates": 0,
+        "audit_head": "75d74d74f3429c5dd663c6236a0973be977de29dc54183a8b7ecf086d12b4398",
+        "authority": "research_only",
+        "case_id": "ce49a88138ae9397ed9212fbbaad818d1632c2736af9a47975006760ebdf7e43",
+        "continuation": {
+          "blocked_hosts": [
+            "ir.yumchina.com"
+          ],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 1,
+        "model_selections": 0,
+        "planner_calls": 0,
+        "planner_reported_tokens": {},
+        "remaining_evidence_need": {
+          "action": "find_corroborating_official_terms",
+          "component": "unknown",
+          "component_unresolved": true,
+          "document": "722977cc4cea90498c86fb610ce1e5344482f23a3ff448a3eff2cc772d3902b5",
+          "event_key": "6909da8678cbe181b4712bca4b250fe33aaa19b6e232e7c45bf83cc4f1a23bd8",
+          "fields": {
+            "amount": "0.29",
+            "pay_date": "2026-12-22",
+            "record_date": "2026-12-01"
+          },
+          "missing": [
+            "currency"
+          ],
+          "published": "2026-11-03"
+        },
+        "rounds": 1,
+        "stop": "origin_confirmation_unresolved"
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "1673358",
+        "complete": false,
+        "filings_attempted": 1,
+        "identity_sha256": "d5f00d58b32869ec95f9e0f487bbb08c8691f79b87ed6e13d9136fd41766add8",
+        "identity_source": "registered_cohort",
+        "matching_filings": 1,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2018-02-13",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 2,
+          "filing_indexes_read": 1,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "source_confirmation": {
+        "checks": [
+          {
+            "confirmed_origins": {},
+            "outcome": "issuer_origin_unconfirmed",
+            "sha256": "7761061e4aa61f54bca0b2d9791483f868107422854695106137f96b081b00f9",
+            "url": "https://www.nyse.com/quote/XNYS:YUMC"
+          },
+          {
+            "confirmed_origins": {},
+            "outcome": "issuer_origin_unconfirmed",
+            "sha256": "58a3b467da17ce888f4f9e6917c659decf3030e778681365171e10aab9c583ce",
+            "url": "https://www.sec.gov/Archives/edgar/data/1673358/000119312526082824/yumc-20251231.htm"
+          }
+        ],
+        "unresolved_leads": [
+          {
+            "label": "Investor FAQ or dividend history",
+            "search_rank": 1,
+            "url": "https://ir.yumchina.com/dividend-history"
+          },
+          {
+            "label": "Investor FAQ or dividend history",
+            "search_rank": 4,
+            "url": "https://ir.yumchina.com/dividend-history/"
+          },
+          {
+            "label": "",
+            "search_rank": 8,
+            "url": "https://stockanalysis.com/stocks/yumc/dividend/"
+          },
+          {
+            "label": "Investor FAQ or dividend history",
+            "search_rank": 10,
+            "url": "https://yumchinaholdingsinc.gcs-web.com/zh-hant/dividend-history/"
+          },
+          {
+            "label": "",
+            "search_rank": 11,
+            "url": "https://www.nasdaq.com/press-release/yum-china-reports-third-quarter-2026-results-2026-11-03"
+          },
+          {
+            "label": "",
+            "search_rank": 12,
+            "url": "https://yumchinaholdingsinc.gcs-web.com/news-releases/news-release-details/yum-china-announces-disclosure-under-hong-kong-stock-exchange-22"
+          },
+          {
+            "label": "",
+            "search_rank": 13,
+            "url": "https://bestshares.com/stocks/YUMC/dividends"
+          },
+          {
+            "label": "",
+            "search_rank": 14,
+            "url": "https://ycharts.com/companies/YUMC/dividend"
+          },
+          {
+            "label": "",
+            "search_rank": 15,
+            "url": "https://seg.etnet.com.hk/www/eng/stocks/realtime/quote_dividend.php?code=09987"
+          },
+          {
+            "label": "",
+            "search_rank": 16,
+            "url": "https://www.gurufocus.com/stock/YUMC/dividend"
+          }
+        ]
+      },
+      "ticker": "YUMC"
+    }
+  ],
+  "documents": [
+    {
+      "digest": "722977cc4cea90498c86fb610ce1e5344482f23a3ff448a3eff2cc772d3902b5",
+      "elapsed_ms": 1530,
+      "links": [
+        {
+          "published": "2026-11-03",
+          "source_type": "REGULATOR",
+          "ticker": "YUMC",
+          "url": "https://www.sec.gov/Archives/edgar/data/1673358/000119312526444429/yumc-ex99_1.htm"
+        }
+      ],
+      "result": {
+        "evidence_url": "https://www.sec.gov/Archives/edgar/data/1673358/000119312526444429/yumc-ex99_1.htm",
+        "model_route": "incomplete_or_ambiguous",
+        "omitted_rows": 0,
+        "references": 3,
+        "review_next_step": "queue_model_review",
+        "rules_by_publication_date": {
+          "2026-11-03": [
+            {
+              "component": "unknown",
+              "component_basis": "unproven",
+              "field_errors": {},
+              "field_evidence": {
+                "amount": {
+                  "quote": "dividend of $0.29 per share",
+                  "source": {
+                    "paragraph_id": "p2"
+                  },
+                  "span": [
+                    7260,
+                    7287
+                  ],
+                  "value": "0.29"
+                },
+                "pay_date": {
+                  "quote": "payable on December 22, 2026",
+                  "source": {
+                    "paragraph_id": "p2"
+                  },
+                  "span": [
+                    7317,
+                    7345
+                  ],
+                  "value": "2026-12-22"
+                },
+                "record_date": {
+                  "quote": "shareholders of record as of the close of business on December 1, 2026",
+                  "source": {
+                    "paragraph_id": "p2"
+                  },
+                  "span": [
+                    7350,
+                    7420
+                  ],
+                  "value": "2026-12-01"
+                }
+              },
+              "fields_grounded": 3,
+              "grounding_rejections": [
+                "component_needs_review"
+              ],
+              "source": {
+                "paragraph_id": "p2"
+              }
+            }
+          ]
+        },
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "722977cc4cea90498c86fb610ce1e5344482f23a3ff448a3eff2cc772d3902b5",
+            "outcome": "selected",
+            "url": "https://www.sec.gov/Archives/edgar/data/1673358/000119312526444429/yumc-ex99_1.htm"
+          }
+        ],
+        "unresolved_rules_by_publication_date": {}
+      },
+      "status": "done"
+    }
+  ],
+  "mode": "pinned_sources_live_model",
+  "model": [
+    {
+      "charge": 2236,
+      "digest": "722977cc4cea90498c86fb610ce1e5344482f23a3ff448a3eff2cc772d3902b5",
+      "elapsed_ms": null,
+      "estimated_input": 1724,
+      "result": null,
+      "status": "uncertain"
+    }
+  ],
+  "real_model_calls": 0,
+  "summary": {
+    "discovery_outcomes": {
+      "candidate_found": 1
+    },
+    "document_jobs": {
+      "done": 1
+    },
+    "model_budget": {
+      "reserved_or_spent_calls": 1,
+      "reserved_or_spent_tokens": 2236,
+      "total_calls": 6,
+      "total_tokens": 48000
+    },
+    "model_jobs": {
+      "uncertain": 1
+    },
+    "model_routes": {
+      "incomplete_or_ambiguous": 1
+    },
+    "occurrences": 1,
+    "reported_usage": {},
+    "sec_status": {
+      "examined": 1
+    },
+    "securities": 1,
+    "simulated_usage": {},
+    "uncertain_model_jobs": 1
+  }
+}

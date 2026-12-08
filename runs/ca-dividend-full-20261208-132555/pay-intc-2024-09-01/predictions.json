@@ -1,0 +1,133 @@
+{
+  "case_build_elapsed_ms": {
+    "INTC": 297
+  },
+  "case_results_sha256": "fea2ef0abac0ec6535462beb8cb4419a3c3face117b7745fcfeadc3e13a2d6db",
+  "protocol_sha256": "4f151fc0dd5c57bfdea87dbe6f3ccace8a46387fd71f31398de30240219ae1da",
+  "research_sha256": "9ae78dcbe9c00ca23dc7f7e11b672b1e65fe4c2e09e0abbafefcbe039914cf24",
+  "review_queue_sha256": "fbe441e69dfb0580ac4eaec59ee1cee0443bf5e4e4c2dc83540b1e1015d147e6",
+  "rows": [
+    {
+      "candidates": [
+        {
+          "accession": "0000050863-24-000122",
+          "competing_components": [],
+          "doc_id": "95f0e265b6c20d85",
+          "event_flags": [],
+          "event_type_hint": "CASH_DISTRIBUTION",
+          "fetched_at": "2026-12-08T05:51:21+00:00",
+          "field_suggestions": [
+            {
+              "extractor": "amount_per_share_v1",
+              "field": "distribution_amount",
+              "quote": "Q3 2024 Dividend The company announced that its board of directors has declared a quarterly dividend of $0.125 per share on the company’s common stock, which will be payable Sept",
+              "span": [
+                12155,
+                12183
+              ],
+              "value": "0.125"
+            },
+            {
+              "extractor": "currency_symbol_derived_v1",
+              "field": "currency",
+              "quote": "Q3 2024 Dividend The company announced that its board of directors has declared a quarterly dividend of $0.125 per share on the company’s common stock, which will be payable Sept",
+              "span": [
+                12155,
+                12183
+              ],
+              "value": "USD"
+            },
+            {
+              "extractor": "pay_payable_v1",
+              "field": "pay_date",
+              "quote": "Q3 2024 Dividend The company announced that its board of directors has declared a quarterly dividend of $0.125 per share on the company’s common stock, which will be payable Sept. 1, 2024, to shareholders of record as of Aug",
+              "span": [
+                12229,
+                12250
+              ],
+              "value": "2024-09-01"
+            },
+            {
+              "extractor": "record_holders_v1",
+              "field": "record_date",
+              "quote": "1, 2024, to shareholders of record as of Aug. 7, 2024",
+              "span": [
+                12255,
+                12296
+              ],
+              "value": "2024-08-07"
+            }
+          ],
+          "publication_date": "2024-08-01",
+          "sha256": "7e02fe530284e5be6ea96fbbe6fd4552a023b16dd9a7bd4c7e2ee59fc0d1b581",
+          "source_type": "REGULATOR",
+          "status": "needs_event_review",
+          "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086324000122/q224_earningsrelease.htm"
+        }
+      ],
+      "evidence_log_sha256": "9bec156a3eba24431207f920cec51ae27f013a0ddd449a2cf4ac9a12a0ea828a",
+      "review_leads": [],
+      "ticker": "INTC"
+    }
+  ],
+  "source_access_sha256": "5d18ec479c26dfa4d681702f2a85f4a4cb0c83402b6cd07c6caa67c686703a67",
+  "summary": {
+    "attributed_release_leads": 0,
+    "batch_outcomes": {
+      "candidate_found": 1
+    },
+    "candidates": 1,
+    "case_states": {
+      "human_review_required": 1
+    },
+    "context_calls": 0,
+    "continuation": {
+      "waiting_sources": 1
+    },
+    "document_model_calls": 1,
+    "initial_candidates": 1,
+    "issuer_status": {
+      "home_unavailable": 1
+    },
+    "model_configuration": "ready",
+    "model_selected_actions": 0,
+    "navigation_and_read_actions": {
+      "navigate": 2,
+      "read": 2
+    },
+    "new_candidate_documents": 0,
+    "planner_calls": 0,
+    "planner_calls_cap": 3,
+    "real_model_calls": 3,
+    "research_actions": 4,
+    "research_policy": "agent",
+    "reserved_document_calls": 3,
+    "review_leads": 0,
+    "review_queue": {
+      "human_review": 2
+    },
+    "shared_model_usage": [
+      {
+        "calls": 3,
+        "state": "done",
+        "tokens": 27441
+      }
+    ],
+    "tickers": 1,
+    "tickers_with_candidates": 1,
+    "wall_seconds": 87.34,
+    "work_slice": {
+      "elapsed_ms": 5200,
+      "jobs_completed": {
+        "discovery": 1,
+        "document": 1,
+        "model": 1
+      },
+      "parse_cache": {
+        "hits": 0,
+        "misses": 1
+      },
+      "stop_reason": "idle"
+    }
+  }
+}

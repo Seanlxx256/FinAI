@@ -1,0 +1,948 @@
+{
+  "audit": {
+    "entries": [
+      {
+        "action": "batch_initialized",
+        "actor": "rule",
+        "at": "2026-12-08T05:45:52.203455+00:00",
+        "config_sha256": "21112231ee5d96cf70b995d984e3ba0ad437ab53e9e3313e9c307bf70e2b7457",
+        "entry_hash": "35d799e3637c6cf000a1fa600d396eb3a589d94a34fa10631aa4abeebbeb1164",
+        "manifest_seed_count": 1,
+        "network_allowed": true,
+        "previous_hash": "",
+        "real_model_allowed": true,
+        "seeds_sha256": "0cc3495913830806b5a0990f8dc36f5c49ad5e0d4f29e5ddbd633c5c94c245a3",
+        "seq": 1,
+        "universe": [
+          "YUM"
+        ],
+        "versions": [
+          "us-batch-6",
+          "content-parse-3",
+          "chunk-select-3",
+          "ai-reference-prompt-6",
+          "ai-reference-1"
+        ]
+      },
+      {
+        "action": "slice_started",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:45:52.216023+00:00",
+        "entry_hash": "d9568277fba86be00fd1fdee8c3247865bc8849652613681a71212ae7723d3f4",
+        "max_jobs": 13,
+        "max_model_calls": 6,
+        "max_model_tokens": 48000,
+        "max_seconds": 300,
+        "previous_hash": "35d799e3637c6cf000a1fa600d396eb3a589d94a34fa10631aa4abeebbeb1164",
+        "retry_snapshots": false,
+        "seq": 2
+      },
+      {
+        "action": "discovery_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T05:45:52.225777+00:00",
+        "attempts": [
+          {
+            "detail": "",
+            "elapsed_ms": 2195,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 1,
+            "source_type": "REGULATOR",
+            "step": "sec_submissions",
+            "url": "https://data.sec.gov/submissions/CIK0001041061.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 2695,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 2,
+            "source_type": "ISSUER",
+            "step": "official_ir_home",
+            "url": "https://investors.yum.com/news-events/financial-releases/default.aspx"
+          },
+          {
+            "detail": "http 301 same-origin location https://investors.yum.com/news-events/financial-releases/",
+            "elapsed_ms": 9616,
+            "from_cache": false,
+            "http_status": 301,
+            "outcome": "HTTP_ERROR",
+            "route_version": "independent-us-discovery",
+            "seq": 3,
+            "source_type": "ISSUER",
+            "step": "official_ir_archive_page",
+            "url": "https://investors.yum.com/news-events/financial-releases"
+          },
+          {
+            "detail": "http 301 same-origin location https://investors.yum.com/stock/dividend-history/",
+            "elapsed_ms": 9468,
+            "from_cache": false,
+            "http_status": 301,
+            "outcome": "HTTP_ERROR",
+            "route_version": "independent-us-discovery",
+            "seq": 4,
+            "source_type": "ISSUER",
+            "step": "official_ir_announcement",
+            "url": "https://investors.yum.com/stock/dividend-history"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 12902,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 5,
+            "source_type": "ISSUER",
+            "step": "official_ir_announcement",
+            "url": "https://investors.yum.com/stock/dividend-history/default.aspx"
+          },
+          {
+            "detail": "http 301 same-origin location https://investors.yum.com/stock/dsp-and-drip/",
+            "elapsed_ms": 6953,
+            "from_cache": false,
+            "http_status": 301,
+            "outcome": "HTTP_ERROR",
+            "route_version": "independent-us-discovery",
+            "seq": 6,
+            "source_type": "ISSUER",
+            "step": "official_ir_announcement",
+            "url": "https://investors.yum.com/stock/dsp-and-drip"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 10739,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 7,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://investors.yum.com/news-events/financial-releases/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 9618,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 8,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://investors.yum.com/financial-information/financial-reports/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 9935,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 9,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://investors.yum.com/financial-information/financial-reports/default.aspx"
+          },
+          {
+            "detail": "http 301 same-origin location https://investors.yum.com/news-events/events-and-presentations/",
+            "elapsed_ms": 9138,
+            "from_cache": false,
+            "http_status": 301,
+            "outcome": "HTTP_ERROR",
+            "route_version": "independent-us-discovery",
+            "seq": 10,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://investors.yum.com/news-events/events-and-presentations"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 5623,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 11,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://investors.yum.com/stock/dsp-and-drip/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 9079,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 12,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://investors.yum.com/news-events/events-and-presentations/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 9767,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 13,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://investors.yum.com/news-events/events-and-presentations/default.aspx"
+          },
+          {
+            "detail": "not found",
+            "elapsed_ms": 9329,
+            "from_cache": false,
+            "http_status": 404,
+            "outcome": "NOT_FOUND",
+            "route_version": "independent-us-discovery",
+            "seq": 14,
+            "source_type": "ISSUER",
+            "step": "research_search_sitemap",
+            "url": "https://investors.yum.com/sitemap.xml"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 10585,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 15,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://investors.yum.com/stock/dsp-and-drip/default.aspx"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 2190,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 16,
+            "source_type": "ISSUER",
+            "step": "research_read_release",
+            "url": "https://investors.yum.com/news-events/financial-releases/news-details/2026/Yum-Brands-Inc--Declares-Quarterly-Dividend-of-0-75-Per-Share-0bee54233/default.aspx"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 9286,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 17,
+            "source_type": "ISSUER",
+            "step": "research_read_release",
+            "url": "https://investors.yum.com/news-events/financial-releases/news-details/2026/Yum-Brands-Inc--Declares-Quarterly-Dividend-of-0-75-Per-Share-02daca7fb/default.aspx"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+            "elapsed_ms": 15647,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 18,
+            "source_type": "VENDOR",
+            "step": "search_publisher_archive",
+            "url": "https://www.nasdaq.com/market-activity/stocks/yum/press-releases"
+          }
+        ],
+        "candidate_links": [
+          {
+            "digest": "31a00c10f20e0b453cbb81bf6d8ba4eb320f07490def88b498a40356c61634c8",
+            "new_occurrence": true,
+            "url": "https://investors.yum.com/news-events/financial-releases/news-details/2026/Yum-Brands-Inc--Declares-Quarterly-Dividend-of-0-75-Per-Share-0bee54233/default.aspx"
+          }
+        ],
+        "entry_hash": "880e5462750d4875b0fcb72a05b66e0bdc913cc3698d3e0fae8866e27aaac343",
+        "previous_hash": "d9568277fba86be00fd1fdee8c3247865bc8849652613681a71212ae7723d3f4",
+        "rejected": [],
+        "seq": 3,
+        "summary": {
+          "attempt_counts": {
+            "HTTP_ERROR": 4,
+            "NOT_FOUND": 1,
+            "OK": 12,
+            "ROBOTS_DISALLOWED": 1
+          },
+          "candidate_links": 1,
+          "coverage_gaps": [
+            "ir_snapshot_or_budget_gap",
+            "unresolved_discovery_leads",
+            "source_attempt_incomplete"
+          ],
+          "discovery_outcome": "candidate_found",
+          "documents_available": 1,
+          "ir": {
+            "archive_pages": [
+              {
+                "sha256": "46a5dd6e98c8065c5d9de230a0f60484cf105aefeec8556c8d9e48575a033069",
+                "url": "https://investors.yum.com/news-events/financial-releases/default.aspx"
+              }
+            ],
+            "archive_stop": "page_unavailable",
+            "background_pages": [
+              {
+                "sha256": "b1c19a9e3e0022f1ccaae805a28b6129f4257aefc32e3b909c9c9a1a140640e4",
+                "url": "https://investors.yum.com/stock/dividend-history/default.aspx"
+              }
+            ],
+            "budget_limited": true,
+            "candidate_links": 8,
+            "complete": false,
+            "dated_articles": [],
+            "links_attempted": 3,
+            "ranked_links": 13,
+            "same_host_links": 8,
+            "scope": "configured issuer archive and same-host articles",
+            "status": "examined",
+            "unavailable_page": "https://investors.yum.com/news-events/financial-releases",
+            "unavailable_reason": "http 301 same-origin location https://investors.yum.com/news-events/financial-releases/",
+            "unresolved_articles": [
+              {
+                "reason": "http 301 same-origin location https://investors.yum.com/stock/dividend-history/",
+                "sha256": "",
+                "url": "https://investors.yum.com/stock/dividend-history"
+              },
+              {
+                "reason": "http 301 same-origin location https://investors.yum.com/stock/dsp-and-drip/",
+                "sha256": "",
+                "url": "https://investors.yum.com/stock/dsp-and-drip"
+              }
+            ]
+          },
+          "origin": "manifest",
+          "rejected_links": 0,
+          "research_agent": {
+            "actions": 15,
+            "actions_by_type": {
+              "navigate": 13,
+              "read": 2
+            },
+            "added_candidates": 1,
+            "audit_head": "aecf75141640b3f9619ea111b7b9ec36360375b1f0bb9b3cdc320db9b11ff5f6",
+            "authority": "research_only",
+            "case_id": "2bf75629a5bf24ce21d192c4c4e1d8a092ff4c944069ed597bda9a338ed3a5a7",
+            "continuation": {
+              "blocked_hosts": [
+                "www.nasdaq.com"
+              ],
+              "frontier": [],
+              "state": "waiting_sources"
+            },
+            "coverage_complete": false,
+            "initial_candidates": 0,
+            "model_selections": 2,
+            "planner_calls": 2,
+            "planner_reported_tokens": {
+              "input": 1006,
+              "output": 16
+            },
+            "remaining_evidence_need": {
+              "action": "find_corroborating_official_terms",
+              "component": "unknown",
+              "component_unresolved": true,
+              "document": "31a00c10f20e0b453cbb81bf6d8ba4eb320f07490def88b498a40356c61634c8",
+              "event_key": "3dc1d8cabd741e4e0407a839339a76037daa49121834a837a2bb8f1a5f94d204",
+              "fields": {
+                "amount": "0.75",
+                "pay_date": "2026-12-11",
+                "record_date": "2026-11-27"
+              },
+              "missing": [
+                "currency"
+              ],
+              "published": "2026-11-13"
+            },
+            "rounds": 2,
+            "stop": "no_new_permitted_leads"
+          },
+          "research_exclusions": [
+            {
+              "doc_id": "624d02213ab65b34",
+              "reason": "outside_disclosure_window",
+              "sha256": "8da312071b747c13e19987070d74f9bbe8a0d0c7db5d1b46c15aa9cf24535ad7",
+              "url": "https://investors.yum.com/news-events/financial-releases/news-details/2026/Yum-Brands-Inc--Declares-Quarterly-Dividend-of-0-75-Per-Share-02daca7fb/default.aspx"
+            }
+          ],
+          "review_leads": [],
+          "sec": {
+            "archive_page_gaps": [],
+            "archive_page_limit_reached": false,
+            "archive_pages_selected": 0,
+            "budget_limited": false,
+            "cik": "1041061",
+            "complete": false,
+            "filings_attempted": 0,
+            "identity_sha256": "b077989261adb5de5552beacc8b6a6f4828f7b10972e410e3cec1cacaebc8395",
+            "identity_source": "registered_cohort",
+            "matching_filings": 0,
+            "max_documents_per_filing": 2,
+            "older_index_not_examined": true,
+            "recent_list_oldest": "2016-10-14",
+            "retrieval": {
+              "document_access_failures": {},
+              "documents_read": 0,
+              "filing_indexes_read": 0,
+              "filing_indexes_unavailable": 0,
+              "unselected_filings": 0
+            },
+            "scope": "EDGAR recent current reports and selected exhibits",
+            "start_precedes_recent": false,
+            "status": "examined"
+          },
+          "source_confirmation": {
+            "checks": [],
+            "unresolved_leads": [
+              {
+                "label": "",
+                "search_rank": 5,
+                "url": "https://markets.financialcontent.com/stocks/news/publisher/yum%21%20brands%2C%20inc.?Language=english"
+              },
+              {
+                "label": "",
+                "search_rank": 6,
+                "url": "https://markets.financialcontent.com/prnews.investoruprising/news/publisher/yum%21%20brands%2C%20inc."
+              },
+              {
+                "label": "",
+                "search_rank": 7,
+                "url": "https://investor.wedbush.com/wedbush/quote/news?ChannelType=PRESSRELEASES&Symbol=321%3A1413362"
+              },
+              {
+                "label": "",
+                "search_rank": 8,
+                "url": "https://investor.wedbush.com/wedbush/news/publisher/yum%21%20brands%2C%20inc."
+              },
+              {
+                "label": "",
+                "search_rank": 10,
+                "url": "https://markets.financialcontent.com/franklincredit/news/publisher/yum%21%20brands%2C%20inc."
+              },
+              {
+                "label": "",
+                "search_rank": 11,
+                "url": "https://markets.financialcontent.com/lightport.lightport8/news/publisher/yum%21%20brands%2C%20inc."
+              },
+              {
+                "label": "",
+                "search_rank": 12,
+                "url": "https://6ix.com/news/yum-brands-inc-declares-quarterly-dividend-of-dollar075-per-share-1"
+              },
+              {
+                "label": "",
+                "search_rank": 17,
+                "url": "https://s2.q4cdn.com/890585342/files/content_files/YUM-3Q26-Earnings-Release.pdf"
+              },
+              {
+                "label": "",
+                "search_rank": 19,
+                "url": "https://www.nidec.com/files/user/www-nidec-com/corporate/news/2026/1113-02/261113-02en.pdf"
+              }
+            ]
+          },
+          "ticker": "YUM"
+        },
+        "ticker": "YUM"
+      },
+      {
+        "action": "document_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T05:45:52.275672+00:00",
+        "decision": "incomplete_or_ambiguous",
+        "digest": "31a00c10f20e0b453cbb81bf6d8ba4eb320f07490def88b498a40356c61634c8",
+        "entry_hash": "2c397bf92db500830abdda7534a8996fe2c08744c5b857b0d9076a0a0c1fdd93",
+        "model_enqueued": true,
+        "previous_hash": "880e5462750d4875b0fcb72a05b66e0bdc913cc3698d3e0fae8866e27aaac343",
+        "result_sha256": "922085c7404ec71280f3478b46ad5212d9dde1199db32eec1a918b82eec32f33",
+        "seq": 4,
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "31a00c10f20e0b453cbb81bf6d8ba4eb320f07490def88b498a40356c61634c8",
+            "outcome": "selected",
+            "url": "https://investors.yum.com/news-events/financial-releases/news-details/2026/Yum-Brands-Inc--Declares-Quarterly-Dividend-of-0-75-Per-Share-0bee54233/default.aspx"
+          }
+        ]
+      },
+      {
+        "action": "model_reserved",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:45:52.280394+00:00",
+        "charge": 3482,
+        "digest": "31a00c10f20e0b453cbb81bf6d8ba4eb320f07490def88b498a40356c61634c8",
+        "entry_hash": "53a307ab5f9997b36f5b9c6093491917d876d178fd660014b754c3266e526032",
+        "estimated_input": 2970,
+        "output_limit": 512,
+        "previous_hash": "2c397bf92db500830abdda7534a8996fe2c08744c5b857b0d9076a0a0c1fdd93",
+        "prompt_sha256": "b1e9d53450f564953f68c90f63c6c233ff4f337f10dc777fe562b2f90bcafb83",
+        "provider": "gpt-6.1-sol",
+        "seq": 5
+      },
+      {
+        "action": "model_recorded",
+        "actor": "live_model",
+        "at": "2026-12-08T05:45:55.906205+00:00",
+        "digest": "31a00c10f20e0b453cbb81bf6d8ba4eb320f07490def88b498a40356c61634c8",
+        "entry_hash": "0ab43bec1c3e629e9f56ab5fb5016f4ba427d88a70f23c31dc91a32aeef4a281",
+        "input_tokens": 550,
+        "output_tokens": 26,
+        "previous_hash": "53a307ab5f9997b36f5b9c6093491917d876d178fd660014b754c3266e526032",
+        "result_sha256": "8db2293f1da84724ef6a1c242faa36ec6d2b777ee5cf372d8ac19c8acf7fc4cc",
+        "schema_ok": true,
+        "seq": 6,
+        "usage_basis": "reported"
+      },
+      {
+        "action": "slice_stopped",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:45:55.909763+00:00",
+        "elapsed_ms": 3700,
+        "entry_hash": "2a57003b3eaa5cd9c75cc37ce2adc71be52b2e4a40ed98e0e45eff1b8c4cabf5",
+        "jobs_completed": {
+          "discovery": 1,
+          "document": 1,
+          "model": 1
+        },
+        "parse_cache": {
+          "hits": 0,
+          "misses": 1
+        },
+        "previous_hash": "0ab43bec1c3e629e9f56ab5fb5016f4ba427d88a70f23c31dc91a32aeef4a281",
+        "seq": 7,
+        "stop_reason": "idle"
+      }
+    ],
+    "head": "2a57003b3eaa5cd9c75cc37ce2adc71be52b2e4a40ed98e0e45eff1b8c4cabf5",
+    "status": "verified"
+  },
+  "config": {
+    "caches": [
+      "E:\\work\\_UBS\\combined-ca\\runs\\ca-dividend-full-20261208-132555\\ann-yum-2026-11-13\\snapshots"
+    ],
+    "discovery_limits": {
+      "max_archive_pages": 4,
+      "max_docs": 3,
+      "max_filings": 10,
+      "max_ir_links": 5,
+      "max_ir_pages": 3
+    },
+    "end": "2026-11-13",
+    "implementation_sha256": "f736ef0fb9579daac28c7ffd41b565fa79b86d7ea2a38c224fbb93af83393894",
+    "live_model_id": "gpt-6.1-sol",
+    "registry": {
+      "YUM": {
+        "ir_home": "https://investors.yum.com/news-events/financial-releases/default.aspx"
+      }
+    },
+    "simulate_model": false,
+    "start": "2026-11-13",
+    "versions": [
+      "us-batch-6",
+      "content-parse-3",
+      "chunk-select-3",
+      "ai-reference-prompt-6",
+      "ai-reference-1"
+    ]
+  },
+  "coverage": [
+    {
+      "attempt_counts": {
+        "HTTP_ERROR": 4,
+        "NOT_FOUND": 1,
+        "OK": 12,
+        "ROBOTS_DISALLOWED": 1
+      },
+      "candidate_links": 1,
+      "coverage_gaps": [
+        "ir_snapshot_or_budget_gap",
+        "unresolved_discovery_leads",
+        "source_attempt_incomplete"
+      ],
+      "discovery_outcome": "candidate_found",
+      "documents_available": 1,
+      "elapsed_ms": 0,
+      "ir": {
+        "archive_pages": [
+          {
+            "sha256": "46a5dd6e98c8065c5d9de230a0f60484cf105aefeec8556c8d9e48575a033069",
+            "url": "https://investors.yum.com/news-events/financial-releases/default.aspx"
+          }
+        ],
+        "archive_stop": "page_unavailable",
+        "background_pages": [
+          {
+            "sha256": "b1c19a9e3e0022f1ccaae805a28b6129f4257aefc32e3b909c9c9a1a140640e4",
+            "url": "https://investors.yum.com/stock/dividend-history/default.aspx"
+          }
+        ],
+        "budget_limited": true,
+        "candidate_links": 8,
+        "complete": false,
+        "dated_articles": [],
+        "links_attempted": 3,
+        "ranked_links": 13,
+        "same_host_links": 8,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "examined",
+        "unavailable_page": "https://investors.yum.com/news-events/financial-releases",
+        "unavailable_reason": "http 301 same-origin location https://investors.yum.com/news-events/financial-releases/",
+        "unresolved_articles": [
+          {
+            "reason": "http 301 same-origin location https://investors.yum.com/stock/dividend-history/",
+            "sha256": "",
+            "url": "https://investors.yum.com/stock/dividend-history"
+          },
+          {
+            "reason": "http 301 same-origin location https://investors.yum.com/stock/dsp-and-drip/",
+            "sha256": "",
+            "url": "https://investors.yum.com/stock/dsp-and-drip"
+          }
+        ]
+      },
+      "origin": "manifest",
+      "rejected_links": 0,
+      "research_agent": {
+        "actions": 15,
+        "actions_by_type": {
+          "navigate": 13,
+          "read": 2
+        },
+        "added_candidates": 1,
+        "audit_head": "aecf75141640b3f9619ea111b7b9ec36360375b1f0bb9b3cdc320db9b11ff5f6",
+        "authority": "research_only",
+        "case_id": "2bf75629a5bf24ce21d192c4c4e1d8a092ff4c944069ed597bda9a338ed3a5a7",
+        "continuation": {
+          "blocked_hosts": [
+            "www.nasdaq.com"
+          ],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 0,
+        "model_selections": 2,
+        "planner_calls": 2,
+        "planner_reported_tokens": {
+          "input": 1006,
+          "output": 16
+        },
+        "remaining_evidence_need": {
+          "action": "find_corroborating_official_terms",
+          "component": "unknown",
+          "component_unresolved": true,
+          "document": "31a00c10f20e0b453cbb81bf6d8ba4eb320f07490def88b498a40356c61634c8",
+          "event_key": "3dc1d8cabd741e4e0407a839339a76037daa49121834a837a2bb8f1a5f94d204",
+          "fields": {
+            "amount": "0.75",
+            "pay_date": "2026-12-11",
+            "record_date": "2026-11-27"
+          },
+          "missing": [
+            "currency"
+          ],
+          "published": "2026-11-13"
+        },
+        "rounds": 2,
+        "stop": "no_new_permitted_leads"
+      },
+      "research_exclusions": [
+        {
+          "doc_id": "624d02213ab65b34",
+          "reason": "outside_disclosure_window",
+          "sha256": "8da312071b747c13e19987070d74f9bbe8a0d0c7db5d1b46c15aa9cf24535ad7",
+          "url": "https://investors.yum.com/news-events/financial-releases/news-details/2026/Yum-Brands-Inc--Declares-Quarterly-Dividend-of-0-75-Per-Share-02daca7fb/default.aspx"
+        }
+      ],
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "1041061",
+        "complete": false,
+        "filings_attempted": 0,
+        "identity_sha256": "b077989261adb5de5552beacc8b6a6f4828f7b10972e410e3cec1cacaebc8395",
+        "identity_source": "registered_cohort",
+        "matching_filings": 0,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2016-10-14",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 0,
+          "filing_indexes_read": 0,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "source_confirmation": {
+        "checks": [],
+        "unresolved_leads": [
+          {
+            "label": "",
+            "search_rank": 5,
+            "url": "https://markets.financialcontent.com/stocks/news/publisher/yum%21%20brands%2C%20inc.?Language=english"
+          },
+          {
+            "label": "",
+            "search_rank": 6,
+            "url": "https://markets.financialcontent.com/prnews.investoruprising/news/publisher/yum%21%20brands%2C%20inc."
+          },
+          {
+            "label": "",
+            "search_rank": 7,
+            "url": "https://investor.wedbush.com/wedbush/quote/news?ChannelType=PRESSRELEASES&Symbol=321%3A1413362"
+          },
+          {
+            "label": "",
+            "search_rank": 8,
+            "url": "https://investor.wedbush.com/wedbush/news/publisher/yum%21%20brands%2C%20inc."
+          },
+          {
+            "label": "",
+            "search_rank": 10,
+            "url": "https://markets.financialcontent.com/franklincredit/news/publisher/yum%21%20brands%2C%20inc."
+          },
+          {
+            "label": "",
+            "search_rank": 11,
+            "url": "https://markets.financialcontent.com/lightport.lightport8/news/publisher/yum%21%20brands%2C%20inc."
+          },
+          {
+            "label": "",
+            "search_rank": 12,
+            "url": "https://6ix.com/news/yum-brands-inc-declares-quarterly-dividend-of-dollar075-per-share-1"
+          },
+          {
+            "label": "",
+            "search_rank": 17,
+            "url": "https://s2.q4cdn.com/890585342/files/content_files/YUM-3Q26-Earnings-Release.pdf"
+          },
+          {
+            "label": "",
+            "search_rank": 19,
+            "url": "https://www.nidec.com/files/user/www-nidec-com/corporate/news/2026/1113-02/261113-02en.pdf"
+          }
+        ]
+      },
+      "ticker": "YUM"
+    }
+  ],
+  "documents": [
+    {
+      "digest": "31a00c10f20e0b453cbb81bf6d8ba4eb320f07490def88b498a40356c61634c8",
+      "elapsed_ms": 46,
+      "links": [
+        {
+          "published": "2026-11-13",
+          "source_type": "ISSUER",
+          "ticker": "YUM",
+          "url": "https://investors.yum.com/news-events/financial-releases/news-details/2026/Yum-Brands-Inc--Declares-Quarterly-Dividend-of-0-75-Per-Share-0bee54233/default.aspx"
+        }
+      ],
+      "result": {
+        "evidence_url": "https://investors.yum.com/news-events/financial-releases/news-details/2026/Yum-Brands-Inc--Declares-Quarterly-Dividend-of-0-75-Per-Share-0bee54233/default.aspx",
+        "model_route": "incomplete_or_ambiguous",
+        "omitted_rows": 0,
+        "references": 5,
+        "review_next_step": "queue_model_review",
+        "rules_by_publication_date": {
+          "2026-11-13": [
+            {
+              "binding_spans": [
+                [
+                  2553,
+                  2639
+                ],
+                [
+                  2640,
+                  2779
+                ]
+              ],
+              "component": "unknown",
+              "component_basis": "unproven",
+              "field_errors": {},
+              "field_evidence": {
+                "amount": {
+                  "quote": "dividend of $0.75 per share",
+                  "source": {
+                    "paragraph_id": "p5"
+                  },
+                  "span": [
+                    2595,
+                    2622
+                  ],
+                  "value": "0.75"
+                },
+                "pay_date": {
+                  "quote": "The quarterly cash dividend will be distributed December 11, 2026",
+                  "source": {
+                    "paragraph_id": "p5"
+                  },
+                  "span": [
+                    2640,
+                    2705
+                  ],
+                  "value": "2026-12-11"
+                },
+                "record_date": {
+                  "quote": "shareholders of record at the close of business on November 27, 2026",
+                  "source": {
+                    "paragraph_id": "p5"
+                  },
+                  "span": [
+                    2710,
+                    2778
+                  ],
+                  "value": "2026-11-27"
+                }
+              },
+              "fields_grounded": 3,
+              "grounding_rejections": [
+                "component_needs_review"
+              ],
+              "source": {
+                "paragraph_id": "p5"
+              }
+            }
+          ]
+        },
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "31a00c10f20e0b453cbb81bf6d8ba4eb320f07490def88b498a40356c61634c8",
+            "outcome": "selected",
+            "url": "https://investors.yum.com/news-events/financial-releases/news-details/2026/Yum-Brands-Inc--Declares-Quarterly-Dividend-of-0-75-Per-Share-0bee54233/default.aspx"
+          }
+        ],
+        "unresolved_rules_by_publication_date": {}
+      },
+      "status": "done"
+    }
+  ],
+  "mode": "pinned_sources_live_model",
+  "model": [
+    {
+      "charge": 576,
+      "digest": "31a00c10f20e0b453cbb81bf6d8ba4eb320f07490def88b498a40356c61634c8",
+      "elapsed_ms": 3626,
+      "estimated_input": 2970,
+      "result": {
+        "errors": [],
+        "events": [
+          {
+            "binding_spans": [
+              [
+                2553,
+                2639
+              ],
+              [
+                2640,
+                2779
+              ]
+            ],
+            "component": "regular",
+            "component_basis": "model_proposal",
+            "field_errors": {},
+            "field_evidence": {
+              "amount": {
+                "quote": "dividend of $0.75 per share",
+                "source": {
+                  "paragraph_id": "p5"
+                },
+                "span": [
+                  2595,
+                  2622
+                ],
+                "value": "0.75"
+              },
+              "pay_date": {
+                "quote": "The quarterly cash dividend will be distributed December 11, 2026",
+                "source": {
+                  "paragraph_id": "p5"
+                },
+                "span": [
+                  2640,
+                  2705
+                ],
+                "value": "2026-12-11"
+              },
+              "record_date": {
+                "quote": "shareholders of record at the close of business on November 27, 2026",
+                "source": {
+                  "paragraph_id": "p5"
+                },
+                "span": [
+                  2710,
+                  2778
+                ],
+                "value": "2026-11-27"
+              }
+            },
+            "fields_grounded": 3,
+            "grounding_rejections": [],
+            "source": {
+              "paragraph_id": "p5"
+            }
+          }
+        ],
+        "input_tokens": 550,
+        "model_id": "gpt-6.1-sol",
+        "output_tokens": 26,
+        "schema_ok": true,
+        "usage_basis": "reported",
+        "usage_event_id": "ca7ed7044bc947478d77b59cc3ff1304"
+      },
+      "status": "done"
+    }
+  ],
+  "real_model_calls": 1,
+  "summary": {
+    "discovery_outcomes": {
+      "candidate_found": 1
+    },
+    "document_jobs": {
+      "done": 1
+    },
+    "model_budget": {
+      "reserved_or_spent_calls": 1,
+      "reserved_or_spent_tokens": 576,
+      "total_calls": 6,
+      "total_tokens": 48000
+    },
+    "model_jobs": {
+      "done": 1
+    },
+    "model_routes": {
+      "incomplete_or_ambiguous": 1
+    },
+    "occurrences": 1,
+    "reported_usage": {
+      "input_tokens": 550,
+      "output_tokens": 26
+    },
+    "sec_status": {
+      "examined": 1
+    },
+    "securities": 1,
+    "simulated_usage": {},
+    "uncertain_model_jobs": 0
+  }
+}

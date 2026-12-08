@@ -1,0 +1,1536 @@
+{
+  "audit": {
+    "entries": [
+      {
+        "action": "batch_initialized",
+        "actor": "rule",
+        "at": "2026-12-08T05:48:27.663437+00:00",
+        "config_sha256": "5e3bd288e265ee98fbdc33783dedfe71c2169a8e5270eb2e38de5332eef01d8d",
+        "entry_hash": "049de868a6a1b28d15d3f474151c6d419f2baaa9307898c7f66463ffd78939c5",
+        "manifest_seed_count": 1,
+        "network_allowed": true,
+        "previous_hash": "",
+        "real_model_allowed": true,
+        "seeds_sha256": "87d5b7caa854b1c3eaebcc95a9307fa91518b1d89deede675189ee32cbdc0f5e",
+        "seq": 1,
+        "universe": [
+          "APH"
+        ],
+        "versions": [
+          "us-batch-6",
+          "content-parse-3",
+          "chunk-select-3",
+          "ai-reference-prompt-6",
+          "ai-reference-1"
+        ]
+      },
+      {
+        "action": "slice_started",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:48:27.675335+00:00",
+        "entry_hash": "719d7fbd2ec268c5561cd77fd4c22104af29618b8ec807486793137ae8a68246",
+        "max_jobs": 23,
+        "max_model_calls": 6,
+        "max_model_tokens": 48000,
+        "max_seconds": 300,
+        "previous_hash": "049de868a6a1b28d15d3f474151c6d419f2baaa9307898c7f66463ffd78939c5",
+        "retry_snapshots": false,
+        "seq": 2
+      },
+      {
+        "action": "discovery_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T05:48:27.685297+00:00",
+        "attempts": [
+          {
+            "detail": "",
+            "elapsed_ms": 2259,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 1,
+            "source_type": "REGULATOR",
+            "step": "sec_submissions",
+            "url": "https://data.sec.gov/submissions/CIK0000820313.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1950,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 2,
+            "source_type": "REGULATOR",
+            "step": "sec_filing_index",
+            "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926131603/index.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1323,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 3,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926131603/tm2630528d1_8k.htm"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1867,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 4,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926131603/tm2630528d1_ex10-1.htm"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 881,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 5,
+            "source_type": "REGULATOR",
+            "step": "sec_filing_index",
+            "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926119421/index.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 2079,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 6,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926119421/aph-ex99d1.htm"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1131,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 7,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926119421/aph-20261028x8k.htm"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 959,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 8,
+            "source_type": "REGULATOR",
+            "step": "sec_filing_index",
+            "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926105485/index.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1335,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 9,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926105485/tm2624775d1_8k.htm"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 2120,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 10,
+            "source_type": "ISSUER",
+            "step": "official_ir_home",
+            "url": "https://investors.amphenol.com/news-and-events/financial-news/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 9993,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 11,
+            "source_type": "ISSUER",
+            "step": "official_ir_announcement",
+            "url": "https://investors.amphenol.com/stock-information/dividend-and-stock-split-history/default.aspx"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 3207,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 12,
+            "source_type": "REGULATOR",
+            "step": "research_read_indexed_sec_release",
+            "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926120646/aph-20260930x10q.htm"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1708,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 13,
+            "source_type": "ISSUER",
+            "step": "research_read_release",
+            "url": "https://investors.amphenol.com/news-and-events/news-details/2026/Amphenol-Reports-Record-Third-Quarter-2026-Results-and-Announces-Dividend-Increase-and-New-Stock-Repurchase-Program/default.aspx"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 7858,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 14,
+            "source_type": "ISSUER",
+            "step": "research_read_release",
+            "url": "https://investors.amphenol.com/news-and-events/news-details/2026/Amphenol-Announces-Two-for-One-Stock-Split-and-Third-Quarter-2026-Dividend/default.aspx"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 9978,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 15,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://investors.amphenol.com/resources/investor-faq/default.aspx"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 9949,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 16,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://investors.amphenol.com/home/default.aspx"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 10052,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 17,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://investors.amphenol.com/news-and-events/events/default.aspx"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 9595,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 18,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://investors.amphenol.com/news-and-events/financial-news/default.aspx"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 9824,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 19,
+            "source_type": "ISSUER",
+            "step": "research_read_release",
+            "url": "https://investors.amphenol.com/stock-information/dividend-and-stock-split-history/default.aspx?LanguageId=1"
+          },
+          {
+            "detail": "not found",
+            "elapsed_ms": 9641,
+            "from_cache": false,
+            "http_status": 404,
+            "outcome": "NOT_FOUND",
+            "route_version": "independent-us-discovery",
+            "seq": 20,
+            "source_type": "ISSUER",
+            "step": "research_search_sitemap",
+            "url": "https://investors.amphenol.com/sitemap.xml"
+          }
+        ],
+        "candidate_links": [
+          {
+            "digest": "f8be4c06576132ae617033e96cf0ee5de5d32ec99246bfb491c7ddbf7f49dbd8",
+            "new_occurrence": true,
+            "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926119421/aph-ex99d1.htm"
+          },
+          {
+            "digest": "4d03e13f3c68de786d14c42c6cc50927c82999816ba831be523b10994c24b57a",
+            "new_occurrence": true,
+            "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926119421/aph-20261028x8k.htm"
+          },
+          {
+            "digest": "78c2f11d91c89dca5f2205f716fcb6a1393d9dcd0620ab7799e24c4e4160c47a",
+            "new_occurrence": true,
+            "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926105485/tm2624775d1_8k.htm"
+          },
+          {
+            "digest": "0dc3168f64f535b918dde0ff254bed6fd1592272299e0c377a5c079512b808da",
+            "new_occurrence": true,
+            "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926120646/aph-20260930x10q.htm"
+          },
+          {
+            "digest": "c5b5fee98de8294ae927417d97ca71defc2107b312ed3bb046964f26e4a681bd",
+            "new_occurrence": true,
+            "url": "https://investors.amphenol.com/news-and-events/news-details/2026/Amphenol-Reports-Record-Third-Quarter-2026-Results-and-Announces-Dividend-Increase-and-New-Stock-Repurchase-Program/default.aspx"
+          },
+          {
+            "digest": "f169c7063e2e3b40abc0bfbca751a76235f2133f5e8495ccc54083fd594c13db",
+            "new_occurrence": true,
+            "url": "https://investors.amphenol.com/news-and-events/news-details/2026/Amphenol-Announces-Two-for-One-Stock-Split-and-Third-Quarter-2026-Dividend/default.aspx"
+          }
+        ],
+        "entry_hash": "d3d89b4f8b2c2e10bf84568ccfefd96293002b82de58edafb6d62b3dc0eda743",
+        "previous_hash": "719d7fbd2ec268c5561cd77fd4c22104af29618b8ec807486793137ae8a68246",
+        "rejected": [],
+        "seq": 3,
+        "summary": {
+          "attempt_counts": {
+            "NOT_FOUND": 1,
+            "OK": 19
+          },
+          "candidate_links": 6,
+          "coverage_gaps": [
+            "budget_limited",
+            "source_attempt_incomplete"
+          ],
+          "discovery_outcome": "candidate_found",
+          "documents_available": 6,
+          "ir": {
+            "archive_pages": [
+              {
+                "sha256": "bcd181ebe244bbbaadb3572513ff5170938268eae8bf3da25908943d0c8502c6",
+                "url": "https://investors.amphenol.com/news-and-events/financial-news/"
+              }
+            ],
+            "archive_stop": "no_next_link",
+            "budget_limited": false,
+            "candidate_links": 1,
+            "complete": false,
+            "dated_articles": [],
+            "links_attempted": 1,
+            "ranked_links": 4,
+            "same_host_links": 1,
+            "scope": "configured issuer archive and same-host articles",
+            "status": "examined"
+          },
+          "origin": "manifest",
+          "rejected_links": 0,
+          "research_agent": {
+            "actions": 11,
+            "actions_by_type": {
+              "navigate": 7,
+              "read": 4
+            },
+            "added_candidates": 3,
+            "audit_head": "f44573d2fa9c0aec28121df7cae8da08fc05a223335ea791cb3f8a089750a94c",
+            "authority": "research_only",
+            "case_id": "4a4e13933358d707eb70aebf241cc57ef731ae76a8643108c8766234182bd4c3",
+            "continuation": {
+              "blocked_hosts": [],
+              "frontier": [],
+              "state": "waiting_sources"
+            },
+            "coverage_complete": false,
+            "initial_candidates": 3,
+            "model_selections": 0,
+            "planner_calls": 1,
+            "planner_reported_tokens": {
+              "input": 650,
+              "output": 40
+            },
+            "remaining_evidence_need": {
+              "action": "find_corroborating_official_terms",
+              "component": "unknown",
+              "component_unresolved": true,
+              "document": "c5b5fee98de8294ae927417d97ca71defc2107b312ed3bb046964f26e4a681bd",
+              "event_key": "f2828162312d879e3a6b2d805f32716a11b4b96b89f6b4c935ba3caeee8636e5",
+              "fields": {
+                "amount": "0.15",
+                "pay_date": "2027-01-13",
+                "record_date": "2026-12-22"
+              },
+              "missing": [
+                "currency"
+              ],
+              "published": "2026-10-28"
+            },
+            "rounds": 2,
+            "stop": "no_new_permitted_leads"
+          },
+          "review_leads": [],
+          "sec": {
+            "archive_page_gaps": [],
+            "archive_page_limit_reached": false,
+            "archive_pages_selected": 0,
+            "budget_limited": true,
+            "cik": "820313",
+            "complete": false,
+            "filings_attempted": 3,
+            "identity_sha256": "f239615e0cfd424e692610fea1fcc1fcd212c304163ff9551621023eb24d9255",
+            "identity_source": "registered_cohort",
+            "matching_filings": 13,
+            "max_documents_per_filing": 2,
+            "older_index_not_examined": true,
+            "recent_list_oldest": "2014-08-12",
+            "retrieval": {
+              "document_access_failures": {},
+              "documents_read": 5,
+              "filing_indexes_read": 3,
+              "filing_indexes_unavailable": 0,
+              "unselected_filings": 10
+            },
+            "scope": "EDGAR recent current reports and selected exhibits",
+            "start_precedes_recent": false,
+            "status": "examined"
+          },
+          "source_confirmation": {
+            "checks": [],
+            "unresolved_leads": [
+              {
+                "label": "",
+                "search_rank": 3,
+                "url": "https://investor.amphenol.com/news-and-events/news-details/2026/Amphenol-Reports-Record-Third-Quarter-2026-Results-and-Announces-Dividend-Increase-and-New-Stock-Repurchase-Program/default.aspx"
+              },
+              {
+                "label": "",
+                "search_rank": 12,
+                "url": "https://investor.amphenol.com/news-and-events/news-details/2026/Amphenol-Announces-Second-Quarter-2026-Dividend/default.aspx"
+              },
+              {
+                "label": "",
+                "search_rank": 15,
+                "url": "https://s21.q4cdn.com/564806605/files/doc_news/2026/Feb/05/2026_02_05-PR-1Q-2026-Dividend.pdf"
+              },
+              {
+                "label": "",
+                "search_rank": 20,
+                "url": "https://www.reddit.com/r/dividends/comments/1xhtl5p/amphenol_aph_dividend_increase_2026/"
+              },
+              {
+                "label": "",
+                "search_rank": 22,
+                "url": "https://www.kiplinger.com/investing/stocks/601018/kiplinger-dividend-15-our-favorite-dividend-paying-stocks"
+              },
+              {
+                "label": "",
+                "search_rank": 12,
+                "url": "https://www.slickcharts.com/symbol/APH/dividend"
+              },
+              {
+                "label": "",
+                "search_rank": 15,
+                "url": "https://stockanalysis.com/stocks/aph/dividend/"
+              },
+              {
+                "label": "",
+                "search_rank": 26,
+                "url": "https://www.tvtechnology.com/news/commscope-to-sell-its-connectivity-and-cable-solutions-business-to-amphenol-for-usd10-5-billion"
+              }
+            ]
+          },
+          "ticker": "APH"
+        },
+        "ticker": "APH"
+      },
+      {
+        "action": "document_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T05:48:29.590393+00:00",
+        "decision": "no_rule_event",
+        "digest": "0dc3168f64f535b918dde0ff254bed6fd1592272299e0c377a5c079512b808da",
+        "entry_hash": "85efe3ee8a1bf62dcc12e3a6fd4bde9153a8ef318b5b4fe077fd16c321ae80b9",
+        "model_enqueued": true,
+        "previous_hash": "d3d89b4f8b2c2e10bf84568ccfefd96293002b82de58edafb6d62b3dc0eda743",
+        "result_sha256": "4dd543716bfd7c83630ecebd01e6423a1877c2c467f283c19cee707ead78c03a",
+        "seq": 4,
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "0dc3168f64f535b918dde0ff254bed6fd1592272299e0c377a5c079512b808da",
+            "outcome": "selected",
+            "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926120646/aph-20260930x10q.htm"
+          }
+        ]
+      },
+      {
+        "action": "document_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T05:48:29.641341+00:00",
+        "decision": "no_rule_event",
+        "digest": "4d03e13f3c68de786d14c42c6cc50927c82999816ba831be523b10994c24b57a",
+        "entry_hash": "b7cf5cacc4c2ab975a3e31fc754fd24c29a6644917cb9195bd5786a581c2ca9a",
+        "model_enqueued": true,
+        "previous_hash": "85efe3ee8a1bf62dcc12e3a6fd4bde9153a8ef318b5b4fe077fd16c321ae80b9",
+        "result_sha256": "50e40f0b72f041b08dc9ecd63e538ab08ff895cedf2f009472cf651b57ebba68",
+        "seq": 5,
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "4d03e13f3c68de786d14c42c6cc50927c82999816ba831be523b10994c24b57a",
+            "outcome": "selected",
+            "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926119421/aph-20261028x8k.htm"
+          }
+        ]
+      },
+      {
+        "action": "document_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T05:48:29.687609+00:00",
+        "decision": "no_rule_event",
+        "digest": "78c2f11d91c89dca5f2205f716fcb6a1393d9dcd0620ab7799e24c4e4160c47a",
+        "entry_hash": "2877117459a62be8888f7df756c6735c9cb15bef1017e03bbe296fc8d928053c",
+        "model_enqueued": true,
+        "previous_hash": "b7cf5cacc4c2ab975a3e31fc754fd24c29a6644917cb9195bd5786a581c2ca9a",
+        "result_sha256": "cac5652fdcaf30704d602ec927c0cb62ca3588e564aaaa9612b71ec8506cbf93",
+        "seq": 6,
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "78c2f11d91c89dca5f2205f716fcb6a1393d9dcd0620ab7799e24c4e4160c47a",
+            "outcome": "selected",
+            "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926105485/tm2624775d1_8k.htm"
+          }
+        ]
+      },
+      {
+        "action": "document_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T05:48:30.264108+00:00",
+        "decision": "incomplete_or_ambiguous",
+        "digest": "c5b5fee98de8294ae927417d97ca71defc2107b312ed3bb046964f26e4a681bd",
+        "entry_hash": "641c57297120987c36e55a2e9f12784a5632ad2216f673270b943ae30e8d6ea1",
+        "model_enqueued": true,
+        "previous_hash": "2877117459a62be8888f7df756c6735c9cb15bef1017e03bbe296fc8d928053c",
+        "result_sha256": "67862186541413cdb31d93bcc6b76397b76cc9c28ef27c118413f1f66b2b3682",
+        "seq": 7,
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "c5b5fee98de8294ae927417d97ca71defc2107b312ed3bb046964f26e4a681bd",
+            "outcome": "selected",
+            "url": "https://investors.amphenol.com/news-and-events/news-details/2026/Amphenol-Reports-Record-Third-Quarter-2026-Results-and-Announces-Dividend-Increase-and-New-Stock-Repurchase-Program/default.aspx"
+          }
+        ]
+      },
+      {
+        "action": "document_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T05:48:30.300659+00:00",
+        "decision": "incomplete_or_ambiguous",
+        "digest": "f169c7063e2e3b40abc0bfbca751a76235f2133f5e8495ccc54083fd594c13db",
+        "entry_hash": "6666c192de8fc960bbdf3327cb6bfa4e4343af5fb3796c1e2ddcf1bd00be77bf",
+        "model_enqueued": true,
+        "previous_hash": "641c57297120987c36e55a2e9f12784a5632ad2216f673270b943ae30e8d6ea1",
+        "result_sha256": "606797ec72878626fcadb7118cee5065619c71f4cd3c99a3b7c38bf3bfdc8226",
+        "seq": 8,
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "f169c7063e2e3b40abc0bfbca751a76235f2133f5e8495ccc54083fd594c13db",
+            "outcome": "selected",
+            "url": "https://investors.amphenol.com/news-and-events/news-details/2026/Amphenol-Announces-Two-for-One-Stock-Split-and-Third-Quarter-2026-Dividend/default.aspx"
+          }
+        ]
+      },
+      {
+        "action": "document_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T05:48:30.928994+00:00",
+        "decision": "incomplete_or_ambiguous",
+        "digest": "f8be4c06576132ae617033e96cf0ee5de5d32ec99246bfb491c7ddbf7f49dbd8",
+        "entry_hash": "0f07e802d41268b6976b91b0fc6e0d020161553d25b1784d57af0dd261de99c0",
+        "model_enqueued": true,
+        "previous_hash": "6666c192de8fc960bbdf3327cb6bfa4e4343af5fb3796c1e2ddcf1bd00be77bf",
+        "result_sha256": "8913db872c8d3a2702ddefd3382520cb3d290c4338a692a6841eb2a95e908462",
+        "seq": 9,
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "f8be4c06576132ae617033e96cf0ee5de5d32ec99246bfb491c7ddbf7f49dbd8",
+            "outcome": "selected",
+            "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926119421/aph-ex99d1.htm"
+          }
+        ]
+      },
+      {
+        "action": "model_reserved",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:48:30.934208+00:00",
+        "charge": 1945,
+        "digest": "c5b5fee98de8294ae927417d97ca71defc2107b312ed3bb046964f26e4a681bd",
+        "entry_hash": "37fa48dc4e6a58bbf8674f74772d649bfb10bddf25314cd28fd37d8d7719a93e",
+        "estimated_input": 1433,
+        "output_limit": 512,
+        "previous_hash": "0f07e802d41268b6976b91b0fc6e0d020161553d25b1784d57af0dd261de99c0",
+        "prompt_sha256": "e9d91d7b54fa108bcc3a1d963b503005e74ce3dec86fef67943e690b5cdff420",
+        "provider": "gpt-6.1-sol",
+        "seq": 10
+      },
+      {
+        "action": "model_recorded",
+        "actor": "live_model",
+        "at": "2026-12-08T05:48:33.426357+00:00",
+        "digest": "c5b5fee98de8294ae927417d97ca71defc2107b312ed3bb046964f26e4a681bd",
+        "entry_hash": "a640f1c19073824ac3d998ee7f9f8539b4ab42817b46c92adb982de8993c4df0",
+        "input_tokens": 286,
+        "output_tokens": 26,
+        "previous_hash": "37fa48dc4e6a58bbf8674f74772d649bfb10bddf25314cd28fd37d8d7719a93e",
+        "result_sha256": "5b024662f6a4548fa0b91ed3123e669d3bc3b2d6c5254758a98dd07e2e73b4d1",
+        "schema_ok": true,
+        "seq": 11,
+        "usage_basis": "reported"
+      },
+      {
+        "action": "model_reserved",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:48:33.431416+00:00",
+        "charge": 2414,
+        "digest": "f169c7063e2e3b40abc0bfbca751a76235f2133f5e8495ccc54083fd594c13db",
+        "entry_hash": "8990bfb7cb221269def1801d9a1f0bad0eea24030c4e838b18ef5c9b2107884f",
+        "estimated_input": 1902,
+        "output_limit": 512,
+        "previous_hash": "a640f1c19073824ac3d998ee7f9f8539b4ab42817b46c92adb982de8993c4df0",
+        "prompt_sha256": "84bbafbe55b1630fec340e4168dc12d724ea4997060d14f713e4c4425a717990",
+        "provider": "gpt-6.1-sol",
+        "seq": 12
+      },
+      {
+        "action": "model_recorded",
+        "actor": "live_model",
+        "at": "2026-12-08T05:48:36.236905+00:00",
+        "digest": "f169c7063e2e3b40abc0bfbca751a76235f2133f5e8495ccc54083fd594c13db",
+        "entry_hash": "9a8a818b805f91e3d3f9f73865d4b61561f36fbd4056018869742af3167d934e",
+        "input_tokens": 412,
+        "output_tokens": 48,
+        "previous_hash": "8990bfb7cb221269def1801d9a1f0bad0eea24030c4e838b18ef5c9b2107884f",
+        "result_sha256": "2671d09b7f2f7be3f80c5ce38091d15d330f1b7fb1e3c2548c69cc93b357eb43",
+        "schema_ok": true,
+        "seq": 13,
+        "usage_basis": "reported"
+      },
+      {
+        "action": "model_reserved",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:48:36.240643+00:00",
+        "charge": 2367,
+        "digest": "f8be4c06576132ae617033e96cf0ee5de5d32ec99246bfb491c7ddbf7f49dbd8",
+        "entry_hash": "9e42fde548e75eec1638386d5a359e009c95db2e63bc809cdc8c273c03037728",
+        "estimated_input": 1855,
+        "output_limit": 512,
+        "previous_hash": "9a8a818b805f91e3d3f9f73865d4b61561f36fbd4056018869742af3167d934e",
+        "prompt_sha256": "765e3b62b0cbbd366bbfed4c44ec8ce1a11e445be5462cd488f2378b598d1402",
+        "provider": "gpt-6.1-sol",
+        "seq": 14
+      },
+      {
+        "action": "model_recorded",
+        "actor": "live_model",
+        "at": "2026-12-08T05:48:38.587487+00:00",
+        "digest": "f8be4c06576132ae617033e96cf0ee5de5d32ec99246bfb491c7ddbf7f49dbd8",
+        "entry_hash": "6d96f50d911f0b1728bcdc2445e342f67d3e1c18bb0f2059e62d8e8382440974",
+        "input_tokens": 410,
+        "output_tokens": 26,
+        "previous_hash": "9e42fde548e75eec1638386d5a359e009c95db2e63bc809cdc8c273c03037728",
+        "result_sha256": "9e1ee55deaefb9eb5fa57f910694954c2329fe4dfba873933ef38534c477171f",
+        "schema_ok": true,
+        "seq": 15,
+        "usage_basis": "reported"
+      },
+      {
+        "action": "model_reserved",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:48:38.591754+00:00",
+        "charge": 4498,
+        "digest": "0dc3168f64f535b918dde0ff254bed6fd1592272299e0c377a5c079512b808da",
+        "entry_hash": "c18dbd691617cd3aa03806becb0a4626a59ba56a8d7bdc9da9702ceedbae9df0",
+        "estimated_input": 3986,
+        "output_limit": 512,
+        "previous_hash": "6d96f50d911f0b1728bcdc2445e342f67d3e1c18bb0f2059e62d8e8382440974",
+        "prompt_sha256": "5e62c3be918cda7ecc9fd9cbb50bb8fe7c35cb39cfed9ebd2719f01564f032c5",
+        "provider": "gpt-6.1-sol",
+        "seq": 16
+      },
+      {
+        "action": "model_deferred",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:48:38.609299+00:00",
+        "digest": "0dc3168f64f535b918dde0ff254bed6fd1592272299e0c377a5c079512b808da",
+        "entry_hash": "4f99007079ad75ae1273f1feee546c66d4e92fd8c12c37ec3032ce47f05f210e",
+        "previous_hash": "c18dbd691617cd3aa03806becb0a4626a59ba56a8d7bdc9da9702ceedbae9df0",
+        "reason": "shared_budget_exhausted",
+        "seq": 17
+      },
+      {
+        "action": "slice_stopped",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:48:38.611442+00:00",
+        "elapsed_ms": 10941,
+        "entry_hash": "1e815cb3a623bb404a9f61a469215f83a55363884dda867ec88ab808cec8953b",
+        "jobs_completed": {
+          "discovery": 1,
+          "document": 6,
+          "model": 3
+        },
+        "parse_cache": {
+          "hits": 0,
+          "misses": 6
+        },
+        "previous_hash": "4f99007079ad75ae1273f1feee546c66d4e92fd8c12c37ec3032ce47f05f210e",
+        "seq": 18,
+        "stop_reason": "shared_budget_exhausted"
+      }
+    ],
+    "head": "1e815cb3a623bb404a9f61a469215f83a55363884dda867ec88ab808cec8953b",
+    "status": "verified"
+  },
+  "config": {
+    "caches": [
+      "E:\\work\\_UBS\\combined-ca\\runs\\ca-dividend-full-20261208-132555\\pay-aph-2027-01-13\\snapshots"
+    ],
+    "discovery_limits": {
+      "max_archive_pages": 4,
+      "max_docs": 3,
+      "max_filings": 10,
+      "max_ir_links": 5,
+      "max_ir_pages": 3
+    },
+    "end": "2026-12-08",
+    "implementation_sha256": "f736ef0fb9579daac28c7ffd41b565fa79b86d7ea2a38c224fbb93af83393894",
+    "live_model_id": "gpt-6.1-sol",
+    "registry": {
+      "APH": {
+        "ir_home": "https://investors.amphenol.com/news-and-events/financial-news/"
+      }
+    },
+    "simulate_model": false,
+    "start": "2026-03-14",
+    "versions": [
+      "us-batch-6",
+      "content-parse-3",
+      "chunk-select-3",
+      "ai-reference-prompt-6",
+      "ai-reference-1"
+    ]
+  },
+  "coverage": [
+    {
+      "attempt_counts": {
+        "NOT_FOUND": 1,
+        "OK": 19
+      },
+      "candidate_links": 6,
+      "coverage_gaps": [
+        "budget_limited",
+        "source_attempt_incomplete"
+      ],
+      "discovery_outcome": "candidate_found",
+      "documents_available": 6,
+      "elapsed_ms": 0,
+      "ir": {
+        "archive_pages": [
+          {
+            "sha256": "bcd181ebe244bbbaadb3572513ff5170938268eae8bf3da25908943d0c8502c6",
+            "url": "https://investors.amphenol.com/news-and-events/financial-news/"
+          }
+        ],
+        "archive_stop": "no_next_link",
+        "budget_limited": false,
+        "candidate_links": 1,
+        "complete": false,
+        "dated_articles": [],
+        "links_attempted": 1,
+        "ranked_links": 4,
+        "same_host_links": 1,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "examined"
+      },
+      "origin": "manifest",
+      "rejected_links": 0,
+      "research_agent": {
+        "actions": 11,
+        "actions_by_type": {
+          "navigate": 7,
+          "read": 4
+        },
+        "added_candidates": 3,
+        "audit_head": "f44573d2fa9c0aec28121df7cae8da08fc05a223335ea791cb3f8a089750a94c",
+        "authority": "research_only",
+        "case_id": "4a4e13933358d707eb70aebf241cc57ef731ae76a8643108c8766234182bd4c3",
+        "continuation": {
+          "blocked_hosts": [],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 3,
+        "model_selections": 0,
+        "planner_calls": 1,
+        "planner_reported_tokens": {
+          "input": 650,
+          "output": 40
+        },
+        "remaining_evidence_need": {
+          "action": "find_corroborating_official_terms",
+          "component": "unknown",
+          "component_unresolved": true,
+          "document": "c5b5fee98de8294ae927417d97ca71defc2107b312ed3bb046964f26e4a681bd",
+          "event_key": "f2828162312d879e3a6b2d805f32716a11b4b96b89f6b4c935ba3caeee8636e5",
+          "fields": {
+            "amount": "0.15",
+            "pay_date": "2027-01-13",
+            "record_date": "2026-12-22"
+          },
+          "missing": [
+            "currency"
+          ],
+          "published": "2026-10-28"
+        },
+        "rounds": 2,
+        "stop": "no_new_permitted_leads"
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": true,
+        "cik": "820313",
+        "complete": false,
+        "filings_attempted": 3,
+        "identity_sha256": "f239615e0cfd424e692610fea1fcc1fcd212c304163ff9551621023eb24d9255",
+        "identity_source": "registered_cohort",
+        "matching_filings": 13,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2014-08-12",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 5,
+          "filing_indexes_read": 3,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 10
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "source_confirmation": {
+        "checks": [],
+        "unresolved_leads": [
+          {
+            "label": "",
+            "search_rank": 3,
+            "url": "https://investor.amphenol.com/news-and-events/news-details/2026/Amphenol-Reports-Record-Third-Quarter-2026-Results-and-Announces-Dividend-Increase-and-New-Stock-Repurchase-Program/default.aspx"
+          },
+          {
+            "label": "",
+            "search_rank": 12,
+            "url": "https://investor.amphenol.com/news-and-events/news-details/2026/Amphenol-Announces-Second-Quarter-2026-Dividend/default.aspx"
+          },
+          {
+            "label": "",
+            "search_rank": 15,
+            "url": "https://s21.q4cdn.com/564806605/files/doc_news/2026/Feb/05/2026_02_05-PR-1Q-2026-Dividend.pdf"
+          },
+          {
+            "label": "",
+            "search_rank": 20,
+            "url": "https://www.reddit.com/r/dividends/comments/1xhtl5p/amphenol_aph_dividend_increase_2026/"
+          },
+          {
+            "label": "",
+            "search_rank": 22,
+            "url": "https://www.kiplinger.com/investing/stocks/601018/kiplinger-dividend-15-our-favorite-dividend-paying-stocks"
+          },
+          {
+            "label": "",
+            "search_rank": 12,
+            "url": "https://www.slickcharts.com/symbol/APH/dividend"
+          },
+          {
+            "label": "",
+            "search_rank": 15,
+            "url": "https://stockanalysis.com/stocks/aph/dividend/"
+          },
+          {
+            "label": "",
+            "search_rank": 26,
+            "url": "https://www.tvtechnology.com/news/commscope-to-sell-its-connectivity-and-cable-solutions-business-to-amphenol-for-usd10-5-billion"
+          }
+        ]
+      },
+      "ticker": "APH"
+    }
+  ],
+  "documents": [
+    {
+      "digest": "0dc3168f64f535b918dde0ff254bed6fd1592272299e0c377a5c079512b808da",
+      "elapsed_ms": 1901,
+      "links": [
+        {
+          "published": "2026-10-30",
+          "source_type": "REGULATOR",
+          "ticker": "APH",
+          "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926120646/aph-20260930x10q.htm"
+        }
+      ],
+      "result": {
+        "evidence_url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926120646/aph-20260930x10q.htm",
+        "model_route": "no_rule_event",
+        "omitted_rows": 0,
+        "references": 7,
+        "review_next_step": "queue_model_review",
+        "rules_by_publication_date": {
+          "2026-10-30": []
+        },
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "0dc3168f64f535b918dde0ff254bed6fd1592272299e0c377a5c079512b808da",
+            "outcome": "selected",
+            "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926120646/aph-20260930x10q.htm"
+          }
+        ],
+        "unresolved_rules_by_publication_date": {}
+      },
+      "status": "done"
+    },
+    {
+      "digest": "4d03e13f3c68de786d14c42c6cc50927c82999816ba831be523b10994c24b57a",
+      "elapsed_ms": 47,
+      "links": [
+        {
+          "published": "2026-10-28",
+          "source_type": "REGULATOR",
+          "ticker": "APH",
+          "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926119421/aph-20261028x8k.htm"
+        }
+      ],
+      "result": {
+        "evidence_url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926119421/aph-20261028x8k.htm",
+        "model_route": "no_rule_event",
+        "omitted_rows": 0,
+        "references": 2,
+        "review_next_step": "queue_model_review",
+        "rules_by_publication_date": {
+          "2026-10-28": []
+        },
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "4d03e13f3c68de786d14c42c6cc50927c82999816ba831be523b10994c24b57a",
+            "outcome": "selected",
+            "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926119421/aph-20261028x8k.htm"
+          }
+        ],
+        "unresolved_rules_by_publication_date": {}
+      },
+      "status": "done"
+    },
+    {
+      "digest": "78c2f11d91c89dca5f2205f716fcb6a1393d9dcd0620ab7799e24c4e4160c47a",
+      "elapsed_ms": 44,
+      "links": [
+        {
+          "published": "2026-09-04",
+          "source_type": "REGULATOR",
+          "ticker": "APH",
+          "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926105485/tm2624775d1_8k.htm"
+        }
+      ],
+      "result": {
+        "evidence_url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926105485/tm2624775d1_8k.htm",
+        "model_route": "no_rule_event",
+        "omitted_rows": 0,
+        "references": 4,
+        "review_next_step": "queue_model_review",
+        "rules_by_publication_date": {
+          "2026-09-04": []
+        },
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "78c2f11d91c89dca5f2205f716fcb6a1393d9dcd0620ab7799e24c4e4160c47a",
+            "outcome": "selected",
+            "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926105485/tm2624775d1_8k.htm"
+          }
+        ],
+        "unresolved_rules_by_publication_date": {}
+      },
+      "status": "done"
+    },
+    {
+      "digest": "c5b5fee98de8294ae927417d97ca71defc2107b312ed3bb046964f26e4a681bd",
+      "elapsed_ms": 573,
+      "links": [
+        {
+          "published": "2026-10-28",
+          "source_type": "ISSUER",
+          "ticker": "APH",
+          "url": "https://investors.amphenol.com/news-and-events/news-details/2026/Amphenol-Reports-Record-Third-Quarter-2026-Results-and-Announces-Dividend-Increase-and-New-Stock-Repurchase-Program/default.aspx"
+        }
+      ],
+      "result": {
+        "evidence_url": "https://investors.amphenol.com/news-and-events/news-details/2026/Amphenol-Reports-Record-Third-Quarter-2026-Results-and-Announces-Dividend-Increase-and-New-Stock-Repurchase-Program/default.aspx",
+        "model_route": "incomplete_or_ambiguous",
+        "omitted_rows": 0,
+        "references": 1,
+        "review_next_step": "queue_model_review",
+        "rules_by_publication_date": {
+          "2026-10-28": [
+            {
+              "binding_spans": [
+                [
+                  5576,
+                  5760
+                ],
+                [
+                  5761,
+                  5868
+                ]
+              ],
+              "component": "unknown",
+              "component_basis": "unproven",
+              "field_errors": {},
+              "field_evidence": {
+                "amount": {
+                  "quote": "to $0.15 per share",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    5719,
+                    5737
+                  ],
+                  "value": "0.15"
+                },
+                "pay_date": {
+                  "quote": "paid on January 13, 2027",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    5793,
+                    5817
+                  ],
+                  "value": "2027-01-13"
+                },
+                "record_date": {
+                  "quote": "shareholders of record as of December 22, 2026",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    5821,
+                    5867
+                  ],
+                  "value": "2026-12-22"
+                }
+              },
+              "fields_grounded": 3,
+              "grounding_rejections": [
+                "component_needs_review"
+              ],
+              "source": {
+                "paragraph_id": "p1"
+              }
+            }
+          ]
+        },
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "c5b5fee98de8294ae927417d97ca71defc2107b312ed3bb046964f26e4a681bd",
+            "outcome": "selected",
+            "url": "https://investors.amphenol.com/news-and-events/news-details/2026/Amphenol-Reports-Record-Third-Quarter-2026-Results-and-Announces-Dividend-Increase-and-New-Stock-Repurchase-Program/default.aspx"
+          }
+        ],
+        "unresolved_rules_by_publication_date": {}
+      },
+      "status": "done"
+    },
+    {
+      "digest": "f169c7063e2e3b40abc0bfbca751a76235f2133f5e8495ccc54083fd594c13db",
+      "elapsed_ms": 27,
+      "links": [
+        {
+          "published": "2026-08-06",
+          "source_type": "ISSUER",
+          "ticker": "APH",
+          "url": "https://investors.amphenol.com/news-and-events/news-details/2026/Amphenol-Announces-Two-for-One-Stock-Split-and-Third-Quarter-2026-Dividend/default.aspx"
+        }
+      ],
+      "result": {
+        "evidence_url": "https://investors.amphenol.com/news-and-events/news-details/2026/Amphenol-Announces-Two-for-One-Stock-Split-and-Third-Quarter-2026-Dividend/default.aspx",
+        "model_route": "incomplete_or_ambiguous",
+        "omitted_rows": 0,
+        "references": 2,
+        "review_next_step": "queue_model_review",
+        "rules_by_publication_date": {
+          "2026-08-06": [
+            {
+              "component": "unknown",
+              "component_basis": "unproven",
+              "declaration_span": [
+                1832,
+                2059
+              ],
+              "field_errors": {},
+              "field_evidence": {
+                "amount": {
+                  "quote": "$0.125 per share",
+                  "source": {
+                    "paragraph_id": "p2"
+                  },
+                  "span": [
+                    1949,
+                    1965
+                  ],
+                  "value": "0.125"
+                },
+                "amount_basis": {
+                  "quote": "$0.125 per share post-split) to be paid on October 14, 2026 to shareholders of record as of September 22, 2026",
+                  "source": {
+                    "paragraph_id": "p2"
+                  },
+                  "span": [
+                    1949,
+                    2059
+                  ],
+                  "value": "post_split"
+                },
+                "cadence": {
+                  "quote": "third quarter 2026 ",
+                  "source": {
+                    "paragraph_id": "p2"
+                  },
+                  "span": [
+                    1864,
+                    1883
+                  ],
+                  "value": "quarterly"
+                },
+                "pay_date": {
+                  "quote": "October 14, 2026",
+                  "source": {
+                    "paragraph_id": "p2"
+                  },
+                  "span": [
+                    1992,
+                    2008
+                  ],
+                  "value": "2026-10-14"
+                },
+                "pre_split_amount_per_share": {
+                  "quote": "$0.25 per share",
+                  "source": {
+                    "paragraph_id": "p2"
+                  },
+                  "span": [
+                    1929,
+                    1944
+                  ],
+                  "value": "0.25"
+                },
+                "record_date": {
+                  "quote": "September 22, 2026",
+                  "source": {
+                    "paragraph_id": "p2"
+                  },
+                  "span": [
+                    2041,
+                    2059
+                  ],
+                  "value": "2026-09-22"
+                }
+              },
+              "fields_grounded": 6,
+              "grounding_rejections": [
+                "component_needs_review"
+              ],
+              "source": {
+                "paragraph_id": "p2"
+              }
+            }
+          ]
+        },
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "f169c7063e2e3b40abc0bfbca751a76235f2133f5e8495ccc54083fd594c13db",
+            "outcome": "selected",
+            "url": "https://investors.amphenol.com/news-and-events/news-details/2026/Amphenol-Announces-Two-for-One-Stock-Split-and-Third-Quarter-2026-Dividend/default.aspx"
+          }
+        ],
+        "unresolved_rules_by_publication_date": {}
+      },
+      "status": "done"
+    },
+    {
+      "digest": "f8be4c06576132ae617033e96cf0ee5de5d32ec99246bfb491c7ddbf7f49dbd8",
+      "elapsed_ms": 625,
+      "links": [
+        {
+          "published": "2026-10-28",
+          "source_type": "REGULATOR",
+          "ticker": "APH",
+          "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926119421/aph-ex99d1.htm"
+        }
+      ],
+      "result": {
+        "evidence_url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926119421/aph-ex99d1.htm",
+        "model_route": "incomplete_or_ambiguous",
+        "omitted_rows": 0,
+        "references": 3,
+        "review_next_step": "queue_model_review",
+        "rules_by_publication_date": {
+          "2026-10-28": [
+            {
+              "binding_spans": [
+                [
+                  4642,
+                  4826
+                ],
+                [
+                  4827,
+                  4934
+                ]
+              ],
+              "component": "unknown",
+              "component_basis": "unproven",
+              "field_errors": {},
+              "field_evidence": {
+                "amount": {
+                  "quote": "to $0.15 per share",
+                  "source": {
+                    "paragraph_id": "p3"
+                  },
+                  "span": [
+                    4785,
+                    4803
+                  ],
+                  "value": "0.15"
+                },
+                "pay_date": {
+                  "quote": "paid on January 13, 2027",
+                  "source": {
+                    "paragraph_id": "p3"
+                  },
+                  "span": [
+                    4859,
+                    4883
+                  ],
+                  "value": "2027-01-13"
+                },
+                "record_date": {
+                  "quote": "shareholders of record as of December 22, 2026",
+                  "source": {
+                    "paragraph_id": "p3"
+                  },
+                  "span": [
+                    4887,
+                    4933
+                  ],
+                  "value": "2026-12-22"
+                }
+              },
+              "fields_grounded": 3,
+              "grounding_rejections": [
+                "component_needs_review"
+              ],
+              "source": {
+                "paragraph_id": "p3"
+              }
+            }
+          ]
+        },
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "f8be4c06576132ae617033e96cf0ee5de5d32ec99246bfb491c7ddbf7f49dbd8",
+            "outcome": "selected",
+            "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926119421/aph-ex99d1.htm"
+          }
+        ],
+        "unresolved_rules_by_publication_date": {}
+      },
+      "status": "done"
+    }
+  ],
+  "mode": "pinned_sources_live_model",
+  "model": [
+    {
+      "charge": 0,
+      "digest": "0dc3168f64f535b918dde0ff254bed6fd1592272299e0c377a5c079512b808da",
+      "elapsed_ms": null,
+      "estimated_input": 3986,
+      "result": null,
+      "status": "pending"
+    },
+    {
+      "charge": 0,
+      "digest": "4d03e13f3c68de786d14c42c6cc50927c82999816ba831be523b10994c24b57a",
+      "elapsed_ms": null,
+      "estimated_input": 1633,
+      "result": null,
+      "status": "pending"
+    },
+    {
+      "charge": 0,
+      "digest": "78c2f11d91c89dca5f2205f716fcb6a1393d9dcd0620ab7799e24c4e4160c47a",
+      "elapsed_ms": null,
+      "estimated_input": 1973,
+      "result": null,
+      "status": "pending"
+    },
+    {
+      "charge": 312,
+      "digest": "c5b5fee98de8294ae927417d97ca71defc2107b312ed3bb046964f26e4a681bd",
+      "elapsed_ms": 2492,
+      "estimated_input": 1433,
+      "result": {
+        "errors": [],
+        "events": [
+          {
+            "binding_spans": [
+              [
+                5576,
+                5760
+              ],
+              [
+                5761,
+                5868
+              ]
+            ],
+            "component": "regular",
+            "component_basis": "model_proposal",
+            "field_errors": {},
+            "field_evidence": {
+              "amount": {
+                "quote": "to $0.15 per share",
+                "source": {
+                  "paragraph_id": "p1"
+                },
+                "span": [
+                  5719,
+                  5737
+                ],
+                "value": "0.15"
+              },
+              "pay_date": {
+                "quote": "paid on January 13, 2027",
+                "source": {
+                  "paragraph_id": "p1"
+                },
+                "span": [
+                  5793,
+                  5817
+                ],
+                "value": "2027-01-13"
+              },
+              "record_date": {
+                "quote": "shareholders of record as of December 22, 2026",
+                "source": {
+                  "paragraph_id": "p1"
+                },
+                "span": [
+                  5821,
+                  5867
+                ],
+                "value": "2026-12-22"
+              }
+            },
+            "fields_grounded": 3,
+            "grounding_rejections": [],
+            "source": {
+              "paragraph_id": "p1"
+            }
+          }
+        ],
+        "input_tokens": 286,
+        "model_id": "gpt-6.1-sol",
+        "output_tokens": 26,
+        "schema_ok": true,
+        "usage_basis": "reported",
+        "usage_event_id": "adbee2068c93438f8e8de55ea4626ad4"
+      },
+      "status": "done"
+    },
+    {
+      "charge": 460,
+      "digest": "f169c7063e2e3b40abc0bfbca751a76235f2133f5e8495ccc54083fd594c13db",
+      "elapsed_ms": 2806,
+      "estimated_input": 1902,
+      "result": {
+        "errors": [],
+        "events": [
+          {
+            "component": "regular",
+            "component_basis": "model_proposal",
+            "field_errors": {
+              "amount": "ambiguous_per_share_rate"
+            },
+            "field_evidence": {},
+            "fields_grounded": 0,
+            "grounding_rejections": [
+              "event_fields_insufficient"
+            ],
+            "source": {
+              "paragraph_id": "p1"
+            }
+          }
+        ],
+        "input_tokens": 412,
+        "model_id": "gpt-6.1-sol",
+        "output_tokens": 48,
+        "schema_ok": true,
+        "usage_basis": "reported",
+        "usage_event_id": "55cfb2d2ebe9441bb62b5713599c6898"
+      },
+      "status": "done"
+    },
+    {
+      "charge": 436,
+      "digest": "f8be4c06576132ae617033e96cf0ee5de5d32ec99246bfb491c7ddbf7f49dbd8",
+      "elapsed_ms": 2347,
+      "estimated_input": 1855,
+      "result": {
+        "errors": [],
+        "events": [
+          {
+            "binding_spans": [
+              [
+                4642,
+                4826
+              ],
+              [
+                4827,
+                4934
+              ]
+            ],
+            "component": "regular",
+            "component_basis": "model_proposal",
+            "field_errors": {},
+            "field_evidence": {
+              "amount": {
+                "quote": "to $0.15 per share",
+                "source": {
+                  "paragraph_id": "p3"
+                },
+                "span": [
+                  4785,
+                  4803
+                ],
+                "value": "0.15"
+              },
+              "pay_date": {
+                "quote": "paid on January 13, 2027",
+                "source": {
+                  "paragraph_id": "p3"
+                },
+                "span": [
+                  4859,
+                  4883
+                ],
+                "value": "2027-01-13"
+              },
+              "record_date": {
+                "quote": "shareholders of record as of December 22, 2026",
+                "source": {
+                  "paragraph_id": "p3"
+                },
+                "span": [
+                  4887,
+                  4933
+                ],
+                "value": "2026-12-22"
+              }
+            },
+            "fields_grounded": 3,
+            "grounding_rejections": [],
+            "source": {
+              "paragraph_id": "p3"
+            }
+          }
+        ],
+        "input_tokens": 410,
+        "model_id": "gpt-6.1-sol",
+        "output_tokens": 26,
+        "schema_ok": true,
+        "usage_basis": "reported",
+        "usage_event_id": "5128970994da41bf93ac45ec77bcb139"
+      },
+      "status": "done"
+    }
+  ],
+  "real_model_calls": 3,
+  "summary": {
+    "discovery_outcomes": {
+      "candidate_found": 1
+    },
+    "document_jobs": {
+      "done": 6
+    },
+    "model_budget": {
+      "reserved_or_spent_calls": 3,
+      "reserved_or_spent_tokens": 1208,
+      "total_calls": 6,
+      "total_tokens": 48000
+    },
+    "model_jobs": {
+      "done": 3,
+      "pending": 3
+    },
+    "model_routes": {
+      "incomplete_or_ambiguous": 3,
+      "no_rule_event": 3
+    },
+    "occurrences": 6,
+    "reported_usage": {
+      "input_tokens": 1108,
+      "output_tokens": 100
+    },
+    "sec_status": {
+      "examined": 1
+    },
+    "securities": 1,
+    "simulated_usage": {},
+    "uncertain_model_jobs": 0
+  }
+}

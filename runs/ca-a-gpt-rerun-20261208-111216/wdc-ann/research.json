@@ -1,0 +1,479 @@
+{
+  "audit": {
+    "entries": [
+      {
+        "action": "batch_initialized",
+        "actor": "rule",
+        "at": "2026-12-08T03:16:57.548176+00:00",
+        "config_sha256": "fd88d59c59f52487d1d27a51520df752976a9b5ccccce59f3331e9d22fbcbfd8",
+        "entry_hash": "e14bbdfa540e1aab79356285da2276cb17cf39ad8fa8022a743e15665d9867fc",
+        "manifest_seed_count": 1,
+        "network_allowed": false,
+        "previous_hash": "",
+        "real_model_allowed": false,
+        "seeds_sha256": "1a9da79e3d4ff53d293c416d8c9dc17c71f8ff744c67f7cae0ea11611e2f65aa",
+        "seq": 1,
+        "universe": [
+          "WDC"
+        ],
+        "versions": [
+          "us-batch-6",
+          "content-parse-3",
+          "chunk-select-3",
+          "ai-reference-prompt-6",
+          "ai-reference-1"
+        ]
+      },
+      {
+        "action": "slice_started",
+        "actor": "scheduler",
+        "at": "2026-12-08T03:16:57.562839+00:00",
+        "entry_hash": "45774217f4c6aadb217eaf5ca7a37fa8093e5c76f8d216e32abe83e55acd3a52",
+        "max_jobs": 13,
+        "max_model_calls": 0,
+        "max_model_tokens": 0,
+        "max_seconds": 300,
+        "previous_hash": "e14bbdfa540e1aab79356285da2276cb17cf39ad8fa8022a743e15665d9867fc",
+        "retry_snapshots": false,
+        "seq": 2
+      },
+      {
+        "action": "discovery_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T03:16:57.575357+00:00",
+        "attempts": [
+          {
+            "detail": "",
+            "elapsed_ms": 2519,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 1,
+            "source_type": "REGULATOR",
+            "step": "sec_submissions",
+            "url": "https://data.sec.gov/submissions/CIK0000106040.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 3007,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 2,
+            "source_type": "REGULATOR",
+            "step": "sec_filing_index",
+            "url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/index.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1592,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 3,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/a4ex991-pressreleaseq127.htm"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1099,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 4,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/wdc-20261022.htm"
+          },
+          {
+            "detail": "robots.txt returned 401/403; whole host off limits",
+            "elapsed_ms": 979,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 5,
+            "source_type": "ISSUER",
+            "step": "official_ir_home",
+            "url": "https://investor.wdc.com/investor-relations"
+          }
+        ],
+        "candidate_links": [
+          {
+            "digest": "a38e81d1a1ec031ec694c98ca3bc05d0895fac17a05d9d14986f02b2c7d48d76",
+            "new_occurrence": true,
+            "url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/a4ex991-pressreleaseq127.htm"
+          }
+        ],
+        "entry_hash": "d6330031ebf89a6e741bddfbca85f591830eefaa5a28c3e22216689d73b75836",
+        "previous_hash": "45774217f4c6aadb217eaf5ca7a37fa8093e5c76f8d216e32abe83e55acd3a52",
+        "rejected": [],
+        "seq": 3,
+        "summary": {
+          "attempt_counts": {
+            "OK": 4,
+            "ROBOTS_DISALLOWED": 1
+          },
+          "candidate_links": 1,
+          "coverage_gaps": [
+            "ir_snapshot_or_budget_gap",
+            "source_attempt_incomplete"
+          ],
+          "discovery_outcome": "candidate_found",
+          "documents_available": 2,
+          "ir": {
+            "archive_pages": [],
+            "archive_stop": "page_unavailable",
+            "complete": false,
+            "scope": "configured issuer archive and same-host articles",
+            "status": "home_unavailable",
+            "unavailable_page": "https://investor.wdc.com/investor-relations",
+            "unavailable_reason": "robots: robots.txt returned 401/403; whole host off limits"
+          },
+          "origin": "manifest",
+          "rejected_links": 0,
+          "research_agent": {
+            "actions": 0,
+            "actions_by_type": {},
+            "added_candidates": 0,
+            "audit_head": "051a866686034593fa7514c43ece7a98faabae7d2fdfe83344f53babb83dd615",
+            "authority": "research_only",
+            "case_id": "9310bb07b87087ee9c9bed6f04810e878a1d1c340e178628c54cf31ef0b00eda",
+            "continuation": {
+              "blocked_hosts": [
+                "investor.wdc.com"
+              ],
+              "frontier": [],
+              "state": "waiting_sources"
+            },
+            "coverage_complete": false,
+            "initial_candidates": 1,
+            "model_selections": 0,
+            "planner_calls": 0,
+            "planner_reported_tokens": {},
+            "remaining_evidence_need": {
+              "action": "find_corroborating_official_terms",
+              "component": "unknown",
+              "component_unresolved": true,
+              "document": "a38e81d1a1ec031ec694c98ca3bc05d0895fac17a05d9d14986f02b2c7d48d76",
+              "event_key": "052d7e694474c433e64d68aa3023df91a79d9b35bc4e02a2120f7965944ccfca",
+              "fields": {
+                "amount": "0.175",
+                "pay_date": "2026-12-17",
+                "record_date": "2026-12-04"
+              },
+              "missing": [
+                "currency"
+              ],
+              "published": "2026-10-22"
+            },
+            "rounds": 1,
+            "stop": "no_new_permitted_leads"
+          },
+          "review_leads": [],
+          "sec": {
+            "archive_page_gaps": [],
+            "archive_page_limit_reached": false,
+            "archive_pages_selected": 0,
+            "budget_limited": false,
+            "cik": "106040",
+            "complete": false,
+            "filings_attempted": 1,
+            "identity_sha256": "fd804070ff55cfc6051e3b23d8c6913942b4d3ec7d78dcd68c1b410b2cb3ef95",
+            "identity_source": "registered_cohort",
+            "matching_filings": 1,
+            "max_documents_per_filing": 2,
+            "older_index_not_examined": true,
+            "recent_list_oldest": "2019-03-08",
+            "retrieval": {
+              "document_access_failures": {},
+              "documents_read": 2,
+              "filing_indexes_read": 1,
+              "filing_indexes_unavailable": 0,
+              "unselected_filings": 0
+            },
+            "scope": "EDGAR recent current reports and selected exhibits",
+            "start_precedes_recent": false,
+            "status": "examined"
+          },
+          "ticker": "WDC"
+        },
+        "ticker": "WDC"
+      },
+      {
+        "action": "document_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T03:16:58.134537+00:00",
+        "decision": "incomplete_or_ambiguous",
+        "digest": "a38e81d1a1ec031ec694c98ca3bc05d0895fac17a05d9d14986f02b2c7d48d76",
+        "entry_hash": "4211f918be423af9a2de1cac1c970cd085a312c7fa022a425a545bfdeb78455c",
+        "model_enqueued": false,
+        "previous_hash": "d6330031ebf89a6e741bddfbca85f591830eefaa5a28c3e22216689d73b75836",
+        "result_sha256": "06e1e375f413d6d3d5140b0c0222e410097925e46030c51e8d40d5abfaa8dba1",
+        "seq": 4,
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "a38e81d1a1ec031ec694c98ca3bc05d0895fac17a05d9d14986f02b2c7d48d76",
+            "outcome": "selected",
+            "url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/a4ex991-pressreleaseq127.htm"
+          }
+        ]
+      },
+      {
+        "action": "slice_stopped",
+        "actor": "scheduler",
+        "at": "2026-12-08T03:16:58.160548+00:00",
+        "elapsed_ms": 605,
+        "entry_hash": "25b18ce6d9200615dfae4a5572eacf03f0bd431867fba6ee83237e85ab572055",
+        "jobs_completed": {
+          "discovery": 1,
+          "document": 1
+        },
+        "parse_cache": {
+          "hits": 0,
+          "misses": 1
+        },
+        "previous_hash": "4211f918be423af9a2de1cac1c970cd085a312c7fa022a425a545bfdeb78455c",
+        "seq": 5,
+        "stop_reason": "idle"
+      }
+    ],
+    "head": "25b18ce6d9200615dfae4a5572eacf03f0bd431867fba6ee83237e85ab572055",
+    "status": "verified"
+  },
+  "config": {
+    "caches": [
+      "E:\\work\\_UBS\\combined-ca\\runs\\ca-a-gpt-rerun-20261208-111216\\wdc-ann\\snapshots"
+    ],
+    "discovery_limits": {
+      "max_archive_pages": 4,
+      "max_docs": 3,
+      "max_filings": 10,
+      "max_ir_links": 5,
+      "max_ir_pages": 3
+    },
+    "end": "2026-10-22",
+    "implementation_sha256": "f736ef0fb9579daac28c7ffd41b565fa79b86d7ea2a38c224fbb93af83393894",
+    "registry": {
+      "WDC": {
+        "ir_home": "https://investor.wdc.com/investor-relations"
+      }
+    },
+    "simulate_model": false,
+    "start": "2026-10-22",
+    "versions": [
+      "us-batch-6",
+      "content-parse-3",
+      "chunk-select-3",
+      "ai-reference-prompt-6",
+      "ai-reference-1"
+    ]
+  },
+  "coverage": [
+    {
+      "attempt_counts": {
+        "OK": 4,
+        "ROBOTS_DISALLOWED": 1
+      },
+      "candidate_links": 1,
+      "coverage_gaps": [
+        "ir_snapshot_or_budget_gap",
+        "source_attempt_incomplete"
+      ],
+      "discovery_outcome": "candidate_found",
+      "documents_available": 2,
+      "elapsed_ms": 0,
+      "ir": {
+        "archive_pages": [],
+        "archive_stop": "page_unavailable",
+        "complete": false,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "home_unavailable",
+        "unavailable_page": "https://investor.wdc.com/investor-relations",
+        "unavailable_reason": "robots: robots.txt returned 401/403; whole host off limits"
+      },
+      "origin": "manifest",
+      "rejected_links": 0,
+      "research_agent": {
+        "actions": 0,
+        "actions_by_type": {},
+        "added_candidates": 0,
+        "audit_head": "051a866686034593fa7514c43ece7a98faabae7d2fdfe83344f53babb83dd615",
+        "authority": "research_only",
+        "case_id": "9310bb07b87087ee9c9bed6f04810e878a1d1c340e178628c54cf31ef0b00eda",
+        "continuation": {
+          "blocked_hosts": [
+            "investor.wdc.com"
+          ],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 1,
+        "model_selections": 0,
+        "planner_calls": 0,
+        "planner_reported_tokens": {},
+        "remaining_evidence_need": {
+          "action": "find_corroborating_official_terms",
+          "component": "unknown",
+          "component_unresolved": true,
+          "document": "a38e81d1a1ec031ec694c98ca3bc05d0895fac17a05d9d14986f02b2c7d48d76",
+          "event_key": "052d7e694474c433e64d68aa3023df91a79d9b35bc4e02a2120f7965944ccfca",
+          "fields": {
+            "amount": "0.175",
+            "pay_date": "2026-12-17",
+            "record_date": "2026-12-04"
+          },
+          "missing": [
+            "currency"
+          ],
+          "published": "2026-10-22"
+        },
+        "rounds": 1,
+        "stop": "no_new_permitted_leads"
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "106040",
+        "complete": false,
+        "filings_attempted": 1,
+        "identity_sha256": "fd804070ff55cfc6051e3b23d8c6913942b4d3ec7d78dcd68c1b410b2cb3ef95",
+        "identity_source": "registered_cohort",
+        "matching_filings": 1,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2019-03-08",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 2,
+          "filing_indexes_read": 1,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "ticker": "WDC"
+    }
+  ],
+  "documents": [
+    {
+      "digest": "a38e81d1a1ec031ec694c98ca3bc05d0895fac17a05d9d14986f02b2c7d48d76",
+      "elapsed_ms": 555,
+      "links": [
+        {
+          "published": "2026-10-22",
+          "source_type": "REGULATOR",
+          "ticker": "WDC",
+          "url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/a4ex991-pressreleaseq127.htm"
+        }
+      ],
+      "result": {
+        "evidence_url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/a4ex991-pressreleaseq127.htm",
+        "model_route": "incomplete_or_ambiguous",
+        "omitted_rows": 0,
+        "references": 1,
+        "review_next_step": "manual_evidence_review",
+        "rules_by_publication_date": {
+          "2026-10-22": [
+            {
+              "component": "unknown",
+              "component_basis": "unproven",
+              "field_errors": {},
+              "field_evidence": {
+                "amount": {
+                  "quote": "dividend of $0.175 per share",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    3715,
+                    3743
+                  ],
+                  "value": "0.175"
+                },
+                "pay_date": {
+                  "quote": "paid on December 17, 2026",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    3789,
+                    3814
+                  ],
+                  "value": "2026-12-17"
+                },
+                "record_date": {
+                  "quote": "stockholders of record as of the close of business on December 4, 2026",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    3818,
+                    3888
+                  ],
+                  "value": "2026-12-04"
+                }
+              },
+              "fields_grounded": 3,
+              "grounding_rejections": [
+                "component_needs_review"
+              ],
+              "source": {
+                "paragraph_id": "p1"
+              }
+            }
+          ]
+        },
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "a38e81d1a1ec031ec694c98ca3bc05d0895fac17a05d9d14986f02b2c7d48d76",
+            "outcome": "selected",
+            "url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/a4ex991-pressreleaseq127.htm"
+          }
+        ],
+        "unresolved_rules_by_publication_date": {}
+      },
+      "status": "done"
+    }
+  ],
+  "mode": "offline_replay",
+  "model": [],
+  "real_model_calls": 0,
+  "summary": {
+    "discovery_outcomes": {
+      "candidate_found": 1
+    },
+    "document_jobs": {
+      "done": 1
+    },
+    "model_budget": {
+      "reserved_or_spent_calls": 0,
+      "reserved_or_spent_tokens": 0,
+      "total_calls": 0,
+      "total_tokens": 0
+    },
+    "model_jobs": {},
+    "model_routes": {
+      "incomplete_or_ambiguous": 1
+    },
+    "occurrences": 1,
+    "sec_status": {
+      "examined": 1
+    },
+    "securities": 1,
+    "simulated_usage": {}
+  }
+}

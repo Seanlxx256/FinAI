@@ -1,0 +1,754 @@
+{
+  "audit": {
+    "entries": [
+      {
+        "action": "batch_initialized",
+        "actor": "rule",
+        "at": "2026-12-08T03:55:56.116292+00:00",
+        "config_sha256": "77c8eae0f75f5ecff825c078e659c024da16b9717c611ed40ee11c31099a9c34",
+        "entry_hash": "f872ac0ee3acf351bce7b893925ee35255b539bf1eeb02b53372a9f112c1f563",
+        "manifest_seed_count": 1,
+        "network_allowed": true,
+        "previous_hash": "",
+        "real_model_allowed": true,
+        "seeds_sha256": "3837e6557c1d4a7abfa6ec559ba6c88b22a254dd2a7d0b4277b74db822d0a627",
+        "seq": 1,
+        "universe": [
+          "WDC"
+        ],
+        "versions": [
+          "us-batch-6",
+          "content-parse-3",
+          "chunk-select-3",
+          "ai-reference-prompt-6",
+          "ai-reference-1"
+        ]
+      },
+      {
+        "action": "slice_started",
+        "actor": "scheduler",
+        "at": "2026-12-08T03:55:56.130582+00:00",
+        "entry_hash": "1d96be5ef2efc5666faac82c1ec53c997af434cb172848a5a8bce2c5e62a0fdb",
+        "max_jobs": 13,
+        "max_model_calls": 5,
+        "max_model_tokens": 32000,
+        "max_seconds": 300,
+        "previous_hash": "f872ac0ee3acf351bce7b893925ee35255b539bf1eeb02b53372a9f112c1f563",
+        "retry_snapshots": false,
+        "seq": 2
+      },
+      {
+        "action": "discovery_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T03:55:56.138966+00:00",
+        "attempts": [
+          {
+            "detail": "",
+            "elapsed_ms": 2204,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 1,
+            "source_type": "REGULATOR",
+            "step": "sec_submissions",
+            "url": "https://data.sec.gov/submissions/CIK0000106040.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1815,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 2,
+            "source_type": "REGULATOR",
+            "step": "sec_filing_index",
+            "url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/index.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 2739,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 3,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/a4ex991-pressreleaseq127.htm"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1705,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 4,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/wdc-20261022.htm"
+          },
+          {
+            "detail": "robots.txt returned 401/403; whole host off limits",
+            "elapsed_ms": 795,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 5,
+            "source_type": "ISSUER",
+            "step": "official_ir_home",
+            "url": "https://investor.wdc.com/investor-relations"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+            "elapsed_ms": 15626,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 6,
+            "source_type": "EXCHANGE",
+            "step": "research_confirm_issuer_origin",
+            "url": "https://www.nasdaq.com/market-activity/stocks/wdc"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 2773,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 7,
+            "source_type": "REGULATOR",
+            "step": "research_confirm_issuer_origin_from_filing",
+            "url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026057139/wdc-20260703.htm"
+          },
+          {
+            "detail": "timeout",
+            "elapsed_ms": 22724,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "TIMEOUT",
+            "route_version": "independent-us-discovery",
+            "seq": 8,
+            "source_type": "VENDOR",
+            "step": "research_search_index",
+            "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=dividend+currency+per+share+2026+domainis%3Awww.westerndigital.com&mode=ArtList&format=json&maxrecords=15&startdatetime=20261022040000&enddatetime=20261023035959&sort=DateDesc"
+          }
+        ],
+        "candidate_links": [
+          {
+            "digest": "a38e81d1a1ec031ec694c98ca3bc05d0895fac17a05d9d14986f02b2c7d48d76",
+            "new_occurrence": true,
+            "url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/a4ex991-pressreleaseq127.htm"
+          }
+        ],
+        "entry_hash": "1f870866a3fce9315fcc5b664632fb324ee06fdf20b7508a2bea7d91ec12d773",
+        "previous_hash": "1d96be5ef2efc5666faac82c1ec53c997af434cb172848a5a8bce2c5e62a0fdb",
+        "rejected": [],
+        "seq": 3,
+        "summary": {
+          "attempt_counts": {
+            "OK": 5,
+            "ROBOTS_DISALLOWED": 2,
+            "TIMEOUT": 1
+          },
+          "candidate_links": 1,
+          "coverage_gaps": [
+            "ir_snapshot_or_budget_gap",
+            "source_attempt_incomplete"
+          ],
+          "discovery_outcome": "candidate_found",
+          "documents_available": 2,
+          "ir": {
+            "archive_pages": [],
+            "archive_stop": "page_unavailable",
+            "complete": false,
+            "scope": "configured issuer archive and same-host articles",
+            "status": "home_unavailable",
+            "unavailable_page": "https://investor.wdc.com/investor-relations",
+            "unavailable_reason": "robots: robots.txt returned 401/403; whole host off limits"
+          },
+          "origin": "manifest",
+          "rejected_links": 0,
+          "research_agent": {
+            "actions": 6,
+            "actions_by_type": {
+              "navigate": 4,
+              "read": 2
+            },
+            "added_candidates": 0,
+            "audit_head": "760332f5da5ce2ad38a9cf12eebc3831bda427ab7c3cfad75c3a92fc6d43f313",
+            "authority": "research_only",
+            "case_id": "5fbfbb3cd796a6d93af32937cecc463dc88ec284d19100c8fffd899e20f36ff2",
+            "continuation": {
+              "blocked_hosts": [
+                "investor.wdc.com",
+                "www.nasdaq.com"
+              ],
+              "frontier": [],
+              "state": "waiting_sources"
+            },
+            "coverage_complete": false,
+            "initial_candidates": 1,
+            "model_selections": 0,
+            "planner_calls": 0,
+            "planner_reported_tokens": {},
+            "remaining_evidence_need": {
+              "action": "find_corroborating_official_terms",
+              "component": "unknown",
+              "component_unresolved": true,
+              "document": "a38e81d1a1ec031ec694c98ca3bc05d0895fac17a05d9d14986f02b2c7d48d76",
+              "event_key": "052d7e694474c433e64d68aa3023df91a79d9b35bc4e02a2120f7965944ccfca",
+              "fields": {
+                "amount": "0.175",
+                "pay_date": "2026-12-17",
+                "record_date": "2026-12-04"
+              },
+              "missing": [
+                "currency"
+              ],
+              "published": "2026-10-22"
+            },
+            "rounds": 2,
+            "stop": "no_new_permitted_leads"
+          },
+          "review_leads": [],
+          "sec": {
+            "archive_page_gaps": [],
+            "archive_page_limit_reached": false,
+            "archive_pages_selected": 0,
+            "budget_limited": false,
+            "cik": "106040",
+            "complete": false,
+            "filings_attempted": 1,
+            "identity_sha256": "fd804070ff55cfc6051e3b23d8c6913942b4d3ec7d78dcd68c1b410b2cb3ef95",
+            "identity_source": "registered_cohort",
+            "matching_filings": 1,
+            "max_documents_per_filing": 2,
+            "older_index_not_examined": true,
+            "recent_list_oldest": "2019-03-08",
+            "retrieval": {
+              "document_access_failures": {},
+              "documents_read": 2,
+              "filing_indexes_read": 1,
+              "filing_indexes_unavailable": 0,
+              "unselected_filings": 0
+            },
+            "scope": "EDGAR recent current reports and selected exhibits",
+            "start_precedes_recent": false,
+            "status": "examined"
+          },
+          "source_confirmation": {
+            "checks": [
+              {
+                "confirmed_origins": {},
+                "outcome": "robots: robots.txt unreachable; not assuming permission (connection_deadline)",
+                "sha256": null,
+                "url": "https://www.nasdaq.com/market-activity/stocks/wdc"
+              },
+              {
+                "confirmed_origins": {
+                  "www.westerndigital.com": {
+                    "home": "https://www.westerndigital.com",
+                    "profile_sha256": "ce2821edcec66412d24ec31dd0d5caf8f01092d36521d94725a26c05bdc4a802",
+                    "profile_url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026057139/wdc-20260703.htm",
+                    "quote": "our website at www.westerndigital.com",
+                    "security_identity": {
+                      "sha256": "fd804070ff55cfc6051e3b23d8c6913942b4d3ec7d78dcd68c1b410b2cb3ef95",
+                      "url": "https://data.sec.gov/submissions/CIK0000106040.json"
+                    },
+                    "source_label": "website",
+                    "span": [
+                      41547,
+                      41584
+                    ]
+                  }
+                },
+                "outcome": "issuer_origin_confirmed",
+                "sha256": "ce2821edcec66412d24ec31dd0d5caf8f01092d36521d94725a26c05bdc4a802",
+                "url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026057139/wdc-20260703.htm"
+              }
+            ],
+            "unresolved_leads": [
+              {
+                "label": "Investor FAQ or dividend history",
+                "search_rank": 1,
+                "url": "https://investor.wdc.com/stock-information/dividend-history"
+              },
+              {
+                "label": "WD Reports Fiscal First Quarter 2027 Financial Results | Western Digital Corporation",
+                "search_rank": 2,
+                "url": "https://investor.wdc.com/news-releases/news-release-details/wd-reports-fiscal-first-quarter-2027-financial-results"
+              },
+              {
+                "label": "Investor FAQ or dividend history",
+                "search_rank": 4,
+                "url": "https://wdc.gcs-web.com/stock-information/dividend-history"
+              },
+              {
+                "label": "Investor FAQ or dividend history",
+                "search_rank": 11,
+                "url": "https://wdc.gcs-web.com/resources/investor-faqs"
+              },
+              {
+                "label": "",
+                "search_rank": 16,
+                "url": "https://www.quantellect.ai/us/stocks/nasdaq/wdc/dividends"
+              },
+              {
+                "label": "",
+                "search_rank": 20,
+                "url": "https://stockanalysis.com/stocks/wdc/dividend/"
+              }
+            ]
+          },
+          "ticker": "WDC"
+        },
+        "ticker": "WDC"
+      },
+      {
+        "action": "document_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T03:55:56.546821+00:00",
+        "decision": "incomplete_or_ambiguous",
+        "digest": "a38e81d1a1ec031ec694c98ca3bc05d0895fac17a05d9d14986f02b2c7d48d76",
+        "entry_hash": "209e8b4f73ce4e98dc43af7e5cae2d89afbb4cb32c87d903abee39adb90d6886",
+        "model_enqueued": true,
+        "previous_hash": "1f870866a3fce9315fcc5b664632fb324ee06fdf20b7508a2bea7d91ec12d773",
+        "result_sha256": "dc22895677ad694e4664c949cdabc0450a9b8bf970238a1f4727624cf4337ab4",
+        "seq": 4,
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "a38e81d1a1ec031ec694c98ca3bc05d0895fac17a05d9d14986f02b2c7d48d76",
+            "outcome": "selected",
+            "url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/a4ex991-pressreleaseq127.htm"
+          }
+        ]
+      },
+      {
+        "action": "model_reserved",
+        "actor": "scheduler",
+        "at": "2026-12-08T03:55:56.551317+00:00",
+        "charge": 1876,
+        "digest": "a38e81d1a1ec031ec694c98ca3bc05d0895fac17a05d9d14986f02b2c7d48d76",
+        "entry_hash": "4ec82dbe84c6112b8f9f229b4302256c27656302f1b29e8e9991e233aba32da5",
+        "estimated_input": 1364,
+        "output_limit": 512,
+        "previous_hash": "209e8b4f73ce4e98dc43af7e5cae2d89afbb4cb32c87d903abee39adb90d6886",
+        "prompt_sha256": "ec55cb775da0824865e90ad4e1560c92b77fbdbb34692ae578616dd883446ebc",
+        "provider": "gpt-6.1-sol",
+        "seq": 5
+      },
+      {
+        "action": "model_recorded",
+        "actor": "live_model",
+        "at": "2026-12-08T03:56:04.657536+00:00",
+        "digest": "a38e81d1a1ec031ec694c98ca3bc05d0895fac17a05d9d14986f02b2c7d48d76",
+        "entry_hash": "dac7b26c73e27c9970d2539cdc295d0b3c93c2f7be5a36a731fa022d5dbbc408",
+        "input_tokens": 265,
+        "output_tokens": 26,
+        "previous_hash": "4ec82dbe84c6112b8f9f229b4302256c27656302f1b29e8e9991e233aba32da5",
+        "result_sha256": "aea31369df5c71fc56c757b97a5a049e14c8bcf9f6e9a221fd34f253c63dff29",
+        "schema_ok": true,
+        "seq": 6,
+        "usage_basis": "reported"
+      },
+      {
+        "action": "slice_stopped",
+        "actor": "scheduler",
+        "at": "2026-12-08T03:56:04.660750+00:00",
+        "elapsed_ms": 8536,
+        "entry_hash": "928f1bc716d77fd8ec0ea947ecd280a3a24451c82e26db6ee6c52567385a7f72",
+        "jobs_completed": {
+          "discovery": 1,
+          "document": 1,
+          "model": 1
+        },
+        "parse_cache": {
+          "hits": 0,
+          "misses": 1
+        },
+        "previous_hash": "dac7b26c73e27c9970d2539cdc295d0b3c93c2f7be5a36a731fa022d5dbbc408",
+        "seq": 7,
+        "stop_reason": "idle"
+      }
+    ],
+    "head": "928f1bc716d77fd8ec0ea947ecd280a3a24451c82e26db6ee6c52567385a7f72",
+    "status": "verified"
+  },
+  "config": {
+    "caches": [
+      "E:\\work\\_UBS\\combined-ca\\runs\\ca-a-gpt-verified-20261208-114845\\wdc-ann\\snapshots"
+    ],
+    "discovery_limits": {
+      "max_archive_pages": 4,
+      "max_docs": 3,
+      "max_filings": 10,
+      "max_ir_links": 5,
+      "max_ir_pages": 3
+    },
+    "end": "2026-10-22",
+    "implementation_sha256": "f736ef0fb9579daac28c7ffd41b565fa79b86d7ea2a38c224fbb93af83393894",
+    "live_model_id": "gpt-6.1-sol",
+    "registry": {
+      "WDC": {
+        "ir_home": "https://investor.wdc.com/investor-relations"
+      }
+    },
+    "simulate_model": false,
+    "start": "2026-10-22",
+    "versions": [
+      "us-batch-6",
+      "content-parse-3",
+      "chunk-select-3",
+      "ai-reference-prompt-6",
+      "ai-reference-1"
+    ]
+  },
+  "coverage": [
+    {
+      "attempt_counts": {
+        "OK": 5,
+        "ROBOTS_DISALLOWED": 2,
+        "TIMEOUT": 1
+      },
+      "candidate_links": 1,
+      "coverage_gaps": [
+        "ir_snapshot_or_budget_gap",
+        "source_attempt_incomplete"
+      ],
+      "discovery_outcome": "candidate_found",
+      "documents_available": 2,
+      "elapsed_ms": 0,
+      "ir": {
+        "archive_pages": [],
+        "archive_stop": "page_unavailable",
+        "complete": false,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "home_unavailable",
+        "unavailable_page": "https://investor.wdc.com/investor-relations",
+        "unavailable_reason": "robots: robots.txt returned 401/403; whole host off limits"
+      },
+      "origin": "manifest",
+      "rejected_links": 0,
+      "research_agent": {
+        "actions": 6,
+        "actions_by_type": {
+          "navigate": 4,
+          "read": 2
+        },
+        "added_candidates": 0,
+        "audit_head": "760332f5da5ce2ad38a9cf12eebc3831bda427ab7c3cfad75c3a92fc6d43f313",
+        "authority": "research_only",
+        "case_id": "5fbfbb3cd796a6d93af32937cecc463dc88ec284d19100c8fffd899e20f36ff2",
+        "continuation": {
+          "blocked_hosts": [
+            "investor.wdc.com",
+            "www.nasdaq.com"
+          ],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 1,
+        "model_selections": 0,
+        "planner_calls": 0,
+        "planner_reported_tokens": {},
+        "remaining_evidence_need": {
+          "action": "find_corroborating_official_terms",
+          "component": "unknown",
+          "component_unresolved": true,
+          "document": "a38e81d1a1ec031ec694c98ca3bc05d0895fac17a05d9d14986f02b2c7d48d76",
+          "event_key": "052d7e694474c433e64d68aa3023df91a79d9b35bc4e02a2120f7965944ccfca",
+          "fields": {
+            "amount": "0.175",
+            "pay_date": "2026-12-17",
+            "record_date": "2026-12-04"
+          },
+          "missing": [
+            "currency"
+          ],
+          "published": "2026-10-22"
+        },
+        "rounds": 2,
+        "stop": "no_new_permitted_leads"
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "106040",
+        "complete": false,
+        "filings_attempted": 1,
+        "identity_sha256": "fd804070ff55cfc6051e3b23d8c6913942b4d3ec7d78dcd68c1b410b2cb3ef95",
+        "identity_source": "registered_cohort",
+        "matching_filings": 1,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2019-03-08",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 2,
+          "filing_indexes_read": 1,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "source_confirmation": {
+        "checks": [
+          {
+            "confirmed_origins": {},
+            "outcome": "robots: robots.txt unreachable; not assuming permission (connection_deadline)",
+            "sha256": null,
+            "url": "https://www.nasdaq.com/market-activity/stocks/wdc"
+          },
+          {
+            "confirmed_origins": {
+              "www.westerndigital.com": {
+                "home": "https://www.westerndigital.com",
+                "profile_sha256": "ce2821edcec66412d24ec31dd0d5caf8f01092d36521d94725a26c05bdc4a802",
+                "profile_url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026057139/wdc-20260703.htm",
+                "quote": "our website at www.westerndigital.com",
+                "security_identity": {
+                  "sha256": "fd804070ff55cfc6051e3b23d8c6913942b4d3ec7d78dcd68c1b410b2cb3ef95",
+                  "url": "https://data.sec.gov/submissions/CIK0000106040.json"
+                },
+                "source_label": "website",
+                "span": [
+                  41547,
+                  41584
+                ]
+              }
+            },
+            "outcome": "issuer_origin_confirmed",
+            "sha256": "ce2821edcec66412d24ec31dd0d5caf8f01092d36521d94725a26c05bdc4a802",
+            "url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026057139/wdc-20260703.htm"
+          }
+        ],
+        "unresolved_leads": [
+          {
+            "label": "Investor FAQ or dividend history",
+            "search_rank": 1,
+            "url": "https://investor.wdc.com/stock-information/dividend-history"
+          },
+          {
+            "label": "WD Reports Fiscal First Quarter 2027 Financial Results | Western Digital Corporation",
+            "search_rank": 2,
+            "url": "https://investor.wdc.com/news-releases/news-release-details/wd-reports-fiscal-first-quarter-2027-financial-results"
+          },
+          {
+            "label": "Investor FAQ or dividend history",
+            "search_rank": 4,
+            "url": "https://wdc.gcs-web.com/stock-information/dividend-history"
+          },
+          {
+            "label": "Investor FAQ or dividend history",
+            "search_rank": 11,
+            "url": "https://wdc.gcs-web.com/resources/investor-faqs"
+          },
+          {
+            "label": "",
+            "search_rank": 16,
+            "url": "https://www.quantellect.ai/us/stocks/nasdaq/wdc/dividends"
+          },
+          {
+            "label": "",
+            "search_rank": 20,
+            "url": "https://stockanalysis.com/stocks/wdc/dividend/"
+          }
+        ]
+      },
+      "ticker": "WDC"
+    }
+  ],
+  "documents": [
+    {
+      "digest": "a38e81d1a1ec031ec694c98ca3bc05d0895fac17a05d9d14986f02b2c7d48d76",
+      "elapsed_ms": 405,
+      "links": [
+        {
+          "published": "2026-10-22",
+          "source_type": "REGULATOR",
+          "ticker": "WDC",
+          "url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/a4ex991-pressreleaseq127.htm"
+        }
+      ],
+      "result": {
+        "evidence_url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/a4ex991-pressreleaseq127.htm",
+        "model_route": "incomplete_or_ambiguous",
+        "omitted_rows": 0,
+        "references": 1,
+        "review_next_step": "queue_model_review",
+        "rules_by_publication_date": {
+          "2026-10-22": [
+            {
+              "component": "unknown",
+              "component_basis": "unproven",
+              "field_errors": {},
+              "field_evidence": {
+                "amount": {
+                  "quote": "dividend of $0.175 per share",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    3715,
+                    3743
+                  ],
+                  "value": "0.175"
+                },
+                "pay_date": {
+                  "quote": "paid on December 17, 2026",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    3789,
+                    3814
+                  ],
+                  "value": "2026-12-17"
+                },
+                "record_date": {
+                  "quote": "stockholders of record as of the close of business on December 4, 2026",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    3818,
+                    3888
+                  ],
+                  "value": "2026-12-04"
+                }
+              },
+              "fields_grounded": 3,
+              "grounding_rejections": [
+                "component_needs_review"
+              ],
+              "source": {
+                "paragraph_id": "p1"
+              }
+            }
+          ]
+        },
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "a38e81d1a1ec031ec694c98ca3bc05d0895fac17a05d9d14986f02b2c7d48d76",
+            "outcome": "selected",
+            "url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/a4ex991-pressreleaseq127.htm"
+          }
+        ],
+        "unresolved_rules_by_publication_date": {}
+      },
+      "status": "done"
+    }
+  ],
+  "mode": "pinned_sources_live_model",
+  "model": [
+    {
+      "charge": 291,
+      "digest": "a38e81d1a1ec031ec694c98ca3bc05d0895fac17a05d9d14986f02b2c7d48d76",
+      "elapsed_ms": 8106,
+      "estimated_input": 1364,
+      "result": {
+        "errors": [],
+        "events": [
+          {
+            "component": "regular",
+            "component_basis": "model_proposal",
+            "field_errors": {},
+            "field_evidence": {
+              "amount": {
+                "quote": "dividend of $0.175 per share",
+                "source": {
+                  "paragraph_id": "p1"
+                },
+                "span": [
+                  3715,
+                  3743
+                ],
+                "value": "0.175"
+              },
+              "pay_date": {
+                "quote": "paid on December 17, 2026",
+                "source": {
+                  "paragraph_id": "p1"
+                },
+                "span": [
+                  3789,
+                  3814
+                ],
+                "value": "2026-12-17"
+              },
+              "record_date": {
+                "quote": "stockholders of record as of the close of business on December 4, 2026",
+                "source": {
+                  "paragraph_id": "p1"
+                },
+                "span": [
+                  3818,
+                  3888
+                ],
+                "value": "2026-12-04"
+              }
+            },
+            "fields_grounded": 3,
+            "grounding_rejections": [],
+            "source": {
+              "paragraph_id": "p1"
+            }
+          }
+        ],
+        "input_tokens": 265,
+        "model_id": "gpt-6.1-sol",
+        "output_tokens": 26,
+        "schema_ok": true,
+        "usage_basis": "reported",
+        "usage_event_id": "5121a73ff702453a8525cd188515ddb2"
+      },
+      "status": "done"
+    }
+  ],
+  "real_model_calls": 1,
+  "summary": {
+    "discovery_outcomes": {
+      "candidate_found": 1
+    },
+    "document_jobs": {
+      "done": 1
+    },
+    "model_budget": {
+      "reserved_or_spent_calls": 1,
+      "reserved_or_spent_tokens": 291,
+      "total_calls": 5,
+      "total_tokens": 32000
+    },
+    "model_jobs": {
+      "done": 1
+    },
+    "model_routes": {
+      "incomplete_or_ambiguous": 1
+    },
+    "occurrences": 1,
+    "reported_usage": {
+      "input_tokens": 265,
+      "output_tokens": 26
+    },
+    "sec_status": {
+      "examined": 1
+    },
+    "securities": 1,
+    "simulated_usage": {},
+    "uncertain_model_jobs": 0
+  }
+}

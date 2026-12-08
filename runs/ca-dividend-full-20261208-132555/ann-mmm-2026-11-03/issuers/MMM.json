@@ -1,0 +1,206 @@
+{
+  "acquisition_elapsed_ms": 40968,
+  "candidate_count": 0,
+  "end": "2026-11-03",
+  "mode": "monitor-capture",
+  "note": "Candidate coverage only. Review against source text and normalize stable event identities before official feed import.",
+  "securities": [
+    {
+      "attempt_counts": {
+        "OK": 3,
+        "ROBOTS_DISALLOWED": 2
+      },
+      "attempts": [
+        {
+          "detail": "",
+          "elapsed_ms": 2257,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 1,
+          "source_type": "REGULATOR",
+          "step": "sec_submissions",
+          "url": "https://data.sec.gov/submissions/CIK0000066740.json"
+        },
+        {
+          "detail": "robots.txt returned 200 with a page, not a policy; not assuming permission",
+          "elapsed_ms": 952,
+          "from_cache": false,
+          "http_status": null,
+          "outcome": "ROBOTS_DISALLOWED",
+          "route_version": "independent-us-discovery",
+          "seq": 2,
+          "source_type": "ISSUER",
+          "step": "official_ir_home",
+          "url": "https://investors.3m.com/news-events/press-releases"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 5666,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 3,
+          "source_type": "EXCHANGE",
+          "step": "research_confirm_issuer_origin",
+          "url": "https://www.nyse.com/quote/XNYS:MMM"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 3241,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 4,
+          "source_type": "REGULATOR",
+          "step": "research_confirm_issuer_origin_from_filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/66740/000006674026000014/mmm-20251231.htm"
+        },
+        {
+          "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+          "elapsed_ms": 15588,
+          "from_cache": false,
+          "http_status": null,
+          "outcome": "ROBOTS_DISALLOWED",
+          "route_version": "independent-us-discovery",
+          "seq": 5,
+          "source_type": "VENDOR",
+          "step": "search_publisher_archive",
+          "url": "https://www.nasdaq.com/market-activity/stocks/mmm/press-releases"
+        }
+      ],
+      "candidates": [],
+      "documents_available": 0,
+      "ir": {
+        "archive_pages": [],
+        "archive_stop": "page_unavailable",
+        "complete": false,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "home_unavailable",
+        "unavailable_page": "https://investors.3m.com/news-events/press-releases",
+        "unavailable_reason": "robots: robots.txt returned 200 with a page, not a policy; not assuming permission"
+      },
+      "research_agent": {
+        "actions": 4,
+        "actions_by_type": {
+          "navigate": 2,
+          "read": 2
+        },
+        "added_candidates": 0,
+        "audit_head": "02af167f71f9af14948471be2761218629484dfc9e3913e1c06b7b547a2881f8",
+        "authority": "research_only",
+        "case_id": "30e2d63a203f80d079e9d8565a668c4f02c808c4f7ab62eae874e35a21076ac6",
+        "continuation": {
+          "blocked_hosts": [
+            "investors.3m.com",
+            "www.nasdaq.com"
+          ],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 0,
+        "model_selections": 0,
+        "planner_calls": 0,
+        "planner_reported_tokens": {},
+        "remaining_evidence_need": null,
+        "rounds": 1,
+        "stop": "origin_confirmation_unresolved"
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "66740",
+        "complete": false,
+        "filings_attempted": 0,
+        "identity_sha256": "df7dbb9d7315e98543f50b6d61501aac89b87ef01ef51e7fdf13093be03af1af",
+        "identity_source": "registered_cohort",
+        "matching_filings": 0,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2018-10-02",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 0,
+          "filing_indexes_read": 0,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "source_confirmation": {
+        "checks": [
+          {
+            "confirmed_origins": {},
+            "outcome": "issuer_origin_unconfirmed",
+            "sha256": "0d191fecb62384ed6941e644d02abab1a5c207d4d96663da0f40dd0b969d231a",
+            "url": "https://www.nyse.com/quote/XNYS:MMM"
+          },
+          {
+            "confirmed_origins": {},
+            "outcome": "issuer_origin_unconfirmed",
+            "sha256": "a11abadf059d9d809baab5d2761396ce30852b700d2344f887799d4fa91db744",
+            "url": "https://www.sec.gov/Archives/edgar/data/66740/000006674026000014/mmm-20251231.htm"
+          }
+        ],
+        "unresolved_leads": [
+          {
+            "label": "Press Releases :: 3M Company (MMM)",
+            "search_rank": 1,
+            "url": "https://investors.3m.com/news-events/press-releases"
+          },
+          {
+            "label": "3M Board Approves New $6 Billion Share Repurchase Authorization, Declares Quarterly Dividend :: 3M Company (MMM)",
+            "search_rank": 2,
+            "url": "https://investors.3m.com/news-events/press-releases/detail/1948/3m-board-approves-new-6-billion-share-repurchase"
+          },
+          {
+            "label": "",
+            "search_rank": 3,
+            "url": "https://news.3m.com/2026-11-03-3M-Board-Approves-New-6-Billion-Share-Repurchase-Authorization%2C-Declares-Quarterly-Dividend"
+          },
+          {
+            "label": "",
+            "search_rank": 4,
+            "url": "https://news.3m.com/2026-11-03-3M-Board-Approves-New-6-Billion-Share-Repurchase-Authorization%2C-Declares-Quarterly-Dividend?asPDF=1"
+          },
+          {
+            "label": "",
+            "search_rank": 9,
+            "url": "https://news.3m.com/press-releases?ItemId=aaccac55-b9a1-401b-b7d6-d5303b3e1aed&l=5"
+          },
+          {
+            "label": "",
+            "search_rank": 10,
+            "url": "https://news.3m.com/press-releases?SearchTerm=%2A&l=25"
+          },
+          {
+            "label": "",
+            "search_rank": 11,
+            "url": "https://www.stocktitan.net/news/MMM/3m-board-approves-new-6-billion-share-repurchase-authorization-gziy847u5wre.html"
+          },
+          {
+            "label": "",
+            "search_rank": 13,
+            "url": "https://investors.3m.com/news-events/press-releases/detail/1939/3m-board-declares-quarterly-dividend"
+          },
+          {
+            "label": "",
+            "search_rank": 14,
+            "url": "https://news.3m.com/press-releases?l=50&languageid=1&o=0"
+          }
+        ]
+      },
+      "ticker": "MMM"
+    }
+  ],
+  "start": "2026-11-03"
+}

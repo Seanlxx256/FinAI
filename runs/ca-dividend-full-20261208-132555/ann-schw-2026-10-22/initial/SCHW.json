@@ -1,0 +1,138 @@
+{
+  "candidate_count": 0,
+  "end": "2026-10-22",
+  "mode": "monitor-capture",
+  "note": "Candidate coverage only. Review against source text and normalize stable event identities before official feed import.",
+  "securities": [
+    {
+      "attempt_counts": {
+        "HTTP_ERROR": 1,
+        "OK": 5
+      },
+      "attempts": [
+        {
+          "detail": "",
+          "elapsed_ms": 2474,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 1,
+          "source_type": "REGULATOR",
+          "step": "sec_submissions",
+          "url": "https://data.sec.gov/submissions/CIK0000316709.json"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 2422,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 2,
+          "source_type": "ISSUER",
+          "step": "official_ir_home",
+          "url": "https://pressroom.aboutschwab.com/newsroom/default.aspx"
+        },
+        {
+          "detail": "http 301 same-origin location https://pressroom.aboutschwab.com/newsroom/default.aspx",
+          "elapsed_ms": 9537,
+          "from_cache": false,
+          "http_status": 301,
+          "outcome": "HTTP_ERROR",
+          "route_version": "independent-us-discovery",
+          "seq": 3,
+          "source_type": "ISSUER",
+          "step": "official_ir_archive_page",
+          "url": "https://pressroom.aboutschwab.com/default.aspx"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 10273,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 4,
+          "source_type": "ISSUER",
+          "step": "official_ir_announcement",
+          "url": "https://pressroom.aboutschwab.com/media-assets/brand-assets/default.aspx"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 9905,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 5,
+          "source_type": "ISSUER",
+          "step": "official_ir_announcement",
+          "url": "https://pressroom.aboutschwab.com/media-assets/charles-schwab-challenge/default.aspx"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 10094,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 6,
+          "source_type": "ISSUER",
+          "step": "official_ir_announcement",
+          "url": "https://pressroom.aboutschwab.com/media-assets/default.aspx"
+        }
+      ],
+      "candidates": [],
+      "documents_available": 3,
+      "ir": {
+        "archive_pages": [
+          {
+            "sha256": "ebe51825f68665d83b80f608923f064aa97d89251a60ed9c5883aa81734cc160",
+            "url": "https://pressroom.aboutschwab.com/newsroom/default.aspx"
+          }
+        ],
+        "archive_stop": "page_unavailable",
+        "budget_limited": true,
+        "candidate_links": 8,
+        "complete": false,
+        "dated_articles": [],
+        "links_attempted": 3,
+        "ranked_links": 10,
+        "same_host_links": 8,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "examined",
+        "unavailable_page": "https://pressroom.aboutschwab.com/default.aspx",
+        "unavailable_reason": "http 301 same-origin location https://pressroom.aboutschwab.com/newsroom/default.aspx"
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "316709",
+        "complete": false,
+        "filings_attempted": 0,
+        "identity_sha256": "f3f8ee548dea1cda9a8cc976b7d9c815c59ebff998f05be7dbb555c409059725",
+        "identity_source": "registered_cohort",
+        "matching_filings": 0,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2021-08-30",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 0,
+          "filing_indexes_read": 0,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "ticker": "SCHW"
+    }
+  ],
+  "start": "2026-10-22"
+}

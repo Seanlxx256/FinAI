@@ -1,0 +1,1109 @@
+{
+  "audit": {
+    "entries": [
+      {
+        "action": "batch_initialized",
+        "actor": "rule",
+        "at": "2026-12-08T05:29:15.109164+00:00",
+        "config_sha256": "67aec5fefd8055466cf2305e89c0592b7241afb59a615a6dbf89e307a1ce654b",
+        "entry_hash": "25e8504c9b6a75818916a30f46e9c43808cd0c168601b497d91ed65bb477ee2e",
+        "manifest_seed_count": 1,
+        "network_allowed": true,
+        "previous_hash": "",
+        "real_model_allowed": true,
+        "seeds_sha256": "e8590746f41777f516a5f78ab2d8e18419543d4bd957fd2b1c2763fbd9384d2e",
+        "seq": 1,
+        "universe": [
+          "AAPL"
+        ],
+        "versions": [
+          "us-batch-6",
+          "content-parse-3",
+          "chunk-select-3",
+          "ai-reference-prompt-6",
+          "ai-reference-1"
+        ]
+      },
+      {
+        "action": "slice_started",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:29:15.126218+00:00",
+        "entry_hash": "268b09718b4dc7879d8307e238b810805a5f36642e2f4c2765307a545f744e60",
+        "max_jobs": 17,
+        "max_model_calls": 6,
+        "max_model_tokens": 48000,
+        "max_seconds": 300,
+        "previous_hash": "25e8504c9b6a75818916a30f46e9c43808cd0c168601b497d91ed65bb477ee2e",
+        "retry_snapshots": false,
+        "seq": 2
+      },
+      {
+        "action": "discovery_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T05:29:15.137154+00:00",
+        "attempts": [
+          {
+            "detail": "",
+            "elapsed_ms": 2245,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 1,
+            "source_type": "REGULATOR",
+            "step": "sec_submissions",
+            "url": "https://data.sec.gov/submissions/CIK0000320193.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1829,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 2,
+            "source_type": "REGULATOR",
+            "step": "sec_filing_index",
+            "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000024/index.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1987,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 3,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000024/a8-kex991q4202609262026.htm"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1215,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 4,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000024/aapl-20261102.htm"
+          },
+          {
+            "detail": "http 301 same-origin location https://investor.apple.com/investor-relations/default.aspx",
+            "elapsed_ms": 2046,
+            "from_cache": false,
+            "http_status": 301,
+            "outcome": "HTTP_ERROR",
+            "route_version": "independent-us-discovery",
+            "seq": 5,
+            "source_type": "ISSUER",
+            "step": "official_ir_home",
+            "url": "https://investor.apple.com/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 10561,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 6,
+            "source_type": "ISSUER",
+            "step": "official_ir_archive_page",
+            "url": "https://investor.apple.com/investor-relations/default.aspx"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 6356,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 7,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://investor.apple.com/faq/default.aspx"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 9766,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 8,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://investor.apple.com/dividend-history/default.aspx"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1544,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 9,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://investor.apple.com/dividend-history/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1575,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 10,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://investor.apple.com/investor-relations/faq/default.aspx"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 9793,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 11,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://investor.apple.com/leadership-and-governance/default.aspx"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 10067,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 12,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://investor.apple.com/our_values/default.aspx"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 9767,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 13,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://investor.apple.com/sec-filings/default.aspx"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 9744,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 14,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://investor.apple.com/stock-price/default.aspx"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 9903,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 15,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://investor.apple.com/investor-relations/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 11070,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 16,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://investor.apple.com/investor-relations/default.aspx?es_p=6074910"
+          },
+          {
+            "detail": "not found",
+            "elapsed_ms": 8199,
+            "from_cache": false,
+            "http_status": 404,
+            "outcome": "NOT_FOUND",
+            "route_version": "independent-us-discovery",
+            "seq": 17,
+            "source_type": "ISSUER",
+            "step": "research_search_sitemap",
+            "url": "https://investor.apple.com/sitemap.xml"
+          }
+        ],
+        "candidate_links": [
+          {
+            "digest": "ad758fcb387752379a1a9afb8b952fa1ea5c12fd1b5114090ed5600fe93e2efb",
+            "new_occurrence": true,
+            "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000024/a8-kex991q4202609262026.htm"
+          },
+          {
+            "digest": "4963d4b3c02d18446cd7cd4b6c1268f582f03a10757d7c5c6029964fa668c5e2",
+            "new_occurrence": true,
+            "url": "https://investor.apple.com/dividend-history/default.aspx"
+          },
+          {
+            "digest": "2dd25d5f0973cb9ad0d938d2f1649a0a31172a89c520eafd07d79394f8e28561",
+            "new_occurrence": true,
+            "url": "https://investor.apple.com/dividend-history/"
+          }
+        ],
+        "entry_hash": "08957779cee49424a315916071e61792a8b4873ffb7cce4c6bf9d01f2d4da850",
+        "previous_hash": "268b09718b4dc7879d8307e238b810805a5f36642e2f4c2765307a545f744e60",
+        "rejected": [],
+        "seq": 3,
+        "summary": {
+          "attempt_counts": {
+            "HTTP_ERROR": 1,
+            "NOT_FOUND": 1,
+            "OK": 15
+          },
+          "candidate_links": 3,
+          "coverage_gaps": [
+            "unresolved_discovery_leads",
+            "source_attempt_incomplete"
+          ],
+          "discovery_outcome": "candidate_found",
+          "documents_available": 2,
+          "ir": {
+            "archive_pages": [
+              {
+                "sha256": "806fd14c667b2b3843c2af89c6a3213851e02afeed92a4ab494e11ad6cf6aa0e",
+                "url": "https://investor.apple.com/investor-relations/default.aspx"
+              }
+            ],
+            "archive_stop": "no_next_link",
+            "budget_limited": false,
+            "candidate_links": 0,
+            "complete": false,
+            "dated_articles": [],
+            "links_attempted": 0,
+            "ranked_links": 3,
+            "same_host_links": 0,
+            "scope": "configured issuer archive and same-host articles",
+            "status": "examined",
+            "unresolved_navigation": true,
+            "zero_links_reason": "no_eligible_same_host_links"
+          },
+          "origin": "manifest",
+          "rejected_links": 0,
+          "research_agent": {
+            "actions": 13,
+            "actions_by_type": {
+              "navigate": 13
+            },
+            "added_candidates": 2,
+            "audit_head": "dbea40c06151d0859e198b015326dbc1c56e54ceea1474bb179109b2c32c484f",
+            "authority": "research_only",
+            "case_id": "8c1082b9c5dc14ac2b7eb0372dfd8ab046614fececfcfb42384961bd57f2f6f3",
+            "continuation": {
+              "blocked_hosts": [],
+              "frontier": [],
+              "state": "waiting_sources"
+            },
+            "coverage_complete": false,
+            "initial_candidates": 1,
+            "model_selections": 1,
+            "planner_calls": 1,
+            "planner_reported_tokens": {
+              "input": 682,
+              "output": 34
+            },
+            "remaining_evidence_need": {
+              "action": "find_corroborating_official_terms",
+              "component": "unknown",
+              "component_unresolved": true,
+              "document": "ad758fcb387752379a1a9afb8b952fa1ea5c12fd1b5114090ed5600fe93e2efb",
+              "event_key": "572601cd4e945adeafd276d54edce4ff04adfc7a09359b6d6e643c209abf510b",
+              "fields": {
+                "amount": "0.27",
+                "pay_date": "2026-11-16",
+                "record_date": "2026-11-12"
+              },
+              "missing": [
+                "currency"
+              ],
+              "published": "2026-11-02"
+            },
+            "rounds": 2,
+            "stop": "no_new_permitted_leads"
+          },
+          "review_leads": [],
+          "sec": {
+            "archive_page_gaps": [],
+            "archive_page_limit_reached": false,
+            "archive_pages_selected": 0,
+            "budget_limited": false,
+            "cik": "320193",
+            "complete": false,
+            "filings_attempted": 1,
+            "identity_sha256": "ca5b426d5a337ffab725490acd7d096fdeb0a345e85daa845fcb111101db780a",
+            "identity_source": "registered_cohort",
+            "matching_filings": 1,
+            "max_documents_per_filing": 2,
+            "older_index_not_examined": true,
+            "recent_list_oldest": "2015-10-19",
+            "retrieval": {
+              "document_access_failures": {},
+              "documents_read": 2,
+              "filing_indexes_read": 1,
+              "filing_indexes_unavailable": 0,
+              "unselected_filings": 0
+            },
+            "scope": "EDGAR recent current reports and selected exhibits",
+            "start_precedes_recent": false,
+            "status": "examined"
+          },
+          "source_confirmation": {
+            "checks": [],
+            "unresolved_leads": [
+              {
+                "label": "",
+                "search_rank": 10,
+                "url": "https://www.quantellect.ai/us/stocks/nasdaq/aapl/dividends"
+              },
+              {
+                "label": "",
+                "search_rank": 13,
+                "url": "https://www.slickcharts.com/symbol/AAPL/dividend"
+              },
+              {
+                "label": "",
+                "search_rank": 14,
+                "url": "https://fortune.com/company-assets/1858/quartr/earnings-release-8-k-4801854393aaf20558456442adf5c84b-2026-11-02-21-31-49.pdf"
+              },
+              {
+                "label": "",
+                "search_rank": 15,
+                "url": "https://s2.q4cdn.com/470004039/files/doc_earnings/2026/q3/filing/10Q-Q3-2026-as-filed.pdf?mod=livecoverage_web"
+              },
+              {
+                "label": "",
+                "search_rank": 16,
+                "url": "https://s2.q4cdn.com/470004039/files/doc_earnings/2026/q4/filing/10K-Q4-2026-as-filed.pdf"
+              },
+              {
+                "label": "",
+                "search_rank": 22,
+                "url": "https://time.com/3837580/apple-dividend/"
+              },
+              {
+                "label": "",
+                "search_rank": 9,
+                "url": "https://www.tipranks.com/stocks/aapl/dividends"
+              },
+              {
+                "label": "",
+                "search_rank": 10,
+                "url": "https://www.gurufocus.com/stock/AAPL/dividend"
+              },
+              {
+                "label": "Investor FAQ or dividend history",
+                "search_rank": 11,
+                "url": "https://dividendgrowthinvestingandretirement.com/dividend-history/aapl/"
+              },
+              {
+                "label": "",
+                "search_rank": 12,
+                "url": "https://stockanalysis.com/stocks/aapl/dividend/"
+              },
+              {
+                "label": "",
+                "search_rank": 13,
+                "url": "https://www.marketbeat.com/stocks/NASDAQ/AAPL/DIVIDEND/"
+              },
+              {
+                "label": "",
+                "search_rank": 15,
+                "url": "https://ycharts.com/companies/AAPL/dividend"
+              }
+            ]
+          },
+          "ticker": "AAPL"
+        },
+        "ticker": "AAPL"
+      },
+      {
+        "action": "document_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T05:29:15.259491+00:00",
+        "decision": "no_rule_event",
+        "digest": "2dd25d5f0973cb9ad0d938d2f1649a0a31172a89c520eafd07d79394f8e28561",
+        "entry_hash": "14255bd8ca833acf7f62618fe246dbd6ce0cbde93e3ac951e4f1311f8802cf2f",
+        "model_enqueued": true,
+        "previous_hash": "08957779cee49424a315916071e61792a8b4873ffb7cce4c6bf9d01f2d4da850",
+        "result_sha256": "19788df1bb060a7a7c27335d3324e0b16c786a3f428ecebfc7fb6bdacea69758",
+        "seq": 4,
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "2dd25d5f0973cb9ad0d938d2f1649a0a31172a89c520eafd07d79394f8e28561",
+            "outcome": "selected",
+            "url": "https://investor.apple.com/dividend-history/"
+          }
+        ]
+      },
+      {
+        "action": "document_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T05:29:15.399740+00:00",
+        "decision": "no_rule_event",
+        "digest": "4963d4b3c02d18446cd7cd4b6c1268f582f03a10757d7c5c6029964fa668c5e2",
+        "entry_hash": "a80d46c0e5b51623222ce5f38550838a0a90231092fb3014cf6f5dc04fbecbc9",
+        "model_enqueued": true,
+        "previous_hash": "14255bd8ca833acf7f62618fe246dbd6ce0cbde93e3ac951e4f1311f8802cf2f",
+        "result_sha256": "3217119d27c4961664b5be9e9a73b4442ca44834d54dfd6dc9d111b2f6db5322",
+        "seq": 5,
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "4963d4b3c02d18446cd7cd4b6c1268f582f03a10757d7c5c6029964fa668c5e2",
+            "outcome": "selected",
+            "url": "https://investor.apple.com/dividend-history/default.aspx"
+          }
+        ]
+      },
+      {
+        "action": "document_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T05:29:15.590672+00:00",
+        "decision": "incomplete_or_ambiguous",
+        "digest": "ad758fcb387752379a1a9afb8b952fa1ea5c12fd1b5114090ed5600fe93e2efb",
+        "entry_hash": "cfa256722bcbd7d645f9f729c7402aafc4918ea62e6312379f9f6554c076a080",
+        "model_enqueued": true,
+        "previous_hash": "a80d46c0e5b51623222ce5f38550838a0a90231092fb3014cf6f5dc04fbecbc9",
+        "result_sha256": "9dcf9293d05039171a4a7c133533b205fda1379a1c7f37dc15db93dead173bd4",
+        "seq": 6,
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "ad758fcb387752379a1a9afb8b952fa1ea5c12fd1b5114090ed5600fe93e2efb",
+            "outcome": "selected",
+            "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000024/a8-kex991q4202609262026.htm"
+          }
+        ]
+      },
+      {
+        "action": "model_reserved",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:29:15.596014+00:00",
+        "charge": 2254,
+        "digest": "ad758fcb387752379a1a9afb8b952fa1ea5c12fd1b5114090ed5600fe93e2efb",
+        "entry_hash": "2449c2a73d330adefee7110325f718b0e3a6b149f66b1d7aba8db007c423d158",
+        "estimated_input": 1742,
+        "output_limit": 512,
+        "previous_hash": "cfa256722bcbd7d645f9f729c7402aafc4918ea62e6312379f9f6554c076a080",
+        "prompt_sha256": "219791c4227a4eec5e4e9e715d1f25cc9d20772f59c9327399af6bd29d81fa68",
+        "provider": "gpt-6.1-sol",
+        "seq": 7
+      },
+      {
+        "action": "model_recorded",
+        "actor": "live_model",
+        "at": "2026-12-08T05:29:18.628427+00:00",
+        "digest": "ad758fcb387752379a1a9afb8b952fa1ea5c12fd1b5114090ed5600fe93e2efb",
+        "entry_hash": "9cc338e9512ca5964db96fdea48927e582c37d2470cf8b7f3054206deec25b6f",
+        "input_tokens": 328,
+        "output_tokens": 61,
+        "previous_hash": "2449c2a73d330adefee7110325f718b0e3a6b149f66b1d7aba8db007c423d158",
+        "result_sha256": "fad6ef8b01cb870b655b25a1e02099607032174df17aa25150e9e8ff32d44fb6",
+        "schema_ok": true,
+        "seq": 8,
+        "usage_basis": "reported"
+      },
+      {
+        "action": "model_reserved",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:29:18.631811+00:00",
+        "charge": 1956,
+        "digest": "2dd25d5f0973cb9ad0d938d2f1649a0a31172a89c520eafd07d79394f8e28561",
+        "entry_hash": "83dc1b58fb2113967c72222851c7b8821bf93d36edaf5660b41436be0ad875d2",
+        "estimated_input": 1444,
+        "output_limit": 512,
+        "previous_hash": "9cc338e9512ca5964db96fdea48927e582c37d2470cf8b7f3054206deec25b6f",
+        "prompt_sha256": "c91f5296c1c89f4fbdf9820a328e25ffc6c69d6ea33854c8259141bc457a433d",
+        "provider": "gpt-6.1-sol",
+        "seq": 9
+      },
+      {
+        "action": "model_recorded",
+        "actor": "live_model",
+        "at": "2026-12-08T05:29:20.887055+00:00",
+        "digest": "2dd25d5f0973cb9ad0d938d2f1649a0a31172a89c520eafd07d79394f8e28561",
+        "entry_hash": "81d4cb2a9493e230ad9bc93c6cf733e30a146a4a49ebb1184a3dc3a0b8f60e99",
+        "input_tokens": 263,
+        "output_tokens": 15,
+        "previous_hash": "83dc1b58fb2113967c72222851c7b8821bf93d36edaf5660b41436be0ad875d2",
+        "result_sha256": "091277a2d15d4613533d8505c4a34ba426d0fd388d82a383c0666aed486e9142",
+        "schema_ok": true,
+        "seq": 10,
+        "usage_basis": "reported"
+      },
+      {
+        "action": "model_reserved",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:29:20.890947+00:00",
+        "charge": 1956,
+        "digest": "4963d4b3c02d18446cd7cd4b6c1268f582f03a10757d7c5c6029964fa668c5e2",
+        "entry_hash": "b2fe956bc7ffd92fc6cbc91155a8da98b877228a0120a387cee21461b80c72ae",
+        "estimated_input": 1444,
+        "output_limit": 512,
+        "previous_hash": "81d4cb2a9493e230ad9bc93c6cf733e30a146a4a49ebb1184a3dc3a0b8f60e99",
+        "prompt_sha256": "c91f5296c1c89f4fbdf9820a328e25ffc6c69d6ea33854c8259141bc457a433d",
+        "provider": "gpt-6.1-sol",
+        "seq": 11
+      },
+      {
+        "action": "model_recorded",
+        "actor": "live_model",
+        "at": "2026-12-08T05:29:20.908329+00:00",
+        "digest": "4963d4b3c02d18446cd7cd4b6c1268f582f03a10757d7c5c6029964fa668c5e2",
+        "entry_hash": "a325ab90c5ec7d58725e58733abd139d1cbf0e2930941bf8e89c8d25602e5041",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "previous_hash": "b2fe956bc7ffd92fc6cbc91155a8da98b877228a0120a387cee21461b80c72ae",
+        "result_sha256": "03f5aff173108c69a976eda8569dfa20af923e138a1017ef33ccd4e4d2929a42",
+        "schema_ok": true,
+        "seq": 12,
+        "usage_basis": "cached"
+      },
+      {
+        "action": "slice_stopped",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:29:20.912275+00:00",
+        "elapsed_ms": 5795,
+        "entry_hash": "6ececc612749279bde8e9f079c3a2db6fc5610b971b30d766e05b8b0da5c0771",
+        "jobs_completed": {
+          "discovery": 1,
+          "document": 3,
+          "model": 3
+        },
+        "parse_cache": {
+          "hits": 0,
+          "misses": 3
+        },
+        "previous_hash": "a325ab90c5ec7d58725e58733abd139d1cbf0e2930941bf8e89c8d25602e5041",
+        "seq": 13,
+        "stop_reason": "idle"
+      }
+    ],
+    "head": "6ececc612749279bde8e9f079c3a2db6fc5610b971b30d766e05b8b0da5c0771",
+    "status": "verified"
+  },
+  "config": {
+    "caches": [
+      "E:\\work\\_UBS\\combined-ca\\runs\\ca-dividend-full-20261208-132555\\ann-aapl-2026-11-02\\snapshots"
+    ],
+    "discovery_limits": {
+      "max_archive_pages": 4,
+      "max_docs": 3,
+      "max_filings": 10,
+      "max_ir_links": 5,
+      "max_ir_pages": 3
+    },
+    "end": "2026-11-02",
+    "implementation_sha256": "f736ef0fb9579daac28c7ffd41b565fa79b86d7ea2a38c224fbb93af83393894",
+    "live_model_id": "gpt-6.1-sol",
+    "registry": {
+      "AAPL": {
+        "ir_home": "https://investor.apple.com/"
+      }
+    },
+    "simulate_model": false,
+    "start": "2026-11-02",
+    "versions": [
+      "us-batch-6",
+      "content-parse-3",
+      "chunk-select-3",
+      "ai-reference-prompt-6",
+      "ai-reference-1"
+    ]
+  },
+  "coverage": [
+    {
+      "attempt_counts": {
+        "HTTP_ERROR": 1,
+        "NOT_FOUND": 1,
+        "OK": 15
+      },
+      "candidate_links": 3,
+      "coverage_gaps": [
+        "unresolved_discovery_leads",
+        "source_attempt_incomplete"
+      ],
+      "discovery_outcome": "candidate_found",
+      "documents_available": 2,
+      "elapsed_ms": 1,
+      "ir": {
+        "archive_pages": [
+          {
+            "sha256": "806fd14c667b2b3843c2af89c6a3213851e02afeed92a4ab494e11ad6cf6aa0e",
+            "url": "https://investor.apple.com/investor-relations/default.aspx"
+          }
+        ],
+        "archive_stop": "no_next_link",
+        "budget_limited": false,
+        "candidate_links": 0,
+        "complete": false,
+        "dated_articles": [],
+        "links_attempted": 0,
+        "ranked_links": 3,
+        "same_host_links": 0,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "examined",
+        "unresolved_navigation": true,
+        "zero_links_reason": "no_eligible_same_host_links"
+      },
+      "origin": "manifest",
+      "rejected_links": 0,
+      "research_agent": {
+        "actions": 13,
+        "actions_by_type": {
+          "navigate": 13
+        },
+        "added_candidates": 2,
+        "audit_head": "dbea40c06151d0859e198b015326dbc1c56e54ceea1474bb179109b2c32c484f",
+        "authority": "research_only",
+        "case_id": "8c1082b9c5dc14ac2b7eb0372dfd8ab046614fececfcfb42384961bd57f2f6f3",
+        "continuation": {
+          "blocked_hosts": [],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 1,
+        "model_selections": 1,
+        "planner_calls": 1,
+        "planner_reported_tokens": {
+          "input": 682,
+          "output": 34
+        },
+        "remaining_evidence_need": {
+          "action": "find_corroborating_official_terms",
+          "component": "unknown",
+          "component_unresolved": true,
+          "document": "ad758fcb387752379a1a9afb8b952fa1ea5c12fd1b5114090ed5600fe93e2efb",
+          "event_key": "572601cd4e945adeafd276d54edce4ff04adfc7a09359b6d6e643c209abf510b",
+          "fields": {
+            "amount": "0.27",
+            "pay_date": "2026-11-16",
+            "record_date": "2026-11-12"
+          },
+          "missing": [
+            "currency"
+          ],
+          "published": "2026-11-02"
+        },
+        "rounds": 2,
+        "stop": "no_new_permitted_leads"
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "320193",
+        "complete": false,
+        "filings_attempted": 1,
+        "identity_sha256": "ca5b426d5a337ffab725490acd7d096fdeb0a345e85daa845fcb111101db780a",
+        "identity_source": "registered_cohort",
+        "matching_filings": 1,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2015-10-19",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 2,
+          "filing_indexes_read": 1,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "source_confirmation": {
+        "checks": [],
+        "unresolved_leads": [
+          {
+            "label": "",
+            "search_rank": 10,
+            "url": "https://www.quantellect.ai/us/stocks/nasdaq/aapl/dividends"
+          },
+          {
+            "label": "",
+            "search_rank": 13,
+            "url": "https://www.slickcharts.com/symbol/AAPL/dividend"
+          },
+          {
+            "label": "",
+            "search_rank": 14,
+            "url": "https://fortune.com/company-assets/1858/quartr/earnings-release-8-k-4801854393aaf20558456442adf5c84b-2026-11-02-21-31-49.pdf"
+          },
+          {
+            "label": "",
+            "search_rank": 15,
+            "url": "https://s2.q4cdn.com/470004039/files/doc_earnings/2026/q3/filing/10Q-Q3-2026-as-filed.pdf?mod=livecoverage_web"
+          },
+          {
+            "label": "",
+            "search_rank": 16,
+            "url": "https://s2.q4cdn.com/470004039/files/doc_earnings/2026/q4/filing/10K-Q4-2026-as-filed.pdf"
+          },
+          {
+            "label": "",
+            "search_rank": 22,
+            "url": "https://time.com/3837580/apple-dividend/"
+          },
+          {
+            "label": "",
+            "search_rank": 9,
+            "url": "https://www.tipranks.com/stocks/aapl/dividends"
+          },
+          {
+            "label": "",
+            "search_rank": 10,
+            "url": "https://www.gurufocus.com/stock/AAPL/dividend"
+          },
+          {
+            "label": "Investor FAQ or dividend history",
+            "search_rank": 11,
+            "url": "https://dividendgrowthinvestingandretirement.com/dividend-history/aapl/"
+          },
+          {
+            "label": "",
+            "search_rank": 12,
+            "url": "https://stockanalysis.com/stocks/aapl/dividend/"
+          },
+          {
+            "label": "",
+            "search_rank": 13,
+            "url": "https://www.marketbeat.com/stocks/NASDAQ/AAPL/DIVIDEND/"
+          },
+          {
+            "label": "",
+            "search_rank": 15,
+            "url": "https://ycharts.com/companies/AAPL/dividend"
+          }
+        ]
+      },
+      "ticker": "AAPL"
+    }
+  ],
+  "documents": [
+    {
+      "digest": "2dd25d5f0973cb9ad0d938d2f1649a0a31172a89c520eafd07d79394f8e28561",
+      "elapsed_ms": 118,
+      "links": [
+        {
+          "published": "2026-11-02",
+          "source_type": "ISSUER",
+          "ticker": "AAPL",
+          "url": "https://investor.apple.com/dividend-history/"
+        }
+      ],
+      "result": {
+        "evidence_url": "https://investor.apple.com/dividend-history/",
+        "model_route": "no_rule_event",
+        "omitted_rows": 0,
+        "references": 1,
+        "review_next_step": "queue_model_review",
+        "rules_by_publication_date": {
+          "2026-11-02": []
+        },
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "2dd25d5f0973cb9ad0d938d2f1649a0a31172a89c520eafd07d79394f8e28561",
+            "outcome": "selected",
+            "url": "https://investor.apple.com/dividend-history/"
+          }
+        ],
+        "unresolved_rules_by_publication_date": {}
+      },
+      "status": "done"
+    },
+    {
+      "digest": "4963d4b3c02d18446cd7cd4b6c1268f582f03a10757d7c5c6029964fa668c5e2",
+      "elapsed_ms": 137,
+      "links": [
+        {
+          "published": "2026-11-02",
+          "source_type": "ISSUER",
+          "ticker": "AAPL",
+          "url": "https://investor.apple.com/dividend-history/default.aspx"
+        }
+      ],
+      "result": {
+        "evidence_url": "https://investor.apple.com/dividend-history/default.aspx",
+        "model_route": "no_rule_event",
+        "omitted_rows": 0,
+        "references": 1,
+        "review_next_step": "queue_model_review",
+        "rules_by_publication_date": {
+          "2026-11-02": []
+        },
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "4963d4b3c02d18446cd7cd4b6c1268f582f03a10757d7c5c6029964fa668c5e2",
+            "outcome": "selected",
+            "url": "https://investor.apple.com/dividend-history/default.aspx"
+          }
+        ],
+        "unresolved_rules_by_publication_date": {}
+      },
+      "status": "done"
+    },
+    {
+      "digest": "ad758fcb387752379a1a9afb8b952fa1ea5c12fd1b5114090ed5600fe93e2efb",
+      "elapsed_ms": 188,
+      "links": [
+        {
+          "published": "2026-11-02",
+          "source_type": "REGULATOR",
+          "ticker": "AAPL",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000024/a8-kex991q4202609262026.htm"
+        }
+      ],
+      "result": {
+        "evidence_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000024/a8-kex991q4202609262026.htm",
+        "model_route": "incomplete_or_ambiguous",
+        "omitted_rows": 0,
+        "references": 2,
+        "review_next_step": "queue_model_review",
+        "rules_by_publication_date": {
+          "2026-11-02": [
+            {
+              "binding_spans": [
+                [
+                  1763,
+                  2064
+                ],
+                [
+                  2065,
+                  2186
+                ]
+              ],
+              "component": "unknown",
+              "component_basis": "unproven",
+              "field_errors": {},
+              "field_evidence": {
+                "amount": {
+                  "quote": "dividend of $0.27 per share",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    2006,
+                    2033
+                  ],
+                  "value": "0.27"
+                },
+                "pay_date": {
+                  "quote": "payable on November 16, 2026",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    2081,
+                    2109
+                  ],
+                  "value": "2026-11-16"
+                },
+                "record_date": {
+                  "quote": "shareholders of record as of the close of business on November 12, 2026",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    2114,
+                    2185
+                  ],
+                  "value": "2026-11-12"
+                }
+              },
+              "fields_grounded": 3,
+              "grounding_rejections": [
+                "component_needs_review"
+              ],
+              "source": {
+                "paragraph_id": "p1"
+              }
+            }
+          ]
+        },
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "ad758fcb387752379a1a9afb8b952fa1ea5c12fd1b5114090ed5600fe93e2efb",
+            "outcome": "selected",
+            "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000024/a8-kex991q4202609262026.htm"
+          }
+        ],
+        "unresolved_rules_by_publication_date": {}
+      },
+      "status": "done"
+    }
+  ],
+  "mode": "pinned_sources_live_model",
+  "model": [
+    {
+      "charge": 278,
+      "digest": "2dd25d5f0973cb9ad0d938d2f1649a0a31172a89c520eafd07d79394f8e28561",
+      "elapsed_ms": 2255,
+      "estimated_input": 1444,
+      "result": {
+        "errors": [],
+        "events": [],
+        "input_tokens": 263,
+        "model_id": "gpt-6.1-sol",
+        "output_tokens": 15,
+        "schema_ok": true,
+        "usage_basis": "reported",
+        "usage_event_id": "cb212bad2f2d4f509b0d7c61f7bca7c8"
+      },
+      "status": "done"
+    },
+    {
+      "charge": 0,
+      "digest": "4963d4b3c02d18446cd7cd4b6c1268f582f03a10757d7c5c6029964fa668c5e2",
+      "elapsed_ms": 17,
+      "estimated_input": 1444,
+      "result": {
+        "errors": [],
+        "events": [],
+        "input_tokens": 0,
+        "model_id": "gpt-6.1-sol",
+        "output_tokens": 0,
+        "schema_ok": true,
+        "usage_basis": "cached",
+        "usage_event_id": "f78198e2cee44466a18f0ace58eb6ccb"
+      },
+      "status": "done"
+    },
+    {
+      "charge": 389,
+      "digest": "ad758fcb387752379a1a9afb8b952fa1ea5c12fd1b5114090ed5600fe93e2efb",
+      "elapsed_ms": 3031,
+      "estimated_input": 1742,
+      "result": {
+        "errors": [],
+        "events": [
+          {
+            "binding_spans": [
+              [
+                1763,
+                2064
+              ],
+              [
+                2065,
+                2186
+              ]
+            ],
+            "component": "regular",
+            "component_basis": "model_proposal",
+            "field_errors": {},
+            "field_evidence": {
+              "amount": {
+                "quote": "dividend of $0.27 per share",
+                "source": {
+                  "paragraph_id": "p1"
+                },
+                "span": [
+                  2006,
+                  2033
+                ],
+                "value": "0.27"
+              },
+              "pay_date": {
+                "quote": "payable on November 16, 2026",
+                "source": {
+                  "paragraph_id": "p1"
+                },
+                "span": [
+                  2081,
+                  2109
+                ],
+                "value": "2026-11-16"
+              },
+              "record_date": {
+                "quote": "shareholders of record as of the close of business on November 12, 2026",
+                "source": {
+                  "paragraph_id": "p1"
+                },
+                "span": [
+                  2114,
+                  2185
+                ],
+                "value": "2026-11-12"
+              }
+            },
+            "fields_grounded": 3,
+            "grounding_rejections": [],
+            "source": {
+              "paragraph_id": "p1"
+            }
+          }
+        ],
+        "input_tokens": 328,
+        "model_id": "gpt-6.1-sol",
+        "output_tokens": 61,
+        "schema_ok": true,
+        "usage_basis": "reported",
+        "usage_event_id": "c810e744139945f98df8cc48bc7f86ab"
+      },
+      "status": "done"
+    }
+  ],
+  "real_model_calls": 2,
+  "summary": {
+    "discovery_outcomes": {
+      "candidate_found": 1
+    },
+    "document_jobs": {
+      "done": 3
+    },
+    "model_budget": {
+      "reserved_or_spent_calls": 3,
+      "reserved_or_spent_tokens": 667,
+      "total_calls": 6,
+      "total_tokens": 48000
+    },
+    "model_jobs": {
+      "done": 3
+    },
+    "model_routes": {
+      "incomplete_or_ambiguous": 1,
+      "no_rule_event": 2
+    },
+    "occurrences": 3,
+    "reported_usage": {
+      "input_tokens": 591,
+      "output_tokens": 76
+    },
+    "sec_status": {
+      "examined": 1
+    },
+    "securities": 1,
+    "simulated_usage": {},
+    "uncertain_model_jobs": 0
+  }
+}

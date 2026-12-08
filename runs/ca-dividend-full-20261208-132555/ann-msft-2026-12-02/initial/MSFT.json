@@ -1,0 +1,148 @@
+{
+  "candidate_count": 0,
+  "end": "2026-12-02",
+  "mode": "monitor-capture",
+  "note": "Candidate coverage only. Review against source text and normalize stable event identities before official feed import.",
+  "securities": [
+    {
+      "attempt_counts": {
+        "HTTP_ERROR": 1,
+        "OK": 5
+      },
+      "attempts": [
+        {
+          "detail": "",
+          "elapsed_ms": 2317,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 1,
+          "source_type": "REGULATOR",
+          "step": "sec_submissions",
+          "url": "https://data.sec.gov/submissions/CIK0000789019.json"
+        },
+        {
+          "detail": "http 301 same-origin location https://www.microsoft.com/en-us/investor/default",
+          "elapsed_ms": 1865,
+          "from_cache": false,
+          "http_status": 301,
+          "outcome": "HTTP_ERROR",
+          "route_version": "independent-us-discovery",
+          "seq": 2,
+          "source_type": "ISSUER",
+          "step": "official_ir_home",
+          "url": "https://www.microsoft.com/en-us/investor"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 1917,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 3,
+          "source_type": "ISSUER",
+          "step": "official_ir_archive_page",
+          "url": "https://www.microsoft.com/en-us/investor/default"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 1634,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 4,
+          "source_type": "ISSUER",
+          "step": "official_ir_announcement",
+          "url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2027-Q1/press-release-webcast"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 2133,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 5,
+          "source_type": "ISSUER",
+          "step": "official_ir_announcement",
+          "url": "https://www.microsoft.com/en-us/investor/earnings/fy-2027-q1/press-release-webcast"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 1818,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 6,
+          "source_type": "ISSUER",
+          "step": "official_ir_announcement",
+          "url": "https://www.microsoft.com/en-us/Investor/dividends-and-stock-history"
+        }
+      ],
+      "candidates": [],
+      "documents_available": 1,
+      "ir": {
+        "archive_pages": [
+          {
+            "sha256": "586e26c504cd80db75ba95f00f8a7beeffde832a86d40c9c1c77003ad2a4b474",
+            "url": "https://www.microsoft.com/en-us/investor/default"
+          }
+        ],
+        "archive_stop": "no_next_link",
+        "budget_limited": true,
+        "candidate_links": 5,
+        "complete": false,
+        "dated_articles": [],
+        "links_attempted": 3,
+        "ranked_links": 11,
+        "same_host_links": 5,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "examined",
+        "unresolved_articles": [
+          {
+            "reason": "publisher_identity_mismatch",
+            "sha256": "f841cd72ed33489c0ceb06f661361dfe83deab5a8f4f7ef13ed19a758b4d6926",
+            "url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2027-Q1/press-release-webcast"
+          },
+          {
+            "reason": "publisher_identity_mismatch",
+            "sha256": "f1f18cbdb881b503b1278fae3de3108bde6dfa2513317ea6e471a4978bf29af0",
+            "url": "https://www.microsoft.com/en-us/Investor/dividends-and-stock-history"
+          }
+        ]
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "789019",
+        "complete": false,
+        "filings_attempted": 0,
+        "identity_sha256": "d933284d6500420f349cb78dd9a45f91fecbd7e6b14a03d21dc8fdb61a606302",
+        "identity_source": "registered_cohort",
+        "matching_filings": 0,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2020-09-11",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 0,
+          "filing_indexes_read": 0,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "ticker": "MSFT"
+    }
+  ],
+  "start": "2026-12-02"
+}

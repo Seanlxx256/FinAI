@@ -1,0 +1,806 @@
+{
+  "audit": {
+    "entries": [
+      {
+        "action": "batch_initialized",
+        "actor": "rule",
+        "at": "2026-12-08T05:42:26.180257+00:00",
+        "config_sha256": "ce2680b21b68e9f15006d8cebec95666408b17bfc46c7f8f70192c7d49bfb294",
+        "entry_hash": "611b00b80ecbf6f92023650331e0dd1e40d319aa346bb37af341d84ac3fe3557",
+        "manifest_seed_count": 1,
+        "network_allowed": true,
+        "previous_hash": "",
+        "real_model_allowed": true,
+        "seeds_sha256": "7998681860c924ae2be550fbd84a7c8b7021fa556ebf0da4cfb2c6311a218694",
+        "seq": 1,
+        "universe": [
+          "VTR"
+        ],
+        "versions": [
+          "us-batch-6",
+          "content-parse-3",
+          "chunk-select-3",
+          "ai-reference-prompt-6",
+          "ai-reference-1"
+        ]
+      },
+      {
+        "action": "slice_started",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:42:26.193078+00:00",
+        "entry_hash": "3033fee2381d315807f167af5090e6cb4babc86fd00020c38ca8309774d1056e",
+        "max_jobs": 13,
+        "max_model_calls": 6,
+        "max_model_tokens": 48000,
+        "max_seconds": 300,
+        "previous_hash": "611b00b80ecbf6f92023650331e0dd1e40d319aa346bb37af341d84ac3fe3557",
+        "retry_snapshots": false,
+        "seq": 2
+      },
+      {
+        "action": "discovery_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T05:42:26.201708+00:00",
+        "attempts": [
+          {
+            "detail": "",
+            "elapsed_ms": 2632,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 1,
+            "source_type": "REGULATOR",
+            "step": "sec_submissions",
+            "url": "https://data.sec.gov/submissions/CIK0000740260.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 2339,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 2,
+            "source_type": "ISSUER",
+            "step": "official_ir_home",
+            "url": "https://ir.ventasreit.com/news/default.aspx"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 10011,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 3,
+            "source_type": "ISSUER",
+            "step": "official_ir_announcement",
+            "url": "https://ir.ventasreit.com/stock-info/dividend-history/default.aspx"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 9335,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 4,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://ir.ventasreit.com/resources/investor-faqs/default.aspx"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 10155,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 5,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://ir.ventasreit.com/financials/quarterly-results/default.aspx"
+          },
+          {
+            "detail": "not found",
+            "elapsed_ms": 9279,
+            "from_cache": false,
+            "http_status": 404,
+            "outcome": "NOT_FOUND",
+            "route_version": "independent-us-discovery",
+            "seq": 6,
+            "source_type": "ISSUER",
+            "step": "research_search_sitemap",
+            "url": "https://ir.ventasreit.com/sitemap.xml"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1481,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 7,
+            "source_type": "ISSUER",
+            "step": "research_read_release",
+            "url": "https://ir.ventasreit.com/news/news-details/2026/Ventas-Declares-Quarterly-Dividend-of-0-52-Per-Common-Share-05dbf5033/default.aspx"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1948,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 8,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://ir.ventasreit.com/resources/investor-faqs/"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+            "elapsed_ms": 16672,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 9,
+            "source_type": "VENDOR",
+            "step": "search_publisher_archive",
+            "url": "https://www.nasdaq.com/market-activity/stocks/vtr/press-releases"
+          }
+        ],
+        "candidate_links": [
+          {
+            "digest": "07cf2b1475b33850812867e5e9ad2dd343a28c405bb25c848b52c69eafedf566",
+            "new_occurrence": true,
+            "url": "https://ir.ventasreit.com/news/news-details/2026/Ventas-Declares-Quarterly-Dividend-of-0-52-Per-Common-Share-05dbf5033/default.aspx"
+          }
+        ],
+        "entry_hash": "3428fa1254670ef4f9646f30508dabbdab67d7e6059c264abedb67c7956fbea6",
+        "previous_hash": "3033fee2381d315807f167af5090e6cb4babc86fd00020c38ca8309774d1056e",
+        "rejected": [],
+        "seq": 3,
+        "summary": {
+          "attempt_counts": {
+            "NOT_FOUND": 1,
+            "OK": 7,
+            "ROBOTS_DISALLOWED": 1
+          },
+          "candidate_links": 1,
+          "coverage_gaps": [
+            "unresolved_discovery_leads",
+            "source_attempt_incomplete"
+          ],
+          "discovery_outcome": "candidate_found",
+          "documents_available": 1,
+          "ir": {
+            "archive_pages": [
+              {
+                "sha256": "f1cf9cf756f64ef4c545ceb9eb674e1d8dc2e0d04164c2932092bee21453d2f6",
+                "url": "https://ir.ventasreit.com/news/default.aspx"
+              }
+            ],
+            "archive_stop": "no_next_link",
+            "background_pages": [
+              {
+                "sha256": "5baabdb2143bd6c9a7cbbfa382e4a007973dd8daf85dce804919ecb7e00c900e",
+                "url": "https://ir.ventasreit.com/stock-info/dividend-history/default.aspx"
+              }
+            ],
+            "budget_limited": false,
+            "candidate_links": 1,
+            "complete": false,
+            "dated_articles": [],
+            "links_attempted": 1,
+            "ranked_links": 1,
+            "same_host_links": 1,
+            "scope": "configured issuer archive and same-host articles",
+            "status": "examined"
+          },
+          "origin": "manifest",
+          "rejected_links": 0,
+          "research_agent": {
+            "actions": 9,
+            "actions_by_type": {
+              "navigate": 8,
+              "read": 1
+            },
+            "added_candidates": 1,
+            "audit_head": "65ad92ea0bf9d20e1a7a6ed9123cba73972c4387eff641284214ed706220560e",
+            "authority": "research_only",
+            "case_id": "f09fe2d78e6a9dae0a9bc48a4ba1fa7f2380310724472db7456429286d96c07b",
+            "continuation": {
+              "blocked_hosts": [
+                "www.nasdaq.com"
+              ],
+              "frontier": [],
+              "state": "waiting_sources"
+            },
+            "coverage_complete": false,
+            "initial_candidates": 0,
+            "model_selections": 1,
+            "planner_calls": 1,
+            "planner_reported_tokens": {
+              "input": 450,
+              "output": 18
+            },
+            "remaining_evidence_need": {
+              "action": "find_corroborating_official_terms",
+              "component": "unknown",
+              "component_unresolved": true,
+              "document": "07cf2b1475b33850812867e5e9ad2dd343a28c405bb25c848b52c69eafedf566",
+              "event_key": "908c82a803b7ea0c2225f9179a8507d50dd2c8f478e30e75ec6033a15b1aaf05",
+              "fields": {
+                "amount": "0.52",
+                "pay_date": "2026-10-15",
+                "record_date": "2026-09-30"
+              },
+              "missing": [
+                "currency"
+              ],
+              "published": "2026-09-14"
+            },
+            "rounds": 1,
+            "stop": "no_new_permitted_leads"
+          },
+          "review_leads": [
+            {
+              "doc_id": "0232ba17a0c845f6",
+              "reason": "publication_date_unresolved",
+              "sha256": "5baabdb2143bd6c9a7cbbfa382e4a007973dd8daf85dce804919ecb7e00c900e",
+              "url": "https://ir.ventasreit.com/stock-info/dividend-history/default.aspx"
+            }
+          ],
+          "sec": {
+            "archive_page_gaps": [],
+            "archive_page_limit_reached": false,
+            "archive_pages_selected": 0,
+            "budget_limited": false,
+            "cik": "740260",
+            "complete": false,
+            "filings_attempted": 0,
+            "identity_sha256": "b2a96cd084fdfe9bb950d71f794e0c29a6e0360bdaf3c8f6525c47230593eeab",
+            "identity_source": "registered_cohort",
+            "matching_filings": 0,
+            "max_documents_per_filing": 2,
+            "older_index_not_examined": true,
+            "recent_list_oldest": "2019-08-16",
+            "retrieval": {
+              "document_access_failures": {},
+              "documents_read": 0,
+              "filing_indexes_read": 0,
+              "filing_indexes_unavailable": 0,
+              "unselected_filings": 0
+            },
+            "scope": "EDGAR recent current reports and selected exhibits",
+            "start_precedes_recent": false,
+            "status": "examined"
+          },
+          "source_confirmation": {
+            "checks": [],
+            "unresolved_leads": [
+              {
+                "label": "",
+                "search_rank": 3,
+                "url": "https://www.nasdaq.com/press-release/ventas-declares-quarterly-dividend-052-common-share-2026-09-14"
+              },
+              {
+                "label": "",
+                "search_rank": 4,
+                "url": "https://www.reitnotes.com/reit-press-releases/symbol/VTR"
+              },
+              {
+                "label": "",
+                "search_rank": 5,
+                "url": "https://www.aol.com/articles/ventas-declares-quarterly-dividend-0-203200000.html"
+              },
+              {
+                "label": "",
+                "search_rank": 7,
+                "url": "https://sg.finance.yahoo.com/news/ventas-declares-quarterly-dividend-0-203200184.html"
+              },
+              {
+                "label": "",
+                "search_rank": 8,
+                "url": "https://s203.q4cdn.com/581756553/files/doc_news/Ventas-Declares-Quarterly-Dividend-of-0-52-Per-Common-Share-2026.pdf"
+              },
+              {
+                "label": "",
+                "search_rank": 9,
+                "url": "https://ca.finance.yahoo.com/news/ventas-declares-quarterly-dividend-0-203200184.html"
+              },
+              {
+                "label": "",
+                "search_rank": 10,
+                "url": "https://finance.yahoo.com/markets/stocks/articles/ventas-declares-quarterly-dividend-0-203200184.html?.tsrc=rss"
+              },
+              {
+                "label": "",
+                "search_rank": 14,
+                "url": "https://www.stocktitan.net/news/VTR/"
+              },
+              {
+                "label": "",
+                "search_rank": 13,
+                "url": "https://www.marketscreener.com/news/ventas-inc-declares-quarterly-cash-dividend-payable-on-october-15-2026-ce785bdcd08df322"
+              }
+            ]
+          },
+          "ticker": "VTR"
+        },
+        "ticker": "VTR"
+      },
+      {
+        "action": "document_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T05:42:26.243242+00:00",
+        "decision": "incomplete_or_ambiguous",
+        "digest": "07cf2b1475b33850812867e5e9ad2dd343a28c405bb25c848b52c69eafedf566",
+        "entry_hash": "8506c6defbbbb5377eb91c49fcd93f3c23e26cdca66dc73654a262e7130e7c52",
+        "model_enqueued": true,
+        "previous_hash": "3428fa1254670ef4f9646f30508dabbdab67d7e6059c264abedb67c7956fbea6",
+        "result_sha256": "259b4465bd6d05f3d7776982e218fe757800ba2606e28c2a8a3659f784be2ed7",
+        "seq": 4,
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "07cf2b1475b33850812867e5e9ad2dd343a28c405bb25c848b52c69eafedf566",
+            "outcome": "selected",
+            "url": "https://ir.ventasreit.com/news/news-details/2026/Ventas-Declares-Quarterly-Dividend-of-0-52-Per-Common-Share-05dbf5033/default.aspx"
+          }
+        ]
+      },
+      {
+        "action": "model_reserved",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:42:26.248515+00:00",
+        "charge": 1900,
+        "digest": "07cf2b1475b33850812867e5e9ad2dd343a28c405bb25c848b52c69eafedf566",
+        "entry_hash": "18e560d7f0aef0d65b9a0803525037ffd6013fd933d23489d37e4e45a30b29a4",
+        "estimated_input": 1388,
+        "output_limit": 512,
+        "previous_hash": "8506c6defbbbb5377eb91c49fcd93f3c23e26cdca66dc73654a262e7130e7c52",
+        "prompt_sha256": "39dc2a4056c1dc8b8dbccebe73da895a5ef1003e6f165f4ce60043b4ee85e208",
+        "provider": "gpt-6.1-sol",
+        "seq": 5
+      },
+      {
+        "action": "model_recorded",
+        "actor": "live_model",
+        "at": "2026-12-08T05:42:28.640442+00:00",
+        "digest": "07cf2b1475b33850812867e5e9ad2dd343a28c405bb25c848b52c69eafedf566",
+        "entry_hash": "376ce745c6d996db81bcf357fea1c9a1c625a69a39e4b0f75e1113202b069122",
+        "input_tokens": 272,
+        "output_tokens": 26,
+        "previous_hash": "18e560d7f0aef0d65b9a0803525037ffd6013fd933d23489d37e4e45a30b29a4",
+        "result_sha256": "5083301395370ebd21e82fcfada2e61633db1f918964265d1cd7cbcbebcc05a7",
+        "schema_ok": true,
+        "seq": 6,
+        "usage_basis": "reported"
+      },
+      {
+        "action": "slice_stopped",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:42:28.644112+00:00",
+        "elapsed_ms": 2458,
+        "entry_hash": "32acef2913ad7592a5c1c9c8dad1568d9cbdeede95d5362dd4c6b9d48e0938de",
+        "jobs_completed": {
+          "discovery": 1,
+          "document": 1,
+          "model": 1
+        },
+        "parse_cache": {
+          "hits": 0,
+          "misses": 1
+        },
+        "previous_hash": "376ce745c6d996db81bcf357fea1c9a1c625a69a39e4b0f75e1113202b069122",
+        "seq": 7,
+        "stop_reason": "idle"
+      }
+    ],
+    "head": "32acef2913ad7592a5c1c9c8dad1568d9cbdeede95d5362dd4c6b9d48e0938de",
+    "status": "verified"
+  },
+  "config": {
+    "caches": [
+      "E:\\work\\_UBS\\combined-ca\\runs\\ca-dividend-full-20261208-132555\\ann-vtr-2026-09-14\\snapshots"
+    ],
+    "discovery_limits": {
+      "max_archive_pages": 4,
+      "max_docs": 3,
+      "max_filings": 10,
+      "max_ir_links": 5,
+      "max_ir_pages": 3
+    },
+    "end": "2026-09-14",
+    "implementation_sha256": "f736ef0fb9579daac28c7ffd41b565fa79b86d7ea2a38c224fbb93af83393894",
+    "live_model_id": "gpt-6.1-sol",
+    "registry": {
+      "VTR": {
+        "ir_home": "https://ir.ventasreit.com/news/default.aspx"
+      }
+    },
+    "simulate_model": false,
+    "start": "2026-09-14",
+    "versions": [
+      "us-batch-6",
+      "content-parse-3",
+      "chunk-select-3",
+      "ai-reference-prompt-6",
+      "ai-reference-1"
+    ]
+  },
+  "coverage": [
+    {
+      "attempt_counts": {
+        "NOT_FOUND": 1,
+        "OK": 7,
+        "ROBOTS_DISALLOWED": 1
+      },
+      "candidate_links": 1,
+      "coverage_gaps": [
+        "unresolved_discovery_leads",
+        "source_attempt_incomplete"
+      ],
+      "discovery_outcome": "candidate_found",
+      "documents_available": 1,
+      "elapsed_ms": 0,
+      "ir": {
+        "archive_pages": [
+          {
+            "sha256": "f1cf9cf756f64ef4c545ceb9eb674e1d8dc2e0d04164c2932092bee21453d2f6",
+            "url": "https://ir.ventasreit.com/news/default.aspx"
+          }
+        ],
+        "archive_stop": "no_next_link",
+        "background_pages": [
+          {
+            "sha256": "5baabdb2143bd6c9a7cbbfa382e4a007973dd8daf85dce804919ecb7e00c900e",
+            "url": "https://ir.ventasreit.com/stock-info/dividend-history/default.aspx"
+          }
+        ],
+        "budget_limited": false,
+        "candidate_links": 1,
+        "complete": false,
+        "dated_articles": [],
+        "links_attempted": 1,
+        "ranked_links": 1,
+        "same_host_links": 1,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "examined"
+      },
+      "origin": "manifest",
+      "rejected_links": 0,
+      "research_agent": {
+        "actions": 9,
+        "actions_by_type": {
+          "navigate": 8,
+          "read": 1
+        },
+        "added_candidates": 1,
+        "audit_head": "65ad92ea0bf9d20e1a7a6ed9123cba73972c4387eff641284214ed706220560e",
+        "authority": "research_only",
+        "case_id": "f09fe2d78e6a9dae0a9bc48a4ba1fa7f2380310724472db7456429286d96c07b",
+        "continuation": {
+          "blocked_hosts": [
+            "www.nasdaq.com"
+          ],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 0,
+        "model_selections": 1,
+        "planner_calls": 1,
+        "planner_reported_tokens": {
+          "input": 450,
+          "output": 18
+        },
+        "remaining_evidence_need": {
+          "action": "find_corroborating_official_terms",
+          "component": "unknown",
+          "component_unresolved": true,
+          "document": "07cf2b1475b33850812867e5e9ad2dd343a28c405bb25c848b52c69eafedf566",
+          "event_key": "908c82a803b7ea0c2225f9179a8507d50dd2c8f478e30e75ec6033a15b1aaf05",
+          "fields": {
+            "amount": "0.52",
+            "pay_date": "2026-10-15",
+            "record_date": "2026-09-30"
+          },
+          "missing": [
+            "currency"
+          ],
+          "published": "2026-09-14"
+        },
+        "rounds": 1,
+        "stop": "no_new_permitted_leads"
+      },
+      "review_leads": [
+        {
+          "doc_id": "0232ba17a0c845f6",
+          "reason": "publication_date_unresolved",
+          "sha256": "5baabdb2143bd6c9a7cbbfa382e4a007973dd8daf85dce804919ecb7e00c900e",
+          "url": "https://ir.ventasreit.com/stock-info/dividend-history/default.aspx"
+        }
+      ],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "740260",
+        "complete": false,
+        "filings_attempted": 0,
+        "identity_sha256": "b2a96cd084fdfe9bb950d71f794e0c29a6e0360bdaf3c8f6525c47230593eeab",
+        "identity_source": "registered_cohort",
+        "matching_filings": 0,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2019-08-16",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 0,
+          "filing_indexes_read": 0,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "source_confirmation": {
+        "checks": [],
+        "unresolved_leads": [
+          {
+            "label": "",
+            "search_rank": 3,
+            "url": "https://www.nasdaq.com/press-release/ventas-declares-quarterly-dividend-052-common-share-2026-09-14"
+          },
+          {
+            "label": "",
+            "search_rank": 4,
+            "url": "https://www.reitnotes.com/reit-press-releases/symbol/VTR"
+          },
+          {
+            "label": "",
+            "search_rank": 5,
+            "url": "https://www.aol.com/articles/ventas-declares-quarterly-dividend-0-203200000.html"
+          },
+          {
+            "label": "",
+            "search_rank": 7,
+            "url": "https://sg.finance.yahoo.com/news/ventas-declares-quarterly-dividend-0-203200184.html"
+          },
+          {
+            "label": "",
+            "search_rank": 8,
+            "url": "https://s203.q4cdn.com/581756553/files/doc_news/Ventas-Declares-Quarterly-Dividend-of-0-52-Per-Common-Share-2026.pdf"
+          },
+          {
+            "label": "",
+            "search_rank": 9,
+            "url": "https://ca.finance.yahoo.com/news/ventas-declares-quarterly-dividend-0-203200184.html"
+          },
+          {
+            "label": "",
+            "search_rank": 10,
+            "url": "https://finance.yahoo.com/markets/stocks/articles/ventas-declares-quarterly-dividend-0-203200184.html?.tsrc=rss"
+          },
+          {
+            "label": "",
+            "search_rank": 14,
+            "url": "https://www.stocktitan.net/news/VTR/"
+          },
+          {
+            "label": "",
+            "search_rank": 13,
+            "url": "https://www.marketscreener.com/news/ventas-inc-declares-quarterly-cash-dividend-payable-on-october-15-2026-ce785bdcd08df322"
+          }
+        ]
+      },
+      "ticker": "VTR"
+    }
+  ],
+  "documents": [
+    {
+      "digest": "07cf2b1475b33850812867e5e9ad2dd343a28c405bb25c848b52c69eafedf566",
+      "elapsed_ms": 38,
+      "links": [
+        {
+          "published": "2026-09-14",
+          "source_type": "ISSUER",
+          "ticker": "VTR",
+          "url": "https://ir.ventasreit.com/news/news-details/2026/Ventas-Declares-Quarterly-Dividend-of-0-52-Per-Common-Share-05dbf5033/default.aspx"
+        }
+      ],
+      "result": {
+        "evidence_url": "https://ir.ventasreit.com/news/news-details/2026/Ventas-Declares-Quarterly-Dividend-of-0-52-Per-Common-Share-05dbf5033/default.aspx",
+        "model_route": "incomplete_or_ambiguous",
+        "omitted_rows": 0,
+        "references": 1,
+        "review_next_step": "queue_model_review",
+        "rules_by_publication_date": {
+          "2026-09-14": [
+            {
+              "binding_spans": [
+                [
+                  909,
+                  1025
+                ],
+                [
+                  1026,
+                  1160
+                ]
+              ],
+              "component": "unknown",
+              "component_basis": "unproven",
+              "field_errors": {},
+              "field_evidence": {
+                "amount": {
+                  "quote": "dividend of $0.52 per common share",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    990,
+                    1024
+                  ],
+                  "value": "0.52"
+                },
+                "pay_date": {
+                  "quote": "payable in cash on October 15, 2026",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    1047,
+                    1082
+                  ],
+                  "value": "2026-10-15"
+                },
+                "record_date": {
+                  "quote": "stockholders of record as of the close of business on September 30, 2026",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    1087,
+                    1159
+                  ],
+                  "value": "2026-09-30"
+                }
+              },
+              "fields_grounded": 3,
+              "grounding_rejections": [
+                "component_needs_review"
+              ],
+              "source": {
+                "paragraph_id": "p1"
+              }
+            }
+          ]
+        },
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "07cf2b1475b33850812867e5e9ad2dd343a28c405bb25c848b52c69eafedf566",
+            "outcome": "selected",
+            "url": "https://ir.ventasreit.com/news/news-details/2026/Ventas-Declares-Quarterly-Dividend-of-0-52-Per-Common-Share-05dbf5033/default.aspx"
+          }
+        ],
+        "unresolved_rules_by_publication_date": {}
+      },
+      "status": "done"
+    }
+  ],
+  "mode": "pinned_sources_live_model",
+  "model": [
+    {
+      "charge": 298,
+      "digest": "07cf2b1475b33850812867e5e9ad2dd343a28c405bb25c848b52c69eafedf566",
+      "elapsed_ms": 2392,
+      "estimated_input": 1388,
+      "result": {
+        "errors": [],
+        "events": [
+          {
+            "binding_spans": [
+              [
+                909,
+                1025
+              ],
+              [
+                1026,
+                1160
+              ]
+            ],
+            "component": "regular",
+            "component_basis": "model_proposal",
+            "field_errors": {},
+            "field_evidence": {
+              "amount": {
+                "quote": "dividend of $0.52 per common share",
+                "source": {
+                  "paragraph_id": "p1"
+                },
+                "span": [
+                  990,
+                  1024
+                ],
+                "value": "0.52"
+              },
+              "pay_date": {
+                "quote": "payable in cash on October 15, 2026",
+                "source": {
+                  "paragraph_id": "p1"
+                },
+                "span": [
+                  1047,
+                  1082
+                ],
+                "value": "2026-10-15"
+              },
+              "record_date": {
+                "quote": "stockholders of record as of the close of business on September 30, 2026",
+                "source": {
+                  "paragraph_id": "p1"
+                },
+                "span": [
+                  1087,
+                  1159
+                ],
+                "value": "2026-09-30"
+              }
+            },
+            "fields_grounded": 3,
+            "grounding_rejections": [],
+            "source": {
+              "paragraph_id": "p1"
+            }
+          }
+        ],
+        "input_tokens": 272,
+        "model_id": "gpt-6.1-sol",
+        "output_tokens": 26,
+        "schema_ok": true,
+        "usage_basis": "reported",
+        "usage_event_id": "2dbccb2cbcf647ffba9d069184b7726e"
+      },
+      "status": "done"
+    }
+  ],
+  "real_model_calls": 1,
+  "summary": {
+    "discovery_outcomes": {
+      "candidate_found": 1
+    },
+    "document_jobs": {
+      "done": 1
+    },
+    "model_budget": {
+      "reserved_or_spent_calls": 1,
+      "reserved_or_spent_tokens": 298,
+      "total_calls": 6,
+      "total_tokens": 48000
+    },
+    "model_jobs": {
+      "done": 1
+    },
+    "model_routes": {
+      "incomplete_or_ambiguous": 1
+    },
+    "occurrences": 1,
+    "reported_usage": {
+      "input_tokens": 272,
+      "output_tokens": 26
+    },
+    "sec_status": {
+      "examined": 1
+    },
+    "securities": 1,
+    "simulated_usage": {},
+    "uncertain_model_jobs": 0
+  }
+}

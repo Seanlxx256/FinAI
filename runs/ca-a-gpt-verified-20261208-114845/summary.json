@@ -1,0 +1,1047 @@
+{
+  "tasks": [
+    {
+      "task": "abbv-ann",
+      "ticker": "ABBV",
+      "target_count": 1,
+      "targets": [
+        {
+          "id": "abbv-div-2026-10-15",
+          "dates": {
+            "announcement_date": "2026-09-10",
+            "payment_date": "2026-11-16",
+            "record_date": "2026-10-15"
+          },
+          "url": "https://news.abbvie.com/2026-09-10-AbbVie-Declares-Quarterly-Dividend"
+        }
+      ],
+      "matched_count": 0,
+      "matched": {},
+      "selected_docs": [],
+      "wall_seconds": 61.76,
+      "completed": true,
+      "case_states": {
+        "needs_evidence": 1
+      },
+      "model_configuration": "ready",
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "1551152",
+        "complete": false,
+        "filings_attempted": 0,
+        "identity_sha256": "ab82391464c4064d1bc5e655d5976cc5e0b9040ed64fa7d0c3759132fc951829",
+        "identity_source": "registered_cohort",
+        "matching_filings": 0,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2017-05-09",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 0,
+          "filing_indexes_read": 0,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "ir": {
+        "archive_pages": [],
+        "archive_stop": "page_unavailable",
+        "complete": false,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "home_unavailable",
+        "unavailable_page": "https://news.abbvie.com/index.php",
+        "unavailable_reason": "robots: robots.txt unreachable; not assuming permission (http_302)"
+      },
+      "non_ok_attempts": [
+        {
+          "step": "official_ir_home",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt unreachable; not assuming permission (http_302)",
+          "url": "https://news.abbvie.com/index.php",
+          "http_status": null
+        },
+        {
+          "step": "research_search_index",
+          "outcome": "TIMEOUT",
+          "detail": "timeout",
+          "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=AbbVie+quarterly+results+domainis%3Awww.nasdaq.com&mode=ArtList&format=json&maxrecords=15&startdatetime=20260910040000&enddatetime=20260911035959&sort=DateDesc",
+          "http_status": null
+        },
+        {
+          "step": "search_publisher_archive",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+          "url": "https://www.nasdaq.com/market-activity/stocks/abbv/press-releases",
+          "http_status": null
+        }
+      ],
+      "usage": {
+        "api_attempts": 1,
+        "errors": {},
+        "known_inputs": 12999,
+        "known_outputs": 301,
+        "calls_without_full_report": 0,
+        "web_search_calls_reported": 2,
+        "receipts": [
+          {
+            "operation": "choose_next_tool",
+            "state": "suppressed",
+            "error_kind": "shared_budget_exhausted",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "input_basis": null,
+            "output_basis": null,
+            "web_search_calls": 0
+          },
+          {
+            "operation": "find_official_disclosures",
+            "state": "succeeded",
+            "error_kind": null,
+            "input_tokens": 12999,
+            "output_tokens": 301,
+            "input_basis": "reported",
+            "output_basis": "reported",
+            "web_search_calls": 2
+          }
+        ]
+      },
+      "progress": {
+        "task": "abbv-ann",
+        "end_utc": "2026-12-08T03:49:58.8938709Z",
+        "exit_code": 0,
+        "provider_block": null
+      }
+    },
+    {
+      "task": "aph-ann",
+      "ticker": "APH",
+      "target_count": 1,
+      "targets": [
+        {
+          "id": "aph-div-2026-09-22",
+          "dates": {
+            "announcement_date": "2026-08-06",
+            "board_approval_date": "2026-08-05",
+            "payment_date": "2026-10-14",
+            "record_date": "2026-09-22"
+          },
+          "url": "https://investors.amphenol.com/news-and-events/news-details/2026/Amphenol-Announces-Two-for-One-Stock-Split-and-Third-Quarter-2026-Dividend/default.aspx"
+        }
+      ],
+      "matched_count": 1,
+      "matched": {
+        "aph-div-2026-09-22": [
+          {
+            "origin": "rule_events",
+            "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926091969/tm2622441d1_ex99-1.htm",
+            "state": "human_review_required"
+          }
+        ]
+      },
+      "selected_docs": [
+        "https://www.sec.gov/Archives/edgar/data/820313/000110465926091969/tm2622441d1_ex99-1.htm"
+      ],
+      "wall_seconds": 135.73,
+      "completed": true,
+      "case_states": {
+        "human_review_required": 1
+      },
+      "model_configuration": "ready",
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "820313",
+        "complete": false,
+        "filings_attempted": 1,
+        "identity_sha256": "f239615e0cfd424e692610fea1fcc1fcd212c304163ff9551621023eb24d9255",
+        "identity_source": "registered_cohort",
+        "matching_filings": 1,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2014-08-12",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 2,
+          "filing_indexes_read": 1,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "ir": {
+        "archive_pages": [
+          {
+            "sha256": "bcd181ebe244bbbaadb3572513ff5170938268eae8bf3da25908943d0c8502c6",
+            "url": "https://investors.amphenol.com/news-and-events/financial-news/"
+          }
+        ],
+        "archive_stop": "no_next_link",
+        "budget_limited": false,
+        "candidate_links": 1,
+        "complete": false,
+        "dated_articles": [],
+        "links_attempted": 1,
+        "ranked_links": 4,
+        "same_host_links": 1,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "examined"
+      },
+      "non_ok_attempts": [
+        {
+          "step": "research_search_index",
+          "outcome": "TIMEOUT",
+          "detail": "timeout",
+          "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=dividend+currency+per+share+2026+domainis%3Ainvestors.amphenol.com&mode=ArtList&format=json&maxrecords=15&startdatetime=20260806040000&enddatetime=20260807035959&sort=DateDesc",
+          "http_status": null
+        },
+        {
+          "step": "research_search_index",
+          "outcome": "TIMEOUT",
+          "detail": "shared host failure: timeout",
+          "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=dividend+domainis%3Ainvestors.amphenol.com&mode=ArtList&format=json&maxrecords=15&startdatetime=20260806040000&enddatetime=20260807035959&sort=DateDesc",
+          "http_status": null
+        },
+        {
+          "step": "research_search_sitemap",
+          "outcome": "NOT_FOUND",
+          "detail": "not found",
+          "url": "https://investors.amphenol.com/sitemap.xml",
+          "http_status": 404
+        }
+      ],
+      "usage": {
+        "api_attempts": 3,
+        "errors": {},
+        "known_inputs": 14094,
+        "known_outputs": 817,
+        "calls_without_full_report": 0,
+        "web_search_calls_reported": 2,
+        "receipts": [
+          {
+            "operation": "find_official_disclosures",
+            "state": "suppressed",
+            "error_kind": "shared_budget_exhausted",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "input_basis": null,
+            "output_basis": null,
+            "web_search_calls": 0
+          },
+          {
+            "operation": "inspect_declaration_context",
+            "state": "succeeded",
+            "error_kind": null,
+            "input_tokens": 583,
+            "output_tokens": 268,
+            "input_basis": "reported",
+            "output_basis": "reported",
+            "web_search_calls": 0
+          },
+          {
+            "operation": "ad5c785b0bdf45d1a71b6864f5473c54",
+            "state": "succeeded",
+            "error_kind": null,
+            "input_tokens": 578,
+            "output_tokens": 50,
+            "input_basis": "reported",
+            "output_basis": "reported",
+            "web_search_calls": 0
+          },
+          {
+            "operation": "choose_next_tool",
+            "state": "suppressed",
+            "error_kind": "shared_budget_exhausted",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "input_basis": null,
+            "output_basis": null,
+            "web_search_calls": 0
+          },
+          {
+            "operation": "find_official_disclosures",
+            "state": "succeeded",
+            "error_kind": null,
+            "input_tokens": 12933,
+            "output_tokens": 499,
+            "input_basis": "reported",
+            "output_basis": "reported",
+            "web_search_calls": 2
+          }
+        ]
+      },
+      "progress": {
+        "task": "aph-ann",
+        "end_utc": "2026-12-08T03:52:15.1041422Z",
+        "exit_code": 0,
+        "provider_block": null
+      }
+    },
+    {
+      "task": "intc-ann",
+      "ticker": "INTC",
+      "target_count": 1,
+      "targets": [
+        {
+          "id": "intc-div-2024-08-07",
+          "dates": {
+            "announcement_date": "2024-08-01",
+            "payment_date": "2024-09-01",
+            "record_date": "2024-08-07"
+          },
+          "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086324000122/q224_earningsrelease.htm"
+        }
+      ],
+      "matched_count": 0,
+      "matched": {},
+      "selected_docs": [],
+      "wall_seconds": 49.25,
+      "completed": true,
+      "case_states": {
+        "needs_evidence": 1
+      },
+      "model_configuration": "ready",
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "50863",
+        "complete": false,
+        "filings_attempted": 1,
+        "identity_sha256": "9a17aa0d3a296cc418353bd2a0ccba7f92d4c2bb8e661d7fc32f2301927941e4",
+        "identity_source": "registered_cohort",
+        "matching_filings": 1,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2019-03-25",
+        "retrieval": {
+          "document_access_failures": {
+            "ROBOTS_DISALLOWED": 1
+          },
+          "documents_read": 0,
+          "filing_indexes_read": 0,
+          "filing_indexes_unavailable": 1,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "ir": {
+        "archive_pages": [],
+        "archive_stop": "page_unavailable",
+        "complete": false,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "home_unavailable",
+        "unavailable_page": "https://www.intc.com/news-events/press-releases",
+        "unavailable_reason": "robots: robots.txt returned 200 with a page, not a policy; not assuming permission"
+      },
+      "non_ok_attempts": [
+        {
+          "step": "sec_filing_index",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+          "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086324000122/index.json",
+          "http_status": null
+        },
+        {
+          "step": "sec_exhibit_document",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "shared host failure: robots.txt unreachable; not assuming permission (connection_deadline)",
+          "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086324000122/intc-20240801.htm",
+          "http_status": null
+        },
+        {
+          "step": "official_ir_home",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt returned 200 with a page, not a policy; not assuming permission",
+          "url": "https://www.intc.com/news-events/press-releases",
+          "http_status": null
+        },
+        {
+          "step": "research_confirm_issuer_origin",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+          "url": "https://www.nasdaq.com/market-activity/stocks/intc",
+          "http_status": null
+        }
+      ],
+      "usage": {
+        "api_attempts": 1,
+        "errors": {},
+        "known_inputs": 12943,
+        "known_outputs": 454,
+        "calls_without_full_report": 0,
+        "web_search_calls_reported": 2,
+        "receipts": [
+          {
+            "operation": "find_official_disclosures",
+            "state": "succeeded",
+            "error_kind": null,
+            "input_tokens": 12943,
+            "output_tokens": 454,
+            "input_basis": "reported",
+            "output_basis": "reported",
+            "web_search_calls": 2
+          }
+        ]
+      },
+      "progress": {
+        "task": "intc-ann",
+        "end_utc": "2026-12-08T03:53:05.5297417Z",
+        "exit_code": 0,
+        "provider_block": null
+      }
+    },
+    {
+      "task": "low-ann",
+      "ticker": "LOW",
+      "target_count": 1,
+      "targets": [
+        {
+          "id": "low-div-2026-10-21",
+          "dates": {
+            "announcement_date": "2026-08-28",
+            "payment_date": "2026-11-04",
+            "record_date": "2026-10-21"
+          },
+          "url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-declares-cash-dividend-08-28-26"
+        }
+      ],
+      "matched_count": 0,
+      "matched": {},
+      "selected_docs": [],
+      "wall_seconds": 90.37,
+      "completed": true,
+      "case_states": {
+        "needs_evidence": 1
+      },
+      "model_configuration": "ready",
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "60667",
+        "complete": false,
+        "filings_attempted": 0,
+        "identity_sha256": "0f649cf308862d72aa78072ebbb401875a22c333780d7d4c6b6786088a0e36ef",
+        "identity_source": "registered_cohort",
+        "matching_filings": 0,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2016-05-27",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 0,
+          "filing_indexes_read": 0,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "ir": {
+        "archive_pages": [
+          {
+            "sha256": "26e27ecba43dcc061a791ce58ec9cbcde806cc563d1347ff9289ba7e0244fb37",
+            "url": "https://corporate.lowes.com/investors/news-events/financial-press-releases"
+          },
+          {
+            "sha256": "02553b756bf859b14b47d5bf710cf07c114a7d5330418a6ba38264a27cc88ad7",
+            "url": "https://corporate.lowes.com/investors/news-events/financial-press-releases?page=1"
+          }
+        ],
+        "archive_stop": "page_budget",
+        "budget_limited": true,
+        "candidate_links": 50,
+        "complete": false,
+        "dated_articles": [
+          {
+            "basis": "publisher dateline",
+            "in_window": false,
+            "published": "2026-05-29",
+            "sha256": "673a23d04e525bc241cbb3e5326faf775d268a6bf8149a9b7c7c650ef0b92e5f",
+            "url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-announces-increase-quarterly-cash-dividend-125-share-05-29-26"
+          },
+          {
+            "basis": "publisher dateline",
+            "in_window": false,
+            "published": "2026-11-13",
+            "sha256": "9147b6d1344cb946933ac5af38d552fd2b55761669c17703b6735a65e7322475",
+            "url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-declares-cash-dividend"
+          },
+          {
+            "basis": "publisher dateline",
+            "in_window": false,
+            "published": "2026-03-19",
+            "sha256": "a84428d061733c1b3154c1fd69820ff867988211d6ca08e42fe76e4e319059c4",
+            "url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-declares-cash-dividend-03-19-26"
+          }
+        ],
+        "links_attempted": 3,
+        "next_page": "https://corporate.lowes.com/investors/news-events/financial-press-releases?page=2",
+        "ranked_links": 54,
+        "same_host_links": 52,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "examined"
+      },
+      "non_ok_attempts": [
+        {
+          "step": "research_search_index",
+          "outcome": "TIMEOUT",
+          "detail": "timeout",
+          "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=LOWES+COMPANIES+quarterly+results+domainis%3Awww.nasdaq.com&mode=ArtList&format=json&maxrecords=15&startdatetime=20260828040000&enddatetime=20260829035959&sort=DateDesc",
+          "http_status": null
+        },
+        {
+          "step": "search_publisher_archive",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+          "url": "https://www.nasdaq.com/market-activity/stocks/low/press-releases",
+          "http_status": null
+        }
+      ],
+      "usage": {
+        "api_attempts": 1,
+        "errors": {},
+        "known_inputs": 12728,
+        "known_outputs": 383,
+        "calls_without_full_report": 0,
+        "web_search_calls_reported": 2,
+        "receipts": [
+          {
+            "operation": "choose_next_tool",
+            "state": "suppressed",
+            "error_kind": "shared_budget_exhausted",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "input_basis": null,
+            "output_basis": null,
+            "web_search_calls": 0
+          },
+          {
+            "operation": "find_official_disclosures",
+            "state": "succeeded",
+            "error_kind": null,
+            "input_tokens": 12728,
+            "output_tokens": 383,
+            "input_basis": "reported",
+            "output_basis": "reported",
+            "web_search_calls": 2
+          }
+        ]
+      },
+      "progress": {
+        "task": "low-ann",
+        "end_utc": "2026-12-08T03:54:37.1410034Z",
+        "exit_code": 0,
+        "provider_block": null
+      }
+    },
+    {
+      "task": "wdc-ann",
+      "ticker": "WDC",
+      "target_count": 1,
+      "targets": [
+        {
+          "id": "wdc-div-2026-12-04",
+          "dates": {
+            "announcement_date": "2026-10-21",
+            "payment_date": "2026-12-17",
+            "record_date": "2026-12-04"
+          },
+          "url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026066933/wdc-20261002.htm"
+        }
+      ],
+      "matched_count": 1,
+      "matched": {
+        "wdc-div-2026-12-04": [
+          {
+            "origin": "rule_events",
+            "url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/a4ex991-pressreleaseq127.htm",
+            "state": "human_review_required"
+          },
+          {
+            "origin": "model_events",
+            "url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/a4ex991-pressreleaseq127.htm",
+            "state": "human_review_required"
+          }
+        ]
+      },
+      "selected_docs": [
+        "https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/a4ex991-pressreleaseq127.htm"
+      ],
+      "wall_seconds": 86.72,
+      "completed": true,
+      "case_states": {
+        "human_review_required": 1
+      },
+      "model_configuration": "ready",
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "106040",
+        "complete": false,
+        "filings_attempted": 1,
+        "identity_sha256": "fd804070ff55cfc6051e3b23d8c6913942b4d3ec7d78dcd68c1b410b2cb3ef95",
+        "identity_source": "registered_cohort",
+        "matching_filings": 1,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2019-03-08",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 2,
+          "filing_indexes_read": 1,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "ir": {
+        "archive_pages": [],
+        "archive_stop": "page_unavailable",
+        "complete": false,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "home_unavailable",
+        "unavailable_page": "https://investor.wdc.com/investor-relations",
+        "unavailable_reason": "robots: robots.txt returned 401/403; whole host off limits"
+      },
+      "non_ok_attempts": [
+        {
+          "step": "official_ir_home",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt returned 401/403; whole host off limits",
+          "url": "https://investor.wdc.com/investor-relations",
+          "http_status": null
+        },
+        {
+          "step": "research_confirm_issuer_origin",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+          "url": "https://www.nasdaq.com/market-activity/stocks/wdc",
+          "http_status": null
+        },
+        {
+          "step": "research_search_index",
+          "outcome": "TIMEOUT",
+          "detail": "timeout",
+          "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=dividend+currency+per+share+2026+domainis%3Awww.westerndigital.com&mode=ArtList&format=json&maxrecords=15&startdatetime=20261022040000&enddatetime=20261023035959&sort=DateDesc",
+          "http_status": null
+        }
+      ],
+      "usage": {
+        "api_attempts": 2,
+        "errors": {},
+        "known_inputs": 13217,
+        "known_outputs": 527,
+        "calls_without_full_report": 0,
+        "web_search_calls_reported": 2,
+        "receipts": [
+          {
+            "operation": "5121a73ff702453a8525cd188515ddb2",
+            "state": "succeeded",
+            "error_kind": null,
+            "input_tokens": 265,
+            "output_tokens": 26,
+            "input_basis": "reported",
+            "output_basis": "reported",
+            "web_search_calls": 0
+          },
+          {
+            "operation": "find_official_disclosures",
+            "state": "suppressed",
+            "error_kind": "shared_budget_exhausted",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "input_basis": null,
+            "output_basis": null,
+            "web_search_calls": 0
+          },
+          {
+            "operation": "choose_next_tool",
+            "state": "suppressed",
+            "error_kind": "shared_budget_exhausted",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "input_basis": null,
+            "output_basis": null,
+            "web_search_calls": 0
+          },
+          {
+            "operation": "find_official_disclosures",
+            "state": "succeeded",
+            "error_kind": null,
+            "input_tokens": 12952,
+            "output_tokens": 501,
+            "input_basis": "reported",
+            "output_basis": "reported",
+            "web_search_calls": 2
+          }
+        ]
+      },
+      "progress": {
+        "task": "wdc-ann",
+        "end_utc": "2026-12-08T03:56:05.0723726Z",
+        "exit_code": 0,
+        "provider_block": null
+      }
+    },
+    {
+      "task": "dis-ann",
+      "ticker": "DIS",
+      "target_count": 2,
+      "targets": [
+        {
+          "id": "dis-div-2026-12-16",
+          "dates": {
+            "announcement_date": "2026-11-17",
+            "payment_date": "2027-01-22",
+            "record_date": "2026-12-16"
+          },
+          "url": "https://investors.thewaltdisneycompany.com/news/news-details/2026/The-Walt-Disney-Company-Declares-Cash-Dividend-of-2-00-Per-Share/default.aspx"
+        },
+        {
+          "id": "dis-div-2027-06-11",
+          "dates": {
+            "announcement_date": "2026-11-17",
+            "payment_date": "2027-07-13",
+            "record_date": "2027-06-11"
+          },
+          "url": "https://investors.thewaltdisneycompany.com/news/news-details/2026/The-Walt-Disney-Company-Declares-Cash-Dividend-of-2-00-Per-Share/default.aspx"
+        }
+      ],
+      "matched_count": 0,
+      "matched": {},
+      "selected_docs": [
+        "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000065/fy2026_q4xerxex991.htm"
+      ],
+      "wall_seconds": 79.88,
+      "completed": true,
+      "case_states": {
+        "human_review_required": 1
+      },
+      "model_configuration": "ready",
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "1744489",
+        "complete": false,
+        "filings_attempted": 2,
+        "identity_sha256": "63ff553842ad876480af2b3c2088343a5c275a43b4cab4332e1c24a557e956da",
+        "identity_source": "registered_cohort",
+        "matching_filings": 2,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2020-04-02",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 4,
+          "filing_indexes_read": 2,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "ir": {
+        "archive_pages": [
+          {
+            "sha256": "2a6eb124eb671fc6773b966333e8a2d64b3922caf1c434c6009adf816ef04695",
+            "url": "https://thewaltdisneycompany.com/press-releases/"
+          }
+        ],
+        "archive_stop": "page_unavailable",
+        "budget_limited": false,
+        "candidate_links": 0,
+        "complete": false,
+        "dated_articles": [],
+        "links_attempted": 0,
+        "ranked_links": 16,
+        "same_host_links": 14,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "examined",
+        "unavailable_page": "https://thewaltdisneycompany.com/press-releases/page/2/",
+        "unavailable_reason": "not found",
+        "zero_links_reason": "all_dated_links_outside_window"
+      },
+      "non_ok_attempts": [
+        {
+          "step": "official_ir_archive_page",
+          "outcome": "NOT_FOUND",
+          "detail": "not found",
+          "url": "https://thewaltdisneycompany.com/press-releases/page/2/",
+          "http_status": 404
+        },
+        {
+          "step": "research_search_site",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "path disallowed by robots.txt",
+          "url": "https://thewaltdisneycompany.com/?s=dividend+record+date+payment+2026",
+          "http_status": null
+        },
+        {
+          "step": "research_search_index",
+          "outcome": "TIMEOUT",
+          "detail": "timeout",
+          "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=dividend+record+date+payment+per+share+2026+domainis%3Athewaltdisneycompany.com&mode=ArtList&format=json&maxrecords=15&startdatetime=20261117050000&enddatetime=20261118045959&sort=DateDesc",
+          "http_status": null
+        },
+        {
+          "step": "research_search_site",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "path disallowed by robots.txt",
+          "url": "https://thewaltdisneycompany.com/?s=dividend",
+          "http_status": null
+        },
+        {
+          "step": "research_search_index",
+          "outcome": "TIMEOUT",
+          "detail": "shared host failure: timeout",
+          "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=dividend+domainis%3Athewaltdisneycompany.com&mode=ArtList&format=json&maxrecords=15&startdatetime=20261117050000&enddatetime=20261118045959&sort=DateDesc",
+          "http_status": null
+        },
+        {
+          "step": "research_search_site",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "path disallowed by robots.txt",
+          "url": "https://thewaltdisneycompany.com/?s=quarterly+results",
+          "http_status": null
+        },
+        {
+          "step": "research_search_feed",
+          "outcome": "TIMEOUT",
+          "detail": "timeout",
+          "url": "https://thewaltdisneycompany.com/company/feed/",
+          "http_status": null
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "TIMEOUT",
+          "detail": "shared host failure: timeout",
+          "url": "https://thewaltdisneycompany.com/news/golden-globe-award-nominations-2026/",
+          "http_status": null
+        }
+      ],
+      "usage": {
+        "api_attempts": 2,
+        "errors": {},
+        "known_inputs": 1102,
+        "known_outputs": 348,
+        "calls_without_full_report": 0,
+        "web_search_calls_reported": 0,
+        "receipts": [
+          {
+            "operation": "choose_next_tool",
+            "state": "suppressed",
+            "error_kind": "shared_budget_exhausted",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "input_basis": null,
+            "output_basis": null,
+            "web_search_calls": 0
+          },
+          {
+            "operation": "51ccc55f200f472c8658775bf0a4736c",
+            "state": "succeeded",
+            "error_kind": null,
+            "input_tokens": 281,
+            "output_tokens": 76,
+            "input_basis": "reported",
+            "output_basis": "reported",
+            "web_search_calls": 0
+          },
+          {
+            "operation": "inspect_declaration_context",
+            "state": "succeeded",
+            "error_kind": null,
+            "input_tokens": 821,
+            "output_tokens": 272,
+            "input_basis": "reported",
+            "output_basis": "reported",
+            "web_search_calls": 0
+          }
+        ]
+      },
+      "progress": {
+        "task": "dis-ann",
+        "end_utc": "2026-12-08T03:57:26.1068875Z",
+        "exit_code": 0,
+        "provider_block": null
+      }
+    },
+    {
+      "task": "low-pay",
+      "ticker": "LOW",
+      "target_count": 1,
+      "targets": [
+        {
+          "id": "low-div-2026-10-21",
+          "dates": {
+            "announcement_date": "2026-08-28",
+            "payment_date": "2026-11-04",
+            "record_date": "2026-10-21"
+          },
+          "url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-declares-cash-dividend-08-28-26"
+        }
+      ],
+      "matched_count": 0,
+      "matched": {},
+      "selected_docs": [],
+      "wall_seconds": 88.55,
+      "completed": true,
+      "case_states": {
+        "needs_evidence": 1
+      },
+      "model_configuration": "ready",
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "60667",
+        "complete": false,
+        "filings_attempted": 2,
+        "identity_sha256": "0f649cf308862d72aa78072ebbb401875a22c333780d7d4c6b6786088a0e36ef",
+        "identity_source": "registered_cohort",
+        "matching_filings": 2,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2016-05-27",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 3,
+          "filing_indexes_read": 2,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "ir": {
+        "archive_pages": [
+          {
+            "sha256": "26e27ecba43dcc061a791ce58ec9cbcde806cc563d1347ff9289ba7e0244fb37",
+            "url": "https://corporate.lowes.com/investors/news-events/financial-press-releases"
+          },
+          {
+            "sha256": "02553b756bf859b14b47d5bf710cf07c114a7d5330418a6ba38264a27cc88ad7",
+            "url": "https://corporate.lowes.com/investors/news-events/financial-press-releases?page=1"
+          }
+        ],
+        "archive_stop": "page_budget",
+        "budget_limited": true,
+        "candidate_links": 51,
+        "complete": false,
+        "dated_articles": [
+          {
+            "basis": "publisher dateline",
+            "in_window": false,
+            "published": "2026-05-29",
+            "sha256": "219f7710754a33853e1906837d4f467acf9fbf7260382dd7c07e267c445bb00e",
+            "url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-announces-increase-quarterly-cash-dividend-125-share-05-29-26"
+          },
+          {
+            "basis": "publisher dateline",
+            "in_window": false,
+            "published": "2026-11-13",
+            "sha256": "4569e308a0070f9088b889d187c9ad465eaccd402b2f6ab762ef3817d71ffdf5",
+            "url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-declares-cash-dividend"
+          }
+        ],
+        "links_attempted": 3,
+        "next_page": "https://corporate.lowes.com/investors/news-events/financial-press-releases?page=2",
+        "ranked_links": 54,
+        "same_host_links": 52,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "examined",
+        "unresolved_articles": [
+          {
+            "reason": "binary_unhandled",
+            "sha256": "6712e84a2dcd07d33b16ca61cf95682281986ec20689ce1ba4f2dfb227d7cf27",
+            "url": "https://corporate.lowes.com/sites/lowes-corp/files/2026-09/2026-09-08-lowes-to-participate-in-gs-conference.pdf"
+          }
+        ]
+      },
+      "non_ok_attempts": [
+        {
+          "step": "research_search_index",
+          "outcome": "TIMEOUT",
+          "detail": "timeout",
+          "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=LOWES+COMPANIES+quarterly+results+domainis%3Awww.nasdaq.com&mode=ArtList&format=json&maxrecords=15&startdatetime=20260708040000&enddatetime=20261105045959&sort=DateDesc",
+          "http_status": null
+        },
+        {
+          "step": "search_publisher_archive",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+          "url": "https://www.nasdaq.com/market-activity/stocks/low/press-releases",
+          "http_status": null
+        }
+      ],
+      "usage": {
+        "api_attempts": 1,
+        "errors": {},
+        "known_inputs": 13051,
+        "known_outputs": 404,
+        "calls_without_full_report": 0,
+        "web_search_calls_reported": 2,
+        "receipts": [
+          {
+            "operation": "find_official_disclosures",
+            "state": "succeeded",
+            "error_kind": null,
+            "input_tokens": 13051,
+            "output_tokens": 404,
+            "input_basis": "reported",
+            "output_basis": "reported",
+            "web_search_calls": 2
+          },
+          {
+            "operation": "choose_next_tool",
+            "state": "suppressed",
+            "error_kind": "shared_budget_exhausted",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "input_basis": null,
+            "output_basis": null,
+            "web_search_calls": 0
+          }
+        ]
+      },
+      "progress": {
+        "task": "low-pay",
+        "end_utc": "2026-12-08T03:58:55.8752331Z",
+        "exit_code": 0,
+        "provider_block": null
+      }
+    }
+  ],
+  "usage_totals": {
+    "api_attempts": 11,
+    "known_inputs": 80134,
+    "known_outputs": 3234,
+    "calls_without_full_report": 0,
+    "web_search_calls_reported": 12
+  }
+}

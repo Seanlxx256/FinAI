@@ -1,0 +1,484 @@
+{
+  "audit": {
+    "entries": [
+      {
+        "action": "batch_initialized",
+        "actor": "rule",
+        "at": "2026-12-08T05:42:36.741320+00:00",
+        "config_sha256": "43d6613c4970113ea9868477edfa44142dcbc25c8b71ab69bc4e030d9f8328f4",
+        "entry_hash": "8a666c07f2b9b81e3976a4b1def70a00a8cd98706de69cef1664b6ed2fd9460b",
+        "manifest_seed_count": 1,
+        "network_allowed": true,
+        "previous_hash": "",
+        "real_model_allowed": true,
+        "seeds_sha256": "076c14a33a2373723b89ac6992935295aa1201735dd0acf10f09c61293acf64c",
+        "seq": 1,
+        "universe": [
+          "USB"
+        ],
+        "versions": [
+          "us-batch-6",
+          "content-parse-3",
+          "chunk-select-3",
+          "ai-reference-prompt-6",
+          "ai-reference-1"
+        ]
+      },
+      {
+        "action": "slice_started",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:42:36.754816+00:00",
+        "entry_hash": "d6c2923240e41171009bf03d619f35141f3e64f43d684529dd6cb95d13b04ff4",
+        "max_jobs": 11,
+        "max_model_calls": 6,
+        "max_model_tokens": 48000,
+        "max_seconds": 300,
+        "previous_hash": "8a666c07f2b9b81e3976a4b1def70a00a8cd98706de69cef1664b6ed2fd9460b",
+        "retry_snapshots": false,
+        "seq": 2
+      },
+      {
+        "action": "discovery_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T05:42:36.764867+00:00",
+        "attempts": [
+          {
+            "detail": "",
+            "elapsed_ms": 2358,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 1,
+            "source_type": "REGULATOR",
+            "step": "sec_submissions",
+            "url": "https://data.sec.gov/submissions/CIK0000036104.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 2630,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 2,
+            "source_type": "ISSUER",
+            "step": "official_ir_home",
+            "url": "https://ir.usbank.com/news-events/news/default.aspx"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 9822,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 3,
+            "source_type": "ISSUER",
+            "step": "official_ir_announcement",
+            "url": "https://ir.usbank.com/shareholder-information/dividends/default.aspx"
+          },
+          {
+            "detail": "http 301 same-origin location https://ir.usbank.com/news-events/news/default.aspx",
+            "elapsed_ms": 9541,
+            "from_cache": false,
+            "http_status": 301,
+            "outcome": "HTTP_ERROR",
+            "route_version": "independent-us-discovery",
+            "seq": 4,
+            "source_type": "ISSUER",
+            "step": "official_ir_announcement",
+            "url": "https://ir.usbank.com/news-events/admin/default.aspx?LanguageId="
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 10640,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 5,
+            "source_type": "ISSUER",
+            "step": "official_ir_announcement",
+            "url": "https://ir.usbank.com/news-events/webcasts-presentations/default.aspx"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 9410,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 6,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://ir.usbank.com/shareholder-information/investor-faqs/default.aspx"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 9931,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 7,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://ir.usbank.com/financials/quarterly-results/default.aspx"
+          },
+          {
+            "detail": "not found",
+            "elapsed_ms": 9562,
+            "from_cache": false,
+            "http_status": 404,
+            "outcome": "NOT_FOUND",
+            "route_version": "independent-us-discovery",
+            "seq": 8,
+            "source_type": "ISSUER",
+            "step": "research_search_sitemap",
+            "url": "https://ir.usbank.com/sitemap.xml"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+            "elapsed_ms": 15629,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 9,
+            "source_type": "VENDOR",
+            "step": "search_publisher_archive",
+            "url": "https://www.nasdaq.com/market-activity/stocks/usb/press-releases"
+          }
+        ],
+        "candidate_links": [],
+        "entry_hash": "adf77ca27d2de0b01239cbe48100e3a7bfd1e739953761043628f1d06db37bf8",
+        "previous_hash": "d6c2923240e41171009bf03d619f35141f3e64f43d684529dd6cb95d13b04ff4",
+        "rejected": [],
+        "seq": 3,
+        "summary": {
+          "attempt_counts": {
+            "HTTP_ERROR": 1,
+            "NOT_FOUND": 1,
+            "OK": 6,
+            "ROBOTS_DISALLOWED": 1
+          },
+          "candidate_links": 0,
+          "coverage_gaps": [
+            "unresolved_discovery_leads",
+            "source_attempt_incomplete"
+          ],
+          "discovery_outcome": "source_gap",
+          "documents_available": 2,
+          "ir": {
+            "archive_pages": [
+              {
+                "sha256": "2d109f18b94cfa6685f6b9af916efd0d35fe3f006d62347d35999eae6b3937ab",
+                "url": "https://ir.usbank.com/news-events/news/default.aspx"
+              }
+            ],
+            "archive_stop": "no_next_link",
+            "budget_limited": false,
+            "candidate_links": 3,
+            "complete": false,
+            "dated_articles": [],
+            "links_attempted": 3,
+            "ranked_links": 4,
+            "same_host_links": 3,
+            "scope": "configured issuer archive and same-host articles",
+            "status": "examined",
+            "unresolved_articles": [
+              {
+                "reason": "http 301 same-origin location https://ir.usbank.com/news-events/news/default.aspx",
+                "sha256": "",
+                "url": "https://ir.usbank.com/news-events/admin/default.aspx?LanguageId="
+              }
+            ]
+          },
+          "origin": "manifest",
+          "rejected_links": 0,
+          "research_agent": {
+            "actions": 5,
+            "actions_by_type": {
+              "navigate": 5
+            },
+            "added_candidates": 0,
+            "audit_head": "1195d6bdc3bec60369f5842311e6015ca209e6882d9a648878e54b2f1ab30384",
+            "authority": "research_only",
+            "case_id": "29a9fcb90cd674c2a8c58e26ad54c02f1d732a735c7a2121286e33e92995409a",
+            "continuation": {
+              "blocked_hosts": [
+                "www.nasdaq.com"
+              ],
+              "frontier": [],
+              "state": "waiting_sources"
+            },
+            "coverage_complete": false,
+            "initial_candidates": 0,
+            "model_selections": 1,
+            "planner_calls": 1,
+            "planner_reported_tokens": {
+              "input": 460,
+              "output": 20
+            },
+            "remaining_evidence_need": null,
+            "rounds": 1,
+            "stop": "no_new_permitted_leads"
+          },
+          "review_leads": [],
+          "sec": {
+            "archive_page_gaps": [],
+            "archive_page_limit_reached": false,
+            "archive_pages_selected": 0,
+            "budget_limited": false,
+            "cik": "36104",
+            "complete": false,
+            "filings_attempted": 0,
+            "identity_sha256": "27e9b23e951278997e6016151bec649ed50da36dcd9cce27198271aa8bcd1366",
+            "identity_source": "registered_cohort",
+            "matching_filings": 0,
+            "max_documents_per_filing": 2,
+            "older_index_not_examined": true,
+            "recent_list_oldest": "2023-01-27",
+            "retrieval": {
+              "document_access_failures": {},
+              "documents_read": 0,
+              "filing_indexes_read": 0,
+              "filing_indexes_unavailable": 0,
+              "unselected_filings": 0
+            },
+            "scope": "EDGAR recent current reports and selected exhibits",
+            "start_precedes_recent": false,
+            "status": "examined"
+          },
+          "source_confirmation": {
+            "checks": [],
+            "unresolved_leads": [
+              {
+                "label": "U.S. Bancorp Announces Quarterly Dividends - AOL",
+                "search_rank": 1,
+                "url": "https://www.aol.com/articles/u-bancorp-announces-quarterly-dividends-215500000.html"
+              },
+              {
+                "label": "",
+                "search_rank": 3,
+                "url": "https://finance.yahoo.com/markets/stocks/articles/u-bancorp-announces-quarterly-dividends-215500617.html"
+              },
+              {
+                "label": "",
+                "search_rank": 10,
+                "url": "https://odessa.newsnetmedia.com/story/423360/u-s-bancorp-announces-quarterly-dividends/"
+              },
+              {
+                "label": "",
+                "search_rank": 13,
+                "url": "https://www.streetinsider.com/Dividend%2BHike/U.S.%2BBancorp%2B%28USB%29%2BRaises%2BQuarterly%2BDividend%2B3.8%25%2Bto%2B%240.54%3B%2B3.5%25%2BYield/27037735.html"
+              }
+            ]
+          },
+          "ticker": "USB"
+        },
+        "ticker": "USB"
+      },
+      {
+        "action": "slice_stopped",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:42:36.769892+00:00",
+        "elapsed_ms": 22,
+        "entry_hash": "ebbfc7dcc531a9a45121c1c7cd666a67e52590efb374507514a95f68941f4da5",
+        "jobs_completed": {
+          "discovery": 1
+        },
+        "parse_cache": {
+          "hits": 0,
+          "misses": 0
+        },
+        "previous_hash": "adf77ca27d2de0b01239cbe48100e3a7bfd1e739953761043628f1d06db37bf8",
+        "seq": 4,
+        "stop_reason": "idle"
+      }
+    ],
+    "head": "ebbfc7dcc531a9a45121c1c7cd666a67e52590efb374507514a95f68941f4da5",
+    "status": "verified"
+  },
+  "config": {
+    "caches": [
+      "E:\\work\\_UBS\\combined-ca\\runs\\ca-dividend-full-20261208-132555\\ann-usb-2026-09-08\\snapshots"
+    ],
+    "discovery_limits": {
+      "max_archive_pages": 4,
+      "max_docs": 3,
+      "max_filings": 10,
+      "max_ir_links": 5,
+      "max_ir_pages": 3
+    },
+    "end": "2026-09-08",
+    "implementation_sha256": "f736ef0fb9579daac28c7ffd41b565fa79b86d7ea2a38c224fbb93af83393894",
+    "live_model_id": "gpt-6.1-sol",
+    "registry": {
+      "USB": {
+        "ir_home": "https://ir.usbank.com/news-events/news/default.aspx"
+      }
+    },
+    "simulate_model": false,
+    "start": "2026-09-08",
+    "versions": [
+      "us-batch-6",
+      "content-parse-3",
+      "chunk-select-3",
+      "ai-reference-prompt-6",
+      "ai-reference-1"
+    ]
+  },
+  "coverage": [
+    {
+      "attempt_counts": {
+        "HTTP_ERROR": 1,
+        "NOT_FOUND": 1,
+        "OK": 6,
+        "ROBOTS_DISALLOWED": 1
+      },
+      "candidate_links": 0,
+      "coverage_gaps": [
+        "unresolved_discovery_leads",
+        "source_attempt_incomplete"
+      ],
+      "discovery_outcome": "source_gap",
+      "documents_available": 2,
+      "elapsed_ms": 1,
+      "ir": {
+        "archive_pages": [
+          {
+            "sha256": "2d109f18b94cfa6685f6b9af916efd0d35fe3f006d62347d35999eae6b3937ab",
+            "url": "https://ir.usbank.com/news-events/news/default.aspx"
+          }
+        ],
+        "archive_stop": "no_next_link",
+        "budget_limited": false,
+        "candidate_links": 3,
+        "complete": false,
+        "dated_articles": [],
+        "links_attempted": 3,
+        "ranked_links": 4,
+        "same_host_links": 3,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "examined",
+        "unresolved_articles": [
+          {
+            "reason": "http 301 same-origin location https://ir.usbank.com/news-events/news/default.aspx",
+            "sha256": "",
+            "url": "https://ir.usbank.com/news-events/admin/default.aspx?LanguageId="
+          }
+        ]
+      },
+      "origin": "manifest",
+      "rejected_links": 0,
+      "research_agent": {
+        "actions": 5,
+        "actions_by_type": {
+          "navigate": 5
+        },
+        "added_candidates": 0,
+        "audit_head": "1195d6bdc3bec60369f5842311e6015ca209e6882d9a648878e54b2f1ab30384",
+        "authority": "research_only",
+        "case_id": "29a9fcb90cd674c2a8c58e26ad54c02f1d732a735c7a2121286e33e92995409a",
+        "continuation": {
+          "blocked_hosts": [
+            "www.nasdaq.com"
+          ],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 0,
+        "model_selections": 1,
+        "planner_calls": 1,
+        "planner_reported_tokens": {
+          "input": 460,
+          "output": 20
+        },
+        "remaining_evidence_need": null,
+        "rounds": 1,
+        "stop": "no_new_permitted_leads"
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "36104",
+        "complete": false,
+        "filings_attempted": 0,
+        "identity_sha256": "27e9b23e951278997e6016151bec649ed50da36dcd9cce27198271aa8bcd1366",
+        "identity_source": "registered_cohort",
+        "matching_filings": 0,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2023-01-27",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 0,
+          "filing_indexes_read": 0,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "source_confirmation": {
+        "checks": [],
+        "unresolved_leads": [
+          {
+            "label": "U.S. Bancorp Announces Quarterly Dividends - AOL",
+            "search_rank": 1,
+            "url": "https://www.aol.com/articles/u-bancorp-announces-quarterly-dividends-215500000.html"
+          },
+          {
+            "label": "",
+            "search_rank": 3,
+            "url": "https://finance.yahoo.com/markets/stocks/articles/u-bancorp-announces-quarterly-dividends-215500617.html"
+          },
+          {
+            "label": "",
+            "search_rank": 10,
+            "url": "https://odessa.newsnetmedia.com/story/423360/u-s-bancorp-announces-quarterly-dividends/"
+          },
+          {
+            "label": "",
+            "search_rank": 13,
+            "url": "https://www.streetinsider.com/Dividend%2BHike/U.S.%2BBancorp%2B%28USB%29%2BRaises%2BQuarterly%2BDividend%2B3.8%25%2Bto%2B%240.54%3B%2B3.5%25%2BYield/27037735.html"
+          }
+        ]
+      },
+      "ticker": "USB"
+    }
+  ],
+  "documents": [],
+  "mode": "pinned_sources_live_model",
+  "model": [],
+  "real_model_calls": 0,
+  "summary": {
+    "discovery_outcomes": {
+      "source_gap": 1
+    },
+    "document_jobs": {},
+    "model_budget": {
+      "reserved_or_spent_calls": 0,
+      "reserved_or_spent_tokens": 0,
+      "total_calls": 6,
+      "total_tokens": 48000
+    },
+    "model_jobs": {},
+    "model_routes": {},
+    "occurrences": 0,
+    "reported_usage": {},
+    "sec_status": {
+      "examined": 1
+    },
+    "securities": 1,
+    "simulated_usage": {},
+    "uncertain_model_jobs": 0
+  }
+}

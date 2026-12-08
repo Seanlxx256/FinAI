@@ -1,0 +1,1915 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+<!-- begin spin_special_output(head_start) -->
+<style type="text/css" wd_script_id="template teaser_list:newsfeed_releases:system style" nonce="MjYzOTU5OTNhMWU1YzdmMDgwODMwNTZjZTMzYTlhZDA4MGQ4NmNmMg==">
+.wd_newsfeed_releases-teaser .wd_date {
+	font-weight: bold;
+}
+.wd_newsfeed_releases-teaser .wd_title {
+	font-weight: bold;
+}
+.wd_newsfeed_releases-teaser .subscribe_link {
+	margin-bottom: 1em;
+}
+.wd_newsfeed_releases-teaser span.wd_subscribe_email-icon {  
+	font-size: 1.2em; 
+}</style>
+<style type="text/css" wd_script_id="featureboxes_style" nonce="MjYzOTU5OTNhMWU1YzdmMDgwODMwNTZjZTMzYTlhZDA4MGQ4NmNmMg==">
+		.wd_featurebox_icon {
+			display: inline;
+		}
+		.wd_featurebox_icon img {
+			vertical-align: middle;
+		}
+		div.wd_featurebox_group div.wd_tabs_wrapper {
+			border: none;
+			border-bottom: 1px solid #E1E1E1;
+			padding: 0 0 5px 0;
+		}
+		div.wd_featurebox_group div.wd_featurebox {
+			border: none;
+			padding: 8px 0 0 0;
+		}
+		div.wd_featurebox_group li.wd_tab {
+			float: none;
+			color: #666666;
+		}
+		div.wd_featurebox_group li.wd_tab-active {
+			border: none;
+			background-color: transparent;
+			color: #000000;
+			font-weight: bold;
+		}
+		div.wd_featurebox_group li.wd_tab-inactive {
+			cursor: auto;
+		}
+	</style>
+<link href="css/froala_style.min.css" type="text/css" rel="stylesheet" wd_script_id="froala_style.min.css">
+<style type="text/css" wd_script_id="item_search_form_style" nonce="MjYzOTU5OTNhMWU1YzdmMDgwODMwNTZjZTMzYTlhZDA4MGQ4NmNmMg==">
+		.wd_item_search_form_container .wd_search_form_basic {
+			display: inline-block;
+		}
+		.wd_search_basic_fields {
+			display: inline-block;
+			background-color: #f1f1f1;
+			border: 1px solid #d3d3d3;
+			padding: 3px;
+			vertical-align: middle;
+		}
+		.wd_search_basic_fields > * {
+			vertical-align: middle;
+		}
+		.wd_item_search_form_container .wd_input_datepicker {
+			margin-right: 2px;
+		}
+		.wd_search_button {
+			color: #999999;
+		}
+		.wd_search_button.wd_highlight {
+			color: #000000;
+		}
+		.wd_search_advanced_link,
+		.wd_search_titles_only,
+		.wd_checkbox {
+			white-space: nowrap;
+		}
+		</style>
+<script type="text/javascript" src="js/jquery-webdriver.js" wd_script_id="jquery-webdriver.js" nonce="MjYzOTU5OTNhMWU1YzdmMDgwODMwNTZjZTMzYTlhZDA4MGQ4NmNmMg=="></script>
+<script type="text/javascript" src="js/webdriver.js" wd_script_id="webdriver.js" nonce="MjYzOTU5OTNhMWU1YzdmMDgwODMwNTZjZTMzYTlhZDA4MGQ4NmNmMg=="></script>
+<script type="text/javascript" wd_script_id="item_search_form_script" nonce="MjYzOTU5OTNhMWU1YzdmMDgwODMwNTZjZTMzYTlhZDA4MGQ4NmNmMg==">
+			function wd_item_search_form_toggle(link, advanced) {
+				var $ = webDriver.jQuery;
+				var $container = $(link).closest(".wd_item_search_form_container");
+				var $basic_form = $container.find(".wd_search_form_basic");
+				var $advanced_form = $container.find(".wd_search_form_advanced");
+				var $target_form = advanced ? $advanced_form : $basic_form;
+
+				var $basic_inputs = $basic_form.find(":input");
+				$basic_inputs.each(function() {
+					var $advanced_input = $advanced_form.find(this.tagName+'[name="'+this.name+'"]');
+					if ($advanced_input.length > 0) {
+						if (advanced)
+							$advanced_input.val($(this).val());
+						else
+							$(this).val($advanced_input.val());
+					}
+				});
+
+				$basic_form.toggle(!advanced);
+				$advanced_form.toggle(advanced);
+
+				var $focus_target = $target_form.find("input[name=\"keywords\"]").filter(":visible:not(:disabled)").first();
+				if ($focus_target.length === 0)
+					$focus_target = $target_form.find(":input").filter(":visible:not(:disabled)").first();
+				var focus_target = $focus_target.length > 0 ? $focus_target.get(0) : null;
+				if (focus_target)
+					setTimeout(function() { focus_target.focus(); }, 0);
+			}
+
+			function wd_item_search_form_highlight(form) {
+				var $btn = $(form).find('input[type="submit"],button[type="submit"]');
+				$btn.addClass("wd_highlight");
+			}
+
+			function wd_item_search_form_submit(form, in_submit) {
+				var $form = $(form);
+
+				var have_url = false;
+				$form.find("select").each(function() {
+					var $select = $(this);
+					
+					if (!$select.val())
+						$select.prop("disabled", "disabled");
+
+					var url = $select.find("option:selected").attr("wd_url");
+					if (url && !have_url) {
+						$form.attr("action", url);
+						$select.prop("disabled", "disabled");
+						$form.find('input[name="s"]').prop("disabled", "disabled");
+						have_url = true;
+					}
+				});
+
+				$form.find("input").each(function() {
+					var $input = $(this);
+					
+					if (!$input.val())
+						$input.prop("disabled", "disabled");
+				});
+
+				if (!in_submit)
+					$form.submit();
+			}
+		</script>
+<link href="css/wd_wcag.css" type="text/css" rel="stylesheet" wd_script_id="wd_wcag.css">
+<script type="text/javascript" src="js/wd_wai_calendar_button.js" wd_script_id="wd_wai_calendar_button.js" nonce="MjYzOTU5OTNhMWU1YzdmMDgwODMwNTZjZTMzYTlhZDA4MGQ4NmNmMg=="></script>
+<script type="text/javascript" src="js/wd_wai_datepicker.js" wd_script_id="wd_wai_datepicker.js" nonce="MjYzOTU5OTNhMWU1YzdmMDgwODMwNTZjZTMzYTlhZDA4MGQ4NmNmMg=="></script>
+<script type="text/javascript" src="js/wd_wai_datepicker_day.js" wd_script_id="wd_wai_datepicker_day.js" nonce="MjYzOTU5OTNhMWU1YzdmMDgwODMwNTZjZTMzYTlhZDA4MGQ4NmNmMg=="></script>
+<link href="css/wd_wai_datepicker.css" type="text/css" rel="stylesheet" wd_script_id="wd_wai_datepicker.css">
+<script type="text/javascript" wd_script_id="form_wai_dp__scriptnf_start" nonce="MjYzOTU5OTNhMWU1YzdmMDgwODMwNTZjZTMzYTlhZDA4MGQ4NmNmMg==">
+							window.addEventListener("load" , function () {
+								let dp_input = document.getElementById("wd_wai_dp_input_nf_start");
+								let dp_button = document.getElementById("wd_wai_dp_button_nf_start");
+								let dp_dialog = document.getElementById("wd_datepicker_dialog_nf_start"  );
+								let wd_datePicker = new DatePicker(dp_input, dp_button, dp_dialog, "2004-07-08","2026-11-10"  );
+								wd_datePicker.init();
+							});   
+						</script>
+<script type="text/javascript" wd_script_id="form_wai_dp__scriptnf_end" nonce="MjYzOTU5OTNhMWU1YzdmMDgwODMwNTZjZTMzYTlhZDA4MGQ4NmNmMg==">
+							window.addEventListener("load" , function () {
+								let dp_input = document.getElementById("wd_wai_dp_input_nf_end");
+								let dp_button = document.getElementById("wd_wai_dp_button_nf_end");
+								let dp_dialog = document.getElementById("wd_datepicker_dialog_nf_end"  );
+								let wd_datePicker = new DatePicker(dp_input, dp_button, dp_dialog, "2004-07-08","2026-11-10"  );
+								wd_datePicker.init();
+							});   
+						</script>
+<script type="text/javascript" src="js/wd_form.js" wd_script_id="wd_form.js" nonce="MjYzOTU5OTNhMWU1YzdmMDgwODMwNTZjZTMzYTlhZDA4MGQ4NmNmMg=="></script>
+<link href="css/wd_form.css" type="text/css" rel="stylesheet" wd_script_id="wd_form.css">
+<style type="text/css" wd_script_id="template item:newsfeed_releases:system style" nonce="MjYzOTU5OTNhMWU1YzdmMDgwODMwNTZjZTMzYTlhZDA4MGQ4NmNmMg==">
+.wd_item {
+	overflow:auto;
+}
+.wd_item .wd_thumbnail {
+	float: left;
+	margin: 0 5px 5px 0;
+}
+.wd_item .wd_date {
+	text-transform: uppercase;
+	font-weight: bold;
+	font-size: 1.167em;
+	color: #cccccc;
+}
+.wd_item .wd_title {
+	font-weight: bold;
+	font-size: 2em;
+}
+.wd_item .wd_subtitle {
+	font-weight: bold;
+}
+.wd_item .wd_summary p {
+	margin-bottom: 0;
+}
+.wd_asset_type_link_list {
+	display: inline-block;
+	margin: 10px 0 0 0;
+	padding: 2px;
+}
+.wd_item_wrapper {
+	margin-left: 149px;
+}
+.wd_item_wrapper:first-child,
+.wd_layout-masonry .wd_item_wrapper,
+.wd_layout-grid .wd_item_wrapper {
+	margin-left: 0;
+}
+.wd_layout-masonry .wd_item,
+.wd_layout-grid .wd_item {
+	border: 1px solid #e1e1e1;
+	padding: 5px;
+}
+.wd_layout-masonry .wd_thumbnail,
+.wd_layout-grid .wd_thumbnail {
+	float: none;
+	text-align: center;
+	margin: 0 0 5px 0;
+}
+</style>
+<style type="text/css" wd_script_id="template_list_simple_style" nonce="MjYzOTU5OTNhMWU1YzdmMDgwODMwNTZjZTMzYTlhZDA4MGQ4NmNmMg==">
+						ul.wd_layout-simple {
+							padding: 0;
+							margin: 10px 0;
+							list-style: none;
+						}
+					</style>
+<script type="text/javascript" nonce="MjYzOTU5OTNhMWU1YzdmMDgwODMwNTZjZTMzYTlhZDA4MGQ4NmNmMg==">webDriver.push_jQuery();</script>
+<script type="text/javascript" src="js/jquery-ui.js" wd_script_id="jquery-ui.js" nonce="MjYzOTU5OTNhMWU1YzdmMDgwODMwNTZjZTMzYTlhZDA4MGQ4NmNmMg=="></script>
+<script type="text/javascript" src="js/wd_resize.js" wd_script_id="wd_resize.js" nonce="MjYzOTU5OTNhMWU1YzdmMDgwODMwNTZjZTMzYTlhZDA4MGQ4NmNmMg=="></script>
+<link href="css/wd_linkmenu.css" type="text/css" rel="stylesheet" wd_script_id="wd_linkmenu.css">
+<script type="text/javascript" wd_script_id="wd_linkmenu_script" nonce="MjYzOTU5OTNhMWU1YzdmMDgwODMwNTZjZTMzYTlhZDA4MGQ4NmNmMg==">
+(function($, undefined) {
+	webDriver.resizeLinkMenu = function() {
+		$(this).data("wd_linkmenu_element").wd_linkmenu("resize");
+		return false;
+	};
+	
+	var wd_linkmenu = function(element, options) {
+		this.init(element, options);
+	};
+	
+	wd_linkmenu.prototype = {
+		init: function(element, options) {
+			var self = this;
+			
+			this.$element = $(element);
+			this._options = {
+				"class": "",
+				"label": "Menu",
+			};
+			
+			this.options(options);
+			
+			this.$active = this.$orig_active = this.$element.find(".wd_linkmenu-active");
+			var label = this.$active ? this.$active.text() : this._options["label"];
+			
+			this.$header = $("<div>")
+					.addClass("wd_linkmenu-header")
+					.attr("tabindex","0")
+					.data("wd_linkmenu_element", this.$element)
+					.attr("wd_resize", "resizeLinkMenu")
+					.on("click.wd_linkmenu", function(event) {
+						self.toggle();
+						event.preventDefault();
+					})
+					.insertBefore(this.$element)
+			;
+			if (this._options["class"])
+				this.$header.addClass(this._options["class"]);
+			var attr_string = this.$element.attr("wd_linkmenu_header");
+			if (attr_string) {
+				var attrs = JSON.parse(attr_string);
+				for(var name in attrs)
+					this.$header.attr(name, attrs[name]);
+			}
+			this.$label = $("<span>")
+					.addClass("wd_linkmenu-label")
+					.text(label)
+					.appendTo(this.$header);
+			this.$icon = $("<span class=\"wd_linkmenu-icon fa fa-chevron-down\" title=\"Open\"><\/span>")
+					.appendTo(this.$header);
+
+			this.$items = this.$element.children(".wd_linkmenu-item");
+			this.$items
+					.addClass("wd_linkmenu-listitem")
+					.prop("tabIndex", -1)
+			;
+			
+			// Remove any non-items (e.g. unintended text nodes)
+			this.$element.empty();
+			this.$element.append(this.$items);
+
+			this.$element.addClass("wd_linkmenu-list");
+			
+			// TODO: make tabs treat show/hide similar to Load, Resize
+			this.$element.closest("div.wd_assets").bind("wd_assets_show", function() {self.resize();});
+			this.$element.closest("div.wd_tab_content").bind("wd_tab_show", function() {self.resize();});
+
+			this.$element
+					.appendTo($("body"))
+					.hide()
+			;
+			
+			this.need_size = true;
+			this.resize();
+
+			this.$header.on("keydown.wd_linkmenu", function(event) {self.onkeydown(event,false);});
+			this.$header.on("blur.wd_linkmenu", function() {self.onblur();});
+			
+			this.$element.on("keydown.wd_linkmenu", function(event) {self.onkeydown(event,true);});
+			this.$element.on("blur.wd_linkmenu", function() {self.onblur();});
+			this.$element.on("mousemove.wd_linkmenu", function(event) {self.onmousemove(event);});
+			this.$items.not(".wd_disabled").on("click.wd_linkmenu", function() {self.onitemclick(this);})
+		},
+		
+		options: function(options) {
+			if (options) {
+				$.extend(this._options, options);
+			} else {
+				return this._options;
+			}
+		},
+		
+		reload: function(options) {
+			if (options) {
+				this.options(options);
+			}
+			
+			this.reset();
+		},
+
+		reset: function() {
+		},
+
+		onkeydown: function(event, on_item) {
+			var key = event.which || event.keyCode;
+			var used = false;
+			switch (key) {
+				case 13: // Return
+				case 32: // Space
+					if (!on_item) {
+						this.toggle();
+						used = true;
+					}
+					break;
+				case 27: // Escape
+					this.close();
+					used = true;
+					break;
+				case 9: // Tab
+					if (on_item)
+						this.$header[0].focus(); // Move focus back to normal flow
+					break;
+				case 33: // Page Up
+				case 36: // Home
+					if (!on_item)
+						this.open();
+					this.first();
+					used = true;
+					break;
+				case 34: // Page Down
+				case 35: // End
+					if (!on_item)
+						this.open();
+					this.last();
+					used = true;
+					break;
+				case 38: // Up
+				case 37: // Left
+					if (!on_item)
+						this.open();
+					this.prev();
+					used = true;
+					break;
+				case 40: // Down
+				case 39: // Right
+					if (!on_item)
+						this.open();
+					this.next();
+					used = true;
+					break;
+			}
+			
+			if (used) {
+				event.stopImmediatePropagation();
+				event.preventDefault();
+			}
+		},
+
+		onmousemove: function(event) {
+			var $item = $(event.target);
+			if ($item.hasClass("wd_linkmenu-listitem"))
+				this.goto($item);
+		},
+				
+		onitemclick: function(item) {
+			$item = $(item);
+			this.$label.text($item.text());
+			this.$orig_active = this.$active = $item;
+			this.close();
+			this.$header[0].focus();
+		},
+				
+		open: function() {
+			var self = this;
+			$(document).on("mousedown.wd_linkmenu touchstart.wd_linkmenu", function(event) {
+				if ($(event.target).closest(self.$header.add(self.$element)).length == 0)
+					self.close();
+			});
+			
+			this.$header.addClass("wd_linkmenu-active");
+			this.$element
+					.show()
+					.position({my:"left top",at:"left bottom",of:this.$header})
+			;
+			this.goto(this.$active);
+		},
+				
+		close: function() {
+			this.$element.hide();
+			this.set_active(this.$orig_active);
+			this.$header.removeClass("wd_linkmenu-active");
+			
+			$(document).off(".wd_linkmenu");
+		},
+				
+		onblur: function() {
+			if (!this.ignore_blur)
+				this.close();
+			this.ignore_blur = false;
+		},
+				
+		toggle: function() {
+			this.$element.is(":visible") ? this.close() : this.open();
+		},
+				
+		set_active: function($item) {
+			if ($item.length > 0) {
+				if (this.$active)
+					this.$active.removeClass("wd_linkmenu-active");
+				this.$active = $item;
+				this.$active.addClass("wd_linkmenu-active");
+			}
+		},
+				
+		goto: function($item) {
+			if ($item.length > 0) {
+				this.set_active($item);
+				this.ignore_blur = true;
+				this.$active[0].focus();
+			}
+		},
+				
+		next: function() {
+			if (!this.$active)
+				this.first();
+			else
+				this.goto(this.$active.next());
+		},
+
+		prev: function() {
+			if (!this.$active)
+				this.last();
+			else
+				this.goto(this.$active.prev());
+		},
+				
+		first: function() {
+			this.goto(this.$items.first());
+		},
+		
+		last: function() {
+			this.goto(this.$items.last());
+		},
+		
+		destroy: function() {
+			this.$items
+				.removeClass("wd_linkmenu-listitem")
+				.off(".wd_linkmenu")
+			;
+			this.$element
+				.off(".wd_linkmenu")
+				.removeClass("wd_linkmenu-list")
+				.insertBefore(this.$header)
+			;
+			this.$header.remove();
+		},
+		
+		resize: function() {
+			if (this.need_size && this.$label.is(":visible")) {
+				var temp_show = !this.$element.is(":visible");
+				if (temp_show) {
+					this.$element.show();
+				}
+				
+				this.$label.width("auto");
+				this.$element.width("auto");
+				this.$label.width(this.$element.width());
+				this.$element.width(this.$header.width());
+
+				if (temp_show) {
+					this.$element.hide();
+				}
+				this.need_size = false;
+			}
+		}
+	};
+
+	$.fn.wd_linkmenu = function(options) {
+		var args = Array.prototype.slice.call(arguments, 1);
+		var result = this;
+		
+		this.each(function() {
+			var instance = $(this).data("wd_linkmenu");
+			if (typeof options == "string") {
+				var res = instance[options].apply(instance, args);
+				if (typeof res != "undefined") {
+					result = res;
+					return false;
+				}
+			} else {
+                if (!instance) {
+					instance = new wd_linkmenu(this, options);
+					$(this).data("wd_linkmenu", instance);
+				}
+				
+                instance.reload(options);
+			}
+        });
+		
+		return result;
+    };
+})(webDriver.jQuery);
+</script>
+<script type="text/javascript" wd_script_id="wd_linkmenu_init_script" nonce="MjYzOTU5OTNhMWU1YzdmMDgwODMwNTZjZTMzYTlhZDA4MGQ4NmNmMg==">
+			webDriver.jQuery(function($) {
+				$(".wd_linkmenu").each(function() {
+					var $menu = $(this);
+					$menu.wd_linkmenu();
+				});
+			});
+		</script>
+<style type="text/css" wd_script_id="page_menu_style" nonce="MjYzOTU5OTNhMWU1YzdmMDgwODMwNTZjZTMzYTlhZDA4MGQ4NmNmMg==">
+		.wd_page_menu {
+			overflow: auto;
+		}
+		.wd_page_limit {
+			float: left;
+			margin: 0;
+			padding: 8px 0;
+		}
+		.wd_page_links {
+			float: right;
+			margin: 0;
+			padding: 0;
+			list-style-type: none;
+		}
+		.wd_page_link {
+			display: inline-block;
+			margin: 0;
+			padding: 8px;
+			border: 1px solid #cccccc;
+			border-left: none;
+		}
+		.wd_page_active {
+			background-color: #eeeeee;
+		}
+		.wd_page_link:first-child {
+			border-left: 1px solid #cccccc;
+			border-top-left-radius: 3px;
+			border-bottom-left-radius: 3px;
+		}
+		.wd_page_link:last-child {
+			border-top-right-radius: 3px;
+			border-bottom-right-radius: 3px;
+		}
+	</style>
+<style type="text/css" wd_script_id="template page:newsfeed_releases:system style" nonce="MjYzOTU5OTNhMWU1YzdmMDgwODMwNTZjZTMzYTlhZDA4MGQ4NmNmMg==">
+.wd_category_header {
+	margin: 10px 0;
+	overflow: auto;
+}
+.wd_thumbnail {
+	float: left;
+	margin: 0 5px 5px 0;
+}
+.wd_item_list {
+	margin: 10px 0;
+	overflow: auto;
+}
+.wd_item {
+	padding: 0;
+	margin: 0 0 10px 0;
+}
+</style>
+<link href="thirdparty/font-awesome/css/font-awesome.min.css" type="text/css" rel="stylesheet" wd_script_id="font-awesome.min.css">
+<script type="text/javascript" nonce="MjYzOTU5OTNhMWU1YzdmMDgwODMwNTZjZTMzYTlhZDA4MGQ4NmNmMg==">webDriver.pop_jQuery();</script>
+
+<!-- end spin_special_output(head_start) -->
+
+    <!-- start: CWC - Part of Common Framwork -->
+    <!--start: global CSS includes -->
+           <link rel="stylesheet" type="text/css" media="screen" href="https://web.aexp-static.com/ca/en/content/sharedcss/global-include-screen.css" />
+   <link rel="stylesheet" type="text/css" media="print" href="https://web.aexp-static.com/ca/en/content/sharedcss/global-include-print.css" />
+   <link rel="stylesheet" type="text/css" media="screen" href="https://web.aexp-static.com/ca/en/content/sharedcss/global-include-high.css" title="high" />
+   <link rel="alternate stylesheet" type="text/css" media="screen" href="https://web.aexp-static.com/ca/en/content/sharedcss/global-include-light.css" title="low" />
+    <!--[if lte IE 7]>
+	    <link rel="stylesheet" type="text/css" media="screen" href="https://web.aexp-static.com/ca/en/content/sharedcss/global-include-ie7.css" title="high"/>
+    <![endif]-->
+    <!--[if lte IE 6]>
+	    <link rel="stylesheet" type="text/css" media="screen" href="https://web.aexp-static.com/ca/en/content/sharedcss/global-include-ie6.css" title="high"/>
+    <![endif]-->
+    <!--end: global CSS includes -->
+    <!--start: template-specific CSS includes -->
+		<link rel="stylesheet" type="text/css" media="screen" href="https://web.aexp-static.com/ca/en/content/sharedcss/template-m-high.css" title="high"/>
+		<!--[if lte IE 6]>
+		<link rel="stylesheet" type="text/css" media="screen" href="https://web.aexp-static.com/ca/en/content/sharedcss/template-m-ie6.css" title="high"/>	
+		<![endif]-->
+		<noscript>
+			<link rel="stylesheet" type="text/css" media="screen" href="https://web.aexp-static.com/ca/en/content/sharedcss/nojs.css"/>
+		</noscript>		
+	<!--end: template-specific CSS includes -->
+  <link rel="stylesheet" type="text/css" href="css/wdcontent.css">
+  <title>News Release Archive - News Releases</title>
+	
+ <meta name="keywords" content="" />
+ <meta name="description" content="" />
+ <meta name="twitter:card" content="summary" />
+ <meta property="og:site_name" content="News Release Archive" />
+ <meta property="og:url" content="https://americanexpress.mediaroom.com/news-releases?l=5&amp;o=25" />
+ <meta property="og:type" content="article" />
+	
+	
+
+    <link rel="alternate" href="https://americanexpress.mediaroom.com/news-releases?pagetemplate=rss" type="application/rss+xml" title="News Release Archive">	
+<META name="content-language" content="en">
+
+<META name="robots" content="index, follow">
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<link rel="canonical" href="https://www.americanexpress.com/ca/en/content/about-american-express.html" />
+        <script type="text/javascript">
+var omn_charset = 'UTF-8';
+var omn_hierarchy = 'ca|en|Footer|AboutAmericanExpress';
+var omn_pagename = 'ca|en|Footer|AboutAmericanExpress';
+var omn_language = 'EN';
+var omn_newpagename = 'yes';
+</script>
+        <script type="text/javascript">
+var iNav_Selected_Level2 = '&nbsp;';
+var iNav_Selected_Level4 = 'L4_AboutAmericanExpress';
+</script>
+
+<!-- begin spin_special_output(head_end) -->
+<link rel="canonical" href="https://americanexpress.mediaroom.com/news-releases?o=25" />
+<!-- end spin_special_output(head_end) -->
+</head>
+<body>
+<div id="CMU_EXCLUDE"></div>
+    <a title="pageTop" name="pageTop"></a>
+    <!--==[START: HEADER]=========================================================================================-->
+    <!--start: global navigation-->
+        <div id="iNav_header_container">
+         <!--Created by CMAX:iCM 12-03-2015 23:30:19 File: CA_en_NGN_H_Generic.html DO NOT MODIFY-->
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+		<script type="text/javascript" src="https://nexus.ensighten.com/amex/intl_amexhead/Bootstrap.js"></script><link media="all" type="text/css" href="https://www.aexp-static.com/nav/ngn/css/inav_responsive_intl.css" rel="stylesheet" /><link media="all" type="text/css" href="https://www.aexp-static.com/nav/ngn/css/btnSpriteStyles.css" rel="stylesheet" /><!--[if lt IE 7]><div id="iNavNGI_Header" class="ie ie6 ca-en"><![endif]--><!--[if IE 7]><div id="iNavNGI_Header" class="ie ie7 ca-en"><![endif]--><!--[if IE 8]><div id="iNavNGI_Header" class="ie ie8 ca-en"><![endif]--><!--[if IE 9]><div id="iNavNGI_Header" class="ie ie9 ca-en"><![endif]--><!--[if IE 10]><div id="iNavNGI_Header" class="ie ie10 ca-en"><![endif]--><!--[if !IE]>--><div id="iNavNGI_Header" class="ca-en"><!--<![endif]--> <script type="text/javascript" id="iNavFontChecker">
+				// <![CDATA[  if ((document.domain.indexOf('americanexpress') + document.domain.indexOf('aexp')) < 0) { document.getElementById('iNavNGI_Header').className += ' iNavDisableFont'; }				
+				if(NAV==null||typeof(NAV)=="undefined"){var NAV=new Object()}NAV.RWD={body:document.getElementsByTagName('body')[0],head:document.getElementsByTagName('head')[0],rwdView:false,deviceBucket:"large",deviceWidth:null,roundedWidth:null,isIE10:false,init:function(){var b=/*@cc_on!@*/false;var c=0;/*@cc_on if(/^10/.test(@_jscript_version)){c=10}@*/;if(b==true){if(c==10){NAV.RWD.body.className+=' ie10';NAV.RWD.isIE10=true}}if(NAV.RWD.body.className.match(/AXP_Responsive/i)){NAV.RWD.checkMetroMode();NAV.RWD.rwdView=true;NAV.RWD.deviceWidth=document.documentElement.clientWidth;NAV.RWD.roundedWidth=NAV.RWD.roundWidth(NAV.RWD.deviceWidth);NAV.RWD.setupClient(NAV.RWD.deviceWidth);window.onresize=function(a){NAV.RWD.deviceWidth=document.documentElement.clientWidth;NAV.RWD.roundedWidth=NAV.RWD.roundWidth(NAV.RWD.deviceWidth);NAV.RWD.setupClient(NAV.RWD.deviceWidth)}}},deviceBucketer:function(a){var b="large";if(a<831){if(a<661){b="small"}else{b="medium"}}else{b="large"}return b},roundWidth:function(a){var b=0;a%100>50?b=50:0;return Math.min(Math.floor(a/100)*100)+b},capitalize:function(a){return a.charAt(0).toUpperCase()+a.slice(1).toLowerCase()},setupClient:function(a){NAV.RWD.deviceBucket=NAV.RWD.deviceBucketer(a);var b=NAV.RWD.head.getElementsByTagName('link');if(b.length!=0){for(j=0;j<b.length;j++){var c=b[j].getAttribute('data-device-bucket');if(c){if(c==NAV.RWD.deviceBucket){b[j].href=b[j].getAttribute('data-css-uri');b[j].setAttribute('data-device-bucket',c+'-loaded')}}}}NAV.RWD.deviceBucket=NAV.RWD.capitalize(NAV.RWD.deviceBucket);NAV.RWD.body.className=NAV.RWD.body.className.replace(/\bres_.*?\b/g,'');NAV.RWD.body.className+=" res_"+NAV.RWD.deviceBucket;NAV.RWD.body.className+=" res_"+NAV.RWD.roundedWidth},isPluginSupport:function(){var a=null;try{a=!!new ActiveXObject("htmlfile")}catch(e){a=false}return a},checkMetroMode:function(){if(NAV.RWD.isIE10){if(!isPluginSupport()){if(document.documentElement.clientWidth>660){var b=document.createElement("style");b.setAttribute('type','text/css');b.appendChild(document.createTextNode("@-ms-viewport { width: device-width; }"));try{NAV.RWD.head.insertBefore(b,NAV.RWD.head.childNodes[1])}catch(e){NAV.RWD.head.appendChild(b)}}}}function isPluginSupport(){var a=null;try{a=!!new ActiveXObject("htmlfile")}catch(e){a=false}return a}}};NAV.RWD.init();
+				// ]]></script><div id="skip-to-content"><a title="Skip to main content" accesskey="2" tabindex="1" href="#c-main-content">Skip to main content</a></div>
+  <div id="iNMbWrap">
+    <div id="iNMbCont">
+      <div id="iNMenuIco"><input type="button" title="Open Menu" id="iNOpBtn" value="Open Menu" class="iNMb iNMenu" data-location="javascript://" /></div>
+      <div id="iNAmexLogo"><a id="iNMblLogo" href="https://www.americanexpress.com/canada/?inav=iNMblLogo" title="American Express - Link to home" class="iNMb"><img src="https://www.aexp-static.com/nav/ngn/img/clear.gif" title="American Express Logo" alt="American Express Logo" /></a></div>
+      <div id="iNLogIco"><input type="button" title="" id="iNLogBtn" value="Logout" class="iNMb iNLog" data-location="https://global.americanexpress.com/myca/logon/canlac/action/LogLogoffHandler?request_type=LogLogoffHandler&Face=en_CA&inav=iNLogBtn_ca" /></div>
+    </div>
+  </div>
+  <div id="iNavHdWrap"><span id="iNMenuStart" class="iNAcsTxt" tabindex="-1">Start of menu</span><div id="ioaSearch"></div>
+    <div id="iNCardSelector"></div>
+    <div id="iNavHeaderCont">
+      <div id="iNavLogo"><a id="" href="https://www.americanexpress.com/canada/" title="" accesskey="0" class="iNDef"><img src="https://www.aexp-static.com/nav/ngn/img/logo_bluebox.gif" title="American Express Canada" alt="American Express Logo - link to home" class="amexLogo" /></a></div>
+      <div id="iNavHeaderContFloat">
+        <div id="iNavT1Nav">
+          <ul id="iNavTier1Nav">
+            <li><a id="iNav_MyAccount" title="" href="https://global.americanexpress.com/myca/intl/acctsumm/canlac/accountSummary.do?request_type=&Face=en_CA&page=CM" accesskey="1"><span class="iNavT1LtDoor"></span><span class="iNGblLnk"><span class="icon"></span><span class="iNavLinkLabel">My Account</span></span><span class="iNavT1RtDoor"></span></a><div id="iNav_secPanel1" class="iNavT2NavCont iNav_MyAccount"><span class="iNavTabInfo">You are under MyAccount Primary Tab</span><div class="iNavT2Nav">
+                  <div class="iNavCols">
+                    <div class="iNavCategory"><a id="iNCatCardAcct" title="" href="#" class="iNCat">Card Accounts<span class="iNAcsTxt">Expand / Collapse</span></a></div>
+                    <ul class="iNavTier2Nav">
+                      <li class="iNDef"><a id="ca_menu_myacct_acctsum" title="" href="https://global.americanexpress.com/myca/intl/acctsumm/canlac/accountSummary.do?request_type=&Face=en_CA&page=CM&sorted_index=0&inav=ca_menu_myacct_acctsum" class="iNSortedIndex">Account Summary</a></li>
+                      <li class="iNNMb"><a id="ca_menu_myacct_profile" title="" href="https://global.americanexpress.com/myca/intl/rc/canlac/profiles/rchome.do?request_type=authreg_ProfileSummary&Face=en_CA&inav=ca_menu_myacct_profile">Profile & Preferences</a></li>
+                      <li class="iNDef"><a id="ca_menu_myacct_pay" title="" href="https://global.americanexpress.com/myca/onlinepayments/canlac/CA/payments.do?request_type=&Face=en_CA&sorted_index=0&inav=ca_menu_myacct_pay" class="iNSortedIndex">Make a Payment</a></li>
+                      <li class="iNDef"><a id="ca_menu_myacct_addaccount" title="" href="https://www252.americanexpress.com/inga2/can/pers/ia/landing.do?perform=IntlEapp:CAN:en_supp&parent=A00000FMZN&intlink=ca_en_header_myaccount&inav=ca_menu_myacct_addaccount">Add someone to your Account</a></li>
+                      <li class="iNDef"><a id="ca_menu_myacct_referafriend  " title="" href="https://www.americanexpress.com/canada/en/mgm/mgmerChooseAcard.shtml?inav=ca_menu_myacct_referafriend  ">Refer a Friend</a></li>
+                      <li class="iNDef iNPlt"><a id="ca_menu_myacct_platinum" title="" href="https://www298.americanexpress.com/platinum/secure/ca/en/home.do?method=load&inav=ca_menu_myacct_platinum">Platinum Website</a></li>
+                      <li class="iNDef iNCnt"><a id="ca_menu_myacct_centurion" title="" href="https://www298.americanexpress.com/centurion/secure/ca/en/home.do?method=load&inav=ca_menu_myacct_centurion">Centurion Website</a></li>
+                    </ul>
+                  </div>
+                  <div class="iNavCols">
+                    <div class="iNavCategory"><a id="iNCatBusinessAcct" title="" href="#" class="iNCat">Business Accounts<span class="iNAcsTxt">Expand / Collapse</span></a></div>
+                    <ul class="iNavTier2Nav">
+                      <li class="iNDef"><a id="ca_menu_myacct_sbs" title="" href="https://smallbusiness.americanexpress.com/ca/en/carddetails?inav=ca_menu_myacct_sbs">Small Business Solutions</a></li>
+                      <li class="iNDef"><a id="ca_menu_busacct_atwork" title="" href="http://www.americanexpress.ca/atworklogin?inav=ca_menu_busacct_atwork">American Express @Work</a></li>
+                      <li class="iNDef"><a id="ca_menu_myacct_oms" title="" href="https://www.americanexpress.com/canada/en/merchant/home/merchant_c.shtml?inav=ca_menu_myacct_oms">Online Merchant Services</a></li>
+                    </ul>
+                  </div>
+                  <div class="iNavCols">
+                    <div class="iNavCategory"><a id="iNCatOtherAcct" title="" href="#" class="iNCat">Other Accounts<span class="iNAcsTxt">Expand / Collapse</span></a></div>
+                    <ul class="iNavTier2Nav">
+                      <li class="iNDef"><a id="ca_menu_myacct_onlbnking" title="" href="https://www.americanexpress.com/ca/en/content/insurance/online-banking.html?page=PR&inav=ca_menu_myacct_onlbnking">AMEX&#174; Online Banking</a></li>
+                      <li class="iNDef"><a id="ca_menu_myacct_complaintres" title="" href="https://www.americanexpress.com/ca/en/content/support-cardmember/inquiries-and-disputes/ombudsman.html?page=CM&inav=ca_menu_myacct_complaintres">Complaint Resolution</a></li>
+                    </ul>
+                  </div>
+                  <div class="iNavCols iNavLast">
+                    <div class="iNavCategory"><a id="iNCatOnlineServices" title="" href="#" class="iNCat">Online Services<span class="iNAcsTxt">Expand / Collapse</span></a></div>
+                    <ul class="iNavTier2Nav">
+                      <li class="iNDef"><a id="ca_menu_myacct_regonserv" title="" href="https://global.americanexpress.com/myca/ocareg/canlac/action?request_type=un_Register&Face=en_CA&Details=true&inav=ca_menu_myacct_regonserv">Register for Online Services</a></li>
+                      <li class="iNDef"><a id="ca_menu_myacct_accard" title="" href="https://global.americanexpress.com/myca/ocareg/canlac/action?request_type=un_Activation&Face=en_CA&inav=ca_menu_myacct_accard">Activate a New Card</a></li>
+                      <li class="iNDef"><a id="ca_menu_myacct_spt" title="" href="https://www.americanexpress.com/ca/en/content/support-cardmember.html?page=CM&inav=ca_menu_myacct_spt">Support 24/7</a></li>
+                      <li class="iNDef"><a id="ca_menu_myacct_welcome" title="" href="https://www.americanexpress.com/ca/en/content/membership-benefits/welcome-center.html?inav=ca_menu_myacct_welcome">Welcome Centre</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li><a id="iNav_Cards" title="" href="https://www.americanexpress.com/ca/en/content/all-cards/"><span class="iNavT1LtDoor"></span><span class="iNGblLnk"><span class="icon"></span><span class="iNavLinkLabel">Cards</span></span><span class="iNavT1RtDoor"></span></a><div id="iNav_secPanel2" class="iNavT2NavCont iNav_Cards"><span class="iNavTabInfo">You are under Cards Primary Tab</span><div class="iNavT2Nav">
+                  <div class="iNavCols">
+                    <div class="iNavCategory"><a id="iNCatPersonalCard" title="" href="#" class="iNCat">Personal Cards<span class="iNAcsTxt">Expand / Collapse</span></a></div>
+                    <ul class="iNavTier2Nav">
+                      <li class="iNMb iNCM"><a id="ca_menu_cards_pc_learn_mob" title="" href="https://m.americanexpress.com/ca/en/content/all-cards/?inav=ca_menu_cards_pc_learn_mob">Learn More About Our Cards</a></li>
+                      <li class="iNDef iNCM"><a id="ca_menu_cards_pc_welcome" title="" href="https://www.americanexpress.com/ca/en/content/membership-benefits/welcome-center.html?inav=ca_menu_cards_pc_welcome">Welcome Centre</a></li>
+                      <li class="iNDef iNCM"><a id="ca_menu_cards_pc_manageacct" title="" href="https://www.americanexpress.com/ca/en/content/support-cardmember/customer-services.html?page=CM&inav=ca_menu_cards_pc_manageacct">Manage Your Account</a></li>
+                      <li class="iNNMb iNPM"><a id="ca_menu_cards_pc_viewcrd" title="" href="https://www.americanexpress.com/ca/en/content/all-cards/?inav=ca_menu_cards_pc_viewcrd">View All Cards</a></li>
+                      <li class="iNMb iNPM"><a id="ca_menu_cards_pc_viewcrd_mob" title="" href="https://m.americanexpress.com/ca/en/content/all-cards/?inav=ca_menu_cards_pc_viewcrd_mob">View All Cards</a></li>
+                      <li class="iNNMb"><a id="ca_menu_cards_pc_membexp" title="" href="https://www.americanexpress.com/ca/en/content/the-membership-experience/?inav=ca_menu_cards_pc_membexp">Why American Express?</a></li>
+                      <li class="iNMb"><a id="ca_menu_cards_pc_membexp_mob" title="" href="https://m.americanexpress.com/ca/en/content/the-membership-experience/?inav=ca_menu_cards_pc_membexp_mob">The Membership Experience</a></li>
+                      <li class="iNDef"><a id="ca_menu_cards_pc_addaccount" title="" href="https://www252.americanexpress.com/inga2/can/pers/ia/landing.do?perform=IntlEapp:CAN:en_supp&parent=A00000FMZN&intlink=ca_en_header_cards&inav=ca_menu_cards_pc_addaccount">Add someone to your Account</a></li>
+                      <li class="iNDef"><a id="ca_menu_cards_pc_referafriend " title="" href="https://www.americanexpress.com/canada/en/mgm/mgmerChooseAcard.shtml?inav=ca_menu_cards_pc_referafriend ">Refer a Friend</a></li>
+                    </ul>
+                  </div>
+                  <div class="iNavCols">
+                    <div class="iNavCategory"><a id="iNCatSBCard" title="" href="#" class="iNCat">Small Business Cards<span class="iNAcsTxt">Expand / Collapse</span></a></div>
+                    <ul class="iNavTier2Nav">
+                      <li class="iNDef"><a id="ca_menu_cards_sb_view" title="" href="https://smallbusiness.americanexpress.com/ca/en/compare-american-express-cards.aspx?inav=ca_menu_cards_sb_view">View Business Cards</a></li>
+                      <li class="iNDef"><a id="ca_menu_cards_sb_cardinterest" title="" href="https://smallbusiness.americanexpress.com/ca/en/callback/primary?inav=ca_menu_cards_sb_cardinterest">Interested in a Card?</a></li>
+                      <li class="iNDef"><a id="ca_menu_cards_sb_referafriend " title="" href="https://www.americanexpress.com/canada/en/mgm/mgmerChooseAcard.shtml?inav=ca_menu_cards_sb_referafriend ">Refer a Business Owner</a></li>
+                    </ul>
+                  </div>
+                  <div class="iNavCols">
+                    <div class="iNavCategory"><a id="iNCatCorpCard" title="" href="#" class="iNCat">Corporate Cards<span class="iNAcsTxt">Expand / Collapse</span></a></div>
+                    <ul class="iNavTier2Nav">
+                      <li class="iNDef"><a id="ca_menu_cards_corp_corpcards" title="" href="https://business.americanexpress.com/ca/corporate-cards?inav=ca_menu_cards_corp_corpcards">Corporate Cards</a></li>
+                      <li class="iNDef"><a id="ca_menu_cards_corp_cmpcard" title="" href="https://business.americanexpress.com/ca/compare-corporate-cards?inav=ca_menu_cards_corp_cmpcard">Compare Cards</a></li>
+                      <li class="iNDef"><a id="ca_menu_cards_corp_suppaysol" title="" href="https://business.americanexpress.com/ca/payment-solutions?inav=ca_menu_cards_corp_suppaysol">Supplier Payment Solutions</a></li>
+                    </ul>
+                  </div>
+                  <div class="iNavCols iNavLast">
+                    <div class="iNavCategory"><a id="iNCatGiftCard" title="" href="#" class="iNCat">Gift Cards<span class="iNAcsTxt">Expand / Collapse</span></a></div>
+                    <ul class="iNavTier2Nav">
+                      <li class="iNDef"><a id="ca_menu_cards_giftc_overview" title="" href="http://www.americanexpress.com/canada/en/giftcards/index.shtml?inav=ca_menu_cards_giftc_overview">American Express Gift Cards</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li><a id="iNav_Travel" title="" href="https://global.americanexpress.com/myca/intl/mrpartner/canlac/unauthMrPartner.do?request_type=un_MrPartner&Face=en_CA&searchType=Travel_1"><span class="iNavT1LtDoor"></span><span class="iNGblLnk"><span class="icon"></span><span class="iNavLinkLabel">Travel</span></span><span class="iNavT1RtDoor"></span></a><div id="iNav_secPanel3" class="iNavT2NavCont iNav_Travel"><span class="iNavTabInfo">You are under Travel Primary Tab</span><div class="iNavT2Nav">
+                  <div class="iNavCols">
+                    <div class="iNavCategory"><a id="iNCatPersonalTravel" title="" href="#" class="iNCat">Personal Travel<span class="iNAcsTxt">Expand / Collapse</span></a></div>
+                    <ul class="iNavTier2Nav">
+                      <li class="iNDef"><a id="ca_menu_travel_pers_book" title="" href="https://global.americanexpress.com/myca/intl/mrpartner/canlac/unauthMrPartner.do?request_type=un_MrPartner&Face=en_CA&searchType=Travel_1&inav=ca_menu_travel_pers_book">Book Travel Online</a></li>
+                      <li class="iNDef"><a id="mtsi-ca-book-a-hotel-inav-prod-int" title="" href="https://travel.americanexpress.ca/travel/arc.cfm?tab=r&intlink=mtsi-ca-book-a-hotel-inav-prod-int&inav=mtsi-ca-book-a-hotel-inav-prod-int">Book a Hotel</a></li>
+                      <li class="iNDef"><a id="mtsi-ca-book-a-flight-inav-prod-int" title="" href="https://travel.americanexpress.ca/travel/arc.cfm?tab=f&intlink=mtsi-ca-book-a-flight-inav-prod-int&inav=mtsi-ca-book-a-flight-inav-prod-int">Book a Flight</a></li>
+                      <li class="iNDef"><a id="mtsi-ca-book-a-car-inav-prod-int" title="" href="https://travel.americanexpress.ca/travel/arc.cfm?tab=c&intlink=mtsi-ca-book-a-car-inav-prod-int&inav=mtsi-ca-book-a-car-inav-prod-int">Book a Car</a></li>
+                    </ul>
+                  </div>
+                  <div class="iNavCols">
+                    <div class="iNavCategory"><a id="iNCatBusinessTravel" title="" href="#" class="iNCat">Business Travel<span class="iNAcsTxt">Expand / Collapse</span></a></div>
+                    <ul class="iNavTier2Nav">
+                      <li class="iNDef"><a id="ca_menu_travel_bustravl_sol" title="" href="https://www.amexglobalbusinesstravel.com/ca?inav=ca_menu_travel_bustravl_sol">Global Business Travel Solutions</a></li>
+                    </ul>
+                  </div>
+                  <div class="iNavCols iNavLast">
+                    <div class="iNavCategory"><a id="iNCatOthrTravelServices" title="" href="#" class="iNCat">Other Travel Services<span class="iNAcsTxt">Expand / Collapse</span></a></div>
+                    <ul class="iNavTier2Nav">
+                      <li class="iNDef"><a id="ca_menu_travel_other_chques" title="" href="http://www.americanexpress.com/canada/en/travellerscheques/index.shtml?inav=ca_menu_travel_other_chques">Travellers Cheques</a></li>
+                      <li class="iNDef"><a id="ca_menu_travel_other_travelins" title="" href="https://insurance.americanexpress.ca/travel-insurance/?inav=ca_menu_travel_other_travelins">Travel Insurance</a></li>
+                      <li class="iNDef"><a id="ca_menu_travel_mr_home" title="" href="https://catalogue.membershiprewards.ca/l1Category.mtw?categoryName=ca_travel_1&newSearch=true&inav=ca_menu_travel_mr_home">Membership Rewards</a></li>
+                      <li class="iNDef"><a id="ca_menu_travel_support" title="" href="https://travel.americanexpress.ca/service/static_page.cfm?page=travel_support&inav=ca_menu_travel_support">Travel Support</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li><a id="iNav_Insurance" title="" href="https://insurance.americanexpress.ca/travel-insurance/"><span class="iNavT1LtDoor"></span><span class="iNGblLnk"><span class="icon"></span><span class="iNavLinkLabel">Insurance</span></span><span class="iNavT1RtDoor"></span></a><div id="iNav_secPanel4" class="iNavT2NavCont iNav_Insurance"><span class="iNavTabInfo">You are under Insurance Primary Tab</span><div class="iNavT2Nav">
+                  <div class="iNavCols">
+                    <div class="iNavCategory"><a id="iNCatTravel" title="" href="#" class="iNCat">Travel<span class="iNAcsTxt">Expand / Collapse</span></a></div>
+                    <ul class="iNavTier2Nav">
+                      <li class="iNDef"><a id="ca_menu_ins_travel_ins" title="" href="https://insurance.americanexpress.ca/travel-insurance/?inav=ca_menu_ins_travel_ins">Travel Insurance</a></li>
+                      <li class="iNDef"><a id="ca_menu_ins_accins_air" title="" href="https://insurance.americanexpress.ca/air-trip-insurance/?inav=ca_menu_ins_accins_air">Air Trip Insurance</a></li>
+                    </ul>
+                  </div>
+                  <div class="iNavCols">
+                    <div class="iNavCategory"><a id="iNCatPersonal" title="" href="#" class="iNCat">Personal<span class="iNAcsTxt">Expand / Collapse</span></a></div>
+                    <ul class="iNavTier2Nav">
+                      <li class="iNDef"><a id="ca_menu_ins_pers_id" title="" href="https://insurance.americanexpress.ca/identity-protection/?inav=ca_menu_ins_pers_id">Identity Defence</a></li>
+                      <li class="iNDef"><a id="ca_menu_ins_pers_prot" title="" href="https://insurance.americanexpress.ca/account-protection/?inav=ca_menu_ins_pers_prot">Account Protector</a></li>
+                    </ul>
+                  </div>
+                  <div class="iNavCols iNavLast">
+                    <div class="iNavCategory"><a id="iNCatOther" title="" href="#" class="iNCat">Other<span class="iNAcsTxt">Expand / Collapse</span></a></div>
+                    <ul class="iNavTier2Nav">
+                      <li class="iNDef"><a id="ca_menu_ins_other_all" title="" href="https://insurance.americanexpress.ca?inav=ca_menu_ins_other_all">Insurance Home</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li><a id="iNav_Rewards" title="" href="https://www.americanexpress.com/ca/en/content/membership-benefits-cardmember.html?page=CM"><span class="iNavT1LtDoor"></span><span class="iNGblLnk"><span class="icon"></span><span class="iNavLinkLabel">Rewards</span></span><span class="iNavT1RtDoor"></span></a><div id="iNav_secPanel5" class="iNavT2NavCont iNav_Rewards"><span class="iNavTabInfo">You are under Rewards Primary Tab</span><div class="iNavT2Nav">
+                  <div class="iNavCols">
+                    <div class="iNavCategory"><a id="iNCatMembershipRewards" title="" href="#" class="iNCat">Membership Rewards&#174; Program<span class="iNAcsTxt">Expand / Collapse</span></a></div>
+                    <ul class="iNavTier2Nav">
+                      <li class="iNDef iNPM"><a id="ca_menu_rewards_mr_shop" title="" href="https://catalogue.membershiprewards.ca/index.mtw?language=en_ca&inav=ca_menu_rewards_mr_shop">Shop with your points</a></li>
+                      <li class="iNDef iNCM"><a id="ca_menu_rewards_mr_shop_cm" title="" href="https://global.americanexpress.com/myca/intl/rewardsonline/canlac/rewards.do?request_type=authreg_Rewards&Face=en_CA&DestPage=https://catalogue.membershiprewards.ca/index.mtw?language=en_ca&inav=ca_menu_rewards_mr_shop_cm">Shop with your points</a></li>
+                      <li class="iNDef iNPM"><a id="ca_menu_rewards_mr_latestoffers" title="" href="https://catalogue.membershiprewards.ca/l1Category.mtw?categoryName=ca_latest_offers&newSearch=true&inav=ca_menu_rewards_mr_latestoffers">Latest Membership Rewards offers</a></li>
+                      <li class="iNDef iNCM"><a id="ca_menu_rewards_mr_latestoffers_cm" title="" href="https://global.americanexpress.com/myca/intl/rewardsonline/canlac/rewards.do?request_type=authreg_Rewards&Face=en_CA&DestPage=https://catalogue.membershiprewards.ca/l1Category.mtw?categoryName=ca_latest_offers&newSearch=true&inav=ca_menu_rewards_mr_latestoffers_cm">Latest Membership Rewards offers</a></li>
+                      <li class="iNDef iNPM"><a id="ca_menu_rewards_mr_travel" title="" href="https://catalogue.membershiprewards.ca/l1Category.mtw?categoryName=ca_travel_1&newSearch=true&inav=ca_menu_rewards_mr_travel">Travel with your points</a></li>
+                      <li class="iNDef iNCM"><a id="ca_menu_rewards_mr_travel_cm" title="" href="https://global.americanexpress.com/myca/intl/rewardsonline/canlac/rewards.do?request_type=authreg_Rewards&Face=en_CA&DestPage=https://catalogue.membershiprewards.ca/l1Category.mtw?categoryName=ca_travel_1&newSearch=true&inav=ca_menu_rewards_mr_travel_cm">Travel with your points</a></li>
+                      <li class="iNDef"><a id="ca_menu_rewards_mr_home" title="" href="https://catalogue.membershiprewards.ca/aboutProgram.mtw?inav=ca_menu_rewards_mr_home">About Membership Rewards</a></li>
+                    </ul>
+                  </div>
+                  <div class="iNavCols">
+                    <div class="iNavCategory"><a id="iNCatOthrRewardPgm" title="" href="#" class="iNCat">Other Reward Programs<span class="iNAcsTxt">Expand / Collapse</span></a></div>
+                    <ul class="iNavTier2Nav">
+                      <li class="iNDef iNPM"><a id="ca_menu_rewards_other_aeroplan_pr" title="" href="https://www.americanexpress.com/ca/en/content/aeroplan-cards/?inav=ca_menu_rewards_other_aeroplan_pr">Aeroplan&#174;* </a></li>
+                      <li class="iNDef iNCM"><a id="ca_menu_rewards_other_aeroplan_cm" title="" href="https://www.americanexpress.com/ca/en/content/aeroplan-cards/?inav=ca_menu_rewards_other_aeroplan_cm">Aeroplan&#174;*</a></li>
+                      <li class="iNDef iNPM"><a id="ca_menu_rewards_other_airmiles_pr" title="" href="https://www.americanexpress.com/ca/en/content/airmiles/?inav=ca_menu_rewards_other_airmiles_pr">AIR MILES&#174;*</a></li>
+                      <li class="iNDef iNCM"><a id="ca_menu_rewards_other_airmiles_cm" title="" href="https://www.americanexpress.com/ca/en/content/airmiles/?page=CM&inav=ca_menu_rewards_other_airmiles_cm">AIR MILES&#174;*</a></li>
+                      <li class="iNDef iNPM"><a id="ca_menu_rewards_mr_cashback_pr" title="" href="https://www.americanexpress.com/canada/?inav=ca_menu_rewards_mr_cashback_pr">Cash Back</a></li>
+                      <li class="iNDef iNCM"><a id="ca_menu_rewards_mr_cashback_cm" title="" href="https://www.americanexpress.com/canada/?inav=ca_menu_rewards_mr_cashback_cm">Cash Back</a></li>
+                    </ul>
+                  </div>
+                  <div class="iNavCols">
+                    <div class="iNavCategory"><a id="iNCatGetMoreFromYourCard" title="" href="#" class="iNCat">Get More From Your Card<span class="iNAcsTxt">Expand / Collapse</span></a></div>
+                    <ul class="iNavTier2Nav">
+                      <li class="iNDef"><a id="ca_menu_rewards_front" title="" href="https://www295.americanexpress.com/entertainmentaccess/ca_en/home.do?&inav=ca_menu_rewards_front">Front Of The Line&#174; </a></li>
+                      <li class="iNDef"><a id="ca_menu_rewards_promo_delights" title="" href="https://americanexpressdelights.ca/?l=en&inav=ca_menu_rewards_promo_delights">American Express Delights</a></li>
+                      <li class="iNDef"><a id="ca_menu_rewards_promo_selects" title="" href="http://offers.amexnetwork.com/selects/caen?issuerName=ca_prop&locale=en-us&inav=ca_menu_rewards_promo_selects">American Express Selects</a></li>
+                      <li class="iNDef"><a id="ca_menu_rewards_promo_offersingup" title="" href="https://www316.americanexpress.com/iFormsSecure/un/iforms.do?cuid=emailcapture_en_CA&evtsrc=link&evttype=0&inav=ca_menu_rewards_promo_offersingup">Sign up for email offers</a></li>
+                      <li class="iNDef"><a id="ca_menu_rewards_promo_refer" title="" href="https://www.americanexpress.com/canada/en/mgm/mgmerChooseAcard.shtml?inav=ca_menu_rewards_promo_refer">Refer a Friend</a></li>
+                    </ul>
+                  </div>
+                  <div class="iNavCols iNavLast">
+                    <div id="iNavPZNHd5" class="iNavCategory">Refer a friend</div>
+                    <div class="iNavPZNContentBox">
+                      <div class="iNavPZNContent" id="iNavPZNContent5">
+                        <div class="iNavPZNImg"><img src="https://www.aexp-static.com/nav/ngn/img/referafriend_90x40.gif" title="" alt="" class="defOffer" /></div>
+                        <div class="iNavPZNCnt">Refer a friend and  you could <strong> EARN A REFERRAL BONUS </strong> for each approved referral.<br><a href="https://www.americanexpress.com/canada/en/mgm/mgmerChooseAcard.shtml?linknav=ca-inav-menu-rewards-imagelink-refer-friend-en">Learn More</a></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li><a id="iNav_Business" title="" href="https://business.americanexpress.com/ca"><span class="iNavT1LtDoor"></span><span class="iNGblLnk"><span class="icon"></span><span class="iNavLinkLabel">Business</span></span><span class="iNavT1RtDoor"></span></a><div id="iNav_secPanel6" class="iNavT2NavCont iNav_Business"><span class="iNavTabInfo">You are under Business Primary Tab</span><div class="iNavT2Nav">
+                  <div class="iNavCols">
+                    <div class="iNavCategory"><a id="iNCatMerchants" title="" href="#" class="iNCat">Merchants<span class="iNAcsTxt">Expand / Collapse</span></a></div>
+                    <ul class="iNavTier2Nav">
+                      <li class="iNDef"><a id="ca_menu_business_merch_hub" title="" href="https://www209.americanexpress.com/merchant/services/en_CA/pages/home?inav=ca_menu_business_merch_hub">Merchant Home</a></li>
+                      <li class="iNDef"><a id="ca_menu_business_merch_mngacct" title="" href="https://www209.americanexpress.com/merchant/mainpagedom/authreg_showMainpage.do?ssolang=en_CA&ssobrand=SOMSET&inav=ca_menu_business_merch_mngacct">Manage Merchant Account</a></li>
+                      <li class="iNDef"><a id="ca_menu_business_merch_oms" title="" href="https://www.americanexpress.com/ca/en/content/merchant/contact-us.html?inav=ca_menu_business_merch_oms">Contact Us and FAQs</a></li>
+                      <li class="iNDef"><a id="ca_menu_business_merch_accept" title="" href="https://www.americanexpress.com/ca/en/content/merchant/accept-the-card.html?inav=ca_menu_business_merch_accept">Apply now to Accept the Card</a></li>
+                    </ul>
+                  </div>
+                  <div class="iNavCols">
+                    <div class="iNavCategory"><a id="iNCatCorporations" title="" href="#" class="iNCat">Corporations<span class="iNAcsTxt">Expand / Collapse</span></a></div>
+                    <ul class="iNavTier2Nav">
+                      <li class="iNDef"><a id="ca_menu_business_corp_corpcards" title="" href="https://business.americanexpress.com/ca/corporate-cards?inav=ca_menu_business_corp_corpcards">Corporate Cards</a></li>
+                      <li class="iNDef"><a id="ca_menu_business_corp_cmpcard" title="" href="https://business.americanexpress.com/ca/compare-corporate-cards?inav=ca_menu_business_corp_cmpcard">Compare Cards</a></li>
+                      <li class="iNDef"><a id="ca_menu_business_corp_custcent" title="" href="https://business.americanexpress.com/ca/customer-centre?inav=ca_menu_business_corp_custcent">Customer Centre</a></li>
+                      <li class="iNDef"><a id="ca_menu_business_corp_globalbustrv" title="" href="https://www.amexglobalbusinesstravel.com/ca?inav=ca_menu_business_corp_globalbustrv">Global Business Travel Solutions</a></li>
+                      <li class="iNDef"><a id="ca_menu_business_corp_globalbustrv_events" title="" href="https://www.amexglobalbusinesstravel.com/ca/meetings-and-events/?inav=ca_menu_business_corp_globalbustrv_events">Meetings & Events</a></li>
+                    </ul>
+                  </div>
+                  <div class="iNavCols">
+                    <div class="iNavCategory"><a id="iNCatSmallBus" title="" href="#" class="iNCat">Small Business<span class="iNAcsTxt">Expand / Collapse</span></a></div>
+                    <ul class="iNavTier2Nav">
+                      <li class="iNDef iNPM"><a id="ca_menu_business_sb_sol_pr" title="" href="https://smallbusiness.americanexpress.com/ca/en/carddetails?inav=ca_menu_business_sb_sol_pr">Small Business Solutions</a></li>
+                      <li class="iNDef iNPM"><a id="ca_menu_business_sb_suggcard_pr" title="" href="https://smallbusiness.americanexpress.com/ca/en/card-selector-wizard.aspx?inav=ca_menu_business_sb_suggcard_pr">Let Us Suggest a Card</a></li>
+                      <li class="iNDef iNPM"><a id="ca_menu_business_sb_compcards_pr" title="" href="https://smallbusiness.americanexpress.com/ca/en/compare-american-express-cards.aspx?inav=ca_menu_business_sb_compcards_pr">Compare Cards</a></li>
+                      <li class="iNDef iNPM"><a id="ca_menu_business_sb_viewall_pr" title="" href="https://smallbusiness.americanexpress.com/ca/en/carddetails?inav=ca_menu_business_sb_viewall_pr">View All Cards</a></li>
+                      <li class="iNDef iNPM"><a id="ca_menu_business_sb_bigideas_pr" title="" href="https://smallbusiness.americanexpress.com/ca/en/big-ideas-for-small-business?inav=ca_menu_business_sb_bigideas_pr">Big Ideas for Small Business</a></li>
+                      <li class="iNDef iNCM"><a id="ca_menu_business_sbs_expl_cm" title="" href="https://smallbusiness.americanexpress.com/ca/en/carddetails?inav=ca_menu_business_sbs_expl_cm">Explore Card Benefits</a></li>
+                      <li class="iNDef iNCM"><a id="ca_menu_business_sbs_getsup_cm" title="" href="https://www252.americanexpress.com/inga2/can/pers/ia/landing.do?perform=IntlEapp:CAN:en_supp&parent=A00000FMZN&intlink=ca_en_header_business&inav=ca_menu_business_sbs_getsup_cm">Get a Supplementary Card</a></li>
+                      <li class="iNDef iNCM"><a id="ca_menu_business_sbs_signup_cm" title="" href="https://www316.americanexpress.com/iFormsSecure/un/iforms.do?cuid=emailcapture_en_CA&evtsrc=link&evttype=0&inav=ca_menu_business_sbs_signup_cm">Sign up for email offers</a></li>
+                      <li class="iNDef iNCM"><a id="ca_menu_business_sbs_refer_cm" title="" href="https://www.americanexpress.com/canada/en/mgm/mgmerChooseAcard.shtml?inav=ca_menu_business_sbs_refer_cm">Refer a Friend</a></li>
+                    </ul>
+                  </div>
+                  <div class="iNavCols iNavLast">
+                    <div class="iNavCategory"><a id=" iNCatNetwork" title="" href="#&inav= iNCatNetwork" class="iNCat">Global Network<span class="iNAcsTxt">Expandir / Colapsar</span></a></div>
+                    <ul class="iNavTier2Nav">
+                      <li class="iNDef"><a id="ca_menu_business_network_home" title="" href="https://network.americanexpress.com/en/globalnetwork/default/?ref=prop&inav=ca_menu_business_network_home">Home</a></li>
+                      <li class="iNDef"><a id="ca_menu_business_network_issuers" title="" href="https://network.americanexpress.com/en/globalnetwork/issuers/?ref=prop&inav=ca_menu_business_network_issuers">Issuers</a></li>
+                      <li class="iNDef"><a id="ca_menu_business_network_acquirers" title="" href="https://network.americanexpress.com/en/globalnetwork/acquirers/?ref=prop&inav=ca_menu_business_network_acquirers">Acquirers</a></li>
+                      <li class="iNDef"><a id="ca_menu_business_network_vendors" title="" href="https://network.americanexpress.com/en/globalnetwork/providers/?ref=prop&inav=ca_menu_business_network_vendors">Service Providers</a></li>
+                      <li class="iNDef"><a id="ca_menu_business_network_developers" title="" href="https://network.americanexpress.com/en/globalnetwork/developers/?ref=prop&inav=ca_menu_business_network_developers">Developers</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div id="iNavUtilitySection">
+        <div id="iNavUtilityArea">
+          <div id="iNavUtilityLinks">
+            <ul>
+              <li class="iNavFirstItem"><span id="iNavUtilCountryFlag"></span><span id="iNavUtilCountryName">Canada</span><a id="ca_utility_choosecountry" title="" href="https://www.americanexpress.com/change-country/?inav=ca_utility_choosecountry" class="iNavChangeCountry">(Change Country</a></li>
+              <li><a id="ca_utility_chngelanguage" title="" href="https://www.americanexpress.com/canada/fr/?inav=ca_utility_chngelanguage">Fran&#231;ais)</a></li>
+              <li><a id="ca_utility_contact" title="" href="https://www.americanexpress.com/ca/en/content/support-cardmember/contact-us.html?page=CM&inav=ca_utility_contact">Contact Us</a></li>
+              <li><a id="iNUtilMSearch" title="" href="http://searchcaen.americanexpress.com/amex/?inav=iNUtilMSearch">Search</a></li>
+            </ul>
+          </div>
+          <div id="iNavLogin"><span class="iNavLoginLtDoor"></span><a id="ca_utility_login" title="" href="https://global.americanexpress.com/myca/logon/canlac/action/LogonHandler?request_type=LogonHandler&Face=en_CA&inav=ca_utility_login" class="iNavLinkLogin">Log In</a><noscript><a id="ca_utility_logout" title="Logout" href="https://global.americanexpress.com/myca/logon/canlac/action/LogLogoffHandler?request_type=LogLogoffHandler&Face=en_CA&inav=ca_utility_logout" class="iNavLinkLogout">Logout</a></noscript><span class="iNavLoginRtDoor"></span></div>
+        </div>
+        <div id="iNavSearch">
+          <div class="iNavSearchBox" id="iNavSearchBox">
+            <div class="iNavSearchLtDoor"></div>
+            <div class="iNavSearchCenter">
+              <form name="Need help?" id="iNavSearchForm" method="get" action="https://www.americanexpress.com/ca/en/content/search/?skey=platinum" enctype="application/x-www-form-urlencoded">
+                <fieldset>
+                  <legend></legend><label for="iNavSrchBox">Search</label><input type="text" id="iNavSrchBox" name="q" value="Need help?" title="Search" /><button title="Search" value="" id="iNavSrchBtn" type="submit">Search</button></fieldset>
+              </form>
+            </div>
+            <div class="iNavSearchRtDoor"></div>
+          </div>
+        </div>
+      </div>
+      <div id="iNMbUtilLinks">
+        <ul>
+          <li><a id="iNUtlFaq" title="" href="https://www.americanexpress.com/ca/en/content/search/?inav=iNUtlFaq_ca"><span class="iNIco"></span><span class="iNLbl">FAQ</span></a></li>
+          <li><a id="iNUtlContact" title="" href="https://global.americanexpress.com/myca/intl/mobl/canlac/static.do?Face=en_CA&newHelp=true&page=un_helpNewURI&inav=iNUtlContact_ca"><span class="iNIco"></span><span class="iNLbl">Contact Us</span></a></li>
+          <li><a id="iNUtlLang" title="" href="https://www.americanexpress.com/canada/fr/?inav=iNUtlLang_ca"><span class="iNIco"></span><span class="iNLbl">Change Language (Francais)</span></a></li>
+          <li><a id="iNUtlChCountry" title="" href="https://www.americanexpress.com/change-country/?inav=iNUtlChCountry_ca"><span class="iNIco"></span><span class="iNLbl">Change Country</span></a></li>
+          <li><a id="iNUtlLogLnk" title="" href="https://global.americanexpress.com/myca/logon/canlac/action/LogonHandler?request_type=LogonHandler&Face=en_CA&inav=iNUtlLogLnk_ca"><span class="iNIco"></span><span class="iNLbl">Login</span></a></li>
+        </ul>
+      </div><a id="iNMenuEnd" class="iNAcsTxt" title="" href="#">Close Menu</a></div>
+  </div>
+  <div class="iNavShadow"></div>
+  <div id="c-main-content"></div>
+</div><script type="text/javascript" Id="iNavConfigurator">
+	// <![CDATA[
+		var iNavConfig = [['true'], ['e3','true', 'https://global.americanexpress.com/myca/logon/canlac/action/LogLogoffHandler?request_type=LogLogoffHandler&Face=en_CA&inav=ca_utility_logout',"Logout","Logout","Need help?"]]; var s_TopNav ="CA|en|NGN|H|Generic";if(NAV.RWD.body.className.match(/AXP_HybridApp/i)){ document.getElementById('iNMblLogo').onclick = function(){ return false; }}  
+	// ]]>
+	</script>
+<!--End File: CA_en_NGN_H_Generic.html-->	
+
+        </div>
+    <!-- Assumption is that it comes with Container wrapper div -->
+    <!-- Insert amex logo gif file here if it is not part of the above header-->
+    <!--==[END: HEADER]=========================================================================================-->
+    <div id="wrapper">
+        <!--start: content toolbar-->
+        <div id="h-content-toolbar" class="clearfix" style="position: relative;">
+            <div id="h-breadcrumb">
+                <!--
+	You are here&nbsp;:&nbsp;
+	<a href="#" title="Personal">Personal</a>&nbsp;>&nbsp;
+	<a href="#" title="Membership benefits">Membership benefits</a>&nbsp;>&nbsp;
+	<a href="#" title="Rewards">Rewards</a>&nbsp;>&nbsp;
+	<em>Moneyback</em>
+	-->
+            </div>
+            <div id="h-page-tools">
+                        <!-- THIS Customer Home PAGE IS MONITORED IN THE KEYNOTE. PLEASE DO NOT DELETE THIS COMMENTED TEXT-->
+<a id="pageprinter" href="javascript:PrintHelper.print();" title="Print this page">Print this page</a>
+            </div>
+        </div>
+        <!--end: content toolbar-->
+        <!--start: #nav-left-->
+        <div id="nav-left" class="clearfix">
+<div class="iNav_LeftNav">
+<div id="L4_AboutAmericanExpress" class="iNav_Level4">
+<!-- <h6 id="AboutAmericanExpress" class="iNav_LeftNav_Header">
+<a href="index.php" class="iNav_LeftNav_Header_Item">Media Room</a>
+</h6> -->
+<div id="L5_AboutAmericanExpress" class="iNav_Level5_Item">
+
+
+
+	<a href="https://www.americanexpress.com/ca/en/content/about-american-express.html?inav=ca_sitefooter_aboutamex" target="_self" class="iNav_Level5_Item_Content">About American Express</a>
+
+
+
+
+
+
+	<a href="https://www.americanexpress.com/ca/en/content/corporate-and-social-responsibility.html" target="_self" class="iNav_Level5_Item_Content">Corporate & social responsibility</a>
+
+
+
+
+
+<a href="https://americanexpress.mediaroom.com/news-releases" target="_self" class="iNav_Level5_Item_Content" style="color: rgb(31, 94, 139);background: url(https://www.aexp-static.com/nav/ngn/img/inav_k_arr.gif) 0% 0% no-repeat transparent;">News Releases</a>
+
+
+</div>
+</div>
+
+
+</div>
+<script type="text/javascript">//createLeftNav();</script>
+
+        </div>
+        <!--end: nav-left-->
+        <!--==[START: CONTENT]======================================================================================-->
+        <!--start: content-->
+        <!--start: content-->
+		<div id="content" class="clearfix">		
+			<!--start: column1-of-2-->
+			<div id="column-1of2" >				
+						<div id="straplines">
+						<h1>
+							News Releases						</h1>
+						</div>
+				<div class="wd_featureboxes_top wd_featureboxes-horizontal fr-view">
+<div id="wd_featurebox-standard_3513" class="wd_featurebox_container wd_featurebox-standard"><div class="wd_featurebox_title"></div><div class="wd_featurebox"><p><em>All press releases and other information listed below were, to the best of American Express knowledge, timely and accurate when issued. However, the passage of time can render information stale, and you should not rely on the continued accuracy of any such material beyond the date of issuance. American Express has no responsibility to update any information contained in any such material. All viewers should carefully check the dates of issuance of the material contained in the American Express site.</em></p>
+</div></div></div>
+<div id="wd_printable_content" class="fr-view">
+<div class="wd_newsfeed_releases">
+<script type="text/javascript" wd_script_id="wd_wai_datepicker_translate_script" nonce="MjYzOTU5OTNhMWU1YzdmMDgwODMwNTZjZTMzYTlhZDA4MGQ4NmNmMg==">
+
+var wd_wai_langData = {
+		"dayLabels": ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+		"dayLabelsShort": ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],
+		"monthLabels": ["January","February","March","April","May","June","July","August","September","October","November","December"],
+	};
+
+</script>
+
+ <div class="wd_wai_datepicker">
+  <div 
+       class="wd_wai_datepickerDialog"  id="wd_datepicker_dialog_nf_start"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="wd_wai_id_dialog_label_nf_start">
+    <div class="wd_wai_header">
+      <button class="wd_wai_prevYear" aria-label="previous year">
+        <span class="fa fa-angle-double-left fa-lg"></span>
+      </button>
+      <button class="wd_wai_prevMonth" aria-label="previous month">
+        <span class="fa fa-angle-left fa-lg"></span>
+      </button>
+      <div id="wd_wai_id_dialog_label_nf_start"
+          class="wd_wai_monthYear"
+          aria-live="polite">
+        Month Year
+      </div>
+      <button class="wd_wai_nextMonth" aria-label="next month">
+        <span class="fa fa-angle-right fa-lg"></span>
+      </button>
+      <button class="wd_wai_nextYear" aria-label="next year">
+        <span class="fa fa-angle-double-right fa-lg"></span>
+      </button>
+    </div>
+    <table id="wd_wai_myDatepickerGrid_nf_start"
+           class="wd_wai_dates"
+           role="grid"
+           aria-labelledby="wd_wai_id_dialog_label_nf_start">
+      <thead>
+        <tr class="wd_wai_week_row">
+          <th scope="col" abbr="Sunday">
+            Su
+          </th>
+          <th scope="col" abbr="Monday">
+            Mo
+          </th>
+          <th scope="col" abbr="Tuesday">
+            Tu
+          </th>
+          <th scope="col" abbr="Wednesday">
+            We
+          </th>
+          <th scope="col" abbr="Thursday">
+            Th
+          </th>
+          <th scope="col" abbr="Friday">
+            Fr
+          </th>
+          <th scope="col" abbr="Saturday">
+            Sa
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton"
+                    tabindex="-1"
+                    disabled="">
+              25
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton"
+                    tabindex="-1"
+                    disabled="">
+              26
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton"
+                    tabindex="-1"
+                    disabled="">
+              27
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton"
+                    tabindex="-1"
+                    disabled="">
+              28
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton"
+                    tabindex="-1"
+                    disabled="">
+              29
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton"
+                    tabindex="-1"
+                    disabled="">
+              30
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              1
+            </button>
+          </td>
+        </tr>
+        <tr>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              2
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              3
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              4
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              5
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              6
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              7
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              8
+            </button>
+          </td>
+        </tr>
+        <tr>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              9
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              10
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              11
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              12
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              13
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="0">
+              14
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              15
+            </button>
+          </td>
+        </tr>
+        <tr>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              16
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              17
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              18
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              19
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              20
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              21
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              22
+            </button>
+          </td>
+        </tr>
+        <tr>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              23
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              24
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              25
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              26
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              27
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              28
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              29
+            </button>
+          </td>
+        </tr>
+        <tr>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              30
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              31
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton"
+                    tabindex="-1"
+                    disabled="">
+              1
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton"
+                    tabindex="-1"
+                    disabled="">
+              2
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton"
+                    tabindex="-1"
+                    disabled="">
+              3
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton"
+                    tabindex="-1"
+                    disabled="">
+              4
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton"
+                    tabindex="-1"
+                    disabled="">
+              5
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="wd_wai_dialogButtonGroup">
+      <button class="wd_wai_dialogButton wd_wai_dp_cancelbuton" value="Cancel">Cancel      </button>
+      <button class="wd_wai_dialogButton wd_wai_dp_okbuton" value="Go">Go</button>
+    </div>
+  </div>
+
+ </div>
+
+
+ <div class="wd_wai_datepicker">
+  <div 
+       class="wd_wai_datepickerDialog"  id="wd_datepicker_dialog_nf_end"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="wd_wai_id_dialog_label_nf_end">
+    <div class="wd_wai_header">
+      <button class="wd_wai_prevYear" aria-label="previous year">
+        <span class="fa fa-angle-double-left fa-lg"></span>
+      </button>
+      <button class="wd_wai_prevMonth" aria-label="previous month">
+        <span class="fa fa-angle-left fa-lg"></span>
+      </button>
+      <div id="wd_wai_id_dialog_label_nf_end"
+          class="wd_wai_monthYear"
+          aria-live="polite">
+        Month Year
+      </div>
+      <button class="wd_wai_nextMonth" aria-label="next month">
+        <span class="fa fa-angle-right fa-lg"></span>
+      </button>
+      <button class="wd_wai_nextYear" aria-label="next year">
+        <span class="fa fa-angle-double-right fa-lg"></span>
+      </button>
+    </div>
+    <table id="wd_wai_myDatepickerGrid_nf_end"
+           class="wd_wai_dates"
+           role="grid"
+           aria-labelledby="wd_wai_id_dialog_label_nf_end">
+      <thead>
+        <tr class="wd_wai_week_row">
+          <th scope="col" abbr="Sunday">
+            Su
+          </th>
+          <th scope="col" abbr="Monday">
+            Mo
+          </th>
+          <th scope="col" abbr="Tuesday">
+            Tu
+          </th>
+          <th scope="col" abbr="Wednesday">
+            We
+          </th>
+          <th scope="col" abbr="Thursday">
+            Th
+          </th>
+          <th scope="col" abbr="Friday">
+            Fr
+          </th>
+          <th scope="col" abbr="Saturday">
+            Sa
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton"
+                    tabindex="-1"
+                    disabled="">
+              25
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton"
+                    tabindex="-1"
+                    disabled="">
+              26
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton"
+                    tabindex="-1"
+                    disabled="">
+              27
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton"
+                    tabindex="-1"
+                    disabled="">
+              28
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton"
+                    tabindex="-1"
+                    disabled="">
+              29
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton"
+                    tabindex="-1"
+                    disabled="">
+              30
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              1
+            </button>
+          </td>
+        </tr>
+        <tr>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              2
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              3
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              4
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              5
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              6
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              7
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              8
+            </button>
+          </td>
+        </tr>
+        <tr>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              9
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              10
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              11
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              12
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              13
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="0">
+              14
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              15
+            </button>
+          </td>
+        </tr>
+        <tr>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              16
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              17
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              18
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              19
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              20
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              21
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              22
+            </button>
+          </td>
+        </tr>
+        <tr>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              23
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              24
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              25
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              26
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              27
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              28
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              29
+            </button>
+          </td>
+        </tr>
+        <tr>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              30
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton" tabindex="-1">
+              31
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton"
+                    tabindex="-1"
+                    disabled="">
+              1
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton"
+                    tabindex="-1"
+                    disabled="">
+              2
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton"
+                    tabindex="-1"
+                    disabled="">
+              3
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton"
+                    tabindex="-1"
+                    disabled="">
+              4
+            </button>
+          </td>
+          <td class="wd_wai_dateCell">
+            <button class="wd_wai_dateButton"
+                    tabindex="-1"
+                    disabled="">
+              5
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="wd_wai_dialogButtonGroup">
+      <button class="wd_wai_dialogButton wd_wai_dp_cancelbuton" value="Cancel">Cancel      </button>
+      <button class="wd_wai_dialogButton wd_wai_dp_okbuton" value="Go">Go</button>
+    </div>
+  </div>
+
+ </div>
+
+
+<div class="wd_item_search_form_container"><form name="item_basic_search_2429" method="get" action="https://americanexpress.mediaroom.com/news-releases" onsubmit="wd_item_search_form_submit(this, true);" class="wd_search_form wd_search_form_basic"><div class="wd_search_basic_fields"><label for="item_basic_search_2429_year" class="wd_sr-only">Year</label>
+<select name="year" onchange="wd_item_search_form_highlight(this.form);" id="item_basic_search_2429_year">
+ <option value="">All Years</option>
+ <option value="2026">2026</option>
+ <option value="2025">2025</option>
+ <option value="2024">2024</option>
+ <option value="2023">2023</option>
+ <option value="2022">2022</option>
+ <option value="2021">2021</option>
+ <option value="2020">2020</option>
+ <option value="2019">2019</option>
+ <option value="2018">2018</option>
+ <option value="2017">2017</option>
+ <option value="2016">2016</option>
+ <option value="2015">2015</option>
+ <option value="2014">2014</option>
+ <option value="2013">2013</option>
+ <option value="2012">2012</option>
+ <option value="2011">2011</option>
+ <option value="2010">2010</option>
+ <option value="2009">2009</option>
+ <option value="2008">2008</option>
+ <option value="2007">2007</option>
+ <option value="2006">2006</option>
+ <option value="2005">2005</option>
+ <option value="2004">2004</option>
+</select>
+<label for="item_basic_search_2429_keywords" class="wd_sr-only">Keywords</label><input type="text" name="keywords" value="" size="32" placeholder="Search" wd_original_value="" onkeyup="if (this.value.trim().length &gt; 1 &amp;&amp; this.value != $(this).attr('wd_original_value')) wd_item_search_form_highlight(this.form);" id="item_basic_search_2429_keywords" /> <button type="submit" class="wd_search_button" title="Search">Go</button></div> <a class="wd_search_advanced_link" href="#" onclick="wd_item_search_form_toggle(this, true); return false;">Advanced Search</a></form>
+ <form method="get" class="wd_search_form wd_search_form_advanced" style="display:none;" name="item_advanced_search_2429" action="https://americanexpress.mediaroom.com/news-releases" enctype="multipart/form-data" onsubmit="disable_submit(this, true);wd_item_search_form_submit(this, true);">
+   <input type="hidden" name="advanced" value="1" />
+   <div class="wd_form_field wd_form_field_pos_right">
+    <div class="wd_form_field_label">
+<label for="item_advanced_search_2429_keywords">Search</label>
+    </div>
+    <div class="wd_form_field_input">
+     <input type="text" name="keywords" value="" size="40" placeholder="Keywords" id="item_advanced_search_2429_keywords" />&nbsp;<span class="wd_search_titles_only"><input type="checkbox" name="titles_only" value="1" id="items_search_2429_titles_only" />&nbsp;<label for="items_search_2429_titles_only">Search Headlines Only</label></span>
+    </div>
+   </div>
+   <div class="wd_form_field wd_form_field_pos_right">
+    <div class="wd_form_field_label">
+<label for="wd_wai_dp_input_nf_start">From</label>
+    </div>
+    <div class="wd_form_field_input">
+<input type="text" name="start" value="" size="32" placeholder="Date" dp_id="nf_start" dp_num="1" minDate="2004-07-08" maxDate="2026-11-10" id="wd_wai_dp_input_nf_start" /><button type="button" class="icon wd_wai_dp_button" id="wd_wai_dp_button_nf_start"  title="Choose Date"><span class="wd_datepicker-icon fa fa-calendar"></span></button>
+    </div>
+   </div>
+   <div class="wd_form_field wd_form_field_pos_right">
+    <div class="wd_form_field_label">
+<label for="wd_wai_dp_input_nf_end">To</label>
+    </div>
+    <div class="wd_form_field_input">
+<input type="text" name="end" value="" size="32" placeholder="Date" dp_id="nf_end" dp_num="2" minDate="2004-07-08" maxDate="2026-11-10" id="wd_wai_dp_input_nf_end" /><button type="button" class="icon wd_wai_dp_button" id="wd_wai_dp_button_nf_end"  title="Choose Date"><span class="wd_datepicker-icon fa fa-calendar"></span></button>
+    </div>
+   </div>
+  <div class="wd_form_footer">
+   <div class="wd_form_buttons">
+<input type="submit" value="Search">&nbsp;<a href="#" onclick="wd_item_search_form_toggle(this, false); return false;">Basic Search</a>
+   </div>
+  </div>
+ </form>
+</div>
+
+
+<ul class="wd_layout-simple wd_item_list"><li class="wd_item">
+<div class="wd_item_wrapper">
+	<div class="wd_date">March 8, 2024</div>
+	<div class="wd_title"><a href="https://americanexpress.mediaroom.com/2024-03-08-American-Express-Canada-Named-One-of-Canadas-Best-Diversity-Employers-for-the-Ninth-Year-in-a-Row">American Express Canada Named One of Canada's Best Diversity Employers for the Ninth Year in a Row</a></div>
+	
+	
+	
+	
+</div>
+</li><li class="wd_item">
+<div class="wd_item_wrapper">
+	<div class="wd_date">January 5, 2024</div>
+	<div class="wd_title"><a href="https://americanexpress.mediaroom.com/2024-01-05-American-Express-Canada-Celebrates-Outstanding-Results-in-Rewards-Canadas-Top-Travel-Rewards-Cash-Back-Credit-Cards-Rankings">American Express Canada Celebrates Outstanding Results in Rewards Canada's Top Travel Rewards & Cash Back Credit Cards Rankings</a></div>
+	
+	
+	
+	
+</div>
+</li><li class="wd_item">
+<div class="wd_item_wrapper">
+	<div class="wd_date">December 5, 2023</div>
+	<div class="wd_title"><a href="https://americanexpress.mediaroom.com/2023-12-05-American-Express-Canada-Named-One-of-the-GTAs-Top-Employers-by-Mediacorp-Canada-Inc-for-the-Sixth-Year-in-a-Row">American Express Canada Named One of the GTA's Top Employers by Mediacorp Canada Inc. for the Sixth Year in a Row</a></div>
+	
+	
+	
+	
+</div>
+</li><li class="wd_item">
+<div class="wd_item_wrapper">
+	<div class="wd_date">November 22, 2023</div>
+	<div class="wd_title"><a href="https://americanexpress.mediaroom.com/2023-11-22-Blueprint-Backing-Businesses-TM-from-Amex-Canada-Returns-to-Fuel-Growth-for-Underrepresented-Owned-Small-Businesses-in-Canada">Blueprint: Backing Businesses™ from Amex Canada Returns to Fuel Growth for Underrepresented-Owned Small Businesses in Canada</a></div>
+	
+	
+	
+	
+</div>
+</li><li class="wd_item">
+<div class="wd_item_wrapper">
+	<div class="wd_date">November 14, 2023</div>
+	<div class="wd_title"><a href="https://americanexpress.mediaroom.com/2023-11-14-American-Express-Travels-2024-Trending-Destinations-Highlight-Off-the-Beaten-Path-Vacation-Spots">American Express Travel's 2024 Trending Destinations Highlight Off-the-Beaten-Path Vacation Spots</a></div>
+	
+	
+	
+	
+</div>
+</li></ul>
+<div class="wd_page_menu"><div class="wd_page_limit">Show <span role="menu" wd_linkmenu_header="{&quot;title&quot;:&quot;Select number of items per page&quot;}" class="wd_linkmenu"><a href="https://americanexpress.mediaroom.com/news-releases?l=5" aria-label="Show 5 per page" role="menuitem" aria-current="true" class="wd_linkmenu-item wd_linkmenu-active">5</a><a href="https://americanexpress.mediaroom.com/news-releases?l=10" aria-label="Show 10 per page" role="menuitem" class="wd_linkmenu-item">10</a><a href="https://americanexpress.mediaroom.com/news-releases?l=25" aria-label="Show 25 per page" role="menuitem" class="wd_linkmenu-item">25</a><a href="https://americanexpress.mediaroom.com/news-releases?l=50" aria-label="Show 50 per page" role="menuitem" class="wd_linkmenu-item">50</a><a href="https://americanexpress.mediaroom.com/news-releases?l=100" aria-label="Show 100 per page" role="menuitem" class="wd_linkmenu-item">100</a></span> per page</div><nav role="navigation" aria-label="Page Navigation"><ul class="wd_page_links"><li class="wd_page_link wd_page_prev"><a aria-label="Show previous page" href="https://americanexpress.mediaroom.com/news-releases?l=5&amp;o=20">&laquo;</a></li><li class="wd_page_link wd_page_mid1"><a aria-label="Show page 1" href="https://americanexpress.mediaroom.com/news-releases?l=5&amp;o=0">1</a></li><li class="wd_page_link wd_page_mid1"><a aria-label="Show page 2" href="https://americanexpress.mediaroom.com/news-releases?l=5&amp;o=5">2</a></li><li class="wd_page_link wd_page_mid1"><a aria-label="Show page 3" href="https://americanexpress.mediaroom.com/news-releases?l=5&amp;o=10">3</a></li><li class="wd_page_link wd_page_mid1"><a aria-label="Show page 4" href="https://americanexpress.mediaroom.com/news-releases?l=5&amp;o=15">4</a></li><li class="wd_page_link wd_page_mid1"><a aria-label="Show page 5" href="https://americanexpress.mediaroom.com/news-releases?l=5&amp;o=20">5</a></li><li class="wd_page_link wd_page_active"><span aria-current="page" aria-label="Current page 6">6</span></li><li class="wd_page_link wd_page_mid2"><a aria-label="Show page 7" href="https://americanexpress.mediaroom.com/news-releases?l=5&amp;o=30">7</a></li><li class="wd_page_link wd_page_mid2"><a aria-label="Show page 8" href="https://americanexpress.mediaroom.com/news-releases?l=5&amp;o=35">8</a></li><li class="wd_page_link wd_page_mid2"><a aria-label="Show page 9" href="https://americanexpress.mediaroom.com/news-releases?l=5&amp;o=40">9</a></li><li class="wd_page_link wd_page_skip2"><span>&hellip;</span></li><li class="wd_page_link wd_page_end"><a aria-label="Show page 72" href="https://americanexpress.mediaroom.com/news-releases?l=5&amp;o=355">72</a></li><li class="wd_page_link wd_page_next"><a aria-label="Show next page" href="https://americanexpress.mediaroom.com/news-releases?l=5&amp;o=30">&raquo;</a></li></ul></nav></div>
+
+
+
+</div>
+</div><br clear="all">			</div>
+			<!--end: column-1of2-->
+		  	<!-- INSERT Back to Top Link -->
+            <a class="pageTopLink" href="#pageTop" title="Back to top">Back to top</a>
+		   <!--start: column2-of-2-->
+						<div id="column-2of2">
+  		<div class="wd_featureboxes_right wd_featureboxes-vertical fr-view">
+<div id="wd_featurebox-teaser_93" class="wd_featurebox_container wd_featurebox-teaser"><div class="wd_featurebox_title">Latest News</div><div class="wd_featurebox">
+<div class="wd_newsfeed_releases-teaser">
+
+
+	
+		<div class="item">
+			
+			<div class="wd_date">November 10, 2026</div>
+			<div class="wd_title"><a href="https://americanexpress.mediaroom.com/2026-11-10-American-Express-and-Marriott-Bonvoy-R-Expand-Canadian-Card-Portfolio-with-New-No-Annual-Fee-Card-and-Enhanced-Benefits">American Express and Marriott Bonvoy® Expand Canadian Card Portfolio with New No-Annual-Fee Card and Enhanced Benefits</a></div>
+			<div class="wd_summary"><p>New Marriott Bonvoy Bright™ American Express® Card joins refreshed two-Card lineup, bringing more choice and value to Canadian consumers and businesses TORONTO, Nov. 10, 2026 /CNW/ -- American...</p></div>
+			
+		</div>
+	
+		<div class="item">
+			
+			<div class="wd_date">October 29, 2026</div>
+			<div class="wd_title"><a href="https://americanexpress.mediaroom.com/2026-10-29-American-Express-and-Hilton-Launch-Canadas-First-Hilton-Honors-Credit-Card">American Express and Hilton Launch Canada's First Hilton Honors Credit Card</a></div>
+			<div class="wd_summary"><p>New Hilton Honors American Express® Card offers accelerated Hilton Honors Points on everyday spending, complimentary Hilton Honors Gold Status and enhanced travel benefits TORONTO, Oct. 29, 2026...</p></div>
+			
+		</div>
+	
+		<div class="item">
+			
+			<div class="wd_date">October 6, 2026</div>
+			<div class="wd_title"><a href="https://americanexpress.mediaroom.com/2026-10-06-American-Express-and-IDA-Foundation-Mark-Five-Years-of-Backing-International-Small-Restaurants-and-Launch-2026-Applications">American Express and IDA Foundation Mark Five Years of Backing International Small Restaurants and Launch 2026 Applications</a></div>
+			<div class="wd_summary"><p>Program returns to Canada for fifth year, awarding more than $2 million CAD in grants to over 100 independent restaurants globally TORONTO, Oct. 6, 2026 /CNW/ -- American Express and the...</p></div>
+			
+		</div>
+	
+
+
+</div>
+</div></div></div>
+			</div>
+						<!--end: column2-of-2-->
+			<!-- INSERT Back to Top Link -->
+             <a class="pageTopLink" href="#pageTop" title="Back to top">Back to top</a>
+		</div>
+		<!--end: content-->
+        <!--==[END: CONTENT]========================================================================================-->
+    </div>
+    <!--end:wrapper-->
+    <!--==[START: FOOTER]======================================================================================-->
+        <div id="iNav_footer_container">
+             <!--Created by CMAX:iCM 08-04-2015 03:06:37 File: CA_en_NGN_F_Generic.html DO NOT MODIFY-->
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<noscript>
+	<link media="all" type="text/css" href="https://www.aexp-static.com/nav/ngn/css/inav_responsive_intl.css" rel="stylesheet" />
+</noscript>
+	<!--[if lt IE 7]><div id="iNavNGI_FooterMain" class="ie ie6 ca-en"><![endif]-->
+	<!--[if IE 7]><div id="iNavNGI_FooterMain" class="ie ie7 ca-en"><![endif]-->
+	<!--[if IE 8]><div id="iNavNGI_FooterMain" class="ie ie8 ca-en"><![endif]-->
+	<!--[if IE 9]><div id="iNavNGI_FooterMain" class="ie ie9 ca-en"><![endif]-->
+	<!--[if IE 10]><div id="iNavNGI_FooterMain" class="ie ie10 ca-en"><![endif]-->
+	<!--[if !IE]>--><div id="iNavNGI_FooterMain" class="ca-en"><!--<![endif]-->
+	<div id="iNavNGI_FooterWrap">
+  <div id="iNavNGI_FooterCont">
+    <div id="iNMblFootUtil">
+      <div id="iNMblUtilCont"><input title="" value="Contact Us" id="iNFootCntBtn" type="button" data-location="https://global.americanexpress.com/myca/intl/mobl/canlac/static.do?Face=en_CA&newHelp=true&page=un_helpNewURI&inav=iNFootCntBtn_ca" /><input title="" value="Log In" id="iNFootLgBtn" type="button" data-location="https://global.americanexpress.com/myca/logon/canlac/action/LogonHandler?request_type=LogonHandler&Face=en_CA&inav=iNFootLgBtn_ca" /></div>
+      <div id="iNMblSocial"><ul id="iNavSocial" ><li class="iNDef iNSM" id="gNFtSM1" ><a id="iNavIcoFaceBook" href="http://www.facebook.com/#!/AmericanExpressCanada" title="Facebook - Link will open in a new window" data-window="new" data-omn-click-fn="omn_rmaction" data-omn-click-args="US:Amex:Nav,click>FaceBook,e" data-omn-once="Yes" class="iNWin iNOmn"><img src="https://www.aexp-static.com/nav/ngn/img/clear.gif" alt="Facebook - Link will open in a new window" title="Facebook - Link will open in a new window" class="iNavIcoFaceBook" /></a></li><li class="iNDef iNSM iNavLast" id="gNFtSM2" ><a id="iNavIcoMobl" href=" https://global.americanexpress.com/myca/intl/mobl/canlac/static.do?Face=en_CA&page=un_indexURI" title="" data-window="new" data-omn-click-fn="omn_rmaction" data-omn-click-args="#" data-omn-once="Yes" class="iNWin iNOmn"><img src="https://www.aexp-static.com/nav/ngn/img/clear.gif" alt="#" title="" class="iNavIcoMobl" /></a></li></ul></div>
+    </div>
+    <div id="iNavNGI_Footer">
+      <div class="iNavFootSep"></div>
+      <div class="iNavCols">
+        <div class="iNavContent"><span class="iNavFootHeader">American Express Cards</span><ul><li class="iNNMb" id="gNFtLnk1_1" ><a id="ca_sitefooter_personalcrds" href="https://www.americanexpress.com/ca/en/content/all-cards/?inav=ca_sitefooter_personalcrds" title="">Personal Cards</a></li><li class="iNDef" id="gNFtLnk1_2" ><a id="ca_sitefooter_creditcards" href="https://www.americanexpress.com/ca/en/content/credit-cards/?inav=ca_sitefooter_creditcards" title="">Credit Cards</a></li><li class="iNNMb" id="gNFtLnk1_3" ><a id="ca_sitefooter_sbccrds" href="https://smallbusiness.americanexpress.com/ca/en/carddetails?inav=ca_sitefooter_sbccrds" title="">Small Business Cards</a></li><li class="iNNMb" id="gNFtLnk1_4" ><a id="ca_sitefooter_corpcard" href="https://business.americanexpress.com/ca?inav=ca_sitefooter_corpcard" title="">Corporate Cards</a></li><li class="iNNMb iNavLast" id="gNFtLnk1_5" ><a id="ca_sitefooter_giftcards" href="http://www.americanexpress.com/canada/en/giftcards/index.shtml?inav=ca_sitefooter_giftcards" title="">Gift Cards</a></li></ul>
+        </div>
+      </div>
+      <div class="iNavFootSep"></div>
+      <div class="iNavCols">
+        <div class="iNavContent"><span class="iNavFootHeader">More Products & Services</span><ul><li class="iNNMb" id="gNFtLnk2_1" ><a id="ca_sitefooter_mrprogg" href="https://global.americanexpress.com/myca/intl/rewards/canlac/action?request_type=un_Rewards&Face=en_CA&inav=ca_sitefooter_mrprogg" title="">Membership Rewards&#174; Program</a></li><li class="iNNMb" id="gNFtLnk2_2" ><a id="ca_sitefooter_insurance" href="https://insurance.americanexpress.ca" title="">Insurance</a></li><li class="iNNMb" id="gNFtLnk2_3" ><a id="ca_sitefooter_trvsrv" href="https://global.americanexpress.com/myca/intl/travel/canlac/action?request_type=un_travel&Face=en_CA&pname=MTS&page=PR&inav=ca_sitefooter_trvsrv" title="">Travel Services</a></li><li class="iNNMb" id="gNFtLnk2_4" ><a id="ca_sitefooter_merchant" href="https://www209.americanexpress.com/merchant/services/en_CA/pages/home?inav=ca_sitefooter_merchant" title="">Merchant Services</a></li><li class="iNNMb" id="gNFtLnk2_5" ><a id="ca_sitefooter_referafriend" href="https://www.americanexpress.com/canada/en/mgm/mgmerChooseAcard.shtml?inav=ca_sitefooter_referafriend" title="">Refer a Friend</a></li><li class="iNNMb iNavLast" id="gNFtLnk2_6" ><a id="ca_en_footer_addaccount" href="https://www252.americanexpress.com/inga2/can/pers/ia/landing.do?perform=IntlEapp:CAN:en_supp&parent=A00000FMZN&intlink=ca_en_footer_addaccount&inav=ca_en_footer_addaccount" title="">Add someone to your Account</a></li></ul>
+        </div>
+      </div>
+      <div class="iNavFootSep"></div>
+      <div class="iNavCols">
+        <div class="iNavContent"><span class="iNavFootHeader">Important Links</span><ul><li class="iNNMb" id="gNFtLnk3_1" ><a id="ca_sitefooter_from&document" href="https://www.americanexpress.com/canada/en/disclosure_form/disclosures.shtml?inav=ca_sitefooter_from&document" title="">Form & Document Centre</a></li><li class="iNNMb" id="gNFtLnk3_2" ><a id="ca_sitefooter_onlineserv" href="https://www.americanexpress.com/ca/en/content/support-cardmember/online-services.html?inav=ca_sitefooter_onlineserv" title="">Online Services</a></li><li class="iNNMb" id="gNFtLnk3_3" ><a id="ca_sitefooter_globalassist" href="https://www.americanexpress.com/ca/en/content/support/get-help.html?page=PR&inav=ca_sitefooter_globalassist" title="">Global Assist</a></li><li class="iNNMb" id="gNFtLnk3_4" ><a id="ca_sitefooter_safeSecure" href="https://www.americanexpress.com/ca/en/content/support-cardmember/safe-and-secure.html?page=CM&inav=ca_sitefooter_safeSecure" title="">Safe & Secure</a></li><li class="iNNMb" id="gNFtLnk3_5" ><a id="ca_sitefooter_faqs" href="http://americanexpress-en-ca.custhelp.com/cgi-bin/americanexpress_en_ca.cfg/php/enduser/ps_landing_page.php?page=PR&inav=ca_sitefooter_faqs" title="">Frequently Asked Questions</a></li><li class="iNNMb" id="gNFtLnk3_6" ><a id="ca_sitefooter_move" href="http://www.americanexpress.com/global-card-transfers/?page=CM&lang=en&market=canada&inav=ca_sitefooter_move" title="">Moving Abroad?</a></li><li class="iNNMb iNavLast" id="gNFtLnk3_7" ><a id="ca_adChoices" href="https://youradchoices.ca/understanding-online-advertising" title="" data-window="new" data-omn-click-fn="omn_rmaction" data-omn-click-args="CA_en:Amex:Nav,click>AdChoices,e" data-omn-once="Yes" class="iNWin iNOmn">AdChoices</a></li></ul>
+        </div>
+      </div>
+      <div class="iNavFootSep"></div>
+      <div class="iNavCols">
+        <div class="iNavContent"><span class="iNavFootHeader">Company Information</span><ul><li class="iNNMb" id="gNFtLnk4_1" ><a id="ca_sitefooter_aboutamex" href="https://www.americanexpress.com/ca/en/content/about-american-express.html?inav=ca_sitefooter_aboutamex" title="">About American Express</a></li><li class="iNNMb" id="gNFtLnk4_2" ><a id="ca_sitefooter_careers" href="https://careers.americanexpress.com/?inav=ca_sitefooter_careers" title="">Careers</a></li><li class="iNNMb" id="gNFtLnk4_3" ><a id="ca_sitefooter_contact" href="https://www.americanexpress.com/ca/en/content/support-cardmember/contact-us.html?page=CM&inav=ca_sitefooter_contact" title="">Contact Us</a></li><li class="iNNMb" id="gNFtLnk4_4" ><a id="ca_sitefooter_signup" href="https://www316.americanexpress.com/iFormsSecure/un/iforms.do?cuid=emailcapture_en_CA&evtsrc=link&evttype=0&inav=ca_sitefooter_signup" title="">Sign up for email offers</a></li><li class="iNNMb iNavLast" id="gNFtLnk4_5" ><a id="ca_legalfooter_tappedin" href="http://amextappedin.ca/?inav=ca_legalfooter_tappedin" title="">Tapped In</a></li><li id="iNavSocialNetID" class="iNavSocialNet"><a id="iNavIcoFaceBook" href="http://www.facebook.com/#!/AmericanExpressCanada" title="Facebook - Link will open in a new window" data-window="new" data-omn-click-fn="omn_rmaction" data-omn-click-args="US:Amex:Nav,click>FaceBook,e" data-omn-once="Yes" class="iNWin iNOmn"><img src="https://www.aexp-static.com/nav/ngn/img/clear.gif" alt="Facebook - Link will open in a new window" title="Facebook - Link will open in a new window" class="iNavIcoFaceBook" /></a><a id="iNavIcoMobl" href=" https://global.americanexpress.com/myca/intl/mobl/canlac/static.do?Face=en_CA&page=un_indexURI" title="" data-window="new" data-omn-click-fn="omn_rmaction" data-omn-click-args="#" data-omn-once="Yes" class="iNWin iNOmn"><img src="https://www.aexp-static.com/nav/ngn/img/clear.gif" alt="#" title="" class="iNavIcoMobl" /></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="iNavFootSep"></div>
+    </div>
+    <div id="copyrightInfo">
+      <ul><li class="iNMb" id="gNFtCP1" ><a id="ca_sitefooter_aboutamex_mob" href="https://www.americanexpress.com/ca/en/content/about-american-express.html?inav=ca_sitefooter_aboutamex_mob" title="">About American Express</a></li><li class="iNDef" id="gNFtCP2" ><a id="ca_legalfooter_trademarks" href="https://www.americanexpress.com/ca/en/content/trademarks.html?inav=ca_legalfooter_trademarks" title="">Trademarks</a></li><li class="iNDef" id="gNFtCP3" ><a id="ca_legalfooter_terms" href="https://www.americanexpress.com/ca/en/content/online-terms-and-conditions.html?inav=ca_legalfooter_terms" title="">Terms & Conditions of Use</a></li><li class="iNDef" id="gNFtCP4" ><a id="ca_legalfooter_privacy" href="https://www.americanexpress.com/ca/en/content/privacy-statement.html?inav=ca_legalfooter_privacy" title="">Updated Online Privacy Statement (12/2013)</a></li><li class="iNDef" id="gNFtCP5" ><a id="ca_legalfooter_complaints" href="https://www209.americanexpress.com/merchant/services/en_CA/complaint?inav=ca_legalfooter_complaints" title="">Complaint Handling</a></li><li class="iNDef" id="gNFtCP6" ><a id="ca_legalfooter_codes" href="https://www.americanexpress.com/ca/en/content/support-cardmember/Ombudsman/CodesEN.html?inav=ca_legalfooter_codes" title="">Codes of Conduct & Commitments</a></li><li class="iNDef" id="gNFtCP7" ><a id="ca_legalfooter_prime" href="https://www.americanexpress.com/ca/en/content/amex-bank-canada-prime-rate.html?inav=ca_legalfooter_prime" title="">Amex Bank of Canada Prime Rate</a></li><li class="iNDef" id="gNFtCP8" ><a id="ca_legalfooter_deposit" href="https://www.americanexpress.com/ca/en/content/amex-bank/deposit-register.html?inav=ca_legalfooter_deposit" title="">Amex Bank of Canada Deposit Register and CDIC</a></li><li class="iNDef" id="gNFtCP9" ><a id="ca_legalfooter_alerts" href="https://www.americanexpress.com/ca/en/content/security-alerts.html?inav=ca_legalfooter_alerts" title="">Security Alerts</a></li><li class="iNNMb" id="gNFtCP10" ><a id="en_sitefooter_AccessibilityPolicy" href="https://www.americanexpress.com/ca/en/content/accessibility-policy.html?inav=en_sitefooter_AccessibilityPolicy" title="Accessibility Policy">Accessibility Policy</a></li><li class="iNNMb iNavLast" id="gNFtCP11" ><a id="en_sitefooter_AccessibilityPlan" href="https://www.americanexpress.com/ca/en/content/accessibility-plan.html?inav=en_sitefooter_AccessibilityPlan" title="Accessibility Plan">Accessibility Plan</a></li></ul><p class="iNavCopy_Amex">Amex Bank of Canada, P.O. Box 3204, Station F, Toronto, ON M1W 3W7<br/>Copyright &copy; 2015 <a href="https://www.americanexpress.com/canada/" title="">American Express Company</a></p></div>
+  </div>
+  <div id="iNavObjects"></div>
+  <div id="iNavScripts"></div>
+</div>
+</div>
+<script id="iNCmnJS" src="https://www.aexp-static.com/nav/ngn/js/commonFunctionsResponsive_Intl.js" type="text/javascript"></script>
+<!--End File: CA_en_NGN_F_Generic.html-->
+
+         </div>
+    <!--==[END: FOOTER]======================================================================================-->
+
+<!-- begin spin_special_output(body_end) -->
+<script wd_script_id="piwik_tracking_code"></script>
+<!-- Piwik Tracking Code -->
+<script type="text/javascript">
+  var _paq = _paq || [];
+
+  _paq.push(["setCustomVariable", 1, "Content Type", "News Releases Feed", "page"]);
+
+  _paq.push(["setCustomVariable", 3, "Navigation Page", "News Releases", "page"]);
+
+  _paq.push(["trackPageView"]);
+  _paq.push(["enableLinkTracking"]);
+  (function() {
+    var u="//stats.drivetheweb.com/";
+    _paq.push(["setTrackerUrl", u+"piwik.php"]);
+    _paq.push(["setSiteId", 2974]);
+    var d=document, g=d.createElement("script"), s=d.getElementsByTagName("script")[0];
+    g.type="text/javascript"; g.async=true; g.defer=true; g.src=u+"piwik.js"; s.parentNode.insertBefore(g,s);
+  })();
+</script>
+<noscript>
+	<img src="https://stats.drivetheweb.com/piwik.php?idsite=2974&rec=1" style="border:0" alt="" />
+</noscript>
+<!-- End Piwik Tracking Code -->
+		
+<!-- end spin_special_output(body_end) -->
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6695fe73aef890b',t:'MTc5NjcwNzc4OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6695fe73aef890b',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<!-- start: CWC - Part of Common Framwork -->
+    <!--start: global JS includes -->
+      <script type="text/javascript" src="https://web.aexp-static.com/ca/en/content/sharedjs/global-include.js">&nbsp;</script>
+       <!--[if lte IE 6]>
+	<script type="text/javascript" src="https://web.aexp-static.com/ca/en/content/sharedjs/global-include-ie6.js">&nbsp;</script>
+          <![endif]-->
+<!--end: global JS includes -->
+<!--start: template-specific JS includes -->
+<script type="text/javascript" src="https://web.aexp-static.com/ca/en/content/sharedjs/include-template-m.js">&nbsp;</script>
+<!--end: template-specific JS includes -->
+<!-- end: CWC - Part of Common Framwork -->
+	
+	</html>

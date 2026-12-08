@@ -1,0 +1,438 @@
+{
+  "audit": {
+    "entries": [
+      {
+        "action": "batch_initialized",
+        "actor": "rule",
+        "at": "2026-12-08T03:49:58.735345+00:00",
+        "config_sha256": "d8e42c876c4c1058b7db2e963c5a16a0e449ad8340ddecfe78b6607d4a7e081d",
+        "entry_hash": "6953b1cfc838cdadebaf9d557907ba20fd71c508411e5e9b2d6b14773b67d5f2",
+        "manifest_seed_count": 1,
+        "network_allowed": true,
+        "previous_hash": "",
+        "real_model_allowed": true,
+        "seeds_sha256": "86da9839a8a08121d28b21308bdbfe764212182057977a6767587b78d79bd91b",
+        "seq": 1,
+        "universe": [
+          "ABBV"
+        ],
+        "versions": [
+          "us-batch-6",
+          "content-parse-3",
+          "chunk-select-3",
+          "ai-reference-prompt-6",
+          "ai-reference-1"
+        ]
+      },
+      {
+        "action": "slice_started",
+        "actor": "scheduler",
+        "at": "2026-12-08T03:49:58.743094+00:00",
+        "entry_hash": "637b67b94f0e61a471f48cf0ded163f2e09dca5cdcb6050167ded79a2f61cf9a",
+        "max_jobs": 11,
+        "max_model_calls": 5,
+        "max_model_tokens": 32000,
+        "max_seconds": 300,
+        "previous_hash": "6953b1cfc838cdadebaf9d557907ba20fd71c508411e5e9b2d6b14773b67d5f2",
+        "retry_snapshots": false,
+        "seq": 2
+      },
+      {
+        "action": "discovery_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T03:49:58.749769+00:00",
+        "attempts": [
+          {
+            "detail": "",
+            "elapsed_ms": 2787,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 1,
+            "source_type": "REGULATOR",
+            "step": "sec_submissions",
+            "url": "https://data.sec.gov/submissions/CIK0001551152.json"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (http_302)",
+            "elapsed_ms": 1094,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 2,
+            "source_type": "ISSUER",
+            "step": "official_ir_home",
+            "url": "https://news.abbvie.com/index.php"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 2050,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 3,
+            "source_type": "EXCHANGE",
+            "step": "research_confirm_issuer_origin",
+            "url": "https://www.nyse.com/quote/XNYS:ABBV"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 3463,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 4,
+            "source_type": "REGULATOR",
+            "step": "research_confirm_issuer_origin_from_filing",
+            "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000008/abbv-20251231.htm"
+          },
+          {
+            "detail": "timeout",
+            "elapsed_ms": 23245,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "TIMEOUT",
+            "route_version": "independent-us-discovery",
+            "seq": 5,
+            "source_type": "VENDOR",
+            "step": "research_search_index",
+            "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=AbbVie+quarterly+results+domainis%3Awww.nasdaq.com&mode=ArtList&format=json&maxrecords=15&startdatetime=20260910040000&enddatetime=20260911035959&sort=DateDesc"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+            "elapsed_ms": 15592,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 6,
+            "source_type": "VENDOR",
+            "step": "search_publisher_archive",
+            "url": "https://www.nasdaq.com/market-activity/stocks/abbv/press-releases"
+          }
+        ],
+        "candidate_links": [],
+        "entry_hash": "c8a3be36d12d98455a2e4899f6b592fb0d3c533773196f6c0f62431e2ece4f74",
+        "previous_hash": "637b67b94f0e61a471f48cf0ded163f2e09dca5cdcb6050167ded79a2f61cf9a",
+        "rejected": [],
+        "seq": 3,
+        "summary": {
+          "attempt_counts": {
+            "OK": 3,
+            "ROBOTS_DISALLOWED": 2,
+            "TIMEOUT": 1
+          },
+          "candidate_links": 0,
+          "coverage_gaps": [
+            "ir_snapshot_or_budget_gap",
+            "source_attempt_incomplete"
+          ],
+          "discovery_outcome": "source_gap",
+          "documents_available": 0,
+          "ir": {
+            "archive_pages": [],
+            "archive_stop": "page_unavailable",
+            "complete": false,
+            "scope": "configured issuer archive and same-host articles",
+            "status": "home_unavailable",
+            "unavailable_page": "https://news.abbvie.com/index.php",
+            "unavailable_reason": "robots: robots.txt unreachable; not assuming permission (http_302)"
+          },
+          "origin": "manifest",
+          "rejected_links": 0,
+          "research_agent": {
+            "actions": 5,
+            "actions_by_type": {
+              "navigate": 3,
+              "read": 2
+            },
+            "added_candidates": 0,
+            "audit_head": "fb86836db2ae99e7e2836a1926f98fc2ec8a39689c2976c97e67144017f7545f",
+            "authority": "research_only",
+            "case_id": "d363090e7da213488c2c1792d9e43451617d9c9e1e39a822e8c621b29d050ceb",
+            "continuation": {
+              "blocked_hosts": [
+                "news.abbvie.com",
+                "www.nasdaq.com"
+              ],
+              "frontier": [],
+              "state": "waiting_sources"
+            },
+            "coverage_complete": false,
+            "initial_candidates": 0,
+            "model_selections": 0,
+            "planner_calls": 0,
+            "planner_reported_tokens": {},
+            "remaining_evidence_need": null,
+            "rounds": 1,
+            "stop": "action_budget"
+          },
+          "review_leads": [],
+          "sec": {
+            "archive_page_gaps": [],
+            "archive_page_limit_reached": false,
+            "archive_pages_selected": 0,
+            "budget_limited": false,
+            "cik": "1551152",
+            "complete": false,
+            "filings_attempted": 0,
+            "identity_sha256": "ab82391464c4064d1bc5e655d5976cc5e0b9040ed64fa7d0c3759132fc951829",
+            "identity_source": "registered_cohort",
+            "matching_filings": 0,
+            "max_documents_per_filing": 2,
+            "older_index_not_examined": true,
+            "recent_list_oldest": "2017-05-09",
+            "retrieval": {
+              "document_access_failures": {},
+              "documents_read": 0,
+              "filing_indexes_read": 0,
+              "filing_indexes_unavailable": 0,
+              "unselected_filings": 0
+            },
+            "scope": "EDGAR recent current reports and selected exhibits",
+            "start_precedes_recent": false,
+            "status": "examined"
+          },
+          "source_confirmation": {
+            "checks": [
+              {
+                "confirmed_origins": {},
+                "outcome": "issuer_origin_unconfirmed",
+                "sha256": "23e647d044c181aa8d4e2778c83f4fd950d6a6a943fe3c429256065a99155abb",
+                "url": "https://www.nyse.com/quote/XNYS:ABBV"
+              },
+              {
+                "confirmed_origins": {},
+                "outcome": "issuer_origin_unconfirmed",
+                "sha256": "dac2ec2c533fa85caefcd943a5421de9ce57f43bf4c05edd8df70487dddf0a03",
+                "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000008/abbv-20251231.htm"
+              }
+            ],
+            "unresolved_leads": [
+              {
+                "label": "AbbVie Declares Quarterly Dividend",
+                "search_rank": 1,
+                "url": "https://news.abbvie.com/2026-09-10-AbbVie-Declares-Quarterly-Dividend"
+              },
+              {
+                "label": "AbbVie News Center - News",
+                "search_rank": 2,
+                "url": "https://news.abbvie.com/index.php?o=0&refPageViewId=7edbd0feb5731049&s=2429"
+              },
+              {
+                "label": "",
+                "search_rank": 22,
+                "url": "https://www.kiplinger.com/investing/dividend-stocks/safe-dividend-stocks-for-high-reliable-income"
+              },
+              {
+                "label": "",
+                "search_rank": 23,
+                "url": "https://www.kiplinger.com/investing/stocks/dividend-stocks/best-dividend-stocks-you-can-count-on"
+              }
+            ]
+          },
+          "ticker": "ABBV"
+        },
+        "ticker": "ABBV"
+      },
+      {
+        "action": "slice_stopped",
+        "actor": "scheduler",
+        "at": "2026-12-08T03:49:58.752559+00:00",
+        "elapsed_ms": 12,
+        "entry_hash": "b0341a30db8f0e8eccf350f9a9d74246fdcb373d0590fabe788a0410a4f0e39c",
+        "jobs_completed": {
+          "discovery": 1
+        },
+        "parse_cache": {
+          "hits": 0,
+          "misses": 0
+        },
+        "previous_hash": "c8a3be36d12d98455a2e4899f6b592fb0d3c533773196f6c0f62431e2ece4f74",
+        "seq": 4,
+        "stop_reason": "idle"
+      }
+    ],
+    "head": "b0341a30db8f0e8eccf350f9a9d74246fdcb373d0590fabe788a0410a4f0e39c",
+    "status": "verified"
+  },
+  "config": {
+    "caches": [
+      "E:\\work\\_UBS\\combined-ca\\runs\\ca-a-gpt-verified-20261208-114845\\abbv-ann\\snapshots"
+    ],
+    "discovery_limits": {
+      "max_archive_pages": 4,
+      "max_docs": 3,
+      "max_filings": 10,
+      "max_ir_links": 5,
+      "max_ir_pages": 3
+    },
+    "end": "2026-09-10",
+    "implementation_sha256": "f736ef0fb9579daac28c7ffd41b565fa79b86d7ea2a38c224fbb93af83393894",
+    "live_model_id": "gpt-6.1-sol",
+    "registry": {
+      "ABBV": {
+        "ir_home": "https://news.abbvie.com/index.php"
+      }
+    },
+    "simulate_model": false,
+    "start": "2026-09-10",
+    "versions": [
+      "us-batch-6",
+      "content-parse-3",
+      "chunk-select-3",
+      "ai-reference-prompt-6",
+      "ai-reference-1"
+    ]
+  },
+  "coverage": [
+    {
+      "attempt_counts": {
+        "OK": 3,
+        "ROBOTS_DISALLOWED": 2,
+        "TIMEOUT": 1
+      },
+      "candidate_links": 0,
+      "coverage_gaps": [
+        "ir_snapshot_or_budget_gap",
+        "source_attempt_incomplete"
+      ],
+      "discovery_outcome": "source_gap",
+      "documents_available": 0,
+      "elapsed_ms": 0,
+      "ir": {
+        "archive_pages": [],
+        "archive_stop": "page_unavailable",
+        "complete": false,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "home_unavailable",
+        "unavailable_page": "https://news.abbvie.com/index.php",
+        "unavailable_reason": "robots: robots.txt unreachable; not assuming permission (http_302)"
+      },
+      "origin": "manifest",
+      "rejected_links": 0,
+      "research_agent": {
+        "actions": 5,
+        "actions_by_type": {
+          "navigate": 3,
+          "read": 2
+        },
+        "added_candidates": 0,
+        "audit_head": "fb86836db2ae99e7e2836a1926f98fc2ec8a39689c2976c97e67144017f7545f",
+        "authority": "research_only",
+        "case_id": "d363090e7da213488c2c1792d9e43451617d9c9e1e39a822e8c621b29d050ceb",
+        "continuation": {
+          "blocked_hosts": [
+            "news.abbvie.com",
+            "www.nasdaq.com"
+          ],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 0,
+        "model_selections": 0,
+        "planner_calls": 0,
+        "planner_reported_tokens": {},
+        "remaining_evidence_need": null,
+        "rounds": 1,
+        "stop": "action_budget"
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "1551152",
+        "complete": false,
+        "filings_attempted": 0,
+        "identity_sha256": "ab82391464c4064d1bc5e655d5976cc5e0b9040ed64fa7d0c3759132fc951829",
+        "identity_source": "registered_cohort",
+        "matching_filings": 0,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2017-05-09",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 0,
+          "filing_indexes_read": 0,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "source_confirmation": {
+        "checks": [
+          {
+            "confirmed_origins": {},
+            "outcome": "issuer_origin_unconfirmed",
+            "sha256": "23e647d044c181aa8d4e2778c83f4fd950d6a6a943fe3c429256065a99155abb",
+            "url": "https://www.nyse.com/quote/XNYS:ABBV"
+          },
+          {
+            "confirmed_origins": {},
+            "outcome": "issuer_origin_unconfirmed",
+            "sha256": "dac2ec2c533fa85caefcd943a5421de9ce57f43bf4c05edd8df70487dddf0a03",
+            "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000008/abbv-20251231.htm"
+          }
+        ],
+        "unresolved_leads": [
+          {
+            "label": "AbbVie Declares Quarterly Dividend",
+            "search_rank": 1,
+            "url": "https://news.abbvie.com/2026-09-10-AbbVie-Declares-Quarterly-Dividend"
+          },
+          {
+            "label": "AbbVie News Center - News",
+            "search_rank": 2,
+            "url": "https://news.abbvie.com/index.php?o=0&refPageViewId=7edbd0feb5731049&s=2429"
+          },
+          {
+            "label": "",
+            "search_rank": 22,
+            "url": "https://www.kiplinger.com/investing/dividend-stocks/safe-dividend-stocks-for-high-reliable-income"
+          },
+          {
+            "label": "",
+            "search_rank": 23,
+            "url": "https://www.kiplinger.com/investing/stocks/dividend-stocks/best-dividend-stocks-you-can-count-on"
+          }
+        ]
+      },
+      "ticker": "ABBV"
+    }
+  ],
+  "documents": [],
+  "mode": "pinned_sources_live_model",
+  "model": [],
+  "real_model_calls": 0,
+  "summary": {
+    "discovery_outcomes": {
+      "source_gap": 1
+    },
+    "document_jobs": {},
+    "model_budget": {
+      "reserved_or_spent_calls": 0,
+      "reserved_or_spent_tokens": 0,
+      "total_calls": 5,
+      "total_tokens": 32000
+    },
+    "model_jobs": {},
+    "model_routes": {},
+    "occurrences": 0,
+    "reported_usage": {},
+    "sec_status": {
+      "examined": 1
+    },
+    "securities": 1,
+    "simulated_usage": {},
+    "uncertain_model_jobs": 0
+  }
+}

@@ -1,0 +1,479 @@
+{
+  "audit": {
+    "entries": [
+      {
+        "action": "batch_initialized",
+        "actor": "rule",
+        "at": "2026-12-08T02:52:02.223519+00:00",
+        "config_sha256": "a3095e3a02188adde52103ba3bcf973af969c76968bb950daaf2338742d21950",
+        "entry_hash": "80ed1e227ddd23ed725aeb5097907ade702c816c9489da5b9959b0b3d3108093",
+        "manifest_seed_count": 1,
+        "network_allowed": false,
+        "previous_hash": "",
+        "real_model_allowed": false,
+        "seeds_sha256": "547bfa04298920a0aa66287f4ed83f5b8e667f813466f262214a6a4e8a9b08ab",
+        "seq": 1,
+        "universe": [
+          "INTC"
+        ],
+        "versions": [
+          "us-batch-6",
+          "content-parse-3",
+          "chunk-select-3",
+          "ai-reference-prompt-6",
+          "ai-reference-1"
+        ]
+      },
+      {
+        "action": "slice_started",
+        "actor": "scheduler",
+        "at": "2026-12-08T02:52:02.229604+00:00",
+        "entry_hash": "bb155eb42dfd5126ecf9a303af99c6dd630257373ee727666e852d9fda536d56",
+        "max_jobs": 13,
+        "max_model_calls": 0,
+        "max_model_tokens": 0,
+        "max_seconds": 300,
+        "previous_hash": "80ed1e227ddd23ed725aeb5097907ade702c816c9489da5b9959b0b3d3108093",
+        "retry_snapshots": false,
+        "seq": 2
+      },
+      {
+        "action": "discovery_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T02:52:02.235824+00:00",
+        "attempts": [
+          {
+            "detail": "",
+            "elapsed_ms": 2721,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 1,
+            "source_type": "REGULATOR",
+            "step": "sec_submissions",
+            "url": "https://data.sec.gov/submissions/CIK0000050863.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 2226,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 2,
+            "source_type": "REGULATOR",
+            "step": "sec_filing_index",
+            "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086324000122/index.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 2172,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 3,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086324000122/q224_earningsrelease.htm"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1105,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 4,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086324000122/intc-20240801.htm"
+          },
+          {
+            "detail": "robots.txt returned 200 with a page, not a policy; not assuming permission",
+            "elapsed_ms": 956,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 5,
+            "source_type": "ISSUER",
+            "step": "official_ir_home",
+            "url": "https://www.intc.com/news-events/press-releases"
+          }
+        ],
+        "candidate_links": [
+          {
+            "digest": "7e02fe530284e5be6ea96fbbe6fd4552a023b16dd9a7bd4c7e2ee59fc0d1b581",
+            "new_occurrence": true,
+            "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086324000122/q224_earningsrelease.htm"
+          }
+        ],
+        "entry_hash": "4409b46968b31a76bce0f4d5a2eb07f922e43f9e16b7f1dbe0d1aecc712e4bb6",
+        "previous_hash": "bb155eb42dfd5126ecf9a303af99c6dd630257373ee727666e852d9fda536d56",
+        "rejected": [],
+        "seq": 3,
+        "summary": {
+          "attempt_counts": {
+            "OK": 4,
+            "ROBOTS_DISALLOWED": 1
+          },
+          "candidate_links": 1,
+          "coverage_gaps": [
+            "ir_snapshot_or_budget_gap",
+            "source_attempt_incomplete"
+          ],
+          "discovery_outcome": "candidate_found",
+          "documents_available": 2,
+          "ir": {
+            "archive_pages": [],
+            "archive_stop": "page_unavailable",
+            "complete": false,
+            "scope": "configured issuer archive and same-host articles",
+            "status": "home_unavailable",
+            "unavailable_page": "https://www.intc.com/news-events/press-releases",
+            "unavailable_reason": "robots: robots.txt returned 200 with a page, not a policy; not assuming permission"
+          },
+          "origin": "manifest",
+          "rejected_links": 0,
+          "research_agent": {
+            "actions": 0,
+            "actions_by_type": {},
+            "added_candidates": 0,
+            "audit_head": "211aab3c709e78df864c930526bbdeef7eb188cc8b1cd544b0b508310eb2dbc0",
+            "authority": "research_only",
+            "case_id": "af9c16526365c827951a44b12929d282c684e94db928278d133b74df3e11486a",
+            "continuation": {
+              "blocked_hosts": [
+                "www.intc.com"
+              ],
+              "frontier": [],
+              "state": "waiting_sources"
+            },
+            "coverage_complete": false,
+            "initial_candidates": 1,
+            "model_selections": 0,
+            "planner_calls": 0,
+            "planner_reported_tokens": {},
+            "remaining_evidence_need": {
+              "action": "find_corroborating_official_terms",
+              "component": "unknown",
+              "component_unresolved": true,
+              "document": "7e02fe530284e5be6ea96fbbe6fd4552a023b16dd9a7bd4c7e2ee59fc0d1b581",
+              "event_key": "53aa85a8f805268e5ad865cc96151802911ab6a6dfcda7bf639af517547808d1",
+              "fields": {
+                "amount": "0.125",
+                "pay_date": "2024-09-01",
+                "record_date": "2024-08-07"
+              },
+              "missing": [
+                "currency"
+              ],
+              "published": "2024-08-01"
+            },
+            "rounds": 1,
+            "stop": "no_new_permitted_leads"
+          },
+          "review_leads": [],
+          "sec": {
+            "archive_page_gaps": [],
+            "archive_page_limit_reached": false,
+            "archive_pages_selected": 0,
+            "budget_limited": false,
+            "cik": "50863",
+            "complete": false,
+            "filings_attempted": 1,
+            "identity_sha256": "9a17aa0d3a296cc418353bd2a0ccba7f92d4c2bb8e661d7fc32f2301927941e4",
+            "identity_source": "registered_cohort",
+            "matching_filings": 1,
+            "max_documents_per_filing": 2,
+            "older_index_not_examined": true,
+            "recent_list_oldest": "2019-03-25",
+            "retrieval": {
+              "document_access_failures": {},
+              "documents_read": 2,
+              "filing_indexes_read": 1,
+              "filing_indexes_unavailable": 0,
+              "unselected_filings": 0
+            },
+            "scope": "EDGAR recent current reports and selected exhibits",
+            "start_precedes_recent": false,
+            "status": "examined"
+          },
+          "ticker": "INTC"
+        },
+        "ticker": "INTC"
+      },
+      {
+        "action": "document_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T02:52:02.453534+00:00",
+        "decision": "incomplete_or_ambiguous",
+        "digest": "7e02fe530284e5be6ea96fbbe6fd4552a023b16dd9a7bd4c7e2ee59fc0d1b581",
+        "entry_hash": "2b4fdb3650265ef1f5cd78f069d6c698b9f5dc25a731a2541e5bb02746ebe4dc",
+        "model_enqueued": false,
+        "previous_hash": "4409b46968b31a76bce0f4d5a2eb07f922e43f9e16b7f1dbe0d1aecc712e4bb6",
+        "result_sha256": "7f27fbb2c463ca98865b3973e029a3e12f54f46c2d8657d88d94ef4dcfbf4263",
+        "seq": 4,
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "7e02fe530284e5be6ea96fbbe6fd4552a023b16dd9a7bd4c7e2ee59fc0d1b581",
+            "outcome": "selected",
+            "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086324000122/q224_earningsrelease.htm"
+          }
+        ]
+      },
+      {
+        "action": "slice_stopped",
+        "actor": "scheduler",
+        "at": "2026-12-08T02:52:02.458815+00:00",
+        "elapsed_ms": 231,
+        "entry_hash": "4983d4d499d6862e037567a3c023b4b82059aff7b77a6ff96c32ae24f50458f8",
+        "jobs_completed": {
+          "discovery": 1,
+          "document": 1
+        },
+        "parse_cache": {
+          "hits": 0,
+          "misses": 1
+        },
+        "previous_hash": "2b4fdb3650265ef1f5cd78f069d6c698b9f5dc25a731a2541e5bb02746ebe4dc",
+        "seq": 5,
+        "stop_reason": "idle"
+      }
+    ],
+    "head": "4983d4d499d6862e037567a3c023b4b82059aff7b77a6ff96c32ae24f50458f8",
+    "status": "verified"
+  },
+  "config": {
+    "caches": [
+      "E:\\work\\_UBS\\combined-ca\\runs\\ca-a-live-bcc7cf3-20261208\\intc-rules\\snapshots"
+    ],
+    "discovery_limits": {
+      "max_archive_pages": 4,
+      "max_docs": 3,
+      "max_filings": 10,
+      "max_ir_links": 5,
+      "max_ir_pages": 3
+    },
+    "end": "2024-08-01",
+    "implementation_sha256": "f736ef0fb9579daac28c7ffd41b565fa79b86d7ea2a38c224fbb93af83393894",
+    "registry": {
+      "INTC": {
+        "ir_home": "https://www.intc.com/news-events/press-releases"
+      }
+    },
+    "simulate_model": false,
+    "start": "2024-08-01",
+    "versions": [
+      "us-batch-6",
+      "content-parse-3",
+      "chunk-select-3",
+      "ai-reference-prompt-6",
+      "ai-reference-1"
+    ]
+  },
+  "coverage": [
+    {
+      "attempt_counts": {
+        "OK": 4,
+        "ROBOTS_DISALLOWED": 1
+      },
+      "candidate_links": 1,
+      "coverage_gaps": [
+        "ir_snapshot_or_budget_gap",
+        "source_attempt_incomplete"
+      ],
+      "discovery_outcome": "candidate_found",
+      "documents_available": 2,
+      "elapsed_ms": 0,
+      "ir": {
+        "archive_pages": [],
+        "archive_stop": "page_unavailable",
+        "complete": false,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "home_unavailable",
+        "unavailable_page": "https://www.intc.com/news-events/press-releases",
+        "unavailable_reason": "robots: robots.txt returned 200 with a page, not a policy; not assuming permission"
+      },
+      "origin": "manifest",
+      "rejected_links": 0,
+      "research_agent": {
+        "actions": 0,
+        "actions_by_type": {},
+        "added_candidates": 0,
+        "audit_head": "211aab3c709e78df864c930526bbdeef7eb188cc8b1cd544b0b508310eb2dbc0",
+        "authority": "research_only",
+        "case_id": "af9c16526365c827951a44b12929d282c684e94db928278d133b74df3e11486a",
+        "continuation": {
+          "blocked_hosts": [
+            "www.intc.com"
+          ],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 1,
+        "model_selections": 0,
+        "planner_calls": 0,
+        "planner_reported_tokens": {},
+        "remaining_evidence_need": {
+          "action": "find_corroborating_official_terms",
+          "component": "unknown",
+          "component_unresolved": true,
+          "document": "7e02fe530284e5be6ea96fbbe6fd4552a023b16dd9a7bd4c7e2ee59fc0d1b581",
+          "event_key": "53aa85a8f805268e5ad865cc96151802911ab6a6dfcda7bf639af517547808d1",
+          "fields": {
+            "amount": "0.125",
+            "pay_date": "2024-09-01",
+            "record_date": "2024-08-07"
+          },
+          "missing": [
+            "currency"
+          ],
+          "published": "2024-08-01"
+        },
+        "rounds": 1,
+        "stop": "no_new_permitted_leads"
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "50863",
+        "complete": false,
+        "filings_attempted": 1,
+        "identity_sha256": "9a17aa0d3a296cc418353bd2a0ccba7f92d4c2bb8e661d7fc32f2301927941e4",
+        "identity_source": "registered_cohort",
+        "matching_filings": 1,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2019-03-25",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 2,
+          "filing_indexes_read": 1,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "ticker": "INTC"
+    }
+  ],
+  "documents": [
+    {
+      "digest": "7e02fe530284e5be6ea96fbbe6fd4552a023b16dd9a7bd4c7e2ee59fc0d1b581",
+      "elapsed_ms": 215,
+      "links": [
+        {
+          "published": "2024-08-01",
+          "source_type": "REGULATOR",
+          "ticker": "INTC",
+          "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086324000122/q224_earningsrelease.htm"
+        }
+      ],
+      "result": {
+        "evidence_url": "https://www.sec.gov/Archives/edgar/data/50863/000005086324000122/q224_earningsrelease.htm",
+        "model_route": "incomplete_or_ambiguous",
+        "omitted_rows": 0,
+        "references": 2,
+        "review_next_step": "manual_evidence_review",
+        "rules_by_publication_date": {
+          "2024-08-01": [
+            {
+              "component": "unknown",
+              "component_basis": "unproven",
+              "field_errors": {},
+              "field_evidence": {
+                "amount": {
+                  "quote": "dividend of $0.125 per share",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    12155,
+                    12183
+                  ],
+                  "value": "0.125"
+                },
+                "pay_date": {
+                  "quote": "payable Sept. 1, 2024",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    12229,
+                    12250
+                  ],
+                  "value": "2024-09-01"
+                },
+                "record_date": {
+                  "quote": "shareholders of record as of Aug. 7, 2024",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    12255,
+                    12296
+                  ],
+                  "value": "2024-08-07"
+                }
+              },
+              "fields_grounded": 3,
+              "grounding_rejections": [
+                "component_needs_review"
+              ],
+              "source": {
+                "paragraph_id": "p1"
+              }
+            }
+          ]
+        },
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "7e02fe530284e5be6ea96fbbe6fd4552a023b16dd9a7bd4c7e2ee59fc0d1b581",
+            "outcome": "selected",
+            "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086324000122/q224_earningsrelease.htm"
+          }
+        ],
+        "unresolved_rules_by_publication_date": {}
+      },
+      "status": "done"
+    }
+  ],
+  "mode": "offline_replay",
+  "model": [],
+  "real_model_calls": 0,
+  "summary": {
+    "discovery_outcomes": {
+      "candidate_found": 1
+    },
+    "document_jobs": {
+      "done": 1
+    },
+    "model_budget": {
+      "reserved_or_spent_calls": 0,
+      "reserved_or_spent_tokens": 0,
+      "total_calls": 0,
+      "total_tokens": 0
+    },
+    "model_jobs": {},
+    "model_routes": {
+      "incomplete_or_ambiguous": 1
+    },
+    "occurrences": 1,
+    "sec_status": {
+      "examined": 1
+    },
+    "securities": 1,
+    "simulated_usage": {}
+  }
+}

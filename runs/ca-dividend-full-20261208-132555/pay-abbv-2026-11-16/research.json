@@ -1,0 +1,1390 @@
+{
+  "audit": {
+    "entries": [
+      {
+        "action": "batch_initialized",
+        "actor": "rule",
+        "at": "2026-12-08T05:44:07.974262+00:00",
+        "config_sha256": "1ccb3ec52875c4de30b9440e591e7fc124fb42f4d49e72cd75104ec791ab3a44",
+        "entry_hash": "38c014536b061ae4e26a99b56080239e6e5a1f4f6c39f1a623881997ef4f322f",
+        "manifest_seed_count": 1,
+        "network_allowed": true,
+        "previous_hash": "",
+        "real_model_allowed": true,
+        "seeds_sha256": "460a5cd222fabf70e65a62c4b8bc0036f62b30f101ed9afc3a5f64e0f4f0976a",
+        "seq": 1,
+        "universe": [
+          "ABBV"
+        ],
+        "versions": [
+          "us-batch-6",
+          "content-parse-3",
+          "chunk-select-3",
+          "ai-reference-prompt-6",
+          "ai-reference-1"
+        ]
+      },
+      {
+        "action": "slice_started",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:44:07.989662+00:00",
+        "entry_hash": "0dd425aff28a0675f1870eca8291a96d58a62c5b0ac14bb0399e00472d48c8dc",
+        "max_jobs": 19,
+        "max_model_calls": 6,
+        "max_model_tokens": 48000,
+        "max_seconds": 300,
+        "previous_hash": "38c014536b061ae4e26a99b56080239e6e5a1f4f6c39f1a623881997ef4f322f",
+        "retry_snapshots": false,
+        "seq": 2
+      },
+      {
+        "action": "discovery_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T05:44:08.001156+00:00",
+        "attempts": [
+          {
+            "detail": "",
+            "elapsed_ms": 2249,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 1,
+            "source_type": "REGULATOR",
+            "step": "sec_submissions",
+            "url": "https://data.sec.gov/submissions/CIK0001551152.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 2006,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 2,
+            "source_type": "REGULATOR",
+            "step": "sec_filing_index",
+            "url": "https://www.sec.gov/Archives/edgar/data/1551152/000110465926121322/index.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1372,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 3,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/1551152/000110465926121322/tm2628215d1_8k.htm"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 982,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 4,
+            "source_type": "REGULATOR",
+            "step": "sec_filing_index",
+            "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000033/index.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 3396,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 5,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000033/abbv-20260930xexhibit991.htm"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1164,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 6,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000033/abbv-20261030.htm"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 925,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 7,
+            "source_type": "REGULATOR",
+            "step": "sec_filing_index",
+            "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000030/index.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1830,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 8,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000030/abbv-20260930nonxgaapxex991.htm"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1209,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 9,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000030/abbv-20261005.htm"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (http_302)",
+            "elapsed_ms": 1053,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 10,
+            "source_type": "ISSUER",
+            "step": "official_ir_home",
+            "url": "https://news.abbvie.com/index.php"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 3018,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 11,
+            "source_type": "EXCHANGE",
+            "step": "research_confirm_issuer_origin",
+            "url": "https://www.nyse.com/quote/XNYS:ABBV"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 3458,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 12,
+            "source_type": "REGULATOR",
+            "step": "research_confirm_issuer_origin_from_filing",
+            "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000008/abbv-20251231.htm"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1999,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 13,
+            "source_type": "REGULATOR",
+            "step": "research_read_indexed_sec_release",
+            "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000017/abbv-20260331.htm"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 2065,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 14,
+            "source_type": "REGULATOR",
+            "step": "research_read_indexed_sec_release",
+            "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000026/abbv-20260630.htm"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 2884,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 15,
+            "source_type": "REGULATOR",
+            "step": "research_read_indexed_sec_release",
+            "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000037/abbv-20260930.htm"
+          }
+        ],
+        "candidate_links": [
+          {
+            "digest": "4deb76ded2f040136f32d61c8011c42240d5abccc3065eb1575a9cb16d99e1bb",
+            "new_occurrence": true,
+            "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000033/abbv-20260930xexhibit991.htm"
+          },
+          {
+            "digest": "49e1728124c273274e5e2324baa59a3a874407b18eee0acace77b17c9b8ab8f2",
+            "new_occurrence": true,
+            "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000017/abbv-20260331.htm"
+          },
+          {
+            "digest": "114e1fbab7abf38fd661a3ac2cd59631250e38846e8f95628262eefd9243b047",
+            "new_occurrence": true,
+            "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000026/abbv-20260630.htm"
+          },
+          {
+            "digest": "a2f8f1f4d67829b35bb35bd563014c4a90a7c15dd102b13cc6a9f44515a9192f",
+            "new_occurrence": true,
+            "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000037/abbv-20260930.htm"
+          }
+        ],
+        "entry_hash": "5b54ea55bfcfcede21f0ed72f11f4538b32875d5610c7323f218bfcbcb121106",
+        "previous_hash": "0dd425aff28a0675f1870eca8291a96d58a62c5b0ac14bb0399e00472d48c8dc",
+        "rejected": [],
+        "seq": 3,
+        "summary": {
+          "attempt_counts": {
+            "OK": 14,
+            "ROBOTS_DISALLOWED": 1
+          },
+          "candidate_links": 4,
+          "coverage_gaps": [
+            "budget_limited",
+            "ir_snapshot_or_budget_gap",
+            "source_attempt_incomplete"
+          ],
+          "discovery_outcome": "candidate_found",
+          "documents_available": 5,
+          "ir": {
+            "archive_pages": [],
+            "archive_stop": "page_unavailable",
+            "complete": false,
+            "scope": "configured issuer archive and same-host articles",
+            "status": "home_unavailable",
+            "unavailable_page": "https://news.abbvie.com/index.php",
+            "unavailable_reason": "robots: robots.txt unreachable; not assuming permission (http_302)"
+          },
+          "origin": "manifest",
+          "rejected_links": 0,
+          "research_agent": {
+            "actions": 8,
+            "actions_by_type": {
+              "navigate": 3,
+              "read": 5
+            },
+            "added_candidates": 3,
+            "audit_head": "83440f27d8a64393ae9dd79bee2fab23a4493412e8d465adeb5e15b461b3fbf5",
+            "authority": "research_only",
+            "case_id": "035f733ed6ba56e40c0594df5e6648b9f60de172865b0663487530711b63df6f",
+            "continuation": {
+              "blocked_hosts": [
+                "news.abbvie.com"
+              ],
+              "frontier": [],
+              "state": "waiting_sources"
+            },
+            "coverage_complete": false,
+            "initial_candidates": 1,
+            "model_selections": 0,
+            "planner_calls": 0,
+            "planner_reported_tokens": {},
+            "remaining_evidence_need": {
+              "action": "find_corroborating_official_terms",
+              "component": "unknown",
+              "component_unresolved": true,
+              "document": "a2f8f1f4d67829b35bb35bd563014c4a90a7c15dd102b13cc6a9f44515a9192f",
+              "event_key": "deeae4fa6bc3c6206015b34a2c42c5575f60451d211774dd3e929aa041dd26fc",
+              "fields": {
+                "amount": "1.73",
+                "pay_date": "2026-11-16",
+                "record_date": "2026-10-15"
+              },
+              "missing": [
+                "currency"
+              ],
+              "published": "2026-11-03"
+            },
+            "rounds": 1,
+            "stop": "origin_confirmation_unresolved"
+          },
+          "review_leads": [],
+          "sec": {
+            "archive_page_gaps": [],
+            "archive_page_limit_reached": false,
+            "archive_pages_selected": 0,
+            "budget_limited": true,
+            "cik": "1551152",
+            "complete": false,
+            "filings_attempted": 3,
+            "identity_sha256": "ab82391464c4064d1bc5e655d5976cc5e0b9040ed64fa7d0c3759132fc951829",
+            "identity_source": "registered_cohort",
+            "matching_filings": 15,
+            "max_documents_per_filing": 2,
+            "older_index_not_examined": true,
+            "recent_list_oldest": "2017-05-09",
+            "retrieval": {
+              "document_access_failures": {},
+              "documents_read": 5,
+              "filing_indexes_read": 3,
+              "filing_indexes_unavailable": 0,
+              "unselected_filings": 12
+            },
+            "scope": "EDGAR recent current reports and selected exhibits",
+            "start_precedes_recent": false,
+            "status": "examined"
+          },
+          "source_confirmation": {
+            "checks": [
+              {
+                "confirmed_origins": {},
+                "outcome": "issuer_origin_unconfirmed",
+                "sha256": "23e647d044c181aa8d4e2778c83f4fd950d6a6a943fe3c429256065a99155abb",
+                "url": "https://www.nyse.com/quote/XNYS:ABBV"
+              },
+              {
+                "confirmed_origins": {},
+                "outcome": "issuer_origin_unconfirmed",
+                "sha256": "dac2ec2c533fa85caefcd943a5421de9ce57f43bf4c05edd8df70487dddf0a03",
+                "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000008/abbv-20251231.htm"
+              }
+            ],
+            "unresolved_leads": [
+              {
+                "label": "AbbVie Reports Third-Quarter 2026 Financial Results - Oct 30, 2026",
+                "search_rank": 1,
+                "url": "https://news.abbvie.com/2026-10-30-AbbVie-Reports-Third-Quarter-2026-Financial-Results"
+              },
+              {
+                "label": "AbbVie Declares Quarterly Dividend",
+                "search_rank": 2,
+                "url": "https://news.abbvie.com/2026-09-10-AbbVie-Declares-Quarterly-Dividend"
+              },
+              {
+                "label": "",
+                "search_rank": 8,
+                "url": "https://www.marketbeat.com/stocks/NYSE/ABBV/DIVIDEND/"
+              },
+              {
+                "label": "",
+                "search_rank": 11,
+                "url": "https://www.stocktitan.net/sec-filings/ABBV/10-q-abb-vie-inc-quarterly-earnings-report-da18ccbac915.html"
+              },
+              {
+                "label": "",
+                "search_rank": 12,
+                "url": "https://www.nasdaq.com/press-release/abbvie-declares-quarterly-dividend-2026-09-10"
+              },
+              {
+                "label": "",
+                "search_rank": 13,
+                "url": "https://news.abbvie.com/2026-10-30-AbbVie-Reports-Third-Quarter-2026-Financial-Results?sf282103592=1"
+              },
+              {
+                "label": "",
+                "search_rank": 17,
+                "url": "https://structurex-indicator.com/guides/abbvie-dividend-dates/"
+              },
+              {
+                "label": "",
+                "search_rank": 21,
+                "url": "https://www.reddit.com/r/dividends/comments/1xjivih/abbvie_abbv_dividend_increase_2027/"
+              },
+              {
+                "label": "",
+                "search_rank": 23,
+                "url": "https://www.kiplinger.com/investing/stocks/dividend-stocks/best-dividend-stocks-you-can-count-on"
+              },
+              {
+                "label": "",
+                "search_rank": 8,
+                "url": "https://stockanalysis.com/stocks/abbv/dividend/"
+              },
+              {
+                "label": "",
+                "search_rank": 9,
+                "url": "https://news.abbvie.com/2026-06-18-AbbVie-Declares-Quarterly-Dividend"
+              },
+              {
+                "label": "",
+                "search_rank": 12,
+                "url": "https://www.morningstar.com/stocks/xwbo/abbv/dividends"
+              }
+            ]
+          },
+          "ticker": "ABBV"
+        },
+        "ticker": "ABBV"
+      },
+      {
+        "action": "document_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T05:44:09.730075+00:00",
+        "decision": "incomplete_or_ambiguous",
+        "digest": "114e1fbab7abf38fd661a3ac2cd59631250e38846e8f95628262eefd9243b047",
+        "entry_hash": "7fa7d21d230841805ea59254293ea4e7b2adf01dfa0fbbe7671eeea65de9c9d3",
+        "model_enqueued": true,
+        "previous_hash": "5b54ea55bfcfcede21f0ed72f11f4538b32875d5610c7323f218bfcbcb121106",
+        "result_sha256": "a76950de40b99641a71b434b0d4329454b91d4ca712b247193e773a607009e91",
+        "seq": 4,
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "114e1fbab7abf38fd661a3ac2cd59631250e38846e8f95628262eefd9243b047",
+            "outcome": "selected",
+            "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000026/abbv-20260630.htm"
+          }
+        ]
+      },
+      {
+        "action": "document_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T05:44:10.879848+00:00",
+        "decision": "incomplete_or_ambiguous",
+        "digest": "49e1728124c273274e5e2324baa59a3a874407b18eee0acace77b17c9b8ab8f2",
+        "entry_hash": "d9d067074bd599be7bdb9226c504aeb88629bd704456cf0cae84b0e1c93fe081",
+        "model_enqueued": true,
+        "previous_hash": "7fa7d21d230841805ea59254293ea4e7b2adf01dfa0fbbe7671eeea65de9c9d3",
+        "result_sha256": "a9e77dbee88d5658e0aa3a9cdbc35f3621f4bd02f59845f9cd6b9b6d14f43ef3",
+        "seq": 5,
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "49e1728124c273274e5e2324baa59a3a874407b18eee0acace77b17c9b8ab8f2",
+            "outcome": "selected",
+            "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000017/abbv-20260331.htm"
+          }
+        ]
+      },
+      {
+        "action": "document_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T05:44:11.380463+00:00",
+        "decision": "no_rule_event",
+        "digest": "4deb76ded2f040136f32d61c8011c42240d5abccc3065eb1575a9cb16d99e1bb",
+        "entry_hash": "abbe93e130fdc3386204276d2c64440b44b06defb843f4996ac0bc81a028b2e4",
+        "model_enqueued": true,
+        "previous_hash": "d9d067074bd599be7bdb9226c504aeb88629bd704456cf0cae84b0e1c93fe081",
+        "result_sha256": "836fba740b2ff24d5616b1863e633ec97c2cbee2200b415377fe3c6277be0e50",
+        "seq": 6,
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "4deb76ded2f040136f32d61c8011c42240d5abccc3065eb1575a9cb16d99e1bb",
+            "outcome": "selected",
+            "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000033/abbv-20260930xexhibit991.htm"
+          }
+        ]
+      },
+      {
+        "action": "document_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T05:44:13.107969+00:00",
+        "decision": "incomplete_or_ambiguous",
+        "digest": "a2f8f1f4d67829b35bb35bd563014c4a90a7c15dd102b13cc6a9f44515a9192f",
+        "entry_hash": "4b6d314357bdfa798fa22f85a04085def47661b6ac4635d48811202a631d2698",
+        "model_enqueued": true,
+        "previous_hash": "abbe93e130fdc3386204276d2c64440b44b06defb843f4996ac0bc81a028b2e4",
+        "result_sha256": "1b69827b2af0de38a8c356135ba79c4ecafea0ac3eb923d1bcc4eac7962e5833",
+        "seq": 7,
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "a2f8f1f4d67829b35bb35bd563014c4a90a7c15dd102b13cc6a9f44515a9192f",
+            "outcome": "selected",
+            "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000037/abbv-20260930.htm"
+          }
+        ]
+      },
+      {
+        "action": "model_reserved",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:44:13.112341+00:00",
+        "charge": 3322,
+        "digest": "114e1fbab7abf38fd661a3ac2cd59631250e38846e8f95628262eefd9243b047",
+        "entry_hash": "3bf24da7c84713b8daf4e266b8c34c27d8d5c855ba4e3a4e1cd418a25c2a7eb4",
+        "estimated_input": 2810,
+        "output_limit": 512,
+        "previous_hash": "4b6d314357bdfa798fa22f85a04085def47661b6ac4635d48811202a631d2698",
+        "prompt_sha256": "424914214e9420ddc6baa689e58da96210d840ef69ba70f2fd0560e86631dee1",
+        "provider": "gpt-6.1-sol",
+        "seq": 8
+      },
+      {
+        "action": "model_recorded",
+        "actor": "live_model",
+        "at": "2026-12-08T05:44:17.797646+00:00",
+        "digest": "114e1fbab7abf38fd661a3ac2cd59631250e38846e8f95628262eefd9243b047",
+        "entry_hash": "3d74705963a4ff063b0d5de5c371894d3e201fd6c015bc6256c12c30cf03e505",
+        "input_tokens": 632,
+        "output_tokens": 125,
+        "previous_hash": "3bf24da7c84713b8daf4e266b8c34c27d8d5c855ba4e3a4e1cd418a25c2a7eb4",
+        "result_sha256": "4624dd1e62e15189ec7c4833ff05e7240035d3bb82eb15a3c975d9d713409116",
+        "schema_ok": true,
+        "seq": 9,
+        "usage_basis": "reported"
+      },
+      {
+        "action": "model_reserved",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:44:17.800822+00:00",
+        "charge": 2756,
+        "digest": "49e1728124c273274e5e2324baa59a3a874407b18eee0acace77b17c9b8ab8f2",
+        "entry_hash": "0fb7d0c68ae547e6e24d361f09f44b12de648cc683ca172c658fccf78a32b9f2",
+        "estimated_input": 2244,
+        "output_limit": 512,
+        "previous_hash": "3d74705963a4ff063b0d5de5c371894d3e201fd6c015bc6256c12c30cf03e505",
+        "prompt_sha256": "c82441736fffd71f9e4c21956908749cadfd156d3451056fda8915dcf763b79d",
+        "provider": "gpt-6.1-sol",
+        "seq": 10
+      },
+      {
+        "action": "model_recorded",
+        "actor": "live_model",
+        "at": "2026-12-08T05:44:24.416321+00:00",
+        "digest": "49e1728124c273274e5e2324baa59a3a874407b18eee0acace77b17c9b8ab8f2",
+        "entry_hash": "0c1ac2dd2b56f02abcd689334e1f6a3aeb5f6145320b660f8577712514839729",
+        "input_tokens": 444,
+        "output_tokens": 26,
+        "previous_hash": "0fb7d0c68ae547e6e24d361f09f44b12de648cc683ca172c658fccf78a32b9f2",
+        "result_sha256": "6c93924ac502da0b11cea7e633468a8c54107f54853fdebfcdf966b8153b9c37",
+        "schema_ok": true,
+        "seq": 11,
+        "usage_basis": "reported"
+      },
+      {
+        "action": "model_reserved",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:44:24.420250+00:00",
+        "charge": 3513,
+        "digest": "a2f8f1f4d67829b35bb35bd563014c4a90a7c15dd102b13cc6a9f44515a9192f",
+        "entry_hash": "fb0c536ac1156c1a749de56d25c13fb1297cae8443189f555abd7c33bde03f3d",
+        "estimated_input": 3001,
+        "output_limit": 512,
+        "previous_hash": "0c1ac2dd2b56f02abcd689334e1f6a3aeb5f6145320b660f8577712514839729",
+        "prompt_sha256": "ac3a9ba4f3fd8cc7477ebc914790e7f3f027328483b2856abec15a51b68227e6",
+        "provider": "gpt-6.1-sol",
+        "seq": 12
+      },
+      {
+        "action": "model_recorded",
+        "actor": "live_model",
+        "at": "2026-12-08T05:44:32.371327+00:00",
+        "digest": "a2f8f1f4d67829b35bb35bd563014c4a90a7c15dd102b13cc6a9f44515a9192f",
+        "entry_hash": "8a869ef79daa747cb0662fe3943fdb030cd96b9ed2b3924ee83973d455acd31f",
+        "input_tokens": 715,
+        "output_tokens": 144,
+        "previous_hash": "fb0c536ac1156c1a749de56d25c13fb1297cae8443189f555abd7c33bde03f3d",
+        "result_sha256": "c3f28cca755b2df26011ab80b19b128152926e0cc5decac35e85878f391dd4df",
+        "schema_ok": true,
+        "seq": 13,
+        "usage_basis": "reported"
+      },
+      {
+        "action": "model_reserved",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:44:32.375762+00:00",
+        "charge": 2967,
+        "digest": "4deb76ded2f040136f32d61c8011c42240d5abccc3065eb1575a9cb16d99e1bb",
+        "entry_hash": "64bbdb7522f4d5ef0834e186a665b2235222cf30e96fda1e7d7e5ac425e79a25",
+        "estimated_input": 2455,
+        "output_limit": 512,
+        "previous_hash": "8a869ef79daa747cb0662fe3943fdb030cd96b9ed2b3924ee83973d455acd31f",
+        "prompt_sha256": "c2fc4a69366d1bb9cbd2524d51046c2d89f3a19ec6e3d948c486f1d36c5404b8",
+        "provider": "gpt-6.1-sol",
+        "seq": 14
+      },
+      {
+        "action": "model_recorded",
+        "actor": "live_model",
+        "at": "2026-12-08T05:44:34.769021+00:00",
+        "digest": "4deb76ded2f040136f32d61c8011c42240d5abccc3065eb1575a9cb16d99e1bb",
+        "entry_hash": "7939251c750fc35b7359b80498a1c911d7bed0753c4be32f2aea0e052ddf6e85",
+        "input_tokens": 503,
+        "output_tokens": 26,
+        "previous_hash": "64bbdb7522f4d5ef0834e186a665b2235222cf30e96fda1e7d7e5ac425e79a25",
+        "result_sha256": "dd2af30ba56704aa6bcfbf6c164c0f77e65d2b79720a95b78bc972c6f84be7e3",
+        "schema_ok": true,
+        "seq": 15,
+        "usage_basis": "reported"
+      },
+      {
+        "action": "slice_stopped",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:44:34.772725+00:00",
+        "elapsed_ms": 26791,
+        "entry_hash": "2c983feffd4bdb33e05424fe74c07b6d0a9e57cd08c5a7912fd45893e85dc13b",
+        "jobs_completed": {
+          "discovery": 1,
+          "document": 4,
+          "model": 4
+        },
+        "parse_cache": {
+          "hits": 0,
+          "misses": 4
+        },
+        "previous_hash": "7939251c750fc35b7359b80498a1c911d7bed0753c4be32f2aea0e052ddf6e85",
+        "seq": 16,
+        "stop_reason": "idle"
+      }
+    ],
+    "head": "2c983feffd4bdb33e05424fe74c07b6d0a9e57cd08c5a7912fd45893e85dc13b",
+    "status": "verified"
+  },
+  "config": {
+    "caches": [
+      "E:\\work\\_UBS\\combined-ca\\runs\\ca-dividend-full-20261208-132555\\pay-abbv-2026-11-16\\snapshots"
+    ],
+    "discovery_limits": {
+      "max_archive_pages": 4,
+      "max_docs": 3,
+      "max_filings": 10,
+      "max_ir_links": 5,
+      "max_ir_pages": 3
+    },
+    "end": "2026-11-16",
+    "implementation_sha256": "f736ef0fb9579daac28c7ffd41b565fa79b86d7ea2a38c224fbb93af83393894",
+    "live_model_id": "gpt-6.1-sol",
+    "registry": {
+      "ABBV": {
+        "ir_home": "https://news.abbvie.com/index.php"
+      }
+    },
+    "simulate_model": false,
+    "start": "2026-02-20",
+    "versions": [
+      "us-batch-6",
+      "content-parse-3",
+      "chunk-select-3",
+      "ai-reference-prompt-6",
+      "ai-reference-1"
+    ]
+  },
+  "coverage": [
+    {
+      "attempt_counts": {
+        "OK": 14,
+        "ROBOTS_DISALLOWED": 1
+      },
+      "candidate_links": 4,
+      "coverage_gaps": [
+        "budget_limited",
+        "ir_snapshot_or_budget_gap",
+        "source_attempt_incomplete"
+      ],
+      "discovery_outcome": "candidate_found",
+      "documents_available": 5,
+      "elapsed_ms": 1,
+      "ir": {
+        "archive_pages": [],
+        "archive_stop": "page_unavailable",
+        "complete": false,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "home_unavailable",
+        "unavailable_page": "https://news.abbvie.com/index.php",
+        "unavailable_reason": "robots: robots.txt unreachable; not assuming permission (http_302)"
+      },
+      "origin": "manifest",
+      "rejected_links": 0,
+      "research_agent": {
+        "actions": 8,
+        "actions_by_type": {
+          "navigate": 3,
+          "read": 5
+        },
+        "added_candidates": 3,
+        "audit_head": "83440f27d8a64393ae9dd79bee2fab23a4493412e8d465adeb5e15b461b3fbf5",
+        "authority": "research_only",
+        "case_id": "035f733ed6ba56e40c0594df5e6648b9f60de172865b0663487530711b63df6f",
+        "continuation": {
+          "blocked_hosts": [
+            "news.abbvie.com"
+          ],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 1,
+        "model_selections": 0,
+        "planner_calls": 0,
+        "planner_reported_tokens": {},
+        "remaining_evidence_need": {
+          "action": "find_corroborating_official_terms",
+          "component": "unknown",
+          "component_unresolved": true,
+          "document": "a2f8f1f4d67829b35bb35bd563014c4a90a7c15dd102b13cc6a9f44515a9192f",
+          "event_key": "deeae4fa6bc3c6206015b34a2c42c5575f60451d211774dd3e929aa041dd26fc",
+          "fields": {
+            "amount": "1.73",
+            "pay_date": "2026-11-16",
+            "record_date": "2026-10-15"
+          },
+          "missing": [
+            "currency"
+          ],
+          "published": "2026-11-03"
+        },
+        "rounds": 1,
+        "stop": "origin_confirmation_unresolved"
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": true,
+        "cik": "1551152",
+        "complete": false,
+        "filings_attempted": 3,
+        "identity_sha256": "ab82391464c4064d1bc5e655d5976cc5e0b9040ed64fa7d0c3759132fc951829",
+        "identity_source": "registered_cohort",
+        "matching_filings": 15,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2017-05-09",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 5,
+          "filing_indexes_read": 3,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 12
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "source_confirmation": {
+        "checks": [
+          {
+            "confirmed_origins": {},
+            "outcome": "issuer_origin_unconfirmed",
+            "sha256": "23e647d044c181aa8d4e2778c83f4fd950d6a6a943fe3c429256065a99155abb",
+            "url": "https://www.nyse.com/quote/XNYS:ABBV"
+          },
+          {
+            "confirmed_origins": {},
+            "outcome": "issuer_origin_unconfirmed",
+            "sha256": "dac2ec2c533fa85caefcd943a5421de9ce57f43bf4c05edd8df70487dddf0a03",
+            "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000008/abbv-20251231.htm"
+          }
+        ],
+        "unresolved_leads": [
+          {
+            "label": "AbbVie Reports Third-Quarter 2026 Financial Results - Oct 30, 2026",
+            "search_rank": 1,
+            "url": "https://news.abbvie.com/2026-10-30-AbbVie-Reports-Third-Quarter-2026-Financial-Results"
+          },
+          {
+            "label": "AbbVie Declares Quarterly Dividend",
+            "search_rank": 2,
+            "url": "https://news.abbvie.com/2026-09-10-AbbVie-Declares-Quarterly-Dividend"
+          },
+          {
+            "label": "",
+            "search_rank": 8,
+            "url": "https://www.marketbeat.com/stocks/NYSE/ABBV/DIVIDEND/"
+          },
+          {
+            "label": "",
+            "search_rank": 11,
+            "url": "https://www.stocktitan.net/sec-filings/ABBV/10-q-abb-vie-inc-quarterly-earnings-report-da18ccbac915.html"
+          },
+          {
+            "label": "",
+            "search_rank": 12,
+            "url": "https://www.nasdaq.com/press-release/abbvie-declares-quarterly-dividend-2026-09-10"
+          },
+          {
+            "label": "",
+            "search_rank": 13,
+            "url": "https://news.abbvie.com/2026-10-30-AbbVie-Reports-Third-Quarter-2026-Financial-Results?sf282103592=1"
+          },
+          {
+            "label": "",
+            "search_rank": 17,
+            "url": "https://structurex-indicator.com/guides/abbvie-dividend-dates/"
+          },
+          {
+            "label": "",
+            "search_rank": 21,
+            "url": "https://www.reddit.com/r/dividends/comments/1xjivih/abbvie_abbv_dividend_increase_2027/"
+          },
+          {
+            "label": "",
+            "search_rank": 23,
+            "url": "https://www.kiplinger.com/investing/stocks/dividend-stocks/best-dividend-stocks-you-can-count-on"
+          },
+          {
+            "label": "",
+            "search_rank": 8,
+            "url": "https://stockanalysis.com/stocks/abbv/dividend/"
+          },
+          {
+            "label": "",
+            "search_rank": 9,
+            "url": "https://news.abbvie.com/2026-06-18-AbbVie-Declares-Quarterly-Dividend"
+          },
+          {
+            "label": "",
+            "search_rank": 12,
+            "url": "https://www.morningstar.com/stocks/xwbo/abbv/dividends"
+          }
+        ]
+      },
+      "ticker": "ABBV"
+    }
+  ],
+  "documents": [
+    {
+      "digest": "114e1fbab7abf38fd661a3ac2cd59631250e38846e8f95628262eefd9243b047",
+      "elapsed_ms": 1725,
+      "links": [
+        {
+          "published": "2026-08-03",
+          "source_type": "REGULATOR",
+          "ticker": "ABBV",
+          "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000026/abbv-20260630.htm"
+        }
+      ],
+      "result": {
+        "evidence_url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000026/abbv-20260630.htm",
+        "model_route": "incomplete_or_ambiguous",
+        "omitted_rows": 0,
+        "references": 5,
+        "review_next_step": "queue_model_review",
+        "rules_by_publication_date": {
+          "2026-08-03": [
+            {
+              "component": "unknown",
+              "component_basis": "unproven",
+              "field_errors": {},
+              "field_evidence": {
+                "amount": {
+                  "quote": "dividend of $1.73 per share",
+                  "source": {
+                    "paragraph_id": "p4"
+                  },
+                  "span": [
+                    150240,
+                    150267
+                  ],
+                  "value": "1.73"
+                },
+                "pay_date": {
+                  "quote": "payable on August 14, 2026",
+                  "source": {
+                    "paragraph_id": "p4"
+                  },
+                  "span": [
+                    150338,
+                    150364
+                  ],
+                  "value": "2026-08-14"
+                },
+                "record_date": {
+                  "quote": "stockholders of record at the close of business on July 15, 2026",
+                  "source": {
+                    "paragraph_id": "p4"
+                  },
+                  "span": [
+                    150272,
+                    150336
+                  ],
+                  "value": "2026-07-15"
+                }
+              },
+              "fields_grounded": 3,
+              "grounding_rejections": [
+                "component_needs_review"
+              ],
+              "source": {
+                "paragraph_id": "p4"
+              }
+            }
+          ]
+        },
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "114e1fbab7abf38fd661a3ac2cd59631250e38846e8f95628262eefd9243b047",
+            "outcome": "selected",
+            "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000026/abbv-20260630.htm"
+          }
+        ],
+        "unresolved_rules_by_publication_date": {}
+      },
+      "status": "done"
+    },
+    {
+      "digest": "49e1728124c273274e5e2324baa59a3a874407b18eee0acace77b17c9b8ab8f2",
+      "elapsed_ms": 1147,
+      "links": [
+        {
+          "published": "2026-05-08",
+          "source_type": "REGULATOR",
+          "ticker": "ABBV",
+          "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000017/abbv-20260331.htm"
+        }
+      ],
+      "result": {
+        "evidence_url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000017/abbv-20260331.htm",
+        "model_route": "incomplete_or_ambiguous",
+        "omitted_rows": 0,
+        "references": 4,
+        "review_next_step": "queue_model_review",
+        "rules_by_publication_date": {
+          "2026-05-08": [
+            {
+              "component": "unknown",
+              "component_basis": "unproven",
+              "field_errors": {},
+              "field_evidence": {
+                "amount": {
+                  "quote": "dividend of $1.73 per share",
+                  "source": {
+                    "paragraph_id": "p3"
+                  },
+                  "span": [
+                    118916,
+                    118943
+                  ],
+                  "value": "1.73"
+                },
+                "pay_date": {
+                  "quote": "payable on May 15, 2026",
+                  "source": {
+                    "paragraph_id": "p3"
+                  },
+                  "span": [
+                    118972,
+                    118995
+                  ],
+                  "value": "2026-05-15"
+                },
+                "record_date": {
+                  "quote": "stockholders of record as of April 15, 2026",
+                  "source": {
+                    "paragraph_id": "p3"
+                  },
+                  "span": [
+                    118999,
+                    119042
+                  ],
+                  "value": "2026-04-15"
+                }
+              },
+              "fields_grounded": 3,
+              "grounding_rejections": [
+                "component_needs_review"
+              ],
+              "source": {
+                "paragraph_id": "p3"
+              }
+            }
+          ]
+        },
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "49e1728124c273274e5e2324baa59a3a874407b18eee0acace77b17c9b8ab8f2",
+            "outcome": "selected",
+            "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000017/abbv-20260331.htm"
+          }
+        ],
+        "unresolved_rules_by_publication_date": {}
+      },
+      "status": "done"
+    },
+    {
+      "digest": "4deb76ded2f040136f32d61c8011c42240d5abccc3065eb1575a9cb16d99e1bb",
+      "elapsed_ms": 497,
+      "links": [
+        {
+          "published": "2026-10-30",
+          "source_type": "REGULATOR",
+          "ticker": "ABBV",
+          "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000033/abbv-20260930xexhibit991.htm"
+        }
+      ],
+      "result": {
+        "evidence_url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000033/abbv-20260930xexhibit991.htm",
+        "model_route": "no_rule_event",
+        "omitted_rows": 0,
+        "references": 6,
+        "review_next_step": "queue_model_review",
+        "rules_by_publication_date": {
+          "2026-10-30": []
+        },
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "4deb76ded2f040136f32d61c8011c42240d5abccc3065eb1575a9cb16d99e1bb",
+            "outcome": "selected",
+            "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000033/abbv-20260930xexhibit991.htm"
+          }
+        ],
+        "unresolved_rules_by_publication_date": {}
+      },
+      "status": "done"
+    },
+    {
+      "digest": "a2f8f1f4d67829b35bb35bd563014c4a90a7c15dd102b13cc6a9f44515a9192f",
+      "elapsed_ms": 1717,
+      "links": [
+        {
+          "published": "2026-11-03",
+          "source_type": "REGULATOR",
+          "ticker": "ABBV",
+          "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000037/abbv-20260930.htm"
+        }
+      ],
+      "result": {
+        "evidence_url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000037/abbv-20260930.htm",
+        "model_route": "incomplete_or_ambiguous",
+        "omitted_rows": 0,
+        "references": 6,
+        "review_next_step": "queue_model_review",
+        "rules_by_publication_date": {
+          "2026-11-03": [
+            {
+              "component": "unknown",
+              "component_basis": "unproven",
+              "field_errors": {},
+              "field_evidence": {
+                "amount": {
+                  "quote": "dividend of $1.73 per share",
+                  "source": {
+                    "paragraph_id": "p4"
+                  },
+                  "span": [
+                    167253,
+                    167280
+                  ],
+                  "value": "1.73"
+                },
+                "pay_date": {
+                  "quote": "payable on November 16, 2026",
+                  "source": {
+                    "paragraph_id": "p4"
+                  },
+                  "span": [
+                    167354,
+                    167382
+                  ],
+                  "value": "2026-11-16"
+                },
+                "record_date": {
+                  "quote": "stockholders of record at the close of business on October 15, 2026",
+                  "source": {
+                    "paragraph_id": "p4"
+                  },
+                  "span": [
+                    167285,
+                    167352
+                  ],
+                  "value": "2026-10-15"
+                }
+              },
+              "fields_grounded": 3,
+              "grounding_rejections": [
+                "component_needs_review"
+              ],
+              "source": {
+                "paragraph_id": "p4"
+              }
+            }
+          ]
+        },
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "a2f8f1f4d67829b35bb35bd563014c4a90a7c15dd102b13cc6a9f44515a9192f",
+            "outcome": "selected",
+            "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000037/abbv-20260930.htm"
+          }
+        ],
+        "unresolved_rules_by_publication_date": {}
+      },
+      "status": "done"
+    }
+  ],
+  "mode": "pinned_sources_live_model",
+  "model": [
+    {
+      "charge": 757,
+      "digest": "114e1fbab7abf38fd661a3ac2cd59631250e38846e8f95628262eefd9243b047",
+      "elapsed_ms": 4685,
+      "estimated_input": 2810,
+      "result": {
+        "errors": [],
+        "events": [
+          {
+            "component": "regular",
+            "component_basis": "model_proposal",
+            "field_errors": {},
+            "field_evidence": {
+              "amount": {
+                "quote": "dividend of $1.73 per share",
+                "source": {
+                  "paragraph_id": "p4"
+                },
+                "span": [
+                  150240,
+                  150267
+                ],
+                "value": "1.73"
+              },
+              "pay_date": {
+                "quote": "payable on August 14, 2026",
+                "source": {
+                  "paragraph_id": "p4"
+                },
+                "span": [
+                  150338,
+                  150364
+                ],
+                "value": "2026-08-14"
+              },
+              "record_date": {
+                "quote": "stockholders of record at the close of business on July 15, 2026",
+                "source": {
+                  "paragraph_id": "p4"
+                },
+                "span": [
+                  150272,
+                  150336
+                ],
+                "value": "2026-07-15"
+              }
+            },
+            "fields_grounded": 3,
+            "grounding_rejections": [],
+            "source": {
+              "paragraph_id": "p4"
+            }
+          }
+        ],
+        "input_tokens": 632,
+        "model_id": "gpt-6.1-sol",
+        "output_tokens": 125,
+        "schema_ok": true,
+        "usage_basis": "reported",
+        "usage_event_id": "d78c3151e4934d33aafc1f1b3e09e0dd"
+      },
+      "status": "done"
+    },
+    {
+      "charge": 470,
+      "digest": "49e1728124c273274e5e2324baa59a3a874407b18eee0acace77b17c9b8ab8f2",
+      "elapsed_ms": 6616,
+      "estimated_input": 2244,
+      "result": {
+        "errors": [],
+        "events": [
+          {
+            "component": "regular",
+            "component_basis": "model_proposal",
+            "field_errors": {},
+            "field_evidence": {
+              "amount": {
+                "quote": "dividend of $1.73 per share",
+                "source": {
+                  "paragraph_id": "p3"
+                },
+                "span": [
+                  118916,
+                  118943
+                ],
+                "value": "1.73"
+              },
+              "pay_date": {
+                "quote": "payable on May 15, 2026",
+                "source": {
+                  "paragraph_id": "p3"
+                },
+                "span": [
+                  118972,
+                  118995
+                ],
+                "value": "2026-05-15"
+              },
+              "record_date": {
+                "quote": "stockholders of record as of April 15, 2026",
+                "source": {
+                  "paragraph_id": "p3"
+                },
+                "span": [
+                  118999,
+                  119042
+                ],
+                "value": "2026-04-15"
+              }
+            },
+            "fields_grounded": 3,
+            "grounding_rejections": [],
+            "source": {
+              "paragraph_id": "p3"
+            }
+          }
+        ],
+        "input_tokens": 444,
+        "model_id": "gpt-6.1-sol",
+        "output_tokens": 26,
+        "schema_ok": true,
+        "usage_basis": "reported",
+        "usage_event_id": "31d427d131fd4b61b5ee43a4668c192c"
+      },
+      "status": "done"
+    },
+    {
+      "charge": 529,
+      "digest": "4deb76ded2f040136f32d61c8011c42240d5abccc3065eb1575a9cb16d99e1bb",
+      "elapsed_ms": 2393,
+      "estimated_input": 2455,
+      "result": {
+        "errors": [],
+        "events": [
+          {
+            "component": "regular",
+            "component_basis": "model_proposal",
+            "field_errors": {
+              "amount": "ambiguous_per_share_rate"
+            },
+            "field_evidence": {},
+            "fields_grounded": 0,
+            "grounding_rejections": [
+              "event_fields_insufficient"
+            ],
+            "source": {
+              "paragraph_id": "p3"
+            }
+          }
+        ],
+        "input_tokens": 503,
+        "model_id": "gpt-6.1-sol",
+        "output_tokens": 26,
+        "schema_ok": true,
+        "usage_basis": "reported",
+        "usage_event_id": "5b169f54422d404583d874c81edc9a7e"
+      },
+      "status": "done"
+    },
+    {
+      "charge": 859,
+      "digest": "a2f8f1f4d67829b35bb35bd563014c4a90a7c15dd102b13cc6a9f44515a9192f",
+      "elapsed_ms": 7951,
+      "estimated_input": 3001,
+      "result": {
+        "errors": [],
+        "events": [
+          {
+            "component": "regular",
+            "component_basis": "model_proposal",
+            "field_errors": {},
+            "field_evidence": {
+              "amount": {
+                "quote": "dividend of $1.73 per share",
+                "source": {
+                  "paragraph_id": "p4"
+                },
+                "span": [
+                  167253,
+                  167280
+                ],
+                "value": "1.73"
+              },
+              "pay_date": {
+                "quote": "payable on November 16, 2026",
+                "source": {
+                  "paragraph_id": "p4"
+                },
+                "span": [
+                  167354,
+                  167382
+                ],
+                "value": "2026-11-16"
+              },
+              "record_date": {
+                "quote": "stockholders of record at the close of business on October 15, 2026",
+                "source": {
+                  "paragraph_id": "p4"
+                },
+                "span": [
+                  167285,
+                  167352
+                ],
+                "value": "2026-10-15"
+              }
+            },
+            "fields_grounded": 3,
+            "grounding_rejections": [],
+            "source": {
+              "paragraph_id": "p4"
+            }
+          },
+          {
+            "component": "regular",
+            "component_basis": "model_proposal",
+            "field_errors": {
+              "amount": "per_share_amount_unbound"
+            },
+            "field_evidence": {},
+            "fields_grounded": 0,
+            "grounding_rejections": [
+              "event_fields_insufficient"
+            ],
+            "source": {
+              "paragraph_id": "p5"
+            }
+          }
+        ],
+        "input_tokens": 715,
+        "model_id": "gpt-6.1-sol",
+        "output_tokens": 144,
+        "schema_ok": true,
+        "usage_basis": "reported",
+        "usage_event_id": "a531f7252d524acdbb9c0417dda75ec5"
+      },
+      "status": "done"
+    }
+  ],
+  "real_model_calls": 4,
+  "summary": {
+    "discovery_outcomes": {
+      "candidate_found": 1
+    },
+    "document_jobs": {
+      "done": 4
+    },
+    "model_budget": {
+      "reserved_or_spent_calls": 4,
+      "reserved_or_spent_tokens": 2615,
+      "total_calls": 6,
+      "total_tokens": 48000
+    },
+    "model_jobs": {
+      "done": 4
+    },
+    "model_routes": {
+      "incomplete_or_ambiguous": 3,
+      "no_rule_event": 1
+    },
+    "occurrences": 4,
+    "reported_usage": {
+      "input_tokens": 2294,
+      "output_tokens": 321
+    },
+    "sec_status": {
+      "examined": 1
+    },
+    "securities": 1,
+    "simulated_usage": {},
+    "uncertain_model_jobs": 0
+  }
+}

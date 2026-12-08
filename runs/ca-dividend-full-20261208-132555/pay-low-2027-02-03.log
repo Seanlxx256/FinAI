@@ -1,0 +1,36 @@
+Windows research launcher: file locks, closed-file atomic replacement, reviewer authentication disabled
+Traceback (most recent call last):
+  File "<stdin>", line 66, in <module>
+  File "<frozen runpy>", line 294, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "tools/run_independent_discovery.py", line 357, in <module>
+    run(args)
+    ~~~^^^^^^
+  File "tools/run_independent_discovery.py", line 96, in run
+    return _capture(a, model, cfg)
+  File "tools/run_independent_discovery.py", line 123, in _capture
+    return _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener)
+  File "tools/run_independent_discovery.py", line 261, in _work
+    result=investigate(seed,entry=entry[t],fetchers=fs,db_path=journal,mode=policy,model=planner,
+                       limits=limits,index_fetcher=index,publisher_fetcher=publisher,evidence_cache=cache,
+                       web_fetcher=web,web_model=web_model,planning_trigger=planning_trigger,continue_search=continuation,
+                       issuer_fetcher_factory=bind_linked_origin,
+                       sibling_fetcher_factory=bind_corporate_sibling,sec_fetcher=sec,identity_fetcher=identity)
+  File "E:\work\_UBS\combined-ca\d2d\research_agent.py", line 357, in investigate
+    _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetcher,publisher_fetcher,web_fetcher,archives,
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+          evidence_cache,planning_trigger,issuer_fetcher_factory,web_model,sibling_fetcher_factory,sec_fetcher,identity_fetcher)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\work\_UBS\combined-ca\d2d\research_agent.py", line 667, in _work
+    else inspect_pinned(spec,sources[urlsplit(spec['url']).netloc],f.cache_dir,start,end,model,row['ticker'],case_id)
+         ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\work\_UBS\combined-ca\d2d\research_tools.py", line 571, in inspect_pinned
+    read=semantic_check(model,ticker,case_id,item,text)
+  File "E:\work\_UBS\combined-ca\d2d\research_resolution.py", line 126, in semantic_check
+    terms,errors=passage_terms(q,lo,x.get('terms',{})) if x['kind']=='current' else ({},[])
+                 ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\work\_UBS\combined-ca\d2d\research_resolution.py", line 95, in passage_terms
+    or name=='amount' and (n!=1 or rates[0]['amt'] not in quote)):
+                                   ~~~~~^^^
+IndexError: list index out of range

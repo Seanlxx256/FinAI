@@ -1,0 +1,668 @@
+{
+  "audit": {
+    "entries": [
+      {
+        "action": "batch_initialized",
+        "actor": "rule",
+        "at": "2026-12-08T02:54:27.990647+00:00",
+        "config_sha256": "8e523347bc5a1fe34bc6e098cfa0bb687a9973eb43e5972d4f2b2dcdeced80b5",
+        "entry_hash": "8050e76db2d0d0c4912581a877836d9fa3e7c2555852deb9356504791191416c",
+        "manifest_seed_count": 1,
+        "network_allowed": false,
+        "previous_hash": "",
+        "real_model_allowed": false,
+        "seeds_sha256": "b47911ae283d11a492424becf6b5139201f0c85338ce729c2429694df7763de8",
+        "seq": 1,
+        "universe": [
+          "DIS"
+        ],
+        "versions": [
+          "us-batch-6",
+          "content-parse-3",
+          "chunk-select-3",
+          "ai-reference-prompt-6",
+          "ai-reference-1"
+        ]
+      },
+      {
+        "action": "slice_started",
+        "actor": "scheduler",
+        "at": "2026-12-08T02:54:28.002267+00:00",
+        "entry_hash": "c6385d1625844abf4a21f765df28fffb3b165407dfc6b81f85871efd3a12fe63",
+        "max_jobs": 13,
+        "max_model_calls": 0,
+        "max_model_tokens": 0,
+        "max_seconds": 300,
+        "previous_hash": "8050e76db2d0d0c4912581a877836d9fa3e7c2555852deb9356504791191416c",
+        "retry_snapshots": false,
+        "seq": 2
+      },
+      {
+        "action": "discovery_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T02:54:28.009309+00:00",
+        "attempts": [
+          {
+            "detail": "",
+            "elapsed_ms": 2962,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 1,
+            "source_type": "REGULATOR",
+            "step": "sec_submissions",
+            "url": "https://data.sec.gov/submissions/CIK0001744489.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1906,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 2,
+            "source_type": "REGULATOR",
+            "step": "sec_filing_index",
+            "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000067/index.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1115,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 3,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000067/dis-20261117.htm"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1463,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 4,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000067/fy2027_q1xreportingxchange.htm"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 7010,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 5,
+            "source_type": "REGULATOR",
+            "step": "sec_filing_index",
+            "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000065/index.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 2429,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 6,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000065/fy2026_q4xerxex991.htm"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1183,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 7,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000065/dis-20261117.htm"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 2288,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 8,
+            "source_type": "ISSUER",
+            "step": "official_ir_home",
+            "url": "https://thewaltdisneycompany.com/press-releases/"
+          },
+          {
+            "detail": "not found",
+            "elapsed_ms": 1114,
+            "from_cache": false,
+            "http_status": 404,
+            "outcome": "NOT_FOUND",
+            "route_version": "independent-us-discovery",
+            "seq": 9,
+            "source_type": "ISSUER",
+            "step": "official_ir_archive_page",
+            "url": "https://thewaltdisneycompany.com/press-releases/page/2/"
+          },
+          {
+            "detail": "path disallowed by robots.txt",
+            "elapsed_ms": 0,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 10,
+            "source_type": "ISSUER",
+            "step": "research_search_site",
+            "url": "https://thewaltdisneycompany.com/?s=dividend+record+date+payment+2026"
+          },
+          {
+            "detail": "timeout",
+            "elapsed_ms": 19116,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "TIMEOUT",
+            "route_version": "independent-us-discovery",
+            "seq": 11,
+            "source_type": "VENDOR",
+            "step": "research_search_index",
+            "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=dividend+record+date+payment+per+share+2026+domainis%3Athewaltdisneycompany.com&mode=ArtList&format=json&maxrecords=15&startdatetime=20261117050000&enddatetime=20261118045959&sort=DateDesc"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1890,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 12,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://thewaltdisneycompany.com/news/"
+          },
+          {
+            "detail": "path disallowed by robots.txt",
+            "elapsed_ms": 0,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 13,
+            "source_type": "ISSUER",
+            "step": "research_search_site",
+            "url": "https://thewaltdisneycompany.com/?s=dividend"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 2187,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 14,
+            "source_type": "ISSUER",
+            "step": "research_search_feed",
+            "url": "https://thewaltdisneycompany.com/feed/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1903,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 15,
+            "source_type": "ISSUER",
+            "step": "research_search_feed",
+            "url": "https://thewaltdisneycompany.com/press-releases/feed/"
+          },
+          {
+            "detail": "shared host failure: timeout",
+            "elapsed_ms": 0,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "TIMEOUT",
+            "route_version": "independent-us-discovery",
+            "seq": 16,
+            "source_type": "VENDOR",
+            "step": "research_search_index",
+            "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=dividend+domainis%3Athewaltdisneycompany.com&mode=ArtList&format=json&maxrecords=15&startdatetime=20261117050000&enddatetime=20261118045959&sort=DateDesc"
+          },
+          {
+            "detail": "path disallowed by robots.txt",
+            "elapsed_ms": 0,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 17,
+            "source_type": "ISSUER",
+            "step": "research_search_site",
+            "url": "https://thewaltdisneycompany.com/?s=quarterly+results"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1844,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 18,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://thewaltdisneycompany.com/news/disney-q4-earnings-2026/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 7620,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 19,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://thewaltdisneycompany.com/company/"
+          },
+          {
+            "detail": "timeout",
+            "elapsed_ms": 13137,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "TIMEOUT",
+            "route_version": "independent-us-discovery",
+            "seq": 20,
+            "source_type": "ISSUER",
+            "step": "research_search_feed",
+            "url": "https://thewaltdisneycompany.com/company/feed/"
+          },
+          {
+            "detail": "shared host failure: timeout",
+            "elapsed_ms": 0,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "TIMEOUT",
+            "route_version": "independent-us-discovery",
+            "seq": 21,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://thewaltdisneycompany.com/news/golden-globe-award-nominations-2026/"
+          }
+        ],
+        "candidate_links": [
+          {
+            "digest": "05c58cc771fa3e26a05a0c8f62eac436a9a1c013c26ac74edeb418d7af296d7c",
+            "new_occurrence": true,
+            "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000065/fy2026_q4xerxex991.htm"
+          }
+        ],
+        "entry_hash": "059f81266d2e6c0a3fb14bb0abedc92605b81c21a22971fea8421735a8f7c6c1",
+        "previous_hash": "c6385d1625844abf4a21f765df28fffb3b165407dfc6b81f85871efd3a12fe63",
+        "rejected": [],
+        "seq": 3,
+        "summary": {
+          "attempt_counts": {
+            "NOT_FOUND": 1,
+            "OK": 13,
+            "ROBOTS_DISALLOWED": 3,
+            "TIMEOUT": 4
+          },
+          "candidate_links": 1,
+          "coverage_gaps": [
+            "ir_snapshot_or_budget_gap",
+            "source_attempt_incomplete"
+          ],
+          "discovery_outcome": "candidate_found",
+          "documents_available": 4,
+          "ir": {
+            "archive_pages": [
+              {
+                "sha256": "1d61a114d02fe865fbd2c2be54926fd44e9049f7d2e0a14ad3ef6c0d55650cae",
+                "url": "https://thewaltdisneycompany.com/press-releases/"
+              }
+            ],
+            "archive_stop": "page_unavailable",
+            "budget_limited": false,
+            "candidate_links": 0,
+            "complete": false,
+            "dated_articles": [],
+            "links_attempted": 0,
+            "ranked_links": 16,
+            "same_host_links": 14,
+            "scope": "configured issuer archive and same-host articles",
+            "status": "examined",
+            "unavailable_page": "https://thewaltdisneycompany.com/press-releases/page/2/",
+            "unavailable_reason": "not found",
+            "zero_links_reason": "all_dated_links_outside_window"
+          },
+          "origin": "manifest",
+          "rejected_links": 0,
+          "research_agent": {
+            "actions": 12,
+            "actions_by_type": {
+              "navigate": 12
+            },
+            "added_candidates": 0,
+            "audit_head": "ed49e5110a825a6ed5ce283d38c9b56c0cddc38c3686ea65c80689f0bce3ccb8",
+            "authority": "research_only",
+            "case_id": "43fb3531304536c9675357f78793e1b429c32e0fc7c86d4cda3e820dde5ea312",
+            "continuation": {
+              "blocked_hosts": [
+                "api.gdeltproject.org",
+                "thewaltdisneycompany.com"
+              ],
+              "frontier": [],
+              "state": "waiting_sources"
+            },
+            "coverage_complete": false,
+            "initial_candidates": 1,
+            "model_selections": 0,
+            "planner_calls": 0,
+            "planner_reported_tokens": {},
+            "remaining_evidence_need": {
+              "action": "resolve_unbound_event",
+              "document": "05c58cc771fa3e26a05a0c8f62eac436a9a1c013c26ac74edeb418d7af296d7c",
+              "event_key": "05c58cc771fa3e26a05a0c8f62eac436a9a1c013c26ac74edeb418d7af296d7c",
+              "missing": [
+                "distribution_amount",
+                "currency",
+                "record_date",
+                "pay_date"
+              ],
+              "published": "2026-11-17"
+            },
+            "rounds": 3,
+            "stop": "no_new_permitted_leads"
+          },
+          "review_leads": [],
+          "sec": {
+            "archive_page_gaps": [],
+            "archive_page_limit_reached": false,
+            "archive_pages_selected": 0,
+            "budget_limited": false,
+            "cik": "1744489",
+            "complete": false,
+            "filings_attempted": 2,
+            "identity_sha256": "63ff553842ad876480af2b3c2088343a5c275a43b4cab4332e1c24a557e956da",
+            "identity_source": "registered_cohort",
+            "matching_filings": 2,
+            "max_documents_per_filing": 2,
+            "older_index_not_examined": true,
+            "recent_list_oldest": "2020-04-02",
+            "retrieval": {
+              "document_access_failures": {},
+              "documents_read": 4,
+              "filing_indexes_read": 2,
+              "filing_indexes_unavailable": 0,
+              "unselected_filings": 0
+            },
+            "scope": "EDGAR recent current reports and selected exhibits",
+            "start_precedes_recent": false,
+            "status": "examined"
+          },
+          "ticker": "DIS"
+        },
+        "ticker": "DIS"
+      },
+      {
+        "action": "document_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T02:54:28.251190+00:00",
+        "decision": "no_rule_event",
+        "digest": "05c58cc771fa3e26a05a0c8f62eac436a9a1c013c26ac74edeb418d7af296d7c",
+        "entry_hash": "835edceaf6dce41363d35291259977afb54eeb8b7da333c6ca092e47afae1593",
+        "model_enqueued": false,
+        "previous_hash": "059f81266d2e6c0a3fb14bb0abedc92605b81c21a22971fea8421735a8f7c6c1",
+        "result_sha256": "fd7ac04f1984f123801fb2ed75e1bceef927e89ecc8394c7820c4a6758b99bf1",
+        "seq": 4,
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "05c58cc771fa3e26a05a0c8f62eac436a9a1c013c26ac74edeb418d7af296d7c",
+            "outcome": "selected",
+            "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000065/fy2026_q4xerxex991.htm"
+          }
+        ]
+      },
+      {
+        "action": "slice_stopped",
+        "actor": "scheduler",
+        "at": "2026-12-08T02:54:28.254987+00:00",
+        "elapsed_ms": 256,
+        "entry_hash": "bec6398ca4a14bd725b22d8954a467674ff78e8e176eee7019c49a285962b38f",
+        "jobs_completed": {
+          "discovery": 1,
+          "document": 1
+        },
+        "parse_cache": {
+          "hits": 0,
+          "misses": 1
+        },
+        "previous_hash": "835edceaf6dce41363d35291259977afb54eeb8b7da333c6ca092e47afae1593",
+        "seq": 5,
+        "stop_reason": "idle"
+      }
+    ],
+    "head": "bec6398ca4a14bd725b22d8954a467674ff78e8e176eee7019c49a285962b38f",
+    "status": "verified"
+  },
+  "config": {
+    "caches": [
+      "E:\\work\\_UBS\\combined-ca\\runs\\ca-a-live-bcc7cf3-20261208\\dis-rules\\snapshots"
+    ],
+    "discovery_limits": {
+      "max_archive_pages": 4,
+      "max_docs": 3,
+      "max_filings": 10,
+      "max_ir_links": 5,
+      "max_ir_pages": 3
+    },
+    "end": "2026-11-17",
+    "implementation_sha256": "f736ef0fb9579daac28c7ffd41b565fa79b86d7ea2a38c224fbb93af83393894",
+    "registry": {
+      "DIS": {
+        "ir_home": "https://thewaltdisneycompany.com/press-releases/"
+      }
+    },
+    "simulate_model": false,
+    "start": "2026-11-17",
+    "versions": [
+      "us-batch-6",
+      "content-parse-3",
+      "chunk-select-3",
+      "ai-reference-prompt-6",
+      "ai-reference-1"
+    ]
+  },
+  "coverage": [
+    {
+      "attempt_counts": {
+        "NOT_FOUND": 1,
+        "OK": 13,
+        "ROBOTS_DISALLOWED": 3,
+        "TIMEOUT": 4
+      },
+      "candidate_links": 1,
+      "coverage_gaps": [
+        "ir_snapshot_or_budget_gap",
+        "source_attempt_incomplete"
+      ],
+      "discovery_outcome": "candidate_found",
+      "documents_available": 4,
+      "elapsed_ms": 0,
+      "ir": {
+        "archive_pages": [
+          {
+            "sha256": "1d61a114d02fe865fbd2c2be54926fd44e9049f7d2e0a14ad3ef6c0d55650cae",
+            "url": "https://thewaltdisneycompany.com/press-releases/"
+          }
+        ],
+        "archive_stop": "page_unavailable",
+        "budget_limited": false,
+        "candidate_links": 0,
+        "complete": false,
+        "dated_articles": [],
+        "links_attempted": 0,
+        "ranked_links": 16,
+        "same_host_links": 14,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "examined",
+        "unavailable_page": "https://thewaltdisneycompany.com/press-releases/page/2/",
+        "unavailable_reason": "not found",
+        "zero_links_reason": "all_dated_links_outside_window"
+      },
+      "origin": "manifest",
+      "rejected_links": 0,
+      "research_agent": {
+        "actions": 12,
+        "actions_by_type": {
+          "navigate": 12
+        },
+        "added_candidates": 0,
+        "audit_head": "ed49e5110a825a6ed5ce283d38c9b56c0cddc38c3686ea65c80689f0bce3ccb8",
+        "authority": "research_only",
+        "case_id": "43fb3531304536c9675357f78793e1b429c32e0fc7c86d4cda3e820dde5ea312",
+        "continuation": {
+          "blocked_hosts": [
+            "api.gdeltproject.org",
+            "thewaltdisneycompany.com"
+          ],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 1,
+        "model_selections": 0,
+        "planner_calls": 0,
+        "planner_reported_tokens": {},
+        "remaining_evidence_need": {
+          "action": "resolve_unbound_event",
+          "document": "05c58cc771fa3e26a05a0c8f62eac436a9a1c013c26ac74edeb418d7af296d7c",
+          "event_key": "05c58cc771fa3e26a05a0c8f62eac436a9a1c013c26ac74edeb418d7af296d7c",
+          "missing": [
+            "distribution_amount",
+            "currency",
+            "record_date",
+            "pay_date"
+          ],
+          "published": "2026-11-17"
+        },
+        "rounds": 3,
+        "stop": "no_new_permitted_leads"
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "1744489",
+        "complete": false,
+        "filings_attempted": 2,
+        "identity_sha256": "63ff553842ad876480af2b3c2088343a5c275a43b4cab4332e1c24a557e956da",
+        "identity_source": "registered_cohort",
+        "matching_filings": 2,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2020-04-02",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 4,
+          "filing_indexes_read": 2,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "ticker": "DIS"
+    }
+  ],
+  "documents": [
+    {
+      "digest": "05c58cc771fa3e26a05a0c8f62eac436a9a1c013c26ac74edeb418d7af296d7c",
+      "elapsed_ms": 240,
+      "links": [
+        {
+          "published": "2026-11-17",
+          "source_type": "REGULATOR",
+          "ticker": "DIS",
+          "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000065/fy2026_q4xerxex991.htm"
+        }
+      ],
+      "result": {
+        "evidence_url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000065/fy2026_q4xerxex991.htm",
+        "model_route": "no_rule_event",
+        "omitted_rows": 0,
+        "references": 1,
+        "review_next_step": "manual_evidence_review",
+        "rules_by_publication_date": {
+          "2026-11-17": []
+        },
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "05c58cc771fa3e26a05a0c8f62eac436a9a1c013c26ac74edeb418d7af296d7c",
+            "outcome": "selected",
+            "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000065/fy2026_q4xerxex991.htm"
+          }
+        ],
+        "unresolved_rules_by_publication_date": {
+          "2026-11-17": [
+            {
+              "date_roles": [],
+              "declaration_recognized": true,
+              "field_errors": {
+                "amount": "unproven_or_unsupported_declaration"
+              },
+              "rate_spans": [
+                [
+                  13432,
+                  13459
+                ]
+              ],
+              "source": {
+                "paragraph_id": "p1"
+              }
+            }
+          ]
+        }
+      },
+      "status": "done"
+    }
+  ],
+  "mode": "offline_replay",
+  "model": [],
+  "real_model_calls": 0,
+  "summary": {
+    "discovery_outcomes": {
+      "candidate_found": 1
+    },
+    "document_jobs": {
+      "done": 1
+    },
+    "model_budget": {
+      "reserved_or_spent_calls": 0,
+      "reserved_or_spent_tokens": 0,
+      "total_calls": 0,
+      "total_tokens": 0
+    },
+    "model_jobs": {},
+    "model_routes": {
+      "no_rule_event": 1
+    },
+    "occurrences": 1,
+    "sec_status": {
+      "examined": 1
+    },
+    "securities": 1,
+    "simulated_usage": {}
+  }
+}

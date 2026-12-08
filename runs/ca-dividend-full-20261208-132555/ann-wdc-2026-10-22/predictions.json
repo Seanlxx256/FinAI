@@ -1,0 +1,133 @@
+{
+  "case_build_elapsed_ms": {
+    "WDC": 183
+  },
+  "case_results_sha256": "acd8ad46242dfe3e37d7ea2556676be04ed62344cf084b09a76b5008861cf1ff",
+  "protocol_sha256": "b831b42282951b67642ba6ecdde6a80a5ade891fc523d497fada40db9487166c",
+  "research_sha256": "f1f744f462adb6e59075b8ad2c9bee7408901d355dfae054477625730b315c6d",
+  "review_queue_sha256": "a36036210c1ea951266476b84336f719db3ee8f8765b4b493f5e074922d51671",
+  "rows": [
+    {
+      "candidates": [
+        {
+          "accession": "0001628280-26-066882",
+          "competing_components": [],
+          "doc_id": "516b52b34327bc2d",
+          "event_flags": [],
+          "event_type_hint": "CASH_DISTRIBUTION",
+          "fetched_at": "2026-12-08T05:41:03+00:00",
+          "field_suggestions": [
+            {
+              "extractor": "amount_per_share_v1",
+              "field": "distribution_amount",
+              "quote": "Dividend WD’s Board of Directors declared a cash dividend of $0.175 per share of the company’s common stock, which will be paid on December 17, 2026 to stockholders of record as of the close of business on December 4, 2026",
+              "span": [
+                3715,
+                3743
+              ],
+              "value": "0.175"
+            },
+            {
+              "extractor": "currency_symbol_derived_v1",
+              "field": "currency",
+              "quote": "Dividend WD’s Board of Directors declared a cash dividend of $0.175 per share of the company’s common stock, which will be paid on December 17, 2026 to stockholders of record as of the close of business on December 4, 2026",
+              "span": [
+                3715,
+                3743
+              ],
+              "value": "USD"
+            },
+            {
+              "extractor": "pay_payable_v1",
+              "field": "pay_date",
+              "quote": "Dividend WD’s Board of Directors declared a cash dividend of $0.175 per share of the company’s common stock, which will be paid on December 17, 2026 to stockholders of record as of the close of business on December 4, 2026",
+              "span": [
+                3789,
+                3814
+              ],
+              "value": "2026-12-17"
+            },
+            {
+              "extractor": "record_holders_v1",
+              "field": "record_date",
+              "quote": "Dividend WD’s Board of Directors declared a cash dividend of $0.175 per share of the company’s common stock, which will be paid on December 17, 2026 to stockholders of record as of the close of business on December 4, 2026",
+              "span": [
+                3818,
+                3888
+              ],
+              "value": "2026-12-04"
+            }
+          ],
+          "publication_date": "2026-10-22",
+          "sha256": "a38e81d1a1ec031ec694c98ca3bc05d0895fac17a05d9d14986f02b2c7d48d76",
+          "source_type": "REGULATOR",
+          "status": "needs_event_review",
+          "url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/a4ex991-pressreleaseq127.htm"
+        }
+      ],
+      "evidence_log_sha256": "8fe1652f7fa11741dd93942aeaec68426773dddf7a602e2b3fcded9aafd6f0d1",
+      "review_leads": [],
+      "ticker": "WDC"
+    }
+  ],
+  "source_access_sha256": "9a51db3d5001a2c9a066ba04c6914069c1b57fcb33f0d7bc7df311dffa726dbc",
+  "summary": {
+    "attributed_release_leads": 0,
+    "batch_outcomes": {
+      "candidate_found": 1
+    },
+    "candidates": 1,
+    "case_states": {
+      "human_review_required": 1
+    },
+    "context_calls": 0,
+    "continuation": {
+      "waiting_sources": 1
+    },
+    "document_model_calls": 1,
+    "initial_candidates": 1,
+    "issuer_status": {
+      "home_unavailable": 1
+    },
+    "model_configuration": "ready",
+    "model_selected_actions": 0,
+    "navigation_and_read_actions": {
+      "navigate": 3,
+      "read": 2
+    },
+    "new_candidate_documents": 0,
+    "planner_calls": 0,
+    "planner_calls_cap": 3,
+    "real_model_calls": 3,
+    "research_actions": 5,
+    "research_policy": "agent",
+    "reserved_document_calls": 3,
+    "review_leads": 0,
+    "review_queue": {
+      "human_review": 2
+    },
+    "shared_model_usage": [
+      {
+        "calls": 3,
+        "state": "done",
+        "tokens": 27738
+      }
+    ],
+    "tickers": 1,
+    "tickers_with_candidates": 1,
+    "wall_seconds": 75.08,
+    "work_slice": {
+      "elapsed_ms": 4409,
+      "jobs_completed": {
+        "discovery": 1,
+        "document": 1,
+        "model": 1
+      },
+      "parse_cache": {
+        "hits": 0,
+        "misses": 1
+      },
+      "stop_reason": "idle"
+    }
+  }
+}

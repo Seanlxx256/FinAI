@@ -1,0 +1,5076 @@
+{
+  "audit": {
+    "entries": [
+      {
+        "action": "batch_initialized",
+        "actor": "rule",
+        "at": "2026-12-08T05:58:54.171934+00:00",
+        "config_sha256": "f8bfc78e8104a59a5f003c013a5acaa566cbee7c53445e757c49bc01f8bd4779",
+        "entry_hash": "242d0171b6e5fdff0f12a3dd0f42d6e8902050be3e2f582f2a9920362006df95",
+        "manifest_seed_count": 1,
+        "network_allowed": true,
+        "previous_hash": "",
+        "real_model_allowed": true,
+        "seeds_sha256": "c0bcbaf74421cf949beef2bac93deb3b58e0b5fa58d68aeea54d8d1e4183888f",
+        "seq": 1,
+        "universe": [
+          "MSFT"
+        ],
+        "versions": [
+          "us-batch-6",
+          "content-parse-3",
+          "chunk-select-3",
+          "ai-reference-prompt-6",
+          "ai-reference-1"
+        ]
+      },
+      {
+        "action": "slice_started",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:58:54.185350+00:00",
+        "entry_hash": "22478600b22fc0837043ebcf7513fdfa62072c5016badc6c7567893fc7027205",
+        "max_jobs": 21,
+        "max_model_calls": 6,
+        "max_model_tokens": 48000,
+        "max_seconds": 300,
+        "previous_hash": "242d0171b6e5fdff0f12a3dd0f42d6e8902050be3e2f582f2a9920362006df95",
+        "retry_snapshots": false,
+        "seq": 2
+      },
+      {
+        "action": "discovery_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T05:58:54.195119+00:00",
+        "attempts": [
+          {
+            "detail": "",
+            "elapsed_ms": 2439,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 1,
+            "source_type": "REGULATOR",
+            "step": "sec_submissions",
+            "url": "https://data.sec.gov/submissions/CIK0000789019.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1875,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 2,
+            "source_type": "REGULATOR",
+            "step": "sec_filing_index",
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526448357/index.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1493,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 3,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526448357/d177209d8k.htm"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 809,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 4,
+            "source_type": "REGULATOR",
+            "step": "sec_filing_index",
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526447173/index.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1606,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 5,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526447173/d178557d8k.htm"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1369,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 6,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526447173/d178557dex11.htm"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 897,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 7,
+            "source_type": "REGULATOR",
+            "step": "sec_filing_index",
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436149/index.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 3263,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 8,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436149/msft-ex99_1.htm"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1480,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 9,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436149/msft-20261028.htm"
+          },
+          {
+            "detail": "http 301 same-origin location https://www.microsoft.com/en-us/investor/default",
+            "elapsed_ms": 1786,
+            "from_cache": false,
+            "http_status": 301,
+            "outcome": "HTTP_ERROR",
+            "route_version": "independent-us-discovery",
+            "seq": 10,
+            "source_type": "ISSUER",
+            "step": "official_ir_home",
+            "url": "https://www.microsoft.com/en-us/investor"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1602,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 11,
+            "source_type": "ISSUER",
+            "step": "official_ir_archive_page",
+            "url": "https://www.microsoft.com/en-us/investor/default"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1719,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 12,
+            "source_type": "ISSUER",
+            "step": "official_ir_announcement",
+            "url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2027-Q1/press-release-webcast"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1593,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 13,
+            "source_type": "ISSUER",
+            "step": "official_ir_announcement",
+            "url": "https://www.microsoft.com/en-us/investor/earnings/fy-2027-q1/press-release-webcast"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1427,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 14,
+            "source_type": "ISSUER",
+            "step": "official_ir_announcement",
+            "url": "https://www.microsoft.com/en-us/Investor/dividends-and-stock-history"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1687,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 15,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://www.microsoft.com/en-us/investor/faq"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 2371,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 16,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://news.microsoft.com/source/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 2635,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 17,
+            "source_type": "REGULATOR",
+            "step": "research_read_indexed_sec_release",
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1362,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 18,
+            "source_type": "ISSUER",
+            "step": "research_read_release",
+            "url": "https://news.microsoft.com/source/2026/12/02/microsoft-announces-quarterly-dividend-30"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1368,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 19,
+            "source_type": "ISSUER",
+            "step": "research_read_release",
+            "url": "https://news.microsoft.com/source/2026/09/15/microsoft-announces-quarterly-dividend-increase-7/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1372,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 20,
+            "source_type": "ISSUER",
+            "step": "research_read_release",
+            "url": "https://news.microsoft.com/source/2026/06/10/microsoft-announces-quarterly-dividend-29/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1161,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 21,
+            "source_type": "ISSUER",
+            "step": "research_search_feed",
+            "url": "https://news.microsoft.com/source/feed/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1366,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 22,
+            "source_type": "ISSUER",
+            "step": "research_read_release",
+            "url": "https://news.microsoft.com/source/2026/12/02/microsoft-announces-quarterly-dividend-30/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 864,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 23,
+            "source_type": "ISSUER",
+            "step": "research_search_feed",
+            "url": "https://news.microsoft.com/source/sample-page/feed/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1463,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 24,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://www.microsoft.com/en-us/investor/FAQ"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1843,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 25,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://www.microsoft.com/en-us/Investor/faq"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1359,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 26,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://news.microsoft.com/source/tag/press-releases/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1292,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 27,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://news.microsoft.com/source/topics/company-news/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1372,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 28,
+            "source_type": "ISSUER",
+            "step": "research_search_feed",
+            "url": "https://news.microsoft.com/source/tag/press-releases/feed/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1086,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 29,
+            "source_type": "ISSUER",
+            "step": "research_search_feed",
+            "url": "https://news.microsoft.com/source/topics/company-news/feed/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1409,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 30,
+            "source_type": "ISSUER",
+            "step": "research_read_release",
+            "url": "https://news.microsoft.com/source/2026/10/28/microsoft-earnings-press-release-available-on-investor-relations-website-31/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1416,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 31,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://news.microsoft.com/source/tag/press-releases/page/2/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1288,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 32,
+            "source_type": "ISSUER",
+            "step": "research_read_release",
+            "url": "https://news.microsoft.com/source/2026/10/07/microsoft-announces-quarterly-earnings-release-date-69/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1551,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 33,
+            "source_type": "ISSUER",
+            "step": "research_read_release",
+            "url": "https://news.microsoft.com/source/2026/07/29/microsoft-earnings-press-release-available-on-investor-relations-website-30/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1310,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 34,
+            "source_type": "ISSUER",
+            "step": "research_read_release",
+            "url": "https://news.microsoft.com/source/2026/07/08/microsoft-announces-quarterly-earnings-release-date-68/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1324,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 35,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://news.microsoft.com/source/tag/press-releases/page/3/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1316,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 36,
+            "source_type": "ISSUER",
+            "step": "research_read_release",
+            "url": "https://news.microsoft.com/source/2026/04/29/microsoft-earnings-press-release-available-on-investor-relations-website-29/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1443,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 37,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://news.microsoft.com/source/tag/press-releases/page/4/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1338,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 38,
+            "source_type": "ISSUER",
+            "step": "research_read_release",
+            "url": "https://news.microsoft.com/source/2026/04/08/microsoft-announces-quarterly-earnings-release-date-67/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1334,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 39,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://news.microsoft.com/source/tag/press-releases/page/5/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1429,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 40,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://news.microsoft.com/source/tag/press-releases/page/6/"
+          }
+        ],
+        "candidate_links": [
+          {
+            "digest": "be26713aa40192a8dd48f0c46b96c7e91ed5a595bd5fc7a704adcf6d8811d524",
+            "new_occurrence": true,
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436149/msft-ex99_1.htm"
+          },
+          {
+            "digest": "c4b6fcdf517febfddcfcceb039669ae96b314a77eb2586910b1930b530b3cce3",
+            "new_occurrence": true,
+            "url": "https://news.microsoft.com/source/2026/12/02/microsoft-announces-quarterly-dividend-30"
+          },
+          {
+            "digest": "3336972651cf8d143aeb6d4f57163e076b8a2f848f7cf103f7cf3419ca7745a1",
+            "new_occurrence": true,
+            "url": "https://news.microsoft.com/source/2026/09/15/microsoft-announces-quarterly-dividend-increase-7/"
+          },
+          {
+            "digest": "766751a2f4521286480dd10141a612776cb0250a08cad4313d480f23f7f45a46",
+            "new_occurrence": true,
+            "url": "https://news.microsoft.com/source/2026/06/10/microsoft-announces-quarterly-dividend-29/"
+          },
+          {
+            "digest": "1c1da78a8606c4bf61c5218ea2c02e7b885adfd9c58fd26b233e57bbb907bb9a",
+            "new_occurrence": true,
+            "url": "https://news.microsoft.com/source/2026/12/02/microsoft-announces-quarterly-dividend-30/"
+          }
+        ],
+        "entry_hash": "37886fc936fa804d12b62d62a0c1237ef05fdbbbf151ab3e77877ffcbee5d332",
+        "previous_hash": "22478600b22fc0837043ebcf7513fdfa62072c5016badc6c7567893fc7027205",
+        "rejected": [],
+        "seq": 3,
+        "summary": {
+          "attempt_counts": {
+            "HTTP_ERROR": 1,
+            "OK": 39
+          },
+          "candidate_links": 5,
+          "coverage_gaps": [
+            "budget_limited",
+            "ir_snapshot_or_budget_gap",
+            "unresolved_discovery_leads",
+            "source_attempt_incomplete"
+          ],
+          "discovery_outcome": "candidate_found",
+          "documents_available": 6,
+          "ir": {
+            "archive_pages": [
+              {
+                "sha256": "f601997d99ce83b2549272b78a66e0a1d48c067080a5d905ab40a32604d730b5",
+                "url": "https://www.microsoft.com/en-us/investor/default"
+              }
+            ],
+            "archive_stop": "no_next_link",
+            "budget_limited": true,
+            "candidate_links": 5,
+            "complete": false,
+            "dated_articles": [],
+            "links_attempted": 3,
+            "ranked_links": 11,
+            "same_host_links": 5,
+            "scope": "configured issuer archive and same-host articles",
+            "status": "examined",
+            "unresolved_articles": [
+              {
+                "reason": "publisher_identity_mismatch",
+                "sha256": "484e897d5af55bcabe5f7a7d78dd31ef825765a538e3bf8f85d7a50a74c51978",
+                "url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2027-Q1/press-release-webcast"
+              },
+              {
+                "reason": "publisher_identity_mismatch",
+                "sha256": "7fe18f3d8f5508ded7eb4aaafbddb03a7ad959126da1fcb2646d359b0f07f502",
+                "url": "https://www.microsoft.com/en-us/Investor/dividends-and-stock-history"
+              }
+            ]
+          },
+          "origin": "manifest",
+          "rejected_links": 0,
+          "research_agent": {
+            "actions": 28,
+            "actions_by_type": {
+              "navigate": 17,
+              "read": 11
+            },
+            "added_candidates": 4,
+            "audit_head": "2f9e16d8876864f1f0d3343bbc5f0d48fae41c49814389dec893dbfce40c9cc4",
+            "authority": "research_only",
+            "case_id": "673de34512549651c24aac8dab4e579fcde0927eee9ad5360500279c60b94546",
+            "continuation": {
+              "blocked_hosts": [],
+              "frontier": [
+                {
+                  "id": "be8c36949da70af3",
+                  "kind_hint": null,
+                  "label": "7",
+                  "origin": "7b9a6bfda25ff2172017058c2f48dc910dab7c0128c9078119ee760e22c71b97",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://news.microsoft.com/source/tag/press-releases/page/7/"
+                },
+                {
+                  "id": "e3e0312c55782e96",
+                  "kind_hint": null,
+                  "label": "8",
+                  "origin": "a49efca25b5e2e2406d2b410a66a4a39b6569bb41dd1f245669cfd4c79938e87",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://news.microsoft.com/source/tag/press-releases/page/8/"
+                },
+                {
+                  "id": "5e7af022c1339cda",
+                  "kind_hint": null,
+                  "label": "875",
+                  "origin": "df657477f4edca7d30572c46356a4de1c6bf6ff68d76f6d04aed701b3d598b8c",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://news.microsoft.com/source/tag/press-releases/page/875/"
+                },
+                {
+                  "id": "d6acfb7cb43833b2",
+                  "kind_hint": null,
+                  "label": "View all latest news View all",
+                  "origin": "73b8c3ac435ea570a693fa21b5f05dace503af14767579663f76cf548d91f39f",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://news.microsoft.com/source/view-all/"
+                },
+                {
+                  "id": "f84a2dfda26975e7",
+                  "kind_hint": null,
+                  "label": "View all company-news posts View all",
+                  "origin": "3664179be8e0df108ccc1e9c914d9147f75ca91cb99e27821af7ecbd4b64b62b",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://news.microsoft.com/source/view-all/?_categories=company-news"
+                },
+                {
+                  "id": "8c5f86540dbdb7c4",
+                  "kind_hint": null,
+                  "label": "Metrics",
+                  "origin": "f601997d99ce83b2549272b78a66e0a1d48c067080a5d905ab40a32604d730b5",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2027-Q1/metrics"
+                },
+                {
+                  "id": "b9151efc7b4404e7",
+                  "kind_hint": null,
+                  "label": "Related inforation View latest Earnings Release View latest Earnings Release",
+                  "origin": "0fe2b50fb6d247361d1d0f6eefe7a81213708c8da094292e407b3dfe08287fc5",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://www.microsoft.com/en-us/Investor/earnings/default"
+                },
+                {
+                  "id": "3184bec5fab0f5a0",
+                  "kind_hint": null,
+                  "label": "earnings earnings",
+                  "origin": "0fe2b50fb6d247361d1d0f6eefe7a81213708c8da094292e407b3dfe08287fc5",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://www.microsoft.com/en-us/investor/earnings"
+                },
+                {
+                  "id": "f1b463cdf85c58a5",
+                  "kind_hint": null,
+                  "label": "Microsoft announces quarterly dividend",
+                  "origin": "aad9b943c79fd67e6bc2230d7e88a4ad1a6a274712c96199d9579117f83d1dca",
+                  "published": null,
+                  "rank": 53,
+                  "tool": "read_release",
+                  "url": "https://news.microsoft.com/source/2026/03/10/microsoft-announces-quarterly-dividend-28/",
+                  "url_date_hint": "2026-03-10"
+                },
+                {
+                  "id": "8592bbd051c37a14",
+                  "kind_hint": null,
+                  "label": "Microsoft announces quarterly dividend",
+                  "origin": "7b9a6bfda25ff2172017058c2f48dc910dab7c0128c9078119ee760e22c71b97",
+                  "published": null,
+                  "rank": 53,
+                  "tool": "read_release",
+                  "url": "https://news.microsoft.com/source/2025/12/02/microsoft-announces-quarterly-dividend-27/",
+                  "url_date_hint": "2025-12-02"
+                },
+                {
+                  "id": "22abdf2656f098e0",
+                  "kind_hint": null,
+                  "label": "Microsoft announces quarterly dividend increase",
+                  "origin": "7b9a6bfda25ff2172017058c2f48dc910dab7c0128c9078119ee760e22c71b97",
+                  "published": null,
+                  "rank": 53,
+                  "tool": "read_release",
+                  "url": "https://news.microsoft.com/source/2025/09/15/microsoft-announces-quarterly-dividend-increase-6/",
+                  "url_date_hint": "2025-09-15"
+                },
+                {
+                  "id": "78550dc75c5e91ac",
+                  "kind_hint": null,
+                  "label": "Microsoft announces quarterly dividend",
+                  "origin": "a49efca25b5e2e2406d2b410a66a4a39b6569bb41dd1f245669cfd4c79938e87",
+                  "published": null,
+                  "rank": 53,
+                  "tool": "read_release",
+                  "url": "https://news.microsoft.com/source/2025/06/10/microsoft-announces-quarterly-dividend-26/",
+                  "url_date_hint": "2025-06-10"
+                },
+                {
+                  "id": "241742f5a2639e45",
+                  "kind_hint": null,
+                  "label": "",
+                  "origin": "publisher robots.txt",
+                  "published": null,
+                  "rank": 46,
+                  "tool": "search_sitemap",
+                  "url": "https://news.microsoft.com/de-de/sitemap_index.xml"
+                },
+                {
+                  "id": "922b73da12b49018",
+                  "kind_hint": null,
+                  "label": "",
+                  "origin": "publisher robots.txt",
+                  "published": null,
+                  "rank": 46,
+                  "tool": "search_sitemap",
+                  "url": "https://news.microsoft.com/en-au/sitemap_index.xml"
+                },
+                {
+                  "id": "9b1baccfa1acded9",
+                  "kind_hint": null,
+                  "label": "",
+                  "origin": "publisher robots.txt",
+                  "published": null,
+                  "rank": 46,
+                  "tool": "search_sitemap",
+                  "url": "https://news.microsoft.com/en-gb/sitemap_index.xml"
+                },
+                {
+                  "id": "bcf0a189e50b2344",
+                  "kind_hint": null,
+                  "label": "",
+                  "origin": "publisher robots.txt",
+                  "published": null,
+                  "rank": 46,
+                  "tool": "search_sitemap",
+                  "url": "https://news.microsoft.com/en-in/sitemap_index.xml"
+                },
+                {
+                  "id": "a3d9704651eb9d77",
+                  "kind_hint": null,
+                  "label": "",
+                  "origin": "publisher robots.txt",
+                  "published": null,
+                  "rank": 46,
+                  "tool": "search_sitemap",
+                  "url": "https://news.microsoft.com/es-xl/sitemap_index.xml"
+                },
+                {
+                  "id": "7c95b62a2b3e8985",
+                  "kind_hint": null,
+                  "label": "",
+                  "origin": "publisher robots.txt",
+                  "published": null,
+                  "rank": 46,
+                  "tool": "search_sitemap",
+                  "url": "https://news.microsoft.com/it-it/sitemap_index.xml"
+                },
+                {
+                  "id": "a55c046e1ac08bad",
+                  "kind_hint": null,
+                  "label": "",
+                  "origin": "publisher robots.txt",
+                  "published": null,
+                  "rank": 46,
+                  "tool": "search_sitemap",
+                  "url": "https://news.microsoft.com/ja-jp/sitemap_index.xml"
+                },
+                {
+                  "id": "4b64dc41a449983f",
+                  "kind_hint": null,
+                  "label": "",
+                  "origin": "publisher robots.txt",
+                  "published": null,
+                  "rank": 46,
+                  "tool": "search_sitemap",
+                  "url": "https://news.microsoft.com/ko-kr/sitemap_index.xml"
+                },
+                {
+                  "id": "8b072849ec0347ea",
+                  "kind_hint": null,
+                  "label": "",
+                  "origin": "publisher robots.txt",
+                  "published": null,
+                  "rank": 46,
+                  "tool": "search_sitemap",
+                  "url": "https://news.microsoft.com/ro-ro/sitemap_index.xml"
+                },
+                {
+                  "id": "f5d37ca97624cb6e",
+                  "kind_hint": null,
+                  "label": "",
+                  "origin": "publisher robots.txt",
+                  "published": null,
+                  "rank": 46,
+                  "tool": "search_sitemap",
+                  "url": "https://news.microsoft.com/sitemap_index.xml"
+                },
+                {
+                  "id": "8861253e2f250293",
+                  "kind_hint": null,
+                  "label": "Find publisher sitemap",
+                  "origin": "standard publisher index",
+                  "published": null,
+                  "rank": 46,
+                  "tool": "search_sitemap",
+                  "url": "https://www.microsoft.com/sitemap.xml"
+                },
+                {
+                  "id": "436ac9eb9d1d004c",
+                  "kind_hint": null,
+                  "label": "Microsoft earnings press release available on Investor Relations website",
+                  "origin": "aad9b943c79fd67e6bc2230d7e88a4ad1a6a274712c96199d9579117f83d1dca",
+                  "published": null,
+                  "rank": 27,
+                  "tool": "read_release",
+                  "url": "https://news.microsoft.com/source/2026/01/28/microsoft-earnings-press-release-available-on-investor-relations-website-28/",
+                  "url_date_hint": "2026-01-28"
+                },
+                {
+                  "id": "07ea3a894ec4fca5",
+                  "kind_hint": null,
+                  "label": "Microsoft announces quarterly earnings release date",
+                  "origin": "7b9a6bfda25ff2172017058c2f48dc910dab7c0128c9078119ee760e22c71b97",
+                  "published": null,
+                  "rank": 27,
+                  "tool": "read_release",
+                  "url": "https://news.microsoft.com/source/2026/01/07/microsoft-announces-quarterly-earnings-release-date-66/",
+                  "url_date_hint": "2026-01-07"
+                },
+                {
+                  "id": "e525f09c43a2cf8a",
+                  "kind_hint": null,
+                  "label": "Microsoft announces quarterly earnings release date",
+                  "origin": "7b9a6bfda25ff2172017058c2f48dc910dab7c0128c9078119ee760e22c71b97",
+                  "published": null,
+                  "rank": 27,
+                  "tool": "read_release",
+                  "url": "https://news.microsoft.com/source/2025/10/08/microsoft-announces-quarterly-earnings-release-date-65/",
+                  "url_date_hint": "2025-10-08"
+                },
+                {
+                  "id": "8556055166617243",
+                  "kind_hint": null,
+                  "label": "Microsoft earnings press release available on Investor Relations website",
+                  "origin": "a49efca25b5e2e2406d2b410a66a4a39b6569bb41dd1f245669cfd4c79938e87",
+                  "published": null,
+                  "rank": 27,
+                  "tool": "read_release",
+                  "url": "https://news.microsoft.com/source/2025/07/30/microsoft-earnings-press-release-available-on-investor-relations-website-27/",
+                  "url_date_hint": "2025-07-30"
+                },
+                {
+                  "id": "8565825774726ee9",
+                  "kind_hint": null,
+                  "label": "Microsoft announces quarterly earnings release date",
+                  "origin": "a49efca25b5e2e2406d2b410a66a4a39b6569bb41dd1f245669cfd4c79938e87",
+                  "published": null,
+                  "rank": 27,
+                  "tool": "read_release",
+                  "url": "https://news.microsoft.com/source/2025/07/09/microsoft-announces-quarterly-earnings-release-date-64/",
+                  "url_date_hint": "2025-07-09"
+                },
+                {
+                  "id": "9ba8e101b83b9c80",
+                  "kind_hint": null,
+                  "label": "Microsoft earnings press release available on Investor Relations website",
+                  "origin": "a49efca25b5e2e2406d2b410a66a4a39b6569bb41dd1f245669cfd4c79938e87",
+                  "published": null,
+                  "rank": 27,
+                  "tool": "read_release",
+                  "url": "https://news.microsoft.com/source/2025/04/30/microsoft-earnings-press-release-available-on-investor-relations-website-26/",
+                  "url_date_hint": "2025-04-30"
+                }
+              ],
+              "state": "ready"
+            },
+            "coverage_complete": false,
+            "initial_candidates": 1,
+            "model_selections": 1,
+            "planner_calls": 1,
+            "planner_reported_tokens": {
+              "input": 631,
+              "output": 28
+            },
+            "remaining_evidence_need": {
+              "action": "find_corroborating_official_terms",
+              "component": "unknown",
+              "component_unresolved": true,
+              "document": "1c1da78a8606c4bf61c5218ea2c02e7b885adfd9c58fd26b233e57bbb907bb9a",
+              "event_key": "778b17d0eaaf9292b7314b8634d70b5c77e8b628dbe7a244069b8250ca4528eb",
+              "fields": {
+                "amount": "0.98",
+                "ex_date": "2027-02-18",
+                "pay_date": "2027-03-11",
+                "record_date": "2027-02-18"
+              },
+              "missing": [
+                "currency"
+              ],
+              "published": "2026-12-02"
+            },
+            "rounds": 2,
+            "stop": "action_budget"
+          },
+          "review_leads": [],
+          "sec": {
+            "archive_page_gaps": [],
+            "archive_page_limit_reached": false,
+            "archive_pages_selected": 0,
+            "budget_limited": true,
+            "cik": "789019",
+            "complete": false,
+            "filings_attempted": 3,
+            "identity_sha256": "d933284d6500420f349cb78dd9a45f91fecbd7e6b14a03d21dc8fdb61a606302",
+            "identity_source": "registered_cohort",
+            "matching_filings": 9,
+            "max_documents_per_filing": 2,
+            "older_index_not_examined": true,
+            "recent_list_oldest": "2020-09-11",
+            "retrieval": {
+              "document_access_failures": {},
+              "documents_read": 5,
+              "filing_indexes_read": 3,
+              "filing_indexes_unavailable": 0,
+              "unselected_filings": 6
+            },
+            "scope": "EDGAR recent current reports and selected exhibits",
+            "start_precedes_recent": false,
+            "status": "examined"
+          },
+          "source_confirmation": {
+            "checks": [],
+            "unresolved_leads": [
+              {
+                "label": "",
+                "search_rank": 8,
+                "url": "https://www.slickcharts.com/symbol/MSFT/dividend"
+              },
+              {
+                "label": "",
+                "search_rank": 10,
+                "url": "https://www.tipranks.com/stocks/msft/dividends"
+              },
+              {
+                "label": "",
+                "search_rank": 11,
+                "url": "https://www.aastocks.com/en/usq/analysis/dividend.aspx?symbol=MSFT"
+              },
+              {
+                "label": "",
+                "search_rank": 13,
+                "url": "https://www.aries.com/us/en/stocks/MSFT/dividends"
+              },
+              {
+                "label": "Investor FAQ or dividend history",
+                "search_rank": 14,
+                "url": "https://dividendgrowthinvestingandretirement.com/dividend-history/msft/"
+              },
+              {
+                "label": "",
+                "search_rank": 20,
+                "url": "https://www.reddit.com/r/dividends/comments/1wi56lv/microsoft_msft_dividend_increase_2026/"
+              },
+              {
+                "label": "",
+                "search_rank": 21,
+                "url": "https://www.kiplinger.com/investing/dividend-increases-stocks-with-rising-payouts"
+              },
+              {
+                "label": "",
+                "search_rank": 23,
+                "url": "https://www.kiplinger.com/investing/stocks/dividend-stocks/best-dividend-stocks-you-can-count-on"
+              },
+              {
+                "label": "",
+                "search_rank": 25,
+                "url": "https://www.kiplinger.com/investing/stocks/601018/kiplinger-dividend-15-our-favorite-dividend-paying-stocks"
+              },
+              {
+                "label": "",
+                "search_rank": 26,
+                "url": "https://moneyweek.com/investments/dividend-stocks/how-to-harness-the-power-of-dividends"
+              },
+              {
+                "label": "",
+                "search_rank": 27,
+                "url": "https://en.wikipedia.org/wiki/Ex-dividend_date"
+              },
+              {
+                "label": "",
+                "search_rank": 23,
+                "url": "https://en.wikipedia.org/wiki/Special_dividend"
+              }
+            ]
+          },
+          "ticker": "MSFT"
+        },
+        "ticker": "MSFT"
+      },
+      {
+        "action": "document_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T05:58:54.235351+00:00",
+        "decision": "incomplete_or_ambiguous",
+        "digest": "1c1da78a8606c4bf61c5218ea2c02e7b885adfd9c58fd26b233e57bbb907bb9a",
+        "entry_hash": "3c9aae6deda985665c0d86b1a29e525fabc2ad7edca8a7f26e5c8d8db3ef0ce9",
+        "model_enqueued": true,
+        "previous_hash": "37886fc936fa804d12b62d62a0c1237ef05fdbbbf151ab3e77877ffcbee5d332",
+        "result_sha256": "66876b3641568a2af98a86091fb516d539bbd55149d6aa48fa8335873d87f212",
+        "seq": 4,
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "1c1da78a8606c4bf61c5218ea2c02e7b885adfd9c58fd26b233e57bbb907bb9a",
+            "outcome": "selected",
+            "url": "https://news.microsoft.com/source/2026/12/02/microsoft-announces-quarterly-dividend-30/"
+          }
+        ]
+      },
+      {
+        "action": "document_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T05:58:54.271439+00:00",
+        "decision": "no_rule_event",
+        "digest": "3336972651cf8d143aeb6d4f57163e076b8a2f848f7cf103f7cf3419ca7745a1",
+        "entry_hash": "03ecf28885e6e2a7ef6e7d014a08b175549d65f4617bbc3c91f279eb5c7e05eb",
+        "model_enqueued": true,
+        "previous_hash": "3c9aae6deda985665c0d86b1a29e525fabc2ad7edca8a7f26e5c8d8db3ef0ce9",
+        "result_sha256": "45c950addcd10d642c69f87da9c95a57ef7b52e1d2e7f043b49940fc64e88ffc",
+        "seq": 5,
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "3336972651cf8d143aeb6d4f57163e076b8a2f848f7cf103f7cf3419ca7745a1",
+            "outcome": "selected",
+            "url": "https://news.microsoft.com/source/2026/09/15/microsoft-announces-quarterly-dividend-increase-7/"
+          }
+        ]
+      },
+      {
+        "action": "document_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T05:58:54.307890+00:00",
+        "decision": "incomplete_or_ambiguous",
+        "digest": "766751a2f4521286480dd10141a612776cb0250a08cad4313d480f23f7f45a46",
+        "entry_hash": "b3d139787ef9d7655de77e5709d806b5665c83159ef62027edee9925fe1a444f",
+        "model_enqueued": true,
+        "previous_hash": "03ecf28885e6e2a7ef6e7d014a08b175549d65f4617bbc3c91f279eb5c7e05eb",
+        "result_sha256": "d3487def501514237e44017bb74de78eb1fcbd68f6ac514b21fe65f841e5571b",
+        "seq": 6,
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "766751a2f4521286480dd10141a612776cb0250a08cad4313d480f23f7f45a46",
+            "outcome": "selected",
+            "url": "https://news.microsoft.com/source/2026/06/10/microsoft-announces-quarterly-dividend-29/"
+          }
+        ]
+      },
+      {
+        "action": "document_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T05:58:57.292365+00:00",
+        "decision": "incomplete_or_ambiguous",
+        "digest": "be26713aa40192a8dd48f0c46b96c7e91ed5a595bd5fc7a704adcf6d8811d524",
+        "entry_hash": "43f4b02dfd6eeaf059e6f4a156d117222ffc4bafabebbb11a165e41ca29f3ad8",
+        "model_enqueued": true,
+        "previous_hash": "b3d139787ef9d7655de77e5709d806b5665c83159ef62027edee9925fe1a444f",
+        "result_sha256": "896eb72abb756b4450d9eb704cc86275c0a876f0c283df2a0dba4b2c8c6b5472",
+        "seq": 7,
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "be26713aa40192a8dd48f0c46b96c7e91ed5a595bd5fc7a704adcf6d8811d524",
+            "outcome": "selected",
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436149/msft-ex99_1.htm"
+          }
+        ]
+      },
+      {
+        "action": "document_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T05:58:57.325062+00:00",
+        "decision": "incomplete_or_ambiguous",
+        "digest": "c4b6fcdf517febfddcfcceb039669ae96b314a77eb2586910b1930b530b3cce3",
+        "entry_hash": "5c1ed053d1ea25c38ff2af023c285ce966d2c8e7d0c64421e672457207226251",
+        "model_enqueued": true,
+        "previous_hash": "43f4b02dfd6eeaf059e6f4a156d117222ffc4bafabebbb11a165e41ca29f3ad8",
+        "result_sha256": "6d6fb39301b73e0847ef25bd8886ce248e10f42f60e559f85924d9581d5dd45c",
+        "seq": 8,
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "c4b6fcdf517febfddcfcceb039669ae96b314a77eb2586910b1930b530b3cce3",
+            "outcome": "selected",
+            "url": "https://news.microsoft.com/source/2026/12/02/microsoft-announces-quarterly-dividend-30"
+          }
+        ]
+      },
+      {
+        "action": "model_reserved",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:58:57.328888+00:00",
+        "charge": 1877,
+        "digest": "1c1da78a8606c4bf61c5218ea2c02e7b885adfd9c58fd26b233e57bbb907bb9a",
+        "entry_hash": "058a808b15f544a5b567a72853fa442e95bd4beb324ba60cdf2f4ce72dac3e57",
+        "estimated_input": 1365,
+        "output_limit": 512,
+        "previous_hash": "5c1ed053d1ea25c38ff2af023c285ce966d2c8e7d0c64421e672457207226251",
+        "prompt_sha256": "5940c6defe42cee778aa073490e5003ab9694d46911117216f9102508ecd6027",
+        "provider": "gpt-6.1-sol",
+        "seq": 9
+      },
+      {
+        "action": "model_recorded",
+        "actor": "live_model",
+        "at": "2026-12-08T05:59:01.397247+00:00",
+        "digest": "1c1da78a8606c4bf61c5218ea2c02e7b885adfd9c58fd26b233e57bbb907bb9a",
+        "entry_hash": "cc9c5b6f75ffe34d95c7fd99a0f961287223ec0fed3162597e320371cecdcee5",
+        "input_tokens": 271,
+        "output_tokens": 26,
+        "previous_hash": "058a808b15f544a5b567a72853fa442e95bd4beb324ba60cdf2f4ce72dac3e57",
+        "result_sha256": "6ad58c715ff68472731123e393189e8b795769922307c6733a882aecaa2f95da",
+        "schema_ok": true,
+        "seq": 10,
+        "usage_basis": "reported"
+      },
+      {
+        "action": "model_reserved",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:59:01.400871+00:00",
+        "charge": 1875,
+        "digest": "766751a2f4521286480dd10141a612776cb0250a08cad4313d480f23f7f45a46",
+        "entry_hash": "04d375c51dd302d87899d02ef07541881458053b8fdde7e6a38fc8697b33e2fa",
+        "estimated_input": 1363,
+        "output_limit": 512,
+        "previous_hash": "cc9c5b6f75ffe34d95c7fd99a0f961287223ec0fed3162597e320371cecdcee5",
+        "prompt_sha256": "08d6b9a168fb5e7fe19f572368418ad66ddb918059067ec621321432b89b58d8",
+        "provider": "gpt-6.1-sol",
+        "seq": 11
+      },
+      {
+        "action": "model_recorded",
+        "actor": "live_model",
+        "at": "2026-12-08T05:59:03.786027+00:00",
+        "digest": "766751a2f4521286480dd10141a612776cb0250a08cad4313d480f23f7f45a46",
+        "entry_hash": "1ccbd976adb601900cc9df6bb61279876ef829e23f28cc94ee7cfbbfba945554",
+        "input_tokens": 272,
+        "output_tokens": 26,
+        "previous_hash": "04d375c51dd302d87899d02ef07541881458053b8fdde7e6a38fc8697b33e2fa",
+        "result_sha256": "aa2c773525c5c0f1df139039cd7820a8d6645eaacc6f4a9252660ce4cfb6477c",
+        "schema_ok": true,
+        "seq": 12,
+        "usage_basis": "reported"
+      },
+      {
+        "action": "model_reserved",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:59:03.790714+00:00",
+        "charge": 6062,
+        "digest": "be26713aa40192a8dd48f0c46b96c7e91ed5a595bd5fc7a704adcf6d8811d524",
+        "entry_hash": "0e5bdfeb7930a2d51f462590424ccf77cc4f5c7d5558b8464dd07a0245455cf5",
+        "estimated_input": 5550,
+        "output_limit": 512,
+        "previous_hash": "1ccbd976adb601900cc9df6bb61279876ef829e23f28cc94ee7cfbbfba945554",
+        "prompt_sha256": "518afd698909228757b7536e9a3ec475b88b66093ca14677fe23d9b0c89d4504",
+        "provider": "gpt-6.1-sol",
+        "seq": 13
+      },
+      {
+        "action": "model_recorded",
+        "actor": "live_model",
+        "at": "2026-12-08T05:59:10.481408+00:00",
+        "digest": "be26713aa40192a8dd48f0c46b96c7e91ed5a595bd5fc7a704adcf6d8811d524",
+        "entry_hash": "86b5b4ba10f31e943b8cffbe9202c6d7bfa76feeed0be2bb53891ae7946cd60a",
+        "input_tokens": 1752,
+        "output_tokens": 317,
+        "previous_hash": "0e5bdfeb7930a2d51f462590424ccf77cc4f5c7d5558b8464dd07a0245455cf5",
+        "result_sha256": "001a13a8ceb9b29c09a464385903ec8900b03bc04891c465185685fd3993d7c6",
+        "schema_ok": true,
+        "seq": 14,
+        "usage_basis": "reported"
+      },
+      {
+        "action": "model_reserved",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:59:10.485061+00:00",
+        "charge": 1877,
+        "digest": "c4b6fcdf517febfddcfcceb039669ae96b314a77eb2586910b1930b530b3cce3",
+        "entry_hash": "dd1b230d9e55e00b1923018d6e96172df6f1487c78d682e534d3ae56a3996184",
+        "estimated_input": 1365,
+        "output_limit": 512,
+        "previous_hash": "86b5b4ba10f31e943b8cffbe9202c6d7bfa76feeed0be2bb53891ae7946cd60a",
+        "prompt_sha256": "5940c6defe42cee778aa073490e5003ab9694d46911117216f9102508ecd6027",
+        "provider": "gpt-6.1-sol",
+        "seq": 15
+      },
+      {
+        "action": "model_recorded",
+        "actor": "live_model",
+        "at": "2026-12-08T05:59:10.506447+00:00",
+        "digest": "c4b6fcdf517febfddcfcceb039669ae96b314a77eb2586910b1930b530b3cce3",
+        "entry_hash": "c21dd4ee5f9d32a32a8056486b8d3f8e20f8ba0415788077587b009c8ede0543",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "previous_hash": "dd1b230d9e55e00b1923018d6e96172df6f1487c78d682e534d3ae56a3996184",
+        "result_sha256": "c2bf9810caf8761db0cdd4aa32f3888dbb94a9ca5c480e1e3e91d3852c976e2d",
+        "schema_ok": true,
+        "seq": 16,
+        "usage_basis": "cached"
+      },
+      {
+        "action": "model_reserved",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:59:10.510402+00:00",
+        "charge": 2011,
+        "digest": "3336972651cf8d143aeb6d4f57163e076b8a2f848f7cf103f7cf3419ca7745a1",
+        "entry_hash": "1bfb7bd6f8bf7bb7ca6a0166be6de4b3e4eb62bdf28301866f3c95ac1a6a7b8d",
+        "estimated_input": 1499,
+        "output_limit": 512,
+        "previous_hash": "c21dd4ee5f9d32a32a8056486b8d3f8e20f8ba0415788077587b009c8ede0543",
+        "prompt_sha256": "097427678f11dc18d1fc1e7661323af2bff0e8e99874d4200fc96929d984a7e0",
+        "provider": "gpt-6.1-sol",
+        "seq": 17
+      },
+      {
+        "action": "model_deferred",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:59:10.530512+00:00",
+        "digest": "3336972651cf8d143aeb6d4f57163e076b8a2f848f7cf103f7cf3419ca7745a1",
+        "entry_hash": "267a9636468f4f4719e87491e82eabfa09f3cffa1eb2a21140e11eb427494547",
+        "previous_hash": "1bfb7bd6f8bf7bb7ca6a0166be6de4b3e4eb62bdf28301866f3c95ac1a6a7b8d",
+        "reason": "shared_budget_exhausted",
+        "seq": 18
+      },
+      {
+        "action": "slice_stopped",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:59:10.533829+00:00",
+        "elapsed_ms": 16354,
+        "entry_hash": "28fc8ebc942754cf8f6e8b88ec5329b879d7ed430109509d56f65e772087004a",
+        "jobs_completed": {
+          "discovery": 1,
+          "document": 5,
+          "model": 4
+        },
+        "parse_cache": {
+          "hits": 0,
+          "misses": 5
+        },
+        "previous_hash": "267a9636468f4f4719e87491e82eabfa09f3cffa1eb2a21140e11eb427494547",
+        "seq": 19,
+        "stop_reason": "shared_budget_exhausted"
+      }
+    ],
+    "head": "28fc8ebc942754cf8f6e8b88ec5329b879d7ed430109509d56f65e772087004a",
+    "status": "verified"
+  },
+  "config": {
+    "caches": [
+      "E:\\work\\_UBS\\combined-ca\\runs\\ca-dividend-full-20261208-132555\\pay-msft-2027-03-11\\snapshots"
+    ],
+    "discovery_limits": {
+      "max_archive_pages": 4,
+      "max_docs": 3,
+      "max_filings": 10,
+      "max_ir_links": 5,
+      "max_ir_pages": 3
+    },
+    "end": "2026-12-08",
+    "implementation_sha256": "f736ef0fb9579daac28c7ffd41b565fa79b86d7ea2a38c224fbb93af83393894",
+    "live_model_id": "gpt-6.1-sol",
+    "registry": {
+      "MSFT": {
+        "ir_home": "https://www.microsoft.com/en-us/investor"
+      }
+    },
+    "simulate_model": false,
+    "start": "2026-03-14",
+    "versions": [
+      "us-batch-6",
+      "content-parse-3",
+      "chunk-select-3",
+      "ai-reference-prompt-6",
+      "ai-reference-1"
+    ]
+  },
+  "coverage": [
+    {
+      "attempt_counts": {
+        "HTTP_ERROR": 1,
+        "OK": 39
+      },
+      "candidate_links": 5,
+      "coverage_gaps": [
+        "budget_limited",
+        "ir_snapshot_or_budget_gap",
+        "unresolved_discovery_leads",
+        "source_attempt_incomplete"
+      ],
+      "discovery_outcome": "candidate_found",
+      "documents_available": 6,
+      "elapsed_ms": 1,
+      "ir": {
+        "archive_pages": [
+          {
+            "sha256": "f601997d99ce83b2549272b78a66e0a1d48c067080a5d905ab40a32604d730b5",
+            "url": "https://www.microsoft.com/en-us/investor/default"
+          }
+        ],
+        "archive_stop": "no_next_link",
+        "budget_limited": true,
+        "candidate_links": 5,
+        "complete": false,
+        "dated_articles": [],
+        "links_attempted": 3,
+        "ranked_links": 11,
+        "same_host_links": 5,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "examined",
+        "unresolved_articles": [
+          {
+            "reason": "publisher_identity_mismatch",
+            "sha256": "484e897d5af55bcabe5f7a7d78dd31ef825765a538e3bf8f85d7a50a74c51978",
+            "url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2027-Q1/press-release-webcast"
+          },
+          {
+            "reason": "publisher_identity_mismatch",
+            "sha256": "7fe18f3d8f5508ded7eb4aaafbddb03a7ad959126da1fcb2646d359b0f07f502",
+            "url": "https://www.microsoft.com/en-us/Investor/dividends-and-stock-history"
+          }
+        ]
+      },
+      "origin": "manifest",
+      "rejected_links": 0,
+      "research_agent": {
+        "actions": 28,
+        "actions_by_type": {
+          "navigate": 17,
+          "read": 11
+        },
+        "added_candidates": 4,
+        "audit_head": "2f9e16d8876864f1f0d3343bbc5f0d48fae41c49814389dec893dbfce40c9cc4",
+        "authority": "research_only",
+        "case_id": "673de34512549651c24aac8dab4e579fcde0927eee9ad5360500279c60b94546",
+        "continuation": {
+          "blocked_hosts": [],
+          "frontier": [
+            {
+              "id": "be8c36949da70af3",
+              "kind_hint": null,
+              "label": "7",
+              "origin": "7b9a6bfda25ff2172017058c2f48dc910dab7c0128c9078119ee760e22c71b97",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://news.microsoft.com/source/tag/press-releases/page/7/"
+            },
+            {
+              "id": "e3e0312c55782e96",
+              "kind_hint": null,
+              "label": "8",
+              "origin": "a49efca25b5e2e2406d2b410a66a4a39b6569bb41dd1f245669cfd4c79938e87",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://news.microsoft.com/source/tag/press-releases/page/8/"
+            },
+            {
+              "id": "5e7af022c1339cda",
+              "kind_hint": null,
+              "label": "875",
+              "origin": "df657477f4edca7d30572c46356a4de1c6bf6ff68d76f6d04aed701b3d598b8c",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://news.microsoft.com/source/tag/press-releases/page/875/"
+            },
+            {
+              "id": "d6acfb7cb43833b2",
+              "kind_hint": null,
+              "label": "View all latest news View all",
+              "origin": "73b8c3ac435ea570a693fa21b5f05dace503af14767579663f76cf548d91f39f",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://news.microsoft.com/source/view-all/"
+            },
+            {
+              "id": "f84a2dfda26975e7",
+              "kind_hint": null,
+              "label": "View all company-news posts View all",
+              "origin": "3664179be8e0df108ccc1e9c914d9147f75ca91cb99e27821af7ecbd4b64b62b",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://news.microsoft.com/source/view-all/?_categories=company-news"
+            },
+            {
+              "id": "8c5f86540dbdb7c4",
+              "kind_hint": null,
+              "label": "Metrics",
+              "origin": "f601997d99ce83b2549272b78a66e0a1d48c067080a5d905ab40a32604d730b5",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2027-Q1/metrics"
+            },
+            {
+              "id": "b9151efc7b4404e7",
+              "kind_hint": null,
+              "label": "Related inforation View latest Earnings Release View latest Earnings Release",
+              "origin": "0fe2b50fb6d247361d1d0f6eefe7a81213708c8da094292e407b3dfe08287fc5",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://www.microsoft.com/en-us/Investor/earnings/default"
+            },
+            {
+              "id": "3184bec5fab0f5a0",
+              "kind_hint": null,
+              "label": "earnings earnings",
+              "origin": "0fe2b50fb6d247361d1d0f6eefe7a81213708c8da094292e407b3dfe08287fc5",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://www.microsoft.com/en-us/investor/earnings"
+            },
+            {
+              "id": "f1b463cdf85c58a5",
+              "kind_hint": null,
+              "label": "Microsoft announces quarterly dividend",
+              "origin": "aad9b943c79fd67e6bc2230d7e88a4ad1a6a274712c96199d9579117f83d1dca",
+              "published": null,
+              "rank": 53,
+              "tool": "read_release",
+              "url": "https://news.microsoft.com/source/2026/03/10/microsoft-announces-quarterly-dividend-28/",
+              "url_date_hint": "2026-03-10"
+            },
+            {
+              "id": "8592bbd051c37a14",
+              "kind_hint": null,
+              "label": "Microsoft announces quarterly dividend",
+              "origin": "7b9a6bfda25ff2172017058c2f48dc910dab7c0128c9078119ee760e22c71b97",
+              "published": null,
+              "rank": 53,
+              "tool": "read_release",
+              "url": "https://news.microsoft.com/source/2025/12/02/microsoft-announces-quarterly-dividend-27/",
+              "url_date_hint": "2025-12-02"
+            },
+            {
+              "id": "22abdf2656f098e0",
+              "kind_hint": null,
+              "label": "Microsoft announces quarterly dividend increase",
+              "origin": "7b9a6bfda25ff2172017058c2f48dc910dab7c0128c9078119ee760e22c71b97",
+              "published": null,
+              "rank": 53,
+              "tool": "read_release",
+              "url": "https://news.microsoft.com/source/2025/09/15/microsoft-announces-quarterly-dividend-increase-6/",
+              "url_date_hint": "2025-09-15"
+            },
+            {
+              "id": "78550dc75c5e91ac",
+              "kind_hint": null,
+              "label": "Microsoft announces quarterly dividend",
+              "origin": "a49efca25b5e2e2406d2b410a66a4a39b6569bb41dd1f245669cfd4c79938e87",
+              "published": null,
+              "rank": 53,
+              "tool": "read_release",
+              "url": "https://news.microsoft.com/source/2025/06/10/microsoft-announces-quarterly-dividend-26/",
+              "url_date_hint": "2025-06-10"
+            },
+            {
+              "id": "241742f5a2639e45",
+              "kind_hint": null,
+              "label": "",
+              "origin": "publisher robots.txt",
+              "published": null,
+              "rank": 46,
+              "tool": "search_sitemap",
+              "url": "https://news.microsoft.com/de-de/sitemap_index.xml"
+            },
+            {
+              "id": "922b73da12b49018",
+              "kind_hint": null,
+              "label": "",
+              "origin": "publisher robots.txt",
+              "published": null,
+              "rank": 46,
+              "tool": "search_sitemap",
+              "url": "https://news.microsoft.com/en-au/sitemap_index.xml"
+            },
+            {
+              "id": "9b1baccfa1acded9",
+              "kind_hint": null,
+              "label": "",
+              "origin": "publisher robots.txt",
+              "published": null,
+              "rank": 46,
+              "tool": "search_sitemap",
+              "url": "https://news.microsoft.com/en-gb/sitemap_index.xml"
+            },
+            {
+              "id": "bcf0a189e50b2344",
+              "kind_hint": null,
+              "label": "",
+              "origin": "publisher robots.txt",
+              "published": null,
+              "rank": 46,
+              "tool": "search_sitemap",
+              "url": "https://news.microsoft.com/en-in/sitemap_index.xml"
+            },
+            {
+              "id": "a3d9704651eb9d77",
+              "kind_hint": null,
+              "label": "",
+              "origin": "publisher robots.txt",
+              "published": null,
+              "rank": 46,
+              "tool": "search_sitemap",
+              "url": "https://news.microsoft.com/es-xl/sitemap_index.xml"
+            },
+            {
+              "id": "7c95b62a2b3e8985",
+              "kind_hint": null,
+              "label": "",
+              "origin": "publisher robots.txt",
+              "published": null,
+              "rank": 46,
+              "tool": "search_sitemap",
+              "url": "https://news.microsoft.com/it-it/sitemap_index.xml"
+            },
+            {
+              "id": "a55c046e1ac08bad",
+              "kind_hint": null,
+              "label": "",
+              "origin": "publisher robots.txt",
+              "published": null,
+              "rank": 46,
+              "tool": "search_sitemap",
+              "url": "https://news.microsoft.com/ja-jp/sitemap_index.xml"
+            },
+            {
+              "id": "4b64dc41a449983f",
+              "kind_hint": null,
+              "label": "",
+              "origin": "publisher robots.txt",
+              "published": null,
+              "rank": 46,
+              "tool": "search_sitemap",
+              "url": "https://news.microsoft.com/ko-kr/sitemap_index.xml"
+            },
+            {
+              "id": "8b072849ec0347ea",
+              "kind_hint": null,
+              "label": "",
+              "origin": "publisher robots.txt",
+              "published": null,
+              "rank": 46,
+              "tool": "search_sitemap",
+              "url": "https://news.microsoft.com/ro-ro/sitemap_index.xml"
+            },
+            {
+              "id": "f5d37ca97624cb6e",
+              "kind_hint": null,
+              "label": "",
+              "origin": "publisher robots.txt",
+              "published": null,
+              "rank": 46,
+              "tool": "search_sitemap",
+              "url": "https://news.microsoft.com/sitemap_index.xml"
+            },
+            {
+              "id": "8861253e2f250293",
+              "kind_hint": null,
+              "label": "Find publisher sitemap",
+              "origin": "standard publisher index",
+              "published": null,
+              "rank": 46,
+              "tool": "search_sitemap",
+              "url": "https://www.microsoft.com/sitemap.xml"
+            },
+            {
+              "id": "436ac9eb9d1d004c",
+              "kind_hint": null,
+              "label": "Microsoft earnings press release available on Investor Relations website",
+              "origin": "aad9b943c79fd67e6bc2230d7e88a4ad1a6a274712c96199d9579117f83d1dca",
+              "published": null,
+              "rank": 27,
+              "tool": "read_release",
+              "url": "https://news.microsoft.com/source/2026/01/28/microsoft-earnings-press-release-available-on-investor-relations-website-28/",
+              "url_date_hint": "2026-01-28"
+            },
+            {
+              "id": "07ea3a894ec4fca5",
+              "kind_hint": null,
+              "label": "Microsoft announces quarterly earnings release date",
+              "origin": "7b9a6bfda25ff2172017058c2f48dc910dab7c0128c9078119ee760e22c71b97",
+              "published": null,
+              "rank": 27,
+              "tool": "read_release",
+              "url": "https://news.microsoft.com/source/2026/01/07/microsoft-announces-quarterly-earnings-release-date-66/",
+              "url_date_hint": "2026-01-07"
+            },
+            {
+              "id": "e525f09c43a2cf8a",
+              "kind_hint": null,
+              "label": "Microsoft announces quarterly earnings release date",
+              "origin": "7b9a6bfda25ff2172017058c2f48dc910dab7c0128c9078119ee760e22c71b97",
+              "published": null,
+              "rank": 27,
+              "tool": "read_release",
+              "url": "https://news.microsoft.com/source/2025/10/08/microsoft-announces-quarterly-earnings-release-date-65/",
+              "url_date_hint": "2025-10-08"
+            },
+            {
+              "id": "8556055166617243",
+              "kind_hint": null,
+              "label": "Microsoft earnings press release available on Investor Relations website",
+              "origin": "a49efca25b5e2e2406d2b410a66a4a39b6569bb41dd1f245669cfd4c79938e87",
+              "published": null,
+              "rank": 27,
+              "tool": "read_release",
+              "url": "https://news.microsoft.com/source/2025/07/30/microsoft-earnings-press-release-available-on-investor-relations-website-27/",
+              "url_date_hint": "2025-07-30"
+            },
+            {
+              "id": "8565825774726ee9",
+              "kind_hint": null,
+              "label": "Microsoft announces quarterly earnings release date",
+              "origin": "a49efca25b5e2e2406d2b410a66a4a39b6569bb41dd1f245669cfd4c79938e87",
+              "published": null,
+              "rank": 27,
+              "tool": "read_release",
+              "url": "https://news.microsoft.com/source/2025/07/09/microsoft-announces-quarterly-earnings-release-date-64/",
+              "url_date_hint": "2025-07-09"
+            },
+            {
+              "id": "9ba8e101b83b9c80",
+              "kind_hint": null,
+              "label": "Microsoft earnings press release available on Investor Relations website",
+              "origin": "a49efca25b5e2e2406d2b410a66a4a39b6569bb41dd1f245669cfd4c79938e87",
+              "published": null,
+              "rank": 27,
+              "tool": "read_release",
+              "url": "https://news.microsoft.com/source/2025/04/30/microsoft-earnings-press-release-available-on-investor-relations-website-26/",
+              "url_date_hint": "2025-04-30"
+            }
+          ],
+          "state": "ready"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 1,
+        "model_selections": 1,
+        "planner_calls": 1,
+        "planner_reported_tokens": {
+          "input": 631,
+          "output": 28
+        },
+        "remaining_evidence_need": {
+          "action": "find_corroborating_official_terms",
+          "component": "unknown",
+          "component_unresolved": true,
+          "document": "1c1da78a8606c4bf61c5218ea2c02e7b885adfd9c58fd26b233e57bbb907bb9a",
+          "event_key": "778b17d0eaaf9292b7314b8634d70b5c77e8b628dbe7a244069b8250ca4528eb",
+          "fields": {
+            "amount": "0.98",
+            "ex_date": "2027-02-18",
+            "pay_date": "2027-03-11",
+            "record_date": "2027-02-18"
+          },
+          "missing": [
+            "currency"
+          ],
+          "published": "2026-12-02"
+        },
+        "rounds": 2,
+        "stop": "action_budget"
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": true,
+        "cik": "789019",
+        "complete": false,
+        "filings_attempted": 3,
+        "identity_sha256": "d933284d6500420f349cb78dd9a45f91fecbd7e6b14a03d21dc8fdb61a606302",
+        "identity_source": "registered_cohort",
+        "matching_filings": 9,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2020-09-11",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 5,
+          "filing_indexes_read": 3,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 6
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "source_confirmation": {
+        "checks": [],
+        "unresolved_leads": [
+          {
+            "label": "",
+            "search_rank": 8,
+            "url": "https://www.slickcharts.com/symbol/MSFT/dividend"
+          },
+          {
+            "label": "",
+            "search_rank": 10,
+            "url": "https://www.tipranks.com/stocks/msft/dividends"
+          },
+          {
+            "label": "",
+            "search_rank": 11,
+            "url": "https://www.aastocks.com/en/usq/analysis/dividend.aspx?symbol=MSFT"
+          },
+          {
+            "label": "",
+            "search_rank": 13,
+            "url": "https://www.aries.com/us/en/stocks/MSFT/dividends"
+          },
+          {
+            "label": "Investor FAQ or dividend history",
+            "search_rank": 14,
+            "url": "https://dividendgrowthinvestingandretirement.com/dividend-history/msft/"
+          },
+          {
+            "label": "",
+            "search_rank": 20,
+            "url": "https://www.reddit.com/r/dividends/comments/1wi56lv/microsoft_msft_dividend_increase_2026/"
+          },
+          {
+            "label": "",
+            "search_rank": 21,
+            "url": "https://www.kiplinger.com/investing/dividend-increases-stocks-with-rising-payouts"
+          },
+          {
+            "label": "",
+            "search_rank": 23,
+            "url": "https://www.kiplinger.com/investing/stocks/dividend-stocks/best-dividend-stocks-you-can-count-on"
+          },
+          {
+            "label": "",
+            "search_rank": 25,
+            "url": "https://www.kiplinger.com/investing/stocks/601018/kiplinger-dividend-15-our-favorite-dividend-paying-stocks"
+          },
+          {
+            "label": "",
+            "search_rank": 26,
+            "url": "https://moneyweek.com/investments/dividend-stocks/how-to-harness-the-power-of-dividends"
+          },
+          {
+            "label": "",
+            "search_rank": 27,
+            "url": "https://en.wikipedia.org/wiki/Ex-dividend_date"
+          },
+          {
+            "label": "",
+            "search_rank": 23,
+            "url": "https://en.wikipedia.org/wiki/Special_dividend"
+          }
+        ]
+      },
+      "ticker": "MSFT"
+    }
+  ],
+  "documents": [
+    {
+      "digest": "1c1da78a8606c4bf61c5218ea2c02e7b885adfd9c58fd26b233e57bbb907bb9a",
+      "elapsed_ms": 35,
+      "links": [
+        {
+          "published": "2026-12-02",
+          "source_type": "ISSUER",
+          "ticker": "MSFT",
+          "url": "https://news.microsoft.com/source/2026/12/02/microsoft-announces-quarterly-dividend-30/"
+        }
+      ],
+      "result": {
+        "evidence_url": "https://news.microsoft.com/source/2026/12/02/microsoft-announces-quarterly-dividend-30/",
+        "model_route": "incomplete_or_ambiguous",
+        "omitted_rows": 0,
+        "references": 1,
+        "review_next_step": "queue_model_review",
+        "rules_by_publication_date": {
+          "2026-12-02": [
+            {
+              "binding_spans": [
+                [
+                  1219,
+                  1319
+                ],
+                [
+                  1320,
+                  1403
+                ],
+                [
+                  1404,
+                  1447
+                ]
+              ],
+              "component": "unknown",
+              "component_basis": "unproven",
+              "field_errors": {},
+              "field_evidence": {
+                "amount": {
+                  "quote": "dividend of $0.98 per share",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    1291,
+                    1318
+                  ],
+                  "value": "0.98"
+                },
+                "ex_date": {
+                  "quote": "ex-dividend date will be Feb. 18, 2027",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    1408,
+                    1446
+                  ],
+                  "value": "2027-02-18"
+                },
+                "pay_date": {
+                  "quote": "payable March 11, 2027",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    1336,
+                    1358
+                  ],
+                  "value": "2027-03-11"
+                },
+                "record_date": {
+                  "quote": "shareholders of record on Feb. 18, 2027",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    1363,
+                    1402
+                  ],
+                  "value": "2027-02-18"
+                }
+              },
+              "fields_grounded": 4,
+              "grounding_rejections": [
+                "component_needs_review"
+              ],
+              "source": {
+                "paragraph_id": "p1"
+              }
+            }
+          ]
+        },
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "1c1da78a8606c4bf61c5218ea2c02e7b885adfd9c58fd26b233e57bbb907bb9a",
+            "outcome": "selected",
+            "url": "https://news.microsoft.com/source/2026/12/02/microsoft-announces-quarterly-dividend-30/"
+          }
+        ],
+        "unresolved_rules_by_publication_date": {}
+      },
+      "status": "done"
+    },
+    {
+      "digest": "3336972651cf8d143aeb6d4f57163e076b8a2f848f7cf103f7cf3419ca7745a1",
+      "elapsed_ms": 32,
+      "links": [
+        {
+          "published": "2026-09-15",
+          "source_type": "ISSUER",
+          "ticker": "MSFT",
+          "url": "https://news.microsoft.com/source/2026/09/15/microsoft-announces-quarterly-dividend-increase-7/"
+        }
+      ],
+      "result": {
+        "evidence_url": "https://news.microsoft.com/source/2026/09/15/microsoft-announces-quarterly-dividend-increase-7/",
+        "model_route": "no_rule_event",
+        "omitted_rows": 0,
+        "references": 3,
+        "review_next_step": "queue_model_review",
+        "rules_by_publication_date": {
+          "2026-09-15": []
+        },
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "3336972651cf8d143aeb6d4f57163e076b8a2f848f7cf103f7cf3419ca7745a1",
+            "outcome": "selected",
+            "url": "https://news.microsoft.com/source/2026/09/15/microsoft-announces-quarterly-dividend-increase-7/"
+          }
+        ],
+        "unresolved_rules_by_publication_date": {
+          "2026-09-15": [
+            {
+              "date_roles": [],
+              "declaration_recognized": true,
+              "field_errors": {},
+              "rate_spans": [
+                [
+                  1360,
+                  1387
+                ]
+              ],
+              "source": {
+                "paragraph_id": "p1"
+              }
+            }
+          ]
+        }
+      },
+      "status": "done"
+    },
+    {
+      "digest": "766751a2f4521286480dd10141a612776cb0250a08cad4313d480f23f7f45a46",
+      "elapsed_ms": 33,
+      "links": [
+        {
+          "published": "2026-06-10",
+          "source_type": "ISSUER",
+          "ticker": "MSFT",
+          "url": "https://news.microsoft.com/source/2026/06/10/microsoft-announces-quarterly-dividend-29/"
+        }
+      ],
+      "result": {
+        "evidence_url": "https://news.microsoft.com/source/2026/06/10/microsoft-announces-quarterly-dividend-29/",
+        "model_route": "incomplete_or_ambiguous",
+        "omitted_rows": 0,
+        "references": 1,
+        "review_next_step": "queue_model_review",
+        "rules_by_publication_date": {
+          "2026-06-10": [
+            {
+              "binding_spans": [
+                [
+                  1208,
+                  1306
+                ],
+                [
+                  1307,
+                  1390
+                ],
+                [
+                  1391,
+                  1434
+                ]
+              ],
+              "component": "unknown",
+              "component_basis": "unproven",
+              "field_errors": {},
+              "field_evidence": {
+                "amount": {
+                  "quote": "dividend of $0.91 per share",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    1278,
+                    1305
+                  ],
+                  "value": "0.91"
+                },
+                "ex_date": {
+                  "quote": "ex-dividend date will be Aug. 20, 2026",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    1395,
+                    1433
+                  ],
+                  "value": "2026-08-20"
+                },
+                "pay_date": {
+                  "quote": "payable Sept. 10, 2026",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    1323,
+                    1345
+                  ],
+                  "value": "2026-09-10"
+                },
+                "record_date": {
+                  "quote": "shareholders of record on Aug. 20, 2026",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    1350,
+                    1389
+                  ],
+                  "value": "2026-08-20"
+                }
+              },
+              "fields_grounded": 4,
+              "grounding_rejections": [
+                "component_needs_review"
+              ],
+              "source": {
+                "paragraph_id": "p1"
+              }
+            }
+          ]
+        },
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "766751a2f4521286480dd10141a612776cb0250a08cad4313d480f23f7f45a46",
+            "outcome": "selected",
+            "url": "https://news.microsoft.com/source/2026/06/10/microsoft-announces-quarterly-dividend-29/"
+          }
+        ],
+        "unresolved_rules_by_publication_date": {}
+      },
+      "status": "done"
+    },
+    {
+      "digest": "be26713aa40192a8dd48f0c46b96c7e91ed5a595bd5fc7a704adcf6d8811d524",
+      "elapsed_ms": 2980,
+      "links": [
+        {
+          "published": "2026-06-10",
+          "source_type": "REGULATOR",
+          "ticker": "MSFT",
+          "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436149/msft-ex99_1.htm"
+        }
+      ],
+      "result": {
+        "evidence_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436149/msft-ex99_1.htm",
+        "model_route": "incomplete_or_ambiguous",
+        "omitted_rows": 0,
+        "references": 12,
+        "review_next_step": "queue_model_review",
+        "rules_by_publication_date": {
+          "2026-06-10": [
+            {
+              "component": "unknown",
+              "component_basis": "unproven",
+              "field_errors": {},
+              "field_evidence": {
+                "amount": {
+                  "column_range": [
+                    12,
+                    12
+                  ],
+                  "header_evidence": {
+                    "column_range": [
+                      10,
+                      12
+                    ],
+                    "html_inner_span": [
+                      5459757,
+                      5460456
+                    ],
+                    "quote": "Dividend Per Share",
+                    "span": [
+                      132921,
+                      132939
+                    ]
+                  },
+                  "html_inner_span": [
+                    5477303,
+                    5477804
+                  ],
+                  "quote": "0.91",
+                  "source": {
+                    "column_id": "c12",
+                    "row_id": "r2",
+                    "table_id": "t48"
+                  },
+                  "span": [
+                    133035,
+                    133039
+                  ],
+                  "value": "0.91"
+                },
+                "declaration_date": {
+                  "column_range": [
+                    1,
+                    1
+                  ],
+                  "header_evidence": {
+                    "column_range": [
+                      1,
+                      1
+                    ],
+                    "html_inner_span": [
+                      5456130,
+                      5456372
+                    ],
+                    "quote": "Declaration Date",
+                    "span": [
+                      132879,
+                      132895
+                    ]
+                  },
+                  "html_inner_span": [
+                    5472696,
+                    5473218
+                  ],
+                  "quote": "September 15, 2025",
+                  "source": {
+                    "column_id": "c1",
+                    "row_id": "r2",
+                    "table_id": "t48"
+                  },
+                  "span": [
+                    132978,
+                    132996
+                  ],
+                  "value": "2025-09-15"
+                },
+                "pay_date": {
+                  "column_range": [
+                    8,
+                    8
+                  ],
+                  "header_evidence": {
+                    "column_range": [
+                      8,
+                      8
+                    ],
+                    "html_inner_span": [
+                      5459031,
+                      5459269
+                    ],
+                    "quote": "Payment Date",
+                    "span": [
+                      132908,
+                      132920
+                    ]
+                  },
+                  "html_inner_span": [
+                    5475651,
+                    5476131
+                  ],
+                  "quote": "December 11, 2025",
+                  "source": {
+                    "column_id": "c8",
+                    "row_id": "r2",
+                    "table_id": "t48"
+                  },
+                  "span": [
+                    133015,
+                    133032
+                  ],
+                  "value": "2025-12-11"
+                },
+                "record_date": {
+                  "column_range": [
+                    4,
+                    4
+                  ],
+                  "header_evidence": {
+                    "column_range": [
+                      4,
+                      4
+                    ],
+                    "html_inner_span": [
+                      5457415,
+                      5457652
+                    ],
+                    "quote": "Record Date",
+                    "span": [
+                      132896,
+                      132907
+                    ]
+                  },
+                  "html_inner_span": [
+                    5474026,
+                    5474507
+                  ],
+                  "quote": "November 20, 2025",
+                  "source": {
+                    "column_id": "c4",
+                    "row_id": "r2",
+                    "table_id": "t48"
+                  },
+                  "span": [
+                    132997,
+                    133014
+                  ],
+                  "value": "2025-11-20"
+                }
+              },
+              "fields_grounded": 4,
+              "grounding_rejections": [
+                "component_needs_review",
+                "current_declaration_unproven"
+              ],
+              "source": {
+                "row_id": "r2",
+                "table_id": "t48"
+              }
+            },
+            {
+              "component": "unknown",
+              "component_basis": "unproven",
+              "field_errors": {},
+              "field_evidence": {
+                "amount": {
+                  "column_range": [
+                    12,
+                    12
+                  ],
+                  "header_evidence": {
+                    "column_range": [
+                      10,
+                      12
+                    ],
+                    "html_inner_span": [
+                      5459757,
+                      5460456
+                    ],
+                    "quote": "Dividend Per Share",
+                    "span": [
+                      132921,
+                      132939
+                    ]
+                  },
+                  "html_inner_span": [
+                    5484626,
+                    5485127
+                  ],
+                  "quote": "0.91",
+                  "source": {
+                    "column_id": "c12",
+                    "row_id": "r3",
+                    "table_id": "t48"
+                  },
+                  "span": [
+                    133098,
+                    133102
+                  ],
+                  "value": "0.91"
+                },
+                "declaration_date": {
+                  "column_range": [
+                    1,
+                    1
+                  ],
+                  "header_evidence": {
+                    "column_range": [
+                      1,
+                      1
+                    ],
+                    "html_inner_span": [
+                      5456130,
+                      5456372
+                    ],
+                    "quote": "Declaration Date",
+                    "span": [
+                      132879,
+                      132895
+                    ]
+                  },
+                  "html_inner_span": [
+                    5480050,
+                    5480570
+                  ],
+                  "quote": "December 2, 2025",
+                  "source": {
+                    "column_id": "c1",
+                    "row_id": "r3",
+                    "table_id": "t48"
+                  },
+                  "span": [
+                    133048,
+                    133064
+                  ],
+                  "value": "2025-12-02"
+                },
+                "pay_date": {
+                  "column_range": [
+                    8,
+                    8
+                  ],
+                  "header_evidence": {
+                    "column_range": [
+                      8,
+                      8
+                    ],
+                    "html_inner_span": [
+                      5459031,
+                      5459269
+                    ],
+                    "quote": "Payment Date",
+                    "span": [
+                      132908,
+                      132920
+                    ]
+                  },
+                  "html_inner_span": [
+                    5483003,
+                    5483480
+                  ],
+                  "quote": "March 12, 2026",
+                  "source": {
+                    "column_id": "c8",
+                    "row_id": "r3",
+                    "table_id": "t48"
+                  },
+                  "span": [
+                    133083,
+                    133097
+                  ],
+                  "value": "2026-03-12"
+                },
+                "record_date": {
+                  "column_range": [
+                    4,
+                    4
+                  ],
+                  "header_evidence": {
+                    "column_range": [
+                      4,
+                      4
+                    ],
+                    "html_inner_span": [
+                      5457415,
+                      5457652
+                    ],
+                    "quote": "Record Date",
+                    "span": [
+                      132896,
+                      132907
+                    ]
+                  },
+                  "html_inner_span": [
+                    5481378,
+                    5481859
+                  ],
+                  "quote": "February 19, 2026",
+                  "source": {
+                    "column_id": "c4",
+                    "row_id": "r3",
+                    "table_id": "t48"
+                  },
+                  "span": [
+                    133065,
+                    133082
+                  ],
+                  "value": "2026-02-19"
+                }
+              },
+              "fields_grounded": 4,
+              "grounding_rejections": [
+                "component_needs_review",
+                "current_declaration_unproven"
+              ],
+              "source": {
+                "row_id": "r3",
+                "table_id": "t48"
+              }
+            },
+            {
+              "component": "unknown",
+              "component_basis": "unproven",
+              "field_errors": {},
+              "field_evidence": {
+                "amount": {
+                  "column_range": [
+                    12,
+                    12
+                  ],
+                  "header_evidence": {
+                    "column_range": [
+                      10,
+                      12
+                    ],
+                    "html_inner_span": [
+                      5459757,
+                      5460456
+                    ],
+                    "quote": "Dividend Per Share",
+                    "span": [
+                      132921,
+                      132939
+                    ]
+                  },
+                  "html_inner_span": [
+                    5491915,
+                    5492416
+                  ],
+                  "quote": "0.91",
+                  "source": {
+                    "column_id": "c12",
+                    "row_id": "r4",
+                    "table_id": "t48"
+                  },
+                  "span": [
+                    133151,
+                    133155
+                  ],
+                  "value": "0.91"
+                },
+                "declaration_date": {
+                  "column_range": [
+                    1,
+                    1
+                  ],
+                  "header_evidence": {
+                    "column_range": [
+                      1,
+                      1
+                    ],
+                    "html_inner_span": [
+                      5456130,
+                      5456372
+                    ],
+                    "quote": "Declaration Date",
+                    "span": [
+                      132879,
+                      132895
+                    ]
+                  },
+                  "html_inner_span": [
+                    5487347,
+                    5487865
+                  ],
+                  "quote": "March 10, 2026",
+                  "source": {
+                    "column_id": "c1",
+                    "row_id": "r4",
+                    "table_id": "t48"
+                  },
+                  "span": [
+                    133109,
+                    133123
+                  ],
+                  "value": "2026-03-10"
+                },
+                "pay_date": {
+                  "column_range": [
+                    8,
+                    8
+                  ],
+                  "header_evidence": {
+                    "column_range": [
+                      8,
+                      8
+                    ],
+                    "html_inner_span": [
+                      5459031,
+                      5459269
+                    ],
+                    "quote": "Payment Date",
+                    "span": [
+                      132908,
+                      132920
+                    ]
+                  },
+                  "html_inner_span": [
+                    5490293,
+                    5490769
+                  ],
+                  "quote": "June 11, 2026",
+                  "source": {
+                    "column_id": "c8",
+                    "row_id": "r4",
+                    "table_id": "t48"
+                  },
+                  "span": [
+                    133137,
+                    133150
+                  ],
+                  "value": "2026-06-11"
+                },
+                "record_date": {
+                  "column_range": [
+                    4,
+                    4
+                  ],
+                  "header_evidence": {
+                    "column_range": [
+                      4,
+                      4
+                    ],
+                    "html_inner_span": [
+                      5457415,
+                      5457652
+                    ],
+                    "quote": "Record Date",
+                    "span": [
+                      132896,
+                      132907
+                    ]
+                  },
+                  "html_inner_span": [
+                    5488673,
+                    5489149
+                  ],
+                  "quote": "May 21, 2026",
+                  "source": {
+                    "column_id": "c4",
+                    "row_id": "r4",
+                    "table_id": "t48"
+                  },
+                  "span": [
+                    133124,
+                    133136
+                  ],
+                  "value": "2026-05-21"
+                }
+              },
+              "fields_grounded": 4,
+              "grounding_rejections": [
+                "component_needs_review"
+              ],
+              "source": {
+                "row_id": "r4",
+                "table_id": "t48"
+              }
+            },
+            {
+              "component": "unknown",
+              "component_basis": "unproven",
+              "field_errors": {},
+              "field_evidence": {
+                "amount": {
+                  "column_range": [
+                    12,
+                    12
+                  ],
+                  "header_evidence": {
+                    "column_range": [
+                      10,
+                      12
+                    ],
+                    "html_inner_span": [
+                      5459757,
+                      5460456
+                    ],
+                    "quote": "Dividend Per Share",
+                    "span": [
+                      132921,
+                      132939
+                    ]
+                  },
+                  "html_inner_span": [
+                    5499211,
+                    5499712
+                  ],
+                  "quote": "0.91",
+                  "source": {
+                    "column_id": "c12",
+                    "row_id": "r5",
+                    "table_id": "t48"
+                  },
+                  "span": [
+                    133211,
+                    133215
+                  ],
+                  "value": "0.91"
+                },
+                "declaration_date": {
+                  "column_range": [
+                    1,
+                    1
+                  ],
+                  "header_evidence": {
+                    "column_range": [
+                      1,
+                      1
+                    ],
+                    "html_inner_span": [
+                      5456130,
+                      5456372
+                    ],
+                    "quote": "Declaration Date",
+                    "span": [
+                      132879,
+                      132895
+                    ]
+                  },
+                  "html_inner_span": [
+                    5494636,
+                    5495153
+                  ],
+                  "quote": "June 10, 2026",
+                  "source": {
+                    "column_id": "c1",
+                    "row_id": "r5",
+                    "table_id": "t48"
+                  },
+                  "span": [
+                    133162,
+                    133175
+                  ],
+                  "value": "2026-06-10"
+                },
+                "pay_date": {
+                  "column_range": [
+                    8,
+                    8
+                  ],
+                  "header_evidence": {
+                    "column_range": [
+                      8,
+                      8
+                    ],
+                    "html_inner_span": [
+                      5459031,
+                      5459269
+                    ],
+                    "quote": "Payment Date",
+                    "span": [
+                      132908,
+                      132920
+                    ]
+                  },
+                  "html_inner_span": [
+                    5497584,
+                    5498065
+                  ],
+                  "quote": "September 10, 2026",
+                  "source": {
+                    "column_id": "c8",
+                    "row_id": "r5",
+                    "table_id": "t48"
+                  },
+                  "span": [
+                    133192,
+                    133210
+                  ],
+                  "value": "2026-09-10"
+                },
+                "record_date": {
+                  "column_range": [
+                    4,
+                    4
+                  ],
+                  "header_evidence": {
+                    "column_range": [
+                      4,
+                      4
+                    ],
+                    "html_inner_span": [
+                      5457415,
+                      5457652
+                    ],
+                    "quote": "Record Date",
+                    "span": [
+                      132896,
+                      132907
+                    ]
+                  },
+                  "html_inner_span": [
+                    5495961,
+                    5496440
+                  ],
+                  "quote": "August 20, 2026",
+                  "source": {
+                    "column_id": "c4",
+                    "row_id": "r5",
+                    "table_id": "t48"
+                  },
+                  "span": [
+                    133176,
+                    133191
+                  ],
+                  "value": "2026-08-20"
+                }
+              },
+              "fields_grounded": 4,
+              "grounding_rejections": [
+                "component_needs_review"
+              ],
+              "source": {
+                "row_id": "r5",
+                "table_id": "t48"
+              }
+            },
+            {
+              "component": "unknown",
+              "component_basis": "unproven",
+              "field_errors": {},
+              "field_evidence": {
+                "amount": {
+                  "column_range": [
+                    12,
+                    12
+                  ],
+                  "header_evidence": {
+                    "column_range": [
+                      10,
+                      12
+                    ],
+                    "html_inner_span": [
+                      5459757,
+                      5460456
+                    ],
+                    "quote": "Dividend Per Share",
+                    "span": [
+                      132921,
+                      132939
+                    ]
+                  },
+                  "html_inner_span": [
+                    5549122,
+                    5549606
+                  ],
+                  "quote": "0.83",
+                  "source": {
+                    "column_id": "c12",
+                    "row_id": "r8",
+                    "table_id": "t48"
+                  },
+                  "span": [
+                    133318,
+                    133322
+                  ],
+                  "value": "0.83"
+                },
+                "declaration_date": {
+                  "column_range": [
+                    1,
+                    1
+                  ],
+                  "header_evidence": {
+                    "column_range": [
+                      1,
+                      1
+                    ],
+                    "html_inner_span": [
+                      5456130,
+                      5456372
+                    ],
+                    "quote": "Declaration Date",
+                    "span": [
+                      132879,
+                      132895
+                    ]
+                  },
+                  "html_inner_span": [
+                    5544529,
+                    5545034
+                  ],
+                  "quote": "September 16, 2024",
+                  "source": {
+                    "column_id": "c1",
+                    "row_id": "r8",
+                    "table_id": "t48"
+                  },
+                  "span": [
+                    133261,
+                    133279
+                  ],
+                  "value": "2024-09-16"
+                },
+                "pay_date": {
+                  "column_range": [
+                    8,
+                    8
+                  ],
+                  "header_evidence": {
+                    "column_range": [
+                      8,
+                      8
+                    ],
+                    "html_inner_span": [
+                      5459031,
+                      5459269
+                    ],
+                    "quote": "Payment Date",
+                    "span": [
+                      132908,
+                      132920
+                    ]
+                  },
+                  "html_inner_span": [
+                    5547486,
+                    5547949
+                  ],
+                  "quote": "December 12, 2024",
+                  "source": {
+                    "column_id": "c8",
+                    "row_id": "r8",
+                    "table_id": "t48"
+                  },
+                  "span": [
+                    133298,
+                    133315
+                  ],
+                  "value": "2024-12-12"
+                },
+                "record_date": {
+                  "column_range": [
+                    4,
+                    4
+                  ],
+                  "header_evidence": {
+                    "column_range": [
+                      4,
+                      4
+                    ],
+                    "html_inner_span": [
+                      5457415,
+                      5457652
+                    ],
+                    "quote": "Record Date",
+                    "span": [
+                      132896,
+                      132907
+                    ]
+                  },
+                  "html_inner_span": [
+                    5545851,
+                    5546315
+                  ],
+                  "quote": "November 21, 2024",
+                  "source": {
+                    "column_id": "c4",
+                    "row_id": "r8",
+                    "table_id": "t48"
+                  },
+                  "span": [
+                    133280,
+                    133297
+                  ],
+                  "value": "2024-11-21"
+                }
+              },
+              "fields_grounded": 4,
+              "grounding_rejections": [
+                "component_needs_review",
+                "current_declaration_unproven"
+              ],
+              "source": {
+                "row_id": "r8",
+                "table_id": "t48"
+              }
+            },
+            {
+              "component": "unknown",
+              "component_basis": "unproven",
+              "field_errors": {},
+              "field_evidence": {
+                "amount": {
+                  "column_range": [
+                    12,
+                    12
+                  ],
+                  "header_evidence": {
+                    "column_range": [
+                      10,
+                      12
+                    ],
+                    "html_inner_span": [
+                      5459757,
+                      5460456
+                    ],
+                    "quote": "Dividend Per Share",
+                    "span": [
+                      132921,
+                      132939
+                    ]
+                  },
+                  "html_inner_span": [
+                    5556362,
+                    5556846
+                  ],
+                  "quote": "0.83",
+                  "source": {
+                    "column_id": "c12",
+                    "row_id": "r9",
+                    "table_id": "t48"
+                  },
+                  "span": [
+                    133381,
+                    133385
+                  ],
+                  "value": "0.83"
+                },
+                "declaration_date": {
+                  "column_range": [
+                    1,
+                    1
+                  ],
+                  "header_evidence": {
+                    "column_range": [
+                      1,
+                      1
+                    ],
+                    "html_inner_span": [
+                      5456130,
+                      5456372
+                    ],
+                    "quote": "Declaration Date",
+                    "span": [
+                      132879,
+                      132895
+                    ]
+                  },
+                  "html_inner_span": [
+                    5551837,
+                    5552340
+                  ],
+                  "quote": "December 3, 2024",
+                  "source": {
+                    "column_id": "c1",
+                    "row_id": "r9",
+                    "table_id": "t48"
+                  },
+                  "span": [
+                    133331,
+                    133347
+                  ],
+                  "value": "2024-12-03"
+                },
+                "pay_date": {
+                  "column_range": [
+                    8,
+                    8
+                  ],
+                  "header_evidence": {
+                    "column_range": [
+                      8,
+                      8
+                    ],
+                    "html_inner_span": [
+                      5459031,
+                      5459269
+                    ],
+                    "quote": "Payment Date",
+                    "span": [
+                      132908,
+                      132920
+                    ]
+                  },
+                  "html_inner_span": [
+                    5554756,
+                    5555216
+                  ],
+                  "quote": "March 13, 2025",
+                  "source": {
+                    "column_id": "c8",
+                    "row_id": "r9",
+                    "table_id": "t48"
+                  },
+                  "span": [
+                    133366,
+                    133380
+                  ],
+                  "value": "2025-03-13"
+                },
+                "record_date": {
+                  "column_range": [
+                    4,
+                    4
+                  ],
+                  "header_evidence": {
+                    "column_range": [
+                      4,
+                      4
+                    ],
+                    "html_inner_span": [
+                      5457415,
+                      5457652
+                    ],
+                    "quote": "Record Date",
+                    "span": [
+                      132896,
+                      132907
+                    ]
+                  },
+                  "html_inner_span": [
+                    5553148,
+                    5553612
+                  ],
+                  "quote": "February 20, 2025",
+                  "source": {
+                    "column_id": "c4",
+                    "row_id": "r9",
+                    "table_id": "t48"
+                  },
+                  "span": [
+                    133348,
+                    133365
+                  ],
+                  "value": "2025-02-20"
+                }
+              },
+              "fields_grounded": 4,
+              "grounding_rejections": [
+                "component_needs_review",
+                "current_declaration_unproven"
+              ],
+              "source": {
+                "row_id": "r9",
+                "table_id": "t48"
+              }
+            },
+            {
+              "component": "unknown",
+              "component_basis": "unproven",
+              "field_errors": {},
+              "field_evidence": {
+                "amount": {
+                  "column_range": [
+                    12,
+                    12
+                  ],
+                  "header_evidence": {
+                    "column_range": [
+                      10,
+                      12
+                    ],
+                    "html_inner_span": [
+                      5459757,
+                      5460456
+                    ],
+                    "quote": "Dividend Per Share",
+                    "span": [
+                      132921,
+                      132939
+                    ]
+                  },
+                  "html_inner_span": [
+                    5563566,
+                    5564050
+                  ],
+                  "quote": "0.83",
+                  "source": {
+                    "column_id": "c12",
+                    "row_id": "r10",
+                    "table_id": "t48"
+                  },
+                  "span": [
+                    133434,
+                    133438
+                  ],
+                  "value": "0.83"
+                },
+                "declaration_date": {
+                  "column_range": [
+                    1,
+                    1
+                  ],
+                  "header_evidence": {
+                    "column_range": [
+                      1,
+                      1
+                    ],
+                    "html_inner_span": [
+                      5456130,
+                      5456372
+                    ],
+                    "quote": "Declaration Date",
+                    "span": [
+                      132879,
+                      132895
+                    ]
+                  },
+                  "html_inner_span": [
+                    5559049,
+                    5559550
+                  ],
+                  "quote": "March 11, 2025",
+                  "source": {
+                    "column_id": "c1",
+                    "row_id": "r10",
+                    "table_id": "t48"
+                  },
+                  "span": [
+                    133392,
+                    133406
+                  ],
+                  "value": "2025-03-11"
+                },
+                "pay_date": {
+                  "column_range": [
+                    8,
+                    8
+                  ],
+                  "header_evidence": {
+                    "column_range": [
+                      8,
+                      8
+                    ],
+                    "html_inner_span": [
+                      5459031,
+                      5459269
+                    ],
+                    "quote": "Payment Date",
+                    "span": [
+                      132908,
+                      132920
+                    ]
+                  },
+                  "html_inner_span": [
+                    5561961,
+                    5562420
+                  ],
+                  "quote": "June 12, 2025",
+                  "source": {
+                    "column_id": "c8",
+                    "row_id": "r10",
+                    "table_id": "t48"
+                  },
+                  "span": [
+                    133420,
+                    133433
+                  ],
+                  "value": "2025-06-12"
+                },
+                "record_date": {
+                  "column_range": [
+                    4,
+                    4
+                  ],
+                  "header_evidence": {
+                    "column_range": [
+                      4,
+                      4
+                    ],
+                    "html_inner_span": [
+                      5457415,
+                      5457652
+                    ],
+                    "quote": "Record Date",
+                    "span": [
+                      132896,
+                      132907
+                    ]
+                  },
+                  "html_inner_span": [
+                    5560358,
+                    5560817
+                  ],
+                  "quote": "May 15, 2025",
+                  "source": {
+                    "column_id": "c4",
+                    "row_id": "r10",
+                    "table_id": "t48"
+                  },
+                  "span": [
+                    133407,
+                    133419
+                  ],
+                  "value": "2025-05-15"
+                }
+              },
+              "fields_grounded": 4,
+              "grounding_rejections": [
+                "component_needs_review",
+                "current_declaration_unproven"
+              ],
+              "source": {
+                "row_id": "r10",
+                "table_id": "t48"
+              }
+            },
+            {
+              "component": "unknown",
+              "component_basis": "unproven",
+              "field_errors": {},
+              "field_evidence": {
+                "amount": {
+                  "column_range": [
+                    12,
+                    12
+                  ],
+                  "header_evidence": {
+                    "column_range": [
+                      10,
+                      12
+                    ],
+                    "html_inner_span": [
+                      5459757,
+                      5460456
+                    ],
+                    "quote": "Dividend Per Share",
+                    "span": [
+                      132921,
+                      132939
+                    ]
+                  },
+                  "html_inner_span": [
+                    5570752,
+                    5571236
+                  ],
+                  "quote": "0.83",
+                  "source": {
+                    "column_id": "c12",
+                    "row_id": "r11",
+                    "table_id": "t48"
+                  },
+                  "span": [
+                    133494,
+                    133498
+                  ],
+                  "value": "0.83"
+                },
+                "declaration_date": {
+                  "column_range": [
+                    1,
+                    1
+                  ],
+                  "header_evidence": {
+                    "column_range": [
+                      1,
+                      1
+                    ],
+                    "html_inner_span": [
+                      5456130,
+                      5456372
+                    ],
+                    "quote": "Declaration Date",
+                    "span": [
+                      132879,
+                      132895
+                    ]
+                  },
+                  "html_inner_span": [
+                    5566228,
+                    5566728
+                  ],
+                  "quote": "June 10, 2025",
+                  "source": {
+                    "column_id": "c1",
+                    "row_id": "r11",
+                    "table_id": "t48"
+                  },
+                  "span": [
+                    133445,
+                    133458
+                  ],
+                  "value": "2025-06-10"
+                },
+                "pay_date": {
+                  "column_range": [
+                    8,
+                    8
+                  ],
+                  "header_evidence": {
+                    "column_range": [
+                      8,
+                      8
+                    ],
+                    "html_inner_span": [
+                      5459031,
+                      5459269
+                    ],
+                    "quote": "Payment Date",
+                    "span": [
+                      132908,
+                      132920
+                    ]
+                  },
+                  "html_inner_span": [
+                    5569142,
+                    5569606
+                  ],
+                  "quote": "September 11, 2025",
+                  "source": {
+                    "column_id": "c8",
+                    "row_id": "r11",
+                    "table_id": "t48"
+                  },
+                  "span": [
+                    133475,
+                    133493
+                  ],
+                  "value": "2025-09-11"
+                },
+                "record_date": {
+                  "column_range": [
+                    4,
+                    4
+                  ],
+                  "header_evidence": {
+                    "column_range": [
+                      4,
+                      4
+                    ],
+                    "html_inner_span": [
+                      5457415,
+                      5457652
+                    ],
+                    "quote": "Record Date",
+                    "span": [
+                      132896,
+                      132907
+                    ]
+                  },
+                  "html_inner_span": [
+                    5567536,
+                    5567998
+                  ],
+                  "quote": "August 21, 2025",
+                  "source": {
+                    "column_id": "c4",
+                    "row_id": "r11",
+                    "table_id": "t48"
+                  },
+                  "span": [
+                    133459,
+                    133474
+                  ],
+                  "value": "2025-08-21"
+                }
+              },
+              "fields_grounded": 4,
+              "grounding_rejections": [
+                "component_needs_review",
+                "current_declaration_unproven"
+              ],
+              "source": {
+                "row_id": "r11",
+                "table_id": "t48"
+              }
+            }
+          ]
+        },
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "be26713aa40192a8dd48f0c46b96c7e91ed5a595bd5fc7a704adcf6d8811d524",
+            "outcome": "selected",
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436149/msft-ex99_1.htm"
+          }
+        ],
+        "unresolved_rules_by_publication_date": {}
+      },
+      "status": "done"
+    },
+    {
+      "digest": "c4b6fcdf517febfddcfcceb039669ae96b314a77eb2586910b1930b530b3cce3",
+      "elapsed_ms": 30,
+      "links": [
+        {
+          "published": "2026-12-02",
+          "source_type": "ISSUER",
+          "ticker": "MSFT",
+          "url": "https://news.microsoft.com/source/2026/12/02/microsoft-announces-quarterly-dividend-30"
+        }
+      ],
+      "result": {
+        "evidence_url": "https://news.microsoft.com/source/2026/12/02/microsoft-announces-quarterly-dividend-30",
+        "model_route": "incomplete_or_ambiguous",
+        "omitted_rows": 0,
+        "references": 1,
+        "review_next_step": "queue_model_review",
+        "rules_by_publication_date": {
+          "2026-12-02": [
+            {
+              "binding_spans": [
+                [
+                  1219,
+                  1319
+                ],
+                [
+                  1320,
+                  1403
+                ],
+                [
+                  1404,
+                  1447
+                ]
+              ],
+              "component": "unknown",
+              "component_basis": "unproven",
+              "field_errors": {},
+              "field_evidence": {
+                "amount": {
+                  "quote": "dividend of $0.98 per share",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    1291,
+                    1318
+                  ],
+                  "value": "0.98"
+                },
+                "ex_date": {
+                  "quote": "ex-dividend date will be Feb. 18, 2027",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    1408,
+                    1446
+                  ],
+                  "value": "2027-02-18"
+                },
+                "pay_date": {
+                  "quote": "payable March 11, 2027",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    1336,
+                    1358
+                  ],
+                  "value": "2027-03-11"
+                },
+                "record_date": {
+                  "quote": "shareholders of record on Feb. 18, 2027",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    1363,
+                    1402
+                  ],
+                  "value": "2027-02-18"
+                }
+              },
+              "fields_grounded": 4,
+              "grounding_rejections": [
+                "component_needs_review"
+              ],
+              "source": {
+                "paragraph_id": "p1"
+              }
+            }
+          ]
+        },
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "c4b6fcdf517febfddcfcceb039669ae96b314a77eb2586910b1930b530b3cce3",
+            "outcome": "selected",
+            "url": "https://news.microsoft.com/source/2026/12/02/microsoft-announces-quarterly-dividend-30"
+          }
+        ],
+        "unresolved_rules_by_publication_date": {}
+      },
+      "status": "done"
+    }
+  ],
+  "mode": "pinned_sources_live_model",
+  "model": [
+    {
+      "charge": 297,
+      "digest": "1c1da78a8606c4bf61c5218ea2c02e7b885adfd9c58fd26b233e57bbb907bb9a",
+      "elapsed_ms": 4068,
+      "estimated_input": 1365,
+      "result": {
+        "errors": [],
+        "events": [
+          {
+            "binding_spans": [
+              [
+                1219,
+                1319
+              ],
+              [
+                1320,
+                1403
+              ],
+              [
+                1404,
+                1447
+              ]
+            ],
+            "component": "regular",
+            "component_basis": "model_proposal",
+            "field_errors": {},
+            "field_evidence": {
+              "amount": {
+                "quote": "dividend of $0.98 per share",
+                "source": {
+                  "paragraph_id": "p1"
+                },
+                "span": [
+                  1291,
+                  1318
+                ],
+                "value": "0.98"
+              },
+              "ex_date": {
+                "quote": "ex-dividend date will be Feb. 18, 2027",
+                "source": {
+                  "paragraph_id": "p1"
+                },
+                "span": [
+                  1408,
+                  1446
+                ],
+                "value": "2027-02-18"
+              },
+              "pay_date": {
+                "quote": "payable March 11, 2027",
+                "source": {
+                  "paragraph_id": "p1"
+                },
+                "span": [
+                  1336,
+                  1358
+                ],
+                "value": "2027-03-11"
+              },
+              "record_date": {
+                "quote": "shareholders of record on Feb. 18, 2027",
+                "source": {
+                  "paragraph_id": "p1"
+                },
+                "span": [
+                  1363,
+                  1402
+                ],
+                "value": "2027-02-18"
+              }
+            },
+            "fields_grounded": 4,
+            "grounding_rejections": [],
+            "source": {
+              "paragraph_id": "p1"
+            }
+          }
+        ],
+        "input_tokens": 271,
+        "model_id": "gpt-6.1-sol",
+        "output_tokens": 26,
+        "schema_ok": true,
+        "usage_basis": "reported",
+        "usage_event_id": "d9fa7dd2cd2f498a920c4d3aabb0588d"
+      },
+      "status": "done"
+    },
+    {
+      "charge": 0,
+      "digest": "3336972651cf8d143aeb6d4f57163e076b8a2f848f7cf103f7cf3419ca7745a1",
+      "elapsed_ms": null,
+      "estimated_input": 1499,
+      "result": null,
+      "status": "pending"
+    },
+    {
+      "charge": 298,
+      "digest": "766751a2f4521286480dd10141a612776cb0250a08cad4313d480f23f7f45a46",
+      "elapsed_ms": 2385,
+      "estimated_input": 1363,
+      "result": {
+        "errors": [],
+        "events": [
+          {
+            "binding_spans": [
+              [
+                1208,
+                1306
+              ],
+              [
+                1307,
+                1390
+              ],
+              [
+                1391,
+                1434
+              ]
+            ],
+            "component": "regular",
+            "component_basis": "model_proposal",
+            "field_errors": {},
+            "field_evidence": {
+              "amount": {
+                "quote": "dividend of $0.91 per share",
+                "source": {
+                  "paragraph_id": "p1"
+                },
+                "span": [
+                  1278,
+                  1305
+                ],
+                "value": "0.91"
+              },
+              "ex_date": {
+                "quote": "ex-dividend date will be Aug. 20, 2026",
+                "source": {
+                  "paragraph_id": "p1"
+                },
+                "span": [
+                  1395,
+                  1433
+                ],
+                "value": "2026-08-20"
+              },
+              "pay_date": {
+                "quote": "payable Sept. 10, 2026",
+                "source": {
+                  "paragraph_id": "p1"
+                },
+                "span": [
+                  1323,
+                  1345
+                ],
+                "value": "2026-09-10"
+              },
+              "record_date": {
+                "quote": "shareholders of record on Aug. 20, 2026",
+                "source": {
+                  "paragraph_id": "p1"
+                },
+                "span": [
+                  1350,
+                  1389
+                ],
+                "value": "2026-08-20"
+              }
+            },
+            "fields_grounded": 4,
+            "grounding_rejections": [],
+            "source": {
+              "paragraph_id": "p1"
+            }
+          }
+        ],
+        "input_tokens": 272,
+        "model_id": "gpt-6.1-sol",
+        "output_tokens": 26,
+        "schema_ok": true,
+        "usage_basis": "reported",
+        "usage_event_id": "df1951ea7cad4622b3d76543f09eb45d"
+      },
+      "status": "done"
+    },
+    {
+      "charge": 2069,
+      "digest": "be26713aa40192a8dd48f0c46b96c7e91ed5a595bd5fc7a704adcf6d8811d524",
+      "elapsed_ms": 6691,
+      "estimated_input": 5550,
+      "result": {
+        "errors": [],
+        "events": [
+          {
+            "component": "regular",
+            "component_basis": "model_proposal",
+            "field_errors": {},
+            "field_evidence": {
+              "amount": {
+                "column_range": [
+                  12,
+                  12
+                ],
+                "header_evidence": {
+                  "column_range": [
+                    10,
+                    12
+                  ],
+                  "html_inner_span": [
+                    5459757,
+                    5460456
+                  ],
+                  "quote": "Dividend Per Share",
+                  "span": [
+                    132921,
+                    132939
+                  ]
+                },
+                "html_inner_span": [
+                  5477303,
+                  5477804
+                ],
+                "quote": "0.91",
+                "source": {
+                  "column_id": "c12",
+                  "row_id": "r2",
+                  "table_id": "t48"
+                },
+                "span": [
+                  133035,
+                  133039
+                ],
+                "value": "0.91"
+              },
+              "declaration_date": {
+                "column_range": [
+                  1,
+                  1
+                ],
+                "header_evidence": {
+                  "column_range": [
+                    1,
+                    1
+                  ],
+                  "html_inner_span": [
+                    5456130,
+                    5456372
+                  ],
+                  "quote": "Declaration Date",
+                  "span": [
+                    132879,
+                    132895
+                  ]
+                },
+                "html_inner_span": [
+                  5472696,
+                  5473218
+                ],
+                "quote": "September 15, 2025",
+                "source": {
+                  "column_id": "c1",
+                  "row_id": "r2",
+                  "table_id": "t48"
+                },
+                "span": [
+                  132978,
+                  132996
+                ],
+                "value": "2025-09-15"
+              },
+              "pay_date": {
+                "column_range": [
+                  8,
+                  8
+                ],
+                "header_evidence": {
+                  "column_range": [
+                    8,
+                    8
+                  ],
+                  "html_inner_span": [
+                    5459031,
+                    5459269
+                  ],
+                  "quote": "Payment Date",
+                  "span": [
+                    132908,
+                    132920
+                  ]
+                },
+                "html_inner_span": [
+                  5475651,
+                  5476131
+                ],
+                "quote": "December 11, 2025",
+                "source": {
+                  "column_id": "c8",
+                  "row_id": "r2",
+                  "table_id": "t48"
+                },
+                "span": [
+                  133015,
+                  133032
+                ],
+                "value": "2025-12-11"
+              },
+              "record_date": {
+                "column_range": [
+                  4,
+                  4
+                ],
+                "header_evidence": {
+                  "column_range": [
+                    4,
+                    4
+                  ],
+                  "html_inner_span": [
+                    5457415,
+                    5457652
+                  ],
+                  "quote": "Record Date",
+                  "span": [
+                    132896,
+                    132907
+                  ]
+                },
+                "html_inner_span": [
+                  5474026,
+                  5474507
+                ],
+                "quote": "November 20, 2025",
+                "source": {
+                  "column_id": "c4",
+                  "row_id": "r2",
+                  "table_id": "t48"
+                },
+                "span": [
+                  132997,
+                  133014
+                ],
+                "value": "2025-11-20"
+              }
+            },
+            "fields_grounded": 4,
+            "grounding_rejections": [],
+            "source": {
+              "row_id": "r2",
+              "table_id": "t48"
+            }
+          },
+          {
+            "component": "regular",
+            "component_basis": "model_proposal",
+            "field_errors": {},
+            "field_evidence": {
+              "amount": {
+                "column_range": [
+                  12,
+                  12
+                ],
+                "header_evidence": {
+                  "column_range": [
+                    10,
+                    12
+                  ],
+                  "html_inner_span": [
+                    5459757,
+                    5460456
+                  ],
+                  "quote": "Dividend Per Share",
+                  "span": [
+                    132921,
+                    132939
+                  ]
+                },
+                "html_inner_span": [
+                  5484626,
+                  5485127
+                ],
+                "quote": "0.91",
+                "source": {
+                  "column_id": "c12",
+                  "row_id": "r3",
+                  "table_id": "t48"
+                },
+                "span": [
+                  133098,
+                  133102
+                ],
+                "value": "0.91"
+              },
+              "declaration_date": {
+                "column_range": [
+                  1,
+                  1
+                ],
+                "header_evidence": {
+                  "column_range": [
+                    1,
+                    1
+                  ],
+                  "html_inner_span": [
+                    5456130,
+                    5456372
+                  ],
+                  "quote": "Declaration Date",
+                  "span": [
+                    132879,
+                    132895
+                  ]
+                },
+                "html_inner_span": [
+                  5480050,
+                  5480570
+                ],
+                "quote": "December 2, 2025",
+                "source": {
+                  "column_id": "c1",
+                  "row_id": "r3",
+                  "table_id": "t48"
+                },
+                "span": [
+                  133048,
+                  133064
+                ],
+                "value": "2025-12-02"
+              },
+              "pay_date": {
+                "column_range": [
+                  8,
+                  8
+                ],
+                "header_evidence": {
+                  "column_range": [
+                    8,
+                    8
+                  ],
+                  "html_inner_span": [
+                    5459031,
+                    5459269
+                  ],
+                  "quote": "Payment Date",
+                  "span": [
+                    132908,
+                    132920
+                  ]
+                },
+                "html_inner_span": [
+                  5483003,
+                  5483480
+                ],
+                "quote": "March 12, 2026",
+                "source": {
+                  "column_id": "c8",
+                  "row_id": "r3",
+                  "table_id": "t48"
+                },
+                "span": [
+                  133083,
+                  133097
+                ],
+                "value": "2026-03-12"
+              },
+              "record_date": {
+                "column_range": [
+                  4,
+                  4
+                ],
+                "header_evidence": {
+                  "column_range": [
+                    4,
+                    4
+                  ],
+                  "html_inner_span": [
+                    5457415,
+                    5457652
+                  ],
+                  "quote": "Record Date",
+                  "span": [
+                    132896,
+                    132907
+                  ]
+                },
+                "html_inner_span": [
+                  5481378,
+                  5481859
+                ],
+                "quote": "February 19, 2026",
+                "source": {
+                  "column_id": "c4",
+                  "row_id": "r3",
+                  "table_id": "t48"
+                },
+                "span": [
+                  133065,
+                  133082
+                ],
+                "value": "2026-02-19"
+              }
+            },
+            "fields_grounded": 4,
+            "grounding_rejections": [],
+            "source": {
+              "row_id": "r3",
+              "table_id": "t48"
+            }
+          },
+          {
+            "component": "regular",
+            "component_basis": "model_proposal",
+            "field_errors": {},
+            "field_evidence": {
+              "amount": {
+                "column_range": [
+                  12,
+                  12
+                ],
+                "header_evidence": {
+                  "column_range": [
+                    10,
+                    12
+                  ],
+                  "html_inner_span": [
+                    5459757,
+                    5460456
+                  ],
+                  "quote": "Dividend Per Share",
+                  "span": [
+                    132921,
+                    132939
+                  ]
+                },
+                "html_inner_span": [
+                  5491915,
+                  5492416
+                ],
+                "quote": "0.91",
+                "source": {
+                  "column_id": "c12",
+                  "row_id": "r4",
+                  "table_id": "t48"
+                },
+                "span": [
+                  133151,
+                  133155
+                ],
+                "value": "0.91"
+              },
+              "declaration_date": {
+                "column_range": [
+                  1,
+                  1
+                ],
+                "header_evidence": {
+                  "column_range": [
+                    1,
+                    1
+                  ],
+                  "html_inner_span": [
+                    5456130,
+                    5456372
+                  ],
+                  "quote": "Declaration Date",
+                  "span": [
+                    132879,
+                    132895
+                  ]
+                },
+                "html_inner_span": [
+                  5487347,
+                  5487865
+                ],
+                "quote": "March 10, 2026",
+                "source": {
+                  "column_id": "c1",
+                  "row_id": "r4",
+                  "table_id": "t48"
+                },
+                "span": [
+                  133109,
+                  133123
+                ],
+                "value": "2026-03-10"
+              },
+              "pay_date": {
+                "column_range": [
+                  8,
+                  8
+                ],
+                "header_evidence": {
+                  "column_range": [
+                    8,
+                    8
+                  ],
+                  "html_inner_span": [
+                    5459031,
+                    5459269
+                  ],
+                  "quote": "Payment Date",
+                  "span": [
+                    132908,
+                    132920
+                  ]
+                },
+                "html_inner_span": [
+                  5490293,
+                  5490769
+                ],
+                "quote": "June 11, 2026",
+                "source": {
+                  "column_id": "c8",
+                  "row_id": "r4",
+                  "table_id": "t48"
+                },
+                "span": [
+                  133137,
+                  133150
+                ],
+                "value": "2026-06-11"
+              },
+              "record_date": {
+                "column_range": [
+                  4,
+                  4
+                ],
+                "header_evidence": {
+                  "column_range": [
+                    4,
+                    4
+                  ],
+                  "html_inner_span": [
+                    5457415,
+                    5457652
+                  ],
+                  "quote": "Record Date",
+                  "span": [
+                    132896,
+                    132907
+                  ]
+                },
+                "html_inner_span": [
+                  5488673,
+                  5489149
+                ],
+                "quote": "May 21, 2026",
+                "source": {
+                  "column_id": "c4",
+                  "row_id": "r4",
+                  "table_id": "t48"
+                },
+                "span": [
+                  133124,
+                  133136
+                ],
+                "value": "2026-05-21"
+              }
+            },
+            "fields_grounded": 4,
+            "grounding_rejections": [],
+            "source": {
+              "row_id": "r4",
+              "table_id": "t48"
+            }
+          },
+          {
+            "component": "regular",
+            "component_basis": "model_proposal",
+            "field_errors": {},
+            "field_evidence": {
+              "amount": {
+                "column_range": [
+                  12,
+                  12
+                ],
+                "header_evidence": {
+                  "column_range": [
+                    10,
+                    12
+                  ],
+                  "html_inner_span": [
+                    5459757,
+                    5460456
+                  ],
+                  "quote": "Dividend Per Share",
+                  "span": [
+                    132921,
+                    132939
+                  ]
+                },
+                "html_inner_span": [
+                  5499211,
+                  5499712
+                ],
+                "quote": "0.91",
+                "source": {
+                  "column_id": "c12",
+                  "row_id": "r5",
+                  "table_id": "t48"
+                },
+                "span": [
+                  133211,
+                  133215
+                ],
+                "value": "0.91"
+              },
+              "declaration_date": {
+                "column_range": [
+                  1,
+                  1
+                ],
+                "header_evidence": {
+                  "column_range": [
+                    1,
+                    1
+                  ],
+                  "html_inner_span": [
+                    5456130,
+                    5456372
+                  ],
+                  "quote": "Declaration Date",
+                  "span": [
+                    132879,
+                    132895
+                  ]
+                },
+                "html_inner_span": [
+                  5494636,
+                  5495153
+                ],
+                "quote": "June 10, 2026",
+                "source": {
+                  "column_id": "c1",
+                  "row_id": "r5",
+                  "table_id": "t48"
+                },
+                "span": [
+                  133162,
+                  133175
+                ],
+                "value": "2026-06-10"
+              },
+              "pay_date": {
+                "column_range": [
+                  8,
+                  8
+                ],
+                "header_evidence": {
+                  "column_range": [
+                    8,
+                    8
+                  ],
+                  "html_inner_span": [
+                    5459031,
+                    5459269
+                  ],
+                  "quote": "Payment Date",
+                  "span": [
+                    132908,
+                    132920
+                  ]
+                },
+                "html_inner_span": [
+                  5497584,
+                  5498065
+                ],
+                "quote": "September 10, 2026",
+                "source": {
+                  "column_id": "c8",
+                  "row_id": "r5",
+                  "table_id": "t48"
+                },
+                "span": [
+                  133192,
+                  133210
+                ],
+                "value": "2026-09-10"
+              },
+              "record_date": {
+                "column_range": [
+                  4,
+                  4
+                ],
+                "header_evidence": {
+                  "column_range": [
+                    4,
+                    4
+                  ],
+                  "html_inner_span": [
+                    5457415,
+                    5457652
+                  ],
+                  "quote": "Record Date",
+                  "span": [
+                    132896,
+                    132907
+                  ]
+                },
+                "html_inner_span": [
+                  5495961,
+                  5496440
+                ],
+                "quote": "August 20, 2026",
+                "source": {
+                  "column_id": "c4",
+                  "row_id": "r5",
+                  "table_id": "t48"
+                },
+                "span": [
+                  133176,
+                  133191
+                ],
+                "value": "2026-08-20"
+              }
+            },
+            "fields_grounded": 4,
+            "grounding_rejections": [],
+            "source": {
+              "row_id": "r5",
+              "table_id": "t48"
+            }
+          },
+          {
+            "component": "regular",
+            "component_basis": "model_proposal",
+            "field_errors": {},
+            "field_evidence": {
+              "amount": {
+                "column_range": [
+                  12,
+                  12
+                ],
+                "header_evidence": {
+                  "column_range": [
+                    10,
+                    12
+                  ],
+                  "html_inner_span": [
+                    5459757,
+                    5460456
+                  ],
+                  "quote": "Dividend Per Share",
+                  "span": [
+                    132921,
+                    132939
+                  ]
+                },
+                "html_inner_span": [
+                  5549122,
+                  5549606
+                ],
+                "quote": "0.83",
+                "source": {
+                  "column_id": "c12",
+                  "row_id": "r8",
+                  "table_id": "t48"
+                },
+                "span": [
+                  133318,
+                  133322
+                ],
+                "value": "0.83"
+              },
+              "declaration_date": {
+                "column_range": [
+                  1,
+                  1
+                ],
+                "header_evidence": {
+                  "column_range": [
+                    1,
+                    1
+                  ],
+                  "html_inner_span": [
+                    5456130,
+                    5456372
+                  ],
+                  "quote": "Declaration Date",
+                  "span": [
+                    132879,
+                    132895
+                  ]
+                },
+                "html_inner_span": [
+                  5544529,
+                  5545034
+                ],
+                "quote": "September 16, 2024",
+                "source": {
+                  "column_id": "c1",
+                  "row_id": "r8",
+                  "table_id": "t48"
+                },
+                "span": [
+                  133261,
+                  133279
+                ],
+                "value": "2024-09-16"
+              },
+              "pay_date": {
+                "column_range": [
+                  8,
+                  8
+                ],
+                "header_evidence": {
+                  "column_range": [
+                    8,
+                    8
+                  ],
+                  "html_inner_span": [
+                    5459031,
+                    5459269
+                  ],
+                  "quote": "Payment Date",
+                  "span": [
+                    132908,
+                    132920
+                  ]
+                },
+                "html_inner_span": [
+                  5547486,
+                  5547949
+                ],
+                "quote": "December 12, 2024",
+                "source": {
+                  "column_id": "c8",
+                  "row_id": "r8",
+                  "table_id": "t48"
+                },
+                "span": [
+                  133298,
+                  133315
+                ],
+                "value": "2024-12-12"
+              },
+              "record_date": {
+                "column_range": [
+                  4,
+                  4
+                ],
+                "header_evidence": {
+                  "column_range": [
+                    4,
+                    4
+                  ],
+                  "html_inner_span": [
+                    5457415,
+                    5457652
+                  ],
+                  "quote": "Record Date",
+                  "span": [
+                    132896,
+                    132907
+                  ]
+                },
+                "html_inner_span": [
+                  5545851,
+                  5546315
+                ],
+                "quote": "November 21, 2024",
+                "source": {
+                  "column_id": "c4",
+                  "row_id": "r8",
+                  "table_id": "t48"
+                },
+                "span": [
+                  133280,
+                  133297
+                ],
+                "value": "2024-11-21"
+              }
+            },
+            "fields_grounded": 4,
+            "grounding_rejections": [],
+            "source": {
+              "row_id": "r8",
+              "table_id": "t48"
+            }
+          },
+          {
+            "component": "regular",
+            "component_basis": "model_proposal",
+            "field_errors": {},
+            "field_evidence": {
+              "amount": {
+                "column_range": [
+                  12,
+                  12
+                ],
+                "header_evidence": {
+                  "column_range": [
+                    10,
+                    12
+                  ],
+                  "html_inner_span": [
+                    5459757,
+                    5460456
+                  ],
+                  "quote": "Dividend Per Share",
+                  "span": [
+                    132921,
+                    132939
+                  ]
+                },
+                "html_inner_span": [
+                  5556362,
+                  5556846
+                ],
+                "quote": "0.83",
+                "source": {
+                  "column_id": "c12",
+                  "row_id": "r9",
+                  "table_id": "t48"
+                },
+                "span": [
+                  133381,
+                  133385
+                ],
+                "value": "0.83"
+              },
+              "declaration_date": {
+                "column_range": [
+                  1,
+                  1
+                ],
+                "header_evidence": {
+                  "column_range": [
+                    1,
+                    1
+                  ],
+                  "html_inner_span": [
+                    5456130,
+                    5456372
+                  ],
+                  "quote": "Declaration Date",
+                  "span": [
+                    132879,
+                    132895
+                  ]
+                },
+                "html_inner_span": [
+                  5551837,
+                  5552340
+                ],
+                "quote": "December 3, 2024",
+                "source": {
+                  "column_id": "c1",
+                  "row_id": "r9",
+                  "table_id": "t48"
+                },
+                "span": [
+                  133331,
+                  133347
+                ],
+                "value": "2024-12-03"
+              },
+              "pay_date": {
+                "column_range": [
+                  8,
+                  8
+                ],
+                "header_evidence": {
+                  "column_range": [
+                    8,
+                    8
+                  ],
+                  "html_inner_span": [
+                    5459031,
+                    5459269
+                  ],
+                  "quote": "Payment Date",
+                  "span": [
+                    132908,
+                    132920
+                  ]
+                },
+                "html_inner_span": [
+                  5554756,
+                  5555216
+                ],
+                "quote": "March 13, 2025",
+                "source": {
+                  "column_id": "c8",
+                  "row_id": "r9",
+                  "table_id": "t48"
+                },
+                "span": [
+                  133366,
+                  133380
+                ],
+                "value": "2025-03-13"
+              },
+              "record_date": {
+                "column_range": [
+                  4,
+                  4
+                ],
+                "header_evidence": {
+                  "column_range": [
+                    4,
+                    4
+                  ],
+                  "html_inner_span": [
+                    5457415,
+                    5457652
+                  ],
+                  "quote": "Record Date",
+                  "span": [
+                    132896,
+                    132907
+                  ]
+                },
+                "html_inner_span": [
+                  5553148,
+                  5553612
+                ],
+                "quote": "February 20, 2025",
+                "source": {
+                  "column_id": "c4",
+                  "row_id": "r9",
+                  "table_id": "t48"
+                },
+                "span": [
+                  133348,
+                  133365
+                ],
+                "value": "2025-02-20"
+              }
+            },
+            "fields_grounded": 4,
+            "grounding_rejections": [],
+            "source": {
+              "row_id": "r9",
+              "table_id": "t48"
+            }
+          },
+          {
+            "component": "regular",
+            "component_basis": "model_proposal",
+            "field_errors": {},
+            "field_evidence": {
+              "amount": {
+                "column_range": [
+                  12,
+                  12
+                ],
+                "header_evidence": {
+                  "column_range": [
+                    10,
+                    12
+                  ],
+                  "html_inner_span": [
+                    5459757,
+                    5460456
+                  ],
+                  "quote": "Dividend Per Share",
+                  "span": [
+                    132921,
+                    132939
+                  ]
+                },
+                "html_inner_span": [
+                  5563566,
+                  5564050
+                ],
+                "quote": "0.83",
+                "source": {
+                  "column_id": "c12",
+                  "row_id": "r10",
+                  "table_id": "t48"
+                },
+                "span": [
+                  133434,
+                  133438
+                ],
+                "value": "0.83"
+              },
+              "declaration_date": {
+                "column_range": [
+                  1,
+                  1
+                ],
+                "header_evidence": {
+                  "column_range": [
+                    1,
+                    1
+                  ],
+                  "html_inner_span": [
+                    5456130,
+                    5456372
+                  ],
+                  "quote": "Declaration Date",
+                  "span": [
+                    132879,
+                    132895
+                  ]
+                },
+                "html_inner_span": [
+                  5559049,
+                  5559550
+                ],
+                "quote": "March 11, 2025",
+                "source": {
+                  "column_id": "c1",
+                  "row_id": "r10",
+                  "table_id": "t48"
+                },
+                "span": [
+                  133392,
+                  133406
+                ],
+                "value": "2025-03-11"
+              },
+              "pay_date": {
+                "column_range": [
+                  8,
+                  8
+                ],
+                "header_evidence": {
+                  "column_range": [
+                    8,
+                    8
+                  ],
+                  "html_inner_span": [
+                    5459031,
+                    5459269
+                  ],
+                  "quote": "Payment Date",
+                  "span": [
+                    132908,
+                    132920
+                  ]
+                },
+                "html_inner_span": [
+                  5561961,
+                  5562420
+                ],
+                "quote": "June 12, 2025",
+                "source": {
+                  "column_id": "c8",
+                  "row_id": "r10",
+                  "table_id": "t48"
+                },
+                "span": [
+                  133420,
+                  133433
+                ],
+                "value": "2025-06-12"
+              },
+              "record_date": {
+                "column_range": [
+                  4,
+                  4
+                ],
+                "header_evidence": {
+                  "column_range": [
+                    4,
+                    4
+                  ],
+                  "html_inner_span": [
+                    5457415,
+                    5457652
+                  ],
+                  "quote": "Record Date",
+                  "span": [
+                    132896,
+                    132907
+                  ]
+                },
+                "html_inner_span": [
+                  5560358,
+                  5560817
+                ],
+                "quote": "May 15, 2025",
+                "source": {
+                  "column_id": "c4",
+                  "row_id": "r10",
+                  "table_id": "t48"
+                },
+                "span": [
+                  133407,
+                  133419
+                ],
+                "value": "2025-05-15"
+              }
+            },
+            "fields_grounded": 4,
+            "grounding_rejections": [],
+            "source": {
+              "row_id": "r10",
+              "table_id": "t48"
+            }
+          },
+          {
+            "component": "regular",
+            "component_basis": "model_proposal",
+            "field_errors": {},
+            "field_evidence": {
+              "amount": {
+                "column_range": [
+                  12,
+                  12
+                ],
+                "header_evidence": {
+                  "column_range": [
+                    10,
+                    12
+                  ],
+                  "html_inner_span": [
+                    5459757,
+                    5460456
+                  ],
+                  "quote": "Dividend Per Share",
+                  "span": [
+                    132921,
+                    132939
+                  ]
+                },
+                "html_inner_span": [
+                  5570752,
+                  5571236
+                ],
+                "quote": "0.83",
+                "source": {
+                  "column_id": "c12",
+                  "row_id": "r11",
+                  "table_id": "t48"
+                },
+                "span": [
+                  133494,
+                  133498
+                ],
+                "value": "0.83"
+              },
+              "declaration_date": {
+                "column_range": [
+                  1,
+                  1
+                ],
+                "header_evidence": {
+                  "column_range": [
+                    1,
+                    1
+                  ],
+                  "html_inner_span": [
+                    5456130,
+                    5456372
+                  ],
+                  "quote": "Declaration Date",
+                  "span": [
+                    132879,
+                    132895
+                  ]
+                },
+                "html_inner_span": [
+                  5566228,
+                  5566728
+                ],
+                "quote": "June 10, 2025",
+                "source": {
+                  "column_id": "c1",
+                  "row_id": "r11",
+                  "table_id": "t48"
+                },
+                "span": [
+                  133445,
+                  133458
+                ],
+                "value": "2025-06-10"
+              },
+              "pay_date": {
+                "column_range": [
+                  8,
+                  8
+                ],
+                "header_evidence": {
+                  "column_range": [
+                    8,
+                    8
+                  ],
+                  "html_inner_span": [
+                    5459031,
+                    5459269
+                  ],
+                  "quote": "Payment Date",
+                  "span": [
+                    132908,
+                    132920
+                  ]
+                },
+                "html_inner_span": [
+                  5569142,
+                  5569606
+                ],
+                "quote": "September 11, 2025",
+                "source": {
+                  "column_id": "c8",
+                  "row_id": "r11",
+                  "table_id": "t48"
+                },
+                "span": [
+                  133475,
+                  133493
+                ],
+                "value": "2025-09-11"
+              },
+              "record_date": {
+                "column_range": [
+                  4,
+                  4
+                ],
+                "header_evidence": {
+                  "column_range": [
+                    4,
+                    4
+                  ],
+                  "html_inner_span": [
+                    5457415,
+                    5457652
+                  ],
+                  "quote": "Record Date",
+                  "span": [
+                    132896,
+                    132907
+                  ]
+                },
+                "html_inner_span": [
+                  5567536,
+                  5567998
+                ],
+                "quote": "August 21, 2025",
+                "source": {
+                  "column_id": "c4",
+                  "row_id": "r11",
+                  "table_id": "t48"
+                },
+                "span": [
+                  133459,
+                  133474
+                ],
+                "value": "2025-08-21"
+              }
+            },
+            "fields_grounded": 4,
+            "grounding_rejections": [],
+            "source": {
+              "row_id": "r11",
+              "table_id": "t48"
+            }
+          }
+        ],
+        "input_tokens": 1752,
+        "model_id": "gpt-6.1-sol",
+        "output_tokens": 317,
+        "schema_ok": true,
+        "usage_basis": "reported",
+        "usage_event_id": "07f2bef03d7840a58513069f6ea2c6f7"
+      },
+      "status": "done"
+    },
+    {
+      "charge": 0,
+      "digest": "c4b6fcdf517febfddcfcceb039669ae96b314a77eb2586910b1930b530b3cce3",
+      "elapsed_ms": 21,
+      "estimated_input": 1365,
+      "result": {
+        "errors": [],
+        "events": [
+          {
+            "binding_spans": [
+              [
+                1219,
+                1319
+              ],
+              [
+                1320,
+                1403
+              ],
+              [
+                1404,
+                1447
+              ]
+            ],
+            "component": "regular",
+            "component_basis": "model_proposal",
+            "field_errors": {},
+            "field_evidence": {
+              "amount": {
+                "quote": "dividend of $0.98 per share",
+                "source": {
+                  "paragraph_id": "p1"
+                },
+                "span": [
+                  1291,
+                  1318
+                ],
+                "value": "0.98"
+              },
+              "ex_date": {
+                "quote": "ex-dividend date will be Feb. 18, 2027",
+                "source": {
+                  "paragraph_id": "p1"
+                },
+                "span": [
+                  1408,
+                  1446
+                ],
+                "value": "2027-02-18"
+              },
+              "pay_date": {
+                "quote": "payable March 11, 2027",
+                "source": {
+                  "paragraph_id": "p1"
+                },
+                "span": [
+                  1336,
+                  1358
+                ],
+                "value": "2027-03-11"
+              },
+              "record_date": {
+                "quote": "shareholders of record on Feb. 18, 2027",
+                "source": {
+                  "paragraph_id": "p1"
+                },
+                "span": [
+                  1363,
+                  1402
+                ],
+                "value": "2027-02-18"
+              }
+            },
+            "fields_grounded": 4,
+            "grounding_rejections": [],
+            "source": {
+              "paragraph_id": "p1"
+            }
+          }
+        ],
+        "input_tokens": 0,
+        "model_id": "gpt-6.1-sol",
+        "output_tokens": 0,
+        "schema_ok": true,
+        "usage_basis": "cached",
+        "usage_event_id": "06321d86b6a34692a61446c29fa87b4f"
+      },
+      "status": "done"
+    }
+  ],
+  "real_model_calls": 3,
+  "summary": {
+    "discovery_outcomes": {
+      "candidate_found": 1
+    },
+    "document_jobs": {
+      "done": 5
+    },
+    "model_budget": {
+      "reserved_or_spent_calls": 4,
+      "reserved_or_spent_tokens": 2664,
+      "total_calls": 6,
+      "total_tokens": 48000
+    },
+    "model_jobs": {
+      "done": 4,
+      "pending": 1
+    },
+    "model_routes": {
+      "incomplete_or_ambiguous": 4,
+      "no_rule_event": 1
+    },
+    "occurrences": 5,
+    "reported_usage": {
+      "input_tokens": 2295,
+      "output_tokens": 369
+    },
+    "sec_status": {
+      "examined": 1
+    },
+    "securities": 1,
+    "simulated_usage": {},
+    "uncertain_model_jobs": 0
+  }
+}

@@ -1,0 +1,351 @@
+{
+  "acquisition_elapsed_ms": 78510,
+  "candidate_count": 1,
+  "end": "2026-09-10",
+  "mode": "monitor-capture",
+  "note": "Candidate coverage only. Review against source text and normalize stable event identities before official feed import.",
+  "securities": [
+    {
+      "attempt_counts": {
+        "CACHED": 1,
+        "HTTP_ERROR": 1,
+        "NOT_FOUND": 1,
+        "OK": 7,
+        "ROBOTS_DISALLOWED": 1
+      },
+      "attempts": [
+        {
+          "detail": "",
+          "elapsed_ms": 2220,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 1,
+          "source_type": "REGULATOR",
+          "step": "sec_submissions",
+          "url": "https://data.sec.gov/submissions/CIK0001326801.json"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 2298,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 2,
+          "source_type": "ISSUER",
+          "step": "official_ir_home",
+          "url": "https://investor.atmeta.com/investor-news/default.aspx"
+        },
+        {
+          "detail": "http 301 same-origin location https://investor.atmeta.com/financials/",
+          "elapsed_ms": 9447,
+          "from_cache": false,
+          "http_status": 301,
+          "outcome": "HTTP_ERROR",
+          "route_version": "independent-us-discovery",
+          "seq": 3,
+          "source_type": "ISSUER",
+          "step": "research_search_archive",
+          "url": "https://investor.atmeta.com/financials?section=quarterlyearnings"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 7634,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 4,
+          "source_type": "ISSUER",
+          "step": "research_search_archive",
+          "url": "https://investor.atmeta.com/financials/"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 9882,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 5,
+          "source_type": "ISSUER",
+          "step": "research_search_archive",
+          "url": "https://investor.atmeta.com/home/default.aspx"
+        },
+        {
+          "detail": "not found",
+          "elapsed_ms": 9528,
+          "from_cache": false,
+          "http_status": 404,
+          "outcome": "NOT_FOUND",
+          "route_version": "independent-us-discovery",
+          "seq": 6,
+          "source_type": "ISSUER",
+          "step": "research_search_sitemap",
+          "url": "https://investor.atmeta.com/sitemap.xml"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 1203,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 7,
+          "source_type": "ISSUER",
+          "step": "research_read_release",
+          "url": "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Announces-Quarterly-Cash-Dividend-bf2dec2b8/default.aspx"
+        },
+        {
+          "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+          "elapsed_ms": 15609,
+          "from_cache": false,
+          "http_status": null,
+          "outcome": "ROBOTS_DISALLOWED",
+          "route_version": "independent-us-discovery",
+          "seq": 8,
+          "source_type": "VENDOR",
+          "step": "search_publisher_archive",
+          "url": "https://www.nasdaq.com/market-activity/stocks/meta/press-releases"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 1775,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 9,
+          "source_type": "ISSUER",
+          "step": "research_search_archive",
+          "url": "https://investor.atmeta.com/investor-news/default.aspx?releaseid=815198"
+        },
+        {
+          "detail": "snapshot age 0.0h",
+          "elapsed_ms": 2,
+          "from_cache": true,
+          "http_status": 200,
+          "outcome": "CACHED",
+          "route_version": "independent-us-discovery",
+          "seq": 10,
+          "source_type": "REGULATOR",
+          "step": "sec_submissions",
+          "url": "https://data.sec.gov/submissions/CIK0001326801.json"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 2808,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 11,
+          "source_type": "REGULATOR",
+          "step": "sec_primary_document",
+          "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026050705/meta-20260630.htm"
+        }
+      ],
+      "candidates": [
+        {
+          "accession": null,
+          "competing_components": [],
+          "doc_id": "981e24162deca46a",
+          "event_flags": [],
+          "event_type_hint": "CASH_DISTRIBUTION",
+          "fetched_at": "2026-12-08T05:37:43+00:00",
+          "field_suggestions": [
+            {
+              "extractor": "amount_per_share_v1",
+              "field": "distribution_amount",
+              "quote": "(Nasdaq: META) board of directors today declared a quarterly cash dividend of $0.525 per share of the company's outstanding Class A common stock and Class B common stock, payable on September 28, 2026 to stockholders of record as of the close of business on September 21, 2026",
+              "span": [
+                1545,
+                1573
+              ],
+              "value": "0.525"
+            },
+            {
+              "extractor": "currency_symbol_derived_v1",
+              "field": "currency",
+              "quote": "(Nasdaq: META) board of directors today declared a quarterly cash dividend of $0.525 per share of the company's outstanding Class A common stock and Class B common stock, payable on September 28, 2026 to stockholders of record as of the close of business on September 21, 2026",
+              "span": [
+                1545,
+                1573
+              ],
+              "value": "USD"
+            },
+            {
+              "extractor": "pay_payable_v1",
+              "field": "pay_date",
+              "quote": "(Nasdaq: META) board of directors today declared a quarterly cash dividend of $0.525 per share of the company's outstanding Class A common stock and Class B common stock, payable on September 28, 2026 to stockholders of record as of the close of business on September 21, 2026",
+              "span": [
+                1650,
+                1679
+              ],
+              "value": "2026-09-28"
+            },
+            {
+              "extractor": "record_holders_v1",
+              "field": "record_date",
+              "quote": "(Nasdaq: META) board of directors today declared a quarterly cash dividend of $0.525 per share of the company's outstanding Class A common stock and Class B common stock, payable on September 28, 2026 to stockholders of record as of the close of business on September 21, 2026",
+              "span": [
+                1683,
+                1755
+              ],
+              "value": "2026-09-21"
+            }
+          ],
+          "publication_date": "2026-09-10",
+          "sha256": "ee64824654f10cbd2ca460960b3ccc8c345afcb148c4ba1a03565374fc245e25",
+          "source_type": "ISSUER",
+          "status": "needs_event_review",
+          "url": "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Announces-Quarterly-Cash-Dividend-bf2dec2b8/default.aspx"
+        }
+      ],
+      "documents_available": 0,
+      "ir": {
+        "archive_pages": [
+          {
+            "sha256": "ed3c73aa2af35b49a0ac0820b0962e79f37631588dd54a59910a69312f78f8dd",
+            "url": "https://investor.atmeta.com/investor-news/default.aspx"
+          }
+        ],
+        "archive_stop": "no_next_link",
+        "budget_limited": false,
+        "candidate_links": 0,
+        "complete": false,
+        "dated_articles": [],
+        "links_attempted": 0,
+        "ranked_links": 2,
+        "same_host_links": 0,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "examined",
+        "unresolved_navigation": true,
+        "zero_links_reason": "no_eligible_same_host_links"
+      },
+      "listing_source": {
+        "accession": "0001628280-26-050705",
+        "cik": 1326801,
+        "filing_date": "2026-07-30",
+        "form": "10-Q",
+        "sha256": "4fa14ac4e2ed817835e75f4365217718a0fa9562456196573460cc34c04a9e85",
+        "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026050705/meta-20260630.htm"
+      },
+      "listing_source_status": "captured",
+      "research_agent": {
+        "actions": 10,
+        "actions_by_type": {
+          "navigate": 9,
+          "read": 1
+        },
+        "added_candidates": 1,
+        "audit_head": "f4168c25840eedd3540bd58ac9015f9d11fe305881222c1aa77f07f780e45ec9",
+        "authority": "research_only",
+        "case_id": "844c95b685c29a837e580a130cf6b25941b6776a0a2da0ae64d8877ab33f18dd",
+        "continuation": {
+          "blocked_hosts": [
+            "www.nasdaq.com"
+          ],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 0,
+        "model_selections": 1,
+        "planner_calls": 2,
+        "planner_reported_tokens": {
+          "input": 859,
+          "output": 48
+        },
+        "remaining_evidence_need": {
+          "action": "find_corroborating_official_terms",
+          "component": "unknown",
+          "component_unresolved": true,
+          "document": "ee64824654f10cbd2ca460960b3ccc8c345afcb148c4ba1a03565374fc245e25",
+          "event_key": "fc60eb737b85a4170545a74a52d2c7d1055593e76a46b891e8eb719229622fea",
+          "fields": {
+            "amount": "0.525",
+            "pay_date": "2026-09-28",
+            "record_date": "2026-09-21"
+          },
+          "missing": [
+            "currency"
+          ],
+          "published": "2026-09-10"
+        },
+        "rounds": 1,
+        "stop": "no_new_permitted_leads"
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "1326801",
+        "complete": false,
+        "filings_attempted": 0,
+        "identity_sha256": "3525011326e86fd7cba6b67a0f27527526dc6285019166d6037a1f315baad988",
+        "identity_source": "registered_cohort",
+        "matching_filings": 0,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2024-07-17",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 0,
+          "filing_indexes_read": 0,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "source_confirmation": {
+        "checks": [],
+        "unresolved_leads": [
+          {
+            "label": "",
+            "search_rank": 7,
+            "url": "https://www.stocktitan.net/news/META/meta-announces-quarterly-cash-c15og87yi9m1.html"
+          },
+          {
+            "label": "",
+            "search_rank": 9,
+            "url": "https://www.investing.com/news/company-news/meta-declares-quarterly-dividend-of-0525-per-share-93CH-4897053"
+          },
+          {
+            "label": "",
+            "search_rank": 10,
+            "url": "https://www.stocktitan.net/news/META/"
+          },
+          {
+            "label": "",
+            "search_rank": 11,
+            "url": "https://www.webull.com/news/15559301157741568"
+          },
+          {
+            "label": "",
+            "search_rank": 12,
+            "url": "https://www.stockopedia.com/share-prices/meta-platforms-NSQ%3AMETA/news/brief-meta-announces-quarterly-cash-dividend-01a08d9a-8ead-7540-aa3c-16d0a1add4a3/"
+          },
+          {
+            "label": "",
+            "search_rank": 13,
+            "url": "https://www.gngresearch.com/news/briefs/meta-platforms-declares-0-525-quarterly-dividend-e11f84/"
+          },
+          {
+            "label": "Investor FAQ or dividend history",
+            "search_rank": 17,
+            "url": "https://corporate.target.com/getmedia/3d2dc1c3-d2dd-4f36-b59c-82506e078be4/Dividend-Payment-History-Q3-2026.pdf"
+          }
+        ]
+      },
+      "ticker": "META"
+    }
+  ],
+  "start": "2026-09-10"
+}

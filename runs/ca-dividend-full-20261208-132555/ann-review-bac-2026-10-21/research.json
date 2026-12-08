@@ -1,0 +1,480 @@
+{
+  "audit": {
+    "entries": [
+      {
+        "action": "batch_initialized",
+        "actor": "rule",
+        "at": "2026-12-08T06:05:59.232428+00:00",
+        "config_sha256": "36a2aff6dea5f9c470a1098534a68c4ee412c60eccd031a61a89ced1c2224b1c",
+        "entry_hash": "77068b70ec7fde0d9deb2bd3bd98cd24255672b7fff6aadf9165f29760df005a",
+        "manifest_seed_count": 1,
+        "network_allowed": true,
+        "previous_hash": "",
+        "real_model_allowed": true,
+        "seeds_sha256": "0264dea058e03e9dc00b3e0e40201c41ce19b435aec91bb82933ddc391f182db",
+        "seq": 1,
+        "universe": [
+          "BAC"
+        ],
+        "versions": [
+          "us-batch-6",
+          "content-parse-3",
+          "chunk-select-3",
+          "ai-reference-prompt-6",
+          "ai-reference-1"
+        ]
+      },
+      {
+        "action": "slice_started",
+        "actor": "scheduler",
+        "at": "2026-12-08T06:05:59.245620+00:00",
+        "entry_hash": "850bf14a7c68fb022c92cfa542222879db976d084ac5d4cb729bbc6f2517a895",
+        "max_jobs": 11,
+        "max_model_calls": 6,
+        "max_model_tokens": 48000,
+        "max_seconds": 300,
+        "previous_hash": "77068b70ec7fde0d9deb2bd3bd98cd24255672b7fff6aadf9165f29760df005a",
+        "retry_snapshots": false,
+        "seq": 2
+      },
+      {
+        "action": "discovery_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T06:05:59.253168+00:00",
+        "attempts": [
+          {
+            "detail": "",
+            "elapsed_ms": 3017,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 1,
+            "source_type": "REGULATOR",
+            "step": "sec_submissions",
+            "url": "https://data.sec.gov/submissions/CIK0000070858.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1705,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 2,
+            "source_type": "REGULATOR",
+            "step": "sec_filing_index",
+            "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000494/index.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1502,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 3,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000494/exhibit991october212026new.htm"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1351,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 4,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000494/bac-20261021.htm"
+          },
+          {
+            "detail": "robots.txt returned 200 with a page, not a policy; not assuming permission",
+            "elapsed_ms": 935,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 5,
+            "source_type": "ISSUER",
+            "step": "official_ir_home",
+            "url": "https://investor.bankofamerica.com/regulatory-and-other-filings/current-reports"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 2017,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 6,
+            "source_type": "EXCHANGE",
+            "step": "research_confirm_issuer_origin",
+            "url": "https://www.nyse.com/quote/XNYS:BAC"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 3434,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 7,
+            "source_type": "REGULATOR",
+            "step": "research_confirm_issuer_origin_from_filing",
+            "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000157/bac-20251231.htm"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (RemoteDisconnected)",
+            "elapsed_ms": 14243,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 8,
+            "source_type": "VENDOR",
+            "step": "search_publisher_archive",
+            "url": "https://www.nasdaq.com/market-activity/stocks/bac/press-releases"
+          }
+        ],
+        "candidate_links": [],
+        "entry_hash": "1226fd6274683bb0b6242bab737f7fe5b373c2e694ee8e8587f60e1b9ec81610",
+        "previous_hash": "850bf14a7c68fb022c92cfa542222879db976d084ac5d4cb729bbc6f2517a895",
+        "rejected": [],
+        "seq": 3,
+        "summary": {
+          "attempt_counts": {
+            "OK": 6,
+            "ROBOTS_DISALLOWED": 2
+          },
+          "candidate_links": 0,
+          "coverage_gaps": [
+            "ir_snapshot_or_budget_gap",
+            "source_attempt_incomplete"
+          ],
+          "discovery_outcome": "source_gap",
+          "documents_available": 2,
+          "ir": {
+            "archive_pages": [],
+            "archive_stop": "page_unavailable",
+            "complete": false,
+            "scope": "configured issuer archive and same-host articles",
+            "status": "home_unavailable",
+            "unavailable_page": "https://investor.bankofamerica.com/regulatory-and-other-filings/current-reports",
+            "unavailable_reason": "robots: robots.txt returned 200 with a page, not a policy; not assuming permission"
+          },
+          "origin": "manifest",
+          "rejected_links": 0,
+          "research_agent": {
+            "actions": 4,
+            "actions_by_type": {
+              "navigate": 2,
+              "read": 2
+            },
+            "added_candidates": 0,
+            "audit_head": "8aa67f08dff3c100b5d40ac7cf98c989d3ea0efbae81f99f6497e22f8e5f8add",
+            "authority": "research_only",
+            "case_id": "bb89870c23bfae9038635641136b91b0c6b1dd41b74ecfa1c5d2a8072e6626d5",
+            "continuation": {
+              "blocked_hosts": [
+                "investor.bankofamerica.com",
+                "www.nasdaq.com"
+              ],
+              "frontier": [],
+              "state": "waiting_sources"
+            },
+            "coverage_complete": false,
+            "initial_candidates": 0,
+            "model_selections": 0,
+            "planner_calls": 0,
+            "planner_reported_tokens": {},
+            "remaining_evidence_need": null,
+            "rounds": 1,
+            "stop": "origin_confirmation_unresolved"
+          },
+          "review_leads": [],
+          "sec": {
+            "archive_page_gaps": [],
+            "archive_page_limit_reached": false,
+            "archive_pages_selected": 0,
+            "budget_limited": false,
+            "cik": "70858",
+            "complete": false,
+            "filings_attempted": 1,
+            "identity_sha256": "b8ded72f0844fc9840673864be9b228dee25345b6d67d7e91af82a101415ce88",
+            "identity_source": "registered_cohort",
+            "matching_filings": 1,
+            "max_documents_per_filing": 2,
+            "older_index_not_examined": true,
+            "recent_list_oldest": "2025-12-05",
+            "retrieval": {
+              "document_access_failures": {},
+              "documents_read": 2,
+              "filing_indexes_read": 1,
+              "filing_indexes_unavailable": 0,
+              "unselected_filings": 0
+            },
+            "scope": "EDGAR recent current reports and selected exhibits",
+            "start_precedes_recent": false,
+            "status": "examined"
+          },
+          "source_confirmation": {
+            "checks": [
+              {
+                "confirmed_origins": {},
+                "outcome": "issuer_origin_unconfirmed",
+                "sha256": "dac384316b464ef40dc7c3d4b20bf8b5587519a54f6946f8b2a8ace80adac5c1",
+                "url": "https://www.nyse.com/quote/XNYS:BAC"
+              },
+              {
+                "confirmed_origins": {},
+                "outcome": "issuer_origin_unconfirmed",
+                "sha256": "18cb8329a3fc301d4ef170b10f618e6ebaad5cf02517e470ad2c8cfc5c8479eb",
+                "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000157/bac-20251231.htm"
+              }
+            ],
+            "unresolved_leads": [
+              {
+                "label": "Bank of America Declares Fourth Quarter 2026 Stock Dividends | Newsroom | Bank of America",
+                "search_rank": 1,
+                "url": "https://newsroom.bankofamerica.com/content/newsroom/press-releases/2026/10/bank-of-america-declares-fourth-quarter-2026-stock-dividends"
+              },
+              {
+                "label": "",
+                "search_rank": 4,
+                "url": "https://www.tipranks.com/stocks/bac/dividends"
+              },
+              {
+                "label": "",
+                "search_rank": 9,
+                "url": "https://stackyear.com/stocks/bac/news/"
+              },
+              {
+                "label": "",
+                "search_rank": 10,
+                "url": "https://www.gngresearch.com/news/briefs/bank-of-america-declares-0-32-quarterly-dividend-1f3b49/"
+              },
+              {
+                "label": "",
+                "search_rank": 11,
+                "url": "https://ycharts.com/companies/BAC/dividend"
+              },
+              {
+                "label": "",
+                "search_rank": 13,
+                "url": "https://new.streetinsider.com/entities/Dividend/BAC"
+              }
+            ]
+          },
+          "ticker": "BAC"
+        },
+        "ticker": "BAC"
+      },
+      {
+        "action": "slice_stopped",
+        "actor": "scheduler",
+        "at": "2026-12-08T06:05:59.256887+00:00",
+        "elapsed_ms": 16,
+        "entry_hash": "7f7a156347baf0867a8a8c26f1aec470015ee1256659a871427edc0ea25a87ee",
+        "jobs_completed": {
+          "discovery": 1
+        },
+        "parse_cache": {
+          "hits": 0,
+          "misses": 0
+        },
+        "previous_hash": "1226fd6274683bb0b6242bab737f7fe5b373c2e694ee8e8587f60e1b9ec81610",
+        "seq": 4,
+        "stop_reason": "idle"
+      }
+    ],
+    "head": "7f7a156347baf0867a8a8c26f1aec470015ee1256659a871427edc0ea25a87ee",
+    "status": "verified"
+  },
+  "config": {
+    "caches": [
+      "E:\\work\\_UBS\\combined-ca\\runs\\ca-dividend-full-20261208-132555\\ann-review-bac-2026-10-21\\snapshots"
+    ],
+    "discovery_limits": {
+      "max_archive_pages": 4,
+      "max_docs": 3,
+      "max_filings": 10,
+      "max_ir_links": 5,
+      "max_ir_pages": 3
+    },
+    "end": "2026-10-21",
+    "implementation_sha256": "f736ef0fb9579daac28c7ffd41b565fa79b86d7ea2a38c224fbb93af83393894",
+    "live_model_id": "gpt-6.1-sol",
+    "registry": {
+      "BAC": {
+        "ir_home": "https://investor.bankofamerica.com/regulatory-and-other-filings/current-reports"
+      }
+    },
+    "simulate_model": false,
+    "start": "2026-10-21",
+    "versions": [
+      "us-batch-6",
+      "content-parse-3",
+      "chunk-select-3",
+      "ai-reference-prompt-6",
+      "ai-reference-1"
+    ]
+  },
+  "coverage": [
+    {
+      "attempt_counts": {
+        "OK": 6,
+        "ROBOTS_DISALLOWED": 2
+      },
+      "candidate_links": 0,
+      "coverage_gaps": [
+        "ir_snapshot_or_budget_gap",
+        "source_attempt_incomplete"
+      ],
+      "discovery_outcome": "source_gap",
+      "documents_available": 2,
+      "elapsed_ms": 0,
+      "ir": {
+        "archive_pages": [],
+        "archive_stop": "page_unavailable",
+        "complete": false,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "home_unavailable",
+        "unavailable_page": "https://investor.bankofamerica.com/regulatory-and-other-filings/current-reports",
+        "unavailable_reason": "robots: robots.txt returned 200 with a page, not a policy; not assuming permission"
+      },
+      "origin": "manifest",
+      "rejected_links": 0,
+      "research_agent": {
+        "actions": 4,
+        "actions_by_type": {
+          "navigate": 2,
+          "read": 2
+        },
+        "added_candidates": 0,
+        "audit_head": "8aa67f08dff3c100b5d40ac7cf98c989d3ea0efbae81f99f6497e22f8e5f8add",
+        "authority": "research_only",
+        "case_id": "bb89870c23bfae9038635641136b91b0c6b1dd41b74ecfa1c5d2a8072e6626d5",
+        "continuation": {
+          "blocked_hosts": [
+            "investor.bankofamerica.com",
+            "www.nasdaq.com"
+          ],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 0,
+        "model_selections": 0,
+        "planner_calls": 0,
+        "planner_reported_tokens": {},
+        "remaining_evidence_need": null,
+        "rounds": 1,
+        "stop": "origin_confirmation_unresolved"
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "70858",
+        "complete": false,
+        "filings_attempted": 1,
+        "identity_sha256": "b8ded72f0844fc9840673864be9b228dee25345b6d67d7e91af82a101415ce88",
+        "identity_source": "registered_cohort",
+        "matching_filings": 1,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2025-12-05",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 2,
+          "filing_indexes_read": 1,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "source_confirmation": {
+        "checks": [
+          {
+            "confirmed_origins": {},
+            "outcome": "issuer_origin_unconfirmed",
+            "sha256": "dac384316b464ef40dc7c3d4b20bf8b5587519a54f6946f8b2a8ace80adac5c1",
+            "url": "https://www.nyse.com/quote/XNYS:BAC"
+          },
+          {
+            "confirmed_origins": {},
+            "outcome": "issuer_origin_unconfirmed",
+            "sha256": "18cb8329a3fc301d4ef170b10f618e6ebaad5cf02517e470ad2c8cfc5c8479eb",
+            "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000157/bac-20251231.htm"
+          }
+        ],
+        "unresolved_leads": [
+          {
+            "label": "Bank of America Declares Fourth Quarter 2026 Stock Dividends | Newsroom | Bank of America",
+            "search_rank": 1,
+            "url": "https://newsroom.bankofamerica.com/content/newsroom/press-releases/2026/10/bank-of-america-declares-fourth-quarter-2026-stock-dividends"
+          },
+          {
+            "label": "",
+            "search_rank": 4,
+            "url": "https://www.tipranks.com/stocks/bac/dividends"
+          },
+          {
+            "label": "",
+            "search_rank": 9,
+            "url": "https://stackyear.com/stocks/bac/news/"
+          },
+          {
+            "label": "",
+            "search_rank": 10,
+            "url": "https://www.gngresearch.com/news/briefs/bank-of-america-declares-0-32-quarterly-dividend-1f3b49/"
+          },
+          {
+            "label": "",
+            "search_rank": 11,
+            "url": "https://ycharts.com/companies/BAC/dividend"
+          },
+          {
+            "label": "",
+            "search_rank": 13,
+            "url": "https://new.streetinsider.com/entities/Dividend/BAC"
+          }
+        ]
+      },
+      "ticker": "BAC"
+    }
+  ],
+  "documents": [],
+  "mode": "pinned_sources_live_model",
+  "model": [],
+  "real_model_calls": 0,
+  "summary": {
+    "discovery_outcomes": {
+      "source_gap": 1
+    },
+    "document_jobs": {},
+    "model_budget": {
+      "reserved_or_spent_calls": 0,
+      "reserved_or_spent_tokens": 0,
+      "total_calls": 6,
+      "total_tokens": 48000
+    },
+    "model_jobs": {},
+    "model_routes": {},
+    "occurrences": 0,
+    "reported_usage": {},
+    "sec_status": {
+      "examined": 1
+    },
+    "securities": 1,
+    "simulated_usage": {},
+    "uncertain_model_jobs": 0
+  }
+}

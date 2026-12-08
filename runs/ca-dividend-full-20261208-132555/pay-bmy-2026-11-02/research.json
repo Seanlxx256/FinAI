@@ -1,0 +1,751 @@
+{
+  "audit": {
+    "entries": [
+      {
+        "action": "batch_initialized",
+        "actor": "rule",
+        "at": "2026-12-08T05:49:31.745196+00:00",
+        "config_sha256": "8f29af2b0e6a4535477e0d5c6ab11d7f66383bf06193bbb9d3643b0a4c5074e0",
+        "entry_hash": "b50828c92851155d31ebfd5f9df1d23fd9faed46637ef920854ac1327e651c5a",
+        "manifest_seed_count": 1,
+        "network_allowed": true,
+        "previous_hash": "",
+        "real_model_allowed": true,
+        "seeds_sha256": "5012b0ebb674d2f2a3797c18f3c491488854c33b618b5e3b364f035e641a74f8",
+        "seq": 1,
+        "universe": [
+          "BMY"
+        ],
+        "versions": [
+          "us-batch-6",
+          "content-parse-3",
+          "chunk-select-3",
+          "ai-reference-prompt-6",
+          "ai-reference-1"
+        ]
+      },
+      {
+        "action": "slice_started",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:49:31.758965+00:00",
+        "entry_hash": "31372fac69c77286da32327a174a0f19153990680c9253b438945b01c631030b",
+        "max_jobs": 17,
+        "max_model_calls": 6,
+        "max_model_tokens": 48000,
+        "max_seconds": 300,
+        "previous_hash": "b50828c92851155d31ebfd5f9df1d23fd9faed46637ef920854ac1327e651c5a",
+        "retry_snapshots": false,
+        "seq": 2
+      },
+      {
+        "action": "discovery_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T05:49:31.769385+00:00",
+        "attempts": [
+          {
+            "detail": "",
+            "elapsed_ms": 2243,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 1,
+            "source_type": "REGULATOR",
+            "step": "sec_submissions",
+            "url": "https://data.sec.gov/submissions/CIK0000014272.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1772,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 2,
+            "source_type": "REGULATOR",
+            "step": "sec_filing_index",
+            "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000022/index.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 2027,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 3,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000022/a2026q3ex991-filing.htm"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1081,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 4,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000022/bmy-20261029.htm"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 906,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 5,
+            "source_type": "REGULATOR",
+            "step": "sec_filing_index",
+            "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000018/index.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 2217,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 6,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000018/a2026q2ex991-filing.htm"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 975,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 7,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000018/q22026earningspresentati.htm"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1011,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 8,
+            "source_type": "REGULATOR",
+            "step": "sec_filing_index",
+            "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000008/index.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 2483,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 9,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000008/a2026q1ex991.htm"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 979,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 10,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000008/q12026earningspresentati.htm"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 2345,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 11,
+            "source_type": "ISSUER",
+            "step": "official_ir_home",
+            "url": "https://news.bms.com/news/default.aspx"
+          },
+          {
+            "detail": "not found",
+            "elapsed_ms": 7188,
+            "from_cache": false,
+            "http_status": 404,
+            "outcome": "NOT_FOUND",
+            "route_version": "independent-us-discovery",
+            "seq": 12,
+            "source_type": "ISSUER",
+            "step": "research_search_sitemap",
+            "url": "https://news.bms.com/sitemap.xml"
+          }
+        ],
+        "candidate_links": [
+          {
+            "digest": "b785c837eb3cb79cacb7a777706b2efe0b87c1167e6bb6aae8fe0be79e24ecb9",
+            "new_occurrence": true,
+            "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000022/a2026q3ex991-filing.htm"
+          },
+          {
+            "digest": "a7fdc1d0a33fcc46ef1fcc3549cbdca95b64d6c8a61a302ee1a6f18815bc93b6",
+            "new_occurrence": true,
+            "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000018/a2026q2ex991-filing.htm"
+          },
+          {
+            "digest": "1d7aeda98a642a7d0035b2cc3de8e19bb607628511e85847eccc0e6a2683f12d",
+            "new_occurrence": true,
+            "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000008/a2026q1ex991.htm"
+          }
+        ],
+        "entry_hash": "cd066fcc8118b550489454411a476fd3949b8fb0fd40138442ad129c01959de3",
+        "previous_hash": "31372fac69c77286da32327a174a0f19153990680c9253b438945b01c631030b",
+        "rejected": [],
+        "seq": 3,
+        "summary": {
+          "attempt_counts": {
+            "NOT_FOUND": 1,
+            "OK": 11
+          },
+          "candidate_links": 3,
+          "coverage_gaps": [
+            "budget_limited",
+            "unresolved_discovery_leads",
+            "source_attempt_incomplete"
+          ],
+          "discovery_outcome": "candidate_found",
+          "documents_available": 6,
+          "ir": {
+            "archive_pages": [
+              {
+                "sha256": "38848b1233bdc43d0f855f57cdba7838399d1ea8a3a9ba2aa3c89d9a713aef6f",
+                "url": "https://news.bms.com/news/default.aspx"
+              }
+            ],
+            "archive_stop": "no_next_link",
+            "budget_limited": false,
+            "candidate_links": 0,
+            "complete": false,
+            "dated_articles": [],
+            "links_attempted": 0,
+            "ranked_links": 1,
+            "same_host_links": 0,
+            "scope": "configured issuer archive and same-host articles",
+            "status": "examined",
+            "unresolved_navigation": true,
+            "zero_links_reason": "no_eligible_same_host_links"
+          },
+          "origin": "manifest",
+          "rejected_links": 0,
+          "research_agent": {
+            "actions": 2,
+            "actions_by_type": {
+              "navigate": 2
+            },
+            "added_candidates": 0,
+            "audit_head": "97fde2ff8255436c485a1352a5fb02a3fb3b25cbf742df380204c12ddecc6f42",
+            "authority": "research_only",
+            "case_id": "6f1a36eb909dd7d42f78270574b577f55e4a7f710641b3a39d343820611b7b72",
+            "continuation": {
+              "blocked_hosts": [],
+              "frontier": [],
+              "state": "waiting_sources"
+            },
+            "coverage_complete": false,
+            "initial_candidates": 3,
+            "model_selections": 0,
+            "planner_calls": 0,
+            "planner_reported_tokens": {},
+            "remaining_evidence_need": {
+              "action": "find_corroborating_official_terms",
+              "document": "b785c837eb3cb79cacb7a777706b2efe0b87c1167e6bb6aae8fe0be79e24ecb9",
+              "missing": [
+                "currency",
+                "distribution_amount",
+                "pay_date",
+                "record_date"
+              ],
+              "published": "2026-10-29"
+            },
+            "rounds": 1,
+            "stop": "no_new_permitted_leads"
+          },
+          "review_leads": [],
+          "sec": {
+            "archive_page_gaps": [],
+            "archive_page_limit_reached": false,
+            "archive_pages_selected": 0,
+            "budget_limited": true,
+            "cik": "14272",
+            "complete": false,
+            "filings_attempted": 3,
+            "identity_sha256": "c61d1b999012cc958eb29c9b531e4fa1424269459f87cf1d5fcef221fe108787",
+            "identity_source": "registered_cohort",
+            "matching_filings": 4,
+            "max_documents_per_filing": 2,
+            "older_index_not_examined": true,
+            "recent_list_oldest": "2019-04-02",
+            "retrieval": {
+              "document_access_failures": {},
+              "documents_read": 6,
+              "filing_indexes_read": 3,
+              "filing_indexes_unavailable": 0,
+              "unselected_filings": 1
+            },
+            "scope": "EDGAR recent current reports and selected exhibits",
+            "start_precedes_recent": false,
+            "status": "examined"
+          },
+          "source_confirmation": {
+            "checks": [],
+            "unresolved_leads": [
+              {
+                "label": "Bristol Myers Squibb - Bristol Myers Squibb Announces Dividend",
+                "search_rank": 1,
+                "url": "https://investors.bms.com/iframes/press-releases/press-release-details/2026/Bristol-Myers-Squibb-Announces-Dividend-5570c91dc/default.aspx"
+              },
+              {
+                "label": "",
+                "search_rank": 3,
+                "url": "https://www.nasdaq.com/press-release/bristol-myers-squibb-announces-dividend-2026-09-16"
+              },
+              {
+                "label": "",
+                "search_rank": 4,
+                "url": "https://investor.wedbush.com/wedbush/article/bizwire-2026-9-16-bristol-myers-squibb-announces-dividend"
+              },
+              {
+                "label": "",
+                "search_rank": 5,
+                "url": "https://structurex-indicator.com/guides/bristol-myers-squibb-dividend-dates/"
+              },
+              {
+                "label": "",
+                "search_rank": 7,
+                "url": "https://www.stockwatch.com/News/Item/U-b20260916783123-U%21BMY-20260916/U/BMY"
+              },
+              {
+                "label": "",
+                "search_rank": 9,
+                "url": "https://ca.finance.yahoo.com/news/bristol-myers-squibb-announces-dividend-105900968.html"
+              },
+              {
+                "label": "",
+                "search_rank": 10,
+                "url": "https://investors.bms.com/iframes/press-releases/default.aspx"
+              },
+              {
+                "label": "",
+                "search_rank": 11,
+                "url": "https://investors.bms.com/iframes/press-releases/"
+              },
+              {
+                "label": "",
+                "search_rank": 12,
+                "url": "https://www.dividendinvestor.com/dividend-news/20260915/bristol-myers-squibb-co.-nyse-bmy-declared-a-dividend-of-%240.6300-per-share/"
+              },
+              {
+                "label": "",
+                "search_rank": 13,
+                "url": "https://www.biospace.com/press-releases/bristol-myers-squibb-announces-dividend-september-16-2026"
+              }
+            ]
+          },
+          "ticker": "BMY"
+        },
+        "ticker": "BMY"
+      },
+      {
+        "action": "document_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T05:49:32.411226+00:00",
+        "decision": "no_usable_references",
+        "digest": "1d7aeda98a642a7d0035b2cc3de8e19bb607628511e85847eccc0e6a2683f12d",
+        "entry_hash": "d2b116d12958971e2d63073cb230ece007d5f4a443435e50418854ab59bd852a",
+        "model_enqueued": false,
+        "previous_hash": "cd066fcc8118b550489454411a476fd3949b8fb0fd40138442ad129c01959de3",
+        "result_sha256": "1640ecdd141c99e654f26ace58cb7d81870bc0faa91649069f66c1150e6dd86e",
+        "seq": 4,
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "1d7aeda98a642a7d0035b2cc3de8e19bb607628511e85847eccc0e6a2683f12d",
+            "outcome": "selected",
+            "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000008/a2026q1ex991.htm"
+          }
+        ]
+      },
+      {
+        "action": "document_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T05:49:33.214664+00:00",
+        "decision": "no_usable_references",
+        "digest": "a7fdc1d0a33fcc46ef1fcc3549cbdca95b64d6c8a61a302ee1a6f18815bc93b6",
+        "entry_hash": "d609b0994b66bcccf47793ee939fa4aa814b7cb0621f73e7b507d12ef107f52c",
+        "model_enqueued": false,
+        "previous_hash": "d2b116d12958971e2d63073cb230ece007d5f4a443435e50418854ab59bd852a",
+        "result_sha256": "6cbce71f21eb0f55335fd7a79afc930898d941ba6a3cd5c3a21dd064f7e737e6",
+        "seq": 5,
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "a7fdc1d0a33fcc46ef1fcc3549cbdca95b64d6c8a61a302ee1a6f18815bc93b6",
+            "outcome": "selected",
+            "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000018/a2026q2ex991-filing.htm"
+          }
+        ]
+      },
+      {
+        "action": "document_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T05:49:34.068088+00:00",
+        "decision": "no_usable_references",
+        "digest": "b785c837eb3cb79cacb7a777706b2efe0b87c1167e6bb6aae8fe0be79e24ecb9",
+        "entry_hash": "fe333f5348e160319eb74ffa9ddc0ccff79d04ca52ebc57a6f6a0d461a173617",
+        "model_enqueued": false,
+        "previous_hash": "d609b0994b66bcccf47793ee939fa4aa814b7cb0621f73e7b507d12ef107f52c",
+        "result_sha256": "d6e36c46e94b699fd8c37fd5f8d6324ff4ee70f2e302e7b9db333806081015e3",
+        "seq": 6,
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "b785c837eb3cb79cacb7a777706b2efe0b87c1167e6bb6aae8fe0be79e24ecb9",
+            "outcome": "selected",
+            "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000022/a2026q3ex991-filing.htm"
+          }
+        ]
+      },
+      {
+        "action": "slice_stopped",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:49:34.072937+00:00",
+        "elapsed_ms": 2321,
+        "entry_hash": "fd74888addebd4740a84a6169653b8e57bab8a8c7b843e8584e16e87ea166def",
+        "jobs_completed": {
+          "discovery": 1,
+          "document": 3
+        },
+        "parse_cache": {
+          "hits": 0,
+          "misses": 3
+        },
+        "previous_hash": "fe333f5348e160319eb74ffa9ddc0ccff79d04ca52ebc57a6f6a0d461a173617",
+        "seq": 7,
+        "stop_reason": "idle"
+      }
+    ],
+    "head": "fd74888addebd4740a84a6169653b8e57bab8a8c7b843e8584e16e87ea166def",
+    "status": "verified"
+  },
+  "config": {
+    "caches": [
+      "E:\\work\\_UBS\\combined-ca\\runs\\ca-dividend-full-20261208-132555\\pay-bmy-2026-11-02\\snapshots"
+    ],
+    "discovery_limits": {
+      "max_archive_pages": 4,
+      "max_docs": 3,
+      "max_filings": 10,
+      "max_ir_links": 5,
+      "max_ir_pages": 3
+    },
+    "end": "2026-11-02",
+    "implementation_sha256": "f736ef0fb9579daac28c7ffd41b565fa79b86d7ea2a38c224fbb93af83393894",
+    "live_model_id": "gpt-6.1-sol",
+    "registry": {
+      "BMY": {
+        "ir_home": "https://news.bms.com/news/default.aspx"
+      }
+    },
+    "simulate_model": false,
+    "start": "2026-02-06",
+    "versions": [
+      "us-batch-6",
+      "content-parse-3",
+      "chunk-select-3",
+      "ai-reference-prompt-6",
+      "ai-reference-1"
+    ]
+  },
+  "coverage": [
+    {
+      "attempt_counts": {
+        "NOT_FOUND": 1,
+        "OK": 11
+      },
+      "candidate_links": 3,
+      "coverage_gaps": [
+        "budget_limited",
+        "unresolved_discovery_leads",
+        "source_attempt_incomplete"
+      ],
+      "discovery_outcome": "candidate_found",
+      "documents_available": 6,
+      "elapsed_ms": 0,
+      "ir": {
+        "archive_pages": [
+          {
+            "sha256": "38848b1233bdc43d0f855f57cdba7838399d1ea8a3a9ba2aa3c89d9a713aef6f",
+            "url": "https://news.bms.com/news/default.aspx"
+          }
+        ],
+        "archive_stop": "no_next_link",
+        "budget_limited": false,
+        "candidate_links": 0,
+        "complete": false,
+        "dated_articles": [],
+        "links_attempted": 0,
+        "ranked_links": 1,
+        "same_host_links": 0,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "examined",
+        "unresolved_navigation": true,
+        "zero_links_reason": "no_eligible_same_host_links"
+      },
+      "origin": "manifest",
+      "rejected_links": 0,
+      "research_agent": {
+        "actions": 2,
+        "actions_by_type": {
+          "navigate": 2
+        },
+        "added_candidates": 0,
+        "audit_head": "97fde2ff8255436c485a1352a5fb02a3fb3b25cbf742df380204c12ddecc6f42",
+        "authority": "research_only",
+        "case_id": "6f1a36eb909dd7d42f78270574b577f55e4a7f710641b3a39d343820611b7b72",
+        "continuation": {
+          "blocked_hosts": [],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 3,
+        "model_selections": 0,
+        "planner_calls": 0,
+        "planner_reported_tokens": {},
+        "remaining_evidence_need": {
+          "action": "find_corroborating_official_terms",
+          "document": "b785c837eb3cb79cacb7a777706b2efe0b87c1167e6bb6aae8fe0be79e24ecb9",
+          "missing": [
+            "currency",
+            "distribution_amount",
+            "pay_date",
+            "record_date"
+          ],
+          "published": "2026-10-29"
+        },
+        "rounds": 1,
+        "stop": "no_new_permitted_leads"
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": true,
+        "cik": "14272",
+        "complete": false,
+        "filings_attempted": 3,
+        "identity_sha256": "c61d1b999012cc958eb29c9b531e4fa1424269459f87cf1d5fcef221fe108787",
+        "identity_source": "registered_cohort",
+        "matching_filings": 4,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2019-04-02",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 6,
+          "filing_indexes_read": 3,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 1
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "source_confirmation": {
+        "checks": [],
+        "unresolved_leads": [
+          {
+            "label": "Bristol Myers Squibb - Bristol Myers Squibb Announces Dividend",
+            "search_rank": 1,
+            "url": "https://investors.bms.com/iframes/press-releases/press-release-details/2026/Bristol-Myers-Squibb-Announces-Dividend-5570c91dc/default.aspx"
+          },
+          {
+            "label": "",
+            "search_rank": 3,
+            "url": "https://www.nasdaq.com/press-release/bristol-myers-squibb-announces-dividend-2026-09-16"
+          },
+          {
+            "label": "",
+            "search_rank": 4,
+            "url": "https://investor.wedbush.com/wedbush/article/bizwire-2026-9-16-bristol-myers-squibb-announces-dividend"
+          },
+          {
+            "label": "",
+            "search_rank": 5,
+            "url": "https://structurex-indicator.com/guides/bristol-myers-squibb-dividend-dates/"
+          },
+          {
+            "label": "",
+            "search_rank": 7,
+            "url": "https://www.stockwatch.com/News/Item/U-b20260916783123-U%21BMY-20260916/U/BMY"
+          },
+          {
+            "label": "",
+            "search_rank": 9,
+            "url": "https://ca.finance.yahoo.com/news/bristol-myers-squibb-announces-dividend-105900968.html"
+          },
+          {
+            "label": "",
+            "search_rank": 10,
+            "url": "https://investors.bms.com/iframes/press-releases/default.aspx"
+          },
+          {
+            "label": "",
+            "search_rank": 11,
+            "url": "https://investors.bms.com/iframes/press-releases/"
+          },
+          {
+            "label": "",
+            "search_rank": 12,
+            "url": "https://www.dividendinvestor.com/dividend-news/20260915/bristol-myers-squibb-co.-nyse-bmy-declared-a-dividend-of-%240.6300-per-share/"
+          },
+          {
+            "label": "",
+            "search_rank": 13,
+            "url": "https://www.biospace.com/press-releases/bristol-myers-squibb-announces-dividend-september-16-2026"
+          }
+        ]
+      },
+      "ticker": "BMY"
+    }
+  ],
+  "documents": [
+    {
+      "digest": "1d7aeda98a642a7d0035b2cc3de8e19bb607628511e85847eccc0e6a2683f12d",
+      "elapsed_ms": 638,
+      "links": [
+        {
+          "published": "2026-04-30",
+          "source_type": "REGULATOR",
+          "ticker": "BMY",
+          "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000008/a2026q1ex991.htm"
+        }
+      ],
+      "result": {
+        "evidence_url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000008/a2026q1ex991.htm",
+        "model_route": null,
+        "omitted_rows": 0,
+        "references": 0,
+        "rules_by_publication_date": {
+          "2026-04-30": []
+        },
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "1d7aeda98a642a7d0035b2cc3de8e19bb607628511e85847eccc0e6a2683f12d",
+            "outcome": "selected",
+            "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000008/a2026q1ex991.htm"
+          }
+        ],
+        "unresolved_rules_by_publication_date": {}
+      },
+      "status": "done"
+    },
+    {
+      "digest": "a7fdc1d0a33fcc46ef1fcc3549cbdca95b64d6c8a61a302ee1a6f18815bc93b6",
+      "elapsed_ms": 800,
+      "links": [
+        {
+          "published": "2026-07-30",
+          "source_type": "REGULATOR",
+          "ticker": "BMY",
+          "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000018/a2026q2ex991-filing.htm"
+        }
+      ],
+      "result": {
+        "evidence_url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000018/a2026q2ex991-filing.htm",
+        "model_route": null,
+        "omitted_rows": 0,
+        "references": 0,
+        "rules_by_publication_date": {
+          "2026-07-30": []
+        },
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "a7fdc1d0a33fcc46ef1fcc3549cbdca95b64d6c8a61a302ee1a6f18815bc93b6",
+            "outcome": "selected",
+            "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000018/a2026q2ex991-filing.htm"
+          }
+        ],
+        "unresolved_rules_by_publication_date": {}
+      },
+      "status": "done"
+    },
+    {
+      "digest": "b785c837eb3cb79cacb7a777706b2efe0b87c1167e6bb6aae8fe0be79e24ecb9",
+      "elapsed_ms": 851,
+      "links": [
+        {
+          "published": "2026-10-29",
+          "source_type": "REGULATOR",
+          "ticker": "BMY",
+          "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000022/a2026q3ex991-filing.htm"
+        }
+      ],
+      "result": {
+        "evidence_url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000022/a2026q3ex991-filing.htm",
+        "model_route": null,
+        "omitted_rows": 0,
+        "references": 0,
+        "rules_by_publication_date": {
+          "2026-10-29": []
+        },
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "b785c837eb3cb79cacb7a777706b2efe0b87c1167e6bb6aae8fe0be79e24ecb9",
+            "outcome": "selected",
+            "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000022/a2026q3ex991-filing.htm"
+          }
+        ],
+        "unresolved_rules_by_publication_date": {}
+      },
+      "status": "done"
+    }
+  ],
+  "mode": "pinned_sources_live_model",
+  "model": [],
+  "real_model_calls": 0,
+  "summary": {
+    "discovery_outcomes": {
+      "candidate_found": 1
+    },
+    "document_jobs": {
+      "done": 3
+    },
+    "model_budget": {
+      "reserved_or_spent_calls": 0,
+      "reserved_or_spent_tokens": 0,
+      "total_calls": 6,
+      "total_tokens": 48000
+    },
+    "model_jobs": {},
+    "model_routes": {},
+    "occurrences": 3,
+    "reported_usage": {},
+    "sec_status": {
+      "examined": 1
+    },
+    "securities": 1,
+    "simulated_usage": {},
+    "uncertain_model_jobs": 0
+  }
+}

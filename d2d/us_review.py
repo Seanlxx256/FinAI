@@ -57,6 +57,14 @@ CREATE TRIGGER IF NOT EXISTS signed_event_no_update BEFORE UPDATE ON discovery_s
 BEGIN SELECT RAISE(ABORT,'signed event commitments are immutable'); END;
 CREATE TRIGGER IF NOT EXISTS signed_event_no_delete BEFORE DELETE ON discovery_signed_event
 BEGIN SELECT RAISE(ABORT,'signed event commitments are immutable'); END;
+CREATE TABLE IF NOT EXISTS discovery_disclosure_review (
+    candidate_id TEXT NOT NULL REFERENCES discovery_candidate(id),
+    event_id INTEGER NOT NULL, version INTEGER NOT NULL,
+    document_id INTEGER NOT NULL, published_at TEXT NOT NULL, pins TEXT NOT NULL,
+    PRIMARY KEY(candidate_id,event_id,document_id,published_at),
+    FOREIGN KEY(event_id,document_id,published_at)
+        REFERENCES event_disclosure(event_id,document_id,published_at)
+);
 CREATE TABLE IF NOT EXISTS discovery_snapshot_location (
     candidate_id TEXT NOT NULL REFERENCES discovery_candidate(id), cache_root TEXT NOT NULL,
     PRIMARY KEY(candidate_id,cache_root)
@@ -446,7 +454,7 @@ def sign_discovery(db, submission, cache_dir):
                 event["document"] = {"url": candidate["url"], "sha256": candidate["sha256"],
                                      "retain_until": retained_until}
                 events.append(event)
-                pin_rows.append((key, event["source_event_id"], pins))
+                pin_rows.append((key, event["source_event_id"], _timestamp(event["published_at"]), pins))
 
         imported = None
         if events:
@@ -466,9 +474,21 @@ def sign_discovery(db, submission, cache_dir):
                        ((candidate_id, submission_id, action, primary, note)
                         for candidate_id, action, primary, note in links))
         db.executemany("INSERT OR IGNORE INTO discovery_snapshot_location VALUES (?,?)",
-                       ((candidate_id, cache_root) for candidate_id, _, _ in pin_rows))
+                       ((candidate_id, cache_root) for candidate_id, _, _, _ in pin_rows))
         db.executemany("INSERT INTO discovery_evaluation_scope VALUES (?,?,?)", scope_rows)
-        for candidate_id, event_key, pins in pin_rows:
+        for candidate_id, event_key, published, pins in pin_rows:
+            supplemental = db.execute("""SELECT x.* FROM event_disclosure x
+                                         JOIN event e ON e.id=x.event_id
+                                         JOIN document_version d ON d.id=x.document_id
+                                         JOIN discovery_candidate c ON c.url=d.url AND c.sha256=d.sha256
+                                         WHERE e.source_id=? AND e.source_event_id=?
+                                         AND c.id=? AND x.published_at=?""",
+                                      (source_id, event_key, candidate_id, published)).fetchone()
+            if supplemental:
+                db.execute("INSERT INTO discovery_disclosure_review VALUES (?,?,?,?,?,?)",
+                           (candidate_id, supplemental["event_id"], supplemental["version"],
+                            supplemental["document_id"], published, _json(pins)))
+                continue
             version = db.execute("""SELECT e.id,e.source_id,e.source_event_id,e.security_id,sec.mic,sec.share_class,
                                            v.version,v.payload,v.published_at,v.observed_at,doc.url,doc.sha256
                                       FROM event e JOIN event_version v ON v.event_id=e.id

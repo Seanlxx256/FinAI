@@ -1,0 +1,928 @@
+{
+  "audit": {
+    "entries": [
+      {
+        "action": "batch_initialized",
+        "actor": "rule",
+        "at": "2026-12-08T05:31:08.646791+00:00",
+        "config_sha256": "79230e493db3394c9a81c54c9f106bb3db0c743aeaf3ec3b34abb8833a069869",
+        "entry_hash": "868436fa485bd49f87297c9b2a0ed4964e7a986dbf6c53802afb5dfadc786bb6",
+        "manifest_seed_count": 1,
+        "network_allowed": true,
+        "previous_hash": "",
+        "real_model_allowed": true,
+        "seeds_sha256": "a1670a2b00fe9ae5c59fba03ce2abd6f5b32bdb2012a7b5b9758a1b621b62186",
+        "seq": 1,
+        "universe": [
+          "AXP"
+        ],
+        "versions": [
+          "us-batch-6",
+          "content-parse-3",
+          "chunk-select-3",
+          "ai-reference-prompt-6",
+          "ai-reference-1"
+        ]
+      },
+      {
+        "action": "slice_started",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:31:08.660046+00:00",
+        "entry_hash": "5b8fa711036f50cb03899984b1ef97385d74c7462e2afddd366e2fc1356e9259",
+        "max_jobs": 11,
+        "max_model_calls": 6,
+        "max_model_tokens": 48000,
+        "max_seconds": 300,
+        "previous_hash": "868436fa485bd49f87297c9b2a0ed4964e7a986dbf6c53802afb5dfadc786bb6",
+        "retry_snapshots": false,
+        "seq": 2
+      },
+      {
+        "action": "discovery_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T05:31:08.669591+00:00",
+        "attempts": [
+          {
+            "detail": "",
+            "elapsed_ms": 2175,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 1,
+            "source_type": "REGULATOR",
+            "step": "sec_submissions",
+            "url": "https://data.sec.gov/submissions/CIK0000004962.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 2478,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 2,
+            "source_type": "ISSUER",
+            "step": "official_ir_home",
+            "url": "https://americanexpress.mediaroom.com/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1113,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 3,
+            "source_type": "ISSUER",
+            "step": "official_ir_feed",
+            "url": "https://americanexpress.mediaroom.com/news-releases?pagetemplate=rss"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1478,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 4,
+            "source_type": "ISSUER",
+            "step": "official_ir_announcement",
+            "url": "https://americanexpress.mediaroom.com/news-releases?l=10"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1769,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 5,
+            "source_type": "ISSUER",
+            "step": "official_ir_announcement",
+            "url": "https://americanexpress.mediaroom.com/news-releases?l=100"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1490,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 6,
+            "source_type": "ISSUER",
+            "step": "official_ir_announcement",
+            "url": "https://americanexpress.mediaroom.com/news-releases?l=25"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1455,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 7,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://americanexpress.mediaroom.com/news-releases"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1460,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 8,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://americanexpress.mediaroom.com/news-releases?l=5"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1394,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 9,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://americanexpress.mediaroom.com/news-releases?l=5&o=10"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1731,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 10,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://americanexpress.mediaroom.com/news-releases?l=5&o=0"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1606,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 11,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://americanexpress.mediaroom.com/news-releases?l=5&o=15"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1541,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 12,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://americanexpress.mediaroom.com/news-releases?l=5&o=20"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1470,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 13,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://americanexpress.mediaroom.com/news-releases?l=5&o=25"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1577,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 14,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://americanexpress.mediaroom.com/news-releases?l=5&o=30"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1490,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 15,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://americanexpress.mediaroom.com/news-releases?l=5&o=35"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1905,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 16,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://americanexpress.mediaroom.com/news-releases?l=5&o=355"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1473,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 17,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://americanexpress.mediaroom.com/news-releases?item=1884"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1293,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 18,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://americanexpress.mediaroom.com/news-releases?item=1887"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1365,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 19,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://americanexpress.mediaroom.com/news-releases?item=1888"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 2797,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 20,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://americanexpress.mediaroom.com/news-releases?l=5&o=315"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 6685,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 21,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://americanexpress.mediaroom.com/news-releases?l=5&o=300"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1734,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 22,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://americanexpress.mediaroom.com/news-releases?l=5&o=285"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1906,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 23,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://americanexpress.mediaroom.com/news-releases?l=5&o=270"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1750,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 24,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://americanexpress.mediaroom.com/news-releases?l=5&o=255"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 2338,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 25,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://americanexpress.mediaroom.com/news-releases?item=27399"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1812,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 26,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://americanexpress.mediaroom.com/news-releases?l=5&o=240"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1801,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 27,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://americanexpress.mediaroom.com/news-releases?l=5&o=225"
+          },
+          {
+            "detail": "timeout",
+            "elapsed_ms": 13286,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "TIMEOUT",
+            "route_version": "independent-us-discovery",
+            "seq": 28,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://americanexpress.mediaroom.com/news-releases?l=5&o=210"
+          },
+          {
+            "detail": "shared host failure: timeout",
+            "elapsed_ms": 0,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "TIMEOUT",
+            "route_version": "independent-us-discovery",
+            "seq": 29,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://americanexpress.mediaroom.com/news-releases?l=5&o=215"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 2186,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 30,
+            "source_type": "EXCHANGE",
+            "step": "research_confirm_issuer_origin",
+            "url": "https://www.nyse.com/quote/XNYS:AXP"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 7325,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 31,
+            "source_type": "REGULATOR",
+            "step": "research_confirm_issuer_origin_from_filing",
+            "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm"
+          }
+        ],
+        "candidate_links": [],
+        "entry_hash": "c4a0542a3e9a53ea4031e05651cd4164c1d724b499631fcc70b42432d74d171f",
+        "previous_hash": "5b8fa711036f50cb03899984b1ef97385d74c7462e2afddd366e2fc1356e9259",
+        "rejected": [],
+        "seq": 3,
+        "summary": {
+          "attempt_counts": {
+            "OK": 29,
+            "TIMEOUT": 2
+          },
+          "candidate_links": 0,
+          "coverage_gaps": [
+            "ir_snapshot_or_budget_gap",
+            "unresolved_discovery_leads",
+            "source_attempt_incomplete"
+          ],
+          "discovery_outcome": "source_gap",
+          "documents_available": 0,
+          "ir": {
+            "archive_pages": [
+              {
+                "sha256": "084000ca0b1411f9aa8cac66bf6c81ea3c53fcdefc1d96195bd25652561eabc8",
+                "url": "https://americanexpress.mediaroom.com/"
+              }
+            ],
+            "archive_stop": "no_next_link",
+            "budget_limited": true,
+            "candidate_links": 14,
+            "complete": false,
+            "dated_articles": [],
+            "feed": {
+              "ok": true,
+              "sha256": "7357350f74729924a7c787eab5d1e24bfbf9c500ac9d2b2a2140dfaa7b96046d",
+              "url": "https://americanexpress.mediaroom.com/news-releases?pagetemplate=rss"
+            },
+            "links_attempted": 3,
+            "ranked_links": 145,
+            "same_host_links": 19,
+            "scope": "configured issuer archive and same-host articles",
+            "status": "examined",
+            "unresolved_articles": [
+              {
+                "reason": "publisher_identity_mismatch",
+                "sha256": "a52484537689423e0c343878e73e697e614778c57ec7dbae808960e816a6332f",
+                "url": "https://americanexpress.mediaroom.com/news-releases?l=10"
+              },
+              {
+                "reason": "publisher_identity_mismatch",
+                "sha256": "0286c0cc68892bd6d1609d6c5302a6804e7929367b61a31c3a45a66464378733",
+                "url": "https://americanexpress.mediaroom.com/news-releases?l=100"
+              },
+              {
+                "reason": "publisher_identity_mismatch",
+                "sha256": "1503a21c50bc1c87bfa6e2e88ac4fdd4e1f376d37400939b45d2af782a890f60",
+                "url": "https://americanexpress.mediaroom.com/news-releases?l=25"
+              }
+            ]
+          },
+          "origin": "manifest",
+          "rejected_links": 0,
+          "research_agent": {
+            "actions": 26,
+            "actions_by_type": {
+              "navigate": 24,
+              "read": 2
+            },
+            "added_candidates": 0,
+            "audit_head": "9af28d828a6c741acb6b7f132798ec7a27b98fecd65e6357fe1d41b021522841",
+            "authority": "research_only",
+            "case_id": "e77bd012c9cd7934ba4ab6e081664da33d182c938f5bb40ace1b39efa8585f3f",
+            "continuation": {
+              "blocked_hosts": [
+                "americanexpress.mediaroom.com"
+              ],
+              "frontier": [
+                {
+                  "id": "fb11c7d55acb243e",
+                  "kind_hint": "AXP",
+                  "label": "Search the web for investor relations cash dividend announcement",
+                  "origin": "OpenAI Web Search",
+                  "published": null,
+                  "rank": 112,
+                  "search_recovery": "official_navigation_exhausted",
+                  "tool": "search_disclosure_web",
+                  "url": "https://api.openai.com/v1/responses?q=AXP+investor+relations+cash+dividend+announcement&count=12&freshness=2026-09-28to2026-09-28"
+                },
+                {
+                  "id": "287ff333e3e482eb",
+                  "kind_hint": null,
+                  "label": "Read Nasdaq publisher directory",
+                  "origin": "registered publisher archive",
+                  "published": null,
+                  "rank": 64,
+                  "tool": "search_publisher_archive",
+                  "url": "https://www.nasdaq.com/market-activity/stocks/axp/press-releases"
+                }
+              ],
+              "state": "ready"
+            },
+            "coverage_complete": false,
+            "initial_candidates": 0,
+            "model_selections": 0,
+            "planner_calls": 1,
+            "planner_reported_tokens": {
+              "input": 553,
+              "output": 40
+            },
+            "remaining_evidence_need": null,
+            "rounds": 2,
+            "stop": "action_budget"
+          },
+          "review_leads": [],
+          "sec": {
+            "archive_page_gaps": [],
+            "archive_page_limit_reached": false,
+            "archive_pages_selected": 0,
+            "budget_limited": false,
+            "cik": "4962",
+            "complete": false,
+            "filings_attempted": 0,
+            "identity_sha256": "df4f6b8494806dec25f016597201a64237c46cdbe56ce6c45e3d9b6e02c0a68b",
+            "identity_source": "registered_cohort",
+            "matching_filings": 0,
+            "max_documents_per_filing": 2,
+            "older_index_not_examined": true,
+            "recent_list_oldest": "2020-01-30",
+            "retrieval": {
+              "document_access_failures": {},
+              "documents_read": 0,
+              "filing_indexes_read": 0,
+              "filing_indexes_unavailable": 0,
+              "unselected_filings": 0
+            },
+            "scope": "EDGAR recent current reports and selected exhibits",
+            "start_precedes_recent": false,
+            "status": "examined"
+          },
+          "source_confirmation": {
+            "checks": [
+              {
+                "confirmed_origins": {},
+                "outcome": "issuer_origin_unconfirmed",
+                "sha256": "23808a4e01d552053f0fc517d6a505ce87944c35afa975ea363ecc6317a1adff",
+                "url": "https://www.nyse.com/quote/XNYS:AXP"
+              },
+              {
+                "confirmed_origins": {},
+                "outcome": "issuer_origin_unconfirmed",
+                "sha256": "e27c33ccbc33ad5d974d99707a5bf35dae7516bacff43a2a030594cf68144d44",
+                "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm"
+              }
+            ],
+            "unresolved_leads": [
+              {
+                "label": "American Express Declares Regular Quarterly Dividend on Common Shares",
+                "search_rank": 1,
+                "url": "https://www.americanexpress.com/en-us/newsroom/articles/financial-news/american-express-declares-regular-quarterly-dividend-on-common-s1.html"
+              },
+              {
+                "label": "American Express Declares Regular Quarterly Dividend on Common Shares | Nasdaq",
+                "search_rank": 2,
+                "url": "https://www.nasdaq.com/press-release/american-express-declares-regular-quarterly-dividend-common-shares-2026-09-28"
+              },
+              {
+                "label": "Company & Financial News",
+                "search_rank": 3,
+                "url": "https://www.americanexpress.com/en-us/newsroom/company-financial-news/"
+              },
+              {
+                "label": "",
+                "search_rank": 6,
+                "url": "https://www.americanexpress.com/en-us/newsroom/company-financial-news/series-e-preferred-shares-dividend-q4-2026/"
+              },
+              {
+                "label": "",
+                "search_rank": 7,
+                "url": "https://www.americanexpress.com/en-us/newsroom/company-financial-news/american-express-declares-regular-quarterly-dividend-on-common-s0/"
+              },
+              {
+                "label": "",
+                "search_rank": 8,
+                "url": "https://www.americanexpress.com/en-us/newsroom/company-financial-news/american-express-declares-dividend-on-series-e-preferred-shares/"
+              },
+              {
+                "label": "",
+                "search_rank": 9,
+                "url": "https://www.americanexpress.com/en-us/newsroom/company-financial-news/american-express-declares-dividend-on-series-d-preferred-stock6/"
+              },
+              {
+                "label": "",
+                "search_rank": 11,
+                "url": "https://amex2020ir.q4web.com/news/investor-relations-news/investor-relations-news-details/2026/American-Express-Declares-Dividend-on-Series-E-Preferred-Shares/default.aspx"
+              },
+              {
+                "label": "",
+                "search_rank": 13,
+                "url": "https://www.americanexpress.com/en-us/newsroom/all-news/"
+              },
+              {
+                "label": "",
+                "search_rank": 14,
+                "url": "https://www.stocktitan.net/news/AXP/american-express-declares-regular-quarterly-dividend-on-common-5xwbqycrrjqf.html"
+              },
+              {
+                "label": "",
+                "search_rank": 15,
+                "url": "https://www.stockwatch.com/News/Item/U-b20260928501222-U%21AXP-20260928/U/AXP"
+              },
+              {
+                "label": "",
+                "search_rank": 18,
+                "url": "https://investor.tkogrp.com/files/doc_news/2026/09/1/TKO-Q3-2026-Dividend-Press-Release-vF.pdf"
+              }
+            ]
+          },
+          "ticker": "AXP"
+        },
+        "ticker": "AXP"
+      },
+      {
+        "action": "slice_stopped",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:31:08.674494+00:00",
+        "elapsed_ms": 21,
+        "entry_hash": "a6f7b0c982298ccbb77400123630f9fa9d5495d9d84c422713a08d52bffa7b44",
+        "jobs_completed": {
+          "discovery": 1
+        },
+        "parse_cache": {
+          "hits": 0,
+          "misses": 0
+        },
+        "previous_hash": "c4a0542a3e9a53ea4031e05651cd4164c1d724b499631fcc70b42432d74d171f",
+        "seq": 4,
+        "stop_reason": "idle"
+      }
+    ],
+    "head": "a6f7b0c982298ccbb77400123630f9fa9d5495d9d84c422713a08d52bffa7b44",
+    "status": "verified"
+  },
+  "config": {
+    "caches": [
+      "E:\\work\\_UBS\\combined-ca\\runs\\ca-dividend-full-20261208-132555\\ann-axp-2026-09-28\\snapshots"
+    ],
+    "discovery_limits": {
+      "max_archive_pages": 4,
+      "max_docs": 3,
+      "max_filings": 10,
+      "max_ir_links": 5,
+      "max_ir_pages": 3
+    },
+    "end": "2026-09-28",
+    "implementation_sha256": "f736ef0fb9579daac28c7ffd41b565fa79b86d7ea2a38c224fbb93af83393894",
+    "live_model_id": "gpt-6.1-sol",
+    "registry": {
+      "AXP": {
+        "ir_home": "https://americanexpress.mediaroom.com/"
+      }
+    },
+    "simulate_model": false,
+    "start": "2026-09-28",
+    "versions": [
+      "us-batch-6",
+      "content-parse-3",
+      "chunk-select-3",
+      "ai-reference-prompt-6",
+      "ai-reference-1"
+    ]
+  },
+  "coverage": [
+    {
+      "attempt_counts": {
+        "OK": 29,
+        "TIMEOUT": 2
+      },
+      "candidate_links": 0,
+      "coverage_gaps": [
+        "ir_snapshot_or_budget_gap",
+        "unresolved_discovery_leads",
+        "source_attempt_incomplete"
+      ],
+      "discovery_outcome": "source_gap",
+      "documents_available": 0,
+      "elapsed_ms": 0,
+      "ir": {
+        "archive_pages": [
+          {
+            "sha256": "084000ca0b1411f9aa8cac66bf6c81ea3c53fcdefc1d96195bd25652561eabc8",
+            "url": "https://americanexpress.mediaroom.com/"
+          }
+        ],
+        "archive_stop": "no_next_link",
+        "budget_limited": true,
+        "candidate_links": 14,
+        "complete": false,
+        "dated_articles": [],
+        "feed": {
+          "ok": true,
+          "sha256": "7357350f74729924a7c787eab5d1e24bfbf9c500ac9d2b2a2140dfaa7b96046d",
+          "url": "https://americanexpress.mediaroom.com/news-releases?pagetemplate=rss"
+        },
+        "links_attempted": 3,
+        "ranked_links": 145,
+        "same_host_links": 19,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "examined",
+        "unresolved_articles": [
+          {
+            "reason": "publisher_identity_mismatch",
+            "sha256": "a52484537689423e0c343878e73e697e614778c57ec7dbae808960e816a6332f",
+            "url": "https://americanexpress.mediaroom.com/news-releases?l=10"
+          },
+          {
+            "reason": "publisher_identity_mismatch",
+            "sha256": "0286c0cc68892bd6d1609d6c5302a6804e7929367b61a31c3a45a66464378733",
+            "url": "https://americanexpress.mediaroom.com/news-releases?l=100"
+          },
+          {
+            "reason": "publisher_identity_mismatch",
+            "sha256": "1503a21c50bc1c87bfa6e2e88ac4fdd4e1f376d37400939b45d2af782a890f60",
+            "url": "https://americanexpress.mediaroom.com/news-releases?l=25"
+          }
+        ]
+      },
+      "origin": "manifest",
+      "rejected_links": 0,
+      "research_agent": {
+        "actions": 26,
+        "actions_by_type": {
+          "navigate": 24,
+          "read": 2
+        },
+        "added_candidates": 0,
+        "audit_head": "9af28d828a6c741acb6b7f132798ec7a27b98fecd65e6357fe1d41b021522841",
+        "authority": "research_only",
+        "case_id": "e77bd012c9cd7934ba4ab6e081664da33d182c938f5bb40ace1b39efa8585f3f",
+        "continuation": {
+          "blocked_hosts": [
+            "americanexpress.mediaroom.com"
+          ],
+          "frontier": [
+            {
+              "id": "fb11c7d55acb243e",
+              "kind_hint": "AXP",
+              "label": "Search the web for investor relations cash dividend announcement",
+              "origin": "OpenAI Web Search",
+              "published": null,
+              "rank": 112,
+              "search_recovery": "official_navigation_exhausted",
+              "tool": "search_disclosure_web",
+              "url": "https://api.openai.com/v1/responses?q=AXP+investor+relations+cash+dividend+announcement&count=12&freshness=2026-09-28to2026-09-28"
+            },
+            {
+              "id": "287ff333e3e482eb",
+              "kind_hint": null,
+              "label": "Read Nasdaq publisher directory",
+              "origin": "registered publisher archive",
+              "published": null,
+              "rank": 64,
+              "tool": "search_publisher_archive",
+              "url": "https://www.nasdaq.com/market-activity/stocks/axp/press-releases"
+            }
+          ],
+          "state": "ready"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 0,
+        "model_selections": 0,
+        "planner_calls": 1,
+        "planner_reported_tokens": {
+          "input": 553,
+          "output": 40
+        },
+        "remaining_evidence_need": null,
+        "rounds": 2,
+        "stop": "action_budget"
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "4962",
+        "complete": false,
+        "filings_attempted": 0,
+        "identity_sha256": "df4f6b8494806dec25f016597201a64237c46cdbe56ce6c45e3d9b6e02c0a68b",
+        "identity_source": "registered_cohort",
+        "matching_filings": 0,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2020-01-30",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 0,
+          "filing_indexes_read": 0,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "source_confirmation": {
+        "checks": [
+          {
+            "confirmed_origins": {},
+            "outcome": "issuer_origin_unconfirmed",
+            "sha256": "23808a4e01d552053f0fc517d6a505ce87944c35afa975ea363ecc6317a1adff",
+            "url": "https://www.nyse.com/quote/XNYS:AXP"
+          },
+          {
+            "confirmed_origins": {},
+            "outcome": "issuer_origin_unconfirmed",
+            "sha256": "e27c33ccbc33ad5d974d99707a5bf35dae7516bacff43a2a030594cf68144d44",
+            "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000080/axp-20251231.htm"
+          }
+        ],
+        "unresolved_leads": [
+          {
+            "label": "American Express Declares Regular Quarterly Dividend on Common Shares",
+            "search_rank": 1,
+            "url": "https://www.americanexpress.com/en-us/newsroom/articles/financial-news/american-express-declares-regular-quarterly-dividend-on-common-s1.html"
+          },
+          {
+            "label": "American Express Declares Regular Quarterly Dividend on Common Shares | Nasdaq",
+            "search_rank": 2,
+            "url": "https://www.nasdaq.com/press-release/american-express-declares-regular-quarterly-dividend-common-shares-2026-09-28"
+          },
+          {
+            "label": "Company & Financial News",
+            "search_rank": 3,
+            "url": "https://www.americanexpress.com/en-us/newsroom/company-financial-news/"
+          },
+          {
+            "label": "",
+            "search_rank": 6,
+            "url": "https://www.americanexpress.com/en-us/newsroom/company-financial-news/series-e-preferred-shares-dividend-q4-2026/"
+          },
+          {
+            "label": "",
+            "search_rank": 7,
+            "url": "https://www.americanexpress.com/en-us/newsroom/company-financial-news/american-express-declares-regular-quarterly-dividend-on-common-s0/"
+          },
+          {
+            "label": "",
+            "search_rank": 8,
+            "url": "https://www.americanexpress.com/en-us/newsroom/company-financial-news/american-express-declares-dividend-on-series-e-preferred-shares/"
+          },
+          {
+            "label": "",
+            "search_rank": 9,
+            "url": "https://www.americanexpress.com/en-us/newsroom/company-financial-news/american-express-declares-dividend-on-series-d-preferred-stock6/"
+          },
+          {
+            "label": "",
+            "search_rank": 11,
+            "url": "https://amex2020ir.q4web.com/news/investor-relations-news/investor-relations-news-details/2026/American-Express-Declares-Dividend-on-Series-E-Preferred-Shares/default.aspx"
+          },
+          {
+            "label": "",
+            "search_rank": 13,
+            "url": "https://www.americanexpress.com/en-us/newsroom/all-news/"
+          },
+          {
+            "label": "",
+            "search_rank": 14,
+            "url": "https://www.stocktitan.net/news/AXP/american-express-declares-regular-quarterly-dividend-on-common-5xwbqycrrjqf.html"
+          },
+          {
+            "label": "",
+            "search_rank": 15,
+            "url": "https://www.stockwatch.com/News/Item/U-b20260928501222-U%21AXP-20260928/U/AXP"
+          },
+          {
+            "label": "",
+            "search_rank": 18,
+            "url": "https://investor.tkogrp.com/files/doc_news/2026/09/1/TKO-Q3-2026-Dividend-Press-Release-vF.pdf"
+          }
+        ]
+      },
+      "ticker": "AXP"
+    }
+  ],
+  "documents": [],
+  "mode": "pinned_sources_live_model",
+  "model": [],
+  "real_model_calls": 0,
+  "summary": {
+    "discovery_outcomes": {
+      "source_gap": 1
+    },
+    "document_jobs": {},
+    "model_budget": {
+      "reserved_or_spent_calls": 0,
+      "reserved_or_spent_tokens": 0,
+      "total_calls": 6,
+      "total_tokens": 48000
+    },
+    "model_jobs": {},
+    "model_routes": {},
+    "occurrences": 0,
+    "reported_usage": {},
+    "sec_status": {
+      "examined": 1
+    },
+    "securities": 1,
+    "simulated_usage": {},
+    "uncertain_model_jobs": 0
+  }
+}
