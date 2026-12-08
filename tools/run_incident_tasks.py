@@ -204,8 +204,12 @@ def main():
                 "--step-critic", str(args.step_critic),
                 "--llm-planner", str(args.llm_planner),
             ]
-            finished = subprocess.run(command, capture_output=True, text=True)
-            if finished.returncode != 0:
+            try:
+                finished = subprocess.run(command, capture_output=True, text=True, timeout=300)
+            except subprocess.TimeoutExpired:
+                print(f"  {slug} runner exceeded 300s and was killed")
+                finished = None
+            if finished is not None and finished.returncode != 0:
                 print(f"  {slug} runner exited {finished.returncode}: "
                       f"{(finished.stderr or finished.stdout or '').strip()[-500:]}")
         ok, got, missing, optional_missing = evaluate(target, incident)
