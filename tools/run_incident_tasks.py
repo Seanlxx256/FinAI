@@ -177,7 +177,7 @@ def main():
                 "--max-model-calls", str(args.max_model_calls),
                 "--max-model-tokens", str(args.max_model_tokens),
                 "--web-search", "off",
-                "--max-filings", "4", "--max-docs", "2",
+                "--max-filings", "8", "--max-docs", "5",
                 "--max-research-actions", "20", "--max-research-seconds", "300",
                 "--max-research-plans", "20",
                 "--review-candidates", str(args.review_candidates),
