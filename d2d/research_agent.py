@@ -265,6 +265,12 @@ def _critic_reread(db, row, cache, start, end, model, budget):
             break
         if attempt.get('outcome') not in ('OK', 'CACHED'):
             continue
+        # Only real documents can hold a declaration. The submissions JSON, a
+        # filing index or an origin home are not evidence and must not spend the
+        # critic budget before the exhibits and release pages.
+        if attempt.get('step') not in ('sec_exhibit_document', 'official_ir_announcement',
+                                       'official_ir_archive_page', 'official_ir_home'):
+            continue
         url = attempt.get('url')
         if not url or url in seen:
             continue
