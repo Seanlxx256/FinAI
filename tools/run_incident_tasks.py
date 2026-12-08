@@ -202,7 +202,10 @@ def main():
                 "--step-critic", str(args.step_critic),
                 "--llm-planner", str(args.llm_planner),
             ]
-            subprocess.run(command, capture_output=True, text=True)
+            finished = subprocess.run(command, capture_output=True, text=True)
+            if finished.returncode != 0:
+                print(f"  {slug} runner exited {finished.returncode}: "
+                      f"{(finished.stderr or finished.stdout or '').strip()[-500:]}")
         ok, got, missing, optional_missing = evaluate(target, incident)
         results.append({**incident, "success": ok, "missing": missing,
                         "optional_missing": optional_missing, "got": got})
