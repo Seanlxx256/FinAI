@@ -270,9 +270,17 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
                 bind_linked_origin,bind_corporate_sibling=issuer_fetcher_factories(fetcher)
                 seed=result
                 continuation=False
+                # The per-round budget is a slice of ONE wall-clock envelope, not a
+                # fresh allowance per round. Without this a 3-round task could run
+                # three full timeouts (15 minutes) before it stopped.
+                slice_started=time.monotonic()
+                total_seconds=int(limits.get('max_seconds') or 300)
                 while True:
+                    remaining=total_seconds-(time.monotonic()-slice_started)
+                    if remaining<2:break
+                    round_limits={**limits,'max_seconds':int(min(limits.get('max_seconds') or 300,remaining))}
                     result=investigate(seed,entry=entry[t],fetchers=fs,db_path=journal,mode=policy,model=planner,
-                                       limits=limits,index_fetcher=index,publisher_fetcher=publisher,evidence_cache=cache,
+                                       limits=round_limits,index_fetcher=index,publisher_fetcher=publisher,evidence_cache=cache,
                                        web_fetcher=web,web_model=web_model,planning_trigger=planning_trigger,continue_search=continuation,
                                        issuer_fetcher_factory=bind_linked_origin,
                                        sibling_fetcher_factory=bind_corporate_sibling,sec_fetcher=sec,identity_fetcher=identity)
