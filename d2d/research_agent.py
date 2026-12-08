@@ -43,7 +43,7 @@ add "query" with 1 to 8 words using English letters or digits. For search_disclo
 The ticker, provider and dates are fixed. Keep date, year, month and quarter terms out of
 web query refinements. Search index hits are leads to verify.
 Use the cited event date and missing terms to prioritize work. No facts or verdicts."""
-LIMITS = {"max_actions":5, "max_plans":2, "max_seconds":55}
+LIMITS = {"max_actions":5, "max_plans":2, "max_seconds":55, "review_candidates":0}
 _ROUND_LIMITS = {"action_budget","navigation_budget","time_budget"}
 _PUBLISHER_HOME = "https://www.nasdaq.com/"
 _PUBLISHER_ACTIONS = {"search_publisher_archive","read_attributed_release"}
