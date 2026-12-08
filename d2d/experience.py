@@ -95,6 +95,10 @@ _DATE_TOKEN = r"(?P<d>[A-Z][a-z]+\.?\s+\d{1,2},?\s+\d{4}|\d{4}-\d{2}-\d{2})"
 
 
 def _phrase(part):
+    # The mined template keeps the literal currency symbol ("$0.25 per share"
+    # -> "${amount} per share"), but the token regex already captures currency.
+    # Strip a bare symbol so the compiled regex does not require it twice.
+    part = re.sub(r"^[\$\u20ac\u00a3]+\s*|\s*[\$\u20ac\u00a3]+\s*$", "", part.strip())
     words = [re.escape(w) for w in part.split()]
     return r"\s+".join(words)
 
