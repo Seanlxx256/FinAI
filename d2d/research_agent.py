@@ -257,25 +257,31 @@ def _critic_reread(db, row, cache, start, end, model, budget):
     if model is None or row.get('candidates'):
         return 0
     from .research_resolution import pinned_text, semantic_check
+    from .snapshots import url_base
     seen = set()
-    added = 0
+    added = reads = 0
     for attempt in row.get('attempts', []):
-        if added >= budget.get('critic_reads', 2):
+        if reads >= budget.get('critic_reads', 2):
             break
         if attempt.get('outcome') not in ('OK', 'CACHED'):
             continue
-        url, sha = attempt.get('url'), attempt.get('sha256')
-        if not url or not sha or (url, sha) in seen:
+        url = attempt.get('url')
+        if not url or url in seen:
             continue
-        seen.add((url, sha))
+        seen.add(url)
+        # An attempt records where it read, not the content digest. Resolve the
+        # pinned snapshot from the cache by URL before reading the text.
         try:
+            meta = json.loads(url_base(cache, url).with_suffix('.json').read_bytes())
+            sha = meta['sha256']
             text = pinned_text(cache, url, sha)
         except (OSError, TypeError, ValueError, KeyError):
             continue
         if not text:
             continue
         candidate = {'url': url, 'sha256': sha,
-                     'publication_date': attempt.get('published') or ''}
+                     'publication_date': meta.get('publication_date') or attempt.get('published') or ''}
+        reads += 1
         try:
             read = semantic_check(model, row['ticker'], url, candidate, text)
         except (ValueError, TypeError, KeyError):
@@ -413,14 +419,6 @@ def investigate(report, *, entry, fetchers, db_path, mode='agent', model=None,li
         if resume or not entries or entries[-1]['action']!='case_stopped':
             _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetcher,publisher_fetcher,web_fetcher,archives,
                   evidence_cache,planning_trigger,issuer_fetcher_factory,web_model,sibling_fetcher_factory,sec_fetcher,identity_fetcher)
-            # The rules finished. Let the model review the whole state: if the
-            # rules produced nothing but documents were read, the model reads
-            # them directly instead of only choosing from a rules-made menu.
-            if mode == 'agent' and model is not None:
-                critic_cache = evidence_cache if evidence_cache is not None else \
-                    (next(iter(fetchers.values())).cache_dir if fetchers else None)
-                if critic_cache is not None:
-                    _critic_reread(db, row, critic_cache, start, end, model, budget)
         audit=batch_audit.read(db);entries=audit['entries'];stop=entries[-1]['reason']
         row=_apply(row,entries,case_id,stop,audit['head'],before)
     return {**report,'securities':[row],'candidate_count':len(row['candidates'])}
@@ -765,6 +763,11 @@ def _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetc
             if key not in assessments:
                 assessments[key]=assess_candidate(candidate,f.cache_dir)
                 _write(db,'evidence_assessed',step=step,assessment=assessments[key])
+    # The rules finished. Let the model review the whole state: when they
+    # produced nothing but documents were read, the model reads those documents
+    # directly instead of only choosing from a rules-made menu.
+    if mode == 'agent' and model is not None and not row.get('candidates') and cache is not None:
+        _critic_reread(db, row, cache, start, end, model, budget)
     need=followup_need(known,assessments)
     continuation_state=('ready' if stop in _ROUND_LIMITS and frontier and budget['max_actions'] else
                         'waiting_sources' if not known or need and (need['missing'] or need['action']=='resolve_evidence_conflict')
