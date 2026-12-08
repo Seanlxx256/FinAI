@@ -64,7 +64,7 @@ from .transport import PublicAddressUnavailable
 # freshness window and is recorded so a reader can see when it was last checked.
 MAX_AGE_HOURS = 24.0 * 7
 
-# A 403/429 during a burst is usually rate limiting, not a permanent refusal.
+# Only the explicit 429 is retried; a 403 is a refusal and is respected.
 _RETRIES = 2
 _BACKOFF_SECONDS = 2.0
 
@@ -169,8 +169,9 @@ class RobotsPolicy:
             except urllib.error.HTTPError as e:
                 e.close()
                 detail = f"http_{e.code}"
-                # Rate limiting looks like a refusal; retry before banning the host.
-                if e.code in (403, 429) and _attempt < _RETRIES:
+                # 429 is the explicit rate-limit signal. A 403 is treated as a
+                # refusal: retrying it would keep hammering a host that answered.
+                if e.code == 429 and _attempt < _RETRIES:
                     time.sleep(_BACKOFF_SECONDS * (_attempt + 1))
                     continue
                 if e.code in (401, 403):
