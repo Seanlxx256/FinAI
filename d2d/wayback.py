@@ -83,7 +83,7 @@ def save_cdx_cache():
                                     indent=1, sort_keys=True))
 
 
-def cdx(prefix: str, limit: int = 40, timeout: float = 25.0, url_filter: str = ""):
+def cdx(prefix: str, limit: int = 40, timeout: float = 25.0, url_filter: str = "", cache_only: bool = False):
     """URLs archived under a prefix (e.g. https://host/2026-09-10*).
 
     The run knows the task's announcement date, so the issuer's dated article
@@ -93,6 +93,10 @@ def cdx(prefix: str, limit: int = 40, timeout: float = 25.0, url_filter: str = "
     cache_key = (prefix, limit)
     if cache_key in _CDX_CACHE:
         return _CDX_CACHE[cache_key]
+    # Inside a run the live API is rate-limited and takes minutes; only the
+    # pre-warmed cache is consulted there.
+    if cache_only:
+        return []
     api = ("http://web.archive.org/cdx/search/cdx?url="
            + urllib.parse.quote(prefix, safe="*/:?=&")
            + f"&output=json&limit={limit}&collapse=urlkey&filter=statuscode:200"
