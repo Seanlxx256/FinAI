@@ -124,7 +124,8 @@ def enqueue_discovery(db, report):
                     for field in candidate.get("field_suggestions", [])
                 ]
                 metadata["competing_components"] = [
-                    {k: component.get(k) for k in ("component", "share_class", "currency_token", "amount", "span")}
+                    {k: component.get(k) for k in
+                     ("component", "share_class", "currency_token", "amount", "span", "dates", "quote")}
                     for component in candidate.get("competing_components", [])
                 ]
                 cursor = db.execute("INSERT OR IGNORE INTO discovery_candidate VALUES (?,?,?,?,?,?)",

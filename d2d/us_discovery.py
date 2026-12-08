@@ -328,10 +328,11 @@ def _candidate(doc):
 
 
 def _installment_candidates(doc):
-    """A document announcing one dividend paid in several installments -> one candidate each.
+    """A document announcing one dividend paid in several installments -> one candidate.
 
-    The total ("$2.00 per share payable in two installments of $1.00") is not the
-    event amount; each installment with its own record/pay date is a separate event.
+    The candidate carries the first installment in ``field_suggestions`` and the
+    remaining installments in ``competing_components`` so a single document keeps
+    a single candidate identity while every installment stays matchable.
     """
     if not doc.ok or doc.content_quality not in ("", "ok"):
         return []
@@ -343,15 +344,20 @@ def _installment_candidates(doc):
             "source_type": doc.source_type.value, "url": doc.url, "sha256": doc.sha256,
             "accession": doc.accession or None, "publication_date": doc.published_at,
             "fetched_at": doc.fetched_at, "event_type_hint": "CASH_DISTRIBUTION",
-            "event_flags": ["MULTI_INSTALLMENT"], "competing_components": []}
-    return [{**base, "field_suggestions": [
-        {"field": "distribution_amount", "value": inst["amount"], "quote": "", "span": [],
+            "event_flags": ["MULTI_INSTALLMENT"]}
+    first = installments[0]
+    candidate = {**base, "field_suggestions": [
+        {"field": "distribution_amount", "value": first["amount"], "quote": "", "span": [],
          "extractor": "installment_v1"},
-        {"field": "record_date", "value": inst["record_date"], "quote": "", "span": [],
+        {"field": "record_date", "value": first["record_date"], "quote": "", "span": [],
          "extractor": "installment_v1"},
-        {"field": "pay_date", "value": inst["pay_date"], "quote": "", "span": [],
-         "extractor": "installment_v1"},
-    ]} for inst in installments]
+        {"field": "pay_date", "value": first["pay_date"], "quote": "", "span": [],
+         "extractor": "installment_v1"}],
+        "competing_components": [
+            {"quote": "", "span": [], "amount": inst["amount"],
+             "dates": {"record_date": inst["record_date"], "pay_date": inst["pay_date"]}}
+            for inst in installments[1:]]}
+    return [candidate]
 
 
 def _stale_candidate(candidate, start):

@@ -1,8 +1,8 @@
 """Over-production report: how many candidates are right, repeated, or noise.
 
-Run from the repository root::
+Amounts are compared numerically so "1" and "1.00" count as the same dividend.
 
-    python3 tools/precision_report.py --run runs/model-local/jglo-rules-recall-v3
+    python3 tools/precision_report.py --run runs/model-local/jglo-rules-recall-v5
 """
 
 import argparse
@@ -10,6 +10,7 @@ import json
 import sqlite3
 import sys
 from datetime import date
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,9 +19,20 @@ sys.path.insert(0, str(ROOT))
 from d2d.ground_truth_db import connect
 
 
+def _amt(value):
+    try:
+        return Decimal(str(value)).normalize()
+    except (InvalidOperation, ValueError, TypeError):
+        return None
+
+
+def _key(ticker, amount, record):
+    return (ticker, _amt(amount), record)
+
+
 def load_events(db_path, start, end):
     db = connect(db_path)
-    events = []
+    events = set()
     for r in db.execute(
             "SELECT e.security_id, v.dates, v.terms FROM events e "
             "JOIN event_versions v ON v.event_id=e.id "
@@ -30,11 +42,11 @@ def load_events(db_path, start, end):
         dates, terms = json.loads(r["dates"]), json.loads(r["terms"])
         amount, record = terms.get("amount_per_share"), dates.get("record_date")
         declared = dates.get("declaration_date") or dates.get("announcement_date")
-        key = declared or record
-        if not amount or not key:
+        key_date = declared or record
+        if not amount or not key_date:
             continue
-        if start <= date.fromisoformat(key) <= end:
-            events.append((ticker, str(amount), record))
+        if start <= date.fromisoformat(key_date) <= end:
+            events.add(_key(ticker, amount, record))
     db.close()
     return events
 
@@ -48,11 +60,14 @@ def load_candidates(run_dir):
     out = []
     for row in conn.execute("SELECT ticker, metadata FROM discovery_candidate"):
         m = json.loads(row["metadata"])
-        amounts = {s["value"] for s in m.get("field_suggestions", []) if s["field"] == "distribution_amount"}
-        records = {s["value"] for s in m.get("field_suggestions", []) if s["field"] == "record_date"}
-        for amt in amounts:
-            for rec in records:
-                out.append((row["ticker"], amt, rec))
+        for s in m.get("field_suggestions", []):
+            if s["field"] == "distribution_amount":
+                for r in m.get("field_suggestions", []):
+                    if r["field"] == "record_date":
+                        out.append(_key(row["ticker"], s["value"], r["value"]))
+        for c in m.get("competing_components", []):
+            if c.get("amount") and (c.get("dates") or {}).get("record_date"):
+                out.append(_key(row["ticker"], c["amount"], c["dates"]["record_date"]))
     conn.close()
     return out
 
@@ -70,8 +85,7 @@ def main():
 
     matched_keys = set()
     hit = dup = extra = 0
-    for ticker, amt, rec in candidates:
-        key = (ticker, amt, rec)
+    for key in candidates:
         if key in events:
             if key in matched_keys:
                 dup += 1

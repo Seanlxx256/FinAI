@@ -19,7 +19,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from decimal import Decimal, InvalidOperation
+
 from d2d.ground_truth_db import connect
+
+
+def _amt(value):
+    try:
+        return Decimal(str(value)).normalize()
+    except (InvalidOperation, ValueError, TypeError):
+        return None
 
 
 def _ticker(security_id):
@@ -66,10 +75,10 @@ def load_candidates(run_dir):
 def _matches(candidate, amount, record):
     for s in candidate.get("field_suggestions", []):
         vals = {f["field"]: f["value"] for f in candidate["field_suggestions"]}
-        if vals.get("distribution_amount") == amount and vals.get("record_date") == record:
+        if _amt(vals.get("distribution_amount")) == _amt(amount) and vals.get("record_date") == record:
             return "field"
     for c in candidate.get("competing_components", []):
-        if c.get("amount") == amount and c.get("dates", {}).get("record_date") == record:
+        if _amt(c.get("amount")) == _amt(amount) and c.get("dates", {}).get("record_date") == record:
             return "table"
     return None
 
