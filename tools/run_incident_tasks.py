@@ -198,6 +198,7 @@ def main():
                 "--max-filings", "8", "--max-docs", "5",
                 "--max-research-actions", "20", "--max-research-seconds", "300",
                 "--max-research-plans", "20",
+                "--announcement-date", incident["announcement_date"],
                 "--review-candidates", str(args.review_candidates),
                 "--step-critic", str(args.step_critic),
                 "--llm-planner", str(args.llm_planner),
