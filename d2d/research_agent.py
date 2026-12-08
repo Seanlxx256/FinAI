@@ -463,6 +463,22 @@ def _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetc
                 initial.append(action('search_archive',legal(home,home),'Registered official archive','security master',88))
         if web_index.available(index_fetcher):
             for host in sources.keys()-denied_origins:initial.extend(web_index.search_options(host,start,end))
+        # The SEC filing inventory is a menu source in its own right: an unread
+        # 8.01 filing usually carries a dividend declaration, even when no search
+        # index returned it.
+        sec_identity = row.get('sec') or {}
+        if sec_identity.get('status') == 'examined' and sec_identity.get('cik'):
+            cik = str(int(sec_identity['cik']))
+            for filing in (row.get('sec', {}).get('filings') or []):
+                if filing.get('selected') or '8.01' not in (filing.get('items') or ''):
+                    continue
+                primary = filing.get('primary_document') or ''
+                accession = (filing.get('accession') or '').replace('-', '')
+                if not primary or not accession:
+                    continue
+                url = f"https://www.sec.gov/Archives/edgar/data/{cik}/{accession}/{primary}"
+                initial.append(action('read_indexed_sec_release', url, 'Read unread 8.01 SEC filing',
+                                      sec_identity.get('identity_sha256'), 109, published=filing.get('filed')))
         if not row['candidates'] and not (sources.keys() - denied_origins):
             # Exchange and filing identity checks are useful with no web-search or model results.
             initial.extend(origin_options)

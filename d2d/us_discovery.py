@@ -465,6 +465,7 @@ def discover(fetcher, tickers, start, end, *, issuer_registry=None,
                 coverage['filings'] = [
                     {'filed': day.isoformat(), 'form': filing.get('form'),
                      'items': (filing.get('items') or '').strip(), 'accession': filing['accessionNumber'],
+                     'primary_document': filing.get('primaryDocument') or '',
                      'selected': filing['accessionNumber'] in selected}
                     for day, filing in chosen][:20]
                 for _, filing in _select_dividend_filings(chosen, max_filings):
