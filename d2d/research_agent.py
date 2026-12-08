@@ -475,11 +475,16 @@ def _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetc
         spec=e['selected'];seen.add(_visit_key(spec['url']));seen.add(_visit_key(e.get('offered_url',spec['url'])))
         if e['step'] not in completed|uncertain:
             _write(db,'action_uncertain',step=e['step'],reason='interrupted_before_observation')
+    def _prior_record(obs):
+        _c=obs.get('candidate') or {}
+        _f={x['field']:x['value'] for x in (_c.get('field_suggestions') or [])
+            if x.get('field') in ('distribution_amount','currency','record_date','pay_date')}
+        return [obs.get('url'),obs.get('outcome'),_f or (obs.get('lead') or {}).get('reason') or obs.get('publication_basis') or '']
     prior=[];blocked_hosts=set();known=list(row['candidates'])
     inspected={e['selected']['url'] for e in planned.values() if e['selected']['tool']=='inspect_primary_passage'}
     for e in history:
         if e['action']=='observed':
-            obs=e['observation'];options+=obs['options'];prior.append([obs['url'],obs['outcome']])
+            obs=e['observation'];options+=obs['options'];prior.append(_prior_record(obs))
             if obs.get('candidate'):known.append(obs['candidate'])
             if obs.get('suspend_host'):blocked_hosts.add(obs['suspend_host'])
         elif e['action']=='case_stopped':
@@ -597,7 +602,7 @@ def _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetc
         if ((web_model is not None or web_index.available(web_fetcher))
                 and web_host not in blocked_hosts
                 and row['sec'].get('status') not in ('registered_identity_mismatch','registered_ticker_mismatch')):
-            outcomes = [outcome for _, outcome in prior[-3:]]
+            outcomes = [entry[1] for entry in prior[-3:]]
             recovery = None
             last_host = urlsplit(prior[-1][0]).netloc if prior else None
             if last_host in sources and last_host in blocked_hosts:
@@ -682,8 +687,13 @@ def _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetc
         source_gaps=sorted({a.get('step','source')+'/'+str(a['outcome'])
                             +(f" ({a['detail']})" if a.get('detail') else '')
                             for a in row['attempts'] if a['outcome'] not in ('OK','CACHED')})[:9]
+        _cands=[{'url':urlsplit(c.get('url','')).path[-90:],
+                 'fields':{f['field']:f.get('value') for f in (c.get('field_suggestions') or [])
+                           if f.get('field') in ('distribution_amount','currency','record_date','pay_date')
+                           and f.get('value') is not None}}
+                for c in row.get('candidates',[])[:6]]
         task=dict(source_gaps=source_gaps,sec_status=row.get('sec',{}).get('status'),issuer_status=row.get('ir',{}).get('status'),case_id=case_id,ticker=row['ticker'],window=[start.isoformat(),end.isoformat()],
-                  gap=typed_gap,prior=[[urlsplit(u).path[-105:],s] for u,s in prior[-3:]])
+                  gap=typed_gap,candidates=_cands,prior=[[urlsplit(e[0]).path[-105:],e[1],e[2] if len(e)>2 else ''] for e in prior[-3:]])
         if need:task['terms_to_investigate']=need
         trigger='menu_selection' if planning_trigger=='menu' else _planning_trigger(menu,need,prior)
         trigger_key=batch_audit.digest([trigger,need.get('event_key') or need['document'],need['missing']]
@@ -754,7 +764,7 @@ def _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetc
             obs['options']=[{**x,'evidence_need':spec['evidence_need'],'rank':x['rank']+12}
                             if x['tool']=='read_release' else x for x in obs['options']]
         _write(db,'observed',step=step,observation=obs,attempts=[asdict(a) for a in attempts])
-        prior.append([spec['url'],obs['outcome']]);options+=obs['options']
+        prior.append(_prior_record({**obs,'url':spec['url']}));options+=obs['options']
         advance_origin(obs)
         add_linked_sites(obs)
         if candidate:=obs.get('candidate'):
