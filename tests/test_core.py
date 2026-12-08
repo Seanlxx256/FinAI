@@ -1559,14 +1559,15 @@ class TestRobotsSoft404(unittest.TestCase):
         (d / f"{host}.json").write_text(json.dumps(meta))
         return RobotsPolicy(d, "CA-Evidence-Test/0.1 (test@example.com)")
 
-    def test_cached_html_labelled_parsed_is_denied_on_load(self):
+    def test_cached_html_labelled_parsed_is_reclassified_on_load(self):
         # The stored label says parsed; the body says otherwise. The body wins,
-        # so caches written before the fix are corrected without a refetch.
+        # so caches written before the fix are corrected without a refetch. An
+        # unparseable policy is "unavailable" (RFC 9309): it excludes nothing.
         import tempfile
         with tempfile.TemporaryDirectory() as tmp:
             p = self._seed(tmp, self.PEP_SHAPE)
             ok, why = p.check("https://soft404.example/news/dividend")
-            self.assertFalse(ok)
+            self.assertTrue(ok)
             self.assertIn("not a policy", why)
             self.assertEqual(p.report()["soft404.example"]["state"], "not_a_policy")
 
@@ -1608,10 +1609,12 @@ class TestRobotsSoft404(unittest.TestCase):
             self.assertFalse(p.check("https://soft404.example/x")[0])
             self.assertTrue(p.check("https://soft404.example/ok")[0])
 
-    def test_live_fetch_refuses_a_soft404_host_without_touching_network(self):
+    def test_live_fetch_does_not_block_a_soft404_host(self):
+        # An unparseable robots.txt is unavailable per RFC 9309, i.e. no
+        # restrictions. The HTML body is never used as a policy; whether the
+        # site's content is useful is decided later by the content filter.
         import tempfile
         from d2d.net import Fetcher, Recorder
-        from d2d.model import SourceType, Outcome
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             f = Fetcher(root / "snapshots", Recorder("t"), mode="live")
@@ -1622,10 +1625,9 @@ class TestRobotsSoft404(unittest.TestCase):
             (f.robots.cache_dir / "soft404.example.json").write_text(json.dumps(
                 {"host": "soft404.example", "state": "parsed",
                  "fetched_at": datetime.now(timezone.utc).isoformat()}))
-            doc = f.fetch(url, source_type=SourceType.ISSUER, step="s")
-            self.assertFalse(doc.ok)
-            self.assertIn("not a policy", doc.error)
-            self.assertEqual(f.recorder.attempts[-1].outcome, Outcome.ROBOTS_DISALLOWED)
+            ok, why = f.robots.check(url)
+            self.assertTrue(ok)
+            self.assertIn("not a policy", why)
 
     def test_replay_still_reads_a_snapshot_from_a_soft404_host(self):
         # The gate governs requests, not our own disk. Blocking replay here

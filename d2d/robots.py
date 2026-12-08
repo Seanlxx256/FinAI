@@ -215,8 +215,10 @@ class RobotsPolicy:
             detail = self._detail.get(host)
             return False, "robots.txt unreachable; not assuming permission" + (f" ({detail})" if detail else "")
         if state == "not_a_policy":
-            return False, ("robots.txt returned 200 with a page, not a policy; "
-                           "not assuming permission")
+            # RFC 9309: an unparseable 200 is an unavailable policy, i.e. no
+            # restrictions. The page itself is not used as a policy; whether the
+            # site's content is useful is decided later by the content filter.
+            return True, "robots.txt is not a policy (unavailable); no restrictions"
         if state == "absent":
             return True, "no robots.txt published (4xx); nothing excluded"
         rp = self._parsers[host]

@@ -277,6 +277,9 @@ comparable with the 91 cases / 841 snapshots of v2 and v3.
   misconfiguration) is accepted; an HTML page, or prose without a line-anchored
   directive, is still rejected. Recovered AMD, BAC, MMM, XOM and INTC sources
   that were previously denied as `not_a_policy`.
+- An unparseable 200 for `/robots.txt` (HTML page, prose) is now treated as an
+  *unavailable* policy (RFC 9309): it excludes nothing and the body is never used
+  as a policy. Useful content is still judged later by the content filter.
 - `tools/diagnose_sources.py` re-probes every `home_unavailable` host and
   classifies the real cause (`genuine_block`, `accepted_now`, `html_page`,
   `transient_unreachable`, `cert_error`) so a rules-only run records evidence

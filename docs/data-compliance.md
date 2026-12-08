@@ -21,7 +21,7 @@ robots.txt allows every path this project targets.
 | `fetch_json` cannot bypass the gate | delegates to the same `fetch` | `test_gate_sits_on_the_shared_fetch_path` in `tests` |
 | Honour a published Crawl-delay | takes `max(built-in interval, Crawl-delay)` | same module |
 | Do not allow when the policy cannot be read | 5xx / network error → deny; 401/403 → deny the whole host | state-machine tests |
-| **Do not allow a 200 whose body is not a policy file** (v3.2; body-only since v3.4) | The body decides: HTML markup or no valid directive → `not_a_policy` → deny; a body with line-anchored directives is accepted even when served `text/html`, an empty body excludes nothing; re-classified on cache load | `TestRobotsSoft404`, 6 tests |
+| **Judge a 200 by its body, not its Content-Type** (v3.4) | A body with line-anchored directives is a policy even when served `text/html`; an empty body excludes nothing; an unparseable body (HTML page, prose) is *unavailable* (RFC 9309) so it excludes nothing and the HTML is never used as a policy -- usefulness is decided later by the content filter; re-classified on cache load | `TestRobotsSoft404`, 6 tests |
 | replay issues no requests | reads local snapshots only; no gate and no network | `cases --mode replay` rebuilds 91 cases with zero differences |
 
 The target path `https://stockanalysis.com/stocks/{ticker}/dividend/` is not among
@@ -45,8 +45,9 @@ was fetched while the policy was being misread as permissive.
 - But **whether its acquisition was permitted is unconfirmed.** The fix only stops
   this happening in future; it cannot retroactively authorise a fetch that already
   happened.
-- That host is now classified `not_a_policy` → denied, so live runs will not request
-  it again.
+- That host is now classified `not_a_policy` (unavailable, RFC 9309), so the policy
+  excludes nothing; the HTML body is never used as a policy. Whether to request the
+  site again is a separate decision.
 - Recommended disposition: if the final purpose requires a strict forensic chain,
   delete the snapshot and remove it from PEP's evidence set, or obtain explicit
   permission before using it. **No deletion has been performed**, because deleting
