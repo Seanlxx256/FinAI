@@ -346,7 +346,14 @@ def _links(fetcher, entry, start, end, limit, *, max_pages=3, approved_live=Fals
                 continue
             if legal(home, _url) != _url:
                 continue
-            links[_url] = ((True, 0, 0, _url), "archived dated article")
+            # Rank it as the dated announcement it is, otherwise it sorts after
+            # the dated articles and the article budget never reaches it.
+            try:
+                _stamp = date.fromisoformat(str(announcement))
+            except ValueError:
+                _stamp = None
+            _rank = ((_stamp is None, -30, -_stamp.toordinal() if _stamp else 0, _url))
+            links[_url] = (_rank, "archived dated article")
             ranked_urls.add(_url)
             same_host.add(_url)
     ranked = sorted((rank, label) for href,(rank,label) in links.items() if href not in navigation | visited | set(alternate_feeds))
