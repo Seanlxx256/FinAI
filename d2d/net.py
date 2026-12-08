@@ -259,7 +259,7 @@ class Fetcher:
 
     def _render_js_shell(self, doc) -> bool:
         from .content.render import render_html
-        dom, note = render_html(doc.url)
+        dom, note = render_html(doc.url, timeout=18, virtual_time_ms=4000)
         if not dom:
             if self.parse_records:
                 self.parse_records[-1]["render"] = note
