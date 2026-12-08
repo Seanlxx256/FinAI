@@ -82,7 +82,11 @@ def proposals(trace,caches,*,minimum=2):
 
 
 def command(args):
-    print(json.dumps(proposals(json.loads(args.trace.read_bytes()),args.cache,minimum=args.minimum),indent=2))
+    result = proposals(json.loads(args.trace.read_bytes()), args.cache, minimum=args.minimum)
+    if getattr(args, "out", None):
+        Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.out).write_text(json.dumps(result, ensure_ascii=False, indent=2))
+    print(json.dumps(result, indent=2))
 
 
 _AMOUNT_TOKEN = r"(?P<amt>\d*\.\d+|\d+(?:\.\d+)?)"
