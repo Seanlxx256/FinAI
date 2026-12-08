@@ -203,13 +203,35 @@ def _unarchive(href):
     return match.group(1) if match else href
 
 
-def _archived_home_markup(home, start):
-    """The issuer's own home page from the archive, for link discovery."""
+def _archived_home_markup(home, start, max_drift_days=120):
+    """The issuer's own home page from the archive, for link discovery.
+
+    A deep entry page may only be captured years out of range, while the site
+    root has a capture near the window, so both are tried and a capture too far
+    from the window is rejected rather than used as stale evidence.
+    """
+    from datetime import date as _date, datetime as _datetime
     from .wayback import html, lookup
-    snapshot = lookup(home, start.isoformat())
-    if not snapshot:
-        return None
-    return html(snapshot["url"])
+    parts = urlsplit(home)
+    root = f"{parts.scheme}://{parts.netloc}/"
+    seen = []
+    for candidate in ([root, home] if root != home else [home]):
+        if candidate in seen:
+            continue
+        seen.append(candidate)
+        snapshot = lookup(candidate, start.isoformat())
+        if not snapshot:
+            continue
+        try:
+            captured = _datetime.strptime((snapshot.get("timestamp") or "")[:8], "%Y%m%d").date()
+        except ValueError:
+            continue
+        if abs((captured - start).days) > max_drift_days:
+            continue
+        page = html(snapshot["url"])
+        if page:
+            return page
+    return None
 
 
 def _links(fetcher, entry, start, end, limit, *, max_pages=3, approved_live=False):
