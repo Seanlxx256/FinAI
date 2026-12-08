@@ -14,6 +14,7 @@ import json
 import ssl
 import urllib.error
 import urllib.parse
+import time
 import urllib.request
 
 USER_AGENT = "FinAI corporate-action research (research@finai.example)"
@@ -60,11 +61,15 @@ def cdx(prefix: str, limit: int = 40, timeout: float = 25.0):
     api = ("http://web.archive.org/cdx/search/cdx?url="
            + urllib.parse.quote(prefix, safe="*/:?=&")
            + f"&output=json&limit={limit}&collapse=urlkey&filter=statuscode:200")
-    try:
-        rows = json.loads(_get(api, timeout=timeout))
-    except (OSError, ValueError, urllib.error.HTTPError):
-        return []
-    if not isinstance(rows, list) or len(rows) < 2:
+    rows = None
+    for attempt in range(3):
+        try:
+            rows = json.loads(_get(api, timeout=timeout))
+            break
+        except (OSError, ValueError, urllib.error.HTTPError):
+            rows = None
+            time.sleep(1.5 * (attempt + 1))
+    if rows is None or not isinstance(rows, list) or len(rows) < 2:
         return []
     return [row[2] for row in rows[1:] if isinstance(row, list) and len(row) > 2]
 
