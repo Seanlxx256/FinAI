@@ -336,6 +336,17 @@ def _links(fetcher, entry, start, end, limit, *, max_pages=3, approved_live=Fals
                 if href not in links or rank<links[href][0]:links[href]=(rank,title)
                 same_host.add(href);ranked_urls.add(href)
     ranked = sorted((rank, label) for href,(rank,label) in links.items() if href not in navigation | visited | set(alternate_feeds))
+    # A release-shaped path (news-details / a dated article URL) is the page that
+    # announces a dividend; navigation pages are not. Re-order stably after the
+    # normal ranking so the article budget reaches announcements first. This does
+    # not touch the rank tuples, which two code paths build independently.
+    def _release_shaped(item):
+        href = item[0][-1]
+        return bool(re.search(r"(?:news-details|/\d{4}[-/]|/articles?/|/press-releases?/\d{4})",
+                              urlsplit(href).path, re.I))
+    _releases = [item for item in ranked if _release_shaped(item)]
+    if _releases:
+        ranked = _releases + [item for item in ranked if not _release_shaped(item)]
     # The dividend history is the canonical row source. It often ranks below the
     # news links and would be starved by the article limit, so promote it to the
     # front instead of letting the news ranking decide.
