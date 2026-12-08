@@ -97,6 +97,17 @@ INCREASE_RX = re.compile(
     r"(?P<amt>\d*\.\d+|\d+(?:\.\d+)?)\s*"
     r"(?P<per>per\s+(?:common\s+|ordinary\s+)?share)", re.I)
 
+# "a 20% increase in its quarterly dividend, to $0.15 per share from $0.125 per
+# share": here the NEW rate comes first (the "to" value) and the prior rate
+# follows. Kept separate from INCREASE_RX so the plain "dividend to $X" phrasing
+# is unchanged.
+TO_FROM_INCREASE_RX = re.compile(
+    r"(?:dividend\s*,?\s*)?to\s+(?P<cur>US\$|USD\s?|C\$|CAD\s?|\$)?\s*"
+    r"(?P<amt>\d*\.\d+|\d+(?:\.\d+)?)\s*"
+    r"(?P<per>per\s+(?:common\s+|ordinary\s+)?share)\s+from\s+"
+    r"(?:US\$|USD\s?|C\$|CAD\s?|\$)?\s*\d+(?:\.\d+)?\s*"
+    r"per\s+(?:common\s+|ordinary\s+)?share", re.I)
+
 # "declared an increase ... from $1.73 per share to $1.82 per share": the prior
 # rate comes first, the new rate is still the "to" value.
 FROM_TO_INCREASE_RX = re.compile(
@@ -194,7 +205,7 @@ _ANNUALISED_RX = re.compile(
 
 def _first_usable_amount(text: str):
     """First amount match whose own sentence is not an annual/aggregate figure."""
-    for find in (_strict_amounts, INCREASE_RX.finditer, STOCK_QUALIFIED_RX.finditer, AMOUNT_RX_LOOSE.finditer):
+    for find in (_strict_amounts, INCREASE_RX.finditer, TO_FROM_INCREASE_RX.finditer, STOCK_QUALIFIED_RX.finditer, AMOUNT_RX_LOOSE.finditer):
         for mm in find(text):
             q = _sentence_around(text, mm.start(), mm.end())
             if _ANNUALISED_RX.search(q) or _ANNUAL_TOTAL_RX.search(q):
@@ -779,7 +790,7 @@ def declaration_windows(text: str, pad: int = 420) -> list[tuple[int, int]]:
     No amount, no scan.
     """
     wins = []
-    for find in (_strict_amounts, INCREASE_RX.finditer, STOCK_QUALIFIED_RX.finditer, AMOUNT_RX_LOOSE.finditer):
+    for find in (_strict_amounts, INCREASE_RX.finditer, TO_FROM_INCREASE_RX.finditer, STOCK_QUALIFIED_RX.finditer, AMOUNT_RX_LOOSE.finditer):
         for m in find(text):
             lo = max(0, m.start() - pad)
             hi = min(len(text), m.end() + pad)
