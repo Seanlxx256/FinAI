@@ -257,6 +257,15 @@ def _links(fetcher, entry, start, end, limit, *, max_pages=3, approved_live=Fals
                 if href not in links or rank<links[href][0]:links[href]=(rank,title)
                 same_host.add(href);ranked_urls.add(href)
     ranked = sorted((rank, label) for href,(rank,label) in links.items() if href not in navigation | visited | set(alternate_feeds))
+    # The dividend history is the canonical row source. It often ranks below the
+    # news links and would be starved by the article limit, so promote it to the
+    # front instead of letting the news ranking decide.
+    _history = [(rank, label) for href, (rank, label) in links.items()
+                if href not in navigation | visited | set(alternate_feeds)
+                and re.search(r"(?:historical[^/]*dividend|dividend[-_/]history)", urlsplit(href).path, re.I)]
+    if _history:
+        _history_set = {rank for rank, _ in _history}
+        ranked = _history + [(rank, label) for rank, label in ranked if rank not in _history_set]
     if not ranked:
         if not ranked_urls:
             result["zero_links_reason"] = "no_ranked_disclosure_links"
@@ -266,6 +275,39 @@ def _links(fetcher, entry, start, end, limit, *, max_pages=3, approved_live=Fals
             result["zero_links_reason"] = "no_eligible_same_host_links"
         else:
             result["zero_links_reason"] = "all_dated_links_outside_window"
+    # The configured IR home may be a sub-page whose navigation omits the
+    # dividend history (Baker Hughes points at press releases). The site root
+    # usually links it, so visit it once when it differs from the home page.
+    _home_parts = urlsplit(home)
+    _root = f"{_home_parts.scheme}://{_home_parts.netloc}/"
+    if _root not in visited:
+        _root_doc = fetcher.fetch(_root, source_type=SourceType.ISSUER, step="official_ir_root")
+        if _root_doc.ok and _root_doc.snapshot_path:
+            _raw, _, _ = inflate(Path(_root_doc.snapshot_path).read_bytes())
+            _markup = decode_text(_raw, "")["text"]
+            _nav = _ArchiveNavigation(_root)
+            _nav.feed(_markup)
+            navigation.update(_nav.pages)
+            for _score, _href, _label in rank_links(_root, _markup, limit=None, allow_pdf=True):
+                _href = urldefrag(unescape(_href)).url
+                if urlsplit(_href).scheme != "https" or urlsplit(_href).netloc != urlsplit(home).netloc:
+                    continue
+                # A dividend history is classified as navigation, but it is the
+                # canonical row source here, so keep it instead of skipping it.
+                _dividend = bool(re.search(r"(?:historical[^/]*dividend|dividend[-_/]history)",
+                                           urlsplit(_href).path, re.I))
+                if _href in visited or (_href in navigation and not _dividend):
+                    continue
+                same_host.add(_href)
+                _days = _nav.link_days.get(_href, set())
+                _hint = next(iter(_days)) if len(_days) == 1 else link_date(_href, _label)
+                if _days:
+                    listing_dates.setdefault(_href, set()).update(_days)
+                if _hint is None or start <= _hint <= end:
+                    _rank = (_hint is None, -_score, -_hint.toordinal() if _hint else 0, _href)
+                    if _href not in links or _rank < links[_href][0]:
+                        links[_href] = (_rank, _label)
+
     if not ranked and (result.get("navigation_only_pages") or result.get("zero_links_reason") in {
             "no_ranked_disclosure_links","only_archive_self_link","only_archive_navigation","no_eligible_same_host_links"}):
         result["unresolved_navigation"] = True

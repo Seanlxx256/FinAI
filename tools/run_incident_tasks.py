@@ -158,8 +158,11 @@ def main():
                 "--ticker", incident["ticker"],
                 "--registry", str(ROOT / "data" / "watchlists" / "jglo-us-46"),
                 "--query", "window",
-                "--start", (announced - timedelta(days=1)).isoformat(),
-                "--end", (announced + timedelta(days=3)).isoformat(),
+                # The SEC filing may predate the press-release announcement (ABBV
+                # files the 8-K a week before the release), so the discovery window
+                # is wider than the announcement day itself.
+                "--start", (announced - timedelta(days=14)).isoformat(),
+                "--end", (announced + timedelta(days=7)).isoformat(),
                 "--out", str(target),
                 "--research-policy", args.research_policy,
                 "--model", args.model,
