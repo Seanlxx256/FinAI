@@ -246,6 +246,30 @@ def _links(fetcher, entry, start, end, limit, *, max_pages=3, approved_live=Fals
     url = home
     visited, navigation, ranked_urls = set(), set(), set()
     links = {}
+    # The task supplies the announcement date, and many issuers put it in the
+    # article URL, so the archive index can name the release directly instead of
+    # hoping a home-page capture predates it.
+    if announcement:
+        from .research_tools import legal
+        from .wayback import cdx
+        _host = urlsplit(home).netloc
+        _found = cdx(f"https://{_host}/{announcement}*", limit=20)
+        result["cdx_urls"] = _found[:10]
+        for _url in _found:
+            if _url in links or _url in visited or _url in navigation:
+                continue
+            if legal(home, _url) != _url:
+                continue
+            # Rank it as the dated announcement it is, otherwise it sorts after
+            # the dated articles and the article budget never reaches it.
+            try:
+                _stamp = date.fromisoformat(str(announcement))
+            except ValueError:
+                _stamp = None
+            _rank = ((_stamp is None, -30, -_stamp.toordinal() if _stamp else 0, _url))
+            links[_url] = (_rank, "archived dated article")
+            ranked_urls.add(_url)
+
     alternate_feeds = []
     feed_dates = {}
     hubs = set()
@@ -335,29 +359,6 @@ def _links(fetcher, entry, start, end, limit, *, max_pages=3, approved_live=Fals
                 rank=(False,-score,-pub.toordinal(),href)
                 if href not in links or rank<links[href][0]:links[href]=(rank,title)
                 same_host.add(href);ranked_urls.add(href)
-    # The task supplies the announcement date, and many issuers put it in the
-    # article URL, so the archive index can name the release directly instead of
-    # hoping a home-page capture predates it.
-    if announcement:
-        from .wayback import cdx
-        _host = urlsplit(home).netloc
-        _found = cdx(f"https://{_host}/{announcement}*", limit=20)
-        result["cdx_urls"] = _found[:10]
-        for _url in _found:
-            if _url in links or _url in visited or _url in navigation:
-                continue
-            if legal(home, _url) != _url:
-                continue
-            # Rank it as the dated announcement it is, otherwise it sorts after
-            # the dated articles and the article budget never reaches it.
-            try:
-                _stamp = date.fromisoformat(str(announcement))
-            except ValueError:
-                _stamp = None
-            _rank = ((_stamp is None, -30, -_stamp.toordinal() if _stamp else 0, _url))
-            links[_url] = (_rank, "archived dated article")
-            ranked_urls.add(_url)
-            same_host.add(_url)
     ranked = sorted((rank, label) for href,(rank,label) in links.items() if href not in navigation | visited | set(alternate_feeds))
     # A release-shaped path (news-details / a dated article URL) is the page that
     # announces a dividend; navigation pages are not. Re-order stably after the

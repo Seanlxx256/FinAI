@@ -52,12 +52,18 @@ def lookup(url: str, timestamp: str = "", timeout: float = 20.0):
     return {"url": closest["url"], "timestamp": closest.get("timestamp")}
 
 
+_CDX_CACHE: dict = {}
+
+
 def cdx(prefix: str, limit: int = 40, timeout: float = 25.0):
     """URLs archived under a prefix (e.g. https://host/2026-09-10*).
 
     The run knows the task's announcement date, so the issuer's dated article
     URLs for that day can be looked up directly instead of guessing the slug.
     """
+    cache_key = (prefix, limit)
+    if cache_key in _CDX_CACHE:
+        return _CDX_CACHE[cache_key]
     api = ("http://web.archive.org/cdx/search/cdx?url="
            + urllib.parse.quote(prefix, safe="*/:?=&")
            + f"&output=json&limit={limit}&collapse=urlkey&filter=statuscode:200")
@@ -68,10 +74,13 @@ def cdx(prefix: str, limit: int = 40, timeout: float = 25.0):
             break
         except (OSError, ValueError, urllib.error.HTTPError):
             rows = None
-            time.sleep(1.5 * (attempt + 1))
+            time.sleep(4.0 * (attempt + 1))
     if rows is None or not isinstance(rows, list) or len(rows) < 2:
+        # Do not cache a throttled empty answer; a later query may succeed.
         return []
-    return [row[2] for row in rows[1:] if isinstance(row, list) and len(row) > 2]
+    found = [row[2] for row in rows[1:] if isinstance(row, list) and len(row) > 2]
+    _CDX_CACHE[cache_key] = found
+    return found
 
 
 def html(url: str, timeout: float = 30.0):
