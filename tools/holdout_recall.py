@@ -77,7 +77,7 @@ def load_candidates(run_dir):
         for c in m.get("competing_components", []):
             if c.get("amount"):
                 amounts.add(c["amount"])
-            if c.get("dates", {}).get("record_date"):
+            if (c.get("dates") or {}).get("record_date"):
                 records.add(c["dates"]["record_date"])
         out.setdefault(row["ticker"], []).append((amounts, records))
     conn.close()
