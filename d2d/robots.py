@@ -64,6 +64,10 @@ from .transport import PublicAddressUnavailable
 # freshness window and is recorded so a reader can see when it was last checked.
 MAX_AGE_HOURS = 24.0 * 7
 
+# A 403/429 during a burst is usually rate limiting, not a permanent refusal.
+_RETRIES = 2
+_BACKOFF_SECONDS = 2.0
+
 # Clear HTML markup. A robots.txt comment uses '#', never an HTML tag, so any of
 # these near the top of the body means we were served a page, not a policy.
 _HTML_RX = re.compile(r"<\s*(?:!doctype\s+html|html|head|body|script|meta|title)\b",
@@ -153,36 +157,44 @@ class RobotsPolicy:
         body, state = "", "unreachable"
         detail = ""
         content_type = None
-        try:
-            open_url = self.opener or urllib.request.urlopen
-            with open_url(req, timeout=self.timeout) as resp:
-                body = resp.read(262144).decode("utf-8", "replace")
-                content_type = resp.headers.get("Content-Type")
-                state = "parsed" if looks_like_policy(body, content_type) \
-                    else "not_a_policy"
-        except urllib.error.HTTPError as e:
-            e.close()
-            detail = f"http_{e.code}"
-            if e.code in (401, 403):
-                state = "denied"
-            elif e.code in (404, 410):
-                state = "absent"
-            else:
+        for _attempt in range(_RETRIES + 1):
+            try:
+                open_url = self.opener or urllib.request.urlopen
+                with open_url(req, timeout=self.timeout) as resp:
+                    body = resp.read(262144).decode("utf-8", "replace")
+                    content_type = resp.headers.get("Content-Type")
+                    state = "parsed" if looks_like_policy(body, content_type) \
+                        else "not_a_policy"
+                break
+            except urllib.error.HTTPError as e:
+                e.close()
+                detail = f"http_{e.code}"
+                # Rate limiting looks like a refusal; retry before banning the host.
+                if e.code in (403, 429) and _attempt < _RETRIES:
+                    time.sleep(_BACKOFF_SECONDS * (_attempt + 1))
+                    continue
+                if e.code in (401, 403):
+                    state = "denied"
+                elif e.code in (404, 410):
+                    state = "absent"
+                else:
+                    state = "unreachable"
+                break
+            except (OSError, TimeoutError, ValueError) as exc:
+                reason = getattr(exc, 'reason', exc)
+                code = getattr(reason, 'errno', None)
+                if isinstance(reason, PublicAddressUnavailable):
+                    detail = 'public_address_unavailable'
+                elif isinstance(reason, socket.gaierror):
+                    detail = 'dns_resolution_failed'
+                elif isinstance(reason, ssl.SSLError):
+                    detail = 'tls_'+type(reason).__name__
+                elif isinstance(reason, TimeoutError):
+                    detail = 'connection_deadline'
+                else:
+                    detail = errno.errorcode.get(code,type(reason).__name__)
                 state = "unreachable"
-        except (OSError, TimeoutError, ValueError) as exc:
-            reason = getattr(exc, 'reason', exc)
-            code = getattr(reason, 'errno', None)
-            if isinstance(reason, PublicAddressUnavailable):
-                detail = 'public_address_unavailable'
-            elif isinstance(reason, socket.gaierror):
-                detail = 'dns_resolution_failed'
-            elif isinstance(reason, ssl.SSLError):
-                detail = 'tls_'+type(reason).__name__
-            elif isinstance(reason, TimeoutError):
-                detail = 'connection_deadline'
-            else:
-                detail = errno.errorcode.get(code,type(reason).__name__)
-            state = "unreachable"
+                break
 
         txt_p, meta_p = self._paths(host)
         txt_p.write_text(body)
