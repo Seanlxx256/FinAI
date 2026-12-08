@@ -318,7 +318,47 @@ def extract_dividend_fields(text: str) -> list[RawExtraction]:
 
     out.extend(_dates_and_currency(text))
     out.extend(_explicit_currency(text))
+    out.extend(_split_adjusted_amount(text))
+    out.extend(_board_approval_date(text))
     return out
+
+
+# "a dividend ... in the amount of $0.25 per share (or $0.125 per share
+# post-split)": the post-split rate is the event amount, and the basis/pre-split
+# rate are fields of their own.
+_SPLIT_ADJUSTED_RX = re.compile(
+    r"amount\s+of\s+(?:US\$|USD\s?|\$)?(?P<pre>\d+(?:\.\d+)?)\s+per\s+share\s*"
+    r"\(\s*or\s+(?:US\$|USD\s?|\$)?(?P<post>\d+(?:\.\d+)?)\s+per\s+share\s+"
+    r"post[-\s]?split\s*\)", re.I)
+_BOARD_APPROVED_RX = re.compile(
+    r"meeting\s+held\s+on\s+(?P<d>" + DATE_FRAG + r")[^.]{0,120}?board\s+of\s+directors\s+"
+    r"(?:approved|declared|authorized)", re.I)
+
+
+def _split_adjusted_amount(text: str) -> list[RawExtraction]:
+    match = _SPLIT_ADJUSTED_RX.search(text or "")
+    if not match:
+        return []
+    pre, post = match.group("pre"), match.group("post")
+    span = (match.start(), match.end())
+    quote = _sentence_around(text, *span)
+    return [
+        RawExtraction("distribution_amount", post, post, quote, span, "split_adjusted_amount_v1"),
+        RawExtraction("amount_basis", "post_split", "post-split", quote, span, "post_split_basis_v1"),
+        RawExtraction("pre_split_amount", pre, pre, quote, span, "pre_split_amount_v1"),
+    ]
+
+
+def _board_approval_date(text: str) -> list[RawExtraction]:
+    match = _BOARD_APPROVED_RX.search(text or "")
+    if not match:
+        return []
+    value = parse_date(match.group("d"))
+    if value is None:
+        return []
+    span = (match.start("d"), match.end("d"))
+    return [RawExtraction("board_approval_date", value.isoformat(), match.group("d"),
+                          _sentence_around(text, *span), span, "board_approval_date_v1")]
 
 
 _SCOPE_NAMED_RX = re.compile(r"\b(?:supplemental|special|additional|extra)\b", re.I)
