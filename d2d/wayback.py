@@ -51,6 +51,24 @@ def lookup(url: str, timestamp: str = "", timeout: float = 20.0):
     return {"url": closest["url"], "timestamp": closest.get("timestamp")}
 
 
+def cdx(prefix: str, limit: int = 40, timeout: float = 25.0):
+    """URLs archived under a prefix (e.g. https://host/2026-09-10*).
+
+    The run knows the task's announcement date, so the issuer's dated article
+    URLs for that day can be looked up directly instead of guessing the slug.
+    """
+    api = ("http://web.archive.org/cdx/search/cdx?url="
+           + urllib.parse.quote(prefix, safe="*/:?=&")
+           + f"&output=json&limit={limit}&collapse=urlkey&filter=statuscode:200")
+    try:
+        rows = json.loads(_get(api, timeout=timeout))
+    except (OSError, ValueError, urllib.error.HTTPError):
+        return []
+    if not isinstance(rows, list) or len(rows) < 2:
+        return []
+    return [row[2] for row in rows[1:] if isinstance(row, list) and len(row) > 2]
+
+
 def html(url: str, timeout: float = 30.0):
     """Return the archived page's raw HTML, for navigation link extraction."""
     try:
