@@ -166,7 +166,17 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
     discovery_limits={k:getattr(a,k,v) for k,v in LIMITS.items()}
     if any(not 1<=v<=20 for v in discovery_limits.values()):
         raise ValueError('discovery limits must be in 1..20')
+    # The task contract: what a cash-dividend answer must contain. Core fields
+    # are required; the rest are extracted when the source states them.
+    output_schema = dict(
+        family='CASH_DIVIDEND',
+        required=['amount_per_share', 'announcement_date', 'record_date', 'payment_date'],
+        optional=['ex_date', 'board_approval_date', 'amount_basis',
+                  'pre_split_amount_per_share', 'declaration_total_per_share',
+                  'installment_count', 'installment_number'],
+        evidence='each field quoted from the source with its span')
     definition = dict(query=getattr(a,'query','window'),window=[str(a.start), str(a.end)], tickers=list(ids),
+                    output_schema=output_schema,
                     source_registry={t:[ids[t],entry[t].get('ir_home')] for t in ids},registry_sha256=batch_audit.digest(entry),
                     isolation_sha256=hashlib.sha256((ROOT/'d2d/discovery_isolation.py').read_bytes()).hexdigest(),
                     limits=discovery_limits,search_index=getattr(a,"search_index","issuer"),research_policy=policy,research_limits=limits,

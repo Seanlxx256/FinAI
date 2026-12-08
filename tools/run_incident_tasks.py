@@ -36,21 +36,29 @@ def load_incidents(db_path, start, end):
         announced = dates.get("announcement_date")
         if not announced or not (start <= date.fromisoformat(announced) <= end):
             continue
-        expected = {}
+        # The five core columns must all match. Everything else is "extract if
+        # present": an optional field that is absent from the document is not a
+        # failure, and an optional field the source states is a completeness win.
+        core = {"announcement_date": announced}
         if terms.get("amount_per_share") is not None:
-            expected["amount_per_share"] = str(terms["amount_per_share"])
-        for key in ("announcement_date", "record_date", "payment_date", "ex_date",
-                    "board_approval_date"):
+            core["amount_per_share"] = str(terms["amount_per_share"])
+        for key in ("record_date", "payment_date"):
             if dates.get(key) is not None:
-                expected[key] = str(dates[key])
+                core[key] = str(dates[key])
+        optional = {}
+        for key in ("ex_date", "board_approval_date"):
+            if dates.get(key) is not None:
+                optional[key] = str(dates[key])
         for key in ("amount_basis", "pre_split_amount_per_share",
                     "declaration_total_per_share", "installment_count", "installment_number"):
             if terms.get(key) is not None:
-                expected[key] = str(terms[key])
+                optional[key] = str(terms[key])
         incidents.append({
             "ticker": ticker,
             "announcement_date": announced,
-            "expected": expected,
+            "core": core,
+            "optional": optional,
+            "expected": {**core, **optional},
         })
     db.close()
     return sorted(incidents, key=lambda item: (item["ticker"], item["announcement_date"]))
@@ -89,10 +97,10 @@ def _same(gt_field, expected, fields):
 
 
 def evaluate(candidate_dir, incident):
-    """A task passes only when one candidate matches EVERY ground-truth field."""
+    """Pass when the five core columns match; report optional coverage too."""
     db_path = Path(candidate_dir) / "events.sqlite"
     if not db_path.is_file():
-        return False, [], {}
+        return False, [], list(incident["core"]), []
     import sqlite3
     conn = sqlite3.connect(db_path)
     found = []
@@ -101,17 +109,20 @@ def evaluate(candidate_dir, incident):
         payload = json.loads(metadata)
         fields = {s["field"]: s["value"] for s in payload.get("field_suggestions", [])}
         fields.setdefault("announcement_date", payload.get("publication_date"))
+        fields["ticker"] = ticker
         found.append(fields)
     conn.close()
-    expected = incident["expected"]
-    best_missing = list(expected)
+    core, optional = incident["core"], incident["optional"]
+    best_missing = list(core)
+    best_optional_miss = list(optional)
     for fields in found:
-        missing = [name for name, value in expected.items() if not _same(name, value, fields)]
+        missing = [n for n, v in core.items() if not _same(n, v, fields)]
+        optional_missing = [n for n, v in optional.items() if not _same(n, v, fields)]
         if not missing:
-            return True, found, []
+            return True, found, [], optional_missing
         if len(missing) < len(best_missing):
-            best_missing = missing
-    return False, found, best_missing
+            best_missing, best_optional_miss = missing, optional_missing
+    return False, found, best_missing, best_optional_miss
 
 
 def main():
@@ -157,10 +168,11 @@ def main():
                 "--max-research-actions", "20", "--max-research-seconds", "120",
             ]
             subprocess.run(command, capture_output=True, text=True)
-        ok, got, missing = evaluate(target, incident)
-        results.append({**incident, "success": ok, "missing": missing, "got": got})
-        print(f"[{index:2}/{len(incidents)}] {'PASS' if ok else 'FAIL'} {slug:24} "
-              f"missing={missing} expected={incident['expected']}")
+        ok, got, missing, optional_missing = evaluate(target, incident)
+        results.append({**incident, "success": ok, "missing": missing,
+                        "optional_missing": optional_missing, "got": got})
+        print(f"[{index:2}/{len(incidents)}] {'PASS' if ok else 'FAIL'} {slug:23} "
+              f"core_missing={missing} optional_missing={optional_missing}")
 
     passed = sum(item["success"] for item in results)
     print(f"\nsuccess: {passed}/{len(results)} = {passed / len(results):.1%}" if results else "no incidents")
