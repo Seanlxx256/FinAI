@@ -155,7 +155,9 @@ def main():
     parser.add_argument("--step-critic", type=int, default=0,
                         help="1 = review every step and record the verdict in the audit trail")
     parser.add_argument("--limit", type=int, default=0,
-                        help="run only the first N incidents")
+                        help="run only N incidents")
+    parser.add_argument("--offset", type=int, default=0,
+                        help="skip the first N incidents")
     parser.add_argument("--llm-planner", type=int, default=0,
                         help="1 = the model chooses every step and records its reasoning")
     parser.add_argument("--skip-run", action="store_true", help="evaluate existing runs only")
@@ -165,6 +167,8 @@ def main():
     if args.only:
         wanted = {t.strip().upper() for t in args.only.split(",")}
         incidents = [i for i in incidents if i["ticker"] in wanted]
+    if args.offset > 0:
+        incidents = incidents[args.offset:]
     if args.limit > 0:
         incidents = incidents[:args.limit]
     print(f"{len(incidents)} incidents")
