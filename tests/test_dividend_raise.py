@@ -28,5 +28,14 @@ class RaisedDividend(unittest.TestCase):
         for phrase in ["Previously, ", "If approved, ", "The board denied that "]:
             with self.subTest(phrase=phrase):
                 self.assertFalse(self.reviews(phrase+self.sentence))
+
+    def test_from_to_increase_selects_the_new_rate(self):
+        text = ("The board of directors declared an increase in the company's quarterly cash dividend "
+                "from $1.73 per share to $1.82 per share, payable on February 16, 2027 "
+                "to shareholders of record as of January 15, 2027.")
+        event, = self.reviews(text)
+        fields = event["field_evidence"]
+        self.assertEqual({k: v["value"] for k, v in fields.items()},
+                         {"amount": "1.82", "pay_date": "2027-02-16", "record_date": "2027-01-15"})
         self.assertFalse(self.reviews(self.sentence.replace("effective with the fourth-quarter dividend", "with a bond coupon")))
         self.assertTrue(self.reviews(self.sentence, "2026-12-10")[0]["grounding_rejections"])

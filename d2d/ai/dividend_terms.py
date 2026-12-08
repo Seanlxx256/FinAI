@@ -32,7 +32,7 @@ _RATE = re.compile(rf"{_NUMBER}(?:\s*\))?\s*{_PER_SHARE}", re.I)
 RAISED_RATE = re.compile(
     r"\b(?:raised|increased)\s+its\s+(?:(?:quarterly|monthly|annual|ordinary|regular|cash)\s+){0,4}"
     rf"dividend\s+by\s+{_NUMBER}\s*%\s+to\s+(?P<cur>{_CURRENCY})\s*(?P<amt>{_NUMBER})\s+{_PER_SHARE}", re.I)
-_OLD_RATE = re.compile(rf"\s+from\s+(?:{_CURRENCY})?\s*{_NUMBER}\s*{_PER_SHARE}", re.I)
+_OLD_RATE = re.compile(rf"\s*from\s+(?:{_CURRENCY})?\s*{_NUMBER}\s*{_PER_SHARE}", re.I)
 _PRIOR_DIVIDEND = re.compile(
     r"\ban\s+(?:increase|decrease)\s+from\s+the\s+(?:prior|previous)\s+"
     r"(?:(?:regular|ordinary|quarterly|monthly|annual|cash)\s+){0,4}dividend\s+of\s+"
@@ -51,17 +51,28 @@ _BOARD_INCREASE_ACT = re.compile(
     r"approved\s+(?:an?\s+)?(?:\d+(?:\.\d+)?%\s+)?increase\s+in\s+"
     r"(?:[\w’'-]+\s+){0,6}(?:cash\s+)?dividend\s*,?\s+(?=to\b)", re.I)
 BOARD_INCREASE_RATE = re.compile(
-    rf"\bto\s+(?P<cur>{_CURRENCY})\s*(?P<amt>{_NUMBER})\s+(?P<per>{_PER_SHARE})", re.I)
+    rf"\s*to\s+(?P<cur>{_CURRENCY})\s*(?P<amt>{_NUMBER})\s+(?P<per>{_PER_SHARE})", re.I)
+# "declared an increase in the ... dividend from $X per share to $Y per share"
+# puts the prior rate first; the new rate is still the "to" value.
+_BOARD_INCREASE_FROM = re.compile(
+    r"\b(?:board(?:\s+of\s+directors)?|directors)\s+(?:(?:has|have)\s+)?"
+    r"(?:approved|declared)\s+(?:an?\s+)?(?:\d+(?:\.\d+)?%\s+)?increase\s+in\s+"
+    r"(?:[\w’'-]+\s+){0,6}(?:cash\s+)?dividend\s*,?\s+(?=from\b)", re.I)
 
 
 def board_increase_terms(text):
     """Select the new rate only when an approval and immediate to/from pair appear."""
-    approval = _BOARD_INCREASE_ACT.search(text)
-    if not approval:
-        return None
-    new = BOARD_INCREASE_RATE.match(text, approval.end())
-    old = _OLD_RATE.match(text, new.end()) if new else None
-    return (approval, new, old) if old else None
+    if approval := _BOARD_INCREASE_ACT.search(text):
+        new = BOARD_INCREASE_RATE.match(text, approval.end())
+        old = _OLD_RATE.match(text, new.end()) if new else None
+        if old:
+            return (approval, new, old)
+    if approval := _BOARD_INCREASE_FROM.search(text):
+        old = _OLD_RATE.match(text, approval.end())
+        new = BOARD_INCREASE_RATE.match(text, old.end()) if old else None
+        if new:
+            return (approval, new, old)
+    return None
 _DUAL_RATE = re.compile(
     r"\bdividends?\s+(?:of\s+|in\s+the\s+amount\s+of\s+)?"
     r"(?P<words>[a-z]+(?:[ -][a-z]+){0,12})\s*"

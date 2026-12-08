@@ -79,6 +79,7 @@ def _strict_amounts(text):
     for match in _WORD_AMOUNT_RX.finditer(text):
         if _written_value(match) == Decimal(match.group("amt")):
             yield match
+    yield from FROM_TO_INCREASE_RX.finditer(text)
     for rx in _learned_patterns().get("amount", []):
         yield from rx.finditer(text)
 
@@ -93,6 +94,14 @@ def _strict_amounts(text):
 # SUPPORTED dates next to a MISSING amount.
 INCREASE_RX = re.compile(
     r"dividend\s+(?:increase\s+)?to\s+(?P<cur>US\$|USD\s?|C\$|CAD\s?|\$)?\s*"
+    r"(?P<amt>\d*\.\d+|\d+(?:\.\d+)?)\s*"
+    r"(?P<per>per\s+(?:common\s+|ordinary\s+)?share)", re.I)
+
+# "declared an increase ... from $1.73 per share to $1.82 per share": the prior
+# rate comes first, the new rate is still the "to" value.
+FROM_TO_INCREASE_RX = re.compile(
+    r"from\s+(?:US\$|USD\s?|C\$|CAD\s?|\$)?\s*\d+(?:\.\d+)?\s*per\s+(?:common\s+|ordinary\s+)?share"
+    r"\s+to\s+(?P<cur>US\$|USD\s?|C\$|CAD\s?|\$)?\s*"
     r"(?P<amt>\d*\.\d+|\d+(?:\.\d+)?)\s*"
     r"(?P<per>per\s+(?:common\s+|ordinary\s+)?share)", re.I)
 
