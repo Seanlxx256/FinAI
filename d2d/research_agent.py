@@ -921,6 +921,16 @@ def _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetc
                        url=candidate.get('url'))
                 candidate = None
         if candidate:
+            # A document that states its own publication date has told us the
+            # announcement date too. Keep that as a field so the record is
+            # complete even when the sentence extractor did not emit it.
+            _suggestions = candidate.get('field_suggestions') or []
+            _published = candidate.get('publication_date')
+            if _published and not any(s.get('field') == 'announcement_date' for s in _suggestions):
+                _suggestions = _suggestions + [{'field': 'announcement_date', 'value': _published,
+                                                'quote': '', 'span': [],
+                                                'extractor': 'publication_date_v2'}]
+                candidate['field_suggestions'] = _suggestions
             # The rules' fields are hints. The model confirms or replaces them,
             # then the grounding veto in semantic_check still applies.
             candidate, review_state = _review_hints(model, row['ticker'], candidate,
