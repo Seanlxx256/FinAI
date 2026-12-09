@@ -202,6 +202,8 @@ def main():
     parser.add_argument("--research-policy", default="agent")
     parser.add_argument("--model", default="auto")
     parser.add_argument("--max-model-calls", type=int, default=40)
+    parser.add_argument("--no-retry", action="store_true",
+                        help="do not re-run a discovery that returned no candidate")
     parser.add_argument("--max-model-tokens", type=int, default=60000)
     parser.add_argument("--only", help="comma-separated tickers to run")
     parser.add_argument("--review-candidates", type=int, default=0,
@@ -318,7 +320,7 @@ def main():
         ok, got, missing, optional_missing = evaluate(target, incident)
         # A discovery round can transiently return no candidate at all (the
         # planner walked a different path); retry once before reporting a miss.
-        if not args.skip_run and not ok and not got:
+        if not args.skip_run and not args.no_retry and not ok and not got:
             print(f"  {slug} returned no candidate, retrying once")
             # The first attempt already created the output directory; a fresh
             # run refuses to reuse it (mkdir exist_ok=False). Clear it first.
