@@ -78,6 +78,25 @@ class OfficialReviewTest(unittest.TestCase):
                                'events': [self.reviewed(event('reg'), '0.27'),
                                           self.reviewed(event('special', amount='0.30', component='special'), '0.30')]}]}
 
+    def test_approved_corroboration_does_not_replace_version_evidence(self):
+        submission = self.signoff()
+        us_review.sign_discovery(self.db, submission, self.cache)
+        duplicate = self.candidate("https://issuer.test/follow-up", "ISSUER")
+        us_review.enqueue_discovery(self.db, {"securities": [{"ticker": "EXM", "candidates": [duplicate]}]})
+        follow_up = next(c for c in us_review.list_candidates(self.db)["candidates"]
+                         if c["url"] == duplicate["url"])
+        submission["submission_id"] = "corroboration"
+        decision = submission["decisions"][0]
+        decision.update(candidate_id=follow_up["id"], mirror_ids=[],
+                        events=[self.reviewed(event("reg", disclosure_kind="report",
+                                                    published_at="2026-11-01T20:00:00Z"), "0.27")])
+        result = us_review.sign_discovery(self.db, submission, self.cache)
+        self.assertEqual(result["official_import"]["versions_added"], 0)
+        self.assertEqual(self.db.execute("SELECT count(*) FROM discovery_disclosure_review").fetchone()[0], 1)
+        self.assertEqual(self.db.execute("SELECT count(*) FROM discovery_signed_event").fetchone()[0], 2)
+        history = us_store.event_history(self.db, "official", "reg")
+        self.assertEqual([r["url"] for r in history["disclosures"]], [self.primary["url"], duplicate["url"]])
+
     def test_unauthorized_signoff_leaves_queue_and_official_feed_unchanged(self):
         self.roster.write_text('[]')
         with self.assertRaisesRegex(ValueError, 'not an enrolled reviewer'):

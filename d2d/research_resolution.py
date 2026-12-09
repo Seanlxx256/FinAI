@@ -92,7 +92,7 @@ def passage_terms(q,lo,proposals):
         v,quote=value
         # Multiple dates/rates in a proposed supporting phrase can make roles interchangeable.
         if (q.count(quote)!=1 or name!='amount' and len(list(date_window(quote)))!=1
-                or name=='amount' and (n!=1 or rates[0]['amt'] not in quote)):
+                or name=='amount' and (n!=1 or len(rates)!=1 or rates[0]['amt'] not in quote)):
             reject.append(name);continue
         obj={'chunk_id':'passage','quote':quote,'value':v};chunks={'passage':{'text':q,'start':lo}};errors=[]
         hit=_check_amount(obj,chunks,errors) if name=='amount' else _check_date(name,obj,chunks,errors)

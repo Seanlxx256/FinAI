@@ -28,7 +28,7 @@ from pathlib import Path
 from collections import OrderedDict
 
 from .model import Outcome, ResearchAttempt, SourceDocument, SourceType
-from .robots import RobotsPolicy
+from .robots import RobotsPolicy, UNREACHABLE_RETRY_SECONDS
 from .textutil import html_to_text
 from .transport import source_opener
 from . import snapshots
@@ -394,7 +394,7 @@ class Fetcher:
             policy = self.robots.report().get(urlsplit(url).netloc, {})
             state = policy.get("state")
             if state in ("denied", "unreachable", "not_a_policy"):
-                delay = 900 if state == "unreachable" else None
+                delay = UNREACHABLE_RETRY_SECONDS if state == "unreachable" else None
                 self.access_batch.hold(self.access_route, url, Outcome.ROBOTS_DISALLOWED, None,
                                        why, seconds=delay, whole_host=True)
             self.recorder.add(step, source_type.value, url, Outcome.ROBOTS_DISALLOWED,

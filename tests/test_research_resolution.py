@@ -127,6 +127,13 @@ class ResolutionTests(unittest.TestCase):
         self.assertEqual(rejected,[]);self.assertEqual(set(scores),set(proposals))
         self.assertTrue(all(v['alignment']=='unique_role_in_selected_quote' for v in scores.values()))
         self.assertEqual(passage_terms(q,0,{'pay_date':['2031-04-26']})[1],['pay_date'])
+    def test_context_rejects_detected_amount_without_supported_rate(self):
+        quote = "A dividend of $1.25 per share."
+        with patch("d2d.ai.dividend_terms.scan_rates", return_value=([], 1, [])):
+            terms, rejected = passage_terms(quote, 0, {"amount": ["1.25", "$1.25 per share"]})
+        self.assertEqual(terms, {})
+        self.assertEqual(rejected, ["amount"])
+
     def test_same_event_disagreement_requires_human(self):
         fields=lambda a:{'amount':{'value':a,'span':[0,1],'quote':a}}
         one=dict(source={'paragraph_id':'p1'},component='regular',fields=fields('1'))

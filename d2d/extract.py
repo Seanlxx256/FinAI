@@ -517,7 +517,7 @@ def mentions_security(text: str, name: str | None, ticker: str) -> bool:
 # as "this page has nothing" -- that permanently skips a productive page.
 # --------------------------------------------------------------------------
 _MONEY_PER_SHARE_RX = re.compile(
-    r"(?:US\$|C\$|\$)\s?\d+\.\d{2,4}\s*(?:per\s+share|a\s+share|/\s*share)", re.I)
+    r"(?:US\$|C\$|\$)\s?\d+\.\d{2,4}\)?\s*(?:per\s+share|a\s+share|/\s*share)", re.I)
 _DIVIDEND_WORD_RX = re.compile(r"\bdividend|\bdistribution\b", re.I)
 
 

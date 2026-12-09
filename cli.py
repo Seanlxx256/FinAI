@@ -1134,6 +1134,8 @@ def cmd_us_dividends(args):
                 result = us_store.reconcile(db, args.vendor, args.official, as_of=args.as_of)
             elif args.action == "status":
                 result = us_store.sync_status(db)
+            elif args.action == "event-history":
+                result = us_store.event_history(db, args.source, args.event, as_of=args.as_of)
             elif args.action == "revision-conflicts":
                 result = us_store.revision_conflicts(db)
             elif args.action == "queue-discovery":
@@ -1521,6 +1523,10 @@ def main():
     purge.add_argument("--audit-cache",type=Path,action="append",default=[],help="locate expired URL and version copies")
     purge.add_argument("--audit-parsed",type=Path,action="append",default=[],help="also locate current-parser artifacts")
     actions.add_parser("status", help="show committed feed cursors and last successful import")
+    action = actions.add_parser("event-history", help="list disclosures, versions and conflicts for one official event")
+    action.add_argument("--source", required=True)
+    action.add_argument("--event", required=True)
+    action.add_argument("--as-of", help="ISO timestamp with timezone")
     actions.add_parser("revision-conflicts", help="list revisions held for review")
     actions.add_parser("queue-discovery", help="enqueue official disclosure candidates").add_argument("report", type=Path)
     actions.add_parser("review-candidates", help="list pending or signed discovery candidates").add_argument("--all", action="store_true")

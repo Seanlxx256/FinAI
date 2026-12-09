@@ -45,8 +45,8 @@ policy and stays allowed. The same classification runs when a cached body is
 loaded, so caches written before this fix are corrected without a refetch.
 """
 
-import json
 import errno
+import json
 import re
 import socket
 import ssl
@@ -54,6 +54,7 @@ import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
+from http.client import IncompleteRead
 from pathlib import Path
 from urllib.parse import urlsplit
 from urllib.robotparser import RobotFileParser
@@ -63,6 +64,8 @@ from .transport import PublicAddressUnavailable
 # would add a request per host per run for no benefit; a week is a reasonable
 # freshness window and is recorded so a reader can see when it was last checked.
 MAX_AGE_HOURS = 24.0 * 7
+UNREACHABLE_RETRY_SECONDS = 15 * 60
+_TRANSIENT_BACKOFF = (1.0, 2.0)
 
 # Clear HTML markup. A robots.txt comment uses '#', never an HTML tag, so any of
 # these near the top of the body means we were served a page, not a policy.
@@ -109,6 +112,7 @@ class RobotsPolicy:
         self._state: dict[str, str] = {}
         self._detail: dict[str, str] = {}
         self._delay: dict[str, float | None] = {}
+        self._retry_at: dict[str, float] = {}
 
     def _paths(self, host: str) -> tuple[Path, Path]:
         safe = host.replace(":", "_")
@@ -119,10 +123,12 @@ class RobotsPolicy:
         if txt_p.exists() and meta_p.exists():
             try:
                 meta = json.loads(meta_p.read_text())
-                age = (time.time() - datetime.fromisoformat(
-                    meta["fetched_at"]).timestamp()) / 3600
-                retry_hours = min(self.max_age_hours, 0.25) if meta.get("state") == "unreachable" else self.max_age_hours
-                if age <= retry_hours:
+                fetched_at = datetime.fromisoformat(meta["fetched_at"]).timestamp()
+                age = time.time() - fetched_at
+                max_age = self.max_age_hours * 3600
+                if meta.get("state") == "unreachable":
+                    max_age = min(max_age, UNREACHABLE_RETRY_SECONDS)
+                if age < max_age:
                     body = txt_p.read_text()
                     state = meta.get("state", "parsed")
                     # Re-classify on load: caches written before the soft-404
@@ -132,13 +138,18 @@ class RobotsPolicy:
                             body, meta.get("content_type")):
                         state = "not_a_policy"
                     self._detail[host] = meta.get("detail", "")
-                    self._apply(host, body, state)
+                    self._apply(host, body, state, fetched_at=fetched_at)
                     return
             except (OSError, json.JSONDecodeError, KeyError, ValueError):
                 pass
         self._refresh(host)
 
-    def _apply(self, host: str, body: str, state: str) -> None:
+    def _apply(self, host: str, body: str, state: str, *, fetched_at: float | None = None) -> None:
+        if state == "unreachable":
+            start = fetched_at if fetched_at is not None else time.time()
+            self._retry_at[host] = start + min(self.max_age_hours * 3600, UNREACHABLE_RETRY_SECONDS)
+        else:
+            self._retry_at.pop(host, None)
         rp = RobotFileParser()
         rp.parse(body.splitlines())
         self._parsers[host] = rp
@@ -152,49 +163,53 @@ class RobotsPolicy:
         url = f"https://{host}/robots.txt"
         req = urllib.request.Request(url, headers={"User-Agent": self.user_agent,
                                                    "Accept-Encoding": "identity"})
-        body, state = "", "unreachable"
-        detail = ""
-        content_type = None
-        try:
-            open_url = self.opener or urllib.request.urlopen
-            with open_url(req, timeout=self.timeout) as resp:
-                body = resp.read(262144).decode("utf-8", "replace")
-                content_type = resp.headers.get("Content-Type")
-                state = "parsed" if looks_like_policy(body, content_type) \
-                    else "not_a_policy"
-        except urllib.error.HTTPError as e:
-            e.close()
-            detail = f"http_{e.code}"
-            if e.code in (401, 403):
-                state = "denied"
-            elif e.code in (404, 410):
-                state = "absent"
-            else:
-                state = "unreachable"
-        except (OSError, TimeoutError, ValueError) as exc:
-            reason = getattr(exc, 'reason', exc)
-            code = getattr(reason, 'errno', None)
-            if isinstance(reason, PublicAddressUnavailable):
-                detail = 'public_address_unavailable'
-            elif isinstance(reason, socket.gaierror):
-                detail = 'dns_resolution_failed'
-            elif isinstance(reason, ssl.SSLError):
-                detail = 'tls_'+type(reason).__name__
-            elif isinstance(reason, TimeoutError):
-                detail = 'connection_deadline'
-            else:
-                detail = errno.errorcode.get(code,type(reason).__name__)
-            state = "unreachable"
+        attempts = []
+        open_url = self.opener or urllib.request.urlopen
+        for delay in (*_TRANSIENT_BACKOFF, None):
+            body, state, detail, content_type = "", "unreachable", "", None
+            retry = False
+            try:
+                with open_url(req, timeout=self.timeout) as resp:
+                    body = resp.read(262144).decode("utf-8", "replace")
+                    content_type = resp.headers.get("Content-Type")
+                    state = "parsed" if looks_like_policy(body, content_type) else "not_a_policy"
+            except urllib.error.HTTPError as exc:
+                exc.close()
+                detail = f"http_{exc.code}"
+                if exc.code in (401, 403):
+                    state = "denied"
+                elif exc.code in (404, 410):
+                    state = "absent"
+            except (OSError, ValueError, IncompleteRead) as exc:
+                reason = getattr(exc, "reason", exc)
+                code = getattr(reason, "errno", None)
+                retry = isinstance(reason, (ssl.SSLEOFError, TimeoutError, ConnectionError, IncompleteRead))
+                if isinstance(reason, PublicAddressUnavailable):
+                    detail = "public_address_unavailable"
+                elif isinstance(reason, socket.gaierror):
+                    detail = "dns_resolution_failed"
+                    retry = code == socket.EAI_AGAIN
+                elif isinstance(reason, ssl.SSLError):
+                    detail = "tls_" + type(reason).__name__
+                elif isinstance(reason, TimeoutError):
+                    detail = "connection_deadline"
+                else:
+                    detail = errno.errorcode.get(code, type(reason).__name__)
+            attempts.append({"state": state, "detail": detail})
+            if not retry or delay is None:
+                break
+            time.sleep(delay)
 
+        fetched_at = time.time()
         txt_p, meta_p = self._paths(host)
         txt_p.write_text(body)
         meta_p.write_text(json.dumps(
             {"host": host, "url": url, "state": state,
-             "content_type": content_type, "detail": detail,
-             "fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds")},
+             "content_type": content_type, "detail": detail, "attempts": attempts,
+             "fetched_at": datetime.fromtimestamp(fetched_at, timezone.utc).isoformat(timespec="seconds")},
             indent=2))
         self._detail[host] = detail
-        self._apply(host, body, state)
+        self._apply(host, body, state, fetched_at=fetched_at)
 
     def advertised_sitemaps(self, url):
         """Use only the policy already inspected by a previous approved request."""
@@ -208,7 +223,7 @@ class RobotsPolicy:
         host = urlsplit(url).netloc
         if not host:
             return False, "no host in url"
-        if host not in self._state:
+        if host not in self._state or time.time() >= self._retry_at.get(host, float("inf")):
             self._load(host)
         state = self._state.get(host, "unreachable")
         if state == "denied":
@@ -228,7 +243,7 @@ class RobotsPolicy:
 
     def crawl_delay(self, url: str) -> float | None:
         host = urlsplit(url).netloc
-        if host not in self._state:
+        if host not in self._state or time.time() >= self._retry_at.get(host, float("inf")):
             self._load(host)
         return self._delay.get(host)
 
