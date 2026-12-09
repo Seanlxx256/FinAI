@@ -427,6 +427,27 @@ def _links(fetcher, entry, start, end, limit, *, max_pages=3, approved_live=Fals
     if _history:
         _history_set = {rank for rank, _ in _history}
         ranked = _history + [(rank, label) for rank, label in ranked if rank not in _history_set]
+    # A newsroom index is usually a JS app, so no article links can be parsed
+    # from it (BMY). Ask the archive index for captures on the newsroom hosts
+    # we actually reached and keep the ones from the announcement month.
+    if announcement:
+        from .wayback import cdx as _cdx
+        import os as _os3
+        _live = _os3.environ.get("CA_EVIDENCE_CDX") == "1"
+        _month = str(announcement)[:7]
+        _newsroom_hosts = {
+            urlsplit(u).netloc for u in list(visited) + list(navigation) + list(same_host)
+            if "/news" in urlsplit(u).path.lower() and urlsplit(u).netloc != urlsplit(home).netloc
+        }
+        for _nh in list(_newsroom_hosts)[:3]:
+            try:
+                for _u in _cdx(f"https://{_nh}/news*", limit=200, cache_only=not _live) or []:
+                    if _month not in _u or _u in links or _u in visited:
+                        continue
+                    links[_u] = ((True, -25, 0, _u), "archived newsroom capture")
+            except Exception:
+                pass
+
     if not ranked:
         if not ranked_urls:
             result["zero_links_reason"] = "no_ranked_disclosure_links"
