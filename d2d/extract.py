@@ -163,7 +163,8 @@ PAY_RX = re.compile(r"(?:payable|paid)\s+"
                      r"(?:in\s+(?:cash|U\.?S\.?\s+dollars?|dollars?|USD)\s+)?"
                      r"(?:(?:on|before)(?:\s+or\s+(?:about|before|approximately|thereabouts?))?\s+"
                      r"|to\s+shareholders\s+on\s+)?(?P<d>" + DATE_FRAG + r")", re.I)
-PAY_RX2 = re.compile(r"payment\s+date\s+(?:of\s+|is\s+|will\s+be\s+)?(?P<d>" + DATE_FRAG + r")", re.I)
+PAY_RX2 = re.compile(r"payment\s+date\s*[:：]?\s*(?:of\s+|is\s+|will\s+be\s+)?(?P<d>"
+                       + DATE_FRAG + r")", re.I)
 # "will pay its quarterly dividend of $X per share on DATE" (NVDA).
 PAY_RX3 = re.compile(r"\bpay\b.{0,120}?\bon\s+(?P<d>" + DATE_FRAG + r")", re.I)
 
@@ -176,7 +177,8 @@ RECORD_RX = re.compile(
     r"(?:for\s+each\s+of\s+[^.;]{0,90}?\s+)?"
     r"(?:as\s+of\s+|at\s+|on\s+)?(?:the\s+close\s+of\s+business\s*(?:\([^)]{0,80}\))?\s*(?:on\s+|of\s+)?)?"
     r"(?P<d>" + DATE_FRAG + r")", re.I)
-RECORD_RX2 = re.compile(r"record\s+date\s+(?:of\s+|is\s+|will\s+be\s+)?(?P<d>" + DATE_FRAG + r")", re.I)
+RECORD_RX2 = re.compile(r"record\s+date\s*[:：]?\s*(?:of\s+|is\s+|will\s+be\s+)?(?P<d>"
+                          + DATE_FRAG + r")", re.I)
 
 TRANSFER_RECORD_RX = re.compile(
     r"holders of (?:common (?:stock|shares)|ordinary shares) as shown on the transfer records "
