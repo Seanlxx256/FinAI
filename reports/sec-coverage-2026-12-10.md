@@ -98,3 +98,16 @@ SCHW、MAR、BKR、LOW-08（金额/日期分散在不同 exhibit/filing）
 2) 对每个链接 `_archived_document(link, start, end)`，正文跑 `_installment_candidates`
 3) 结果并入 candidates，走现有合并/评估
 4) 10 笔例外单票验收 → 全 40
+
+## 第 59-62 轮：Wayback/IR 回退的完整诊断（距打通只差一步）
+已修复：
+1) cdx(cache_only=True) 从不访问远端 → 改为 runner 注入 CA_EVIDENCE_CDX=1 时实时查询
+2) CDX 不支持前置通配符 → 改为前缀查询 news* + 按公告月份过滤
+实测数据（BMY）：
+- ir.archive_pages = https://news.bms.com/news/default.aspx → 回退已走到 newsroom ✅
+- 但 ir.candidate_links = 0 → news.bms.com 的 news 索引是 JS 页面，静态解析拿不到文章链接
+- ir.cdx_urls = [] → 因为 CDX 前缀查询发生在 archive 循环之前，此时还不知道 newsroom 主机
+最后一步（下一步实现）：
+→ 在 archive 循环结束后，用 isinstance 收集到的 newsroom 主机再跑一次 CDX 前缀查询，
+   把命中的月份内 URL 追加进 links/ranked_urls
+预期：BMY/MCD 等 IR-only 例外票可解，天花板 36-38/40
