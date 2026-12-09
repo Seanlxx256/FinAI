@@ -86,3 +86,20 @@ SCHW 实测证据：
 下一步：
 1. 在 run_independent_discovery._work 研究结束后，用全部已捕获文档重建候选并重新 publish
 2. 这样 AXP/SCHW/WFC 这类"日期在后续文档里"的票可自动补齐
+
+## 第 13-15 轮结论（2026-12-10 00:00）：动作空间是最后的墙
+实测（max-docs 8→12 无效）：
+- AXP: 3 候选(amount 0.95 全对)，agent 动作 = 0
+- WFC: 2 候选(amount 0.50)，动作 = 1
+- SCHW: 1 候选(amount 0.32)，动作 = 2
+agent 在 research 阶段几乎不动，因为菜单里没有"读该 CIK 窗口内未读文档"这个动作。
+investigate 因此 stop='idle'，字段永远补不齐。
+
+### 需要实现（下一优先，动作空间扩充）
+1. `run_independent_discovery` 把 coverage['filings'] 里的每个未读文档 URL 传进 investigate
+2. `research_agent._work` 的 menu 增加 `read_sec_document` 选项（source_type=REGULATOR，用已有 sec_fetcher）
+3. planner 指令里说明：缺 record/pay 时优先读同一 filing 的其他 exhibit
+4. 验收：AXP/SCHW/WFC 三笔应能补齐日期
+
+### 天花板
+SEC 覆盖 31/40；当前 26/40。剩 5 笔可攻 + 5 笔 SEC 例外(MCD/META/BMY/USB/VTR)。
