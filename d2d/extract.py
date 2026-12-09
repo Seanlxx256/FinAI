@@ -140,6 +140,8 @@ PAY_RX = re.compile(r"(?:payable|paid)\s+"
                      r"(?:(?:on|before)(?:\s+or\s+(?:about|before|approximately|thereabouts?))?\s+"
                      r"|to\s+shareholders\s+on\s+)?(?P<d>" + DATE_FRAG + r")", re.I)
 PAY_RX2 = re.compile(r"payment\s+date\s+(?:of\s+|is\s+|will\s+be\s+)?(?P<d>" + DATE_FRAG + r")", re.I)
+# "will pay its quarterly dividend of $X per share on DATE" (NVDA).
+PAY_RX3 = re.compile(r"\bpay\b.{0,120}?\bon\s+(?P<d>" + DATE_FRAG + r")", re.I)
 
 RECORD_RX = re.compile(
     r"(?:share\s?holders|stock\s?holders|share\s?owners|holders|owners)\s+of\s+record\s+"
