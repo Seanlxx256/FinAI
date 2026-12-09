@@ -23,6 +23,14 @@ AMOUNT_RX = re.compile(
     r"(?P<amt>\d*\.\d+|\d+(?:\.\d+)?)"
     r"\s*(?P<per>per\s+(?:common\s+|ordinary\s+)?share)", re.I)
 
+# Table cell rows put the security class between the words and the rate:
+# BKR "Cash dividend per Class A common stock $ 0.23 a share". The rate still
+# follows a dividend phrase and is followed by "a/per share", so this stays
+# anchored even though the class name sits in between.
+DIVIDEND_SHARE_AMOUNT_RX = re.compile(
+    r"dividend[^.\n]{0,90}?(?P<cur>US\$|C\$|\$)\s?(?P<amt>\d+\.\d{2,4})"
+    r"\s+(?:a|per)\s+share", re.I)
+
 # An explicit per-share rate can precede the dividend noun.
 PREPOSED_DIVIDEND_AMOUNT_RX = re.compile(
     r"(?<![\w.])(?P<cur>US\$|USD|C\$|CAD|EUR|€|\$)\s*"
@@ -83,6 +91,7 @@ def _learned_patterns():
 
 def _strict_amounts(text):
     yield from AMOUNT_RX.finditer(text)
+    yield from DIVIDEND_SHARE_AMOUNT_RX.finditer(text)
     yield from PREPOSED_DIVIDEND_AMOUNT_RX.finditer(text)
     for match in _WORD_AMOUNT_RX.finditer(text):
         if _written_value(match) == Decimal(match.group("amt")):
