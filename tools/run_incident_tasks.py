@@ -262,10 +262,15 @@ def main():
                 "--max-model-calls", str(args.max_model_calls),
                 "--max-model-tokens", str(args.max_model_tokens),
                 "--web-search", "off",
-                "--max-filings", "6", "--max-docs", "3",
-                "--max-research-actions", "20", "--max-research-seconds", "120",
-                "--research-rounds", "1",
-                "--max-research-plans", "20",
+                # Correctness first: read the filing inventory until the five
+                # fields are resolved rather than capping the work. A quarter's
+                # CIK can publish 20+ filings and the dividend note may sit in a
+                # 10-Q after an untagged 8-K, so the old 6/3/1-round caps are
+                # deliberately gone.
+                "--max-filings", "20", "--max-docs", "8",
+                "--max-research-actions", "40", "--max-research-seconds", "600",
+                "--research-rounds", "3",
+                "--max-research-plans", "60",
                 "--announcement-date", incident["announcement_date"],
                 "--review-candidates", str(args.review_candidates),
                 "--step-critic", str(args.step_critic),
