@@ -233,6 +233,10 @@ def main():
         # planner walked a different path); retry once before reporting a miss.
         if not args.skip_run and not ok and not got:
             print(f"  {slug} returned no candidate, retrying once")
+            # The first attempt already created the output directory; a fresh
+            # run refuses to reuse it (mkdir exist_ok=False). Clear it first.
+            import shutil as _shutil
+            _shutil.rmtree(target, ignore_errors=True)
             _run(command, slug)
             ok, got, missing, optional_missing = evaluate(target, incident)
         results.append({**incident, "success": ok, "missing": missing,
