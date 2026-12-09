@@ -276,9 +276,18 @@ def _links(fetcher, entry, start, end, limit, *, max_pages=3, approved_live=Fals
                 if isinstance(_markup, str) and _markup:
                     from .research_tools import linked_news_sites
                     for _news_host in list(linked_news_sites(_markup, home))[:4]:
-                        for _pattern in (f"https://{_news_host}/*{announcement}*",
-                                         f"https://{_news_host}/*{str(announcement)[:7]}*"):
-                            _more = cdx(_pattern, limit=20, cache_only=not _live_cdx)
+                        # CDX only matches prefixes, so a leading wildcard
+                        # ("*2026-09-16*") yields nothing; list the newsroom
+                        # prefix and keep the captures from the announcement month.
+                        for _pattern in (f"https://{_news_host}/news*",
+                                         f"https://{_news_host}/*"):
+                            _more = cdx(_pattern, limit=200, cache_only=not _live_cdx)
+                            _month = str(announcement)[:7]
+                            _monthly = [u for u in _more if _month in u] if _more else []
+                            if _monthly:
+                                _more = _monthly
+                            elif _more:
+                                _more = []
                             if _more:
                                 _found = list(_found) + list(_more)
                                 break
