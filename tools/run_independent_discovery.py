@@ -167,7 +167,7 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
             'review_candidates':int(getattr(a,'review_candidates',0) or 0),
             'step_critic':int(getattr(a,'step_critic',0) or 0),
             'llm_planner':int(getattr(a,'llm_planner',0) or 0)}
-    if not (0<=actions<=20 and 0<=limits['max_plans']<=20 and 0<limits['max_seconds']<=300):
+    if not (0<=actions<=200 and 0<=limits['max_plans']<=200 and 0<limits['max_seconds']<=3600):
         raise ValueError('research limits exceed the supported bounds')
     discovery_limits={k:getattr(a,k,v) for k,v in LIMITS.items()}
     if any(not 1<=v<=20 for v in discovery_limits.values()):
