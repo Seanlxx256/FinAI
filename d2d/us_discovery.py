@@ -813,10 +813,19 @@ def discover(fetcher, tickers, start, end, *, announcement=None, issuer_registry
                         _sugg.append({"field": "currency", "value": str(_pick["currency"]),
                                       "quote": _quote, "span": [],
                                       "extractor": "xbrl_companyconcept_v1"})
+                    # The fact names the filing that tagged the dividend. Carrying
+                    # it forward lets a later step read that exact filing for the
+                    # record/payment dates without any full-text search.
+                    _accn = str(_pick.get("accn") or "").replace("-", "")
                     for _cand in candidates:
                         if not any(f.get("field") == "distribution_amount"
                                    for f in _cand.get("field_suggestions", [])):
                             _cand.setdefault("field_suggestions", []).extend(_sugg)
+                            if _accn:
+                                _cand["xbrl_filing"] = {
+                                    "accn": _accn, "form": _pick.get("form"),
+                                    "filed": _pick.get("filed"),
+                                    "start": _pick.get("start"), "end": _pick.get("end")}
 
         rows = fetcher.recorder.attempts[ticker_attempt_start:]
         reports.append({"ticker": ticker, "sec": coverage, "ir": ir, "candidates": candidates,
