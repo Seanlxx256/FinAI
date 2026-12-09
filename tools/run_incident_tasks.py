@@ -240,8 +240,25 @@ def main():
             print(f"  {slug} runner exited {returncode}: "
                   f"{(stderr or stdout or '').strip()[-500:]}")
 
+    def _head():
+        """The commit the batch is measuring. A mid-run change makes the score
+        unattributable, so every incident re-checks it instead of trusting the
+        operator to freeze the tree."""
+        import subprocess as _sub
+        try:
+            return _sub.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True,
+                            text=True, timeout=10).stdout.strip()
+        except Exception:
+            return ""
+
+    start_head = _head()
     results = []
     for index, incident in enumerate(incidents, 1):
+        if start_head and _head() != start_head:
+            print(f"ABORT: HEAD moved from {start_head[:10]} during the batch; "
+                  "this run is not a single-tree measurement. Re-run on a frozen tree "
+                  "or a dedicated git worktree.")
+            break
         slug = f"{incident['ticker']}-{incident['announcement_date']}"
         target = args.out / slug
         if not args.skip_run:
