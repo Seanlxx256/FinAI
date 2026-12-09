@@ -430,6 +430,7 @@ def _dates_and_currency(text: str) -> list[RawExtraction]:
     out: list[RawExtraction] = []
     for rx, name, tag in ((PAY_RX, "pay_date", "pay_payable_v1"),
                           (PAY_RX2, "pay_date", "pay_paymentdate_v1"),
+                          (PAY_RX3, "pay_date", "pay_on_v1"),
                           (RECORD_RX, "record_date", "record_holders_v1"),
                           (RECORD_RX2, "record_date", "record_recorddate_v1"),
                           (TRANSFER_RECORD_RX, "record_date", "transfer_record_date_v1"),
