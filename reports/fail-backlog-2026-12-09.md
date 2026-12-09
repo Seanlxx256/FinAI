@@ -68,3 +68,9 @@ AXP, BKR, BMY, DOV, JNJ → robots/内容 403。
 
 当前状态：us_discovery.py 已回滚到已提交版本（628596f），636 测试全绿。
 下一步（下轮首选）：按上述 1→2→3 重新接线并逐笔验证 LOW-11-13。
+
+## 06016b9 验证结果（2026-12-09 21:10）
+`--only MCD,MAR,JNJ` → 0/3 PASS。
+- 假定 XBRL accn → `sec.filing_documents(cik, {"accessionNumber": accn})` 能取到正文
+- 实测未改善：需确认 (a) `_pick` 是否为 None（as_of/band），(b) 该最小 filing dict 是否被 filing_documents 接受
+- 下一步：把 `_pick`、`_accn`、新增文档数写入 manifest 的 sec coverage，逐项确认后再调
