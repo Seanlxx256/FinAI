@@ -89,7 +89,10 @@ def _pinned_pair(directory, url, sha, *, supplied_raw=None):
     return raw, meta, base.with_suffix(".body")
 
 
-def pinned_pair(directory, url, sha, *, supplied_raw=None, recover_immutable=False):
+def pinned_pair(directory, url, sha, *, supplied_raw=None, recover_immutable=True):
+    # Recovery is the default: a digest mismatch used to abort the whole
+    # incident, which then looked like an access failure in the report.
+    # Searching the immutable copy on disk is strictly better than crashing.
     """Verify the requested pair. A formal reader can recover the exact immutable pair on disk."""
     try:
         return _pinned_pair(directory, url, sha, supplied_raw=supplied_raw)
