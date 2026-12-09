@@ -1,0 +1,613 @@
+{
+  "audit": {
+    "entries": [
+      {
+        "action": "batch_initialized",
+        "actor": "rule",
+        "at": "2026-12-08T09:58:18.403090+00:00",
+        "config_sha256": "3ef8fd141a50d084d33af49e68c3365b87cfc093fee66c24d635b672b9328025",
+        "entry_hash": "0983ea5f45f1185eea01c0ef692dd3b7e2b2d8e728a73920461905422d52b335",
+        "manifest_seed_count": 1,
+        "network_allowed": true,
+        "previous_hash": "",
+        "real_model_allowed": true,
+        "seeds_sha256": "d2580d66b8f4143d4dc1cf6f2f95be1d6e8cf0678e3effb1a3a1a912ecc6f398",
+        "seq": 1,
+        "universe": [
+          "LOW"
+        ],
+        "versions": [
+          "us-batch-6",
+          "content-parse-3",
+          "chunk-select-3",
+          "ai-reference-prompt-6",
+          "ai-reference-1"
+        ]
+      },
+      {
+        "action": "slice_started",
+        "actor": "scheduler",
+        "at": "2026-12-08T09:58:18.414542+00:00",
+        "entry_hash": "e5175cc50bad596513cebd10fba41da7a8c2811c15879d71db5ed236498c6abf",
+        "max_jobs": 13,
+        "max_model_calls": 6,
+        "max_model_tokens": 48000,
+        "max_seconds": 300,
+        "previous_hash": "0983ea5f45f1185eea01c0ef692dd3b7e2b2d8e728a73920461905422d52b335",
+        "retry_snapshots": false,
+        "seq": 2
+      },
+      {
+        "action": "discovery_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T09:58:18.424455+00:00",
+        "attempts": [
+          {
+            "detail": "",
+            "elapsed_ms": 2154,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 1,
+            "source_type": "REGULATOR",
+            "step": "sec_submissions",
+            "url": "https://data.sec.gov/submissions/CIK0000060667.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 3981,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 2,
+            "source_type": "ISSUER",
+            "step": "official_ir_home",
+            "url": "https://corporate.lowes.com/investors/news-events/financial-press-releases"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 2547,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 3,
+            "source_type": "ISSUER",
+            "step": "official_ir_archive_page",
+            "url": "https://corporate.lowes.com/investors/news-events/financial-press-releases?page=1"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 3113,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 4,
+            "source_type": "ISSUER",
+            "step": "official_ir_announcement",
+            "url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-announces-increase-quarterly-cash-dividend-125-share-05-29-26"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 2967,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 5,
+            "source_type": "ISSUER",
+            "step": "official_ir_announcement",
+            "url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-declares-cash-dividend"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 2751,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 6,
+            "source_type": "ISSUER",
+            "step": "official_ir_announcement",
+            "url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-declares-cash-dividend-03-19-26"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 3052,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 7,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://corporate.lowes.com/newsroom/press-releases"
+          }
+        ],
+        "candidate_links": [
+          {
+            "digest": "b491636eac9c37a92068292e8e117ca42c8ca6ba125bc03722ab24753338cb2c",
+            "new_occurrence": true,
+            "url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-declares-cash-dividend"
+          }
+        ],
+        "entry_hash": "09cfd11d4c713a602a97ed52da7ce836f58522b06ee04851ac9caa2b62eeaf76",
+        "previous_hash": "e5175cc50bad596513cebd10fba41da7a8c2811c15879d71db5ed236498c6abf",
+        "rejected": [],
+        "seq": 3,
+        "summary": {
+          "attempt_counts": {
+            "OK": 7
+          },
+          "candidate_links": 1,
+          "coverage_gaps": [
+            "ir_snapshot_or_budget_gap"
+          ],
+          "discovery_outcome": "candidate_found",
+          "documents_available": 1,
+          "ir": {
+            "archive_pages": [
+              {
+                "sha256": "26e27ecba43dcc061a791ce58ec9cbcde806cc563d1347ff9289ba7e0244fb37",
+                "url": "https://corporate.lowes.com/investors/news-events/financial-press-releases"
+              },
+              {
+                "sha256": "02553b756bf859b14b47d5bf710cf07c114a7d5330418a6ba38264a27cc88ad7",
+                "url": "https://corporate.lowes.com/investors/news-events/financial-press-releases?page=1"
+              }
+            ],
+            "archive_stop": "page_budget",
+            "budget_limited": true,
+            "candidate_links": 50,
+            "complete": false,
+            "dated_articles": [
+              {
+                "basis": "publisher dateline",
+                "in_window": false,
+                "published": "2026-05-29",
+                "sha256": "b6a8eed78a02b70861a2f9851cf814436d43177956c8569d14508d3125c1832f",
+                "url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-announces-increase-quarterly-cash-dividend-125-share-05-29-26"
+              },
+              {
+                "basis": "publisher dateline",
+                "in_window": true,
+                "published": "2026-11-13",
+                "sha256": "b491636eac9c37a92068292e8e117ca42c8ca6ba125bc03722ab24753338cb2c",
+                "url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-declares-cash-dividend"
+              },
+              {
+                "basis": "publisher dateline",
+                "in_window": false,
+                "published": "2026-03-19",
+                "sha256": "5fea844f9b6825285ef827055e5c1a4da75f95374b5526bdaed0893a22029162",
+                "url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-declares-cash-dividend-03-19-26"
+              }
+            ],
+            "links_attempted": 3,
+            "next_page": "https://corporate.lowes.com/investors/news-events/financial-press-releases?page=2",
+            "ranked_links": 54,
+            "same_host_links": 52,
+            "scope": "configured issuer archive and same-host articles",
+            "status": "examined"
+          },
+          "origin": "manifest",
+          "rejected_links": 0,
+          "research_agent": {
+            "actions": 3,
+            "actions_by_type": {
+              "navigate": 3
+            },
+            "added_candidates": 0,
+            "audit_head": "57feb83779de5d1336907c9f733788b2f875f3e088d690f4313900fd9d770ed5",
+            "authority": "research_only",
+            "case_id": "e7787de7797e0676f04e874de254fd738bdcad987fa04398d3438057d9351da9",
+            "continuation": {
+              "blocked_hosts": [
+                "corporate.lowes.com"
+              ],
+              "frontier": [],
+              "state": "waiting_sources"
+            },
+            "coverage_complete": false,
+            "initial_candidates": 1,
+            "model_selections": 1,
+            "planner_calls": 1,
+            "planner_reported_tokens": {
+              "input": 890,
+              "output": 6
+            },
+            "remaining_evidence_need": {
+              "action": "resolve_unbound_event",
+              "document": "b491636eac9c37a92068292e8e117ca42c8ca6ba125bc03722ab24753338cb2c",
+              "event_key": "b491636eac9c37a92068292e8e117ca42c8ca6ba125bc03722ab24753338cb2c",
+              "missing": [
+                "distribution_amount",
+                "currency",
+                "record_date",
+                "pay_date"
+              ],
+              "published": "2026-11-13"
+            },
+            "rounds": 1,
+            "stop": "no_new_permitted_leads"
+          },
+          "review_leads": [],
+          "sec": {
+            "archive_page_gaps": [],
+            "archive_page_limit_reached": false,
+            "archive_pages_selected": 0,
+            "budget_limited": false,
+            "cik": "60667",
+            "complete": false,
+            "filings_attempted": 0,
+            "identity_sha256": "1e8596e9470b31b2fa27774f4363f65a605e964af536a1f9de04657a285597d6",
+            "identity_source": "registered_cohort",
+            "matching_filings": 0,
+            "max_documents_per_filing": 2,
+            "older_index_not_examined": true,
+            "recent_list_oldest": "2016-05-31",
+            "retrieval": {
+              "document_access_failures": {},
+              "documents_read": 0,
+              "filing_indexes_read": 0,
+              "filing_indexes_unavailable": 0,
+              "unselected_filings": 0
+            },
+            "scope": "EDGAR recent current reports and selected exhibits",
+            "start_precedes_recent": false,
+            "status": "examined"
+          },
+          "ticker": "LOW"
+        },
+        "ticker": "LOW"
+      },
+      {
+        "action": "document_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T09:58:18.725886+00:00",
+        "decision": "no_rule_event",
+        "digest": "b491636eac9c37a92068292e8e117ca42c8ca6ba125bc03722ab24753338cb2c",
+        "entry_hash": "bb329309686e6ad7ad6cb5c21049ee19969598b79bbd7dfc189b69e178642189",
+        "model_enqueued": true,
+        "previous_hash": "09cfd11d4c713a602a97ed52da7ce836f58522b06ee04851ac9caa2b62eeaf76",
+        "result_sha256": "931a9f6f58654056940202783f341c2d9b6ff5a38c1b246a6025d61b077fab04",
+        "seq": 4,
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "b491636eac9c37a92068292e8e117ca42c8ca6ba125bc03722ab24753338cb2c",
+            "outcome": "selected",
+            "url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-declares-cash-dividend"
+          }
+        ]
+      },
+      {
+        "action": "model_reserved",
+        "actor": "scheduler",
+        "at": "2026-12-08T09:58:18.730028+00:00",
+        "charge": 2905,
+        "digest": "b491636eac9c37a92068292e8e117ca42c8ca6ba125bc03722ab24753338cb2c",
+        "entry_hash": "cfe79c9774c1b08dd524759c6d059802faa178098198234c6478d1d54fd1c411",
+        "estimated_input": 2393,
+        "output_limit": 512,
+        "previous_hash": "bb329309686e6ad7ad6cb5c21049ee19969598b79bbd7dfc189b69e178642189",
+        "prompt_sha256": "3cf30ed3202e3039f9ecd46310d2e1f18abc3c32cbf8f784b09e5a11b1f84d3f",
+        "provider": "qwen4-max",
+        "seq": 5
+      },
+      {
+        "action": "model_recorded",
+        "actor": "live_model",
+        "at": "2026-12-08T09:58:22.721259+00:00",
+        "digest": "b491636eac9c37a92068292e8e117ca42c8ca6ba125bc03722ab24753338cb2c",
+        "entry_hash": "cf71f8d3ebd76b554b91b203486b23a9ffb70d660d4f25bfd9e8e7ecf4b98074",
+        "input_tokens": 598,
+        "output_tokens": 23,
+        "previous_hash": "cfe79c9774c1b08dd524759c6d059802faa178098198234c6478d1d54fd1c411",
+        "result_sha256": "3220849eb72bb5f12c74626052053894c131dbe9be1a25eb476f4645acb78ce7",
+        "schema_ok": true,
+        "seq": 6,
+        "usage_basis": "reported"
+      },
+      {
+        "action": "slice_stopped",
+        "actor": "scheduler",
+        "at": "2026-12-08T09:58:22.725173+00:00",
+        "elapsed_ms": 4315,
+        "entry_hash": "7e0496eef16e1864c238c8ebed2a08a23bb8c64fe19fdafc5f8b0689277c445c",
+        "jobs_completed": {
+          "discovery": 1,
+          "document": 1,
+          "model": 1
+        },
+        "parse_cache": {
+          "hits": 0,
+          "misses": 1
+        },
+        "previous_hash": "cf71f8d3ebd76b554b91b203486b23a9ffb70d660d4f25bfd9e8e7ecf4b98074",
+        "seq": 7,
+        "stop_reason": "idle"
+      }
+    ],
+    "head": "7e0496eef16e1864c238c8ebed2a08a23bb8c64fe19fdafc5f8b0689277c445c",
+    "status": "verified"
+  },
+  "config": {
+    "caches": [
+      "E:\\work\\_UBS\\combined-ca\\runs\\qwen-targeted-retest-20261208\\ann-low-2026-11-13\\snapshots"
+    ],
+    "discovery_limits": {
+      "max_archive_pages": 4,
+      "max_docs": 3,
+      "max_filings": 10,
+      "max_ir_links": 5,
+      "max_ir_pages": 3
+    },
+    "end": "2026-11-13",
+    "implementation_sha256": "55ff21322ac4943cd22560ab2f0fac52a26f9e13311d329457fd05abdda532bf",
+    "live_model_id": "qwen4-max",
+    "registry": {
+      "LOW": {
+        "ir_home": "https://corporate.lowes.com/investors/news-events/financial-press-releases"
+      }
+    },
+    "simulate_model": false,
+    "start": "2026-11-13",
+    "versions": [
+      "us-batch-6",
+      "content-parse-3",
+      "chunk-select-3",
+      "ai-reference-prompt-6",
+      "ai-reference-1"
+    ]
+  },
+  "coverage": [
+    {
+      "attempt_counts": {
+        "OK": 7
+      },
+      "candidate_links": 1,
+      "coverage_gaps": [
+        "ir_snapshot_or_budget_gap"
+      ],
+      "discovery_outcome": "candidate_found",
+      "documents_available": 1,
+      "elapsed_ms": 0,
+      "ir": {
+        "archive_pages": [
+          {
+            "sha256": "26e27ecba43dcc061a791ce58ec9cbcde806cc563d1347ff9289ba7e0244fb37",
+            "url": "https://corporate.lowes.com/investors/news-events/financial-press-releases"
+          },
+          {
+            "sha256": "02553b756bf859b14b47d5bf710cf07c114a7d5330418a6ba38264a27cc88ad7",
+            "url": "https://corporate.lowes.com/investors/news-events/financial-press-releases?page=1"
+          }
+        ],
+        "archive_stop": "page_budget",
+        "budget_limited": true,
+        "candidate_links": 50,
+        "complete": false,
+        "dated_articles": [
+          {
+            "basis": "publisher dateline",
+            "in_window": false,
+            "published": "2026-05-29",
+            "sha256": "b6a8eed78a02b70861a2f9851cf814436d43177956c8569d14508d3125c1832f",
+            "url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-announces-increase-quarterly-cash-dividend-125-share-05-29-26"
+          },
+          {
+            "basis": "publisher dateline",
+            "in_window": true,
+            "published": "2026-11-13",
+            "sha256": "b491636eac9c37a92068292e8e117ca42c8ca6ba125bc03722ab24753338cb2c",
+            "url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-declares-cash-dividend"
+          },
+          {
+            "basis": "publisher dateline",
+            "in_window": false,
+            "published": "2026-03-19",
+            "sha256": "5fea844f9b6825285ef827055e5c1a4da75f95374b5526bdaed0893a22029162",
+            "url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-declares-cash-dividend-03-19-26"
+          }
+        ],
+        "links_attempted": 3,
+        "next_page": "https://corporate.lowes.com/investors/news-events/financial-press-releases?page=2",
+        "ranked_links": 54,
+        "same_host_links": 52,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "examined"
+      },
+      "origin": "manifest",
+      "rejected_links": 0,
+      "research_agent": {
+        "actions": 3,
+        "actions_by_type": {
+          "navigate": 3
+        },
+        "added_candidates": 0,
+        "audit_head": "57feb83779de5d1336907c9f733788b2f875f3e088d690f4313900fd9d770ed5",
+        "authority": "research_only",
+        "case_id": "e7787de7797e0676f04e874de254fd738bdcad987fa04398d3438057d9351da9",
+        "continuation": {
+          "blocked_hosts": [
+            "corporate.lowes.com"
+          ],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 1,
+        "model_selections": 1,
+        "planner_calls": 1,
+        "planner_reported_tokens": {
+          "input": 890,
+          "output": 6
+        },
+        "remaining_evidence_need": {
+          "action": "resolve_unbound_event",
+          "document": "b491636eac9c37a92068292e8e117ca42c8ca6ba125bc03722ab24753338cb2c",
+          "event_key": "b491636eac9c37a92068292e8e117ca42c8ca6ba125bc03722ab24753338cb2c",
+          "missing": [
+            "distribution_amount",
+            "currency",
+            "record_date",
+            "pay_date"
+          ],
+          "published": "2026-11-13"
+        },
+        "rounds": 1,
+        "stop": "no_new_permitted_leads"
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "60667",
+        "complete": false,
+        "filings_attempted": 0,
+        "identity_sha256": "1e8596e9470b31b2fa27774f4363f65a605e964af536a1f9de04657a285597d6",
+        "identity_source": "registered_cohort",
+        "matching_filings": 0,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2016-05-31",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 0,
+          "filing_indexes_read": 0,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "ticker": "LOW"
+    }
+  ],
+  "documents": [
+    {
+      "digest": "b491636eac9c37a92068292e8e117ca42c8ca6ba125bc03722ab24753338cb2c",
+      "elapsed_ms": 298,
+      "links": [
+        {
+          "published": "2026-11-13",
+          "source_type": "ISSUER",
+          "ticker": "LOW",
+          "url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-declares-cash-dividend"
+        }
+      ],
+      "result": {
+        "evidence_url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-declares-cash-dividend",
+        "model_route": "no_rule_event",
+        "omitted_rows": 0,
+        "references": 9,
+        "review_next_step": "queue_model_review",
+        "rules_by_publication_date": {
+          "2026-11-13": []
+        },
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "b491636eac9c37a92068292e8e117ca42c8ca6ba125bc03722ab24753338cb2c",
+            "outcome": "selected",
+            "url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-declares-cash-dividend"
+          }
+        ],
+        "unresolved_rules_by_publication_date": {
+          "2026-11-13": [
+            {
+              "date_roles": [
+                "pay_date",
+                "record_date"
+              ],
+              "declaration_recognized": true,
+              "field_errors": {
+                "amount": "per_share_amount_unbound"
+              },
+              "rate_spans": [],
+              "source": {
+                "paragraph_id": "p5"
+              }
+            }
+          ]
+        }
+      },
+      "status": "done"
+    }
+  ],
+  "mode": "pinned_sources_live_model",
+  "model": [
+    {
+      "charge": 621,
+      "digest": "b491636eac9c37a92068292e8e117ca42c8ca6ba125bc03722ab24753338cb2c",
+      "elapsed_ms": 3991,
+      "estimated_input": 2393,
+      "result": {
+        "errors": [],
+        "events": [
+          {
+            "component": "regular",
+            "component_basis": "model_proposal",
+            "field_errors": {
+              "amount": "per_share_amount_unbound"
+            },
+            "field_evidence": {},
+            "fields_grounded": 0,
+            "grounding_rejections": [
+              "event_fields_insufficient"
+            ],
+            "source": {
+              "paragraph_id": "p5"
+            }
+          }
+        ],
+        "input_tokens": 598,
+        "model_id": "qwen4-max",
+        "output_tokens": 23,
+        "schema_ok": true,
+        "usage_basis": "reported",
+        "usage_event_id": "b7a30bf717e2489194fa81a232f72201"
+      },
+      "status": "done"
+    }
+  ],
+  "real_model_calls": 1,
+  "summary": {
+    "discovery_outcomes": {
+      "candidate_found": 1
+    },
+    "document_jobs": {
+      "done": 1
+    },
+    "model_budget": {
+      "reserved_or_spent_calls": 1,
+      "reserved_or_spent_tokens": 621,
+      "total_calls": 6,
+      "total_tokens": 48000
+    },
+    "model_jobs": {
+      "done": 1
+    },
+    "model_routes": {
+      "no_rule_event": 1
+    },
+    "occurrences": 1,
+    "reported_usage": {
+      "input_tokens": 598,
+      "output_tokens": 23
+    },
+    "sec_status": {
+      "examined": 1
+    },
+    "securities": 1,
+    "simulated_usage": {},
+    "uncertain_model_jobs": 0
+  }
+}

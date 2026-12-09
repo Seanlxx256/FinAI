@@ -1,0 +1,127 @@
+{
+  "case_build_elapsed_ms": {
+    "DIS": 5431
+  },
+  "case_results_sha256": "cf72c43b7783457a6f97ad96e79fd2b5dd9185c3de3696fe8d31683b035a7d6d",
+  "protocol_sha256": "65e76d5a187ba283098092b4cf9988310af669a74300a1be85e606ca82909ad9",
+  "research_sha256": "bb247f617906954af9ccbbd18874f15b8d44bf5d97c34f7dffa735e75afd8fad",
+  "review_queue_sha256": "d5695d670514f6312d1c2565ff47a901d86bd759e7b4541b95a565c94e831cec",
+  "rows": [
+    {
+      "candidates": [
+        {
+          "accession": "0001744489-26-000065",
+          "competing_components": [],
+          "doc_id": "fab58ef91b85ebc2",
+          "event_flags": [],
+          "event_type_hint": "CASH_DISTRIBUTION",
+          "fetched_at": "2026-12-08T09:59:10+00:00",
+          "field_suggestions": [
+            {
+              "extractor": "amount_per_share_v1",
+              "field": "distribution_amount",
+              "quote": "We are pleased to announce that our Board of Directors has declared a dividend of $2.00 per share, payable in two installments of $1.00 per share on January 22, 2027 (record date December 16, 2026) and on July 13, 2027 (record date June 11, 2027)",
+              "span": [
+                13432,
+                13459
+              ],
+              "value": "2.00"
+            },
+            {
+              "extractor": "currency_symbol_derived_v1",
+              "field": "currency",
+              "quote": "We are pleased to announce that our Board of Directors has declared a dividend of $2.00 per share, payable in two installments of $1.00 per share on January 22, 2027 (record date December 16, 2026) and on July 13, 2027 (record date June 11, 2027)",
+              "span": [
+                13432,
+                13459
+              ],
+              "value": "USD"
+            },
+            {
+              "extractor": "record_recorddate_v1",
+              "field": "record_date",
+              "quote": "We are pleased to announce that our Board of Directors has declared a dividend of $2.00 per share, payable in two installments of $1.00 per share on January 22, 2027 (record date December 16, 2026) and on July 13, 2027 (record date June 11, 2027)",
+              "span": [
+                13529,
+                13558
+              ],
+              "value": "2026-12-16"
+            }
+          ],
+          "publication_date": "2026-11-17",
+          "sha256": "05c58cc771fa3e26a05a0c8f62eac436a9a1c013c26ac74edeb418d7af296d7c",
+          "source_type": "REGULATOR",
+          "status": "needs_event_review",
+          "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000065/fy2026_q4xerxex991.htm"
+        }
+      ],
+      "evidence_log_sha256": "4c361e26ba1907cf35fb60b9a241da5f1768199a48f1336188b9e9cf97a97636",
+      "review_leads": [],
+      "ticker": "DIS"
+    }
+  ],
+  "source_access_sha256": "d72f5454de36944b779f9fdd29cdffde67c1347e811bae423373e41457a14113",
+  "summary": {
+    "attributed_release_leads": 0,
+    "batch_outcomes": {
+      "candidate_found": 1
+    },
+    "candidates": 1,
+    "case_states": {
+      "human_review_required": 1
+    },
+    "context_calls": 1,
+    "continuation": {
+      "ready": 1
+    },
+    "document_model_calls": 1,
+    "initial_candidates": 1,
+    "issuer_status": {
+      "examined": 1
+    },
+    "model_configuration": "ready",
+    "model_selected_actions": 1,
+    "navigation_and_read_actions": {
+      "navigate": 24
+    },
+    "new_candidate_documents": 0,
+    "planner_calls": 1,
+    "planner_calls_cap": 3,
+    "real_model_calls": 4,
+    "research_actions": 24,
+    "research_policy": "agent",
+    "reserved_document_calls": 3,
+    "review_leads": 0,
+    "review_queue": {
+      "human_review": 3
+    },
+    "shared_model_usage": [
+      {
+        "calls": 3,
+        "state": "done",
+        "tokens": 2131
+      },
+      {
+        "calls": 1,
+        "state": "uncertain",
+        "tokens": 1645
+      }
+    ],
+    "tickers": 1,
+    "tickers_with_candidates": 1,
+    "wall_seconds": 119.39,
+    "work_slice": {
+      "elapsed_ms": 3417,
+      "jobs_completed": {
+        "discovery": 1,
+        "document": 1,
+        "model": 1
+      },
+      "parse_cache": {
+        "hits": 0,
+        "misses": 1
+      },
+      "stop_reason": "idle"
+    }
+  }
+}
