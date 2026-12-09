@@ -111,7 +111,9 @@ def _run_reflection(results: list[dict]) -> dict:
     for item in failures:
         slug = f"{item['ticker']}-{item['announcement_date']}"
         missing = item.get("missing") or []
-        if not item.get("got"):
+        if not item.get("valid", True):
+            bucket = "harness:runner_crashed"
+        elif not item.get("got"):
             bucket = "access:no_candidate"
         elif missing == ["payment_date"]:
             bucket = "extract:missing_payment_date"
@@ -123,7 +125,10 @@ def _run_reflection(results: list[dict]) -> dict:
         examples.setdefault(bucket, []).append(slug)
     advice = []
     for bucket, count in buckets.most_common():
-        if bucket == "access:no_candidate" and count >= max(3, len(failures) // 2):
+        if bucket == "harness:runner_crashed":
+            advice.append(f"{count} incidents crashed instead of failing: fix the harness "
+                          "before reading any accuracy number from this run.")
+        elif bucket == "access:no_candidate" and count >= max(3, len(failures) // 2):
             advice.append(
                 f"{count} incidents produced no candidate at all: question the access "
                 "strategy (robots policy, headless render, archive fallback) rather "
@@ -239,6 +244,8 @@ def main():
         if returncode not in (None, 0):
             print(f"  {slug} runner exited {returncode}: "
                   f"{(stderr or stdout or '').strip()[-500:]}")
+            return False
+        return True
 
     def _head():
         """The commit the batch is measuring. A mid-run change makes the score
@@ -293,7 +300,10 @@ def main():
                 "--step-critic", str(args.step_critic),
                 "--llm-planner", str(args.llm_planner),
             ]
-            _run(command, slug)
+            runner_ok = _run(command, slug)
+        else:
+            runner_ok = True
+        case_head = _head()
         ok, got, missing, optional_missing = evaluate(target, incident)
         # A discovery round can transiently return no candidate at all (the
         # planner walked a different path); retry once before reporting a miss.
@@ -303,10 +313,15 @@ def main():
             # run refuses to reuse it (mkdir exist_ok=False). Clear it first.
             import shutil as _shutil
             _shutil.rmtree(target, ignore_errors=True)
-            _run(command, slug)
+            runner_ok = _run(command, slug)
+            case_head = _head()
             ok, got, missing, optional_missing = evaluate(target, incident)
+        # A crash is not a research result: keep the per-case HEAD and runner
+        # status so a mixed-tree batch can still be judged case by case.
+        crashed = not runner_ok and not got
         results.append({**incident, "success": ok, "missing": missing,
-                        "optional_missing": optional_missing, "got": got})
+                        "optional_missing": optional_missing, "got": got,
+                        "head": case_head, "runner_ok": runner_ok, "valid": not crashed})
         print(f"[{index:2}/{len(incidents)}] {'PASS' if ok else 'FAIL'} {slug:23} "
               f"core_missing={missing} optional_missing={optional_missing}")
 
