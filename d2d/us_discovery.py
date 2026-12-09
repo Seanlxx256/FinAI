@@ -797,7 +797,11 @@ def discover(fetcher, tickers, start, end, *, announcement=None, issuer_registry
             except Exception:
                 _facts = []
             if _facts:
-                _pick = XbrlAdapter.rate_only(_facts, end.isoformat())
+                # The 10-Q that tags the declaration is filed weeks after the
+                # release, so the window end would exclude every fact.
+                from datetime import timedelta as _td
+                _as_of = (end + _td(days=45)).isoformat()
+                _pick = XbrlAdapter.rate_only(_facts, _as_of)
                 if _pick and _pick.get("val") is not None:
                     _quote = "us-gaap:%s %s %s..%s filed:%s" % (
                         _pick.get("concept"), _pick.get("val"),
