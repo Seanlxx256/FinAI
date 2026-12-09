@@ -54,3 +54,17 @@ AXP, BKR, BMY, DOV, JNJ → robots/内容 403。
     或 `fetch_json` 在该 fetcher 的 robots 判定下被拦
   - 下一步：把 xbrl_docs 的 outcome 记录进 coverage，定位是 robots/cache/HTTP 哪一层
 - 合规待办：UA 加联系邮箱、≤10 req/s 节流
+
+## XBRL 定位结果（2026-12-09 17:15）
+两个错误已定位（未提交，见下）：
+1. `XbrlAdapter(sec)` → **AttributeError: SecAdapter 没有 fetch_json**
+   正解：`XbrlAdapter(fetcher)`（discover 的第一个参数才是 Fetcher）
+   验证：修正后 `xbrl_facts = 112`（LOW 抓到全部季度金额）
+2. 修正后仍 FAIL，且 `tests/test_us_batch.py::test_snapshot_fallback_and_source_gap_are_independently_audited` 变红
+   → 新增的 coverage 键（xbrl_facts/xbrl_error/xbrl_docs）或新候选影响了测试断言
+   → 需：coverage 键改为可选/不参与断言；确认 attach 是否落到最终候选
+3. LOW 单笔（offset 17 = LOW-08-28）最终候选只有 announcement_date，
+   XBRL 金额未落在最终候选上 → 需查 attach 的时机（research 阶段会新增候选）
+
+当前状态：us_discovery.py 已回滚到已提交版本（628596f），636 测试全绿。
+下一步（下轮首选）：按上述 1→2→3 重新接线并逐笔验证 LOW-11-13。
