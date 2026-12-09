@@ -260,6 +260,10 @@ def extract_dividend_fields(text: str) -> list[RawExtraction]:
     out: list[RawExtraction] = []
     if not text:
         return out
+    # A table cell boundary can split a decimal ("$ 0." | "23" -> "$ 0. 23").
+    # Joining it is a textual repair, not a guess: the digits are adjacent in
+    # the source row (BKR "Cash dividend per Class A common stock $ 0.23").
+    text = re.sub(r"(?<=\d)\.\s+(?=\d{2,4}(?!\d))", ".", text)
 
     # Guard against silently picking one of several distributions in the same
     # document (e.g. a regular monthly plus a supplemental dividend). When the
