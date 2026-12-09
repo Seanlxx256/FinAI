@@ -577,10 +577,22 @@ def _select_dividend_filings(chosen, limit):
     recent = chosen[:limit]
     if len(chosen) <= limit or limit == 1:
         return recent
-    # Keep the latest filing for coverage. Prioritize earnings and other-event
-    # disclosures for the remaining slots without excluding untagged filings.
-    prioritized = sorted(chosen[1:], key=lambda pair: not bool(
-        re.search(r'(?<![\d.])(?:2\.02|8\.01)(?![\d.])', pair[1].get('items') or '')))
+    # Keep the latest filing for coverage. Prioritize dividends-relevant forms:
+    # an 8-K item 2.02/8.01 carries the declaration, while a 10-Q/10-K/DEF 14A
+    # states the same per-share amount in its dividend note even when the 8-K
+    # itself was never tagged with the item.
+    def _rank(pair):
+        filing = pair[1]
+        items = filing.get('items') or ''
+        form = (filing.get('form') or '').upper()
+        if re.search(r'(?<![\d.])(?:2\.02|8\.01)(?![\d.])', items):
+            return 0
+        if form.startswith('8-K'):
+            return 1
+        if form in ('10-Q', '10-K', 'DEF 14A', 'DEFA14A'):
+            return 2
+        return 3
+    prioritized = sorted(chosen[1:], key=_rank)
     accessions = {filing['accessionNumber'] for _, filing in [recent[0], *prioritized[:limit-1]]}
     return [pair for pair in chosen if pair[1]['accessionNumber'] in accessions]
 
