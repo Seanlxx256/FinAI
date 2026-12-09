@@ -870,6 +870,28 @@ def discover(fetcher, tickers, start, end, *, announcement=None, issuer_registry
                         candidates.append({**base, "field_suggestions": _with_announcement(
                             type("D", (), {"published_at": pick.get("filed"), "url": pick.get("source_url")})(),
                             fields)})
+        # Evidence union: one declaration is often split across documents (the
+        # 10-Q names record/pay dates, the 8-K or XBRL names the amount). Emit a
+        # merged candidate when the pieces agree; refuse on any conflict so two
+        # different dividends are never averaged into one.
+        if len(candidates) > 1:
+            _union, _conflict = {}, False
+            for _cand in candidates:
+                for _s in _cand.get("field_suggestions", []):
+                    _f, _v = _s.get("field"), str(_s.get("value"))
+                    if _f in _union and _union[_f].get("value") != _s.get("value"):
+                        if _f in ("distribution_amount", "record_date", "pay_date",
+                                  "announcement_date"):
+                            _conflict = True
+                    _union.setdefault(_f, _s)
+            _have = {("amount_per_share" if k == "distribution_amount" else
+                      "payment_date" if k == "pay_date" else k)
+                     for k in _union}
+            if not _conflict and {"amount_per_share", "record_date", "payment_date"} <= _have:
+                candidates.append({**candidates[0],
+                                   "field_suggestions": list(_union.values()),
+                                   "event_flags": list(candidates[0].get("event_flags") or []) + ["MERGED_EVIDENCE"]})
+
         # SEC XBRL: structured per-payment facts, no HTML and no WAF. The
         # adapter's period bands keep a cumulative figure from being read as
         # this declaration. Gated by an env flag so unit tests see the old
