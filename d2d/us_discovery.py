@@ -683,12 +683,18 @@ def discover(fetcher, tickers, start, end, *, announcement=None, issuer_registry
                 # before) the announcement date. Ordering by form type alone
                 # picked a later 10-Q, whose "dividends declared" figure is the
                 # PREVIOUS quarter and whose note carries no record date.
-                if announcement is not None:
+                from datetime import date as _date
+                try:
+                    _ann = (announcement if isinstance(announcement, _date)
+                            else _date.fromisoformat(str(announcement)))
+                except (TypeError, ValueError):
+                    _ann = None
+                if _ann is not None:
                     chosen = sorted(
                         chosen,
-                        key=lambda pair: (abs((pair[0] - announcement).days)
+                        key=lambda pair: (abs((pair[0] - _ann).days)
                                            if pair[0] else 10**9,
-                                           pair[1].get('accessionNumber') or ''))
+                                           (pair[1].get('accessionNumber') or '')))
                 for _, filing in _select_dividend_filings(chosen, max_filings):
                     _before = len(docs)
                     docs.extend(sec.filing_documents(cik, filing, exhibits=True, max_docs=max_docs))
