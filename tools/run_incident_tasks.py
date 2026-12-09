@@ -233,8 +233,10 @@ def main():
         """Run one discovery subprocess; the timeout kills the whole group."""
         # Run in its own process group: a timeout must kill the renderer
         # grandchildren too, or their pipes keep the parent waiting forever.
+        import os as _os2
         process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                                   text=True, start_new_session=True)
+                                   text=True, start_new_session=True,
+                                   env={**_os2.environ, "CA_EVIDENCE_XBRL": "1"})
         try:
             stdout, stderr = process.communicate(timeout=SUBprocess_CAP)
             returncode = process.returncode

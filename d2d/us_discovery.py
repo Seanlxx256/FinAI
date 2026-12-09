@@ -785,6 +785,35 @@ def discover(fetcher, tickers, start, end, *, announcement=None, issuer_registry
                         candidates.append({**base, "field_suggestions": _with_announcement(
                             type("D", (), {"published_at": pick.get("filed"), "url": pick.get("source_url")})(),
                             fields)})
+        # SEC XBRL: structured per-payment facts, no HTML and no WAF. The
+        # adapter's period bands keep a cumulative figure from being read as
+        # this declaration. Gated by an env flag so unit tests see the old
+        # behaviour unless a caller opts in.
+        import os as _os
+        if _os.environ.get("CA_EVIDENCE_XBRL") == "1":
+            try:
+                from .sources.xbrl import XbrlAdapter
+                _facts, _ = XbrlAdapter(fetcher).facts(int(cik))
+            except Exception:
+                _facts = []
+            if _facts:
+                _pick = XbrlAdapter.rate_only(_facts, end.isoformat())
+                if _pick and _pick.get("val") is not None:
+                    _quote = "us-gaap:%s %s %s..%s filed:%s" % (
+                        _pick.get("concept"), _pick.get("val"),
+                        _pick.get("start"), _pick.get("end"), _pick.get("filed"))
+                    _sugg = [{"field": "distribution_amount", "value": str(_pick["val"]),
+                              "quote": _quote, "span": [],
+                              "extractor": "xbrl_companyconcept_v1"}]
+                    if _pick.get("currency"):
+                        _sugg.append({"field": "currency", "value": str(_pick["currency"]),
+                                      "quote": _quote, "span": [],
+                                      "extractor": "xbrl_companyconcept_v1"})
+                    for _cand in candidates:
+                        if not any(f.get("field") == "distribution_amount"
+                                   for f in _cand.get("field_suggestions", [])):
+                            _cand.setdefault("field_suggestions", []).extend(_sugg)
+
         rows = fetcher.recorder.attempts[ticker_attempt_start:]
         reports.append({"ticker": ticker, "sec": coverage, "ir": ir, "candidates": candidates,
                         "review_leads":unresolved, "candidate_checks": candidate_checks,
