@@ -523,10 +523,25 @@ def _installment_candidates(doc):
     """
     if not doc.ok or doc.content_quality not in ("", "ok"):
         return []
-    from .extract import extract_installments
+    from .extract import extract_dividend_fields, extract_installments
     installments = extract_installments(doc.text or "")
     if len(installments) < 2:
-        return []
+        # A single-tranche declaration (AAPL, MSFT, …) is the common case; the
+        # per-document field extractor already resolves it, so it must still
+        # become a candidate. Only genuine multi-installment documents take the
+        # branch below.
+        fields = extract_dividend_fields(doc.text or "")
+        if not any(field.field_name == "distribution_amount" for field in fields):
+            return []
+        base = {"status": "needs_event_review", "doc_id": doc.doc_id,
+                "source_type": doc.source_type.value, "url": doc.url, "sha256": doc.sha256,
+                "accession": doc.accession or None, "publication_date": doc.published_at,
+                "fetched_at": doc.fetched_at, "event_type_hint": "CASH_DISTRIBUTION",
+                "event_flags": []}
+        return [{**base, "field_suggestions": _with_announcement(doc, [
+            {"field": field.field_name, "value": field.value, "quote": field.quote,
+             "span": list(field.span or ()), "extractor": field.extractor}
+            for field in fields])}]
     base = {"status": "needs_event_review", "doc_id": doc.doc_id,
             "source_type": doc.source_type.value, "url": doc.url, "sha256": doc.sha256,
             "accession": doc.accession or None, "publication_date": doc.published_at,
@@ -577,22 +592,10 @@ def _select_dividend_filings(chosen, limit):
     recent = chosen[:limit]
     if len(chosen) <= limit or limit == 1:
         return recent
-    # Keep the latest filing for coverage. Prioritize dividends-relevant forms:
-    # an 8-K item 2.02/8.01 carries the declaration, while a 10-Q/10-K/DEF 14A
-    # states the same per-share amount in its dividend note even when the 8-K
-    # itself was never tagged with the item.
-    def _rank(pair):
-        filing = pair[1]
-        items = filing.get('items') or ''
-        form = (filing.get('form') or '').upper()
-        if re.search(r'(?<![\d.])(?:2\.02|8\.01)(?![\d.])', items):
-            return 0
-        if form.startswith('8-K'):
-            return 1
-        if form in ('10-Q', '10-K', 'DEF 14A', 'DEFA14A'):
-            return 2
-        return 3
-    prioritized = sorted(chosen[1:], key=_rank)
+    # Keep the latest filing for coverage. Prioritize earnings and other-event
+    # disclosures for the remaining slots without excluding untagged filings.
+    prioritized = sorted(chosen[1:], key=lambda pair: not bool(
+        re.search(r'(?<![\d.])(?:2\.02|8\.01)(?![\d.])', pair[1].get('items') or '')))
     accessions = {filing['accessionNumber'] for _, filing in [recent[0], *prioritized[:limit-1]]}
     return [pair for pair in chosen if pair[1]['accessionNumber'] in accessions]
 
