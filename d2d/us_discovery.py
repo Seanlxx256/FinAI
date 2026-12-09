@@ -266,6 +266,26 @@ def _links(fetcher, entry, start, end, limit, *, max_pages=3, approved_live=Fals
         # release URL surfaces when the archive cache was never warmed.
         _live_cdx = __import__("os").environ.get("CA_EVIDENCE_CDX") == "1"
         _found = cdx(f"https://{_host}/{announcement}*", limit=20, cache_only=not _live_cdx)
+        # Press releases live on a newsroom host that can be a different domain
+        # entirely (BMY: news.bms.com, while the registry home is
+        # bristolmyers.com). Discover those hosts from the archived IR page and
+        # query the index on each of them.
+        if not _found:
+            try:
+                _markup = _archived_home_markup(home, start)
+                if isinstance(_markup, str) and _markup:
+                    from .research_tools import linked_news_sites
+                    for _news_host in list(linked_news_sites(_markup, home))[:4]:
+                        for _pattern in (f"https://{_news_host}/*{announcement}*",
+                                         f"https://{_news_host}/*{str(announcement)[:7]}*"):
+                            _more = cdx(_pattern, limit=20, cache_only=not _live_cdx)
+                            if _more:
+                                _found = list(_found) + list(_more)
+                                break
+                        if _found:
+                            break
+            except Exception:
+                pass
         result["cdx_urls"] = _found[:10]
         for _url in _found:
             if _url in links or _url in visited or _url in navigation:
