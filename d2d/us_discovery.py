@@ -539,7 +539,8 @@ def _installment_candidates(doc):
                 "fetched_at": doc.fetched_at, "event_type_hint": "CASH_DISTRIBUTION",
                 "event_flags": []}
         return [{**base, "field_suggestions": _with_announcement(doc, [
-            {"field": field.field_name, "value": field.value, "quote": field.quote,
+            # RawExtraction values may be Decimal; manifests are JSON.
+            {"field": field.field_name, "value": str(field.value), "quote": field.quote,
              "span": list(field.span or ()), "extractor": field.extractor}
             for field in fields])}]
     base = {"status": "needs_event_review", "doc_id": doc.doc_id,

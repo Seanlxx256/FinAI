@@ -577,8 +577,8 @@ def investigate(report, *, entry, fetchers, db_path, mode='agent', model=None,li
     if len(report['securities'])!=1:raise ValueError('research cases are scoped to one security')
     start,end=map(date.fromisoformat,(report['start'],report['end']))
     budget=LIMITS| (limits or {})
-    if (set(budget)!=set(LIMITS) or any(type(budget[k]) is not int or not 0<=budget[k]<=20 for k in ('max_actions','max_plans'))
-        or type(budget['max_seconds']) not in (int,float) or not 0<budget['max_seconds']<=300):raise ValueError('invalid research budget')
+    if (set(budget)!=set(LIMITS) or any(type(budget[k]) is not int or not 0<=budget[k]<=200 for k in ('max_actions','max_plans'))
+        or type(budget['max_seconds']) not in (int,float) or not 0<budget['max_seconds']<=3600):raise ValueError('invalid research budget')
     homes=list(dict.fromkeys(h for h in [entry.get('ir_home'),*entry.get('official_archives',[])] if h))
     sources={}
     for home in homes:
