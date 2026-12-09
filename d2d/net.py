@@ -395,10 +395,24 @@ class Fetcher:
         self._last_hit[host] = time.monotonic()
 
     # ---------------- main entry ----------------
-    def fetch(self, url: str, *, source_type: SourceType, step: str,
-              published_at: str | None = None, title: str = "",
-              timeout: float | None = None, form: str = "", items: str = "",
-              accession: str = "") -> SourceDocument:
+    def fetch(self, *args, **kwargs) -> SourceDocument:
+        """One transient retry: a single SEC timeout used to drop a document and
+        silently change which evidence a case saw (results flipped between runs).
+        """
+        doc = self._fetch_once(*args, **kwargs)
+        if doc.ok:
+            return doc
+        error = (doc.error or "").lower()
+        if any(word in error for word in ("timeout", "deadline", "connection", "resolve",
+                                          "temporarily", "reset", "ssl")):
+            time.sleep(1.5)
+            doc = self._fetch_once(*args, **kwargs)
+        return doc
+
+    def _fetch_once(self, url: str, *, source_type: SourceType, step: str,
+                    published_at: str | None = None, title: str = "",
+                    timeout: float | None = None, form: str = "", items: str = "",
+                    accession: str = "") -> SourceDocument:
         t0 = time.monotonic()
         self._timeout_override = timeout
         url = normalize_url(url)
