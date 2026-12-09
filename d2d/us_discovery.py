@@ -591,7 +591,9 @@ def _dates_after(text: str, announcement) -> dict:
     for rx in (PAY_RX, PAY_RX2, PAY_RX3):
         for m in rx.finditer(text):
             day = parse_date(m.group("d"))
-            if day and (not records or day > min(records)):
+            # Without the announcement floor an unrelated older payment line
+            # wins (SCHW picked 2025-06-02).
+            if day and day >= announcement and (not records or day > min(records)):
                 pays.append(day)
     out = {}
     if records:
