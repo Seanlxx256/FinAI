@@ -730,6 +730,8 @@ def execute(spec,home,fetcher,start,end):
     feed_day=exact_day(spec.get('published'))
     if day and feed_day and day!=feed_day:day,basis=None,'publisher_dates_disagree'
     elif day is None and basis is None and feed_day:day,basis=feed_day,'publisher feed entry'
+    if day:
+        fetcher.recorder.attempts[-1].document['published'] = day.isoformat()
     # A candidate missing its amount is a partial read (e.g. a "from $X to $Y"
     # increase the sentence rules did not match). Still emit the candidate, but
     # offer the model a chance to read the raw wording and fill the gap.

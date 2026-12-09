@@ -354,72 +354,88 @@ def _review_hints(model, ticker, candidate, cache, budget):
     return reviewed, "replaced:" + ",".join(changed)
 
 
-def _critic_reread(db, row, cache, start, end, model, budget):
-    """The model reviews the whole state and reads documents the rules left empty.
-
-    The rules-first loop only reaches the model through a narrow menu. This pass
-    is different: when the rules produced no candidate but documents were read,
-    the model reads those documents directly. It is the critic the rules cannot
-    be, not a second extractor on the same document.
-    """
-    if model is None or row.get('candidates'):
-        return 0
+def _critic_reread(db, row, cache, start, end, model, budget, case_id, *, known_snapshots):
+    """Re-read pinned official documents and journal the candidate or rejection."""
     from .research_resolution import pinned_text, semantic_check
-    from .snapshots import url_base
-    seen = set()
-    added = reads = 0
+    seen = set(known_snapshots)
+    candidates = []
+    reads = 0
+    dated_articles = {(article['url'], article['sha256']): article['published']
+                      for article in row.get('ir', {}).get('dated_articles', [])}
     for attempt in row.get('attempts', []):
         if reads >= budget.get('critic_reads', 2):
             break
-        if attempt.get('outcome') not in ('OK', 'CACHED'):
+        if attempt.get('outcome') not in ('OK', 'CACHED') or attempt.get('source_type') not in ('REGULATOR', 'ISSUER'):
             continue
-        # Only real documents can hold a declaration. The submissions JSON, a
-        # filing index or an origin home are not evidence and must not spend the
-        # critic budget before the exhibits and release pages.
-        if attempt.get('step') not in ('sec_exhibit_document', 'official_ir_announcement',
-                                       'official_ir_archive_page', 'official_ir_home'):
+        if attempt.get('step') not in ('sec_exhibit_document', 'sec_primary_document', 'official_ir_announcement',
+                                       'research_read_release', 'research_read_indexed_sec_release'):
             continue
         url = attempt.get('url')
-        if not url or url in seen:
+        document = attempt.get('document') or {}
+        sha = document.get('sha256')
+        key = (url, sha)
+        if not url or key in seen:
             continue
-        seen.add(url)
-        # An attempt records where it read, not the content digest. Resolve the
-        # pinned snapshot from the cache by URL before reading the text.
+        seen.add(key)
+        source_ref = {'url': url, 'sha256': sha, 'attempt_seq': attempt.get('seq')}
+        if not sha:
+            _write(db, 'critic_read', **source_ref, outcome='rejected', reason='attempt_has_no_pinned_snapshot')
+            continue
+        published = document.get('published') or dated_articles.get(key)
         try:
-            meta = json.loads(url_base(cache, url).with_suffix('.json').read_bytes())
-            sha = meta['sha256']
+            published_day = date.fromisoformat(published or '')
+        except ValueError:
+            _write(db, 'critic_read', **source_ref, outcome='rejected', reason='publication_date_unresolved')
+            continue
+        if not start <= published_day <= end:
+            _write(db, 'critic_read', **source_ref, outcome='rejected', reason='outside_disclosure_window')
+            continue
+        try:
             text = pinned_text(cache, url, sha)
         except (OSError, TypeError, ValueError, KeyError):
+            _write(db, 'critic_read', **source_ref, outcome='rejected', reason='snapshot_missing_or_changed')
             continue
-        if not text:
+        if not text.strip() or document.get('content_quality') not in ('', None, 'ok'):
+            _write(db, 'critic_read', **source_ref, outcome='rejected', reason='document_text_unusable')
             continue
-        candidate = {'url': url, 'sha256': sha,
-                     'publication_date': meta.get('publication_date') or attempt.get('published') or ''}
         reads += 1
         try:
-            read = semantic_check(model, row['ticker'], url, candidate, text)
+            read = semantic_check(model, row['ticker'], case_id, {
+                'url': url, 'sha256': sha, 'publication_date': published}, text)
         except (ValueError, TypeError, KeyError):
+            _write(db, 'critic_read', **source_ref, outcome='rejected', reason='context_review_error')
             continue
         terms = read.get('proposed_terms') or {}
-        if read.get('status') != 'grounded_proposal' or 'distribution_amount' not in terms:
-            _write(db, 'critic_read', url=url, outcome=read.get('status', 'rejected'))
+        audit = {**source_ref, 'actor': 'model', 'review_status': read['status'], 'classification': read.get('kind'),
+                 'usage_event_id': read.get('usage_event_id'), 'accepted_fields': sorted(terms),
+                 'rejected_terms': read.get('rejected_terms', []),
+                 'field_rejections': read.get('field_rejections', {})}
+        if read['status'] != 'grounded_proposal':
+            _write(db, 'critic_read', **audit, outcome='rejected', reason=read.get('reason') or 'review_unusable')
             continue
-        row.setdefault('candidates', []).append({
-            'status': 'needs_event_review', 'doc_id': attempt.get('doc_id'),
-            'source_type': attempt.get('source_type') or 'ISSUER',
-            'url': url, 'sha256': sha, 'accession': attempt.get('accession'),
-            'publication_date': attempt.get('published') or '',
-            'fetched_at': attempt.get('fetched_at') or '',
+        if read['kind'] != 'current':
+            _write(db, 'critic_read', **audit, outcome='rejected', reason='not_a_current_declaration')
+            continue
+        if 'amount' not in terms:
+            reason = 'amount_rejected' if 'amount' in audit['field_rejections'] else 'no_grounded_amount'
+            _write(db, 'critic_read', **audit, outcome='rejected', reason=reason)
+            continue
+        candidate = {
+            'status': 'needs_event_review', 'doc_id': document.get('doc_id'),
+            'source_type': attempt['source_type'],
+            'url': url, 'sha256': sha, 'accession': document.get('accession'),
+            'publication_date': published, 'fetched_at': document.get('fetched_at'),
             'event_type_hint': 'CASH_DISTRIBUTION',
             'event_flags': ['MODEL_CRITIC_READ'], 'competing_components': [],
+            'discovery_context': read,
             'field_suggestions': [
-                {'field': field, 'value': detail.get('value'), 'quote': detail.get('quote'),
-                 'span': detail.get('span'), 'extractor': 'model_critic_v1'}
+                {'field': 'distribution_amount' if field == 'amount' else field, 'value': detail['value'],
+                 'quote': detail['quote'], 'span': detail['span'], 'extractor': 'model_critic_v1'}
                 for field, detail in terms.items()],
-        })
-        added += 1
-        _write(db, 'critic_read', url=url, outcome='candidate_added')
-    return added
+        }
+        _write(db, 'critic_read', **audit, outcome='candidate_added', candidate=candidate)
+        candidates.append(candidate)
+    return candidates
 
 _PAGE_DATE_RX = re.compile(
     r"(?:January|February|March|April|May|June|July|August|September|October|November|December)"
@@ -472,8 +488,9 @@ def _apply(row,entries,case_id,stop,head,before):
             p=e['planner'];calls+=bool(p.get('called'));model_choices+=p['actor']=='model'
             if p.get('usage_known') and p.get('called'):
                 tokens.update(input=p['input_tokens'],output=p['output_tokens'])
-        if e['action']!='observed':continue
-        obs=e['observation'];candidate=obs.get('candidate');lead=obs.get('lead')
+        if e['action'] not in ('observed', 'critic_read'):continue
+        obs=e['observation'] if e['action']=='observed' else e
+        candidate=obs.get('candidate');lead=obs.get('lead')
         for unresolved in obs.get('unregistered_leads',()):
             unconfirmed.setdefault(unresolved['url'],unresolved)
         if 'origin_profile' in obs:
@@ -501,7 +518,7 @@ def _apply(row,entries,case_id,stop,head,before):
             lead=None
         if lead and (lead['url'],lead['sha256'],lead['reason']) not in leads:
             row.setdefault('review_leads',[]).append(lead);leads.add((lead['url'],lead['sha256'],lead['reason']))
-        attempted.extend(e['attempts'])
+        attempted.extend(e.get('attempts', []))
     row['attempts'].extend(attempted)
     row['attempt_counts']=dict(Counter(a['outcome'] for a in row['attempts']))
     if attributed:
@@ -676,12 +693,21 @@ def _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetc
             obs=e['observation'];options+=obs['options'];prior.append(_prior_record(obs))
             if obs.get('candidate'):known.append(obs['candidate'])
             if obs.get('suspend_host'):blocked_hosts.add(obs['suspend_host'])
+        elif e['action']=='critic_read' and e.get('candidate'):
+            known.append(e['candidate'])
         elif e['action']=='case_stopped':
             options.extend(e.get('continuation',{}).get('frontier',[]))
         elif e['action']=='web_search_offered':
             options.extend(e['options'])
     assessments={(e['assessment']['url'],e['assessment']['sha256']):e['assessment']
                  for e in history if e['action']=='evidence_assessed'}
+
+    def assess_once(candidate, candidate_cache, **audit):
+        key = (candidate['url'], candidate['sha256'])
+        if key not in assessments:
+            assessments[key] = assess_candidate(candidate, candidate_cache)
+            _write(db, 'evidence_assessed', assessment=assessments[key], **audit)
+
     original_hosts = set(sources)
     logged_links = {e['host'] for e in history if e['action']=='official_origin_linked'}
     add_sibling_fetcher = can_register
@@ -736,10 +762,7 @@ def _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetc
     for page in row['ir'].get('archive_pages', []):
         add_linked_sites({**page, 'outcome': 'publisher_links'})
     for candidate in known:
-        key=(candidate['url'],candidate['sha256'])
-        if key not in assessments:
-            assessments[key]=assess_candidate(candidate,cache)
-            _write(db,'evidence_assessed',assessment=assessments[key])
+        assess_once(candidate, cache)
     opening=next((e for e in reversed(history) if e['action']=='search_resumed'),history[0])
     round_plans=[e for e in planned.values() if e['seq']>opening['seq']]
     count=len(round_plans)
@@ -1035,10 +1058,7 @@ def _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetc
             if review_state:
                 _write(db, 'candidate_reviewed', step=step, state=review_state)
             known.append(candidate)
-            key=(candidate['url'],candidate['sha256'])
-            if key not in assessments:
-                assessments[key]=assess_candidate(candidate,f.cache_dir)
-                _write(db,'evidence_assessed',step=step,assessment=assessments[key])
+            assess_once(candidate, f.cache_dir, step=step)
         # Every step is reviewed. The verdict and its reasoning are audited; a
         # "correct" verdict becomes advice the next plan must weigh.
         if model is not None and budget.get('step_critic', 0):
@@ -1052,17 +1072,23 @@ def _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetc
                     _forced = options[_critic_verdict['pick'] - 1] if 0 < _critic_verdict['pick'] <= len(options) else None
                     if _forced:
                         options = [_forced] + [o for o in options if o.get('url') != _forced.get('url')]
-    # The rules finished. Let the model review the whole state: when they
-    # produced nothing but documents were read, the model reads those documents
-    # directly instead of only choosing from a rules-made menu.
-    if mode == 'agent' and model is not None and not row.get('candidates') and cache is not None:
-        _critic_reread(db, row, cache, start, end, model, budget)
-    need=followup_need(known,assessments)
     relevant, relevant_assessments = targeted_evidence()
+    # A different payment can leave the target unresolved. Assess any new
+    # proposals against the pinned document before applying the same date filter.
+    if mode == 'agent' and model is not None and not relevant and cache is not None:
+        observed_attempts = [attempt for entry in batch_audit.read(db)['entries']
+                             if entry['action']=='observed' for attempt in entry['attempts']]
+        candidates = _critic_reread(db, {**row, 'attempts': row['attempts'] + observed_attempts},
+                                    cache, start, end, model, budget, case_id, known_snapshots=assessments)
+        for candidate in candidates:
+            known.append(candidate)
+            assess_once(candidate, cache)
+        relevant, relevant_assessments = targeted_evidence()
     need=followup_need(relevant,relevant_assessments)
     continuation_state=('ready' if stop in _ROUND_LIMITS and frontier and budget['max_actions'] else
                         'waiting_sources' if not relevant or need and (need['missing'] or need['action']=='resolve_evidence_conflict')
                         else 'scope_review')
     _write(db,'case_stopped',reason=stop,remaining_actions=max(0,budget['max_actions']-count),
+           candidate_count=len(known),
            unresolved_evidence_need=need,navigation_cap=navigation_cap,unexamined_options=len(frontier),
            continuation=dict(state=continuation_state,frontier=frontier,blocked_hosts=sorted(blocked_hosts|denied_origins)))

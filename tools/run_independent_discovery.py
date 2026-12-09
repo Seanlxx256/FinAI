@@ -181,6 +181,7 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
                   'pre_split_amount_per_share', 'declaration_total_per_share',
                   'installment_count', 'installment_number'],
         evidence='each field quoted from the source with its span')
+    target_payment_date = getattr(a, 'target_payment_date', None)
     definition = dict(query=getattr(a,'query','window'),window=[str(a.start), str(a.end)], tickers=list(ids),
                     output_schema=output_schema,
                     source_registry={t:[ids[t],entry[t].get('ir_home')] for t in ids},registry_sha256=batch_audit.digest(entry),
@@ -196,6 +197,7 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
                     acquisition='frozen raw source replay' if corpus else 'fresh live official sources', implementation_sha256=fingerprint(),
                     runner_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
     if corpus:definition['raw_corpus_sha256']=corpus
+    if target_payment_date is not None:definition['target_payment_date']=target_payment_date.isoformat()
     if web_search!='off':definition['web_search']=web_search
     if web_search=='openai':definition['planner_allocation']='cumulative_with_one_search_reserved_per_security'
     if resume and (root/'protocol.json').exists():
@@ -219,6 +221,7 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
     publisher=fetcher(allowed_hosts={'www.nasdaq.com'},timeout=6,content_parse=True) if policy!='baseline' else None
     identity=fetcher(allowed_hosts={'www.nasdaq.com','www.nyse.com'},timeout=6,content_parse=True) if policy!='baseline' else None
     manifests = []
+    queue_receipts = {}
     with connect(root/'events.sqlite') as db:
         setup(db)
         for pos,t in enumerate(ids,1):  # serial SEC requests share the rate limiter and robots decisions
@@ -228,7 +231,7 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
                 if hashlib.sha256(prior).hexdigest()!=output.with_suffix('.sha256').read_text().strip():
                     raise RuntimeError('completed issuer manifest changed')
                 result=json.loads(prior)
-                enqueue_discovery(db,result)
+                queue_receipts[t] = enqueue_discovery(db,result)
                 manifests.append(result)
                 continue
             capture_started=time.monotonic()
@@ -298,34 +301,22 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
                                        web_fetcher=web,web_model=web_model,planning_trigger=planning_trigger,continue_search=continuation,
                                        issuer_fetcher_factory=bind_linked_origin,
                                        sibling_fetcher_factory=bind_corporate_sibling,sec_fetcher=sec,identity_fetcher=identity,
-                                       target_payment_date=getattr(a, 'target_payment_date', None))
+                                       target_payment_date=target_payment_date)
                     checkpoint=result['securities'][0]['research_agent']
                     if checkpoint['continuation']['state']!='ready' or checkpoint['rounds']>=research_rounds:
                         break
                     continuation=True
                 collect_listing_source(sec,result['securities'][0])
-            # The task supplies the announcement date, so it is the record's
-            # announcement even when the source document was published a day
-            # later (WDC publishes on 10-22 for a 10-21 declaration).
-            _announcement = getattr(a, 'announcement_date', None)
-            if _announcement:
-                for _security in result.get('securities', []):
-                    for _candidate in _security.get('candidates', []):
-                        _suggestions = [s for s in (_candidate.get('field_suggestions') or [])
-                                        if s.get('field') != 'announcement_date']
-                        _suggestions.append({'field': 'announcement_date', 'value': str(_announcement),
-                                             'quote': '', 'span': [],
-                                             'extractor': 'task_announcement_date_v1'})
-                        _candidate['field_suggestions'] = _suggestions
             result['acquisition_elapsed_ms']=round(1000*(time.monotonic()-capture_started))
             sha=save(output,result)
             atomic_write(output.with_suffix('.sha256'),(sha+'\n').encode())
-            enqueue_discovery(db,result)
+            queue_receipts[t] = enqueue_discovery(db,result)
             manifests.append(result)
             if getattr(a,'progress',False):
                 print(json.dumps(dict(stage='issuer_captured',position=pos,total=len(ids),ticker=t,
                                       candidate_documents=result['candidate_count'],
                                       acquisition_elapsed_ms=result['acquisition_elapsed_ms'])),flush=True)
+    candidate_queue_sha = save(root/'candidate-queue.json', queue_receipts)
     access_sha = save(root/'source-access.json', access_batch.report())
     batch = root/'research.sqlite'
     us_batch.initialize(batch,ids,str(a.start),str(a.end),[cache],manifests=manifests,
@@ -367,7 +358,8 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
                    model_configuration=cfg['configuration'],real_model_calls=sum(u['calls'] for u in usage),
                    batch_outcomes=research['summary']['discovery_outcomes'],work_slice=work)
     digest = save(root/'predictions.json',dict(protocol_sha256=protocol_sha,research_sha256=research_sha,case_results_sha256=case_sha,
-                   review_queue_sha256=queue_sha,source_access_sha256=access_sha,case_build_elapsed_ms=timings,
+                   review_queue_sha256=queue_sha,candidate_queue_sha256=candidate_queue_sha,
+                   source_access_sha256=access_sha,case_build_elapsed_ms=timings,
                    summary=summary,rows=[dict(ticker=r['ticker'],candidates=r['candidates'],
                    review_leads=r['review_leads'],evidence_log_sha256=hashlib.sha256((root/'issuers'/f"{r['ticker']}.json").read_bytes()).hexdigest()) for r in rows]))
     atomic_write(root/'predictions.sha256',(digest+'\n').encode())

@@ -23,6 +23,13 @@ AMOUNT_RX = re.compile(
     r"(?P<amt>\d*\.\d+|\d+(?:\.\d+)?)"
     r"\s*(?P<per>per\s+(?:common\s+|ordinary\s+)?share)", re.I)
 
+# An explicit per-share rate can precede the dividend noun.
+PREPOSED_DIVIDEND_AMOUNT_RX = re.compile(
+    r"(?<![\w.])(?P<cur>US\$|USD|C\$|CAD|EUR|€|\$)\s*"
+    r"(?P<amt>\d*\.\d+|\d+)\s+"
+    r"(?:(?:quarterly|monthly|semi[- ]?annual|regular|special|supplemental|cash)\s+){0,4}"
+    r"dividend\s+(?P<per>per\s+(?:common\s+|ordinary\s+)?share)\b", re.I)
+
 # Some declarations write the amount in words and repeat it in parentheses.
 # Require the two representations to agree before exposing an amount candidate.
 _WORD_AMOUNT_RX = re.compile(
@@ -76,6 +83,7 @@ def _learned_patterns():
 
 def _strict_amounts(text):
     yield from AMOUNT_RX.finditer(text)
+    yield from PREPOSED_DIVIDEND_AMOUNT_RX.finditer(text)
     for match in _WORD_AMOUNT_RX.finditer(text):
         if _written_value(match) == Decimal(match.group("amt")):
             yield match
@@ -727,6 +735,7 @@ def has_distribution_content(text: str) -> bool:
         return False
     return bool(_MONEY_PER_SHARE_RX.search(text)
                 or AMOUNT_RX.search(text)
+                or PREPOSED_DIVIDEND_AMOUNT_RX.search(text)
                 or AMOUNT_RX_LOOSE.search(text))
 
 

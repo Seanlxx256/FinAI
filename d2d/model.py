@@ -224,6 +224,7 @@ class ResearchAttempt:
     http_status: int | None = None
     detail: str = ""
     from_cache: bool = False
+    document: dict = field(default_factory=dict)
 
 
 @dataclass

@@ -29,7 +29,7 @@ from collections import OrderedDict
 
 from .model import Outcome, ResearchAttempt, SourceDocument, SourceType
 from .robots import RobotsPolicy, UNREACHABLE_RETRY_SECONDS
-from .textutil import html_to_text
+from .textutil import date_window, html_to_text
 from .transport import source_opener
 from . import snapshots
 
@@ -151,8 +151,11 @@ def _retry_delay(value):
     return 60
 
 
-_MONTH_RX = re.compile(r"\b(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.?\s+\d{1,2},?\s+\d{4}", re.I)
 _PER_SHARE_RX = re.compile(r"(?:\$|USD\s?)\s*\d+(?:\.\d+)?\s*(?:USD|per\s+share)?|\b\d+\.\d{2,4}\s*USD\b", re.I)
+
+
+def _has_dividend_data(text: str) -> bool:
+    return bool(_PER_SHARE_RX.search(text) and date_window(text))
 
 
 def _dividend_page_without_data(doc) -> bool:
@@ -162,7 +165,7 @@ def _dividend_page_without_data(doc) -> bool:
         return False
     if not re.search(r"\bdividends?\b", text, re.I):
         return False
-    return not (_PER_SHARE_RX.search(text) and _MONTH_RX.search(text))
+    return not _has_dividend_data(text)
 
 
 class Fetcher:
@@ -251,24 +254,38 @@ class Fetcher:
             doc.text = parsed["text"]
         elif parsed["quality_status"] in ("parse_failed", "binary_unhandled"):
             doc.text = ""
-        if self.mode != "replay" and self.render_js_shells and (
-                (parsed["quality_status"] == "js_shell" and not parsed["text"].strip())
-                or _dividend_page_without_data(doc)):
-            self._render_js_shell(doc)
+        if (self.mode != "replay" and self.render_js_shells and doc.ok
+                and doc.content_quality in ("ok", "js_shell", "template_shell")):
+            missing_data = _dividend_page_without_data(doc)
+            if missing_data or (parsed["quality_status"] == "js_shell" and not parsed["text"].strip()):
+                self._render_js_shell(doc, require_dividend_data=missing_data)
         self.parse_elapsed_ms += (time.monotonic() - started) * 1000
 
-    def _render_js_shell(self, doc) -> bool:
+    def _render_js_shell(self, doc, *, require_dividend_data=False) -> bool:
         from .content.render import render_html
         dom, note = render_html(doc.url, timeout=18, virtual_time_ms=4000)
+        trace = self.parse_records[-1] if self.parse_records else {}
+        trace["render"] = note
         if not dom:
-            if self.parse_records:
-                self.parse_records[-1]["render"] = note
+            trace["render_decision"] = "no_rendered_document"
             return False
         rendered_raw = dom.encode("utf-8")
+        parsed, _, _ = self.parse_snapshot(rendered_raw, {
+            "content_type": "text/html; charset=utf-8", "http_status": 200, "content_encoding": ""})
+        trace.update(rendered_sha256=parsed["content_hash"], rendered_text_chars=len(parsed["text"]),
+                     rendered_quality=parsed["quality_status"])
+        if parsed["quality_status"] != "ok" or not parsed["text"].strip():
+            trace["render_decision"] = "rendered_document_unusable"
+            return False
+        if require_dividend_data and not _has_dividend_data(parsed["text"]):
+            trace["render_decision"] = "rendered_document_missing_dividend_data"
+            return False
         meta = self._write_cache(doc.url, rendered_raw, 200,
-                                 "text/html; charset=utf-8", official=True)
-        parsed, _, _ = self.parse_snapshot(rendered_raw, meta)
+                                 "text/html; charset=utf-8", official=True, content_encoding="")
+        trace["render_decision"] = "rendered_document_selected"
         doc.sha256 = meta["sha256"]
+        doc.doc_id = SourceDocument.make_id(doc.url, rendered_raw)
+        doc.fetched_at = meta["fetched_at"]
         doc.snapshot_path = str(self.snapshot_body(doc.url, meta))
         doc.text = parsed["text"]
         doc.content_quality = parsed["quality_status"]
@@ -276,10 +293,22 @@ class Fetcher:
         doc.parser_version = parsed["parser_version"]
         doc.page_spans = parsed["pages"]
         doc.table_count = len(parsed["tables"])
-        if self.parse_records:
-            self.parse_records[-1].update(render=note, rendered_sha256=meta["sha256"],
-                                          rendered_text_chars=len(parsed["text"]))
         return True
+
+    def _record_document(self, attempt, doc, raw, meta):
+        if self.content_parse:
+            self._apply_parse(doc, raw, meta)
+        if doc.sha256:
+            attempt.document = {
+                "doc_id": doc.doc_id, "sha256": doc.sha256, "published": doc.published_at,
+                "fetched_at": doc.fetched_at, "accession": doc.accession,
+                "content_quality": doc.content_quality,
+            }
+            if self.content_parse:
+                trace = self.parse_records[-1]
+                attempt.document.update({k: trace[k] for k in (
+                    "render", "render_decision", "rendered_sha256",
+                    "rendered_text_chars", "rendered_quality") if k in trace})
 
     # ---------------- cache helpers ----------------
     def _key(self, url: str) -> str:
@@ -315,7 +344,8 @@ class Fetcher:
             self.cache_pin_invalid = True
             return None
 
-    def _write_cache(self, url: str, raw: bytes, status: int, ctype: str, *, official=False) -> dict:
+    def _write_cache(self, url: str, raw: bytes, status: int, ctype: str, *,
+                     official=False, content_encoding=None) -> dict:
         body_p, meta_p = self._paths(url)
         meta = {
             "url": url, "fetched_at": now_iso(), "http_status": status,
@@ -323,7 +353,8 @@ class Fetcher:
             "bytes": len(raw),
             # Recorded from P1 onward. Older sidecars lack it and the parse layer
             # reports that as a limitation instead of assuming identity.
-            "content_encoding": getattr(self, "_last_content_encoding", "") or "",
+            "content_encoding": (getattr(self, "_last_content_encoding", "") or ""
+                                 if content_encoding is None else content_encoding),
         }
         with snapshots.write_lock(body_p):
             if official:
@@ -406,12 +437,11 @@ class Fetcher:
                     sha256=meta["sha256"], snapshot_path=str(cached_path or self.snapshot_body(url,meta)),
                     published_at=published_at, title=title, text=text,
                     form=form, items=items, accession=accession)
-                self.recorder.add(step, source_type.value, url, Outcome.CACHED,
+                attempt = self.recorder.add(step, source_type.value, url, Outcome.CACHED,
                                   int((time.monotonic() - t0) * 1000),
                                   meta["http_status"], f"snapshot age {age_h:.1f}h",
                                   from_cache=True)
-                if self.content_parse:
-                    self._apply_parse(doc, raw, meta)
+                self._record_document(attempt, doc, raw, meta)
                 return doc
 
         if self.mode == "replay":
@@ -468,7 +498,7 @@ class Fetcher:
             official = source_type in (SourceType.ISSUER,SourceType.REGULATOR,SourceType.EXCHANGE)
             meta = self._write_cache(url, raw, status, ctype, official=official)
 
-        self.recorder.add(step, source_type.value, url, outcome, elapsed, status, err)
+        attempt = self.recorder.add(step, source_type.value, url, outcome, elapsed, status, err)
 
         text = self._decode(raw, ctype) if raw is not None else ""
         doc = SourceDocument(
@@ -478,8 +508,7 @@ class Fetcher:
             sha256=meta.get("sha256", ""), snapshot_path=str(self.snapshot_body(url,meta)) if meta else "",
             published_at=published_at, title=title, error=err, text=text,
             form=form, items=items, accession=accession)
-        if self.content_parse:
-            self._apply_parse(doc, raw, meta or {"content_type": ctype, "http_status": status})
+        self._record_document(attempt, doc, raw, meta or {"content_type": ctype, "http_status": status})
         return doc
 
     # ---------------- network ----------------

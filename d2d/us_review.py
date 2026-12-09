@@ -106,10 +106,12 @@ def enqueue_discovery(db, report):
     """Queue document identities and evidence offsets. Keep source text in snapshots."""
     queued = 0
     skipped = []
+    dispositions = []
     run_id = _digest(_json(report).encode())
     coverage = {key: report.get(key) for key in ("start", "end", "mode", "candidate_count")}
     coverage["securities"] = [{key: security.get(key) for key in
-                               ("ticker", "sec", "ir", "research_agent", "review_leads", "documents_available", "attempt_counts")}
+                               ("ticker", "sec", "ir", "research_agent", "review_leads",
+                                "documents_available", "attempt_counts", "candidate_checks")}
                               for security in report["securities"]]
     with db:
         db.execute("BEGIN IMMEDIATE")
@@ -118,9 +120,11 @@ def enqueue_discovery(db, report):
         for security in report["securities"]:
             ticker = _required(security, "ticker").upper()
             for candidate in security["candidates"]:
+                reference = {"ticker": ticker, "doc_id": candidate.get("doc_id"),
+                             "url": candidate.get("url"), "sha256": candidate.get("sha256")}
                 if not candidate.get("sha256") or candidate.get("source_type") not in {"REGULATOR", "ISSUER"}:
-                    skipped.append({"ticker": ticker, "doc_id": candidate.get("doc_id"),
-                                    "reason": "official document digest required"})
+                    skipped.append({**reference, "reason": "official document digest required"})
+                    dispositions.append({**skipped[-1], "outcome": "skipped"})
                     continue
                 digest = _sha256(_required(candidate, "sha256"))
                 url = normalize_url(_required(candidate, "url"))
@@ -139,8 +143,10 @@ def enqueue_discovery(db, report):
                 cursor = db.execute("INSERT OR IGNORE INTO discovery_candidate VALUES (?,?,?,?,?,?)",
                                     (key, ticker, url, digest, _json(metadata), _now()))
                 queued += cursor.rowcount
+                dispositions.append({**reference, "candidate_id": key,
+                                     "outcome": "queued" if cursor.rowcount else "already_queued"})
                 db.execute("INSERT OR IGNORE INTO discovery_run_candidate VALUES (?,?)", (run_id, key))
-    return {"run_id": run_id, "queued": queued, "skipped": skipped}
+    return {"run_id": run_id, "queued": queued, "skipped": skipped, "dispositions": dispositions}
 
 
 def list_candidates(db, *, pending_only=True):

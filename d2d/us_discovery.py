@@ -683,7 +683,7 @@ def discover(fetcher, tickers, start, end, *, announcement=None, issuer_registry
                              announcement=announcement,
                              max_pages=max_ir_pages, approved_live=ir_fetcher is not None)
         unique_docs = {doc.doc_id: doc for doc in docs + ir_docs if doc.doc_id}
-        candidates, unresolved = [], []
+        candidates, unresolved, candidate_checks = [], [], []
         for doc in unique_docs.values():
             doc_candidates = _installment_candidates(doc)
             if not doc_candidates:
@@ -692,20 +692,31 @@ def discover(fetcher, tickers, start, end, *, announcement=None, issuer_registry
                     from .research_tools import _table_candidate
                     candidate = _table_candidate(doc, start, end)
                 doc_candidates = [candidate] if candidate else []
+            source_ref = {"url": doc.url, "sha256": doc.sha256, "doc_id": doc.doc_id}
+            if not doc_candidates:
+                if not doc.ok:
+                    reason = doc.error or "document_unavailable"
+                elif doc.content_quality not in ("", "ok"):
+                    reason = doc.content_quality
+                else:
+                    reason = "no_distribution_candidate"
+                candidate_checks.append({**source_ref, "outcome": "rejected", "reason": reason})
             for candidate in doc_candidates:
                 reason = ("issuer_identity_conflict" if coverage.get("status") in ("registered_identity_mismatch","registered_ticker_mismatch") else
                           "different_security_class" if preferred_headline(doc) else
                           "publication_date_unresolved" if not doc.published_at else None)
+                if not reason and _stale_candidate(candidate, start):
+                    reason = "stale_event_dates"
                 if reason:
-                    unresolved.append({"url":doc.url,"sha256":doc.sha256,"doc_id":doc.doc_id,"reason":reason})
-                elif _stale_candidate(candidate, start):
-                    unresolved.append({"url":doc.url,"sha256":doc.sha256,"doc_id":doc.doc_id,
-                                       "reason":"stale_event_dates"})
+                    unresolved.append({**source_ref, "reason": reason})
+                    candidate_checks.append({**source_ref, "outcome": "rejected", "reason": reason})
                 else:
                     candidates.append(candidate)
+                    candidate_checks.append({**source_ref, "outcome": "candidate_added",
+                                             "fields": sorted({field["field"] for field in candidate["field_suggestions"]})})
         rows = fetcher.recorder.attempts[ticker_attempt_start:]
         reports.append({"ticker": ticker, "sec": coverage, "ir": ir, "candidates": candidates,
-                        "review_leads":unresolved,
+                        "review_leads":unresolved, "candidate_checks": candidate_checks,
                         "documents_available": sum(doc.ok for doc in unique_docs.values()),
                         "attempt_counts": dict(Counter(attempt.outcome.value for attempt in rows)),
                         "attempts": [asdict(attempt) for attempt in rows]})
