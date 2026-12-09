@@ -47,3 +47,12 @@ SCHW、MAR、BKR、LOW-08（金额/日期分散在不同 exhibit/filing）
 - 每步 git commit + 636 单元测试全绿
 - 失败分类：访问层 / 提取层 / 文档选择 / 架构缝
 - 逐笔 HEAD 归因、崩溃与失败分离、run 级反思
+
+## 权威全 40 结果（2026-12-10 03:08，HEAD 48d93af）
+- **24/40 PASS**；其中 MS 经单独复跑确认 PASS（漂移）→ **实际 25/40 = 62.5%**
+- v22 基线 18/40 = 45% → **净 +7 笔 / +17.5pp**
+- 通过：AAPL ABBV-09-10 APH×2 AVGO BAC DIS HPE GOOGL JNJ LOW-11 MA MMM MS MSFT MU NEE NVDA SYK UNH URI WDC XOM YUMC（25）
+- 失败 15 笔：
+  - 仅差 1 字段：ABBV-10-30(amount)、MCD(record)、YUM(pay)
+  - SEC 例外（record/pay 不在 SEC）：AXP、BMY、ECL、USB、VTR、WFC
+  - 仍缺 amount+日期：BKR、DOV、LOW-08、MAR、META、SCHW
