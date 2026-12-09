@@ -635,6 +635,24 @@ def _stale_candidate(candidate, start):
     return False
 
 
+def _filing_documents(sec, cik, filing, max_docs, attempts=2):
+    """Read a filing's documents, retrying once on an empty result.
+
+    A single SEC timeout used to drop a whole document set, which silently
+    changed the evidence a case saw and made pass/fail flip between runs.
+    """
+    docs = []
+    for _ in range(max(1, attempts)):
+        try:
+            docs = sec.filing_documents(cik, filing, exhibits=True, max_docs=max_docs)
+        except Exception:
+            docs = []
+        if docs:
+            return docs
+        time.sleep(1.0)
+    return docs
+
+
 def _select_dividend_filings(chosen, limit):
     recent = chosen[:limit]
     if len(chosen) <= limit or limit == 1:
@@ -743,7 +761,7 @@ def discover(fetcher, tickers, start, end, *, announcement=None, issuer_registry
                                            (pair[1].get('accessionNumber') or '')))
                 for _, filing in _select_dividend_filings(chosen, max_filings):
                     _before = len(docs)
-                    docs.extend(sec.filing_documents(cik, filing, exhibits=True, max_docs=max_docs))
+                    docs.extend(_filing_documents(sec, cik, filing, max_docs))
                     # A 10-Q/10-K body carries no publication date, so every
                     # candidate from it was rejected as "publication_date
                     # unresolved". The filing date from the submissions index is
@@ -799,8 +817,7 @@ def discover(fetcher, tickers, start, end, *, announcement=None, issuer_registry
                             _filing = _match or {"accessionNumber": _pick["accn"],
                                                  "form": _pick.get("form")}
                             _added_before = len(docs)
-                            docs.extend(sec.filing_documents(cik, _filing, exhibits=True,
-                                                             max_docs=max_docs))
+                            docs.extend(_filing_documents(sec, cik, _filing, max_docs))
                             _filed = _filing.get("filingDate") or _filing.get("filed") or _pick.get("filed")
                             for _d in docs[_added_before:]:
                                 if _filed and not getattr(_d, "published_at", None):
