@@ -97,6 +97,11 @@ def _same(gt_field, expected, fields):
 
 
 
+# Discovery is bounded at 150s and research at 600s per round set; the outer
+# kill must sit above that or the widened budgets are unreachable.
+SUBprocess_CAP = 900
+
+
 def _run_reflection(results: list[dict]) -> dict:
     """Cluster a whole run's failures so a strategy defect is visible.
 
@@ -229,7 +234,7 @@ def main():
         process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                    text=True, start_new_session=True)
         try:
-            stdout, stderr = process.communicate(timeout=300)
+            stdout, stderr = process.communicate(timeout=SUBprocess_CAP)
             returncode = process.returncode
         except subprocess.TimeoutExpired:
             import os as _os
@@ -239,7 +244,7 @@ def main():
             except (ProcessLookupError, PermissionError):
                 process.kill()
             process.communicate()
-            print(f"  {slug} runner exceeded 300s and was killed")
+            print(f"  {slug} runner exceeded {SUBprocess_CAP}s and was killed")
             stdout, stderr, returncode = "", "", None
         if returncode not in (None, 0):
             print(f"  {slug} runner exited {returncode}: "
