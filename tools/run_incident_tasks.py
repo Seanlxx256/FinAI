@@ -266,11 +266,12 @@ def main():
     start_head = _head()
     results = []
     for index, incident in enumerate(incidents, 1):
-        if start_head and _head() != start_head:
-            print(f"ABORT: HEAD moved from {start_head[:10]} during the batch; "
-                  "this run is not a single-tree measurement. Re-run on a frozen tree "
-                  "or a dedicated git worktree.")
-            break
+        current_head = _head()
+        if start_head and current_head != start_head:
+            # Somebody committed mid-batch. Do not throw the run away: each case
+            # records its own HEAD below, so the batch can be judged per case.
+            print(f"  NOTE: HEAD moved {start_head[:10]} -> {current_head[:10]}; "
+                  "cases are attributed per commit in the summary.")
         slug = f"{incident['ticker']}-{incident['announcement_date']}"
         target = args.out / slug
         if not args.skip_run:
@@ -337,6 +338,16 @@ def main():
         print("\nrun reflection:")
         for line in reflection["advice"]:
             print(f"  - {line}")
+    by_head: dict[str, list[int]] = {}
+    for item in results:
+        tag = (item.get("head") or "unknown")[:10]
+        bucket = by_head.setdefault(tag, [0, 0])
+        bucket[1] += 1
+        bucket[0] += 1 if item["success"] else 0
+    if len(by_head) > 1:
+        print("\nper-commit results (mixed tree):")
+        for tag, (ok_count, total) in sorted(by_head.items()):
+            print(f"  {tag}: {ok_count}/{total}")
     passed = sum(item["success"] for item in results)
     print(f"\nsuccess: {passed}/{len(results)} = {passed / len(results):.1%}" if results else "no incidents")
     args.out.mkdir(parents=True, exist_ok=True)
