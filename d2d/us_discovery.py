@@ -759,7 +759,11 @@ def discover(fetcher, tickers, start, end, *, announcement=None, issuer_registry
                         key=lambda pair: (abs((pair[0] - _ann).days)
                                            if pair[0] else 10**9,
                                            (pair[1].get('accessionNumber') or '')))
-                for _, filing in _select_dividend_filings(chosen, max_filings):
+                # Read the documents of EVERY filing in the window, not only the
+                # ones the dividend heuristic selected: when a declaration sits in
+                # an exhibit the heuristic ranked out (MAR/META/SCHW), the field
+                # simply never enters the candidate set.
+                for _, filing in chosen[:max_filings]:
                     _before = len(docs)
                     docs.extend(_filing_documents(sec, cik, filing, max_docs))
                     # A 10-Q/10-K body carries no publication date, so every
