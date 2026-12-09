@@ -96,6 +96,50 @@ def _same(gt_field, expected, fields):
     return got is not None and str(got) == expected
 
 
+
+def _run_reflection(results: list[dict]) -> dict:
+    """Cluster a whole run's failures so a strategy defect is visible.
+
+    The per-step critic only sees one case at a time. This looks at the run as a
+    distribution: if most failures share one cause, the cause is the strategy,
+    not the case.
+    """
+    from collections import Counter
+    failures = [item for item in results if not item["success"]]
+    buckets: Counter = Counter()
+    examples: dict[str, list[str]] = {}
+    for item in failures:
+        slug = f"{item['ticker']}-{item['announcement_date']}"
+        missing = item.get("missing") or []
+        if not item.get("got"):
+            bucket = "access:no_candidate"
+        elif missing == ["payment_date"]:
+            bucket = "extract:missing_payment_date"
+        elif missing == ["announcement_date"]:
+            bucket = "extract:missing_announcement_date"
+        else:
+            bucket = "extract:multiple_fields:" + ",".join(missing)
+        buckets[bucket] += 1
+        examples.setdefault(bucket, []).append(slug)
+    advice = []
+    for bucket, count in buckets.most_common():
+        if bucket == "access:no_candidate" and count >= max(3, len(failures) // 2):
+            advice.append(
+                f"{count} incidents produced no candidate at all: question the access "
+                "strategy (robots policy, headless render, archive fallback) rather "
+                "than the extractor.")
+        elif bucket.startswith("extract:missing_payment") and count >= 2:
+            advice.append(
+                f"{count} incidents are missing only payment_date: widen the payment "
+                "phrasing patterns instead of re-planning the research.")
+        elif bucket.startswith("extract:multiple") and count >= 2:
+            advice.append(
+                f"{count} incidents are missing several extraction fields: check the "
+                "document selection before the per-field patterns.")
+    return {"failures": len(failures), "buckets": dict(buckets.most_common()),
+            "examples": examples, "advice": advice}
+
+
 def evaluate(candidate_dir, incident):
     """Pass when the five core columns match; report optional coverage too."""
     db_path = Path(candidate_dir) / "events.sqlite"
@@ -244,6 +288,13 @@ def main():
         print(f"[{index:2}/{len(incidents)}] {'PASS' if ok else 'FAIL'} {slug:23} "
               f"core_missing={missing} optional_missing={optional_missing}")
 
+    reflection = _run_reflection(results)
+    args.out.mkdir(parents=True, exist_ok=True)
+    (args.out / "reflection.json").write_text(json.dumps(reflection, indent=2, ensure_ascii=False))
+    if reflection["advice"]:
+        print("\nrun reflection:")
+        for line in reflection["advice"]:
+            print(f"  - {line}")
     passed = sum(item["success"] for item in results)
     print(f"\nsuccess: {passed}/{len(results)} = {passed / len(results):.1%}" if results else "no incidents")
     args.out.mkdir(parents=True, exist_ok=True)
