@@ -589,6 +589,15 @@ def _stale_candidate(candidate, start):
     # A 10-Q dividend note also quotes earlier quarters. The candidate is only
     # stale when EVERY event date it carries precedes the window, not when one
     # of several is old (SCHW).
+    # A document published inside the window is itself current, even when its
+    # dividend note also quotes earlier quarters (a 10-Q names 3-4 of them).
+    publication = candidate.get("publication_date")
+    if publication:
+        try:
+            if date.fromisoformat(str(publication)) >= start:
+                return False
+        except (TypeError, ValueError):
+            pass
     if seen and max(seen) < start:
         return True
     return False
