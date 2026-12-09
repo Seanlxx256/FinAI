@@ -74,3 +74,15 @@ AXP, BKR, BMY, DOV, JNJ → robots/内容 403。
 - 假定 XBRL accn → `sec.filing_documents(cik, {"accessionNumber": accn})` 能取到正文
 - 实测未改善：需确认 (a) `_pick` 是否为 None（as_of/band），(b) 该最小 filing dict 是否被 filing_documents 接受
 - 下一步：把 `_pick`、`_accn`、新增文档数写入 manifest 的 sec coverage，逐项确认后再调
+
+## 第 8-9 轮结论（23:55）：瓶颈收敛到"研究阶段的文档不回流到候选"
+已累计 26/40 = 65%（WDC、XOM、JNJ 新增）。剩余可攻：AXP/SCHW/WFC（只差日期）、MAR/ECL/BKR/LOW-08。
+SCHW 实测证据：
+- chosen = 8-K 2026-11-12 (items 8.01=股息声明) + 8-K 10-15 (2.02)
+- 实际抓取：d82828dex42/51、XBRL JSON、10-Q schw-20260930.htm
+- 10-Q 文本可提取 amount+pay（诊断已验证），但它是在**研究阶段**抓的，
+  候选在 discover 阶段已构建完毕 → 新文档的字段没有回流
+- 结论：不是正则问题，是架构缝：research 新增文档不重建候选
+下一步：
+1. 在 run_independent_discovery._work 研究结束后，用全部已捕获文档重建候选并重新 publish
+2. 这样 AXP/SCHW/WFC 这类"日期在后续文档里"的票可自动补齐
