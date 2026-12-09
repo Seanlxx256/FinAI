@@ -681,6 +681,24 @@ def discover(fetcher, tickers, start, end, *, announcement=None, issuer_registry
                     for day, filing in chosen][:20]
                 for _, filing in _select_dividend_filings(chosen, max_filings):
                     docs.extend(sec.filing_documents(cik, filing, exhibits=True, max_docs=max_docs))
+                # XBRL names the exact filing that tagged the dividend. Read
+                # that filing so record/payment dates come from the same
+                # disclosure as the amount, with no full-text search needed.
+                import os as _os
+                if _os.environ.get("CA_EVIDENCE_XBRL") == "1":
+                    try:
+                        from datetime import timedelta as _td
+                        from .sources.xbrl import XbrlAdapter
+                        _facts, _ = XbrlAdapter(fetcher).facts(int(cik))
+                        _pick = (XbrlAdapter.rate_only(_facts, (end + _td(days=45)).isoformat())
+                                 if _facts else None)
+                        if _pick and _pick.get("accn"):
+                            _filing = {"accessionNumber": _pick["accn"],
+                                       "form": _pick.get("form")}
+                            docs.extend(sec.filing_documents(cik, _filing, exhibits=True,
+                                                             max_docs=max_docs))
+                    except Exception:
+                        pass
                 sec_attempts = fetcher.recorder.attempts[ticker_attempt_start:]
                 allowed = {'OK', 'CACHED'}
                 coverage['retrieval'] = {
