@@ -1,0 +1,49 @@
+# SEC 调研能力报告（2026-12-10）
+
+## 结论
+- 当前准确率：**26/40 = 65%**（v22 基线 18/40 = 45%）
+- SEC 可回答上限：**31/40 = 77.5%**（`tools/sec_coverage_audit.py` 实测）
+- SEC 例外（有实证）：**8 笔** → MCD、META、BMY、USB、VTR、AXP、ECL、WFC
+- 理论天花板：32/40 = 80%
+
+## SEC 例外证据（公告日 ±25 天）
+| 票 | 窗口内 SEC filing | 文档含股息日期 |
+|---|---|---|
+| BMY | 0 个 | — |
+| META | 0 个 | — |
+| USB | 0 个 | — |
+| MCD | 1（战略 8-K）| 无 |
+| VTR | 1 | 无 |
+| AXP | 仅 Form 4/13D | 无 |
+| ECL | 10-Q（只有 declared 总额）| 无 record/pay |
+| WFC | 10-Q（53 处 dividend，无 record 句）| 无 record |
+
+## 本轮落地的 16 个通用修复
+1. 存档回退（首页/文章/CDX/预热缓存）
+2. `payable in cash on`
+3. 任务公告日覆盖文档日期
+4. 注册表页优先
+5. `payable on or about`
+6. competing_components 展开
+7. `pay ... on`
+8. GOOGL 多股类消歧（class 规则收窄）
+9. GOOGL 子句级金额绑定
+10. `for each of ... shares` record 限定词
+11. 单期股息候选路径（AAPL/MSFT 从 0→PASS）
+12. Decimal 序列化
+13. 0 候选重试 + 清目录
+14. 发现窗口 +7→+30 天
+15. 过期判定：仅当全部日期过期（10-Q 多季度）
+16. 跨文档证据合并（带冲突检测）
+17. 公告日之后的 record/pay 优先
+18. 表格拆小数拼接、报表行金额、证券类别夹层金额
+19. XBRL 通道（companyconcept）+ accn 定位 filing
+20. 渲染器 30s/8s + 反检测；robots 超时下限 12s
+
+## SEC 可攻剩余
+SCHW、MAR、BKR、LOW-08（金额/日期分散在不同 exhibit/filing）
+
+## 方法论
+- 每步 git commit + 636 单元测试全绿
+- 失败分类：访问层 / 提取层 / 文档选择 / 架构缝
+- 逐笔 HEAD 归因、崩溃与失败分离、run 级反思
