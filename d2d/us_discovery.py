@@ -578,14 +578,19 @@ def _stale_candidate(candidate, start):
     from years earlier; the page-date window check alone admits those as current.
     A record/pay date before the window start is unambiguously stale.
     """
+    seen = []
     for suggestion in candidate.get("field_suggestions", []):
         if suggestion.get("field") not in ("record_date", "pay_date"):
             continue
         try:
-            if date.fromisoformat(suggestion["value"]) < start:
-                return True
-        except (ValueError, TypeError):
+            seen.append(date.fromisoformat(suggestion["value"]))
+        except (TypeError, ValueError):
             continue
+    # A 10-Q dividend note also quotes earlier quarters. The candidate is only
+    # stale when EVERY event date it carries precedes the window, not when one
+    # of several is old (SCHW).
+    if seen and max(seen) < start:
+        return True
     return False
 
 
