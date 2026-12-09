@@ -1562,6 +1562,7 @@ def main():
     p.add_argument("--trace",type=Path,required=True)
     p.add_argument("--cache",type=Path,action="append",required=True)
     p.add_argument("--minimum",type=int,default=2)
+    p.add_argument("--out",type=Path,help="persist proposals with provenance")
     p.set_defaults(fn=experience_command)
     from d2d.review_policy import transition
     p = sub.add_parser("review-policy",help="propose, activate or retire a scoped AI review rule")

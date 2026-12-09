@@ -22,6 +22,13 @@ _TABLE_COLS = {
     # of the entries above, so its whole table was skipped.
     "declared": "declaration_date",
     "declaration": "declaration_date",
+    # Front-ends label the announcement column "Announced" (Bank of America's
+    # dividend widget) and the ex-date "Ex-Div Date", which normalise to keys the
+    # table above did not cover.
+    "announced": "declaration_date",
+    "announcement": "declaration_date",
+    "exdivdate": "ex_date",
+    "exdate2": "ex_date",
     "record": "record_date",
     "payable": "pay_date",
     "payment": "pay_date",
@@ -40,7 +47,7 @@ _PER_SHARE_HEADERS = {
 _TABLE_AMOUNT = re.compile(
     r"(?:(?P<prefix>US[$]|CA?[$]|USD|CAD|EUR|GBP|[$€£])\s*)?"
     r"(?P<amount>[0-9]+(?:\.[0-9]+)?|\.[0-9]+)"
-    r"(?:\s+(?P<suffix>USD|CAD|EUR|GBP))?", re.I)
+    r"(?:\s*(?P<suffix>USD|CAD|EUR|GBP))?", re.I)
 _CURRENCY_CODES = {"US$": "USD", "C$": "CAD", "CA$": "CAD", "€": "EUR", "£": "GBP"}
 _STANDALONE_CURRENCY = {"$", "USD", "CAD", "EUR", "GBP", *_CURRENCY_CODES}
 

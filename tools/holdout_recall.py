@@ -21,7 +21,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from decimal import Decimal, InvalidOperation
+
 from d2d.ground_truth_db import connect
+
+
+def _amt(value):
+    try:
+        return Decimal(str(value)).normalize()
+    except (InvalidOperation, ValueError, TypeError):
+        return None
 
 
 def split_tickers(tickers, bucket=3, salt="us-dividend-holdout-v1"):
@@ -68,7 +77,7 @@ def load_candidates(run_dir):
         for c in m.get("competing_components", []):
             if c.get("amount"):
                 amounts.add(c["amount"])
-            if c.get("dates", {}).get("record_date"):
+            if (c.get("dates") or {}).get("record_date"):
                 records.add(c["dates"]["record_date"])
         out.setdefault(row["ticker"], []).append((amounts, records))
     conn.close()
@@ -81,7 +90,7 @@ def recall(events, tickers, candidates):
     found = 0
     for e in in_scope:
         hits = candidates.get(e["ticker"], [])
-        if any(e["amount"] in amts and e["record"] in recs for amts, recs in hits):
+        if any(_amt(e["amount"]) in {_amt(a) for a in amts} and e["record"] in recs for amts, recs in hits):
             found += 1
     return found, len(in_scope)
 

@@ -1,0 +1,251 @@
+"""Run the ground-truth dividend incidents as point-in-time tasks.
+
+Each task is (ticker, announcement_date). The agent is given only those two
+parameters plus a narrow window around the announcement; it must return the
+corporate action with amount, record date and payment date. A task succeeds only
+when all three fields match the ground truth.
+
+    python3 tools/run_incident_tasks.py --out runs/model-local/incidents-v1 \
+        --research-policy agent --model auto
+"""
+
+import argparse
+import json
+import subprocess
+import sys
+from datetime import date, timedelta
+from decimal import Decimal, InvalidOperation
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from d2d.ground_truth_db import connect
+
+
+def load_incidents(db_path, start, end):
+    db = connect(db_path)
+    incidents = []
+    for row in db.execute(
+            "SELECT e.security_id, v.dates, v.terms FROM events e "
+            "JOIN event_versions v ON v.event_id=e.id "
+            "WHERE v.version=(SELECT max(version) FROM event_versions w WHERE w.event_id=e.id) "
+            "AND e.family='CASH_DIVIDEND'"):
+        ticker = row["security_id"].split(":")[1]
+        dates, terms = json.loads(row["dates"]), json.loads(row["terms"])
+        announced = dates.get("announcement_date")
+        if not announced or not (start <= date.fromisoformat(announced) <= end):
+            continue
+        # The five core columns must all match. Everything else is "extract if
+        # present": an optional field that is absent from the document is not a
+        # failure, and an optional field the source states is a completeness win.
+        core = {"announcement_date": announced}
+        if terms.get("amount_per_share") is not None:
+            core["amount_per_share"] = str(terms["amount_per_share"])
+        for key in ("record_date", "payment_date"):
+            if dates.get(key) is not None:
+                core[key] = str(dates[key])
+        optional = {}
+        for key in ("ex_date", "board_approval_date"):
+            if dates.get(key) is not None:
+                optional[key] = str(dates[key])
+        for key in ("amount_basis", "pre_split_amount_per_share",
+                    "declaration_total_per_share", "installment_count", "installment_number"):
+            if terms.get(key) is not None:
+                optional[key] = str(terms[key])
+        incidents.append({
+            "ticker": ticker,
+            "announcement_date": announced,
+            "core": core,
+            "optional": optional,
+            "expected": {**core, **optional},
+        })
+    db.close()
+    return sorted(incidents, key=lambda item: (item["ticker"], item["announcement_date"]))
+
+
+def _amount(value):
+    try:
+        return Decimal(str(value)).normalize()
+    except (InvalidOperation, ValueError, TypeError):
+        return None
+
+
+# GT field name -> candidate field name
+FIELD_MAP = {
+    "amount_per_share": "distribution_amount",
+    "record_date": "record_date",
+    "payment_date": "pay_date",
+    "announcement_date": "announcement_date",
+    "ex_date": "ex_date",
+    "board_approval_date": "board_approval_date",
+    "amount_basis": "amount_basis",
+    "pre_split_amount_per_share": "pre_split_amount",
+    "declaration_total_per_share": "declaration_total",
+    "installment_count": "installment_count",
+    "installment_number": "installment_number",
+}
+
+
+def _same(gt_field, expected, fields):
+    got = fields.get(FIELD_MAP.get(gt_field, gt_field))
+    if gt_field == "amount_per_share":
+        return _amount(got) == _amount(expected)
+    if gt_field in ("pre_split_amount_per_share", "declaration_total_per_share"):
+        return _amount(got) == _amount(expected)
+    return got is not None and str(got) == expected
+
+
+def evaluate(candidate_dir, incident):
+    """Pass when the five core columns match; report optional coverage too."""
+    db_path = Path(candidate_dir) / "events.sqlite"
+    if not db_path.is_file():
+        return False, [], list(incident["core"]), []
+    import sqlite3
+    conn = sqlite3.connect(db_path)
+    found = []
+    for ticker, metadata in conn.execute(
+            "SELECT ticker, metadata FROM discovery_candidate WHERE ticker=?", (incident["ticker"],)):
+        payload = json.loads(metadata)
+        fields = {s["field"]: s["value"] for s in payload.get("field_suggestions", [])}
+        fields.setdefault("announcement_date", payload.get("publication_date"))
+        fields["ticker"] = ticker
+        found.append(fields)
+        # A declaration with more than one tranche stores the other tranches as
+        # competing components. They are real answers for their own event, so a
+        # second announcement date must be scored against them too.
+        for component in payload.get("competing_components") or []:
+            if not isinstance(component, dict):
+                continue
+            alternative = dict(fields)
+            if component.get("amount") is not None:
+                alternative["distribution_amount"] = component["amount"]
+            for name, value in (component.get("dates") or {}).items():
+                alternative[name] = value
+            if component.get("installment_number") is not None:
+                alternative["installment_number"] = component["installment_number"]
+            found.append(alternative)
+    conn.close()
+    core, optional = incident["core"], incident["optional"]
+    best_missing = list(core)
+    best_optional_miss = list(optional)
+    for fields in found:
+        missing = [n for n, v in core.items() if not _same(n, v, fields)]
+        optional_missing = [n for n, v in optional.items() if not _same(n, v, fields)]
+        if not missing:
+            return True, found, [], optional_missing
+        if len(missing) < len(best_missing):
+            best_missing, best_optional_miss = missing, optional_missing
+    return False, found, best_missing, best_optional_miss
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--db", type=Path, default=ROOT / "data/ground-truth.sqlite")
+    parser.add_argument("--start", type=date.fromisoformat, default=date(2025, 12, 1))
+    parser.add_argument("--end", type=date.fromisoformat, default=date(2026, 12, 7))
+    parser.add_argument("--research-policy", default="agent")
+    parser.add_argument("--model", default="auto")
+    parser.add_argument("--max-model-calls", type=int, default=40)
+    parser.add_argument("--max-model-tokens", type=int, default=60000)
+    parser.add_argument("--only", help="comma-separated tickers to run")
+    parser.add_argument("--review-candidates", type=int, default=0,
+                        help="1 = the model confirms or replaces each extractor candidate")
+    parser.add_argument("--step-critic", type=int, default=0,
+                        help="1 = review every step and record the verdict in the audit trail")
+    parser.add_argument("--limit", type=int, default=0,
+                        help="run only N incidents")
+    parser.add_argument("--offset", type=int, default=0,
+                        help="skip the first N incidents")
+    parser.add_argument("--llm-planner", type=int, default=0,
+                        help="1 = the model chooses every step and records its reasoning")
+    parser.add_argument("--skip-run", action="store_true", help="evaluate existing runs only")
+    args = parser.parse_args()
+
+    incidents = load_incidents(args.db, args.start, args.end)
+    if args.only:
+        wanted = {t.strip().upper() for t in args.only.split(",")}
+        incidents = [i for i in incidents if i["ticker"] in wanted]
+    if args.offset > 0:
+        incidents = incidents[args.offset:]
+    if args.limit > 0:
+        incidents = incidents[:args.limit]
+    print(f"{len(incidents)} incidents")
+
+    def _run(command, slug):
+        """Run one discovery subprocess; the timeout kills the whole group."""
+        # Run in its own process group: a timeout must kill the renderer
+        # grandchildren too, or their pipes keep the parent waiting forever.
+        process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                   text=True, start_new_session=True)
+        try:
+            stdout, stderr = process.communicate(timeout=300)
+            returncode = process.returncode
+        except subprocess.TimeoutExpired:
+            import os as _os
+            import signal as _signal
+            try:
+                _os.killpg(_os.getpgid(process.pid), _signal.SIGKILL)
+            except (ProcessLookupError, PermissionError):
+                process.kill()
+            process.communicate()
+            print(f"  {slug} runner exceeded 300s and was killed")
+            stdout, stderr, returncode = "", "", None
+        if returncode not in (None, 0):
+            print(f"  {slug} runner exited {returncode}: "
+                  f"{(stderr or stdout or '').strip()[-500:]}")
+
+    results = []
+    for index, incident in enumerate(incidents, 1):
+        slug = f"{incident['ticker']}-{incident['announcement_date']}"
+        target = args.out / slug
+        if not args.skip_run:
+            announced = date.fromisoformat(incident["announcement_date"])
+            command = [
+                sys.executable, str(ROOT / "tools" / "run_independent_discovery.py"),
+                "--ticker", incident["ticker"],
+                "--registry", str(ROOT / "data" / "watchlists" / "jglo-us-46"),
+                "--query", "window",
+                # The SEC filing may predate the press-release announcement (ABBV
+                # files the 8-K a week before the release), so the discovery window
+                # is wider than the announcement day itself.
+                "--start", (announced - timedelta(days=14)).isoformat(),
+                "--end", (announced + timedelta(days=7)).isoformat(),
+                "--out", str(target),
+                "--research-policy", args.research_policy,
+                "--model", args.model,
+                "--max-model-calls", str(args.max_model_calls),
+                "--max-model-tokens", str(args.max_model_tokens),
+                "--web-search", "off",
+                "--max-filings", "6", "--max-docs", "3",
+                "--max-research-actions", "20", "--max-research-seconds", "120",
+                "--research-rounds", "1",
+                "--max-research-plans", "20",
+                "--announcement-date", incident["announcement_date"],
+                "--review-candidates", str(args.review_candidates),
+                "--step-critic", str(args.step_critic),
+                "--llm-planner", str(args.llm_planner),
+            ]
+            _run(command, slug)
+        ok, got, missing, optional_missing = evaluate(target, incident)
+        # A discovery round can transiently return no candidate at all (the
+        # planner walked a different path); retry once before reporting a miss.
+        if not args.skip_run and not ok and not got:
+            print(f"  {slug} returned no candidate, retrying once")
+            _run(command, slug)
+            ok, got, missing, optional_missing = evaluate(target, incident)
+        results.append({**incident, "success": ok, "missing": missing,
+                        "optional_missing": optional_missing, "got": got})
+        print(f"[{index:2}/{len(incidents)}] {'PASS' if ok else 'FAIL'} {slug:23} "
+              f"core_missing={missing} optional_missing={optional_missing}")
+
+    passed = sum(item["success"] for item in results)
+    print(f"\nsuccess: {passed}/{len(results)} = {passed / len(results):.1%}" if results else "no incidents")
+    args.out.mkdir(parents=True, exist_ok=True)
+    (args.out / "results.json").write_text(json.dumps(results, ensure_ascii=False, indent=2))
+    print("wrote", args.out / "results.json")
+
+
+if __name__ == "__main__":
+    main()

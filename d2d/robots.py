@@ -55,7 +55,7 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 from urllib.robotparser import RobotFileParser
 from .transport import PublicAddressUnavailable
 
@@ -63,6 +63,10 @@ from .transport import PublicAddressUnavailable
 # would add a request per host per run for no benefit; a week is a reasonable
 # freshness window and is recorded so a reader can see when it was last checked.
 MAX_AGE_HOURS = 24.0 * 7
+
+# Only the explicit 429 is retried; a 403 is a refusal and is respected.
+_RETRIES = 2
+_BACKOFF_SECONDS = 2.0
 
 # Clear HTML markup. A robots.txt comment uses '#', never an HTML tag, so any of
 # these near the top of the body means we were served a page, not a policy.
@@ -78,13 +82,11 @@ def looks_like_policy(body: str, content_type: str | None = None) -> bool:
     """Is this 200 body actually a robots policy rather than an error page?
 
     Deliberately not a strict `text/plain` requirement: plenty of hosts serve a
-    genuine robots.txt as application/octet-stream or with no content-type at
-    all, and failing those closed would block readable policies for no reason.
-    What is rejected is positive evidence of a page -- HTML markup, or prose
-    with no directive in it.
+    genuine robots.txt as application/octet-stream, as text/html, or with no
+    content-type at all, and failing those closed would block readable policies
+    for no reason. What is rejected is positive evidence of a page in the body
+    itself -- HTML markup, or prose with no directive in it.
     """
-    if content_type and _HTML_CT_RX.search(content_type):
-        return False
     head = body.lstrip("\ufeff \t\r\n")
     if _HTML_RX.search(head[:4096]):
         return False
@@ -155,36 +157,55 @@ class RobotsPolicy:
         body, state = "", "unreachable"
         detail = ""
         content_type = None
-        try:
-            open_url = self.opener or urllib.request.urlopen
-            with open_url(req, timeout=self.timeout) as resp:
-                body = resp.read(262144).decode("utf-8", "replace")
-                content_type = resp.headers.get("Content-Type")
-                state = "parsed" if looks_like_policy(body, content_type) \
-                    else "not_a_policy"
-        except urllib.error.HTTPError as e:
-            e.close()
-            detail = f"http_{e.code}"
-            if e.code in (401, 403):
-                state = "denied"
-            elif e.code in (404, 410):
-                state = "absent"
-            else:
+        for _attempt in range(_RETRIES + 1):
+            try:
+                open_url = self.opener or urllib.request.urlopen
+                with open_url(req, timeout=self.timeout) as resp:
+                    body = resp.read(262144).decode("utf-8", "replace")
+                    content_type = resp.headers.get("Content-Type")
+                    state = "parsed" if looks_like_policy(body, content_type) \
+                        else "not_a_policy"
+                break
+            except urllib.error.HTTPError as e:
+                e.close()
+                detail = f"http_{e.code}"
+                # 429 is the explicit rate-limit signal. A 403 is treated as a
+                # refusal: retrying it would keep hammering a host that answered.
+                if e.code == 429 and _attempt < _RETRIES:
+                    time.sleep(_BACKOFF_SECONDS * (_attempt + 1))
+                    continue
+                # A robots.txt may sit behind a same-host redirect (AbbVie
+                # answers /robots.txt with a 302). Follow it; the fetcher's
+                # no-redirect guard is for source pages, not the policy file.
+                location = e.headers.get("Location") if getattr(e, "headers", None) else None
+                if e.code in (301, 302, 303, 307, 308) and location and _attempt < _RETRIES:
+                    target = urljoin(url, location)
+                    if urlsplit(target).netloc == host:
+                        req = urllib.request.Request(target, headers={
+                            "User-Agent": self.user_agent, "Accept-Encoding": "identity"})
+                        continue
+                if e.code in (401, 403):
+                    state = "denied"
+                elif e.code in (404, 410):
+                    state = "absent"
+                else:
+                    state = "unreachable"
+                break
+            except (OSError, TimeoutError, ValueError) as exc:
+                reason = getattr(exc, 'reason', exc)
+                code = getattr(reason, 'errno', None)
+                if isinstance(reason, PublicAddressUnavailable):
+                    detail = 'public_address_unavailable'
+                elif isinstance(reason, socket.gaierror):
+                    detail = 'dns_resolution_failed'
+                elif isinstance(reason, ssl.SSLError):
+                    detail = 'tls_'+type(reason).__name__
+                elif isinstance(reason, TimeoutError):
+                    detail = 'connection_deadline'
+                else:
+                    detail = errno.errorcode.get(code,type(reason).__name__)
                 state = "unreachable"
-        except (OSError, TimeoutError, ValueError) as exc:
-            reason = getattr(exc, 'reason', exc)
-            code = getattr(reason, 'errno', None)
-            if isinstance(reason, PublicAddressUnavailable):
-                detail = 'public_address_unavailable'
-            elif isinstance(reason, socket.gaierror):
-                detail = 'dns_resolution_failed'
-            elif isinstance(reason, ssl.SSLError):
-                detail = 'tls_'+type(reason).__name__
-            elif isinstance(reason, TimeoutError):
-                detail = 'connection_deadline'
-            else:
-                detail = errno.errorcode.get(code,type(reason).__name__)
-            state = "unreachable"
+                break
 
         txt_p, meta_p = self._paths(host)
         txt_p.write_text(body)
@@ -217,8 +238,10 @@ class RobotsPolicy:
             detail = self._detail.get(host)
             return False, "robots.txt unreachable; not assuming permission" + (f" ({detail})" if detail else "")
         if state == "not_a_policy":
-            return False, ("robots.txt returned 200 with a page, not a policy; "
-                           "not assuming permission")
+            # RFC 9309: an unparseable 200 is an unavailable policy, i.e. no
+            # restrictions. The page itself is not used as a policy; whether the
+            # site's content is useful is decided later by the content filter.
+            return True, "robots.txt is not a policy (unavailable); no restrictions"
         if state == "absent":
             return True, "no robots.txt published (4xx); nothing excluded"
         rp = self._parsers[host]

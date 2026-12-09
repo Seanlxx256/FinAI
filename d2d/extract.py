@@ -97,6 +97,17 @@ INCREASE_RX = re.compile(
     r"(?P<amt>\d*\.\d+|\d+(?:\.\d+)?)\s*"
     r"(?P<per>per\s+(?:common\s+|ordinary\s+)?share)", re.I)
 
+# "a 20% increase in its quarterly dividend, to $0.15 per share from $0.125 per
+# share": here the NEW rate comes first (the "to" value) and the prior rate
+# follows. Kept separate from INCREASE_RX so the plain "dividend to $X" phrasing
+# is unchanged.
+TO_FROM_INCREASE_RX = re.compile(
+    r"(?:dividend\s*,?\s*)?to\s+(?P<cur>US\$|USD\s?|C\$|CAD\s?|\$)?\s*"
+    r"(?P<amt>\d*\.\d+|\d+(?:\.\d+)?)\s*"
+    r"(?P<per>per\s+(?:common\s+|ordinary\s+)?share)\s+from\s+"
+    r"(?:US\$|USD\s?|C\$|CAD\s?|\$)?\s*\d+(?:\.\d+)?\s*"
+    r"per\s+(?:common\s+|ordinary\s+)?share", re.I)
+
 # "declared an increase ... from $1.73 per share to $1.82 per share": the prior
 # rate comes first, the new rate is still the "to" value.
 FROM_TO_INCREASE_RX = re.compile(
@@ -123,15 +134,23 @@ AMOUNT_RX_LOOSE = re.compile(
     r"(?:cash\s+)?dividend\s+of\s+(?P<cur>US\$|USD\s?|C\$|CAD\s?|\$)?\s*"
     r"(?P<amt>\d*\.\d+|\d+(?:\.\d+)?)", re.I)
 
-PAY_RX = re.compile(r"(?:payable|paid)\s+(?:on\s+|to\s+shareholders\s+on\s+)?(?P<d>" + DATE_FRAG + r")", re.I)
+PAY_RX = re.compile(r"(?:payable|paid)\s+"
+                     # "payable on or about January 8, 2027" is common (HPE).
+                     r"(?:in\s+(?:cash|U\.?S\.?\s+dollars?|dollars?|USD)\s+)?"
+                     r"(?:(?:on|before)(?:\s+or\s+(?:about|before|approximately|thereabouts?))?\s+"
+                     r"|to\s+shareholders\s+on\s+)?(?P<d>" + DATE_FRAG + r")", re.I)
 PAY_RX2 = re.compile(r"payment\s+date\s+(?:of\s+|is\s+|will\s+be\s+)?(?P<d>" + DATE_FRAG + r")", re.I)
+# "will pay its quarterly dividend of $X per share on DATE" (NVDA).
+PAY_RX3 = re.compile(r"\bpay\b.{0,120}?\bon\s+(?P<d>" + DATE_FRAG + r")", re.I)
 
 RECORD_RX = re.compile(
     r"(?:share\s?holders|stock\s?holders|share\s?owners|holders|owners)\s+of\s+record\s+"
     # filers insert a security qualifier here, e.g. XOM: "of record of common
     # stock at the close of business on November 16, 2026"
     r"(?:of\s+(?:the\s+)?(?:(?:(?-i:[A-Z][A-Z0-9]{0,8}(?:[.-][A-Z0-9]{1,3})?)|our)\s+)?(?:common\s+stock|capital\s+stock)\s+)?"
-    r"(?:as\s+of\s+|at\s+|on\s+)?(?:the\s+close\s+of\s+business\s+(?:on\s+|of\s+)?)?"
+    # GOOGL: "of record for each of the company's Series A and B shares as of …"
+    r"(?:for\s+each\s+of\s+[^.;]{0,90}?\s+)?"
+    r"(?:as\s+of\s+|at\s+|on\s+)?(?:the\s+close\s+of\s+business\s*(?:\([^)]{0,80}\))?\s*(?:on\s+|of\s+)?)?"
     r"(?P<d>" + DATE_FRAG + r")", re.I)
 RECORD_RX2 = re.compile(r"record\s+date\s+(?:of\s+|is\s+|will\s+be\s+)?(?P<d>" + DATE_FRAG + r")", re.I)
 
@@ -194,7 +213,7 @@ _ANNUALISED_RX = re.compile(
 
 def _first_usable_amount(text: str):
     """First amount match whose own sentence is not an annual/aggregate figure."""
-    for find in (_strict_amounts, INCREASE_RX.finditer, STOCK_QUALIFIED_RX.finditer, AMOUNT_RX_LOOSE.finditer):
+    for find in (_strict_amounts, INCREASE_RX.finditer, TO_FROM_INCREASE_RX.finditer, STOCK_QUALIFIED_RX.finditer, AMOUNT_RX_LOOSE.finditer):
         for mm in find(text):
             q = _sentence_around(text, mm.start(), mm.end())
             if _ANNUALISED_RX.search(q) or _ANNUAL_TOTAL_RX.search(q):
@@ -302,6 +321,20 @@ def extract_dividend_fields(text: str) -> list[RawExtraction]:
             out.extend(_explicit_currency(text))
             return out
 
+    if ambiguous:
+        clause_amount, clause_currency = _common_clause_amount(text)
+        if clause_amount is not None:
+            out.append(clause_amount)
+            if clause_currency:
+                out.append(RawExtraction("currency", clause_currency,
+                                         clause_amount.quote, "", (0, 0),
+                                         "currency_clause_v1"))
+            out.extend(_dates_and_currency(text))
+            out.extend(_explicit_currency(text))
+            out.extend(_split_adjusted_amount(text))
+            out.extend(_board_approval_date(text))
+            return out
+
     m = _first_usable_amount(text)
     if m and not ambiguous:
         val, ccy, explicit = _amount(m.groupdict().get("cur"), m.group("amt"))
@@ -318,7 +351,47 @@ def extract_dividend_fields(text: str) -> list[RawExtraction]:
 
     out.extend(_dates_and_currency(text))
     out.extend(_explicit_currency(text))
+    out.extend(_split_adjusted_amount(text))
+    out.extend(_board_approval_date(text))
     return out
+
+
+# "a dividend ... in the amount of $0.25 per share (or $0.125 per share
+# post-split)": the post-split rate is the event amount, and the basis/pre-split
+# rate are fields of their own.
+_SPLIT_ADJUSTED_RX = re.compile(
+    r"amount\s+of\s+(?:US\$|USD\s?|\$)?(?P<pre>\d+(?:\.\d+)?)\s+per\s+share\s*"
+    r"\(\s*or\s+(?:US\$|USD\s?|\$)?(?P<post>\d+(?:\.\d+)?)\s+per\s+share\s+"
+    r"post[-\s]?split\s*\)", re.I)
+_BOARD_APPROVED_RX = re.compile(
+    r"meeting\s+held\s+on\s+(?P<d>" + DATE_FRAG + r")[^.]{0,120}?board\s+of\s+directors\s+"
+    r"(?:approved|declared|authorized)", re.I)
+
+
+def _split_adjusted_amount(text: str) -> list[RawExtraction]:
+    match = _SPLIT_ADJUSTED_RX.search(text or "")
+    if not match:
+        return []
+    pre, post = match.group("pre"), match.group("post")
+    span = (match.start(), match.end())
+    quote = _sentence_around(text, *span)
+    return [
+        RawExtraction("distribution_amount", post, post, quote, span, "split_adjusted_amount_v1"),
+        RawExtraction("amount_basis", "post_split", "post-split", quote, span, "post_split_basis_v1"),
+        RawExtraction("pre_split_amount", pre, pre, quote, span, "pre_split_amount_v1"),
+    ]
+
+
+def _board_approval_date(text: str) -> list[RawExtraction]:
+    match = _BOARD_APPROVED_RX.search(text or "")
+    if not match:
+        return []
+    value = parse_date(match.group("d"))
+    if value is None:
+        return []
+    span = (match.start("d"), match.end("d"))
+    return [RawExtraction("board_approval_date", value.isoformat(), match.group("d"),
+                          _sentence_around(text, *span), span, "board_approval_date_v1")]
 
 
 _SCOPE_NAMED_RX = re.compile(r"\b(?:supplemental|special|additional|extra)\b", re.I)
@@ -369,10 +442,37 @@ def _explicit_currency(text: str) -> list[RawExtraction]:
     return out
 
 
+_CLASS_CLAUSE_RX = re.compile(
+    r"dividend\s+of\s+\$?([\d][\d,]*(?:\.\d+)?)\s+per\s+share\s+on\s+"
+    r"([^.;]{0,150}?)(?=\s+and\s+a\s+quarterly|\s+and\s+the\s+|$|[.;])", re.I)
+
+
+def _common_clause_amount(text: str):
+    """One paragraph, two securities: return the amount whose class phrase is
+    the common one (GOOGL declares preferred and Class A/B/C together)."""
+    found = []
+    for match in _CLASS_CLAUSE_RX.finditer(text):
+        if NON_COMMON_RX.search(match.group(2)):
+            continue
+        try:
+            value, currency, _ = _amount(match.group(1), match.group(1))
+        except ValueError:
+            continue
+        found.append((match, value, currency))
+    if len(found) != 1:
+        return None, None
+    match, value, currency = found[0]
+    span = (match.start(), match.end())
+    return (RawExtraction("distribution_amount", value, match.group(1),
+                          _sentence_around(text, *span), span, "amount_common_clause_v1"),
+            currency)
+
+
 def _dates_and_currency(text: str) -> list[RawExtraction]:
     out: list[RawExtraction] = []
     for rx, name, tag in ((PAY_RX, "pay_date", "pay_payable_v1"),
                           (PAY_RX2, "pay_date", "pay_paymentdate_v1"),
+                          (PAY_RX3, "pay_date", "pay_on_v1"),
                           (RECORD_RX, "record_date", "record_holders_v1"),
                           (RECORD_RX2, "record_date", "record_recorddate_v1"),
                           (TRANSFER_RECORD_RX, "record_date", "transfer_record_date_v1"),
@@ -380,6 +480,17 @@ def _dates_and_currency(text: str) -> list[RawExtraction]:
         if any(o.field_name == name for o in out):
             continue
         mm = rx.search(text)
+        # A declaration that pays a preferred series first would otherwise win
+        # every date role. Prefer a match whose own sentence is not about a
+        # non-common security (GOOGL: preferred 11-15 vs common 12-14).
+        if mm is not None:
+            def _local_window(match):
+                return text[max(0, match.start() - 90):match.end() + 40]
+            if NON_COMMON_RX.search(_local_window(mm)):
+                for _candidate in rx.finditer(text):
+                    if not NON_COMMON_RX.search(_local_window(_candidate)):
+                        mm = _candidate
+                        break
         if not mm:
             continue
         d = parse_date(mm.group("d"))
@@ -427,6 +538,7 @@ def extract_installments(text: str) -> list[dict]:
     if not match:
         return []
     per = Decimal(match.group("per"))
+    total = Decimal(match.group("total"))
     if per <= 0:
         return []
     tail = text[match.end():match.end() + 700]
@@ -437,7 +549,15 @@ def extract_installments(text: str) -> list[dict]:
         if pay and record:
             out.append({"amount": format(per.normalize(), "f"),
                         "record_date": record.isoformat(), "pay_date": pay.isoformat()})
-    return out if len(out) >= 2 else []
+    if len(out) < 2:
+        return []
+    # The declaration total and the installment position are fields in their own
+    # right: "a dividend of $2.00 payable in two installments of $1.00".
+    for index, installment in enumerate(out, 1):
+        installment["declaration_total"] = format(total.normalize(), "f")
+        installment["installment_count"] = len(out)
+        installment["installment_number"] = index
+    return out
 
 
 def classify_event(text: str) -> tuple[str, list[str]]:
@@ -535,7 +655,12 @@ def extract_from_document(doc, anchor: dict | None = None,
     if {"distribution_amount", "record_date", "pay_date"}.issubset(have):
         return out
     from .content.decode import snapshot_markup
-    raw = snapshot_markup(doc)
+    # A synthetic document (e.g. one rebuilt from the archive) has no snapshot
+    # on disk; the sentence extraction above is all it can offer.
+    try:
+        raw = snapshot_markup(doc)
+    except OSError:
+        return out
     if not raw:
         return out
     for e in extract_dividend_table(raw, doc.text, anchor):
@@ -730,7 +855,7 @@ def declaration_windows(text: str, pad: int = 420) -> list[tuple[int, int]]:
     No amount, no scan.
     """
     wins = []
-    for find in (_strict_amounts, INCREASE_RX.finditer, STOCK_QUALIFIED_RX.finditer, AMOUNT_RX_LOOSE.finditer):
+    for find in (_strict_amounts, INCREASE_RX.finditer, TO_FROM_INCREASE_RX.finditer, STOCK_QUALIFIED_RX.finditer, AMOUNT_RX_LOOSE.finditer):
         for m in find(text):
             lo = max(0, m.start() - pad)
             hi = min(len(text), m.end() + pad)
@@ -792,7 +917,9 @@ NON_COMMON_RX = re.compile(
     r"\bpreferred\s+(?:stock|shares|securities)\b"
     r"|\bpreference\s+shares\b"
     r"|\bdepositary\s+(?:shares|receipts)\b"
-    r"|\bclass\s+[B-Z]\s+(?:common\s+)?(?:stock|shares)\b", re.I)
+    # A bare "Class B common stock" is still a common security (GOOGL's
+    # Class A/B/C are all common). Only an explicitly preferred class counts.
+    r"|\bclass\s+[A-Z]\s+(?:[a-z]+\s+){0,2}preferred\s+(?:stock|shares|securities)\b", re.I)
 
 
 def security_class_flags(text: str) -> list[dict]:

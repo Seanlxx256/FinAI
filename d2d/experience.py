@@ -82,7 +82,11 @@ def proposals(trace,caches,*,minimum=2):
 
 
 def command(args):
-    print(json.dumps(proposals(json.loads(args.trace.read_bytes()),args.cache,minimum=args.minimum),indent=2))
+    result = proposals(json.loads(args.trace.read_bytes()), args.cache, minimum=args.minimum)
+    if getattr(args, "out", None):
+        Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.out).write_text(json.dumps(result, ensure_ascii=False, indent=2))
+    print(json.dumps(result, indent=2))
 
 
 _AMOUNT_TOKEN = r"(?P<amt>\d*\.\d+|\d+(?:\.\d+)?)"
@@ -91,6 +95,10 @@ _DATE_TOKEN = r"(?P<d>[A-Z][a-z]+\.?\s+\d{1,2},?\s+\d{4}|\d{4}-\d{2}-\d{2})"
 
 
 def _phrase(part):
+    # The mined template keeps the literal currency symbol ("$0.25 per share"
+    # -> "${amount} per share"), but the token regex already captures currency.
+    # Strip a bare symbol so the compiled regex does not require it twice.
+    part = re.sub(r"^[\$\u20ac\u00a3]+\s*|\s*[\$\u20ac\u00a3]+\s*$", "", part.strip())
     words = [re.escape(w) for w in part.split()]
     return r"\s+".join(words)
 

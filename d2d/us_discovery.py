@@ -164,7 +164,77 @@ class _ArchiveNavigation(HTMLParser):
                 self.link_days.setdefault(link, set()).update(days)
 
 
-def _links(fetcher, entry, start, end, limit, *, max_pages=3, approved_live=False):
+_ARCHIVED_PAGE_DATE_RX = re.compile(
+    r"(?:January|February|March|April|May|June|July|August|September|October|November|December)"
+    r"\s+\d{1,2},\s+20\d\d")
+
+
+def _archived_document(href, start, end):
+    """An archived release as a SourceDocument, for the article-fetch fallback."""
+    from .wayback import lookup, text
+    snapshot = lookup(href, start.isoformat())
+    if not snapshot:
+        return None
+    archived = text(snapshot["url"])
+    if not archived or not (archived.get("text") or "").strip():
+        return None
+    from .model import SourceDocument
+    from .textutil import parse_date
+    published = None
+    match = _ARCHIVED_PAGE_DATE_RX.search(archived["text"])
+    if match:
+        day = parse_date(match.group(0))
+        if day and start <= day <= end:
+            published = day.isoformat()
+    return SourceDocument(
+        doc_id=SourceDocument.make_id(href, archived["text"].encode()),
+        url=href, source_type=SourceType.ISSUER, fetched_at="",
+        http_status=200, ok=True, sha256=archived["sha256"], snapshot_path="",
+        published_at=published, text=archived["text"], content_quality="ok", error="")
+
+
+_ARCHIVE_URL_RX = re.compile(r"^https?://web\.archive\.org/web/\d+(?:[a-z]{2}_)?/(https?://.+)$", re.I)
+
+
+def _unarchive(href):
+    """Wayback rewrites links to web.archive.org/web/<ts>/<original>; undo that
+    so the link points at the issuer again and passes the same-host filter."""
+    match = _ARCHIVE_URL_RX.match(href or "")
+    return match.group(1) if match else href
+
+
+def _archived_home_markup(home, start, max_drift_days=120):
+    """The issuer's own home page from the archive, for link discovery.
+
+    A deep entry page may only be captured years out of range, while the site
+    root has a capture near the window, so both are tried and a capture too far
+    from the window is rejected rather than used as stale evidence.
+    """
+    from datetime import date as _date, datetime as _datetime
+    from .wayback import html, lookup
+    parts = urlsplit(home)
+    root = f"{parts.scheme}://{parts.netloc}/"
+    seen = []
+    for candidate in ([root, home] if root != home else [home]):
+        if candidate in seen:
+            continue
+        seen.append(candidate)
+        snapshot = lookup(candidate, start.isoformat())
+        if not snapshot:
+            continue
+        try:
+            captured = _datetime.strptime((snapshot.get("timestamp") or "")[:8], "%Y%m%d").date()
+        except ValueError:
+            continue
+        if abs((captured - start).days) > max_drift_days:
+            continue
+        page = html(snapshot["url"])
+        if page:
+            return page
+    return None
+
+
+def _links(fetcher, entry, start, end, limit, *, max_pages=3, approved_live=False, announcement=None):
     """Use separate bounded budgets for archive pages and article reads."""
     result = {"scope":"configured issuer archive and same-host articles", "complete":False,
               "archive_pages":[], "archive_stop":None}
@@ -176,6 +246,30 @@ def _links(fetcher, entry, start, end, limit, *, max_pages=3, approved_live=Fals
     url = home
     visited, navigation, ranked_urls = set(), set(), set()
     links = {}
+    # The task supplies the announcement date, and many issuers put it in the
+    # article URL, so the archive index can name the release directly instead of
+    # hoping a home-page capture predates it.
+    if announcement:
+        from .research_tools import legal
+        from .wayback import cdx
+        _host = urlsplit(home).netloc
+        _found = cdx(f"https://{_host}/{announcement}*", limit=20, cache_only=True)
+        result["cdx_urls"] = _found[:10]
+        for _url in _found:
+            if _url in links or _url in visited or _url in navigation:
+                continue
+            if legal(home, _url) != _url:
+                continue
+            # Rank it as the dated announcement it is, otherwise it sorts after
+            # the dated articles and the article budget never reaches it.
+            try:
+                _stamp = date.fromisoformat(str(announcement))
+            except ValueError:
+                _stamp = None
+            _rank = ((_stamp is None, -30, -_stamp.toordinal() if _stamp else 0, _url))
+            links[_url] = (_rank, "archived dated article")
+            ranked_urls.add(_url)
+
     alternate_feeds = []
     feed_dates = {}
     hubs = set()
@@ -197,11 +291,20 @@ def _links(fetcher, entry, start, end, limit, *, max_pages=3, approved_live=Fals
             result["unavailable_reason"] = doc.error or doc.content_quality or "no_snapshot"
             result["archive_stop"] = "page_unavailable"
             result["unavailable_page"] = url
-            if url == home:
+            if url != home:
+                break
+            # A refused IR home is not the end: the archive holds the same page,
+            # so its links still lead to the issuer's own releases.
+            archived = _archived_home_markup(home, start)
+            if archived is None:
                 return [], {**result, "status":"home_unavailable"}
-            break
-        raw, _, _ = inflate(Path(doc.snapshot_path).read_bytes())
-        markup = decode_text(raw, "")["text"]
+            markup, doc_sha = archived["html"], archived["sha256"]
+            result["archive_stop"] = "home_from_archive"
+            result["home_archived"] = True
+        else:
+            raw, _, _ = inflate(Path(doc.snapshot_path).read_bytes())
+            markup = decode_text(raw, "")["text"]
+            doc_sha = doc.sha256
         nav = _ArchiveNavigation(url)
         nav.feed(markup)
         feeds = EntryLinks(url)
@@ -210,9 +313,9 @@ def _links(fetcher, entry, start, end, limit, *, max_pages=3, approved_live=Fals
         if doc.content_quality in navigation_only:
             result.setdefault("navigation_only_pages", []).append({"url":url,"quality":doc.content_quality,"sha256":doc.sha256})
         navigation.update(nav.pages)
-        result["archive_pages"].append({"url":url, "sha256":doc.sha256})
+        result["archive_pages"].append({"url":url, "sha256":doc_sha})
         for score, href, label in rank_links(url, markup, limit=None, allow_pdf=True):
-            href = urldefrag(unescape(href)).url
+            href = urldefrag(unescape(_unarchive(href))).url
             ranked_urls.add(href)
             if urlsplit(href).scheme != "https" or urlsplit(href).netloc != urlsplit(home).netloc:
                 continue
@@ -257,6 +360,32 @@ def _links(fetcher, entry, start, end, limit, *, max_pages=3, approved_live=Fals
                 if href not in links or rank<links[href][0]:links[href]=(rank,title)
                 same_host.add(href);ranked_urls.add(href)
     ranked = sorted((rank, label) for href,(rank,label) in links.items() if href not in navigation | visited | set(alternate_feeds))
+    # A release-shaped path (news-details / a dated article URL) is the page that
+    # announces a dividend; navigation pages are not. Re-order stably after the
+    # normal ranking so the article budget reaches announcements first. This does
+    # not touch the rank tuples, which two code paths build independently.
+    def _release_shaped(item):
+        href = item[0][-1]
+        return bool(re.search(r"(?:news-details|/\d{4}[-/]|/articles?/|/press-releases?/\d{4})",
+                              urlsplit(href).path, re.I))
+    _releases = [item for item in ranked if _release_shaped(item)]
+    if _releases:
+        ranked = _releases + [item for item in ranked if not _release_shaped(item)]
+    # The dividend history is the canonical row source. It often ranks below the
+    # news links and would be starved by the article limit, so promote it to the
+    # front instead of letting the news ranking decide.
+    # A dividend registry/history page carries every period's row and is the
+    # canonical source, but it usually has no publication date, so the dated
+    # press releases outrank it and the article limit starves it. Promote any
+    # undated link whose path mentions a dividend, whatever the site calls the
+    # page ("dividend-history", "dividends-and-stock-history", ...).
+    _history = [(rank, label) for href, (rank, label) in links.items()
+                if href not in navigation | visited | set(alternate_feeds)
+                and rank[0]
+                and re.search(r"dividend", urlsplit(href).path, re.I)]
+    if _history:
+        _history_set = {rank for rank, _ in _history}
+        ranked = _history + [(rank, label) for rank, label in ranked if rank not in _history_set]
     if not ranked:
         if not ranked_urls:
             result["zero_links_reason"] = "no_ranked_disclosure_links"
@@ -266,6 +395,38 @@ def _links(fetcher, entry, start, end, limit, *, max_pages=3, approved_live=Fals
             result["zero_links_reason"] = "no_eligible_same_host_links"
         else:
             result["zero_links_reason"] = "all_dated_links_outside_window"
+    # The configured IR home may be a sub-page whose navigation omits the
+    # dividend history (Baker Hughes points at press releases). The site root
+    # usually links it, so visit it once when it differs from the home page.
+    _home_parts = urlsplit(home)
+    _root = f"{_home_parts.scheme}://{_home_parts.netloc}/"
+    if _root not in visited:
+        _root_doc = fetcher.fetch(_root, source_type=SourceType.ISSUER, step="official_ir_root")
+        if _root_doc.ok and _root_doc.snapshot_path:
+            _raw, _, _ = inflate(Path(_root_doc.snapshot_path).read_bytes())
+            _markup = decode_text(_raw, "")["text"]
+            _nav = _ArchiveNavigation(_root)
+            _nav.feed(_markup)
+            navigation.update(_nav.pages)
+            for _score, _href, _label in rank_links(_root, _markup, limit=None, allow_pdf=True):
+                _href = urldefrag(unescape(_unarchive(_href))).url
+                if urlsplit(_href).scheme != "https" or urlsplit(_href).netloc != urlsplit(home).netloc:
+                    continue
+                # A dividend history is classified as navigation, but it is the
+                # canonical row source here, so keep it instead of skipping it.
+                _dividend = bool(re.search(r"dividend", urlsplit(_href).path, re.I))
+                if _href in visited or (_href in navigation and not _dividend):
+                    continue
+                same_host.add(_href)
+                _days = _nav.link_days.get(_href, set())
+                _hint = next(iter(_days)) if len(_days) == 1 else link_date(_href, _label)
+                if _days:
+                    listing_dates.setdefault(_href, set()).update(_days)
+                if _hint is None or start <= _hint <= end:
+                    _rank = (_hint is None, -_score, -_hint.toordinal() if _hint else 0, _href)
+                    if _href not in links or _rank < links[_href][0]:
+                        links[_href] = (_rank, _label)
+
     if not ranked and (result.get("navigation_only_pages") or result.get("zero_links_reason") in {
             "no_ranked_disclosure_links","only_archive_self_link","only_archive_navigation","no_eligible_same_host_links"}):
         result["unresolved_navigation"] = True
@@ -273,10 +434,19 @@ def _links(fetcher, entry, start, end, limit, *, max_pages=3, approved_live=Fals
     for (_, _, _, href), label in ranked[:limit]:
         doc = fetcher.fetch(href, source_type=SourceType.ISSUER, step="official_ir_announcement", title=label)
         if not doc.ok or not doc.snapshot_path or doc.content_quality not in ("", "ok"):
-            result.setdefault("unresolved_articles",[]).append({"url":href,"sha256":doc.sha256,
-                        "reason":doc.error or doc.content_quality or "missing_article_bytes"})
-            continue
-        day, basis = _issuer_publication(Path(doc.snapshot_path).read_bytes(), href)
+            # The issuer's own release may still be readable from the archive.
+            archived = _archived_document(href, start, end)
+            if archived is None:
+                result.setdefault("unresolved_articles",[]).append({"url":href,"sha256":doc.sha256,
+                            "reason":doc.error or doc.content_quality or "missing_article_bytes"})
+                continue
+            doc = archived
+            result.setdefault("archived_articles",[]).append({"url":href,"sha256":doc.sha256})
+        if doc.snapshot_path:
+            day, basis = _issuer_publication(Path(doc.snapshot_path).read_bytes(), href)
+        else:
+            from datetime import date as _date
+            day, basis = (_date.fromisoformat(doc.published_at) if doc.published_at else None), "archived_page_date"
         corroborators = feed_dates.get(href,set()) | listing_dates.get(href,set())
         conflict = basis if not day else None
         if len(corroborators)>1 or (day and corroborators and corroborators!={day}):
@@ -319,19 +489,28 @@ def _candidate(doc):
         "publication_date": doc.published_at, "fetched_at": doc.fetched_at,
         "event_type_hint": event_type, "event_flags": flags,
         "competing_components": amounts,
-        "field_suggestions": [
+        "field_suggestions": _with_announcement(doc, [
             {"field": item.field_name, "value": str(item.value), "quote": item.quote,
              "span": list(item.span), "extractor": item.extractor}
             for item in fields
-        ],
+        ]),
     }
 
 
-def _installment_candidates(doc):
-    """A document announcing one dividend paid in several installments -> one candidate each.
+def _with_announcement(doc, suggestions):
+    """The declaration/announcement date is a GT field, not just a search window."""
+    if doc.published_at and not any(s["field"] == "announcement_date" for s in suggestions):
+        suggestions = suggestions + [{"field": "announcement_date", "value": doc.published_at,
+                                      "quote": "", "span": [], "extractor": "publication_date_v1"}]
+    return suggestions
 
-    The total ("$2.00 per share payable in two installments of $1.00") is not the
-    event amount; each installment with its own record/pay date is a separate event.
+
+def _installment_candidates(doc):
+    """A document announcing one dividend paid in several installments -> one candidate.
+
+    The candidate carries the first installment in ``field_suggestions`` and the
+    remaining installments in ``competing_components`` so a single document keeps
+    a single candidate identity while every installment stays matchable.
     """
     if not doc.ok or doc.content_quality not in ("", "ok"):
         return []
@@ -343,15 +522,28 @@ def _installment_candidates(doc):
             "source_type": doc.source_type.value, "url": doc.url, "sha256": doc.sha256,
             "accession": doc.accession or None, "publication_date": doc.published_at,
             "fetched_at": doc.fetched_at, "event_type_hint": "CASH_DISTRIBUTION",
-            "event_flags": ["MULTI_INSTALLMENT"], "competing_components": []}
-    return [{**base, "field_suggestions": [
-        {"field": "distribution_amount", "value": inst["amount"], "quote": "", "span": [],
+            "event_flags": ["MULTI_INSTALLMENT"]}
+    first = installments[0]
+    candidate = {**base, "field_suggestions": _with_announcement(doc, [
+        {"field": "distribution_amount", "value": first["amount"], "quote": "", "span": [],
          "extractor": "installment_v1"},
-        {"field": "record_date", "value": inst["record_date"], "quote": "", "span": [],
+        {"field": "record_date", "value": first["record_date"], "quote": "", "span": [],
          "extractor": "installment_v1"},
-        {"field": "pay_date", "value": inst["pay_date"], "quote": "", "span": [],
+        {"field": "pay_date", "value": first["pay_date"], "quote": "", "span": [],
          "extractor": "installment_v1"},
-    ]} for inst in installments]
+        {"field": "declaration_total", "value": first["declaration_total"], "quote": "", "span": [],
+         "extractor": "installment_v1"},
+        {"field": "installment_count", "value": first["installment_count"], "quote": "", "span": [],
+         "extractor": "installment_v1"},
+        {"field": "installment_number", "value": first["installment_number"], "quote": "", "span": [],
+         "extractor": "installment_v1"}]),
+        "competing_components": [
+            {"quote": "", "span": [], "amount": inst["amount"],
+             "dates": {"record_date": inst["record_date"], "pay_date": inst["pay_date"]},
+             "installment_count": inst["installment_count"],
+             "installment_number": inst["installment_number"]}
+            for inst in installments[1:]]}
+    return [candidate]
 
 
 def _stale_candidate(candidate, start):
@@ -384,7 +576,7 @@ def _select_dividend_filings(chosen, limit):
     return [pair for pair in chosen if pair[1]['accessionNumber'] in accessions]
 
 
-def discover(fetcher, tickers, start, end, *, issuer_registry=None,
+def discover(fetcher, tickers, start, end, *, announcement=None, issuer_registry=None,
              max_filings=10, max_docs=3, max_ir_links=5, sec_adapter=None, ir_fetcher=None, registered_ciks=None, max_archive_pages=0,
              max_ir_pages=3):
     if start > end:
@@ -452,6 +644,16 @@ def discover(fetcher, tickers, start, end, *, issuer_registry=None,
                                 older_index_not_examined=bool(sub.get("filings", {}).get("files")),
                                 start_precedes_recent=oldest is None or start < oldest,
                                 budget_limited=len(chosen) > max_filings, max_documents_per_filing=max_docs)
+                selected = {f['accessionNumber'] for _, f in _select_dividend_filings(chosen, max_filings)}
+                # Give the research agent the filing list, not only its size: the
+                # item codes are what tell a dividend declaration (8.01) apart
+                # from an earnings release (2.02).
+                coverage['filings'] = [
+                    {'filed': day.isoformat(), 'form': filing.get('form'),
+                     'items': (filing.get('items') or '').strip(), 'accession': filing['accessionNumber'],
+                     'primary_document': filing.get('primaryDocument') or '',
+                     'selected': filing['accessionNumber'] in selected}
+                    for day, filing in chosen][:20]
                 for _, filing in _select_dividend_filings(chosen, max_filings):
                     docs.extend(sec.filing_documents(cik, filing, exhibits=True, max_docs=max_docs))
                 sec_attempts = fetcher.recorder.attempts[ticker_attempt_start:]
@@ -469,6 +671,7 @@ def discover(fetcher, tickers, start, end, *, issuer_registry=None,
                     'unselected_filings': max(0, len(chosen)-max_filings),
                 }
         ir_docs, ir = _links(ir_fetcher or fetcher, registry.get(ticker, {}), start, end, max_ir_links,
+                             announcement=announcement,
                              max_pages=max_ir_pages, approved_live=ir_fetcher is not None)
         unique_docs = {doc.doc_id: doc for doc in docs + ir_docs if doc.doc_id}
         candidates, unresolved = [], []

@@ -655,12 +655,16 @@ def _table_candidate(doc, start, end):
     # Let downstream date-window checks see the row's date even though the page
     # itself carries no publication date.
     doc.published_at = (decl or record).isoformat()
+    # Expose every ground-truth field the row states: the declaration date is
+    # the announcement date, and an ex-date is a field of its own.
+    _NAMES = {"declaration_date": "announcement_date"}
     suggestions = [
-        {"field": key, "value": str(field["value"]),
+        {"field": _NAMES.get(key, key), "value": str(field["value"]),
          "quote": field.get("raw") or window_row["quote"], "span": list(window_row["span"]),
          "extractor": "table_amount_v2" if key == "distribution_amount" else "table_date_v2"}
         for key, field in fields.items()
-        if key in ("distribution_amount", "record_date", "pay_date", "currency")
+        if _NAMES.get(key, key) in ("distribution_amount", "record_date", "pay_date",
+                                    "currency", "announcement_date", "ex_date")
     ]
     return {
         "status": "needs_event_review",
