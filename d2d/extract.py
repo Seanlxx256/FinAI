@@ -319,6 +319,20 @@ def extract_dividend_fields(text: str) -> list[RawExtraction]:
             out.extend(_explicit_currency(text))
             return out
 
+    if ambiguous:
+        clause_amount, clause_currency = _common_clause_amount(text)
+        if clause_amount is not None:
+            out.append(clause_amount)
+            if clause_currency:
+                out.append(RawExtraction("currency", clause_currency,
+                                         clause_amount.quote, "", (0, 0),
+                                         "currency_clause_v1"))
+            out.extend(_dates_and_currency(text))
+            out.extend(_explicit_currency(text))
+            out.extend(_split_adjusted_amount(text))
+            out.extend(_board_approval_date(text))
+            return out
+
     m = _first_usable_amount(text)
     if m and not ambiguous:
         val, ccy, explicit = _amount(m.groupdict().get("cur"), m.group("amt"))
@@ -424,6 +438,32 @@ def _explicit_currency(text: str) -> list[RawExtraction]:
             out.append(RawExtraction("currency", code, tok, quote, span,
                                      "currency_explicit_statement_v1"))
     return out
+
+
+_CLASS_CLAUSE_RX = re.compile(
+    r"dividend\s+of\s+\$?([\d][\d,]*(?:\.\d+)?)\s+per\s+share\s+on\s+"
+    r"([^.;]{0,150}?)(?=\s+and\s+a\s+quarterly|\s+and\s+the\s+|$|[.;])", re.I)
+
+
+def _common_clause_amount(text: str):
+    """One paragraph, two securities: return the amount whose class phrase is
+    the common one (GOOGL declares preferred and Class A/B/C together)."""
+    found = []
+    for match in _CLASS_CLAUSE_RX.finditer(text):
+        if NON_COMMON_RX.search(match.group(2)):
+            continue
+        try:
+            value, currency, _ = _amount(match.group(1), match.group(1))
+        except ValueError:
+            continue
+        found.append((match, value, currency))
+    if len(found) != 1:
+        return None, None
+    match, value, currency = found[0]
+    span = (match.start(), match.end())
+    return (RawExtraction("distribution_amount", value, match.group(1),
+                          _sentence_around(text, *span), span, "amount_common_clause_v1"),
+            currency)
 
 
 def _dates_and_currency(text: str) -> list[RawExtraction]:
