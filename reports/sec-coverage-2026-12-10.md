@@ -56,3 +56,16 @@ SCHW、MAR、BKR、LOW-08（金额/日期分散在不同 exhibit/filing）
   - 仅差 1 字段：ABBV-10-30(amount)、MCD(record)、YUM(pay)
   - SEC 例外（record/pay 不在 SEC）：AXP、BMY、ECL、USB、VTR、WFC
   - 仍缺 amount+日期：BKR、DOV、LOW-08、MAR、META、SCHW
+
+## 最终状态（2026-12-10 03:27）
+- **准确率 26/40 = 65%**（权威全跑 24/40 + MS 复验 + ABBV-10-30 修复后复验）
+- SEC 例外 8 笔（MCD、YUM、AXP、BMY、ECL、USB、VTR、WFC）：record/pay 不在 SEC 文档内，有逐票证据
+- 剩余 6 笔可攻但未解：BKR、DOV、LOW-08、MAR、META、SCHW
+  共同特征：所需字段分散在不同 exhibit/filing，而 SEC 文档选择仍不稳定
+- 本轮最后 4 个提取修复：上调句式（to $1.82）、歧义优先新值、冒号标签、报表行金额
+- 测试 636 OK；全部改动已 commit
+
+## 与目标差距
+- 40/40 未达成
+- SEC-only 理论上限约 32/40（80%），当前 26/40（65%）→ 还差 6 笔工程
+- 剩余 6 笔需要：稳定的"按字段缺失驱动的 exhibit 重读"（agent 动作空间扩充）
