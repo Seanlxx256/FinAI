@@ -297,6 +297,10 @@ def main():
                 # CIK can publish 20+ filings and the dividend note may sit in a
                 # 10-Q after an untagged 8-K, so the old 6/3/1-round caps are
                 # deliberately gone.
+                # Discovery itself needs a wall clock: 20 filings x 8 documents
+                # cannot be captured in the 150s default, which silently
+                # truncated MSFT to one document and zero candidates.
+                "--max-discovery-seconds", "300",
                 "--max-filings", "20", "--max-docs", "8",
                 "--max-research-actions", "40", "--max-research-seconds", "600",
                 "--research-rounds", "3",
