@@ -90,6 +90,15 @@ def _issuer_publication(raw, url):
         header_days = {exact_day(v) for v in visible_header if v}
         if None in header_days:return None,"publication_metadata_invalid"
         wire = dateline_days(markup)
+        # Some issuer CMSs wrap each dateline element in its own span.
+        for paragraph in re.findall(r"<p\b[^>]*>(.{1,420}?)</p>", markup, re.I | re.S):
+            if "/PRNewswire/" not in paragraph:
+                continue
+            dateline = re.sub(r"<[^>]+>", " ", paragraph.split("/PRNewswire/", 1)[0])
+            dates = {day for day, _, _ in date_window(dateline) if day}
+            if len(dates) == 1:
+                wire = set(wire) | dates
+            break
         days.update(explicit | corroborated | wire | header_days)
         basis = basis or ("publisher.datePublished" if explicit else "publisher article date header" if header_days else "publisher dateline" if wire else "time.datetime + visible release date")
     return (next(iter(days)), basis) if len(days) == 1 else (None, "publisher_dates_disagree" if days else None)
