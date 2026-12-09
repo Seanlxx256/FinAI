@@ -308,7 +308,7 @@ def main():
                 # cannot be captured in the 150s default, which silently
                 # truncated MSFT to one document and zero candidates.
                 "--max-discovery-seconds", "300",
-                "--max-filings", "20", "--max-docs", "12",
+                "--max-filings", "8", "--max-docs", "8",
                 "--max-research-actions", "40", "--max-research-seconds", "600",
                 "--research-rounds", "3",
                 "--max-research-plans", "60",
