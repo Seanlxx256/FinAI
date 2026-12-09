@@ -280,7 +280,14 @@ def linked_news_sites(raw, url):
         return {}
     parent = host.removeprefix('www.')
     parser = Links()
-    parser.feed(decode_text(inflate(raw,max_bytes=5_000_000)[0],'')['text'])
+    # `raw` can already be decoded text (the caller may pass a cached body);
+    # decode_text only accepts bytes, so normalise instead of crashing the run.
+    _body = inflate(raw, max_bytes=5_000_000)[0]
+    if isinstance(_body, str):
+        _text = _body
+    else:
+        _text = decode_text(_body, '')['text']
+    parser.feed(_text)
     sites = {}
     for href, label in parser.items:
         label = ' '.join(label.casefold().split())
