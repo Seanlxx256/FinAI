@@ -703,10 +703,22 @@ def discover(fetcher, tickers, start, end, *, announcement=None, issuer_registry
                         _pick = (XbrlAdapter.rate_only(_facts, (end + _td(days=45)).isoformat())
                                  if _facts else None)
                         if _pick and _pick.get("accn"):
-                            _filing = {"accessionNumber": _pick["accn"],
-                                       "form": _pick.get("form")}
+                            # Match the XBRL accession to the submissions row so
+                            # the adapter receives the full filing record
+                            # (primaryDocument and friends), not a stub.
+                            _want = str(_pick["accn"]).replace("-", "")
+                            _match = next((f for _, f in chosen
+                                           if str(f.get("accessionNumber") or "").replace("-", "") == _want),
+                                          None)
+                            _filing = _match or {"accessionNumber": _pick["accn"],
+                                                 "form": _pick.get("form")}
+                            _added_before = len(docs)
                             docs.extend(sec.filing_documents(cik, _filing, exhibits=True,
                                                              max_docs=max_docs))
+                            _filed = _filing.get("filingDate") or _filing.get("filed") or _pick.get("filed")
+                            for _d in docs[_added_before:]:
+                                if _filed and not getattr(_d, "published_at", None):
+                                    _d.published_at = _filed
                     except Exception:
                         pass
                 sec_attempts = fetcher.recorder.attempts[ticker_attempt_start:]
