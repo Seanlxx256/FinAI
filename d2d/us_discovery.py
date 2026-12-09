@@ -716,8 +716,32 @@ def discover(fetcher, tickers, start, end, *, announcement=None, issuer_registry
                         from datetime import timedelta as _td
                         from .sources.xbrl import XbrlAdapter
                         _facts, _ = XbrlAdapter(fetcher).facts(int(cik))
-                        _pick = (XbrlAdapter.rate_only(_facts, (end + _td(days=45)).isoformat())
-                                 if _facts else None)
+                        _as_of = (end + _td(days=45)).isoformat()
+                        _pick = None
+                        if _facts:
+                            # The newest per-payment fact can be the PREVIOUS
+                            # quarter; the declaration announced now is the one
+                            # whose period ends closest to the announcement.
+                            _ann = announcement
+                            if not isinstance(_ann, _date):
+                                try:
+                                    _ann = _date.fromisoformat(str(_ann))
+                                except (TypeError, ValueError):
+                                    _ann = None
+                            if _ann is not None:
+                                _dated = []
+                                for _fact in _facts:
+                                    if (_fact.get("filed") or "9999") > _as_of:
+                                        continue
+                                    try:
+                                        _delta = abs((_date.fromisoformat(_fact.get("end", "")) - _ann).days)
+                                    except (TypeError, ValueError):
+                                        continue
+                                    _dated.append((_delta, _fact.get("filed") or "", _fact))
+                                if _dated:
+                                    _pick = min(_dated, key=lambda t: (t[0], t[1]))[2]
+                            if _pick is None:
+                                _pick = XbrlAdapter.rate_only(_facts, _as_of)
                         if _pick and _pick.get("accn"):
                             # Match the XBRL accession to the submissions row so
                             # the adapter receives the full filing record
