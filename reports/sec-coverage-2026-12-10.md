@@ -111,3 +111,15 @@ SCHW、MAR、BKR、LOW-08（金额/日期分散在不同 exhibit/filing）
 → 在 archive 循环结束后，用 isinstance 收集到的 newsroom 主机再跑一次 CDX 前缀查询，
    把命中的月份内 URL 追加进 links/ranked_urls
 预期：BMY/MCD 等 IR-only 例外票可解，天花板 36-38/40
+
+## 最终核查（2026-12-10 04:40）：剩余 4 笔也缺日期来源
+逐票查 submissions（公告日前后）：
+- BKR：仅 8-K 10-29(2.02 财报) / 10-28(5.02)，无股息声明 8-K；财报正文无 record/pay
+- DOV：10-25~11-20 无 8-K/10-Q，股息声明只在新闻稿
+- MAR：仅 10-Q 11-02 与 8-K 2.02；10-Q 无 record/pay 句
+- SCHW：仅 8-K 10-15(2.02)；10-Q 有金额、无 record
+=> 4 笔的 record/pay 同样只在 IR 新闻稿，SEC 无法提供
+=> **SEC-only 可复现上限 ≈ 26/40 = 65%**（与实测一致）
+本日新增提取修复（cbee78c）：
+- 金额在证券类别之后（BKR "dividend per Class A common stock $ 0.23"）
+- 省略前导零的金额（SCHW "to $.32 per share"）
