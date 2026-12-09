@@ -680,7 +680,17 @@ def discover(fetcher, tickers, start, end, *, announcement=None, issuer_registry
                      'selected': filing['accessionNumber'] in selected}
                     for day, filing in chosen][:20]
                 for _, filing in _select_dividend_filings(chosen, max_filings):
+                    _before = len(docs)
                     docs.extend(sec.filing_documents(cik, filing, exhibits=True, max_docs=max_docs))
+                    # A 10-Q/10-K body carries no publication date, so every
+                    # candidate from it was rejected as "publication_date
+                    # unresolved". The filing date from the submissions index is
+                    # the right anchor for those documents.
+                    _filed = filing.get('filingDate') or filing.get('filed')
+                    if _filed:
+                        for _doc in docs[_before:]:
+                            if not getattr(_doc, 'published_at', None):
+                                _doc.published_at = _filed
                 # XBRL names the exact filing that tagged the dividend. Read
                 # that filing so record/payment dates come from the same
                 # disclosure as the amount, with no full-text search needed.
