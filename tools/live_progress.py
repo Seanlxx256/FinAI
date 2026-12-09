@@ -25,6 +25,11 @@ def _total(run_dir):
         data = json.loads(proto.read_text())
         if isinstance(data.get("symbols"), list):
             return len(data["symbols"])
+    registry = run_dir / "issuer-registry.json"
+    if registry.is_file():
+        data = json.loads(registry.read_text())
+        if isinstance(data, dict) and data:
+            return len(data)
     universe = ROOT / "data/watchlists/jglo-us-46/universe.txt"
     if universe.is_file():
         return len(universe.read_text().split())

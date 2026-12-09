@@ -7,9 +7,10 @@ import hashlib
 import fcntl
 import sqlite3
 import time
-from contextlib import closing
+from contextlib import closing, contextmanager
 import json
 import os
+import signal
 from pathlib import Path
 import re
 import sys
@@ -35,6 +36,25 @@ from d2d.us_review import enqueue_discovery, setup
 from d2d.us_store import connect
 
 LIMITS = dict(max_filings=3, max_docs=2, max_ir_links=3, max_ir_pages=2, max_archive_pages=1)
+
+@contextmanager
+def discovery_deadline(seconds):
+    """Use the process runner's deadline on platforms without interval alarms."""
+    if not hasattr(signal, "SIGALRM"):
+        yield
+        return
+
+    def expire(*_args):
+        raise TimeoutError("discovery deadline")
+
+    previous = signal.signal(signal.SIGALRM, expire)
+    try:
+        signal.alarm(seconds)
+        yield
+    finally:
+        signal.alarm(0)
+        signal.signal(signal.SIGALRM, previous)
+
 
 def save(path, value):
     data = json.dumps(value, indent=2, sort_keys=True, default=str, ensure_ascii=False).encode()
@@ -162,13 +182,27 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
     actions=getattr(a,'max_research_actions',RESEARCH_LIMITS['max_actions'])
     limits={**RESEARCH_LIMITS,'max_actions':actions,
             'max_plans':getattr(a,'max_research_plans',RESEARCH_LIMITS['max_plans']),
-            'max_seconds':getattr(a,'max_research_seconds',RESEARCH_LIMITS['max_seconds'])}
+            'max_seconds':getattr(a,'max_research_seconds',RESEARCH_LIMITS['max_seconds']),
+            'review_candidates':int(getattr(a,'review_candidates',0) or 0),
+            'step_critic':int(getattr(a,'step_critic',0) or 0),
+            'llm_planner':int(getattr(a,'llm_planner',0) or 0)}
     if not (0<=actions<=20 and 0<=limits['max_plans']<=20 and 0<limits['max_seconds']<=300):
         raise ValueError('research limits exceed the supported bounds')
     discovery_limits={k:getattr(a,k,v) for k,v in LIMITS.items()}
     if any(not 1<=v<=20 for v in discovery_limits.values()):
         raise ValueError('discovery limits must be in 1..20')
+    # The task contract: what a cash-dividend answer must contain. Core fields
+    # are required; the rest are extracted when the source states them.
+    output_schema = dict(
+        family='CASH_DIVIDEND',
+        required=['amount_per_share', 'announcement_date', 'record_date', 'payment_date'],
+        optional=['ex_date', 'board_approval_date', 'amount_basis',
+                  'pre_split_amount_per_share', 'declaration_total_per_share',
+                  'installment_count', 'installment_number'],
+        evidence='each field quoted from the source with its span')
+    target_payment_date = getattr(a, 'target_payment_date', None)
     definition = dict(query=getattr(a,'query','window'),window=[str(a.start), str(a.end)], tickers=list(ids),
+                    output_schema=output_schema,
                     source_registry={t:[ids[t],entry[t].get('ir_home')] for t in ids},registry_sha256=batch_audit.digest(entry),
                     isolation_sha256=hashlib.sha256((ROOT/'d2d/discovery_isolation.py').read_bytes()).hexdigest(),
                     limits=discovery_limits,search_index=getattr(a,"search_index","issuer"),research_policy=policy,research_limits=limits,
@@ -182,6 +216,7 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
                     acquisition='frozen raw source replay' if corpus else 'fresh live official sources', implementation_sha256=fingerprint(),
                     runner_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
     if corpus:definition['raw_corpus_sha256']=corpus
+    if target_payment_date is not None:definition['target_payment_date']=target_payment_date.isoformat()
     if web_search!='off':definition['web_search']=web_search
     if web_search=='openai':definition['planner_allocation']='cumulative_with_one_search_reserved_per_security'
     if resume and (root/'protocol.json').exists():
@@ -205,6 +240,7 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
     publisher=fetcher(allowed_hosts={'www.nasdaq.com'},timeout=6,content_parse=True) if policy!='baseline' else None
     identity=fetcher(allowed_hosts={'www.nasdaq.com','www.nyse.com'},timeout=6,content_parse=True) if policy!='baseline' else None
     manifests = []
+    queue_receipts = {}
     with connect(root/'events.sqlite') as db:
         setup(db)
         for pos,t in enumerate(ids,1):  # serial SEC requests share the rate limiter and robots decisions
@@ -214,7 +250,7 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
                 if hashlib.sha256(prior).hexdigest()!=output.with_suffix('.sha256').read_text().strip():
                     raise RuntimeError('completed issuer manifest changed')
                 result=json.loads(prior)
-                enqueue_discovery(db,result)
+                queue_receipts[t] = enqueue_discovery(db,result)
                 manifests.append(result)
                 continue
             capture_started=time.monotonic()
@@ -232,7 +268,12 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
                     if hashlib.sha256(data).hexdigest()!=captures.with_suffix('.sha256').read_text().strip():raise RuntimeError('initial capture modified')
                     result=json.loads(data)
                 else:
-                    result = discover(sec,[t],a.start,a.end,issuer_registry=entry,registered_ciks=ids,ir_fetcher=ir,**discovery_limits)
+                    # Discovery has no internal wall clock of its own; a JS-heavy
+                    # issuer can otherwise spend minutes rendering pages. Bound it
+                    # here and let the normal failure path record the gap.
+                    with discovery_deadline(int(getattr(a, 'max_discovery_seconds', 150) or 150)):
+                        result = discover(sec,[t],a.start,a.end,issuer_registry=entry,registered_ciks=ids,ir_fetcher=ir,
+                                          announcement=getattr(a,'announcement_date',None),**discovery_limits)
             except (OSError,ValueError,KeyError,IndexError) as e:
                 from dataclasses import asdict
                 result = dict(start=str(a.start),end=str(a.end),securities=[dict(ticker=t,
@@ -259,13 +300,21 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
                 bind_linked_origin,bind_corporate_sibling=issuer_fetcher_factories(fetcher)
                 seed=result
                 continuation=False
+                # The per-round budget is a slice of ONE wall-clock envelope, not a
+                # fresh allowance per round. Without this a 3-round task could run
+                # three full timeouts (15 minutes) before it stopped.
+                slice_started=time.monotonic()
+                total_seconds=int(limits.get('max_seconds') or 300)
                 while True:
+                    remaining=total_seconds-(time.monotonic()-slice_started)
+                    if remaining<2:break
+                    round_limits={**limits,'max_seconds':int(min(limits.get('max_seconds') or 300,remaining))}
                     result=investigate(seed,entry=entry[t],fetchers=fs,db_path=journal,mode=policy,model=planner,
-                                       limits=limits,index_fetcher=index,publisher_fetcher=publisher,evidence_cache=cache,
+                                       limits=round_limits,index_fetcher=index,publisher_fetcher=publisher,evidence_cache=cache,
                                        web_fetcher=web,web_model=web_model,planning_trigger=planning_trigger,continue_search=continuation,
                                        issuer_fetcher_factory=bind_linked_origin,
                                        sibling_fetcher_factory=bind_corporate_sibling,sec_fetcher=sec,identity_fetcher=identity,
-                                       target_payment_date=getattr(a, 'target_payment_date', None))
+                                       target_payment_date=target_payment_date)
                     checkpoint=result['securities'][0]['research_agent']
                     if checkpoint['continuation']['state']!='ready' or checkpoint['rounds']>=research_rounds:
                         break
@@ -274,12 +323,13 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
             result['acquisition_elapsed_ms']=round(1000*(time.monotonic()-capture_started))
             sha=save(output,result)
             atomic_write(output.with_suffix('.sha256'),(sha+'\n').encode())
-            enqueue_discovery(db,result)
+            queue_receipts[t] = enqueue_discovery(db,result)
             manifests.append(result)
             if getattr(a,'progress',False):
                 print(json.dumps(dict(stage='issuer_captured',position=pos,total=len(ids),ticker=t,
                                       candidate_documents=result['candidate_count'],
                                       acquisition_elapsed_ms=result['acquisition_elapsed_ms'])),flush=True)
+    candidate_queue_sha = save(root/'candidate-queue.json', queue_receipts)
     access_sha = save(root/'source-access.json', access_batch.report())
     batch = root/'research.sqlite'
     us_batch.initialize(batch,ids,str(a.start),str(a.end),[cache],manifests=manifests,
@@ -321,7 +371,8 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
                    model_configuration=cfg['configuration'],real_model_calls=sum(u['calls'] for u in usage),
                    batch_outcomes=research['summary']['discovery_outcomes'],work_slice=work)
     digest = save(root/'predictions.json',dict(protocol_sha256=protocol_sha,research_sha256=research_sha,case_results_sha256=case_sha,
-                   review_queue_sha256=queue_sha,source_access_sha256=access_sha,case_build_elapsed_ms=timings,
+                   review_queue_sha256=queue_sha,candidate_queue_sha256=candidate_queue_sha,
+                   source_access_sha256=access_sha,case_build_elapsed_ms=timings,
                    summary=summary,rows=[dict(ticker=r['ticker'],candidates=r['candidates'],
                    review_leads=r['review_leads'],evidence_log_sha256=hashlib.sha256((root/'issuers'/f"{r['ticker']}.json").read_bytes()).hexdigest()) for r in rows]))
     atomic_write(root/'predictions.sha256',(digest+'\n').encode())
@@ -355,8 +406,18 @@ if __name__=='__main__':
     p.add_argument('--max-research-actions',type=int,default=RESEARCH_LIMITS['max_actions'])
     p.add_argument('--max-research-seconds',type=int,default=RESEARCH_LIMITS['max_seconds'])
     p.add_argument('--max-research-plans',type=int,default=RESEARCH_LIMITS['max_plans'])
+    p.add_argument('--review-candidates',type=int,default=0,
+                   help='1 = let the model confirm or replace each extractor candidate')
+    p.add_argument('--step-critic',type=int,default=0,
+                   help='1 = review every step and record the verdict in the audit trail')
+    p.add_argument('--llm-planner',type=int,default=0,
+                   help='1 = the model chooses every step (its reasoning is the audit trail)')
     for key,value in LIMITS.items():p.add_argument('--'+key.replace('_','-'),type=int,default=value)
     p.add_argument('--progress',action='store_true')
+    p.add_argument('--max-discovery-seconds',type=int,default=150,
+                   help='wall-clock cap on the discovery phase of one ticker')
+    p.add_argument('--announcement-date',default=None,
+                   help='the task announcement date (YYYY-MM-DD); enables archive index lookup')
     p.add_argument('--research-rounds',type=int,default=3,help='run up to this many slices while untried permitted actions remain')
     p.add_argument('--resume',action='store_true')
     args=p.parse_args()

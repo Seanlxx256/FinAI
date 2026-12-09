@@ -1559,14 +1559,15 @@ class TestRobotsSoft404(unittest.TestCase):
         (d / f"{host}.json").write_text(json.dumps(meta))
         return RobotsPolicy(d, "CA-Evidence-Test/0.1 (test@example.com)")
 
-    def test_cached_html_labelled_parsed_is_denied_on_load(self):
+    def test_cached_html_labelled_parsed_is_reclassified_on_load(self):
         # The stored label says parsed; the body says otherwise. The body wins,
-        # so caches written before the fix are corrected without a refetch.
+        # so caches written before the fix are corrected without a refetch. An
+        # unparseable policy is "unavailable" (RFC 9309): it excludes nothing.
         import tempfile
         with tempfile.TemporaryDirectory() as tmp:
             p = self._seed(tmp, self.PEP_SHAPE)
             ok, why = p.check("https://soft404.example/news/dividend")
-            self.assertFalse(ok)
+            self.assertTrue(ok)
             self.assertIn("not a policy", why)
             self.assertEqual(p.report()["soft404.example"]["state"], "not_a_policy")
 
@@ -1593,20 +1594,27 @@ class TestRobotsSoft404(unittest.TestCase):
                      "Page Not Available\nPlease try again later."):
             self.assertFalse(looks_like_policy(body), repr(body))
 
-    def test_html_content_type_overrides_a_body_holding_directives(self):
-        # An HTML error page can quote "Disallow:" in prose. The content-type is
-        # positive evidence of a page and takes precedence.
+    def test_html_content_type_does_not_override_a_clean_policy_body(self):
+        # Many hosts serve a genuine robots.txt with text/html by mistake; the
+        # body carries line-anchored directives and no markup, so it IS a policy.
         from d2d.robots import looks_like_policy
-        self.assertFalse(looks_like_policy("User-agent: *\nDisallow:\n", "text/html"))
+        self.assertTrue(looks_like_policy("User-agent: *\nDisallow:\n", "text/html"))
+        # Positive evidence of a page in the body still wins over a stray
+        # "Disallow:" quoted inside HTML markup.
+        self.assertFalse(looks_like_policy(
+            "<!doctype html><html><body>Disallow: /x</body></html>", "text/html"))
         import tempfile
         with tempfile.TemporaryDirectory() as tmp:
-            p = self._seed(tmp, "User-agent: *\nDisallow:\n", ctype="text/html; charset=utf-8")
+            p = self._seed(tmp, "User-agent: *\nDisallow: /x\n", ctype="text/html; charset=utf-8")
             self.assertFalse(p.check("https://soft404.example/x")[0])
+            self.assertTrue(p.check("https://soft404.example/ok")[0])
 
-    def test_live_fetch_refuses_a_soft404_host_without_touching_network(self):
+    def test_live_fetch_does_not_block_a_soft404_host(self):
+        # An unparseable robots.txt is unavailable per RFC 9309, i.e. no
+        # restrictions. The HTML body is never used as a policy; whether the
+        # site's content is useful is decided later by the content filter.
         import tempfile
         from d2d.net import Fetcher, Recorder
-        from d2d.model import SourceType, Outcome
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             f = Fetcher(root / "snapshots", Recorder("t"), mode="live")
@@ -1617,10 +1625,9 @@ class TestRobotsSoft404(unittest.TestCase):
             (f.robots.cache_dir / "soft404.example.json").write_text(json.dumps(
                 {"host": "soft404.example", "state": "parsed",
                  "fetched_at": datetime.now(timezone.utc).isoformat()}))
-            doc = f.fetch(url, source_type=SourceType.ISSUER, step="s")
-            self.assertFalse(doc.ok)
-            self.assertIn("not a policy", doc.error)
-            self.assertEqual(f.recorder.attempts[-1].outcome, Outcome.ROBOTS_DISALLOWED)
+            ok, why = f.robots.check(url)
+            self.assertTrue(ok)
+            self.assertIn("not a policy", why)
 
     def test_replay_still_reads_a_snapshot_from_a_soft404_host(self):
         # The gate governs requests, not our own disk. Blocking replay here
@@ -2024,3 +2031,25 @@ class TestFreezeAndConsistency(unittest.TestCase):
                     - a["baseline"]["real_payer_verified_pct"], 2)
         self.assertEqual(gap, 30.43)
         self.assertLess(gap, a["candidate"]["real_payer_verified_pct"])
+
+
+class GroundingTolerance(unittest.TestCase):
+    """Formatting differences must not fail a real quote; fabrication still must."""
+
+    TEXT = ("The board declared a dividend of $0.32 per share to shareholders "
+            "of record on December 4, 2026.")
+
+    def test_formatting_differences_still_ground(self):
+        from d2d.ai.schema import _normalized_span
+        for quote in ("dividend of $0.32 per share",
+                      "dividend of  $0.32  per share",
+                      "dividend of&nbsp;$0.32 per share",
+                      "dividend of\n$0.32\r\nper share"):
+            self.assertIsNotNone(_normalized_span(self.TEXT, quote), repr(quote))
+
+    def test_fabricated_or_reworded_quotes_are_rejected(self):
+        from d2d.ai.schema import _normalized_span
+        for quote in ("dividend of $0.99 per share",
+                      "declared a payout of $0.32 per share",
+                      ""):
+            self.assertIsNone(_normalized_span(self.TEXT, quote), repr(quote))

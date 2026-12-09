@@ -134,6 +134,17 @@ class ResolutionTests(unittest.TestCase):
         self.assertEqual(terms, {})
         self.assertEqual(rejected, ["amount"])
 
+
+    def test_model_value_disambiguates_multiple_rates(self):
+        # Two rates ("from $X to $Y") are a semantic judgement, not a grounding
+        # failure: the model's specific value must win when it is verbatim.
+        q = "declared an increase in the dividend from $1.73 per share to $1.82 per share"
+        terms, errors = passage_terms(q, 0, {'amount': ['1.82', 'from $1.73 per share to $1.82 per share']})
+        self.assertEqual(errors, [])
+        self.assertIn('amount', terms)
+        self.assertEqual(terms['amount']['value'], '1.82')
+        old, rejected = passage_terms(q, 0, {'amount': ['1.73', 'from $1.73 per share to $1.82 per share']})
+        self.assertEqual((old, rejected), ({}, ['amount']))
     def test_same_event_disagreement_requires_human(self):
         fields=lambda a:{'amount':{'value':a,'span':[0,1],'quote':a}}
         one=dict(source={'paragraph_id':'p1'},component='regular',fields=fields('1'))

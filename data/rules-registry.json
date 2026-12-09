@@ -1,0 +1,149 @@
+{
+  "policy": "us-dividend-rules-registry-1",
+  "count": 13,
+  "rules": [
+    {
+      "id": "amount.per_share",
+      "kind": "extractor",
+      "file": "d2d/extract.py",
+      "purpose": "\"dividend of $X per share\" amount",
+      "pattern": "dividend(?:s)?\\s+(?:of\\s+|in\\s+the\\s+amount\\s+of\\s+)?(?P<cur>US\\$|USD\\s?|C\\$|CAD\\s?|EUR\\s?|\\u20ac|\\$)?\\s*(?P<amt>\\d*\\.\\d+|\\d+(?:\\.\\d+)?)\\s*(?P<per>per\\s+(?:common\\s+|ordinary\\s+)?share)",
+      "function": null,
+      "provenance": "hand-written",
+      "holdout_verified": false,
+      "test": "tests/test_dividend_raise.py"
+    },
+    {
+      "id": "amount.increase_to",
+      "kind": "extractor",
+      "file": "d2d/extract.py",
+      "purpose": "\"dividend increase to $X per share\" amount",
+      "pattern": "dividend\\s+(?:increase\\s+)?to\\s+(?P<cur>US\\$|USD\\s?|C\\$|CAD\\s?|\\$)?\\s*(?P<amt>\\d*\\.\\d+|\\d+(?:\\.\\d+)?)\\s*(?P<per>per\\s+(?:common\\s+|ordinary\\s+)?share)",
+      "function": null,
+      "provenance": "hand-written",
+      "holdout_verified": false,
+      "test": null
+    },
+    {
+      "id": "amount.from_to_increase",
+      "kind": "extractor",
+      "file": "d2d/extract.py",
+      "purpose": "\"from $X per share to $Y per share\" -> new rate Y",
+      "pattern": "from\\s+(?:US\\$|USD\\s?|C\\$|CAD\\s?|\\$)?\\s*\\d+(?:\\.\\d+)?\\s*per\\s+(?:common\\s+|ordinary\\s+)?share\\s+to\\s+(?P<cur>US\\$|USD\\s?|C\\$|CAD\\s?|\\$)?\\s*(?P<amt>\\d*\\.\\d+|\\d+(?:\\.\\d+)?)\\s*(?P<per>per\\s+(?:common\\s+|ordinary\\s+)?share)",
+      "function": null,
+      "provenance": "hand-written",
+      "holdout_verified": false,
+      "test": "tests/test_dividend_raise.py"
+    },
+    {
+      "id": "amount.installments",
+      "kind": "extractor",
+      "file": "d2d/extract.py",
+      "purpose": "\"payable in N installments of $P\" -> one event per installment",
+      "pattern": null,
+      "function": "extract_installments",
+      "provenance": "hand-written",
+      "holdout_verified": true,
+      "test": "tests/test_dividend_raise.py"
+    },
+    {
+      "id": "extract.dividend_fields",
+      "kind": "extractor",
+      "file": "d2d/extract.py",
+      "purpose": "sentence-level dividend field extraction",
+      "pattern": null,
+      "function": "extract_dividend_fields",
+      "provenance": "hand-written",
+      "holdout_verified": false,
+      "test": null
+    },
+    {
+      "id": "increase.from_to",
+      "kind": "assessment",
+      "file": "d2d/ai/dividend_terms.py",
+      "purpose": "detect \"declared an increase ... from $X to $Y\" (from-first order)",
+      "pattern": "\\b(?:board(?:\\s+of\\s+directors)?|directors)\\s+(?:(?:has|have)\\s+)?(?:approved|declared)\\s+(?:an?\\s+)?(?:\\d+(?:\\.\\d+)?%\\s+)?increase\\s+in\\s+(?:[\\w’'-]+\\s+){0,6}(?:cash\\s+)?dividend\\s*,?\\s+(?=from\\b)",
+      "function": null,
+      "provenance": "hand-written",
+      "holdout_verified": false,
+      "test": null
+    },
+    {
+      "id": "increase.board_terms",
+      "kind": "assessment",
+      "file": "d2d/ai/dividend_terms.py",
+      "purpose": "select the new rate from an approval + to/from pair",
+      "pattern": null,
+      "function": "board_increase_terms",
+      "provenance": "hand-written",
+      "holdout_verified": false,
+      "test": "tests/test_dividend_reference_recovery.py"
+    },
+    {
+      "id": "rates.scan",
+      "kind": "assessment",
+      "file": "d2d/ai/dividend_terms.py",
+      "purpose": "identify new vs prior per-share rates (excludes the old rate)",
+      "pattern": null,
+      "function": "scan_rates",
+      "provenance": "hand-written",
+      "holdout_verified": false,
+      "test": null
+    },
+    {
+      "id": "candidate.table",
+      "kind": "discovery",
+      "file": "d2d/research_tools.py",
+      "purpose": "dividend-history table row in the window -> candidate",
+      "pattern": null,
+      "function": "_table_candidate",
+      "provenance": "hand-written",
+      "holdout_verified": false,
+      "test": null
+    },
+    {
+      "id": "candidate.registry",
+      "kind": "discovery",
+      "file": "d2d/research_tools.py",
+      "purpose": "xlsx/registry row in the window -> candidate",
+      "pattern": null,
+      "function": "_registry_candidate",
+      "provenance": "hand-written",
+      "holdout_verified": false,
+      "test": null
+    },
+    {
+      "id": "candidate.installments",
+      "kind": "discovery",
+      "file": "d2d/us_discovery.py",
+      "purpose": "multi-installment announcement -> one candidate per installment",
+      "pattern": null,
+      "function": "_installment_candidates",
+      "provenance": "hand-written",
+      "holdout_verified": false,
+      "test": "tests/test_dividend_raise.py"
+    },
+    {
+      "id": "candidate.stale",
+      "kind": "filter",
+      "file": "d2d/us_discovery.py",
+      "purpose": "drop candidates whose extracted event dates predate the window",
+      "pattern": null,
+      "function": "_stale_candidate",
+      "provenance": "hand-written",
+      "holdout_verified": false,
+      "test": null
+    },
+    {
+      "id": "grounding.passage_terms",
+      "kind": "validation",
+      "file": "d2d/research_resolution.py",
+      "purpose": "grounding-only validation: verbatim quote + span; model owns semantics",
+      "pattern": null,
+      "function": "passage_terms",
+      "provenance": "hand-written",
+      "holdout_verified": false,
+      "test": "tests/test_research_resolution.py"
+    }
+  ]
+}

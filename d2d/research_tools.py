@@ -18,7 +18,7 @@ from .snapshots import pinned_pair
 from .sources.issuer import link_date
 from .sources.sec import SecAdapter
 from .transport import source_opener
-from .us_discovery import _candidate, _issuer_publication
+from .us_discovery import _candidate, _issuer_publication, _stale_candidate
 
 TYPES={"read_release","search_archive","search_feed","search_sitemap","search_site"}
 _NEWS=re.compile(r"\b(?:news(?:room)?|press releases?|financial releases?|media releases?|financial reports?|financial results|investor relations|quarterly results|earnings)\b",re.I)
@@ -655,12 +655,16 @@ def _table_candidate(doc, start, end):
     # Let downstream date-window checks see the row's date even though the page
     # itself carries no publication date.
     doc.published_at = (decl or record).isoformat()
+    # Expose every ground-truth field the row states: the declaration date is
+    # the announcement date, and an ex-date is a field of its own.
+    _NAMES = {"declaration_date": "announcement_date"}
     suggestions = [
-        {"field": key, "value": str(field["value"]),
+        {"field": _NAMES.get(key, key), "value": str(field["value"]),
          "quote": field.get("raw") or window_row["quote"], "span": list(window_row["span"]),
          "extractor": "table_amount_v2" if key == "distribution_amount" else "table_date_v2"}
         for key, field in fields.items()
-        if key in ("distribution_amount", "record_date", "pay_date", "currency")
+        if _NAMES.get(key, key) in ("distribution_amount", "record_date", "pay_date",
+                                    "currency", "announcement_date", "ex_date")
     ]
     return {
         "status": "needs_event_review",
@@ -726,12 +730,20 @@ def execute(spec,home,fetcher,start,end):
     feed_day=exact_day(spec.get('published'))
     if day and feed_day and day!=feed_day:day,basis=None,'publisher_dates_disagree'
     elif day is None and basis is None and feed_day:day,basis=feed_day,'publisher feed entry'
-    if not cand:
+    if day:
+        fetcher.recorder.attempts[-1].document['published'] = day.isoformat()
+    # A candidate missing its amount is a partial read (e.g. a "from $X to $Y"
+    # increase the sentence rules did not match). Still emit the candidate, but
+    # offer the model a chance to read the raw wording and fill the gap.
+    missing_amount = cand is not None and not any(
+        s.get("field") == "distribution_amount" for s in cand.get("field_suggestions", []))
+    if not cand or missing_amount:
         if day and start<=day<=end and not preferred_headline(doc) and reviewable(doc.text):
             obs['options']=[reread_option(url,doc.sha256,day.isoformat())]
-        obs['outcome']='no_dividend_evidence';return obs
+        if not cand:
+            obs['outcome']='no_dividend_evidence';return obs
     reason=('different_security_class' if preferred_headline(doc) else (basis or 'publication_date_unresolved') if not day
-            else 'outside_disclosure_window' if not start<=day<=end else None)
+            else 'outside_disclosure_window' if not start<=day<=end else 'stale_event_dates' if _stale_candidate(cand,start) else None)
     if reason:
         obs.update(outcome=reason,lead=dict(url=url,sha256=doc.sha256,doc_id=doc.doc_id,reason=reason))
     else:

@@ -20,7 +20,7 @@ from .schema import COMPONENTS
 
 
 REFERENCE_SCHEMA_VERSION = "ai-reference-1"
-REFERENCE_PROMPT_VERSION = "ai-reference-prompt-6"
+REFERENCE_PROMPT_VERSION = "ai-reference-prompt-7"
 _DIVIDEND = re.compile(r"\b(?:dividends?|distributions?)\b", re.I)
 _EVENT_MENTION = re.compile(r"(?<!ex[- ])\b(?:dividends?|distributions?)\b", re.I)
 _COMPONENT = re.compile(r"\b(regular|ordinary|special|supplemental)\b[^.;]{0,60}?\bdividends?\b", re.I)
@@ -291,7 +291,8 @@ def build_reference_prompt(doc, chunks, tables):
         "Return compact JSON with schema_version and events only. "
         'A paragraph event has keys paragraph_id and component. A table event has keys table_id, row_id and component. '
         'Exclude headlines, navigation, annualized rates and preferred or depositary share dividends. '
-        'If a source shows conflicting rates or classes, use component "unknown". '
+        'A dividend increase written as "from $X to $Y" is ONE event whose new rate is $Y, not conflicting rates. '
+        'If a source shows genuinely conflicting rates or classes, use component "unknown". '
         'Use the paragraph with payment or record terms when the same event is also mentioned in a headline. '
         "Do not include amounts, dates, quotes, or verification verdicts."
     )

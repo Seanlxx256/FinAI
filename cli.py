@@ -1563,12 +1563,19 @@ def main():
     p.add_argument("--max-ir-links", type=int, default=5)
     p.set_defaults(fn=cmd_discover_us_dividends)
 
-    from d2d.experience import command as experience_command
+    from d2d.experience import command as experience_command, release_command
     p = sub.add_parser("experience-candidates",help="identify repeated pinned field reads on calibration documents")
     p.add_argument("--trace",type=Path,required=True)
     p.add_argument("--cache",type=Path,action="append",required=True)
     p.add_argument("--minimum",type=int,default=2)
+    p.add_argument("--out",type=Path,help="persist proposals with provenance")
     p.set_defaults(fn=experience_command)
+    p = sub.add_parser("experience-release", help="publish a reviewed and holdout-tested pattern release")
+    p.add_argument("--proposals", type=Path, required=True)
+    p.add_argument("--approval", type=Path, required=True)
+    p.add_argument("--holdout", type=Path, required=True)
+    p.add_argument("--out", type=Path, required=True)
+    p.set_defaults(fn=release_command)
     from d2d.review_policy import transition
     p = sub.add_parser("review-policy",help="propose, activate or retire a scoped AI review rule")
     p.add_argument("--db",type=Path,required=True)
