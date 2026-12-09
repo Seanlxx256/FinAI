@@ -262,7 +262,10 @@ def _links(fetcher, entry, start, end, limit, *, max_pages=3, approved_live=Fals
         from .research_tools import legal
         from .wayback import cdx
         _host = urlsplit(home).netloc
-        _found = cdx(f"https://{_host}/{announcement}*", limit=20, cache_only=True)
+        # A live CDX query costs one request and is the only way a dated
+        # release URL surfaces when the archive cache was never warmed.
+        _live_cdx = __import__("os").environ.get("CA_EVIDENCE_CDX") == "1"
+        _found = cdx(f"https://{_host}/{announcement}*", limit=20, cache_only=not _live_cdx)
         result["cdx_urls"] = _found[:10]
         for _url in _found:
             if _url in links or _url in visited or _url in navigation:
