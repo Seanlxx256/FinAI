@@ -65,6 +65,7 @@ from .transport import PublicAddressUnavailable
 # freshness window and is recorded so a reader can see when it was last checked.
 MAX_AGE_HOURS = 24.0 * 7
 UNREACHABLE_RETRY_SECONDS = 15 * 60
+ROBOTS_TIMEOUT_FLOOR = 12.0
 _TRANSIENT_BACKOFF = (1.0, 2.0)
 
 # Only the explicit 429 is retried; a 403 is a refusal and is respected.
@@ -172,7 +173,10 @@ class RobotsPolicy:
             body, state, detail, content_type = "", "unreachable", "", None
             retry = False
             try:
-                with open_url(req, timeout=self.timeout) as resp:
+                # robots.txt is fetched before any page and a 6s deadline
+                # marks a slow-but-live host as unreachable, which blocks the
+                # whole host. Give the policy file its own floor.
+                with open_url(req, timeout=max(self.timeout, ROBOTS_TIMEOUT_FLOOR)) as resp:
                     body = resp.read(262144).decode("utf-8", "replace")
                     content_type = resp.headers.get("Content-Type")
                     state = "parsed" if looks_like_policy(body, content_type) else "not_a_policy"
