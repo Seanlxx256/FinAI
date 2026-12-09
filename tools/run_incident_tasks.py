@@ -310,10 +310,11 @@ def main():
                 "--step-critic", str(args.step_critic),
                 "--llm-planner", str(args.llm_planner),
             ]
+            case_head = _head()
             runner_ok = _run(command, slug)
         else:
+            case_head = _head()
             runner_ok = True
-        case_head = _head()
         ok, got, missing, optional_missing = evaluate(target, incident)
         # A discovery round can transiently return no candidate at all (the
         # planner walked a different path); retry once before reporting a miss.
@@ -323,8 +324,8 @@ def main():
             # run refuses to reuse it (mkdir exist_ok=False). Clear it first.
             import shutil as _shutil
             _shutil.rmtree(target, ignore_errors=True)
-            runner_ok = _run(command, slug)
             case_head = _head()
+            runner_ok = _run(command, slug)
             ok, got, missing, optional_missing = evaluate(target, incident)
         # A crash is not a research result: keep the per-case HEAD and runner
         # status so a mixed-tree batch can still be judged case by case.
