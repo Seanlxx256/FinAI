@@ -309,6 +309,27 @@ def extract_dividend_fields(text: str) -> list[RawExtraction]:
     # instead of the extractor silently dropping the field and hiding the issue.
     # Scoped: a stray "additional" 80 pages away must not turn a plain
     # declaration into a multi-component one and emit every number in the file.
+    # A raise names the OLD rate and the NEW one ("from $1.73 to $1.82 per
+    # share"). The target rate is the declared amount, so it wins the ambiguity.
+    if ambiguous:
+        _targets = list(INCREASE_TO_AMOUNT_RX.finditer(text))
+        if len(_targets) == 1:
+            _m = _targets[0]
+            try:
+                _val, _ccy, _explicit = _amount(_m.group("cur"), _m.group("amt"))
+            except ValueError:
+                _val = None
+            if _val is not None:
+                _span = (_m.start(), _m.end())
+                _quote = _sentence_around(text, *_span)
+                out.append(RawExtraction("distribution_amount", _val, _m.group("amt"),
+                                         _quote, _span, "amount_increase_target_v1"))
+                if _ccy:
+                    out.append(RawExtraction("currency", _ccy, (_m.group("cur") or "").strip(),
+                                             _quote, _span, "currency_explicit_v1"))
+                out.extend(_dates_and_currency(text))
+                out.extend(_explicit_currency(text))
+                return out
     _scope_named = any(_SCOPE_NAMED_RX.search(text[lo:hi])
                        for lo, hi in declaration_windows(text))
     if ambiguous and _scope_named:
