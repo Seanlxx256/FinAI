@@ -42,6 +42,12 @@ DECLARED_PER_SHARE_AMOUNT_RX = re.compile(
 INCREASE_TO_AMOUNT_RX = re.compile(
     r"\bto\s+(?P<cur>US\$|C\$|\$)\s?(?P<amt>\d+\.\d{2,4})\s+per\s+share", re.I)
 
+# The rate may follow the security class: BKR "Cash dividend per Class A
+# common stock $ 0.23 $ 0.23".
+DIVIDEND_AFTER_CLASS_AMOUNT_RX = re.compile(
+    r"dividend\s+per\s+(?:Class\s+[A-Z]\s+)?(?:common|ordinary|capital)\s+stock\s*"
+    r"(?P<cur>US\$|C\$|\$)\s?(?P<amt>\d*\.\d{2,4})", re.I)
+
 # An explicit per-share rate can precede the dividend noun.
 PREPOSED_DIVIDEND_AMOUNT_RX = re.compile(
     r"(?<![\w.])(?P<cur>US\$|USD|C\$|CAD|EUR|€|\$)\s*"
@@ -105,6 +111,7 @@ def _strict_amounts(text):
     yield from DIVIDEND_SHARE_AMOUNT_RX.finditer(text)
     yield from DECLARED_PER_SHARE_AMOUNT_RX.finditer(text)
     yield from INCREASE_TO_AMOUNT_RX.finditer(text)
+    yield from DIVIDEND_AFTER_CLASS_AMOUNT_RX.finditer(text)
     yield from PREPOSED_DIVIDEND_AMOUNT_RX.finditer(text)
     for match in _WORD_AMOUNT_RX.finditer(text):
         if _written_value(match) == Decimal(match.group("amt")):
@@ -288,6 +295,8 @@ def extract_dividend_fields(text: str) -> list[RawExtraction]:
     # Joining it is a textual repair, not a guess: the digits are adjacent in
     # the source row (BKR "Cash dividend per Class A common stock $ 0.23").
     text = re.sub(r"(?<=\d)\.\s+(?=\d{2,4}(?!\d))", ".", text)
+    # Some tables drop the leading zero: SCHW "to $.32 per share".
+    text = re.sub(r"\$\s*\.(\d{2})(?!\d)", r"$0.\1", text)
 
     # Guard against silently picking one of several distributions in the same
     # document (e.g. a regular monthly plus a supplemental dividend). When the
