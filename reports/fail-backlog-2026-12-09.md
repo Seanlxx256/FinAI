@@ -103,3 +103,14 @@ investigate 因此 stop='idle'，字段永远补不齐。
 
 ### 天花板
 SEC 覆盖 31/40；当前 26/40。剩 5 笔可攻 + 5 笔 SEC 例外(MCD/META/BMY/USB/VTR)。
+
+## 第 18-20 轮：SEC 例外名单扩大到 7 笔（2026-12-10 00:15）
+逐票实证（submissions + 文档正文）：
+- AXP：09-28 附近只有 Form 4/13D；03 财报 release/10-Q 均无股息宣告 → SEC 无
+- ECL：08-06 只有 10-Q（附注只有"Cash dividends declared"总额，无 record/pay）；
+        8-K 07-28 是 earnings 2.02 → SEC 无宣告日期
+- BMY / META / USB：窗口内 0 filing
+- MCD / VTR：窗口内 1 个 filing，正文无股息段
+- YUM：文档无 "December 11"（支付日不在已抓 SEC 文档）
+=> SEC 例外合计 7-8 笔；SEC 可解上限相应降到 ~29-30/40
+剩余可攻：SCHW、WFC、MAR、BKR、LOW-08（缺日期/金额，需正确 exhibit）
