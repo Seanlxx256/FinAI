@@ -679,6 +679,16 @@ def discover(fetcher, tickers, start, end, *, announcement=None, issuer_registry
                      'primary_document': filing.get('primaryDocument') or '',
                      'selected': filing['accessionNumber'] in selected}
                     for day, filing in chosen][:20]
+                # The declaration is normally the filing published on (or just
+                # before) the announcement date. Ordering by form type alone
+                # picked a later 10-Q, whose "dividends declared" figure is the
+                # PREVIOUS quarter and whose note carries no record date.
+                if announcement is not None:
+                    chosen = sorted(
+                        chosen,
+                        key=lambda pair: (abs((pair[0] - announcement).days)
+                                           if pair[0] else 10**9,
+                                           pair[1].get('accessionNumber') or ''))
                 for _, filing in _select_dividend_filings(chosen, max_filings):
                     _before = len(docs)
                     docs.extend(sec.filing_documents(cik, filing, exhibits=True, max_docs=max_docs))
