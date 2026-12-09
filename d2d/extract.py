@@ -31,6 +31,12 @@ DIVIDEND_SHARE_AMOUNT_RX = re.compile(
     r"dividend[^.\n]{0,90}?(?P<cur>US\$|C\$|\$)\s?(?P<amt>\d+\.\d{2,4})"
     r"\s+(?:a|per)\s+share", re.I)
 
+# Financial statements write the rate after the label:
+# SCHW "Dividends declared per common share 19 % — $ 0.32".
+DECLARED_PER_SHARE_AMOUNT_RX = re.compile(
+    r"dividends?\s+declared\s+per\s+(?:common\s+)?share[^.\n]{0,60}?"
+    r"(?P<cur>US\$|C\$|\$)\s?(?P<amt>\d+\.\d{2,4})", re.I)
+
 # An explicit per-share rate can precede the dividend noun.
 PREPOSED_DIVIDEND_AMOUNT_RX = re.compile(
     r"(?<![\w.])(?P<cur>US\$|USD|C\$|CAD|EUR|€|\$)\s*"
@@ -92,6 +98,7 @@ def _learned_patterns():
 def _strict_amounts(text):
     yield from AMOUNT_RX.finditer(text)
     yield from DIVIDEND_SHARE_AMOUNT_RX.finditer(text)
+    yield from DECLARED_PER_SHARE_AMOUNT_RX.finditer(text)
     yield from PREPOSED_DIVIDEND_AMOUNT_RX.finditer(text)
     for match in _WORD_AMOUNT_RX.finditer(text):
         if _written_value(match) == Decimal(match.group("amt")):
