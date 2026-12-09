@@ -399,6 +399,9 @@ class Fetcher:
         """One transient retry: a single SEC timeout used to drop a document and
         silently change which evidence a case saw (results flipped between runs).
         """
+        import os as _os
+        if _os.environ.get("CA_EVIDENCE_FETCH_RETRY") != "1":
+            return self._fetch_once(*args, **kwargs)
         doc = self._fetch_once(*args, **kwargs)
         if doc.ok:
             return doc

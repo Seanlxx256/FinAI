@@ -236,7 +236,7 @@ def main():
         import os as _os2
         process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                    text=True, start_new_session=True,
-                                   env={**_os2.environ, "CA_EVIDENCE_XBRL": "1"})
+                                   env={**_os2.environ, "CA_EVIDENCE_XBRL": "1", "CA_EVIDENCE_FETCH_RETRY": "1"})
         try:
             stdout, stderr = process.communicate(timeout=SUBprocess_CAP)
             returncode = process.returncode
