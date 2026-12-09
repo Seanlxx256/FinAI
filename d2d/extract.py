@@ -438,6 +438,17 @@ def _dates_and_currency(text: str) -> list[RawExtraction]:
         if any(o.field_name == name for o in out):
             continue
         mm = rx.search(text)
+        # A declaration that pays a preferred series first would otherwise win
+        # every date role. Prefer a match whose own sentence is not about a
+        # non-common security (GOOGL: preferred 11-15 vs common 12-14).
+        if mm is not None:
+            def _local_window(match):
+                return text[max(0, match.start() - 90):match.end() + 40]
+            if NON_COMMON_RX.search(_local_window(mm)):
+                for _candidate in rx.finditer(text):
+                    if not NON_COMMON_RX.search(_local_window(_candidate)):
+                        mm = _candidate
+                        break
         if not mm:
             continue
         d = parse_date(mm.group("d"))
