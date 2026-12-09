@@ -1,0 +1,79 @@
+{
+  "candidate_count": 0,
+  "end": "2026-09-17",
+  "mode": "monitor-capture",
+  "note": "Candidate coverage only. Review against source text and normalize stable event identities before official feed import.",
+  "securities": [
+    {
+      "attempt_counts": {
+        "OK": 1,
+        "ROBOTS_DISALLOWED": 1
+      },
+      "attempts": [
+        {
+          "detail": "",
+          "elapsed_ms": 2258,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 1,
+          "source_type": "REGULATOR",
+          "step": "sec_submissions",
+          "url": "https://data.sec.gov/submissions/CIK0000063908.json"
+        },
+        {
+          "detail": "robots.txt returned 401/403; whole host off limits",
+          "elapsed_ms": 1015,
+          "from_cache": false,
+          "http_status": null,
+          "outcome": "ROBOTS_DISALLOWED",
+          "route_version": "independent-us-discovery",
+          "seq": 2,
+          "source_type": "ISSUER",
+          "step": "official_ir_home",
+          "url": "https://corporate.mcdonalds.com/corpmcd/investors.html"
+        }
+      ],
+      "candidates": [],
+      "documents_available": 0,
+      "ir": {
+        "archive_pages": [],
+        "archive_stop": "page_unavailable",
+        "complete": false,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "home_unavailable",
+        "unavailable_page": "https://corporate.mcdonalds.com/corpmcd/investors.html",
+        "unavailable_reason": "robots: robots.txt returned 401/403; whole host off limits"
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "63908",
+        "complete": false,
+        "filings_attempted": 0,
+        "identity_sha256": "886cdb7bfb3fc2a095e35e989df795c2651e00ea144470a5d1a99662985cf032",
+        "identity_source": "registered_cohort",
+        "matching_filings": 0,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2017-02-08",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 0,
+          "filing_indexes_read": 0,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "ticker": "MCD"
+    }
+  ],
+  "start": "2026-09-17"
+}

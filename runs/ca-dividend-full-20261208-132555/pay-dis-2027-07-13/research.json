@@ -1,0 +1,3464 @@
+{
+  "audit": {
+    "entries": [
+      {
+        "action": "batch_initialized",
+        "actor": "rule",
+        "at": "2026-12-08T05:50:09.905002+00:00",
+        "config_sha256": "346b6da91fb8d456f0c6eec4c8ed1709db513440f1a584d82945cf90c887b860",
+        "entry_hash": "4a9ad5192ffbcd95c3b6c5e70f83e383756ffed96bd719f0531da3658a20d341",
+        "manifest_seed_count": 1,
+        "network_allowed": true,
+        "previous_hash": "",
+        "real_model_allowed": true,
+        "seeds_sha256": "338d5aa35bdddfc88bb309c99f460f8b4db7a15a34b369e1903ebfc90158d084",
+        "seq": 1,
+        "universe": [
+          "DIS"
+        ],
+        "versions": [
+          "us-batch-6",
+          "content-parse-3",
+          "chunk-select-3",
+          "ai-reference-prompt-6",
+          "ai-reference-1"
+        ]
+      },
+      {
+        "action": "slice_started",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:50:09.919519+00:00",
+        "entry_hash": "2ccfee1ede6a48eba50f5495884c252be177e972b99ced69cb83cdf309b36483",
+        "max_jobs": 11,
+        "max_model_calls": 6,
+        "max_model_tokens": 48000,
+        "max_seconds": 300,
+        "previous_hash": "4a9ad5192ffbcd95c3b6c5e70f83e383756ffed96bd719f0531da3658a20d341",
+        "retry_snapshots": false,
+        "seq": 2
+      },
+      {
+        "action": "discovery_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T05:50:09.931316+00:00",
+        "attempts": [
+          {
+            "detail": "",
+            "elapsed_ms": 2267,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 1,
+            "source_type": "REGULATOR",
+            "step": "sec_submissions",
+            "url": "https://data.sec.gov/submissions/CIK0001744489.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1787,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 2,
+            "source_type": "REGULATOR",
+            "step": "sec_filing_index",
+            "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000074/index.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1453,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 3,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000074/dis-20261123.htm"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 872,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 4,
+            "source_type": "REGULATOR",
+            "step": "sec_filing_index",
+            "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000073/index.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1240,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 5,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000073/fy2027_q1x8kxbodxdmxex991.htm"
+          },
+          {
+            "detail": "timeout",
+            "elapsed_ms": 12219,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "TIMEOUT",
+            "route_version": "independent-us-discovery",
+            "seq": 6,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000073/dis-20261203.htm"
+          },
+          {
+            "detail": "shared host failure: timeout",
+            "elapsed_ms": 1,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "TIMEOUT",
+            "route_version": "independent-us-discovery",
+            "seq": 7,
+            "source_type": "REGULATOR",
+            "step": "sec_filing_index",
+            "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000065/index.json"
+          },
+          {
+            "detail": "shared host failure: timeout",
+            "elapsed_ms": 8,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "TIMEOUT",
+            "route_version": "independent-us-discovery",
+            "seq": 8,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000065/dis-20261117.htm"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 2266,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 9,
+            "source_type": "ISSUER",
+            "step": "official_ir_home",
+            "url": "https://thewaltdisneycompany.com/press-releases/"
+          },
+          {
+            "detail": "not found",
+            "elapsed_ms": 872,
+            "from_cache": false,
+            "http_status": 404,
+            "outcome": "NOT_FOUND",
+            "route_version": "independent-us-discovery",
+            "seq": 10,
+            "source_type": "ISSUER",
+            "step": "official_ir_archive_page",
+            "url": "https://thewaltdisneycompany.com/press-releases/page/2/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1789,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 11,
+            "source_type": "ISSUER",
+            "step": "official_ir_announcement",
+            "url": "https://thewaltdisneycompany.com/press-releases/the-walt-disney-company-executives-to-discuss-fiscal-second-quarter-2026-financial-results-via-webcast/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1253,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 12,
+            "source_type": "ISSUER",
+            "step": "official_ir_announcement",
+            "url": "https://thewaltdisneycompany.com/press-releases/the-walt-disney-company-board-appoints-doug-mcmillon-as-new-director/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1248,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 13,
+            "source_type": "ISSUER",
+            "step": "official_ir_announcement",
+            "url": "https://thewaltdisneycompany.com/press-releases/the-walt-disney-company-names-karandeep-anand-to-newly-created-role-of-chief-technology-officer/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1389,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 14,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://thewaltdisneycompany.com/news/"
+          },
+          {
+            "detail": "path disallowed by robots.txt",
+            "elapsed_ms": 1,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 15,
+            "source_type": "ISSUER",
+            "step": "research_search_site",
+            "url": "https://thewaltdisneycompany.com/?s=dividend"
+          },
+          {
+            "detail": "path disallowed by robots.txt",
+            "elapsed_ms": 1,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 16,
+            "source_type": "ISSUER",
+            "step": "research_search_site",
+            "url": "https://thewaltdisneycompany.com/?s=Disney+declares+cash+dividend"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 2554,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 17,
+            "source_type": "ISSUER",
+            "step": "research_search_feed",
+            "url": "https://thewaltdisneycompany.com/feed/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 2112,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 18,
+            "source_type": "ISSUER",
+            "step": "research_search_feed",
+            "url": "https://thewaltdisneycompany.com/press-releases/feed/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1275,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 19,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://thewaltdisneycompany.com/news/accelerator-2026-participants/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1259,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 20,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://thewaltdisneycompany.com/news/accelerator-demo-day-2026/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1432,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 21,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://thewaltdisneycompany.com/news/d23-2026-disney-entertainment-showcase/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1411,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 22,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://thewaltdisneycompany.com/news/d23-2026-disney-experiences-showcase/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1328,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 23,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://thewaltdisneycompany.com/news/d23-2026-disney-legends-awards/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1309,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 24,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://thewaltdisneycompany.com/news/d23-fantastic-prizes-sweepstakes-2026/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1753,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 25,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://thewaltdisneycompany.com/news/d23-programming-2026/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1406,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 26,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://thewaltdisneycompany.com/news/d23-shopping-experiences-2026/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1768,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 27,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://thewaltdisneycompany.com/news/d23-show-floor-2026/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1352,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 28,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://thewaltdisneycompany.com/news/disney-legends-2026/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 2325,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 29,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://thewaltdisneycompany.com/news/disney-movies-theaters-fall-2026/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1245,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 30,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://thewaltdisneycompany.com/news/disney-q3-earnings-2026/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1273,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 31,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://thewaltdisneycompany.com/news/disney-q4-earnings-2026/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 2808,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 32,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://thewaltdisneycompany.com/company/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 9173,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 33,
+            "source_type": "ISSUER",
+            "step": "research_search_feed",
+            "url": "https://thewaltdisneycompany.com/company/feed/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1724,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 34,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://thewaltdisneycompany.com/news/2026-annual-shareholders-meeting-remarks/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1707,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 35,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://thewaltdisneycompany.com/news/d23-ultimate-disney-fan-event-2026/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1689,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 36,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://thewaltdisneycompany.com/news/disney-q2-earnings-2026/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1845,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 37,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://thewaltdisneycompany.com/news/disney-upfront-2026/"
+          }
+        ],
+        "candidate_links": [],
+        "entry_hash": "b88f04f82bc98e1918ad78d4352db23da756e8abfc28b6c4880760e5ff88a32a",
+        "previous_hash": "2ccfee1ede6a48eba50f5495884c252be177e972b99ced69cb83cdf309b36483",
+        "rejected": [],
+        "seq": 3,
+        "summary": {
+          "attempt_counts": {
+            "NOT_FOUND": 1,
+            "OK": 31,
+            "ROBOTS_DISALLOWED": 2,
+            "TIMEOUT": 3
+          },
+          "candidate_links": 0,
+          "coverage_gaps": [
+            "budget_limited",
+            "ir_snapshot_or_budget_gap",
+            "source_attempt_incomplete"
+          ],
+          "discovery_outcome": "source_gap",
+          "documents_available": 5,
+          "ir": {
+            "archive_pages": [
+              {
+                "sha256": "416b4e2dc6f9f940296b4d38b1a958462f0123aab96822691b10f86ebdb96d11",
+                "url": "https://thewaltdisneycompany.com/press-releases/"
+              }
+            ],
+            "archive_stop": "page_unavailable",
+            "budget_limited": true,
+            "candidate_links": 9,
+            "complete": false,
+            "dated_articles": [],
+            "links_attempted": 3,
+            "ranked_links": 16,
+            "same_host_links": 14,
+            "scope": "configured issuer archive and same-host articles",
+            "status": "examined",
+            "unavailable_page": "https://thewaltdisneycompany.com/press-releases/page/2/",
+            "unavailable_reason": "not found"
+          },
+          "origin": "manifest",
+          "rejected_links": 0,
+          "research_agent": {
+            "actions": 24,
+            "actions_by_type": {
+              "navigate": 24
+            },
+            "added_candidates": 0,
+            "audit_head": "52ed2354aea90c0a2a2721944f82c1b764ef363c40d1e8dd999f07bca880806f",
+            "authority": "research_only",
+            "case_id": "e53558fdb4e9932056b9a63d3aeb3369ae4f19cc0889c1f1a11feec289685d3a",
+            "continuation": {
+              "blocked_hosts": [],
+              "frontier": [
+                {
+                  "id": "0ff30d53fa2d4848",
+                  "kind_hint": null,
+                  "label": "The Walt Disney Company Earns 24 Golden Globe Award® Nominations Across Film and Television Studios and Streaming Services",
+                  "origin": "f2361c967d97dea5f7e3b8c6ad04947c80f334b99f5907aeccab0d830b2c8fbc",
+                  "published": null,
+                  "rank": 63,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/golden-globe-award-nominations-2026/"
+                },
+                {
+                  "id": "3165e146f1ef6f7b",
+                  "kind_hint": null,
+                  "label": "Disney Makes the Holidays Magic Around the World",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-12-04",
+                  "rank": 63,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/holiday-impact-2026/"
+                },
+                {
+                  "id": "ca49dec3438b1eda",
+                  "kind_hint": null,
+                  "label": "Marvel Studios Stuns San Diego Comic-Con with ‘Avengers: Doomsday,’ ‘Ghost Rider,’ and ‘Black Panther 3’ Reveals",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-07-26",
+                  "rank": 63,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/marvel-studios-comic-con-2026/"
+                },
+                {
+                  "id": "ae38950851603377",
+                  "kind_hint": null,
+                  "label": "Disney and National Geographic Invite Audiences to ‘Step into Wonder’ This Earth Month to Celebrate and Explore the World Around Them",
+                  "origin": "ab2247872ef0501c4a32df22d8f3c2898c524e0fe5e266eb93e9b82b55e5530f",
+                  "published": "2026-04-01",
+                  "rank": 63,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/nat-geo-earth-month-2026/"
+                },
+                {
+                  "id": "072748c5cdc0f432",
+                  "kind_hint": null,
+                  "label": "Rita Ferro on Disney’s Next Chapter in Advertising and This Year’s Upfront",
+                  "origin": "ab2247872ef0501c4a32df22d8f3c2898c524e0fe5e266eb93e9b82b55e5530f",
+                  "published": "2026-05-11",
+                  "rank": 63,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/upfront-2026-rita-ferro/"
+                },
+                {
+                  "id": "e788ce73f4030193",
+                  "kind_hint": null,
+                  "label": "Disney Honors Those Who Serve This Veterans Day",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-11-11",
+                  "rank": 63,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/veterans-day-2026/"
+                },
+                {
+                  "id": "e9ee369f2e2301ee",
+                  "kind_hint": null,
+                  "label": "Disney Celebrates the Timeless Magic of Disney Princesses During World Princess Week",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-08-17",
+                  "rank": 63,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/world-princess-week-2026/"
+                },
+                {
+                  "id": "89feedc94286270e",
+                  "kind_hint": null,
+                  "label": "How Disney Is Celebrating 626 Day Around the World",
+                  "origin": "ab2247872ef0501c4a32df22d8f3c2898c524e0fe5e266eb93e9b82b55e5530f",
+                  "published": "2026-06-26",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/626-day-stitch-celebration/"
+                },
+                {
+                  "id": "bdc990d2ae9492e3",
+                  "kind_hint": null,
+                  "label": "‘Abbott Elementary’ Is Just Getting Started, 6 Seasons and 100 Episodes Later",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-10-07",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/abbott-elementary-season-6/"
+                },
+                {
+                  "id": "aa27775439540b14",
+                  "kind_hint": null,
+                  "label": "launch of the Disney Adventure",
+                  "origin": "094f09dc1c5a63f3e0d4aab1c41f43150a1c65a4dd433498c1322f07b0f63847",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/adventure-cruise-ship-christening/"
+                },
+                {
+                  "id": "7c84e8f5879b04e0",
+                  "kind_hint": null,
+                  "label": "Disney Cruise Line launched the Disney Adventure",
+                  "origin": "aafeb1c62543f1a51f95e3f27fa3af6ce859b45bb2ae5752242b493bb7bb2bcb",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/adventure-cruise-ship-joe-schott/"
+                },
+                {
+                  "id": "eb8fa62960d170fa",
+                  "kind_hint": null,
+                  "label": "Beta Testing AI-Powered Search and Discovery on ESPN and Disney+",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-08-06",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/ai-powered-search-espn-disney-plus/"
+                },
+                {
+                  "id": "e97bc0fd888b0868",
+                  "kind_hint": null,
+                  "label": "Down the Rabbit Hole, Again: The Long Life of ‘Alice in Wonderland’ at Disney",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-07-30",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/alice-wonderland-75-anniversary/"
+                },
+                {
+                  "id": "d38fee1f351d84e8",
+                  "kind_hint": null,
+                  "label": "Camp Rock 3",
+                  "origin": "59d79b7f10974d0ffc179ff3b73aa2bc9d22b09e6f1048c5e0596284241bb0ad",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/all-roads-lead-to-camp/"
+                },
+                {
+                  "id": "d002aea2c529c381",
+                  "kind_hint": null,
+                  "label": "‘Disney Celebrates America’ Ramps Up with a Phenomenal Lineup of Experiences Ahead of the Nation’s 250th Anniversary",
+                  "origin": "ab2247872ef0501c4a32df22d8f3c2898c524e0fe5e266eb93e9b82b55e5530f",
+                  "published": "2026-06-02",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/america-250-events-lineup/"
+                },
+                {
+                  "id": "fc62b13da8107737",
+                  "kind_hint": null,
+                  "label": "Toy Story",
+                  "origin": "59d79b7f10974d0ffc179ff3b73aa2bc9d22b09e6f1048c5e0596284241bb0ad",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/an-animated-behind-the-scenes-look-at-espns-toy-story-funday-football/"
+                },
+                {
+                  "id": "804313407158b08c",
+                  "kind_hint": null,
+                  "label": "Find More News",
+                  "origin": "f2361c967d97dea5f7e3b8c6ad04947c80f334b99f5907aeccab0d830b2c8fbc",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/archive/"
+                },
+                {
+                  "id": "bc480befa93c79f3",
+                  "kind_hint": null,
+                  "label": "‘Artemis Fowl’ Series Greenlit for Disney Channel and Disney+",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-10-12",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/artemis-fowl-disney-channel-disney-plus/"
+                },
+                {
+                  "id": "ac3198c5aa5f4a5d",
+                  "kind_hint": null,
+                  "label": "‘D23 is Built for Our Fans’: Asad Ayaz, Chief Marketing and Brand Officer, on Disney’s Ultimate Fan Event",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-08-14",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/asad-ayaz-d23-fandom/"
+                },
+                {
+                  "id": "5801290b5a7dbbe8",
+                  "kind_hint": null,
+                  "label": "‘Avengers: Endgame’ Surpasses ‘Avatar’ to Reclaim All-Time Box Office Record",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-10-04",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/avengers-endgame-box-office-record/"
+                },
+                {
+                  "id": "8619d5043120d60e",
+                  "kind_hint": null,
+                  "label": "‘Avengers Endgame: Encore’ Opens No. 1 as Marvel Studios Crosses $35 Billion Globally at the Box Office",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-09-27",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/avengers-endgame-encore-box-office/"
+                },
+                {
+                  "id": "d3e7439afa85211f",
+                  "kind_hint": null,
+                  "label": "one of the highest-grossing films of all time",
+                  "origin": "b7afc687406649b3c3b5daff671e192dc73a50cce92d808929ae2b9a5e9df859",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/avengers-endgame-is-the-no-1-global-release-of-all-time/"
+                },
+                {
+                  "id": "318f211f999b6cd2",
+                  "kind_hint": null,
+                  "label": "A Tale as Old as Time: Celebrating 35 Years of Disney Animation’s ‘Beauty and the Beast’",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-11-19",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/beauty-and-the-beast-35th-anniversary/"
+                },
+                {
+                  "id": "c7b7ee8fc47c5cc6",
+                  "kind_hint": null,
+                  "label": "Disney Believe to Debut World’s First ‘Encanto’ Musical, All-New ‘Frozen’ Family Feast and More in December 2027",
+                  "origin": "f2361c967d97dea5f7e3b8c6ad04947c80f334b99f5907aeccab0d830b2c8fbc",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/believe-cruise-ship-details/"
+                },
+                {
+                  "id": "be181a4f18dc5001",
+                  "kind_hint": null,
+                  "label": "the CG-animated film based on the beloved series",
+                  "origin": "25db1d0686e417c793315921a776df19b245872ffcf8ad806dbba449cb3e40b0",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/bluey-movie-date/"
+                },
+                {
+                  "id": "b17acde0483b96b9",
+                  "kind_hint": null,
+                  "label": "The Bluey Movie",
+                  "origin": "59d79b7f10974d0ffc179ff3b73aa2bc9d22b09e6f1048c5e0596284241bb0ad",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/bluey-movie-disney/"
+                },
+                {
+                  "id": "5c5396a10340d9ff",
+                  "kind_hint": null,
+                  "label": "Bluey and her family",
+                  "origin": "25db1d0686e417c793315921a776df19b245872ffcf8ad806dbba449cb3e40b0",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/bluey-streaming-parks-cruises-movie/"
+                },
+                {
+                  "id": "f794a032903ee3f5",
+                  "kind_hint": null,
+                  "label": "Bob Iger on Leadership, Disney, and the Courage to Imagine More",
+                  "origin": "ab2247872ef0501c4a32df22d8f3c2898c524e0fe5e266eb93e9b82b55e5530f",
+                  "published": "2026-03-17",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/bob-iger-leadership-philosophy/"
+                },
+                {
+                  "id": "2be0529317d3c7c7",
+                  "kind_hint": null,
+                  "label": "A Great Big Beautiful Tomorrow: Bob Iger Honored with a Window on Main Street, U.S.A.",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-08-16",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/bob-iger-main-street-window-disneyland/"
+                },
+                {
+                  "id": "43e96ec547c7e839",
+                  "kind_hint": null,
+                  "label": "Bob Iger",
+                  "origin": "59d79b7f10974d0ffc179ff3b73aa2bc9d22b09e6f1048c5e0596284241bb0ad",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/bob-iger-rest-history-podcast/"
+                },
+                {
+                  "id": "fcf2bbd241e673fc",
+                  "kind_hint": null,
+                  "label": "Main Street in Disneyland",
+                  "origin": "094f09dc1c5a63f3e0d4aab1c41f43150a1c65a4dd433498c1322f07b0f63847",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/building-disneyland/"
+                },
+                {
+                  "id": "481ac9c84602887f",
+                  "kind_hint": null,
+                  "label": "‘Camp Rock 3’ Stars Malachi Barton and Liamani Segura Talk Music, Legacy, and Disney’s Next Generation",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-08-10",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/camp-rock-3-cast-interview/"
+                },
+                {
+                  "id": "de863314646bafe7",
+                  "kind_hint": null,
+                  "label": "Inside the Disney | Champion NFL Collection: Where Sports Fandom Meets Storytelling",
+                  "origin": "ab2247872ef0501c4a32df22d8f3c2898c524e0fe5e266eb93e9b82b55e5530f",
+                  "published": "2026-07-16",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/champion-nfl-collection-fanatics-fest/"
+                },
+                {
+                  "id": "5a7ede347e0d3abd",
+                  "kind_hint": null,
+                  "label": "Coco 2",
+                  "origin": "25db1d0686e417c793315921a776df19b245872ffcf8ad806dbba449cb3e40b0",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/coco-2-pixar/"
+                },
+                {
+                  "id": "71e24fbdbdd50d39",
+                  "kind_hint": null,
+                  "label": "Anthony Gonzalez",
+                  "origin": "59d79b7f10974d0ffc179ff3b73aa2bc9d22b09e6f1048c5e0596284241bb0ad",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/coco-teaser-trailer-debuts/"
+                },
+                {
+                  "id": "d9bf763c4895defd",
+                  "kind_hint": null,
+                  "label": "‘College GameDay’ at 40: Desmond Howard Reflects on the Magic Behind the ESPN Show",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-08-28",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/college-gameday-40-seasons/"
+                },
+                {
+                  "id": "941ab9fe349d6137",
+                  "kind_hint": null,
+                  "label": "will return to host the 99th Academy Awards®",
+                  "origin": "54ff8846132719ec1d5a46e74a68aeba14f0f861491ed89d43b2349e5b488000",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/conan-obrien-99th-oscars/"
+                },
+                {
+                  "id": "cce804e685d8700b",
+                  "kind_hint": null,
+                  "label": "Disney Conservation Fund Invests $1 Million in Jane Goodall’s Roots & Shoots and Celebrates Next Generation of Conservation Leaders at Walt Disney World",
+                  "origin": "f2361c967d97dea5f7e3b8c6ad04947c80f334b99f5907aeccab0d830b2c8fbc",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/conservation-fund-roots-shoots-investment/"
+                },
+                {
+                  "id": "3993d04825759145",
+                  "kind_hint": null,
+                  "label": "Disney Consumer Products Announces New Structure and Leadership Details",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-09-22",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/consumer-products-leadership-structure-announcement/"
+                },
+                {
+                  "id": "5476f97350599d69",
+                  "kind_hint": null,
+                  "label": "Disney Consumer Products Ushers in a New Era of Collaboration and Culture at Licensing Expo with ‘Icons Unleashed’",
+                  "origin": "ab2247872ef0501c4a32df22d8f3c2898c524e0fe5e266eb93e9b82b55e5530f",
+                  "published": "2026-05-21",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/consumer-products-licensing-expo-icons-unleashed/"
+                },
+                {
+                  "id": "a562c05d79b610e3",
+                  "kind_hint": null,
+                  "label": "‘Coven Academy’ Brings Magic, Mystery, and Found Family to Modern Disney Audiences",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-09-30",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/coven-academy-freeform-hulu-disney-plus/"
+                },
+                {
+                  "id": "6960d63efde50a50",
+                  "kind_hint": null,
+                  "label": "Disney Hosts ‘Created in LA,’ A Two-Day Creator Event",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-09-23",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/created-in-la-creator-event/"
+                },
+                {
+                  "id": "f2465a3c642100b9",
+                  "kind_hint": null,
+                  "label": "D23 Asia: The Ultimate Disney Fan Event to Make its Debut in Singapore in 2027",
+                  "origin": "ab2247872ef0501c4a32df22d8f3c2898c524e0fe5e266eb93e9b82b55e5530f",
+                  "published": "2026-05-06",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/d23-asia-announcement/"
+                },
+                {
+                  "id": "f1acbfa3c999fd65",
+                  "kind_hint": null,
+                  "label": "Disney Unveils First Look at D23 Asia: The Ultimate Disney Fan Event",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-11-05",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/d23-asia-first-look/"
+                },
+                {
+                  "id": "6ea7c6535f34b17b",
+                  "kind_hint": null,
+                  "label": "Disney’s positive impact",
+                  "origin": "094f09dc1c5a63f3e0d4aab1c41f43150a1c65a4dd433498c1322f07b0f63847",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/decades-social-impact/"
+                },
+                {
+                  "id": "0196e1316c7990d1",
+                  "kind_hint": null,
+                  "label": "nostalgic panels, showstopping performances, and all-new offerings",
+                  "origin": "59d79b7f10974d0ffc179ff3b73aa2bc9d22b09e6f1048c5e0596284241bb0ad",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/details-revealed-d23-the-ultimate-disney-fan-event/"
+                },
+                {
+                  "id": "b171d1252703f07e",
+                  "kind_hint": null,
+                  "label": "The Devil Wears Prada 2 was a worldwide hit",
+                  "origin": "cd8855131df55ddd5f4f747e3f319793fea0de7d005324624e2aea43c60d9209",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/devil-wears-prada-2-box-office/"
+                },
+                {
+                  "id": "2c2df6b5071f13b9",
+                  "kind_hint": null,
+                  "label": "Disney Accelerator at 10: Innovating and Looking Towards the Future",
+                  "origin": "590d1a21edcec57a04507ccb386b9aed287c48e705df581194fd8593fe8b394d",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/disney-accelerator-2024-10-anniversary/"
+                },
+                {
+                  "id": "150a38927186831e",
+                  "kind_hint": null,
+                  "label": "Animaj",
+                  "origin": "590d1a21edcec57a04507ccb386b9aed287c48e705df581194fd8593fe8b394d",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/disney-accelerator-2025/"
+                },
+                {
+                  "id": "5507e6daf1f2b9ed",
+                  "kind_hint": null,
+                  "label": "Kahoot!",
+                  "origin": "590d1a21edcec57a04507ccb386b9aed287c48e705df581194fd8593fe8b394d",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/disney-accelerator-showcases-11-startups-2017-demo-day/"
+                },
+                {
+                  "id": "5c47ab87487b0403",
+                  "kind_hint": null,
+                  "label": "Attentive",
+                  "origin": "590d1a21edcec57a04507ccb386b9aed287c48e705df581194fd8593fe8b394d",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/disney-accelerator-showcases-eight-companies-at-2021-demo-day/"
+                },
+                {
+                  "id": "76d735d03d8ed100",
+                  "kind_hint": null,
+                  "label": "ElevenLabs",
+                  "origin": "590d1a21edcec57a04507ccb386b9aed287c48e705df581194fd8593fe8b394d",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/disney-accelerator/"
+                },
+                {
+                  "id": "fa43491cc108e748",
+                  "kind_hint": null,
+                  "label": "Epic Games",
+                  "origin": "590d1a21edcec57a04507ccb386b9aed287c48e705df581194fd8593fe8b394d",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/disney-and-epic-games-fortnite/"
+                },
+                {
+                  "id": "69413155096b3486",
+                  "kind_hint": null,
+                  "label": "Inside the Making of ‘Lilo & Scratch,’ from Returning Talent to a New Animation Pipeline",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-11-13",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/disney-animation-lilo-and-scratch/"
+                },
+                {
+                  "id": "5fd4ad6428b09a98",
+                  "kind_hint": null,
+                  "label": "From Main Street to ‘National Treasure’: A Look Inside the Walt Disney Archives at America’s 250th",
+                  "origin": "ab2247872ef0501c4a32df22d8f3c2898c524e0fe5e266eb93e9b82b55e5530f",
+                  "published": "2026-07-01",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/disney-archives-america-250/"
+                },
+                {
+                  "id": "a342b8348160bd1a",
+                  "kind_hint": null,
+                  "label": "Bringing the Magic of Disney Storytelling to Military Families with Blue Star Families",
+                  "origin": "ab2247872ef0501c4a32df22d8f3c2898c524e0fe5e266eb93e9b82b55e5530f",
+                  "published": "2026-07-02",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/disney-celebrates-america-blue-star-families/"
+                },
+                {
+                  "id": "476f12244b01cbef",
+                  "kind_hint": null,
+                  "label": "From Parks to Primetime: ‘Disney Celebrates America’ Takes Over Fourth of July Weekend Nationwide",
+                  "origin": "ab2247872ef0501c4a32df22d8f3c2898c524e0fe5e266eb93e9b82b55e5530f",
+                  "published": "2026-07-02",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/disney-celebrates-america-july-fourth-weekend/"
+                },
+                {
+                  "id": "adaa895023ace58d",
+                  "kind_hint": null,
+                  "label": "CEO Josh D’Amaro",
+                  "origin": "9d0d325522e78795b43849fdbd4c1c08855cde4376b5018cf5df92df9f6d698d",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/disney-ceo-announcement/"
+                },
+                {
+                  "id": "16aa68e66befe547",
+                  "kind_hint": null,
+                  "label": "Adam Smith Named Chairman, Direct-to-Consumer, Disney Entertainment",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-09-17",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/disney-entertainment-leadership-announcement/"
+                },
+                {
+                  "id": "4294dc01adc97ca4",
+                  "kind_hint": null,
+                  "label": "ESPN and Disney Jr. Team Up Again with Every Kid Sports to Expand Access to Youth Sports for Income-Restricted Families",
+                  "origin": "ab2247872ef0501c4a32df22d8f3c2898c524e0fe5e266eb93e9b82b55e5530f",
+                  "published": "2026-06-23",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/disney-jr-espn-youth-sports/"
+                },
+                {
+                  "id": "70875d6c8fa8cac5",
+                  "kind_hint": null,
+                  "label": "Marvel’s Spidey and his Amazing Friends",
+                  "origin": "59d79b7f10974d0ffc179ff3b73aa2bc9d22b09e6f1048c5e0596284241bb0ad",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/disney-jr-new-slate-lets-play/"
+                },
+                {
+                  "id": "f532afd342f2bd7b",
+                  "kind_hint": null,
+                  "label": "Disney Legends in Conversation: Alan Tudyk",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-08-12",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/disney-legend-alan-tudyk/"
+                },
+                {
+                  "id": "83901e654469c676",
+                  "kind_hint": null,
+                  "label": "Disney Legends in Conversation: Bob Iger",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-08-13",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/disney-legend-bob-iger/"
+                },
+                {
+                  "id": "4c1d39699318b6bb",
+                  "kind_hint": null,
+                  "label": "Disney Legends in Conversation: Chris Berman",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-08-06",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/disney-legend-chris-berman/"
+                },
+                {
+                  "id": "cc64d6f7363682f9",
+                  "kind_hint": null,
+                  "label": "Disney Legends in Conversation: Eric Goldberg",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-08-11",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/disney-legend-eric-goldberg/"
+                },
+                {
+                  "id": "b82d07d83cf310df",
+                  "kind_hint": null,
+                  "label": "Disney Legends in Conversation: Jerry Bruckheimer",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-08-10",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/disney-legend-jerry-bruckheimer/"
+                },
+                {
+                  "id": "512f7eec6e991f6a",
+                  "kind_hint": null,
+                  "label": "Disney Legends in Conversation: Kim Irvine",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-08-11",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/disney-legend-kim-irvine/"
+                },
+                {
+                  "id": "60eb0bda15244e2a",
+                  "kind_hint": null,
+                  "label": "Disney Legends in Conversation: Lin-Manuel Miranda",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-08-06",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/disney-legend-lin-manuel-miranda/"
+                },
+                {
+                  "id": "095ef8c2df2c08f8",
+                  "kind_hint": null,
+                  "label": "Disney Legends in Conversation: Susan Egan",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-08-07",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/disney-legend-susan-egan/"
+                },
+                {
+                  "id": "554d482d82c96d95",
+                  "kind_hint": null,
+                  "label": "Jamie Lee Curtis",
+                  "origin": "4663e7e4a318817edb1f6f54b4d97a639d22cc4b7c0e443fea5d74909c795f0f",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/disney-legends-in-conversation-exclusive-qa-with-jamie-lee-curtis/"
+                },
+                {
+                  "id": "3a8561bba6c40952",
+                  "kind_hint": null,
+                  "label": "Joe Rohde",
+                  "origin": "59d79b7f10974d0ffc179ff3b73aa2bc9d22b09e6f1048c5e0596284241bb0ad",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/disney-legends-in-conversation-exclusive-qa-with-joe-rohde/"
+                },
+                {
+                  "id": "22964f535bc5e1c1",
+                  "kind_hint": null,
+                  "label": "Mark Henn",
+                  "origin": "59d79b7f10974d0ffc179ff3b73aa2bc9d22b09e6f1048c5e0596284241bb0ad",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/disney-legends-in-conversation-exclusive-qa-with-mark-henn/"
+                },
+                {
+                  "id": "d1d93f659e30df75",
+                  "kind_hint": null,
+                  "label": "Disney Legends in Conversation: Jonas Brothers",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-08-07",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/disney-legends-jonas-brothers/"
+                },
+                {
+                  "id": "1f58ed7457afce52",
+                  "kind_hint": null,
+                  "label": "Meeting Fans Where They Are: Disney’s Expanding Approach to Movie Marketing",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-08-27",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/disney-movie-marketing/"
+                },
+                {
+                  "id": "e53a0d7701935c36",
+                  "kind_hint": null,
+                  "label": "Disney+ Brings 3D and Viewing Environments to Meta Quest and Meta VR Glasses",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-11-10",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/disney-plus-3d-viewing-meta-quest-vr-glasses/"
+                },
+                {
+                  "id": "a7ff1b1f9d15a497",
+                  "kind_hint": null,
+                  "label": "scaling Disney+ outside the U.S.",
+                  "origin": "9d0d325522e78795b43849fdbd4c1c08855cde4376b5018cf5df92df9f6d698d",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/disney-plus-expands-languages-right-to-left-interface/"
+                },
+                {
+                  "id": "b5767fb0d9e961b9",
+                  "kind_hint": null,
+                  "label": "Playlists On Disney+: Curated By Disney, Played Your Way",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-09-15",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/disney-plus-playlists-curated-viewing/"
+                },
+                {
+                  "id": "ccae6ed848c4d33c",
+                  "kind_hint": null,
+                  "label": "Key Takeaways from Disney’s Streaming Showcase at D23: The Ultimate Disney Fan Event",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-08-17",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/disney-streaming-showcase-d23/"
+                },
+                {
+                  "id": "c466727e940dfabd",
+                  "kind_hint": null,
+                  "label": "The GRAMMYS®",
+                  "origin": "8d7940e3f3ecad223cbde74a606f2f4d4d4d2010f1ff31920dec15dc29176718",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/disney-to-become-new-home-of-the-grammys-under-10-year-global-deal-with-the-recording-academy/"
+                },
+                {
+                  "id": "438759f3820dc1c1",
+                  "kind_hint": null,
+                  "label": "Carrying Walt’s Vision Forward: Leslie Iwerks on Her New Film ‘Disney Worldbuilders’",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-08-10",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/disney-worldbuilders-leslie-iwerks-interview/"
+                },
+                {
+                  "id": "3b94331a50869d6f",
+                  "kind_hint": null,
+                  "label": "Meet the Minds Behind the Magic: ‘Disney Worldbuilders’ Premieres August 20 on Disney+",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-08-03",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/disney-worldbuilders-premiere-date/"
+                },
+                {
+                  "id": "3e79a037e6087f57",
+                  "kind_hint": null,
+                  "label": "Bob Iger, James Cameron, Kevin Feige, Jon Favreau and More Featured in New Disney+ Documentary ‘Disney Worldbuilders’",
+                  "origin": "ab2247872ef0501c4a32df22d8f3c2898c524e0fe5e266eb93e9b82b55e5530f",
+                  "published": "2026-07-22",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/disney-worldbuilders-teaser-trailer/"
+                },
+                {
+                  "id": "7ec7b96e72f9c02b",
+                  "kind_hint": null,
+                  "label": "Becky Cline",
+                  "origin": "59d79b7f10974d0ffc179ff3b73aa2bc9d22b09e6f1048c5e0596284241bb0ad",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/disney100-the-exhibition-guided-by-walt-disneys-core-philosophies/"
+                },
+                {
+                  "id": "8dbd1f98cbcc04b3",
+                  "kind_hint": null,
+                  "label": "at Disneyland Paris we opened World of Frozen",
+                  "origin": "aafeb1c62543f1a51f95e3f27fa3af6ce859b45bb2ae5752242b493bb7bb2bcb",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/disneyland-paris-adventure-world-opening/"
+                },
+                {
+                  "id": "d4135a30a4301e63",
+                  "kind_hint": null,
+                  "label": "Inside ‘Disney’s Hexed,’ a Mother-Daughter Adventure in a World of Witches",
+                  "origin": "f2361c967d97dea5f7e3b8c6ad04947c80f334b99f5907aeccab0d830b2c8fbc",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/disneys-hexed-billie-alice/"
+                },
+                {
+                  "id": "de894df9a148d203",
+                  "kind_hint": null,
+                  "label": "How ‘Disney’s Hexed’ Builds on Disney Animation’s Rich Legacy of Magical Storytelling",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-11-25",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/disneys-hexed-history-of-magic/"
+                },
+                {
+                  "id": "e08a4496d6db0fe2",
+                  "kind_hint": null,
+                  "label": "Disney Celebrates Dolly Parton’s Lasting Legacy",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-09-25",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/dolly-parton-legacy/"
+                },
+                {
+                  "id": "ceedf78042fdfd89",
+                  "kind_hint": null,
+                  "label": "The Walt Disney Company and Dude Perfect Announce Company-Wide Creative Partnership",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-10-15",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/dude-perfect-creative-partnership/"
+                },
+                {
+                  "id": "e3e6700df4fa0b43",
+                  "kind_hint": null,
+                  "label": "Disney Expands its Employee Health Center Network",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-08-14",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/employee-health-center-network-expansion/"
+                },
+                {
+                  "id": "6e62bf04d01ad562",
+                  "kind_hint": null,
+                  "label": "ESPN and Disney Jr. Celebrate Two Years of Impact During Youth Sports Week",
+                  "origin": "f2361c967d97dea5f7e3b8c6ad04947c80f334b99f5907aeccab0d830b2c8fbc",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/espn-disney-jr-youth-sports-week/"
+                },
+                {
+                  "id": "18454809eff36495",
+                  "kind_hint": null,
+                  "label": "powerful way to deepen our relationship with fans",
+                  "origin": "9d0d325522e78795b43849fdbd4c1c08855cde4376b5018cf5df92df9f6d698d",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/espn-dtc-interview-john-lasker/"
+                },
+                {
+                  "id": "c2988c51bac260ca",
+                  "kind_hint": null,
+                  "label": "NBA Finals",
+                  "origin": "9d0d325522e78795b43849fdbd4c1c08855cde4376b5018cf5df92df9f6d698d",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/espn-nba-finals-knicks-spurs/"
+                },
+                {
+                  "id": "0f996cda504df981",
+                  "kind_hint": null,
+                  "label": "ESPN, Disney, the NFL and IMAX to Bring the Super Bowl to IMAX for the First Time",
+                  "origin": "f2361c967d97dea5f7e3b8c6ad04947c80f334b99f5907aeccab0d830b2c8fbc",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/espn-super-bowl-imax/"
+                },
+                {
+                  "id": "d5459ea5451e53f0",
+                  "kind_hint": null,
+                  "label": "Disney and Formula 1® Extend Their Collaboration Through 2028 and Welcome Disney and Pixar’s Cars",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-08-14",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/formula-1-extension-pixar-cars/"
+                },
+                {
+                  "id": "e0e50a891530038c",
+                  "kind_hint": null,
+                  "label": "Disney+ Revs Up as the Global Streaming Home of Formula E",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-08-11",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/formula-e-streaming/"
+                },
+                {
+                  "id": "d079cfa0706838a6",
+                  "kind_hint": null,
+                  "label": "significant engagement in gaming",
+                  "origin": "9d0d325522e78795b43849fdbd4c1c08855cde4376b5018cf5df92df9f6d698d",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/fortnite-epic-games-star-wars/"
+                },
+                {
+                  "id": "8a6a0a4a6eee841a",
+                  "kind_hint": null,
+                  "label": "Disney Games Just Laid Out Its Vision for the Future of Digital Entertainment — Here’s What D23 Revealed",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-08-16",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/games-d23-digital-entertainment/"
+                },
+                {
+                  "id": "a3a8dd6b4633059c",
+                  "kind_hint": null,
+                  "label": "How Games Are Helping Shape Disney’s Next Chapter",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-08-13",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/games-next-chapter/"
+                },
+                {
+                  "id": "526e4b7499b3311f",
+                  "kind_hint": null,
+                  "label": "Harrison Ford",
+                  "origin": "4663e7e4a318817edb1f6f54b4d97a639d22cc4b7c0e443fea5d74909c795f0f",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/harrison-ford-captain-america-disney/"
+                },
+                {
+                  "id": "7e0005ca273ef471",
+                  "kind_hint": null,
+                  "label": "A Magical Behind-the-Scenes Look at ‘Disney’s Hexed’ with Hailee Steinfeld, Rashida Jones, and Jodie Foster",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-11-23",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/hexed-hailee-steinfeld-rashida-jones-jodie-foster/"
+                },
+                {
+                  "id": "d1537de66f473d92",
+                  "kind_hint": null,
+                  "label": "McDonald’s Invites Fans to Leave Adulthood Behind with the ‘Home Alone’ Meal",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-12-01",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/home-alone-meal-mcdonalds/"
+                },
+                {
+                  "id": "7471b0aa06bbd134",
+                  "kind_hint": null,
+                  "label": "The Banshees of Inisherin",
+                  "origin": "b7afc687406649b3c3b5daff671e192dc73a50cce92d808929ae2b9a5e9df859",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/how-martin-mcdonaghs-the-banshees-of-inisherin-tells-a-universal-irish-tale/"
+                },
+                {
+                  "id": "5617c0278e247cd2",
+                  "kind_hint": null,
+                  "label": "link profiles",
+                  "origin": "9d0d325522e78795b43849fdbd4c1c08855cde4376b5018cf5df92df9f6d698d",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/hulu-disney-plus-profile-linking/"
+                },
+                {
+                  "id": "8c5c0e0f230fb489",
+                  "kind_hint": null,
+                  "label": "Hulu + Live TV and Premium Add-Ons are Coming to Disney+: What This Means for Subscribers",
+                  "origin": "f2361c967d97dea5f7e3b8c6ad04947c80f334b99f5907aeccab0d830b2c8fbc",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/hulu-live-tv-premium-add-ons-disney-plus/"
+                },
+                {
+                  "id": "a5db39ac551f7998",
+                  "kind_hint": null,
+                  "label": "Disney Imagination Revealed as the First Disney Cruise Ship to Sail from Japan",
+                  "origin": "f2361c967d97dea5f7e3b8c6ad04947c80f334b99f5907aeccab0d830b2c8fbc",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/imagination-cruise-ship-japan/"
+                },
+                {
+                  "id": "1eef8ca9fc416ace",
+                  "kind_hint": null,
+                  "label": "The Story of Industrial Light & Magic — the Company That Changed Visual Effects Forever",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-09-02",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/industrial-light-and-magic/"
+                },
+                {
+                  "id": "4f8abdd412ed4f22",
+                  "kind_hint": null,
+                  "label": "Infinity Vision-certified theaters",
+                  "origin": "b7afc687406649b3c3b5daff671e192dc73a50cce92d808929ae2b9a5e9df859",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/infinity-vision-movie-theaters/"
+                },
+                {
+                  "id": "43fb772013db83d3",
+                  "kind_hint": null,
+                  "label": "Inside ‘Disney Worldbuilders’: Where Storytelling Becomes a World You Can Experience",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-08-20",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/inside-disney-worldbuilders-where-storytelling-becomes-a-world-you-can-experience/"
+                },
+                {
+                  "id": "0964e58b9213939a",
+                  "kind_hint": null,
+                  "label": "The Magic You Can’t See: Inside Disney’s ‘Make the Holidays Magic’ Campaign",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-11-19",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/invisible-horse-make-the-holidays-magic/"
+                },
+                {
+                  "id": "2662d69dbbeee20a",
+                  "kind_hint": null,
+                  "label": "Jared Bush",
+                  "origin": "59d79b7f10974d0ffc179ff3b73aa2bc9d22b09e6f1048c5e0596284241bb0ad",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/jared-bush-zootopia-2/"
+                },
+                {
+                  "id": "0ede9be63595a008",
+                  "kind_hint": null,
+                  "label": "Disney Teams Up with Jon Youshaei to Host World’s Top Creators at First-of-Its-Kind Event",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-08-06",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/jon-youshaei-created-in-la-event/"
+                },
+                {
+                  "id": "7a35850959ec2eeb",
+                  "kind_hint": null,
+                  "label": "Jonas Brothers",
+                  "origin": "59d79b7f10974d0ffc179ff3b73aa2bc9d22b09e6f1048c5e0596284241bb0ad",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/jonas-brothers-christmas-movie/"
+                },
+                {
+                  "id": "9193129632aed2d0",
+                  "kind_hint": null,
+                  "label": "The Walt Disney Company Names Karandeep Anand to Newly Created Role of Chief Technology Officer",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-09-18",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/karandeep-anand-chief-technology-officer/"
+                },
+                {
+                  "id": "c571d1e909cd031b",
+                  "kind_hint": null,
+                  "label": "‘Kingdom Hearts’ Greenlit for First-Ever Original TV Series on Disney Channel and Disney+",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-08-15",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/kingdom-hearts-tv-series/"
+                },
+                {
+                  "id": "bf0036537ad21123",
+                  "kind_hint": null,
+                  "label": "The Walt Disney Company and Kraft Heinz Announce Landmark Alliance, Uniting the Iconic Companies Across Food, Media, and Experiences",
+                  "origin": "ab2247872ef0501c4a32df22d8f3c2898c524e0fe5e266eb93e9b82b55e5530f",
+                  "published": "2026-07-21",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/kraft-heinz-alliance/"
+                },
+                {
+                  "id": "eab516ac9a2e4397",
+                  "kind_hint": null,
+                  "label": "Leslie Iwerks",
+                  "origin": "59d79b7f10974d0ffc179ff3b73aa2bc9d22b09e6f1048c5e0596284241bb0ad",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/leslie-iwerks-disneyland-handcrafted/"
+                },
+                {
+                  "id": "56e3e85ebc042106",
+                  "kind_hint": null,
+                  "label": "grossed over $1 billion at the box office",
+                  "origin": "25db1d0686e417c793315921a776df19b245872ffcf8ad806dbba449cb3e40b0",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/lilo-stitch-1-billion-box-office/"
+                },
+                {
+                  "id": "5aaa5244ad9815d6",
+                  "kind_hint": null,
+                  "label": "the sequel to the blockbuster film",
+                  "origin": "25db1d0686e417c793315921a776df19b245872ffcf8ad806dbba449cb3e40b0",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/lilo-stitch-2/"
+                },
+                {
+                  "id": "f50ac76d94659908",
+                  "kind_hint": null,
+                  "label": "Disney Brings Holiday Magic to Fans Around the World, All Season Long",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-11-09",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/make-holidays-magic-campaign/"
+                },
+                {
+                  "id": "0d627332fd39709e",
+                  "kind_hint": null,
+                  "label": "It brought marketing and brand together under one leader for the first time",
+                  "origin": "cd8855131df55ddd5f4f747e3f319793fea0de7d005324624e2aea43c60d9209",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/marketing-brand-asad-ayaz/"
+                },
+                {
+                  "id": "d54e6f3114537e3a",
+                  "kind_hint": null,
+                  "label": "Marvel Television’s ‘VisionQuest’: Paul Bettany and James Spader on Vision’s Journey of Self-Discovery",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-10-13",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/marvel-television-visionquest-disney-plus/"
+                },
+                {
+                  "id": "e89df5448f44c591",
+                  "kind_hint": null,
+                  "label": "Disney’s Mickey & Friends Show Their NFL Team Spirit with New Apparel, Collectibles, and Fan Gear",
+                  "origin": "f2361c967d97dea5f7e3b8c6ad04947c80f334b99f5907aeccab0d830b2c8fbc",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/mickey-friends-nfl-apparel-collectibles-gear/"
+                },
+                {
+                  "id": "f17e142b3312dba1",
+                  "kind_hint": null,
+                  "label": "Disney Cruise Line Launches New Ad Celebrating the Enduring Power of Disney Magic & Family Traditions",
+                  "origin": "ab2247872ef0501c4a32df22d8f3c2898c524e0fe5e266eb93e9b82b55e5530f",
+                  "published": "2026-03-15",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/midnight-magic-cruise-line/"
+                },
+                {
+                  "id": "2c5902d55107bcbd",
+                  "kind_hint": null,
+                  "label": "Dwayne Johnson",
+                  "origin": "59d79b7f10974d0ffc179ff3b73aa2bc9d22b09e6f1048c5e0596284241bb0ad",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/moana-dwayne-johnson-catherine-lagaaia/"
+                },
+                {
+                  "id": "f563e2d171becff4",
+                  "kind_hint": null,
+                  "label": "Monsters, Inc.",
+                  "origin": "59d79b7f10974d0ffc179ff3b73aa2bc9d22b09e6f1048c5e0596284241bb0ad",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/monsters-funday-football/"
+                },
+                {
+                  "id": "42e37b5256e18cde",
+                  "kind_hint": null,
+                  "label": "Movie Ticketing Feature Comes to Disney+ for ‘Avengers: Doomsday’",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-11-23",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/movie-ticketing-disney-plus-avengers-doomsday/"
+                },
+                {
+                  "id": "46d5dee15ba1ac39",
+                  "kind_hint": null,
+                  "label": "Disney Brings Holiday Magic to NYC Kids and Families",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-12-04",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/new-york-city-holiday-magic/"
+                },
+                {
+                  "id": "cc77935dd4e73c1c",
+                  "kind_hint": null,
+                  "label": "Oasis: Don’t Look Back in Anger",
+                  "origin": "b7afc687406649b3c3b5daff671e192dc73a50cce92d808929ae2b9a5e9df859",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/oasis-film-disney/"
+                },
+                {
+                  "id": "1e9633ac73b2aea9",
+                  "kind_hint": null,
+                  "label": "How Oswald the Lucky Rabbit returned to The Walt Disney Company",
+                  "origin": "25db1d0686e417c793315921a776df19b245872ffcf8ad806dbba449cb3e40b0",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/oswald-the-lucky-rabbit-anniversary-disney/"
+                },
+                {
+                  "id": "8dc852166b598ad7",
+                  "kind_hint": null,
+                  "label": "Percy Jackson and the Olympians",
+                  "origin": "59d79b7f10974d0ffc179ff3b73aa2bc9d22b09e6f1048c5e0596284241bb0ad",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/percy-jackson-olympians-season-2/"
+                },
+                {
+                  "id": "1ed9424ea87cc272",
+                  "kind_hint": null,
+                  "label": "‘Percy Jackson and the Olympians’ Cast Teases Bigger, Darker, More Epic Season 3",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-09-08",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/percy-jackson-season-3-preview/"
+                },
+                {
+                  "id": "85df97fd3a7b0227",
+                  "kind_hint": null,
+                  "label": "Korean Epic ‘The Remarried Empress’ Premieres a Day Early — Today Exclusively on Disney+ and Hulu",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-11-03",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/remarried-empress-early-premiere/"
+                },
+                {
+                  "id": "f2a53fd1e6ca18ee",
+                  "kind_hint": null,
+                  "label": "Romantic Epic ‘The Remarried Empress’ Becomes the Most Viewed Local Original Premiere of All Time on Disney+ and Hulu Globally",
+                  "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+                  "published": "2026-11-06",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/remarried-empress-most-viewed-local-original-premiere/"
+                },
+                {
+                  "id": "f3c0624c9fd3c132",
+                  "kind_hint": null,
+                  "label": "Remembering Disney Legend Don Iwerks",
+                  "origin": "ab2247872ef0501c4a32df22d8f3c2898c524e0fe5e266eb93e9b82b55e5530f",
+                  "published": "2026-07-11",
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/remembering-disney-legend-don-iwerks/"
+                },
+                {
+                  "id": "0ee80c3271969def",
+                  "kind_hint": null,
+                  "label": "Sherman brothers",
+                  "origin": "59d79b7f10974d0ffc179ff3b73aa2bc9d22b09e6f1048c5e0596284241bb0ad",
+                  "published": null,
+                  "rank": 59,
+                  "tool": "search_archive",
+                  "url": "https://thewaltdisneycompany.com/news/remembering-disney-legend-richard-m-sherman/"
+                }
+              ],
+              "state": "ready"
+            },
+            "coverage_complete": false,
+            "initial_candidates": 0,
+            "model_selections": 1,
+            "planner_calls": 1,
+            "planner_reported_tokens": {
+              "input": 714,
+              "output": 15
+            },
+            "remaining_evidence_need": null,
+            "rounds": 2,
+            "stop": "navigation_budget"
+          },
+          "review_leads": [],
+          "sec": {
+            "archive_page_gaps": [],
+            "archive_page_limit_reached": false,
+            "archive_pages_selected": 0,
+            "budget_limited": true,
+            "cik": "1744489",
+            "complete": false,
+            "filings_attempted": 3,
+            "identity_sha256": "63ff553842ad876480af2b3c2088343a5c275a43b4cab4332e1c24a557e956da",
+            "identity_source": "registered_cohort",
+            "matching_filings": 8,
+            "max_documents_per_filing": 2,
+            "older_index_not_examined": true,
+            "recent_list_oldest": "2020-04-02",
+            "retrieval": {
+              "document_access_failures": {
+                "TIMEOUT": 2
+              },
+              "documents_read": 2,
+              "filing_indexes_read": 2,
+              "filing_indexes_unavailable": 1,
+              "unselected_filings": 5
+            },
+            "scope": "EDGAR recent current reports and selected exhibits",
+            "start_precedes_recent": false,
+            "status": "examined"
+          },
+          "ticker": "DIS"
+        },
+        "ticker": "DIS"
+      },
+      {
+        "action": "slice_stopped",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:50:09.939491+00:00",
+        "elapsed_ms": 27,
+        "entry_hash": "234725473562cbe679bf4c2b6a37333e80d3fc9ba45222142d82b19ea45f2fde",
+        "jobs_completed": {
+          "discovery": 1
+        },
+        "parse_cache": {
+          "hits": 0,
+          "misses": 0
+        },
+        "previous_hash": "b88f04f82bc98e1918ad78d4352db23da756e8abfc28b6c4880760e5ff88a32a",
+        "seq": 4,
+        "stop_reason": "idle"
+      }
+    ],
+    "head": "234725473562cbe679bf4c2b6a37333e80d3fc9ba45222142d82b19ea45f2fde",
+    "status": "verified"
+  },
+  "config": {
+    "caches": [
+      "E:\\work\\_UBS\\combined-ca\\runs\\ca-dividend-full-20261208-132555\\pay-dis-2027-07-13\\snapshots"
+    ],
+    "discovery_limits": {
+      "max_archive_pages": 4,
+      "max_docs": 3,
+      "max_filings": 10,
+      "max_ir_links": 5,
+      "max_ir_pages": 3
+    },
+    "end": "2026-12-08",
+    "implementation_sha256": "f736ef0fb9579daac28c7ffd41b565fa79b86d7ea2a38c224fbb93af83393894",
+    "live_model_id": "gpt-6.1-sol",
+    "registry": {
+      "DIS": {
+        "ir_home": "https://thewaltdisneycompany.com/press-releases/"
+      }
+    },
+    "simulate_model": false,
+    "start": "2026-03-14",
+    "versions": [
+      "us-batch-6",
+      "content-parse-3",
+      "chunk-select-3",
+      "ai-reference-prompt-6",
+      "ai-reference-1"
+    ]
+  },
+  "coverage": [
+    {
+      "attempt_counts": {
+        "NOT_FOUND": 1,
+        "OK": 31,
+        "ROBOTS_DISALLOWED": 2,
+        "TIMEOUT": 3
+      },
+      "candidate_links": 0,
+      "coverage_gaps": [
+        "budget_limited",
+        "ir_snapshot_or_budget_gap",
+        "source_attempt_incomplete"
+      ],
+      "discovery_outcome": "source_gap",
+      "documents_available": 5,
+      "elapsed_ms": 1,
+      "ir": {
+        "archive_pages": [
+          {
+            "sha256": "416b4e2dc6f9f940296b4d38b1a958462f0123aab96822691b10f86ebdb96d11",
+            "url": "https://thewaltdisneycompany.com/press-releases/"
+          }
+        ],
+        "archive_stop": "page_unavailable",
+        "budget_limited": true,
+        "candidate_links": 9,
+        "complete": false,
+        "dated_articles": [],
+        "links_attempted": 3,
+        "ranked_links": 16,
+        "same_host_links": 14,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "examined",
+        "unavailable_page": "https://thewaltdisneycompany.com/press-releases/page/2/",
+        "unavailable_reason": "not found"
+      },
+      "origin": "manifest",
+      "rejected_links": 0,
+      "research_agent": {
+        "actions": 24,
+        "actions_by_type": {
+          "navigate": 24
+        },
+        "added_candidates": 0,
+        "audit_head": "52ed2354aea90c0a2a2721944f82c1b764ef363c40d1e8dd999f07bca880806f",
+        "authority": "research_only",
+        "case_id": "e53558fdb4e9932056b9a63d3aeb3369ae4f19cc0889c1f1a11feec289685d3a",
+        "continuation": {
+          "blocked_hosts": [],
+          "frontier": [
+            {
+              "id": "0ff30d53fa2d4848",
+              "kind_hint": null,
+              "label": "The Walt Disney Company Earns 24 Golden Globe Award® Nominations Across Film and Television Studios and Streaming Services",
+              "origin": "f2361c967d97dea5f7e3b8c6ad04947c80f334b99f5907aeccab0d830b2c8fbc",
+              "published": null,
+              "rank": 63,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/golden-globe-award-nominations-2026/"
+            },
+            {
+              "id": "3165e146f1ef6f7b",
+              "kind_hint": null,
+              "label": "Disney Makes the Holidays Magic Around the World",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-12-04",
+              "rank": 63,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/holiday-impact-2026/"
+            },
+            {
+              "id": "ca49dec3438b1eda",
+              "kind_hint": null,
+              "label": "Marvel Studios Stuns San Diego Comic-Con with ‘Avengers: Doomsday,’ ‘Ghost Rider,’ and ‘Black Panther 3’ Reveals",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-07-26",
+              "rank": 63,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/marvel-studios-comic-con-2026/"
+            },
+            {
+              "id": "ae38950851603377",
+              "kind_hint": null,
+              "label": "Disney and National Geographic Invite Audiences to ‘Step into Wonder’ This Earth Month to Celebrate and Explore the World Around Them",
+              "origin": "ab2247872ef0501c4a32df22d8f3c2898c524e0fe5e266eb93e9b82b55e5530f",
+              "published": "2026-04-01",
+              "rank": 63,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/nat-geo-earth-month-2026/"
+            },
+            {
+              "id": "072748c5cdc0f432",
+              "kind_hint": null,
+              "label": "Rita Ferro on Disney’s Next Chapter in Advertising and This Year’s Upfront",
+              "origin": "ab2247872ef0501c4a32df22d8f3c2898c524e0fe5e266eb93e9b82b55e5530f",
+              "published": "2026-05-11",
+              "rank": 63,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/upfront-2026-rita-ferro/"
+            },
+            {
+              "id": "e788ce73f4030193",
+              "kind_hint": null,
+              "label": "Disney Honors Those Who Serve This Veterans Day",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-11-11",
+              "rank": 63,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/veterans-day-2026/"
+            },
+            {
+              "id": "e9ee369f2e2301ee",
+              "kind_hint": null,
+              "label": "Disney Celebrates the Timeless Magic of Disney Princesses During World Princess Week",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-08-17",
+              "rank": 63,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/world-princess-week-2026/"
+            },
+            {
+              "id": "89feedc94286270e",
+              "kind_hint": null,
+              "label": "How Disney Is Celebrating 626 Day Around the World",
+              "origin": "ab2247872ef0501c4a32df22d8f3c2898c524e0fe5e266eb93e9b82b55e5530f",
+              "published": "2026-06-26",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/626-day-stitch-celebration/"
+            },
+            {
+              "id": "bdc990d2ae9492e3",
+              "kind_hint": null,
+              "label": "‘Abbott Elementary’ Is Just Getting Started, 6 Seasons and 100 Episodes Later",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-10-07",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/abbott-elementary-season-6/"
+            },
+            {
+              "id": "aa27775439540b14",
+              "kind_hint": null,
+              "label": "launch of the Disney Adventure",
+              "origin": "094f09dc1c5a63f3e0d4aab1c41f43150a1c65a4dd433498c1322f07b0f63847",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/adventure-cruise-ship-christening/"
+            },
+            {
+              "id": "7c84e8f5879b04e0",
+              "kind_hint": null,
+              "label": "Disney Cruise Line launched the Disney Adventure",
+              "origin": "aafeb1c62543f1a51f95e3f27fa3af6ce859b45bb2ae5752242b493bb7bb2bcb",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/adventure-cruise-ship-joe-schott/"
+            },
+            {
+              "id": "eb8fa62960d170fa",
+              "kind_hint": null,
+              "label": "Beta Testing AI-Powered Search and Discovery on ESPN and Disney+",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-08-06",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/ai-powered-search-espn-disney-plus/"
+            },
+            {
+              "id": "e97bc0fd888b0868",
+              "kind_hint": null,
+              "label": "Down the Rabbit Hole, Again: The Long Life of ‘Alice in Wonderland’ at Disney",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-07-30",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/alice-wonderland-75-anniversary/"
+            },
+            {
+              "id": "d38fee1f351d84e8",
+              "kind_hint": null,
+              "label": "Camp Rock 3",
+              "origin": "59d79b7f10974d0ffc179ff3b73aa2bc9d22b09e6f1048c5e0596284241bb0ad",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/all-roads-lead-to-camp/"
+            },
+            {
+              "id": "d002aea2c529c381",
+              "kind_hint": null,
+              "label": "‘Disney Celebrates America’ Ramps Up with a Phenomenal Lineup of Experiences Ahead of the Nation’s 250th Anniversary",
+              "origin": "ab2247872ef0501c4a32df22d8f3c2898c524e0fe5e266eb93e9b82b55e5530f",
+              "published": "2026-06-02",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/america-250-events-lineup/"
+            },
+            {
+              "id": "fc62b13da8107737",
+              "kind_hint": null,
+              "label": "Toy Story",
+              "origin": "59d79b7f10974d0ffc179ff3b73aa2bc9d22b09e6f1048c5e0596284241bb0ad",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/an-animated-behind-the-scenes-look-at-espns-toy-story-funday-football/"
+            },
+            {
+              "id": "804313407158b08c",
+              "kind_hint": null,
+              "label": "Find More News",
+              "origin": "f2361c967d97dea5f7e3b8c6ad04947c80f334b99f5907aeccab0d830b2c8fbc",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/archive/"
+            },
+            {
+              "id": "bc480befa93c79f3",
+              "kind_hint": null,
+              "label": "‘Artemis Fowl’ Series Greenlit for Disney Channel and Disney+",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-10-12",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/artemis-fowl-disney-channel-disney-plus/"
+            },
+            {
+              "id": "ac3198c5aa5f4a5d",
+              "kind_hint": null,
+              "label": "‘D23 is Built for Our Fans’: Asad Ayaz, Chief Marketing and Brand Officer, on Disney’s Ultimate Fan Event",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-08-14",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/asad-ayaz-d23-fandom/"
+            },
+            {
+              "id": "5801290b5a7dbbe8",
+              "kind_hint": null,
+              "label": "‘Avengers: Endgame’ Surpasses ‘Avatar’ to Reclaim All-Time Box Office Record",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-10-04",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/avengers-endgame-box-office-record/"
+            },
+            {
+              "id": "8619d5043120d60e",
+              "kind_hint": null,
+              "label": "‘Avengers Endgame: Encore’ Opens No. 1 as Marvel Studios Crosses $35 Billion Globally at the Box Office",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-09-27",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/avengers-endgame-encore-box-office/"
+            },
+            {
+              "id": "d3e7439afa85211f",
+              "kind_hint": null,
+              "label": "one of the highest-grossing films of all time",
+              "origin": "b7afc687406649b3c3b5daff671e192dc73a50cce92d808929ae2b9a5e9df859",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/avengers-endgame-is-the-no-1-global-release-of-all-time/"
+            },
+            {
+              "id": "318f211f999b6cd2",
+              "kind_hint": null,
+              "label": "A Tale as Old as Time: Celebrating 35 Years of Disney Animation’s ‘Beauty and the Beast’",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-11-19",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/beauty-and-the-beast-35th-anniversary/"
+            },
+            {
+              "id": "c7b7ee8fc47c5cc6",
+              "kind_hint": null,
+              "label": "Disney Believe to Debut World’s First ‘Encanto’ Musical, All-New ‘Frozen’ Family Feast and More in December 2027",
+              "origin": "f2361c967d97dea5f7e3b8c6ad04947c80f334b99f5907aeccab0d830b2c8fbc",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/believe-cruise-ship-details/"
+            },
+            {
+              "id": "be181a4f18dc5001",
+              "kind_hint": null,
+              "label": "the CG-animated film based on the beloved series",
+              "origin": "25db1d0686e417c793315921a776df19b245872ffcf8ad806dbba449cb3e40b0",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/bluey-movie-date/"
+            },
+            {
+              "id": "b17acde0483b96b9",
+              "kind_hint": null,
+              "label": "The Bluey Movie",
+              "origin": "59d79b7f10974d0ffc179ff3b73aa2bc9d22b09e6f1048c5e0596284241bb0ad",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/bluey-movie-disney/"
+            },
+            {
+              "id": "5c5396a10340d9ff",
+              "kind_hint": null,
+              "label": "Bluey and her family",
+              "origin": "25db1d0686e417c793315921a776df19b245872ffcf8ad806dbba449cb3e40b0",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/bluey-streaming-parks-cruises-movie/"
+            },
+            {
+              "id": "f794a032903ee3f5",
+              "kind_hint": null,
+              "label": "Bob Iger on Leadership, Disney, and the Courage to Imagine More",
+              "origin": "ab2247872ef0501c4a32df22d8f3c2898c524e0fe5e266eb93e9b82b55e5530f",
+              "published": "2026-03-17",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/bob-iger-leadership-philosophy/"
+            },
+            {
+              "id": "2be0529317d3c7c7",
+              "kind_hint": null,
+              "label": "A Great Big Beautiful Tomorrow: Bob Iger Honored with a Window on Main Street, U.S.A.",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-08-16",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/bob-iger-main-street-window-disneyland/"
+            },
+            {
+              "id": "43e96ec547c7e839",
+              "kind_hint": null,
+              "label": "Bob Iger",
+              "origin": "59d79b7f10974d0ffc179ff3b73aa2bc9d22b09e6f1048c5e0596284241bb0ad",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/bob-iger-rest-history-podcast/"
+            },
+            {
+              "id": "fcf2bbd241e673fc",
+              "kind_hint": null,
+              "label": "Main Street in Disneyland",
+              "origin": "094f09dc1c5a63f3e0d4aab1c41f43150a1c65a4dd433498c1322f07b0f63847",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/building-disneyland/"
+            },
+            {
+              "id": "481ac9c84602887f",
+              "kind_hint": null,
+              "label": "‘Camp Rock 3’ Stars Malachi Barton and Liamani Segura Talk Music, Legacy, and Disney’s Next Generation",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-08-10",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/camp-rock-3-cast-interview/"
+            },
+            {
+              "id": "de863314646bafe7",
+              "kind_hint": null,
+              "label": "Inside the Disney | Champion NFL Collection: Where Sports Fandom Meets Storytelling",
+              "origin": "ab2247872ef0501c4a32df22d8f3c2898c524e0fe5e266eb93e9b82b55e5530f",
+              "published": "2026-07-16",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/champion-nfl-collection-fanatics-fest/"
+            },
+            {
+              "id": "5a7ede347e0d3abd",
+              "kind_hint": null,
+              "label": "Coco 2",
+              "origin": "25db1d0686e417c793315921a776df19b245872ffcf8ad806dbba449cb3e40b0",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/coco-2-pixar/"
+            },
+            {
+              "id": "71e24fbdbdd50d39",
+              "kind_hint": null,
+              "label": "Anthony Gonzalez",
+              "origin": "59d79b7f10974d0ffc179ff3b73aa2bc9d22b09e6f1048c5e0596284241bb0ad",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/coco-teaser-trailer-debuts/"
+            },
+            {
+              "id": "d9bf763c4895defd",
+              "kind_hint": null,
+              "label": "‘College GameDay’ at 40: Desmond Howard Reflects on the Magic Behind the ESPN Show",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-08-28",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/college-gameday-40-seasons/"
+            },
+            {
+              "id": "941ab9fe349d6137",
+              "kind_hint": null,
+              "label": "will return to host the 99th Academy Awards®",
+              "origin": "54ff8846132719ec1d5a46e74a68aeba14f0f861491ed89d43b2349e5b488000",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/conan-obrien-99th-oscars/"
+            },
+            {
+              "id": "cce804e685d8700b",
+              "kind_hint": null,
+              "label": "Disney Conservation Fund Invests $1 Million in Jane Goodall’s Roots & Shoots and Celebrates Next Generation of Conservation Leaders at Walt Disney World",
+              "origin": "f2361c967d97dea5f7e3b8c6ad04947c80f334b99f5907aeccab0d830b2c8fbc",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/conservation-fund-roots-shoots-investment/"
+            },
+            {
+              "id": "3993d04825759145",
+              "kind_hint": null,
+              "label": "Disney Consumer Products Announces New Structure and Leadership Details",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-09-22",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/consumer-products-leadership-structure-announcement/"
+            },
+            {
+              "id": "5476f97350599d69",
+              "kind_hint": null,
+              "label": "Disney Consumer Products Ushers in a New Era of Collaboration and Culture at Licensing Expo with ‘Icons Unleashed’",
+              "origin": "ab2247872ef0501c4a32df22d8f3c2898c524e0fe5e266eb93e9b82b55e5530f",
+              "published": "2026-05-21",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/consumer-products-licensing-expo-icons-unleashed/"
+            },
+            {
+              "id": "a562c05d79b610e3",
+              "kind_hint": null,
+              "label": "‘Coven Academy’ Brings Magic, Mystery, and Found Family to Modern Disney Audiences",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-09-30",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/coven-academy-freeform-hulu-disney-plus/"
+            },
+            {
+              "id": "6960d63efde50a50",
+              "kind_hint": null,
+              "label": "Disney Hosts ‘Created in LA,’ A Two-Day Creator Event",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-09-23",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/created-in-la-creator-event/"
+            },
+            {
+              "id": "f2465a3c642100b9",
+              "kind_hint": null,
+              "label": "D23 Asia: The Ultimate Disney Fan Event to Make its Debut in Singapore in 2027",
+              "origin": "ab2247872ef0501c4a32df22d8f3c2898c524e0fe5e266eb93e9b82b55e5530f",
+              "published": "2026-05-06",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/d23-asia-announcement/"
+            },
+            {
+              "id": "f1acbfa3c999fd65",
+              "kind_hint": null,
+              "label": "Disney Unveils First Look at D23 Asia: The Ultimate Disney Fan Event",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-11-05",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/d23-asia-first-look/"
+            },
+            {
+              "id": "6ea7c6535f34b17b",
+              "kind_hint": null,
+              "label": "Disney’s positive impact",
+              "origin": "094f09dc1c5a63f3e0d4aab1c41f43150a1c65a4dd433498c1322f07b0f63847",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/decades-social-impact/"
+            },
+            {
+              "id": "0196e1316c7990d1",
+              "kind_hint": null,
+              "label": "nostalgic panels, showstopping performances, and all-new offerings",
+              "origin": "59d79b7f10974d0ffc179ff3b73aa2bc9d22b09e6f1048c5e0596284241bb0ad",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/details-revealed-d23-the-ultimate-disney-fan-event/"
+            },
+            {
+              "id": "b171d1252703f07e",
+              "kind_hint": null,
+              "label": "The Devil Wears Prada 2 was a worldwide hit",
+              "origin": "cd8855131df55ddd5f4f747e3f319793fea0de7d005324624e2aea43c60d9209",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/devil-wears-prada-2-box-office/"
+            },
+            {
+              "id": "2c2df6b5071f13b9",
+              "kind_hint": null,
+              "label": "Disney Accelerator at 10: Innovating and Looking Towards the Future",
+              "origin": "590d1a21edcec57a04507ccb386b9aed287c48e705df581194fd8593fe8b394d",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/disney-accelerator-2024-10-anniversary/"
+            },
+            {
+              "id": "150a38927186831e",
+              "kind_hint": null,
+              "label": "Animaj",
+              "origin": "590d1a21edcec57a04507ccb386b9aed287c48e705df581194fd8593fe8b394d",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/disney-accelerator-2025/"
+            },
+            {
+              "id": "5507e6daf1f2b9ed",
+              "kind_hint": null,
+              "label": "Kahoot!",
+              "origin": "590d1a21edcec57a04507ccb386b9aed287c48e705df581194fd8593fe8b394d",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/disney-accelerator-showcases-11-startups-2017-demo-day/"
+            },
+            {
+              "id": "5c47ab87487b0403",
+              "kind_hint": null,
+              "label": "Attentive",
+              "origin": "590d1a21edcec57a04507ccb386b9aed287c48e705df581194fd8593fe8b394d",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/disney-accelerator-showcases-eight-companies-at-2021-demo-day/"
+            },
+            {
+              "id": "76d735d03d8ed100",
+              "kind_hint": null,
+              "label": "ElevenLabs",
+              "origin": "590d1a21edcec57a04507ccb386b9aed287c48e705df581194fd8593fe8b394d",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/disney-accelerator/"
+            },
+            {
+              "id": "fa43491cc108e748",
+              "kind_hint": null,
+              "label": "Epic Games",
+              "origin": "590d1a21edcec57a04507ccb386b9aed287c48e705df581194fd8593fe8b394d",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/disney-and-epic-games-fortnite/"
+            },
+            {
+              "id": "69413155096b3486",
+              "kind_hint": null,
+              "label": "Inside the Making of ‘Lilo & Scratch,’ from Returning Talent to a New Animation Pipeline",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-11-13",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/disney-animation-lilo-and-scratch/"
+            },
+            {
+              "id": "5fd4ad6428b09a98",
+              "kind_hint": null,
+              "label": "From Main Street to ‘National Treasure’: A Look Inside the Walt Disney Archives at America’s 250th",
+              "origin": "ab2247872ef0501c4a32df22d8f3c2898c524e0fe5e266eb93e9b82b55e5530f",
+              "published": "2026-07-01",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/disney-archives-america-250/"
+            },
+            {
+              "id": "a342b8348160bd1a",
+              "kind_hint": null,
+              "label": "Bringing the Magic of Disney Storytelling to Military Families with Blue Star Families",
+              "origin": "ab2247872ef0501c4a32df22d8f3c2898c524e0fe5e266eb93e9b82b55e5530f",
+              "published": "2026-07-02",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/disney-celebrates-america-blue-star-families/"
+            },
+            {
+              "id": "476f12244b01cbef",
+              "kind_hint": null,
+              "label": "From Parks to Primetime: ‘Disney Celebrates America’ Takes Over Fourth of July Weekend Nationwide",
+              "origin": "ab2247872ef0501c4a32df22d8f3c2898c524e0fe5e266eb93e9b82b55e5530f",
+              "published": "2026-07-02",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/disney-celebrates-america-july-fourth-weekend/"
+            },
+            {
+              "id": "adaa895023ace58d",
+              "kind_hint": null,
+              "label": "CEO Josh D’Amaro",
+              "origin": "9d0d325522e78795b43849fdbd4c1c08855cde4376b5018cf5df92df9f6d698d",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/disney-ceo-announcement/"
+            },
+            {
+              "id": "16aa68e66befe547",
+              "kind_hint": null,
+              "label": "Adam Smith Named Chairman, Direct-to-Consumer, Disney Entertainment",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-09-17",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/disney-entertainment-leadership-announcement/"
+            },
+            {
+              "id": "4294dc01adc97ca4",
+              "kind_hint": null,
+              "label": "ESPN and Disney Jr. Team Up Again with Every Kid Sports to Expand Access to Youth Sports for Income-Restricted Families",
+              "origin": "ab2247872ef0501c4a32df22d8f3c2898c524e0fe5e266eb93e9b82b55e5530f",
+              "published": "2026-06-23",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/disney-jr-espn-youth-sports/"
+            },
+            {
+              "id": "70875d6c8fa8cac5",
+              "kind_hint": null,
+              "label": "Marvel’s Spidey and his Amazing Friends",
+              "origin": "59d79b7f10974d0ffc179ff3b73aa2bc9d22b09e6f1048c5e0596284241bb0ad",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/disney-jr-new-slate-lets-play/"
+            },
+            {
+              "id": "f532afd342f2bd7b",
+              "kind_hint": null,
+              "label": "Disney Legends in Conversation: Alan Tudyk",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-08-12",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/disney-legend-alan-tudyk/"
+            },
+            {
+              "id": "83901e654469c676",
+              "kind_hint": null,
+              "label": "Disney Legends in Conversation: Bob Iger",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-08-13",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/disney-legend-bob-iger/"
+            },
+            {
+              "id": "4c1d39699318b6bb",
+              "kind_hint": null,
+              "label": "Disney Legends in Conversation: Chris Berman",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-08-06",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/disney-legend-chris-berman/"
+            },
+            {
+              "id": "cc64d6f7363682f9",
+              "kind_hint": null,
+              "label": "Disney Legends in Conversation: Eric Goldberg",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-08-11",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/disney-legend-eric-goldberg/"
+            },
+            {
+              "id": "b82d07d83cf310df",
+              "kind_hint": null,
+              "label": "Disney Legends in Conversation: Jerry Bruckheimer",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-08-10",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/disney-legend-jerry-bruckheimer/"
+            },
+            {
+              "id": "512f7eec6e991f6a",
+              "kind_hint": null,
+              "label": "Disney Legends in Conversation: Kim Irvine",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-08-11",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/disney-legend-kim-irvine/"
+            },
+            {
+              "id": "60eb0bda15244e2a",
+              "kind_hint": null,
+              "label": "Disney Legends in Conversation: Lin-Manuel Miranda",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-08-06",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/disney-legend-lin-manuel-miranda/"
+            },
+            {
+              "id": "095ef8c2df2c08f8",
+              "kind_hint": null,
+              "label": "Disney Legends in Conversation: Susan Egan",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-08-07",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/disney-legend-susan-egan/"
+            },
+            {
+              "id": "554d482d82c96d95",
+              "kind_hint": null,
+              "label": "Jamie Lee Curtis",
+              "origin": "4663e7e4a318817edb1f6f54b4d97a639d22cc4b7c0e443fea5d74909c795f0f",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/disney-legends-in-conversation-exclusive-qa-with-jamie-lee-curtis/"
+            },
+            {
+              "id": "3a8561bba6c40952",
+              "kind_hint": null,
+              "label": "Joe Rohde",
+              "origin": "59d79b7f10974d0ffc179ff3b73aa2bc9d22b09e6f1048c5e0596284241bb0ad",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/disney-legends-in-conversation-exclusive-qa-with-joe-rohde/"
+            },
+            {
+              "id": "22964f535bc5e1c1",
+              "kind_hint": null,
+              "label": "Mark Henn",
+              "origin": "59d79b7f10974d0ffc179ff3b73aa2bc9d22b09e6f1048c5e0596284241bb0ad",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/disney-legends-in-conversation-exclusive-qa-with-mark-henn/"
+            },
+            {
+              "id": "d1d93f659e30df75",
+              "kind_hint": null,
+              "label": "Disney Legends in Conversation: Jonas Brothers",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-08-07",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/disney-legends-jonas-brothers/"
+            },
+            {
+              "id": "1f58ed7457afce52",
+              "kind_hint": null,
+              "label": "Meeting Fans Where They Are: Disney’s Expanding Approach to Movie Marketing",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-08-27",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/disney-movie-marketing/"
+            },
+            {
+              "id": "e53a0d7701935c36",
+              "kind_hint": null,
+              "label": "Disney+ Brings 3D and Viewing Environments to Meta Quest and Meta VR Glasses",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-11-10",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/disney-plus-3d-viewing-meta-quest-vr-glasses/"
+            },
+            {
+              "id": "a7ff1b1f9d15a497",
+              "kind_hint": null,
+              "label": "scaling Disney+ outside the U.S.",
+              "origin": "9d0d325522e78795b43849fdbd4c1c08855cde4376b5018cf5df92df9f6d698d",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/disney-plus-expands-languages-right-to-left-interface/"
+            },
+            {
+              "id": "b5767fb0d9e961b9",
+              "kind_hint": null,
+              "label": "Playlists On Disney+: Curated By Disney, Played Your Way",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-09-15",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/disney-plus-playlists-curated-viewing/"
+            },
+            {
+              "id": "ccae6ed848c4d33c",
+              "kind_hint": null,
+              "label": "Key Takeaways from Disney’s Streaming Showcase at D23: The Ultimate Disney Fan Event",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-08-17",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/disney-streaming-showcase-d23/"
+            },
+            {
+              "id": "c466727e940dfabd",
+              "kind_hint": null,
+              "label": "The GRAMMYS®",
+              "origin": "8d7940e3f3ecad223cbde74a606f2f4d4d4d2010f1ff31920dec15dc29176718",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/disney-to-become-new-home-of-the-grammys-under-10-year-global-deal-with-the-recording-academy/"
+            },
+            {
+              "id": "438759f3820dc1c1",
+              "kind_hint": null,
+              "label": "Carrying Walt’s Vision Forward: Leslie Iwerks on Her New Film ‘Disney Worldbuilders’",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-08-10",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/disney-worldbuilders-leslie-iwerks-interview/"
+            },
+            {
+              "id": "3b94331a50869d6f",
+              "kind_hint": null,
+              "label": "Meet the Minds Behind the Magic: ‘Disney Worldbuilders’ Premieres August 20 on Disney+",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-08-03",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/disney-worldbuilders-premiere-date/"
+            },
+            {
+              "id": "3e79a037e6087f57",
+              "kind_hint": null,
+              "label": "Bob Iger, James Cameron, Kevin Feige, Jon Favreau and More Featured in New Disney+ Documentary ‘Disney Worldbuilders’",
+              "origin": "ab2247872ef0501c4a32df22d8f3c2898c524e0fe5e266eb93e9b82b55e5530f",
+              "published": "2026-07-22",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/disney-worldbuilders-teaser-trailer/"
+            },
+            {
+              "id": "7ec7b96e72f9c02b",
+              "kind_hint": null,
+              "label": "Becky Cline",
+              "origin": "59d79b7f10974d0ffc179ff3b73aa2bc9d22b09e6f1048c5e0596284241bb0ad",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/disney100-the-exhibition-guided-by-walt-disneys-core-philosophies/"
+            },
+            {
+              "id": "8dbd1f98cbcc04b3",
+              "kind_hint": null,
+              "label": "at Disneyland Paris we opened World of Frozen",
+              "origin": "aafeb1c62543f1a51f95e3f27fa3af6ce859b45bb2ae5752242b493bb7bb2bcb",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/disneyland-paris-adventure-world-opening/"
+            },
+            {
+              "id": "d4135a30a4301e63",
+              "kind_hint": null,
+              "label": "Inside ‘Disney’s Hexed,’ a Mother-Daughter Adventure in a World of Witches",
+              "origin": "f2361c967d97dea5f7e3b8c6ad04947c80f334b99f5907aeccab0d830b2c8fbc",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/disneys-hexed-billie-alice/"
+            },
+            {
+              "id": "de894df9a148d203",
+              "kind_hint": null,
+              "label": "How ‘Disney’s Hexed’ Builds on Disney Animation’s Rich Legacy of Magical Storytelling",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-11-25",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/disneys-hexed-history-of-magic/"
+            },
+            {
+              "id": "e08a4496d6db0fe2",
+              "kind_hint": null,
+              "label": "Disney Celebrates Dolly Parton’s Lasting Legacy",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-09-25",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/dolly-parton-legacy/"
+            },
+            {
+              "id": "ceedf78042fdfd89",
+              "kind_hint": null,
+              "label": "The Walt Disney Company and Dude Perfect Announce Company-Wide Creative Partnership",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-10-15",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/dude-perfect-creative-partnership/"
+            },
+            {
+              "id": "e3e6700df4fa0b43",
+              "kind_hint": null,
+              "label": "Disney Expands its Employee Health Center Network",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-08-14",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/employee-health-center-network-expansion/"
+            },
+            {
+              "id": "6e62bf04d01ad562",
+              "kind_hint": null,
+              "label": "ESPN and Disney Jr. Celebrate Two Years of Impact During Youth Sports Week",
+              "origin": "f2361c967d97dea5f7e3b8c6ad04947c80f334b99f5907aeccab0d830b2c8fbc",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/espn-disney-jr-youth-sports-week/"
+            },
+            {
+              "id": "18454809eff36495",
+              "kind_hint": null,
+              "label": "powerful way to deepen our relationship with fans",
+              "origin": "9d0d325522e78795b43849fdbd4c1c08855cde4376b5018cf5df92df9f6d698d",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/espn-dtc-interview-john-lasker/"
+            },
+            {
+              "id": "c2988c51bac260ca",
+              "kind_hint": null,
+              "label": "NBA Finals",
+              "origin": "9d0d325522e78795b43849fdbd4c1c08855cde4376b5018cf5df92df9f6d698d",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/espn-nba-finals-knicks-spurs/"
+            },
+            {
+              "id": "0f996cda504df981",
+              "kind_hint": null,
+              "label": "ESPN, Disney, the NFL and IMAX to Bring the Super Bowl to IMAX for the First Time",
+              "origin": "f2361c967d97dea5f7e3b8c6ad04947c80f334b99f5907aeccab0d830b2c8fbc",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/espn-super-bowl-imax/"
+            },
+            {
+              "id": "d5459ea5451e53f0",
+              "kind_hint": null,
+              "label": "Disney and Formula 1® Extend Their Collaboration Through 2028 and Welcome Disney and Pixar’s Cars",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-08-14",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/formula-1-extension-pixar-cars/"
+            },
+            {
+              "id": "e0e50a891530038c",
+              "kind_hint": null,
+              "label": "Disney+ Revs Up as the Global Streaming Home of Formula E",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-08-11",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/formula-e-streaming/"
+            },
+            {
+              "id": "d079cfa0706838a6",
+              "kind_hint": null,
+              "label": "significant engagement in gaming",
+              "origin": "9d0d325522e78795b43849fdbd4c1c08855cde4376b5018cf5df92df9f6d698d",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/fortnite-epic-games-star-wars/"
+            },
+            {
+              "id": "8a6a0a4a6eee841a",
+              "kind_hint": null,
+              "label": "Disney Games Just Laid Out Its Vision for the Future of Digital Entertainment — Here’s What D23 Revealed",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-08-16",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/games-d23-digital-entertainment/"
+            },
+            {
+              "id": "a3a8dd6b4633059c",
+              "kind_hint": null,
+              "label": "How Games Are Helping Shape Disney’s Next Chapter",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-08-13",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/games-next-chapter/"
+            },
+            {
+              "id": "526e4b7499b3311f",
+              "kind_hint": null,
+              "label": "Harrison Ford",
+              "origin": "4663e7e4a318817edb1f6f54b4d97a639d22cc4b7c0e443fea5d74909c795f0f",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/harrison-ford-captain-america-disney/"
+            },
+            {
+              "id": "7e0005ca273ef471",
+              "kind_hint": null,
+              "label": "A Magical Behind-the-Scenes Look at ‘Disney’s Hexed’ with Hailee Steinfeld, Rashida Jones, and Jodie Foster",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-11-23",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/hexed-hailee-steinfeld-rashida-jones-jodie-foster/"
+            },
+            {
+              "id": "d1537de66f473d92",
+              "kind_hint": null,
+              "label": "McDonald’s Invites Fans to Leave Adulthood Behind with the ‘Home Alone’ Meal",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-12-01",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/home-alone-meal-mcdonalds/"
+            },
+            {
+              "id": "7471b0aa06bbd134",
+              "kind_hint": null,
+              "label": "The Banshees of Inisherin",
+              "origin": "b7afc687406649b3c3b5daff671e192dc73a50cce92d808929ae2b9a5e9df859",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/how-martin-mcdonaghs-the-banshees-of-inisherin-tells-a-universal-irish-tale/"
+            },
+            {
+              "id": "5617c0278e247cd2",
+              "kind_hint": null,
+              "label": "link profiles",
+              "origin": "9d0d325522e78795b43849fdbd4c1c08855cde4376b5018cf5df92df9f6d698d",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/hulu-disney-plus-profile-linking/"
+            },
+            {
+              "id": "8c5c0e0f230fb489",
+              "kind_hint": null,
+              "label": "Hulu + Live TV and Premium Add-Ons are Coming to Disney+: What This Means for Subscribers",
+              "origin": "f2361c967d97dea5f7e3b8c6ad04947c80f334b99f5907aeccab0d830b2c8fbc",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/hulu-live-tv-premium-add-ons-disney-plus/"
+            },
+            {
+              "id": "a5db39ac551f7998",
+              "kind_hint": null,
+              "label": "Disney Imagination Revealed as the First Disney Cruise Ship to Sail from Japan",
+              "origin": "f2361c967d97dea5f7e3b8c6ad04947c80f334b99f5907aeccab0d830b2c8fbc",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/imagination-cruise-ship-japan/"
+            },
+            {
+              "id": "1eef8ca9fc416ace",
+              "kind_hint": null,
+              "label": "The Story of Industrial Light & Magic — the Company That Changed Visual Effects Forever",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-09-02",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/industrial-light-and-magic/"
+            },
+            {
+              "id": "4f8abdd412ed4f22",
+              "kind_hint": null,
+              "label": "Infinity Vision-certified theaters",
+              "origin": "b7afc687406649b3c3b5daff671e192dc73a50cce92d808929ae2b9a5e9df859",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/infinity-vision-movie-theaters/"
+            },
+            {
+              "id": "43fb772013db83d3",
+              "kind_hint": null,
+              "label": "Inside ‘Disney Worldbuilders’: Where Storytelling Becomes a World You Can Experience",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-08-20",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/inside-disney-worldbuilders-where-storytelling-becomes-a-world-you-can-experience/"
+            },
+            {
+              "id": "0964e58b9213939a",
+              "kind_hint": null,
+              "label": "The Magic You Can’t See: Inside Disney’s ‘Make the Holidays Magic’ Campaign",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-11-19",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/invisible-horse-make-the-holidays-magic/"
+            },
+            {
+              "id": "2662d69dbbeee20a",
+              "kind_hint": null,
+              "label": "Jared Bush",
+              "origin": "59d79b7f10974d0ffc179ff3b73aa2bc9d22b09e6f1048c5e0596284241bb0ad",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/jared-bush-zootopia-2/"
+            },
+            {
+              "id": "0ede9be63595a008",
+              "kind_hint": null,
+              "label": "Disney Teams Up with Jon Youshaei to Host World’s Top Creators at First-of-Its-Kind Event",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-08-06",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/jon-youshaei-created-in-la-event/"
+            },
+            {
+              "id": "7a35850959ec2eeb",
+              "kind_hint": null,
+              "label": "Jonas Brothers",
+              "origin": "59d79b7f10974d0ffc179ff3b73aa2bc9d22b09e6f1048c5e0596284241bb0ad",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/jonas-brothers-christmas-movie/"
+            },
+            {
+              "id": "9193129632aed2d0",
+              "kind_hint": null,
+              "label": "The Walt Disney Company Names Karandeep Anand to Newly Created Role of Chief Technology Officer",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-09-18",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/karandeep-anand-chief-technology-officer/"
+            },
+            {
+              "id": "c571d1e909cd031b",
+              "kind_hint": null,
+              "label": "‘Kingdom Hearts’ Greenlit for First-Ever Original TV Series on Disney Channel and Disney+",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-08-15",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/kingdom-hearts-tv-series/"
+            },
+            {
+              "id": "bf0036537ad21123",
+              "kind_hint": null,
+              "label": "The Walt Disney Company and Kraft Heinz Announce Landmark Alliance, Uniting the Iconic Companies Across Food, Media, and Experiences",
+              "origin": "ab2247872ef0501c4a32df22d8f3c2898c524e0fe5e266eb93e9b82b55e5530f",
+              "published": "2026-07-21",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/kraft-heinz-alliance/"
+            },
+            {
+              "id": "eab516ac9a2e4397",
+              "kind_hint": null,
+              "label": "Leslie Iwerks",
+              "origin": "59d79b7f10974d0ffc179ff3b73aa2bc9d22b09e6f1048c5e0596284241bb0ad",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/leslie-iwerks-disneyland-handcrafted/"
+            },
+            {
+              "id": "56e3e85ebc042106",
+              "kind_hint": null,
+              "label": "grossed over $1 billion at the box office",
+              "origin": "25db1d0686e417c793315921a776df19b245872ffcf8ad806dbba449cb3e40b0",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/lilo-stitch-1-billion-box-office/"
+            },
+            {
+              "id": "5aaa5244ad9815d6",
+              "kind_hint": null,
+              "label": "the sequel to the blockbuster film",
+              "origin": "25db1d0686e417c793315921a776df19b245872ffcf8ad806dbba449cb3e40b0",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/lilo-stitch-2/"
+            },
+            {
+              "id": "f50ac76d94659908",
+              "kind_hint": null,
+              "label": "Disney Brings Holiday Magic to Fans Around the World, All Season Long",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-11-09",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/make-holidays-magic-campaign/"
+            },
+            {
+              "id": "0d627332fd39709e",
+              "kind_hint": null,
+              "label": "It brought marketing and brand together under one leader for the first time",
+              "origin": "cd8855131df55ddd5f4f747e3f319793fea0de7d005324624e2aea43c60d9209",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/marketing-brand-asad-ayaz/"
+            },
+            {
+              "id": "d54e6f3114537e3a",
+              "kind_hint": null,
+              "label": "Marvel Television’s ‘VisionQuest’: Paul Bettany and James Spader on Vision’s Journey of Self-Discovery",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-10-13",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/marvel-television-visionquest-disney-plus/"
+            },
+            {
+              "id": "e89df5448f44c591",
+              "kind_hint": null,
+              "label": "Disney’s Mickey & Friends Show Their NFL Team Spirit with New Apparel, Collectibles, and Fan Gear",
+              "origin": "f2361c967d97dea5f7e3b8c6ad04947c80f334b99f5907aeccab0d830b2c8fbc",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/mickey-friends-nfl-apparel-collectibles-gear/"
+            },
+            {
+              "id": "f17e142b3312dba1",
+              "kind_hint": null,
+              "label": "Disney Cruise Line Launches New Ad Celebrating the Enduring Power of Disney Magic & Family Traditions",
+              "origin": "ab2247872ef0501c4a32df22d8f3c2898c524e0fe5e266eb93e9b82b55e5530f",
+              "published": "2026-03-15",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/midnight-magic-cruise-line/"
+            },
+            {
+              "id": "2c5902d55107bcbd",
+              "kind_hint": null,
+              "label": "Dwayne Johnson",
+              "origin": "59d79b7f10974d0ffc179ff3b73aa2bc9d22b09e6f1048c5e0596284241bb0ad",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/moana-dwayne-johnson-catherine-lagaaia/"
+            },
+            {
+              "id": "f563e2d171becff4",
+              "kind_hint": null,
+              "label": "Monsters, Inc.",
+              "origin": "59d79b7f10974d0ffc179ff3b73aa2bc9d22b09e6f1048c5e0596284241bb0ad",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/monsters-funday-football/"
+            },
+            {
+              "id": "42e37b5256e18cde",
+              "kind_hint": null,
+              "label": "Movie Ticketing Feature Comes to Disney+ for ‘Avengers: Doomsday’",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-11-23",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/movie-ticketing-disney-plus-avengers-doomsday/"
+            },
+            {
+              "id": "46d5dee15ba1ac39",
+              "kind_hint": null,
+              "label": "Disney Brings Holiday Magic to NYC Kids and Families",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-12-04",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/new-york-city-holiday-magic/"
+            },
+            {
+              "id": "cc77935dd4e73c1c",
+              "kind_hint": null,
+              "label": "Oasis: Don’t Look Back in Anger",
+              "origin": "b7afc687406649b3c3b5daff671e192dc73a50cce92d808929ae2b9a5e9df859",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/oasis-film-disney/"
+            },
+            {
+              "id": "1e9633ac73b2aea9",
+              "kind_hint": null,
+              "label": "How Oswald the Lucky Rabbit returned to The Walt Disney Company",
+              "origin": "25db1d0686e417c793315921a776df19b245872ffcf8ad806dbba449cb3e40b0",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/oswald-the-lucky-rabbit-anniversary-disney/"
+            },
+            {
+              "id": "8dc852166b598ad7",
+              "kind_hint": null,
+              "label": "Percy Jackson and the Olympians",
+              "origin": "59d79b7f10974d0ffc179ff3b73aa2bc9d22b09e6f1048c5e0596284241bb0ad",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/percy-jackson-olympians-season-2/"
+            },
+            {
+              "id": "1ed9424ea87cc272",
+              "kind_hint": null,
+              "label": "‘Percy Jackson and the Olympians’ Cast Teases Bigger, Darker, More Epic Season 3",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-09-08",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/percy-jackson-season-3-preview/"
+            },
+            {
+              "id": "85df97fd3a7b0227",
+              "kind_hint": null,
+              "label": "Korean Epic ‘The Remarried Empress’ Premieres a Day Early — Today Exclusively on Disney+ and Hulu",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-11-03",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/remarried-empress-early-premiere/"
+            },
+            {
+              "id": "f2a53fd1e6ca18ee",
+              "kind_hint": null,
+              "label": "Romantic Epic ‘The Remarried Empress’ Becomes the Most Viewed Local Original Premiere of All Time on Disney+ and Hulu Globally",
+              "origin": "76b17fe086ef0f84be666708491f23e71ad5567332b9455397bdeeb5d7c22f7d",
+              "published": "2026-11-06",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/remarried-empress-most-viewed-local-original-premiere/"
+            },
+            {
+              "id": "f3c0624c9fd3c132",
+              "kind_hint": null,
+              "label": "Remembering Disney Legend Don Iwerks",
+              "origin": "ab2247872ef0501c4a32df22d8f3c2898c524e0fe5e266eb93e9b82b55e5530f",
+              "published": "2026-07-11",
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/remembering-disney-legend-don-iwerks/"
+            },
+            {
+              "id": "0ee80c3271969def",
+              "kind_hint": null,
+              "label": "Sherman brothers",
+              "origin": "59d79b7f10974d0ffc179ff3b73aa2bc9d22b09e6f1048c5e0596284241bb0ad",
+              "published": null,
+              "rank": 59,
+              "tool": "search_archive",
+              "url": "https://thewaltdisneycompany.com/news/remembering-disney-legend-richard-m-sherman/"
+            }
+          ],
+          "state": "ready"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 0,
+        "model_selections": 1,
+        "planner_calls": 1,
+        "planner_reported_tokens": {
+          "input": 714,
+          "output": 15
+        },
+        "remaining_evidence_need": null,
+        "rounds": 2,
+        "stop": "navigation_budget"
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": true,
+        "cik": "1744489",
+        "complete": false,
+        "filings_attempted": 3,
+        "identity_sha256": "63ff553842ad876480af2b3c2088343a5c275a43b4cab4332e1c24a557e956da",
+        "identity_source": "registered_cohort",
+        "matching_filings": 8,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2020-04-02",
+        "retrieval": {
+          "document_access_failures": {
+            "TIMEOUT": 2
+          },
+          "documents_read": 2,
+          "filing_indexes_read": 2,
+          "filing_indexes_unavailable": 1,
+          "unselected_filings": 5
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "ticker": "DIS"
+    }
+  ],
+  "documents": [],
+  "mode": "pinned_sources_live_model",
+  "model": [],
+  "real_model_calls": 0,
+  "summary": {
+    "discovery_outcomes": {
+      "source_gap": 1
+    },
+    "document_jobs": {},
+    "model_budget": {
+      "reserved_or_spent_calls": 0,
+      "reserved_or_spent_tokens": 0,
+      "total_calls": 6,
+      "total_tokens": 48000
+    },
+    "model_jobs": {},
+    "model_routes": {},
+    "occurrences": 0,
+    "reported_usage": {},
+    "sec_status": {
+      "examined": 1
+    },
+    "securities": 1,
+    "simulated_usage": {},
+    "uncertain_model_jobs": 0
+  }
+}

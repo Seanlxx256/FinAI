@@ -1,0 +1,2224 @@
+{
+  "audit": {
+    "entries": [
+      {
+        "action": "batch_initialized",
+        "actor": "rule",
+        "at": "2026-12-08T05:47:25.394852+00:00",
+        "config_sha256": "e477ae57c0a7adedd20c1e8c45c4162a5714fe214c1077edc0602f1101b1890b",
+        "entry_hash": "7bb4bc73171ddaf1ef1ec0ac6cdb81d9ad98507154ea87650c14b5d3acc3f9ff",
+        "manifest_seed_count": 1,
+        "network_allowed": true,
+        "previous_hash": "",
+        "real_model_allowed": true,
+        "seeds_sha256": "70827c392630c240865804b2b9da3cbf3e8359f63c6fe4798f6e6f621a6d8c4a",
+        "seq": 1,
+        "universe": [
+          "BAC"
+        ],
+        "versions": [
+          "us-batch-6",
+          "content-parse-3",
+          "chunk-select-3",
+          "ai-reference-prompt-6",
+          "ai-reference-1"
+        ]
+      },
+      {
+        "action": "slice_started",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:47:25.409601+00:00",
+        "entry_hash": "ba71970fff9f71e9827fa8cecd04a96d098c87c8666b272e4c1c64de8b5b1636",
+        "max_jobs": 17,
+        "max_model_calls": 6,
+        "max_model_tokens": 48000,
+        "max_seconds": 300,
+        "previous_hash": "7bb4bc73171ddaf1ef1ec0ac6cdb81d9ad98507154ea87650c14b5d3acc3f9ff",
+        "retry_snapshots": false,
+        "seq": 2
+      },
+      {
+        "action": "discovery_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T05:47:25.419030+00:00",
+        "attempts": [
+          {
+            "detail": "",
+            "elapsed_ms": 4348,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 1,
+            "source_type": "REGULATOR",
+            "step": "sec_submissions",
+            "url": "https://data.sec.gov/submissions/CIK0000070858.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1904,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 2,
+            "source_type": "REGULATOR",
+            "step": "sec_filing_index",
+            "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000608/index.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1394,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 3,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000608/bac-20261119.htm"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 966,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 4,
+            "source_type": "REGULATOR",
+            "step": "sec_filing_index",
+            "url": "https://www.sec.gov/Archives/edgar/data/70858/000119312526430566/index.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1449,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 5,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/70858/000119312526430566/d176604d8k.htm"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 2681,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 6,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/70858/000119312526430566/d176604dex11.htm"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 943,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 7,
+            "source_type": "REGULATOR",
+            "step": "sec_filing_index",
+            "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000481/index.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1312,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 8,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000481/bac09302026ex991.htm"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 2284,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 9,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000481/bac-09302026ex993.htm"
+          },
+          {
+            "detail": "robots.txt returned 200 with a page, not a policy; not assuming permission",
+            "elapsed_ms": 893,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 10,
+            "source_type": "ISSUER",
+            "step": "official_ir_home",
+            "url": "https://investor.bankofamerica.com/regulatory-and-other-filings/current-reports"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 2124,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 11,
+            "source_type": "EXCHANGE",
+            "step": "research_confirm_issuer_origin",
+            "url": "https://www.nyse.com/quote/XNYS:BAC"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 3885,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 12,
+            "source_type": "REGULATOR",
+            "step": "research_confirm_issuer_origin_from_filing",
+            "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000157/bac-20251231.htm"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 3323,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 13,
+            "source_type": "REGULATOR",
+            "step": "research_read_indexed_sec_release",
+            "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000548/bac-20260930.htm"
+          }
+        ],
+        "candidate_links": [
+          {
+            "digest": "8ffeca1876b2ac9d69d796c7f2bcd6dd3a3d66cdca1a9c0fb997fa7445cbe815",
+            "new_occurrence": true,
+            "url": "https://www.sec.gov/Archives/edgar/data/70858/000119312526430566/d176604d8k.htm"
+          },
+          {
+            "digest": "fc469d655aeb4f6e5dbea4824262e01c0a2577b1b29972ddaa32f5f1a8e55c14",
+            "new_occurrence": true,
+            "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000481/bac09302026ex991.htm"
+          },
+          {
+            "digest": "bdce24dfafd70330ba21a64ac7c6ebd33aeda8f456eb4d4068c5cf3ab48c9232",
+            "new_occurrence": true,
+            "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000548/bac-20260930.htm"
+          }
+        ],
+        "entry_hash": "ddd01fcc4ba596845d8f076cc44d77aecb39cc649dc1de47621f4e94aa848ad8",
+        "previous_hash": "ba71970fff9f71e9827fa8cecd04a96d098c87c8666b272e4c1c64de8b5b1636",
+        "rejected": [],
+        "seq": 3,
+        "summary": {
+          "attempt_counts": {
+            "OK": 12,
+            "ROBOTS_DISALLOWED": 1
+          },
+          "candidate_links": 3,
+          "coverage_gaps": [
+            "budget_limited",
+            "ir_snapshot_or_budget_gap",
+            "source_attempt_incomplete"
+          ],
+          "discovery_outcome": "candidate_found",
+          "documents_available": 5,
+          "ir": {
+            "archive_pages": [],
+            "archive_stop": "page_unavailable",
+            "complete": false,
+            "scope": "configured issuer archive and same-host articles",
+            "status": "home_unavailable",
+            "unavailable_page": "https://investor.bankofamerica.com/regulatory-and-other-filings/current-reports",
+            "unavailable_reason": "robots: robots.txt returned 200 with a page, not a policy; not assuming permission"
+          },
+          "origin": "manifest",
+          "rejected_links": 0,
+          "research_agent": {
+            "actions": 6,
+            "actions_by_type": {
+              "navigate": 3,
+              "read": 3
+            },
+            "added_candidates": 1,
+            "audit_head": "23e2128157d3758228d3ad939a39a90e43089acc2851944331866e8889118715",
+            "authority": "research_only",
+            "case_id": "6fcc06207033c0981c9bbfd3678acfd8807637e27f178c3b48341b6f688a1525",
+            "continuation": {
+              "blocked_hosts": [
+                "investor.bankofamerica.com"
+              ],
+              "frontier": [],
+              "state": "waiting_sources"
+            },
+            "coverage_complete": false,
+            "initial_candidates": 2,
+            "model_selections": 0,
+            "planner_calls": 0,
+            "planner_reported_tokens": {},
+            "remaining_evidence_need": {
+              "action": "find_corroborating_official_terms",
+              "component": "unknown",
+              "component_unresolved": true,
+              "document": "bdce24dfafd70330ba21a64ac7c6ebd33aeda8f456eb4d4068c5cf3ab48c9232",
+              "event_key": "3e9223abf790cb1dd2505517425a1ba4aae2c5817e5d20e3a05f9997f1fed410",
+              "fields": {
+                "amount": "0.28",
+                "declaration_date": "2026-04-23",
+                "pay_date": "2026-06-26",
+                "record_date": "2026-06-05"
+              },
+              "missing": [
+                "currency"
+              ],
+              "published": "2026-10-30"
+            },
+            "rounds": 1,
+            "stop": "origin_confirmation_unresolved"
+          },
+          "review_leads": [],
+          "sec": {
+            "archive_page_gaps": [],
+            "archive_page_limit_reached": false,
+            "archive_pages_selected": 0,
+            "budget_limited": true,
+            "cik": "70858",
+            "complete": false,
+            "filings_attempted": 3,
+            "identity_sha256": "b8ded72f0844fc9840673864be9b228dee25345b6d67d7e91af82a101415ce88",
+            "identity_source": "registered_cohort",
+            "matching_filings": 8,
+            "max_documents_per_filing": 2,
+            "older_index_not_examined": true,
+            "recent_list_oldest": "2025-12-05",
+            "retrieval": {
+              "document_access_failures": {},
+              "documents_read": 5,
+              "filing_indexes_read": 3,
+              "filing_indexes_unavailable": 0,
+              "unselected_filings": 5
+            },
+            "scope": "EDGAR recent current reports and selected exhibits",
+            "start_precedes_recent": false,
+            "status": "examined"
+          },
+          "source_confirmation": {
+            "checks": [
+              {
+                "confirmed_origins": {},
+                "outcome": "issuer_origin_unconfirmed",
+                "sha256": "dac384316b464ef40dc7c3d4b20bf8b5587519a54f6946f8b2a8ace80adac5c1",
+                "url": "https://www.nyse.com/quote/XNYS:BAC"
+              },
+              {
+                "confirmed_origins": {},
+                "outcome": "issuer_origin_unconfirmed",
+                "sha256": "18cb8329a3fc301d4ef170b10f618e6ebaad5cf02517e470ad2c8cfc5c8479eb",
+                "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000157/bac-20251231.htm"
+              }
+            ],
+            "unresolved_leads": [
+              {
+                "label": "Bank of America Declares Fourth Quarter 2026 Stock Dividends | Newsroom | Bank of America",
+                "search_rank": 1,
+                "url": "https://newsroom.bankofamerica.com/content/newsroom/press-releases/2026/10/bank-of-america-declares-fourth-quarter-2026-stock-dividends"
+              },
+              {
+                "label": "",
+                "search_rank": 5,
+                "url": "https://www.prnewswire.com/news-releases/bank-of-america-declares-fourth-quarter-2026-stock-dividends-302915305.html"
+              },
+              {
+                "label": "",
+                "search_rank": 14,
+                "url": "https://www.stocktitan.net/sec-filings/BAC/10-q-bank-of-america-corp-de-quarterly-earnings-report-f0a138626c92.html"
+              },
+              {
+                "label": "",
+                "search_rank": 16,
+                "url": "https://www.nasdaq.com/press-release/bank-america-declares-fourth-quarter-2026-stock-dividends-2026-10-21"
+              },
+              {
+                "label": "",
+                "search_rank": 17,
+                "url": "https://www.stocktitan.net/news/BAC/bank-of-america-declares-fourth-quarter-2026-stock-6qokzttt2ymk.html"
+              },
+              {
+                "label": "",
+                "search_rank": 20,
+                "url": "https://www.kiplinger.com/investing/stocks/dividend-stocks/best-dividend-stocks-you-can-count-on"
+              },
+              {
+                "label": "Dividends | Bank of America Corporation (BAC)",
+                "search_rank": 1,
+                "url": "https://investor.bankofamerica.com/shareholder-information/dividends?wcmmode=disabled"
+              },
+              {
+                "label": "",
+                "search_rank": 4,
+                "url": "https://www.slickcharts.com/symbol/BAC/dividend"
+              },
+              {
+                "label": "",
+                "search_rank": 10,
+                "url": "https://stockanalysis.com/stocks/bac/dividend/"
+              },
+              {
+                "label": "",
+                "search_rank": 13,
+                "url": "https://newsroom.bankofamerica.com/content/newsroom/press-releases/2026/02/bank-of-america-declares-first-quarter-2026-stock-dividends"
+              },
+              {
+                "label": "",
+                "search_rank": 14,
+                "url": "https://newsroom.bankofamerica.com/content/newsroom/press-releases/2026/04/bank-of-america-declares-second-quarter-2026-stock-dividends"
+              },
+              {
+                "label": "Investor FAQ or dividend history",
+                "search_rank": 15,
+                "url": "https://dividendgrowthinvestingandretirement.com/dividend-history/bac/"
+              }
+            ]
+          },
+          "ticker": "BAC"
+        },
+        "ticker": "BAC"
+      },
+      {
+        "action": "document_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T05:47:25.497728+00:00",
+        "decision": "no_rule_event",
+        "digest": "8ffeca1876b2ac9d69d796c7f2bcd6dd3a3d66cdca1a9c0fb997fa7445cbe815",
+        "entry_hash": "fe40747655cffa8f1f2ac5950bebe90c87d2643af07043711950e349b18a6711",
+        "model_enqueued": true,
+        "previous_hash": "ddd01fcc4ba596845d8f076cc44d77aecb39cc649dc1de47621f4e94aa848ad8",
+        "result_sha256": "17c207127187c7b7c322d173d92f5a37c236592053f54e197062ce39cdcb5876",
+        "seq": 4,
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "8ffeca1876b2ac9d69d796c7f2bcd6dd3a3d66cdca1a9c0fb997fa7445cbe815",
+            "outcome": "selected",
+            "url": "https://www.sec.gov/Archives/edgar/data/70858/000119312526430566/d176604d8k.htm"
+          }
+        ]
+      },
+      {
+        "action": "document_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T05:47:35.759344+00:00",
+        "decision": "incomplete_or_ambiguous",
+        "digest": "bdce24dfafd70330ba21a64ac7c6ebd33aeda8f456eb4d4068c5cf3ab48c9232",
+        "entry_hash": "e53df51a4603301d0af68e902a60cdf9d9273e2b5688b38ce7f8b1cd626ed631",
+        "model_enqueued": true,
+        "previous_hash": "fe40747655cffa8f1f2ac5950bebe90c87d2643af07043711950e349b18a6711",
+        "result_sha256": "ce3200e505e5518b866bbbb81aabfbfc3d886d2a5d65a7a016b2766fe6c15682",
+        "seq": 5,
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "bdce24dfafd70330ba21a64ac7c6ebd33aeda8f456eb4d4068c5cf3ab48c9232",
+            "outcome": "selected",
+            "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000548/bac-20260930.htm"
+          }
+        ]
+      },
+      {
+        "action": "document_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T05:47:35.813175+00:00",
+        "decision": "no_usable_references",
+        "digest": "fc469d655aeb4f6e5dbea4824262e01c0a2577b1b29972ddaa32f5f1a8e55c14",
+        "entry_hash": "7cbd82f930bd7efee335cc5e5f33c51e17810cf6312099bc75d4b4b0bfe86f4c",
+        "model_enqueued": false,
+        "previous_hash": "e53df51a4603301d0af68e902a60cdf9d9273e2b5688b38ce7f8b1cd626ed631",
+        "result_sha256": "2554e32e8949969ee2244b6fc150bd9f6733afe0742b5a5bc6da233bb1e2d69b",
+        "seq": 6,
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "fc469d655aeb4f6e5dbea4824262e01c0a2577b1b29972ddaa32f5f1a8e55c14",
+            "outcome": "selected",
+            "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000481/bac09302026ex991.htm"
+          }
+        ]
+      },
+      {
+        "action": "model_reserved",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:47:35.818076+00:00",
+        "charge": 3589,
+        "digest": "bdce24dfafd70330ba21a64ac7c6ebd33aeda8f456eb4d4068c5cf3ab48c9232",
+        "entry_hash": "5dcefe0ea10c87be750d1b40cd5ef899ba5c56ec7ae9b95fc0edca9f51f34f9c",
+        "estimated_input": 3077,
+        "output_limit": 512,
+        "previous_hash": "7cbd82f930bd7efee335cc5e5f33c51e17810cf6312099bc75d4b4b0bfe86f4c",
+        "prompt_sha256": "3b4a321e54a6204c0607cf0d2efe1139618e6d7256879d0ff7384a6730af2f55",
+        "provider": "gpt-6.1-sol",
+        "seq": 7
+      },
+      {
+        "action": "model_recorded",
+        "actor": "live_model",
+        "at": "2026-12-08T05:47:39.688218+00:00",
+        "digest": "bdce24dfafd70330ba21a64ac7c6ebd33aeda8f456eb4d4068c5cf3ab48c9232",
+        "entry_hash": "6e137555922e80edb97f37567bbd8e2803425d9f54a9bde0c77d995af5f50f1a",
+        "input_tokens": 798,
+        "output_tokens": 122,
+        "previous_hash": "5dcefe0ea10c87be750d1b40cd5ef899ba5c56ec7ae9b95fc0edca9f51f34f9c",
+        "result_sha256": "35581055a4229da655fe7772eb6b6f77c45a8e85cb89d7ccf870c98d559a169f",
+        "schema_ok": true,
+        "seq": 8,
+        "usage_basis": "reported"
+      },
+      {
+        "action": "model_reserved",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:47:39.692885+00:00",
+        "charge": 2201,
+        "digest": "8ffeca1876b2ac9d69d796c7f2bcd6dd3a3d66cdca1a9c0fb997fa7445cbe815",
+        "entry_hash": "2a628ed9faa789cfcd2c6c83dbad58c5782fa14f6b7d37d5f55deb7d016f504f",
+        "estimated_input": 1689,
+        "output_limit": 512,
+        "previous_hash": "6e137555922e80edb97f37567bbd8e2803425d9f54a9bde0c77d995af5f50f1a",
+        "prompt_sha256": "18e13230697abaa0859c5ebc0d5031b7cb6614d3771d3e8e3106899488ef8bd5",
+        "provider": "gpt-6.1-sol",
+        "seq": 9
+      },
+      {
+        "action": "model_recorded",
+        "actor": "live_model",
+        "at": "2026-12-08T05:47:42.143451+00:00",
+        "digest": "8ffeca1876b2ac9d69d796c7f2bcd6dd3a3d66cdca1a9c0fb997fa7445cbe815",
+        "entry_hash": "e810c3c5c3b79b42d9e5f655995108443b8ff53ff93ae981887355dc5d1d704d",
+        "input_tokens": 312,
+        "output_tokens": 15,
+        "previous_hash": "2a628ed9faa789cfcd2c6c83dbad58c5782fa14f6b7d37d5f55deb7d016f504f",
+        "result_sha256": "505b7bc3e98de08d40833815de47320b1322bf0f837b4c6080dd7b88e0072a4b",
+        "schema_ok": true,
+        "seq": 10,
+        "usage_basis": "reported"
+      },
+      {
+        "action": "slice_stopped",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:47:42.147201+00:00",
+        "elapsed_ms": 16745,
+        "entry_hash": "b1cfd8edbe5f2bda4dbe82cf1781d3bbd51e5d4373e0108bfb55df65510b85df",
+        "jobs_completed": {
+          "discovery": 1,
+          "document": 3,
+          "model": 2
+        },
+        "parse_cache": {
+          "hits": 0,
+          "misses": 3
+        },
+        "previous_hash": "e810c3c5c3b79b42d9e5f655995108443b8ff53ff93ae981887355dc5d1d704d",
+        "seq": 11,
+        "stop_reason": "idle"
+      }
+    ],
+    "head": "b1cfd8edbe5f2bda4dbe82cf1781d3bbd51e5d4373e0108bfb55df65510b85df",
+    "status": "verified"
+  },
+  "config": {
+    "caches": [
+      "E:\\work\\_UBS\\combined-ca\\runs\\ca-dividend-full-20261208-132555\\pay-bac-2026-12-24\\snapshots"
+    ],
+    "discovery_limits": {
+      "max_archive_pages": 4,
+      "max_docs": 3,
+      "max_filings": 10,
+      "max_ir_links": 5,
+      "max_ir_pages": 3
+    },
+    "end": "2026-12-08",
+    "implementation_sha256": "f736ef0fb9579daac28c7ffd41b565fa79b86d7ea2a38c224fbb93af83393894",
+    "live_model_id": "gpt-6.1-sol",
+    "registry": {
+      "BAC": {
+        "ir_home": "https://investor.bankofamerica.com/regulatory-and-other-filings/current-reports"
+      }
+    },
+    "simulate_model": false,
+    "start": "2026-03-14",
+    "versions": [
+      "us-batch-6",
+      "content-parse-3",
+      "chunk-select-3",
+      "ai-reference-prompt-6",
+      "ai-reference-1"
+    ]
+  },
+  "coverage": [
+    {
+      "attempt_counts": {
+        "OK": 12,
+        "ROBOTS_DISALLOWED": 1
+      },
+      "candidate_links": 3,
+      "coverage_gaps": [
+        "budget_limited",
+        "ir_snapshot_or_budget_gap",
+        "source_attempt_incomplete"
+      ],
+      "discovery_outcome": "candidate_found",
+      "documents_available": 5,
+      "elapsed_ms": 0,
+      "ir": {
+        "archive_pages": [],
+        "archive_stop": "page_unavailable",
+        "complete": false,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "home_unavailable",
+        "unavailable_page": "https://investor.bankofamerica.com/regulatory-and-other-filings/current-reports",
+        "unavailable_reason": "robots: robots.txt returned 200 with a page, not a policy; not assuming permission"
+      },
+      "origin": "manifest",
+      "rejected_links": 0,
+      "research_agent": {
+        "actions": 6,
+        "actions_by_type": {
+          "navigate": 3,
+          "read": 3
+        },
+        "added_candidates": 1,
+        "audit_head": "23e2128157d3758228d3ad939a39a90e43089acc2851944331866e8889118715",
+        "authority": "research_only",
+        "case_id": "6fcc06207033c0981c9bbfd3678acfd8807637e27f178c3b48341b6f688a1525",
+        "continuation": {
+          "blocked_hosts": [
+            "investor.bankofamerica.com"
+          ],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 2,
+        "model_selections": 0,
+        "planner_calls": 0,
+        "planner_reported_tokens": {},
+        "remaining_evidence_need": {
+          "action": "find_corroborating_official_terms",
+          "component": "unknown",
+          "component_unresolved": true,
+          "document": "bdce24dfafd70330ba21a64ac7c6ebd33aeda8f456eb4d4068c5cf3ab48c9232",
+          "event_key": "3e9223abf790cb1dd2505517425a1ba4aae2c5817e5d20e3a05f9997f1fed410",
+          "fields": {
+            "amount": "0.28",
+            "declaration_date": "2026-04-23",
+            "pay_date": "2026-06-26",
+            "record_date": "2026-06-05"
+          },
+          "missing": [
+            "currency"
+          ],
+          "published": "2026-10-30"
+        },
+        "rounds": 1,
+        "stop": "origin_confirmation_unresolved"
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": true,
+        "cik": "70858",
+        "complete": false,
+        "filings_attempted": 3,
+        "identity_sha256": "b8ded72f0844fc9840673864be9b228dee25345b6d67d7e91af82a101415ce88",
+        "identity_source": "registered_cohort",
+        "matching_filings": 8,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2025-12-05",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 5,
+          "filing_indexes_read": 3,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 5
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "source_confirmation": {
+        "checks": [
+          {
+            "confirmed_origins": {},
+            "outcome": "issuer_origin_unconfirmed",
+            "sha256": "dac384316b464ef40dc7c3d4b20bf8b5587519a54f6946f8b2a8ace80adac5c1",
+            "url": "https://www.nyse.com/quote/XNYS:BAC"
+          },
+          {
+            "confirmed_origins": {},
+            "outcome": "issuer_origin_unconfirmed",
+            "sha256": "18cb8329a3fc301d4ef170b10f618e6ebaad5cf02517e470ad2c8cfc5c8479eb",
+            "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000157/bac-20251231.htm"
+          }
+        ],
+        "unresolved_leads": [
+          {
+            "label": "Bank of America Declares Fourth Quarter 2026 Stock Dividends | Newsroom | Bank of America",
+            "search_rank": 1,
+            "url": "https://newsroom.bankofamerica.com/content/newsroom/press-releases/2026/10/bank-of-america-declares-fourth-quarter-2026-stock-dividends"
+          },
+          {
+            "label": "",
+            "search_rank": 5,
+            "url": "https://www.prnewswire.com/news-releases/bank-of-america-declares-fourth-quarter-2026-stock-dividends-302915305.html"
+          },
+          {
+            "label": "",
+            "search_rank": 14,
+            "url": "https://www.stocktitan.net/sec-filings/BAC/10-q-bank-of-america-corp-de-quarterly-earnings-report-f0a138626c92.html"
+          },
+          {
+            "label": "",
+            "search_rank": 16,
+            "url": "https://www.nasdaq.com/press-release/bank-america-declares-fourth-quarter-2026-stock-dividends-2026-10-21"
+          },
+          {
+            "label": "",
+            "search_rank": 17,
+            "url": "https://www.stocktitan.net/news/BAC/bank-of-america-declares-fourth-quarter-2026-stock-6qokzttt2ymk.html"
+          },
+          {
+            "label": "",
+            "search_rank": 20,
+            "url": "https://www.kiplinger.com/investing/stocks/dividend-stocks/best-dividend-stocks-you-can-count-on"
+          },
+          {
+            "label": "Dividends | Bank of America Corporation (BAC)",
+            "search_rank": 1,
+            "url": "https://investor.bankofamerica.com/shareholder-information/dividends?wcmmode=disabled"
+          },
+          {
+            "label": "",
+            "search_rank": 4,
+            "url": "https://www.slickcharts.com/symbol/BAC/dividend"
+          },
+          {
+            "label": "",
+            "search_rank": 10,
+            "url": "https://stockanalysis.com/stocks/bac/dividend/"
+          },
+          {
+            "label": "",
+            "search_rank": 13,
+            "url": "https://newsroom.bankofamerica.com/content/newsroom/press-releases/2026/02/bank-of-america-declares-first-quarter-2026-stock-dividends"
+          },
+          {
+            "label": "",
+            "search_rank": 14,
+            "url": "https://newsroom.bankofamerica.com/content/newsroom/press-releases/2026/04/bank-of-america-declares-second-quarter-2026-stock-dividends"
+          },
+          {
+            "label": "Investor FAQ or dividend history",
+            "search_rank": 15,
+            "url": "https://dividendgrowthinvestingandretirement.com/dividend-history/bac/"
+          }
+        ]
+      },
+      "ticker": "BAC"
+    }
+  ],
+  "documents": [
+    {
+      "digest": "8ffeca1876b2ac9d69d796c7f2bcd6dd3a3d66cdca1a9c0fb997fa7445cbe815",
+      "elapsed_ms": 75,
+      "links": [
+        {
+          "published": "2026-10-23",
+          "source_type": "REGULATOR",
+          "ticker": "BAC",
+          "url": "https://www.sec.gov/Archives/edgar/data/70858/000119312526430566/d176604d8k.htm"
+        }
+      ],
+      "result": {
+        "evidence_url": "https://www.sec.gov/Archives/edgar/data/70858/000119312526430566/d176604d8k.htm",
+        "model_route": "no_rule_event",
+        "omitted_rows": 0,
+        "references": 1,
+        "review_next_step": "queue_model_review",
+        "rules_by_publication_date": {
+          "2026-10-23": []
+        },
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "8ffeca1876b2ac9d69d796c7f2bcd6dd3a3d66cdca1a9c0fb997fa7445cbe815",
+            "outcome": "selected",
+            "url": "https://www.sec.gov/Archives/edgar/data/70858/000119312526430566/d176604d8k.htm"
+          }
+        ],
+        "unresolved_rules_by_publication_date": {}
+      },
+      "status": "done"
+    },
+    {
+      "digest": "bdce24dfafd70330ba21a64ac7c6ebd33aeda8f456eb4d4068c5cf3ab48c9232",
+      "elapsed_ms": 10257,
+      "links": [
+        {
+          "published": "2026-10-30",
+          "source_type": "REGULATOR",
+          "ticker": "BAC",
+          "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000548/bac-20260930.htm"
+        }
+      ],
+      "result": {
+        "evidence_url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000548/bac-20260930.htm",
+        "model_route": "incomplete_or_ambiguous",
+        "omitted_rows": 0,
+        "references": 8,
+        "review_next_step": "queue_model_review",
+        "rules_by_publication_date": {
+          "2026-10-30": [
+            {
+              "component": "unknown",
+              "component_basis": "unproven",
+              "field_errors": {},
+              "field_evidence": {
+                "amount": {
+                  "quote": "dividend of $0.32 per share",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    293736,
+                    293763
+                  ],
+                  "value": "0.32"
+                },
+                "pay_date": {
+                  "quote": "payable on December 24, 2026",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    293765,
+                    293793
+                  ],
+                  "value": "2026-12-24"
+                },
+                "record_date": {
+                  "quote": "shareholders of record as of December 4, 2026",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    293797,
+                    293842
+                  ],
+                  "value": "2026-12-04"
+                }
+              },
+              "fields_grounded": 3,
+              "grounding_rejections": [
+                "component_needs_review"
+              ],
+              "source": {
+                "paragraph_id": "p1"
+              }
+            },
+            {
+              "component": "unknown",
+              "component_basis": "unproven",
+              "field_errors": {},
+              "field_evidence": {
+                "amount": {
+                  "column_range": [
+                    20,
+                    20
+                  ],
+                  "header_evidence": {
+                    "column_range": [
+                      19,
+                      21
+                    ],
+                    "html_inner_span": [
+                      8527334,
+                      8527482
+                    ],
+                    "quote": "Dividend Per Share",
+                    "span": [
+                      643716,
+                      643734
+                    ]
+                  },
+                  "html_inner_span": [
+                    8528826,
+                    8529126
+                  ],
+                  "quote": "0.32",
+                  "source": {
+                    "column_id": "c20",
+                    "row_id": "r1",
+                    "table_id": "t195"
+                  },
+                  "span": [
+                    643789,
+                    643793
+                  ],
+                  "value": "0.32"
+                },
+                "declaration_date": {
+                  "column_range": [
+                    1,
+                    3
+                  ],
+                  "header_evidence": {
+                    "column_range": [
+                      1,
+                      3
+                    ],
+                    "html_inner_span": [
+                      8526527,
+                      8526673
+                    ],
+                    "quote": "Declaration Date",
+                    "span": [
+                      643674,
+                      643690
+                    ]
+                  },
+                  "html_inner_span": [
+                    8527607,
+                    8527751
+                  ],
+                  "quote": "October 21, 2026",
+                  "source": {
+                    "column_id": "c1",
+                    "row_id": "r1",
+                    "table_id": "t195"
+                  },
+                  "span": [
+                    643735,
+                    643751
+                  ],
+                  "value": "2026-10-21"
+                },
+                "pay_date": {
+                  "column_range": [
+                    13,
+                    15
+                  ],
+                  "header_evidence": {
+                    "column_range": [
+                      13,
+                      15
+                    ],
+                    "html_inner_span": [
+                      8527066,
+                      8527208
+                    ],
+                    "quote": "Payment Date",
+                    "span": [
+                      643703,
+                      643715
+                    ]
+                  },
+                  "html_inner_span": [
+                    8528267,
+                    8528412
+                  ],
+                  "quote": "December 24, 2026",
+                  "source": {
+                    "column_id": "c13",
+                    "row_id": "r1",
+                    "table_id": "t195"
+                  },
+                  "span": [
+                    643769,
+                    643786
+                  ],
+                  "value": "2026-12-24"
+                },
+                "record_date": {
+                  "column_range": [
+                    7,
+                    9
+                  ],
+                  "header_evidence": {
+                    "column_range": [
+                      7,
+                      9
+                    ],
+                    "html_inner_span": [
+                      8526799,
+                      8526940
+                    ],
+                    "quote": "Record Date",
+                    "span": [
+                      643691,
+                      643702
+                    ]
+                  },
+                  "html_inner_span": [
+                    8527937,
+                    8528081
+                  ],
+                  "quote": "December 4, 2026",
+                  "source": {
+                    "column_id": "c7",
+                    "row_id": "r1",
+                    "table_id": "t195"
+                  },
+                  "span": [
+                    643752,
+                    643768
+                  ],
+                  "value": "2026-12-04"
+                }
+              },
+              "fields_grounded": 4,
+              "grounding_rejections": [
+                "component_needs_review",
+                "current_declaration_unproven"
+              ],
+              "source": {
+                "row_id": "r1",
+                "table_id": "t195"
+              }
+            },
+            {
+              "component": "unknown",
+              "component_basis": "unproven",
+              "field_errors": {},
+              "field_evidence": {
+                "amount": {
+                  "column_range": [
+                    19,
+                    20
+                  ],
+                  "header_evidence": {
+                    "column_range": [
+                      19,
+                      21
+                    ],
+                    "html_inner_span": [
+                      8527334,
+                      8527482
+                    ],
+                    "quote": "Dividend Per Share",
+                    "span": [
+                      643716,
+                      643734
+                    ]
+                  },
+                  "html_inner_span": [
+                    8530142,
+                    8530440
+                  ],
+                  "quote": "0.32",
+                  "source": {
+                    "column_id": "c19",
+                    "row_id": "r2",
+                    "table_id": "t195"
+                  },
+                  "span": [
+                    643845,
+                    643849
+                  ],
+                  "value": "0.32"
+                },
+                "declaration_date": {
+                  "column_range": [
+                    1,
+                    3
+                  ],
+                  "header_evidence": {
+                    "column_range": [
+                      1,
+                      3
+                    ],
+                    "html_inner_span": [
+                      8526527,
+                      8526673
+                    ],
+                    "quote": "Declaration Date",
+                    "span": [
+                      643674,
+                      643690
+                    ]
+                  },
+                  "html_inner_span": [
+                    8529329,
+                    8529470
+                  ],
+                  "quote": "July 23, 2026",
+                  "source": {
+                    "column_id": "c1",
+                    "row_id": "r2",
+                    "table_id": "t195"
+                  },
+                  "span": [
+                    643794,
+                    643807
+                  ],
+                  "value": "2026-07-23"
+                },
+                "pay_date": {
+                  "column_range": [
+                    13,
+                    15
+                  ],
+                  "header_evidence": {
+                    "column_range": [
+                      13,
+                      15
+                    ],
+                    "html_inner_span": [
+                      8527066,
+                      8527208
+                    ],
+                    "quote": "Payment Date",
+                    "span": [
+                      643703,
+                      643715
+                    ]
+                  },
+                  "html_inner_span": [
+                    8529863,
+                    8530009
+                  ],
+                  "quote": "September 25, 2026",
+                  "source": {
+                    "column_id": "c13",
+                    "row_id": "r2",
+                    "table_id": "t195"
+                  },
+                  "span": [
+                    643826,
+                    643844
+                  ],
+                  "value": "2026-09-25"
+                },
+                "record_date": {
+                  "column_range": [
+                    7,
+                    9
+                  ],
+                  "header_evidence": {
+                    "column_range": [
+                      7,
+                      9
+                    ],
+                    "html_inner_span": [
+                      8526799,
+                      8526940
+                    ],
+                    "quote": "Record Date",
+                    "span": [
+                      643691,
+                      643702
+                    ]
+                  },
+                  "html_inner_span": [
+                    8529594,
+                    8529739
+                  ],
+                  "quote": "September 4, 2026",
+                  "source": {
+                    "column_id": "c7",
+                    "row_id": "r2",
+                    "table_id": "t195"
+                  },
+                  "span": [
+                    643808,
+                    643825
+                  ],
+                  "value": "2026-09-04"
+                }
+              },
+              "fields_grounded": 4,
+              "grounding_rejections": [
+                "component_needs_review",
+                "current_declaration_unproven"
+              ],
+              "source": {
+                "row_id": "r2",
+                "table_id": "t195"
+              }
+            },
+            {
+              "component": "unknown",
+              "component_basis": "unproven",
+              "field_errors": {},
+              "field_evidence": {
+                "amount": {
+                  "column_range": [
+                    19,
+                    20
+                  ],
+                  "header_evidence": {
+                    "column_range": [
+                      19,
+                      21
+                    ],
+                    "html_inner_span": [
+                      8527334,
+                      8527482
+                    ],
+                    "quote": "Dividend Per Share",
+                    "span": [
+                      643716,
+                      643734
+                    ]
+                  },
+                  "html_inner_span": [
+                    8531416,
+                    8531716
+                  ],
+                  "quote": "0.28",
+                  "source": {
+                    "column_id": "c19",
+                    "row_id": "r3",
+                    "table_id": "t195"
+                  },
+                  "span": [
+                    643892,
+                    643896
+                  ],
+                  "value": "0.28"
+                },
+                "declaration_date": {
+                  "column_range": [
+                    1,
+                    3
+                  ],
+                  "header_evidence": {
+                    "column_range": [
+                      1,
+                      3
+                    ],
+                    "html_inner_span": [
+                      8526527,
+                      8526673
+                    ],
+                    "quote": "Declaration Date",
+                    "span": [
+                      643674,
+                      643690
+                    ]
+                  },
+                  "html_inner_span": [
+                    8530612,
+                    8530754
+                  ],
+                  "quote": "April 23, 2026",
+                  "source": {
+                    "column_id": "c1",
+                    "row_id": "r3",
+                    "table_id": "t195"
+                  },
+                  "span": [
+                    643850,
+                    643864
+                  ],
+                  "value": "2026-04-23"
+                },
+                "pay_date": {
+                  "column_range": [
+                    13,
+                    15
+                  ],
+                  "header_evidence": {
+                    "column_range": [
+                      13,
+                      15
+                    ],
+                    "html_inner_span": [
+                      8527066,
+                      8527208
+                    ],
+                    "quote": "Payment Date",
+                    "span": [
+                      643703,
+                      643715
+                    ]
+                  },
+                  "html_inner_span": [
+                    8531142,
+                    8531283
+                  ],
+                  "quote": "June 26, 2026",
+                  "source": {
+                    "column_id": "c13",
+                    "row_id": "r3",
+                    "table_id": "t195"
+                  },
+                  "span": [
+                    643878,
+                    643891
+                  ],
+                  "value": "2026-06-26"
+                },
+                "record_date": {
+                  "column_range": [
+                    7,
+                    9
+                  ],
+                  "header_evidence": {
+                    "column_range": [
+                      7,
+                      9
+                    ],
+                    "html_inner_span": [
+                      8526799,
+                      8526940
+                    ],
+                    "quote": "Record Date",
+                    "span": [
+                      643691,
+                      643702
+                    ]
+                  },
+                  "html_inner_span": [
+                    8530878,
+                    8531018
+                  ],
+                  "quote": "June 5, 2026",
+                  "source": {
+                    "column_id": "c7",
+                    "row_id": "r3",
+                    "table_id": "t195"
+                  },
+                  "span": [
+                    643865,
+                    643877
+                  ],
+                  "value": "2026-06-05"
+                }
+              },
+              "fields_grounded": 4,
+              "grounding_rejections": [
+                "component_needs_review",
+                "current_declaration_unproven"
+              ],
+              "source": {
+                "row_id": "r3",
+                "table_id": "t195"
+              }
+            },
+            {
+              "component": "unknown",
+              "component_basis": "unproven",
+              "field_errors": {},
+              "field_evidence": {
+                "amount": {
+                  "column_range": [
+                    19,
+                    20
+                  ],
+                  "header_evidence": {
+                    "column_range": [
+                      19,
+                      21
+                    ],
+                    "html_inner_span": [
+                      8527334,
+                      8527482
+                    ],
+                    "quote": "Dividend Per Share",
+                    "span": [
+                      643716,
+                      643734
+                    ]
+                  },
+                  "html_inner_span": [
+                    8532920,
+                    8533220
+                  ],
+                  "quote": "0.28",
+                  "source": {
+                    "column_id": "c19",
+                    "row_id": "r4",
+                    "table_id": "t195"
+                  },
+                  "span": [
+                    643943,
+                    643947
+                  ],
+                  "value": "0.28"
+                },
+                "declaration_date": {
+                  "column_range": [
+                    1,
+                    3
+                  ],
+                  "header_evidence": {
+                    "column_range": [
+                      1,
+                      3
+                    ],
+                    "html_inner_span": [
+                      8526527,
+                      8526673
+                    ],
+                    "quote": "Declaration Date",
+                    "span": [
+                      643674,
+                      643690
+                    ]
+                  },
+                  "html_inner_span": [
+                    8531920,
+                    8532064
+                  ],
+                  "quote": "February 3, 2026",
+                  "source": {
+                    "column_id": "c1",
+                    "row_id": "r4",
+                    "table_id": "t195"
+                  },
+                  "span": [
+                    643897,
+                    643913
+                  ],
+                  "value": "2026-02-03"
+                },
+                "pay_date": {
+                  "column_range": [
+                    13,
+                    15
+                  ],
+                  "header_evidence": {
+                    "column_range": [
+                      13,
+                      15
+                    ],
+                    "html_inner_span": [
+                      8527066,
+                      8527208
+                    ],
+                    "quote": "Payment Date",
+                    "span": [
+                      643703,
+                      643715
+                    ]
+                  },
+                  "html_inner_span": [
+                    8532581,
+                    8532723
+                  ],
+                  "quote": "March 27, 2026",
+                  "source": {
+                    "column_id": "c13",
+                    "row_id": "r4",
+                    "table_id": "t195"
+                  },
+                  "span": [
+                    643928,
+                    643942
+                  ],
+                  "value": "2026-03-27"
+                },
+                "record_date": {
+                  "column_range": [
+                    7,
+                    9
+                  ],
+                  "header_evidence": {
+                    "column_range": [
+                      7,
+                      9
+                    ],
+                    "html_inner_span": [
+                      8526799,
+                      8526940
+                    ],
+                    "quote": "Record Date",
+                    "span": [
+                      643691,
+                      643702
+                    ]
+                  },
+                  "html_inner_span": [
+                    8532252,
+                    8532393
+                  ],
+                  "quote": "March 6, 2026",
+                  "source": {
+                    "column_id": "c7",
+                    "row_id": "r4",
+                    "table_id": "t195"
+                  },
+                  "span": [
+                    643914,
+                    643927
+                  ],
+                  "value": "2026-03-06"
+                }
+              },
+              "fields_grounded": 4,
+              "grounding_rejections": [
+                "component_needs_review",
+                "current_declaration_unproven"
+              ],
+              "source": {
+                "row_id": "r4",
+                "table_id": "t195"
+              }
+            }
+          ]
+        },
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "bdce24dfafd70330ba21a64ac7c6ebd33aeda8f456eb4d4068c5cf3ab48c9232",
+            "outcome": "selected",
+            "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000548/bac-20260930.htm"
+          }
+        ],
+        "unresolved_rules_by_publication_date": {}
+      },
+      "status": "done"
+    },
+    {
+      "digest": "fc469d655aeb4f6e5dbea4824262e01c0a2577b1b29972ddaa32f5f1a8e55c14",
+      "elapsed_ms": 51,
+      "links": [
+        {
+          "published": "2026-10-14",
+          "source_type": "REGULATOR",
+          "ticker": "BAC",
+          "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000481/bac09302026ex991.htm"
+        }
+      ],
+      "result": {
+        "evidence_url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000481/bac09302026ex991.htm",
+        "model_route": null,
+        "omitted_rows": 0,
+        "references": 0,
+        "rules_by_publication_date": {
+          "2026-10-14": []
+        },
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "fc469d655aeb4f6e5dbea4824262e01c0a2577b1b29972ddaa32f5f1a8e55c14",
+            "outcome": "selected",
+            "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000481/bac09302026ex991.htm"
+          }
+        ],
+        "unresolved_rules_by_publication_date": {}
+      },
+      "status": "done"
+    }
+  ],
+  "mode": "pinned_sources_live_model",
+  "model": [
+    {
+      "charge": 327,
+      "digest": "8ffeca1876b2ac9d69d796c7f2bcd6dd3a3d66cdca1a9c0fb997fa7445cbe815",
+      "elapsed_ms": 2451,
+      "estimated_input": 1689,
+      "result": {
+        "errors": [],
+        "events": [],
+        "input_tokens": 312,
+        "model_id": "gpt-6.1-sol",
+        "output_tokens": 15,
+        "schema_ok": true,
+        "usage_basis": "reported",
+        "usage_event_id": "1c43213c112c4c99a98bb9a0af33f9bb"
+      },
+      "status": "done"
+    },
+    {
+      "charge": 920,
+      "digest": "bdce24dfafd70330ba21a64ac7c6ebd33aeda8f456eb4d4068c5cf3ab48c9232",
+      "elapsed_ms": 3870,
+      "estimated_input": 3077,
+      "result": {
+        "errors": [],
+        "events": [
+          {
+            "component": "regular",
+            "component_basis": "model_proposal",
+            "field_errors": {},
+            "field_evidence": {
+              "amount": {
+                "column_range": [
+                  20,
+                  20
+                ],
+                "header_evidence": {
+                  "column_range": [
+                    19,
+                    21
+                  ],
+                  "html_inner_span": [
+                    8527334,
+                    8527482
+                  ],
+                  "quote": "Dividend Per Share",
+                  "span": [
+                    643716,
+                    643734
+                  ]
+                },
+                "html_inner_span": [
+                  8528826,
+                  8529126
+                ],
+                "quote": "0.32",
+                "source": {
+                  "column_id": "c20",
+                  "row_id": "r1",
+                  "table_id": "t195"
+                },
+                "span": [
+                  643789,
+                  643793
+                ],
+                "value": "0.32"
+              },
+              "declaration_date": {
+                "column_range": [
+                  1,
+                  3
+                ],
+                "header_evidence": {
+                  "column_range": [
+                    1,
+                    3
+                  ],
+                  "html_inner_span": [
+                    8526527,
+                    8526673
+                  ],
+                  "quote": "Declaration Date",
+                  "span": [
+                    643674,
+                    643690
+                  ]
+                },
+                "html_inner_span": [
+                  8527607,
+                  8527751
+                ],
+                "quote": "October 21, 2026",
+                "source": {
+                  "column_id": "c1",
+                  "row_id": "r1",
+                  "table_id": "t195"
+                },
+                "span": [
+                  643735,
+                  643751
+                ],
+                "value": "2026-10-21"
+              },
+              "pay_date": {
+                "column_range": [
+                  13,
+                  15
+                ],
+                "header_evidence": {
+                  "column_range": [
+                    13,
+                    15
+                  ],
+                  "html_inner_span": [
+                    8527066,
+                    8527208
+                  ],
+                  "quote": "Payment Date",
+                  "span": [
+                    643703,
+                    643715
+                  ]
+                },
+                "html_inner_span": [
+                  8528267,
+                  8528412
+                ],
+                "quote": "December 24, 2026",
+                "source": {
+                  "column_id": "c13",
+                  "row_id": "r1",
+                  "table_id": "t195"
+                },
+                "span": [
+                  643769,
+                  643786
+                ],
+                "value": "2026-12-24"
+              },
+              "record_date": {
+                "column_range": [
+                  7,
+                  9
+                ],
+                "header_evidence": {
+                  "column_range": [
+                    7,
+                    9
+                  ],
+                  "html_inner_span": [
+                    8526799,
+                    8526940
+                  ],
+                  "quote": "Record Date",
+                  "span": [
+                    643691,
+                    643702
+                  ]
+                },
+                "html_inner_span": [
+                  8527937,
+                  8528081
+                ],
+                "quote": "December 4, 2026",
+                "source": {
+                  "column_id": "c7",
+                  "row_id": "r1",
+                  "table_id": "t195"
+                },
+                "span": [
+                  643752,
+                  643768
+                ],
+                "value": "2026-12-04"
+              }
+            },
+            "fields_grounded": 4,
+            "grounding_rejections": [],
+            "source": {
+              "row_id": "r1",
+              "table_id": "t195"
+            }
+          },
+          {
+            "component": "regular",
+            "component_basis": "model_proposal",
+            "field_errors": {},
+            "field_evidence": {
+              "amount": {
+                "column_range": [
+                  19,
+                  20
+                ],
+                "header_evidence": {
+                  "column_range": [
+                    19,
+                    21
+                  ],
+                  "html_inner_span": [
+                    8527334,
+                    8527482
+                  ],
+                  "quote": "Dividend Per Share",
+                  "span": [
+                    643716,
+                    643734
+                  ]
+                },
+                "html_inner_span": [
+                  8530142,
+                  8530440
+                ],
+                "quote": "0.32",
+                "source": {
+                  "column_id": "c19",
+                  "row_id": "r2",
+                  "table_id": "t195"
+                },
+                "span": [
+                  643845,
+                  643849
+                ],
+                "value": "0.32"
+              },
+              "declaration_date": {
+                "column_range": [
+                  1,
+                  3
+                ],
+                "header_evidence": {
+                  "column_range": [
+                    1,
+                    3
+                  ],
+                  "html_inner_span": [
+                    8526527,
+                    8526673
+                  ],
+                  "quote": "Declaration Date",
+                  "span": [
+                    643674,
+                    643690
+                  ]
+                },
+                "html_inner_span": [
+                  8529329,
+                  8529470
+                ],
+                "quote": "July 23, 2026",
+                "source": {
+                  "column_id": "c1",
+                  "row_id": "r2",
+                  "table_id": "t195"
+                },
+                "span": [
+                  643794,
+                  643807
+                ],
+                "value": "2026-07-23"
+              },
+              "pay_date": {
+                "column_range": [
+                  13,
+                  15
+                ],
+                "header_evidence": {
+                  "column_range": [
+                    13,
+                    15
+                  ],
+                  "html_inner_span": [
+                    8527066,
+                    8527208
+                  ],
+                  "quote": "Payment Date",
+                  "span": [
+                    643703,
+                    643715
+                  ]
+                },
+                "html_inner_span": [
+                  8529863,
+                  8530009
+                ],
+                "quote": "September 25, 2026",
+                "source": {
+                  "column_id": "c13",
+                  "row_id": "r2",
+                  "table_id": "t195"
+                },
+                "span": [
+                  643826,
+                  643844
+                ],
+                "value": "2026-09-25"
+              },
+              "record_date": {
+                "column_range": [
+                  7,
+                  9
+                ],
+                "header_evidence": {
+                  "column_range": [
+                    7,
+                    9
+                  ],
+                  "html_inner_span": [
+                    8526799,
+                    8526940
+                  ],
+                  "quote": "Record Date",
+                  "span": [
+                    643691,
+                    643702
+                  ]
+                },
+                "html_inner_span": [
+                  8529594,
+                  8529739
+                ],
+                "quote": "September 4, 2026",
+                "source": {
+                  "column_id": "c7",
+                  "row_id": "r2",
+                  "table_id": "t195"
+                },
+                "span": [
+                  643808,
+                  643825
+                ],
+                "value": "2026-09-04"
+              }
+            },
+            "fields_grounded": 4,
+            "grounding_rejections": [],
+            "source": {
+              "row_id": "r2",
+              "table_id": "t195"
+            }
+          },
+          {
+            "component": "regular",
+            "component_basis": "model_proposal",
+            "field_errors": {},
+            "field_evidence": {
+              "amount": {
+                "column_range": [
+                  19,
+                  20
+                ],
+                "header_evidence": {
+                  "column_range": [
+                    19,
+                    21
+                  ],
+                  "html_inner_span": [
+                    8527334,
+                    8527482
+                  ],
+                  "quote": "Dividend Per Share",
+                  "span": [
+                    643716,
+                    643734
+                  ]
+                },
+                "html_inner_span": [
+                  8531416,
+                  8531716
+                ],
+                "quote": "0.28",
+                "source": {
+                  "column_id": "c19",
+                  "row_id": "r3",
+                  "table_id": "t195"
+                },
+                "span": [
+                  643892,
+                  643896
+                ],
+                "value": "0.28"
+              },
+              "declaration_date": {
+                "column_range": [
+                  1,
+                  3
+                ],
+                "header_evidence": {
+                  "column_range": [
+                    1,
+                    3
+                  ],
+                  "html_inner_span": [
+                    8526527,
+                    8526673
+                  ],
+                  "quote": "Declaration Date",
+                  "span": [
+                    643674,
+                    643690
+                  ]
+                },
+                "html_inner_span": [
+                  8530612,
+                  8530754
+                ],
+                "quote": "April 23, 2026",
+                "source": {
+                  "column_id": "c1",
+                  "row_id": "r3",
+                  "table_id": "t195"
+                },
+                "span": [
+                  643850,
+                  643864
+                ],
+                "value": "2026-04-23"
+              },
+              "pay_date": {
+                "column_range": [
+                  13,
+                  15
+                ],
+                "header_evidence": {
+                  "column_range": [
+                    13,
+                    15
+                  ],
+                  "html_inner_span": [
+                    8527066,
+                    8527208
+                  ],
+                  "quote": "Payment Date",
+                  "span": [
+                    643703,
+                    643715
+                  ]
+                },
+                "html_inner_span": [
+                  8531142,
+                  8531283
+                ],
+                "quote": "June 26, 2026",
+                "source": {
+                  "column_id": "c13",
+                  "row_id": "r3",
+                  "table_id": "t195"
+                },
+                "span": [
+                  643878,
+                  643891
+                ],
+                "value": "2026-06-26"
+              },
+              "record_date": {
+                "column_range": [
+                  7,
+                  9
+                ],
+                "header_evidence": {
+                  "column_range": [
+                    7,
+                    9
+                  ],
+                  "html_inner_span": [
+                    8526799,
+                    8526940
+                  ],
+                  "quote": "Record Date",
+                  "span": [
+                    643691,
+                    643702
+                  ]
+                },
+                "html_inner_span": [
+                  8530878,
+                  8531018
+                ],
+                "quote": "June 5, 2026",
+                "source": {
+                  "column_id": "c7",
+                  "row_id": "r3",
+                  "table_id": "t195"
+                },
+                "span": [
+                  643865,
+                  643877
+                ],
+                "value": "2026-06-05"
+              }
+            },
+            "fields_grounded": 4,
+            "grounding_rejections": [],
+            "source": {
+              "row_id": "r3",
+              "table_id": "t195"
+            }
+          },
+          {
+            "component": "regular",
+            "component_basis": "model_proposal",
+            "field_errors": {},
+            "field_evidence": {
+              "amount": {
+                "column_range": [
+                  19,
+                  20
+                ],
+                "header_evidence": {
+                  "column_range": [
+                    19,
+                    21
+                  ],
+                  "html_inner_span": [
+                    8527334,
+                    8527482
+                  ],
+                  "quote": "Dividend Per Share",
+                  "span": [
+                    643716,
+                    643734
+                  ]
+                },
+                "html_inner_span": [
+                  8532920,
+                  8533220
+                ],
+                "quote": "0.28",
+                "source": {
+                  "column_id": "c19",
+                  "row_id": "r4",
+                  "table_id": "t195"
+                },
+                "span": [
+                  643943,
+                  643947
+                ],
+                "value": "0.28"
+              },
+              "declaration_date": {
+                "column_range": [
+                  1,
+                  3
+                ],
+                "header_evidence": {
+                  "column_range": [
+                    1,
+                    3
+                  ],
+                  "html_inner_span": [
+                    8526527,
+                    8526673
+                  ],
+                  "quote": "Declaration Date",
+                  "span": [
+                    643674,
+                    643690
+                  ]
+                },
+                "html_inner_span": [
+                  8531920,
+                  8532064
+                ],
+                "quote": "February 3, 2026",
+                "source": {
+                  "column_id": "c1",
+                  "row_id": "r4",
+                  "table_id": "t195"
+                },
+                "span": [
+                  643897,
+                  643913
+                ],
+                "value": "2026-02-03"
+              },
+              "pay_date": {
+                "column_range": [
+                  13,
+                  15
+                ],
+                "header_evidence": {
+                  "column_range": [
+                    13,
+                    15
+                  ],
+                  "html_inner_span": [
+                    8527066,
+                    8527208
+                  ],
+                  "quote": "Payment Date",
+                  "span": [
+                    643703,
+                    643715
+                  ]
+                },
+                "html_inner_span": [
+                  8532581,
+                  8532723
+                ],
+                "quote": "March 27, 2026",
+                "source": {
+                  "column_id": "c13",
+                  "row_id": "r4",
+                  "table_id": "t195"
+                },
+                "span": [
+                  643928,
+                  643942
+                ],
+                "value": "2026-03-27"
+              },
+              "record_date": {
+                "column_range": [
+                  7,
+                  9
+                ],
+                "header_evidence": {
+                  "column_range": [
+                    7,
+                    9
+                  ],
+                  "html_inner_span": [
+                    8526799,
+                    8526940
+                  ],
+                  "quote": "Record Date",
+                  "span": [
+                    643691,
+                    643702
+                  ]
+                },
+                "html_inner_span": [
+                  8532252,
+                  8532393
+                ],
+                "quote": "March 6, 2026",
+                "source": {
+                  "column_id": "c7",
+                  "row_id": "r4",
+                  "table_id": "t195"
+                },
+                "span": [
+                  643914,
+                  643927
+                ],
+                "value": "2026-03-06"
+              }
+            },
+            "fields_grounded": 4,
+            "grounding_rejections": [],
+            "source": {
+              "row_id": "r4",
+              "table_id": "t195"
+            }
+          }
+        ],
+        "input_tokens": 798,
+        "model_id": "gpt-6.1-sol",
+        "output_tokens": 122,
+        "schema_ok": true,
+        "usage_basis": "reported",
+        "usage_event_id": "8367fc6fc33a4bd7ae5947c6b4e4288b"
+      },
+      "status": "done"
+    }
+  ],
+  "real_model_calls": 2,
+  "summary": {
+    "discovery_outcomes": {
+      "candidate_found": 1
+    },
+    "document_jobs": {
+      "done": 3
+    },
+    "model_budget": {
+      "reserved_or_spent_calls": 2,
+      "reserved_or_spent_tokens": 1247,
+      "total_calls": 6,
+      "total_tokens": 48000
+    },
+    "model_jobs": {
+      "done": 2
+    },
+    "model_routes": {
+      "incomplete_or_ambiguous": 1,
+      "no_rule_event": 1
+    },
+    "occurrences": 3,
+    "reported_usage": {
+      "input_tokens": 1110,
+      "output_tokens": 137
+    },
+    "sec_status": {
+      "examined": 1
+    },
+    "securities": 1,
+    "simulated_usage": {},
+    "uncertain_model_jobs": 0
+  }
+}

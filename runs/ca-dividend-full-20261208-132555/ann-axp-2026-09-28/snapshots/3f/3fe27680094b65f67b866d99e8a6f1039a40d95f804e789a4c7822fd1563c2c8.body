@@ -1,0 +1,726 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+<!-- begin spin_special_output(head_start) -->
+<style type="text/css" wd_script_id="featureboxes_style" nonce="ZmY2ODFhZDM3ZjA5MzA0Nzk1ZjU0YmNmMWJhMmViOGNiYzc0NGVkYw==">
+		.wd_featurebox_icon {
+			display: inline;
+		}
+		.wd_featurebox_icon img {
+			vertical-align: middle;
+		}
+		div.wd_featurebox_group div.wd_tabs_wrapper {
+			border: none;
+			border-bottom: 1px solid #E1E1E1;
+			padding: 0 0 5px 0;
+		}
+		div.wd_featurebox_group div.wd_featurebox {
+			border: none;
+			padding: 8px 0 0 0;
+		}
+		div.wd_featurebox_group li.wd_tab {
+			float: none;
+			color: #666666;
+		}
+		div.wd_featurebox_group li.wd_tab-active {
+			border: none;
+			background-color: transparent;
+			color: #000000;
+			font-weight: bold;
+		}
+		div.wd_featurebox_group li.wd_tab-inactive {
+			cursor: auto;
+		}
+	</style>
+<link href="css/froala_style.min.css" type="text/css" rel="stylesheet" wd_script_id="froala_style.min.css">
+<script type="text/javascript" src="js/jquery-webdriver.js" wd_script_id="jquery-webdriver.js" nonce="ZmY2ODFhZDM3ZjA5MzA0Nzk1ZjU0YmNmMWJhMmViOGNiYzc0NGVkYw=="></script>
+<script type="text/javascript" src="js/webdriver.js" wd_script_id="webdriver.js" nonce="ZmY2ODFhZDM3ZjA5MzA0Nzk1ZjU0YmNmMWJhMmViOGNiYzc0NGVkYw=="></script>
+<script type="text/javascript" src="js/wd_resize.js" wd_script_id="wd_resize.js" nonce="ZmY2ODFhZDM3ZjA5MzA0Nzk1ZjU0YmNmMWJhMmViOGNiYzc0NGVkYw=="></script>
+<script type="text/javascript" nonce="ZmY2ODFhZDM3ZjA5MzA0Nzk1ZjU0YmNmMWJhMmViOGNiYzc0NGVkYw==">webDriver.push_jQuery();</script>
+<script type="text/javascript" wd_script_id="view_printable_script" nonce="ZmY2ODFhZDM3ZjA5MzA0Nzk1ZjU0YmNmMWJhMmViOGNiYzc0NGVkYw==">
+	function view_printable() {
+		var loc = window.location;
+		var sep = (loc.search == "") ? "?" : "&";
+		var url = loc.protocol+"//"+loc.host+loc.pathname+loc.search+sep+"printable"+loc.hash;
+		window.open(url, "_blank", "");
+	}
+</script>
+<script type="text/javascript" wd_script_id="format_news_script" nonce="ZmY2ODFhZDM3ZjA5MzA0Nzk1ZjU0YmNmMWJhMmViOGNiYzc0NGVkYw==">
+(function($) {
+	webDriver.formatNews = function() {
+		var $news = $(this);
+		var print_url = $news.attr("wd_print_url");
+		$news.find("table").each(function() {
+			var $table = $(this);
+			var $parent = $table.parent();
+			if ($parent.innerWidth() < $table.outerWidth()) {
+				if ($parent.hasClass("wd_news_table")) {
+					$parent.find(".fullscreen-button").show();
+				} else {
+					var $btn = $("<button>View News Release Full Screen</button>")
+						.addClass("fullscreen-button")
+						.on("click", function() {
+							if (print_url)
+								window.open(print_url, "_blank", "");
+							else
+								view_printable();
+						})
+					;
+
+					var $div = $("<div></div>)")
+						.addClass("wd_news_table")
+						.css("overflow-x", "auto")
+						.append($btn)
+					;
+
+					$table.replaceWith($div);
+					$div.append($table);
+				}
+			} else {
+				if ($parent.hasClass("wd_news_table"))
+					$parent.find(".fullscreen-button").hide();
+			}
+		});
+	}
+})(webDriver.jQuery);
+</script>
+<style type="text/css" wd_script_id="template detail:newsfeed_releases:system style" nonce="ZmY2ODFhZDM3ZjA5MzA0Nzk1ZjU0YmNmMWJhMmViOGNiYzc0NGVkYw==">
+.wd_title {
+	font-size: 1.3em;
+	font-weight: bold;
+}
+.wd_subtitle {
+	font-weight: bold;
+}
+table.wd_extimagetable {
+	border-style: none; 
+	border-spacing:0px;
+	clear: right; 
+	float: right; 
+}
+td.wd_extimagecell {
+	text-align: right; 
+	margin: 0px 0px 5px 5px;
+	padding:0px;
+}
+td.wd_extimagecell img {
+	padding-left:10px;
+	padding-bottom:10px;
+	border-style: none; 
+}
+blockquote.wd_pullquote {
+	font-style: italic;
+	width:200px;
+	margin:0 0 20px 20px;
+	line-height: 1.8em;
+	float: right;
+	clear: right;
+}
+blockquote.wd_pullquote:before {
+	content: "“ ";
+	font-size: xx-large;
+}
+blockquote.wd_pullquote:after {
+	content: " ”";
+	font-size: xx-large;
+	float: right;
+}
+.fullscreen-button {
+	border: 1px solid #d1d1d1;
+	background: #e3e3e3 url(images/webdriver/view_full_screen_button_background.png) no-repeat;
+	padding: 3px 3px 3px 30px;
+	margin: 5px 0px 5px 0px;
+	color: #727272;
+	width: 220px;
+	-moz-border-radius: 3px;
+	border-radius: 3px;
+	cursor: pointer;
+}
+.wd_contact {
+	margin: 1em 0;
+}
+.wd_release_data {
+	margin: 1em 0;
+}
+.wd_caption {
+	text-align: center;
+	font-size: 0.72em;
+	font-style: italic;
+	margin: 1em 0 0 0;
+}
+</style>
+<script type="text/javascript" nonce="ZmY2ODFhZDM3ZjA5MzA0Nzk1ZjU0YmNmMWJhMmViOGNiYzc0NGVkYw==">webDriver.pop_jQuery();</script>
+
+<!-- end spin_special_output(head_start) -->
+
+    <!-- start: CWC - Part of Common Framwork -->
+    <!--start: global CSS includes -->
+           <link rel="stylesheet" type="text/css" media="screen" href="https://web.aexp-static.com/ca/en/content/sharedcss/global-include-screen.css" />
+   <link rel="stylesheet" type="text/css" media="print" href="https://web.aexp-static.com/ca/en/content/sharedcss/global-include-print.css" />
+   <link rel="stylesheet" type="text/css" media="screen" href="https://web.aexp-static.com/ca/en/content/sharedcss/global-include-high.css" title="high" />
+   <link rel="alternate stylesheet" type="text/css" media="screen" href="https://web.aexp-static.com/ca/en/content/sharedcss/global-include-light.css" title="low" />
+    <!--[if lte IE 7]>
+	    <link rel="stylesheet" type="text/css" media="screen" href="https://web.aexp-static.com/ca/en/content/sharedcss/global-include-ie7.css" title="high"/>
+    <![endif]-->
+    <!--[if lte IE 6]>
+	    <link rel="stylesheet" type="text/css" media="screen" href="https://web.aexp-static.com/ca/en/content/sharedcss/global-include-ie6.css" title="high"/>
+    <![endif]-->
+    <!--end: global CSS includes -->
+    <!--start: template-specific CSS includes -->
+		<link rel="stylesheet" type="text/css" media="screen" href="https://web.aexp-static.com/ca/en/content/sharedcss/template-m-high.css" title="high"/>
+		<!--[if lte IE 6]>
+		<link rel="stylesheet" type="text/css" media="screen" href="https://web.aexp-static.com/ca/en/content/sharedcss/template-m-ie6.css" title="high"/>	
+		<![endif]-->
+		<noscript>
+			<link rel="stylesheet" type="text/css" media="screen" href="https://web.aexp-static.com/ca/en/content/sharedcss/nojs.css"/>
+		</noscript>		
+	<!--end: template-specific CSS includes -->
+  <link rel="stylesheet" type="text/css" href="css/wdcontent.css">
+  <title>News Release Archive - News Releases</title>
+	
+ <meta name="keywords" content="" />
+ <meta name="description" content="" />
+ <meta name="twitter:card" content="summary" />
+ <meta name="twitter:title" content="ACME to sponsor NASCAR" />
+ <meta name="twitter:description" content="NASCAR announced today that it would be picking up the sponsorship of the number 12 car of Jason Keller. Blah, blah, blah, blah, blah" />
+ <meta property="og:site_name" content="News Release Archive" />
+ <meta property="og:url" content="https://americanexpress.mediaroom.com/news-releases?item=1884" />
+ <meta property="og:title" content="ACME to sponsor NASCAR" />
+ <meta property="og:description" content="NASCAR announced today that it would be picking up the sponsorship of the number 12 car of Jason Keller. Blah, blah, blah, blah, blah" />
+	
+	
+
+    <link rel="alternate" href="https://americanexpress.mediaroom.com/news-releases?pagetemplate=rss" type="application/rss+xml" title="News Release Archive">	
+<META name="content-language" content="en">
+
+<META name="robots" content="index, follow">
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<link rel="canonical" href="https://www.americanexpress.com/ca/en/content/about-american-express.html" />
+        <script type="text/javascript">
+var omn_charset = 'UTF-8';
+var omn_hierarchy = 'ca|en|Footer|AboutAmericanExpress';
+var omn_pagename = 'ca|en|Footer|AboutAmericanExpress';
+var omn_language = 'EN';
+var omn_newpagename = 'yes';
+</script>
+        <script type="text/javascript">
+var iNav_Selected_Level2 = '&nbsp;';
+var iNav_Selected_Level4 = 'L4_AboutAmericanExpress';
+</script>
+
+<!-- begin spin_special_output(head_end) -->
+<link rel="canonical" href="https://americanexpress.mediaroom.com/news-releases?item=1884" />
+<!-- end spin_special_output(head_end) -->
+</head>
+<body>
+<div id="CMU_EXCLUDE"></div>
+    <a title="pageTop" name="pageTop"></a>
+    <!--==[START: HEADER]=========================================================================================-->
+    <!--start: global navigation-->
+        <div id="iNav_header_container">
+         <!--Created by CMAX:iCM 12-03-2015 23:30:19 File: CA_en_NGN_H_Generic.html DO NOT MODIFY-->
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+		<script type="text/javascript" src="https://nexus.ensighten.com/amex/intl_amexhead/Bootstrap.js"></script><link media="all" type="text/css" href="https://www.aexp-static.com/nav/ngn/css/inav_responsive_intl.css" rel="stylesheet" /><link media="all" type="text/css" href="https://www.aexp-static.com/nav/ngn/css/btnSpriteStyles.css" rel="stylesheet" /><!--[if lt IE 7]><div id="iNavNGI_Header" class="ie ie6 ca-en"><![endif]--><!--[if IE 7]><div id="iNavNGI_Header" class="ie ie7 ca-en"><![endif]--><!--[if IE 8]><div id="iNavNGI_Header" class="ie ie8 ca-en"><![endif]--><!--[if IE 9]><div id="iNavNGI_Header" class="ie ie9 ca-en"><![endif]--><!--[if IE 10]><div id="iNavNGI_Header" class="ie ie10 ca-en"><![endif]--><!--[if !IE]>--><div id="iNavNGI_Header" class="ca-en"><!--<![endif]--> <script type="text/javascript" id="iNavFontChecker">
+				// <![CDATA[  if ((document.domain.indexOf('americanexpress') + document.domain.indexOf('aexp')) < 0) { document.getElementById('iNavNGI_Header').className += ' iNavDisableFont'; }				
+				if(NAV==null||typeof(NAV)=="undefined"){var NAV=new Object()}NAV.RWD={body:document.getElementsByTagName('body')[0],head:document.getElementsByTagName('head')[0],rwdView:false,deviceBucket:"large",deviceWidth:null,roundedWidth:null,isIE10:false,init:function(){var b=/*@cc_on!@*/false;var c=0;/*@cc_on if(/^10/.test(@_jscript_version)){c=10}@*/;if(b==true){if(c==10){NAV.RWD.body.className+=' ie10';NAV.RWD.isIE10=true}}if(NAV.RWD.body.className.match(/AXP_Responsive/i)){NAV.RWD.checkMetroMode();NAV.RWD.rwdView=true;NAV.RWD.deviceWidth=document.documentElement.clientWidth;NAV.RWD.roundedWidth=NAV.RWD.roundWidth(NAV.RWD.deviceWidth);NAV.RWD.setupClient(NAV.RWD.deviceWidth);window.onresize=function(a){NAV.RWD.deviceWidth=document.documentElement.clientWidth;NAV.RWD.roundedWidth=NAV.RWD.roundWidth(NAV.RWD.deviceWidth);NAV.RWD.setupClient(NAV.RWD.deviceWidth)}}},deviceBucketer:function(a){var b="large";if(a<831){if(a<661){b="small"}else{b="medium"}}else{b="large"}return b},roundWidth:function(a){var b=0;a%100>50?b=50:0;return Math.min(Math.floor(a/100)*100)+b},capitalize:function(a){return a.charAt(0).toUpperCase()+a.slice(1).toLowerCase()},setupClient:function(a){NAV.RWD.deviceBucket=NAV.RWD.deviceBucketer(a);var b=NAV.RWD.head.getElementsByTagName('link');if(b.length!=0){for(j=0;j<b.length;j++){var c=b[j].getAttribute('data-device-bucket');if(c){if(c==NAV.RWD.deviceBucket){b[j].href=b[j].getAttribute('data-css-uri');b[j].setAttribute('data-device-bucket',c+'-loaded')}}}}NAV.RWD.deviceBucket=NAV.RWD.capitalize(NAV.RWD.deviceBucket);NAV.RWD.body.className=NAV.RWD.body.className.replace(/\bres_.*?\b/g,'');NAV.RWD.body.className+=" res_"+NAV.RWD.deviceBucket;NAV.RWD.body.className+=" res_"+NAV.RWD.roundedWidth},isPluginSupport:function(){var a=null;try{a=!!new ActiveXObject("htmlfile")}catch(e){a=false}return a},checkMetroMode:function(){if(NAV.RWD.isIE10){if(!isPluginSupport()){if(document.documentElement.clientWidth>660){var b=document.createElement("style");b.setAttribute('type','text/css');b.appendChild(document.createTextNode("@-ms-viewport { width: device-width; }"));try{NAV.RWD.head.insertBefore(b,NAV.RWD.head.childNodes[1])}catch(e){NAV.RWD.head.appendChild(b)}}}}function isPluginSupport(){var a=null;try{a=!!new ActiveXObject("htmlfile")}catch(e){a=false}return a}}};NAV.RWD.init();
+				// ]]></script><div id="skip-to-content"><a title="Skip to main content" accesskey="2" tabindex="1" href="#c-main-content">Skip to main content</a></div>
+  <div id="iNMbWrap">
+    <div id="iNMbCont">
+      <div id="iNMenuIco"><input type="button" title="Open Menu" id="iNOpBtn" value="Open Menu" class="iNMb iNMenu" data-location="javascript://" /></div>
+      <div id="iNAmexLogo"><a id="iNMblLogo" href="https://www.americanexpress.com/canada/?inav=iNMblLogo" title="American Express - Link to home" class="iNMb"><img src="https://www.aexp-static.com/nav/ngn/img/clear.gif" title="American Express Logo" alt="American Express Logo" /></a></div>
+      <div id="iNLogIco"><input type="button" title="" id="iNLogBtn" value="Logout" class="iNMb iNLog" data-location="https://global.americanexpress.com/myca/logon/canlac/action/LogLogoffHandler?request_type=LogLogoffHandler&Face=en_CA&inav=iNLogBtn_ca" /></div>
+    </div>
+  </div>
+  <div id="iNavHdWrap"><span id="iNMenuStart" class="iNAcsTxt" tabindex="-1">Start of menu</span><div id="ioaSearch"></div>
+    <div id="iNCardSelector"></div>
+    <div id="iNavHeaderCont">
+      <div id="iNavLogo"><a id="" href="https://www.americanexpress.com/canada/" title="" accesskey="0" class="iNDef"><img src="https://www.aexp-static.com/nav/ngn/img/logo_bluebox.gif" title="American Express Canada" alt="American Express Logo - link to home" class="amexLogo" /></a></div>
+      <div id="iNavHeaderContFloat">
+        <div id="iNavT1Nav">
+          <ul id="iNavTier1Nav">
+            <li><a id="iNav_MyAccount" title="" href="https://global.americanexpress.com/myca/intl/acctsumm/canlac/accountSummary.do?request_type=&Face=en_CA&page=CM" accesskey="1"><span class="iNavT1LtDoor"></span><span class="iNGblLnk"><span class="icon"></span><span class="iNavLinkLabel">My Account</span></span><span class="iNavT1RtDoor"></span></a><div id="iNav_secPanel1" class="iNavT2NavCont iNav_MyAccount"><span class="iNavTabInfo">You are under MyAccount Primary Tab</span><div class="iNavT2Nav">
+                  <div class="iNavCols">
+                    <div class="iNavCategory"><a id="iNCatCardAcct" title="" href="#" class="iNCat">Card Accounts<span class="iNAcsTxt">Expand / Collapse</span></a></div>
+                    <ul class="iNavTier2Nav">
+                      <li class="iNDef"><a id="ca_menu_myacct_acctsum" title="" href="https://global.americanexpress.com/myca/intl/acctsumm/canlac/accountSummary.do?request_type=&Face=en_CA&page=CM&sorted_index=0&inav=ca_menu_myacct_acctsum" class="iNSortedIndex">Account Summary</a></li>
+                      <li class="iNNMb"><a id="ca_menu_myacct_profile" title="" href="https://global.americanexpress.com/myca/intl/rc/canlac/profiles/rchome.do?request_type=authreg_ProfileSummary&Face=en_CA&inav=ca_menu_myacct_profile">Profile & Preferences</a></li>
+                      <li class="iNDef"><a id="ca_menu_myacct_pay" title="" href="https://global.americanexpress.com/myca/onlinepayments/canlac/CA/payments.do?request_type=&Face=en_CA&sorted_index=0&inav=ca_menu_myacct_pay" class="iNSortedIndex">Make a Payment</a></li>
+                      <li class="iNDef"><a id="ca_menu_myacct_addaccount" title="" href="https://www252.americanexpress.com/inga2/can/pers/ia/landing.do?perform=IntlEapp:CAN:en_supp&parent=A00000FMZN&intlink=ca_en_header_myaccount&inav=ca_menu_myacct_addaccount">Add someone to your Account</a></li>
+                      <li class="iNDef"><a id="ca_menu_myacct_referafriend  " title="" href="https://www.americanexpress.com/canada/en/mgm/mgmerChooseAcard.shtml?inav=ca_menu_myacct_referafriend  ">Refer a Friend</a></li>
+                      <li class="iNDef iNPlt"><a id="ca_menu_myacct_platinum" title="" href="https://www298.americanexpress.com/platinum/secure/ca/en/home.do?method=load&inav=ca_menu_myacct_platinum">Platinum Website</a></li>
+                      <li class="iNDef iNCnt"><a id="ca_menu_myacct_centurion" title="" href="https://www298.americanexpress.com/centurion/secure/ca/en/home.do?method=load&inav=ca_menu_myacct_centurion">Centurion Website</a></li>
+                    </ul>
+                  </div>
+                  <div class="iNavCols">
+                    <div class="iNavCategory"><a id="iNCatBusinessAcct" title="" href="#" class="iNCat">Business Accounts<span class="iNAcsTxt">Expand / Collapse</span></a></div>
+                    <ul class="iNavTier2Nav">
+                      <li class="iNDef"><a id="ca_menu_myacct_sbs" title="" href="https://smallbusiness.americanexpress.com/ca/en/carddetails?inav=ca_menu_myacct_sbs">Small Business Solutions</a></li>
+                      <li class="iNDef"><a id="ca_menu_busacct_atwork" title="" href="http://www.americanexpress.ca/atworklogin?inav=ca_menu_busacct_atwork">American Express @Work</a></li>
+                      <li class="iNDef"><a id="ca_menu_myacct_oms" title="" href="https://www.americanexpress.com/canada/en/merchant/home/merchant_c.shtml?inav=ca_menu_myacct_oms">Online Merchant Services</a></li>
+                    </ul>
+                  </div>
+                  <div class="iNavCols">
+                    <div class="iNavCategory"><a id="iNCatOtherAcct" title="" href="#" class="iNCat">Other Accounts<span class="iNAcsTxt">Expand / Collapse</span></a></div>
+                    <ul class="iNavTier2Nav">
+                      <li class="iNDef"><a id="ca_menu_myacct_onlbnking" title="" href="https://www.americanexpress.com/ca/en/content/insurance/online-banking.html?page=PR&inav=ca_menu_myacct_onlbnking">AMEX&#174; Online Banking</a></li>
+                      <li class="iNDef"><a id="ca_menu_myacct_complaintres" title="" href="https://www.americanexpress.com/ca/en/content/support-cardmember/inquiries-and-disputes/ombudsman.html?page=CM&inav=ca_menu_myacct_complaintres">Complaint Resolution</a></li>
+                    </ul>
+                  </div>
+                  <div class="iNavCols iNavLast">
+                    <div class="iNavCategory"><a id="iNCatOnlineServices" title="" href="#" class="iNCat">Online Services<span class="iNAcsTxt">Expand / Collapse</span></a></div>
+                    <ul class="iNavTier2Nav">
+                      <li class="iNDef"><a id="ca_menu_myacct_regonserv" title="" href="https://global.americanexpress.com/myca/ocareg/canlac/action?request_type=un_Register&Face=en_CA&Details=true&inav=ca_menu_myacct_regonserv">Register for Online Services</a></li>
+                      <li class="iNDef"><a id="ca_menu_myacct_accard" title="" href="https://global.americanexpress.com/myca/ocareg/canlac/action?request_type=un_Activation&Face=en_CA&inav=ca_menu_myacct_accard">Activate a New Card</a></li>
+                      <li class="iNDef"><a id="ca_menu_myacct_spt" title="" href="https://www.americanexpress.com/ca/en/content/support-cardmember.html?page=CM&inav=ca_menu_myacct_spt">Support 24/7</a></li>
+                      <li class="iNDef"><a id="ca_menu_myacct_welcome" title="" href="https://www.americanexpress.com/ca/en/content/membership-benefits/welcome-center.html?inav=ca_menu_myacct_welcome">Welcome Centre</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li><a id="iNav_Cards" title="" href="https://www.americanexpress.com/ca/en/content/all-cards/"><span class="iNavT1LtDoor"></span><span class="iNGblLnk"><span class="icon"></span><span class="iNavLinkLabel">Cards</span></span><span class="iNavT1RtDoor"></span></a><div id="iNav_secPanel2" class="iNavT2NavCont iNav_Cards"><span class="iNavTabInfo">You are under Cards Primary Tab</span><div class="iNavT2Nav">
+                  <div class="iNavCols">
+                    <div class="iNavCategory"><a id="iNCatPersonalCard" title="" href="#" class="iNCat">Personal Cards<span class="iNAcsTxt">Expand / Collapse</span></a></div>
+                    <ul class="iNavTier2Nav">
+                      <li class="iNMb iNCM"><a id="ca_menu_cards_pc_learn_mob" title="" href="https://m.americanexpress.com/ca/en/content/all-cards/?inav=ca_menu_cards_pc_learn_mob">Learn More About Our Cards</a></li>
+                      <li class="iNDef iNCM"><a id="ca_menu_cards_pc_welcome" title="" href="https://www.americanexpress.com/ca/en/content/membership-benefits/welcome-center.html?inav=ca_menu_cards_pc_welcome">Welcome Centre</a></li>
+                      <li class="iNDef iNCM"><a id="ca_menu_cards_pc_manageacct" title="" href="https://www.americanexpress.com/ca/en/content/support-cardmember/customer-services.html?page=CM&inav=ca_menu_cards_pc_manageacct">Manage Your Account</a></li>
+                      <li class="iNNMb iNPM"><a id="ca_menu_cards_pc_viewcrd" title="" href="https://www.americanexpress.com/ca/en/content/all-cards/?inav=ca_menu_cards_pc_viewcrd">View All Cards</a></li>
+                      <li class="iNMb iNPM"><a id="ca_menu_cards_pc_viewcrd_mob" title="" href="https://m.americanexpress.com/ca/en/content/all-cards/?inav=ca_menu_cards_pc_viewcrd_mob">View All Cards</a></li>
+                      <li class="iNNMb"><a id="ca_menu_cards_pc_membexp" title="" href="https://www.americanexpress.com/ca/en/content/the-membership-experience/?inav=ca_menu_cards_pc_membexp">Why American Express?</a></li>
+                      <li class="iNMb"><a id="ca_menu_cards_pc_membexp_mob" title="" href="https://m.americanexpress.com/ca/en/content/the-membership-experience/?inav=ca_menu_cards_pc_membexp_mob">The Membership Experience</a></li>
+                      <li class="iNDef"><a id="ca_menu_cards_pc_addaccount" title="" href="https://www252.americanexpress.com/inga2/can/pers/ia/landing.do?perform=IntlEapp:CAN:en_supp&parent=A00000FMZN&intlink=ca_en_header_cards&inav=ca_menu_cards_pc_addaccount">Add someone to your Account</a></li>
+                      <li class="iNDef"><a id="ca_menu_cards_pc_referafriend " title="" href="https://www.americanexpress.com/canada/en/mgm/mgmerChooseAcard.shtml?inav=ca_menu_cards_pc_referafriend ">Refer a Friend</a></li>
+                    </ul>
+                  </div>
+                  <div class="iNavCols">
+                    <div class="iNavCategory"><a id="iNCatSBCard" title="" href="#" class="iNCat">Small Business Cards<span class="iNAcsTxt">Expand / Collapse</span></a></div>
+                    <ul class="iNavTier2Nav">
+                      <li class="iNDef"><a id="ca_menu_cards_sb_view" title="" href="https://smallbusiness.americanexpress.com/ca/en/compare-american-express-cards.aspx?inav=ca_menu_cards_sb_view">View Business Cards</a></li>
+                      <li class="iNDef"><a id="ca_menu_cards_sb_cardinterest" title="" href="https://smallbusiness.americanexpress.com/ca/en/callback/primary?inav=ca_menu_cards_sb_cardinterest">Interested in a Card?</a></li>
+                      <li class="iNDef"><a id="ca_menu_cards_sb_referafriend " title="" href="https://www.americanexpress.com/canada/en/mgm/mgmerChooseAcard.shtml?inav=ca_menu_cards_sb_referafriend ">Refer a Business Owner</a></li>
+                    </ul>
+                  </div>
+                  <div class="iNavCols">
+                    <div class="iNavCategory"><a id="iNCatCorpCard" title="" href="#" class="iNCat">Corporate Cards<span class="iNAcsTxt">Expand / Collapse</span></a></div>
+                    <ul class="iNavTier2Nav">
+                      <li class="iNDef"><a id="ca_menu_cards_corp_corpcards" title="" href="https://business.americanexpress.com/ca/corporate-cards?inav=ca_menu_cards_corp_corpcards">Corporate Cards</a></li>
+                      <li class="iNDef"><a id="ca_menu_cards_corp_cmpcard" title="" href="https://business.americanexpress.com/ca/compare-corporate-cards?inav=ca_menu_cards_corp_cmpcard">Compare Cards</a></li>
+                      <li class="iNDef"><a id="ca_menu_cards_corp_suppaysol" title="" href="https://business.americanexpress.com/ca/payment-solutions?inav=ca_menu_cards_corp_suppaysol">Supplier Payment Solutions</a></li>
+                    </ul>
+                  </div>
+                  <div class="iNavCols iNavLast">
+                    <div class="iNavCategory"><a id="iNCatGiftCard" title="" href="#" class="iNCat">Gift Cards<span class="iNAcsTxt">Expand / Collapse</span></a></div>
+                    <ul class="iNavTier2Nav">
+                      <li class="iNDef"><a id="ca_menu_cards_giftc_overview" title="" href="http://www.americanexpress.com/canada/en/giftcards/index.shtml?inav=ca_menu_cards_giftc_overview">American Express Gift Cards</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li><a id="iNav_Travel" title="" href="https://global.americanexpress.com/myca/intl/mrpartner/canlac/unauthMrPartner.do?request_type=un_MrPartner&Face=en_CA&searchType=Travel_1"><span class="iNavT1LtDoor"></span><span class="iNGblLnk"><span class="icon"></span><span class="iNavLinkLabel">Travel</span></span><span class="iNavT1RtDoor"></span></a><div id="iNav_secPanel3" class="iNavT2NavCont iNav_Travel"><span class="iNavTabInfo">You are under Travel Primary Tab</span><div class="iNavT2Nav">
+                  <div class="iNavCols">
+                    <div class="iNavCategory"><a id="iNCatPersonalTravel" title="" href="#" class="iNCat">Personal Travel<span class="iNAcsTxt">Expand / Collapse</span></a></div>
+                    <ul class="iNavTier2Nav">
+                      <li class="iNDef"><a id="ca_menu_travel_pers_book" title="" href="https://global.americanexpress.com/myca/intl/mrpartner/canlac/unauthMrPartner.do?request_type=un_MrPartner&Face=en_CA&searchType=Travel_1&inav=ca_menu_travel_pers_book">Book Travel Online</a></li>
+                      <li class="iNDef"><a id="mtsi-ca-book-a-hotel-inav-prod-int" title="" href="https://travel.americanexpress.ca/travel/arc.cfm?tab=r&intlink=mtsi-ca-book-a-hotel-inav-prod-int&inav=mtsi-ca-book-a-hotel-inav-prod-int">Book a Hotel</a></li>
+                      <li class="iNDef"><a id="mtsi-ca-book-a-flight-inav-prod-int" title="" href="https://travel.americanexpress.ca/travel/arc.cfm?tab=f&intlink=mtsi-ca-book-a-flight-inav-prod-int&inav=mtsi-ca-book-a-flight-inav-prod-int">Book a Flight</a></li>
+                      <li class="iNDef"><a id="mtsi-ca-book-a-car-inav-prod-int" title="" href="https://travel.americanexpress.ca/travel/arc.cfm?tab=c&intlink=mtsi-ca-book-a-car-inav-prod-int&inav=mtsi-ca-book-a-car-inav-prod-int">Book a Car</a></li>
+                    </ul>
+                  </div>
+                  <div class="iNavCols">
+                    <div class="iNavCategory"><a id="iNCatBusinessTravel" title="" href="#" class="iNCat">Business Travel<span class="iNAcsTxt">Expand / Collapse</span></a></div>
+                    <ul class="iNavTier2Nav">
+                      <li class="iNDef"><a id="ca_menu_travel_bustravl_sol" title="" href="https://www.amexglobalbusinesstravel.com/ca?inav=ca_menu_travel_bustravl_sol">Global Business Travel Solutions</a></li>
+                    </ul>
+                  </div>
+                  <div class="iNavCols iNavLast">
+                    <div class="iNavCategory"><a id="iNCatOthrTravelServices" title="" href="#" class="iNCat">Other Travel Services<span class="iNAcsTxt">Expand / Collapse</span></a></div>
+                    <ul class="iNavTier2Nav">
+                      <li class="iNDef"><a id="ca_menu_travel_other_chques" title="" href="http://www.americanexpress.com/canada/en/travellerscheques/index.shtml?inav=ca_menu_travel_other_chques">Travellers Cheques</a></li>
+                      <li class="iNDef"><a id="ca_menu_travel_other_travelins" title="" href="https://insurance.americanexpress.ca/travel-insurance/?inav=ca_menu_travel_other_travelins">Travel Insurance</a></li>
+                      <li class="iNDef"><a id="ca_menu_travel_mr_home" title="" href="https://catalogue.membershiprewards.ca/l1Category.mtw?categoryName=ca_travel_1&newSearch=true&inav=ca_menu_travel_mr_home">Membership Rewards</a></li>
+                      <li class="iNDef"><a id="ca_menu_travel_support" title="" href="https://travel.americanexpress.ca/service/static_page.cfm?page=travel_support&inav=ca_menu_travel_support">Travel Support</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li><a id="iNav_Insurance" title="" href="https://insurance.americanexpress.ca/travel-insurance/"><span class="iNavT1LtDoor"></span><span class="iNGblLnk"><span class="icon"></span><span class="iNavLinkLabel">Insurance</span></span><span class="iNavT1RtDoor"></span></a><div id="iNav_secPanel4" class="iNavT2NavCont iNav_Insurance"><span class="iNavTabInfo">You are under Insurance Primary Tab</span><div class="iNavT2Nav">
+                  <div class="iNavCols">
+                    <div class="iNavCategory"><a id="iNCatTravel" title="" href="#" class="iNCat">Travel<span class="iNAcsTxt">Expand / Collapse</span></a></div>
+                    <ul class="iNavTier2Nav">
+                      <li class="iNDef"><a id="ca_menu_ins_travel_ins" title="" href="https://insurance.americanexpress.ca/travel-insurance/?inav=ca_menu_ins_travel_ins">Travel Insurance</a></li>
+                      <li class="iNDef"><a id="ca_menu_ins_accins_air" title="" href="https://insurance.americanexpress.ca/air-trip-insurance/?inav=ca_menu_ins_accins_air">Air Trip Insurance</a></li>
+                    </ul>
+                  </div>
+                  <div class="iNavCols">
+                    <div class="iNavCategory"><a id="iNCatPersonal" title="" href="#" class="iNCat">Personal<span class="iNAcsTxt">Expand / Collapse</span></a></div>
+                    <ul class="iNavTier2Nav">
+                      <li class="iNDef"><a id="ca_menu_ins_pers_id" title="" href="https://insurance.americanexpress.ca/identity-protection/?inav=ca_menu_ins_pers_id">Identity Defence</a></li>
+                      <li class="iNDef"><a id="ca_menu_ins_pers_prot" title="" href="https://insurance.americanexpress.ca/account-protection/?inav=ca_menu_ins_pers_prot">Account Protector</a></li>
+                    </ul>
+                  </div>
+                  <div class="iNavCols iNavLast">
+                    <div class="iNavCategory"><a id="iNCatOther" title="" href="#" class="iNCat">Other<span class="iNAcsTxt">Expand / Collapse</span></a></div>
+                    <ul class="iNavTier2Nav">
+                      <li class="iNDef"><a id="ca_menu_ins_other_all" title="" href="https://insurance.americanexpress.ca?inav=ca_menu_ins_other_all">Insurance Home</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li><a id="iNav_Rewards" title="" href="https://www.americanexpress.com/ca/en/content/membership-benefits-cardmember.html?page=CM"><span class="iNavT1LtDoor"></span><span class="iNGblLnk"><span class="icon"></span><span class="iNavLinkLabel">Rewards</span></span><span class="iNavT1RtDoor"></span></a><div id="iNav_secPanel5" class="iNavT2NavCont iNav_Rewards"><span class="iNavTabInfo">You are under Rewards Primary Tab</span><div class="iNavT2Nav">
+                  <div class="iNavCols">
+                    <div class="iNavCategory"><a id="iNCatMembershipRewards" title="" href="#" class="iNCat">Membership Rewards&#174; Program<span class="iNAcsTxt">Expand / Collapse</span></a></div>
+                    <ul class="iNavTier2Nav">
+                      <li class="iNDef iNPM"><a id="ca_menu_rewards_mr_shop" title="" href="https://catalogue.membershiprewards.ca/index.mtw?language=en_ca&inav=ca_menu_rewards_mr_shop">Shop with your points</a></li>
+                      <li class="iNDef iNCM"><a id="ca_menu_rewards_mr_shop_cm" title="" href="https://global.americanexpress.com/myca/intl/rewardsonline/canlac/rewards.do?request_type=authreg_Rewards&Face=en_CA&DestPage=https://catalogue.membershiprewards.ca/index.mtw?language=en_ca&inav=ca_menu_rewards_mr_shop_cm">Shop with your points</a></li>
+                      <li class="iNDef iNPM"><a id="ca_menu_rewards_mr_latestoffers" title="" href="https://catalogue.membershiprewards.ca/l1Category.mtw?categoryName=ca_latest_offers&newSearch=true&inav=ca_menu_rewards_mr_latestoffers">Latest Membership Rewards offers</a></li>
+                      <li class="iNDef iNCM"><a id="ca_menu_rewards_mr_latestoffers_cm" title="" href="https://global.americanexpress.com/myca/intl/rewardsonline/canlac/rewards.do?request_type=authreg_Rewards&Face=en_CA&DestPage=https://catalogue.membershiprewards.ca/l1Category.mtw?categoryName=ca_latest_offers&newSearch=true&inav=ca_menu_rewards_mr_latestoffers_cm">Latest Membership Rewards offers</a></li>
+                      <li class="iNDef iNPM"><a id="ca_menu_rewards_mr_travel" title="" href="https://catalogue.membershiprewards.ca/l1Category.mtw?categoryName=ca_travel_1&newSearch=true&inav=ca_menu_rewards_mr_travel">Travel with your points</a></li>
+                      <li class="iNDef iNCM"><a id="ca_menu_rewards_mr_travel_cm" title="" href="https://global.americanexpress.com/myca/intl/rewardsonline/canlac/rewards.do?request_type=authreg_Rewards&Face=en_CA&DestPage=https://catalogue.membershiprewards.ca/l1Category.mtw?categoryName=ca_travel_1&newSearch=true&inav=ca_menu_rewards_mr_travel_cm">Travel with your points</a></li>
+                      <li class="iNDef"><a id="ca_menu_rewards_mr_home" title="" href="https://catalogue.membershiprewards.ca/aboutProgram.mtw?inav=ca_menu_rewards_mr_home">About Membership Rewards</a></li>
+                    </ul>
+                  </div>
+                  <div class="iNavCols">
+                    <div class="iNavCategory"><a id="iNCatOthrRewardPgm" title="" href="#" class="iNCat">Other Reward Programs<span class="iNAcsTxt">Expand / Collapse</span></a></div>
+                    <ul class="iNavTier2Nav">
+                      <li class="iNDef iNPM"><a id="ca_menu_rewards_other_aeroplan_pr" title="" href="https://www.americanexpress.com/ca/en/content/aeroplan-cards/?inav=ca_menu_rewards_other_aeroplan_pr">Aeroplan&#174;* </a></li>
+                      <li class="iNDef iNCM"><a id="ca_menu_rewards_other_aeroplan_cm" title="" href="https://www.americanexpress.com/ca/en/content/aeroplan-cards/?inav=ca_menu_rewards_other_aeroplan_cm">Aeroplan&#174;*</a></li>
+                      <li class="iNDef iNPM"><a id="ca_menu_rewards_other_airmiles_pr" title="" href="https://www.americanexpress.com/ca/en/content/airmiles/?inav=ca_menu_rewards_other_airmiles_pr">AIR MILES&#174;*</a></li>
+                      <li class="iNDef iNCM"><a id="ca_menu_rewards_other_airmiles_cm" title="" href="https://www.americanexpress.com/ca/en/content/airmiles/?page=CM&inav=ca_menu_rewards_other_airmiles_cm">AIR MILES&#174;*</a></li>
+                      <li class="iNDef iNPM"><a id="ca_menu_rewards_mr_cashback_pr" title="" href="https://www.americanexpress.com/canada/?inav=ca_menu_rewards_mr_cashback_pr">Cash Back</a></li>
+                      <li class="iNDef iNCM"><a id="ca_menu_rewards_mr_cashback_cm" title="" href="https://www.americanexpress.com/canada/?inav=ca_menu_rewards_mr_cashback_cm">Cash Back</a></li>
+                    </ul>
+                  </div>
+                  <div class="iNavCols">
+                    <div class="iNavCategory"><a id="iNCatGetMoreFromYourCard" title="" href="#" class="iNCat">Get More From Your Card<span class="iNAcsTxt">Expand / Collapse</span></a></div>
+                    <ul class="iNavTier2Nav">
+                      <li class="iNDef"><a id="ca_menu_rewards_front" title="" href="https://www295.americanexpress.com/entertainmentaccess/ca_en/home.do?&inav=ca_menu_rewards_front">Front Of The Line&#174; </a></li>
+                      <li class="iNDef"><a id="ca_menu_rewards_promo_delights" title="" href="https://americanexpressdelights.ca/?l=en&inav=ca_menu_rewards_promo_delights">American Express Delights</a></li>
+                      <li class="iNDef"><a id="ca_menu_rewards_promo_selects" title="" href="http://offers.amexnetwork.com/selects/caen?issuerName=ca_prop&locale=en-us&inav=ca_menu_rewards_promo_selects">American Express Selects</a></li>
+                      <li class="iNDef"><a id="ca_menu_rewards_promo_offersingup" title="" href="https://www316.americanexpress.com/iFormsSecure/un/iforms.do?cuid=emailcapture_en_CA&evtsrc=link&evttype=0&inav=ca_menu_rewards_promo_offersingup">Sign up for email offers</a></li>
+                      <li class="iNDef"><a id="ca_menu_rewards_promo_refer" title="" href="https://www.americanexpress.com/canada/en/mgm/mgmerChooseAcard.shtml?inav=ca_menu_rewards_promo_refer">Refer a Friend</a></li>
+                    </ul>
+                  </div>
+                  <div class="iNavCols iNavLast">
+                    <div id="iNavPZNHd5" class="iNavCategory">Refer a friend</div>
+                    <div class="iNavPZNContentBox">
+                      <div class="iNavPZNContent" id="iNavPZNContent5">
+                        <div class="iNavPZNImg"><img src="https://www.aexp-static.com/nav/ngn/img/referafriend_90x40.gif" title="" alt="" class="defOffer" /></div>
+                        <div class="iNavPZNCnt">Refer a friend and  you could <strong> EARN A REFERRAL BONUS </strong> for each approved referral.<br><a href="https://www.americanexpress.com/canada/en/mgm/mgmerChooseAcard.shtml?linknav=ca-inav-menu-rewards-imagelink-refer-friend-en">Learn More</a></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li><a id="iNav_Business" title="" href="https://business.americanexpress.com/ca"><span class="iNavT1LtDoor"></span><span class="iNGblLnk"><span class="icon"></span><span class="iNavLinkLabel">Business</span></span><span class="iNavT1RtDoor"></span></a><div id="iNav_secPanel6" class="iNavT2NavCont iNav_Business"><span class="iNavTabInfo">You are under Business Primary Tab</span><div class="iNavT2Nav">
+                  <div class="iNavCols">
+                    <div class="iNavCategory"><a id="iNCatMerchants" title="" href="#" class="iNCat">Merchants<span class="iNAcsTxt">Expand / Collapse</span></a></div>
+                    <ul class="iNavTier2Nav">
+                      <li class="iNDef"><a id="ca_menu_business_merch_hub" title="" href="https://www209.americanexpress.com/merchant/services/en_CA/pages/home?inav=ca_menu_business_merch_hub">Merchant Home</a></li>
+                      <li class="iNDef"><a id="ca_menu_business_merch_mngacct" title="" href="https://www209.americanexpress.com/merchant/mainpagedom/authreg_showMainpage.do?ssolang=en_CA&ssobrand=SOMSET&inav=ca_menu_business_merch_mngacct">Manage Merchant Account</a></li>
+                      <li class="iNDef"><a id="ca_menu_business_merch_oms" title="" href="https://www.americanexpress.com/ca/en/content/merchant/contact-us.html?inav=ca_menu_business_merch_oms">Contact Us and FAQs</a></li>
+                      <li class="iNDef"><a id="ca_menu_business_merch_accept" title="" href="https://www.americanexpress.com/ca/en/content/merchant/accept-the-card.html?inav=ca_menu_business_merch_accept">Apply now to Accept the Card</a></li>
+                    </ul>
+                  </div>
+                  <div class="iNavCols">
+                    <div class="iNavCategory"><a id="iNCatCorporations" title="" href="#" class="iNCat">Corporations<span class="iNAcsTxt">Expand / Collapse</span></a></div>
+                    <ul class="iNavTier2Nav">
+                      <li class="iNDef"><a id="ca_menu_business_corp_corpcards" title="" href="https://business.americanexpress.com/ca/corporate-cards?inav=ca_menu_business_corp_corpcards">Corporate Cards</a></li>
+                      <li class="iNDef"><a id="ca_menu_business_corp_cmpcard" title="" href="https://business.americanexpress.com/ca/compare-corporate-cards?inav=ca_menu_business_corp_cmpcard">Compare Cards</a></li>
+                      <li class="iNDef"><a id="ca_menu_business_corp_custcent" title="" href="https://business.americanexpress.com/ca/customer-centre?inav=ca_menu_business_corp_custcent">Customer Centre</a></li>
+                      <li class="iNDef"><a id="ca_menu_business_corp_globalbustrv" title="" href="https://www.amexglobalbusinesstravel.com/ca?inav=ca_menu_business_corp_globalbustrv">Global Business Travel Solutions</a></li>
+                      <li class="iNDef"><a id="ca_menu_business_corp_globalbustrv_events" title="" href="https://www.amexglobalbusinesstravel.com/ca/meetings-and-events/?inav=ca_menu_business_corp_globalbustrv_events">Meetings & Events</a></li>
+                    </ul>
+                  </div>
+                  <div class="iNavCols">
+                    <div class="iNavCategory"><a id="iNCatSmallBus" title="" href="#" class="iNCat">Small Business<span class="iNAcsTxt">Expand / Collapse</span></a></div>
+                    <ul class="iNavTier2Nav">
+                      <li class="iNDef iNPM"><a id="ca_menu_business_sb_sol_pr" title="" href="https://smallbusiness.americanexpress.com/ca/en/carddetails?inav=ca_menu_business_sb_sol_pr">Small Business Solutions</a></li>
+                      <li class="iNDef iNPM"><a id="ca_menu_business_sb_suggcard_pr" title="" href="https://smallbusiness.americanexpress.com/ca/en/card-selector-wizard.aspx?inav=ca_menu_business_sb_suggcard_pr">Let Us Suggest a Card</a></li>
+                      <li class="iNDef iNPM"><a id="ca_menu_business_sb_compcards_pr" title="" href="https://smallbusiness.americanexpress.com/ca/en/compare-american-express-cards.aspx?inav=ca_menu_business_sb_compcards_pr">Compare Cards</a></li>
+                      <li class="iNDef iNPM"><a id="ca_menu_business_sb_viewall_pr" title="" href="https://smallbusiness.americanexpress.com/ca/en/carddetails?inav=ca_menu_business_sb_viewall_pr">View All Cards</a></li>
+                      <li class="iNDef iNPM"><a id="ca_menu_business_sb_bigideas_pr" title="" href="https://smallbusiness.americanexpress.com/ca/en/big-ideas-for-small-business?inav=ca_menu_business_sb_bigideas_pr">Big Ideas for Small Business</a></li>
+                      <li class="iNDef iNCM"><a id="ca_menu_business_sbs_expl_cm" title="" href="https://smallbusiness.americanexpress.com/ca/en/carddetails?inav=ca_menu_business_sbs_expl_cm">Explore Card Benefits</a></li>
+                      <li class="iNDef iNCM"><a id="ca_menu_business_sbs_getsup_cm" title="" href="https://www252.americanexpress.com/inga2/can/pers/ia/landing.do?perform=IntlEapp:CAN:en_supp&parent=A00000FMZN&intlink=ca_en_header_business&inav=ca_menu_business_sbs_getsup_cm">Get a Supplementary Card</a></li>
+                      <li class="iNDef iNCM"><a id="ca_menu_business_sbs_signup_cm" title="" href="https://www316.americanexpress.com/iFormsSecure/un/iforms.do?cuid=emailcapture_en_CA&evtsrc=link&evttype=0&inav=ca_menu_business_sbs_signup_cm">Sign up for email offers</a></li>
+                      <li class="iNDef iNCM"><a id="ca_menu_business_sbs_refer_cm" title="" href="https://www.americanexpress.com/canada/en/mgm/mgmerChooseAcard.shtml?inav=ca_menu_business_sbs_refer_cm">Refer a Friend</a></li>
+                    </ul>
+                  </div>
+                  <div class="iNavCols iNavLast">
+                    <div class="iNavCategory"><a id=" iNCatNetwork" title="" href="#&inav= iNCatNetwork" class="iNCat">Global Network<span class="iNAcsTxt">Expandir / Colapsar</span></a></div>
+                    <ul class="iNavTier2Nav">
+                      <li class="iNDef"><a id="ca_menu_business_network_home" title="" href="https://network.americanexpress.com/en/globalnetwork/default/?ref=prop&inav=ca_menu_business_network_home">Home</a></li>
+                      <li class="iNDef"><a id="ca_menu_business_network_issuers" title="" href="https://network.americanexpress.com/en/globalnetwork/issuers/?ref=prop&inav=ca_menu_business_network_issuers">Issuers</a></li>
+                      <li class="iNDef"><a id="ca_menu_business_network_acquirers" title="" href="https://network.americanexpress.com/en/globalnetwork/acquirers/?ref=prop&inav=ca_menu_business_network_acquirers">Acquirers</a></li>
+                      <li class="iNDef"><a id="ca_menu_business_network_vendors" title="" href="https://network.americanexpress.com/en/globalnetwork/providers/?ref=prop&inav=ca_menu_business_network_vendors">Service Providers</a></li>
+                      <li class="iNDef"><a id="ca_menu_business_network_developers" title="" href="https://network.americanexpress.com/en/globalnetwork/developers/?ref=prop&inav=ca_menu_business_network_developers">Developers</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div id="iNavUtilitySection">
+        <div id="iNavUtilityArea">
+          <div id="iNavUtilityLinks">
+            <ul>
+              <li class="iNavFirstItem"><span id="iNavUtilCountryFlag"></span><span id="iNavUtilCountryName">Canada</span><a id="ca_utility_choosecountry" title="" href="https://www.americanexpress.com/change-country/?inav=ca_utility_choosecountry" class="iNavChangeCountry">(Change Country</a></li>
+              <li><a id="ca_utility_chngelanguage" title="" href="https://www.americanexpress.com/canada/fr/?inav=ca_utility_chngelanguage">Fran&#231;ais)</a></li>
+              <li><a id="ca_utility_contact" title="" href="https://www.americanexpress.com/ca/en/content/support-cardmember/contact-us.html?page=CM&inav=ca_utility_contact">Contact Us</a></li>
+              <li><a id="iNUtilMSearch" title="" href="http://searchcaen.americanexpress.com/amex/?inav=iNUtilMSearch">Search</a></li>
+            </ul>
+          </div>
+          <div id="iNavLogin"><span class="iNavLoginLtDoor"></span><a id="ca_utility_login" title="" href="https://global.americanexpress.com/myca/logon/canlac/action/LogonHandler?request_type=LogonHandler&Face=en_CA&inav=ca_utility_login" class="iNavLinkLogin">Log In</a><noscript><a id="ca_utility_logout" title="Logout" href="https://global.americanexpress.com/myca/logon/canlac/action/LogLogoffHandler?request_type=LogLogoffHandler&Face=en_CA&inav=ca_utility_logout" class="iNavLinkLogout">Logout</a></noscript><span class="iNavLoginRtDoor"></span></div>
+        </div>
+        <div id="iNavSearch">
+          <div class="iNavSearchBox" id="iNavSearchBox">
+            <div class="iNavSearchLtDoor"></div>
+            <div class="iNavSearchCenter">
+              <form name="Need help?" id="iNavSearchForm" method="get" action="https://www.americanexpress.com/ca/en/content/search/?skey=platinum" enctype="application/x-www-form-urlencoded">
+                <fieldset>
+                  <legend></legend><label for="iNavSrchBox">Search</label><input type="text" id="iNavSrchBox" name="q" value="Need help?" title="Search" /><button title="Search" value="" id="iNavSrchBtn" type="submit">Search</button></fieldset>
+              </form>
+            </div>
+            <div class="iNavSearchRtDoor"></div>
+          </div>
+        </div>
+      </div>
+      <div id="iNMbUtilLinks">
+        <ul>
+          <li><a id="iNUtlFaq" title="" href="https://www.americanexpress.com/ca/en/content/search/?inav=iNUtlFaq_ca"><span class="iNIco"></span><span class="iNLbl">FAQ</span></a></li>
+          <li><a id="iNUtlContact" title="" href="https://global.americanexpress.com/myca/intl/mobl/canlac/static.do?Face=en_CA&newHelp=true&page=un_helpNewURI&inav=iNUtlContact_ca"><span class="iNIco"></span><span class="iNLbl">Contact Us</span></a></li>
+          <li><a id="iNUtlLang" title="" href="https://www.americanexpress.com/canada/fr/?inav=iNUtlLang_ca"><span class="iNIco"></span><span class="iNLbl">Change Language (Francais)</span></a></li>
+          <li><a id="iNUtlChCountry" title="" href="https://www.americanexpress.com/change-country/?inav=iNUtlChCountry_ca"><span class="iNIco"></span><span class="iNLbl">Change Country</span></a></li>
+          <li><a id="iNUtlLogLnk" title="" href="https://global.americanexpress.com/myca/logon/canlac/action/LogonHandler?request_type=LogonHandler&Face=en_CA&inav=iNUtlLogLnk_ca"><span class="iNIco"></span><span class="iNLbl">Login</span></a></li>
+        </ul>
+      </div><a id="iNMenuEnd" class="iNAcsTxt" title="" href="#">Close Menu</a></div>
+  </div>
+  <div class="iNavShadow"></div>
+  <div id="c-main-content"></div>
+</div><script type="text/javascript" Id="iNavConfigurator">
+	// <![CDATA[
+		var iNavConfig = [['true'], ['e3','true', 'https://global.americanexpress.com/myca/logon/canlac/action/LogLogoffHandler?request_type=LogLogoffHandler&Face=en_CA&inav=ca_utility_logout',"Logout","Logout","Need help?"]]; var s_TopNav ="CA|en|NGN|H|Generic";if(NAV.RWD.body.className.match(/AXP_HybridApp/i)){ document.getElementById('iNMblLogo').onclick = function(){ return false; }}  
+	// ]]>
+	</script>
+<!--End File: CA_en_NGN_H_Generic.html-->	
+
+        </div>
+    <!-- Assumption is that it comes with Container wrapper div -->
+    <!-- Insert amex logo gif file here if it is not part of the above header-->
+    <!--==[END: HEADER]=========================================================================================-->
+    <div id="wrapper">
+        <!--start: content toolbar-->
+        <div id="h-content-toolbar" class="clearfix" style="position: relative;">
+            <div id="h-breadcrumb">
+                <!--
+	You are here&nbsp;:&nbsp;
+	<a href="#" title="Personal">Personal</a>&nbsp;>&nbsp;
+	<a href="#" title="Membership benefits">Membership benefits</a>&nbsp;>&nbsp;
+	<a href="#" title="Rewards">Rewards</a>&nbsp;>&nbsp;
+	<em>Moneyback</em>
+	-->
+            </div>
+            <div id="h-page-tools">
+                        <!-- THIS Customer Home PAGE IS MONITORED IN THE KEYNOTE. PLEASE DO NOT DELETE THIS COMMENTED TEXT-->
+<a id="pageprinter" href="javascript:PrintHelper.print();" title="Print this page">Print this page</a>
+            </div>
+        </div>
+        <!--end: content toolbar-->
+        <!--start: #nav-left-->
+        <div id="nav-left" class="clearfix">
+<div class="iNav_LeftNav">
+<div id="L4_AboutAmericanExpress" class="iNav_Level4">
+<!-- <h6 id="AboutAmericanExpress" class="iNav_LeftNav_Header">
+<a href="index.php" class="iNav_LeftNav_Header_Item">Media Room</a>
+</h6> -->
+<div id="L5_AboutAmericanExpress" class="iNav_Level5_Item">
+
+
+
+	<a href="https://www.americanexpress.com/ca/en/content/about-american-express.html?inav=ca_sitefooter_aboutamex" target="_self" class="iNav_Level5_Item_Content">About American Express</a>
+
+
+
+
+
+
+	<a href="https://www.americanexpress.com/ca/en/content/corporate-and-social-responsibility.html" target="_self" class="iNav_Level5_Item_Content">Corporate & social responsibility</a>
+
+
+
+
+
+<a href="https://americanexpress.mediaroom.com/news-releases" target="_self" class="iNav_Level5_Item_Content" style="color: rgb(31, 94, 139);background: url(https://www.aexp-static.com/nav/ngn/img/inav_k_arr.gif) 0% 0% no-repeat transparent;">News Releases</a>
+
+
+</div>
+</div>
+
+
+</div>
+<script type="text/javascript">//createLeftNav();</script>
+
+        </div>
+        <!--end: nav-left-->
+        <!--==[START: CONTENT]======================================================================================-->
+        <!--start: content-->
+        <!--start: content-->
+		<div id="content" class="clearfix">		
+			<!--start: column1-of-2-->
+			<div id="column-1of2" style="width:100%;">				
+						<div id="straplines">
+						<h1>
+							News Releases						</h1>
+						</div>
+				<div class="wd_featureboxes_top wd_featureboxes-horizontal fr-view">
+<div id="wd_featurebox-standard_3513" class="wd_featurebox_container wd_featurebox-standard"><div class="wd_featurebox_title"></div><div class="wd_featurebox"><p><em>All press releases and other information listed below were, to the best of American Express knowledge, timely and accurate when issued. However, the passage of time can render information stale, and you should not rely on the continued accuracy of any such material beyond the date of issuance. American Express has no responsibility to update any information contained in any such material. All viewers should carefully check the dates of issuance of the material contained in the American Express site.</em></p>
+</div></div></div>
+<div id="wd_printable_content" class="fr-view">
+<div class="wd_newsfeed_releases-detail">
+<div class="wd_title wd_language_left">ACME to sponsor NASCAR</div>
+
+
+
+
+
+			
+		
+
+			
+		
+
+<style type="text/css">
+
+					p.prnews_p{
+						margin: 0;
+					}
+				</style>
+
+<div class="wd_body wd_news_body fr-view" wd_resize="formatNews" wd_print_url="https://americanexpress.mediaroom.com/news-releases?item=1884&printable=1"><p>NASCAR announced today that it would be picking up the sponsorship of the number 12 car of Jason Keller.</p>
+<p>Blah, blah, blah, blah, blah</p></div>
+
+
+
+
+ 
+				
+			
+
+<!-- ITEMDATE: 2004-07-08 13:42:27 EDT -->
+
+</div>
+</div><br clear="all">			</div>
+			<!--end: column-1of2-->
+		  	<!-- INSERT Back to Top Link -->
+            <a class="pageTopLink" href="#pageTop" title="Back to top">Back to top</a>
+		   <!--start: column2-of-2-->
+						<!--end: column2-of-2-->
+			<!-- INSERT Back to Top Link -->
+             <a class="pageTopLink" href="#pageTop" title="Back to top">Back to top</a>
+		</div>
+		<!--end: content-->
+        <!--==[END: CONTENT]========================================================================================-->
+    </div>
+    <!--end:wrapper-->
+    <!--==[START: FOOTER]======================================================================================-->
+        <div id="iNav_footer_container">
+             <!--Created by CMAX:iCM 08-04-2015 03:06:37 File: CA_en_NGN_F_Generic.html DO NOT MODIFY-->
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<noscript>
+	<link media="all" type="text/css" href="https://www.aexp-static.com/nav/ngn/css/inav_responsive_intl.css" rel="stylesheet" />
+</noscript>
+	<!--[if lt IE 7]><div id="iNavNGI_FooterMain" class="ie ie6 ca-en"><![endif]-->
+	<!--[if IE 7]><div id="iNavNGI_FooterMain" class="ie ie7 ca-en"><![endif]-->
+	<!--[if IE 8]><div id="iNavNGI_FooterMain" class="ie ie8 ca-en"><![endif]-->
+	<!--[if IE 9]><div id="iNavNGI_FooterMain" class="ie ie9 ca-en"><![endif]-->
+	<!--[if IE 10]><div id="iNavNGI_FooterMain" class="ie ie10 ca-en"><![endif]-->
+	<!--[if !IE]>--><div id="iNavNGI_FooterMain" class="ca-en"><!--<![endif]-->
+	<div id="iNavNGI_FooterWrap">
+  <div id="iNavNGI_FooterCont">
+    <div id="iNMblFootUtil">
+      <div id="iNMblUtilCont"><input title="" value="Contact Us" id="iNFootCntBtn" type="button" data-location="https://global.americanexpress.com/myca/intl/mobl/canlac/static.do?Face=en_CA&newHelp=true&page=un_helpNewURI&inav=iNFootCntBtn_ca" /><input title="" value="Log In" id="iNFootLgBtn" type="button" data-location="https://global.americanexpress.com/myca/logon/canlac/action/LogonHandler?request_type=LogonHandler&Face=en_CA&inav=iNFootLgBtn_ca" /></div>
+      <div id="iNMblSocial"><ul id="iNavSocial" ><li class="iNDef iNSM" id="gNFtSM1" ><a id="iNavIcoFaceBook" href="http://www.facebook.com/#!/AmericanExpressCanada" title="Facebook - Link will open in a new window" data-window="new" data-omn-click-fn="omn_rmaction" data-omn-click-args="US:Amex:Nav,click>FaceBook,e" data-omn-once="Yes" class="iNWin iNOmn"><img src="https://www.aexp-static.com/nav/ngn/img/clear.gif" alt="Facebook - Link will open in a new window" title="Facebook - Link will open in a new window" class="iNavIcoFaceBook" /></a></li><li class="iNDef iNSM iNavLast" id="gNFtSM2" ><a id="iNavIcoMobl" href=" https://global.americanexpress.com/myca/intl/mobl/canlac/static.do?Face=en_CA&page=un_indexURI" title="" data-window="new" data-omn-click-fn="omn_rmaction" data-omn-click-args="#" data-omn-once="Yes" class="iNWin iNOmn"><img src="https://www.aexp-static.com/nav/ngn/img/clear.gif" alt="#" title="" class="iNavIcoMobl" /></a></li></ul></div>
+    </div>
+    <div id="iNavNGI_Footer">
+      <div class="iNavFootSep"></div>
+      <div class="iNavCols">
+        <div class="iNavContent"><span class="iNavFootHeader">American Express Cards</span><ul><li class="iNNMb" id="gNFtLnk1_1" ><a id="ca_sitefooter_personalcrds" href="https://www.americanexpress.com/ca/en/content/all-cards/?inav=ca_sitefooter_personalcrds" title="">Personal Cards</a></li><li class="iNDef" id="gNFtLnk1_2" ><a id="ca_sitefooter_creditcards" href="https://www.americanexpress.com/ca/en/content/credit-cards/?inav=ca_sitefooter_creditcards" title="">Credit Cards</a></li><li class="iNNMb" id="gNFtLnk1_3" ><a id="ca_sitefooter_sbccrds" href="https://smallbusiness.americanexpress.com/ca/en/carddetails?inav=ca_sitefooter_sbccrds" title="">Small Business Cards</a></li><li class="iNNMb" id="gNFtLnk1_4" ><a id="ca_sitefooter_corpcard" href="https://business.americanexpress.com/ca?inav=ca_sitefooter_corpcard" title="">Corporate Cards</a></li><li class="iNNMb iNavLast" id="gNFtLnk1_5" ><a id="ca_sitefooter_giftcards" href="http://www.americanexpress.com/canada/en/giftcards/index.shtml?inav=ca_sitefooter_giftcards" title="">Gift Cards</a></li></ul>
+        </div>
+      </div>
+      <div class="iNavFootSep"></div>
+      <div class="iNavCols">
+        <div class="iNavContent"><span class="iNavFootHeader">More Products & Services</span><ul><li class="iNNMb" id="gNFtLnk2_1" ><a id="ca_sitefooter_mrprogg" href="https://global.americanexpress.com/myca/intl/rewards/canlac/action?request_type=un_Rewards&Face=en_CA&inav=ca_sitefooter_mrprogg" title="">Membership Rewards&#174; Program</a></li><li class="iNNMb" id="gNFtLnk2_2" ><a id="ca_sitefooter_insurance" href="https://insurance.americanexpress.ca" title="">Insurance</a></li><li class="iNNMb" id="gNFtLnk2_3" ><a id="ca_sitefooter_trvsrv" href="https://global.americanexpress.com/myca/intl/travel/canlac/action?request_type=un_travel&Face=en_CA&pname=MTS&page=PR&inav=ca_sitefooter_trvsrv" title="">Travel Services</a></li><li class="iNNMb" id="gNFtLnk2_4" ><a id="ca_sitefooter_merchant" href="https://www209.americanexpress.com/merchant/services/en_CA/pages/home?inav=ca_sitefooter_merchant" title="">Merchant Services</a></li><li class="iNNMb" id="gNFtLnk2_5" ><a id="ca_sitefooter_referafriend" href="https://www.americanexpress.com/canada/en/mgm/mgmerChooseAcard.shtml?inav=ca_sitefooter_referafriend" title="">Refer a Friend</a></li><li class="iNNMb iNavLast" id="gNFtLnk2_6" ><a id="ca_en_footer_addaccount" href="https://www252.americanexpress.com/inga2/can/pers/ia/landing.do?perform=IntlEapp:CAN:en_supp&parent=A00000FMZN&intlink=ca_en_footer_addaccount&inav=ca_en_footer_addaccount" title="">Add someone to your Account</a></li></ul>
+        </div>
+      </div>
+      <div class="iNavFootSep"></div>
+      <div class="iNavCols">
+        <div class="iNavContent"><span class="iNavFootHeader">Important Links</span><ul><li class="iNNMb" id="gNFtLnk3_1" ><a id="ca_sitefooter_from&document" href="https://www.americanexpress.com/canada/en/disclosure_form/disclosures.shtml?inav=ca_sitefooter_from&document" title="">Form & Document Centre</a></li><li class="iNNMb" id="gNFtLnk3_2" ><a id="ca_sitefooter_onlineserv" href="https://www.americanexpress.com/ca/en/content/support-cardmember/online-services.html?inav=ca_sitefooter_onlineserv" title="">Online Services</a></li><li class="iNNMb" id="gNFtLnk3_3" ><a id="ca_sitefooter_globalassist" href="https://www.americanexpress.com/ca/en/content/support/get-help.html?page=PR&inav=ca_sitefooter_globalassist" title="">Global Assist</a></li><li class="iNNMb" id="gNFtLnk3_4" ><a id="ca_sitefooter_safeSecure" href="https://www.americanexpress.com/ca/en/content/support-cardmember/safe-and-secure.html?page=CM&inav=ca_sitefooter_safeSecure" title="">Safe & Secure</a></li><li class="iNNMb" id="gNFtLnk3_5" ><a id="ca_sitefooter_faqs" href="http://americanexpress-en-ca.custhelp.com/cgi-bin/americanexpress_en_ca.cfg/php/enduser/ps_landing_page.php?page=PR&inav=ca_sitefooter_faqs" title="">Frequently Asked Questions</a></li><li class="iNNMb" id="gNFtLnk3_6" ><a id="ca_sitefooter_move" href="http://www.americanexpress.com/global-card-transfers/?page=CM&lang=en&market=canada&inav=ca_sitefooter_move" title="">Moving Abroad?</a></li><li class="iNNMb iNavLast" id="gNFtLnk3_7" ><a id="ca_adChoices" href="https://youradchoices.ca/understanding-online-advertising" title="" data-window="new" data-omn-click-fn="omn_rmaction" data-omn-click-args="CA_en:Amex:Nav,click>AdChoices,e" data-omn-once="Yes" class="iNWin iNOmn">AdChoices</a></li></ul>
+        </div>
+      </div>
+      <div class="iNavFootSep"></div>
+      <div class="iNavCols">
+        <div class="iNavContent"><span class="iNavFootHeader">Company Information</span><ul><li class="iNNMb" id="gNFtLnk4_1" ><a id="ca_sitefooter_aboutamex" href="https://www.americanexpress.com/ca/en/content/about-american-express.html?inav=ca_sitefooter_aboutamex" title="">About American Express</a></li><li class="iNNMb" id="gNFtLnk4_2" ><a id="ca_sitefooter_careers" href="https://careers.americanexpress.com/?inav=ca_sitefooter_careers" title="">Careers</a></li><li class="iNNMb" id="gNFtLnk4_3" ><a id="ca_sitefooter_contact" href="https://www.americanexpress.com/ca/en/content/support-cardmember/contact-us.html?page=CM&inav=ca_sitefooter_contact" title="">Contact Us</a></li><li class="iNNMb" id="gNFtLnk4_4" ><a id="ca_sitefooter_signup" href="https://www316.americanexpress.com/iFormsSecure/un/iforms.do?cuid=emailcapture_en_CA&evtsrc=link&evttype=0&inav=ca_sitefooter_signup" title="">Sign up for email offers</a></li><li class="iNNMb iNavLast" id="gNFtLnk4_5" ><a id="ca_legalfooter_tappedin" href="http://amextappedin.ca/?inav=ca_legalfooter_tappedin" title="">Tapped In</a></li><li id="iNavSocialNetID" class="iNavSocialNet"><a id="iNavIcoFaceBook" href="http://www.facebook.com/#!/AmericanExpressCanada" title="Facebook - Link will open in a new window" data-window="new" data-omn-click-fn="omn_rmaction" data-omn-click-args="US:Amex:Nav,click>FaceBook,e" data-omn-once="Yes" class="iNWin iNOmn"><img src="https://www.aexp-static.com/nav/ngn/img/clear.gif" alt="Facebook - Link will open in a new window" title="Facebook - Link will open in a new window" class="iNavIcoFaceBook" /></a><a id="iNavIcoMobl" href=" https://global.americanexpress.com/myca/intl/mobl/canlac/static.do?Face=en_CA&page=un_indexURI" title="" data-window="new" data-omn-click-fn="omn_rmaction" data-omn-click-args="#" data-omn-once="Yes" class="iNWin iNOmn"><img src="https://www.aexp-static.com/nav/ngn/img/clear.gif" alt="#" title="" class="iNavIcoMobl" /></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="iNavFootSep"></div>
+    </div>
+    <div id="copyrightInfo">
+      <ul><li class="iNMb" id="gNFtCP1" ><a id="ca_sitefooter_aboutamex_mob" href="https://www.americanexpress.com/ca/en/content/about-american-express.html?inav=ca_sitefooter_aboutamex_mob" title="">About American Express</a></li><li class="iNDef" id="gNFtCP2" ><a id="ca_legalfooter_trademarks" href="https://www.americanexpress.com/ca/en/content/trademarks.html?inav=ca_legalfooter_trademarks" title="">Trademarks</a></li><li class="iNDef" id="gNFtCP3" ><a id="ca_legalfooter_terms" href="https://www.americanexpress.com/ca/en/content/online-terms-and-conditions.html?inav=ca_legalfooter_terms" title="">Terms & Conditions of Use</a></li><li class="iNDef" id="gNFtCP4" ><a id="ca_legalfooter_privacy" href="https://www.americanexpress.com/ca/en/content/privacy-statement.html?inav=ca_legalfooter_privacy" title="">Updated Online Privacy Statement (12/2013)</a></li><li class="iNDef" id="gNFtCP5" ><a id="ca_legalfooter_complaints" href="https://www209.americanexpress.com/merchant/services/en_CA/complaint?inav=ca_legalfooter_complaints" title="">Complaint Handling</a></li><li class="iNDef" id="gNFtCP6" ><a id="ca_legalfooter_codes" href="https://www.americanexpress.com/ca/en/content/support-cardmember/Ombudsman/CodesEN.html?inav=ca_legalfooter_codes" title="">Codes of Conduct & Commitments</a></li><li class="iNDef" id="gNFtCP7" ><a id="ca_legalfooter_prime" href="https://www.americanexpress.com/ca/en/content/amex-bank-canada-prime-rate.html?inav=ca_legalfooter_prime" title="">Amex Bank of Canada Prime Rate</a></li><li class="iNDef" id="gNFtCP8" ><a id="ca_legalfooter_deposit" href="https://www.americanexpress.com/ca/en/content/amex-bank/deposit-register.html?inav=ca_legalfooter_deposit" title="">Amex Bank of Canada Deposit Register and CDIC</a></li><li class="iNDef" id="gNFtCP9" ><a id="ca_legalfooter_alerts" href="https://www.americanexpress.com/ca/en/content/security-alerts.html?inav=ca_legalfooter_alerts" title="">Security Alerts</a></li><li class="iNNMb" id="gNFtCP10" ><a id="en_sitefooter_AccessibilityPolicy" href="https://www.americanexpress.com/ca/en/content/accessibility-policy.html?inav=en_sitefooter_AccessibilityPolicy" title="Accessibility Policy">Accessibility Policy</a></li><li class="iNNMb iNavLast" id="gNFtCP11" ><a id="en_sitefooter_AccessibilityPlan" href="https://www.americanexpress.com/ca/en/content/accessibility-plan.html?inav=en_sitefooter_AccessibilityPlan" title="Accessibility Plan">Accessibility Plan</a></li></ul><p class="iNavCopy_Amex">Amex Bank of Canada, P.O. Box 3204, Station F, Toronto, ON M1W 3W7<br/>Copyright &copy; 2015 <a href="https://www.americanexpress.com/canada/" title="">American Express Company</a></p></div>
+  </div>
+  <div id="iNavObjects"></div>
+  <div id="iNavScripts"></div>
+</div>
+</div>
+<script id="iNCmnJS" src="https://www.aexp-static.com/nav/ngn/js/commonFunctionsResponsive_Intl.js" type="text/javascript"></script>
+<!--End File: CA_en_NGN_F_Generic.html-->
+
+         </div>
+    <!--==[END: FOOTER]======================================================================================-->
+
+<!-- begin spin_special_output(body_end) -->
+<script wd_script_id="piwik_tracking_code"></script>
+<!-- Piwik Tracking Code -->
+<script type="text/javascript">
+  var _paq = _paq || [];
+
+  _paq.push(["setCustomVariable", 1, "Content Type", "News Releases Feed", "page"]);
+
+  _paq.push(["setCustomVariable", 3, "Navigation Page", "News Releases", "page"]);
+
+  _paq.push(["trackPageView"]);
+  _paq.push(["enableLinkTracking"]);
+  (function() {
+    var u="//stats.drivetheweb.com/";
+    _paq.push(["setTrackerUrl", u+"piwik.php"]);
+    _paq.push(["setSiteId", 2974]);
+    var d=document, g=d.createElement("script"), s=d.getElementsByTagName("script")[0];
+    g.type="text/javascript"; g.async=true; g.defer=true; g.src=u+"piwik.js"; s.parentNode.insertBefore(g,s);
+  })();
+</script>
+<noscript>
+	<img src="https://stats.drivetheweb.com/piwik.php?idsite=2974&rec=1" style="border:0" alt="" />
+</noscript>
+<!-- End Piwik Tracking Code -->
+		
+<!-- end spin_special_output(body_end) -->
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a669601438c969b2',t:'MTc5NjcwNzc5Nw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a669601438c969b2',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<!-- start: CWC - Part of Common Framwork -->
+    <!--start: global JS includes -->
+      <script type="text/javascript" src="https://web.aexp-static.com/ca/en/content/sharedjs/global-include.js">&nbsp;</script>
+       <!--[if lte IE 6]>
+	<script type="text/javascript" src="https://web.aexp-static.com/ca/en/content/sharedjs/global-include-ie6.js">&nbsp;</script>
+          <![endif]-->
+<!--end: global JS includes -->
+<!--start: template-specific JS includes -->
+<script type="text/javascript" src="https://web.aexp-static.com/ca/en/content/sharedjs/include-template-m.js">&nbsp;</script>
+<!--end: template-specific JS includes -->
+<!-- end: CWC - Part of Common Framwork -->
+	
+	</html>

@@ -1,0 +1,196 @@
+{
+  "acquisition_elapsed_ms": 106843,
+  "candidate_count": 0,
+  "end": "2026-10-21",
+  "mode": "monitor-capture",
+  "note": "Candidate coverage only. Review against source text and normalize stable event identities before official feed import.",
+  "securities": [
+    {
+      "attempt_counts": {
+        "OK": 6,
+        "ROBOTS_DISALLOWED": 2
+      },
+      "attempts": [
+        {
+          "detail": "",
+          "elapsed_ms": 4343,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 1,
+          "source_type": "REGULATOR",
+          "step": "sec_submissions",
+          "url": "https://data.sec.gov/submissions/CIK0000070858.json"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 1719,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 2,
+          "source_type": "REGULATOR",
+          "step": "sec_filing_index",
+          "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000494/index.json"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 1124,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 3,
+          "source_type": "REGULATOR",
+          "step": "sec_exhibit_document",
+          "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000494/exhibit991october212026new.htm"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 1695,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 4,
+          "source_type": "REGULATOR",
+          "step": "sec_exhibit_document",
+          "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000494/bac-20261021.htm"
+        },
+        {
+          "detail": "robots.txt returned 200 with a page, not a policy; not assuming permission",
+          "elapsed_ms": 851,
+          "from_cache": false,
+          "http_status": null,
+          "outcome": "ROBOTS_DISALLOWED",
+          "route_version": "independent-us-discovery",
+          "seq": 5,
+          "source_type": "ISSUER",
+          "step": "official_ir_home",
+          "url": "https://investor.bankofamerica.com/regulatory-and-other-filings/current-reports"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 2167,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 6,
+          "source_type": "EXCHANGE",
+          "step": "research_confirm_issuer_origin",
+          "url": "https://www.nyse.com/quote/XNYS:BAC"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 3709,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 7,
+          "source_type": "REGULATOR",
+          "step": "research_confirm_issuer_origin_from_filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000157/bac-20251231.htm"
+        },
+        {
+          "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+          "elapsed_ms": 49913,
+          "from_cache": false,
+          "http_status": null,
+          "outcome": "ROBOTS_DISALLOWED",
+          "route_version": "independent-us-discovery",
+          "seq": 8,
+          "source_type": "VENDOR",
+          "step": "search_publisher_archive",
+          "url": "https://www.nasdaq.com/market-activity/stocks/bac/press-releases"
+        }
+      ],
+      "candidates": [],
+      "documents_available": 2,
+      "ir": {
+        "archive_pages": [],
+        "archive_stop": "page_unavailable",
+        "complete": false,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "home_unavailable",
+        "unavailable_page": "https://investor.bankofamerica.com/regulatory-and-other-filings/current-reports",
+        "unavailable_reason": "robots: robots.txt returned 200 with a page, not a policy; not assuming permission"
+      },
+      "research_agent": {
+        "actions": 4,
+        "actions_by_type": {
+          "navigate": 2,
+          "read": 2
+        },
+        "added_candidates": 0,
+        "audit_head": "683d87cdda1ab842f9a81d59ea9af9eed6f6081e7a1fad8901f20957da24a18f",
+        "authority": "research_only",
+        "case_id": "cfbdecc9aeb69515f933533349bd48aca80c5234d45913365c26b79b32d72d73",
+        "continuation": {
+          "blocked_hosts": [
+            "investor.bankofamerica.com",
+            "www.nasdaq.com"
+          ],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 0,
+        "model_selections": 0,
+        "planner_calls": 0,
+        "planner_reported_tokens": {},
+        "remaining_evidence_need": null,
+        "rounds": 1,
+        "stop": "time_budget"
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "70858",
+        "complete": false,
+        "filings_attempted": 1,
+        "identity_sha256": "c3089c675af50d31aab16ac818aac4d00b8cb2b7ed2a7e40dead17696504a170",
+        "identity_source": "registered_cohort",
+        "matching_filings": 1,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2025-12-08",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 2,
+          "filing_indexes_read": 1,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "source_confirmation": {
+        "checks": [
+          {
+            "confirmed_origins": {},
+            "outcome": "issuer_origin_unconfirmed",
+            "sha256": "dac384316b464ef40dc7c3d4b20bf8b5587519a54f6946f8b2a8ace80adac5c1",
+            "url": "https://www.nyse.com/quote/XNYS:BAC"
+          },
+          {
+            "confirmed_origins": {},
+            "outcome": "issuer_origin_unconfirmed",
+            "sha256": "18cb8329a3fc301d4ef170b10f618e6ebaad5cf02517e470ad2c8cfc5c8479eb",
+            "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000157/bac-20251231.htm"
+          }
+        ],
+        "unresolved_leads": []
+      },
+      "ticker": "BAC"
+    }
+  ],
+  "start": "2026-10-21"
+}

@@ -1,0 +1,266 @@
+{
+  "acquisition_elapsed_ms": 90590,
+  "candidate_count": 1,
+  "end": "2026-09-08",
+  "mode": "monitor-capture",
+  "note": "Candidate coverage only. Review against source text and normalize stable event identities before official feed import.",
+  "securities": [
+    {
+      "attempt_counts": {
+        "HTTP_ERROR": 1,
+        "NOT_FOUND": 1,
+        "OK": 7
+      },
+      "attempts": [
+        {
+          "detail": "",
+          "elapsed_ms": 2468,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 1,
+          "source_type": "REGULATOR",
+          "step": "sec_submissions",
+          "url": "https://data.sec.gov/submissions/CIK0000036104.json"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 2289,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 2,
+          "source_type": "ISSUER",
+          "step": "official_ir_home",
+          "url": "https://ir.usbank.com/news-events/news/default.aspx"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 10174,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 3,
+          "source_type": "ISSUER",
+          "step": "official_ir_announcement",
+          "url": "https://ir.usbank.com/shareholder-information/dividends/default.aspx"
+        },
+        {
+          "detail": "http 301 same-origin location https://ir.usbank.com/news-events/news/default.aspx",
+          "elapsed_ms": 9502,
+          "from_cache": false,
+          "http_status": 301,
+          "outcome": "HTTP_ERROR",
+          "route_version": "independent-us-discovery",
+          "seq": 4,
+          "source_type": "ISSUER",
+          "step": "official_ir_announcement",
+          "url": "https://ir.usbank.com/news-events/admin/default.aspx?LanguageId="
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 10401,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 5,
+          "source_type": "ISSUER",
+          "step": "official_ir_announcement",
+          "url": "https://ir.usbank.com/news-events/webcasts-presentations/default.aspx"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 1427,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 6,
+          "source_type": "ISSUER",
+          "step": "research_read_release",
+          "url": "https://ir.usbank.com/news-events/news/news-details/2026/U-S--Bancorp-Announces-Quarterly-Dividends-d0de6f7ae/default.aspx"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 9600,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 7,
+          "source_type": "ISSUER",
+          "step": "research_search_archive",
+          "url": "https://ir.usbank.com/shareholder-information/investor-faqs/default.aspx"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 11021,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 8,
+          "source_type": "ISSUER",
+          "step": "research_search_archive",
+          "url": "https://ir.usbank.com/financials/quarterly-results/default.aspx"
+        },
+        {
+          "detail": "not found",
+          "elapsed_ms": 8450,
+          "from_cache": false,
+          "http_status": 404,
+          "outcome": "NOT_FOUND",
+          "route_version": "independent-us-discovery",
+          "seq": 9,
+          "source_type": "ISSUER",
+          "step": "research_search_sitemap",
+          "url": "https://ir.usbank.com/sitemap.xml"
+        }
+      ],
+      "candidates": [
+        {
+          "accession": null,
+          "competing_components": [],
+          "doc_id": "149af22b8d5a626b",
+          "event_flags": [],
+          "event_type_hint": "CASH_DISTRIBUTION",
+          "fetched_at": "2026-12-08T09:39:29+00:00",
+          "field_suggestions": [
+            {
+              "extractor": "amount_declared_disambiguated_v1",
+              "field": "distribution_amount",
+              "quote": "Bancorp (NYSE: USB) has declared a regular quarterly dividend of $0.54 per common share, payable October 15, 2026, to stockholders of record at the close of business on September 30, 2026",
+              "span": [
+                1927,
+                1961
+              ],
+              "value": "0.54"
+            },
+            {
+              "extractor": "pay_payable_v1",
+              "field": "pay_date",
+              "quote": "Bancorp (NYSE: USB) has declared a regular quarterly dividend of $0.54 per common share, payable October 15, 2026, to stockholders of record at the close of business on September 30, 2026",
+              "span": [
+                1963,
+                1987
+              ],
+              "value": "2026-10-15"
+            },
+            {
+              "extractor": "record_holders_v1",
+              "field": "record_date",
+              "quote": "Bancorp (NYSE: USB) has declared a regular quarterly dividend of $0.54 per common share, payable October 15, 2026, to stockholders of record at the close of business on September 30, 2026",
+              "span": [
+                1992,
+                2061
+              ],
+              "value": "2026-09-30"
+            }
+          ],
+          "publication_date": "2026-09-08",
+          "sha256": "e530299d71e4beace8ad7e0a5c62c8d39278904c52f4511b7dacdd3ffc4a09b8",
+          "source_type": "ISSUER",
+          "status": "needs_event_review",
+          "url": "https://ir.usbank.com/news-events/news/news-details/2026/U-S--Bancorp-Announces-Quarterly-Dividends-d0de6f7ae/default.aspx"
+        }
+      ],
+      "documents_available": 2,
+      "ir": {
+        "archive_pages": [
+          {
+            "sha256": "2d109f18b94cfa6685f6b9af916efd0d35fe3f006d62347d35999eae6b3937ab",
+            "url": "https://ir.usbank.com/news-events/news/default.aspx"
+          }
+        ],
+        "archive_stop": "no_next_link",
+        "budget_limited": false,
+        "candidate_links": 3,
+        "complete": false,
+        "dated_articles": [],
+        "links_attempted": 3,
+        "ranked_links": 4,
+        "same_host_links": 3,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "examined",
+        "unresolved_articles": [
+          {
+            "reason": "http 301 same-origin location https://ir.usbank.com/news-events/news/default.aspx",
+            "sha256": "",
+            "url": "https://ir.usbank.com/news-events/admin/default.aspx?LanguageId="
+          }
+        ]
+      },
+      "research_agent": {
+        "actions": 7,
+        "actions_by_type": {
+          "navigate": 6,
+          "read": 1
+        },
+        "added_candidates": 1,
+        "audit_head": "ff30417eba410c16f213f5793ad70d86aa98f3a6ae962fbe045c4c0a50967ebd",
+        "authority": "research_only",
+        "case_id": "847abc72ad8bcb99bf96779c5dadb2ddac8697b194e4720156b8448bc35cfa0c",
+        "continuation": {
+          "blocked_hosts": [],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 0,
+        "model_selections": 0,
+        "planner_calls": 1,
+        "planner_reported_tokens": {},
+        "remaining_evidence_need": {
+          "action": "find_corroborating_official_terms",
+          "component": "regular",
+          "component_unresolved": false,
+          "document": "e530299d71e4beace8ad7e0a5c62c8d39278904c52f4511b7dacdd3ffc4a09b8",
+          "event_key": "8326cf1e715be6b4f47c76b0b060888e47e61e8074478659ed8cf30f036419e4",
+          "fields": {
+            "amount": "0.54",
+            "pay_date": "2026-10-15",
+            "record_date": "2026-09-30"
+          },
+          "missing": [
+            "currency"
+          ],
+          "published": "2026-09-08"
+        },
+        "rounds": 1,
+        "stop": "no_new_permitted_leads"
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "36104",
+        "complete": false,
+        "filings_attempted": 0,
+        "identity_sha256": "27e9b23e951278997e6016151bec649ed50da36dcd9cce27198271aa8bcd1366",
+        "identity_source": "registered_cohort",
+        "matching_filings": 0,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2023-01-27",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 0,
+          "filing_indexes_read": 0,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "ticker": "USB"
+    }
+  ],
+  "start": "2026-09-08"
+}

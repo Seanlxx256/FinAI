@@ -1,0 +1,638 @@
+{
+  "audit": {
+    "entries": [
+      {
+        "action": "batch_initialized",
+        "actor": "rule",
+        "at": "2026-12-08T05:36:16.457005+00:00",
+        "config_sha256": "5dd2ef985e8db4fdcb9614af658a109977ae3e966357f1b42dbada853ced6516",
+        "entry_hash": "9d7b3b38304fc422e3a5a7686719b4ab65a4156038727f796e13a532344f3355",
+        "manifest_seed_count": 1,
+        "network_allowed": true,
+        "previous_hash": "",
+        "real_model_allowed": true,
+        "seeds_sha256": "d8204070cf589e679145c2e5a55a1319e4af114116f95ccd6e27a596731bb8a8",
+        "seq": 1,
+        "universe": [
+          "LOW"
+        ],
+        "versions": [
+          "us-batch-6",
+          "content-parse-3",
+          "chunk-select-3",
+          "ai-reference-prompt-6",
+          "ai-reference-1"
+        ]
+      },
+      {
+        "action": "slice_started",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:36:16.470258+00:00",
+        "entry_hash": "92f3d667efe2ee04a1efa0baf656ab4546e8d425bcbd369cf1084be7accc576a",
+        "max_jobs": 11,
+        "max_model_calls": 6,
+        "max_model_tokens": 48000,
+        "max_seconds": 300,
+        "previous_hash": "9d7b3b38304fc422e3a5a7686719b4ab65a4156038727f796e13a532344f3355",
+        "retry_snapshots": false,
+        "seq": 2
+      },
+      {
+        "action": "discovery_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T05:36:16.479759+00:00",
+        "attempts": [
+          {
+            "detail": "",
+            "elapsed_ms": 2250,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 1,
+            "source_type": "REGULATOR",
+            "step": "sec_submissions",
+            "url": "https://data.sec.gov/submissions/CIK0000060667.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 4963,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 2,
+            "source_type": "ISSUER",
+            "step": "official_ir_home",
+            "url": "https://corporate.lowes.com/investors/news-events/financial-press-releases"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 2789,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 3,
+            "source_type": "ISSUER",
+            "step": "official_ir_archive_page",
+            "url": "https://corporate.lowes.com/investors/news-events/financial-press-releases?page=1"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 3031,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 4,
+            "source_type": "ISSUER",
+            "step": "official_ir_announcement",
+            "url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-announces-increase-quarterly-cash-dividend-125-share-05-29-26"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 2753,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 5,
+            "source_type": "ISSUER",
+            "step": "official_ir_announcement",
+            "url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-declares-cash-dividend"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 3035,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 6,
+            "source_type": "ISSUER",
+            "step": "official_ir_announcement",
+            "url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-declares-cash-dividend-03-19-26"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 3141,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 7,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://corporate.lowes.com/newsroom"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (tls_SSLEOFError)",
+            "elapsed_ms": 1250,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 8,
+            "source_type": "EXCHANGE",
+            "step": "research_confirm_issuer_origin",
+            "url": "https://www.nyse.com/quote/XNYS:LOW"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 3642,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 9,
+            "source_type": "REGULATOR",
+            "step": "research_confirm_issuer_origin_from_filing",
+            "url": "https://www.sec.gov/Archives/edgar/data/60667/000006066726000029/low-20260130.htm"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+            "elapsed_ms": 15578,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 10,
+            "source_type": "VENDOR",
+            "step": "search_publisher_archive",
+            "url": "https://www.nasdaq.com/market-activity/stocks/low/press-releases"
+          }
+        ],
+        "candidate_links": [],
+        "entry_hash": "aa650642829429ecaf076c84efa08111e9d480dfa1afc1ba60abcd03aae696ad",
+        "previous_hash": "92f3d667efe2ee04a1efa0baf656ab4546e8d425bcbd369cf1084be7accc576a",
+        "rejected": [],
+        "seq": 3,
+        "summary": {
+          "attempt_counts": {
+            "OK": 8,
+            "ROBOTS_DISALLOWED": 2
+          },
+          "candidate_links": 0,
+          "coverage_gaps": [
+            "ir_snapshot_or_budget_gap",
+            "source_attempt_incomplete"
+          ],
+          "discovery_outcome": "source_gap",
+          "documents_available": 1,
+          "ir": {
+            "archive_pages": [
+              {
+                "sha256": "26e27ecba43dcc061a791ce58ec9cbcde806cc563d1347ff9289ba7e0244fb37",
+                "url": "https://corporate.lowes.com/investors/news-events/financial-press-releases"
+              },
+              {
+                "sha256": "02553b756bf859b14b47d5bf710cf07c114a7d5330418a6ba38264a27cc88ad7",
+                "url": "https://corporate.lowes.com/investors/news-events/financial-press-releases?page=1"
+              }
+            ],
+            "archive_stop": "page_budget",
+            "budget_limited": true,
+            "candidate_links": 50,
+            "complete": false,
+            "dated_articles": [
+              {
+                "basis": "publisher dateline",
+                "in_window": false,
+                "published": "2026-05-29",
+                "sha256": "d26f0f5f0dabd228a8085e31afc8a716c530027b76e0e31734b5493db9b80355",
+                "url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-announces-increase-quarterly-cash-dividend-125-share-05-29-26"
+              },
+              {
+                "basis": "publisher dateline",
+                "in_window": true,
+                "published": "2026-11-13",
+                "sha256": "327db05801b49dd556fa2673b5f98662efbc907b5d182c565e170f7b379579b6",
+                "url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-declares-cash-dividend"
+              },
+              {
+                "basis": "publisher dateline",
+                "in_window": false,
+                "published": "2026-03-19",
+                "sha256": "e6edf74753fd6660ef9d99ff78ffe459371c6ace988bf6c714de188af9cad056",
+                "url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-declares-cash-dividend-03-19-26"
+              }
+            ],
+            "links_attempted": 3,
+            "next_page": "https://corporate.lowes.com/investors/news-events/financial-press-releases?page=2",
+            "ranked_links": 54,
+            "same_host_links": 52,
+            "scope": "configured issuer archive and same-host articles",
+            "status": "examined"
+          },
+          "origin": "manifest",
+          "rejected_links": 0,
+          "research_agent": {
+            "actions": 6,
+            "actions_by_type": {
+              "navigate": 4,
+              "read": 2
+            },
+            "added_candidates": 0,
+            "audit_head": "1bf7106d31026c37ab825364566956f7fdab11a9070b40a7e0c944168440dd9e",
+            "authority": "research_only",
+            "case_id": "3e1439e90bf552ea2d4f9648660a66bcdb57c3ffe32f56a9339d8a92063488e8",
+            "continuation": {
+              "blocked_hosts": [
+                "corporate.lowes.com",
+                "www.nasdaq.com",
+                "www.nyse.com"
+              ],
+              "frontier": [],
+              "state": "waiting_sources"
+            },
+            "coverage_complete": false,
+            "initial_candidates": 0,
+            "model_selections": 0,
+            "planner_calls": 0,
+            "planner_reported_tokens": {},
+            "remaining_evidence_need": null,
+            "rounds": 1,
+            "stop": "origin_confirmation_unresolved"
+          },
+          "review_leads": [],
+          "sec": {
+            "archive_page_gaps": [],
+            "archive_page_limit_reached": false,
+            "archive_pages_selected": 0,
+            "budget_limited": false,
+            "cik": "60667",
+            "complete": false,
+            "filings_attempted": 0,
+            "identity_sha256": "0f649cf308862d72aa78072ebbb401875a22c333780d7d4c6b6786088a0e36ef",
+            "identity_source": "registered_cohort",
+            "matching_filings": 0,
+            "max_documents_per_filing": 2,
+            "older_index_not_examined": true,
+            "recent_list_oldest": "2016-05-27",
+            "retrieval": {
+              "document_access_failures": {},
+              "documents_read": 0,
+              "filing_indexes_read": 0,
+              "filing_indexes_unavailable": 0,
+              "unselected_filings": 0
+            },
+            "scope": "EDGAR recent current reports and selected exhibits",
+            "start_precedes_recent": false,
+            "status": "examined"
+          },
+          "source_confirmation": {
+            "checks": [
+              {
+                "confirmed_origins": {},
+                "outcome": "robots: robots.txt unreachable; not assuming permission (tls_SSLEOFError)",
+                "sha256": null,
+                "url": "https://www.nyse.com/quote/XNYS:LOW"
+              },
+              {
+                "confirmed_origins": {},
+                "outcome": "issuer_origin_unconfirmed",
+                "sha256": "33c8bbb6b0597200931578c6d3e1bd899a90b4c72ae27c13f759e6e94351ab80",
+                "url": "https://www.sec.gov/Archives/edgar/data/60667/000006066726000029/low-20260130.htm"
+              }
+            ],
+            "unresolved_leads": [
+              {
+                "label": "# LOWE'S COMPANIES, INC. DECLARES CASH DIVIDEND",
+                "search_rank": 1,
+                "url": "https://corporate.lowes.com/generation/pdf/document-file.pdf?path=%2Fnewsroom%2Fpress-releases%2Flowes-companies-inc-declares-cash-dividend&token=hf5-SNmVpWrORN_yhxMIqQ"
+              },
+              {
+                "label": "",
+                "search_rank": 2,
+                "url": "https://corporate.lowes.com/investors/news-events/financial-press-releases"
+              },
+              {
+                "label": "",
+                "search_rank": 4,
+                "url": "https://corporate.lowes.com/newsroom/press-releases?press_release=11190"
+              },
+              {
+                "label": "",
+                "search_rank": 5,
+                "url": "https://corporate.lowes.com/newsroom/press-releases?page=0"
+              },
+              {
+                "label": "",
+                "search_rank": 6,
+                "url": "https://corporate.lowes.com/newsroom/press-releases?page=0&press_release=11190"
+              },
+              {
+                "label": "",
+                "search_rank": 7,
+                "url": "https://www.tipranks.com/stocks/low/dividends"
+              },
+              {
+                "label": "",
+                "search_rank": 9,
+                "url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-declares-cash-dividend-08-28-26"
+              },
+              {
+                "label": "",
+                "search_rank": 10,
+                "url": "https://www.slickcharts.com/symbol/LOW/dividend"
+              },
+              {
+                "label": "Investor FAQ or dividend history",
+                "search_rank": 12,
+                "url": "https://www.dividendinvestor.com/dividend-history-detail/low/"
+              },
+              {
+                "label": "",
+                "search_rank": 13,
+                "url": "https://www.streetinsider.com/entities/Dividend/LOW"
+              },
+              {
+                "label": "",
+                "search_rank": 14,
+                "url": "https://www.marketbeat.com/stocks/NYSE/LOW/dividend/"
+              },
+              {
+                "label": "",
+                "search_rank": 18,
+                "url": "https://corporate.lowes.com/sites/lowes-corp/files/lowes-reports-third-quarter-2026-sales-and-earnings-results_Nov_18_2026.pdf"
+              }
+            ]
+          },
+          "ticker": "LOW"
+        },
+        "ticker": "LOW"
+      },
+      {
+        "action": "slice_stopped",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:36:16.483855+00:00",
+        "elapsed_ms": 20,
+        "entry_hash": "b6e9c78a834ef2f58cd0a505529a51b038060bd1d236891fd76bb0ae12cae1e8",
+        "jobs_completed": {
+          "discovery": 1
+        },
+        "parse_cache": {
+          "hits": 0,
+          "misses": 0
+        },
+        "previous_hash": "aa650642829429ecaf076c84efa08111e9d480dfa1afc1ba60abcd03aae696ad",
+        "seq": 4,
+        "stop_reason": "idle"
+      }
+    ],
+    "head": "b6e9c78a834ef2f58cd0a505529a51b038060bd1d236891fd76bb0ae12cae1e8",
+    "status": "verified"
+  },
+  "config": {
+    "caches": [
+      "E:\\work\\_UBS\\combined-ca\\runs\\ca-dividend-full-20261208-132555\\ann-low-2026-11-13\\snapshots"
+    ],
+    "discovery_limits": {
+      "max_archive_pages": 4,
+      "max_docs": 3,
+      "max_filings": 10,
+      "max_ir_links": 5,
+      "max_ir_pages": 3
+    },
+    "end": "2026-11-13",
+    "implementation_sha256": "f736ef0fb9579daac28c7ffd41b565fa79b86d7ea2a38c224fbb93af83393894",
+    "live_model_id": "gpt-6.1-sol",
+    "registry": {
+      "LOW": {
+        "ir_home": "https://corporate.lowes.com/investors/news-events/financial-press-releases"
+      }
+    },
+    "simulate_model": false,
+    "start": "2026-11-13",
+    "versions": [
+      "us-batch-6",
+      "content-parse-3",
+      "chunk-select-3",
+      "ai-reference-prompt-6",
+      "ai-reference-1"
+    ]
+  },
+  "coverage": [
+    {
+      "attempt_counts": {
+        "OK": 8,
+        "ROBOTS_DISALLOWED": 2
+      },
+      "candidate_links": 0,
+      "coverage_gaps": [
+        "ir_snapshot_or_budget_gap",
+        "source_attempt_incomplete"
+      ],
+      "discovery_outcome": "source_gap",
+      "documents_available": 1,
+      "elapsed_ms": 0,
+      "ir": {
+        "archive_pages": [
+          {
+            "sha256": "26e27ecba43dcc061a791ce58ec9cbcde806cc563d1347ff9289ba7e0244fb37",
+            "url": "https://corporate.lowes.com/investors/news-events/financial-press-releases"
+          },
+          {
+            "sha256": "02553b756bf859b14b47d5bf710cf07c114a7d5330418a6ba38264a27cc88ad7",
+            "url": "https://corporate.lowes.com/investors/news-events/financial-press-releases?page=1"
+          }
+        ],
+        "archive_stop": "page_budget",
+        "budget_limited": true,
+        "candidate_links": 50,
+        "complete": false,
+        "dated_articles": [
+          {
+            "basis": "publisher dateline",
+            "in_window": false,
+            "published": "2026-05-29",
+            "sha256": "d26f0f5f0dabd228a8085e31afc8a716c530027b76e0e31734b5493db9b80355",
+            "url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-announces-increase-quarterly-cash-dividend-125-share-05-29-26"
+          },
+          {
+            "basis": "publisher dateline",
+            "in_window": true,
+            "published": "2026-11-13",
+            "sha256": "327db05801b49dd556fa2673b5f98662efbc907b5d182c565e170f7b379579b6",
+            "url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-declares-cash-dividend"
+          },
+          {
+            "basis": "publisher dateline",
+            "in_window": false,
+            "published": "2026-03-19",
+            "sha256": "e6edf74753fd6660ef9d99ff78ffe459371c6ace988bf6c714de188af9cad056",
+            "url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-declares-cash-dividend-03-19-26"
+          }
+        ],
+        "links_attempted": 3,
+        "next_page": "https://corporate.lowes.com/investors/news-events/financial-press-releases?page=2",
+        "ranked_links": 54,
+        "same_host_links": 52,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "examined"
+      },
+      "origin": "manifest",
+      "rejected_links": 0,
+      "research_agent": {
+        "actions": 6,
+        "actions_by_type": {
+          "navigate": 4,
+          "read": 2
+        },
+        "added_candidates": 0,
+        "audit_head": "1bf7106d31026c37ab825364566956f7fdab11a9070b40a7e0c944168440dd9e",
+        "authority": "research_only",
+        "case_id": "3e1439e90bf552ea2d4f9648660a66bcdb57c3ffe32f56a9339d8a92063488e8",
+        "continuation": {
+          "blocked_hosts": [
+            "corporate.lowes.com",
+            "www.nasdaq.com",
+            "www.nyse.com"
+          ],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 0,
+        "model_selections": 0,
+        "planner_calls": 0,
+        "planner_reported_tokens": {},
+        "remaining_evidence_need": null,
+        "rounds": 1,
+        "stop": "origin_confirmation_unresolved"
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "60667",
+        "complete": false,
+        "filings_attempted": 0,
+        "identity_sha256": "0f649cf308862d72aa78072ebbb401875a22c333780d7d4c6b6786088a0e36ef",
+        "identity_source": "registered_cohort",
+        "matching_filings": 0,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2016-05-27",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 0,
+          "filing_indexes_read": 0,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "source_confirmation": {
+        "checks": [
+          {
+            "confirmed_origins": {},
+            "outcome": "robots: robots.txt unreachable; not assuming permission (tls_SSLEOFError)",
+            "sha256": null,
+            "url": "https://www.nyse.com/quote/XNYS:LOW"
+          },
+          {
+            "confirmed_origins": {},
+            "outcome": "issuer_origin_unconfirmed",
+            "sha256": "33c8bbb6b0597200931578c6d3e1bd899a90b4c72ae27c13f759e6e94351ab80",
+            "url": "https://www.sec.gov/Archives/edgar/data/60667/000006066726000029/low-20260130.htm"
+          }
+        ],
+        "unresolved_leads": [
+          {
+            "label": "# LOWE'S COMPANIES, INC. DECLARES CASH DIVIDEND",
+            "search_rank": 1,
+            "url": "https://corporate.lowes.com/generation/pdf/document-file.pdf?path=%2Fnewsroom%2Fpress-releases%2Flowes-companies-inc-declares-cash-dividend&token=hf5-SNmVpWrORN_yhxMIqQ"
+          },
+          {
+            "label": "",
+            "search_rank": 2,
+            "url": "https://corporate.lowes.com/investors/news-events/financial-press-releases"
+          },
+          {
+            "label": "",
+            "search_rank": 4,
+            "url": "https://corporate.lowes.com/newsroom/press-releases?press_release=11190"
+          },
+          {
+            "label": "",
+            "search_rank": 5,
+            "url": "https://corporate.lowes.com/newsroom/press-releases?page=0"
+          },
+          {
+            "label": "",
+            "search_rank": 6,
+            "url": "https://corporate.lowes.com/newsroom/press-releases?page=0&press_release=11190"
+          },
+          {
+            "label": "",
+            "search_rank": 7,
+            "url": "https://www.tipranks.com/stocks/low/dividends"
+          },
+          {
+            "label": "",
+            "search_rank": 9,
+            "url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-declares-cash-dividend-08-28-26"
+          },
+          {
+            "label": "",
+            "search_rank": 10,
+            "url": "https://www.slickcharts.com/symbol/LOW/dividend"
+          },
+          {
+            "label": "Investor FAQ or dividend history",
+            "search_rank": 12,
+            "url": "https://www.dividendinvestor.com/dividend-history-detail/low/"
+          },
+          {
+            "label": "",
+            "search_rank": 13,
+            "url": "https://www.streetinsider.com/entities/Dividend/LOW"
+          },
+          {
+            "label": "",
+            "search_rank": 14,
+            "url": "https://www.marketbeat.com/stocks/NYSE/LOW/dividend/"
+          },
+          {
+            "label": "",
+            "search_rank": 18,
+            "url": "https://corporate.lowes.com/sites/lowes-corp/files/lowes-reports-third-quarter-2026-sales-and-earnings-results_Nov_18_2026.pdf"
+          }
+        ]
+      },
+      "ticker": "LOW"
+    }
+  ],
+  "documents": [],
+  "mode": "pinned_sources_live_model",
+  "model": [],
+  "real_model_calls": 0,
+  "summary": {
+    "discovery_outcomes": {
+      "source_gap": 1
+    },
+    "document_jobs": {},
+    "model_budget": {
+      "reserved_or_spent_calls": 0,
+      "reserved_or_spent_tokens": 0,
+      "total_calls": 6,
+      "total_tokens": 48000
+    },
+    "model_jobs": {},
+    "model_routes": {},
+    "occurrences": 0,
+    "reported_usage": {},
+    "sec_status": {
+      "examined": 1
+    },
+    "securities": 1,
+    "simulated_usage": {},
+    "uncertain_model_jobs": 0
+  }
+}

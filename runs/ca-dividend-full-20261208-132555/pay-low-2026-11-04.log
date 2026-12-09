@@ -1,0 +1,26 @@
+Windows research launcher: file locks, closed-file atomic replacement, reviewer authentication disabled
+{"stage": "issuer_captured", "position": 1, "total": 1, "ticker": "LOW", "candidate_documents": 1, "acquisition_elapsed_ms": 93301}
+Traceback (most recent call last):
+  File "<stdin>", line 66, in <module>
+  File "<frozen runpy>", line 294, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "tools/run_independent_discovery.py", line 357, in <module>
+    run(args)
+    ~~~^^^^^^
+  File "tools/run_independent_discovery.py", line 96, in run
+    return _capture(a, model, cfg)
+  File "tools/run_independent_discovery.py", line 123, in _capture
+    return _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener)
+  File "tools/run_independent_discovery.py", line 297, in _work
+    provisional=build_cases(rows,research,cache,[str(a.start),str(a.end)],model=worker,timings=timings)
+  File "E:\work\_UBS\combined-ca\d2d\research_resolution.py", line 390, in build_cases
+    else semantic_check(model,t,case_id,c,text))
+         ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\work\_UBS\combined-ca\d2d\research_resolution.py", line 126, in semantic_check
+    terms,errors=passage_terms(q,lo,x.get('terms',{})) if x['kind']=='current' else ({},[])
+                 ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\work\_UBS\combined-ca\d2d\research_resolution.py", line 95, in passage_terms
+    or name=='amount' and (n!=1 or rates[0]['amt'] not in quote)):
+                                   ~~~~~^^^
+IndexError: list index out of range

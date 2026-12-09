@@ -1,0 +1,133 @@
+{
+  "case_build_elapsed_ms": {
+    "LOW": 5286
+  },
+  "case_results_sha256": "1f9a02779071d994b34c0f97ff03fef0b4ca6eaf53f15a942cbb74c422627044",
+  "protocol_sha256": "2aac3e4392273fd0af20c5d73bae41e86f2fbccc3493cc1491da247885b48d91",
+  "research_sha256": "d953079e76edcf0952a8312d8630fa04f913e40a25b2d4aed8bc4836ecfc4439",
+  "review_queue_sha256": "9eb429f60a8982a333e9166078a27cf61f9dc6ddb6ba5b5aae4b7eb07a4338f5",
+  "rows": [
+    {
+      "candidates": [
+        {
+          "accession": null,
+          "competing_components": [],
+          "doc_id": "6cb87967e7cec932",
+          "event_flags": [],
+          "event_type_hint": "CASH_DISTRIBUTION",
+          "fetched_at": "2026-12-08T06:49:01+00:00",
+          "field_suggestions": [
+            {
+              "extractor": "amount_per_share_v1",
+              "field": "distribution_amount",
+              "quote": "ANNOUNCES INCREASE IN QUARTERLY CASH DIVIDEND TO $1.25 PER SHARE",
+              "span": [
+                60,
+                87
+              ],
+              "value": "1.25"
+            },
+            {
+              "extractor": "currency_symbol_derived_v1",
+              "field": "currency",
+              "quote": "ANNOUNCES INCREASE IN QUARTERLY CASH DIVIDEND TO $1.25 PER SHARE",
+              "span": [
+                60,
+                87
+              ],
+              "value": "USD"
+            },
+            {
+              "extractor": "pay_payable_v1",
+              "field": "pay_date",
+              "quote": "(NYSE: LOW) has declared a quarterly cash dividend of one dollar and 25 cents ( $1.25 ) per share, payable Aug. 5, 2026, to shareholders of record as of July 22, 2026",
+              "span": [
+                3352,
+                3372
+              ],
+              "value": "2026-08-05"
+            },
+            {
+              "extractor": "record_holders_v1",
+              "field": "record_date",
+              "quote": "5, 2026, to shareholders of record as of July 22, 2026",
+              "span": [
+                3377,
+                3419
+              ],
+              "value": "2026-07-22"
+            }
+          ],
+          "publication_date": "2026-05-29",
+          "sha256": "1d57b02c76a0fc105e2ff6d58bb3e5c96f6960cc9a946115551fc4de81b09110",
+          "source_type": "ISSUER",
+          "status": "needs_event_review",
+          "url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-announces-increase-quarterly-cash-dividend-125-share-05-29-26"
+        }
+      ],
+      "evidence_log_sha256": "89c3990b3260ebfd091c64ae6ac51b81d5c0a660937b97f5d8c70965188c0d00",
+      "review_leads": [],
+      "ticker": "LOW"
+    }
+  ],
+  "source_access_sha256": "d72f5454de36944b779f9fdd29cdffde67c1347e811bae423373e41457a14113",
+  "summary": {
+    "attributed_release_leads": 0,
+    "batch_outcomes": {
+      "candidate_found": 1
+    },
+    "candidates": 1,
+    "case_states": {
+      "human_review_required": 1
+    },
+    "context_calls": 1,
+    "continuation": {
+      "waiting_sources": 1
+    },
+    "document_model_calls": 1,
+    "initial_candidates": 1,
+    "issuer_status": {
+      "examined": 1
+    },
+    "model_configuration": "ready",
+    "model_selected_actions": 0,
+    "navigation_and_read_actions": {
+      "navigate": 5,
+      "read": 2
+    },
+    "new_candidate_documents": 0,
+    "planner_calls": 1,
+    "planner_calls_cap": 3,
+    "real_model_calls": 5,
+    "research_actions": 7,
+    "research_policy": "agent",
+    "reserved_document_calls": 3,
+    "review_leads": 0,
+    "review_queue": {
+      "human_review": 3
+    },
+    "shared_model_usage": [
+      {
+        "calls": 5,
+        "state": "done",
+        "tokens": 28669
+      }
+    ],
+    "tickers": 1,
+    "tickers_with_candidates": 1,
+    "wall_seconds": 88.05,
+    "work_slice": {
+      "elapsed_ms": 3504,
+      "jobs_completed": {
+        "discovery": 1,
+        "document": 1,
+        "model": 1
+      },
+      "parse_cache": {
+        "hits": 0,
+        "misses": 1
+      },
+      "stop_reason": "idle"
+    }
+  }
+}

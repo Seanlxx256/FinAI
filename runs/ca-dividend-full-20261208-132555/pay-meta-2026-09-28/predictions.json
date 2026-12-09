@@ -1,0 +1,133 @@
+{
+  "case_build_elapsed_ms": {
+    "META": 5249
+  },
+  "case_results_sha256": "db73e50233a765f15dea1a90cc8f12cc4e8c6bdc97df097dcff72129de6827c3",
+  "protocol_sha256": "b87a7577c88ff6632c4aabe13c47b3590cd805cc2219db0474cd529c729f1678",
+  "research_sha256": "3003f129b93f11032e9f39f10e10407425ba871071f9916d56dac82d7b4115a5",
+  "review_queue_sha256": "84a302477807ec3e3e487c8296b8e29b57463c83bb15f1e9bdebdcf0fb0a79d2",
+  "rows": [
+    {
+      "candidates": [
+        {
+          "accession": null,
+          "competing_components": [],
+          "doc_id": "981e24162deca46a",
+          "event_flags": [],
+          "event_type_hint": "CASH_DISTRIBUTION",
+          "fetched_at": "2026-12-08T05:58:02+00:00",
+          "field_suggestions": [
+            {
+              "extractor": "amount_per_share_v1",
+              "field": "distribution_amount",
+              "quote": "(Nasdaq: META) board of directors today declared a quarterly cash dividend of $0.525 per share of the company's outstanding Class A common stock and Class B common stock, payable on September 28, 2026 to stockholders of record as of the close of business on September 21, 2026",
+              "span": [
+                1545,
+                1573
+              ],
+              "value": "0.525"
+            },
+            {
+              "extractor": "currency_symbol_derived_v1",
+              "field": "currency",
+              "quote": "(Nasdaq: META) board of directors today declared a quarterly cash dividend of $0.525 per share of the company's outstanding Class A common stock and Class B common stock, payable on September 28, 2026 to stockholders of record as of the close of business on September 21, 2026",
+              "span": [
+                1545,
+                1573
+              ],
+              "value": "USD"
+            },
+            {
+              "extractor": "pay_payable_v1",
+              "field": "pay_date",
+              "quote": "(Nasdaq: META) board of directors today declared a quarterly cash dividend of $0.525 per share of the company's outstanding Class A common stock and Class B common stock, payable on September 28, 2026 to stockholders of record as of the close of business on September 21, 2026",
+              "span": [
+                1650,
+                1679
+              ],
+              "value": "2026-09-28"
+            },
+            {
+              "extractor": "record_holders_v1",
+              "field": "record_date",
+              "quote": "(Nasdaq: META) board of directors today declared a quarterly cash dividend of $0.525 per share of the company's outstanding Class A common stock and Class B common stock, payable on September 28, 2026 to stockholders of record as of the close of business on September 21, 2026",
+              "span": [
+                1683,
+                1755
+              ],
+              "value": "2026-09-21"
+            }
+          ],
+          "publication_date": "2026-09-10",
+          "sha256": "ee64824654f10cbd2ca460960b3ccc8c345afcb148c4ba1a03565374fc245e25",
+          "source_type": "ISSUER",
+          "status": "needs_event_review",
+          "url": "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Announces-Quarterly-Cash-Dividend-bf2dec2b8/default.aspx"
+        }
+      ],
+      "evidence_log_sha256": "92b970cc95f794afa9111ac5726a17ef27bb5b49bf34549a008d29d2338548b8",
+      "review_leads": [],
+      "ticker": "META"
+    }
+  ],
+  "source_access_sha256": "7801d83a7bd3398717ddbe5e1afed6fe98ef4ba51e88f02d115d444542d72e49",
+  "summary": {
+    "attributed_release_leads": 0,
+    "batch_outcomes": {
+      "candidate_found": 1
+    },
+    "candidates": 1,
+    "case_states": {
+      "human_review_required": 1
+    },
+    "context_calls": 1,
+    "continuation": {
+      "waiting_sources": 1
+    },
+    "document_model_calls": 1,
+    "initial_candidates": 0,
+    "issuer_status": {
+      "examined": 1
+    },
+    "model_configuration": "ready",
+    "model_selected_actions": 2,
+    "navigation_and_read_actions": {
+      "navigate": 9,
+      "read": 2
+    },
+    "new_candidate_documents": 1,
+    "planner_calls": 2,
+    "planner_calls_cap": 3,
+    "real_model_calls": 5,
+    "research_actions": 11,
+    "research_policy": "agent",
+    "reserved_document_calls": 3,
+    "review_leads": 0,
+    "review_queue": {
+      "human_review": 5
+    },
+    "shared_model_usage": [
+      {
+        "calls": 5,
+        "state": "done",
+        "tokens": 15180
+      }
+    ],
+    "tickers": 1,
+    "tickers_with_candidates": 1,
+    "wall_seconds": 110.1,
+    "work_slice": {
+      "elapsed_ms": 2259,
+      "jobs_completed": {
+        "discovery": 1,
+        "document": 1,
+        "model": 1
+      },
+      "parse_cache": {
+        "hits": 0,
+        "misses": 1
+      },
+      "stop_reason": "idle"
+    }
+  }
+}

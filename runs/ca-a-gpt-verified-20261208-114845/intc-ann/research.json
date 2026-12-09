@@ -1,0 +1,438 @@
+{
+  "audit": {
+    "entries": [
+      {
+        "action": "batch_initialized",
+        "actor": "rule",
+        "at": "2026-12-08T03:53:05.280121+00:00",
+        "config_sha256": "ef8da31b893d789afb7b47e7218b34f8894f85f288077d980e54211f12e4aa45",
+        "entry_hash": "ad5f318dd3b20765677bc9336bb40739689e8f6e79dba9479cc8c31ea8833723",
+        "manifest_seed_count": 1,
+        "network_allowed": true,
+        "previous_hash": "",
+        "real_model_allowed": true,
+        "seeds_sha256": "5328ed1729495e32fbba5a2768e5183ecd2dcea83f18a8be336219467ac8ab36",
+        "seq": 1,
+        "universe": [
+          "INTC"
+        ],
+        "versions": [
+          "us-batch-6",
+          "content-parse-3",
+          "chunk-select-3",
+          "ai-reference-prompt-6",
+          "ai-reference-1"
+        ]
+      },
+      {
+        "action": "slice_started",
+        "actor": "scheduler",
+        "at": "2026-12-08T03:53:05.294772+00:00",
+        "entry_hash": "b343e705fec561385717f443af55b7b1bc15d9752fad8c3ef1c81b20a90fbbfc",
+        "max_jobs": 11,
+        "max_model_calls": 5,
+        "max_model_tokens": 32000,
+        "max_seconds": 300,
+        "previous_hash": "ad5f318dd3b20765677bc9336bb40739689e8f6e79dba9479cc8c31ea8833723",
+        "retry_snapshots": false,
+        "seq": 2
+      },
+      {
+        "action": "discovery_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T03:53:05.304711+00:00",
+        "attempts": [
+          {
+            "detail": "",
+            "elapsed_ms": 2405,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 1,
+            "source_type": "REGULATOR",
+            "step": "sec_submissions",
+            "url": "https://data.sec.gov/submissions/CIK0000050863.json"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+            "elapsed_ms": 15040,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 2,
+            "source_type": "REGULATOR",
+            "step": "sec_filing_index",
+            "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086324000122/index.json"
+          },
+          {
+            "detail": "shared host failure: robots.txt unreachable; not assuming permission (connection_deadline)",
+            "elapsed_ms": 1,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 3,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086324000122/intc-20240801.htm"
+          },
+          {
+            "detail": "robots.txt returned 200 with a page, not a policy; not assuming permission",
+            "elapsed_ms": 874,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 4,
+            "source_type": "ISSUER",
+            "step": "official_ir_home",
+            "url": "https://www.intc.com/news-events/press-releases"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+            "elapsed_ms": 15620,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 5,
+            "source_type": "EXCHANGE",
+            "step": "research_confirm_issuer_origin",
+            "url": "https://www.nasdaq.com/market-activity/stocks/intc"
+          }
+        ],
+        "candidate_links": [],
+        "entry_hash": "4213e45b2de673b305ea4c3693f22c5ebcdee4f60aefa79f5e433a0bab826cf1",
+        "previous_hash": "b343e705fec561385717f443af55b7b1bc15d9752fad8c3ef1c81b20a90fbbfc",
+        "rejected": [],
+        "seq": 3,
+        "summary": {
+          "attempt_counts": {
+            "OK": 1,
+            "ROBOTS_DISALLOWED": 4
+          },
+          "candidate_links": 0,
+          "coverage_gaps": [
+            "ir_snapshot_or_budget_gap",
+            "source_attempt_incomplete"
+          ],
+          "discovery_outcome": "source_gap",
+          "documents_available": 0,
+          "ir": {
+            "archive_pages": [],
+            "archive_stop": "page_unavailable",
+            "complete": false,
+            "scope": "configured issuer archive and same-host articles",
+            "status": "home_unavailable",
+            "unavailable_page": "https://www.intc.com/news-events/press-releases",
+            "unavailable_reason": "robots: robots.txt returned 200 with a page, not a policy; not assuming permission"
+          },
+          "origin": "manifest",
+          "rejected_links": 0,
+          "research_agent": {
+            "actions": 2,
+            "actions_by_type": {
+              "navigate": 1,
+              "read": 1
+            },
+            "added_candidates": 0,
+            "audit_head": "a94bcc054e195ef014ec0e7d2d2868f77ea3ff93a7960783083e539b45d59b5a",
+            "authority": "research_only",
+            "case_id": "f7286a30198f93539db5ec125fb811dcfe095244d00e7f5a78d9116f073f970c",
+            "continuation": {
+              "blocked_hosts": [
+                "www.intc.com",
+                "www.nasdaq.com",
+                "www.sec.gov"
+              ],
+              "frontier": [],
+              "state": "waiting_sources"
+            },
+            "coverage_complete": false,
+            "initial_candidates": 0,
+            "model_selections": 0,
+            "planner_calls": 0,
+            "planner_reported_tokens": {},
+            "remaining_evidence_need": null,
+            "rounds": 1,
+            "stop": "origin_confirmation_unresolved"
+          },
+          "review_leads": [],
+          "sec": {
+            "archive_page_gaps": [],
+            "archive_page_limit_reached": false,
+            "archive_pages_selected": 0,
+            "budget_limited": false,
+            "cik": "50863",
+            "complete": false,
+            "filings_attempted": 1,
+            "identity_sha256": "9a17aa0d3a296cc418353bd2a0ccba7f92d4c2bb8e661d7fc32f2301927941e4",
+            "identity_source": "registered_cohort",
+            "matching_filings": 1,
+            "max_documents_per_filing": 2,
+            "older_index_not_examined": true,
+            "recent_list_oldest": "2019-03-25",
+            "retrieval": {
+              "document_access_failures": {
+                "ROBOTS_DISALLOWED": 1
+              },
+              "documents_read": 0,
+              "filing_indexes_read": 0,
+              "filing_indexes_unavailable": 1,
+              "unselected_filings": 0
+            },
+            "scope": "EDGAR recent current reports and selected exhibits",
+            "start_precedes_recent": false,
+            "status": "examined"
+          },
+          "source_confirmation": {
+            "checks": [
+              {
+                "confirmed_origins": {},
+                "outcome": "robots: robots.txt unreachable; not assuming permission (connection_deadline)",
+                "sha256": null,
+                "url": "https://www.nasdaq.com/market-activity/stocks/intc"
+              }
+            ],
+            "unresolved_leads": [
+              {
+                "label": "Intel Reports Second-Quarter 2024 Financial Results; Announces $10 Billion Cost Reduction Plan to Increase Efficiency and Market Competitiveness :: Intel Corpor",
+                "search_rank": 2,
+                "url": "https://www.intc.com/news-events/press-releases/detail/1704/intel-reports-second-quarter-2024-financial-results?os=ioxa42gdubaevcroa6"
+              },
+              {
+                "label": "Intel Reports Second-Quarter 2024 Financial Results; Announces $10 Billion Cost Reduction Plan to Increase Efficiency and Market Competitiveness :: Intel Corpor",
+                "search_rank": 3,
+                "url": "https://www.intc.com/news-events/press-releases/detail/1704/intel-reports-second-quarter-2024-financial-results?categoryid=28266722525253fcategoryid"
+              },
+              {
+                "label": "",
+                "search_rank": 12,
+                "url": "https://www.intc.com/news-events/press-releases/detail/1704/intel-reports-second-quarter-2024-financial-results?categoryid=282667225252525252525253Fcategoryid"
+              },
+              {
+                "label": "",
+                "search_rank": 13,
+                "url": "https://download.intel.com/newsroom/2024/corporate/2Q-24-earnings-release-89T32a86.pdf"
+              },
+              {
+                "label": "",
+                "search_rank": 17,
+                "url": "https://www.intc.com/news-events/press-releases/detail/1712/actions-to-accelerate-our-progress"
+              },
+              {
+                "label": "",
+                "search_rank": 27,
+                "url": "https://www.axios.com/2024/08/01/intel-job-cuts-earnings-ai-chips"
+              }
+            ]
+          },
+          "ticker": "INTC"
+        },
+        "ticker": "INTC"
+      },
+      {
+        "action": "slice_stopped",
+        "actor": "scheduler",
+        "at": "2026-12-08T03:53:05.309848+00:00",
+        "elapsed_ms": 21,
+        "entry_hash": "ba3f7289b1ea1f832b9459be054101ae69ffa58c57d636e0cc1ec23459a04513",
+        "jobs_completed": {
+          "discovery": 1
+        },
+        "parse_cache": {
+          "hits": 0,
+          "misses": 0
+        },
+        "previous_hash": "4213e45b2de673b305ea4c3693f22c5ebcdee4f60aefa79f5e433a0bab826cf1",
+        "seq": 4,
+        "stop_reason": "idle"
+      }
+    ],
+    "head": "ba3f7289b1ea1f832b9459be054101ae69ffa58c57d636e0cc1ec23459a04513",
+    "status": "verified"
+  },
+  "config": {
+    "caches": [
+      "E:\\work\\_UBS\\combined-ca\\runs\\ca-a-gpt-verified-20261208-114845\\intc-ann\\snapshots"
+    ],
+    "discovery_limits": {
+      "max_archive_pages": 4,
+      "max_docs": 3,
+      "max_filings": 10,
+      "max_ir_links": 5,
+      "max_ir_pages": 3
+    },
+    "end": "2024-08-01",
+    "implementation_sha256": "f736ef0fb9579daac28c7ffd41b565fa79b86d7ea2a38c224fbb93af83393894",
+    "live_model_id": "gpt-6.1-sol",
+    "registry": {
+      "INTC": {
+        "ir_home": "https://www.intc.com/news-events/press-releases"
+      }
+    },
+    "simulate_model": false,
+    "start": "2024-08-01",
+    "versions": [
+      "us-batch-6",
+      "content-parse-3",
+      "chunk-select-3",
+      "ai-reference-prompt-6",
+      "ai-reference-1"
+    ]
+  },
+  "coverage": [
+    {
+      "attempt_counts": {
+        "OK": 1,
+        "ROBOTS_DISALLOWED": 4
+      },
+      "candidate_links": 0,
+      "coverage_gaps": [
+        "ir_snapshot_or_budget_gap",
+        "source_attempt_incomplete"
+      ],
+      "discovery_outcome": "source_gap",
+      "documents_available": 0,
+      "elapsed_ms": 0,
+      "ir": {
+        "archive_pages": [],
+        "archive_stop": "page_unavailable",
+        "complete": false,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "home_unavailable",
+        "unavailable_page": "https://www.intc.com/news-events/press-releases",
+        "unavailable_reason": "robots: robots.txt returned 200 with a page, not a policy; not assuming permission"
+      },
+      "origin": "manifest",
+      "rejected_links": 0,
+      "research_agent": {
+        "actions": 2,
+        "actions_by_type": {
+          "navigate": 1,
+          "read": 1
+        },
+        "added_candidates": 0,
+        "audit_head": "a94bcc054e195ef014ec0e7d2d2868f77ea3ff93a7960783083e539b45d59b5a",
+        "authority": "research_only",
+        "case_id": "f7286a30198f93539db5ec125fb811dcfe095244d00e7f5a78d9116f073f970c",
+        "continuation": {
+          "blocked_hosts": [
+            "www.intc.com",
+            "www.nasdaq.com",
+            "www.sec.gov"
+          ],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 0,
+        "model_selections": 0,
+        "planner_calls": 0,
+        "planner_reported_tokens": {},
+        "remaining_evidence_need": null,
+        "rounds": 1,
+        "stop": "origin_confirmation_unresolved"
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "50863",
+        "complete": false,
+        "filings_attempted": 1,
+        "identity_sha256": "9a17aa0d3a296cc418353bd2a0ccba7f92d4c2bb8e661d7fc32f2301927941e4",
+        "identity_source": "registered_cohort",
+        "matching_filings": 1,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2019-03-25",
+        "retrieval": {
+          "document_access_failures": {
+            "ROBOTS_DISALLOWED": 1
+          },
+          "documents_read": 0,
+          "filing_indexes_read": 0,
+          "filing_indexes_unavailable": 1,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "source_confirmation": {
+        "checks": [
+          {
+            "confirmed_origins": {},
+            "outcome": "robots: robots.txt unreachable; not assuming permission (connection_deadline)",
+            "sha256": null,
+            "url": "https://www.nasdaq.com/market-activity/stocks/intc"
+          }
+        ],
+        "unresolved_leads": [
+          {
+            "label": "Intel Reports Second-Quarter 2024 Financial Results; Announces $10 Billion Cost Reduction Plan to Increase Efficiency and Market Competitiveness :: Intel Corpor",
+            "search_rank": 2,
+            "url": "https://www.intc.com/news-events/press-releases/detail/1704/intel-reports-second-quarter-2024-financial-results?os=ioxa42gdubaevcroa6"
+          },
+          {
+            "label": "Intel Reports Second-Quarter 2024 Financial Results; Announces $10 Billion Cost Reduction Plan to Increase Efficiency and Market Competitiveness :: Intel Corpor",
+            "search_rank": 3,
+            "url": "https://www.intc.com/news-events/press-releases/detail/1704/intel-reports-second-quarter-2024-financial-results?categoryid=28266722525253fcategoryid"
+          },
+          {
+            "label": "",
+            "search_rank": 12,
+            "url": "https://www.intc.com/news-events/press-releases/detail/1704/intel-reports-second-quarter-2024-financial-results?categoryid=282667225252525252525253Fcategoryid"
+          },
+          {
+            "label": "",
+            "search_rank": 13,
+            "url": "https://download.intel.com/newsroom/2024/corporate/2Q-24-earnings-release-89T32a86.pdf"
+          },
+          {
+            "label": "",
+            "search_rank": 17,
+            "url": "https://www.intc.com/news-events/press-releases/detail/1712/actions-to-accelerate-our-progress"
+          },
+          {
+            "label": "",
+            "search_rank": 27,
+            "url": "https://www.axios.com/2024/08/01/intel-job-cuts-earnings-ai-chips"
+          }
+        ]
+      },
+      "ticker": "INTC"
+    }
+  ],
+  "documents": [],
+  "mode": "pinned_sources_live_model",
+  "model": [],
+  "real_model_calls": 0,
+  "summary": {
+    "discovery_outcomes": {
+      "source_gap": 1
+    },
+    "document_jobs": {},
+    "model_budget": {
+      "reserved_or_spent_calls": 0,
+      "reserved_or_spent_tokens": 0,
+      "total_calls": 5,
+      "total_tokens": 32000
+    },
+    "model_jobs": {},
+    "model_routes": {},
+    "occurrences": 0,
+    "reported_usage": {},
+    "sec_status": {
+      "examined": 1
+    },
+    "securities": 1,
+    "simulated_usage": {},
+    "uncertain_model_jobs": 0
+  }
+}

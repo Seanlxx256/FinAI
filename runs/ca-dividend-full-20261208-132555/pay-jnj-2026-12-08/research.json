@@ -1,0 +1,1157 @@
+{
+  "audit": {
+    "entries": [
+      {
+        "action": "batch_initialized",
+        "actor": "rule",
+        "at": "2026-12-08T05:53:50.946984+00:00",
+        "config_sha256": "efae37933520f7939bd41ebaf32b53f4f3a86d729b707618d051449554fa7a5d",
+        "entry_hash": "217d33cd696a98790a1356002faad57a71a7f3184d8fb1c87dd38bdbdeb5ce5b",
+        "manifest_seed_count": 1,
+        "network_allowed": true,
+        "previous_hash": "",
+        "real_model_allowed": true,
+        "seeds_sha256": "4819a6fb3abbcb97f5f6327715c3722a0911226e0bb9f9fbdea52173ef0d94f6",
+        "seq": 1,
+        "universe": [
+          "JNJ"
+        ],
+        "versions": [
+          "us-batch-6",
+          "content-parse-3",
+          "chunk-select-3",
+          "ai-reference-prompt-6",
+          "ai-reference-1"
+        ]
+      },
+      {
+        "action": "slice_started",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:53:50.960609+00:00",
+        "entry_hash": "295aa2d64e43344d13494d190fede45f79c550d6d2764c7034c4a81cd251f941",
+        "max_jobs": 17,
+        "max_model_calls": 6,
+        "max_model_tokens": 48000,
+        "max_seconds": 300,
+        "previous_hash": "217d33cd696a98790a1356002faad57a71a7f3184d8fb1c87dd38bdbdeb5ce5b",
+        "retry_snapshots": false,
+        "seq": 2
+      },
+      {
+        "action": "discovery_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T05:53:50.970454+00:00",
+        "attempts": [
+          {
+            "detail": "",
+            "elapsed_ms": 2307,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 1,
+            "source_type": "REGULATOR",
+            "step": "sec_submissions",
+            "url": "https://data.sec.gov/submissions/CIK0000200406.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1955,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 2,
+            "source_type": "REGULATOR",
+            "step": "sec_filing_index",
+            "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000201/index.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1275,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 3,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000201/jnj-20261201.htm"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1176,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 4,
+            "source_type": "REGULATOR",
+            "step": "sec_filing_index",
+            "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000189/index.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1253,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 5,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000189/a2026q3exhibit991.htm"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 2165,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 6,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000189/a2026q3exhibit992.htm"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 880,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 7,
+            "source_type": "REGULATOR",
+            "step": "sec_filing_index",
+            "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000146/index.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1793,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 8,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000146/a2026q2exhibit991.htm"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1822,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 9,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000146/a2026q2exhibit992.htm"
+          },
+          {
+            "detail": "http 301 same-origin location https://www.investor.jnj.com/overview/default.aspx",
+            "elapsed_ms": 1948,
+            "from_cache": false,
+            "http_status": 301,
+            "outcome": "HTTP_ERROR",
+            "route_version": "independent-us-discovery",
+            "seq": 10,
+            "source_type": "ISSUER",
+            "step": "official_ir_home",
+            "url": "https://www.investor.jnj.com/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 10745,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 11,
+            "source_type": "ISSUER",
+            "step": "official_ir_archive_page",
+            "url": "https://www.investor.jnj.com/overview/default.aspx"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 9859,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 12,
+            "source_type": "ISSUER",
+            "step": "official_ir_announcement",
+            "url": "https://www.investor.jnj.com/stock-info/dividend-history/default.aspx"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 9848,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 13,
+            "source_type": "ISSUER",
+            "step": "official_ir_announcement",
+            "url": "https://www.investor.jnj.com/pipeline/2026-Key-events/default.aspx"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 8636,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 14,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://www.investor.jnj.com/investor-news/default.aspx"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 9792,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 15,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://www.investor.jnj.com/resources/investor-faqs/default.aspx"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 9902,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 16,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://www.investor.jnj.com/financials/quarterly-results/default.aspx"
+          },
+          {
+            "detail": "not found",
+            "elapsed_ms": 9354,
+            "from_cache": false,
+            "http_status": 404,
+            "outcome": "NOT_FOUND",
+            "route_version": "independent-us-discovery",
+            "seq": 17,
+            "source_type": "ISSUER",
+            "step": "research_search_sitemap",
+            "url": "https://www.investor.jnj.com/sitemap.xml"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 2210,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 18,
+            "source_type": "REGULATOR",
+            "step": "research_read_indexed_sec_release",
+            "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000197/jnj-20260927.htm"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1646,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 19,
+            "source_type": "ISSUER",
+            "step": "research_read_release",
+            "url": "https://www.investor.jnj.com/investor-news/news-details/2026/Johnson--Johnson-Announces-64th-Consecutive-Year-of-Dividend-Increase-Raises-Quarterly-Dividend-by-3-1/default.aspx"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 10299,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 20,
+            "source_type": "ISSUER",
+            "step": "research_read_release",
+            "url": "https://www.investor.jnj.com/investor-news/news-details/2026/Johnson--Johnson-Announces-Quarterly-Dividend-for-Third-Quarter-2026/default.aspx"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (RemoteDisconnected)",
+            "elapsed_ms": 14246,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 21,
+            "source_type": "VENDOR",
+            "step": "search_publisher_archive",
+            "url": "https://www.nasdaq.com/market-activity/stocks/jnj/press-releases"
+          }
+        ],
+        "candidate_links": [
+          {
+            "digest": "cb4347c5dd795d77a0c27a11ec0124c596792b920a1e1f23048b42416be64644",
+            "new_occurrence": true,
+            "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000197/jnj-20260927.htm"
+          },
+          {
+            "digest": "8d767972b6bcfa731c80c4d1760e853c734e104d451efdd988ebb9434327fc4d",
+            "new_occurrence": true,
+            "url": "https://www.investor.jnj.com/investor-news/news-details/2026/Johnson--Johnson-Announces-64th-Consecutive-Year-of-Dividend-Increase-Raises-Quarterly-Dividend-by-3-1/default.aspx"
+          },
+          {
+            "digest": "672732364d0e29723d1b88a367492428d4bb5c2b790d6433e68bf8275afa1fe5",
+            "new_occurrence": true,
+            "url": "https://www.investor.jnj.com/investor-news/news-details/2026/Johnson--Johnson-Announces-Quarterly-Dividend-for-Third-Quarter-2026/default.aspx"
+          }
+        ],
+        "entry_hash": "e30aacfdeaa576055f335fa2073c53609e8ab42dc53c6babb89122e5183ddd7e",
+        "previous_hash": "295aa2d64e43344d13494d190fede45f79c550d6d2764c7034c4a81cd251f941",
+        "rejected": [],
+        "seq": 3,
+        "summary": {
+          "attempt_counts": {
+            "HTTP_ERROR": 1,
+            "NOT_FOUND": 1,
+            "OK": 18,
+            "ROBOTS_DISALLOWED": 1
+          },
+          "candidate_links": 3,
+          "coverage_gaps": [
+            "budget_limited",
+            "source_attempt_incomplete"
+          ],
+          "discovery_outcome": "candidate_found",
+          "documents_available": 7,
+          "ir": {
+            "archive_pages": [
+              {
+                "sha256": "7cc3ba3317d05bf03e34edcabbed3c557959aabe8da1f61017ae8637653e1db5",
+                "url": "https://www.investor.jnj.com/overview/default.aspx"
+              }
+            ],
+            "archive_stop": "no_next_link",
+            "background_pages": [
+              {
+                "sha256": "142838207666c73749a2676f10a0d2f830d7b4be3fdf65d503b1d858ee6461cb",
+                "url": "https://www.investor.jnj.com/stock-info/dividend-history/default.aspx"
+              }
+            ],
+            "budget_limited": false,
+            "candidate_links": 2,
+            "complete": false,
+            "dated_articles": [],
+            "links_attempted": 2,
+            "ranked_links": 6,
+            "same_host_links": 2,
+            "scope": "configured issuer archive and same-host articles",
+            "status": "examined"
+          },
+          "origin": "manifest",
+          "rejected_links": 0,
+          "research_agent": {
+            "actions": 11,
+            "actions_by_type": {
+              "navigate": 8,
+              "read": 3
+            },
+            "added_candidates": 3,
+            "audit_head": "d8898e0365ab57069d5b122a5b24ffeda0793985d8add1a576148d4603645e4b",
+            "authority": "research_only",
+            "case_id": "1cef5cddaf642f4c20f2eadce197227bcb6e7228779af53036ec4a4167e2961c",
+            "continuation": {
+              "blocked_hosts": [
+                "www.nasdaq.com"
+              ],
+              "frontier": [],
+              "state": "waiting_sources"
+            },
+            "coverage_complete": false,
+            "initial_candidates": 0,
+            "model_selections": 1,
+            "planner_calls": 1,
+            "planner_reported_tokens": {
+              "input": 455,
+              "output": 17
+            },
+            "remaining_evidence_need": {
+              "action": "find_corroborating_official_terms",
+              "component": "regular",
+              "component_unresolved": false,
+              "document": "cb4347c5dd795d77a0c27a11ec0124c596792b920a1e1f23048b42416be64644",
+              "event_key": "b94e38cd2b9689719760ffe54f8101dc748f5f78b3f895f35c6f4d4d67530247",
+              "fields": {
+                "amount": "1.34",
+                "pay_date": "2026-09-08",
+                "record_date": "2026-08-25"
+              },
+              "missing": [
+                "currency"
+              ],
+              "published": "2026-10-21"
+            },
+            "rounds": 2,
+            "stop": "no_new_permitted_leads"
+          },
+          "review_leads": [],
+          "sec": {
+            "archive_page_gaps": [],
+            "archive_page_limit_reached": false,
+            "archive_pages_selected": 0,
+            "budget_limited": true,
+            "cik": "200406",
+            "complete": false,
+            "filings_attempted": 3,
+            "identity_sha256": "451ee55f1edad40883c7dd50b7fa9aebdc30cdffdbb79842397730ffa1eaf3dc",
+            "identity_source": "registered_cohort",
+            "matching_filings": 8,
+            "max_documents_per_filing": 2,
+            "older_index_not_examined": true,
+            "recent_list_oldest": "2018-09-13",
+            "retrieval": {
+              "document_access_failures": {},
+              "documents_read": 5,
+              "filing_indexes_read": 3,
+              "filing_indexes_unavailable": 0,
+              "unselected_filings": 5
+            },
+            "scope": "EDGAR recent current reports and selected exhibits",
+            "start_precedes_recent": false,
+            "status": "examined"
+          },
+          "source_confirmation": {
+            "checks": [],
+            "unresolved_leads": [
+              {
+                "label": "Johnson & Johnson Announces Quarterly Dividend for Fourth Quarter 2026",
+                "search_rank": 1,
+                "url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-announces-quarterly-dividend-for-fourth-quarter-2026"
+              },
+              {
+                "label": "",
+                "search_rank": 6,
+                "url": "https://investor.jnj.com/investor-news/news-details/2026/Johnson--Johnson-Announces-Quarterly-Dividend-for-Fourth-Quarter-2026/default.aspx"
+              },
+              {
+                "label": "",
+                "search_rank": 7,
+                "url": "https://www.financecharts.com/compare/JNJ/dividends/dividends"
+              },
+              {
+                "label": "",
+                "search_rank": 11,
+                "url": "https://www.marketbeat.com/stocks/NYSE/JNJ/DIVIDEND/"
+              },
+              {
+                "label": "",
+                "search_rank": 16,
+                "url": "https://www.marketscreener.com/news/johnson-johnson-announces-quarterly-dividend-for-fourth-quarter-2026-ce785ddddc80f424"
+              },
+              {
+                "label": "",
+                "search_rank": 20,
+                "url": "https://www.kiplinger.com/investing/stocks/dividend-stocks/best-dividend-stocks-you-can-count-on"
+              },
+              {
+                "label": "",
+                "search_rank": 21,
+                "url": "https://www.kiplinger.com/investing/stocks/601018/kiplinger-dividend-15-our-favorite-dividend-paying-stocks"
+              },
+              {
+                "label": "Johnson & Johnson Announces Quarterly Dividend for Third Quarter 2026",
+                "search_rank": 1,
+                "url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-announces-quarterly-dividend-for-third-quarter-2026"
+              },
+              {
+                "label": "",
+                "search_rank": 6,
+                "url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-announces-64th-consecutive-year-of-dividend-increase-raises-quarterly-dividend-by-3-1"
+              },
+              {
+                "label": "",
+                "search_rank": 10,
+                "url": "https://www.tipranks.com/stocks/jnj/dividends"
+              },
+              {
+                "label": "",
+                "search_rank": 11,
+                "url": "https://stockanalysis.com/stocks/jnj/dividend/"
+              },
+              {
+                "label": "",
+                "search_rank": 12,
+                "url": "https://www.argusfa.com/en/stocks/jnj/dividends-per-share/"
+              }
+            ]
+          },
+          "ticker": "JNJ"
+        },
+        "ticker": "JNJ"
+      },
+      {
+        "action": "document_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T05:53:51.007153+00:00",
+        "decision": "no_rule_event",
+        "digest": "672732364d0e29723d1b88a367492428d4bb5c2b790d6433e68bf8275afa1fe5",
+        "entry_hash": "6410be962b61b9e4e43b0b1c3ac18e4e94e7baede086e0b822e2c06f79b5fccf",
+        "model_enqueued": true,
+        "previous_hash": "e30aacfdeaa576055f335fa2073c53609e8ab42dc53c6babb89122e5183ddd7e",
+        "result_sha256": "40b35d49c77f35f6469e3b0b4a8613af74522f0f11b68a2d83ae8de1be1aa5f2",
+        "seq": 4,
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "672732364d0e29723d1b88a367492428d4bb5c2b790d6433e68bf8275afa1fe5",
+            "outcome": "selected",
+            "url": "https://www.investor.jnj.com/investor-news/news-details/2026/Johnson--Johnson-Announces-Quarterly-Dividend-for-Third-Quarter-2026/default.aspx"
+          }
+        ]
+      },
+      {
+        "action": "document_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T05:53:51.043695+00:00",
+        "decision": "no_rule_event",
+        "digest": "8d767972b6bcfa731c80c4d1760e853c734e104d451efdd988ebb9434327fc4d",
+        "entry_hash": "23a21f6fbae002b4047c3cf02e958dde1b0216732663d4829d664400c2e840b5",
+        "model_enqueued": true,
+        "previous_hash": "6410be962b61b9e4e43b0b1c3ac18e4e94e7baede086e0b822e2c06f79b5fccf",
+        "result_sha256": "529f668fa73ef2509649289c03a38984c25cf1bd90ea277cc50c40bcf5e40abc",
+        "seq": 5,
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "8d767972b6bcfa731c80c4d1760e853c734e104d451efdd988ebb9434327fc4d",
+            "outcome": "selected",
+            "url": "https://www.investor.jnj.com/investor-news/news-details/2026/Johnson--Johnson-Announces-64th-Consecutive-Year-of-Dividend-Increase-Raises-Quarterly-Dividend-by-3-1/default.aspx"
+          }
+        ]
+      },
+      {
+        "action": "document_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T05:53:52.975968+00:00",
+        "decision": "rule_only",
+        "digest": "cb4347c5dd795d77a0c27a11ec0124c596792b920a1e1f23048b42416be64644",
+        "entry_hash": "f218c87903408c8e54963c629c96391abeefb96069abf2f0f1a094f9a0889530",
+        "model_enqueued": false,
+        "previous_hash": "23a21f6fbae002b4047c3cf02e958dde1b0216732663d4829d664400c2e840b5",
+        "result_sha256": "0d7bb57c28e8a547fef21fbf98be14beef27b9c5ed46a6f16dd8d5b9a2832e42",
+        "seq": 6,
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "cb4347c5dd795d77a0c27a11ec0124c596792b920a1e1f23048b42416be64644",
+            "outcome": "selected",
+            "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000197/jnj-20260927.htm"
+          }
+        ]
+      },
+      {
+        "action": "model_reserved",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:53:52.979967+00:00",
+        "charge": 1939,
+        "digest": "672732364d0e29723d1b88a367492428d4bb5c2b790d6433e68bf8275afa1fe5",
+        "entry_hash": "05e92684130912f21bd0d5f13a72849955253e0df2dd753aecc67485e96655eb",
+        "estimated_input": 1427,
+        "output_limit": 512,
+        "previous_hash": "f218c87903408c8e54963c629c96391abeefb96069abf2f0f1a094f9a0889530",
+        "prompt_sha256": "34ba549e5aa011af0bf53fd3ad1c8dbadacbc6b122ddd1c5497045086d4e6a6f",
+        "provider": "gpt-6.1-sol",
+        "seq": 7
+      },
+      {
+        "action": "model_recorded",
+        "actor": "live_model",
+        "at": "2026-12-08T05:53:56.780187+00:00",
+        "digest": "672732364d0e29723d1b88a367492428d4bb5c2b790d6433e68bf8275afa1fe5",
+        "entry_hash": "f5465521199ebf796e1720ad608eec33b2fd7cb68d234007b45d46fedc4854ac",
+        "input_tokens": 284,
+        "output_tokens": 52,
+        "previous_hash": "05e92684130912f21bd0d5f13a72849955253e0df2dd753aecc67485e96655eb",
+        "result_sha256": "327195f343241953932eea9d7e0cfc96fcd40ece10c1edb3e3697209f2a9741e",
+        "schema_ok": true,
+        "seq": 8,
+        "usage_basis": "reported"
+      },
+      {
+        "action": "model_reserved",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:53:56.784568+00:00",
+        "charge": 2713,
+        "digest": "8d767972b6bcfa731c80c4d1760e853c734e104d451efdd988ebb9434327fc4d",
+        "entry_hash": "1363ab6c29c910c10d1e8b91ad6f975c3556b8c20753215143dc454d6f070ea5",
+        "estimated_input": 2201,
+        "output_limit": 512,
+        "previous_hash": "f5465521199ebf796e1720ad608eec33b2fd7cb68d234007b45d46fedc4854ac",
+        "prompt_sha256": "4c48222bf69d818047308c7ce27e9bc3bf9bd4f5bda88e0d4cb179fe3c06c430",
+        "provider": "gpt-6.1-sol",
+        "seq": 9
+      },
+      {
+        "action": "model_recorded",
+        "actor": "live_model",
+        "at": "2026-12-08T05:53:59.637456+00:00",
+        "digest": "8d767972b6bcfa731c80c4d1760e853c734e104d451efdd988ebb9434327fc4d",
+        "entry_hash": "be24448a016b603c07661c919df2e07998b142b5ea6ebe2ccf1a541d5c518c1a",
+        "input_tokens": 488,
+        "output_tokens": 26,
+        "previous_hash": "1363ab6c29c910c10d1e8b91ad6f975c3556b8c20753215143dc454d6f070ea5",
+        "result_sha256": "fedd52f8fbdfeec802149c2a139ff5ad04e763235b73103e6277031e69dbfc66",
+        "schema_ok": true,
+        "seq": 10,
+        "usage_basis": "reported"
+      },
+      {
+        "action": "slice_stopped",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:53:59.642568+00:00",
+        "elapsed_ms": 8689,
+        "entry_hash": "8555050255e9ca7d0958334fb205a94adfac4da563c21ebb795a6fb673ef461d",
+        "jobs_completed": {
+          "discovery": 1,
+          "document": 3,
+          "model": 2
+        },
+        "parse_cache": {
+          "hits": 0,
+          "misses": 3
+        },
+        "previous_hash": "be24448a016b603c07661c919df2e07998b142b5ea6ebe2ccf1a541d5c518c1a",
+        "seq": 11,
+        "stop_reason": "idle"
+      }
+    ],
+    "head": "8555050255e9ca7d0958334fb205a94adfac4da563c21ebb795a6fb673ef461d",
+    "status": "verified"
+  },
+  "config": {
+    "caches": [
+      "E:\\work\\_UBS\\combined-ca\\runs\\ca-dividend-full-20261208-132555\\pay-jnj-2026-12-08\\snapshots"
+    ],
+    "discovery_limits": {
+      "max_archive_pages": 4,
+      "max_docs": 3,
+      "max_filings": 10,
+      "max_ir_links": 5,
+      "max_ir_pages": 3
+    },
+    "end": "2026-12-08",
+    "implementation_sha256": "f736ef0fb9579daac28c7ffd41b565fa79b86d7ea2a38c224fbb93af83393894",
+    "live_model_id": "gpt-6.1-sol",
+    "registry": {
+      "JNJ": {
+        "ir_home": "https://www.investor.jnj.com/"
+      }
+    },
+    "simulate_model": false,
+    "start": "2026-03-14",
+    "versions": [
+      "us-batch-6",
+      "content-parse-3",
+      "chunk-select-3",
+      "ai-reference-prompt-6",
+      "ai-reference-1"
+    ]
+  },
+  "coverage": [
+    {
+      "attempt_counts": {
+        "HTTP_ERROR": 1,
+        "NOT_FOUND": 1,
+        "OK": 18,
+        "ROBOTS_DISALLOWED": 1
+      },
+      "candidate_links": 3,
+      "coverage_gaps": [
+        "budget_limited",
+        "source_attempt_incomplete"
+      ],
+      "discovery_outcome": "candidate_found",
+      "documents_available": 7,
+      "elapsed_ms": 0,
+      "ir": {
+        "archive_pages": [
+          {
+            "sha256": "7cc3ba3317d05bf03e34edcabbed3c557959aabe8da1f61017ae8637653e1db5",
+            "url": "https://www.investor.jnj.com/overview/default.aspx"
+          }
+        ],
+        "archive_stop": "no_next_link",
+        "background_pages": [
+          {
+            "sha256": "142838207666c73749a2676f10a0d2f830d7b4be3fdf65d503b1d858ee6461cb",
+            "url": "https://www.investor.jnj.com/stock-info/dividend-history/default.aspx"
+          }
+        ],
+        "budget_limited": false,
+        "candidate_links": 2,
+        "complete": false,
+        "dated_articles": [],
+        "links_attempted": 2,
+        "ranked_links": 6,
+        "same_host_links": 2,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "examined"
+      },
+      "origin": "manifest",
+      "rejected_links": 0,
+      "research_agent": {
+        "actions": 11,
+        "actions_by_type": {
+          "navigate": 8,
+          "read": 3
+        },
+        "added_candidates": 3,
+        "audit_head": "d8898e0365ab57069d5b122a5b24ffeda0793985d8add1a576148d4603645e4b",
+        "authority": "research_only",
+        "case_id": "1cef5cddaf642f4c20f2eadce197227bcb6e7228779af53036ec4a4167e2961c",
+        "continuation": {
+          "blocked_hosts": [
+            "www.nasdaq.com"
+          ],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 0,
+        "model_selections": 1,
+        "planner_calls": 1,
+        "planner_reported_tokens": {
+          "input": 455,
+          "output": 17
+        },
+        "remaining_evidence_need": {
+          "action": "find_corroborating_official_terms",
+          "component": "regular",
+          "component_unresolved": false,
+          "document": "cb4347c5dd795d77a0c27a11ec0124c596792b920a1e1f23048b42416be64644",
+          "event_key": "b94e38cd2b9689719760ffe54f8101dc748f5f78b3f895f35c6f4d4d67530247",
+          "fields": {
+            "amount": "1.34",
+            "pay_date": "2026-09-08",
+            "record_date": "2026-08-25"
+          },
+          "missing": [
+            "currency"
+          ],
+          "published": "2026-10-21"
+        },
+        "rounds": 2,
+        "stop": "no_new_permitted_leads"
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": true,
+        "cik": "200406",
+        "complete": false,
+        "filings_attempted": 3,
+        "identity_sha256": "451ee55f1edad40883c7dd50b7fa9aebdc30cdffdbb79842397730ffa1eaf3dc",
+        "identity_source": "registered_cohort",
+        "matching_filings": 8,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2018-09-13",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 5,
+          "filing_indexes_read": 3,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 5
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "source_confirmation": {
+        "checks": [],
+        "unresolved_leads": [
+          {
+            "label": "Johnson & Johnson Announces Quarterly Dividend for Fourth Quarter 2026",
+            "search_rank": 1,
+            "url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-announces-quarterly-dividend-for-fourth-quarter-2026"
+          },
+          {
+            "label": "",
+            "search_rank": 6,
+            "url": "https://investor.jnj.com/investor-news/news-details/2026/Johnson--Johnson-Announces-Quarterly-Dividend-for-Fourth-Quarter-2026/default.aspx"
+          },
+          {
+            "label": "",
+            "search_rank": 7,
+            "url": "https://www.financecharts.com/compare/JNJ/dividends/dividends"
+          },
+          {
+            "label": "",
+            "search_rank": 11,
+            "url": "https://www.marketbeat.com/stocks/NYSE/JNJ/DIVIDEND/"
+          },
+          {
+            "label": "",
+            "search_rank": 16,
+            "url": "https://www.marketscreener.com/news/johnson-johnson-announces-quarterly-dividend-for-fourth-quarter-2026-ce785ddddc80f424"
+          },
+          {
+            "label": "",
+            "search_rank": 20,
+            "url": "https://www.kiplinger.com/investing/stocks/dividend-stocks/best-dividend-stocks-you-can-count-on"
+          },
+          {
+            "label": "",
+            "search_rank": 21,
+            "url": "https://www.kiplinger.com/investing/stocks/601018/kiplinger-dividend-15-our-favorite-dividend-paying-stocks"
+          },
+          {
+            "label": "Johnson & Johnson Announces Quarterly Dividend for Third Quarter 2026",
+            "search_rank": 1,
+            "url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-announces-quarterly-dividend-for-third-quarter-2026"
+          },
+          {
+            "label": "",
+            "search_rank": 6,
+            "url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-announces-64th-consecutive-year-of-dividend-increase-raises-quarterly-dividend-by-3-1"
+          },
+          {
+            "label": "",
+            "search_rank": 10,
+            "url": "https://www.tipranks.com/stocks/jnj/dividends"
+          },
+          {
+            "label": "",
+            "search_rank": 11,
+            "url": "https://stockanalysis.com/stocks/jnj/dividend/"
+          },
+          {
+            "label": "",
+            "search_rank": 12,
+            "url": "https://www.argusfa.com/en/stocks/jnj/dividends-per-share/"
+          }
+        ]
+      },
+      "ticker": "JNJ"
+    }
+  ],
+  "documents": [
+    {
+      "digest": "672732364d0e29723d1b88a367492428d4bb5c2b790d6433e68bf8275afa1fe5",
+      "elapsed_ms": 33,
+      "links": [
+        {
+          "published": "2026-07-15",
+          "source_type": "ISSUER",
+          "ticker": "JNJ",
+          "url": "https://www.investor.jnj.com/investor-news/news-details/2026/Johnson--Johnson-Announces-Quarterly-Dividend-for-Third-Quarter-2026/default.aspx"
+        }
+      ],
+      "result": {
+        "evidence_url": "https://www.investor.jnj.com/investor-news/news-details/2026/Johnson--Johnson-Announces-Quarterly-Dividend-for-Third-Quarter-2026/default.aspx",
+        "model_route": "no_rule_event",
+        "omitted_rows": 0,
+        "references": 3,
+        "review_next_step": "queue_model_review",
+        "rules_by_publication_date": {
+          "2026-07-15": []
+        },
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "672732364d0e29723d1b88a367492428d4bb5c2b790d6433e68bf8275afa1fe5",
+            "outcome": "selected",
+            "url": "https://www.investor.jnj.com/investor-news/news-details/2026/Johnson--Johnson-Announces-Quarterly-Dividend-for-Third-Quarter-2026/default.aspx"
+          }
+        ],
+        "unresolved_rules_by_publication_date": {}
+      },
+      "status": "done"
+    },
+    {
+      "digest": "8d767972b6bcfa731c80c4d1760e853c734e104d451efdd988ebb9434327fc4d",
+      "elapsed_ms": 34,
+      "links": [
+        {
+          "published": "2026-04-14",
+          "source_type": "ISSUER",
+          "ticker": "JNJ",
+          "url": "https://www.investor.jnj.com/investor-news/news-details/2026/Johnson--Johnson-Announces-64th-Consecutive-Year-of-Dividend-Increase-Raises-Quarterly-Dividend-by-3-1/default.aspx"
+        }
+      ],
+      "result": {
+        "evidence_url": "https://www.investor.jnj.com/investor-news/news-details/2026/Johnson--Johnson-Announces-64th-Consecutive-Year-of-Dividend-Increase-Raises-Quarterly-Dividend-by-3-1/default.aspx",
+        "model_route": "no_rule_event",
+        "omitted_rows": 0,
+        "references": 7,
+        "review_next_step": "queue_model_review",
+        "rules_by_publication_date": {
+          "2026-04-14": []
+        },
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "8d767972b6bcfa731c80c4d1760e853c734e104d451efdd988ebb9434327fc4d",
+            "outcome": "selected",
+            "url": "https://www.investor.jnj.com/investor-news/news-details/2026/Johnson--Johnson-Announces-64th-Consecutive-Year-of-Dividend-Increase-Raises-Quarterly-Dividend-by-3-1/default.aspx"
+          }
+        ],
+        "unresolved_rules_by_publication_date": {}
+      },
+      "status": "done"
+    },
+    {
+      "digest": "cb4347c5dd795d77a0c27a11ec0124c596792b920a1e1f23048b42416be64644",
+      "elapsed_ms": 1929,
+      "links": [
+        {
+          "published": "2026-10-21",
+          "source_type": "REGULATOR",
+          "ticker": "JNJ",
+          "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000197/jnj-20260927.htm"
+        }
+      ],
+      "result": {
+        "evidence_url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000197/jnj-20260927.htm",
+        "model_route": null,
+        "omitted_rows": 0,
+        "references": 4,
+        "rules_by_publication_date": {
+          "2026-10-21": [
+            {
+              "component": "regular",
+              "component_basis": "source_label",
+              "component_evidence": {
+                "quote": "regular cash dividend",
+                "source": {
+                  "paragraph_id": "p2"
+                },
+                "span": [
+                  269769,
+                  269790
+                ],
+                "value": "regular"
+              },
+              "field_errors": {},
+              "field_evidence": {
+                "amount": {
+                  "quote": "dividend of $1.34 per share",
+                  "source": {
+                    "paragraph_id": "p2"
+                  },
+                  "span": [
+                    269782,
+                    269809
+                  ],
+                  "value": "1.34"
+                },
+                "pay_date": {
+                  "quote": "payable on September 8, 2026",
+                  "source": {
+                    "paragraph_id": "p2"
+                  },
+                  "span": [
+                    269811,
+                    269839
+                  ],
+                  "value": "2026-09-08"
+                },
+                "record_date": {
+                  "quote": "shareholders of record as of August 25, 2026",
+                  "source": {
+                    "paragraph_id": "p2"
+                  },
+                  "span": [
+                    269844,
+                    269888
+                  ],
+                  "value": "2026-08-25"
+                }
+              },
+              "fields_grounded": 3,
+              "grounding_rejections": [],
+              "source": {
+                "paragraph_id": "p2"
+              }
+            },
+            {
+              "component": "regular",
+              "component_basis": "source_label",
+              "component_evidence": {
+                "quote": "regular cash dividend",
+                "source": {
+                  "paragraph_id": "p3"
+                },
+                "span": [
+                  269945,
+                  269966
+                ],
+                "value": "regular"
+              },
+              "field_errors": {},
+              "field_evidence": {
+                "amount": {
+                  "quote": "dividend of $1.34 per share",
+                  "source": {
+                    "paragraph_id": "p3"
+                  },
+                  "span": [
+                    269958,
+                    269985
+                  ],
+                  "value": "1.34"
+                },
+                "pay_date": {
+                  "quote": "payable on December 8, 2026",
+                  "source": {
+                    "paragraph_id": "p3"
+                  },
+                  "span": [
+                    269987,
+                    270014
+                  ],
+                  "value": "2026-12-08"
+                },
+                "record_date": {
+                  "quote": "shareholders of record as of November 24, 2026",
+                  "source": {
+                    "paragraph_id": "p3"
+                  },
+                  "span": [
+                    270019,
+                    270065
+                  ],
+                  "value": "2026-11-24"
+                }
+              },
+              "fields_grounded": 3,
+              "grounding_rejections": [],
+              "source": {
+                "paragraph_id": "p3"
+              }
+            }
+          ]
+        },
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "cb4347c5dd795d77a0c27a11ec0124c596792b920a1e1f23048b42416be64644",
+            "outcome": "selected",
+            "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000197/jnj-20260927.htm"
+          }
+        ],
+        "unresolved_rules_by_publication_date": {}
+      },
+      "status": "done"
+    }
+  ],
+  "mode": "pinned_sources_live_model",
+  "model": [
+    {
+      "charge": 336,
+      "digest": "672732364d0e29723d1b88a367492428d4bb5c2b790d6433e68bf8275afa1fe5",
+      "elapsed_ms": 3800,
+      "estimated_input": 1427,
+      "result": {
+        "errors": [],
+        "events": [
+          {
+            "component": "regular",
+            "component_basis": "model_proposal",
+            "field_errors": {
+              "amount": "unproven_or_unsupported_declaration"
+            },
+            "field_evidence": {},
+            "fields_grounded": 0,
+            "grounding_rejections": [
+              "event_fields_insufficient"
+            ],
+            "source": {
+              "paragraph_id": "p2"
+            }
+          }
+        ],
+        "input_tokens": 284,
+        "model_id": "gpt-6.1-sol",
+        "output_tokens": 52,
+        "schema_ok": true,
+        "usage_basis": "reported",
+        "usage_event_id": "0d3ca47e7db3478cad940367f0a98401"
+      },
+      "status": "done"
+    },
+    {
+      "charge": 514,
+      "digest": "8d767972b6bcfa731c80c4d1760e853c734e104d451efdd988ebb9434327fc4d",
+      "elapsed_ms": 2853,
+      "estimated_input": 2201,
+      "result": {
+        "errors": [],
+        "events": [
+          {
+            "component": "regular",
+            "component_basis": "model_proposal",
+            "field_errors": {
+              "amount": "unproven_or_unsupported_declaration"
+            },
+            "field_evidence": {},
+            "fields_grounded": 0,
+            "grounding_rejections": [
+              "event_fields_insufficient"
+            ],
+            "source": {
+              "paragraph_id": "p6"
+            }
+          }
+        ],
+        "input_tokens": 488,
+        "model_id": "gpt-6.1-sol",
+        "output_tokens": 26,
+        "schema_ok": true,
+        "usage_basis": "reported",
+        "usage_event_id": "9ae8bdf6c3894a919e8ccbaadd43e0dc"
+      },
+      "status": "done"
+    }
+  ],
+  "real_model_calls": 2,
+  "summary": {
+    "discovery_outcomes": {
+      "candidate_found": 1
+    },
+    "document_jobs": {
+      "done": 3
+    },
+    "model_budget": {
+      "reserved_or_spent_calls": 2,
+      "reserved_or_spent_tokens": 850,
+      "total_calls": 6,
+      "total_tokens": 48000
+    },
+    "model_jobs": {
+      "done": 2
+    },
+    "model_routes": {
+      "no_rule_event": 2
+    },
+    "occurrences": 3,
+    "reported_usage": {
+      "input_tokens": 772,
+      "output_tokens": 78
+    },
+    "sec_status": {
+      "examined": 1
+    },
+    "securities": 1,
+    "simulated_usage": {},
+    "uncertain_model_jobs": 0
+  }
+}

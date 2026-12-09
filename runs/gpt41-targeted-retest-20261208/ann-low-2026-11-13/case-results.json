@@ -1,0 +1,159 @@
+[
+  {
+    "attributed_release_leads": [],
+    "case_id": "55ef7c2984a40df5d65493416bd62ca387f8d5cfa1b863fb83328f877084eccf",
+    "documents": [
+      {
+        "context_assessment": {
+          "cached": false,
+          "called": true,
+          "document_sha256": "ba8f1300bdd53cc07e7fb77cd4518f0064a9c8d6cace8754eb9fc696f6e47f7b",
+          "input_tokens": 771,
+          "kind": "current",
+          "model_id": "gpt-4.1-2025-04-14",
+          "output_tokens": 169,
+          "prompt_sha256": "4584172f79557be835a46459ebfb31490ed56af7371c40068a6f419ef058df91",
+          "proposed_terms": {
+            "pay_date": {
+              "alignment": "model_field_quote",
+              "quote": "payable Feb. 3, 2027",
+              "span": [
+                3183,
+                3203
+              ],
+              "value": "2027-02-03"
+            },
+            "record_date": {
+              "alignment": "model_field_quote",
+              "quote": "shareholders of record as of Jan. 20, 2027",
+              "span": [
+                3208,
+                3250
+              ],
+              "value": "2027-01-20"
+            }
+          },
+          "quote": "The board of directors of Lowe's Companies, Inc. (NYSE: LOW) has declared a quarterly cash dividend of one dollar and 25 cents ($1.25) per share, payable Feb. 3, 2027, to shareholders of record as of Jan. 20, 2027.",
+          "rejected_terms": [
+            "amount"
+          ],
+          "span": [
+            3037,
+            3251
+          ],
+          "status": "grounded_proposal",
+          "usage_event_id": "91b77658d7c843f8b4718ec4433b9587"
+        },
+        "document_review": {
+          "receipt_id": "075770d5f5794f46a50a0aa908739eea",
+          "route": "no_rule_event",
+          "status": "completed"
+        },
+        "issues": [
+          "model_found_event_missing_from_rules",
+          "model_grounding_incomplete",
+          "no_grounded_rule_event"
+        ],
+        "model_events": [
+          {
+            "component": "regular",
+            "component_basis": "model_proposal",
+            "fields": {},
+            "issues": [
+              "event_fields_insufficient",
+              "per_share_amount_unbound"
+            ],
+            "source": {
+              "paragraph_id": "p5"
+            }
+          }
+        ],
+        "publication_date": "2026-11-13",
+        "rule_events": [],
+        "sha256": "ba8f1300bdd53cc07e7fb77cd4518f0064a9c8d6cace8754eb9fc696f6e47f7b",
+        "url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-declares-cash-dividend"
+      }
+    ],
+    "issues": [
+      {
+        "reason": "model_found_event_missing_from_rules",
+        "sha256": "ba8f1300bdd53cc07e7fb77cd4518f0064a9c8d6cace8754eb9fc696f6e47f7b",
+        "url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-declares-cash-dividend"
+      },
+      {
+        "reason": "model_grounding_incomplete",
+        "sha256": "ba8f1300bdd53cc07e7fb77cd4518f0064a9c8d6cace8754eb9fc696f6e47f7b",
+        "url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-declares-cash-dividend"
+      },
+      {
+        "reason": "no_grounded_rule_event",
+        "sha256": "ba8f1300bdd53cc07e7fb77cd4518f0064a9c8d6cace8754eb9fc696f6e47f7b",
+        "url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-declares-cash-dividend"
+      }
+    ],
+    "latest_known_candidate_publication": "2026-11-13",
+    "official_verdict": null,
+    "open_review_ids": [
+      "03fe17e198f685cd9e0ea7913b1e6e9599fae9dc25bc51f968a869e5d3c27aed",
+      "1f4dfd62b0b1b96f4065fb614e7e7a16ada6601cd2cafd959c78d4eba749addc",
+      "2cc9d38e4ef6e7e854f3bda03b1bbe592b5dd177e2d1e3f8144daa7979cc6f78"
+    ],
+    "research_audit_head": "42b3c296c64acace8f521b03692287212657ceda64d60ffa86e0f042c0d6914c",
+    "research_followup": {
+      "action": "resolve_unbound_event",
+      "document": "ba8f1300bdd53cc07e7fb77cd4518f0064a9c8d6cace8754eb9fc696f6e47f7b",
+      "event_key": "ba8f1300bdd53cc07e7fb77cd4518f0064a9c8d6cace8754eb9fc696f6e47f7b",
+      "missing": [
+        "distribution_amount",
+        "currency",
+        "record_date",
+        "pay_date"
+      ],
+      "published": "2026-11-13"
+    },
+    "revision": "aecea8ee5d7f811906e55bf7cbdba43aaf51c5db2adc1468d7f115f72b51b48e",
+    "scope_complete": false,
+    "search_continuation": {
+      "blocked_hosts": [
+        "corporate.lowes.com"
+      ],
+      "frontier": [],
+      "state": "waiting_sources"
+    },
+    "search_stop": "origin_confirmation_unresolved",
+    "source_confirmation": {
+      "checks": [
+        {
+          "confirmed_origins": {},
+          "outcome": "issuer_origin_unconfirmed",
+          "sha256": "8a3475c73b1679b3a85346f57e85ce5e7aea0a3dbc3ae03ce3f1378fa1b9df77",
+          "url": "https://www.nyse.com/quote/XNYS:LOW"
+        },
+        {
+          "confirmed_origins": {},
+          "outcome": "issuer_origin_unconfirmed",
+          "sha256": "33c8bbb6b0597200931578c6d3e1bd899a90b4c72ae27c13f759e6e94351ab80",
+          "url": "https://www.sec.gov/Archives/edgar/data/60667/000006066726000029/low-20260130.htm"
+        }
+      ],
+      "unresolved_leads": [
+        {
+          "label": "Financial Press Releases | Lowe’s Corporate",
+          "search_rank": 1,
+          "url": "https://corporate.lowes.com/investors/news-events/financial-press-releases"
+        },
+        {
+          "label": "# LOWE'S COMPANIES, INC. DECLARES CASH DIVIDEND",
+          "search_rank": 2,
+          "url": "https://corporate.lowes.com/generation/pdf/document-file.pdf?path=%2Fnewsroom%2Fpress-releases%2Flowes-companies-inc-declares-cash-dividend&token=hf5-SNmVpWrORN_yhxMIqQ"
+        }
+      ]
+    },
+    "state": "human_review_required",
+    "ticker": "LOW",
+    "window": [
+      "2026-11-13",
+      "2026-11-13"
+    ]
+  }
+]

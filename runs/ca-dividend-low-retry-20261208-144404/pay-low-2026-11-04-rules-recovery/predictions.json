@@ -1,0 +1,125 @@
+{
+  "case_build_elapsed_ms": {
+    "LOW": 290
+  },
+  "case_results_sha256": "922dfa24aae55c4359ec106b2714af1d2c2d35980cfb253b008a846b260295ac",
+  "protocol_sha256": "1006f01cd9f3a92ce8242b56e748861d54dca19519d1ad25159f18a2b7455df4",
+  "research_sha256": "9c76107e9ca3e8b363739b8e647faa411742f78ec784fe64ea7d95a731f23ceb",
+  "review_queue_sha256": "f185cb7ced128dc0211a155ba40b6f7a3fa7f19bb177c968eb836e9af8933d64",
+  "rows": [
+    {
+      "candidates": [
+        {
+          "accession": null,
+          "competing_components": [],
+          "doc_id": "0987283991d92dff",
+          "event_flags": [],
+          "event_type_hint": "CASH_DISTRIBUTION",
+          "fetched_at": "2026-12-08T06:48:16+00:00",
+          "field_suggestions": [
+            {
+              "extractor": "amount_per_share_v1",
+              "field": "distribution_amount",
+              "quote": "ANNOUNCES INCREASE IN QUARTERLY CASH DIVIDEND TO $1.25 PER SHARE",
+              "span": [
+                60,
+                87
+              ],
+              "value": "1.25"
+            },
+            {
+              "extractor": "currency_symbol_derived_v1",
+              "field": "currency",
+              "quote": "ANNOUNCES INCREASE IN QUARTERLY CASH DIVIDEND TO $1.25 PER SHARE",
+              "span": [
+                60,
+                87
+              ],
+              "value": "USD"
+            },
+            {
+              "extractor": "pay_payable_v1",
+              "field": "pay_date",
+              "quote": "(NYSE: LOW) has declared a quarterly cash dividend of one dollar and 25 cents ( $1.25 ) per share, payable Aug. 5, 2026, to shareholders of record as of July 22, 2026",
+              "span": [
+                3352,
+                3372
+              ],
+              "value": "2026-08-05"
+            },
+            {
+              "extractor": "record_holders_v1",
+              "field": "record_date",
+              "quote": "5, 2026, to shareholders of record as of July 22, 2026",
+              "span": [
+                3377,
+                3419
+              ],
+              "value": "2026-07-22"
+            }
+          ],
+          "publication_date": "2026-05-29",
+          "sha256": "c62b894505fcac4115ab3863d94cad18eebb6c3d6d1ea8ce9d8608fa454142cb",
+          "source_type": "ISSUER",
+          "status": "needs_event_review",
+          "url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-announces-increase-quarterly-cash-dividend-125-share-05-29-26"
+        }
+      ],
+      "evidence_log_sha256": "cdb7f8e999e36520c14ab9af4658b692140b02e269cf7cc1c478950d0561a2ea",
+      "review_leads": [],
+      "ticker": "LOW"
+    }
+  ],
+  "source_access_sha256": "d72f5454de36944b779f9fdd29cdffde67c1347e811bae423373e41457a14113",
+  "summary": {
+    "attributed_release_leads": 0,
+    "batch_outcomes": {
+      "candidate_found": 1
+    },
+    "candidates": 1,
+    "case_states": {
+      "human_review_required": 1
+    },
+    "context_calls": 0,
+    "continuation": {
+      "waiting_sources": 1
+    },
+    "document_model_calls": 0,
+    "initial_candidates": 1,
+    "issuer_status": {
+      "examined": 1
+    },
+    "model_configuration": "disabled",
+    "model_selected_actions": 0,
+    "navigation_and_read_actions": {
+      "navigate": 3
+    },
+    "new_candidate_documents": 0,
+    "planner_calls": 0,
+    "planner_calls_cap": 2,
+    "real_model_calls": 0,
+    "research_actions": 3,
+    "research_policy": "agent",
+    "reserved_document_calls": 3,
+    "review_leads": 0,
+    "review_queue": {
+      "human_review": 2
+    },
+    "shared_model_usage": [],
+    "tickers": 1,
+    "tickers_with_candidates": 1,
+    "wall_seconds": 40.13,
+    "work_slice": {
+      "elapsed_ms": 331,
+      "jobs_completed": {
+        "discovery": 1,
+        "document": 1
+      },
+      "parse_cache": {
+        "hits": 0,
+        "misses": 1
+      },
+      "stop_reason": "idle"
+    }
+  }
+}

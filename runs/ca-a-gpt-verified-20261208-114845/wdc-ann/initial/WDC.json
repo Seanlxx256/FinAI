@@ -1,0 +1,171 @@
+{
+  "candidate_count": 1,
+  "end": "2026-10-22",
+  "mode": "monitor-capture",
+  "note": "Candidate coverage only. Review against source text and normalize stable event identities before official feed import.",
+  "securities": [
+    {
+      "attempt_counts": {
+        "OK": 4,
+        "ROBOTS_DISALLOWED": 1
+      },
+      "attempts": [
+        {
+          "detail": "",
+          "elapsed_ms": 2204,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 1,
+          "source_type": "REGULATOR",
+          "step": "sec_submissions",
+          "url": "https://data.sec.gov/submissions/CIK0000106040.json"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 1815,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 2,
+          "source_type": "REGULATOR",
+          "step": "sec_filing_index",
+          "url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/index.json"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 2739,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 3,
+          "source_type": "REGULATOR",
+          "step": "sec_exhibit_document",
+          "url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/a4ex991-pressreleaseq127.htm"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 1705,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 4,
+          "source_type": "REGULATOR",
+          "step": "sec_exhibit_document",
+          "url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/wdc-20261022.htm"
+        },
+        {
+          "detail": "robots.txt returned 401/403; whole host off limits",
+          "elapsed_ms": 795,
+          "from_cache": false,
+          "http_status": null,
+          "outcome": "ROBOTS_DISALLOWED",
+          "route_version": "independent-us-discovery",
+          "seq": 5,
+          "source_type": "ISSUER",
+          "step": "official_ir_home",
+          "url": "https://investor.wdc.com/investor-relations"
+        }
+      ],
+      "candidates": [
+        {
+          "accession": "0001628280-26-066882",
+          "competing_components": [],
+          "doc_id": "516b52b34327bc2d",
+          "event_flags": [],
+          "event_type_hint": "CASH_DISTRIBUTION",
+          "fetched_at": "2026-12-08T03:54:45+00:00",
+          "field_suggestions": [
+            {
+              "extractor": "amount_per_share_v1",
+              "field": "distribution_amount",
+              "quote": "Dividend WD’s Board of Directors declared a cash dividend of $0.175 per share of the company’s common stock, which will be paid on December 17, 2026 to stockholders of record as of the close of business on December 4, 2026",
+              "span": [
+                3715,
+                3743
+              ],
+              "value": "0.175"
+            },
+            {
+              "extractor": "currency_symbol_derived_v1",
+              "field": "currency",
+              "quote": "Dividend WD’s Board of Directors declared a cash dividend of $0.175 per share of the company’s common stock, which will be paid on December 17, 2026 to stockholders of record as of the close of business on December 4, 2026",
+              "span": [
+                3715,
+                3743
+              ],
+              "value": "USD"
+            },
+            {
+              "extractor": "pay_payable_v1",
+              "field": "pay_date",
+              "quote": "Dividend WD’s Board of Directors declared a cash dividend of $0.175 per share of the company’s common stock, which will be paid on December 17, 2026 to stockholders of record as of the close of business on December 4, 2026",
+              "span": [
+                3789,
+                3814
+              ],
+              "value": "2026-12-17"
+            },
+            {
+              "extractor": "record_holders_v1",
+              "field": "record_date",
+              "quote": "Dividend WD’s Board of Directors declared a cash dividend of $0.175 per share of the company’s common stock, which will be paid on December 17, 2026 to stockholders of record as of the close of business on December 4, 2026",
+              "span": [
+                3818,
+                3888
+              ],
+              "value": "2026-12-04"
+            }
+          ],
+          "publication_date": "2026-10-22",
+          "sha256": "a38e81d1a1ec031ec694c98ca3bc05d0895fac17a05d9d14986f02b2c7d48d76",
+          "source_type": "REGULATOR",
+          "status": "needs_event_review",
+          "url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/a4ex991-pressreleaseq127.htm"
+        }
+      ],
+      "documents_available": 2,
+      "ir": {
+        "archive_pages": [],
+        "archive_stop": "page_unavailable",
+        "complete": false,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "home_unavailable",
+        "unavailable_page": "https://investor.wdc.com/investor-relations",
+        "unavailable_reason": "robots: robots.txt returned 401/403; whole host off limits"
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "106040",
+        "complete": false,
+        "filings_attempted": 1,
+        "identity_sha256": "fd804070ff55cfc6051e3b23d8c6913942b4d3ec7d78dcd68c1b410b2cb3ef95",
+        "identity_source": "registered_cohort",
+        "matching_filings": 1,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2019-03-08",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 2,
+          "filing_indexes_read": 1,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "ticker": "WDC"
+    }
+  ],
+  "start": "2026-10-22"
+}

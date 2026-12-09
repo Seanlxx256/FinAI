@@ -1,0 +1,732 @@
+{
+  "audit": {
+    "entries": [
+      {
+        "action": "batch_initialized",
+        "actor": "rule",
+        "at": "2026-12-08T05:31:49.542297+00:00",
+        "config_sha256": "98dc9f90dd0bef7fa3aee8addd6d4602bc9fbe5614718c36d893dc235d95b022",
+        "entry_hash": "48517780e9a7d959fac352de0af79e1a68a3fcf04d57c57233c9ab387466dd62",
+        "manifest_seed_count": 1,
+        "network_allowed": true,
+        "previous_hash": "",
+        "real_model_allowed": true,
+        "seeds_sha256": "ffb5078fa3482951fd3b1cde4d4d5b98e69299c19fda2b6aa248f3c539533939",
+        "seq": 1,
+        "universe": [
+          "BKR"
+        ],
+        "versions": [
+          "us-batch-6",
+          "content-parse-3",
+          "chunk-select-3",
+          "ai-reference-prompt-6",
+          "ai-reference-1"
+        ]
+      },
+      {
+        "action": "slice_started",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:31:49.556440+00:00",
+        "entry_hash": "e41e768187452c322c16a327410de276195f47b7ca5ce6d59f00a87287d6c8b6",
+        "max_jobs": 13,
+        "max_model_calls": 6,
+        "max_model_tokens": 48000,
+        "max_seconds": 300,
+        "previous_hash": "48517780e9a7d959fac352de0af79e1a68a3fcf04d57c57233c9ab387466dd62",
+        "retry_snapshots": false,
+        "seq": 2
+      },
+      {
+        "action": "discovery_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T05:31:49.565844+00:00",
+        "attempts": [
+          {
+            "detail": "",
+            "elapsed_ms": 2189,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 1,
+            "source_type": "REGULATOR",
+            "step": "sec_submissions",
+            "url": "https://data.sec.gov/submissions/CIK0001701605.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1916,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 2,
+            "source_type": "REGULATOR",
+            "step": "sec_filing_index",
+            "url": "https://www.sec.gov/Archives/edgar/data/1701605/000170160526000033/index.json"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 2562,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 3,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/1701605/000170160526000033/earningsreleaseex991093020.htm"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1105,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 4,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/1701605/000170160526000033/bkr-20261027.htm"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 2268,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 5,
+            "source_type": "ISSUER",
+            "step": "official_ir_home",
+            "url": "https://investors.bakerhughes.com/news/press-releases/default.aspx"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 10169,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 6,
+            "source_type": "ISSUER",
+            "step": "official_ir_announcement",
+            "url": "https://investors.bakerhughes.com/stock-info/dividend-history/default.aspx"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 9390,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 7,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://investors.bakerhughes.com/financials/quarterly-results/default.aspx"
+          },
+          {
+            "detail": "not found",
+            "elapsed_ms": 9573,
+            "from_cache": false,
+            "http_status": 404,
+            "outcome": "NOT_FOUND",
+            "route_version": "independent-us-discovery",
+            "seq": 8,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://investors.bakerhughes.com/financials/quarterly-results/CustomModules/"
+          },
+          {
+            "detail": "not found",
+            "elapsed_ms": 7543,
+            "from_cache": false,
+            "http_status": 404,
+            "outcome": "NOT_FOUND",
+            "route_version": "independent-us-discovery",
+            "seq": 9,
+            "source_type": "ISSUER",
+            "step": "research_search_sitemap",
+            "url": "https://investors.bakerhughes.com/sitemap.xml"
+          },
+          {
+            "detail": "not found",
+            "elapsed_ms": 9914,
+            "from_cache": false,
+            "http_status": 404,
+            "outcome": "NOT_FOUND",
+            "route_version": "independent-us-discovery",
+            "seq": 10,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://investors.bakerhughes.com/news/press-releases/CustomModules/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1295,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 11,
+            "source_type": "ISSUER",
+            "step": "research_read_release",
+            "url": "https://investors.bakerhughes.com/news/press-releases/news-details/2026/Baker-Hughes-Declares-Quarterly-Dividend-9b1492e78/default.aspx"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 10621,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 12,
+            "source_type": "ISSUER",
+            "step": "research_read_release",
+            "url": "https://investors.bakerhughes.com/news/press-releases/news-details/2026/Baker-Hughes-Declares-Quarterly-Dividend-9c424fae0/default.aspx"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 9423,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 13,
+            "source_type": "ISSUER",
+            "step": "research_read_release",
+            "url": "https://investors.bakerhughes.com/news/press-releases/news-details/2026/Baker-Hughes-Announces-Third-Quarter-2026-Results/default.aspx"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (RemoteDisconnected)",
+            "elapsed_ms": 14257,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 14,
+            "source_type": "VENDOR",
+            "step": "search_publisher_archive",
+            "url": "https://www.nasdaq.com/market-activity/stocks/bkr/press-releases"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 1275,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 15,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://investors.bakerhughes.com/news/press-releases/"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 10348,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 16,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://investors.bakerhughes.com/news/press-releases/default.aspx?page=1"
+          },
+          {
+            "detail": "",
+            "elapsed_ms": 10014,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 17,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://investors.bakerhughes.com/news/press-releases/default.aspx?page=2"
+          }
+        ],
+        "candidate_links": [
+          {
+            "digest": "7d9b09d3dd6d4c6c466a516e0d429a187965ba5172e94768f3549b5d3f158a6e",
+            "new_occurrence": true,
+            "url": "https://investors.bakerhughes.com/news/press-releases/news-details/2026/Baker-Hughes-Declares-Quarterly-Dividend-9b1492e78/default.aspx"
+          }
+        ],
+        "entry_hash": "415b3ad38014a85d9c13f2fcd2fbe9905682c5812babbb1c1121f8289f0b18e6",
+        "previous_hash": "e41e768187452c322c16a327410de276195f47b7ca5ce6d59f00a87287d6c8b6",
+        "rejected": [],
+        "seq": 3,
+        "summary": {
+          "attempt_counts": {
+            "NOT_FOUND": 3,
+            "OK": 13,
+            "ROBOTS_DISALLOWED": 1
+          },
+          "candidate_links": 1,
+          "coverage_gaps": [
+            "source_attempt_incomplete"
+          ],
+          "discovery_outcome": "candidate_found",
+          "documents_available": 3,
+          "ir": {
+            "archive_pages": [
+              {
+                "sha256": "1245dc1a021352afa7fee30edccabac111e1d4560d034dca237398ff47c82222",
+                "url": "https://investors.bakerhughes.com/news/press-releases/default.aspx"
+              }
+            ],
+            "archive_stop": "no_next_link",
+            "background_pages": [
+              {
+                "sha256": "4e5c00d288e195284865b4f9fbd6539e26260f83427f3c5a7bcb849298e12fba",
+                "url": "https://investors.bakerhughes.com/stock-info/dividend-history/default.aspx"
+              }
+            ],
+            "budget_limited": false,
+            "candidate_links": 1,
+            "complete": false,
+            "dated_articles": [],
+            "links_attempted": 1,
+            "ranked_links": 3,
+            "same_host_links": 1,
+            "scope": "configured issuer archive and same-host articles",
+            "status": "examined"
+          },
+          "origin": "manifest",
+          "rejected_links": 0,
+          "research_agent": {
+            "actions": 14,
+            "actions_by_type": {
+              "navigate": 10,
+              "read": 4
+            },
+            "added_candidates": 1,
+            "audit_head": "5cbc70a2cd525c182f2615d7ace633b3ee1a62e7fcb53d8c5c11ddcdb582dede",
+            "authority": "research_only",
+            "case_id": "39265863af349251c272e979566e3ec3cf2a983756cd9980bb70ea928f02b035",
+            "continuation": {
+              "blocked_hosts": [
+                "www.nasdaq.com"
+              ],
+              "frontier": [],
+              "state": "waiting_sources"
+            },
+            "coverage_complete": false,
+            "initial_candidates": 0,
+            "model_selections": 2,
+            "planner_calls": 2,
+            "planner_reported_tokens": {
+              "input": 866,
+              "output": 16
+            },
+            "remaining_evidence_need": {
+              "action": "find_corroborating_official_terms",
+              "document": "7d9b09d3dd6d4c6c466a516e0d429a187965ba5172e94768f3549b5d3f158a6e",
+              "missing": [
+                "currency"
+              ],
+              "published": "2026-10-27"
+            },
+            "rounds": 2,
+            "stop": "no_new_permitted_leads"
+          },
+          "research_exclusions": [
+            {
+              "doc_id": "b55b414d1861e11b",
+              "reason": "outside_disclosure_window",
+              "sha256": "6f781d91df9333bd66681a75a8b749482379d76d3e71e9e1f86cdd60698dc386",
+              "url": "https://investors.bakerhughes.com/news/press-releases/news-details/2026/Baker-Hughes-Declares-Quarterly-Dividend-9c424fae0/default.aspx"
+            }
+          ],
+          "review_leads": [],
+          "sec": {
+            "archive_page_gaps": [],
+            "archive_page_limit_reached": false,
+            "archive_pages_selected": 0,
+            "budget_limited": false,
+            "cik": "1701605",
+            "complete": false,
+            "filings_attempted": 1,
+            "identity_sha256": "a5ea45201d748b18eb4593047a3d1e3883fc4e7c8860032a99b86079853b6476",
+            "identity_source": "registered_cohort",
+            "matching_filings": 1,
+            "max_documents_per_filing": 2,
+            "older_index_not_examined": false,
+            "recent_list_oldest": "2017-03-29",
+            "retrieval": {
+              "document_access_failures": {},
+              "documents_read": 2,
+              "filing_indexes_read": 1,
+              "filing_indexes_unavailable": 0,
+              "unselected_filings": 0
+            },
+            "scope": "EDGAR recent current reports and selected exhibits",
+            "start_precedes_recent": false,
+            "status": "examined"
+          },
+          "source_confirmation": {
+            "checks": [],
+            "unresolved_leads": [
+              {
+                "label": "Baker Hughes Declares Quarterly Dividend",
+                "search_rank": 2,
+                "url": "https://www.globenewswire.com/news-release/2026/10/27/3389601/0/en/baker-hughes-declares-quarterly-dividend.html"
+              },
+              {
+                "label": "",
+                "search_rank": 11,
+                "url": "https://www.nasdaq.com/press-release/baker-hughes-declares-quarterly-dividend-2026-10-27"
+              },
+              {
+                "label": "",
+                "search_rank": 17,
+                "url": "https://finance.yahoo.com/markets/stocks/articles/baker-hughes-declares-quarterly-dividend-200500779.html"
+              },
+              {
+                "label": "",
+                "search_rank": 23,
+                "url": "https://www.kiplinger.com/investing/stocks/dividend-stocks/best-dividend-stocks-you-can-count-on"
+              },
+              {
+                "label": "",
+                "search_rank": 24,
+                "url": "https://www.kiplinger.com/investing/stocks/601018/kiplinger-dividend-15-our-favorite-dividend-paying-stocks"
+              }
+            ]
+          },
+          "ticker": "BKR"
+        },
+        "ticker": "BKR"
+      },
+      {
+        "action": "document_recorded",
+        "actor": "rule",
+        "at": "2026-12-08T05:31:49.614246+00:00",
+        "decision": "no_rule_event",
+        "digest": "7d9b09d3dd6d4c6c466a516e0d429a187965ba5172e94768f3549b5d3f158a6e",
+        "entry_hash": "dc5481258b96a745957f2a05f78d14ea952061cdde5a9acb53a4e350a8309cde",
+        "model_enqueued": true,
+        "previous_hash": "415b3ad38014a85d9c13f2fcd2fbe9905682c5812babbb1c1121f8289f0b18e6",
+        "result_sha256": "b83ed26608b96b1b3195fac911a04285fba34fe2e20edc2e879483ea6a3f20e7",
+        "seq": 4,
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "7d9b09d3dd6d4c6c466a516e0d429a187965ba5172e94768f3549b5d3f158a6e",
+            "outcome": "selected",
+            "url": "https://investors.bakerhughes.com/news/press-releases/news-details/2026/Baker-Hughes-Declares-Quarterly-Dividend-9b1492e78/default.aspx"
+          }
+        ]
+      },
+      {
+        "action": "model_reserved",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:31:49.618260+00:00",
+        "charge": 1742,
+        "digest": "7d9b09d3dd6d4c6c466a516e0d429a187965ba5172e94768f3549b5d3f158a6e",
+        "entry_hash": "199f1e6266eb61acb38600576f99b5837b709f376738b7abdf61f445e4b81374",
+        "estimated_input": 1230,
+        "output_limit": 512,
+        "previous_hash": "dc5481258b96a745957f2a05f78d14ea952061cdde5a9acb53a4e350a8309cde",
+        "prompt_sha256": "263927bb3154b8d81b8e8184ea30ad42bbd07dbfedc5f06b55de2a9d7612ecfa",
+        "provider": "gpt-6.1-sol",
+        "seq": 5
+      },
+      {
+        "action": "model_recorded",
+        "actor": "live_model",
+        "at": "2026-12-08T05:31:57.099901+00:00",
+        "digest": "7d9b09d3dd6d4c6c466a516e0d429a187965ba5172e94768f3549b5d3f158a6e",
+        "entry_hash": "73e1dcff840204bcc082fa4c5eb3735fc0c7bebab0a14e808283da15d324ed70",
+        "input_tokens": 225,
+        "output_tokens": 38,
+        "previous_hash": "199f1e6266eb61acb38600576f99b5837b709f376738b7abdf61f445e4b81374",
+        "result_sha256": "db6b93a6eb5f7e5228488e3a9430b9f1cf8e42b766bd290055423b0c45760592",
+        "schema_ok": true,
+        "seq": 6,
+        "usage_basis": "reported"
+      },
+      {
+        "action": "slice_stopped",
+        "actor": "scheduler",
+        "at": "2026-12-08T05:31:57.103240+00:00",
+        "elapsed_ms": 7554,
+        "entry_hash": "59f8c11979ae814b285cdcc18df9dfb301907f98563bfd3666d36c72aea55d28",
+        "jobs_completed": {
+          "discovery": 1,
+          "document": 1,
+          "model": 1
+        },
+        "parse_cache": {
+          "hits": 0,
+          "misses": 1
+        },
+        "previous_hash": "73e1dcff840204bcc082fa4c5eb3735fc0c7bebab0a14e808283da15d324ed70",
+        "seq": 7,
+        "stop_reason": "idle"
+      }
+    ],
+    "head": "59f8c11979ae814b285cdcc18df9dfb301907f98563bfd3666d36c72aea55d28",
+    "status": "verified"
+  },
+  "config": {
+    "caches": [
+      "E:\\work\\_UBS\\combined-ca\\runs\\ca-dividend-full-20261208-132555\\ann-bkr-2026-10-27\\snapshots"
+    ],
+    "discovery_limits": {
+      "max_archive_pages": 4,
+      "max_docs": 3,
+      "max_filings": 10,
+      "max_ir_links": 5,
+      "max_ir_pages": 3
+    },
+    "end": "2026-10-27",
+    "implementation_sha256": "f736ef0fb9579daac28c7ffd41b565fa79b86d7ea2a38c224fbb93af83393894",
+    "live_model_id": "gpt-6.1-sol",
+    "registry": {
+      "BKR": {
+        "ir_home": "https://investors.bakerhughes.com/news/press-releases/default.aspx"
+      }
+    },
+    "simulate_model": false,
+    "start": "2026-10-27",
+    "versions": [
+      "us-batch-6",
+      "content-parse-3",
+      "chunk-select-3",
+      "ai-reference-prompt-6",
+      "ai-reference-1"
+    ]
+  },
+  "coverage": [
+    {
+      "attempt_counts": {
+        "NOT_FOUND": 3,
+        "OK": 13,
+        "ROBOTS_DISALLOWED": 1
+      },
+      "candidate_links": 1,
+      "coverage_gaps": [
+        "source_attempt_incomplete"
+      ],
+      "discovery_outcome": "candidate_found",
+      "documents_available": 3,
+      "elapsed_ms": 0,
+      "ir": {
+        "archive_pages": [
+          {
+            "sha256": "1245dc1a021352afa7fee30edccabac111e1d4560d034dca237398ff47c82222",
+            "url": "https://investors.bakerhughes.com/news/press-releases/default.aspx"
+          }
+        ],
+        "archive_stop": "no_next_link",
+        "background_pages": [
+          {
+            "sha256": "4e5c00d288e195284865b4f9fbd6539e26260f83427f3c5a7bcb849298e12fba",
+            "url": "https://investors.bakerhughes.com/stock-info/dividend-history/default.aspx"
+          }
+        ],
+        "budget_limited": false,
+        "candidate_links": 1,
+        "complete": false,
+        "dated_articles": [],
+        "links_attempted": 1,
+        "ranked_links": 3,
+        "same_host_links": 1,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "examined"
+      },
+      "origin": "manifest",
+      "rejected_links": 0,
+      "research_agent": {
+        "actions": 14,
+        "actions_by_type": {
+          "navigate": 10,
+          "read": 4
+        },
+        "added_candidates": 1,
+        "audit_head": "5cbc70a2cd525c182f2615d7ace633b3ee1a62e7fcb53d8c5c11ddcdb582dede",
+        "authority": "research_only",
+        "case_id": "39265863af349251c272e979566e3ec3cf2a983756cd9980bb70ea928f02b035",
+        "continuation": {
+          "blocked_hosts": [
+            "www.nasdaq.com"
+          ],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 0,
+        "model_selections": 2,
+        "planner_calls": 2,
+        "planner_reported_tokens": {
+          "input": 866,
+          "output": 16
+        },
+        "remaining_evidence_need": {
+          "action": "find_corroborating_official_terms",
+          "document": "7d9b09d3dd6d4c6c466a516e0d429a187965ba5172e94768f3549b5d3f158a6e",
+          "missing": [
+            "currency"
+          ],
+          "published": "2026-10-27"
+        },
+        "rounds": 2,
+        "stop": "no_new_permitted_leads"
+      },
+      "research_exclusions": [
+        {
+          "doc_id": "b55b414d1861e11b",
+          "reason": "outside_disclosure_window",
+          "sha256": "6f781d91df9333bd66681a75a8b749482379d76d3e71e9e1f86cdd60698dc386",
+          "url": "https://investors.bakerhughes.com/news/press-releases/news-details/2026/Baker-Hughes-Declares-Quarterly-Dividend-9c424fae0/default.aspx"
+        }
+      ],
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "1701605",
+        "complete": false,
+        "filings_attempted": 1,
+        "identity_sha256": "a5ea45201d748b18eb4593047a3d1e3883fc4e7c8860032a99b86079853b6476",
+        "identity_source": "registered_cohort",
+        "matching_filings": 1,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": false,
+        "recent_list_oldest": "2017-03-29",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 2,
+          "filing_indexes_read": 1,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "source_confirmation": {
+        "checks": [],
+        "unresolved_leads": [
+          {
+            "label": "Baker Hughes Declares Quarterly Dividend",
+            "search_rank": 2,
+            "url": "https://www.globenewswire.com/news-release/2026/10/27/3389601/0/en/baker-hughes-declares-quarterly-dividend.html"
+          },
+          {
+            "label": "",
+            "search_rank": 11,
+            "url": "https://www.nasdaq.com/press-release/baker-hughes-declares-quarterly-dividend-2026-10-27"
+          },
+          {
+            "label": "",
+            "search_rank": 17,
+            "url": "https://finance.yahoo.com/markets/stocks/articles/baker-hughes-declares-quarterly-dividend-200500779.html"
+          },
+          {
+            "label": "",
+            "search_rank": 23,
+            "url": "https://www.kiplinger.com/investing/stocks/dividend-stocks/best-dividend-stocks-you-can-count-on"
+          },
+          {
+            "label": "",
+            "search_rank": 24,
+            "url": "https://www.kiplinger.com/investing/stocks/601018/kiplinger-dividend-15-our-favorite-dividend-paying-stocks"
+          }
+        ]
+      },
+      "ticker": "BKR"
+    }
+  ],
+  "documents": [
+    {
+      "digest": "7d9b09d3dd6d4c6c466a516e0d429a187965ba5172e94768f3549b5d3f158a6e",
+      "elapsed_ms": 45,
+      "links": [
+        {
+          "published": "2026-10-27",
+          "source_type": "ISSUER",
+          "ticker": "BKR",
+          "url": "https://investors.bakerhughes.com/news/press-releases/news-details/2026/Baker-Hughes-Declares-Quarterly-Dividend-9b1492e78/default.aspx"
+        }
+      ],
+      "result": {
+        "evidence_url": "https://investors.bakerhughes.com/news/press-releases/news-details/2026/Baker-Hughes-Declares-Quarterly-Dividend-9b1492e78/default.aspx",
+        "model_route": "no_rule_event",
+        "omitted_rows": 0,
+        "references": 1,
+        "review_next_step": "queue_model_review",
+        "rules_by_publication_date": {
+          "2026-10-27": []
+        },
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "7d9b09d3dd6d4c6c466a516e0d429a187965ba5172e94768f3549b5d3f158a6e",
+            "outcome": "selected",
+            "url": "https://investors.bakerhughes.com/news/press-releases/news-details/2026/Baker-Hughes-Declares-Quarterly-Dividend-9b1492e78/default.aspx"
+          }
+        ],
+        "unresolved_rules_by_publication_date": {}
+      },
+      "status": "done"
+    }
+  ],
+  "mode": "pinned_sources_live_model",
+  "model": [
+    {
+      "charge": 263,
+      "digest": "7d9b09d3dd6d4c6c466a516e0d429a187965ba5172e94768f3549b5d3f158a6e",
+      "elapsed_ms": 7482,
+      "estimated_input": 1230,
+      "result": {
+        "errors": [],
+        "events": [],
+        "input_tokens": 225,
+        "model_id": "gpt-6.1-sol",
+        "output_tokens": 38,
+        "schema_ok": true,
+        "usage_basis": "reported",
+        "usage_event_id": "c4e9f053314540808e1e5460867fad18"
+      },
+      "status": "done"
+    }
+  ],
+  "real_model_calls": 1,
+  "summary": {
+    "discovery_outcomes": {
+      "candidate_found": 1
+    },
+    "document_jobs": {
+      "done": 1
+    },
+    "model_budget": {
+      "reserved_or_spent_calls": 1,
+      "reserved_or_spent_tokens": 263,
+      "total_calls": 6,
+      "total_tokens": 48000
+    },
+    "model_jobs": {
+      "done": 1
+    },
+    "model_routes": {
+      "no_rule_event": 1
+    },
+    "occurrences": 1,
+    "reported_usage": {
+      "input_tokens": 225,
+      "output_tokens": 38
+    },
+    "sec_status": {
+      "examined": 1
+    },
+    "securities": 1,
+    "simulated_usage": {},
+    "uncertain_model_jobs": 0
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "candidate_count": 0,
+  "end": "2026-09-28",
+  "mode": "monitor-capture",
+  "note": "Candidate coverage only. Review against source text and normalize stable event identities before official feed import.",
+  "securities": [
+    {
+      "attempt_counts": {
+        "OK": 6
+      },
+      "attempts": [
+        {
+          "detail": "",
+          "elapsed_ms": 2175,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 1,
+          "source_type": "REGULATOR",
+          "step": "sec_submissions",
+          "url": "https://data.sec.gov/submissions/CIK0000004962.json"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 2478,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 2,
+          "source_type": "ISSUER",
+          "step": "official_ir_home",
+          "url": "https://americanexpress.mediaroom.com/"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 1113,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 3,
+          "source_type": "ISSUER",
+          "step": "official_ir_feed",
+          "url": "https://americanexpress.mediaroom.com/news-releases?pagetemplate=rss"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 1478,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 4,
+          "source_type": "ISSUER",
+          "step": "official_ir_announcement",
+          "url": "https://americanexpress.mediaroom.com/news-releases?l=10"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 1769,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 5,
+          "source_type": "ISSUER",
+          "step": "official_ir_announcement",
+          "url": "https://americanexpress.mediaroom.com/news-releases?l=100"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 1490,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 6,
+          "source_type": "ISSUER",
+          "step": "official_ir_announcement",
+          "url": "https://americanexpress.mediaroom.com/news-releases?l=25"
+        }
+      ],
+      "candidates": [],
+      "documents_available": 0,
+      "ir": {
+        "archive_pages": [
+          {
+            "sha256": "084000ca0b1411f9aa8cac66bf6c81ea3c53fcdefc1d96195bd25652561eabc8",
+            "url": "https://americanexpress.mediaroom.com/"
+          }
+        ],
+        "archive_stop": "no_next_link",
+        "budget_limited": true,
+        "candidate_links": 14,
+        "complete": false,
+        "dated_articles": [],
+        "feed": {
+          "ok": true,
+          "sha256": "7357350f74729924a7c787eab5d1e24bfbf9c500ac9d2b2a2140dfaa7b96046d",
+          "url": "https://americanexpress.mediaroom.com/news-releases?pagetemplate=rss"
+        },
+        "links_attempted": 3,
+        "ranked_links": 145,
+        "same_host_links": 19,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "examined",
+        "unresolved_articles": [
+          {
+            "reason": "publisher_identity_mismatch",
+            "sha256": "a52484537689423e0c343878e73e697e614778c57ec7dbae808960e816a6332f",
+            "url": "https://americanexpress.mediaroom.com/news-releases?l=10"
+          },
+          {
+            "reason": "publisher_identity_mismatch",
+            "sha256": "0286c0cc68892bd6d1609d6c5302a6804e7929367b61a31c3a45a66464378733",
+            "url": "https://americanexpress.mediaroom.com/news-releases?l=100"
+          },
+          {
+            "reason": "publisher_identity_mismatch",
+            "sha256": "1503a21c50bc1c87bfa6e2e88ac4fdd4e1f376d37400939b45d2af782a890f60",
+            "url": "https://americanexpress.mediaroom.com/news-releases?l=25"
+          }
+        ]
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "4962",
+        "complete": false,
+        "filings_attempted": 0,
+        "identity_sha256": "df4f6b8494806dec25f016597201a64237c46cdbe56ce6c45e3d9b6e02c0a68b",
+        "identity_source": "registered_cohort",
+        "matching_filings": 0,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2020-01-30",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 0,
+          "filing_indexes_read": 0,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "ticker": "AXP"
+    }
+  ],
+  "start": "2026-09-28"
+}

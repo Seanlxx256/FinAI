@@ -1,0 +1,360 @@
+[
+  {
+    "attributed_release_leads": [],
+    "case_id": "3559f4b0fb737797d6126be9b74a79d4fc97a180f243fea9b124fc7de874d321",
+    "documents": [
+      {
+        "context_assessment": {
+          "cached": false,
+          "called": true,
+          "document_sha256": "4deb76ded2f040136f32d61c8011c42240d5abccc3065eb1575a9cb16d99e1bb",
+          "input_tokens": 791,
+          "kind": "current",
+          "model_id": "gpt-6.1-sol",
+          "output_tokens": 138,
+          "prompt_sha256": "d3416fb8f5a64f0aa479df05fbde16360dda1be890a4878d4efb4ffde20ac005",
+          "proposed_terms": {},
+          "quote": "AbbVie is announcing today that its board of directors declared an increase in the company's quarterly cash dividend from $1.73 per share to $1.82 per share beginning with the dividend payable on February 16, 2027 to shareholders of record as of January 15, 2027.",
+          "rejected_terms": [
+            "ambiguous_event_terms"
+          ],
+          "span": [
+            20164,
+            20427
+          ],
+          "status": "grounded_proposal",
+          "usage_event_id": "b9d1022d8ad74fd9afe68c72d8ef962c"
+        },
+        "document_review": {
+          "receipt_id": "7d4be7d5457a43b0b4f3a2450de70b11",
+          "route": "no_rule_event",
+          "status": "completed"
+        },
+        "issues": [
+          "model_found_event_missing_from_rules",
+          "model_grounding_incomplete",
+          "no_grounded_rule_event"
+        ],
+        "model_events": [
+          {
+            "component": "regular",
+            "component_basis": "model_proposal",
+            "fields": {},
+            "issues": [
+              "ambiguous_per_share_rate",
+              "event_fields_insufficient"
+            ],
+            "source": {
+              "paragraph_id": "p3"
+            }
+          }
+        ],
+        "publication_date": "2026-10-30",
+        "rule_events": [],
+        "sha256": "4deb76ded2f040136f32d61c8011c42240d5abccc3065eb1575a9cb16d99e1bb",
+        "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000033/abbv-20260930xexhibit991.htm"
+      },
+      {
+        "context_assessment": {
+          "cached": false,
+          "called": true,
+          "document_sha256": "a2f8f1f4d67829b35bb35bd563014c4a90a7c15dd102b13cc6a9f44515a9192f",
+          "input_tokens": 1365,
+          "kind": "historical",
+          "model_id": "gpt-6.1-sol",
+          "output_tokens": 43,
+          "prompt_sha256": "a81f9736722dab727e00143bdaa9a6bba9d1cec2e5370a75eeb477ca6a3d970c",
+          "proposed_terms": {},
+          "quote": "Dividends declared — — — — ( 9,223 ) — — ( 9,223 )",
+          "rejected_terms": [],
+          "span": [
+            68433,
+            68483
+          ],
+          "status": "grounded_proposal",
+          "usage_event_id": "8821aba23d394b56a1e9530034e23d08"
+        },
+        "document_review": {
+          "receipt_id": "9676d06d929c4f59a4c719e4ee443216",
+          "route": "incomplete_or_ambiguous",
+          "status": "completed"
+        },
+        "issues": [
+          "component_needs_review",
+          "model_grounding_incomplete",
+          "rule_model_conflict",
+          "terms_incomplete"
+        ],
+        "missing_terms": [
+          "currency"
+        ],
+        "model_events": [
+          {
+            "component": "regular",
+            "component_basis": "model_proposal",
+            "fields": {
+              "amount": {
+                "quote": "dividend of $1.73 per share",
+                "source": {
+                  "paragraph_id": "p4"
+                },
+                "span": [
+                  167253,
+                  167280
+                ],
+                "value": "1.73"
+              },
+              "pay_date": {
+                "quote": "payable on November 16, 2026",
+                "source": {
+                  "paragraph_id": "p4"
+                },
+                "span": [
+                  167354,
+                  167382
+                ],
+                "value": "2026-11-16"
+              },
+              "record_date": {
+                "quote": "stockholders of record at the close of business on October 15, 2026",
+                "source": {
+                  "paragraph_id": "p4"
+                },
+                "span": [
+                  167285,
+                  167352
+                ],
+                "value": "2026-10-15"
+              }
+            },
+            "issues": [],
+            "source": {
+              "paragraph_id": "p4"
+            }
+          },
+          {
+            "component": "regular",
+            "component_basis": "model_proposal",
+            "fields": {},
+            "issues": [
+              "event_fields_insufficient",
+              "per_share_amount_unbound"
+            ],
+            "source": {
+              "paragraph_id": "p5"
+            }
+          }
+        ],
+        "publication_date": "2026-11-03",
+        "rule_events": [
+          {
+            "component": "unknown",
+            "component_basis": "unproven",
+            "fields": {
+              "amount": {
+                "quote": "dividend of $1.73 per share",
+                "source": {
+                  "paragraph_id": "p4"
+                },
+                "span": [
+                  167253,
+                  167280
+                ],
+                "value": "1.73"
+              },
+              "pay_date": {
+                "quote": "payable on November 16, 2026",
+                "source": {
+                  "paragraph_id": "p4"
+                },
+                "span": [
+                  167354,
+                  167382
+                ],
+                "value": "2026-11-16"
+              },
+              "record_date": {
+                "quote": "stockholders of record at the close of business on October 15, 2026",
+                "source": {
+                  "paragraph_id": "p4"
+                },
+                "span": [
+                  167285,
+                  167352
+                ],
+                "value": "2026-10-15"
+              }
+            },
+            "issues": [
+              "component_needs_review"
+            ],
+            "source": {
+              "paragraph_id": "p4"
+            }
+          }
+        ],
+        "sha256": "a2f8f1f4d67829b35bb35bd563014c4a90a7c15dd102b13cc6a9f44515a9192f",
+        "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000037/abbv-20260930.htm"
+      }
+    ],
+    "issues": [
+      {
+        "reason": "model_found_event_missing_from_rules",
+        "sha256": "4deb76ded2f040136f32d61c8011c42240d5abccc3065eb1575a9cb16d99e1bb",
+        "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000033/abbv-20260930xexhibit991.htm"
+      },
+      {
+        "reason": "model_grounding_incomplete",
+        "sha256": "4deb76ded2f040136f32d61c8011c42240d5abccc3065eb1575a9cb16d99e1bb",
+        "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000033/abbv-20260930xexhibit991.htm"
+      },
+      {
+        "reason": "no_grounded_rule_event",
+        "sha256": "4deb76ded2f040136f32d61c8011c42240d5abccc3065eb1575a9cb16d99e1bb",
+        "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000033/abbv-20260930xexhibit991.htm"
+      },
+      {
+        "reason": "component_needs_review",
+        "sha256": "a2f8f1f4d67829b35bb35bd563014c4a90a7c15dd102b13cc6a9f44515a9192f",
+        "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000037/abbv-20260930.htm"
+      },
+      {
+        "reason": "model_grounding_incomplete",
+        "sha256": "a2f8f1f4d67829b35bb35bd563014c4a90a7c15dd102b13cc6a9f44515a9192f",
+        "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000037/abbv-20260930.htm"
+      },
+      {
+        "reason": "rule_model_conflict",
+        "sha256": "a2f8f1f4d67829b35bb35bd563014c4a90a7c15dd102b13cc6a9f44515a9192f",
+        "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000037/abbv-20260930.htm"
+      },
+      {
+        "reason": "terms_incomplete",
+        "sha256": "a2f8f1f4d67829b35bb35bd563014c4a90a7c15dd102b13cc6a9f44515a9192f",
+        "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000037/abbv-20260930.htm"
+      }
+    ],
+    "latest_known_candidate_publication": "2026-11-03",
+    "official_verdict": null,
+    "open_review_ids": [
+      "0190e802f0cb5a46243aacd2588d132bd553b77a31aed60f59edfafc6ad24cf5",
+      "2a7c5b6e866dfaf88d05e02ce397d811607eb21c7543873e0f70458df4ef6a5a",
+      "3d36c7b7d98cfcd71addb55e633f908284b3b28c58c7a31f20c5164b5f88c2d4",
+      "a43f4ade953ac90b958ecbfc7896b9e6f9405cfd19bbbca378e917737ddd1aca",
+      "c149a1a0c70bcbf8a2aa512d64b21415d2010184f759c1f559fa8973848209b8",
+      "e802e82223c8bdba809f6e73430eb7b8fb131c42af94c0215e7a501abc76a5f7",
+      "ee60edab5a7a9e0331d49b1048fc27c83fc2dc917706d62ce6bcc82c0d0897c1"
+    ],
+    "research_audit_head": "d41f8227adcab94d843b23a9cfb9afa0c7db9cec1fe22531f7058857c71dbce5",
+    "research_followup": {
+      "action": "find_corroborating_official_terms",
+      "component": "unknown",
+      "component_unresolved": true,
+      "document": "a2f8f1f4d67829b35bb35bd563014c4a90a7c15dd102b13cc6a9f44515a9192f",
+      "event_key": "deeae4fa6bc3c6206015b34a2c42c5575f60451d211774dd3e929aa041dd26fc",
+      "fields": {
+        "amount": "1.73",
+        "pay_date": "2026-11-16",
+        "record_date": "2026-10-15"
+      },
+      "missing": [
+        "currency"
+      ],
+      "published": "2026-11-03"
+    },
+    "revision": "ca5eb3ac2378223c1c3f330e9614b8e40baf4b04c3c7f90f76621b9dcdbc11e5",
+    "scope_complete": false,
+    "search_continuation": {
+      "blocked_hosts": [
+        "news.abbvie.com"
+      ],
+      "frontier": [],
+      "state": "waiting_sources"
+    },
+    "search_stop": "origin_confirmation_unresolved",
+    "source_confirmation": {
+      "checks": [
+        {
+          "confirmed_origins": {},
+          "outcome": "issuer_origin_unconfirmed",
+          "sha256": "23e647d044c181aa8d4e2778c83f4fd950d6a6a943fe3c429256065a99155abb",
+          "url": "https://www.nyse.com/quote/XNYS:ABBV"
+        },
+        {
+          "confirmed_origins": {},
+          "outcome": "issuer_origin_unconfirmed",
+          "sha256": "dac2ec2c533fa85caefcd943a5421de9ce57f43bf4c05edd8df70487dddf0a03",
+          "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000008/abbv-20251231.htm"
+        }
+      ],
+      "unresolved_leads": [
+        {
+          "label": "AbbVie Reports Third-Quarter 2026 Financial Results - Oct 30, 2026",
+          "search_rank": 1,
+          "url": "https://news.abbvie.com/2026-10-30-AbbVie-Reports-Third-Quarter-2026-Financial-Results"
+        },
+        {
+          "label": "",
+          "search_rank": 3,
+          "url": "https://news.abbvie.com/2026-09-10-AbbVie-Declares-Quarterly-Dividend"
+        },
+        {
+          "label": "",
+          "search_rank": 11,
+          "url": "https://www.prnewswire.com/news-releases/abbvie-declares-quarterly-dividend-302875664.html"
+        },
+        {
+          "label": "",
+          "search_rank": 18,
+          "url": "https://www.marketbeat.com/stocks/NYSE/ABBV/DIVIDEND/"
+        },
+        {
+          "label": "",
+          "search_rank": 20,
+          "url": "https://www.reddit.com/r/dividends/comments/1xjivih/abbvie_abbv_dividend_increase_2027/"
+        },
+        {
+          "label": "",
+          "search_rank": 22,
+          "url": "https://www.kiplinger.com/investing/stocks/dividend-stocks/best-dividend-stocks-you-can-count-on"
+        },
+        {
+          "label": "",
+          "search_rank": 23,
+          "url": "https://www.kiplinger.com/investing/stocks/601018/kiplinger-dividend-15-our-favorite-dividend-paying-stocks"
+        },
+        {
+          "label": "",
+          "search_rank": 24,
+          "url": "https://www.kiplinger.com/investing/etfs/best-monthly-dividend-etfs"
+        },
+        {
+          "label": "",
+          "search_rank": 14,
+          "url": "https://individends.com/stocks/us/nyse/abbv/dividend"
+        },
+        {
+          "label": "",
+          "search_rank": 18,
+          "url": "https://quantellect.ai/us/stocks/nyse/abbv/dividends"
+        },
+        {
+          "label": "",
+          "search_rank": 19,
+          "url": "https://stockanalysis.com/stocks/abbv/dividend/"
+        },
+        {
+          "label": "",
+          "search_rank": 20,
+          "url": "https://news.abbvie.com/2026-06-18-AbbVie-Declares-Quarterly-Dividend"
+        }
+      ]
+    },
+    "state": "human_review_required",
+    "ticker": "ABBV",
+    "window": [
+      "2026-03-14",
+      "2026-12-08"
+    ]
+  }
+]

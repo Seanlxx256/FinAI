@@ -1,0 +1,196 @@
+{
+  "acquisition_elapsed_ms": 37657,
+  "candidate_count": 0,
+  "end": "2026-11-06",
+  "mode": "monitor-capture",
+  "note": "Candidate coverage only. Review against source text and normalize stable event identities before official feed import.",
+  "securities": [
+    {
+      "attempt_counts": {
+        "OK": 3,
+        "ROBOTS_DISALLOWED": 2
+      },
+      "attempts": [
+        {
+          "detail": "",
+          "elapsed_ms": 2251,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 1,
+          "source_type": "REGULATOR",
+          "step": "sec_submissions",
+          "url": "https://data.sec.gov/submissions/CIK0000029905.json"
+        },
+        {
+          "detail": "robots.txt returned 401/403; whole host off limits",
+          "elapsed_ms": 837,
+          "from_cache": false,
+          "http_status": null,
+          "outcome": "ROBOTS_DISALLOWED",
+          "route_version": "independent-us-discovery",
+          "seq": 2,
+          "source_type": "ISSUER",
+          "step": "official_ir_home",
+          "url": "https://investors.dovercorporation.com/news-releases"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 2002,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 3,
+          "source_type": "EXCHANGE",
+          "step": "research_confirm_issuer_origin",
+          "url": "https://www.nyse.com/quote/XNYS:DOV"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 3145,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 4,
+          "source_type": "REGULATOR",
+          "step": "research_confirm_issuer_origin_from_filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/29905/000002990526000009/dov-20251231.htm"
+        },
+        {
+          "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+          "elapsed_ms": 15654,
+          "from_cache": false,
+          "http_status": null,
+          "outcome": "ROBOTS_DISALLOWED",
+          "route_version": "independent-us-discovery",
+          "seq": 5,
+          "source_type": "VENDOR",
+          "step": "search_publisher_archive",
+          "url": "https://www.nasdaq.com/market-activity/stocks/dov/press-releases"
+        }
+      ],
+      "candidates": [],
+      "documents_available": 0,
+      "ir": {
+        "archive_pages": [],
+        "archive_stop": "page_unavailable",
+        "complete": false,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "home_unavailable",
+        "unavailable_page": "https://investors.dovercorporation.com/news-releases",
+        "unavailable_reason": "robots: robots.txt returned 401/403; whole host off limits"
+      },
+      "research_agent": {
+        "actions": 4,
+        "actions_by_type": {
+          "navigate": 2,
+          "read": 2
+        },
+        "added_candidates": 0,
+        "audit_head": "14c04ea2d56dde9b12c017e649434445eaeaa2b8082f4e6bed89d5c51252284f",
+        "authority": "research_only",
+        "case_id": "42f91f1330cea3834068f39a4fd20d794db5605addee392b0f622f3fe0b224e2",
+        "continuation": {
+          "blocked_hosts": [
+            "investors.dovercorporation.com",
+            "www.nasdaq.com"
+          ],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 0,
+        "model_selections": 0,
+        "planner_calls": 0,
+        "planner_reported_tokens": {},
+        "remaining_evidence_need": null,
+        "rounds": 1,
+        "stop": "origin_confirmation_unresolved"
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "29905",
+        "complete": false,
+        "filings_attempted": 0,
+        "identity_sha256": "9c5c083560ef5128eb826db21594a25b4d955dcc19357558c7946fadd84d7fb5",
+        "identity_source": "registered_cohort",
+        "matching_filings": 0,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2014-03-19",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 0,
+          "filing_indexes_read": 0,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "source_confirmation": {
+        "checks": [
+          {
+            "confirmed_origins": {},
+            "outcome": "issuer_origin_unconfirmed",
+            "sha256": "b34df9033dd21048f42b24e92d7db129855ec1989069693a3081a73135fc5ed4",
+            "url": "https://www.nyse.com/quote/XNYS:DOV"
+          },
+          {
+            "confirmed_origins": {},
+            "outcome": "issuer_origin_unconfirmed",
+            "sha256": "21bca26d7a42658dcb7fcbfed10241350b45a8f5c9ad68fd765e2ef22d444627",
+            "url": "https://www.sec.gov/Archives/edgar/data/29905/000002990526000009/dov-20251231.htm"
+          }
+        ],
+        "unresolved_leads": [
+          {
+            "label": "Dover Declares Regular Quarterly Cash Dividend | Dover Corporation",
+            "search_rank": 1,
+            "url": "https://investors.dovercorporation.com/node/29446"
+          },
+          {
+            "label": "Press releases | Dover Corporation",
+            "search_rank": 2,
+            "url": "https://investors.dovercorporation.com/press-releases/?page=0"
+          },
+          {
+            "label": "",
+            "search_rank": 5,
+            "url": "https://www.dovercorporation.com/news"
+          },
+          {
+            "label": "",
+            "search_rank": 9,
+            "url": "https://www.marketscreener.com/quote/stock/DOVER-CORPORATION-12331/news/"
+          },
+          {
+            "label": "",
+            "search_rank": 13,
+            "url": "https://www.investing.com/news/company-news/dover-declares-quarterly-dividend-of-0525-per-share-93CH-5009161"
+          },
+          {
+            "label": "",
+            "search_rank": 15,
+            "url": "https://www.marketbeat.com/stocks/NYSE/DOV/news/"
+          },
+          {
+            "label": "",
+            "search_rank": 21,
+            "url": "https://www.kiplinger.com/investing/stocks/dividend-stocks/best-dividend-stocks-you-can-count-on"
+          }
+        ]
+      },
+      "ticker": "DOV"
+    }
+  ],
+  "start": "2026-11-06"
+}

@@ -1,0 +1,337 @@
+{
+  "acquisition_elapsed_ms": 57717,
+  "candidate_count": 1,
+  "end": "2026-10-28",
+  "mode": "monitor-capture",
+  "note": "Candidate coverage only. Review against source text and normalize stable event identities before official feed import.",
+  "securities": [
+    {
+      "attempt_counts": {
+        "OK": 7,
+        "ROBOTS_DISALLOWED": 2
+      },
+      "attempts": [
+        {
+          "detail": "",
+          "elapsed_ms": 2276,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 1,
+          "source_type": "REGULATOR",
+          "step": "sec_submissions",
+          "url": "https://data.sec.gov/submissions/CIK0001652044.json"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 1800,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 2,
+          "source_type": "REGULATOR",
+          "step": "sec_filing_index",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/index.json"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 1840,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 3,
+          "source_type": "REGULATOR",
+          "step": "sec_exhibit_document",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 1187,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 4,
+          "source_type": "REGULATOR",
+          "step": "sec_exhibit_document",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/goog-20261028.htm"
+        },
+        {
+          "detail": "robots.txt unreachable; not assuming permission (tls_SSLEOFError)",
+          "elapsed_ms": 3585,
+          "from_cache": false,
+          "http_status": null,
+          "outcome": "ROBOTS_DISALLOWED",
+          "route_version": "independent-us-discovery",
+          "seq": 5,
+          "source_type": "ISSUER",
+          "step": "official_ir_home",
+          "url": "https://abc.xyz/investor/news/default.aspx"
+        },
+        {
+          "detail": "robots.txt unreachable; not assuming permission (RemoteDisconnected)",
+          "elapsed_ms": 14052,
+          "from_cache": false,
+          "http_status": null,
+          "outcome": "ROBOTS_DISALLOWED",
+          "route_version": "independent-us-discovery",
+          "seq": 6,
+          "source_type": "EXCHANGE",
+          "step": "research_confirm_issuer_origin",
+          "url": "https://www.nasdaq.com/market-activity/stocks/googl"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 2443,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 7,
+          "source_type": "REGULATOR",
+          "step": "research_confirm_issuer_origin_from_filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 2326,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 8,
+          "source_type": "ISSUER",
+          "step": "research_search_archive",
+          "url": "https://www.abc.xyz"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 10006,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 9,
+          "source_type": "ISSUER",
+          "step": "research_search_archive",
+          "url": "https://www.abc.xyz/investor/faqs-and-general-information/"
+        }
+      ],
+      "candidates": [
+        {
+          "accession": "0001652044-26-000080",
+          "competing_components": [
+            {
+              "amount": "15.63",
+              "component": "ordinary",
+              "currency_token": "$",
+              "quote": "quarterly cash dividend of $15.63 per share",
+              "share_class": "",
+              "span": [
+                4736,
+                4779
+              ]
+            },
+            {
+              "amount": "0.22",
+              "component": "ordinary",
+              "currency_token": "$",
+              "quote": "quarterly cash dividend of $0.22 per share",
+              "share_class": "",
+              "span": [
+                4962,
+                5004
+              ]
+            }
+          ],
+          "doc_id": "710c40470dabaac1",
+          "event_flags": [
+            "STOCK_DISTRIBUTION"
+          ],
+          "event_type_hint": "CASH_DISTRIBUTION",
+          "fetched_at": "2026-12-08T05:32:11+00:00",
+          "field_suggestions": [
+            {
+              "extractor": "pay_payable_v1",
+              "field": "pay_date",
+              "quote": "The mandatory convertible preferred stock dividend is payable on November 15, 2026 to stockholders of record for each of the company's Series A and Series B shares as of November 1, 2026, and t he common stock dividend is payable on December 14, 2026 to stockholders of record for each of the company's Class A, Class B, and Class C shares as of December 7, 2026",
+              "span": [
+                5103,
+                5131
+              ],
+              "value": "2026-11-15"
+            }
+          ],
+          "publication_date": "2026-10-28",
+          "sha256": "e7a547266c1b602748c79017704e4c338e295dc0a6d8dc3973d82a41f6a7e57f",
+          "source_type": "REGULATOR",
+          "status": "needs_event_review",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm"
+        }
+      ],
+      "documents_available": 2,
+      "ir": {
+        "archive_pages": [],
+        "archive_stop": "page_unavailable",
+        "complete": false,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "home_unavailable",
+        "unavailable_page": "https://abc.xyz/investor/news/default.aspx",
+        "unavailable_reason": "robots: robots.txt unreachable; not assuming permission (tls_SSLEOFError)"
+      },
+      "research_agent": {
+        "actions": 5,
+        "actions_by_type": {
+          "navigate": 3,
+          "read": 2
+        },
+        "added_candidates": 0,
+        "audit_head": "2b9580eb4582fe72f75e54be3324b2dae2017964d6e82f8077d7245a506b87bd",
+        "authority": "research_only",
+        "case_id": "ee623feaab741b4540e4ac586bf0f76593a2f1c4c6f8d7a097b19d9882111d9c",
+        "continuation": {
+          "blocked_hosts": [
+            "abc.xyz",
+            "www.nasdaq.com"
+          ],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 1,
+        "model_selections": 0,
+        "planner_calls": 0,
+        "planner_reported_tokens": {},
+        "remaining_evidence_need": {
+          "action": "resolve_unbound_event",
+          "document": "e7a547266c1b602748c79017704e4c338e295dc0a6d8dc3973d82a41f6a7e57f",
+          "event_key": "e7a547266c1b602748c79017704e4c338e295dc0a6d8dc3973d82a41f6a7e57f",
+          "missing": [
+            "distribution_amount",
+            "currency",
+            "record_date",
+            "pay_date"
+          ],
+          "published": "2026-10-28"
+        },
+        "rounds": 1,
+        "stop": "no_new_permitted_leads"
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "1652044",
+        "complete": false,
+        "filings_attempted": 1,
+        "identity_sha256": "a94971a8d7ac78460f39a1cbd217408fbf7b07bd1ce2950796677f23ae592414",
+        "identity_source": "registered_cohort",
+        "matching_filings": 1,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2023-10-02",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 2,
+          "filing_indexes_read": 1,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "source_confirmation": {
+        "checks": [
+          {
+            "confirmed_origins": {},
+            "outcome": "robots: robots.txt unreachable; not assuming permission (RemoteDisconnected)",
+            "sha256": null,
+            "url": "https://www.nasdaq.com/market-activity/stocks/googl"
+          },
+          {
+            "confirmed_origins": {
+              "www.abc.xyz": {
+                "home": "https://www.abc.xyz",
+                "profile_sha256": "a27533e302e804d68ee3a15fcaeb127d2ff17a2265b9cdf714d4f56a3e3a2d19",
+                "profile_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+                "quote": "Our website is located at www.abc.xyz,",
+                "security_identity": {
+                  "sha256": "a94971a8d7ac78460f39a1cbd217408fbf7b07bd1ce2950796677f23ae592414",
+                  "url": "https://data.sec.gov/submissions/CIK0001652044.json"
+                },
+                "source_label": "website",
+                "span": [
+                  72444,
+                  72482
+                ]
+              }
+            },
+            "outcome": "issuer_origin_confirmed",
+            "sha256": "a27533e302e804d68ee3a15fcaeb127d2ff17a2265b9cdf714d4f56a3e3a2d19",
+            "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm"
+          }
+        ],
+        "unresolved_leads": [
+          {
+            "label": "Investor FAQ or dividend history",
+            "search_rank": 1,
+            "url": "https://abc.xyz/investor/faqs-and-general-information/default.aspx"
+          },
+          {
+            "label": "",
+            "search_rank": 6,
+            "url": "https://abc.xyz/investor/news/default.aspx"
+          },
+          {
+            "label": "",
+            "search_rank": 8,
+            "url": "https://abc.xyz/investor/news/news-details/2026/Alphabet-Announces-Dividend-on-Series-A-and-Series-B-Mandatory-Convertible-Preferred-Stock-2026-FUVJcWKE7H/default.aspx"
+          },
+          {
+            "label": "",
+            "search_rank": 10,
+            "url": "https://www.fidelity.co.uk/factsheet-data/factsheet/US02079K3059-alphabet-inc/dividends"
+          },
+          {
+            "label": "",
+            "search_rank": 11,
+            "url": "https://www.tipranks.com/stocks/googl/dividends"
+          },
+          {
+            "label": "",
+            "search_rank": 14,
+            "url": "https://www.marketbeat.com/stocks/NASDAQ/GOOGL/DIVIDEND/"
+          },
+          {
+            "label": "",
+            "search_rank": 15,
+            "url": "https://abc.xyz/investor/news/releases/2015/default.aspx"
+          },
+          {
+            "label": "",
+            "search_rank": 32,
+            "url": "https://en.wikipedia.org/wiki/Dividend"
+          },
+          {
+            "label": "",
+            "search_rank": 33,
+            "url": "https://en.wikipedia.org/wiki/Ex-dividend_date"
+          },
+          {
+            "label": "",
+            "search_rank": 34,
+            "url": "https://www.reddit.com/r/dividends/comments/1xcvyvv/alphabet_board_declares_1563share_preferred/"
+          }
+        ]
+      },
+      "ticker": "GOOGL"
+    }
+  ],
+  "start": "2026-10-28"
+}

@@ -1,0 +1,199 @@
+{
+  "acquisition_elapsed_ms": 36801,
+  "candidate_count": 0,
+  "end": "2026-11-05",
+  "mode": "monitor-capture",
+  "note": "Candidate coverage only. Review against source text and normalize stable event identities before official feed import.",
+  "securities": [
+    {
+      "attempt_counts": {
+        "OK": 2,
+        "ROBOTS_DISALLOWED": 2
+      },
+      "attempts": [
+        {
+          "detail": "",
+          "elapsed_ms": 2242,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 1,
+          "source_type": "REGULATOR",
+          "step": "sec_submissions",
+          "url": "https://data.sec.gov/submissions/CIK0001048286.json"
+        },
+        {
+          "detail": "robots.txt returned 401/403; whole host off limits",
+          "elapsed_ms": 988,
+          "from_cache": false,
+          "http_status": null,
+          "outcome": "ROBOTS_DISALLOWED",
+          "route_version": "independent-us-discovery",
+          "seq": 2,
+          "source_type": "ISSUER",
+          "step": "official_ir_home",
+          "url": "https://marriott.gcs-web.com/press-releases"
+        },
+        {
+          "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+          "elapsed_ms": 16614,
+          "from_cache": false,
+          "http_status": null,
+          "outcome": "ROBOTS_DISALLOWED",
+          "route_version": "independent-us-discovery",
+          "seq": 3,
+          "source_type": "EXCHANGE",
+          "step": "research_confirm_issuer_origin",
+          "url": "https://www.nasdaq.com/market-activity/stocks/mar"
+        },
+        {
+          "detail": "",
+          "elapsed_ms": 3765,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 4,
+          "source_type": "REGULATOR",
+          "step": "research_confirm_issuer_origin_from_filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/1048286/000104828626000007/mar-20251231.htm"
+        }
+      ],
+      "candidates": [],
+      "documents_available": 0,
+      "ir": {
+        "archive_pages": [],
+        "archive_stop": "page_unavailable",
+        "complete": false,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "home_unavailable",
+        "unavailable_page": "https://marriott.gcs-web.com/press-releases",
+        "unavailable_reason": "robots: robots.txt returned 401/403; whole host off limits"
+      },
+      "research_agent": {
+        "actions": 3,
+        "actions_by_type": {
+          "navigate": 1,
+          "read": 2
+        },
+        "added_candidates": 0,
+        "audit_head": "b0018fcd796bb706bbebb5f6320bc629e9309cbb26ca0317fdb42af79ada2aa7",
+        "authority": "research_only",
+        "case_id": "bb496924632a06c373fffb94936d38e5305e1bccba5009a5bc2818e180bcbecb",
+        "continuation": {
+          "blocked_hosts": [
+            "marriott.gcs-web.com",
+            "www.nasdaq.com"
+          ],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 0,
+        "model_selections": 0,
+        "planner_calls": 0,
+        "planner_reported_tokens": {},
+        "remaining_evidence_need": null,
+        "rounds": 1,
+        "stop": "origin_confirmation_unresolved"
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "1048286",
+        "complete": false,
+        "filings_attempted": 0,
+        "identity_sha256": "1bca7c334101f8e5cf341268467997d9f9c15ca9c217d602cb8043482792b52f",
+        "identity_source": "registered_cohort",
+        "matching_filings": 0,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2018-03-12",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 0,
+          "filing_indexes_read": 0,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "source_confirmation": {
+        "checks": [
+          {
+            "confirmed_origins": {},
+            "outcome": "robots: robots.txt unreachable; not assuming permission (connection_deadline)",
+            "sha256": null,
+            "url": "https://www.nasdaq.com/market-activity/stocks/mar"
+          },
+          {
+            "confirmed_origins": {},
+            "outcome": "issuer_origin_unconfirmed",
+            "sha256": "780d5c0373d11f534d6fda0de158d96baacd231623455035671471e5da0fd0c0",
+            "url": "https://www.sec.gov/Archives/edgar/data/1048286/000104828626000007/mar-20251231.htm"
+          }
+        ],
+        "unresolved_leads": [
+          {
+            "label": "Marriott International Declares Quarterly Cash Dividend | Marriott International",
+            "search_rank": 1,
+            "url": "https://marriott.gcs-web.com/news-releases/news-release-details/marriott-international-declares-quarterly-cash-dividend-17"
+          },
+          {
+            "label": "Marriott International Declares Quarterly Cash Dividend",
+            "search_rank": 2,
+            "url": "https://www.prnewswire.com/news-releases/marriott-international-declares-quarterly-cash-dividend-302931243.html"
+          },
+          {
+            "label": "",
+            "search_rank": 4,
+            "url": "https://marriott.gcs-web.com/stock-information/dividends-splits"
+          },
+          {
+            "label": "",
+            "search_rank": 7,
+            "url": "https://marriott.gcs-web.com/press-releases?field_nir_news_date_value%5Bmax%5D=&field_nir_news_date_value%5Bmin%5D=&items_per_page_toggle=0&page=73"
+          },
+          {
+            "label": "",
+            "search_rank": 8,
+            "url": "https://www.nasdaq.com/press-release/marriott-international-declares-quarterly-cash-dividend-2026-11-05"
+          },
+          {
+            "label": "",
+            "search_rank": 10,
+            "url": "https://marriott.gcs-web.com/press-releases?items_per_page=10&mobile=1&order=field_nir_news_date&page=14&sort=desc"
+          },
+          {
+            "label": "",
+            "search_rank": 11,
+            "url": "https://marriott.gcs-web.com/news-releases/news-release-details/marriott-international-declares-quarterly-cash-dividend-16"
+          },
+          {
+            "label": "",
+            "search_rank": 12,
+            "url": "https://www.stockwatch.com/News/Item/U-PH89158-U%21MAR-20261105/U/MAR"
+          },
+          {
+            "label": "",
+            "search_rank": 13,
+            "url": "https://www.tradingview.com/news/prnewswire%3Ace04122d858e8%3A0-marriott-international-declares-quarterly-cash-dividend/"
+          },
+          {
+            "label": "",
+            "search_rank": 16,
+            "url": "https://marriott.gcs-web.com/news-releases/news-release-details/marriott-international-declares-increase-quarterly-cash-6"
+          }
+        ]
+      },
+      "ticker": "MAR"
+    }
+  ],
+  "start": "2026-11-05"
+}

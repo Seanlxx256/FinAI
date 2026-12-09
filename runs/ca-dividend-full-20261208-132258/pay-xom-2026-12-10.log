@@ -1,0 +1,72 @@
+Windows research launcher: file locks, closed-file atomic replacement, reviewer authentication disabled
+Traceback (most recent call last):
+  File "E:\work\_UBS\combined-ca\runs\ca-dividend-full-20261208-132258\windows_research_launcher.py", line 66, in <module>
+    runpy.run_path(sys.argv[0], run_name="__main__")
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 294, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "tools/run_independent_discovery.py", line 357, in <module>
+    run(args)
+    ~~~^^^^^^
+  File "tools/run_independent_discovery.py", line 96, in run
+    return _capture(a, model, cfg)
+  File "tools/run_independent_discovery.py", line 123, in _capture
+    return _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener)
+  File "tools/run_independent_discovery.py", line 233, in _work
+    result = discover(sec,[t],a.start,a.end,issuer_registry=entry,registered_ciks=ids,ir_fetcher=ir,**discovery_limits)
+  File "E:\work\_UBS\combined-ca\d2d\us_discovery.py", line 362, in discover
+    sub, submission = sec.submissions(cik)
+                      ~~~~~~~~~~~~~~~^^^^^
+  File "E:\work\_UBS\combined-ca\d2d\sources\sec.py", line 91, in submissions
+    return self.f.fetch_json(SUBMISSIONS_URL.format(cik=cik),
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                             source_type=SourceType.REGULATOR, step="sec_submissions")
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\work\_UBS\combined-ca\d2d\net.py", line 539, in fetch_json
+    doc = self.fetch(url, source_type=source_type, step=step)
+  File "E:\work\_UBS\combined-ca\d2d\net.py", line 392, in fetch
+    allowed, why = self.robots.check(url)
+                   ~~~~~~~~~~~~~~~~~^^^^^
+  File "E:\work\_UBS\combined-ca\d2d\robots.py", line 212, in check
+    self._load(host)
+    ~~~~~~~~~~^^^^^^
+  File "E:\work\_UBS\combined-ca\d2d\robots.py", line 139, in _load
+    self._refresh(host)
+    ~~~~~~~~~~~~~^^^^^^
+  File "E:\work\_UBS\combined-ca\d2d\robots.py", line 160, in _refresh
+    with open_url(req, timeout=self.timeout) as resp:
+         ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\still\anaconda3\Lib\urllib\request.py", line 487, in open
+    response = self._open(req, data)
+  File "D:\still\anaconda3\Lib\urllib\request.py", line 504, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File "D:\still\anaconda3\Lib\urllib\request.py", line 464, in _call_chain
+    result = func(*args)
+  File "D:\still\anaconda3\Lib\urllib\request.py", line 1369, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        context=self._context)
+                        ^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\still\anaconda3\Lib\urllib\request.py", line 1317, in do_open
+    h.set_tunnel(req._tunnel_host, headers=tunnel_headers)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\still\anaconda3\Lib\http\client.py", line 942, in set_tunnel
+    encoded_host = self._tunnel_host.encode("idna").decode("ascii")
+                   ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "D:\still\anaconda3\Lib\encodings\__init__.py", line 100, in search_function
+    mod = __import__('encodings.' + modname, fromlist=_import_tail,
+                     level=0)
+  File "D:\still\anaconda3\Lib\encodings\idna.py", line 3, in <module>
+    import stringprep, re, codecs
+  File "<frozen importlib._bootstrap>", line 1371, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1333, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1267, in _find_spec
+  File "<frozen importlib._bootstrap_external>", line 1292, in find_spec
+  File "<frozen importlib._bootstrap_external>", line 1266, in _get_spec
+  File "<frozen importlib._bootstrap_external>", line 1369, in find_spec
+  File "<frozen importlib._bootstrap_external>", line 1412, in _fill_cache
+  File "E:\work\_UBS\combined-ca\d2d\discovery_isolation.py", line 28, in _check
+    raise EvaluationInputAccess(f"discovery cannot access evaluation or shared run data: {p.name}")
+d2d.discovery_isolation.EvaluationInputAccess: discovery cannot access evaluation or shared run data: ca-dividend-full-20261208-132258
