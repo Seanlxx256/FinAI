@@ -183,6 +183,7 @@ def _cdx_with_retry(pattern, *, limit=200, live=True, attempts=3):
     BMY: 10 captures one minute, 0 the next), so retry before concluding the
     release was never captured."""
     from .wayback import cdx as _cdx
+    import time as _time
     for _ in range(max(1, attempts)):
         try:
             found = _cdx(pattern, limit=limit, cache_only=not live)
@@ -190,7 +191,7 @@ def _cdx_with_retry(pattern, *, limit=200, live=True, attempts=3):
             found = []
         if found:
             return found
-        time.sleep(2.0)
+        _time.sleep(2.0)
     return []
 
 
