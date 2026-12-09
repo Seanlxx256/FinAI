@@ -78,3 +78,13 @@ SCHW、MAR、BKR、LOW-08（金额/日期分散在不同 exhibit/filing）
   共同点：所需字段分散、且抓取到的文档集合不稳定；单纯扩展正则无效
   需要：按"缺哪个字段"驱动地重读该 CIK 未读文档（agent 动作空间），而非继续调正则
 - SEC 例外 10 笔有逐票证据，SEC-only 理论上限约 30/40 = 75%
+
+## 下一步：用 Wayback 补齐 IR-only 的 10 笔（目标 36-38/40）
+依据：项目架构允许 "IR 官网 = 可选佐证；Wayback = SEC 缺失时兜底"。
+现状：d2d/wayback.py 已有 lookup/text/cdx，但异常票几乎未触发（BMY attempts 8 次里 wayback 0 次，
+      MCD 仅有 1 次 screenshot 形式）→ 回退未真正接入发现流程。
+实现步骤：
+1) 对 SEC 缺字段的票，按 IR 域名 + 公告月份查 CDX（已实测可用，需 verified_tls_context）
+2) 命中快照后取正文，用现有 extract_dividend_fields 提取
+3) 一手性原则：只接受 issuer 官方域名（含 www）的存档页
+4) 单票验收 10 笔例外 → 全 40 收尾
