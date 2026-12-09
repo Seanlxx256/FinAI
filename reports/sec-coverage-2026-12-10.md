@@ -88,3 +88,13 @@ SCHW、MAR、BKR、LOW-08（金额/日期分散在不同 exhibit/filing）
 2) 命中快照后取正文，用现有 extract_dividend_fields 提取
 3) 一手性原则：只接受 issuer 官方域名（含 www）的存档页
 4) 单票验收 10 笔例外 → 全 40 收尾
+
+## Wayback 接入的具体落点（代码已定位）
+- `d2d/us_discovery.py:183` `_archived_document(href, start, end)` —— 已有：按 URL 取存档正文并封装成 SourceDocument
+- `d2d/us_discovery.py:223` `_archived_home_markup(home, start, max_drift_days=120)` —— 已有：取 issuer 首页存档用于找新闻链接
+- `d2d/wayback.py` `lookup/text/cdx` —— 已有
+接入方式（下一步）：
+1) 在 SEC 候选缺 core 字段时，取 `_archived_home_markup(ir_home, start)` 的链接
+2) 对每个链接 `_archived_document(link, start, end)`，正文跑 `_installment_candidates`
+3) 结果并入 candidates，走现有合并/评估
+4) 10 笔例外单票验收 → 全 40
