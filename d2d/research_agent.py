@@ -763,7 +763,12 @@ def _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetc
                 or not obs.get('sha256') or urlsplit(obs['url']).netloc not in original_hosts):
             return
         try:
-            body, _, _ = pinned_pair(cache,obs['url'],obs['sha256'])
+            try:
+                body, _, _ = pinned_pair(cache,obs['url'],obs['sha256'])
+            except (OSError, ValueError):
+                # A refused/modified snapshot is a source gap, not a reason to
+                # abort the whole incident: record nothing and keep planning.
+                body = ""
         except OSError:
             # An archived page has no live snapshot on disk to link from.
             return
