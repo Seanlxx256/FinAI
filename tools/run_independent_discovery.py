@@ -87,11 +87,13 @@ def run(a):
         model,cfg=LocalResearchClient(tag),{'configuration':'ready_local'}
     elif a.model != 'off':
         private = ROOT/'.env.ca-evidence'
-        model, cfg = configure(a.model_env or (private if private.is_file() else None))
+        explicit_env = all(os.environ.get(name) for name in (
+            'CA_EVIDENCE_MODEL_API_KEY', 'CA_EVIDENCE_MODEL_ID', 'CA_EVIDENCE_MODEL_ENDPOINT'))
+        model, cfg = configure(a.model_env or (private if private.is_file() and not explicit_env else None))
         if a.model == 'required' and not model: raise ValueError('model configuration incomplete')
     expected=getattr(a,'expected_model',None)
-    if expected and (not model or model.model_id!=expected or cfg.get('endpoint_host')!='api.openai.com'):
-        raise ValueError('the required OpenAI model is unavailable or differs from the configured model')
+    if expected and (not model or model.model_id!=expected or cfg.get('endpoint_host')!=getattr(a,'expected_model_host','api.openai.com')):
+        raise ValueError('the required model or endpoint differs from the configured model')
     ledger = model.usage_store.path if model else None
     with isolated_inputs(ROOT, a.out, ledger):
         return _capture(a, model, cfg)
@@ -295,7 +297,8 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
                                        limits=round_limits,index_fetcher=index,publisher_fetcher=publisher,evidence_cache=cache,
                                        web_fetcher=web,web_model=web_model,planning_trigger=planning_trigger,continue_search=continuation,
                                        issuer_fetcher_factory=bind_linked_origin,
-                                       sibling_fetcher_factory=bind_corporate_sibling,sec_fetcher=sec,identity_fetcher=identity)
+                                       sibling_fetcher_factory=bind_corporate_sibling,sec_fetcher=sec,identity_fetcher=identity,
+                                       target_payment_date=getattr(a, 'target_payment_date', None))
                     checkpoint=result['securities'][0]['research_agent']
                     if checkpoint['continuation']['state']!='ready' or checkpoint['rounds']>=research_rounds:
                         break
@@ -379,10 +382,14 @@ if __name__=='__main__':
     p.add_argument('--registry',type=Path,help='issuer identity and IR directory; defaults to the symbols directory')
     p.add_argument('--start',type=date.fromisoformat)
     p.add_argument('--end',type=date.fromisoformat)
+    p.add_argument('--target-payment-date', type=date.fromisoformat,
+                   help='Find disclosures for this exact planned payment within the publication window')
     p.add_argument('--out',type=Path,required=True)
     p.add_argument('--model',choices=('auto','required','off'),default='auto')
     p.add_argument('--model-env',type=Path)
-    p.add_argument('--expected-model',help='fail unless this exact OpenAI model is configured')
+    p.add_argument('--expected-model',help='fail unless this exact model is configured')
+    p.add_argument('--expected-model-host', default='api.openai.com',
+                   help='expected model API hostname')
     p.add_argument('--search-index',choices=('issuer','gdelt'),default='issuer')
     p.add_argument('--web-search',choices=('off','openai','brave'),default='off',
                    help='web search fallback using the configured OpenAI key or BRAVE_SEARCH_API_KEY')

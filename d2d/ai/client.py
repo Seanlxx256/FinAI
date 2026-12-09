@@ -18,6 +18,7 @@ from __future__ import annotations
 import io
 import json
 import os
+import re
 import socket
 import ssl
 import sqlite3
@@ -40,7 +41,14 @@ ENV_PROFILE = "CA_EVIDENCE_MODEL_PROFILE"
 ENV_TRANSPORT = "CA_EVIDENCE_MODEL_TRANSPORT"
 
 DEFAULT_ALLOWED_HOSTS = ("api.openai.com",)
-REQUEST_PROFILES = {"chat", "completion_tokens", "responses_web"}
+REQUEST_PROFILES = {"chat", "completion_tokens", "responses_web", "qwen_chat", "qwen_responses_web"}
+
+
+def is_qwen_host(host):
+    return bool(host and (
+        host in {"dashscope.aliyuncs.com", "dashscope-intl.aliyuncs.com", "dashscope-us.aliyuncs.com"}
+        or re.fullmatch(r"[a-z0-9-]+\.(?:cn-beijing|ap-southeast-1|cn-hongkong|us-east-1|eu-central-1|ap-northeast-1)\.maas\.aliyuncs\.com", host)
+    ))
 _SYSTEM_CURL = "/usr/bin/curl"
 _MAX_RESPONSE_BYTES = 2_000_000
 
@@ -267,6 +275,11 @@ class EnvHttpClient:
             raise ValueError("unsupported model request profile")
         if profile == "responses_web" and endpoint != "https://api.openai.com/v1/responses":
             raise ValueError("web search requires the official OpenAI Responses endpoint")
+        if profile.startswith("qwen_"):
+            expected_path = ("/compatible-mode/v1/responses" if profile == "qwen_responses_web"
+                             else "/compatible-mode/v1/chat/completions")
+            if not is_qwen_host(parts.hostname) or parts.path != expected_path:
+                raise ValueError("Qwen requires an Alibaba Model Studio compatible endpoint")
         self.profile = profile
         if transport != "python" and (transport != "macos_curl" or sys.platform != "darwin"
                                       or not Path(_SYSTEM_CURL).is_file()):
@@ -281,6 +294,12 @@ class EnvHttpClient:
 
     def web_search_client(self):
         from urllib.parse import urlsplit
+        if self.profile == "qwen_chat":
+            parts = urlsplit(self.endpoint)
+            endpoint = f"https://{parts.hostname}/compatible-mode/v1/responses"
+            return EnvHttpClient(endpoint, self._key, self.model_id, (parts.hostname,),
+                                 profile="qwen_responses_web", transport=self.transport,
+                                 usage_db=self.usage_store.path, prices=self.usage_store.prices)
         if urlsplit(self.endpoint).hostname != 'api.openai.com':
             raise ValueError('OpenAI web search requires the existing OpenAI credential')
         return EnvHttpClient('https://api.openai.com/v1/responses', self._key, self.model_id,
@@ -330,10 +349,14 @@ class EnvHttpClient:
         return response
 
     def _send(self, system, user, max_output_tokens, timeout):
-        web = self.profile == 'responses_web'
+        web = self.profile in ('responses_web', 'qwen_responses_web')
         request = {"model": self.model_id,
                    "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
-        if web:
+        if self.profile == "qwen_responses_web":
+            request = dict(model=self.model_id, input=request["messages"], store=False,
+                           max_output_tokens=max_output_tokens, reasoning={"effort": "low"},
+                           tools=[{"type": "web_search"}])
+        elif web:
             request = dict(model=self.model_id, instructions=system, input=user, store=False,
                            max_output_tokens=max_output_tokens, max_tool_calls=1, tool_choice='required',
                            tools=[{"type":"web_search","search_context_size":"low"}],
@@ -342,6 +365,8 @@ class EnvHttpClient:
             request["max_completion_tokens"] = max_output_tokens
         else:
             request.update(max_tokens=max_output_tokens, temperature=0)
+            if self.profile == "qwen_chat":
+                request["enable_thinking"] = False
         body = json.dumps(request).encode()
         t0 = time.monotonic()
         try:
@@ -404,6 +429,12 @@ class EnvHttpClient:
         calls = [item for item in output if isinstance(item,dict) and item.get('type')=='web_search_call'] if isinstance(output,list) else []
         response.web_search_calls = len(calls) if isinstance(output,list) else None
         completed = [call for call in calls if call.get('status')=='completed']
+        if self.profile == "qwen_responses_web":
+            tool_usage = payload.get("tool_usage") or {}
+            search_usage = tool_usage.get("web_search") or {}
+            count = search_usage.get("num_requests")
+            if type(count) is int and count >= 0:
+                response.web_search_calls = count
         hits = {}
         for item in output if isinstance(output,list) else []:
             if not isinstance(item,dict) or item.get('type')!='message' or not isinstance(item.get('content'),list):
@@ -450,7 +481,7 @@ class EnvHttpClient:
             usage = {}
         if not isinstance(usage, dict):
             raise TypeError("invalid provider usage")
-        if self.profile == 'responses_web':
+        if self.profile in ('responses_web', 'qwen_responses_web'):
             usage = {target:usage[source] for target,source in (
                 ('prompt_tokens','input_tokens'), ('completion_tokens','output_tokens'),
                 ('prompt_tokens_details','input_tokens_details')) if source in usage}

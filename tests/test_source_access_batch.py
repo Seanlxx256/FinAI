@@ -1,11 +1,14 @@
+import json
 from pathlib import Path
+import ssl
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import Mock, patch
-from urllib.error import HTTPError
+from unittest.mock import MagicMock, Mock, call, patch
+from urllib.error import HTTPError, URLError
 
 from d2d.model import Outcome, SourceType
 from d2d.net import Fetcher, Recorder, SourceAccessBatch
+from d2d.robots import UNREACHABLE_RETRY_SECONDS
 
 
 class SourceAccessBatchTests(unittest.TestCase):
@@ -35,6 +38,48 @@ class SourceAccessBatchTests(unittest.TestCase):
         two.assert_not_called()
         self.assertEqual(self.batch.report()["shared_skips"], 1)
         self.assertEqual(self.batch.report()["failures"][0]["scope"], "host")
+
+    def policy_response(self):
+        response = MagicMock()
+        response.__enter__.return_value = response
+        response.headers = {"Content-Type": "text/plain"}
+        response.read.return_value = b"User-agent: *\nDisallow: /private"
+        return response
+
+    def test_robots_reconnects_after_tls_eof_before_fetching_document(self):
+        missing = HTTPError("https://www.sec.gov/Archives/doc", 404, "fixture", {}, None)
+        opener = Mock(side_effect=[URLError(ssl.SSLEOFError(8, "lost connection")),
+                                   self.policy_response(), missing])
+        fetcher = self.fetcher("A", opener)
+        with patch("d2d.robots.time.sleep") as sleep:
+            self.assertEqual(self.fetch(fetcher, "https://www.sec.gov/Archives/doc").outcome,
+                             Outcome.NOT_FOUND)
+        sleep.assert_called_once_with(1.0)
+        self.assertEqual([args[0].full_url for args, _ in opener.call_args_list],
+                         ["https://www.sec.gov/robots.txt"] * 2 + ["https://www.sec.gov/Archives/doc"])
+        meta = json.loads((fetcher.robots.cache_dir / "www.sec.gov.json").read_text())
+        self.assertEqual(meta["attempts"], [{"state": "unreachable", "detail": "tls_SSLEOFError"},
+                                           {"state": "parsed", "detail": ""}])
+        self.assertEqual(self.batch.report()["failures"], [])
+
+    def test_robots_reprobes_after_cooldown_in_same_fetcher(self):
+        opener = Mock(side_effect=[TimeoutError("fixture") for _ in range(3)] + [self.policy_response()])
+        fetcher = self.fetcher("A", opener)
+        url = "https://www.sec.gov/private"
+        with patch("d2d.robots.time.time", side_effect=lambda: current), \
+                patch("d2d.net.time.monotonic", side_effect=lambda: current), \
+                patch("d2d.robots.time.sleep") as sleep:
+            current = 1_000
+            self.assertEqual(self.fetch(fetcher, url).outcome, Outcome.ROBOTS_DISALLOWED)
+            self.assertEqual(opener.call_count, 3)
+            current += UNREACHABLE_RETRY_SECONDS - 1
+            self.fetch(fetcher, url)
+            self.assertEqual(opener.call_count, 3)
+            current += 2
+            attempt = self.fetch(fetcher, url)
+            self.assertEqual(attempt.detail, "path disallowed by robots.txt")
+            self.assertEqual(opener.call_count, 4)
+        self.assertEqual(sleep.call_args_list, [call(1.0), call(2.0)])
 
     def test_rate_limit_expires_and_document_refusal_stays_specific_to_its_url(self):
         limited, forbidden = "https://issuer.test/one", "https://issuer.test/two"

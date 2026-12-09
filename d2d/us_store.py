@@ -41,6 +41,14 @@ CREATE TABLE IF NOT EXISTS event_version (
     PRIMARY KEY(event_id, version)
 );
 CREATE INDEX IF NOT EXISTS event_version_asof ON event_version(event_id, observed_at);
+CREATE TABLE IF NOT EXISTS event_disclosure (
+    event_id INTEGER NOT NULL, version INTEGER NOT NULL,
+    document_id INTEGER NOT NULL REFERENCES document_version(id),
+    published_at TEXT NOT NULL, observed_at TEXT NOT NULL,
+    payload TEXT NOT NULL, kind TEXT NOT NULL,
+    PRIMARY KEY(event_id, document_id, published_at),
+    FOREIGN KEY(event_id,version) REFERENCES event_version(event_id,version)
+);
 CREATE TABLE IF NOT EXISTS revision_conflict (
     id INTEGER PRIMARY KEY, event_id INTEGER NOT NULL REFERENCES event(id),
     current_version INTEGER NOT NULL, observed_at TEXT NOT NULL,
@@ -115,7 +123,23 @@ def _document(db, row, source_id, observed):
     return doc["id"]
 
 
-def _event(db, source_id, row, observed):
+def _term_changes(before, after, *, shared_only=False):
+    changes = {}
+    for key in ("state", *_COMPARE_FIELDS):
+        old, new = before.get(key), after.get(key)
+        if shared_only and (old in (None, "unknown") or new in (None, "unknown")):
+            continue
+        if old == new or (key == "amount" and old is not None and new is not None
+                          and Decimal(old) == Decimal(new)):
+            continue
+        changes[key] = {"before": old, "after": new}
+    return changes
+
+
+def _event(db, source_id, row, observed, role):
+    kind = row.get("disclosure_kind")
+    if kind is not None and (role != "official" or kind not in ("report", "amendment") or not row.get("document")):
+        raise ValueError("disclosure_kind requires an official document and report or amendment")
     source_event_id = _required(row, "source_event_id")
     security_id = _required(row, "security_id")
     mic, share_class = _required(row, "mic"), _required(row, "share_class")
@@ -173,6 +197,40 @@ def _event(db, source_id, row, observed):
     packed = _json(payload)
     if previous and (previous["payload"], previous["published_at"], previous["document_id"]) == (packed, published, document_id):
         return False
+
+    if (kind is None and role == "official" and previous and previous["document_id"]
+            and document_id and revision is None
+            and not _term_changes(json.loads(previous["payload"]), payload)):
+        kind = "report"
+    if previous and kind:
+        historical = previous
+        if kind == "report" and published < previous["published_at"]:
+            historical = db.execute("""SELECT * FROM event_version WHERE event_id=? AND published_at<=?
+                                       ORDER BY version DESC LIMIT 1""", (event["id"], published)).fetchone()
+            if historical is None:
+                historical = db.execute("SELECT * FROM event_version WHERE event_id=? AND version=1",
+                                        (event["id"],)).fetchone()
+        before = json.loads(historical["payload"])
+        differences = _term_changes(before, payload, shared_only=True)
+        if not differences and (kind == "report" or not _term_changes(before, payload)):
+            additions = _term_changes(before, payload)
+            supplement = any(v["before"] in (None, "unknown") and v["after"] not in (None, "unknown")
+                             for v in additions.values())
+            db.execute("""INSERT OR IGNORE INTO event_disclosure VALUES (?,?,?,?,?,?,?)""",
+                       (event["id"], historical["version"], document_id, published, observed, packed,
+                        "supplement" if supplement else "corroboration"))
+            return False
+        if kind == "report":
+            reason = "unconfirmed_disclosure_change"
+            if db.execute("""SELECT 1 FROM revision_conflict WHERE event_id=? AND document_id=?
+                            AND published_at=? AND payload=? AND reason=?""",
+                          (event["id"], document_id, published, packed, reason)).fetchone():
+                return False
+            db.execute("""INSERT INTO revision_conflict
+                       (event_id,current_version,observed_at,published_at,payload,document_id,reason)
+                       VALUES (?,?,?,?,?,?,?)""", (event["id"], historical["version"], observed, published,
+                                                     packed, document_id, reason))
+            return "conflict"
     if previous and published < previous["published_at"]:
         raise ValueError(f"older publication cannot supersede {source_event_id}")
     if previous:
@@ -187,6 +245,12 @@ def _event(db, source_id, row, observed):
                        VALUES (?,?,?,?,?,?,?)""", (event["id"], previous["version"], observed,
                                                     published, packed, document_id, reason))
             return "conflict"
+    if previous and kind == "amendment" and payload["state"] == "announced":
+        prior_terms = json.loads(previous["payload"])
+        for key in (*_DATE_FIELDS, "component", "amount_basis"):
+            if payload.get(key) in (None, "unknown") and prior_terms.get(key) not in (None, "unknown"):
+                payload[key] = prior_terms[key]
+        packed = _json(payload)
     db.execute("INSERT INTO event_version VALUES (?,?,?,?,?,?)",
                (event["id"], previous["version"] + 1 if previous else 1, observed,
                 published, packed, document_id))
@@ -234,7 +298,7 @@ def _import_batch(db, batch):
         if key in seen:
             raise ValueError(f"duplicate event in batch: {key}")
         seen.add(key)
-        result = _event(db, source_id, row, observed)
+        result = _event(db, source_id, row, observed, role)
         conflicts += result == "conflict"
         added += result is True
     db.execute("INSERT INTO import_batch VALUES (?,?,?,?)", (source_id, cursor, digest, observed))
@@ -383,6 +447,51 @@ def sync_status(db):
                              ON b.source_id=s.id AND b.cursor=s.cursor
                           ORDER BY s.id""")
     return {"sources": [dict(row) for row in rows]}
+
+
+def event_history(db, source_id, source_event_id, *, as_of=None):
+    cutoff = _timestamp(as_of) if as_of else _now()
+    event = db.execute("""SELECT e.* FROM event e JOIN source s ON s.id=e.source_id
+                          WHERE s.role='official' AND e.source_id=? AND e.source_event_id=?""",
+                       (source_id, source_event_id)).fetchone()
+    if event is None:
+        raise ValueError("unknown official event")
+    args = (event["id"], cutoff, cutoff)
+    versions, disclosures, conflicts = [], [], []
+    previous = {}
+    for row in db.execute("""SELECT v.*,d.url,d.sha256 FROM event_version v
+                             LEFT JOIN document_version d ON d.id=v.document_id
+                             WHERE v.event_id=? AND v.observed_at<=? AND v.published_at<=?
+                             ORDER BY v.version""", args):
+        item = {k: row[k] for k in ("version", "published_at", "observed_at", "url", "sha256")}
+        terms = json.loads(row["payload"])
+        kind = "initial" if not versions else "cancelled" if terms["state"] == "cancelled" else "amended"
+        versions.append({**item, "kind": kind, "terms": terms,
+                         "changes": _term_changes(previous, terms) if versions else {}})
+        if item["url"]:
+            disclosures.append({**item, "kind": kind})
+        previous = terms
+    for row in db.execute("""SELECT x.*,d.url,d.sha256 FROM event_disclosure x
+                             JOIN document_version d ON d.id=x.document_id
+                             WHERE x.event_id=? AND x.observed_at<=? AND x.published_at<=?""", args):
+        disclosures.append({**{k: row[k] for k in ("version","kind","published_at","observed_at","url","sha256")},
+                            "terms": json.loads(row["payload"])})
+    terms_by_version = {v["version"]: v["terms"] for v in versions}
+    for row in db.execute("""SELECT c.*,d.url,d.sha256 FROM revision_conflict c
+                             LEFT JOIN document_version d ON d.id=c.document_id
+                             WHERE c.event_id=? AND c.observed_at<=? AND c.published_at<=?
+                             ORDER BY c.published_at,c.id""", args):
+        terms = json.loads(row["payload"])
+        conflicts.append({**{k: row[k] for k in ("id","current_version","reason","published_at","observed_at","url","sha256")},
+                          "terms": terms,
+                          "changes": _term_changes(terms_by_version.get(row["current_version"], {}), terms,
+                                                   shared_only=row["reason"] == "unconfirmed_disclosure_change")})
+    disclosures.sort(key=lambda x: (x["published_at"],x["observed_at"],x["url"]))
+    current = versions[-1]["version"] if versions else None
+    return {"source_id": source_id, "source_event_id": source_event_id, "security_id": event["security_id"],
+            "as_of": cutoff, "first_public_disclosure_at": disclosures[0]["published_at"] if disclosures else None,
+            "current_version": current, "versions": versions, "disclosures": disclosures,
+            "conflicts": conflicts, "needs_review": any(c["current_version"] == current for c in conflicts)}
 
 
 def revision_conflicts(db):

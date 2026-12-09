@@ -528,7 +528,7 @@ def _apply(row,entries,case_id,stop,head,before):
 def investigate(report, *, entry, fetchers, db_path, mode='agent', model=None,limits=None,index_fetcher=None,publisher_fetcher=None,
                 web_fetcher=None, web_model=None, issuer_fetcher_factory=None, sibling_fetcher_factory=None, sec_fetcher=None,
                 identity_fetcher=None,
-                evidence_cache=None,planning_trigger='evidence',continue_search=False):
+                evidence_cache=None,planning_trigger='evidence',continue_search=False,target_payment_date=None):
     """Enhance a single initial capture. A persistent reservation precedes each external effect."""
     if mode not in ('agent','rules'):raise ValueError('invalid research policy')
     if planning_trigger not in ('evidence','menu'):raise ValueError('invalid planning trigger')
@@ -566,6 +566,8 @@ def investigate(report, *, entry, fetchers, db_path, mode='agent', model=None,li
                     publisher_archive=_PUBLISHER_HOME if publisher_fetcher else None,archives=archives)
     if web_fetcher is not None or web_model is not None:
         definition['web_search'] = 'openai' if web_model is not None else 'brave'
+    if target_payment_date is not None:
+        definition['target_payment_date'] = target_payment_date.isoformat()
     if added_origins:
         definition['sec_website_origins'] = added_origins
     if model is not None and hasattr(model,'calls') and hasattr(model,'tokens'):
@@ -587,13 +589,13 @@ def investigate(report, *, entry, fetchers, db_path, mode='agent', model=None,li
                    previous_frontier=[x['id'] for x in entries[-1]['continuation']['frontier']])
         if resume or not entries or entries[-1]['action']!='case_stopped':
             _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetcher,publisher_fetcher,web_fetcher,archives,
-                  evidence_cache,planning_trigger,issuer_fetcher_factory,web_model,sibling_fetcher_factory,sec_fetcher,identity_fetcher)
+                  evidence_cache,planning_trigger,issuer_fetcher_factory,web_model,sibling_fetcher_factory,sec_fetcher,identity_fetcher,target_payment_date)
         audit=batch_audit.read(db);entries=audit['entries'];stop=entries[-1]['reason']
         row=_apply(row,entries,case_id,stop,audit['head'],before)
     return {**report,'securities':[row],'candidate_count':len(row['candidates'])}
 
 def _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetcher,publisher_fetcher,web_fetcher,archives,
-          evidence_cache,planning_trigger,issuer_fetcher_factory,web_model,sibling_fetcher_factory,sec_fetcher,identity_fetcher):
+          evidence_cache,planning_trigger,issuer_fetcher_factory,web_model,sibling_fetcher_factory,sec_fetcher,identity_fetcher,target_payment_date):
     history=batch_audit.read(db)['entries']
     began=time.monotonic()
     publisher_allowed=(publisher_fetcher is not None
@@ -758,8 +760,22 @@ def _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetc
     initial_at=datetime.fromisoformat(opening['at'])
     seconds_left=budget['max_seconds']-(datetime.now(timezone.utc)-initial_at).total_seconds()
     deadline=began+seconds_left
+    def targeted_evidence():
+        if target_payment_date is None:
+            return known, assessments
+        day = target_payment_date.isoformat()
+        matching = {}
+        for key, assessment in assessments.items():
+            events = [event for event in assessment.get('events', [])
+                      if event['fields'].get('pay_date') == day]
+            if events:
+                matching[key] = {**assessment, 'events': events}
+        return [candidate for candidate in known
+                if (candidate['url'], candidate['sha256']) in matching], matching
+
     while True:
-        need=followup_need(known,assessments)
+        relevant, relevant_assessments = targeted_evidence()
+        need=followup_need(relevant,relevant_assessments)
         source_exhausted=not any(_visit_key(option["url"]) not in seen
             and urlsplit(option["url"]).netloc not in blocked_hosts | denied_origins
             and (option['tool']!='search_sitemap' or sitemap_reads[urlsplit(option['url']).netloc]<_SITEMAP_CAP_PER_ORIGIN)
@@ -796,7 +812,11 @@ def _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetc
             outcomes = [entry[1] for entry in prior[-3:]]
             recovery = None
             last_host = urlsplit(prior[-1][0]).netloc if prior else None
-            if last_host in sources and last_host in blocked_hosts:
+            if web_model is not None and (target_payment_date or start == end) and not relevant:
+                recovery = ('target_disclosure_unresolved',
+                            'cash dividend payment date official release' if target_payment_date
+                            else 'cash dividend declaration issuer newsroom press release')
+            elif last_host in sources and last_host in blocked_hosts:
                 recovery = ('official_origin_unavailable', 'issuer investor relations SEC EDGAR cash dividend announcement')
             elif (need and ('currency' in need['missing'] or need.get('component_unresolved'))
                     and all(need.get('fields',{}).get(field) for field in ('amount','record_date','pay_date'))):
@@ -823,7 +843,7 @@ def _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetc
                 reason, hint = recovery
                 fallback = web_index.web_option(row['ticker'], start, end, hint, openai=web_model is not None)
                 if _visit_key(fallback['url']) not in seen and not any(x['id']==fallback['id'] for x in options):
-                    recovery_option = {**fallback, 'rank': 120 if reason=='official_origin_unavailable' else 112,
+                    recovery_option = {**fallback, 'rank': 120 if reason in ('official_origin_unavailable','target_disclosure_unresolved') else 112,
                                        'search_recovery': reason}
                     if reason in ('same_event_terms_unconfirmed','same_event_official_notice'):
                         recovery_option['event_to_corroborate'] = {
@@ -865,7 +885,8 @@ def _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetc
                     else 'no_new_permitted_leads')
             break
         if navigation>=navigation_cap:
-            menu=[x for x in menu if _action_type(x["tool"])=="read"]
+            menu=[x for x in menu if _action_type(x["tool"])=="read"
+                  or (x['tool']==web_index.WEB_ACTION and x.get('search_recovery')=='target_disclosure_unresolved')]
             if not menu:stop="navigation_budget";break
         menu=menu[:9]
         step=next_step
@@ -889,6 +910,8 @@ def _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetc
         task=dict(source_gaps=source_gaps,sec_status=row.get('sec',{}).get('status'),issuer_status=row.get('ir',{}).get('status'),case_id=case_id,ticker=row['ticker'],window=[start.isoformat(),end.isoformat()],
                   gap=typed_gap,candidates=_cands,unread_filings=_unread,
                   prior=[[urlsplit(e[0]).path[-105:],e[1],e[2] if len(e)>2 else ''] for e in prior[-3:]])
+        if target_payment_date is not None:
+            task['target_payment_date'] = target_payment_date.isoformat()
         if need:task['terms_to_investigate']=need
         trigger='menu_selection' if planning_trigger=='menu' else _planning_trigger(menu,need,prior)
         trigger_key=batch_audit.digest([trigger,need.get('event_key') or need['document'],need['missing']]
@@ -938,7 +961,7 @@ def _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetc
                  if spec['tool']==DIVIDEND_REGISTRY_READ
                  else execute_linked_release_pdf(spec,sources[urlsplit(spec['copy_of']).netloc],f,start,end) if spec['tool']==_LINKED_PDF
                  else web_index.execute_openai_web(spec,accessible_sources,web_model,row['ticker'],case_id,start,end,
-                                                  min(30,deadline-time.monotonic()))
+                                                  min(30,deadline-time.monotonic()),target_payment_date=target_payment_date)
                  if spec['tool']==web_index.WEB_ACTION and web_model is not None
                  else web_index.execute_web(spec,accessible_sources,f,row['ticker'],start,end) if spec['tool']==web_index.WEB_ACTION
                  else inspect_pinned(spec,sources[urlsplit(spec['url']).netloc],f.cache_dir,start,end,model,row['ticker'],case_id)
@@ -1035,8 +1058,10 @@ def _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetc
     if mode == 'agent' and model is not None and not row.get('candidates') and cache is not None:
         _critic_reread(db, row, cache, start, end, model, budget)
     need=followup_need(known,assessments)
+    relevant, relevant_assessments = targeted_evidence()
+    need=followup_need(relevant,relevant_assessments)
     continuation_state=('ready' if stop in _ROUND_LIMITS and frontier and budget['max_actions'] else
-                        'waiting_sources' if not known or need and (need['missing'] or need['action']=='resolve_evidence_conflict')
+                        'waiting_sources' if not relevant or need and (need['missing'] or need['action']=='resolve_evidence_conflict')
                         else 'scope_review')
     _write(db,'case_stopped',reason=stop,remaining_actions=max(0,budget['max_actions']-count),
            unresolved_evidence_need=need,navigation_cap=navigation_cap,unexamined_options=len(frontier),
