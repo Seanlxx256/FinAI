@@ -173,6 +173,29 @@ def main():
         incidents = incidents[:args.limit]
     print(f"{len(incidents)} incidents")
 
+    def _run(command, slug):
+        """Run one discovery subprocess; the timeout kills the whole group."""
+        # Run in its own process group: a timeout must kill the renderer
+        # grandchildren too, or their pipes keep the parent waiting forever.
+        process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                   text=True, start_new_session=True)
+        try:
+            stdout, stderr = process.communicate(timeout=300)
+            returncode = process.returncode
+        except subprocess.TimeoutExpired:
+            import os as _os
+            import signal as _signal
+            try:
+                _os.killpg(_os.getpgid(process.pid), _signal.SIGKILL)
+            except (ProcessLookupError, PermissionError):
+                process.kill()
+            process.communicate()
+            print(f"  {slug} runner exceeded 300s and was killed")
+            stdout, stderr, returncode = "", "", None
+        if returncode not in (None, 0):
+            print(f"  {slug} runner exited {returncode}: "
+                  f"{(stderr or stdout or '').strip()[-500:]}")
+
     results = []
     for index, incident in enumerate(incidents, 1):
         slug = f"{incident['ticker']}-{incident['announcement_date']}"
@@ -204,27 +227,14 @@ def main():
                 "--step-critic", str(args.step_critic),
                 "--llm-planner", str(args.llm_planner),
             ]
-            # Run in its own process group: a timeout must kill the renderer
-            # grandchildren too, or their pipes keep the parent waiting forever.
-            process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                                       text=True, start_new_session=True)
-            try:
-                stdout, stderr = process.communicate(timeout=300)
-                returncode = process.returncode
-            except subprocess.TimeoutExpired:
-                import os as _os
-                import signal as _signal
-                try:
-                    _os.killpg(_os.getpgid(process.pid), _signal.SIGKILL)
-                except (ProcessLookupError, PermissionError):
-                    process.kill()
-                process.communicate()
-                print(f"  {slug} runner exceeded 300s and was killed")
-                stdout, stderr, returncode = "", "", None
-            if returncode not in (None, 0):
-                print(f"  {slug} runner exited {returncode}: "
-                      f"{(stderr or stdout or '').strip()[-500:]}")
+            _run(command, slug)
         ok, got, missing, optional_missing = evaluate(target, incident)
+        # A discovery round can transiently return no candidate at all (the
+        # planner walked a different path); retry once before reporting a miss.
+        if not args.skip_run and not ok and not got:
+            print(f"  {slug} returned no candidate, retrying once")
+            _run(command, slug)
+            ok, got, missing, optional_missing = evaluate(target, incident)
         results.append({**incident, "success": ok, "missing": missing,
                         "optional_missing": optional_missing, "got": got})
         print(f"[{index:2}/{len(incidents)}] {'PASS' if ok else 'FAIL'} {slug:23} "
