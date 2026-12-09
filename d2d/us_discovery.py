@@ -730,6 +730,61 @@ def discover(fetcher, tickers, start, end, *, announcement=None, issuer_registry
                     candidates.append(candidate)
                     candidate_checks.append({**source_ref, "outcome": "candidate_added",
                                              "fields": sorted({field["field"] for field in candidate["field_suggestions"]})})
+        # SEC XBRL channel: structured per-payment facts, no HTML to parse and
+        # no WAF. Used as amount evidence when the documents did not yield one;
+        # the adapter keeps a quarterly band so a cumulative figure is never
+        # mistaken for this declaration.
+        try:
+            from .sources.xbrl import XbrlAdapter
+            xbrl_facts, xbrl_docs = XbrlAdapter(sec).facts(int(cik))
+        except Exception:
+            xbrl_facts, xbrl_docs = [], []
+        # Visible in the manifest so a silent empty fetch cannot be mistaken
+        # for "no fact exists".
+        if isinstance(coverage, dict):
+            coverage["xbrl_facts"] = len(xbrl_facts)
+        if xbrl_facts:
+            as_of = end.isoformat()
+            # Attach the structured amount to candidates that lack one: the
+            # dates and the amount frequently live in different sources, and a
+            # separate amount-only candidate could never satisfy all five
+            # fields on its own.
+            lacking = [cand for cand in candidates
+                       if not any(f.get("field") == "distribution_amount"
+                                  for f in cand.get("field_suggestions", []))]
+            if lacking and candidates:
+                attach_to = lacking
+            else:
+                attach_to = []
+            if not candidates:
+                pick = XbrlAdapter.rate_only(xbrl_facts, as_of)
+                if pick and pick.get("val") is not None:
+                    quote = ("us-gaap:%s %s %s..%s filed:%s" % (
+                        pick.get("concept"), pick.get("val"),
+                        pick.get("start"), pick.get("end"), pick.get("filed")))
+                    suggestion = {"field": "distribution_amount",
+                                  "value": str(pick["val"]), "quote": quote,
+                                  "span": [], "extractor": "xbrl_companyconcept_v1"}
+                    if pick.get("currency"):
+                        suggestion_ccy = {"field": "currency",
+                                          "value": str(pick["currency"]), "quote": quote,
+                                          "span": [], "extractor": "xbrl_companyconcept_v1"}
+                    else:
+                        suggestion_ccy = None
+                    base = {"status": "needs_event_review", "doc_id": "xbrl-%s" % cik,
+                            "source_type": "REGULATOR", "url": pick.get("source_url"),
+                            "sha256": None, "accession": None,
+                            "publication_date": pick.get("filed"),
+                            "fetched_at": None, "event_type_hint": "CASH_DISTRIBUTION",
+                            "event_flags": ["XBRL_FACT"]}
+                    fields = [suggestion] + ([suggestion_ccy] if suggestion_ccy else [])
+                    if attach_to:
+                        for cand in attach_to:
+                            cand.setdefault("field_suggestions", []).extend(fields)
+                    else:
+                        candidates.append({**base, "field_suggestions": _with_announcement(
+                            type("D", (), {"published_at": pick.get("filed"), "url": pick.get("source_url")})(),
+                            fields)})
         rows = fetcher.recorder.attempts[ticker_attempt_start:]
         reports.append({"ticker": ticker, "sec": coverage, "ir": ir, "candidates": candidates,
                         "review_leads":unresolved, "candidate_checks": candidate_checks,

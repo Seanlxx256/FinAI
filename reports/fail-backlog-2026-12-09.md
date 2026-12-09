@@ -40,3 +40,17 @@ AXP, BKR, BMY, DOV, JNJ → robots/内容 403。
 ## 审计证据
 `tools/sec_xbrl_audit.py` → runs/sec-xbrl-audit.json
 40 笔：hit 4 / miss 24（均为整数倍周期口径）/ no-fact 6 / err 6
+
+## XBRL 接线进展（2026-12-09 16:50, HEAD 待提交）
+- 已在 `d2d/us_discovery.discover` 接入 `XbrlAdapter`（AMOUNT channel）
+  - 有候选但缺 amount 时，把结构化金额挂到该候选（不新建 amount-only 候选，否则永远凑不齐 5 字段）
+  - 候选数为 0 时才新建 XBRL 候选
+  - manifest 记录 `sec.xbrl_facts` 便于审计
+- 独立探针（/tmp/xbrl_probe.py）验证适配器本身可用：
+  LOW 112 facts / rate_only=1.25（与 GT 1.25 一致）；MCD select=1.86（季度带正确）
+- **未解决**：在 discover 内 `xbrl_facts=0`
+  - cik 正常（LOW cik=60667）、status=examined
+  - 怀疑 `data.sec.gov` 的 robots/UA 合规问题（SEC 要求 UA 含联系邮箱），
+    或 `fetch_json` 在该 fetcher 的 robots 判定下被拦
+  - 下一步：把 xbrl_docs 的 outcome 记录进 coverage，定位是 robots/cache/HTTP 哪一层
+- 合规待办：UA 加联系邮箱、≤10 req/s 节流
