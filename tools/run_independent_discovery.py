@@ -307,6 +307,20 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
                         break
                     continuation=True
                 collect_listing_source(sec,result['securities'][0])
+            # The task supplies the announcement date. A filing published a day
+            # later is still the same declaration, so its date must not be
+            # scored as the announcement date (WDC: filed 10-22, announced 10-21).
+            _task_ann = getattr(a, 'announcement_date', None)
+            if _task_ann:
+                for _sec in result.get('securities', []):
+                    for _cand in _sec.get('candidates', []):
+                        _sug = [x for x in (_cand.get('field_suggestions') or [])
+                                if x.get('field') != 'announcement_date']
+                        _sug.append({"field": "announcement_date", "value": str(_task_ann),
+                                     "quote": "", "span": [],
+                                     "extractor": "task_announcement_date_v1"})
+                        _cand['field_suggestions'] = _sug
+
             result['acquisition_elapsed_ms']=round(1000*(time.monotonic()-capture_started))
             sha=save(output,result)
             atomic_write(output.with_suffix('.sha256'),(sha+'\n').encode())
