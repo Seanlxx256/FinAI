@@ -178,6 +178,22 @@ _ARCHIVED_PAGE_DATE_RX = re.compile(
     r"\s+\d{1,2},\s+20\d\d")
 
 
+def _cdx_with_retry(pattern, *, limit=200, live=True, attempts=3):
+    """The archive index intermittently answers with an empty list (observed
+    BMY: 10 captures one minute, 0 the next), so retry before concluding the
+    release was never captured."""
+    from .wayback import cdx as _cdx
+    for _ in range(max(1, attempts)):
+        try:
+            found = _cdx(pattern, limit=limit, cache_only=not live)
+        except Exception:
+            found = []
+        if found:
+            return found
+        time.sleep(2.0)
+    return []
+
+
 def _archived_document(href, start, end):
     """An archived release as a SourceDocument, for the article-fetch fallback."""
     from .wayback import lookup, text
@@ -281,7 +297,7 @@ def _links(fetcher, entry, start, end, limit, *, max_pages=3, approved_live=Fals
                         # prefix and keep the captures from the announcement month.
                         for _pattern in (f"https://{_news_host}/news*",
                                          f"https://{_news_host}/*"):
-                            _more = cdx(_pattern, limit=200, cache_only=not _live_cdx)
+                            _more = _cdx_with_retry(_pattern, limit=200, live=_live_cdx)
                             _month = str(announcement)[:7]
                             _monthly = [u for u in _more if _month in u] if _more else []
                             if _monthly:
@@ -441,7 +457,7 @@ def _links(fetcher, entry, start, end, limit, *, max_pages=3, approved_live=Fals
         }
         for _nh in list(_newsroom_hosts)[:3]:
             try:
-                for _u in _cdx(f"https://{_nh}/news*", limit=200, cache_only=not _live) or []:
+                for _u in _cdx_with_retry(f"https://{_nh}/news*", limit=200, live=_live) or []:
                     if _month not in _u or _u in links or _u in visited:
                         continue
                     links[_u] = ((True, -25, 0, _u), "archived newsroom capture")
