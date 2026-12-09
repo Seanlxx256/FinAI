@@ -875,7 +875,9 @@ NON_COMMON_RX = re.compile(
     r"\bpreferred\s+(?:stock|shares|securities)\b"
     r"|\bpreference\s+shares\b"
     r"|\bdepositary\s+(?:shares|receipts)\b"
-    r"|\bclass\s+[B-Z]\s+(?:common\s+)?(?:stock|shares)\b", re.I)
+    # A bare "Class B common stock" is still a common security (GOOGL's
+    # Class A/B/C are all common). Only an explicitly preferred class counts.
+    r"|\bclass\s+[A-Z]\s+(?:[a-z]+\s+){0,2}preferred\s+(?:stock|shares|securities)\b", re.I)
 
 
 def security_class_flags(text: str) -> list[dict]:
