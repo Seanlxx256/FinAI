@@ -571,6 +571,36 @@ def _installment_candidates(doc):
     return [candidate]
 
 
+def _dates_after(text: str, announcement) -> dict:
+    """Record/pay dates that follow the announcement.
+
+    A 10-Q dividend note lists several quarters; the first match is usually the
+    PREVIOUS one (JNJ). Pick the earliest record date at/after the announcement
+    and the earliest payment date after that record date.
+    """
+    from .extract import PAY_RX, PAY_RX2, PAY_RX3, RECORD_RX, RECORD_RX2
+    from .textutil import parse_date
+    if not text or announcement is None:
+        return {}
+    records, pays = [], []
+    for rx in (RECORD_RX, RECORD_RX2):
+        for m in rx.finditer(text):
+            day = parse_date(m.group("d"))
+            if day and day >= announcement:
+                records.append(day)
+    for rx in (PAY_RX, PAY_RX2, PAY_RX3):
+        for m in rx.finditer(text):
+            day = parse_date(m.group("d"))
+            if day and (not records or day > min(records)):
+                pays.append(day)
+    out = {}
+    if records:
+        out["record_date"] = min(records).isoformat()
+    if pays:
+        out["pay_date"] = min(pays).isoformat()
+    return out
+
+
 def _stale_candidate(candidate, start):
     """True when a candidate's extracted event dates predate the window start.
 
@@ -879,6 +909,29 @@ def discover(fetcher, tickers, start, end, *, announcement=None, issuer_registry
                         candidates.append({**base, "field_suggestions": _with_announcement(
                             type("D", (), {"published_at": pick.get("filed"), "url": pick.get("source_url")})(),
                             fields)})
+        # A 10-Q note can yield a previous quarter's dates first; replace them
+        # with the pair that follows this announcement.
+        if announcement is not None:
+            try:
+                _ann = (announcement if isinstance(announcement, _date)
+                        else _date.fromisoformat(str(announcement)))
+            except (TypeError, ValueError):
+                _ann = None
+            if _ann is not None:
+                for _cand in candidates:
+                    _fields = {x.get("field"): x for x in _cand.get("field_suggestions", [])}
+                    _rec = _fields.get("record_date", {}).get("value")
+                    _pay = _fields.get("pay_date", {}).get("value")
+                    _old = min([d for d in (_rec, _pay) if d], default=None)
+                    if _old and str(_old) < _ann.isoformat():
+                        _doc = unique_docs.get(_cand.get("doc_id"))
+                        _fixed = _dates_after(getattr(_doc, "text", "") or "", _ann)
+                        for _name, _value in _fixed.items():
+                            _slot = _fields.get(_name)
+                            if _slot is not None:
+                                _slot["value"] = _value
+                                _slot["extractor"] = "announcement_window_v1"
+
         # Evidence union: one declaration is often split across documents (the
         # 10-Q names record/pay dates, the 8-K or XBRL names the amount). Emit a
         # merged candidate when the pieces agree; refuse on any conflict so two
