@@ -118,14 +118,28 @@ def split_fields(text):
     if not windows:
         windows = [text]
     for chunk in windows:
-        for name, label in (("record_date", r"record date|stockholders of record|shareholders of record"),
-                            ("effective_date", r"(?:effective(?: as of)?(?: the close of business)?(?: on)?|became effective|began trading|will begin trading|was effected|trading on a split-adjusted basis|distribution date)"),
-                            ("announcement_date", r"(?:announced|declared|approved|board of directors)")):
-            if name in got:
-                continue
-            day = _long_date(chunk, label)
-            if day:
-                got[name] = day
+        # Classify EVERY date in the split paragraph by its semantic context:
+        # "On June 3 announced ... approved" / "stockholder of record ... June 25
+        # (the record date)" / "after the close of business on July 1 ... three
+        # additional shares" / "trading ... split-adjusted basis on July 2".
+        for m in re.finditer(r"(?:" + "|".join(MONTHS) + r")\s+\d{1,2},?\s+20\d\d", chunk):
+            before = chunk[max(0, m.start() - 160):m.start()].lower()
+            after = chunk[m.end():m.end() + 160].lower()
+            ctx = before + " || " + after
+            day = _long_date(chunk[m.start():m.end() + 1], r".{0,1}")
+            if not day:
+                mm = re.search(r"(" + "|".join(MONTHS) + r")\s+(\d{1,2}),?\s+(20\d\d)", m.group(0))
+                if not mm:
+                    continue
+                day = dt.date(int(mm.group(3)), MONTHS.index(mm.group(1).capitalize()) + 1, int(mm.group(2))).isoformat()
+            if "record" in ctx and "record_date" not in got:
+                got["record_date"] = day
+            elif re.search(r"split-adjusted|trading", ctx) and "market_effective_date" not in got:
+                got["market_effective_date"] = day
+            elif re.search(r"additional shares|after the close|effected|distribution", ctx) and "effective_date" not in got:
+                got["effective_date"] = day
+            elif re.search(r"announced|approved", ctx) and "announcement_date" not in got:
+                got["announcement_date"] = day
         if {"record_date", "effective_date", "announcement_date"} <= set(got):
             break
     return got
