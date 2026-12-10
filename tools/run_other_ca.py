@@ -121,7 +121,9 @@ def _classify_split_date(chunk, start, end):
                 continue
             if dist < best[0]:
                 best = (dist, key)
-    return best[1]
+    # A label hundreds of characters away belongs to another sentence; refusing
+    # it keeps a wrong date out of the answer.
+    return best[1] if best[0] <= 150 else None
 
 
 def split_fields(text):
@@ -141,6 +143,10 @@ def split_fields(text):
                          r"(?:two|three|four|five|six|seven|eight|nine|ten|twenty|\d+)[- ]for[- ]"
                          r"(?:one|two|three|four|five|six|seven|eight|nine|ten|twenty|\d+))", text, re.I):
         windows.append(text[max(0, m.start() - 350):m.end() + 500])
+    # Prefer paragraphs that actually contain the split ratio.
+    ratio_windows = [w for w in windows if re.search(r"(?:for|to)[- ](?:one|two|three|four|five|ten|\d+)", w, re.I)]
+    if ratio_windows:
+        windows = ratio_windows
     if not windows:
         windows = [text]
     for chunk in windows:
