@@ -98,6 +98,32 @@ def _long_date(text, label_pattern):
     return dt.date(int(year), MONTHS.index(mon.capitalize()) + 1, int(day)).isoformat()
 
 
+SPLIT_KEYS = [
+    (r"announced|approved|board of directors", "announcement_date"),
+    (r"record date|stockholders? of record|holders? of record", "record_date"),
+    (r"legal(?:ly)? effective|legal effective date", "legal_effective_date"),
+    (r"split-adjusted|begin trading|began trading|trading on a", "market_effective_date"),
+    (r"additional shares|after the close of business|distributed|distribution date|effected", "effective_date"),
+]
+
+
+def _classify_split_date(chunk, start, end):
+    """Nearest preceding label wins: a date is classified by the closest
+    keyword before it (falling back to the following 120 characters)."""
+    best = (10**9, None)
+    for pattern, key in SPLIT_KEYS:
+        for m in re.finditer(pattern, chunk, re.I):
+            if m.end() <= start:
+                dist = start - m.end()
+            elif m.start() >= end:
+                dist = m.start() - end + 200      # following label is weaker
+            else:
+                continue
+            if dist < best[0]:
+                best = (dist, key)
+    return best[1]
+
+
 def split_fields(text):
     got = {}
     m = re.search(r"(?P<a>\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty)"
@@ -134,14 +160,9 @@ def split_fields(text):
                 day = dt.date(int(mm.group(3)), MONTHS.index(mm.group(1).capitalize()) + 1, int(mm.group(2))).isoformat()
             # Trading/split-adjusted describes the market date, never the
             # distribution (legal) effective date; keep them apart.
-            if re.search(r"split-adjusted|begin|began|trading", ctx):
-                got.setdefault("market_effective_date", day)
-            elif re.search(r"additional shares|after the close|effected|distributed|paid", ctx):
-                got.setdefault("effective_date", day)
-            elif "record" in ctx:
-                got.setdefault("record_date", day)
-            elif re.search(r"announced|approved", ctx):
-                got.setdefault("announcement_date", day)
+            key = _classify_split_date(chunk, m.start(), m.end())
+            if key:
+                got.setdefault(key, day)
         if {"record_date", "effective_date", "announcement_date"} <= set(got):
             break
     return got
