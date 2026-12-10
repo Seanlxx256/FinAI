@@ -116,16 +116,14 @@ def _classify_split_date(chunk, start, end):
             if m.end() <= start:
                 dist = start - m.end()
             elif m.start() >= end:
-                # "On June 3, 2026, the Company announced ..." puts the label
-                # right AFTER the date; treat it as a near label, not a distant one.
-                dist = m.start() - end + 40
+                dist = m.start() - end + 200      # following label is weaker
             else:
                 continue
             if dist < best[0]:
                 best = (dist, key)
     # A label hundreds of characters away belongs to another sentence; refusing
     # it keeps a wrong date out of the answer.
-    return best[1] if best[0] <= 200 else None
+    return best[1] if best[0] <= 150 else None
 
 
 def split_fields(text):
