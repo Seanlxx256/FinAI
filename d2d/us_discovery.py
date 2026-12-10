@@ -925,9 +925,25 @@ def discover(fetcher, tickers, start, end, *, announcement=None, issuer_registry
                         and a.outcome.value not in allowed)),
                     'unselected_filings': max(0, len(chosen)-max_filings),
                 }
-        ir_docs, ir = _links(ir_fetcher or fetcher, registry.get(ticker, {}), start, end, max_ir_links,
-                             announcement=announcement,
-                             max_pages=max_ir_pages, approved_live=ir_fetcher is not None)
+        # The issuer/IR walk is slow (WAF timeouts, archive hops) and cannot
+        # improve an answer the SEC documents already state in full, so try the
+        # SEC documents first and skip the IR walk when they are complete.
+        _sec_complete = False
+        for _doc in docs:
+            for _candidate in _installment_candidates(_doc):
+                _names = {x.get("field") for x in _candidate.get("field_suggestions", [])}
+                if {"distribution_amount", "record_date", "pay_date"} <= _names:
+                    _sec_complete = True
+                    break
+            if _sec_complete:
+                break
+        if _sec_complete:
+            ir_docs = []
+            ir = {"status": "skipped_sec_complete", "archive_pages": [], "complete": True}
+        else:
+            ir_docs, ir = _links(ir_fetcher or fetcher, registry.get(ticker, {}), start, end, max_ir_links,
+                                 announcement=announcement,
+                                 max_pages=max_ir_pages, approved_live=ir_fetcher is not None)
         unique_docs = {doc.doc_id: doc for doc in docs + ir_docs if doc.doc_id}
         candidates, unresolved, candidate_checks = [], [], []
         for doc in unique_docs.values():
