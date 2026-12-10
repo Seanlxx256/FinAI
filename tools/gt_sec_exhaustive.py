@@ -84,12 +84,14 @@ def main():
             for f, d, text in texts:
                 low = text.lower()
                 for p in pats:
-                    idx = low.find(p.lower())
-                    if idx < 0:
+                    # Word boundary: "December 1" must not match "December 15".
+                    m = re.search(re.escape(p.lower()) + r"(?!\d)", low)
+                    if not m:
                         continue
-                    ctx = low[max(0, idx-200):idx+len(p)+200]
+                    idx = m.start()
+                    ctx = low[max(0, idx-200):m.end()+200]
                     if re.search(r"dividend|record|payable|split|merger|acquisition|distribut|spinoff|spin-off|consideration", ctx):
-                        hit = (f, d, text[max(0, idx-130):idx+len(p)+150])
+                        hit = (f, d, text[max(0, idx-130):m.end()+150])
                         break
                 if hit:
                     break
