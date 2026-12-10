@@ -289,10 +289,10 @@ def main():
                 # files the 8-K a week before the release), so the discovery window
                 # is wider than the announcement day itself.
                 # Forward window: a declaration is often only tagged in the
-                # 10-Q filed weeks later (SCHW announced 10-22, 10-Q filed
-                # 11-06, which the old +7 end excluded entirely).
+                # next periodic report (MCD announced 9-17, 10-Q filed 10-23 =
+                # +36 days, so +30 excluded it entirely).
                 "--start", (announced - timedelta(days=14)).isoformat(),
-                "--end", (announced + timedelta(days=30)).isoformat(),
+                "--end", (announced + timedelta(days=45)).isoformat(),
                 "--out", str(target),
                 "--research-policy", args.research_policy,
                 "--model", args.model,
