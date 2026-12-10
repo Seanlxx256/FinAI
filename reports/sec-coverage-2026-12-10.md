@@ -123,3 +123,8 @@ SCHW、MAR、BKR、LOW-08（金额/日期分散在不同 exhibit/filing）
 本日新增提取修复（cbee78c）：
 - 金额在证券类别之后（BKR "dividend per Class A common stock $ 0.23"）
 - 省略前导零的金额（SCHW "to $.32 per share"）
+
+## 权威全 40 复核（HEAD 7529369，2026-12-10 08:35 完成）
+- **26/40 = 65% PASS**（与逐票核算一致，确认 SEC-only 天花板）
+- 本轮新增修复带来的变化：BKR 金额 0.23 补上（仍缺 record/pay）；总体无新增 PASS
+- 结论：在"SEC 为主 + 只收一手 + 不改 robots 403"约束下，26/40 是稳定可复现上限
