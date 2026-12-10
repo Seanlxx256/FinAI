@@ -22,7 +22,11 @@ from .textutil import date_window
 from .us_event import competing_dividends
 
 
-_FORMS = {"8-K", "8-K/A", "6-K", "6-K/A"}
+# Periodic reports carry the dividend note (declared rate and, for many
+# issuers, the record/pay dates); excluding them left AXP/SCHW's 10-Q unread.
+_FORMS = {"8-K", "8-K/A", "6-K", "6-K/A",
+          "10-Q", "10-Q/A", "10-K", "10-K/A", "20-F", "40-F",
+          "DEF 14A", "DEFA14A"}
 
 
 def live_sec_fetcher(cache_dir, recorder, *, access_batch=None):
@@ -727,10 +731,19 @@ def _select_dividend_filings(chosen, limit):
     recent = chosen[:limit]
     if len(chosen) <= limit or limit == 1:
         return recent
-    # Keep the latest filing for coverage. Prioritize earnings and other-event
-    # disclosures for the remaining slots without excluding untagged filings.
-    prioritized = sorted(chosen[1:], key=lambda pair: not bool(
-        re.search(r'(?<![\d.])(?:2\.02|8\.01)(?![\d.])', pair[1].get('items') or '')))
+    # Keep the latest filing for coverage. The periodic report is the most
+    # likely home of the declaration dates, so it outranks the 8-K exhibits;
+    # among 8-Ks prefer earnings (2.02) and other-event (8.01) disclosures
+    # without excluding untagged filings.
+    def _priority(pair):
+        form = (pair[1].get("form") or "").upper()
+        items = pair[1].get("items") or ""
+        if form.startswith(("10-Q", "10-K", "20-F", "40-F")):
+            return 0
+        if re.search(r'(?<![\d.])(?:2\.02|8\.01)(?![\d.])', items):
+            return 1
+        return 2
+    prioritized = sorted(chosen[1:], key=_priority)
     accessions = {filing['accessionNumber'] for _, filing in [recent[0], *prioritized[:limit-1]]}
     return [pair for pair in chosen if pair[1]['accessionNumber'] in accessions]
 
