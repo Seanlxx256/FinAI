@@ -114,7 +114,7 @@ def split_fields(text):
     for m in re.finditer(r"(?:stock split|share split|split of its|split effected|split of the|"
                          r"(?:two|three|four|five|six|seven|eight|nine|ten|twenty|\d+)[- ]for[- ]"
                          r"(?:one|two|three|four|five|six|seven|eight|nine|ten|twenty|\d+))", text, re.I):
-        windows.append(text[max(0, m.start() - 700):m.end() + 900])
+        windows.append(text[max(0, m.start() - 350):m.end() + 500])
     if not windows:
         windows = [text]
     for chunk in windows:
@@ -132,14 +132,16 @@ def split_fields(text):
                 if not mm:
                     continue
                 day = dt.date(int(mm.group(3)), MONTHS.index(mm.group(1).capitalize()) + 1, int(mm.group(2))).isoformat()
-            if "record" in ctx and "record_date" not in got:
-                got["record_date"] = day
-            elif re.search(r"split-adjusted|trading", ctx) and "market_effective_date" not in got:
-                got["market_effective_date"] = day
-            elif re.search(r"additional shares|after the close|effected|distribution", ctx) and "effective_date" not in got:
-                got["effective_date"] = day
-            elif re.search(r"announced|approved", ctx) and "announcement_date" not in got:
-                got["announcement_date"] = day
+            # Trading/split-adjusted describes the market date, never the
+            # distribution (legal) effective date; keep them apart.
+            if re.search(r"split-adjusted|begin|began|trading", ctx):
+                got.setdefault("market_effective_date", day)
+            elif re.search(r"additional shares|after the close|effected|distributed|paid", ctx):
+                got.setdefault("effective_date", day)
+            elif "record" in ctx:
+                got.setdefault("record_date", day)
+            elif re.search(r"announced|approved", ctx):
+                got.setdefault("announcement_date", day)
         if {"record_date", "effective_date", "announcement_date"} <= set(got):
             break
     return got
