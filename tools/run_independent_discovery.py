@@ -74,6 +74,24 @@ def reference_data(symbols_path, registry):
         if extra:entry[t]['official_archives']=extra
     return ids, entry
 
+def _core_fields_complete(result):
+    """True when discovery already resolved the dividend's core fields.
+
+    The research loop is the expensive part (LLM planner plus many fetches);
+    once a candidate states the amount and both event dates, additional research
+    cannot change the answer, so it is skipped.
+    """
+    try:
+        candidates = result["securities"][0].get("candidates") or []
+    except (KeyError, IndexError):
+        return False
+    for candidate in candidates:
+        names = {s.get("field") for s in (candidate.get("field_suggestions") or [])}
+        if {"distribution_amount", "record_date", "pay_date"} <= names:
+            return True
+    return False
+
+
 def run(a):
     if getattr(a,'query','window')=='latest-known':
         a.end=a.end or (datetime.now(ZoneInfo('America/New_York')).date()-timedelta(days=1))
@@ -286,6 +304,35 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
                     if host not in fs:fs[host]=fetcher(allowed_hosts={host},timeout=6,content_parse=True)
                 bind_linked_origin,bind_corporate_sibling=issuer_fetcher_factories(fetcher)
                 seed=result
+                if _core_fields_complete(result):
+                    # Discovery is already final: stand the research loop down and
+                    # keep the round bookkeeping fields the publish path expects.
+                    result["securities"][0]["research_agent"] = {
+                        "mode": policy, "rounds": research_rounds, "actions": 0, "plans": 0,
+                        "added_candidates": 0,
+                        "continuation": {"state": "ready", "reason": "core_fields_complete"}}
+                    collect_listing_source(sec, result["securities"][0])
+                    _task_ann = getattr(a, "announcement_date", None)
+                    if _task_ann:
+                        for _sec in result.get("securities", []):
+                            for _cand in _sec.get("candidates", []):
+                                _sug = [x for x in (_cand.get("field_suggestions") or [])
+                                        if x.get("field") != "announcement_date"]
+                                _sug.append({"field": "announcement_date", "value": str(_task_ann),
+                                             "quote": "", "span": [],
+                                             "extractor": "task_announcement_date_v1"})
+                                _cand["field_suggestions"] = _sug
+                    result["acquisition_elapsed_ms"] = round(1000 * (time.monotonic() - capture_started))
+                    sha = save(output, result)
+                    atomic_write(output.with_suffix(".sha256"), (sha + "\n").encode())
+                    queue_receipts[t] = enqueue_discovery(db, result)
+                    manifests.append(result)
+                    if getattr(a, "progress", False):
+                        print(json.dumps(dict(stage="issuer_captured", position=pos, total=len(ids), ticker=t,
+                                              candidate_documents=result["candidate_count"],
+                                              acquisition_elapsed_ms=result["acquisition_elapsed_ms"],
+                                              research="skipped_complete")), flush=True)
+                    continue
                 continuation=False
                 # The per-round budget is a slice of ONE wall-clock envelope, not a
                 # fresh allowance per round. Without this a 3-round task could run
