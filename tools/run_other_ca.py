@@ -88,10 +88,14 @@ def documents_for(cik, start, end, max_filings=8, max_docs=4):
 
 
 def _long_date(text, label_pattern):
-    m = re.search(label_pattern + r"[^.\n]{0,120}?(" + "|".join(MONTHS) + r")\s+(\d{1,2}),?\s+(20\d\d)", text, re.I)
+    m = re.search(label_pattern + r"[^.\n]{0,120}?(?P<mon>" + "|".join(MONTHS)
+                  + r")\s+(?P<day>\d{1,2}),?\s+(?P<year>20\d\d)", text, re.I)
     if not m:
         return None
-    return dt.date(int(m.group(3)), MONTHS.index(m.group(1).capitalize()) + 1, int(m.group(2))).isoformat()
+    mon, day, year = m.group("mon"), m.group("day"), m.group("year")
+    if not (mon and day and year):
+        return None
+    return dt.date(int(year), MONTHS.index(mon.capitalize()) + 1, int(day)).isoformat()
 
 
 def split_fields(text):
