@@ -54,10 +54,11 @@ def cik_map():
 def documents_for(cik, start, end, max_filings=8, max_docs=4):
     sub = json.loads(fetch(f"https://data.sec.gov/submissions/CIK{cik:010d}.json"))
     recent = sub["filings"]["recent"]
-    rows = [(f, d, a) for f, d, a in zip(recent["form"], recent["filingDate"], recent["accessionNumber"])
+    rows = [(f, d, a, doc) for f, d, a, doc in
+            zip(recent["form"], recent["filingDate"], recent["accessionNumber"], recent.get("primaryDocument", []))
             if f in FORMS and start <= dt.date.fromisoformat(d) <= end]
     out = []
-    for f, d, a in rows[:max_filings]:
+    for f, d, a, filing_primary in rows[:max_filings]:
         base = f"https://www.sec.gov/Archives/edgar/data/{cik}/{a.replace('-', '')}/"
         try:
             idx = json.loads(fetch(base + "index.json"))
@@ -73,7 +74,6 @@ def documents_for(cik, start, end, max_filings=8, max_docs=4):
             if "ex10" in low or "ex-10" in low:
                 return 3
             return 1 if low == (filing_primary or "").lower() else 2
-        filing_primary = p
         names.sort(key=_rank)
         for n in names[:max(max_docs, 6)]:
             raw = fetch(base + n)
