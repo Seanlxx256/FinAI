@@ -65,7 +65,17 @@ def documents_for(cik, start, end, max_filings=8, max_docs=4):
             continue
         names = [it["name"] for it in idx.get("directory", {}).get("item", [])
                  if it["name"].endswith((".htm", ".html")) and not re.match(r"R\d+\.html?$", it["name"], re.I)]
-        for n in names[:max_docs]:
+
+        def _rank(name):
+            low = name.lower()
+            if "ex99" in low or "ex-99" in low:
+                return 0                     # the announcement itself
+            if "ex10" in low or "ex-10" in low:
+                return 3
+            return 1 if low == (filing_primary or "").lower() else 2
+        filing_primary = p
+        names.sort(key=_rank)
+        for n in names[:max(max_docs, 6)]:
             raw = fetch(base + n)
             if not raw:
                 continue
@@ -96,8 +106,8 @@ def split_fields(text):
             got["new_per_old"] = f"{a}-for-{b}"
     # Periodic-report notes state the split and its dates too ("effected a
     # four-for-one stock split ... effective ... on January 2, 2025").
-    for name, label in (("record_date", r"record date"),
-                        ("effective_date", r"(?:became effective|effective date|began trading|was effected)"),
+    for name, label in (("record_date", r"record date|stockholders of record|shareholders of record"),
+                        ("effective_date", r"(?:effective(?: as of)?(?: the close of business)?(?: on)?|became effective|began trading|will begin trading|was effected|trading on a split-adjusted basis)"),
                         ("announcement_date", r"(?:announced|declared|approved)")):
         day = _long_date(text, label)
         if day:
