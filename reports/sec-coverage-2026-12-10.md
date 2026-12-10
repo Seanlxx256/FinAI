@@ -128,3 +128,18 @@ SCHW、MAR、BKR、LOW-08（金额/日期分散在不同 exhibit/filing）
 - **26/40 = 65% PASS**（与逐票核算一致，确认 SEC-only 天花板）
 - 本轮新增修复带来的变化：BKR 金额 0.23 补上（仍缺 record/pay）；总体无新增 PASS
 - 结论：在"SEC 为主 + 只收一手 + 不改 robots 403"约束下，26/40 是稳定可复现上限
+
+## 最终裁定（2026-12-10 11:40）：record/pay 日期是否在 SEC —— 全文级实证
+方法：逐票取公告日 −45/+60 天内每份 filing 的**完整提交文本 (.txt, 含全部 exhibit)**，
+去 HTML 标签后按词边界搜 GT 日期，并要求命中点 ±350 字符内出现 dividend/of record/record date/payable。
+（工具: tools/sec_date_hunt2.py）
+
+结果（14 笔失败票）：
+- 唯一真实命中：MCD 的 payment_date —— 10-Q 原句 "declared a 4% increase ... payable on December 15, 2026"（我们已能提取）
+- 其余 13 笔的 record/pay 日期：在窗口内所有 SEC 提交文本中均不存在
+- 初次扫描的 "FOUND" 全部是误报，上下文分别为：财年末余额 "Balance as of December 31, 2025"、
+  季度末 "Balance September 30, 2025"、"As of September 30, 2026" 资产负债表、债务条款 "Par Call Date ... October 15, 2033"
+
+结论：SEC 规则不强制披露 record/pay 日期（只强制每股金额）；常规股息宣告以新闻稿形式发布，
+8-K item 8.01 为自愿。ABBV 自愿发了 8-K exhibit（我们因此通过），AXP/MCD/SCHW/WFC/YUM 未发。
+=> 26/40 是 SEC 来源的真实上限，剩余 14 笔只能靠 IR 新闻稿/存档。
