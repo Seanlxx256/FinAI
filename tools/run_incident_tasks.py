@@ -292,7 +292,7 @@ def main():
                 # next periodic report (MCD announced 9-17, 10-Q filed 10-23 =
                 # +36 days, so +30 excluded it entirely).
                 "--start", (announced - timedelta(days=14)).isoformat(),
-                "--end", (announced + timedelta(days=45)).isoformat(),
+                "--end", (announced + timedelta(days=60)).isoformat(),
                 "--out", str(target),
                 "--research-policy", args.research_policy,
                 "--model", args.model,
