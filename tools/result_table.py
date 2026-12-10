@@ -91,7 +91,7 @@ def main():
           "| ticker | announcement | GT amount | agent amount | GT record | agent record | GT pay | agent pay | result | note |",
           "|---|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
-        md.append("| " + " | ".join(str(r[c]).replace("|", "\\|") for c in cols[:-1]) + " |")
+        md.append("| " + " | ".join(str(r[c]).replace("|", "\\|") for c in cols) + " |")
     args.md.write_text("\n".join(md) + "\n")
     print(f"{passed}/{len(rows)} PASS -> {args.csv} , {args.md}")
 
