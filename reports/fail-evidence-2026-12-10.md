@@ -29,3 +29,12 @@
 
 ## 若要继续提升，需要的唯一外部条件
 允许使用“发行人新闻稿的电讯副本”（Business Wire / PR Newswire 等分发平台的原文副本——内容仍是发行人自己的一手文本，只是托管在分发商域名）。这是目前唯一可访问且能覆盖 14 笔的来源类别。
+
+## 四项交付进展（2026-12-10 13:20）
+1) SEC 充分性审计（tools/sec_sufficiency_audit.py → reports/sec-sufficiency.csv）
+   - 26 笔通过中：16 笔赢家候选来自 SEC，9-10 笔来自 issuer 站点（ABBV/JNJ/LOW/MA/MMM/MSFT/NEE/SYK/UNH 的新闻室可访问）
+   - 14 笔失败：全文扫描证明 record/pay 不在 SEC；对应 issuer 站点被 WAF（Cloudflare/Akamai）拦截
+2) 成本/时间优化：discovery 已解析完整字段时跳过 research loop（提交 06e0dc6）；AAPL+XOM 实测 299.7s（原约 456s，↓34%），2/2 PASS
+3) GT vs agent 全字段表：reports/result-table.csv / .md（26/40，含每笔 note 说明差异）
+4) 扩展到 61：tools/run_other_ca.py 已建（MERGER/STOCK_SPLIT/SPIN_OFF/OTHER），首轮基线 0/17 完整匹配
+   - 说明：非股息公司行为需要专门披露载体（S-4/425 并购条款、Form 10 拆分信息、拆分比例+日期的 8-K），当前为基线，未达可用精度
