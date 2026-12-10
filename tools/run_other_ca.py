@@ -108,14 +108,26 @@ def split_fields(text):
         b = WORDS.get(m.group("b").lower(), None) if not m.group("b").isdigit() else int(m.group("b"))
         if a and b:
             got["new_per_old"] = f"{a}-for-{b}"
-    # Periodic-report notes state the split and its dates too ("effected a
-    # four-for-one stock split ... effective ... on January 2, 2025").
-    for name, label in (("record_date", r"record date|stockholders of record|shareholders of record"),
-                        ("effective_date", r"(?:effective(?: as of)?(?: the close of business)?(?: on)?|became effective|began trading|will begin trading|was effected|trading on a split-adjusted basis)"),
-                        ("announcement_date", r"(?:announced|declared|approved)")):
-        day = _long_date(text, label)
-        if day:
-            got.setdefault(name, day)
+    # Dates must come from the SPLIT paragraph, not anywhere in the filing:
+    # a whole-document search produced a 2025 date for a 2026 split.
+    windows = []
+    for m in re.finditer(r"(?:stock split|share split|split of its|split effected|split of the|"
+                         r"(?:two|three|four|five|six|seven|eight|nine|ten|twenty|\d+)[- ]for[- ]"
+                         r"(?:one|two|three|four|five|six|seven|eight|nine|ten|twenty|\d+))", text, re.I):
+        windows.append(text[max(0, m.start() - 700):m.end() + 900])
+    if not windows:
+        windows = [text]
+    for chunk in windows:
+        for name, label in (("record_date", r"record date|stockholders of record|shareholders of record"),
+                            ("effective_date", r"(?:effective(?: as of)?(?: the close of business)?(?: on)?|became effective|began trading|will begin trading|was effected|trading on a split-adjusted basis|distribution date)"),
+                            ("announcement_date", r"(?:announced|declared|approved|board of directors)")):
+            if name in got:
+                continue
+            day = _long_date(chunk, label)
+            if day:
+                got[name] = day
+        if {"record_date", "effective_date", "announcement_date"} <= set(got):
+            break
     return got
 
 
