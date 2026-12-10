@@ -77,6 +77,13 @@ def documents_for(cik, start, end, max_filings=8, max_docs=4):
     return out
 
 
+def _long_date(text, label_pattern):
+    m = re.search(label_pattern + r"[^.\n]{0,120}?(" + "|".join(MONTHS) + r")\s+(\d{1,2}),?\s+(20\d\d)", text, re.I)
+    if not m:
+        return None
+    return dt.date(int(m.group(3)), MONTHS.index(m.group(1).capitalize()) + 1, int(m.group(2))).isoformat()
+
+
 def split_fields(text):
     got = {}
     m = re.search(r"(?P<a>\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty)"
@@ -87,16 +94,25 @@ def split_fields(text):
         b = WORDS.get(m.group("b").lower(), None) if not m.group("b").isdigit() else int(m.group("b"))
         if a and b:
             got["new_per_old"] = f"{a}-for-{b}"
-    for name in ("record_date", "effective_date", "announcement_date"):
-        months = "|".join(MONTHS)
-        mm = re.search(rf"{name.replace('_', '[ _]')}[^.]{{0,40}}?({months})\s+(\d{{1,2}}),?\s+(20\d\d)", text, re.I)
-        if mm and mm.group(1).capitalize() in MONTHS:
-            got[name] = dt.date(int(mm.group(3)), MONTHS.index(mm.group(1).capitalize()) + 1, int(mm.group(2))).isoformat()
+    # Periodic-report notes state the split and its dates too ("effected a
+    # four-for-one stock split ... effective ... on January 2, 2025").
+    for name, label in (("record_date", r"record date"),
+                        ("effective_date", r"(?:became effective|effective date|began trading|was effected)"),
+                        ("announcement_date", r"(?:announced|declared|approved)")):
+        day = _long_date(text, label)
+        if day:
+            got.setdefault(name, day)
     return got
 
 
 def merger_fields(text):
     got = {}
+    m = re.search(r"(?:completed|closed|acquired|acquisition of)[^.]{0,160}?\$([\d,.]+)\s*(million|billion)", text, re.I)
+    if m:
+        got.setdefault("cash_consideration", f"${m.group(1)} {m.group(2)}")
+    day = _long_date(text, r"(?:completed|closed)")
+    if day:
+        got.setdefault("completion_date", day)
     m = re.search(r"(?:acquire|acquisition|merger)[^.]{0,120}?\$([\d,.]+)\s*(million|billion)", text, re.I)
     if m:
         got["cash_consideration"] = f"${m.group(1)} {m.group(2)}"
@@ -108,6 +124,9 @@ def merger_fields(text):
 
 def spin_fields(text):
     got = {}
+    day = _long_date(text, r"(?:completed|effected|distributed)")
+    if day:
+        got.setdefault("completion_date", day)
     m = re.search(r"(?:distributed|spin[- ]off|separation)[^.]{0,160}?ticker[^A-Z]{0,20}([A-Z]{1,5})", text)
     if m:
         got["child_ticker"] = m.group(1)
@@ -119,7 +138,7 @@ def evaluate(family, expected_dates, expected_terms, got):
     if family == "STOCK_SPLIT":
         if expected_terms.get("new_per_old"):
             expected["new_per_old"] = f"{expected_terms['new_per_old'].get('new')}-for-{expected_terms['new_per_old'].get('old')}"
-        for k in ("announcement_date", "record_date", "effective_date"):
+        for k in ("announcement_date", "record_date", "effective_date", "legal_effective_date", "market_effective_date"):
             if expected_dates.get(k):
                 expected[k] = expected_dates[k]
     elif family == "MERGER":
