@@ -1,0 +1,199 @@
+"""Extract non-cash-dividend corporate actions from SEC filings and score them.
+
+Families: MERGER (7), STOCK_SPLIT (8), SPIN_OFF (3), OTHER_CORPORATE_ACTION (2).
+The point is a first honest baseline: which of these can SEC filings answer at
+all, and with what precision.
+"""
+from __future__ import annotations
+import argparse, csv, datetime as dt, json, re, sys, time
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from d2d.transport import verified_tls_context
+from d2d.content.parse import parse_document
+from d2d.ground_truth_db import connect
+from urllib.request import Request, urlopen
+
+ROOT = Path(__file__).resolve().parents[1]
+CTX, _ = verified_tls_context()
+UA = {"User-Agent": "CA-Evidence-Research/0.1 (research@finai.example)"}
+FORMS = {"8-K", "8-K/A", "10-Q", "10-Q/A", "10-K", "10-K/A", "DEF 14A", "DEFA14A",
+         "S-4", "S-4/A", "425", "10-12B", "10-12B/A", "10", "10/A"}
+MONTHS = "January February March April May June July August September October November December".split()
+WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
+         "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "twenty": 20}
+
+
+def fetch(url, timeout=60, tries=2):
+    for _ in range(tries):
+        try:
+            return urlopen(Request(url, headers=UA), timeout=timeout, context=CTX).read()
+        except Exception:
+            time.sleep(1.0)
+    return b""
+
+
+def load_events(db_path):
+    db = connect(db_path)
+    rows = []
+    for row in db.execute(
+            "SELECT e.id, e.family, e.security_id, v.dates, v.terms FROM events e "
+            "JOIN event_versions v ON v.event_id=e.id "
+            "WHERE v.version=(SELECT max(version) FROM event_versions w WHERE w.event_id=e.id) "
+            "AND e.family!='CASH_DIVIDEND'"):
+        rows.append({"id": row[0], "family": row[1], "security_id": row[2],
+                     "dates": json.loads(row[3]), "terms": json.loads(row[4])})
+    db.close()
+    return rows
+
+
+def cik_map():
+    data = json.loads(fetch("https://www.sec.gov/files/company_tickers.json"))
+    return {r["ticker"].upper(): int(r["cik_str"]) for r in data.values()}
+
+
+def documents_for(cik, start, end, max_filings=8, max_docs=4):
+    sub = json.loads(fetch(f"https://data.sec.gov/submissions/CIK{cik:010d}.json"))
+    recent = sub["filings"]["recent"]
+    rows = [(f, d, a) for f, d, a in zip(recent["form"], recent["filingDate"], recent["accessionNumber"])
+            if f in FORMS and start <= dt.date.fromisoformat(d) <= end]
+    out = []
+    for f, d, a in rows[:max_filings]:
+        base = f"https://www.sec.gov/Archives/edgar/data/{cik}/{a.replace('-', '')}/"
+        try:
+            idx = json.loads(fetch(base + "index.json"))
+        except Exception:
+            continue
+        names = [it["name"] for it in idx.get("directory", {}).get("item", [])
+                 if it["name"].endswith((".htm", ".html")) and not re.match(r"R\d+\.html?$", it["name"], re.I)]
+        for n in names[:max_docs]:
+            raw = fetch(base + n)
+            if not raw:
+                continue
+            try:
+                text = parse_document(raw, url=base + n)["text"]
+            except Exception:
+                continue
+            out.append({"form": f, "filed": d, "url": base + n, "text": text})
+    return out
+
+
+def split_fields(text):
+    got = {}
+    m = re.search(r"(?P<a>\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty)"
+                  r"\s*[-–:]?\s*(?:for|to)\s*[-–:]?\s*(?P<b>\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty)"
+                  r"\s*[-–:]?\s*(?:stock\s+)?split", text, re.I)
+    if m:
+        a = WORDS.get(m.group("a").lower(), None) if not m.group("a").isdigit() else int(m.group("a"))
+        b = WORDS.get(m.group("b").lower(), None) if not m.group("b").isdigit() else int(m.group("b"))
+        if a and b:
+            got["new_per_old"] = f"{a}-for-{b}"
+    for name in ("record_date", "effective_date", "announcement_date"):
+        months = "|".join(MONTHS)
+        mm = re.search(rf"{name.replace('_', '[ _]')}[^.]{{0,40}}?({months})\s+(\d{{1,2}}),?\s+(20\d\d)", text, re.I)
+        if mm and mm.group(1).capitalize() in MONTHS:
+            got[name] = dt.date(int(mm.group(3)), MONTHS.index(mm.group(1).capitalize()) + 1, int(mm.group(2))).isoformat()
+    return got
+
+
+def merger_fields(text):
+    got = {}
+    m = re.search(r"(?:acquire|acquisition|merger)[^.]{0,120}?\$([\d,.]+)\s*(million|billion)", text, re.I)
+    if m:
+        got["cash_consideration"] = f"${m.group(1)} {m.group(2)}"
+    m = re.search(r"(?:acquire|merger with|acquisition of)\s+([A-Z][\w&.,' -]{2,60}?(?:Inc\.|Corp\.|LLC|Ltd\.|Company|Technologies|Group|Oy|plc))", text)
+    if m:
+        got["target"] = m.group(1).strip()
+    return got
+
+
+def spin_fields(text):
+    got = {}
+    m = re.search(r"(?:distributed|spin[- ]off|separation)[^.]{0,160}?ticker[^A-Z]{0,20}([A-Z]{1,5})", text)
+    if m:
+        got["child_ticker"] = m.group(1)
+    return got
+
+
+def evaluate(family, expected_dates, expected_terms, got):
+    expected = {}
+    if family == "STOCK_SPLIT":
+        if expected_terms.get("new_per_old"):
+            expected["new_per_old"] = f"{expected_terms['new_per_old'].get('new')}-for-{expected_terms['new_per_old'].get('old')}"
+        for k in ("announcement_date", "record_date", "effective_date"):
+            if expected_dates.get(k):
+                expected[k] = expected_dates[k]
+    elif family == "MERGER":
+        for k, v in expected_terms.items():
+            if k in ("target", "cash_consideration"):
+                expected[k] = v
+        if expected_dates.get("completion_date"):
+            expected["completion_date"] = expected_dates["completion_date"]
+    elif family == "SPIN_OFF":
+        for k in ("parent_ticker", "child_ticker"):
+            if expected_terms.get(k):
+                expected[k] = expected_terms[k]
+        if expected_dates.get("completion_date"):
+            expected["completion_date"] = expected_dates["completion_date"]
+    else:
+        if expected_terms.get("description"):
+            expected["description"] = expected_terms["description"]
+    hits = 0
+    detail = {}
+    for k, v in expected.items():
+        av = got.get(k)
+        ok = False
+        if av is not None:
+            if k in ("cash_consideration", "new_per_old", "description"):
+                ok = str(av).lower().replace(" ", "") in str(v).lower().replace(" ", "") or str(v).lower().replace(" ", "") in str(av).lower().replace(" ", "")
+            else:
+                ok = str(av).strip().lower() == str(v).strip().lower()
+        detail[k] = {"gt": v, "agent": av, "ok": ok}
+        hits += ok
+    return hits, len(expected), detail
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", type=Path, default=ROOT / "reports/other-ca-baseline.csv")
+    ap.add_argument("--limit", type=int, default=0)
+    args = ap.parse_args()
+    events = load_events(ROOT / "data/ground-truth.sqlite")
+    if args.limit:
+        events = events[: args.limit]
+    cmap = cik_map()
+    rows = []
+    for ev in events:
+        ticker = ev["security_id"].split(":")[1]
+        anchor = ev["dates"].get("announcement_date") or ev["dates"].get("completion_date") or ev["dates"].get("effective_date")
+        if not anchor:
+            continue
+        day = dt.date.fromisoformat(anchor)
+        cik = cmap.get(ticker.upper())
+        got = {}
+        sources = []
+        if cik:
+            docs = documents_for(cik, day - dt.timedelta(days=180), day + dt.timedelta(days=30))
+            for doc in docs:
+                if ev["family"] == "STOCK_SPLIT":
+                    got.update({k: v for k, v in split_fields(doc["text"]).items() if k not in got})
+                elif ev["family"] == "MERGER":
+                    got.update({k: v for k, v in merger_fields(doc["text"]).items() if k not in got})
+                elif ev["family"] == "SPIN_OFF":
+                    got.update({k: v for k, v in spin_fields(doc["text"]).items() if k not in got})
+                if got:
+                    sources.append(doc["url"])
+        hits, total, detail = evaluate(ev["family"], ev["dates"], ev["terms"], got)
+        rows.append({"event": ev["id"], "family": ev["family"], "ticker": ticker, "anchor": anchor,
+                     "fields_found": f"{hits}/{total}", "result": "PASS" if total and hits == total else "FAIL",
+                     "detail": json.dumps(detail, ensure_ascii=False), "sources": ";".join(sources[:2])})
+        print(rows[-1]["event"], rows[-1]["family"], rows[-1]["fields_found"], rows[-1]["result"], flush=True)
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    with args.out.open("w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()) if rows else ["event"])
+        w.writeheader(); w.writerows(rows)
+    passed = sum(r["result"] == "PASS" for r in rows)
+    print(f"\n{passed}/{len(rows)} events fully matched -> {args.out}")
+
+
+if __name__ == "__main__":
+    main()

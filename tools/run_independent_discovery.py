@@ -309,7 +309,8 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
                     # keep the round bookkeeping fields the publish path expects.
                     result["securities"][0]["research_agent"] = {
                         "mode": policy, "rounds": research_rounds, "actions": 0, "plans": 0,
-                        "added_candidates": 0,
+                        "initial_candidates": len(result["securities"][0].get("candidates") or []),
+                        "new_documents": 0, "added_candidates": 0,
                         "continuation": {"state": "ready", "reason": "core_fields_complete"}}
                     collect_listing_source(sec, result["securities"][0])
                     _task_ann = getattr(a, "announcement_date", None)
