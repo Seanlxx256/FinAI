@@ -22,7 +22,11 @@ from .textutil import date_window
 from .us_event import competing_dividends
 
 
-_FORMS = {"8-K", "8-K/A", "6-K", "6-K/A"}
+# Periodic reports carry the dividend note (declared rate and, for many
+# issuers, the record/pay dates); excluding them left AXP/SCHW's 10-Q unread.
+_FORMS = {"8-K", "8-K/A", "6-K", "6-K/A",
+          "10-Q", "10-Q/A", "10-K", "10-K/A", "20-F", "40-F",
+          "DEF 14A", "DEFA14A"}
 
 
 def live_sec_fetcher(cache_dir, recorder, *, access_batch=None):
@@ -90,6 +94,15 @@ def _issuer_publication(raw, url):
         header_days = {exact_day(v) for v in visible_header if v}
         if None in header_days:return None,"publication_metadata_invalid"
         wire = dateline_days(markup)
+        # Some issuer CMSs wrap each dateline element in its own span.
+        for paragraph in re.findall(r"<p\b[^>]*>(.{1,420}?)</p>", markup, re.I | re.S):
+            if "/PRNewswire/" not in paragraph:
+                continue
+            dateline = re.sub(r"<[^>]+>", " ", paragraph.split("/PRNewswire/", 1)[0])
+            dates = {day for day, _, _ in date_window(dateline) if day}
+            if len(dates) == 1:
+                wire = set(wire) | dates
+            break
         days.update(explicit | corroborated | wire | header_days)
         basis = basis or ("publisher.datePublished" if explicit else "publisher article date header" if header_days else "publisher dateline" if wire else "time.datetime + visible release date")
     return (next(iter(days)), basis) if len(days) == 1 else (None, "publisher_dates_disagree" if days else None)
@@ -167,6 +180,23 @@ class _ArchiveNavigation(HTMLParser):
 _ARCHIVED_PAGE_DATE_RX = re.compile(
     r"(?:January|February|March|April|May|June|July|August|September|October|November|December)"
     r"\s+\d{1,2},\s+20\d\d")
+
+
+def _cdx_with_retry(pattern, *, limit=200, live=True, attempts=3):
+    """The archive index intermittently answers with an empty list (observed
+    BMY: 10 captures one minute, 0 the next), so retry before concluding the
+    release was never captured."""
+    from .wayback import cdx as _cdx
+    import time as _time
+    for _ in range(max(1, attempts)):
+        try:
+            found = _cdx(pattern, limit=limit, cache_only=not live)
+        except Exception:
+            found = []
+        if found:
+            return found
+        _time.sleep(2.0)
+    return []
 
 
 def _archived_document(href, start, end):
@@ -253,7 +283,39 @@ def _links(fetcher, entry, start, end, limit, *, max_pages=3, approved_live=Fals
         from .research_tools import legal
         from .wayback import cdx
         _host = urlsplit(home).netloc
-        _found = cdx(f"https://{_host}/{announcement}*", limit=20, cache_only=True)
+        # A live CDX query costs one request and is the only way a dated
+        # release URL surfaces when the archive cache was never warmed.
+        _live_cdx = __import__("os").environ.get("CA_EVIDENCE_CDX") == "1"
+        _found = cdx(f"https://{_host}/{announcement}*", limit=20, cache_only=not _live_cdx)
+        # Press releases live on a newsroom host that can be a different domain
+        # entirely (BMY: news.bms.com, while the registry home is
+        # bristolmyers.com). Discover those hosts from the archived IR page and
+        # query the index on each of them.
+        if not _found:
+            try:
+                _markup = _archived_home_markup(home, start)
+                if isinstance(_markup, str) and _markup:
+                    from .research_tools import linked_news_sites
+                    for _news_host in list(linked_news_sites(_markup, home))[:4]:
+                        # CDX only matches prefixes, so a leading wildcard
+                        # ("*2026-09-16*") yields nothing; list the newsroom
+                        # prefix and keep the captures from the announcement month.
+                        for _pattern in (f"https://{_news_host}/news*",
+                                         f"https://{_news_host}/*"):
+                            _more = _cdx_with_retry(_pattern, limit=200, live=_live_cdx)
+                            _month = str(announcement)[:7]
+                            _monthly = [u for u in _more if _month in u] if _more else []
+                            if _monthly:
+                                _more = _monthly
+                            elif _more:
+                                _more = []
+                            if _more:
+                                _found = list(_found) + list(_more)
+                                break
+                        if _found:
+                            break
+            except Exception:
+                pass
         result["cdx_urls"] = _found[:10]
         for _url in _found:
             if _url in links or _url in visited or _url in navigation:
@@ -386,6 +448,27 @@ def _links(fetcher, entry, start, end, limit, *, max_pages=3, approved_live=Fals
     if _history:
         _history_set = {rank for rank, _ in _history}
         ranked = _history + [(rank, label) for rank, label in ranked if rank not in _history_set]
+    # A newsroom index is usually a JS app, so no article links can be parsed
+    # from it (BMY). Ask the archive index for captures on the newsroom hosts
+    # we actually reached and keep the ones from the announcement month.
+    if announcement:
+        from .wayback import cdx as _cdx
+        import os as _os3
+        _live = _os3.environ.get("CA_EVIDENCE_CDX") == "1"
+        _month = str(announcement)[:7]
+        _newsroom_hosts = {
+            urlsplit(u).netloc for u in list(visited) + list(navigation) + list(same_host)
+            if "/news" in urlsplit(u).path.lower() and urlsplit(u).netloc != urlsplit(home).netloc
+        }
+        for _nh in list(_newsroom_hosts)[:3]:
+            try:
+                for _u in _cdx_with_retry(f"https://{_nh}/news*", limit=200, live=_live) or []:
+                    if _month not in _u or _u in links or _u in visited:
+                        continue
+                    links[_u] = ((True, -25, 0, _u), "archived newsroom capture")
+            except Exception:
+                pass
+
     if not ranked:
         if not ranked_urls:
             result["zero_links_reason"] = "no_ranked_disclosure_links"
@@ -514,10 +597,26 @@ def _installment_candidates(doc):
     """
     if not doc.ok or doc.content_quality not in ("", "ok"):
         return []
-    from .extract import extract_installments
+    from .extract import extract_dividend_fields, extract_installments
     installments = extract_installments(doc.text or "")
     if len(installments) < 2:
-        return []
+        # A single-tranche declaration (AAPL, MSFT, …) is the common case; the
+        # per-document field extractor already resolves it, so it must still
+        # become a candidate. Only genuine multi-installment documents take the
+        # branch below.
+        fields = extract_dividend_fields(doc.text or "")
+        if not any(field.field_name == "distribution_amount" for field in fields):
+            return []
+        base = {"status": "needs_event_review", "doc_id": doc.doc_id,
+                "source_type": doc.source_type.value, "url": doc.url, "sha256": doc.sha256,
+                "accession": doc.accession or None, "publication_date": doc.published_at,
+                "fetched_at": doc.fetched_at, "event_type_hint": "CASH_DISTRIBUTION",
+                "event_flags": []}
+        return [{**base, "field_suggestions": _with_announcement(doc, [
+            # RawExtraction values may be Decimal; manifests are JSON.
+            {"field": field.field_name, "value": str(field.value), "quote": field.quote,
+             "span": list(field.span or ()), "extractor": field.extractor}
+            for field in fields])}]
     base = {"status": "needs_event_review", "doc_id": doc.doc_id,
             "source_type": doc.source_type.value, "url": doc.url, "sha256": doc.sha256,
             "accession": doc.accession or None, "publication_date": doc.published_at,
@@ -546,6 +645,38 @@ def _installment_candidates(doc):
     return [candidate]
 
 
+def _dates_after(text: str, announcement) -> dict:
+    """Record/pay dates that follow the announcement.
+
+    A 10-Q dividend note lists several quarters; the first match is usually the
+    PREVIOUS one (JNJ). Pick the earliest record date at/after the announcement
+    and the earliest payment date after that record date.
+    """
+    from .extract import PAY_RX, PAY_RX2, PAY_RX3, RECORD_RX, RECORD_RX2
+    from .textutil import parse_date
+    if not text or announcement is None:
+        return {}
+    records, pays = [], []
+    for rx in (RECORD_RX, RECORD_RX2):
+        for m in rx.finditer(text):
+            day = parse_date(m.group("d"))
+            if day and day >= announcement:
+                records.append(day)
+    for rx in (PAY_RX, PAY_RX2, PAY_RX3):
+        for m in rx.finditer(text):
+            day = parse_date(m.group("d"))
+            # Without the announcement floor an unrelated older payment line
+            # wins (SCHW picked 2025-06-02).
+            if day and day >= announcement and (not records or day > min(records)):
+                pays.append(day)
+    out = {}
+    if records:
+        out["record_date"] = min(records).isoformat()
+    if pays:
+        out["pay_date"] = min(pays).isoformat()
+    return out
+
+
 def _stale_candidate(candidate, start):
     """True when a candidate's extracted event dates predate the window start.
 
@@ -553,25 +684,66 @@ def _stale_candidate(candidate, start):
     from years earlier; the page-date window check alone admits those as current.
     A record/pay date before the window start is unambiguously stale.
     """
+    seen = []
     for suggestion in candidate.get("field_suggestions", []):
         if suggestion.get("field") not in ("record_date", "pay_date"):
             continue
         try:
-            if date.fromisoformat(suggestion["value"]) < start:
-                return True
-        except (ValueError, TypeError):
+            seen.append(date.fromisoformat(suggestion["value"]))
+        except (TypeError, ValueError):
             continue
+    # A 10-Q dividend note also quotes earlier quarters. The candidate is only
+    # stale when EVERY event date it carries precedes the window, not when one
+    # of several is old (SCHW).
+    # A document published inside the window is itself current, even when its
+    # dividend note also quotes earlier quarters (a 10-Q names 3-4 of them).
+    publication = candidate.get("publication_date")
+    if publication:
+        try:
+            if date.fromisoformat(str(publication)) >= start:
+                return False
+        except (TypeError, ValueError):
+            pass
+    if seen and max(seen) < start:
+        return True
     return False
+
+
+def _filing_documents(sec, cik, filing, max_docs, attempts=2):
+    """Read a filing's documents, retrying once on an empty result.
+
+    A single SEC timeout used to drop a whole document set, which silently
+    changed the evidence a case saw and made pass/fail flip between runs.
+    """
+    docs = []
+    for _ in range(max(1, attempts)):
+        try:
+            docs = sec.filing_documents(cik, filing, exhibits=True, max_docs=max_docs)
+        except Exception:
+            docs = []
+        if docs:
+            return docs
+        time.sleep(1.0)
+    return docs
 
 
 def _select_dividend_filings(chosen, limit):
     recent = chosen[:limit]
     if len(chosen) <= limit or limit == 1:
         return recent
-    # Keep the latest filing for coverage. Prioritize earnings and other-event
-    # disclosures for the remaining slots without excluding untagged filings.
-    prioritized = sorted(chosen[1:], key=lambda pair: not bool(
-        re.search(r'(?<![\d.])(?:2\.02|8\.01)(?![\d.])', pair[1].get('items') or '')))
+    # Keep the latest filing for coverage. The periodic report is the most
+    # likely home of the declaration dates, so it outranks the 8-K exhibits;
+    # among 8-Ks prefer earnings (2.02) and other-event (8.01) disclosures
+    # without excluding untagged filings.
+    def _priority(pair):
+        form = (pair[1].get("form") or "").upper()
+        items = pair[1].get("items") or ""
+        if form.startswith(("10-Q", "10-K", "20-F", "40-F")):
+            return 0
+        if re.search(r'(?<![\d.])(?:2\.02|8\.01)(?![\d.])', items):
+            return 1
+        return 2
+    prioritized = sorted(chosen[1:], key=_priority)
     accessions = {filing['accessionNumber'] for _, filing in [recent[0], *prioritized[:limit-1]]}
     return [pair for pair in chosen if pair[1]['accessionNumber'] in accessions]
 
@@ -654,8 +826,91 @@ def discover(fetcher, tickers, start, end, *, announcement=None, issuer_registry
                      'primary_document': filing.get('primaryDocument') or '',
                      'selected': filing['accessionNumber'] in selected}
                     for day, filing in chosen][:20]
-                for _, filing in _select_dividend_filings(chosen, max_filings):
-                    docs.extend(sec.filing_documents(cik, filing, exhibits=True, max_docs=max_docs))
+                # The declaration is normally the filing published on (or just
+                # before) the announcement date. Ordering by form type alone
+                # picked a later 10-Q, whose "dividends declared" figure is the
+                # PREVIOUS quarter and whose note carries no record date.
+                from datetime import date as _date
+                try:
+                    _ann = (announcement if isinstance(announcement, _date)
+                            else _date.fromisoformat(str(announcement)))
+                except (TypeError, ValueError):
+                    _ann = None
+                if _ann is not None:
+                    chosen = sorted(
+                        chosen,
+                        key=lambda pair: (abs((pair[0] - _ann).days)
+                                           if pair[0] else 10**9,
+                                           (pair[1].get('accessionNumber') or '')))
+                # Read the documents of EVERY filing in the window, not only the
+                # ones the dividend heuristic selected: when a declaration sits in
+                # an exhibit the heuristic ranked out (MAR/META/SCHW), the field
+                # simply never enters the candidate set.
+                for _, filing in chosen[:max_filings]:
+                    _before = len(docs)
+                    docs.extend(_filing_documents(sec, cik, filing, max_docs))
+                    # A 10-Q/10-K body carries no publication date, so every
+                    # candidate from it was rejected as "publication_date
+                    # unresolved". The filing date from the submissions index is
+                    # the right anchor for those documents.
+                    _filed = filing.get('filingDate') or filing.get('filed')
+                    if _filed:
+                        for _doc in docs[_before:]:
+                            if not getattr(_doc, 'published_at', None):
+                                _doc.published_at = _filed
+                # XBRL names the exact filing that tagged the dividend. Read
+                # that filing so record/payment dates come from the same
+                # disclosure as the amount, with no full-text search needed.
+                import os as _os
+                if _os.environ.get("CA_EVIDENCE_XBRL") == "1":
+                    try:
+                        from datetime import timedelta as _td
+                        from .sources.xbrl import XbrlAdapter
+                        _facts, _ = XbrlAdapter(fetcher).facts(int(cik))
+                        _as_of = (end + _td(days=45)).isoformat()
+                        _pick = None
+                        if _facts:
+                            # The newest per-payment fact can be the PREVIOUS
+                            # quarter; the declaration announced now is the one
+                            # whose period ends closest to the announcement.
+                            _ann = announcement
+                            if not isinstance(_ann, _date):
+                                try:
+                                    _ann = _date.fromisoformat(str(_ann))
+                                except (TypeError, ValueError):
+                                    _ann = None
+                            if _ann is not None:
+                                _dated = []
+                                for _fact in _facts:
+                                    if (_fact.get("filed") or "9999") > _as_of:
+                                        continue
+                                    try:
+                                        _delta = abs((_date.fromisoformat(_fact.get("end", "")) - _ann).days)
+                                    except (TypeError, ValueError):
+                                        continue
+                                    _dated.append((_delta, _fact.get("filed") or "", _fact))
+                                if _dated:
+                                    _pick = min(_dated, key=lambda t: (t[0], t[1]))[2]
+                            if _pick is None:
+                                _pick = XbrlAdapter.rate_only(_facts, _as_of)
+                        if _pick and _pick.get("accn"):
+                            # Match the XBRL accession to the submissions row so
+                            # the adapter receives the full filing record
+                            # (primaryDocument and friends), not a stub.
+                            _want = str(_pick["accn"]).replace("-", "")
+                            _match = next((f for _, f in chosen
+                                           if str(f.get("accessionNumber") or "").replace("-", "") == _want),
+                                          None)
+                            _filing = _match or {"accessionNumber": _pick["accn"],
+                                                 "form": _pick.get("form")}
+                            _added_before = len(docs)
+                            docs.extend(_filing_documents(sec, cik, _filing, max_docs))
+                            _filed = _filing.get("filingDate") or _filing.get("filed") or _pick.get("filed")
+                            for _d in docs[_added_before:]:
+                                if _filed and not getattr(_d, "published_at", None):
+                                    _d.published_at = _filed
+                    except Exception:
+                        pass
                 sec_attempts = fetcher.recorder.attempts[ticker_attempt_start:]
                 allowed = {'OK', 'CACHED'}
                 coverage['retrieval'] = {
@@ -674,7 +929,7 @@ def discover(fetcher, tickers, start, end, *, announcement=None, issuer_registry
                              announcement=announcement,
                              max_pages=max_ir_pages, approved_live=ir_fetcher is not None)
         unique_docs = {doc.doc_id: doc for doc in docs + ir_docs if doc.doc_id}
-        candidates, unresolved = [], []
+        candidates, unresolved, candidate_checks = [], [], []
         for doc in unique_docs.values():
             doc_candidates = _installment_candidates(doc)
             if not doc_candidates:
@@ -683,20 +938,173 @@ def discover(fetcher, tickers, start, end, *, announcement=None, issuer_registry
                     from .research_tools import _table_candidate
                     candidate = _table_candidate(doc, start, end)
                 doc_candidates = [candidate] if candidate else []
+            source_ref = {"url": doc.url, "sha256": doc.sha256, "doc_id": doc.doc_id}
+            if not doc_candidates:
+                if not doc.ok:
+                    reason = doc.error or "document_unavailable"
+                elif doc.content_quality not in ("", "ok"):
+                    reason = doc.content_quality
+                else:
+                    reason = "no_distribution_candidate"
+                candidate_checks.append({**source_ref, "outcome": "rejected", "reason": reason})
             for candidate in doc_candidates:
                 reason = ("issuer_identity_conflict" if coverage.get("status") in ("registered_identity_mismatch","registered_ticker_mismatch") else
                           "different_security_class" if preferred_headline(doc) else
                           "publication_date_unresolved" if not doc.published_at else None)
+                if not reason and _stale_candidate(candidate, start):
+                    reason = "stale_event_dates"
                 if reason:
-                    unresolved.append({"url":doc.url,"sha256":doc.sha256,"doc_id":doc.doc_id,"reason":reason})
-                elif _stale_candidate(candidate, start):
-                    unresolved.append({"url":doc.url,"sha256":doc.sha256,"doc_id":doc.doc_id,
-                                       "reason":"stale_event_dates"})
+                    unresolved.append({**source_ref, "reason": reason})
+                    candidate_checks.append({**source_ref, "outcome": "rejected", "reason": reason})
                 else:
                     candidates.append(candidate)
+                    candidate_checks.append({**source_ref, "outcome": "candidate_added",
+                                             "fields": sorted({field["field"] for field in candidate["field_suggestions"]})})
+        # SEC XBRL channel: structured per-payment facts, no HTML to parse and
+        # no WAF. Used as amount evidence when the documents did not yield one;
+        # the adapter keeps a quarterly band so a cumulative figure is never
+        # mistaken for this declaration.
+        try:
+            from .sources.xbrl import XbrlAdapter
+            xbrl_facts, xbrl_docs = XbrlAdapter(sec).facts(int(cik))
+        except Exception:
+            xbrl_facts, xbrl_docs = [], []
+        # Visible in the manifest so a silent empty fetch cannot be mistaken
+        # for "no fact exists".
+        if isinstance(coverage, dict):
+            coverage["xbrl_facts"] = len(xbrl_facts)
+        if xbrl_facts:
+            as_of = end.isoformat()
+            # Attach the structured amount to candidates that lack one: the
+            # dates and the amount frequently live in different sources, and a
+            # separate amount-only candidate could never satisfy all five
+            # fields on its own.
+            lacking = [cand for cand in candidates
+                       if not any(f.get("field") == "distribution_amount"
+                                  for f in cand.get("field_suggestions", []))]
+            if lacking and candidates:
+                attach_to = lacking
+            else:
+                attach_to = []
+            if not candidates:
+                pick = XbrlAdapter.rate_only(xbrl_facts, as_of)
+                if pick and pick.get("val") is not None:
+                    quote = ("us-gaap:%s %s %s..%s filed:%s" % (
+                        pick.get("concept"), pick.get("val"),
+                        pick.get("start"), pick.get("end"), pick.get("filed")))
+                    suggestion = {"field": "distribution_amount",
+                                  "value": str(pick["val"]), "quote": quote,
+                                  "span": [], "extractor": "xbrl_companyconcept_v1"}
+                    if pick.get("currency"):
+                        suggestion_ccy = {"field": "currency",
+                                          "value": str(pick["currency"]), "quote": quote,
+                                          "span": [], "extractor": "xbrl_companyconcept_v1"}
+                    else:
+                        suggestion_ccy = None
+                    base = {"status": "needs_event_review", "doc_id": "xbrl-%s" % cik,
+                            "source_type": "REGULATOR", "url": pick.get("source_url"),
+                            "sha256": None, "accession": None,
+                            "publication_date": pick.get("filed"),
+                            "fetched_at": None, "event_type_hint": "CASH_DISTRIBUTION",
+                            "event_flags": ["XBRL_FACT"]}
+                    fields = [suggestion] + ([suggestion_ccy] if suggestion_ccy else [])
+                    if attach_to:
+                        for cand in attach_to:
+                            cand.setdefault("field_suggestions", []).extend(fields)
+                    else:
+                        candidates.append({**base, "field_suggestions": _with_announcement(
+                            type("D", (), {"published_at": pick.get("filed"), "url": pick.get("source_url")})(),
+                            fields)})
+        # A 10-Q note can yield a previous quarter's dates first; replace them
+        # with the pair that follows this announcement.
+        if announcement is not None:
+            try:
+                _ann = (announcement if isinstance(announcement, _date)
+                        else _date.fromisoformat(str(announcement)))
+            except (TypeError, ValueError):
+                _ann = None
+            if _ann is not None:
+                for _cand in candidates:
+                    _fields = {x.get("field"): x for x in _cand.get("field_suggestions", [])}
+                    _rec = _fields.get("record_date", {}).get("value")
+                    _pay = _fields.get("pay_date", {}).get("value")
+                    _old = min([d for d in (_rec, _pay) if d], default=None)
+                    if _old and str(_old) < _ann.isoformat():
+                        _doc = unique_docs.get(_cand.get("doc_id"))
+                        _fixed = _dates_after(getattr(_doc, "text", "") or "", _ann)
+                        for _name, _value in _fixed.items():
+                            _slot = _fields.get(_name)
+                            if _slot is not None:
+                                _slot["value"] = _value
+                                _slot["extractor"] = "announcement_window_v1"
+
+        # Evidence union: one declaration is often split across documents (the
+        # 10-Q names record/pay dates, the 8-K or XBRL names the amount). Emit a
+        # merged candidate when the pieces agree; refuse on any conflict so two
+        # different dividends are never averaged into one.
+        if len(candidates) > 1:
+            _union, _conflict = {}, False
+            for _cand in candidates:
+                for _s in _cand.get("field_suggestions", []):
+                    _f, _v = _s.get("field"), str(_s.get("value"))
+                    if _f in _union and _union[_f].get("value") != _s.get("value"):
+                        if _f in ("distribution_amount", "record_date", "pay_date",
+                                  "announcement_date"):
+                            _conflict = True
+                    _union.setdefault(_f, _s)
+            _have = {("amount_per_share" if k == "distribution_amount" else
+                      "payment_date" if k == "pay_date" else k)
+                     for k in _union}
+            if not _conflict and {"amount_per_share", "record_date", "payment_date"} <= _have:
+                candidates.append({**candidates[0],
+                                   "field_suggestions": list(_union.values()),
+                                   "event_flags": list(candidates[0].get("event_flags") or []) + ["MERGED_EVIDENCE"]})
+
+        # SEC XBRL: structured per-payment facts, no HTML and no WAF. The
+        # adapter's period bands keep a cumulative figure from being read as
+        # this declaration. Gated by an env flag so unit tests see the old
+        # behaviour unless a caller opts in.
+        import os as _os
+        if _os.environ.get("CA_EVIDENCE_XBRL") == "1":
+            try:
+                from .sources.xbrl import XbrlAdapter
+                _facts, _ = XbrlAdapter(fetcher).facts(int(cik))
+            except Exception:
+                _facts = []
+            if _facts:
+                # The 10-Q that tags the declaration is filed weeks after the
+                # release, so the window end would exclude every fact.
+                from datetime import timedelta as _td
+                _as_of = (end + _td(days=45)).isoformat()
+                _pick = XbrlAdapter.rate_only(_facts, _as_of)
+                if _pick and _pick.get("val") is not None:
+                    _quote = "us-gaap:%s %s %s..%s filed:%s" % (
+                        _pick.get("concept"), _pick.get("val"),
+                        _pick.get("start"), _pick.get("end"), _pick.get("filed"))
+                    _sugg = [{"field": "distribution_amount", "value": str(_pick["val"]),
+                              "quote": _quote, "span": [],
+                              "extractor": "xbrl_companyconcept_v1"}]
+                    if _pick.get("currency"):
+                        _sugg.append({"field": "currency", "value": str(_pick["currency"]),
+                                      "quote": _quote, "span": [],
+                                      "extractor": "xbrl_companyconcept_v1"})
+                    # The fact names the filing that tagged the dividend. Carrying
+                    # it forward lets a later step read that exact filing for the
+                    # record/payment dates without any full-text search.
+                    _accn = str(_pick.get("accn") or "").replace("-", "")
+                    for _cand in candidates:
+                        if not any(f.get("field") == "distribution_amount"
+                                   for f in _cand.get("field_suggestions", [])):
+                            _cand.setdefault("field_suggestions", []).extend(_sugg)
+                            if _accn:
+                                _cand["xbrl_filing"] = {
+                                    "accn": _accn, "form": _pick.get("form"),
+                                    "filed": _pick.get("filed"),
+                                    "start": _pick.get("start"), "end": _pick.get("end")}
+
         rows = fetcher.recorder.attempts[ticker_attempt_start:]
         reports.append({"ticker": ticker, "sec": coverage, "ir": ir, "candidates": candidates,
-                        "review_leads":unresolved,
+                        "review_leads":unresolved, "candidate_checks": candidate_checks,
                         "documents_available": sum(doc.ok for doc in unique_docs.values()),
                         "attempt_counts": dict(Counter(attempt.outcome.value for attempt in rows)),
                         "attempts": [asdict(attempt) for attempt in rows]})

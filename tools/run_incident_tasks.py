@@ -96,6 +96,60 @@ def _same(gt_field, expected, fields):
     return got is not None and str(got) == expected
 
 
+
+# Discovery is bounded at 150s and research at 600s per round set; the outer
+# kill must sit above that or the widened budgets are unreachable.
+SUBprocess_CAP = 900
+
+
+def _run_reflection(results: list[dict]) -> dict:
+    """Cluster a whole run's failures so a strategy defect is visible.
+
+    The per-step critic only sees one case at a time. This looks at the run as a
+    distribution: if most failures share one cause, the cause is the strategy,
+    not the case.
+    """
+    from collections import Counter
+    failures = [item for item in results if not item["success"]]
+    buckets: Counter = Counter()
+    examples: dict[str, list[str]] = {}
+    for item in failures:
+        slug = f"{item['ticker']}-{item['announcement_date']}"
+        missing = item.get("missing") or []
+        if not item.get("valid", True):
+            bucket = "harness:runner_crashed"
+        elif not item.get("got"):
+            bucket = "access:no_candidate"
+        elif missing == ["payment_date"]:
+            bucket = "extract:missing_payment_date"
+        elif missing == ["announcement_date"]:
+            bucket = "extract:missing_announcement_date"
+        else:
+            bucket = "extract:multiple_fields:" + ",".join(missing)
+        buckets[bucket] += 1
+        examples.setdefault(bucket, []).append(slug)
+    advice = []
+    for bucket, count in buckets.most_common():
+        if bucket == "harness:runner_crashed":
+            advice.append(f"{count} incidents crashed instead of failing: fix the harness "
+                          "before reading any accuracy number from this run.")
+        elif bucket == "access:no_candidate" and count >= max(3, len(failures) // 2):
+            advice.append(
+                f"{count} incidents produced no candidate at all: question the access "
+                "strategy (robots policy, headless render, archive fallback) rather "
+                "than the extractor.")
+        elif bucket.startswith("extract:missing_payment") and count >= 2:
+            advice.append(
+                f"{count} incidents are missing only payment_date: widen the payment "
+                "phrasing patterns instead of re-planning the research.")
+        elif bucket.startswith("extract:multiple") and count >= 2:
+            advice.append(
+                f"{count} incidents are missing several extraction fields: check the "
+                "document selection before the per-field patterns.")
+    return {"failures": len(failures), "buckets": dict(buckets.most_common()),
+            "examples": examples, "advice": advice}
+
+
 def evaluate(candidate_dir, incident):
     """Pass when the five core columns match; report optional coverage too."""
     db_path = Path(candidate_dir) / "events.sqlite"
@@ -148,6 +202,8 @@ def main():
     parser.add_argument("--research-policy", default="agent")
     parser.add_argument("--model", default="auto")
     parser.add_argument("--max-model-calls", type=int, default=40)
+    parser.add_argument("--no-retry", action="store_true",
+                        help="do not re-run a discovery that returned no candidate")
     parser.add_argument("--max-model-tokens", type=int, default=60000)
     parser.add_argument("--only", help="comma-separated tickers to run")
     parser.add_argument("--review-candidates", type=int, default=0,
@@ -177,10 +233,12 @@ def main():
         """Run one discovery subprocess; the timeout kills the whole group."""
         # Run in its own process group: a timeout must kill the renderer
         # grandchildren too, or their pipes keep the parent waiting forever.
+        import os as _os2
         process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                                   text=True, start_new_session=True)
+                                   text=True, start_new_session=True,
+                                   env={**_os2.environ, "CA_EVIDENCE_XBRL": "1", "CA_EVIDENCE_CDX": "1"})
         try:
-            stdout, stderr = process.communicate(timeout=300)
+            stdout, stderr = process.communicate(timeout=SUBprocess_CAP)
             returncode = process.returncode
         except subprocess.TimeoutExpired:
             import os as _os
@@ -190,14 +248,34 @@ def main():
             except (ProcessLookupError, PermissionError):
                 process.kill()
             process.communicate()
-            print(f"  {slug} runner exceeded 300s and was killed")
+            print(f"  {slug} runner exceeded {SUBprocess_CAP}s and was killed")
             stdout, stderr, returncode = "", "", None
         if returncode not in (None, 0):
             print(f"  {slug} runner exited {returncode}: "
                   f"{(stderr or stdout or '').strip()[-500:]}")
+            return False
+        return True
 
+    def _head():
+        """The commit the batch is measuring. A mid-run change makes the score
+        unattributable, so every incident re-checks it instead of trusting the
+        operator to freeze the tree."""
+        import subprocess as _sub
+        try:
+            return _sub.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True,
+                            text=True, timeout=10).stdout.strip()
+        except Exception:
+            return ""
+
+    start_head = _head()
     results = []
     for index, incident in enumerate(incidents, 1):
+        current_head = _head()
+        if start_head and current_head != start_head:
+            # Somebody committed mid-batch. Do not throw the run away: each case
+            # records its own HEAD below, so the batch can be judged per case.
+            print(f"  NOTE: HEAD moved {start_head[:10]} -> {current_head[:10]}; "
+                  "cases are attributed per commit in the summary.")
         slug = f"{incident['ticker']}-{incident['announcement_date']}"
         target = args.out / slug
         if not args.skip_run:
@@ -210,36 +288,78 @@ def main():
                 # The SEC filing may predate the press-release announcement (ABBV
                 # files the 8-K a week before the release), so the discovery window
                 # is wider than the announcement day itself.
+                # Forward window: a declaration is often only tagged in the
+                # next periodic report (MCD announced 9-17, 10-Q filed 10-23 =
+                # +36 days, so +30 excluded it entirely).
                 "--start", (announced - timedelta(days=14)).isoformat(),
-                "--end", (announced + timedelta(days=7)).isoformat(),
+                "--end", (announced + timedelta(days=60)).isoformat(),
                 "--out", str(target),
                 "--research-policy", args.research_policy,
                 "--model", args.model,
                 "--max-model-calls", str(args.max_model_calls),
                 "--max-model-tokens", str(args.max_model_tokens),
                 "--web-search", "off",
-                "--max-filings", "6", "--max-docs", "3",
-                "--max-research-actions", "20", "--max-research-seconds", "120",
-                "--research-rounds", "1",
-                "--max-research-plans", "20",
+                # Correctness first: read the filing inventory until the five
+                # fields are resolved rather than capping the work. A quarter's
+                # CIK can publish 20+ filings and the dividend note may sit in a
+                # 10-Q after an untagged 8-K, so the old 6/3/1-round caps are
+                # deliberately gone.
+                # Discovery itself needs a wall clock: 20 filings x 8 documents
+                # cannot be captured in the 150s default, which silently
+                # truncated MSFT to one document and zero candidates.
+                "--max-discovery-seconds", "300",
+                "--max-filings", "8", "--max-docs", "8",
+                "--max-research-actions", "40", "--max-research-seconds", "600",
+                "--research-rounds", "3",
+                "--max-research-plans", "60",
                 "--announcement-date", incident["announcement_date"],
                 "--review-candidates", str(args.review_candidates),
                 "--step-critic", str(args.step_critic),
                 "--llm-planner", str(args.llm_planner),
             ]
-            _run(command, slug)
+            case_head = _head()
+            runner_ok = _run(command, slug)
+        else:
+            case_head = _head()
+            runner_ok = True
         ok, got, missing, optional_missing = evaluate(target, incident)
         # A discovery round can transiently return no candidate at all (the
         # planner walked a different path); retry once before reporting a miss.
-        if not args.skip_run and not ok and not got:
+        if not args.skip_run and not args.no_retry and not ok and not got:
             print(f"  {slug} returned no candidate, retrying once")
-            _run(command, slug)
+            # The first attempt already created the output directory; a fresh
+            # run refuses to reuse it (mkdir exist_ok=False). Clear it first.
+            import shutil as _shutil
+            _shutil.rmtree(target, ignore_errors=True)
+            case_head = _head()
+            runner_ok = _run(command, slug)
             ok, got, missing, optional_missing = evaluate(target, incident)
+        # A crash is not a research result: keep the per-case HEAD and runner
+        # status so a mixed-tree batch can still be judged case by case.
+        crashed = not runner_ok and not got
         results.append({**incident, "success": ok, "missing": missing,
-                        "optional_missing": optional_missing, "got": got})
+                        "optional_missing": optional_missing, "got": got,
+                        "head": case_head, "runner_ok": runner_ok, "valid": not crashed})
         print(f"[{index:2}/{len(incidents)}] {'PASS' if ok else 'FAIL'} {slug:23} "
               f"core_missing={missing} optional_missing={optional_missing}")
 
+    reflection = _run_reflection(results)
+    args.out.mkdir(parents=True, exist_ok=True)
+    (args.out / "reflection.json").write_text(json.dumps(reflection, indent=2, ensure_ascii=False))
+    if reflection["advice"]:
+        print("\nrun reflection:")
+        for line in reflection["advice"]:
+            print(f"  - {line}")
+    by_head: dict[str, list[int]] = {}
+    for item in results:
+        tag = (item.get("head") or "unknown")[:10]
+        bucket = by_head.setdefault(tag, [0, 0])
+        bucket[1] += 1
+        bucket[0] += 1 if item["success"] else 0
+    if len(by_head) > 1:
+        print("\nper-commit results (mixed tree):")
+        for tag, (ok_count, total) in sorted(by_head.items()):
+            print(f"  {tag}: {ok_count}/{total}")
     passed = sum(item["success"] for item in results)
     print(f"\nsuccess: {passed}/{len(results)} = {passed / len(results):.1%}" if results else "no incidents")
     args.out.mkdir(parents=True, exist_ok=True)

@@ -66,7 +66,8 @@ def classify(*, raw: bytes, text: str, content_type: str = "",
         return _rec("no_bytes", ["empty response body"], title, raw, text, decoded)
 
     head = _CSP_META_RX.sub("", body[:20000])
-    if _CHALLENGE_RX.search(head) or _CHALLENGE_RX.search(title):
+    if (_CHALLENGE_RX.search(head) or _CHALLENGE_RX.search(title)
+            or (len(text.strip()) < 600 and _CHALLENGE_RX.search(text))):
         return _rec("access_challenge", ["anti-bot interstitial served instead of content"],
                     title, raw, text, decoded)
 

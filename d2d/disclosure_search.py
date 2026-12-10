@@ -69,13 +69,24 @@ def refine_web(spec, hint, start, end):
             'rank': spec['rank']}
 
 
-def execute_openai_web(spec, homes, model, ticker, case_id, start, end, timeout):
+def execute_openai_web(spec, homes, model, ticker, case_id, start, end, timeout, *, target_payment_date=None):
     query = parse_qs(urlsplit(spec['url']).query).get('q',[''])[0]
     if (spec['kind_hint'] != ticker or not query.startswith(ticker+' ')
             or spec['url'] != web_option(ticker,start,end,query[len(ticker)+1:],openai=True)['url']):
         raise ValueError('unapproved OpenAI discovery search')
     prompt = (f'{query}\nAnnouncement dates: {start} through {end} inclusive (US Eastern). '
-              f'Look specifically for declarations as of {end}.')
+              f'Only use disclosures public by {end}.')
+    if target_payment_date is not None:
+        prompt += (f' Find the original declaration with an explicit planned payment date of '
+                   f'{target_payment_date.isoformat()} ({target_payment_date:%B %d, %Y}). '
+                   'Use payable and payment date as search terms. Inspect each installment separately. '
+                   'Skip declarations for other payment dates and keep looking within the window.')
+    elif start == end:
+        prompt += (' Find all original announcements published on that specific day. '
+                   'Search the issuer newsroom by title and date. Distinguish first publication, '
+                   'SEC filing, record and payment dates. Later restatements cannot establish that date.')
+    else:
+        prompt += ' Prioritize the newest declaration within the registered window.'
     if terms := spec.get('event_to_corroborate'):
         ex = f" Ex-dividend {terms['ex_date']}." if terms.get('ex_date') else ""
         prompt += (f"\nFind an original explicitly stating currency or the regular/special status for "
@@ -89,7 +100,7 @@ def execute_openai_web(spec, homes, model, ticker, case_id, start, end, timeout)
                        "issuer-appointed paying agent tied to this security. Link directly to the event record. "
                        "A generic service or subscription page is not an event record.")
     with scope(task='research-web-search',task_id=case_id,tickers=[ticker],operation='find_official_disclosures'):
-        reply = model.complete(system='Search for the newest ordinary cash dividend declaration on common stock. '
+        reply = model.complete(system='Search for ordinary cash dividend declarations on common stock matching the explicit date task. '
                                'Keep the whole date window. Start near the cutoff and broaden within the window. '
                                'Include the issuer newsroom '
                                'or press release index when the newest declaration is uncertain. '

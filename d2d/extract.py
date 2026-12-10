@@ -23,6 +23,38 @@ AMOUNT_RX = re.compile(
     r"(?P<amt>\d*\.\d+|\d+(?:\.\d+)?)"
     r"\s*(?P<per>per\s+(?:common\s+|ordinary\s+)?share)", re.I)
 
+# Table cell rows put the security class between the words and the rate:
+# BKR "Cash dividend per Class A common stock $ 0.23 a share". The rate still
+# follows a dividend phrase and is followed by "a/per share", so this stays
+# anchored even though the class name sits in between.
+DIVIDEND_SHARE_AMOUNT_RX = re.compile(
+    r"dividend[^.\n]{0,90}?(?P<cur>US\$|C\$|\$)\s?(?P<amt>\d+\.\d{2,4})"
+    r"\s+(?:a|per)\s+share", re.I)
+
+# Financial statements write the rate after the label:
+# SCHW "Dividends declared per common share 19 % — $ 0.32".
+DECLARED_PER_SHARE_AMOUNT_RX = re.compile(
+    r"dividends?\s+declared\s+per\s+(?:common\s+)?share[^.\n]{0,60}?"
+    r"(?P<cur>US\$|C\$|\$)\s?(?P<amt>\d+\.\d{2,4})", re.I)
+
+# A raise states the target rate after "to": ABBV "73 per share to $1.82 per
+# share beginning with the dividend payable on February 16, 2027".
+INCREASE_TO_AMOUNT_RX = re.compile(
+    r"\bto\s+(?P<cur>US\$|C\$|\$)\s?(?P<amt>\d+\.\d{2,4})\s+per\s+share", re.I)
+
+# The rate may follow the security class: BKR "Cash dividend per Class A
+# common stock $ 0.23 $ 0.23".
+DIVIDEND_AFTER_CLASS_AMOUNT_RX = re.compile(
+    r"dividend\s+per\s+(?:Class\s+[A-Z]\s+)?(?:common|ordinary|capital)\s+stock\s*"
+    r"(?P<cur>US\$|C\$|\$)\s?(?P<amt>\d*\.\d{2,4})", re.I)
+
+# An explicit per-share rate can precede the dividend noun.
+PREPOSED_DIVIDEND_AMOUNT_RX = re.compile(
+    r"(?<![\w.])(?P<cur>US\$|USD|C\$|CAD|EUR|€|\$)\s*"
+    r"(?P<amt>\d*\.\d+|\d+)\s+"
+    r"(?:(?:quarterly|monthly|semi[- ]?annual|regular|special|supplemental|cash)\s+){0,4}"
+    r"dividend\s+(?P<per>per\s+(?:common\s+|ordinary\s+)?share)\b", re.I)
+
 # Some declarations write the amount in words and repeat it in parentheses.
 # Require the two representations to agree before exposing an amount candidate.
 _WORD_AMOUNT_RX = re.compile(
@@ -76,6 +108,11 @@ def _learned_patterns():
 
 def _strict_amounts(text):
     yield from AMOUNT_RX.finditer(text)
+    yield from DIVIDEND_SHARE_AMOUNT_RX.finditer(text)
+    yield from DECLARED_PER_SHARE_AMOUNT_RX.finditer(text)
+    yield from INCREASE_TO_AMOUNT_RX.finditer(text)
+    yield from DIVIDEND_AFTER_CLASS_AMOUNT_RX.finditer(text)
+    yield from PREPOSED_DIVIDEND_AMOUNT_RX.finditer(text)
     for match in _WORD_AMOUNT_RX.finditer(text):
         if _written_value(match) == Decimal(match.group("amt")):
             yield match
@@ -139,7 +176,8 @@ PAY_RX = re.compile(r"(?:payable|paid)\s+"
                      r"(?:in\s+(?:cash|U\.?S\.?\s+dollars?|dollars?|USD)\s+)?"
                      r"(?:(?:on|before)(?:\s+or\s+(?:about|before|approximately|thereabouts?))?\s+"
                      r"|to\s+shareholders\s+on\s+)?(?P<d>" + DATE_FRAG + r")", re.I)
-PAY_RX2 = re.compile(r"payment\s+date\s+(?:of\s+|is\s+|will\s+be\s+)?(?P<d>" + DATE_FRAG + r")", re.I)
+PAY_RX2 = re.compile(r"payment\s+date\s*[:：]?\s*(?:of\s+|is\s+|will\s+be\s+)?(?P<d>"
+                       + DATE_FRAG + r")", re.I)
 # "will pay its quarterly dividend of $X per share on DATE" (NVDA).
 PAY_RX3 = re.compile(r"\bpay\b.{0,120}?\bon\s+(?P<d>" + DATE_FRAG + r")", re.I)
 
@@ -152,7 +190,8 @@ RECORD_RX = re.compile(
     r"(?:for\s+each\s+of\s+[^.;]{0,90}?\s+)?"
     r"(?:as\s+of\s+|at\s+|on\s+)?(?:the\s+close\s+of\s+business\s*(?:\([^)]{0,80}\))?\s*(?:on\s+|of\s+)?)?"
     r"(?P<d>" + DATE_FRAG + r")", re.I)
-RECORD_RX2 = re.compile(r"record\s+date\s+(?:of\s+|is\s+|will\s+be\s+)?(?P<d>" + DATE_FRAG + r")", re.I)
+RECORD_RX2 = re.compile(r"record\s+date\s*[:：]?\s*(?:of\s+|is\s+|will\s+be\s+)?(?P<d>"
+                          + DATE_FRAG + r")", re.I)
 
 TRANSFER_RECORD_RX = re.compile(
     r"holders of (?:common (?:stock|shares)|ordinary shares) as shown on the transfer records "
@@ -252,6 +291,12 @@ def extract_dividend_fields(text: str) -> list[RawExtraction]:
     out: list[RawExtraction] = []
     if not text:
         return out
+    # A table cell boundary can split a decimal ("$ 0." | "23" -> "$ 0. 23").
+    # Joining it is a textual repair, not a guess: the digits are adjacent in
+    # the source row (BKR "Cash dividend per Class A common stock $ 0.23").
+    text = re.sub(r"(?<=\d)\.\s+(?=\d{2,4}(?!\d))", ".", text)
+    # Some tables drop the leading zero: SCHW "to $.32 per share".
+    text = re.sub(r"\$\s*\.(\d{2})(?!\d)", r"$0.\1", text)
 
     # Guard against silently picking one of several distributions in the same
     # document (e.g. a regular monthly plus a supplemental dividend). When the
@@ -273,6 +318,27 @@ def extract_dividend_fields(text: str) -> list[RawExtraction]:
     # instead of the extractor silently dropping the field and hiding the issue.
     # Scoped: a stray "additional" 80 pages away must not turn a plain
     # declaration into a multi-component one and emit every number in the file.
+    # A raise names the OLD rate and the NEW one ("from $1.73 to $1.82 per
+    # share"). The target rate is the declared amount, so it wins the ambiguity.
+    if ambiguous:
+        _targets = list(INCREASE_TO_AMOUNT_RX.finditer(text))
+        if len(_targets) == 1:
+            _m = _targets[0]
+            try:
+                _val, _ccy, _explicit = _amount(_m.group("cur"), _m.group("amt"))
+            except ValueError:
+                _val = None
+            if _val is not None:
+                _span = (_m.start(), _m.end())
+                _quote = _sentence_around(text, *_span)
+                out.append(RawExtraction("distribution_amount", _val, _m.group("amt"),
+                                         _quote, _span, "amount_increase_target_v1"))
+                if _ccy:
+                    out.append(RawExtraction("currency", _ccy, (_m.group("cur") or "").strip(),
+                                             _quote, _span, "currency_explicit_v1"))
+                out.extend(_dates_and_currency(text))
+                out.extend(_explicit_currency(text))
+                return out
     _scope_named = any(_SCOPE_NAMED_RX.search(text[lo:hi])
                        for lo, hi in declaration_windows(text))
     if ambiguous and _scope_named:
@@ -713,7 +779,7 @@ def mentions_security(text: str, name: str | None, ticker: str) -> bool:
 # as "this page has nothing" -- that permanently skips a productive page.
 # --------------------------------------------------------------------------
 _MONEY_PER_SHARE_RX = re.compile(
-    r"(?:US\$|C\$|\$)\s?\d+\.\d{2,4}\s*(?:per\s+share|a\s+share|/\s*share)", re.I)
+    r"(?:US\$|C\$|\$)\s?\d+\.\d{2,4}\)?\s*(?:per\s+share|a\s+share|/\s*share)", re.I)
 _DIVIDEND_WORD_RX = re.compile(r"\bdividend|\bdistribution\b", re.I)
 
 
@@ -727,6 +793,7 @@ def has_distribution_content(text: str) -> bool:
         return False
     return bool(_MONEY_PER_SHARE_RX.search(text)
                 or AMOUNT_RX.search(text)
+                or PREPOSED_DIVIDEND_AMOUNT_RX.search(text)
                 or AMOUNT_RX_LOOSE.search(text))
 
 

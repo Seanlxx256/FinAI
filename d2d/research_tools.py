@@ -280,7 +280,14 @@ def linked_news_sites(raw, url):
         return {}
     parent = host.removeprefix('www.')
     parser = Links()
-    parser.feed(decode_text(inflate(raw,max_bytes=5_000_000)[0],'')['text'])
+    # `raw` can already be decoded text (the caller may pass a cached body);
+    # decode_text only accepts bytes, so normalise instead of crashing the run.
+    _body = inflate(raw, max_bytes=5_000_000)[0]
+    if isinstance(_body, str):
+        _text = _body
+    else:
+        _text = decode_text(_body, '')['text']
+    parser.feed(_text)
     sites = {}
     for href, label in parser.items:
         label = ' '.join(label.casefold().split())
@@ -730,6 +737,8 @@ def execute(spec,home,fetcher,start,end):
     feed_day=exact_day(spec.get('published'))
     if day and feed_day and day!=feed_day:day,basis=None,'publisher_dates_disagree'
     elif day is None and basis is None and feed_day:day,basis=feed_day,'publisher feed entry'
+    if day:
+        fetcher.recorder.attempts[-1].document['published'] = day.isoformat()
     # A candidate missing its amount is a partial read (e.g. a "from $X to $Y"
     # increase the sentence rules did not match). Still emit the candidate, but
     # offer the model a chance to read the raw wording and fill the gap.

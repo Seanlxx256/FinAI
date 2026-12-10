@@ -90,6 +90,8 @@ def _pinned_pair(directory, url, sha, *, supplied_raw=None):
 
 
 def pinned_pair(directory, url, sha, *, supplied_raw=None, recover_immutable=False):
+    # A modified snapshot must still be REFUSED (see test_preserve_refresh...);
+    # callers that can degrade must ask for recovery or catch the error.
     """Verify the requested pair. A formal reader can recover the exact immutable pair on disk."""
     try:
         return _pinned_pair(directory, url, sha, supplied_raw=supplied_raw)

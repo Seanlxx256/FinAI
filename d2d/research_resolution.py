@@ -63,9 +63,14 @@ def passages(text,candidate):
         if blocks and lo<blocks[-1][1]:blocks[-1]=(blocks[-1][0],min(max(hi,blocks[-1][1]),blocks[-1][0]+1400))
         else:blocks.append((lo,hi))
     return [(a,text[a:b]) for a,b in blocks[:3]]
-def passage_terms(q,lo,proposals):
+def passage_terms(q,lo,proposals, *, field_rejections=None):
     """Model may read unfamiliar prose. Each field must independently survive quote and role checks."""
-    if not isinstance(proposals,dict) or set(proposals)-{'amount','record_date','pay_date'}:return {},['invalid_term_keys']
+    reject = field_rejections if field_rejections is not None else {}
+    supported = {'amount','record_date','pay_date'}
+    if not isinstance(proposals,dict) or set(proposals)-supported:
+        if isinstance(proposals, dict):
+            reject.update({name: ['invalid_term_keys'] for name in supported & proposals.keys()})
+        return {},['invalid_term_keys']
     if not proposals:return {},[]
     from .ai.dividend_terms import scan_rates
     from .ai.references import _DATE_PATTERNS
@@ -75,8 +80,10 @@ def passage_terms(q,lo,proposals):
     # rate" is a semantic judgement the model may override: the per-field candidate
     # check below still requires the model's value to match exactly one rate in the
     # passage, so a grounded disambiguation is accepted.
-    if errors:return {},errors
-    terms={};reject=[]
+    if errors:
+        reject.update({name: errors for name in proposals})
+        return {},errors
+    terms={}
     for name,value in proposals.items():
         aligned=False
         if isinstance(value,str) or (isinstance(value,list) and len(value)==1 and isinstance(value[0],str)):
@@ -89,23 +96,33 @@ def passage_terms(q,lo,proposals):
                             if (day:=parse_date(m['d'])) and day.isoformat()==v}
                 # Overlapping equivalent patterns can describe the same date; keep the longer role-bearing phrase.
                 candidates={s for s in candidates if not any(s!=other and s in other for other in candidates)}
-            if len(candidates)!=1:reject.append(name);continue
+            if len(candidates)!=1:
+                reject[name] = ['no_supporting_phrase' if not candidates else 'ambiguous_supporting_phrase']
+                continue
             value=[v,candidates.pop()];aligned=True
         if not isinstance(value,list) or len(value)!=2 or not all(isinstance(s,str) and s for s in value):
-            reject.append(name);continue
+            reject[name] = ['invalid_field_shape']
+            continue
         v,quote=value
         # Multiple dates in a proposed supporting phrase can make roles interchangeable.
-        if (q.count(quote)!=1 or name!='amount' and len(list(date_window(quote)))!=1):
-            reject.append(name);continue
+        if q.count(quote)!=1:
+            reject[name] = ['quote_not_unique_in_passage' if quote in q else 'quote_missing_from_passage']
+            continue
+        if name!='amount' and len(date_window(quote))!=1:
+            reject[name] = ['quote_must_contain_one_date']
+            continue
         obj={'chunk_id':'passage','quote':quote,'value':v};chunks={'passage':{'text':q,'start':lo}};errors=[]
         hit=_check_amount(obj,chunks,errors) if name=='amount' else _check_date(name,obj,chunks,errors)
         if hit and not errors:
             terms[name]={k:hit[k] for k in ('value','quote','span')}
             terms[name]['alignment']='unique_role_in_selected_quote' if aligned else 'model_field_quote'
-        else:reject.append(name)
+        else:
+            reject[name] = errors or ['unanchored_field']
     if 'record_date' in terms and 'pay_date' in terms and terms['pay_date']['value']<terms['record_date']['value']:
-        reject.extend(['record_date','pay_date']);terms.pop('record_date');terms.pop('pay_date')
-    return terms,sorted(set(reject))
+        for name in ('record_date','pay_date'):
+            reject[name] = ['payment_precedes_record_date']
+            terms.pop(name)
+    return terms,sorted(reject)
 
 def semantic_check(model,ticker,case,candidate,text):
     blocks=passages(text,candidate)
@@ -126,9 +143,10 @@ def semantic_check(model,ticker,case,candidate,text):
         offset,s=blocks[x['passage']-1];q=x['quote']
         if s.count(q)!=1 or not re.search(r'\b(?:dividends?|distributions?|cash payout|return of capital)\b',q,re.I):raise ValueError
         lo=offset+s.index(q)
-        terms,errors=passage_terms(q,lo,x.get('terms',{})) if x['kind']=='current' else ({},[])
+        rejected_fields = {}
+        terms,errors=passage_terms(q,lo,x.get('terms',{}),field_rejections=rejected_fields) if x['kind']=='current' else ({},[])
         return dict(receipt,status='grounded_proposal',kind=x['kind'],quote=q,span=[lo,lo+len(q)],document_sha256=candidate['sha256'],
-                    proposed_terms=terms,rejected_terms=errors)
+                    proposed_terms=terms,rejected_terms=errors,field_rejections=rejected_fields)
     except (ValueError,TypeError,KeyError,RecursionError):return dict(receipt,status='unusable',reason='invalid_or_unanchored_context')
 
 def grounded_rows(events,text):

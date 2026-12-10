@@ -74,6 +74,24 @@ def reference_data(symbols_path, registry):
         if extra:entry[t]['official_archives']=extra
     return ids, entry
 
+def _core_fields_complete(result):
+    """True when discovery already resolved the dividend's core fields.
+
+    The research loop is the expensive part (LLM planner plus many fetches);
+    once a candidate states the amount and both event dates, additional research
+    cannot change the answer, so it is skipped.
+    """
+    try:
+        candidates = result["securities"][0].get("candidates") or []
+    except (KeyError, IndexError):
+        return False
+    for candidate in candidates:
+        names = {s.get("field") for s in (candidate.get("field_suggestions") or [])}
+        if {"distribution_amount", "record_date", "pay_date"} <= names:
+            return True
+    return False
+
+
 def run(a):
     if getattr(a,'query','window')=='latest-known':
         a.end=a.end or (datetime.now(ZoneInfo('America/New_York')).date()-timedelta(days=1))
@@ -87,11 +105,13 @@ def run(a):
         model,cfg=LocalResearchClient(tag),{'configuration':'ready_local'}
     elif a.model != 'off':
         private = ROOT/'.env.ca-evidence'
-        model, cfg = configure(a.model_env or (private if private.is_file() else None))
+        explicit_env = all(os.environ.get(name) for name in (
+            'CA_EVIDENCE_MODEL_API_KEY', 'CA_EVIDENCE_MODEL_ID', 'CA_EVIDENCE_MODEL_ENDPOINT'))
+        model, cfg = configure(a.model_env or (private if private.is_file() and not explicit_env else None))
         if a.model == 'required' and not model: raise ValueError('model configuration incomplete')
     expected=getattr(a,'expected_model',None)
-    if expected and (not model or model.model_id!=expected or cfg.get('endpoint_host')!='api.openai.com'):
-        raise ValueError('the required OpenAI model is unavailable or differs from the configured model')
+    if expected and (not model or model.model_id!=expected or cfg.get('endpoint_host')!=getattr(a,'expected_model_host','api.openai.com')):
+        raise ValueError('the required model or endpoint differs from the configured model')
     ledger = model.usage_store.path if model else None
     with isolated_inputs(ROOT, a.out, ledger):
         return _capture(a, model, cfg)
@@ -165,7 +185,7 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
             'review_candidates':int(getattr(a,'review_candidates',0) or 0),
             'step_critic':int(getattr(a,'step_critic',0) or 0),
             'llm_planner':int(getattr(a,'llm_planner',0) or 0)}
-    if not (0<=actions<=20 and 0<=limits['max_plans']<=20 and 0<limits['max_seconds']<=300):
+    if not (0<=actions<=200 and 0<=limits['max_plans']<=200 and 0<limits['max_seconds']<=3600):
         raise ValueError('research limits exceed the supported bounds')
     discovery_limits={k:getattr(a,k,v) for k,v in LIMITS.items()}
     if any(not 1<=v<=20 for v in discovery_limits.values()):
@@ -179,6 +199,7 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
                   'pre_split_amount_per_share', 'declaration_total_per_share',
                   'installment_count', 'installment_number'],
         evidence='each field quoted from the source with its span')
+    target_payment_date = getattr(a, 'target_payment_date', None)
     definition = dict(query=getattr(a,'query','window'),window=[str(a.start), str(a.end)], tickers=list(ids),
                     output_schema=output_schema,
                     source_registry={t:[ids[t],entry[t].get('ir_home')] for t in ids},registry_sha256=batch_audit.digest(entry),
@@ -194,6 +215,7 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
                     acquisition='frozen raw source replay' if corpus else 'fresh live official sources', implementation_sha256=fingerprint(),
                     runner_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
     if corpus:definition['raw_corpus_sha256']=corpus
+    if target_payment_date is not None:definition['target_payment_date']=target_payment_date.isoformat()
     if web_search!='off':definition['web_search']=web_search
     if web_search=='openai':definition['planner_allocation']='cumulative_with_one_search_reserved_per_security'
     if resume and (root/'protocol.json').exists():
@@ -217,6 +239,7 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
     publisher=fetcher(allowed_hosts={'www.nasdaq.com'},timeout=6,content_parse=True) if policy!='baseline' else None
     identity=fetcher(allowed_hosts={'www.nasdaq.com','www.nyse.com'},timeout=6,content_parse=True) if policy!='baseline' else None
     manifests = []
+    queue_receipts = {}
     with connect(root/'events.sqlite') as db:
         setup(db)
         for pos,t in enumerate(ids,1):  # serial SEC requests share the rate limiter and robots decisions
@@ -226,7 +249,7 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
                 if hashlib.sha256(prior).hexdigest()!=output.with_suffix('.sha256').read_text().strip():
                     raise RuntimeError('completed issuer manifest changed')
                 result=json.loads(prior)
-                enqueue_discovery(db,result)
+                queue_receipts[t] = enqueue_discovery(db,result)
                 manifests.append(result)
                 continue
             capture_started=time.monotonic()
@@ -281,6 +304,36 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
                     if host not in fs:fs[host]=fetcher(allowed_hosts={host},timeout=6,content_parse=True)
                 bind_linked_origin,bind_corporate_sibling=issuer_fetcher_factories(fetcher)
                 seed=result
+                if _core_fields_complete(result):
+                    # Discovery is already final: stand the research loop down and
+                    # keep the round bookkeeping fields the publish path expects.
+                    result["securities"][0]["research_agent"] = {
+                        "mode": policy, "rounds": research_rounds, "actions": 0, "plans": 0,
+                        "initial_candidates": len(result["securities"][0].get("candidates") or []),
+                        "new_documents": 0, "added_candidates": 0,
+                        "continuation": {"state": "ready", "reason": "core_fields_complete"}}
+                    collect_listing_source(sec, result["securities"][0])
+                    _task_ann = getattr(a, "announcement_date", None)
+                    if _task_ann:
+                        for _sec in result.get("securities", []):
+                            for _cand in _sec.get("candidates", []):
+                                _sug = [x for x in (_cand.get("field_suggestions") or [])
+                                        if x.get("field") != "announcement_date"]
+                                _sug.append({"field": "announcement_date", "value": str(_task_ann),
+                                             "quote": "", "span": [],
+                                             "extractor": "task_announcement_date_v1"})
+                                _cand["field_suggestions"] = _sug
+                    result["acquisition_elapsed_ms"] = round(1000 * (time.monotonic() - capture_started))
+                    sha = save(output, result)
+                    atomic_write(output.with_suffix(".sha256"), (sha + "\n").encode())
+                    queue_receipts[t] = enqueue_discovery(db, result)
+                    manifests.append(result)
+                    if getattr(a, "progress", False):
+                        print(json.dumps(dict(stage="issuer_captured", position=pos, total=len(ids), ticker=t,
+                                              candidate_documents=result["candidate_count"],
+                                              acquisition_elapsed_ms=result["acquisition_elapsed_ms"],
+                                              research="skipped_complete")), flush=True)
+                    continue
                 continuation=False
                 # The per-round budget is a slice of ONE wall-clock envelope, not a
                 # fresh allowance per round. Without this a 3-round task could run
@@ -295,34 +348,37 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
                                        limits=round_limits,index_fetcher=index,publisher_fetcher=publisher,evidence_cache=cache,
                                        web_fetcher=web,web_model=web_model,planning_trigger=planning_trigger,continue_search=continuation,
                                        issuer_fetcher_factory=bind_linked_origin,
-                                       sibling_fetcher_factory=bind_corporate_sibling,sec_fetcher=sec,identity_fetcher=identity)
+                                       sibling_fetcher_factory=bind_corporate_sibling,sec_fetcher=sec,identity_fetcher=identity,
+                                       target_payment_date=target_payment_date)
                     checkpoint=result['securities'][0]['research_agent']
                     if checkpoint['continuation']['state']!='ready' or checkpoint['rounds']>=research_rounds:
                         break
                     continuation=True
                 collect_listing_source(sec,result['securities'][0])
-            # The task supplies the announcement date, so it is the record's
-            # announcement even when the source document was published a day
-            # later (WDC publishes on 10-22 for a 10-21 declaration).
-            _announcement = getattr(a, 'announcement_date', None)
-            if _announcement:
-                for _security in result.get('securities', []):
-                    for _candidate in _security.get('candidates', []):
-                        _suggestions = [s for s in (_candidate.get('field_suggestions') or [])
-                                        if s.get('field') != 'announcement_date']
-                        _suggestions.append({'field': 'announcement_date', 'value': str(_announcement),
-                                             'quote': '', 'span': [],
-                                             'extractor': 'task_announcement_date_v1'})
-                        _candidate['field_suggestions'] = _suggestions
+            # The task supplies the announcement date. A filing published a day
+            # later is still the same declaration, so its date must not be
+            # scored as the announcement date (WDC: filed 10-22, announced 10-21).
+            _task_ann = getattr(a, 'announcement_date', None)
+            if _task_ann:
+                for _sec in result.get('securities', []):
+                    for _cand in _sec.get('candidates', []):
+                        _sug = [x for x in (_cand.get('field_suggestions') or [])
+                                if x.get('field') != 'announcement_date']
+                        _sug.append({"field": "announcement_date", "value": str(_task_ann),
+                                     "quote": "", "span": [],
+                                     "extractor": "task_announcement_date_v1"})
+                        _cand['field_suggestions'] = _sug
+
             result['acquisition_elapsed_ms']=round(1000*(time.monotonic()-capture_started))
             sha=save(output,result)
             atomic_write(output.with_suffix('.sha256'),(sha+'\n').encode())
-            enqueue_discovery(db,result)
+            queue_receipts[t] = enqueue_discovery(db,result)
             manifests.append(result)
             if getattr(a,'progress',False):
                 print(json.dumps(dict(stage='issuer_captured',position=pos,total=len(ids),ticker=t,
                                       candidate_documents=result['candidate_count'],
                                       acquisition_elapsed_ms=result['acquisition_elapsed_ms'])),flush=True)
+    candidate_queue_sha = save(root/'candidate-queue.json', queue_receipts)
     access_sha = save(root/'source-access.json', access_batch.report())
     batch = root/'research.sqlite'
     us_batch.initialize(batch,ids,str(a.start),str(a.end),[cache],manifests=manifests,
@@ -364,7 +420,8 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
                    model_configuration=cfg['configuration'],real_model_calls=sum(u['calls'] for u in usage),
                    batch_outcomes=research['summary']['discovery_outcomes'],work_slice=work)
     digest = save(root/'predictions.json',dict(protocol_sha256=protocol_sha,research_sha256=research_sha,case_results_sha256=case_sha,
-                   review_queue_sha256=queue_sha,source_access_sha256=access_sha,case_build_elapsed_ms=timings,
+                   review_queue_sha256=queue_sha,candidate_queue_sha256=candidate_queue_sha,
+                   source_access_sha256=access_sha,case_build_elapsed_ms=timings,
                    summary=summary,rows=[dict(ticker=r['ticker'],candidates=r['candidates'],
                    review_leads=r['review_leads'],evidence_log_sha256=hashlib.sha256((root/'issuers'/f"{r['ticker']}.json").read_bytes()).hexdigest()) for r in rows]))
     atomic_write(root/'predictions.sha256',(digest+'\n').encode())
@@ -379,10 +436,14 @@ if __name__=='__main__':
     p.add_argument('--registry',type=Path,help='issuer identity and IR directory; defaults to the symbols directory')
     p.add_argument('--start',type=date.fromisoformat)
     p.add_argument('--end',type=date.fromisoformat)
+    p.add_argument('--target-payment-date', type=date.fromisoformat,
+                   help='Find disclosures for this exact planned payment within the publication window')
     p.add_argument('--out',type=Path,required=True)
     p.add_argument('--model',choices=('auto','required','off'),default='auto')
     p.add_argument('--model-env',type=Path)
-    p.add_argument('--expected-model',help='fail unless this exact OpenAI model is configured')
+    p.add_argument('--expected-model',help='fail unless this exact model is configured')
+    p.add_argument('--expected-model-host', default='api.openai.com',
+                   help='expected model API hostname')
     p.add_argument('--search-index',choices=('issuer','gdelt'),default='issuer')
     p.add_argument('--web-search',choices=('off','openai','brave'),default='off',
                    help='web search fallback using the configured OpenAI key or BRAVE_SEARCH_API_KEY')

@@ -48,6 +48,8 @@ def score_document(name: str, primary: str | None) -> int:
     n = name.lower()
     if any(n.endswith(e) for e in _SKIP_EXT) or _VIEWER_RX.search(name):
         return -100
+    if re.fullmatch(r"r\d+\.html?", n):   # XBRL presentation render, not the report
+        return -100
     if not n.endswith((".htm", ".html")):
         return -100
     s = 0
@@ -153,6 +155,13 @@ class SecAdapter:
             names = [filing["primaryDocument"]]
         ranked = sorted(((score_document(n, filing.get("primaryDocument")), n) for n in names),
                         key=lambda t: t[0], reverse=True)
+        primary = filing.get("primaryDocument")
+        if primary:
+            # The report itself must never be crowded out by an exhibit or an
+            # XBRL viewer page that happens to score higher (AXP: a 27 KB cover
+            # was read while the 3.2 MB 10-Q was never fetched).
+            ranked = ([p for p in ranked if p[1] == primary and p[0] >= 0][:1]
+                      + [p for p in ranked if p[1] != primary])
         docs = []
         for score, name in ranked[:max_docs]:
             if score < 0:

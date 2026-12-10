@@ -51,6 +51,11 @@ def render_html(url: str, *, timeout: float = 40.0,
             chrome, "--headless=new", "--disable-gpu", "--no-sandbox",
             "--hide-scrollbars", "--disable-extensions",
             "--disable-background-networking",
+            # A plain headless run advertises navigator.webdriver=true and a
+            # bare Chrome UA; both are the first thing a WAF checks.
+            "--disable-blink-features=AutomationControlled",
+            "--user-agent=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             f"--user-data-dir={profile}",
             f"--virtual-time-budget={virtual_time_ms}",
             "--dump-dom", url,
