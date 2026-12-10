@@ -24,3 +24,9 @@ MERGER 0-1/3 | SPIN_OFF 0-1/3 | OTHER 0/1
 - reports/other-ca-baseline.csv（字段级明细，含每字段 gt/agent/ok）
 - reports/evidence/*.json（股息失败票取证）
 - tools/gt_sec_exhaustive.py（无窗口无上限 SEC 定位）
+
+## 2h 任务收尾（17:35）
+- 最后一次尝试（后置标签距离 200→40）导致回归：TSLA 4/4→3/4、CRWD 3/4→2/4，**已回退**
+- 稳定成果：**TSLA 拆股 4/4 PASS**（唯一非股息 PASS）
+- 经验：后置标签不能用固定小惩罚，需与该句主语（announced/approved）绑定；单纯调距离会污染其他日期字段
+- 建议下一轮：为每个 family 写"事件句正则 + 句内角色抽取"，而不是全文窗口 + 最近距离
