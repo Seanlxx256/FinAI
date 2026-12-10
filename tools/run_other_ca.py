@@ -171,6 +171,18 @@ def split_fields(text):
                 got.setdefault(key, day)
         if {"record_date", "effective_date", "announcement_date"} <= set(got):
             break
+    # Fallback only for fields still missing: some issuers state a date far from
+    # the ratio sentence, and refusing every distant label lost real answers
+    # (ANET/NVDA went 0/4). The strict pass still wins when it finds something.
+    for name, label in (("record_date", r"record date|stockholders? of record|holders? of record"),
+                        ("effective_date", r"effective(?: as of)?(?: the close of business)?(?: on)?|after the close of business on"),
+                        ("market_effective_date", r"split-adjusted|begin trading|began trading"),
+                        ("announcement_date", r"announced|approved")):
+        if name in got:
+            continue
+        day = _long_date(text, label) if False else _long_date(text, label)
+        if day:
+            got[name] = day
     return got
 
 
