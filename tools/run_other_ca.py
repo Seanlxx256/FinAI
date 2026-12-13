@@ -52,12 +52,17 @@ def cik_map():
     return {r["ticker"].upper(): int(r["cik_str"]) for r in data.values()}
 
 
-def documents_for(cik, start, end, max_filings=8, max_docs=4):
-    sub = json.loads(fetch(f"https://data.sec.gov/submissions/CIK{cik:010d}.json"))
+def documents_for(cik, start, end, anchor=None, max_filings=8, max_docs=6):
+    sub = json.loads(fetch(f"https://data.sec.gov/submissions/CIK{cik:010d}").decode("utf-8", "ignore"))
     recent = sub["filings"]["recent"]
     rows = [(f, d, a, doc) for f, d, a, doc in
             zip(recent["form"], recent["filingDate"], recent["accessionNumber"], recent.get("primaryDocument", []))
             if f in FORMS and start <= dt.date.fromisoformat(d) <= end]
+    # The declaration usually sits in the filing closest to the announcement;
+    # taking the newest filings first pushed that 8-K out of the budget.
+    if anchor is not None:
+        rows.sort(key=lambda row: (abs((dt.date.fromisoformat(row[1]) - anchor).days),
+                                   0 if row[0].startswith("8-K") else 1))
     out = []
     for f, d, a, filing_primary in rows[:max_filings]:
         base = f"https://www.sec.gov/Archives/edgar/data/{cik}/{a.replace('-', '')}/"
@@ -273,7 +278,7 @@ def main():
         got = {}
         sources = []
         if cik:
-            docs = documents_for(cik, day - dt.timedelta(days=180), day + dt.timedelta(days=30))
+            docs = documents_for(cik, day - dt.timedelta(days=180), day + dt.timedelta(days=30), anchor=day)
             for doc in docs:
                 if ev["family"] == "STOCK_SPLIT":
                     got.update({k: v for k, v in ca_extract.split_fields(doc["text"], anchor).items() if k not in got})
