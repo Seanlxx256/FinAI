@@ -94,17 +94,19 @@ def _date_after(window: str, keyword: re.Pattern, limit: int = 220) -> str:
     return ""
 
 
-def _ratio(text: str) -> str:
-    m = SPLIT_RX.search(text)
-    if not m:
+def _ratio_from_match(match) -> str:
+    """The ratio of THIS split mention (not the first one in the window)."""
+    a_raw, b_raw = (match.group(1) or "").lower(), (match.group(2) or "").lower()
+    if not a_raw or not b_raw:
         return ""
-    if m.group(1) and m.group(2):
-        a_raw, b_raw = m.group(1).lower(), m.group(2).lower()
-        a = int(a_raw) if a_raw.isdigit() else NUMWORD.get(a_raw, 0)
-        b = int(b_raw) if b_raw.isdigit() else NUMWORD.get(b_raw, 0)
-        if a and b:
-            return f"{a}-for-{b}"
-    return ""
+    a = int(a_raw) if a_raw.isdigit() else NUMWORD.get(a_raw, 0)
+    b = int(b_raw) if b_raw.isdigit() else NUMWORD.get(b_raw, 0)
+    return f"{a}-for-{b}" if a and b else ""
+
+
+def _ratio(text: str) -> str:
+    match = SPLIT_RX.search(text)
+    return _ratio_from_match(match) if match else ""
 
 
 def _distance_to_anchor(dates: dict, anchor: str) -> int:
@@ -130,10 +132,18 @@ def split_fields(text: str, anchor: str | None = None) -> dict:
     closest to it wins.
     """
     candidates = []
-    for match in SPLIT_RX.finditer(text):
-        window = text[max(0, match.start() - 350):match.end() + 500]
+    matches = list(SPLIT_RX.finditer(text))
+    for index, match in enumerate(matches):
+        # Bound the window by the neighbouring split mentions so one sentence's
+        # dates cannot be attributed to the next split.
+        sentence_start = max(text.rfind(". ", 0, match.start()),
+                             text.rfind("\n", 0, match.start())) + 1
+        left = match.start() - 400 if index == 0 else max(matches[index - 1].end(), sentence_start)
+        right = (matches[index + 1].start() if index + 1 < len(matches)
+                 else min(len(text), match.end() + 800))
+        window = text[max(0, min(left, match.start())):max(right, match.end())]
         fields: dict[str, str] = {}
-        ratio = _ratio(window)
+        ratio = _ratio_from_match(match)
         if ratio:
             fields["new_per_old"] = ratio
         for key, value in classify_dates(window).items():
