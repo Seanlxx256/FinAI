@@ -1,6 +1,6 @@
-# GT vs agent field table (full40q4)
+# GT vs agent field table (full40final)
 
-**35/40 PASS**
+**36/40 PASS**
 
 | ticker | announcement | GT amount | agent amount | GT record | agent record | GT pay | agent pay | result | note |
 |---|---|---|---|---|---|---|---|---|---|
@@ -10,7 +10,7 @@
 | APH | 2026-08-06 | 0.125 | 0.125 | 2026-09-22 | 2026-09-22 | 2026-10-14 | 2026-10-14 | 92 | PASS | PASS: all core fields identical |
 | APH | 2026-10-28 | 0.15 | 0.15 | 2026-12-22 | 2026-12-22 | 2027-01-13 | 2027-01-13 | 3 | PASS | PASS: all core fields identical |
 | AVGO | 2026-09-02 | 0.65 | 0.65 | 2026-09-21 | 2026-09-21 | 2026-09-30 | 2026-09-30 | 3 | PASS | PASS: all core fields identical |
-| AXP | 2026-09-28 | 0.95 | 0.95 | 2026-10-09 |  | 2026-11-10 |  | 4 | FAIL | FAIL: amount_per_share: ok; record_date: agent='missing' vs GT='2026-10-09'; payment_date: agent='missing' vs GT='2026-11-10'; announcement_date: ok |
+| AXP | 2026-09-28 | 0.95 | 0.95 | 2026-10-09 | 2026-10-09 | 2026-11-10 | 2026-11-10 | 4 | PASS | PASS: all core fields identical |
 | BAC | 2026-10-21 | 0.32 | 0.32 | 2026-12-04 | 2026-12-04 | 2026-12-24 | 2026-12-24 | 15 | PASS | PASS: all core fields identical |
 | BKR | 2026-10-27 | 0.23 | 0.23 | 2026-11-10 | 2026-11-10 | 2026-11-20 | 2026-11-20 | 3 | PASS | PASS: all core fields identical |
 | BMY | 2026-09-16 | 0.63 | 0.63 | 2026-10-02 | 2026-10-02 | 2026-11-02 | 2026-11-02 | 2 | PASS | PASS: all core fields identical |
@@ -38,7 +38,7 @@
 | UNH | 2026-11-04 | 2.32 | 2.32 | 2026-12-07 | 2026-12-07 | 2026-12-15 | 2026-12-15 | 3 | PASS | PASS: all core fields identical |
 | URI | 2026-10-21 | 1.97 | 1.97 | 2026-11-11 | 2026-11-11 | 2026-11-25 | 2026-11-25 | 3 | PASS | PASS: all core fields identical |
 | USB | 2026-09-08 | 0.54 | 0.54 | 2026-09-30 | 2026-09-30 | 2026-10-15 | 2026-10-15 | 6 | PASS | PASS: all core fields identical |
-| VTR | 2026-09-14 | 0.52 | 0.52 | 2026-09-30 | 2026-09-30 | 2026-10-15 | 2026-10-15 | 1 | PASS | PASS: all core fields identical |
+| VTR | 2026-09-14 | 0.52 | 0.52 | 2026-09-30 | 2026-09-30 | 2026-10-15 | 2026-10-15 | 2 | PASS | PASS: all core fields identical |
 | WDC | 2026-10-21 | 0.175 | 0.175 | 2026-12-04 | 2026-12-04 | 2026-12-17 | 2026-12-17 | 2 | PASS | PASS: all core fields identical |
 | WFC | 2026-10-27 | 0.50 | 0.50 | 2026-11-06 | 2026-11-06 | 2026-12-01 | 2026-12-01 | 2 | PASS | PASS: all core fields identical |
 | XOM | 2026-10-30 | 1.07 | 1.07 | 2026-11-16 | 2026-11-16 | 2026-12-10 | 2026-12-10 | 2 | PASS | PASS: all core fields identical |
