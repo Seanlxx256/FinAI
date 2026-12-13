@@ -57,7 +57,7 @@ def documents_for(cik, start, end, anchor=None, max_filings=8, max_docs=6):
     # SEC throttles bursty clients; back off progressively instead of dropping
     # the ticker (a busy benchmark run can otherwise see all-empty results).
     for attempt in range(6):
-        blob = fetch(f"https://data.sec.gov/submissions/CIK{cik:010d}")
+        blob = fetch(f"https://data.sec.gov/submissions/CIK{cik:010d}.json")
         if blob:
             try:
                 sub = json.loads(blob.decode("utf-8", "ignore"))
