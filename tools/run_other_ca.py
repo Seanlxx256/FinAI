@@ -53,7 +53,18 @@ def cik_map():
 
 
 def documents_for(cik, start, end, anchor=None, max_filings=8, max_docs=6):
-    sub = json.loads(fetch(f"https://data.sec.gov/submissions/CIK{cik:010d}").decode("utf-8", "ignore"))
+    sub = None
+    for _attempt in range(4):
+        blob = fetch(f"https://data.sec.gov/submissions/CIK{cik:010d}")
+        if blob:
+            try:
+                sub = json.loads(blob.decode("utf-8", "ignore"))
+                break
+            except ValueError:
+                sub = None
+        time.sleep(2)
+    if not sub:
+        return []
     recent = sub["filings"]["recent"]
     rows = [(f, d, a, doc) for f, d, a, doc in
             zip(recent["form"], recent["filingDate"], recent["accessionNumber"], recent.get("primaryDocument", []))
