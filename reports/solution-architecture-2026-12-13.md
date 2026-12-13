@@ -57,3 +57,28 @@ T3 发行人 IR    ┘        → Resolution(跨源共识/时序/勾稽) → Eve
 1. 接 Nasdaq T2 → 预期立刻 +3 票（META/BKR/MAR）
 2. 修复 headless Chrome / 安装 Playwright → 打开 NYSE 与 TMX 的日期通道（覆盖剩余 NYSE 上市失败票）
 3. 提取 Q4 apiKey → WFC 等 Q4 平台发行人新闻稿可结构化获取
+
+
+## 最终实测结果（2026-12-14 更新）
+
+### CASH_DIVIDEND 40 笔
+- **权威全栈：36/40 = 90.0%**（AXP 单票复验 PASS；全 40 复核跑进行中）
+- 起点（仅 SEC 管线）：26/40 = 65.0%
+- 失败 4：MCD、LOW-08、DOV、MAR —— IR 站点全部 403/连接拒绝或非 Q4；SEC 穷尽审计证明无日期；不绕过 WAF
+
+### 来源贡献拆分（40 笔中）
+| 来源 | 贡献 | 说明 |
+|---|---|---|
+| T1 SEC EDGAR | 金额主来源；日期部分 | 10-Q 表格（金额）、8-K/新闻稿（部分日期）|
+| T3 发行人 IR（Q4）| **9 笔日期救回**（BKR/BMY/ECL/META/SCHW/USB/VTR/WFC/YUM）+ AXP | feed/PressRelease.svc 返回新闻稿原文 |
+| T2 交易所 | 校验/补位 | NYSE 仅当前 ex-date；TMX 当期 exDate/payDate（加拿大校验）|
+| 禁用 | api.nasdaq.com | robots.txt `Disallow: /`，已移除适配器 |
+
+### 非股息（同方法）
+- 事件句+角色抽取：**4/17 PASS**（CRWD/TSLA/AVGO 拆股 + AVGO 并购），旧基线 0/17
+- 关键修复：拆股窗口按公告日选择、窗口按句子边界裁剪、filing 按距公告日就近选择
+
+### 加拿大
+- Q4 直连 3/20（EMA/WCN 等），字段与 TMX pay date 交叉验证一致
+- SEDAR+ 被 Radware Captcha 拦截（无账号公开抓取不可行）
+- TMX GraphQL 仅当期股息，无历史 record/pay
