@@ -94,6 +94,18 @@ def _date_after(window: str, keyword: re.Pattern, limit: int = 220) -> str:
     return ""
 
 
+def _date_before(window: str, keyword: re.Pattern, limit: int = 60) -> str:
+    """Dates immediately followed by their label: 'Feb 21, 2025 (Separation Date)'."""
+    match = keyword.search(window)
+    if not match:
+        return ""
+    best = ""
+    for start, end, iso in dates_in(window):
+        if end <= match.start() and match.start() - end <= limit:
+            best = iso
+    return best
+
+
 def _ratio_from_match(match) -> str:
     """The ratio of THIS split mention (not the first one in the window)."""
     a_raw, b_raw = (match.group(1) or "").lower(), (match.group(2) or "").lower()
@@ -186,7 +198,8 @@ def merger_fields(text: str) -> dict:
                 out.setdefault(key, value)
             elif "complet" in window.lower() and key == "effective_date":
                 out.setdefault("completion_date", value)
-        separated = _date_after(window, re.compile(r"separation date|effective date", re.I))
+        label = re.compile(r"separation date|effective date", re.I)
+        separated = _date_before(window, label) or _date_after(window, label)
         completed = _date_after(window, re.compile(r"complet", re.I))
         out.setdefault("completion_date", separated or completed)
     return out
@@ -196,8 +209,8 @@ def spin_fields(text: str) -> dict:
     out: dict[str, str] = {}
     for match in SPIN_RX.finditer(text):
         window = text[max(0, match.start() - 300):match.end() + 600]
-        entity = (r"([A-Z][\w&.,'() -]{2,60}?(?:Inc\.|Corp\.|Corporation|LLC|Ltd\.|"
-                  r"Limited|Company|plc|Oy|Group|Technologies))")
+        entity = (r"([A-Z][\w&.,'() -]{2,60}?(?:Inc\s*\.?|Corp\s*\.?|Corporation|LLC|"
+                  r"Ltd\s*\.?|Limited|Company|plc|Oy|Group|Technologies)\b)")
         # The child is introduced in several ways: "spin-off of X", "known as
         # X", or "separation of X". Collect every candidate; the caller resolves
         # the one that maps to a real ticker different from the parent.
