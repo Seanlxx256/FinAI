@@ -110,7 +110,8 @@ class Q4Adapter:
                                body=body, url=url))
         return out
 
-    def find_dividend(self, base: str, announcement: str, window_days: int = 60) -> dict | None:
+    def find_dividend(self, base: str, announcement: str, window_days: int = 60,
+                      expected_amount: str | None = None) -> dict | None:
         try:
             announced = date.fromisoformat(announcement)
         except (TypeError, ValueError):
@@ -129,8 +130,26 @@ class Q4Adapter:
                 fields = dividend_fields(release.body)
                 if not (fields.get("record_date") and fields.get("pay_date")):
                     continue
-                score = (gap, 0 if "dividend" in release.headline.lower()
-                         else 1 if "dividend" in strip_html(release.body).lower() else 2)
+                try:
+                    record = date.fromisoformat(fields["record_date"])
+                    payment = date.fromisoformat(fields["pay_date"])
+                except ValueError:
+                    continue
+                # A declaration cannot have a record date before it was made, and
+                # the payment must follow the record date; anything else is an
+                # unrelated date pair picked up from another paragraph.
+                if record < announced or payment <= record:
+                    continue
+                amount_match = None
+                if expected_amount:
+                    try:
+                        amount_match = abs(float(fields.get("distribution_amount", 0)) -
+                                           float(expected_amount)) < 1e-6
+                    except (TypeError, ValueError):
+                        amount_match = False
+                headline_dividend = "dividend" in release.headline.lower()
+                score = (0 if amount_match else (1 if amount_match is False else 2),
+                         0 if headline_dividend else 1, gap)
                 if best is None or score < best[0]:
                     best = (score, fields, release)
         if not best:

@@ -1088,7 +1088,16 @@ def discover(fetcher, tickers, start, end, *, announcement=None, issuer_registry
                     if _home:
                         _parts = urlsplit(_home)
                         _base = f"{_parts.scheme}://{_parts.netloc}"
-                        _found = Q4Adapter(ir_fetcher).find_dividend(_base, str(announcement))
+                        _expected = None
+                        for _cand in candidates:
+                            for _s in (_cand.get("field_suggestions") or []):
+                                if _s.get("field") == "distribution_amount":
+                                    _expected = str(_s.get("value"))
+                                    break
+                            if _expected:
+                                break
+                        _found = Q4Adapter(ir_fetcher).find_dividend(_base, str(announcement),
+                                                                    expected_amount=_expected)
                         if _found:
                             _suggestions = _found["suggestions"]
                             if candidates:
