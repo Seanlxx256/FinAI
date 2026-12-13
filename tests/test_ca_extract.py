@@ -35,6 +35,18 @@ class SplitExtractionTests(unittest.TestCase):
         self.assertEqual(fields["record_date"], "2024-06-06")
 
 
+class AnchorTests(unittest.TestCase):
+    def test_anchor_ignores_an_earlier_split(self):
+        text = ("In July 2021 the Company completed a four-for-one stock split, effective "
+                "July 20, 2021, for stockholders of record on July 12, 2021. In May 2024 the "
+                "Company announced a ten-for-one stock split, effective June 10, 2024, for "
+                "stockholders of record on June 6, 2024.")
+        fields = split_fields(text, anchor="2024-05-22")
+        self.assertEqual(fields["new_per_old"], "10-for-1")
+        self.assertEqual(fields["effective_date"], "2024-06-10")
+        self.assertEqual(fields["record_date"], "2024-06-06")
+
+
 class MergerSpinTests(unittest.TestCase):
     def test_merger_target_amount_and_completion(self):
         fields = merger_fields(MERGER)

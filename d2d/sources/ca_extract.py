@@ -107,22 +107,56 @@ def _ratio(text: str) -> str:
     return ""
 
 
-def split_fields(text: str) -> dict:
-    """Ratio plus role-labelled dates from the split sentences."""
-    out: dict[str, str] = {}
-    windows = []
+def _distance_to_anchor(dates: dict, anchor: str) -> int:
+    from datetime import date as _date
+    try:
+        target = _date.fromisoformat(anchor)
+    except (TypeError, ValueError):
+        return 10 ** 6
+    best = 10 ** 6
+    for value in dates.values():
+        try:
+            best = min(best, abs((_date.fromisoformat(value) - target).days))
+        except (TypeError, ValueError):
+            continue
+    return best
+
+
+def split_fields(text: str, anchor: str | None = None) -> dict:
+    """Ratio plus role-labelled dates from the split sentences.
+
+    Issuers mention earlier splits too (NVDA's 2021 4-for-1 next to its 2024
+    10-for-1), so when an anchor date is known the window whose dates sit
+    closest to it wins.
+    """
+    candidates = []
     for match in SPLIT_RX.finditer(text):
-        windows.append(text[max(0, match.start() - 350):match.end() + 500])
-    for window in windows:
+        window = text[max(0, match.start() - 350):match.end() + 500]
+        fields: dict[str, str] = {}
         ratio = _ratio(window)
         if ratio:
-            out.setdefault("new_per_old", ratio)
+            fields["new_per_old"] = ratio
         for key, value in classify_dates(window).items():
-            out.setdefault(key, value)
-        if out.get("new_per_old") and out.get("announcement_date") and (
-                out.get("effective_date") or out.get("market_effective_date")):
-            break
-    return out
+            fields.setdefault(key, value)
+        if not fields:
+            continue
+        candidates.append(fields)
+    if not candidates:
+        return {}
+    complete = [f for f in candidates
+                if f.get("new_per_old") and f.get("announcement_date")
+                and (f.get("effective_date") or f.get("market_effective_date"))]
+    pool = complete or candidates
+    if anchor:
+        pool = sorted(pool, key=lambda f: _distance_to_anchor(f, anchor))
+    best = dict(pool[0])
+    # Fill still-missing fields from the remaining windows of the same event.
+    for other in pool[1:]:
+        if _distance_to_anchor(other, anchor or "") > 400:
+            continue
+        for key, value in other.items():
+            best.setdefault(key, value)
+    return best
 
 
 def merger_fields(text: str) -> dict:

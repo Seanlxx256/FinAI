@@ -276,7 +276,7 @@ def main():
             docs = documents_for(cik, day - dt.timedelta(days=180), day + dt.timedelta(days=30))
             for doc in docs:
                 if ev["family"] == "STOCK_SPLIT":
-                    got.update({k: v for k, v in ca_extract.split_fields(doc["text"]).items() if k not in got})
+                    got.update({k: v for k, v in ca_extract.split_fields(doc["text"], anchor).items() if k not in got})
                 elif ev["family"] == "MERGER":
                     got.update({k: v for k, v in ca_extract.merger_fields(doc["text"]).items() if k not in got})
                 elif ev["family"] == "SPIN_OFF":
