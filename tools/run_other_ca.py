@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from d2d.transport import verified_tls_context
 from d2d.content.parse import parse_document
 from d2d.ground_truth_db import connect
+from d2d.sources import ca_extract
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -275,11 +276,11 @@ def main():
             docs = documents_for(cik, day - dt.timedelta(days=180), day + dt.timedelta(days=30))
             for doc in docs:
                 if ev["family"] == "STOCK_SPLIT":
-                    got.update({k: v for k, v in split_fields(doc["text"]).items() if k not in got})
+                    got.update({k: v for k, v in ca_extract.split_fields(doc["text"]).items() if k not in got})
                 elif ev["family"] == "MERGER":
-                    got.update({k: v for k, v in merger_fields(doc["text"]).items() if k not in got})
+                    got.update({k: v for k, v in ca_extract.merger_fields(doc["text"]).items() if k not in got})
                 elif ev["family"] == "SPIN_OFF":
-                    got.update({k: v for k, v in spin_fields(doc["text"]).items() if k not in got})
+                    got.update({k: v for k, v in ca_extract.spin_fields(doc["text"]).items() if k not in got})
                 if got:
                     sources.append(doc["url"])
         hits, total, detail = evaluate(ev["family"], ev["dates"], ev["terms"], got)

@@ -1,50 +1,50 @@
 import unittest
 
-from d2d.ca_extract import extract_ca, extract_merger, extract_spinoff, extract_split
+from d2d.sources.ca_extract import merger_fields, spin_fields, split_fields
+
+CRWD = ("On June 3, 2026, the Company announced that its Board of Directors had approved a "
+        "four-for-one stock split of the Company's outstanding shares of Class A common stock, "
+        "to be effected in the form of a stock dividend. Each stockholder of record at the close "
+        "of business on June 25, 2026 (the \"record date\"), will receive, after the close of "
+        "business on July 1, 2026, three additional shares for every share held on the record "
+        "date, and trading is expected to begin on a split-adjusted basis on July 2, 2026.")
+
+NVDA = ("The Company announced a ten-for-one stock split, effective on June 10, 2024, for "
+        "stockholders of record on June 6, 2024.")
+
+MERGER = ("The Company completed the acquisition of Silo AI Oy on August 9, 2024, for "
+          "approximately $665 million in cash.")
+
+SPIN = ("The Company completed the spin-off of Solventum Corporation on April 1, 2024, "
+        "distributing shares to stockholders of record on March 19, 2024.")
 
 
-class CaExtractTest(unittest.TestCase):
-    def test_forward_split_word_ratio(self):
-        text = ("announced a ten-for-one forward stock split of common stock. "
-                "Trading is expected to commence on a split-adjusted basis on June 10, 2024.")
-        fields = extract_split(text)
-        self.assertEqual(fields["new_per_old"], {"new": 10, "old": 1})
-        self.assertEqual(fields["component"], "forward")
-        self.assertEqual(fields["share_class"], "COMMON")
+class SplitExtractionTests(unittest.TestCase):
+    def test_ratio_and_roles_from_one_sentence(self):
+        fields = split_fields(CRWD)
+        self.assertEqual(fields["new_per_old"], "4-for-1")
+        self.assertEqual(fields["announcement_date"], "2026-06-03")
+        self.assertEqual(fields["record_date"], "2026-06-25")
+        self.assertEqual(fields["effective_date"], "2026-07-01")
+        self.assertEqual(fields["market_effective_date"], "2026-07-02")
+
+    def test_word_numbers_are_supported(self):
+        fields = split_fields(NVDA)
+        self.assertEqual(fields["new_per_old"], "10-for-1")
         self.assertEqual(fields["effective_date"], "2024-06-10")
+        self.assertEqual(fields["record_date"], "2024-06-06")
 
-    def test_reverse_split_numeric_ratio(self):
-        text = "will effect a one-for-ten (1-10) reverse split of its Common Stock."
-        fields = extract_split(text)
-        self.assertEqual(fields["component"], "reverse")
-        self.assertEqual(fields["new_per_old"], {"new": 1, "old": 10})
 
-    def test_split_colon_ratio(self):
-        text = "split of its outstanding common stock at a ratio of 10:1"
-        fields = extract_split(text)
-        self.assertEqual(fields["new_per_old"], {"new": 10, "old": 1})
-        self.assertEqual(fields["component"], "forward")
+class MergerSpinTests(unittest.TestCase):
+    def test_merger_target_amount_and_completion(self):
+        fields = merger_fields(MERGER)
+        self.assertEqual(fields.get("target"), "Silo AI Oy")
+        self.assertIn("665", fields.get("cash_consideration", ""))
 
-    def test_merger_tickers_and_cash(self):
-        text = ("Cisco (NASDAQ: CSCO) intends to acquire Splunk (NASDAQ: SPLK) "
-                "for $157 per share in cash.")
-        fields = extract_merger(text)
-        self.assertEqual(fields["acquirer_ticker"], "CSCO")
-        self.assertEqual(fields["target_ticker"], "SPLK")
-        self.assertEqual(fields["cash_per_share"], {"amount": "157", "currency_symbol": "$"})
-
-    def test_spinoff_ratio_and_child(self):
-        text = ("GE shareholders as of March 19, 2024 will be entitled to receive "
-                "one share of GE Vernova for every four shares of GE owned.")
-        fields = extract_spinoff(text)
-        self.assertEqual(fields["child_name"], "GE Vernova")
-        self.assertEqual(fields["child_per_parent"], {"child": 1, "parent": 4})
-
-    def test_extract_ca_dispatches(self):
-        self.assertIn("new_per_old", extract_ca("STOCK_SPLIT", "a 10:1 split of common stock"))
-        self.assertIn("cash_per_share", extract_ca("MERGER", "acquired for $10 per share in cash"))
-        with self.assertRaises(ValueError):
-            extract_ca("CASH_DIVIDEND", "a dividend")
+    def test_spin_off_child_and_completion(self):
+        fields = spin_fields(SPIN)
+        self.assertEqual(fields.get("child_name"), "Solventum Corporation")
+        self.assertEqual(fields.get("completion_date"), "2024-04-01")
 
 
 if __name__ == "__main__":
