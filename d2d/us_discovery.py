@@ -1074,6 +1074,39 @@ def discover(fetcher, tickers, start, end, *, announcement=None, issuer_registry
             except Exception:
                 pass
 
+        # T3 issuer IR (Q4 platform): when the filing set plus the exchange
+        # still lack the event dates, the issuer's own announcement carries
+        # them. Only fills what is missing; never overrides a filing.
+        if ir_fetcher is not None and announcement:
+            try:
+                from .sources.q4 import Q4Adapter
+                _need = {"distribution_amount", "record_date", "pay_date"}
+                _missing = [c for c in candidates
+                            if not (_need <= {x.get("field") for x in (c.get("field_suggestions") or [])})]
+                if not candidates or _missing:
+                    _home = ((registry.get(ticker) or {}).get("ir_home") or "")
+                    if _home:
+                        _parts = urlsplit(_home)
+                        _base = f"{_parts.scheme}://{_parts.netloc}"
+                        _found = Q4Adapter(ir_fetcher).find_dividend(_base, str(announcement))
+                        if _found:
+                            _suggestions = _found["suggestions"]
+                            if candidates:
+                                for _cand in _missing:
+                                    _cand.setdefault("field_suggestions", []).extend(_suggestions)
+                                    _cand["event_flags"] = list(_cand.get("event_flags") or []) + ["ISSUER_Q4"]
+                            else:
+                                candidates.append({
+                                    "doc_id": "issuer-q4-" + ticker.upper(),
+                                    "url": _found["url"], "sha256": "",
+                                    "publication_date": str(announcement),
+                                    "source_type": "ISSUER", "fetched_at": "",
+                                    "status": "ok", "field_suggestions": list(_suggestions),
+                                    "event_flags": ["ISSUER_Q4"],
+                                })
+            except Exception:
+                pass
+
         # Evidence union: one declaration is often split across documents (the
         # 10-Q names record/pay dates, the 8-K or XBRL names the amount). Emit a
         # merged candidate when the pieces agree; refuse on any conflict so two

@@ -1,0 +1,150 @@
+"""T3 issuer IR on the Q4 Inc. platform.
+
+Many US/Canadian issuers publish announcements through Q4's press-release
+service. The service returns the release body verbatim, so record/payment dates
+that never reach a SEC filing are still first-party evidence here.
+"""
+from __future__ import annotations
+
+import json
+import re
+from dataclasses import dataclass
+from datetime import date
+from urllib.parse import urlsplit
+
+LIST_URL = ("{base}/feed/PressRelease.svc/GetPressReleaseList?LanguageId=1&bodyType=1"
+            "&pressReleaseDateFilter=3&categoryId=00000000-0000-0000-0000-000000000000"
+            "&pageSize=-1&pageNumber=0&tagList=&includeTags=true&excludeTags=false&year={year}")
+
+MONTHS = "January February March April May June July August September October November December".split()
+# Abbreviations are common in releases ("Dec. 1, 2026"), so accept both forms.
+MONTH_RX = (r"(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?"
+            r"|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?")
+DATE_RX = re.compile(r"(" + MONTH_RX + r")\s+(\d{1,2}),?\s+(20\d\d)", re.I)
+AMOUNT_RX = re.compile(r"\$\s?(\d+\.\d{2,4})\s+(?:per\s+share|a\s+share)", re.I)
+
+
+def strip_html(html: str) -> str:
+    text = re.sub(r"<[^>]+>", " ", html or "")
+    text = text.replace("&nbsp;", " ").replace("&amp;", "&")
+    return re.sub(r"\s+", " ", text)
+
+
+def _month_number(name: str) -> int:
+    key = name.replace(".", "").strip().lower()[:3]
+    for index, month in enumerate(MONTHS, 1):
+        if month.lower().startswith(key):
+            return index
+    return 0
+
+
+def _date(text: str) -> str:
+    m = DATE_RX.search(text or "")
+    if not m:
+        return ""
+    month = _month_number(m.group(1))
+    if not month:
+        return ""
+    try:
+        return date(int(m.group(3)), month, int(m.group(2))).isoformat()
+    except ValueError:
+        return ""
+
+
+def dividend_fields(html_body: str) -> dict:
+    """Amount and the record/payable dates stated in one release body.
+
+    Dates are read forwards from the keyword rather than by sentence splitting:
+    "Dec. 1" contains a period, so splitting on dots would cut the date off.
+    """
+    text = strip_html(html_body)
+    out = {}
+    amount = AMOUNT_RX.search(text)
+    if amount:
+        out["distribution_amount"] = amount.group(1)
+    for key, words in (("record_date", ("record",)),
+                       ("pay_date", ("payable", "pay date"))):
+        for word in words:
+            index = text.lower().find(word)
+            if index < 0:
+                continue
+            match = DATE_RX.search(text, index)
+            if match:
+                out[key] = _date(match.group(0))
+                break
+    return {k: v for k, v in out.items() if v}
+
+
+@dataclass(frozen=True)
+class Release:
+    headline: str
+    published: str
+    body: str
+    url: str
+
+
+class Q4Adapter:
+    def __init__(self, fetcher):
+        self.f = fetcher
+
+    def releases(self, base: str, year: int) -> list[Release]:
+        raw = self.f.fetch(LIST_URL.format(base=base.rstrip("/"), year=year),
+                           source_type=_source_type(), step="issuer_q4_releases")
+        if not raw.ok or not raw.text:
+            return []
+        try:
+            payload = json.loads(raw.text)
+        except ValueError:
+            return []
+        out = []
+        for row in payload.get("GetPressReleaseListResult") or []:
+            body = row.get("Body") or row.get("ShortBody") or ""
+            link = row.get("LinkToDetailPage") or ""
+            url = base.rstrip("/") + link if link.startswith("/") else link
+            published = ""
+            stamp = row.get("PressReleaseDate") or ""
+            m = re.match(r"(\d{1,2})/(\d{1,2})/(20\d\d)", stamp)
+            if m:
+                published = f"{int(m.group(3)):04d}-{int(m.group(1)):02d}-{int(m.group(2)):02d}"
+            out.append(Release(headline=row.get("Headline") or "", published=published,
+                               body=body, url=url))
+        return out
+
+    def find_dividend(self, base: str, announcement: str, window_days: int = 60) -> dict | None:
+        try:
+            announced = date.fromisoformat(announcement)
+        except (TypeError, ValueError):
+            return None
+        best = None
+        for year in {announced.year, announced.year - 1}:
+            for release in self.releases(base, year):
+                if not release.published:
+                    continue
+                try:
+                    gap = abs((date.fromisoformat(release.published) - announced).days)
+                except ValueError:
+                    continue
+                if gap > window_days:
+                    continue
+                fields = dividend_fields(release.body)
+                if not (fields.get("record_date") and fields.get("pay_date")):
+                    continue
+                score = (gap, 0 if "dividend" in release.headline.lower()
+                         else 1 if "dividend" in strip_html(release.body).lower() else 2)
+                if best is None or score < best[0]:
+                    best = (score, fields, release)
+        if not best:
+            return None
+        fields, release = best[1], best[2]
+        suggestions = []
+        quote = f"{release.headline} ({release.published})"
+        for name, value in fields.items():
+            suggestions.append({"field": name, "value": value, "quote": quote[:240],
+                                "span": [0, min(len(quote), 240)],
+                                "extractor": "issuer_q4_v1", "source_url": release.url})
+        return {"fields": fields, "suggestions": suggestions, "url": release.url}
+
+
+def _source_type():
+    from ..model import SourceType
+    return SourceType.ISSUER
