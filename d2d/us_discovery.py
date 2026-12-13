@@ -750,7 +750,7 @@ def _select_dividend_filings(chosen, limit):
 
 def discover(fetcher, tickers, start, end, *, announcement=None, issuer_registry=None,
              max_filings=10, max_docs=3, max_ir_links=5, sec_adapter=None, ir_fetcher=None, registered_ciks=None, max_archive_pages=0,
-             max_ir_pages=3):
+             max_ir_pages=3, exchange_fetcher=None):
     if start > end:
         raise ValueError("discovery start must be on or before end")
     if min(max_filings, max_docs, max_ir_links, max_ir_pages) < 1:
@@ -1037,6 +1037,42 @@ def discover(fetcher, tickers, start, end, *, announcement=None, issuer_registry
                             if _slot is not None:
                                 _slot["value"] = _value
                                 _slot["extractor"] = "announcement_window_v1"
+
+        # T2 exchange data: the listing venue states declaration, record and
+        # payment dates that SEC filings usually omit. Only used to fill fields
+        # the filing set did not resolve (never to override a filing).
+        if exchange_fetcher is not None and announcement:
+            try:
+                from .sources.exchange import NasdaqAdapter
+                _need = {"distribution_amount", "record_date", "pay_date"}
+                _incomplete = (not candidates) or any(
+                    not (_need <= {x.get("field") for x in (c.get("field_suggestions") or [])})
+                    for c in candidates)
+                if _incomplete:
+                    _exchange = NasdaqAdapter(exchange_fetcher)
+                    _record = _exchange.nearest(ticker, str(announcement))
+                    if _record is not None:
+                        _url = ("https://api.nasdaq.com/api/quote/" + ticker.upper()
+                                + "/dividends?assetclass=stocks")
+                        _suggestions = _record.as_suggestions(_url)
+                        if candidates:
+                            for _cand in candidates:
+                                _names = {x.get("field") for x in (_cand.get("field_suggestions") or [])}
+                                if not (_need <= _names):
+                                    _cand.setdefault("field_suggestions", []).extend(_suggestions)
+                                    _cand["event_flags"] = list(_cand.get("event_flags") or []) + ["EXCHANGE_T2"]
+                        else:
+                            candidates.append({
+                                "doc_id": "exchange-t2-" + ticker.upper(),
+                                "url": _url, "sha256": "",
+                                "publication_date": str(announcement),
+                                "source_type": "REGULATOR", "fetched_at": "",
+                                "status": "ok",
+                                "field_suggestions": list(_suggestions),
+                                "event_flags": ["EXCHANGE_T2"],
+                            })
+            except Exception:
+                pass
 
         # Evidence union: one declaration is often split across documents (the
         # 10-Q names record/pay dates, the 8-K or XBRL names the amount). Emit a

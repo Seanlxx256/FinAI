@@ -234,6 +234,7 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
     save(root/'issuer-registry.json', entry)
     rec = Recorder('independent-us-discovery')
     sec = fetcher(allowed_hosts={'www.sec.gov','data.sec.gov'}, timeout=6,content_parse=True)
+    exchange = fetcher(allowed_hosts={'api.nasdaq.com'}, timeout=8, content_parse=True)
     index=fetcher(allowed_hosts={'api.gdeltproject.org'},timeout=6,content_parse=False) if getattr(a,'search_index','issuer')=='gdelt' else None
     web=fetcher(allowed_hosts={BRAVE_HOST},timeout=6,opener=web_opener) if web_search=='brave' else None
     publisher=fetcher(allowed_hosts={'www.nasdaq.com'},timeout=6,content_parse=True) if policy!='baseline' else None
@@ -274,7 +275,7 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
                         lambda *_args: (_ for _ in ()).throw(TimeoutError("discovery deadline")))
                     signal.alarm(int(getattr(a, 'max_discovery_seconds', 150) or 150))
                     try:
-                        result = discover(sec,[t],a.start,a.end,issuer_registry=entry,registered_ciks=ids,ir_fetcher=ir,
+                        result = discover(sec,[t],a.start,a.end,issuer_registry=entry,registered_ciks=ids,ir_fetcher=ir,exchange_fetcher=exchange,
                                           announcement=getattr(a,'announcement_date',None),**discovery_limits)
                     finally:
                         signal.alarm(0)
