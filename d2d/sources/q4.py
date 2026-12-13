@@ -62,8 +62,12 @@ def dividend_fields(html_body: str) -> dict:
     amount = AMOUNT_RX.search(text)
     if amount:
         out["distribution_amount"] = amount.group(1)
+    # Issuers phrase the payment date in several ways: "payable", "to be paid",
+    # "will be distributed", "payment date".
     for key, words in (("record_date", ("record",)),
-                       ("pay_date", ("payable", "pay date"))):
+                       ("pay_date", ("payable", "pay date", "payment date",
+                                     "to be paid", "will be paid", "be paid",
+                                     "will be distributed", "distributed"))):
         for word in words:
             index = text.lower().find(word)
             if index < 0:
