@@ -52,6 +52,30 @@ def cik_map():
     return {r["ticker"].upper(): int(r["cik_str"]) for r in data.values()}
 
 
+def title_map():
+    data = json.loads(fetch("https://www.sec.gov/files/company_tickers.json"))
+    out = {}
+    for row in data.values():
+        out[row["title"].lower()] = row["ticker"].upper()
+    return out
+
+
+def ticker_for_name(name, titles):
+    """Resolve a spin-off child name to its ticker via SEC company titles."""
+    if not name:
+        return None
+    low = re.sub(r"[^a-z0-9 ]", " ", name.lower()).strip()
+    low = re.sub(r"\s+", " ", low)
+    if low in titles:
+        return titles[low]
+    tokens = [t for t in low.split() if len(t) > 2 and t not in ("inc", "corp", "corporation",
+                                                                "company", "the", "ltd", "plc", "limited")]
+    for title, ticker in titles.items():
+        if all(token in title for token in tokens[:2]):
+            return ticker
+    return None
+
+
 def documents_for(cik, start, end, anchor=None, max_filings=8, max_docs=6):
     sub = None
     # SEC throttles bursty clients; back off progressively instead of dropping
@@ -281,6 +305,10 @@ def main():
     if args.limit:
         events = events[: args.limit]
     cmap = cik_map()
+    try:
+        globals()["TITLES"] = title_map()
+    except Exception:
+        globals()["TITLES"] = {}
     rows = []
     for ev in events:
         ticker = ev["security_id"].split(":")[1]
