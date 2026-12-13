@@ -196,12 +196,22 @@ def spin_fields(text: str) -> dict:
     out: dict[str, str] = {}
     for match in SPIN_RX.finditer(text):
         window = text[max(0, match.start() - 300):match.end() + 600]
-        child = re.search(
-            r"(?:spin[- ]?off of|separate|distribution of (?:all )?(?:of )?(?:the )?)\s*"
-            r"([A-Z][\w&.,' -]{2,60}?(?:Inc\.|Corp\.|Corporation|LLC|Ltd\.|Limited|"
-            r"Company|plc|Oy|Group|Technologies))", window)
-        if child:
-            out.setdefault("child_name", child.group(1).strip())
+        entity = (r"([A-Z][\w&.,'() -]{2,60}?(?:Inc\.|Corp\.|Corporation|LLC|Ltd\.|"
+                  r"Limited|Company|plc|Oy|Group|Technologies))")
+        # The child is introduced in several ways: "spin-off of X", "known as
+        # X", or "separation of X". Collect every candidate; the caller resolves
+        # the one that maps to a real ticker different from the parent.
+        names = []
+        for pattern in (r"(?:spin[- ]?off of|separation of|distribution of)\s+" + entity,
+                        r"(?:known as|will be named|to be named|named)\s+" + entity,
+                        entity):
+            for match in re.finditer(pattern, window):
+                name = match.group(1).strip(" ,.")
+                if name and name.lower() not in {n.lower() for n in names}:
+                    names.append(name)
+        if names:
+            out.setdefault("child_name", names[0])
+            out["children"] = names[:6]
         for key, value in classify_dates(window).items():
             if key in ("completion_date", "effective_date"):
                 out.setdefault("completion_date", value)

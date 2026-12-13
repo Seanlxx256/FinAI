@@ -329,10 +329,13 @@ def main():
                 elif ev["family"] == "SPIN_OFF":
                     fields = ca_extract.spin_fields(doc["text"])
                     fields.setdefault("parent_ticker", ticker.upper())
-                    child = ticker_for_name(fields.get("child_name"),
-                                            globals().get("TITLES") or {})
-                    if child:
-                        fields.setdefault("child_ticker", child)
+                    titles = globals().get("TITLES") or {}
+                    children = fields.get("children") or [fields.get("child_name")]
+                    for name in children:
+                        child = ticker_for_name(name, titles)
+                        if child and child != ticker.upper():
+                            fields["child_ticker"] = child
+                            break
                     got.update({k: v for k, v in fields.items() if k not in got})
                 if got:
                     sources.append(doc["url"])
