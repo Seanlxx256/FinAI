@@ -70,8 +70,12 @@ def ticker_for_name(name, titles):
         return titles[low]
     tokens = [t for t in low.split() if len(t) > 2 and t not in ("inc", "corp", "corporation",
                                                                 "company", "the", "ltd", "plc", "limited")]
+    if not tokens:
+        return None
+    # Require the full name to appear in the title; a two-token prefix is too
+    # loose and resolves unrelated issuers.
     for title, ticker in titles.items():
-        if all(token in title for token in tokens[:2]):
+        if all(token in title for token in tokens):
             return ticker
     return None
 

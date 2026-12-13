@@ -186,9 +186,9 @@ def merger_fields(text: str) -> dict:
                 out.setdefault(key, value)
             elif "complet" in window.lower() and key == "effective_date":
                 out.setdefault("completion_date", value)
+        separated = _date_after(window, re.compile(r"separation date|effective date", re.I))
         completed = _date_after(window, re.compile(r"complet", re.I))
-        if completed:
-            out.setdefault("completion_date", completed)
+        out.setdefault("completion_date", separated or completed)
     return out
 
 
