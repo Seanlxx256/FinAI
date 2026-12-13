@@ -72,10 +72,13 @@ def ticker_for_name(name, titles):
                                                                 "company", "the", "ltd", "plc", "limited")]
     if not tokens:
         return None
-    # Require the full name to appear in the title; a two-token prefix is too
-    # loose and resolves unrelated issuers.
+    # Prefer a title that starts with the issuer name ("Kenvue Inc." for
+    # "Kenvue Inc ."); anything looser resolves unrelated issuers.
     for title, ticker in titles.items():
-        if all(token in title for token in tokens):
+        if title.startswith(low) or title.startswith(" ".join(tokens)):
+            return ticker
+    for title, ticker in titles.items():
+        if all(token in title.split() for token in tokens):
             return ticker
     return None
 
