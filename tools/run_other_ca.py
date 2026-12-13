@@ -54,7 +54,9 @@ def cik_map():
 
 def documents_for(cik, start, end, anchor=None, max_filings=8, max_docs=6):
     sub = None
-    for _attempt in range(4):
+    # SEC throttles bursty clients; back off progressively instead of dropping
+    # the ticker (a busy benchmark run can otherwise see all-empty results).
+    for attempt in range(6):
         blob = fetch(f"https://data.sec.gov/submissions/CIK{cik:010d}")
         if blob:
             try:
@@ -62,7 +64,7 @@ def documents_for(cik, start, end, anchor=None, max_filings=8, max_docs=6):
                 break
             except ValueError:
                 sub = None
-        time.sleep(2)
+        time.sleep(2 * (attempt + 1))
     if not sub:
         return []
     recent = sub["filings"]["recent"]
@@ -76,6 +78,7 @@ def documents_for(cik, start, end, anchor=None, max_filings=8, max_docs=6):
                                    0 if row[0].startswith("8-K") else 1))
     out = []
     for f, d, a, filing_primary in rows[:max_filings]:
+        time.sleep(0.25)
         base = f"https://www.sec.gov/Archives/edgar/data/{cik}/{a.replace('-', '')}/"
         try:
             idx = json.loads(fetch(base + "index.json"))
