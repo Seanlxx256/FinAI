@@ -21,7 +21,9 @@ MONTHS = "January February March April May June July August September October No
 MONTH_RX = (r"(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?"
             r"|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?")
 DATE_RX = re.compile(r"(" + MONTH_RX + r")\s+(\d{1,2}),?\s+(20\d\d)", re.I)
-AMOUNT_RX = re.compile(r"\$\s?(\d+\.\d{2,4})\s+(?:per\s+share|a\s+share)", re.I)
+AMOUNT_RX = re.compile(
+    r"\$\s?(\d+\.\d{2,4})\s+(?:per\s+(?:common\s+|ordinary\s+|class\s+[a-z]\s+)?share|a\s+share)",
+    re.I)
 
 
 def strip_html(html: str) -> str:
