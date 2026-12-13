@@ -225,6 +225,10 @@ def spin_fields(text: str) -> dict:
         if names:
             out.setdefault("child_name", names[0])
             out["children"] = names[:6]
+        # Press releases often carry the child's ticker inline: "Kenvue Inc. (NYSE: KVUE)".
+        tickers = re.findall(r"\((?:NYSE|Nasdaq|TSX|TSXV)\s*:\s*([A-Z]{1,5})\)", window)
+        if tickers:
+            out["tickers"] = list(dict.fromkeys(tickers))[:4]
         for key, value in classify_dates(window).items():
             if key in ("completion_date", "effective_date"):
                 out.setdefault("completion_date", value)

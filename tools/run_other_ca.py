@@ -337,8 +337,14 @@ def main():
                     fields = ca_extract.spin_fields(doc["text"])
                     fields.setdefault("parent_ticker", ticker.upper())
                     titles = globals().get("TITLES") or {}
+                    for exchange_ticker in fields.get("tickers") or []:
+                        if exchange_ticker != ticker.upper():
+                            fields["child_ticker"] = exchange_ticker
+                            break
                     children = fields.get("children") or [fields.get("child_name")]
                     for name in children:
+                        if fields.get("child_ticker"):
+                            break
                         child = ticker_for_name(name, titles)
                         if child and child != ticker.upper():
                             fields["child_ticker"] = child
