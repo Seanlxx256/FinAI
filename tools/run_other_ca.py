@@ -327,7 +327,13 @@ def main():
                 elif ev["family"] == "MERGER":
                     got.update({k: v for k, v in ca_extract.merger_fields(doc["text"]).items() if k not in got})
                 elif ev["family"] == "SPIN_OFF":
-                    got.update({k: v for k, v in ca_extract.spin_fields(doc["text"]).items() if k not in got})
+                    fields = ca_extract.spin_fields(doc["text"])
+                    fields.setdefault("parent_ticker", ticker.upper())
+                    child = ticker_for_name(fields.get("child_name"),
+                                            globals().get("TITLES") or {})
+                    if child:
+                        fields.setdefault("child_ticker", child)
+                    got.update({k: v for k, v in fields.items() if k not in got})
                 if got:
                     sources.append(doc["url"])
         hits, total, detail = evaluate(ev["family"], ev["dates"], ev["terms"], got)
