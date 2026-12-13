@@ -312,6 +312,7 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
                         "mode": policy, "rounds": research_rounds, "actions": 0, "plans": 0,
                         "initial_candidates": len(result["securities"][0].get("candidates") or []),
                         "new_documents": 0, "added_candidates": 0,
+                        "planner_calls": 0, "planner_tokens": 0, "model_selections": 0,
                         "continuation": {"state": "ready", "reason": "core_fields_complete"}}
                     collect_listing_source(sec, result["securities"][0])
                     _task_ann = getattr(a, "announcement_date", None)
