@@ -1163,7 +1163,7 @@ class TestHostCircuitBreaker(unittest.TestCase):
             self.assertEqual(f._network(url)[3],"host circuit open")
         f.opener.assert_not_called()
         with patch("d2d.net.time.monotonic",return_value=100), patch.object(f,"_throttle"):
-            self.assertEqual(f._network(url)[3],"timeout")
+            self.assertTrue(f._network(url)[3].startswith("timeout"))
             self.assertEqual(f._network(url)[3],"host circuit open")
         f.opener.assert_called_once()
 

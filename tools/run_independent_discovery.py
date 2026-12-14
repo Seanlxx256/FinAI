@@ -7,7 +7,7 @@ import hashlib
 import fcntl
 import sqlite3
 import time
-from contextlib import closing
+from contextlib import closing, contextmanager
 import json
 import os
 import signal
@@ -36,6 +36,25 @@ from d2d.us_review import enqueue_discovery, setup
 from d2d.us_store import connect
 
 LIMITS = dict(max_filings=3, max_docs=2, max_ir_links=3, max_ir_pages=2, max_archive_pages=1)
+
+@contextmanager
+def discovery_deadline(seconds):
+    """Use the process runner's deadline on platforms without interval alarms."""
+    if not hasattr(signal, "SIGALRM"):
+        yield
+        return
+
+    def expire(*_args):
+        raise TimeoutError("discovery deadline")
+
+    previous = signal.signal(signal.SIGALRM, expire)
+    try:
+        signal.alarm(seconds)
+        yield
+    finally:
+        signal.alarm(0)
+        signal.signal(signal.SIGALRM, previous)
+
 
 def save(path, value):
     data = json.dumps(value, indent=2, sort_keys=True, default=str, ensure_ascii=False).encode()
@@ -72,6 +91,10 @@ def reference_data(symbols_path, registry):
             if parts.scheme!='https' or not parts.hostname or parts.username or parts.password:
                 raise ValueError('invalid registered alternate archive')
         if extra:entry[t]['official_archives']=extra
+        if directory := homes.get(t,{}).get('publisher_directory'):
+            from d2d.distribution_directory import allowed, DIRECTORY
+            if not allowed(directory, DIRECTORY):raise ValueError('invalid registered publisher directory')
+            entry[t]['publisher_directory']=directory
     return ids, entry
 
 def _core_fields_complete(result):
@@ -234,8 +257,8 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
     save(root/'issuer-registry.json', entry)
     rec = Recorder('independent-us-discovery')
     sec = fetcher(allowed_hosts={'www.sec.gov','data.sec.gov'}, timeout=6,content_parse=True)
-    exchange = fetcher(allowed_hosts={'api.nasdaq.com'}, timeout=8, content_parse=True)
-    index=fetcher(allowed_hosts={'api.gdeltproject.org'},timeout=6,content_parse=False) if getattr(a,'search_index','issuer')=='gdelt' else None
+    index = (fetcher(allowed_hosts={'api.gdeltproject.org'}, timeout=6, network_retries=0)
+             if getattr(a, 'search_index', 'issuer') == 'gdelt' else None)
     web=fetcher(allowed_hosts={BRAVE_HOST},timeout=6,opener=web_opener) if web_search=='brave' else None
     publisher=fetcher(allowed_hosts={'www.nasdaq.com'},timeout=6,content_parse=True) if policy!='baseline' else None
     identity=fetcher(allowed_hosts={'www.nasdaq.com','www.nyse.com'},timeout=6,content_parse=True) if policy!='baseline' else None
@@ -271,20 +294,23 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
                     # Discovery has no internal wall clock of its own; a JS-heavy
                     # issuer can otherwise spend minutes rendering pages. Bound it
                     # here and let the normal failure path record the gap.
-                    _previous = signal.signal(signal.SIGALRM,
-                        lambda *_args: (_ for _ in ()).throw(TimeoutError("discovery deadline")))
-                    signal.alarm(int(getattr(a, 'max_discovery_seconds', 150) or 150))
-                    try:
-                        result = discover(sec,[t],a.start,a.end,issuer_registry=entry,registered_ciks=ids,ir_fetcher=ir,exchange_fetcher=exchange,
+                    with discovery_deadline(int(getattr(a, 'max_discovery_seconds', 150) or 150)):
+                        result = discover(sec,[t],a.start,a.end,issuer_registry=entry,registered_ciks=ids,ir_fetcher=ir,
                                           announcement=getattr(a,'announcement_date',None),**discovery_limits)
-                    finally:
-                        signal.alarm(0)
-                        signal.signal(signal.SIGALRM, _previous)
             except (OSError,ValueError,KeyError,IndexError) as e:
                 from dataclasses import asdict
+                import traceback
+                frames = traceback.extract_tb(e.__traceback__)
+                diagnostic = {"type": type(e).__name__, "frames": [
+                    {"file": Path(frame.filename).name, "line": frame.lineno, "function": frame.name}
+                    for frame in frames]}
+                if isinstance(e, UnicodeError):
+                    diagnostic.update(encoding=e.encoding, reason=e.reason, start=e.start, end=e.end)
+                print(json.dumps({"stage": "discovery_exception", "ticker": t, "diagnostic": diagnostic}), flush=True)
                 result = dict(start=str(a.start),end=str(a.end),securities=[dict(ticker=t,
                     sec={'status':'discovery_failed'},ir={'status':'scope_unknown'},review_leads=[],candidates=[],
-                    attempts=[asdict(x) for x in rec.attempts[initial:]],error_type=type(e).__name__)],candidate_count=0)
+                    attempts=[asdict(x) for x in rec.attempts[initial:]],error_type=type(e).__name__,
+                    error_diagnostic=diagnostic)],candidate_count=0)
             if not home:
                 result['securities'][0]['ir']['unresolved_navigation'] = True
             result['mode']='monitor-capture'
@@ -303,6 +329,9 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
                 for alt in entry[t].get('official_archives',[]):
                     host=urlsplit(alt).netloc
                     if host not in fs:fs[host]=fetcher(allowed_hosts={host},timeout=6,content_parse=True)
+                if directory := entry[t].get('publisher_directory'):
+                    host=urlsplit(directory).netloc
+                    fs[host]=fetcher(allowed_hosts={host},timeout=8,network_retries=0,content_parse=True)
                 bind_linked_origin,bind_corporate_sibling=issuer_fetcher_factories(fetcher)
                 seed=result
                 if _core_fields_complete(result):

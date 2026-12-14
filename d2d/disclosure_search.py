@@ -38,7 +38,7 @@ def brave_opener(api_key):
 def _web_url(ticker, hint, start, end):
     if not re.fullmatch(r'[A-Z][A-Z0-9.-]{0,11}', ticker):
         raise ValueError('invalid search ticker')
-    if not re.fullmatch(r'[A-Za-z0-9 ]{3,100}', hint) or not 1 <= len(hint.split()) <= 12:
+    if not re.fullmatch(r'[A-Za-z0-9 .:/-]{3,160}', hint) or not 1 <= len(hint.split()) <= 15:
         raise ValueError('invalid disclosure search terms')
     return BRAVE_BASE + '?' + urlencode(dict(q=f'{ticker} {hint}', count=12,
                                              freshness=f'{start}to{end}'))
@@ -239,9 +239,13 @@ def query_url(host,words,start,end):
                                sort='DateDesc'))
 
 def search_options(host,start,end):
+    # A date-specific dividend query belongs on the newsroom before broader IR searches.
+    dividend_rank = 77
+    if start == end:
+        dividend_rank = 116 if host.split(".")[0] in {"newsroom", "news", "pressroom"} else 112
     return [action('search_official_domain',query_url(host,phrase,start,end),'Search '+host+' for '+phrase,
                    'configured GDELT DOC index',rank,kind_hint=host)
-            for phrase,rank in [('dividend',77),('quarterly results',54)]]
+            for phrase,rank in [('dividend',dividend_rank),('quarterly results',54)]]
 
 def publisher_search_option(name,start,end):
     """Use regulator identity words to scope a search for issuer-attributed releases."""
@@ -285,7 +289,10 @@ def execute_index(spec,homes,fetcher,start,end,*,attributed=False):
     doc=fetcher.fetch(url,source_type=SourceType.VENDOR,step='research_search_index')
     obs=dict(url=url,sha256=doc.sha256 or None,outcome=doc.error or 'index_unavailable',options=[],candidate=None,lead=None)
     if not doc.ok or not doc.sha256:
-        _failed(fetcher,doc.http_status)
+        if (doc.error or '').startswith('cooldown:'):
+            obs['outcome'] = 'skipped_cooldown'
+        else:
+            _failed(fetcher,doc.http_status)
         return obs
     raw,_,_=pinned_pair(fetcher.cache_dir,url,doc.sha256)
     try:

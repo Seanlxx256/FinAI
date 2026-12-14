@@ -90,7 +90,7 @@ class Links(HTMLParser):
             self.form=(a.get('action') or '',[]) if (a.get('method') or 'get').lower()=='get' else None
         if tag=='input' and self.form is not None:
             name=a.get('name') or ''
-            if (a.get('type') or 'text').lower() in ('text','search') and name.lower() in ('q','s','search','query','keyword','keywords','searchtext'):
+            if (a.get('type') or 'text').lower() in ('text','search') and name.lower() in ('q','s','search','query','keyword','keywords','searchtext','searchterm'):
                 self.form[1].append(name)
     def handle_data(self,t):
         if self.anchor and len(self.anchor[1])<300:self.anchor[1]+=' '+t
@@ -129,6 +129,12 @@ def classified(url,label,source,start,end,*,published=None,sitemap=False):
         return sitemap_option(url,label,source)
     words=terms(url,label)
     if not words:return None
+    path = urlsplit(url).path.lower()
+    if re.search(r"/rss/[^/]*(?:pressrelease|news)[^/]*", path) or ("rss" in words and "feed" in words):
+        return action("search_feed" if path.endswith((".aspx", ".xml")) and "/rss/" in path else "search_archive",
+                      url, label or "Publisher news feed", source, 113)
+    if re.search(r"\bsubscribe\b", words) and re.search(r"\bnews\b", words):
+        return action("search_archive", url, label or "Publisher subscription and feed links", source, 90)
     if not sitemap and (_DIVIDEND_HISTORY.search(words) or
                         (_INVESTOR_FAQ.search(words) and re.search(r'\binvestors?\b',words))):
         return action('search_archive',url,'Investor FAQ or dividend history',source,79)
@@ -153,7 +159,9 @@ def classified(url,label,source,start,end,*,published=None,sitemap=False):
         if re.search(r"\b(?:conference calls?|webcasts?|to announce|will (?:announce|release|report)|date of release|contact|faq)\b",words):
             return None
         article=(bool(hint) or bool(re.search(r'\b(?:reports|announces|releases|posts)\b.*\b(?:earnings|results)\b',words))
-                 or bool(re.search(r'/news-(?:details|release[s]?)/.+/.+',urlsplit(url).path,re.I)))
+                 or bool(re.search(
+                     r'/(?:news|investor-news)-(?:details|release[s]?)/.+/.+'
+                     r'|/press-releases?/.+/.+', urlsplit(url).path, re.I)))
         candidate = action('read_release' if article else 'search_archive',url,label,source,
                            69+bonus if article else 59+bonus,published=published)
         if article and hint:
@@ -182,6 +190,14 @@ def markup_options(raw,url,home,start,end,source):
                 v['timing_hint']='publisher listing '+day.isoformat()
                 v['listing_date']=day.isoformat()
             if v:items.append(v)
+    # Search routes embedded in publisher JavaScript are navigation evidence.
+    # Use only observed same-origin search paths and a single literal query key.
+    markup = decode_text(raw, '')['text']
+    for match in re.finditer(r"""["'](/search-results(?:/default\.aspx)?\?SearchTerm=)["']""", markup):
+        target = legal(home, urljoin(url, match[1] + "dividend"))
+        if target:
+            items.append(action("search_site", target, "Search issuer news for dividend",
+                                source, 115))
     for href in parser.feeds:
         if (target:=legal(home,origin_link(url,href))) and 'comments' not in urlsplit(target).path.split('/'):
             items.append(action('search_feed',target,'Publisher feed',source,82))
@@ -605,10 +621,27 @@ def initial_options(row,home,start,end,cache,fetcher):
         try:
             from .research_resolution import pinned_text
             if reviewable(pinned_text(cache,c['url'],c['sha256'])):
-                items.append(reread_option(c['url'],c['sha256'],c['published']))
+                if re.search(r'/(?:dividend-history|dividend_history)(?:/|$|\\.)',
+                             urlsplit(c['url']).path, re.I):
+                    # A history page is navigation unless it has a dated table
+                    # event; let execute() inspect its news links instead of
+                    # promoting it directly to a document.
+                    items.append(action('search_archive',c['url'],
+                                        'Issuer dividend history navigation',
+                                        'standard publisher index',100))
+                else:
+                    items.append(reread_option(c['url'],c['sha256'],c['published']))
         except (OSError,TypeError,ValueError,KeyError):continue
     for attempt in row['attempts']:
-        if attempt.get('step') in ('official_ir_home','official_ir_archive_page'):
+        if attempt.get('step') in ('official_ir_home','official_ir_archive_page','official_ir_root','official_ir_announcement'):
+            metadata = attempt.get('document') or {}
+            if attempt.get('http_status') == 200 and metadata.get('sha256'):
+                try:
+                    raw, _, _ = pinned_pair(cache,attempt['url'],metadata['sha256'])
+                    items.extend(markup_options(raw,attempt['url'],home,start,end,metadata['sha256']))
+                except (OSError,ValueError,KeyError,TypeError):
+                    pass
+        if attempt.get('step') in ('official_ir_home','official_ir_archive_page','official_ir_root','official_ir_announcement'):
             lead=redirect_option(attempt.get('url',''),attempt.get('detail'),home,'search_archive','Publisher redirected its archive')
             if lead:items.append(lead)
     items.append(action('search_sitemap',origin+'/sitemap.xml','Find publisher sitemap','standard publisher index',46))
@@ -722,8 +755,23 @@ def execute(spec,home,fetcher,start,end):
             ref=dict(url=url,sha256=doc.sha256,format='html_table')
             if rows:=reproduce_dividend_registry(fetcher.cache_dir,ref):
                 obs.update(dividend_registry=ref,registry_rows=len(rows))
-            # The dividend-history table itself is evidence, not just navigation:
-            # promote the window-dated row to a candidate.
+            # A history page that links to an official news directory is
+            # navigation, not the announcement. Keep it for field lookup, but
+            # do not promote its table to a candidate; send the agent onward
+            # to /investor-news/ or /news/ and read the article there.
+            news_indexes=[
+                item for item in options
+                if item.get('tool')=='search_archive'
+                and re.search(r'/(?:investor-news|news|press-releases?)(?:/|$)',
+                              urlsplit(item.get('url') or '').path, re.I)]
+            if news_indexes:
+                for item in news_indexes:
+                    item['rank']=max(item.get('rank',0),130)
+                obs['options']=ranked(options)
+                obs['outcome']='publisher_links'
+                obs['history_navigation_only']=True
+                return obs
+            # With no news directory, retain the old table-candidate behavior.
             if doc.content_quality in ('', 'ok') and (cand := _table_candidate(doc, start, end)):
                 obs.update(outcome='official_candidate', candidate=cand)
         return obs
@@ -733,7 +781,27 @@ def execute(spec,home,fetcher,start,end):
             obs['options'].append(option)
     if doc.content_quality not in ('','ok'):return obs
     cand=_candidate(doc)
+    if (not cand and doc.ok and doc.content_quality in ('', 'ok')
+            and reviewable(doc.text) and re.search(r'\bper\s+share\b', doc.text, re.I)):
+        # Keep the document for the zero-event rule fallback even when the
+        # legacy candidate extractor misses a non-standard declaration.
+        cand = {
+            "status": "needs_event_review", "doc_id": doc.doc_id,
+            "source_type": doc.source_type.value, "url": doc.url,
+            "sha256": doc.sha256, "accession": doc.accession or None,
+            "publication_date": doc.published_at, "fetched_at": doc.fetched_at,
+            "event_type_hint": "CASH_DIVIDEND", "event_flags": [],
+            "competing_components": [], "field_suggestions": [],
+        }
     day,basis=_issuer_publication(raw,url)
+    # A search result or an issuer archive can carry the publication date in
+    # its URL path even when the rendered article omits a visible date. Keep
+    # that as an explicit, non-quotation basis; the candidate still has to pass
+    # all event and field checks.
+    if day is None and not basis:
+        hinted = exact_day(spec.get('url_date_hint') or spec.get('published'))
+        if hinted and start <= hinted <= end:
+            day, basis = hinted, 'search/archive URL date hint'
     feed_day=exact_day(spec.get('published'))
     if day and feed_day and day!=feed_day:day,basis=None,'publisher_dates_disagree'
     elif day is None and basis is None and feed_day:day,basis=feed_day,'publisher feed entry'
