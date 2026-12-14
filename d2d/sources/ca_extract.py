@@ -181,6 +181,19 @@ def split_fields(text: str, anchor: str | None = None) -> dict:
     return best
 
 
+def _expand_acronym(target: str, text: str) -> str:
+    """Resolve a short acronym target ("ACME") to its defined full name
+    ("Acme Widgets Corporation") when the document defines it."""
+    if not target or len(target) > 6 or not target.isupper():
+        return target
+    definition = re.search(
+        r"([A-Z][A-Za-z0-9&.,'\- ]{3,60}?)\s*(?:\(|,?\s*(?:or|d/b/a)\s+)[\"\u201c']?"
+        + re.escape(target) + r"[\"\u201d']?\s*[),]", text)
+    if definition:
+        return definition.group(1).strip(" ,.")
+    return target
+
+
 def _sentence_target(sentence: str) -> str:
     intro = re.search(r"(?:acquisition of|acquired|merger with|merges? with|acquire|purchase of|buyout of)\s+",
                       sentence, re.I)
@@ -250,6 +263,8 @@ def _merger_candidates(text: str, target_anchor):
         if not MERGER_RX.search(sent):
             continue
         target = _sentence_target(sent)
+        if target:
+            target = _expand_acronym(target, text)
         if not _valid_target(target):
             target = ""
         cash = _sentence_cash(sent)

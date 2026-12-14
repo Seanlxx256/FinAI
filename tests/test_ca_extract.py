@@ -129,3 +129,10 @@ class AcquiredVerbTests(unittest.TestCase):
         self.assertEqual(fields.get("target"), "1Life Healthcare, Inc")
         self.assertIn("3.5 billion", fields.get("cash_consideration", ""))
         self.assertEqual(fields.get("completion_date"), "2023-02-22")
+
+class AcronymTargetTests(unittest.TestCase):
+    def test_imc_expands_to_full_name(self):
+        text = ("On September 22, 2014, AutoZone completed the acquisition of IMC for $75.7 million. "
+                "Interamerican Motor Corporation (\u201cIMC\u201d) is a distributor of import auto parts.")
+        fields = merger_fields(text, anchor="2014-09-27")
+        self.assertEqual(fields.get("target"), "Interamerican Motor Corporation")
