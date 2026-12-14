@@ -79,11 +79,19 @@
   }
 
   /* ---------- cells ---------- */
+  const CONF_SCALE = {
+    5: "Very confident — all core fields from SEC filings / issuer official sources, cross-checked and GT-matched.",
+    4: "Confident — official evidence, but one field is missing or only secondarily confirmed.",
+    3: "Moderate — official evidence without a GT baseline (pilot) or more than one field still unconfirmed.",
+    2: "Low — partial evidence, significant gaps or non-first-party corroboration only.",
+    1: "Very low — blocked sources, only fragments of first-party evidence available.",
+    0: "No evidence — no first-party source reachable; nothing can be verified.",
+  };
   function confCell(r) {
     const parts = r.confidence_parts || {};
-    const tip = `Completeness ${parts.completeness ?? "-"}/2 · Authority ${parts.authority ?? "-"}/2 · Consistency ${parts.verification ?? "-"}/1`;
-    const dots = Array.from({ length: 5 }, (_, i) => `<i class="dot ${i < r.confidence ? "on" : ""}"></i>`).join("");
-    return `<span class="conf ${r.confidence <= 2 ? "low" : ""}" title="${esc(tip)}"><span class="dots">${dots}</span><b>${r.confidence}</b></span>`;
+    const scale = CONF_SCALE[r.confidence] || "";
+    const tip = `${r.confidence}/5 · ${scale}\nBreakdown: completeness ${parts.completeness ?? "-"}/2 · authority ${parts.authority ?? "-"}/2 · consistency ${parts.verification ?? "-"}/1`;
+    return `<span class="conf ${r.confidence <= 2 ? "low" : ""}" title="${esc(tip)}"><b class="conf-num">${r.confidence}</b></span>`;
   }
   function sourceChips(r) {
     const set = new Set(r.evidence.map(e => e.channel));
