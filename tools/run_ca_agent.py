@@ -56,7 +56,7 @@ def model_client():
 def llm_extract(client, profile: str, event: dict, docs: list[dict]) -> tuple[dict, dict]:
     fields = task_profiles.fields_for(profile)
     excerpts = []
-    for doc in docs[:4]:
+    for doc in docs[:6]:
         excerpts.append(f"--- {doc['form']} {doc['filed']} {doc['url']}\n{doc['text'][:12000]}")
     # NOTE: never include the event id or any GT-derived date in the prompt.
     user = (f"Task: identify {event['family'].lower().replace('_', ' ')} for ticker {event['ticker']}. "
@@ -104,8 +104,12 @@ def main() -> None:
         started = time.monotonic()
         base.STATS.update(requests=0, bytes=0, failures=0)
         day = base.dt.date.fromisoformat(anchor)
-        docs = base.documents_for(cmap[ticker], day - base.dt.timedelta(days=180),
-                                  day + base.dt.timedelta(days=30), anchor=day)
+        # merger / spin-off anchors often sit at the completion date, so the
+        # announcement filing can be up to a year earlier: widen those windows.
+        lookback = 365 if ev["family"] in ("MERGER", "SPIN_OFF") else 180
+        docs = base.documents_for(cmap[ticker], day - base.dt.timedelta(days=lookback),
+                                  day + base.dt.timedelta(days=30), anchor=day,
+                                  max_filings=10 if ev["family"] == "MERGER" else 8)
         got = {}
         for doc in docs:
             # splits need the event anchor to ignore earlier splits in old filings
@@ -135,6 +139,12 @@ def main() -> None:
                    "model_calls": 0, "input_tokens": 0, "output_tokens": 0, "cost_usd": 0.0}
         if client:
             profile = PROFILE[ev["family"]]
+            if ev["family"] == "MERGER":
+                # rank documents by deal-term keywords so the announcement 8-K and
+                # its EX-99.1 reach the LLM prompt before earnings filings
+                keys = ("acquire", "acquisition", "merger", "consideration", "per share",
+                        "tender", "closing", "completed", "purchase price", "transaction")
+                docs = sorted(docs, key=lambda d: -sum(d["text"].lower().count(k) for k in keys))
             ctx = {"id": ev["id"], "family": ev["family"], "ticker": ticker, "anchor": anchor}
             fields, usage = llm_extract(client, profile, ctx, docs)
             for k, v in fields.items():

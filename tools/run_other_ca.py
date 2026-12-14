@@ -215,7 +215,9 @@ def documents_for(cik, start, end, anchor=None, max_filings=8, max_docs=6, worke
         except Exception:
             return None
         names = [it["name"] for it in idx.get("directory", {}).get("item", [])
-                 if it["name"].endswith((".htm", ".html")) and not re.match(r"R\d+\.html?$", it["name"], re.I)]
+                 if it["name"].endswith((".htm", ".html"))
+                 and not re.match(r"R\d+\.html?$", it["name"], re.I)
+                 and "index" not in it["name"].lower()]  # skip EDGAR index/header pages
 
         def _rank(name):
             low = name.lower()

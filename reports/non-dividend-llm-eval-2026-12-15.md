@@ -110,3 +110,31 @@
 2. **拆股**：new_per_old 6/8（ANET/NVDA 失败）、ANET legal_effective 缺失；market_effective 3/5
 3. **分拆**：ticker 100%，completion 1/3 → 日期口径（JNJ/WDC）
 4. **OTHER**：description 0/2 → GT 需结构化
+
+## 02:10 更新：P1 并购文档选择 + 并购失败根因（GT 对照）
+
+### 已改
+- `documents_for` 过滤 EDGAR index/header 页面（减少无效下载）
+- 统一 runner：MERGER/SPIN_OFF 回看窗口 180→365 天、max_filings 8→10；LLM prompt 文档数 4→6；MERGER 文档按 deal 关键词（acquire/merger/consideration/...）排序
+- 实测耗时：并购事件热缓存 12-25s/事件
+
+### 并购 GT vs 抽取（正确 vs 错误）
+| 事件 | GT target | GT cash | 抽取（修正后）| 问题 |
+|---|---|---|---|---|
+| amd-silo | Silo AI Oy | $665 million | Silo AI Oy ✓ / **$346 million** ✗ | 金额锚定错（抓到别的句子）|
+| ew-autus | Autus Valve Technologies, Inc. | $35.1 million cash; contingent consideration | **JenaValve** ✗ / $40.0 million ✗ | 抓到另一笔收购（JenaValve）|
+| amzn-onem | 1Life Healthcare, Inc. (One Medical) | ~$3.5 billion net of cash | **MGM Holdings Inc.** ✗ / $55.4B ✗ | 抓到 2022 年 MGM 交易（旧交易）|
+| azo-imc | Interamerican Motor Corporation | $75.7 million, net of cash | (target 缺失) / $9.5B ✗ | 金额抓错、target 正则没命中 |
+| avgo/msft | acquirer/target_ticker | — | completion ✓ | PASS |
+
+**根因**：
+1. 泄漏 anchor（completion_date）导致窗口以完成日为中心；多笔交易并存时（AMZN-MGM、EW-JenaValve）模型/规则抓到旧交易
+2. 金额抽取取窗口内首个 `$X million/billion`，缺少与 target/consideration 句的绑定
+3. target 正则要求公司后缀，`Interamerican Motor Corporation` 可中但 `One Medical` 别名口径不匹配（GT 写 `1Life Healthcare, Inc. (One Medical)`）
+4. 评估对 target 只做 `gt in agent`，未做 `agent in gt`（`1Life Healthcare, Inc.` ⊂ GT）
+
+### 下一轮 P1 计划
+1. `_field_matches(target)` 双向包含 + token 别名
+2. target/cash 绑定：在含 target 的句子 ±300 字符内找 `$X (million|billion)` 与 "consideration/equity value"，优先匹配 "completed/acquired <target>" 的 8-K 2.01
+3. 交易隔离：优先完成日 ±90 天内 8-K；排除含 "previously"/"prior year" 的旧交易；同一 target 多笔时取与 completion 同期的
+4. GT 缺口：12 个事件补 announcement_date（8-K 首报日）→ clean 基准扩到 20
