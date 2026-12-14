@@ -23,25 +23,25 @@ REGISTRY = json.loads((ROOT / "data/watchlists/jglo-us-46/ir.json").read_text())
 PRICES = json.loads((ROOT / "data/model-prices.json").read_text())
 
 BLOCK_NOTES = {
-    "MCD": "corporate.mcdonalds.com / mcdonalds.com：Akamai 403；SEC 无 record date",
-    "MAR": "ir.marriott.com 连接关闭；marriott.gcs-web.com 不可达；无 Q4 目录",
-    "LOW": "corporate.lowes.com / ir.lowes.com：403 或 SPA 无正文；仅部分字段",
-    "DOV": "investors.dovercorporation.com / www.dovercorporation.com：403",
-    "AXP": "mediaroom 被 Cloudflare 拦；改用 ir.americanexpress.com（Q4）恢复",
+    "MCD": "corporate.mcdonalds.com / mcdonalds.com: Akamai 403; SEC has no record date",
+    "MAR": "ir.marriott.com connection closed; marriott.gcs-web.com unreachable; no Q4 feed",
+    "LOW": "corporate.lowes.com / ir.lowes.com: 403 or SPA shell without body; partial fields only",
+    "DOV": "investors.dovercorporation.com / www.dovercorporation.com: 403",
+    "AXP": "mediaroom blocked by Cloudflare; recovered via ir.americanexpress.com (Q4)",
 }
 CA_VALUES = {
     "EMA": {"amount_per_share": "0.74", "announcement_date": "2026-10-13",
             "record_date": "2026-10-30", "payment_date": "2026-11-13",
-            "note": "Q4 新闻稿抽取，TMX pay date 2026-11-13 交叉验证一致"},
+            "note": "Extracted from issuer Q4 press release; pay date cross-checked with TMX 2026-11-13"},
     "WCN": {"amount_per_share": "", "announcement_date": "2026-10-21",
             "record_date": "2026-11-05", "payment_date": "2026-11-19",
-            "note": "Q4 新闻稿抽取，TMX pay date 2026-11-19 交叉验证一致"},
-    "CP": {"note": "仅验证 Q4 目录可达，未抽取字段（pilot）"},
+            "note": "Extracted from issuer Q4 press release; pay date cross-checked with TMX 2026-11-19"},
+    "CP": {"note": "Q4 directory reachable; fields not extracted (pilot)"},
 }
 FIELD_LABELS = {
-    "amount_per_share": "金额/股", "record_date": "登记日", "payment_date": "支付日",
-    "new_per_old": "拆股比例", "effective_date": "生效日", "completion_date": "完成日",
-    "legal_effective_date": "法律生效日", "market_effective_date": "市场生效日",
+    "amount_per_share": "Amount / share", "record_date": "Record date", "payment_date": "Payment date",
+    "new_per_old": "Split ratio", "effective_date": "Effective date", "completion_date": "Completion date",
+    "legal_effective_date": "Legal effective date", "market_effective_date": "Market effective date",
 }
 
 
@@ -120,7 +120,7 @@ def case_evidence(db: Path, ticker: str) -> list[dict]:
             continue
         is_q4 = "ISSUER_Q4" in (cand.get("event_flags") or [])
         url = q4_url if is_q4 else _sec_index(ticker, cand.get("accession", ""))
-        channel = "发行人 IR/T3" if is_q4 else "SEC/T1"
+        channel = "Issuer IR/T3" if is_q4 else "SEC/T1"
         for sug in cand.get("field_suggestions") or []:
             field = sug.get("field")
             if not field:
@@ -222,7 +222,7 @@ def build_dividends() -> tuple[list[dict], dict]:
             "ticker": ticker, "region": "US", "ca_type": "CASH_DIVIDEND",
             "announcement_date": ann,
             "event_date": "" if "record_date" in (item.get("missing") or []) else (merged.get("record_date") or ""),
-            "event_date_label": "登记日",
+            "event_date_label": "Record date",
             "payment_date": "" if "payment_date" in (item.get("missing") or []) else (merged.get("pay_date") or ""),
             "amount": "" if "amount_per_share" in (item.get("missing") or []) else (merged.get("distribution_amount") or ""),
             "status": status, "confidence": score, "confidence_parts": parts,
@@ -273,7 +273,7 @@ def build_non_dividends() -> list[dict]:
         evidence = []
         sec_urls = [u for u in (r.get("sources") or "").split(";") if u]
         for i, u in enumerate(sec_urls):
-            evidence.append({"field": "all", "field_label": "申报原文", "value": "",
+            evidence.append({"field": "all", "field_label": "SEC filing", "value": "",
                              "quote": "", "url": u, "host": "www.sec.gov",
                              "channel": "SEC/T1", "extractor": "sec_filing"})
         date_field = next((f for f in ("effective_date", "completion_date", "legal_effective_date") if expected.get(f)), "")
@@ -281,7 +281,7 @@ def build_non_dividends() -> list[dict]:
             "id": "ca:" + r["event"],
             "ticker": r["ticker"], "region": "US", "ca_type": r["family"],
             "announcement_date": r["anchor"],
-            "event_date": expected.get(date_field, ""), "event_date_label": FIELD_LABELS.get(date_field, "事件日"),
+            "event_date": expected.get(date_field, ""), "event_date_label": FIELD_LABELS.get(date_field, "Event date"),
             "payment_date": "", "amount": expected.get("cash_consideration", "") or expected.get("new_per_old", ""),
             "status": "verified" if checks_ok else ("blocked" if present == 0 else "indicative"),
             "confidence": score, "confidence_parts": parts, "gt_match": checks_ok,
@@ -300,10 +300,10 @@ def build_canada() -> list[dict]:
         values = CA_VALUES.get(r["ticker"], {})
         evidence = [{"field": "all", "field_label": "Q4 新闻稿 feed", "value": "",
                      "quote": "", "url": f"https://{host}/feed/PressRelease.svc/GetPressReleaseList?LanguageId=1&bodyType=1",
-                     "host": host, "channel": "发行人 IR/T3", "extractor": "issuer_q4_v1"},
-                    {"field": "payment_date", "field_label": "TMX 支付日校验", "value": r.get("tmx_pay_date", ""),
+                     "host": host, "channel": "Issuer IR/T3", "extractor": "issuer_q4_v1"},
+                    {"field": "payment_date", "field_label": "TMX pay date cross-check", "value": r.get("tmx_pay_date", ""),
                      "quote": "", "url": "https://money.tmx.com/graphql", "host": "money.tmx.com",
-                     "channel": "交易所/T2", "extractor": "tmx_quote"}]
+                     "channel": "Exchange/T2", "extractor": "tmx_quote"}]
         total = 5
         present = 4 if values.get("record_date") else 1
         official = 4 if values.get("record_date") else 1
@@ -312,7 +312,7 @@ def build_canada() -> list[dict]:
             "id": "ca:" + r["ticker"], "ticker": r["ticker"], "region": "CA",
             "ca_type": "CASH_DIVIDEND",
             "announcement_date": values.get("announcement_date", ""),
-            "event_date": values.get("record_date", ""), "event_date_label": "登记日",
+            "event_date": values.get("record_date", ""), "event_date_label": "Record date",
             "payment_date": values.get("payment_date", ""),
             "amount": values.get("amount_per_share", "") or r.get("tmx_dividend", ""),
             "status": "indicative" if values.get("record_date") else "blocked",
@@ -337,11 +337,11 @@ def main() -> None:
         "confidence_rubric": {
             "total": 5,
             "parts": [
-                {"name": "完整性", "max": 2, "rule": "全部核心字段齐 2 分；缺 1 个 1 分；缺 2 个及以上 0 分"},
-                {"name": "权威性", "max": 2, "rule": "字段全部来自 SEC(申报/XBRL) 或发行人官网/Q4 新闻稿 2 分；至少一半 1 分；其余 0 分"},
-                {"name": "一致性", "max": 1, "rule": "金额与 SEC 交叉校验、登记日≤支付日、公告窗口内、GT 匹配 1 分"},
+                {"name": "Completeness", "max": 2, "rule": "All core fields present = 2; one missing = 1; two or more missing = 0"},
+                {"name": "Authority", "max": 2, "rule": "All fields from SEC filings/XBRL or issuer official site/Q4 press release = 2; at least half = 1; otherwise 0"},
+                {"name": "Consistency", "max": 1, "rule": "Amount cross-checked with SEC, record date <= payment date, inside announcement window, GT match = 1"},
             ],
-            "note": "5 分 = 五个核心字段全部来自 SEC/发行人第一方来源且交叉校验通过；wire 拷贝/搜索摘要只能当线索，不参与打分。",
+            "note": "5 = all five core fields from first-party SEC/issuer sources and cross-checked; wire copies and search snippets are navigation leads only and never scored.",
         },
     }
     (OUT / "data.json").write_text(json.dumps(payload, ensure_ascii=False, indent=1))

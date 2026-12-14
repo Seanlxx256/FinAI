@@ -33,3 +33,23 @@ cd webapp && python3 -m http.server 8899 --bind 127.0.0.1
 - 行展开：GT vs Agent 字段对照、置信度构成、逐字段证据原文与 URL、逐票运行指标
 - 人工标注：浏览器 localStorage 保存，可导出 `ca-notes.json`
 - 主题：`--red #e60000`、黑 `#111`、白，1px 细线、等宽数字
+
+## Export & email
+
+- **Export CSV** — one click downloads the currently filtered table as
+  `ca-evidence-<timestamp>.csv` (all columns incl. evidence URLs, confidence parts, missing fields, review notes).
+- **Send email** — opens a dialog; recipients, subject and message are prefilled from localStorage.
+  The server attaches the same CSV and sends it through SMTP when configured:
+
+```bash
+export CA_WEBAPP_SMTP_HOST=smtp.example.com
+export CA_WEBAPP_SMTP_PORT=587
+export CA_WEBAPP_SMTP_USER=alerts@example.com
+export CA_WEBAPP_SMTP_PASSWORD='app-password'
+export CA_WEBAPP_SMTP_FROM=alerts@example.com
+# optional: CA_WEBAPP_SMTP_SSL=1 for port 465
+python3 webapp/server.py        # http://127.0.0.1:8899/
+```
+
+Without SMTP configuration the API writes a ready-to-send `.eml` file (with the CSV attached)
+under `webapp/outbox/` and returns a download link in the dialog, so nothing leaves the machine.

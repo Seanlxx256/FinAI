@@ -1,61 +1,59 @@
 (function () {
   const D = window.APP_DATA;
-  const STATE_KEY = "finai-ca-notes-v1";
-  const NOTES = loadNotes();
-  const state = { region: "", type: "", status: "", conf: "0", channel: "", q: "", sortKey: "ticker", dir: 1, open: new Set() };
-
+  const NOTES_KEY = "finai-ca-notes-v1";
+  const EMAIL_KEY = "finai-ca-email-v1";
+  const NOTES = loadJSON(NOTES_KEY);
+  const EMAIL_PREFS = loadJSON(EMAIL_KEY);
+  const state = { region: "", type: "", status: "", conf: "0", channel: "", q: "", sortKey: "ticker", dir: 1, open: new Set(), lastFiltered: [] };
   const $ = (sel) => document.querySelector(sel);
   const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const fmtNum = (n) => Number(n).toLocaleString("en-US");
-  const fmtPct = (n, d = 1) => (Number(n) * 100).toFixed(d) + "%";
-  const fmtMoney = (n) => "$" + Number(n).toFixed(n < 1 ? 3 : 2);
-  const statusLabel = { verified: "已验证 Verified", indicative: "部分 Indicative", blocked: "阻断 Blocked" };
-  const typeLabel = { CASH_DIVIDEND: "Cash Dividend", STOCK_SPLIT: "Stock Split", MERGER: "Merger", SPIN_OFF: "Spin-off", OTHER_CORPORATE_ACTION: "Other CA" };
-  const typeCN = { CASH_DIVIDEND: "现金股息", STOCK_SPLIT: "拆股", MERGER: "并购", SPIN_OFF: "分拆", OTHER_CORPORATE_ACTION: "其他 CA" };
-  const regionLabel = { US: "美国 US", CA: "加拿大 CA" };
+  const num = (n) => Number(n).toLocaleString("en-US");
+  const pct = (n, d = 1) => (Number(n) * 100).toFixed(d) + "%";
+  const money = (n) => "$" + Number(n).toFixed(n < 1 ? 3 : 2);
+  const STATUS_LABEL = { verified: "Verified", indicative: "Indicative", blocked: "Blocked" };
+  const TYPE_LABEL = { CASH_DIVIDEND: "Cash Dividend", STOCK_SPLIT: "Stock Split", MERGER: "Merger", SPIN_OFF: "Spin-off", OTHER_CORPORATE_ACTION: "Other CA" };
+  const REGION_LABEL = { US: "United States", CA: "Canada" };
 
-  function loadNotes() { try { return JSON.parse(localStorage.getItem(STATE_KEY) || "{}"); } catch (e) { return {}; } }
-  function saveNotes() { localStorage.setItem(STATE_KEY, JSON.stringify(NOTES)); }
+  function loadJSON(key) { try { return JSON.parse(localStorage.getItem(key) || "{}"); } catch (e) { return {}; } }
+  function saveJSON(key, value) { localStorage.setItem(key, JSON.stringify(value)); }
 
   const S = D.summary;
   const rows = D.rows;
 
-  /* ---------- KPI + hero ---------- */
-  document.getElementById("run-meta").textContent = "数据生成：" + new Date().toLocaleString("zh-CN", { hour12: false });
-  document.getElementById("hero-total").textContent = fmtNum(rows.length);
-  document.getElementById("hero-pass").textContent = S.pass + "/" + S.benchmark_cases;
+  /* ---------- meta / KPIs ---------- */
+  $("#run-meta").textContent = "Data generated: " + new Date().toLocaleString("en-US", { hour12: false });
+  $("#hero-total").textContent = num(rows.length);
+  $("#hero-pass").textContent = S.pass + "/" + S.benchmark_cases;
   const kpis = [
-    ["事件覆盖率", fmtNum(rows.length), "全部记录（含非股息/加拿大试点）"],
-    ["股息基准通过率", fmtPct(S.pass / S.benchmark_cases), S.pass + " / " + S.benchmark_cases + " 全部核心字段一致"],
-    ["平均置信度", S.avg_confidence + " / 5", "满分 = 全部字段来自 SEC / 发行人官方"],
-    ["平均耗时 / 票", S.avg_duration_s + "s", "墙钟时长（40 题权威跑）"],
-    ["平均模型调用", S.avg_calls + " 次", "共 " + fmtNum(S.total_calls) + " 次调用"],
-    ["总成本（估算）", fmtMoney(S.total_cost_usd), fmtNum(S.total_tokens) + " tokens · 均价目表"],
+    ["Event coverage", num(rows.length), "All records incl. non-dividend and Canada pilot"],
+    ["Dividend benchmark pass", pct(S.pass / S.benchmark_cases), S.pass + " / " + S.benchmark_cases + " with all core fields identical"],
+    ["Avg confidence", S.avg_confidence + " / 5", "5 = every field from SEC or issuer official source"],
+    ["Avg time / case", S.avg_duration_s + "s", "Wall clock, 40-case authoritative run"],
+    ["Avg model calls", S.avg_calls, "Total " + num(S.total_calls) + " calls"],
+    ["Total cost (est.)", money(S.total_cost_usd), num(S.total_tokens) + " tokens · model price table"],
   ];
-  document.getElementById("kpis").innerHTML = kpis.map(([label, value, sub]) =>
-    `<div class="kpi"><b>${esc(value)}</b><span>${esc(label)}</span><span style="text-transform:none;letter-spacing:0;color:#6b6b6b">${esc(sub)}</span></div>`).join("");
+  $("#kpis").innerHTML = kpis.map(([label, value, sub]) =>
+    `<div class="kpi"><b>${esc(value)}</b><span>${esc(label)}</span><span class="kpi-sub">${esc(sub)}</span></div>`).join("");
 
   /* ---------- distributions ---------- */
+  function countBy(key) { return rows.reduce((m, r) => (m[r[key]] = (m[r[key]] || 0) + 1, m), {}); }
   function bars(el, counts, total, redFirst) {
     const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
     el.innerHTML = entries.map(([k, v], i) => {
-      const label = k === "verified" ? "已验证" : k === "indicative" ? "部分" : k === "blocked" ? "阻断" : (typeCN[k] || regionLabel[k] || k);
-      return `<div class="bar ${(redFirst && i === 0) || k === "blocked" ? "red" : ""}">
-        <span>${esc(label)}</span><div class="track"><div class="fill" style="width:${Math.max(2, (v / total) * 100)}%"></div></div><span class="num">${v}</span></div>`;
+      const label = STATUS_LABEL[k] || TYPE_LABEL[k] || REGION_LABEL[k] || k;
+      const red = (redFirst && i === 0) || k === "blocked";
+      return `<div class="bar ${red ? "red" : ""}"><span>${esc(label)}</span>
+        <div class="track"><div class="fill" style="width:${Math.max(2, (v / total) * 100)}%"></div></div>
+        <span class="num">${v}</span></div>`;
     }).join("");
   }
-  const count = (key) => rows.reduce((m, r) => (m[r[key]] = (m[r[key]] || 0) + 1, m), {});
-  bars($("#dist-status"), count("status"), rows.length, true);
-  bars($("#dist-type"), count("ca_type"), rows.length, false);
-  bars($("#dist-region"), count("region"), rows.length, false);
+  bars($("#dist-status"), countBy("status"), rows.length, true);
+  bars($("#dist-type"), countBy("ca_type"), rows.length, false);
+  bars($("#dist-region"), countBy("region"), rows.length, false);
+  [...new Set(rows.map(r => r.ca_type))].forEach(t => $("#f-type").insertAdjacentHTML("beforeend", `<option value="${t}">${esc(TYPE_LABEL[t] || t)}</option>`));
+  [...new Set(rows.map(r => r.region))].forEach(t => $("#f-region").insertAdjacentHTML("beforeend", `<option value="${t}">${esc(REGION_LABEL[t] || t)}</option>`));
 
-  /* ---------- filter options ---------- */
-  const types = [...new Set(rows.map(r => r.ca_type))];
-  const regions = [...new Set(rows.map(r => r.region))];
-  types.forEach(t => $("#f-type").insertAdjacentHTML("beforeend", `<option value="${t}">${esc(typeLabel[t] || t)}</option>`));
-  regions.forEach(t => $("#f-region").insertAdjacentHTML("beforeend", `<option value="${t}">${esc(regionLabel[t] || t)}</option>`));
-
-  /* ---------- filter + sort ---------- */
+  /* ---------- filtering / sorting ---------- */
   function filtered() {
     const q = state.q.trim().toLowerCase();
     return rows.filter(r => {
@@ -78,57 +76,50 @@
     });
   }
 
+  /* ---------- cells ---------- */
   function confCell(r) {
-    const v = r.confidence;
-    const dots = Array.from({ length: 5 }, (_, i) => `<i class="dot ${i < v ? "on" : ""}"></i>`).join("");
     const parts = r.confidence_parts || {};
-    const tip = `完整性 ${parts.completeness ?? "-"}/2 · 权威性 ${parts.authority ?? "-"}/2 · 一致性 ${parts.verification ?? "-"}/1`;
-    return `<span class="conf ${v <= 2 ? "low" : ""}" title="${esc(tip)}"><span class="dots">${dots}</span><b>${v}</b></span>`;
+    const tip = `Completeness ${parts.completeness ?? "-"}/2 · Authority ${parts.authority ?? "-"}/2 · Consistency ${parts.verification ?? "-"}/1`;
+    const dots = Array.from({ length: 5 }, (_, i) => `<i class="dot ${i < r.confidence ? "on" : ""}"></i>`).join("");
+    return `<span class="conf ${r.confidence <= 2 ? "low" : ""}" title="${esc(tip)}"><span class="dots">${dots}</span><b>${r.confidence}</b></span>`;
   }
-
-  function evidenceCell(r, max = 2) {
-    const uniq = [...new Map(r.evidence.map(e => [e.url, e])).values()];
-    if (!uniq.length) return `<span class="muted">无第一方证据${r.note_default ? "" : ""}</span>`;
-    const items = uniq.slice(0, max).map(e => {
-      const label = e.channel.includes("SEC") ? "SEC" : e.channel.includes("IR") ? "官方 IR" : e.channel.includes("交易所") ? "交易所" : "链接";
-      const path = e.url.replace(/^https?:\/\//, "").slice(0, 48);
-      return `<a href="${esc(e.url)}" target="_blank" rel="noopener">${label} · ${esc(path)}</a>`;
-    }).join("");
-    const more = uniq.length > max ? `<span class="ev-more" data-more="${r.id}">+${uniq.length - max} 条</span>` : "";
-    return `<div class="ev-links">${items}${more}</div>`;
-  }
-
-  function chipRow(r) {
+  function sourceChips(r) {
     const set = new Set(r.evidence.map(e => e.channel));
     if (!set.size) return `<span class="chip t2">blocked</span>`;
-    return [...set].map(c => `<span class="chip ${c.includes("SEC") ? "sec" : c.includes("IR") ? "ir" : "t2"}">${esc(c.replace("/", " "))}</span>`).join("");
+    return [...set].map(c => `<span class="chip ${c.includes("SEC") ? "sec" : c.includes("IR") ? "ir" : "t2"}">${esc(c)}</span>`).join("");
   }
-
+  function evidenceCell(r, max = 2) {
+    const uniq = [...new Map(r.evidence.map(e => [e.url, e])).values()];
+    if (!uniq.length) return `<span class="muted">No first-party evidence</span>`;
+    const items = uniq.slice(0, max).map(e => {
+      const label = e.channel.includes("SEC") ? "SEC" : e.channel.includes("IR") ? "Issuer IR" : e.channel.includes("Exchange") ? "Exchange" : "Link";
+      return `<a href="${esc(e.url)}" target="_blank" rel="noopener">${label} · ${esc(e.url.replace(/^https?:\/\//, "").slice(0, 46))}</a>`;
+    }).join("");
+    const more = uniq.length > max ? `<span class="ev-more" data-more="${r.id}">+${uniq.length - max} more</span>` : "";
+    return `<div class="ev-links">${items}${more}</div>`;
+  }
   function gtCell(r) {
     if (r.gt_match === true) return `<span class="gt yes">✓</span>`;
     if (r.gt_match === false) return `<span class="gt no">✗</span>`;
     return `<span class="muted">—</span>`;
   }
-
   function mainRow(r) {
     const note = NOTES[r.id] || "";
-    const dateSub = r.event_date_label ? `<span class="event-sub">${esc(r.event_date_label)}</span>` : "";
     return `<tr data-id="${esc(r.id)}">
       <td class="ticker">${esc(r.ticker)}</td>
-      <td>${esc(regionLabel[r.region] || r.region)}</td>
-      <td>${esc(typeLabel[r.ca_type] || r.ca_type)}<span class="event-sub">${esc(typeCN[r.ca_type] || "")}</span></td>
-      <td>${r.event_date ? esc(r.event_date) : "—"}${dateSub}</td>
-      <td class="num">${r.amount ? esc(r.amount) : "—"}${r.gt_match === false && r.gt && r.gt.amount_per_share ? `<span class="event-sub bad">GT ${esc(r.gt.amount_per_share)}</span>` : ""}${r.payment_date ? `<span class="event-sub">支付 ${esc(r.payment_date)}</span>` : ""}</td>
-      <td><span class="badge ${r.status}">${esc(statusLabel[r.status] || r.status)}</span></td>
+      <td>${esc(REGION_LABEL[r.region] || r.region)}</td>
+      <td>${esc(TYPE_LABEL[r.ca_type] || r.ca_type)}</td>
+      <td>${r.event_date ? esc(r.event_date) : "—"}<span class="event-sub">${esc(r.event_date_label || "")}</span></td>
+      <td class="num">${r.amount ? esc(r.amount) : "—"}${r.gt_match === false && r.gt && r.gt.amount_per_share ? `<span class="event-sub bad">GT ${esc(r.gt.amount_per_share)}</span>` : ""}${r.payment_date ? `<span class="event-sub">Pay ${esc(r.payment_date)}</span>` : ""}</td>
+      <td><span class="badge ${r.status}">${esc(STATUS_LABEL[r.status] || r.status)}</span></td>
       <td>${confCell(r)}</td>
-      <td><div class="chips">${chipRow(r)}</div></td>
+      <td><div class="chips">${sourceChips(r)}</div></td>
       <td>${evidenceCell(r)}</td>
       <td>${gtCell(r)}</td>
-      <td class="note-cell"><input data-note="${esc(r.id)}" placeholder="添加标注…" value="${esc(note)}" class="${note ? "has-note" : ""}"></td>
-      <td><button class="expand" data-toggle="${esc(r.id)}" aria-label="展开详情">${state.open.has(r.id) ? "−" : "+"}</button></td>
+      <td class="note-cell"><input data-note="${esc(r.id)}" placeholder="Add note…" value="${esc(note)}" class="${note ? "has-note" : ""}"></td>
+      <td><button class="expand" data-toggle="${esc(r.id)}" aria-label="Toggle details">${state.open.has(r.id) ? "−" : "+"}</button></td>
     </tr>`;
   }
-
   function detailRow(r) {
     const fields = ["amount_per_share", "record_date", "payment_date", "new_per_old", "effective_date", "completion_date", "legal_effective_date", "market_effective_date"];
     const gt = r.gt || {}, agent = r.agent || {};
@@ -141,45 +132,133 @@
     const evItems = uniq.slice(0, 8).map(e => `<li>
         <div class="meta">${esc(e.field_label)} · ${esc(e.channel)}${e.extractor ? " · " + esc(e.extractor) : ""}</div>
         ${e.value ? `<div class="q"><b>${esc(e.value)}</b>${e.quote ? " — " + esc(e.quote) : ""}</div>` : ""}
-        <a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.url.slice(0, 110))}</a>
-      </li>`).join("") || `<li class="muted">没有第一方证据：${esc(r.note_default || "来源不可达")}</li>`;
+        <a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.url.slice(0, 110))}</a></li>`).join("") ||
+      `<li class="muted">No first-party evidence: ${esc(r.note_default || "source unreachable")}</li>`;
     const m = r.metrics || {};
     const metrics = m.calls ? `<div class="metric-grid">
-        <div><b>${fmtNum(m.calls)}</b><span>模型调用</span></div>
-        <div><b>${fmtNum((m.input_tokens || 0) + (m.output_tokens || 0))}</b><span>tokens</span></div>
-        <div><b>${fmtMoney(m.cost_usd || 0)}</b><span>估算成本</span></div>
-        <div><b>${m.duration_s || 0}s</b><span>墙钟耗时</span></div>
-        <div><b>${((m.model_latency_ms || 0) / 1000).toFixed(1)}s</b><span>模型延迟</span></div>
-        <div><b>${m.web_search_calls || 0}</b><span>web search</span></div>
-      </div>` : `<div class="metric-grid"><div><b>—</b><span>未记录逐票指标</span></div></div>`;
+        <div><b>${num(m.calls)}</b><span>Model calls</span></div>
+        <div><b>${num((m.input_tokens || 0) + (m.output_tokens || 0))}</b><span>Tokens</span></div>
+        <div><b>${money(m.cost_usd || 0)}</b><span>Est. cost</span></div>
+        <div><b>${m.duration_s || 0}s</b><span>Wall clock</span></div>
+        <div><b>${((m.model_latency_ms || 0) / 1000).toFixed(1)}s</b><span>Model latency</span></div>
+        <div><b>${m.web_search_calls || 0}</b><span>Web searches</span></div></div>` : `<div class="metric-grid"><div><b>—</b><span>Per-case metrics not recorded</span></div></div>`;
     const parts = r.confidence_parts || {};
     return `<tr class="detail-row" data-detail="${esc(r.id)}"><td colspan="12"><div class="detail">
       <div>
-        <h4>字段对照 · GT vs Agent</h4>
-        <table class="mini"><thead><tr><th>字段</th><th>GT</th><th>Agent</th></tr></thead><tbody>${fieldRows || `<tr><td colspan="3" class="muted">无字段对照</td></tr>`}</tbody></table>
-        <h4 style="margin-top:18px">置信度构成</h4>
+        <h4>Field comparison · GT vs Agent</h4>
+        <table class="mini"><thead><tr><th>Field</th><th>GT</th><th>Agent</th></tr></thead><tbody>${fieldRows || `<tr><td colspan="3" class="muted">No field comparison</td></tr>`}</tbody></table>
+        <h4 class="spaced">Confidence breakdown</h4>
         <table class="mini"><tbody>
-          <tr><td>完整性</td><td>${parts.completeness ?? "—"} / 2</td></tr>
-          <tr><td>权威性</td><td>${parts.authority ?? "—"} / 2</td></tr>
-          <tr><td>一致性</td><td>${parts.verification ?? "—"} / 1</td></tr>
+          <tr><td>Completeness</td><td>${parts.completeness ?? "—"} / 2</td></tr>
+          <tr><td>Authority</td><td>${parts.authority ?? "—"} / 2</td></tr>
+          <tr><td>Consistency</td><td>${parts.verification ?? "—"} / 1</td></tr>
         </tbody></table>
-        ${r.note_default ? `<div class="trigger-note">渠道说明：${esc(r.note_default)}</div>` : ""}
+        ${r.note_default ? `<div class="trigger-note">Channel note: ${esc(r.note_default)}</div>` : ""}
         ${metrics}
       </div>
       <div>
-        <h4>证据原文 / URL</h4>
+        <h4>Evidence text / URLs</h4>
         <ul class="evidence-list">${evItems}</ul>
       </div>
     </div></td></tr>`;
   }
-
   function render() {
     const data = filtered();
-    $("#row-count").textContent = "显示 " + data.length + " / " + rows.length;
+    state.lastFiltered = data;
+    $("#row-count").textContent = "Showing " + data.length + " / " + rows.length;
     $("#empty").hidden = data.length > 0;
-    const html = data.map(r => mainRow(r) + (state.open.has(r.id) ? detailRow(r) : "")).join("");
-    $("#tbody").innerHTML = html;
+    $("#tbody").innerHTML = data.map(r => mainRow(r) + (state.open.has(r.id) ? detailRow(r) : "")).join("");
   }
+
+  /* ---------- CSV ---------- */
+  function csvFor(list) {
+    const headers = ["Ticker", "Region", "CA Type", "Announcement Date", "Event Date", "Event Date Label",
+      "Amount / Ratio", "Payment Date", "Status", "Confidence", "Confidence Parts", "Sources",
+      "Evidence URLs", "GT Match", "Missing Fields", "Review Note"];
+    const escCsv = (v) => {
+      const s = String(v == null ? "" : v);
+      return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    };
+    const lines = [headers.join(",")];
+    list.forEach(r => {
+      const parts = r.confidence_parts || {};
+      lines.push([
+        r.ticker, REGION_LABEL[r.region] || r.region, TYPE_LABEL[r.ca_type] || r.ca_type,
+        r.announcement_date || "", r.event_date || "", r.event_date_label || "",
+        r.amount || "", r.payment_date || "", STATUS_LABEL[r.status] || r.status, r.confidence,
+        `C${parts.completeness ?? "-"}/A${parts.authority ?? "-"}/V${parts.verification ?? "-"}`,
+        [...new Set(r.evidence.map(e => e.channel))].join("; "),
+        r.evidence.map(e => e.url).filter((u, i, a) => u && a.indexOf(u) === i).join("; "),
+        r.gt_match === true ? "match" : r.gt_match === false ? "mismatch" : "no GT",
+        (r.missing || []).join("; "), NOTES[r.id] || "",
+      ].map(escCsv).join(","));
+    });
+    return lines.join("\n");
+  }
+  function download(filename, text, type) {
+    const blob = new Blob([text], { type: type || "text/plain;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+  function stamp() {
+    const d = new Date();
+    const p = (n) => String(n).padStart(2, "0");
+    return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`;
+  }
+  $("#export-csv").addEventListener("click", () => {
+    const data = state.lastFiltered.length ? state.lastFiltered : filtered();
+    download(`ca-evidence-${stamp()}.csv`, csvFor(data), "text/csv;charset=utf-8");
+  });
+
+  /* ---------- email ---------- */
+  const dialog = $("#email-dialog");
+  function openEmail() {
+    const list = state.lastFiltered;
+    $("#email-summary").textContent = list.length + " rows will be attached as CSV (currently filtered view).";
+    $("#email-to").value = EMAIL_PREFS.to || "";
+    $("#email-subject").value = EMAIL_PREFS.subject || `CA Evidence export — ${new Date().toISOString().slice(0, 10)}`;
+    $("#email-body").value = EMAIL_PREFS.body || "Attached is the corporate actions evidence table (CSV).\n\nGenerated by FinAI CA Evidence.";
+    $("#email-status").textContent = "";
+    $("#email-status").className = "muted";
+    dialog.showModal();
+  }
+  $("#open-email").addEventListener("click", openEmail);
+  $("#email-cancel").addEventListener("click", () => dialog.close());
+  $("#email-form").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const to = $("#email-to").value.split(/[,;\s]+/).filter(Boolean);
+    const invalid = to.filter(x => !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x));
+    const status = $("#email-status");
+    if (!to.length || invalid.length) { status.textContent = "Please enter valid recipient email addresses."; status.className = "muted error"; return; }
+    const scope = document.querySelector('input[name="scope"]:checked').value;
+    const list = scope === "all" ? rows : (state.lastFiltered.length ? state.lastFiltered : filtered());
+    const filename = `ca-evidence-${stamp()}.csv`;
+    const csv = csvFor(list);
+    const payload = { to, subject: $("#email-subject").value || "CA Evidence export", message: $("#email-body").value, csv, filename, rows: list.length };
+    localStorage.setItem(EMAIL_KEY, JSON.stringify({ to: $("#email-to").value, subject: $("#email-subject").value, body: $("#email-body").value }));
+    $("#email-send").disabled = true;
+    status.textContent = "Sending…"; status.className = "muted";
+    try {
+      const res = await fetch("/api/email", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "send failed");
+      if (data.mode === "smtp") {
+        status.textContent = `Sent to ${to.join(", ")} (${list.length} rows, ${filename}).`;
+        status.className = "ok";
+      } else {
+        status.innerHTML = `SMTP is not configured on this server, so an .eml file was generated: <a href="${esc(data.download)}" download>${esc(data.filename || filename)}</a> — open it in your mail client to send.`;
+        status.className = "ok";
+      }
+    } catch (err) {
+      status.textContent = "Error: " + (err.message || err);
+      status.className = "error";
+    } finally {
+      $("#email-send").disabled = false;
+    }
+  });
 
   /* ---------- events ---------- */
   ["region", "type", "status", "conf", "channel"].forEach(key => {
@@ -194,10 +273,6 @@
   document.querySelectorAll("thead th[data-sort]").forEach(th => th.addEventListener("click", () => {
     const k = th.dataset.sort; state.dir = state.sortKey === k ? -state.dir : 1; state.sortKey = k; render();
   }));
-  document.getElementById("export-notes").addEventListener("click", () => {
-    const blob = new Blob([JSON.stringify({ exported_at: new Date().toISOString(), notes: NOTES }, null, 2)], { type: "application/json" });
-    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "ca-notes.json"; a.click(); URL.revokeObjectURL(a.href);
-  });
   document.addEventListener("click", (ev) => {
     const t = ev.target.closest("[data-toggle]");
     if (t) { const id = t.dataset.toggle; state.open.has(id) ? state.open.delete(id) : state.open.add(id); render(); return; }
@@ -207,9 +282,10 @@
   document.addEventListener("input", (ev) => {
     const t = ev.target.closest("[data-note]");
     if (!t) return;
-    const id = t.dataset.note; const val = t.value;
+    const id = t.dataset.note, val = t.value;
     if (val.trim()) NOTES[id] = val; else delete NOTES[id];
-    saveNotes(); t.classList.toggle("has-note", !!val.trim());
+    saveJSON(NOTES_KEY, NOTES);
+    t.classList.toggle("has-note", !!val.trim());
   });
 
   render();

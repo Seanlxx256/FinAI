@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,7 +17,7 @@
     </div>
     <div class="topbar-meta">
       <span id="run-meta">loading…</span>
-      <a class="source-badge" href="#method">来源政策 T1 / T2 / T3</a>
+      <a class="source-badge" href="#method">Source policy T1 / T2 / T3</a>
     </div>
   </div>
 </header>
@@ -26,40 +26,41 @@
   <section class="hero">
     <div>
       <p class="eyebrow">POINT-IN-TIME · FIRST-PARTY EVIDENCE</p>
-      <h1>公司行动证据工作台</h1>
-      <p class="lede">每个字段都可回溯到 SEC 申报或发行人官方页面；第三方线索只作为导航，不进入证据链。</p>
+      <h1>Corporate Actions Evidence</h1>
+      <p class="lede">Every field traces back to an SEC filing or an issuer's official page. Third-party leads are navigation only and never enter the evidence chain.</p>
     </div>
     <div class="hero-side">
-      <div class="hero-stat"><span id="hero-total">—</span><small>事件记录</small></div>
-      <div class="hero-stat red"><span id="hero-pass">—</span><small>股息基准通过</small></div>
+      <div class="hero-stat"><span id="hero-total">—</span><small>EVENTS</small></div>
+      <div class="hero-stat red"><span id="hero-pass">—</span><small>DIVIDEND BENCHMARK PASS</small></div>
     </div>
   </section>
 
   <section class="kpis" id="kpis"></section>
 
   <section class="overview">
-    <div class="overview-block"><h3>状态分布</h3><div id="dist-status" class="bars"></div></div>
-    <div class="overview-block"><h3>CA 类型</h3><div id="dist-type" class="bars"></div></div>
-    <div class="overview-block"><h3>地区</h3><div id="dist-region" class="bars"></div></div>
+    <div class="overview-block"><h3>Status distribution</h3><div id="dist-status" class="bars"></div></div>
+    <div class="overview-block"><h3>CA type</h3><div id="dist-type" class="bars"></div></div>
+    <div class="overview-block"><h3>Region</h3><div id="dist-region" class="bars"></div></div>
   </section>
 
   <section class="toolbar" aria-label="filters">
     <div class="filters">
-      <label>地区<select id="f-region"><option value="">全部</option></select></label>
-      <label>CA 类型<select id="f-type"><option value="">全部</option></select></label>
-      <label>状态<select id="f-status"><option value="">全部</option>
-        <option value="verified">已验证</option><option value="indicative">部分</option><option value="blocked">阻断</option></select></label>
-      <label>最低置信度<select id="f-conf"><option value="0">全部</option>
+      <label>Region<select id="f-region"><option value="">All</option></select></label>
+      <label>CA type<select id="f-type"><option value="">All</option></select></label>
+      <label>Status<select id="f-status"><option value="">All</option>
+        <option value="verified">Verified</option><option value="indicative">Indicative</option><option value="blocked">Blocked</option></select></label>
+      <label>Min confidence<select id="f-conf"><option value="0">All</option>
         <option value="3">≥ 3</option><option value="4">≥ 4</option><option value="5">= 5</option></select></label>
-      <label>证据来源<select id="f-channel"><option value="">全部</option>
-        <option value="SEC/T1">SEC / T1</option><option value="发行人 IR/T3">发行人 IR / T3</option>
-        <option value="交易所/T2">交易所 / T2</option><option value="none">无证据（阻断）</option></select></label>
-      <label class="search">搜索<input id="f-q" type="search" placeholder="ticker / 事件 / 备注"></label>
-      <button id="reset" class="btn ghost">重置</button>
+      <label>Evidence source<select id="f-channel"><option value="">All</option>
+        <option value="SEC/T1">SEC / T1</option><option value="Issuer IR/T3">Issuer IR / T3</option>
+        <option value="Exchange/T2">Exchange / T2</option><option value="none">No evidence (blocked)</option></select></label>
+      <label class="search">Search<input id="f-q" type="search" placeholder="ticker / event / note"></label>
+      <button id="reset" class="btn ghost">Reset</button>
     </div>
     <div class="toolbar-side">
       <span id="row-count" class="muted">—</span>
-      <button id="export-notes" class="btn">导出标注</button>
+      <button id="export-csv" class="btn">Export CSV</button>
+      <button id="open-email" class="btn">Send email</button>
     </div>
   </section>
 
@@ -68,57 +69,76 @@
       <thead>
         <tr>
           <th data-sort="ticker">Ticker</th>
-          <th data-sort="region">地区</th>
-          <th data-sort="ca_type">CA 类型</th>
-          <th data-sort="event_date">事件日</th>
-          <th class="num">金额 / 比例</th>
-          <th data-sort="status">状态</th>
-          <th data-sort="confidence">置信度</th>
-          <th>证据来源</th>
+          <th data-sort="region">Region</th>
+          <th data-sort="ca_type">CA type</th>
+          <th data-sort="event_date">Event date</th>
+          <th class="num">Amount / ratio</th>
+          <th data-sort="status">Status</th>
+          <th data-sort="confidence">Confidence</th>
+          <th>Sources</th>
           <th>Evidence URL</th>
           <th>GT</th>
-          <th class="num">耗时</th>
-          <th class="num">成本</th>
-          <th>人工标注</th>
+          <th>Review note</th>
           <th></th>
         </tr>
       </thead>
       <tbody id="tbody"></tbody>
     </table>
-    <div id="empty" class="empty" hidden>没有匹配的行，请调整筛选条件。</div>
+    <div id="empty" class="empty" hidden>No rows match the current filters.</div>
   </section>
 
   <section class="method" id="method">
-    <h2>方法与口径</h2>
+    <h2>Method &amp; definitions</h2>
     <div class="method-grid">
       <div>
-        <h3>置信度打分（满分 5）</h3>
+        <h3>Confidence score (0–5)</h3>
         <ul id="rubric"></ul>
         <p class="muted" id="rubric-note"></p>
       </div>
       <div>
-        <h3>来源层级</h3>
+        <h3>Source tiers</h3>
         <ul class="sources">
-          <li><b>T1 监管</b> · SEC EDGAR（8-K / 10-Q / 10-K / XBRL）</li>
-          <li><b>T2 交易所</b> · NYSE / TMX（当前期校验，不用于历史回填）</li>
-          <li><b>T3 发行人 IR</b> · 官方 newsroom / Q4 新闻稿正文</li>
-          <li class="muted">第三方线索（wire / 搜索摘要）仅用于发现官网入口，不进入证据链</li>
+          <li><b>T1 Regulator</b> · SEC EDGAR (8-K / 10-Q / 10-K / XBRL)</li>
+          <li><b>T2 Exchange</b> · NYSE / TMX (current-period checks; not used for historical backfill)</li>
+          <li><b>T3 Issuer IR</b> · official newsroom / Q4 press release body</li>
+          <li class="muted">Third-party leads (wire copies, search snippets) locate official pages only; they never become evidence.</li>
         </ul>
       </div>
       <div>
-        <h3>指标说明</h3>
+        <h3>Metric definitions</h3>
         <ul class="sources">
-          <li><b>耗时</b> · 单个事件跑批墙钟时长（秒）</li>
-          <li><b>成本</b> · 按模型价目表估算（input/output token × 单价）</li>
-          <li><b>GT</b> · 与 ground truth 对比：✓ 全字段一致 / ✗ 有差异 / — 无 GT（试点）</li>
-          <li><b>标注</b> · 保存在浏览器 localStorage，可导出 JSON</li>
+          <li><b>Time</b> · wall-clock duration per case (seconds)</li>
+          <li><b>Cost</b> · estimated from model price table (input/output tokens × rates)</li>
+          <li><b>GT</b> · ground-truth comparison: ✓ all fields match / ✗ mismatch / — no GT (pilot)</li>
+          <li><b>Note</b> · saved in browser localStorage and included in the CSV export</li>
         </ul>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="footer"><div class="wrap">FinAI · CA Evidence · 数据来自权威跑数文件，可用 <code>python3 webapp/build_data.py</code> 重新生成</div></footer>
+<footer class="footer"><div class="wrap">FinAI · CA Evidence · generated from authoritative run files by <code>python3 webapp/build_data.py</code></div></footer>
+
+<dialog id="email-dialog">
+  <form method="dialog" id="email-form">
+    <h2>Send evidence table by email</h2>
+    <p class="muted" id="email-summary">—</p>
+    <label>Recipients <input id="email-to" type="text" placeholder="a@company.com, b@company.com" autocomplete="off" required></label>
+    <label>Subject <input id="email-subject" type="text"></label>
+    <label>Message <textarea id="email-body" rows="3"></textarea></label>
+    <fieldset>
+      <legend>Rows to send</legend>
+      <label class="inline"><input type="radio" name="scope" value="filtered" checked> Currently filtered rows</label>
+      <label class="inline"><input type="radio" name="scope" value="all"> All rows</label>
+    </fieldset>
+    <p class="muted" id="email-status"></p>
+    <div class="dialog-actions">
+      <button type="button" id="email-cancel" class="btn ghost">Cancel</button>
+      <button type="submit" id="email-send" class="btn">Send</button>
+    </div>
+  </form>
+</dialog>
+
 <script src="data.js"></script>
 <script src="app.js"></script>
 </body>
