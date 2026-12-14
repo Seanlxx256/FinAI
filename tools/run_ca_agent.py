@@ -95,6 +95,9 @@ def main() -> None:
     for ev in events:
         ticker = ev["security_id"].split(":")[1]
         anchor = ev["dates"].get("announcement_date") or ev["dates"].get("completion_date") or ev["dates"].get("effective_date")
+        if not anchor:
+            print(json.dumps({"event": ev["id"], "family": ev["family"], "skipped": "no_anchor_date"}))
+            continue
         started = time.monotonic()
         base.STATS.update(requests=0, bytes=0, failures=0)
         day = base.dt.date.fromisoformat(anchor)
