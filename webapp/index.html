@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinAI · Corporate Actions Evidence</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand">
+      <span class="brand-mark"></span>
+      <span class="brand-name">FinAI</span>
+      <span class="brand-divider"></span>
+      <span class="brand-sub">Corporate Actions Evidence</span>
+    </div>
+    <div class="topbar-meta">
+      <span id="run-meta">loading…</span>
+      <a class="source-badge" href="#method">来源政策 T1 / T2 / T3</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">POINT-IN-TIME · FIRST-PARTY EVIDENCE</p>
+      <h1>公司行动证据工作台</h1>
+      <p class="lede">每个字段都可回溯到 SEC 申报或发行人官方页面；第三方线索只作为导航，不进入证据链。</p>
+    </div>
+    <div class="hero-side">
+      <div class="hero-stat"><span id="hero-total">—</span><small>事件记录</small></div>
+      <div class="hero-stat red"><span id="hero-pass">—</span><small>股息基准通过</small></div>
+    </div>
+  </section>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="overview">
+    <div class="overview-block"><h3>状态分布</h3><div id="dist-status" class="bars"></div></div>
+    <div class="overview-block"><h3>CA 类型</h3><div id="dist-type" class="bars"></div></div>
+    <div class="overview-block"><h3>地区</h3><div id="dist-region" class="bars"></div></div>
+  </section>
+
+  <section class="toolbar" aria-label="filters">
+    <div class="filters">
+      <label>地区<select id="f-region"><option value="">全部</option></select></label>
+      <label>CA 类型<select id="f-type"><option value="">全部</option></select></label>
+      <label>状态<select id="f-status"><option value="">全部</option>
+        <option value="verified">已验证</option><option value="indicative">部分</option><option value="blocked">阻断</option></select></label>
+      <label>最低置信度<select id="f-conf"><option value="0">全部</option>
+        <option value="3">≥ 3</option><option value="4">≥ 4</option><option value="5">= 5</option></select></label>
+      <label>证据来源<select id="f-channel"><option value="">全部</option>
+        <option value="SEC/T1">SEC / T1</option><option value="发行人 IR/T3">发行人 IR / T3</option>
+        <option value="交易所/T2">交易所 / T2</option><option value="none">无证据（阻断）</option></select></label>
+      <label class="search">搜索<input id="f-q" type="search" placeholder="ticker / 事件 / 备注"></label>
+      <button id="reset" class="btn ghost">重置</button>
+    </div>
+    <div class="toolbar-side">
+      <span id="row-count" class="muted">—</span>
+      <button id="export-notes" class="btn">导出标注</button>
+    </div>
+  </section>
+
+  <section class="table-wrap">
+    <table id="ca-table">
+      <thead>
+        <tr>
+          <th data-sort="ticker">Ticker</th>
+          <th data-sort="region">地区</th>
+          <th data-sort="ca_type">CA 类型</th>
+          <th data-sort="event_date">事件日</th>
+          <th class="num">金额 / 比例</th>
+          <th data-sort="status">状态</th>
+          <th data-sort="confidence">置信度</th>
+          <th>证据来源</th>
+          <th>Evidence URL</th>
+          <th>GT</th>
+          <th class="num">耗时</th>
+          <th class="num">成本</th>
+          <th>人工标注</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <div id="empty" class="empty" hidden>没有匹配的行，请调整筛选条件。</div>
+  </section>
+
+  <section class="method" id="method">
+    <h2>方法与口径</h2>
+    <div class="method-grid">
+      <div>
+        <h3>置信度打分（满分 5）</h3>
+        <ul id="rubric"></ul>
+        <p class="muted" id="rubric-note"></p>
+      </div>
+      <div>
+        <h3>来源层级</h3>
+        <ul class="sources">
+          <li><b>T1 监管</b> · SEC EDGAR（8-K / 10-Q / 10-K / XBRL）</li>
+          <li><b>T2 交易所</b> · NYSE / TMX（当前期校验，不用于历史回填）</li>
+          <li><b>T3 发行人 IR</b> · 官方 newsroom / Q4 新闻稿正文</li>
+          <li class="muted">第三方线索（wire / 搜索摘要）仅用于发现官网入口，不进入证据链</li>
+        </ul>
+      </div>
+      <div>
+        <h3>指标说明</h3>
+        <ul class="sources">
+          <li><b>耗时</b> · 单个事件跑批墙钟时长（秒）</li>
+          <li><b>成本</b> · 按模型价目表估算（input/output token × 单价）</li>
+          <li><b>GT</b> · 与 ground truth 对比：✓ 全字段一致 / ✗ 有差异 / — 无 GT（试点）</li>
+          <li><b>标注</b> · 保存在浏览器 localStorage，可导出 JSON</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer"><div class="wrap">FinAI · CA Evidence · 数据来自权威跑数文件，可用 <code>python3 webapp/build_data.py</code> 重新生成</div></footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

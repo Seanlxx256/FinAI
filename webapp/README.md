@@ -1,0 +1,35 @@
+# CA Evidence Webapp
+
+静态单页应用：公司行动证据工作台（红 / 黑 / 白，UBS 风格，白色为主）。
+
+## 数据来源（均可复现）
+
+| 数据 | 来源 |
+|---|---|
+| 40 笔股息权威跑 | `/tmp/full40final`（results.json + events.sqlite + model-budget.sqlite）|
+| 证据 URL | discovery 候选的 accession（SEC 归档目录）/ 发行人 Q4 feed |
+| 置信度 | 完整性 2 + 权威性 2 + 一致性 1（满分 5）|
+| 耗时/调用/tokens/成本 | model-budget reservation 的 input/output tokens、latency；按 `data/model-prices.json` 估算 |
+| 非股息 17 例 | `reports/other-ca-baseline.csv` |
+| 加拿大试点 | `data/canada-ir-sites.csv` + Q4 抽取验证值 |
+
+## 重新生成数据
+
+```bash
+python3 webapp/build_data.py      # 生成 webapp/data.json + data.js
+```
+
+## 本地预览
+
+```bash
+cd webapp && python3 -m http.server 8899 --bind 127.0.0.1
+# http://127.0.0.1:8899/
+```
+
+## 功能
+
+- 筛选：地区 / CA 类型 / 状态 / 最低置信度 / 证据来源 / 关键词
+- 表列：ticker、地区、CA 类型、事件日（登记/生效）、金额或比例、状态（verified / indicative / blocked）、置信度（5 分制，悬停看构成）、证据来源（T1/T2/T3）、Evidence URL、GT 对比、耗时、成本、人工标注
+- 行展开：GT vs Agent 字段对照、置信度构成、逐字段证据原文与 URL、逐票运行指标
+- 人工标注：浏览器 localStorage 保存，可导出 `ca-notes.json`
+- 主题：`--red #e60000`、黑 `#111`、白，1px 细线、等宽数字
