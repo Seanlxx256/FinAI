@@ -221,3 +221,11 @@
   - TSLA/CRWD/AVGO/APH/GOOGL 保持 PASS
 - 拆股字段：new_per_old 8/8、record 5/5、legal 1/1、market 5/5、effective 4/5
 - **ALL LLM PASS 17/20（规则 8/20）；CLEAN 5/8**；剩余失败：NVDA effective、OTHER×2
+
+## 07:20 更新：GT 公告日推导（EDGAR 全文检索，候选待审）
+
+- 改用 SEC EDGAR FTS（efts.sec.gov，经 base.fetch 走合规 UA/证书）+ 发行人或目标公司 8-K/425 检索；输出 `data/gt-announcement-overlay.json`（**尚未接入 benchmark_anchor，待人工审阅**）
+- 候选结果：
+  - 可用：MSFT–ATVI 2022-01-18（ex99.1）、AVGO–VMware 2022-05-26（ex99.1）、GOOGL 拆股 2022-02-01（8-K）、AZO–IMC 2014-09-02（8-K newsrelease）、MMM 分拆 2022-07-26（8-K）、JNJ 2021-11-15（8-K pressrelease 11-12）、AMZN–One Medical 活动命中 1Life 自身 8-K **2022-07-22**（目标公司 8-K，可作公告日证据）
+  - 需修正：AVGO 拆股（FTS 只命中 2024-06-12，实际公告 2023-12-07 的 8-K 未被索引/查询命中）、AMZN 拆股（"Amazon" 查询误中其他公司）、AMD–Silo（"Silo AI" 短语 tokenization 失败）、EW–Autus（无命中）、WDC（2022-06-08 是战略评估，实际分拆公告 2023-10-30 需再确认）
+- 教训：FTS 对短语/连字符 tokenization 敏感；并购公告日可用**目标公司 8-K**（如 1Life 2022-07-22）作证据；下一轮逐题用更精确查询（如 `"1Life Healthcare"`、`"ten-for-one"`/`"10-for-1"` + 发行人名）并允许目标公司 CIK。

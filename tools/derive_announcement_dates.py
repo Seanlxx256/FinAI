@@ -1,18 +1,17 @@
 #!/usr/bin/env python3
-"""Derive first-announcement dates for GT events that only carry answer-side dates.
+"""Derive first-announcement dates for GT events via SEC EDGAR full-text search.
 
-Benchmark construction helper (not used by extraction): for each non-dividend
-event whose anchor currently comes from completion/effective dates, scan the
-issuer's SEC filings in a wide window and record the earliest filing that
-mentions the action. Output: data/gt-announcement-overlay.json with the filing
-URL as evidence. Review before adopting as task anchors.
+Benchmark construction helper (not used by extraction). For non-dividend events
+whose anchor currently comes from answer-side dates, search the issuer's own
+8-K / 425 filings for the action phrase and record the earliest filing date plus
+its URL as evidence. Output: data/gt-announcement-overlay.json.
 """
 from __future__ import annotations
 
 import datetime as dt
 import json
-import re
 import sys
+import urllib.parse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,35 +20,44 @@ import tools.run_other_ca as base  # noqa: E402
 
 OUT = ROOT / "data" / "gt-announcement-overlay.json"
 
+# event -> full-text query (issuer CIK filter applied separately)
+QUERIES = {
+    "avgo-split-20240715": '"stock split" "Broadcom"',
+    "googl-split-20220718": '"stock split" "Alphabet"',
+    "amzn-split-20220606": '"stock split" "Amazon"',
+    "amd-silo-20240809": "Silo AI",
+    "ew-autus-20260206": "Autus Valve",
+    "amzn-onem-20230222": '"One Medical"',
+    "azo-imc-20140927": '"Interamerican"',
+    "avgo-merger-vmware-20231122": '"VMware"',
+    "msft-merger-activision-20231013": '"Activision Blizzard"',
+    "mmm-spinoff-solventum-20240401": '"spin-off" "health care"',
+    "jnj-spinoff-kenvue-20230823": '"separation" "consumer health"',
+    "wdc-spinoff-sandisk-20250221": '"separation" "flash business"',
+}
 
-def hints_for(ev: dict) -> tuple[list[str], str]:
-    family = ev["family"]
-    terms = ev["terms"]
-    if family == "STOCK_SPLIT":
-        ratio = terms.get("new_per_old") or {}
-        new, old = ratio.get("new"), ratio.get("old")
-        pats = ["stock split", "share split"]
-        if new and old:
-            pats.append(f"{new}-for-{old}")
-        return pats, ""
-    if family == "SPIN_OFF":
-        names = [terms.get("child_ticker", ""), terms.get("parent_ticker", "")]
-        pats = ["spin-off", "spinoff", "separation", "exchange offer"]
-        return pats, "|".join(n for n in names if n)
-    # MERGER / OTHER
-    names = [terms.get("target", ""), terms.get("target_ticker", "")]
-    # strip parenthetical alias and legal suffixes for robust keyword search
-    cleaned = []
-    for n in names:
-        if not n:
-            continue
-        n = re.sub(r"\(.*?\)", " ", n)
-        n = re.sub(r"\b(Inc|Corp|Corporation|Co|Company|Ltd|Limited|LLC|plc|Oy|Holdings)\b\.?", " ", n)
-        n = re.sub(r"\s+", " ", n).strip()
-        if n:
-            cleaned.append(n)
-    pats = ["acqui", "merger", "tender offer", "transaction"]
-    return pats, "|".join(cleaned)
+
+def search(issuer_cik: str, query: str, start: str, end: str) -> list[dict]:
+    params = {"q": query, "forms": "8-K,425", "dateRange": "custom", "startdt": start, "enddt": end,
+              "from": "0", "size": "100"}
+    raw = base.fetch("https://efts.sec.gov/LATEST/search-index?" + urllib.parse.urlencode(params), use_cache=False)
+    if not raw:
+        return []
+    try:
+        data = json.loads(raw)
+    except ValueError:
+        return []
+    out = []
+    for hit in data.get("hits", {}).get("hits", []):
+        src = hit.get("_source", {})
+        ciks = [str(c).zfill(10) for c in src.get("ciks", [])]
+        _id = hit.get("_id", "")
+        adsh, _, filename = _id.partition(":")
+        cik = int(ciks[0]) if ciks else int(issuer_cik or 0)
+        url = f"https://www.sec.gov/Archives/edgar/data/{cik}/{adsh.replace('-', '')}/{filename}"
+        out.append({"date": src.get("file_date"), "form": src.get("form"), "url": url,
+                    "ciks": ciks})
+    return out
 
 
 def main() -> None:
@@ -58,38 +66,34 @@ def main() -> None:
     cmap = base.cik_map()
     out = json.loads(OUT.read_text()) if OUT.exists() else {}
     for ev in events:
+        eid = ev["id"]
         anchor, key, leaked = base.benchmark_anchor(ev)
-        if not leaked:
+        if not leaked or eid not in QUERIES:
             continue
-        ticker = ev["security_id"].split(":")[1]
-        cik = cmap.get(ticker.upper())
+        ticker = ev["security_id"].split(":")[1].upper()
+        cik = cmap.get(ticker)
         if not cik or not anchor:
             continue
         day = dt.date.fromisoformat(anchor)
-        pats, entity = hints_for(ev)
-        rx = re.compile("|".join(re.escape(p) for p in pats), re.I)
-        entity_rx = re.compile(entity, re.I) if entity else None
-        docs = base.documents_for(cik, day - dt.timedelta(days=900), day + dt.timedelta(days=5),
-                                  anchor=day, max_filings=16, max_docs=8)
-        hits = []
-        for doc in docs:
-            text = doc["text"]
-            if not rx.search(text):
-                continue
-            if entity_rx is not None and not entity_rx.search(text):
-                continue
-            hits.append(doc)
-        hits.sort(key=lambda d: d["filed"])
-        # prefer 8-K / 425 / press-release style filings over periodic reports
-        preferred = [d for d in hits if d["form"] in ("8-K", "425", "8-K/A")]
-        pick = (preferred or hits or [None])[0]
+        issuer_cik = f"{cik:010d}"
+        lookback = 500 if ev["family"] == "STOCK_SPLIT" else 1100
+        start = (day - dt.timedelta(days=lookback)).isoformat()
+        end = (day - dt.timedelta(days=1)).isoformat()
+        hits = search(issuer_cik, QUERIES[eid], start, end)
+        hits.sort(key=lambda h: h["date"] or "9999")
+        issuer_hits = [h for h in hits if issuer_cik in h["ciks"]]
+        pick = (issuer_hits or hits or [None])[0]
         if pick:
-            out[ev["id"]] = {"announcement_date": pick["filed"], "evidence_url": pick["url"],
-                             "form": pick["form"], "candidate_count": len(hits),
-                             "old_anchor_key": key, "old_anchor": anchor}
-            print(ev["id"], "->", pick["filed"], pick["form"], pick["url"], flush=True)
+            pick = {"date": pick["date"], "form": pick["form"], "url": pick["url"]}
+            pick["issuer_match"] = bool(issuer_hits)
+            out[eid] = {"announcement_date": pick["date"], "evidence_url": pick["url"],
+                        "form": pick["form"], "query": QUERIES[eid],
+                        "issuer_match": pick.get("issuer_match", False),
+                        "old_anchor_key": key, "old_anchor": anchor,
+                        "candidate_count": len(hits)}
+            print(eid, "->", pick["date"], pick["form"], pick["url"], flush=True)
         else:
-            print(ev["id"], "-> NO HIT", flush=True)
+            print(eid, "-> NO HIT", flush=True)
         OUT.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
     print("wrote", OUT, len(out), "entries")
 
