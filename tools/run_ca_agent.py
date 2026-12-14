@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""Unified CA task runner (first slice).
+
+Runs one event of any CA family through the same first-party document set and,
+optionally, one LLM pass driven by d2d/ai/task_profiles.py. Rule extraction from
+ca_extract.py is the deterministic baseline; the LLM fills fields the rules miss
+and its usage (tokens/latency) is recorded like the dividend agent does.
+
+Usage:
+  python3 tools/run_ca_agent.py --limit 1 --llm
+  python3 tools/run_ca_agent.py --only crwd-split-20260701 --llm
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+import tools.run_other_ca as base  # noqa: E402
+from d2d.ai import task_profiles  # noqa: E402
+from d2d.sources import ca_extract  # noqa: E402
+
+RULE = {"STOCK_SPLIT": ca_extract.split_fields, "MERGER": ca_extract.merger_fields,
+        "SPIN_OFF": ca_extract.spin_fields}
+PROFILE = {"STOCK_SPLIT": "split", "MERGER": "merger", "SPIN_OFF": "spin_off",
+           "OTHER_CORPORATE_ACTION": "other", "CASH_DIVIDEND": "dividend"}
+
+
+def load_env(path: Path) -> None:
+    if not path.exists():
+        return
+    for line in path.read_text().splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        os.environ.setdefault(key.strip(), value.strip().strip("'\""))
+
+
+def model_client():
+    load_env(ROOT / ".env.ca-evidence")
+    from d2d.ai.client import EnvHttpClient
+    client = EnvHttpClient.from_env()
+    if getattr(client, "unavailable", False):
+        return None
+    return client
+
+
+def llm_extract(client, profile: str, event: dict, docs: list[dict]) -> tuple[dict, dict]:
+    fields = task_profiles.fields_for(profile)
+    excerpts = []
+    for doc in docs[:4]:
+        excerpts.append(f"--- {doc['form']} {doc['filed']} {doc['url']}\n{doc['text'][:12000]}")
+    user = (f"Event: {event['id']} family={event['family']} ticker={event['ticker']} "
+            f"anchor={event['anchor']}\nFields to fill: {', '.join(fields)}\n\n"
+            "SEC / issuer documents:\n" + "\n\n".join(excerpts) +
+            "\n\nReturn JSON: {\"fields\": {field: value}, \"quotes\": {field: exact sentence}}")
+    started = time.monotonic()
+    response = client.complete(system=task_profiles.prompt_for(profile) or "Extract fields from the documents.",
+                               user=user, max_output_tokens=900, timeout=120)
+    latency = int((time.monotonic() - started) * 1000)
+    text = getattr(response, "text", "") or ""
+    match = re.search(r"\{.*\}", text, re.S)
+    parsed = json.loads(match.group(0)) if match else {}
+    usage = getattr(response, "usage", None)
+    tokens_in = int(getattr(usage, "input_tokens", 0) or 0) if usage else 0
+    tokens_out = int(getattr(usage, "output_tokens", 0) or 0) if usage else 0
+    return parsed.get("fields", {}), {"calls": 1, "input_tokens": tokens_in,
+                                      "output_tokens": tokens_out, "model_latency_ms": latency}
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--only", default="")
+    ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--llm", action="store_true")
+    args = ap.parse_args()
+    events = [e for e in base.load_events(ROOT / "data/ground-truth.sqlite")
+              if e["family"] != "CASH_DIVIDEND"]
+    if args.only:
+        events = [e for e in events if e["id"] == args.only]
+    if args.limit:
+        events = events[: args.limit]
+    cmap = base.cik_map()
+    client = model_client() if args.llm else None
+    for ev in events:
+        ticker = ev["security_id"].split(":")[1]
+        anchor = ev["dates"].get("announcement_date") or ev["dates"].get("completion_date") or ev["dates"].get("effective_date")
+        started = time.monotonic()
+        base.STATS.update(requests=0, bytes=0, failures=0)
+        day = base.dt.date.fromisoformat(anchor)
+        docs = base.documents_for(cmap[ticker], day - base.dt.timedelta(days=180),
+                                  day + base.dt.timedelta(days=30), anchor=day)
+        got = {}
+        for doc in docs:
+            rule = RULE.get(ev["family"])
+            if rule:
+                for k, v in rule(doc["text"]).items():
+                    got.setdefault(k, v)
+        metrics = {"duration_s": round(time.monotonic() - started, 2), "documents": len(docs),
+                   "requests": base.STATS["requests"], "bytes": base.STATS["bytes"],
+                   "model_calls": 0, "input_tokens": 0, "output_tokens": 0, "cost_usd": 0.0}
+        if client:
+            profile = PROFILE[ev["family"]]
+            ctx = {"id": ev["id"], "family": ev["family"], "ticker": ticker, "anchor": anchor}
+            fields, usage = llm_extract(client, profile, ctx, docs)
+            for k, v in fields.items():
+                if k in task_profiles.fields_for(profile) and v not in (None, ""):
+                    got.setdefault(k, v)
+            metrics.update({"model_calls": usage["calls"], "input_tokens": usage["input_tokens"],
+                            "output_tokens": usage["output_tokens"],
+                            "model_latency_ms": usage["model_latency_ms"]})
+        print(json.dumps({"event": ev["id"], "family": ev["family"], "profile": PROFILE[ev["family"]],
+                          "fields": got, "metrics": metrics}, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()
