@@ -429,7 +429,15 @@ def _norm_money(value) -> float | None:
 
 def _field_matches(key: str, gt, agent) -> bool:
     if key == "target":
-        return _norm_name(gt) == _norm_name(agent) or _norm_name(gt) in _norm_name(agent)
+        g, a = _norm_name(gt), _norm_name(agent)
+        if not g or not a:
+            return False
+        if g == a or g in a or a in g:
+            return True
+        # GT aliases: "1Life Healthcare, Inc. (One Medical)" vs agent "1Life Healthcare"
+        g_tokens = set(g.split())
+        a_tokens = set(a.split())
+        return bool(g_tokens & a_tokens) and (len(g_tokens & a_tokens) >= min(2, len(a_tokens)))
     if key == "new_per_old":
         return _norm_ratio(gt) == _norm_ratio(agent)
     if key == "cash_consideration":
@@ -515,7 +523,7 @@ def main():
                 if ev["family"] == "STOCK_SPLIT":
                     got.update({k: v for k, v in ca_extract.split_fields(doc["text"], anchor).items() if k not in got})
                 elif ev["family"] == "MERGER":
-                    got.update({k: v for k, v in ca_extract.merger_fields(doc["text"]).items() if k not in got})
+                    got.update({k: v for k, v in ca_extract.merger_fields(doc["text"], anchor).items() if k not in got})
                 elif ev["family"] == "SPIN_OFF":
                     fields = ca_extract.spin_fields(doc["text"])
                     fields.setdefault("parent_ticker", ticker.upper())

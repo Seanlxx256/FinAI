@@ -115,6 +115,8 @@ def main() -> None:
             # splits need the event anchor to ignore earlier splits in old filings
             if ev["family"] == "STOCK_SPLIT":
                 sub = ca_extract.split_fields(doc["text"], anchor)
+            elif ev["family"] == "MERGER":
+                sub = ca_extract.merger_fields(doc["text"], anchor)
             elif ev["family"] == "SPIN_OFF":
                 sub = ca_extract.spin_fields(doc["text"])
                 sub.setdefault("parent_ticker", ticker.upper())
@@ -144,7 +146,8 @@ def main() -> None:
                 # its EX-99.1 reach the LLM prompt before earnings filings
                 keys = ("acquire", "acquisition", "merger", "consideration", "per share",
                         "tender", "closing", "completed", "purchase price", "transaction")
-                docs = sorted(docs, key=lambda d: -sum(d["text"].lower().count(k) for k in keys))
+                docs = sorted(docs, key=lambda d: (abs((base.dt.date.fromisoformat(d["filed"]) - day).days),
+                                                   -sum(d["text"].lower().count(k) for k in keys)))
             ctx = {"id": ev["id"], "family": ev["family"], "ticker": ticker, "anchor": anchor}
             fields, usage = llm_extract(client, profile, ctx, docs)
             for k, v in fields.items():

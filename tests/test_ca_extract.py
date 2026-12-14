@@ -61,3 +61,28 @@ class MergerSpinTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class MergerBindingTests(unittest.TestCase):
+    def test_target_without_legal_suffix(self):
+        fields = merger_fields("On January 14, 2026, the Company completed the acquisition of Autus Valve Technologies for $35.1 million in cash.")
+        self.assertEqual(fields.get("target"), "Autus Valve Technologies")
+        self.assertIn("35.1 million", fields.get("cash_consideration", ""))
+        self.assertEqual(fields.get("completion_date"), "2026-01-14")
+
+    def test_gt_alias_parenthetical(self):
+        fields = merger_fields("The Company completed the acquisition of 1Life Healthcare, Inc. (One Medical) for approximately $3.5 billion.")
+        self.assertEqual(fields.get("target"), "1Life Healthcare, Inc")
+        self.assertIn("3.5 billion", fields.get("cash_consideration", ""))
+
+class MergerAnchorTests(unittest.TestCase):
+    def test_anchor_picks_the_deal_closest_to_completion(self):
+        text = ("In 2022, the Company completed the acquisition of Old Co on February 14, 2022 for $1.2 billion. "
+                "On January 14, 2026, the Company completed the acquisition of Autus Valve Technologies for $35.1 million in cash.")
+        fields = merger_fields(text, anchor="2026-02-06")
+        self.assertEqual(fields.get("target"), "Autus Valve Technologies")
+        self.assertIn("35.1 million", fields.get("cash_consideration", ""))
+        self.assertEqual(fields.get("completion_date"), "2026-01-14")
+
+    def test_all_caps_heading_is_not_a_target(self):
+        fields = merger_fields("The Company completed the acquisition of INTANGIBLE ASSETS on February 22, 2023 for $3.5 billion.")
+        self.assertNotEqual(fields.get("target"), "INTANGIBLE ASSETS")

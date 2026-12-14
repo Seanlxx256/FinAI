@@ -181,27 +181,104 @@ def split_fields(text: str, anchor: str | None = None) -> dict:
     return best
 
 
-def merger_fields(text: str) -> dict:
+def _sentence_target(sentence: str) -> str:
+    intro = re.search(r"(?:acquisition of|acquired|merger with|merges? with|acquire|purchase of|buyout of)\s+",
+                      sentence, re.I)
+    if not intro:
+        return ""
+    rest = sentence[intro.end():].strip()
+    m = re.match(r"([A-Z0-9][\w&.,'()\-]*(?:\s+[A-Z][\w&.,'()\-]*){0,7})", rest)
+    if not m:
+        return ""
+    words = m.group(1).strip(" ,.").split()
+    while words and words[-1].lower() in ("for", "on", "in", "at", "from", "by", "to", "of", "and", "the", "a", "an"):
+        words.pop()
+    return " ".join(words)
+
+
+def _sentence_cash(sentence: str) -> str:
+    if re.search(r"termination fee|break fee|reverse termination", sentence, re.I):
+        return ""
+    m = re.search(r"\$\s*([\d,.]+)\s*(million|billion)", sentence, re.I)
+    if not m:
+        return ""
+    amount = m.group(1).replace(",", "")
+    return f"${amount} {m.group(2).lower()}"
+
+
+_TARGET_NOISE = ("asset", "liability", "goodwill", "intangible", "business combination", "company's")
+
+
+def _valid_target(name: str) -> bool:
+    if not name or len(name) < 2:
+        return False
+    low = name.lower()
+    if any(word in low for word in _TARGET_NOISE):
+        return False
+    if name.upper() == name and len(name) > 3:  # ALL CAPS headings like "INTANGIBLE ASSETS"
+        return False
+    return True
+
+
+def merger_fields(text: str, anchor: str | None = None) -> dict:
+    """Bind target, cash consideration and completion date inside the same
+    sentence. When an anchor date is known, candidates whose completion date is
+    closest to it win, so older deals (same document, prior years) are ignored."""
+    from datetime import date as _date
+    target_anchor = None
+    if anchor:
+        try:
+            target_anchor = _date.fromisoformat(anchor)
+        except ValueError:
+            target_anchor = None
+    sentences = re.split(r"(?<=[.;])\s+|\n+", text)
+    candidates = []
+    for idx, sent in enumerate(sentences):
+        if not MERGER_RX.search(sent):
+            continue
+        target = _sentence_target(sent)
+        if not _valid_target(target):
+            target = ""
+        cash = _sentence_cash(sent)
+        completion = ""
+        if re.search(r"complet|closed|consummat", sent, re.I):
+            dates = [iso for _s, _e, iso in dates_in(sent)]
+            if dates:
+                completion = dates[0]
+        following = " ".join(sentences[idx:idx + 2])
+        if not cash:
+            cash = _sentence_cash(following)
+        if target or cash or completion:
+            candidates.append({"target": target, "cash_consideration": cash,
+                               "completion_date": completion})
     out: dict[str, str] = {}
-    for match in MERGER_RX.finditer(text):
-        window = text[max(0, match.start() - 300):match.end() + 600]
-        amount = re.search(r"\$([\d,.]+)\s*(million|billion)", window, re.I)
-        if amount:
-            out.setdefault("cash_consideration", f"${amount.group(1)} {amount.group(2)}")
-        target = re.search(r"(?:acquisition of|acquired|merger with|merges? with)\s+"
-                           r"([A-Z][\w&.,' -]{2,60}?(?:Inc\.|Corp\.|LLC|Ltd\.|Company|"
-                           r"Technologies|Group|Oy|plc|Limited))", window)
-        if target:
-            out.setdefault("target", target.group(1).strip())
-        for key, value in classify_dates(window).items():
-            if key in ("completion_date", "announcement_date"):
-                out.setdefault(key, value)
-            elif "complet" in window.lower() and key == "effective_date":
-                out.setdefault("completion_date", value)
-        label = re.compile(r"separation date|effective date", re.I)
-        separated = _date_before(window, label) or _date_after(window, label)
-        completed = _date_after(window, re.compile(r"complet", re.I))
-        out.setdefault("completion_date", separated or completed)
+    if not candidates:
+        return out
+
+    def score(c):
+        distance = 1000
+        if target_anchor and c["completion_date"]:
+            try:
+                distance = abs((_date.fromisoformat(c["completion_date"]) - target_anchor).days)
+            except ValueError:
+                distance = 1000
+        elif target_anchor:
+            distance = 999  # no completion evidence: mildly penalised
+        return (-distance,
+                bool(c["completion_date"]) * 2 + bool(c["target"]) + bool(c["cash_consideration"]))
+
+    for cand in sorted(candidates, key=score, reverse=True):
+        for key in ("target", "cash_consideration", "completion_date"):
+            if cand[key] and key not in out:
+                out[key] = cand[key]
+    if "completion_date" not in out:
+        for sent in sentences:
+            if re.search(r"complet", sent, re.I):
+                for _s, _e, iso in dates_in(sent):
+                    out["completion_date"] = iso
+                    break
+            if "completion_date" in out:
+                break
     return out
 
 

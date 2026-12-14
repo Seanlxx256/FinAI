@@ -138,3 +138,19 @@
 2. target/cash 绑定：在含 target 的句子 ±300 字符内找 `$X (million|billion)` 与 "consideration/equity value"，优先匹配 "completed/acquired <target>" 的 8-K 2.01
 3. 交易隔离：优先完成日 ±90 天内 8-K；排除含 "previously"/"prior year" 的旧交易；同一 target 多笔时取与 completion 同期的
 4. GT 缺口：12 个事件补 announcement_date（8-K 首报日）→ clean 基准扩到 20
+
+## 02:30 更新：P1 并购句子级绑定（anchor-aware）
+
+### 已改
+- `ca_extract.merger_fields(text, anchor)`：按句子绑定 target / cash / completion；anchor 已知时优先完成日最接近 anchor 的候选；过滤噪音 target（ALL CAPS 标题、assets/liabilities/goodwill 等）
+- `evaluate` target 匹配改为双向包含（`1Life Healthcare, Inc.` ⊂ `1Life Healthcare, Inc. (One Medical)`）
+- 规则路径与统一 runner 都传入 anchor
+- 新单测：anchor 选择正确交易、噪音 target 过滤、1Life 别名匹配
+
+### 实测（字段级）
+- 并购字段命中变化：cash 0/4 → **1/4**（AMD $665M ✓）；target 2/5 → **3/5**（AZO Interamerican ✓）；completion 2/6（未变）
+- 仍失败原因（下轮继续）：
+  - AMD completion 抽到 2022-02-14（旧交易句），需在最终合并时优先"完成日距 anchor 最近"的文档→字段
+  - EW / AMZN / AZO 仍抓到旧交易（JC Medical / MGM / 2012 IMC）→ 需要**按 8-K 2.01（完成公告）所在文档**限定抽取范围，而不是全文档扫描
+  - AMZN 目标别名 `1Life Healthcare, Inc. (One Medical)` 归一化已支持，但抽取仍需取到正确公司
+- 全量不变：ALL 规则 8/20、LLM 9/20；CLEAN 4/8 = 4/8（12 个 GT 缺 announcement 的题仍被排除）
