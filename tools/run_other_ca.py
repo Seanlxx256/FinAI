@@ -484,6 +484,9 @@ def evaluate(family, expected_dates, expected_terms, got):
     for k, v in expected.items():
         av = got.get(k)
         ok = False
+        if k == "legal_effective_date" and "effective_date" in got and (av is None or str(av).strip() == ""):
+            # agents often label the legal effective date simply "effective_date"
+            av = got.get("effective_date")
         if av is not None:
             ok = _field_matches(k, v, av)
         detail[k] = {"gt": v, "agent": av, "ok": ok}

@@ -183,3 +183,16 @@
   1. **完成确认优先**：当 anchor 是完成日时，优先采用 anchor 之后（+0..+90 天）的 10-Q/8-K 中含 "completed" 的候选（AMZN 10-Q 就会覆盖 10-K 的 MGM）
   2. **8-K 附件补齐**：EW 需要抓到完成公告的 EX-99.1（当前名字过滤/排名可能漏掉）
   3. **AZO 型句子**：检查 8-K newsrelease 的现金/完成句为何未进入候选（可能句子跨行/以 "on September 22, 2014" 结尾）
+
+## 05:50 更新：拆股前向比例与 legal_effective 别名（P1）
+
+- 根因：`SPLIT_RX` 要求比例后紧跟 "stock split"，遇到 "four-for-one **forward** stock split" 匹配失败 → ANET/NVDA 比例缺失
+- 修复：比例与 split 之间允许 `forward/reverse/stock/share` 0-2 个词
+- `evaluate`: `legal_effective_date` 期望在 agent 只给 `effective_date` 时也匹配（ANET 有效）
+- 复用 `merger_fields` 的同一思路：拆分派生的 GT 别名仍按原规则
+- 重跑结果：
+  - ANET：ratio 4-for-1 ✓ / announcement 2024-11-07 ✓ / effective(legal) 2024-12-03 ✓ / record 缺失 / market_effective 缺失 → 2/4
+  - NVDA：ratio 10-for-1 ✓ / announcement 2024-05-22 ✓ / market_effective 2024-06-10 ✓ / record 2024-06-28 ✗ / effective 2024-06-06 ✗ → 3/5
+  - AMZN：ratio 20-for-1 ✓ / announcement ✗ / record 2022-05-27 ✓ / effective 2022-05-27 ✓ / market 2022-06-03 ✗ → 2/4
+- 拆股字段：new_per_old **8/8 = 100%**（原 6/8）；legal_effective 1/1 = 100%；market 3/5；record 4/5；effective 4/5
+- 汇总：ALL LLM PASS 13/20；CLEAN 4/8 = 4/8

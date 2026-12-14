@@ -143,3 +143,10 @@ class CashPortionTests(unittest.TestCase):
                 "which included cash consideration of $35.1 million and was funded using our existing cash.")
         fields = merger_fields(text, anchor="2026-02-06")
         self.assertIn("35.1 million", fields.get("cash_consideration", ""))
+
+class ForwardSplitTests(unittest.TestCase):
+    def test_forward_split_ratio_is_extracted(self):
+        fields = split_fields("On November 7, 2024, the Company announced a four-for-one forward stock split.", anchor="2024-11-07")
+        self.assertEqual(fields.get("new_per_old"), "4-for-1")
+        fields2 = split_fields("The Company announced a ten-for-one forward stock split, or the Stock Split.", anchor="2024-05-22")
+        self.assertEqual(fields2.get("new_per_old"), "10-for-1")

@@ -20,7 +20,7 @@ SPLIT_RX = re.compile(r"(?:stock|share)\s+split|split\s+(?:of|its|effected)|"
                       r"\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty)"
                       r"\s*(?:-|–|:)?\s*(?:for|to)\s*(?:-|–|:)?\s*"
                       r"(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty)"
-                      r"\s*(?:-|–|:)?\s*(?:stock\s+)?split", re.I)
+                      r"(?:\s+(?:forward|reverse|stock|share)){0,2}\s*(?:stock\s+)?split", re.I)
 
 MERGER_RX = re.compile(r"(?:acqui(?:re|red|sition)|merg(?:er|ed|ing)|tender offer)", re.I)
 SPIN_RX = re.compile(r"(?:spin[- ]?off|separation|distribution of .{0,40}shares)", re.I)
