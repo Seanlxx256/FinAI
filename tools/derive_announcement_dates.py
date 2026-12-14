@@ -24,7 +24,7 @@ OUT = ROOT / "data" / "gt-announcement-overlay.json"
 QUERIES = {
     "avgo-split-20240715": '"stock split" "Broadcom"',
     "googl-split-20220718": '"stock split" "Alphabet"',
-    "amzn-split-20220606": '"stock split" "Amazon"',
+    "amzn-split-20220606": '"stock split" "Amazon.com"',
     "amd-silo-20240809": "Silo AI",
     "ew-autus-20260206": "Autus Valve",
     "amzn-onem-20230222": '"One Medical"',
@@ -33,7 +33,7 @@ QUERIES = {
     "msft-merger-activision-20231013": '"Activision Blizzard"',
     "mmm-spinoff-solventum-20240401": '"spin-off" "health care"',
     "jnj-spinoff-kenvue-20230823": '"separation" "consumer health"',
-    "wdc-spinoff-sandisk-20250221": '"separation" "flash business"',
+    "wdc-spinoff-sandisk-20250221": "Sandisk",
 }
 
 
@@ -76,7 +76,12 @@ def main() -> None:
             continue
         day = dt.date.fromisoformat(anchor)
         issuer_cik = f"{cik:010d}"
-        lookback = 500 if ev["family"] == "STOCK_SPLIT" else 1100
+        if ev["family"] == "STOCK_SPLIT":
+            lookback = 500
+        elif ev["family"] == "SPIN_OFF":
+            lookback = 700
+        else:
+            lookback = 1100
         start = (day - dt.timedelta(days=lookback)).isoformat()
         end = (day - dt.timedelta(days=1)).isoformat()
         hits = search(issuer_cik, QUERIES[eid], start, end)
