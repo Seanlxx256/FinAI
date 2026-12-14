@@ -1,0 +1,41 @@
+# 非股息统一 LLM runner 首轮评测（2026-12-15 00:15）
+
+## 运行设置
+- 工具：`tools/run_ca_agent.py --llm`（规则 + 单次 LLM 抽取，family task profile）
+- 事件：GT 非股息 20 个；17 个可运行；3 个因 GT 无 anchor 日期跳过
+  （`jnj-ollin-2026`、`googl-split-20220718`、`amzn-split-20220606`）
+- 模型：gpt-6.1-sol；每笔 1 次调用；输入文档最多 4 篇 × 12k 字符
+- 原始结果：`reports/non-dividend-llm-results.jsonl`；对比表：`reports/non-dividend-llm-vs-rule.csv`
+
+## 结果
+| 指标 | 规则基线 | LLM 统一 runner |
+|---|---|---|
+| 整题 PASS（20 事件口径）| 7/20 | 7/20（17 个已跑事件中 7 个 PASS）|
+| 逐字段命中 | — | **26/47 = 55.3%** |
+| 模型调用 | 0 | 17 |
+| tokens（in/out）| 0 | 102,203 / 3,183 |
+| 估算成本 | $0 | **$0.236**（≈$0.014/事件）|
+| 平均墙钟/事件 | — | 132.2s（其中 LLM 仅 ~10s，SEC 抓取为主）|
+
+## 分 family
+| Family | 规则 PASS | LLM PASS | 备注 |
+|---|---|---|---|
+| STOCK_SPLIT (6) | 4 | 4 | CRWD/TSLA/AVGO/APH；ANET 1/4、NVDA 1/4 未改善 |
+| MERGER (8) | 2 | 2 | AVGO-VMware、MSFT-Activision PASS；AMD/EW/AMZN/AZO 0-1/3 |
+| SPIN_OFF (3) | 1 | 1 | MMM 3/3 PASS；JNJ 2/3、WDC 2/3（差 completion 口径）|
+| OTHER (2) | 0 | 0 | GT 为自由文本描述，无法稳定判定 |
+
+## 本轮修掉的回归
+1. 拆股未传 anchor → TSLA 从规则 4/4 掉到 2/4；修复后 TSLA 恢复 4/4，且 LLM 补齐 market_effective_date
+2. 分拆未复用规则后处理（parent/child ticker 解析）→ MMM 1/3、JNJ 0/3、WDC 0/3；修复后 MMM 3/3、JNJ 2/3、WDC 2/3
+3. `cost_usd` 未写入 metrics → 已补
+
+## 为什么 LLM 还没带来净增益（P0/P1 依据）
+1. **GT 口径问题**：JNJ/WDC 的 completion_date 仍按 GT 约定（法律/分配日 vs 新闻稿日）对不上；OTHER 自由文本不可判；3 个无 anchor 事件未运行
+2. **文档选择**：并购条款多在 EX-99.1 / S-4 / 425，runner 只取前 4 篇按 form 排序的 12k 截断 → 证据根本没进 prompt
+3. **单轮抽取**：日期角色（record/effective/market）无法通过二次读取纠错 → 需要 P2 多轮 planner/critic
+4. **规则边界**：ANET/NVDA 拆股的比例/日期对不上，需 P1 具体规则修复
+
+## 下一步（下一轮）
+1. P0：补齐 3 个无 anchor 事件；统一完成日口径（法律/分配日优先）；规范化比较（金额/比例/名称）；逐字段通过率进评测
+2. P1：merger 文档选择（关键词 + EX-99.1/1.01/2.01/S-4）；拆股 ANET/NVDA；spins 完成日口径

@@ -91,6 +91,7 @@ def main() -> None:
     if args.limit:
         events = events[: args.limit]
     cmap = base.cik_map()
+    titles = base.title_map() if any(e["family"] == "SPIN_OFF" for e in events) else {}
     client = model_client() if args.llm else None
     for ev in events:
         ticker = ev["security_id"].split(":")[1]
@@ -108,6 +109,20 @@ def main() -> None:
             # splits need the event anchor to ignore earlier splits in old filings
             if ev["family"] == "STOCK_SPLIT":
                 sub = ca_extract.split_fields(doc["text"], anchor)
+            elif ev["family"] == "SPIN_OFF":
+                sub = ca_extract.spin_fields(doc["text"])
+                sub.setdefault("parent_ticker", ticker.upper())
+                for exchange_ticker in sub.get("tickers") or []:
+                    if exchange_ticker != ticker.upper():
+                        sub["child_ticker"] = exchange_ticker
+                        break
+                for name in sub.get("children") or [sub.get("child_name")]:
+                    if sub.get("child_ticker"):
+                        break
+                    child = base.ticker_for_name(name, titles)
+                    if child and child != ticker.upper():
+                        sub["child_ticker"] = child
+                        break
             else:
                 rule = RULE.get(ev["family"])
                 sub = rule(doc["text"]) if rule else {}
