@@ -171,3 +171,15 @@
 - 结果：**AMD–Silo 3/3 PASS**（Silo AI Oy / $665 million / completion 2024-08-09）
 - 汇总：ALL LLM PASS **9→10/20**；并购 completion 2/6→**3/6**、cash 1/4、target 3/5；CLEAN 仍 4/8 = 4/8
 - 仍失败：EW（JC Medical）、AMZN（MGM）、AZO（AutoAnything/2012）→ 文档中正确交易的完成句仍未被 2.01 定位到；下轮检查这些事件的 8-K 是否含 Item 2.01 及其覆盖文档
+
+## 03:25 更新：EW / AMZN / AZO 并购诊断
+
+- 抓取窗口 -365..+90 后各事件文档数：EW 27、AMZN 26、AZO 32
+- 正确线索其实已在文档里：
+  - **AMZN**：10-Q 2023-04-28 → target `1Life Healthcare, Inc` + `$3.5 billion`（正确）；但 10-K 2023-02-03 中的 MGM 交易更早出现在文档顺序里，被 setdefault 抢先
+  - **EW**：仅 10-Q 2026-05-06 出现 Autus（target ✓），但金额/完成日抽错（$128.9M / 2025-12-31）且 2026-02 的 8-K/EX-99.1 未进入文档集
+  - **AZO**：8-K 2014-09-22 只有 target（Interamerican ✓），cash/completion 未抽出；10-K/10-Q 含旧交易（AutoAnything、IMC 2014-08-30 等）
+- 结论（下轮实施）：
+  1. **完成确认优先**：当 anchor 是完成日时，优先采用 anchor 之后（+0..+90 天）的 10-Q/8-K 中含 "completed" 的候选（AMZN 10-Q 就会覆盖 10-K 的 MGM）
+  2. **8-K 附件补齐**：EW 需要抓到完成公告的 EX-99.1（当前名字过滤/排名可能漏掉）
+  3. **AZO 型句子**：检查 8-K newsrelease 的现金/完成句为何未进入候选（可能句子跨行/以 "on September 22, 2014" 结尾）
