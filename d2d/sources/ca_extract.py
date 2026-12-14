@@ -220,6 +220,16 @@ def _valid_target(name: str) -> bool:
     return True
 
 
+_ABBREV_RX = re.compile(r"\b(Inc|Corp|Co|Ltd|LLC|U\.S|No|Bros)\.", re.I)
+
+
+def _sentences(text: str) -> list[str]:
+    """Split sentences without breaking on legal-name abbreviations (Inc./Corp.)."""
+    protected = _ABBREV_RX.sub(lambda m: m.group(0)[:-1] + "\u0001", text)
+    parts = re.split(r"(?<=[.;])\s+|\n+", protected)
+    return [part.replace("\u0001", ".") for part in parts]
+
+
 def _merger_scope(text: str) -> str:
     """Narrow an 8-K to its Item 2.01 section (completion of acquisition)."""
     m = re.search(r"Item\s*2\.01\b", text, re.I)
@@ -234,7 +244,7 @@ def _merger_scope(text: str) -> str:
 
 def _merger_candidates(text: str, target_anchor):
     from datetime import date as _date
-    sentences = re.split(r"(?<=[.;])\s+|\n+", text)
+    sentences = _sentences(text)
     candidates = []
     for idx, sent in enumerate(sentences):
         if not MERGER_RX.search(sent):

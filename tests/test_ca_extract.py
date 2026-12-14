@@ -95,3 +95,12 @@ class MergerParagraphFallbackTests(unittest.TestCase):
         self.assertEqual(fields.get("target"), "Interamerican Motor Corporation")
         self.assertIn("75.7 million", fields.get("cash_consideration", ""))
         self.assertEqual(fields.get("completion_date"), "2014-09-22")
+
+class MergerSentenceSplitTests(unittest.TestCase):
+    def test_inc_period_does_not_split_the_sentence(self):
+        text = ("On February 22, 2023, Amazon.com, Inc. completed the acquisition of "
+                "1Life Healthcare, Inc. (One Medical) for approximately $3.5 billion.")
+        fields = merger_fields(text, anchor="2023-02-22")
+        self.assertEqual(fields.get("completion_date"), "2023-02-22")
+        self.assertTrue(fields.get("target", "").startswith("1Life Healthcare"))
+        self.assertIn("3.5 billion", fields.get("cash_consideration", ""))
