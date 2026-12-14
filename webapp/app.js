@@ -255,6 +255,7 @@
       "Subject: =?UTF-8?B?" + utf8B64(subject) + "?=",
       "Date: " + new Date().toUTCString(),
       "MIME-Version: 1.0",
+      "X-Unsent: 1",
       'Content-Type: multipart/mixed; boundary="' + boundary + '"',
       "",
       "--" + boundary,
@@ -306,7 +307,7 @@
       const emlName = `ca-evidence-${stamp()}.eml`;
       const eml = buildEml({ to, subject: payload.subject, body: payload.message, filename, csv });
       download(emlName, eml, "message/rfc822");
-      status.innerHTML = `Static hosting: downloaded <b>${emlName}</b> — open it in your mail client; recipients, subject and the CSV attachment (<code>${esc(filename)}</code>) are already set. Webmail users: use <b>Export CSV</b> and attach it manually.`;
+      status.innerHTML = `Downloaded <b>${emlName}</b> — this is an <b>unsent draft file, nothing has been sent yet</b>. Open it in Outlook / Thunderbird (it opens editable via X-Unsent), then press Send. Apple Mail / Gmail open .eml read-only: use <b>Export CSV</b> and attach it manually.`;
       status.className = "ok";
       $("#email-send").disabled = false;
       return;
