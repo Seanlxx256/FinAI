@@ -31,6 +31,7 @@ SMTP_PASSWORD = os.environ.get("CA_WEBAPP_SMTP_PASSWORD", "")
 SMTP_FROM = (os.environ.get("CA_WEBAPP_SMTP_FROM") or SMTP_USER or "no-reply@localhost").strip()
 SMTP_SSL = os.environ.get("CA_WEBAPP_SMTP_SSL", "") in {"1", "true", "yes"}
 SMTP_TLS = os.environ.get("CA_WEBAPP_SMTP_TLS", "starttls").strip().lower()
+MAILER = os.environ.get("CA_WEBAPP_MAILER", "").strip().lower()  # "applescript" opens a Mail.app draft
 EMAIL_RX = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
 
@@ -66,18 +67,77 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_response(code)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
         self.end_headers()
         self.wfile.write(body)
+
+    def do_OPTIONS(self):
+        self.send_response(204)
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.end_headers()
 
     def do_GET(self):
         if self.path == "/api/email/config":
             return self._json(200, {"smtp_configured": smtp_ready(), "from": SMTP_FROM if smtp_ready() else "",
-                                    "fallback": "eml"})
+                                    "fallback": "eml", "mailer": MAILER or ("smtp" if smtp_ready() else "eml")})
         if self.path == "/api/health":
             return self._json(200, {"ok": True})
         return super().do_GET()
 
+    def _read_json(self):
+        length = int(self.headers.get("Content-Length") or 0)
+        if not 0 < length <= 8_000_000:
+            raise ValueError("payload too large")
+        return json.loads(self.rfile.read(length).decode("utf-8"))
+
+    def _mailapp(self):
+        """Open an editable Mail.app compose window (recipient/subject/body/CSV attached)."""
+        import subprocess, tempfile
+        try:
+            data = self._read_json()
+            to = [str(x).strip() for x in (data.get("to") or []) if str(x).strip()]
+            if not to or not all(EMAIL_RX.match(x) for x in to):
+                return self._json(400, {"error": "invalid recipients"})
+            csv_text = str(data.get("csv") or "")
+            if not csv_text:
+                return self._json(400, {"error": "missing csv"})
+            filename = re.sub(r"[^A-Za-z0-9._-]", "_", str(data.get("filename") or "ca-evidence.csv"))
+            folder = Path(tempfile.mkdtemp(prefix="ca-webapp-"))
+            attachment = folder / filename
+            attachment.write_text(csv_text, encoding="utf-8")
+            subject = str(data.get("subject") or "CA Evidence export")
+            body = str(data.get("message") or "")
+            def _q(value: str) -> str:
+                return value.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n")
+            recipients = ", ".join('"' + _q(x) + '"' for x in to)
+            script = (
+                'tell application "Mail"\n'
+                '  set msg to make new outgoing message with properties {subject:"' + _q(subject) +
+                '", content:"' + _q(body) + '", visible:true}\n'
+                '  tell msg\n'
+                '    repeat with addr in {' + recipients + '}\n'
+                '      make new to recipient at end of to recipients with properties {address:addr}\n'
+                '    end repeat\n'
+                '    make new attachment with properties {file name:POSIX file "' + str(attachment) + '"} at after the last paragraph\n'
+                '  end tell\n'
+                '  activate\n'
+                'end tell\n'
+            )
+            proc = subprocess.run(["osascript", "-e", script], capture_output=True, text=True, timeout=60)
+            if proc.returncode != 0:
+                return self._json(502, {"error": (proc.stderr or "osascript failed").strip()[:300]})
+            return self._json(200, {"mode": "mailapp", "to": to, "filename": filename,
+                                    "attachment": str(attachment)})
+        except Exception as exc:
+            return self._json(500, {"error": f"{exc.__class__.__name__}: {exc}"})
+
     def do_POST(self):
+        if self.path == "/api/mailapp":
+            return self._mailapp()
         if self.path != "/api/email":
             return self._json(404, {"error": "not found"})
         try:
