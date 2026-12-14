@@ -11,8 +11,10 @@ Sources (all first-party evidence or measured run artefacts):
 from __future__ import annotations
 
 import csv
+import hashlib
 import glob
 import json
+import re
 import sqlite3
 from pathlib import Path
 
@@ -333,6 +335,17 @@ def build_canada() -> list[dict]:
     return rows
 
 
+
+def cache_bust() -> None:
+    """Rewrite asset query strings in index.html so browsers never serve a stale bundle."""
+    index = OUT / "index.html"
+    text = index.read_text()
+    for name in ("styles.css", "data.js", "app.js"):
+        digest = hashlib.sha256((OUT / name).read_bytes()).hexdigest()[:10]
+        text = re.sub(rf'{re.escape(name)}\?v=[0-9a-f]*', f"{name}?v={digest}", text)
+    index.write_text(text)
+
+
 def main() -> None:
     CIKS.update(ticker_ciks())
     dividends, summary = build_dividends()
@@ -355,6 +368,7 @@ def main() -> None:
     }
     (OUT / "data.json").write_text(json.dumps(payload, ensure_ascii=False, indent=1))
     (OUT / "data.js").write_text("window.APP_DATA = " + json.dumps(payload, ensure_ascii=False) + ";\n")
+    cache_bust()
     print(f"rows={len(rows)} verified={sum(1 for r in rows if r['status']=='verified')} "
           f"indicative={sum(1 for r in rows if r['status']=='indicative')} "
           f"blocked={sum(1 for r in rows if r['status']=='blocked')} "
