@@ -24,10 +24,16 @@ WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven"
          "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "twenty": 20}
 
 
+STATS = {"requests": 0, "bytes": 0, "failures": 0}
+
+
 def fetch(url, timeout=60, tries=2):
     for _ in range(tries):
         try:
-            return urlopen(Request(url, headers=UA), timeout=timeout, context=CTX).read()
+            raw = urlopen(Request(url, headers=UA), timeout=timeout, context=CTX).read()
+            STATS["requests"] += 1
+            STATS["bytes"] += len(raw)
+            return raw
         except Exception:
             time.sleep(1.0)
     return b""
@@ -326,6 +332,9 @@ def main():
         cik = cmap.get(ticker.upper())
         got = {}
         sources = []
+        STATS.update(requests=0, bytes=0, failures=0)
+        started = time.monotonic()
+        docs = []
         if cik:
             docs = documents_for(cik, day - dt.timedelta(days=180), day + dt.timedelta(days=30), anchor=day)
             for doc in docs:
@@ -353,9 +362,14 @@ def main():
                 if got:
                     sources.append(doc["url"])
         hits, total, detail = evaluate(ev["family"], ev["dates"], ev["terms"], got)
+        metrics = {"duration_s": round(time.monotonic() - started, 2), "documents": len(docs),
+                   "requests": STATS["requests"], "bytes": STATS["bytes"], "failures": STATS["failures"],
+                   "model_calls": 0, "input_tokens": 0, "output_tokens": 0, "cost_usd": 0.0,
+                   "web_search_calls": 0, "extractor": "rule-based"}
         rows.append({"event": ev["id"], "family": ev["family"], "ticker": ticker, "anchor": anchor,
                      "fields_found": f"{hits}/{total}", "result": "PASS" if total and hits == total else "FAIL",
-                     "detail": json.dumps(detail, ensure_ascii=False), "sources": ";".join(sources[:2])})
+                     "detail": json.dumps(detail, ensure_ascii=False), "sources": ";".join(sources[:2]),
+                     "metrics": json.dumps(metrics, ensure_ascii=False)})
         print(rows[-1]["event"], rows[-1]["family"], rows[-1]["fields_found"], rows[-1]["result"], flush=True)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with args.out.open("w", newline="") as fh:

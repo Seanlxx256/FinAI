@@ -282,6 +282,10 @@ def build_non_dividends() -> list[dict]:
                              "quote": "", "url": u, "host": "www.sec.gov",
                              "channel": "SEC/T1", "extractor": "sec_filing"})
         date_field = next((f for f in ("effective_date", "completion_date", "legal_effective_date") if expected.get(f)), "")
+        try:
+            metrics = json.loads(r.get("metrics") or "{}")
+        except Exception:
+            metrics = {}
         rows.append({
             "id": "ca:" + r["event"],
             "ticker": r["ticker"], "region": "US", "ca_type": r["family"],
@@ -291,7 +295,7 @@ def build_non_dividends() -> list[dict]:
             "status": "verified" if checks_ok else ("blocked" if present == 0 else "indicative"),
             "confidence": score, "confidence_parts": parts, "gt_match": checks_ok,
             "gt": expected, "agent": agent, "missing": [f for f in expected if agent.get(f) in (None, "")],
-            "evidence": evidence, "note_default": "", "metrics": {},
+            "evidence": evidence, "note_default": "", "metrics": metrics,
         })
     return rows
 

@@ -135,7 +135,16 @@
         <a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.url.slice(0, 110))}</a></li>`).join("") ||
       `<li class="muted">No first-party evidence: ${esc(r.note_default || "source unreachable")}</li>`;
     const m = r.metrics || {};
-    const metrics = m.calls ? `<h4 class="spaced">Run metrics · cost &amp; time</h4>
+    const ruleMetrics = (m.documents && !m.calls) ? `<h4 class="spaced">Run metrics · cost &amp; time</h4>
+        <div class="metric-grid">
+          <div><b>${m.duration_s || 0}s</b><span>Wall clock</span></div>
+          <div><b>${num(m.documents || 0)}</b><span>SEC documents read</span></div>
+          <div><b>${num(m.requests || 0)}</b><span>HTTP requests</span></div>
+          <div><b>${((m.bytes || 0) / 1e6).toFixed(1)} MB</b><span>Downloaded</span></div>
+          <div><b>${num(m.failures || 0)}</b><span>Fetch failures</span></div>
+          <div><b>$0.00</b><span>LLM cost (rule-based)</span></div>
+        </div>` : "";
+    const metrics = ruleMetrics || (m.calls ? `<h4 class="spaced">Run metrics · cost &amp; time</h4>
         <div class="metric-grid">
           <div><b>${m.duration_s || 0}s</b><span>Wall clock</span></div>
           <div><b>${money(m.cost_usd || 0)}</b><span>Est. cost</span></div>
@@ -147,7 +156,7 @@
           <div><b>${m.web_search_calls || 0}</b><span>Web searches</span></div>
           <div><b>${num(m.cached_input_tokens || 0)}</b><span>Cached input tokens</span></div>
         </div>` : `<h4 class="spaced">Run metrics · cost &amp; time</h4>
-        <div class="metric-grid"><div><b>—</b><span>Not recorded for this run (non-dividend baseline)</span></div></div>`;
+        <div class="metric-grid"><div><b>—</b><span>Not recorded for this run</span></div></div>`);
     const parts = r.confidence_parts || {};
     return `<tr class="detail-row" data-detail="${esc(r.id)}"><td colspan="12"><div class="detail">
       <div>

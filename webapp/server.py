@@ -30,6 +30,7 @@ SMTP_USER = os.environ.get("CA_WEBAPP_SMTP_USER", "").strip()
 SMTP_PASSWORD = os.environ.get("CA_WEBAPP_SMTP_PASSWORD", "")
 SMTP_FROM = (os.environ.get("CA_WEBAPP_SMTP_FROM") or SMTP_USER or "no-reply@localhost").strip()
 SMTP_SSL = os.environ.get("CA_WEBAPP_SMTP_SSL", "") in {"1", "true", "yes"}
+SMTP_TLS = os.environ.get("CA_WEBAPP_SMTP_TLS", "starttls").strip().lower()
 EMAIL_RX = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
 
@@ -46,7 +47,8 @@ def send_via_smtp(message: EmailMessage) -> None:
             client.send_message(message)
     else:
         with smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=30) as client:
-            client.starttls(context=context)
+            if SMTP_TLS != "none":
+                client.starttls(context=context)
             if SMTP_USER:
                 client.login(SMTP_USER, SMTP_PASSWORD)
             client.send_message(message)
