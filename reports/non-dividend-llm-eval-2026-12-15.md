@@ -163,3 +163,11 @@
   - 8-K 2024-08-19 给的是 ZT Systems 交易（规则把金额解析成 $400 billion，明显错）
   - 正确完成公告（2024-08-09）的 completion 句未被现有文档/正则捕获
 - 结论：并购提升需要 **显式定位 8-K item 2.01 完成公告文档（或 EX-99.1）**，而不是在全部 30+ 文档里靠句子打分。下轮实施：解析 filing 的 item 元数据（index/headers 中的 2.01）或在 8-K 文本中匹配 "Item 2.01" 段落后再抽 target/cash/completion。
+
+## 03:10 更新：Item 2.01 定位 + 前向窗口扩展
+
+- MERGER/SPIN_OFF 前向窗口 30→90 天（完成确认常出现在季报 Q3 10-Q，如 AMD 的 Silo AI 完成公告在 2024-10 季报中）
+- `merger_fields` 优先扫描 8-K 的 **Item 2.01** 段落（无则回退全文）；`_valid_target` 过滤噪音
+- 结果：**AMD–Silo 3/3 PASS**（Silo AI Oy / $665 million / completion 2024-08-09）
+- 汇总：ALL LLM PASS **9→10/20**；并购 completion 2/6→**3/6**、cash 1/4、target 3/5；CLEAN 仍 4/8 = 4/8
+- 仍失败：EW（JC Medical）、AMZN（MGM）、AZO（AutoAnything/2012）→ 文档中正确交易的完成句仍未被 2.01 定位到；下轮检查这些事件的 8-K 是否含 Item 2.01 及其覆盖文档

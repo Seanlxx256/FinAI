@@ -220,17 +220,20 @@ def _valid_target(name: str) -> bool:
     return True
 
 
-def merger_fields(text: str, anchor: str | None = None) -> dict:
-    """Bind target, cash consideration and completion date inside the same
-    sentence. When an anchor date is known, candidates whose completion date is
-    closest to it win, so older deals (same document, prior years) are ignored."""
+def _merger_scope(text: str) -> str:
+    """Narrow an 8-K to its Item 2.01 section (completion of acquisition)."""
+    m = re.search(r"Item\s*2\.01\b", text, re.I)
+    if not m:
+        return text
+    section = text[m.start():m.start() + 7000]
+    nxt = re.search(r"\n\s*Item\s*\d\.\d\d\b", section[20:], re.I)
+    if nxt:
+        section = section[:20 + nxt.start()]
+    return section
+
+
+def _merger_candidates(text: str, target_anchor):
     from datetime import date as _date
-    target_anchor = None
-    if anchor:
-        try:
-            target_anchor = _date.fromisoformat(anchor)
-        except ValueError:
-            target_anchor = None
     sentences = re.split(r"(?<=[.;])\s+|\n+", text)
     candidates = []
     for idx, sent in enumerate(sentences):
@@ -251,6 +254,26 @@ def merger_fields(text: str, anchor: str | None = None) -> dict:
         if target or cash or completion:
             candidates.append({"target": target, "cash_consideration": cash,
                                "completion_date": completion})
+    return candidates, sentences
+
+
+def merger_fields(text: str, anchor: str | None = None) -> dict:
+    """Bind target, cash consideration and completion date inside the same
+    sentence. When an anchor date is known, candidates whose completion date is
+    closest to it win, so older deals (same document, prior years) are ignored.
+    If the document is an 8-K with an Item 2.01 section, that section is scanned
+    first and preferred."""
+    from datetime import date as _date
+    target_anchor = None
+    if anchor:
+        try:
+            target_anchor = _date.fromisoformat(anchor)
+        except ValueError:
+            target_anchor = None
+    scope = _merger_scope(text)
+    candidates, sentences = _merger_candidates(scope, target_anchor)
+    if not candidates and scope != text:
+        candidates, sentences = _merger_candidates(text, target_anchor)
     out: dict[str, str] = {}
     if not candidates:
         return out

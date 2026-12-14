@@ -107,8 +107,9 @@ def main() -> None:
         # merger / spin-off anchors often sit at the completion date, so the
         # announcement filing can be up to a year earlier: widen those windows.
         lookback = 365 if ev["family"] in ("MERGER", "SPIN_OFF") else 180
+        lookahead = 90 if ev["family"] in ("MERGER", "SPIN_OFF") else 30
         docs = base.documents_for(cmap[ticker], day - base.dt.timedelta(days=lookback),
-                                  day + base.dt.timedelta(days=30), anchor=day,
+                                  day + base.dt.timedelta(days=lookahead), anchor=day,
                                   max_filings=10 if ev["family"] == "MERGER" else 8)
         got = {}
         for doc in docs:
