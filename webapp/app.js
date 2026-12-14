@@ -19,6 +19,8 @@
 
   const S = D.summary;
   const rows = D.rows;
+  let STATIC_MODE = false;
+  fetch("/api/email/config").then((r) => { if (!r.ok) STATIC_MODE = true; }).catch(() => { STATIC_MODE = true; });
 
   /* ---------- meta / KPIs ---------- */
   $("#run-meta").textContent = "Data generated: " + new Date().toLocaleString("en-US", { hour12: false });
@@ -256,6 +258,14 @@
     localStorage.setItem(EMAIL_KEY, JSON.stringify({ to: $("#email-to").value, subject: $("#email-subject").value, body: $("#email-body").value }));
     $("#email-send").disabled = true;
     status.textContent = "Sending…"; status.className = "muted";
+    if (STATIC_MODE) {
+      download(filename, csv, "text/csv;charset=utf-8");
+      const mailto = `mailto:${to.join(",")}?subject=${encodeURIComponent(payload.subject)}&body=${encodeURIComponent(payload.message + "\n\nThe CSV was downloaded as " + filename + " — attach it to this email.")}`;
+      status.innerHTML = `Static hosting has no email API, so the CSV was downloaded. <a href="${mailto}">Open a mail draft</a> and attach the file.`;
+      status.className = "ok";
+      $("#email-send").disabled = false;
+      return;
+    }
     try {
       const res = await fetch("/api/email", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
       const data = await res.json();

@@ -53,3 +53,38 @@ python3 webapp/server.py        # http://127.0.0.1:8899/
 
 Without SMTP configuration the API writes a ready-to-send `.eml` file (with the CSV attached)
 under `webapp/outbox/` and returns a download link in the dialog, so nothing leaves the machine.
+
+## Public deployment
+
+The site is fully static (`index.html`, `app.js`, `styles.css`, `data.js`) — any static host works.
+
+### Option A · Netlify (recommended, free public link + email API)
+1. Drag the `webapp/` folder onto https://app.netlify.com/drop → instant public URL.
+2. For **real email sending**, connect the site to Netlify Functions and set env vars:
+   - `RESEND_API_KEY` (https://resend.com — free tier)
+   - `RESEND_FROM` — e.g. `FinAI CA Evidence <alerts@yourdomain.com>` (domain must be verified in Resend;
+     for a quick test `onboarding@resend.dev` works but only delivers to your own account email)
+   `webapp/netlify.toml` + `webapp/netlify/functions/send-email.mjs` are already included.
+3. Sender shown in the email = `RESEND_FROM`.
+
+### Option B · GitHub Pages (free permanent link, no email API)
+`.github/workflows/deploy-webapp.yml` publishes `webapp/` to Pages on push to `codex/combined-ca`
+(or run the workflow manually). Enable Pages → Source: GitHub Actions in repo settings.
+Without a serverless backend the Send-email button falls back to **CSV download + mailto draft**.
+
+### Option C · Any web server / VPS
+```bash
+python3 webapp/server.py        # or copy webapp/ to nginx; SMTP env vars as above
+```
+
+### Deployed mode vs local server
+| Mode | `/api/email` | Behaviour |
+|---|---|---|
+| Local `server.py` | yes | SMTP if configured, else `.eml` file |
+| Static hosting | no | CSV download + prefilled `mailto:` draft (file must be attached) |
+| Netlify + RESEND_API_KEY | yes | real email via Resend |
+
+### Email sender
+- Local SMTP mode: `CA_WEBAPP_SMTP_FROM` (falls back to `CA_WEBAPP_SMTP_USER`)
+- Local fallback `.eml`: `no-reply@localhost`
+- Netlify/Resend: `RESEND_FROM`
