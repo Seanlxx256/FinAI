@@ -69,11 +69,13 @@ def llm_extract(client, profile: str, event: dict, docs: list[dict]) -> tuple[di
     text = getattr(response, "text", "") or ""
     match = re.search(r"\{.*\}", text, re.S)
     parsed = json.loads(match.group(0)) if match else {}
-    usage = getattr(response, "usage", None)
-    tokens_in = int(getattr(usage, "input_tokens", 0) or 0) if usage else 0
-    tokens_out = int(getattr(usage, "output_tokens", 0) or 0) if usage else 0
+    tokens_in = int(getattr(response, "input_tokens", 0) or 0)
+    tokens_out = int(getattr(response, "output_tokens", 0) or 0)
+    latency = int(getattr(response, "latency_ms", latency) or latency)
+    cost = (tokens_in * 2.0 + tokens_out * 10.0) / 1_000_000  # gpt-6.1-sol price table
     return parsed.get("fields", {}), {"calls": 1, "input_tokens": tokens_in,
-                                      "output_tokens": tokens_out, "model_latency_ms": latency}
+                                      "output_tokens": tokens_out, "model_latency_ms": latency,
+                                      "cost_usd": round(cost, 6)}
 
 
 def main() -> None:
