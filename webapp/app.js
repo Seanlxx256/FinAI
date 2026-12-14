@@ -90,8 +90,9 @@
   function confCell(r) {
     const parts = r.confidence_parts || {};
     const scale = CONF_SCALE[r.confidence] || "";
-    const tip = `${r.confidence}/5 · ${scale}\nBreakdown: completeness ${parts.completeness ?? "-"}/2 · authority ${parts.authority ?? "-"}/2 · consistency ${parts.verification ?? "-"}/1`;
-    return `<span class="conf ${r.confidence <= 2 ? "low" : ""}" title="${esc(tip)}"><b class="conf-num">${r.confidence}</b></span>`;
+    const tip = [`${r.confidence}/5`, scale,
+      `Breakdown: completeness ${parts.completeness ?? "-"}/2 · authority ${parts.authority ?? "-"}/2 · consistency ${parts.verification ?? "-"}/1`].join("|");
+    return `<span class="conf ${r.confidence <= 2 ? "low" : ""}" data-tip="${esc(tip)}" tabindex="0"><b class="conf-num">${r.confidence}</b></span>`;
   }
   function sourceChips(r) {
     const set = new Set(r.evidence.map(e => e.channel));
@@ -320,6 +321,37 @@
     saveJSON(NOTES_KEY, NOTES);
     t.classList.toggle("has-note", !!val.trim());
   });
+
+  const tipEl = document.createElement("div");
+  tipEl.className = "conf-tip-fixed";
+  document.body.appendChild(tipEl);
+  function showTip(target) {
+    const lines = (target.dataset.tip || "").split("|");
+    tipEl.innerHTML = lines.map((line, i) => i === 0 ? `<b>${esc(line)}</b>` : `<div>${esc(line)}</div>`).join("");
+    tipEl.style.display = "block";
+    const rect = target.getBoundingClientRect();
+    const width = Math.min(340, window.innerWidth - 16);
+    tipEl.style.width = width + "px";
+    const height = tipEl.offsetHeight;
+    let top = rect.top - height - 10;
+    if (top < 8) top = rect.bottom + 10;
+    let left = rect.left + rect.width / 2 - width / 2;
+    left = Math.max(8, Math.min(left, window.innerWidth - width - 8));
+    tipEl.style.top = top + "px";
+    tipEl.style.left = left + "px";
+  }
+  document.addEventListener("mouseover", (ev) => {
+    const c = ev.target.closest("[data-tip]");
+    if (c) showTip(c);
+  });
+  document.addEventListener("mouseout", (ev) => {
+    if (ev.target.closest("[data-tip]")) tipEl.style.display = "none";
+  });
+  document.addEventListener("focusin", (ev) => {
+    const c = ev.target.closest("[data-tip]");
+    if (c) showTip(c);
+  });
+  document.addEventListener("focusout", () => { tipEl.style.display = "none"; });
 
   render();
 })();

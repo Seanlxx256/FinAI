@@ -170,6 +170,10 @@ tbody td{padding:10px 9px}
 .bar .fill.blocked{background:var(--red)}
 
 /* number-only confidence with explanatory tooltip */
-.conf-num{font-variant-numeric:tabular-nums;font-size:15px;font-weight:700;border-bottom:1px dotted var(--line-strong);cursor:help;padding:0 2px}
+.conf-num{font-variant-numeric:tabular-nums;font-size:15px;font-weight:700;border-bottom:1px dotted var(--line-strong);cursor:default;padding:0 2px}
+.conf:hover .conf-num{border-bottom-style:solid}
+.conf-tip-fixed{position:fixed;z-index:200;max-width:340px;background:#111;color:#fff;padding:10px 12px;font-size:11px;line-height:1.55;border-left:3px solid var(--red);box-shadow:0 6px 18px rgba(0,0,0,.25);display:none;pointer-events:none;text-align:left;font-weight:400;letter-spacing:0;text-transform:none}
+.conf-tip-fixed b{display:block;font-size:12px;margin-bottom:4px;color:#fff}
+.conf-tip-fixed div{margin-top:2px;color:#ddd}
 .conf.low .conf-num{color:var(--red);border-bottom-color:var(--red)}
 .conf-legend{font-size:12px;color:var(--muted);margin:0 0 10px;letter-spacing:.01em}
