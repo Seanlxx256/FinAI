@@ -94,13 +94,30 @@ ANCHOR_KEYS = ("announcement_date", "disclosure_date", "completion_date", "effec
                "distribution_date", "scheduled_trade_date", "record_date")
 
 
-def anchor_date(ev):
-    """Resolve the event anchor across GT date aliases (some events only carry
-    distribution_date / scheduled_trade_date / disclosure_date)."""
+# Dates a point-in-time task may legitimately know before extraction.
+TASK_ANCHOR_KEYS = ("announcement_date", "disclosure_date")
+
+
+def benchmark_anchor(ev):
+    """Return (date, key, leaked) for an event.
+
+    Only announcement_date / disclosure_date are legitimate task inputs. If an
+    event only carries answer-side dates (completion/effective/scheduled trade),
+    using them as the search anchor would leak the answer, so the event is
+    flagged leaked=True and excluded from clean generalisation metrics.
+    """
+    for key in TASK_ANCHOR_KEYS:
+        if ev["dates"].get(key):
+            return ev["dates"][key], key, False
     for key in ANCHOR_KEYS:
         if ev["dates"].get(key):
-            return ev["dates"][key]
-    return None
+            return ev["dates"][key], key, True
+    return None, None, False
+
+
+def anchor_date(ev):
+    """Backward-compatible anchor alias resolver (prefers task-known dates)."""
+    return benchmark_anchor(ev)[0]
 
 
 def cik_map():

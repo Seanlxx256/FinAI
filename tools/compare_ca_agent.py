@@ -38,6 +38,7 @@ def main() -> None:
     for eid, ev in events.items():
         rule = rule_rows.get(eid, {})
         item = llm.get(eid)
+        anchor, anchor_key, anchor_leaked = base.benchmark_anchor(ev)
         if item:
             hits, total, detail = base.evaluate(ev["family"], ev["dates"], ev["terms"], item.get("fields") or {})
             missing = [k for k, v in detail.items() if not v["ok"]]
@@ -49,12 +50,14 @@ def main() -> None:
                          "documents": m.get("documents", ""), "calls": m.get("model_calls", ""),
                          "tokens_in": m.get("input_tokens", ""), "tokens_out": m.get("output_tokens", ""),
                          "cost_usd": m.get("cost_usd", ""), "duration_s": m.get("duration_s", ""),
-                         "model_latency_ms": m.get("model_latency_ms", "")})
+                         "model_latency_ms": m.get("model_latency_ms", ""),
+                         "anchor_key": anchor_key or "", "anchor_leaked": anchor_leaked})
         else:
             rows.append({"event": eid, "family": ev["family"], "rule_result": rule.get("result", ""),
                          "rule_fields": rule.get("fields_found", ""), "llm_fields": "", "llm_result": "NOT_RUN",
                          "llm_missing": "", "documents": "", "calls": "", "tokens_in": "", "tokens_out": "",
-                         "cost_usd": "", "duration_s": "", "model_latency_ms": ""})
+                         "cost_usd": "", "duration_s": "", "model_latency_ms": "",
+                         "anchor_key": anchor_key or "", "anchor_leaked": anchor_leaked})
 
     out = Path(args.out)
     out.parent.mkdir(exist_ok=True)
@@ -66,8 +69,15 @@ def main() -> None:
     print(f"{'event':32s} {'family':22s} {'rule':6s} {'llm':6s} {'missing'}")
     for r in rows:
         print(f"{r['event']:32s} {r['family']:22s} {r['rule_result']:6s} {r['llm_result']:6s} {r['llm_missing']}")
-    print(f"\nrule PASS: {sum(1 for r in rows if r['rule_result']=='PASS')}/{len(rows)}"
+    clean = [r for r in rows if not r["anchor_leaked"]]
+    leaked = [r for r in rows if r["anchor_leaked"]]
+    print(f"\nALL   rule PASS: {sum(1 for r in rows if r['rule_result']=='PASS')}/{len(rows)}"
           f" | LLM PASS (completed {len(done)}/{len(rows)}): {sum(1 for r in rows if r['llm_result']=='PASS')}")
+    print(f"CLEAN (anchor from announcement/disclosure only) n={len(clean)}: "
+          f"rule {sum(1 for r in clean if r['rule_result']=='PASS')}/{len(clean)}"
+          f" | LLM {sum(1 for r in clean if r['llm_result']=='PASS')}/{len(clean)}")
+    if leaked:
+        print("EXCLUDED (anchor only from answer-side dates): " + ", ".join(f"{r['event']} ({r['anchor_key']})" for r in leaked))
     if done:
         print("LLM fields: " + ", ".join(f"{r['event']}={r['llm_fields']}" for r in done))
     print("wrote", out)

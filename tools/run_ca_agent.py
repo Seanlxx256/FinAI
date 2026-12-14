@@ -58,9 +58,11 @@ def llm_extract(client, profile: str, event: dict, docs: list[dict]) -> tuple[di
     excerpts = []
     for doc in docs[:4]:
         excerpts.append(f"--- {doc['form']} {doc['filed']} {doc['url']}\n{doc['text'][:12000]}")
-    user = (f"Event: {event['id']} family={event['family']} ticker={event['ticker']} "
-            f"anchor={event['anchor']}\nFields to fill: {', '.join(fields)}\n\n"
-            "SEC / issuer documents:\n" + "\n\n".join(excerpts) +
+    # NOTE: never include the event id or any GT-derived date in the prompt.
+    user = (f"Task: identify {event['family'].lower().replace('_', ' ')} for ticker {event['ticker']}. "
+            f"Task date (known before extraction): {event['anchor']}\n"
+            f"Fields to fill: {', '.join(fields)}\n\n"
+            "Primary documents (SEC / issuer):\n" + "\n\n".join(excerpts) +
             "\n\nReturn JSON: {\"fields\": {field: value}, \"quotes\": {field: exact sentence}}")
     started = time.monotonic()
     response = client.complete(system=task_profiles.prompt_for(profile) or "Extract fields from the documents.",
@@ -95,7 +97,7 @@ def main() -> None:
     client = model_client() if args.llm else None
     for ev in events:
         ticker = ev["security_id"].split(":")[1]
-        anchor = base.anchor_date(ev)
+        anchor, anchor_key, anchor_leaked = base.benchmark_anchor(ev)
         if not anchor:
             print(json.dumps({"event": ev["id"], "family": ev["family"], "skipped": "no_anchor_date"}))
             continue
@@ -143,7 +145,8 @@ def main() -> None:
                             "cost_usd": usage.get("cost_usd", 0.0),
                             "model_latency_ms": usage["model_latency_ms"]})
         print(json.dumps({"event": ev["id"], "family": ev["family"], "profile": PROFILE[ev["family"]],
-                          "fields": got, "metrics": metrics}, ensure_ascii=False))
+                          "fields": got, "anchor_key": anchor_key, "anchor_leaked": anchor_leaked,
+                          "metrics": metrics}, ensure_ascii=False))
 
 
 if __name__ == "__main__":

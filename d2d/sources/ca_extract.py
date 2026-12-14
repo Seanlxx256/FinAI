@@ -139,7 +139,7 @@ def _distance_to_anchor(dates: dict, anchor: str) -> int:
 def split_fields(text: str, anchor: str | None = None) -> dict:
     """Ratio plus role-labelled dates from the split sentences.
 
-    Issuers mention earlier splits too (NVDA's 2021 4-for-1 next to its 2024
+    Issuers mention earlier splits too (a 2021 4-for-1 next to a 2024
     10-for-1), so when an anchor date is known the window whose dates sit
     closest to it wins.
     """
@@ -225,7 +225,7 @@ def spin_fields(text: str) -> dict:
         if names:
             out.setdefault("child_name", names[0])
             out["children"] = names[:6]
-        # Press releases often carry the child's ticker inline: "Kenvue Inc. (NYSE: KVUE)".
+        # Press releases often carry the child's ticker inline: "Acme Inc. (NYSE: ACME)".
         tickers = re.findall(r"\((?:NYSE|Nasdaq|TSX|TSXV)\s*:\s*([A-Z]{1,5})\)", window)
         if tickers:
             out["tickers"] = list(dict.fromkeys(tickers))[:4]

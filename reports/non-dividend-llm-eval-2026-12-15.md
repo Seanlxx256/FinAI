@@ -53,3 +53,21 @@
 1. evaluate 增加规范化：公司名（去 Inc./Corp./Ltd.、别名）、金额（$665M/$665 million）、比例（N-for-M）
 2. 排查 GOOGL 文档为空（anchor=2022-07-15 窗口内 FORMS 是否命中）
 3. 明确 JNJ-Ollin 这类 pending deal 的 GT 字段期望
+
+## 00:58 更新：防泄漏审计 + 时间优化后评测
+
+### 防泄漏（不能背答案）
+- P0 审计发现：原 20 题中有 **12 题 GT 没有 announcement/disclosure 日期**，之前把 completion/effective/scheduled/distribution 当 anchor → 等于用答案日期去检索、属于泄漏。
+- 新增 `benchmark_anchor()`：仅 `announcement_date` / `disclosure_date` 视为任务已知输入；其余日期只作 fallback 并标记 `anchor_leaked=True`，从 clean 指标中剔除。
+- LLM prompt 去标识：不再包含 event id（如 `crwd-split-20260701` 本身就泄露 effective date），只给 ticker、family、任务日期与一手文档。
+- 缓存只存 SEC 原始文档（按 URL），不含 GT/抽取结果。
+- **Clean 指标（n=8，anchor 为公告/披露日）**：规则 3/8、LLM 3/8（CRWD/TSLA/APH）；ALL(含 12 个泄漏题) 7/20 仅作参考，不作为泛化结论。
+- P0 关键待办：为 12 个泄漏事件补 GT 的 announcement_date（来源 8-K 首报日）后重评，才能得到完整泛化基准。
+
+### 时间优化后
+| 运行 | 平均单事件 | 备注 |
+|---|---|---|
+| 优化前 | 123.4s | 顺序抓取 |
+| 优化后 · 冷缓存全量(20) | **13.4s** | 并行抓取 + 节流 |
+| 优化后 · 热缓存全量(20) | **3.6s** | 磁盘缓存命中（max 13.5s） |
+- 20 事件：20 次 LLM 调用、113,348/4,079 tokens、$0.2675
