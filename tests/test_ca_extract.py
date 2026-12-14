@@ -156,3 +156,20 @@ class SpinCompletionTests(unittest.TestCase):
         from d2d.sources.ca_extract import pick_spin_completion
         self.assertEqual(pick_spin_completion(["2023-08-30", "2023-08-23", "2023-08-21"], "2023-08-23"), "2023-08-23")
         self.assertEqual(pick_spin_completion(["2025-02-24", "2025-02-21", "2025-02-26"], "2025-02-21"), "2025-02-21")
+
+class SplitDateRoleTests(unittest.TestCase):
+    def test_market_effective_from_trading_sentence(self):
+        text = ("On November 7, 2024, the Company announced a four-for-one forward stock split. "
+                "Prior to market open on December 4, 2024, trading is expected to commence on a split-adjusted basis.")
+        fields = split_fields(text, anchor="2024-12-03")
+        self.assertEqual(fields.get("new_per_old"), "4-for-1")
+        self.assertEqual(fields.get("market_effective_date"), "2024-12-04")
+
+    def test_record_holder_beats_dividend_record_date(self):
+        text = ("The Company announced a ten-for-one forward stock split. "
+                "Each record holder of common stock as of the close of market on Thursday, June 6, 2024 will receive nine additional shares. "
+                "The increased dividend will be paid on Friday, June 28, 2024, to all shareholders of record on Tuesday, June 11, 2024. "
+                "Trading is expected to commence on a split-adjusted basis at market open on Monday, June 10, 2024.")
+        fields = split_fields(text, anchor="2024-05-22")
+        self.assertEqual(fields.get("record_date"), "2024-06-06")
+        self.assertEqual(fields.get("market_effective_date"), "2024-06-10")

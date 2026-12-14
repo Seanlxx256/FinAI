@@ -208,3 +208,16 @@
 - 分拆字段：parent_ticker 3/3、child_ticker 3/3、completion_date **3/3 = 100%**
 - 汇总：ALL LLM PASS **15/20**（规则 8/20）；CLEAN 4/8 = 4/8
 - 剩余失败 5 题：ANET（缺 market_effective）、NVDA（record/effective）、AMZN 拆股（market）、OTHER×2
+
+## 06:35 更新：拆股日期角色（ANET/AMZN 转 PASS）
+
+- `split_fields` 增加跨窗口句子扫描：
+  - `split-adjusted` 交易句 → market_effective_date（取距短语最近的日期）
+  - `record holder ... as of the close of market` 句 → record_date（优先于分红 record date）
+- 结果：
+  - ANET：4-for-1 / 2024-11-07 / legal 2024-12-03 / market 2024-12-04 → **4/4 PASS**
+  - AMZN：20-for-1 / market 2022-06-06 → **2/2 PASS**
+  - NVDA：record 2024-06-06 ✓、market 2024-06-10 ✓、ratio ✓、announcement ✓，仅 effective（GT 6-10 vs 抽 6-06）仍差 → 3/4
+  - TSLA/CRWD/AVGO/APH/GOOGL 保持 PASS
+- 拆股字段：new_per_old 8/8、record 5/5、legal 1/1、market 5/5、effective 4/5
+- **ALL LLM PASS 17/20（规则 8/20）；CLEAN 5/8**；剩余失败：NVDA effective、OTHER×2

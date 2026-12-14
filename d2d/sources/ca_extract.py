@@ -178,6 +178,39 @@ def split_fields(text: str, anchor: str | None = None) -> dict:
             continue
         for key, value in other.items():
             best.setdefault(key, value)
+    # Trading-start / record-holder sentences often sit outside the ratio
+    # window (legal boilerplate in between), so scan for them explicitly.
+    anchor_day = None
+    if anchor:
+        try:
+            from datetime import date as _date
+            anchor_day = _date.fromisoformat(anchor)
+        except ValueError:
+            anchor_day = None
+    for sent in _sentences(text):
+        low = sent.lower()
+        dates = [iso for _s, _e, iso in dates_in(sent)]
+        if not dates:
+            continue
+        if anchor_day is not None:
+            dates = [iso for iso in dates
+                     if abs((_date.fromisoformat(iso) - anchor_day).days) <= 45]
+            if not dates:
+                continue
+        if "split-adjusted" in low:
+            # the explicit "trading begins on a split-adjusted basis on DATE"
+            # sentence is authoritative; pick the date nearest that phrase
+            phrase = low.find("split-adjusted")
+            raw_dates = dates_in(sent)
+            if raw_dates:
+                nearest = min(raw_dates, key=lambda item: min(abs(item[0] - phrase), abs(item[1] - phrase)))
+                best["market_effective_date"] = nearest[2]
+        if ("record holder" in low or "holders of record" in low) and \
+                ("close of market" in low or "as of" in low) and not best.get("record_date"):
+            best["record_date"] = dates[0]
+        if "record holder" in low and "close of market" in low:
+            # the record-holder sentence is authoritative over dividend side dates
+            best["record_date"] = dates[0]
     return best
 
 
