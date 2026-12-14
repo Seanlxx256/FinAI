@@ -105,10 +105,14 @@ def main() -> None:
                                   day + base.dt.timedelta(days=30), anchor=day)
         got = {}
         for doc in docs:
-            rule = RULE.get(ev["family"])
-            if rule:
-                for k, v in rule(doc["text"]).items():
-                    got.setdefault(k, v)
+            # splits need the event anchor to ignore earlier splits in old filings
+            if ev["family"] == "STOCK_SPLIT":
+                sub = ca_extract.split_fields(doc["text"], anchor)
+            else:
+                rule = RULE.get(ev["family"])
+                sub = rule(doc["text"]) if rule else {}
+            for k, v in sub.items():
+                got.setdefault(k, v)
         metrics = {"duration_s": round(time.monotonic() - started, 2), "documents": len(docs),
                    "requests": base.STATS["requests"], "bytes": base.STATS["bytes"],
                    "model_calls": 0, "input_tokens": 0, "output_tokens": 0, "cost_usd": 0.0}
@@ -121,6 +125,7 @@ def main() -> None:
                     got.setdefault(k, v)
             metrics.update({"model_calls": usage["calls"], "input_tokens": usage["input_tokens"],
                             "output_tokens": usage["output_tokens"],
+                            "cost_usd": usage.get("cost_usd", 0.0),
                             "model_latency_ms": usage["model_latency_ms"]})
         print(json.dumps({"event": ev["id"], "family": ev["family"], "profile": PROFILE[ev["family"]],
                           "fields": got, "metrics": metrics}, ensure_ascii=False))
