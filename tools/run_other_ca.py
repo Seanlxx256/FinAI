@@ -5,7 +5,9 @@ The point is a first honest baseline: which of these can SEC filings answer at
 all, and with what precision.
 """
 from __future__ import annotations
-import argparse, csv, datetime as dt, json, re, sys, time
+import argparse, csv, datetime as dt, hashlib, json, re, sys, threading, time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path as _Path
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from d2d.transport import verified_tls_context
@@ -24,17 +26,52 @@ WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven"
          "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "twenty": 20}
 
 
-STATS = {"requests": 0, "bytes": 0, "failures": 0}
+STATS = {"requests": 0, "bytes": 0, "failures": 0, "cache_hits": 0}
+_STATS_LOCK = threading.Lock()
+_RATE_LOCK = threading.Lock()
+_RATE_LAST = [0.0]
+_CACHE_DIR = _Path("/tmp/ca-sec-cache")
+_RATE_MIN = 0.13  # ~7.5 req/s, under SEC's 10 req/s fair-access limit
 
 
-def fetch(url, timeout=60, tries=2):
+def _throttle():
+    with _RATE_LOCK:
+        now = time.monotonic()
+        wait = _RATE_LAST[0] + _RATE_MIN - now
+        if wait > 0:
+            time.sleep(wait)
+            now = time.monotonic()
+        _RATE_LAST[0] = now
+
+
+def _cache_path(url: str):
+    return _CACHE_DIR / hashlib.sha1(url.encode()).hexdigest()
+
+
+def fetch(url, timeout=60, tries=2, use_cache=True):
+    cache = _cache_path(url) if use_cache and url.startswith("https://www.sec.gov/Archives/") else None
+    if cache is not None and cache.exists():
+        raw = cache.read_bytes()
+        with _STATS_LOCK:
+            STATS["cache_hits"] += 1
+        return raw
     for _ in range(tries):
         try:
+            _throttle()
             raw = urlopen(Request(url, headers=UA), timeout=timeout, context=CTX).read()
-            STATS["requests"] += 1
-            STATS["bytes"] += len(raw)
+            with _STATS_LOCK:
+                STATS["requests"] += 1
+                STATS["bytes"] += len(raw)
+            if cache is not None and len(raw) <= 8_000_000:
+                try:
+                    _CACHE_DIR.mkdir(exist_ok=True)
+                    cache.write_bytes(raw)
+                except OSError:
+                    pass
             return raw
         except Exception:
+            with _STATS_LOCK:
+                STATS["failures"] += 1
             time.sleep(1.0)
     return b""
 
@@ -102,12 +139,16 @@ def ticker_for_name(name, titles):
     return None
 
 
-def documents_for(cik, start, end, anchor=None, max_filings=8, max_docs=6):
+def documents_for(cik, start, end, anchor=None, max_filings=8, max_docs=6, workers=6):
+    """Fetch the relevant SEC filings for an event in parallel (bounded fan-out).
+
+    Sequential fetching of 30-40 documents dominated the per-event wall clock
+    (~2 min/event); index and document requests now run through a small thread
+    pool with a global ~7.5 req/s throttle and an on-disk cache.
+    """
     sub = None
-    # SEC throttles bursty clients; back off progressively instead of dropping
-    # the ticker (a busy benchmark run can otherwise see all-empty results).
     for attempt in range(6):
-        blob = fetch(f"https://data.sec.gov/submissions/CIK{cik:010d}.json")
+        blob = fetch(f"https://data.sec.gov/submissions/CIK{cik:010d}.json", use_cache=False)
         if blob:
             try:
                 sub = json.loads(blob.decode("utf-8", "ignore"))
@@ -121,39 +162,50 @@ def documents_for(cik, start, end, anchor=None, max_filings=8, max_docs=6):
     rows = [(f, d, a, doc) for f, d, a, doc in
             zip(recent["form"], recent["filingDate"], recent["accessionNumber"], recent.get("primaryDocument", []))
             if f in FORMS and start <= dt.date.fromisoformat(d) <= end]
-    # The declaration usually sits in the filing closest to the announcement;
-    # taking the newest filings first pushed that 8-K out of the budget.
     if anchor is not None:
         rows.sort(key=lambda row: (abs((dt.date.fromisoformat(row[1]) - anchor).days),
                                    0 if row[0].startswith("8-K") else 1))
-    out = []
-    for f, d, a, filing_primary in rows[:max_filings]:
-        time.sleep(0.25)
+    rows = rows[:max_filings]
+
+    def _fetch_index(row):
+        f, d, a, filing_primary = row
         base = f"https://www.sec.gov/Archives/edgar/data/{cik}/{a.replace('-', '')}/"
         try:
             idx = json.loads(fetch(base + "index.json"))
         except Exception:
-            continue
+            return None
         names = [it["name"] for it in idx.get("directory", {}).get("item", [])
                  if it["name"].endswith((".htm", ".html")) and not re.match(r"R\d+\.html?$", it["name"], re.I)]
 
         def _rank(name):
             low = name.lower()
             if "ex99" in low or "ex-99" in low:
-                return 0                     # the announcement itself
+                return 0
             if "ex10" in low or "ex-10" in low:
                 return 3
             return 1 if low == (filing_primary or "").lower() else 2
         names.sort(key=_rank)
-        for n in names[:max(max_docs, 6)]:
-            raw = fetch(base + n)
-            if not raw:
-                continue
-            try:
-                text = parse_document(raw, url=base + n)["text"]
-            except Exception:
-                continue
-            out.append({"form": f, "filed": d, "url": base + n, "text": text})
+        return (f, d, base, names[:max(max_docs, 6)])
+
+    index_rows = []
+    with ThreadPoolExecutor(max_workers=min(workers, max(1, len(rows)))) as pool:
+        for res in pool.map(_fetch_index, rows):
+            if res:
+                index_rows.append(res)
+
+    jobs = [(f, d, base, n) for (f, d, base, names) in index_rows for n in names]
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        raws = list(pool.map(lambda job: fetch(job[2] + job[3]), jobs))
+
+    out = []
+    for (f, d, base, n), raw in zip(jobs, raws):
+        if not raw:
+            continue
+        try:
+            text = parse_document(raw, url=base + n)["text"]
+        except Exception:
+            continue
+        out.append({"form": f, "filed": d, "url": base + n, "text": text})
     return out
 
 
