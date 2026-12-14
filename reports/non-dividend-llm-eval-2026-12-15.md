@@ -154,3 +154,12 @@
   - EW / AMZN / AZO 仍抓到旧交易（JC Medical / MGM / 2012 IMC）→ 需要**按 8-K 2.01（完成公告）所在文档**限定抽取范围，而不是全文档扫描
   - AMZN 目标别名 `1Life Healthcare, Inc. (One Medical)` 归一化已支持，但抽取仍需取到正确公司
 - 全量不变：ALL 规则 8/20、LLM 9/20；CLEAN 4/8 = 4/8（12 个 GT 缺 announcement 的题仍被排除）
+
+## 02:50 更新：并购两阶段合并试验（已回退）+ 诊断
+
+- 尝试"按完成日距 anchor 最近挑文档"的两阶段合并 → **回归**（AMD 变成 Xilinx/$5.3B、AZO 变成 AutoAnything），说明当正确交易的完成句未能从抓取文档中抽到时，按距离排序反而会选中错误的旧交易。**已回退到上一版**（保留 target 3/5、cash 1/4、completion 2/6 的版本）。
+- 诊断发现（AMD）：
+  - 10-Q 2024-07-31 正确给出 Silo AI Oy + $665 million（无 completion_date）
+  - 8-K 2024-08-19 给的是 ZT Systems 交易（规则把金额解析成 $400 billion，明显错）
+  - 正确完成公告（2024-08-09）的 completion 句未被现有文档/正则捕获
+- 结论：并购提升需要 **显式定位 8-K item 2.01 完成公告文档（或 EX-99.1）**，而不是在全部 30+ 文档里靠句子打分。下轮实施：解析 filing 的 item 元数据（index/headers 中的 2.01）或在 8-K 文本中匹配 "Item 2.01" 段落后再抽 target/cash/completion。
