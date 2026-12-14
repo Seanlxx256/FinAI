@@ -240,6 +240,41 @@
   });
 
   /* ---------- email ---------- */
+  function utf8B64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = "";
+    for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+    return btoa(bin);
+  }
+  function wrap76(b64) { return b64.replace(/(.{76})/g, "$1\r\n").trim(); }
+  function buildEml({ to, subject, body, filename, csv }) {
+    const boundary = "----=_FinAI_" + Date.now();
+    const lines = [
+      "From: FinAI CA Evidence <no-reply@localhost>",
+      "To: " + to.join(", "),
+      "Subject: =?UTF-8?B?" + utf8B64(subject) + "?=",
+      "Date: " + new Date().toUTCString(),
+      "MIME-Version: 1.0",
+      'Content-Type: multipart/mixed; boundary="' + boundary + '"',
+      "",
+      "--" + boundary,
+      "Content-Type: text/plain; charset=UTF-8",
+      "Content-Transfer-Encoding: base64",
+      "",
+      wrap76(utf8B64(body)),
+      "",
+      "--" + boundary,
+      'Content-Type: text/csv; name="' + filename + '"',
+      "Content-Transfer-Encoding: base64",
+      'Content-Disposition: attachment; filename="' + filename + '"',
+      "",
+      wrap76(utf8B64(csv)),
+      "",
+      "--" + boundary + "--",
+      "",
+    ];
+    return lines.join("\r\n");
+  }
   const dialog = $("#email-dialog");
   function openEmail() {
     const list = state.lastFiltered;
@@ -268,9 +303,10 @@
     $("#email-send").disabled = true;
     status.textContent = "Sending…"; status.className = "muted";
     if (STATIC_MODE) {
-      download(filename, csv, "text/csv;charset=utf-8");
-      const mailto = `mailto:${to.join(",")}?subject=${encodeURIComponent(payload.subject)}&body=${encodeURIComponent(payload.message + "\n\nThe CSV was downloaded as " + filename + " — attach it to this email.")}`;
-      status.innerHTML = `Static hosting has no email API, so the CSV was downloaded. <a href="${mailto}">Open a mail draft</a> and attach the file.`;
+      const emlName = `ca-evidence-${stamp()}.eml`;
+      const eml = buildEml({ to, subject: payload.subject, body: payload.message, filename, csv });
+      download(emlName, eml, "message/rfc822");
+      status.innerHTML = `Static hosting: downloaded <b>${emlName}</b> — open it in your mail client; recipients, subject and the CSV attachment (<code>${esc(filename)}</code>) are already set. Webmail users: use <b>Export CSV</b> and attach it manually.`;
       status.className = "ok";
       $("#email-send").disabled = false;
       return;
