@@ -175,10 +175,33 @@ def documents_for(cik, start, end, anchor=None, max_filings=8, max_docs=6, worke
         time.sleep(2 * (attempt + 1))
     if not sub:
         return []
-    recent = sub["filings"]["recent"]
-    rows = [(f, d, a, doc) for f, d, a, doc in
-            zip(recent["form"], recent["filingDate"], recent["accessionNumber"], recent.get("primaryDocument", []))
-            if f in FORMS and start <= dt.date.fromisoformat(d) <= end]
+    # `filings.recent` only holds the latest ~1000 filings; older events need the
+    # additional submissions files (otherwise 2022 windows return zero filings).
+    chunks = [sub["filings"]["recent"]]
+    for info in sub["filings"].get("files") or []:
+        try:
+            lo = dt.date.fromisoformat(info.get("filingFrom", "1900-01-01"))
+            hi = dt.date.fromisoformat(info.get("filingTo", "1900-01-01"))
+        except ValueError:
+            continue
+        if hi < start or lo > end:
+            continue
+        name = info.get("name") or ""
+        if not name:
+            continue
+        blob = fetch(f"https://data.sec.gov/submissions/{name}", use_cache=False)
+        if not blob:
+            continue
+        try:
+            chunks.append(json.loads(blob.decode("utf-8", "ignore")))
+        except ValueError:
+            continue
+    rows = []
+    for chunk in chunks:
+        rows += [(f, d, a, doc) for f, d, a, doc in
+                 zip(chunk.get("form", []), chunk.get("filingDate", []),
+                     chunk.get("accessionNumber", []), chunk.get("primaryDocument", []))
+                 if f in FORMS and start <= dt.date.fromisoformat(d) <= end]
     if anchor is not None:
         rows.sort(key=lambda row: (abs((dt.date.fromisoformat(row[1]) - anchor).days),
                                    0 if row[0].startswith("8-K") else 1))

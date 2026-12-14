@@ -78,3 +78,9 @@
 - 规则基线用新评测重跑（缓存已热）→ **8/20**（原 7/20）；LLM 统一 runner → **8/20**（jnj-ollin target "Ollin Biosciences, Inc." 归一后 PASS）
 - CLEAN（anchor 仅 announcement/disclosure，n=8）：规则 **4/8**、LLM **4/8**；12 个 GT 缺任务日期的事件仍标记 `anchor_leaked=True` 剔除
 - 下一步：为 12 个事件补 GT announcement_date（来源 8-K 首报日）→ 全 20 题 clean 评测；然后 P1
+
+## 01:25 更新：修复历史事件文档为空（GOOGL）
+- 根因：`data.sec.gov/submissions` 的 `filings.recent` 只含最近 ~1000 条；2022 年的 10-Q/8-K 落在 additional `submissions-*.json` 文件里 → GOOGL 窗口 0 篇。
+- 修复：`documents_for` 按 filingFrom/filingTo 读取覆盖窗口的 additional submissions 文件并合并。
+- 结果：`googl-split-20220718` 文档 0 → 36 篇；抽取字段：20-for-1 / effective 2022-07-15 / market_effective 2022-07-18 → GT 3/3 PASS（耗时 3.76s，热缓存）。
+- 汇总：ALL 规则 8/20 vs LLM **9/20**；CLEAN（n=8，公告/披露 anchor）规则 4/8、LLM 4/8。GOOGL 仍因 GT 缺公告日（anchor=distribution_date）标为 leaked，不计入 clean。
