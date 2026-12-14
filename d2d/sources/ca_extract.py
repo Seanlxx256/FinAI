@@ -337,6 +337,13 @@ def merger_fields(text: str, anchor: str | None = None) -> dict:
         fallback = _date_after(scope, re.compile(r"complet(?:ed|ion)", re.I), limit=240)
         if fallback:
             out["completion_date"] = fallback
+    explicit_cash = re.search(
+        r"cash consideration(?:\s+of|\s+totaling|\s+was)?(?:\s+approximately)?\s*\$\s*"
+        r"([\d,.]+)\s*(million|billion)", text, re.I)
+    if explicit_cash and out.get("target"):
+        # explicit "cash consideration" wins over a "total consideration" figure
+        out["cash_consideration"] = (f"${explicit_cash.group(1).replace(',', '')} "
+                                     f"{explicit_cash.group(2).lower()}")
     if "cash_consideration" not in out and out.get("target"):
         # cash may sit in the same paragraph as the target, not the same sentence
         idx = scope.find(out["target"])
