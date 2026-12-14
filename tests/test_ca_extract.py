@@ -86,3 +86,12 @@ class MergerAnchorTests(unittest.TestCase):
     def test_all_caps_heading_is_not_a_target(self):
         fields = merger_fields("The Company completed the acquisition of INTANGIBLE ASSETS on February 22, 2023 for $3.5 billion.")
         self.assertNotEqual(fields.get("target"), "INTANGIBLE ASSETS")
+
+class MergerParagraphFallbackTests(unittest.TestCase):
+    def test_cash_and_completion_in_neighbouring_sentence(self):
+        text = ("On September 22, 2014, AutoZone announced it completed the acquisition of "
+                "Interamerican Motor Corporation. The purchase price was $75.7 million, net of cash acquired.")
+        fields = merger_fields(text, anchor="2014-09-27")
+        self.assertEqual(fields.get("target"), "Interamerican Motor Corporation")
+        self.assertIn("75.7 million", fields.get("cash_consideration", ""))
+        self.assertEqual(fields.get("completion_date"), "2014-09-22")

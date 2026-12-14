@@ -302,6 +302,20 @@ def merger_fields(text: str, anchor: str | None = None) -> dict:
                     break
             if "completion_date" in out:
                 break
+    if "completion_date" not in out:
+        # "completed ... on <date>" may span a line break; bounded forward lookup
+        fallback = _date_after(scope, re.compile(r"complet(?:ed|ion)", re.I), limit=240)
+        if fallback:
+            out["completion_date"] = fallback
+    if "cash_consideration" not in out and out.get("target"):
+        # cash may sit in the same paragraph as the target, not the same sentence
+        idx = scope.find(out["target"])
+        if idx >= 0:
+            window = scope[max(0, idx - 200): idx + 500]
+            if not re.search(r"termination fee|break fee", window, re.I):
+                m = re.search(r"\$\s*([\d,.]+)\s*(million|billion)", window, re.I)
+                if m:
+                    out["cash_consideration"] = f"${m.group(1).replace(',', '')} {m.group(2).lower()}"
     return out
 
 
