@@ -263,8 +263,9 @@
   function wrap76(b64) { return b64.replace(/(.{76})/g, "$1\r\n").trim(); }
   function buildEml({ to, subject, body, filename, csv }) {
     const boundary = "----=_FinAI_" + Date.now();
+    // No From header: Exchange rejects "send on behalf of no-reply@localhost"
+    // (SendAsDenied). Without From the mail client uses the sender's own account.
     const lines = [
-      "From: FinAI CA Evidence <no-reply@localhost>",
       "To: " + to.join(", "),
       "Subject: =?UTF-8?B?" + utf8B64(subject) + "?=",
       "Date: " + new Date().toUTCString(),
