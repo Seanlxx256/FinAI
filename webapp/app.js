@@ -37,13 +37,13 @@
 
   /* ---------- distributions ---------- */
   function countBy(key) { return rows.reduce((m, r) => (m[r[key]] = (m[r[key]] || 0) + 1, m), {}); }
-  function bars(el, counts, total, redFirst) {
+  function bars(el, counts, total, statusMode) {
     const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
-    el.innerHTML = entries.map(([k, v], i) => {
+    el.innerHTML = entries.map(([k, v]) => {
       const label = STATUS_LABEL[k] || TYPE_LABEL[k] || REGION_LABEL[k] || k;
-      const red = (redFirst && i === 0) || k === "blocked";
-      return `<div class="bar ${red ? "red" : ""}"><span>${esc(label)}</span>
-        <div class="track"><div class="fill" style="width:${Math.max(2, (v / total) * 100)}%"></div></div>
+      const cls = statusMode ? `fill ${k}` : "fill";
+      return `<div class="bar"><span>${esc(label)}</span>
+        <div class="track"><div class="${cls}" style="width:${Math.max(2, (v / total) * 100)}%"></div></div>
         <span class="num">${v}</span></div>`;
     }).join("");
   }

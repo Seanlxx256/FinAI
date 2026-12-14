@@ -1,5 +1,5 @@
 :root{
-  --red:#e60000; --red-dark:#b80000; --ink:#111; --ink-2:#333; --muted:#6b6b6b;
+  --red:#e60000; --green:#0f7a3d; --amber:#f2b705; --red-dark:#b80000; --ink:#111; --ink-2:#333; --muted:#6b6b6b;
   --line:#e4e4e4; --line-strong:#cfcfcf; --wash:#f7f7f7; --white:#fff;
   --mono:"SF Mono", ui-monospace, Menlo, Consolas, monospace;
   --sans:"Helvetica Neue", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -160,3 +160,11 @@ thead th{padding:10px 9px}
 tbody td{padding:10px 9px}
 .ev-links a{max-width:190px}
 .note-cell input{min-width:118px}
+
+/* status colours: verified = green, indicative = amber, blocked = red */
+.badge.verified{background:var(--green);border-color:var(--green);color:#fff}
+.badge.indicative{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+.badge.blocked{background:var(--red);border-color:var(--red);color:#fff}
+.bar .fill.verified{background:var(--green)}
+.bar .fill.indicative{background:var(--amber)}
+.bar .fill.blocked{background:var(--red)}
