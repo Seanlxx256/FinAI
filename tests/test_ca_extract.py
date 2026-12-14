@@ -120,3 +120,12 @@ class MergerCrossDocumentTests(unittest.TestCase):
         from d2d.sources.ca_extract import pick_merger
         candidates = [("2014-10-27", {"target": "AutoAnything", "completion_date": "2012-12-19"})]
         self.assertEqual(pick_merger(candidates, "2014-09-27"), {})
+
+class AcquiredVerbTests(unittest.TestCase):
+    def test_we_acquired_sentence_binds_completion(self):
+        text = ("On February 22, 2023, we acquired 1Life Healthcare, Inc. (\u201cOne Medical\u201d), for cash consideration "
+                "of approximately $3.5 billion, net of cash acquired.")
+        fields = merger_fields(text, anchor="2023-02-22")
+        self.assertEqual(fields.get("target"), "1Life Healthcare, Inc")
+        self.assertIn("3.5 billion", fields.get("cash_consideration", ""))
+        self.assertEqual(fields.get("completion_date"), "2023-02-22")

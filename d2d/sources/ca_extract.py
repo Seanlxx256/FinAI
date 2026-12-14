@@ -254,7 +254,8 @@ def _merger_candidates(text: str, target_anchor):
             target = ""
         cash = _sentence_cash(sent)
         completion = ""
-        if re.search(r"complet|closed|consummat", sent, re.I):
+        # "completed/closed/consummated" or simply "acquired X on <date>"
+        if re.search(r"complet|closed|consummat|\bacquired\b", sent, re.I):
             dates = [iso for _s, _e, iso in dates_in(sent)]
             if dates:
                 completion = dates[0]
