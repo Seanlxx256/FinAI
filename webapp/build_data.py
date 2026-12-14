@@ -202,6 +202,11 @@ def build_dividends() -> tuple[list[dict], dict]:
         evidence = case_evidence(case / "events.sqlite", ticker) if case else []
         metrics = case_metrics(case / "model-budget.sqlite") if case else {}
         metrics["duration_s"] = duration_seconds(case)
+        if metrics.get("calls"):
+            metrics["tokens_total"] = metrics["input_tokens"] + metrics["output_tokens"]
+            metrics["cost_per_call"] = round(metrics["cost_usd"] / metrics["calls"], 5)
+            wall_ms = max(1, metrics["duration_s"] * 1000)
+            metrics["latency_share"] = round(min(1.0, metrics["model_latency_ms"] / wall_ms), 3)
         missing = item.get("missing") or []
         present = 5 - len(missing)  # ticker + announcement are fixed task inputs
         official_substantive = 0

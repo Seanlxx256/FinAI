@@ -135,13 +135,19 @@
         <a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.url.slice(0, 110))}</a></li>`).join("") ||
       `<li class="muted">No first-party evidence: ${esc(r.note_default || "source unreachable")}</li>`;
     const m = r.metrics || {};
-    const metrics = m.calls ? `<div class="metric-grid">
-        <div><b>${num(m.calls)}</b><span>Model calls</span></div>
-        <div><b>${num((m.input_tokens || 0) + (m.output_tokens || 0))}</b><span>Tokens</span></div>
-        <div><b>${money(m.cost_usd || 0)}</b><span>Est. cost</span></div>
-        <div><b>${m.duration_s || 0}s</b><span>Wall clock</span></div>
-        <div><b>${((m.model_latency_ms || 0) / 1000).toFixed(1)}s</b><span>Model latency</span></div>
-        <div><b>${m.web_search_calls || 0}</b><span>Web searches</span></div></div>` : `<div class="metric-grid"><div><b>—</b><span>Per-case metrics not recorded</span></div></div>`;
+    const metrics = m.calls ? `<h4 class="spaced">Run metrics · cost &amp; time</h4>
+        <div class="metric-grid">
+          <div><b>${m.duration_s || 0}s</b><span>Wall clock</span></div>
+          <div><b>${money(m.cost_usd || 0)}</b><span>Est. cost</span></div>
+          <div><b>${num(m.calls)}</b><span>Model calls</span></div>
+          <div><b>${num(m.input_tokens || 0)} / ${num(m.output_tokens || 0)}</b><span>Tokens in / out</span></div>
+          <div><b>${((m.model_latency_ms || 0) / 1000).toFixed(1)}s</b><span>Model latency</span></div>
+          <div><b>${((m.latency_share || 0) * 100).toFixed(0)}%</b><span>Latency / wall clock</span></div>
+          <div><b>${money(m.cost_per_call || 0)}</b><span>Cost / call</span></div>
+          <div><b>${m.web_search_calls || 0}</b><span>Web searches</span></div>
+          <div><b>${num(m.cached_input_tokens || 0)}</b><span>Cached input tokens</span></div>
+        </div>` : `<h4 class="spaced">Run metrics · cost &amp; time</h4>
+        <div class="metric-grid"><div><b>—</b><span>Not recorded for this run (non-dividend baseline)</span></div></div>`;
     const parts = r.confidence_parts || {};
     return `<tr class="detail-row" data-detail="${esc(r.id)}"><td colspan="12"><div class="detail">
       <div>
