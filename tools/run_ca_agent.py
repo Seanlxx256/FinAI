@@ -112,6 +112,22 @@ def main() -> None:
                                   day + base.dt.timedelta(days=lookahead), anchor=day,
                                   max_filings=10 if ev["family"] == "MERGER" else 8)
         got = {}
+        spin_completion_candidates = []
+        if ev["family"] == "SPIN_OFF":
+            for doc in docs:
+                sub = ca_extract.spin_fields(doc["text"])
+                if sub.get("completion_date"):
+                    spin_completion_candidates.append(sub["completion_date"])
+                low = doc["text"].lower()
+                if re.search(r"complet(?:ed|ion)", low) and re.search(r"separation|spin|exchange offer", low):
+                    spin_completion_candidates.append(doc["filed"])
+                for sent in ca_extract._sentences(doc["text"]):
+                    if re.search(r"complet", sent, re.I) and re.search(r"separation|spin|exchange offer", sent, re.I):
+                        for _s, _e, iso in ca_extract.dates_in(sent):
+                            spin_completion_candidates.append(iso)
+            chosen_completion = ca_extract.pick_spin_completion(spin_completion_candidates, anchor)
+            if chosen_completion:
+                got["completion_date"] = chosen_completion
         if ev["family"] == "MERGER":
             merger_candidates = []
             for doc in docs:

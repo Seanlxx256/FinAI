@@ -196,3 +196,15 @@
   - AMZN：ratio 20-for-1 ✓ / announcement ✗ / record 2022-05-27 ✓ / effective 2022-05-27 ✓ / market 2022-06-03 ✗ → 2/4
 - 拆股字段：new_per_old **8/8 = 100%**（原 6/8）；legal_effective 1/1 = 100%；market 3/5；record 4/5；effective 4/5
 - 汇总：ALL LLM PASS 13/20；CLEAN 4/8 = 4/8
+
+## 06:15 更新：分拆完成日（JNJ/WDC 转 PASS）
+
+- 新增 `pick_spin_completion(candidates, anchor)`：收集"完成确认"候选（完成句内日期、含 completion 的公告文档 filed 日期、`spin_fields` 的 completion_date），取距 task anchor 最近者
+- 统一 runner 对 SPIN_OFF 先跨文档收集候选再选完成日，避免先被错误的 filed 日期抢占
+- 结果：
+  - JNJ–Kenvue：parent JNJ ✓ / child KVUE ✓ / completion 2023-08-23 ✓ → **3/3 PASS**
+  - WDC–SanDisk：WDC ✓ / SNDK ✓ / completion 2025-02-21 ✓ → **3/3 PASS**
+  - MMM–Solventum：保持 3/3 PASS
+- 分拆字段：parent_ticker 3/3、child_ticker 3/3、completion_date **3/3 = 100%**
+- 汇总：ALL LLM PASS **15/20**（规则 8/20）；CLEAN 4/8 = 4/8
+- 剩余失败 5 题：ANET（缺 market_effective）、NVDA（record/effective）、AMZN 拆股（market）、OTHER×2

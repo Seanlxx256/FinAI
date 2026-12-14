@@ -356,6 +356,28 @@ def merger_fields(text: str, anchor: str | None = None) -> dict:
     return out
 
 
+def pick_spin_completion(candidates, anchor: str | None) -> str:
+    """Pick the spin-off completion date closest to the task anchor from dates
+    found in completion announcements and completion sentences."""
+    from datetime import date as _date
+    if not anchor:
+        return ""
+    try:
+        target = _date.fromisoformat(anchor)
+    except ValueError:
+        return ""
+    best = None
+    for value in candidates:
+        try:
+            day = _date.fromisoformat(value)
+        except (TypeError, ValueError):
+            continue
+        key = (abs((day - target).days), value)
+        if best is None or key < best:
+            best = key
+    return best[1] if best else ""
+
+
 def pick_merger(candidates, anchor: str | None) -> dict:
     """Choose the cross-document merger candidate.
 

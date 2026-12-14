@@ -150,3 +150,9 @@ class ForwardSplitTests(unittest.TestCase):
         self.assertEqual(fields.get("new_per_old"), "4-for-1")
         fields2 = split_fields("The Company announced a ten-for-one forward stock split, or the Stock Split.", anchor="2024-05-22")
         self.assertEqual(fields2.get("new_per_old"), "10-for-1")
+
+class SpinCompletionTests(unittest.TestCase):
+    def test_picks_completion_closest_to_anchor(self):
+        from d2d.sources.ca_extract import pick_spin_completion
+        self.assertEqual(pick_spin_completion(["2023-08-30", "2023-08-23", "2023-08-21"], "2023-08-23"), "2023-08-23")
+        self.assertEqual(pick_spin_completion(["2025-02-24", "2025-02-21", "2025-02-26"], "2025-02-21"), "2025-02-21")
