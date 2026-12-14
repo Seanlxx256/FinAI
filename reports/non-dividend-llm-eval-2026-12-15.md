@@ -39,3 +39,17 @@
 ## 下一步（下一轮）
 1. P0：补齐 3 个无 anchor 事件；统一完成日口径（法律/分配日优先）；规范化比较（金额/比例/名称）；逐字段通过率进评测
 2. P1：merger 文档选择（关键词 + EX-99.1/1.01/2.01/S-4）；拆股 ANET/NVDA；spins 完成日口径
+
+## 00:10 更新：补齐 3 个无 anchor 事件（统一 anchor 解析）
+- 新增 `anchor_date()`：兼容 announcement/disclosure/completion/effective/distribution/scheduled_trade_date
+- 拆分派生的 GT 别名：distribution_date→effective_date，scheduled_trade_date→market_effective_date
+- 3 个事件现已运行（20/20）：
+  - `jnj-ollin-2026`：target="Ollin Biosciences, Inc." vs GT "Ollin Biosciences" → **名称口径未归一**；且模型给出的现金对价/公告日疑似错误文档，需 P1 核查
+  - `googl-split-20220718`：`fields={}`、仅 1.78s、359 tokens → **文档选择为空**（待查 `documents_for` 窗口/表单过滤）
+  - `amzn-split-20220606`：ratio 20-for-1 ✓，但 market_effective_date 抽成 2022-06-03（GT scheduled_trade_date=2022-06-06）→ **日期角色口径**
+- 当前：规则 7/20 vs LLM 7/20；逐字段待重算（见 `reports/non-dividend-llm-vs-rule.csv`）
+
+## P0 下一步
+1. evaluate 增加规范化：公司名（去 Inc./Corp./Ltd.、别名）、金额（$665M/$665 million）、比例（N-for-M）
+2. 排查 GOOGL 文档为空（anchor=2022-07-15 窗口内 FORMS 是否命中）
+3. 明确 JNJ-Ollin 这类 pending deal 的 GT 字段期望

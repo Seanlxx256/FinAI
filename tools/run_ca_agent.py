@@ -95,7 +95,7 @@ def main() -> None:
     client = model_client() if args.llm else None
     for ev in events:
         ticker = ev["security_id"].split(":")[1]
-        anchor = ev["dates"].get("announcement_date") or ev["dates"].get("completion_date") or ev["dates"].get("effective_date")
+        anchor = base.anchor_date(ev)
         if not anchor:
             print(json.dumps({"event": ev["id"], "family": ev["family"], "skipped": "no_anchor_date"}))
             continue

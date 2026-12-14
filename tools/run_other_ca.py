@@ -53,6 +53,19 @@ def load_events(db_path):
     return rows
 
 
+ANCHOR_KEYS = ("announcement_date", "disclosure_date", "completion_date", "effective_date",
+               "distribution_date", "scheduled_trade_date", "record_date")
+
+
+def anchor_date(ev):
+    """Resolve the event anchor across GT date aliases (some events only carry
+    distribution_date / scheduled_trade_date / disclosure_date)."""
+    for key in ANCHOR_KEYS:
+        if ev["dates"].get(key):
+            return ev["dates"][key]
+    return None
+
+
 def cik_map():
     data = json.loads(fetch("https://www.sec.gov/files/company_tickers.json"))
     return {r["ticker"].upper(): int(r["cik_str"]) for r in data.values()}
@@ -279,6 +292,11 @@ def evaluate(family, expected_dates, expected_terms, got):
         for k in ("announcement_date", "record_date", "effective_date", "legal_effective_date", "market_effective_date"):
             if expected_dates.get(k):
                 expected[k] = expected_dates[k]
+        # GT aliases used by older split events
+        if expected_dates.get("distribution_date"):
+            expected.setdefault("effective_date", expected_dates["distribution_date"])
+        if expected_dates.get("scheduled_trade_date"):
+            expected.setdefault("market_effective_date", expected_dates["scheduled_trade_date"])
     elif family == "MERGER":
         for k, v in expected_terms.items():
             if k in ("target", "cash_consideration"):
@@ -325,7 +343,7 @@ def main():
     rows = []
     for ev in events:
         ticker = ev["security_id"].split(":")[1]
-        anchor = ev["dates"].get("announcement_date") or ev["dates"].get("completion_date") or ev["dates"].get("effective_date")
+        anchor = anchor_date(ev)
         if not anchor:
             continue
         day = dt.date.fromisoformat(anchor)
