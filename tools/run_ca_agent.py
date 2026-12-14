@@ -112,6 +112,16 @@ def main() -> None:
                                   day + base.dt.timedelta(days=lookahead), anchor=day,
                                   max_filings=10 if ev["family"] == "MERGER" else 8)
         got = {}
+        if ev["family"] == "MERGER":
+            merger_candidates = []
+            for doc in docs:
+                sub = ca_extract.merger_fields(doc["text"], anchor)
+                if sub:
+                    merger_candidates.append((doc["filed"], sub))
+            chosen = ca_extract.pick_merger(merger_candidates, anchor)
+            for key, value in chosen.items():
+                if value:
+                    got[key] = value
         for doc in docs:
             # splits need the event anchor to ignore earlier splits in old filings
             if ev["family"] == "STOCK_SPLIT":

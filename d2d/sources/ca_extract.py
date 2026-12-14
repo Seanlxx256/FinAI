@@ -329,6 +329,39 @@ def merger_fields(text: str, anchor: str | None = None) -> dict:
     return out
 
 
+def pick_merger(candidates, anchor: str | None) -> dict:
+    """Choose the cross-document merger candidate.
+
+    candidates: list of (filed_iso, merger_fields_dict). A candidate whose
+    completion date sits within [-7, +45] days of the task anchor wins; among
+    those, confirmation filings (filed on/after the anchor) beat earlier ones.
+    Older deals elsewhere in the document set are ignored.
+    """
+    from datetime import date as _date
+    if not anchor:
+        return {}
+    try:
+        target = _date.fromisoformat(anchor)
+    except ValueError:
+        return {}
+    valid = []
+    for filed, fields in candidates:
+        cd = fields.get("completion_date")
+        if not cd:
+            continue
+        try:
+            done = _date.fromisoformat(cd)
+        except ValueError:
+            continue
+        delta = abs((done - target).days)
+        if delta <= 45 and target - __import__("datetime").timedelta(days=7) <= done <= target + __import__("datetime").timedelta(days=45):
+            valid.append((0 if filed >= anchor else 1, delta, fields))
+    if not valid:
+        return {}
+    valid.sort(key=lambda item: (item[0], item[1]))
+    return dict(valid[0][2])
+
+
 def spin_fields(text: str) -> dict:
     out: dict[str, str] = {}
     for match in SPIN_RX.finditer(text):

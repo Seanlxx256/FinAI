@@ -104,3 +104,19 @@ class MergerSentenceSplitTests(unittest.TestCase):
         self.assertEqual(fields.get("completion_date"), "2023-02-22")
         self.assertTrue(fields.get("target", "").startswith("1Life Healthcare"))
         self.assertIn("3.5 billion", fields.get("cash_consideration", ""))
+
+class MergerCrossDocumentTests(unittest.TestCase):
+    def test_confirmation_filing_beats_older_deal(self):
+        from d2d.sources.ca_extract import pick_merger
+        candidates = [
+            ("2023-02-03", {"target": "MGM Holdings Inc", "cash_consideration": "$6.1 billion", "completion_date": "2022-04-01"}),
+            ("2023-04-28", {"target": "1Life Healthcare, Inc", "cash_consideration": "$3.5 billion", "completion_date": "2023-02-22"}),
+        ]
+        chosen = pick_merger(candidates, "2023-02-22")
+        self.assertEqual(chosen.get("target"), "1Life Healthcare, Inc")
+        self.assertEqual(chosen.get("completion_date"), "2023-02-22")
+
+    def test_no_candidate_within_window(self):
+        from d2d.sources.ca_extract import pick_merger
+        candidates = [("2014-10-27", {"target": "AutoAnything", "completion_date": "2012-12-19"})]
+        self.assertEqual(pick_merger(candidates, "2014-09-27"), {})
