@@ -212,7 +212,11 @@ def _sentence_target(sentence: str) -> str:
 def _sentence_cash(sentence: str) -> str:
     if re.search(r"termination fee|break fee|reverse termination", sentence, re.I):
         return ""
-    m = re.search(r"\$\s*([\d,.]+)\s*(million|billion)", sentence, re.I)
+    # Prefer the cash portion when a sentence separates total vs cash consideration
+    m = re.search(r"cash consideration(?:\s+of|\s+totaling|\s+was)?(?:\s+approximately)?\s*\$?\s*"
+                  r"([\d,.]+)\s*(million|billion)", sentence, re.I)
+    if not m:
+        m = re.search(r"\$\s*([\d,.]+)\s*(million|billion)", sentence, re.I)
     if not m:
         return ""
     amount = m.group(1).replace(",", "")

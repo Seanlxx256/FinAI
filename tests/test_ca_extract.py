@@ -136,3 +136,10 @@ class AcronymTargetTests(unittest.TestCase):
                 "Interamerican Motor Corporation (\u201cIMC\u201d) is a distributor of import auto parts.")
         fields = merger_fields(text, anchor="2014-09-27")
         self.assertEqual(fields.get("target"), "Interamerican Motor Corporation")
+
+class CashPortionTests(unittest.TestCase):
+    def test_cash_consideration_wins_over_total_consideration(self):
+        text = ("In February 2026, we completed the acquisition of Acme for total consideration of $128.9 million, "
+                "which included cash consideration of $35.1 million and was funded using our existing cash.")
+        fields = merger_fields(text, anchor="2026-02-06")
+        self.assertIn("35.1 million", fields.get("cash_consideration", ""))
