@@ -1,0 +1,418 @@
+{
+  "audit": {
+    "entries": [
+      {
+        "action": "batch_initialized",
+        "actor": "rule",
+        "at": "2026-12-09T08:28:20.211957+00:00",
+        "config_sha256": "c68e941f033a9cb675a48a3749b8e7b56279e9a1edbf728a9186155c8d39712f",
+        "entry_hash": "7b23f5161ec6e01b5786001c2794280f847b8133947b1d90ce4603fd1a6f44fb",
+        "manifest_seed_count": 1,
+        "network_allowed": true,
+        "previous_hash": "",
+        "real_model_allowed": true,
+        "seeds_sha256": "2bfb97b4606b3d497d9cb2abd073e2e48b5e7fa36087f784a06d08b9bdbf2f5e",
+        "seq": 1,
+        "universe": [
+          "BMY"
+        ],
+        "versions": [
+          "us-batch-6",
+          "content-parse-3",
+          "chunk-select-3",
+          "ai-reference-prompt-7",
+          "ai-reference-1"
+        ]
+      },
+      {
+        "action": "slice_started",
+        "actor": "scheduler",
+        "at": "2026-12-09T08:28:20.218908+00:00",
+        "entry_hash": "ade8d8b9d8c9b8290eccc8632aadc9216c9022efd18b703e284634bb9f42ecf6",
+        "max_jobs": 11,
+        "max_model_calls": 4,
+        "max_model_tokens": 12000,
+        "max_seconds": 300,
+        "previous_hash": "7b23f5161ec6e01b5786001c2794280f847b8133947b1d90ce4603fd1a6f44fb",
+        "retry_snapshots": false,
+        "seq": 2
+      },
+      {
+        "action": "discovery_recorded",
+        "actor": "rule",
+        "at": "2026-12-09T08:28:20.225964+00:00",
+        "attempts": [
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "5c63d7e975119c46",
+              "fetched_at": "2026-12-09T08:26:54+00:00",
+              "published": null,
+              "sha256": "c61d1b999012cc958eb29c9b531e4fa1424269459f87cf1d5fcef221fe108787"
+            },
+            "elapsed_ms": 2355,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 1,
+            "source_type": "REGULATOR",
+            "step": "sec_submissions",
+            "url": "https://data.sec.gov/submissions/CIK0000014272.json"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "958587c3a9d2d35a",
+              "fetched_at": "2026-12-09T08:26:57+00:00",
+              "published": null,
+              "sha256": "4337831e982953d2ae29f288767190126f43296b8a8d49c51b1e7ce7ee6fe9d2"
+            },
+            "elapsed_ms": 2567,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 2,
+            "source_type": "ISSUER",
+            "step": "official_ir_home",
+            "url": "https://news.bms.com/news/default.aspx"
+          },
+          {
+            "detail": "http 301 same-origin location https://news.bms.com/news/default.aspx",
+            "document": {},
+            "elapsed_ms": 10903,
+            "from_cache": false,
+            "http_status": 301,
+            "outcome": "HTTP_ERROR",
+            "route_version": "independent-us-discovery",
+            "seq": 3,
+            "source_type": "ISSUER",
+            "step": "official_ir_root",
+            "url": "https://news.bms.com/"
+          },
+          {
+            "detail": "timeout: waiting for headers",
+            "document": {},
+            "elapsed_ms": 15828,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "TIMEOUT",
+            "route_version": "independent-us-discovery",
+            "seq": 4,
+            "source_type": "VENDOR",
+            "step": "research_search_index",
+            "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=dividend+domainis%3Anews.bms.com&mode=ArtList&format=json&maxrecords=15&startdatetime=20260916040000&enddatetime=20260917035959&sort=DateDesc"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+            "document": {},
+            "elapsed_ms": 50905,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 5,
+            "source_type": "VENDOR",
+            "step": "search_publisher_archive",
+            "url": "https://www.nasdaq.com/market-activity/stocks/bmy/press-releases"
+          },
+          {
+            "detail": "not found",
+            "document": {},
+            "elapsed_ms": 1213,
+            "from_cache": false,
+            "http_status": 404,
+            "outcome": "NOT_FOUND",
+            "route_version": "independent-us-discovery",
+            "seq": 6,
+            "source_type": "ISSUER",
+            "step": "research_search_sitemap",
+            "url": "https://news.bms.com/sitemap.xml"
+          }
+        ],
+        "candidate_links": [],
+        "entry_hash": "959c2267d1c2e5bc37eb55e2b51705940c4940acfab3bf8973c0b264f65640e4",
+        "previous_hash": "ade8d8b9d8c9b8290eccc8632aadc9216c9022efd18b703e284634bb9f42ecf6",
+        "rejected": [],
+        "seq": 3,
+        "summary": {
+          "attempt_counts": {
+            "HTTP_ERROR": 1,
+            "NOT_FOUND": 1,
+            "OK": 2,
+            "ROBOTS_DISALLOWED": 1,
+            "TIMEOUT": 1
+          },
+          "candidate_checks": [],
+          "candidate_links": 0,
+          "coverage_gaps": [
+            "unresolved_discovery_leads",
+            "source_attempt_incomplete"
+          ],
+          "discovery_outcome": "source_gap",
+          "documents_available": 0,
+          "ir": {
+            "archive_pages": [
+              {
+                "sha256": "4337831e982953d2ae29f288767190126f43296b8a8d49c51b1e7ce7ee6fe9d2",
+                "url": "https://news.bms.com/news/default.aspx"
+              }
+            ],
+            "archive_stop": "no_next_link",
+            "budget_limited": false,
+            "candidate_links": 0,
+            "cdx_urls": [],
+            "complete": false,
+            "dated_articles": [],
+            "links_attempted": 0,
+            "ranked_links": 1,
+            "same_host_links": 0,
+            "scope": "configured issuer archive and same-host articles",
+            "status": "examined",
+            "unresolved_navigation": true,
+            "zero_links_reason": "no_eligible_same_host_links"
+          },
+          "origin": "manifest",
+          "rejected_links": 0,
+          "research_agent": {
+            "actions": 3,
+            "actions_by_type": {
+              "navigate": 3
+            },
+            "added_candidates": 0,
+            "audit_head": "b0136467f01fa887a261766c9ea4b4a53397f6784f220b5075acb81148e898e2",
+            "authority": "research_only",
+            "case_id": "1409a6c4e2f9ede278b3f0e35ce975ee919eeeba9f882510803049b5f1db03d1",
+            "continuation": {
+              "blocked_hosts": [
+                "api.gdeltproject.org",
+                "www.nasdaq.com"
+              ],
+              "frontier": [],
+              "state": "waiting_sources"
+            },
+            "coverage_complete": false,
+            "initial_candidates": 0,
+            "model_selections": 1,
+            "planner_calls": 1,
+            "planner_reported_tokens": {
+              "input": 753,
+              "output": 75
+            },
+            "remaining_evidence_need": null,
+            "rounds": 1,
+            "stop": "no_new_permitted_leads"
+          },
+          "review_leads": [],
+          "sec": {
+            "archive_page_gaps": [],
+            "archive_page_limit_reached": false,
+            "archive_pages_selected": 0,
+            "budget_limited": false,
+            "cik": "14272",
+            "complete": false,
+            "filings": [],
+            "filings_attempted": 0,
+            "identity_sha256": "c61d1b999012cc958eb29c9b531e4fa1424269459f87cf1d5fcef221fe108787",
+            "identity_source": "registered_cohort",
+            "matching_filings": 0,
+            "max_documents_per_filing": 2,
+            "older_index_not_examined": true,
+            "recent_list_oldest": "2019-04-02",
+            "retrieval": {
+              "document_access_failures": {},
+              "documents_read": 0,
+              "filing_indexes_read": 0,
+              "filing_indexes_unavailable": 0,
+              "unselected_filings": 0
+            },
+            "scope": "EDGAR recent current reports and selected exhibits",
+            "start_precedes_recent": false,
+            "status": "examined"
+          },
+          "ticker": "BMY"
+        },
+        "ticker": "BMY"
+      },
+      {
+        "action": "slice_stopped",
+        "actor": "scheduler",
+        "at": "2026-12-09T08:28:20.229120+00:00",
+        "elapsed_ms": 12,
+        "entry_hash": "60e0ac719621ec7586b62f013cc702ba1309e49e4e9ddd5f1fe067935dd33907",
+        "jobs_completed": {
+          "discovery": 1
+        },
+        "parse_cache": {
+          "hits": 0,
+          "misses": 0
+        },
+        "previous_hash": "959c2267d1c2e5bc37eb55e2b51705940c4940acfab3bf8973c0b264f65640e4",
+        "seq": 4,
+        "stop_reason": "idle"
+      }
+    ],
+    "head": "60e0ac719621ec7586b62f013cc702ba1309e49e4e9ddd5f1fe067935dd33907",
+    "status": "verified"
+  },
+  "config": {
+    "caches": [
+      "E:\\work\\_UBS\\combined-ca\\runs\\qwen-free-navigation-recovery-20261209T082650Z\\ann-bmy-2026-09-16\\snapshots"
+    ],
+    "discovery_limits": {
+      "max_archive_pages": 4,
+      "max_docs": 3,
+      "max_filings": 10,
+      "max_ir_links": 5,
+      "max_ir_pages": 3
+    },
+    "end": "2026-09-16",
+    "implementation_sha256": "b27affa5df88b79ed61a42305250abb0fd95961634aed25dce2153b619ca2eba",
+    "live_model_id": "qwen4-max",
+    "registry": {
+      "BMY": {
+        "ir_home": "https://news.bms.com/news/default.aspx"
+      }
+    },
+    "simulate_model": false,
+    "start": "2026-09-16",
+    "versions": [
+      "us-batch-6",
+      "content-parse-3",
+      "chunk-select-3",
+      "ai-reference-prompt-7",
+      "ai-reference-1"
+    ]
+  },
+  "coverage": [
+    {
+      "attempt_counts": {
+        "HTTP_ERROR": 1,
+        "NOT_FOUND": 1,
+        "OK": 2,
+        "ROBOTS_DISALLOWED": 1,
+        "TIMEOUT": 1
+      },
+      "candidate_checks": [],
+      "candidate_links": 0,
+      "coverage_gaps": [
+        "unresolved_discovery_leads",
+        "source_attempt_incomplete"
+      ],
+      "discovery_outcome": "source_gap",
+      "documents_available": 0,
+      "elapsed_ms": 0,
+      "ir": {
+        "archive_pages": [
+          {
+            "sha256": "4337831e982953d2ae29f288767190126f43296b8a8d49c51b1e7ce7ee6fe9d2",
+            "url": "https://news.bms.com/news/default.aspx"
+          }
+        ],
+        "archive_stop": "no_next_link",
+        "budget_limited": false,
+        "candidate_links": 0,
+        "cdx_urls": [],
+        "complete": false,
+        "dated_articles": [],
+        "links_attempted": 0,
+        "ranked_links": 1,
+        "same_host_links": 0,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "examined",
+        "unresolved_navigation": true,
+        "zero_links_reason": "no_eligible_same_host_links"
+      },
+      "origin": "manifest",
+      "rejected_links": 0,
+      "research_agent": {
+        "actions": 3,
+        "actions_by_type": {
+          "navigate": 3
+        },
+        "added_candidates": 0,
+        "audit_head": "b0136467f01fa887a261766c9ea4b4a53397f6784f220b5075acb81148e898e2",
+        "authority": "research_only",
+        "case_id": "1409a6c4e2f9ede278b3f0e35ce975ee919eeeba9f882510803049b5f1db03d1",
+        "continuation": {
+          "blocked_hosts": [
+            "api.gdeltproject.org",
+            "www.nasdaq.com"
+          ],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 0,
+        "model_selections": 1,
+        "planner_calls": 1,
+        "planner_reported_tokens": {
+          "input": 753,
+          "output": 75
+        },
+        "remaining_evidence_need": null,
+        "rounds": 1,
+        "stop": "no_new_permitted_leads"
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "14272",
+        "complete": false,
+        "filings": [],
+        "filings_attempted": 0,
+        "identity_sha256": "c61d1b999012cc958eb29c9b531e4fa1424269459f87cf1d5fcef221fe108787",
+        "identity_source": "registered_cohort",
+        "matching_filings": 0,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2019-04-02",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 0,
+          "filing_indexes_read": 0,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "ticker": "BMY"
+    }
+  ],
+  "documents": [],
+  "mode": "pinned_sources_live_model",
+  "model": [],
+  "real_model_calls": 0,
+  "summary": {
+    "discovery_outcomes": {
+      "source_gap": 1
+    },
+    "document_jobs": {},
+    "model_budget": {
+      "reserved_or_spent_calls": 0,
+      "reserved_or_spent_tokens": 0,
+      "total_calls": 4,
+      "total_tokens": 12000
+    },
+    "model_jobs": {},
+    "model_routes": {},
+    "occurrences": 0,
+    "reported_usage": {},
+    "sec_status": {
+      "examined": 1
+    },
+    "securities": 1,
+    "simulated_usage": {},
+    "uncertain_model_jobs": 0
+  }
+}

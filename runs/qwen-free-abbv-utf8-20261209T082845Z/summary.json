@@ -1,0 +1,338 @@
+{
+  "model": "qwen4-max",
+  "native_web_search": "off",
+  "stop": null,
+  "configured_tasks": 1,
+  "not_run": [],
+  "wall_seconds": 43.94,
+  "probe": {
+    "status": "skipped_prior_configuration_validated",
+    "network_requests": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+  },
+  "groups": {
+    "ann": {
+      "tasks": 1,
+      "finished": 1,
+      "configured_references": 1,
+      "evaluated_references": 1,
+      "located": 1,
+      "read": 1,
+      "found": 1,
+      "exact_links_from_gpt": 0,
+      "reference_fields": 3,
+      "paired_fields": 3,
+      "fields_by_result": {
+        "pass": 3
+      },
+      "all_known_fields_pass": 1,
+      "ambiguous": 0,
+      "unadjudicated_candidates": 0,
+      "api_attempts": 2,
+      "api_states": {
+        "succeeded": 2
+      },
+      "api_errors": {},
+      "reported_input": 1624,
+      "reported_output": 128,
+      "no_complete_receipt": 0,
+      "web_calls_reported": 0,
+      "elapsed_seconds": 43.39
+    },
+    "ann-review": {
+      "tasks": 0,
+      "finished": 0,
+      "configured_references": 0,
+      "evaluated_references": 0,
+      "located": 0,
+      "read": 0,
+      "found": 0,
+      "exact_links_from_gpt": 0,
+      "reference_fields": 0,
+      "paired_fields": 0,
+      "fields_by_result": {},
+      "all_known_fields_pass": 0,
+      "ambiguous": 0,
+      "unadjudicated_candidates": 0,
+      "api_attempts": 0,
+      "api_states": {},
+      "api_errors": {},
+      "reported_input": 0,
+      "reported_output": 0,
+      "no_complete_receipt": 0,
+      "web_calls_reported": 0,
+      "elapsed_seconds": 0
+    },
+    "pay": {
+      "tasks": 0,
+      "finished": 0,
+      "configured_references": 0,
+      "evaluated_references": 0,
+      "located": 0,
+      "read": 0,
+      "found": 0,
+      "exact_links_from_gpt": 0,
+      "reference_fields": 0,
+      "paired_fields": 0,
+      "fields_by_result": {},
+      "all_known_fields_pass": 0,
+      "ambiguous": 0,
+      "unadjudicated_candidates": 0,
+      "api_attempts": 0,
+      "api_states": {},
+      "api_errors": {},
+      "reported_input": 0,
+      "reported_output": 0,
+      "no_complete_receipt": 0,
+      "web_calls_reported": 0,
+      "elapsed_seconds": 0
+    }
+  },
+  "overall": {
+    "tasks": 1,
+    "finished": 1,
+    "configured_references": 1,
+    "evaluated_references": 1,
+    "located": 1,
+    "read": 1,
+    "found": 1,
+    "exact_links_from_gpt": 0,
+    "reference_fields": 3,
+    "paired_fields": 3,
+    "fields_by_result": {
+      "pass": 3
+    },
+    "all_known_fields_pass": 1,
+    "ambiguous": 0,
+    "unadjudicated_candidates": 0,
+    "api_attempts": 2,
+    "api_states": {
+      "succeeded": 2
+    },
+    "api_errors": {},
+    "reported_input": 1624,
+    "reported_output": 128,
+    "no_complete_receipt": 0,
+    "web_calls_reported": 0,
+    "elapsed_seconds": 43.39
+  },
+  "tasks": [
+    {
+      "task": {
+        "id": "ann-abbv-2026-09-10",
+        "type": "ann",
+        "ticker": "ABBV",
+        "target": "2026-09-10",
+        "start": "2026-09-10",
+        "end": "2026-09-10",
+        "prospective": false
+      },
+      "execution": {
+        "id": "ann-abbv-2026-09-10",
+        "exit_code": 0,
+        "wall_seconds": 43.87,
+        "provider_errors": [],
+        "provider_block": null
+      },
+      "finished": true,
+      "elapsed_seconds": 43.39,
+      "model_config": "ready",
+      "verdicts": {
+        "human_review_required": 1
+      },
+      "references": [
+        {
+          "reference_id": "abbv-div-2026-10-15",
+          "reference_url": "https://news.abbvie.com/2026-09-10-AbbVie-Declares-Quarterly-Dividend",
+          "found_event": true,
+          "ambiguous": false,
+          "located_source": true,
+          "read_source": true,
+          "reference_link_in_gpt_hits": false,
+          "expected_fields": {
+            "amount": "1.73",
+            "record_date": "2026-10-15",
+            "pay_date": "2026-11-16"
+          },
+          "field_result": {
+            "fields": {
+              "amount": {
+                "outcome": "pass",
+                "expected": "1.73",
+                "actual": "1.73",
+                "quote": "dividend of $1.73 per share",
+                "span": [
+                  534,
+                  561
+                ],
+                "source": {
+                  "paragraph_id": "p2"
+                }
+              },
+              "record_date": {
+                "outcome": "pass",
+                "expected": "2026-10-15",
+                "actual": "2026-10-15",
+                "quote": "stockholders of record at the close of business on October 15, 2026",
+                "span": [
+                  614,
+                  681
+                ],
+                "source": {
+                  "paragraph_id": "p2"
+                }
+              },
+              "pay_date": {
+                "outcome": "pass",
+                "expected": "2026-11-16",
+                "actual": "2026-11-16",
+                "quote": "payable November 16, 2026",
+                "span": [
+                  584,
+                  609
+                ],
+                "source": {
+                  "paragraph_id": "p2"
+                }
+              }
+            },
+            "url": "https://news.abbvie.com/2026-09-10-AbbVie-Declares-Quarterly-Dividend",
+            "origin": "rule_events"
+          },
+          "matched_sources": [
+            {
+              "origin": "rule_events",
+              "url": "https://news.abbvie.com/2026-09-10-AbbVie-Declares-Quarterly-Dividend",
+              "sha256": "5e70bcb7775dd19034b5379b62f1dc09eaa489cfce43a015a5b8529cffc87a6d",
+              "publication": "2026-09-10",
+              "fields": {
+                "amount": {
+                  "quote": "dividend of $1.73 per share",
+                  "source": {
+                    "paragraph_id": "p2"
+                  },
+                  "span": [
+                    534,
+                    561
+                  ],
+                  "value": "1.73"
+                },
+                "pay_date": {
+                  "quote": "payable November 16, 2026",
+                  "source": {
+                    "paragraph_id": "p2"
+                  },
+                  "span": [
+                    584,
+                    609
+                  ],
+                  "value": "2026-11-16"
+                },
+                "record_date": {
+                  "quote": "stockholders of record at the close of business on October 15, 2026",
+                  "source": {
+                    "paragraph_id": "p2"
+                  },
+                  "span": [
+                    614,
+                    681
+                  ],
+                  "value": "2026-10-15"
+                }
+              },
+              "values": {
+                "amount": "1.73",
+                "pay_date": "2026-11-16",
+                "record_date": "2026-10-15"
+              }
+            },
+            {
+              "origin": "model_events",
+              "url": "https://news.abbvie.com/2026-09-10-AbbVie-Declares-Quarterly-Dividend",
+              "sha256": "5e70bcb7775dd19034b5379b62f1dc09eaa489cfce43a015a5b8529cffc87a6d",
+              "publication": "2026-09-10",
+              "fields": {
+                "amount": {
+                  "quote": "dividend of $1.73 per share",
+                  "source": {
+                    "paragraph_id": "p2"
+                  },
+                  "span": [
+                    534,
+                    561
+                  ],
+                  "value": "1.73"
+                },
+                "pay_date": {
+                  "quote": "payable November 16, 2026",
+                  "source": {
+                    "paragraph_id": "p2"
+                  },
+                  "span": [
+                    584,
+                    609
+                  ],
+                  "value": "2026-11-16"
+                },
+                "record_date": {
+                  "quote": "stockholders of record at the close of business on October 15, 2026",
+                  "source": {
+                    "paragraph_id": "p2"
+                  },
+                  "span": [
+                    614,
+                    681
+                  ],
+                  "value": "2026-10-15"
+                }
+              },
+              "values": {
+                "amount": "1.73",
+                "pay_date": "2026-11-16",
+                "record_date": "2026-10-15"
+              }
+            }
+          ]
+        }
+      ],
+      "nonmatched_candidate_groups": 0,
+      "gpt": [
+        {
+          "operation": "112fd721fe6043ec95b9990186b120da",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 515,
+          "output_tokens": 23,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        },
+        {
+          "operation": "choose_next_tool",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 1109,
+          "output_tokens": 105,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        }
+      ],
+      "web_observations": [],
+      "access_gaps": [
+        {
+          "step": "research_search_index",
+          "outcome": "TIMEOUT",
+          "detail": "timeout: waiting for headers",
+          "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=dividend+domainis%3Anews.abbvie.com&mode=ArtList&format=json&maxrecords=15&startdatetime=20260910040000&enddatetime=20260911035959&sort=DateDesc",
+          "http_status": null
+        }
+      ]
+    }
+  ]
+}

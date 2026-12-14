@@ -1,0 +1,484 @@
+{
+  "audit": {
+    "entries": [
+      {
+        "action": "batch_initialized",
+        "actor": "rule",
+        "at": "2026-12-10T04:07:09.502213+00:00",
+        "config_sha256": "979285d0dc7644fcd289486bd215f71721cd436bbb08914bac85aada24316a28",
+        "entry_hash": "9330fcdef71bd2ceb399b47309c97d6110f398c5a827fbfb63d07f6fadf3b009",
+        "manifest_seed_count": 1,
+        "network_allowed": true,
+        "previous_hash": "",
+        "real_model_allowed": true,
+        "seeds_sha256": "9b168eba84db6e195b152e3cfdbe186bb8f0d7e4619c71e2e038cc635977d4c8",
+        "seq": 1,
+        "universe": [
+          "META"
+        ],
+        "versions": [
+          "us-batch-6",
+          "content-parse-3",
+          "chunk-select-3",
+          "ai-reference-prompt-7",
+          "ai-reference-1"
+        ]
+      },
+      {
+        "action": "slice_started",
+        "actor": "scheduler",
+        "at": "2026-12-10T04:07:09.513077+00:00",
+        "entry_hash": "a16fd84bd598dee9149d063ffa9d77cf160e1799e5874167cbff5e9b765991ba",
+        "max_jobs": 11,
+        "max_model_calls": 4,
+        "max_model_tokens": 28000,
+        "max_seconds": 300,
+        "previous_hash": "9330fcdef71bd2ceb399b47309c97d6110f398c5a827fbfb63d07f6fadf3b009",
+        "retry_snapshots": false,
+        "seq": 2
+      },
+      {
+        "action": "discovery_recorded",
+        "actor": "rule",
+        "at": "2026-12-10T04:07:09.522110+00:00",
+        "attempts": [
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "32dd153d408ddc7a",
+              "fetched_at": "2026-12-10T04:05:27+00:00",
+              "published": null,
+              "sha256": "212bd7fb64c60bd396383526117a5a0eb8748353e39f35554babcba1b7f20014"
+            },
+            "elapsed_ms": 2012,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 1,
+            "source_type": "REGULATOR",
+            "step": "sec_submissions",
+            "url": "https://data.sec.gov/submissions/CIK0001326801.json"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "725dec7905b6d39f",
+              "fetched_at": "2026-12-10T04:05:29+00:00",
+              "published": null,
+              "sha256": "c076adc044048cd73dd4e04cfbb28d1ea72745dcbc8ae34123dfe1cebdb4eaf7"
+            },
+            "elapsed_ms": 2406,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 2,
+            "source_type": "ISSUER",
+            "step": "official_ir_home",
+            "url": "https://investor.atmeta.com/investor-news/default.aspx"
+          },
+          {
+            "detail": "http 301 same-origin location https://investor.atmeta.com/home/default.aspx",
+            "document": {},
+            "elapsed_ms": 9538,
+            "from_cache": false,
+            "http_status": 301,
+            "outcome": "HTTP_ERROR",
+            "route_version": "independent-us-discovery",
+            "seq": 3,
+            "source_type": "ISSUER",
+            "step": "official_ir_root",
+            "url": "https://investor.atmeta.com/"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "faa677f495a9e8df",
+              "fetched_at": "2026-12-10T04:05:49+00:00",
+              "published": null,
+              "sha256": "31018184df279484f2f849892b201fb0f64394b21638d3906f177e15919662a7"
+            },
+            "elapsed_ms": 1394,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 4,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://investor.atmeta.com/home/default.aspx"
+          },
+          {
+            "detail": "http 301 same-origin location https://investor.atmeta.com/financials/",
+            "document": {},
+            "elapsed_ms": 9525,
+            "from_cache": false,
+            "http_status": 301,
+            "outcome": "HTTP_ERROR",
+            "route_version": "independent-us-discovery",
+            "seq": 5,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://investor.atmeta.com/financials?section=quarterlyearnings"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "b6e4904694612ff0",
+              "fetched_at": "2026-12-10T04:06:09+00:00",
+              "published": null,
+              "sha256": "a2bb91646106ecf0272afe4f97ce2f033b9ee1063b7e4c46dc2a226ae47df81a"
+            },
+            "elapsed_ms": 10240,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 6,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://investor.atmeta.com/financials/"
+          },
+          {
+            "detail": "not found",
+            "document": {},
+            "elapsed_ms": 9697,
+            "from_cache": false,
+            "http_status": 404,
+            "outcome": "NOT_FOUND",
+            "route_version": "independent-us-discovery",
+            "seq": 7,
+            "source_type": "ISSUER",
+            "step": "research_search_sitemap",
+            "url": "https://investor.atmeta.com/sitemap.xml"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+            "document": {},
+            "elapsed_ms": 49812,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 8,
+            "source_type": "VENDOR",
+            "step": "search_publisher_archive",
+            "url": "https://www.nasdaq.com/market-activity/stocks/meta/press-releases"
+          }
+        ],
+        "candidate_links": [],
+        "entry_hash": "48c6c1219e42c90ca8cd7115133b2ee88dc93e59043341e37629217058d88306",
+        "previous_hash": "a16fd84bd598dee9149d063ffa9d77cf160e1799e5874167cbff5e9b765991ba",
+        "rejected": [],
+        "seq": 3,
+        "summary": {
+          "attempt_counts": {
+            "HTTP_ERROR": 2,
+            "NOT_FOUND": 1,
+            "OK": 4,
+            "ROBOTS_DISALLOWED": 1
+          },
+          "candidate_checks": [],
+          "candidate_links": 0,
+          "coverage_gaps": [
+            "unresolved_discovery_leads",
+            "source_attempt_incomplete"
+          ],
+          "discovery_outcome": "source_gap",
+          "documents_available": 0,
+          "ir": {
+            "archive_pages": [
+              {
+                "sha256": "c076adc044048cd73dd4e04cfbb28d1ea72745dcbc8ae34123dfe1cebdb4eaf7",
+                "url": "https://investor.atmeta.com/investor-news/default.aspx"
+              }
+            ],
+            "archive_stop": "no_next_link",
+            "budget_limited": false,
+            "candidate_links": 0,
+            "cdx_urls": [],
+            "complete": false,
+            "dated_articles": [],
+            "links_attempted": 0,
+            "ranked_links": 2,
+            "same_host_links": 0,
+            "scope": "configured issuer archive and same-host articles",
+            "status": "examined",
+            "unresolved_navigation": true,
+            "zero_links_reason": "no_eligible_same_host_links"
+          },
+          "origin": "manifest",
+          "rejected_links": 0,
+          "research_agent": {
+            "actions": 6,
+            "actions_by_type": {
+              "navigate": 6
+            },
+            "added_candidates": 0,
+            "audit_head": "0c656de8f8c8af49b43e05b56ea35f6362e38edb3298d900fefc5bd95fa27177",
+            "authority": "research_only",
+            "case_id": "683a5cf3e86fccfb7c70714dcaabf8238d685697ddd60977c253e360f22a2df9",
+            "continuation": {
+              "blocked_hosts": [
+                "www.nasdaq.com"
+              ],
+              "frontier": [],
+              "state": "waiting_sources"
+            },
+            "coverage_complete": false,
+            "initial_candidates": 0,
+            "model_selections": 1,
+            "planner_calls": 1,
+            "planner_reported_tokens": {
+              "input": 835,
+              "output": 58
+            },
+            "remaining_evidence_need": null,
+            "rounds": 1,
+            "stop": "no_new_permitted_leads"
+          },
+          "review_leads": [],
+          "sec": {
+            "archive_page_gaps": [],
+            "archive_page_limit_reached": false,
+            "archive_pages_selected": 0,
+            "budget_limited": false,
+            "cik": "1326801",
+            "complete": false,
+            "filings": [],
+            "filings_attempted": 0,
+            "identity_sha256": "212bd7fb64c60bd396383526117a5a0eb8748353e39f35554babcba1b7f20014",
+            "identity_source": "registered_cohort",
+            "matching_filings": 0,
+            "max_documents_per_filing": 2,
+            "older_index_not_examined": true,
+            "recent_list_oldest": "2024-07-17",
+            "retrieval": {
+              "document_access_failures": {},
+              "documents_read": 0,
+              "filing_indexes_read": 0,
+              "filing_indexes_unavailable": 0,
+              "unselected_filings": 0
+            },
+            "scope": "EDGAR recent current reports and selected exhibits",
+            "start_precedes_recent": false,
+            "status": "examined"
+          },
+          "source_confirmation": {
+            "checks": [],
+            "unresolved_leads": [
+              {
+                "label": "Meta Announces Quarterly Cash Dividend",
+                "search_rank": 1,
+                "url": "https://investor.fb.com/investor-news/press-release-details/2026/Meta-Announces-Quarterly-Cash-Dividend/default.aspx"
+              },
+              {
+                "label": "Meta Announces Quarterly Cash Dividend",
+                "search_rank": 2,
+                "url": "https://www.prnewswire.com/news-releases/meta-announces-quarterly-cash-dividend-301958765.html"
+              }
+            ]
+          },
+          "ticker": "META"
+        },
+        "ticker": "META"
+      },
+      {
+        "action": "slice_stopped",
+        "actor": "scheduler",
+        "at": "2026-12-10T04:07:09.525725+00:00",
+        "elapsed_ms": 18,
+        "entry_hash": "919585637b9c6402f34d178e517c192fb4c01b539d2261fb538ddb7103cb4f2b",
+        "jobs_completed": {
+          "discovery": 1
+        },
+        "parse_cache": {
+          "hits": 0,
+          "misses": 0
+        },
+        "previous_hash": "48c6c1219e42c90ca8cd7115133b2ee88dc93e59043341e37629217058d88306",
+        "seq": 4,
+        "stop_reason": "idle"
+      }
+    ],
+    "head": "919585637b9c6402f34d178e517c192fb4c01b539d2261fb538ddb7103cb4f2b",
+    "status": "verified"
+  },
+  "config": {
+    "caches": [
+      "E:\\work\\_UBS\\combined-ca\\runs\\optimize-20261210T0100\\iter-07-aligned-w37\\ann-meta-2026-09-10\\snapshots"
+    ],
+    "discovery_limits": {
+      "max_archive_pages": 4,
+      "max_docs": 3,
+      "max_filings": 10,
+      "max_ir_links": 5,
+      "max_ir_pages": 3
+    },
+    "end": "2026-09-10",
+    "implementation_sha256": "05ea3f62e8accb4b9ee1d761baad4818993f99e1fba0cf6991ce66ecad30c1fa",
+    "live_model_id": "qwen3.7-plus",
+    "registry": {
+      "META": {
+        "ir_home": "https://investor.atmeta.com/investor-news/default.aspx"
+      }
+    },
+    "simulate_model": false,
+    "start": "2026-09-10",
+    "versions": [
+      "us-batch-6",
+      "content-parse-3",
+      "chunk-select-3",
+      "ai-reference-prompt-7",
+      "ai-reference-1"
+    ]
+  },
+  "coverage": [
+    {
+      "attempt_counts": {
+        "HTTP_ERROR": 2,
+        "NOT_FOUND": 1,
+        "OK": 4,
+        "ROBOTS_DISALLOWED": 1
+      },
+      "candidate_checks": [],
+      "candidate_links": 0,
+      "coverage_gaps": [
+        "unresolved_discovery_leads",
+        "source_attempt_incomplete"
+      ],
+      "discovery_outcome": "source_gap",
+      "documents_available": 0,
+      "elapsed_ms": 0,
+      "ir": {
+        "archive_pages": [
+          {
+            "sha256": "c076adc044048cd73dd4e04cfbb28d1ea72745dcbc8ae34123dfe1cebdb4eaf7",
+            "url": "https://investor.atmeta.com/investor-news/default.aspx"
+          }
+        ],
+        "archive_stop": "no_next_link",
+        "budget_limited": false,
+        "candidate_links": 0,
+        "cdx_urls": [],
+        "complete": false,
+        "dated_articles": [],
+        "links_attempted": 0,
+        "ranked_links": 2,
+        "same_host_links": 0,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "examined",
+        "unresolved_navigation": true,
+        "zero_links_reason": "no_eligible_same_host_links"
+      },
+      "origin": "manifest",
+      "rejected_links": 0,
+      "research_agent": {
+        "actions": 6,
+        "actions_by_type": {
+          "navigate": 6
+        },
+        "added_candidates": 0,
+        "audit_head": "0c656de8f8c8af49b43e05b56ea35f6362e38edb3298d900fefc5bd95fa27177",
+        "authority": "research_only",
+        "case_id": "683a5cf3e86fccfb7c70714dcaabf8238d685697ddd60977c253e360f22a2df9",
+        "continuation": {
+          "blocked_hosts": [
+            "www.nasdaq.com"
+          ],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 0,
+        "model_selections": 1,
+        "planner_calls": 1,
+        "planner_reported_tokens": {
+          "input": 835,
+          "output": 58
+        },
+        "remaining_evidence_need": null,
+        "rounds": 1,
+        "stop": "no_new_permitted_leads"
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "1326801",
+        "complete": false,
+        "filings": [],
+        "filings_attempted": 0,
+        "identity_sha256": "212bd7fb64c60bd396383526117a5a0eb8748353e39f35554babcba1b7f20014",
+        "identity_source": "registered_cohort",
+        "matching_filings": 0,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2024-07-17",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 0,
+          "filing_indexes_read": 0,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "source_confirmation": {
+        "checks": [],
+        "unresolved_leads": [
+          {
+            "label": "Meta Announces Quarterly Cash Dividend",
+            "search_rank": 1,
+            "url": "https://investor.fb.com/investor-news/press-release-details/2026/Meta-Announces-Quarterly-Cash-Dividend/default.aspx"
+          },
+          {
+            "label": "Meta Announces Quarterly Cash Dividend",
+            "search_rank": 2,
+            "url": "https://www.prnewswire.com/news-releases/meta-announces-quarterly-cash-dividend-301958765.html"
+          }
+        ]
+      },
+      "ticker": "META"
+    }
+  ],
+  "documents": [],
+  "mode": "pinned_sources_live_model",
+  "model": [],
+  "real_model_calls": 0,
+  "summary": {
+    "discovery_outcomes": {
+      "source_gap": 1
+    },
+    "document_jobs": {},
+    "model_budget": {
+      "reserved_or_spent_calls": 0,
+      "reserved_or_spent_tokens": 0,
+      "total_calls": 4,
+      "total_tokens": 28000
+    },
+    "model_jobs": {},
+    "model_routes": {},
+    "occurrences": 0,
+    "reported_usage": {},
+    "sec_status": {
+      "examined": 1
+    },
+    "securities": 1,
+    "simulated_usage": {},
+    "uncertain_model_jobs": 0
+  }
+}

@@ -1,0 +1,28 @@
+Windows research launcher: file locks, closed-file atomic replacement, reviewer authentication disabled
+Traceback (most recent call last):
+  File "<stdin>", line 66, in <module>
+  File "<frozen runpy>", line 294, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "tools/run_independent_discovery.py", line 442, in <module>
+    run(args)
+    ~~~^^^^^^
+  File "tools/run_independent_discovery.py", line 122, in run
+    return _capture(a, model, cfg)
+  File "tools/run_independent_discovery.py", line 149, in _capture
+    return _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener)
+  File "tools/run_independent_discovery.py", line 329, in _work
+    result=investigate(seed,entry=entry[t],fetchers=fs,db_path=journal,mode=policy,model=planner,
+                       limits=round_limits,index_fetcher=index,publisher_fetcher=publisher,evidence_cache=cache,
+    ...<2 lines>...
+                       sibling_fetcher_factory=bind_corporate_sibling,sec_fetcher=sec,identity_fetcher=identity,
+                       target_payment_date=target_payment_date)
+  File "E:\work\_UBS\combined-ca\d2d\research_agent.py", line 642, in investigate
+    _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetcher,publisher_fetcher,web_fetcher,archives,
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+          evidence_cache,planning_trigger,issuer_fetcher_factory,web_model,sibling_fetcher_factory,sec_fetcher,identity_fetcher,target_payment_date,directory)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\work\_UBS\combined-ca\d2d\research_agent.py", line 1300, in _work
+    and source_tier(option.get('url') or '', set(sources)) == 1]
+        ^^^^^^^^^^^
+UnboundLocalError: cannot access local variable 'source_tier' where it is not associated with a value

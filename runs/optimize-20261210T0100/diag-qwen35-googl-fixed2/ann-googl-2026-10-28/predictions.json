@@ -1,0 +1,162 @@
+{
+  "candidate_queue_sha256": "8b03c966a52ce0d862198194d699b8d819c1b54b13d8420cc9907267793a0fc6",
+  "case_build_elapsed_ms": {
+    "GOOGL": 136
+  },
+  "case_results_sha256": "36fd1b64f691041a5ca53d79bde6cd94615d083588376ae30b812b955053d698",
+  "protocol_sha256": "b0b150f2531ae70e0e78412780ce46125d75ef35625d8564e89e5eb0c052c6b6",
+  "research_sha256": "730d2bc159b6874127f77160e2e00b7de3480c06c2f5f2cedd4e8857d379a6dc",
+  "review_queue_sha256": "cdd881e7ec7f7134227a9863ee849d1c1bbe7c6d8cd0d8b7be73c3ef2cddbe17",
+  "rows": [
+    {
+      "candidates": [
+        {
+          "accession": "0001652044-26-000080",
+          "competing_components": [
+            {
+              "amount": "15.63",
+              "component": "ordinary",
+              "currency_token": "$",
+              "quote": "quarterly cash dividend of $15.63 per share",
+              "share_class": "",
+              "span": [
+                4736,
+                4779
+              ]
+            },
+            {
+              "amount": "0.22",
+              "component": "ordinary",
+              "currency_token": "$",
+              "quote": "quarterly cash dividend of $0.22 per share",
+              "share_class": "",
+              "span": [
+                4962,
+                5004
+              ]
+            }
+          ],
+          "doc_id": "aa9c61fa414f484b",
+          "event_flags": [
+            "STOCK_DISTRIBUTION"
+          ],
+          "event_type_hint": "CASH_DISTRIBUTION",
+          "fetched_at": "2026-12-11T03:02:32+00:00",
+          "field_suggestions": [
+            {
+              "extractor": "amount_common_clause_v1",
+              "field": "distribution_amount",
+              "quote": "Dividend Programs In October 2026, the company's Board of Directors declared a quarterly cash dividend of $15.63 per share on each of our Series A and Series B mandatory convertible preferred stock (equivalent to approximately $0.78 per share on each of our Series A and Series B Depositary Shares) and a quarterly cash dividend of $0.22 per share on our Class A, Class B, and Class C stock",
+              "span": [
+                4977,
+                5047
+              ],
+              "value": "0.22"
+            },
+            {
+              "extractor": "pay_payable_v1",
+              "field": "pay_date",
+              "quote": "The mandatory convertible preferred stock dividend is payable on November 15, 2026 to stockholders of record for each of the company's Series A and Series B shares as of November 1, 2026, and t he common stock dividend is payable on December 14, 2026 to stockholders of record for each of the company's Class A, Class B, and Class C shares as of December 7, 2026",
+              "span": [
+                5271,
+                5299
+              ],
+              "value": "2026-12-14"
+            },
+            {
+              "extractor": "record_holders_v1",
+              "field": "record_date",
+              "quote": "The mandatory convertible preferred stock dividend is payable on November 15, 2026 to stockholders of record for each of the company's Series A and Series B shares as of November 1, 2026, and t he common stock dividend is payable on December 14, 2026 to stockholders of record for each of the company's Class A, Class B, and Class C shares as of December 7, 2026",
+              "span": [
+                5303,
+                5411
+              ],
+              "value": "2026-12-07"
+            },
+            {
+              "extractor": "publication_date_v1",
+              "field": "announcement_date",
+              "quote": "",
+              "span": [],
+              "value": "2026-10-28"
+            }
+          ],
+          "publication_date": "2026-10-28",
+          "sha256": "8f4559ed8064c82401d19900a1297e71c86cc8e7184c557758c96b8d91903844",
+          "source_type": "REGULATOR",
+          "status": "needs_event_review",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm"
+        }
+      ],
+      "evidence_log_sha256": "f853837e6cdae3c32c5874d2f93953239d8c02ef4525be8918f87d09ce83c3cd",
+      "review_leads": [
+        {
+          "doc_id": "a14ed7d391497766",
+          "reason": "different_security_class",
+          "sha256": "3a29adcaf3ab3ed2a884ff602319e243d76bd91351f38ae60c637e85635e4604",
+          "url": "https://abc.xyz/investor/news/news-details/2026/Alphabet-Announces-Dividend-on-Series-A-and-Series-B-Mandatory-Convertible-Preferred-Stock-2026-FUVJcWKE7H/default.aspx"
+        }
+      ],
+      "ticker": "GOOGL"
+    }
+  ],
+  "source_access_sha256": "d72f5454de36944b779f9fdd29cdffde67c1347e811bae423373e41457a14113",
+  "summary": {
+    "attributed_release_leads": 0,
+    "batch_outcomes": {
+      "candidate_found": 1
+    },
+    "candidates": 1,
+    "case_states": {
+      "human_review_required": 1
+    },
+    "context_calls": 0,
+    "continuation": {
+      "waiting_sources": 1
+    },
+    "document_model_calls": 0,
+    "initial_candidates": 1,
+    "issuer_status": {
+      "examined": 1
+    },
+    "model_configuration": "ready",
+    "model_selected_actions": 1,
+    "navigation_and_read_actions": {
+      "navigate": 4,
+      "read": 2
+    },
+    "new_candidate_documents": 0,
+    "planner_calls": 1,
+    "planner_calls_cap": 2,
+    "real_model_calls": 2,
+    "research_actions": 6,
+    "research_policy": "agent",
+    "reserved_document_calls": 4,
+    "review_leads": 1,
+    "review_queue": {
+      "human_review": 3
+    },
+    "shared_model_usage": [
+      {
+        "calls": 2,
+        "state": "done",
+        "tokens": 91203
+      }
+    ],
+    "tickers": 1,
+    "tickers_with_candidates": 1,
+    "wall_seconds": 116.95,
+    "work_slice": {
+      "elapsed_ms": 291,
+      "jobs_completed": {
+        "discovery": 1,
+        "document": 1
+      },
+      "parse_cache": {
+        "hits": 0,
+        "misses": 1
+      },
+      "stop_reason": "idle"
+    }
+  }
+}

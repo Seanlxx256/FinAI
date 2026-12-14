@@ -1,0 +1,244 @@
+{
+  "candidate_count": 1,
+  "end": "2026-10-14",
+  "mode": "monitor-capture",
+  "note": "Candidate coverage only. Review against source text and normalize stable event identities before official feed import.",
+  "securities": [
+    {
+      "attempt_counts": {
+        "OK": 4,
+        "ROBOTS_DISALLOWED": 1
+      },
+      "attempts": [
+        {
+          "detail": "",
+          "document": {
+            "accession": "",
+            "content_quality": "ok",
+            "doc_id": "2bfe01d17df5f295",
+            "fetched_at": "2026-12-10T08:13:59+00:00",
+            "published": null,
+            "sha256": "6b292277a91604b814b281ecfc85a726b4b1d5258bd0e2b49d70d0bcc95478bd"
+          },
+          "elapsed_ms": 3105,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 1,
+          "source_type": "REGULATOR",
+          "step": "sec_submissions",
+          "url": "https://data.sec.gov/submissions/CIK0000895421.json"
+        },
+        {
+          "detail": "",
+          "document": {
+            "accession": "",
+            "content_quality": "ok",
+            "doc_id": "dc8d757ffcd09513",
+            "fetched_at": "2026-12-10T08:14:02+00:00",
+            "published": null,
+            "sha256": "751ee4483d562fb7eb3d7188665f1fa682a42da4ad45b0b19df251a5c7aee37c"
+          },
+          "elapsed_ms": 2461,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 2,
+          "source_type": "REGULATOR",
+          "step": "sec_filing_index",
+          "url": "https://www.sec.gov/Archives/edgar/data/895421/000089542126000288/index.json"
+        },
+        {
+          "detail": "",
+          "document": {
+            "accession": "0000895421-26-000288",
+            "content_quality": "ok",
+            "doc_id": "d9c98748409e087a",
+            "fetched_at": "2026-12-10T08:14:04+00:00",
+            "published": "2026-10-14",
+            "sha256": "a94c39db3401dcbe093837b2b904316a79d71679c863b1fe04e554bfaf78fd55"
+          },
+          "elapsed_ms": 2075,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 3,
+          "source_type": "REGULATOR",
+          "step": "sec_exhibit_document",
+          "url": "https://www.sec.gov/Archives/edgar/data/895421/000089542126000288/a3q26msearningsrelease.htm"
+        },
+        {
+          "detail": "",
+          "document": {
+            "accession": "0000895421-26-000288",
+            "content_quality": "ok",
+            "doc_id": "ba2e188486204770",
+            "fetched_at": "2026-12-10T08:14:06+00:00",
+            "published": "2026-10-14",
+            "sha256": "4cd6299f102802bb7ed1f8b5cc51d9114f3bc9f470d843bb879dd40e4bcd6873"
+          },
+          "elapsed_ms": 1429,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 4,
+          "source_type": "REGULATOR",
+          "step": "sec_exhibit_document",
+          "url": "https://www.sec.gov/Archives/edgar/data/895421/000089542126000288/ms-20261014.htm"
+        },
+        {
+          "detail": "robots.txt unreachable; not assuming permission (RemoteDisconnected)",
+          "document": {},
+          "elapsed_ms": 48323,
+          "from_cache": false,
+          "http_status": null,
+          "outcome": "ROBOTS_DISALLOWED",
+          "route_version": "independent-us-discovery",
+          "seq": 5,
+          "source_type": "ISSUER",
+          "step": "official_ir_home",
+          "url": "https://www.morganstanley.com/about-us-newsroom"
+        }
+      ],
+      "candidate_checks": [
+        {
+          "doc_id": "d9c98748409e087a",
+          "fields": [
+            "announcement_date",
+            "currency",
+            "distribution_amount",
+            "pay_date",
+            "record_date"
+          ],
+          "outcome": "candidate_added",
+          "sha256": "a94c39db3401dcbe093837b2b904316a79d71679c863b1fe04e554bfaf78fd55",
+          "url": "https://www.sec.gov/Archives/edgar/data/895421/000089542126000288/a3q26msearningsrelease.htm"
+        },
+        {
+          "doc_id": "ba2e188486204770",
+          "outcome": "rejected",
+          "reason": "no_distribution_candidate",
+          "sha256": "4cd6299f102802bb7ed1f8b5cc51d9114f3bc9f470d843bb879dd40e4bcd6873",
+          "url": "https://www.sec.gov/Archives/edgar/data/895421/000089542126000288/ms-20261014.htm"
+        }
+      ],
+      "candidates": [
+        {
+          "accession": "0000895421-26-000288",
+          "competing_components": [],
+          "doc_id": "d9c98748409e087a",
+          "event_flags": [],
+          "event_type_hint": "CASH_DISTRIBUTION",
+          "fetched_at": "2026-12-10T08:14:04+00:00",
+          "field_suggestions": [
+            {
+              "extractor": "amount_per_share_v1",
+              "field": "distribution_amount",
+              "quote": "The Board of Directors declared a $1.15 quarterly dividend per share payable on November 13, 2026 to common shareholders of record on October 30, 2026",
+              "span": [
+                8551,
+                8585
+              ],
+              "value": "1.15"
+            },
+            {
+              "extractor": "currency_symbol_derived_v1",
+              "field": "currency",
+              "quote": "The Board of Directors declared a $1.15 quarterly dividend per share payable on November 13, 2026 to common shareholders of record on October 30, 2026",
+              "span": [
+                8551,
+                8585
+              ],
+              "value": "USD"
+            },
+            {
+              "extractor": "pay_payable_v1",
+              "field": "pay_date",
+              "quote": "The Board of Directors declared a $1.15 quarterly dividend per share payable on November 13, 2026 to common shareholders of record on October 30, 2026",
+              "span": [
+                8586,
+                8614
+              ],
+              "value": "2026-11-13"
+            },
+            {
+              "extractor": "record_holders_v1",
+              "field": "record_date",
+              "quote": "The Board of Directors declared a $1.15 quarterly dividend per share payable on November 13, 2026 to common shareholders of record on October 30, 2026",
+              "span": [
+                8625,
+                8667
+              ],
+              "value": "2026-10-30"
+            },
+            {
+              "extractor": "publication_date_v1",
+              "field": "announcement_date",
+              "quote": "",
+              "span": [],
+              "value": "2026-10-14"
+            }
+          ],
+          "publication_date": "2026-10-14",
+          "sha256": "a94c39db3401dcbe093837b2b904316a79d71679c863b1fe04e554bfaf78fd55",
+          "source_type": "REGULATOR",
+          "status": "needs_event_review",
+          "url": "https://www.sec.gov/Archives/edgar/data/895421/000089542126000288/a3q26msearningsrelease.htm"
+        }
+      ],
+      "documents_available": 2,
+      "ir": {
+        "archive_pages": [],
+        "archive_stop": "page_unavailable",
+        "cdx_urls": [],
+        "complete": false,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "home_unavailable",
+        "unavailable_page": "https://www.morganstanley.com/about-us-newsroom",
+        "unavailable_reason": "robots: robots.txt unreachable; not assuming permission (RemoteDisconnected)"
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "895421",
+        "complete": false,
+        "filings": [
+          {
+            "accession": "0000895421-26-000288",
+            "filed": "2026-10-14",
+            "form": "8-K",
+            "items": "2.02,9.01",
+            "primary_document": "ms-20261014.htm",
+            "selected": true
+          }
+        ],
+        "filings_attempted": 1,
+        "identity_sha256": "6b292277a91604b814b281ecfc85a726b4b1d5258bd0e2b49d70d0bcc95478bd",
+        "identity_source": "registered_cohort",
+        "matching_filings": 1,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2025-12-10",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 2,
+          "filing_indexes_read": 1,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "ticker": "MS"
+    }
+  ],
+  "start": "2026-10-14"
+}

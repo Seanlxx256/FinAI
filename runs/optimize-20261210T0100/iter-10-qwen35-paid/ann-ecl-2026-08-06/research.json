@@ -1,0 +1,1058 @@
+{
+  "audit": {
+    "entries": [
+      {
+        "action": "batch_initialized",
+        "actor": "rule",
+        "at": "2026-12-11T03:50:34.156401+00:00",
+        "config_sha256": "2100d8954d4a26c5f96cd69c78f81161ce6c7e7172e58aa288d4b59319f0b978",
+        "entry_hash": "a79ad012aafae4929bd95dea72cbce685cc293d68693e2cb8906e5af54f24ee1",
+        "manifest_seed_count": 1,
+        "network_allowed": true,
+        "previous_hash": "",
+        "real_model_allowed": true,
+        "seeds_sha256": "ddaa9253b9e8fb6d8a80eebb607c9beab72b656f200eacb19031c8bbc0d55583",
+        "seq": 1,
+        "universe": [
+          "ECL"
+        ],
+        "versions": [
+          "us-batch-6",
+          "content-parse-3",
+          "chunk-select-3",
+          "ai-reference-prompt-7",
+          "ai-reference-1"
+        ]
+      },
+      {
+        "action": "slice_started",
+        "actor": "scheduler",
+        "at": "2026-12-11T03:50:34.168801+00:00",
+        "entry_hash": "2e56315a8814c0eb48e25d04782640879dcc4cb0bfb72e4b743cb976eba106be",
+        "max_jobs": 15,
+        "max_model_calls": 6,
+        "max_model_tokens": 40000,
+        "max_seconds": 300,
+        "previous_hash": "a79ad012aafae4929bd95dea72cbce685cc293d68693e2cb8906e5af54f24ee1",
+        "retry_snapshots": false,
+        "seq": 2
+      },
+      {
+        "action": "discovery_recorded",
+        "actor": "rule",
+        "at": "2026-12-11T03:50:34.176372+00:00",
+        "attempts": [
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "beeb512d83cfaa20",
+              "fetched_at": "2026-12-11T03:47:19+00:00",
+              "published": null,
+              "sha256": "f3ba05b57d087de0a32239dec683366d9daba751a233b5e14cca8d327e5fac1f"
+            },
+            "elapsed_ms": 3177,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 1,
+            "source_type": "REGULATOR",
+            "step": "sec_submissions",
+            "url": "https://data.sec.gov/submissions/CIK0000031462.json"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "fcfc2957561cc78b",
+              "fetched_at": "2026-12-11T03:47:24+00:00",
+              "published": null,
+              "render": "unavailable: no chrome binary",
+              "render_decision": "no_rendered_document",
+              "sha256": "1a45db49cd4adc333dabf422acb7e293c1eea6d63b2f1a3815103d873f661ff0"
+            },
+            "elapsed_ms": 4918,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 2,
+            "source_type": "ISSUER",
+            "step": "official_ir_home",
+            "url": "https://investor.ecolab.com/news/default.aspx"
+          },
+          {
+            "detail": "http 301 same-origin location https://investor.ecolab.com/overview/default.aspx",
+            "document": {},
+            "elapsed_ms": 9338,
+            "from_cache": false,
+            "http_status": 301,
+            "outcome": "HTTP_ERROR",
+            "route_version": "independent-us-discovery",
+            "seq": 3,
+            "source_type": "ISSUER",
+            "step": "official_ir_root",
+            "url": "https://investor.ecolab.com/"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "101d3977c4c96de1",
+              "fetched_at": "2026-12-11T03:47:44+00:00",
+              "published": null,
+              "render": "unavailable: no chrome binary",
+              "render_decision": "no_rendered_document",
+              "sha256": "b108e1bf35781c166ba3d3730af6ee4b0b09f365664efba747a20bbda4d97848"
+            },
+            "elapsed_ms": 10341,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 4,
+            "source_type": "ISSUER",
+            "step": "official_ir_announcement",
+            "url": "https://investor.ecolab.com/stock-information/dividend-history/default.aspx"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (tls_SSLEOFError)",
+            "document": {},
+            "elapsed_ms": 4393,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 5,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://about.ecolab.com/"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (tls_SSLEOFError)",
+            "document": {},
+            "elapsed_ms": 4938,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 6,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://corporate.ecolab.com/"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (tls_SSLCertVerificationError)",
+            "document": {},
+            "elapsed_ms": 12990,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 7,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://ecolab.com/"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (tls_SSLEOFError)",
+            "document": {},
+            "elapsed_ms": 4613,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 8,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://ir.ecolab.com/"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (tls_SSLEOFError)",
+            "document": {},
+            "elapsed_ms": 5484,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 9,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://news.ecolab.com/"
+          },
+          {
+            "detail": "http 301 same-origin location https://www.ecolab.com/en-us",
+            "document": {},
+            "elapsed_ms": 2507,
+            "from_cache": false,
+            "http_status": 301,
+            "outcome": "HTTP_ERROR",
+            "route_version": "independent-us-discovery",
+            "seq": 10,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://www.ecolab.com/"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "0001628280-26-053886",
+              "content_quality": "ok",
+              "doc_id": "5aa9bf453a5f5a29",
+              "fetched_at": "2026-12-11T03:49:09+00:00",
+              "published": "2026-08-06",
+              "sha256": "62b198c773dda1196fa7f27e8a2c0908aaa62f8a0faf27b2a2a02488f93ef9e0"
+            },
+            "elapsed_ms": 5009,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 11,
+            "source_type": "REGULATOR",
+            "step": "research_read_indexed_sec_release",
+            "url": "https://www.sec.gov/Archives/edgar/data/31462/000162828026053886/ecl-20260630.htm"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "8ccd3e014f88181e",
+              "fetched_at": "2026-12-11T03:49:14+00:00",
+              "published": "2026-08-06",
+              "sha256": "1720f9792139a61bd62306cfad776555c78eb3274206a5d318671571512d8a08"
+            },
+            "elapsed_ms": 1462,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 12,
+            "source_type": "ISSUER",
+            "step": "research_read_release",
+            "url": "https://investor.ecolab.com/news/news-details/2026/Ecolab-Declares-Cash-Dividend-5a046a154/default.aspx"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "e436108b34e34b91",
+              "fetched_at": "2026-12-11T03:49:25+00:00",
+              "published": "2026-02-19",
+              "sha256": "6e89995668e54b836af57d7bd6ca7d302ef3d60e5df7d2bcd782ea6ce23d9cff"
+            },
+            "elapsed_ms": 9864,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 13,
+            "source_type": "ISSUER",
+            "step": "research_read_release",
+            "url": "https://investor.ecolab.com/news/news-details/2026/Ecolab-Declares-Cash-Dividend/default.aspx"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "737439265f263448",
+              "fetched_at": "2026-12-11T03:49:35+00:00",
+              "published": "2025-08-07",
+              "sha256": "738e934876ce9ad4bb373c774db4e866796ac7e5f357041c0621a54775fe3984"
+            },
+            "elapsed_ms": 9806,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 14,
+            "source_type": "ISSUER",
+            "step": "research_read_release",
+            "url": "https://investor.ecolab.com/news/news-details/2025/Ecolab-Declares-Cash-Dividend-07b6b4be8/default.aspx"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "47b739ddda5dbcb5",
+              "fetched_at": "2026-12-11T03:49:44+00:00",
+              "published": null,
+              "render": "unavailable: no chrome binary",
+              "render_decision": "no_rendered_document",
+              "sha256": "eb23ebdb587de0319f81a928a6faebc70fb0fce42d121fdf1b93764cf3a675fe"
+            },
+            "elapsed_ms": 9308,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 15,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://investor.ecolab.com/overview/default.aspx"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+            "document": {},
+            "elapsed_ms": 48380,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 16,
+            "source_type": "VENDOR",
+            "step": "search_publisher_archive",
+            "url": "https://www.nasdaq.com/market-activity/stocks/ecl/press-releases"
+          },
+          {
+            "detail": "not found",
+            "document": {},
+            "elapsed_ms": 869,
+            "from_cache": false,
+            "http_status": 404,
+            "outcome": "NOT_FOUND",
+            "route_version": "independent-us-discovery",
+            "seq": 17,
+            "source_type": "ISSUER",
+            "step": "research_search_sitemap",
+            "url": "https://investor.ecolab.com/sitemap.xml"
+          }
+        ],
+        "candidate_links": [
+          {
+            "digest": "62b198c773dda1196fa7f27e8a2c0908aaa62f8a0faf27b2a2a02488f93ef9e0",
+            "new_occurrence": true,
+            "url": "https://www.sec.gov/Archives/edgar/data/31462/000162828026053886/ecl-20260630.htm"
+          },
+          {
+            "digest": "1720f9792139a61bd62306cfad776555c78eb3274206a5d318671571512d8a08",
+            "new_occurrence": true,
+            "url": "https://investor.ecolab.com/news/news-details/2026/Ecolab-Declares-Cash-Dividend-5a046a154/default.aspx"
+          }
+        ],
+        "entry_hash": "e107237295c7336ded86f3005db72a7f18fb91824f47b0de542bbea0fa045801",
+        "previous_hash": "2e56315a8814c0eb48e25d04782640879dcc4cb0bfb72e4b743cb976eba106be",
+        "rejected": [],
+        "seq": 3,
+        "summary": {
+          "attempt_counts": {
+            "HTTP_ERROR": 2,
+            "NOT_FOUND": 1,
+            "OK": 8,
+            "ROBOTS_DISALLOWED": 6
+          },
+          "candidate_checks": [
+            {
+              "doc_id": "101d3977c4c96de1",
+              "outcome": "rejected",
+              "reason": "no_distribution_candidate",
+              "sha256": "b108e1bf35781c166ba3d3730af6ee4b0b09f365664efba747a20bbda4d97848",
+              "url": "https://investor.ecolab.com/stock-information/dividend-history/default.aspx"
+            }
+          ],
+          "candidate_links": 2,
+          "coverage_gaps": [
+            "source_attempt_incomplete"
+          ],
+          "discovery_outcome": "candidate_found",
+          "documents_available": 1,
+          "ir": {
+            "archive_pages": [
+              {
+                "sha256": "1a45db49cd4adc333dabf422acb7e293c1eea6d63b2f1a3815103d873f661ff0",
+                "url": "https://investor.ecolab.com/news/default.aspx"
+              }
+            ],
+            "archive_stop": "no_next_link",
+            "background_pages": [
+              {
+                "sha256": "b108e1bf35781c166ba3d3730af6ee4b0b09f365664efba747a20bbda4d97848",
+                "url": "https://investor.ecolab.com/stock-information/dividend-history/default.aspx"
+              }
+            ],
+            "budget_limited": false,
+            "candidate_links": 1,
+            "cdx_urls": [],
+            "complete": false,
+            "dated_articles": [],
+            "links_attempted": 1,
+            "ranked_links": 2,
+            "same_host_links": 1,
+            "scope": "configured issuer archive and same-host articles",
+            "status": "examined"
+          },
+          "origin": "manifest",
+          "rejected_links": 0,
+          "research_agent": {
+            "actions": 27,
+            "actions_by_type": {
+              "navigate": 21,
+              "read": 6
+            },
+            "added_candidates": 2,
+            "audit_head": "e4c537f137e3ba6f4b1ff19bc7076a68664dcda48502d098852a9088a2ee8076",
+            "authority": "research_only",
+            "case_id": "6a24219c496e76bc6de4415d520a6e6a1b937de27a1b3a679bd14ab791253998",
+            "continuation": {
+              "blocked_hosts": [
+                "about.ecolab.com",
+                "corporate.ecolab.com",
+                "ecolab.com",
+                "ir.ecolab.com",
+                "news.ecolab.com",
+                "www.nasdaq.com"
+              ],
+              "frontier": [],
+              "state": "waiting_sources"
+            },
+            "coverage_complete": false,
+            "initial_candidates": 0,
+            "model_selections": 1,
+            "planner_calls": 1,
+            "planner_reported_tokens": {
+              "input": 1402,
+              "output": 72
+            },
+            "remaining_evidence_need": {
+              "action": "find_corroborating_official_terms",
+              "component": "regular",
+              "component_unresolved": false,
+              "document": "1720f9792139a61bd62306cfad776555c78eb3274206a5d318671571512d8a08",
+              "event_key": "2e7886ea57c3ef3d282a21a9cb4f9717f7512a8254a820df42164f2c34f450cd",
+              "fields": {
+                "amount": "0.73",
+                "pay_date": "2026-10-15",
+                "record_date": "2026-09-15"
+              },
+              "missing": [
+                "currency"
+              ],
+              "published": "2026-08-06"
+            },
+            "rounds": 2,
+            "stop": "no_new_permitted_leads"
+          },
+          "research_exclusions": [
+            {
+              "doc_id": "e436108b34e34b91",
+              "reason": "outside_disclosure_window",
+              "sha256": "6e89995668e54b836af57d7bd6ca7d302ef3d60e5df7d2bcd782ea6ce23d9cff",
+              "url": "https://investor.ecolab.com/news/news-details/2026/Ecolab-Declares-Cash-Dividend/default.aspx"
+            },
+            {
+              "doc_id": "737439265f263448",
+              "reason": "outside_disclosure_window",
+              "sha256": "738e934876ce9ad4bb373c774db4e866796ac7e5f357041c0621a54775fe3984",
+              "url": "https://investor.ecolab.com/news/news-details/2025/Ecolab-Declares-Cash-Dividend-07b6b4be8/default.aspx"
+            }
+          ],
+          "review_leads": [],
+          "sec": {
+            "archive_page_gaps": [],
+            "archive_page_limit_reached": false,
+            "archive_pages_selected": 0,
+            "budget_limited": false,
+            "cik": "31462",
+            "complete": false,
+            "filings": [],
+            "filings_attempted": 0,
+            "identity_sha256": "f3ba05b57d087de0a32239dec683366d9daba751a233b5e14cca8d327e5fac1f",
+            "identity_source": "registered_cohort",
+            "matching_filings": 0,
+            "max_documents_per_filing": 2,
+            "older_index_not_examined": true,
+            "recent_list_oldest": "2020-07-02",
+            "retrieval": {
+              "document_access_failures": {},
+              "documents_read": 0,
+              "filing_indexes_read": 0,
+              "filing_indexes_unavailable": 0,
+              "unselected_filings": 0
+            },
+            "scope": "EDGAR recent current reports and selected exhibits",
+            "start_precedes_recent": false,
+            "status": "examined"
+          },
+          "source_confirmation": {
+            "checks": [],
+            "unresolved_leads": [
+              {
+                "label": "",
+                "search_rank": 11,
+                "url": "https://www.nasdaq.com/market-activity/stocks/ecl/press-releases"
+              },
+              {
+                "label": "",
+                "search_rank": 13,
+                "url": "https://marketchameleon.com/Overview/ECL/Dividends/"
+              },
+              {
+                "label": "",
+                "search_rank": 14,
+                "url": "https://www.dividendmax.com/united-states/nyse/gas-water-and-multiutilities/ecolab-inc/dividends"
+              },
+              {
+                "label": "",
+                "search_rank": 17,
+                "url": "https://www.fidelity.co.uk/factsheet-data/factsheet/US2788651006-ecolab-inc/dividends"
+              },
+              {
+                "label": "Investor FAQ or dividend history",
+                "search_rank": 18,
+                "url": "https://www.nasdaq.com/market-activity/stocks/ecl/dividend-history"
+              },
+              {
+                "label": "Issuer dividend history; look for original release links",
+                "search_rank": 21,
+                "url": "https://snowball-analytics.com/calculator/dividend/ecl-dividend-calculator"
+              },
+              {
+                "label": "",
+                "search_rank": 22,
+                "url": "https://www.moomoo.com/news/post/1006758020/ecolab-to-go-ex-dividend-on-december-15th-2026-with"
+              },
+              {
+                "label": "",
+                "search_rank": 33,
+                "url": "https://www.advfn.com/stock-market/NYSE/ECL/stock-news/99839403/ecolab-increases-cash-dividend-14"
+              },
+              {
+                "label": "",
+                "search_rank": 36,
+                "url": "https://stackyear.com/stocks/ecl/news/"
+              },
+              {
+                "label": "",
+                "search_rank": 38,
+                "url": "https://s204.q4cdn.com/218790897/files/doc_news/Ecolab-Declares-Cash-Dividend-808b295f8-2026.pdf"
+              },
+              {
+                "label": "",
+                "search_rank": 39,
+                "url": "https://www.quantisnow.com/insight/ecolab-increases-cash-dividend-14-6815712"
+              },
+              {
+                "label": "",
+                "search_rank": 42,
+                "url": "https://finance.yahoo.com/markets/stocks/articles/ecolab-declares-cash-dividend-173200230.html"
+              }
+            ]
+          },
+          "ticker": "ECL"
+        },
+        "ticker": "ECL"
+      },
+      {
+        "action": "document_recorded",
+        "actor": "rule",
+        "at": "2026-12-11T03:50:34.215533+00:00",
+        "decision": "rule_only",
+        "digest": "1720f9792139a61bd62306cfad776555c78eb3274206a5d318671571512d8a08",
+        "entry_hash": "e84fb7e7d669ca2cc739a3c3d0d0f08b1d9d2047cdf14f56c399d9a8876de4af",
+        "model_enqueued": false,
+        "previous_hash": "e107237295c7336ded86f3005db72a7f18fb91824f47b0de542bbea0fa045801",
+        "result_sha256": "e8e2c6f5550c66acbdb3125b023c61543485e11ea0e601fdb8e699adcadc5085",
+        "seq": 4,
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "1720f9792139a61bd62306cfad776555c78eb3274206a5d318671571512d8a08",
+            "outcome": "selected",
+            "url": "https://investor.ecolab.com/news/news-details/2026/Ecolab-Declares-Cash-Dividend-5a046a154/default.aspx"
+          }
+        ]
+      },
+      {
+        "action": "document_recorded",
+        "actor": "rule",
+        "at": "2026-12-11T03:50:36.212003+00:00",
+        "decision": "no_rule_event",
+        "digest": "62b198c773dda1196fa7f27e8a2c0908aaa62f8a0faf27b2a2a02488f93ef9e0",
+        "entry_hash": "df6970563e0c3520446683d061410d7e9335be388fe20a627863fd9257b4ca26",
+        "model_enqueued": true,
+        "previous_hash": "e84fb7e7d669ca2cc739a3c3d0d0f08b1d9d2047cdf14f56c399d9a8876de4af",
+        "result_sha256": "e87788203b70d06fc45e96e36829f91f767378e3786bfc243faab9560eb46e0e",
+        "seq": 5,
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "62b198c773dda1196fa7f27e8a2c0908aaa62f8a0faf27b2a2a02488f93ef9e0",
+            "outcome": "selected",
+            "url": "https://www.sec.gov/Archives/edgar/data/31462/000162828026053886/ecl-20260630.htm"
+          }
+        ]
+      },
+      {
+        "action": "model_reserved",
+        "actor": "scheduler",
+        "at": "2026-12-11T03:50:36.249188+00:00",
+        "charge": 2331,
+        "digest": "62b198c773dda1196fa7f27e8a2c0908aaa62f8a0faf27b2a2a02488f93ef9e0",
+        "entry_hash": "ef3b968d0814885238fa6a99837d691555b7aece6eab8af43ab757cc48cdbc0c",
+        "estimated_input": 1819,
+        "output_limit": 512,
+        "previous_hash": "df6970563e0c3520446683d061410d7e9335be388fe20a627863fd9257b4ca26",
+        "prompt_sha256": "6614a0595feec4c82a98dbeb20b8160b2910b32f6ecc0e746a3f1219c4385ce2",
+        "provider": "qwen3.5-35b-a3b",
+        "seq": 6
+      },
+      {
+        "action": "model_recorded",
+        "actor": "live_model",
+        "at": "2026-12-11T03:50:37.494927+00:00",
+        "digest": "62b198c773dda1196fa7f27e8a2c0908aaa62f8a0faf27b2a2a02488f93ef9e0",
+        "entry_hash": "33fa151d0379e4c81af5b7749fd64c0538204d439b08448cc77b2087dd287c63",
+        "input_tokens": 358,
+        "output_tokens": 26,
+        "previous_hash": "ef3b968d0814885238fa6a99837d691555b7aece6eab8af43ab757cc48cdbc0c",
+        "result_sha256": "3cfed42a4b43d153ab0257977055c0a75f7df21f1c9888f5d0946b01f92251d9",
+        "schema_ok": false,
+        "seq": 7,
+        "usage_basis": "reported"
+      },
+      {
+        "action": "slice_stopped",
+        "actor": "scheduler",
+        "at": "2026-12-11T03:50:37.498691+00:00",
+        "elapsed_ms": 3334,
+        "entry_hash": "eae34e9b9ce682c731644efef8c12ebbca65cdf43bd4e38ba814ac02faae4de5",
+        "jobs_completed": {
+          "discovery": 1,
+          "document": 2,
+          "model": 1
+        },
+        "parse_cache": {
+          "hits": 0,
+          "misses": 2
+        },
+        "previous_hash": "33fa151d0379e4c81af5b7749fd64c0538204d439b08448cc77b2087dd287c63",
+        "seq": 8,
+        "stop_reason": "idle"
+      }
+    ],
+    "head": "eae34e9b9ce682c731644efef8c12ebbca65cdf43bd4e38ba814ac02faae4de5",
+    "status": "verified"
+  },
+  "config": {
+    "caches": [
+      "E:\\work\\_UBS\\combined-ca\\runs\\optimize-20261210T0100\\iter-10-qwen35-paid\\ann-ecl-2026-08-06\\snapshots"
+    ],
+    "discovery_limits": {
+      "max_archive_pages": 4,
+      "max_docs": 3,
+      "max_filings": 10,
+      "max_ir_links": 5,
+      "max_ir_pages": 3
+    },
+    "end": "2026-08-06",
+    "implementation_sha256": "3d15ec79799b2203965fdeef96768cfe31e01488d70f70278049a39765b75e3e",
+    "live_model_id": "qwen3.5-35b-a3b",
+    "registry": {
+      "ECL": {
+        "ir_home": "https://investor.ecolab.com/news/default.aspx"
+      }
+    },
+    "simulate_model": false,
+    "start": "2026-08-06",
+    "versions": [
+      "us-batch-6",
+      "content-parse-3",
+      "chunk-select-3",
+      "ai-reference-prompt-7",
+      "ai-reference-1"
+    ]
+  },
+  "coverage": [
+    {
+      "attempt_counts": {
+        "HTTP_ERROR": 2,
+        "NOT_FOUND": 1,
+        "OK": 8,
+        "ROBOTS_DISALLOWED": 6
+      },
+      "candidate_checks": [
+        {
+          "doc_id": "101d3977c4c96de1",
+          "outcome": "rejected",
+          "reason": "no_distribution_candidate",
+          "sha256": "b108e1bf35781c166ba3d3730af6ee4b0b09f365664efba747a20bbda4d97848",
+          "url": "https://investor.ecolab.com/stock-information/dividend-history/default.aspx"
+        }
+      ],
+      "candidate_links": 2,
+      "coverage_gaps": [
+        "source_attempt_incomplete"
+      ],
+      "discovery_outcome": "candidate_found",
+      "documents_available": 1,
+      "elapsed_ms": 0,
+      "ir": {
+        "archive_pages": [
+          {
+            "sha256": "1a45db49cd4adc333dabf422acb7e293c1eea6d63b2f1a3815103d873f661ff0",
+            "url": "https://investor.ecolab.com/news/default.aspx"
+          }
+        ],
+        "archive_stop": "no_next_link",
+        "background_pages": [
+          {
+            "sha256": "b108e1bf35781c166ba3d3730af6ee4b0b09f365664efba747a20bbda4d97848",
+            "url": "https://investor.ecolab.com/stock-information/dividend-history/default.aspx"
+          }
+        ],
+        "budget_limited": false,
+        "candidate_links": 1,
+        "cdx_urls": [],
+        "complete": false,
+        "dated_articles": [],
+        "links_attempted": 1,
+        "ranked_links": 2,
+        "same_host_links": 1,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "examined"
+      },
+      "origin": "manifest",
+      "rejected_links": 0,
+      "research_agent": {
+        "actions": 27,
+        "actions_by_type": {
+          "navigate": 21,
+          "read": 6
+        },
+        "added_candidates": 2,
+        "audit_head": "e4c537f137e3ba6f4b1ff19bc7076a68664dcda48502d098852a9088a2ee8076",
+        "authority": "research_only",
+        "case_id": "6a24219c496e76bc6de4415d520a6e6a1b937de27a1b3a679bd14ab791253998",
+        "continuation": {
+          "blocked_hosts": [
+            "about.ecolab.com",
+            "corporate.ecolab.com",
+            "ecolab.com",
+            "ir.ecolab.com",
+            "news.ecolab.com",
+            "www.nasdaq.com"
+          ],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 0,
+        "model_selections": 1,
+        "planner_calls": 1,
+        "planner_reported_tokens": {
+          "input": 1402,
+          "output": 72
+        },
+        "remaining_evidence_need": {
+          "action": "find_corroborating_official_terms",
+          "component": "regular",
+          "component_unresolved": false,
+          "document": "1720f9792139a61bd62306cfad776555c78eb3274206a5d318671571512d8a08",
+          "event_key": "2e7886ea57c3ef3d282a21a9cb4f9717f7512a8254a820df42164f2c34f450cd",
+          "fields": {
+            "amount": "0.73",
+            "pay_date": "2026-10-15",
+            "record_date": "2026-09-15"
+          },
+          "missing": [
+            "currency"
+          ],
+          "published": "2026-08-06"
+        },
+        "rounds": 2,
+        "stop": "no_new_permitted_leads"
+      },
+      "research_exclusions": [
+        {
+          "doc_id": "e436108b34e34b91",
+          "reason": "outside_disclosure_window",
+          "sha256": "6e89995668e54b836af57d7bd6ca7d302ef3d60e5df7d2bcd782ea6ce23d9cff",
+          "url": "https://investor.ecolab.com/news/news-details/2026/Ecolab-Declares-Cash-Dividend/default.aspx"
+        },
+        {
+          "doc_id": "737439265f263448",
+          "reason": "outside_disclosure_window",
+          "sha256": "738e934876ce9ad4bb373c774db4e866796ac7e5f357041c0621a54775fe3984",
+          "url": "https://investor.ecolab.com/news/news-details/2025/Ecolab-Declares-Cash-Dividend-07b6b4be8/default.aspx"
+        }
+      ],
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "31462",
+        "complete": false,
+        "filings": [],
+        "filings_attempted": 0,
+        "identity_sha256": "f3ba05b57d087de0a32239dec683366d9daba751a233b5e14cca8d327e5fac1f",
+        "identity_source": "registered_cohort",
+        "matching_filings": 0,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2020-07-02",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 0,
+          "filing_indexes_read": 0,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "source_confirmation": {
+        "checks": [],
+        "unresolved_leads": [
+          {
+            "label": "",
+            "search_rank": 11,
+            "url": "https://www.nasdaq.com/market-activity/stocks/ecl/press-releases"
+          },
+          {
+            "label": "",
+            "search_rank": 13,
+            "url": "https://marketchameleon.com/Overview/ECL/Dividends/"
+          },
+          {
+            "label": "",
+            "search_rank": 14,
+            "url": "https://www.dividendmax.com/united-states/nyse/gas-water-and-multiutilities/ecolab-inc/dividends"
+          },
+          {
+            "label": "",
+            "search_rank": 17,
+            "url": "https://www.fidelity.co.uk/factsheet-data/factsheet/US2788651006-ecolab-inc/dividends"
+          },
+          {
+            "label": "Investor FAQ or dividend history",
+            "search_rank": 18,
+            "url": "https://www.nasdaq.com/market-activity/stocks/ecl/dividend-history"
+          },
+          {
+            "label": "Issuer dividend history; look for original release links",
+            "search_rank": 21,
+            "url": "https://snowball-analytics.com/calculator/dividend/ecl-dividend-calculator"
+          },
+          {
+            "label": "",
+            "search_rank": 22,
+            "url": "https://www.moomoo.com/news/post/1006758020/ecolab-to-go-ex-dividend-on-december-15th-2026-with"
+          },
+          {
+            "label": "",
+            "search_rank": 33,
+            "url": "https://www.advfn.com/stock-market/NYSE/ECL/stock-news/99839403/ecolab-increases-cash-dividend-14"
+          },
+          {
+            "label": "",
+            "search_rank": 36,
+            "url": "https://stackyear.com/stocks/ecl/news/"
+          },
+          {
+            "label": "",
+            "search_rank": 38,
+            "url": "https://s204.q4cdn.com/218790897/files/doc_news/Ecolab-Declares-Cash-Dividend-808b295f8-2026.pdf"
+          },
+          {
+            "label": "",
+            "search_rank": 39,
+            "url": "https://www.quantisnow.com/insight/ecolab-increases-cash-dividend-14-6815712"
+          },
+          {
+            "label": "",
+            "search_rank": 42,
+            "url": "https://finance.yahoo.com/markets/stocks/articles/ecolab-declares-cash-dividend-173200230.html"
+          }
+        ]
+      },
+      "ticker": "ECL"
+    }
+  ],
+  "documents": [
+    {
+      "digest": "1720f9792139a61bd62306cfad776555c78eb3274206a5d318671571512d8a08",
+      "elapsed_ms": 36,
+      "links": [
+        {
+          "published": "2026-08-06",
+          "source_type": "ISSUER",
+          "ticker": "ECL",
+          "url": "https://investor.ecolab.com/news/news-details/2026/Ecolab-Declares-Cash-Dividend-5a046a154/default.aspx"
+        }
+      ],
+      "result": {
+        "evidence_url": "https://investor.ecolab.com/news/news-details/2026/Ecolab-Declares-Cash-Dividend-5a046a154/default.aspx",
+        "model_route": null,
+        "omitted_rows": 0,
+        "references": 2,
+        "rules_by_publication_date": {
+          "2026-08-06": [
+            {
+              "component": "regular",
+              "component_basis": "source_label",
+              "component_evidence": {
+                "quote": "regular quarterly cash dividend",
+                "source": {
+                  "paragraph_id": "p1"
+                },
+                "span": [
+                  1048,
+                  1079
+                ],
+                "value": "regular"
+              },
+              "field_errors": {},
+              "field_evidence": {
+                "amount": {
+                  "quote": "dividend of $0.73 per common share",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    1071,
+                    1105
+                  ],
+                  "value": "0.73"
+                },
+                "pay_date": {
+                  "quote": "paid October 15, 2026",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    1113,
+                    1134
+                  ],
+                  "value": "2026-10-15"
+                },
+                "record_date": {
+                  "quote": "shareholders of record at the close of business on September 15, 2026",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    1139,
+                    1208
+                  ],
+                  "value": "2026-09-15"
+                }
+              },
+              "fields_grounded": 3,
+              "grounding_rejections": [],
+              "source": {
+                "paragraph_id": "p1"
+              }
+            }
+          ]
+        },
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "1720f9792139a61bd62306cfad776555c78eb3274206a5d318671571512d8a08",
+            "outcome": "selected",
+            "url": "https://investor.ecolab.com/news/news-details/2026/Ecolab-Declares-Cash-Dividend-5a046a154/default.aspx"
+          }
+        ],
+        "unresolved_rules_by_publication_date": {}
+      },
+      "status": "done"
+    },
+    {
+      "digest": "62b198c773dda1196fa7f27e8a2c0908aaa62f8a0faf27b2a2a02488f93ef9e0",
+      "elapsed_ms": 1993,
+      "links": [
+        {
+          "published": "2026-08-06",
+          "source_type": "REGULATOR",
+          "ticker": "ECL",
+          "url": "https://www.sec.gov/Archives/edgar/data/31462/000162828026053886/ecl-20260630.htm"
+        }
+      ],
+      "result": {
+        "evidence_url": "https://www.sec.gov/Archives/edgar/data/31462/000162828026053886/ecl-20260630.htm",
+        "model_route": "no_rule_event",
+        "omitted_rows": 0,
+        "references": 2,
+        "review_next_step": "queue_model_review",
+        "rules_by_publication_date": {
+          "2026-08-06": []
+        },
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "62b198c773dda1196fa7f27e8a2c0908aaa62f8a0faf27b2a2a02488f93ef9e0",
+            "outcome": "selected",
+            "url": "https://www.sec.gov/Archives/edgar/data/31462/000162828026053886/ecl-20260630.htm"
+          }
+        ],
+        "unresolved_rules_by_publication_date": {}
+      },
+      "status": "done"
+    }
+  ],
+  "mode": "pinned_sources_live_model",
+  "model": [
+    {
+      "charge": 384,
+      "digest": "62b198c773dda1196fa7f27e8a2c0908aaa62f8a0faf27b2a2a02488f93ef9e0",
+      "elapsed_ms": 1246,
+      "estimated_input": 1819,
+      "result": {
+        "errors": [
+          "invalid_json"
+        ],
+        "events": [],
+        "input_tokens": 358,
+        "model_id": "qwen3.5-35b-a3b",
+        "output_tokens": 26,
+        "schema_ok": false,
+        "usage_basis": "reported",
+        "usage_event_id": "0877bef82b3141ceaf3169ffb21e7ea9"
+      },
+      "status": "done"
+    }
+  ],
+  "real_model_calls": 1,
+  "summary": {
+    "discovery_outcomes": {
+      "candidate_found": 1
+    },
+    "document_jobs": {
+      "done": 2
+    },
+    "model_budget": {
+      "reserved_or_spent_calls": 1,
+      "reserved_or_spent_tokens": 384,
+      "total_calls": 6,
+      "total_tokens": 40000
+    },
+    "model_jobs": {
+      "done": 1
+    },
+    "model_routes": {
+      "no_rule_event": 1
+    },
+    "occurrences": 2,
+    "reported_usage": {
+      "input_tokens": 358,
+      "output_tokens": 26
+    },
+    "sec_status": {
+      "examined": 1
+    },
+    "securities": 1,
+    "simulated_usage": {},
+    "uncertain_model_jobs": 0
+  }
+}

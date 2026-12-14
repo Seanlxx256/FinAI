@@ -1,0 +1,344 @@
+{
+  "audit": {
+    "entries": [
+      {
+        "action": "batch_initialized",
+        "actor": "rule",
+        "at": "2026-12-09T19:05:44.315533+00:00",
+        "config_sha256": "d1ac1f061ca1cf2254000f3f783835e52fd5865700e5c4f7195dc3cfafa13c43",
+        "entry_hash": "6a7499f5b9160d5f360a9fc14ae917f83a14b8bdd1b8078ed2f107c0927b4065",
+        "manifest_seed_count": 1,
+        "network_allowed": true,
+        "previous_hash": "",
+        "real_model_allowed": true,
+        "seeds_sha256": "a5fcc95f408ff72e713bd95487b6bd320270cfbc64a5daed7d3501305d963372",
+        "seq": 1,
+        "universe": [
+          "YUMC"
+        ],
+        "versions": [
+          "us-batch-6",
+          "content-parse-3",
+          "chunk-select-3",
+          "ai-reference-prompt-7",
+          "ai-reference-1"
+        ]
+      },
+      {
+        "action": "slice_started",
+        "actor": "scheduler",
+        "at": "2026-12-09T19:05:44.328881+00:00",
+        "entry_hash": "2ca4ebdff8c854b7c6ab19ac442d328d74c5a8d1a7cb38d5b7f54471a1c21d28",
+        "max_jobs": 11,
+        "max_model_calls": 4,
+        "max_model_tokens": 12000,
+        "max_seconds": 300,
+        "previous_hash": "6a7499f5b9160d5f360a9fc14ae917f83a14b8bdd1b8078ed2f107c0927b4065",
+        "retry_snapshots": false,
+        "seq": 2
+      },
+      {
+        "action": "discovery_recorded",
+        "actor": "rule",
+        "at": "2026-12-09T19:05:44.336606+00:00",
+        "attempts": [
+          {
+            "detail": "robots.txt returned 401/403; whole host off limits",
+            "document": {},
+            "elapsed_ms": 197,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 1,
+            "source_type": "ISSUER",
+            "step": "research_search_sitemap",
+            "url": "https://ir.yumchina.com/sitemap.xml"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+            "document": {},
+            "elapsed_ms": 48379,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 2,
+            "source_type": "VENDOR",
+            "step": "search_publisher_archive",
+            "url": "https://www.nasdaq.com/market-activity/stocks/yumc/press-releases"
+          }
+        ],
+        "candidate_links": [],
+        "entry_hash": "a182ab5970d273288897acf9b792638965b9cf0933bbf23388f840342e6dfb98",
+        "previous_hash": "2ca4ebdff8c854b7c6ab19ac442d328d74c5a8d1a7cb38d5b7f54471a1c21d28",
+        "rejected": [],
+        "seq": 3,
+        "summary": {
+          "attempt_counts": {
+            "ROBOTS_DISALLOWED": 2
+          },
+          "candidate_links": 0,
+          "coverage_gaps": [
+            "discovery_failed",
+            "source_attempt_incomplete"
+          ],
+          "discovery_outcome": "source_gap",
+          "error_diagnostic": {
+            "frames": [
+              {
+                "file": "run_independent_discovery.py",
+                "function": "_work",
+                "line": 280
+              },
+              {
+                "file": "us_discovery.py",
+                "function": "discover",
+                "line": 608
+              },
+              {
+                "file": "sec.py",
+                "function": "submissions",
+                "line": 91
+              },
+              {
+                "file": "net.py",
+                "function": "fetch_json",
+                "line": 618
+              },
+              {
+                "file": "net.py",
+                "function": "fetch",
+                "line": 504
+              },
+              {
+                "file": "net.py",
+                "function": "_write_cache",
+                "line": 365
+              },
+              {
+                "file": "snapshots.py",
+                "function": "preserve",
+                "line": 60
+              },
+              {
+                "file": "<stdin>",
+                "function": "atomic_write",
+                "line": 34
+              }
+            ],
+            "type": "FileNotFoundError"
+          },
+          "error_type": "FileNotFoundError",
+          "ir": {
+            "status": "scope_unknown"
+          },
+          "origin": "manifest",
+          "rejected_links": 0,
+          "research_agent": {
+            "actions": 2,
+            "actions_by_type": {
+              "navigate": 2
+            },
+            "added_candidates": 0,
+            "audit_head": "24191ad62b2917fcee1a8478c70de9fc9d43f1604b9348122350792d83b94f89",
+            "authority": "research_only",
+            "case_id": "ac60c903b54182b32959b248360977fd7bcaadedacfac57b88883df563563bba",
+            "continuation": {
+              "blocked_hosts": [
+                "ir.yumchina.com",
+                "www.nasdaq.com"
+              ],
+              "frontier": [],
+              "state": "waiting_sources"
+            },
+            "coverage_complete": false,
+            "initial_candidates": 0,
+            "model_selections": 0,
+            "planner_calls": 0,
+            "planner_reported_tokens": {},
+            "remaining_evidence_need": null,
+            "rounds": 1,
+            "stop": "no_new_permitted_leads"
+          },
+          "review_leads": [],
+          "sec": {
+            "status": "discovery_failed"
+          },
+          "ticker": "YUMC"
+        },
+        "ticker": "YUMC"
+      },
+      {
+        "action": "slice_stopped",
+        "actor": "scheduler",
+        "at": "2026-12-09T19:05:44.340485+00:00",
+        "elapsed_ms": 18,
+        "entry_hash": "d099097970063a0a81aff738fc919e87cc78bdc3eef9bbae8e75363067ab336d",
+        "jobs_completed": {
+          "discovery": 1
+        },
+        "parse_cache": {
+          "hits": 0,
+          "misses": 0
+        },
+        "previous_hash": "a182ab5970d273288897acf9b792638965b9cf0933bbf23388f840342e6dfb98",
+        "seq": 4,
+        "stop_reason": "idle"
+      }
+    ],
+    "head": "d099097970063a0a81aff738fc919e87cc78bdc3eef9bbae8e75363067ab336d",
+    "status": "verified"
+  },
+  "config": {
+    "caches": [
+      "E:\\work\\_UBS\\combined-ca\\runs\\optimize-20261210T0100\\iter-05-context-and-written\\ann-review-yumc-2026-11-03\\snapshots"
+    ],
+    "discovery_limits": {
+      "max_archive_pages": 4,
+      "max_docs": 3,
+      "max_filings": 10,
+      "max_ir_links": 5,
+      "max_ir_pages": 3
+    },
+    "end": "2026-11-03",
+    "implementation_sha256": "f273a73134ecd574871939135da4b5cca06af03ab6370e96b16061f26827f099",
+    "live_model_id": "qwen3.8-max",
+    "registry": {
+      "YUMC": {
+        "ir_home": "https://ir.yumchina.com/financial-news"
+      }
+    },
+    "simulate_model": false,
+    "start": "2026-11-03",
+    "versions": [
+      "us-batch-6",
+      "content-parse-3",
+      "chunk-select-3",
+      "ai-reference-prompt-7",
+      "ai-reference-1"
+    ]
+  },
+  "coverage": [
+    {
+      "attempt_counts": {
+        "ROBOTS_DISALLOWED": 2
+      },
+      "candidate_links": 0,
+      "coverage_gaps": [
+        "discovery_failed",
+        "source_attempt_incomplete"
+      ],
+      "discovery_outcome": "source_gap",
+      "elapsed_ms": 0,
+      "error_diagnostic": {
+        "frames": [
+          {
+            "file": "run_independent_discovery.py",
+            "function": "_work",
+            "line": 280
+          },
+          {
+            "file": "us_discovery.py",
+            "function": "discover",
+            "line": 608
+          },
+          {
+            "file": "sec.py",
+            "function": "submissions",
+            "line": 91
+          },
+          {
+            "file": "net.py",
+            "function": "fetch_json",
+            "line": 618
+          },
+          {
+            "file": "net.py",
+            "function": "fetch",
+            "line": 504
+          },
+          {
+            "file": "net.py",
+            "function": "_write_cache",
+            "line": 365
+          },
+          {
+            "file": "snapshots.py",
+            "function": "preserve",
+            "line": 60
+          },
+          {
+            "file": "<stdin>",
+            "function": "atomic_write",
+            "line": 34
+          }
+        ],
+        "type": "FileNotFoundError"
+      },
+      "error_type": "FileNotFoundError",
+      "ir": {
+        "status": "scope_unknown"
+      },
+      "origin": "manifest",
+      "rejected_links": 0,
+      "research_agent": {
+        "actions": 2,
+        "actions_by_type": {
+          "navigate": 2
+        },
+        "added_candidates": 0,
+        "audit_head": "24191ad62b2917fcee1a8478c70de9fc9d43f1604b9348122350792d83b94f89",
+        "authority": "research_only",
+        "case_id": "ac60c903b54182b32959b248360977fd7bcaadedacfac57b88883df563563bba",
+        "continuation": {
+          "blocked_hosts": [
+            "ir.yumchina.com",
+            "www.nasdaq.com"
+          ],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 0,
+        "model_selections": 0,
+        "planner_calls": 0,
+        "planner_reported_tokens": {},
+        "remaining_evidence_need": null,
+        "rounds": 1,
+        "stop": "no_new_permitted_leads"
+      },
+      "review_leads": [],
+      "sec": {
+        "status": "discovery_failed"
+      },
+      "ticker": "YUMC"
+    }
+  ],
+  "documents": [],
+  "mode": "pinned_sources_live_model",
+  "model": [],
+  "real_model_calls": 0,
+  "summary": {
+    "discovery_outcomes": {
+      "source_gap": 1
+    },
+    "document_jobs": {},
+    "model_budget": {
+      "reserved_or_spent_calls": 0,
+      "reserved_or_spent_tokens": 0,
+      "total_calls": 4,
+      "total_tokens": 12000
+    },
+    "model_jobs": {},
+    "model_routes": {},
+    "occurrences": 0,
+    "reported_usage": {},
+    "sec_status": {
+      "discovery_failed": 1
+    },
+    "securities": 1,
+    "simulated_usage": {},
+    "uncertain_model_jobs": 0
+  }
+}

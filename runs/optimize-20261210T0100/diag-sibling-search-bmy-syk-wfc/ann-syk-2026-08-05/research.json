@@ -1,0 +1,350 @@
+{
+  "audit": {
+    "entries": [
+      {
+        "action": "batch_initialized",
+        "actor": "rule",
+        "at": "2026-12-10T04:50:16.539191+00:00",
+        "config_sha256": "551cc9666c7da1549e81b1f97f2fbd0fdc0c2fa752789b006c9c8486df367040",
+        "entry_hash": "163044c4743d9fe90639e253c5bec1fb5d4aff5a820a1af03d6432ce4b97c5ca",
+        "manifest_seed_count": 1,
+        "network_allowed": true,
+        "previous_hash": "",
+        "real_model_allowed": true,
+        "seeds_sha256": "fc04ac6b02223497cf81b34bbca34ab2b21d23c00140ae4fe0e6d22ac78c23b0",
+        "seq": 1,
+        "universe": [
+          "SYK"
+        ],
+        "versions": [
+          "us-batch-6",
+          "content-parse-3",
+          "chunk-select-3",
+          "ai-reference-prompt-7",
+          "ai-reference-1"
+        ]
+      },
+      {
+        "action": "slice_started",
+        "actor": "scheduler",
+        "at": "2026-12-10T04:50:16.550730+00:00",
+        "entry_hash": "b5730649f040f83626102952ae4704475687270a276e5ca14e0d5e618980bf94",
+        "max_jobs": 11,
+        "max_model_calls": 4,
+        "max_model_tokens": 28000,
+        "max_seconds": 300,
+        "previous_hash": "163044c4743d9fe90639e253c5bec1fb5d4aff5a820a1af03d6432ce4b97c5ca",
+        "retry_snapshots": false,
+        "seq": 2
+      },
+      {
+        "action": "discovery_recorded",
+        "actor": "rule",
+        "at": "2026-12-10T04:50:16.557916+00:00",
+        "attempts": [
+          {
+            "detail": "not found",
+            "document": {},
+            "elapsed_ms": 8430,
+            "from_cache": false,
+            "http_status": 404,
+            "outcome": "NOT_FOUND",
+            "route_version": "independent-us-discovery",
+            "seq": 1,
+            "source_type": "ISSUER",
+            "step": "research_search_sitemap",
+            "url": "https://investors.stryker.com/sitemap.xml"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+            "document": {},
+            "elapsed_ms": 49532,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 2,
+            "source_type": "VENDOR",
+            "step": "search_publisher_archive",
+            "url": "https://www.nasdaq.com/market-activity/stocks/syk/press-releases"
+          }
+        ],
+        "candidate_links": [],
+        "entry_hash": "f7e554e2f9969a3f6b739c6f7bca38f29c391dd3ec6b76c90041c0cd56ee463d",
+        "previous_hash": "b5730649f040f83626102952ae4704475687270a276e5ca14e0d5e618980bf94",
+        "rejected": [],
+        "seq": 3,
+        "summary": {
+          "attempt_counts": {
+            "NOT_FOUND": 1,
+            "ROBOTS_DISALLOWED": 1
+          },
+          "candidate_links": 0,
+          "coverage_gaps": [
+            "discovery_failed",
+            "source_attempt_incomplete"
+          ],
+          "discovery_outcome": "source_gap",
+          "error_diagnostic": {
+            "frames": [
+              {
+                "file": "run_independent_discovery.py",
+                "function": "_work",
+                "line": 280
+              },
+              {
+                "file": "us_discovery.py",
+                "function": "discover",
+                "line": 608
+              },
+              {
+                "file": "sec.py",
+                "function": "submissions",
+                "line": 91
+              },
+              {
+                "file": "net.py",
+                "function": "fetch_json",
+                "line": 618
+              },
+              {
+                "file": "net.py",
+                "function": "fetch",
+                "line": 504
+              },
+              {
+                "file": "net.py",
+                "function": "_write_cache",
+                "line": 365
+              },
+              {
+                "file": "snapshots.py",
+                "function": "preserve",
+                "line": 60
+              },
+              {
+                "file": "<stdin>",
+                "function": "atomic_write",
+                "line": 34
+              }
+            ],
+            "type": "FileNotFoundError"
+          },
+          "error_type": "FileNotFoundError",
+          "ir": {
+            "status": "scope_unknown"
+          },
+          "origin": "manifest",
+          "rejected_links": 0,
+          "research_agent": {
+            "actions": 4,
+            "actions_by_type": {
+              "navigate": 4
+            },
+            "added_candidates": 0,
+            "audit_head": "034c0bb8a7c83a20680e05697ea653510a4f5c4564a738ef3c8fbd9ec6df765f",
+            "authority": "research_only",
+            "case_id": "dcaed422df943bb9ba95a2ed5dbd75184b26c9969c51d28d3a3a31037e9f1f38",
+            "continuation": {
+              "blocked_hosts": [
+                "www.nasdaq.com"
+              ],
+              "frontier": [],
+              "state": "waiting_sources"
+            },
+            "coverage_complete": false,
+            "initial_candidates": 0,
+            "model_selections": 1,
+            "planner_calls": 1,
+            "planner_reported_tokens": {
+              "input": 774,
+              "output": 56
+            },
+            "remaining_evidence_need": null,
+            "rounds": 1,
+            "stop": "no_new_permitted_leads"
+          },
+          "review_leads": [],
+          "sec": {
+            "status": "discovery_failed"
+          },
+          "ticker": "SYK"
+        },
+        "ticker": "SYK"
+      },
+      {
+        "action": "slice_stopped",
+        "actor": "scheduler",
+        "at": "2026-12-10T04:50:16.560480+00:00",
+        "elapsed_ms": 12,
+        "entry_hash": "ed779c9016f62387e0dacb21216126578300c943131f1fd9942518d0e14696d1",
+        "jobs_completed": {
+          "discovery": 1
+        },
+        "parse_cache": {
+          "hits": 0,
+          "misses": 0
+        },
+        "previous_hash": "f7e554e2f9969a3f6b739c6f7bca38f29c391dd3ec6b76c90041c0cd56ee463d",
+        "seq": 4,
+        "stop_reason": "idle"
+      }
+    ],
+    "head": "ed779c9016f62387e0dacb21216126578300c943131f1fd9942518d0e14696d1",
+    "status": "verified"
+  },
+  "config": {
+    "caches": [
+      "E:\\work\\_UBS\\combined-ca\\runs\\optimize-20261210T0100\\diag-sibling-search-bmy-syk-wfc\\ann-syk-2026-08-05\\snapshots"
+    ],
+    "discovery_limits": {
+      "max_archive_pages": 4,
+      "max_docs": 3,
+      "max_filings": 10,
+      "max_ir_links": 5,
+      "max_ir_pages": 3
+    },
+    "end": "2026-08-05",
+    "implementation_sha256": "f67cb4a66373956cce74d1e42bcc02b35fb2046cda1025d93ae914d08fe1a638",
+    "live_model_id": "qwen3.7-plus",
+    "registry": {
+      "SYK": {
+        "ir_home": "https://investors.stryker.com/home/default.aspx"
+      }
+    },
+    "simulate_model": false,
+    "start": "2026-08-05",
+    "versions": [
+      "us-batch-6",
+      "content-parse-3",
+      "chunk-select-3",
+      "ai-reference-prompt-7",
+      "ai-reference-1"
+    ]
+  },
+  "coverage": [
+    {
+      "attempt_counts": {
+        "NOT_FOUND": 1,
+        "ROBOTS_DISALLOWED": 1
+      },
+      "candidate_links": 0,
+      "coverage_gaps": [
+        "discovery_failed",
+        "source_attempt_incomplete"
+      ],
+      "discovery_outcome": "source_gap",
+      "elapsed_ms": 0,
+      "error_diagnostic": {
+        "frames": [
+          {
+            "file": "run_independent_discovery.py",
+            "function": "_work",
+            "line": 280
+          },
+          {
+            "file": "us_discovery.py",
+            "function": "discover",
+            "line": 608
+          },
+          {
+            "file": "sec.py",
+            "function": "submissions",
+            "line": 91
+          },
+          {
+            "file": "net.py",
+            "function": "fetch_json",
+            "line": 618
+          },
+          {
+            "file": "net.py",
+            "function": "fetch",
+            "line": 504
+          },
+          {
+            "file": "net.py",
+            "function": "_write_cache",
+            "line": 365
+          },
+          {
+            "file": "snapshots.py",
+            "function": "preserve",
+            "line": 60
+          },
+          {
+            "file": "<stdin>",
+            "function": "atomic_write",
+            "line": 34
+          }
+        ],
+        "type": "FileNotFoundError"
+      },
+      "error_type": "FileNotFoundError",
+      "ir": {
+        "status": "scope_unknown"
+      },
+      "origin": "manifest",
+      "rejected_links": 0,
+      "research_agent": {
+        "actions": 4,
+        "actions_by_type": {
+          "navigate": 4
+        },
+        "added_candidates": 0,
+        "audit_head": "034c0bb8a7c83a20680e05697ea653510a4f5c4564a738ef3c8fbd9ec6df765f",
+        "authority": "research_only",
+        "case_id": "dcaed422df943bb9ba95a2ed5dbd75184b26c9969c51d28d3a3a31037e9f1f38",
+        "continuation": {
+          "blocked_hosts": [
+            "www.nasdaq.com"
+          ],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 0,
+        "model_selections": 1,
+        "planner_calls": 1,
+        "planner_reported_tokens": {
+          "input": 774,
+          "output": 56
+        },
+        "remaining_evidence_need": null,
+        "rounds": 1,
+        "stop": "no_new_permitted_leads"
+      },
+      "review_leads": [],
+      "sec": {
+        "status": "discovery_failed"
+      },
+      "ticker": "SYK"
+    }
+  ],
+  "documents": [],
+  "mode": "pinned_sources_live_model",
+  "model": [],
+  "real_model_calls": 0,
+  "summary": {
+    "discovery_outcomes": {
+      "source_gap": 1
+    },
+    "document_jobs": {},
+    "model_budget": {
+      "reserved_or_spent_calls": 0,
+      "reserved_or_spent_tokens": 0,
+      "total_calls": 4,
+      "total_tokens": 28000
+    },
+    "model_jobs": {},
+    "model_routes": {},
+    "occurrences": 0,
+    "reported_usage": {},
+    "sec_status": {
+      "discovery_failed": 1
+    },
+    "securities": 1,
+    "simulated_usage": {},
+    "uncertain_model_jobs": 0
+  }
+}

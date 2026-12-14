@@ -1,0 +1,815 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<!-- begin spin_special_output(head_start) -->
+<link href="thirdparty/font-awesome/css/font-awesome.min.css" type="text/css" rel="stylesheet" wd_script_id="font-awesome.min.css">
+<style type="text/css" wd_script_id="template teaser_list:newsfeed_releases:system style" nonce="ZjUzYTUwOTVmMWFjY2UyYjNmZjhmZjc1YjE3YjEyZTgyZmU0NDg5OA==">
+.wd_newsfeed_releases-teaser .wd_date {
+	font-weight: bold;
+}
+.wd_newsfeed_releases-teaser .wd_title {
+	font-weight: bold;
+}
+.wd_newsfeed_releases-teaser .subscribe_link {
+	margin-bottom: 1em;
+}
+.wd_newsfeed_releases-teaser span.wd_subscribe_email-icon {  
+	font-size: 1.2em; 
+}</style>
+<style type="text/css" wd_script_id="featureboxes_style" nonce="ZjUzYTUwOTVmMWFjY2UyYjNmZjhmZjc1YjE3YjEyZTgyZmU0NDg5OA==">
+		.wd_featurebox_icon {
+			display: inline;
+		}
+		.wd_featurebox_icon img {
+			vertical-align: middle;
+		}
+		div.wd_featurebox_group div.wd_tabs_wrapper {
+			border: none;
+			border-bottom: 1px solid #E1E1E1;
+			padding: 0 0 5px 0;
+		}
+		div.wd_featurebox_group div.wd_featurebox {
+			border: none;
+			padding: 8px 0 0 0;
+		}
+		div.wd_featurebox_group li.wd_tab {
+			float: none;
+			color: #666666;
+		}
+		div.wd_featurebox_group li.wd_tab-active {
+			border: none;
+			background-color: transparent;
+			color: #000000;
+			font-weight: bold;
+		}
+		div.wd_featurebox_group li.wd_tab-inactive {
+			cursor: auto;
+		}
+	</style>
+<style type="text/css" wd_script_id="search_form_style" nonce="ZjUzYTUwOTVmMWFjY2UyYjNmZjhmZjc1YjE3YjEyZTgyZmU0NDg5OA==">
+		.wd_search_form .wd_input_datepicker {
+			margin-right: 2px;
+		}
+		.wd_search_type_checkbox {
+			margin-left: 20px;
+		}
+		</style>
+<script type="text/javascript" src="js/jquery-webdriver.js" wd_script_id="jquery-webdriver.js" nonce="ZjUzYTUwOTVmMWFjY2UyYjNmZjhmZjc1YjE3YjEyZTgyZmU0NDg5OA=="></script>
+<script type="text/javascript" src="js/webdriver.js" wd_script_id="webdriver.js" nonce="ZjUzYTUwOTVmMWFjY2UyYjNmZjhmZjc1YjE3YjEyZTgyZmU0NDg5OA=="></script>
+<script type="text/javascript" wd_script_id="search_form_script" nonce="ZjUzYTUwOTVmMWFjY2UyYjNmZjhmZjc1YjE3YjEyZTgyZmU0NDg5OA==">
+			function wd_toggle_search_form(link, advanced) {
+				var $ = webDriver.jQuery;
+				var $container = $(link).closest(".wd_search_form_container");
+				var basic_form = $container.find(".wd_search_form_basic");
+				var basic_query = basic_form.find('input[name="query"]');
+				var advanced_form = $container.find(".wd_search_form_advanced");
+				var advanced_query = advanced_form.find('input[name="query"]');
+
+				if (advanced) {
+					advanced_query.val(basic_query.val());
+					advanced_form.show();
+					basic_form.hide();
+				} else {
+					basic_query.val(advanced_query.val());
+					basic_form.show();
+					advanced_form.hide();
+				}
+
+				var target_form = advanced ? advanced_form : basic_form;
+				var focus_target = target_form.find('input[name="query"]').filter(":visible:not(:disabled)").get(0);
+				if (!focus_target)
+					focus_target = target_form.find(":input").filter(":visible:not(:disabled)").get(0);
+				if (focus_target)
+					setTimeout(function() { focus_target.focus(); }, 0);
+			}
+
+			function wd_toggle_search_type_checkboxes(radio) {
+				var $ = webDriver.jQuery;
+				var $radio = $(radio);
+				var all = $radio.val() == "All" ? $radio.is(":checked") : !$radio.is(":checked");
+				var $checkboxes = $radio.closest(".wd_form_field").find(".wd_search_type_checkbox");
+				$checkboxes.find('input[type="checkbox"]').prop("disabled", all);
+				$checkboxes.toggle(!all);
+			}
+
+			webDriver.jQuery(function ($) {
+				$('.wd_search_type_radio input[type="radio"]').each(function() {wd_toggle_search_type_checkboxes(this);});
+			});
+		</script>
+<style type="text/css" wd_script_id="template_list_inline_style" nonce="ZjUzYTUwOTVmMWFjY2UyYjNmZjhmZjc1YjE3YjEyZTgyZmU0NDg5OA==">
+						ul.wd_layout-inline {
+							display: inline-block;
+							list-style: none;
+							padding: 0;
+							margin: 0;
+						}
+						ul.wd_layout-inline li {
+							display: inline-block;
+							padding: 0;
+							margin: 0 0 0 1em;
+						}
+					</style>
+<script type="text/javascript" wd_script_id="view_printable_script" nonce="ZjUzYTUwOTVmMWFjY2UyYjNmZjhmZjc1YjE3YjEyZTgyZmU0NDg5OA==">
+	function view_printable() {
+		var loc = window.location;
+		var sep = (loc.search == "") ? "?" : "&";
+		var url = loc.protocol+"//"+loc.host+loc.pathname+loc.search+sep+"printable"+loc.hash;
+		window.open(url, "_blank", "");
+	}
+</script>
+<style type="text/css" wd_script_id="toolbar_style" nonce="ZjUzYTUwOTVmMWFjY2UyYjNmZjhmZjc1YjE3YjEyZTgyZmU0NDg5OA==">
+			div.wd_toolbar {
+				border-top: 1px solid #cccccc;
+				border-bottom: 1px solid #cccccc;
+				margin: 15px 0px 15px 0px;
+				padding: 5px;
+				line-height: 1;
+			}
+			div.wd_toolbar-page {
+				clear: both;
+			}
+			div.wd_toolbar ul.wd_tools {
+				display: inline-block;
+				width: 100%;
+				margin: 0;
+				padding: 5px 0;
+			}
+			div.wd_toolbar ul.wd_tools li.wd_tool {
+				display: block;
+				list-style-type: none;
+				margin-right: 5px;
+				padding: 0;
+				float: right;
+			}
+			span.wd_tool_icon > a:link,
+			span.wd_tool_icon > a:visited {
+				border-radius: 2px;
+				display: inline-block;
+				width: 30px;
+				height: 30px;
+				box-sizing: border-box;
+				margin: 0;
+				padding: 7px;
+				font-size: 16px;
+				line-height: 1;
+				text-align: center;
+				color: #ffffff;
+				background-color: #767676;
+			} 
+			span.wd_tool_icon > a:hover {
+				color: #ffffff;
+				background-color: #666666;
+				text-decoration: none;
+			}
+			div.wd_toolbar ul.wd_tools li.wd_tool-addthis {
+				float: left;
+			}
+		</style>
+<link href="css/wd_wcag.css" type="text/css" rel="stylesheet" wd_script_id="wd_wcag.css">
+<script type="text/javascript" src="js/wd_resize.js" wd_script_id="wd_resize.js" nonce="ZjUzYTUwOTVmMWFjY2UyYjNmZjhmZjc1YjE3YjEyZTgyZmU0NDg5OA=="></script>
+<script type="text/javascript" wd_script_id="format_news_script" nonce="ZjUzYTUwOTVmMWFjY2UyYjNmZjhmZjc1YjE3YjEyZTgyZmU0NDg5OA==">
+(function($) {
+	webDriver.formatNews = function() {
+		var $news = $(this);
+		var print_url = $news.attr("wd_print_url");
+		$news.find("table").each(function() {
+			var $table = $(this);
+			var $parent = $table.parent();
+			if ($parent.innerWidth() < $table.outerWidth()) {
+				if ($parent.hasClass("wd_news_table")) {
+					$parent.find(".fullscreen-button").show();
+				} else {
+					var $btn = $("<button>View News Release Full Screen</button>")
+						.addClass("fullscreen-button")
+						.on("click", function() {
+							if (print_url)
+								window.open(print_url, "_blank", "");
+							else
+								view_printable();
+						})
+					;
+
+					var $div = $("<div></div>)")
+						.addClass("wd_news_table")
+						.css("overflow-x", "auto")
+						.append($btn)
+					;
+
+					$table.replaceWith($div);
+					$div.append($table);
+				}
+			} else {
+				if ($parent.hasClass("wd_news_table"))
+					$parent.find(".fullscreen-button").hide();
+			}
+		});
+	}
+})(webDriver.jQuery);
+</script>
+<style type="text/css" wd_script_id="template detail:newsfeed_releases:site style" nonce="ZjUzYTUwOTVmMWFjY2UyYjNmZjhmZjc1YjE3YjEyZTgyZmU0NDg5OA==">.wd_title {
+	font-size: 1.3em;
+	font-weight: bold;
+}
+.wd_subtitle {
+	font-weight: bold;
+}
+table.wd_extimagetable {
+	border-style: none; 
+	border-spacing:0px;
+	clear: right; 
+	float: right; 
+}
+td.wd_extimagecell {
+	text-align: right; 
+	margin: 0px 0px 5px 5px;
+	padding:0px;
+}
+td.wd_extimagecell img {
+	padding-left:10px;
+	padding-bottom:10px;
+	border-style: none; 
+}
+blockquote.wd_pullquote {
+	font-style: italic;
+	width:200px;
+	margin:0 0 20px 20px;
+	line-height: 1.8em;
+	float: right;
+	clear: right;
+}
+blockquote.wd_pullquote:before {
+	content: "“ ";
+	font-size: xx-large;
+}
+blockquote.wd_pullquote:after {
+	content: " ”";
+	font-size: xx-large;
+	float: right;
+}
+.fullscreen-button {
+	border: 1px solid #d1d1d1;
+	background: #e3e3e3 url(images/webdriver/view_full_screen_button_background.png) no-repeat;
+	padding: 3px 3px 3px 30px;
+	margin: 5px 0px 5px 0px;
+	color: #727272;
+	width: 220px;
+	-moz-border-radius: 3px;
+	border-radius: 3px;
+	cursor: pointer;
+}
+.wd_contact {
+	margin: 1em 0;
+}
+.wd_release_data {
+	margin: 1em 0;
+}
+.wd_caption {
+	text-align: center;
+	font-size: 0.72em;
+	font-style: italic;
+	margin: 1em 0 0 0;
+}
+</style>
+
+<!-- end spin_special_output(head_start) -->
+
+	
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+	<title>AbbVie Plans to Advance Bretisilocin to Phase 3 Development in Major Depressive Disorder Following Results from Phase 2 Study - Dec 1, 2026</title>
+	<link rel="icon" type="image/png" sizes="16x16" href="images/faviconV2.png">
+	
+	<!-- Google Tag Manager -->
+	<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+		new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+		j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+		'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+		})(window,document,'script','dataLayer','GTM-53KLF8');
+    </script>
+    <!-- End Google Tag Manager -->
+
+	
+ <meta name="keywords" content="" />
+ <meta name="description" content="" />
+ <meta name="twitter:card" content="summary" />
+ <meta name="twitter:title" content="AbbVie Plans to Advance Bretisilocin to Phase 3 Development in Major Depressive Disorder Following Results from Phase 2 Study" />
+ <meta name="twitter:description" content="New findings reinforce bretisilocin's previously reported rapid and sustained antidepressant effects1 and provide additional insights into its clinical profile Bretisilocin was well tolerated,..." />
+ <meta property="og:site_name" content="AbbVie News Center" />
+ <meta property="og:url" content="https://news.abbvie.com/2026-12-01-AbbVie-Plans-to-Advance-Bretisilocin-to-Phase-3-Development-in-Major-Depressive-Disorder-Following-Results-from-Phase-2-Study" />
+ <meta property="og:title" content="AbbVie Plans to Advance Bretisilocin to Phase 3 Development in Major Depressive Disorder Following Results from Phase 2 Study" />
+ <meta property="og:description" content="New findings reinforce bretisilocin's previously reported rapid and sustained antidepressant effects1 and provide additional insights into its clinical profile Bretisilocin was well tolerated,..." />
+
+	<link rel="stylesheet" type="text/css" href="css/template.css">
+
+	<link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="stylesheet" href="css/newsroom.css">
+    <link rel="stylesheet" href="css/newsroom-abbvie.css">
+    <link rel="stylesheet" href="css/pageclientlibs.min.css">
+    <link rel="stylesheet" id="main-css-css-typography" href="css/typography.css" type="text/css" media="all">
+    <link rel="stylesheet" href="css/jquery.fancybox.min.css">
+    <link rel="stylesheet" href="css/clientlib-site.min.css" type="text/css">
+    <link rel="stylesheet" id="main-css-css" href="css/custom.css" type="text/css" media="all">
+    <link rel="stylesheet" id="main-css-css-custom" href="css/newsroom-custom.css" type="text/css" media="all">
+
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <!-- <script type="text/javascript" src="js/jquery.min(1).js"></script> -->
+
+    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="/common/scripts/html5shiv.js"></script>
+    <script src="/common/scripts/respond.min.js"></script>
+    <![endif]-->
+    <script src="js/jquery.fancybox.min.js"></script>
+    <script src="js/jwplayer.js"></script>
+    <script type="text/javascript" src="js/jquery.cycle2.min.js"></script>
+    <style>
+      .f_text-icon {
+      position: relative;
+      display: inline-block;
+      padding: 0 .4rem;
+      -webkit-transform: translateY(20%);
+      transform: translateY(20%);
+      width: 32px;
+      margin-left: 11px;
+      }
+      .f_text-icon img {
+      position: absolute;
+      top: -11px;
+      left: 0;
+      }
+    </style>
+
+	<link rel="stylesheet" type="text/css" href="css/wdcontent.css">
+	<link rel="alternate" href="https://news.abbvie.com/index.php?s=2429&pagetemplate=rss" type="application/rss+xml" title="AbbVie News Center">
+<!-- begin spin_special_output(head_end) -->
+<link rel="canonical" href="https://news.abbvie.com/2026-12-01-AbbVie-Plans-to-Advance-Bretisilocin-to-Phase-3-Development-in-Major-Depressive-Disorder-Following-Results-from-Phase-2-Study" />
+<!-- end spin_special_output(head_end) -->
+</head>
+
+<body class="wd_pageid_2429 wd_item_page wd_item_124863">
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-53KLF8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<header class="site-header" role="banner" data-js="site-header-sticky">
+	<div class="site-header__top">
+		<div class="site-header__container site-header__top__container">
+			<div>
+			<div class="logo">
+				<a href="https://www.abbvie.com/" target="_self" aria-label="Abbvie Logo">
+				<svg version="1.1" id="logo-id" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 150 40" style="enable-background:new 0 0 150 40;" xml:space="preserve" class="icon">
+					<g>
+					<path class="st0" d="M136.7,30c0-1.3-0.8-1.8-2-1.8c-0.7,0-9.2,0-9.2,0c-4.5,0-5.6-2.7-5.8-4.4c0,0,9.5,0,12.5,0c3.8,0,5-2.8,5-4.6   c0-1.9-1.2-4.6-5-4.6c-3.4,0-6.9,0-6.9,0c-6.5,0-8.6,4.4-8.6,8c0,3.9,2.4,8,8.6,8h11.4C136.7,30.7,136.7,30.1,136.7,30z M125.5,17   c1,0,4.6,0,6,0c2.2,0,2.7,1.3,2.7,2.2c0,0.8-0.5,2.2-2.7,2.2c-1.5,0-12,0-12,0C119.7,20,121,17,125.5,17z M98.8,29.7   c-0.7,0.9-1,1.3-1.7,1.3c-0.9,0-1.1-0.4-1.7-1.3c-1.4-2-9.8-15-9.8-15s0.6,0,1.2,0c2,0,2.6,0.9,3.2,1.9c0.5,0.8,7.3,11.2,7.3,11.2   s6.4-9.9,7.3-11.3c0.6-0.9,1.4-1.8,3.3-1.8c0.4,0,0.9,0,0.9,0S100,28.1,98.8,29.7z M35.7,30.7c-1.5,0-2.1-0.6-2.3-1.8L33,27.2   c-0.4,0.7-2.4,3.5-6.8,3.5c0,0-2.2,0-4.5,0c-6.8,0-8.7-4.6-8.7-8c0-3.8,2.3-8,8.7-8c1.3,0,2.7,0,4.8,0c4.9,0,7.6,2.8,8.2,6.3   c0.5,2.9,1.8,9.7,1.8,9.7S36.2,30.7,35.7,30.7z M25.8,17.2c-1.6,0-2,0-3.8,0c-4.6,0-6.1,2.9-6.1,5.5c0,2.6,1.5,5.5,6.1,5.5   c1.9,0,2.5,0,3.8,0c4.8,0,6.1-3,6.1-5.5C31.9,20.5,30.7,17.2,25.8,17.2z M111.9,12.1c0.7,0,1.4-0.4,1.4-1.3c0-0.2,0-0.4,0-0.5   c0-0.8-0.7-1.3-1.4-1.3c-0.7,0-1.4,0.4-1.4,1.3c0,0.1,0,0.3,0,0.5C110.5,11.7,111.2,12.1,111.9,12.1z M110.6,14.7c0,0,0.4,0,0.6,0   c1.3,0,2.1,0.7,2.1,2.1c0,0.2,0,13.9,0,13.9s-0.3,0-0.6,0c-1.3,0-2.1-0.8-2.1-2.2C110.6,28.4,110.6,14.7,110.6,14.7z M41,17   c0.6-0.6,2.4-2.3,5.9-2.3c0,0,2.2,0,4.5,0c6.8,0,8.8,4.6,8.8,8c0,3.8-2.4,8-8.8,8c-1.3,0-2.7,0-4.8,0c-4.9,0-8.4-3.1-8.4-8   c0-1.6,0-13.4,0-13.4s0.5,0,0.8,0c1.4,0,2,0.7,2,1.9C41,11.4,41,17,41,17z M47.3,28.2c1.6,0,2,0,3.8,0c4.5,0,6.1-2.9,6.1-5.5   c0-2.6-1.5-5.5-6.1-5.5c-1.9,0-2.5,0-3.8,0c-4.8,0-6.1,3-6.1,5.5C41.1,24.9,42.4,28.2,47.3,28.2z M66.1,17c0.6-0.6,2.4-2.3,5.9-2.3   c0,0,2.2,0,4.5,0c6.8,0,8.7,4.6,8.7,8c0,3.8-2.3,8-8.7,8c-1.3,0-2.7,0-4.8,0c-4.9,0-8.4-3.1-8.4-8c0-1.6,0-13.4,0-13.4s0.5,0,0.8,0   c1.4,0,2,0.7,2,1.9C66.1,11.4,66.1,17,66.1,17z M72.4,28.2c1.6,0,2,0,3.8,0c4.6,0,6.1-2.9,6.1-5.5c0-2.6-1.5-5.5-6.1-5.5   c-1.9,0-2.4,0-3.8,0c-4.8,0-6.1,3-6.1,5.5C66.2,24.9,67.5,28.2,72.4,28.2z"></path>
+					</g>
+				</svg>
+				</a>
+			</div>
+			</div>
+			<div class="site-header__secondary-navigation">
+			<div>
+				<div class="utilitynavigation hidden-xs" style="overflow:auto;">
+				<ul>
+					<li class="inheriting">
+					<a href="https://investors.abbvie.com/">Investors</a>
+					</li>
+					<li class="inheriting">
+					<a href="./">News Center</a>
+					</li>
+					<li class="inheriting">
+					<a href="https://www.abbvie.com/patients/patient-assistance.html">Patient Assistance</a>
+					</li>
+				</ul>
+				</div>
+			</div>
+			</div>
+		</div>
+		</div>
+		<div class="site-header__bottom bottom-scrolled">
+		<div class="site-header__container site-header__bottom__container">
+			<div class="site-header__centered">
+			<div class="site-header__newscenter">
+				<div>
+				<a href="./" title="News Center">News Center</a>
+				</div>
+			</div>
+			<div class="site-header__navigation-primary">
+				<div>
+				<div class="primarynavigation">
+					<nav class="navbar" role="navigation" aria-label="Primary">
+					<div class="container-fluid">
+						<div class="navbar-header">
+						<button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
+						<span class="icon-bar"></span>
+						<span class="icon-bar"></span>
+						<span class="icon-bar"></span>
+						</button>
+						<span class="toggle-nav">Menu</span>
+						</div>
+						<div class="navbar-collapse collapse" id="bs-example-navbar-collapse-1" aria-expanded="false" style="height: 0px;">
+							<ul data-level="0" class="nav navbar-nav navbar-right" role="list">
+								
+								<li class="subpage-link " role="listitem">
+    <a href="https://news.abbvie.com/index.php?s=2429" target="_top" title="News" class=" page-highlight">
+        News            </a>
+
+    </li>
+
+<li class="subpage-link dropdown" role="listitem">
+    <a href="#" target="_top" title="Media Resources" class="dropdown-toggle">
+        Media Resources                    <b class="caret"></b>
+            </a>
+
+            <ul class="sub-menu dropdown-menu" role="list" aria-labelledby="Media Resources">
+            
+
+	<li class="subpage-link" role="listitem">
+		<a class="" href="https://news.abbvie.com/image-gallery" target="_top" title="Images">
+			Images		</a>
+	</li>
+
+
+
+
+	<li class="subpage-link" role="listitem">
+		<a class="" href="https://news.abbvie.com/videos" target="_top" title="Video">
+			Video		</a>
+	</li>
+
+
+
+
+        </ul>
+    </li>
+
+<li class="subpage-link " role="listitem">
+    <a href="https://news.abbvie.com/pr-contacts" target="_top" title="Media Contacts" class="">
+        Media Contacts            </a>
+
+    </li>
+
+
+								<div class="visible-xs utility-mobile-links">
+									<div>
+										<div class="utilitynavigation" style="overflow:auto;">
+											<ul>
+												<li class="inheriting">
+												<a href="https://investors.abbvie.com/">Investors</a>
+												</li>
+												<li class="inheriting">
+												<a href="./">News Center</a>
+												</li>
+												<li class="inheriting">
+												<a href="https://www.abbvie.com/patients/patient-assistance.html">Patient Assistance</a>
+												</li>
+											</ul>
+										</div>
+									</div>
+								</div>
+								
+							</ul>
+						</div>
+					</div>
+					</nav>
+				</div>
+				</div>
+				<div class="site-header__search">
+				<div class="site-header__search-container">
+					<div>
+
+						<div class="wd_search_form_container"><form name="basic_search" method="get" action="https://news.abbvie.com/index.php?s=20322" class="wd_search_form wd_search_form_basic"><input type="hidden" name="s" value="search_results" /><input type="text" name="query" value="" size="32" placeholder="Search" title="Search" /> <input type="submit" name="submit" value="Search"></form>
+</div>
+					</div>
+				</div>
+				</div>
+			</div>
+			</div>
+		</div>
+	</div>
+</header>
+
+<div class="wd_container">
+
+	<div class="header_banner container">
+
+		<div class="breadcrumbs__wrap">
+	<div class="breadcrumbs__item breadcrumbs__item">
+		<a href="./" class="breadcrumbs__item-link is-home" rel="home" title="Home">Home</a>
+		<span class="breadcrumbs__item-sep">/</span>
+	</div>
+<div class="breadcrumbs__item">
+	<a href="https://news.abbvie.com/index.php?s=2429" target="_self" class="breadcrumbs__item-link" rel="home" title="News">
+		News	</a>
+</div>
+</div>
+
+		
+		<div class="wd_pageheader"><h1>News</h1></div> 
+
+					<div class="wd_home_hero" style="background-image: url(/image/newsroom-hero-02152023.jpg);">
+			</div>
+			<div class="wd_header_content">
+							</div>
+		
+	</div>
+	<!-- end .header_banner -->
+
+		
+	<div class="wd_content-wrapper container">
+
+		<section class="wd_content">
+			<!-- <a href="https://news.abbvie.com/index.php?s=20303">standard</a><br>
+			<a href="https://news.abbvie.com/email-alerts">https://news.abbvie.com/email-alerts</a><br>
+			<br><br> -->
+			<div id="wd_printable_content" class="fr-view">
+<div class="wd_newsfeed_releases-detail">
+<ul class="wd_layout-inline wd_category_link_list"><li class="wd_category_link"><a href="https://news.abbvie.com/index.php?s=2429&category=779">R&D News</a></li></ul>
+<div class="wd_date">December 01, 2026</div>
+<div class="wd_title wd_language_left">AbbVie Plans to Advance Bretisilocin to Phase 3 Development in Major Depressive Disorder Following Results from Phase 2 Study</div>
+
+<div class="wd_toolbar wd_toolbar-detail"><ul class="wd_tools"><li class="wd_tool wd_tool-print"><span class="wd_tool_icon"><a onclick="view_printable(); return false;" rel="nofollow" aria-describedby="newwindow-note" href="#print" title="Open a printable version of this page"><span class="fa fa-print"></span><span class="wd_sr-only wd_sr-only-focusable">Open a printable version of this page</span></a></span></li><li class="wd_tool wd_tool-email"><span class="wd_tool_icon"><a onclick="window.location.href = 'mailto:?subject=AbbVie%20Plans%20to%20Advance%20Bretisilocin%20to%20Phase%203%20Development%20in%20Major%20Depressive%20Disorder%20Following%20Results%20from%20Phase%202%20Study%20-%20Dec%201%2C%202026&amp;body='+encodeURIComponent(window.location.href);return false;" href="#email" title="Email the URL of this page to a friend"><span class="fa fa-envelope"></span><span class="wd_sr-only wd_sr-only-focusable">Email the URL of this page to a friend</span></a></span></li></ul></div>
+
+
+
+			
+		
+
+			
+		
+
+<style type="text/css">
+
+
+/* Style Definitions */
+span.prnews_span
+{
+font-size:8pt;
+font-family:"Arial";
+color:black;
+}
+a.prnews_a
+{
+color:blue;
+}
+li.prnews_li
+{
+font-size:8pt;
+font-family:"Arial";
+color:black;
+}
+p.prnews_p
+{
+font-size:0.62em;
+font-family:"Arial";
+color:black;
+margin:0in;
+}
+
+
+					span.prnews_span{
+						font-size:inherit;
+						font-family:inherit;
+					}
+					li.prnews_li{
+						font-size: inherit;
+						font-family: inherit;           
+					}
+					p.prnews_p{
+						font-size: inherit;
+						font-family: inherit;           
+					}
+				
+					div.PRN_ImbeddedAssetReference{
+						display: none;
+					}
+					div[id^="prni_dvprne"]{
+						display: none;
+					}
+				</style>
+
+<div class="wd_body wd_news_body fr-view" wd_resize="formatNews" wd_print_url="https://news.abbvie.com/2026-12-01-AbbVie-Plans-to-Advance-Bretisilocin-to-Phase-3-Development-in-Major-Depressive-Disorder-Following-Results-from-Phase-2-Study?printable=1"><ul type="disc">
+	<li><i>New findings reinforce bretisilocin&#39;s previously reported rapid and sustained antidepressant effects</i><i><sup>1</sup></i><i> and provide additional insights into its clinical profile</i></li>
+	<li><i>Bretisilocin was well tolerated, with a brief in-clinic treatment experience: most patients (&gt;70%) were ready for discharge by two hours, and all by three hours</i><i><sup>2</sup></i></li>
+	<li><i>AbbVie plans to initiate a Phase 3 development program for bretisilocin as a monotherapy for the acute treatment of major depressive disorder before end of year </i></li>
+</ul>
+
+<p><span class="legendSpanClass">NORTH CHICAGO, Ill.</span>, <span class="legendSpanClass">Dec. 1, 2026</span> /<a href="http://www.prnewswire.com/" target="_blank">PRNewswire</a>/ -- AbbVie (NYSE: ABBV) today announced topline results from a Phase 2 proof-of-concept study evaluating the safety, tolerability and preliminary antidepressant efficacy of bretisilocin, a novel investigational serotonin 5-HT2A receptor agonist, for the treatment of adults with moderate to severe major depressive disorder (MDD). These results inform bretisilocin&#39;s continued clinical development as a monotherapy, including planned Phase 3 studies for the acute treatment of MDD, a Phase 2b study evaluating repeat dosing for chronic use in MDD, and Phase 2 studies for post-traumatic stress, generalized anxiety and obsessive-compulsive disorders.</p>
+
+<p>The Phase 2 study evaluated two doses of bretisilocin, spaced two weeks apart, with no placebo arm, in adults with moderate to severe MDD. The study included two cohorts in the monotherapy setting, where patients were randomized to a high dose (10 mg then 15 mg) or low dose regimen (1 mg in the first cohort; 0.34 mg in the second cohort).</p>
+
+<p>Previously reported results from the first monotherapy cohort provided the initial evidence of bretisilocin&#39;s rapid, robust and durable antidepressant effect.&nbsp;Efficacy assessed as a within group change from baseline at various timepoints was statistically significant and clinically meaningful. Of note, at approximately 24 hours following the first 10 mg dose, patients receiving the high dose regimen had an 18.5-point reduction from baseline of the Montgomery-&Aring;sberg Depression Rating Scale (MADRS) total score vs. an 11.7-point reduction for the low dose group (one-sided nominal p = 0.037).<sup>1,2</sup></p>
+
+<p>In the second monotherapy cohort, a similar pattern of rapid and sustained reductions in depressive symptoms was observed with the high dose regimen<sup>2</sup>:</p>
+
+<ul type="disc">
+	<li>Efficacy was assessed by the difference between both active treatment groups in the change from baseline in MADRS total score at Day 14, Day 2 and Day 29, tested in that order using a fixed-sequence method. The high dose group demonstrated a clinically meaningful antidepressant effect with a 17.9-point reduction from baseline in MADRS total score at Day 14. Numerically higher efficacy was observed in the high dose group vs. the low dose group but did not achieve statistical significance.</li>
+	<li>Although higher than expected responses were observed in the low dose comparator group, bretisilocin&#39;s rapid antidepressant effect was replicated. At approximately 24 hours after the first 10 mg dose, patients had a 15.5-point reduction from baseline in MADRS total score vs. a 9.8-point reduction from baseline in the low dose arm (one-sided nominal p = 0.023), reflecting a similar magnitude of rapid symptom reduction as in the first cohort.</li>
+	<li>Moreover, the magnitude of improvement was sustained through Day 99, 12 weeks after the second dose, with a 20.2-point reduction from baseline, extending the evidence from the first cohort, supporting bretisilocin&#39;s antidepressant durability.</li>
+</ul>
+
+<p>Bretisilocin was well tolerated with no new safety signals identified. All treatment-emergent adverse events were mild or moderate in severity. Most patients (&gt;70%) were considered ready for discharge by two hours, and all patients by three hours, reflecting a brief in-clinic treatment experience.<sup>2</sup>&nbsp;</p>
+
+<p>&quot;Psychedelics represent an emerging area of research in psychiatry, with the potential to offer new therapeutic approaches for people living with serious mental health conditions. This proof-of-concept study has meaningfully advanced our understanding of bretisilocin, including its rapid antidepressant activity, safety and tolerability profile, and brief in-clinic treatment experience,&quot; said Daniel Mikol, M.D., Ph.D., vice president neuroscience development, AbbVie. &quot;The findings from these two cohorts will help inform our Phase 3 program as we continue advancing bretisilocin as a monotherapy for the acute treatment of major depressive disorder, while also evaluating repeat dosing for chronic use in MDD and exploring its potential in other psychiatric conditions, including PTSD, generalized anxiety and obsessive-compulsive disorders.&quot;</p>
+
+<p>AbbVie plans to initiate a Phase 3 development program evaluating a single course of bretisilocin for the acute treatment of MDD by the end of 2026. The placebo-controlled Phase 3 studies will assess antidepressant effect 24 hours after dosing, reflecting the early onset of benefit replicated in both Phase 2 monotherapy cohorts.</p>
+
+<p>&quot;These Phase 2 findings add to the understanding of bretisilocin and highlight several characteristics that warrant further study, including the early reductions in depressive symptoms observed following treatment and the relatively brief period of in-clinic monitoring,&quot; said Greg Mattingly, M.D., Chief Executive Officer, Midwest Research Group and Associate Clinical Professor of Psychiatry, Washington University School of Medicine. &quot;For patients living with major depressive disorder, there remains an important need for treatments that can provide rapid relief and can be practically integrated into care. Larger Phase 2 and 3 studies will be important to more fully characterize the efficacy and safety of bretisilocin and its potential role in addressing that need.&quot;</p>
+
+<p>Learnings from the Phase 2 study will also inform the broader bretisilocin development program, including a Phase 2b study evaluating repeat dosing for chronic use in MDD, and Phase 2 studies in post-traumatic stress, generalized anxiety and obsessive-compulsive disorders, which are expected to begin in 2027, and will include placebo groups in all studies.&nbsp;</p>
+
+<p>Additional analyses from the Phase 2 study, including results from a cohort evaluating bretisilocin as an adjunctive therapy, are planned for presentation at a future scientific meeting.</p>
+
+<p><b>About the Phase 2 Study</b><br />
+The Phase 2 proof-of-concept study, conducted in 126 adults with moderate to severe MDD, was designed to assess safety and tolerability, and explore efficacy across three separate cohorts of approximately 40 patients each. Two cohorts evaluated bretisilocin as monotherapy, while one cohort evaluated bretisilocin as an adjunctive treatment in patients receiving an SSRI or SNRI at a stable dose for 6 weeks prior to randomization. Across all three parts, which did not include placebo, patients were randomized equally to receive two treatments of high or low dose bretisilocin regimens, administered on Day 1 and Day 15. The high dose regimen in all three parts consisted of 10 mg on Day 1 followed by 15 mg on Day 15. In the first monotherapy cohort, the low dose comparator group received 1 mg on Day 1 followed by 15 mg on Day 15, while in the adjunctive treatment and second monotherapy cohorts, the low dose comparator groups received the same dose on both treatment days: 0.3 and 0.34 mg, respectively.</p>
+
+<p><b>About Major Depressive Disorder</b><br />
+Major depressive disorder (MDD) is a serious and often chronic condition characterized by persistent depressed mood, loss of interest or pleasure, and other symptoms that can significantly affect daily functioning and quality of life.<sup>3</sup>&nbsp;Worldwide, approximately 236 million people were living with MDD in 2023, and MDD is a leading cause of disability.<sup>4</sup>&nbsp;Although treatment options are available, response to existing treatments varies, and many people may require multiple treatment approaches to achieve an adequate response.<sup>5</sup>&nbsp;Standard oral antidepressants can also take several weeks to provide therapeutic benefit, underscoring the continued need for novel treatment options for people living with MDD.<sup>5</sup></p>
+
+<p><b>About Bretisilocin</b><br />
+Bretisilocin is a novel, investigational psychedelic in development for psychiatric disorders. It is a serotonin 5-HT2A receptor agonist, SERT inhibitor and 5-HT2B receptor antagonist. Bretisilocin was designed to provide rapid and durable antidepressant effects with brief in-clinic treatment experience. It has received U.S. FDA Breakthrough Therapy Designation for major depressive disorder (MDD) and Fast Track Designation for post-traumatic stress disorder (PTSD), and EU PRIME Designation for the acute treatment of MDD. Its safety and efficacy have not been established by regulatory authorities.</p>
+
+<p><b>About AbbVie in Neuroscience</b><br />
+At AbbVie, we believe people and their care partners living with difficult-to-treat nervous system disorders deserve more, and that purpose fuels our relentless drive to discover breakthrough science and deliver innovative medicines. We are helping to shape the future of neuroscience with a diverse portfolio of approved and investigational treatments designed to address some of the greatest burdens and unmet needs across psychiatry, migraine and pain, movement disorders and neurodegeneration. Our neuroscience therapies are making a meaningful impact for people around the world today, and our continued research reflects our commitment to exploring new approaches that have the potential to advance standards of care and create possibilities for patients living with these challenging conditions. Discover more at&nbsp;<a href="https://edge.prnewswire.com/c/link/?t=0&amp;l=en&amp;o=4833060-1&amp;h=3768620913&amp;u=https%3A%2F%2Fedge.prnewswire.com%2Fc%2Flink%2F%3Ft%3D0%26l%3Den%26o%3D4781353-1%26h%3D4188232640%26u%3Dhttps%253A%252F%252Fnam12.safelinks.protection.outlook.com%252F%253Furl%253Dhttps%25253A%25252F%25252Fwww.abbvie.com%25252Fscience%25252Fareas-of-focus%25252Fneuroscience.html%2526data%253D05%25257C02%25257Ckayla.azzato%252540abbvie.com%25257C7e5fe32c4082471dd58008df09ce351f%25257C6f4d03de95514ba1a25bdce6f5ab7ace%25257C0%25257C0%25257C639240453402949365%25257CUnknown%25257CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%25253D%25253D%25257C0%25257C%25257C%25257C%2526sdata%253DlK1sbgHO4SrHrBbBiPLzxXid%25252F8k519YPprIlNFcrbPg%25253D%2526reserved%253D0%26a%3Dhttps%253A%252F%252Fwww.abbvie.com%252Fscience%252Fareas-of-focus%252Fneuroscience.html&amp;a=https%3A%2F%2Fwww.abbvie.com%2Fscience%2Fareas-of-focus%2Fneuroscience.html" rel="nofollow" target="_blank">https://www.abbvie.com/science/areas-of-focus/neuroscience.html</a>.</p>
+
+<p><b>About AbbVie</b><br />
+AbbVie&#39;s mission is to discover and deliver innovative medicines and solutions that solve serious health issues today and address the medical challenges of tomorrow. We strive to have a remarkable impact on people&#39;s lives across several key therapeutic areas including immunology, neuroscience and oncology &ndash; and products and services in our Allergan Aesthetics portfolio. For more information about AbbVie, please visit us at <a href="https://edge.prnewswire.com/c/link/?t=0&amp;l=en&amp;o=4833060-1&amp;h=2717923761&amp;u=http%3A%2F%2Fwww.abbvie.com%2F&amp;a=www.abbvie.com" rel="nofollow" target="_blank">www.abbvie.com</a>. Follow @abbvie on <a href="https://edge.prnewswire.com/c/link/?t=0&amp;l=en&amp;o=4833060-1&amp;h=3381882849&amp;u=https%3A%2F%2Fwww.linkedin.com%2Fcompany%2Fabbvie%2F&amp;a=LinkedIn%2C" rel="nofollow" target="_blank">LinkedIn,</a>&nbsp;<a href="https://edge.prnewswire.com/c/link/?t=0&amp;l=en&amp;o=4833060-1&amp;h=2830202243&amp;u=https%3A%2F%2Fwww.facebook.com%2FAbbVieGlobal%2F&amp;a=Facebook" rel="nofollow" target="_blank">Facebook</a>, <a href="https://edge.prnewswire.com/c/link/?t=0&amp;l=en&amp;o=4833060-1&amp;h=4103485349&amp;u=https%3A%2F%2Fwww.instagram.com%2Fabbvie%2F&amp;a=Instagram" rel="nofollow" target="_blank">Instagram</a>, <a href="https://edge.prnewswire.com/c/link/?t=0&amp;l=en&amp;o=4833060-1&amp;h=2870285137&amp;u=https%3A%2F%2Ftwitter.com%2Fabbvie&amp;a=X" rel="nofollow" target="_blank">X</a>&nbsp;and <a href="https://edge.prnewswire.com/c/link/?t=0&amp;l=en&amp;o=4833060-1&amp;h=440211948&amp;u=https%3A%2F%2Fwww.youtube.com%2Fuser%2FAbbVie&amp;a=YouTube." rel="nofollow" target="_blank">YouTube.</a></p>
+
+<p><b>Forward-Looking Statements</b>&nbsp;</p>
+
+<p><i>Some statements in this news release are, or may be considered, forward-looking statements for purposes of the Private Securities Litigation Reform Act of 1995. The words &quot;believe,&quot; &quot;expect,&quot; &quot;anticipate,&quot; &quot;project&quot; and similar expressions and uses of future or conditional verbs, generally identify forward-looking statements. AbbVie cautions that these forward-looking statements are subject to risks and uncertainties that may cause actual results to differ materially from those expressed or implied in the forward-looking statements. Such risks and uncertainties include, but are not limited to, challenges to intellectual property, competition from other products, difficulties inherent in the research and development process, adverse litigation or government action, changes to laws and regulations applicable to our industry, the impact of global macroeconomic factors, such as economic downturns or uncertainty, international conflict, trade disputes and tariffs, and other uncertainties and risks associated with global business operations. Additional information about the economic, competitive, governmental, technological and other factors that may affect AbbVie&#39;s operations is set forth in Item 1A, &quot;Risk Factors,&quot; of AbbVie&#39;s 2025 Annual Report on Form 10-K, which has been filed with the Securities and Exchange Commission, as updated by its Quarterly Reports on Form 10-Q and in other documents that AbbVie subsequently files with the Securities and Exchange Commission that update, supplement or supersede such information. AbbVie undertakes no obligation, and specifically declines, to release publicly any revisions to forward-looking statements as a result of subsequent events or developments, except as required by law.</i></p>
+
+<p><strong>Media:</strong><br />
+Elizabeth Tang, Ph.D.<br />
+<a href="mailto:Liz.Tang@abbvie.com">Liz.Tang@abbvie.com</a></p>
+
+<p><strong>Investors:&nbsp;</strong><br />
+Liz Shea<br />
+<a href="mailto:Liz.Shea@abbvie.com">Liz.Shea@abbvie.com</a>&nbsp;</p>
+
+<p><b>References:</b></p>
+
+<ol type="1">
+	<li>Gilgamesh Pharmaceuticals. Gilgamesh Pharmaceuticals announces positive topline Phase 2a results for GM-2505 in major depressive disorder (MDD). May 27, 2025. <a href="https://edge.prnewswire.com/c/link/?t=0&amp;l=en&amp;o=4833060-1&amp;h=521188262&amp;u=https%3A%2F%2Fwww.prnewswire.com%2Fnews-releases%2Fgilgamesh-pharmaceuticals-announces-positive-topline-phase-2a-results-for-gm-2505-in-major-depressive-disorder-mdd-302465404.html&amp;a=https%3A%2F%2Fwww.prnewswire.com%2Fnews-releases%2Fgilgamesh-pharmaceuticals-announces-positive-topline-phase-2a-results-for-gm-2505-in-major-depressive-disorder-mdd-302465404.html" rel="nofollow" target="_blank">https://www.prnewswire.com/news-releases/gilgamesh-pharmaceuticals-announces-positive-topline-phase-2a-results-for-gm-2505-in-major-depressive-disorder-mdd-302465404.html</a></li>
+	<li>AbbVie Data on File ABVRRTI84400.</li>
+	<li>American Psychiatric Association. Diagnostic and Statistical Manual of Mental Disorders, Fifth Edition, Text Revision (DSM-5-TR). Washington, DC: American Psychiatric Association Publishing; 2022.</li>
+	<li>GBD 2023 Mental Disorder Collaborators. Updated trends in the global prevalence and burden of mental disorders, 1990&ndash;2023: a systematic analysis for the Global Burden of Disease Study 2023. Lancet. 2026;407(10543):2040&ndash;2064. doi:10.1016/S0140-6736(26)00519-2.</li>
+	<li>Lam RW, Kennedy SH, Adams C, et al. Canadian Network for Mood and Anxiety Treatments (CANMAT) 2023 Update on Clinical Guidelines for Management of Major Depressive Disorder in Adults. Can J Psychiatry. 2024;69(9):641&ndash;687. doi:10.1177/07067437241245384.</li>
+</ol>
+
+<p>SOURCE AbbVie</p>
+</div>
+
+
+
+
+ 
+				
+			
+
+<!-- ITEMDATE: 2026-12-01 08:58:00 EST -->
+
+</div>
+</div>		</section>
+
+		
+	</div>
+	<!-- END .wd_content-wrapper -->
+
+	</div>
+<!-- END .wd_container -->
+
+<!-- Footer -->
+<div class="footer-disclaimers-wrap">
+	<div id="footer-disclaimers" class="container">
+	<div class="row">
+		<div class="col-xs-6 col-sm-4">
+		The information in the press releases on these pages was factually accurate on the date of publication.  These press releases remain on AbbVie's website for historical purposes only.  AbbVie assumes no duty to update the information to reflect subsequent developments.  Readers should not rely upon the information in these pages as current or accurate after their publication dates.
+		</div>
+		<div id="footer-contact" class="col-xs-6 col-sm-4">
+		<div>
+			<p>
+			<strong>For more information</strong><br>
+			<a href="https://news.abbvie.com/pr-contacts/">Contact us »</a>
+			</p>
+			<p>
+			<strong>Subscribe for email alerts</strong><br>
+			<a href="https://news.abbvie.com/email-alerts">Sign up</a><br>
+			<a href="https://news.abbvie.com/email-alerts">Subscription management</a><br>
+			</p>
+		</div>
+		</div>
+		<div id="footer-social" class="col-xs-12 col-sm-4">
+		<div class="col-xs-6 footer-social-label">
+			<strong>AbbVie social media </strong>
+		</div>
+		<div class="col-xs-6 footer-social-icons">
+			<a class="warnonleave twitter" target="_blank" href="https://twitter.com/abbvie" rel="https://twitter.com/abbvie">twitter</a>
+			<a class="warnonleave facebook" href="https://www.facebook.com/AbbVieCareers" rel="https://www.facebook.com/AbbVieCareers">facebook</a>
+			<a class="warnonleave linkedin" href="https://www.linkedin.com/company/abbvie" rel="https://www.linkedin.com/company/abbvie">linkedin</a>
+			<a class="warnonleave instagram" href="https://www.instagram.com/abbvie" rel="https://www.instagram.com/abbvie">Instagram</a>
+			<a class="warnonleave youtube" href="https://www.youtube.com/user/AbbVie" rel="https://www.youtube.com/user/AbbVie">youtube</a>
+		</div>
+		<p>
+			We also welcome the opportunity to hear from you in these social channels, but remember we work in a highly-regulated industry with unique legal considerations.  Before engaging, please read and adhere to our established community guidelines for each channel.
+		</p>
+		<p>
+			<a href="https://www.abbvie.com/social-media-community-guidelines.html">View our social media channel guidelines »</a>
+		</p>
+		</div>
+	</div>
+	</div>
+</div>
+<div class="footer-wrap">
+	<div id="footer" class="container">
+	<div class="row">
+		<div class="col-xs-12 col-sm-8">
+		<p>
+			<a class="footerBlue" href="https://www.abbvie.com/">AbbVie.com</a>
+			<span class="footerDividerGreen">|</span>
+			<a class="footerBlue" href="https://www.abbvie.com/site-map.html">Site Map</a>
+			<span class="footerDividerGreen">|</span>
+			<a class="footerBlue" href="https://www.abbvie.com/termsofuse.html">Terms of Use</a>
+			<span class="footerDividerGreen">|</span>
+			<a class="footerBlue" href="https://www.abbvie.com/privacy.html">Privacy Notice</a>
+			<span class="footerDividerGreen">|</span>
+			<a class="footerBlue" href="https://abbv.ie/PrivacyConsumerHealth">Consumer Health Data Privacy Notice</a>
+			<span class="footerDividerGreen">|</span>
+			<a class="footerBlue ot-sdk-show-settings" href="javascript:void(0);">Cookie Settings</a>
+			<span class="footerDividerGreen">|</span>
+			<a class="footerBlue" href="https://abbviemetadata.my.site.com/AbbvieDSRM">Your Privacy Choices</a><span class="f_text-icon"><a href="https://abbviemetadata.my.site.com/AbbvieDSRM"><img src="images/privacy-options-icon-white.svg"></a></span>
+		</p>
+		<p>
+			<!-- OneTrust Cookies Settings button start -->
+			<!-- OneTrust Cookies Settings button end -->
+		</p>
+		<p>Copyright © 2026 AbbVie Inc. North Chicago, Illinois, U.S.A.</p>
+		<p>Unless otherwise specified, all product names appearing in this Internet site are trademarks owned by or licensed to AbbVie Inc., its subsidiaries or affiliates. No use of any AbbVie trademark, trade name, or trade dress in this site may be made without the prior written authorization of AbbVie Inc., except to identify the product or services of the company.</p>
+		</div>
+	</div>
+	</div>
+</div>
+<!-- End Footer -->
+
+<link rel="stylesheet" property="stylesheet" href="css/print.css" media="print">  
+<!-- <script type="text/javascript" src="js/api.js"></script> -->
+<script>!function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0],p=/^http:/.test(d.location)?'http':'https';if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src=p+"://platform.twitter.com/widgets.js";fjs.parentNode.insertBefore(js,fjs);}}(document,"script","twitter-wjs");</script>
+<script language="JavaScript" type="text/JavaScript">
+	/**** SITE SPECIFIC VARIABLE DEFINITIONS ****/
+	sc_pageName = "us|abbvie|newsroom|home";
+	/**** END OF SITE SPECFIC VARIABLE DEFINITIONS ****/
+</script>
+<div id="overlay" style="display: none;"></div>
+<div id="warnonleave" class="warnpopup">
+	<p class="heading"><strong>YOU ARE ABOUT TO LEAVE FOR A 3RD PARTY WEBSITE </strong></p>
+	<a href="https://news.abbvie.com/#" class="close"></a>
+	<div>
+	<p>Notice</p>
+	<p>The "Yes" link below will take you out of the AbbVie family of websites.</p>
+	<p>Links which take you out of the AbbVie worldwide websites are not under the control of AbbVie, and AbbVie is not responsible for the contents of any such site or any further links from such site. AbbVie is providing these links to you only as a convenience and the inclusion of any link does not imply endorsement of the linked site by AbbVie.</p>
+	<p>The Internet site that you have requested may not be optimized to your screen size.</p>
+	<p>Do you wish to leave this site?</p>
+	<div class="buttons">
+		<input type="button" value="" class="yes">
+		<input type="button" value="" class="no">
+	</div>
+	</div>
+</div>
+<script type="text/javascript" src="js/clientlib-site.min.js"></script>
+
+<script type="text/javascript" src="js/wd_scripts.js"></script> 
+
+
+<!-- begin spin_special_output(body_end) -->
+<script wd_script_id="piwik_tracking_code"></script>
+<!-- Piwik Tracking Code -->
+<script type="text/javascript">
+  var _paq = _paq || [];
+
+  _paq.push(["setCustomVariable", 4, "News Release Feed ID", "202612010858PR_NEWS_USPR_____CG08467", "page"]);
+
+  _paq.push(["setCustomVariable", 1, "Content Type", "News Releases Feed", "page"]);
+
+  _paq.push(["setCustomVariable", 3, "Navigation Page", "News", "page"]);
+
+  _paq.push(["trackPageView"]);
+  _paq.push(["enableLinkTracking"]);
+  (function() {
+    var u="//stats.drivetheweb.com/";
+    _paq.push(["setTrackerUrl", u+"piwik.php"]);
+    _paq.push(["setSiteId", 6899]);
+    var d=document, g=d.createElement("script"), s=d.getElementsByTagName("script")[0];
+    g.type="text/javascript"; g.async=true; g.defer=true; g.src=u+"piwik.js"; s.parentNode.insertBefore(g,s);
+  })();
+</script>
+<noscript>
+	<img src="https://stats.drivetheweb.com/piwik.php?idsite=6899&rec=1" style="border:0" alt="" />
+</noscript>
+<!-- End Piwik Tracking Code -->
+		<span id="newwindow-note" class="sr-only">(opens in a new window)</span>
+<!-- end spin_special_output(body_end) -->
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a673debe6c86fa49',t:'MTc5NjgxNzg0Mg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a673debe6c86fa49',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

@@ -1,0 +1,3377 @@
+{
+  "groups": {
+    "ann": {
+      "tasks": 38,
+      "finished": 3,
+      "configured_references": 39,
+      "evaluated_references": 4,
+      "located": 1,
+      "read": 1,
+      "found": 1,
+      "exact_links_from_gpt": 0,
+      "reference_fields": 12,
+      "paired_fields": 3,
+      "fields_by_result": {
+        "different": 1,
+        "pass": 1,
+        "missing": 1
+      },
+      "all_known_fields_pass": 0,
+      "ambiguous": 0,
+      "unadjudicated_candidates": 0,
+      "api_attempts": 6,
+      "api_states": {
+        "succeeded": 6
+      },
+      "api_errors": {},
+      "reported_input": 69140,
+      "reported_output": 4548,
+      "no_complete_receipt": 0,
+      "web_calls_reported": 11,
+      "elapsed_seconds": 296.57
+    },
+    "ann_review": {
+      "tasks": 2,
+      "finished": 1,
+      "configured_references": 2,
+      "evaluated_references": 1,
+      "located": 0,
+      "read": 0,
+      "found": 0,
+      "exact_links_from_gpt": 0,
+      "reference_fields": 3,
+      "paired_fields": 0,
+      "fields_by_result": {},
+      "all_known_fields_pass": 0,
+      "ambiguous": 0,
+      "unadjudicated_candidates": 0,
+      "api_attempts": 2,
+      "api_states": {
+        "succeeded": 2
+      },
+      "api_errors": {},
+      "reported_input": 38364,
+      "reported_output": 2117,
+      "no_complete_receipt": 0,
+      "web_calls_reported": 5,
+      "elapsed_seconds": 141.57
+    },
+    "pay_past": {
+      "tasks": 0,
+      "finished": 0,
+      "configured_references": 0,
+      "evaluated_references": 0,
+      "located": 0,
+      "read": 0,
+      "found": 0,
+      "exact_links_from_gpt": 0,
+      "reference_fields": 0,
+      "paired_fields": 0,
+      "fields_by_result": {},
+      "all_known_fields_pass": 0,
+      "ambiguous": 0,
+      "unadjudicated_candidates": 0,
+      "api_attempts": 0,
+      "api_states": {},
+      "api_errors": {},
+      "reported_input": 0,
+      "reported_output": 0,
+      "no_complete_receipt": 0,
+      "web_calls_reported": 0,
+      "elapsed_seconds": 0
+    },
+    "pay_future": {
+      "tasks": 0,
+      "finished": 0,
+      "configured_references": 0,
+      "evaluated_references": 0,
+      "located": 0,
+      "read": 0,
+      "found": 0,
+      "exact_links_from_gpt": 0,
+      "reference_fields": 0,
+      "paired_fields": 0,
+      "fields_by_result": {},
+      "all_known_fields_pass": 0,
+      "ambiguous": 0,
+      "unadjudicated_candidates": 0,
+      "api_attempts": 0,
+      "api_states": {},
+      "api_errors": {},
+      "reported_input": 0,
+      "reported_output": 0,
+      "no_complete_receipt": 0,
+      "web_calls_reported": 0,
+      "elapsed_seconds": 0
+    }
+  },
+  "overall": {
+    "tasks": 40,
+    "finished": 4,
+    "configured_references": 41,
+    "evaluated_references": 5,
+    "located": 1,
+    "read": 1,
+    "found": 1,
+    "exact_links_from_gpt": 0,
+    "reference_fields": 15,
+    "paired_fields": 3,
+    "fields_by_result": {
+      "different": 1,
+      "pass": 1,
+      "missing": 1
+    },
+    "all_known_fields_pass": 0,
+    "ambiguous": 0,
+    "unadjudicated_candidates": 0,
+    "api_attempts": 8,
+    "api_states": {
+      "succeeded": 8
+    },
+    "api_errors": {},
+    "reported_input": 107504,
+    "reported_output": 6665,
+    "no_complete_receipt": 0,
+    "web_calls_reported": 16,
+    "elapsed_seconds": 438.14
+  },
+  "source_sha256": "0c33a56ebf8f1681b1763dbdaa23b973db372078fde065493444f85dbf8df07c",
+  "excluded": [],
+  "tasks": [
+    {
+      "task": {
+        "id": "ann-dis-2026-11-17",
+        "type": "ann",
+        "ticker": "DIS",
+        "target": "2026-11-17",
+        "start": "2026-11-17",
+        "end": "2026-11-17",
+        "prospective": false
+      },
+      "execution": {
+        "id": "ann-dis-2026-11-17",
+        "exit_code": 0,
+        "wall_seconds": 58.53,
+        "model": "qwen3.8-27b",
+        "ended_utc": "2026-12-10T09:32:18.159181+00:00"
+      },
+      "finished": true,
+      "elapsed_seconds": 58.05,
+      "model_config": "ready",
+      "verdicts": {
+        "human_review_required": 1
+      },
+      "references": [
+        {
+          "reference_id": "dis-div-2026-12-16",
+          "reference_url": "https://investors.thewaltdisneycompany.com/news/news-details/2026/The-Walt-Disney-Company-Declares-Cash-Dividend-of-2-00-Per-Share/default.aspx",
+          "found_event": true,
+          "ambiguous": false,
+          "located_source": true,
+          "read_source": true,
+          "reference_link_in_gpt_hits": false,
+          "expected_fields": {
+            "amount": "1.00",
+            "record_date": "2026-12-16",
+            "pay_date": "2027-01-22"
+          },
+          "field_result": {
+            "fields": {
+              "amount": {
+                "outcome": "different",
+                "expected": "1.00",
+                "actual": "2.00",
+                "quote": "$2.00 per share",
+                "span": [
+                  13444,
+                  13459
+                ],
+                "source": {
+                  "paragraph_id": "context_proposal"
+                }
+              },
+              "record_date": {
+                "outcome": "pass",
+                "expected": "2026-12-16",
+                "actual": "2026-12-16",
+                "quote": "record date December 16, 2026",
+                "span": [
+                  13529,
+                  13558
+                ],
+                "source": {
+                  "paragraph_id": "context_proposal"
+                }
+              },
+              "pay_date": {
+                "outcome": "missing",
+                "expected": "2027-01-22",
+                "actual": null,
+                "quote": null,
+                "span": null,
+                "source": null
+              }
+            },
+            "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000065/fy2026_q4xerxex991.htm",
+            "origin": "model_events"
+          },
+          "matched_sources": [
+            {
+              "origin": "model_events",
+              "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000065/fy2026_q4xerxex991.htm",
+              "sha256": "e0a661a818ae643bed011b0c242ec26e61c667dc8371dcbfff853231b625a8c6",
+              "publication": "2026-11-17",
+              "fields": {
+                "amount": {
+                  "quote": "$2.00 per share",
+                  "source": {
+                    "paragraph_id": "context_proposal"
+                  },
+                  "span": [
+                    13444,
+                    13459
+                  ],
+                  "value": "2.00"
+                },
+                "record_date": {
+                  "quote": "record date December 16, 2026",
+                  "source": {
+                    "paragraph_id": "context_proposal"
+                  },
+                  "span": [
+                    13529,
+                    13558
+                  ],
+                  "value": "2026-12-16"
+                }
+              },
+              "values": {
+                "amount": "2.00",
+                "record_date": "2026-12-16"
+              }
+            }
+          ]
+        },
+        {
+          "reference_id": "dis-div-2027-06-11",
+          "reference_url": "https://investors.thewaltdisneycompany.com/news/news-details/2026/The-Walt-Disney-Company-Declares-Cash-Dividend-of-2-00-Per-Share/default.aspx",
+          "found_event": false,
+          "ambiguous": false,
+          "located_source": false,
+          "read_source": false,
+          "reference_link_in_gpt_hits": false,
+          "expected_fields": {
+            "amount": "1.00",
+            "record_date": "2027-06-11",
+            "pay_date": "2027-07-13"
+          },
+          "field_result": null,
+          "matched_sources": []
+        }
+      ],
+      "nonmatched_candidate_groups": 0,
+      "gpt": [
+        {
+          "operation": "1d063f44862d457e913dea6a865e1548",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 328,
+          "output_tokens": 49,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen3.8-27b",
+          "returned_model": "qwen3.8-27b"
+        },
+        {
+          "operation": "choose_next_tool",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 1228,
+          "output_tokens": 74,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen3.8-27b",
+          "returned_model": "qwen3.8-27b"
+        },
+        {
+          "operation": "inspect_declaration_context",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 1973,
+          "output_tokens": 213,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen3.8-27b",
+          "returned_model": "qwen3.8-27b"
+        }
+      ],
+      "web_observations": [],
+      "access_gaps": [
+        {
+          "step": "official_ir_archive_page",
+          "outcome": "NOT_FOUND",
+          "detail": "not found",
+          "url": "https://thewaltdisneycompany.com/press-releases/page/2/",
+          "http_status": 404
+        },
+        {
+          "step": "research_search_site",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "path disallowed by robots.txt",
+          "url": "https://thewaltdisneycompany.com/?s=dividend+record+date+payment+2026",
+          "http_status": null
+        },
+        {
+          "step": "research_search_site",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "path disallowed by robots.txt",
+          "url": "https://thewaltdisneycompany.com/?s=dividend",
+          "http_status": null
+        },
+        {
+          "step": "research_search_site",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "path disallowed by robots.txt",
+          "url": "https://thewaltdisneycompany.com/?s=quarterly+results",
+          "http_status": null
+        },
+        {
+          "step": "research_search_feed",
+          "outcome": "TIMEOUT",
+          "detail": "timeout: waiting for headers",
+          "url": "https://thewaltdisneycompany.com/company/feed/",
+          "http_status": null
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "SKIPPED_COOLDOWN",
+          "detail": "cooldown: shared host failure: timeout: waiting for headers",
+          "url": "https://thewaltdisneycompany.com/news/golden-globe-award-nominations-2026/",
+          "http_status": null
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "SKIPPED_COOLDOWN",
+          "detail": "cooldown: shared host failure: timeout: waiting for headers",
+          "url": "https://thewaltdisneycompany.com/news/holiday-impact-2026/",
+          "http_status": null
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "SKIPPED_COOLDOWN",
+          "detail": "cooldown: shared host failure: timeout: waiting for headers",
+          "url": "https://thewaltdisneycompany.com/news/veterans-day-2026/",
+          "http_status": null
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "SKIPPED_COOLDOWN",
+          "detail": "cooldown: shared host failure: timeout: waiting for headers",
+          "url": "https://thewaltdisneycompany.com/awards-recognition/",
+          "http_status": null
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "SKIPPED_COOLDOWN",
+          "detail": "cooldown: shared host failure: timeout: waiting for headers",
+          "url": "https://thewaltdisneycompany.com/news/archive/",
+          "http_status": null
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "SKIPPED_COOLDOWN",
+          "detail": "cooldown: shared host failure: timeout: waiting for headers",
+          "url": "https://thewaltdisneycompany.com/news/avengers-endgame-box-office-record/",
+          "http_status": null
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "SKIPPED_COOLDOWN",
+          "detail": "cooldown: shared host failure: timeout: waiting for headers",
+          "url": "https://thewaltdisneycompany.com/news/believe-cruise-ship-details/",
+          "http_status": null
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "SKIPPED_COOLDOWN",
+          "detail": "cooldown: shared host failure: timeout: waiting for headers",
+          "url": "https://thewaltdisneycompany.com/news/bob-iger-main-street-window-disneyland/",
+          "http_status": null
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "SKIPPED_COOLDOWN",
+          "detail": "cooldown: shared host failure: timeout: waiting for headers",
+          "url": "https://thewaltdisneycompany.com/news/conan-obrien-99th-oscars/",
+          "http_status": null
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "SKIPPED_COOLDOWN",
+          "detail": "cooldown: shared host failure: timeout: waiting for headers",
+          "url": "https://thewaltdisneycompany.com/news/conservation-fund-roots-shoots-investment/",
+          "http_status": null
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "SKIPPED_COOLDOWN",
+          "detail": "cooldown: shared host failure: timeout: waiting for headers",
+          "url": "https://thewaltdisneycompany.com/news/consumer-products-leadership-structure-announcement/",
+          "http_status": null
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "SKIPPED_COOLDOWN",
+          "detail": "cooldown: shared host failure: timeout: waiting for headers",
+          "url": "https://thewaltdisneycompany.com/news/created-in-la-creator-event/",
+          "http_status": null
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "SKIPPED_COOLDOWN",
+          "detail": "cooldown: shared host failure: timeout: waiting for headers",
+          "url": "https://thewaltdisneycompany.com/news/d23-asia-first-look/",
+          "http_status": null
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "SKIPPED_COOLDOWN",
+          "detail": "cooldown: shared host failure: timeout: waiting for headers",
+          "url": "https://thewaltdisneycompany.com/news/devil-wears-prada-2-box-office/",
+          "http_status": null
+        }
+      ]
+    },
+    {
+      "task": {
+        "id": "ann-dov-2026-11-06",
+        "type": "ann",
+        "ticker": "DOV",
+        "target": "2026-11-06",
+        "start": "2026-11-06",
+        "end": "2026-11-06",
+        "prospective": false
+      },
+      "execution": {
+        "id": "ann-dov-2026-11-06",
+        "exit_code": 0,
+        "wall_seconds": 120.02,
+        "model": "qwen3.8-27b",
+        "ended_utc": "2026-12-10T09:33:19.651605+00:00"
+      },
+      "finished": true,
+      "elapsed_seconds": 119.54,
+      "model_config": "ready",
+      "verdicts": {
+        "needs_evidence": 1
+      },
+      "references": [
+        {
+          "reference_id": "dov-div-2026-11-30",
+          "reference_url": "https://investors.dovercorporation.com/node/29446",
+          "found_event": false,
+          "ambiguous": false,
+          "located_source": false,
+          "read_source": false,
+          "reference_link_in_gpt_hits": false,
+          "expected_fields": {
+            "amount": "0.525",
+            "record_date": "2026-11-30",
+            "pay_date": "2026-12-15"
+          },
+          "field_result": null,
+          "matched_sources": []
+        }
+      ],
+      "nonmatched_candidate_groups": 0,
+      "gpt": [
+        {
+          "operation": "find_official_disclosures",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 18222,
+          "output_tokens": 1211,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 4,
+          "requested_model": "qwen3.8-27b",
+          "returned_model": "qwen3.8-27b"
+        },
+        {
+          "operation": "find_official_disclosures",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 7871,
+          "output_tokens": 1105,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 2,
+          "requested_model": "qwen3.8-27b",
+          "returned_model": "qwen3.8-27b"
+        }
+      ],
+      "web_observations": [
+        {
+          "outcome": "unregistered_origin_leads",
+          "provider_status": "incomplete",
+          "sources": 31,
+          "hits": [
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://investors.dovercorporation.com/news-releases/news-release-details/dover-declares-regular-quarterly-cash-dividend-34",
+              "rank": 1,
+              "url": "https://investors.dovercorporation.com/news-releases/news-release-details/dover-declares-regular-quarterly-cash-dividend-34"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://investors.dovercorporation.com/press-releases",
+              "rank": 2,
+              "url": "https://investors.dovercorporation.com/press-releases"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.prnewswire.com/news-releases/dover-declares-regular-quarterly-cash-dividend-302932405.html",
+              "rank": 3,
+              "url": "https://www.prnewswire.com/news-releases/dover-declares-regular-quarterly-cash-dividend-302932405.html"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.tradingview.com/news/tradingview:a463f542e4aa8:0-dover-corporation-dov-declares-0-525-quarterly-dividend/",
+              "rank": 4,
+              "url": "https://www.tradingview.com/news/tradingview:a463f542e4aa8:0-dover-corporation-dov-declares-0-525-quarterly-dividend/"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.dividendinvestor.com/dividend-news/20261106/dover-corp-nyse-dov-declared-a-dividend-of-$0.5250-per-share/",
+              "rank": 5,
+              "url": "https://www.dividendinvestor.com/dividend-news/20261106/dover-corp-nyse-dov-declared-a-dividend-of-$0.5250-per-share/"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://investors.dovercorporation.com/dividend-history",
+              "rank": 6,
+              "url": "https://investors.dovercorporation.com/dividend-history"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.dividendmax.com/united-states/nyse/engineering/dover-corp/dividends",
+              "rank": 7,
+              "url": "https://www.dividendmax.com/united-states/nyse/engineering/dover-corp/dividends"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://investors.dovercorporation.com/news-releases/news-release-details/dover-declares-regular-quarterly-cash-dividend-31",
+              "rank": 8,
+              "url": "https://investors.dovercorporation.com/news-releases/news-release-details/dover-declares-regular-quarterly-cash-dividend-31"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.stocktitan.net/news/DOV/dover-declares-regular-quarterly-cash-0pugmoueb4ap.html",
+              "rank": 9,
+              "url": "https://www.stocktitan.net/news/DOV/dover-declares-regular-quarterly-cash-0pugmoueb4ap.html"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.morningstar.com/news/pr-newswire/20261106ny91289/dover-declares-regular-quarterly-cash-dividend",
+              "rank": 10,
+              "url": "https://www.morningstar.com/news/pr-newswire/20261106ny91289/dover-declares-regular-quarterly-cash-dividend"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.tradingview.com/news/prnewswire:d87bad54a3f97:0-dover-declares-regular-quarterly-cash-dividend/",
+              "rank": 11,
+              "url": "https://www.tradingview.com/news/prnewswire:d87bad54a3f97:0-dover-declares-regular-quarterly-cash-dividend/"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://pluang.com/en/news-feed/dover-mengumumkan-dividen-tunai-kuartalan-reguler",
+              "rank": 12,
+              "url": "https://pluang.com/en/news-feed/dover-mengumumkan-dividen-tunai-kuartalan-reguler"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.streetinsider.com/Dividends/Dover+Corp.+%28DOV%29+Declares+%240.525+Quarterly+Dividend%3B+1%25+Yield/27307751.html",
+              "rank": 13,
+              "url": "https://www.streetinsider.com/Dividends/Dover+Corp.+%28DOV%29+Declares+%240.525+Quarterly+Dividend%3B+1%25+Yield/27307751.html"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.nasdaq.com/market-activity/stocks/dov/press-releases",
+              "rank": 14,
+              "url": "https://www.nasdaq.com/market-activity/stocks/dov/press-releases"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.investing.com/news/company-news/dover-declares-quarterly-dividend-of-0525-per-share-93CH-5009161",
+              "rank": 15,
+              "url": "https://www.investing.com/news/company-news/dover-declares-quarterly-dividend-of-0525-per-share-93CH-5009161"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://dovercorporation.gcs-web.com/news-releases/news-release-details/dover-increases-dividend-8",
+              "rank": 16,
+              "url": "https://dovercorporation.gcs-web.com/news-releases/news-release-details/dover-increases-dividend-8"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.quantisnow.com/insight/dover-corporation-filed-sec-form-8-k-results-of-operations-and-6754323",
+              "rank": 17,
+              "url": "https://www.quantisnow.com/insight/dover-corporation-filed-sec-form-8-k-results-of-operations-and-6754323"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://investors.dovercorporation.com/sec-filings",
+              "rank": 18,
+              "url": "https://investors.dovercorporation.com/sec-filings"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/Archives/edgar/data/29905/000002990526000014/a202604238-kexhibit991pr.htm",
+              "rank": 19,
+              "url": "https://www.sec.gov/Archives/edgar/data/29905/000002990526000014/a202604238-kexhibit991pr.htm"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://investors.dovercorporation.com/static-files/c3237329-4838-4c32-9e3b-fc29bf052246",
+              "rank": 20,
+              "url": "https://investors.dovercorporation.com/static-files/c3237329-4838-4c32-9e3b-fc29bf052246"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/Archives/edgar/data/29905/000002990526000033/dov-20260930.htm",
+              "rank": 21,
+              "url": "https://www.sec.gov/Archives/edgar/data/29905/000002990526000033/dov-20260930.htm"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/Archives/edgar/data/29905/000002990526000009/dov-20251231.htm",
+              "rank": 22,
+              "url": "https://www.sec.gov/Archives/edgar/data/29905/000002990526000009/dov-20251231.htm"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/Archives/edgar/data/29905/000119312525274595/d80041d8k.htm",
+              "rank": 23,
+              "url": "https://www.sec.gov/Archives/edgar/data/29905/000119312525274595/d80041d8k.htm"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/Archives/edgar/data/29905/000119312525277534/d84051d8k.htm",
+              "rank": 24,
+              "url": "https://www.sec.gov/Archives/edgar/data/29905/000119312525277534/d84051d8k.htm"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/Archives/edgar/data/29905/000119312526120721/d936738dars.pdf",
+              "rank": 25,
+              "url": "https://www.sec.gov/Archives/edgar/data/29905/000119312526120721/d936738dars.pdf"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/Archives/edgar/data/29905/000119312526219689/d150207d8k.htm",
+              "rank": 26,
+              "url": "https://www.sec.gov/Archives/edgar/data/29905/000119312526219689/d150207d8k.htm"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/Archives/edgar/data/29905/000002990522000009/dov-20211231.htm",
+              "rank": 27,
+              "url": "https://www.sec.gov/Archives/edgar/data/29905/000002990522000009/dov-20211231.htm"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/Archives/edgar/data/29905/000002990523000008/dov-20221231.htm",
+              "rank": 28,
+              "url": "https://www.sec.gov/Archives/edgar/data/29905/000002990523000008/dov-20221231.htm"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/Archives/edgar/data/29905/000002990520000011/dov-20191231.htm",
+              "rank": 29,
+              "url": "https://www.sec.gov/Archives/edgar/data/29905/000002990520000011/dov-20191231.htm"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/Archives/edgar/data/29905/000002990526000027/dov-20260630.htm",
+              "rank": 30,
+              "url": "https://www.sec.gov/Archives/edgar/data/29905/000002990526000027/dov-20260630.htm"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/Archives/edgar/data/29905/000119312526120708/d935769ddef14a.htm",
+              "rank": 31,
+              "url": "https://www.sec.gov/Archives/edgar/data/29905/000119312526120708/d935769ddef14a.htm"
+            }
+          ]
+        },
+        {
+          "outcome": "unregistered_origin_leads",
+          "provider_status": "incomplete",
+          "sources": 59,
+          "hits": [
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://investors.dovercorporation.com/news-releases/news-release-details/dover-declares-regular-quarterly-cash-dividend-34",
+              "rank": 1,
+              "url": "https://investors.dovercorporation.com/news-releases/news-release-details/dover-declares-regular-quarterly-cash-dividend-34"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://investors.dovercorporation.com/dividend-history",
+              "rank": 2,
+              "url": "https://investors.dovercorporation.com/dividend-history"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://investors.dovercorporation.com/press-releases",
+              "rank": 3,
+              "url": "https://investors.dovercorporation.com/press-releases"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.dovercorporation.com/",
+              "rank": 4,
+              "url": "https://www.dovercorporation.com/"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.dovercorporation.com/news/corporate-and-financial-news",
+              "rank": 5,
+              "url": "https://www.dovercorporation.com/news/corporate-and-financial-news"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://investors.dovercorporation.com/news-releases/news-release-details/dover-declares-regular-quarterly-cash-dividend-31",
+              "rank": 6,
+              "url": "https://investors.dovercorporation.com/news-releases/news-release-details/dover-declares-regular-quarterly-cash-dividend-31"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://investors.dovercorporation.com/news-releases/news-release-details/dover-increases-dividend-8",
+              "rank": 7,
+              "url": "https://investors.dovercorporation.com/news-releases/news-release-details/dover-increases-dividend-8"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.dovercorporation.com/investors/overview",
+              "rank": 8,
+              "url": "https://www.dovercorporation.com/investors/overview"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://investors.dovercorporation.com/news-releases/news-release-details/dover-declares-regular-quarterly-cash-dividend-32",
+              "rank": 9,
+              "url": "https://investors.dovercorporation.com/news-releases/news-release-details/dover-declares-regular-quarterly-cash-dividend-32"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://investors.dovercorporation.com/static-files/2d82f0b7-6e24-4cbc-94ca-ef2b8bf42a1a",
+              "rank": 10,
+              "url": "https://investors.dovercorporation.com/static-files/2d82f0b7-6e24-4cbc-94ca-ef2b8bf42a1a"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.prnewswire.com/news-releases/dover-declares-regular-quarterly-cash-dividend-302932405.html",
+              "rank": 11,
+              "url": "https://www.prnewswire.com/news-releases/dover-declares-regular-quarterly-cash-dividend-302932405.html"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.dividendinvestor.com/dividend-news/20261106/dover-corp-nyse-dov-declared-a-dividend-of-$0.5250-per-share/",
+              "rank": 12,
+              "url": "https://www.dividendinvestor.com/dividend-news/20261106/dover-corp-nyse-dov-declared-a-dividend-of-$0.5250-per-share/"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.morningstar.com/news/pr-newswire/20261106ny91289/dover-declares-regular-quarterly-cash-dividend",
+              "rank": 13,
+              "url": "https://www.morningstar.com/news/pr-newswire/20261106ny91289/dover-declares-regular-quarterly-cash-dividend"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.zacks.com/stock/research/DOV/dividend-history",
+              "rank": 14,
+              "url": "https://www.zacks.com/stock/research/DOV/dividend-history"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://finance.yahoo.com/markets/stocks/articles/dover-declares-regular-quarterly-cash-210900347.html",
+              "rank": 15,
+              "url": "https://finance.yahoo.com/markets/stocks/articles/dover-declares-regular-quarterly-cash-210900347.html"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.dividendmax.com/united-states/nyse/engineering/dover-corp/dividends",
+              "rank": 16,
+              "url": "https://www.dividendmax.com/united-states/nyse/engineering/dover-corp/dividends"
+            },
+            {
+              "date_hint": "2026-11-28",
+              "decision": "outside_window_hint",
+              "normalized_url": "https://www.marketbeat.com/instant-alerts/dividend-dover-corporation-nyse-dov-shares-to-pay-quarterly-dividend-of-053-2026-11-28/",
+              "rank": 17,
+              "url": "https://www.marketbeat.com/instant-alerts/dividend-dover-corporation-nyse-dov-shares-to-pay-quarterly-dividend-of-053-2026-11-28/"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://marketchameleon.com/Overview/DOV/Dividends/",
+              "rank": 18,
+              "url": "https://marketchameleon.com/Overview/DOV/Dividends/"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.nasdaq.com/press-release/dover-declares-regular-quarterly-cash-dividend-2026-11-06",
+              "rank": 19,
+              "url": "https://www.nasdaq.com/press-release/dover-declares-regular-quarterly-cash-dividend-2026-11-06"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://stockevents.app/en/stock/DOV/dividends",
+              "rank": 20,
+              "url": "https://stockevents.app/en/stock/DOV/dividends"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://pluang.com/en/news-feed/dover-mengumumkan-dividen-tunai-kuartalan-reguler",
+              "rank": 21,
+              "url": "https://pluang.com/en/news-feed/dover-mengumumkan-dividen-tunai-kuartalan-reguler"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.streetinsider.com/Dividends/Dover+Corp.+%28DOV%29+Declares+%240.525+Quarterly+Dividend%3B+1%25+Yield/27307751.html",
+              "rank": 22,
+              "url": "https://www.streetinsider.com/Dividends/Dover+Corp.+%28DOV%29+Declares+%240.525+Quarterly+Dividend%3B+1%25+Yield/27307751.html"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/Archives/edgar/data/29905/000002990526000009/dov-20251231.htm",
+              "rank": 23,
+              "url": "https://www.sec.gov/Archives/edgar/data/29905/000002990526000009/dov-20251231.htm"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://investors.dovercorporation.com/sec-filings?items_per_page=10&mobile=1&field_nir_sec_cik_target_id=&field_nir_sec_date_filed_value=&items_per_page_toggle=1&order=field_nir_sec_date_filed&sort=asc&page=3",
+              "rank": 24,
+              "url": "https://investors.dovercorporation.com/sec-filings?items_per_page=10&mobile=1&field_nir_sec_cik_target_id=&field_nir_sec_date_filed_value=&items_per_page_toggle=1&order=field_nir_sec_date_filed&sort=asc&&&&page=3"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.stocktitan.net/sec-filings/DOV/8-k-dover-corp-reports-material-event-6d93edd8d258.html",
+              "rank": 25,
+              "url": "https://www.stocktitan.net/sec-filings/DOV/8-k-dover-corp-reports-material-event-6d93edd8d258.html"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/Archives/edgar/data/29905/000119312526120708/d935769ddef14a.htm",
+              "rank": 26,
+              "url": "https://www.sec.gov/Archives/edgar/data/29905/000119312526120708/d935769ddef14a.htm"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://dovercorporation.gcs-web.com/news-releases/news-release-details/dover-increases-dividend-8",
+              "rank": 27,
+              "url": "https://dovercorporation.gcs-web.com/news-releases/news-release-details/dover-increases-dividend-8"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://investors.dovercorporation.com/static-files/df0d9a27-97e0-4299-81fe-85126b4ac867",
+              "rank": 28,
+              "url": "https://investors.dovercorporation.com/static-files/df0d9a27-97e0-4299-81fe-85126b4ac867"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.otcmarkets.com/filing/html?id=19436356&guid=_UK-knhXzFaiVch",
+              "rank": 29,
+              "url": "https://www.otcmarkets.com/filing/html?id=19436356&guid=_UK-knhXzFaiVch"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://investors.dovercorporation.com/static-files/1623981e-76c4-4774-b30e-53b5a03d40cb",
+              "rank": 30,
+              "url": "https://investors.dovercorporation.com/static-files/1623981e-76c4-4774-b30e-53b5a03d40cb"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/Archives/edgar/data/29905/000119312526120721/d936738dars.pdf",
+              "rank": 31,
+              "url": "https://www.sec.gov/Archives/edgar/data/29905/000119312526120721/d936738dars.pdf"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/Archives/edgar/data/29905/000002990526000027/dov-20260630.htm",
+              "rank": 32,
+              "url": "https://www.sec.gov/Archives/edgar/data/29905/000002990526000027/dov-20260630.htm"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/Archives/edgar/data/29905/000002990518000013/a2017123110-k.htm",
+              "rank": 33,
+              "url": "https://www.sec.gov/Archives/edgar/data/29905/000002990518000013/a2017123110-k.htm"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/Archives/edgar/data/29905/000002990522000009/dov-20211231.htm",
+              "rank": 34,
+              "url": "https://www.sec.gov/Archives/edgar/data/29905/000002990522000009/dov-20211231.htm"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/Archives/edgar/data/29905/000002990523000008/dov-20221231.htm",
+              "rank": 35,
+              "url": "https://www.sec.gov/Archives/edgar/data/29905/000002990523000008/dov-20221231.htm"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/Archives/edgar/data/29905/000002990525000014/dov-20250331.htm",
+              "rank": 36,
+              "url": "https://www.sec.gov/Archives/edgar/data/29905/000002990525000014/dov-20250331.htm"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/Archives/edgar/data/29905/000002990526000033/dov-20260930.htm",
+              "rank": 37,
+              "url": "https://www.sec.gov/Archives/edgar/data/29905/000002990526000033/dov-20260930.htm"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/Archives/edgar/data/29905/000002990526000015/dov-20260331.htm",
+              "rank": 38,
+              "url": "https://www.sec.gov/Archives/edgar/data/29905/000002990526000015/dov-20260331.htm"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.stocktitan.net/sec-filings/2026-11-04/?page=8",
+              "rank": 39,
+              "url": "https://www.stocktitan.net/sec-filings/2026-11-04/?page=8"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.stocktitan.net/overview/DOV/",
+              "rank": 40,
+              "url": "https://www.stocktitan.net/overview/DOV/"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.stocktitan.net/sec-filings/DOV/424b2-dover-corp-prospectus-supplement-7d2a12a660bb.html",
+              "rank": 41,
+              "url": "https://www.stocktitan.net/sec-filings/DOV/424b2-dover-corp-prospectus-supplement-7d2a12a660bb.html"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.stocktitan.net/sec-filings/RDI/8-k-reading-international-inc-reports-material-event-ba217d622162.html",
+              "rank": 42,
+              "url": "https://www.stocktitan.net/sec-filings/RDI/8-k-reading-international-inc-reports-material-event-ba217d622162.html"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.stocktitan.net/sec-filings/DOV/form-4-dover-corp-insider-trading-activity-ba1fd45cdc84.html",
+              "rank": 43,
+              "url": "https://www.stocktitan.net/sec-filings/DOV/form-4-dover-corp-insider-trading-activity-ba1fd45cdc84.html"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.stocktitan.net/sec-filings/2026-11-02/?page=5",
+              "rank": 44,
+              "url": "https://www.stocktitan.net/sec-filings/2026-11-02/?page=5"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.stocktitan.net/sec-filings/DOV/10-q-dover-corp-quarterly-earnings-report-36a02bb5d0b1.html",
+              "rank": 45,
+              "url": "https://www.stocktitan.net/sec-filings/DOV/10-q-dover-corp-quarterly-earnings-report-36a02bb5d0b1.html"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.stocktitan.net/sec-filings/VRT/8-k-vertiv-holdings-co-reports-material-event-e118ee439a88.html",
+              "rank": 46,
+              "url": "https://www.stocktitan.net/sec-filings/VRT/8-k-vertiv-holdings-co-reports-material-event-e118ee439a88.html"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.stocktitan.net/sec-filings/VIVK/10-q-vivakor-inc-quarterly-earnings-report-4f88e3dec1bd.html",
+              "rank": 47,
+              "url": "https://www.stocktitan.net/sec-filings/VIVK/10-q-vivakor-inc-quarterly-earnings-report-4f88e3dec1bd.html"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/Archives/edgar/data/29905/000119312525277534/d84051d8k.htm",
+              "rank": 48,
+              "url": "https://www.sec.gov/Archives/edgar/data/29905/000119312525277534/d84051d8k.htm"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/Archives/edgar/data/29905/0001193125-19-241768-index.htm",
+              "rank": 49,
+              "url": "https://www.sec.gov/Archives/edgar/data/29905/0001193125-19-241768-index.htm"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/Archives/edgar/data/1839341/000119312526208905/d47435d8k.htm",
+              "rank": 50,
+              "url": "https://www.sec.gov/Archives/edgar/data/1839341/000119312526208905/d47435d8k.htm"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/Archives/edgar/data/1017673/000119312506154389/0001193125-06-154389-index.htm",
+              "rank": 51,
+              "url": "https://www.sec.gov/Archives/edgar/data/1017673/000119312506154389/0001193125-06-154389-index.htm"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/Archives/edgar/data/29905/000119312519065614/0001193125-19-065614-index.html",
+              "rank": 52,
+              "url": "https://www.sec.gov/Archives/edgar/data/29905/000119312519065614/0001193125-19-065614-index.html"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/Archives/edgar/data/1718728/000119312526376166/ck0001718728-20260831.htm",
+              "rank": 53,
+              "url": "https://www.sec.gov/Archives/edgar/data/1718728/000119312526376166/ck0001718728-20260831.htm"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/Archives/edgar/data/352915/000119312526071676/uhs-20251231.htm",
+              "rank": 54,
+              "url": "https://www.sec.gov/Archives/edgar/data/352915/000119312526071676/uhs-20251231.htm"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/Archives/edgar/data/2145089/000119312526461181/d169247ds8.htm",
+              "rank": 55,
+              "url": "https://www.sec.gov/Archives/edgar/data/2145089/000119312526461181/d169247ds8.htm"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/Archives/edgar/data/1551182/000119312526105117/etn-20260312.htm",
+              "rank": 56,
+              "url": "https://www.sec.gov/Archives/edgar/data/1551182/000119312526105117/etn-20260312.htm"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/Archives/edgar/data/1099590/000119312515069727/d861783d10k.htm",
+              "rank": 57,
+              "url": "https://www.sec.gov/Archives/edgar/data/1099590/000119312515069727/d861783d10k.htm"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://stockanalysis.com/stocks/dov/dividend/",
+              "rank": 58,
+              "url": "https://stockanalysis.com/stocks/dov/dividend/"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.tradingview.com/news/prnewswire:d87bad54a3f97:0-dover-declares-regular-quarterly-cash-dividend/",
+              "rank": 59,
+              "url": "https://www.tradingview.com/news/prnewswire:d87bad54a3f97:0-dover-declares-regular-quarterly-cash-dividend/"
+            }
+          ]
+        },
+        {
+          "outcome": "shared_budget_exhausted",
+          "provider_status": null,
+          "sources": null,
+          "hits": []
+        }
+      ],
+      "access_gaps": [
+        {
+          "step": "official_ir_home",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt returned 401/403; whole host off limits",
+          "url": "https://investors.dovercorporation.com/news-releases",
+          "http_status": null
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt returned 401/403; whole host off limits",
+          "url": "https://www.dovercorporation.com/news/corporate-and-financial-news",
+          "http_status": null
+        },
+        {
+          "step": "search_publisher_archive",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+          "url": "https://www.nasdaq.com/market-activity/stocks/dov/press-releases",
+          "http_status": null
+        }
+      ]
+    },
+    {
+      "task": {
+        "id": "ann-mcd-2026-09-17",
+        "type": "ann",
+        "ticker": "MCD",
+        "target": "2026-09-17",
+        "start": "2026-09-17",
+        "end": "2026-09-17",
+        "prospective": false
+      },
+      "execution": {
+        "id": "ann-mcd-2026-09-17",
+        "exit_code": 0,
+        "wall_seconds": 119.98,
+        "model": "qwen3.8-27b",
+        "ended_utc": "2026-12-10T09:34:18.143337+00:00"
+      },
+      "finished": true,
+      "elapsed_seconds": 118.98,
+      "model_config": "ready",
+      "verdicts": {
+        "needs_evidence": 1
+      },
+      "references": [
+        {
+          "reference_id": "mcd-div-2026-12-01",
+          "reference_url": "https://mcdonalds.mediaroom.com/2026-09-17-McDONALDS-MARKS-50-CONSECUTIVE-YEARS-OF-DIVIDEND-INCREASES%2C-JOINING-THE-RANKS-OF-DIVIDEND-KINGS",
+          "found_event": false,
+          "ambiguous": false,
+          "located_source": false,
+          "read_source": false,
+          "reference_link_in_gpt_hits": false,
+          "expected_fields": {
+            "amount": "1.93",
+            "record_date": "2026-12-01",
+            "pay_date": "2026-12-15"
+          },
+          "field_result": null,
+          "matched_sources": []
+        }
+      ],
+      "nonmatched_candidate_groups": 0,
+      "gpt": [
+        {
+          "operation": "find_official_disclosures",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 39518,
+          "output_tokens": 1896,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 5,
+          "requested_model": "qwen3.8-27b",
+          "returned_model": "qwen3.8-27b"
+        }
+      ],
+      "web_observations": [
+        {
+          "outcome": "unregistered_origin_leads",
+          "provider_status": "incomplete",
+          "sources": 80,
+          "hits": [
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://mcdonalds.mediaroom.com/2026-09-17-McDONALDS-MARKS-50-CONSECUTIVE-YEARS-OF-DIVIDEND-INCREASES,-JOINING-THE-RANKS-OF-DIVIDEND-KINGS",
+              "rank": 1,
+              "url": "https://mcdonalds.mediaroom.com/2026-09-17-McDONALDS-MARKS-50-CONSECUTIVE-YEARS-OF-DIVIDEND-INCREASES,-JOINING-THE-RANKS-OF-DIVIDEND-KINGS"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.prnewswire.com/news-releases/mcdonalds-announces-quarterly-cash-dividend-302833615.html",
+              "rank": 2,
+              "url": "https://www.prnewswire.com/news-releases/mcdonalds-announces-quarterly-cash-dividend-302833615.html"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.morningstar.com/news/pr-newswire/20260917cg50653/mcdonalds-marks-50-consecutive-years-of-dividend-increases-joining-the-ranks-of-dividend-kings",
+              "rank": 3,
+              "url": "https://www.morningstar.com/news/pr-newswire/20260917cg50653/mcdonalds-marks-50-consecutive-years-of-dividend-increases-joining-the-ranks-of-dividend-kings"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.dividendmax.com/united-states/nyse/food-and-drug-retailers/mcdonalds-corp/dividends",
+              "rank": 4,
+              "url": "https://www.dividendmax.com/united-states/nyse/food-and-drug-retailers/mcdonalds-corp/dividends"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://x.com/Money/status/2128211856544129214",
+              "rank": 5,
+              "url": "https://x.com/Money/status/2128211856544129214"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://finance.yahoo.com/markets/stocks/articles/mcdonalds-mcd-raised-dividend-50-124500209.html",
+              "rank": 6,
+              "url": "https://finance.yahoo.com/markets/stocks/articles/mcdonalds-mcd-raised-dividend-50-124500209.html"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.zacks.com/stock/research/MCD/dividend-history",
+              "rank": 7,
+              "url": "https://www.zacks.com/stock/research/MCD/dividend-history"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://dividendhawk.blogspot.com/2026/09/mcdonalds-corporation-mcd-dividend.html",
+              "rank": 8,
+              "url": "https://dividendhawk.blogspot.com/2026/09/mcdonalds-corporation-mcd-dividend.html"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.stocktitan.net/news/MCD/mc-donald-s-announces-quarterly-cash-7dfnsu76vu0p.html",
+              "rank": 9,
+              "url": "https://www.stocktitan.net/news/MCD/mc-donald-s-announces-quarterly-cash-7dfnsu76vu0p.html"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.prnewswire.com/news-releases/mcdonalds-marks-50-consecutive-years-of-dividend-increases-joining-the-ranks-of-dividend-kings-302882422.html",
+              "rank": 10,
+              "url": "https://www.prnewswire.com/news-releases/mcdonalds-marks-50-consecutive-years-of-dividend-increases-joining-the-ranks-of-dividend-kings-302882422.html"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://finance.yahoo.com/markets/stocks/articles/mcdonalds-announces-quarterly-cash-dividend-210000482.html",
+              "rank": 11,
+              "url": "https://finance.yahoo.com/markets/stocks/articles/mcdonalds-announces-quarterly-cash-dividend-210000482.html"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://corporate.mcdonalds.com/corpmcd/our-stories/article/quarterly_dividend_1396076747.html",
+              "rank": 12,
+              "url": "https://corporate.mcdonalds.com/corpmcd/our-stories/article/quarterly_dividend_1396076747.html"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://money.com/mcdonalds-stock-dividend-king/",
+              "rank": 13,
+              "url": "https://money.com/mcdonalds-stock-dividend-king/"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.dividend.com/stocks/consumer-discretionary/gaming-lodging-restaurants/restaurants/mcd-mcdonalds/",
+              "rank": 14,
+              "url": "https://www.dividend.com/stocks/consumer-discretionary/gaming-lodging-restaurants/restaurants/mcd-mcdonalds/"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://corporate.mcdonalds.com/corpmcd/our-stories/article/quarterly_dividend_688402999.html",
+              "rank": 15,
+              "url": "https://corporate.mcdonalds.com/corpmcd/our-stories/article/quarterly_dividend_688402999.html"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://corporate.mcdonalds.com/corpmcd/our-stories/article/qtrly-cash-dividend.html",
+              "rank": 16,
+              "url": "https://corporate.mcdonalds.com/corpmcd/our-stories/article/qtrly-cash-dividend.html"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://corporate.mcdonalds.com/corpmcd/investors.html",
+              "rank": 17,
+              "url": "https://corporate.mcdonalds.com/corpmcd/investors.html"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.marketbeat.com/stocks/NYSE/MCD/dividend/",
+              "rank": 18,
+              "url": "https://www.marketbeat.com/stocks/NYSE/MCD/dividend/"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.morningstar.com/stocks/xnys/mcd/quote",
+              "rank": 19,
+              "url": "https://www.morningstar.com/stocks/xnys/mcd/quote"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://stockevents.app/en/stock/MCD/dividends",
+              "rank": 20,
+              "url": "https://stockevents.app/en/stock/MCD/dividends"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://finance.yahoo.com/markets/stocks/articles/mcdonald-one-dividend-hike-away-013407074.html",
+              "rank": 21,
+              "url": "https://finance.yahoo.com/markets/stocks/articles/mcdonald-one-dividend-hike-away-013407074.html"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.reddit.com/r/dividends/comments/1wjucu2/mcdonalds_mcd_dividend_increase_2026/",
+              "rank": 22,
+              "url": "https://www.reddit.com/r/dividends/comments/1wjucu2/mcdonalds_mcd_dividend_increase_2026/"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/MCD%20-%20Q4%2726%20Dividend%20Release.pdf",
+              "rank": 23,
+              "url": "https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/MCD%20-%20Q4%2726%20Dividend%20Release.pdf"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/edgar/browse/?CIK=63908",
+              "rank": 24,
+              "url": "https://www.sec.gov/edgar/browse/?CIK=63908"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://bullfincher.io/companies/mcdonalds-corporation/report/2026-8-k-a-0000063908-26-000042",
+              "rank": 25,
+              "url": "https://bullfincher.io/companies/mcdonalds-corporation/report/2026-8-k-a-0000063908-26-000042"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://bullfincher.io/companies/mcdonalds-corporation/report/2026-8-k-0000063908-26-000032",
+              "rank": 26,
+              "url": "https://bullfincher.io/companies/mcdonalds-corporation/report/2026-8-k-0000063908-26-000032"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit991-9302026.htm",
+              "rank": 27,
+              "url": "https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit991-9302026.htm"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://corporate.mcdonalds.com/corpmcd/our-stories/article/quarterly_dividend_689394428.html",
+              "rank": 28,
+              "url": "https://corporate.mcdonalds.com/corpmcd/our-stories/article/quarterly_dividend_689394428.html"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.tradingview.com/symbols/GETTEX-MDO/news/?section=latest",
+              "rank": 29,
+              "url": "https://www.tradingview.com/symbols/GETTEX-MDO/news/?section=latest"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.dividendgrowthforum.com/printthread.php?tid=443&page=256",
+              "rank": 30,
+              "url": "https://www.dividendgrowthforum.com/printthread.php?tid=443&page=256"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.prnewswire.com/news-releases/tanger-reports-third-quarter-results-and-raises-full-year-2023-guidance-301979076.html",
+              "rank": 31,
+              "url": "https://www.prnewswire.com/news-releases/tanger-reports-third-quarter-results-and-raises-full-year-2023-guidance-301979076.html"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.stocktitan.net/news/SM/sm-energy-reports-second-quarter-2026-uhju30t6can4.html",
+              "rank": 32,
+              "url": "https://www.stocktitan.net/news/SM/sm-energy-reports-second-quarter-2026-uhju30t6can4.html"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://investorshub.advfn.com/market-news/article/41568/ibm-and-aws-establish-joint-transformation-group-focused-on-enterprise-ai-and-post-quantum-security",
+              "rank": 33,
+              "url": "https://investorshub.advfn.com/market-news/article/41568/ibm-and-aws-establish-joint-transformation-group-focused-on-enterprise-ai-and-post-quantum-security"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://materials.proxyvote.com/Approved/197236/20250317/AR10K_601844.PDF",
+              "rank": 34,
+              "url": "https://materials.proxyvote.com/Approved/197236/20250317/AR10K_601844.PDF"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.stocktitan.net/news/SM/sm-energy-reports-first-quarter-2026-b08yp6hyqhlk.html",
+              "rank": 35,
+              "url": "https://www.stocktitan.net/news/SM/sm-energy-reports-first-quarter-2026-b08yp6hyqhlk.html"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://investorshub.advfn.com/market-news/article/40641/raytheon-secures-us-navy-agreement-to-advance-nuclear-armed-cruise-missile-programme",
+              "rank": 36,
+              "url": "https://investorshub.advfn.com/market-news/article/40641/raytheon-secures-us-navy-agreement-to-advance-nuclear-armed-cruise-missile-programme"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.stockinfonets.com/",
+              "rank": 37,
+              "url": "https://www.stockinfonets.com/"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://mcdonalds.mediaroom.com/",
+              "rank": 38,
+              "url": "https://mcdonalds.mediaroom.com/"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://mcdonalds.mediaroom.com/2026-11-04-McDONALDS-REPORTS-THIRD-QUARTER-2026-RESULTS",
+              "rank": 39,
+              "url": "https://mcdonalds.mediaroom.com/2026-11-04-McDONALDS-REPORTS-THIRD-QUARTER-2026-RESULTS"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://mcdonalds.mediaroom.com/index.php?s=2429&o=50&year=2001&mobile=No",
+              "rank": 40,
+              "url": "https://mcdonalds.mediaroom.com/index.php?s=2429&o=50&year=2001&mobile=No"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://mcdonalds.mediaroom.com/index.php?s=2429&year=2023",
+              "rank": 41,
+              "url": "https://mcdonalds.mediaroom.com/index.php?s=2429&year=2023"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://mcdonalds.mediaroom.com/index.php?s=2429&year=2004&mobile=No",
+              "rank": 42,
+              "url": "https://mcdonalds.mediaroom.com/index.php?s=2429&year=2004&mobile=No"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://mcdonalds.mediaroom.com/index.php?s=2429&year=2014",
+              "rank": 43,
+              "url": "https://mcdonalds.mediaroom.com/index.php?s=2429&year=2014"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/Archives/edgar/data/63908/000006390822000020/form8k.pdf",
+              "rank": 44,
+              "url": "https://www.sec.gov/Archives/edgar/data/63908/000006390822000020/form8k.pdf"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://au.finance.yahoo.com/sec-filing/MCD/0001104659-26-129050_63908",
+              "rank": 45,
+              "url": "https://au.finance.yahoo.com/sec-filing/MCD/0001104659-26-129050_63908"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/Archives/edgar/data/63908/000006390823000101/mcd-20230930.htm",
+              "rank": 46,
+              "url": "https://www.sec.gov/Archives/edgar/data/63908/000006390823000101/mcd-20230930.htm"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://au.finance.yahoo.com/sec-filing/MCD/0000063908-26-000080_63908",
+              "rank": 47,
+              "url": "https://au.finance.yahoo.com/sec-filing/MCD/0000063908-26-000080_63908"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/Archives/edgar/data/63908/000104746903036401/a2121886z10-q.htm",
+              "rank": 48,
+              "url": "https://www.sec.gov/Archives/edgar/data/63908/000104746903036401/a2121886z10-q.htm"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.stocktitan.net/sec-filings/MCD/",
+              "rank": 49,
+              "url": "https://www.stocktitan.net/sec-filings/MCD/"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/Archives/edgar/data/63908/000006390816000146/form8kmainbody.htm",
+              "rank": 50,
+              "url": "https://www.sec.gov/Archives/edgar/data/63908/000006390816000146/form8kmainbody.htm"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/Archives/edgar/data/63908/000006390825000025/mcd-20250331.htm",
+              "rank": 51,
+              "url": "https://www.sec.gov/Archives/edgar/data/63908/000006390825000025/mcd-20250331.htm"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.stocktitan.net/sec-filings/MCD/144-mcdonalds-corp-sec-filing-ac1a4afdfdb3.html",
+              "rank": 52,
+              "url": "https://www.stocktitan.net/sec-filings/MCD/144-mcdonalds-corp-sec-filing-ac1a4afdfdb3.html"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://fiscal.ai/company/NYSE_MCD/news/2026-09-17/mcdonalds-corporation-increases-quarterly-dividend-to-193-per-share/",
+              "rank": 53,
+              "url": "https://fiscal.ai/company/NYSE_MCD/news/2026-09-17/mcdonalds-corporation-increases-quarterly-dividend-to-193-per-share/"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://finance.yahoo.com/markets/stocks/articles/mcdonalds-marks-50-consecutive-years-210000047.html?fr=sycsrp_catchall",
+              "rank": 54,
+              "url": "https://finance.yahoo.com/markets/stocks/articles/mcdonalds-marks-50-consecutive-years-210000047.html?fr=sycsrp_catchall"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.investing.com/news/company-news/mcdonalds-raises-quarterly-dividend-4-to-193-per-share-93CH-4906471",
+              "rank": 55,
+              "url": "https://www.investing.com/news/company-news/mcdonalds-raises-quarterly-dividend-4-to-193-per-share-93CH-4906471"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://simplywall.st/stocks/at/consumer-services/vie-mcd/mcdonalds-shares/dividend",
+              "rank": 56,
+              "url": "https://simplywall.st/stocks/at/consumer-services/vie-mcd/mcdonalds-shares/dividend"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://simplywall.st/stocks/us/consumer-services/nyse-mcd/mcdonalds/dividend",
+              "rank": 57,
+              "url": "https://simplywall.st/stocks/us/consumer-services/nyse-mcd/mcdonalds/dividend"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.quantisnow.com/dividends/MCD",
+              "rank": 58,
+              "url": "https://www.quantisnow.com/dividends/MCD"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm",
+              "rank": 59,
+              "url": "https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/Archives/edgar/data/63908/000006390826000083/mcd-20260930.htm",
+              "rank": 60,
+              "url": "https://www.sec.gov/Archives/edgar/data/63908/000006390826000083/mcd-20260930.htm"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/Archives/edgar/data/63908/000006390826000035/mcd-20251231.htm",
+              "rank": 61,
+              "url": "https://www.sec.gov/Archives/edgar/data/63908/000006390826000035/mcd-20251231.htm"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://sec-api.io/insights/mcdonald-s-mcd-q3-2026-earnings-sec-filing-analysis-us-guest-counts-value-reset-and-the-2028-unit-target",
+              "rank": 62,
+              "url": "https://sec-api.io/insights/mcdonald-s-mcd-q3-2026-earnings-sec-filing-analysis-us-guest-counts-value-reset-and-the-2028-unit-target"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.vantagemarkets.com/market-analysis/mcdonalds-stock-q3-2026-earnings-mcd-analysis-november-6-2026/",
+              "rank": 63,
+              "url": "https://www.vantagemarkets.com/market-analysis/mcdonalds-stock-q3-2026-earnings-mcd-analysis-november-6-2026/"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://celsmar.com/en/stocks/mcdonalds",
+              "rank": 64,
+              "url": "https://celsmar.com/en/stocks/mcdonalds"
+            }
+          ]
+        },
+        {
+          "outcome": "shared_budget_exhausted",
+          "provider_status": null,
+          "sources": null,
+          "hits": []
+        },
+        {
+          "outcome": "shared_budget_exhausted",
+          "provider_status": null,
+          "sources": null,
+          "hits": []
+        }
+      ],
+      "access_gaps": [
+        {
+          "step": "official_ir_home",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt returned 401/403; whole host off limits",
+          "url": "https://corporate.mcdonalds.com/corpmcd/investors.html",
+          "http_status": null
+        },
+        {
+          "step": "search_publisher_archive",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+          "url": "https://www.nasdaq.com/market-activity/stocks/mcd/press-releases",
+          "http_status": null
+        }
+      ]
+    },
+    {
+      "task": {
+        "id": "ann-review-bac-2026-10-21",
+        "type": "ann-review",
+        "ticker": "BAC",
+        "target": "2026-10-21",
+        "start": "2026-10-21",
+        "end": "2026-10-21",
+        "prospective": false
+      },
+      "execution": {
+        "id": "ann-review-bac-2026-10-21",
+        "exit_code": 0,
+        "wall_seconds": 142.53,
+        "model": "qwen3.8-27b",
+        "ended_utc": "2026-12-10T09:35:42.186244+00:00"
+      },
+      "finished": true,
+      "elapsed_seconds": 141.57,
+      "model_config": "ready",
+      "verdicts": {
+        "needs_evidence": 1
+      },
+      "references": [
+        {
+          "reference_id": "bac-div-2026-12-04",
+          "reference_url": "https://investor.bankofamerica.com/regulatory-and-other-filings/select-sec-filings/content/0000070858-26-000548/bac-20260930.htm",
+          "found_event": false,
+          "ambiguous": false,
+          "located_source": false,
+          "read_source": false,
+          "reference_link_in_gpt_hits": false,
+          "expected_fields": {
+            "amount": "0.32",
+            "record_date": "2026-12-04",
+            "pay_date": "2026-12-24"
+          },
+          "field_result": null,
+          "matched_sources": []
+        }
+      ],
+      "nonmatched_candidate_groups": 0,
+      "gpt": [
+        {
+          "operation": "choose_next_tool",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 1188,
+          "output_tokens": 95,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen3.8-27b",
+          "returned_model": "qwen3.8-27b"
+        },
+        {
+          "operation": "find_official_disclosures",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 37176,
+          "output_tokens": 2022,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 5,
+          "requested_model": "qwen3.8-27b",
+          "returned_model": "qwen3.8-27b"
+        }
+      ],
+      "web_observations": [
+        {
+          "outcome": "search_results",
+          "provider_status": "incomplete",
+          "sources": 62,
+          "hits": [
+            {
+              "decision": "queued",
+              "normalized_url": "https://newsroom.bankofamerica.com/content/newsroom/press-releases/2026/10/bank-of-america-declares-fourth-quarter-2026-stock-dividends",
+              "rank": 1,
+              "url": "https://newsroom.bankofamerica.com/content/newsroom/press-releases/2026/10/bank-of-america-declares-fourth-quarter-2026-stock-dividends"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.prnewswire.com/news-releases/bank-of-america-declares-fourth-quarter-2026-stock-dividends-302915305.html",
+              "rank": 2,
+              "url": "https://www.prnewswire.com/news-releases/bank-of-america-declares-fourth-quarter-2026-stock-dividends-302915305.html"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://investor.bankofamerica.com/regulatory-and-other-filings/select-sec-filings/content/0000070858-26-000494/bac-20261021.htm",
+              "rank": 3,
+              "url": "https://investor.bankofamerica.com/regulatory-and-other-filings/select-sec-filings/content/0000070858-26-000494/bac-20261021.htm"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.gngresearch.com/news/briefs/bank-of-america-declares-0-32-quarterly-dividend-1f3b49/",
+              "rank": 4,
+              "url": "https://www.gngresearch.com/news/briefs/bank-of-america-declares-0-32-quarterly-dividend-1f3b49/"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.dividendmax.com/united-states/nyse/banks/bank-of-america-corp/dividends",
+              "rank": 5,
+              "url": "https://www.dividendmax.com/united-states/nyse/banks/bank-of-america-corp/dividends"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://finance.biggo.com/news/ir_BAC_20261021_fb85fdd4fe9d",
+              "rank": 6,
+              "url": "https://finance.biggo.com/news/ir_BAC_20261021_fb85fdd4fe9d"
+            },
+            {
+              "decision": "queued",
+              "normalized_url": "https://investor.bankofamerica.com/shareholder-information/dividends",
+              "rank": 7,
+              "url": "https://investor.bankofamerica.com/shareholder-information/dividends"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.webull.com/news/15788085368204288",
+              "rank": 8,
+              "url": "https://www.webull.com/news/15788085368204288"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.zacks.com/stock/research/BAC/dividend-history",
+              "rank": 9,
+              "url": "https://www.zacks.com/stock/research/BAC/dividend-history"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.prnewswire.com/news-releases/bank-of-america-increases-common-stock-dividend-14-to-0-32-per-share-302834056.html",
+              "rank": 10,
+              "url": "https://www.prnewswire.com/news-releases/bank-of-america-increases-common-stock-dividend-14-to-0-32-per-share-302834056.html"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.stocktitan.net/sec-filings/BAC/8-k-bank-of-america-corp-de-reports-material-event-c66b3184f8c2.html",
+              "rank": 11,
+              "url": "https://www.stocktitan.net/sec-filings/BAC/8-k-bank-of-america-corp-de-reports-material-event-c66b3184f8c2.html"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://finance.yahoo.com/markets/stocks/articles/bank-america-declares-fourth-quarter-201500204.html",
+              "rank": 12,
+              "url": "https://finance.yahoo.com/markets/stocks/articles/bank-america-declares-fourth-quarter-201500204.html"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://marketchameleon.com/Overview/BAC/Dividends/",
+              "rank": 13,
+              "url": "https://marketchameleon.com/Overview/BAC/Dividends/"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://investingnews.com/bank-of-america-declares-fourth-quarter-2026-stock-dividends/",
+              "rank": 14,
+              "url": "https://investingnews.com/bank-of-america-declares-fourth-quarter-2026-stock-dividends/"
+            },
+            {
+              "date_hint": "2026-10-16",
+              "decision": "outside_window_hint",
+              "normalized_url": "https://www.morningstar.com/news/pr-newswire/20261016ny74567/bank-of-america-declares-preferred-stock-dividends-payable-in-november-and-december-2026",
+              "rank": 15,
+              "url": "https://www.morningstar.com/news/pr-newswire/20261016ny74567/bank-of-america-declares-preferred-stock-dividends-payable-in-november-and-december-2026"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://finance.yahoo.com/markets/stocks/articles/bank-america-increases-common-stock-104500594.html",
+              "rank": 16,
+              "url": "https://finance.yahoo.com/markets/stocks/articles/bank-america-increases-common-stock-104500594.html"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://investor.bankofamerica.com/fixed-income/preferred-stock",
+              "rank": 17,
+              "url": "https://investor.bankofamerica.com/fixed-income/preferred-stock"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.nasdaq.com/press-release/bank-america-declares-preferred-stock-dividends-payable-november-and-december-2026",
+              "rank": 18,
+              "url": "https://www.nasdaq.com/press-release/bank-america-declares-preferred-stock-dividends-payable-november-and-december-2026"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://investingnews.com/bank-of-america-declares-preferred-stock-dividends-payable-in-october-and-november-2026/",
+              "rank": 19,
+              "url": "https://investingnews.com/bank-of-america-declares-preferred-stock-dividends-payable-in-october-and-november-2026/"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://investor.bankofamerica.com/",
+              "rank": 20,
+              "url": "https://investor.bankofamerica.com/"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://investor.bankofamerica.com/regulatory-and-other-filings/select-sec-filings?page=188",
+              "rank": 21,
+              "url": "https://investor.bankofamerica.com/regulatory-and-other-filings/select-sec-filings?page=188"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://investor.bankofamerica.com/regulatory-and-other-filings/select-sec-filings?wcmmode=disabled&page=617",
+              "rank": 22,
+              "url": "https://investor.bankofamerica.com/regulatory-and-other-filings/select-sec-filings?wcmmode=disabled&page=617"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://investor.bankofamerica.com/regulatory-and-other-filings/select-sec-filings?page=16",
+              "rank": 23,
+              "url": "https://investor.bankofamerica.com/regulatory-and-other-filings/select-sec-filings?page=16"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://investor.bankofamerica.com/regulatory-and-other-filings/current-reports/content/0001193125-21-308073/0001193125-21-308073.pdf",
+              "rank": 24,
+              "url": "https://investor.bankofamerica.com/regulatory-and-other-filings/current-reports/content/0001193125-21-308073/0001193125-21-308073.pdf"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://investor.bankofamerica.com/regulatory-and-other-filings/select-sec-filings?page=210",
+              "rank": 25,
+              "url": "https://investor.bankofamerica.com/regulatory-and-other-filings/select-sec-filings?page=210"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://investor.bankofamerica.com/regulatory-and-other-filings/select-sec-filings?wcmmode=disabled&page=151",
+              "rank": 26,
+              "url": "https://investor.bankofamerica.com/regulatory-and-other-filings/select-sec-filings?wcmmode=disabled&page=151"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://content.equisolve.net/bankofamerica/sec/0000070858-26-000364/for_pdf/exhibit991.htm",
+              "rank": 27,
+              "url": "https://content.equisolve.net/bankofamerica/sec/0000070858-26-000364/for_pdf/exhibit991.htm"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/Archives/edgar/data/798941/000119312526039401/d865801d8k.htm",
+              "rank": 28,
+              "url": "https://www.sec.gov/Archives/edgar/data/798941/000119312526039401/d865801d8k.htm"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/Archives/edgar/data/105016/000119312526434422/wso-20261021.htm",
+              "rank": 29,
+              "url": "https://www.sec.gov/Archives/edgar/data/105016/000119312526434422/wso-20261021.htm"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/Archives/edgar/data/946673/0000946673-26-000196-index.htm",
+              "rank": 30,
+              "url": "https://www.sec.gov/Archives/edgar/data/946673/0000946673-26-000196-index.htm"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/Archives/edgar/data/2141583/000110465926117853/tmq-20261021xdrsa.htm",
+              "rank": 31,
+              "url": "https://www.sec.gov/Archives/edgar/data/2141583/000110465926117853/tmq-20261021xdrsa.htm"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/Archives/edgar/data/1646188/000121390026099531/ea030498001ex2-1.htm",
+              "rank": 32,
+              "url": "https://www.sec.gov/Archives/edgar/data/1646188/000121390026099531/ea030498001ex2-1.htm"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/Archives/edgar/data/910606/000091060619000011/q119supplemental.htm",
+              "rank": 33,
+              "url": "https://www.sec.gov/Archives/edgar/data/910606/000091060619000011/q119supplemental.htm"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/Archives/edgar/data/910606/000091060619000002/q418supplemental.htm",
+              "rank": 34,
+              "url": "https://www.sec.gov/Archives/edgar/data/910606/000091060619000002/q418supplemental.htm"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/Archives/edgar/data/1784535/000178453524000053/prch-2024xars.htm",
+              "rank": 35,
+              "url": "https://www.sec.gov/Archives/edgar/data/1784535/000178453524000053/prch-2024xars.htm"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.moomoo.com/news/post/1006487732/bank-of-america-to-go-ex-dividend-on-december-4th",
+              "rank": 36,
+              "url": "https://www.moomoo.com/news/post/1006487732/bank-of-america-to-go-ex-dividend-on-december-4th"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://stockevents.app/en/stock/BAC/dividends",
+              "rank": 37,
+              "url": "https://stockevents.app/en/stock/BAC/dividends"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://stockanalysis.com/stocks/bac/dividend/",
+              "rank": 38,
+              "url": "https://stockanalysis.com/stocks/bac/dividend/"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://kalkine.ca/news/dividend-stocks/bank-of-america-nysebac-stock-ex-dividend-december-4-for-usd-032-as-a-usd-12-billion-settlement-weighs-on-the-quarter",
+              "rank": 39,
+              "url": "https://kalkine.ca/news/dividend-stocks/bank-of-america-nysebac-stock-ex-dividend-december-4-for-usd-032-as-a-usd-12-billion-settlement-weighs-on-the-quarter"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.pretickt.com/stocks/bac/dividend/",
+              "rank": 40,
+              "url": "https://www.pretickt.com/stocks/bac/dividend/"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.tradingview.com/news/tradingview:db07f9d132181:0-bank-of-america-corporation-bac-declares-0-32-q4-common-dividend/",
+              "rank": 41,
+              "url": "https://www.tradingview.com/news/tradingview:db07f9d132181:0-bank-of-america-corporation-bac-declares-0-32-q4-common-dividend/"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.stocktitan.net/news/BAC/bank-of-america-declares-fourth-quarter-2026-stock-6qokzttt2ymk.html",
+              "rank": 42,
+              "url": "https://www.stocktitan.net/news/BAC/bank-of-america-declares-fourth-quarter-2026-stock-6qokzttt2ymk.html"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/Archives/edgar/data/70858/0000070858-26-000494-index.htm",
+              "rank": 43,
+              "url": "https://www.sec.gov/Archives/edgar/data/70858/0000070858-26-000494-index.htm"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://investor.bankofamerica.com/regulatory-and-other-filings/select-sec-filings/content/0000070858-21-000063/0000070858-21-000063.pdf",
+              "rank": 44,
+              "url": "https://investor.bankofamerica.com/regulatory-and-other-filings/select-sec-filings/content/0000070858-21-000063/0000070858-21-000063.pdf"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://investor.bankofamerica.com/regulatory-and-other-filings/select-sec-filings/content/0000070858-13-000102/bac34138k.htm?wcmmode=disabled",
+              "rank": 45,
+              "url": "https://investor.bankofamerica.com/regulatory-and-other-filings/select-sec-filings/content/0000070858-13-000102/bac34138k.htm?wcmmode=disabled"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://investor.bankofamerica.com/regulatory-and-other-filings/select-sec-filings/content/0001193125-03-082113/0001193125-03-082113.pdf",
+              "rank": 46,
+              "url": "https://investor.bankofamerica.com/regulatory-and-other-filings/select-sec-filings/content/0001193125-03-082113/0001193125-03-082113.pdf"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://investor.bankofamerica.com/regulatory-and-other-filings/select-sec-filings?page=244",
+              "rank": 47,
+              "url": "https://investor.bankofamerica.com/regulatory-and-other-filings/select-sec-filings?page=244"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://investor.bankofamerica.com/regulatory-and-other-filings/select-sec-filings/content/0001193125-23-088102/d480861dex99.htm",
+              "rank": 48,
+              "url": "https://investor.bankofamerica.com/regulatory-and-other-filings/select-sec-filings/content/0001193125-23-088102/d480861dex99.htm"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://investor.bankofamerica.com/regulatory-and-other-filings/select-sec-filings?wcmmode=disabled&page=431",
+              "rank": 49,
+              "url": "https://investor.bankofamerica.com/regulatory-and-other-filings/select-sec-filings?wcmmode=disabled&page=431"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://docs.publicnow.com/DA3FB2F38B47FBF1216C89F290620CABAAE54E33",
+              "rank": 50,
+              "url": "https://docs.publicnow.com/DA3FB2F38B47FBF1216C89F290620CABAAE54E33"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/Archives/edgar/data/70858/000007085821000107/bac-20210930.htm",
+              "rank": 51,
+              "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085821000107/bac-20210930.htm"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.bankregreports.com/banks/bank-of-america-national-association-480228/sec/",
+              "rank": 52,
+              "url": "https://www.bankregreports.com/banks/bank-of-america-national-association-480228/sec/"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://money.tmx.com/quote/BAC:US/news/8967220043485815/Bank_of_America_Declares_Second_Quarter_2026_Stock_Dividends",
+              "rank": 53,
+              "url": "https://money.tmx.com/quote/BAC:US/news/8967220043485815/Bank_of_America_Declares_Second_Quarter_2026_Stock_Dividends"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://investor.bankofamerica.com/regulatory-and-other-filings/select-sec-filings?page=109",
+              "rank": 54,
+              "url": "https://investor.bankofamerica.com/regulatory-and-other-filings/select-sec-filings?page=109"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://investor.bankofamerica.com/regulatory-and-other-filings/select-sec-filings?page=544",
+              "rank": 55,
+              "url": "https://investor.bankofamerica.com/regulatory-and-other-filings/select-sec-filings?page=544"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.marketscreener.com/news/bank-of-america-declares-fourth-quarter-2026-stock-dividends-ce785cd9dd8ffe26",
+              "rank": 56,
+              "url": "https://www.marketscreener.com/news/bank-of-america-declares-fourth-quarter-2026-stock-dividends-ce785cd9dd8ffe26"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://investor.bankofamerica.com/regulatory-and-other-filings/current-reports?page=68",
+              "rank": 57,
+              "url": "https://investor.bankofamerica.com/regulatory-and-other-filings/current-reports?page=68"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://finance.yahoo.com/news/bank-america-declares-first-quarter-211500039.html",
+              "rank": 58,
+              "url": "https://finance.yahoo.com/news/bank-america-declares-first-quarter-211500039.html"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://investor.bankofamerica.com/regulatory-and-other-filings/select-sec-filings?wcmmode=disabled&page=131",
+              "rank": 59,
+              "url": "https://investor.bankofamerica.com/regulatory-and-other-filings/select-sec-filings?wcmmode=disabled&page=131"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.nasdaq.com/press-release/bank-america-declares-preferred-stock-dividends-payable-october-and-november-2026",
+              "rank": 60,
+              "url": "https://www.nasdaq.com/press-release/bank-america-declares-preferred-stock-dividends-payable-october-and-november-2026"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://investor.bankofamerica.com/regulatory-and-other-filings/select-sec-filings/content/0000070858-26-000157/bac-1231202510xkex432.htm",
+              "rank": 61,
+              "url": "https://investor.bankofamerica.com/regulatory-and-other-filings/select-sec-filings/content/0000070858-26-000157/bac-1231202510xkex432.htm"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.bp.com/en-US/investors/shareholder-and-dividend-information/dividends",
+              "rank": 62,
+              "url": "https://www.bp.com/en-US/investors/shareholder-and-dividend-information/dividends"
+            }
+          ]
+        },
+        {
+          "outcome": "shared_budget_exhausted",
+          "provider_status": null,
+          "sources": null,
+          "hits": []
+        },
+        {
+          "outcome": "shared_budget_exhausted",
+          "provider_status": null,
+          "sources": null,
+          "hits": []
+        }
+      ],
+      "access_gaps": [
+        {
+          "step": "official_ir_archive_page",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 302 same-origin location https://investor.bankofamerica.com/regulatory-and-other-filings/current-reports",
+          "url": "https://investor.bankofamerica.com/regulatory-and-other-filings/current-reports?page=1",
+          "http_status": 302
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 301 same-origin location https://newsroom.bankofamerica.com/content/newsroom/home",
+          "url": "https://newsroom.bankofamerica.com/",
+          "http_status": 301
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 301",
+          "url": "https://investor.bankofamerica.com/press-releases",
+          "http_status": 301
+        },
+        {
+          "step": "search_publisher_archive",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+          "url": "https://www.nasdaq.com/market-activity/stocks/bac/press-releases",
+          "http_status": null
+        }
+      ]
+    },
+    {
+      "task": {
+        "id": "ann-aapl-2026-11-02",
+        "type": "ann",
+        "ticker": "AAPL",
+        "target": "2026-11-02",
+        "start": "2026-11-02",
+        "end": "2026-11-02",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "AAPL",
+          "share_class": null,
+          "id": "aapl-div-2026-11-12",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-11-02",
+            "payment_date": "2026-11-16",
+            "record_date": "2026-11-12"
+          },
+          "terms": {
+            "amount_per_share": "0.27"
+          },
+          "published_at": "2026-11-02",
+          "status": "announced",
+          "url": "https://www.apple.com/ie/newsroom/2026/11/apple-reports-fourth-quarter-results/",
+          "benchmark_announcement": "2026-11-02"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-abbv-2026-09-10",
+        "type": "ann",
+        "ticker": "ABBV",
+        "target": "2026-09-10",
+        "start": "2026-09-10",
+        "end": "2026-09-10",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "ABBV",
+          "share_class": null,
+          "id": "abbv-div-2026-10-15",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-09-10",
+            "payment_date": "2026-11-16",
+            "record_date": "2026-10-15"
+          },
+          "terms": {
+            "amount_per_share": "1.73"
+          },
+          "published_at": "2026-09-10",
+          "status": "announced",
+          "url": "https://news.abbvie.com/2026-09-10-AbbVie-Declares-Quarterly-Dividend",
+          "benchmark_announcement": "2026-09-10"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-abbv-2026-10-30",
+        "type": "ann",
+        "ticker": "ABBV",
+        "target": "2026-10-30",
+        "start": "2026-10-30",
+        "end": "2026-10-30",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "ABBV",
+          "share_class": null,
+          "id": "abbv-div-2027-01-15",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-10-30",
+            "payment_date": "2027-02-16",
+            "record_date": "2027-01-15"
+          },
+          "terms": {
+            "amount_per_share": "1.82"
+          },
+          "published_at": "2026-10-30",
+          "status": "announced",
+          "url": "https://news.abbvie.com/2026-10-30-AbbVie-Reports-Third-Quarter-2026-Financial-Results",
+          "benchmark_announcement": "2026-10-30"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-aph-2026-08-06",
+        "type": "ann",
+        "ticker": "APH",
+        "target": "2026-08-06",
+        "start": "2026-08-06",
+        "end": "2026-08-06",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "APH",
+          "share_class": null,
+          "id": "aph-div-2026-09-22",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-08-06",
+            "board_approval_date": "2026-08-05",
+            "payment_date": "2026-10-14",
+            "record_date": "2026-09-22"
+          },
+          "terms": {
+            "amount_basis": "post_split",
+            "amount_per_share": "0.125",
+            "pre_split_amount_per_share": "0.25"
+          },
+          "published_at": "2026-08-06",
+          "status": "announced",
+          "url": "https://investors.amphenol.com/news-and-events/news-details/2026/Amphenol-Announces-Two-for-One-Stock-Split-and-Third-Quarter-2026-Dividend/default.aspx",
+          "benchmark_announcement": "2026-08-06"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-aph-2026-10-28",
+        "type": "ann",
+        "ticker": "APH",
+        "target": "2026-10-28",
+        "start": "2026-10-28",
+        "end": "2026-10-28",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "APH",
+          "share_class": null,
+          "id": "aph-div-2026-12-22",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-10-28",
+            "board_approval_date": "2026-10-27",
+            "payment_date": "2027-01-13",
+            "record_date": "2026-12-22"
+          },
+          "terms": {
+            "amount_per_share": "0.15"
+          },
+          "published_at": "2026-10-28",
+          "status": "announced",
+          "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926119421/aph-ex99d1.htm",
+          "benchmark_announcement": "2026-10-28"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-avgo-2026-09-02",
+        "type": "ann",
+        "ticker": "AVGO",
+        "target": "2026-09-02",
+        "start": "2026-09-02",
+        "end": "2026-09-02",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "AVGO",
+          "share_class": null,
+          "id": "avgo-div-2026-09-21",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-09-02",
+            "payment_date": "2026-09-30",
+            "record_date": "2026-09-21"
+          },
+          "terms": {
+            "amount_per_share": "0.65"
+          },
+          "published_at": "2026-09-02",
+          "status": "announced",
+          "url": "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-third-quarter-fiscal-year-2026-financial",
+          "benchmark_announcement": "2026-09-02"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-axp-2026-09-28",
+        "type": "ann",
+        "ticker": "AXP",
+        "target": "2026-09-28",
+        "start": "2026-09-28",
+        "end": "2026-09-28",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "AXP",
+          "share_class": null,
+          "id": "axp-div-2026-10-09",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-09-28",
+            "payment_date": "2026-11-10",
+            "record_date": "2026-10-09"
+          },
+          "terms": {
+            "amount_per_share": "0.95"
+          },
+          "published_at": "2026-09-28",
+          "status": "announced",
+          "url": "https://www.nasdaq.com/press-release/american-express-declares-regular-quarterly-dividend-common-shares-2026-09-28",
+          "benchmark_announcement": "2026-09-28"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-bkr-2026-10-27",
+        "type": "ann",
+        "ticker": "BKR",
+        "target": "2026-10-27",
+        "start": "2026-10-27",
+        "end": "2026-10-27",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "BKR",
+          "share_class": null,
+          "id": "bkr-div-2026-11-10",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-10-27",
+            "payment_date": "2026-11-20",
+            "record_date": "2026-11-10"
+          },
+          "terms": {
+            "amount_per_share": "0.23"
+          },
+          "published_at": "2026-10-27",
+          "status": "announced",
+          "url": "https://investors.bakerhughes.com/news/press-releases/news-details/2026/Baker-Hughes-Declares-Quarterly-Dividend-9b1492e78/default.aspx",
+          "benchmark_announcement": "2026-10-27"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-bmy-2026-09-16",
+        "type": "ann",
+        "ticker": "BMY",
+        "target": "2026-09-16",
+        "start": "2026-09-16",
+        "end": "2026-09-16",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "BMY",
+          "share_class": null,
+          "id": "bmy-div-2026-10-02",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-09-16",
+            "payment_date": "2026-11-02",
+            "record_date": "2026-10-02"
+          },
+          "terms": {
+            "amount_per_share": "0.63"
+          },
+          "published_at": "2026-09-16",
+          "status": "announced",
+          "url": "https://news.bms.com/news/details/2026/Bristol-Myers-Squibb-Announces-Dividend-b1c83a522/default.aspx",
+          "benchmark_announcement": "2026-09-16"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-ecl-2026-08-06",
+        "type": "ann",
+        "ticker": "ECL",
+        "target": "2026-08-06",
+        "start": "2026-08-06",
+        "end": "2026-08-06",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "ECL",
+          "share_class": null,
+          "id": "ecl-div-2026-09-15",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-08-06",
+            "payment_date": "2026-10-15",
+            "record_date": "2026-09-15"
+          },
+          "terms": {
+            "amount_per_share": "0.73"
+          },
+          "published_at": "2026-08-06",
+          "status": "announced",
+          "url": "https://investor.ecolab.com/news/news-details/2026/Ecolab-Declares-Cash-Dividend-5a046a154/default.aspx",
+          "benchmark_announcement": "2026-08-06"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-googl-2026-10-28",
+        "type": "ann",
+        "ticker": "GOOGL",
+        "target": "2026-10-28",
+        "start": "2026-10-28",
+        "end": "2026-10-28",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "GOOGL",
+          "share_class": null,
+          "id": "googl-div-2026-12-07",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-10-28",
+            "payment_date": "2026-12-14",
+            "record_date": "2026-12-07"
+          },
+          "terms": {
+            "amount_per_share": "0.22"
+          },
+          "published_at": "2026-10-28",
+          "status": "announced",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm",
+          "benchmark_announcement": "2026-10-28"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-hpe-2026-11-23",
+        "type": "ann",
+        "ticker": "HPE",
+        "target": "2026-11-23",
+        "start": "2026-11-23",
+        "end": "2026-11-23",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "HPE",
+          "share_class": null,
+          "id": "hpe-div-2026-12-09",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-11-23",
+            "payment_date": "2027-01-08",
+            "record_date": "2026-12-09"
+          },
+          "terms": {
+            "amount_per_share": "0.17"
+          },
+          "published_at": "2026-11-23",
+          "status": "announced",
+          "url": "https://investors.hpe.com/~/media/Files/H/HP-Enterprise-IR/documents/q4-2026/q4-2026-earnings-press-release.pdf#page=3",
+          "benchmark_announcement": "2026-11-23"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-intc-2024-08-01",
+        "type": "ann",
+        "ticker": "INTC",
+        "target": "2024-08-01",
+        "start": "2024-08-01",
+        "end": "2024-08-01",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "INTC",
+          "share_class": null,
+          "id": "intc-div-2024-08-07",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2024-08-01",
+            "payment_date": "2024-09-01",
+            "record_date": "2024-08-07"
+          },
+          "terms": {
+            "amount_per_share": "0.125"
+          },
+          "published_at": "2024-08-01",
+          "status": "announced",
+          "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086324000122/q224_earningsrelease.htm",
+          "benchmark_announcement": "2024-08-01"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-jnj-2026-10-13",
+        "type": "ann",
+        "ticker": "JNJ",
+        "target": "2026-10-13",
+        "start": "2026-10-13",
+        "end": "2026-10-13",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "JNJ",
+          "share_class": null,
+          "id": "jnj-div-2026-11-24",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-10-13",
+            "ex_date": "2026-11-24",
+            "payment_date": "2026-12-08",
+            "record_date": "2026-11-24"
+          },
+          "terms": {
+            "amount_per_share": "1.34"
+          },
+          "published_at": "2026-10-13",
+          "status": "announced",
+          "url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-announces-quarterly-dividend-for-fourth-quarter-2026",
+          "benchmark_announcement": "2026-10-13"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-low-2026-08-28",
+        "type": "ann",
+        "ticker": "LOW",
+        "target": "2026-08-28",
+        "start": "2026-08-28",
+        "end": "2026-08-28",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "LOW",
+          "share_class": null,
+          "id": "low-div-2026-10-21",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-08-28",
+            "payment_date": "2026-11-04",
+            "record_date": "2026-10-21"
+          },
+          "terms": {
+            "amount_per_share": "1.25"
+          },
+          "published_at": "2026-08-28",
+          "status": "announced",
+          "url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-declares-cash-dividend-08-28-26",
+          "benchmark_announcement": "2026-08-28"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-low-2026-11-13",
+        "type": "ann",
+        "ticker": "LOW",
+        "target": "2026-11-13",
+        "start": "2026-11-13",
+        "end": "2026-11-13",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "LOW",
+          "share_class": null,
+          "id": "low-div-2027-01-20",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-11-13",
+            "payment_date": "2027-02-03",
+            "record_date": "2027-01-20"
+          },
+          "terms": {
+            "amount_per_share": "1.25"
+          },
+          "published_at": "2026-11-13",
+          "status": "announced",
+          "url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-declares-cash-dividend",
+          "benchmark_announcement": "2026-11-13"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-ma-2026-12-01",
+        "type": "ann",
+        "ticker": "MA",
+        "target": "2026-12-01",
+        "start": "2026-12-01",
+        "end": "2026-12-01",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "MA",
+          "share_class": null,
+          "id": "ma-div-finai-2026-12-01",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-12-01",
+            "payment_date": "2027-02-09",
+            "record_date": "2027-01-08"
+          },
+          "terms": {
+            "amount_per_share": "1.00"
+          },
+          "published_at": "2026-12-01",
+          "status": "announced",
+          "url": "https://investor.mastercard.com/investor-news/investor-news-details/2026/Mastercard-Board-of-Directors-Announces-Quarterly-Dividend-and-16-Billion-Share-Repurchase-Program/default.aspx",
+          "benchmark_announcement": "2026-12-01"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-mar-2026-11-05",
+        "type": "ann",
+        "ticker": "MAR",
+        "target": "2026-11-05",
+        "start": "2026-11-05",
+        "end": "2026-11-05",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "MAR",
+          "share_class": null,
+          "id": "mar-div-2026-11-19",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-11-05",
+            "payment_date": "2026-12-31",
+            "record_date": "2026-11-19"
+          },
+          "terms": {
+            "amount_per_share": "0.73"
+          },
+          "published_at": "2026-11-05",
+          "status": "announced",
+          "url": "https://marriott.gcs-web.com/news-releases/news-release-details/marriott-international-declares-quarterly-cash-dividend-17",
+          "benchmark_announcement": "2026-11-05"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-meta-2026-09-10",
+        "type": "ann",
+        "ticker": "META",
+        "target": "2026-09-10",
+        "start": "2026-09-10",
+        "end": "2026-09-10",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "META",
+          "share_class": null,
+          "id": "meta-div-2026-09-21",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-09-10",
+            "payment_date": "2026-09-28",
+            "record_date": "2026-09-21"
+          },
+          "terms": {
+            "amount_per_share": "0.525"
+          },
+          "published_at": "2026-09-10",
+          "status": "announced",
+          "url": "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Announces-Quarterly-Cash-Dividend-bf2dec2b8/default.aspx",
+          "benchmark_announcement": "2026-09-10"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-mmm-2026-11-03",
+        "type": "ann",
+        "ticker": "MMM",
+        "target": "2026-11-03",
+        "start": "2026-11-03",
+        "end": "2026-11-03",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "MMM",
+          "share_class": null,
+          "id": "mmm-div-2026-11-13",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-11-03",
+            "payment_date": "2026-12-11",
+            "record_date": "2026-11-13"
+          },
+          "terms": {
+            "amount_per_share": "0.78"
+          },
+          "published_at": "2026-11-03",
+          "status": "announced",
+          "url": "https://investors.3m.com/news-events/press-releases/detail/1948/3m-board-approves-new-6-billion-share-repurchase",
+          "benchmark_announcement": "2026-11-03"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-ms-2026-10-14",
+        "type": "ann",
+        "ticker": "MS",
+        "target": "2026-10-14",
+        "start": "2026-10-14",
+        "end": "2026-10-14",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "MS",
+          "share_class": null,
+          "id": "ms-div-2026-10-30",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-10-14",
+            "payment_date": "2026-11-13",
+            "record_date": "2026-10-30"
+          },
+          "terms": {
+            "amount_per_share": "1.15"
+          },
+          "published_at": "2026-10-14",
+          "status": "announced",
+          "url": "https://www.morganstanley.com/about-us-ir/shareholder/3q2026.pdf",
+          "benchmark_announcement": "2026-10-14"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-msft-2026-12-02",
+        "type": "ann",
+        "ticker": "MSFT",
+        "target": "2026-12-02",
+        "start": "2026-12-02",
+        "end": "2026-12-02",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "MSFT",
+          "share_class": null,
+          "id": "msft-div-finai-2026-12-02",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-12-02",
+            "payment_date": "2027-03-11",
+            "record_date": "2027-02-18"
+          },
+          "terms": {
+            "amount_per_share": "0.98"
+          },
+          "published_at": "2026-12-02",
+          "status": "announced",
+          "url": "https://news.microsoft.com/source/2026/12/02/microsoft-announces-quarterly-dividend-30/",
+          "benchmark_announcement": "2026-12-02"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-mu-2026-09-30",
+        "type": "ann",
+        "ticker": "MU",
+        "target": "2026-09-30",
+        "start": "2026-09-30",
+        "end": "2026-09-30",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "MU",
+          "share_class": null,
+          "id": "mu-div-2026-10-14",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-09-30",
+            "payment_date": "2026-10-29",
+            "record_date": "2026-10-14"
+          },
+          "terms": {
+            "amount_per_share": "0.15"
+          },
+          "published_at": "2026-09-30",
+          "status": "announced",
+          "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm",
+          "benchmark_announcement": "2026-09-30"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-nee-2026-10-22",
+        "type": "ann",
+        "ticker": "NEE",
+        "target": "2026-10-22",
+        "start": "2026-10-22",
+        "end": "2026-10-22",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "NEE",
+          "share_class": null,
+          "id": "nee-div-2026-11-27",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-10-22",
+            "payment_date": "2026-12-15",
+            "record_date": "2026-11-27"
+          },
+          "terms": {
+            "amount_per_share": "0.6232"
+          },
+          "published_at": "2026-10-22",
+          "status": "announced",
+          "url": "https://newsroom.nexteraenergy.com/2026-10-22-NextEra-Energy-board-declares-quarterly-dividend",
+          "benchmark_announcement": "2026-10-22"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-nvda-2026-11-17",
+        "type": "ann",
+        "ticker": "NVDA",
+        "target": "2026-11-17",
+        "start": "2026-11-17",
+        "end": "2026-11-17",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "NVDA",
+          "share_class": null,
+          "id": "nvda-div-finai-2026-11-17",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-11-17",
+            "payment_date": "2026-12-23",
+            "record_date": "2026-12-02"
+          },
+          "terms": {
+            "amount_per_share": "0.25"
+          },
+          "published_at": "2026-11-17",
+          "status": "announced",
+          "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027",
+          "benchmark_announcement": "2026-11-17"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-schw-2026-10-22",
+        "type": "ann",
+        "ticker": "SCHW",
+        "target": "2026-10-22",
+        "start": "2026-10-22",
+        "end": "2026-10-22",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "SCHW",
+          "share_class": null,
+          "id": "schw-div-2026-11-13",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-10-22",
+            "payment_date": "2026-11-27",
+            "record_date": "2026-11-13"
+          },
+          "terms": {
+            "amount_per_share": "0.32"
+          },
+          "published_at": "2026-10-22",
+          "status": "announced",
+          "url": "https://pressroom.aboutschwab.com/news-details/2026/Schwab-Declares-Quarterly-Common-Stock-Dividend-and-Declares-Preferred-Stock-Dividends-17329222a/default.aspx",
+          "benchmark_announcement": "2026-10-22"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-syk-2026-08-05",
+        "type": "ann",
+        "ticker": "SYK",
+        "target": "2026-08-05",
+        "start": "2026-08-05",
+        "end": "2026-08-05",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "SYK",
+          "share_class": null,
+          "id": "syk-div-2026-09-30",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-08-05",
+            "payment_date": "2026-10-30",
+            "record_date": "2026-09-30"
+          },
+          "terms": {
+            "amount_per_share": "0.88"
+          },
+          "published_at": "2026-08-05",
+          "status": "announced",
+          "url": "https://investors.stryker.com/press-releases/news-details/2026/Stryker-declares-an-0-88-per-share-quarterly-dividend-cabaf911d/default.aspx",
+          "benchmark_announcement": "2026-08-05"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-unh-2026-11-04",
+        "type": "ann",
+        "ticker": "UNH",
+        "target": "2026-11-04",
+        "start": "2026-11-04",
+        "end": "2026-11-04",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "UNH",
+          "share_class": null,
+          "id": "unh-div-2026-12-07",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-11-04",
+            "payment_date": "2026-12-15",
+            "record_date": "2026-12-07"
+          },
+          "terms": {
+            "amount_per_share": "2.32"
+          },
+          "published_at": "2026-11-04",
+          "status": "announced",
+          "url": "https://www.unitedhealthgroup.com/newsroom/2026/2026-11-04-uhg-authorizes-payment-quarterly-dividend.html",
+          "benchmark_announcement": "2026-11-04"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-uri-2026-10-21",
+        "type": "ann",
+        "ticker": "URI",
+        "target": "2026-10-21",
+        "start": "2026-10-21",
+        "end": "2026-10-21",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "URI",
+          "share_class": null,
+          "id": "uri-div-2026-11-11",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-10-21",
+            "payment_date": "2026-11-25",
+            "record_date": "2026-11-11"
+          },
+          "terms": {
+            "amount_per_share": "1.97"
+          },
+          "published_at": "2026-10-21",
+          "status": "announced",
+          "url": "https://investors.unitedrentals.com/press-releases/press-releases-details/2026/United-Rentals-Declares-Quarterly-Cash-Dividend-e700772a0/default.aspx",
+          "benchmark_announcement": "2026-10-21"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-usb-2026-09-08",
+        "type": "ann",
+        "ticker": "USB",
+        "target": "2026-09-08",
+        "start": "2026-09-08",
+        "end": "2026-09-08",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "USB",
+          "share_class": null,
+          "id": "usb-div-2026-09-30",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-09-08",
+            "payment_date": "2026-10-15",
+            "record_date": "2026-09-30"
+          },
+          "terms": {
+            "amount_per_share": "0.54"
+          },
+          "published_at": "2026-09-08",
+          "status": "announced",
+          "url": "https://ir.usbank.com/news-events/news/news-details/2026/U-S--Bancorp-Announces-Quarterly-Dividends-d0de6f7ae/default.aspx",
+          "benchmark_announcement": "2026-09-08"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-vtr-2026-09-14",
+        "type": "ann",
+        "ticker": "VTR",
+        "target": "2026-09-14",
+        "start": "2026-09-14",
+        "end": "2026-09-14",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "VTR",
+          "share_class": null,
+          "id": "vtr-div-2026-09-30",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-09-14",
+            "payment_date": "2026-10-15",
+            "record_date": "2026-09-30"
+          },
+          "terms": {
+            "amount_per_share": "0.52"
+          },
+          "published_at": "2026-09-14",
+          "status": "announced",
+          "url": "https://ir.ventasreit.com/news/news-details/2026/Ventas-Declares-Quarterly-Dividend-of-0-52-Per-Common-Share-05dbf5033/default.aspx",
+          "benchmark_announcement": "2026-09-14"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-wdc-2026-10-22",
+        "type": "ann",
+        "ticker": "WDC",
+        "target": "2026-10-22",
+        "start": "2026-10-22",
+        "end": "2026-10-22",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "WDC",
+          "share_class": null,
+          "id": "wdc-div-2026-12-04",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-10-21",
+            "payment_date": "2026-12-17",
+            "record_date": "2026-12-04"
+          },
+          "terms": {
+            "amount_per_share": "0.175"
+          },
+          "published_at": "2026-10-23",
+          "status": "announced",
+          "url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026066933/wdc-20261002.htm",
+          "date_note": "Disclosure date corrected from the prior repo-local A investigation.",
+          "benchmark_announcement": "2026-10-22"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-wfc-2026-10-27",
+        "type": "ann",
+        "ticker": "WFC",
+        "target": "2026-10-27",
+        "start": "2026-10-27",
+        "end": "2026-10-27",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "WFC",
+          "share_class": null,
+          "id": "wfc-div-2026-11-06",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-10-27",
+            "payment_date": "2026-12-01",
+            "record_date": "2026-11-06"
+          },
+          "terms": {
+            "amount_per_share": "0.50"
+          },
+          "published_at": "2026-10-27",
+          "status": "announced",
+          "url": "https://newsroom.wf.com/news-releases/news-details/2026/Wells-Fargo--Company-Announces-Common-Stock-Dividend-0b1bbf11b/default.aspx",
+          "benchmark_announcement": "2026-10-27"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-xom-2026-10-30",
+        "type": "ann",
+        "ticker": "XOM",
+        "target": "2026-10-30",
+        "start": "2026-10-30",
+        "end": "2026-10-30",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "XOM",
+          "share_class": null,
+          "id": "xom-div-2026-11-16",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-10-30",
+            "payment_date": "2026-12-10",
+            "record_date": "2026-11-16"
+          },
+          "terms": {
+            "amount_per_share": "1.07"
+          },
+          "published_at": "2026-10-30",
+          "status": "announced",
+          "url": "https://www.sec.gov/Archives/edgar/data/2115436/000211543626000018/livef8k3q26991.htm",
+          "benchmark_announcement": "2026-10-30"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-yum-2026-11-13",
+        "type": "ann",
+        "ticker": "YUM",
+        "target": "2026-11-13",
+        "start": "2026-11-13",
+        "end": "2026-11-13",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "YUM",
+          "share_class": null,
+          "id": "yum-div-2026-11-27",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-11-13",
+            "payment_date": "2026-12-11",
+            "record_date": "2026-11-27"
+          },
+          "terms": {
+            "amount_per_share": "0.75"
+          },
+          "published_at": "2026-11-13",
+          "status": "announced",
+          "url": "https://investors.yum.com/news-events/financial-releases/news-details/2026/Yum-Brands-Inc--Declares-Quarterly-Dividend-of-0-75-Per-Share-0bee54233/default.aspx",
+          "benchmark_announcement": "2026-11-13"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-review-yumc-2026-11-03",
+        "type": "ann-review",
+        "ticker": "YUMC",
+        "target": "2026-11-03",
+        "start": "2026-11-03",
+        "end": "2026-11-03",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "YUMC",
+          "share_class": null,
+          "id": "yumc-div-2026-12-01",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-11-03",
+            "payment_date": "2026-12-22",
+            "record_date": "2026-12-01"
+          },
+          "terms": {
+            "amount_per_share": "0.29"
+          },
+          "published_at": "2026-11-05",
+          "status": "announced",
+          "url": "https://yumchinaholdingsinc.gcs-web.com/static-files/73f7551f-2a0d-436e-bc8a-6ca630d022bb#page=28",
+          "benchmark_announcement": "2026-11-03"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    }
+  ]
+}

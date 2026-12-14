@@ -1,0 +1,141 @@
+{
+  "candidate_queue_sha256": "0df8b04369aff956a4a7eadac091e4bd091dbbe8de8894a39717a116ad3bbf3f",
+  "case_build_elapsed_ms": {
+    "MMM": 8
+  },
+  "case_results_sha256": "8a7bc49a5e82a79461f239d4690a954fb3f74b8f3d0cff3b895325885c9a5ed9",
+  "protocol_sha256": "0392d6538ac16d795b92e54d6d57c20efb97d236c19d968ecabf9d3b2095de6e",
+  "research_sha256": "529f0781a5f635a397a59873ab75ec2dcfa077ea8180da5ec80d3941957eb82e",
+  "review_queue_sha256": "a245de794ca6f9f03f02775a7b6e56a13d525f529a792a5f83c97e315c9a07dd",
+  "rows": [
+    {
+      "candidates": [
+        {
+          "accession": null,
+          "competing_components": [],
+          "doc_id": "84990e19b54ec186",
+          "event_flags": [],
+          "event_type_hint": "CASH_DISTRIBUTION",
+          "fetched_at": "2026-12-09T17:43:30+00:00",
+          "field_suggestions": [
+            {
+              "extractor": "amount_per_share_v1",
+              "field": "distribution_amount",
+              "quote": "The board also declared a dividend on the company's common stock of $0.78 per share for the fourth quarter of 2026",
+              "span": [
+                2253,
+                2310
+              ],
+              "value": "0.78"
+            },
+            {
+              "extractor": "currency_symbol_derived_v1",
+              "field": "currency",
+              "quote": "The board also declared a dividend on the company's common stock of $0.78 per share for the fourth quarter of 2026",
+              "span": [
+                2253,
+                2310
+              ],
+              "value": "USD"
+            },
+            {
+              "extractor": "pay_payable_v1",
+              "field": "pay_date",
+              "quote": "The dividend is payable Dec. 11, 2026, to shareholders of record at the close of business on Nov",
+              "span": [
+                2359,
+                2380
+              ],
+              "value": "2026-12-11"
+            },
+            {
+              "extractor": "record_holders_v1",
+              "field": "record_date",
+              "quote": "11, 2026, to shareholders of record at the close of business on Nov. 13, 2026",
+              "span": [
+                2385,
+                2449
+              ],
+              "value": "2026-11-13"
+            },
+            {
+              "extractor": "publication_date_v1",
+              "field": "announcement_date",
+              "quote": "",
+              "span": [],
+              "value": "2026-11-03"
+            }
+          ],
+          "publication_date": "2026-11-03",
+          "sha256": "d38f0ae419ecfca96a60c1e3b3eb4ebc46fd6a88e508f7f954753a3b59507db7",
+          "source_type": "ISSUER",
+          "status": "needs_event_review",
+          "url": "https://investors.3m.com/news-events/press-releases/detail/1948/3m-board-approves-new-6-billion-share-repurchase"
+        }
+      ],
+      "evidence_log_sha256": "7c01b1c183d75a889848060ffc3069ff7e7e5840a9e4759c46862c07bdce2929",
+      "review_leads": [],
+      "ticker": "MMM"
+    }
+  ],
+  "source_access_sha256": "124c9e5cf4d348bf97df49f71231aa90d1aeb62929bf08e96aef7fde9aab7c5e",
+  "summary": {
+    "attributed_release_leads": 0,
+    "batch_outcomes": {
+      "candidate_found": 1
+    },
+    "candidates": 1,
+    "case_states": {
+      "human_review_required": 1
+    },
+    "context_calls": 0,
+    "continuation": {
+      "ready": 1
+    },
+    "document_model_calls": 1,
+    "initial_candidates": 1,
+    "issuer_status": {
+      "examined": 1
+    },
+    "model_configuration": "ready",
+    "model_selected_actions": 1,
+    "navigation_and_read_actions": {
+      "navigate": 27,
+      "read": 33
+    },
+    "new_candidate_documents": 0,
+    "planner_calls": 1,
+    "planner_calls_cap": 3,
+    "real_model_calls": 3,
+    "research_actions": 60,
+    "research_policy": "agent",
+    "reserved_document_calls": 3,
+    "review_leads": 0,
+    "review_queue": {
+      "human_review": 2
+    },
+    "shared_model_usage": [
+      {
+        "calls": 3,
+        "state": "done",
+        "tokens": 2402
+      }
+    ],
+    "tickers": 1,
+    "tickers_with_candidates": 1,
+    "wall_seconds": 116.07,
+    "work_slice": {
+      "elapsed_ms": 2089,
+      "jobs_completed": {
+        "discovery": 1,
+        "document": 1,
+        "model": 1
+      },
+      "parse_cache": {
+        "hits": 0,
+        "misses": 1
+      },
+      "stop_reason": "idle"
+    }
+  }
+}

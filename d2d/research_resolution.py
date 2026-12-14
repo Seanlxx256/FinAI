@@ -10,7 +10,8 @@ import sqlite3
 import time
 from .ai.usage import scope
 from .ai.schema import _check_amount,_check_date
-from .textutil import date_window
+from .extract import DATE_FRAG
+from .textutil import date_window, parse_date
 from .batch_audit import digest
 from .content.parse import parse_document
 from .disclosure_evidence import common_classes, currency_codes, verified_listing
@@ -56,7 +57,31 @@ def valid_span(text,quote,span):
 def passages(text,candidate):
     spans=[x['span'] for x in candidate.get('field_suggestions',[]) if x['field']=='distribution_amount'
            and valid_span(text,x.get('quote'),x.get('span'))]
-    if not spans:spans=[(m.start(),m.end()) for m in re.finditer(r'\b(?:dividends?|distributions?|cash payout|return of capital)\b',text,re.I)][:8]
+    if not spans:
+        # Do not use the first dividend words on a long page: on SEC exhibits and
+        # issuer templates those are navigation, not the declaration. Score every
+        # occurrence by nearby per-share/date/record language and keep the best
+        # non-overlapping windows. This is still a retrieval heuristic; the model
+        # must quote and the normal grounding checks still decide what is usable.
+        matches=list(re.finditer(r'\b(?:dividends?|distributions?|cash payout|return of capital)\b',text,re.I))
+        scored=[]
+        for m in matches:
+            window=text[max(0,m.start()-260):min(len(text),m.end()+420)]
+            score=0
+            if re.search(r'\b(?:per\s+(?:common\s+|ordinary\s+)?share|per\s+share)\b',window,re.I):score+=6
+            if re.search(r'\b(?:shareholders?|stockholders?|holders)\s+of\s+record\b',window,re.I):score+=4
+            if re.search(r'\b(?:payable|payment\s+date|pay\s+date)\b',window,re.I):score+=3
+            if re.search(r'(?:US\$|USD|C\$|CAD|\$)\s*\d+(?:\.\d+)?',window):score+=3
+            if date_window(window):score+=2
+            if score:
+                scored.append((score,m.start()))
+        chosen=[]
+        for _score,start in sorted(scored,key=lambda x:(-x[0],x[1])):
+            lo,hi=max(0,start-450),min(len(text),start+480)
+            if any(not (hi<=a or lo>=b) for a,b in chosen):continue
+            chosen.append((lo,hi))
+            if len(chosen)>=3:break
+        spans=chosen or [(m.start(),m.end()) for m in matches[:8]]
     blocks=[]
     for lo,hi in sorted(spans):
         lo,hi=max(0,lo-450),min(len(text),hi+480)
@@ -161,7 +186,18 @@ def semantic_check(model,ticker,case,candidate,text):
 def grounded_rows(events,text):
     found=[]
     for e in events:
-        fields={k:v for k,v in e.get('field_evidence',{}).items() if valid_span(text,v.get('quote'),v.get('span'))}
+        fields={}
+        for name, value in e.get('field_evidence',{}).items():
+            quote, span = value.get('quote'), value.get('span')
+            if valid_span(text, quote, span):
+                fields[name]=value
+                continue
+            # A merged/derived paragraph can carry a correct quote with an
+            # offset from another paragraph. If the quote is unique in the
+            # document, re-anchor it instead of discarding the field.
+            if isinstance(quote,str) and quote.strip() and text.count(quote)==1:
+                pos=text.find(quote)
+                fields[name]={**value,'span':[pos,pos+len(quote)]}
         result=dict(component=e.get('component','unknown'),source=e.get('source',{}),fields=fields,
              issues=sorted(set(e.get('grounding_rejections',[]))|set(e.get('field_errors',{}).values())|
                     ({'unanchored_field'} if len(fields)!=len(e.get('field_evidence',{})) else set())))
@@ -177,6 +213,156 @@ def grounded_rows(events,text):
             result['class_scope']=security
         found.append(result)
     return found
+_PAY_DATE_RX = re.compile(rf'\bpayable\s+(?P<d>{DATE_FRAG})(?!\d)', re.I)
+_RECORD_DATE_RX = re.compile(
+    rf'\b(?:shareholders?|stockholders?)\s+of\s+record\s+(?:at\s+the\s+close\s+of\s+business\s+)?'
+    rf'on\s+(?P<d>{DATE_FRAG})(?!\d)', re.I)
+
+
+def _proposal_date(proposal, text, name):
+    """Recover a date role from the same official quote the model used.
+
+    The context reviewer is allowed to omit a term. The quote often still
+    contains the role-bearing phrase, so use it only when its absolute span is
+    exact. This is deterministic extraction, not a model-supplied fact.
+    """
+    quote = proposal.get('quote')
+    span = proposal.get('span')
+    if not isinstance(quote, str) or not valid_span(text, quote, span):
+        return None
+    pattern = _PAY_DATE_RX if name == 'pay_date' else _RECORD_DATE_RX
+    match = pattern.search(quote)
+    if not match:
+        return None
+    day = parse_date(match.group('d'))
+    if not day:
+        return None
+    lo = span[0] + match.start()
+    hi = span[0] + match.end()
+    phrase = text[lo:hi]
+    if phrase != match.group(0):
+        return None
+    return {'value': day.isoformat(), 'quote': phrase, 'span': [lo, hi],
+            'source': {'paragraph_id': 'context_quote_date'}}
+
+
+_INSTALLMENT_RX = re.compile(
+    rf'dividend of \$(?P<total>\d+(?:\.\d+)?)\s+per\s+share.*?'
+    rf'two\s+installments? of \$(?P<amount>\d+(?:\.\d+)?)\s+per\s+share.*?'
+    rf'on\s+(?P<pay1>{DATE_FRAG})\s*\(record date\s+(?P<rec1>{DATE_FRAG})\).*?'
+    rf'and\s+on\s+(?P<pay2>{DATE_FRAG})\s*\(record date\s+(?P<rec2>{DATE_FRAG})\)',
+    re.I | re.S)
+
+
+def context_proposal_events(proposal, text):
+    """Return one or more grounded events, including two-installment declarations."""
+    if not isinstance(proposal, dict) or proposal.get('kind') != 'current':
+        return []
+    quote, span = proposal.get('quote'), proposal.get('span')
+    if not isinstance(quote, str) or not valid_span(text, quote, span):
+        return []
+    match = _INSTALLMENT_RX.search(quote)
+    if match:
+        events = []
+        for index, (pay_name, rec_name) in enumerate(
+                (('pay1', 'rec1'), ('pay2', 'rec2')), 1):
+            evidence = {}
+            for name, group, label in (
+                    ('amount', 'amount', 'installment amount'),
+                    ('record_date', rec_name, 'record date'),
+                    ('pay_date', pay_name, 'payment date')):
+                lo = span[0] + match.start(group)
+                hi = span[0] + match.end(group)
+                phrase = text[lo:hi]
+                if name == 'amount':
+                    phrase = '$' + match.group(group) + ' per share'
+                    lo = span[0] + match.start(group) - 1
+                    hi = lo + len(phrase)
+                elif name == 'record_date':
+                    phrase = 'record date ' + match.group(group)
+                    lo = span[0] + match.start(group) - len('record date ')
+                    hi = lo + len(phrase)
+                if not valid_span(text, phrase, [lo, hi]):
+                    continue
+                evidence[name] = {
+                    'value': (match.group(group) if name == 'amount'
+                              else parse_date(match.group(group)).isoformat()),
+                    'quote': phrase, 'span': [lo, hi],
+                    'source': {'paragraph_id': f'context_installment_{index}'}}
+            if len(evidence) == 3:
+                rows = grounded_rows([{
+                    'component': 'regular',
+                    'source': {'paragraph_id': f'context_installment_{index}'},
+                    'field_evidence': evidence,
+                }], text)
+                if rows and rows[0]['fields'] and not rows[0]['issues']:
+                    events.append(rows[0])
+        if len(events) == 2:
+            return events
+    event = context_proposal_event(proposal, text)
+    return [event] if event else []
+
+
+def _proposal_amount(proposal, text):
+    """Recover an amount that the context model omitted, from its exact quote."""
+    quote, span = proposal.get('quote'), proposal.get('span')
+    if not isinstance(quote, str) or not valid_span(text, quote, span):
+        return None
+    from .ai.dividend_terms import scan_rates
+    rates, _count, errors = scan_rates(quote)
+    if errors or len(rates) != 1:
+        return None
+    rate = rates[0]
+    phrase = rate.group(0)
+    lo = span[0] + rate.start()
+    hi = span[0] + rate.end()
+    if not valid_span(text, phrase, [lo, hi]):
+        return None
+    return {'value': str(rate['amt']), 'quote': phrase, 'span': [lo, hi],
+            'source': {'paragraph_id': 'context_quote_amount'}}
+
+
+def context_proposal_event(proposal, text):
+    """Turn a grounded current-event context proposal into a candidate event.
+
+    The context reviewer already quotes an amount and dates from the pinned
+    document, but build_cases previously kept it only as a diagnostic flag.
+    This promotes it through the same span checks; it remains a research
+    candidate and never sets a business verdict.
+    """
+    if not isinstance(proposal, dict) or proposal.get('kind') != 'current':
+        return None
+    terms = dict(proposal.get('proposed_terms') or {})
+    if 'amount' not in terms:
+        amount = _proposal_amount(proposal, text)
+        if amount:
+            terms['amount'] = amount
+    if 'amount' not in terms:
+        return None
+    evidence = {}
+    for name, detail in terms.items():
+        if name not in ('amount', 'record_date', 'pay_date'):
+            continue
+        if not isinstance(detail, dict):
+            continue
+        quote, span = detail.get('quote'), detail.get('span')
+        if not valid_span(text, quote, span):
+            continue
+        evidence[name] = {'value': detail.get('value'), 'quote': quote, 'span': list(span),
+                          'source': {'paragraph_id': 'context_proposal'}}
+    for name in ('record_date', 'pay_date'):
+        if name not in evidence and (date_evidence := _proposal_date(proposal, text, name)):
+            evidence[name] = date_evidence
+    if len(evidence) < 2:
+        return None
+    rows = grounded_rows([{
+        'component': 'regular',
+        'source': {'paragraph_id': 'context_proposal'},
+        'field_evidence': evidence,
+    }], text)
+    return rows[0] if rows and rows[0]['fields'] and not rows[0]['issues'] else None
+
+
 def _values(r):return {k:v['value'] for k,v in r['fields'].items()}
 def _sig(r):return _json(r.get('source',{}))
 def term_equal(name,left,right):
@@ -386,6 +572,13 @@ def build_cases(rows,research,cache,window,*,model=None,timings=None):
                     issues.add('unanchored_discovery_proposal')
             reply=m.get('result') or {}
             ai=grounded_rows(reply.get('events',[]),text) if reply.get('schema_ok') else []
+            for context_event in context_proposal_events(proposal, text):
+                # Do not add the same event twice when the batch model already
+                # emitted it. Compare the grounded values, not the page text.
+                signature = tuple((name, str(value)) for name, value in sorted(_values(context_event).items()))
+                if not any(signature == tuple((name, str(value)) for name, value in sorted(_values(event).items()))
+                           for event in ai):
+                    ai.append(context_event)
             published=c['publication_date']
             if row.get('listing_source') and any('class_scope' in event for event in rule+ai):
                 if published not in listings:
@@ -431,6 +624,15 @@ def build_cases(rows,research,cache,window,*,model=None,timings=None):
                                 issues.add('rule_model_conflict')
                 elif risk.get('called') or risk.get('reason') not in ('no_model','no_context'):
                     issues.add('context_review_incomplete')
+                # The context reviewer is also a grounded extractor. If it
+                # identified a current event but the batch extractor produced
+                # only a partial one, keep the fully quoted event as a research
+                # candidate. The same span checks apply; no verdict is set.
+                for context_event in context_proposal_events(risk, text):
+                    signature = tuple((name, str(value)) for name, value in sorted(_values(context_event).items()))
+                    if not any(signature == tuple((name, str(value)) for name, value in sorted(_values(event).items()))
+                               for event in ai):
+                        ai.append(context_event)
             if (required and not rule and not result.get('unresolved_rules_by_publication_date',{}).get(published) and
                     not any(f['field']=='distribution_amount' for f in c.get('field_suggestions',[])) and
                     reply.get('schema_ok') is True and not reply.get('errors') and
@@ -443,6 +645,30 @@ def build_cases(rows,research,cache,window,*,model=None,timings=None):
                               context_assessment=risk,issues=sorted(issues),
                               document_review=dict(status=review_status,route=result.get('model_route'),
                                                    receipt_id=reply.get('usage_event_id'))))
+        # A publisher page can already carry a complete attributed release
+        # (issuer name + field evidence), but it used to remain only a lead.
+        # Promote its grounded fields to a candidate document; all normal
+        # evidence checks still apply.
+        seen_docs = {(item['url'], item['sha256']) for item in items}
+        for lead in row.get('attributed_release_leads',[]):
+            url, sha = lead.get('url'), lead.get('sha256')
+            if not url or not sha or (url, sha) in seen_docs:
+                continue
+            try:
+                text = pinned_text(cache, url, sha)
+            except (OSError, ValueError, KeyError, TypeError):
+                continue
+            events = grounded_rows(lead.get('events', []), text)
+            if not events or not any(event['fields'] for event in events):
+                continue
+            items.append(dict(
+                url=url, sha256=sha, publication_date=lead.get('publication_date'),
+                rule_events=[], model_events=events,
+                context_assessment=None,
+                issues=[],
+                document_review=dict(status='completed_attributed', route='attributed_release',
+                                     receipt_id=None)))
+            seen_docs.add((url, sha))
         add_component_evidence(items)
         add_currency_evidence(items)
         attach_dividend_registries(items,row.get('dividend_registries',[]),cache)

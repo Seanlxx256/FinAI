@@ -1,0 +1,140 @@
+{
+  "candidate_queue_sha256": "38dec9fee246982b30ec1c346f175140d1e9c13e7fdb2005ce0305f58ba9d91c",
+  "case_build_elapsed_ms": {
+    "ABBV": 9
+  },
+  "case_results_sha256": "0080dcb5bf5807c14c50781d71d585950a7fe459ec1ad4fb72ed6f14babcd7a3",
+  "protocol_sha256": "cfcd6be88bb87ad1205d6b2bd85868ede402bcc757cbf5160749d76017d561b6",
+  "research_sha256": "5ea76c9b944e186f84cf24f2e8caba5fdf28c859952d3cf96249bb467e777552",
+  "review_queue_sha256": "6b7c5aaff226b7b19194ad6a8bef6bcd131408b489d3fe729ead44fd28943969",
+  "rows": [
+    {
+      "candidates": [
+        {
+          "accession": null,
+          "competing_components": [],
+          "doc_id": "4ce6ec7d384fb277",
+          "event_flags": [],
+          "event_type_hint": "CASH_DISTRIBUTION",
+          "fetched_at": "2026-12-11T07:50:44+00:00",
+          "field_suggestions": [
+            {
+              "extractor": "amount_per_share_v1",
+              "field": "distribution_amount",
+              "quote": "(NYSE: ABBV ) today declared a quarterly cash dividend of $1.73 per share",
+              "span": [
+                534,
+                561
+              ],
+              "value": "1.73"
+            },
+            {
+              "extractor": "currency_symbol_derived_v1",
+              "field": "currency",
+              "quote": "(NYSE: ABBV ) today declared a quarterly cash dividend of $1.73 per share",
+              "span": [
+                534,
+                561
+              ],
+              "value": "USD"
+            },
+            {
+              "extractor": "pay_payable_v1",
+              "field": "pay_date",
+              "quote": "The cash dividend is payable November 16, 2026, to stockholders of record at the close of business on October 15, 2026",
+              "span": [
+                584,
+                609
+              ],
+              "value": "2026-11-16"
+            },
+            {
+              "extractor": "record_holders_v1",
+              "field": "record_date",
+              "quote": "The cash dividend is payable November 16, 2026, to stockholders of record at the close of business on October 15, 2026",
+              "span": [
+                614,
+                681
+              ],
+              "value": "2026-10-15"
+            },
+            {
+              "extractor": "publication_date_v1",
+              "field": "announcement_date",
+              "quote": "",
+              "span": [],
+              "value": "2026-09-10"
+            }
+          ],
+          "publication_date": "2026-09-10",
+          "sha256": "a5951a7cba3d8baec426571ec78696d2ed15e098fdb2ee718d6d2a1059bcd968",
+          "source_type": "ISSUER",
+          "status": "needs_event_review",
+          "url": "https://news.abbvie.com/2026-09-10-AbbVie-Declares-Quarterly-Dividend"
+        }
+      ],
+      "evidence_log_sha256": "486a572094a1b176035ebb404d52a87ce2b146c180ed91582e5a03585ddfbe12",
+      "review_leads": [],
+      "ticker": "ABBV"
+    }
+  ],
+  "source_access_sha256": "d72f5454de36944b779f9fdd29cdffde67c1347e811bae423373e41457a14113",
+  "summary": {
+    "attributed_release_leads": 0,
+    "batch_outcomes": {
+      "candidate_found": 1
+    },
+    "candidates": 1,
+    "case_states": {
+      "human_review_required": 1
+    },
+    "context_calls": 0,
+    "continuation": {
+      "waiting_sources": 1
+    },
+    "document_model_calls": 0,
+    "initial_candidates": 1,
+    "issuer_status": {
+      "examined": 1
+    },
+    "model_configuration": "ready",
+    "model_selected_actions": 1,
+    "navigation_and_read_actions": {
+      "navigate": 4,
+      "read": 3
+    },
+    "new_candidate_documents": 0,
+    "planner_calls": 1,
+    "planner_calls_cap": 2,
+    "real_model_calls": 2,
+    "research_actions": 7,
+    "research_policy": "agent",
+    "reserved_document_calls": 4,
+    "review_leads": 0,
+    "review_queue": {
+      "human_review": 1
+    },
+    "shared_model_usage": [
+      {
+        "calls": 2,
+        "state": "done",
+        "tokens": 57557
+      }
+    ],
+    "tickers": 1,
+    "tickers_with_candidates": 1,
+    "wall_seconds": 77.82,
+    "work_slice": {
+      "elapsed_ms": 35,
+      "jobs_completed": {
+        "discovery": 1,
+        "document": 1
+      },
+      "parse_cache": {
+        "hits": 0,
+        "misses": 1
+      },
+      "stop_reason": "idle"
+    }
+  }
+}

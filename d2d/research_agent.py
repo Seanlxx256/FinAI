@@ -15,9 +15,11 @@ from . import batch_audit
 from .ai.usage import scope
 from . import disclosure_search as web_index
 from .disclosure_evidence import currency_codes
+from . import distribution_directory as distribution
 from .implementation import fingerprint
 from .issuer_origin import FILING_TOOL as _ORIGIN_FILING, TOOL as _ORIGIN_PROFILE, execute_profile, filing_option, profile_option
 from .research_resolution import term_equal
+from .source_tier import source_tier
 from .research_tools import (DIVIDEND_REGISTRY_READ, action, assess_candidate, classified, execute,
                              execute_dividend_registry, execute_indexed_sec_release,
                              execute_linked_release_pdf, initial_options, inspect_pinned, legal,
@@ -30,8 +32,11 @@ PLAN_SYSTEM = """You select ONE next action for a US common-stock cash dividend 
 Read the gap, window, prior observations and numbered available tools. Prefer primary releases announcing a new
 ordinary dividend in the window; if none are visible, choose a publisher search or an index likely to locate one.
 If an original was found but a term is unconfirmed, look for a second original for that event. A bare $ is ambiguous.
-If repeated navigation yields no useful release, switch to a search, a dividend history page,
-or another official archive. If the right URL returned only a template, look for another
+If repeated navigation yields no useful release, switch to an observed publisher search form, a news RSS feed,
+or another official archive. For a one-day task, first locate a publication for that day.
+A history row is a lead to locate its original release. A timed-out index is unavailable: prefer another
+permitted channel over another query to that same index. Compare candidate dates to avoid selecting
+a previous quarter with an identical title or amount. If the right URL returned only a template, look for another
 official copy of the same announcement. Each source gap carries the failure reason: distinguish a
 genuine refusal (401/403, path disallowed) from an unparseable or mis-served policy, a licence gap,
 or a dead page, and prefer a permitted alternative instead of repeating a refused request.
@@ -48,6 +53,18 @@ web query refinements. Search index hits are leads to verify.
 Use the cited event date and missing terms to prioritize work. No facts or verdicts.
 ALWAYS return JSON {"reason": "<one or two sentences: what you know, what is missing, why this tool>", "pick": <n>}.
 The reason is mandatory and is written to the audit record; a bare {"pick": n} is an invalid answer."""
+
+RECOVERY_GUIDANCE = """The normal official path produced no usable release. Recover an official origin rather than stopping:
+use the issuer's legal name plus the announcement date and dividend terms in a permitted search, and look for the
+issuer's own domain, SEC-declared website/investorWebsite, SEC filing links, or an issuer newsroom linked from an
+official page. A wire/publisher copy is only a lead; use it to identify the issuer and period, then seek the issuer
+original. Do not use a previously known answer URL or a company-specific path template; derive the candidate from
+the observed official page or search result and let the executable tool validate the domain and page. For a title
+shared by several quarters, use the announcement date and record/pay dates to reject other periods. Never claim a
+document is official merely because a search result says so. The registered IR vendor host (gcs-web.com, mediaroom.com)
+is not the only issuer host: try the issuer's own root and www./ir./investor./news./about. variants, and prefer the
+official page that is actually readable. An issuer newsroom on news.<domain> or about.<domain> is official when the
+page identifies the issuer; a wire copy remains only a lead."""
 LIMITS = {"max_actions":5, "max_plans":2, "max_seconds":55, "review_candidates":0, "step_critic":0, "llm_planner":0}
 _ROUND_LIMITS = {"action_budget","navigation_budget","time_budget"}
 _PUBLISHER_HOME = "https://www.nasdaq.com/"
@@ -59,16 +76,28 @@ _ORIGIN_ACTIONS = {_ORIGIN_PROFILE,_ORIGIN_FILING}
 _SITEMAP_CAP_PER_ORIGIN = 3
 
 
-def _publisher_company(row,fetcher):
-    if row["sec"].get("status")!="examined" or not row["sec"].get("cik"):
+def _publisher_company(row,fetcher_or_cache):
+    cache_dir = getattr(fetcher_or_cache, "cache_dir", fetcher_or_cache)
+    if cache_dir is None:
         return None
-    cik=int(row["sec"]["cik"])
+    if row["sec"].get("status") in ("registered_identity_mismatch", "registered_ticker_mismatch"):
+        return None
+    cik = row["sec"].get("cik")
+    if not cik:
+        identity = next((attempt for attempt in row.get("attempts", [])
+                         if attempt.get("step") == "sec_submissions" and attempt.get("http_status") == 200
+                         and re.fullmatch(r"https://data.sec.gov/submissions/CIK\d{10}\.json", attempt.get("url", ""))), None)
+        if identity is None:
+            return None
+        cik = int(re.search(r"CIK(\d+)", identity["url"])[1])
+    cik=int(cik)
     url=f"https://data.sec.gov/submissions/CIK{cik:010d}.json"
     try:
-        meta=json.loads(url_base(fetcher.cache_dir,url).with_suffix(".json").read_bytes())
-        raw,_,_=pinned_pair(fetcher.cache_dir,url,meta["sha256"])
+        meta=json.loads(url_base(cache_dir,url).with_suffix(".json").read_bytes())
+        raw,_,_=pinned_pair(cache_dir,url,meta["sha256"])
         profile=json.loads(raw)
         if row["ticker"] in profile.get("tickers",[]) and str(profile.get("cik","")).lstrip("0")==str(cik):
+            row["sec"]["cik"] = str(cik)
             return profile.get("name")
     except (OSError,ValueError,KeyError,TypeError):
         pass
@@ -255,14 +284,15 @@ def step_critic(model, task, last_action, last_outcome, candidates, gaps, menu):
             "event_id": result.usage_event_id}
 
 
-def choose(menu, task, model, timeout):
+def choose(menu, task, model, timeout, *, recovery=False):
     prompt=json.dumps({**task,"options":[[i,x['tool'],x['label'],urlsplit(x['url']).path[-145:]+(' ('+x['timing_hint']+')' if x.get('timing_hint') else '')]
             for i,x in enumerate(menu,1)]},ensure_ascii=True,separators=(',',':'))
     trace={'actor':'rule','reason':'priority','menu':[a['id'] for a in menu]}
     if not model:return menu[0],trace
-    trace.update(prompt_sha256=batch_audit.digest([PLAN_SYSTEM,prompt]),model=model.model_id)
+    system = PLAN_SYSTEM + (('\n\n' + RECOVERY_GUIDANCE) if recovery else '')
+    trace.update(prompt_sha256=batch_audit.digest([system,prompt]),model=model.model_id)
     with scope(task="research-planning",operation="choose_next_tool",task_id=task['case_id'],tickers=[task['ticker']]):
-        r=model.complete(system=PLAN_SYSTEM,user=prompt,max_output_tokens=240,timeout=timeout)
+        r=model.complete(system=system,user=prompt,max_output_tokens=240,timeout=timeout)
     trace.update(event_id=r.usage_event_id,input_tokens=r.input_tokens if r.usage_known else None,
                  output_tokens=r.output_tokens if r.usage_known else None,usage_known=r.usage_known,
                  called=not (r.skipped or r.cached),cached=r.cached,simulated=r.simulated)
@@ -581,6 +611,10 @@ def investigate(report, *, entry, fetchers, db_path, mode='agent', model=None,li
                     policy=mode,planning_trigger=planning_trigger,search_index='gdelt' if index_fetcher else None,
                     model_id=getattr(model,'model_id',None),implementation=fingerprint(),
                     publisher_archive=_PUBLISHER_HOME if publisher_fetcher else None,archives=archives)
+    directory = entry.get('publisher_directory')
+    if directory:
+        if not distribution.allowed(directory, distribution.DIRECTORY):raise ValueError('invalid publisher directory')
+        definition['publisher_directory'] = directory
     if web_fetcher is not None or web_model is not None:
         definition['web_search'] = 'openai' if web_model is not None else 'brave'
     if target_payment_date is not None:
@@ -606,24 +640,24 @@ def investigate(report, *, entry, fetchers, db_path, mode='agent', model=None,li
                    previous_frontier=[x['id'] for x in entries[-1]['continuation']['frontier']])
         if resume or not entries or entries[-1]['action']!='case_stopped':
             _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetcher,publisher_fetcher,web_fetcher,archives,
-                  evidence_cache,planning_trigger,issuer_fetcher_factory,web_model,sibling_fetcher_factory,sec_fetcher,identity_fetcher,target_payment_date)
+                  evidence_cache,planning_trigger,issuer_fetcher_factory,web_model,sibling_fetcher_factory,sec_fetcher,identity_fetcher,target_payment_date,directory)
         audit=batch_audit.read(db);entries=audit['entries'];stop=entries[-1]['reason']
         row=_apply(row,entries,case_id,stop,audit['head'],before)
     return {**report,'securities':[row],'candidate_count':len(row['candidates'])}
 
 def _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetcher,publisher_fetcher,web_fetcher,archives,
-          evidence_cache,planning_trigger,issuer_fetcher_factory,web_model,sibling_fetcher_factory,sec_fetcher,identity_fetcher,target_payment_date):
+          evidence_cache,planning_trigger,issuer_fetcher_factory,web_model,sibling_fetcher_factory,sec_fetcher,identity_fetcher,target_payment_date,directory):
     history=batch_audit.read(db)['entries']
     began=time.monotonic()
     publisher_allowed=(publisher_fetcher is not None
         and (row['sec'].get('cik') or row['ir'].get('status') in ('not_configured','home_unavailable','scope_unknown'))
         and row['sec'].get('status') not in ('registered_identity_mismatch','registered_ticker_mismatch'))
-    company=_publisher_company(row,publisher_fetcher) if publisher_allowed else None
     denied_origins={urlsplit(a['url']).netloc for a in row['attempts']
                     if a.get('step')=='official_ir_home' and
                     (a.get('outcome') in ('ROBOTS_DISALLOWED','ACCESS_DENIED') or a.get('http_status') in (401,403,429))}
     cache_owner = next(iter(fetchers.values()), publisher_fetcher)
     cache = evidence_cache if evidence_cache is not None else cache_owner.cache_dir if cache_owner else None
+    company=_publisher_company(row,cache) if publisher_allowed and cache is not None else None
     can_register = sibling_fetcher_factory or issuer_fetcher_factory
     sec_denied = any(urlsplit(a['url']).netloc == 'www.sec.gov'
                      and a['outcome'] == 'ROBOTS_DISALLOWED' and a.get('detail') != 'path disallowed by robots.txt'
@@ -719,6 +753,58 @@ def _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetc
     def advance_origin(obs):
         for lead in obs.get('unregistered_leads',()):
             leads.setdefault(lead['url'],lead)
+        # A search index may return the issuer's release on a sibling official
+        # host (for example news.bms.com is registered while the result is on
+        # investors.bms.com). Keep the lead, but admit the exact result only
+        # when its registrable domain matches an already approved issuer host.
+        # The page itself still has to pass the normal publication/candidate
+        # checks; this is not a blanket host allow.
+        # This is a recovery branch: it runs only when the search produced no
+        # admissible option. A normal successful search must not pay for domain
+        # normalisation or additional candidate construction.
+        if obs.get('outcome') == 'unregistered_origin_leads':
+            def registrable(host):
+                labels = (host or '').lower().split('.')
+                return '.'.join(labels[-2:]) if len(labels) >= 2 else host
+            approved_roots = {registrable(host) for host in sources if host}
+            company_words = re.findall(r'[a-z0-9]+', (company or row['ticker']).lower())
+            approved_hosts = set()
+            for count in (1, 2):
+                slug = ''.join(company_words[:count])
+                if not slug:
+                    continue
+                base = f'{slug}.com'
+                approved_hosts.update((base, f'www.{base}', f'ir.{base}',
+                                       f'investor.{base}', f'news.{base}', f'about.{base}'))
+            for lead in obs.get('unregistered_leads',()):
+                try:
+                    host = urlsplit(lead['url']).netloc.lower()
+                except ValueError:
+                    continue
+                platform = host.endswith('.mediaroom.com')
+                if (not host or host in denied_origins
+                        or (registrable(host) not in approved_roots
+                            and host not in approved_hosts and not platform)):
+                    continue
+                if host not in sources and add_sibling_fetcher is not None:
+                    parts = urlsplit(lead['url'])
+                    home = f'{parts.scheme}://{parts.netloc}/'
+                    sources[host] = home
+                    original_hosts.add(host)
+                    fetchers[host] = add_sibling_fetcher(host)
+                home = sources.get(host)
+                if not home or legal(home, lead['url']) != lead['url']:
+                    continue
+                item = classified(lead['url'], lead.get('label', ''), obs.get('sha256'), start, end)
+                if not item:
+                    path = urlsplit(lead['url']).path.lower()
+                    if 'dividend' in path and re.search(r'/(?:press-release|news|media|corporate)', path):
+                        item = action('read_release', lead['url'],
+                                      'Official issuer dividend release',
+                                      obs.get('sha256'), 118)
+                if item:
+                    options.append({**item, 'rank': max(item['rank'], 118),
+                                    'search_recovery': 'sibling_official_host'})
         if origin_options and not (sources.keys()-blocked_hosts-denied_origins) and leads:
             offered={x['tool'] for x in options}
             options.extend(x for x in origin_options if x['tool'] not in offered)
@@ -770,9 +856,15 @@ def _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetc
     navigation=sum(_action_type(e['selected']['tool'])=="navigate" for e in round_plans)
     sitemap_reads = Counter(urlsplit(e['selected']['url']).netloc for e in planned.values()
                             if e['selected']['tool']=='search_sitemap')
+    archive_reads = Counter(urlsplit(e['selected']['url']).netloc for e in planned.values()
+                            if e['selected']['tool']=='search_archive')
     # Leave room to open an original release, with a second read on larger searches.
     reserved_reads=2 if budget["max_actions"]>=7 else 1
     navigation_cap=max(1,budget["max_actions"]-reserved_reads)
+    extra_reads=0
+    directory_added=any(e["action"]=="distribution_fallback_offered" for e in history)
+    options.extend(option for event in history if event["action"]=="distribution_fallback_offered"
+                   for option in event["options"])
     publisher_added=any(e["action"]=="publisher_fallback_offered" for e in history)
     if publisher_added:
         for e in history:
@@ -796,6 +888,7 @@ def _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetc
         return [candidate for candidate in known
                 if (candidate['url'], candidate['sha256']) in matching], matching
 
+    forced_spec = None
     while True:
         relevant, relevant_assessments = targeted_evidence()
         need=followup_need(relevant,relevant_assessments)
@@ -807,6 +900,18 @@ def _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetc
         if not known and not (sources.keys() - blocked_hosts - denied_origins):
             known_ids = {item['id'] for item in options}
             options.extend(item for item in origin_options if item['id'] not in known_ids)
+        if directory and not directory_added and company and start == end and target_payment_date is None:
+            index_failed = web_index.HOST in blocked_hosts or any(
+                url and urlsplit(url).netloc == web_index.HOST
+                and (status.startswith(("timeout", "tool_error")) or status in {"skipped_cooldown","index_cooldown","no_eligible_search_results"})
+                for url, status, *_ in prior)
+            # A history page can contain terms without providing the original announcement.
+            if index_failed or source_exhausted or (not index_fetcher and len(prior) >= 2):
+                fallback = distribution.directory_option(directory)
+                options.append(fallback)
+                _write(db, 'distribution_fallback_offered',
+                       reason='index_unavailable' if index_failed else 'no_readable_announcement', options=[fallback])
+                directory_added = True
         if publisher_allowed and not known and not publisher_added and (denied_origins or blocked_hosts or source_exhausted):
             fallbacks=[action("search_publisher_archive",publisher_index(row["ticker"]),
                               "Read Nasdaq publisher directory","registered publisher archive",64)]
@@ -836,9 +941,24 @@ def _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetc
             recovery = None
             last_host = urlsplit(prior[-1][0]).netloc if prior else None
             if web_model is not None and (target_payment_date or start == end) and not relevant:
-                recovery = ('target_disclosure_unresolved',
-                            'cash dividend payment date official release' if target_payment_date
-                            else 'cash dividend declaration issuer newsroom press release')
+                # Search with the issuer's legal name and the exact target date,
+                # not just the ticker. The observed BMY/SYK/WFC failures were
+                # caused by generic queries returning only a wire copy while the
+                # issuer's newsroom carried the same release.
+                company_name = re.sub(r'[^A-Za-z0-9 ]+', ' ', company or row['ticker'])
+                company_name = re.sub(r'\b(?:CO|CORP|CORPORATION|INC|INCORPORATED|COMPANY|'
+                                      r'HOLDINGS|GROUP|LTD|PLC|LLC)\b', ' ', company_name,
+                                      flags=re.I)
+                company_name = ' '.join(company_name.split())[:60] or row['ticker']
+                date_words = f'{start:%B} {start.day} {start.year}' if start == end else ''
+                # Company name + exact announcement date. Do not add a site:
+                # restriction here: the official newsroom may be on a different
+                # registrable domain from the registered IR host.
+                hint = ' '.join(part for part in (company_name, 'dividend', date_words,
+                                                  'official release') if part)
+                if len(hint.split()) > 15:
+                    hint = ' '.join(hint.split()[:15])
+                recovery = ('target_disclosure_unresolved', hint)
             elif last_host in sources and last_host in blocked_hosts:
                 recovery = ('official_origin_unavailable', 'issuer investor relations SEC EDGAR cash dividend announcement')
             elif (need and ('currency' in need['missing'] or need.get('component_unresolved'))
@@ -863,11 +983,27 @@ def _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetc
             elif source_exhausted and not known:
                 recovery = ('official_navigation_exhausted', 'investor relations cash dividend announcement')
             if recovery:
+                company_name = re.sub(r'[^A-Za-z0-9 ]+', ' ', company or row['ticker'])
+                company_name = re.sub(r'\b(?:CO|CORP|CORPORATION|INC|INCORPORATED|COMPANY|'
+                                      r'HOLDINGS|GROUP|LTD|PLC|LLC)\b', ' ', company_name,
+                                      flags=re.I)
+                company_name = ' '.join(company_name.split())[:60] or row['ticker']
+                date_words = f'{start:%B} {start.day} {start.year}' if start == end else ''
                 reason, hint = recovery
                 fallback = web_index.web_option(row['ticker'], start, end, hint, openai=web_model is not None)
                 if _visit_key(fallback['url']) not in seen and not any(x['id']==fallback['id'] for x in options):
-                    recovery_option = {**fallback, 'rank': 120 if reason in ('official_origin_unavailable','target_disclosure_unresolved') else 112,
+                    recovery_option = {**fallback, 'rank': 150 if reason in ('official_origin_unavailable','target_disclosure_unresolved') else 130,
                                        'search_recovery': reason}
+                    # Recovery-only: before asking another web index, let the
+                    # existing SEC annual-filing identity check publish the
+                    # issuer's own website domains. Those domains then feed the
+                    # normal archive navigation; the successful path never sees
+                    # this option.
+                    if not known and origin_options and not any(
+                            x['tool'] in _ORIGIN_ACTIONS for x in options):
+                        options.extend({**option, 'rank': 130,
+                                        'search_recovery': 'official_origin_recovery'}
+                                       for option in origin_options)
                     if reason in ('same_event_terms_unconfirmed','same_event_official_notice'):
                         recovery_option['event_to_corroborate'] = {
                             'announcement':need['published'],
@@ -877,6 +1013,95 @@ def _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetc
                             recovery_option['event_to_corroborate']['ex_date']=need['fields']['ex_date']
                     options.append(recovery_option)
                     _write(db, 'web_search_offered', reason=reason, options=[recovery_option])
+                # Site-scoped recovery is independent of whether the generic
+                # query URL was already visited. The issuer's corporate host or
+                # SEC may still be reachable when the IR host is blocked. This
+                # remains a failure-only branch.
+                if not known:
+                    roots = []
+                    for source_host in sources:
+                        labels = source_host.lower().split('.')
+                        if len(labels) >= 2:
+                            root = '.'.join(labels[-2:])
+                            if root not in roots:
+                                roots.append(root)
+                    site_queries = []
+                    # Try issuer-controlled host variants, not just the
+                    # registered IR vendor host. The same announcement often
+                    # lives on www./ir./investor./news./about. subdomains.
+                    words = re.findall(r'[a-z0-9]+', company_name.lower()) if company_name else []
+                    slug = ''.join(words[:1])
+                    slug_variants = []
+                    for value in (words[:1], words[:2]):
+                        candidate_slug = ''.join(value)
+                        if candidate_slug and candidate_slug not in slug_variants:
+                            slug_variants.append(candidate_slug)
+                    bases = []
+                    for root in roots + [f'{value}.com' for value in slug_variants]:
+                        if root in ('mediaroom.com', 'gcs-web.com', 'q4cdn.com', 'q4inc.com'):
+                            continue
+                        if root and root not in bases:
+                            bases.append(root)
+                    hosts = []
+                    for prefix in ('', 'www.', 'ir.', 'investor.', 'news.', 'about.', 'corporate.'):
+                        for base in bases:
+                            host = prefix + base
+                            if host not in hosts:
+                                hosts.append(host)
+                    for host in hosts[:10]:
+                        site_queries.append(f'{company_name} dividend {date_words} site:{host}')
+                    # Keep Mediaroom as a platform-specific fallback only.
+                    if slug:
+                        site_queries.append(
+                            f'{company_name} dividend {date_words} site:{slug}.mediaroom.com')
+                    site_queries.append(f'{company_name} dividend {date_words} site:sec.gov')
+                    for site_hint in site_queries:
+                        if len(site_hint.split()) > 15:
+                            site_hint = ' '.join(site_hint.split()[:15])
+                        site_option = web_index.web_option(
+                            row['ticker'], start, end, site_hint,
+                            openai=web_model is not None)
+                        if _visit_key(site_option['url']) in seen or any(
+                                x['id'] == site_option['id'] for x in options):
+                            continue
+                        options.append({**site_option, 'rank': 149,
+                                        'search_recovery': reason,
+                                        'recovery_kind': 'site_scoped'})
+                    # Mediaroom is an issuer-controlled newsroom platform.
+                    # Navigate its public archive only after the normal source
+                    # path failed; the article is still verified as evidence.
+                    if slug and add_sibling_fetcher is not None:
+                        platform_host = f'{slug}.mediaroom.com'
+                        platform_url = f'https://{platform_host}/index.php?s=2429'
+                        if platform_host not in sources:
+                            sources[platform_host] = platform_url
+                            fetchers[platform_host] = add_sibling_fetcher(platform_host)
+                        platform_option = action(
+                            'search_archive', platform_url,
+                            'Issuer-controlled Mediaroom news archive',
+                            'failure-only platform fallback', 118)
+                        platform_option['search_recovery'] = reason
+                        platform_option['recovery_kind'] = 'issuer_newsroom'
+                        if _visit_key(platform_url) not in seen:
+                            options.append(platform_option)
+                    # Deterministic host retry: do not stop after the registered
+                    # IR vendor host fails. Try the issuer's own host variants
+                    # in order; each page is parsed by the normal archive parser.
+                    if add_sibling_fetcher is not None:
+                        for candidate_host in hosts[:12]:
+                            home = sources.get(candidate_host, f'https://{candidate_host}/')
+                            if _visit_key(home) in seen:
+                                continue
+                            if candidate_host not in sources:
+                                sources[candidate_host] = home
+                            if candidate_host not in fetchers:
+                                fetchers[candidate_host] = add_sibling_fetcher(candidate_host)
+                            host_option = action(
+                                'search_archive', home,
+                                'Issuer official host fallback', 'failure-only host fallback', 140)
+                            host_option['search_recovery'] = reason
+                            host_option['recovery_kind'] = 'official_host'
+                            options.append(host_option)
         term_gap = need and ('currency' in need['missing'] or need.get('component_unresolved'))
         eligible_options = [
             {**option,'rank':max(option['rank'],121)}
@@ -887,6 +1112,7 @@ def _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetc
         ]
         menu=[x for x in ranked(eligible_options) if (mode=='agent' and model and not inspected if x['tool']=='inspect_primary_passage' else _visit_key(x['url']) not in seen)
               and (x['tool']!='search_sitemap' or sitemap_reads[urlsplit(x['url']).netloc]<_SITEMAP_CAP_PER_ORIGIN)
+              and (x['tool']!='search_archive' or archive_reads[urlsplit(x['url']).netloc]<1)
               and (x['tool']!=_LINKED_PDF or issuer_fetcher_factory is not None)
               and urlsplit(x['url']).netloc not in blocked_hosts
               and urlsplit(x['url']).netloc not in denied_origins
@@ -899,7 +1125,15 @@ def _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetc
                    or (x['tool']==_ORIGIN_FILING and sec_fetcher is not None)
                    or (x['tool']==_SEC_RELEASE and sec_fetcher is not None))]
         frontier=menu
-        if count>=budget['max_actions']:stop='action_budget';break
+        if count>=budget['max_actions']:
+            # Discovery budget is exhausted, but a candidate already found is
+            # not allowed to remain unread. Permit at most two extra read-only
+            # actions; never another navigation.
+            read_only=[x for x in menu if _action_type(x['tool'])=="read"]
+            if not read_only or extra_reads>=2:
+                stop='action_budget';break
+            menu=read_only
+            extra_reads+=1
         if time.monotonic()>=deadline:stop='time_budget';break
         if not menu:
             tried_identity = any(_visit_key(candidate['url']) in seen for candidate in origin_options)
@@ -909,8 +1143,25 @@ def _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetc
             break
         if navigation>=navigation_cap:
             menu=[x for x in menu if _action_type(x["tool"])=="read"
+                  or x['tool'] in distribution.TOOLS
                   or (x['tool']==web_index.WEB_ACTION and x.get('search_recovery')=='target_disclosure_unresolved')]
             if not menu:stop="navigation_budget";break
+        if forced_spec is None:
+            # Do not let host probing override an available real web search.
+            # The search option is the only recovery that can discover a
+            # readable official newsroom; host probing is the fallback after
+            # search has actually failed.
+            has_search_recovery = any(
+                option.get('search_recovery') in
+                ('target_disclosure_unresolved', 'official_origin_unavailable')
+                for option in menu)
+            if not has_search_recovery:
+                for option in menu:
+                    if option.get('recovery_kind') == 'official_host' and _visit_key(option['url']) not in seen:
+                        forced_spec = option
+                        break
+        if forced_spec is not None and _visit_key(forced_spec['url']) not in seen:
+            menu=[forced_spec]
         menu=menu[:9]
         step=next_step
         typed_gap=('initial_search_empty' if not row['candidates'] else 'later_disclosure_not_excluded')
@@ -955,7 +1206,14 @@ def _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetc
             triggered.add(trigger_key)
             task['replan_trigger']=trigger
             _write(db,'planning_reserved',step=step,menu=[x['id'] for x in menu],trigger=trigger,trigger_key=trigger_key)
-        spec,decision=choose(menu,task,use,max(.01,min(30,deadline-time.monotonic())))
+        recovery_prompt = not known and any(option.get('search_recovery') for option in menu)
+        if forced_spec is not None:
+            spec=forced_spec
+            forced_spec=None
+            decision={'actor':'rule','reason':'deterministic_host_article','pick':None,
+                      'menu':[spec['id']]}
+        else:
+            spec,decision=choose(menu,task,use,max(.01,min(30,deadline-time.monotonic())),recovery=recovery_prompt)
         if time.monotonic()>=deadline:
             _write(db,'plan_expired',step=step,planner=decision);stop='time_budget';break
         original=menu[decision['pick']-1] if decision.get('pick') else spec
@@ -967,6 +1225,8 @@ def _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetc
         navigation+=_action_type(spec["tool"])=="navigate"
         if spec['tool']=='search_sitemap':
             sitemap_reads[urlsplit(spec['url']).netloc] += 1
+        if spec['tool']=='search_archive':
+            archive_reads[urlsplit(spec['url']).netloc] += 1
         if spec['tool']=='inspect_primary_passage':inspected.add(spec['url'])
         if decision.get('pick'):seen.add(_visit_key(menu[decision['pick']-1]['url']))
         f=(sec_fetcher if spec['tool'] in (_SEC_RELEASE,_ORIGIN_FILING) else
@@ -984,7 +1244,7 @@ def _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetc
                  if spec['tool']==DIVIDEND_REGISTRY_READ
                  else execute_linked_release_pdf(spec,sources[urlsplit(spec['copy_of']).netloc],f,start,end) if spec['tool']==_LINKED_PDF
                  else web_index.execute_openai_web(spec,accessible_sources,web_model,row['ticker'],case_id,start,end,
-                                                  min(30,deadline-time.monotonic()),target_payment_date=target_payment_date)
+                                                  min(150,deadline-time.monotonic()),target_payment_date=target_payment_date)
                  if spec['tool']==web_index.WEB_ACTION and web_model is not None
                  else web_index.execute_web(spec,accessible_sources,f,row['ticker'],start,end) if spec['tool']==web_index.WEB_ACTION
                  else inspect_pinned(spec,sources[urlsplit(spec['url']).netloc],f.cache_dir,start,end,model,row['ticker'],case_id)
@@ -992,6 +1252,8 @@ def _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetc
                  else web_index.execute_index(spec,{"www.nasdaq.com":_PUBLISHER_HOME},f,start,end,attributed=True)
                  if spec["tool"]=="search_publisher_index" else execute_publisher_action(f,spec,row,start,end)
                  if spec["tool"] in _PUBLISHER_ACTIONS
+                 else distribution.execute_distribution(spec,directory,f,row,company,start,end)
+                 if spec["tool"] in distribution.TOOLS
                  else execute(spec,sources[urlsplit(spec['url']).netloc],f,start,end))
         except (OSError,ValueError,TypeError,KeyError) as exc:
             obs=dict(url=spec['url'],outcome='tool_error_'+type(exc).__name__,options=[],candidate=None,lead=None)
@@ -1016,6 +1278,8 @@ def _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetc
                 and a.detail != 'path disallowed by robots.txt')
                 or a.detail.startswith('shared host failure:') for a in attempts)):
             obs['suspend_host']=urlsplit(spec['url']).netloc
+        if spec["tool"] in _INDEX_ACTIONS and any(a.outcome.value == 'TIMEOUT' for a in attempts):
+            obs['suspend_host'] = web_index.HOST
         if obs.get('suspend_host'):
             blocked_hosts.add(obs['suspend_host'])
         if sec_fetcher is not None and 'www.sec.gov' not in blocked_hosts and obs.get('search_hits'):
@@ -1026,12 +1290,32 @@ def _work(db,row,case_id,sources,fetchers,start,end,budget,mode,model,index_fetc
         _write(db,'observed',step=step,observation=obs,attempts=[asdict(a) for a in attempts])
         prior.append(_prior_record({**obs,'url':spec['url']}));options+=obs['options']
         advance_origin(obs)
+        # A web search that already found an issuer-hosted article should read
+        # it directly instead of spending the remaining budget on navigation.
+        # Only options already produced by the search/classifier are eligible.
+        if spec.get('tool') == web_index.WEB_ACTION and not obs.get('candidate'):
+            official_reads = [
+                option for option in obs.get('options', [])
+                if option.get('tool') == 'read_release'
+                and source_tier(option.get('url') or '', set(sources)) == 1]
+            if official_reads:
+                forced_spec = max(official_reads, key=lambda option: option.get('rank', 0))
+        # A readable official host root is only useful if the article it
+        # exposes is actually opened next. Select that article deterministically
+        # instead of returning to the planner menu (where pagination or another
+        # host can consume the remaining budget).
+        if (spec.get('tool') == 'search_archive'
+                and spec.get('recovery_kind') == 'official_host'
+                and not obs.get('candidate')):
+            articles = [x for x in obs.get('options', [])
+                        if x.get('tool') == 'read_release']
+            if articles:
+                forced_spec = articles[0]
         add_linked_sites(obs)
         if candidate:=obs.get('candidate'):
             # Only primary sources answer: SEC filings and the issuer's own host.
             # A press wire or an article is recorded as a rejected lead, never a
             # candidate, because the official source carries the same fact.
-            from .source_tier import source_tier
             _tier = candidate.get('source_tier')
             if _tier is None:
                 _tier = source_tier(candidate.get('url') or '', set(sources.keys()))

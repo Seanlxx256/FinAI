@@ -1,0 +1,319 @@
+[
+  {
+    "attributed_release_leads": [],
+    "case_id": "b14aae7721ffe1011ae25c438c8335f419ac5001eab0a69a8293630ac9955ae1",
+    "documents": [
+      {
+        "context_assessment": {
+          "cached": false,
+          "called": true,
+          "document_sha256": "dc42ced41f4401c9db4c9100d0c72d4781eb78bf051dd9eb9fcf02146b517670",
+          "field_rejections": {
+            "pay_date": [
+              "date_roles.pay_date: quote does not support this date role"
+            ],
+            "record_date": [
+              "date_roles.record_date: quote does not support this date role"
+            ]
+          },
+          "input_tokens": 584,
+          "kind": "current",
+          "model_id": "qwen3.8-max",
+          "output_tokens": 163,
+          "prompt_sha256": "68eef2be946f204de188af5e062cccf8018f5b3633e65256fd8596eed3a261ac",
+          "proposed_terms": {
+            "amount": {
+              "alignment": "model_field_quote",
+              "quote": "$0.525 per share",
+              "span": [
+                1557,
+                1573
+              ],
+              "value": "0.525"
+            }
+          },
+          "quote": "The Meta Platforms, Inc. (Nasdaq: META) board of directors today declared a quarterly cash dividend of $0.525 per share of the company's outstanding Class A common stock and Class B common stock, payable on September 28, 2026 to stockholders of record as of the close of business on September 21, 2026.",
+          "rejected_terms": [
+            "pay_date",
+            "record_date"
+          ],
+          "span": [
+            1454,
+            1756
+          ],
+          "status": "grounded_proposal",
+          "usage_event_id": "e520a031979d4249bc142224ff5e855a"
+        },
+        "document_review": {
+          "receipt_id": "bf67b9bdcbb84115918289fb4c14bb1e",
+          "route": "incomplete_or_ambiguous",
+          "status": "completed"
+        },
+        "issues": [
+          "component_needs_review",
+          "model_grounding_incomplete",
+          "multiple_common_classes_require_identity_binding",
+          "security_class_unresolved",
+          "terms_incomplete"
+        ],
+        "missing_terms": [
+          "currency"
+        ],
+        "model_events": [
+          {
+            "class_scope": {
+              "quote": "(Nasdaq: META) board of directors today declared a quarterly cash dividend of $0.525 per share of the company's outstanding Class A common stock and Class B common stock, payable on September 28, 2026 to stockholders of record as of the close of business on September 21, 2026.",
+              "source": {
+                "paragraph_id": "p1"
+              },
+              "span": [
+                1479,
+                1756
+              ],
+              "value": "common_classes"
+            },
+            "component": "regular",
+            "component_basis": "model_proposal",
+            "fields": {
+              "amount": {
+                "quote": "dividend of $0.525 per share",
+                "source": {
+                  "paragraph_id": "p1"
+                },
+                "span": [
+                  1545,
+                  1573
+                ],
+                "value": "0.525"
+              },
+              "pay_date": {
+                "quote": "payable on September 28, 2026",
+                "source": {
+                  "paragraph_id": "p1"
+                },
+                "span": [
+                  1650,
+                  1679
+                ],
+                "value": "2026-09-28"
+              },
+              "record_date": {
+                "quote": "stockholders of record as of the close of business on September 21, 2026",
+                "source": {
+                  "paragraph_id": "p1"
+                },
+                "span": [
+                  1683,
+                  1755
+                ],
+                "value": "2026-09-21"
+              }
+            },
+            "issues": [
+              "multiple_common_classes_require_identity_binding",
+              "security_class_unresolved"
+            ],
+            "source": {
+              "paragraph_id": "p1"
+            }
+          }
+        ],
+        "publication_date": "2026-09-10",
+        "rule_events": [
+          {
+            "class_scope": {
+              "quote": "(Nasdaq: META) board of directors today declared a quarterly cash dividend of $0.525 per share of the company's outstanding Class A common stock and Class B common stock, payable on September 28, 2026 to stockholders of record as of the close of business on September 21, 2026.",
+              "source": {
+                "paragraph_id": "p1"
+              },
+              "span": [
+                1479,
+                1756
+              ],
+              "value": "common_classes"
+            },
+            "component": "unknown",
+            "component_basis": "unproven",
+            "fields": {
+              "amount": {
+                "quote": "dividend of $0.525 per share",
+                "source": {
+                  "paragraph_id": "p1"
+                },
+                "span": [
+                  1545,
+                  1573
+                ],
+                "value": "0.525"
+              },
+              "pay_date": {
+                "quote": "payable on September 28, 2026",
+                "source": {
+                  "paragraph_id": "p1"
+                },
+                "span": [
+                  1650,
+                  1679
+                ],
+                "value": "2026-09-28"
+              },
+              "record_date": {
+                "quote": "stockholders of record as of the close of business on September 21, 2026",
+                "source": {
+                  "paragraph_id": "p1"
+                },
+                "span": [
+                  1683,
+                  1755
+                ],
+                "value": "2026-09-21"
+              }
+            },
+            "issues": [
+              "component_needs_review",
+              "multiple_common_classes_require_identity_binding",
+              "security_class_unresolved"
+            ],
+            "source": {
+              "paragraph_id": "p1"
+            }
+          }
+        ],
+        "sha256": "dc42ced41f4401c9db4c9100d0c72d4781eb78bf051dd9eb9fcf02146b517670",
+        "url": "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Announces-Quarterly-Cash-Dividend-bf2dec2b8/default.aspx"
+      }
+    ],
+    "issues": [
+      {
+        "reason": "component_needs_review",
+        "sha256": "dc42ced41f4401c9db4c9100d0c72d4781eb78bf051dd9eb9fcf02146b517670",
+        "url": "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Announces-Quarterly-Cash-Dividend-bf2dec2b8/default.aspx"
+      },
+      {
+        "reason": "model_grounding_incomplete",
+        "sha256": "dc42ced41f4401c9db4c9100d0c72d4781eb78bf051dd9eb9fcf02146b517670",
+        "url": "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Announces-Quarterly-Cash-Dividend-bf2dec2b8/default.aspx"
+      },
+      {
+        "reason": "multiple_common_classes_require_identity_binding",
+        "sha256": "dc42ced41f4401c9db4c9100d0c72d4781eb78bf051dd9eb9fcf02146b517670",
+        "url": "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Announces-Quarterly-Cash-Dividend-bf2dec2b8/default.aspx"
+      },
+      {
+        "reason": "security_class_unresolved",
+        "sha256": "dc42ced41f4401c9db4c9100d0c72d4781eb78bf051dd9eb9fcf02146b517670",
+        "url": "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Announces-Quarterly-Cash-Dividend-bf2dec2b8/default.aspx"
+      },
+      {
+        "reason": "terms_incomplete",
+        "sha256": "dc42ced41f4401c9db4c9100d0c72d4781eb78bf051dd9eb9fcf02146b517670",
+        "url": "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Announces-Quarterly-Cash-Dividend-bf2dec2b8/default.aspx"
+      }
+    ],
+    "latest_known_candidate_publication": "2026-09-10",
+    "official_verdict": null,
+    "open_review_ids": [
+      "4fa8e929e4d5b0f9cdeaf20d6b0bfcc873c50bf75c993f67ba9f450919499d62",
+      "790ec655e1e18d810e3eb430587e8315eb69c22662e8e909e69bcb21cdd2a87c",
+      "ee87e7258f56711796c2bc2629cb344d398950bd0b0f58987bb536d344be30df",
+      "eee1f9f1a3419b03220882ee1f7e6d78673405351106a42a9fe3659086c5397a",
+      "ffd403863ca5d2f9d184bdb2e4169db6cfb5702f316ee2f03a85532e3c937dc3"
+    ],
+    "research_audit_head": "dbcca50a90c1365b8ec618a1001d77bdc15af9f0347e976a408348f81bfd245a",
+    "research_followup": {
+      "action": "find_corroborating_official_terms",
+      "component": "unknown",
+      "component_unresolved": true,
+      "document": "dc42ced41f4401c9db4c9100d0c72d4781eb78bf051dd9eb9fcf02146b517670",
+      "event_key": "fc60eb737b85a4170545a74a52d2c7d1055593e76a46b891e8eb719229622fea",
+      "fields": {
+        "amount": "0.525",
+        "pay_date": "2026-09-28",
+        "record_date": "2026-09-21"
+      },
+      "missing": [
+        "currency"
+      ],
+      "published": "2026-09-10"
+    },
+    "revision": "b5d1c6f655c8c5cd9a4d01148ac1004bfad5a6430722b9c17f2698f14f97a184",
+    "scope_complete": false,
+    "search_continuation": {
+      "blocked_hosts": [],
+      "frontier": [],
+      "state": "waiting_sources"
+    },
+    "search_stop": "no_new_permitted_leads",
+    "source_confirmation": {
+      "checks": [],
+      "unresolved_leads": [
+        {
+          "label": "",
+          "search_rank": 2,
+          "url": "https://www.prnewswire.com/news-releases/meta-announces-quarterly-cash-dividend-302875821.html"
+        },
+        {
+          "label": "",
+          "search_rank": 3,
+          "url": "https://finance.yahoo.com/markets/stocks/articles/meta-announces-quarterly-cash-dividend-230100741.html"
+        },
+        {
+          "label": "Investor FAQ or dividend history",
+          "search_rank": 4,
+          "url": "https://www.heygotrade.com/en/market-outlook/meta-dividend-history-and-ex-dividend-date/"
+        },
+        {
+          "label": "",
+          "search_rank": 5,
+          "url": "https://www.stocktitan.net/news/META/meta-announces-quarterly-cash-c15og87yi9m1.html"
+        },
+        {
+          "label": "",
+          "search_rank": 6,
+          "url": "https://www.gngresearch.com/news/briefs/meta-platforms-declares-0-525-quarterly-dividend-e11f84/"
+        },
+        {
+          "label": "",
+          "search_rank": 7,
+          "url": "https://www.barchart.com/press-releases/4548450/meta-announces-quarterly-cash-dividend"
+        },
+        {
+          "label": "",
+          "search_rank": 9,
+          "url": "https://scanx.trade/stock-market-news/companies/meta-declares-0-525-per-share-quarterly-cash-dividend/50628276"
+        },
+        {
+          "label": "",
+          "search_rank": 12,
+          "url": "https://www.barchart.com/press-releases/9131408/meta-announces-quarterly-cash-dividend"
+        },
+        {
+          "label": "",
+          "search_rank": 13,
+          "url": "https://www.trivano.com/persbericht/meta-announces-quarterly-cash-dividend-780321.html"
+        },
+        {
+          "label": "",
+          "search_rank": 19,
+          "url": "https://www.moomoo.com/news/post/1006613711/press-release-meta-announces-quarterly-cash-dividend"
+        },
+        {
+          "label": "",
+          "search_rank": 20,
+          "url": "https://www.nbcrightnow.com/online_features/press_releases/meta-announces-quarterly-cash-dividend/article_aa977f6b-bdb3-5ee0-b9ce-89b8b7bfd647.html"
+        },
+        {
+          "label": "",
+          "search_rank": 22,
+          "url": "https://www.briefs.co/news/meta-sets-0-525-quarterly-dividend-payable-dec-22/"
+        }
+      ]
+    },
+    "state": "human_review_required",
+    "ticker": "META",
+    "window": [
+      "2026-09-10",
+      "2026-09-10"
+    ]
+  }
+]

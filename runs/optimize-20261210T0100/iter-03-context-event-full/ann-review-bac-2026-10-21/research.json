@@ -1,0 +1,354 @@
+{
+  "audit": {
+    "entries": [
+      {
+        "action": "batch_initialized",
+        "actor": "rule",
+        "at": "2026-12-09T18:32:07.071662+00:00",
+        "config_sha256": "f8c753c8c0f26a0469bad8686186e4943fab8b8e176832a13f34efe4d6844458",
+        "entry_hash": "74b4f2eded3cb0b416803ced4131c9c83f6fb8b637bd86ebb5ec112f3de31e07",
+        "manifest_seed_count": 1,
+        "network_allowed": true,
+        "previous_hash": "",
+        "real_model_allowed": true,
+        "seeds_sha256": "2f0f238ac8eacb6165261173108ae13cf846a7279a5cb80277461c78067c3e8a",
+        "seq": 1,
+        "universe": [
+          "BAC"
+        ],
+        "versions": [
+          "us-batch-6",
+          "content-parse-3",
+          "chunk-select-3",
+          "ai-reference-prompt-7",
+          "ai-reference-1"
+        ]
+      },
+      {
+        "action": "slice_started",
+        "actor": "scheduler",
+        "at": "2026-12-09T18:32:07.084209+00:00",
+        "entry_hash": "cd33065307c5f30751f1d293def48c888d183894e928930ad61eca769a10ce1b",
+        "max_jobs": 11,
+        "max_model_calls": 4,
+        "max_model_tokens": 12000,
+        "max_seconds": 300,
+        "previous_hash": "74b4f2eded3cb0b416803ced4131c9c83f6fb8b637bd86ebb5ec112f3de31e07",
+        "retry_snapshots": false,
+        "seq": 2
+      },
+      {
+        "action": "discovery_recorded",
+        "actor": "rule",
+        "at": "2026-12-09T18:32:07.091653+00:00",
+        "attempts": [
+          {
+            "detail": "http 301 same-origin location https://newsroom.bankofamerica.com/content/newsroom/home",
+            "document": {},
+            "elapsed_ms": 2087,
+            "from_cache": false,
+            "http_status": 301,
+            "outcome": "HTTP_ERROR",
+            "route_version": "independent-us-discovery",
+            "seq": 1,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://newsroom.bankofamerica.com/"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+            "document": {},
+            "elapsed_ms": 48382,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 2,
+            "source_type": "VENDOR",
+            "step": "search_publisher_archive",
+            "url": "https://www.nasdaq.com/market-activity/stocks/bac/press-releases"
+          }
+        ],
+        "candidate_links": [],
+        "entry_hash": "af4737f8827955e3fc5c165018fe3b90295b7876ab295632dce42588ab41a267",
+        "previous_hash": "cd33065307c5f30751f1d293def48c888d183894e928930ad61eca769a10ce1b",
+        "rejected": [],
+        "seq": 3,
+        "summary": {
+          "attempt_counts": {
+            "HTTP_ERROR": 1,
+            "ROBOTS_DISALLOWED": 1
+          },
+          "candidate_links": 0,
+          "coverage_gaps": [
+            "discovery_failed",
+            "source_attempt_incomplete"
+          ],
+          "discovery_outcome": "source_gap",
+          "error_diagnostic": {
+            "frames": [
+              {
+                "file": "run_independent_discovery.py",
+                "function": "_work",
+                "line": 280
+              },
+              {
+                "file": "us_discovery.py",
+                "function": "discover",
+                "line": 608
+              },
+              {
+                "file": "sec.py",
+                "function": "submissions",
+                "line": 91
+              },
+              {
+                "file": "net.py",
+                "function": "fetch_json",
+                "line": 618
+              },
+              {
+                "file": "net.py",
+                "function": "fetch",
+                "line": 504
+              },
+              {
+                "file": "net.py",
+                "function": "_write_cache",
+                "line": 365
+              },
+              {
+                "file": "snapshots.py",
+                "function": "preserve",
+                "line": 60
+              },
+              {
+                "file": "<stdin>",
+                "function": "atomic_write",
+                "line": 34
+              }
+            ],
+            "type": "FileNotFoundError"
+          },
+          "error_type": "FileNotFoundError",
+          "ir": {
+            "status": "scope_unknown"
+          },
+          "origin": "manifest",
+          "rejected_links": 0,
+          "research_agent": {
+            "actions": 4,
+            "actions_by_type": {
+              "navigate": 4
+            },
+            "added_candidates": 0,
+            "audit_head": "1209fbf82b6768ebf468bd0a52813d549d71e372e4affedf3df2c25eba9d0b2e",
+            "authority": "research_only",
+            "case_id": "c628f7a8e0e838169a3b1e31da8f67da98214eba74b0479c3483a5924857b32b",
+            "continuation": {
+              "blocked_hosts": [
+                "www.nasdaq.com"
+              ],
+              "frontier": [],
+              "state": "waiting_sources"
+            },
+            "coverage_complete": false,
+            "initial_candidates": 0,
+            "model_selections": 1,
+            "planner_calls": 1,
+            "planner_reported_tokens": {
+              "input": 785,
+              "output": 64
+            },
+            "remaining_evidence_need": null,
+            "rounds": 1,
+            "stop": "no_new_permitted_leads"
+          },
+          "review_leads": [],
+          "sec": {
+            "status": "discovery_failed"
+          },
+          "ticker": "BAC"
+        },
+        "ticker": "BAC"
+      },
+      {
+        "action": "slice_stopped",
+        "actor": "scheduler",
+        "at": "2026-12-09T18:32:07.094751+00:00",
+        "elapsed_ms": 15,
+        "entry_hash": "8f494333655dfe8d57a0afc67265d119badf5b7dc76984fdae394572307c359d",
+        "jobs_completed": {
+          "discovery": 1
+        },
+        "parse_cache": {
+          "hits": 0,
+          "misses": 0
+        },
+        "previous_hash": "af4737f8827955e3fc5c165018fe3b90295b7876ab295632dce42588ab41a267",
+        "seq": 4,
+        "stop_reason": "idle"
+      }
+    ],
+    "head": "8f494333655dfe8d57a0afc67265d119badf5b7dc76984fdae394572307c359d",
+    "status": "verified"
+  },
+  "config": {
+    "caches": [
+      "E:\\work\\_UBS\\combined-ca\\runs\\optimize-20261210T0100\\iter-03-context-event-full\\ann-review-bac-2026-10-21\\snapshots"
+    ],
+    "discovery_limits": {
+      "max_archive_pages": 4,
+      "max_docs": 3,
+      "max_filings": 10,
+      "max_ir_links": 5,
+      "max_ir_pages": 3
+    },
+    "end": "2026-10-21",
+    "implementation_sha256": "cedae41d90f0a23333b4aec19052bca65d290d98fce52cd4e0af8e7b2f7e5aa7",
+    "live_model_id": "qwen4-max",
+    "registry": {
+      "BAC": {
+        "ir_home": "https://investor.bankofamerica.com/regulatory-and-other-filings/current-reports",
+        "official_archives": [
+          "https://newsroom.bankofamerica.com/"
+        ],
+        "publisher_directory": "https://www.prnewswire.com/news/bank-of-america-corporation/"
+      }
+    },
+    "simulate_model": false,
+    "start": "2026-10-21",
+    "versions": [
+      "us-batch-6",
+      "content-parse-3",
+      "chunk-select-3",
+      "ai-reference-prompt-7",
+      "ai-reference-1"
+    ]
+  },
+  "coverage": [
+    {
+      "attempt_counts": {
+        "HTTP_ERROR": 1,
+        "ROBOTS_DISALLOWED": 1
+      },
+      "candidate_links": 0,
+      "coverage_gaps": [
+        "discovery_failed",
+        "source_attempt_incomplete"
+      ],
+      "discovery_outcome": "source_gap",
+      "elapsed_ms": 0,
+      "error_diagnostic": {
+        "frames": [
+          {
+            "file": "run_independent_discovery.py",
+            "function": "_work",
+            "line": 280
+          },
+          {
+            "file": "us_discovery.py",
+            "function": "discover",
+            "line": 608
+          },
+          {
+            "file": "sec.py",
+            "function": "submissions",
+            "line": 91
+          },
+          {
+            "file": "net.py",
+            "function": "fetch_json",
+            "line": 618
+          },
+          {
+            "file": "net.py",
+            "function": "fetch",
+            "line": 504
+          },
+          {
+            "file": "net.py",
+            "function": "_write_cache",
+            "line": 365
+          },
+          {
+            "file": "snapshots.py",
+            "function": "preserve",
+            "line": 60
+          },
+          {
+            "file": "<stdin>",
+            "function": "atomic_write",
+            "line": 34
+          }
+        ],
+        "type": "FileNotFoundError"
+      },
+      "error_type": "FileNotFoundError",
+      "ir": {
+        "status": "scope_unknown"
+      },
+      "origin": "manifest",
+      "rejected_links": 0,
+      "research_agent": {
+        "actions": 4,
+        "actions_by_type": {
+          "navigate": 4
+        },
+        "added_candidates": 0,
+        "audit_head": "1209fbf82b6768ebf468bd0a52813d549d71e372e4affedf3df2c25eba9d0b2e",
+        "authority": "research_only",
+        "case_id": "c628f7a8e0e838169a3b1e31da8f67da98214eba74b0479c3483a5924857b32b",
+        "continuation": {
+          "blocked_hosts": [
+            "www.nasdaq.com"
+          ],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 0,
+        "model_selections": 1,
+        "planner_calls": 1,
+        "planner_reported_tokens": {
+          "input": 785,
+          "output": 64
+        },
+        "remaining_evidence_need": null,
+        "rounds": 1,
+        "stop": "no_new_permitted_leads"
+      },
+      "review_leads": [],
+      "sec": {
+        "status": "discovery_failed"
+      },
+      "ticker": "BAC"
+    }
+  ],
+  "documents": [],
+  "mode": "pinned_sources_live_model",
+  "model": [],
+  "real_model_calls": 0,
+  "summary": {
+    "discovery_outcomes": {
+      "source_gap": 1
+    },
+    "document_jobs": {},
+    "model_budget": {
+      "reserved_or_spent_calls": 0,
+      "reserved_or_spent_tokens": 0,
+      "total_calls": 4,
+      "total_tokens": 12000
+    },
+    "model_jobs": {},
+    "model_routes": {},
+    "occurrences": 0,
+    "reported_usage": {},
+    "sec_status": {
+      "discovery_failed": 1
+    },
+    "securities": 1,
+    "simulated_usage": {},
+    "uncertain_model_jobs": 0
+  }
+}

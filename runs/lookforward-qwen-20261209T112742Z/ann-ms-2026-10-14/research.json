@@ -1,0 +1,293 @@
+{
+  "audit": {
+    "entries": [
+      {
+        "action": "batch_initialized",
+        "actor": "rule",
+        "at": "2026-12-09T11:57:44.703246+00:00",
+        "config_sha256": "ef6c825777b53c651635bb141dbe95e8e092bbe42a67f8af70e49685402aaed3",
+        "entry_hash": "0874d7d560f31597fa0991cae467fdb1970b8503e31c3c8c6ee4c430d9239b68",
+        "manifest_seed_count": 1,
+        "network_allowed": true,
+        "previous_hash": "",
+        "real_model_allowed": true,
+        "seeds_sha256": "b2a6ffc72b33f90bca44649175d983cb2b93dc98e2d821eeb45aff29b14ad28e",
+        "seq": 1,
+        "universe": [
+          "MS"
+        ],
+        "versions": [
+          "us-batch-6",
+          "content-parse-3",
+          "chunk-select-3",
+          "ai-reference-prompt-7",
+          "ai-reference-1"
+        ]
+      },
+      {
+        "action": "slice_started",
+        "actor": "scheduler",
+        "at": "2026-12-09T11:57:44.726672+00:00",
+        "entry_hash": "1c2933d81ed6dba4e324245756c86bac04c488517670c71ead0bdb384e63c5bb",
+        "max_jobs": 11,
+        "max_model_calls": 4,
+        "max_model_tokens": 12000,
+        "max_seconds": 300,
+        "previous_hash": "0874d7d560f31597fa0991cae467fdb1970b8503e31c3c8c6ee4c430d9239b68",
+        "retry_snapshots": false,
+        "seq": 2
+      },
+      {
+        "action": "discovery_recorded",
+        "actor": "rule",
+        "at": "2026-12-09T11:57:44.736444+00:00",
+        "attempts": [
+          {
+            "detail": "timeout: reading response body",
+            "document": {},
+            "elapsed_ms": 26909,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "TIMEOUT",
+            "route_version": "independent-us-discovery",
+            "seq": 1,
+            "source_type": "REGULATOR",
+            "step": "sec_submissions",
+            "url": "https://data.sec.gov/submissions/CIK0000895421.json"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+            "document": {},
+            "elapsed_ms": 50746,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 2,
+            "source_type": "ISSUER",
+            "step": "official_ir_home",
+            "url": "https://www.morganstanley.com/about-us-newsroom"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+            "document": {},
+            "elapsed_ms": 48760,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 3,
+            "source_type": "VENDOR",
+            "step": "search_publisher_archive",
+            "url": "https://www.nasdaq.com/market-activity/stocks/ms/press-releases"
+          }
+        ],
+        "candidate_links": [],
+        "entry_hash": "c82bee4b389a420c988d840d3ac2b9cf7bf40cfdba13ebf04a4f773942f308fb",
+        "previous_hash": "1c2933d81ed6dba4e324245756c86bac04c488517670c71ead0bdb384e63c5bb",
+        "rejected": [],
+        "seq": 3,
+        "summary": {
+          "attempt_counts": {
+            "ROBOTS_DISALLOWED": 2,
+            "TIMEOUT": 1
+          },
+          "candidate_checks": [],
+          "candidate_links": 0,
+          "coverage_gaps": [
+            "submissions_unavailable",
+            "ir_snapshot_or_budget_gap",
+            "source_attempt_incomplete"
+          ],
+          "discovery_outcome": "source_gap",
+          "documents_available": 0,
+          "ir": {
+            "archive_pages": [],
+            "archive_stop": "page_unavailable",
+            "complete": false,
+            "scope": "configured issuer archive and same-host articles",
+            "status": "home_unavailable",
+            "unavailable_page": "https://www.morganstanley.com/about-us-newsroom",
+            "unavailable_reason": "robots: robots.txt unreachable; not assuming permission (connection_deadline)"
+          },
+          "origin": "manifest",
+          "rejected_links": 0,
+          "research_agent": {
+            "actions": 1,
+            "actions_by_type": {
+              "navigate": 1
+            },
+            "added_candidates": 0,
+            "audit_head": "8c6d1113c9727a88e9a05a961a3982950aef04b829ba3d1893e2a82e4c51d37a",
+            "authority": "research_only",
+            "case_id": "9424de193c8d16e4a2ece78fa41aa67e900bc8d73132b205c2a283b010a19a41",
+            "continuation": {
+              "blocked_hosts": [
+                "www.morganstanley.com",
+                "www.nasdaq.com"
+              ],
+              "frontier": [],
+              "state": "waiting_sources"
+            },
+            "coverage_complete": false,
+            "initial_candidates": 0,
+            "model_selections": 0,
+            "planner_calls": 0,
+            "planner_reported_tokens": {},
+            "remaining_evidence_need": null,
+            "rounds": 1,
+            "stop": "no_new_permitted_leads"
+          },
+          "review_leads": [],
+          "sec": {
+            "cik": "895421",
+            "complete": false,
+            "identity_source": "registered_cohort",
+            "scope": "EDGAR recent current reports and selected exhibits",
+            "status": "submissions_unavailable"
+          },
+          "ticker": "MS"
+        },
+        "ticker": "MS"
+      },
+      {
+        "action": "slice_stopped",
+        "actor": "scheduler",
+        "at": "2026-12-09T11:57:44.740372+00:00",
+        "elapsed_ms": 25,
+        "entry_hash": "7819c47354cdaade6842f181e64f6ec7d1b8207fff567ceedb6e506f4ce2e02b",
+        "jobs_completed": {
+          "discovery": 1
+        },
+        "parse_cache": {
+          "hits": 0,
+          "misses": 0
+        },
+        "previous_hash": "c82bee4b389a420c988d840d3ac2b9cf7bf40cfdba13ebf04a4f773942f308fb",
+        "seq": 4,
+        "stop_reason": "idle"
+      }
+    ],
+    "head": "7819c47354cdaade6842f181e64f6ec7d1b8207fff567ceedb6e506f4ce2e02b",
+    "status": "verified"
+  },
+  "config": {
+    "caches": [
+      "E:\\work\\_UBS\\combined-ca\\runs\\lookforward-qwen-20261209T112742Z\\ann-ms-2026-10-14\\snapshots"
+    ],
+    "discovery_limits": {
+      "max_archive_pages": 4,
+      "max_docs": 3,
+      "max_filings": 10,
+      "max_ir_links": 5,
+      "max_ir_pages": 3
+    },
+    "end": "2026-10-14",
+    "implementation_sha256": "95d07222ba62dae617d135851e2514b2922d2d66dd4519a7506e0705031db52b",
+    "live_model_id": "qwen4-max",
+    "registry": {
+      "MS": {
+        "ir_home": "https://www.morganstanley.com/about-us-newsroom"
+      }
+    },
+    "simulate_model": false,
+    "start": "2026-10-14",
+    "versions": [
+      "us-batch-6",
+      "content-parse-3",
+      "chunk-select-3",
+      "ai-reference-prompt-7",
+      "ai-reference-1"
+    ]
+  },
+  "coverage": [
+    {
+      "attempt_counts": {
+        "ROBOTS_DISALLOWED": 2,
+        "TIMEOUT": 1
+      },
+      "candidate_checks": [],
+      "candidate_links": 0,
+      "coverage_gaps": [
+        "submissions_unavailable",
+        "ir_snapshot_or_budget_gap",
+        "source_attempt_incomplete"
+      ],
+      "discovery_outcome": "source_gap",
+      "documents_available": 0,
+      "elapsed_ms": 0,
+      "ir": {
+        "archive_pages": [],
+        "archive_stop": "page_unavailable",
+        "complete": false,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "home_unavailable",
+        "unavailable_page": "https://www.morganstanley.com/about-us-newsroom",
+        "unavailable_reason": "robots: robots.txt unreachable; not assuming permission (connection_deadline)"
+      },
+      "origin": "manifest",
+      "rejected_links": 0,
+      "research_agent": {
+        "actions": 1,
+        "actions_by_type": {
+          "navigate": 1
+        },
+        "added_candidates": 0,
+        "audit_head": "8c6d1113c9727a88e9a05a961a3982950aef04b829ba3d1893e2a82e4c51d37a",
+        "authority": "research_only",
+        "case_id": "9424de193c8d16e4a2ece78fa41aa67e900bc8d73132b205c2a283b010a19a41",
+        "continuation": {
+          "blocked_hosts": [
+            "www.morganstanley.com",
+            "www.nasdaq.com"
+          ],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 0,
+        "model_selections": 0,
+        "planner_calls": 0,
+        "planner_reported_tokens": {},
+        "remaining_evidence_need": null,
+        "rounds": 1,
+        "stop": "no_new_permitted_leads"
+      },
+      "review_leads": [],
+      "sec": {
+        "cik": "895421",
+        "complete": false,
+        "identity_source": "registered_cohort",
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "status": "submissions_unavailable"
+      },
+      "ticker": "MS"
+    }
+  ],
+  "documents": [],
+  "mode": "pinned_sources_live_model",
+  "model": [],
+  "real_model_calls": 0,
+  "summary": {
+    "discovery_outcomes": {
+      "source_gap": 1
+    },
+    "document_jobs": {},
+    "model_budget": {
+      "reserved_or_spent_calls": 0,
+      "reserved_or_spent_tokens": 0,
+      "total_calls": 4,
+      "total_tokens": 12000
+    },
+    "model_jobs": {},
+    "model_routes": {},
+    "occurrences": 0,
+    "reported_usage": {},
+    "sec_status": {
+      "submissions_unavailable": 1
+    },
+    "securities": 1,
+    "simulated_usage": {},
+    "uncertain_model_jobs": 0
+  }
+}

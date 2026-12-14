@@ -1,0 +1,151 @@
+{
+  "acquisition_elapsed_ms": 67236,
+  "candidate_count": 0,
+  "end": "2026-10-27",
+  "mode": "monitor-capture",
+  "securities": [
+    {
+      "attempt_counts": {
+        "NOT_FOUND": 1,
+        "ROBOTS_DISALLOWED": 2
+      },
+      "attempts": [
+        {
+          "detail": "robots.txt unreachable; not assuming permission (http_301)",
+          "document": {},
+          "elapsed_ms": 1104,
+          "from_cache": false,
+          "http_status": null,
+          "outcome": "ROBOTS_DISALLOWED",
+          "route_version": "independent-us-discovery",
+          "seq": 1,
+          "source_type": "ISSUER",
+          "step": "research_read_release",
+          "url": "https://www.wf.com/investor-relations/news/2026/wells-fargo-announces-common-stock-dividend.html"
+        },
+        {
+          "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+          "document": {},
+          "elapsed_ms": 49749,
+          "from_cache": false,
+          "http_status": null,
+          "outcome": "ROBOTS_DISALLOWED",
+          "route_version": "independent-us-discovery",
+          "seq": 2,
+          "source_type": "VENDOR",
+          "step": "search_publisher_archive",
+          "url": "https://www.nasdaq.com/market-activity/stocks/wfc/press-releases"
+        },
+        {
+          "detail": "not found",
+          "document": {},
+          "elapsed_ms": 1162,
+          "from_cache": false,
+          "http_status": 404,
+          "outcome": "NOT_FOUND",
+          "route_version": "independent-us-discovery",
+          "seq": 3,
+          "source_type": "ISSUER",
+          "step": "research_search_sitemap",
+          "url": "https://newsroom.wf.com/sitemap.xml"
+        }
+      ],
+      "candidates": [],
+      "error_diagnostic": {
+        "frames": [
+          {
+            "file": "run_independent_discovery.py",
+            "function": "_work",
+            "line": 280
+          },
+          {
+            "file": "us_discovery.py",
+            "function": "discover",
+            "line": 608
+          },
+          {
+            "file": "sec.py",
+            "function": "submissions",
+            "line": 91
+          },
+          {
+            "file": "net.py",
+            "function": "fetch_json",
+            "line": 618
+          },
+          {
+            "file": "net.py",
+            "function": "fetch",
+            "line": 504
+          },
+          {
+            "file": "net.py",
+            "function": "_write_cache",
+            "line": 365
+          },
+          {
+            "file": "snapshots.py",
+            "function": "preserve",
+            "line": 60
+          },
+          {
+            "file": "<stdin>",
+            "function": "atomic_write",
+            "line": 34
+          }
+        ],
+        "type": "FileNotFoundError"
+      },
+      "error_type": "FileNotFoundError",
+      "ir": {
+        "status": "scope_unknown"
+      },
+      "research_agent": {
+        "actions": 5,
+        "actions_by_type": {
+          "navigate": 4,
+          "read": 1
+        },
+        "added_candidates": 0,
+        "audit_head": "32fa2959a07218c43f2671ba89e7558cfe64da1b650baf4ddce23b92c26dc860",
+        "authority": "research_only",
+        "case_id": "c3a192f5df1da8fa60cf48ffeef241e7a8a25bd576e7dd0b395b1efc4d60818c",
+        "continuation": {
+          "blocked_hosts": [
+            "www.nasdaq.com",
+            "www.wf.com"
+          ],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 0,
+        "model_selections": 1,
+        "planner_calls": 1,
+        "planner_reported_tokens": {
+          "input": 959,
+          "output": 68
+        },
+        "remaining_evidence_need": null,
+        "rounds": 1,
+        "stop": "no_new_permitted_leads"
+      },
+      "review_leads": [],
+      "sec": {
+        "status": "discovery_failed"
+      },
+      "source_confirmation": {
+        "checks": [],
+        "unresolved_leads": [
+          {
+            "label": "Wells Fargo & Company Announces Common Stock Dividend",
+            "search_rank": 1,
+            "url": "https://www.wf.com/investor-relations/news/2026/wells-fargo-announces-common-stock-dividend.html"
+          }
+        ]
+      },
+      "ticker": "WFC"
+    }
+  ],
+  "start": "2026-10-27"
+}

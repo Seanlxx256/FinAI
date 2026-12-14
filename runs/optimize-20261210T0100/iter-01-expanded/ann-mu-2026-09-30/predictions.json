@@ -1,0 +1,140 @@
+{
+  "candidate_queue_sha256": "70e81d91d99e74ee0d06e2139860fd71e762b147a6ca3f6cec6a10fc44c5ad63",
+  "case_build_elapsed_ms": {
+    "MU": 57
+  },
+  "case_results_sha256": "aeb82b90243f33495f63df82e3a5ea9c31cd038ff7dae7df116ca1b4b4a4ab45",
+  "protocol_sha256": "9226c890bc75f582e0cc34a089509024e99f2708ed913f6fc202ae931661b860",
+  "research_sha256": "b4ebec6f6e4b60c91eca8ebb4d863cbe20a62574659abcbc127372f3787843b5",
+  "review_queue_sha256": "748d93dc91a60ace1771b5d29fcb644d9fc942f4e7e2fe0d794f594732403ead",
+  "rows": [
+    {
+      "candidates": [
+        {
+          "accession": "0000723125-26-000018",
+          "competing_components": [],
+          "doc_id": "7ef5043b4e588d3b",
+          "event_flags": [],
+          "event_type_hint": "CASH_DISTRIBUTION",
+          "fetched_at": "2026-12-09T17:45:42+00:00",
+          "field_suggestions": [
+            {
+              "extractor": "amount_per_share_v1",
+              "field": "distribution_amount",
+              "quote": "On September 30, 2026, Micron’s Board of Directors declared a quarterly dividend of $0.15 per share, payable in cash on October 29, 2026, to shareholders of record as of the close of business on October 14, 2026",
+              "span": [
+                3348,
+                3375
+              ],
+              "value": "0.15"
+            },
+            {
+              "extractor": "currency_symbol_derived_v1",
+              "field": "currency",
+              "quote": "On September 30, 2026, Micron’s Board of Directors declared a quarterly dividend of $0.15 per share, payable in cash on October 29, 2026, to shareholders of record as of the close of business on October 14, 2026",
+              "span": [
+                3348,
+                3375
+              ],
+              "value": "USD"
+            },
+            {
+              "extractor": "pay_payable_v1",
+              "field": "pay_date",
+              "quote": "On September 30, 2026, Micron’s Board of Directors declared a quarterly dividend of $0.15 per share, payable in cash on October 29, 2026, to shareholders of record as of the close of business on October 14, 2026",
+              "span": [
+                3377,
+                3412
+              ],
+              "value": "2026-10-29"
+            },
+            {
+              "extractor": "record_holders_v1",
+              "field": "record_date",
+              "quote": "On September 30, 2026, Micron’s Board of Directors declared a quarterly dividend of $0.15 per share, payable in cash on October 29, 2026, to shareholders of record as of the close of business on October 14, 2026",
+              "span": [
+                3417,
+                3487
+              ],
+              "value": "2026-10-14"
+            },
+            {
+              "extractor": "publication_date_v1",
+              "field": "announcement_date",
+              "quote": "",
+              "span": [],
+              "value": "2026-09-30"
+            }
+          ],
+          "publication_date": "2026-09-30",
+          "sha256": "37a5fcc56fc2f9015e9add7a179825900733f0049140b08544cf9230e403e3be",
+          "source_type": "REGULATOR",
+          "status": "needs_event_review",
+          "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm"
+        }
+      ],
+      "evidence_log_sha256": "dcef5dddb959d80c0c447f0730357afaf7372cd9e7dda3c17a81c1e664ccfe40",
+      "review_leads": [],
+      "ticker": "MU"
+    }
+  ],
+  "source_access_sha256": "eb28160f64dde2430c981d8e0ad20fe60d0c809238c07cdba68dbdb7e1960301",
+  "summary": {
+    "attributed_release_leads": 0,
+    "batch_outcomes": {
+      "candidate_found": 1
+    },
+    "candidates": 1,
+    "case_states": {
+      "human_review_required": 1
+    },
+    "context_calls": 0,
+    "continuation": {
+      "waiting_sources": 1
+    },
+    "document_model_calls": 1,
+    "initial_candidates": 1,
+    "issuer_status": {
+      "examined": 1
+    },
+    "model_configuration": "ready",
+    "model_selected_actions": 0,
+    "navigation_and_read_actions": {
+      "navigate": 2
+    },
+    "new_candidate_documents": 0,
+    "planner_calls": 0,
+    "planner_calls_cap": 3,
+    "real_model_calls": 1,
+    "research_actions": 2,
+    "research_policy": "agent",
+    "reserved_document_calls": 3,
+    "review_leads": 0,
+    "review_queue": {
+      "human_review": 2
+    },
+    "shared_model_usage": [
+      {
+        "calls": 1,
+        "state": "done",
+        "tokens": 527
+      }
+    ],
+    "tickers": 1,
+    "tickers_with_candidates": 1,
+    "wall_seconds": 86.25,
+    "work_slice": {
+      "elapsed_ms": 1358,
+      "jobs_completed": {
+        "discovery": 1,
+        "document": 1,
+        "model": 1
+      },
+      "parse_cache": {
+        "hits": 0,
+        "misses": 1
+      },
+      "stop_reason": "idle"
+    }
+  }
+}

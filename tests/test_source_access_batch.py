@@ -103,6 +103,19 @@ class SourceAccessBatchTests(unittest.TestCase):
         self.assertEqual(two.call_count, 2)
         self.assertEqual(self.batch.report()["shared_skips"], 2)
 
+    def test_index_timeout_is_not_retried_and_cooldown_skip_is_not_a_request(self):
+        opener = Mock(side_effect=TimeoutError("no headers"))
+        fetcher = Fetcher(self.root / "index" / "snapshots", Recorder("index"),
+                          opener=opener, access_batch=self.batch, network_retries=0)
+        fetcher.robots._apply("index.test", "User-agent: *\nDisallow:", "parsed")
+        first = self.fetch(fetcher, "https://index.test/first")
+        skipped = self.fetch(fetcher, "https://index.test/second")
+        self.assertEqual(first.outcome, Outcome.TIMEOUT)
+        self.assertIn("waiting for headers", first.detail)
+        self.assertEqual(skipped.outcome, Outcome.SKIPPED_COOLDOWN)
+        self.assertEqual(self.batch.report()["shared_skips"], 1)
+        opener.assert_called_once()
+
     def test_path_specific_disallow_does_not_suspend_origin(self):
         opener = Mock(side_effect=HTTPError("https://issuer.test/news", 404, "missing", {}, None))
         a, b = self.fetcher("A", opener), self.fetcher("B", opener)

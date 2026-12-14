@@ -1,0 +1,104 @@
+{
+  "acquisition_elapsed_ms": 206786,
+  "candidate_count": 0,
+  "end": "2026-10-14",
+  "mode": "monitor-capture",
+  "note": "Candidate coverage only. Review against source text and normalize stable event identities before official feed import.",
+  "securities": [
+    {
+      "attempt_counts": {
+        "ROBOTS_DISALLOWED": 2,
+        "TIMEOUT": 1
+      },
+      "attempts": [
+        {
+          "detail": "timeout: reading response body",
+          "document": {},
+          "elapsed_ms": 26909,
+          "from_cache": false,
+          "http_status": null,
+          "outcome": "TIMEOUT",
+          "route_version": "independent-us-discovery",
+          "seq": 1,
+          "source_type": "REGULATOR",
+          "step": "sec_submissions",
+          "url": "https://data.sec.gov/submissions/CIK0000895421.json"
+        },
+        {
+          "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+          "document": {},
+          "elapsed_ms": 50746,
+          "from_cache": false,
+          "http_status": null,
+          "outcome": "ROBOTS_DISALLOWED",
+          "route_version": "independent-us-discovery",
+          "seq": 2,
+          "source_type": "ISSUER",
+          "step": "official_ir_home",
+          "url": "https://www.morganstanley.com/about-us-newsroom"
+        },
+        {
+          "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+          "document": {},
+          "elapsed_ms": 48760,
+          "from_cache": false,
+          "http_status": null,
+          "outcome": "ROBOTS_DISALLOWED",
+          "route_version": "independent-us-discovery",
+          "seq": 3,
+          "source_type": "VENDOR",
+          "step": "search_publisher_archive",
+          "url": "https://www.nasdaq.com/market-activity/stocks/ms/press-releases"
+        }
+      ],
+      "candidate_checks": [],
+      "candidates": [],
+      "documents_available": 0,
+      "ir": {
+        "archive_pages": [],
+        "archive_stop": "page_unavailable",
+        "complete": false,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "home_unavailable",
+        "unavailable_page": "https://www.morganstanley.com/about-us-newsroom",
+        "unavailable_reason": "robots: robots.txt unreachable; not assuming permission (connection_deadline)"
+      },
+      "research_agent": {
+        "actions": 1,
+        "actions_by_type": {
+          "navigate": 1
+        },
+        "added_candidates": 0,
+        "audit_head": "8c6d1113c9727a88e9a05a961a3982950aef04b829ba3d1893e2a82e4c51d37a",
+        "authority": "research_only",
+        "case_id": "9424de193c8d16e4a2ece78fa41aa67e900bc8d73132b205c2a283b010a19a41",
+        "continuation": {
+          "blocked_hosts": [
+            "www.morganstanley.com",
+            "www.nasdaq.com"
+          ],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 0,
+        "model_selections": 0,
+        "planner_calls": 0,
+        "planner_reported_tokens": {},
+        "remaining_evidence_need": null,
+        "rounds": 1,
+        "stop": "no_new_permitted_leads"
+      },
+      "review_leads": [],
+      "sec": {
+        "cik": "895421",
+        "complete": false,
+        "identity_source": "registered_cohort",
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "status": "submissions_unavailable"
+      },
+      "ticker": "MS"
+    }
+  ],
+  "start": "2026-10-14"
+}

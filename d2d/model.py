@@ -56,6 +56,7 @@ class Outcome(str, Enum):
     ROBOTS_DISALLOWED = "ROBOTS_DISALLOWED"
     NOT_FOUND = "NOT_FOUND"
     NO_FIELD_EVIDENCE = "NO_FIELD_EVIDENCE"
+    SKIPPED_COOLDOWN = "SKIPPED_COOLDOWN"
     SKIPPED_DEAD_END = "SKIPPED_DEAD_END"
     SKIPPED_SUFFICIENT = "SKIPPED_SUFFICIENT"
     SECURITY_MISMATCH = "SECURITY_MISMATCH"
@@ -260,6 +261,7 @@ class VerificationResult:
             "attempts": len(self.attempts),
             "network_attempts": sum(1 for a in self.attempts
                                     if not a.from_cache and a.outcome not in (
+                                        Outcome.SKIPPED_COOLDOWN,
                                         Outcome.SKIPPED_DEAD_END,
                                         Outcome.SKIPPED_SUFFICIENT)),
             "elapsed_ms": self.elapsed_ms,

@@ -1,0 +1,122 @@
+{
+  "candidate_count": 0,
+  "end": "2026-09-10",
+  "mode": "monitor-capture",
+  "note": "Candidate coverage only. Review against source text and normalize stable event identities before official feed import.",
+  "securities": [
+    {
+      "attempt_counts": {
+        "HTTP_ERROR": 1,
+        "OK": 2
+      },
+      "attempts": [
+        {
+          "detail": "",
+          "document": {
+            "accession": "",
+            "content_quality": "ok",
+            "doc_id": "10ed83f06c63aea1",
+            "fetched_at": "2026-12-09T06:30:05+00:00",
+            "published": null,
+            "sha256": "c5759c47e560da0a6906e0b5b19b23b16812e6c2880efa34adf91877ec8d6772"
+          },
+          "elapsed_ms": 2656,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 1,
+          "source_type": "REGULATOR",
+          "step": "sec_submissions",
+          "url": "https://data.sec.gov/submissions/CIK0001326801.json"
+        },
+        {
+          "detail": "",
+          "document": {
+            "accession": "",
+            "content_quality": "ok",
+            "doc_id": "a4c018cb0a89a1ed",
+            "fetched_at": "2026-12-09T06:30:08+00:00",
+            "published": null,
+            "sha256": "048e753a3f104892949cd1e56ac6e0ebfb21c0b86c5aef8479d8c5ee40e9d8f2"
+          },
+          "elapsed_ms": 2465,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 2,
+          "source_type": "ISSUER",
+          "step": "official_ir_home",
+          "url": "https://investor.atmeta.com/investor-news/default.aspx"
+        },
+        {
+          "detail": "http 301 same-origin location https://investor.atmeta.com/home/default.aspx",
+          "document": {},
+          "elapsed_ms": 9530,
+          "from_cache": false,
+          "http_status": 301,
+          "outcome": "HTTP_ERROR",
+          "route_version": "independent-us-discovery",
+          "seq": 3,
+          "source_type": "ISSUER",
+          "step": "official_ir_root",
+          "url": "https://investor.atmeta.com/"
+        }
+      ],
+      "candidate_checks": [],
+      "candidates": [],
+      "documents_available": 0,
+      "ir": {
+        "archive_pages": [
+          {
+            "sha256": "048e753a3f104892949cd1e56ac6e0ebfb21c0b86c5aef8479d8c5ee40e9d8f2",
+            "url": "https://investor.atmeta.com/investor-news/default.aspx"
+          }
+        ],
+        "archive_stop": "no_next_link",
+        "budget_limited": false,
+        "candidate_links": 0,
+        "cdx_urls": [],
+        "complete": false,
+        "dated_articles": [],
+        "links_attempted": 0,
+        "ranked_links": 2,
+        "same_host_links": 0,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "examined",
+        "unresolved_navigation": true,
+        "zero_links_reason": "no_eligible_same_host_links"
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "1326801",
+        "complete": false,
+        "filings": [],
+        "filings_attempted": 0,
+        "identity_sha256": "c5759c47e560da0a6906e0b5b19b23b16812e6c2880efa34adf91877ec8d6772",
+        "identity_source": "registered_cohort",
+        "matching_filings": 0,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2024-07-17",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 0,
+          "filing_indexes_read": 0,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "ticker": "META"
+    }
+  ],
+  "start": "2026-09-10"
+}

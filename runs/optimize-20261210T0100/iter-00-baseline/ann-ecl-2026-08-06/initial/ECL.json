@@ -1,0 +1,142 @@
+{
+  "candidate_count": 0,
+  "end": "2026-08-06",
+  "mode": "monitor-capture",
+  "note": "Candidate coverage only. Review against source text and normalize stable event identities before official feed import.",
+  "securities": [
+    {
+      "attempt_counts": {
+        "HTTP_ERROR": 1,
+        "OK": 2,
+        "TIMEOUT": 1
+      },
+      "attempts": [
+        {
+          "detail": "",
+          "document": {
+            "accession": "",
+            "content_quality": "ok",
+            "doc_id": "beeb512d83cfaa20",
+            "fetched_at": "2026-12-09T17:05:55+00:00",
+            "published": null,
+            "sha256": "f3ba05b57d087de0a32239dec683366d9daba751a233b5e14cca8d327e5fac1f"
+          },
+          "elapsed_ms": 1010,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 1,
+          "source_type": "REGULATOR",
+          "step": "sec_submissions",
+          "url": "https://data.sec.gov/submissions/CIK0000031462.json"
+        },
+        {
+          "detail": "",
+          "document": {
+            "accession": "",
+            "content_quality": "ok",
+            "doc_id": "180fc3e7a7faee33",
+            "fetched_at": "2026-12-09T17:07:28+00:00",
+            "published": null,
+            "render": "unavailable: no chrome binary",
+            "render_decision": "no_rendered_document",
+            "sha256": "5635657e3fd30be2dad86059dd78b8f30a8ba1fb6325db536007a9a890aaea2d"
+          },
+          "elapsed_ms": 92612,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 2,
+          "source_type": "ISSUER",
+          "step": "official_ir_home",
+          "url": "https://investor.ecolab.com/news/default.aspx"
+        },
+        {
+          "detail": "http 301 same-origin location https://investor.ecolab.com/overview/default.aspx",
+          "document": {},
+          "elapsed_ms": 26112,
+          "from_cache": false,
+          "http_status": 301,
+          "outcome": "HTTP_ERROR",
+          "route_version": "independent-us-discovery",
+          "seq": 3,
+          "source_type": "ISSUER",
+          "step": "official_ir_root",
+          "url": "https://investor.ecolab.com/"
+        },
+        {
+          "detail": "timeout: waiting for headers",
+          "document": {},
+          "elapsed_ms": 14288,
+          "from_cache": false,
+          "http_status": null,
+          "outcome": "TIMEOUT",
+          "route_version": "independent-us-discovery",
+          "seq": 4,
+          "source_type": "ISSUER",
+          "step": "official_ir_announcement",
+          "url": "https://investor.ecolab.com/stock-information/dividend-history/default.aspx"
+        }
+      ],
+      "candidate_checks": [],
+      "candidates": [],
+      "documents_available": 0,
+      "ir": {
+        "archive_pages": [
+          {
+            "sha256": "5635657e3fd30be2dad86059dd78b8f30a8ba1fb6325db536007a9a890aaea2d",
+            "url": "https://investor.ecolab.com/news/default.aspx"
+          }
+        ],
+        "archive_stop": "no_next_link",
+        "budget_limited": false,
+        "candidate_links": 1,
+        "complete": false,
+        "dated_articles": [],
+        "links_attempted": 1,
+        "ranked_links": 2,
+        "same_host_links": 1,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "examined",
+        "unresolved_articles": [
+          {
+            "reason": "timeout: waiting for headers",
+            "sha256": "",
+            "url": "https://investor.ecolab.com/stock-information/dividend-history/default.aspx"
+          }
+        ]
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "31462",
+        "complete": false,
+        "filings": [],
+        "filings_attempted": 0,
+        "identity_sha256": "f3ba05b57d087de0a32239dec683366d9daba751a233b5e14cca8d327e5fac1f",
+        "identity_source": "registered_cohort",
+        "matching_filings": 0,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2020-07-02",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 0,
+          "filing_indexes_read": 0,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "ticker": "ECL"
+    }
+  ],
+  "start": "2026-08-06"
+}

@@ -1,0 +1,370 @@
+{
+  "audit": {
+    "entries": [
+      {
+        "action": "batch_initialized",
+        "actor": "rule",
+        "at": "2026-12-10T04:49:04.814937+00:00",
+        "config_sha256": "b5063401bc96228fe0bdf463fff2e43a81cbf3528be5cd169bc7466e0088dfb2",
+        "entry_hash": "efe3657f0809ff9440b3c9b833eac28b99d20d3c52a086677806fcac892039d1",
+        "manifest_seed_count": 1,
+        "network_allowed": true,
+        "previous_hash": "",
+        "real_model_allowed": true,
+        "seeds_sha256": "f05af0be77f3596a89ed362ba3ddbb8e7b1b1f8616d6743fe2dba5455caced9e",
+        "seq": 1,
+        "universe": [
+          "BMY"
+        ],
+        "versions": [
+          "us-batch-6",
+          "content-parse-3",
+          "chunk-select-3",
+          "ai-reference-prompt-7",
+          "ai-reference-1"
+        ]
+      },
+      {
+        "action": "slice_started",
+        "actor": "scheduler",
+        "at": "2026-12-10T04:49:04.823368+00:00",
+        "entry_hash": "062ed593b6fe6fd52f26b73fa20e1f03c2966f3dfe6c9c7d2f8425bb47fa0ffc",
+        "max_jobs": 11,
+        "max_model_calls": 4,
+        "max_model_tokens": 28000,
+        "max_seconds": 300,
+        "previous_hash": "efe3657f0809ff9440b3c9b833eac28b99d20d3c52a086677806fcac892039d1",
+        "retry_snapshots": false,
+        "seq": 2
+      },
+      {
+        "action": "discovery_recorded",
+        "actor": "rule",
+        "at": "2026-12-10T04:49:04.830932+00:00",
+        "attempts": [
+          {
+            "detail": "not found",
+            "document": {},
+            "elapsed_ms": 9228,
+            "from_cache": false,
+            "http_status": 404,
+            "outcome": "NOT_FOUND",
+            "route_version": "independent-us-discovery",
+            "seq": 1,
+            "source_type": "ISSUER",
+            "step": "research_search_sitemap",
+            "url": "https://news.bms.com/sitemap.xml"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+            "document": {},
+            "elapsed_ms": 49727,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 2,
+            "source_type": "VENDOR",
+            "step": "search_publisher_archive",
+            "url": "https://www.nasdaq.com/market-activity/stocks/bmy/press-releases"
+          }
+        ],
+        "candidate_links": [],
+        "entry_hash": "20b13dd3d2c562977c73618cd1d114e21ad365ec269a189c248dd93053840dc0",
+        "previous_hash": "062ed593b6fe6fd52f26b73fa20e1f03c2966f3dfe6c9c7d2f8425bb47fa0ffc",
+        "rejected": [],
+        "seq": 3,
+        "summary": {
+          "attempt_counts": {
+            "NOT_FOUND": 1,
+            "ROBOTS_DISALLOWED": 1
+          },
+          "candidate_links": 0,
+          "coverage_gaps": [
+            "discovery_failed",
+            "source_attempt_incomplete"
+          ],
+          "discovery_outcome": "source_gap",
+          "error_diagnostic": {
+            "frames": [
+              {
+                "file": "run_independent_discovery.py",
+                "function": "_work",
+                "line": 280
+              },
+              {
+                "file": "us_discovery.py",
+                "function": "discover",
+                "line": 608
+              },
+              {
+                "file": "sec.py",
+                "function": "submissions",
+                "line": 91
+              },
+              {
+                "file": "net.py",
+                "function": "fetch_json",
+                "line": 618
+              },
+              {
+                "file": "net.py",
+                "function": "fetch",
+                "line": 504
+              },
+              {
+                "file": "net.py",
+                "function": "_write_cache",
+                "line": 365
+              },
+              {
+                "file": "snapshots.py",
+                "function": "preserve",
+                "line": 60
+              },
+              {
+                "file": "<stdin>",
+                "function": "atomic_write",
+                "line": 34
+              }
+            ],
+            "type": "FileNotFoundError"
+          },
+          "error_type": "FileNotFoundError",
+          "ir": {
+            "status": "scope_unknown"
+          },
+          "origin": "manifest",
+          "rejected_links": 0,
+          "research_agent": {
+            "actions": 4,
+            "actions_by_type": {
+              "navigate": 4
+            },
+            "added_candidates": 0,
+            "audit_head": "6cfe48491b0016cadd96bd77c9d4ca37cc51cfdaff961f48f8f1884b9c0b8d77",
+            "authority": "research_only",
+            "case_id": "c3744368f0936620e8cec3ff1f6c974aaa8bd4f1478082d2051711ba9ac11422",
+            "continuation": {
+              "blocked_hosts": [
+                "www.nasdaq.com"
+              ],
+              "frontier": [],
+              "state": "waiting_sources"
+            },
+            "coverage_complete": false,
+            "initial_candidates": 0,
+            "model_selections": 1,
+            "planner_calls": 1,
+            "planner_reported_tokens": {
+              "input": 773,
+              "output": 81
+            },
+            "remaining_evidence_need": null,
+            "rounds": 1,
+            "stop": "no_new_permitted_leads"
+          },
+          "review_leads": [],
+          "sec": {
+            "status": "discovery_failed"
+          },
+          "source_confirmation": {
+            "checks": [],
+            "unresolved_leads": [
+              {
+                "label": "Bristol Myers Squibb Announces Dividend",
+                "search_rank": 1,
+                "url": "https://www.businesswire.com/news/home/20260916783123/en/Bristol-Myers-Squibb-Announces-Dividend"
+              }
+            ]
+          },
+          "ticker": "BMY"
+        },
+        "ticker": "BMY"
+      },
+      {
+        "action": "slice_stopped",
+        "actor": "scheduler",
+        "at": "2026-12-10T04:49:04.833216+00:00",
+        "elapsed_ms": 13,
+        "entry_hash": "fa1c4b985dabb952751e6aa6dad3e63ab70098ed4fcfdd4411beb028511d2e63",
+        "jobs_completed": {
+          "discovery": 1
+        },
+        "parse_cache": {
+          "hits": 0,
+          "misses": 0
+        },
+        "previous_hash": "20b13dd3d2c562977c73618cd1d114e21ad365ec269a189c248dd93053840dc0",
+        "seq": 4,
+        "stop_reason": "idle"
+      }
+    ],
+    "head": "fa1c4b985dabb952751e6aa6dad3e63ab70098ed4fcfdd4411beb028511d2e63",
+    "status": "verified"
+  },
+  "config": {
+    "caches": [
+      "E:\\work\\_UBS\\combined-ca\\runs\\optimize-20261210T0100\\diag-sibling-search-bmy-syk-wfc\\ann-bmy-2026-09-16\\snapshots"
+    ],
+    "discovery_limits": {
+      "max_archive_pages": 4,
+      "max_docs": 3,
+      "max_filings": 10,
+      "max_ir_links": 5,
+      "max_ir_pages": 3
+    },
+    "end": "2026-09-16",
+    "implementation_sha256": "f67cb4a66373956cce74d1e42bcc02b35fb2046cda1025d93ae914d08fe1a638",
+    "live_model_id": "qwen3.7-plus",
+    "registry": {
+      "BMY": {
+        "ir_home": "https://news.bms.com/news/default.aspx"
+      }
+    },
+    "simulate_model": false,
+    "start": "2026-09-16",
+    "versions": [
+      "us-batch-6",
+      "content-parse-3",
+      "chunk-select-3",
+      "ai-reference-prompt-7",
+      "ai-reference-1"
+    ]
+  },
+  "coverage": [
+    {
+      "attempt_counts": {
+        "NOT_FOUND": 1,
+        "ROBOTS_DISALLOWED": 1
+      },
+      "candidate_links": 0,
+      "coverage_gaps": [
+        "discovery_failed",
+        "source_attempt_incomplete"
+      ],
+      "discovery_outcome": "source_gap",
+      "elapsed_ms": 0,
+      "error_diagnostic": {
+        "frames": [
+          {
+            "file": "run_independent_discovery.py",
+            "function": "_work",
+            "line": 280
+          },
+          {
+            "file": "us_discovery.py",
+            "function": "discover",
+            "line": 608
+          },
+          {
+            "file": "sec.py",
+            "function": "submissions",
+            "line": 91
+          },
+          {
+            "file": "net.py",
+            "function": "fetch_json",
+            "line": 618
+          },
+          {
+            "file": "net.py",
+            "function": "fetch",
+            "line": 504
+          },
+          {
+            "file": "net.py",
+            "function": "_write_cache",
+            "line": 365
+          },
+          {
+            "file": "snapshots.py",
+            "function": "preserve",
+            "line": 60
+          },
+          {
+            "file": "<stdin>",
+            "function": "atomic_write",
+            "line": 34
+          }
+        ],
+        "type": "FileNotFoundError"
+      },
+      "error_type": "FileNotFoundError",
+      "ir": {
+        "status": "scope_unknown"
+      },
+      "origin": "manifest",
+      "rejected_links": 0,
+      "research_agent": {
+        "actions": 4,
+        "actions_by_type": {
+          "navigate": 4
+        },
+        "added_candidates": 0,
+        "audit_head": "6cfe48491b0016cadd96bd77c9d4ca37cc51cfdaff961f48f8f1884b9c0b8d77",
+        "authority": "research_only",
+        "case_id": "c3744368f0936620e8cec3ff1f6c974aaa8bd4f1478082d2051711ba9ac11422",
+        "continuation": {
+          "blocked_hosts": [
+            "www.nasdaq.com"
+          ],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 0,
+        "model_selections": 1,
+        "planner_calls": 1,
+        "planner_reported_tokens": {
+          "input": 773,
+          "output": 81
+        },
+        "remaining_evidence_need": null,
+        "rounds": 1,
+        "stop": "no_new_permitted_leads"
+      },
+      "review_leads": [],
+      "sec": {
+        "status": "discovery_failed"
+      },
+      "source_confirmation": {
+        "checks": [],
+        "unresolved_leads": [
+          {
+            "label": "Bristol Myers Squibb Announces Dividend",
+            "search_rank": 1,
+            "url": "https://www.businesswire.com/news/home/20260916783123/en/Bristol-Myers-Squibb-Announces-Dividend"
+          }
+        ]
+      },
+      "ticker": "BMY"
+    }
+  ],
+  "documents": [],
+  "mode": "pinned_sources_live_model",
+  "model": [],
+  "real_model_calls": 0,
+  "summary": {
+    "discovery_outcomes": {
+      "source_gap": 1
+    },
+    "document_jobs": {},
+    "model_budget": {
+      "reserved_or_spent_calls": 0,
+      "reserved_or_spent_tokens": 0,
+      "total_calls": 4,
+      "total_tokens": 28000
+    },
+    "model_jobs": {},
+    "model_routes": {},
+    "occurrences": 0,
+    "reported_usage": {},
+    "sec_status": {
+      "discovery_failed": 1
+    },
+    "securities": 1,
+    "simulated_usage": {},
+    "uncertain_model_jobs": 0
+  }
+}

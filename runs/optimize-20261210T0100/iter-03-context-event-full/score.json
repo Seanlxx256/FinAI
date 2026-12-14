@@ -1,0 +1,5627 @@
+{
+  "groups": {
+    "ann": {
+      "tasks": 38,
+      "finished": 38,
+      "configured_references": 39,
+      "evaluated_references": 39,
+      "located": 17,
+      "read": 17,
+      "found": 15,
+      "exact_links_from_gpt": 0,
+      "reference_fields": 118,
+      "paired_fields": 45,
+      "fields_by_result": {
+        "pass": 45
+      },
+      "all_known_fields_pass": 15,
+      "ambiguous": 1,
+      "unadjudicated_candidates": 4,
+      "api_attempts": 50,
+      "api_states": {
+        "succeeded": 50
+      },
+      "api_errors": {},
+      "reported_input": 32378,
+      "reported_output": 3776,
+      "no_complete_receipt": 0,
+      "web_calls_reported": 0,
+      "elapsed_seconds": 3621.29
+    },
+    "ann_review": {
+      "tasks": 2,
+      "finished": 2,
+      "configured_references": 2,
+      "evaluated_references": 2,
+      "located": 0,
+      "read": 0,
+      "found": 0,
+      "exact_links_from_gpt": 0,
+      "reference_fields": 6,
+      "paired_fields": 0,
+      "fields_by_result": {},
+      "all_known_fields_pass": 0,
+      "ambiguous": 0,
+      "unadjudicated_candidates": 0,
+      "api_attempts": 1,
+      "api_states": {
+        "succeeded": 1
+      },
+      "api_errors": {},
+      "reported_input": 785,
+      "reported_output": 64,
+      "no_complete_receipt": 0,
+      "web_calls_reported": 0,
+      "elapsed_seconds": 105.98
+    },
+    "pay_past": {
+      "tasks": 0,
+      "finished": 0,
+      "configured_references": 0,
+      "evaluated_references": 0,
+      "located": 0,
+      "read": 0,
+      "found": 0,
+      "exact_links_from_gpt": 0,
+      "reference_fields": 0,
+      "paired_fields": 0,
+      "fields_by_result": {},
+      "all_known_fields_pass": 0,
+      "ambiguous": 0,
+      "unadjudicated_candidates": 0,
+      "api_attempts": 0,
+      "api_states": {},
+      "api_errors": {},
+      "reported_input": 0,
+      "reported_output": 0,
+      "no_complete_receipt": 0,
+      "web_calls_reported": 0,
+      "elapsed_seconds": 0
+    },
+    "pay_future": {
+      "tasks": 0,
+      "finished": 0,
+      "configured_references": 0,
+      "evaluated_references": 0,
+      "located": 0,
+      "read": 0,
+      "found": 0,
+      "exact_links_from_gpt": 0,
+      "reference_fields": 0,
+      "paired_fields": 0,
+      "fields_by_result": {},
+      "all_known_fields_pass": 0,
+      "ambiguous": 0,
+      "unadjudicated_candidates": 0,
+      "api_attempts": 0,
+      "api_states": {},
+      "api_errors": {},
+      "reported_input": 0,
+      "reported_output": 0,
+      "no_complete_receipt": 0,
+      "web_calls_reported": 0,
+      "elapsed_seconds": 0
+    }
+  },
+  "overall": {
+    "tasks": 40,
+    "finished": 40,
+    "configured_references": 41,
+    "evaluated_references": 41,
+    "located": 17,
+    "read": 17,
+    "found": 15,
+    "exact_links_from_gpt": 0,
+    "reference_fields": 124,
+    "paired_fields": 45,
+    "fields_by_result": {
+      "pass": 45
+    },
+    "all_known_fields_pass": 15,
+    "ambiguous": 1,
+    "unadjudicated_candidates": 4,
+    "api_attempts": 51,
+    "api_states": {
+      "succeeded": 51
+    },
+    "api_errors": {},
+    "reported_input": 33163,
+    "reported_output": 3840,
+    "no_complete_receipt": 0,
+    "web_calls_reported": 0,
+    "elapsed_seconds": 3727.27
+  },
+  "source_sha256": "0c33a56ebf8f1681b1763dbdaa23b973db372078fde065493444f85dbf8df07c",
+  "excluded": [],
+  "tasks": [
+    {
+      "task": {
+        "id": "ann-aapl-2026-11-02",
+        "type": "ann",
+        "ticker": "AAPL",
+        "target": "2026-11-02",
+        "start": "2026-11-02",
+        "end": "2026-11-02",
+        "prospective": false
+      },
+      "execution": {
+        "id": "ann-aapl-2026-11-02",
+        "exit_code": 0,
+        "wall_seconds": 92.53,
+        "model": "qwen4-max",
+        "ended_utc": "2026-12-09T18:21:26.465426+00:00"
+      },
+      "finished": true,
+      "elapsed_seconds": 91.45,
+      "model_config": "ready",
+      "verdicts": {
+        "human_review_required": 1
+      },
+      "references": [
+        {
+          "reference_id": "aapl-div-2026-11-12",
+          "reference_url": "https://www.apple.com/ie/newsroom/2026/11/apple-reports-fourth-quarter-results/",
+          "found_event": true,
+          "ambiguous": false,
+          "located_source": true,
+          "read_source": true,
+          "reference_link_in_gpt_hits": false,
+          "expected_fields": {
+            "amount": "0.27",
+            "record_date": "2026-11-12",
+            "pay_date": "2026-11-16"
+          },
+          "field_result": {
+            "fields": {
+              "amount": {
+                "outcome": "pass",
+                "expected": "0.27",
+                "actual": "0.27",
+                "quote": "dividend of $0.27 per share",
+                "span": [
+                  2006,
+                  2033
+                ],
+                "source": {
+                  "paragraph_id": "p1"
+                }
+              },
+              "record_date": {
+                "outcome": "pass",
+                "expected": "2026-11-12",
+                "actual": "2026-11-12",
+                "quote": "shareholders of record as of the close of business on November 12, 2026",
+                "span": [
+                  2114,
+                  2185
+                ],
+                "source": {
+                  "paragraph_id": "p1"
+                }
+              },
+              "pay_date": {
+                "outcome": "pass",
+                "expected": "2026-11-16",
+                "actual": "2026-11-16",
+                "quote": "payable on November 16, 2026",
+                "span": [
+                  2081,
+                  2109
+                ],
+                "source": {
+                  "paragraph_id": "p1"
+                }
+              }
+            },
+            "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000024/a8-kex991q4202609262026.htm",
+            "origin": "rule_events"
+          },
+          "matched_sources": [
+            {
+              "origin": "rule_events",
+              "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000024/a8-kex991q4202609262026.htm",
+              "sha256": "de68ab916adec6e40a4e199487c2e927f213969b28858007c01114ec45132748",
+              "publication": "2026-11-02",
+              "fields": {
+                "amount": {
+                  "quote": "dividend of $0.27 per share",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    2006,
+                    2033
+                  ],
+                  "value": "0.27"
+                },
+                "pay_date": {
+                  "quote": "payable on November 16, 2026",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    2081,
+                    2109
+                  ],
+                  "value": "2026-11-16"
+                },
+                "record_date": {
+                  "quote": "shareholders of record as of the close of business on November 12, 2026",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    2114,
+                    2185
+                  ],
+                  "value": "2026-11-12"
+                }
+              },
+              "values": {
+                "amount": "0.27",
+                "pay_date": "2026-11-16",
+                "record_date": "2026-11-12"
+              }
+            },
+            {
+              "origin": "model_events",
+              "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000024/a8-kex991q4202609262026.htm",
+              "sha256": "de68ab916adec6e40a4e199487c2e927f213969b28858007c01114ec45132748",
+              "publication": "2026-11-02",
+              "fields": {
+                "amount": {
+                  "quote": "dividend of $0.27 per share",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    2006,
+                    2033
+                  ],
+                  "value": "0.27"
+                },
+                "pay_date": {
+                  "quote": "payable on November 16, 2026",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    2081,
+                    2109
+                  ],
+                  "value": "2026-11-16"
+                },
+                "record_date": {
+                  "quote": "shareholders of record as of the close of business on November 12, 2026",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    2114,
+                    2185
+                  ],
+                  "value": "2026-11-12"
+                }
+              },
+              "values": {
+                "amount": "0.27",
+                "pay_date": "2026-11-16",
+                "record_date": "2026-11-12"
+              }
+            }
+          ]
+        }
+      ],
+      "nonmatched_candidate_groups": 0,
+      "gpt": [
+        {
+          "operation": "28fb82c6244c4a9cbeda82b36b801c39",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 378,
+          "output_tokens": 23,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        },
+        {
+          "operation": "inspect_declaration_context",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 858,
+          "output_tokens": 116,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        },
+        {
+          "operation": "682daaca22f24d9daeffaf642cbf2547",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 306,
+          "output_tokens": 13,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        }
+      ],
+      "web_observations": [],
+      "access_gaps": [
+        {
+          "step": "official_ir_home",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 301 same-origin location https://investor.apple.com/investor-relations/default.aspx",
+          "url": "https://investor.apple.com/",
+          "http_status": 301
+        },
+        {
+          "step": "research_search_sitemap",
+          "outcome": "NOT_FOUND",
+          "detail": "not found",
+          "url": "https://investor.apple.com/sitemap.xml",
+          "http_status": 404
+        }
+      ]
+    },
+    {
+      "task": {
+        "id": "ann-abbv-2026-09-10",
+        "type": "ann",
+        "ticker": "ABBV",
+        "target": "2026-09-10",
+        "start": "2026-09-10",
+        "end": "2026-09-10",
+        "prospective": false
+      },
+      "execution": {
+        "id": "ann-abbv-2026-09-10",
+        "exit_code": 0,
+        "wall_seconds": 106.41,
+        "model": "qwen4-max",
+        "ended_utc": "2026-12-09T18:21:40.346397+00:00"
+      },
+      "finished": true,
+      "elapsed_seconds": 105.33,
+      "model_config": "ready",
+      "verdicts": {
+        "needs_evidence": 1
+      },
+      "references": [
+        {
+          "reference_id": "abbv-div-2026-10-15",
+          "reference_url": "https://news.abbvie.com/2026-09-10-AbbVie-Declares-Quarterly-Dividend",
+          "found_event": false,
+          "ambiguous": false,
+          "located_source": false,
+          "read_source": false,
+          "reference_link_in_gpt_hits": false,
+          "expected_fields": {
+            "amount": "1.73",
+            "record_date": "2026-10-15",
+            "pay_date": "2026-11-16"
+          },
+          "field_result": null,
+          "matched_sources": []
+        }
+      ],
+      "nonmatched_candidate_groups": 0,
+      "gpt": [],
+      "web_observations": [],
+      "access_gaps": [
+        {
+          "step": "official_ir_announcement",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 301 same-origin location https://news.abbvie.com/email-alerts",
+          "url": "https://news.abbvie.com/index.php?s=20300",
+          "http_status": 301
+        },
+        {
+          "step": "search_publisher_archive",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+          "url": "https://www.nasdaq.com/market-activity/stocks/abbv/press-releases",
+          "http_status": null
+        }
+      ]
+    },
+    {
+      "task": {
+        "id": "ann-abbv-2026-10-30",
+        "type": "ann",
+        "ticker": "ABBV",
+        "target": "2026-10-30",
+        "start": "2026-10-30",
+        "end": "2026-10-30",
+        "prospective": false
+      },
+      "execution": {
+        "id": "ann-abbv-2026-10-30",
+        "exit_code": 0,
+        "wall_seconds": 58.75,
+        "model": "qwen4-max",
+        "ended_utc": "2026-12-09T18:20:52.686449+00:00"
+      },
+      "finished": true,
+      "elapsed_seconds": 57.65,
+      "model_config": "ready",
+      "verdicts": {
+        "human_review_required": 1
+      },
+      "references": [
+        {
+          "reference_id": "abbv-div-2027-01-15",
+          "reference_url": "https://news.abbvie.com/2026-10-30-AbbVie-Reports-Third-Quarter-2026-Financial-Results",
+          "found_event": true,
+          "ambiguous": false,
+          "located_source": true,
+          "read_source": true,
+          "reference_link_in_gpt_hits": false,
+          "expected_fields": {
+            "amount": "1.82",
+            "record_date": "2027-01-15",
+            "pay_date": "2027-02-16"
+          },
+          "field_result": {
+            "fields": {
+              "amount": {
+                "outcome": "pass",
+                "expected": "1.82",
+                "actual": "1.82",
+                "quote": " to $1.82 per share",
+                "span": [
+                  20301,
+                  20320
+                ],
+                "source": {
+                  "paragraph_id": "p3"
+                }
+              },
+              "record_date": {
+                "outcome": "pass",
+                "expected": "2027-01-15",
+                "actual": "2027-01-15",
+                "quote": "shareholders of record as of January 15, 2027",
+                "span": [
+                  20381,
+                  20426
+                ],
+                "source": {
+                  "paragraph_id": "p3"
+                }
+              },
+              "pay_date": {
+                "outcome": "pass",
+                "expected": "2027-02-16",
+                "actual": "2027-02-16",
+                "quote": "payable on February 16, 2027",
+                "span": [
+                  20349,
+                  20377
+                ],
+                "source": {
+                  "paragraph_id": "p3"
+                }
+              }
+            },
+            "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000033/abbv-20260930xexhibit991.htm",
+            "origin": "rule_events"
+          },
+          "matched_sources": [
+            {
+              "origin": "rule_events",
+              "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000033/abbv-20260930xexhibit991.htm",
+              "sha256": "34e5256fb04759314b1916968a35c8ddc4b62afd69877ca411b1b44d38aa300f",
+              "publication": "2026-10-30",
+              "fields": {
+                "amount": {
+                  "quote": " to $1.82 per share",
+                  "source": {
+                    "paragraph_id": "p3"
+                  },
+                  "span": [
+                    20301,
+                    20320
+                  ],
+                  "value": "1.82"
+                },
+                "pay_date": {
+                  "quote": "payable on February 16, 2027",
+                  "source": {
+                    "paragraph_id": "p3"
+                  },
+                  "span": [
+                    20349,
+                    20377
+                  ],
+                  "value": "2027-02-16"
+                },
+                "record_date": {
+                  "quote": "shareholders of record as of January 15, 2027",
+                  "source": {
+                    "paragraph_id": "p3"
+                  },
+                  "span": [
+                    20381,
+                    20426
+                  ],
+                  "value": "2027-01-15"
+                }
+              },
+              "values": {
+                "amount": "1.82",
+                "pay_date": "2027-02-16",
+                "record_date": "2027-01-15"
+              }
+            },
+            {
+              "origin": "model_events",
+              "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000033/abbv-20260930xexhibit991.htm",
+              "sha256": "34e5256fb04759314b1916968a35c8ddc4b62afd69877ca411b1b44d38aa300f",
+              "publication": "2026-10-30",
+              "fields": {
+                "amount": {
+                  "quote": " to $1.82 per share",
+                  "source": {
+                    "paragraph_id": "p3"
+                  },
+                  "span": [
+                    20301,
+                    20320
+                  ],
+                  "value": "1.82"
+                },
+                "pay_date": {
+                  "quote": "payable on February 16, 2027",
+                  "source": {
+                    "paragraph_id": "p3"
+                  },
+                  "span": [
+                    20349,
+                    20377
+                  ],
+                  "value": "2027-02-16"
+                },
+                "record_date": {
+                  "quote": "shareholders of record as of January 15, 2027",
+                  "source": {
+                    "paragraph_id": "p3"
+                  },
+                  "span": [
+                    20381,
+                    20426
+                  ],
+                  "value": "2027-01-15"
+                }
+              },
+              "values": {
+                "amount": "1.82",
+                "pay_date": "2027-02-16",
+                "record_date": "2027-01-15"
+              }
+            }
+          ]
+        }
+      ],
+      "nonmatched_candidate_groups": 0,
+      "gpt": [
+        {
+          "operation": "c69bfc49efca4c7e85f0fa09732d553f",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 582,
+          "output_tokens": 23,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        }
+      ],
+      "web_observations": [],
+      "access_gaps": [
+        {
+          "step": "official_ir_announcement",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 301 same-origin location https://news.abbvie.com/email-alerts",
+          "url": "https://news.abbvie.com/index.php?s=20300",
+          "http_status": 301
+        }
+      ]
+    },
+    {
+      "task": {
+        "id": "ann-aph-2026-08-06",
+        "type": "ann",
+        "ticker": "APH",
+        "target": "2026-08-06",
+        "start": "2026-08-06",
+        "end": "2026-08-06",
+        "prospective": false
+      },
+      "execution": {
+        "id": "ann-aph-2026-08-06",
+        "exit_code": 0,
+        "wall_seconds": 82.64,
+        "model": "qwen4-max",
+        "ended_utc": "2026-12-09T18:21:16.578544+00:00"
+      },
+      "finished": true,
+      "elapsed_seconds": 81.6,
+      "model_config": "ready",
+      "verdicts": {
+        "human_review_required": 1
+      },
+      "references": [
+        {
+          "reference_id": "aph-div-2026-09-22",
+          "reference_url": "https://investors.amphenol.com/news-and-events/news-details/2026/Amphenol-Announces-Two-for-One-Stock-Split-and-Third-Quarter-2026-Dividend/default.aspx",
+          "found_event": false,
+          "ambiguous": true,
+          "located_source": false,
+          "read_source": false,
+          "reference_link_in_gpt_hits": false,
+          "expected_fields": {
+            "amount": "0.125",
+            "record_date": "2026-09-22",
+            "pay_date": "2026-10-14"
+          },
+          "field_result": null,
+          "matched_sources": []
+        }
+      ],
+      "nonmatched_candidate_groups": 2,
+      "gpt": [
+        {
+          "operation": "inspect_declaration_context",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 653,
+          "output_tokens": 169,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        },
+        {
+          "operation": "70419819de44406b9edd98a63277f413",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 676,
+          "output_tokens": 23,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        }
+      ],
+      "web_observations": [],
+      "access_gaps": [
+        {
+          "step": "official_ir_root",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 301 same-origin location https://investors.amphenol.com/home/default.aspx",
+          "url": "https://investors.amphenol.com/",
+          "http_status": 301
+        },
+        {
+          "step": "research_search_sitemap",
+          "outcome": "NOT_FOUND",
+          "detail": "not found",
+          "url": "https://investors.amphenol.com/sitemap.xml",
+          "http_status": 404
+        }
+      ]
+    },
+    {
+      "task": {
+        "id": "ann-aph-2026-10-28",
+        "type": "ann",
+        "ticker": "APH",
+        "target": "2026-10-28",
+        "start": "2026-10-28",
+        "end": "2026-10-28",
+        "prospective": false
+      },
+      "execution": {
+        "id": "ann-aph-2026-10-28",
+        "exit_code": 0,
+        "wall_seconds": 83.07,
+        "model": "qwen4-max",
+        "ended_utc": "2026-12-09T18:21:17.005513+00:00"
+      },
+      "finished": true,
+      "elapsed_seconds": 81.99,
+      "model_config": "ready",
+      "verdicts": {
+        "human_review_required": 1
+      },
+      "references": [
+        {
+          "reference_id": "aph-div-2026-12-22",
+          "reference_url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926119421/aph-ex99d1.htm",
+          "found_event": true,
+          "ambiguous": false,
+          "located_source": true,
+          "read_source": true,
+          "reference_link_in_gpt_hits": false,
+          "expected_fields": {
+            "amount": "0.15",
+            "record_date": "2026-12-22",
+            "pay_date": "2027-01-13"
+          },
+          "field_result": {
+            "fields": {
+              "amount": {
+                "outcome": "pass",
+                "expected": "0.15",
+                "actual": "0.15",
+                "quote": "to $0.15 per share",
+                "span": [
+                  4785,
+                  4803
+                ],
+                "source": {
+                  "paragraph_id": "p3"
+                }
+              },
+              "record_date": {
+                "outcome": "pass",
+                "expected": "2026-12-22",
+                "actual": "2026-12-22",
+                "quote": "shareholders of record as of December 22, 2026",
+                "span": [
+                  4887,
+                  4933
+                ],
+                "source": {
+                  "paragraph_id": "p3"
+                }
+              },
+              "pay_date": {
+                "outcome": "pass",
+                "expected": "2027-01-13",
+                "actual": "2027-01-13",
+                "quote": "paid on January 13, 2027",
+                "span": [
+                  4859,
+                  4883
+                ],
+                "source": {
+                  "paragraph_id": "p3"
+                }
+              }
+            },
+            "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926119421/aph-ex99d1.htm",
+            "origin": "rule_events"
+          },
+          "matched_sources": [
+            {
+              "origin": "rule_events",
+              "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926119421/aph-ex99d1.htm",
+              "sha256": "2fa8984ba7b06ee44bf751a84b0a1e6ee44c82b5043b368b3a1ed73bda0d3f96",
+              "publication": "2026-10-28",
+              "fields": {
+                "amount": {
+                  "quote": "to $0.15 per share",
+                  "source": {
+                    "paragraph_id": "p3"
+                  },
+                  "span": [
+                    4785,
+                    4803
+                  ],
+                  "value": "0.15"
+                },
+                "pay_date": {
+                  "quote": "paid on January 13, 2027",
+                  "source": {
+                    "paragraph_id": "p3"
+                  },
+                  "span": [
+                    4859,
+                    4883
+                  ],
+                  "value": "2027-01-13"
+                },
+                "record_date": {
+                  "quote": "shareholders of record as of December 22, 2026",
+                  "source": {
+                    "paragraph_id": "p3"
+                  },
+                  "span": [
+                    4887,
+                    4933
+                  ],
+                  "value": "2026-12-22"
+                }
+              },
+              "values": {
+                "amount": "0.15",
+                "pay_date": "2027-01-13",
+                "record_date": "2026-12-22"
+              }
+            },
+            {
+              "origin": "model_events",
+              "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926119421/aph-ex99d1.htm",
+              "sha256": "2fa8984ba7b06ee44bf751a84b0a1e6ee44c82b5043b368b3a1ed73bda0d3f96",
+              "publication": "2026-10-28",
+              "fields": {
+                "amount": {
+                  "quote": "to $0.15 per share",
+                  "source": {
+                    "paragraph_id": "p3"
+                  },
+                  "span": [
+                    4785,
+                    4803
+                  ],
+                  "value": "0.15"
+                },
+                "pay_date": {
+                  "quote": "paid on January 13, 2027",
+                  "source": {
+                    "paragraph_id": "p3"
+                  },
+                  "span": [
+                    4859,
+                    4883
+                  ],
+                  "value": "2027-01-13"
+                },
+                "record_date": {
+                  "quote": "shareholders of record as of December 22, 2026",
+                  "source": {
+                    "paragraph_id": "p3"
+                  },
+                  "span": [
+                    4887,
+                    4933
+                  ],
+                  "value": "2026-12-22"
+                }
+              },
+              "values": {
+                "amount": "0.15",
+                "pay_date": "2027-01-13",
+                "record_date": "2026-12-22"
+              }
+            }
+          ]
+        }
+      ],
+      "nonmatched_candidate_groups": 0,
+      "gpt": [
+        {
+          "operation": "0e1363df5d2744a1b319b6f5459487ce",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 373,
+          "output_tokens": 23,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        },
+        {
+          "operation": "98ea168f73b84c2eadc0440583db187c",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 486,
+          "output_tokens": 23,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        },
+        {
+          "operation": "inspect_declaration_context",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 540,
+          "output_tokens": 112,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        }
+      ],
+      "web_observations": [],
+      "access_gaps": [
+        {
+          "step": "official_ir_root",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 301 same-origin location https://investors.amphenol.com/home/default.aspx",
+          "url": "https://investors.amphenol.com/",
+          "http_status": 301
+        },
+        {
+          "step": "research_search_sitemap",
+          "outcome": "NOT_FOUND",
+          "detail": "not found",
+          "url": "https://investors.amphenol.com/sitemap.xml",
+          "http_status": 404
+        }
+      ]
+    },
+    {
+      "task": {
+        "id": "ann-avgo-2026-09-02",
+        "type": "ann",
+        "ticker": "AVGO",
+        "target": "2026-09-02",
+        "start": "2026-09-02",
+        "end": "2026-09-02",
+        "prospective": false
+      },
+      "execution": {
+        "id": "ann-avgo-2026-09-02",
+        "exit_code": 0,
+        "wall_seconds": 52.18,
+        "model": "qwen4-max",
+        "ended_utc": "2026-12-09T18:21:44.866745+00:00"
+      },
+      "finished": true,
+      "elapsed_seconds": 51.52,
+      "model_config": "ready",
+      "verdicts": {
+        "human_review_required": 1
+      },
+      "references": [
+        {
+          "reference_id": "avgo-div-2026-09-21",
+          "reference_url": "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-third-quarter-fiscal-year-2026-financial",
+          "found_event": true,
+          "ambiguous": false,
+          "located_source": true,
+          "read_source": true,
+          "reference_link_in_gpt_hits": false,
+          "expected_fields": {
+            "amount": "0.65",
+            "record_date": "2026-09-21",
+            "pay_date": "2026-09-30"
+          },
+          "field_result": {
+            "fields": {
+              "amount": {
+                "outcome": "pass",
+                "expected": "0.65",
+                "actual": "0.65",
+                "quote": "$0.65 per share",
+                "span": [
+                  4831,
+                  4846
+                ],
+                "source": {
+                  "paragraph_id": "context_proposal"
+                }
+              },
+              "record_date": {
+                "outcome": "pass",
+                "expected": "2026-09-21",
+                "actual": "2026-09-21",
+                "quote": "stockholders of record at the close of business (5:00 p.m. Eastern Time) on September 21, 2026",
+                "span": [
+                  4897,
+                  4991
+                ],
+                "source": {
+                  "paragraph_id": "context_proposal"
+                }
+              },
+              "pay_date": {
+                "outcome": "pass",
+                "expected": "2026-09-30",
+                "actual": "2026-09-30",
+                "quote": "payable on September 30, 2026",
+                "span": [
+                  4864,
+                  4893
+                ],
+                "source": {
+                  "paragraph_id": "context_proposal"
+                }
+              }
+            },
+            "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000076/avgo-08022026x8kxex99.htm",
+            "origin": "model_events"
+          },
+          "matched_sources": [
+            {
+              "origin": "model_events",
+              "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000076/avgo-08022026x8kxex99.htm",
+              "sha256": "06a762e0369b5619753acebf7c6f36d9066c3335b0b15ebf5be4d9dc7c36a7ab",
+              "publication": "2026-09-02",
+              "fields": {
+                "amount": {
+                  "quote": "$0.65 per share",
+                  "source": {
+                    "paragraph_id": "context_proposal"
+                  },
+                  "span": [
+                    4831,
+                    4846
+                  ],
+                  "value": "0.65"
+                },
+                "pay_date": {
+                  "quote": "payable on September 30, 2026",
+                  "source": {
+                    "paragraph_id": "context_proposal"
+                  },
+                  "span": [
+                    4864,
+                    4893
+                  ],
+                  "value": "2026-09-30"
+                },
+                "record_date": {
+                  "quote": "stockholders of record at the close of business (5:00 p.m. Eastern Time) on September 21, 2026",
+                  "source": {
+                    "paragraph_id": "context_proposal"
+                  },
+                  "span": [
+                    4897,
+                    4991
+                  ],
+                  "value": "2026-09-21"
+                }
+              },
+              "values": {
+                "amount": "0.65",
+                "pay_date": "2026-09-30",
+                "record_date": "2026-09-21"
+              }
+            },
+            {
+              "origin": "rule_events",
+              "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000076/avgo-20260902.htm",
+              "sha256": "be41ab8df64ade644273924616f931b128bb892de881131d07d71a9cccb3c052",
+              "publication": "2026-09-02",
+              "fields": {
+                "amount": {
+                  "quote": "dividend on the Company’s common stock of $0.65 per share",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    2626,
+                    2683
+                  ],
+                  "value": "0.65"
+                },
+                "pay_date": {
+                  "quote": "payable on September 30, 2026",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    2702,
+                    2731
+                  ],
+                  "value": "2026-09-30"
+                },
+                "record_date": {
+                  "quote": "stockholders of record at the close of business (5:00 p.m., Eastern Time) on September 21, 2026",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    2742,
+                    2837
+                  ],
+                  "value": "2026-09-21"
+                }
+              },
+              "values": {
+                "amount": "0.65",
+                "pay_date": "2026-09-30",
+                "record_date": "2026-09-21"
+              }
+            },
+            {
+              "origin": "model_events",
+              "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000076/avgo-20260902.htm",
+              "sha256": "be41ab8df64ade644273924616f931b128bb892de881131d07d71a9cccb3c052",
+              "publication": "2026-09-02",
+              "fields": {
+                "amount": {
+                  "quote": "dividend on the Company’s common stock of $0.65 per share",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    2626,
+                    2683
+                  ],
+                  "value": "0.65"
+                },
+                "pay_date": {
+                  "quote": "payable on September 30, 2026",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    2702,
+                    2731
+                  ],
+                  "value": "2026-09-30"
+                },
+                "record_date": {
+                  "quote": "stockholders of record at the close of business (5:00 p.m., Eastern Time) on September 21, 2026",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    2742,
+                    2837
+                  ],
+                  "value": "2026-09-21"
+                }
+              },
+              "values": {
+                "amount": "0.65",
+                "pay_date": "2026-09-30",
+                "record_date": "2026-09-21"
+              }
+            }
+          ]
+        }
+      ],
+      "nonmatched_candidate_groups": 1,
+      "gpt": [
+        {
+          "operation": "74f54b60f494481baa3b0f4ca96f969d",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 341,
+          "output_tokens": 23,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        },
+        {
+          "operation": "inspect_declaration_context",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 1096,
+          "output_tokens": 174,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        },
+        {
+          "operation": "97f04513b0094937aa1b90992a38c4ab",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 354,
+          "output_tokens": 23,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        }
+      ],
+      "web_observations": [],
+      "access_gaps": [
+        {
+          "step": "official_ir_home",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt returned 401/403; whole host off limits",
+          "url": "https://investors.broadcom.com/",
+          "http_status": null
+        }
+      ]
+    },
+    {
+      "task": {
+        "id": "ann-axp-2026-09-28",
+        "type": "ann",
+        "ticker": "AXP",
+        "target": "2026-09-28",
+        "start": "2026-09-28",
+        "end": "2026-09-28",
+        "prospective": false
+      },
+      "execution": {
+        "id": "ann-axp-2026-09-28",
+        "exit_code": 0,
+        "wall_seconds": 32.27,
+        "model": "qwen4-max",
+        "ended_utc": "2026-12-09T18:21:48.852491+00:00"
+      },
+      "finished": true,
+      "elapsed_seconds": 31.57,
+      "model_config": "ready",
+      "verdicts": {
+        "needs_evidence": 1
+      },
+      "references": [
+        {
+          "reference_id": "axp-div-2026-10-09",
+          "reference_url": "https://www.nasdaq.com/press-release/american-express-declares-regular-quarterly-dividend-common-shares-2026-09-28",
+          "found_event": false,
+          "ambiguous": false,
+          "located_source": false,
+          "read_source": false,
+          "reference_link_in_gpt_hits": false,
+          "expected_fields": {
+            "amount": "0.95",
+            "record_date": "2026-10-09",
+            "pay_date": "2026-11-10"
+          },
+          "field_result": null,
+          "matched_sources": []
+        }
+      ],
+      "nonmatched_candidate_groups": 0,
+      "gpt": [],
+      "web_observations": [],
+      "access_gaps": []
+    },
+    {
+      "task": {
+        "id": "ann-bkr-2026-10-27",
+        "type": "ann",
+        "ticker": "BKR",
+        "target": "2026-10-27",
+        "start": "2026-10-27",
+        "end": "2026-10-27",
+        "prospective": false
+      },
+      "execution": {
+        "id": "ann-bkr-2026-10-27",
+        "exit_code": 0,
+        "wall_seconds": 126.59,
+        "model": "qwen4-max",
+        "ended_utc": "2026-12-09T18:23:23.596761+00:00"
+      },
+      "finished": true,
+      "elapsed_seconds": 125.88,
+      "model_config": "ready",
+      "verdicts": {
+        "needs_evidence": 1
+      },
+      "references": [
+        {
+          "reference_id": "bkr-div-2026-11-10",
+          "reference_url": "https://investors.bakerhughes.com/news/press-releases/news-details/2026/Baker-Hughes-Declares-Quarterly-Dividend-9b1492e78/default.aspx",
+          "found_event": false,
+          "ambiguous": false,
+          "located_source": false,
+          "read_source": false,
+          "reference_link_in_gpt_hits": false,
+          "expected_fields": {
+            "amount": "0.23",
+            "record_date": "2026-11-10",
+            "pay_date": "2026-11-20"
+          },
+          "field_result": null,
+          "matched_sources": []
+        }
+      ],
+      "nonmatched_candidate_groups": 0,
+      "gpt": [
+        {
+          "operation": "choose_next_tool",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 814,
+          "output_tokens": 57,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        },
+        {
+          "operation": "inspect_declaration_context",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 994,
+          "output_tokens": 50,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        }
+      ],
+      "web_observations": [],
+      "access_gaps": [
+        {
+          "step": "research_search_archive",
+          "outcome": "NOT_FOUND",
+          "detail": "not found",
+          "url": "https://investors.bakerhughes.com/stock-info/dividend-history/CustomModules/",
+          "http_status": 404
+        },
+        {
+          "step": "research_search_sitemap",
+          "outcome": "NOT_FOUND",
+          "detail": "not found",
+          "url": "https://investors.bakerhughes.com/sitemap.xml",
+          "http_status": 404
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "NOT_FOUND",
+          "detail": "not found",
+          "url": "https://investors.bakerhughes.com/financials/quarterly-results/CustomModules/",
+          "http_status": 404
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "NOT_FOUND",
+          "detail": "not found",
+          "url": "https://investors.bakerhughes.com/news/press-releases/CustomModules/",
+          "http_status": 404
+        },
+        {
+          "step": "search_publisher_archive",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+          "url": "https://www.nasdaq.com/market-activity/stocks/bkr/press-releases",
+          "http_status": null
+        }
+      ]
+    },
+    {
+      "task": {
+        "id": "ann-bmy-2026-09-16",
+        "type": "ann",
+        "ticker": "BMY",
+        "target": "2026-09-16",
+        "start": "2026-09-16",
+        "end": "2026-09-16",
+        "prospective": false
+      },
+      "execution": {
+        "id": "ann-bmy-2026-09-16",
+        "exit_code": 0,
+        "wall_seconds": 72.09,
+        "model": "qwen4-max",
+        "ended_utc": "2026-12-09T18:22:38.558722+00:00"
+      },
+      "finished": true,
+      "elapsed_seconds": 71.42,
+      "model_config": "ready",
+      "verdicts": {
+        "needs_evidence": 1
+      },
+      "references": [
+        {
+          "reference_id": "bmy-div-2026-10-02",
+          "reference_url": "https://news.bms.com/news/details/2026/Bristol-Myers-Squibb-Announces-Dividend-b1c83a522/default.aspx",
+          "found_event": false,
+          "ambiguous": false,
+          "located_source": false,
+          "read_source": false,
+          "reference_link_in_gpt_hits": false,
+          "expected_fields": {
+            "amount": "0.63",
+            "record_date": "2026-10-02",
+            "pay_date": "2026-11-02"
+          },
+          "field_result": null,
+          "matched_sources": []
+        }
+      ],
+      "nonmatched_candidate_groups": 0,
+      "gpt": [],
+      "web_observations": [],
+      "access_gaps": [
+        {
+          "step": "official_ir_root",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 301 same-origin location https://news.bms.com/news/default.aspx",
+          "url": "https://news.bms.com/",
+          "http_status": 301
+        },
+        {
+          "step": "research_search_sitemap",
+          "outcome": "NOT_FOUND",
+          "detail": "not found",
+          "url": "https://news.bms.com/sitemap.xml",
+          "http_status": 404
+        },
+        {
+          "step": "search_publisher_archive",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+          "url": "https://www.nasdaq.com/market-activity/stocks/bmy/press-releases",
+          "http_status": null
+        }
+      ]
+    },
+    {
+      "task": {
+        "id": "ann-dis-2026-11-17",
+        "type": "ann",
+        "ticker": "DIS",
+        "target": "2026-11-17",
+        "start": "2026-11-17",
+        "end": "2026-11-17",
+        "prospective": false
+      },
+      "execution": {
+        "id": "ann-dis-2026-11-17",
+        "exit_code": 0,
+        "wall_seconds": 34.76,
+        "model": "qwen4-max",
+        "ended_utc": "2026-12-09T18:22:15.107196+00:00"
+      },
+      "finished": true,
+      "elapsed_seconds": 34.05,
+      "model_config": "ready",
+      "verdicts": {
+        "human_review_required": 1
+      },
+      "references": [
+        {
+          "reference_id": "dis-div-2026-12-16",
+          "reference_url": "https://investors.thewaltdisneycompany.com/news/news-details/2026/The-Walt-Disney-Company-Declares-Cash-Dividend-of-2-00-Per-Share/default.aspx",
+          "found_event": false,
+          "ambiguous": false,
+          "located_source": false,
+          "read_source": false,
+          "reference_link_in_gpt_hits": false,
+          "expected_fields": {
+            "amount": "1.00",
+            "record_date": "2026-12-16",
+            "pay_date": "2027-01-22"
+          },
+          "field_result": null,
+          "matched_sources": []
+        },
+        {
+          "reference_id": "dis-div-2027-06-11",
+          "reference_url": "https://investors.thewaltdisneycompany.com/news/news-details/2026/The-Walt-Disney-Company-Declares-Cash-Dividend-of-2-00-Per-Share/default.aspx",
+          "found_event": false,
+          "ambiguous": false,
+          "located_source": false,
+          "read_source": false,
+          "reference_link_in_gpt_hits": false,
+          "expected_fields": {
+            "amount": "1.00",
+            "record_date": "2027-06-11",
+            "pay_date": "2027-07-13"
+          },
+          "field_result": null,
+          "matched_sources": []
+        }
+      ],
+      "nonmatched_candidate_groups": 0,
+      "gpt": [
+        {
+          "operation": "3e451714e1c6485b9999724244bb3d73",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 339,
+          "output_tokens": 23,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        },
+        {
+          "operation": "choose_next_tool",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 1231,
+          "output_tokens": 108,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        },
+        {
+          "operation": "inspect_declaration_context",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 892,
+          "output_tokens": 210,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        }
+      ],
+      "web_observations": [],
+      "access_gaps": [
+        {
+          "step": "official_ir_archive_page",
+          "outcome": "NOT_FOUND",
+          "detail": "not found",
+          "url": "https://thewaltdisneycompany.com/press-releases/page/2/",
+          "http_status": 404
+        },
+        {
+          "step": "research_search_site",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "path disallowed by robots.txt",
+          "url": "https://thewaltdisneycompany.com/?s=dividend",
+          "http_status": null
+        },
+        {
+          "step": "research_search_site",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "path disallowed by robots.txt",
+          "url": "https://thewaltdisneycompany.com/?s=dividend+record+date+payment+2026",
+          "http_status": null
+        },
+        {
+          "step": "research_search_feed",
+          "outcome": "TIMEOUT",
+          "detail": "timeout: waiting for headers",
+          "url": "https://thewaltdisneycompany.com/feed/",
+          "http_status": null
+        },
+        {
+          "step": "research_search_feed",
+          "outcome": "SKIPPED_COOLDOWN",
+          "detail": "cooldown: shared host failure: timeout: waiting for headers",
+          "url": "https://thewaltdisneycompany.com/press-releases/feed/",
+          "http_status": null
+        },
+        {
+          "step": "research_search_site",
+          "outcome": "SKIPPED_COOLDOWN",
+          "detail": "cooldown: shared host failure: timeout: waiting for headers",
+          "url": "https://thewaltdisneycompany.com/?s=quarterly+results",
+          "http_status": null
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "SKIPPED_COOLDOWN",
+          "detail": "cooldown: shared host failure: timeout: waiting for headers",
+          "url": "https://thewaltdisneycompany.com/news/children-family-emmy-award-nominations-2026/",
+          "http_status": null
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "SKIPPED_COOLDOWN",
+          "detail": "cooldown: shared host failure: timeout: waiting for headers",
+          "url": "https://thewaltdisneycompany.com/news/golden-globe-award-nominations-2026/",
+          "http_status": null
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "SKIPPED_COOLDOWN",
+          "detail": "cooldown: shared host failure: timeout: waiting for headers",
+          "url": "https://thewaltdisneycompany.com/news/holiday-impact-2026/",
+          "http_status": null
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "SKIPPED_COOLDOWN",
+          "detail": "cooldown: shared host failure: timeout: waiting for headers",
+          "url": "https://thewaltdisneycompany.com/news/veterans-day-2026/",
+          "http_status": null
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "SKIPPED_COOLDOWN",
+          "detail": "cooldown: shared host failure: timeout: waiting for headers",
+          "url": "https://thewaltdisneycompany.com/news/archive/",
+          "http_status": null
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "SKIPPED_COOLDOWN",
+          "detail": "cooldown: shared host failure: timeout: waiting for headers",
+          "url": "https://thewaltdisneycompany.com/news/believe-cruise-ship-details/",
+          "http_status": null
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "SKIPPED_COOLDOWN",
+          "detail": "cooldown: shared host failure: timeout: waiting for headers",
+          "url": "https://thewaltdisneycompany.com/news/conservation-fund-roots-shoots-investment/",
+          "http_status": null
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "SKIPPED_COOLDOWN",
+          "detail": "cooldown: shared host failure: timeout: waiting for headers",
+          "url": "https://thewaltdisneycompany.com/news/d23-asia-first-look/",
+          "http_status": null
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "SKIPPED_COOLDOWN",
+          "detail": "cooldown: shared host failure: timeout: waiting for headers",
+          "url": "https://thewaltdisneycompany.com/news/disneys-hexed-billie-alice/",
+          "http_status": null
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "SKIPPED_COOLDOWN",
+          "detail": "cooldown: shared host failure: timeout: waiting for headers",
+          "url": "https://thewaltdisneycompany.com/news/espn-disney-jr-youth-sports-week/",
+          "http_status": null
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "SKIPPED_COOLDOWN",
+          "detail": "cooldown: shared host failure: timeout: waiting for headers",
+          "url": "https://thewaltdisneycompany.com/news/espn-super-bowl-imax/",
+          "http_status": null
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "SKIPPED_COOLDOWN",
+          "detail": "cooldown: shared host failure: timeout: waiting for headers",
+          "url": "https://thewaltdisneycompany.com/news/home-alone-meal-mcdonalds/",
+          "http_status": null
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "SKIPPED_COOLDOWN",
+          "detail": "cooldown: shared host failure: timeout: waiting for headers",
+          "url": "https://thewaltdisneycompany.com/news/hulu-live-tv-premium-add-ons-disney-plus/",
+          "http_status": null
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "SKIPPED_COOLDOWN",
+          "detail": "cooldown: shared host failure: timeout: waiting for headers",
+          "url": "https://thewaltdisneycompany.com/news/imagination-cruise-ship-japan/",
+          "http_status": null
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "SKIPPED_COOLDOWN",
+          "detail": "cooldown: shared host failure: timeout: waiting for headers",
+          "url": "https://thewaltdisneycompany.com/news/make-holidays-magic-campaign/",
+          "http_status": null
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "SKIPPED_COOLDOWN",
+          "detail": "cooldown: shared host failure: timeout: waiting for headers",
+          "url": "https://thewaltdisneycompany.com/news/mickey-friends-nfl-apparel-collectibles-gear/",
+          "http_status": null
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "SKIPPED_COOLDOWN",
+          "detail": "cooldown: shared host failure: timeout: waiting for headers",
+          "url": "https://thewaltdisneycompany.com/news/remarried-empress-most-viewed-local-original-premiere/",
+          "http_status": null
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "SKIPPED_COOLDOWN",
+          "detail": "cooldown: shared host failure: timeout: waiting for headers",
+          "url": "https://thewaltdisneycompany.com/news/simpsons-movie-teaser-trailer/",
+          "http_status": null
+        }
+      ]
+    },
+    {
+      "task": {
+        "id": "ann-dov-2026-11-06",
+        "type": "ann",
+        "ticker": "DOV",
+        "target": "2026-11-06",
+        "start": "2026-11-06",
+        "end": "2026-11-06",
+        "prospective": false
+      },
+      "execution": {
+        "id": "ann-dov-2026-11-06",
+        "exit_code": 0,
+        "wall_seconds": 134.42,
+        "model": "qwen4-max",
+        "ended_utc": "2026-12-09T18:23:59.287113+00:00"
+      },
+      "finished": true,
+      "elapsed_seconds": 133.75,
+      "model_config": "ready",
+      "verdicts": {
+        "needs_evidence": 1
+      },
+      "references": [
+        {
+          "reference_id": "dov-div-2026-11-30",
+          "reference_url": "https://investors.dovercorporation.com/node/29446",
+          "found_event": false,
+          "ambiguous": false,
+          "located_source": false,
+          "read_source": false,
+          "reference_link_in_gpt_hits": false,
+          "expected_fields": {
+            "amount": "0.525",
+            "record_date": "2026-11-30",
+            "pay_date": "2026-12-15"
+          },
+          "field_result": null,
+          "matched_sources": []
+        }
+      ],
+      "nonmatched_candidate_groups": 0,
+      "gpt": [],
+      "web_observations": [],
+      "access_gaps": [
+        {
+          "step": "official_ir_home",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt returned 401/403; whole host off limits",
+          "url": "https://investors.dovercorporation.com/news-releases",
+          "http_status": null
+        },
+        {
+          "step": "search_publisher_archive",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+          "url": "https://www.nasdaq.com/market-activity/stocks/dov/press-releases",
+          "http_status": null
+        }
+      ]
+    },
+    {
+      "task": {
+        "id": "ann-ecl-2026-08-06",
+        "type": "ann",
+        "ticker": "ECL",
+        "target": "2026-08-06",
+        "start": "2026-08-06",
+        "end": "2026-08-06",
+        "prospective": false
+      },
+      "execution": {
+        "id": "ann-ecl-2026-08-06",
+        "exit_code": 0,
+        "wall_seconds": 112.1,
+        "model": "qwen4-max",
+        "ended_utc": "2026-12-09T18:23:40.957414+00:00"
+      },
+      "finished": true,
+      "elapsed_seconds": 111.39,
+      "model_config": "ready",
+      "verdicts": {
+        "needs_evidence": 1
+      },
+      "references": [
+        {
+          "reference_id": "ecl-div-2026-09-15",
+          "reference_url": "https://investor.ecolab.com/news/news-details/2026/Ecolab-Declares-Cash-Dividend-5a046a154/default.aspx",
+          "found_event": false,
+          "ambiguous": false,
+          "located_source": false,
+          "read_source": false,
+          "reference_link_in_gpt_hits": false,
+          "expected_fields": {
+            "amount": "0.73",
+            "record_date": "2026-09-15",
+            "pay_date": "2026-10-15"
+          },
+          "field_result": null,
+          "matched_sources": []
+        }
+      ],
+      "nonmatched_candidate_groups": 0,
+      "gpt": [],
+      "web_observations": [],
+      "access_gaps": [
+        {
+          "step": "official_ir_root",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 301 same-origin location https://investor.ecolab.com/overview/default.aspx",
+          "url": "https://investor.ecolab.com/",
+          "http_status": 301
+        },
+        {
+          "step": "research_search_sitemap",
+          "outcome": "NOT_FOUND",
+          "detail": "not found",
+          "url": "https://investor.ecolab.com/sitemap.xml",
+          "http_status": 404
+        },
+        {
+          "step": "search_publisher_archive",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+          "url": "https://www.nasdaq.com/market-activity/stocks/ecl/press-releases",
+          "http_status": null
+        }
+      ]
+    },
+    {
+      "task": {
+        "id": "ann-googl-2026-10-28",
+        "type": "ann",
+        "ticker": "GOOGL",
+        "target": "2026-10-28",
+        "start": "2026-10-28",
+        "end": "2026-10-28",
+        "prospective": false
+      },
+      "execution": {
+        "id": "ann-googl-2026-10-28",
+        "exit_code": 0,
+        "wall_seconds": 71.78,
+        "model": "qwen4-max",
+        "ended_utc": "2026-12-09T18:23:26.886805+00:00"
+      },
+      "finished": true,
+      "elapsed_seconds": 71.1,
+      "model_config": "ready",
+      "verdicts": {
+        "human_review_required": 1
+      },
+      "references": [
+        {
+          "reference_id": "googl-div-2026-12-07",
+          "reference_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm",
+          "found_event": false,
+          "ambiguous": false,
+          "located_source": true,
+          "read_source": true,
+          "reference_link_in_gpt_hits": false,
+          "expected_fields": {
+            "amount": "0.22",
+            "record_date": "2026-12-07",
+            "pay_date": "2026-12-14"
+          },
+          "field_result": null,
+          "matched_sources": []
+        }
+      ],
+      "nonmatched_candidate_groups": 0,
+      "gpt": [
+        {
+          "operation": "b7993e18c631498780d539d87726f726",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 459,
+          "output_tokens": 23,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        },
+        {
+          "operation": "inspect_declaration_context",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 1509,
+          "output_tokens": 269,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        }
+      ],
+      "web_observations": [],
+      "access_gaps": [
+        {
+          "step": "research_search_sitemap",
+          "outcome": "NOT_FOUND",
+          "detail": "not found",
+          "url": "https://abc.xyz/sitemap.xml",
+          "http_status": 404
+        }
+      ]
+    },
+    {
+      "task": {
+        "id": "ann-hpe-2026-11-23",
+        "type": "ann",
+        "ticker": "HPE",
+        "target": "2026-11-23",
+        "start": "2026-11-23",
+        "end": "2026-11-23",
+        "prospective": false
+      },
+      "execution": {
+        "id": "ann-hpe-2026-11-23",
+        "exit_code": 0,
+        "wall_seconds": 210.37,
+        "model": "qwen4-max",
+        "ended_utc": "2026-12-09T18:26:08.931792+00:00"
+      },
+      "finished": true,
+      "elapsed_seconds": 209.66,
+      "model_config": "ready",
+      "verdicts": {
+        "human_review_required": 1
+      },
+      "references": [
+        {
+          "reference_id": "hpe-div-2026-12-09",
+          "reference_url": "https://investors.hpe.com/~/media/Files/H/HP-Enterprise-IR/documents/q4-2026/q4-2026-earnings-press-release.pdf#page=3",
+          "found_event": true,
+          "ambiguous": false,
+          "located_source": true,
+          "read_source": true,
+          "reference_link_in_gpt_hits": false,
+          "expected_fields": {
+            "amount": "0.17",
+            "record_date": "2026-12-09",
+            "pay_date": "2027-01-08"
+          },
+          "field_result": {
+            "fields": {
+              "amount": {
+                "outcome": "pass",
+                "expected": "0.17",
+                "actual": "0.17",
+                "quote": "dividend of $0.17 per share",
+                "span": [
+                  3658,
+                  3685
+                ],
+                "source": {
+                  "paragraph_id": "p1"
+                }
+              },
+              "record_date": {
+                "outcome": "pass",
+                "expected": "2026-12-09",
+                "actual": "2026-12-09",
+                "quote": "stockholders of record as of the close of business on December 9, 2026",
+                "span": [
+                  3757,
+                  3827
+                ],
+                "source": {
+                  "paragraph_id": "p1"
+                }
+              },
+              "pay_date": {
+                "outcome": "pass",
+                "expected": "2027-01-08",
+                "actual": "2027-01-08",
+                "quote": "payable on or about January 8, 2027",
+                "span": [
+                  3717,
+                  3752
+                ],
+                "source": {
+                  "paragraph_id": "p1"
+                }
+              }
+            },
+            "url": "https://www.sec.gov/Archives/edgar/data/1645590/000164559026000097/ex-991x11232026x8k.htm",
+            "origin": "rule_events"
+          },
+          "matched_sources": [
+            {
+              "origin": "rule_events",
+              "url": "https://www.sec.gov/Archives/edgar/data/1645590/000164559026000097/ex-991x11232026x8k.htm",
+              "sha256": "2d62bb63409b8d09630c8f61d870cf590108e393ae3cb49ef6188e2441229efe",
+              "publication": "2026-11-23",
+              "fields": {
+                "amount": {
+                  "quote": "dividend of $0.17 per share",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    3658,
+                    3685
+                  ],
+                  "value": "0.17"
+                },
+                "pay_date": {
+                  "quote": "payable on or about January 8, 2027",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    3717,
+                    3752
+                  ],
+                  "value": "2027-01-08"
+                },
+                "record_date": {
+                  "quote": "stockholders of record as of the close of business on December 9, 2026",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    3757,
+                    3827
+                  ],
+                  "value": "2026-12-09"
+                }
+              },
+              "values": {
+                "amount": "0.17",
+                "pay_date": "2027-01-08",
+                "record_date": "2026-12-09"
+              }
+            }
+          ]
+        }
+      ],
+      "nonmatched_candidate_groups": 0,
+      "gpt": [
+        {
+          "operation": "inspect_declaration_context",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 667,
+          "output_tokens": 168,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        },
+        {
+          "operation": "3c5301cebe684766b65184d815f30059",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 352,
+          "output_tokens": 23,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        },
+        {
+          "operation": "inspect_declaration_context",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 546,
+          "output_tokens": 168,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        },
+        {
+          "operation": "c5c55709ed7340edbe72148ddee56952",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 345,
+          "output_tokens": 13,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        }
+      ],
+      "web_observations": [],
+      "access_gaps": []
+    },
+    {
+      "task": {
+        "id": "ann-intc-2024-08-01",
+        "type": "ann",
+        "ticker": "INTC",
+        "target": "2024-08-01",
+        "start": "2024-08-01",
+        "end": "2024-08-01",
+        "prospective": false
+      },
+      "execution": {
+        "id": "ann-intc-2024-08-01",
+        "exit_code": 0,
+        "wall_seconds": 43.62,
+        "model": "qwen4-max",
+        "ended_utc": "2026-12-09T18:24:07.216208+00:00"
+      },
+      "finished": true,
+      "elapsed_seconds": 42.94,
+      "model_config": "ready",
+      "verdicts": {
+        "human_review_required": 1
+      },
+      "references": [
+        {
+          "reference_id": "intc-div-2024-08-07",
+          "reference_url": "https://www.sec.gov/Archives/edgar/data/50863/000005086324000122/q224_earningsrelease.htm",
+          "found_event": true,
+          "ambiguous": false,
+          "located_source": true,
+          "read_source": true,
+          "reference_link_in_gpt_hits": false,
+          "expected_fields": {
+            "amount": "0.125",
+            "record_date": "2024-08-07",
+            "pay_date": "2024-09-01"
+          },
+          "field_result": {
+            "fields": {
+              "amount": {
+                "outcome": "pass",
+                "expected": "0.125",
+                "actual": "0.125",
+                "quote": "dividend of $0.125 per share",
+                "span": [
+                  12155,
+                  12183
+                ],
+                "source": {
+                  "paragraph_id": "p1"
+                }
+              },
+              "record_date": {
+                "outcome": "pass",
+                "expected": "2024-08-07",
+                "actual": "2024-08-07",
+                "quote": "shareholders of record as of Aug. 7, 2024",
+                "span": [
+                  12255,
+                  12296
+                ],
+                "source": {
+                  "paragraph_id": "p1"
+                }
+              },
+              "pay_date": {
+                "outcome": "pass",
+                "expected": "2024-09-01",
+                "actual": "2024-09-01",
+                "quote": "payable Sept. 1, 2024",
+                "span": [
+                  12229,
+                  12250
+                ],
+                "source": {
+                  "paragraph_id": "p1"
+                }
+              }
+            },
+            "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086324000122/q224_earningsrelease.htm",
+            "origin": "rule_events"
+          },
+          "matched_sources": [
+            {
+              "origin": "rule_events",
+              "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086324000122/q224_earningsrelease.htm",
+              "sha256": "a4ea71cdf2b09746672507c59027cffd9e4a659473a8adcc0ad078d0eb820675",
+              "publication": "2024-08-01",
+              "fields": {
+                "amount": {
+                  "quote": "dividend of $0.125 per share",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    12155,
+                    12183
+                  ],
+                  "value": "0.125"
+                },
+                "pay_date": {
+                  "quote": "payable Sept. 1, 2024",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    12229,
+                    12250
+                  ],
+                  "value": "2024-09-01"
+                },
+                "record_date": {
+                  "quote": "shareholders of record as of Aug. 7, 2024",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    12255,
+                    12296
+                  ],
+                  "value": "2024-08-07"
+                }
+              },
+              "values": {
+                "amount": "0.125",
+                "pay_date": "2024-09-01",
+                "record_date": "2024-08-07"
+              }
+            },
+            {
+              "origin": "model_events",
+              "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086324000122/q224_earningsrelease.htm",
+              "sha256": "a4ea71cdf2b09746672507c59027cffd9e4a659473a8adcc0ad078d0eb820675",
+              "publication": "2024-08-01",
+              "fields": {
+                "amount": {
+                  "quote": "dividend of $0.125 per share",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    12155,
+                    12183
+                  ],
+                  "value": "0.125"
+                },
+                "pay_date": {
+                  "quote": "payable Sept. 1, 2024",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    12229,
+                    12250
+                  ],
+                  "value": "2024-09-01"
+                },
+                "record_date": {
+                  "quote": "shareholders of record as of Aug. 7, 2024",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    12255,
+                    12296
+                  ],
+                  "value": "2024-08-07"
+                }
+              },
+              "values": {
+                "amount": "0.125",
+                "pay_date": "2024-09-01",
+                "record_date": "2024-08-07"
+              }
+            },
+            {
+              "origin": "rule_events",
+              "url": "https://www.intc.com/news-events/press-releases/detail/1704/intel-reports-second-quarter-2024-financial-results",
+              "sha256": "b949258c95a601901af897bc64f156be4cb0ee254b2ed9546c8fa8fc06a487de",
+              "publication": "2024-08-01",
+              "fields": {
+                "amount": {
+                  "quote": "dividend of $0.125 per share",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    13090,
+                    13118
+                  ],
+                  "value": "0.125"
+                },
+                "pay_date": {
+                  "quote": "payable Sept. 1, 2024",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    13164,
+                    13185
+                  ],
+                  "value": "2024-09-01"
+                },
+                "record_date": {
+                  "quote": "shareholders of record as of Aug. 7, 2024",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    13190,
+                    13231
+                  ],
+                  "value": "2024-08-07"
+                }
+              },
+              "values": {
+                "amount": "0.125",
+                "pay_date": "2024-09-01",
+                "record_date": "2024-08-07"
+              }
+            },
+            {
+              "origin": "model_events",
+              "url": "https://www.intc.com/news-events/press-releases/detail/1704/intel-reports-second-quarter-2024-financial-results",
+              "sha256": "b949258c95a601901af897bc64f156be4cb0ee254b2ed9546c8fa8fc06a487de",
+              "publication": "2024-08-01",
+              "fields": {
+                "amount": {
+                  "quote": "dividend of $0.125 per share",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    13090,
+                    13118
+                  ],
+                  "value": "0.125"
+                },
+                "pay_date": {
+                  "quote": "payable Sept. 1, 2024",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    13164,
+                    13185
+                  ],
+                  "value": "2024-09-01"
+                },
+                "record_date": {
+                  "quote": "shareholders of record as of Aug. 7, 2024",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    13190,
+                    13231
+                  ],
+                  "value": "2024-08-07"
+                }
+              },
+              "values": {
+                "amount": "0.125",
+                "pay_date": "2024-09-01",
+                "record_date": "2024-08-07"
+              }
+            }
+          ]
+        }
+      ],
+      "nonmatched_candidate_groups": 0,
+      "gpt": [
+        {
+          "operation": "4fdd50c542b84829bda6786142eed15f",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 347,
+          "output_tokens": 23,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        },
+        {
+          "operation": "f8a21ade3fb84c078c70daf94113d9be",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 347,
+          "output_tokens": 23,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        }
+      ],
+      "web_observations": [],
+      "access_gaps": [
+        {
+          "step": "research_read_release",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 302 same-origin location https://www.intc.com/news-events/press-releases/detail/1786/intel-reports-third-quarter-2026-financial-results",
+          "url": "https://www.intc.com/news-events/press-releases/detail/1786/intel-reports-third-quarter-2026-financial-results/",
+          "http_status": 302
+        },
+        {
+          "step": "research_read_release",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 302 same-origin location https://www.intc.com/news-events/press-releases/detail/1692/intel-reports-first-quarter-2024-financial-results",
+          "url": "https://www.intc.com/news-events/press-releases/detail/1692/intel-reports-first-quarter-2024-financial-results/",
+          "http_status": 302
+        },
+        {
+          "step": "research_read_release",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 302 same-origin location https://www.intc.com/news-events/press-releases/detail/1704/intel-reports-second-quarter-2024-financial-results",
+          "url": "https://www.intc.com/news-events/press-releases/detail/1704/intel-reports-second-quarter-2024-financial-results/",
+          "http_status": 302
+        },
+        {
+          "step": "research_read_release",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 302 same-origin location https://www.intc.com/news-events/press-releases/detail/1716/intel-reports-third-quarter-2024-financial-results",
+          "url": "https://www.intc.com/news-events/press-releases/detail/1716/intel-reports-third-quarter-2024-financial-results/",
+          "http_status": 302
+        },
+        {
+          "step": "research_read_release",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 302 same-origin location https://www.intc.com/news-events/press-releases/detail/1726/intel-reports-fourth-quarter-and-full-year-2024-financial",
+          "url": "https://www.intc.com/news-events/press-releases/detail/1726/intel-reports-fourth-quarter-and-full-year-2024-financial/",
+          "http_status": 302
+        },
+        {
+          "step": "research_read_release",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 302 same-origin location https://www.intc.com/news-events/press-releases/detail/1086/intel-reports-first-quarter-2020-financial-results",
+          "url": "https://www.intc.com/news-events/press-releases/detail/1086/intel-reports-first-quarter-2020-financial-results/",
+          "http_status": 302
+        },
+        {
+          "step": "research_read_release",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 302 same-origin location https://www.intc.com/news-events/press-releases/detail/1402/intel-reports-second-quarter-2020-financial-results",
+          "url": "https://www.intc.com/news-events/press-releases/detail/1402/intel-reports-second-quarter-2020-financial-results/",
+          "http_status": 302
+        },
+        {
+          "step": "research_read_release",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 302 same-origin location https://www.intc.com/news-events/press-releases/detail/1424/intel-reports-third-quarter-2020-financial-results",
+          "url": "https://www.intc.com/news-events/press-releases/detail/1424/intel-reports-third-quarter-2020-financial-results/",
+          "http_status": 302
+        },
+        {
+          "step": "research_read_release",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 302 same-origin location https://www.intc.com/news-events/press-releases/detail/1439/intel-reports-fourth-quarter-and-full-year-2020-financial",
+          "url": "https://www.intc.com/news-events/press-releases/detail/1439/intel-reports-fourth-quarter-and-full-year-2020-financial/",
+          "http_status": 302
+        },
+        {
+          "step": "research_read_release",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 302 same-origin location https://www.intc.com/news-events/press-releases/detail/1460/intel-reports-first-quarter-2021-financial-results",
+          "url": "https://www.intc.com/news-events/press-releases/detail/1460/intel-reports-first-quarter-2021-financial-results/",
+          "http_status": 302
+        },
+        {
+          "step": "research_read_release",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 302 same-origin location https://www.intc.com/news-events/press-releases/detail/1485/intel-reports-second-quarter-2021-financial-results",
+          "url": "https://www.intc.com/news-events/press-releases/detail/1485/intel-reports-second-quarter-2021-financial-results/",
+          "http_status": 302
+        },
+        {
+          "step": "research_read_release",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 302 same-origin location https://www.intc.com/news-events/press-releases/detail/1505/intel-reports-third-quarter-2021-financial-results",
+          "url": "https://www.intc.com/news-events/press-releases/detail/1505/intel-reports-third-quarter-2021-financial-results/",
+          "http_status": 302
+        }
+      ]
+    },
+    {
+      "task": {
+        "id": "ann-jnj-2026-10-13",
+        "type": "ann",
+        "ticker": "JNJ",
+        "target": "2026-10-13",
+        "start": "2026-10-13",
+        "end": "2026-10-13",
+        "prospective": false
+      },
+      "execution": {
+        "id": "ann-jnj-2026-10-13",
+        "exit_code": 0,
+        "wall_seconds": 127.21,
+        "model": "qwen4-max",
+        "ended_utc": "2026-12-09T18:25:34.099578+00:00"
+      },
+      "finished": true,
+      "elapsed_seconds": 126.56,
+      "model_config": "ready",
+      "verdicts": {
+        "needs_evidence": 1
+      },
+      "references": [
+        {
+          "reference_id": "jnj-div-2026-11-24",
+          "reference_url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-announces-quarterly-dividend-for-fourth-quarter-2026",
+          "found_event": false,
+          "ambiguous": false,
+          "located_source": false,
+          "read_source": false,
+          "reference_link_in_gpt_hits": false,
+          "expected_fields": {
+            "amount": "1.34",
+            "record_date": "2026-11-24",
+            "pay_date": "2026-12-08",
+            "ex_date": "2026-11-24"
+          },
+          "field_result": null,
+          "matched_sources": []
+        }
+      ],
+      "nonmatched_candidate_groups": 0,
+      "gpt": [
+        {
+          "operation": "inspect_declaration_context",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 487,
+          "output_tokens": 91,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        }
+      ],
+      "web_observations": [],
+      "access_gaps": [
+        {
+          "step": "official_ir_home",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 301 same-origin location https://www.investor.jnj.com/overview/default.aspx",
+          "url": "https://www.investor.jnj.com/",
+          "http_status": 301
+        },
+        {
+          "step": "research_search_sitemap",
+          "outcome": "NOT_FOUND",
+          "detail": "not found",
+          "url": "https://www.investor.jnj.com/sitemap.xml",
+          "http_status": 404
+        },
+        {
+          "step": "search_publisher_archive",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+          "url": "https://www.nasdaq.com/market-activity/stocks/jnj/press-releases",
+          "http_status": null
+        }
+      ]
+    },
+    {
+      "task": {
+        "id": "ann-low-2026-08-28",
+        "type": "ann",
+        "ticker": "LOW",
+        "target": "2026-08-28",
+        "start": "2026-08-28",
+        "end": "2026-08-28",
+        "prospective": false
+      },
+      "execution": {
+        "id": "ann-low-2026-08-28",
+        "exit_code": 0,
+        "wall_seconds": 76.21,
+        "model": "qwen4-max",
+        "ended_utc": "2026-12-09T18:24:57.166800+00:00"
+      },
+      "finished": true,
+      "elapsed_seconds": 75.5,
+      "model_config": "ready",
+      "verdicts": {
+        "needs_evidence": 1
+      },
+      "references": [
+        {
+          "reference_id": "low-div-2026-10-21",
+          "reference_url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-declares-cash-dividend-08-28-26",
+          "found_event": false,
+          "ambiguous": false,
+          "located_source": false,
+          "read_source": false,
+          "reference_link_in_gpt_hits": false,
+          "expected_fields": {
+            "amount": "1.25",
+            "record_date": "2026-10-21",
+            "pay_date": "2026-11-04"
+          },
+          "field_result": null,
+          "matched_sources": []
+        }
+      ],
+      "nonmatched_candidate_groups": 0,
+      "gpt": [
+        {
+          "operation": "inspect_declaration_context",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 838,
+          "output_tokens": 169,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        }
+      ],
+      "web_observations": [],
+      "access_gaps": [
+        {
+          "step": "search_publisher_archive",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+          "url": "https://www.nasdaq.com/market-activity/stocks/low/press-releases",
+          "http_status": null
+        }
+      ]
+    },
+    {
+      "task": {
+        "id": "ann-low-2026-11-13",
+        "type": "ann",
+        "ticker": "LOW",
+        "target": "2026-11-13",
+        "start": "2026-11-13",
+        "end": "2026-11-13",
+        "prospective": false
+      },
+      "execution": {
+        "id": "ann-low-2026-11-13",
+        "exit_code": 0,
+        "wall_seconds": 29.53,
+        "model": "qwen4-max",
+        "ended_utc": "2026-12-09T18:24:28.820632+00:00"
+      },
+      "finished": true,
+      "elapsed_seconds": 28.88,
+      "model_config": "ready",
+      "verdicts": {
+        "human_review_required": 1
+      },
+      "references": [
+        {
+          "reference_id": "low-div-2027-01-20",
+          "reference_url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-declares-cash-dividend",
+          "found_event": false,
+          "ambiguous": false,
+          "located_source": true,
+          "read_source": true,
+          "reference_link_in_gpt_hits": false,
+          "expected_fields": {
+            "amount": "1.25",
+            "record_date": "2027-01-20",
+            "pay_date": "2027-02-03"
+          },
+          "field_result": null,
+          "matched_sources": []
+        }
+      ],
+      "nonmatched_candidate_groups": 0,
+      "gpt": [
+        {
+          "operation": "15bc435cbb2040c4b7304ce5fd1b4653",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 589,
+          "output_tokens": 23,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        },
+        {
+          "operation": "inspect_declaration_context",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 838,
+          "output_tokens": 207,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        },
+        {
+          "operation": "choose_next_tool",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 1315,
+          "output_tokens": 100,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        }
+      ],
+      "web_observations": [],
+      "access_gaps": []
+    },
+    {
+      "task": {
+        "id": "ann-ma-2026-12-01",
+        "type": "ann",
+        "ticker": "MA",
+        "target": "2026-12-01",
+        "start": "2026-12-01",
+        "end": "2026-12-01",
+        "prospective": false
+      },
+      "execution": {
+        "id": "ann-ma-2026-12-01",
+        "exit_code": 0,
+        "wall_seconds": 113.88,
+        "model": "qwen4-max",
+        "ended_utc": "2026-12-09T18:26:01.097427+00:00"
+      },
+      "finished": true,
+      "elapsed_seconds": 113.17,
+      "model_config": "ready",
+      "verdicts": {
+        "human_review_required": 1
+      },
+      "references": [
+        {
+          "reference_id": "ma-div-finai-2026-12-01",
+          "reference_url": "https://investor.mastercard.com/investor-news/investor-news-details/2026/Mastercard-Board-of-Directors-Announces-Quarterly-Dividend-and-16-Billion-Share-Repurchase-Program/default.aspx",
+          "found_event": false,
+          "ambiguous": false,
+          "located_source": false,
+          "read_source": false,
+          "reference_link_in_gpt_hits": false,
+          "expected_fields": {
+            "amount": "1.00",
+            "record_date": "2027-01-08",
+            "pay_date": "2027-02-09"
+          },
+          "field_result": null,
+          "matched_sources": []
+        }
+      ],
+      "nonmatched_candidate_groups": 0,
+      "gpt": [
+        {
+          "operation": "choose_next_tool",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 1022,
+          "output_tokens": 101,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        },
+        {
+          "operation": "inspect_declaration_context",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 511,
+          "output_tokens": 115,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        }
+      ],
+      "web_observations": [],
+      "access_gaps": [
+        {
+          "step": "official_ir_home",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 301 same-origin location https://investor.mastercard.com/overview/default.aspx",
+          "url": "https://investor.mastercard.com/",
+          "http_status": 301
+        },
+        {
+          "step": "search_distribution_directory",
+          "outcome": "TIMEOUT",
+          "detail": "timeout: reading response body",
+          "url": "https://mtrustcompany.marketminute.com/article/publisher/Mastercard%20Investor%20Relations",
+          "http_status": null
+        }
+      ]
+    },
+    {
+      "task": {
+        "id": "ann-mar-2026-11-05",
+        "type": "ann",
+        "ticker": "MAR",
+        "target": "2026-11-05",
+        "start": "2026-11-05",
+        "end": "2026-11-05",
+        "prospective": false
+      },
+      "execution": {
+        "id": "ann-mar-2026-11-05",
+        "exit_code": 0,
+        "wall_seconds": 133.05,
+        "model": "qwen4-max",
+        "ended_utc": "2026-12-09T18:26:41.874275+00:00"
+      },
+      "finished": true,
+      "elapsed_seconds": 132.34,
+      "model_config": "ready",
+      "verdicts": {
+        "needs_evidence": 1
+      },
+      "references": [
+        {
+          "reference_id": "mar-div-2026-11-19",
+          "reference_url": "https://marriott.gcs-web.com/news-releases/news-release-details/marriott-international-declares-quarterly-cash-dividend-17",
+          "found_event": false,
+          "ambiguous": false,
+          "located_source": false,
+          "read_source": false,
+          "reference_link_in_gpt_hits": false,
+          "expected_fields": {
+            "amount": "0.73",
+            "record_date": "2026-11-19",
+            "pay_date": "2026-12-31"
+          },
+          "field_result": null,
+          "matched_sources": []
+        }
+      ],
+      "nonmatched_candidate_groups": 0,
+      "gpt": [],
+      "web_observations": [],
+      "access_gaps": [
+        {
+          "step": "official_ir_home",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt returned 401/403; whole host off limits",
+          "url": "https://marriott.gcs-web.com/press-releases",
+          "http_status": null
+        },
+        {
+          "step": "research_confirm_issuer_origin",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+          "url": "https://www.nasdaq.com/market-activity/stocks/mar",
+          "http_status": null
+        }
+      ]
+    },
+    {
+      "task": {
+        "id": "ann-mcd-2026-09-17",
+        "type": "ann",
+        "ticker": "MCD",
+        "target": "2026-09-17",
+        "start": "2026-09-17",
+        "end": "2026-09-17",
+        "prospective": false
+      },
+      "execution": {
+        "id": "ann-mcd-2026-09-17",
+        "exit_code": 0,
+        "wall_seconds": 133.98,
+        "model": "qwen4-max",
+        "ended_utc": "2026-12-09T18:27:11.147135+00:00"
+      },
+      "finished": true,
+      "elapsed_seconds": 133.31,
+      "model_config": "ready",
+      "verdicts": {
+        "needs_evidence": 1
+      },
+      "references": [
+        {
+          "reference_id": "mcd-div-2026-12-01",
+          "reference_url": "https://mcdonalds.mediaroom.com/2026-09-17-McDONALDS-MARKS-50-CONSECUTIVE-YEARS-OF-DIVIDEND-INCREASES%2C-JOINING-THE-RANKS-OF-DIVIDEND-KINGS",
+          "found_event": false,
+          "ambiguous": false,
+          "located_source": false,
+          "read_source": false,
+          "reference_link_in_gpt_hits": false,
+          "expected_fields": {
+            "amount": "1.93",
+            "record_date": "2026-12-01",
+            "pay_date": "2026-12-15"
+          },
+          "field_result": null,
+          "matched_sources": []
+        }
+      ],
+      "nonmatched_candidate_groups": 0,
+      "gpt": [],
+      "web_observations": [],
+      "access_gaps": [
+        {
+          "step": "official_ir_home",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt returned 401/403; whole host off limits",
+          "url": "https://corporate.mcdonalds.com/corpmcd/investors.html",
+          "http_status": null
+        },
+        {
+          "step": "search_publisher_archive",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+          "url": "https://www.nasdaq.com/market-activity/stocks/mcd/press-releases",
+          "http_status": null
+        }
+      ]
+    },
+    {
+      "task": {
+        "id": "ann-meta-2026-09-10",
+        "type": "ann",
+        "ticker": "META",
+        "target": "2026-09-10",
+        "start": "2026-09-10",
+        "end": "2026-09-10",
+        "prospective": false
+      },
+      "execution": {
+        "id": "ann-meta-2026-09-10",
+        "exit_code": 0,
+        "wall_seconds": 102.24,
+        "model": "qwen4-max",
+        "ended_utc": "2026-12-09T18:27:16.338087+00:00"
+      },
+      "finished": true,
+      "elapsed_seconds": 101.5,
+      "model_config": "ready",
+      "verdicts": {
+        "needs_evidence": 1
+      },
+      "references": [
+        {
+          "reference_id": "meta-div-2026-09-21",
+          "reference_url": "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Announces-Quarterly-Cash-Dividend-bf2dec2b8/default.aspx",
+          "found_event": false,
+          "ambiguous": false,
+          "located_source": false,
+          "read_source": false,
+          "reference_link_in_gpt_hits": false,
+          "expected_fields": {
+            "amount": "0.525",
+            "record_date": "2026-09-21",
+            "pay_date": "2026-09-28"
+          },
+          "field_result": null,
+          "matched_sources": []
+        }
+      ],
+      "nonmatched_candidate_groups": 0,
+      "gpt": [
+        {
+          "operation": "choose_next_tool",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 826,
+          "output_tokens": 99,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        }
+      ],
+      "web_observations": [],
+      "access_gaps": [
+        {
+          "step": "official_ir_root",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 301 same-origin location https://investor.atmeta.com/home/default.aspx",
+          "url": "https://investor.atmeta.com/",
+          "http_status": 301
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 301 same-origin location https://investor.atmeta.com/financials/",
+          "url": "https://investor.atmeta.com/financials?section=quarterlyearnings",
+          "http_status": 301
+        },
+        {
+          "step": "research_search_sitemap",
+          "outcome": "NOT_FOUND",
+          "detail": "not found",
+          "url": "https://investor.atmeta.com/sitemap.xml",
+          "http_status": 404
+        },
+        {
+          "step": "search_publisher_archive",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+          "url": "https://www.nasdaq.com/market-activity/stocks/meta/press-releases",
+          "http_status": null
+        }
+      ]
+    },
+    {
+      "task": {
+        "id": "ann-mmm-2026-11-03",
+        "type": "ann",
+        "ticker": "MMM",
+        "target": "2026-11-03",
+        "start": "2026-11-03",
+        "end": "2026-11-03",
+        "prospective": false
+      },
+      "execution": {
+        "id": "ann-mmm-2026-11-03",
+        "exit_code": 0,
+        "wall_seconds": 39.39,
+        "model": "qwen4-max",
+        "ended_utc": "2026-12-09T18:26:40.489523+00:00"
+      },
+      "finished": true,
+      "elapsed_seconds": 38.72,
+      "model_config": "ready",
+      "verdicts": {
+        "human_review_required": 1
+      },
+      "references": [
+        {
+          "reference_id": "mmm-div-2026-11-13",
+          "reference_url": "https://investors.3m.com/news-events/press-releases/detail/1948/3m-board-approves-new-6-billion-share-repurchase",
+          "found_event": true,
+          "ambiguous": false,
+          "located_source": true,
+          "read_source": true,
+          "reference_link_in_gpt_hits": false,
+          "expected_fields": {
+            "amount": "0.78",
+            "record_date": "2026-11-13",
+            "pay_date": "2026-12-11"
+          },
+          "field_result": {
+            "fields": {
+              "amount": {
+                "outcome": "pass",
+                "expected": "0.78",
+                "actual": "0.78",
+                "quote": "dividend on the company's common stock of $0.78 per share",
+                "span": [
+                  2253,
+                  2310
+                ],
+                "source": {
+                  "paragraph_id": "p2"
+                }
+              },
+              "record_date": {
+                "outcome": "pass",
+                "expected": "2026-11-13",
+                "actual": "2026-11-13",
+                "quote": "shareholders of record at the close of business on Nov. 13, 2026",
+                "span": [
+                  2385,
+                  2449
+                ],
+                "source": {
+                  "paragraph_id": "p2"
+                }
+              },
+              "pay_date": {
+                "outcome": "pass",
+                "expected": "2026-12-11",
+                "actual": "2026-12-11",
+                "quote": "payable Dec. 11, 2026",
+                "span": [
+                  2359,
+                  2380
+                ],
+                "source": {
+                  "paragraph_id": "p2"
+                }
+              }
+            },
+            "url": "https://investors.3m.com/news-events/press-releases/detail/1948/3m-board-approves-new-6-billion-share-repurchase",
+            "origin": "rule_events"
+          },
+          "matched_sources": [
+            {
+              "origin": "rule_events",
+              "url": "https://investors.3m.com/news-events/press-releases/detail/1948/3m-board-approves-new-6-billion-share-repurchase",
+              "sha256": "d38f0ae419ecfca96a60c1e3b3eb4ebc46fd6a88e508f7f954753a3b59507db7",
+              "publication": "2026-11-03",
+              "fields": {
+                "amount": {
+                  "quote": "dividend on the company's common stock of $0.78 per share",
+                  "source": {
+                    "paragraph_id": "p2"
+                  },
+                  "span": [
+                    2253,
+                    2310
+                  ],
+                  "value": "0.78"
+                },
+                "pay_date": {
+                  "quote": "payable Dec. 11, 2026",
+                  "source": {
+                    "paragraph_id": "p2"
+                  },
+                  "span": [
+                    2359,
+                    2380
+                  ],
+                  "value": "2026-12-11"
+                },
+                "record_date": {
+                  "quote": "shareholders of record at the close of business on Nov. 13, 2026",
+                  "source": {
+                    "paragraph_id": "p2"
+                  },
+                  "span": [
+                    2385,
+                    2449
+                  ],
+                  "value": "2026-11-13"
+                }
+              },
+              "values": {
+                "amount": "0.78",
+                "pay_date": "2026-12-11",
+                "record_date": "2026-11-13"
+              }
+            },
+            {
+              "origin": "model_events",
+              "url": "https://investors.3m.com/news-events/press-releases/detail/1948/3m-board-approves-new-6-billion-share-repurchase",
+              "sha256": "d38f0ae419ecfca96a60c1e3b3eb4ebc46fd6a88e508f7f954753a3b59507db7",
+              "publication": "2026-11-03",
+              "fields": {
+                "amount": {
+                  "quote": "dividend on the company's common stock of $0.78 per share",
+                  "source": {
+                    "paragraph_id": "p2"
+                  },
+                  "span": [
+                    2253,
+                    2310
+                  ],
+                  "value": "0.78"
+                },
+                "pay_date": {
+                  "quote": "payable Dec. 11, 2026",
+                  "source": {
+                    "paragraph_id": "p2"
+                  },
+                  "span": [
+                    2359,
+                    2380
+                  ],
+                  "value": "2026-12-11"
+                },
+                "record_date": {
+                  "quote": "shareholders of record at the close of business on Nov. 13, 2026",
+                  "source": {
+                    "paragraph_id": "p2"
+                  },
+                  "span": [
+                    2385,
+                    2449
+                  ],
+                  "value": "2026-11-13"
+                }
+              },
+              "values": {
+                "amount": "0.78",
+                "pay_date": "2026-12-11",
+                "record_date": "2026-11-13"
+              }
+            }
+          ]
+        }
+      ],
+      "nonmatched_candidate_groups": 0,
+      "gpt": [
+        {
+          "operation": "inspect_declaration_context",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 419,
+          "output_tokens": 64,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        },
+        {
+          "operation": "86a2088c70b44df3aef5d6074f238187",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 433,
+          "output_tokens": 23,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        },
+        {
+          "operation": "choose_next_tool",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 1304,
+          "output_tokens": 122,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        }
+      ],
+      "web_observations": [],
+      "access_gaps": [
+        {
+          "step": "research_read_release",
+          "outcome": "NOT_FOUND",
+          "detail": "not found",
+          "url": "https://investors.3m.com/news-events/press-releases/detail/113/3m-reports-second-quarter-2021-results",
+          "http_status": 404
+        },
+        {
+          "step": "research_read_release",
+          "outcome": "NOT_FOUND",
+          "detail": "not found",
+          "url": "https://investors.3m.com/news-events/press-releases/detail/130/3m-reports-first-quarter-2021-results",
+          "http_status": 404
+        },
+        {
+          "step": "research_read_release",
+          "outcome": "NOT_FOUND",
+          "detail": "not found",
+          "url": "https://investors.3m.com/news-events/press-releases/detail/153/3m-reports-fourth-quarter-and-full-year-2020-results",
+          "http_status": 404
+        },
+        {
+          "step": "research_read_release",
+          "outcome": "NOT_FOUND",
+          "detail": "not found",
+          "url": "https://investors.3m.com/news-events/press-releases/detail/172/3m-reports-third-quarter-2020-results",
+          "http_status": 404
+        },
+        {
+          "step": "research_read_release",
+          "outcome": "NOT_FOUND",
+          "detail": "not found",
+          "url": "https://investors.3m.com/news-events/press-releases/detail/192/3m-reports-second-quarter-2020-results",
+          "http_status": 404
+        },
+        {
+          "step": "research_read_release",
+          "outcome": "NOT_FOUND",
+          "detail": "not found",
+          "url": "https://investors.3m.com/news-events/press-releases/detail/215/3m-reports-first-quarter-2020-results",
+          "http_status": 404
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 302 same-origin location https://investors.3m.com/news-events/press-releases",
+          "url": "https://investors.3m.com/news-events",
+          "http_status": 302
+        }
+      ]
+    },
+    {
+      "task": {
+        "id": "ann-ms-2026-10-14",
+        "type": "ann",
+        "ticker": "MS",
+        "target": "2026-10-14",
+        "start": "2026-10-14",
+        "end": "2026-10-14",
+        "prospective": false
+      },
+      "execution": {
+        "id": "ann-ms-2026-10-14",
+        "exit_code": 0,
+        "wall_seconds": 138.4,
+        "model": "qwen4-max",
+        "ended_utc": "2026-12-09T18:28:27.336946+00:00"
+      },
+      "finished": true,
+      "elapsed_seconds": 137.75,
+      "model_config": "ready",
+      "verdicts": {
+        "human_review_required": 1
+      },
+      "references": [
+        {
+          "reference_id": "ms-div-2026-10-30",
+          "reference_url": "https://www.morganstanley.com/about-us-ir/shareholder/3q2026.pdf",
+          "found_event": true,
+          "ambiguous": false,
+          "located_source": true,
+          "read_source": true,
+          "reference_link_in_gpt_hits": false,
+          "expected_fields": {
+            "amount": "1.15",
+            "record_date": "2026-10-30",
+            "pay_date": "2026-11-13"
+          },
+          "field_result": {
+            "fields": {
+              "amount": {
+                "outcome": "pass",
+                "expected": "1.15",
+                "actual": "1.15",
+                "quote": "$1.15 quarterly dividend per share",
+                "span": [
+                  8551,
+                  8585
+                ],
+                "source": {
+                  "paragraph_id": "p1"
+                }
+              },
+              "record_date": {
+                "outcome": "pass",
+                "expected": "2026-10-30",
+                "actual": "2026-10-30",
+                "quote": "shareholders of record on October 30, 2026",
+                "span": [
+                  8625,
+                  8667
+                ],
+                "source": {
+                  "paragraph_id": "p1"
+                }
+              },
+              "pay_date": {
+                "outcome": "pass",
+                "expected": "2026-11-13",
+                "actual": "2026-11-13",
+                "quote": "payable on November 13, 2026",
+                "span": [
+                  8586,
+                  8614
+                ],
+                "source": {
+                  "paragraph_id": "p1"
+                }
+              }
+            },
+            "url": "https://www.sec.gov/Archives/edgar/data/895421/000089542126000288/a3q26msearningsrelease.htm",
+            "origin": "rule_events"
+          },
+          "matched_sources": [
+            {
+              "origin": "rule_events",
+              "url": "https://www.sec.gov/Archives/edgar/data/895421/000089542126000288/a3q26msearningsrelease.htm",
+              "sha256": "471503997b1249e0edcf5c5885f1d1a30c39be7c2cc819caa3b5619715a23e1a",
+              "publication": "2026-10-14",
+              "fields": {
+                "amount": {
+                  "quote": "$1.15 quarterly dividend per share",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    8551,
+                    8585
+                  ],
+                  "value": "1.15"
+                },
+                "pay_date": {
+                  "quote": "payable on November 13, 2026",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    8586,
+                    8614
+                  ],
+                  "value": "2026-11-13"
+                },
+                "record_date": {
+                  "quote": "shareholders of record on October 30, 2026",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    8625,
+                    8667
+                  ],
+                  "value": "2026-10-30"
+                }
+              },
+              "values": {
+                "amount": "1.15",
+                "pay_date": "2026-11-13",
+                "record_date": "2026-10-30"
+              }
+            },
+            {
+              "origin": "model_events",
+              "url": "https://www.sec.gov/Archives/edgar/data/895421/000089542126000288/a3q26msearningsrelease.htm",
+              "sha256": "471503997b1249e0edcf5c5885f1d1a30c39be7c2cc819caa3b5619715a23e1a",
+              "publication": "2026-10-14",
+              "fields": {
+                "amount": {
+                  "quote": "$1.15 quarterly dividend per share",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    8551,
+                    8585
+                  ],
+                  "value": "1.15"
+                },
+                "pay_date": {
+                  "quote": "payable on November 13, 2026",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    8586,
+                    8614
+                  ],
+                  "value": "2026-11-13"
+                },
+                "record_date": {
+                  "quote": "shareholders of record on October 30, 2026",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    8625,
+                    8667
+                  ],
+                  "value": "2026-10-30"
+                }
+              },
+              "values": {
+                "amount": "1.15",
+                "pay_date": "2026-11-13",
+                "record_date": "2026-10-30"
+              }
+            }
+          ]
+        }
+      ],
+      "nonmatched_candidate_groups": 0,
+      "gpt": [
+        {
+          "operation": "66b0ca097d3f45509594d5df7bf5e857",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 351,
+          "output_tokens": 23,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        }
+      ],
+      "web_observations": [],
+      "access_gaps": [
+        {
+          "step": "official_ir_home",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+          "url": "https://www.morganstanley.com/about-us-newsroom",
+          "http_status": null
+        }
+      ]
+    },
+    {
+      "task": {
+        "id": "ann-msft-2026-12-02",
+        "type": "ann",
+        "ticker": "MSFT",
+        "target": "2026-12-02",
+        "start": "2026-12-02",
+        "end": "2026-12-02",
+        "prospective": false
+      },
+      "execution": {
+        "id": "ann-msft-2026-12-02",
+        "exit_code": 0,
+        "wall_seconds": 41.11,
+        "model": "qwen4-max",
+        "ended_utc": "2026-12-09T18:27:21.602836+00:00"
+      },
+      "finished": true,
+      "elapsed_seconds": 40.43,
+      "model_config": "ready",
+      "verdicts": {
+        "human_review_required": 1
+      },
+      "references": [
+        {
+          "reference_id": "msft-div-finai-2026-12-02",
+          "reference_url": "https://news.microsoft.com/source/2026/12/02/microsoft-announces-quarterly-dividend-30/",
+          "found_event": true,
+          "ambiguous": false,
+          "located_source": true,
+          "read_source": true,
+          "reference_link_in_gpt_hits": false,
+          "expected_fields": {
+            "amount": "0.98",
+            "record_date": "2027-02-18",
+            "pay_date": "2027-03-11"
+          },
+          "field_result": {
+            "fields": {
+              "amount": {
+                "outcome": "pass",
+                "expected": "0.98",
+                "actual": "0.98",
+                "quote": "dividend of $0.98 per share",
+                "span": [
+                  1291,
+                  1318
+                ],
+                "source": {
+                  "paragraph_id": "p1"
+                }
+              },
+              "record_date": {
+                "outcome": "pass",
+                "expected": "2027-02-18",
+                "actual": "2027-02-18",
+                "quote": "shareholders of record on Feb. 18, 2027",
+                "span": [
+                  1363,
+                  1402
+                ],
+                "source": {
+                  "paragraph_id": "p1"
+                }
+              },
+              "pay_date": {
+                "outcome": "pass",
+                "expected": "2027-03-11",
+                "actual": "2027-03-11",
+                "quote": "payable March 11, 2027",
+                "span": [
+                  1336,
+                  1358
+                ],
+                "source": {
+                  "paragraph_id": "p1"
+                }
+              }
+            },
+            "url": "https://news.microsoft.com/source/2026/12/02/microsoft-announces-quarterly-dividend-30/",
+            "origin": "rule_events"
+          },
+          "matched_sources": [
+            {
+              "origin": "rule_events",
+              "url": "https://news.microsoft.com/source/2026/12/02/microsoft-announces-quarterly-dividend-30/",
+              "sha256": "adf514b7c0979cac03b292f5abb326f6d1338313022e89db095b530c3f27f68f",
+              "publication": "2026-12-02",
+              "fields": {
+                "amount": {
+                  "quote": "dividend of $0.98 per share",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    1291,
+                    1318
+                  ],
+                  "value": "0.98"
+                },
+                "ex_date": {
+                  "quote": "ex-dividend date will be Feb. 18, 2027",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    1408,
+                    1446
+                  ],
+                  "value": "2027-02-18"
+                },
+                "pay_date": {
+                  "quote": "payable March 11, 2027",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    1336,
+                    1358
+                  ],
+                  "value": "2027-03-11"
+                },
+                "record_date": {
+                  "quote": "shareholders of record on Feb. 18, 2027",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    1363,
+                    1402
+                  ],
+                  "value": "2027-02-18"
+                }
+              },
+              "values": {
+                "amount": "0.98",
+                "ex_date": "2027-02-18",
+                "pay_date": "2027-03-11",
+                "record_date": "2027-02-18"
+              }
+            },
+            {
+              "origin": "model_events",
+              "url": "https://news.microsoft.com/source/2026/12/02/microsoft-announces-quarterly-dividend-30/",
+              "sha256": "adf514b7c0979cac03b292f5abb326f6d1338313022e89db095b530c3f27f68f",
+              "publication": "2026-12-02",
+              "fields": {
+                "amount": {
+                  "quote": "dividend of $0.98 per share",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    1291,
+                    1318
+                  ],
+                  "value": "0.98"
+                },
+                "ex_date": {
+                  "quote": "ex-dividend date will be Feb. 18, 2027",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    1408,
+                    1446
+                  ],
+                  "value": "2027-02-18"
+                },
+                "pay_date": {
+                  "quote": "payable March 11, 2027",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    1336,
+                    1358
+                  ],
+                  "value": "2027-03-11"
+                },
+                "record_date": {
+                  "quote": "shareholders of record on Feb. 18, 2027",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    1363,
+                    1402
+                  ],
+                  "value": "2027-02-18"
+                }
+              },
+              "values": {
+                "amount": "0.98",
+                "ex_date": "2027-02-18",
+                "pay_date": "2027-03-11",
+                "record_date": "2027-02-18"
+              }
+            }
+          ]
+        }
+      ],
+      "nonmatched_candidate_groups": 0,
+      "gpt": [
+        {
+          "operation": "c1fa598fe48c4ecc980c9c37aeb31ee7",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 324,
+          "output_tokens": 23,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        }
+      ],
+      "web_observations": [],
+      "access_gaps": [
+        {
+          "step": "official_ir_home",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 301 same-origin location https://www.microsoft.com/en-us/investor/default",
+          "url": "https://www.microsoft.com/en-us/investor",
+          "http_status": 301
+        },
+        {
+          "step": "official_ir_root",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 302 same-origin location https://www.microsoft.com/zh-cn",
+          "url": "https://www.microsoft.com/",
+          "http_status": 302
+        }
+      ]
+    },
+    {
+      "task": {
+        "id": "ann-mu-2026-09-30",
+        "type": "ann",
+        "ticker": "MU",
+        "target": "2026-09-30",
+        "start": "2026-09-30",
+        "end": "2026-09-30",
+        "prospective": false
+      },
+      "execution": {
+        "id": "ann-mu-2026-09-30",
+        "exit_code": 0,
+        "wall_seconds": 58.08,
+        "model": "qwen4-max",
+        "ended_utc": "2026-12-09T18:27:39.954390+00:00"
+      },
+      "finished": true,
+      "elapsed_seconds": 57.4,
+      "model_config": "ready",
+      "verdicts": {
+        "human_review_required": 1
+      },
+      "references": [
+        {
+          "reference_id": "mu-div-2026-10-14",
+          "reference_url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm",
+          "found_event": true,
+          "ambiguous": false,
+          "located_source": true,
+          "read_source": true,
+          "reference_link_in_gpt_hits": false,
+          "expected_fields": {
+            "amount": "0.15",
+            "record_date": "2026-10-14",
+            "pay_date": "2026-10-29"
+          },
+          "field_result": {
+            "fields": {
+              "amount": {
+                "outcome": "pass",
+                "expected": "0.15",
+                "actual": "0.15",
+                "quote": "dividend of $0.15 per share",
+                "span": [
+                  3348,
+                  3375
+                ],
+                "source": {
+                  "paragraph_id": "p1"
+                }
+              },
+              "record_date": {
+                "outcome": "pass",
+                "expected": "2026-10-14",
+                "actual": "2026-10-14",
+                "quote": "shareholders of record as of the close of business on October 14, 2026",
+                "span": [
+                  3417,
+                  3487
+                ],
+                "source": {
+                  "paragraph_id": "p1"
+                }
+              },
+              "pay_date": {
+                "outcome": "pass",
+                "expected": "2026-10-29",
+                "actual": "2026-10-29",
+                "quote": "payable in cash on October 29, 2026",
+                "span": [
+                  3377,
+                  3412
+                ],
+                "source": {
+                  "paragraph_id": "p1"
+                }
+              }
+            },
+            "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm",
+            "origin": "rule_events"
+          },
+          "matched_sources": [
+            {
+              "origin": "rule_events",
+              "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm",
+              "sha256": "37a5fcc56fc2f9015e9add7a179825900733f0049140b08544cf9230e403e3be",
+              "publication": "2026-09-30",
+              "fields": {
+                "amount": {
+                  "quote": "dividend of $0.15 per share",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    3348,
+                    3375
+                  ],
+                  "value": "0.15"
+                },
+                "pay_date": {
+                  "quote": "payable in cash on October 29, 2026",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    3377,
+                    3412
+                  ],
+                  "value": "2026-10-29"
+                },
+                "record_date": {
+                  "quote": "shareholders of record as of the close of business on October 14, 2026",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    3417,
+                    3487
+                  ],
+                  "value": "2026-10-14"
+                }
+              },
+              "values": {
+                "amount": "0.15",
+                "pay_date": "2026-10-29",
+                "record_date": "2026-10-14"
+              }
+            },
+            {
+              "origin": "model_events",
+              "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm",
+              "sha256": "37a5fcc56fc2f9015e9add7a179825900733f0049140b08544cf9230e403e3be",
+              "publication": "2026-09-30",
+              "fields": {
+                "amount": {
+                  "quote": "dividend of $0.15 per share",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    3348,
+                    3375
+                  ],
+                  "value": "0.15"
+                },
+                "pay_date": {
+                  "quote": "payable in cash on October 29, 2026",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    3377,
+                    3412
+                  ],
+                  "value": "2026-10-29"
+                },
+                "record_date": {
+                  "quote": "shareholders of record as of the close of business on October 14, 2026",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    3417,
+                    3487
+                  ],
+                  "value": "2026-10-14"
+                }
+              },
+              "values": {
+                "amount": "0.15",
+                "pay_date": "2026-10-29",
+                "record_date": "2026-10-14"
+              }
+            }
+          ]
+        }
+      ],
+      "nonmatched_candidate_groups": 0,
+      "gpt": [
+        {
+          "operation": "27a085d149074c518eed3396e04422d5",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 504,
+          "output_tokens": 23,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        }
+      ],
+      "web_observations": [],
+      "access_gaps": [
+        {
+          "step": "official_ir_root",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 301 same-origin location https://investors.micron.com/overview/default.aspx",
+          "url": "https://investors.micron.com/",
+          "http_status": 301
+        },
+        {
+          "step": "research_search_sitemap",
+          "outcome": "NOT_FOUND",
+          "detail": "not found",
+          "url": "https://investors.micron.com/sitemap.xml",
+          "http_status": 404
+        }
+      ]
+    },
+    {
+      "task": {
+        "id": "ann-nee-2026-10-22",
+        "type": "ann",
+        "ticker": "NEE",
+        "target": "2026-10-22",
+        "start": "2026-10-22",
+        "end": "2026-10-22",
+        "prospective": false
+      },
+      "execution": {
+        "id": "ann-nee-2026-10-22",
+        "exit_code": 0,
+        "wall_seconds": 82.52,
+        "model": "qwen4-max",
+        "ended_utc": "2026-12-09T18:28:33.668787+00:00"
+      },
+      "finished": true,
+      "elapsed_seconds": 81.85,
+      "model_config": "ready",
+      "verdicts": {
+        "human_review_required": 1
+      },
+      "references": [
+        {
+          "reference_id": "nee-div-2026-11-27",
+          "reference_url": "https://newsroom.nexteraenergy.com/2026-10-22-NextEra-Energy-board-declares-quarterly-dividend",
+          "found_event": true,
+          "ambiguous": false,
+          "located_source": true,
+          "read_source": true,
+          "reference_link_in_gpt_hits": false,
+          "expected_fields": {
+            "amount": "0.6232",
+            "record_date": "2026-11-27",
+            "pay_date": "2026-12-15"
+          },
+          "field_result": {
+            "fields": {
+              "amount": {
+                "outcome": "pass",
+                "expected": "0.6232",
+                "actual": "0.6232",
+                "quote": "$0.6232 per share",
+                "span": [
+                  1933,
+                  1950
+                ],
+                "source": {
+                  "paragraph_id": "context_proposal"
+                }
+              },
+              "record_date": {
+                "outcome": "pass",
+                "expected": "2026-11-27",
+                "actual": "2026-11-27",
+                "quote": "shareholders of record on Nov. 27, 2026",
+                "span": [
+                  1997,
+                  2036
+                ],
+                "source": {
+                  "paragraph_id": "context_proposal"
+                }
+              },
+              "pay_date": {
+                "outcome": "pass",
+                "expected": "2026-12-15",
+                "actual": "2026-12-15",
+                "quote": "payable on Dec. 15, 2026",
+                "span": [
+                  1968,
+                  1992
+                ],
+                "source": {
+                  "paragraph_id": "context_proposal"
+                }
+              }
+            },
+            "url": "https://www.investor.nexteraenergy.com/news-and-events/news-releases/2026/10-22-2026-195230923",
+            "origin": "model_events"
+          },
+          "matched_sources": [
+            {
+              "origin": "model_events",
+              "url": "https://www.investor.nexteraenergy.com/news-and-events/news-releases/2026/10-22-2026-195230923",
+              "sha256": "f047ab496febdf29d92bfb5cfed62d3946dd1aa0e9d7851723d76e3582f16c10",
+              "publication": "2026-10-22",
+              "fields": {
+                "amount": {
+                  "quote": "$0.6232 per share",
+                  "source": {
+                    "paragraph_id": "context_proposal"
+                  },
+                  "span": [
+                    1933,
+                    1950
+                  ],
+                  "value": "0.6232"
+                },
+                "pay_date": {
+                  "quote": "payable on Dec. 15, 2026",
+                  "source": {
+                    "paragraph_id": "context_proposal"
+                  },
+                  "span": [
+                    1968,
+                    1992
+                  ],
+                  "value": "2026-12-15"
+                },
+                "record_date": {
+                  "quote": "shareholders of record on Nov. 27, 2026",
+                  "source": {
+                    "paragraph_id": "context_proposal"
+                  },
+                  "span": [
+                    1997,
+                    2036
+                  ],
+                  "value": "2026-11-27"
+                }
+              },
+              "values": {
+                "amount": "0.6232",
+                "pay_date": "2026-12-15",
+                "record_date": "2026-11-27"
+              }
+            }
+          ]
+        }
+      ],
+      "nonmatched_candidate_groups": 1,
+      "gpt": [
+        {
+          "operation": "inspect_declaration_context",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 441,
+          "output_tokens": 87,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        },
+        {
+          "operation": "inspect_declaration_context",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 864,
+          "output_tokens": 164,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        },
+        {
+          "operation": "8f9739706bce47199f62f8f6375072b2",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 375,
+          "output_tokens": 23,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        }
+      ],
+      "web_observations": [],
+      "access_gaps": [
+        {
+          "step": "research_read_release",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 302 same-origin location https://www.investor.nexteraenergy.com/reports-and-filings/quarterly-financial-results/2026",
+          "url": "https://www.investor.nexteraenergy.com/reports-and-filings/quarterly-financial-results",
+          "http_status": 302
+        }
+      ]
+    },
+    {
+      "task": {
+        "id": "ann-nvda-2026-11-17",
+        "type": "ann",
+        "ticker": "NVDA",
+        "target": "2026-11-17",
+        "start": "2026-11-17",
+        "end": "2026-11-17",
+        "prospective": false
+      },
+      "execution": {
+        "id": "ann-nvda-2026-11-17",
+        "exit_code": 0,
+        "wall_seconds": 51.7,
+        "model": "qwen4-max",
+        "ended_utc": "2026-12-09T18:28:08.037882+00:00"
+      },
+      "finished": true,
+      "elapsed_seconds": 51.01,
+      "model_config": "ready",
+      "verdicts": {
+        "human_review_required": 1
+      },
+      "references": [
+        {
+          "reference_id": "nvda-div-finai-2026-11-17",
+          "reference_url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027",
+          "found_event": true,
+          "ambiguous": false,
+          "located_source": true,
+          "read_source": true,
+          "reference_link_in_gpt_hits": false,
+          "expected_fields": {
+            "amount": "0.25",
+            "record_date": "2026-12-02",
+            "pay_date": "2026-12-23"
+          },
+          "field_result": {
+            "fields": {
+              "amount": {
+                "outcome": "pass",
+                "expected": "0.25",
+                "actual": "0.25",
+                "quote": "dividend of $0.25 per share",
+                "span": [
+                  2173,
+                  2200
+                ],
+                "source": {
+                  "paragraph_id": "p2"
+                }
+              },
+              "record_date": {
+                "outcome": "pass",
+                "expected": "2026-12-02",
+                "actual": "2026-12-02",
+                "quote": "shareholders of record on December 2, 2026",
+                "span": [
+                  2230,
+                  2272
+                ],
+                "source": {
+                  "paragraph_id": "p2"
+                }
+              },
+              "pay_date": {
+                "outcome": "pass",
+                "expected": "2026-12-23",
+                "actual": "2026-12-23",
+                "quote": "per share on December 23, 2026",
+                "span": [
+                  2191,
+                  2221
+                ],
+                "source": {
+                  "paragraph_id": "p2"
+                }
+              }
+            },
+            "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027",
+            "origin": "rule_events"
+          },
+          "matched_sources": [
+            {
+              "origin": "rule_events",
+              "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027",
+              "sha256": "7b6d449e2d8b9f772907a631e180cb1e12f3b963b039514b6b92c852691bbc10",
+              "publication": "2026-11-17",
+              "fields": {
+                "amount": {
+                  "quote": "dividend of $0.25 per share",
+                  "source": {
+                    "paragraph_id": "p2"
+                  },
+                  "span": [
+                    2173,
+                    2200
+                  ],
+                  "value": "0.25"
+                },
+                "pay_date": {
+                  "quote": "per share on December 23, 2026",
+                  "source": {
+                    "paragraph_id": "p2"
+                  },
+                  "span": [
+                    2191,
+                    2221
+                  ],
+                  "value": "2026-12-23"
+                },
+                "record_date": {
+                  "quote": "shareholders of record on December 2, 2026",
+                  "source": {
+                    "paragraph_id": "p2"
+                  },
+                  "span": [
+                    2230,
+                    2272
+                  ],
+                  "value": "2026-12-02"
+                }
+              },
+              "values": {
+                "amount": "0.25",
+                "pay_date": "2026-12-23",
+                "record_date": "2026-12-02"
+              }
+            },
+            {
+              "origin": "model_events",
+              "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027",
+              "sha256": "7b6d449e2d8b9f772907a631e180cb1e12f3b963b039514b6b92c852691bbc10",
+              "publication": "2026-11-17",
+              "fields": {
+                "amount": {
+                  "quote": "dividend of $0.25 per share",
+                  "source": {
+                    "paragraph_id": "p2"
+                  },
+                  "span": [
+                    2173,
+                    2200
+                  ],
+                  "value": "0.25"
+                },
+                "pay_date": {
+                  "quote": "per share on December 23, 2026",
+                  "source": {
+                    "paragraph_id": "p2"
+                  },
+                  "span": [
+                    2191,
+                    2221
+                  ],
+                  "value": "2026-12-23"
+                },
+                "record_date": {
+                  "quote": "shareholders of record on December 2, 2026",
+                  "source": {
+                    "paragraph_id": "p2"
+                  },
+                  "span": [
+                    2230,
+                    2272
+                  ],
+                  "value": "2026-12-02"
+                }
+              },
+              "values": {
+                "amount": "0.25",
+                "pay_date": "2026-12-23",
+                "record_date": "2026-12-02"
+              }
+            }
+          ]
+        }
+      ],
+      "nonmatched_candidate_groups": 0,
+      "gpt": [
+        {
+          "operation": "3098f8cff65b41a497fc7419ce33b5a8",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 339,
+          "output_tokens": 23,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        },
+        {
+          "operation": "inspect_declaration_context",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 990,
+          "output_tokens": 64,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        },
+        {
+          "operation": "choose_next_tool",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 1188,
+          "output_tokens": 124,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        }
+      ],
+      "web_observations": [],
+      "access_gaps": []
+    },
+    {
+      "task": {
+        "id": "ann-schw-2026-10-22",
+        "type": "ann",
+        "ticker": "SCHW",
+        "target": "2026-10-22",
+        "start": "2026-10-22",
+        "end": "2026-10-22",
+        "prospective": false
+      },
+      "execution": {
+        "id": "ann-schw-2026-10-22",
+        "exit_code": 0,
+        "wall_seconds": 122.05,
+        "model": "qwen4-max",
+        "ended_utc": "2026-12-09T18:29:23.656734+00:00"
+      },
+      "finished": true,
+      "elapsed_seconds": 121.4,
+      "model_config": "ready",
+      "verdicts": {
+        "needs_evidence": 1
+      },
+      "references": [
+        {
+          "reference_id": "schw-div-2026-11-13",
+          "reference_url": "https://pressroom.aboutschwab.com/news-details/2026/Schwab-Declares-Quarterly-Common-Stock-Dividend-and-Declares-Preferred-Stock-Dividends-17329222a/default.aspx",
+          "found_event": false,
+          "ambiguous": false,
+          "located_source": false,
+          "read_source": false,
+          "reference_link_in_gpt_hits": false,
+          "expected_fields": {
+            "amount": "0.32",
+            "record_date": "2026-11-13",
+            "pay_date": "2026-11-27"
+          },
+          "field_result": null,
+          "matched_sources": []
+        }
+      ],
+      "nonmatched_candidate_groups": 0,
+      "gpt": [],
+      "web_observations": [],
+      "access_gaps": [
+        {
+          "step": "official_ir_archive_page",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 301 same-origin location https://pressroom.aboutschwab.com/newsroom/default.aspx",
+          "url": "https://pressroom.aboutschwab.com/default.aspx",
+          "http_status": 301
+        },
+        {
+          "step": "official_ir_root",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 301 same-origin location https://pressroom.aboutschwab.com/newsroom/default.aspx",
+          "url": "https://pressroom.aboutschwab.com/",
+          "http_status": 301
+        },
+        {
+          "step": "research_search_sitemap",
+          "outcome": "NOT_FOUND",
+          "detail": "not found",
+          "url": "https://pressroom.aboutschwab.com/sitemap.xml",
+          "http_status": 404
+        },
+        {
+          "step": "search_publisher_archive",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+          "url": "https://www.nasdaq.com/market-activity/stocks/schw/press-releases",
+          "http_status": null
+        }
+      ]
+    },
+    {
+      "task": {
+        "id": "ann-syk-2026-08-05",
+        "type": "ann",
+        "ticker": "SYK",
+        "target": "2026-08-05",
+        "start": "2026-08-05",
+        "end": "2026-08-05",
+        "prospective": false
+      },
+      "execution": {
+        "id": "ann-syk-2026-08-05",
+        "exit_code": 0,
+        "wall_seconds": 124.05,
+        "model": "qwen4-max",
+        "ended_utc": "2026-12-09T18:29:44.007235+00:00"
+      },
+      "finished": true,
+      "elapsed_seconds": 123.4,
+      "model_config": "ready",
+      "verdicts": {
+        "needs_evidence": 1
+      },
+      "references": [
+        {
+          "reference_id": "syk-div-2026-09-30",
+          "reference_url": "https://investors.stryker.com/press-releases/news-details/2026/Stryker-declares-an-0-88-per-share-quarterly-dividend-cabaf911d/default.aspx",
+          "found_event": false,
+          "ambiguous": false,
+          "located_source": false,
+          "read_source": false,
+          "reference_link_in_gpt_hits": false,
+          "expected_fields": {
+            "amount": "0.88",
+            "record_date": "2026-09-30",
+            "pay_date": "2026-10-30"
+          },
+          "field_result": null,
+          "matched_sources": []
+        }
+      ],
+      "nonmatched_candidate_groups": 0,
+      "gpt": [],
+      "web_observations": [],
+      "access_gaps": [
+        {
+          "step": "official_ir_root",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 301 same-origin location https://investors.stryker.com/home/default.aspx",
+          "url": "https://investors.stryker.com/",
+          "http_status": 301
+        },
+        {
+          "step": "research_search_sitemap",
+          "outcome": "NOT_FOUND",
+          "detail": "not found",
+          "url": "https://investors.stryker.com/sitemap.xml",
+          "http_status": 404
+        }
+      ]
+    },
+    {
+      "task": {
+        "id": "ann-unh-2026-11-04",
+        "type": "ann",
+        "ticker": "UNH",
+        "target": "2026-11-04",
+        "start": "2026-11-04",
+        "end": "2026-11-04",
+        "prospective": false
+      },
+      "execution": {
+        "id": "ann-unh-2026-11-04",
+        "exit_code": 0,
+        "wall_seconds": 134.82,
+        "model": "qwen4-max",
+        "ended_utc": "2026-12-09T18:30:22.853965+00:00"
+      },
+      "finished": true,
+      "elapsed_seconds": 134.11,
+      "model_config": "ready",
+      "verdicts": {
+        "needs_evidence": 1
+      },
+      "references": [
+        {
+          "reference_id": "unh-div-2026-12-07",
+          "reference_url": "https://www.unitedhealthgroup.com/newsroom/2026/2026-11-04-uhg-authorizes-payment-quarterly-dividend.html",
+          "found_event": false,
+          "ambiguous": false,
+          "located_source": false,
+          "read_source": false,
+          "reference_link_in_gpt_hits": false,
+          "expected_fields": {
+            "amount": "2.32",
+            "record_date": "2026-12-07",
+            "pay_date": "2026-12-15"
+          },
+          "field_result": null,
+          "matched_sources": []
+        }
+      ],
+      "nonmatched_candidate_groups": 0,
+      "gpt": [],
+      "web_observations": [],
+      "access_gaps": [
+        {
+          "step": "official_ir_home",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt unreachable; not assuming permission (http_406)",
+          "url": "https://www.unitedhealthgroup.com/newsroom/press-releases.html",
+          "http_status": null
+        },
+        {
+          "step": "search_publisher_archive",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+          "url": "https://www.nasdaq.com/market-activity/stocks/unh/press-releases",
+          "http_status": null
+        }
+      ]
+    },
+    {
+      "task": {
+        "id": "ann-uri-2026-10-21",
+        "type": "ann",
+        "ticker": "URI",
+        "target": "2026-10-21",
+        "start": "2026-10-21",
+        "end": "2026-10-21",
+        "prospective": false
+      },
+      "execution": {
+        "id": "ann-uri-2026-10-21",
+        "exit_code": 0,
+        "wall_seconds": 58.26,
+        "model": "qwen4-max",
+        "ended_utc": "2026-12-09T18:29:25.597336+00:00"
+      },
+      "finished": true,
+      "elapsed_seconds": 57.54,
+      "model_config": "ready",
+      "verdicts": {
+        "human_review_required": 1
+      },
+      "references": [
+        {
+          "reference_id": "uri-div-2026-11-11",
+          "reference_url": "https://investors.unitedrentals.com/press-releases/press-releases-details/2026/United-Rentals-Declares-Quarterly-Cash-Dividend-e700772a0/default.aspx",
+          "found_event": true,
+          "ambiguous": false,
+          "located_source": true,
+          "read_source": true,
+          "reference_link_in_gpt_hits": false,
+          "expected_fields": {
+            "amount": "1.97",
+            "record_date": "2026-11-11",
+            "pay_date": "2026-11-25"
+          },
+          "field_result": {
+            "fields": {
+              "amount": {
+                "outcome": "pass",
+                "expected": "1.97",
+                "actual": "1.97",
+                "quote": "dividend of $1.97 per share",
+                "span": [
+                  8300,
+                  8327
+                ],
+                "source": {
+                  "paragraph_id": "p2"
+                }
+              },
+              "record_date": {
+                "outcome": "pass",
+                "expected": "2026-11-11",
+                "actual": "2026-11-11",
+                "quote": "stockholders of record on November 11, 2026",
+                "span": [
+                  8361,
+                  8404
+                ],
+                "source": {
+                  "paragraph_id": "p2"
+                }
+              },
+              "pay_date": {
+                "outcome": "pass",
+                "expected": "2026-11-25",
+                "actual": "2026-11-25",
+                "quote": "payable on November 25, 2026",
+                "span": [
+                  8329,
+                  8357
+                ],
+                "source": {
+                  "paragraph_id": "p2"
+                }
+              }
+            },
+            "url": "https://www.sec.gov/Archives/edgar/data/1067701/000106770126000036/uri-9302026xex991.htm",
+            "origin": "rule_events"
+          },
+          "matched_sources": [
+            {
+              "origin": "rule_events",
+              "url": "https://www.sec.gov/Archives/edgar/data/1067701/000106770126000036/uri-9302026xex991.htm",
+              "sha256": "6218e48e5dcffb9f00c1bb870e1728a07aaa35088e9e9c8d34be796b6124d51e",
+              "publication": "2026-10-21",
+              "fields": {
+                "amount": {
+                  "quote": "dividend of $1.97 per share",
+                  "source": {
+                    "paragraph_id": "p2"
+                  },
+                  "span": [
+                    8300,
+                    8327
+                  ],
+                  "value": "1.97"
+                },
+                "pay_date": {
+                  "quote": "payable on November 25, 2026",
+                  "source": {
+                    "paragraph_id": "p2"
+                  },
+                  "span": [
+                    8329,
+                    8357
+                  ],
+                  "value": "2026-11-25"
+                },
+                "record_date": {
+                  "quote": "stockholders of record on November 11, 2026",
+                  "source": {
+                    "paragraph_id": "p2"
+                  },
+                  "span": [
+                    8361,
+                    8404
+                  ],
+                  "value": "2026-11-11"
+                }
+              },
+              "values": {
+                "amount": "1.97",
+                "pay_date": "2026-11-25",
+                "record_date": "2026-11-11"
+              }
+            },
+            {
+              "origin": "model_events",
+              "url": "https://www.sec.gov/Archives/edgar/data/1067701/000106770126000036/uri-9302026xex991.htm",
+              "sha256": "6218e48e5dcffb9f00c1bb870e1728a07aaa35088e9e9c8d34be796b6124d51e",
+              "publication": "2026-10-21",
+              "fields": {
+                "amount": {
+                  "quote": "dividend of $1.97 per share",
+                  "source": {
+                    "paragraph_id": "p2"
+                  },
+                  "span": [
+                    8300,
+                    8327
+                  ],
+                  "value": "1.97"
+                },
+                "pay_date": {
+                  "quote": "payable on November 25, 2026",
+                  "source": {
+                    "paragraph_id": "p2"
+                  },
+                  "span": [
+                    8329,
+                    8357
+                  ],
+                  "value": "2026-11-25"
+                },
+                "record_date": {
+                  "quote": "stockholders of record on November 11, 2026",
+                  "source": {
+                    "paragraph_id": "p2"
+                  },
+                  "span": [
+                    8361,
+                    8404
+                  ],
+                  "value": "2026-11-11"
+                }
+              },
+              "values": {
+                "amount": "1.97",
+                "pay_date": "2026-11-25",
+                "record_date": "2026-11-11"
+              }
+            }
+          ]
+        }
+      ],
+      "nonmatched_candidate_groups": 0,
+      "gpt": [
+        {
+          "operation": "64d638d8f6744dd3af5a3755e477199f",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 356,
+          "output_tokens": 23,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        }
+      ],
+      "web_observations": [],
+      "access_gaps": [
+        {
+          "step": "official_ir_root",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 301 same-origin location https://investors.unitedrentals.com/home/default.aspx",
+          "url": "https://investors.unitedrentals.com/",
+          "http_status": 301
+        },
+        {
+          "step": "research_search_sitemap",
+          "outcome": "NOT_FOUND",
+          "detail": "not found",
+          "url": "https://investors.unitedrentals.com/sitemap.xml",
+          "http_status": 404
+        }
+      ]
+    },
+    {
+      "task": {
+        "id": "ann-usb-2026-09-08",
+        "type": "ann",
+        "ticker": "USB",
+        "target": "2026-09-08",
+        "start": "2026-09-08",
+        "end": "2026-09-08",
+        "prospective": false
+      },
+      "execution": {
+        "id": "ann-usb-2026-09-08",
+        "exit_code": 0,
+        "wall_seconds": 172.87,
+        "model": "qwen4-max",
+        "ended_utc": "2026-12-09T18:31:26.537833+00:00"
+      },
+      "finished": true,
+      "elapsed_seconds": 172.19,
+      "model_config": "ready",
+      "verdicts": {
+        "needs_evidence": 1
+      },
+      "references": [
+        {
+          "reference_id": "usb-div-2026-09-30",
+          "reference_url": "https://ir.usbank.com/news-events/news/news-details/2026/U-S--Bancorp-Announces-Quarterly-Dividends-d0de6f7ae/default.aspx",
+          "found_event": false,
+          "ambiguous": false,
+          "located_source": false,
+          "read_source": false,
+          "reference_link_in_gpt_hits": false,
+          "expected_fields": {
+            "amount": "0.54",
+            "record_date": "2026-09-30",
+            "pay_date": "2026-10-15"
+          },
+          "field_result": null,
+          "matched_sources": []
+        }
+      ],
+      "nonmatched_candidate_groups": 0,
+      "gpt": [],
+      "web_observations": [],
+      "access_gaps": [
+        {
+          "step": "official_ir_root",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 301 same-origin location https://ir.usbank.com/overview/default.aspx",
+          "url": "https://ir.usbank.com/",
+          "http_status": 301
+        },
+        {
+          "step": "official_ir_announcement",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 301 same-origin location https://ir.usbank.com/news-events/news/default.aspx",
+          "url": "https://ir.usbank.com/news-events/admin/default.aspx?LanguageId=",
+          "http_status": 301
+        },
+        {
+          "step": "research_search_sitemap",
+          "outcome": "NOT_FOUND",
+          "detail": "not found",
+          "url": "https://ir.usbank.com/sitemap.xml",
+          "http_status": 404
+        },
+        {
+          "step": "search_publisher_archive",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+          "url": "https://www.nasdaq.com/market-activity/stocks/usb/press-releases",
+          "http_status": null
+        }
+      ]
+    },
+    {
+      "task": {
+        "id": "ann-vtr-2026-09-14",
+        "type": "ann",
+        "ticker": "VTR",
+        "target": "2026-09-14",
+        "start": "2026-09-14",
+        "end": "2026-09-14",
+        "prospective": false
+      },
+      "execution": {
+        "id": "ann-vtr-2026-09-14",
+        "exit_code": 0,
+        "wall_seconds": 122.0,
+        "model": "qwen4-max",
+        "ended_utc": "2026-12-09T18:31:25.653918+00:00"
+      },
+      "finished": true,
+      "elapsed_seconds": 121.32,
+      "model_config": "ready",
+      "verdicts": {
+        "needs_evidence": 1
+      },
+      "references": [
+        {
+          "reference_id": "vtr-div-2026-09-30",
+          "reference_url": "https://ir.ventasreit.com/news/news-details/2026/Ventas-Declares-Quarterly-Dividend-of-0-52-Per-Common-Share-05dbf5033/default.aspx",
+          "found_event": false,
+          "ambiguous": false,
+          "located_source": false,
+          "read_source": false,
+          "reference_link_in_gpt_hits": false,
+          "expected_fields": {
+            "amount": "0.52",
+            "record_date": "2026-09-30",
+            "pay_date": "2026-10-15"
+          },
+          "field_result": null,
+          "matched_sources": []
+        }
+      ],
+      "nonmatched_candidate_groups": 0,
+      "gpt": [],
+      "web_observations": [],
+      "access_gaps": [
+        {
+          "step": "official_ir_root",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 301 same-origin location https://ir.ventasreit.com/overview/default.aspx",
+          "url": "https://ir.ventasreit.com/",
+          "http_status": 301
+        },
+        {
+          "step": "research_search_sitemap",
+          "outcome": "NOT_FOUND",
+          "detail": "not found",
+          "url": "https://ir.ventasreit.com/sitemap.xml",
+          "http_status": 404
+        },
+        {
+          "step": "search_publisher_archive",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+          "url": "https://www.nasdaq.com/market-activity/stocks/vtr/press-releases",
+          "http_status": null
+        }
+      ]
+    },
+    {
+      "task": {
+        "id": "ann-wdc-2026-10-22",
+        "type": "ann",
+        "ticker": "WDC",
+        "target": "2026-10-22",
+        "start": "2026-10-22",
+        "end": "2026-10-22",
+        "prospective": false
+      },
+      "execution": {
+        "id": "ann-wdc-2026-10-22",
+        "exit_code": 0,
+        "wall_seconds": 87.54,
+        "model": "qwen4-max",
+        "ended_utc": "2026-12-09T18:30:53.139831+00:00"
+      },
+      "finished": true,
+      "elapsed_seconds": 86.91,
+      "model_config": "ready",
+      "verdicts": {
+        "human_review_required": 1
+      },
+      "references": [
+        {
+          "reference_id": "wdc-div-2026-12-04",
+          "reference_url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026066933/wdc-20261002.htm",
+          "found_event": true,
+          "ambiguous": false,
+          "located_source": true,
+          "read_source": true,
+          "reference_link_in_gpt_hits": false,
+          "expected_fields": {
+            "amount": "0.175",
+            "record_date": "2026-12-04",
+            "pay_date": "2026-12-17"
+          },
+          "field_result": {
+            "fields": {
+              "amount": {
+                "outcome": "pass",
+                "expected": "0.175",
+                "actual": "0.175",
+                "quote": "dividend of $0.175 per share",
+                "span": [
+                  3715,
+                  3743
+                ],
+                "source": {
+                  "paragraph_id": "p1"
+                }
+              },
+              "record_date": {
+                "outcome": "pass",
+                "expected": "2026-12-04",
+                "actual": "2026-12-04",
+                "quote": "stockholders of record as of the close of business on December 4, 2026",
+                "span": [
+                  3818,
+                  3888
+                ],
+                "source": {
+                  "paragraph_id": "p1"
+                }
+              },
+              "pay_date": {
+                "outcome": "pass",
+                "expected": "2026-12-17",
+                "actual": "2026-12-17",
+                "quote": "paid on December 17, 2026",
+                "span": [
+                  3789,
+                  3814
+                ],
+                "source": {
+                  "paragraph_id": "p1"
+                }
+              }
+            },
+            "url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/a4ex991-pressreleaseq127.htm",
+            "origin": "rule_events"
+          },
+          "matched_sources": [
+            {
+              "origin": "rule_events",
+              "url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/a4ex991-pressreleaseq127.htm",
+              "sha256": "4dda52e31b108f1cc73a03ff138111a3f07c767d311c8be5cc10b5c9e73412fb",
+              "publication": "2026-10-22",
+              "fields": {
+                "amount": {
+                  "quote": "dividend of $0.175 per share",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    3715,
+                    3743
+                  ],
+                  "value": "0.175"
+                },
+                "pay_date": {
+                  "quote": "paid on December 17, 2026",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    3789,
+                    3814
+                  ],
+                  "value": "2026-12-17"
+                },
+                "record_date": {
+                  "quote": "stockholders of record as of the close of business on December 4, 2026",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    3818,
+                    3888
+                  ],
+                  "value": "2026-12-04"
+                }
+              },
+              "values": {
+                "amount": "0.175",
+                "pay_date": "2026-12-17",
+                "record_date": "2026-12-04"
+              }
+            },
+            {
+              "origin": "model_events",
+              "url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/a4ex991-pressreleaseq127.htm",
+              "sha256": "4dda52e31b108f1cc73a03ff138111a3f07c767d311c8be5cc10b5c9e73412fb",
+              "publication": "2026-10-22",
+              "fields": {
+                "amount": {
+                  "quote": "dividend of $0.175 per share",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    3715,
+                    3743
+                  ],
+                  "value": "0.175"
+                },
+                "pay_date": {
+                  "quote": "paid on December 17, 2026",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    3789,
+                    3814
+                  ],
+                  "value": "2026-12-17"
+                },
+                "record_date": {
+                  "quote": "stockholders of record as of the close of business on December 4, 2026",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    3818,
+                    3888
+                  ],
+                  "value": "2026-12-04"
+                }
+              },
+              "values": {
+                "amount": "0.175",
+                "pay_date": "2026-12-17",
+                "record_date": "2026-12-04"
+              }
+            }
+          ]
+        }
+      ],
+      "nonmatched_candidate_groups": 0,
+      "gpt": [
+        {
+          "operation": "cd3c352e10f44885bd87f6a76b1da38f",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 316,
+          "output_tokens": 23,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        }
+      ],
+      "web_observations": [],
+      "access_gaps": [
+        {
+          "step": "official_ir_home",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt returned 401/403; whole host off limits",
+          "url": "https://investor.wdc.com/investor-relations",
+          "http_status": null
+        }
+      ]
+    },
+    {
+      "task": {
+        "id": "ann-wfc-2026-10-27",
+        "type": "ann",
+        "ticker": "WFC",
+        "target": "2026-10-27",
+        "start": "2026-10-27",
+        "end": "2026-10-27",
+        "prospective": false
+      },
+      "execution": {
+        "id": "ann-wfc-2026-10-27",
+        "exit_code": 0,
+        "wall_seconds": 132.39,
+        "model": "qwen4-max",
+        "ended_utc": "2026-12-09T18:31:56.397269+00:00"
+      },
+      "finished": true,
+      "elapsed_seconds": 131.68,
+      "model_config": "ready",
+      "verdicts": {
+        "needs_evidence": 1
+      },
+      "references": [
+        {
+          "reference_id": "wfc-div-2026-11-06",
+          "reference_url": "https://newsroom.wf.com/news-releases/news-details/2026/Wells-Fargo--Company-Announces-Common-Stock-Dividend-0b1bbf11b/default.aspx",
+          "found_event": false,
+          "ambiguous": false,
+          "located_source": false,
+          "read_source": false,
+          "reference_link_in_gpt_hits": false,
+          "expected_fields": {
+            "amount": "0.50",
+            "record_date": "2026-11-06",
+            "pay_date": "2026-12-01"
+          },
+          "field_result": null,
+          "matched_sources": []
+        }
+      ],
+      "nonmatched_candidate_groups": 0,
+      "gpt": [
+        {
+          "operation": "choose_next_tool",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 820,
+          "output_tokens": 63,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        }
+      ],
+      "web_observations": [],
+      "access_gaps": [
+        {
+          "step": "official_ir_root",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 301 same-origin location https://newsroom.wf.com/overview/default.aspx",
+          "url": "https://newsroom.wf.com/",
+          "http_status": 301
+        },
+        {
+          "step": "research_search_site",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 301",
+          "url": "https://newsroom.wf.com/search-results?SearchTerm=dividend",
+          "http_status": 301
+        },
+        {
+          "step": "research_search_sitemap",
+          "outcome": "NOT_FOUND",
+          "detail": "not found",
+          "url": "https://newsroom.wf.com/sitemap.xml",
+          "http_status": 404
+        },
+        {
+          "step": "search_publisher_archive",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+          "url": "https://www.nasdaq.com/market-activity/stocks/wfc/press-releases",
+          "http_status": null
+        }
+      ]
+    },
+    {
+      "task": {
+        "id": "ann-xom-2026-10-30",
+        "type": "ann",
+        "ticker": "XOM",
+        "target": "2026-10-30",
+        "start": "2026-10-30",
+        "end": "2026-10-30",
+        "prospective": false
+      },
+      "execution": {
+        "id": "ann-xom-2026-10-30",
+        "exit_code": 0,
+        "wall_seconds": 47.92,
+        "model": "qwen4-max",
+        "ended_utc": "2026-12-09T18:31:10.770720+00:00"
+      },
+      "finished": true,
+      "elapsed_seconds": 47.2,
+      "model_config": "ready",
+      "verdicts": {
+        "human_review_required": 1
+      },
+      "references": [
+        {
+          "reference_id": "xom-div-2026-11-16",
+          "reference_url": "https://www.sec.gov/Archives/edgar/data/2115436/000211543626000018/livef8k3q26991.htm",
+          "found_event": true,
+          "ambiguous": false,
+          "located_source": true,
+          "read_source": true,
+          "reference_link_in_gpt_hits": false,
+          "expected_fields": {
+            "amount": "1.07",
+            "record_date": "2026-11-16",
+            "pay_date": "2026-12-10"
+          },
+          "field_result": {
+            "fields": {
+              "amount": {
+                "outcome": "pass",
+                "expected": "1.07",
+                "actual": "1.07",
+                "quote": "dividend of $1.07 per share",
+                "span": [
+                  3308,
+                  3335
+                ],
+                "source": {
+                  "paragraph_id": "p1"
+                }
+              },
+              "record_date": {
+                "outcome": "pass",
+                "expected": "2026-11-16",
+                "actual": "2026-11-16",
+                "quote": "shareholders of record of common stock at the close of business on November 16, 2026",
+                "span": [
+                  3370,
+                  3454
+                ],
+                "source": {
+                  "paragraph_id": "p1"
+                }
+              },
+              "pay_date": {
+                "outcome": "pass",
+                "expected": "2026-12-10",
+                "actual": "2026-12-10",
+                "quote": "payable on December 10, 2026",
+                "span": [
+                  3337,
+                  3365
+                ],
+                "source": {
+                  "paragraph_id": "p1"
+                }
+              }
+            },
+            "url": "https://www.sec.gov/Archives/edgar/data/2115436/000211543626000018/livef8k3q26991.htm",
+            "origin": "rule_events"
+          },
+          "matched_sources": [
+            {
+              "origin": "rule_events",
+              "url": "https://www.sec.gov/Archives/edgar/data/2115436/000211543626000018/livef8k3q26991.htm",
+              "sha256": "858f1a8212fc95b38ae6f8611fe6e234307cf68b18a348c14229ca6f8bb43cbc",
+              "publication": "2026-10-30",
+              "fields": {
+                "amount": {
+                  "quote": "dividend of $1.07 per share",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    3308,
+                    3335
+                  ],
+                  "value": "1.07"
+                },
+                "pay_date": {
+                  "quote": "payable on December 10, 2026",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    3337,
+                    3365
+                  ],
+                  "value": "2026-12-10"
+                },
+                "record_date": {
+                  "quote": "shareholders of record of common stock at the close of business on November 16, 2026",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    3370,
+                    3454
+                  ],
+                  "value": "2026-11-16"
+                }
+              },
+              "values": {
+                "amount": "1.07",
+                "pay_date": "2026-12-10",
+                "record_date": "2026-11-16"
+              }
+            },
+            {
+              "origin": "model_events",
+              "url": "https://www.sec.gov/Archives/edgar/data/2115436/000211543626000018/livef8k3q26991.htm",
+              "sha256": "858f1a8212fc95b38ae6f8611fe6e234307cf68b18a348c14229ca6f8bb43cbc",
+              "publication": "2026-10-30",
+              "fields": {
+                "amount": {
+                  "quote": "dividend of $1.07 per share",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    3308,
+                    3335
+                  ],
+                  "value": "1.07"
+                },
+                "pay_date": {
+                  "quote": "payable on December 10, 2026",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    3337,
+                    3365
+                  ],
+                  "value": "2026-12-10"
+                },
+                "record_date": {
+                  "quote": "shareholders of record of common stock at the close of business on November 16, 2026",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    3370,
+                    3454
+                  ],
+                  "value": "2026-11-16"
+                }
+              },
+              "values": {
+                "amount": "1.07",
+                "pay_date": "2026-12-10",
+                "record_date": "2026-11-16"
+              }
+            }
+          ]
+        }
+      ],
+      "nonmatched_candidate_groups": 0,
+      "gpt": [
+        {
+          "operation": "6e2cad89eddb4965b6a373b02c938915",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 386,
+          "output_tokens": 23,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        }
+      ],
+      "web_observations": [],
+      "access_gaps": []
+    },
+    {
+      "task": {
+        "id": "ann-yum-2026-11-13",
+        "type": "ann",
+        "ticker": "YUM",
+        "target": "2026-11-13",
+        "start": "2026-11-13",
+        "end": "2026-11-13",
+        "prospective": false
+      },
+      "execution": {
+        "id": "ann-yum-2026-11-13",
+        "exit_code": 0,
+        "wall_seconds": 206.48,
+        "model": "qwen4-max",
+        "ended_utc": "2026-12-09T18:34:19.624765+00:00"
+      },
+      "finished": true,
+      "elapsed_seconds": 205.82,
+      "model_config": "ready",
+      "verdicts": {
+        "needs_evidence": 1
+      },
+      "references": [
+        {
+          "reference_id": "yum-div-2026-11-27",
+          "reference_url": "https://investors.yum.com/news-events/financial-releases/news-details/2026/Yum-Brands-Inc--Declares-Quarterly-Dividend-of-0-75-Per-Share-0bee54233/default.aspx",
+          "found_event": false,
+          "ambiguous": false,
+          "located_source": false,
+          "read_source": false,
+          "reference_link_in_gpt_hits": false,
+          "expected_fields": {
+            "amount": "0.75",
+            "record_date": "2026-11-27",
+            "pay_date": "2026-12-11"
+          },
+          "field_result": null,
+          "matched_sources": []
+        }
+      ],
+      "nonmatched_candidate_groups": 0,
+      "gpt": [
+        {
+          "operation": "choose_next_tool",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 1057,
+          "output_tokens": 73,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        }
+      ],
+      "web_observations": [],
+      "access_gaps": [
+        {
+          "step": "official_ir_archive_page",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 301 same-origin location https://investors.yum.com/news-events/financial-releases/",
+          "url": "https://investors.yum.com/news-events/financial-releases",
+          "http_status": 301
+        },
+        {
+          "step": "official_ir_root",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 301 same-origin location https://investors.yum.com/corporateprofile/default.aspx",
+          "url": "https://investors.yum.com/",
+          "http_status": 301
+        },
+        {
+          "step": "official_ir_announcement",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 301 same-origin location https://investors.yum.com/stock/dividend-history/",
+          "url": "https://investors.yum.com/stock/dividend-history",
+          "http_status": 301
+        },
+        {
+          "step": "official_ir_announcement",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 301 same-origin location https://investors.yum.com/stock/dsp-and-drip/",
+          "url": "https://investors.yum.com/stock/dsp-and-drip",
+          "http_status": 301
+        },
+        {
+          "step": "research_search_site",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 301",
+          "url": "https://investors.yum.com/search-results?SearchTerm=dividend",
+          "http_status": 301
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 301 same-origin location https://investors.yum.com/news-events/events-and-presentations/",
+          "url": "https://investors.yum.com/news-events/events-and-presentations",
+          "http_status": 301
+        }
+      ]
+    },
+    {
+      "task": {
+        "id": "ann-review-bac-2026-10-21",
+        "type": "ann-review",
+        "ticker": "BAC",
+        "target": "2026-10-21",
+        "start": "2026-10-21",
+        "end": "2026-10-21",
+        "prospective": false
+      },
+      "execution": {
+        "id": "ann-review-bac-2026-10-21",
+        "exit_code": 0,
+        "wall_seconds": 56.49,
+        "model": "qwen4-max",
+        "ended_utc": "2026-12-09T18:32:07.263556+00:00"
+      },
+      "finished": true,
+      "elapsed_seconds": 55.84,
+      "model_config": "ready",
+      "verdicts": {
+        "needs_evidence": 1
+      },
+      "references": [
+        {
+          "reference_id": "bac-div-2026-12-04",
+          "reference_url": "https://investor.bankofamerica.com/regulatory-and-other-filings/select-sec-filings/content/0000070858-26-000548/bac-20260930.htm",
+          "found_event": false,
+          "ambiguous": false,
+          "located_source": false,
+          "read_source": false,
+          "reference_link_in_gpt_hits": false,
+          "expected_fields": {
+            "amount": "0.32",
+            "record_date": "2026-12-04",
+            "pay_date": "2026-12-24"
+          },
+          "field_result": null,
+          "matched_sources": []
+        }
+      ],
+      "nonmatched_candidate_groups": 0,
+      "gpt": [
+        {
+          "operation": "choose_next_tool",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 785,
+          "output_tokens": 64,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        }
+      ],
+      "web_observations": [],
+      "access_gaps": [
+        {
+          "step": "research_search_archive",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 301 same-origin location https://newsroom.bankofamerica.com/content/newsroom/home",
+          "url": "https://newsroom.bankofamerica.com/",
+          "http_status": 301
+        },
+        {
+          "step": "search_publisher_archive",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+          "url": "https://www.nasdaq.com/market-activity/stocks/bac/press-releases",
+          "http_status": null
+        }
+      ]
+    },
+    {
+      "task": {
+        "id": "ann-review-yumc-2026-11-03",
+        "type": "ann-review",
+        "ticker": "YUMC",
+        "target": "2026-11-03",
+        "start": "2026-11-03",
+        "end": "2026-11-03",
+        "prospective": false
+      },
+      "execution": {
+        "id": "ann-review-yumc-2026-11-03",
+        "exit_code": 0,
+        "wall_seconds": 50.82,
+        "model": "qwen4-max",
+        "ended_utc": "2026-12-09T18:32:16.469307+00:00"
+      },
+      "finished": true,
+      "elapsed_seconds": 50.14,
+      "model_config": "ready",
+      "verdicts": {
+        "needs_evidence": 1
+      },
+      "references": [
+        {
+          "reference_id": "yumc-div-2026-12-01",
+          "reference_url": "https://yumchinaholdingsinc.gcs-web.com/static-files/73f7551f-2a0d-436e-bc8a-6ca630d022bb#page=28",
+          "found_event": false,
+          "ambiguous": false,
+          "located_source": false,
+          "read_source": false,
+          "reference_link_in_gpt_hits": false,
+          "expected_fields": {
+            "amount": "0.29",
+            "record_date": "2026-12-01",
+            "pay_date": "2026-12-22"
+          },
+          "field_result": null,
+          "matched_sources": []
+        }
+      ],
+      "nonmatched_candidate_groups": 0,
+      "gpt": [],
+      "web_observations": [],
+      "access_gaps": [
+        {
+          "step": "research_search_sitemap",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt returned 401/403; whole host off limits",
+          "url": "https://ir.yumchina.com/sitemap.xml",
+          "http_status": null
+        },
+        {
+          "step": "search_publisher_archive",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+          "url": "https://www.nasdaq.com/market-activity/stocks/yumc/press-releases",
+          "http_status": null
+        }
+      ]
+    }
+  ]
+}

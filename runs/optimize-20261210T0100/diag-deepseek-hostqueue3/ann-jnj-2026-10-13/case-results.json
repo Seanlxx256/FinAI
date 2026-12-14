@@ -1,0 +1,178 @@
+[
+  {
+    "attributed_release_leads": [],
+    "case_id": "03a2925d1a65abaed4ca8307b9bb8e53d2564f314e770359e34af25981836658",
+    "documents": [
+      {
+        "context_assessment": {
+          "cached": false,
+          "called": true,
+          "document_sha256": "4e541edeac308393b4858092ccfa96dea8d2b28dd536feca0056cf9dddac569b",
+          "field_rejections": {
+            "amount": [
+              "no_supported_amount_in_passage"
+            ]
+          },
+          "input_tokens": 583,
+          "kind": "current",
+          "model_id": "deepseek-v4.1-flash",
+          "output_tokens": 158,
+          "prompt_sha256": "90617258ce59993a8879cb284c0b4a53e5095015f05cc6af4fabe7d71957fcbb",
+          "proposed_terms": {
+            "pay_date": {
+              "alignment": "model_field_quote",
+              "quote": "payable on December 8, 2026",
+              "span": [
+                4025,
+                4052
+              ],
+              "value": "2026-12-08"
+            },
+            "record_date": {
+              "alignment": "model_field_quote",
+              "quote": "shareholders of record at the close of business on November 24, 2026",
+              "span": [
+                4056,
+                4124
+              ],
+              "value": "2026-11-24"
+            }
+          },
+          "quote": "Johnson & Johnson (NYSE: JNJ) today announced that its Board of Directors has declared a cash dividend for the fourth quarter of 2026 of $1.34 per share on the company’s common stock. The dividend is payable on December 8, 2026 to shareholders of record at the close of business on November 24, 2026.",
+          "rejected_terms": [
+            "amount"
+          ],
+          "span": [
+            3825,
+            4125
+          ],
+          "status": "grounded_proposal",
+          "usage_event_id": "958f3834acec4a4682cda211eec8bf9a"
+        },
+        "document_review": {
+          "receipt_id": "ac41e070a84c4508939a239bc0ccd777",
+          "route": "no_rule_event",
+          "status": "completed"
+        },
+        "issues": [
+          "model_found_event_missing_from_rules",
+          "model_grounding_incomplete",
+          "no_grounded_rule_event"
+        ],
+        "model_events": [
+          {
+            "component": "regular",
+            "component_basis": "model_proposal",
+            "fields": {},
+            "issues": [
+              "event_fields_insufficient",
+              "per_share_amount_unbound"
+            ],
+            "source": {
+              "paragraph_id": "p1"
+            }
+          }
+        ],
+        "publication_date": "2026-10-13",
+        "rule_events": [],
+        "sha256": "4e541edeac308393b4858092ccfa96dea8d2b28dd536feca0056cf9dddac569b",
+        "url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-announces-quarterly-dividend-for-fourth-quarter-2026"
+      }
+    ],
+    "issues": [
+      {
+        "reason": "model_found_event_missing_from_rules",
+        "sha256": "4e541edeac308393b4858092ccfa96dea8d2b28dd536feca0056cf9dddac569b",
+        "url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-announces-quarterly-dividend-for-fourth-quarter-2026"
+      },
+      {
+        "reason": "model_grounding_incomplete",
+        "sha256": "4e541edeac308393b4858092ccfa96dea8d2b28dd536feca0056cf9dddac569b",
+        "url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-announces-quarterly-dividend-for-fourth-quarter-2026"
+      },
+      {
+        "reason": "no_grounded_rule_event",
+        "sha256": "4e541edeac308393b4858092ccfa96dea8d2b28dd536feca0056cf9dddac569b",
+        "url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-announces-quarterly-dividend-for-fourth-quarter-2026"
+      }
+    ],
+    "latest_known_candidate_publication": "2026-10-13",
+    "official_verdict": null,
+    "open_review_ids": [
+      "023dd3851c5a756153ab7e4ab520a4a098e7c3047758794dcf50cde60abe6d70",
+      "0f33f610f4950059863a92d932fcb8b3b5eb5e996042364fa82722a3027fbb59",
+      "b5617aa27c21097e887abed881f1926fd5935a0c0077df5749aa7ca37e3e55d9"
+    ],
+    "research_audit_head": "aad88d8e6ff87e9af217b5ade3f91d3fbad9aeb227ca21bf748665c370920ce8",
+    "research_followup": {
+      "action": "resolve_unbound_event",
+      "document": "4e541edeac308393b4858092ccfa96dea8d2b28dd536feca0056cf9dddac569b",
+      "event_key": "4e541edeac308393b4858092ccfa96dea8d2b28dd536feca0056cf9dddac569b",
+      "missing": [
+        "distribution_amount",
+        "currency",
+        "record_date",
+        "pay_date"
+      ],
+      "published": "2026-10-13"
+    },
+    "revision": "8bac064eaa338fd3dc1b071f8bfe1d00b9719a28ac993bd1d991ba94697660ba",
+    "scope_complete": false,
+    "search_continuation": {
+      "blocked_hosts": [
+        "ir.jnj.com",
+        "jnj.com",
+        "www.nasdaq.com"
+      ],
+      "frontier": [],
+      "state": "waiting_sources"
+    },
+    "search_stop": "no_new_permitted_leads",
+    "source_confirmation": {
+      "checks": [],
+      "unresolved_leads": [
+        {
+          "label": "",
+          "search_rank": 11,
+          "url": "https://www.nasdaq.com/press-release/johnson-johnson-announces-quarterly-dividend-fourth-quarter-2026-2026-10-13"
+        },
+        {
+          "label": "",
+          "search_rank": 12,
+          "url": "https://www.gngresearch.com/news/briefs/johnson-johnson-declares-1-34-quarterly-dividend-3856c5/"
+        },
+        {
+          "label": "",
+          "search_rank": 13,
+          "url": "https://www.dividendinvestor.com/dividend-news/20261013/johnson--johnson-nyse-jnj-declared-a-dividend-of-$1.3400-per-share/"
+        },
+        {
+          "label": "",
+          "search_rank": 14,
+          "url": "https://www.morningstar.com/news/business-wire/20261013101430/johnson-johnson-announces-quarterly-dividend-for-fourth-quarter-2026"
+        },
+        {
+          "label": "",
+          "search_rank": 15,
+          "url": "https://www.fidelity.co.uk/factsheet-data/factsheet/US4781601046-johnson--johnson/dividends/1000"
+        },
+        {
+          "label": "",
+          "search_rank": 16,
+          "url": "https://investingnews.com/johnson-johnson-announces-quarterly-dividend-for-fourth-quarter-2026/"
+        },
+        {
+          "label": "",
+          "search_rank": 18,
+          "url": "https://www.dividendmax.com/united-states/nyse/pharmaceuticals-and-biotechnology/johnson-and-johnson/dividends"
+        }
+      ]
+    },
+    "state": "human_review_required",
+    "ticker": "JNJ",
+    "window": [
+      "2026-10-13",
+      "2026-10-13"
+    ]
+  }
+]

@@ -1,0 +1,191 @@
+{
+  "candidate_count": 0,
+  "end": "2026-08-28",
+  "mode": "monitor-capture",
+  "note": "Candidate coverage only. Review against source text and normalize stable event identities before official feed import.",
+  "securities": [
+    {
+      "attempt_counts": {
+        "OK": 2,
+        "SKIPPED_COOLDOWN": 3,
+        "TIMEOUT": 2
+      },
+      "attempts": [
+        {
+          "detail": "",
+          "document": {
+            "accession": "",
+            "content_quality": "ok",
+            "doc_id": "26780621c2e201c6",
+            "fetched_at": "2026-12-09T11:51:00+00:00",
+            "published": null,
+            "sha256": "76d6d08804f513e1aa6e232c5a10bab3a51650d362c1c9f7c4c47e38b597c6f6"
+          },
+          "elapsed_ms": 1398,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 1,
+          "source_type": "REGULATOR",
+          "step": "sec_submissions",
+          "url": "https://data.sec.gov/submissions/CIK0000060667.json"
+        },
+        {
+          "detail": "",
+          "document": {
+            "accession": "",
+            "content_quality": "ok",
+            "doc_id": "f9f7d931e0c6360e",
+            "fetched_at": "2026-12-09T11:51:28+00:00",
+            "published": null,
+            "sha256": "b93a727e8f1cae70718c87ad14c80788cf2bb2c445d504a5878aa4eebcf813f3"
+          },
+          "elapsed_ms": 27451,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 2,
+          "source_type": "ISSUER",
+          "step": "official_ir_home",
+          "url": "https://corporate.lowes.com/investors/news-events/financial-press-releases"
+        },
+        {
+          "detail": "timeout: reading response body",
+          "document": {},
+          "elapsed_ms": 26119,
+          "from_cache": false,
+          "http_status": null,
+          "outcome": "TIMEOUT",
+          "route_version": "independent-us-discovery",
+          "seq": 3,
+          "source_type": "ISSUER",
+          "step": "official_ir_archive_page",
+          "url": "https://corporate.lowes.com/investors/news-events/financial-press-releases?page=1"
+        },
+        {
+          "detail": "cooldown: shared host failure: timeout: reading response body",
+          "document": {},
+          "elapsed_ms": 1,
+          "from_cache": false,
+          "http_status": null,
+          "outcome": "SKIPPED_COOLDOWN",
+          "route_version": "independent-us-discovery",
+          "seq": 4,
+          "source_type": "ISSUER",
+          "step": "official_ir_root",
+          "url": "https://corporate.lowes.com/"
+        },
+        {
+          "detail": "cooldown: shared host failure: timeout: reading response body",
+          "document": {},
+          "elapsed_ms": 0,
+          "from_cache": false,
+          "http_status": null,
+          "outcome": "SKIPPED_COOLDOWN",
+          "route_version": "independent-us-discovery",
+          "seq": 5,
+          "source_type": "ISSUER",
+          "step": "official_ir_announcement",
+          "url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-declares-cash-dividend"
+        },
+        {
+          "detail": "cooldown: shared host failure: timeout: reading response body",
+          "document": {},
+          "elapsed_ms": 1,
+          "from_cache": false,
+          "http_status": null,
+          "outcome": "SKIPPED_COOLDOWN",
+          "route_version": "independent-us-discovery",
+          "seq": 6,
+          "source_type": "ISSUER",
+          "step": "official_ir_announcement",
+          "url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-declares-cash-dividend-08-28-26"
+        },
+        {
+          "detail": "timeout: reading response body",
+          "document": {},
+          "elapsed_ms": 14629,
+          "from_cache": false,
+          "http_status": null,
+          "outcome": "TIMEOUT",
+          "route_version": "independent-us-discovery",
+          "seq": 7,
+          "source_type": "ISSUER",
+          "step": "official_ir_announcement",
+          "url": "https://corporate.lowes.com/investors/stock-information/dividend-history"
+        }
+      ],
+      "candidate_checks": [],
+      "candidates": [],
+      "documents_available": 0,
+      "ir": {
+        "archive_pages": [
+          {
+            "sha256": "b93a727e8f1cae70718c87ad14c80788cf2bb2c445d504a5878aa4eebcf813f3",
+            "url": "https://corporate.lowes.com/investors/news-events/financial-press-releases"
+          }
+        ],
+        "archive_stop": "page_unavailable",
+        "budget_limited": true,
+        "candidate_links": 31,
+        "complete": false,
+        "dated_articles": [],
+        "links_attempted": 3,
+        "ranked_links": 34,
+        "same_host_links": 32,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "examined",
+        "unavailable_page": "https://corporate.lowes.com/investors/news-events/financial-press-releases?page=1",
+        "unavailable_reason": "timeout: reading response body",
+        "unresolved_articles": [
+          {
+            "reason": "cooldown: shared host failure: timeout: reading response body",
+            "sha256": "",
+            "url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-declares-cash-dividend"
+          },
+          {
+            "reason": "cooldown: shared host failure: timeout: reading response body",
+            "sha256": "",
+            "url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-declares-cash-dividend-08-28-26"
+          },
+          {
+            "reason": "timeout: reading response body",
+            "sha256": "",
+            "url": "https://corporate.lowes.com/investors/stock-information/dividend-history"
+          }
+        ]
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "60667",
+        "complete": false,
+        "filings": [],
+        "filings_attempted": 0,
+        "identity_sha256": "76d6d08804f513e1aa6e232c5a10bab3a51650d362c1c9f7c4c47e38b597c6f6",
+        "identity_source": "registered_cohort",
+        "matching_filings": 0,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2016-05-31",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 0,
+          "filing_indexes_read": 0,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "ticker": "LOW"
+    }
+  ],
+  "start": "2026-08-28"
+}

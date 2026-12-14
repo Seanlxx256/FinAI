@@ -1,0 +1,134 @@
+[
+  {
+    "attributed_release_leads": [],
+    "case_id": "8652404ce9ee13800f8de66a2f692036de57eebe839506266c2a71e1e59b6921",
+    "documents": [
+      {
+        "context_assessment": {
+          "cached": false,
+          "called": true,
+          "document_sha256": "45f02a4cb8585d9d4375ba475ff6108aaa13528bbeeeaced5db201e3151f6640",
+          "field_rejections": {
+            "amount": [
+              "no_supported_amount_in_passage"
+            ]
+          },
+          "input_tokens": 838,
+          "kind": "current",
+          "model_id": "qwen4-max",
+          "output_tokens": 169,
+          "prompt_sha256": "80e977aaf4e4d80547feb275a0d9307a119d53b75d6d98edf938beac81b6c502",
+          "proposed_terms": {
+            "pay_date": {
+              "alignment": "model_field_quote",
+              "quote": "payable Nov. 4, 2026",
+              "span": [
+                3185,
+                3205
+              ],
+              "value": "2026-11-04"
+            },
+            "record_date": {
+              "alignment": "model_field_quote",
+              "quote": "shareholders of record as of Oct. 21, 2026",
+              "span": [
+                3210,
+                3252
+              ],
+              "value": "2026-10-21"
+            }
+          },
+          "quote": "The board of directors of Lowe's Companies, Inc. (NYSE: LOW) has declared a quarterly cash dividend of one dollar and 25 cents ( $1.25 ) per share, payable Nov. 4, 2026, to shareholders of record as of Oct. 21, 2026.",
+          "rejected_terms": [
+            "amount"
+          ],
+          "span": [
+            3037,
+            3253
+          ],
+          "status": "grounded_proposal",
+          "usage_event_id": "ab2b2b54d95842a39b708ee0646abb8e"
+        },
+        "document_review": {
+          "receipt_id": "26229780ce544808a6d2b62a0fe8b1e1",
+          "route": "no_rule_event",
+          "status": "completed"
+        },
+        "issues": [
+          "model_found_event_missing_from_rules",
+          "model_grounding_incomplete",
+          "no_grounded_rule_event"
+        ],
+        "model_events": [
+          {
+            "component": "regular",
+            "component_basis": "model_proposal",
+            "fields": {},
+            "issues": [
+              "event_fields_insufficient",
+              "per_share_amount_unbound"
+            ],
+            "source": {
+              "paragraph_id": "p5"
+            }
+          }
+        ],
+        "publication_date": "2026-08-28",
+        "rule_events": [],
+        "sha256": "45f02a4cb8585d9d4375ba475ff6108aaa13528bbeeeaced5db201e3151f6640",
+        "url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-declares-cash-dividend-08-28-26"
+      }
+    ],
+    "issues": [
+      {
+        "reason": "model_found_event_missing_from_rules",
+        "sha256": "45f02a4cb8585d9d4375ba475ff6108aaa13528bbeeeaced5db201e3151f6640",
+        "url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-declares-cash-dividend-08-28-26"
+      },
+      {
+        "reason": "model_grounding_incomplete",
+        "sha256": "45f02a4cb8585d9d4375ba475ff6108aaa13528bbeeeaced5db201e3151f6640",
+        "url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-declares-cash-dividend-08-28-26"
+      },
+      {
+        "reason": "no_grounded_rule_event",
+        "sha256": "45f02a4cb8585d9d4375ba475ff6108aaa13528bbeeeaced5db201e3151f6640",
+        "url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-declares-cash-dividend-08-28-26"
+      }
+    ],
+    "latest_known_candidate_publication": "2026-08-28",
+    "official_verdict": null,
+    "open_review_ids": [
+      "192b68a40466ed31a4e7600646e06d21a9e0dafd53b6422f050f57a64bd786e3",
+      "533fc7115112ae74853cbfc3d5f7519bd838dffac0105ee2f962f2955ad0d966",
+      "70cdac839b84e1ab4412a3de604e1739631a8cd07119f0e21ea71535d51145fa"
+    ],
+    "research_audit_head": "9b5573a13c6ca6e087262442572a12bedebe627163891233b6164195e5897670",
+    "research_followup": {
+      "action": "resolve_unbound_event",
+      "document": "45f02a4cb8585d9d4375ba475ff6108aaa13528bbeeeaced5db201e3151f6640",
+      "event_key": "45f02a4cb8585d9d4375ba475ff6108aaa13528bbeeeaced5db201e3151f6640",
+      "missing": [
+        "distribution_amount",
+        "currency",
+        "record_date",
+        "pay_date"
+      ],
+      "published": "2026-08-28"
+    },
+    "revision": "2fd02a2b64d93c3c857d4cc698366d742a0d5bd920aee8f9b1aab75784e19abd",
+    "scope_complete": false,
+    "search_continuation": {
+      "blocked_hosts": [],
+      "frontier": [],
+      "state": "waiting_sources"
+    },
+    "search_stop": "no_new_permitted_leads",
+    "state": "human_review_required",
+    "ticker": "LOW",
+    "window": [
+      "2026-08-28",
+      "2026-08-28"
+    ]
+  }
+]

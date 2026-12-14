@@ -1,0 +1,494 @@
+{
+  "audit": {
+    "entries": [
+      {
+        "action": "batch_initialized",
+        "actor": "rule",
+        "at": "2026-12-09T17:19:23.978119+00:00",
+        "config_sha256": "90ceeb416a19aac9a984b411e5cd1f7f47768d6220f81be3d10f8e0e2a1954c7",
+        "entry_hash": "819386a1b382ebc213cef1252845327f73809ca6c02edc5a0ae374fe684abad9",
+        "manifest_seed_count": 1,
+        "network_allowed": true,
+        "previous_hash": "",
+        "real_model_allowed": true,
+        "seeds_sha256": "0f136fd0ebfe8252639d1f181a1e7ff9973dd5f63ee518da59bc599b2e3cb3a9",
+        "seq": 1,
+        "universe": [
+          "SCHW"
+        ],
+        "versions": [
+          "us-batch-6",
+          "content-parse-3",
+          "chunk-select-3",
+          "ai-reference-prompt-7",
+          "ai-reference-1"
+        ]
+      },
+      {
+        "action": "slice_started",
+        "actor": "scheduler",
+        "at": "2026-12-09T17:19:23.987806+00:00",
+        "entry_hash": "5a961d5af649e4675be1c02258fcf5a4c4514aee5d4b5cd9526f00899085ff45",
+        "max_jobs": 11,
+        "max_model_calls": 4,
+        "max_model_tokens": 12000,
+        "max_seconds": 300,
+        "previous_hash": "819386a1b382ebc213cef1252845327f73809ca6c02edc5a0ae374fe684abad9",
+        "retry_snapshots": false,
+        "seq": 2
+      },
+      {
+        "action": "discovery_recorded",
+        "actor": "rule",
+        "at": "2026-12-09T17:19:23.995103+00:00",
+        "attempts": [
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "ac20436a0613a30d",
+              "fetched_at": "2026-12-09T17:15:25+00:00",
+              "published": null,
+              "sha256": "f3f8ee548dea1cda9a8cc976b7d9c815c59ebff998f05be7dbb555c409059725"
+            },
+            "elapsed_ms": 939,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 1,
+            "source_type": "REGULATOR",
+            "step": "sec_submissions",
+            "url": "https://data.sec.gov/submissions/CIK0000316709.json"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "c7bb3f5949038250",
+              "fetched_at": "2026-12-09T17:16:10+00:00",
+              "published": null,
+              "sha256": "3246d719eea6bd3943258333ee531fc1fab662a9d8d91bd67a6317adbe34cb72"
+            },
+            "elapsed_ms": 44767,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 2,
+            "source_type": "ISSUER",
+            "step": "official_ir_home",
+            "url": "https://pressroom.aboutschwab.com/newsroom/default.aspx"
+          },
+          {
+            "detail": "timeout: waiting for headers",
+            "document": {},
+            "elapsed_ms": 18262,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "TIMEOUT",
+            "route_version": "independent-us-discovery",
+            "seq": 3,
+            "source_type": "ISSUER",
+            "step": "official_ir_archive_page",
+            "url": "https://pressroom.aboutschwab.com/default.aspx"
+          },
+          {
+            "detail": "cooldown: shared host failure: timeout: waiting for headers",
+            "document": {},
+            "elapsed_ms": 0,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "SKIPPED_COOLDOWN",
+            "route_version": "independent-us-discovery",
+            "seq": 4,
+            "source_type": "ISSUER",
+            "step": "official_ir_root",
+            "url": "https://pressroom.aboutschwab.com/"
+          },
+          {
+            "detail": "cooldown: shared host failure: timeout: waiting for headers",
+            "document": {},
+            "elapsed_ms": 0,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "SKIPPED_COOLDOWN",
+            "route_version": "independent-us-discovery",
+            "seq": 5,
+            "source_type": "ISSUER",
+            "step": "official_ir_announcement",
+            "url": "https://pressroom.aboutschwab.com/media-assets/brand-assets/default.aspx"
+          },
+          {
+            "detail": "cooldown: shared host failure: timeout: waiting for headers",
+            "document": {},
+            "elapsed_ms": 0,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "SKIPPED_COOLDOWN",
+            "route_version": "independent-us-discovery",
+            "seq": 6,
+            "source_type": "ISSUER",
+            "step": "official_ir_announcement",
+            "url": "https://pressroom.aboutschwab.com/media-assets/charles-schwab-challenge/default.aspx"
+          },
+          {
+            "detail": "timeout: waiting for headers",
+            "document": {},
+            "elapsed_ms": 6239,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "TIMEOUT",
+            "route_version": "independent-us-discovery",
+            "seq": 7,
+            "source_type": "ISSUER",
+            "step": "official_ir_announcement",
+            "url": "https://pressroom.aboutschwab.com/media-assets/default.aspx"
+          },
+          {
+            "detail": "cooldown: shared host failure: timeout: waiting for headers",
+            "document": {},
+            "elapsed_ms": 1,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "SKIPPED_COOLDOWN",
+            "route_version": "independent-us-discovery",
+            "seq": 8,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://pressroom.aboutschwab.com/media-contacts/default.aspx"
+          },
+          {
+            "detail": "cooldown: shared host failure: timeout: waiting for headers",
+            "document": {},
+            "elapsed_ms": 0,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "SKIPPED_COOLDOWN",
+            "route_version": "independent-us-discovery",
+            "seq": 9,
+            "source_type": "ISSUER",
+            "step": "research_search_sitemap",
+            "url": "https://pressroom.aboutschwab.com/sitemap.xml"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+            "document": {},
+            "elapsed_ms": 48686,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 10,
+            "source_type": "VENDOR",
+            "step": "search_publisher_archive",
+            "url": "https://www.nasdaq.com/market-activity/stocks/schw/press-releases"
+          }
+        ],
+        "candidate_links": [],
+        "entry_hash": "88be68b1b09269ff5d38c8c1e7a07ff20705450da9e610989be1ba734aadda1e",
+        "previous_hash": "5a961d5af649e4675be1c02258fcf5a4c4514aee5d4b5cd9526f00899085ff45",
+        "rejected": [],
+        "seq": 3,
+        "summary": {
+          "attempt_counts": {
+            "OK": 2,
+            "ROBOTS_DISALLOWED": 1,
+            "SKIPPED_COOLDOWN": 5,
+            "TIMEOUT": 2
+          },
+          "candidate_checks": [],
+          "candidate_links": 0,
+          "coverage_gaps": [
+            "ir_snapshot_or_budget_gap",
+            "unresolved_discovery_leads",
+            "source_attempt_incomplete"
+          ],
+          "discovery_outcome": "source_gap",
+          "documents_available": 0,
+          "ir": {
+            "archive_pages": [
+              {
+                "sha256": "3246d719eea6bd3943258333ee531fc1fab662a9d8d91bd67a6317adbe34cb72",
+                "url": "https://pressroom.aboutschwab.com/newsroom/default.aspx"
+              }
+            ],
+            "archive_stop": "page_unavailable",
+            "budget_limited": true,
+            "candidate_links": 8,
+            "complete": false,
+            "dated_articles": [],
+            "links_attempted": 3,
+            "ranked_links": 10,
+            "same_host_links": 8,
+            "scope": "configured issuer archive and same-host articles",
+            "status": "examined",
+            "unavailable_page": "https://pressroom.aboutschwab.com/default.aspx",
+            "unavailable_reason": "timeout: waiting for headers",
+            "unresolved_articles": [
+              {
+                "reason": "cooldown: shared host failure: timeout: waiting for headers",
+                "sha256": "",
+                "url": "https://pressroom.aboutschwab.com/media-assets/brand-assets/default.aspx"
+              },
+              {
+                "reason": "cooldown: shared host failure: timeout: waiting for headers",
+                "sha256": "",
+                "url": "https://pressroom.aboutschwab.com/media-assets/charles-schwab-challenge/default.aspx"
+              },
+              {
+                "reason": "timeout: waiting for headers",
+                "sha256": "",
+                "url": "https://pressroom.aboutschwab.com/media-assets/default.aspx"
+              }
+            ]
+          },
+          "origin": "manifest",
+          "rejected_links": 0,
+          "research_agent": {
+            "actions": 3,
+            "actions_by_type": {
+              "navigate": 3
+            },
+            "added_candidates": 0,
+            "audit_head": "57555f0a4f25fb0a85bb8d7a966fd51533848f3508788e39efc99e1380c62a1f",
+            "authority": "research_only",
+            "case_id": "9192d5b71d74b815f62d1ed9333c21ccff561fc27ca3e00efc68cf42260e4cc0",
+            "continuation": {
+              "blocked_hosts": [
+                "www.nasdaq.com"
+              ],
+              "frontier": [],
+              "state": "waiting_sources"
+            },
+            "coverage_complete": false,
+            "initial_candidates": 0,
+            "model_selections": 0,
+            "planner_calls": 0,
+            "planner_reported_tokens": {},
+            "remaining_evidence_need": null,
+            "rounds": 1,
+            "stop": "no_new_permitted_leads"
+          },
+          "review_leads": [],
+          "sec": {
+            "archive_page_gaps": [],
+            "archive_page_limit_reached": false,
+            "archive_pages_selected": 0,
+            "budget_limited": false,
+            "cik": "316709",
+            "complete": false,
+            "filings": [],
+            "filings_attempted": 0,
+            "identity_sha256": "f3f8ee548dea1cda9a8cc976b7d9c815c59ebff998f05be7dbb555c409059725",
+            "identity_source": "registered_cohort",
+            "matching_filings": 0,
+            "max_documents_per_filing": 2,
+            "older_index_not_examined": true,
+            "recent_list_oldest": "2021-08-30",
+            "retrieval": {
+              "document_access_failures": {},
+              "documents_read": 0,
+              "filing_indexes_read": 0,
+              "filing_indexes_unavailable": 0,
+              "unselected_filings": 0
+            },
+            "scope": "EDGAR recent current reports and selected exhibits",
+            "start_precedes_recent": false,
+            "status": "examined"
+          },
+          "ticker": "SCHW"
+        },
+        "ticker": "SCHW"
+      },
+      {
+        "action": "slice_stopped",
+        "actor": "scheduler",
+        "at": "2026-12-09T17:19:23.998235+00:00",
+        "elapsed_ms": 13,
+        "entry_hash": "99ff0a1f3875605d0db36ba819c6c913455a35b62da180bd605687ca65482d9f",
+        "jobs_completed": {
+          "discovery": 1
+        },
+        "parse_cache": {
+          "hits": 0,
+          "misses": 0
+        },
+        "previous_hash": "88be68b1b09269ff5d38c8c1e7a07ff20705450da9e610989be1ba734aadda1e",
+        "seq": 4,
+        "stop_reason": "idle"
+      }
+    ],
+    "head": "99ff0a1f3875605d0db36ba819c6c913455a35b62da180bd605687ca65482d9f",
+    "status": "verified"
+  },
+  "config": {
+    "caches": [
+      "E:\\work\\_UBS\\combined-ca\\runs\\optimize-20261210T0100\\iter-00-baseline\\ann-schw-2026-10-22\\snapshots"
+    ],
+    "discovery_limits": {
+      "max_archive_pages": 4,
+      "max_docs": 3,
+      "max_filings": 10,
+      "max_ir_links": 5,
+      "max_ir_pages": 3
+    },
+    "end": "2026-10-22",
+    "implementation_sha256": "95d07222ba62dae617d135851e2514b2922d2d66dd4519a7506e0705031db52b",
+    "live_model_id": "qwen4-max",
+    "registry": {
+      "SCHW": {
+        "ir_home": "https://pressroom.aboutschwab.com/newsroom/default.aspx"
+      }
+    },
+    "simulate_model": false,
+    "start": "2026-10-22",
+    "versions": [
+      "us-batch-6",
+      "content-parse-3",
+      "chunk-select-3",
+      "ai-reference-prompt-7",
+      "ai-reference-1"
+    ]
+  },
+  "coverage": [
+    {
+      "attempt_counts": {
+        "OK": 2,
+        "ROBOTS_DISALLOWED": 1,
+        "SKIPPED_COOLDOWN": 5,
+        "TIMEOUT": 2
+      },
+      "candidate_checks": [],
+      "candidate_links": 0,
+      "coverage_gaps": [
+        "ir_snapshot_or_budget_gap",
+        "unresolved_discovery_leads",
+        "source_attempt_incomplete"
+      ],
+      "discovery_outcome": "source_gap",
+      "documents_available": 0,
+      "elapsed_ms": 0,
+      "ir": {
+        "archive_pages": [
+          {
+            "sha256": "3246d719eea6bd3943258333ee531fc1fab662a9d8d91bd67a6317adbe34cb72",
+            "url": "https://pressroom.aboutschwab.com/newsroom/default.aspx"
+          }
+        ],
+        "archive_stop": "page_unavailable",
+        "budget_limited": true,
+        "candidate_links": 8,
+        "complete": false,
+        "dated_articles": [],
+        "links_attempted": 3,
+        "ranked_links": 10,
+        "same_host_links": 8,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "examined",
+        "unavailable_page": "https://pressroom.aboutschwab.com/default.aspx",
+        "unavailable_reason": "timeout: waiting for headers",
+        "unresolved_articles": [
+          {
+            "reason": "cooldown: shared host failure: timeout: waiting for headers",
+            "sha256": "",
+            "url": "https://pressroom.aboutschwab.com/media-assets/brand-assets/default.aspx"
+          },
+          {
+            "reason": "cooldown: shared host failure: timeout: waiting for headers",
+            "sha256": "",
+            "url": "https://pressroom.aboutschwab.com/media-assets/charles-schwab-challenge/default.aspx"
+          },
+          {
+            "reason": "timeout: waiting for headers",
+            "sha256": "",
+            "url": "https://pressroom.aboutschwab.com/media-assets/default.aspx"
+          }
+        ]
+      },
+      "origin": "manifest",
+      "rejected_links": 0,
+      "research_agent": {
+        "actions": 3,
+        "actions_by_type": {
+          "navigate": 3
+        },
+        "added_candidates": 0,
+        "audit_head": "57555f0a4f25fb0a85bb8d7a966fd51533848f3508788e39efc99e1380c62a1f",
+        "authority": "research_only",
+        "case_id": "9192d5b71d74b815f62d1ed9333c21ccff561fc27ca3e00efc68cf42260e4cc0",
+        "continuation": {
+          "blocked_hosts": [
+            "www.nasdaq.com"
+          ],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 0,
+        "model_selections": 0,
+        "planner_calls": 0,
+        "planner_reported_tokens": {},
+        "remaining_evidence_need": null,
+        "rounds": 1,
+        "stop": "no_new_permitted_leads"
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "316709",
+        "complete": false,
+        "filings": [],
+        "filings_attempted": 0,
+        "identity_sha256": "f3f8ee548dea1cda9a8cc976b7d9c815c59ebff998f05be7dbb555c409059725",
+        "identity_source": "registered_cohort",
+        "matching_filings": 0,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2021-08-30",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 0,
+          "filing_indexes_read": 0,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "ticker": "SCHW"
+    }
+  ],
+  "documents": [],
+  "mode": "pinned_sources_live_model",
+  "model": [],
+  "real_model_calls": 0,
+  "summary": {
+    "discovery_outcomes": {
+      "source_gap": 1
+    },
+    "document_jobs": {},
+    "model_budget": {
+      "reserved_or_spent_calls": 0,
+      "reserved_or_spent_tokens": 0,
+      "total_calls": 4,
+      "total_tokens": 12000
+    },
+    "model_jobs": {},
+    "model_routes": {},
+    "occurrences": 0,
+    "reported_usage": {},
+    "sec_status": {
+      "examined": 1
+    },
+    "securities": 1,
+    "simulated_usage": {},
+    "uncertain_model_jobs": 0
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "candidate_queue_sha256": "45231cf1f93197c3cc451d4a95dfbea7d21a9ca422ed9141f349de6e7b085102",
+  "case_build_elapsed_ms": {
+    "MCD": 2377
+  },
+  "case_results_sha256": "933be5dd6189c3b0aad4fc0905120c03514b57d2589777646d06255bbf059629",
+  "protocol_sha256": "c725b306fbf1381aada3fa7f98f61cb0fec124fe923957313abb24c57e3f6238",
+  "research_sha256": "6bd87e4ac8e97cc0b12e76849720efc4c8762b4349610f6d23393b393d3f4d65",
+  "review_queue_sha256": "b2b4f5aa69f4a993fe18a57189ec6c283a0db598d477d9dae04e72099efd6393",
+  "rows": [
+    {
+      "candidates": [
+        {
+          "accession": null,
+          "competing_components": [
+            {
+              "amount": "1.93",
+              "component": "ordinary",
+              "currency_token": "$",
+              "quote": "quarterly cash dividend of $1.93 per share",
+              "share_class": "",
+              "span": [
+                459,
+                501
+              ]
+            },
+            {
+              "amount": "1.93",
+              "component": "ordinary",
+              "currency_token": "$",
+              "quote": "quarterly cash dividend of $1.93 per share of common stock",
+              "share_class": "common",
+              "span": [
+                859,
+                917
+              ]
+            }
+          ],
+          "doc_id": "6db82fa9ea53e9bf",
+          "event_flags": [],
+          "event_type_hint": "CASH_DISTRIBUTION",
+          "fetched_at": "2026-12-11T05:52:14+00:00",
+          "field_suggestions": [
+            {
+              "extractor": "amount_per_share_v1",
+              "field": "distribution_amount",
+              "quote": "News Releases McDONALD'S MARKS 50 CONSECUTIVE YEARS OF DIVIDEND INCREASES, JOINING THE RANKS OF DIVIDEND KINGS Sep 17, 2026 Board declares quarterly cash dividend of $1.93 per share, an increase of 4% Milestone reflects ongoing commitment to rewarding shareholders with five decades of durable growth and disciplined capital allocation Company will provide further details on its next phase of growth at upcoming Investor Day on September 23, 2026 CHICAGO , Sept",
+              "span": [
+                474,
+                501
+              ],
+              "value": "1.93"
+            },
+            {
+              "extractor": "currency_symbol_derived_v1",
+              "field": "currency",
+              "quote": "News Releases McDONALD'S MARKS 50 CONSECUTIVE YEARS OF DIVIDEND INCREASES, JOINING THE RANKS OF DIVIDEND KINGS Sep 17, 2026 Board declares quarterly cash dividend of $1.93 per share, an increase of 4% Milestone reflects ongoing commitment to rewarding shareholders with five decades of durable growth and disciplined capital allocation Company will provide further details on its next phase of growth at upcoming Investor Day on September 23, 2026 CHICAGO , Sept",
+              "span": [
+                474,
+                501
+              ],
+              "value": "USD"
+            },
+            {
+              "extractor": "pay_payable_v1",
+              "field": "pay_date",
+              "quote": "The dividend is payable on December 15, 2026 to shareholders of record at the close of business on December 1, 2026",
+              "span": [
+                997,
+                1025
+              ],
+              "value": "2026-12-15"
+            },
+            {
+              "extractor": "record_holders_v1",
+              "field": "record_date",
+              "quote": "The dividend is payable on December 15, 2026 to shareholders of record at the close of business on December 1, 2026",
+              "span": [
+                1029,
+                1096
+              ],
+              "value": "2026-12-01"
+            },
+            {
+              "extractor": "publication_date_v2",
+              "field": "announcement_date",
+              "quote": "",
+              "span": [],
+              "value": "2026-09-17"
+            }
+          ],
+          "publication_date": "2026-09-17",
+          "sha256": "98be637702d5924eee388e1f149807c0fdafdc441469ede79295460784051c26",
+          "source_type": "ISSUER",
+          "status": "needs_event_review",
+          "url": "https://mcdonalds.mediaroom.com/2026-09-17-McDONALDS-MARKS-50-CONSECUTIVE-YEARS-OF-DIVIDEND-INCREASES,-JOINING-THE-RANKS-OF-DIVIDEND-KINGS"
+        }
+      ],
+      "evidence_log_sha256": "fff9c5e8d2ce78f44d720a36cd9f72d5c0cb7d50410e16a38af732e49ddd85a2",
+      "review_leads": [],
+      "ticker": "MCD"
+    }
+  ],
+  "source_access_sha256": "7f5433917fa4c19171c2f0595849eab1ece69fc0c2111c80c628a108e56d6c95",
+  "summary": {
+    "attributed_release_leads": 0,
+    "batch_outcomes": {
+      "candidate_found": 1
+    },
+    "candidates": 1,
+    "case_states": {
+      "human_review_required": 1
+    },
+    "context_calls": 1,
+    "continuation": {
+      "waiting_sources": 1
+    },
+    "document_model_calls": 1,
+    "initial_candidates": 0,
+    "issuer_status": {
+      "home_unavailable": 1
+    },
+    "model_configuration": "ready",
+    "model_selected_actions": 1,
+    "navigation_and_read_actions": {
+      "navigate": 20,
+      "read": 3
+    },
+    "new_candidate_documents": 1,
+    "planner_calls": 1,
+    "planner_calls_cap": 2,
+    "real_model_calls": 4,
+    "research_actions": 23,
+    "research_policy": "agent",
+    "reserved_document_calls": 4,
+    "review_leads": 0,
+    "review_queue": {
+      "human_review": 3
+    },
+    "shared_model_usage": [
+      {
+        "calls": 4,
+        "state": "done",
+        "tokens": 27625
+      }
+    ],
+    "tickers": 1,
+    "tickers_with_candidates": 1,
+    "wall_seconds": 142.19,
+    "work_slice": {
+      "elapsed_ms": 1532,
+      "jobs_completed": {
+        "discovery": 1,
+        "document": 1,
+        "model": 1
+      },
+      "parse_cache": {
+        "hits": 0,
+        "misses": 1
+      },
+      "stop_reason": "idle"
+    }
+  }
+}

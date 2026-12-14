@@ -1,0 +1,412 @@
+{
+  "audit": {
+    "entries": [
+      {
+        "action": "batch_initialized",
+        "actor": "rule",
+        "at": "2026-12-09T17:07:10.648736+00:00",
+        "config_sha256": "f78fab67f2f8271336a1011fac6845048b12573960b3c30e48db8e769a0f1ea0",
+        "entry_hash": "5fcce40507771bb2edb2e77c0a2d2ca216f4d99273e4c49c30663d195ab600e7",
+        "manifest_seed_count": 1,
+        "network_allowed": true,
+        "previous_hash": "",
+        "real_model_allowed": true,
+        "seeds_sha256": "4d787928924c232e321cb0f9e7cd702162b9dee9c71c25d8942fa0ff7d4a7d8c",
+        "seq": 1,
+        "universe": [
+          "BMY"
+        ],
+        "versions": [
+          "us-batch-6",
+          "content-parse-3",
+          "chunk-select-3",
+          "ai-reference-prompt-7",
+          "ai-reference-1"
+        ]
+      },
+      {
+        "action": "slice_started",
+        "actor": "scheduler",
+        "at": "2026-12-09T17:07:10.666489+00:00",
+        "entry_hash": "18d3ba3531eb8b191f3285e1eb86722af8b2ad8c357a7c5e568522b2f5927ead",
+        "max_jobs": 11,
+        "max_model_calls": 4,
+        "max_model_tokens": 12000,
+        "max_seconds": 300,
+        "previous_hash": "5fcce40507771bb2edb2e77c0a2d2ca216f4d99273e4c49c30663d195ab600e7",
+        "retry_snapshots": false,
+        "seq": 2
+      },
+      {
+        "action": "discovery_recorded",
+        "actor": "rule",
+        "at": "2026-12-09T17:07:10.677825+00:00",
+        "attempts": [
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "5c63d7e975119c46",
+              "fetched_at": "2026-12-09T17:03:57+00:00",
+              "published": null,
+              "sha256": "c61d1b999012cc958eb29c9b531e4fa1424269459f87cf1d5fcef221fe108787"
+            },
+            "elapsed_ms": 927,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 1,
+            "source_type": "REGULATOR",
+            "step": "sec_submissions",
+            "url": "https://data.sec.gov/submissions/CIK0000014272.json"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+            "document": {},
+            "elapsed_ms": 58763,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 2,
+            "source_type": "ISSUER",
+            "step": "official_ir_home",
+            "url": "https://news.bms.com/news/default.aspx"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "89ec55f53bc7086f",
+              "fetched_at": "2026-12-09T17:06:20+00:00",
+              "published": null,
+              "sha256": "66af13fa6113eed1a6c359b177fe6bbf37f8385d28d4b8063258fd10d1890ca8"
+            },
+            "elapsed_ms": 3497,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 3,
+            "source_type": "EXCHANGE",
+            "step": "research_confirm_issuer_origin",
+            "url": "https://www.nyse.com/quote/XNYS:BMY"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "32e7dc2ce794b6a5",
+              "fetched_at": "2026-12-09T17:06:21+00:00",
+              "published": null,
+              "sha256": "b2cb4c251c9acf8b3eff611e2f2f80ba22941efdb168d1ee2eb742a48ee1e9a0"
+            },
+            "elapsed_ms": 1218,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 4,
+            "source_type": "REGULATOR",
+            "step": "research_confirm_issuer_origin_from_filing",
+            "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000004/bmy-20251231.htm"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+            "document": {},
+            "elapsed_ms": 48409,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 5,
+            "source_type": "VENDOR",
+            "step": "search_publisher_archive",
+            "url": "https://www.nasdaq.com/market-activity/stocks/bmy/press-releases"
+          }
+        ],
+        "candidate_links": [],
+        "entry_hash": "170587860b3017b86ecb33b81cf9a8c4e62a78e7d0e0ca989eb4d17523afd02b",
+        "previous_hash": "18d3ba3531eb8b191f3285e1eb86722af8b2ad8c357a7c5e568522b2f5927ead",
+        "rejected": [],
+        "seq": 3,
+        "summary": {
+          "attempt_counts": {
+            "OK": 3,
+            "ROBOTS_DISALLOWED": 2
+          },
+          "candidate_checks": [],
+          "candidate_links": 0,
+          "coverage_gaps": [
+            "ir_snapshot_or_budget_gap",
+            "source_attempt_incomplete"
+          ],
+          "discovery_outcome": "source_gap",
+          "documents_available": 0,
+          "ir": {
+            "archive_pages": [],
+            "archive_stop": "page_unavailable",
+            "complete": false,
+            "scope": "configured issuer archive and same-host articles",
+            "status": "home_unavailable",
+            "unavailable_page": "https://news.bms.com/news/default.aspx",
+            "unavailable_reason": "robots: robots.txt unreachable; not assuming permission (connection_deadline)"
+          },
+          "origin": "manifest",
+          "rejected_links": 0,
+          "research_agent": {
+            "actions": 3,
+            "actions_by_type": {
+              "navigate": 1,
+              "read": 2
+            },
+            "added_candidates": 0,
+            "audit_head": "c51ef3ff41a14428023f66d5633a4ed5e0ae906b997804ccbd43129af4708f68",
+            "authority": "research_only",
+            "case_id": "c4b097bce726b30c627401954f601ba02a1e7e3ef462cb7552cc293d037b89f0",
+            "continuation": {
+              "blocked_hosts": [
+                "news.bms.com",
+                "www.nasdaq.com"
+              ],
+              "frontier": [],
+              "state": "waiting_sources"
+            },
+            "coverage_complete": false,
+            "initial_candidates": 0,
+            "model_selections": 0,
+            "planner_calls": 0,
+            "planner_reported_tokens": {},
+            "remaining_evidence_need": null,
+            "rounds": 1,
+            "stop": "origin_confirmation_unresolved"
+          },
+          "review_leads": [],
+          "sec": {
+            "archive_page_gaps": [],
+            "archive_page_limit_reached": false,
+            "archive_pages_selected": 0,
+            "budget_limited": false,
+            "cik": "14272",
+            "complete": false,
+            "filings": [],
+            "filings_attempted": 0,
+            "identity_sha256": "c61d1b999012cc958eb29c9b531e4fa1424269459f87cf1d5fcef221fe108787",
+            "identity_source": "registered_cohort",
+            "matching_filings": 0,
+            "max_documents_per_filing": 2,
+            "older_index_not_examined": true,
+            "recent_list_oldest": "2019-04-02",
+            "retrieval": {
+              "document_access_failures": {},
+              "documents_read": 0,
+              "filing_indexes_read": 0,
+              "filing_indexes_unavailable": 0,
+              "unselected_filings": 0
+            },
+            "scope": "EDGAR recent current reports and selected exhibits",
+            "start_precedes_recent": false,
+            "status": "examined"
+          },
+          "source_confirmation": {
+            "checks": [
+              {
+                "confirmed_origins": {},
+                "outcome": "issuer_origin_unconfirmed",
+                "sha256": "66af13fa6113eed1a6c359b177fe6bbf37f8385d28d4b8063258fd10d1890ca8",
+                "url": "https://www.nyse.com/quote/XNYS:BMY"
+              },
+              {
+                "confirmed_origins": {},
+                "outcome": "issuer_origin_unconfirmed",
+                "sha256": "b2cb4c251c9acf8b3eff611e2f2f80ba22941efdb168d1ee2eb742a48ee1e9a0",
+                "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000004/bmy-20251231.htm"
+              }
+            ],
+            "unresolved_leads": []
+          },
+          "ticker": "BMY"
+        },
+        "ticker": "BMY"
+      },
+      {
+        "action": "slice_stopped",
+        "actor": "scheduler",
+        "at": "2026-12-09T17:07:10.682254+00:00",
+        "elapsed_ms": 21,
+        "entry_hash": "2a18aaa6ea6b563dfdeedaa82e1f3ff3b5cf66241373ff14e0bef262e156969f",
+        "jobs_completed": {
+          "discovery": 1
+        },
+        "parse_cache": {
+          "hits": 0,
+          "misses": 0
+        },
+        "previous_hash": "170587860b3017b86ecb33b81cf9a8c4e62a78e7d0e0ca989eb4d17523afd02b",
+        "seq": 4,
+        "stop_reason": "idle"
+      }
+    ],
+    "head": "2a18aaa6ea6b563dfdeedaa82e1f3ff3b5cf66241373ff14e0bef262e156969f",
+    "status": "verified"
+  },
+  "config": {
+    "caches": [
+      "E:\\work\\_UBS\\combined-ca\\runs\\optimize-20261210T0100\\iter-00-baseline\\ann-bmy-2026-09-16\\snapshots"
+    ],
+    "discovery_limits": {
+      "max_archive_pages": 4,
+      "max_docs": 3,
+      "max_filings": 10,
+      "max_ir_links": 5,
+      "max_ir_pages": 3
+    },
+    "end": "2026-09-16",
+    "implementation_sha256": "95d07222ba62dae617d135851e2514b2922d2d66dd4519a7506e0705031db52b",
+    "live_model_id": "qwen4-max",
+    "registry": {
+      "BMY": {
+        "ir_home": "https://news.bms.com/news/default.aspx"
+      }
+    },
+    "simulate_model": false,
+    "start": "2026-09-16",
+    "versions": [
+      "us-batch-6",
+      "content-parse-3",
+      "chunk-select-3",
+      "ai-reference-prompt-7",
+      "ai-reference-1"
+    ]
+  },
+  "coverage": [
+    {
+      "attempt_counts": {
+        "OK": 3,
+        "ROBOTS_DISALLOWED": 2
+      },
+      "candidate_checks": [],
+      "candidate_links": 0,
+      "coverage_gaps": [
+        "ir_snapshot_or_budget_gap",
+        "source_attempt_incomplete"
+      ],
+      "discovery_outcome": "source_gap",
+      "documents_available": 0,
+      "elapsed_ms": 0,
+      "ir": {
+        "archive_pages": [],
+        "archive_stop": "page_unavailable",
+        "complete": false,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "home_unavailable",
+        "unavailable_page": "https://news.bms.com/news/default.aspx",
+        "unavailable_reason": "robots: robots.txt unreachable; not assuming permission (connection_deadline)"
+      },
+      "origin": "manifest",
+      "rejected_links": 0,
+      "research_agent": {
+        "actions": 3,
+        "actions_by_type": {
+          "navigate": 1,
+          "read": 2
+        },
+        "added_candidates": 0,
+        "audit_head": "c51ef3ff41a14428023f66d5633a4ed5e0ae906b997804ccbd43129af4708f68",
+        "authority": "research_only",
+        "case_id": "c4b097bce726b30c627401954f601ba02a1e7e3ef462cb7552cc293d037b89f0",
+        "continuation": {
+          "blocked_hosts": [
+            "news.bms.com",
+            "www.nasdaq.com"
+          ],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 0,
+        "model_selections": 0,
+        "planner_calls": 0,
+        "planner_reported_tokens": {},
+        "remaining_evidence_need": null,
+        "rounds": 1,
+        "stop": "origin_confirmation_unresolved"
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "14272",
+        "complete": false,
+        "filings": [],
+        "filings_attempted": 0,
+        "identity_sha256": "c61d1b999012cc958eb29c9b531e4fa1424269459f87cf1d5fcef221fe108787",
+        "identity_source": "registered_cohort",
+        "matching_filings": 0,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2019-04-02",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 0,
+          "filing_indexes_read": 0,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "source_confirmation": {
+        "checks": [
+          {
+            "confirmed_origins": {},
+            "outcome": "issuer_origin_unconfirmed",
+            "sha256": "66af13fa6113eed1a6c359b177fe6bbf37f8385d28d4b8063258fd10d1890ca8",
+            "url": "https://www.nyse.com/quote/XNYS:BMY"
+          },
+          {
+            "confirmed_origins": {},
+            "outcome": "issuer_origin_unconfirmed",
+            "sha256": "b2cb4c251c9acf8b3eff611e2f2f80ba22941efdb168d1ee2eb742a48ee1e9a0",
+            "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000004/bmy-20251231.htm"
+          }
+        ],
+        "unresolved_leads": []
+      },
+      "ticker": "BMY"
+    }
+  ],
+  "documents": [],
+  "mode": "pinned_sources_live_model",
+  "model": [],
+  "real_model_calls": 0,
+  "summary": {
+    "discovery_outcomes": {
+      "source_gap": 1
+    },
+    "document_jobs": {},
+    "model_budget": {
+      "reserved_or_spent_calls": 0,
+      "reserved_or_spent_tokens": 0,
+      "total_calls": 4,
+      "total_tokens": 12000
+    },
+    "model_jobs": {},
+    "model_routes": {},
+    "occurrences": 0,
+    "reported_usage": {},
+    "sec_status": {
+      "examined": 1
+    },
+    "securities": 1,
+    "simulated_usage": {},
+    "uncertain_model_jobs": 0
+  }
+}

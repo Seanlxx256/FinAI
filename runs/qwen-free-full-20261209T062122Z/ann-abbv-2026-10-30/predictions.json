@@ -1,0 +1,180 @@
+{
+  "candidate_queue_sha256": "85cb33b462dee200d592e6b2647371353ab2c2fcd386dc016f73bb9bc97dbf31",
+  "case_build_elapsed_ms": {
+    "ABBV": 84
+  },
+  "case_results_sha256": "3e8161133407a77a9205ae9a5be03983df0e98aadeccbfe3ffc93fd77fcb089a",
+  "protocol_sha256": "1db5c06be61dbb9d4f301a061f4cdd296b1514b0bb5a1c04727dbf2bfb01c523",
+  "research_sha256": "bae3045d74ddaad28fb7832e7d3b17587abcf518a2c1349f269673fb09ee249c",
+  "review_queue_sha256": "7c1b28b3f26c72017b5bfa7ab4ef47641d39dd828faa27117bc2bc550b4f4921",
+  "rows": [
+    {
+      "candidates": [
+        {
+          "accession": "0001551152-26-000033",
+          "competing_components": [],
+          "discovery_context": {
+            "cached": false,
+            "called": true,
+            "document_sha256": "34e5256fb04759314b1916968a35c8ddc4b62afd69877ca411b1b44d38aa300f",
+            "field_rejections": {},
+            "input_tokens": 882,
+            "kind": "current",
+            "model_id": "qwen4-max",
+            "output_tokens": 161,
+            "prompt_sha256": "d3416fb8f5a64f0aa479df05fbde16360dda1be890a4878d4efb4ffde20ac005",
+            "proposed_terms": {
+              "amount": {
+                "alignment": "model_field_quote",
+                "quote": "$1.82 per share",
+                "span": [
+                  20305,
+                  20320
+                ],
+                "value": "1.82"
+              },
+              "pay_date": {
+                "alignment": "model_field_quote",
+                "quote": "dividend payable on February 16, 2027",
+                "span": [
+                  20340,
+                  20377
+                ],
+                "value": "2027-02-16"
+              },
+              "record_date": {
+                "alignment": "model_field_quote",
+                "quote": "shareholders of record as of January 15, 2027",
+                "span": [
+                  20381,
+                  20426
+                ],
+                "value": "2027-01-15"
+              }
+            },
+            "quote": "AbbVie is announcing today that its board of directors declared an increase in the company's quarterly cash dividend from $1.73 per share to $1.82 per share beginning with the dividend payable on February 16, 2027 to shareholders of record as of January 15, 2027.",
+            "rejected_terms": [],
+            "span": [
+              20164,
+              20427
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "b17505fd18314fbc94196dd242b4c2cb"
+          },
+          "doc_id": "e10e3c63d3072893",
+          "event_flags": [
+            "MODEL_CRITIC_READ"
+          ],
+          "event_type_hint": "CASH_DISTRIBUTION",
+          "fetched_at": "2026-12-09T06:22:53+00:00",
+          "field_suggestions": [
+            {
+              "extractor": "model_critic_v1",
+              "field": "distribution_amount",
+              "quote": "$1.82 per share",
+              "span": [
+                20305,
+                20320
+              ],
+              "value": "1.82"
+            },
+            {
+              "extractor": "model_critic_v1",
+              "field": "record_date",
+              "quote": "shareholders of record as of January 15, 2027",
+              "span": [
+                20381,
+                20426
+              ],
+              "value": "2027-01-15"
+            },
+            {
+              "extractor": "model_critic_v1",
+              "field": "pay_date",
+              "quote": "dividend payable on February 16, 2027",
+              "span": [
+                20340,
+                20377
+              ],
+              "value": "2027-02-16"
+            },
+            {
+              "extractor": "publication_date_v2",
+              "field": "announcement_date",
+              "quote": "",
+              "span": [],
+              "value": "2026-10-30"
+            }
+          ],
+          "publication_date": "2026-10-30",
+          "sha256": "34e5256fb04759314b1916968a35c8ddc4b62afd69877ca411b1b44d38aa300f",
+          "source_type": "REGULATOR",
+          "status": "needs_event_review",
+          "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000033/abbv-20260930xexhibit991.htm"
+        }
+      ],
+      "evidence_log_sha256": "95033254bbc0c6091b3455190864eaa4cc8eb26e17af53cc4e810e56f50dd892",
+      "review_leads": [],
+      "ticker": "ABBV"
+    }
+  ],
+  "source_access_sha256": "e334cf4be3a9c14abb9ea08a353fb94a82cab8b2af0cbd72f9ac60637ec1ee19",
+  "summary": {
+    "attributed_release_leads": 0,
+    "batch_outcomes": {
+      "candidate_found": 1
+    },
+    "candidates": 1,
+    "case_states": {
+      "human_review_required": 1
+    },
+    "context_calls": 1,
+    "continuation": {
+      "waiting_sources": 1
+    },
+    "document_model_calls": 1,
+    "initial_candidates": 0,
+    "issuer_status": {
+      "scope_unknown": 1
+    },
+    "model_configuration": "ready",
+    "model_selected_actions": 0,
+    "navigation_and_read_actions": {
+      "navigate": 2
+    },
+    "new_candidate_documents": 1,
+    "planner_calls": 0,
+    "planner_calls_cap": 2,
+    "real_model_calls": 2,
+    "research_actions": 2,
+    "research_policy": "agent",
+    "reserved_document_calls": 2,
+    "review_leads": 0,
+    "review_queue": {
+      "human_review": 3
+    },
+    "shared_model_usage": [
+      {
+        "calls": 2,
+        "state": "done",
+        "tokens": 1648
+      }
+    ],
+    "tickers": 1,
+    "tickers_with_candidates": 1,
+    "wall_seconds": 83.65,
+    "work_slice": {
+      "elapsed_ms": 2814,
+      "jobs_completed": {
+        "discovery": 1,
+        "document": 1,
+        "model": 1
+      },
+      "parse_cache": {
+        "hits": 0,
+        "misses": 1
+      },
+      "stop_reason": "idle"
+    }
+  }
+}

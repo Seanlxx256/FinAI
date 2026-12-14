@@ -1,0 +1,628 @@
+{
+  "audit": {
+    "entries": [
+      {
+        "action": "batch_initialized",
+        "actor": "rule",
+        "at": "2026-12-10T06:54:05.802350+00:00",
+        "config_sha256": "0aee0f4cf427a73d6a41d969f4a34ff30c3aa5876857552074ec4cdb0b31dd4e",
+        "entry_hash": "fcf1473e1cbe7270d963634a0bf42942c61ccbd3d6a3e898b2d5df4f6b55a24a",
+        "manifest_seed_count": 1,
+        "network_allowed": true,
+        "previous_hash": "",
+        "real_model_allowed": true,
+        "seeds_sha256": "b4a2fc6269a2ecf100014362647cfdcc4dcbcca58e28e49c308f81bb2c6aa4ce",
+        "seq": 1,
+        "universe": [
+          "SYK"
+        ],
+        "versions": [
+          "us-batch-6",
+          "content-parse-3",
+          "chunk-select-3",
+          "ai-reference-prompt-7",
+          "ai-reference-1"
+        ]
+      },
+      {
+        "action": "slice_started",
+        "actor": "scheduler",
+        "at": "2026-12-10T06:54:05.810796+00:00",
+        "entry_hash": "ae390dfb8d5bf40aaf6dc7b5220d4d95cbfbf67a6a1c38fb00d5acd5b76a03aa",
+        "max_jobs": 11,
+        "max_model_calls": 4,
+        "max_model_tokens": 28000,
+        "max_seconds": 300,
+        "previous_hash": "fcf1473e1cbe7270d963634a0bf42942c61ccbd3d6a3e898b2d5df4f6b55a24a",
+        "retry_snapshots": false,
+        "seq": 2
+      },
+      {
+        "action": "discovery_recorded",
+        "actor": "rule",
+        "at": "2026-12-10T06:54:05.818089+00:00",
+        "attempts": [
+          {
+            "detail": "robots.txt unreachable; not assuming permission (tls_SSLEOFError)",
+            "document": {},
+            "elapsed_ms": 4975,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 1,
+            "source_type": "REGULATOR",
+            "step": "sec_submissions",
+            "url": "https://data.sec.gov/submissions/CIK0000310764.json"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "9992e7add8847f48",
+              "fetched_at": "2026-12-10T06:50:48+00:00",
+              "published": null,
+              "render": "unavailable: no chrome binary",
+              "render_decision": "no_rendered_document",
+              "sha256": "57b9d53252c460ea230fbd4f78ba260708267dee3ed73336c626536c65d8a6ef"
+            },
+            "elapsed_ms": 2530,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 2,
+            "source_type": "ISSUER",
+            "step": "official_ir_home",
+            "url": "https://investors.stryker.com/home/default.aspx"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "071b15e06e834b31",
+              "fetched_at": "2026-12-10T06:50:58+00:00",
+              "published": null,
+              "render": "unavailable: no chrome binary",
+              "render_decision": "no_rendered_document",
+              "sha256": "bad74cda661c7850a177a3a44eef27d34436270b4d2684d80cf895ebf3f7f281"
+            },
+            "elapsed_ms": 9804,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 3,
+            "source_type": "ISSUER",
+            "step": "official_ir_archive_page",
+            "url": "https://investors.stryker.com/press-releases/default.aspx"
+          },
+          {
+            "detail": "http 301 same-origin location https://investors.stryker.com/home/default.aspx",
+            "document": {},
+            "elapsed_ms": 10223,
+            "from_cache": false,
+            "http_status": 301,
+            "outcome": "HTTP_ERROR",
+            "route_version": "independent-us-discovery",
+            "seq": 4,
+            "source_type": "ISSUER",
+            "step": "official_ir_root",
+            "url": "https://investors.stryker.com/"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "2553eca307c49423",
+              "fetched_at": "2026-12-10T06:51:18+00:00",
+              "published": null,
+              "render": "unavailable: no chrome binary",
+              "render_decision": "no_rendered_document",
+              "sha256": "0c4eae8dd3a8b31398022bebd25fc8283e4f2aa905bd8780a118209819668ab8"
+            },
+            "elapsed_ms": 9644,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 5,
+            "source_type": "ISSUER",
+            "step": "official_ir_announcement",
+            "url": "https://investors.stryker.com/stock-information/dividend-history/default.aspx"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "f9a1bb96ea16a2a2",
+              "fetched_at": "2026-12-10T06:51:29+00:00",
+              "published": null,
+              "sha256": "c34d9040bfa3dcc1dbec77a77376f3b0fdfe31e9fc7039eeefac70d8a20d3e56"
+            },
+            "elapsed_ms": 10548,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 6,
+            "source_type": "ISSUER",
+            "step": "official_ir_announcement",
+            "url": "https://investors.stryker.com/rss/PressRelease.aspx"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "53d187c70fb49009",
+              "fetched_at": "2026-12-10T06:52:04+00:00",
+              "published": null,
+              "render": "unavailable: no chrome binary",
+              "render_decision": "no_rendered_document",
+              "sha256": "f536f00980f19849e4481c2ecaed705fa545bf120b789b5503ea4077df91d0f3"
+            },
+            "elapsed_ms": 1215,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 7,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://investors.stryker.com/investor-resources/rss-feeds/default.aspx"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "b5f36d1b9067879d",
+              "fetched_at": "2026-12-10T06:52:14+00:00",
+              "published": null,
+              "sha256": "fc16b675df34ea527eff47388679b341a2be082865cfa1b32e9bc5465a0e1033"
+            },
+            "elapsed_ms": 9684,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 8,
+            "source_type": "ISSUER",
+            "step": "research_search_feed",
+            "url": "https://investors.stryker.com/rss/Event.aspx"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "be58e58546af6d62",
+              "fetched_at": "2026-12-10T06:52:24+00:00",
+              "published": null,
+              "sha256": "a53fc5cc76fc17393bc57bbddf538054e25cc8bbe96961a935e1c22f27df791d"
+            },
+            "elapsed_ms": 9783,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 9,
+            "source_type": "ISSUER",
+            "step": "research_search_feed",
+            "url": "https://investors.stryker.com/rss/SECFiling.aspx?Exchange=CIK&Symbol=0000310764"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "46ffb156295b1631",
+              "fetched_at": "2026-12-10T06:52:35+00:00",
+              "published": null,
+              "sha256": "fc16b675df34ea527eff47388679b341a2be082865cfa1b32e9bc5465a0e1033"
+            },
+            "elapsed_ms": 10532,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 10,
+            "source_type": "ISSUER",
+            "step": "research_search_feed",
+            "url": "https://investors.stryker.com/rss/event.aspx"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "51136f2b32ba3f36",
+              "fetched_at": "2026-12-10T06:52:44+00:00",
+              "published": null,
+              "sha256": "7291933fbf7ae1f9faace6a981357707077aeec6780fc8f6d655f85b35ef5403"
+            },
+            "elapsed_ms": 9525,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 11,
+            "source_type": "ISSUER",
+            "step": "research_search_feed",
+            "url": "https://investors.stryker.com/rss/presentation.aspx"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "4e2841707848cdc3",
+              "fetched_at": "2026-12-10T06:52:56+00:00",
+              "published": null,
+              "sha256": "ae59cf7e791e26608901a910c880a8fbac19c50b43c75b74b1830873c22e1edf"
+            },
+            "elapsed_ms": 11213,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 12,
+            "source_type": "ISSUER",
+            "step": "research_search_feed",
+            "url": "https://investors.stryker.com/rss/pressrelease.aspx"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "63ca90886be2e4eb",
+              "fetched_at": "2026-12-10T06:53:04+00:00",
+              "published": null,
+              "render": "unavailable: no chrome binary",
+              "render_decision": "no_rendered_document",
+              "sha256": "08a30ba5251540b8ee6df6305a9253f4751e971a61f14fe418dd8a969881f338"
+            },
+            "elapsed_ms": 8470,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 13,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://investors.stryker.com/financial-information/quarterly-results/default.aspx"
+          },
+          {
+            "detail": "not found",
+            "document": {},
+            "elapsed_ms": 9899,
+            "from_cache": false,
+            "http_status": 404,
+            "outcome": "NOT_FOUND",
+            "route_version": "independent-us-discovery",
+            "seq": 14,
+            "source_type": "ISSUER",
+            "step": "research_search_sitemap",
+            "url": "https://investors.stryker.com/sitemap.xml"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+            "document": {},
+            "elapsed_ms": 50947,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 15,
+            "source_type": "VENDOR",
+            "step": "search_publisher_archive",
+            "url": "https://www.nasdaq.com/market-activity/stocks/syk/press-releases"
+          }
+        ],
+        "candidate_links": [],
+        "entry_hash": "a8a296eb36e47d200720e675788a667a463537f0bb5fd019e0678043e9e57c5f",
+        "previous_hash": "ae390dfb8d5bf40aaf6dc7b5220d4d95cbfbf67a6a1c38fb00d5acd5b76a03aa",
+        "rejected": [],
+        "seq": 3,
+        "summary": {
+          "attempt_counts": {
+            "HTTP_ERROR": 1,
+            "NOT_FOUND": 1,
+            "OK": 11,
+            "ROBOTS_DISALLOWED": 2
+          },
+          "candidate_checks": [
+            {
+              "doc_id": "2553eca307c49423",
+              "outcome": "rejected",
+              "reason": "no_distribution_candidate",
+              "sha256": "0c4eae8dd3a8b31398022bebd25fc8283e4f2aa905bd8780a118209819668ab8",
+              "url": "https://investors.stryker.com/stock-information/dividend-history/default.aspx"
+            },
+            {
+              "doc_id": "f9a1bb96ea16a2a2",
+              "outcome": "rejected",
+              "reason": "publication_date_unresolved",
+              "sha256": "c34d9040bfa3dcc1dbec77a77376f3b0fdfe31e9fc7039eeefac70d8a20d3e56",
+              "url": "https://investors.stryker.com/rss/PressRelease.aspx"
+            }
+          ],
+          "candidate_links": 0,
+          "coverage_gaps": [
+            "submissions_unavailable",
+            "unresolved_discovery_leads",
+            "source_attempt_incomplete"
+          ],
+          "discovery_outcome": "source_gap",
+          "documents_available": 2,
+          "ir": {
+            "archive_pages": [
+              {
+                "sha256": "57b9d53252c460ea230fbd4f78ba260708267dee3ed73336c626536c65d8a6ef",
+                "url": "https://investors.stryker.com/home/default.aspx"
+              },
+              {
+                "sha256": "bad74cda661c7850a177a3a44eef27d34436270b4d2684d80cf895ebf3f7f281",
+                "url": "https://investors.stryker.com/press-releases/default.aspx"
+              }
+            ],
+            "archive_stop": "no_next_link",
+            "background_pages": [
+              {
+                "sha256": "0c4eae8dd3a8b31398022bebd25fc8283e4f2aa905bd8780a118209819668ab8",
+                "url": "https://investors.stryker.com/stock-information/dividend-history/default.aspx"
+              }
+            ],
+            "budget_limited": false,
+            "candidate_links": 2,
+            "cdx_urls": [],
+            "complete": false,
+            "dated_articles": [],
+            "links_attempted": 2,
+            "ranked_links": 4,
+            "same_host_links": 2,
+            "scope": "configured issuer archive and same-host articles",
+            "status": "examined"
+          },
+          "origin": "manifest",
+          "rejected_links": 0,
+          "research_agent": {
+            "actions": 10,
+            "actions_by_type": {
+              "navigate": 10
+            },
+            "added_candidates": 0,
+            "audit_head": "639f888d8e1f254a4ecc829342d4ab8c4cc73d5242fc5416ea4a7a74684f6ab3",
+            "authority": "research_only",
+            "case_id": "c5ef96a31c1f2529f0dd602c0ceeae3fd50350f7a846b0cdab1623d84646c118",
+            "continuation": {
+              "blocked_hosts": [
+                "www.nasdaq.com"
+              ],
+              "frontier": [],
+              "state": "waiting_sources"
+            },
+            "coverage_complete": false,
+            "initial_candidates": 0,
+            "model_selections": 1,
+            "planner_calls": 1,
+            "planner_reported_tokens": {
+              "input": 1087,
+              "output": 91
+            },
+            "remaining_evidence_need": null,
+            "rounds": 1,
+            "stop": "no_new_permitted_leads"
+          },
+          "review_leads": [
+            {
+              "doc_id": "f9a1bb96ea16a2a2",
+              "reason": "publication_date_unresolved",
+              "sha256": "c34d9040bfa3dcc1dbec77a77376f3b0fdfe31e9fc7039eeefac70d8a20d3e56",
+              "url": "https://investors.stryker.com/rss/PressRelease.aspx"
+            }
+          ],
+          "sec": {
+            "cik": "310764",
+            "complete": false,
+            "identity_source": "registered_cohort",
+            "scope": "EDGAR recent current reports and selected exhibits",
+            "status": "submissions_unavailable"
+          },
+          "ticker": "SYK"
+        },
+        "ticker": "SYK"
+      },
+      {
+        "action": "slice_stopped",
+        "actor": "scheduler",
+        "at": "2026-12-10T06:54:05.820930+00:00",
+        "elapsed_ms": 13,
+        "entry_hash": "c6a272a5daa1f22604339333a796835612df8896b51a7cdc8852c1c4076ff87d",
+        "jobs_completed": {
+          "discovery": 1
+        },
+        "parse_cache": {
+          "hits": 0,
+          "misses": 0
+        },
+        "previous_hash": "a8a296eb36e47d200720e675788a667a463537f0bb5fd019e0678043e9e57c5f",
+        "seq": 4,
+        "stop_reason": "idle"
+      }
+    ],
+    "head": "c6a272a5daa1f22604339333a796835612df8896b51a7cdc8852c1c4076ff87d",
+    "status": "verified"
+  },
+  "config": {
+    "caches": [
+      "E:\\work\\_UBS\\combined-ca\\runs\\optimize-20261210T0100\\diag-qwen-responses-search\\ann-syk-2026-08-05\\snapshots"
+    ],
+    "discovery_limits": {
+      "max_archive_pages": 4,
+      "max_docs": 3,
+      "max_filings": 10,
+      "max_ir_links": 5,
+      "max_ir_pages": 3
+    },
+    "end": "2026-08-05",
+    "implementation_sha256": "71593a35b2ba46fde4cb421952f80200b58fb590c0f7b4c178c5774b852130ef",
+    "live_model_id": "qwen3.7-plus",
+    "registry": {
+      "SYK": {
+        "ir_home": "https://investors.stryker.com/home/default.aspx"
+      }
+    },
+    "simulate_model": false,
+    "start": "2026-08-05",
+    "versions": [
+      "us-batch-6",
+      "content-parse-3",
+      "chunk-select-3",
+      "ai-reference-prompt-7",
+      "ai-reference-1"
+    ]
+  },
+  "coverage": [
+    {
+      "attempt_counts": {
+        "HTTP_ERROR": 1,
+        "NOT_FOUND": 1,
+        "OK": 11,
+        "ROBOTS_DISALLOWED": 2
+      },
+      "candidate_checks": [
+        {
+          "doc_id": "2553eca307c49423",
+          "outcome": "rejected",
+          "reason": "no_distribution_candidate",
+          "sha256": "0c4eae8dd3a8b31398022bebd25fc8283e4f2aa905bd8780a118209819668ab8",
+          "url": "https://investors.stryker.com/stock-information/dividend-history/default.aspx"
+        },
+        {
+          "doc_id": "f9a1bb96ea16a2a2",
+          "outcome": "rejected",
+          "reason": "publication_date_unresolved",
+          "sha256": "c34d9040bfa3dcc1dbec77a77376f3b0fdfe31e9fc7039eeefac70d8a20d3e56",
+          "url": "https://investors.stryker.com/rss/PressRelease.aspx"
+        }
+      ],
+      "candidate_links": 0,
+      "coverage_gaps": [
+        "submissions_unavailable",
+        "unresolved_discovery_leads",
+        "source_attempt_incomplete"
+      ],
+      "discovery_outcome": "source_gap",
+      "documents_available": 2,
+      "elapsed_ms": 0,
+      "ir": {
+        "archive_pages": [
+          {
+            "sha256": "57b9d53252c460ea230fbd4f78ba260708267dee3ed73336c626536c65d8a6ef",
+            "url": "https://investors.stryker.com/home/default.aspx"
+          },
+          {
+            "sha256": "bad74cda661c7850a177a3a44eef27d34436270b4d2684d80cf895ebf3f7f281",
+            "url": "https://investors.stryker.com/press-releases/default.aspx"
+          }
+        ],
+        "archive_stop": "no_next_link",
+        "background_pages": [
+          {
+            "sha256": "0c4eae8dd3a8b31398022bebd25fc8283e4f2aa905bd8780a118209819668ab8",
+            "url": "https://investors.stryker.com/stock-information/dividend-history/default.aspx"
+          }
+        ],
+        "budget_limited": false,
+        "candidate_links": 2,
+        "cdx_urls": [],
+        "complete": false,
+        "dated_articles": [],
+        "links_attempted": 2,
+        "ranked_links": 4,
+        "same_host_links": 2,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "examined"
+      },
+      "origin": "manifest",
+      "rejected_links": 0,
+      "research_agent": {
+        "actions": 10,
+        "actions_by_type": {
+          "navigate": 10
+        },
+        "added_candidates": 0,
+        "audit_head": "639f888d8e1f254a4ecc829342d4ab8c4cc73d5242fc5416ea4a7a74684f6ab3",
+        "authority": "research_only",
+        "case_id": "c5ef96a31c1f2529f0dd602c0ceeae3fd50350f7a846b0cdab1623d84646c118",
+        "continuation": {
+          "blocked_hosts": [
+            "www.nasdaq.com"
+          ],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 0,
+        "model_selections": 1,
+        "planner_calls": 1,
+        "planner_reported_tokens": {
+          "input": 1087,
+          "output": 91
+        },
+        "remaining_evidence_need": null,
+        "rounds": 1,
+        "stop": "no_new_permitted_leads"
+      },
+      "review_leads": [
+        {
+          "doc_id": "f9a1bb96ea16a2a2",
+          "reason": "publication_date_unresolved",
+          "sha256": "c34d9040bfa3dcc1dbec77a77376f3b0fdfe31e9fc7039eeefac70d8a20d3e56",
+          "url": "https://investors.stryker.com/rss/PressRelease.aspx"
+        }
+      ],
+      "sec": {
+        "cik": "310764",
+        "complete": false,
+        "identity_source": "registered_cohort",
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "status": "submissions_unavailable"
+      },
+      "ticker": "SYK"
+    }
+  ],
+  "documents": [],
+  "mode": "pinned_sources_live_model",
+  "model": [],
+  "real_model_calls": 0,
+  "summary": {
+    "discovery_outcomes": {
+      "source_gap": 1
+    },
+    "document_jobs": {},
+    "model_budget": {
+      "reserved_or_spent_calls": 0,
+      "reserved_or_spent_tokens": 0,
+      "total_calls": 4,
+      "total_tokens": 28000
+    },
+    "model_jobs": {},
+    "model_routes": {},
+    "occurrences": 0,
+    "reported_usage": {},
+    "sec_status": {
+      "submissions_unavailable": 1
+    },
+    "securities": 1,
+    "simulated_usage": {},
+    "uncertain_model_jobs": 0
+  }
+}

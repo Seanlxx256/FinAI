@@ -1,0 +1,330 @@
+{
+  "model": "qwen4-max",
+  "native_web_search": "off",
+  "stop": null,
+  "configured_tasks": 2,
+  "not_run": [],
+  "wall_seconds": 127.87,
+  "probe": {
+    "status": "skipped_prior_configuration_validated",
+    "network_requests": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+  },
+  "groups": {
+    "ann": {
+      "tasks": 2,
+      "finished": 2,
+      "configured_references": 2,
+      "evaluated_references": 2,
+      "located": 0,
+      "read": 0,
+      "found": 0,
+      "exact_links_from_gpt": 0,
+      "reference_fields": 6,
+      "paired_fields": 0,
+      "fields_by_result": {},
+      "all_known_fields_pass": 0,
+      "ambiguous": 0,
+      "unadjudicated_candidates": 0,
+      "api_attempts": 5,
+      "api_states": {
+        "succeeded": 5
+      },
+      "api_errors": {},
+      "reported_input": 4254,
+      "reported_output": 465,
+      "no_complete_receipt": 0,
+      "web_calls_reported": 0,
+      "elapsed_seconds": 235.78
+    },
+    "ann-review": {
+      "tasks": 0,
+      "finished": 0,
+      "configured_references": 0,
+      "evaluated_references": 0,
+      "located": 0,
+      "read": 0,
+      "found": 0,
+      "exact_links_from_gpt": 0,
+      "reference_fields": 0,
+      "paired_fields": 0,
+      "fields_by_result": {},
+      "all_known_fields_pass": 0,
+      "ambiguous": 0,
+      "unadjudicated_candidates": 0,
+      "api_attempts": 0,
+      "api_states": {},
+      "api_errors": {},
+      "reported_input": 0,
+      "reported_output": 0,
+      "no_complete_receipt": 0,
+      "web_calls_reported": 0,
+      "elapsed_seconds": 0
+    },
+    "pay": {
+      "tasks": 0,
+      "finished": 0,
+      "configured_references": 0,
+      "evaluated_references": 0,
+      "located": 0,
+      "read": 0,
+      "found": 0,
+      "exact_links_from_gpt": 0,
+      "reference_fields": 0,
+      "paired_fields": 0,
+      "fields_by_result": {},
+      "all_known_fields_pass": 0,
+      "ambiguous": 0,
+      "unadjudicated_candidates": 0,
+      "api_attempts": 0,
+      "api_states": {},
+      "api_errors": {},
+      "reported_input": 0,
+      "reported_output": 0,
+      "no_complete_receipt": 0,
+      "web_calls_reported": 0,
+      "elapsed_seconds": 0
+    }
+  },
+  "overall": {
+    "tasks": 2,
+    "finished": 2,
+    "configured_references": 2,
+    "evaluated_references": 2,
+    "located": 0,
+    "read": 0,
+    "found": 0,
+    "exact_links_from_gpt": 0,
+    "reference_fields": 6,
+    "paired_fields": 0,
+    "fields_by_result": {},
+    "all_known_fields_pass": 0,
+    "ambiguous": 0,
+    "unadjudicated_candidates": 0,
+    "api_attempts": 5,
+    "api_states": {
+      "succeeded": 5
+    },
+    "api_errors": {},
+    "reported_input": 4254,
+    "reported_output": 465,
+    "no_complete_receipt": 0,
+    "web_calls_reported": 0,
+    "elapsed_seconds": 235.78
+  },
+  "tasks": [
+    {
+      "task": {
+        "id": "ann-ma-2026-12-01",
+        "type": "ann",
+        "ticker": "MA",
+        "target": "2026-12-01",
+        "start": "2026-12-01",
+        "end": "2026-12-01",
+        "prospective": false
+      },
+      "execution": {
+        "id": "ann-ma-2026-12-01",
+        "exit_code": 0,
+        "wall_seconds": 109.02,
+        "provider_errors": [],
+        "provider_block": null
+      },
+      "finished": true,
+      "elapsed_seconds": 108.5,
+      "model_config": "ready",
+      "verdicts": {
+        "human_review_required": 1
+      },
+      "references": [
+        {
+          "reference_id": "ma-div-finai-2026-12-01",
+          "reference_url": "https://investor.mastercard.com/investor-news/investor-news-details/2026/Mastercard-Board-of-Directors-Announces-Quarterly-Dividend-and-16-Billion-Share-Repurchase-Program/default.aspx",
+          "found_event": false,
+          "ambiguous": false,
+          "located_source": false,
+          "read_source": false,
+          "reference_link_in_gpt_hits": false,
+          "expected_fields": {
+            "amount": "1.00",
+            "record_date": "2027-01-08",
+            "pay_date": "2027-02-09"
+          },
+          "field_result": null,
+          "matched_sources": []
+        }
+      ],
+      "nonmatched_candidate_groups": 0,
+      "gpt": [
+        {
+          "operation": "inspect_declaration_context",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 511,
+          "output_tokens": 115,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        },
+        {
+          "operation": "choose_next_tool",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 1000,
+          "output_tokens": 125,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        },
+        {
+          "operation": "choose_next_tool",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 1031,
+          "output_tokens": 95,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        }
+      ],
+      "web_observations": [],
+      "access_gaps": [
+        {
+          "step": "official_ir_home",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 301 same-origin location https://investor.mastercard.com/overview/default.aspx",
+          "url": "https://investor.mastercard.com/",
+          "http_status": 301
+        },
+        {
+          "step": "research_search_index",
+          "outcome": "TIMEOUT",
+          "detail": "timeout: waiting for headers",
+          "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=dividend+domainis%3Ainvestor.mastercard.com&mode=ArtList&format=json&maxrecords=15&startdatetime=20261201050000&enddatetime=20261202045959&sort=DateDesc",
+          "http_status": null
+        },
+        {
+          "step": "research_search_sitemap",
+          "outcome": "NOT_FOUND",
+          "detail": "not found",
+          "url": "https://investor.mastercard.com/sitemap.xml",
+          "http_status": 404
+        }
+      ]
+    },
+    {
+      "task": {
+        "id": "ann-bac-2026-10-21",
+        "type": "ann",
+        "ticker": "BAC",
+        "target": "2026-10-21",
+        "start": "2026-10-21",
+        "end": "2026-10-21",
+        "prospective": false
+      },
+      "execution": {
+        "id": "ann-bac-2026-10-21",
+        "exit_code": 0,
+        "wall_seconds": 127.79,
+        "provider_errors": [],
+        "provider_block": null
+      },
+      "finished": true,
+      "elapsed_seconds": 127.28,
+      "model_config": "ready",
+      "verdicts": {
+        "needs_evidence": 1
+      },
+      "references": [
+        {
+          "reference_id": "bac-div-2026-12-04",
+          "reference_url": "https://newsroom.bankofamerica.com/content/newsroom/press-releases/2026/10/bank-of-america-declares-fourth-quarter-2026-stock-dividends",
+          "found_event": false,
+          "ambiguous": false,
+          "located_source": false,
+          "read_source": false,
+          "reference_link_in_gpt_hits": false,
+          "expected_fields": {
+            "amount": "0.32",
+            "record_date": "2026-12-04",
+            "pay_date": "2026-12-24"
+          },
+          "field_result": null,
+          "matched_sources": []
+        }
+      ],
+      "nonmatched_candidate_groups": 0,
+      "gpt": [
+        {
+          "operation": "choose_next_tool",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 892,
+          "output_tokens": 59,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        },
+        {
+          "operation": "choose_next_tool",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 820,
+          "output_tokens": 71,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        }
+      ],
+      "web_observations": [],
+      "access_gaps": [
+        {
+          "step": "official_ir_archive_page",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 302 same-origin location https://investor.bankofamerica.com/regulatory-and-other-filings/current-reports",
+          "url": "https://investor.bankofamerica.com/regulatory-and-other-filings/current-reports?page=1",
+          "http_status": 302
+        },
+        {
+          "step": "research_search_index",
+          "outcome": "TIMEOUT",
+          "detail": "timeout: waiting for headers",
+          "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=dividend+domainis%3Anewsroom.bankofamerica.com&mode=ArtList&format=json&maxrecords=15&startdatetime=20261021040000&enddatetime=20261022035959&sort=DateDesc",
+          "http_status": null
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 301 same-origin location https://newsroom.bankofamerica.com/content/newsroom/home",
+          "url": "https://newsroom.bankofamerica.com/",
+          "http_status": 301
+        },
+        {
+          "step": "search_publisher_archive",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+          "url": "https://www.nasdaq.com/market-activity/stocks/bac/press-releases",
+          "http_status": null
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 301",
+          "url": "https://investor.bankofamerica.com/press-releases",
+          "http_status": 301
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+[
+  {
+    "attributed_release_leads": [],
+    "case_id": "8a1fddc3a035eac48939ebd512a51d9aacf13fc930cdcabc49e9f3774f53eea0",
+    "documents": [
+      {
+        "context_assessment": {
+          "cached": false,
+          "called": true,
+          "document_sha256": "6bc1c273f595780dc8009b7a0b90bfffe5745d70e1691952ced688f75434b954",
+          "field_rejections": {
+            "pay_date": [
+              "date_roles.pay_date: quote does not support this date role"
+            ],
+            "record_date": [
+              "date_roles.record_date: quote does not support this date role"
+            ]
+          },
+          "input_tokens": 819,
+          "kind": "current",
+          "model_id": "qwen3.8-max",
+          "output_tokens": 161,
+          "prompt_sha256": "6ba911e778785b7ee2ccd7fca432b5d0415c3882088a23841798f38f091d6af5",
+          "proposed_terms": {
+            "amount": {
+              "alignment": "model_field_quote",
+              "quote": "$0.88 per share",
+              "span": [
+                2212,
+                2227
+              ],
+              "value": "0.88"
+            }
+          },
+          "quote": "Stryker (NYSE:SYK) announced that its Board of Directors has declared a quarterly dividend of $0.88 per share payable October 30, 2026, to shareholders of record at the close of business on September 30, 2026, representing an increase of 4.8% versus the prior year and unchanged from the previous quarter.",
+          "rejected_terms": [
+            "pay_date",
+            "record_date"
+          ],
+          "span": [
+            2118,
+            2423
+          ],
+          "status": "grounded_proposal",
+          "usage_event_id": "9e1f453c185248e8952619d289ff312b"
+        },
+        "document_review": {
+          "receipt_id": null,
+          "route": null,
+          "status": "not_required"
+        },
+        "issues": [
+          "model_found_event_missing_from_rules",
+          "model_grounding_incomplete",
+          "no_grounded_rule_event"
+        ],
+        "model_events": [
+          {
+            "component": "regular",
+            "fields": {
+              "amount": {
+                "quote": "$0.88 per share",
+                "source": {
+                  "paragraph_id": "context_proposal"
+                },
+                "span": [
+                  2212,
+                  2227
+                ],
+                "value": "0.88"
+              },
+              "pay_date": {
+                "quote": "payable October 30, 2026",
+                "source": {
+                  "paragraph_id": "context_quote_date"
+                },
+                "span": [
+                  2228,
+                  2252
+                ],
+                "value": "2026-10-30"
+              },
+              "record_date": {
+                "quote": "shareholders of record at the close of business on September 30, 2026",
+                "source": {
+                  "paragraph_id": "context_quote_date"
+                },
+                "span": [
+                  2257,
+                  2326
+                ],
+                "value": "2026-09-30"
+              }
+            },
+            "issues": [],
+            "source": {
+              "paragraph_id": "context_proposal"
+            }
+          }
+        ],
+        "publication_date": "2026-08-05",
+        "rule_events": [],
+        "sha256": "6bc1c273f595780dc8009b7a0b90bfffe5745d70e1691952ced688f75434b954",
+        "url": "https://investors.stryker.com/press-releases/news-details/2026/Stryker-declares-an-0-88-per-share-quarterly-dividend-cabaf911d/default.aspx"
+      }
+    ],
+    "issues": [
+      {
+        "reason": "model_found_event_missing_from_rules",
+        "sha256": "6bc1c273f595780dc8009b7a0b90bfffe5745d70e1691952ced688f75434b954",
+        "url": "https://investors.stryker.com/press-releases/news-details/2026/Stryker-declares-an-0-88-per-share-quarterly-dividend-cabaf911d/default.aspx"
+      },
+      {
+        "reason": "model_grounding_incomplete",
+        "sha256": "6bc1c273f595780dc8009b7a0b90bfffe5745d70e1691952ced688f75434b954",
+        "url": "https://investors.stryker.com/press-releases/news-details/2026/Stryker-declares-an-0-88-per-share-quarterly-dividend-cabaf911d/default.aspx"
+      },
+      {
+        "reason": "no_grounded_rule_event",
+        "sha256": "6bc1c273f595780dc8009b7a0b90bfffe5745d70e1691952ced688f75434b954",
+        "url": "https://investors.stryker.com/press-releases/news-details/2026/Stryker-declares-an-0-88-per-share-quarterly-dividend-cabaf911d/default.aspx"
+      }
+    ],
+    "latest_known_candidate_publication": "2026-08-05",
+    "official_verdict": null,
+    "open_review_ids": [
+      "60b4c2ef1e09c4a55e87b8e3203358dea0b76a79b555e024edf4a777d0c340a8",
+      "7148fd841680b000531027666712a8f5f825bbc9a0306ff96ceca59ba7389165",
+      "a62e70c930a1b24b811a4e78299ee96475501c0afa73696301176953e81029ee"
+    ],
+    "research_audit_head": "4d9fb559bbf6b81aff688d2d18470636aaab690123f02e30cc85edf63cf6a027",
+    "research_followup": {
+      "action": "find_corroborating_official_terms",
+      "document": "6bc1c273f595780dc8009b7a0b90bfffe5745d70e1691952ced688f75434b954",
+      "missing": [
+        "currency"
+      ],
+      "published": "2026-08-05"
+    },
+    "revision": "a2c4bd6b78c48c104b30080096cb418075f8ac57c1804b7336b9b29d422fa9ce",
+    "scope_complete": false,
+    "search_continuation": {
+      "blocked_hosts": [],
+      "frontier": [],
+      "state": "waiting_sources"
+    },
+    "search_stop": "action_budget",
+    "source_confirmation": {
+      "checks": [],
+      "unresolved_leads": [
+        {
+          "label": "",
+          "search_rank": 3,
+          "url": "https://www.quantisnow.com/insight/stryker-declares-a-092-per-share-quarterly-dividend-6820135"
+        },
+        {
+          "label": "",
+          "search_rank": 4,
+          "url": "https://www.stocktitan.net/news/SYK/stryker-declares-an-0-88-per-share-quarterly-vzlrhsz0ifrp.html"
+        },
+        {
+          "label": "",
+          "search_rank": 5,
+          "url": "https://www.dividendmax.com/united-states/nyse/health-care-equipment-and-services/stryker-corp/dividends"
+        },
+        {
+          "label": "",
+          "search_rank": 7,
+          "url": "https://www.postregister.com/business/stryker-declares-a-0-92-per-share-quarterly-dividend/article_739030d5-1b3c-5a0b-b831-56831ad86c8d.html"
+        },
+        {
+          "label": "",
+          "search_rank": 8,
+          "url": "https://simplywall.st/stocks/us/healthcare/nyse-syk/stryker/dividend"
+        },
+        {
+          "label": "",
+          "search_rank": 9,
+          "url": "https://www.globenewswire.com/news-release/2026/08/05/3339419/0/en/stryker-declares-an-0-88-per-share-quarterly-dividend.html"
+        },
+        {
+          "label": "",
+          "search_rank": 11,
+          "url": "https://s22.q4cdn.com/857738142/files/doc_financials/2026/q3/SYK-Ex-99-1-Earnings-Q3-2026.pdf"
+        },
+        {
+          "label": "",
+          "search_rank": 12,
+          "url": "https://www.moomoo.com/news/post/1006990476/press-release-stryker-declares-a-0-92-per-share-quarterly"
+        },
+        {
+          "label": "",
+          "search_rank": 15,
+          "url": "https://www.nasdaq.com/press-release/stryker-declares-088-share-quarterly-dividend-2026-08-05"
+        },
+        {
+          "label": "",
+          "search_rank": 16,
+          "url": "https://orthospinenews.com/2026/08/05/stryker-declares-an-0-88-per-share-quarterly-dividend-4/"
+        },
+        {
+          "label": "",
+          "search_rank": 17,
+          "url": "https://www.biospace.com/press-releases/stryker-declares-an-0-88-per-share-quarterly-dividend"
+        },
+        {
+          "label": "",
+          "search_rank": 18,
+          "url": "https://finance.yahoo.com/news/stryker-declares-0-88-per-130000608.html"
+        }
+      ]
+    },
+    "state": "human_review_required",
+    "ticker": "SYK",
+    "window": [
+      "2026-08-05",
+      "2026-08-05"
+    ]
+  }
+]

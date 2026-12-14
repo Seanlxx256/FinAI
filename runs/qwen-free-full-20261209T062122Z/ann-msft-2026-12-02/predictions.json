@@ -1,0 +1,151 @@
+{
+  "candidate_queue_sha256": "1809189e1fe180e4765195157561ce50e17c367c4ba17ec59d35693fcf392656",
+  "case_build_elapsed_ms": {
+    "MSFT": 8
+  },
+  "case_results_sha256": "16609fa2877897c320e9930b572dbb4ed69d5e362a20db2be156e123515787d6",
+  "protocol_sha256": "46c54e9740c34ed45fdcedd777c47c9991c323a2b5e9a3d69db3ec57a665a520",
+  "research_sha256": "307667e0ea419771434c3519e9ff3e09a6c77e0e7e17551ab0e838dede45e86c",
+  "review_queue_sha256": "2960e580253eb202904584830c7caf223e1c224fc7c9b82383eb59ace79da057",
+  "rows": [
+    {
+      "candidates": [
+        {
+          "accession": null,
+          "competing_components": [],
+          "doc_id": "4f9f542ce2265de7",
+          "event_flags": [],
+          "event_type_hint": "CASH_DISTRIBUTION",
+          "fetched_at": "2026-12-09T06:31:37+00:00",
+          "field_suggestions": [
+            {
+              "extractor": "amount_per_share_v1",
+              "field": "distribution_amount",
+              "quote": "on Wednesday announced that its board of directors declared a quarterly dividend of $0.98 per share",
+              "span": [
+                1291,
+                1318
+              ],
+              "value": "0.98"
+            },
+            {
+              "extractor": "currency_symbol_derived_v1",
+              "field": "currency",
+              "quote": "on Wednesday announced that its board of directors declared a quarterly dividend of $0.98 per share",
+              "span": [
+                1291,
+                1318
+              ],
+              "value": "USD"
+            },
+            {
+              "extractor": "pay_payable_v1",
+              "field": "pay_date",
+              "quote": "The dividend is payable March 11, 2027, to shareholders of record on Feb",
+              "span": [
+                1336,
+                1358
+              ],
+              "value": "2027-03-11"
+            },
+            {
+              "extractor": "record_holders_v1",
+              "field": "record_date",
+              "quote": "The dividend is payable March 11, 2027, to shareholders of record on Feb. 18, 2027",
+              "span": [
+                1363,
+                1402
+              ],
+              "value": "2027-02-18"
+            },
+            {
+              "extractor": "ex_explicit_v1",
+              "field": "ex_date",
+              "quote": "The ex-dividend date will be Feb. 18, 2027",
+              "span": [
+                1408,
+                1446
+              ],
+              "value": "2027-02-18"
+            },
+            {
+              "extractor": "publication_date_v2",
+              "field": "announcement_date",
+              "quote": "",
+              "span": [],
+              "value": "2026-12-02"
+            }
+          ],
+          "publication_date": "2026-12-02",
+          "sha256": "3c5a92402a15635cecfda173ed5580638c8a32b211555f371d9c544e5d03dde3",
+          "source_type": "ISSUER",
+          "status": "needs_event_review",
+          "url": "https://news.microsoft.com/source/2026/12/02/microsoft-announces-quarterly-dividend-30/"
+        }
+      ],
+      "evidence_log_sha256": "9cc31ed35c32cd8fabe5cff22af9b9421a136e474c14a174210f0d86124b30c8",
+      "review_leads": [],
+      "ticker": "MSFT"
+    }
+  ],
+  "source_access_sha256": "d72f5454de36944b779f9fdd29cdffde67c1347e811bae423373e41457a14113",
+  "summary": {
+    "attributed_release_leads": 0,
+    "batch_outcomes": {
+      "candidate_found": 1
+    },
+    "candidates": 1,
+    "case_states": {
+      "human_review_required": 1
+    },
+    "context_calls": 0,
+    "continuation": {
+      "ready": 1
+    },
+    "document_model_calls": 1,
+    "initial_candidates": 0,
+    "issuer_status": {
+      "examined": 1
+    },
+    "model_configuration": "ready",
+    "model_selected_actions": 0,
+    "navigation_and_read_actions": {
+      "navigate": 24,
+      "read": 3
+    },
+    "new_candidate_documents": 1,
+    "planner_calls": 0,
+    "planner_calls_cap": 2,
+    "real_model_calls": 1,
+    "research_actions": 27,
+    "research_policy": "agent",
+    "reserved_document_calls": 2,
+    "review_leads": 0,
+    "review_queue": {
+      "human_review": 2
+    },
+    "shared_model_usage": [
+      {
+        "calls": 1,
+        "state": "done",
+        "tokens": 347
+      }
+    ],
+    "tickers": 1,
+    "tickers_with_candidates": 1,
+    "wall_seconds": 123.69,
+    "work_slice": {
+      "elapsed_ms": 7953,
+      "jobs_completed": {
+        "discovery": 1,
+        "document": 1,
+        "model": 1
+      },
+      "parse_cache": {
+        "hits": 0,
+        "misses": 1
+      },
+      "stop_reason": "idle"
+    }
+  }
+}

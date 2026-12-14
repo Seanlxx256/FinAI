@@ -1,0 +1,157 @@
+{
+  "candidate_count": 0,
+  "end": "2026-08-06",
+  "mode": "monitor-capture",
+  "note": "Candidate coverage only. Review against source text and normalize stable event identities before official feed import.",
+  "securities": [
+    {
+      "attempt_counts": {
+        "HTTP_ERROR": 1,
+        "OK": 3
+      },
+      "attempts": [
+        {
+          "detail": "",
+          "document": {
+            "accession": "",
+            "content_quality": "ok",
+            "doc_id": "beeb512d83cfaa20",
+            "fetched_at": "2026-12-09T11:48:08+00:00",
+            "published": null,
+            "sha256": "f3ba05b57d087de0a32239dec683366d9daba751a233b5e14cca8d327e5fac1f"
+          },
+          "elapsed_ms": 1338,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 1,
+          "source_type": "REGULATOR",
+          "step": "sec_submissions",
+          "url": "https://data.sec.gov/submissions/CIK0000031462.json"
+        },
+        {
+          "detail": "",
+          "document": {
+            "accession": "",
+            "content_quality": "ok",
+            "doc_id": "e732df949a24cdac",
+            "fetched_at": "2026-12-09T11:48:11+00:00",
+            "published": null,
+            "render": "unavailable: no chrome binary",
+            "render_decision": "no_rendered_document",
+            "sha256": "0b68506266df31f0221e4d9f3eeca04840d20e78ed08e0c195905c0441a9ac1f"
+          },
+          "elapsed_ms": 2414,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 2,
+          "source_type": "ISSUER",
+          "step": "official_ir_home",
+          "url": "https://investor.ecolab.com/news/default.aspx"
+        },
+        {
+          "detail": "http 301 same-origin location https://investor.ecolab.com/overview/default.aspx",
+          "document": {},
+          "elapsed_ms": 9078,
+          "from_cache": false,
+          "http_status": 301,
+          "outcome": "HTTP_ERROR",
+          "route_version": "independent-us-discovery",
+          "seq": 3,
+          "source_type": "ISSUER",
+          "step": "official_ir_root",
+          "url": "https://investor.ecolab.com/"
+        },
+        {
+          "detail": "",
+          "document": {
+            "accession": "",
+            "content_quality": "ok",
+            "doc_id": "f627eec4ff11262b",
+            "fetched_at": "2026-12-09T11:48:33+00:00",
+            "published": null,
+            "render": "unavailable: no chrome binary",
+            "render_decision": "no_rendered_document",
+            "sha256": "4888cf8af6f96b1535188ec5fa804b0ddb2fba073852513f0ee6a00b12effd0f"
+          },
+          "elapsed_ms": 12886,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 4,
+          "source_type": "ISSUER",
+          "step": "official_ir_announcement",
+          "url": "https://investor.ecolab.com/stock-information/dividend-history/default.aspx"
+        }
+      ],
+      "candidate_checks": [
+        {
+          "doc_id": "f627eec4ff11262b",
+          "outcome": "rejected",
+          "reason": "no_distribution_candidate",
+          "sha256": "4888cf8af6f96b1535188ec5fa804b0ddb2fba073852513f0ee6a00b12effd0f",
+          "url": "https://investor.ecolab.com/stock-information/dividend-history/default.aspx"
+        }
+      ],
+      "candidates": [],
+      "documents_available": 1,
+      "ir": {
+        "archive_pages": [
+          {
+            "sha256": "0b68506266df31f0221e4d9f3eeca04840d20e78ed08e0c195905c0441a9ac1f",
+            "url": "https://investor.ecolab.com/news/default.aspx"
+          }
+        ],
+        "archive_stop": "no_next_link",
+        "background_pages": [
+          {
+            "sha256": "4888cf8af6f96b1535188ec5fa804b0ddb2fba073852513f0ee6a00b12effd0f",
+            "url": "https://investor.ecolab.com/stock-information/dividend-history/default.aspx"
+          }
+        ],
+        "budget_limited": false,
+        "candidate_links": 1,
+        "complete": false,
+        "dated_articles": [],
+        "links_attempted": 1,
+        "ranked_links": 2,
+        "same_host_links": 1,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "examined"
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "31462",
+        "complete": false,
+        "filings": [],
+        "filings_attempted": 0,
+        "identity_sha256": "f3ba05b57d087de0a32239dec683366d9daba751a233b5e14cca8d327e5fac1f",
+        "identity_source": "registered_cohort",
+        "matching_filings": 0,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2020-07-02",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 0,
+          "filing_indexes_read": 0,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "ticker": "ECL"
+    }
+  ],
+  "start": "2026-08-06"
+}

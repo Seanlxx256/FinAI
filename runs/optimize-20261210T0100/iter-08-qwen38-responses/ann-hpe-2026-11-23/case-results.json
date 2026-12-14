@@ -1,0 +1,272 @@
+[
+  {
+    "attributed_release_leads": [],
+    "case_id": "36839ea262092406f4d0afea52b17d8a8ae5d55bc34093a326cf5a33d126b3a4",
+    "documents": [
+      {
+        "context_assessment": null,
+        "document_review": {
+          "receipt_id": null,
+          "route": null,
+          "status": "not_required"
+        },
+        "issues": [
+          "terms_incomplete"
+        ],
+        "missing_terms": [
+          "currency"
+        ],
+        "model_events": [],
+        "publication_date": "2026-11-23",
+        "rule_events": [
+          {
+            "component": "regular",
+            "component_basis": "source_label",
+            "component_evidence": {
+              "quote": "regular cash dividend",
+              "source": {
+                "paragraph_id": "p1"
+              },
+              "span": [
+                3645,
+                3666
+              ],
+              "value": "regular"
+            },
+            "fields": {
+              "amount": {
+                "quote": "dividend of $0.17 per share",
+                "source": {
+                  "paragraph_id": "p1"
+                },
+                "span": [
+                  3658,
+                  3685
+                ],
+                "value": "0.17"
+              },
+              "pay_date": {
+                "quote": "payable on or about January 8, 2027",
+                "source": {
+                  "paragraph_id": "p1"
+                },
+                "span": [
+                  3717,
+                  3752
+                ],
+                "value": "2027-01-08"
+              },
+              "record_date": {
+                "quote": "stockholders of record as of the close of business on December 9, 2026",
+                "source": {
+                  "paragraph_id": "p1"
+                },
+                "span": [
+                  3757,
+                  3827
+                ],
+                "value": "2026-12-09"
+              }
+            },
+            "issues": [],
+            "source": {
+              "paragraph_id": "p1"
+            }
+          }
+        ],
+        "sha256": "07acf2597c5d0a6b1306f233c22dbe08a52a6c3a22c8718e6e3a4ce7c102f96b",
+        "url": "https://www.sec.gov/Archives/edgar/data/1645590/000164559026000097/ex-991x11232026x8k.htm"
+      },
+      {
+        "context_assessment": {
+          "cached": false,
+          "called": true,
+          "document_sha256": "5985b1ed8b42f2c8f57ab732168d3866ed4020644ff78a247ca2f2c77a96f98a",
+          "field_rejections": {
+            "amount": [
+              "amount_raw: amount is not explicitly per share in its own quote"
+            ],
+            "pay_date": [
+              "date_roles.pay_date: quote does not support this date role"
+            ],
+            "record_date": [
+              "date_roles.record_date: quote does not support this date role"
+            ]
+          },
+          "input_tokens": 648,
+          "kind": "current",
+          "model_id": "qwen3.8-max",
+          "output_tokens": 151,
+          "prompt_sha256": "198ca15c0df1e548eee5b4b57ba92125d7c7ef5c72a886cbe98d6ed3d9952d8f",
+          "proposed_terms": {},
+          "quote": "Common Stock Dividend HPE is also announcing a quarterly dividend of $0.17 common per share, the first in HPE's fiscal year 2027, payable on or about January 8, 2027, to stockholders of record as of the close of business on December 9, 2026.",
+          "rejected_terms": [
+            "amount",
+            "pay_date",
+            "record_date"
+          ],
+          "span": [
+            3548,
+            3789
+          ],
+          "status": "grounded_proposal",
+          "usage_event_id": "d0d8a13cf8e0494cbc76f8ddabc6fe4c"
+        },
+        "document_review": {
+          "receipt_id": "dc31518db2e8461cab057ced29917888",
+          "route": "no_rule_event",
+          "status": "completed"
+        },
+        "issues": [
+          "model_found_event_missing_from_rules",
+          "model_grounding_incomplete",
+          "no_grounded_rule_event"
+        ],
+        "model_events": [
+          {
+            "component": "regular",
+            "component_basis": "model_proposal",
+            "fields": {},
+            "issues": [
+              "event_fields_insufficient",
+              "unproven_or_unsupported_declaration"
+            ],
+            "source": {
+              "paragraph_id": "p1"
+            }
+          }
+        ],
+        "publication_date": "2026-11-23",
+        "rule_events": [],
+        "sha256": "5985b1ed8b42f2c8f57ab732168d3866ed4020644ff78a247ca2f2c77a96f98a",
+        "url": "https://www.sec.gov/Archives/edgar/data/1645590/000164559026000097/hpe-20261123.htm"
+      }
+    ],
+    "issues": [
+      {
+        "reason": "terms_incomplete",
+        "sha256": "07acf2597c5d0a6b1306f233c22dbe08a52a6c3a22c8718e6e3a4ce7c102f96b",
+        "url": "https://www.sec.gov/Archives/edgar/data/1645590/000164559026000097/ex-991x11232026x8k.htm"
+      },
+      {
+        "reason": "model_found_event_missing_from_rules",
+        "sha256": "5985b1ed8b42f2c8f57ab732168d3866ed4020644ff78a247ca2f2c77a96f98a",
+        "url": "https://www.sec.gov/Archives/edgar/data/1645590/000164559026000097/hpe-20261123.htm"
+      },
+      {
+        "reason": "model_grounding_incomplete",
+        "sha256": "5985b1ed8b42f2c8f57ab732168d3866ed4020644ff78a247ca2f2c77a96f98a",
+        "url": "https://www.sec.gov/Archives/edgar/data/1645590/000164559026000097/hpe-20261123.htm"
+      },
+      {
+        "reason": "no_grounded_rule_event",
+        "sha256": "5985b1ed8b42f2c8f57ab732168d3866ed4020644ff78a247ca2f2c77a96f98a",
+        "url": "https://www.sec.gov/Archives/edgar/data/1645590/000164559026000097/hpe-20261123.htm"
+      }
+    ],
+    "latest_known_candidate_publication": "2026-11-23",
+    "official_verdict": null,
+    "open_review_ids": [
+      "1beba30667b32ec4d9d2e0828464261851e98febbf6fc87ec09b94d91cdc0e3b",
+      "5cce0938ee73a0a3cb5d028561d3dec21bc72ec16ebd9090d766b69d3ef99580",
+      "90126598dd6434b399af88df16db3f06200c3c6f59fb89ebaf24b4da36a78658",
+      "e4617ff3b8fbe1359d61b9b26f725e39732be55a3b3124d0a6a614829ccc30c9"
+    ],
+    "research_audit_head": "73e7359f899622fdd2926321e2b9eaf3fa271f6c7a1fd4f6ef8c2e3f18fd0bfc",
+    "research_followup": {
+      "action": "find_corroborating_official_terms",
+      "component": "regular",
+      "component_unresolved": false,
+      "document": "07acf2597c5d0a6b1306f233c22dbe08a52a6c3a22c8718e6e3a4ce7c102f96b",
+      "event_key": "c377f80a1185c1805069756937e5b5b03026058686292178cc88a41fc71ef0ea",
+      "fields": {
+        "amount": "0.17",
+        "pay_date": "2027-01-08",
+        "record_date": "2026-12-09"
+      },
+      "missing": [
+        "currency"
+      ],
+      "published": "2026-11-23"
+    },
+    "revision": "107a06d29ef790be9be627c7f3fd746edbc201a61bab1834024d22ab4e419005",
+    "scope_complete": false,
+    "search_continuation": {
+      "blocked_hosts": [],
+      "frontier": [],
+      "state": "waiting_sources"
+    },
+    "search_stop": "no_new_permitted_leads",
+    "source_confirmation": {
+      "checks": [],
+      "unresolved_leads": [
+        {
+          "label": "",
+          "search_rank": 1,
+          "url": "https://finance.yahoo.com/markets/stocks/articles/tech-stock-just-raised-dividend-003003855.html"
+        },
+        {
+          "label": "",
+          "search_rank": 2,
+          "url": "https://www.dividendinvestor.com/dividend-news/20261123/hewlett-packard-enterprise-co-nyse-hpe-declared-a-dividend-of-$0.1700-per-share/"
+        },
+        {
+          "label": "",
+          "search_rank": 3,
+          "url": "https://www.hpe.com/us/en/newsroom/press-release/2026/11/hpe-reports-fiscal-2026-fourth-quarter-results.html"
+        },
+        {
+          "label": "",
+          "search_rank": 4,
+          "url": "https://www.kotakneo.com/news/global-markets/hpe-dividend-2026-hewlett-packard-enterprise-declares-0-17-dollar-cash-dividend-as-shares-fall-4-87-percent"
+        },
+        {
+          "label": "",
+          "search_rank": 5,
+          "url": "https://seekingalpha.com/article/4974738-dividend-announcements-november-21-27-2026"
+        },
+        {
+          "label": "",
+          "search_rank": 8,
+          "url": "https://www.streetinsider.com/Corporate+News/HPE+declares+%240.17+dividend%2C+adds+%245B+to+share+repurchase+plan/27388084.html"
+        },
+        {
+          "label": "",
+          "search_rank": 9,
+          "url": "https://kalkinemedia.com/us/news/announcements/hpe-expands-share-buyback-by-5-billion-and-announces-q1-fy2027-dividend"
+        },
+        {
+          "label": "",
+          "search_rank": 10,
+          "url": "https://www.tradingview.com/news/tradingview:169fe79f1039e:0-hewlett-packard-enterprise-declares-cash-dividend/"
+        },
+        {
+          "label": "",
+          "search_rank": 12,
+          "url": "https://finance.yahoo.com/news/hewlett-packard-enterprise-nyse-hpe-102910769.html"
+        },
+        {
+          "label": "",
+          "search_rank": 14,
+          "url": "https://www.dividenddata.co.uk/ex-dividend-date-search.py?searchTerm=HPE"
+        },
+        {
+          "label": "",
+          "search_rank": 17,
+          "url": "https://finance.yahoo.com/news/hewlett-packard-enterprise-cos-dividend-100930263.html"
+        },
+        {
+          "label": "",
+          "search_rank": 18,
+          "url": "https://au.investing.com/equities/hewlett-packard-enterprise-co-dividends"
+        }
+      ]
+    },
+    "state": "human_review_required",
+    "ticker": "HPE",
+    "window": [
+      "2026-11-23",
+      "2026-11-23"
+    ]
+  }
+]

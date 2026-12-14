@@ -1,0 +1,263 @@
+{
+  "acquisition_elapsed_ms": 80017,
+  "candidate_count": 1,
+  "end": "2026-10-30",
+  "mode": "monitor-capture",
+  "securities": [
+    {
+      "attempt_counts": {
+        "OK": 4,
+        "ROBOTS_DISALLOWED": 1
+      },
+      "attempts": [
+        {
+          "detail": "",
+          "document": {
+            "accession": "",
+            "content_quality": "ok",
+            "doc_id": "9b39a6376751eb7b",
+            "fetched_at": "2026-12-09T06:22:47+00:00",
+            "published": null,
+            "sha256": "ab82391464c4064d1bc5e655d5976cc5e0b9040ed64fa7d0c3759132fc951829"
+          },
+          "elapsed_ms": 3280,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 1,
+          "source_type": "REGULATOR",
+          "step": "sec_submissions",
+          "url": "https://data.sec.gov/submissions/CIK0001551152.json"
+        },
+        {
+          "detail": "",
+          "document": {
+            "accession": "",
+            "content_quality": "ok",
+            "doc_id": "d352817d5e9fce26",
+            "fetched_at": "2026-12-09T06:22:50+00:00",
+            "published": null,
+            "sha256": "d94b080569fd2585714706ac3039ed782849e9fb0e7af4c337449f741bb7be07"
+          },
+          "elapsed_ms": 3051,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 2,
+          "source_type": "REGULATOR",
+          "step": "sec_filing_index",
+          "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000033/index.json"
+        },
+        {
+          "detail": "",
+          "document": {
+            "accession": "0001551152-26-000033",
+            "content_quality": "ok",
+            "doc_id": "e10e3c63d3072893",
+            "fetched_at": "2026-12-09T06:22:53+00:00",
+            "published": "2026-10-30",
+            "sha256": "34e5256fb04759314b1916968a35c8ddc4b62afd69877ca411b1b44d38aa300f"
+          },
+          "elapsed_ms": 3242,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 3,
+          "source_type": "REGULATOR",
+          "step": "sec_exhibit_document",
+          "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000033/abbv-20260930xexhibit991.htm"
+        },
+        {
+          "detail": "",
+          "document": {
+            "accession": "0001551152-26-000033",
+            "content_quality": "ok",
+            "doc_id": "cdd35ae0e825664d",
+            "fetched_at": "2026-12-09T06:22:55+00:00",
+            "published": "2026-10-30",
+            "sha256": "65720ce9bf414bc63a663c0a7f574ea40886353d58702438ed54c2a1e5da9960"
+          },
+          "elapsed_ms": 1449,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 4,
+          "source_type": "REGULATOR",
+          "step": "sec_exhibit_document",
+          "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000033/abbv-20261030.htm"
+        },
+        {
+          "detail": "robots.txt unreachable; not assuming permission (RemoteDisconnected)",
+          "document": {},
+          "elapsed_ms": 49490,
+          "from_cache": false,
+          "http_status": null,
+          "outcome": "ROBOTS_DISALLOWED",
+          "route_version": "independent-us-discovery",
+          "seq": 5,
+          "source_type": "VENDOR",
+          "step": "search_publisher_archive",
+          "url": "https://www.nasdaq.com/market-activity/stocks/abbv/press-releases"
+        }
+      ],
+      "candidates": [
+        {
+          "accession": "0001551152-26-000033",
+          "competing_components": [],
+          "discovery_context": {
+            "cached": false,
+            "called": true,
+            "document_sha256": "34e5256fb04759314b1916968a35c8ddc4b62afd69877ca411b1b44d38aa300f",
+            "field_rejections": {},
+            "input_tokens": 882,
+            "kind": "current",
+            "model_id": "qwen4-max",
+            "output_tokens": 161,
+            "prompt_sha256": "d3416fb8f5a64f0aa479df05fbde16360dda1be890a4878d4efb4ffde20ac005",
+            "proposed_terms": {
+              "amount": {
+                "alignment": "model_field_quote",
+                "quote": "$1.82 per share",
+                "span": [
+                  20305,
+                  20320
+                ],
+                "value": "1.82"
+              },
+              "pay_date": {
+                "alignment": "model_field_quote",
+                "quote": "dividend payable on February 16, 2027",
+                "span": [
+                  20340,
+                  20377
+                ],
+                "value": "2027-02-16"
+              },
+              "record_date": {
+                "alignment": "model_field_quote",
+                "quote": "shareholders of record as of January 15, 2027",
+                "span": [
+                  20381,
+                  20426
+                ],
+                "value": "2027-01-15"
+              }
+            },
+            "quote": "AbbVie is announcing today that its board of directors declared an increase in the company's quarterly cash dividend from $1.73 per share to $1.82 per share beginning with the dividend payable on February 16, 2027 to shareholders of record as of January 15, 2027.",
+            "rejected_terms": [],
+            "span": [
+              20164,
+              20427
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "b17505fd18314fbc94196dd242b4c2cb"
+          },
+          "doc_id": "e10e3c63d3072893",
+          "event_flags": [
+            "MODEL_CRITIC_READ"
+          ],
+          "event_type_hint": "CASH_DISTRIBUTION",
+          "fetched_at": "2026-12-09T06:22:53+00:00",
+          "field_suggestions": [
+            {
+              "extractor": "model_critic_v1",
+              "field": "distribution_amount",
+              "quote": "$1.82 per share",
+              "span": [
+                20305,
+                20320
+              ],
+              "value": "1.82"
+            },
+            {
+              "extractor": "model_critic_v1",
+              "field": "record_date",
+              "quote": "shareholders of record as of January 15, 2027",
+              "span": [
+                20381,
+                20426
+              ],
+              "value": "2027-01-15"
+            },
+            {
+              "extractor": "model_critic_v1",
+              "field": "pay_date",
+              "quote": "dividend payable on February 16, 2027",
+              "span": [
+                20340,
+                20377
+              ],
+              "value": "2027-02-16"
+            },
+            {
+              "extractor": "publication_date_v2",
+              "field": "announcement_date",
+              "quote": "",
+              "span": [],
+              "value": "2026-10-30"
+            }
+          ],
+          "publication_date": "2026-10-30",
+          "sha256": "34e5256fb04759314b1916968a35c8ddc4b62afd69877ca411b1b44d38aa300f",
+          "source_type": "REGULATOR",
+          "status": "needs_event_review",
+          "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000033/abbv-20260930xexhibit991.htm"
+        }
+      ],
+      "error_type": "UnicodeEncodeError",
+      "ir": {
+        "status": "scope_unknown"
+      },
+      "research_agent": {
+        "actions": 2,
+        "actions_by_type": {
+          "navigate": 2
+        },
+        "added_candidates": 1,
+        "audit_head": "fbe5755a778bced9fa1218ef6ce973180903a6f404ef391e0042a1284d97fbda",
+        "authority": "research_only",
+        "case_id": "d1dbe59e63bd22d37cf391244de4a0d88d2a47d6dfcd872ee5da78118bfd902d",
+        "continuation": {
+          "blocked_hosts": [
+            "www.nasdaq.com"
+          ],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 0,
+        "model_selections": 0,
+        "planner_calls": 0,
+        "planner_reported_tokens": {},
+        "remaining_evidence_need": {
+          "action": "find_corroborating_official_terms",
+          "component": "unknown",
+          "component_unresolved": true,
+          "document": "34e5256fb04759314b1916968a35c8ddc4b62afd69877ca411b1b44d38aa300f",
+          "event_key": "2e255480a57e4775e7b45dc938ec6620485c231196abab8586b3b792e339bfc7",
+          "fields": {
+            "amount": "1.82",
+            "pay_date": "2027-02-16",
+            "record_date": "2027-01-15"
+          },
+          "missing": [
+            "currency"
+          ],
+          "published": "2026-10-30"
+        },
+        "rounds": 1,
+        "stop": "no_new_permitted_leads"
+      },
+      "review_leads": [],
+      "sec": {
+        "status": "discovery_failed"
+      },
+      "ticker": "ABBV"
+    }
+  ],
+  "start": "2026-10-30"
+}

@@ -1,0 +1,140 @@
+{
+  "candidate_queue_sha256": "9e8be8a8e6db014017636449ddaf5256164c24a993f1e1a6ac7af0962d1c4568",
+  "case_build_elapsed_ms": {
+    "ABBV": 89
+  },
+  "case_results_sha256": "2e70de0cd697b89057ff91011c8100738751118224011a14eeb076d0b89c2029",
+  "protocol_sha256": "346af01b9719f64d3bdb6337ae23b49b9596bd89592fa39ce3957c378e131a9f",
+  "research_sha256": "45e2ffe6db59b74a5b831c6a983a0ffad3e86d4c4dbb721fe0c9d9524a7cf7ae",
+  "review_queue_sha256": "168c39a4cf99b78f68c0f0bd1006b797092add58e6be6af60b4e795ebeaa08b2",
+  "rows": [
+    {
+      "candidates": [
+        {
+          "accession": "0001551152-26-000033",
+          "competing_components": [],
+          "doc_id": "e10e3c63d3072893",
+          "event_flags": [],
+          "event_type_hint": "CASH_DISTRIBUTION",
+          "fetched_at": "2026-12-09T06:36:53+00:00",
+          "field_suggestions": [
+            {
+              "extractor": "amount_per_share_v1",
+              "field": "distribution_amount",
+              "quote": "Company Declares Dividend Increase of 5.2 Percent AbbVie is announcing today that its board of directors declared an increase in the company's quarterly cash dividend from $1.73 per share to $1.82 per share beginning with the dividend payable on February 16, 2027 to shareholders of record as of January 15, 2027",
+              "span": [
+                20281,
+                20320
+              ],
+              "value": "1.82"
+            },
+            {
+              "extractor": "currency_symbol_derived_v1",
+              "field": "currency",
+              "quote": "Company Declares Dividend Increase of 5.2 Percent AbbVie is announcing today that its board of directors declared an increase in the company's quarterly cash dividend from $1.73 per share to $1.82 per share beginning with the dividend payable on February 16, 2027 to shareholders of record as of January 15, 2027",
+              "span": [
+                20281,
+                20320
+              ],
+              "value": "USD"
+            },
+            {
+              "extractor": "pay_payable_v1",
+              "field": "pay_date",
+              "quote": "Company Declares Dividend Increase of 5.2 Percent AbbVie is announcing today that its board of directors declared an increase in the company's quarterly cash dividend from $1.73 per share to $1.82 per share beginning with the dividend payable on February 16, 2027 to shareholders of record as of January 15, 2027",
+              "span": [
+                20349,
+                20377
+              ],
+              "value": "2027-02-16"
+            },
+            {
+              "extractor": "record_holders_v1",
+              "field": "record_date",
+              "quote": "Company Declares Dividend Increase of 5.2 Percent AbbVie is announcing today that its board of directors declared an increase in the company's quarterly cash dividend from $1.73 per share to $1.82 per share beginning with the dividend payable on February 16, 2027 to shareholders of record as of January 15, 2027",
+              "span": [
+                20381,
+                20426
+              ],
+              "value": "2027-01-15"
+            },
+            {
+              "extractor": "publication_date_v1",
+              "field": "announcement_date",
+              "quote": "",
+              "span": [],
+              "value": "2026-10-30"
+            }
+          ],
+          "publication_date": "2026-10-30",
+          "sha256": "34e5256fb04759314b1916968a35c8ddc4b62afd69877ca411b1b44d38aa300f",
+          "source_type": "REGULATOR",
+          "status": "needs_event_review",
+          "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000033/abbv-20260930xexhibit991.htm"
+        }
+      ],
+      "evidence_log_sha256": "25479dd0c34376443ea6102a3f09178d19dfd965c5ff5b8fb9a0d9caadc2b9da",
+      "review_leads": [],
+      "ticker": "ABBV"
+    }
+  ],
+  "source_access_sha256": "10d80840800b996360945facc7ee93a6eca75a2fd84fae634262e29f76b7c0f9",
+  "summary": {
+    "attributed_release_leads": 0,
+    "batch_outcomes": {
+      "candidate_found": 1
+    },
+    "candidates": 1,
+    "case_states": {
+      "human_review_required": 1
+    },
+    "context_calls": 0,
+    "continuation": {
+      "waiting_sources": 1
+    },
+    "document_model_calls": 1,
+    "initial_candidates": 1,
+    "issuer_status": {
+      "home_unavailable": 1
+    },
+    "model_configuration": "ready",
+    "model_selected_actions": 1,
+    "navigation_and_read_actions": {
+      "read": 4
+    },
+    "new_candidate_documents": 0,
+    "planner_calls": 1,
+    "planner_calls_cap": 2,
+    "real_model_calls": 2,
+    "research_actions": 4,
+    "research_policy": "agent",
+    "reserved_document_calls": 2,
+    "review_leads": 0,
+    "review_queue": {
+      "human_review": 2
+    },
+    "shared_model_usage": [
+      {
+        "calls": 2,
+        "state": "done",
+        "tokens": 2306
+      }
+    ],
+    "tickers": 1,
+    "tickers_with_candidates": 1,
+    "wall_seconds": 52.79,
+    "work_slice": {
+      "elapsed_ms": 3172,
+      "jobs_completed": {
+        "discovery": 1,
+        "document": 1,
+        "model": 1
+      },
+      "parse_cache": {
+        "hits": 0,
+        "misses": 1
+      },
+      "stop_reason": "idle"
+    }
+  }
+}

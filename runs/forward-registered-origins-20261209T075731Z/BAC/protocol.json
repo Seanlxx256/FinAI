@@ -1,0 +1,70 @@
+{
+  "acquisition": "fresh live official sources",
+  "expected_model": null,
+  "implementation_sha256": "5a1e59cfe0caf975bb6944c4e86494c4e15cdff909d3725747b9d81dc690e48c",
+  "isolation_sha256": "742e6e61e9ced89c15db83027cb56e174ec31f02f7661f2b40209612f6eae3bc",
+  "limits": {
+    "max_archive_pages": 1,
+    "max_docs": 2,
+    "max_filings": 3,
+    "max_ir_links": 3,
+    "max_ir_pages": 2
+  },
+  "live_model_id": null,
+  "model_calls_cap": 5,
+  "model_configuration": "disabled",
+  "model_token_cap": 24000,
+  "output_schema": {
+    "evidence": "each field quoted from the source with its span",
+    "family": "CASH_DIVIDEND",
+    "optional": [
+      "ex_date",
+      "board_approval_date",
+      "amount_basis",
+      "pre_split_amount_per_share",
+      "declaration_total_per_share",
+      "installment_count",
+      "installment_number"
+    ],
+    "required": [
+      "amount_per_share",
+      "announcement_date",
+      "record_date",
+      "payment_date"
+    ]
+  },
+  "planner_allocation": "cumulative_per_security",
+  "planner_calls_cap": 2,
+  "planner_tokens_cap": 12000,
+  "planning_trigger": "evidence",
+  "query": "window",
+  "registry_sha256": "05da1c1f5d96914e77fb86fb06ba5cab27cda5757d4bcd8fe2ae5b0bc412be6a",
+  "research_limits": {
+    "llm_planner": 0,
+    "max_actions": 12,
+    "max_plans": 2,
+    "max_seconds": 60,
+    "review_candidates": 0,
+    "step_critic": 0
+  },
+  "research_policy": "agent",
+  "research_rounds": 1,
+  "reserved_document_calls": 3,
+  "reserved_document_tokens": 12000,
+  "runner_sha256": "0bb06392f4d97a1c6b7865235a379906196f525a10ba23bbdbcc5054c8244b7b",
+  "search_index": "gdelt",
+  "source_registry": {
+    "BAC": [
+      70858,
+      "https://investor.bankofamerica.com/regulatory-and-other-filings/current-reports"
+    ]
+  },
+  "started": "2026-12-09T07:57:31.885581+00:00",
+  "tickers": [
+    "BAC"
+  ],
+  "window": [
+    "2026-10-21",
+    "2026-10-21"
+  ]
+}

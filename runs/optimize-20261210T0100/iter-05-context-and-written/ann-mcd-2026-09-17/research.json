@@ -1,0 +1,412 @@
+{
+  "audit": {
+    "entries": [
+      {
+        "action": "batch_initialized",
+        "actor": "rule",
+        "at": "2026-12-09T19:00:43.408510+00:00",
+        "config_sha256": "2cb0958d7f9abc229965aaee129e058de85fed4594ca7015f7b4d2bc7fca96b4",
+        "entry_hash": "fe8366f67a2803e64d5af6fe5ee89c49b2e8153f49e4b3cc26470c0d0b902873",
+        "manifest_seed_count": 1,
+        "network_allowed": true,
+        "previous_hash": "",
+        "real_model_allowed": true,
+        "seeds_sha256": "108c97ec6d078835c02e9b796db491fe852cb7687ad0f907b43741f953f0fd6f",
+        "seq": 1,
+        "universe": [
+          "MCD"
+        ],
+        "versions": [
+          "us-batch-6",
+          "content-parse-3",
+          "chunk-select-3",
+          "ai-reference-prompt-7",
+          "ai-reference-1"
+        ]
+      },
+      {
+        "action": "slice_started",
+        "actor": "scheduler",
+        "at": "2026-12-09T19:00:43.421397+00:00",
+        "entry_hash": "58642dc389a4378abca364e0f11a1278a15c3fb9c620819627da7841e427be44",
+        "max_jobs": 11,
+        "max_model_calls": 4,
+        "max_model_tokens": 12000,
+        "max_seconds": 300,
+        "previous_hash": "fe8366f67a2803e64d5af6fe5ee89c49b2e8153f49e4b3cc26470c0d0b902873",
+        "retry_snapshots": false,
+        "seq": 2
+      },
+      {
+        "action": "discovery_recorded",
+        "actor": "rule",
+        "at": "2026-12-09T19:00:43.428459+00:00",
+        "attempts": [
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "2a8f6f9e244a14ef",
+              "fetched_at": "2026-12-09T18:58:31+00:00",
+              "published": null,
+              "sha256": "886cdb7bfb3fc2a095e35e989df795c2651e00ea144470a5d1a99662985cf032"
+            },
+            "elapsed_ms": 898,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 1,
+            "source_type": "REGULATOR",
+            "step": "sec_submissions",
+            "url": "https://data.sec.gov/submissions/CIK0000063908.json"
+          },
+          {
+            "detail": "robots.txt returned 401/403; whole host off limits",
+            "document": {},
+            "elapsed_ms": 182,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 2,
+            "source_type": "ISSUER",
+            "step": "official_ir_home",
+            "url": "https://corporate.mcdonalds.com/corpmcd/investors.html"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "91770ae6e8820cc3",
+              "fetched_at": "2026-12-09T18:59:53+00:00",
+              "published": null,
+              "sha256": "8283b1ae5dfbc96cda9e1c195f11f13fb1660592bace0912f407831ffd7342c6"
+            },
+            "elapsed_ms": 1425,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 3,
+            "source_type": "EXCHANGE",
+            "step": "research_confirm_issuer_origin",
+            "url": "https://www.nyse.com/quote/XNYS:MCD"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "878c7b2d56a7858c",
+              "fetched_at": "2026-12-09T18:59:54+00:00",
+              "published": null,
+              "sha256": "f4d6491c98835d2a13b3afbe3425530252b4c678629f8aa8a660f1469f090e0e"
+            },
+            "elapsed_ms": 687,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 4,
+            "source_type": "REGULATOR",
+            "step": "research_confirm_issuer_origin_from_filing",
+            "url": "https://www.sec.gov/Archives/edgar/data/63908/000006390826000035/mcd-20251231.htm"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+            "document": {},
+            "elapsed_ms": 48403,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 5,
+            "source_type": "VENDOR",
+            "step": "search_publisher_archive",
+            "url": "https://www.nasdaq.com/market-activity/stocks/mcd/press-releases"
+          }
+        ],
+        "candidate_links": [],
+        "entry_hash": "5d2398df3684537a9bc73a5947b0143efd27522ff032d3695ffc8a4ca50e4613",
+        "previous_hash": "58642dc389a4378abca364e0f11a1278a15c3fb9c620819627da7841e427be44",
+        "rejected": [],
+        "seq": 3,
+        "summary": {
+          "attempt_counts": {
+            "OK": 3,
+            "ROBOTS_DISALLOWED": 2
+          },
+          "candidate_checks": [],
+          "candidate_links": 0,
+          "coverage_gaps": [
+            "ir_snapshot_or_budget_gap",
+            "source_attempt_incomplete"
+          ],
+          "discovery_outcome": "source_gap",
+          "documents_available": 0,
+          "ir": {
+            "archive_pages": [],
+            "archive_stop": "page_unavailable",
+            "complete": false,
+            "scope": "configured issuer archive and same-host articles",
+            "status": "home_unavailable",
+            "unavailable_page": "https://corporate.mcdonalds.com/corpmcd/investors.html",
+            "unavailable_reason": "robots: robots.txt returned 401/403; whole host off limits"
+          },
+          "origin": "manifest",
+          "rejected_links": 0,
+          "research_agent": {
+            "actions": 3,
+            "actions_by_type": {
+              "navigate": 1,
+              "read": 2
+            },
+            "added_candidates": 0,
+            "audit_head": "766d08ff17695ed82b3ffab19a2d94b0efed333ca1e55409346d7efe5c9dc3fb",
+            "authority": "research_only",
+            "case_id": "e7b5ecbb102647452c458d1ac3dad6b4e4c0e8745cc0dd9946599357f1c82124",
+            "continuation": {
+              "blocked_hosts": [
+                "corporate.mcdonalds.com",
+                "www.nasdaq.com"
+              ],
+              "frontier": [],
+              "state": "waiting_sources"
+            },
+            "coverage_complete": false,
+            "initial_candidates": 0,
+            "model_selections": 0,
+            "planner_calls": 0,
+            "planner_reported_tokens": {},
+            "remaining_evidence_need": null,
+            "rounds": 1,
+            "stop": "origin_confirmation_unresolved"
+          },
+          "review_leads": [],
+          "sec": {
+            "archive_page_gaps": [],
+            "archive_page_limit_reached": false,
+            "archive_pages_selected": 0,
+            "budget_limited": false,
+            "cik": "63908",
+            "complete": false,
+            "filings": [],
+            "filings_attempted": 0,
+            "identity_sha256": "886cdb7bfb3fc2a095e35e989df795c2651e00ea144470a5d1a99662985cf032",
+            "identity_source": "registered_cohort",
+            "matching_filings": 0,
+            "max_documents_per_filing": 2,
+            "older_index_not_examined": true,
+            "recent_list_oldest": "2017-02-08",
+            "retrieval": {
+              "document_access_failures": {},
+              "documents_read": 0,
+              "filing_indexes_read": 0,
+              "filing_indexes_unavailable": 0,
+              "unselected_filings": 0
+            },
+            "scope": "EDGAR recent current reports and selected exhibits",
+            "start_precedes_recent": false,
+            "status": "examined"
+          },
+          "source_confirmation": {
+            "checks": [
+              {
+                "confirmed_origins": {},
+                "outcome": "issuer_origin_unconfirmed",
+                "sha256": "8283b1ae5dfbc96cda9e1c195f11f13fb1660592bace0912f407831ffd7342c6",
+                "url": "https://www.nyse.com/quote/XNYS:MCD"
+              },
+              {
+                "confirmed_origins": {},
+                "outcome": "issuer_origin_unconfirmed",
+                "sha256": "f4d6491c98835d2a13b3afbe3425530252b4c678629f8aa8a660f1469f090e0e",
+                "url": "https://www.sec.gov/Archives/edgar/data/63908/000006390826000035/mcd-20251231.htm"
+              }
+            ],
+            "unresolved_leads": []
+          },
+          "ticker": "MCD"
+        },
+        "ticker": "MCD"
+      },
+      {
+        "action": "slice_stopped",
+        "actor": "scheduler",
+        "at": "2026-12-09T19:00:43.430865+00:00",
+        "elapsed_ms": 14,
+        "entry_hash": "59ee3a70dfeb45dcb22768cede347e26d587e0ddf0d04e7af9985239f167d1c6",
+        "jobs_completed": {
+          "discovery": 1
+        },
+        "parse_cache": {
+          "hits": 0,
+          "misses": 0
+        },
+        "previous_hash": "5d2398df3684537a9bc73a5947b0143efd27522ff032d3695ffc8a4ca50e4613",
+        "seq": 4,
+        "stop_reason": "idle"
+      }
+    ],
+    "head": "59ee3a70dfeb45dcb22768cede347e26d587e0ddf0d04e7af9985239f167d1c6",
+    "status": "verified"
+  },
+  "config": {
+    "caches": [
+      "E:\\work\\_UBS\\combined-ca\\runs\\optimize-20261210T0100\\iter-05-context-and-written\\ann-mcd-2026-09-17\\snapshots"
+    ],
+    "discovery_limits": {
+      "max_archive_pages": 4,
+      "max_docs": 3,
+      "max_filings": 10,
+      "max_ir_links": 5,
+      "max_ir_pages": 3
+    },
+    "end": "2026-09-17",
+    "implementation_sha256": "f273a73134ecd574871939135da4b5cca06af03ab6370e96b16061f26827f099",
+    "live_model_id": "qwen3.8-max",
+    "registry": {
+      "MCD": {
+        "ir_home": "https://corporate.mcdonalds.com/corpmcd/investors.html"
+      }
+    },
+    "simulate_model": false,
+    "start": "2026-09-17",
+    "versions": [
+      "us-batch-6",
+      "content-parse-3",
+      "chunk-select-3",
+      "ai-reference-prompt-7",
+      "ai-reference-1"
+    ]
+  },
+  "coverage": [
+    {
+      "attempt_counts": {
+        "OK": 3,
+        "ROBOTS_DISALLOWED": 2
+      },
+      "candidate_checks": [],
+      "candidate_links": 0,
+      "coverage_gaps": [
+        "ir_snapshot_or_budget_gap",
+        "source_attempt_incomplete"
+      ],
+      "discovery_outcome": "source_gap",
+      "documents_available": 0,
+      "elapsed_ms": 0,
+      "ir": {
+        "archive_pages": [],
+        "archive_stop": "page_unavailable",
+        "complete": false,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "home_unavailable",
+        "unavailable_page": "https://corporate.mcdonalds.com/corpmcd/investors.html",
+        "unavailable_reason": "robots: robots.txt returned 401/403; whole host off limits"
+      },
+      "origin": "manifest",
+      "rejected_links": 0,
+      "research_agent": {
+        "actions": 3,
+        "actions_by_type": {
+          "navigate": 1,
+          "read": 2
+        },
+        "added_candidates": 0,
+        "audit_head": "766d08ff17695ed82b3ffab19a2d94b0efed333ca1e55409346d7efe5c9dc3fb",
+        "authority": "research_only",
+        "case_id": "e7b5ecbb102647452c458d1ac3dad6b4e4c0e8745cc0dd9946599357f1c82124",
+        "continuation": {
+          "blocked_hosts": [
+            "corporate.mcdonalds.com",
+            "www.nasdaq.com"
+          ],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 0,
+        "model_selections": 0,
+        "planner_calls": 0,
+        "planner_reported_tokens": {},
+        "remaining_evidence_need": null,
+        "rounds": 1,
+        "stop": "origin_confirmation_unresolved"
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "63908",
+        "complete": false,
+        "filings": [],
+        "filings_attempted": 0,
+        "identity_sha256": "886cdb7bfb3fc2a095e35e989df795c2651e00ea144470a5d1a99662985cf032",
+        "identity_source": "registered_cohort",
+        "matching_filings": 0,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2017-02-08",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 0,
+          "filing_indexes_read": 0,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "source_confirmation": {
+        "checks": [
+          {
+            "confirmed_origins": {},
+            "outcome": "issuer_origin_unconfirmed",
+            "sha256": "8283b1ae5dfbc96cda9e1c195f11f13fb1660592bace0912f407831ffd7342c6",
+            "url": "https://www.nyse.com/quote/XNYS:MCD"
+          },
+          {
+            "confirmed_origins": {},
+            "outcome": "issuer_origin_unconfirmed",
+            "sha256": "f4d6491c98835d2a13b3afbe3425530252b4c678629f8aa8a660f1469f090e0e",
+            "url": "https://www.sec.gov/Archives/edgar/data/63908/000006390826000035/mcd-20251231.htm"
+          }
+        ],
+        "unresolved_leads": []
+      },
+      "ticker": "MCD"
+    }
+  ],
+  "documents": [],
+  "mode": "pinned_sources_live_model",
+  "model": [],
+  "real_model_calls": 0,
+  "summary": {
+    "discovery_outcomes": {
+      "source_gap": 1
+    },
+    "document_jobs": {},
+    "model_budget": {
+      "reserved_or_spent_calls": 0,
+      "reserved_or_spent_tokens": 0,
+      "total_calls": 4,
+      "total_tokens": 12000
+    },
+    "model_jobs": {},
+    "model_routes": {},
+    "occurrences": 0,
+    "reported_usage": {},
+    "sec_status": {
+      "examined": 1
+    },
+    "securities": 1,
+    "simulated_usage": {},
+    "uncertain_model_jobs": 0
+  }
+}

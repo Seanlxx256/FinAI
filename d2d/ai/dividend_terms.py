@@ -29,6 +29,11 @@ _PER_SHARE = r"per\s+(?:(?:common|ordinary|preferred)\s+)?share\b"
 _NUMBER = r"(?:\d*\.\d+|\d+(?:\.\d+)?)"
 _CURRENCY = r"US\$|USD|C\$|CAD|EUR|€|\$"
 _RATE = re.compile(rf"{_NUMBER}(?:\s*\))?\s*{_PER_SHARE}", re.I)
+# "cash dividend for the fourth quarter of 2026 of $1.34 per share"
+_PERIOD_RATE = re.compile(
+    rf"\bdividends?\s+for\s+the\s+(?:first|second|third|fourth|fiscal|full[- ]year)\s+"
+    rf"(?:quarter|year|period)\s+of\s+\d{{4}}\s+of\s+"
+    rf"(?P<cur>{_CURRENCY})?\s*(?P<amt>{_NUMBER})\s+{_PER_SHARE}", re.I)
 # A percentage is a change in the dividend, not the payable per-share rate.
 RAISED_RATE = re.compile(
     r"\b(?:raised|increased)\s+its\s+(?:(?:quarterly|monthly|annual|ordinary|regular|cash)\s+){0,4}"
@@ -76,7 +81,7 @@ def board_increase_terms(text):
     return None
 _DUAL_RATE = re.compile(
     r"\bdividends?\s+(?:of\s+|in\s+the\s+amount\s+of\s+)?"
-    r"(?P<words>[a-z]+(?:[ -][a-z]+){0,12})\s*"
+    r"(?P<words>[a-z0-9]+(?:[ -][a-z0-9]+){0,12})\s*"
     rf"\(\s*(?P<cur>{_CURRENCY})\s*(?P<amt>{_NUMBER})\s*\)\s*{_PER_SHARE}", re.I)
 _DENOMINATED_RATE = re.compile(
     rf"\bdividends?\s+(?:of\s+)?\$?\s*(?P<amt>{_NUMBER})\s+"
@@ -98,11 +103,23 @@ def _small_number(words):
 
 
 def _written_dollars(words):
-    match = re.fullmatch(r"(?:(?P<d>[a-z -]+?)\s+dollars?(?:\s+and\s+|$))?(?:(?P<c>[a-z -]+?)\s+cents?)?", words)
+    # Real declarations mix words and digits: "one dollar and 25 cents
+    # ($1.25) per share". Accept either representation, but still require the
+    # written form and the parenthesised number to agree in scan_rates().
+    match = re.fullmatch(
+        r"(?:(?P<d>[a-z0-9 -]+?)\s+dollars?(?:\s+and\s+|$))?"
+        r"(?:(?P<c>[a-z0-9 -]+?)\s+cents?)?", words)
     if not match or not any(match.groupdict().values()):
         return None
-    dollars = _small_number(match["d"]) if match["d"] else 0
-    cents = _small_number(match["c"]) if match["c"] else 0
+    def number(part):
+        if not part:
+            return 0
+        part = part.strip()
+        if part.isdigit():
+            return int(part)
+        return _small_number(part)
+    dollars = number(match["d"])
+    cents = number(match["c"])
     if dollars is None or cents is None:
         return None
     return Decimal(dollars) + Decimal(cents) / 100
@@ -111,7 +128,7 @@ def _written_dollars(words):
 def scan_rates(text):
     """Identify new and prior rates without removing any original text."""
     rates = {(m.start(), m.end()): m
-             for pattern in (AMOUNT_RX, INCREASE_RX, STOCK_QUALIFIED_RX, _DUAL_RATE, RAISED_RATE,
+             for pattern in (AMOUNT_RX, _PERIOD_RATE, INCREASE_RX, STOCK_QUALIFIED_RX, _DUAL_RATE, RAISED_RATE,
                              _DENOMINATED_RATE, PREPOSED_DIVIDEND_AMOUNT_RX)
              for m in pattern.finditer(text)}
     old_spans = []

@@ -1,0 +1,220 @@
+[
+  {
+    "attributed_release_leads": [],
+    "case_id": "82e6f4a181474c294f60438a9940f1023890b5c38caca5d3bf34e36fa8e48e0b",
+    "documents": [
+      {
+        "context_assessment": {
+          "cached": false,
+          "called": true,
+          "document_sha256": "66cd9f54d20126da532e747bb782e5d7649b110ea34fb516f52ee3beed4db200",
+          "field_rejections": {
+            "pay_date": [
+              "date_roles.pay_date: quote does not support this date role"
+            ],
+            "record_date": [
+              "date_roles.record_date: quote does not support this date role"
+            ]
+          },
+          "input_tokens": 527,
+          "kind": "current",
+          "model_id": "qwen3.8-max",
+          "output_tokens": 141,
+          "prompt_sha256": "919b22405ce07a1c772291fb7f77714632560abd45c7d3ac4990e3ee71c3c41c",
+          "proposed_terms": {
+            "amount": {
+              "alignment": "model_field_quote",
+              "quote": "$0.50 per share",
+              "span": [
+                675,
+                690
+              ],
+              "value": "0.50"
+            }
+          },
+          "quote": "Wells Fargo & Company (NYSE: WFC) today announced its board of directors approved a quarterly common stock dividend of $0.50 per share, payable Dec. 1, 2026, to stockholders of record on Nov. 6, 2026.",
+          "rejected_terms": [
+            "pay_date",
+            "record_date"
+          ],
+          "span": [
+            556,
+            756
+          ],
+          "status": "grounded_proposal",
+          "usage_event_id": "24f6cbdeb9ad478bb99f0ecdcb84f7b7"
+        },
+        "document_review": {
+          "receipt_id": null,
+          "route": null,
+          "status": "not_required"
+        },
+        "issues": [
+          "model_found_event_missing_from_rules",
+          "model_grounding_incomplete",
+          "no_grounded_rule_event"
+        ],
+        "model_events": [
+          {
+            "component": "regular",
+            "fields": {
+              "amount": {
+                "quote": "$0.50 per share",
+                "source": {
+                  "paragraph_id": "context_proposal"
+                },
+                "span": [
+                  675,
+                  690
+                ],
+                "value": "0.50"
+              },
+              "pay_date": {
+                "quote": "payable Dec. 1, 2026",
+                "source": {
+                  "paragraph_id": "context_quote_date"
+                },
+                "span": [
+                  692,
+                  712
+                ],
+                "value": "2026-12-01"
+              },
+              "record_date": {
+                "quote": "stockholders of record on Nov. 6, 2026",
+                "source": {
+                  "paragraph_id": "context_quote_date"
+                },
+                "span": [
+                  717,
+                  755
+                ],
+                "value": "2026-11-06"
+              }
+            },
+            "issues": [],
+            "source": {
+              "paragraph_id": "context_proposal"
+            }
+          }
+        ],
+        "publication_date": "2026-10-27",
+        "rule_events": [],
+        "sha256": "66cd9f54d20126da532e747bb782e5d7649b110ea34fb516f52ee3beed4db200",
+        "url": "https://newsroom.wf.com/news-releases/news-details/2026/Wells-Fargo--Company-Announces-Common-Stock-Dividend-0b1bbf11b/default.aspx"
+      }
+    ],
+    "issues": [
+      {
+        "reason": "model_found_event_missing_from_rules",
+        "sha256": "66cd9f54d20126da532e747bb782e5d7649b110ea34fb516f52ee3beed4db200",
+        "url": "https://newsroom.wf.com/news-releases/news-details/2026/Wells-Fargo--Company-Announces-Common-Stock-Dividend-0b1bbf11b/default.aspx"
+      },
+      {
+        "reason": "model_grounding_incomplete",
+        "sha256": "66cd9f54d20126da532e747bb782e5d7649b110ea34fb516f52ee3beed4db200",
+        "url": "https://newsroom.wf.com/news-releases/news-details/2026/Wells-Fargo--Company-Announces-Common-Stock-Dividend-0b1bbf11b/default.aspx"
+      },
+      {
+        "reason": "no_grounded_rule_event",
+        "sha256": "66cd9f54d20126da532e747bb782e5d7649b110ea34fb516f52ee3beed4db200",
+        "url": "https://newsroom.wf.com/news-releases/news-details/2026/Wells-Fargo--Company-Announces-Common-Stock-Dividend-0b1bbf11b/default.aspx"
+      }
+    ],
+    "latest_known_candidate_publication": "2026-10-27",
+    "official_verdict": null,
+    "open_review_ids": [
+      "47a799940d6beda5eebf96c03f8bc48f6f37571fa418928679c36591aa6fed6c",
+      "5a836aa9575cec1435da853324085ebd61ca83c2b5faf0bf561be7561a885d60",
+      "da7a9e87c73bd92694d55415a03d4c7b8b512eb83d5a4cd73f72c7ee69929c49"
+    ],
+    "research_audit_head": "246ca7d626c8bba8082a8f762ccb37c08b430bae63a576a76689078b6562b9da",
+    "research_followup": {
+      "action": "find_corroborating_official_terms",
+      "document": "66cd9f54d20126da532e747bb782e5d7649b110ea34fb516f52ee3beed4db200",
+      "missing": [
+        "currency"
+      ],
+      "published": "2026-10-27"
+    },
+    "revision": "5ced8b303cdbdb37184bc7115737ba49281d88b0eb5bab67903f06ad6b08e263",
+    "scope_complete": false,
+    "search_continuation": {
+      "blocked_hosts": [],
+      "frontier": [],
+      "state": "waiting_sources"
+    },
+    "search_stop": "no_new_permitted_leads",
+    "source_confirmation": {
+      "checks": [],
+      "unresolved_leads": [
+        {
+          "label": "",
+          "search_rank": 2,
+          "url": "https://www.marketscreener.com/news/wells-fargo-company-announces-common-stock-dividend-ce785cdddf89f723"
+        },
+        {
+          "label": "",
+          "search_rank": 3,
+          "url": "https://natlawreview.com/press-releases/wells-fargo-company-declares-cash-dividends-preferred-stock"
+        },
+        {
+          "label": "",
+          "search_rank": 4,
+          "url": "https://www.streetinsider.com/Dividends/Wells+Fargo+%28WFC%29+Declares+%240.45+Quarterly+Dividend%3B+2.1%25+Yield/25512285.html"
+        },
+        {
+          "label": "",
+          "search_rank": 5,
+          "url": "https://www.businesswire.com/news/home/20251114835874/en/Wells-Fargo-Company-Declares-Cash-Dividends-on-Preferred-Stock"
+        },
+        {
+          "label": "",
+          "search_rank": 6,
+          "url": "https://www.theglobeandmail.com/investing/markets/stocks/WFC/pressreleases/35736558/wells-fargo-company-announces-common-stock-dividend/"
+        },
+        {
+          "label": "",
+          "search_rank": 7,
+          "url": "https://www.marketscreener.com/news/wells-fargo-company-announces-quarterly-common-stock-dividend-payable-december-1-2026-ce785cdddf81f027"
+        },
+        {
+          "label": "",
+          "search_rank": 8,
+          "url": "https://www.vermoegenszentrum.ch/en/stock-exchange-and-markets/news/wells-fargo-announces-dividend-rusd-04726990610-unit"
+        },
+        {
+          "label": "",
+          "search_rank": 9,
+          "url": "https://www.stocktitan.net/news/WFC/wells-fargo-company-announces-common-stock-m13jbhbusees.html"
+        },
+        {
+          "label": "",
+          "search_rank": 11,
+          "url": "https://www.businesswire.com/news/home/20261027838283/en/Wells-Fargo-Company-Announces-Common-Stock-Dividend"
+        },
+        {
+          "label": "",
+          "search_rank": 12,
+          "url": "https://www.nasdaq.com/press-release/wells-fargo-company-announces-common-stock-dividend-2026-10-27"
+        },
+        {
+          "label": "",
+          "search_rank": 13,
+          "url": "https://www.dividendinvestor.com/dividend-news/20261027/wells-fargo--co-new-nyse-wfc-declared-a-dividend-of-$0.5000-per-share/"
+        },
+        {
+          "label": "",
+          "search_rank": 14,
+          "url": "https://www.morningstar.com/news/business-wire/20261027838283/wells-fargo-company-announces-common-stock-dividend"
+        }
+      ]
+    },
+    "state": "human_review_required",
+    "ticker": "WFC",
+    "window": [
+      "2026-10-27",
+      "2026-10-27"
+    ]
+  }
+]

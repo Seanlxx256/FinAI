@@ -1,0 +1,995 @@
+{
+  "audit": {
+    "entries": [
+      {
+        "action": "batch_initialized",
+        "actor": "rule",
+        "at": "2026-12-11T04:12:59.487909+00:00",
+        "config_sha256": "7cb2a8c0bd1bc2d5b0be68cfc60bd179f8c2536f578e7d1ec0cc450076fdf4dd",
+        "entry_hash": "b9a2c801fccc8faf80c96c2a27d860f4cc800d40a4a757dc4de7e5d9cdda26ba",
+        "manifest_seed_count": 1,
+        "network_allowed": true,
+        "previous_hash": "",
+        "real_model_allowed": true,
+        "seeds_sha256": "a4c046f995a098db05fd342a95d3d275219396dcacc93b4ba8dae7f19ce2722f",
+        "seq": 1,
+        "universe": [
+          "SCHW"
+        ],
+        "versions": [
+          "us-batch-6",
+          "content-parse-3",
+          "chunk-select-3",
+          "ai-reference-prompt-7",
+          "ai-reference-1"
+        ]
+      },
+      {
+        "action": "slice_started",
+        "actor": "scheduler",
+        "at": "2026-12-11T04:12:59.498150+00:00",
+        "entry_hash": "41e9ac000d556272acb1eb16041275b865be2f0b0bce4f32d0109823a51113c9",
+        "max_jobs": 13,
+        "max_model_calls": 6,
+        "max_model_tokens": 40000,
+        "max_seconds": 300,
+        "previous_hash": "b9a2c801fccc8faf80c96c2a27d860f4cc800d40a4a757dc4de7e5d9cdda26ba",
+        "retry_snapshots": false,
+        "seq": 2
+      },
+      {
+        "action": "discovery_recorded",
+        "actor": "rule",
+        "at": "2026-12-11T04:12:59.507520+00:00",
+        "attempts": [
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "61b329502b84d07e",
+              "fetched_at": "2026-12-11T04:09:28+00:00",
+              "published": null,
+              "sha256": "990b6b3c23eb44139c5200fbe739044ed2d77ac025d9b71d99146dc8ce2e97d0"
+            },
+            "elapsed_ms": 3070,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 1,
+            "source_type": "REGULATOR",
+            "step": "sec_submissions",
+            "url": "https://data.sec.gov/submissions/CIK0000316709.json"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "dc7deb9db418c5c5",
+              "fetched_at": "2026-12-11T04:09:30+00:00",
+              "published": null,
+              "sha256": "84e825b73a584609a11ad1aaec0073463292184b55e8a97b1d87e2405a69ebb4"
+            },
+            "elapsed_ms": 2125,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 2,
+            "source_type": "ISSUER",
+            "step": "official_ir_home",
+            "url": "https://pressroom.aboutschwab.com/newsroom/default.aspx"
+          },
+          {
+            "detail": "http 301 same-origin location https://pressroom.aboutschwab.com/newsroom/default.aspx",
+            "document": {},
+            "elapsed_ms": 9540,
+            "from_cache": false,
+            "http_status": 301,
+            "outcome": "HTTP_ERROR",
+            "route_version": "independent-us-discovery",
+            "seq": 3,
+            "source_type": "ISSUER",
+            "step": "official_ir_archive_page",
+            "url": "https://pressroom.aboutschwab.com/default.aspx"
+          },
+          {
+            "detail": "http 301 same-origin location https://pressroom.aboutschwab.com/newsroom/default.aspx",
+            "document": {},
+            "elapsed_ms": 10394,
+            "from_cache": false,
+            "http_status": 301,
+            "outcome": "HTTP_ERROR",
+            "route_version": "independent-us-discovery",
+            "seq": 4,
+            "source_type": "ISSUER",
+            "step": "official_ir_root",
+            "url": "https://pressroom.aboutschwab.com/"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "cf06cf44d505e2e9",
+              "fetched_at": "2026-12-11T04:10:00+00:00",
+              "published": null,
+              "sha256": "107110a52bc4a1e37de345dba4df814ec2557bf908c4e2ace1bb95e51bf47206"
+            },
+            "elapsed_ms": 9951,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 5,
+            "source_type": "ISSUER",
+            "step": "official_ir_announcement",
+            "url": "https://pressroom.aboutschwab.com/media-assets/brand-assets/default.aspx"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "629a55cbfb99f33f",
+              "fetched_at": "2026-12-11T04:10:10+00:00",
+              "published": null,
+              "sha256": "513f7a41c672e4b4d94c05d33c0e457f2b16fb2404a17fafe9bf121cbc7ad81e"
+            },
+            "elapsed_ms": 10018,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 6,
+            "source_type": "ISSUER",
+            "step": "official_ir_announcement",
+            "url": "https://pressroom.aboutschwab.com/media-assets/charles-schwab-challenge/default.aspx"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "f167f327bd4f2df5",
+              "fetched_at": "2026-12-11T04:10:21+00:00",
+              "published": null,
+              "sha256": "8b89e3d5efb2166c6b76991cd24c18faad90f8699c867cdea471ea5f4d9aa0f9"
+            },
+            "elapsed_ms": 10427,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 7,
+            "source_type": "ISSUER",
+            "step": "official_ir_announcement",
+            "url": "https://pressroom.aboutschwab.com/media-assets/default.aspx"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (http_301)",
+            "document": {},
+            "elapsed_ms": 1832,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 8,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://aboutschwab.com/"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (tls_SSLEOFError)",
+            "document": {},
+            "elapsed_ms": 5802,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 9,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://investor.aboutschwab.com/"
+          },
+          {
+            "detail": "robots.txt returned 401/403; whole host off limits",
+            "document": {},
+            "elapsed_ms": 737,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 10,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://investor.schwab.com/"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (tls_SSLEOFError)",
+            "document": {},
+            "elapsed_ms": 5638,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 11,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://investor.schwabcharles.com/"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (tls_SSLEOFError)",
+            "document": {},
+            "elapsed_ms": 4711,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 12,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://ir.aboutschwab.com/"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (tls_SSLEOFError)",
+            "document": {},
+            "elapsed_ms": 6102,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 13,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://ir.schwab.com/"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (tls_SSLEOFError)",
+            "document": {},
+            "elapsed_ms": 5276,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 14,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://ir.schwabcharles.com/"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (http_301)",
+            "document": {},
+            "elapsed_ms": 694,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 15,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://schwab.com/"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (tls_SSLEOFError)",
+            "document": {},
+            "elapsed_ms": 4599,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 16,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://schwabcharles.com/"
+          },
+          {
+            "detail": "robots.txt returned 401/403; whole host off limits",
+            "document": {},
+            "elapsed_ms": 700,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 17,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://www.aboutschwab.com/"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "c2cd059e2e09d84d",
+              "fetched_at": "2026-12-11T04:11:06+00:00",
+              "published": null,
+              "sha256": "09510bfb1491360db3ad332274abaef16ff30597e6b657ca6672180b0a78229f"
+            },
+            "elapsed_ms": 1752,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 18,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://www.schwab.com/"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (tls_SSLEOFError)",
+            "document": {},
+            "elapsed_ms": 4356,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 19,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://www.schwabcharles.com/"
+          },
+          {
+            "detail": "not found",
+            "document": {},
+            "elapsed_ms": 3300,
+            "from_cache": false,
+            "http_status": 404,
+            "outcome": "NOT_FOUND",
+            "route_version": "independent-us-discovery",
+            "seq": 20,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://schwab.mediaroom.com/index.php?s=2429"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "05765583398c52b4",
+              "fetched_at": "2026-12-11T04:11:58+00:00",
+              "published": "2026-10-22",
+              "sha256": "23dbebfb9a8973adce89bd172805c6ba9f705cb0fab302abf70b257650cbe04c"
+            },
+            "elapsed_ms": 3662,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 21,
+            "source_type": "ISSUER",
+            "step": "research_read_release",
+            "url": "https://pressroom.aboutschwab.com/news-details/2026/Schwab-Declares-Quarterly-Common-Stock-Dividend-and-Declares-Preferred-Stock-Dividends-17329222a/default.aspx"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+            "document": {},
+            "elapsed_ms": 49561,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 22,
+            "source_type": "VENDOR",
+            "step": "search_publisher_archive",
+            "url": "https://www.nasdaq.com/market-activity/stocks/schw/press-releases"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "07413e648649e600",
+              "fetched_at": "2026-12-11T04:12:49+00:00",
+              "published": null,
+              "sha256": "90a66b5572dd4712bbb9219b864594d24ba35c41682719c4c31a9059892bf514"
+            },
+            "elapsed_ms": 1498,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 23,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://pressroom.aboutschwab.com/media-contacts/default.aspx"
+          },
+          {
+            "detail": "not found",
+            "document": {},
+            "elapsed_ms": 9303,
+            "from_cache": false,
+            "http_status": 404,
+            "outcome": "NOT_FOUND",
+            "route_version": "independent-us-discovery",
+            "seq": 24,
+            "source_type": "ISSUER",
+            "step": "research_search_sitemap",
+            "url": "https://pressroom.aboutschwab.com/sitemap.xml"
+          }
+        ],
+        "candidate_links": [
+          {
+            "digest": "23dbebfb9a8973adce89bd172805c6ba9f705cb0fab302abf70b257650cbe04c",
+            "new_occurrence": true,
+            "url": "https://pressroom.aboutschwab.com/news-details/2026/Schwab-Declares-Quarterly-Common-Stock-Dividend-and-Declares-Preferred-Stock-Dividends-17329222a/default.aspx"
+          }
+        ],
+        "entry_hash": "47848ca6e2c1f02be440e890c0f3e38a7971d84985c48934a9daff3097f70a53",
+        "previous_hash": "41e9ac000d556272acb1eb16041275b865be2f0b0bce4f32d0109823a51113c9",
+        "rejected": [],
+        "seq": 3,
+        "summary": {
+          "attempt_counts": {
+            "HTTP_ERROR": 2,
+            "NOT_FOUND": 2,
+            "OK": 8,
+            "ROBOTS_DISALLOWED": 12
+          },
+          "candidate_checks": [
+            {
+              "doc_id": "cf06cf44d505e2e9",
+              "outcome": "rejected",
+              "reason": "no_distribution_candidate",
+              "sha256": "107110a52bc4a1e37de345dba4df814ec2557bf908c4e2ace1bb95e51bf47206",
+              "url": "https://pressroom.aboutschwab.com/media-assets/brand-assets/default.aspx"
+            },
+            {
+              "doc_id": "629a55cbfb99f33f",
+              "outcome": "rejected",
+              "reason": "no_distribution_candidate",
+              "sha256": "513f7a41c672e4b4d94c05d33c0e457f2b16fb2404a17fafe9bf121cbc7ad81e",
+              "url": "https://pressroom.aboutschwab.com/media-assets/charles-schwab-challenge/default.aspx"
+            },
+            {
+              "doc_id": "f167f327bd4f2df5",
+              "outcome": "rejected",
+              "reason": "no_distribution_candidate",
+              "sha256": "8b89e3d5efb2166c6b76991cd24c18faad90f8699c867cdea471ea5f4d9aa0f9",
+              "url": "https://pressroom.aboutschwab.com/media-assets/default.aspx"
+            }
+          ],
+          "candidate_links": 1,
+          "coverage_gaps": [
+            "ir_snapshot_or_budget_gap",
+            "source_attempt_incomplete"
+          ],
+          "discovery_outcome": "candidate_found",
+          "documents_available": 3,
+          "ir": {
+            "archive_pages": [
+              {
+                "sha256": "84e825b73a584609a11ad1aaec0073463292184b55e8a97b1d87e2405a69ebb4",
+                "url": "https://pressroom.aboutschwab.com/newsroom/default.aspx"
+              }
+            ],
+            "archive_stop": "page_unavailable",
+            "budget_limited": true,
+            "candidate_links": 8,
+            "cdx_urls": [],
+            "complete": false,
+            "dated_articles": [],
+            "links_attempted": 3,
+            "ranked_links": 10,
+            "same_host_links": 8,
+            "scope": "configured issuer archive and same-host articles",
+            "status": "examined",
+            "unavailable_page": "https://pressroom.aboutschwab.com/default.aspx",
+            "unavailable_reason": "http 301 same-origin location https://pressroom.aboutschwab.com/newsroom/default.aspx"
+          },
+          "origin": "manifest",
+          "rejected_links": 0,
+          "research_agent": {
+            "actions": 33,
+            "actions_by_type": {
+              "navigate": 30,
+              "read": 3
+            },
+            "added_candidates": 1,
+            "audit_head": "ff29c45957c43bc15bfed3aa0ca5f3f04022f6174c58a87cbb44fa44246745d8",
+            "authority": "research_only",
+            "case_id": "c5b5cfcdee50f2db8c8776d683c36f3e9ce529c96ff76291ed5fe0302f3a7f04",
+            "continuation": {
+              "blocked_hosts": [
+                "aboutschwab.com",
+                "investor.aboutschwab.com",
+                "investor.schwab.com",
+                "investor.schwabcharles.com",
+                "ir.aboutschwab.com",
+                "ir.schwab.com",
+                "ir.schwabcharles.com",
+                "schwab.com",
+                "schwabcharles.com",
+                "www.aboutschwab.com",
+                "www.nasdaq.com",
+                "www.schwabcharles.com"
+              ],
+              "frontier": [],
+              "state": "waiting_sources"
+            },
+            "coverage_complete": false,
+            "initial_candidates": 0,
+            "model_selections": 0,
+            "planner_calls": 0,
+            "planner_reported_tokens": {},
+            "remaining_evidence_need": {
+              "action": "find_corroborating_official_terms",
+              "document": "23dbebfb9a8973adce89bd172805c6ba9f705cb0fab302abf70b257650cbe04c",
+              "missing": [
+                "currency"
+              ],
+              "published": "2026-10-22"
+            },
+            "rounds": 2,
+            "stop": "no_new_permitted_leads"
+          },
+          "review_leads": [],
+          "sec": {
+            "archive_page_gaps": [],
+            "archive_page_limit_reached": false,
+            "archive_pages_selected": 0,
+            "budget_limited": false,
+            "cik": "316709",
+            "complete": false,
+            "filings": [],
+            "filings_attempted": 0,
+            "identity_sha256": "990b6b3c23eb44139c5200fbe739044ed2d77ac025d9b71d99146dc8ce2e97d0",
+            "identity_source": "registered_cohort",
+            "matching_filings": 0,
+            "max_documents_per_filing": 2,
+            "older_index_not_examined": true,
+            "recent_list_oldest": "2021-08-30",
+            "retrieval": {
+              "document_access_failures": {},
+              "documents_read": 0,
+              "filing_indexes_read": 0,
+              "filing_indexes_unavailable": 0,
+              "unselected_filings": 0
+            },
+            "scope": "EDGAR recent current reports and selected exhibits",
+            "start_precedes_recent": false,
+            "status": "examined"
+          },
+          "source_confirmation": {
+            "checks": [],
+            "unresolved_leads": [
+              {
+                "label": "",
+                "search_rank": 2,
+                "url": "https://www.dividendinvestor.com/dividend-news/20261022/schwab-charles-corp-the-nyse-schw-declared-a-dividend-of-$0.3200-per-share/"
+              },
+              {
+                "label": "",
+                "search_rank": 4,
+                "url": "https://simplywall.st/stocks/us/diversified-financials/nyse-schw/charles-schwab/dividend"
+              },
+              {
+                "label": "",
+                "search_rank": 5,
+                "url": "https://www.moomoo.com/news/post/1002068835/press-release-schwab-declares-quarterly-common-stock-dividend-and-declares"
+              },
+              {
+                "label": "",
+                "search_rank": 7,
+                "url": "https://www.aboutschwab.com/financial-reports"
+              },
+              {
+                "label": "",
+                "search_rank": 9,
+                "url": "https://www.morningstar.com/stocks/xnys/schw/dividends"
+              },
+              {
+                "label": "",
+                "search_rank": 11,
+                "url": "https://www.schwabassetmanagement.com/section/press-releases"
+              },
+              {
+                "label": "",
+                "search_rank": 12,
+                "url": "https://content.schwab.com/web/retail/public/about-schwab/schw_oct2026_press_release.pdf"
+              },
+              {
+                "label": "",
+                "search_rank": 13,
+                "url": "https://investingnews.com/schwab-declares-19-increase-in-quarterly-common-stock-dividend-and-declares-preferred-stock-dividends/"
+              },
+              {
+                "label": "",
+                "search_rank": 14,
+                "url": "https://www.nasdaq.com/press-release/schwab-declares-quarterly-common-stock-dividend-and-declares-preferred-stock-1"
+              },
+              {
+                "label": "",
+                "search_rank": 15,
+                "url": "https://www.aboutschwab.com/investor-relations"
+              },
+              {
+                "label": "",
+                "search_rank": 16,
+                "url": "https://www.dividendmax.com/united-states/nyse/financial-services/charles-schwab-corp/dividends"
+              },
+              {
+                "label": "",
+                "search_rank": 17,
+                "url": "https://content.schwab.com/web/retail/public/about-schwab/schwab_q3_2026_earnings_release.pdf"
+              }
+            ]
+          },
+          "ticker": "SCHW"
+        },
+        "ticker": "SCHW"
+      },
+      {
+        "action": "document_recorded",
+        "actor": "rule",
+        "at": "2026-12-11T04:12:59.565051+00:00",
+        "decision": "no_rule_event",
+        "digest": "23dbebfb9a8973adce89bd172805c6ba9f705cb0fab302abf70b257650cbe04c",
+        "entry_hash": "1e12670167dc630e08358ce865184e55ab04122e4f862432301b4c652712a931",
+        "model_enqueued": true,
+        "previous_hash": "47848ca6e2c1f02be440e890c0f3e38a7971d84985c48934a9daff3097f70a53",
+        "result_sha256": "bf854375a39bd4d122ad7b26760bbce456f1bc08cd0fb1d8335974ca526f607e",
+        "seq": 4,
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "23dbebfb9a8973adce89bd172805c6ba9f705cb0fab302abf70b257650cbe04c",
+            "outcome": "selected",
+            "url": "https://pressroom.aboutschwab.com/news-details/2026/Schwab-Declares-Quarterly-Common-Stock-Dividend-and-Declares-Preferred-Stock-Dividends-17329222a/default.aspx"
+          }
+        ]
+      },
+      {
+        "action": "model_reserved",
+        "actor": "scheduler",
+        "at": "2026-12-11T04:12:59.569947+00:00",
+        "charge": 2001,
+        "digest": "23dbebfb9a8973adce89bd172805c6ba9f705cb0fab302abf70b257650cbe04c",
+        "entry_hash": "2167eda4ddf19955ccbcdbc0e3fd33ad2a73a0e22b3fc5b3c1852fa4685a90b0",
+        "estimated_input": 1489,
+        "output_limit": 512,
+        "previous_hash": "1e12670167dc630e08358ce865184e55ab04122e4f862432301b4c652712a931",
+        "prompt_sha256": "743c13745426db0a2f30d22c88a6c1c1924ce15eed95c049430d3b3a390ae8ee",
+        "provider": "qwen3.5-35b-a3b",
+        "seq": 5
+      },
+      {
+        "action": "model_deferred",
+        "actor": "scheduler",
+        "at": "2026-12-11T04:12:59.586972+00:00",
+        "digest": "23dbebfb9a8973adce89bd172805c6ba9f705cb0fab302abf70b257650cbe04c",
+        "entry_hash": "a19efe05a717c25c423ea939a1e7164b1df35b63b5723f5ff094a90a63f9d8bf",
+        "previous_hash": "2167eda4ddf19955ccbcdbc0e3fd33ad2a73a0e22b3fc5b3c1852fa4685a90b0",
+        "reason": "shared_budget_exhausted",
+        "seq": 6
+      },
+      {
+        "action": "slice_stopped",
+        "actor": "scheduler",
+        "at": "2026-12-11T04:12:59.589614+00:00",
+        "elapsed_ms": 95,
+        "entry_hash": "5aea63b0d34693b9d43a6e12cc26c6ab6e9cc4832847f065d3fac7e35ad47c0b",
+        "jobs_completed": {
+          "discovery": 1,
+          "document": 1
+        },
+        "parse_cache": {
+          "hits": 0,
+          "misses": 1
+        },
+        "previous_hash": "a19efe05a717c25c423ea939a1e7164b1df35b63b5723f5ff094a90a63f9d8bf",
+        "seq": 7,
+        "stop_reason": "shared_budget_exhausted"
+      }
+    ],
+    "head": "5aea63b0d34693b9d43a6e12cc26c6ab6e9cc4832847f065d3fac7e35ad47c0b",
+    "status": "verified"
+  },
+  "config": {
+    "caches": [
+      "E:\\work\\_UBS\\combined-ca\\runs\\optimize-20261210T0100\\iter-10-qwen35-paid\\ann-schw-2026-10-22\\snapshots"
+    ],
+    "discovery_limits": {
+      "max_archive_pages": 4,
+      "max_docs": 3,
+      "max_filings": 10,
+      "max_ir_links": 5,
+      "max_ir_pages": 3
+    },
+    "end": "2026-10-22",
+    "implementation_sha256": "3d15ec79799b2203965fdeef96768cfe31e01488d70f70278049a39765b75e3e",
+    "live_model_id": "qwen3.5-35b-a3b",
+    "registry": {
+      "SCHW": {
+        "ir_home": "https://pressroom.aboutschwab.com/newsroom/default.aspx"
+      }
+    },
+    "simulate_model": false,
+    "start": "2026-10-22",
+    "versions": [
+      "us-batch-6",
+      "content-parse-3",
+      "chunk-select-3",
+      "ai-reference-prompt-7",
+      "ai-reference-1"
+    ]
+  },
+  "coverage": [
+    {
+      "attempt_counts": {
+        "HTTP_ERROR": 2,
+        "NOT_FOUND": 2,
+        "OK": 8,
+        "ROBOTS_DISALLOWED": 12
+      },
+      "candidate_checks": [
+        {
+          "doc_id": "cf06cf44d505e2e9",
+          "outcome": "rejected",
+          "reason": "no_distribution_candidate",
+          "sha256": "107110a52bc4a1e37de345dba4df814ec2557bf908c4e2ace1bb95e51bf47206",
+          "url": "https://pressroom.aboutschwab.com/media-assets/brand-assets/default.aspx"
+        },
+        {
+          "doc_id": "629a55cbfb99f33f",
+          "outcome": "rejected",
+          "reason": "no_distribution_candidate",
+          "sha256": "513f7a41c672e4b4d94c05d33c0e457f2b16fb2404a17fafe9bf121cbc7ad81e",
+          "url": "https://pressroom.aboutschwab.com/media-assets/charles-schwab-challenge/default.aspx"
+        },
+        {
+          "doc_id": "f167f327bd4f2df5",
+          "outcome": "rejected",
+          "reason": "no_distribution_candidate",
+          "sha256": "8b89e3d5efb2166c6b76991cd24c18faad90f8699c867cdea471ea5f4d9aa0f9",
+          "url": "https://pressroom.aboutschwab.com/media-assets/default.aspx"
+        }
+      ],
+      "candidate_links": 1,
+      "coverage_gaps": [
+        "ir_snapshot_or_budget_gap",
+        "source_attempt_incomplete"
+      ],
+      "discovery_outcome": "candidate_found",
+      "documents_available": 3,
+      "elapsed_ms": 0,
+      "ir": {
+        "archive_pages": [
+          {
+            "sha256": "84e825b73a584609a11ad1aaec0073463292184b55e8a97b1d87e2405a69ebb4",
+            "url": "https://pressroom.aboutschwab.com/newsroom/default.aspx"
+          }
+        ],
+        "archive_stop": "page_unavailable",
+        "budget_limited": true,
+        "candidate_links": 8,
+        "cdx_urls": [],
+        "complete": false,
+        "dated_articles": [],
+        "links_attempted": 3,
+        "ranked_links": 10,
+        "same_host_links": 8,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "examined",
+        "unavailable_page": "https://pressroom.aboutschwab.com/default.aspx",
+        "unavailable_reason": "http 301 same-origin location https://pressroom.aboutschwab.com/newsroom/default.aspx"
+      },
+      "origin": "manifest",
+      "rejected_links": 0,
+      "research_agent": {
+        "actions": 33,
+        "actions_by_type": {
+          "navigate": 30,
+          "read": 3
+        },
+        "added_candidates": 1,
+        "audit_head": "ff29c45957c43bc15bfed3aa0ca5f3f04022f6174c58a87cbb44fa44246745d8",
+        "authority": "research_only",
+        "case_id": "c5b5cfcdee50f2db8c8776d683c36f3e9ce529c96ff76291ed5fe0302f3a7f04",
+        "continuation": {
+          "blocked_hosts": [
+            "aboutschwab.com",
+            "investor.aboutschwab.com",
+            "investor.schwab.com",
+            "investor.schwabcharles.com",
+            "ir.aboutschwab.com",
+            "ir.schwab.com",
+            "ir.schwabcharles.com",
+            "schwab.com",
+            "schwabcharles.com",
+            "www.aboutschwab.com",
+            "www.nasdaq.com",
+            "www.schwabcharles.com"
+          ],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 0,
+        "model_selections": 0,
+        "planner_calls": 0,
+        "planner_reported_tokens": {},
+        "remaining_evidence_need": {
+          "action": "find_corroborating_official_terms",
+          "document": "23dbebfb9a8973adce89bd172805c6ba9f705cb0fab302abf70b257650cbe04c",
+          "missing": [
+            "currency"
+          ],
+          "published": "2026-10-22"
+        },
+        "rounds": 2,
+        "stop": "no_new_permitted_leads"
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "316709",
+        "complete": false,
+        "filings": [],
+        "filings_attempted": 0,
+        "identity_sha256": "990b6b3c23eb44139c5200fbe739044ed2d77ac025d9b71d99146dc8ce2e97d0",
+        "identity_source": "registered_cohort",
+        "matching_filings": 0,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2021-08-30",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 0,
+          "filing_indexes_read": 0,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "source_confirmation": {
+        "checks": [],
+        "unresolved_leads": [
+          {
+            "label": "",
+            "search_rank": 2,
+            "url": "https://www.dividendinvestor.com/dividend-news/20261022/schwab-charles-corp-the-nyse-schw-declared-a-dividend-of-$0.3200-per-share/"
+          },
+          {
+            "label": "",
+            "search_rank": 4,
+            "url": "https://simplywall.st/stocks/us/diversified-financials/nyse-schw/charles-schwab/dividend"
+          },
+          {
+            "label": "",
+            "search_rank": 5,
+            "url": "https://www.moomoo.com/news/post/1002068835/press-release-schwab-declares-quarterly-common-stock-dividend-and-declares"
+          },
+          {
+            "label": "",
+            "search_rank": 7,
+            "url": "https://www.aboutschwab.com/financial-reports"
+          },
+          {
+            "label": "",
+            "search_rank": 9,
+            "url": "https://www.morningstar.com/stocks/xnys/schw/dividends"
+          },
+          {
+            "label": "",
+            "search_rank": 11,
+            "url": "https://www.schwabassetmanagement.com/section/press-releases"
+          },
+          {
+            "label": "",
+            "search_rank": 12,
+            "url": "https://content.schwab.com/web/retail/public/about-schwab/schw_oct2026_press_release.pdf"
+          },
+          {
+            "label": "",
+            "search_rank": 13,
+            "url": "https://investingnews.com/schwab-declares-19-increase-in-quarterly-common-stock-dividend-and-declares-preferred-stock-dividends/"
+          },
+          {
+            "label": "",
+            "search_rank": 14,
+            "url": "https://www.nasdaq.com/press-release/schwab-declares-quarterly-common-stock-dividend-and-declares-preferred-stock-1"
+          },
+          {
+            "label": "",
+            "search_rank": 15,
+            "url": "https://www.aboutschwab.com/investor-relations"
+          },
+          {
+            "label": "",
+            "search_rank": 16,
+            "url": "https://www.dividendmax.com/united-states/nyse/financial-services/charles-schwab-corp/dividends"
+          },
+          {
+            "label": "",
+            "search_rank": 17,
+            "url": "https://content.schwab.com/web/retail/public/about-schwab/schwab_q3_2026_earnings_release.pdf"
+          }
+        ]
+      },
+      "ticker": "SCHW"
+    }
+  ],
+  "documents": [
+    {
+      "digest": "23dbebfb9a8973adce89bd172805c6ba9f705cb0fab302abf70b257650cbe04c",
+      "elapsed_ms": 54,
+      "links": [
+        {
+          "published": "2026-10-22",
+          "source_type": "ISSUER",
+          "ticker": "SCHW",
+          "url": "https://pressroom.aboutschwab.com/news-details/2026/Schwab-Declares-Quarterly-Common-Stock-Dividend-and-Declares-Preferred-Stock-Dividends-17329222a/default.aspx"
+        }
+      ],
+      "result": {
+        "evidence_url": "https://pressroom.aboutschwab.com/news-details/2026/Schwab-Declares-Quarterly-Common-Stock-Dividend-and-Declares-Preferred-Stock-Dividends-17329222a/default.aspx",
+        "model_route": "no_rule_event",
+        "omitted_rows": 0,
+        "references": 2,
+        "review_next_step": "queue_model_review",
+        "rules_by_publication_date": {
+          "2026-10-22": []
+        },
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "23dbebfb9a8973adce89bd172805c6ba9f705cb0fab302abf70b257650cbe04c",
+            "outcome": "selected",
+            "url": "https://pressroom.aboutschwab.com/news-details/2026/Schwab-Declares-Quarterly-Common-Stock-Dividend-and-Declares-Preferred-Stock-Dividends-17329222a/default.aspx"
+          }
+        ],
+        "unresolved_rules_by_publication_date": {}
+      },
+      "status": "done"
+    }
+  ],
+  "mode": "pinned_sources_live_model",
+  "model": [
+    {
+      "charge": 0,
+      "digest": "23dbebfb9a8973adce89bd172805c6ba9f705cb0fab302abf70b257650cbe04c",
+      "elapsed_ms": null,
+      "estimated_input": 1489,
+      "result": null,
+      "status": "pending"
+    }
+  ],
+  "real_model_calls": 0,
+  "summary": {
+    "discovery_outcomes": {
+      "candidate_found": 1
+    },
+    "document_jobs": {
+      "done": 1
+    },
+    "model_budget": {
+      "reserved_or_spent_calls": 0,
+      "reserved_or_spent_tokens": 0,
+      "total_calls": 6,
+      "total_tokens": 40000
+    },
+    "model_jobs": {
+      "pending": 1
+    },
+    "model_routes": {
+      "no_rule_event": 1
+    },
+    "occurrences": 1,
+    "reported_usage": {},
+    "sec_status": {
+      "examined": 1
+    },
+    "securities": 1,
+    "simulated_usage": {},
+    "uncertain_model_jobs": 0
+  }
+}

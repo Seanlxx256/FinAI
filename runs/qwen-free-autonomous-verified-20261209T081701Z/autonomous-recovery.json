@@ -1,0 +1,199 @@
+{
+  "scope": "research distribution evidence; official candidate score remains separate",
+  "tasks": [
+    {
+      "task_id": "ann-ma-2026-12-01",
+      "directory_recovery": [
+        {
+          "tool": "search_distribution_directory",
+          "url": "https://mtrustcompany.marketminute.com/article/publisher/Mastercard%20Investor%20Relations",
+          "planner": {
+            "actor": "rule",
+            "cached": false,
+            "called": true,
+            "event_id": "819b4bdb042b4437bacf278b0acd53f3",
+            "input_tokens": 1000,
+            "menu": [
+              "70f92e4edbcebb71",
+              "b0289f4639492470",
+              "a4f8b5424130ae2e",
+              "7b9d7df92ac75814",
+              "52617f6ede51554d"
+            ],
+            "model": "qwen4-max",
+            "output_tokens": 125,
+            "prompt_sha256": "b5858e2d085f770170b7f650fa33ead7548dcb1c1af9158853d5e444ca219032",
+            "reason": "invalid_plan",
+            "simulated": false,
+            "usage_known": true
+          }
+        },
+        {
+          "tool": "read_distribution_release",
+          "url": "https://mtrustcompany.marketminute.com/article/bizwire-2026-12-1-mastercard-board-of-directors-announces-quarterly-dividend-and-16-billion-share-repurchase-program",
+          "planner": {
+            "actor": "rule",
+            "menu": [
+              "93d90f7226dec4db",
+              "b0289f4639492470",
+              "a4f8b5424130ae2e",
+              "7b9d7df92ac75814",
+              "52617f6ede51554d"
+            ],
+            "reason": "priority"
+          }
+        }
+      ],
+      "attributed_release_leads": [
+        {
+          "authority": "research_only",
+          "cik": "1141391",
+          "events": [],
+          "publication_basis": "publisher release header",
+          "publication_date": "2026-12-01",
+          "publisher": "Mastercard Inc",
+          "publisher_quote": "Mastercard Investor Relations Contact",
+          "sha256": "9e1a9a859f47ff45cc41e5fcea2456ee975e59fe28ee6179abc9519eb5ef92b1",
+          "source_class": "issuer_attributed_distribution",
+          "source_role": "VENDOR",
+          "state": "needs_independent_official_evidence",
+          "ticker": "MA",
+          "url": "https://mtrustcompany.marketminute.com/article/bizwire-2026-12-1-mastercard-board-of-directors-announces-quarterly-dividend-and-16-billion-share-repurchase-program",
+          "verdict": null
+        }
+      ]
+    },
+    {
+      "task_id": "ann-bac-2026-10-21",
+      "directory_recovery": [
+        {
+          "tool": "search_distribution_directory",
+          "url": "https://www.prnewswire.com/news/bank-of-america-corporation/",
+          "planner": {
+            "actor": "model",
+            "cached": false,
+            "called": true,
+            "event_id": "a0123218d24e4f04ab7c3862aaa8e7fe",
+            "input_tokens": 820,
+            "menu": [
+              "d8eb61e2317157ec",
+              "cde0dc0c7ee1d1e3",
+              "b43f7b195d5cb4a4",
+              "dce999fda8ff433c",
+              "5df7e2455b638c8f"
+            ],
+            "model": "qwen4-max",
+            "output_tokens": 71,
+            "pick": 1,
+            "prompt_sha256": "57e3ba44d1b3174dcb7fc09ce01c9dd21570d46a5e4b9cf89f096eaa2bf9552e",
+            "reason": "selected_available_tool",
+            "reasoning": "The official IR archive page only redirected (302) and the prior document API call timed out, so no original announcement is readable yet; with no unread filings or candidates, the registered issuer press distributor for BAC is the most direct permitted route to a new ordinary dividend declaration in the window.",
+            "simulated": false,
+            "usage_known": true
+          }
+        },
+        {
+          "tool": "read_distribution_release",
+          "url": "https://www.prnewswire.com/news-releases/bank-of-america-declares-fourth-quarter-2026-stock-dividends-302915305.html",
+          "planner": {
+            "actor": "model",
+            "cached": false,
+            "called": true,
+            "event_id": "64ec9bad33fe4d478e9333bed2b9024e",
+            "input_tokens": 892,
+            "menu": [
+              "bc4609dc0a734eb7",
+              "cde0dc0c7ee1d1e3",
+              "b43f7b195d5cb4a4",
+              "dce999fda8ff433c",
+              "5df7e2455b638c8f"
+            ],
+            "model": "qwen4-max",
+            "output_tokens": 59,
+            "pick": 1,
+            "prompt_sha256": "a5468a52c2172479200a6a4edb384cc2cc8281d4981d33f501f4a07b141821fb",
+            "reason": "selected_available_tool",
+            "reasoning": "A distribution candidate release explicitly announcing Bank of America's fourth-quarter 2026 stock dividends has been located but not yet read; the IR archive redirect and API timeout make this primary release the best next step to confirm the declaration terms.",
+            "simulated": false,
+            "usage_known": true
+          }
+        }
+      ],
+      "attributed_release_leads": [
+        {
+          "authority": "research_only",
+          "cik": "70858",
+          "events": [
+            {
+              "component": "regular",
+              "component_basis": "source_label",
+              "component_evidence": {
+                "quote": "regular quarterly cash dividend",
+                "source": {
+                  "paragraph_id": "p2"
+                },
+                "span": [
+                  8447,
+                  8478
+                ],
+                "value": "regular"
+              },
+              "field_errors": {},
+              "field_evidence": {
+                "amount": {
+                  "quote": "dividend on Bank of America common stock of $0.32 per share",
+                  "source": {
+                    "paragraph_id": "p2"
+                  },
+                  "span": [
+                    8470,
+                    8529
+                  ],
+                  "value": "0.32"
+                },
+                "pay_date": {
+                  "quote": "payable on December 24, 2026",
+                  "source": {
+                    "paragraph_id": "p2"
+                  },
+                  "span": [
+                    8531,
+                    8559
+                  ],
+                  "value": "2026-12-24"
+                },
+                "record_date": {
+                  "quote": "shareholders of record as of December 4, 2026",
+                  "source": {
+                    "paragraph_id": "p2"
+                  },
+                  "span": [
+                    8563,
+                    8608
+                  ],
+                  "value": "2026-12-04"
+                }
+              },
+              "fields_grounded": 3,
+              "grounding_rejections": [],
+              "source": {
+                "paragraph_id": "p2"
+              }
+            }
+          ],
+          "publication_basis": "publisher dateline",
+          "publication_date": "2026-10-21",
+          "publisher": "BANK OF AMERICA CORP /DE/",
+          "publisher_quote": "News provided by Bank of America Corporation",
+          "sha256": "4d54345f00810c0664d28166ce1244a14a15116c868da2357efe4ebafbdf155a",
+          "source_class": "issuer_attributed_distribution",
+          "source_role": "VENDOR",
+          "state": "needs_independent_official_evidence",
+          "ticker": "BAC",
+          "url": "https://www.prnewswire.com/news-releases/bank-of-america-declares-fourth-quarter-2026-stock-dividends-302915305.html",
+          "verdict": null
+        }
+      ]
+    }
+  ]
+}

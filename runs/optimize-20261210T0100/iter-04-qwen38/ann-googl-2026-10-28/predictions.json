@@ -1,0 +1,156 @@
+{
+  "candidate_queue_sha256": "d9ab9df034e1a191a8d457ad3d496eda9ced69d80eb0f6e6d9d1f99af83f68ec",
+  "case_build_elapsed_ms": {
+    "GOOGL": 5715
+  },
+  "case_results_sha256": "d38d415b3acaf400184abbd9245515b1949c33c8564750f853eb13cee1f67e69",
+  "protocol_sha256": "58c032a5fe0d76daa9a281c58dfad022bc15f3ca9e8bed129f5ca77fbad5ac25",
+  "research_sha256": "dcbbcf55912fb0ccd1a43f00131825d9c263b3730774ba720704107630734d25",
+  "review_queue_sha256": "0abd045147c5076c114d8b657e2031e53cd5bf95976d509fe00b88758dbca33b",
+  "rows": [
+    {
+      "candidates": [
+        {
+          "accession": "0001652044-26-000080",
+          "competing_components": [
+            {
+              "amount": "15.63",
+              "component": "ordinary",
+              "currency_token": "$",
+              "quote": "quarterly cash dividend of $15.63 per share",
+              "share_class": "",
+              "span": [
+                4736,
+                4779
+              ]
+            },
+            {
+              "amount": "0.22",
+              "component": "ordinary",
+              "currency_token": "$",
+              "quote": "quarterly cash dividend of $0.22 per share",
+              "share_class": "",
+              "span": [
+                4962,
+                5004
+              ]
+            }
+          ],
+          "doc_id": "8bd52bf1ada8f860",
+          "event_flags": [
+            "STOCK_DISTRIBUTION"
+          ],
+          "event_type_hint": "CASH_DISTRIBUTION",
+          "fetched_at": "2026-12-09T18:36:58+00:00",
+          "field_suggestions": [
+            {
+              "extractor": "amount_common_clause_v1",
+              "field": "distribution_amount",
+              "quote": "Dividend Programs In October 2026, the company's Board of Directors declared a quarterly cash dividend of $15.63 per share on each of our Series A and Series B mandatory convertible preferred stock (equivalent to approximately $0.78 per share on each of our Series A and Series B Depositary Shares) and a quarterly cash dividend of $0.22 per share on our Class A, Class B, and Class C stock",
+              "span": [
+                4977,
+                5047
+              ],
+              "value": "0.22"
+            },
+            {
+              "extractor": "pay_payable_v1",
+              "field": "pay_date",
+              "quote": "The mandatory convertible preferred stock dividend is payable on November 15, 2026 to stockholders of record for each of the company's Series A and Series B shares as of November 1, 2026, and t he common stock dividend is payable on December 14, 2026 to stockholders of record for each of the company's Class A, Class B, and Class C shares as of December 7, 2026",
+              "span": [
+                5271,
+                5299
+              ],
+              "value": "2026-12-14"
+            },
+            {
+              "extractor": "record_holders_v1",
+              "field": "record_date",
+              "quote": "The mandatory convertible preferred stock dividend is payable on November 15, 2026 to stockholders of record for each of the company's Series A and Series B shares as of November 1, 2026, and t he common stock dividend is payable on December 14, 2026 to stockholders of record for each of the company's Class A, Class B, and Class C shares as of December 7, 2026",
+              "span": [
+                5303,
+                5411
+              ],
+              "value": "2026-12-07"
+            },
+            {
+              "extractor": "publication_date_v1",
+              "field": "announcement_date",
+              "quote": "",
+              "span": [],
+              "value": "2026-10-28"
+            }
+          ],
+          "publication_date": "2026-10-28",
+          "sha256": "e8ad70615e9b0f67ed62787119df89580c9491d3cbdfa0c25297c3eee83eb16b",
+          "source_type": "REGULATOR",
+          "status": "needs_event_review",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm"
+        }
+      ],
+      "evidence_log_sha256": "e43cf2ef6aa1ff498846d66491574b1246d5a7a1029fa3d64d27949a1139bb07",
+      "review_leads": [],
+      "ticker": "GOOGL"
+    }
+  ],
+  "source_access_sha256": "d72f5454de36944b779f9fdd29cdffde67c1347e811bae423373e41457a14113",
+  "summary": {
+    "attributed_release_leads": 0,
+    "batch_outcomes": {
+      "candidate_found": 1
+    },
+    "candidates": 1,
+    "case_states": {
+      "human_review_required": 1
+    },
+    "context_calls": 1,
+    "continuation": {
+      "waiting_sources": 1
+    },
+    "document_model_calls": 1,
+    "initial_candidates": 1,
+    "issuer_status": {
+      "examined": 1
+    },
+    "model_configuration": "ready",
+    "model_selected_actions": 0,
+    "navigation_and_read_actions": {
+      "navigate": 4,
+      "read": 1
+    },
+    "new_candidate_documents": 0,
+    "planner_calls": 0,
+    "planner_calls_cap": 2,
+    "real_model_calls": 2,
+    "research_actions": 5,
+    "research_policy": "agent",
+    "reserved_document_calls": 2,
+    "review_leads": 0,
+    "review_queue": {
+      "human_review": 3
+    },
+    "shared_model_usage": [
+      {
+        "calls": 2,
+        "state": "done",
+        "tokens": 2240
+      }
+    ],
+    "tickers": 1,
+    "tickers_with_candidates": 1,
+    "wall_seconds": 73.22,
+    "work_slice": {
+      "elapsed_ms": 1518,
+      "jobs_completed": {
+        "discovery": 1,
+        "document": 1,
+        "model": 1
+      },
+      "parse_cache": {
+        "hits": 0,
+        "misses": 1
+      },
+      "stop_reason": "idle"
+    }
+  }
+}

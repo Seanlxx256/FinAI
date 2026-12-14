@@ -1,0 +1,833 @@
+{
+  "audit": {
+    "entries": [
+      {
+        "action": "batch_initialized",
+        "actor": "rule",
+        "at": "2026-12-11T08:15:23.727479+00:00",
+        "config_sha256": "7383a83a52c837dabe961e2ffe1f58e96d8b66ef449c60e254361eb51ab220b3",
+        "entry_hash": "6e781c40022fe971de5d121b957a2d78ad0d0aedf6c7823389cbcaf34bf24d29",
+        "manifest_seed_count": 1,
+        "network_allowed": true,
+        "previous_hash": "",
+        "real_model_allowed": true,
+        "seeds_sha256": "099c6e2cda110098d0cd2b1868c53f28470943d813a11a8699f1ae96c5949f49",
+        "seq": 1,
+        "universe": [
+          "MCD"
+        ],
+        "versions": [
+          "us-batch-6",
+          "content-parse-3",
+          "chunk-select-3",
+          "ai-reference-prompt-7",
+          "ai-reference-1"
+        ]
+      },
+      {
+        "action": "slice_started",
+        "actor": "scheduler",
+        "at": "2026-12-11T08:15:23.744491+00:00",
+        "entry_hash": "9c3414c0c5cd79c89d14d829a256808fe048b5aed14406d63924a5f6bc8b0d85",
+        "max_jobs": 13,
+        "max_model_calls": 6,
+        "max_model_tokens": 40000,
+        "max_seconds": 300,
+        "previous_hash": "6e781c40022fe971de5d121b957a2d78ad0d0aedf6c7823389cbcaf34bf24d29",
+        "retry_snapshots": false,
+        "seq": 2
+      },
+      {
+        "action": "discovery_recorded",
+        "actor": "rule",
+        "at": "2026-12-11T08:15:23.754966+00:00",
+        "attempts": [
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "2a8f6f9e244a14ef",
+              "fetched_at": "2026-12-11T08:12:53+00:00",
+              "published": null,
+              "sha256": "886cdb7bfb3fc2a095e35e989df795c2651e00ea144470a5d1a99662985cf032"
+            },
+            "elapsed_ms": 3724,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 1,
+            "source_type": "REGULATOR",
+            "step": "sec_submissions",
+            "url": "https://data.sec.gov/submissions/CIK0000063908.json"
+          },
+          {
+            "detail": "robots.txt returned 401/403; whole host off limits",
+            "document": {},
+            "elapsed_ms": 1123,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 2,
+            "source_type": "ISSUER",
+            "step": "official_ir_home",
+            "url": "https://corporate.mcdonalds.com/corpmcd/investors.html"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (tls_SSLEOFError)",
+            "document": {},
+            "elapsed_ms": 4406,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 3,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://about.mcdonalds.com/"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (http_301)",
+            "document": {},
+            "elapsed_ms": 14729,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 4,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://investor.mcdonalds.com/"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (tls_SSLEOFError)",
+            "document": {},
+            "elapsed_ms": 5598,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 5,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://ir.mcdonalds.com/"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (http_301)",
+            "document": {},
+            "elapsed_ms": 6287,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 6,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://mcdonalds.com/"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (tls_SSLEOFError)",
+            "document": {},
+            "elapsed_ms": 5348,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 7,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://news.mcdonalds.com/"
+          },
+          {
+            "detail": "robots.txt returned 401/403; whole host off limits",
+            "document": {},
+            "elapsed_ms": 917,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 8,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://www.mcdonalds.com/"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "6cb99effe5585398",
+              "fetched_at": "2026-12-11T08:14:20+00:00",
+              "published": null,
+              "sha256": "5431eba686a9242461036dc9111a479cb6d80c18fd75b2b87ecc1993af65fcc3"
+            },
+            "elapsed_ms": 2041,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 9,
+            "source_type": "EXCHANGE",
+            "step": "research_confirm_issuer_origin",
+            "url": "https://www.nyse.com/quote/XNYS:MCD"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "4dca529a55c2a2a1",
+              "fetched_at": "2026-12-11T08:14:24+00:00",
+              "published": null,
+              "sha256": "106f4bad451a8ba94988eff7545ab0a244b5024ab4c63f321e3c7efda89e7aed"
+            },
+            "elapsed_ms": 3894,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 10,
+            "source_type": "REGULATOR",
+            "step": "research_confirm_issuer_origin_from_filing",
+            "url": "https://www.sec.gov/Archives/edgar/data/63908/000006390826000035/mcd-20251231.htm"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "0570d7c795678997",
+              "fetched_at": "2026-12-11T08:14:28+00:00",
+              "published": null,
+              "render": "unavailable: no chrome binary",
+              "render_decision": "no_rendered_document",
+              "sha256": "8f72d49370f2207889a21924b36b65fe6eec771c2f6ae6efc9cc2fd70452806b"
+            },
+            "elapsed_ms": 1495,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 11,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://mcdonalds.mediaroom.com/index.php?s=2429"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "08bdd09511c0e3fb",
+              "fetched_at": "2026-12-11T08:14:31+00:00",
+              "published": "2026-09-17",
+              "sha256": "b9870966c73f53a49bedbe1efef4bd9e69839768419365cd65fcbdd49d8d437d"
+            },
+            "elapsed_ms": 2356,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 12,
+            "source_type": "ISSUER",
+            "step": "research_read_release",
+            "url": "https://mcdonalds.mediaroom.com/2026-09-17-McDONALDS-MARKS-50-CONSECUTIVE-YEARS-OF-DIVIDEND-INCREASES,-JOINING-THE-RANKS-OF-DIVIDEND-KINGS"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "31019213fe1d6674",
+              "fetched_at": "2026-12-11T08:14:32+00:00",
+              "published": null,
+              "render": "unavailable: no chrome binary",
+              "render_decision": "no_rendered_document",
+              "sha256": "250133293891938118dfa37967915d6ca7ca945ccf53a8b16ab69a24e39f4f3b"
+            },
+            "elapsed_ms": 679,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 13,
+            "source_type": "ISSUER",
+            "step": "research_search_feed",
+            "url": "https://mcdonalds.mediaroom.com/index.php?s=2429&pagetemplate=rss"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+            "document": {},
+            "elapsed_ms": 51428,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 14,
+            "source_type": "VENDOR",
+            "step": "search_publisher_archive",
+            "url": "https://www.nasdaq.com/market-activity/stocks/mcd/press-releases"
+          }
+        ],
+        "candidate_links": [
+          {
+            "digest": "b9870966c73f53a49bedbe1efef4bd9e69839768419365cd65fcbdd49d8d437d",
+            "new_occurrence": true,
+            "url": "https://mcdonalds.mediaroom.com/2026-09-17-McDONALDS-MARKS-50-CONSECUTIVE-YEARS-OF-DIVIDEND-INCREASES,-JOINING-THE-RANKS-OF-DIVIDEND-KINGS"
+          }
+        ],
+        "entry_hash": "c8ad6b9a18652a6ef1d78dbdb2003b8a39cb4e4e1ba232afd174082695637298",
+        "previous_hash": "9c3414c0c5cd79c89d14d829a256808fe048b5aed14406d63924a5f6bc8b0d85",
+        "rejected": [],
+        "seq": 3,
+        "summary": {
+          "attempt_counts": {
+            "OK": 6,
+            "ROBOTS_DISALLOWED": 8
+          },
+          "candidate_checks": [],
+          "candidate_links": 1,
+          "coverage_gaps": [
+            "ir_snapshot_or_budget_gap",
+            "source_attempt_incomplete"
+          ],
+          "discovery_outcome": "candidate_found",
+          "documents_available": 0,
+          "ir": {
+            "archive_pages": [],
+            "archive_stop": "page_unavailable",
+            "cdx_urls": [],
+            "complete": false,
+            "scope": "configured issuer archive and same-host articles",
+            "status": "home_unavailable",
+            "unavailable_page": "https://corporate.mcdonalds.com/corpmcd/investors.html",
+            "unavailable_reason": "robots: robots.txt returned 401/403; whole host off limits"
+          },
+          "origin": "manifest",
+          "rejected_links": 0,
+          "research_agent": {
+            "actions": 24,
+            "actions_by_type": {
+              "navigate": 21,
+              "read": 3
+            },
+            "added_candidates": 1,
+            "audit_head": "3d71d84256dea0084f3081367acf22c000392ec7d95dcccbd50ad90bb044a2f8",
+            "authority": "research_only",
+            "case_id": "d83a7f0acbeaaa577bdc06ea995adc1f4280406be1ac2edd8aa7b3fa3eb5c8b2",
+            "continuation": {
+              "blocked_hosts": [
+                "about.mcdonalds.com",
+                "corporate.mcdonalds.com",
+                "investor.mcdonalds.com",
+                "ir.mcdonalds.com",
+                "mcdonalds.com",
+                "news.mcdonalds.com",
+                "www.mcdonalds.com",
+                "www.nasdaq.com"
+              ],
+              "frontier": [],
+              "state": "waiting_sources"
+            },
+            "coverage_complete": false,
+            "initial_candidates": 0,
+            "model_selections": 1,
+            "planner_calls": 1,
+            "planner_reported_tokens": {
+              "input": 1381,
+              "output": 78
+            },
+            "remaining_evidence_need": {
+              "action": "find_corroborating_official_terms",
+              "component": "regular",
+              "component_unresolved": false,
+              "document": "b9870966c73f53a49bedbe1efef4bd9e69839768419365cd65fcbdd49d8d437d",
+              "event_key": "1a7ec664ca882a038d709aeaa1af5bb6f311ffd333df53a5007de387a7557f9c",
+              "fields": {
+                "amount": "1.93",
+                "pay_date": "2026-12-15",
+                "record_date": "2026-12-01"
+              },
+              "missing": [
+                "currency"
+              ],
+              "published": "2026-09-17"
+            },
+            "rounds": 2,
+            "stop": "no_new_permitted_leads"
+          },
+          "review_leads": [],
+          "sec": {
+            "archive_page_gaps": [],
+            "archive_page_limit_reached": false,
+            "archive_pages_selected": 0,
+            "budget_limited": false,
+            "cik": "63908",
+            "complete": false,
+            "filings": [],
+            "filings_attempted": 0,
+            "identity_sha256": "886cdb7bfb3fc2a095e35e989df795c2651e00ea144470a5d1a99662985cf032",
+            "identity_source": "registered_cohort",
+            "matching_filings": 0,
+            "max_documents_per_filing": 2,
+            "older_index_not_examined": true,
+            "recent_list_oldest": "2017-02-08",
+            "retrieval": {
+              "document_access_failures": {},
+              "documents_read": 0,
+              "filing_indexes_read": 0,
+              "filing_indexes_unavailable": 0,
+              "unselected_filings": 0
+            },
+            "scope": "EDGAR recent current reports and selected exhibits",
+            "start_precedes_recent": false,
+            "status": "examined"
+          },
+          "source_confirmation": {
+            "checks": [
+              {
+                "confirmed_origins": {},
+                "outcome": "issuer_origin_unconfirmed",
+                "sha256": "5431eba686a9242461036dc9111a479cb6d80c18fd75b2b87ecc1993af65fcc3",
+                "url": "https://www.nyse.com/quote/XNYS:MCD"
+              },
+              {
+                "confirmed_origins": {},
+                "outcome": "issuer_origin_unconfirmed",
+                "sha256": "106f4bad451a8ba94988eff7545ab0a244b5024ab4c63f321e3c7efda89e7aed",
+                "url": "https://www.sec.gov/Archives/edgar/data/63908/000006390826000035/mcd-20251231.htm"
+              }
+            ],
+            "unresolved_leads": [
+              {
+                "label": "",
+                "search_rank": 11,
+                "url": "https://www.prnewswire.com/news-releases/mcdonalds-announces-quarterly-cash-dividend-302778095.html"
+              },
+              {
+                "label": "",
+                "search_rank": 12,
+                "url": "https://www.dividendmax.com/united-states/nyse/food-and-drug-retailers/mcdonalds-corp/dividends"
+              },
+              {
+                "label": "",
+                "search_rank": 13,
+                "url": "https://www.reddit.com/r/dividends/comments/1wjucu2/mcdonalds_mcd_dividend_increase_2026/"
+              },
+              {
+                "label": "",
+                "search_rank": 16,
+                "url": "https://www.morningstar.com/stocks/xnys/mcd/dividends"
+              },
+              {
+                "label": "",
+                "search_rank": 17,
+                "url": "https://www.nasdaq.com/articles/mcdonalds-now-dividend-king-buy-stock-now-start-collecting-dividends-march"
+              },
+              {
+                "label": "",
+                "search_rank": 18,
+                "url": "https://www.webull.com/news/15599758306640896"
+              },
+              {
+                "label": "",
+                "search_rank": 28,
+                "url": "https://www.prnewswire.com/news-releases/mcdonalds-announces-quarterly-cash-dividend-302679422.html"
+              },
+              {
+                "label": "",
+                "search_rank": 29,
+                "url": "https://stockevents.app/en/stock/MCD/dividends"
+              },
+              {
+                "label": "",
+                "search_rank": 30,
+                "url": "https://www.marketbeat.com/stocks/NYSE/MCD/dividend/"
+              },
+              {
+                "label": "",
+                "search_rank": 31,
+                "url": "https://stockanalysis.com/stocks/mcd/dividend/"
+              },
+              {
+                "label": "",
+                "search_rank": 32,
+                "url": "https://www.investing.com/equities/mcdonalds-dividends"
+              },
+              {
+                "label": "",
+                "search_rank": 33,
+                "url": "https://marketchameleon.com/Overview/MCD/Dividends/"
+              }
+            ]
+          },
+          "ticker": "MCD"
+        },
+        "ticker": "MCD"
+      },
+      {
+        "action": "document_recorded",
+        "actor": "rule",
+        "at": "2026-12-11T08:15:23.805115+00:00",
+        "decision": "rule_only",
+        "digest": "b9870966c73f53a49bedbe1efef4bd9e69839768419365cd65fcbdd49d8d437d",
+        "entry_hash": "fd8ce0d55fd8861dee587c8296b99ff91eb4542e1c868a78926ea4eb39824b0a",
+        "model_enqueued": false,
+        "previous_hash": "c8ad6b9a18652a6ef1d78dbdb2003b8a39cb4e4e1ba232afd174082695637298",
+        "result_sha256": "008781b4d45457c1ffad6b86bb53f8a577aaf3a6b63855e64c4d73cc270cbd36",
+        "seq": 4,
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "b9870966c73f53a49bedbe1efef4bd9e69839768419365cd65fcbdd49d8d437d",
+            "outcome": "selected",
+            "url": "https://mcdonalds.mediaroom.com/2026-09-17-McDONALDS-MARKS-50-CONSECUTIVE-YEARS-OF-DIVIDEND-INCREASES,-JOINING-THE-RANKS-OF-DIVIDEND-KINGS"
+          }
+        ]
+      },
+      {
+        "action": "slice_stopped",
+        "actor": "scheduler",
+        "at": "2026-12-11T08:15:23.809032+00:00",
+        "elapsed_ms": 73,
+        "entry_hash": "b0ac77463fe6723c725ba191e2d736227302a459d2bbbd2316418f3fd6744c09",
+        "jobs_completed": {
+          "discovery": 1,
+          "document": 1
+        },
+        "parse_cache": {
+          "hits": 0,
+          "misses": 1
+        },
+        "previous_hash": "fd8ce0d55fd8861dee587c8296b99ff91eb4542e1c868a78926ea4eb39824b0a",
+        "seq": 5,
+        "stop_reason": "idle"
+      }
+    ],
+    "head": "b0ac77463fe6723c725ba191e2d736227302a459d2bbbd2316418f3fd6744c09",
+    "status": "verified"
+  },
+  "config": {
+    "caches": [
+      "D:\\Administrator\\desktop\\新建文件夹\\ChatGPT\\corporate action\\qx2\\a\\ann-mcd-2026-09-17\\snapshots"
+    ],
+    "discovery_limits": {
+      "max_archive_pages": 4,
+      "max_docs": 3,
+      "max_filings": 10,
+      "max_ir_links": 5,
+      "max_ir_pages": 3
+    },
+    "end": "2026-09-17",
+    "implementation_sha256": "4d759b70c32ffb20ec4e2e4822ae5ab313a979d9ef0f8db77bd9ada0eab42594",
+    "live_model_id": "qwen3.5-35b-a3b",
+    "registry": {
+      "MCD": {
+        "ir_home": "https://corporate.mcdonalds.com/corpmcd/investors.html"
+      }
+    },
+    "simulate_model": false,
+    "start": "2026-09-17",
+    "versions": [
+      "us-batch-6",
+      "content-parse-3",
+      "chunk-select-3",
+      "ai-reference-prompt-7",
+      "ai-reference-1"
+    ]
+  },
+  "coverage": [
+    {
+      "attempt_counts": {
+        "OK": 6,
+        "ROBOTS_DISALLOWED": 8
+      },
+      "candidate_checks": [],
+      "candidate_links": 1,
+      "coverage_gaps": [
+        "ir_snapshot_or_budget_gap",
+        "source_attempt_incomplete"
+      ],
+      "discovery_outcome": "candidate_found",
+      "documents_available": 0,
+      "elapsed_ms": 0,
+      "ir": {
+        "archive_pages": [],
+        "archive_stop": "page_unavailable",
+        "cdx_urls": [],
+        "complete": false,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "home_unavailable",
+        "unavailable_page": "https://corporate.mcdonalds.com/corpmcd/investors.html",
+        "unavailable_reason": "robots: robots.txt returned 401/403; whole host off limits"
+      },
+      "origin": "manifest",
+      "rejected_links": 0,
+      "research_agent": {
+        "actions": 24,
+        "actions_by_type": {
+          "navigate": 21,
+          "read": 3
+        },
+        "added_candidates": 1,
+        "audit_head": "3d71d84256dea0084f3081367acf22c000392ec7d95dcccbd50ad90bb044a2f8",
+        "authority": "research_only",
+        "case_id": "d83a7f0acbeaaa577bdc06ea995adc1f4280406be1ac2edd8aa7b3fa3eb5c8b2",
+        "continuation": {
+          "blocked_hosts": [
+            "about.mcdonalds.com",
+            "corporate.mcdonalds.com",
+            "investor.mcdonalds.com",
+            "ir.mcdonalds.com",
+            "mcdonalds.com",
+            "news.mcdonalds.com",
+            "www.mcdonalds.com",
+            "www.nasdaq.com"
+          ],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 0,
+        "model_selections": 1,
+        "planner_calls": 1,
+        "planner_reported_tokens": {
+          "input": 1381,
+          "output": 78
+        },
+        "remaining_evidence_need": {
+          "action": "find_corroborating_official_terms",
+          "component": "regular",
+          "component_unresolved": false,
+          "document": "b9870966c73f53a49bedbe1efef4bd9e69839768419365cd65fcbdd49d8d437d",
+          "event_key": "1a7ec664ca882a038d709aeaa1af5bb6f311ffd333df53a5007de387a7557f9c",
+          "fields": {
+            "amount": "1.93",
+            "pay_date": "2026-12-15",
+            "record_date": "2026-12-01"
+          },
+          "missing": [
+            "currency"
+          ],
+          "published": "2026-09-17"
+        },
+        "rounds": 2,
+        "stop": "no_new_permitted_leads"
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "63908",
+        "complete": false,
+        "filings": [],
+        "filings_attempted": 0,
+        "identity_sha256": "886cdb7bfb3fc2a095e35e989df795c2651e00ea144470a5d1a99662985cf032",
+        "identity_source": "registered_cohort",
+        "matching_filings": 0,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2017-02-08",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 0,
+          "filing_indexes_read": 0,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "source_confirmation": {
+        "checks": [
+          {
+            "confirmed_origins": {},
+            "outcome": "issuer_origin_unconfirmed",
+            "sha256": "5431eba686a9242461036dc9111a479cb6d80c18fd75b2b87ecc1993af65fcc3",
+            "url": "https://www.nyse.com/quote/XNYS:MCD"
+          },
+          {
+            "confirmed_origins": {},
+            "outcome": "issuer_origin_unconfirmed",
+            "sha256": "106f4bad451a8ba94988eff7545ab0a244b5024ab4c63f321e3c7efda89e7aed",
+            "url": "https://www.sec.gov/Archives/edgar/data/63908/000006390826000035/mcd-20251231.htm"
+          }
+        ],
+        "unresolved_leads": [
+          {
+            "label": "",
+            "search_rank": 11,
+            "url": "https://www.prnewswire.com/news-releases/mcdonalds-announces-quarterly-cash-dividend-302778095.html"
+          },
+          {
+            "label": "",
+            "search_rank": 12,
+            "url": "https://www.dividendmax.com/united-states/nyse/food-and-drug-retailers/mcdonalds-corp/dividends"
+          },
+          {
+            "label": "",
+            "search_rank": 13,
+            "url": "https://www.reddit.com/r/dividends/comments/1wjucu2/mcdonalds_mcd_dividend_increase_2026/"
+          },
+          {
+            "label": "",
+            "search_rank": 16,
+            "url": "https://www.morningstar.com/stocks/xnys/mcd/dividends"
+          },
+          {
+            "label": "",
+            "search_rank": 17,
+            "url": "https://www.nasdaq.com/articles/mcdonalds-now-dividend-king-buy-stock-now-start-collecting-dividends-march"
+          },
+          {
+            "label": "",
+            "search_rank": 18,
+            "url": "https://www.webull.com/news/15599758306640896"
+          },
+          {
+            "label": "",
+            "search_rank": 28,
+            "url": "https://www.prnewswire.com/news-releases/mcdonalds-announces-quarterly-cash-dividend-302679422.html"
+          },
+          {
+            "label": "",
+            "search_rank": 29,
+            "url": "https://stockevents.app/en/stock/MCD/dividends"
+          },
+          {
+            "label": "",
+            "search_rank": 30,
+            "url": "https://www.marketbeat.com/stocks/NYSE/MCD/dividend/"
+          },
+          {
+            "label": "",
+            "search_rank": 31,
+            "url": "https://stockanalysis.com/stocks/mcd/dividend/"
+          },
+          {
+            "label": "",
+            "search_rank": 32,
+            "url": "https://www.investing.com/equities/mcdonalds-dividends"
+          },
+          {
+            "label": "",
+            "search_rank": 33,
+            "url": "https://marketchameleon.com/Overview/MCD/Dividends/"
+          }
+        ]
+      },
+      "ticker": "MCD"
+    }
+  ],
+  "documents": [
+    {
+      "digest": "b9870966c73f53a49bedbe1efef4bd9e69839768419365cd65fcbdd49d8d437d",
+      "elapsed_ms": 46,
+      "links": [
+        {
+          "published": "2026-09-17",
+          "source_type": "ISSUER",
+          "ticker": "MCD",
+          "url": "https://mcdonalds.mediaroom.com/2026-09-17-McDONALDS-MARKS-50-CONSECUTIVE-YEARS-OF-DIVIDEND-INCREASES,-JOINING-THE-RANKS-OF-DIVIDEND-KINGS"
+        }
+      ],
+      "result": {
+        "evidence_url": "https://mcdonalds.mediaroom.com/2026-09-17-McDONALDS-MARKS-50-CONSECUTIVE-YEARS-OF-DIVIDEND-INCREASES,-JOINING-THE-RANKS-OF-DIVIDEND-KINGS",
+        "model_route": null,
+        "omitted_rows": 0,
+        "references": 8,
+        "rules_by_publication_date": {
+          "2026-09-17": [
+            {
+              "component": "regular",
+              "component_basis": "source_label",
+              "field_errors": {},
+              "field_evidence": {
+                "amount": {
+                  "quote": "dividend of $1.93 per share",
+                  "source": {
+                    "paragraph_id": "fallback1"
+                  },
+                  "span": [
+                    474,
+                    501
+                  ],
+                  "value": "1.93"
+                },
+                "pay_date": {
+                  "quote": "payable on December 15, 2026",
+                  "source": {
+                    "paragraph_id": "fallback1"
+                  },
+                  "span": [
+                    997,
+                    1025
+                  ],
+                  "value": "2026-12-15"
+                },
+                "record_date": {
+                  "quote": "shareholders of record at the close of business on December 1, 2026",
+                  "source": {
+                    "paragraph_id": "fallback1"
+                  },
+                  "span": [
+                    1029,
+                    1096
+                  ],
+                  "value": "2026-12-01"
+                }
+              },
+              "fields_grounded": 3,
+              "grounding_rejections": [],
+              "source": {
+                "paragraph_id": "fallback1"
+              }
+            }
+          ]
+        },
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "b9870966c73f53a49bedbe1efef4bd9e69839768419365cd65fcbdd49d8d437d",
+            "outcome": "selected",
+            "url": "https://mcdonalds.mediaroom.com/2026-09-17-McDONALDS-MARKS-50-CONSECUTIVE-YEARS-OF-DIVIDEND-INCREASES,-JOINING-THE-RANKS-OF-DIVIDEND-KINGS"
+          }
+        ],
+        "unresolved_rules_by_publication_date": {}
+      },
+      "status": "done"
+    }
+  ],
+  "mode": "pinned_sources_live_model",
+  "model": [],
+  "real_model_calls": 0,
+  "summary": {
+    "discovery_outcomes": {
+      "candidate_found": 1
+    },
+    "document_jobs": {
+      "done": 1
+    },
+    "model_budget": {
+      "reserved_or_spent_calls": 0,
+      "reserved_or_spent_tokens": 0,
+      "total_calls": 6,
+      "total_tokens": 40000
+    },
+    "model_jobs": {},
+    "model_routes": {},
+    "occurrences": 1,
+    "reported_usage": {},
+    "sec_status": {
+      "examined": 1
+    },
+    "securities": 1,
+    "simulated_usage": {},
+    "uncertain_model_jobs": 0
+  }
+}

@@ -1,0 +1,427 @@
+{
+  "audit": {
+    "entries": [
+      {
+        "action": "batch_initialized",
+        "actor": "rule",
+        "at": "2026-12-09T17:15:30.295275+00:00",
+        "config_sha256": "c58c5cd8d12a1113135a6f6478ffb31717759979b006b237ace79c0a1546c5c9",
+        "entry_hash": "a442d3af708c55cc8d03cf74b1654d571ae9f4ae77168d471443276a87d786a7",
+        "manifest_seed_count": 1,
+        "network_allowed": true,
+        "previous_hash": "",
+        "real_model_allowed": true,
+        "seeds_sha256": "1bce0f1290cf5367bd8308459cb9cd2f520891df815e873120e0231ea4e0d070",
+        "seq": 1,
+        "universe": [
+          "META"
+        ],
+        "versions": [
+          "us-batch-6",
+          "content-parse-3",
+          "chunk-select-3",
+          "ai-reference-prompt-7",
+          "ai-reference-1"
+        ]
+      },
+      {
+        "action": "slice_started",
+        "actor": "scheduler",
+        "at": "2026-12-09T17:15:30.304833+00:00",
+        "entry_hash": "4d37f926e4e84401fb3cb0fb9cb34ca1a4c66466c47cd82cd4348b1f8d33939b",
+        "max_jobs": 11,
+        "max_model_calls": 4,
+        "max_model_tokens": 12000,
+        "max_seconds": 300,
+        "previous_hash": "a442d3af708c55cc8d03cf74b1654d571ae9f4ae77168d471443276a87d786a7",
+        "retry_snapshots": false,
+        "seq": 2
+      },
+      {
+        "action": "discovery_recorded",
+        "actor": "rule",
+        "at": "2026-12-09T17:15:30.312425+00:00",
+        "attempts": [
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "10ed83f06c63aea1",
+              "fetched_at": "2026-12-09T17:12:39+00:00",
+              "published": null,
+              "sha256": "c5759c47e560da0a6906e0b5b19b23b16812e6c2880efa34adf91877ec8d6772"
+            },
+            "elapsed_ms": 921,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 1,
+            "source_type": "REGULATOR",
+            "step": "sec_submissions",
+            "url": "https://data.sec.gov/submissions/CIK0001326801.json"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "a4c018cb0a89a1ed",
+              "fetched_at": "2026-12-09T17:14:01+00:00",
+              "published": null,
+              "sha256": "048e753a3f104892949cd1e56ac6e0ebfb21c0b86c5aef8479d8c5ee40e9d8f2"
+            },
+            "elapsed_ms": 81550,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 2,
+            "source_type": "ISSUER",
+            "step": "official_ir_home",
+            "url": "https://investor.atmeta.com/investor-news/default.aspx"
+          },
+          {
+            "detail": "http 301 same-origin location https://investor.atmeta.com/home/default.aspx",
+            "document": {},
+            "elapsed_ms": 12818,
+            "from_cache": false,
+            "http_status": 301,
+            "outcome": "HTTP_ERROR",
+            "route_version": "independent-us-discovery",
+            "seq": 3,
+            "source_type": "ISSUER",
+            "step": "official_ir_root",
+            "url": "https://investor.atmeta.com/"
+          },
+          {
+            "detail": "timeout: waiting for headers",
+            "document": {},
+            "elapsed_ms": 24290,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "TIMEOUT",
+            "route_version": "independent-us-discovery",
+            "seq": 4,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://investor.atmeta.com/home/default.aspx"
+          },
+          {
+            "detail": "cooldown: shared host failure: timeout: waiting for headers",
+            "document": {},
+            "elapsed_ms": 0,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "SKIPPED_COOLDOWN",
+            "route_version": "independent-us-discovery",
+            "seq": 5,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://investor.atmeta.com/financials?section=quarterlyearnings"
+          },
+          {
+            "detail": "cooldown: shared host failure: timeout: waiting for headers",
+            "document": {},
+            "elapsed_ms": 0,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "SKIPPED_COOLDOWN",
+            "route_version": "independent-us-discovery",
+            "seq": 6,
+            "source_type": "ISSUER",
+            "step": "research_search_sitemap",
+            "url": "https://investor.atmeta.com/sitemap.xml"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+            "document": {},
+            "elapsed_ms": 49429,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 7,
+            "source_type": "VENDOR",
+            "step": "search_publisher_archive",
+            "url": "https://www.nasdaq.com/market-activity/stocks/meta/press-releases"
+          }
+        ],
+        "candidate_links": [],
+        "entry_hash": "d51415aedf2bbd25c380f33a083f4e500f2f1e0a9bd5cdb36088373834391962",
+        "previous_hash": "4d37f926e4e84401fb3cb0fb9cb34ca1a4c66466c47cd82cd4348b1f8d33939b",
+        "rejected": [],
+        "seq": 3,
+        "summary": {
+          "attempt_counts": {
+            "HTTP_ERROR": 1,
+            "OK": 2,
+            "ROBOTS_DISALLOWED": 1,
+            "SKIPPED_COOLDOWN": 2,
+            "TIMEOUT": 1
+          },
+          "candidate_checks": [],
+          "candidate_links": 0,
+          "coverage_gaps": [
+            "unresolved_discovery_leads",
+            "source_attempt_incomplete"
+          ],
+          "discovery_outcome": "source_gap",
+          "documents_available": 0,
+          "ir": {
+            "archive_pages": [
+              {
+                "sha256": "048e753a3f104892949cd1e56ac6e0ebfb21c0b86c5aef8479d8c5ee40e9d8f2",
+                "url": "https://investor.atmeta.com/investor-news/default.aspx"
+              }
+            ],
+            "archive_stop": "no_next_link",
+            "budget_limited": false,
+            "candidate_links": 0,
+            "complete": false,
+            "dated_articles": [],
+            "links_attempted": 0,
+            "ranked_links": 2,
+            "same_host_links": 0,
+            "scope": "configured issuer archive and same-host articles",
+            "status": "examined",
+            "unresolved_navigation": true,
+            "zero_links_reason": "no_eligible_same_host_links"
+          },
+          "origin": "manifest",
+          "rejected_links": 0,
+          "research_agent": {
+            "actions": 4,
+            "actions_by_type": {
+              "navigate": 4
+            },
+            "added_candidates": 0,
+            "audit_head": "21f5d11cc922e18759b319d74116aafacc4dee562943fad6ebaab365ceb76a4f",
+            "authority": "research_only",
+            "case_id": "e0ec60716c108291e33e10392646767d478018aff4d931570a155ed0304bee39",
+            "continuation": {
+              "blocked_hosts": [
+                "www.nasdaq.com"
+              ],
+              "frontier": [],
+              "state": "waiting_sources"
+            },
+            "coverage_complete": false,
+            "initial_candidates": 0,
+            "model_selections": 1,
+            "planner_calls": 1,
+            "planner_reported_tokens": {
+              "input": 818,
+              "output": 67
+            },
+            "remaining_evidence_need": null,
+            "rounds": 1,
+            "stop": "time_budget"
+          },
+          "review_leads": [],
+          "sec": {
+            "archive_page_gaps": [],
+            "archive_page_limit_reached": false,
+            "archive_pages_selected": 0,
+            "budget_limited": false,
+            "cik": "1326801",
+            "complete": false,
+            "filings": [],
+            "filings_attempted": 0,
+            "identity_sha256": "c5759c47e560da0a6906e0b5b19b23b16812e6c2880efa34adf91877ec8d6772",
+            "identity_source": "registered_cohort",
+            "matching_filings": 0,
+            "max_documents_per_filing": 2,
+            "older_index_not_examined": true,
+            "recent_list_oldest": "2024-07-17",
+            "retrieval": {
+              "document_access_failures": {},
+              "documents_read": 0,
+              "filing_indexes_read": 0,
+              "filing_indexes_unavailable": 0,
+              "unselected_filings": 0
+            },
+            "scope": "EDGAR recent current reports and selected exhibits",
+            "start_precedes_recent": false,
+            "status": "examined"
+          },
+          "ticker": "META"
+        },
+        "ticker": "META"
+      },
+      {
+        "action": "slice_stopped",
+        "actor": "scheduler",
+        "at": "2026-12-09T17:15:30.315682+00:00",
+        "elapsed_ms": 14,
+        "entry_hash": "c1fba2bbce15a46f70d1fbb08473b2fc930392f01b8bdd9ce860586aff9e3ce0",
+        "jobs_completed": {
+          "discovery": 1
+        },
+        "parse_cache": {
+          "hits": 0,
+          "misses": 0
+        },
+        "previous_hash": "d51415aedf2bbd25c380f33a083f4e500f2f1e0a9bd5cdb36088373834391962",
+        "seq": 4,
+        "stop_reason": "idle"
+      }
+    ],
+    "head": "c1fba2bbce15a46f70d1fbb08473b2fc930392f01b8bdd9ce860586aff9e3ce0",
+    "status": "verified"
+  },
+  "config": {
+    "caches": [
+      "E:\\work\\_UBS\\combined-ca\\runs\\optimize-20261210T0100\\iter-00-baseline\\ann-meta-2026-09-10\\snapshots"
+    ],
+    "discovery_limits": {
+      "max_archive_pages": 4,
+      "max_docs": 3,
+      "max_filings": 10,
+      "max_ir_links": 5,
+      "max_ir_pages": 3
+    },
+    "end": "2026-09-10",
+    "implementation_sha256": "95d07222ba62dae617d135851e2514b2922d2d66dd4519a7506e0705031db52b",
+    "live_model_id": "qwen4-max",
+    "registry": {
+      "META": {
+        "ir_home": "https://investor.atmeta.com/investor-news/default.aspx"
+      }
+    },
+    "simulate_model": false,
+    "start": "2026-09-10",
+    "versions": [
+      "us-batch-6",
+      "content-parse-3",
+      "chunk-select-3",
+      "ai-reference-prompt-7",
+      "ai-reference-1"
+    ]
+  },
+  "coverage": [
+    {
+      "attempt_counts": {
+        "HTTP_ERROR": 1,
+        "OK": 2,
+        "ROBOTS_DISALLOWED": 1,
+        "SKIPPED_COOLDOWN": 2,
+        "TIMEOUT": 1
+      },
+      "candidate_checks": [],
+      "candidate_links": 0,
+      "coverage_gaps": [
+        "unresolved_discovery_leads",
+        "source_attempt_incomplete"
+      ],
+      "discovery_outcome": "source_gap",
+      "documents_available": 0,
+      "elapsed_ms": 0,
+      "ir": {
+        "archive_pages": [
+          {
+            "sha256": "048e753a3f104892949cd1e56ac6e0ebfb21c0b86c5aef8479d8c5ee40e9d8f2",
+            "url": "https://investor.atmeta.com/investor-news/default.aspx"
+          }
+        ],
+        "archive_stop": "no_next_link",
+        "budget_limited": false,
+        "candidate_links": 0,
+        "complete": false,
+        "dated_articles": [],
+        "links_attempted": 0,
+        "ranked_links": 2,
+        "same_host_links": 0,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "examined",
+        "unresolved_navigation": true,
+        "zero_links_reason": "no_eligible_same_host_links"
+      },
+      "origin": "manifest",
+      "rejected_links": 0,
+      "research_agent": {
+        "actions": 4,
+        "actions_by_type": {
+          "navigate": 4
+        },
+        "added_candidates": 0,
+        "audit_head": "21f5d11cc922e18759b319d74116aafacc4dee562943fad6ebaab365ceb76a4f",
+        "authority": "research_only",
+        "case_id": "e0ec60716c108291e33e10392646767d478018aff4d931570a155ed0304bee39",
+        "continuation": {
+          "blocked_hosts": [
+            "www.nasdaq.com"
+          ],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 0,
+        "model_selections": 1,
+        "planner_calls": 1,
+        "planner_reported_tokens": {
+          "input": 818,
+          "output": 67
+        },
+        "remaining_evidence_need": null,
+        "rounds": 1,
+        "stop": "time_budget"
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "1326801",
+        "complete": false,
+        "filings": [],
+        "filings_attempted": 0,
+        "identity_sha256": "c5759c47e560da0a6906e0b5b19b23b16812e6c2880efa34adf91877ec8d6772",
+        "identity_source": "registered_cohort",
+        "matching_filings": 0,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2024-07-17",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 0,
+          "filing_indexes_read": 0,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "ticker": "META"
+    }
+  ],
+  "documents": [],
+  "mode": "pinned_sources_live_model",
+  "model": [],
+  "real_model_calls": 0,
+  "summary": {
+    "discovery_outcomes": {
+      "source_gap": 1
+    },
+    "document_jobs": {},
+    "model_budget": {
+      "reserved_or_spent_calls": 0,
+      "reserved_or_spent_tokens": 0,
+      "total_calls": 4,
+      "total_tokens": 12000
+    },
+    "model_jobs": {},
+    "model_routes": {},
+    "occurrences": 0,
+    "reported_usage": {},
+    "sec_status": {
+      "examined": 1
+    },
+    "securities": 1,
+    "simulated_usage": {},
+    "uncertain_model_jobs": 0
+  }
+}

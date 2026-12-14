@@ -1,0 +1,227 @@
+[
+  {
+    "attributed_release_leads": [],
+    "case_id": "54a2091a3319c4c2e87d7f4efe237045ab1a11fbf905b302a0e11067bfe87c6c",
+    "documents": [
+      {
+        "context_assessment": {
+          "cached": false,
+          "called": true,
+          "document_sha256": "3804715cac63cde72312e24b2799048346d6231080766b1b3ce394bad0d3bc6e",
+          "field_rejections": {
+            "amount": [
+              "invalid_field_shape"
+            ]
+          },
+          "input_tokens": 691,
+          "kind": "current",
+          "model_id": "qwen3.7-plus",
+          "output_tokens": 224,
+          "prompt_sha256": "b92e573b0cf963143160ffcdcc483c865d013b774b1e272d33736d8d9b1f63d4",
+          "proposed_terms": {
+            "pay_date": {
+              "alignment": "model_field_quote",
+              "quote": "paid on October 14, 2026",
+              "span": [
+                1083,
+                1107
+              ],
+              "value": "2026-10-14"
+            },
+            "record_date": {
+              "alignment": "model_field_quote",
+              "quote": "shareholders of record as of September 22, 2026",
+              "span": [
+                1111,
+                1158
+              ],
+              "value": "2026-09-22"
+            }
+          },
+          "quote": "In addition, the Company’s Board of Directors approved the third quarter 2026 dividend on its Common Stock in the amount of $0.25 per share (or $0.125 per share post-split) to be paid on October 14, 2026 to shareholders of record as of September 22, 2026.",
+          "rejected_terms": [
+            "amount"
+          ],
+          "span": [
+            904,
+            1159
+          ],
+          "status": "grounded_proposal",
+          "usage_event_id": "e9464fe483e34a3ab8a06dfb8049e6f2"
+        },
+        "document_review": {
+          "receipt_id": "40ab90c5fff54713aed07cec90cb6d0e",
+          "route": "incomplete_or_ambiguous",
+          "status": "completed"
+        },
+        "issues": [
+          "component_needs_review",
+          "model_grounding_incomplete",
+          "terms_incomplete"
+        ],
+        "missing_terms": [
+          "currency"
+        ],
+        "model_events": [
+          {
+            "component": "regular",
+            "component_basis": "model_proposal",
+            "fields": {},
+            "issues": [
+              "ambiguous_per_share_rate",
+              "event_fields_insufficient"
+            ],
+            "source": {
+              "paragraph_id": "p3"
+            }
+          }
+        ],
+        "publication_date": "2026-08-06",
+        "rule_events": [
+          {
+            "component": "unknown",
+            "component_basis": "unproven",
+            "declaration_span": [
+              931,
+              1158
+            ],
+            "fields": {
+              "amount": {
+                "quote": "$0.125 per share",
+                "source": {
+                  "paragraph_id": "p4"
+                },
+                "span": [
+                  1048,
+                  1064
+                ],
+                "value": "0.125"
+              },
+              "amount_basis": {
+                "quote": "$0.125 per share post-split) to be paid on October 14, 2026 to shareholders of record as of September 22, 2026",
+                "source": {
+                  "paragraph_id": "p4"
+                },
+                "span": [
+                  1048,
+                  1158
+                ],
+                "value": "post_split"
+              },
+              "cadence": {
+                "quote": "third quarter 2026 ",
+                "source": {
+                  "paragraph_id": "p4"
+                },
+                "span": [
+                  963,
+                  982
+                ],
+                "value": "quarterly"
+              },
+              "pay_date": {
+                "quote": "October 14, 2026",
+                "source": {
+                  "paragraph_id": "p4"
+                },
+                "span": [
+                  1091,
+                  1107
+                ],
+                "value": "2026-10-14"
+              },
+              "pre_split_amount_per_share": {
+                "quote": "$0.25 per share",
+                "source": {
+                  "paragraph_id": "p4"
+                },
+                "span": [
+                  1028,
+                  1043
+                ],
+                "value": "0.25"
+              },
+              "record_date": {
+                "quote": "September 22, 2026",
+                "source": {
+                  "paragraph_id": "p4"
+                },
+                "span": [
+                  1140,
+                  1158
+                ],
+                "value": "2026-09-22"
+              }
+            },
+            "issues": [
+              "component_needs_review"
+            ],
+            "source": {
+              "paragraph_id": "p4"
+            }
+          }
+        ],
+        "sha256": "3804715cac63cde72312e24b2799048346d6231080766b1b3ce394bad0d3bc6e",
+        "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926091969/tm2622441d1_ex99-1.htm"
+      }
+    ],
+    "issues": [
+      {
+        "reason": "component_needs_review",
+        "sha256": "3804715cac63cde72312e24b2799048346d6231080766b1b3ce394bad0d3bc6e",
+        "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926091969/tm2622441d1_ex99-1.htm"
+      },
+      {
+        "reason": "model_grounding_incomplete",
+        "sha256": "3804715cac63cde72312e24b2799048346d6231080766b1b3ce394bad0d3bc6e",
+        "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926091969/tm2622441d1_ex99-1.htm"
+      },
+      {
+        "reason": "terms_incomplete",
+        "sha256": "3804715cac63cde72312e24b2799048346d6231080766b1b3ce394bad0d3bc6e",
+        "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926091969/tm2622441d1_ex99-1.htm"
+      }
+    ],
+    "latest_known_candidate_publication": "2026-08-06",
+    "official_verdict": null,
+    "open_review_ids": [
+      "0551793c945cebcca0a30ed422db9315d03dfab1e7d75db49365c3338c3bb211",
+      "075bebcc6893ad0469f9d5a9cd72a09181a12e6b6a14479f09e47ab9a4e1bd4a",
+      "8d7fc3e219ebfe9cef8a07b83ef05e744f5ad7f4bd8089b5683c160a8e75715d"
+    ],
+    "research_audit_head": "c6fa6f06d1ebad4e6372a13ee866b7743675e3c6c4014b7ee2df1cd19d45e3f2",
+    "research_followup": {
+      "action": "find_corroborating_official_terms",
+      "component": "unknown",
+      "component_unresolved": true,
+      "document": "3804715cac63cde72312e24b2799048346d6231080766b1b3ce394bad0d3bc6e",
+      "event_key": "5937e2d4bf4583770cffd1dc253ff09c1c75f0ed75f85ab402a5a5730ee8ffef",
+      "fields": {
+        "amount": "0.125",
+        "amount_basis": "post_split",
+        "cadence": "quarterly",
+        "pay_date": "2026-10-14",
+        "pre_split_amount_per_share": "0.25",
+        "record_date": "2026-09-22"
+      },
+      "missing": [
+        "currency"
+      ],
+      "published": "2026-08-06"
+    },
+    "revision": "175ef9cc473ba2ea7beceb936c176e01cf8576e5be1f083b8f696caa45edb022",
+    "scope_complete": false,
+    "search_continuation": {
+      "blocked_hosts": [],
+      "frontier": [],
+      "state": "waiting_sources"
+    },
+    "search_stop": "no_new_permitted_leads",
+    "state": "human_review_required",
+    "ticker": "APH",
+    "window": [
+      "2026-08-06",
+      "2026-08-06"
+    ]
+  }
+]

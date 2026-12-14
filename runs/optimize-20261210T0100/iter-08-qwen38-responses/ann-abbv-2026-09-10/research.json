@@ -1,0 +1,679 @@
+{
+  "audit": {
+    "entries": [
+      {
+        "action": "batch_initialized",
+        "actor": "rule",
+        "at": "2026-12-10T07:52:36.613614+00:00",
+        "config_sha256": "c17221b67e88b9f20c0353e3036c9db28408ce280e420806049651cb7d1217f4",
+        "entry_hash": "37676e588e567fc6c4f95170822996ef51887c07244ce162048f59fc4ef4c8ab",
+        "manifest_seed_count": 1,
+        "network_allowed": true,
+        "previous_hash": "",
+        "real_model_allowed": true,
+        "seeds_sha256": "4c2205c3a5b67e8e2c05dab561f8c2357d6d7f4ef134eab6c74313b449e16d10",
+        "seq": 1,
+        "universe": [
+          "ABBV"
+        ],
+        "versions": [
+          "us-batch-6",
+          "content-parse-3",
+          "chunk-select-3",
+          "ai-reference-prompt-7",
+          "ai-reference-1"
+        ]
+      },
+      {
+        "action": "slice_started",
+        "actor": "scheduler",
+        "at": "2026-12-10T07:52:36.625674+00:00",
+        "entry_hash": "03994ef5f538c2be4fc60921f929b504a30ebb700533a48682198aa6dbedd6ae",
+        "max_jobs": 11,
+        "max_model_calls": 6,
+        "max_model_tokens": 40000,
+        "max_seconds": 300,
+        "previous_hash": "37676e588e567fc6c4f95170822996ef51887c07244ce162048f59fc4ef4c8ab",
+        "retry_snapshots": false,
+        "seq": 2
+      },
+      {
+        "action": "discovery_recorded",
+        "actor": "rule",
+        "at": "2026-12-10T07:52:36.634439+00:00",
+        "attempts": [
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "9b39a6376751eb7b",
+              "fetched_at": "2026-12-10T07:50:21+00:00",
+              "published": null,
+              "sha256": "ab82391464c4064d1bc5e655d5976cc5e0b9040ed64fa7d0c3759132fc951829"
+            },
+            "elapsed_ms": 8309,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 1,
+            "source_type": "REGULATOR",
+            "step": "sec_submissions",
+            "url": "https://data.sec.gov/submissions/CIK0001551152.json"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "018519cb9aff5418",
+              "fetched_at": "2026-12-10T07:50:30+00:00",
+              "published": null,
+              "sha256": "781f512d4fb6da87c9bb4c44ece9946dd9fd9fa50f32c9d986b7a1bc8097fbfc"
+            },
+            "elapsed_ms": 9847,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 2,
+            "source_type": "ISSUER",
+            "step": "official_ir_home",
+            "url": "https://news.abbvie.com/index.php"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "8d7b34d6736cb841",
+              "fetched_at": "2026-12-10T07:50:32+00:00",
+              "published": null,
+              "sha256": "f17efba1c785fc1e1841c3ae926f0fec6ca1c25f39fb46f2457c5bd9eda25c24"
+            },
+            "elapsed_ms": 1874,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 3,
+            "source_type": "ISSUER",
+            "step": "official_ir_feed",
+            "url": "https://news.abbvie.com/index.php?s=2429&pagetemplate=rss"
+          },
+          {
+            "detail": "timeout: reading response body",
+            "document": {},
+            "elapsed_ms": 18238,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "TIMEOUT",
+            "route_version": "independent-us-discovery",
+            "seq": 4,
+            "source_type": "ISSUER",
+            "step": "official_ir_root",
+            "url": "https://news.abbvie.com/"
+          },
+          {
+            "detail": "cooldown: shared host failure: timeout: reading response body",
+            "document": {},
+            "elapsed_ms": 1,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "SKIPPED_COOLDOWN",
+            "route_version": "independent-us-discovery",
+            "seq": 5,
+            "source_type": "ISSUER",
+            "step": "official_ir_announcement",
+            "url": "https://news.abbvie.com/2026-09-10-AbbVie-Declares-Quarterly-Dividend"
+          },
+          {
+            "detail": "cooldown: shared host failure: timeout: reading response body",
+            "document": {},
+            "elapsed_ms": 0,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "SKIPPED_COOLDOWN",
+            "route_version": "independent-us-discovery",
+            "seq": 6,
+            "source_type": "ISSUER",
+            "step": "official_ir_announcement",
+            "url": "https://news.abbvie.com/2026-09-10-AbbVie-Extends-Migraine-Leadership-with-Positive-Phase-3-Atogepant-Results-in-Menstrual-Migraine"
+          },
+          {
+            "detail": "cooldown: shared host failure: timeout: reading response body",
+            "document": {},
+            "elapsed_ms": 0,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "SKIPPED_COOLDOWN",
+            "route_version": "independent-us-discovery",
+            "seq": 7,
+            "source_type": "ISSUER",
+            "step": "official_ir_announcement",
+            "url": "https://news.abbvie.com/press-kits"
+          },
+          {
+            "detail": "timeout: waiting for headers",
+            "document": {},
+            "elapsed_ms": 6022,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "TIMEOUT",
+            "route_version": "independent-us-discovery",
+            "seq": 8,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://news.abbvie.com/email-alerts"
+          },
+          {
+            "detail": "cooldown: shared host failure: timeout: waiting for headers",
+            "document": {},
+            "elapsed_ms": 1,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "SKIPPED_COOLDOWN",
+            "route_version": "independent-us-discovery",
+            "seq": 9,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://news.abbvie.com/email-alerts?type=2"
+          },
+          {
+            "detail": "cooldown: shared host failure: timeout: waiting for headers",
+            "document": {},
+            "elapsed_ms": 0,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "SKIPPED_COOLDOWN",
+            "route_version": "independent-us-discovery",
+            "seq": 10,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://news.abbvie.com/index.php?s=2429"
+          },
+          {
+            "detail": "cooldown: shared host failure: timeout: waiting for headers",
+            "document": {},
+            "elapsed_ms": 0,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "SKIPPED_COOLDOWN",
+            "route_version": "independent-us-discovery",
+            "seq": 11,
+            "source_type": "ISSUER",
+            "step": "research_search_sitemap",
+            "url": "https://news.abbvie.com/sitemap.xml"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+            "document": {},
+            "elapsed_ms": 50650,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 12,
+            "source_type": "VENDOR",
+            "step": "search_publisher_archive",
+            "url": "https://www.nasdaq.com/market-activity/stocks/abbv/press-releases"
+          }
+        ],
+        "candidate_links": [],
+        "entry_hash": "5766d7d382b8b879e400105bca180275ac4b745880e748c607aadd33452d8840",
+        "previous_hash": "03994ef5f538c2be4fc60921f929b504a30ebb700533a48682198aa6dbedd6ae",
+        "rejected": [],
+        "seq": 3,
+        "summary": {
+          "attempt_counts": {
+            "OK": 3,
+            "ROBOTS_DISALLOWED": 1,
+            "SKIPPED_COOLDOWN": 6,
+            "TIMEOUT": 2
+          },
+          "candidate_checks": [],
+          "candidate_links": 0,
+          "coverage_gaps": [
+            "ir_snapshot_or_budget_gap",
+            "unresolved_discovery_leads",
+            "source_attempt_incomplete"
+          ],
+          "discovery_outcome": "source_gap",
+          "documents_available": 0,
+          "ir": {
+            "archive_pages": [
+              {
+                "sha256": "781f512d4fb6da87c9bb4c44ece9946dd9fd9fa50f32c9d986b7a1bc8097fbfc",
+                "url": "https://news.abbvie.com/index.php"
+              }
+            ],
+            "archive_stop": "no_next_link",
+            "budget_limited": true,
+            "candidate_links": 5,
+            "cdx_urls": [
+              "https://news.abbvie.com/2026-09-10-AbbVie-Declares-Quarterly-Dividend",
+              "https://news.abbvie.com/2026-09-10-AbbVie-Extends-Migraine-Leadership-with-Positive-Phase-3-Atogepant-Results-in-Menstrual-Migraine"
+            ],
+            "complete": false,
+            "dated_articles": [],
+            "feed": {
+              "ok": true,
+              "sha256": "f17efba1c785fc1e1841c3ae926f0fec6ca1c25f39fb46f2457c5bd9eda25c24",
+              "url": "https://news.abbvie.com/index.php?s=2429&pagetemplate=rss"
+            },
+            "links_attempted": 3,
+            "ranked_links": 15,
+            "same_host_links": 13,
+            "scope": "configured issuer archive and same-host articles",
+            "status": "examined",
+            "unresolved_articles": [
+              {
+                "reason": "cooldown: shared host failure: timeout: reading response body",
+                "sha256": "",
+                "url": "https://news.abbvie.com/2026-09-10-AbbVie-Declares-Quarterly-Dividend"
+              },
+              {
+                "reason": "cooldown: shared host failure: timeout: reading response body",
+                "sha256": "",
+                "url": "https://news.abbvie.com/2026-09-10-AbbVie-Extends-Migraine-Leadership-with-Positive-Phase-3-Atogepant-Results-in-Menstrual-Migraine"
+              },
+              {
+                "reason": "cooldown: shared host failure: timeout: reading response body",
+                "sha256": "",
+                "url": "https://news.abbvie.com/press-kits"
+              }
+            ]
+          },
+          "origin": "manifest",
+          "rejected_links": 0,
+          "research_agent": {
+            "actions": 8,
+            "actions_by_type": {
+              "navigate": 6,
+              "read": 2
+            },
+            "added_candidates": 0,
+            "audit_head": "2730f02b6994937aa911ad1a03de140551338e992f50770666b81db93ddd4c9e",
+            "authority": "research_only",
+            "case_id": "9f6d7d127a6afce5df0c9e38bac666dc2c3a745eff12f02a7fb11488d96b8ef9",
+            "continuation": {
+              "blocked_hosts": [
+                "www.nasdaq.com"
+              ],
+              "frontier": [],
+              "state": "waiting_sources"
+            },
+            "coverage_complete": false,
+            "initial_candidates": 0,
+            "model_selections": 1,
+            "planner_calls": 1,
+            "planner_reported_tokens": {
+              "input": 1124,
+              "output": 49
+            },
+            "remaining_evidence_need": null,
+            "rounds": 1,
+            "stop": "no_new_permitted_leads"
+          },
+          "review_leads": [],
+          "sec": {
+            "archive_page_gaps": [],
+            "archive_page_limit_reached": false,
+            "archive_pages_selected": 0,
+            "budget_limited": false,
+            "cik": "1551152",
+            "complete": false,
+            "filings": [],
+            "filings_attempted": 0,
+            "identity_sha256": "ab82391464c4064d1bc5e655d5976cc5e0b9040ed64fa7d0c3759132fc951829",
+            "identity_source": "registered_cohort",
+            "matching_filings": 0,
+            "max_documents_per_filing": 2,
+            "older_index_not_examined": true,
+            "recent_list_oldest": "2017-05-09",
+            "retrieval": {
+              "document_access_failures": {},
+              "documents_read": 0,
+              "filing_indexes_read": 0,
+              "filing_indexes_unavailable": 0,
+              "unselected_filings": 0
+            },
+            "scope": "EDGAR recent current reports and selected exhibits",
+            "start_precedes_recent": false,
+            "status": "examined"
+          },
+          "source_confirmation": {
+            "checks": [],
+            "unresolved_leads": [
+              {
+                "label": "",
+                "search_rank": 2,
+                "url": "https://www.prnewswire.com/news-releases/abbvie-declares-quarterly-dividend-302875664.html"
+              },
+              {
+                "label": "",
+                "search_rank": 3,
+                "url": "https://www.dividendinvestor.com/dividend-news/20260910/abbvie-inc-nyse-abbv-declared-a-dividend-of-$1.7300-per-share/"
+              },
+              {
+                "label": "",
+                "search_rank": 4,
+                "url": "https://investors.abbvie.com/stock-dividends"
+              },
+              {
+                "label": "",
+                "search_rank": 5,
+                "url": "https://finance.biggo.com/news/ir_ABBV_20260910_f47a07872901"
+              },
+              {
+                "label": "",
+                "search_rank": 6,
+                "url": "https://www.tradingview.com/news/prnewswire:efa58ecf907f4:0-abbvie-declares-quarterly-dividend/"
+              },
+              {
+                "label": "",
+                "search_rank": 7,
+                "url": "https://www.moomoo.com/news/post/76093248/press-release-abbvie-declares-quarterly-dividend"
+              },
+              {
+                "label": "",
+                "search_rank": 8,
+                "url": "https://www.stocktitan.net/news/ABBV/abb-vie-declares-quarterly-67qx3757ycjj.html"
+              },
+              {
+                "label": "",
+                "search_rank": 9,
+                "url": "https://investors.abbvie.com/news-releases/news-release-details/abbvie-reports-third-quarter-2026-financial-results"
+              },
+              {
+                "label": "",
+                "search_rank": 10,
+                "url": "https://investors.abbvie.com/news-releases/news-release-details/abbvie-declares-quarterly-dividend-13"
+              },
+              {
+                "label": "",
+                "search_rank": 11,
+                "url": "https://www.dividendmax.com/united-states/nyse/pharmaceuticals-and-biotechnology/abbvie-inc/dividends"
+              },
+              {
+                "label": "",
+                "search_rank": 12,
+                "url": "https://investors.abbvie.com/news-releases/news-release-details/abbvie-declares-quarterly-dividend-3"
+              },
+              {
+                "label": "",
+                "search_rank": 13,
+                "url": "https://www.prnewswire.com/news-releases/abbvie-declares-quarterly-dividend-301231095.html"
+              }
+            ]
+          },
+          "ticker": "ABBV"
+        },
+        "ticker": "ABBV"
+      },
+      {
+        "action": "slice_stopped",
+        "actor": "scheduler",
+        "at": "2026-12-10T07:52:36.638878+00:00",
+        "elapsed_ms": 18,
+        "entry_hash": "26a6f98d05dde1df594adb8c6c2aed37c47abe845a69fd4e2166a99cc9ba8d36",
+        "jobs_completed": {
+          "discovery": 1
+        },
+        "parse_cache": {
+          "hits": 0,
+          "misses": 0
+        },
+        "previous_hash": "5766d7d382b8b879e400105bca180275ac4b745880e748c607aadd33452d8840",
+        "seq": 4,
+        "stop_reason": "idle"
+      }
+    ],
+    "head": "26a6f98d05dde1df594adb8c6c2aed37c47abe845a69fd4e2166a99cc9ba8d36",
+    "status": "verified"
+  },
+  "config": {
+    "caches": [
+      "E:\\work\\_UBS\\combined-ca\\runs\\optimize-20261210T0100\\iter-08-qwen38-responses\\ann-abbv-2026-09-10\\snapshots"
+    ],
+    "discovery_limits": {
+      "max_archive_pages": 4,
+      "max_docs": 3,
+      "max_filings": 10,
+      "max_ir_links": 5,
+      "max_ir_pages": 3
+    },
+    "end": "2026-09-10",
+    "implementation_sha256": "c0ad5dafb68e00badaeeb06400daf63d6300b08ceed9df484f684593c8887917",
+    "live_model_id": "qwen3.8-max",
+    "registry": {
+      "ABBV": {
+        "ir_home": "https://news.abbvie.com/index.php"
+      }
+    },
+    "simulate_model": false,
+    "start": "2026-09-10",
+    "versions": [
+      "us-batch-6",
+      "content-parse-3",
+      "chunk-select-3",
+      "ai-reference-prompt-7",
+      "ai-reference-1"
+    ]
+  },
+  "coverage": [
+    {
+      "attempt_counts": {
+        "OK": 3,
+        "ROBOTS_DISALLOWED": 1,
+        "SKIPPED_COOLDOWN": 6,
+        "TIMEOUT": 2
+      },
+      "candidate_checks": [],
+      "candidate_links": 0,
+      "coverage_gaps": [
+        "ir_snapshot_or_budget_gap",
+        "unresolved_discovery_leads",
+        "source_attempt_incomplete"
+      ],
+      "discovery_outcome": "source_gap",
+      "documents_available": 0,
+      "elapsed_ms": 0,
+      "ir": {
+        "archive_pages": [
+          {
+            "sha256": "781f512d4fb6da87c9bb4c44ece9946dd9fd9fa50f32c9d986b7a1bc8097fbfc",
+            "url": "https://news.abbvie.com/index.php"
+          }
+        ],
+        "archive_stop": "no_next_link",
+        "budget_limited": true,
+        "candidate_links": 5,
+        "cdx_urls": [
+          "https://news.abbvie.com/2026-09-10-AbbVie-Declares-Quarterly-Dividend",
+          "https://news.abbvie.com/2026-09-10-AbbVie-Extends-Migraine-Leadership-with-Positive-Phase-3-Atogepant-Results-in-Menstrual-Migraine"
+        ],
+        "complete": false,
+        "dated_articles": [],
+        "feed": {
+          "ok": true,
+          "sha256": "f17efba1c785fc1e1841c3ae926f0fec6ca1c25f39fb46f2457c5bd9eda25c24",
+          "url": "https://news.abbvie.com/index.php?s=2429&pagetemplate=rss"
+        },
+        "links_attempted": 3,
+        "ranked_links": 15,
+        "same_host_links": 13,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "examined",
+        "unresolved_articles": [
+          {
+            "reason": "cooldown: shared host failure: timeout: reading response body",
+            "sha256": "",
+            "url": "https://news.abbvie.com/2026-09-10-AbbVie-Declares-Quarterly-Dividend"
+          },
+          {
+            "reason": "cooldown: shared host failure: timeout: reading response body",
+            "sha256": "",
+            "url": "https://news.abbvie.com/2026-09-10-AbbVie-Extends-Migraine-Leadership-with-Positive-Phase-3-Atogepant-Results-in-Menstrual-Migraine"
+          },
+          {
+            "reason": "cooldown: shared host failure: timeout: reading response body",
+            "sha256": "",
+            "url": "https://news.abbvie.com/press-kits"
+          }
+        ]
+      },
+      "origin": "manifest",
+      "rejected_links": 0,
+      "research_agent": {
+        "actions": 8,
+        "actions_by_type": {
+          "navigate": 6,
+          "read": 2
+        },
+        "added_candidates": 0,
+        "audit_head": "2730f02b6994937aa911ad1a03de140551338e992f50770666b81db93ddd4c9e",
+        "authority": "research_only",
+        "case_id": "9f6d7d127a6afce5df0c9e38bac666dc2c3a745eff12f02a7fb11488d96b8ef9",
+        "continuation": {
+          "blocked_hosts": [
+            "www.nasdaq.com"
+          ],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 0,
+        "model_selections": 1,
+        "planner_calls": 1,
+        "planner_reported_tokens": {
+          "input": 1124,
+          "output": 49
+        },
+        "remaining_evidence_need": null,
+        "rounds": 1,
+        "stop": "no_new_permitted_leads"
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "1551152",
+        "complete": false,
+        "filings": [],
+        "filings_attempted": 0,
+        "identity_sha256": "ab82391464c4064d1bc5e655d5976cc5e0b9040ed64fa7d0c3759132fc951829",
+        "identity_source": "registered_cohort",
+        "matching_filings": 0,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2017-05-09",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 0,
+          "filing_indexes_read": 0,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "source_confirmation": {
+        "checks": [],
+        "unresolved_leads": [
+          {
+            "label": "",
+            "search_rank": 2,
+            "url": "https://www.prnewswire.com/news-releases/abbvie-declares-quarterly-dividend-302875664.html"
+          },
+          {
+            "label": "",
+            "search_rank": 3,
+            "url": "https://www.dividendinvestor.com/dividend-news/20260910/abbvie-inc-nyse-abbv-declared-a-dividend-of-$1.7300-per-share/"
+          },
+          {
+            "label": "",
+            "search_rank": 4,
+            "url": "https://investors.abbvie.com/stock-dividends"
+          },
+          {
+            "label": "",
+            "search_rank": 5,
+            "url": "https://finance.biggo.com/news/ir_ABBV_20260910_f47a07872901"
+          },
+          {
+            "label": "",
+            "search_rank": 6,
+            "url": "https://www.tradingview.com/news/prnewswire:efa58ecf907f4:0-abbvie-declares-quarterly-dividend/"
+          },
+          {
+            "label": "",
+            "search_rank": 7,
+            "url": "https://www.moomoo.com/news/post/76093248/press-release-abbvie-declares-quarterly-dividend"
+          },
+          {
+            "label": "",
+            "search_rank": 8,
+            "url": "https://www.stocktitan.net/news/ABBV/abb-vie-declares-quarterly-67qx3757ycjj.html"
+          },
+          {
+            "label": "",
+            "search_rank": 9,
+            "url": "https://investors.abbvie.com/news-releases/news-release-details/abbvie-reports-third-quarter-2026-financial-results"
+          },
+          {
+            "label": "",
+            "search_rank": 10,
+            "url": "https://investors.abbvie.com/news-releases/news-release-details/abbvie-declares-quarterly-dividend-13"
+          },
+          {
+            "label": "",
+            "search_rank": 11,
+            "url": "https://www.dividendmax.com/united-states/nyse/pharmaceuticals-and-biotechnology/abbvie-inc/dividends"
+          },
+          {
+            "label": "",
+            "search_rank": 12,
+            "url": "https://investors.abbvie.com/news-releases/news-release-details/abbvie-declares-quarterly-dividend-3"
+          },
+          {
+            "label": "",
+            "search_rank": 13,
+            "url": "https://www.prnewswire.com/news-releases/abbvie-declares-quarterly-dividend-301231095.html"
+          }
+        ]
+      },
+      "ticker": "ABBV"
+    }
+  ],
+  "documents": [],
+  "mode": "pinned_sources_live_model",
+  "model": [],
+  "real_model_calls": 0,
+  "summary": {
+    "discovery_outcomes": {
+      "source_gap": 1
+    },
+    "document_jobs": {},
+    "model_budget": {
+      "reserved_or_spent_calls": 0,
+      "reserved_or_spent_tokens": 0,
+      "total_calls": 6,
+      "total_tokens": 40000
+    },
+    "model_jobs": {},
+    "model_routes": {},
+    "occurrences": 0,
+    "reported_usage": {},
+    "sec_status": {
+      "examined": 1
+    },
+    "securities": 1,
+    "simulated_usage": {},
+    "uncertain_model_jobs": 0
+  }
+}

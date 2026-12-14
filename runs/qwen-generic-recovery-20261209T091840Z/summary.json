@@ -1,0 +1,268 @@
+{
+  "wall_seconds": 192.09,
+  "input": "ticker and announcement date; no reference URLs",
+  "tasks": [
+    {
+      "task": {
+        "id": "ann-bmy-2026-09-16",
+        "type": "ann",
+        "ticker": "BMY",
+        "target": "2026-09-16",
+        "start": "2026-09-16",
+        "end": "2026-09-16",
+        "prospective": false
+      },
+      "execution": {
+        "exit_code": 0,
+        "wall_seconds": 75.44
+      },
+      "finished": true,
+      "elapsed_seconds": 74.59,
+      "model_config": "ready",
+      "verdicts": {
+        "needs_evidence": 1
+      },
+      "references": [
+        {
+          "reference_id": "bmy-div-2026-10-02",
+          "reference_url": "https://news.bms.com/news/details/2026/Bristol-Myers-Squibb-Announces-Dividend-b1c83a522/default.aspx",
+          "found_event": false,
+          "ambiguous": false,
+          "located_source": false,
+          "read_source": false,
+          "reference_link_in_gpt_hits": false,
+          "expected_fields": {
+            "amount": "0.63",
+            "record_date": "2026-10-02",
+            "pay_date": "2026-11-02"
+          },
+          "field_result": null,
+          "matched_sources": []
+        }
+      ],
+      "nonmatched_candidate_groups": 0,
+      "gpt": [
+        {
+          "operation": "choose_next_tool",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 820,
+          "output_tokens": 74,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        }
+      ],
+      "web_observations": [],
+      "access_gaps": [
+        {
+          "step": "official_ir_root",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 301 same-origin location https://news.bms.com/news/default.aspx",
+          "url": "https://news.bms.com/",
+          "http_status": 301
+        },
+        {
+          "step": "research_search_index",
+          "outcome": "TIMEOUT",
+          "detail": "timeout: waiting for headers",
+          "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=dividend+domainis%3Anews.bms.com&mode=ArtList&format=json&maxrecords=15&startdatetime=20260916040000&enddatetime=20260917035959&sort=DateDesc",
+          "http_status": null
+        },
+        {
+          "step": "search_publisher_archive",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+          "url": "https://www.nasdaq.com/market-activity/stocks/bmy/press-releases",
+          "http_status": null
+        },
+        {
+          "step": "research_search_sitemap",
+          "outcome": "NOT_FOUND",
+          "detail": "not found",
+          "url": "https://news.bms.com/sitemap.xml",
+          "http_status": 404
+        }
+      ]
+    },
+    {
+      "task": {
+        "id": "ann-wfc-2026-10-27",
+        "type": "ann",
+        "ticker": "WFC",
+        "target": "2026-10-27",
+        "start": "2026-10-27",
+        "end": "2026-10-27",
+        "prospective": false
+      },
+      "execution": {
+        "exit_code": 0,
+        "wall_seconds": 139.5
+      },
+      "finished": true,
+      "elapsed_seconds": 138.6,
+      "model_config": "ready",
+      "verdicts": {
+        "needs_evidence": 1
+      },
+      "references": [
+        {
+          "reference_id": "wfc-div-2026-11-06",
+          "reference_url": "https://newsroom.wf.com/news-releases/news-details/2026/Wells-Fargo--Company-Announces-Common-Stock-Dividend-0b1bbf11b/default.aspx",
+          "found_event": false,
+          "ambiguous": false,
+          "located_source": false,
+          "read_source": false,
+          "reference_link_in_gpt_hits": false,
+          "expected_fields": {
+            "amount": "0.50",
+            "record_date": "2026-11-06",
+            "pay_date": "2026-12-01"
+          },
+          "field_result": null,
+          "matched_sources": []
+        }
+      ],
+      "nonmatched_candidate_groups": 0,
+      "gpt": [
+        {
+          "operation": "choose_next_tool",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 878,
+          "output_tokens": 80,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        }
+      ],
+      "web_observations": [],
+      "access_gaps": [
+        {
+          "step": "official_ir_root",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 301 same-origin location https://newsroom.wf.com/overview/default.aspx",
+          "url": "https://newsroom.wf.com/",
+          "http_status": 301
+        },
+        {
+          "step": "research_search_index",
+          "outcome": "TIMEOUT",
+          "detail": "timeout: waiting for headers",
+          "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=dividend+domainis%3Anewsroom.wf.com&mode=ArtList&format=json&maxrecords=15&startdatetime=20261027040000&enddatetime=20261028035959&sort=DateDesc",
+          "http_status": null
+        },
+        {
+          "step": "research_search_site",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 301",
+          "url": "https://newsroom.wf.com/search-results?SearchTerm=dividend",
+          "http_status": 301
+        },
+        {
+          "step": "search_publisher_archive",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt unreachable; not assuming permission (RemoteDisconnected)",
+          "url": "https://www.nasdaq.com/market-activity/stocks/wfc/press-releases",
+          "http_status": null
+        },
+        {
+          "step": "research_search_sitemap",
+          "outcome": "NOT_FOUND",
+          "detail": "not found",
+          "url": "https://newsroom.wf.com/sitemap.xml",
+          "http_status": 404
+        }
+      ]
+    },
+    {
+      "task": {
+        "id": "ann-syk-2026-08-05",
+        "type": "ann",
+        "ticker": "SYK",
+        "target": "2026-08-05",
+        "start": "2026-08-05",
+        "end": "2026-08-05",
+        "prospective": false
+      },
+      "execution": {
+        "exit_code": 0,
+        "wall_seconds": 192.08
+      },
+      "finished": true,
+      "elapsed_seconds": 191.15,
+      "model_config": "ready",
+      "verdicts": {
+        "needs_evidence": 1
+      },
+      "references": [
+        {
+          "reference_id": "syk-div-2026-09-30",
+          "reference_url": "https://investors.stryker.com/press-releases/news-details/2026/Stryker-declares-an-0-88-per-share-quarterly-dividend-cabaf911d/default.aspx",
+          "found_event": false,
+          "ambiguous": false,
+          "located_source": false,
+          "read_source": false,
+          "reference_link_in_gpt_hits": false,
+          "expected_fields": {
+            "amount": "0.88",
+            "record_date": "2026-09-30",
+            "pay_date": "2026-10-30"
+          },
+          "field_result": null,
+          "matched_sources": []
+        }
+      ],
+      "nonmatched_candidate_groups": 0,
+      "gpt": [
+        {
+          "operation": "choose_next_tool",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 870,
+          "output_tokens": 82,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "qwen4-max",
+          "returned_model": "qwen4-max"
+        }
+      ],
+      "web_observations": [],
+      "access_gaps": [
+        {
+          "step": "official_ir_root",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 301 same-origin location https://investors.stryker.com/home/default.aspx",
+          "url": "https://investors.stryker.com/",
+          "http_status": 301
+        },
+        {
+          "step": "research_search_index",
+          "outcome": "TIMEOUT",
+          "detail": "timeout: waiting for headers",
+          "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=dividend+domainis%3Ainvestors.stryker.com&mode=ArtList&format=json&maxrecords=15&startdatetime=20260805040000&enddatetime=20260806035959&sort=DateDesc",
+          "http_status": null
+        },
+        {
+          "step": "search_publisher_archive",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+          "url": "https://www.nasdaq.com/market-activity/stocks/syk/press-releases",
+          "http_status": null
+        },
+        {
+          "step": "research_search_sitemap",
+          "outcome": "NOT_FOUND",
+          "detail": "not found",
+          "url": "https://investors.stryker.com/sitemap.xml",
+          "http_status": 404
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+[
+  {
+    "attributed_release_leads": [],
+    "case_id": "f51364e14c039e5d46591fd613fd14246a1ebcd63f40ac563283dc30f4b7be21",
+    "documents": [
+      {
+        "context_assessment": {
+          "cached": false,
+          "called": true,
+          "document_sha256": "d86a786deb7ddeea018024a7d63209d2820d6bc79f81bf8d7b7dcc08372debbb",
+          "field_rejections": {
+            "pay_date": [
+              "date_roles.pay_date: quote does not support this date role"
+            ],
+            "record_date": [
+              "date_roles.record_date: quote does not support this date role"
+            ]
+          },
+          "input_tokens": 505,
+          "kind": "current",
+          "model_id": "qwen3.8-max",
+          "output_tokens": 148,
+          "prompt_sha256": "8a721eb2e6443ac69d07878d9fd7be9a1d94405cc3a702faf4c2a659b90f8c6c",
+          "proposed_terms": {
+            "amount": {
+              "alignment": "model_field_quote",
+              "quote": "$0.32 per common share",
+              "span": [
+                2413,
+                2435
+              ],
+              "value": "0.32"
+            }
+          },
+          "quote": "The Board of Directors of The Charles Schwab Corporation at its meeting today declared a regular quarterly cash dividend of $0.32 per common share. The dividend is payable November 27, 2026 to stockholders of record as of the close of business on November 13, 2026.",
+          "rejected_terms": [
+            "pay_date",
+            "record_date"
+          ],
+          "span": [
+            2289,
+            2554
+          ],
+          "status": "grounded_proposal",
+          "usage_event_id": "d1b817e8006b40a3b6bf9036087476f0"
+        },
+        "document_review": {
+          "receipt_id": "b2c1fed655d04b4ca27a81cdd22e3a64",
+          "route": "no_rule_event",
+          "status": "completed"
+        },
+        "issues": [
+          "model_found_event_missing_from_rules",
+          "model_grounding_incomplete",
+          "no_grounded_rule_event"
+        ],
+        "model_events": [
+          {
+            "component": "regular",
+            "component_basis": "model_proposal",
+            "fields": {},
+            "issues": [
+              "event_fields_insufficient",
+              "unproven_or_unsupported_declaration"
+            ],
+            "source": {
+              "paragraph_id": "p2"
+            }
+          },
+          {
+            "component": "regular",
+            "fields": {
+              "amount": {
+                "quote": "$0.32 per common share",
+                "source": {
+                  "paragraph_id": "context_proposal"
+                },
+                "span": [
+                  2413,
+                  2435
+                ],
+                "value": "0.32"
+              },
+              "pay_date": {
+                "quote": "payable November 27, 2026",
+                "source": {
+                  "paragraph_id": "context_quote_date"
+                },
+                "span": [
+                  2453,
+                  2478
+                ],
+                "value": "2026-11-27"
+              }
+            },
+            "issues": [],
+            "source": {
+              "paragraph_id": "context_proposal"
+            }
+          }
+        ],
+        "publication_date": "2026-10-22",
+        "rule_events": [],
+        "sha256": "d86a786deb7ddeea018024a7d63209d2820d6bc79f81bf8d7b7dcc08372debbb",
+        "url": "https://pressroom.aboutschwab.com/news-details/2026/Schwab-Declares-Quarterly-Common-Stock-Dividend-and-Declares-Preferred-Stock-Dividends-17329222a/default.aspx"
+      }
+    ],
+    "issues": [
+      {
+        "reason": "model_found_event_missing_from_rules",
+        "sha256": "d86a786deb7ddeea018024a7d63209d2820d6bc79f81bf8d7b7dcc08372debbb",
+        "url": "https://pressroom.aboutschwab.com/news-details/2026/Schwab-Declares-Quarterly-Common-Stock-Dividend-and-Declares-Preferred-Stock-Dividends-17329222a/default.aspx"
+      },
+      {
+        "reason": "model_grounding_incomplete",
+        "sha256": "d86a786deb7ddeea018024a7d63209d2820d6bc79f81bf8d7b7dcc08372debbb",
+        "url": "https://pressroom.aboutschwab.com/news-details/2026/Schwab-Declares-Quarterly-Common-Stock-Dividend-and-Declares-Preferred-Stock-Dividends-17329222a/default.aspx"
+      },
+      {
+        "reason": "no_grounded_rule_event",
+        "sha256": "d86a786deb7ddeea018024a7d63209d2820d6bc79f81bf8d7b7dcc08372debbb",
+        "url": "https://pressroom.aboutschwab.com/news-details/2026/Schwab-Declares-Quarterly-Common-Stock-Dividend-and-Declares-Preferred-Stock-Dividends-17329222a/default.aspx"
+      }
+    ],
+    "latest_known_candidate_publication": "2026-10-22",
+    "official_verdict": null,
+    "open_review_ids": [
+      "224f08de883839b9350cdb96572faf1de6051e04964edc07705ddac550dce836",
+      "9874893e24b78cacca65decc8eafff6b428b10a5e6e5d6e8d120a1a123fa4356",
+      "e0825f5edc34191795a73b6f6d3e073b8eb77b20a44c2fdbc8e7f8cf3603c341"
+    ],
+    "research_audit_head": "5df6774e0660d508af82b1cf56e18d7f04f6625208b41d36045bef9602a4a374",
+    "research_followup": {
+      "action": "find_corroborating_official_terms",
+      "document": "d86a786deb7ddeea018024a7d63209d2820d6bc79f81bf8d7b7dcc08372debbb",
+      "missing": [
+        "currency"
+      ],
+      "published": "2026-10-22"
+    },
+    "revision": "a9d03487ee1085887e6a2ef0ae70e3d73104f3700fbba6d18c67dbb9d63fc984",
+    "scope_complete": false,
+    "search_continuation": {
+      "blocked_hosts": [],
+      "frontier": [],
+      "state": "waiting_sources"
+    },
+    "search_stop": "no_new_permitted_leads",
+    "source_confirmation": {
+      "checks": [],
+      "unresolved_leads": [
+        {
+          "label": "",
+          "search_rank": 2,
+          "url": "https://www.moomoo.com/news/post/1002068835/press-release-schwab-declares-quarterly-common-stock-dividend-and-declares"
+        },
+        {
+          "label": "",
+          "search_rank": 5,
+          "url": "https://www.schwabassetmanagement.com/section/press-releases"
+        },
+        {
+          "label": "",
+          "search_rank": 6,
+          "url": "https://www.morningstar.com/news/business-wire/20261022366235/schwab-declares-quarterly-common-stock-dividend-and-declares-preferred-stock-dividends"
+        },
+        {
+          "label": "",
+          "search_rank": 7,
+          "url": "https://content.schwab.com/web/retail/public/about-schwab/schwab_q3_2026_earnings_release.pdf"
+        },
+        {
+          "label": "",
+          "search_rank": 9,
+          "url": "https://www.aboutschwab.com/financial-reports"
+        },
+        {
+          "label": "",
+          "search_rank": 11,
+          "url": "https://www.moomoo.com/th/news/post/1002068835/press-release-schwab-declares-quarterly-common-stock-dividend-and-declares"
+        },
+        {
+          "label": "",
+          "search_rank": 12,
+          "url": "https://www.dividendinvestor.com/dividend-news/20261022/schwab-charles-corp-the-nyse-schw-declared-a-dividend-of-$0.3200-per-share/"
+        },
+        {
+          "label": "",
+          "search_rank": 13,
+          "url": "https://www.vermoegenszentrum.ch/en/stock-exchange-and-markets/news/charles-schwab-announces-dividend-rusd-01501517350-unit"
+        },
+        {
+          "label": "",
+          "search_rank": 14,
+          "url": "https://www.webull.com/news/15799429572502528"
+        },
+        {
+          "label": "",
+          "search_rank": 15,
+          "url": "https://content.schwab.com/web/retail/public/about-schwab/schw_oct2026_press_release.pdf"
+        },
+        {
+          "label": "",
+          "search_rank": 16,
+          "url": "https://www.businesswire.com/news/home/20261022366235/en/Schwab-Declares-Quarterly-Common-Stock-Dividend-and-Declares-Preferred-Stock-Dividends"
+        },
+        {
+          "label": "",
+          "search_rank": 17,
+          "url": "https://www.marketscreener.com/news/the-charles-schwab-corporation-declares-quarterly-common-stock-dividend-payable-on-november-27-202-ce785cded08af527"
+        }
+      ]
+    },
+    "state": "human_review_required",
+    "ticker": "SCHW",
+    "window": [
+      "2026-10-22",
+      "2026-10-22"
+    ]
+  }
+]

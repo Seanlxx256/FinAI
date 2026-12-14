@@ -1,0 +1,136 @@
+{
+  "acquisition_elapsed_ms": 74807,
+  "candidate_count": 0,
+  "end": "2026-09-16",
+  "mode": "monitor-capture",
+  "securities": [
+    {
+      "attempt_counts": {
+        "NOT_FOUND": 1,
+        "ROBOTS_DISALLOWED": 1
+      },
+      "attempts": [
+        {
+          "detail": "not found",
+          "document": {},
+          "elapsed_ms": 9228,
+          "from_cache": false,
+          "http_status": 404,
+          "outcome": "NOT_FOUND",
+          "route_version": "independent-us-discovery",
+          "seq": 1,
+          "source_type": "ISSUER",
+          "step": "research_search_sitemap",
+          "url": "https://news.bms.com/sitemap.xml"
+        },
+        {
+          "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+          "document": {},
+          "elapsed_ms": 49727,
+          "from_cache": false,
+          "http_status": null,
+          "outcome": "ROBOTS_DISALLOWED",
+          "route_version": "independent-us-discovery",
+          "seq": 2,
+          "source_type": "VENDOR",
+          "step": "search_publisher_archive",
+          "url": "https://www.nasdaq.com/market-activity/stocks/bmy/press-releases"
+        }
+      ],
+      "candidates": [],
+      "error_diagnostic": {
+        "frames": [
+          {
+            "file": "run_independent_discovery.py",
+            "function": "_work",
+            "line": 280
+          },
+          {
+            "file": "us_discovery.py",
+            "function": "discover",
+            "line": 608
+          },
+          {
+            "file": "sec.py",
+            "function": "submissions",
+            "line": 91
+          },
+          {
+            "file": "net.py",
+            "function": "fetch_json",
+            "line": 618
+          },
+          {
+            "file": "net.py",
+            "function": "fetch",
+            "line": 504
+          },
+          {
+            "file": "net.py",
+            "function": "_write_cache",
+            "line": 365
+          },
+          {
+            "file": "snapshots.py",
+            "function": "preserve",
+            "line": 60
+          },
+          {
+            "file": "<stdin>",
+            "function": "atomic_write",
+            "line": 34
+          }
+        ],
+        "type": "FileNotFoundError"
+      },
+      "error_type": "FileNotFoundError",
+      "ir": {
+        "status": "scope_unknown"
+      },
+      "research_agent": {
+        "actions": 4,
+        "actions_by_type": {
+          "navigate": 4
+        },
+        "added_candidates": 0,
+        "audit_head": "6cfe48491b0016cadd96bd77c9d4ca37cc51cfdaff961f48f8f1884b9c0b8d77",
+        "authority": "research_only",
+        "case_id": "c3744368f0936620e8cec3ff1f6c974aaa8bd4f1478082d2051711ba9ac11422",
+        "continuation": {
+          "blocked_hosts": [
+            "www.nasdaq.com"
+          ],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 0,
+        "model_selections": 1,
+        "planner_calls": 1,
+        "planner_reported_tokens": {
+          "input": 773,
+          "output": 81
+        },
+        "remaining_evidence_need": null,
+        "rounds": 1,
+        "stop": "no_new_permitted_leads"
+      },
+      "review_leads": [],
+      "sec": {
+        "status": "discovery_failed"
+      },
+      "source_confirmation": {
+        "checks": [],
+        "unresolved_leads": [
+          {
+            "label": "Bristol Myers Squibb Announces Dividend",
+            "search_rank": 1,
+            "url": "https://www.businesswire.com/news/home/20260916783123/en/Bristol-Myers-Squibb-Announces-Dividend"
+          }
+        ]
+      },
+      "ticker": "BMY"
+    }
+  ],
+  "start": "2026-09-16"
+}

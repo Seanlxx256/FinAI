@@ -1,0 +1,666 @@
+{
+  "audit": {
+    "entries": [
+      {
+        "action": "batch_initialized",
+        "actor": "rule",
+        "at": "2026-12-10T12:47:37.350854+00:00",
+        "config_sha256": "e6672468f67883bb6032d2759877cfa3745a4b62cf4ebf54662ccf1d83761241",
+        "entry_hash": "f7ec5d1c63af87e227530bed5b4a80b4240d963fdf60befad97da7fc4792244a",
+        "manifest_seed_count": 1,
+        "network_allowed": true,
+        "previous_hash": "",
+        "real_model_allowed": true,
+        "seeds_sha256": "77646d14281396ca2e3ff5bcf2b1ad669bb040c6060dcf017709bbde550fe5a6",
+        "seq": 1,
+        "universe": [
+          "JNJ"
+        ],
+        "versions": [
+          "us-batch-6",
+          "content-parse-3",
+          "chunk-select-3",
+          "ai-reference-prompt-7",
+          "ai-reference-1"
+        ]
+      },
+      {
+        "action": "slice_started",
+        "actor": "scheduler",
+        "at": "2026-12-10T12:47:37.359907+00:00",
+        "entry_hash": "0654d0f419ead66f1324328bb99f4a9da765bcf78dbc75574c5b20f0bf6dd569",
+        "max_jobs": 11,
+        "max_model_calls": 6,
+        "max_model_tokens": 40000,
+        "max_seconds": 300,
+        "previous_hash": "f7ec5d1c63af87e227530bed5b4a80b4240d963fdf60befad97da7fc4792244a",
+        "retry_snapshots": false,
+        "seq": 2
+      },
+      {
+        "action": "discovery_recorded",
+        "actor": "rule",
+        "at": "2026-12-10T12:47:37.367709+00:00",
+        "attempts": [
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "b4823b079a865611",
+              "fetched_at": "2026-12-10T12:45:35+00:00",
+              "published": null,
+              "sha256": "da510551e171f49da5738587ed0053b9ed8ad28210cdf7956941dd9918bf08a8"
+            },
+            "elapsed_ms": 2126,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 1,
+            "source_type": "REGULATOR",
+            "step": "sec_submissions",
+            "url": "https://data.sec.gov/submissions/CIK0000200406.json"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "ea7af5f373578a4d",
+              "fetched_at": "2026-12-10T12:45:37+00:00",
+              "published": null,
+              "sha256": "ea3ce001fbc06bf823a027f4bb80511c00566bbbd09f5001ebda36b376e713d6"
+            },
+            "elapsed_ms": 2409,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 2,
+            "source_type": "REGULATOR",
+            "step": "sec_filing_index",
+            "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000189/index.json"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "0000200406-26-000189",
+              "content_quality": "ok",
+              "doc_id": "548c914f1699838f",
+              "fetched_at": "2026-12-10T12:45:39+00:00",
+              "published": "2026-10-13",
+              "sha256": "0820e17be0a6df4b283d7744ec3690445be7f3c3f43fad6bf367bf29806698fa"
+            },
+            "elapsed_ms": 1568,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 3,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000189/a2026q3exhibit991.htm"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "0000200406-26-000189",
+              "content_quality": "ok",
+              "doc_id": "55ec311e22947d6c",
+              "fetched_at": "2026-12-10T12:45:42+00:00",
+              "published": "2026-10-13",
+              "sha256": "3dc033b72174344bfc6df155e930b4e4c2e1ce3142c9ada1f4a51b0729d1b785"
+            },
+            "elapsed_ms": 2686,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 4,
+            "source_type": "REGULATOR",
+            "step": "sec_exhibit_document",
+            "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000189/a2026q3exhibit992.htm"
+          },
+          {
+            "detail": "http 301 same-origin location https://www.investor.jnj.com/overview/default.aspx",
+            "document": {},
+            "elapsed_ms": 1875,
+            "from_cache": false,
+            "http_status": 301,
+            "outcome": "HTTP_ERROR",
+            "route_version": "independent-us-discovery",
+            "seq": 5,
+            "source_type": "ISSUER",
+            "step": "official_ir_home",
+            "url": "https://www.investor.jnj.com/"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "c3f8a848d628dacc",
+              "fetched_at": "2026-12-10T12:45:55+00:00",
+              "published": null,
+              "render": "unavailable: no chrome binary",
+              "render_decision": "no_rendered_document",
+              "sha256": "fb3b52c3921de187315521dabf3918136299040f5d437029840ffcdee8298ece"
+            },
+            "elapsed_ms": 11291,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 6,
+            "source_type": "ISSUER",
+            "step": "official_ir_archive_page",
+            "url": "https://www.investor.jnj.com/overview/default.aspx"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "ddb9e82bf4fb5c5e",
+              "fetched_at": "2026-12-10T12:46:05+00:00",
+              "published": null,
+              "render": "unavailable: no chrome binary",
+              "render_decision": "no_rendered_document",
+              "sha256": "b51708c6a471e6e5d57fe90940f4ac3f1d9ceafc257942241e8ced4e4ec523de"
+            },
+            "elapsed_ms": 9363,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 7,
+            "source_type": "ISSUER",
+            "step": "official_ir_announcement",
+            "url": "https://www.investor.jnj.com/stock-info/dividend-history/default.aspx"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "61ae7da00c1f880e",
+              "fetched_at": "2026-12-10T12:46:15+00:00",
+              "published": null,
+              "render": "unavailable: no chrome binary",
+              "render_decision": "no_rendered_document",
+              "sha256": "a4e1ef1725b8826ab97e460e10d28d6787a509e64c8b055078b8d76b233dbbb1"
+            },
+            "elapsed_ms": 10198,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 8,
+            "source_type": "ISSUER",
+            "step": "official_ir_announcement",
+            "url": "https://www.investor.jnj.com/pipeline/2026-Key-events/default.aspx"
+          },
+          {
+            "detail": "not found",
+            "document": {},
+            "elapsed_ms": 2201,
+            "from_cache": false,
+            "http_status": 404,
+            "outcome": "NOT_FOUND",
+            "route_version": "independent-us-discovery",
+            "seq": 9,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://johnson.mediaroom.com/index.php?s=2429"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "aa5529ee5587395c",
+              "fetched_at": "2026-12-10T12:46:25+00:00",
+              "published": null,
+              "render": "unavailable: no chrome binary",
+              "render_decision": "no_rendered_document",
+              "sha256": "115222b5e86628688ac3dd6833ac788f308a7b73cb46ad11ad48612399f378e1"
+            },
+            "elapsed_ms": 6088,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 10,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://www.investor.jnj.com/investor-news/default.aspx"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "05210edfc554741b",
+              "fetched_at": "2026-12-10T12:46:35+00:00",
+              "published": null,
+              "render": "unavailable: no chrome binary",
+              "render_decision": "no_rendered_document",
+              "sha256": "7866adc6e0e768a8803f4d954cfbcdf234363b31210b140081cc8c8964d6fedf"
+            },
+            "elapsed_ms": 10165,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 11,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://www.investor.jnj.com/resources/investor-faqs/default.aspx"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+            "document": {},
+            "elapsed_ms": 50664,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 12,
+            "source_type": "VENDOR",
+            "step": "search_publisher_archive",
+            "url": "https://www.nasdaq.com/market-activity/stocks/jnj/press-releases"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "90d2b31543e459d1",
+              "fetched_at": "2026-12-10T12:47:27+00:00",
+              "published": null,
+              "render": "unavailable: no chrome binary",
+              "render_decision": "no_rendered_document",
+              "sha256": "3ec3e91d5703aad1aa8815e2eed2e5dc5fe03df2f8d66155500cace8a0c05bb2"
+            },
+            "elapsed_ms": 1682,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 13,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://www.investor.jnj.com/financials/quarterly-results/default.aspx"
+          },
+          {
+            "detail": "not found",
+            "document": {},
+            "elapsed_ms": 9077,
+            "from_cache": false,
+            "http_status": 404,
+            "outcome": "NOT_FOUND",
+            "route_version": "independent-us-discovery",
+            "seq": 14,
+            "source_type": "ISSUER",
+            "step": "research_search_sitemap",
+            "url": "https://www.investor.jnj.com/sitemap.xml"
+          }
+        ],
+        "candidate_links": [],
+        "entry_hash": "3de924788557d96ecd832b560f7febc6d66665e746dda439452dc6abbcba841e",
+        "previous_hash": "0654d0f419ead66f1324328bb99f4a9da765bcf78dbc75574c5b20f0bf6dd569",
+        "rejected": [],
+        "seq": 3,
+        "summary": {
+          "attempt_counts": {
+            "HTTP_ERROR": 1,
+            "NOT_FOUND": 2,
+            "OK": 10,
+            "ROBOTS_DISALLOWED": 1
+          },
+          "candidate_checks": [
+            {
+              "doc_id": "548c914f1699838f",
+              "outcome": "rejected",
+              "reason": "no_distribution_candidate",
+              "sha256": "0820e17be0a6df4b283d7744ec3690445be7f3c3f43fad6bf367bf29806698fa",
+              "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000189/a2026q3exhibit991.htm"
+            },
+            {
+              "doc_id": "55ec311e22947d6c",
+              "outcome": "rejected",
+              "reason": "no_distribution_candidate",
+              "sha256": "3dc033b72174344bfc6df155e930b4e4c2e1ce3142c9ada1f4a51b0729d1b785",
+              "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000189/a2026q3exhibit992.htm"
+            },
+            {
+              "doc_id": "ddb9e82bf4fb5c5e",
+              "outcome": "rejected",
+              "reason": "no_distribution_candidate",
+              "sha256": "b51708c6a471e6e5d57fe90940f4ac3f1d9ceafc257942241e8ced4e4ec523de",
+              "url": "https://www.investor.jnj.com/stock-info/dividend-history/default.aspx"
+            },
+            {
+              "doc_id": "61ae7da00c1f880e",
+              "outcome": "rejected",
+              "reason": "no_distribution_candidate",
+              "sha256": "a4e1ef1725b8826ab97e460e10d28d6787a509e64c8b055078b8d76b233dbbb1",
+              "url": "https://www.investor.jnj.com/pipeline/2026-Key-events/default.aspx"
+            }
+          ],
+          "candidate_links": 0,
+          "coverage_gaps": [
+            "source_attempt_incomplete"
+          ],
+          "discovery_outcome": "source_gap",
+          "documents_available": 4,
+          "ir": {
+            "archive_pages": [
+              {
+                "sha256": "fb3b52c3921de187315521dabf3918136299040f5d437029840ffcdee8298ece",
+                "url": "https://www.investor.jnj.com/overview/default.aspx"
+              }
+            ],
+            "archive_stop": "no_next_link",
+            "background_pages": [
+              {
+                "sha256": "b51708c6a471e6e5d57fe90940f4ac3f1d9ceafc257942241e8ced4e4ec523de",
+                "url": "https://www.investor.jnj.com/stock-info/dividend-history/default.aspx"
+              }
+            ],
+            "budget_limited": false,
+            "candidate_links": 2,
+            "cdx_urls": [],
+            "complete": false,
+            "dated_articles": [],
+            "links_attempted": 2,
+            "ranked_links": 6,
+            "same_host_links": 2,
+            "scope": "configured issuer archive and same-host articles",
+            "status": "examined"
+          },
+          "origin": "manifest",
+          "rejected_links": 0,
+          "research_agent": {
+            "actions": 9,
+            "actions_by_type": {
+              "navigate": 7,
+              "read": 2
+            },
+            "added_candidates": 0,
+            "audit_head": "6cc8cbf35be934b23bffa05be1d6cbded2b26111e25d93e933d7fe954bbec433",
+            "authority": "research_only",
+            "case_id": "4c568897d9343efe43161866d87b52e80150620de798616e9039caada4da1624",
+            "continuation": {
+              "blocked_hosts": [
+                "api.openai.com",
+                "www.nasdaq.com"
+              ],
+              "frontier": [],
+              "state": "waiting_sources"
+            },
+            "coverage_complete": false,
+            "initial_candidates": 0,
+            "model_selections": 0,
+            "planner_calls": 1,
+            "planner_reported_tokens": {},
+            "remaining_evidence_need": null,
+            "rounds": 1,
+            "stop": "no_new_permitted_leads"
+          },
+          "review_leads": [],
+          "sec": {
+            "archive_page_gaps": [],
+            "archive_page_limit_reached": false,
+            "archive_pages_selected": 0,
+            "budget_limited": false,
+            "cik": "200406",
+            "complete": false,
+            "filings": [
+              {
+                "accession": "0000200406-26-000189",
+                "filed": "2026-10-13",
+                "form": "8-K",
+                "items": "2.02,9.01",
+                "primary_document": "jnj-20261013.htm",
+                "selected": true
+              }
+            ],
+            "filings_attempted": 1,
+            "identity_sha256": "da510551e171f49da5738587ed0053b9ed8ad28210cdf7956941dd9918bf08a8",
+            "identity_source": "registered_cohort",
+            "matching_filings": 1,
+            "max_documents_per_filing": 2,
+            "older_index_not_examined": true,
+            "recent_list_oldest": "2018-09-13",
+            "retrieval": {
+              "document_access_failures": {},
+              "documents_read": 2,
+              "filing_indexes_read": 1,
+              "filing_indexes_unavailable": 0,
+              "unselected_filings": 0
+            },
+            "scope": "EDGAR recent current reports and selected exhibits",
+            "start_precedes_recent": false,
+            "status": "examined"
+          },
+          "ticker": "JNJ"
+        },
+        "ticker": "JNJ"
+      },
+      {
+        "action": "slice_stopped",
+        "actor": "scheduler",
+        "at": "2026-12-10T12:47:37.371290+00:00",
+        "elapsed_ms": 14,
+        "entry_hash": "f89eb159c2b596411bbfa57035a3367fcc4581fd509bd68075d748b0cc7812c7",
+        "jobs_completed": {
+          "discovery": 1
+        },
+        "parse_cache": {
+          "hits": 0,
+          "misses": 0
+        },
+        "previous_hash": "3de924788557d96ecd832b560f7febc6d66665e746dda439452dc6abbcba841e",
+        "seq": 4,
+        "stop_reason": "idle"
+      }
+    ],
+    "head": "f89eb159c2b596411bbfa57035a3367fcc4581fd509bd68075d748b0cc7812c7",
+    "status": "verified"
+  },
+  "config": {
+    "caches": [
+      "E:\\work\\_UBS\\combined-ca\\runs\\optimize-20261210T0100\\diag-qwen3827b-main3\\ann-jnj-2026-10-13\\snapshots"
+    ],
+    "discovery_limits": {
+      "max_archive_pages": 4,
+      "max_docs": 3,
+      "max_filings": 10,
+      "max_ir_links": 5,
+      "max_ir_pages": 3
+    },
+    "end": "2026-10-13",
+    "implementation_sha256": "31994c75fc2efbf4c382f3192817343e985c70ff8ea4228671d25ff60c539830",
+    "live_model_id": "qwen3.8-27b",
+    "registry": {
+      "JNJ": {
+        "ir_home": "https://www.investor.jnj.com/"
+      }
+    },
+    "simulate_model": false,
+    "start": "2026-10-13",
+    "versions": [
+      "us-batch-6",
+      "content-parse-3",
+      "chunk-select-3",
+      "ai-reference-prompt-7",
+      "ai-reference-1"
+    ]
+  },
+  "coverage": [
+    {
+      "attempt_counts": {
+        "HTTP_ERROR": 1,
+        "NOT_FOUND": 2,
+        "OK": 10,
+        "ROBOTS_DISALLOWED": 1
+      },
+      "candidate_checks": [
+        {
+          "doc_id": "548c914f1699838f",
+          "outcome": "rejected",
+          "reason": "no_distribution_candidate",
+          "sha256": "0820e17be0a6df4b283d7744ec3690445be7f3c3f43fad6bf367bf29806698fa",
+          "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000189/a2026q3exhibit991.htm"
+        },
+        {
+          "doc_id": "55ec311e22947d6c",
+          "outcome": "rejected",
+          "reason": "no_distribution_candidate",
+          "sha256": "3dc033b72174344bfc6df155e930b4e4c2e1ce3142c9ada1f4a51b0729d1b785",
+          "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000189/a2026q3exhibit992.htm"
+        },
+        {
+          "doc_id": "ddb9e82bf4fb5c5e",
+          "outcome": "rejected",
+          "reason": "no_distribution_candidate",
+          "sha256": "b51708c6a471e6e5d57fe90940f4ac3f1d9ceafc257942241e8ced4e4ec523de",
+          "url": "https://www.investor.jnj.com/stock-info/dividend-history/default.aspx"
+        },
+        {
+          "doc_id": "61ae7da00c1f880e",
+          "outcome": "rejected",
+          "reason": "no_distribution_candidate",
+          "sha256": "a4e1ef1725b8826ab97e460e10d28d6787a509e64c8b055078b8d76b233dbbb1",
+          "url": "https://www.investor.jnj.com/pipeline/2026-Key-events/default.aspx"
+        }
+      ],
+      "candidate_links": 0,
+      "coverage_gaps": [
+        "source_attempt_incomplete"
+      ],
+      "discovery_outcome": "source_gap",
+      "documents_available": 4,
+      "elapsed_ms": 0,
+      "ir": {
+        "archive_pages": [
+          {
+            "sha256": "fb3b52c3921de187315521dabf3918136299040f5d437029840ffcdee8298ece",
+            "url": "https://www.investor.jnj.com/overview/default.aspx"
+          }
+        ],
+        "archive_stop": "no_next_link",
+        "background_pages": [
+          {
+            "sha256": "b51708c6a471e6e5d57fe90940f4ac3f1d9ceafc257942241e8ced4e4ec523de",
+            "url": "https://www.investor.jnj.com/stock-info/dividend-history/default.aspx"
+          }
+        ],
+        "budget_limited": false,
+        "candidate_links": 2,
+        "cdx_urls": [],
+        "complete": false,
+        "dated_articles": [],
+        "links_attempted": 2,
+        "ranked_links": 6,
+        "same_host_links": 2,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "examined"
+      },
+      "origin": "manifest",
+      "rejected_links": 0,
+      "research_agent": {
+        "actions": 9,
+        "actions_by_type": {
+          "navigate": 7,
+          "read": 2
+        },
+        "added_candidates": 0,
+        "audit_head": "6cc8cbf35be934b23bffa05be1d6cbded2b26111e25d93e933d7fe954bbec433",
+        "authority": "research_only",
+        "case_id": "4c568897d9343efe43161866d87b52e80150620de798616e9039caada4da1624",
+        "continuation": {
+          "blocked_hosts": [
+            "api.openai.com",
+            "www.nasdaq.com"
+          ],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 0,
+        "model_selections": 0,
+        "planner_calls": 1,
+        "planner_reported_tokens": {},
+        "remaining_evidence_need": null,
+        "rounds": 1,
+        "stop": "no_new_permitted_leads"
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "200406",
+        "complete": false,
+        "filings": [
+          {
+            "accession": "0000200406-26-000189",
+            "filed": "2026-10-13",
+            "form": "8-K",
+            "items": "2.02,9.01",
+            "primary_document": "jnj-20261013.htm",
+            "selected": true
+          }
+        ],
+        "filings_attempted": 1,
+        "identity_sha256": "da510551e171f49da5738587ed0053b9ed8ad28210cdf7956941dd9918bf08a8",
+        "identity_source": "registered_cohort",
+        "matching_filings": 1,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2018-09-13",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 2,
+          "filing_indexes_read": 1,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "ticker": "JNJ"
+    }
+  ],
+  "documents": [],
+  "mode": "pinned_sources_live_model",
+  "model": [],
+  "real_model_calls": 0,
+  "summary": {
+    "discovery_outcomes": {
+      "source_gap": 1
+    },
+    "document_jobs": {},
+    "model_budget": {
+      "reserved_or_spent_calls": 0,
+      "reserved_or_spent_tokens": 0,
+      "total_calls": 6,
+      "total_tokens": 40000
+    },
+    "model_jobs": {},
+    "model_routes": {},
+    "occurrences": 0,
+    "reported_usage": {},
+    "sec_status": {
+      "examined": 1
+    },
+    "securities": 1,
+    "simulated_usage": {},
+    "uncertain_model_jobs": 0
+  }
+}

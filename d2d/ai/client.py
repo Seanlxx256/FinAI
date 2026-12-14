@@ -41,7 +41,8 @@ ENV_PROFILE = "CA_EVIDENCE_MODEL_PROFILE"
 ENV_TRANSPORT = "CA_EVIDENCE_MODEL_TRANSPORT"
 
 DEFAULT_ALLOWED_HOSTS = ("api.openai.com",)
-REQUEST_PROFILES = {"chat", "completion_tokens", "responses_web", "qwen_chat", "qwen_responses_web"}
+REQUEST_PROFILES = {"chat", "completion_tokens", "responses_web", "qwen_chat",
+                    "qwen_responses_web", "qwen_chat_turbo", "qwen_chat_web_turbo"}
 
 
 def is_qwen_host(host):
@@ -50,6 +51,7 @@ def is_qwen_host(host):
         or re.fullmatch(r"[a-z0-9-]+\.(?:cn-beijing|ap-southeast-1|cn-hongkong|us-east-1|eu-central-1|ap-northeast-1)\.maas\.aliyuncs\.com", host)
     ))
 _SYSTEM_CURL = "/usr/bin/curl"
+_WINDOWS_CURL = Path(os.environ.get("SystemRoot", r"C:\Windows")) / "System32" / "curl.exe"
 _MAX_RESPONSE_BYTES = 2_000_000
 
 
@@ -60,6 +62,10 @@ class ModelTransportError(OSError):
 
 
 def _macos_post(endpoint, api_key, body, timeout):
+    return _system_curl_post(_SYSTEM_CURL, endpoint, api_key, body, timeout)
+
+
+def _system_curl_post(curl_path, endpoint, api_key, body, timeout):
     """Use system curl's native trust. Pass credentials through stdin only."""
     # curl config accepts double-quoted values and escaped backslashes/quotes.
     config = ('header = ' + json.dumps('Authorization: Bearer ' + api_key) + '\n'
@@ -67,7 +73,7 @@ def _macos_post(endpoint, api_key, body, timeout):
     env = {k: v for k, v in os.environ.items() if k not in (ENV_API_KEY, "OPENAI_API_KEY")}
     try:
         result = subprocess.run(
-            [_SYSTEM_CURL, "--disable", "--silent", "--show-error", "--proto", "=https",
+            [str(curl_path), "--disable", "--silent", "--show-error", "--proto", "=https",
              "--connect-timeout", str(timeout), "--max-time", str(timeout),
              "--max-filesize", str(_MAX_RESPONSE_BYTES), "--header", "Content-Type: application/json",
              "--config", "-", "--write-out", "\n%{http_code}", "--url", endpoint],
@@ -281,8 +287,12 @@ class EnvHttpClient:
             if not is_qwen_host(parts.hostname) or parts.path != expected_path:
                 raise ValueError("Qwen requires an Alibaba Model Studio compatible endpoint")
         self.profile = profile
-        if transport != "python" and (transport != "macos_curl" or sys.platform != "darwin"
-                                      or not Path(_SYSTEM_CURL).is_file()):
+        valid_transport = (transport == "python"
+                           or (transport == "macos_curl" and sys.platform == "darwin"
+                               and Path(_SYSTEM_CURL).is_file())
+                           or (transport == "windows_curl" and sys.platform == "win32"
+                               and _WINDOWS_CURL.is_file()))
+        if not valid_transport:
             raise ValueError("unsupported model transport")
         self.transport = transport
         self.usage_store = UsageStore(parts.hostname, model_id, usage_db, prices)
@@ -294,6 +304,11 @@ class EnvHttpClient:
 
     def web_search_client(self):
         from urllib.parse import urlsplit
+        if self.profile == "qwen_chat_turbo":
+            host = urlsplit(self.endpoint).hostname
+            return EnvHttpClient(self.endpoint, self._key, self.model_id, (host,),
+                                 profile="qwen_chat_web_turbo", transport=self.transport,
+                                 usage_db=self.usage_store.path, prices=self.usage_store.prices)
         if self.profile == "qwen_chat":
             parts = urlsplit(self.endpoint)
             endpoint = f"https://{parts.hostname}/compatible-mode/v1/responses"
@@ -349,7 +364,11 @@ class EnvHttpClient:
         return response
 
     def _send(self, system, user, max_output_tokens, timeout):
+        chat_web = self.profile == "qwen_chat_web_turbo"
         web = self.profile in ('responses_web', 'qwen_responses_web')
+        if chat_web:
+            system += (' Return a JSON object with a results array. Each element must have a url and title. '
+                       'Use only URLs actually found in the search. Return an empty array if no source matches.')
         request = {"model": self.model_id,
                    "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
         if self.profile == "qwen_responses_web":
@@ -365,8 +384,13 @@ class EnvHttpClient:
             request["max_completion_tokens"] = max_output_tokens
         else:
             request.update(max_tokens=max_output_tokens, temperature=0)
-            if self.profile == "qwen_chat":
+            if self.profile in ("qwen_chat", "qwen_chat_turbo", "qwen_chat_web_turbo"):
                 request["enable_thinking"] = False
+            if chat_web:
+                request.update(enable_search=True, include_tool_usage=True,
+                               search_options={"search_strategy": "turbo", "forced_search": True,
+                                               "enable_source": True},
+                               response_format={"type": "json_object"})
         body = json.dumps(request).encode()
         t0 = time.monotonic()
         try:
@@ -374,6 +398,8 @@ class EnvHttpClient:
                 raise TimeoutError("model call has no remaining time")
             if self.transport == "macos_curl":
                 raw = _macos_post(self.endpoint, self._key, body, timeout)
+            elif self.transport == "windows_curl":
+                raw = _system_curl_post(_WINDOWS_CURL, self.endpoint, self._key, body, timeout)
             else:
                 req = urllib.request.Request(self.endpoint, data=body, headers={
                     "Content-Type": "application/json", "Authorization": "Bearer " + self._key})
@@ -401,7 +427,7 @@ class EnvHttpClient:
                     exc.close()
             response.error = redact(f"{type(exc).__name__}: {exc}", self._secrets)
             response.error_kind = _request_error(exc)
-            if web:
+            if web or chat_web:
                 response.web_search_calls = None
             response.retryable = (exc.code in (429, 500, 502, 503, 504) if isinstance(exc, urllib.error.HTTPError)
                                   else isinstance(exc, (urllib.error.URLError, TimeoutError)))
@@ -411,7 +437,10 @@ class EnvHttpClient:
             response = self._provider_usage(payload, latency)
         except (KeyError, TypeError, ValueError):
             return ModelResponse(error="invalid_provider_response", error_kind="invalid_provider_response",
-                                 latency_ms=latency, model_id=self.model_id, web_search_calls=None if web else 0)
+                                 latency_ms=latency, model_id=self.model_id,
+                                 web_search_calls=None if web or chat_web else 0)
+        if chat_web:
+            return self._qwen_chat_search_sources(payload, response)
         if web:
             return self._web_sources(payload, response)
         try:
@@ -422,6 +451,66 @@ class EnvHttpClient:
             response.text, response.finish_reason = text, finish
         except (KeyError, IndexError, TypeError):
             response.error = response.error_kind = "invalid_provider_response"
+        return response
+
+    def _qwen_chat_search_sources(self, payload, response):
+        from urllib.parse import urlsplit
+
+        try:
+            count = payload["usage"]["x_tools"]["search"]["count"]
+        except (KeyError, TypeError):
+            count = None
+        response.web_search_calls = count if type(count) is int and count >= 0 else None
+        if not response.web_search_calls:
+            response.error = response.error_kind = "web_search_not_confirmed"
+            return response
+        # Prefer the provider's own search_info.search_results. These URLs come
+        # from the search backend, unlike URLs embedded in the model answer.
+        source_results = ((payload.get("search_info") or {}).get("search_results")
+                          if isinstance(payload.get("search_info"), dict) else None)
+        hits = {}
+        source_status = "unverified_search_leads"
+        if isinstance(source_results, list):
+            for item in source_results:
+                if not isinstance(item, dict):
+                    continue
+                url, title = item.get("url"), item.get("title")
+                if not isinstance(url, str) or len(url) > 2050 or any(c.isspace() for c in url):
+                    continue
+                try:
+                    parts = urlsplit(url)
+                    if parts.scheme == "https" and parts.hostname and not (parts.username or parts.password):
+                        hits.setdefault(url, title[:200] if isinstance(title, str) else "")
+                except ValueError:
+                    continue
+            if hits:
+                source_status = "provider_search_sources"
+        if not hits:
+            try:
+                choice = payload["choices"][0]
+                results = json.loads(choice["message"]["content"])["results"]
+                if choice["finish_reason"] != "stop" or not isinstance(results, list):
+                    raise ValueError("search result incomplete")
+            except (IndexError, KeyError, TypeError, ValueError):
+                response.error = response.error_kind = "invalid_search_result"
+                return response
+            for item in results:
+                if not isinstance(item, dict):
+                    continue
+                url, title = item.get("url"), item.get("title")
+                if not isinstance(url, str) or len(url) > 2050 or any(c.isspace() for c in url):
+                    continue
+                try:
+                    parts = urlsplit(url)
+                    if parts.scheme == "https" and parts.hostname and not (parts.username or parts.password):
+                        hits.setdefault(url, title[:200] if isinstance(title, str) else "")
+                except ValueError:
+                    continue
+        approved = [{"url": url, "title": title} for url, title in list(hits.items())[:64]]
+        response.text = redact(json.dumps(dict(results=approved, source_count=len(hits),
+                                               retained_count=len(approved),
+                                               response_status=source_status)), self._secrets)
+        response.finish_reason = "stop"
         return response
 
     def _web_sources(self, payload, response):

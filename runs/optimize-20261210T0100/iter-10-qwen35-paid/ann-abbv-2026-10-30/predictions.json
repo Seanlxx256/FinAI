@@ -1,0 +1,147 @@
+{
+  "candidate_queue_sha256": "c26eca1359fa42e59b46ce0d6fc78a58482a76edef84432cf1fb9a92d99b1c31",
+  "case_build_elapsed_ms": {
+    "ABBV": 87
+  },
+  "case_results_sha256": "5ef985fd4ce3d71395ce6e02832a48b9e77bfbb1ef134e7e3f6016af3000d450",
+  "protocol_sha256": "22c16e9b60d564c0f0bf53bacafe8f5ea8f6c512932afad100584a303ecc6058",
+  "research_sha256": "73eda9da985df32c0255e553eb58b6032b6473ca80202bcf240a4ca2bf232268",
+  "review_queue_sha256": "55c1cd6616620ef663aa936f17c7e515ce811a4bf7700e88710e15b470fd2275",
+  "rows": [
+    {
+      "candidates": [
+        {
+          "accession": "0001551152-26-000033",
+          "competing_components": [],
+          "doc_id": "ae8bc86f7dff8c10",
+          "event_flags": [],
+          "event_type_hint": "CASH_DISTRIBUTION",
+          "fetched_at": "2026-12-11T03:36:26+00:00",
+          "field_suggestions": [
+            {
+              "extractor": "amount_per_share_v1",
+              "field": "distribution_amount",
+              "quote": "Company Declares Dividend Increase of 5.2 Percent AbbVie is announcing today that its board of directors declared an increase in the company's quarterly cash dividend from $1.73 per share to $1.82 per share beginning with the dividend payable on February 16, 2027 to shareholders of record as of January 15, 2027",
+              "span": [
+                20281,
+                20320
+              ],
+              "value": "1.82"
+            },
+            {
+              "extractor": "currency_symbol_derived_v1",
+              "field": "currency",
+              "quote": "Company Declares Dividend Increase of 5.2 Percent AbbVie is announcing today that its board of directors declared an increase in the company's quarterly cash dividend from $1.73 per share to $1.82 per share beginning with the dividend payable on February 16, 2027 to shareholders of record as of January 15, 2027",
+              "span": [
+                20281,
+                20320
+              ],
+              "value": "USD"
+            },
+            {
+              "extractor": "pay_payable_v1",
+              "field": "pay_date",
+              "quote": "Company Declares Dividend Increase of 5.2 Percent AbbVie is announcing today that its board of directors declared an increase in the company's quarterly cash dividend from $1.73 per share to $1.82 per share beginning with the dividend payable on February 16, 2027 to shareholders of record as of January 15, 2027",
+              "span": [
+                20349,
+                20377
+              ],
+              "value": "2027-02-16"
+            },
+            {
+              "extractor": "record_holders_v1",
+              "field": "record_date",
+              "quote": "Company Declares Dividend Increase of 5.2 Percent AbbVie is announcing today that its board of directors declared an increase in the company's quarterly cash dividend from $1.73 per share to $1.82 per share beginning with the dividend payable on February 16, 2027 to shareholders of record as of January 15, 2027",
+              "span": [
+                20381,
+                20426
+              ],
+              "value": "2027-01-15"
+            },
+            {
+              "extractor": "publication_date_v1",
+              "field": "announcement_date",
+              "quote": "",
+              "span": [],
+              "value": "2026-10-30"
+            }
+          ],
+          "publication_date": "2026-10-30",
+          "sha256": "e1f03d75d97f79e09dd71b1d24b418925f79186cbc85d5ac972d1f831f9d7b85",
+          "source_type": "REGULATOR",
+          "status": "needs_event_review",
+          "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000033/abbv-20260930xexhibit991.htm"
+        }
+      ],
+      "evidence_log_sha256": "4ebe6d85cec78e1eea6c56b027bec91ef63954aeef3800d8413627184541cd74",
+      "review_leads": [
+        {
+          "doc_id": "4a3d445c7e223f1b",
+          "reason": "publication_date_unresolved",
+          "sha256": "c7561a07df5f20295be5c4293a45dd96c8fa0b4a2effccfc334a7645adb5851c",
+          "url": "https://news.abbvie.com/2026-10-30-AbbVie-Reports-Third-Quarter-2026-Financial-Results"
+        }
+      ],
+      "ticker": "ABBV"
+    }
+  ],
+  "source_access_sha256": "d72f5454de36944b779f9fdd29cdffde67c1347e811bae423373e41457a14113",
+  "summary": {
+    "attributed_release_leads": 0,
+    "batch_outcomes": {
+      "candidate_found": 1
+    },
+    "candidates": 1,
+    "case_states": {
+      "human_review_required": 1
+    },
+    "context_calls": 0,
+    "continuation": {
+      "waiting_sources": 1
+    },
+    "document_model_calls": 0,
+    "initial_candidates": 1,
+    "issuer_status": {
+      "examined": 1
+    },
+    "model_configuration": "ready",
+    "model_selected_actions": 1,
+    "navigation_and_read_actions": {
+      "navigate": 4,
+      "read": 2
+    },
+    "new_candidate_documents": 0,
+    "planner_calls": 1,
+    "planner_calls_cap": 2,
+    "real_model_calls": 2,
+    "research_actions": 6,
+    "research_policy": "agent",
+    "reserved_document_calls": 4,
+    "review_leads": 1,
+    "review_queue": {
+      "human_review": 1
+    },
+    "shared_model_usage": [
+      {
+        "calls": 2,
+        "state": "done",
+        "tokens": 53649
+      }
+    ],
+    "tickers": 1,
+    "tickers_with_candidates": 1,
+    "wall_seconds": 83.82,
+    "work_slice": {
+      "elapsed_ms": 255,
+      "jobs_completed": {
+        "discovery": 1,
+        "document": 1
+      },
+      "parse_cache": {
+        "hits": 0,
+        "misses": 1
+      },
+      "stop_reason": "idle"
+    }
+  }
+}

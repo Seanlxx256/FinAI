@@ -1,0 +1,704 @@
+{
+  "audit": {
+    "entries": [
+      {
+        "action": "batch_initialized",
+        "actor": "rule",
+        "at": "2026-12-09T08:18:45.601089+00:00",
+        "config_sha256": "4ce47d2973ea4717b83f67981952e936ed24522eb945e2cb467034df95a5a0f7",
+        "entry_hash": "65653fb8fd12872a9715aed53a57243b9565f9afb05f600f6c44cd7bb9035ae6",
+        "manifest_seed_count": 1,
+        "network_allowed": true,
+        "previous_hash": "",
+        "real_model_allowed": true,
+        "seeds_sha256": "b25a4c29baf792ca34af68990e4762617c8a318db72fad976a9b7c8271bd6cb8",
+        "seq": 1,
+        "universe": [
+          "MA"
+        ],
+        "versions": [
+          "us-batch-6",
+          "content-parse-3",
+          "chunk-select-3",
+          "ai-reference-prompt-7",
+          "ai-reference-1"
+        ]
+      },
+      {
+        "action": "slice_started",
+        "actor": "scheduler",
+        "at": "2026-12-09T08:18:45.607225+00:00",
+        "entry_hash": "74c02b785935d49a9a53f007bdcf56b0807afb41d6473e6547a1c27235c66ae0",
+        "max_jobs": 13,
+        "max_model_calls": 4,
+        "max_model_tokens": 12000,
+        "max_seconds": 300,
+        "previous_hash": "65653fb8fd12872a9715aed53a57243b9565f9afb05f600f6c44cd7bb9035ae6",
+        "retry_snapshots": false,
+        "seq": 2
+      },
+      {
+        "action": "discovery_recorded",
+        "actor": "rule",
+        "at": "2026-12-09T08:18:45.613851+00:00",
+        "attempts": [
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "aa33009f74367680",
+              "fetched_at": "2026-12-09T08:17:04+00:00",
+              "published": null,
+              "sha256": "cad482206120b42d871aa47755a87b3e25838722d3e445fe2569e80fdbb8718c"
+            },
+            "elapsed_ms": 2243,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 1,
+            "source_type": "REGULATOR",
+            "step": "sec_submissions",
+            "url": "https://data.sec.gov/submissions/CIK0001141391.json"
+          },
+          {
+            "detail": "http 301 same-origin location https://investor.mastercard.com/overview/default.aspx",
+            "document": {},
+            "elapsed_ms": 1967,
+            "from_cache": false,
+            "http_status": 301,
+            "outcome": "HTTP_ERROR",
+            "route_version": "independent-us-discovery",
+            "seq": 2,
+            "source_type": "ISSUER",
+            "step": "official_ir_home",
+            "url": "https://investor.mastercard.com/"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "4b71cc326be0158f",
+              "fetched_at": "2026-12-09T08:17:16+00:00",
+              "published": null,
+              "sha256": "056400ebb215186d4eb37bd251f956c6226f97d617cbc2d5a0631e8bfbb79d09"
+            },
+            "elapsed_ms": 10608,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 3,
+            "source_type": "ISSUER",
+            "step": "official_ir_archive_page",
+            "url": "https://investor.mastercard.com/overview/default.aspx"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "49cf59e912c5052c",
+              "fetched_at": "2026-12-09T08:17:27+00:00",
+              "published": null,
+              "sha256": "3468e9887e11562dcb7b99701ea8f62683b64211bba55f5c8219aaf5adc9d448"
+            },
+            "elapsed_ms": 10585,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 4,
+            "source_type": "ISSUER",
+            "step": "official_ir_announcement",
+            "url": "https://investor.mastercard.com/stock-information/dividend-history/default.aspx"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "5ead8898a2bfb916",
+              "fetched_at": "2026-12-09T08:17:36+00:00",
+              "published": null,
+              "sha256": "c6fa274fba4b3e2ab3c096384025fe237d4e1c2a8c9514f206d4212951e865f1"
+            },
+            "elapsed_ms": 9154,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 5,
+            "source_type": "ISSUER",
+            "step": "official_ir_announcement",
+            "url": "https://investor.mastercard.com/events-and-presentations/events/event-details/2024/Mastercard-Investment-Community-Meeting/default.aspx"
+          },
+          {
+            "detail": "timeout: waiting for headers",
+            "document": {},
+            "elapsed_ms": 15419,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "TIMEOUT",
+            "route_version": "independent-us-discovery",
+            "seq": 6,
+            "source_type": "VENDOR",
+            "step": "research_search_index",
+            "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=dividend+domainis%3Ainvestor.mastercard.com&mode=ArtList&format=json&maxrecords=15&startdatetime=20261201050000&enddatetime=20261202045959&sort=DateDesc"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "090690ed1cb5f831",
+              "fetched_at": "2026-12-09T08:18:02+00:00",
+              "published": null,
+              "sha256": "e009c9ce9e611effcd87d8389efb841dbadd145de4398f6a6646ded6215e7d6b"
+            },
+            "elapsed_ms": 2738,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 7,
+            "source_type": "VENDOR",
+            "step": "search_distribution_directory",
+            "url": "https://mtrustcompany.marketminute.com/article/publisher/Mastercard%20Investor%20Relations"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "d5a2c0270254eb02",
+              "fetched_at": "2026-12-09T08:18:04+00:00",
+              "published": null,
+              "sha256": "9e1a9a859f47ff45cc41e5fcea2456ee975e59fe28ee6179abc9519eb5ef92b1"
+            },
+            "elapsed_ms": 1104,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 8,
+            "source_type": "VENDOR",
+            "step": "read_distribution_release",
+            "url": "https://mtrustcompany.marketminute.com/article/bizwire-2026-12-1-mastercard-board-of-directors-announces-quarterly-dividend-and-16-billion-share-repurchase-program"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "7aac2b480ced7c7e",
+              "fetched_at": "2026-12-09T08:18:06+00:00",
+              "published": null,
+              "sha256": "b4ab307a59df0ca9ce7b03c3789bf897be32f1336d7ef8ab31edd1f3124c5e7b"
+            },
+            "elapsed_ms": 1975,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 9,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://investor.mastercard.com/resources/investor-toolkit/default.aspx"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "3cd91946ed55e97d",
+              "fetched_at": "2026-12-09T08:18:15+00:00",
+              "published": null,
+              "sha256": "1aa507ec6d75467cafa068c8d170f2db04d6ac166920014338b18017f2bb4546"
+            },
+            "elapsed_ms": 9390,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 10,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://investor.mastercard.com/financials-and-sec-filings/quarterly-results/default.aspx"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "d7b76565a19b755c",
+              "fetched_at": "2026-12-09T08:18:25+00:00",
+              "published": null,
+              "sha256": "85922c652852c7bb8d1b84ad8d6967ac3ed2828e20ff1a524bb2d76cacbd1e72"
+            },
+            "elapsed_ms": 9917,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 11,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://investor.mastercard.com/investor-news/default.aspx"
+          },
+          {
+            "detail": "not found",
+            "document": {},
+            "elapsed_ms": 19864,
+            "from_cache": false,
+            "http_status": 404,
+            "outcome": "NOT_FOUND",
+            "route_version": "independent-us-discovery",
+            "seq": 12,
+            "source_type": "ISSUER",
+            "step": "research_search_sitemap",
+            "url": "https://investor.mastercard.com/sitemap.xml"
+          }
+        ],
+        "candidate_links": [
+          {
+            "digest": "3468e9887e11562dcb7b99701ea8f62683b64211bba55f5c8219aaf5adc9d448",
+            "new_occurrence": true,
+            "url": "https://investor.mastercard.com/stock-information/dividend-history/default.aspx"
+          }
+        ],
+        "entry_hash": "f3165ed2d2298f59be3a2d4c4c399cdfb33e25a7f83b731c74eeed02989cd48e",
+        "previous_hash": "74c02b785935d49a9a53f007bdcf56b0807afb41d6473e6547a1c27235c66ae0",
+        "rejected": [],
+        "seq": 3,
+        "summary": {
+          "attempt_counts": {
+            "HTTP_ERROR": 1,
+            "NOT_FOUND": 1,
+            "OK": 9,
+            "TIMEOUT": 1
+          },
+          "attributed_release_leads": [
+            {
+              "authority": "research_only",
+              "cik": "1141391",
+              "events": [],
+              "publication_basis": "publisher release header",
+              "publication_date": "2026-12-01",
+              "publisher": "Mastercard Inc",
+              "publisher_quote": "Mastercard Investor Relations Contact",
+              "sha256": "9e1a9a859f47ff45cc41e5fcea2456ee975e59fe28ee6179abc9519eb5ef92b1",
+              "source_class": "issuer_attributed_distribution",
+              "source_role": "VENDOR",
+              "state": "needs_independent_official_evidence",
+              "ticker": "MA",
+              "url": "https://mtrustcompany.marketminute.com/article/bizwire-2026-12-1-mastercard-board-of-directors-announces-quarterly-dividend-and-16-billion-share-repurchase-program",
+              "verdict": null
+            }
+          ],
+          "candidate_checks": [
+            {
+              "doc_id": "49cf59e912c5052c",
+              "fields": [
+                "announcement_date",
+                "currency",
+                "distribution_amount",
+                "pay_date",
+                "record_date"
+              ],
+              "outcome": "candidate_added",
+              "sha256": "3468e9887e11562dcb7b99701ea8f62683b64211bba55f5c8219aaf5adc9d448",
+              "url": "https://investor.mastercard.com/stock-information/dividend-history/default.aspx"
+            },
+            {
+              "doc_id": "5ead8898a2bfb916",
+              "outcome": "rejected",
+              "reason": "no_distribution_candidate",
+              "sha256": "c6fa274fba4b3e2ab3c096384025fe237d4e1c2a8c9514f206d4212951e865f1",
+              "url": "https://investor.mastercard.com/events-and-presentations/events/event-details/2024/Mastercard-Investment-Community-Meeting/default.aspx"
+            }
+          ],
+          "candidate_links": 1,
+          "coverage_gaps": [
+            "source_attempt_incomplete"
+          ],
+          "discovery_outcome": "candidate_found",
+          "documents_available": 2,
+          "ir": {
+            "archive_pages": [
+              {
+                "sha256": "056400ebb215186d4eb37bd251f956c6226f97d617cbc2d5a0631e8bfbb79d09",
+                "url": "https://investor.mastercard.com/overview/default.aspx"
+              }
+            ],
+            "archive_stop": "no_next_link",
+            "background_pages": [
+              {
+                "sha256": "3468e9887e11562dcb7b99701ea8f62683b64211bba55f5c8219aaf5adc9d448",
+                "url": "https://investor.mastercard.com/stock-information/dividend-history/default.aspx"
+              }
+            ],
+            "budget_limited": false,
+            "candidate_links": 2,
+            "cdx_urls": [],
+            "complete": false,
+            "dated_articles": [],
+            "links_attempted": 2,
+            "ranked_links": 3,
+            "same_host_links": 2,
+            "scope": "configured issuer archive and same-host articles",
+            "status": "examined"
+          },
+          "origin": "manifest",
+          "rejected_links": 0,
+          "research_agent": {
+            "actions": 7,
+            "actions_by_type": {
+              "navigate": 7
+            },
+            "added_candidates": 0,
+            "audit_head": "663ab19a63f1a78df9a4d005f03b0b4b116e47f3598d9a248d23e80242a48405",
+            "authority": "research_only",
+            "case_id": "9f31f640e7195d182e8e4f25f253cd92b4c34027316dbcaabf3be0c410af4038",
+            "continuation": {
+              "blocked_hosts": [
+                "api.gdeltproject.org"
+              ],
+              "frontier": [],
+              "state": "waiting_sources"
+            },
+            "coverage_complete": false,
+            "initial_candidates": 1,
+            "model_selections": 1,
+            "planner_calls": 2,
+            "planner_reported_tokens": {
+              "input": 2031,
+              "output": 220
+            },
+            "remaining_evidence_need": {
+              "action": "find_corroborating_official_terms",
+              "document": "3468e9887e11562dcb7b99701ea8f62683b64211bba55f5c8219aaf5adc9d448",
+              "missing": [
+                "currency"
+              ],
+              "published": "2026-12-01"
+            },
+            "rounds": 1,
+            "stop": "no_new_permitted_leads"
+          },
+          "review_leads": [],
+          "sec": {
+            "archive_page_gaps": [],
+            "archive_page_limit_reached": false,
+            "archive_pages_selected": 0,
+            "budget_limited": false,
+            "cik": "1141391",
+            "complete": false,
+            "filings": [],
+            "filings_attempted": 0,
+            "identity_sha256": "cad482206120b42d871aa47755a87b3e25838722d3e445fe2569e80fdbb8718c",
+            "identity_source": "registered_cohort",
+            "matching_filings": 0,
+            "max_documents_per_filing": 2,
+            "older_index_not_examined": true,
+            "recent_list_oldest": "2019-04-25",
+            "retrieval": {
+              "document_access_failures": {},
+              "documents_read": 0,
+              "filing_indexes_read": 0,
+              "filing_indexes_unavailable": 0,
+              "unselected_filings": 0
+            },
+            "scope": "EDGAR recent current reports and selected exhibits",
+            "start_precedes_recent": false,
+            "status": "examined"
+          },
+          "ticker": "MA"
+        },
+        "ticker": "MA"
+      },
+      {
+        "action": "document_recorded",
+        "actor": "rule",
+        "at": "2026-12-09T08:18:45.655733+00:00",
+        "decision": "no_usable_references",
+        "digest": "3468e9887e11562dcb7b99701ea8f62683b64211bba55f5c8219aaf5adc9d448",
+        "entry_hash": "f4b1482aba7f2cb84d548c41ed341d55ce19517d1c237a224094ce7328c4a9ce",
+        "model_enqueued": false,
+        "previous_hash": "f3165ed2d2298f59be3a2d4c4c399cdfb33e25a7f83b731c74eeed02989cd48e",
+        "result_sha256": "8dc10d6c537284a67b1c64d37846660f71274c0fd78ba94cbb37d4585785aa80",
+        "seq": 4,
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "3468e9887e11562dcb7b99701ea8f62683b64211bba55f5c8219aaf5adc9d448",
+            "outcome": "selected",
+            "url": "https://investor.mastercard.com/stock-information/dividend-history/default.aspx"
+          }
+        ]
+      },
+      {
+        "action": "slice_stopped",
+        "actor": "scheduler",
+        "at": "2026-12-09T08:18:45.658587+00:00",
+        "elapsed_ms": 53,
+        "entry_hash": "55447e8335e5e2ae8762fe8bbd3f7f6db91a98feafc6bcbc882f5b8af52b11f1",
+        "jobs_completed": {
+          "discovery": 1,
+          "document": 1
+        },
+        "parse_cache": {
+          "hits": 0,
+          "misses": 1
+        },
+        "previous_hash": "f4b1482aba7f2cb84d548c41ed341d55ce19517d1c237a224094ce7328c4a9ce",
+        "seq": 5,
+        "stop_reason": "idle"
+      }
+    ],
+    "head": "55447e8335e5e2ae8762fe8bbd3f7f6db91a98feafc6bcbc882f5b8af52b11f1",
+    "status": "verified"
+  },
+  "config": {
+    "caches": [
+      "E:\\work\\_UBS\\combined-ca\\runs\\qwen-free-autonomous-verified-20261209T081701Z\\ann-ma-2026-12-01\\snapshots"
+    ],
+    "discovery_limits": {
+      "max_archive_pages": 4,
+      "max_docs": 3,
+      "max_filings": 10,
+      "max_ir_links": 5,
+      "max_ir_pages": 3
+    },
+    "end": "2026-12-01",
+    "implementation_sha256": "4c7e51babd4e19bd488e328c53973b737fc76504457398d012934cde406f6e40",
+    "live_model_id": "qwen4-max",
+    "registry": {
+      "MA": {
+        "ir_home": "https://investor.mastercard.com/",
+        "official_archives": [
+          "https://investor.mastercard.com/resources/investor-toolkit/default.aspx"
+        ],
+        "publisher_directory": "https://mtrustcompany.marketminute.com/article/publisher/Mastercard%20Investor%20Relations"
+      }
+    },
+    "simulate_model": false,
+    "start": "2026-12-01",
+    "versions": [
+      "us-batch-6",
+      "content-parse-3",
+      "chunk-select-3",
+      "ai-reference-prompt-7",
+      "ai-reference-1"
+    ]
+  },
+  "coverage": [
+    {
+      "attempt_counts": {
+        "HTTP_ERROR": 1,
+        "NOT_FOUND": 1,
+        "OK": 9,
+        "TIMEOUT": 1
+      },
+      "attributed_release_leads": [
+        {
+          "authority": "research_only",
+          "cik": "1141391",
+          "events": [],
+          "publication_basis": "publisher release header",
+          "publication_date": "2026-12-01",
+          "publisher": "Mastercard Inc",
+          "publisher_quote": "Mastercard Investor Relations Contact",
+          "sha256": "9e1a9a859f47ff45cc41e5fcea2456ee975e59fe28ee6179abc9519eb5ef92b1",
+          "source_class": "issuer_attributed_distribution",
+          "source_role": "VENDOR",
+          "state": "needs_independent_official_evidence",
+          "ticker": "MA",
+          "url": "https://mtrustcompany.marketminute.com/article/bizwire-2026-12-1-mastercard-board-of-directors-announces-quarterly-dividend-and-16-billion-share-repurchase-program",
+          "verdict": null
+        }
+      ],
+      "candidate_checks": [
+        {
+          "doc_id": "49cf59e912c5052c",
+          "fields": [
+            "announcement_date",
+            "currency",
+            "distribution_amount",
+            "pay_date",
+            "record_date"
+          ],
+          "outcome": "candidate_added",
+          "sha256": "3468e9887e11562dcb7b99701ea8f62683b64211bba55f5c8219aaf5adc9d448",
+          "url": "https://investor.mastercard.com/stock-information/dividend-history/default.aspx"
+        },
+        {
+          "doc_id": "5ead8898a2bfb916",
+          "outcome": "rejected",
+          "reason": "no_distribution_candidate",
+          "sha256": "c6fa274fba4b3e2ab3c096384025fe237d4e1c2a8c9514f206d4212951e865f1",
+          "url": "https://investor.mastercard.com/events-and-presentations/events/event-details/2024/Mastercard-Investment-Community-Meeting/default.aspx"
+        }
+      ],
+      "candidate_links": 1,
+      "coverage_gaps": [
+        "source_attempt_incomplete"
+      ],
+      "discovery_outcome": "candidate_found",
+      "documents_available": 2,
+      "elapsed_ms": 0,
+      "ir": {
+        "archive_pages": [
+          {
+            "sha256": "056400ebb215186d4eb37bd251f956c6226f97d617cbc2d5a0631e8bfbb79d09",
+            "url": "https://investor.mastercard.com/overview/default.aspx"
+          }
+        ],
+        "archive_stop": "no_next_link",
+        "background_pages": [
+          {
+            "sha256": "3468e9887e11562dcb7b99701ea8f62683b64211bba55f5c8219aaf5adc9d448",
+            "url": "https://investor.mastercard.com/stock-information/dividend-history/default.aspx"
+          }
+        ],
+        "budget_limited": false,
+        "candidate_links": 2,
+        "cdx_urls": [],
+        "complete": false,
+        "dated_articles": [],
+        "links_attempted": 2,
+        "ranked_links": 3,
+        "same_host_links": 2,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "examined"
+      },
+      "origin": "manifest",
+      "rejected_links": 0,
+      "research_agent": {
+        "actions": 7,
+        "actions_by_type": {
+          "navigate": 7
+        },
+        "added_candidates": 0,
+        "audit_head": "663ab19a63f1a78df9a4d005f03b0b4b116e47f3598d9a248d23e80242a48405",
+        "authority": "research_only",
+        "case_id": "9f31f640e7195d182e8e4f25f253cd92b4c34027316dbcaabf3be0c410af4038",
+        "continuation": {
+          "blocked_hosts": [
+            "api.gdeltproject.org"
+          ],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 1,
+        "model_selections": 1,
+        "planner_calls": 2,
+        "planner_reported_tokens": {
+          "input": 2031,
+          "output": 220
+        },
+        "remaining_evidence_need": {
+          "action": "find_corroborating_official_terms",
+          "document": "3468e9887e11562dcb7b99701ea8f62683b64211bba55f5c8219aaf5adc9d448",
+          "missing": [
+            "currency"
+          ],
+          "published": "2026-12-01"
+        },
+        "rounds": 1,
+        "stop": "no_new_permitted_leads"
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "1141391",
+        "complete": false,
+        "filings": [],
+        "filings_attempted": 0,
+        "identity_sha256": "cad482206120b42d871aa47755a87b3e25838722d3e445fe2569e80fdbb8718c",
+        "identity_source": "registered_cohort",
+        "matching_filings": 0,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2019-04-25",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 0,
+          "filing_indexes_read": 0,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "ticker": "MA"
+    }
+  ],
+  "documents": [
+    {
+      "digest": "3468e9887e11562dcb7b99701ea8f62683b64211bba55f5c8219aaf5adc9d448",
+      "elapsed_ms": 40,
+      "links": [
+        {
+          "published": "2026-12-01",
+          "source_type": "ISSUER",
+          "ticker": "MA",
+          "url": "https://investor.mastercard.com/stock-information/dividend-history/default.aspx"
+        }
+      ],
+      "result": {
+        "evidence_url": "https://investor.mastercard.com/stock-information/dividend-history/default.aspx",
+        "model_route": null,
+        "omitted_rows": 0,
+        "references": 0,
+        "rules_by_publication_date": {
+          "2026-12-01": []
+        },
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "3468e9887e11562dcb7b99701ea8f62683b64211bba55f5c8219aaf5adc9d448",
+            "outcome": "selected",
+            "url": "https://investor.mastercard.com/stock-information/dividend-history/default.aspx"
+          }
+        ],
+        "unresolved_rules_by_publication_date": {}
+      },
+      "status": "done"
+    }
+  ],
+  "mode": "pinned_sources_live_model",
+  "model": [],
+  "real_model_calls": 0,
+  "summary": {
+    "discovery_outcomes": {
+      "candidate_found": 1
+    },
+    "document_jobs": {
+      "done": 1
+    },
+    "model_budget": {
+      "reserved_or_spent_calls": 0,
+      "reserved_or_spent_tokens": 0,
+      "total_calls": 4,
+      "total_tokens": 12000
+    },
+    "model_jobs": {},
+    "model_routes": {},
+    "occurrences": 1,
+    "reported_usage": {},
+    "sec_status": {
+      "examined": 1
+    },
+    "securities": 1,
+    "simulated_usage": {},
+    "uncertain_model_jobs": 0
+  }
+}

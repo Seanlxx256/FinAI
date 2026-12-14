@@ -1,0 +1,760 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<!-- begin spin_special_output(head_start) -->
+<link href="thirdparty/font-awesome/css/font-awesome.min.css" type="text/css" rel="stylesheet" wd_script_id="font-awesome.min.css">
+<style type="text/css" wd_script_id="template teaser_list:newsfeed_releases:system style" nonce="MTQwOGMzYmZiODNiNTgxZWZlMWJjNzQ2Mjk0ZGJlMTI3MTViZjNlMA==">
+.wd_newsfeed_releases-teaser .wd_date {
+	font-weight: bold;
+}
+.wd_newsfeed_releases-teaser .wd_title {
+	font-weight: bold;
+}
+.wd_newsfeed_releases-teaser .subscribe_link {
+	margin-bottom: 1em;
+}
+.wd_newsfeed_releases-teaser span.wd_subscribe_email-icon {  
+	font-size: 1.2em; 
+}</style>
+<style type="text/css" wd_script_id="featureboxes_style" nonce="MTQwOGMzYmZiODNiNTgxZWZlMWJjNzQ2Mjk0ZGJlMTI3MTViZjNlMA==">
+		.wd_featurebox_icon {
+			display: inline;
+		}
+		.wd_featurebox_icon img {
+			vertical-align: middle;
+		}
+		div.wd_featurebox_group div.wd_tabs_wrapper {
+			border: none;
+			border-bottom: 1px solid #E1E1E1;
+			padding: 0 0 5px 0;
+		}
+		div.wd_featurebox_group div.wd_featurebox {
+			border: none;
+			padding: 8px 0 0 0;
+		}
+		div.wd_featurebox_group li.wd_tab {
+			float: none;
+			color: #666666;
+		}
+		div.wd_featurebox_group li.wd_tab-active {
+			border: none;
+			background-color: transparent;
+			color: #000000;
+			font-weight: bold;
+		}
+		div.wd_featurebox_group li.wd_tab-inactive {
+			cursor: auto;
+		}
+	</style>
+<style type="text/css" wd_script_id="search_form_style" nonce="MTQwOGMzYmZiODNiNTgxZWZlMWJjNzQ2Mjk0ZGJlMTI3MTViZjNlMA==">
+		.wd_search_form .wd_input_datepicker {
+			margin-right: 2px;
+		}
+		.wd_search_type_checkbox {
+			margin-left: 20px;
+		}
+		</style>
+<script type="text/javascript" src="js/jquery-webdriver.js" wd_script_id="jquery-webdriver.js" nonce="MTQwOGMzYmZiODNiNTgxZWZlMWJjNzQ2Mjk0ZGJlMTI3MTViZjNlMA=="></script>
+<script type="text/javascript" src="js/webdriver.js" wd_script_id="webdriver.js" nonce="MTQwOGMzYmZiODNiNTgxZWZlMWJjNzQ2Mjk0ZGJlMTI3MTViZjNlMA=="></script>
+<script type="text/javascript" wd_script_id="search_form_script" nonce="MTQwOGMzYmZiODNiNTgxZWZlMWJjNzQ2Mjk0ZGJlMTI3MTViZjNlMA==">
+			function wd_toggle_search_form(link, advanced) {
+				var $ = webDriver.jQuery;
+				var $container = $(link).closest(".wd_search_form_container");
+				var basic_form = $container.find(".wd_search_form_basic");
+				var basic_query = basic_form.find('input[name="query"]');
+				var advanced_form = $container.find(".wd_search_form_advanced");
+				var advanced_query = advanced_form.find('input[name="query"]');
+
+				if (advanced) {
+					advanced_query.val(basic_query.val());
+					advanced_form.show();
+					basic_form.hide();
+				} else {
+					basic_query.val(advanced_query.val());
+					basic_form.show();
+					advanced_form.hide();
+				}
+
+				var target_form = advanced ? advanced_form : basic_form;
+				var focus_target = target_form.find('input[name="query"]').filter(":visible:not(:disabled)").get(0);
+				if (!focus_target)
+					focus_target = target_form.find(":input").filter(":visible:not(:disabled)").get(0);
+				if (focus_target)
+					setTimeout(function() { focus_target.focus(); }, 0);
+			}
+
+			function wd_toggle_search_type_checkboxes(radio) {
+				var $ = webDriver.jQuery;
+				var $radio = $(radio);
+				var all = $radio.val() == "All" ? $radio.is(":checked") : !$radio.is(":checked");
+				var $checkboxes = $radio.closest(".wd_form_field").find(".wd_search_type_checkbox");
+				$checkboxes.find('input[type="checkbox"]').prop("disabled", all);
+				$checkboxes.toggle(!all);
+			}
+
+			webDriver.jQuery(function ($) {
+				$('.wd_search_type_radio input[type="radio"]').each(function() {wd_toggle_search_type_checkboxes(this);});
+			});
+		</script>
+<style type="text/css" wd_script_id="template_list_inline_style" nonce="MTQwOGMzYmZiODNiNTgxZWZlMWJjNzQ2Mjk0ZGJlMTI3MTViZjNlMA==">
+						ul.wd_layout-inline {
+							display: inline-block;
+							list-style: none;
+							padding: 0;
+							margin: 0;
+						}
+						ul.wd_layout-inline li {
+							display: inline-block;
+							padding: 0;
+							margin: 0 0 0 1em;
+						}
+					</style>
+<script type="text/javascript" wd_script_id="view_printable_script" nonce="MTQwOGMzYmZiODNiNTgxZWZlMWJjNzQ2Mjk0ZGJlMTI3MTViZjNlMA==">
+	function view_printable() {
+		var loc = window.location;
+		var sep = (loc.search == "") ? "?" : "&";
+		var url = loc.protocol+"//"+loc.host+loc.pathname+loc.search+sep+"printable"+loc.hash;
+		window.open(url, "_blank", "");
+	}
+</script>
+<style type="text/css" wd_script_id="toolbar_style" nonce="MTQwOGMzYmZiODNiNTgxZWZlMWJjNzQ2Mjk0ZGJlMTI3MTViZjNlMA==">
+			div.wd_toolbar {
+				border-top: 1px solid #cccccc;
+				border-bottom: 1px solid #cccccc;
+				margin: 15px 0px 15px 0px;
+				padding: 5px;
+				line-height: 1;
+			}
+			div.wd_toolbar-page {
+				clear: both;
+			}
+			div.wd_toolbar ul.wd_tools {
+				display: inline-block;
+				width: 100%;
+				margin: 0;
+				padding: 5px 0;
+			}
+			div.wd_toolbar ul.wd_tools li.wd_tool {
+				display: block;
+				list-style-type: none;
+				margin-right: 5px;
+				padding: 0;
+				float: right;
+			}
+			span.wd_tool_icon > a:link,
+			span.wd_tool_icon > a:visited {
+				border-radius: 2px;
+				display: inline-block;
+				width: 30px;
+				height: 30px;
+				box-sizing: border-box;
+				margin: 0;
+				padding: 7px;
+				font-size: 16px;
+				line-height: 1;
+				text-align: center;
+				color: #ffffff;
+				background-color: #767676;
+			} 
+			span.wd_tool_icon > a:hover {
+				color: #ffffff;
+				background-color: #666666;
+				text-decoration: none;
+			}
+			div.wd_toolbar ul.wd_tools li.wd_tool-addthis {
+				float: left;
+			}
+		</style>
+<link href="css/wd_wcag.css" type="text/css" rel="stylesheet" wd_script_id="wd_wcag.css">
+<script type="text/javascript" src="js/wd_resize.js" wd_script_id="wd_resize.js" nonce="MTQwOGMzYmZiODNiNTgxZWZlMWJjNzQ2Mjk0ZGJlMTI3MTViZjNlMA=="></script>
+<script type="text/javascript" wd_script_id="format_news_script" nonce="MTQwOGMzYmZiODNiNTgxZWZlMWJjNzQ2Mjk0ZGJlMTI3MTViZjNlMA==">
+(function($) {
+	webDriver.formatNews = function() {
+		var $news = $(this);
+		var print_url = $news.attr("wd_print_url");
+		$news.find("table").each(function() {
+			var $table = $(this);
+			var $parent = $table.parent();
+			if ($parent.innerWidth() < $table.outerWidth()) {
+				if ($parent.hasClass("wd_news_table")) {
+					$parent.find(".fullscreen-button").show();
+				} else {
+					var $btn = $("<button>View News Release Full Screen</button>")
+						.addClass("fullscreen-button")
+						.on("click", function() {
+							if (print_url)
+								window.open(print_url, "_blank", "");
+							else
+								view_printable();
+						})
+					;
+
+					var $div = $("<div></div>)")
+						.addClass("wd_news_table")
+						.css("overflow-x", "auto")
+						.append($btn)
+					;
+
+					$table.replaceWith($div);
+					$div.append($table);
+				}
+			} else {
+				if ($parent.hasClass("wd_news_table"))
+					$parent.find(".fullscreen-button").hide();
+			}
+		});
+	}
+})(webDriver.jQuery);
+</script>
+<style type="text/css" wd_script_id="template detail:newsfeed_releases:site style" nonce="MTQwOGMzYmZiODNiNTgxZWZlMWJjNzQ2Mjk0ZGJlMTI3MTViZjNlMA==">.wd_title {
+	font-size: 1.3em;
+	font-weight: bold;
+}
+.wd_subtitle {
+	font-weight: bold;
+}
+table.wd_extimagetable {
+	border-style: none; 
+	border-spacing:0px;
+	clear: right; 
+	float: right; 
+}
+td.wd_extimagecell {
+	text-align: right; 
+	margin: 0px 0px 5px 5px;
+	padding:0px;
+}
+td.wd_extimagecell img {
+	padding-left:10px;
+	padding-bottom:10px;
+	border-style: none; 
+}
+blockquote.wd_pullquote {
+	font-style: italic;
+	width:200px;
+	margin:0 0 20px 20px;
+	line-height: 1.8em;
+	float: right;
+	clear: right;
+}
+blockquote.wd_pullquote:before {
+	content: "“ ";
+	font-size: xx-large;
+}
+blockquote.wd_pullquote:after {
+	content: " ”";
+	font-size: xx-large;
+	float: right;
+}
+.fullscreen-button {
+	border: 1px solid #d1d1d1;
+	background: #e3e3e3 url(images/webdriver/view_full_screen_button_background.png) no-repeat;
+	padding: 3px 3px 3px 30px;
+	margin: 5px 0px 5px 0px;
+	color: #727272;
+	width: 220px;
+	-moz-border-radius: 3px;
+	border-radius: 3px;
+	cursor: pointer;
+}
+.wd_contact {
+	margin: 1em 0;
+}
+.wd_release_data {
+	margin: 1em 0;
+}
+.wd_caption {
+	text-align: center;
+	font-size: 0.72em;
+	font-style: italic;
+	margin: 1em 0 0 0;
+}
+</style>
+
+<!-- end spin_special_output(head_start) -->
+
+	
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+	<title>AbbVie Extends Migraine Leadership with Positive Phase 3 Atogepant Results in Menstrual Migraine - Sep 10, 2026</title>
+	<link rel="icon" type="image/png" sizes="16x16" href="images/faviconV2.png">
+	
+	<!-- Google Tag Manager -->
+	<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+		new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+		j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+		'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+		})(window,document,'script','dataLayer','GTM-53KLF8');
+    </script>
+    <!-- End Google Tag Manager -->
+
+	
+ <meta name="keywords" content="" />
+ <meta name="description" content="" />
+ <meta name="twitter:card" content="summary" />
+ <meta name="twitter:title" content="AbbVie Extends Migraine Leadership with Positive Phase 3 Atogepant Results in Menstrual Migraine" />
+ <meta name="twitter:description" content="Menstrual migraine is a recurrent, debilitating migraine pattern, with attacks occurring around or during the menstrual period, a predictable time of increased biological vulnerability2,4..." />
+ <meta property="og:site_name" content="AbbVie News Center" />
+ <meta property="og:url" content="https://news.abbvie.com/2026-09-10-AbbVie-Extends-Migraine-Leadership-with-Positive-Phase-3-Atogepant-Results-in-Menstrual-Migraine" />
+ <meta property="og:title" content="AbbVie Extends Migraine Leadership with Positive Phase 3 Atogepant Results in Menstrual Migraine" />
+ <meta property="og:description" content="Menstrual migraine is a recurrent, debilitating migraine pattern, with attacks occurring around or during the menstrual period, a predictable time of increased biological vulnerability2,4..." />
+
+	<link rel="stylesheet" type="text/css" href="css/template.css">
+
+	<link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="stylesheet" href="css/newsroom.css">
+    <link rel="stylesheet" href="css/newsroom-abbvie.css">
+    <link rel="stylesheet" href="css/pageclientlibs.min.css">
+    <link rel="stylesheet" id="main-css-css-typography" href="css/typography.css" type="text/css" media="all">
+    <link rel="stylesheet" href="css/jquery.fancybox.min.css">
+    <link rel="stylesheet" href="css/clientlib-site.min.css" type="text/css">
+    <link rel="stylesheet" id="main-css-css" href="css/custom.css" type="text/css" media="all">
+    <link rel="stylesheet" id="main-css-css-custom" href="css/newsroom-custom.css" type="text/css" media="all">
+
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <!-- <script type="text/javascript" src="js/jquery.min(1).js"></script> -->
+
+    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="/common/scripts/html5shiv.js"></script>
+    <script src="/common/scripts/respond.min.js"></script>
+    <![endif]-->
+    <script src="js/jquery.fancybox.min.js"></script>
+    <script src="js/jwplayer.js"></script>
+    <script type="text/javascript" src="js/jquery.cycle2.min.js"></script>
+    <style>
+      .f_text-icon {
+      position: relative;
+      display: inline-block;
+      padding: 0 .4rem;
+      -webkit-transform: translateY(20%);
+      transform: translateY(20%);
+      width: 32px;
+      margin-left: 11px;
+      }
+      .f_text-icon img {
+      position: absolute;
+      top: -11px;
+      left: 0;
+      }
+    </style>
+
+	<link rel="stylesheet" type="text/css" href="css/wdcontent.css">
+	<link rel="alternate" href="https://news.abbvie.com/index.php?s=2429&pagetemplate=rss" type="application/rss+xml" title="AbbVie News Center">
+<!-- begin spin_special_output(head_end) -->
+<link rel="canonical" href="https://news.abbvie.com/2026-09-10-AbbVie-Extends-Migraine-Leadership-with-Positive-Phase-3-Atogepant-Results-in-Menstrual-Migraine" />
+<!-- end spin_special_output(head_end) -->
+</head>
+
+<body class="wd_pageid_2429 wd_item_page wd_item_124823">
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-53KLF8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<header class="site-header" role="banner" data-js="site-header-sticky">
+	<div class="site-header__top">
+		<div class="site-header__container site-header__top__container">
+			<div>
+			<div class="logo">
+				<a href="https://www.abbvie.com/" target="_self" aria-label="Abbvie Logo">
+				<svg version="1.1" id="logo-id" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 150 40" style="enable-background:new 0 0 150 40;" xml:space="preserve" class="icon">
+					<g>
+					<path class="st0" d="M136.7,30c0-1.3-0.8-1.8-2-1.8c-0.7,0-9.2,0-9.2,0c-4.5,0-5.6-2.7-5.8-4.4c0,0,9.5,0,12.5,0c3.8,0,5-2.8,5-4.6   c0-1.9-1.2-4.6-5-4.6c-3.4,0-6.9,0-6.9,0c-6.5,0-8.6,4.4-8.6,8c0,3.9,2.4,8,8.6,8h11.4C136.7,30.7,136.7,30.1,136.7,30z M125.5,17   c1,0,4.6,0,6,0c2.2,0,2.7,1.3,2.7,2.2c0,0.8-0.5,2.2-2.7,2.2c-1.5,0-12,0-12,0C119.7,20,121,17,125.5,17z M98.8,29.7   c-0.7,0.9-1,1.3-1.7,1.3c-0.9,0-1.1-0.4-1.7-1.3c-1.4-2-9.8-15-9.8-15s0.6,0,1.2,0c2,0,2.6,0.9,3.2,1.9c0.5,0.8,7.3,11.2,7.3,11.2   s6.4-9.9,7.3-11.3c0.6-0.9,1.4-1.8,3.3-1.8c0.4,0,0.9,0,0.9,0S100,28.1,98.8,29.7z M35.7,30.7c-1.5,0-2.1-0.6-2.3-1.8L33,27.2   c-0.4,0.7-2.4,3.5-6.8,3.5c0,0-2.2,0-4.5,0c-6.8,0-8.7-4.6-8.7-8c0-3.8,2.3-8,8.7-8c1.3,0,2.7,0,4.8,0c4.9,0,7.6,2.8,8.2,6.3   c0.5,2.9,1.8,9.7,1.8,9.7S36.2,30.7,35.7,30.7z M25.8,17.2c-1.6,0-2,0-3.8,0c-4.6,0-6.1,2.9-6.1,5.5c0,2.6,1.5,5.5,6.1,5.5   c1.9,0,2.5,0,3.8,0c4.8,0,6.1-3,6.1-5.5C31.9,20.5,30.7,17.2,25.8,17.2z M111.9,12.1c0.7,0,1.4-0.4,1.4-1.3c0-0.2,0-0.4,0-0.5   c0-0.8-0.7-1.3-1.4-1.3c-0.7,0-1.4,0.4-1.4,1.3c0,0.1,0,0.3,0,0.5C110.5,11.7,111.2,12.1,111.9,12.1z M110.6,14.7c0,0,0.4,0,0.6,0   c1.3,0,2.1,0.7,2.1,2.1c0,0.2,0,13.9,0,13.9s-0.3,0-0.6,0c-1.3,0-2.1-0.8-2.1-2.2C110.6,28.4,110.6,14.7,110.6,14.7z M41,17   c0.6-0.6,2.4-2.3,5.9-2.3c0,0,2.2,0,4.5,0c6.8,0,8.8,4.6,8.8,8c0,3.8-2.4,8-8.8,8c-1.3,0-2.7,0-4.8,0c-4.9,0-8.4-3.1-8.4-8   c0-1.6,0-13.4,0-13.4s0.5,0,0.8,0c1.4,0,2,0.7,2,1.9C41,11.4,41,17,41,17z M47.3,28.2c1.6,0,2,0,3.8,0c4.5,0,6.1-2.9,6.1-5.5   c0-2.6-1.5-5.5-6.1-5.5c-1.9,0-2.5,0-3.8,0c-4.8,0-6.1,3-6.1,5.5C41.1,24.9,42.4,28.2,47.3,28.2z M66.1,17c0.6-0.6,2.4-2.3,5.9-2.3   c0,0,2.2,0,4.5,0c6.8,0,8.7,4.6,8.7,8c0,3.8-2.3,8-8.7,8c-1.3,0-2.7,0-4.8,0c-4.9,0-8.4-3.1-8.4-8c0-1.6,0-13.4,0-13.4s0.5,0,0.8,0   c1.4,0,2,0.7,2,1.9C66.1,11.4,66.1,17,66.1,17z M72.4,28.2c1.6,0,2,0,3.8,0c4.6,0,6.1-2.9,6.1-5.5c0-2.6-1.5-5.5-6.1-5.5   c-1.9,0-2.4,0-3.8,0c-4.8,0-6.1,3-6.1,5.5C66.2,24.9,67.5,28.2,72.4,28.2z"></path>
+					</g>
+				</svg>
+				</a>
+			</div>
+			</div>
+			<div class="site-header__secondary-navigation">
+			<div>
+				<div class="utilitynavigation hidden-xs" style="overflow:auto;">
+				<ul>
+					<li class="inheriting">
+					<a href="https://investors.abbvie.com/">Investors</a>
+					</li>
+					<li class="inheriting">
+					<a href="./">News Center</a>
+					</li>
+					<li class="inheriting">
+					<a href="https://www.abbvie.com/patients/patient-assistance.html">Patient Assistance</a>
+					</li>
+				</ul>
+				</div>
+			</div>
+			</div>
+		</div>
+		</div>
+		<div class="site-header__bottom bottom-scrolled">
+		<div class="site-header__container site-header__bottom__container">
+			<div class="site-header__centered">
+			<div class="site-header__newscenter">
+				<div>
+				<a href="./" title="News Center">News Center</a>
+				</div>
+			</div>
+			<div class="site-header__navigation-primary">
+				<div>
+				<div class="primarynavigation">
+					<nav class="navbar" role="navigation" aria-label="Primary">
+					<div class="container-fluid">
+						<div class="navbar-header">
+						<button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
+						<span class="icon-bar"></span>
+						<span class="icon-bar"></span>
+						<span class="icon-bar"></span>
+						</button>
+						<span class="toggle-nav">Menu</span>
+						</div>
+						<div class="navbar-collapse collapse" id="bs-example-navbar-collapse-1" aria-expanded="false" style="height: 0px;">
+							<ul data-level="0" class="nav navbar-nav navbar-right" role="list">
+								
+								<li class="subpage-link " role="listitem">
+    <a href="https://news.abbvie.com/index.php?s=2429" target="_top" title="News" class=" page-highlight">
+        News            </a>
+
+    </li>
+
+<li class="subpage-link dropdown" role="listitem">
+    <a href="#" target="_top" title="Media Resources" class="dropdown-toggle">
+        Media Resources                    <b class="caret"></b>
+            </a>
+
+            <ul class="sub-menu dropdown-menu" role="list" aria-labelledby="Media Resources">
+            
+
+	<li class="subpage-link" role="listitem">
+		<a class="" href="https://news.abbvie.com/image-gallery" target="_top" title="Images">
+			Images		</a>
+	</li>
+
+
+
+
+	<li class="subpage-link" role="listitem">
+		<a class="" href="https://news.abbvie.com/videos" target="_top" title="Video">
+			Video		</a>
+	</li>
+
+
+
+
+        </ul>
+    </li>
+
+<li class="subpage-link " role="listitem">
+    <a href="https://news.abbvie.com/pr-contacts" target="_top" title="Media Contacts" class="">
+        Media Contacts            </a>
+
+    </li>
+
+
+								<div class="visible-xs utility-mobile-links">
+									<div>
+										<div class="utilitynavigation" style="overflow:auto;">
+											<ul>
+												<li class="inheriting">
+												<a href="https://investors.abbvie.com/">Investors</a>
+												</li>
+												<li class="inheriting">
+												<a href="./">News Center</a>
+												</li>
+												<li class="inheriting">
+												<a href="https://www.abbvie.com/patients/patient-assistance.html">Patient Assistance</a>
+												</li>
+											</ul>
+										</div>
+									</div>
+								</div>
+								
+							</ul>
+						</div>
+					</div>
+					</nav>
+				</div>
+				</div>
+				<div class="site-header__search">
+				<div class="site-header__search-container">
+					<div>
+
+						<div class="wd_search_form_container"><form name="basic_search" method="get" action="https://news.abbvie.com/index.php?s=20322" class="wd_search_form wd_search_form_basic"><input type="hidden" name="s" value="search_results" /><input type="text" name="query" value="" size="32" placeholder="Search" title="Search" /> <input type="submit" name="submit" value="Search"></form>
+</div>
+					</div>
+				</div>
+				</div>
+			</div>
+			</div>
+		</div>
+	</div>
+</header>
+
+<div class="wd_container">
+
+	<div class="header_banner container">
+
+		<div class="breadcrumbs__wrap">
+	<div class="breadcrumbs__item breadcrumbs__item">
+		<a href="./" class="breadcrumbs__item-link is-home" rel="home" title="Home">Home</a>
+		<span class="breadcrumbs__item-sep">/</span>
+	</div>
+<div class="breadcrumbs__item">
+	<a href="https://news.abbvie.com/index.php?s=2429" target="_self" class="breadcrumbs__item-link" rel="home" title="News">
+		News	</a>
+</div>
+</div>
+
+		
+		<div class="wd_pageheader"><h1>News</h1></div> 
+
+					<div class="wd_home_hero" style="background-image: url(/image/newsroom-hero-02152023.jpg);">
+			</div>
+			<div class="wd_header_content">
+							</div>
+		
+	</div>
+	<!-- end .header_banner -->
+
+		
+	<div class="wd_content-wrapper container">
+
+		<section class="wd_content">
+			<!-- <a href="https://news.abbvie.com/index.php?s=20303">standard</a><br>
+			<a href="https://news.abbvie.com/email-alerts">https://news.abbvie.com/email-alerts</a><br>
+			<br><br> -->
+			<div id="wd_printable_content" class="fr-view">
+<div class="wd_newsfeed_releases-detail">
+<ul class="wd_layout-inline wd_category_link_list"><li class="wd_category_link"><a href="https://news.abbvie.com/index.php?s=2429&category=775">Neuroscience</a></li></ul>
+<div class="wd_date">September 10, 2026</div>
+<div class="wd_title wd_language_left">AbbVie Extends Migraine Leadership with Positive Phase 3 Atogepant Results in Menstrual Migraine</div>
+
+<div class="wd_toolbar wd_toolbar-detail"><ul class="wd_tools"><li class="wd_tool wd_tool-print"><span class="wd_tool_icon"><a onclick="view_printable(); return false;" rel="nofollow" aria-describedby="newwindow-note" href="#print" title="Open a printable version of this page"><span class="fa fa-print"></span><span class="wd_sr-only wd_sr-only-focusable">Open a printable version of this page</span></a></span></li><li class="wd_tool wd_tool-email"><span class="wd_tool_icon"><a onclick="window.location.href = 'mailto:?subject=AbbVie%20Extends%20Migraine%20Leadership%20with%20Positive%20Phase%203%20Atogepant%20Results%20in%20Menstrual%20Migraine%20-%20Sep%2010%2C%202026&amp;body='+encodeURIComponent(window.location.href);return false;" href="#email" title="Email the URL of this page to a friend"><span class="fa fa-envelope"></span><span class="wd_sr-only wd_sr-only-focusable">Email the URL of this page to a friend</span></a></span></li></ul></div>
+
+
+
+			
+		
+
+			
+		
+
+<style type="text/css">
+
+
+/* Style Definitions */
+span.prnews_span
+{
+font-size:8pt;
+font-family:"Arial";
+color:black;
+}
+a.prnews_a
+{
+color:blue;
+}
+li.prnews_li
+{
+font-size:8pt;
+font-family:"Arial";
+color:black;
+}
+p.prnews_p
+{
+font-size:0.62em;
+font-family:"Arial";
+color:black;
+margin:0in;
+}
+.prngen2{
+PADDING-RIGHT:0.17em; PADDING-LEFT:0.17em; VERTICAL-ALIGN: TOP; BORDER-TOP:black 1pt; BORDER-RIGHT:black 1pt; BORDER-BOTTOM:black 1pt; BORDER-LEFT:black 1pt
+}
+.prnml4{
+MARGIN-TOP:0em; MARGIN-RIGHT:0em; MARGIN-BOTTOM:0em; MARGIN-LEFT:0.33em !IMPORTANT
+}
+.prnbcc{
+BORDER-COLLAPSE: COLLAPSE
+}
+
+
+					span.prnews_span{
+						font-size:inherit;
+						font-family:inherit;
+					}
+					li.prnews_li{
+						font-size: inherit;
+						font-family: inherit;           
+					}
+					p.prnews_p{
+						font-size: inherit;
+						font-family: inherit;           
+					}
+				
+					div.PRN_ImbeddedAssetReference{
+						display: none;
+					}
+					div[id^="prni_dvprne"]{
+						display: none;
+					}
+				</style>
+
+<div class="wd_body wd_news_body fr-view" wd_resize="formatNews" wd_print_url="https://news.abbvie.com/2026-09-10-AbbVie-Extends-Migraine-Leadership-with-Positive-Phase-3-Atogepant-Results-in-Menstrual-Migraine?printable=1">
+<ul type="disc"><li><i>Menstrual migraine is a recurrent, debilitating migraine pattern, with attacks occurring around or during the menstrual period, a predictable time of increased biological vulnerability<sup>2,4</sup></i></li><li><i>Atogepant demonstrated statistically significant reductions in migraine days associated with the menstrual period, meeting the primary and all eight ranked secondary endpoints versus placebo in the Phase 3 LUNA study (p<0.0001)<sup>1</sup></i></li><li><i>No treatment options are currently approved for menstrual migraine, underscoring the urgent need for care approaches specifically designed for this patient population<sup>2,5</sup></i></li></ul><p><span class="legendSpanClass">NORTH CHICAGO, Ill.</span>, <span class="legendSpanClass">Sept. 10, 2026</span> /<a href="http://www.prnewswire.com/" target="_blank">PRNewswire</a>/ -- AbbVie (NYSE: ABBV) today announced positive topline results from the Phase 3 LUNA study, which evaluated atogepant, a calcitonin gene-related peptide (CGRP) receptor antagonist, for the preventive treatment of menstrual migraine in adults.<sup>1</sup> These results reinforce AbbVie's scientific expertise in migraine and its focus on advancing solutions for people living with complex and disabling migraine attacks.</p>
+<p>"These positive Phase 3 LUNA results represent an important advancement for people living with menstrual migraine, with atogepant demonstrating superior efficacy versus placebo across the primary endpoint and all eight ranked secondary endpoints," said Primal Kaur, M.D., senior vice president, global development of immunology, neuroscience, eye care and specialty at AbbVie. "Menstrual migraine attacks can be severe, long lasting and disruptive to daily life. These data bring us closer to our goal of bringing a potential treatment option for women living with this debilitating disease."</p><p><b>Atogepant Met Primary and All Ranked Secondary Endpoints in Phase 3 LUNA</b></p><p>The study evaluated atogepant taken for seven consecutive days starting three days before the onset of menses over three menstrual cycles.<sup>1</sup> Atogepant met the primary endpoint, demonstrating a greater reduction than placebo in migraine days during the perimenstrual period, averaged across three menstrual cycles during the double-blind period. The average reduction was 1.20 days with atogepant versus 0.40 days with placebo, corresponding to 0.80 fewer migraine days versus placebo (p<0.0001).<sup>1</sup> Atogepant also demonstrated statistically significant and clinically meaningful improvements versus placebo across all eight ranked secondary endpoints (p<0.0001), including measures of headache burden, acute medication use, functional disability, cognitive function and responder outcomes.<sup>1</sup> Safety results were consistent with the known safety profile of atogepant, with no new safety signals observed.<sup>1,7</sup></p><p><b>Menstrual Migraine Can Carry a Significant Burden</b></p><p>Survey data from the European Migraine and Headache Alliance <a href="https://edge.prnewswire.com/c/link/?t=0&l=en&o=4770507-1&h=3279547947&u=https%3A%2F%2Fwww.emhalliance.org%2Fproject%2Fthe-invisible-hormonal-pattern-in-women%2F&a=Migraine+in+Women+Survey" target="_blank" rel="nofollow"><i>Migraine in Women Survey</i></a> provide additional context on the burden of headache attacks occurring around menstruation. Respondents described these attacks as more painful, longer lasting or more resistant to medication than non-menstrual attacks, and 68% reported they had never been offered a tailored treatment approach.<sup>3</sup></p><p>"Menstrual migraine attacks are generally more severe and more difficult to treat, making timely intervention particularly important," said Cristina Tassorelli, M.D., Ph.D., professor of neurology and director of the Headache Science Centre at IRCCS Mondino Foundation, University of Pavia, Italy. "LUNA is the first study of a CGRP-targeted treatment to report positive results specifically in menstrual migraine and meets an important unmet need for women."</p><p>AbbVie plans to submit these data to health authorities worldwide and present findings at future medical congresses.</p><p><b>About Menstrual Migraine</b></p><p>Menstrual migraine includes pure menstrual migraine and menstrually-related migraine, with attacks occurring around menstruation during a period of increased biological vulnerability.<sup>2,4</sup> In the Chronic Migraine Epidemiology and Outcomes–International (CaMEO-I) study, 66% (n=4,220/6,395) of eligible respondents reported migraine attacks around menstruation.<sup>8</sup></p><p><b>About the LUNA (M24-859) Study</b></p><p>LUNA is a Phase 3, multicenter, randomized, double-blind, placebo-controlled study with an open-label extension evaluating the efficacy, safety and tolerability of atogepant for the preventive treatment of menstrual migraine.<sup>1,6</sup> The study enrolled 468 adult female participants with pure menstrual migraine or menstrually-related migraine, with or without aura, as defined by the International Classification of Headache Disorders, 3rd edition (ICHD-3), at study locations across Europe and Asia.<sup>4,6</sup> The primary endpoint assessed change from baseline in migraine days during the perimenstrual period, averaged across three menstrual cycles during the double-blind period. Secondary endpoints assessed headache days, moderate or severe headache days, acute medication use days, migraine days with moderate or severe headache, responder outcomes, functional disability and cognitive function.<sup>1,6</sup></p><p>More information on the LUNA trial can be found at <a href="https://edge.prnewswire.com/c/link/?t=0&l=en&o=4770507-1&h=3402710994&u=https%3A%2F%2Fclinicaltrials.gov%2Fstudy%2FNCT06806293&a=www.clinicaltrials.gov" target="_blank" rel="nofollow">www.clinicaltrials.gov</a> (NCT06806293).<sup>6</sup></p><p><b>About Atogepant</b></p><p>Atogepant is an orally administered calcitonin gene-related peptide (CGRP) receptor antagonist, a class of treatments that targets a pathway involved in migraine.<sup>7</sup> For preventive treatment, atogepant is taken once daily; for acute treatment, it is taken as needed.<sup>7</sup> Atogepant, marketed as AQUIPTA® in the EU and QULIPTA® in the U.S., Canada, Israel and Puerto Rico, is approved in 60 countries.</p><p><b>U.S. Uses and Important Safety Information</b></p><p><b>What is QULIPTA® (atogepant)?</b></p><p>QULIPTA is a prescription medicine used for the preventive treatment of migraine in adults.</p><p><b>IMPORTANT SAFETY INFORMATION </b></p><p>Do not take QULIPTA if you have had an allergic reaction to atogepant or any ingredients in QULIPTA.</p><p><b>Before taking QULIPTA, tell your healthcare provider about all your medical conditions, including if you: </b></p><ul type="disc"><li>Have high blood pressure</li><li>Have circulation problems in your fingers and toes</li><li>Have kidney problems or are on dialysis</li><li>Have liver problems</li><li>Are pregnant or plan to become pregnant</li><li>Are breastfeeding or plan to breastfeed</li></ul><p><b>Tell your healthcare provider about all the medicines you take</b>, including prescription and over-the- counter medicines, vitamins, and herbal supplements. QULIPTA may affect the way other medicines work, and other medicines may affect how QULIPTA works. Your healthcare provider may need to change the dose of QULIPTA when taken with certain other medicines.</p><p>QULIPTA can cause serious side effects, including:</p><ul type="disc"><li><b>Allergic (hypersensitivity) reactions, including anaphylaxis:</b> Serious allergic reactions can happen when you take QULIPTA or days after. Stop taking QULIPTA and get emergency medical help right away if you get any of the following symptoms, which may be part of a serious allergic reaction: swelling of the face, lips, or tongue; itching; trouble breathing; hives; or rash.</li><li><b> High blood pressure:</b> New or worsening of high blood pressure can happen. Contact your healthcare provider if you have an increase in blood pressure.</li><li><b>Raynaud's phenomenon:</b> A type of circulation problem can worsen or happen. Raynaud's phenomenon can lead to your fingers or toes feeling numb, cool, or painful, or changing color from pale, to blue, to red. Contact your healthcare provider if these symptoms occur.</li></ul><p><b>The most common side effects of QULIPTA</b> are nausea, constipation, and fatigue/sleepiness. These are not all the possible side effects of QULIPTA.</p><p>QULIPTA is available in 10 mg, 30 mg, and 60 mg tablets.</p><p><b>You are encouraged to report negative side effects of prescription drugs to the FDA. Visit </b></p><p><b><a href="http://www.fda.gov/medwatch" rel="nofollow">www.fda.gov/medwatch</a> or call 1-800-FDA-1088. </b></p><p><b>If you are having difficulty paying for your medicine, AbbVie may be able to help. Visit </b></p><p><b>AbbVie.com/PatientAccessSupport to learn more</b>.</p><p><b>Please see full</b> <a href="https://edge.prnewswire.com/c/link/?t=0&l=en&o=4770507-1&h=338893761&u=https%3A%2F%2Fc212.net%2Fc%2Flink%2F%3Ft%3D0%26l%3Den%26o%3D4450209-1%26h%3D1971182694%26u%3Dhttps%253A%252F%252Fwww.rxabbvie.com%252Fpdf%252FQULIPTA_pi.pdf%26a%3DPrescribing%2BInformation&a=Prescribing+Information" target="_blank" rel="nofollow"><b>Prescribing Information</b></a><b>.</b></p><p><b>Globally, prescribing information varies; refer to the individual country product label for complete information</b>.</p><p><b>About AbbVie in Migraine</b></p><p>At AbbVie, we are committed to empowering people living with migraine disease. We advance science that enables healthcare providers to care for people impacted across the spectrum of migraine. Through education and partnerships with the migraine community, we strive to help those with migraine navigate barriers to care, access effective treatments and reduce the impact of migraine on their lives.</p><p><b>About AbbVie</b></p><p>AbbVie's mission is to discover and deliver innovative medicines and solutions that solve serious health issues today and address the medical challenges of tomorrow. We strive to have a remarkable impact on people's lives across several key therapeutic areas including immunology, neuroscience and oncology – and products and services in our Allergan Aesthetics portfolio. For more information about AbbVie, please visit us at <a href="https://edge.prnewswire.com/c/link/?t=0&l=en&o=4770507-1&h=31333699&u=http%3A%2F%2Fwww.abbvie.com%2F&a=www.abbvie.com" target="_blank" rel="nofollow">www.abbvie.com</a>. Follow @abbvie on <a href="https://edge.prnewswire.com/c/link/?t=0&l=en&o=4770507-1&h=1783450387&u=https%3A%2F%2Fwww.linkedin.com%2Fcompany%2Fabbvie%2F&a=LinkedIn%2C" target="_blank" rel="nofollow">LinkedIn,</a> <a href="https://edge.prnewswire.com/c/link/?t=0&l=en&o=4770507-1&h=191844721&u=https%3A%2F%2Fwww.facebook.com%2FAbbVieGlobal%2F&a=Facebook" target="_blank" rel="nofollow">Facebook</a>, <a href="https://edge.prnewswire.com/c/link/?t=0&l=en&o=4770507-1&h=1464341335&u=https%3A%2F%2Fwww.instagram.com%2Fabbvie%2F&a=Instagram" target="_blank" rel="nofollow">Instagram</a>, <a href="https://edge.prnewswire.com/c/link/?t=0&l=en&o=4770507-1&h=147535779&u=https%3A%2F%2Ftwitter.com%2Fabbvie&a=X" target="_blank" rel="nofollow">X</a> and <a href="https://edge.prnewswire.com/c/link/?t=0&l=en&o=4770507-1&h=3118677278&u=https%3A%2F%2Fwww.youtube.com%2Fuser%2FAbbVie&a=YouTube." target="_blank" rel="nofollow">YouTube.</a></p><p><b>Forward-Looking Statements</b> </p><p><i>Some statements in this news release are, or may be considered, forward-looking statements for purposes of the Private Securities Litigation Reform Act of 1995. The words "believe," "expect," "anticipate," "project" and similar expressions and uses of future or conditional verbs, generally identify forward-looking statements. AbbVie cautions that these forward-looking statements are subject to risks and uncertainties that may cause actual results to differ materially from those expressed or implied in the forward-looking statements. Such risks and uncertainties include, but are not limited to, challenges to intellectual property, competition from other products, difficulties inherent in the research and development process, adverse litigation or government action, changes to laws and regulations applicable to our industry, the impact of global macroeconomic factors, such as economic downturns or uncertainty, international conflict, trade disputes and tariffs, and other uncertainties and risks associated with global business operations. Additional information about the economic, competitive, governmental, technological and other factors that may affect AbbVie's operations is set forth in Item 1A, "Risk Factors," of AbbVie's 2025 Annual Report on Form 10-K, which has been filed with the Securities and Exchange Commission, as updated by its Quarterly Reports on Form 10-Q and in other documents that AbbVie subsequently files with the Securities and Exchange Commission that update, supplement or supersede such information. AbbVie undertakes no obligation, and specifically declines, to release publicly any revisions to forward-looking statements as a result of subsequent events or developments, except as required by law.</i></p><div><table border="0" cellspacing="0" cellpadding="1" class="prnbcc"><tr><td class="prngen2" colspan="1" rowspan="1"><p class="prnml4"><span class="prnews_span"><b><span class="prnews_span">Global Media:</span></b></span></p><p class="prnml4"><span class="prnews_span">Amber Landis<br/>+1 (231) 557-6596<br/><a href="mailto:amber.landis@abbvie.com" target="_blank" class="prnews_a" rel="nofollow">amber.landis@abbvie.com</a> </span></p><p class="prnml4"><span class="prnews_span"><b><br/>U.S. Media:</b></span></p><p class="prnml4"><span class="prnews_span">Kate McShane</span></p><p class="prnml4"><span class="prnews_span">+1 (862) 325-6984</span></p><p class="prnml4"><span class="prnews_span"><a href="mailto:kate.mcshane@abbvie.com" target="_blank" class="prnews_a" rel="nofollow">kate.mcshane@abbvie.com</a> </span></p></td><td class="prngen2" colspan="1" rowspan="1"><p class="prnml4"><span class="prnews_span"><b>Investors: </b></span></p><p class="prnml4"><span class="prnews_span">Liz Shea</span></p><p class="prnml4"><span class="prnews_span">+1 (847) 935-2211</span></p><p class="prnml4"><span class="prnews_span"><a href="mailto:Liz.Shea@abbvie.com" target="_blank" class="prnews_a" rel="nofollow">Liz.Shea@abbvie.com</a>  </span></p></td></tr></table></div><p><b>References</b></p><ol type="1"><li>Data on file. AbbVie Inc. Study M24-859 (LUNA), Phase 3 primary analysis of the double-blind treatment period. 21 August 2026. ABVRRTI8388.</li><li>Vetvik, K. G., & MacGregor, E. A. (2021). Menstrual migraine: A distinct disorder needing greater recognition. <i>The Lancet Neurology, 20</i>(4), 304–315. <a href="https://doi.org/10.1016/S1474-4422" rel="nofollow">https://doi.org/10.1016/S1474-4422</a>(20)30482-8</li><li>European Migraine & Headache Alliance. (n.d.). <i>The invisible hormonal pattern in women: Migraine in women survey</i>. Retrieved August 26, 2026, from <a href="https://edge.prnewswire.com/c/link/?t=0&l=en&o=4770507-1&h=1100440342&u=https%3A%2F%2Fwww.emhalliance.org%2Fproject%2Fthe-invisible-hormonal-pattern-in-women%2F&a=https%3A%2F%2Fwww.emhalliance.org%2Fproject%2Fthe-invisible-hormonal-pattern-in-women%2F" target="_blank" rel="nofollow">https://www.emhalliance.org/project/the-invisible-hormonal-pattern-in-women/</a></li><li>Headache Classification Committee of the International Headache Society. (2018). The International Classification of Headache Disorders, 3rd edition. <i>Cephalalgia, 38</i>(1), 1–211. <a href="https://doi.org/10.1177/0333102417738202" rel="nofollow">https://doi.org/10.1177/0333102417738202</a></li><li>Puledda, F., Sacco, S., Diener, H. C., et al. (2024). International Headache Society global practice recommendations for preventive pharmacological treatment of migraine. <i>Cephalalgia, 44</i>(9), 3331024241269735. <a href="https://doi.org/10.1177/03331024241269735" rel="nofollow">https://doi.org/10.1177/03331024241269735</a></li><li>ClinicalTrials.gov. (n.d.). <i>Study of oral atogepant to assess adverse events and change in disease activity in adult participants with menstrual migraine (ATO MM)</i> (NCT06806293). Retrieved August 26, 2026, from <a href="https://edge.prnewswire.com/c/link/?t=0&l=en&o=4770507-1&h=109754611&u=https%3A%2F%2Fclinicaltrials.gov%2Fstudy%2FNCT06806293&a=https%3A%2F%2Fclinicaltrials.gov%2Fstudy%2FNCT06806293" target="_blank" rel="nofollow">https://clinicaltrials.gov/study/NCT06806293</a></li><li>European Medicines Agency. (n.d.). <i>AQUIPTA (atogepant): EPAR product information</i>. Retrieved August 26, 2026, from <a href="https://edge.prnewswire.com/c/link/?t=0&l=en&o=4770507-1&h=3211105123&u=https%3A%2F%2Fwww.ema.europa.eu%2Fen%2Fmedicines%2Fhuman%2FEPAR%2Faquipta&a=https%3A%2F%2Fwww.ema.europa.eu%2Fen%2Fmedicines%2Fhuman%2FEPAR%2Faquipta" target="_blank" rel="nofollow">https://www.ema.europa.eu/en/medicines/human/EPAR/aquipta</a></li><li>Ailani, J., Pavlovic, J. M., Kuruvilla, D., Naccara, N., Fanning, K. M., Contreras-De Lama, J., & Buse, D. C. (2026, April 18–22). Characterizing a population reporting menstrually related migraine: Multi-country results from the Chronic Migraine Epidemiology and Outcomes–International (CaMEO-I) study [Conference presentation abstract]. <i>78th Annual Meeting of the American Academy of Neurology</i>, Chicago, IL, United States. <a href="https://doi.org/10.1212/WNL.0000000000215508" rel="nofollow">https://doi.org/10.1212/WNL.0000000000215508</a>. <a href="https://www.aan.com/msa/Public/Events/AbstractDetails/64507" rel="nofollow">https://www.aan.com/msa/Public/Events/AbstractDetails/64507</a></li></ol>
+
+
+
+<p>SOURCE AbbVie</p></div>
+
+
+
+
+ 
+				
+			
+
+<!-- ITEMDATE: 2026-09-10 08:55:00 EDT -->
+
+</div>
+</div>		</section>
+
+		
+	</div>
+	<!-- END .wd_content-wrapper -->
+
+	</div>
+<!-- END .wd_container -->
+
+<!-- Footer -->
+<div class="footer-disclaimers-wrap">
+	<div id="footer-disclaimers" class="container">
+	<div class="row">
+		<div class="col-xs-6 col-sm-4">
+		The information in the press releases on these pages was factually accurate on the date of publication.  These press releases remain on AbbVie's website for historical purposes only.  AbbVie assumes no duty to update the information to reflect subsequent developments.  Readers should not rely upon the information in these pages as current or accurate after their publication dates.
+		</div>
+		<div id="footer-contact" class="col-xs-6 col-sm-4">
+		<div>
+			<p>
+			<strong>For more information</strong><br>
+			<a href="https://news.abbvie.com/pr-contacts/">Contact us »</a>
+			</p>
+			<p>
+			<strong>Subscribe for email alerts</strong><br>
+			<a href="https://news.abbvie.com/email-alerts">Sign up</a><br>
+			<a href="https://news.abbvie.com/email-alerts">Subscription management</a><br>
+			</p>
+		</div>
+		</div>
+		<div id="footer-social" class="col-xs-12 col-sm-4">
+		<div class="col-xs-6 footer-social-label">
+			<strong>AbbVie social media </strong>
+		</div>
+		<div class="col-xs-6 footer-social-icons">
+			<a class="warnonleave twitter" target="_blank" href="https://twitter.com/abbvie" rel="https://twitter.com/abbvie">twitter</a>
+			<a class="warnonleave facebook" href="https://www.facebook.com/AbbVieCareers" rel="https://www.facebook.com/AbbVieCareers">facebook</a>
+			<a class="warnonleave linkedin" href="https://www.linkedin.com/company/abbvie" rel="https://www.linkedin.com/company/abbvie">linkedin</a>
+			<a class="warnonleave instagram" href="https://www.instagram.com/abbvie" rel="https://www.instagram.com/abbvie">Instagram</a>
+			<a class="warnonleave youtube" href="https://www.youtube.com/user/AbbVie" rel="https://www.youtube.com/user/AbbVie">youtube</a>
+		</div>
+		<p>
+			We also welcome the opportunity to hear from you in these social channels, but remember we work in a highly-regulated industry with unique legal considerations.  Before engaging, please read and adhere to our established community guidelines for each channel.
+		</p>
+		<p>
+			<a href="https://www.abbvie.com/social-media-community-guidelines.html">View our social media channel guidelines »</a>
+		</p>
+		</div>
+	</div>
+	</div>
+</div>
+<div class="footer-wrap">
+	<div id="footer" class="container">
+	<div class="row">
+		<div class="col-xs-12 col-sm-8">
+		<p>
+			<a class="footerBlue" href="https://www.abbvie.com/">AbbVie.com</a>
+			<span class="footerDividerGreen">|</span>
+			<a class="footerBlue" href="https://www.abbvie.com/site-map.html">Site Map</a>
+			<span class="footerDividerGreen">|</span>
+			<a class="footerBlue" href="https://www.abbvie.com/termsofuse.html">Terms of Use</a>
+			<span class="footerDividerGreen">|</span>
+			<a class="footerBlue" href="https://www.abbvie.com/privacy.html">Privacy Notice</a>
+			<span class="footerDividerGreen">|</span>
+			<a class="footerBlue" href="https://abbv.ie/PrivacyConsumerHealth">Consumer Health Data Privacy Notice</a>
+			<span class="footerDividerGreen">|</span>
+			<a class="footerBlue ot-sdk-show-settings" href="javascript:void(0);">Cookie Settings</a>
+			<span class="footerDividerGreen">|</span>
+			<a class="footerBlue" href="https://abbviemetadata.my.site.com/AbbvieDSRM">Your Privacy Choices</a><span class="f_text-icon"><a href="https://abbviemetadata.my.site.com/AbbvieDSRM"><img src="images/privacy-options-icon-white.svg"></a></span>
+		</p>
+		<p>
+			<!-- OneTrust Cookies Settings button start -->
+			<!-- OneTrust Cookies Settings button end -->
+		</p>
+		<p>Copyright © 2026 AbbVie Inc. North Chicago, Illinois, U.S.A.</p>
+		<p>Unless otherwise specified, all product names appearing in this Internet site are trademarks owned by or licensed to AbbVie Inc., its subsidiaries or affiliates. No use of any AbbVie trademark, trade name, or trade dress in this site may be made without the prior written authorization of AbbVie Inc., except to identify the product or services of the company.</p>
+		</div>
+	</div>
+	</div>
+</div>
+<!-- End Footer -->
+
+<link rel="stylesheet" property="stylesheet" href="css/print.css" media="print">  
+<!-- <script type="text/javascript" src="js/api.js"></script> -->
+<script>!function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0],p=/^http:/.test(d.location)?'http':'https';if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src=p+"://platform.twitter.com/widgets.js";fjs.parentNode.insertBefore(js,fjs);}}(document,"script","twitter-wjs");</script>
+<script language="JavaScript" type="text/JavaScript">
+	/**** SITE SPECIFIC VARIABLE DEFINITIONS ****/
+	sc_pageName = "us|abbvie|newsroom|home";
+	/**** END OF SITE SPECFIC VARIABLE DEFINITIONS ****/
+</script>
+<div id="overlay" style="display: none;"></div>
+<div id="warnonleave" class="warnpopup">
+	<p class="heading"><strong>YOU ARE ABOUT TO LEAVE FOR A 3RD PARTY WEBSITE </strong></p>
+	<a href="https://news.abbvie.com/#" class="close"></a>
+	<div>
+	<p>Notice</p>
+	<p>The "Yes" link below will take you out of the AbbVie family of websites.</p>
+	<p>Links which take you out of the AbbVie worldwide websites are not under the control of AbbVie, and AbbVie is not responsible for the contents of any such site or any further links from such site. AbbVie is providing these links to you only as a convenience and the inclusion of any link does not imply endorsement of the linked site by AbbVie.</p>
+	<p>The Internet site that you have requested may not be optimized to your screen size.</p>
+	<p>Do you wish to leave this site?</p>
+	<div class="buttons">
+		<input type="button" value="" class="yes">
+		<input type="button" value="" class="no">
+	</div>
+	</div>
+</div>
+<script type="text/javascript" src="js/clientlib-site.min.js"></script>
+
+<script type="text/javascript" src="js/wd_scripts.js"></script> 
+
+
+<!-- begin spin_special_output(body_end) -->
+<script wd_script_id="piwik_tracking_code"></script>
+<!-- Piwik Tracking Code -->
+<script type="text/javascript">
+  var _paq = _paq || [];
+
+  _paq.push(["setCustomVariable", 4, "News Release Feed ID", "202609100855PR_NEWS_USPR_____CG43983", "page"]);
+
+  _paq.push(["setCustomVariable", 1, "Content Type", "News Releases Feed", "page"]);
+
+  _paq.push(["setCustomVariable", 3, "Navigation Page", "News", "page"]);
+
+  _paq.push(["trackPageView"]);
+  _paq.push(["enableLinkTracking"]);
+  (function() {
+    var u="//stats.drivetheweb.com/";
+    _paq.push(["setTrackerUrl", u+"piwik.php"]);
+    _paq.push(["setSiteId", 6899]);
+    var d=document, g=d.createElement("script"), s=d.getElementsByTagName("script")[0];
+    g.type="text/javascript"; g.async=true; g.defer=true; g.src=u+"piwik.js"; s.parentNode.insertBefore(g,s);
+  })();
+</script>
+<noscript>
+	<img src="https://stats.drivetheweb.com/piwik.php?idsite=6899&rec=1" style="border:0" alt="" />
+</noscript>
+<!-- End Piwik Tracking Code -->
+		<span id="newwindow-note" class="sr-only">(opens in a new window)</span>
+<!-- end spin_special_output(body_end) -->
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6817086ba95c1fe',t:'MTc5Njk2MDEyOQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6817086ba95c1fe',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

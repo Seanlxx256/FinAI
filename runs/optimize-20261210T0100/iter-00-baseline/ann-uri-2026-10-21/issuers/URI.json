@@ -1,0 +1,282 @@
+{
+  "acquisition_elapsed_ms": 139237,
+  "candidate_count": 1,
+  "end": "2026-10-21",
+  "mode": "monitor-capture",
+  "note": "Candidate coverage only. Review against source text and normalize stable event identities before official feed import.",
+  "securities": [
+    {
+      "attempt_counts": {
+        "OK": 4,
+        "ROBOTS_DISALLOWED": 1
+      },
+      "attempts": [
+        {
+          "detail": "",
+          "document": {
+            "accession": "",
+            "content_quality": "ok",
+            "doc_id": "f11a21944259c00a",
+            "fetched_at": "2026-12-09T17:16:36+00:00",
+            "published": null,
+            "sha256": "22c60555ec87f5ad30c35bb13603ea5c7f2f7255dfdb065a7ef62eaec76b2d1a"
+          },
+          "elapsed_ms": 2058,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 1,
+          "source_type": "REGULATOR",
+          "step": "sec_submissions",
+          "url": "https://data.sec.gov/submissions/CIK0001067701.json"
+        },
+        {
+          "detail": "",
+          "document": {
+            "accession": "",
+            "content_quality": "ok",
+            "doc_id": "d0b3839f92370110",
+            "fetched_at": "2026-12-09T17:16:37+00:00",
+            "published": null,
+            "sha256": "d41e0c77b5aebc61d41230d51071b83f277d8ce040588ffc1acd799555eba42d"
+          },
+          "elapsed_ms": 1129,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 2,
+          "source_type": "REGULATOR",
+          "step": "sec_filing_index",
+          "url": "https://www.sec.gov/Archives/edgar/data/1067701/000106770126000036/index.json"
+        },
+        {
+          "detail": "",
+          "document": {
+            "accession": "0001067701-26-000036",
+            "content_quality": "ok",
+            "doc_id": "16178a3aeb9a8010",
+            "fetched_at": "2026-12-09T17:16:39+00:00",
+            "published": "2026-10-21",
+            "sha256": "6218e48e5dcffb9f00c1bb870e1728a07aaa35088e9e9c8d34be796b6124d51e"
+          },
+          "elapsed_ms": 1357,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 3,
+          "source_type": "REGULATOR",
+          "step": "sec_exhibit_document",
+          "url": "https://www.sec.gov/Archives/edgar/data/1067701/000106770126000036/uri-9302026xex991.htm"
+        },
+        {
+          "detail": "",
+          "document": {
+            "accession": "0001067701-26-000036",
+            "content_quality": "ok",
+            "doc_id": "f6aed0ddb7c855af",
+            "fetched_at": "2026-12-09T17:16:39+00:00",
+            "published": "2026-10-21",
+            "sha256": "7cc81a4954fa4f16aaa95e47faa6f70774c93df0624744c74dcad6359c157229"
+          },
+          "elapsed_ms": 321,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 4,
+          "source_type": "REGULATOR",
+          "step": "sec_exhibit_document",
+          "url": "https://www.sec.gov/Archives/edgar/data/1067701/000106770126000036/uri-20261021.htm"
+        },
+        {
+          "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+          "document": {},
+          "elapsed_ms": 53764,
+          "from_cache": false,
+          "http_status": null,
+          "outcome": "ROBOTS_DISALLOWED",
+          "route_version": "independent-us-discovery",
+          "seq": 5,
+          "source_type": "ISSUER",
+          "step": "official_ir_home",
+          "url": "https://investors.unitedrentals.com/press-releases/default.aspx"
+        }
+      ],
+      "candidate_checks": [
+        {
+          "doc_id": "16178a3aeb9a8010",
+          "fields": [
+            "announcement_date",
+            "currency",
+            "distribution_amount",
+            "pay_date",
+            "record_date"
+          ],
+          "outcome": "candidate_added",
+          "sha256": "6218e48e5dcffb9f00c1bb870e1728a07aaa35088e9e9c8d34be796b6124d51e",
+          "url": "https://www.sec.gov/Archives/edgar/data/1067701/000106770126000036/uri-9302026xex991.htm"
+        },
+        {
+          "doc_id": "f6aed0ddb7c855af",
+          "outcome": "rejected",
+          "reason": "no_distribution_candidate",
+          "sha256": "7cc81a4954fa4f16aaa95e47faa6f70774c93df0624744c74dcad6359c157229",
+          "url": "https://www.sec.gov/Archives/edgar/data/1067701/000106770126000036/uri-20261021.htm"
+        }
+      ],
+      "candidates": [
+        {
+          "accession": "0001067701-26-000036",
+          "competing_components": [],
+          "doc_id": "16178a3aeb9a8010",
+          "event_flags": [],
+          "event_type_hint": "CASH_DISTRIBUTION",
+          "fetched_at": "2026-12-09T17:16:39+00:00",
+          "field_suggestions": [
+            {
+              "extractor": "amount_per_share_v1",
+              "field": "distribution_amount",
+              "quote": "Additionally, the company’s Board of Directors has declared a quarterly dividend of $1.97 per share, payable on November 25, 2026 to stockholders of record on November 11, 2026",
+              "span": [
+                8300,
+                8327
+              ],
+              "value": "1.97"
+            },
+            {
+              "extractor": "currency_symbol_derived_v1",
+              "field": "currency",
+              "quote": "Additionally, the company’s Board of Directors has declared a quarterly dividend of $1.97 per share, payable on November 25, 2026 to stockholders of record on November 11, 2026",
+              "span": [
+                8300,
+                8327
+              ],
+              "value": "USD"
+            },
+            {
+              "extractor": "pay_payable_v1",
+              "field": "pay_date",
+              "quote": "Additionally, the company’s Board of Directors has declared a quarterly dividend of $1.97 per share, payable on November 25, 2026 to stockholders of record on November 11, 2026",
+              "span": [
+                8329,
+                8357
+              ],
+              "value": "2026-11-25"
+            },
+            {
+              "extractor": "record_holders_v1",
+              "field": "record_date",
+              "quote": "Additionally, the company’s Board of Directors has declared a quarterly dividend of $1.97 per share, payable on November 25, 2026 to stockholders of record on November 11, 2026",
+              "span": [
+                8361,
+                8404
+              ],
+              "value": "2026-11-11"
+            },
+            {
+              "extractor": "publication_date_v1",
+              "field": "announcement_date",
+              "quote": "",
+              "span": [],
+              "value": "2026-10-21"
+            }
+          ],
+          "publication_date": "2026-10-21",
+          "sha256": "6218e48e5dcffb9f00c1bb870e1728a07aaa35088e9e9c8d34be796b6124d51e",
+          "source_type": "REGULATOR",
+          "status": "needs_event_review",
+          "url": "https://www.sec.gov/Archives/edgar/data/1067701/000106770126000036/uri-9302026xex991.htm"
+        }
+      ],
+      "documents_available": 2,
+      "ir": {
+        "archive_pages": [],
+        "archive_stop": "page_unavailable",
+        "complete": false,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "home_unavailable",
+        "unavailable_page": "https://investors.unitedrentals.com/press-releases/default.aspx",
+        "unavailable_reason": "robots: robots.txt unreachable; not assuming permission (connection_deadline)"
+      },
+      "research_agent": {
+        "actions": 0,
+        "actions_by_type": {},
+        "added_candidates": 0,
+        "audit_head": "6bd73c200e614fa205ff4eb8739fd8b651b906d0088ed01bda32b21729adbc68",
+        "authority": "research_only",
+        "case_id": "af5c564c13726f7b2a52a89ed23b8ea16ea11fee6777edb6a097a904aa5d0fbb",
+        "continuation": {
+          "blocked_hosts": [
+            "investors.unitedrentals.com"
+          ],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 1,
+        "model_selections": 0,
+        "planner_calls": 0,
+        "planner_reported_tokens": {},
+        "remaining_evidence_need": {
+          "action": "find_corroborating_official_terms",
+          "component": "unknown",
+          "component_unresolved": true,
+          "document": "6218e48e5dcffb9f00c1bb870e1728a07aaa35088e9e9c8d34be796b6124d51e",
+          "event_key": "6465d5ef28c94b14ee62566b6b0066d0234b7b42c1f91723088798f3e2a6aa9d",
+          "fields": {
+            "amount": "1.97",
+            "pay_date": "2026-11-25",
+            "record_date": "2026-11-11"
+          },
+          "missing": [
+            "currency"
+          ],
+          "published": "2026-10-21"
+        },
+        "rounds": 1,
+        "stop": "no_new_permitted_leads"
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "1067701",
+        "complete": false,
+        "filings": [
+          {
+            "accession": "0001067701-26-000036",
+            "filed": "2026-10-21",
+            "form": "8-K",
+            "items": "2.02,7.01,9.01",
+            "primary_document": "uri-20261021.htm",
+            "selected": true
+          }
+        ],
+        "filings_attempted": 1,
+        "identity_sha256": "22c60555ec87f5ad30c35bb13603ea5c7f2f7255dfdb065a7ef62eaec76b2d1a",
+        "identity_source": "registered_cohort",
+        "matching_filings": 1,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2016-01-15",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 2,
+          "filing_indexes_read": 1,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "ticker": "URI"
+    }
+  ],
+  "start": "2026-10-21"
+}

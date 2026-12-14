@@ -124,14 +124,14 @@ class RobotsPolicy:
         txt_p, meta_p = self._paths(host)
         if txt_p.exists() and meta_p.exists():
             try:
-                meta = json.loads(meta_p.read_text())
+                meta = json.loads(meta_p.read_text(encoding="utf-8"))
                 fetched_at = datetime.fromisoformat(meta["fetched_at"]).timestamp()
                 age = time.time() - fetched_at
                 max_age = self.max_age_hours * 3600
                 if meta.get("state") == "unreachable":
                     max_age = min(max_age, UNREACHABLE_RETRY_SECONDS)
                 if age < max_age:
-                    body = txt_p.read_text()
+                    body = txt_p.read_text(encoding="utf-8")
                     state = meta.get("state", "parsed")
                     # Re-classify on load: caches written before the soft-404
                     # fix carry state="parsed" over an HTML body. Trusting the
@@ -218,12 +218,12 @@ class RobotsPolicy:
 
         fetched_at = time.time()
         txt_p, meta_p = self._paths(host)
-        txt_p.write_text(body)
+        txt_p.write_text(body, encoding="utf-8")
         meta_p.write_text(json.dumps(
             {"host": host, "url": url, "state": state,
              "content_type": content_type, "detail": detail, "attempts": attempts,
              "fetched_at": datetime.fromtimestamp(fetched_at, timezone.utc).isoformat(timespec="seconds")},
-            indent=2))
+            indent=2), encoding="utf-8")
         self._detail[host] = detail
         self._apply(host, body, state, fetched_at=fetched_at)
 

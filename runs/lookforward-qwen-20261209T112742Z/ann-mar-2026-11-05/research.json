@@ -1,0 +1,390 @@
+{
+  "audit": {
+    "entries": [
+      {
+        "action": "batch_initialized",
+        "actor": "rule",
+        "at": "2026-12-09T11:53:16.638262+00:00",
+        "config_sha256": "f4a088e33382cc9b290c10f7ac29b5c7020f3a2e524022ecaad30035e266b0b7",
+        "entry_hash": "a727e3a6cdc6bac4254bae014f7cf854f54eeb39670907fdec98162790918597",
+        "manifest_seed_count": 1,
+        "network_allowed": true,
+        "previous_hash": "",
+        "real_model_allowed": true,
+        "seeds_sha256": "61e82059b31e5a55ce7293630bea9f4bc33894305d87816172e42757aa29a487",
+        "seq": 1,
+        "universe": [
+          "MAR"
+        ],
+        "versions": [
+          "us-batch-6",
+          "content-parse-3",
+          "chunk-select-3",
+          "ai-reference-prompt-7",
+          "ai-reference-1"
+        ]
+      },
+      {
+        "action": "slice_started",
+        "actor": "scheduler",
+        "at": "2026-12-09T11:53:16.670612+00:00",
+        "entry_hash": "6ad9a1093c5786d1dc0708e68accc81a959778224360b294fd123bdcebb95f84",
+        "max_jobs": 11,
+        "max_model_calls": 4,
+        "max_model_tokens": 12000,
+        "max_seconds": 300,
+        "previous_hash": "a727e3a6cdc6bac4254bae014f7cf854f54eeb39670907fdec98162790918597",
+        "retry_snapshots": false,
+        "seq": 2
+      },
+      {
+        "action": "discovery_recorded",
+        "actor": "rule",
+        "at": "2026-12-09T11:53:16.682937+00:00",
+        "attempts": [
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "942b95e47c109c15",
+              "fetched_at": "2026-12-09T11:51:01+00:00",
+              "published": null,
+              "sha256": "1bca7c334101f8e5cf341268467997d9f9c15ca9c217d602cb8043482792b52f"
+            },
+            "elapsed_ms": 2541,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 1,
+            "source_type": "REGULATOR",
+            "step": "sec_submissions",
+            "url": "https://data.sec.gov/submissions/CIK0001048286.json"
+          },
+          {
+            "detail": "robots.txt returned 401/403; whole host off limits",
+            "document": {},
+            "elapsed_ms": 1759,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 2,
+            "source_type": "ISSUER",
+            "step": "official_ir_home",
+            "url": "https://marriott.gcs-web.com/press-releases"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+            "document": {},
+            "elapsed_ms": 48986,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 3,
+            "source_type": "EXCHANGE",
+            "step": "research_confirm_issuer_origin",
+            "url": "https://www.nasdaq.com/market-activity/stocks/mar"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "3ea11fe0837cd569",
+              "fetched_at": "2026-12-09T11:53:14+00:00",
+              "published": null,
+              "sha256": "1e30c393c43227dcb5eeda131b8fd6d005c93afcf82272d6d47df9fa086eed38"
+            },
+            "elapsed_ms": 1814,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 4,
+            "source_type": "REGULATOR",
+            "step": "research_confirm_issuer_origin_from_filing",
+            "url": "https://www.sec.gov/Archives/edgar/data/1048286/000104828626000007/mar-20251231.htm"
+          }
+        ],
+        "candidate_links": [],
+        "entry_hash": "5a735d16890de723571c8f9f90e227fa515402411862ffebbc21ea32b54d2ab8",
+        "previous_hash": "6ad9a1093c5786d1dc0708e68accc81a959778224360b294fd123bdcebb95f84",
+        "rejected": [],
+        "seq": 3,
+        "summary": {
+          "attempt_counts": {
+            "OK": 2,
+            "ROBOTS_DISALLOWED": 2
+          },
+          "candidate_checks": [],
+          "candidate_links": 0,
+          "coverage_gaps": [
+            "ir_snapshot_or_budget_gap",
+            "source_attempt_incomplete"
+          ],
+          "discovery_outcome": "source_gap",
+          "documents_available": 0,
+          "ir": {
+            "archive_pages": [],
+            "archive_stop": "page_unavailable",
+            "complete": false,
+            "scope": "configured issuer archive and same-host articles",
+            "status": "home_unavailable",
+            "unavailable_page": "https://marriott.gcs-web.com/press-releases",
+            "unavailable_reason": "robots: robots.txt returned 401/403; whole host off limits"
+          },
+          "origin": "manifest",
+          "rejected_links": 0,
+          "research_agent": {
+            "actions": 2,
+            "actions_by_type": {
+              "read": 2
+            },
+            "added_candidates": 0,
+            "audit_head": "086060aced4f6cdb2762913247da4f7e99aec2d414848974c68c3234ad3d6bdf",
+            "authority": "research_only",
+            "case_id": "7b0745919aa9ff8831cdcea7b1070c75ab4920a6aaaecbca1fa44b9bed4fcd5c",
+            "continuation": {
+              "blocked_hosts": [
+                "marriott.gcs-web.com",
+                "www.nasdaq.com"
+              ],
+              "frontier": [],
+              "state": "waiting_sources"
+            },
+            "coverage_complete": false,
+            "initial_candidates": 0,
+            "model_selections": 0,
+            "planner_calls": 0,
+            "planner_reported_tokens": {},
+            "remaining_evidence_need": null,
+            "rounds": 1,
+            "stop": "origin_confirmation_unresolved"
+          },
+          "review_leads": [],
+          "sec": {
+            "archive_page_gaps": [],
+            "archive_page_limit_reached": false,
+            "archive_pages_selected": 0,
+            "budget_limited": false,
+            "cik": "1048286",
+            "complete": false,
+            "filings": [],
+            "filings_attempted": 0,
+            "identity_sha256": "1bca7c334101f8e5cf341268467997d9f9c15ca9c217d602cb8043482792b52f",
+            "identity_source": "registered_cohort",
+            "matching_filings": 0,
+            "max_documents_per_filing": 2,
+            "older_index_not_examined": true,
+            "recent_list_oldest": "2018-03-12",
+            "retrieval": {
+              "document_access_failures": {},
+              "documents_read": 0,
+              "filing_indexes_read": 0,
+              "filing_indexes_unavailable": 0,
+              "unselected_filings": 0
+            },
+            "scope": "EDGAR recent current reports and selected exhibits",
+            "start_precedes_recent": false,
+            "status": "examined"
+          },
+          "source_confirmation": {
+            "checks": [
+              {
+                "confirmed_origins": {},
+                "outcome": "robots: robots.txt unreachable; not assuming permission (connection_deadline)",
+                "sha256": null,
+                "url": "https://www.nasdaq.com/market-activity/stocks/mar"
+              },
+              {
+                "confirmed_origins": {},
+                "outcome": "issuer_origin_unconfirmed",
+                "sha256": "1e30c393c43227dcb5eeda131b8fd6d005c93afcf82272d6d47df9fa086eed38",
+                "url": "https://www.sec.gov/Archives/edgar/data/1048286/000104828626000007/mar-20251231.htm"
+              }
+            ],
+            "unresolved_leads": []
+          },
+          "ticker": "MAR"
+        },
+        "ticker": "MAR"
+      },
+      {
+        "action": "slice_stopped",
+        "actor": "scheduler",
+        "at": "2026-12-09T11:53:16.690411+00:00",
+        "elapsed_ms": 35,
+        "entry_hash": "da85716689f1e70f739f66af9ebe3ad158e702c703e172efa5faa36889a09275",
+        "jobs_completed": {
+          "discovery": 1
+        },
+        "parse_cache": {
+          "hits": 0,
+          "misses": 0
+        },
+        "previous_hash": "5a735d16890de723571c8f9f90e227fa515402411862ffebbc21ea32b54d2ab8",
+        "seq": 4,
+        "stop_reason": "idle"
+      }
+    ],
+    "head": "da85716689f1e70f739f66af9ebe3ad158e702c703e172efa5faa36889a09275",
+    "status": "verified"
+  },
+  "config": {
+    "caches": [
+      "E:\\work\\_UBS\\combined-ca\\runs\\lookforward-qwen-20261209T112742Z\\ann-mar-2026-11-05\\snapshots"
+    ],
+    "discovery_limits": {
+      "max_archive_pages": 4,
+      "max_docs": 3,
+      "max_filings": 10,
+      "max_ir_links": 5,
+      "max_ir_pages": 3
+    },
+    "end": "2026-11-05",
+    "implementation_sha256": "95d07222ba62dae617d135851e2514b2922d2d66dd4519a7506e0705031db52b",
+    "live_model_id": "qwen4-max",
+    "registry": {
+      "MAR": {
+        "ir_home": "https://marriott.gcs-web.com/press-releases"
+      }
+    },
+    "simulate_model": false,
+    "start": "2026-11-05",
+    "versions": [
+      "us-batch-6",
+      "content-parse-3",
+      "chunk-select-3",
+      "ai-reference-prompt-7",
+      "ai-reference-1"
+    ]
+  },
+  "coverage": [
+    {
+      "attempt_counts": {
+        "OK": 2,
+        "ROBOTS_DISALLOWED": 2
+      },
+      "candidate_checks": [],
+      "candidate_links": 0,
+      "coverage_gaps": [
+        "ir_snapshot_or_budget_gap",
+        "source_attempt_incomplete"
+      ],
+      "discovery_outcome": "source_gap",
+      "documents_available": 0,
+      "elapsed_ms": 0,
+      "ir": {
+        "archive_pages": [],
+        "archive_stop": "page_unavailable",
+        "complete": false,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "home_unavailable",
+        "unavailable_page": "https://marriott.gcs-web.com/press-releases",
+        "unavailable_reason": "robots: robots.txt returned 401/403; whole host off limits"
+      },
+      "origin": "manifest",
+      "rejected_links": 0,
+      "research_agent": {
+        "actions": 2,
+        "actions_by_type": {
+          "read": 2
+        },
+        "added_candidates": 0,
+        "audit_head": "086060aced4f6cdb2762913247da4f7e99aec2d414848974c68c3234ad3d6bdf",
+        "authority": "research_only",
+        "case_id": "7b0745919aa9ff8831cdcea7b1070c75ab4920a6aaaecbca1fa44b9bed4fcd5c",
+        "continuation": {
+          "blocked_hosts": [
+            "marriott.gcs-web.com",
+            "www.nasdaq.com"
+          ],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 0,
+        "model_selections": 0,
+        "planner_calls": 0,
+        "planner_reported_tokens": {},
+        "remaining_evidence_need": null,
+        "rounds": 1,
+        "stop": "origin_confirmation_unresolved"
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "1048286",
+        "complete": false,
+        "filings": [],
+        "filings_attempted": 0,
+        "identity_sha256": "1bca7c334101f8e5cf341268467997d9f9c15ca9c217d602cb8043482792b52f",
+        "identity_source": "registered_cohort",
+        "matching_filings": 0,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2018-03-12",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 0,
+          "filing_indexes_read": 0,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "source_confirmation": {
+        "checks": [
+          {
+            "confirmed_origins": {},
+            "outcome": "robots: robots.txt unreachable; not assuming permission (connection_deadline)",
+            "sha256": null,
+            "url": "https://www.nasdaq.com/market-activity/stocks/mar"
+          },
+          {
+            "confirmed_origins": {},
+            "outcome": "issuer_origin_unconfirmed",
+            "sha256": "1e30c393c43227dcb5eeda131b8fd6d005c93afcf82272d6d47df9fa086eed38",
+            "url": "https://www.sec.gov/Archives/edgar/data/1048286/000104828626000007/mar-20251231.htm"
+          }
+        ],
+        "unresolved_leads": []
+      },
+      "ticker": "MAR"
+    }
+  ],
+  "documents": [],
+  "mode": "pinned_sources_live_model",
+  "model": [],
+  "real_model_calls": 0,
+  "summary": {
+    "discovery_outcomes": {
+      "source_gap": 1
+    },
+    "document_jobs": {},
+    "model_budget": {
+      "reserved_or_spent_calls": 0,
+      "reserved_or_spent_tokens": 0,
+      "total_calls": 4,
+      "total_tokens": 12000
+    },
+    "model_jobs": {},
+    "model_routes": {},
+    "occurrences": 0,
+    "reported_usage": {},
+    "sec_status": {
+      "examined": 1
+    },
+    "securities": 1,
+    "simulated_usage": {},
+    "uncertain_model_jobs": 0
+  }
+}

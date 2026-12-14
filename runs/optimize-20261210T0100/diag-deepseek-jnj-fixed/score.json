@@ -1,0 +1,2320 @@
+{
+  "groups": {
+    "ann": {
+      "tasks": 38,
+      "finished": 1,
+      "configured_references": 39,
+      "evaluated_references": 1,
+      "located": 1,
+      "read": 1,
+      "found": 1,
+      "exact_links_from_gpt": 1,
+      "reference_fields": 4,
+      "paired_fields": 4,
+      "fields_by_result": {
+        "pass": 4
+      },
+      "all_known_fields_pass": 1,
+      "ambiguous": 0,
+      "unadjudicated_candidates": 0,
+      "api_attempts": 2,
+      "api_states": {
+        "succeeded": 2
+      },
+      "api_errors": {},
+      "reported_input": 41190,
+      "reported_output": 1891,
+      "no_complete_receipt": 0,
+      "web_calls_reported": 8,
+      "elapsed_seconds": 285.83
+    },
+    "ann_review": {
+      "tasks": 2,
+      "finished": 0,
+      "configured_references": 2,
+      "evaluated_references": 0,
+      "located": 0,
+      "read": 0,
+      "found": 0,
+      "exact_links_from_gpt": 0,
+      "reference_fields": 0,
+      "paired_fields": 0,
+      "fields_by_result": {},
+      "all_known_fields_pass": 0,
+      "ambiguous": 0,
+      "unadjudicated_candidates": 0,
+      "api_attempts": 0,
+      "api_states": {},
+      "api_errors": {},
+      "reported_input": 0,
+      "reported_output": 0,
+      "no_complete_receipt": 0,
+      "web_calls_reported": 0,
+      "elapsed_seconds": 0
+    },
+    "pay_past": {
+      "tasks": 0,
+      "finished": 0,
+      "configured_references": 0,
+      "evaluated_references": 0,
+      "located": 0,
+      "read": 0,
+      "found": 0,
+      "exact_links_from_gpt": 0,
+      "reference_fields": 0,
+      "paired_fields": 0,
+      "fields_by_result": {},
+      "all_known_fields_pass": 0,
+      "ambiguous": 0,
+      "unadjudicated_candidates": 0,
+      "api_attempts": 0,
+      "api_states": {},
+      "api_errors": {},
+      "reported_input": 0,
+      "reported_output": 0,
+      "no_complete_receipt": 0,
+      "web_calls_reported": 0,
+      "elapsed_seconds": 0
+    },
+    "pay_future": {
+      "tasks": 0,
+      "finished": 0,
+      "configured_references": 0,
+      "evaluated_references": 0,
+      "located": 0,
+      "read": 0,
+      "found": 0,
+      "exact_links_from_gpt": 0,
+      "reference_fields": 0,
+      "paired_fields": 0,
+      "fields_by_result": {},
+      "all_known_fields_pass": 0,
+      "ambiguous": 0,
+      "unadjudicated_candidates": 0,
+      "api_attempts": 0,
+      "api_states": {},
+      "api_errors": {},
+      "reported_input": 0,
+      "reported_output": 0,
+      "no_complete_receipt": 0,
+      "web_calls_reported": 0,
+      "elapsed_seconds": 0
+    }
+  },
+  "overall": {
+    "tasks": 40,
+    "finished": 1,
+    "configured_references": 41,
+    "evaluated_references": 1,
+    "located": 1,
+    "read": 1,
+    "found": 1,
+    "exact_links_from_gpt": 1,
+    "reference_fields": 4,
+    "paired_fields": 4,
+    "fields_by_result": {
+      "pass": 4
+    },
+    "all_known_fields_pass": 1,
+    "ambiguous": 0,
+    "unadjudicated_candidates": 0,
+    "api_attempts": 2,
+    "api_states": {
+      "succeeded": 2
+    },
+    "api_errors": {},
+    "reported_input": 41190,
+    "reported_output": 1891,
+    "no_complete_receipt": 0,
+    "web_calls_reported": 8,
+    "elapsed_seconds": 285.83
+  },
+  "source_sha256": "0c33a56ebf8f1681b1763dbdaa23b973db372078fde065493444f85dbf8df07c",
+  "excluded": [],
+  "tasks": [
+    {
+      "task": {
+        "id": "ann-jnj-2026-10-13",
+        "type": "ann",
+        "ticker": "JNJ",
+        "target": "2026-10-13",
+        "start": "2026-10-13",
+        "end": "2026-10-13",
+        "prospective": false
+      },
+      "execution": {
+        "id": "ann-jnj-2026-10-13",
+        "exit_code": 0,
+        "wall_seconds": 286.38,
+        "model": "deepseek-v4.1-flash",
+        "ended_utc": "2026-12-10T14:55:26.528368+00:00"
+      },
+      "finished": true,
+      "elapsed_seconds": 285.83,
+      "model_config": "ready",
+      "verdicts": {
+        "human_review_required": 1
+      },
+      "references": [
+        {
+          "reference_id": "jnj-div-2026-11-24",
+          "reference_url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-announces-quarterly-dividend-for-fourth-quarter-2026",
+          "found_event": true,
+          "ambiguous": false,
+          "located_source": true,
+          "read_source": true,
+          "reference_link_in_gpt_hits": true,
+          "expected_fields": {
+            "amount": "1.34",
+            "record_date": "2026-11-24",
+            "pay_date": "2026-12-08",
+            "ex_date": "2026-11-24"
+          },
+          "field_result": {
+            "fields": {
+              "amount": {
+                "outcome": "pass",
+                "expected": "1.34",
+                "actual": "1.34",
+                "quote": "dividend for the fourth quarter of 2026 of $1.34 per share",
+                "span": [
+                  3919,
+                  3977
+                ],
+                "source": {
+                  "paragraph_id": "p1"
+                }
+              },
+              "record_date": {
+                "outcome": "pass",
+                "expected": "2026-11-24",
+                "actual": "2026-11-24",
+                "quote": "shareholders of record at the close of business on November 24, 2026",
+                "span": [
+                  4056,
+                  4124
+                ],
+                "source": {
+                  "paragraph_id": "p1"
+                }
+              },
+              "pay_date": {
+                "outcome": "pass",
+                "expected": "2026-12-08",
+                "actual": "2026-12-08",
+                "quote": "payable on December 8, 2026",
+                "span": [
+                  4025,
+                  4052
+                ],
+                "source": {
+                  "paragraph_id": "p1"
+                }
+              },
+              "ex_date": {
+                "outcome": "pass",
+                "expected": "2026-11-24",
+                "actual": "2026-11-24",
+                "quote": "ex-dividend date is November 24, 2026",
+                "span": [
+                  4130,
+                  4167
+                ],
+                "source": {
+                  "paragraph_id": "p1"
+                }
+              }
+            },
+            "url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-announces-quarterly-dividend-for-fourth-quarter-2026",
+            "origin": "rule_events"
+          },
+          "matched_sources": [
+            {
+              "origin": "rule_events",
+              "url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-announces-quarterly-dividend-for-fourth-quarter-2026",
+              "sha256": "c67d88c18101741540b0cadfee0c5121ace4f6fa0ecd92475c67a01c16ed54d3",
+              "publication": "2026-10-13",
+              "fields": {
+                "amount": {
+                  "quote": "dividend for the fourth quarter of 2026 of $1.34 per share",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    3919,
+                    3977
+                  ],
+                  "value": "1.34"
+                },
+                "ex_date": {
+                  "quote": "ex-dividend date is November 24, 2026",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    4130,
+                    4167
+                  ],
+                  "value": "2026-11-24"
+                },
+                "pay_date": {
+                  "quote": "payable on December 8, 2026",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    4025,
+                    4052
+                  ],
+                  "value": "2026-12-08"
+                },
+                "record_date": {
+                  "quote": "shareholders of record at the close of business on November 24, 2026",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    4056,
+                    4124
+                  ],
+                  "value": "2026-11-24"
+                }
+              },
+              "values": {
+                "amount": "1.34",
+                "ex_date": "2026-11-24",
+                "pay_date": "2026-12-08",
+                "record_date": "2026-11-24"
+              }
+            }
+          ]
+        }
+      ],
+      "nonmatched_candidate_groups": 0,
+      "gpt": [
+        {
+          "operation": "choose_next_tool",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 1344,
+          "output_tokens": 62,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 0,
+          "requested_model": "deepseek-v4.1-flash",
+          "returned_model": "deepseek-v4.1-flash"
+        },
+        {
+          "operation": "find_official_disclosures",
+          "state": "succeeded",
+          "error_kind": null,
+          "input_tokens": 39846,
+          "output_tokens": 1829,
+          "input_basis": "reported",
+          "output_basis": "reported",
+          "web_search_calls": 8,
+          "requested_model": "deepseek-v4.1-flash",
+          "returned_model": "deepseek-v4.1-flash"
+        }
+      ],
+      "web_observations": [
+        {
+          "outcome": "search_results",
+          "provider_status": "incomplete",
+          "sources": 63,
+          "hits": [
+            {
+              "decision": "queued",
+              "normalized_url": "https://www.investor.jnj.com/investor-news/news-details/2026/Johnson--Johnson-Announces-Quarterly-Dividend-for-Third-Quarter-2026/default.aspx",
+              "rank": 1,
+              "url": "https://www.investor.jnj.com/investor-news/news-details/2026/Johnson--Johnson-Announces-Quarterly-Dividend-for-Third-Quarter-2026/default.aspx"
+            },
+            {
+              "decision": "queued",
+              "normalized_url": "https://www.investor.jnj.com/stock-info/dividend-history/default.aspx",
+              "rank": 2,
+              "url": "https://www.investor.jnj.com/stock-info/dividend-history/default.aspx"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.investor.jnj.com/overview/",
+              "rank": 3,
+              "url": "https://www.investor.jnj.com/overview/"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.google.com/goto?url=CAES_QEBxCJF16NP6JLQAF5NndrDX0veA-BZI7i1qOBt0NkQggs1rSlf8HD81dAZgQNPVYRuLQa2pIXV85CUFBcw4KGFV1soITQgDuL8Zk_fpLn1VmSqQJpMJ9bTWOzDh08KFzNKluZhYg1h6dr_-0jDegMcjjCIC79oPU3qsdO0m08Whl2L7iFcr6KxRpl6Tt_gjp82pNwj7uDtcPPuRWjntWLcCoUNYvlHO9iKssb9JjsVi1ZVgJBaQjTVUXH1hZ0edKVhBvbKGwz5l3bLzQYtu_lgta_8WDBzG-SpzNQlNLmjruQ25ASii96xWxlrYu6ZAfnjlMAwFf2QbFWjbkO_&gsessionid=NWEhi3NkBoSh1nS-CIK3ZtJ8A6o8Ggf9OTawQ480yU4WuutDntz68A",
+              "rank": 4,
+              "url": "https://www.google.com/goto?url=CAES_QEBxCJF16NP6JLQAF5NndrDX0veA-BZI7i1qOBt0NkQggs1rSlf8HD81dAZgQNPVYRuLQa2pIXV85CUFBcw4KGFV1soITQgDuL8Zk_fpLn1VmSqQJpMJ9bTWOzDh08KFzNKluZhYg1h6dr_-0jDegMcjjCIC79oPU3qsdO0m08Whl2L7iFcr6KxRpl6Tt_gjp82pNwj7uDtcPPuRWjntWLcCoUNYvlHO9iKssb9JjsVi1ZVgJBaQjTVUXH1hZ0edKVhBvbKGwz5l3bLzQYtu_lgta_8WDBzG-SpzNQlNLmjruQ25ASii96xWxlrYu6ZAfnjlMAwFf2QbFWjbkO_&gsessionid=NWEhi3NkBoSh1nS-CIK3ZtJ8A6o8Ggf9OTawQ480yU4WuutDntz68A"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.google.com/goto?url=CAESxAEBxCJF1-jqsviS1y8is08Z08KUJ8NwBjj6Lz4irwWsCrR4PQSBrA07rDS7BZ4dOLi8_4obU-ezjVvjksbYWYi_M-PV0T2QE8_0c7BS9ZnoYJcavvrUgGtYZID35HaN-mBuD7GsBsN39ipPAALKX2nLYK8aS6bMjIf4ZVJmLId3E5cgEF0WDtLdLtux70li2yxXcBSYXsSFids8u-fdASz0rDRMBTgu9M299IL4IrMT2-CmhW4VPlEWdwYDI4-hsoHRTqKL&gsessionid=NWEhi3NkBoSh1nS-CIK3ZtJ8A6o8Ggf9OTawQ480yU4WuutDntz68A",
+              "rank": 5,
+              "url": "https://www.google.com/goto?url=CAESxAEBxCJF1-jqsviS1y8is08Z08KUJ8NwBjj6Lz4irwWsCrR4PQSBrA07rDS7BZ4dOLi8_4obU-ezjVvjksbYWYi_M-PV0T2QE8_0c7BS9ZnoYJcavvrUgGtYZID35HaN-mBuD7GsBsN39ipPAALKX2nLYK8aS6bMjIf4ZVJmLId3E5cgEF0WDtLdLtux70li2yxXcBSYXsSFids8u-fdASz0rDRMBTgu9M299IL4IrMT2-CmhW4VPlEWdwYDI4-hsoHRTqKL&gsessionid=NWEhi3NkBoSh1nS-CIK3ZtJ8A6o8Ggf9OTawQ480yU4WuutDntz68A"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.google.com/goto?url=CAESfgHEIkXXX5ThiiQxwAe50Wk-duPidDL6E9bSyfW9M48T2MuzGObj1Oi_pYTrNLOnUIrg5Yxks45_6AOdxjWaecLJN5RAOlFZJwp24YxL6lltLmeM0GMF8KkFM23RVzt6WD5QncAB2bIpXQrEHoK0qZwmAFgSvL5aCxU5XJy1Qw&gsessionid=NWEhi3NkBoSh1nS-CIK3ZtJ8A6o8Ggf9OTawQ480yU4WuutDntz68A",
+              "rank": 6,
+              "url": "https://www.google.com/goto?url=CAESfgHEIkXXX5ThiiQxwAe50Wk-duPidDL6E9bSyfW9M48T2MuzGObj1Oi_pYTrNLOnUIrg5Yxks45_6AOdxjWaecLJN5RAOlFZJwp24YxL6lltLmeM0GMF8KkFM23RVzt6WD5QncAB2bIpXQrEHoK0qZwmAFgSvL5aCxU5XJy1Qw&gsessionid=NWEhi3NkBoSh1nS-CIK3ZtJ8A6o8Ggf9OTawQ480yU4WuutDntz68A"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.google.com/goto?url=CAES0gEBxCJF11Hf9He-KGzZFwGrOCTowPS47qvwdEAzrodMZx9E24OV9BUwHNwFW9erqHcWTs7noyHIAE9U1K9OPwWt-3bMg_o0BvoiDbPTDImo5cUWITQZ06D7nKpHRaMa2axd6E0F0b9lRjQ-Ili-SHP0T5pz1i9R436Fz_19hH8dzXlsRwpLj1nNfryCOYb8ZpqKiPcwXphM9HKE3Ez-oUqMSVP9pAP0mFF6nEGhrAxbMY-TCY30zr6WLAZZ0_inmqcaUFOQ6dpBAB14qO1Dqvkyvck&gsessionid=NWEhi3NkBoSh1nS-CIK3ZtJ8A6o8Ggf9OTawQ480yU4WuutDntz68A",
+              "rank": 7,
+              "url": "https://www.google.com/goto?url=CAES0gEBxCJF11Hf9He-KGzZFwGrOCTowPS47qvwdEAzrodMZx9E24OV9BUwHNwFW9erqHcWTs7noyHIAE9U1K9OPwWt-3bMg_o0BvoiDbPTDImo5cUWITQZ06D7nKpHRaMa2axd6E0F0b9lRjQ-Ili-SHP0T5pz1i9R436Fz_19hH8dzXlsRwpLj1nNfryCOYb8ZpqKiPcwXphM9HKE3Ez-oUqMSVP9pAP0mFF6nEGhrAxbMY-TCY30zr6WLAZZ0_inmqcaUFOQ6dpBAB14qO1Dqvkyvck&gsessionid=NWEhi3NkBoSh1nS-CIK3ZtJ8A6o8Ggf9OTawQ480yU4WuutDntz68A"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.google.com/goto?url=CAESfAHEIkXXZWmNiLZcPuiDSvpavWFC98T1aRwIFTr0eU_43CEbf3ZqedQs0N35hHMvSGCXWsuh3jvWXcK9rHp7RubxeWjh6MzQMWhRCaimrnmbUycBUd_OWhr2QzEYh8fkXE_NMlwx9aPniPikTLn0OzAcAc7eWDSFtRIijJU&gsessionid=NWEhi3NkBoSh1nS-CIK3ZtJ8A6o8Ggf9OTawQ480yU4WuutDntz68A",
+              "rank": 8,
+              "url": "https://www.google.com/goto?url=CAESfAHEIkXXZWmNiLZcPuiDSvpavWFC98T1aRwIFTr0eU_43CEbf3ZqedQs0N35hHMvSGCXWsuh3jvWXcK9rHp7RubxeWjh6MzQMWhRCaimrnmbUycBUd_OWhr2QzEYh8fkXE_NMlwx9aPniPikTLn0OzAcAc7eWDSFtRIijJU&gsessionid=NWEhi3NkBoSh1nS-CIK3ZtJ8A6o8Ggf9OTawQ480yU4WuutDntz68A"
+            },
+            {
+              "decision": "queued",
+              "normalized_url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-announces-quarterly-dividend-for-fourth-quarter-2026",
+              "rank": 9,
+              "url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-announces-quarterly-dividend-for-fourth-quarter-2026"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.gngresearch.com/news/briefs/johnson-johnson-declares-1-34-quarterly-dividend-3856c5/",
+              "rank": 10,
+              "url": "https://www.gngresearch.com/news/briefs/johnson-johnson-declares-1-34-quarterly-dividend-3856c5/"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.dividendmax.com/united-states/nyse/pharmaceuticals-and-biotechnology/johnson-and-johnson/dividends",
+              "rank": 11,
+              "url": "https://www.dividendmax.com/united-states/nyse/pharmaceuticals-and-biotechnology/johnson-and-johnson/dividends"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://uk.investing.com/news/stock-market-news/johnson--johnson-declares-134-quarterly-dividend-93CH-4907166",
+              "rank": 12,
+              "url": "https://uk.investing.com/news/stock-market-news/johnson--johnson-declares-134-quarterly-dividend-93CH-4907166"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.fidelity.co.uk/factsheet-data/factsheet/US4781601046USD-johnson-&-johnson/dividends",
+              "rank": 13,
+              "url": "https://www.fidelity.co.uk/factsheet-data/factsheet/US4781601046USD-johnson-&-johnson/dividends"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://marketchameleon.com/articles/b/2026/10/13/jnj-q4-2026-quarterly-dividend-1-34-ex-dividend-november-24",
+              "rank": 14,
+              "url": "https://marketchameleon.com/articles/b/2026/10/13/jnj-q4-2026-quarterly-dividend-1-34-ex-dividend-november-24"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.dividendinvestor.com/dividend-news/20261013/johnson--johnson-nyse-jnj-declared-a-dividend-of-$1.3400-per-share/",
+              "rank": 15,
+              "url": "https://www.dividendinvestor.com/dividend-news/20261013/johnson--johnson-nyse-jnj-declared-a-dividend-of-$1.3400-per-share/"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.vermoegenszentrum.ch/en/stock-exchange-and-markets/news/johnson-johnson-declares-q4-2026-dividend-usd-134-share",
+              "rank": 16,
+              "url": "https://www.vermoegenszentrum.ch/en/stock-exchange-and-markets/news/johnson-johnson-declares-q4-2026-dividend-usd-134-share"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://ng.investing.com/news/stock-market-news/johnson--johnson-declares-134-quarterly-dividend-93CH-2733325",
+              "rank": 17,
+              "url": "https://ng.investing.com/news/stock-market-news/johnson--johnson-declares-134-quarterly-dividend-93CH-2733325"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.nasdaq.com/press-release/johnson-johnson-announces-quarterly-dividend-fourth-quarter-2026-2026-10-13",
+              "rank": 18,
+              "url": "https://www.nasdaq.com/press-release/johnson-johnson-announces-quarterly-dividend-fourth-quarter-2026-2026-10-13"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.morningstar.com/news/business-wire/20261013101430/johnson-johnson-announces-quarterly-dividend-for-fourth-quarter-2026",
+              "rank": 19,
+              "url": "https://www.morningstar.com/news/business-wire/20261013101430/johnson-johnson-announces-quarterly-dividend-for-fourth-quarter-2026"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://investingnews.com/johnson-johnson-announces-quarterly-dividend-for-fourth-quarter-2026/",
+              "rank": 20,
+              "url": "https://investingnews.com/johnson-johnson-announces-quarterly-dividend-for-fourth-quarter-2026/"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://simplywall.st/stocks/us/pharmaceuticals-biotech/nyse-jnj/johnson-johnson/dividend",
+              "rank": 21,
+              "url": "https://simplywall.st/stocks/us/pharmaceuticals-biotech/nyse-jnj/johnson-johnson/dividend"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.webull.com/news/15740435555296256",
+              "rank": 22,
+              "url": "https://www.webull.com/news/15740435555296256"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://docs.publicnow.com/viewDoc.aspx?filename=21472%5CEXT%5C8E631268FBD0A9F4832D07D9752AEB5A3ADAB1BC_A8E090A68BB75CD25A4E536A91E39DC013F0D3C6.PDF",
+              "rank": 23,
+              "url": "https://docs.publicnow.com/viewDoc.aspx?filename=21472%5CEXT%5C8E631268FBD0A9F4832D07D9752AEB5A3ADAB1BC_A8E090A68BB75CD25A4E536A91E39DC013F0D3C6.PDF"
+            },
+            {
+              "decision": "origin_unconfirmed",
+              "normalized_url": "https://www.marketscreener.com/news/johnson-johnson-announces-quarterly-dividend-for-fourth-quarter-2026-payable-on-december-8-2026-ce785ddddf81f025",
+              "rank": 24,
+              "url": "https://www.marketscreener.com/news/johnson-johnson-announces-quarterly-dividend-for-fourth-quarter-2026-payable-on-december-8-2026-ce785ddddf81f025"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.financialcontent.com/quote/NY:JNJ/pressReleases",
+              "rank": 25,
+              "url": "https://www.financialcontent.com/quote/NY:JNJ/pressReleases"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.quantisnow.com/compare/CTMX/vs/JNJ",
+              "rank": 26,
+              "url": "https://www.quantisnow.com/compare/CTMX/vs/JNJ"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.investor.jnj.com/financials/sec-filings/sec-filings-details/default.aspx?FilingId=19148011",
+              "rank": 27,
+              "url": "https://www.investor.jnj.com/financials/sec-filings/sec-filings-details/default.aspx?FilingId=19148011"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.investor.jnj.com/financials/sec-filings/sec-filings-details/default.aspx?FilingId=19197963",
+              "rank": 28,
+              "url": "https://www.investor.jnj.com/financials/sec-filings/sec-filings-details/default.aspx?FilingId=19197963"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.investor.jnj.com/financials/sec-filings/sec-filings-details/default.aspx?FilingId=19261937",
+              "rank": 29,
+              "url": "https://www.investor.jnj.com/financials/sec-filings/sec-filings-details/default.aspx?FilingId=19261937"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.investor.jnj.com/financials/sec-filings/sec-filings-details/default.aspx?FilingId=19119571",
+              "rank": 30,
+              "url": "https://www.investor.jnj.com/financials/sec-filings/sec-filings-details/default.aspx?FilingId=19119571"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.investor.jnj.com/financials/sec-filings/sec-filings-details/default.aspx?FilingId=19669226",
+              "rank": 31,
+              "url": "https://www.investor.jnj.com/financials/sec-filings/sec-filings-details/default.aspx?FilingId=19669226"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.investor.jnj.com/financials/sec-filings/sec-filings-details/default.aspx?FilingId=19863957",
+              "rank": 32,
+              "url": "https://www.investor.jnj.com/financials/sec-filings/sec-filings-details/default.aspx?FilingId=19863957"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.google.com/goto?url=CAESqQEBxCJF1-yAnzxuexwb8mtFfva7BJ6YaFMgVyOtruPQBcLhsUbRSG4AgEVvcItb5qVFxdnVx-_D08d9QFoS8gJEpgngc8f77kqY6WhhLD_ufKd7HMApP4mc6HIc610pK0DiBc3ii5mCAItgUPtCZgul6Py9S017xPLnoQLDABexurYa0NBink0bVH9lgEr4CLpd9aIXo4bNSY_GTVKTqdI1qDaeKSy-AeWT&gsessionid=-ScLKDLDZrxFdJHjKSuW3wa8jTcRhvJPbKS-AnZ-a0wqIAF6qz49QQ",
+              "rank": 33,
+              "url": "https://www.google.com/goto?url=CAESqQEBxCJF1-yAnzxuexwb8mtFfva7BJ6YaFMgVyOtruPQBcLhsUbRSG4AgEVvcItb5qVFxdnVx-_D08d9QFoS8gJEpgngc8f77kqY6WhhLD_ufKd7HMApP4mc6HIc610pK0DiBc3ii5mCAItgUPtCZgul6Py9S017xPLnoQLDABexurYa0NBink0bVH9lgEr4CLpd9aIXo4bNSY_GTVKTqdI1qDaeKSy-AeWT&gsessionid=-ScLKDLDZrxFdJHjKSuW3wa8jTcRhvJPbKS-AnZ-a0wqIAF6qz49QQ"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.google.com/goto?url=CAESgQEBxCJF17sC5QrdzGyM0Ep7Xg__42uTkeMu5hSL3BSVi9Se3xTD_e3mh8rCLpbjMU1o_BJjPd1gTr-3l9S2yo1tmO9S--jydDiSR9mLzYFhpenIzSk-TtS26Hh75KTphkOzgmkPGtKAeayj_EHJthZPOxy3MSrTm1YkMIw4P-DBEJI&gsessionid=-ScLKDLDZrxFdJHjKSuW3wa8jTcRhvJPbKS-AnZ-a0wqIAF6qz49QQ",
+              "rank": 34,
+              "url": "https://www.google.com/goto?url=CAESgQEBxCJF17sC5QrdzGyM0Ep7Xg__42uTkeMu5hSL3BSVi9Se3xTD_e3mh8rCLpbjMU1o_BJjPd1gTr-3l9S2yo1tmO9S--jydDiSR9mLzYFhpenIzSk-TtS26Hh75KTphkOzgmkPGtKAeayj_EHJthZPOxy3MSrTm1YkMIw4P-DBEJI&gsessionid=-ScLKDLDZrxFdJHjKSuW3wa8jTcRhvJPbKS-AnZ-a0wqIAF6qz49QQ"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.google.com/goto?url=CAESdwHEIkXXfCUBIBKsFXJqahYInJ1iUGxmgupUk7e0LYlRzyQxX2ly8k0s---nX_vqlRSBCS1IAHJEvCngcvCzNr9o-PMwt2R5xge1az9Ts1Z2gmsrLR8GwCPq0HIbAe53g-CXe4hR_gMVHyV07JeMJKL1e7TAmFzs&gsessionid=-ScLKDLDZrxFdJHjKSuW3wa8jTcRhvJPbKS-AnZ-a0wqIAF6qz49QQ",
+              "rank": 35,
+              "url": "https://www.google.com/goto?url=CAESdwHEIkXXfCUBIBKsFXJqahYInJ1iUGxmgupUk7e0LYlRzyQxX2ly8k0s---nX_vqlRSBCS1IAHJEvCngcvCzNr9o-PMwt2R5xge1az9Ts1Z2gmsrLR8GwCPq0HIbAe53g-CXe4hR_gMVHyV07JeMJKL1e7TAmFzs&gsessionid=-ScLKDLDZrxFdJHjKSuW3wa8jTcRhvJPbKS-AnZ-a0wqIAF6qz49QQ"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.google.com/goto?url=CAESjgEBxCJF165y3j8WDDX9YrIPE1xpkqzD6tZwQpBPfxaWN2bS50rZo0VqMaLTq3SuhrAJj3vclXB2Z5DFfGhpGJuxAkggSWa1UyrbR4R7scC1OBg8Wej3mxyaeYwrffAPNyKWRDWUHcd5ltVmFM3sNzmkPe9nzCL6Rv2Fv6dmdzBhQELiTem_yzIDU_f14bTR&gsessionid=-ScLKDLDZrxFdJHjKSuW3wa8jTcRhvJPbKS-AnZ-a0wqIAF6qz49QQ",
+              "rank": 36,
+              "url": "https://www.google.com/goto?url=CAESjgEBxCJF165y3j8WDDX9YrIPE1xpkqzD6tZwQpBPfxaWN2bS50rZo0VqMaLTq3SuhrAJj3vclXB2Z5DFfGhpGJuxAkggSWa1UyrbR4R7scC1OBg8Wej3mxyaeYwrffAPNyKWRDWUHcd5ltVmFM3sNzmkPe9nzCL6Rv2Fv6dmdzBhQELiTem_yzIDU_f14bTR&gsessionid=-ScLKDLDZrxFdJHjKSuW3wa8jTcRhvJPbKS-AnZ-a0wqIAF6qz49QQ"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.google.com/goto?url=CAESggEBxCJF1zdWuwah4Lrye_4g9y9UyAgqX9N_20EbYFOo8YnvxRfJWshGJtPsemXMCY0peCAtuuuPJEUDeVSojIuKVvNsanExJTyP4LK2rtY8MMJWfUco23DdoHWvXrRtiyZgB7FHoLHEqWEp9BLsNUrdqxS8aneWlm_3HoGwtrvlMvAZ&gsessionid=-ScLKDLDZrxFdJHjKSuW3wa8jTcRhvJPbKS-AnZ-a0wqIAF6qz49QQ",
+              "rank": 37,
+              "url": "https://www.google.com/goto?url=CAESggEBxCJF1zdWuwah4Lrye_4g9y9UyAgqX9N_20EbYFOo8YnvxRfJWshGJtPsemXMCY0peCAtuuuPJEUDeVSojIuKVvNsanExJTyP4LK2rtY8MMJWfUco23DdoHWvXrRtiyZgB7FHoLHEqWEp9BLsNUrdqxS8aneWlm_3HoGwtrvlMvAZ&gsessionid=-ScLKDLDZrxFdJHjKSuW3wa8jTcRhvJPbKS-AnZ-a0wqIAF6qz49QQ"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.google.com/goto?url=CAESmwEBxCJF1-HZ9FgjfHLTYtz6JZ2VBl7O9o7mIe4LyUTVDsmyljcWCtJjT5lBUPO7qNLnU1aZeeMIo2NFiKI76GcMCrOE8AAV1EOfBUFykyigzenRAbRsDpkueryYeuCtzGv1MLFmiV0m1LcgZ9tC65C9_bVCAH234mfinfM8lw05G0hAy0iLtLRb4JPdCXyEusttdLq4ptW3YyUhvQ&gsessionid=-ScLKDLDZrxFdJHjKSuW3wa8jTcRhvJPbKS-AnZ-a0wqIAF6qz49QQ",
+              "rank": 38,
+              "url": "https://www.google.com/goto?url=CAESmwEBxCJF1-HZ9FgjfHLTYtz6JZ2VBl7O9o7mIe4LyUTVDsmyljcWCtJjT5lBUPO7qNLnU1aZeeMIo2NFiKI76GcMCrOE8AAV1EOfBUFykyigzenRAbRsDpkueryYeuCtzGv1MLFmiV0m1LcgZ9tC65C9_bVCAH234mfinfM8lw05G0hAy0iLtLRb4JPdCXyEusttdLq4ptW3YyUhvQ&gsessionid=-ScLKDLDZrxFdJHjKSuW3wa8jTcRhvJPbKS-AnZ-a0wqIAF6qz49QQ"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/edgar/browse/?CIK=0000200406",
+              "rank": 39,
+              "url": "https://www.sec.gov/edgar/browse/?CIK=0000200406"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.investor.jnj.com/financials/sec-filings/default.aspx",
+              "rank": 40,
+              "url": "https://www.investor.jnj.com/financials/sec-filings/default.aspx"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000189/jnj-20261013.htm",
+              "rank": 41,
+              "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000189/jnj-20261013.htm"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://s203.q4cdn.com/636242992/files/doc_financials/2026/q3/Q3-2026-8-K.pdf",
+              "rank": 42,
+              "url": "https://s203.q4cdn.com/636242992/files/doc_financials/2026/q3/Q3-2026-8-K.pdf"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.investor.jnj.com/financials/sec-filings/default.aspx?mobile=1",
+              "rank": 43,
+              "url": "https://www.investor.jnj.com/financials/sec-filings/default.aspx?mobile=1"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://bullfincher.io/companies/johnson-johnson/report/2026-8-k-0000200406-26-000146",
+              "rank": 44,
+              "url": "https://bullfincher.io/companies/johnson-johnson/report/2026-8-k-0000200406-26-000146"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.google.com/goto?url=CAESzAEBxCJF1x1pqF1da9fzhGIhlLoN70bdMvc4T9K-cEh-mzlqU5ws-9af3HW5UfIwJGmfRZsUE1UpjLgJL2Y5QNmzEBXeze0bYeYCxVYcivcwiqDy99lIbjBfrmC8ZJqSzz7BAq5mNzQYoBTqz2eNyyILgZsSgqQ4Cd1U8r3vseyjN37z-8iM0dk-5hs41XkzLNrUP8u2lgF5GHbto0bF10Xti8PG1t_QAwGWtlwqBFPAc67UB9LD2eTj_z-_id3KLGiCpABJoSjmqknTVAg&gsessionid=Zzhbs6R51oZF7ejt2wNbVV_tVsMLMQN7Op_kbM0evphk2sP8E21L0A",
+              "rank": 45,
+              "url": "https://www.google.com/goto?url=CAESzAEBxCJF1x1pqF1da9fzhGIhlLoN70bdMvc4T9K-cEh-mzlqU5ws-9af3HW5UfIwJGmfRZsUE1UpjLgJL2Y5QNmzEBXeze0bYeYCxVYcivcwiqDy99lIbjBfrmC8ZJqSzz7BAq5mNzQYoBTqz2eNyyILgZsSgqQ4Cd1U8r3vseyjN37z-8iM0dk-5hs41XkzLNrUP8u2lgF5GHbto0bF10Xti8PG1t_QAwGWtlwqBFPAc67UB9LD2eTj_z-_id3KLGiCpABJoSjmqknTVAg&gsessionid=Zzhbs6R51oZF7ejt2wNbVV_tVsMLMQN7Op_kbM0evphk2sP8E21L0A"
+            },
+            {
+              "decision": "queued",
+              "normalized_url": "https://www.investor.jnj.com/investor-news/default.aspx",
+              "rank": 46,
+              "url": "https://www.investor.jnj.com/investor-news/default.aspx"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.google.com/goto?url=CAESrAEBxCJF16xY2WG3Wcqfk5N1KJJEc5bxiOYyzowIJLZYjrndhcDX4Ba39DXV5_SX-3kk5oFsPTuW8wfULlDDqEqI1as3J5i_E0le38q1KXRy07If_2Vod6Fi9U0ISHJZuGBa5w2JgPDrx-wF9VFDVz32E_rD6-3wt0gxec9hiFousQqRT0fw3nfyPVEg1wdo_WR8qmR-Mw1LArNpprF0kOflKwyNUpL56WF-AR0G&gsessionid=Zzhbs6R51oZF7ejt2wNbVV_tVsMLMQN7Op_kbM0evphk2sP8E21L0A",
+              "rank": 47,
+              "url": "https://www.google.com/goto?url=CAESrAEBxCJF16xY2WG3Wcqfk5N1KJJEc5bxiOYyzowIJLZYjrndhcDX4Ba39DXV5_SX-3kk5oFsPTuW8wfULlDDqEqI1as3J5i_E0le38q1KXRy07If_2Vod6Fi9U0ISHJZuGBa5w2JgPDrx-wF9VFDVz32E_rD6-3wt0gxec9hiFousQqRT0fw3nfyPVEg1wdo_WR8qmR-Mw1LArNpprF0kOflKwyNUpL56WF-AR0G&gsessionid=Zzhbs6R51oZF7ejt2wNbVV_tVsMLMQN7Op_kbM0evphk2sP8E21L0A"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.google.com/goto?url=CAESvwEBxCJF12R88oE6LIX9hGF5acocLQVXfX1XIvYZzV0UhVV_c-iDX-tlWzGWFe21JMVdMHaq77Oiphm9DtBPSpyDGsJYOsrkdfpDQAn-YsaCZz4lAWkLEgeGpAEoZEROf1uUCnDV0CTrH_P51C-BAj9O6uwbtAIePmI6en3VZqoSnTVOgfxKXofqOJuNH79nn_CdbXqrVwfXtNy0bFf9UI6WHiONbS4pHAtXt8Kx1_oc-Q7VfnEKuazwMtUhtVUwFg&gsessionid=Zzhbs6R51oZF7ejt2wNbVV_tVsMLMQN7Op_kbM0evphk2sP8E21L0A",
+              "rank": 48,
+              "url": "https://www.google.com/goto?url=CAESvwEBxCJF12R88oE6LIX9hGF5acocLQVXfX1XIvYZzV0UhVV_c-iDX-tlWzGWFe21JMVdMHaq77Oiphm9DtBPSpyDGsJYOsrkdfpDQAn-YsaCZz4lAWkLEgeGpAEoZEROf1uUCnDV0CTrH_P51C-BAj9O6uwbtAIePmI6en3VZqoSnTVOgfxKXofqOJuNH79nn_CdbXqrVwfXtNy0bFf9UI6WHiONbS4pHAtXt8Kx1_oc-Q7VfnEKuazwMtUhtVUwFg&gsessionid=Zzhbs6R51oZF7ejt2wNbVV_tVsMLMQN7Op_kbM0evphk2sP8E21L0A"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.google.com/goto?url=CAESmwEBxCJF14xvvUFmJT7PT03vConhxd0c3sd4xMokDquRxqWBTAsGn5GbGSQIjtkA8dUO74eAiHq-vJ9Pze6rfcliC88YKypHUpKS-Av26uyXbdX2VoqXOzUY--faWXNBTOA1l6aTqpPMACk6WZdWgBoJED1ASw5Etn9AtmARbZg_W6KEdng0AzMNwEc4zkQVaHqeObwL198Famn1nw&gsessionid=Zzhbs6R51oZF7ejt2wNbVV_tVsMLMQN7Op_kbM0evphk2sP8E21L0A",
+              "rank": 49,
+              "url": "https://www.google.com/goto?url=CAESmwEBxCJF14xvvUFmJT7PT03vConhxd0c3sd4xMokDquRxqWBTAsGn5GbGSQIjtkA8dUO74eAiHq-vJ9Pze6rfcliC88YKypHUpKS-Av26uyXbdX2VoqXOzUY--faWXNBTOA1l6aTqpPMACk6WZdWgBoJED1ASw5Etn9AtmARbZg_W6KEdng0AzMNwEc4zkQVaHqeObwL198Famn1nw&gsessionid=Zzhbs6R51oZF7ejt2wNbVV_tVsMLMQN7Op_kbM0evphk2sP8E21L0A"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.google.com/goto?url=CAESwAEBxCJF1_IYvJzkB2sE4ZmCZK4LCoVCzu79DozwCaSzJx8UNtH-xiYMvOPLfR7YygmiBOcooMgrBAKcwRbcWnhAYYtKbB9DshA75gdBXy90ABl_mu9lwAD9arpHdZz2ihEP5J0vP_JoES18SSHgWswqS07dcbsNw1xukPCojSOpq09CZijwnSecOzimB22JTilQtz1k5V0CUuIz1CdIRPcNTqLIYtHlG-CfA3Wu4D3f4MJpQNeyXwWAQiovDAs1wQw&gsessionid=Zzhbs6R51oZF7ejt2wNbVV_tVsMLMQN7Op_kbM0evphk2sP8E21L0A",
+              "rank": 50,
+              "url": "https://www.google.com/goto?url=CAESwAEBxCJF1_IYvJzkB2sE4ZmCZK4LCoVCzu79DozwCaSzJx8UNtH-xiYMvOPLfR7YygmiBOcooMgrBAKcwRbcWnhAYYtKbB9DshA75gdBXy90ABl_mu9lwAD9arpHdZz2ihEP5J0vP_JoES18SSHgWswqS07dcbsNw1xukPCojSOpq09CZijwnSecOzimB22JTilQtz1k5V0CUuIz1CdIRPcNTqLIYtHlG-CfA3Wu4D3f4MJpQNeyXwWAQiovDAs1wQw&gsessionid=Zzhbs6R51oZF7ejt2wNbVV_tVsMLMQN7Op_kbM0evphk2sP8E21L0A"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.google.com/goto?url=CAEStAEBxCJF1yl_efix0pYbk6gMQceXe2rJZZo5GDCA3rRDoqcHBdYruFL5sB2TKJ4KEaqiTfqNq1U7cUE9KrwylnBgvLOFMMhxCI5ihmI9egdRpbMXrcvRQfwY2HZahDgUGaPHcWHjJTFrL8AaLiloCAdyoQRNcdOSqVXY7zp4l1mIK8pBCHnIMikAZVDlu86hl0j72OWuRqzL5BGGA1bBfCRJpz6VTQJxl2IJHkXLfdpREkHKews&gsessionid=Zzhbs6R51oZF7ejt2wNbVV_tVsMLMQN7Op_kbM0evphk2sP8E21L0A",
+              "rank": 51,
+              "url": "https://www.google.com/goto?url=CAEStAEBxCJF1yl_efix0pYbk6gMQceXe2rJZZo5GDCA3rRDoqcHBdYruFL5sB2TKJ4KEaqiTfqNq1U7cUE9KrwylnBgvLOFMMhxCI5ihmI9egdRpbMXrcvRQfwY2HZahDgUGaPHcWHjJTFrL8AaLiloCAdyoQRNcdOSqVXY7zp4l1mIK8pBCHnIMikAZVDlu86hl0j72OWuRqzL5BGGA1bBfCRJpz6VTQJxl2IJHkXLfdpREkHKews&gsessionid=Zzhbs6R51oZF7ejt2wNbVV_tVsMLMQN7Op_kbM0evphk2sP8E21L0A"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.google.com/goto?url=CAESmwEBxCJF152mUSufiChqkdxCdb2X9_IWKGbqTk7nHF1odKYVQELdRdQAdupTYYd73pEoiC0W-2vfIMnoFBbdQOemFPGlAfdNm_pfZtSgAqO5-btWqgGhDmmHoBWZhwqYXLgm3nGv_Gh6YyW3VXncADqudRZes-VwbxoaHRfIuhCG4k63I3vs76z3z6djpsKDYLOY5r5ORnHQF5m-Xw&gsessionid=Zzhbs6R51oZF7ejt2wNbVV_tVsMLMQN7Op_kbM0evphk2sP8E21L0A",
+              "rank": 52,
+              "url": "https://www.google.com/goto?url=CAESmwEBxCJF152mUSufiChqkdxCdb2X9_IWKGbqTk7nHF1odKYVQELdRdQAdupTYYd73pEoiC0W-2vfIMnoFBbdQOemFPGlAfdNm_pfZtSgAqO5-btWqgGhDmmHoBWZhwqYXLgm3nGv_Gh6YyW3VXncADqudRZes-VwbxoaHRfIuhCG4k63I3vs76z3z6djpsKDYLOY5r5ORnHQF5m-Xw&gsessionid=Zzhbs6R51oZF7ejt2wNbVV_tVsMLMQN7Op_kbM0evphk2sP8E21L0A"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.google.com/goto?url=CAES0QEBxCJF10ehxRv7bRO2wK4iSmg4A7Pa5xHN8a3XGJKGlLljxrDLz5U_gVFAvLDn2COofgGOI8zOF4oFGPOlCEwytUabE2lCZxLmGt81zUBwRBhIcykDBl2H1EKf1ejjvSwRAM_o4cCYSmYhh2sajVUBcsh9LiOTUSpq0VVE3w2l0DwkomvQyhyATCBq5iHaLo9VsshIXBOeqlq8QK4-Udjo9dTtBIqq3nqaSF5LxExwwVWLLGQaC7SgtQB1_clfZrw78tQly4gYgHQiizdMnUOwdg&gsessionid=Zzhbs6R51oZF7ejt2wNbVV_tVsMLMQN7Op_kbM0evphk2sP8E21L0A",
+              "rank": 53,
+              "url": "https://www.google.com/goto?url=CAES0QEBxCJF10ehxRv7bRO2wK4iSmg4A7Pa5xHN8a3XGJKGlLljxrDLz5U_gVFAvLDn2COofgGOI8zOF4oFGPOlCEwytUabE2lCZxLmGt81zUBwRBhIcykDBl2H1EKf1ejjvSwRAM_o4cCYSmYhh2sajVUBcsh9LiOTUSpq0VVE3w2l0DwkomvQyhyATCBq5iHaLo9VsshIXBOeqlq8QK4-Udjo9dTtBIqq3nqaSF5LxExwwVWLLGQaC7SgtQB1_clfZrw78tQly4gYgHQiizdMnUOwdg&gsessionid=Zzhbs6R51oZF7ejt2wNbVV_tVsMLMQN7Op_kbM0evphk2sP8E21L0A"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.google.com/goto?url=CAESlQEBxCJF19xfJcX0JTTqpho1BS4iSEAKPz7dDmZ_dpqsQnqj-aL-ytnHtZ5wr1dB19VbB3umJJOmfa1WrWzm9digaZKGJw_MrNHSTMbiJ-jbATPsRHN2VXYU3ytCUt4KXH7tfh8mysF_jZ-6g5caJ-aeJYJkyRiw_9UppAoI8CE0l-804f7M4kvTQj3e8YJ2wH4wQf1AVg&gsessionid=Zzhbs6R51oZF7ejt2wNbVV_tVsMLMQN7Op_kbM0evphk2sP8E21L0A",
+              "rank": 54,
+              "url": "https://www.google.com/goto?url=CAESlQEBxCJF19xfJcX0JTTqpho1BS4iSEAKPz7dDmZ_dpqsQnqj-aL-ytnHtZ5wr1dB19VbB3umJJOmfa1WrWzm9digaZKGJw_MrNHSTMbiJ-jbATPsRHN2VXYU3ytCUt4KXH7tfh8mysF_jZ-6g5caJ-aeJYJkyRiw_9UppAoI8CE0l-804f7M4kvTQj3e8YJ2wH4wQf1AVg&gsessionid=Zzhbs6R51oZF7ejt2wNbVV_tVsMLMQN7Op_kbM0evphk2sP8E21L0A"
+            },
+            {
+              "decision": "queued",
+              "normalized_url": "https://www.investor.jnj.com/investor-news/news-details/2026/Johnson--Johnson-Announces-Quarterly-Dividend-for-Fourth-Quarter-2026/default.aspx",
+              "rank": 55,
+              "url": "https://www.investor.jnj.com/investor-news/news-details/2026/Johnson--Johnson-Announces-Quarterly-Dividend-for-Fourth-Quarter-2026/default.aspx"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://investor.jnj.com/overview/default.aspx",
+              "rank": 56,
+              "url": "https://investor.jnj.com/overview/default.aspx"
+            },
+            {
+              "decision": "queued",
+              "normalized_url": "https://www.investor.jnj.com/investor-news/news-details/2026/Johnson--Johnson-Announces-Quarterly-Dividend-for-First-Quarter-2026/default.aspx",
+              "rank": 57,
+              "url": "https://www.investor.jnj.com/investor-news/news-details/2026/Johnson--Johnson-Announces-Quarterly-Dividend-for-First-Quarter-2026/default.aspx"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.google.com/goto?url=CAESqwEBxCJF1-ciLUtHksU1dA3anjdgTpohKfFqkhOrBuvkJuknxtXb7kjNdiCXLO0dC5dCYZ2MgKxwT2P36rcd5mOFAmIPfusl9Y_18OvHfVVMTCpupRomXK_NA7M-ejnfB2NEuhk2gokchaNG4gjs1D8XAofDSc9g9CIDIL8ktOU65yxEukaXOWUGREhBFKCxDwZtGem-AoDMlwNvQwUfakZPFSC3nqcGrTLGdLU&gsessionid=t1xI0t_AA_xx-y0yDew5I2ByDu4an450_PdjfUgD_Gj-aky2Q_TjEQ",
+              "rank": 58,
+              "url": "https://www.google.com/goto?url=CAESqwEBxCJF1-ciLUtHksU1dA3anjdgTpohKfFqkhOrBuvkJuknxtXb7kjNdiCXLO0dC5dCYZ2MgKxwT2P36rcd5mOFAmIPfusl9Y_18OvHfVVMTCpupRomXK_NA7M-ejnfB2NEuhk2gokchaNG4gjs1D8XAofDSc9g9CIDIL8ktOU65yxEukaXOWUGREhBFKCxDwZtGem-AoDMlwNvQwUfakZPFSC3nqcGrTLGdLU&gsessionid=t1xI0t_AA_xx-y0yDew5I2ByDu4an450_PdjfUgD_Gj-aky2Q_TjEQ"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.google.com/goto?url=CAES7AEBxCJF19NTUN_uzJEmY4rvwHCwro12Vs6GkOgMJxtjOM-FDUZVZOSHhwuQkYEKVrreSfPGcniZei6D6bw2CbZBipmcUf1RnERJebH2ZBcZVbelsOackLTFWzWufyZW3aKRykgXRYPJWfa9RQh-zWtZtVdtT9JOusX-u7XvvS8ixC3aiQWMEIgEtXTs7cQAqNpTA4puVABot1pH7fYx8Di2rdd9vKoz8ntxXgsPQe8V1kbe45zP-1XVrdPYXFzdTbpOQ_I-QkdLPWr6R5bPjFMaWGYzqhtsXfG3pWMiCu_YuuopuOZIbTNB4kk7mQ&gsessionid=t1xI0t_AA_xx-y0yDew5I2ByDu4an450_PdjfUgD_Gj-aky2Q_TjEQ",
+              "rank": 59,
+              "url": "https://www.google.com/goto?url=CAES7AEBxCJF19NTUN_uzJEmY4rvwHCwro12Vs6GkOgMJxtjOM-FDUZVZOSHhwuQkYEKVrreSfPGcniZei6D6bw2CbZBipmcUf1RnERJebH2ZBcZVbelsOackLTFWzWufyZW3aKRykgXRYPJWfa9RQh-zWtZtVdtT9JOusX-u7XvvS8ixC3aiQWMEIgEtXTs7cQAqNpTA4puVABot1pH7fYx8Di2rdd9vKoz8ntxXgsPQe8V1kbe45zP-1XVrdPYXFzdTbpOQ_I-QkdLPWr6R5bPjFMaWGYzqhtsXfG3pWMiCu_YuuopuOZIbTNB4kk7mQ&gsessionid=t1xI0t_AA_xx-y0yDew5I2ByDu4an450_PdjfUgD_Gj-aky2Q_TjEQ"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.google.com/goto?url=CAESgQEBxCJF10ODnuf0iixuGttmI3LIBlm6vXrmleQJjoRattEd806vVS_RaNVSMlHD98loK4pMpWp5_Kj9uZbVRnViWbneJCaStrY98NDvys6YJ5kpbLkR92Xt90HyV4SUxC-hGK58GnK09jD2DN2MMQf-waWqpBI1zAR21XAz5si2VCg&gsessionid=t1xI0t_AA_xx-y0yDew5I2ByDu4an450_PdjfUgD_Gj-aky2Q_TjEQ",
+              "rank": 60,
+              "url": "https://www.google.com/goto?url=CAESgQEBxCJF10ODnuf0iixuGttmI3LIBlm6vXrmleQJjoRattEd806vVS_RaNVSMlHD98loK4pMpWp5_Kj9uZbVRnViWbneJCaStrY98NDvys6YJ5kpbLkR92Xt90HyV4SUxC-hGK58GnK09jD2DN2MMQf-waWqpBI1zAR21XAz5si2VCg&gsessionid=t1xI0t_AA_xx-y0yDew5I2ByDu4an450_PdjfUgD_Gj-aky2Q_TjEQ"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.google.com/goto?url=CAESgAEBxCJF11wHaFTkuqxfc0sg9EIco1U6FYIWpLtqo8CYrX9DEKDNIKzoKJN35zJse8_mfkHr7Xf_f5Z7OLMXebN0ddhKCoj83RLNRNuPvRvhF58hTR5HSDvA8lJ-LBtPu7_7-RyMcIU_LgOgEOgC_y4Eylw1uuaTefio0SWaKLhjXA&gsessionid=t1xI0t_AA_xx-y0yDew5I2ByDu4an450_PdjfUgD_Gj-aky2Q_TjEQ",
+              "rank": 61,
+              "url": "https://www.google.com/goto?url=CAESgAEBxCJF11wHaFTkuqxfc0sg9EIco1U6FYIWpLtqo8CYrX9DEKDNIKzoKJN35zJse8_mfkHr7Xf_f5Z7OLMXebN0ddhKCoj83RLNRNuPvRvhF58hTR5HSDvA8lJ-LBtPu7_7-RyMcIU_LgOgEOgC_y4Eylw1uuaTefio0SWaKLhjXA&gsessionid=t1xI0t_AA_xx-y0yDew5I2ByDu4an450_PdjfUgD_Gj-aky2Q_TjEQ"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.google.com/goto?url=CAESvgEBxCJF10U30eWPYFtE9kwKPXv_gyaZPyArtrufI-JHKlHjl--TqWap-Ty6rKsgAueAr5oUjCaQgVfgSlM6fpF8GoBI3IHDrZVWVTjkfBAcP3DQVWIpqqsmgEoDEHCC1BHR-F__lmx9hfGldPhyHIX8ZjWcknH7GNX4SNA7gYv72bRVDiTqD5Xd_AXi5v1omwICrJ_V62QhVrB2-0Mp9AMXpDHaVDjYCjCxYT0rk_fXEOFw47NA7dHRS4U7OCST&gsessionid=t1xI0t_AA_xx-y0yDew5I2ByDu4an450_PdjfUgD_Gj-aky2Q_TjEQ",
+              "rank": 62,
+              "url": "https://www.google.com/goto?url=CAESvgEBxCJF10U30eWPYFtE9kwKPXv_gyaZPyArtrufI-JHKlHjl--TqWap-Ty6rKsgAueAr5oUjCaQgVfgSlM6fpF8GoBI3IHDrZVWVTjkfBAcP3DQVWIpqqsmgEoDEHCC1BHR-F__lmx9hfGldPhyHIX8ZjWcknH7GNX4SNA7gYv72bRVDiTqD5Xd_AXi5v1omwICrJ_V62QhVrB2-0Mp9AMXpDHaVDjYCjCxYT0rk_fXEOFw47NA7dHRS4U7OCST&gsessionid=t1xI0t_AA_xx-y0yDew5I2ByDu4an450_PdjfUgD_Gj-aky2Q_TjEQ"
+            },
+            {
+              "decision": "not_a_disclosure_or_archive",
+              "normalized_url": "https://www.google.com/goto?url=CAESvAEBxCJF13ZaKokgP53K5DqPMuox7lrN85BfP3Rg6QBmX2TcerzdydxXNe7fjA6mtbL3Cy4_RTebKN0ZP2Pat6UjxGOYSjG9mlVTIPZ2JVfE9kPAdlGZhQeTNXtRliVGDJfCm_LSCXdp8v6la0nmsODNId4F9pfO7OzksprNGYNoq7xvow1TRTMTdkk7WK3Md7vP0gaGPq9A8u1f910HZ0Qe7h3zkkpIGlVtSn0LKo6UGaOImpqZczIoU8o8OA&gsessionid=t1xI0t_AA_xx-y0yDew5I2ByDu4an450_PdjfUgD_Gj-aky2Q_TjEQ",
+              "rank": 63,
+              "url": "https://www.google.com/goto?url=CAESvAEBxCJF13ZaKokgP53K5DqPMuox7lrN85BfP3Rg6QBmX2TcerzdydxXNe7fjA6mtbL3Cy4_RTebKN0ZP2Pat6UjxGOYSjG9mlVTIPZ2JVfE9kPAdlGZhQeTNXtRliVGDJfCm_LSCXdp8v6la0nmsODNId4F9pfO7OzksprNGYNoq7xvow1TRTMTdkk7WK3Md7vP0gaGPq9A8u1f910HZ0Qe7h3zkkpIGlVtSn0LKo6UGaOImpqZczIoU8o8OA&gsessionid=t1xI0t_AA_xx-y0yDew5I2ByDu4an450_PdjfUgD_Gj-aky2Q_TjEQ"
+            }
+          ]
+        },
+        {
+          "outcome": "shared_budget_exhausted",
+          "provider_status": null,
+          "sources": null,
+          "hits": []
+        },
+        {
+          "outcome": "shared_budget_exhausted",
+          "provider_status": null,
+          "sources": null,
+          "hits": []
+        },
+        {
+          "outcome": "shared_budget_exhausted",
+          "provider_status": null,
+          "sources": null,
+          "hits": []
+        },
+        {
+          "outcome": "shared_budget_exhausted",
+          "provider_status": null,
+          "sources": null,
+          "hits": []
+        },
+        {
+          "outcome": "shared_budget_exhausted",
+          "provider_status": null,
+          "sources": null,
+          "hits": []
+        },
+        {
+          "outcome": "shared_budget_exhausted",
+          "provider_status": null,
+          "sources": null,
+          "hits": []
+        },
+        {
+          "outcome": "shared_budget_exhausted",
+          "provider_status": null,
+          "sources": null,
+          "hits": []
+        },
+        {
+          "outcome": "shared_budget_exhausted",
+          "provider_status": null,
+          "sources": null,
+          "hits": []
+        },
+        {
+          "outcome": "shared_budget_exhausted",
+          "provider_status": null,
+          "sources": null,
+          "hits": []
+        },
+        {
+          "outcome": "shared_budget_exhausted",
+          "provider_status": null,
+          "sources": null,
+          "hits": []
+        },
+        {
+          "outcome": "shared_budget_exhausted",
+          "provider_status": null,
+          "sources": null,
+          "hits": []
+        },
+        {
+          "outcome": "shared_budget_exhausted",
+          "provider_status": null,
+          "sources": null,
+          "hits": []
+        },
+        {
+          "outcome": "shared_budget_exhausted",
+          "provider_status": null,
+          "sources": null,
+          "hits": []
+        },
+        {
+          "outcome": "shared_budget_exhausted",
+          "provider_status": null,
+          "sources": null,
+          "hits": []
+        }
+      ],
+      "access_gaps": [
+        {
+          "step": "official_ir_home",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 301 same-origin location https://www.investor.jnj.com/overview/default.aspx",
+          "url": "https://www.investor.jnj.com/",
+          "http_status": 301
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "NOT_FOUND",
+          "detail": "not found",
+          "url": "https://johnson.mediaroom.com/index.php?s=2429",
+          "http_status": 404
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "HTTP_ERROR",
+          "detail": "http 301 same-origin location https://investor.jnj.com/overview/default.aspx",
+          "url": "https://investor.jnj.com/",
+          "http_status": 301
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt unreachable; not assuming permission (tls_SSLEOFError)",
+          "url": "https://investor.johnson.com/",
+          "http_status": null
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt unreachable; not assuming permission (tls_SSLEOFError)",
+          "url": "https://investor.johnsonjohnson.com/",
+          "http_status": null
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt unreachable; not assuming permission (tls_SSLEOFError)",
+          "url": "https://ir.jnj.com/",
+          "http_status": null
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt unreachable; not assuming permission (tls_SSLEOFError)",
+          "url": "https://ir.johnson.com/",
+          "http_status": null
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt unreachable; not assuming permission (tls_SSLEOFError)",
+          "url": "https://ir.johnsonjohnson.com/",
+          "http_status": null
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt unreachable; not assuming permission (http_302)",
+          "url": "https://jnj.com/",
+          "http_status": null
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+          "url": "https://johnson.com/",
+          "http_status": null
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt unreachable; not assuming permission (tls_SSLCertVerificationError)",
+          "url": "https://johnsonjohnson.com/",
+          "http_status": null
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+          "url": "https://www.johnson.com/",
+          "http_status": null
+        },
+        {
+          "step": "research_search_archive",
+          "outcome": "ROBOTS_DISALLOWED",
+          "detail": "robots.txt unreachable; not assuming permission (tls_SSLCertVerificationError)",
+          "url": "https://www.johnsonjohnson.com/",
+          "http_status": null
+        }
+      ]
+    },
+    {
+      "task": {
+        "id": "ann-aapl-2026-11-02",
+        "type": "ann",
+        "ticker": "AAPL",
+        "target": "2026-11-02",
+        "start": "2026-11-02",
+        "end": "2026-11-02",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "AAPL",
+          "share_class": null,
+          "id": "aapl-div-2026-11-12",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-11-02",
+            "payment_date": "2026-11-16",
+            "record_date": "2026-11-12"
+          },
+          "terms": {
+            "amount_per_share": "0.27"
+          },
+          "published_at": "2026-11-02",
+          "status": "announced",
+          "url": "https://www.apple.com/ie/newsroom/2026/11/apple-reports-fourth-quarter-results/",
+          "benchmark_announcement": "2026-11-02"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-abbv-2026-09-10",
+        "type": "ann",
+        "ticker": "ABBV",
+        "target": "2026-09-10",
+        "start": "2026-09-10",
+        "end": "2026-09-10",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "ABBV",
+          "share_class": null,
+          "id": "abbv-div-2026-10-15",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-09-10",
+            "payment_date": "2026-11-16",
+            "record_date": "2026-10-15"
+          },
+          "terms": {
+            "amount_per_share": "1.73"
+          },
+          "published_at": "2026-09-10",
+          "status": "announced",
+          "url": "https://news.abbvie.com/2026-09-10-AbbVie-Declares-Quarterly-Dividend",
+          "benchmark_announcement": "2026-09-10"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-abbv-2026-10-30",
+        "type": "ann",
+        "ticker": "ABBV",
+        "target": "2026-10-30",
+        "start": "2026-10-30",
+        "end": "2026-10-30",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "ABBV",
+          "share_class": null,
+          "id": "abbv-div-2027-01-15",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-10-30",
+            "payment_date": "2027-02-16",
+            "record_date": "2027-01-15"
+          },
+          "terms": {
+            "amount_per_share": "1.82"
+          },
+          "published_at": "2026-10-30",
+          "status": "announced",
+          "url": "https://news.abbvie.com/2026-10-30-AbbVie-Reports-Third-Quarter-2026-Financial-Results",
+          "benchmark_announcement": "2026-10-30"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-aph-2026-08-06",
+        "type": "ann",
+        "ticker": "APH",
+        "target": "2026-08-06",
+        "start": "2026-08-06",
+        "end": "2026-08-06",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "APH",
+          "share_class": null,
+          "id": "aph-div-2026-09-22",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-08-06",
+            "board_approval_date": "2026-08-05",
+            "payment_date": "2026-10-14",
+            "record_date": "2026-09-22"
+          },
+          "terms": {
+            "amount_basis": "post_split",
+            "amount_per_share": "0.125",
+            "pre_split_amount_per_share": "0.25"
+          },
+          "published_at": "2026-08-06",
+          "status": "announced",
+          "url": "https://investors.amphenol.com/news-and-events/news-details/2026/Amphenol-Announces-Two-for-One-Stock-Split-and-Third-Quarter-2026-Dividend/default.aspx",
+          "benchmark_announcement": "2026-08-06"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-aph-2026-10-28",
+        "type": "ann",
+        "ticker": "APH",
+        "target": "2026-10-28",
+        "start": "2026-10-28",
+        "end": "2026-10-28",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "APH",
+          "share_class": null,
+          "id": "aph-div-2026-12-22",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-10-28",
+            "board_approval_date": "2026-10-27",
+            "payment_date": "2027-01-13",
+            "record_date": "2026-12-22"
+          },
+          "terms": {
+            "amount_per_share": "0.15"
+          },
+          "published_at": "2026-10-28",
+          "status": "announced",
+          "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926119421/aph-ex99d1.htm",
+          "benchmark_announcement": "2026-10-28"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-avgo-2026-09-02",
+        "type": "ann",
+        "ticker": "AVGO",
+        "target": "2026-09-02",
+        "start": "2026-09-02",
+        "end": "2026-09-02",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "AVGO",
+          "share_class": null,
+          "id": "avgo-div-2026-09-21",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-09-02",
+            "payment_date": "2026-09-30",
+            "record_date": "2026-09-21"
+          },
+          "terms": {
+            "amount_per_share": "0.65"
+          },
+          "published_at": "2026-09-02",
+          "status": "announced",
+          "url": "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-third-quarter-fiscal-year-2026-financial",
+          "benchmark_announcement": "2026-09-02"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-axp-2026-09-28",
+        "type": "ann",
+        "ticker": "AXP",
+        "target": "2026-09-28",
+        "start": "2026-09-28",
+        "end": "2026-09-28",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "AXP",
+          "share_class": null,
+          "id": "axp-div-2026-10-09",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-09-28",
+            "payment_date": "2026-11-10",
+            "record_date": "2026-10-09"
+          },
+          "terms": {
+            "amount_per_share": "0.95"
+          },
+          "published_at": "2026-09-28",
+          "status": "announced",
+          "url": "https://www.nasdaq.com/press-release/american-express-declares-regular-quarterly-dividend-common-shares-2026-09-28",
+          "benchmark_announcement": "2026-09-28"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-bkr-2026-10-27",
+        "type": "ann",
+        "ticker": "BKR",
+        "target": "2026-10-27",
+        "start": "2026-10-27",
+        "end": "2026-10-27",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "BKR",
+          "share_class": null,
+          "id": "bkr-div-2026-11-10",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-10-27",
+            "payment_date": "2026-11-20",
+            "record_date": "2026-11-10"
+          },
+          "terms": {
+            "amount_per_share": "0.23"
+          },
+          "published_at": "2026-10-27",
+          "status": "announced",
+          "url": "https://investors.bakerhughes.com/news/press-releases/news-details/2026/Baker-Hughes-Declares-Quarterly-Dividend-9b1492e78/default.aspx",
+          "benchmark_announcement": "2026-10-27"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-bmy-2026-09-16",
+        "type": "ann",
+        "ticker": "BMY",
+        "target": "2026-09-16",
+        "start": "2026-09-16",
+        "end": "2026-09-16",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "BMY",
+          "share_class": null,
+          "id": "bmy-div-2026-10-02",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-09-16",
+            "payment_date": "2026-11-02",
+            "record_date": "2026-10-02"
+          },
+          "terms": {
+            "amount_per_share": "0.63"
+          },
+          "published_at": "2026-09-16",
+          "status": "announced",
+          "url": "https://news.bms.com/news/details/2026/Bristol-Myers-Squibb-Announces-Dividend-b1c83a522/default.aspx",
+          "benchmark_announcement": "2026-09-16"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-dis-2026-11-17",
+        "type": "ann",
+        "ticker": "DIS",
+        "target": "2026-11-17",
+        "start": "2026-11-17",
+        "end": "2026-11-17",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "DIS",
+          "share_class": null,
+          "id": "dis-div-2026-12-16",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-11-17",
+            "payment_date": "2027-01-22",
+            "record_date": "2026-12-16"
+          },
+          "terms": {
+            "amount_per_share": "1.00",
+            "declaration_total_per_share": "2.00",
+            "installment_count": 2,
+            "installment_number": 1
+          },
+          "published_at": "2026-11-17",
+          "status": "announced",
+          "url": "https://investors.thewaltdisneycompany.com/news/news-details/2026/The-Walt-Disney-Company-Declares-Cash-Dividend-of-2-00-Per-Share/default.aspx",
+          "benchmark_announcement": "2026-11-17"
+        },
+        {
+          "ticker": "DIS",
+          "share_class": null,
+          "id": "dis-div-2027-06-11",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-11-17",
+            "payment_date": "2027-07-13",
+            "record_date": "2027-06-11"
+          },
+          "terms": {
+            "amount_per_share": "1.00",
+            "declaration_total_per_share": "2.00",
+            "installment_count": 2,
+            "installment_number": 2
+          },
+          "published_at": "2026-11-17",
+          "status": "announced",
+          "url": "https://investors.thewaltdisneycompany.com/news/news-details/2026/The-Walt-Disney-Company-Declares-Cash-Dividend-of-2-00-Per-Share/default.aspx",
+          "benchmark_announcement": "2026-11-17"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-dov-2026-11-06",
+        "type": "ann",
+        "ticker": "DOV",
+        "target": "2026-11-06",
+        "start": "2026-11-06",
+        "end": "2026-11-06",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "DOV",
+          "share_class": null,
+          "id": "dov-div-2026-11-30",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-11-06",
+            "payment_date": "2026-12-15",
+            "record_date": "2026-11-30"
+          },
+          "terms": {
+            "amount_per_share": "0.525"
+          },
+          "published_at": "2026-11-06",
+          "status": "announced",
+          "url": "https://investors.dovercorporation.com/node/29446",
+          "benchmark_announcement": "2026-11-06"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-ecl-2026-08-06",
+        "type": "ann",
+        "ticker": "ECL",
+        "target": "2026-08-06",
+        "start": "2026-08-06",
+        "end": "2026-08-06",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "ECL",
+          "share_class": null,
+          "id": "ecl-div-2026-09-15",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-08-06",
+            "payment_date": "2026-10-15",
+            "record_date": "2026-09-15"
+          },
+          "terms": {
+            "amount_per_share": "0.73"
+          },
+          "published_at": "2026-08-06",
+          "status": "announced",
+          "url": "https://investor.ecolab.com/news/news-details/2026/Ecolab-Declares-Cash-Dividend-5a046a154/default.aspx",
+          "benchmark_announcement": "2026-08-06"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-googl-2026-10-28",
+        "type": "ann",
+        "ticker": "GOOGL",
+        "target": "2026-10-28",
+        "start": "2026-10-28",
+        "end": "2026-10-28",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "GOOGL",
+          "share_class": null,
+          "id": "googl-div-2026-12-07",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-10-28",
+            "payment_date": "2026-12-14",
+            "record_date": "2026-12-07"
+          },
+          "terms": {
+            "amount_per_share": "0.22"
+          },
+          "published_at": "2026-10-28",
+          "status": "announced",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm",
+          "benchmark_announcement": "2026-10-28"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-hpe-2026-11-23",
+        "type": "ann",
+        "ticker": "HPE",
+        "target": "2026-11-23",
+        "start": "2026-11-23",
+        "end": "2026-11-23",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "HPE",
+          "share_class": null,
+          "id": "hpe-div-2026-12-09",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-11-23",
+            "payment_date": "2027-01-08",
+            "record_date": "2026-12-09"
+          },
+          "terms": {
+            "amount_per_share": "0.17"
+          },
+          "published_at": "2026-11-23",
+          "status": "announced",
+          "url": "https://investors.hpe.com/~/media/Files/H/HP-Enterprise-IR/documents/q4-2026/q4-2026-earnings-press-release.pdf#page=3",
+          "benchmark_announcement": "2026-11-23"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-intc-2024-08-01",
+        "type": "ann",
+        "ticker": "INTC",
+        "target": "2024-08-01",
+        "start": "2024-08-01",
+        "end": "2024-08-01",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "INTC",
+          "share_class": null,
+          "id": "intc-div-2024-08-07",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2024-08-01",
+            "payment_date": "2024-09-01",
+            "record_date": "2024-08-07"
+          },
+          "terms": {
+            "amount_per_share": "0.125"
+          },
+          "published_at": "2024-08-01",
+          "status": "announced",
+          "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086324000122/q224_earningsrelease.htm",
+          "benchmark_announcement": "2024-08-01"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-low-2026-08-28",
+        "type": "ann",
+        "ticker": "LOW",
+        "target": "2026-08-28",
+        "start": "2026-08-28",
+        "end": "2026-08-28",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "LOW",
+          "share_class": null,
+          "id": "low-div-2026-10-21",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-08-28",
+            "payment_date": "2026-11-04",
+            "record_date": "2026-10-21"
+          },
+          "terms": {
+            "amount_per_share": "1.25"
+          },
+          "published_at": "2026-08-28",
+          "status": "announced",
+          "url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-declares-cash-dividend-08-28-26",
+          "benchmark_announcement": "2026-08-28"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-low-2026-11-13",
+        "type": "ann",
+        "ticker": "LOW",
+        "target": "2026-11-13",
+        "start": "2026-11-13",
+        "end": "2026-11-13",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "LOW",
+          "share_class": null,
+          "id": "low-div-2027-01-20",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-11-13",
+            "payment_date": "2027-02-03",
+            "record_date": "2027-01-20"
+          },
+          "terms": {
+            "amount_per_share": "1.25"
+          },
+          "published_at": "2026-11-13",
+          "status": "announced",
+          "url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-declares-cash-dividend",
+          "benchmark_announcement": "2026-11-13"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-ma-2026-12-01",
+        "type": "ann",
+        "ticker": "MA",
+        "target": "2026-12-01",
+        "start": "2026-12-01",
+        "end": "2026-12-01",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "MA",
+          "share_class": null,
+          "id": "ma-div-finai-2026-12-01",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-12-01",
+            "payment_date": "2027-02-09",
+            "record_date": "2027-01-08"
+          },
+          "terms": {
+            "amount_per_share": "1.00"
+          },
+          "published_at": "2026-12-01",
+          "status": "announced",
+          "url": "https://investor.mastercard.com/investor-news/investor-news-details/2026/Mastercard-Board-of-Directors-Announces-Quarterly-Dividend-and-16-Billion-Share-Repurchase-Program/default.aspx",
+          "benchmark_announcement": "2026-12-01"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-mar-2026-11-05",
+        "type": "ann",
+        "ticker": "MAR",
+        "target": "2026-11-05",
+        "start": "2026-11-05",
+        "end": "2026-11-05",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "MAR",
+          "share_class": null,
+          "id": "mar-div-2026-11-19",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-11-05",
+            "payment_date": "2026-12-31",
+            "record_date": "2026-11-19"
+          },
+          "terms": {
+            "amount_per_share": "0.73"
+          },
+          "published_at": "2026-11-05",
+          "status": "announced",
+          "url": "https://marriott.gcs-web.com/news-releases/news-release-details/marriott-international-declares-quarterly-cash-dividend-17",
+          "benchmark_announcement": "2026-11-05"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-mcd-2026-09-17",
+        "type": "ann",
+        "ticker": "MCD",
+        "target": "2026-09-17",
+        "start": "2026-09-17",
+        "end": "2026-09-17",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "MCD",
+          "share_class": null,
+          "id": "mcd-div-2026-12-01",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-09-17",
+            "payment_date": "2026-12-15",
+            "record_date": "2026-12-01"
+          },
+          "terms": {
+            "amount_per_share": "1.93"
+          },
+          "published_at": "2026-09-17",
+          "status": "announced",
+          "url": "https://mcdonalds.mediaroom.com/2026-09-17-McDONALDS-MARKS-50-CONSECUTIVE-YEARS-OF-DIVIDEND-INCREASES%2C-JOINING-THE-RANKS-OF-DIVIDEND-KINGS",
+          "benchmark_announcement": "2026-09-17"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-meta-2026-09-10",
+        "type": "ann",
+        "ticker": "META",
+        "target": "2026-09-10",
+        "start": "2026-09-10",
+        "end": "2026-09-10",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "META",
+          "share_class": null,
+          "id": "meta-div-2026-09-21",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-09-10",
+            "payment_date": "2026-09-28",
+            "record_date": "2026-09-21"
+          },
+          "terms": {
+            "amount_per_share": "0.525"
+          },
+          "published_at": "2026-09-10",
+          "status": "announced",
+          "url": "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Announces-Quarterly-Cash-Dividend-bf2dec2b8/default.aspx",
+          "benchmark_announcement": "2026-09-10"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-mmm-2026-11-03",
+        "type": "ann",
+        "ticker": "MMM",
+        "target": "2026-11-03",
+        "start": "2026-11-03",
+        "end": "2026-11-03",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "MMM",
+          "share_class": null,
+          "id": "mmm-div-2026-11-13",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-11-03",
+            "payment_date": "2026-12-11",
+            "record_date": "2026-11-13"
+          },
+          "terms": {
+            "amount_per_share": "0.78"
+          },
+          "published_at": "2026-11-03",
+          "status": "announced",
+          "url": "https://investors.3m.com/news-events/press-releases/detail/1948/3m-board-approves-new-6-billion-share-repurchase",
+          "benchmark_announcement": "2026-11-03"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-ms-2026-10-14",
+        "type": "ann",
+        "ticker": "MS",
+        "target": "2026-10-14",
+        "start": "2026-10-14",
+        "end": "2026-10-14",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "MS",
+          "share_class": null,
+          "id": "ms-div-2026-10-30",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-10-14",
+            "payment_date": "2026-11-13",
+            "record_date": "2026-10-30"
+          },
+          "terms": {
+            "amount_per_share": "1.15"
+          },
+          "published_at": "2026-10-14",
+          "status": "announced",
+          "url": "https://www.morganstanley.com/about-us-ir/shareholder/3q2026.pdf",
+          "benchmark_announcement": "2026-10-14"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-msft-2026-12-02",
+        "type": "ann",
+        "ticker": "MSFT",
+        "target": "2026-12-02",
+        "start": "2026-12-02",
+        "end": "2026-12-02",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "MSFT",
+          "share_class": null,
+          "id": "msft-div-finai-2026-12-02",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-12-02",
+            "payment_date": "2027-03-11",
+            "record_date": "2027-02-18"
+          },
+          "terms": {
+            "amount_per_share": "0.98"
+          },
+          "published_at": "2026-12-02",
+          "status": "announced",
+          "url": "https://news.microsoft.com/source/2026/12/02/microsoft-announces-quarterly-dividend-30/",
+          "benchmark_announcement": "2026-12-02"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-mu-2026-09-30",
+        "type": "ann",
+        "ticker": "MU",
+        "target": "2026-09-30",
+        "start": "2026-09-30",
+        "end": "2026-09-30",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "MU",
+          "share_class": null,
+          "id": "mu-div-2026-10-14",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-09-30",
+            "payment_date": "2026-10-29",
+            "record_date": "2026-10-14"
+          },
+          "terms": {
+            "amount_per_share": "0.15"
+          },
+          "published_at": "2026-09-30",
+          "status": "announced",
+          "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm",
+          "benchmark_announcement": "2026-09-30"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-nee-2026-10-22",
+        "type": "ann",
+        "ticker": "NEE",
+        "target": "2026-10-22",
+        "start": "2026-10-22",
+        "end": "2026-10-22",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "NEE",
+          "share_class": null,
+          "id": "nee-div-2026-11-27",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-10-22",
+            "payment_date": "2026-12-15",
+            "record_date": "2026-11-27"
+          },
+          "terms": {
+            "amount_per_share": "0.6232"
+          },
+          "published_at": "2026-10-22",
+          "status": "announced",
+          "url": "https://newsroom.nexteraenergy.com/2026-10-22-NextEra-Energy-board-declares-quarterly-dividend",
+          "benchmark_announcement": "2026-10-22"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-nvda-2026-11-17",
+        "type": "ann",
+        "ticker": "NVDA",
+        "target": "2026-11-17",
+        "start": "2026-11-17",
+        "end": "2026-11-17",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "NVDA",
+          "share_class": null,
+          "id": "nvda-div-finai-2026-11-17",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-11-17",
+            "payment_date": "2026-12-23",
+            "record_date": "2026-12-02"
+          },
+          "terms": {
+            "amount_per_share": "0.25"
+          },
+          "published_at": "2026-11-17",
+          "status": "announced",
+          "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027",
+          "benchmark_announcement": "2026-11-17"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-schw-2026-10-22",
+        "type": "ann",
+        "ticker": "SCHW",
+        "target": "2026-10-22",
+        "start": "2026-10-22",
+        "end": "2026-10-22",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "SCHW",
+          "share_class": null,
+          "id": "schw-div-2026-11-13",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-10-22",
+            "payment_date": "2026-11-27",
+            "record_date": "2026-11-13"
+          },
+          "terms": {
+            "amount_per_share": "0.32"
+          },
+          "published_at": "2026-10-22",
+          "status": "announced",
+          "url": "https://pressroom.aboutschwab.com/news-details/2026/Schwab-Declares-Quarterly-Common-Stock-Dividend-and-Declares-Preferred-Stock-Dividends-17329222a/default.aspx",
+          "benchmark_announcement": "2026-10-22"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-syk-2026-08-05",
+        "type": "ann",
+        "ticker": "SYK",
+        "target": "2026-08-05",
+        "start": "2026-08-05",
+        "end": "2026-08-05",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "SYK",
+          "share_class": null,
+          "id": "syk-div-2026-09-30",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-08-05",
+            "payment_date": "2026-10-30",
+            "record_date": "2026-09-30"
+          },
+          "terms": {
+            "amount_per_share": "0.88"
+          },
+          "published_at": "2026-08-05",
+          "status": "announced",
+          "url": "https://investors.stryker.com/press-releases/news-details/2026/Stryker-declares-an-0-88-per-share-quarterly-dividend-cabaf911d/default.aspx",
+          "benchmark_announcement": "2026-08-05"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-unh-2026-11-04",
+        "type": "ann",
+        "ticker": "UNH",
+        "target": "2026-11-04",
+        "start": "2026-11-04",
+        "end": "2026-11-04",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "UNH",
+          "share_class": null,
+          "id": "unh-div-2026-12-07",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-11-04",
+            "payment_date": "2026-12-15",
+            "record_date": "2026-12-07"
+          },
+          "terms": {
+            "amount_per_share": "2.32"
+          },
+          "published_at": "2026-11-04",
+          "status": "announced",
+          "url": "https://www.unitedhealthgroup.com/newsroom/2026/2026-11-04-uhg-authorizes-payment-quarterly-dividend.html",
+          "benchmark_announcement": "2026-11-04"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-uri-2026-10-21",
+        "type": "ann",
+        "ticker": "URI",
+        "target": "2026-10-21",
+        "start": "2026-10-21",
+        "end": "2026-10-21",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "URI",
+          "share_class": null,
+          "id": "uri-div-2026-11-11",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-10-21",
+            "payment_date": "2026-11-25",
+            "record_date": "2026-11-11"
+          },
+          "terms": {
+            "amount_per_share": "1.97"
+          },
+          "published_at": "2026-10-21",
+          "status": "announced",
+          "url": "https://investors.unitedrentals.com/press-releases/press-releases-details/2026/United-Rentals-Declares-Quarterly-Cash-Dividend-e700772a0/default.aspx",
+          "benchmark_announcement": "2026-10-21"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-usb-2026-09-08",
+        "type": "ann",
+        "ticker": "USB",
+        "target": "2026-09-08",
+        "start": "2026-09-08",
+        "end": "2026-09-08",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "USB",
+          "share_class": null,
+          "id": "usb-div-2026-09-30",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-09-08",
+            "payment_date": "2026-10-15",
+            "record_date": "2026-09-30"
+          },
+          "terms": {
+            "amount_per_share": "0.54"
+          },
+          "published_at": "2026-09-08",
+          "status": "announced",
+          "url": "https://ir.usbank.com/news-events/news/news-details/2026/U-S--Bancorp-Announces-Quarterly-Dividends-d0de6f7ae/default.aspx",
+          "benchmark_announcement": "2026-09-08"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-vtr-2026-09-14",
+        "type": "ann",
+        "ticker": "VTR",
+        "target": "2026-09-14",
+        "start": "2026-09-14",
+        "end": "2026-09-14",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "VTR",
+          "share_class": null,
+          "id": "vtr-div-2026-09-30",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-09-14",
+            "payment_date": "2026-10-15",
+            "record_date": "2026-09-30"
+          },
+          "terms": {
+            "amount_per_share": "0.52"
+          },
+          "published_at": "2026-09-14",
+          "status": "announced",
+          "url": "https://ir.ventasreit.com/news/news-details/2026/Ventas-Declares-Quarterly-Dividend-of-0-52-Per-Common-Share-05dbf5033/default.aspx",
+          "benchmark_announcement": "2026-09-14"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-wdc-2026-10-22",
+        "type": "ann",
+        "ticker": "WDC",
+        "target": "2026-10-22",
+        "start": "2026-10-22",
+        "end": "2026-10-22",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "WDC",
+          "share_class": null,
+          "id": "wdc-div-2026-12-04",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-10-21",
+            "payment_date": "2026-12-17",
+            "record_date": "2026-12-04"
+          },
+          "terms": {
+            "amount_per_share": "0.175"
+          },
+          "published_at": "2026-10-23",
+          "status": "announced",
+          "url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026066933/wdc-20261002.htm",
+          "date_note": "Disclosure date corrected from the prior repo-local A investigation.",
+          "benchmark_announcement": "2026-10-22"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-wfc-2026-10-27",
+        "type": "ann",
+        "ticker": "WFC",
+        "target": "2026-10-27",
+        "start": "2026-10-27",
+        "end": "2026-10-27",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "WFC",
+          "share_class": null,
+          "id": "wfc-div-2026-11-06",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-10-27",
+            "payment_date": "2026-12-01",
+            "record_date": "2026-11-06"
+          },
+          "terms": {
+            "amount_per_share": "0.50"
+          },
+          "published_at": "2026-10-27",
+          "status": "announced",
+          "url": "https://newsroom.wf.com/news-releases/news-details/2026/Wells-Fargo--Company-Announces-Common-Stock-Dividend-0b1bbf11b/default.aspx",
+          "benchmark_announcement": "2026-10-27"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-xom-2026-10-30",
+        "type": "ann",
+        "ticker": "XOM",
+        "target": "2026-10-30",
+        "start": "2026-10-30",
+        "end": "2026-10-30",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "XOM",
+          "share_class": null,
+          "id": "xom-div-2026-11-16",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-10-30",
+            "payment_date": "2026-12-10",
+            "record_date": "2026-11-16"
+          },
+          "terms": {
+            "amount_per_share": "1.07"
+          },
+          "published_at": "2026-10-30",
+          "status": "announced",
+          "url": "https://www.sec.gov/Archives/edgar/data/2115436/000211543626000018/livef8k3q26991.htm",
+          "benchmark_announcement": "2026-10-30"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-yum-2026-11-13",
+        "type": "ann",
+        "ticker": "YUM",
+        "target": "2026-11-13",
+        "start": "2026-11-13",
+        "end": "2026-11-13",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "YUM",
+          "share_class": null,
+          "id": "yum-div-2026-11-27",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-11-13",
+            "payment_date": "2026-12-11",
+            "record_date": "2026-11-27"
+          },
+          "terms": {
+            "amount_per_share": "0.75"
+          },
+          "published_at": "2026-11-13",
+          "status": "announced",
+          "url": "https://investors.yum.com/news-events/financial-releases/news-details/2026/Yum-Brands-Inc--Declares-Quarterly-Dividend-of-0-75-Per-Share-0bee54233/default.aspx",
+          "benchmark_announcement": "2026-11-13"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-review-bac-2026-10-21",
+        "type": "ann-review",
+        "ticker": "BAC",
+        "target": "2026-10-21",
+        "start": "2026-10-21",
+        "end": "2026-10-21",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "BAC",
+          "share_class": null,
+          "id": "bac-div-2026-12-04",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-10-21",
+            "payment_date": "2026-12-24",
+            "record_date": "2026-12-04"
+          },
+          "terms": {
+            "amount_per_share": "0.32"
+          },
+          "published_at": "2026-10-30",
+          "status": "announced",
+          "url": "https://investor.bankofamerica.com/regulatory-and-other-filings/select-sec-filings/content/0000070858-26-000548/bac-20260930.htm",
+          "benchmark_announcement": "2026-10-21"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    },
+    {
+      "task": {
+        "id": "ann-review-yumc-2026-11-03",
+        "type": "ann-review",
+        "ticker": "YUMC",
+        "target": "2026-11-03",
+        "start": "2026-11-03",
+        "end": "2026-11-03",
+        "prospective": false
+      },
+      "finished": false,
+      "references": [
+        {
+          "ticker": "YUMC",
+          "share_class": null,
+          "id": "yumc-div-2026-12-01",
+          "component": null,
+          "version": 1,
+          "dates": {
+            "announcement_date": "2026-11-03",
+            "payment_date": "2026-12-22",
+            "record_date": "2026-12-01"
+          },
+          "terms": {
+            "amount_per_share": "0.29"
+          },
+          "published_at": "2026-11-05",
+          "status": "announced",
+          "url": "https://yumchinaholdingsinc.gcs-web.com/static-files/73f7551f-2a0d-436e-bc8a-6ca630d022bb#page=28",
+          "benchmark_announcement": "2026-11-03"
+        }
+      ],
+      "gpt": [],
+      "nonmatched_candidate_groups": 0,
+      "elapsed_seconds": null
+    }
+  ]
+}

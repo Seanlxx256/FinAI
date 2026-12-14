@@ -1,0 +1,26 @@
+Windows research launcher: file locks, closed-file atomic replacement, reviewer authentication disabled
+Traceback (most recent call last):
+  File "<stdin>", line 66, in <module>
+  File "<frozen runpy>", line 294, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "tools/run_independent_discovery.py", line 425, in <module>
+    run(args)
+    ~~~^^^^^^
+  File "tools/run_independent_discovery.py", line 118, in run
+    return _capture(a, model, cfg)
+  File "tools/run_independent_discovery.py", line 121, in _capture
+    ids, entry = reference_data(a.symbols, a.registry)
+                 ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/run_independent_discovery.py", line 73, in reference_data
+    ciks = json.loads(identities.read_bytes())['issuers'] if identities.exists() else {}
+                      ~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\still\anaconda3\Lib\pathlib\__init__.py", line 777, in read_bytes
+    with self.open(mode='rb', buffering=0) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\still\anaconda3\Lib\pathlib\__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\work\_UBS\combined-ca\d2d\discovery_isolation.py", line 28, in _check
+    raise EvaluationInputAccess(f"discovery cannot access evaluation or shared run data: {p.name}")
+d2d.discovery_isolation.EvaluationInputAccess: discovery cannot access evaluation or shared run data: watchlist.json

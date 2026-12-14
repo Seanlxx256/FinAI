@@ -1,0 +1,206 @@
+{
+  "acquisition_elapsed_ms": 113581,
+  "candidate_count": 0,
+  "end": "2026-10-21",
+  "mode": "monitor-capture",
+  "securities": [
+    {
+      "attempt_counts": {
+        "ROBOTS_DISALLOWED": 1,
+        "SKIPPED_COOLDOWN": 1,
+        "TIMEOUT": 1
+      },
+      "attempts": [
+        {
+          "detail": "timeout: waiting for headers",
+          "document": {},
+          "elapsed_ms": 16031,
+          "from_cache": false,
+          "http_status": null,
+          "outcome": "TIMEOUT",
+          "route_version": "independent-us-discovery",
+          "seq": 1,
+          "source_type": "ISSUER",
+          "step": "research_read_release",
+          "url": "https://newsroom.bankofamerica.com/content/newsroom/press-releases/2026/10/bank-of-america-declares-fourth-quarter-2026-stock-dividends"
+        },
+        {
+          "detail": "cooldown: shared host failure: timeout: waiting for headers",
+          "document": {},
+          "elapsed_ms": 0,
+          "from_cache": false,
+          "http_status": null,
+          "outcome": "SKIPPED_COOLDOWN",
+          "route_version": "independent-us-discovery",
+          "seq": 2,
+          "source_type": "ISSUER",
+          "step": "research_search_archive",
+          "url": "https://newsroom.bankofamerica.com/"
+        },
+        {
+          "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+          "document": {},
+          "elapsed_ms": 55590,
+          "from_cache": false,
+          "http_status": null,
+          "outcome": "ROBOTS_DISALLOWED",
+          "route_version": "independent-us-discovery",
+          "seq": 3,
+          "source_type": "VENDOR",
+          "step": "search_publisher_archive",
+          "url": "https://www.nasdaq.com/market-activity/stocks/bac/press-releases"
+        }
+      ],
+      "candidates": [],
+      "error_diagnostic": {
+        "frames": [
+          {
+            "file": "run_independent_discovery.py",
+            "function": "_work",
+            "line": 280
+          },
+          {
+            "file": "us_discovery.py",
+            "function": "discover",
+            "line": 608
+          },
+          {
+            "file": "sec.py",
+            "function": "submissions",
+            "line": 91
+          },
+          {
+            "file": "net.py",
+            "function": "fetch_json",
+            "line": 618
+          },
+          {
+            "file": "net.py",
+            "function": "fetch",
+            "line": 504
+          },
+          {
+            "file": "net.py",
+            "function": "_write_cache",
+            "line": 365
+          },
+          {
+            "file": "snapshots.py",
+            "function": "preserve",
+            "line": 60
+          },
+          {
+            "file": "<stdin>",
+            "function": "atomic_write",
+            "line": 34
+          }
+        ],
+        "type": "FileNotFoundError"
+      },
+      "error_type": "FileNotFoundError",
+      "ir": {
+        "status": "scope_unknown"
+      },
+      "research_agent": {
+        "actions": 7,
+        "actions_by_type": {
+          "navigate": 5,
+          "read": 2
+        },
+        "added_candidates": 0,
+        "audit_head": "aa372fceef22ef530569ae04cdacd6b3bb285663d29ef5940cb95a4e99d2dfa9",
+        "authority": "research_only",
+        "case_id": "1c3ef5bcafc59eef8f71dfb850797f91704a84ab275d2ecb7438b9f0eaf6663a",
+        "continuation": {
+          "blocked_hosts": [
+            "www.nasdaq.com"
+          ],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 0,
+        "model_selections": 1,
+        "planner_calls": 1,
+        "planner_reported_tokens": {
+          "input": 964,
+          "output": 55
+        },
+        "remaining_evidence_need": null,
+        "rounds": 1,
+        "stop": "no_new_permitted_leads"
+      },
+      "review_leads": [],
+      "sec": {
+        "status": "discovery_failed"
+      },
+      "source_confirmation": {
+        "checks": [],
+        "unresolved_leads": [
+          {
+            "label": "",
+            "search_rank": 1,
+            "url": "https://www.investing.com/news/company-news/bank-of-america-declares-quarterly-dividend-of-028-per-share-93CH-4306061"
+          },
+          {
+            "label": "",
+            "search_rank": 2,
+            "url": "https://stockevents.app/en/stock/BAC-PQ/dividends"
+          },
+          {
+            "label": "",
+            "search_rank": 3,
+            "url": "https://stockevents.app/en/stock/BAC-PL/dividends"
+          },
+          {
+            "label": "",
+            "search_rank": 4,
+            "url": "https://www.moomoo.com/news/post/1002727076/bank-of-america-corporation-dep-shs-rep-1-1000th-non"
+          },
+          {
+            "label": "",
+            "search_rank": 5,
+            "url": "https://en.bulios.com/ticker/BAC/dividends"
+          },
+          {
+            "label": "",
+            "search_rank": 6,
+            "url": "https://uk.investing.com/news/company-news/bank-of-america-declares-quarterly-dividend-of-028-per-share-93CH-4626724"
+          },
+          {
+            "label": "",
+            "search_rank": 8,
+            "url": "https://uk.investing.com/equities/bank-of-america-dividends"
+          },
+          {
+            "label": "",
+            "search_rank": 9,
+            "url": "https://stockevents.app/en/stock/BAC-PM/dividends"
+          },
+          {
+            "label": "",
+            "search_rank": 10,
+            "url": "https://www.prnewswire.com/news-releases/bank-of-america-increases-common-stock-dividend-14-to-0-32-per-share-302834056.html"
+          },
+          {
+            "label": "",
+            "search_rank": 13,
+            "url": "https://finance.yahoo.com/news/bank-america-declares-first-quarter-211500039.html"
+          },
+          {
+            "label": "",
+            "search_rank": 14,
+            "url": "https://marketchameleon.com/Overview/BAC/Dividends/"
+          },
+          {
+            "label": "",
+            "search_rank": 15,
+            "url": "https://investors.atlanticunionbank.com/news-events/press-releases/detail/217/atlantic-union-bankshares-corporation-declares-quarterly"
+          }
+        ]
+      },
+      "ticker": "BAC"
+    }
+  ],
+  "start": "2026-10-21"
+}

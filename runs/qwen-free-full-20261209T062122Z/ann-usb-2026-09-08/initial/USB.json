@@ -1,0 +1,201 @@
+{
+  "candidate_count": 0,
+  "end": "2026-09-08",
+  "mode": "monitor-capture",
+  "note": "Candidate coverage only. Review against source text and normalize stable event identities before official feed import.",
+  "securities": [
+    {
+      "attempt_counts": {
+        "HTTP_ERROR": 2,
+        "OK": 4
+      },
+      "attempts": [
+        {
+          "detail": "",
+          "document": {
+            "accession": "",
+            "content_quality": "ok",
+            "doc_id": "4f3f6d9b81cf93a9",
+            "fetched_at": "2026-12-09T06:34:41+00:00",
+            "published": null,
+            "sha256": "27e9b23e951278997e6016151bec649ed50da36dcd9cce27198271aa8bcd1366"
+          },
+          "elapsed_ms": 2726,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 1,
+          "source_type": "REGULATOR",
+          "step": "sec_submissions",
+          "url": "https://data.sec.gov/submissions/CIK0000036104.json"
+        },
+        {
+          "detail": "",
+          "document": {
+            "accession": "",
+            "content_quality": "ok",
+            "doc_id": "19d2d49781d555d2",
+            "fetched_at": "2026-12-09T06:34:44+00:00",
+            "published": null,
+            "render": "unavailable: no chrome binary",
+            "render_decision": "no_rendered_document",
+            "sha256": "641bf8878269a6d5a3313339f105c9d2ee3635b29c91dc596703e822b26a111a"
+          },
+          "elapsed_ms": 2640,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 2,
+          "source_type": "ISSUER",
+          "step": "official_ir_home",
+          "url": "https://ir.usbank.com/news-events/news/default.aspx"
+        },
+        {
+          "detail": "http 301 same-origin location https://ir.usbank.com/overview/default.aspx",
+          "document": {},
+          "elapsed_ms": 9420,
+          "from_cache": false,
+          "http_status": 301,
+          "outcome": "HTTP_ERROR",
+          "route_version": "independent-us-discovery",
+          "seq": 3,
+          "source_type": "ISSUER",
+          "step": "official_ir_root",
+          "url": "https://ir.usbank.com/"
+        },
+        {
+          "detail": "",
+          "document": {
+            "accession": "",
+            "content_quality": "ok",
+            "doc_id": "c1d1b3b59a2d813a",
+            "fetched_at": "2026-12-09T06:35:05+00:00",
+            "published": null,
+            "render": "unavailable: no chrome binary",
+            "render_decision": "no_rendered_document",
+            "sha256": "b5b734aba53dcf1acc495ee898ca9d2b89d41dc7e79caa6c049f23e8adb0f41c"
+          },
+          "elapsed_ms": 11625,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 4,
+          "source_type": "ISSUER",
+          "step": "official_ir_announcement",
+          "url": "https://ir.usbank.com/shareholder-information/dividends/default.aspx"
+        },
+        {
+          "detail": "http 301 same-origin location https://ir.usbank.com/news-events/news/default.aspx",
+          "document": {},
+          "elapsed_ms": 9097,
+          "from_cache": false,
+          "http_status": 301,
+          "outcome": "HTTP_ERROR",
+          "route_version": "independent-us-discovery",
+          "seq": 5,
+          "source_type": "ISSUER",
+          "step": "official_ir_announcement",
+          "url": "https://ir.usbank.com/news-events/admin/default.aspx?LanguageId="
+        },
+        {
+          "detail": "",
+          "document": {
+            "accession": "",
+            "content_quality": "ok",
+            "doc_id": "b702abdbfd43fb8c",
+            "fetched_at": "2026-12-09T06:35:24+00:00",
+            "published": null,
+            "render": "unavailable: no chrome binary",
+            "render_decision": "no_rendered_document",
+            "sha256": "845661630d79dbf313830f4a9c92427538b24a13fd0f317fcdcbf3be7e5b96a6"
+          },
+          "elapsed_ms": 8082,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 6,
+          "source_type": "ISSUER",
+          "step": "official_ir_announcement",
+          "url": "https://ir.usbank.com/news-events/webcasts-presentations/default.aspx"
+        }
+      ],
+      "candidate_checks": [
+        {
+          "doc_id": "c1d1b3b59a2d813a",
+          "outcome": "rejected",
+          "reason": "no_distribution_candidate",
+          "sha256": "b5b734aba53dcf1acc495ee898ca9d2b89d41dc7e79caa6c049f23e8adb0f41c",
+          "url": "https://ir.usbank.com/shareholder-information/dividends/default.aspx"
+        },
+        {
+          "doc_id": "b702abdbfd43fb8c",
+          "outcome": "rejected",
+          "reason": "no_distribution_candidate",
+          "sha256": "845661630d79dbf313830f4a9c92427538b24a13fd0f317fcdcbf3be7e5b96a6",
+          "url": "https://ir.usbank.com/news-events/webcasts-presentations/default.aspx"
+        }
+      ],
+      "candidates": [],
+      "documents_available": 2,
+      "ir": {
+        "archive_pages": [
+          {
+            "sha256": "641bf8878269a6d5a3313339f105c9d2ee3635b29c91dc596703e822b26a111a",
+            "url": "https://ir.usbank.com/news-events/news/default.aspx"
+          }
+        ],
+        "archive_stop": "no_next_link",
+        "budget_limited": false,
+        "candidate_links": 3,
+        "cdx_urls": [],
+        "complete": false,
+        "dated_articles": [],
+        "links_attempted": 3,
+        "ranked_links": 4,
+        "same_host_links": 3,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "examined",
+        "unresolved_articles": [
+          {
+            "reason": "http 301 same-origin location https://ir.usbank.com/news-events/news/default.aspx",
+            "sha256": "",
+            "url": "https://ir.usbank.com/news-events/admin/default.aspx?LanguageId="
+          }
+        ]
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "36104",
+        "complete": false,
+        "filings": [],
+        "filings_attempted": 0,
+        "identity_sha256": "27e9b23e951278997e6016151bec649ed50da36dcd9cce27198271aa8bcd1366",
+        "identity_source": "registered_cohort",
+        "matching_filings": 0,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2023-01-27",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 0,
+          "filing_indexes_read": 0,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "ticker": "USB"
+    }
+  ],
+  "start": "2026-09-08"
+}

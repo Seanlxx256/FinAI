@@ -1,0 +1,444 @@
+{
+  "audit": {
+    "entries": [
+      {
+        "action": "batch_initialized",
+        "actor": "rule",
+        "at": "2026-12-09T12:00:10.760619+00:00",
+        "config_sha256": "2f4fa5ba460e4d56313bddfaebeb613d9184c6b5280d66384b7f3f82d2233656",
+        "entry_hash": "c8a728a3066990382980116bbef1e83998ed7c43975446ec82ea0b727ea79f4e",
+        "manifest_seed_count": 1,
+        "network_allowed": true,
+        "previous_hash": "",
+        "real_model_allowed": true,
+        "seeds_sha256": "e1b63c8bb248de44e8d6a8aebf28927160a7558b971aa50d4274d03f8f701402",
+        "seq": 1,
+        "universe": [
+          "UNH"
+        ],
+        "versions": [
+          "us-batch-6",
+          "content-parse-3",
+          "chunk-select-3",
+          "ai-reference-prompt-7",
+          "ai-reference-1"
+        ]
+      },
+      {
+        "action": "slice_started",
+        "actor": "scheduler",
+        "at": "2026-12-09T12:00:10.789168+00:00",
+        "entry_hash": "ad12ce8738bf5c2844778d015d0b70018fa663db5a0a50c495a54615d8a1c48a",
+        "max_jobs": 11,
+        "max_model_calls": 4,
+        "max_model_tokens": 12000,
+        "max_seconds": 300,
+        "previous_hash": "c8a728a3066990382980116bbef1e83998ed7c43975446ec82ea0b727ea79f4e",
+        "retry_snapshots": false,
+        "seq": 2
+      },
+      {
+        "action": "discovery_recorded",
+        "actor": "rule",
+        "at": "2026-12-09T12:00:10.800978+00:00",
+        "attempts": [
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "2fb51a729ce964f6",
+              "fetched_at": "2026-12-09T11:57:49+00:00",
+              "published": null,
+              "sha256": "107ef2ef4734d0d33baf58332a7521cbef51ef831a697f92445de701591d0be0"
+            },
+            "elapsed_ms": 1386,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 1,
+            "source_type": "REGULATOR",
+            "step": "sec_submissions",
+            "url": "https://data.sec.gov/submissions/CIK0000731766.json"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (http_406)",
+            "document": {},
+            "elapsed_ms": 530,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 2,
+            "source_type": "ISSUER",
+            "step": "official_ir_home",
+            "url": "https://www.unitedhealthgroup.com/newsroom/press-releases.html"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "a6114a2180809e7c",
+              "fetched_at": "2026-12-09T11:59:14+00:00",
+              "published": null,
+              "sha256": "1e339c9268917817a9f2f8e7e795c7dfa1ebe6de950ec6ba2639ea576f828861"
+            },
+            "elapsed_ms": 3840,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 3,
+            "source_type": "EXCHANGE",
+            "step": "research_confirm_issuer_origin",
+            "url": "https://www.nyse.com/quote/XNYS:UNH"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "eb5274f1c89bf556",
+              "fetched_at": "2026-12-09T11:59:19+00:00",
+              "published": null,
+              "sha256": "e8362fb169e84d35b039aa800025fd31d0a251dc9153e0f382f88091787239a3"
+            },
+            "elapsed_ms": 4647,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 4,
+            "source_type": "REGULATOR",
+            "step": "research_confirm_issuer_origin_from_filing",
+            "url": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000062/unh-20251231.htm"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+            "document": {},
+            "elapsed_ms": 48943,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 5,
+            "source_type": "VENDOR",
+            "step": "search_publisher_archive",
+            "url": "https://www.nasdaq.com/market-activity/stocks/unh/press-releases"
+          }
+        ],
+        "candidate_links": [],
+        "entry_hash": "1717d78a504ab25c6741fa329b0be88c9d112782e51f47639ce762b2ccceeb0a",
+        "previous_hash": "ad12ce8738bf5c2844778d015d0b70018fa663db5a0a50c495a54615d8a1c48a",
+        "rejected": [],
+        "seq": 3,
+        "summary": {
+          "attempt_counts": {
+            "OK": 3,
+            "ROBOTS_DISALLOWED": 2
+          },
+          "candidate_checks": [],
+          "candidate_links": 0,
+          "coverage_gaps": [
+            "ir_snapshot_or_budget_gap",
+            "source_attempt_incomplete"
+          ],
+          "discovery_outcome": "source_gap",
+          "documents_available": 0,
+          "ir": {
+            "archive_pages": [],
+            "archive_stop": "page_unavailable",
+            "complete": false,
+            "scope": "configured issuer archive and same-host articles",
+            "status": "home_unavailable",
+            "unavailable_page": "https://www.unitedhealthgroup.com/newsroom/press-releases.html",
+            "unavailable_reason": "robots: robots.txt unreachable; not assuming permission (http_406)"
+          },
+          "origin": "manifest",
+          "rejected_links": 0,
+          "research_agent": {
+            "actions": 3,
+            "actions_by_type": {
+              "navigate": 1,
+              "read": 2
+            },
+            "added_candidates": 0,
+            "audit_head": "3a3f52691d5b32721f986a57f277dd85de077d34bc7cbbd8c7ea3ae1e18b6d79",
+            "authority": "research_only",
+            "case_id": "13ff37dc23481cfb8f92423fa9115428c9a92592e20c7da86f617aebfe1bfb54",
+            "continuation": {
+              "blocked_hosts": [
+                "www.nasdaq.com",
+                "www.unitedhealthgroup.com"
+              ],
+              "frontier": [],
+              "state": "waiting_sources"
+            },
+            "coverage_complete": false,
+            "initial_candidates": 0,
+            "model_selections": 0,
+            "planner_calls": 0,
+            "planner_reported_tokens": {},
+            "remaining_evidence_need": null,
+            "rounds": 1,
+            "stop": "origin_confirmation_unresolved"
+          },
+          "review_leads": [],
+          "sec": {
+            "archive_page_gaps": [],
+            "archive_page_limit_reached": false,
+            "archive_pages_selected": 0,
+            "budget_limited": false,
+            "cik": "731766",
+            "complete": false,
+            "filings": [],
+            "filings_attempted": 0,
+            "identity_sha256": "107ef2ef4734d0d33baf58332a7521cbef51ef831a697f92445de701591d0be0",
+            "identity_source": "registered_cohort",
+            "matching_filings": 0,
+            "max_documents_per_filing": 2,
+            "older_index_not_examined": true,
+            "recent_list_oldest": "2021-02-10",
+            "retrieval": {
+              "document_access_failures": {},
+              "documents_read": 0,
+              "filing_indexes_read": 0,
+              "filing_indexes_unavailable": 0,
+              "unselected_filings": 0
+            },
+            "scope": "EDGAR recent current reports and selected exhibits",
+            "start_precedes_recent": false,
+            "status": "examined"
+          },
+          "source_confirmation": {
+            "checks": [
+              {
+                "confirmed_origins": {},
+                "outcome": "issuer_origin_unconfirmed",
+                "sha256": "1e339c9268917817a9f2f8e7e795c7dfa1ebe6de950ec6ba2639ea576f828861",
+                "url": "https://www.nyse.com/quote/XNYS:UNH"
+              },
+              {
+                "confirmed_origins": {
+                  "www.unitedhealthgroup.com": {
+                    "home": "https://www.unitedhealthgroup.com",
+                    "profile_sha256": "e8362fb169e84d35b039aa800025fd31d0a251dc9153e0f382f88091787239a3",
+                    "profile_url": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000062/unh-20251231.htm",
+                    "quote": "our website at www.unitedhealthgroup.com",
+                    "security_identity": {
+                      "sha256": "107ef2ef4734d0d33baf58332a7521cbef51ef831a697f92445de701591d0be0",
+                      "url": "https://data.sec.gov/submissions/CIK0000731766.json"
+                    },
+                    "source_label": "website",
+                    "span": [
+                      94323,
+                      94363
+                    ]
+                  }
+                },
+                "outcome": "issuer_origin_confirmed",
+                "sha256": "e8362fb169e84d35b039aa800025fd31d0a251dc9153e0f382f88091787239a3",
+                "url": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000062/unh-20251231.htm"
+              }
+            ],
+            "unresolved_leads": []
+          },
+          "ticker": "UNH"
+        },
+        "ticker": "UNH"
+      },
+      {
+        "action": "slice_stopped",
+        "actor": "scheduler",
+        "at": "2026-12-09T12:00:10.806709+00:00",
+        "elapsed_ms": 31,
+        "entry_hash": "d30c2a25363b209b7cdbcb2b145444e56126af11a7117a68596fb17781671065",
+        "jobs_completed": {
+          "discovery": 1
+        },
+        "parse_cache": {
+          "hits": 0,
+          "misses": 0
+        },
+        "previous_hash": "1717d78a504ab25c6741fa329b0be88c9d112782e51f47639ce762b2ccceeb0a",
+        "seq": 4,
+        "stop_reason": "idle"
+      }
+    ],
+    "head": "d30c2a25363b209b7cdbcb2b145444e56126af11a7117a68596fb17781671065",
+    "status": "verified"
+  },
+  "config": {
+    "caches": [
+      "E:\\work\\_UBS\\combined-ca\\runs\\lookforward-qwen-20261209T112742Z\\ann-unh-2026-11-04\\snapshots"
+    ],
+    "discovery_limits": {
+      "max_archive_pages": 4,
+      "max_docs": 3,
+      "max_filings": 10,
+      "max_ir_links": 5,
+      "max_ir_pages": 3
+    },
+    "end": "2026-11-04",
+    "implementation_sha256": "95d07222ba62dae617d135851e2514b2922d2d66dd4519a7506e0705031db52b",
+    "live_model_id": "qwen4-max",
+    "registry": {
+      "UNH": {
+        "ir_home": "https://www.unitedhealthgroup.com/newsroom/press-releases.html"
+      }
+    },
+    "simulate_model": false,
+    "start": "2026-11-04",
+    "versions": [
+      "us-batch-6",
+      "content-parse-3",
+      "chunk-select-3",
+      "ai-reference-prompt-7",
+      "ai-reference-1"
+    ]
+  },
+  "coverage": [
+    {
+      "attempt_counts": {
+        "OK": 3,
+        "ROBOTS_DISALLOWED": 2
+      },
+      "candidate_checks": [],
+      "candidate_links": 0,
+      "coverage_gaps": [
+        "ir_snapshot_or_budget_gap",
+        "source_attempt_incomplete"
+      ],
+      "discovery_outcome": "source_gap",
+      "documents_available": 0,
+      "elapsed_ms": 1,
+      "ir": {
+        "archive_pages": [],
+        "archive_stop": "page_unavailable",
+        "complete": false,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "home_unavailable",
+        "unavailable_page": "https://www.unitedhealthgroup.com/newsroom/press-releases.html",
+        "unavailable_reason": "robots: robots.txt unreachable; not assuming permission (http_406)"
+      },
+      "origin": "manifest",
+      "rejected_links": 0,
+      "research_agent": {
+        "actions": 3,
+        "actions_by_type": {
+          "navigate": 1,
+          "read": 2
+        },
+        "added_candidates": 0,
+        "audit_head": "3a3f52691d5b32721f986a57f277dd85de077d34bc7cbbd8c7ea3ae1e18b6d79",
+        "authority": "research_only",
+        "case_id": "13ff37dc23481cfb8f92423fa9115428c9a92592e20c7da86f617aebfe1bfb54",
+        "continuation": {
+          "blocked_hosts": [
+            "www.nasdaq.com",
+            "www.unitedhealthgroup.com"
+          ],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 0,
+        "model_selections": 0,
+        "planner_calls": 0,
+        "planner_reported_tokens": {},
+        "remaining_evidence_need": null,
+        "rounds": 1,
+        "stop": "origin_confirmation_unresolved"
+      },
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "731766",
+        "complete": false,
+        "filings": [],
+        "filings_attempted": 0,
+        "identity_sha256": "107ef2ef4734d0d33baf58332a7521cbef51ef831a697f92445de701591d0be0",
+        "identity_source": "registered_cohort",
+        "matching_filings": 0,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2021-02-10",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 0,
+          "filing_indexes_read": 0,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "source_confirmation": {
+        "checks": [
+          {
+            "confirmed_origins": {},
+            "outcome": "issuer_origin_unconfirmed",
+            "sha256": "1e339c9268917817a9f2f8e7e795c7dfa1ebe6de950ec6ba2639ea576f828861",
+            "url": "https://www.nyse.com/quote/XNYS:UNH"
+          },
+          {
+            "confirmed_origins": {
+              "www.unitedhealthgroup.com": {
+                "home": "https://www.unitedhealthgroup.com",
+                "profile_sha256": "e8362fb169e84d35b039aa800025fd31d0a251dc9153e0f382f88091787239a3",
+                "profile_url": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000062/unh-20251231.htm",
+                "quote": "our website at www.unitedhealthgroup.com",
+                "security_identity": {
+                  "sha256": "107ef2ef4734d0d33baf58332a7521cbef51ef831a697f92445de701591d0be0",
+                  "url": "https://data.sec.gov/submissions/CIK0000731766.json"
+                },
+                "source_label": "website",
+                "span": [
+                  94323,
+                  94363
+                ]
+              }
+            },
+            "outcome": "issuer_origin_confirmed",
+            "sha256": "e8362fb169e84d35b039aa800025fd31d0a251dc9153e0f382f88091787239a3",
+            "url": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000062/unh-20251231.htm"
+          }
+        ],
+        "unresolved_leads": []
+      },
+      "ticker": "UNH"
+    }
+  ],
+  "documents": [],
+  "mode": "pinned_sources_live_model",
+  "model": [],
+  "real_model_calls": 0,
+  "summary": {
+    "discovery_outcomes": {
+      "source_gap": 1
+    },
+    "document_jobs": {},
+    "model_budget": {
+      "reserved_or_spent_calls": 0,
+      "reserved_or_spent_tokens": 0,
+      "total_calls": 4,
+      "total_tokens": 12000
+    },
+    "model_jobs": {},
+    "model_routes": {},
+    "occurrences": 0,
+    "reported_usage": {},
+    "sec_status": {
+      "examined": 1
+    },
+    "securities": 1,
+    "simulated_usage": {},
+    "uncertain_model_jobs": 0
+  }
+}

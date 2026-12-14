@@ -27,10 +27,12 @@ def make_questions():
         db.row_factory = sqlite3.Row
         raw = [dict(r) for r in db.execute("""
             SELECT s.ticker,s.share_class,e.id,e.component,v.version,v.dates,v.terms,
-                   v.published_at,v.status,doc.url
+                   v.published_at,v.status,COALESCE(version_doc.url, initial_doc.url) AS url
             FROM events e JOIN securities s ON s.id=e.security_id
             JOIN event_versions v ON v.event_id=e.id
-            LEFT JOIN documents doc ON doc.id='doc:'||e.id
+            LEFT JOIN documents version_doc ON version_doc.id='doc:'||e.id||':v'||v.version
+            LEFT JOIN documents initial_doc ON initial_doc.id='doc:'||e.id
+                                         AND initial_doc.published_at IS v.published_at
             WHERE e.family='CASH_DIVIDEND' AND v.version=(
                 SELECT max(v2.version) FROM event_versions v2 WHERE v2.event_id=e.id)
             ORDER BY s.ticker,e.id""")]

@@ -1,0 +1,163 @@
+{
+  "candidate_count": 0,
+  "end": "2026-09-14",
+  "mode": "monitor-capture",
+  "note": "Candidate coverage only. Review against source text and normalize stable event identities before official feed import.",
+  "securities": [
+    {
+      "attempt_counts": {
+        "HTTP_ERROR": 1,
+        "OK": 3
+      },
+      "attempts": [
+        {
+          "detail": "",
+          "document": {
+            "accession": "",
+            "content_quality": "ok",
+            "doc_id": "87adc0fc1f2d7020",
+            "fetched_at": "2026-12-10T04:23:52+00:00",
+            "published": null,
+            "sha256": "b2a96cd084fdfe9bb950d71f794e0c29a6e0360bdaf3c8f6525c47230593eeab"
+          },
+          "elapsed_ms": 2031,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 1,
+          "source_type": "REGULATOR",
+          "step": "sec_submissions",
+          "url": "https://data.sec.gov/submissions/CIK0000740260.json"
+        },
+        {
+          "detail": "",
+          "document": {
+            "accession": "",
+            "content_quality": "ok",
+            "doc_id": "213da80c9e556256",
+            "fetched_at": "2026-12-10T04:23:54+00:00",
+            "published": null,
+            "render": "unavailable: no chrome binary",
+            "render_decision": "no_rendered_document",
+            "sha256": "32507266f314b8846c4fd736914b47b1a5a8cdef85da5e99692c5bdbaa07c4a8"
+          },
+          "elapsed_ms": 2165,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 2,
+          "source_type": "ISSUER",
+          "step": "official_ir_home",
+          "url": "https://ir.ventasreit.com/news/default.aspx"
+        },
+        {
+          "detail": "http 301 same-origin location https://ir.ventasreit.com/overview/default.aspx",
+          "document": {},
+          "elapsed_ms": 9793,
+          "from_cache": false,
+          "http_status": 301,
+          "outcome": "HTTP_ERROR",
+          "route_version": "independent-us-discovery",
+          "seq": 3,
+          "source_type": "ISSUER",
+          "step": "official_ir_root",
+          "url": "https://ir.ventasreit.com/"
+        },
+        {
+          "detail": "",
+          "document": {
+            "accession": "",
+            "content_quality": "ok",
+            "doc_id": "bf2f5ec207f37789",
+            "fetched_at": "2026-12-10T04:24:14+00:00",
+            "published": null,
+            "sha256": "3acbc9d72b27e6c94fde0c9f85fa19cef8731dafcfc1bbd428272dd7dd902fe3"
+          },
+          "elapsed_ms": 10343,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 4,
+          "source_type": "ISSUER",
+          "step": "official_ir_announcement",
+          "url": "https://ir.ventasreit.com/stock-info/dividend-history/default.aspx"
+        }
+      ],
+      "candidate_checks": [
+        {
+          "doc_id": "bf2f5ec207f37789",
+          "outcome": "rejected",
+          "reason": "publication_date_unresolved",
+          "sha256": "3acbc9d72b27e6c94fde0c9f85fa19cef8731dafcfc1bbd428272dd7dd902fe3",
+          "url": "https://ir.ventasreit.com/stock-info/dividend-history/default.aspx"
+        }
+      ],
+      "candidates": [],
+      "documents_available": 1,
+      "ir": {
+        "archive_pages": [
+          {
+            "sha256": "32507266f314b8846c4fd736914b47b1a5a8cdef85da5e99692c5bdbaa07c4a8",
+            "url": "https://ir.ventasreit.com/news/default.aspx"
+          }
+        ],
+        "archive_stop": "no_next_link",
+        "background_pages": [
+          {
+            "sha256": "3acbc9d72b27e6c94fde0c9f85fa19cef8731dafcfc1bbd428272dd7dd902fe3",
+            "url": "https://ir.ventasreit.com/stock-info/dividend-history/default.aspx"
+          }
+        ],
+        "budget_limited": false,
+        "candidate_links": 1,
+        "cdx_urls": [],
+        "complete": false,
+        "dated_articles": [],
+        "links_attempted": 1,
+        "ranked_links": 1,
+        "same_host_links": 1,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "examined"
+      },
+      "review_leads": [
+        {
+          "doc_id": "bf2f5ec207f37789",
+          "reason": "publication_date_unresolved",
+          "sha256": "3acbc9d72b27e6c94fde0c9f85fa19cef8731dafcfc1bbd428272dd7dd902fe3",
+          "url": "https://ir.ventasreit.com/stock-info/dividend-history/default.aspx"
+        }
+      ],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "740260",
+        "complete": false,
+        "filings": [],
+        "filings_attempted": 0,
+        "identity_sha256": "b2a96cd084fdfe9bb950d71f794e0c29a6e0360bdaf3c8f6525c47230593eeab",
+        "identity_source": "registered_cohort",
+        "matching_filings": 0,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2019-08-16",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 0,
+          "filing_indexes_read": 0,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "ticker": "VTR"
+    }
+  ],
+  "start": "2026-09-14"
+}

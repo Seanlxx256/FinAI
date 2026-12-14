@@ -1,0 +1,148 @@
+{
+  "candidate_queue_sha256": "616050031c96511417bf1bb09c9873eab024c292983c3265122e350479e264f1",
+  "case_build_elapsed_ms": {
+    "LOW": 129
+  },
+  "case_results_sha256": "f24765c4bd2b05d5a760969df7fc20b99b58c57a7b1e42062829dfaf01760873",
+  "protocol_sha256": "937129a5ae5620e760c42f6fc02f903562067412993d909d015fe36c9f03958d",
+  "research_sha256": "cb31e95735900a0d26ee5ccc446999b50b3dc93c9928ac7709174fd7b2d9d6bd",
+  "review_queue_sha256": "49f286ae4af8bbe8f514ecbf21f16b7ba46c282523972d4060acfe1eb744ed97",
+  "rows": [
+    {
+      "candidates": [
+        {
+          "accession": null,
+          "competing_components": [],
+          "discovery_context": {
+            "cached": false,
+            "called": true,
+            "document_sha256": "45f02a4cb8585d9d4375ba475ff6108aaa13528bbeeeaced5db201e3151f6640",
+            "field_rejections": {
+              "amount": [
+                "no_supported_amount_in_passage"
+              ]
+            },
+            "input_tokens": 838,
+            "kind": "current",
+            "model_id": "qwen4-max",
+            "output_tokens": 169,
+            "prompt_sha256": "80e977aaf4e4d80547feb275a0d9307a119d53b75d6d98edf938beac81b6c502",
+            "proposed_terms": {
+              "pay_date": {
+                "alignment": "model_field_quote",
+                "quote": "payable Nov. 4, 2026",
+                "span": [
+                  3185,
+                  3205
+                ],
+                "value": "2026-11-04"
+              },
+              "record_date": {
+                "alignment": "model_field_quote",
+                "quote": "shareholders of record as of Oct. 21, 2026",
+                "span": [
+                  3210,
+                  3252
+                ],
+                "value": "2026-10-21"
+              }
+            },
+            "quote": "The board of directors of Lowe's Companies, Inc. (NYSE: LOW) has declared a quarterly cash dividend of one dollar and 25 cents ( $1.25 ) per share, payable Nov. 4, 2026, to shareholders of record as of Oct. 21, 2026.",
+            "rejected_terms": [
+              "amount"
+            ],
+            "span": [
+              3037,
+              3253
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "ab2b2b54d95842a39b708ee0646abb8e"
+          },
+          "doc_id": "2acb5e0d8813048d",
+          "event_flags": [
+            "model_only_research_proposal"
+          ],
+          "event_type_hint": "cash_dividend",
+          "fetched_at": "2026-12-09T17:40:08+00:00",
+          "field_suggestions": [
+            {
+              "extractor": "publication_date_v2",
+              "field": "announcement_date",
+              "quote": "",
+              "span": [],
+              "value": "2026-08-28"
+            }
+          ],
+          "publication_date": "2026-08-28",
+          "sha256": "45f02a4cb8585d9d4375ba475ff6108aaa13528bbeeeaced5db201e3151f6640",
+          "source_type": "ISSUER",
+          "status": "needs_event_review",
+          "url": "https://corporate.lowes.com/newsroom/press-releases/lowes-companies-inc-declares-cash-dividend-08-28-26"
+        }
+      ],
+      "evidence_log_sha256": "939e3f6d5e9337d1513504bdd1f14532e8ec6bcf880a8bb27044b8ccaead8595",
+      "review_leads": [],
+      "ticker": "LOW"
+    }
+  ],
+  "source_access_sha256": "52f0e33b4c8e8ea2cce1b4c8548d39d6bff559973fe76a986dfa62c19fc441f9",
+  "summary": {
+    "attributed_release_leads": 0,
+    "batch_outcomes": {
+      "candidate_found": 1
+    },
+    "candidates": 1,
+    "case_states": {
+      "human_review_required": 1
+    },
+    "context_calls": 1,
+    "continuation": {
+      "waiting_sources": 1
+    },
+    "document_model_calls": 1,
+    "initial_candidates": 0,
+    "issuer_status": {
+      "examined": 1
+    },
+    "model_configuration": "ready",
+    "model_selected_actions": 2,
+    "navigation_and_read_actions": {
+      "navigate": 47,
+      "read": 10
+    },
+    "new_candidate_documents": 1,
+    "planner_calls": 2,
+    "planner_calls_cap": 3,
+    "real_model_calls": 4,
+    "research_actions": 57,
+    "research_policy": "agent",
+    "reserved_document_calls": 3,
+    "review_leads": 0,
+    "review_queue": {
+      "human_review": 3
+    },
+    "shared_model_usage": [
+      {
+        "calls": 4,
+        "state": "done",
+        "tokens": 4340
+      }
+    ],
+    "tickers": 1,
+    "tickers_with_candidates": 1,
+    "wall_seconds": 283.62,
+    "work_slice": {
+      "elapsed_ms": 1630,
+      "jobs_completed": {
+        "discovery": 1,
+        "document": 1,
+        "model": 1
+      },
+      "parse_cache": {
+        "hits": 0,
+        "misses": 1
+      },
+      "stop_reason": "idle"
+    }
+  }
+}

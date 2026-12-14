@@ -1,0 +1,151 @@
+{
+  "candidate_queue_sha256": "3794858ebd981a33f7dbbf266f8fda1e9b15014ac08f504b8542a588a3967586",
+  "case_build_elapsed_ms": {
+    "JNJ": 3204
+  },
+  "case_results_sha256": "608558366b52278e187616dfa8ee93a56480e41f65b0f5063723fccee8c21302",
+  "protocol_sha256": "d7e2e0e88a3fc640a4c61666b35bfbcd3a980a20d28650945b189623ff74c81f",
+  "research_sha256": "828bc51f6701726855a581c0679720d18792aac80079cbce2ef82a80222174e9",
+  "review_queue_sha256": "3573f726064a6fdbaa588d521ef24b3027827c96fe882c6009e0a5d13b4908d7",
+  "rows": [
+    {
+      "candidates": [
+        {
+          "accession": "0000200406-26-000076",
+          "competing_components": [],
+          "doc_id": "252156cb4020c706",
+          "event_flags": [],
+          "event_type_hint": "CASH_DISTRIBUTION",
+          "fetched_at": "2026-12-09T12:12:56+00:00",
+          "field_suggestions": [
+            {
+              "extractor": "amount_per_share_v1",
+              "field": "distribution_amount",
+              "quote": "Item 8.01 Other Events On April 14, 2026, Johnson & Johnson issued the attached press release (Exhibit 99.3) announcing that its Board of Directors declared a 3.1% increase in the quarterly dividend, from $1.30 per share to $1.34 per share, marking the 64th year of consecutive increases",
+              "span": [
+                3715,
+                3754
+              ],
+              "value": "1.34"
+            },
+            {
+              "extractor": "currency_symbol_derived_v1",
+              "field": "currency",
+              "quote": "Item 8.01 Other Events On April 14, 2026, Johnson & Johnson issued the attached press release (Exhibit 99.3) announcing that its Board of Directors declared a 3.1% increase in the quarterly dividend, from $1.30 per share to $1.34 per share, marking the 64th year of consecutive increases",
+              "span": [
+                3715,
+                3754
+              ],
+              "value": "USD"
+            },
+            {
+              "extractor": "pay_payable_v1",
+              "field": "pay_date",
+              "quote": "The next quarterly dividend is payable on June 9, 2026 to shareholders of record at the close of business on May 26, 2026",
+              "span": [
+                3963,
+                3986
+              ],
+              "value": "2026-06-09"
+            },
+            {
+              "extractor": "record_holders_v1",
+              "field": "record_date",
+              "quote": "The next quarterly dividend is payable on June 9, 2026 to shareholders of record at the close of business on May 26, 2026",
+              "span": [
+                3990,
+                4053
+              ],
+              "value": "2026-05-26"
+            },
+            {
+              "extractor": "ex_explicit_v1",
+              "field": "ex_date",
+              "quote": "The ex-dividend date is May 26, 2026",
+              "span": [
+                4059,
+                4091
+              ],
+              "value": "2026-05-26"
+            },
+            {
+              "extractor": "publication_date_v1",
+              "field": "announcement_date",
+              "quote": "",
+              "span": [],
+              "value": "2026-04-14"
+            }
+          ],
+          "publication_date": "2026-04-14",
+          "sha256": "047500a1a91aa39fb974e5e052fb5a141c8ecc4c231c4320f93c8bc8c8e01caa",
+          "source_type": "REGULATOR",
+          "status": "needs_event_review",
+          "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000076/jnj-20260414.htm"
+        }
+      ],
+      "evidence_log_sha256": "aff7255c5b120a997e010255d9331288d05edb427dc3254a6093e69ae4d50fcd",
+      "review_leads": [],
+      "ticker": "JNJ"
+    }
+  ],
+  "source_access_sha256": "d72f5454de36944b779f9fdd29cdffde67c1347e811bae423373e41457a14113",
+  "summary": {
+    "attributed_release_leads": 0,
+    "batch_outcomes": {
+      "candidate_found": 1
+    },
+    "candidates": 1,
+    "case_states": {
+      "human_review_required": 1
+    },
+    "context_calls": 1,
+    "continuation": {
+      "waiting_sources": 1
+    },
+    "document_model_calls": 1,
+    "initial_candidates": 0,
+    "issuer_status": {
+      "examined": 1
+    },
+    "model_configuration": "ready",
+    "model_selected_actions": 0,
+    "navigation_and_read_actions": {
+      "navigate": 4,
+      "read": 1
+    },
+    "new_candidate_documents": 1,
+    "planner_calls": 0,
+    "planner_calls_cap": 2,
+    "real_model_calls": 2,
+    "research_actions": 5,
+    "research_policy": "agent",
+    "reserved_document_calls": 2,
+    "review_leads": 0,
+    "review_queue": {
+      "human_review": 3
+    },
+    "shared_model_usage": [
+      {
+        "calls": 2,
+        "state": "done",
+        "tokens": 1308
+      }
+    ],
+    "tickers": 1,
+    "tickers_with_candidates": 1,
+    "wall_seconds": 105.89,
+    "work_slice": {
+      "elapsed_ms": 2131,
+      "jobs_completed": {
+        "discovery": 1,
+        "document": 1,
+        "model": 1
+      },
+      "parse_cache": {
+        "hits": 0,
+        "misses": 1
+      },
+      "stop_reason": "idle"
+    }
+  }
+}

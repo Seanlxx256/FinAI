@@ -1,0 +1,1228 @@
+{
+  "audit": {
+    "entries": [
+      {
+        "action": "batch_initialized",
+        "actor": "rule",
+        "at": "2026-12-11T03:46:06.946886+00:00",
+        "config_sha256": "777d07135759474bb4cfd72bb7f9ee6d1a65f1330e7be3edb448dd9652567f25",
+        "entry_hash": "2e7b5dd5ea698b39448768757307b10b56c20563cdc30fd6270845b0b8646c9a",
+        "manifest_seed_count": 1,
+        "network_allowed": true,
+        "previous_hash": "",
+        "real_model_allowed": true,
+        "seeds_sha256": "3633a9c1980d7ee1cd7c50f988b37ab70aa258e133552110ed1d49e7822485e7",
+        "seq": 1,
+        "universe": [
+          "BMY"
+        ],
+        "versions": [
+          "us-batch-6",
+          "content-parse-3",
+          "chunk-select-3",
+          "ai-reference-prompt-7",
+          "ai-reference-1"
+        ]
+      },
+      {
+        "action": "slice_started",
+        "actor": "scheduler",
+        "at": "2026-12-11T03:46:06.961465+00:00",
+        "entry_hash": "d3487f3d372bc45bf65d1d3432e26d91c364b4c63ddc9427d4b79b96dcfc69b7",
+        "max_jobs": 13,
+        "max_model_calls": 6,
+        "max_model_tokens": 40000,
+        "max_seconds": 300,
+        "previous_hash": "2e7b5dd5ea698b39448768757307b10b56c20563cdc30fd6270845b0b8646c9a",
+        "retry_snapshots": false,
+        "seq": 2
+      },
+      {
+        "action": "discovery_recorded",
+        "actor": "rule",
+        "at": "2026-12-11T03:46:06.971025+00:00",
+        "attempts": [
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "5c63d7e975119c46",
+              "fetched_at": "2026-12-11T03:42:48+00:00",
+              "published": null,
+              "sha256": "c61d1b999012cc958eb29c9b531e4fa1424269459f87cf1d5fcef221fe108787"
+            },
+            "elapsed_ms": 2493,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 1,
+            "source_type": "REGULATOR",
+            "step": "sec_submissions",
+            "url": "https://data.sec.gov/submissions/CIK0000014272.json"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "d05db9821bde38af",
+              "fetched_at": "2026-12-11T03:42:51+00:00",
+              "published": null,
+              "sha256": "5c6bc0f6b2e10f9d95f3821aaa34eccb209e4663a745ddb017366231175ed228"
+            },
+            "elapsed_ms": 3289,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 2,
+            "source_type": "ISSUER",
+            "step": "official_ir_home",
+            "url": "https://news.bms.com/news/default.aspx"
+          },
+          {
+            "detail": "http 301 same-origin location https://news.bms.com/news/default.aspx",
+            "document": {},
+            "elapsed_ms": 8767,
+            "from_cache": false,
+            "http_status": 301,
+            "outcome": "HTTP_ERROR",
+            "route_version": "independent-us-discovery",
+            "seq": 3,
+            "source_type": "ISSUER",
+            "step": "official_ir_root",
+            "url": "https://news.bms.com/"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (http_301)",
+            "document": {},
+            "elapsed_ms": 1887,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 4,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://bms.com/"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (http_302)",
+            "document": {},
+            "elapsed_ms": 909,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 5,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://bristol.com/"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (tls_SSLCertVerificationError)",
+            "document": {},
+            "elapsed_ms": 773,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 6,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://bristolmyers.com/"
+          },
+          {
+            "detail": "http 301",
+            "document": {},
+            "elapsed_ms": 1815,
+            "from_cache": false,
+            "http_status": 301,
+            "outcome": "HTTP_ERROR",
+            "route_version": "independent-us-discovery",
+            "seq": 7,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://investor.bms.com/"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (tls_SSLEOFError)",
+            "document": {},
+            "elapsed_ms": 4390,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 8,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://investor.bristol.com/"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (tls_SSLEOFError)",
+            "document": {},
+            "elapsed_ms": 4793,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 9,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://investor.bristolmyers.com/"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (tls_SSLEOFError)",
+            "document": {},
+            "elapsed_ms": 4760,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 10,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://ir.bms.com/"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (tls_SSLEOFError)",
+            "document": {},
+            "elapsed_ms": 4894,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 11,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://ir.bristol.com/"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (tls_SSLEOFError)",
+            "document": {},
+            "elapsed_ms": 5302,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 12,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://ir.bristolmyers.com/"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "76b9f35928c04fb3",
+              "fetched_at": "2026-12-11T03:43:38+00:00",
+              "published": null,
+              "sha256": "ba02bcbc8ef18b7ec531bf15e86099b81f4319616ae3a0e71107957d567cb761"
+            },
+            "elapsed_ms": 2852,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 13,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://www.bms.com/"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "binary_unhandled",
+              "doc_id": "34cff90b3a1fcdf8",
+              "fetched_at": "2026-12-11T03:43:41+00:00",
+              "published": null,
+              "sha256": "4b440454657953420aab15954dbdf33645a1b9b545944ae94c487124c05eb06d"
+            },
+            "elapsed_ms": 2069,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 14,
+            "source_type": "ISSUER",
+            "step": "research_read_release",
+            "url": "https://www.bms.com/assets/bms/us/en-us/pdf/investor-info/doc_financials/quarterly_reports/2026/BMY-Q3-2026-Earnings-Press-Release-0039.pdf"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (http_302)",
+            "document": {},
+            "elapsed_ms": 1213,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 15,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://www.bristol.com/"
+          },
+          {
+            "detail": "robots.txt unreachable; not assuming permission (tls_SSLCertVerificationError)",
+            "document": {},
+            "elapsed_ms": 1121,
+            "from_cache": false,
+            "http_status": null,
+            "outcome": "ROBOTS_DISALLOWED",
+            "route_version": "independent-us-discovery",
+            "seq": 16,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://www.bristolmyers.com/"
+          },
+          {
+            "detail": "not found",
+            "document": {},
+            "elapsed_ms": 2781,
+            "from_cache": false,
+            "http_status": 404,
+            "outcome": "NOT_FOUND",
+            "route_version": "independent-us-discovery",
+            "seq": 17,
+            "source_type": "ISSUER",
+            "step": "research_search_archive",
+            "url": "https://bristol.mediaroom.com/index.php?s=2429"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "5794992d00409efe",
+              "fetched_at": "2026-12-11T03:44:45+00:00",
+              "published": "2026-09-16",
+              "sha256": "2ed3d1ac064c554f6ac114ac831df842f2916d25ce178a5afde4996a03f16c3f"
+            },
+            "elapsed_ms": 1443,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 18,
+            "source_type": "ISSUER",
+            "step": "research_read_release",
+            "url": "https://news.bms.com/news/corporate-financial/2026/Bristol-Myers-Squibb-Announces-Dividend-b1c83a522/default.aspx"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "232cfe4a4b354904",
+              "fetched_at": "2026-12-11T03:44:55+00:00",
+              "published": "2026-03-02",
+              "sha256": "0d1436c586045e3a1e39539998be66c4de0d62714e0d01b73cdc3dbe6d644844"
+            },
+            "elapsed_ms": 9709,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 19,
+            "source_type": "ISSUER",
+            "step": "research_read_release",
+            "url": "https://news.bms.com/news/corporate-financial/2026/Bristol-Myers-Squibb-Announces-Dividend/default.aspx"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "410eecd31dd7b304",
+              "fetched_at": "2026-12-11T03:45:05+00:00",
+              "published": "2025-12-10",
+              "sha256": "974d7e7ac8553564172e79ffb40add6571e2da93428d2241127a7e5226362430"
+            },
+            "elapsed_ms": 10364,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 20,
+            "source_type": "ISSUER",
+            "step": "research_read_release",
+            "url": "https://news.bms.com/news/corporate-financial/2025/Bristol-Myers-Squibb-Announces-Dividend-Increase/default.aspx"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "3ef8cdc864a53e7d",
+              "fetched_at": "2026-12-11T03:45:16+00:00",
+              "published": "2025-09-17",
+              "sha256": "1e258d84e1e8fc98a3ec33b287b33b001b1f7ebd2c903e9d261c6e8e795feb01"
+            },
+            "elapsed_ms": 10154,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 21,
+            "source_type": "ISSUER",
+            "step": "research_read_release",
+            "url": "https://news.bms.com/news/corporate-financial/2025/Bristol-Myers-Squibb-Announces-Dividend-d2f7061a4/default.aspx"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "d0306dda20982c99",
+              "fetched_at": "2026-12-11T03:45:27+00:00",
+              "published": "2025-06-17",
+              "sha256": "6012bc256e49a53c41585d758af9770696b645fb8e5fb94ed7ae93436617d6a7"
+            },
+            "elapsed_ms": 11011,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 22,
+            "source_type": "ISSUER",
+            "step": "research_read_release",
+            "url": "https://news.bms.com/news/details/2025/Bristol-Myers-Squibb-Announces-Dividend-54d68b0a2/default.aspx"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "cc54d1b7bc200db8",
+              "fetched_at": "2026-12-11T03:45:35+00:00",
+              "published": null,
+              "sha256": "28f55d9cb86669f2ea08bae9baf746d0b929faea229e18fefd03adff96eaf1e5"
+            },
+            "elapsed_ms": 7873,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 23,
+            "source_type": "ISSUER",
+            "step": "research_read_release",
+            "url": "https://news.bms.com/news/news-details/2019/Bristol-Myers-Squibb-Company-Prices-19-Billion-of-Senior-Unsecured-Notes/default.aspx"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "619eb2acd66c4fc5",
+              "fetched_at": "2026-12-11T03:45:45+00:00",
+              "published": "2024-02-02",
+              "sha256": "3af5c27a02cf6dc549313a1411aaa698343d64bc6233942c3ab5225ec90478f1"
+            },
+            "elapsed_ms": 10360,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 24,
+            "source_type": "ISSUER",
+            "step": "research_read_release",
+            "url": "https://news.bms.com/news/details/2024/Bristol-Myers-Squibb-Reports-Fourth-Quarter-and-Full-Year-Financial-Results-for-2023/default.aspx"
+          },
+          {
+            "detail": "",
+            "document": {
+              "accession": "",
+              "content_quality": "ok",
+              "doc_id": "93af9c7cc61427a8",
+              "fetched_at": "2026-12-11T03:46:06+00:00",
+              "published": "2020-05-07",
+              "sha256": "f5b01d1bb0cd03f3d9c2412845b7d8ab72d8725762406e8144b8872c9ac98aa6"
+            },
+            "elapsed_ms": 17951,
+            "from_cache": false,
+            "http_status": 200,
+            "outcome": "OK",
+            "route_version": "independent-us-discovery",
+            "seq": 25,
+            "source_type": "ISSUER",
+            "step": "research_read_release",
+            "url": "https://news.bms.com/news/details/2020/Bristol-Myers-Squibb-Reports-Strong-First-Quarter-2020-Financial-Results/default.aspx"
+          }
+        ],
+        "candidate_links": [
+          {
+            "digest": "2ed3d1ac064c554f6ac114ac831df842f2916d25ce178a5afde4996a03f16c3f",
+            "new_occurrence": true,
+            "url": "https://news.bms.com/news/corporate-financial/2026/Bristol-Myers-Squibb-Announces-Dividend-b1c83a522/default.aspx"
+          }
+        ],
+        "entry_hash": "eed8468fa8748d5f06b2085db9475921ad4e2355cde830d4100589f4c782e5b6",
+        "previous_hash": "d3487f3d372bc45bf65d1d3432e26d91c364b4c63ddc9427d4b79b96dcfc69b7",
+        "rejected": [],
+        "seq": 3,
+        "summary": {
+          "attempt_counts": {
+            "HTTP_ERROR": 2,
+            "NOT_FOUND": 1,
+            "OK": 12,
+            "ROBOTS_DISALLOWED": 10
+          },
+          "candidate_checks": [],
+          "candidate_links": 1,
+          "coverage_gaps": [
+            "unresolved_discovery_leads",
+            "source_attempt_incomplete"
+          ],
+          "discovery_outcome": "candidate_found",
+          "documents_available": 0,
+          "ir": {
+            "archive_pages": [
+              {
+                "sha256": "5c6bc0f6b2e10f9d95f3821aaa34eccb209e4663a745ddb017366231175ed228",
+                "url": "https://news.bms.com/news/default.aspx"
+              }
+            ],
+            "archive_stop": "no_next_link",
+            "budget_limited": false,
+            "candidate_links": 0,
+            "cdx_urls": [],
+            "complete": false,
+            "dated_articles": [],
+            "links_attempted": 0,
+            "ranked_links": 1,
+            "same_host_links": 0,
+            "scope": "configured issuer archive and same-host articles",
+            "status": "examined",
+            "unresolved_navigation": true,
+            "zero_links_reason": "no_eligible_same_host_links"
+          },
+          "origin": "manifest",
+          "rejected_links": 0,
+          "research_agent": {
+            "actions": 39,
+            "actions_by_type": {
+              "navigate": 28,
+              "read": 11
+            },
+            "added_candidates": 1,
+            "audit_head": "2ee38f0f0656740f1cb3f3e9921f8571dcc9ea75b67a4ac20bfe33272f174fea",
+            "authority": "research_only",
+            "case_id": "c21d30778a2fae3e262b43c4bbed4b68d7550eadaae97325f0aee4d51b649b4c",
+            "continuation": {
+              "blocked_hosts": [
+                "bms.com",
+                "bristol.com",
+                "bristolmyers.com",
+                "investor.bristol.com",
+                "investor.bristolmyers.com",
+                "ir.bms.com",
+                "ir.bristol.com",
+                "ir.bristolmyers.com",
+                "www.bristol.com",
+                "www.bristolmyers.com"
+              ],
+              "frontier": [
+                {
+                  "id": "b630cd6beb8228b3",
+                  "kind_hint": null,
+                  "label": "Read Nasdaq publisher directory",
+                  "origin": "registered publisher archive",
+                  "published": null,
+                  "rank": 64,
+                  "tool": "search_publisher_archive",
+                  "url": "https://www.nasdaq.com/market-activity/stocks/bmy/press-releases"
+                },
+                {
+                  "id": "104825cd82410a18",
+                  "kind_hint": null,
+                  "label": "",
+                  "origin": "2cbc681023644c069d94f9ce57479515",
+                  "published": null,
+                  "rank": 63,
+                  "search_rank": 15,
+                  "tool": "search_archive",
+                  "url": "https://news.bms.com/news/corporate-financial/2026/Bristol-Myers-Squibb-to-Report-Results-for-Third-Quarter-2026-on-October-29-2026/default.aspx"
+                },
+                {
+                  "id": "af58214a178e7b9d",
+                  "kind_hint": null,
+                  "label": "",
+                  "origin": "2cbc681023644c069d94f9ce57479515",
+                  "published": null,
+                  "rank": 59,
+                  "search_rank": 24,
+                  "tool": "search_archive",
+                  "url": "https://news.bms.com/news/news-releases-category/default.aspx?cat="
+                },
+                {
+                  "id": "c810df4ae7cc1874",
+                  "kind_hint": null,
+                  "label": "",
+                  "origin": "2cbc681023644c069d94f9ce57479515",
+                  "published": null,
+                  "rank": 59,
+                  "search_rank": 51,
+                  "tool": "search_archive",
+                  "url": "https://news.bms.com/news/details/2023/Bristol-Myers-Squibb-Adds-Premier-Radiopharmaceutical-Platform-with-Acquisition-of-RayzeBio/default.aspx"
+                },
+                {
+                  "id": "fada8668836c0f12",
+                  "kind_hint": null,
+                  "label": "",
+                  "origin": "2cbc681023644c069d94f9ce57479515",
+                  "published": null,
+                  "rank": 59,
+                  "search_rank": 52,
+                  "tool": "search_archive",
+                  "url": "https://news.bms.com/news/details/2024/Bristol-Myers-Squibb-Completes-Acquisition-of-Karuna-Therapeutics-Strengthening-Neuroscience-Portfolio/default.aspx"
+                },
+                {
+                  "id": "9247ce6eafd60a78",
+                  "kind_hint": null,
+                  "label": "Find publisher sitemap",
+                  "origin": "standard publisher index",
+                  "published": null,
+                  "rank": 46,
+                  "tool": "search_sitemap",
+                  "url": "https://news.bms.com/sitemap.xml"
+                }
+              ],
+              "state": "ready"
+            },
+            "coverage_complete": false,
+            "initial_candidates": 0,
+            "model_selections": 0,
+            "planner_calls": 0,
+            "planner_reported_tokens": {},
+            "remaining_evidence_need": {
+              "action": "find_corroborating_official_terms",
+              "component": "regular",
+              "component_unresolved": false,
+              "document": "2ed3d1ac064c554f6ac114ac831df842f2916d25ce178a5afde4996a03f16c3f",
+              "event_key": "dc5ce36ed0c1b15fb078aa3ed0b7f52de68a7bd5c3d4a99015801ca957fe94ed",
+              "fields": {
+                "amount": "0.63",
+                "pay_date": "2026-11-02",
+                "record_date": "2026-10-02"
+              },
+              "missing": [
+                "currency"
+              ],
+              "published": "2026-09-16"
+            },
+            "rounds": 2,
+            "stop": "action_budget"
+          },
+          "research_exclusions": [
+            {
+              "doc_id": "232cfe4a4b354904",
+              "reason": "outside_disclosure_window",
+              "sha256": "0d1436c586045e3a1e39539998be66c4de0d62714e0d01b73cdc3dbe6d644844",
+              "url": "https://news.bms.com/news/corporate-financial/2026/Bristol-Myers-Squibb-Announces-Dividend/default.aspx"
+            },
+            {
+              "doc_id": "410eecd31dd7b304",
+              "reason": "outside_disclosure_window",
+              "sha256": "974d7e7ac8553564172e79ffb40add6571e2da93428d2241127a7e5226362430",
+              "url": "https://news.bms.com/news/corporate-financial/2025/Bristol-Myers-Squibb-Announces-Dividend-Increase/default.aspx"
+            },
+            {
+              "doc_id": "3ef8cdc864a53e7d",
+              "reason": "outside_disclosure_window",
+              "sha256": "1e258d84e1e8fc98a3ec33b287b33b001b1f7ebd2c903e9d261c6e8e795feb01",
+              "url": "https://news.bms.com/news/corporate-financial/2025/Bristol-Myers-Squibb-Announces-Dividend-d2f7061a4/default.aspx"
+            },
+            {
+              "doc_id": "d0306dda20982c99",
+              "reason": "outside_disclosure_window",
+              "sha256": "6012bc256e49a53c41585d758af9770696b645fb8e5fb94ed7ae93436617d6a7",
+              "url": "https://news.bms.com/news/details/2025/Bristol-Myers-Squibb-Announces-Dividend-54d68b0a2/default.aspx"
+            },
+            {
+              "doc_id": "619eb2acd66c4fc5",
+              "reason": "outside_disclosure_window",
+              "sha256": "3af5c27a02cf6dc549313a1411aaa698343d64bc6233942c3ab5225ec90478f1",
+              "url": "https://news.bms.com/news/details/2024/Bristol-Myers-Squibb-Reports-Fourth-Quarter-and-Full-Year-Financial-Results-for-2023/default.aspx"
+            },
+            {
+              "doc_id": "93af9c7cc61427a8",
+              "reason": "outside_disclosure_window",
+              "sha256": "f5b01d1bb0cd03f3d9c2412845b7d8ab72d8725762406e8144b8872c9ac98aa6",
+              "url": "https://news.bms.com/news/details/2020/Bristol-Myers-Squibb-Reports-Strong-First-Quarter-2020-Financial-Results/default.aspx"
+            }
+          ],
+          "review_leads": [],
+          "sec": {
+            "archive_page_gaps": [],
+            "archive_page_limit_reached": false,
+            "archive_pages_selected": 0,
+            "budget_limited": false,
+            "cik": "14272",
+            "complete": false,
+            "filings": [],
+            "filings_attempted": 0,
+            "identity_sha256": "c61d1b999012cc958eb29c9b531e4fa1424269459f87cf1d5fcef221fe108787",
+            "identity_source": "registered_cohort",
+            "matching_filings": 0,
+            "max_documents_per_filing": 2,
+            "older_index_not_examined": true,
+            "recent_list_oldest": "2019-04-02",
+            "retrieval": {
+              "document_access_failures": {},
+              "documents_read": 0,
+              "filing_indexes_read": 0,
+              "filing_indexes_unavailable": 0,
+              "unselected_filings": 0
+            },
+            "scope": "EDGAR recent current reports and selected exhibits",
+            "start_precedes_recent": false,
+            "status": "examined"
+          },
+          "source_confirmation": {
+            "checks": [],
+            "unresolved_leads": [
+              {
+                "label": "",
+                "search_rank": 2,
+                "url": "https://www.dividendmax.com/united-states/nyse/pharmaceuticals-and-biotechnology/bristol-myers-squibb-co/dividends"
+              },
+              {
+                "label": "",
+                "search_rank": 4,
+                "url": "https://finance.yahoo.com/markets/stocks/articles/bristol-myers-squibb-announces-dividend-211600924.html"
+              },
+              {
+                "label": "Investor FAQ or dividend history",
+                "search_rank": 5,
+                "url": "https://www.zacks.com/stock/research/BMY/dividend-history"
+              },
+              {
+                "label": "",
+                "search_rank": 6,
+                "url": "https://investors.bms.com/iframes/press-releases/press-release-details/2026/Bristol-Myers-Squibb-Announces-Dividend-Increase/default.aspx"
+              },
+              {
+                "label": "",
+                "search_rank": 18,
+                "url": "https://www.stocktitan.net/news/BMY/bristol-myers-squibb-announces-dividend-2ggf5pzso604.html"
+              },
+              {
+                "label": "",
+                "search_rank": 20,
+                "url": "https://www.morningstar.com/news/business-wire/20261208748462/bristol-myers-squibb-announces-dividend-increase"
+              },
+              {
+                "label": "",
+                "search_rank": 21,
+                "url": "https://www.tikr.com/blog/a-70-year-old-with-500000-in-extra-space-storage-spire-and-bristol-myers-squibb-collects-1689-a-month-in-dividends-how-safe-is-each-check"
+              },
+              {
+                "label": "",
+                "search_rank": 32,
+                "url": "https://www.biospace.com/press-releases/bristol-myers-squibb-announces-dividend-increase-december-8-2026"
+              },
+              {
+                "label": "",
+                "search_rank": 35,
+                "url": "https://finance.yahoo.com/markets/stocks/articles/bristol-myers-squibb-announces-dividend-105900968.html"
+              },
+              {
+                "label": "",
+                "search_rank": 36,
+                "url": "https://www.moomoo.com/news/post/1007043933/bristol-myers-squibb-to-go-ex-dividend-on-december-31st"
+              },
+              {
+                "label": "",
+                "search_rank": 38,
+                "url": "https://simplywall.st/stocks/us/pharmaceuticals-biotech/nyse-bmy/bristol-myers-squibb/dividend"
+              },
+              {
+                "label": "",
+                "search_rank": 39,
+                "url": "https://www.generationsbancorpny.com/news/generations-bancorp-ny-inc-announces-updated-expected-price-per-share-and-record-date-and-payment-date/"
+              }
+            ]
+          },
+          "ticker": "BMY"
+        },
+        "ticker": "BMY"
+      },
+      {
+        "action": "document_recorded",
+        "actor": "rule",
+        "at": "2026-12-11T03:46:07.011662+00:00",
+        "decision": "rule_only",
+        "digest": "2ed3d1ac064c554f6ac114ac831df842f2916d25ce178a5afde4996a03f16c3f",
+        "entry_hash": "d5c9c488f9e56fbbbf8eafad0e0e75338e07d7a947185fcf9aa3842ceb47bf10",
+        "model_enqueued": false,
+        "previous_hash": "eed8468fa8748d5f06b2085db9475921ad4e2355cde830d4100589f4c782e5b6",
+        "result_sha256": "13d9a5332cc3eab086a10a81a031c5320df093468fdefadee9c423cbe53c3dd9",
+        "seq": 4,
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "2ed3d1ac064c554f6ac114ac831df842f2916d25ce178a5afde4996a03f16c3f",
+            "outcome": "selected",
+            "url": "https://news.bms.com/news/corporate-financial/2026/Bristol-Myers-Squibb-Announces-Dividend-b1c83a522/default.aspx"
+          }
+        ]
+      },
+      {
+        "action": "slice_stopped",
+        "actor": "scheduler",
+        "at": "2026-12-11T03:46:07.016460+00:00",
+        "elapsed_ms": 62,
+        "entry_hash": "41cbd868fbf7e32c15707e0d203c65fd1ecf1ebb310db2a3ba87d7910a73e322",
+        "jobs_completed": {
+          "discovery": 1,
+          "document": 1
+        },
+        "parse_cache": {
+          "hits": 0,
+          "misses": 1
+        },
+        "previous_hash": "d5c9c488f9e56fbbbf8eafad0e0e75338e07d7a947185fcf9aa3842ceb47bf10",
+        "seq": 5,
+        "stop_reason": "idle"
+      }
+    ],
+    "head": "41cbd868fbf7e32c15707e0d203c65fd1ecf1ebb310db2a3ba87d7910a73e322",
+    "status": "verified"
+  },
+  "config": {
+    "caches": [
+      "E:\\work\\_UBS\\combined-ca\\runs\\optimize-20261210T0100\\iter-10-qwen35-paid\\ann-bmy-2026-09-16\\snapshots"
+    ],
+    "discovery_limits": {
+      "max_archive_pages": 4,
+      "max_docs": 3,
+      "max_filings": 10,
+      "max_ir_links": 5,
+      "max_ir_pages": 3
+    },
+    "end": "2026-09-16",
+    "implementation_sha256": "3d15ec79799b2203965fdeef96768cfe31e01488d70f70278049a39765b75e3e",
+    "live_model_id": "qwen3.5-35b-a3b",
+    "registry": {
+      "BMY": {
+        "ir_home": "https://news.bms.com/news/default.aspx"
+      }
+    },
+    "simulate_model": false,
+    "start": "2026-09-16",
+    "versions": [
+      "us-batch-6",
+      "content-parse-3",
+      "chunk-select-3",
+      "ai-reference-prompt-7",
+      "ai-reference-1"
+    ]
+  },
+  "coverage": [
+    {
+      "attempt_counts": {
+        "HTTP_ERROR": 2,
+        "NOT_FOUND": 1,
+        "OK": 12,
+        "ROBOTS_DISALLOWED": 10
+      },
+      "candidate_checks": [],
+      "candidate_links": 1,
+      "coverage_gaps": [
+        "unresolved_discovery_leads",
+        "source_attempt_incomplete"
+      ],
+      "discovery_outcome": "candidate_found",
+      "documents_available": 0,
+      "elapsed_ms": 0,
+      "ir": {
+        "archive_pages": [
+          {
+            "sha256": "5c6bc0f6b2e10f9d95f3821aaa34eccb209e4663a745ddb017366231175ed228",
+            "url": "https://news.bms.com/news/default.aspx"
+          }
+        ],
+        "archive_stop": "no_next_link",
+        "budget_limited": false,
+        "candidate_links": 0,
+        "cdx_urls": [],
+        "complete": false,
+        "dated_articles": [],
+        "links_attempted": 0,
+        "ranked_links": 1,
+        "same_host_links": 0,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "examined",
+        "unresolved_navigation": true,
+        "zero_links_reason": "no_eligible_same_host_links"
+      },
+      "origin": "manifest",
+      "rejected_links": 0,
+      "research_agent": {
+        "actions": 39,
+        "actions_by_type": {
+          "navigate": 28,
+          "read": 11
+        },
+        "added_candidates": 1,
+        "audit_head": "2ee38f0f0656740f1cb3f3e9921f8571dcc9ea75b67a4ac20bfe33272f174fea",
+        "authority": "research_only",
+        "case_id": "c21d30778a2fae3e262b43c4bbed4b68d7550eadaae97325f0aee4d51b649b4c",
+        "continuation": {
+          "blocked_hosts": [
+            "bms.com",
+            "bristol.com",
+            "bristolmyers.com",
+            "investor.bristol.com",
+            "investor.bristolmyers.com",
+            "ir.bms.com",
+            "ir.bristol.com",
+            "ir.bristolmyers.com",
+            "www.bristol.com",
+            "www.bristolmyers.com"
+          ],
+          "frontier": [
+            {
+              "id": "b630cd6beb8228b3",
+              "kind_hint": null,
+              "label": "Read Nasdaq publisher directory",
+              "origin": "registered publisher archive",
+              "published": null,
+              "rank": 64,
+              "tool": "search_publisher_archive",
+              "url": "https://www.nasdaq.com/market-activity/stocks/bmy/press-releases"
+            },
+            {
+              "id": "104825cd82410a18",
+              "kind_hint": null,
+              "label": "",
+              "origin": "2cbc681023644c069d94f9ce57479515",
+              "published": null,
+              "rank": 63,
+              "search_rank": 15,
+              "tool": "search_archive",
+              "url": "https://news.bms.com/news/corporate-financial/2026/Bristol-Myers-Squibb-to-Report-Results-for-Third-Quarter-2026-on-October-29-2026/default.aspx"
+            },
+            {
+              "id": "af58214a178e7b9d",
+              "kind_hint": null,
+              "label": "",
+              "origin": "2cbc681023644c069d94f9ce57479515",
+              "published": null,
+              "rank": 59,
+              "search_rank": 24,
+              "tool": "search_archive",
+              "url": "https://news.bms.com/news/news-releases-category/default.aspx?cat="
+            },
+            {
+              "id": "c810df4ae7cc1874",
+              "kind_hint": null,
+              "label": "",
+              "origin": "2cbc681023644c069d94f9ce57479515",
+              "published": null,
+              "rank": 59,
+              "search_rank": 51,
+              "tool": "search_archive",
+              "url": "https://news.bms.com/news/details/2023/Bristol-Myers-Squibb-Adds-Premier-Radiopharmaceutical-Platform-with-Acquisition-of-RayzeBio/default.aspx"
+            },
+            {
+              "id": "fada8668836c0f12",
+              "kind_hint": null,
+              "label": "",
+              "origin": "2cbc681023644c069d94f9ce57479515",
+              "published": null,
+              "rank": 59,
+              "search_rank": 52,
+              "tool": "search_archive",
+              "url": "https://news.bms.com/news/details/2024/Bristol-Myers-Squibb-Completes-Acquisition-of-Karuna-Therapeutics-Strengthening-Neuroscience-Portfolio/default.aspx"
+            },
+            {
+              "id": "9247ce6eafd60a78",
+              "kind_hint": null,
+              "label": "Find publisher sitemap",
+              "origin": "standard publisher index",
+              "published": null,
+              "rank": 46,
+              "tool": "search_sitemap",
+              "url": "https://news.bms.com/sitemap.xml"
+            }
+          ],
+          "state": "ready"
+        },
+        "coverage_complete": false,
+        "initial_candidates": 0,
+        "model_selections": 0,
+        "planner_calls": 0,
+        "planner_reported_tokens": {},
+        "remaining_evidence_need": {
+          "action": "find_corroborating_official_terms",
+          "component": "regular",
+          "component_unresolved": false,
+          "document": "2ed3d1ac064c554f6ac114ac831df842f2916d25ce178a5afde4996a03f16c3f",
+          "event_key": "dc5ce36ed0c1b15fb078aa3ed0b7f52de68a7bd5c3d4a99015801ca957fe94ed",
+          "fields": {
+            "amount": "0.63",
+            "pay_date": "2026-11-02",
+            "record_date": "2026-10-02"
+          },
+          "missing": [
+            "currency"
+          ],
+          "published": "2026-09-16"
+        },
+        "rounds": 2,
+        "stop": "action_budget"
+      },
+      "research_exclusions": [
+        {
+          "doc_id": "232cfe4a4b354904",
+          "reason": "outside_disclosure_window",
+          "sha256": "0d1436c586045e3a1e39539998be66c4de0d62714e0d01b73cdc3dbe6d644844",
+          "url": "https://news.bms.com/news/corporate-financial/2026/Bristol-Myers-Squibb-Announces-Dividend/default.aspx"
+        },
+        {
+          "doc_id": "410eecd31dd7b304",
+          "reason": "outside_disclosure_window",
+          "sha256": "974d7e7ac8553564172e79ffb40add6571e2da93428d2241127a7e5226362430",
+          "url": "https://news.bms.com/news/corporate-financial/2025/Bristol-Myers-Squibb-Announces-Dividend-Increase/default.aspx"
+        },
+        {
+          "doc_id": "3ef8cdc864a53e7d",
+          "reason": "outside_disclosure_window",
+          "sha256": "1e258d84e1e8fc98a3ec33b287b33b001b1f7ebd2c903e9d261c6e8e795feb01",
+          "url": "https://news.bms.com/news/corporate-financial/2025/Bristol-Myers-Squibb-Announces-Dividend-d2f7061a4/default.aspx"
+        },
+        {
+          "doc_id": "d0306dda20982c99",
+          "reason": "outside_disclosure_window",
+          "sha256": "6012bc256e49a53c41585d758af9770696b645fb8e5fb94ed7ae93436617d6a7",
+          "url": "https://news.bms.com/news/details/2025/Bristol-Myers-Squibb-Announces-Dividend-54d68b0a2/default.aspx"
+        },
+        {
+          "doc_id": "619eb2acd66c4fc5",
+          "reason": "outside_disclosure_window",
+          "sha256": "3af5c27a02cf6dc549313a1411aaa698343d64bc6233942c3ab5225ec90478f1",
+          "url": "https://news.bms.com/news/details/2024/Bristol-Myers-Squibb-Reports-Fourth-Quarter-and-Full-Year-Financial-Results-for-2023/default.aspx"
+        },
+        {
+          "doc_id": "93af9c7cc61427a8",
+          "reason": "outside_disclosure_window",
+          "sha256": "f5b01d1bb0cd03f3d9c2412845b7d8ab72d8725762406e8144b8872c9ac98aa6",
+          "url": "https://news.bms.com/news/details/2020/Bristol-Myers-Squibb-Reports-Strong-First-Quarter-2020-Financial-Results/default.aspx"
+        }
+      ],
+      "review_leads": [],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "14272",
+        "complete": false,
+        "filings": [],
+        "filings_attempted": 0,
+        "identity_sha256": "c61d1b999012cc958eb29c9b531e4fa1424269459f87cf1d5fcef221fe108787",
+        "identity_source": "registered_cohort",
+        "matching_filings": 0,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2019-04-02",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 0,
+          "filing_indexes_read": 0,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "source_confirmation": {
+        "checks": [],
+        "unresolved_leads": [
+          {
+            "label": "",
+            "search_rank": 2,
+            "url": "https://www.dividendmax.com/united-states/nyse/pharmaceuticals-and-biotechnology/bristol-myers-squibb-co/dividends"
+          },
+          {
+            "label": "",
+            "search_rank": 4,
+            "url": "https://finance.yahoo.com/markets/stocks/articles/bristol-myers-squibb-announces-dividend-211600924.html"
+          },
+          {
+            "label": "Investor FAQ or dividend history",
+            "search_rank": 5,
+            "url": "https://www.zacks.com/stock/research/BMY/dividend-history"
+          },
+          {
+            "label": "",
+            "search_rank": 6,
+            "url": "https://investors.bms.com/iframes/press-releases/press-release-details/2026/Bristol-Myers-Squibb-Announces-Dividend-Increase/default.aspx"
+          },
+          {
+            "label": "",
+            "search_rank": 18,
+            "url": "https://www.stocktitan.net/news/BMY/bristol-myers-squibb-announces-dividend-2ggf5pzso604.html"
+          },
+          {
+            "label": "",
+            "search_rank": 20,
+            "url": "https://www.morningstar.com/news/business-wire/20261208748462/bristol-myers-squibb-announces-dividend-increase"
+          },
+          {
+            "label": "",
+            "search_rank": 21,
+            "url": "https://www.tikr.com/blog/a-70-year-old-with-500000-in-extra-space-storage-spire-and-bristol-myers-squibb-collects-1689-a-month-in-dividends-how-safe-is-each-check"
+          },
+          {
+            "label": "",
+            "search_rank": 32,
+            "url": "https://www.biospace.com/press-releases/bristol-myers-squibb-announces-dividend-increase-december-8-2026"
+          },
+          {
+            "label": "",
+            "search_rank": 35,
+            "url": "https://finance.yahoo.com/markets/stocks/articles/bristol-myers-squibb-announces-dividend-105900968.html"
+          },
+          {
+            "label": "",
+            "search_rank": 36,
+            "url": "https://www.moomoo.com/news/post/1007043933/bristol-myers-squibb-to-go-ex-dividend-on-december-31st"
+          },
+          {
+            "label": "",
+            "search_rank": 38,
+            "url": "https://simplywall.st/stocks/us/pharmaceuticals-biotech/nyse-bmy/bristol-myers-squibb/dividend"
+          },
+          {
+            "label": "",
+            "search_rank": 39,
+            "url": "https://www.generationsbancorpny.com/news/generations-bancorp-ny-inc-announces-updated-expected-price-per-share-and-record-date-and-payment-date/"
+          }
+        ]
+      },
+      "ticker": "BMY"
+    }
+  ],
+  "documents": [
+    {
+      "digest": "2ed3d1ac064c554f6ac114ac831df842f2916d25ce178a5afde4996a03f16c3f",
+      "elapsed_ms": 36,
+      "links": [
+        {
+          "published": "2026-09-16",
+          "source_type": "ISSUER",
+          "ticker": "BMY",
+          "url": "https://news.bms.com/news/corporate-financial/2026/Bristol-Myers-Squibb-Announces-Dividend-b1c83a522/default.aspx"
+        }
+      ],
+      "result": {
+        "evidence_url": "https://news.bms.com/news/corporate-financial/2026/Bristol-Myers-Squibb-Announces-Dividend-b1c83a522/default.aspx",
+        "model_route": null,
+        "omitted_rows": 0,
+        "references": 1,
+        "rules_by_publication_date": {
+          "2026-09-16": [
+            {
+              "binding_spans": [
+                [
+                  0,
+                  515
+                ],
+                [
+                  516,
+                  631
+                ]
+              ],
+              "component": "regular",
+              "component_basis": "source_label",
+              "field_errors": {},
+              "field_evidence": {
+                "amount": {
+                  "quote": "dividend of sixty-three cents ($0.63) per share",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    416,
+                    463
+                  ],
+                  "value": "0.63"
+                },
+                "pay_date": {
+                  "quote": "payable on November 2, 2026",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    532,
+                    559
+                  ],
+                  "value": "2026-11-02"
+                },
+                "record_date": {
+                  "quote": "stockholders of record at the close of business on October 2, 2026",
+                  "source": {
+                    "paragraph_id": "p1"
+                  },
+                  "span": [
+                    564,
+                    630
+                  ],
+                  "value": "2026-10-02"
+                }
+              },
+              "fields_grounded": 3,
+              "grounding_rejections": [],
+              "source": {
+                "paragraph_id": "p1"
+              }
+            }
+          ]
+        },
+        "snapshot_attempts": [
+          {
+            "cache_slot": 1,
+            "expected_sha256": "2ed3d1ac064c554f6ac114ac831df842f2916d25ce178a5afde4996a03f16c3f",
+            "outcome": "selected",
+            "url": "https://news.bms.com/news/corporate-financial/2026/Bristol-Myers-Squibb-Announces-Dividend-b1c83a522/default.aspx"
+          }
+        ],
+        "unresolved_rules_by_publication_date": {}
+      },
+      "status": "done"
+    }
+  ],
+  "mode": "pinned_sources_live_model",
+  "model": [],
+  "real_model_calls": 0,
+  "summary": {
+    "discovery_outcomes": {
+      "candidate_found": 1
+    },
+    "document_jobs": {
+      "done": 1
+    },
+    "model_budget": {
+      "reserved_or_spent_calls": 0,
+      "reserved_or_spent_tokens": 0,
+      "total_calls": 6,
+      "total_tokens": 40000
+    },
+    "model_jobs": {},
+    "model_routes": {},
+    "occurrences": 1,
+    "reported_usage": {},
+    "sec_status": {
+      "examined": 1
+    },
+    "securities": 1,
+    "simulated_usage": {},
+    "uncertain_model_jobs": 0
+  }
+}

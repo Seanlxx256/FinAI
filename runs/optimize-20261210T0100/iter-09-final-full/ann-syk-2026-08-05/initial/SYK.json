@@ -1,0 +1,218 @@
+{
+  "candidate_count": 0,
+  "end": "2026-08-05",
+  "mode": "monitor-capture",
+  "note": "Candidate coverage only. Review against source text and normalize stable event identities before official feed import.",
+  "securities": [
+    {
+      "attempt_counts": {
+        "HTTP_ERROR": 1,
+        "OK": 5
+      },
+      "attempts": [
+        {
+          "detail": "",
+          "document": {
+            "accession": "",
+            "content_quality": "ok",
+            "doc_id": "3e229fea617fd4d4",
+            "fetched_at": "2026-12-10T10:25:34+00:00",
+            "published": null,
+            "sha256": "da0f613d3106d0ee6a79fe06bfe9826a90ea26a7dc1d98d4e666e79cccec5d23"
+          },
+          "elapsed_ms": 5421,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 1,
+          "source_type": "REGULATOR",
+          "step": "sec_submissions",
+          "url": "https://data.sec.gov/submissions/CIK0000310764.json"
+        },
+        {
+          "detail": "",
+          "document": {
+            "accession": "",
+            "content_quality": "ok",
+            "doc_id": "350b64d76ac1e514",
+            "fetched_at": "2026-12-10T10:25:40+00:00",
+            "published": null,
+            "render": "unavailable: no chrome binary",
+            "render_decision": "no_rendered_document",
+            "sha256": "c6e6bad1a142c078ad19c6dee533153af61f5bf1af0d3c5b6782a51c8f0b7986"
+          },
+          "elapsed_ms": 5095,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 2,
+          "source_type": "ISSUER",
+          "step": "official_ir_home",
+          "url": "https://investors.stryker.com/home/default.aspx"
+        },
+        {
+          "detail": "",
+          "document": {
+            "accession": "",
+            "content_quality": "ok",
+            "doc_id": "071b15e06e834b31",
+            "fetched_at": "2026-12-10T10:25:49+00:00",
+            "published": null,
+            "render": "unavailable: no chrome binary",
+            "render_decision": "no_rendered_document",
+            "sha256": "bad74cda661c7850a177a3a44eef27d34436270b4d2684d80cf895ebf3f7f281"
+          },
+          "elapsed_ms": 9252,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 3,
+          "source_type": "ISSUER",
+          "step": "official_ir_archive_page",
+          "url": "https://investors.stryker.com/press-releases/default.aspx"
+        },
+        {
+          "detail": "http 301 same-origin location https://investors.stryker.com/home/default.aspx",
+          "document": {},
+          "elapsed_ms": 9304,
+          "from_cache": false,
+          "http_status": 301,
+          "outcome": "HTTP_ERROR",
+          "route_version": "independent-us-discovery",
+          "seq": 4,
+          "source_type": "ISSUER",
+          "step": "official_ir_root",
+          "url": "https://investors.stryker.com/"
+        },
+        {
+          "detail": "",
+          "document": {
+            "accession": "",
+            "content_quality": "ok",
+            "doc_id": "2553eca307c49423",
+            "fetched_at": "2026-12-10T10:26:09+00:00",
+            "published": null,
+            "render": "unavailable: no chrome binary",
+            "render_decision": "no_rendered_document",
+            "sha256": "0c4eae8dd3a8b31398022bebd25fc8283e4f2aa905bd8780a118209819668ab8"
+          },
+          "elapsed_ms": 11085,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 5,
+          "source_type": "ISSUER",
+          "step": "official_ir_announcement",
+          "url": "https://investors.stryker.com/stock-information/dividend-history/default.aspx"
+        },
+        {
+          "detail": "",
+          "document": {
+            "accession": "",
+            "content_quality": "ok",
+            "doc_id": "f9a1bb96ea16a2a2",
+            "fetched_at": "2026-12-10T10:26:19+00:00",
+            "published": null,
+            "sha256": "c34d9040bfa3dcc1dbec77a77376f3b0fdfe31e9fc7039eeefac70d8a20d3e56"
+          },
+          "elapsed_ms": 9331,
+          "from_cache": false,
+          "http_status": 200,
+          "outcome": "OK",
+          "route_version": "independent-us-discovery",
+          "seq": 6,
+          "source_type": "ISSUER",
+          "step": "official_ir_announcement",
+          "url": "https://investors.stryker.com/rss/PressRelease.aspx"
+        }
+      ],
+      "candidate_checks": [
+        {
+          "doc_id": "2553eca307c49423",
+          "outcome": "rejected",
+          "reason": "no_distribution_candidate",
+          "sha256": "0c4eae8dd3a8b31398022bebd25fc8283e4f2aa905bd8780a118209819668ab8",
+          "url": "https://investors.stryker.com/stock-information/dividend-history/default.aspx"
+        },
+        {
+          "doc_id": "f9a1bb96ea16a2a2",
+          "outcome": "rejected",
+          "reason": "publication_date_unresolved",
+          "sha256": "c34d9040bfa3dcc1dbec77a77376f3b0fdfe31e9fc7039eeefac70d8a20d3e56",
+          "url": "https://investors.stryker.com/rss/PressRelease.aspx"
+        }
+      ],
+      "candidates": [],
+      "documents_available": 2,
+      "ir": {
+        "archive_pages": [
+          {
+            "sha256": "c6e6bad1a142c078ad19c6dee533153af61f5bf1af0d3c5b6782a51c8f0b7986",
+            "url": "https://investors.stryker.com/home/default.aspx"
+          },
+          {
+            "sha256": "bad74cda661c7850a177a3a44eef27d34436270b4d2684d80cf895ebf3f7f281",
+            "url": "https://investors.stryker.com/press-releases/default.aspx"
+          }
+        ],
+        "archive_stop": "no_next_link",
+        "background_pages": [
+          {
+            "sha256": "0c4eae8dd3a8b31398022bebd25fc8283e4f2aa905bd8780a118209819668ab8",
+            "url": "https://investors.stryker.com/stock-information/dividend-history/default.aspx"
+          }
+        ],
+        "budget_limited": false,
+        "candidate_links": 2,
+        "cdx_urls": [],
+        "complete": false,
+        "dated_articles": [],
+        "links_attempted": 2,
+        "ranked_links": 4,
+        "same_host_links": 2,
+        "scope": "configured issuer archive and same-host articles",
+        "status": "examined"
+      },
+      "review_leads": [
+        {
+          "doc_id": "f9a1bb96ea16a2a2",
+          "reason": "publication_date_unresolved",
+          "sha256": "c34d9040bfa3dcc1dbec77a77376f3b0fdfe31e9fc7039eeefac70d8a20d3e56",
+          "url": "https://investors.stryker.com/rss/PressRelease.aspx"
+        }
+      ],
+      "sec": {
+        "archive_page_gaps": [],
+        "archive_page_limit_reached": false,
+        "archive_pages_selected": 0,
+        "budget_limited": false,
+        "cik": "310764",
+        "complete": false,
+        "filings": [],
+        "filings_attempted": 0,
+        "identity_sha256": "da0f613d3106d0ee6a79fe06bfe9826a90ea26a7dc1d98d4e666e79cccec5d23",
+        "identity_source": "registered_cohort",
+        "matching_filings": 0,
+        "max_documents_per_filing": 2,
+        "older_index_not_examined": true,
+        "recent_list_oldest": "2017-03-23",
+        "retrieval": {
+          "document_access_failures": {},
+          "documents_read": 0,
+          "filing_indexes_read": 0,
+          "filing_indexes_unavailable": 0,
+          "unselected_filings": 0
+        },
+        "scope": "EDGAR recent current reports and selected exhibits",
+        "start_precedes_recent": false,
+        "status": "examined"
+      },
+      "ticker": "SYK"
+    }
+  ],
+  "start": "2026-08-05"
+}

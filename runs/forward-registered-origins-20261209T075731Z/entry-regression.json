@@ -1,0 +1,102 @@
+[
+  {
+    "ticker": "MA",
+    "exit_code": 0,
+    "registered": {
+      "ir_home": "https://investor.mastercard.com/",
+      "official_archives": [
+        "https://investor.mastercard.com/resources/investor-toolkit/default.aspx"
+      ]
+    },
+    "attempts": [
+      {
+        "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=dividend+domainis%3Ainvestor.mastercard.com&mode=ArtList&format=json&maxrecords=15&startdatetime=20261201050000&enddatetime=20261202045959&sort=DateDesc",
+        "outcome": "TIMEOUT",
+        "detail": "timeout: waiting for headers"
+      },
+      {
+        "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=dividend+currency+per+share+2026+domainis%3Ainvestor.mastercard.com&mode=ArtList&format=json&maxrecords=15&startdatetime=20261201050000&enddatetime=20261202045959&sort=DateDesc",
+        "outcome": "SKIPPED_COOLDOWN",
+        "detail": "cooldown: shared host failure: timeout: waiting for headers"
+      },
+      {
+        "url": "https://investor.mastercard.com/resources/investor-toolkit/default.aspx",
+        "outcome": "OK",
+        "detail": ""
+      },
+      {
+        "url": "https://investor.mastercard.com/financials-and-sec-filings/quarterly-results/default.aspx",
+        "outcome": "OK",
+        "detail": ""
+      },
+      {
+        "url": "https://investor.mastercard.com/investor-news/default.aspx",
+        "outcome": "OK",
+        "detail": ""
+      },
+      {
+        "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=quarterly+results+domainis%3Ainvestor.mastercard.com&mode=ArtList&format=json&maxrecords=15&startdatetime=20261201050000&enddatetime=20261202045959&sort=DateDesc",
+        "outcome": "SKIPPED_COOLDOWN",
+        "detail": "cooldown: shared host failure: timeout: waiting for headers"
+      }
+    ],
+    "candidates": [
+      "https://investor.mastercard.com/stock-information/dividend-history/default.aspx"
+    ],
+    "stop": "no_new_permitted_leads"
+  },
+  {
+    "ticker": "BAC",
+    "exit_code": 0,
+    "registered": {
+      "ir_home": "https://investor.bankofamerica.com/regulatory-and-other-filings/current-reports",
+      "official_archives": [
+        "https://newsroom.bankofamerica.com/"
+      ]
+    },
+    "attempts": [
+      {
+        "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=dividend+domainis%3Anewsroom.bankofamerica.com&mode=ArtList&format=json&maxrecords=15&startdatetime=20261021040000&enddatetime=20261022035959&sort=DateDesc",
+        "outcome": "TIMEOUT",
+        "detail": "timeout: waiting for headers"
+      },
+      {
+        "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=dividend+domainis%3Ainvestor.bankofamerica.com&mode=ArtList&format=json&maxrecords=15&startdatetime=20261021040000&enddatetime=20261022035959&sort=DateDesc",
+        "outcome": "SKIPPED_COOLDOWN",
+        "detail": "cooldown: shared host failure: timeout: waiting for headers"
+      },
+      {
+        "url": "https://newsroom.bankofamerica.com/",
+        "outcome": "HTTP_ERROR",
+        "detail": "http 301 same-origin location https://newsroom.bankofamerica.com/content/newsroom/home"
+      },
+      {
+        "url": "https://newsroom.bankofamerica.com/content/newsroom/home",
+        "outcome": "OK",
+        "detail": ""
+      },
+      {
+        "url": "https://investor.bankofamerica.com/quarterly-earnings",
+        "outcome": "OK",
+        "detail": ""
+      },
+      {
+        "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=quarterly+results+domainis%3Ainvestor.bankofamerica.com&mode=ArtList&format=json&maxrecords=15&startdatetime=20261021040000&enddatetime=20261022035959&sort=DateDesc",
+        "outcome": "SKIPPED_COOLDOWN",
+        "detail": "cooldown: shared host failure: timeout: waiting for headers"
+      },
+      {
+        "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=quarterly+results+domainis%3Anewsroom.bankofamerica.com&mode=ArtList&format=json&maxrecords=15&startdatetime=20261021040000&enddatetime=20261022035959&sort=DateDesc",
+        "outcome": "SKIPPED_COOLDOWN",
+        "detail": "cooldown: shared host failure: timeout: waiting for headers"
+      },
+      {
+        "url": "https://investor.bankofamerica.com/press-releases",
+        "outcome": "HTTP_ERROR",
+        "detail": "http 301"
+      }
+    ],
+    "candidates": [],
+    "stop": "navigation_budget"
+  }
+]

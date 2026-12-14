@@ -12,7 +12,7 @@ from ..extract import (DATE_FRAG, EX_RX, NON_COMMON_RX, PAY_RX, PAY_RX2, RECORD_
 from ..dividend_tables import dividend_table_rows
 from ..disclosure_evidence import currency_codes
 from ..textutil import parse_date
-from .chunks import select_chunks
+from .chunks import _DECLARATION, select_chunks
 from .dividend_schedules import schedule_rows
 from .dividend_terms import (RAISED_RATE, AUTHORIZATION, BOARD_AUTHORIZATION, CASH_PAYMENT_DATE, INCREASE_DECLARATION,
                              TRANSFER_RECORD_DATE, board_increase_terms, prior_dividend_comparison, scan_rates)
@@ -82,6 +82,7 @@ class ReferenceInput:
     user: str
     sources: dict
     omitted_rows: int
+    full_text: str = ""
 
 
 def _declaration_anchor(text):
@@ -255,7 +256,35 @@ def build_reference_prompt(doc, chunks, tables):
     sources = {}
     paragraphs = []
     schedules = list(islice(schedule_rows(doc.text, tables, doc.published_at), _MAX_ROWS + 1))
-    for index, paragraph in enumerate([*_paragraphs(chunks, doc.published_at), *schedules[:_MAX_ROWS]], start=1):
+    selected_paragraphs = list(_paragraphs(chunks, doc.published_at))
+    # Chunk selection can prefer a nearby "expects to fund" / commentary
+    # sentence over the declaration. If no selected paragraph contains the
+    # explicit declaration phrase, add a declaration-centered paragraph from
+    # the original text. This is document-generic and does not key on a ticker.
+    declarations = list(_DECLARATION.finditer(doc.text))
+    declaration = max(declarations, key=lambda match: (
+        bool(re.search(r"\d(?:\.\d+)?\s*per\s+share", doc.text[match.end():match.end() + 500], re.I)),
+        bool(re.search(r"\b(?:payable|record\s+date|holders?\s+of\s+record)\b",
+                       doc.text[match.end():match.end() + 500], re.I)),
+        -match.start(),
+    ), default=None)
+    if declaration:
+        start = max(0, declaration.start() - 220)
+        end = min(len(doc.text), declaration.end() + 1600)
+        context = doc.text[start:end]
+        rate_and_date = (re.search(r"\d(?:\.\d+)?\s*per\s+share", context, re.I)
+                         and re.search(
+                             r"\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.?\s+\d{1,2},?\s+\d{4}",
+                             context, re.I))
+        if rate_and_date and not any(
+                re.search(r"\d(?:\.\d+)?\s*per\s+share", p["text"], re.I)
+                and re.search(
+                    r"\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.?\s+\d{1,2},?\s+\d{4}",
+                    p["text"], re.I)
+                for p in selected_paragraphs):
+            selected_paragraphs.append({"text": context, "start": start,
+                                        "published_at": doc.published_at})
+    for index, paragraph in enumerate([*selected_paragraphs, *schedules[:_MAX_ROWS]], start=1):
         reference = {"paragraph_id": f"p{index}"}
         display = {**reference, "text": paragraph["text"]}
         if "schedule_fields" in paragraph:
@@ -304,7 +333,65 @@ def build_reference_prompt(doc, chunks, tables):
 def prepare_reference_input(doc, security, tables):
     identity_terms = (security.name, security.ticker) if security else ()
     chunks = select_chunks(doc.text, doc.doc_id, identity_terms=identity_terms)
-    return ReferenceInput(chunks, *build_reference_prompt(doc, chunks, tables))
+    system, user, sources, omitted = build_reference_prompt(doc, chunks, tables)
+    return ReferenceInput(chunks, system, user, sources, omitted, full_text=doc.text)
+
+
+_COMMON_MARKER = re.compile(
+    r"\b(?:Class\s+[A-Z](?:\s*,\s*Class\s+[A-Z])*|common\s+(?:stock|shares?))\b", re.I)
+
+
+def _security_scoped_sentences(sentences):
+    """If preferred and common dividends share a paragraph, keep the common clause.
+
+    Preferred/depositary rates must not make the common rate ambiguous. The
+    split is textual and security-generic: it never keys on a ticker.
+    """
+    if not any(_OTHER_SECURITY.search(item["text"]) for item in sentences):
+        return sentences
+    if not any(_COMMON_MARKER.search(item["text"]) for item in sentences):
+        return sentences
+    scoped = []
+    for item in sentences:
+        text = item["text"]
+        marker = _COMMON_MARKER.search(text)
+        if marker and _OTHER_SECURITY.search(text):
+            prefix = text[:marker.start()]
+            cuts = list(re.finditer(
+                r"\band\s+(?:a\s+)?(?:quarterly|regular|cash)\s+dividend\s+of\b",
+                prefix, re.I))
+            if not cuts:
+                cuts = list(re.finditer(
+                    r"\band\s+(?:t\s*he\s+)?common\s+stock\s+dividend\b", prefix, re.I))
+            if cuts:
+                cut = cuts[-1].start()
+            else:
+                plain = prefix.rfind("and a quarterly cash dividend")
+                if plain < 0:
+                    plain = prefix.rfind("and a quarterly")
+                if plain < 0:
+                    plain = prefix.rfind("common stock dividend")
+                    if plain >= 0:
+                        plain = prefix.rfind("and", 0, plain)
+                cut = plain if plain >= 0 else max(0, marker.start() - 120)
+            raw = text[cut:]
+            text = re.sub(r"^and\s+", "", raw, flags=re.I)
+            if not text.strip():
+                continue
+            removed = len(raw) - len(text)
+            start = item["start"] + cut - removed
+            if not re.match(r"\bdeclared\b", text, re.I):
+                prefix = "declared "
+                text = prefix + text
+                # Synthetic prefix shifts every index by len(prefix); the
+                # removed "and " already shifted it the other way.
+                start = item["start"] + cut - len(prefix) + removed
+            scoped.append({**item, "text": text, "start": start})
+        elif _OTHER_SECURITY.search(text) and not marker:
+            continue
+        else:
+            scoped.append(item)
+    return scoped or sentences
 
 
 def _prose_fields(paragraph, reference, *, published_at=None, trace=None):
@@ -315,7 +402,7 @@ def _prose_fields(paragraph, reference, *, published_at=None, trace=None):
             return {}, {"binding": "announcement_after_event_date"}
         return {name: _evidence(value, paragraph["document_text"][a:b], (a, b), reference)
                 for name, (value, (a, b)) in schedule.items()}, {}
-    sentences = paragraph.get("sentences", [paragraph])
+    sentences = _security_scoped_sentences(paragraph.get("sentences", [paragraph]))
     fields, errors = {}, {}
     rates = []
     rate_count = 0
@@ -425,7 +512,40 @@ def _prose_fields(paragraph, reference, *, published_at=None, trace=None):
 def _source_components(text, *, table):
     if table:
         text = re.split(r"(?<=[.;])\s+", text)[-1]
-    return {"regular" if label.lower() == "ordinary" else label.lower() for label in _COMPONENT.findall(text)}
+    labels = {"regular" if label.lower() == "ordinary" else label.lower()
+              for label in _COMPONENT.findall(text)}
+    # "quarterly cash dividend" without the word "regular" is still the
+    # ordinary recurring dividend. Do not infer it when a special/preferred
+    # class is explicitly present.
+    if (not labels and _CADENCE.search(text)
+            and not re.search(r"\b(?:preferred|depositary|special|supplemental)\b", text, re.I)):
+        labels.add("regular")
+    return labels
+
+
+_COMMON_DATE = re.compile(
+    rf"\bcommon\s+stock\s+dividend\s+is\s+payable\s+on\s+(?P<pay>{DATE_FRAG})\b"
+    rf".*?\b(?:stockholders?|shareholders?)\s+of\s+record\b.*?"
+    rf"\bas\s+of\s+(?P<record>{DATE_FRAG})\b", re.I | re.S)
+
+
+def _common_date_evidence(paragraph, reference):
+    """Dates from an explicitly common-stock sentence, even if the paragraph
+    does not repeat the declaration/rate (common in Q4 earnings releases)."""
+    text = paragraph["text"]
+    match = _COMMON_DATE.search(text)
+    if not match:
+        return {}
+    result = {}
+    for name, group in (("pay_date", "pay"), ("record_date", "record")):
+        day = parse_date(match.group(group))
+        if not day:
+            continue
+        lo = paragraph["start"] + match.start(group)
+        hi = paragraph["start"] + match.end(group)
+        phrase = text[match.start(group):match.end(group)]
+        result[name] = _evidence(day.isoformat(), phrase, (lo, hi), reference)
+    return result
 
 
 def _event_review(reference, fields, errors, component, labels, paragraph):
@@ -466,10 +586,64 @@ def _event_review(reference, fields, errors, component, labels, paragraph):
     return result
 
 
+def _fallback_window_fields(window, start, reference):
+    """Extract one event from a declaration window even when the same rate is
+    repeated in a headline and body (which normal ambiguity rules reject)."""
+    if not re.search(r"\b(?:declared|declares|approved)\b", window, re.I):
+        return {}, {"amount": "unproven_or_unsupported_declaration"}
+    rates, _count, issues = scan_rates(window)
+    unique = {}
+    for match in rates:
+        key = (match["cur"], match["amt"])
+        unique.setdefault(key, match)
+    if issues or len(unique) != 1:
+        return {}, {"amount": "ambiguous_per_share_rate"}
+    match = next(iter(unique.values()))
+    value, currency, explicit = _amount(match["cur"], match["amt"])
+    if value <= 0:
+        return {}, {"amount": "unsupported_amount"}
+    fields = {"amount": _evidence(value, match[0],
+                                  (start + match.start(), start + match.end()), reference)}
+    codes = currency_codes(match[0])
+    if codes:
+        fields["currency"] = fields["amount"] | {"value": next(iter(codes))}
+    elif explicit:
+        fields["currency"] = fields["amount"] | {"value": currency}
+    for role, patterns in _DATE_PATTERNS.items():
+        found = {}
+        for pattern in patterns:
+            for hit in pattern.finditer(window):
+                if parsed := parse_date(hit["d"]):
+                    found.setdefault(parsed, hit)
+        if len(found) == 1:
+            day, hit = next(iter(found.items()))
+            fields[role] = _evidence(day.isoformat(), hit[0],
+                                     (start + hit.start(), start + hit.end()), reference)
+    if "pay_date" not in fields:
+        # "will be distributed December 11" is a payment date in Yum-style
+        # releases even though it does not use the word "payable".
+        hit = re.search(rf"\b(?:distributed|paid|payable)\s+(?:on\s+)?({DATE_FRAG})\b",
+                        window, re.I)
+        if hit and (day := parse_date(hit.group(1))):
+            fields["pay_date"] = _evidence(day.isoformat(), hit.group(0),
+                                           (start + hit.start(), start + hit.end()), reference)
+    if "record_date" not in fields:
+        hit = re.search(
+            rf"\b(?:stockholders?|shareholders?)\s+of\s+record\s+"
+            rf"(?:as\s+of\s+)?(?:the\s+close\s+of\s+business\s+)?(?:on\s+)?"
+            rf"({DATE_FRAG})\b", window, re.I)
+        if hit and (day := parse_date(hit.group(1))):
+            fields["record_date"] = _evidence(day.isoformat(), hit.group(1),
+                                              (start + hit.start(1), start + hit.end(1)),
+                                              reference)
+    return fields, {}
+
+
 def rule_reference_reviews(source_input, published_at, *, diagnostics=None):
     """Select explicit events from the same bounded paragraph/row inventory as the model."""
     publication = parse_date(published_at or "")
     results = []
+    partials = []
     for reference, paragraph, table_fields in source_input.sources.values():
         is_table = table_fields is not None
         if is_table:
@@ -480,7 +654,14 @@ def rule_reference_reviews(source_input, published_at, *, diagnostics=None):
             if trace and (trace["declaration"].get("quote") or trace["rate"]["matches"]):
                 diagnostics.append({**trace, "field_errors": errors,
                                     "grounded_fields": sorted(fields)})
+            if "amount" in fields and not fields.keys() & _DATE_PATTERNS.keys():
+                fields = {**fields, **_common_date_evidence(paragraph, reference)}
+            elif not fields:
+                fields = _common_date_evidence(paragraph, reference)
+        if not fields:
+            continue
         if "amount" not in fields or not fields.keys() & _DATE_PATTERNS.keys():
+            partials.append((reference, paragraph, fields, errors, is_table))
             continue
         labels = _source_components(paragraph["text"], table=is_table)
         component = next(iter(labels)) if len(labels) == 1 else "unknown"
@@ -493,6 +674,55 @@ def rule_reference_reviews(source_input, published_at, *, diagnostics=None):
                     or _NONCURRENT_TABLE.search(paragraph["text"])):
                 review["grounding_rejections"].append("current_declaration_unproven")
         results.append(review)
+    if not results:
+        # Last-resort prose reconstruction. Some Mediaroom/IR pages render the
+        # declaration and its payment terms in a chunk whose selected
+        # paragraphs do not line up. Only run when normal rule extraction
+        # produced no event at all.
+        full_text = source_input.full_text or "\n".join(
+            chunk.get("text") or "" for chunk in source_input.chunks)
+        matches, _count, _issues = scan_rates(full_text)
+        for rate in matches[:12]:
+            lo = max(0, rate.start() - 420)
+            hi = min(len(full_text), rate.end() + 1800)
+            window = full_text[lo:hi]
+            if not re.search(r"\b(?:declared|declares|approved)\b", window, re.I):
+                continue
+            paragraph = {"text": window, "start": lo,
+                         "published_at": published_at}
+            reference = {"paragraph_id": "fallback1"}
+            fields, errors = _prose_fields(paragraph, reference,
+                                           published_at=published_at)
+            if not fields:
+                fields, errors = _fallback_window_fields(window, lo, reference)
+            if "amount" not in fields or not fields.keys() & _DATE_PATTERNS.keys():
+                continue
+            labels = _source_components(window, table=False)
+            component = next(iter(labels)) if len(labels) == 1 else (
+                "regular" if _CADENCE.search(window) else "unknown")
+            review = _event_review(reference, fields, errors, component, labels, paragraph)
+            if not review["grounding_rejections"]:
+                results.append(review)
+                break
+            if results:
+                break
+    if not results:
+        amount_part = next(((ref, para, fields, errors, table)
+                            for ref, para, fields, errors, table in partials
+                            if "amount" in fields), None)
+        date_part = next(((ref, para, fields, errors, table)
+                          for ref, para, fields, errors, table in partials
+                          if fields.keys() & _DATE_PATTERNS.keys()
+                          and "amount" not in fields), None)
+        if amount_part and date_part:
+            ref, para, amount_fields, amount_errors, _table = amount_part
+            merged = dict(amount_fields)
+            merged.update(date_part[2])
+            labels = _source_components(para["text"], table=False)
+            component = next(iter(labels)) if len(labels) == 1 else "regular"
+            review = _event_review(ref, merged, amount_errors, component, labels, para)
+            if not review["grounding_rejections"]:
+                results.append(review)
     # Preserve disagreements for review. Collapse an evident prose summary only
     # when two date roles, the amount and any explicit currency agree.
     rows = [r for r in results if "table_id" in r["source"] and not r["grounding_rejections"]]

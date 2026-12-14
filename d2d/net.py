@@ -69,6 +69,35 @@ def normalize_url(url: str) -> str:
     return urllib.parse.urlunsplit((parts.scheme, parts.netloc, path, query, frag))
 
 
+def public_same_site_location(url, location):
+    """Allow an official same-registrable-domain redirect, e.g.
+    www.jnj.com -> www.investor.jnj.com. Cross-site targets stay rejected."""
+    if not isinstance(location, str) or not location or len(location) > 1800:
+        return None
+    if re.search(r'[\x00-\x20\\]', location):
+        return None
+    try:
+        target = urllib.parse.urldefrag(urllib.parse.urljoin(url, location)).url
+        a, b = urlsplit(url), urlsplit(target)
+        if a.scheme != 'https' or b.scheme != 'https' or b.username or b.password:
+            return None
+        if b.query or target == url:
+            return None
+        if re.search(r'/(?:login|sign[-_]?in|account|auth|logout|subscribe|checkout)(?:/|$)',
+                     b.path, re.I):
+            return None
+        ah, bh = (a.hostname or '').lower(), (b.hostname or '').lower()
+        if not ah or not bh:
+            return None
+        abase = '.'.join(ah.split('.')[-2:])
+        bbase = '.'.join(bh.split('.')[-2:])
+        if ah != bh and (abase != bbase or not bh.endswith('.' + abase)):
+            return None
+        return normalize_url(target)
+    except (ValueError, UnicodeError):
+        return None
+
+
 def public_location(url, location):
     """Expose a publisher's same-origin public path as a lead. Never follow a redirect here."""
     if not isinstance(location,str) or not location or len(location)>1800 or re.search(r'[\x00-\x20\\]',location):
@@ -172,13 +201,14 @@ class Fetcher:
     def __init__(self, cache_dir: Path, recorder: Recorder, mode: str = "live",
                  max_age_hours: float = 24.0, timeout: float = 25.0,
                  content_parse: bool = False, *, opener=None, allowed_hosts=None,
-                 access_batch=None, access_route="default"):
+                 access_batch=None, access_route="default", network_retries=2):
         self.cache_dir = Path(cache_dir)
         self.cache_dir.mkdir(parents=True, exist_ok=True)
         self.recorder = recorder
         self.mode = mode
         self.max_age_hours = max_age_hours
         self.timeout = timeout
+        self.network_retries = network_retries
         self.opener = opener
         self.allowed_hosts = allowed_hosts
         self.hosts_by_source = None
@@ -456,7 +486,11 @@ class Fetcher:
         if hold := self.access_batch.blocked(self.access_route, url):
             self.access_batch.skipped += 1
             why = f"shared {hold['scope']} failure: {hold['reason']}"
-            self.recorder.add(step, source_type.value, url, Outcome(hold["outcome"]),
+            outcome = Outcome(hold["outcome"])
+            if outcome in {Outcome.TIMEOUT, Outcome.HTTP_ERROR} and hold["retry_after_seconds"] is not None:
+                outcome = Outcome.SKIPPED_COOLDOWN
+                why = f"cooldown: {why}"
+            self.recorder.add(step, source_type.value, url, outcome,
                               int((time.monotonic() - t0) * 1000), hold["http_status"], why)
             return SourceDocument("", url, source_type, now_iso(), hold["http_status"], False, error=why)
         if self.opener is None:
@@ -483,14 +517,14 @@ class Fetcher:
             self.access_batch.hold(self.access_route, url, outcome, status, err)
         elif status == 404:
             outcome = Outcome.NOT_FOUND
-        elif err == "timeout":
+        elif err.startswith("timeout:"):
             outcome = Outcome.TIMEOUT
         elif status is None or not 200 <= status < 300:
             outcome = Outcome.HTTP_ERROR
         else:
             outcome = Outcome.OK
 
-        if err == "timeout" or (status and 500 <= status < 600) or err.startswith("network:"):
+        if outcome == Outcome.TIMEOUT or (status and 500 <= status < 600) or err.startswith("network:"):
             self.access_batch.hold(self.access_route, url, outcome, status, err, seconds=45, whole_host=True)
 
         meta = {}
@@ -526,8 +560,9 @@ class Fetcher:
             if time.monotonic() < reopen_at.get(host, float("inf")):
                 return None, None, "", "host circuit open"
             trips[host] = 1
-        retries = 2
+        retries = self.network_retries
         budget = getattr(self, "_timeout_override", None) or self.timeout
+        redirects = 0
         for attempt in range(retries + 1):
             self._throttle(url)
             req = urllib.request.Request(url, headers={
@@ -535,9 +570,11 @@ class Fetcher:
                 "Accept": "text/html,application/json,application/xhtml+xml,*/*",
                 "Accept-Encoding": "identity",
             })
+            stage = "waiting for headers"
             try:
                 open_url = self.opener or urllib.request.urlopen
                 with open_url(req, timeout=budget) as resp:
+                    stage = "reading response body"
                     self._last_content_encoding = resp.headers.get("Content-Encoding", "")
                     raw = self._read_bounded(resp, budget)
                     trips.pop(host, None)
@@ -545,8 +582,20 @@ class Fetcher:
                     return raw, resp.status, resp.headers.get("Content-Type", ""), ""
             except urllib.error.HTTPError as e:
                 if e.code in (301,302,303,307,308):
-                    location=public_location(url,e.headers.get('Location') if e.headers else None)
+                    location=public_same_site_location(url,e.headers.get('Location') if e.headers else None)
                     e.close()
+                    # Follow a public same-site redirect in-place. A subdomain
+                    # target must pass its own robots check; this is what lets
+                    # www.jnj.com reach www.investor.jnj.com without weakening
+                    # policy for unrelated hosts.
+                    if location and redirects < 2:
+                        if urlsplit(location).netloc.lower() != urlsplit(url).netloc.lower():
+                            allowed, why = self.robots.check(location)
+                            if not allowed:
+                                return None, e.code, "", f"http {e.code}; redirect blocked by robots: {why}"
+                        url = location
+                        redirects += 1
+                        continue
                     return None,e.code,"",f"http {e.code}"+(f" same-origin location {location}" if location else "")
                 e.close()
                 if e.code in (401, 403):
@@ -568,9 +617,9 @@ class Fetcher:
                     trips[host] = trips.get(host, 0) + 1
                     if trips[host] >= 2:
                         reopen_at[host] = time.monotonic() + 45
-                    if attempt < 1 and trips[host] < 2:
+                    if attempt < min(1, retries) and trips[host] < 2:
                         continue
-                    return None, None, "", "timeout"
+                    return None, None, "", f"timeout: {stage}"
                 if attempt < retries:
                     time.sleep(1.0)
                     continue

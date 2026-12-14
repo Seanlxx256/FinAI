@@ -91,6 +91,10 @@ def reference_data(symbols_path, registry):
             if parts.scheme!='https' or not parts.hostname or parts.username or parts.password:
                 raise ValueError('invalid registered alternate archive')
         if extra:entry[t]['official_archives']=extra
+        if directory := homes.get(t,{}).get('publisher_directory'):
+            from d2d.distribution_directory import allowed, DIRECTORY
+            if not allowed(directory, DIRECTORY):raise ValueError('invalid registered publisher directory')
+            entry[t]['publisher_directory']=directory
     return ids, entry
 
 def run(a):
@@ -235,7 +239,8 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
     save(root/'issuer-registry.json', entry)
     rec = Recorder('independent-us-discovery')
     sec = fetcher(allowed_hosts={'www.sec.gov','data.sec.gov'}, timeout=6,content_parse=True)
-    index=fetcher(allowed_hosts={'api.gdeltproject.org'},timeout=6,content_parse=False) if getattr(a,'search_index','issuer')=='gdelt' else None
+    index = (fetcher(allowed_hosts={'api.gdeltproject.org'}, timeout=6, network_retries=0)
+             if getattr(a, 'search_index', 'issuer') == 'gdelt' else None)
     web=fetcher(allowed_hosts={BRAVE_HOST},timeout=6,opener=web_opener) if web_search=='brave' else None
     publisher=fetcher(allowed_hosts={'www.nasdaq.com'},timeout=6,content_parse=True) if policy!='baseline' else None
     identity=fetcher(allowed_hosts={'www.nasdaq.com','www.nyse.com'},timeout=6,content_parse=True) if policy!='baseline' else None
@@ -276,9 +281,18 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
                                           announcement=getattr(a,'announcement_date',None),**discovery_limits)
             except (OSError,ValueError,KeyError,IndexError) as e:
                 from dataclasses import asdict
+                import traceback
+                frames = traceback.extract_tb(e.__traceback__)
+                diagnostic = {"type": type(e).__name__, "frames": [
+                    {"file": Path(frame.filename).name, "line": frame.lineno, "function": frame.name}
+                    for frame in frames]}
+                if isinstance(e, UnicodeError):
+                    diagnostic.update(encoding=e.encoding, reason=e.reason, start=e.start, end=e.end)
+                print(json.dumps({"stage": "discovery_exception", "ticker": t, "diagnostic": diagnostic}), flush=True)
                 result = dict(start=str(a.start),end=str(a.end),securities=[dict(ticker=t,
                     sec={'status':'discovery_failed'},ir={'status':'scope_unknown'},review_leads=[],candidates=[],
-                    attempts=[asdict(x) for x in rec.attempts[initial:]],error_type=type(e).__name__)],candidate_count=0)
+                    attempts=[asdict(x) for x in rec.attempts[initial:]],error_type=type(e).__name__,
+                    error_diagnostic=diagnostic)],candidate_count=0)
             if not home:
                 result['securities'][0]['ir']['unresolved_navigation'] = True
             result['mode']='monitor-capture'
@@ -297,6 +311,9 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
                 for alt in entry[t].get('official_archives',[]):
                     host=urlsplit(alt).netloc
                     if host not in fs:fs[host]=fetcher(allowed_hosts={host},timeout=6,content_parse=True)
+                if directory := entry[t].get('publisher_directory'):
+                    host=urlsplit(directory).netloc
+                    fs[host]=fetcher(allowed_hosts={host},timeout=8,network_retries=0,content_parse=True)
                 bind_linked_origin,bind_corporate_sibling=issuer_fetcher_factories(fetcher)
                 seed=result
                 continuation=False
