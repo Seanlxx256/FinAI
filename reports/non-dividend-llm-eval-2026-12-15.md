@@ -84,3 +84,29 @@
 - 修复：`documents_for` 按 filingFrom/filingTo 读取覆盖窗口的 additional submissions 文件并合并。
 - 结果：`googl-split-20220718` 文档 0 → 36 篇；抽取字段：20-for-1 / effective 2022-07-15 / market_effective 2022-07-18 → GT 3/3 PASS（耗时 3.76s，热缓存）。
 - 汇总：ALL 规则 8/20 vs LLM **9/20**；CLEAN（n=8，公告/披露 anchor）规则 4/8、LLM 4/8。GOOGL 仍因 GT 缺公告日（anchor=distribution_date）标为 leaked，不计入 clean。
+
+## 01:45 更新：逐字段通过率（P0 交付物）
+
+`tools/compare_ca_agent.py` 新增逐字段统计 → `reports/non-dividend-field-stats.csv`：
+
+| family | field | hits | rate |
+|---|---|---|---|
+| STOCK_SPLIT | legal_effective_date | 0/1 | 0% |
+| MERGER | cash_consideration | 0/4 | 0% |
+| OTHER | description | 0/2 | 0% |
+| MERGER | completion_date | 2/6 | 33% |
+| SPIN_OFF | completion_date | 1/3 | 33% |
+| MERGER | target | 2/5 | 40% |
+| STOCK_SPLIT | market_effective_date | 3/5 | 60% |
+| STOCK_SPLIT | new_per_old | 6/8 | 75% |
+| STOCK_SPLIT | record_date | 4/5 | 80% |
+| STOCK_SPLIT | effective_date | 4/5 | 80% |
+| STOCK_SPLIT | announcement_date | 5/5 | 100% |
+| SPIN_OFF | parent_ticker | 3/3 | 100% |
+| SPIN_OFF | child_ticker | 3/3 | 100% |
+
+### 结论 → P1 优先级
+1. **MERGER 最弱**：cash_consideration 0/4、target 2/5、completion 2/6 → 文档选择（EX-99.1/S-4/425）+ 对价/目标锚定是 P1 第一优先
+2. **拆股**：new_per_old 6/8（ANET/NVDA 失败）、ANET legal_effective 缺失；market_effective 3/5
+3. **分拆**：ticker 100%，completion 1/3 → 日期口径（JNJ/WDC）
+4. **OTHER**：description 0/2 → GT 需结构化

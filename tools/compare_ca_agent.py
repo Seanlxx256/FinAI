@@ -65,6 +65,28 @@ def main() -> None:
         writer = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
         writer.writeheader(); writer.writerows(rows)
 
+    # Per-field hit rates (P0: shows which fields still fail, by family)
+    field_stats = {}
+    for eid, ev in events.items():
+        item = llm.get(eid)
+        if not item:
+            continue
+        _, _, detail = base.evaluate(ev["family"], ev["dates"], ev["terms"], item.get("fields") or {})
+        for k, v in detail.items():
+            key = (ev["family"], k)
+            hit, tot = field_stats.get(key, (0, 0))
+            field_stats[key] = (hit + (1 if v["ok"] else 0), tot + 1)
+    field_out = out.with_name("non-dividend-field-stats.csv")
+    with field_out.open("w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["family", "field", "hits", "total", "rate"])
+        for (fam, field), (hit, tot) in sorted(field_stats.items()):
+            w.writerow([fam, field, hit, tot, f"{hit / tot * 100:.1f}%" if tot else ""])
+    print("\nfield-level pass rates:")
+    for (fam, field), (hit, tot) in sorted(field_stats.items(), key=lambda kv: kv[1][0] / kv[1][1]):
+        print(f"  {fam:22s} {field:24s} {hit}/{tot} = {hit / tot * 100:.0f}%")
+    print("wrote", field_out)
+
     done = [r for r in rows if r["llm_result"] != "NOT_RUN"]
     print(f"{'event':32s} {'family':22s} {'rule':6s} {'llm':6s} {'missing'}")
     for r in rows:
