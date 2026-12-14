@@ -71,3 +71,10 @@
 | 优化后 · 冷缓存全量(20) | **13.4s** | 并行抓取 + 节流 |
 | 优化后 · 热缓存全量(20) | **3.6s** | 磁盘缓存命中（max 13.5s） |
 - 20 事件：20 次 LLM 调用、113,348/4,079 tokens、$0.2675
+
+## 01:10 更新：P0 评测规范化（公司名/金额/比例）
+
+- `evaluate()` 新增 `_norm_name`（去 Inc./Corp./Ltd./Oy 等后缀，前缀包含匹配）、`_norm_money`（$665M ↔ $665 million ↔ $665,000,000，2% 容差）、`_norm_ratio`（10-for-1 / ten-for-one / 10:1）
+- 规则基线用新评测重跑（缓存已热）→ **8/20**（原 7/20）；LLM 统一 runner → **8/20**（jnj-ollin target "Ollin Biosciences, Inc." 归一后 PASS）
+- CLEAN（anchor 仅 announcement/disclosure，n=8）：规则 **4/8**、LLM **4/8**；12 个 GT 缺任务日期的事件仍标记 `anchor_leaked=True` 剔除
+- 下一步：为 12 个事件补 GT announcement_date（来源 8-K 首报日）→ 全 20 题 clean 评测；然后 P1

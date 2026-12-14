@@ -353,6 +353,71 @@ def spin_fields(text):
     return got
 
 
+
+_LEGAL_SUFFIXES = ("inc", "incorporated", "corp", "corporation", "co", "company", "ltd",
+                   "limited", "llc", "plc", "oy", "sa", "nv", "ag", "group", "holdings",
+                   "technologies", "the")
+_WORD_NUM = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
+             "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "twenty": 20}
+
+
+def _norm_name(value) -> str:
+    text = re.sub(r"[^a-z0-9 ]", " ", str(value).lower())
+    tokens = [t for t in text.split() if t not in _LEGAL_SUFFIXES]
+    return " ".join(tokens)
+
+
+def _num(token: str) -> float | None:
+    token = token.lower().strip()
+    if token in _WORD_NUM:
+        return float(_WORD_NUM[token])
+    try:
+        return float(token.replace(",", ""))
+    except ValueError:
+        return None
+
+
+def _norm_ratio(value) -> str:
+    text = str(value).lower().replace("–", "-").replace("—", "-")
+    m = re.search(r"([a-z0-9]+)\s*(?:-for-|for|to|-|:)\s*([a-z0-9]+)", text)
+    if not m:
+        return text.strip()
+    a, b = _num(m.group(1)), _num(m.group(2))
+    if a is None or b is None:
+        return text.strip()
+    return f"{a:g}-for-{b:g}"
+
+
+def _norm_money(value) -> float | None:
+    text = str(value).lower().replace(",", "")
+    m = re.search(r"\$?\s*(\d+(?:\.\d+)?)\s*(billion|million|bn|mn|b|m)?", text)
+    if not m:
+        return None
+    amount = float(m.group(1))
+    unit = m.group(2) or ""
+    if unit.startswith("b"):
+        amount *= 1e9
+    elif unit.startswith("m"):
+        amount *= 1e6
+    return amount
+
+
+def _field_matches(key: str, gt, agent) -> bool:
+    if key == "target":
+        return _norm_name(gt) == _norm_name(agent) or _norm_name(gt) in _norm_name(agent)
+    if key == "new_per_old":
+        return _norm_ratio(gt) == _norm_ratio(agent)
+    if key == "cash_consideration":
+        g, a = _norm_money(gt), _norm_money(agent)
+        if g is not None and a is not None:
+            return abs(g - a) <= max(1e5, 0.02 * abs(g))
+        return str(gt).lower().replace(" ", "") in str(agent).lower().replace(" ", "")
+    if key == "description":
+        return str(agent).lower().replace(" ", "") in str(gt).lower().replace(" ", "") or \
+               str(gt).lower().replace(" ", "") in str(agent).lower().replace(" ", "")
+    return str(agent).strip().lower() == str(gt).strip().lower()
+
+
 def evaluate(family, expected_dates, expected_terms, got):
     expected = {}
     if family == "STOCK_SPLIT":
@@ -387,10 +452,7 @@ def evaluate(family, expected_dates, expected_terms, got):
         av = got.get(k)
         ok = False
         if av is not None:
-            if k in ("cash_consideration", "new_per_old", "description"):
-                ok = str(av).lower().replace(" ", "") in str(v).lower().replace(" ", "") or str(v).lower().replace(" ", "") in str(av).lower().replace(" ", "")
-            else:
-                ok = str(av).strip().lower() == str(v).strip().lower()
+            ok = _field_matches(k, v, av)
         detail[k] = {"gt": v, "agent": av, "ok": ok}
         hits += ok
     return hits, len(expected), detail
