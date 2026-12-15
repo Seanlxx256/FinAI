@@ -40,7 +40,7 @@ from d2d import ledger as L  # noqa: E402
 
 OVERLAY_PATH = ROOT / "data/gt-announcement-overlay.json"
 FAMILIES = ("STOCK_SPLIT", "MERGER", "SPIN_OFF", "OTHER_CORPORATE_ACTION")
-EVENT_FORMS = {"8-K", "8-K/A", "425", "425/A", "S-4", "S-4/A", "10-12B", "10-12B/A", "DEFA14A"}
+EVENT_FORMS = {"8-K", "8-K/A", "425", "425/A", "S-4", "S-4/A", "10-12B", "10-12B/A", "DEFA14A", "IR-PR"}
 MERGER_KW = re.compile(r"merger agreement|acquisition of|to acquire|acquire .{0,60} for|tender offer|definitive agreement", re.I)
 
 # Item-code priority hints (8-K items).
@@ -77,14 +77,21 @@ def _signals(docs: list[dict], anchor: str, ticker: str, titles: dict):
     split_kw = merger_kw = spin_kw = 0
     for doc in docs:
         text = doc["text"]
-        if ca_extract.SPLIT_RX.search(text):
+        _split_fields = ca_extract.split_fields(text, anchor)
+        # A split whose stated dates are all BEFORE the announcement anchor is a
+        # past/retroactively-adjusted split (e.g. AMZN 20-for-1 effected 2022-05-27
+        # mentioned in the 2022-07-28 earnings release) — not the action announced now.
+        _split_dates = [v for v in _split_fields.values() if isinstance(v, str) and re.fullmatch(r"20\d\d-\d\d-\d\d", v)]
+        _stale_split = bool(_split_fields.get("new_per_old") and _split_dates and max(_split_dates) < anchor)
+        if ca_extract.SPLIT_RX.search(text) and not _stale_split:
             split_kw += 1
         if MERGER_KW.search(text):
             merger_kw += 1
         if ca_extract.SPIN_RX.search(text):
             spin_kw += 1
-        for k, v in ca_extract.split_fields(text, anchor).items():
-            split.setdefault(k, v)
+        if _split_fields and not _stale_split:
+            for k, v in _split_fields.items():
+                split.setdefault(k, v)
         for k, v in ca_extract.merger_fields(text, anchor).items():
             merger.setdefault(k, v)
         sub = ca_extract.spin_fields(text)
@@ -140,15 +147,94 @@ def detect_rule_family(docs: list[dict], anchor: str, ticker: str, titles: dict)
     return family, all_fields, scores, item_hints, kw
 
 
+SNIP_RX = re.compile(
+    r"stock split|share split|forward split|reverse split|\b\d+-for-\d+\b|\b\d+\s*:\s*\d+\b|"
+    r"merger agreement|agreement to acquire|definitive agreement|entered into .{0,40}merger|to acquire|"
+    r"acquisition of|acquire[sd]? .{0,40}|tender offer|business combination|"
+    r"spin-?off|spin-?out|separation|distribution of .{0,40}shares|exchange offer|"
+    r"repurchase|buy-?back|delist|going private|rights plan", re.I)
+
+
+SNIP_CATEGORIES = [
+    re.compile(r"(?:merger agreement|agreement and plan of merger|definitive agreement|entered into .{0,50}(?:merger|agreement)|to acquire|acquisition of|acquire[sd]? .{0,50}for|tender offer|business combination)", re.I),
+    re.compile(r"(?:stock split|share split|forward split|reverse split|\b\d+-for-\d+\b|\b\d+\s*:\s*\d+\b|retroactively adjusted)", re.I),
+    re.compile(r"(?:spin-?off|spin-?out|separation|distribution of .{0,50}shares|exchange offer)", re.I),
+    re.compile(r"(?:repurchase|buy-?back|delist|going private|rights plan)", re.I),
+]
+
+
+def _clean_head(text: str) -> str:
+    """First prose-like 420 chars (skip XBRL fact/tag soup at the top of 10-Qs)."""
+    best = ""
+    for pos in range(0, min(len(text), 9000), 400):
+        chunk = re.sub(r"\s+", " ", text[pos:pos + 420]).strip()
+        if not chunk:
+            continue
+        bad = sum(chunk.count(x) for x in (":", "http", "us-gaap", "xmlns", "Member"))
+        alpha = sum(c.isalpha() or c == " " for c in chunk) / max(1, len(chunk))
+        if bad <= 4 and alpha >= 0.72:
+            return chunk
+        if not best and alpha >= 0.55:
+            best = chunk
+    return best or re.sub(r"\s+", " ", text[:420]).strip()
+
+
+def _snippet(text: str, form: str = "", max_per_cat: int = 2) -> str:
+    """Headline + category-balanced, signal-ranked keyword windows."""
+    text = text or ""
+    parts = [_clean_head(text)]
+    for cat_idx, cat in enumerate(SNIP_CATEGORIES):
+        scored = []
+        for m in cat.finditer(text):
+            lo, hi = max(0, m.start() - 200), min(len(text), m.end() + 300)
+            chunk = re.sub(r"\s+", " ", text[lo:hi]).strip()
+            if not chunk or len(chunk) < 40:
+                continue
+            low = chunk.lower()
+            if sum(low.count(x) for x in ("us-gaap", "http", "member", "xmlns")) > 2:
+                continue
+            score = 0
+            if cat_idx == 0:
+                for kw, pts in (("to acquire", 4), ("entered into an agreement", 4), ("merger agreement", 5),
+                                ("definitive agreement", 4), ("acquisition of", 2), ("tender offer", 4),
+                                ("business combination", 3), ("$", 1)):
+                    if kw in low:
+                        score += pts
+            elif cat_idx == 1:
+                for kw, pts in (("stock split", 5), ("forward split", 5), ("reverse split", 5),
+                                ("retroactively adjusted", 2), ("effected", 1)):
+                    if kw in low:
+                        score += pts
+            elif cat_idx == 2:
+                for kw, pts in (("spin-off", 5), ("spinoff", 5), ("separation", 3), ("distribution of", 2)):
+                    if kw in low:
+                        score += pts
+            if any(chunk[:70] in p or p[:70] in chunk for p in parts):
+                continue
+            scored.append((score, -m.start(), chunk))
+        scored.sort(reverse=True)
+        for _score, _neg, chunk in scored[:max_per_cat]:
+            if any(chunk[:70] in p or p[:70] in chunk for p in parts):
+                continue
+            parts.append("…" + chunk)
+    return " ".join(parts)[:2400]
+
+
 def classify_family_llm(client, ticker: str, anchor: str, docs: list[dict],
                         rule_family: str, rule_scores: dict, item_hints: dict) -> dict:
-    """LLM family classifier; receives 8-K items + rule prior and must verify independently."""
-    event_docs = [d for d in docs if d.get("form") in EVENT_FORMS] or docs
+    """LLM family classifier with keyword-hit snippets and periodic-report support."""
+    ev_forms = ("8-K", "8-K/A", "425", "425/A", "S-4", "S-4/A", "10-12B", "10-12B/A", "IR-PR")
+    event_docs = [d for d in docs if d.get("form") in ev_forms]
+    periodic_docs = [d for d in docs if d.get("form") not in ev_forms and d.get("form") != "DEFA14A"]
     chosen = sorted(event_docs, key=lambda d: (
-        0 if d.get("form") in ("8-K", "8-K/A", "425", "425/A", "S-4", "S-4/A", "10-12B", "10-12B/A") else 1,
-        abs((base.dt.date.fromisoformat(d["filed"]) - base.dt.date.fromisoformat(anchor)).days)))[:6]
+        0 if d.get("form") in ev_forms else 1,
+        0 if any(c in (d.get("items") or "") for c in ("1.01", "2.01", "8.01", "2.02")) else 1,
+        abs((base.dt.date.fromisoformat(d["filed"]) - base.dt.date.fromisoformat(anchor)).days)))[:4]
+    # Periodic reports (10-Q/10-K) are supporting evidence: they often describe a deal
+    # signed days before the anchor even when the issuer files no 8-K that day (e.g. AMZN–One Medical).
+    chosen += sorted(periodic_docs, key=lambda d: abs((base.dt.date.fromisoformat(d["filed"]) - base.dt.date.fromisoformat(anchor)).days))[:2]
     excerpts = "\n\n".join(
-        f"--- {d['form']} filed={d['filed']} items={d.get('items', '')} {d['url']}\n{d['text'][:1500]}"
+        f"--- {d['form']} filed={d['filed']} items={d.get('items', '')} {d['url']}\n{_snippet(d['text'])}"
         for d in chosen)
     user = (
         f"Ticker {ticker}. Point-in-time task date (announcement date): {anchor}.\n"
@@ -156,10 +242,17 @@ def classify_family_llm(client, ticker: str, anchor: str, docs: list[dict],
         "Choices: STOCK_SPLIT (forward/reverse stock split), MERGER (acquisition/merger/tender offer), "
         "SPIN_OFF (spin-off/separation/exchange offer), OTHER_CORPORATE_ACTION (buyback, own-share tender, delisting, etc.).\n"
         f"Rule-based prior: {rule_family} (scores={json.dumps(rule_scores)}, item_hints={json.dumps(item_hints)}). "
-        "The prior can be wrong; ignore routine mentions of older acquisitions/splits in periodic reports.\n"
+        "The prior can be wrong.\n"
+        "IMPORTANT: choose the action NEWLY ANNOUNCED around the task date. Ignore actions that were already "
+        "effective/completed before the task date or are mentioned only as retroactive adjustments — e.g. "
+        "'20-for-1 stock split effected on May 27, 2022' in a July 2022 earnings release is NOT a new split; "
+        "but 'On July 21, 2022, we entered into a merger agreement to acquire ...' in the Q2 10-Q IS the new deal. "
+        "Periodic reports can disclose an agreement signed shortly before the task date (e.g. the Q2 10-Q says "
+        "'On July 21, 2022, we entered into a merger agreement to acquire 1Life Healthcare ... for approximately $3.5 billion'). "
+        "If such a newly signed merger/acquisition is present, choose MERGER even if the same filing also mentions an old split.\n"
         "8-K item meanings: 2.01=completion of acquisition/disposition; 1.01=material definitive agreement; "
         "2.02=earnings (may announce a split); 8.01=other events (split, buyback, etc.).\n\n"
-        "Documents:\n" + excerpts + "\n\n"
+        "Documents (keyword-hit snippets):\n" + excerpts + "\n\n"
         'Return JSON only: {"family": "<one of STOCK_SPLIT|MERGER|SPIN_OFF|OTHER_CORPORATE_ACTION>", '
         '"confidence": 0.0-1.0, "reason": "short reason", "quote": "exact sentence", "source": "document URL"}.')
     try:
@@ -259,6 +352,44 @@ def evaluate_pit(ev: dict, fields: dict, family: str, anchor: str, forward_days:
     }
 
 
+
+def _ir_docs(ticker: str, start: str, end: str, anchor: str) -> list[dict]:
+    """Issuer IR / Q4 press releases in the anchor window (auto registry, robots-respecting)."""
+    try:
+        from d2d.net import Fetcher, Recorder
+        from d2d.model import SourceType
+        from d2d.sources.q4 import Q4Adapter, strip_html
+        from urllib.parse import urlsplit
+    except Exception:
+        return []
+    reg_path = ROOT / "data/watchlists/jglo-us-46/ir_merged.json"
+    if not reg_path.exists():
+        return []
+    home = ((json.loads(reg_path.read_text()).get(ticker) or {}).get("ir_home") or "")
+    host = urlsplit(home).netloc
+    if not host:
+        return []
+    s_date, e_date = base.dt.date.fromisoformat(start), base.dt.date.fromisoformat(end)
+    cache = ROOT / "data/ca_ledger/snapshots"
+    fetcher = Fetcher(cache, Recorder("pit-ir"), allowed_hosts={host}, timeout=8, content_parse=True)
+    out = []
+    for year in sorted({s_date.year, e_date.year}):
+        try:
+            releases = Q4Adapter(fetcher).releases(f"https://{host}", year)
+        except Exception:
+            continue
+        for rel in releases:
+            try:
+                rd = base.dt.date.fromisoformat(rel.published)
+            except (TypeError, ValueError):
+                continue
+            if s_date <= rd <= e_date:
+                out.append({"form": "IR-PR", "filed": rel.published, "url": rel.url,
+                            "text": strip_html(rel.body or ""), "items": "", "accession": ""})
+    out.sort(key=lambda d: abs((base.dt.date.fromisoformat(d["filed"]) - base.dt.date.fromisoformat(anchor)).days))
+    return out[:8]
+
+
 def process(ev: dict, cmap: dict, titles: dict, overlay: dict, args) -> dict | None:
     ticker = ev["security_id"].split(":")[1].upper()
     anchor, anchor_key, anchor_source = task_anchor(ev, overlay)
@@ -270,6 +401,15 @@ def process(ev: dict, cmap: dict, titles: dict, overlay: dict, args) -> dict | N
     docs = base.documents_for(cmap[ticker], ann - base.dt.timedelta(days=args.back_days),
                               ann + base.dt.timedelta(days=args.forward_days), anchor=ann,
                               max_filings=args.max_filings, max_docs=args.max_docs)
+    if getattr(args, "with_ir", True):
+        try:
+            ir_docs = _ir_docs(ticker, (ann - base.dt.timedelta(days=args.back_days)).isoformat(),
+                               (ann + base.dt.timedelta(days=args.forward_days)).isoformat(), anchor)
+            if ir_docs:
+                # IR releases first for family detection, then SEC evidence; keep SEC first for field extraction bias.
+                docs = docs + ir_docs
+        except Exception:
+            pass
     rule_family, all_fields, rule_scores, item_hints, kw = detect_rule_family(docs, anchor, ticker, titles)
     family, family_meta = decide_family(rule_family, rule_scores, docs, ticker, anchor, item_hints, args)
     got = dict(all_fields.get(family, {}))
@@ -401,6 +541,8 @@ def main() -> None:
     ap.add_argument("--verify-model", default=R.VERIFY_MODEL_DEFAULT)
     ap.add_argument("--escalate-model", default=R.ESCALATE_MODEL_DEFAULT)
     ap.add_argument("--no-escalate", dest="escalate", action="store_false", default=True)
+    ap.add_argument("--no-ir", dest="with_ir", action="store_false", default=True,
+                    help="disable issuer IR/Q4 press-release discovery (SEC only)")
     ap.add_argument("--back-days", type=int, default=14)
     ap.add_argument("--forward-days", type=int, default=60)
     ap.add_argument("--max-filings", type=int, default=8)
