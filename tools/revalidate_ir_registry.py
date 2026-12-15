@@ -40,11 +40,12 @@ def issuer_names() -> dict:
 
 def official_content(text: str, ticker: str, name: str) -> bool:
     low = (text or "").lower()
-    if ticker.lower() in low:
+    compact = re.sub(r"[^a-z0-9]", "", low)
+    if ticker.lower() in low or ticker.lower() in compact:
         return True
     tokens = [t for t in re.findall(r"[a-z0-9]+", (name or "").lower()) if len(t) >= 3
               and t not in ("inc", "corp", "corporation", "company", "holdings", "group", "the", "limited", "plc")]
-    return any(t in low for t in tokens)
+    return any(t in low or t in compact for t in tokens)
 
 
 def check_url(url: str, ticker: str, name: str, fetcher: Fetcher) -> dict:
