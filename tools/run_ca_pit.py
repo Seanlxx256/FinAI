@@ -268,8 +268,16 @@ def classify_family_llm(client, ticker: str, anchor: str, docs: list[dict],
     try:
         response = client.complete(system="You classify corporate-action announcements for a US issuer.",
                                    user=user, max_output_tokens=500, timeout=120)
-    except Exception:
-        return {"family": "", "confidence": 0.0, "reason": "classifier call failed"}
+        # One retry on transient provider errors; do not hammer on HTTP 429/rate-limit.
+        if getattr(response, "error", None) and "429" not in str(getattr(response, "error", "")):
+            time.sleep(2)
+            response = client.complete(system="You classify corporate-action announcements for a US issuer.",
+                                       user=user, max_output_tokens=500, timeout=120)
+    except Exception as exc:
+        return {"family": "", "confidence": 0.0, "reason": f"classifier call failed: {type(exc).__name__}: {exc}"[:240]}
+    provider_error = getattr(response, "error", None)
+    if provider_error:
+        return {"family": "", "confidence": 0.0, "reason": f"classifier call failed: {provider_error}"[:240]}
     text = getattr(response, "text", "") or ""
     parsed = {}
     decoder = json.JSONDecoder()
@@ -593,6 +601,7 @@ def process(ev: dict, cmap: dict, titles: dict, overlay: dict, args) -> dict | N
                 else:
                     verdict_log[k] = "difference_without_quote_kept_rule"
     stats = base.get_stats()
+    llm_failed = bool(args.llm and not args.rules_only and not llm_skipped and not (models_usage and any(u.get("calls") for u in models_usage)))
     evidence = R._build_evidence(got, docs, llm_quotes, rule_keys)
     score = evaluate_pit(ev, got, family, anchor, args.forward_days, evidence)
     model_used = "+".join(models_used) if models_used else "rules-only"
@@ -626,9 +635,11 @@ def process(ev: dict, cmap: dict, titles: dict, overlay: dict, args) -> dict | N
         "fields": got, "evidence": evidence,
         "verification": {"model_used": "+".join(models_used) if models_used else "rules-only",
                          "escalated": len(models_used) > 1, "escalation_reason": escalation_reason,
+                         "llm_failed": llm_failed,
                          "models": models_usage, "confirmed": sorted(confirmed),
                          "corrections": corrections, "verdicts": verdict_log},
         "metrics": {"duration_s": round(time.monotonic() - started, 2), "documents": len(docs),
+                    "llm_failed": llm_failed,
                     "requests": stats.get("requests", 0), "bytes": stats.get("bytes", 0),
                     "model_calls": sum(u["calls"] for u in models_usage)
                     + (1 if family_meta.get("family_model") else 0),

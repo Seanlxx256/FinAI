@@ -3,7 +3,35 @@ from tools.run_other_ca import _field_matches
 from tools.run_ca_pit import evaluate_pit
 
 
+class _FakeClient:
+    def __init__(self, responses):
+        self.responses = list(responses)
+        self.calls = 0
+
+    def complete(self, **kwargs):
+        self.calls += 1
+        return self.responses.pop(0)
+
+
 class PitFieldRoleTests(unittest.TestCase):
+    def test_classifier_does_not_retry_on_429(self):
+        from types import SimpleNamespace
+        from tools.run_ca_pit import classify_family_llm
+        client = _FakeClient([SimpleNamespace(text="", error="HTTPError: HTTP Error 429: model request rejected")])
+        got = classify_family_llm(client, "BURL", "2026-11-24", [], "MERGER", {}, {})
+        self.assertEqual(client.calls, 1)
+        self.assertEqual(got["family"], "")
+        self.assertIn("429", got["reason"])
+
+    def test_classifier_retries_transient_error_once(self):
+        from types import SimpleNamespace
+        from tools.run_ca_pit import classify_family_llm
+        ok = SimpleNamespace(text='{"family":"OTHER_CORPORATE_ACTION","confidence":0.9,"reason":"buyback"}', error=None)
+        client = _FakeClient([SimpleNamespace(text="", error="timeout"), ok])
+        got = classify_family_llm(client, "BURL", "2026-11-24", [], "MERGER", {}, {})
+        self.assertEqual(client.calls, 2)
+        self.assertEqual(got["family"], "OTHER_CORPORATE_ACTION")
+
     def test_bilingual_description_match(self):
         self.assertTrue(_field_matches("description", "获授权回购额度 $750,000,000",
                                        "The Board authorized an additional share repurchase of up to $750 million."))

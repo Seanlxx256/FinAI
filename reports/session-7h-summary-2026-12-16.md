@@ -31,7 +31,7 @@
 - WFC/USB 官方 lead 恢复；8 家 IR 仍 robots/WAF 阻断。
 
 ## 限制 / 未完成
-- **LLM provider 429**：04:35–05:30 起 mini/sol 均 429；PIT 20 题采用 **可审计组合**（R11 全量 19 题 + R12 EW 规则单题 + NVDA alias 重评，`reports/non-dividend-pit-composed-manifest.json`）；股息 36/40 为 R0 基线未重跑。配额恢复后应运行：`python3 tools/run_ca_pit.py --forward-days 60 --out reports/non-dividend-pit-results.jsonl`，再 `python3 tools/refresh_webapp.py`、`python3 tools/final_regression.py`。
+- **LLM provider 429**：04:35–05:50 起 mini/sol 均 429（详见 `reports/llm-429-incident-2026-12-16.md`）；PIT 20 题采用 **可审计组合**（R11 全量 19 题 + R12 EW 规则单题 + NVDA alias 重评，`reports/non-dividend-pit-composed-manifest.json`）；股息 36/40 为 R0 基线未重跑。配额恢复后应运行：`python3 tools/run_ca_pit.py --forward-days 60 --out reports/non-dividend-pit-results.jsonl`，再 `python3 tools/refresh_webapp.py`、`python3 tools/final_regression.py`。
 - ATD blocked；8 家 IR robots/WAF blocked；EW 以外的 11/20 公告日来自手工 overlay；无未调参 holdout；PIT IR/Q4 仅 Q4 平台（另有官方 lead）。
 - 加拿大 TMX `exDividendDate` 等于 record date（非交易所 ex-date）；GT `ex_date` 记 TMX 值并标注。
 
