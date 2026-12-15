@@ -366,10 +366,29 @@ def merger_fields(text: str, anchor: str | None = None) -> dict:
             if "completion_date" in out:
                 break
     if "completion_date" not in out:
+        # Deal sentences often state "On February 6, 2026 (the "acquisition date"), ... acquired ..."
+        for sent in sentences:
+            if re.search(r"acquisition date|acquired .{0,80} on |completed .{0,80} on ", sent, re.I):
+                for _s, _e, iso in dates_in(sent):
+                    out["completion_date"] = iso
+                    break
+            if "completion_date" in out:
+                break
+    if "completion_date" not in out:
         # "completed ... on <date>" may span a line break; bounded forward lookup
         fallback = _date_after(scope, re.compile(r"complet(?:ed|ion)", re.I), limit=240)
         if fallback:
             out["completion_date"] = fallback
+    # If the sentence naming the target also states the "acquisition date"/"acquired ... on",
+    # prefer that date over a later litigation/court date elsewhere in the same note.
+    if out.get("target"):
+        _tok = out["target"].split()[0].lower()
+        for sent in sentences:
+            if _tok and _tok in sent.lower() and re.search(r"acquisition date|acquired .{0,80} on ", sent, re.I):
+                _ds = [iso for _s, _e, iso in dates_in(sent)]
+                if _ds:
+                    out["completion_date"] = _ds[0]
+                    break
     explicit_cash = re.search(
         r"cash consideration(?:\s+of|\s+totaling|\s+was)?(?:\s+approximately)?\s*\$\s*"
         r"([\d,.]+)\s*(million|billion)", text, re.I)

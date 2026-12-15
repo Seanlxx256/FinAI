@@ -339,11 +339,18 @@ def _field_roles(ev_id: str) -> dict:
 def evaluate_pit(ev: dict, fields: dict, family: str, anchor: str, forward_days: int,
                  evidence: list[dict]) -> dict:
     """Score against the PIT GT contract: announced fields vs later-confirmation/late-disclosed fields."""
-    hits, total, detail = base.evaluate(ev["family"], ev["dates"], ev["terms"], fields)
+    roles = _field_roles(ev["id"])
+    aliases = roles.get("field_aliases") or {}
+    eval_fields = dict(fields)
+    aliases_applied = {}
+    for gt_field, agent_field in aliases.items():
+        if eval_fields.get(agent_field) not in (None, ""):
+            eval_fields[gt_field] = eval_fields[agent_field]
+            aliases_applied[gt_field] = agent_field
+    hits, total, detail = base.evaluate(ev["family"], ev["dates"], ev["terms"], eval_fields)
     expected = set(detail)
     future_roles = PIT_FUTURE_FIELDS.get(ev["family"], set())
     future_fields = sorted(expected & future_roles)
-    roles = _field_roles(ev["id"])
     late_roles = roles.get("late_disclosed") or {}
     late_disclosed_fields = sorted((expected - future_roles) & set(late_roles))
     announced_fields = sorted(expected - future_roles - set(late_roles))
@@ -372,6 +379,7 @@ def evaluate_pit(ev: dict, fields: dict, family: str, anchor: str, forward_days:
         "late_evidence_fields": late_evidence,
         "late_disclosed_fields": late_disclosed_fields,
         "late_disclosed_evidence": {k: late_roles[k] for k in late_disclosed_fields},
+        "field_aliases_applied": aliases_applied,
         "hits": hits, "total": total,
         "missing": [f for f, v in detail.items() if not v.get("ok")],
     }
@@ -503,6 +511,16 @@ def process(ev: dict, cmap: dict, titles: dict, overlay: dict, args) -> dict | N
     got = dict(all_fields.get(family, {}))
     if family == "OTHER_CORPORATE_ACTION" and not got.get("description"):
         got.update(_other_fields(docs, anchor))
+    if family == "MERGER" and not (got.get("target") and got.get("cash_consideration")):
+        # The deal may be disclosed only in a periodic report (EW-Autus: Q1 10-Q;
+        # no 8-K/press release at announcement). Prefer periodic-document merger fields
+        # when event-form documents do not yield both target and cash.
+        _per = [d for d in docs if d.get("form") not in ("8-K", "8-K/A", "425", "425/A", "S-4", "S-4/A",
+                                                         "10-12B", "10-12B/A", "DEFA14A", "IR-PR")]
+        if _per:
+            _s2, _m2, _sp2, _kw2 = _signals(_per, anchor, ticker, titles)
+            if _m2.get("target") and _m2.get("cash_consideration"):
+                got.update({k: v for k, v in _m2.items() if v})
     rule_keys = set(got.keys())
     rule_snapshot = dict(got)
     rule_evidence = R._build_evidence(got, docs, {}, set(got.keys()))

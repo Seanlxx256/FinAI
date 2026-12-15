@@ -672,7 +672,7 @@ def main() -> None:
         "evidence_coverage": sum(1 for r in non_div if r["evidence"]),
         "escalated_cases": sum(1 for r in non_div if r["metrics"].get("escalated")),
         "source": "reports/non-dividend-pit-results.jsonl (ticker + announcement date only)",
-        "note": "full_pass compares all GT fields (includes post-announcement confirmation = GT look-ahead); pit_pass excludes completion/child-ticker confirmation fields; 11/19 anchors are curated overlay dates.",
+        "note": f"full_pass compares all GT fields (includes post-announcement confirmation = GT look-ahead); pit_pass excludes completion/child-ticker confirmation and late-disclosed fields; {len(nd_overlay)}/{nd_cases} anchors are curated overlay dates.",
     }
     ca_eval = [r for r in canada if r["status"] != "blocked"]
     ca_summary = {

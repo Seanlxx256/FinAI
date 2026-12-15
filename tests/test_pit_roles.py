@@ -24,6 +24,32 @@ class PitFieldRoleTests(unittest.TestCase):
         self.assertEqual(s["late_disclosed_fields"], ["cash_consideration"])
         self.assertFalse(s["full_pass"])
 
+    def test_nvda_effective_date_alias(self):
+        ev = {"id": "nvda-split-20240610", "family": "STOCK_SPLIT",
+              "dates": {"announcement_date": "2024-05-22", "effective_date": "2024-06-10", "record_date": "2024-06-06"},
+              "terms": {"new_per_old": {"new": 10, "old": 1}}}
+        fields = {"new_per_old": "10-for-1", "announcement_date": "2024-05-22", "effective_date": "2024-06-06",
+                  "market_effective_date": "2024-06-10", "record_date": "2024-06-06"}
+        s = evaluate_pit(ev, fields, "STOCK_SPLIT", "2024-05-22", 60, [])
+        self.assertTrue(s["pit_pass"])
+        self.assertTrue(s["full_pass"])
+        self.assertEqual(s["field_aliases_applied"], {"effective_date": "market_effective_date"})
+
+    def test_ew_overlay_and_merger_fields(self):
+        import json
+        from pathlib import Path
+        root = Path(__file__).resolve().parents[1]
+        ov = json.loads((root / "data/gt-announcement-overlay.json").read_text())
+        self.assertEqual(ov["ew-autus-20260206"]["announcement_date"], "2026-05-06")
+        ev = {"id": "ew-autus-20260206", "family": "MERGER",
+              "dates": {"completion_date": "2026-02-06"},
+              "terms": {"cash_consideration": "$35.1 million cash; contingent consideration disclosed",
+                        "target": "Autus Valve Technologies, Inc."}}
+        fields = {"target": "Autus", "cash_consideration": "$35.1 million", "completion_date": "2026-02-06"}
+        s = evaluate_pit(ev, fields, "MERGER", "2026-05-06", 60, [])
+        self.assertTrue(s["pit_pass"])
+        self.assertTrue(s["full_pass"])
+
     def test_late_disclosed_azo_target_only(self):
         ev = {"id": "azo-imc-20140927", "family": "MERGER",
               "dates": {"completion_date": "2014-09-27"},

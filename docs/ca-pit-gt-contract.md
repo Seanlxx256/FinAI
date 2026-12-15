@@ -26,9 +26,10 @@
 
 ## 3. 已知 GT 缺口（需要补）
 - AVGO–VMware、MSFT–Activision 的 GT 只有 `completion_date`（无 target/cash），PIT 下无可计分公告字段 → `pit_na`；建议补 target / consideration。
-- EW–Autus 无公告日（overlay 待补）；补前该题跳过。
+- EW–Autus 公告日已补（R12）：首个公开披露为 **2026-05-06 Q1 2026 10-Q**（`ew-20260331.htm`；完成日 2026-02-06）；SEC FTS 'Autus' 无更早 8-K/新闻稿。overlay 已写入，EW 纳入 20 题。
 - 拆股日期虽按公告条款处理，但若 GT 日期实际只在数月后的修订文件中出现（而非公告/招股/新闻稿），需在 GT 中标记 `disclosed_at`；当前以 `late_evidence_fields` 暴露（AVGO effective_date、JNJ-Kenvue parent_ticker）。
-- **NVDA 拆股 effective_date 口径**：GT 用拆股调整后交易起始日 2024-06-10；公告/8-K 通常给 legal/distribution 2024-06-07 + market_effective 2024-06-10。当前 PIT 仍按 6/7 输出，PIT 16/17 唯一失败为此口径差异（非抽取缺失）；建议 GT 同时接受两者或标注 market 口径。
+- **NVDA 拆股 effective_date 口径（已用 alias 解决）**：GT 用拆股调整后交易起始日 2024-06-10；8-K 给 legal/distribution 2024-06-07 + trading split-adjusted 2024-06-10。`data/pit-field-roles.json` 的 `field_aliases: {"effective_date": "market_effective_date"}` 让 PIT/full 用 market_effective_date 对 GT effective_date；NVDA 现 PIT+full 通过。
+- **EW–Autus 公告时文档**：公告日为 10-Q 披露日（2026-05-06），8-K 无该交易；PIT 在事件类文档未给出 target+cash 时回退 10-Q/10-K 的 merger 字段（target Autus、cash $35.1M、acquisition date 2026-02-06）。
 
 ## 4. 发现侧优先级
 1. 8-K items：`2.01`（完成收购/处置）→ MERGER/SPIN_OFF；`1.01`（重大协议）→ MERGER/SPIN_OFF；`8.01`/`2.02` → 拆股/其他；`425`/`S-4`/`10-12B` → MERGER/SPIN_OFF。
