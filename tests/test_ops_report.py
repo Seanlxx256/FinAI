@@ -30,9 +30,10 @@ class OpsReportTests(unittest.TestCase):
             payload = generate(Path(td) / "latest.json", Path(td) / "ops.md", history=False)
             self.assertEqual(payload["metrics"]["dividend"]["pass"], 36)
             self.assertEqual(payload["metrics"]["canada"]["pass"], 19)
+            self.assertEqual(payload["metrics"]["non_dividend"]["pit_pass"], 18)
             self.assertEqual(payload["ir"]["last_verified_coverage"], "46/46")
             self.assertEqual(len(payload["ir"]["review"]), 8)
-            self.assertEqual(payload["counts"]["rows"], 79)
+            self.assertEqual(payload["counts"]["rows"], 80)
             self.assertLess(payload["versions"]["snapshot_total_bytes"], 2 * 1024 * 1024)
             self.assertIn("CA Ops Report", (Path(td) / "ops.md").read_text())
 
