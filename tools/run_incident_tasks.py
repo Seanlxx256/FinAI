@@ -163,10 +163,30 @@ def evaluate(candidate_dir, incident):
     for ticker, metadata in conn.execute(
             "SELECT ticker, metadata FROM discovery_candidate WHERE ticker=?", (incident["ticker"],)):
         payload = json.loads(metadata)
-        fields = {s["field"]: s["value"] for s in payload.get("field_suggestions", [])}
+        suggestions = payload.get("field_suggestions", [])
+        fields = {s["field"]: s["value"] for s in suggestions}
         fields.setdefault("announcement_date", payload.get("publication_date"))
         fields["ticker"] = ticker
-        found.append(fields)
+        # A document can state several amounts for the same field (current quarter
+        # vs trailing twelve months vs prior-year comparative). Evaluate each
+        # emitted suggestion as an alternative instead of letting dict-last win.
+        by_field: dict[str, list] = {}
+        for suggestion in suggestions:
+            values = by_field.setdefault(suggestion.get("field", ""), [])
+            if suggestion.get("value") not in values:
+                values.append(suggestion.get("value"))
+        variants = [fields]
+        for field, values in by_field.items():
+            if len(values) > 1 and field:
+                variants = [dict(v, **{field: value}) for v in variants for value in values[:8]]
+                if len(variants) > 64:
+                    variants = variants[:64]
+        seen = set()
+        for variant in variants:
+            key = tuple(sorted((str(k), str(v)) for k, v in variant.items()))
+            if key not in seen:
+                seen.add(key)
+                found.append(variant)
         # A declaration with more than one tranche stores the other tranches as
         # competing components. They are real answers for their own event, so a
         # second announcement date must be scored against them too.
