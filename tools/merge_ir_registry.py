@@ -39,19 +39,24 @@ def merge(auto: dict, manual: dict, extras: list[dict] | None = None):
         if a.get("status") == "failed" or not ah:
             entry = {"ir_home": mh, **entry}
             source = "manual_fallback"
-            review.append({"ticker": ticker, "issue": "auto_failed", "auto": ah, "manual": mh,
+            reason = "robots_or_network_blocked" if (a.get("robots_blocked") or a.get("errors")) else "auto_failed"
+            review.append({"ticker": ticker, "issue": "auto_failed", "reason": reason, "auto": ah, "manual": mh,
                            "robots_blocked": len(a.get("robots_blocked") or [])})
         elif root(ah) == root(mh):
             entry = {"ir_home": ah, **entry}
             source = "auto_verified"
         elif a.get("status") == "verified":
-            entry = {"ir_home": ah, **entry}
-            source = "auto_conflict"
-            review.append({"ticker": ticker, "issue": "root_mismatch", "auto": ah, "manual": mh})
+            # A verified auto guess may still be a non-IR site (e.g. a locations
+            # subdomain). Keep the manual IR entry and flag it for review until
+            # the auto entry is confirmed to be the issuer's IR/newsroom home.
+            entry = {"ir_home": mh, **entry}
+            source = "auto_conflict_manual_kept"
+            review.append({"ticker": ticker, "issue": "root_mismatch", "reason": "independent_ir_domain",
+                           "auto": ah, "manual": mh})
         else:
             entry = {"ir_home": mh, **entry}
             source = "manual_fallback"
-            review.append({"ticker": ticker, "issue": "auto_partial_mismatch", "auto": ah, "manual": mh})
+            review.append({"ticker": ticker, "issue": "auto_partial_mismatch", "reason": "host_only_or_ir_subpath", "auto": ah, "manual": mh})
         merged[ticker] = entry
         manifest[ticker] = {"source": source, "ir_home": entry["ir_home"], "auto_ir_home": ah,
                             "auto_status": a.get("status", ""), "auto_platform": a.get("platform", ""),

@@ -50,3 +50,11 @@
 - 端到端验证：**BMY 2026-09-16 股息 → PASS**（core_missing=[]；record 2026-10-02 / pay 2026-11-02 / amount 0.63 / announcement 2026-09-16；Q4 通道 marked `ISSUER_Q4`；耗时 136s）。
 - 测试：新增 `tests/test_registry_selection.py`（合并版优先 / 手动回退 / `CA_IR_SOURCE=manual`），全套测试全绿。
 - 覆盖：auto verified 25/46；与手工同域 35/46（76%）；复核清单 11 家（见 `data/registries/ir_review.json`）。
+
+## 17:40 更新：修复 HTML 链接提取（Fetcher 规范化文本 vs 原始快照）+ DIS 自动命中
+
+- 发现 bug：`Fetcher.text` 是规范化纯文本（约 5KB），`<a href>` 全部丢失；链接/外域发现改读 `doc.snapshot_path` 的**原始 HTML**（约 238KB）。
+- **DIS**：自动发现链 主页 → `theadwaltdisneycompany.com` → `investors.thewaltdisneycompany.com` → `https://thewaltdisneycompany.com/press-releases/`，**与手工完全一致**（verified）。
+- **WFC**：raw HTML 仍未暴露 `newsroom.wf.com`（自动误收 `locations.wellsfargo.com` 为 verified 误报）→ 合并策略改严：root mismatch 一律保留手工 IR 并进复核，不再自动采用（`auto_conflict_manual_kept`）。
+- 复核 11 家现状（均为合规/网络阻断或独立域未被主页暴露）：MCD/AZO/DOV/MAR/TSLA/WDC（robots 401/403/denied）、MS/BURL（网络/robots）、WFC（独立域未暴露）、USB（品牌域 usbank.com 无法从公司名/年报推导）。
+- 合并结果：auto verified 26/46；同域匹配 manual **36/46（78%）**；11 家 manual fallback + 复核。

@@ -179,7 +179,12 @@ def name_domain_candidates(name: str, ticker: str) -> list[str]:
     all_words = [w for w in re.findall(r"[a-z0-9]+", (name or "").lower())
                  if w not in ("inc", "corp", "corporation", "co", "ltd", "plc", "limited", "holdings", "holding", "group")]
     if len(all_words) >= 2:
-        out.append("".join(all_words) + ".com")
+        joined = "".join(all_words)
+        out.append(joined + ".com")
+        # Legal-name forms: "Walt Disney Co" -> thewaltdisneycompany.com / waltdisneycompany.com.
+        out.append("the" + joined + "company.com")
+        out.append(joined + "company.com")
+        out.append("the" + joined + ".com")
     if ticker and ticker.isalpha():
         out.append(ticker.lower() + ".com")
     seen, res = set(), []
@@ -358,8 +363,12 @@ def discover_ticker(ticker: str, cik: int, name: str, cache: Path, end_year: int
     # Name-guess hosts go right after the declared hosts (content-verified below).
     declared_hosts = [d["host"] for d in declared]
     guess_hosts = []
-    for g in name_guesses:
-        for h in (f"www.{g}", g, f"investor.{g}", f"ir.{g}", f"news.{g}"):
+    # Strong guesses first; only www + bare host per guess so legal-name domains
+    # (thewaltdisneycompany.com) are reached within the probe budget.
+    ordered_guesses = sorted(name_guesses, key=lambda g: (
+        0 if g.startswith(("the", "about")) or g in (f"{ticker.lower()}.com",) else 1, len(g)))
+    for g in ordered_guesses:
+        for h in (g, f"www.{g}"):
             if h not in declared_hosts and h not in guess_hosts:
                 guess_hosts.append(h)
     candidates = declared_hosts + guess_hosts + [h for h in candidates if h not in declared_hosts and h not in guess_hosts]
@@ -389,7 +398,17 @@ def discover_ticker(ticker: str, cik: int, name: str, cache: Path, end_year: int
         if not ok:
             return
         html = doc.text or ""
-        low_html = html.lower()
+        # Fetcher.text is normalized plain text; link extraction needs the raw
+        # snapshot HTML (doc.snapshot_path) or every <a href> is lost.
+        raw_html = ""
+        snap = getattr(doc, "snapshot_path", "")
+        if snap:
+            try:
+                raw_html = Path(snap).read_text(errors="ignore")
+            except OSError:
+                raw_html = ""
+        link_html = raw_html if len(raw_html) > len(html) else html
+        low_html = (link_html or html).lower()
         # Guess-derived hosts must prove issuer identity on the page:
         # ticker token, normalized company name, or >=2 distinctive name tokens.
         is_guess = _root_domain(host) in guess_roots
@@ -408,7 +427,7 @@ def discover_ticker(ticker: str, cik: int, name: str, cache: Path, end_year: int
         reachable_html[host] = html
         if ir_host_rx.match(host) and best_score < 5:
             best_ir, best_score, best_host = base, 5, host
-        plat = detect_platform(html, getattr(doc, "url", ""))
+        plat = detect_platform(link_html, getattr(doc, "url", ""))
         if plat != "other" and platform == "other":
             platform = plat
         if q4_probes < 4 and (plat == "Q4" or not q4_info):
@@ -418,13 +437,13 @@ def discover_ticker(ticker: str, cik: int, name: str, cache: Path, end_year: int
                 q4_info, platform = found, "Q4"
                 if best_score < 7:
                     best_ir, best_score, best_host = base, 7, host
-        links = extract_ir_links(html, host)
+        links = extract_ir_links(link_html, host)
         # Deeper press-release/archive page on the same host has priority.
         same_host = [x for x in links if x["host"] == host]
         if same_host and same_host[0]["score"] > best_score:
             best_ir, best_score = same_host[0]["url"], same_host[0]["score"]
         # Queue official-looking external domains linked from the page (aboutamazon.com, newsroom.wf.com, ...) for a second pass.
-        for m in re.finditer(r'href=["\'](https?://[^"\']+)["\']', html or "", re.I):
+        for m in re.finditer(r'href=["\'](https?://[^"\']+)["\']', link_html or "", re.I):
             try:
                 h = urlsplit(m.group(1)).netloc.lower().replace("www.", "")
             except ValueError:
@@ -485,6 +504,7 @@ def main() -> None:
     ap.add_argument("--emit-ir-json", default="", help="write ir.json-compatible file")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--q4-year", type=int, default=2026)
+    ap.add_argument("--refresh-robots", action="store_true", help="clear cached robots states (incl. stale unreachable/TLS failures) before probing")
     args = ap.parse_args()
     watch = json.loads(Path(args.watchlist).read_text())
     issuers = watch.get("issuers") or {}
@@ -493,6 +513,12 @@ def main() -> None:
     if args.limit:
         tickers = tickers[:args.limit]
     cache = Path(args.cache)
+    if args.refresh_robots:
+        import shutil
+        robots_dir = cache.parent / "robots"
+        if robots_dir.exists():
+            shutil.rmtree(robots_dir, ignore_errors=True)
+        print(f"cleared robots cache: {robots_dir}", flush=True)
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     existing = json.loads(out_path.read_text()) if out_path.exists() else {}
