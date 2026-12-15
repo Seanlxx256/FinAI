@@ -29,7 +29,7 @@ class OpsReportTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             payload = generate(Path(td) / "latest.json", Path(td) / "ops.md", history=False)
             self.assertEqual(payload["metrics"]["dividend"]["pass"], 36)
-            self.assertEqual(payload["metrics"]["canada"]["pass"], 18)
+            self.assertEqual(payload["metrics"]["canada"]["pass"], 19)
             self.assertEqual(payload["ir"]["last_verified_coverage"], "46/46")
             self.assertEqual(len(payload["ir"]["review"]), 8)
             self.assertEqual(payload["counts"]["rows"], 79)

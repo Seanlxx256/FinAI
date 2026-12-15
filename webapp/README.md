@@ -169,7 +169,8 @@ format, not a layout format. The email action now solves layout on every client:
 - Runner: `tools/run_canada_dividends.py` — input ticker + announcement date; discovery window −14/+60d;
   T1 SEC 6-K/8-K (TSX→US overrides CNR→CNI, T→TU, PPL→PBA), T2 TMX quote cross-check, T3 Q4 when available;
   hybrid LLM verify (4.1-mini default, 6.1-sol escalation).
-- Result: **18/18 core + all-fields PASS** on the 18 GT-verified names; 2 blocked in webapp: RY (PDF-only
-  dividend exhibit) and ATD (no SEC CIK). 20 CA rows in webapp (region=CA), evidence/model/confidence/metrics
-  in the same schema as US rows; summary.canada + hero pass (62/79 after non-div switched to PIT: US 36/40 + PIT 11/17 with 8/19 full + CA 18/18).
+- Result: **19/19 core + all-fields PASS** on the 19 GT-verified names (RY resolved via official RBC IR page lead, T3);
+  1 blocked in webapp: ATD (no SEC CIK; corporate.couche-tard.com robots 401/403). 20 CA rows in webapp (region=CA),
+  evidence/model/confidence/metrics in the same schema as US rows; summary.canada + hero pass (63/79: US 36/40 + PIT
+  11/17 with 8/19 full + CA 19/19).
 - Reports: `reports/canada-runner-2026-12-16.md`, `reports/canada-dividends-2026-12-16.md`.

@@ -5,7 +5,7 @@
 
 | Ticker | 状态 | AMT | Announce | Record | Pay | 主证据 | 备注 |
 |---|---|---|---|---|---|---|---|
-| RY | blocked | 1.89 | — | — | 2027-02-24 | — | no first-party dividend evidence found in window |
+| RY | verified | 1.89 | 2026-12-03 | 2027-01-26 | 2027-02-24 | T3_issuer_lead |  |
 | TD | verified | 1.16 | 2026-12-03 | 2027-01-08 | 2027-01-31 | T1_sec |  |
 | ENB | verified | 1.0 | 2026-12-02 | 2027-02-16 | 2027-03-01 | T1_sec |  |
 | CNR | verified | 0.915 | 2026-10-30 | 2026-12-09 | 2026-12-30 | T1_sec |  |
@@ -28,6 +28,7 @@
 
 ## 证据明细
 
+- **RY** T3_issuer_lead https://www.rbc.com/investor-relations/share-information.html — “ Bank of Canada (TSX: RY) (NYSE: RY) announced today that its board of directors has declared an increase to its quarterly common share dividend of 13 cents, or seven per cent, to $1.89 per share, payable on or after Feb”
 - **TD** T1_sec https://www.sec.gov/Archives/edgar/data/947263/000094726326000102/ex993.htm — “(all amounts in Canadian dollars) TORONTO – December 3, 2026 - The Toronto-Dominion Bank (the "Bank") today announced that a dividend in an amount of one dollar and sixteen cents ($1.16) per fully paid common share in th”
 - **ENB** T1_sec https://www.sec.gov/Archives/edgar/data/895728/000110465926133818/tm2630833d4_ex99-1.htm — “ Act of 1976 and other customary closing conditions. Dividend Increase Enbridge announces that the quarterly common share dividend for 2027 will be increased by 3.1% from $0.97 to $1.00 per common share, commencing with ”
 - **CNR** T1_sec https://www.sec.gov/Archives/edgar/data/16868/000001686826000041/a2026q3pressreleasestatssu.htm — “le. Dividends CN's Board of Directors has approved a fourth-quarter 2026 dividend on the Company’s common shares outstanding. A quarterly dividend of ninety-one and a half cents (C$0.9150) per common share will be paid o”
@@ -47,9 +48,8 @@
 - **EMA** T3_issuer_q4 https://investors.emera.com/news/news-details/2026/Emera-Declares-Quarterly-Dividends-aba5f8c8b/default.aspx — “ First Preferred Shares, each of which is payable on and after November 13, 2026 to the applicable shareholders of record at the close of business on October 30, 2026, as follows: $0.74 per common share; $0.3094 per Seri”
 - **WCN** T3_issuer_q4 https://investors.wasteconnections.com/news/news-details/2026/Waste-Connections-Announces-10-0-Increase-in-Quarterly-Dividend/default.aspx — “as declared a regular quarterly cash dividend on the Company's common shares and approved a 10.0% increase in the dividend. The regular quarterly cash dividend, which increases to $0.385 U.S. per common share of the Comp”
 
-## R5 更新（2026-12-16 03:10）：GT 扩到 18/20
-- **修复 TSX/US ticker 碰撞（关键）**：`CNR`(TSX 加拿大国家铁路)=US `CNI`（原误用 Core Natural Resources）；`T`(Telus)=US `TU`（原误用 AT&T）；`PPL`(Pembina)=US `PBA`（原误用 PPL Corp）。加入 `SEC_TICKER_OVERRIDE`。
-- **HTML 实体归一**：`&#160;` 等先 `html.unescape`（修复 CNQ "January 5,&#160;2027" 日期解析）；**无 "per share" 的股息金额措辞**（"cash dividend on its common shares of C$0.625"）加入 fallback。
-- **全量结果：verified 18/20**（69.5s）：新增 CNQ、CNR、T、WCN、PPL；blocked 仅剩 **RY**（股息新闻稿为 PDF exhibit `d103290dex991.pdf`，当前环境无 PDF 提取器）与 **ATD**（无 SEC CIK，仅 SEDAR+/IR/TMX）。
-- 全部 20 家附 TMX 当前期金额/ex/pay 对照；18 家 core GT（announcement/amount/record/pay，CAD）+ T1/T3 证据 URL 已入 `data/canada-gt-draft.json`。
-- 下一步：加拿大 runner（用 18 家 GT 评测抽取）+ Canada 进 webapp。
+## R10 更新（2026-12-16）：RY 补证 → verified 19/20
+- RY：SEC 6-K 仅有 earnings release（$1.89）无 record/pay；官方 RBC Share Information 页面为 T3 首方来源（web_search 导航 lead + robots/内容校验），文本："...to $1.89 per share, payable on or after February 24, 2027, to common shareholders of record at the close of business on January 26, 2027"；公告日 2026-12-03。
+- 修复日期绑定：金额后 700 字符优先（避免页面中旧股息 2024 日期污染）；公告日取金额前最近的非 record/pay 日期。
+- 全量：**verified 19/20**（blocked 仅 **ATD**：无 SEC CIK；corporate.couche-tard.com robots 401/403，不绕过；SEDAR+ 未建）。
+- 证据：`data/canada-ir-leads.json`、`data/canada-gt-draft.json`（19 家）、`data/canada-dividend-evidence.jsonl`（RY 主证据 T3_issuer_lead）。

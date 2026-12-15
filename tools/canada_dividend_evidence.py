@@ -108,8 +108,12 @@ def parse_dividend(text: str, tmx: dict) -> dict | None:
             continue
         if "preferred" in low_win and "common" not in low_win:
             continue
-        pay = PAY_RX.search(win)
-        rec = REC_RX.search(win)
+        # Prefer dates stated right after the amount (e.g. "payable on or after Feb 24, 2027,
+        # to common shareholders of record ... Jan 26, 2027"); a page may contain older
+        # dividends within the broad fallback window (RBC share-information page).
+        fwd = txt[m_start:m_end + 700]
+        pay = PAY_RX.search(fwd) or PAY_RX.search(win)
+        rec = REC_RX.search(fwd) or REC_RX.search(win)
         pay_i = dates_iso(pay.group(1)) if pay else None
         rec_i = dates_iso(rec.group(1) or rec.group(2)) if rec else None
         # Fallback: some releases separate the declaration from the payable/record sentence.
@@ -236,6 +240,83 @@ def q4_hits(host: str, year: int, tmx: dict) -> list[dict]:
     return hits
 
 
+
+
+IR_LEADS = ROOT / "data/canada-ir-leads.json"
+
+
+def _lead_announcement(txt: str, p: dict, pay: str | None, record: str | None) -> str | None:
+    """Announcement date for an official IR page: declaration date nearest before the amount."""
+    amt = p.get("amount")
+    pos = -1
+    if amt is not None:
+        for m in re.finditer(r"\$\s?" + re.escape(str(amt)), txt):
+            tail = txt[m.start(): m.start() + 700]
+            if (p.get("pay") and p["pay"][:7] in tail) or (p.get("record") and p["record"][:7] in tail) or pos < 0:
+                pos = m.start()
+                if (p.get("pay") and p["pay"][:7] in tail) or (p.get("record") and p["record"][:7] in tail):
+                    break
+    pre = txt[max(0, pos - 800): pos + 150] if pos >= 0 else txt[:1500]
+    lim = record or pay
+    cands = []
+    for m in DATE_RX.finditer(pre):
+        iso = dates_iso(m.group(0))
+        if not iso:
+            continue
+        if lim:
+            try:
+                if iso > lim:
+                    continue
+                # declaration is normally within ~6 months before the record date
+                if (dt.date.fromisoformat(lim) - dt.date.fromisoformat(iso)).days > 190:
+                    continue
+            except ValueError:
+                continue
+        cands.append(iso)
+    # Exclude the record/pay dates themselves (a page may mention them before the amount)
+    filtered = [c for c in cands if c not in {record, pay}]
+    if filtered:
+        return max(filtered)
+    return max(cands) if cands else None
+
+
+def ir_lead_evidence(ticker: str, tmx: dict) -> dict | None:
+    """Fetch an official issuer IR page from data/canada-ir-leads.json (robots-respecting).
+
+    Search results are only navigation leads; this function verifies the official page
+    content and extracts the dividend declaration sentence (T3 issuer evidence).
+    """
+    if not IR_LEADS.exists():
+        return None
+    leads = json.loads(IR_LEADS.read_text())
+    lead = leads.get(ticker)
+    if not lead:
+        return None
+    from d2d.model import SourceType
+    from d2d.net import Fetcher, Recorder
+    url = lead["url"]
+    host = urlsplit(url).netloc
+    try:
+        fetcher = Fetcher(ROOT / "data/ca_ledger/snapshots", Recorder("canada-ir-lead"),
+                          allowed_hosts={host}, timeout=15, content_parse=True, network_retries=1)
+        doc = fetcher.fetch(url, source_type=SourceType.ISSUER, step="canada_ir_lead")
+    except Exception:
+        return None
+    if not doc.ok or not (doc.text or "").strip():
+        return None
+    txt = norm_text(doc.text)
+    p = parse_dividend(txt, tmx)
+    if not p or not (p.get("pay") and p.get("record")):
+        return None
+    ann = _lead_announcement(txt, p, p.get("pay"), p.get("record"))
+    if not ann:
+        return None
+    return {"source": "T3_issuer_lead", "url": url, "filed": ann, "form": "IR-PAGE",
+            "headline": lead.get("note", "official issuer IR page"),
+            "amount": p["amount"], "record": p["record"], "pay": p["pay"],
+            "announcement": ann, "sentence": p["sentence"],
+            "doc_text": txt[:200000], "lead_source": lead.get("source", "")}
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(ROOT / "data/canada-dividend-evidence.jsonl"))
@@ -284,6 +365,10 @@ def main() -> None:
                         break
                 if complete:
                     break
+        # T3 official issuer IR page lead (search/lead verified by robots+content)
+        lead_ev = ir_lead_evidence(t, tmx)
+        if lead_ev:
+            row["evidence"].append({k: lead_ev[k] for k in ("source", "url", "filed", "headline", "amount", "record", "pay", "announcement", "sentence")})
         # choose best evidence: prefer an entry with amount+record+pay matching TMX
         tmx_amt = row["tmx"]["amount"]
         tmx_pay = row["tmx"]["pay_date"]

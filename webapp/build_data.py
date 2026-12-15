@@ -560,7 +560,7 @@ def build_canada() -> list[dict]:
             ch = e.get("channel")
             if not ch:
                 src = e.get("source")
-                ch = "SEC/T1" if src == "T1_sec" else ("Issuer IR/T3" if src == "T3_issuer_q4" else "")
+                ch = "SEC/T1" if src == "T1_sec" else ("Issuer IR/T3" if src in ("T3_issuer_q4", "T3_issuer_lead") else "")
             if not ch:
                 continue
             evidence.append({"field": e.get("field", "all"), "field_label": e.get("field_label", e.get("field", "evidence")),

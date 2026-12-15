@@ -28,7 +28,7 @@ import tools.run_other_ca as base  # noqa: E402
 import tools.run_ca_agent as R  # noqa: E402
 from tools.canada_ir_probe import tmx_quote  # noqa: E402
 from tools.canada_dividend_evidence import (  # noqa: E402
-    SEC_TICKER_OVERRIDE, dateline, parse_dividend, q4_hits, sec_candidates, sec_docs,
+    SEC_TICKER_OVERRIDE, dateline, ir_lead_evidence, parse_dividend, q4_hits, sec_candidates, sec_docs,
 )
 from d2d.ai import task_profiles  # noqa: E402
 from d2d.sources.q4 import strip_html  # noqa: E402
@@ -112,6 +112,15 @@ def discover(ticker: str, anchor: str, cmap: dict, sites: dict, days_back: int =
                 break
             if evidence:
                 break
+    # T3 official issuer IR page lead (search lead verified by robots+content)
+    if not evidence:
+        lead = ir_lead_evidence(ticker, tmx)
+        if lead:
+            evidence.append({"source": "T3_issuer_lead", "url": lead["url"], "form": "IR-PAGE",
+                             "filed": lead["announcement"], "quote": lead.get("sentence", "")[:500],
+                             "announcement": lead["announcement"]})
+            docs.append({"form": "IR-PAGE", "filed": lead["announcement"], "url": lead["url"],
+                         "text": lead.get("doc_text", ""), "items": ""})
     return {"tmx": tmx, "tmx_hint": tmx_hint, "evidence": evidence, "docs": docs,
             "notes": notes, "requests": requests, "window": [start, end]}
 
@@ -245,7 +254,7 @@ def main() -> None:
             for ev, doc in zip(disc["evidence"], disc["docs"]):
                 p = parse_dividend(doc["text"], disc["tmx_hint"])
                 if p and p.get("pay") and p.get("record"):
-                    ann = ev["filed"] if ev["source"] == "T3_issuer_q4" else (dateline(doc["text"], ev["filed"]) or ev["filed"])
+                    ann = (ev.get("announcement") or ev["filed"]) if ev["source"] in ("T3_issuer_q4", "T3_issuer_lead") else (dateline(doc["text"], ev["filed"]) or ev["filed"])
                     rule_fields = {"ticker": t, "amount_per_share": p["amount"], "record_date": p["record"],
                                    "payment_date": p["pay"], "announcement_date": ann}
                     if p.get("ex"):

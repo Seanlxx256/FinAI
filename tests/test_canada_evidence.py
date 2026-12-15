@@ -60,3 +60,18 @@ class CanadaTickerAndEntityTests(unittest.TestCase):
         got = parse_dividend(txt, {"dividendAmount": "0.625", "dividendPayDate": "2027-01-05"})
         self.assertTrue(got)
         self.assertEqual((got["amount"], got["record"], got["pay"]), (0.625, "2026-12-15", "2027-01-05"))
+
+
+class CanadaOfficialLeadParsingTests(unittest.TestCase):
+    def test_forward_date_binding_ignores_older_dividend_on_page(self):
+        from tools.canada_dividend_evidence import parse_dividend
+        txt = ("Royal Bank of Canada Declares Dividends May 30, 2024 Royal Bank of Canada announced today that its board of "
+               "directors has declared an increase to its quarterly common share dividend of four cents, or three per cent, "
+               "to $1.42 per share, payable on and after August 23, 2024, to common shareholders of record at the close of "
+               "business on July 25, 2024. Royal Bank of Canada Declares Dividends December 3, 2026 Royal Bank of Canada "
+               "(TSX: RY) (NYSE: RY) announced today that its board of directors has declared an increase to its quarterly "
+               "common share dividend of 13 cents, or seven per cent, to $1.89 per share, payable on or after February 24, "
+               "2027, to common shareholders of record at the close of business on January 26, 2027.")
+        got = parse_dividend(txt, {"dividendAmount": "1.89", "dividendPayDate": "2027-02-24"})
+        self.assertTrue(got)
+        self.assertEqual((got["amount"], got["record"], got["pay"]), (1.89, "2027-01-26", "2027-02-24"))
