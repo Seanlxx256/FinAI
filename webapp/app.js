@@ -46,17 +46,17 @@
   detectHelper();
 
   /* ---------- meta / KPIs ---------- */
-  $("#run-meta").textContent = "Data generated: " + new Date().toLocaleString("en-US", { hour12: false }) + " · 40-case US dividend run + 20-case US non-dividend + 20-name Canada cash-dividend pilot";
+  $("#run-meta").textContent = "Data generated: " + new Date().toLocaleString("en-US", { hour12: false }) + " · 40-case US dividend run + 19-case US PIT non-dividend (ticker + announcement only) + 20-name Canada cash-dividend pilot";
   $("#hero-total").textContent = num(rows.length);
   const heroPass = (S.pass + (ND.pass || 0) + (CA.pass || 0)) + "/" + (S.benchmark_cases + (ND.cases || 0) + (CA.cases || 0));
   $("#hero-pass").textContent = heroPass;
   const combinedCalls = (S.total_calls || 0) + (ND.total_calls || 0) + (CA.total_calls || 0);
   const combinedCost = (S.total_cost_usd || 0) + (ND.total_cost_usd || 0) + (CA.total_cost_usd || 0);
   const kpis = [
-    ["Event coverage", num(rows.length), "US dividends (40) + US non-dividend (20) + Canada cash-dividend pilot (20)"],
+    ["Event coverage", num(rows.length), "US dividends (40) + US PIT non-dividend (19) + Canada cash-dividend pilot (20)"],
     ["Dividend benchmark", pct(S.pass / S.benchmark_cases), S.pass + " / " + S.benchmark_cases + " core fields identical"],
-    ["Non-dividend (LLM)", ND.cases ? (ND.pass + " / " + ND.cases) : "—",
-      ND.cases ? ("CLEAN " + ND.clean_pass + "/" + ND.clean_cases + " · 4.1-mini default + 6.1-sol escalation on " + (ND.escalated_cases || 0) + "/" + ND.cases) : ""],
+    ["Non-dividend (PIT)", ND.cases ? (ND.pass + " / " + ND.cases + " full") : "—",
+      ND.cases ? ("PIT " + (ND.pit_pass || 0) + "/" + (ND.pit_cases || 0) + " · family " + (ND.family_ok || 0) + "/" + ND.cases + " · CLEAN " + (ND.clean_pass || 0) + "/" + (ND.clean_cases || 0) + " · overlay " + (ND.overlay_cases || 0) + " · GT look-ahead completion/child fields excluded from PIT") : ""],
     ["Canada cash div", CA.cases ? (CA.pass + " / " + CA.evaluated + (CA.blocked ? " (+" + CA.blocked + " blocked)" : "")) : "—",
       CA.cases ? ("TMX + SEC/Q4; " + CA.cases + " names, " + CA.evidence_coverage + " with evidence") : ""],
     ["Avg confidence", S.avg_confidence + " / 5", "5 = every field from SEC or issuer official source"],

@@ -60,6 +60,7 @@ _MONTHS = ["January", "February", "March", "April", "May", "June", "July", "Augu
            "September", "October", "November", "December"]
 _PARSE_CACHE: dict = {}
 NON_DIV_RESULTS = ROOT / "reports/non-dividend-llm-results-clean.jsonl"
+PIT_RESULTS = ROOT / "reports/non-dividend-pit-results.jsonl"
 
 
 def price_for(model_id: str) -> dict:
@@ -425,18 +426,21 @@ def build_dividends() -> tuple[list[dict], dict]:
 
 
 def build_non_dividends() -> list[dict]:
-    """Rows from the unified LLM runner (reports/non-dividend-llm-results-clean.jsonl).
+    """Rows from the point-in-time (ticker + announcement date) non-dividend runner.
 
-    Every row carries per-field evidence (specific SEC document URL + quote),
-    the field comparison against GT (normalised), and LLM/rule run metrics.
+    Honest PIT口径: GT fields that are post-announcement confirmations
+    (merger completion_date, spin child_ticker/completion_date) are GT look-ahead
+    and excluded from `pit_pass`; `full_pass` still compares them and is reported
+    separately. 11/19 cases use a curated announcement-date overlay; 8 carry the
+    announcement date in GT (CLEAN set).
     """
     from tools import run_other_ca as ca_base
     events = {e["id"]: e for e in ca_base.load_events(ROOT / "data/ground-truth.sqlite")
               if e["family"] != "CASH_DIVIDEND"}
     rows = []
-    if not NON_DIV_RESULTS.exists():
+    if not PIT_RESULTS.exists():
         return rows
-    for line in NON_DIV_RESULTS.read_text().splitlines():
+    for line in PIT_RESULTS.read_text().splitlines():
         if not line.strip():
             continue
         item = json.loads(line)
@@ -447,98 +451,90 @@ def build_non_dividends() -> list[dict]:
         family = ev["family"]
         fields = item.get("fields") or {}
         hits, total, detail = ca_base.evaluate(family, ev["dates"], ev["terms"], fields)
+        sc = item.get("score") or {}
+        full_pass = bool(sc.get("full_pass") or (total and hits == total))
+        pit_pass = bool(sc.get("pit_pass"))
+        family_ok = bool(sc.get("family_ok"))
         expected = {f: v.get("gt") for f, v in detail.items() if v.get("gt") is not None}
         agent = {f: v.get("agent") for f, v in detail.items() if v.get("agent") not in (None, "")}
         field_comparison = [{"field": f, "gt": v.get("gt", ""), "agent": v.get("agent", ""),
                              "ok": bool(v.get("ok"))} for f, v in detail.items()]
-        present, total_fields = hits, total
-        checks_ok = bool(total_fields and present == total_fields)
-        score, parts = confidence(present, total_fields, present, checks_ok)
-        missing = [f for f, v in detail.items() if not v.get("ok")]
-        anchor, anchor_key, leaked = ca_base.benchmark_anchor(ev)
-        m_in = item.get("metrics") or {}
-        calls = int(m_in.get("model_calls") or 0)
-        cost = float(m_in.get("cost_usd") or 0.0)
-        duration = float(m_in.get("duration_s") or 0.0)
-        metrics = {"duration_s": round(duration, 2), "documents": m_in.get("documents", 0),
-                   "requests": m_in.get("requests", 0), "bytes": m_in.get("bytes", 0),
-                   "failures": m_in.get("failures", 0), "calls": calls, "model_calls": calls,
-                   "input_tokens": m_in.get("input_tokens", 0), "output_tokens": m_in.get("output_tokens", 0),
-                   "cached_input_tokens": 0, "model_latency_ms": m_in.get("model_latency_ms", 0),
-                   "web_search_calls": 0, "cost_usd": round(cost, 4),
-                   "llm_skipped": bool(item.get("llm_skipped"))}
-        model_used = item.get("model_used") or "rules-only"
-        escalated = bool(item.get("escalated"))
-        models = m_in.get("models") or (item.get("verification") or {}).get("models") or []
-        esc_reason = (item.get("verification") or {}).get("escalation_reason") or []
-        metrics.update({"model_used": model_used, "escalated": escalated, "models": models})
-        metrics["tokens_total"] = metrics["input_tokens"] + metrics["output_tokens"]
-        if calls:
-            metrics["cost_per_call"] = round(cost / calls, 5)
-        if duration > 0:
-            metrics["latency_share"] = round(min(1.0, metrics["model_latency_ms"] / (duration * 1000)), 3)
+        missing = sc.get("missing") or [f for f, v in detail.items() if not v.get("ok")]
         evidence = []
-        allowed_fields = set(expected.keys())
         for e in item.get("evidence") or []:
             url = e.get("url") or ""
             if not url or "index-headers" in url or url.endswith("index.json"):
                 continue
-            ev_field = e.get("field", "all")
-            # evaluation aliases: legal_effective_date <-> effective_date
-            if ev_field not in allowed_fields:
-                if ev_field == "effective_date" and "legal_effective_date" in allowed_fields:
-                    ev_field = "legal_effective_date"
-                elif ev_field == "legal_effective_date" and "effective_date" in allowed_fields:
-                    ev_field = "effective_date"
-                else:
-                    continue
-            evidence.append({"field": ev_field,
-                             "field_label": FIELD_LABELS.get(ev_field, e.get("field_label") or ev_field),
+            channel = e.get("channel") or ("SEC/T1" if "sec.gov" in url else "Issuer IR/T3")
+            evidence.append({"field": e.get("field", "all"), "field_label": FIELD_LABELS.get(e.get("field"), e.get("field_label", "evidence")),
                              "value": e.get("value", ""), "quote": (e.get("quote") or "")[:320],
                              "url": url, "host": e.get("host") or (url.split("/")[2] if "//" in url else ""),
-                             "channel": e.get("channel") or "SEC/T1", "extractor": e.get("extractor") or "rule",
+                             "channel": channel, "extractor": e.get("extractor") or "rule",
                              "form": e.get("form", ""), "filed": e.get("filed", ""),
-                             "source_type": "sec_filing"})
-        if not evidence:
-            for src in (item.get("sources") or [])[:3]:
-                url = src.get("url") or ""
-                if not url or "index" in url.lower():
-                    continue
-                evidence.append({"field": "consulted", "field_label": "Examined document", "value": "",
-                                 "quote": "Candidate source document examined for this event (no field matched).",
-                                 "url": url, "host": url.split("/")[2] if "//" in url else "",
-                                 "channel": "SEC/T1", "extractor": "rule",
-                                 "form": src.get("form", ""), "filed": src.get("filed", ""),
-                                 "source_type": "sec_filing"})
+                             "source_type": "sec_filing" if channel == "SEC/T1" else "issuer_ir"})
+        official = 2 if any(e["channel"] == "SEC/T1" for e in evidence) else (1 if evidence else 0)
+        score_conf, parts = confidence(hits, total, official, full_pass)
+        status = "verified" if full_pass else ("indicative" if (pit_pass or family_ok) else "blocked")
+        if status == "indicative":
+            score_conf = min(score_conf, 4)
+        elif status == "blocked":
+            score_conf = min(score_conf, 1)
+        m_in = item.get("metrics") or {}
+        calls = int(m_in.get("model_calls") or 0)
+        cost = float(m_in.get("cost_usd") or 0.0)
+        duration = float(m_in.get("duration_s") or 0.0)
+        tokens_in = int(m_in.get("input_tokens") or 0)
+        tokens_out = int(m_in.get("output_tokens") or 0)
+        model_used = m_in.get("model_used") or "rules-only"
+        verification = item.get("verification") or {}
+        models = verification.get("models") or []
+        metrics = {"duration_s": round(duration, 2), "documents": m_in.get("documents", 0),
+                   "requests": m_in.get("requests", 0), "bytes": m_in.get("bytes", 0),
+                   "calls": calls, "model_calls": calls, "input_tokens": tokens_in,
+                   "output_tokens": tokens_out, "tokens_total": tokens_in + tokens_out,
+                   "cost_usd": round(cost, 4), "model_used": model_used,
+                   "escalated": bool(verification.get("escalated"))}
+        if calls:
+            metrics["cost_per_call"] = round(cost / calls, 5)
         notes = []
-        if leaked:
-            notes.append(f"Anchor is an answer-side date ({anchor_key}); GT lacks an announcement date, so this case is excluded from the CLEAN generalisation benchmark.")
+        if sc.get("pit_na"):
+            notes.append("PIT: GT has no announcement-time fields (only post-announcement confirmation); excluded from PIT denominator.")
+        if item.get("anchor_source") == "overlay":
+            notes.append("Announcement date from curated overlay (no announcement date in GT); PIT task input.")
+        if not family_ok:
+            notes.append(f"Family misdetected: rule={item.get('family_rule')} llm={item.get('family_llm')} vs GT {family}.")
+        if sc.get("confirmation_fields"):
+            notes.append("GT confirmation fields (post-announcement, look-ahead): " + ", ".join(sc["confirmation_fields"]) + ".")
+        if sc.get("late_evidence_fields"):
+            notes.append("PIT evidence for " + ", ".join(sc["late_evidence_fields"]) + " came from filings after the announcement date.")
         if eid == "nvda-split-20240610":
-            notes.append("GT effective_date = split-adjusted trading start (2024-06-10); extraction gives the distribution date (2024-06-06) — convention difference.")
+            notes.append("GT effective_date uses split-adjusted trading start (2024-06-10); extraction gives distribution date — convention difference.")
         if family == "OTHER_CORPORATE_ACTION":
             notes.append("GT stores a free-text description; field comparison is indicative only.")
-        status = "verified" if checks_ok else ("blocked" if present == 0 else "indicative")
-        if status == "indicative":
-            score = min(score, 4)
-        elif status == "blocked":
-            score = min(score, 1)
         date_field = next((f for f in ("effective_date", "legal_effective_date", "completion_date",
                                        "market_effective_date", "record_date", "announcement_date")
                            if expected.get(f)), "")
         rows.append({
             "id": "ca:" + eid, "ticker": ev["security_id"].split(":")[1], "region": "US",
-            "ca_type": family, "announcement_date": anchor or "",
+            "ca_type": family, "announcement_date": item.get("task_anchor") or expected.get("announcement_date", ""),
             "event_date": expected.get(date_field, ""),
             "event_date_label": FIELD_LABELS.get(date_field, "Event date"),
             "payment_date": "",
             "amount": expected.get("cash_consideration", "") or expected.get("new_per_old", ""),
-            "status": status, "confidence": score, "confidence_parts": parts,
-            "gt_match": checks_ok, "gt": expected, "agent": agent, "missing": missing,
+            "status": status, "confidence": score_conf, "confidence_parts": parts,
+            "gt_match": full_pass, "gt": expected, "agent": agent, "missing": missing,
             "field_comparison": field_comparison,
             "evidence": evidence, "note_default": " ".join(notes), "metrics": metrics,
-            "model": model_used, "models": models, "escalation_reason": esc_reason,
-            "anchor_leaked": bool(leaked), "anchor_key": anchor_key or "",
+            "model": model_used, "models": models, "escalation_reason": verification.get("escalation_reason") or [],
+            "anchor_leaked": False, "anchor_key": item.get("anchor_source") or "",
+            "anchor_source": item.get("anchor_source") or "",
+            "family_ok": family_ok, "family_detected": item.get("family_detected") or "",
+            "family_rule": item.get("family_rule") or "", "family_llm": item.get("family_llm") or "",
+            "pit_pass": pit_pass, "pit_expected": sc.get("pit_expected") or [],
+            "pit_hits": sc.get("pit_hits", 0), "pit_total": sc.get("pit_total", 0),
+            "pit_na": bool(sc.get("pit_na")), "confirmation_fields": sc.get("confirmation_fields") or [],
         })
+    rows.sort(key=lambda r: (r["status"] != "verified", r["ticker"]))
     return rows
 
 
@@ -647,6 +643,33 @@ def main() -> None:
     canada = build_canada()
     rows = dividends + non_div + canada
     nd_cases = len(non_div)
+    nd_clean = [r for r in non_div if r.get("anchor_source") == "gt_announcement"]
+    nd_overlay = [r for r in non_div if r.get("anchor_source") == "overlay"]
+    nd_eval = [r for r in non_div if not r.get("pit_na")]
+    nd_summary = {
+        "cases": nd_cases,
+        "pass": sum(1 for r in non_div if r["status"] == "verified"),
+        "full_pass": sum(1 for r in non_div if r.get("gt_match")),
+        "pit_cases": len(nd_eval),
+        "pit_pass": sum(1 for r in nd_eval if r.get("pit_pass")),
+        "pit_na": nd_cases - len(nd_eval),
+        "family_ok": sum(1 for r in non_div if r.get("family_ok")),
+        "clean_cases": len(nd_clean),
+        "clean_pass": sum(1 for r in nd_clean if r["status"] == "verified"),
+        "overlay_cases": len(nd_overlay),
+        "overlay_pass": sum(1 for r in nd_overlay if r["status"] == "verified"),
+        "avg_duration_s": round(sum(r["metrics"].get("duration_s", 0) for r in non_div) / max(nd_cases, 1), 1),
+        "avg_calls": round(sum(r["metrics"].get("calls", 0) for r in non_div) / max(nd_cases, 1), 2),
+        "total_calls": sum(r["metrics"].get("calls", 0) for r in non_div),
+        "total_tokens": sum(r["metrics"].get("tokens_total", 0) for r in non_div),
+        "total_cost_usd": round(sum(r["metrics"].get("cost_usd", 0) for r in non_div), 4),
+        "avg_cost_usd": round(sum(r["metrics"].get("cost_usd", 0) for r in non_div) / max(nd_cases, 1), 4),
+        "avg_confidence": round(sum(r["confidence"] for r in non_div) / max(nd_cases, 1), 2),
+        "evidence_coverage": sum(1 for r in non_div if r["evidence"]),
+        "escalated_cases": sum(1 for r in non_div if r["metrics"].get("escalated")),
+        "source": "reports/non-dividend-pit-results.jsonl (ticker + announcement date only)",
+        "note": "full_pass compares all GT fields (includes post-announcement confirmation = GT look-ahead); pit_pass excludes completion/child-ticker confirmation fields; 11/19 anchors are curated overlay dates.",
+    }
     ca_eval = [r for r in canada if r["status"] != "blocked"]
     ca_summary = {
         "cases": len(canada), "evaluated": len(ca_eval),
@@ -662,29 +685,12 @@ def main() -> None:
         "evidence_coverage": sum(1 for r in canada if r["evidence"]),
         "source": "reports/canada-runner-results.jsonl + data/canada-gt-draft.json",
     }
-    nd_clean = [r for r in non_div if not r.get("anchor_leaked")]
-    nd_summary = {
-        "cases": nd_cases,
-        "pass": sum(1 for r in non_div if r["status"] == "verified"),
-        "clean_cases": len(nd_clean),
-        "clean_pass": sum(1 for r in nd_clean if r["status"] == "verified"),
-        "avg_duration_s": round(sum(r["metrics"].get("duration_s", 0) for r in non_div) / max(nd_cases, 1), 1),
-        "avg_calls": round(sum(r["metrics"].get("calls", 0) for r in non_div) / max(nd_cases, 1), 2),
-        "total_calls": sum(r["metrics"].get("calls", 0) for r in non_div),
-        "total_tokens": sum(r["metrics"].get("tokens_total", 0) for r in non_div),
-        "total_cost_usd": round(sum(r["metrics"].get("cost_usd", 0) for r in non_div), 4),
-        "avg_cost_usd": round(sum(r["metrics"].get("cost_usd", 0) for r in non_div) / max(nd_cases, 1), 4),
-        "avg_confidence": round(sum(r["confidence"] for r in non_div) / max(nd_cases, 1), 2),
-        "evidence_coverage": sum(1 for r in non_div if r["evidence"]),
-        "escalated_cases": sum(1 for r in non_div if len(r.get("models") or []) > 1),
-        "source": "reports/non-dividend-llm-results-clean.jsonl",
-    }
     summary["non_dividend"] = nd_summary
     summary["canada"] = ca_summary
     summary["overall_cases"] = summary["benchmark_cases"] + nd_cases + ca_summary["cases"]
     summary["overall_pass"] = summary["pass"] + nd_summary["pass"] + ca_summary["pass"]
     payload = {
-        "generated_from": f"{RUN} + reports/non-dividend-llm-results-clean.jsonl + reports/canada-runner-results.jsonl",
+        "generated_from": f"{RUN} + reports/non-dividend-pit-results.jsonl + reports/canada-runner-results.jsonl",
         "rows": rows,
         "summary": summary,
         "types": sorted({r["ca_type"] for r in rows}),

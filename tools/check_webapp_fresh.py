@@ -30,12 +30,10 @@ def main() -> None:
                 ptr = {}
         if ptr.get("run_dir") and str(run) != ptr.get("run_dir"):
             stale.append(f"webapp was built from {ptr.get('run_dir')}, latest run is {run}")
-    nd = ROOT / "reports/non-dividend-llm-results-clean.jsonl"
-    if nd.exists() and nd.stat().st_mtime > data_mtime + 2:
-        stale.append("reports/non-dividend-llm-results-clean.jsonl newer than webapp data")
-    ca = ROOT / "reports/canada-runner-results.jsonl"
-    if ca.exists() and ca.stat().st_mtime > data_mtime + 2:
-        stale.append("reports/canada-runner-results.jsonl newer than webapp data")
+    for rel in ("reports/non-dividend-pit-results.jsonl", "reports/canada-runner-results.jsonl", "data/canada-gt-draft.json"):
+        fp = ROOT / rel
+        if fp.exists() and fp.stat().st_mtime > data_mtime + 2:
+            stale.append(f"{rel} newer than webapp data")
     if stale:
         print("STALE webapp data:", file=sys.stderr)
         for item in stale:

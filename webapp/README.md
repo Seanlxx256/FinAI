@@ -10,7 +10,7 @@
 | 证据 URL | discovery 候选的 accession（SEC 归档目录）/ 发行人 Q4 feed |
 | 置信度 | 完整性 2 + 权威性 2 + 一致性 1（满分 5）|
 | 耗时/调用/tokens/成本 | model-budget reservation 的 input/output tokens、latency；按 `data/model-prices.json` 估算 |
-| 非股息 17 例 | `reports/other-ca-baseline.csv` |
+| 非股息 PIT（19 runnable）| `reports/non-dividend-pit-results.jsonl`（ticker+公告日；full 8/19、PIT 11/17、family 19/19、CLEAN 5/8、overlay 11 题）；旧 17/20 泄漏口径已不在页面使用 |
 | 加拿大 20 家现金股息 | `reports/canada-runner-results.jsonl`（18 家 verified + 2 blocked RY/ATD）；GT `data/canada-gt-draft.json`；TMX/SEC/Q4 证据 |
 
 ## 重新生成数据
@@ -171,5 +171,5 @@ format, not a layout format. The email action now solves layout on every client:
   hybrid LLM verify (4.1-mini default, 6.1-sol escalation).
 - Result: **18/18 core + all-fields PASS** on the 18 GT-verified names; 2 blocked in webapp: RY (PDF-only
   dividend exhibit) and ATD (no SEC CIK). 20 CA rows in webapp (region=CA), evidence/model/confidence/metrics
-  in the same schema as US rows; summary.canada + hero pass (71/80 overall with US 36/40 + non-div 17/20 + CA 18/18).
+  in the same schema as US rows; summary.canada + hero pass (62/79 after non-div switched to PIT: US 36/40 + PIT 11/17 with 8/19 full + CA 18/18).
 - Reports: `reports/canada-runner-2026-12-16.md`, `reports/canada-dividends-2026-12-16.md`.
