@@ -257,3 +257,24 @@
 - 股息：`case_evidence()` 原来用 `accession` 拼 EDGAR 目录 URL（`.../data/{cik}/{acc}/`）→ 点开就是 filing 文件列表。现改为从 `research.sqlite` occurrence + snapshots 元数据解析到**具体文档 URL**（如 `.../a8-kex991q4202609262026.htm`），并用 `parse_document` + span 抽取原始句子作为 quote；Q4 候选映射到发行人新闻稿 URL（无则回退 Q4 feed）。
 - 非股息：旧版来自规则 baseline 的 `sources`（全部抓取文档，含 `index-headers.html`，field=all）。新版每个字段证据来自 LLM runner 的 `evidence`：**字段 → 匹配文档 URL + 命中句**（rule/llm 标注、form/filed、match_quality），过滤 index 页；无命中字段时展示 3 篇"Examined document"。
 - 重建校验：63 行（40 股息 + 20 非股息 + 3 加拿大）、目录/index 证据 URL = 0、页面无 console error；截图 `webapp/preview-non-div.png`。
+
+## 11:10 更新：「规则完备跳过 LLM」是不是背答案？——审计与收紧
+
+### 1) 它是什么
+`CORE_FIELDS` 是 **family 级 schema**（拆股：ratio+公告日+生效日+record+market；并购：target+cash+completion；分拆：parent+child+completion），不包含 event id、ticker、GT 值或逐题规则；`tests/test_no_answer_leak.py` 禁止抽取/Agent 代码硬编码 ticker/公司名。跳过只是省调用，不改变抽取值。
+
+### 2) 收紧：拆股改为"全角色超集"才跳过
+原 `record/market` 用 OR，可能在新题（GT 同时要两个日期角色）上提前跳过 LLM；现拆股要求 5 个角色全齐才跳过。重跑：LLM 调用 2→4（ANET、APH、OTHER×2），PASS **17/20**、逐字段 **52/55** 不变；耗时 41.6s、成本 $0.052。
+
+### 3) 三方 A/B（同一 20 题、同一评测）
+| 运行 | PASS | 逐字段 | LLM 调用 | 成本 |
+|---|---|---|---|---|
+| 纯规则（不调 LLM）| 17/20 | 52/55 | 0 | $0 |
+| 默认（规则完备跳过 LLM，收紧版）| 17/20 | 52/55 | 4 | $0.052 |
+| `--force-llm` 强制全量 LLM | 17/20 | 52/55 | 20 | $0.308 |
+- **`force-llm` 相对纯规则改动字段数 = 0**；三种模式逐事件无差异。→ 在这 20 题上，跳过 LLM 没有藏起任何 LLM 贡献（LLM 目前对该 dev set 无增益）。
+- 证据：`reports/non-dividend-llm-results-ruleonly.jsonl`、`-clean.jsonl`（默认）、`-forcellm.jsonl`。
+
+### 4) 真正的泛化风险（不是"背答案"，但要承认）
+- 规则抽取本身是**看着这 20 题失败样例迭代修出来的**（如 acronym 还原、cash vs total、acquired 日期绑定、Item 2.01），所以 17/20 是开发集成绩；CLEAN（公告日 anchor）仅 5/8 更接近泛化底线。
+- 下一步泛化验证：在未参与调参的 holdout（新 US CA 事件 / 加拿大 20 例）上对比 rule-only vs LLM，确认"跳过条件"不会漏掉 LLM 能补的字段；保留 `--force-llm` 作为审计开关与 `llm_skipped` 标记。

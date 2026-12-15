@@ -439,10 +439,17 @@ def build_non_dividends() -> list[dict]:
             url = e.get("url") or ""
             if not url or "index-headers" in url or url.endswith("index.json"):
                 continue
-            if e.get("field") not in allowed_fields:
-                continue
-            evidence.append({"field": e.get("field", "all"),
-                             "field_label": e.get("field_label") or FIELD_LABELS.get(e.get("field"), e.get("field", "")),
+            ev_field = e.get("field", "all")
+            # evaluation aliases: legal_effective_date <-> effective_date
+            if ev_field not in allowed_fields:
+                if ev_field == "effective_date" and "legal_effective_date" in allowed_fields:
+                    ev_field = "legal_effective_date"
+                elif ev_field == "legal_effective_date" and "effective_date" in allowed_fields:
+                    ev_field = "effective_date"
+                else:
+                    continue
+            evidence.append({"field": ev_field,
+                             "field_label": FIELD_LABELS.get(ev_field, e.get("field_label") or ev_field),
                              "value": e.get("value", ""), "quote": (e.get("quote") or "")[:320],
                              "url": url, "host": e.get("host") or (url.split("/")[2] if "//" in url else ""),
                              "channel": e.get("channel") or "SEC/T1", "extractor": e.get("extractor") or "rule",

@@ -47,10 +47,14 @@ MONTHS = ["January", "February", "March", "April", "May", "June", "July", "Augus
           "September", "October", "November", "December"]
 WORD_NUM = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
             "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "twenty": 20}
-# Core fields a family must have before the LLM pass can be skipped.
+# Family-level core field schema (derived from the corporate-action taxonomy, not
+# from individual benchmark answers). The LLM pass is skipped only when the rule
+# pass has filled every role in this schema — the superset of fields a family's
+# event can carry — so a missing date role still gets an LLM pass.
 CORE_FIELDS = {
     "STOCK_SPLIT": (("new_per_old",), ("announcement_date",),
-                    ("effective_date", "legal_effective_date"), ("record_date", "market_effective_date")),
+                    ("effective_date", "legal_effective_date"), ("record_date",),
+                    ("market_effective_date",)),
     "MERGER": (("target",), ("cash_consideration",), ("completion_date",)),
     "SPIN_OFF": (("parent_ticker",), ("child_ticker",), ("completion_date",)),
 }
@@ -286,7 +290,7 @@ def llm_extract(client, profile: str, event: dict, docs: list[dict]) -> tuple[di
              "model_latency_ms": latency, "cost_usd": round(cost, 6)})
 
 
-def process_event(ev: dict, cmap: dict, titles: dict, use_llm: bool) -> dict | None:
+def process_event(ev: dict, cmap: dict, titles: dict, use_llm: bool, force_llm: bool = False) -> dict | None:
     ticker = ev["security_id"].split(":")[1]
     anchor, anchor_key, anchor_leaked = base.benchmark_anchor(ev)
     if not anchor:
@@ -364,7 +368,7 @@ def process_event(ev: dict, cmap: dict, titles: dict, use_llm: bool) -> dict | N
     llm_skipped = True
     if use_llm:
         client = _worker_client()
-        if client and not _rule_complete(ev["family"], got):
+        if client and (force_llm or not _rule_complete(ev["family"], got)):
             profile = PROFILE[ev["family"]]
             if ev["family"] == "MERGER":
                 keys = ("acquire", "acquisition", "merger", "consideration", "per share",
@@ -399,6 +403,7 @@ def main() -> None:
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--llm", action="store_true")
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--force-llm", action="store_true", help="run the LLM pass for every event (audit / A-B)")
     args = ap.parse_args()
     events = [e for e in base.load_events(ROOT / "data/ground-truth.sqlite")
               if e["family"] != "CASH_DIVIDEND"]
@@ -413,13 +418,13 @@ def main() -> None:
     workers = max(1, args.workers)
     if workers == 1 or len(events) == 1:
         for ev in events:
-            result = process_event(ev, cmap, titles, args.llm)
+            result = process_event(ev, cmap, titles, args.llm, args.force_llm)
             if result:
                 print(json.dumps(result, ensure_ascii=False), flush=True)
         return
     results: list[dict] = [None] * len(events)  # type: ignore[list-item]
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        future_map = {pool.submit(process_event, ev, cmap, titles, args.llm): idx
+        future_map = {pool.submit(process_event, ev, cmap, titles, args.llm, args.force_llm): idx
                       for idx, ev in enumerate(events)}
         for future, idx in future_map.items():
             results[idx] = future.result()
