@@ -261,36 +261,101 @@ def _rule_complete(family: str, got: dict) -> bool:
     return all(any(str(got.get(k) or "").strip() for k in group) for group in required)
 
 
-def llm_extract(client, profile: str, event: dict, docs: list[dict]) -> tuple[dict, dict, dict]:
-    fields = task_profiles.fields_for(profile)
+def _verify_system(profile: str) -> str:
+    """System prompt for verification mode.
+
+    The profile prompt's planner/menu section forces `{"reason", "pick"}` JSON,
+    which is wrong for verification; keep the goal + primary-source policy and
+    replace the output contract with a verification contract.
+    """
+    prompt = task_profiles.prompt_for(profile) or "Verify corporate-action fields from primary sources."
+    for marker in ("\nEACH STEP", "\nOUTPUT", "\nMENU"):
+        if marker in prompt:
+            prompt = prompt.split(marker)[0]
+    return (prompt.rstrip() + "\n\nVERIFICATION TASK\n"
+            "A deterministic extractor proposed values; verify every field against the primary documents, "
+            "correct wrong values (do not only fill gaps), confirm supported values, add missed fields, "
+            "and mark unsupported fields.\n"
+            "OUTPUT: return exactly one JSON object with keys \"fields\" and \"verdicts\" as instructed.")
+
+
+def llm_verify(client, profile: str, event: dict, docs: list[dict],
+               rule_fields: dict, rule_evidence: list[dict]) -> tuple[dict, dict, dict, dict]:
+    """LLM as global verifier: review ALL rule-extracted fields against the
+    primary documents, confirm or correct them, fill gaps, and flag unsupported
+    values. It returns final field values + verdicts + quotes + usage."""
+    schema_fields = task_profiles.fields_for(profile)
+    evidence_lines = []
+    for e in rule_evidence:
+        evidence_lines.append(f"- {e['field']}: {e['value']}  [quote: {(e.get('quote') or '')[:280]!r}  source: {e.get('url','')}]")
+    rule_lines = [f"- {k}: {v}" for k, v in rule_fields.items() if v not in (None, "")]
+    excerpts = []
     n_docs = 5 if event["family"] == "MERGER" else 4
     n_chars = 9000 if event["family"] == "MERGER" else 8000
-    excerpts = []
     for doc in docs[:n_docs]:
         excerpts.append(f"--- {doc['form']} {doc['filed']} {doc['url']}\n{doc['text'][:n_chars]}")
     # NOTE: never include the event id or any GT-derived date in the prompt.
-    user = (f"Task: identify {event['family'].lower().replace('_', ' ')} for ticker {event['ticker']}. "
-            f"Task date (known before extraction): {event['anchor']}\n"
-            f"Fields to fill: {', '.join(fields)}\n\n"
-            "Primary documents (SEC / issuer):\n" + "\n\n".join(excerpts) +
-            "\n\nReturn JSON: {\"fields\": {field: value}, \"quotes\": {field: exact sentence}}")
+    user = (f"Task: verify the corporate-action fields for ticker {event['ticker']} "
+            f"({event['family'].lower().replace('_', ' ')}). Task date (known before extraction): {event['anchor']}\n\n"
+            "A deterministic extractor produced the candidate values below. Verify EVERY field against the "
+            "primary documents. You must CORRECT a rule value when the documents show it is wrong "
+            "(do not merely fill missing fields), confirm values that are supported, fill fields the rule "
+            "pass missed, and mark a field unsupported when no document supports it.\n\n"
+            "Rule-extracted candidates:\n" + ("\n".join(rule_lines) or "- (none)") + "\n\n"
+            "Rule evidence (quote + source):\n" + ("\n".join(evidence_lines) or "- (none)") + "\n\n"
+            f"Target field schema: {', '.join(schema_fields)}\n\n"
+            "Primary documents (SEC / issuer):\n" + "\n\n".join(excerpts) + "\n\n"
+            "Return JSON only: {\"fields\": {field: verified value}, "
+            "\"verdicts\": {field: {\"status\": \"confirmed|corrected|added|unsupported\", "
+            "\"quote\": \"exact supporting sentence\", \"source\": \"document URL\"}}}. "
+            "Only change a rule value when the documents prove it wrong; every corrected/added value needs a quote and source.")
     started = time.monotonic()
-    response = client.complete(system=task_profiles.prompt_for(profile) or "Extract fields from the documents.",
-                               user=user, max_output_tokens=900, timeout=120)
+    response = client.complete(system=_verify_system(profile),
+                               user=user, max_output_tokens=1200, timeout=150)
     latency = int((time.monotonic() - started) * 1000)
     text = getattr(response, "text", "") or ""
-    match = re.search(r"\{.*\}", text, re.S)
-    parsed = json.loads(match.group(0)) if match else {}
+    parsed = {}
+    decoder = json.JSONDecoder()
+    for pos, char in enumerate(text):
+        if char != "{":
+            continue
+        try:
+            obj, _end = decoder.raw_decode(text[pos:])
+        except json.JSONDecodeError:
+            continue
+        if isinstance(obj, dict) and ("fields" in obj or "verdicts" in obj):
+            parsed = obj
+            break
+    if not parsed:
+        try:
+            match = re.search(r"\{.*\}", text, re.S)
+            parsed = json.loads(match.group(0)) if match else {}
+        except json.JSONDecodeError:
+            parsed = {}
     tokens_in = int(getattr(response, "input_tokens", 0) or 0)
     tokens_out = int(getattr(response, "output_tokens", 0) or 0)
     latency = int(getattr(response, "latency_ms", latency) or latency)
     cost = (tokens_in * 2.0 + tokens_out * 10.0) / 1_000_000  # gpt-6.1-sol price table
-    return (parsed.get("fields", {}), parsed.get("quotes", {}) or {},
-            {"calls": 1, "input_tokens": tokens_in, "output_tokens": tokens_out,
-             "model_latency_ms": latency, "cost_usd": round(cost, 6)})
+    usage = {"calls": 1, "input_tokens": tokens_in, "output_tokens": tokens_out,
+             "model_latency_ms": latency, "cost_usd": round(cost, 6),
+             "raw_head": text[:900]}
+    return (parsed.get("fields", {}) or {}, parsed.get("quotes", {}) or {},
+            parsed.get("verdicts", {}) or {}, usage)
 
 
-def process_event(ev: dict, cmap: dict, titles: dict, use_llm: bool, force_llm: bool = False) -> dict | None:
+def _same_value(field: str, a, b) -> bool:
+    ga, gb = str(a).strip(), str(b).strip()
+    if field == "new_per_old":
+        return base._norm_ratio(ga) == base._norm_ratio(gb)
+    if field == "cash_consideration":
+        x, y = base._norm_money(ga), base._norm_money(gb)
+        return x is not None and y is not None and abs(x - y) <= max(1e5, 0.02 * abs(x))
+    if field == "target":
+        return base._norm_name(ga) == base._norm_name(gb)
+    return ga.lower() == gb.lower()
+
+
+def process_event(ev: dict, cmap: dict, titles: dict, use_llm: bool, force_llm: bool = False, rules_only: bool = False) -> dict | None:
     ticker = ev["security_id"].split(":")[1]
     anchor, anchor_key, anchor_leaked = base.benchmark_anchor(ev)
     if not anchor:
@@ -364,11 +429,17 @@ def process_event(ev: dict, cmap: dict, titles: dict, use_llm: bool, force_llm: 
     metrics = {"duration_s": round(time.monotonic() - started, 2), "documents": len(docs),
                "requests": 0, "bytes": 0, "model_calls": 0, "input_tokens": 0,
                "output_tokens": 0, "cost_usd": 0.0}
+    rule_snapshot = dict(got)
+    rule_evidence = _build_evidence(got, docs, {}, set(got.keys()))
     llm_quotes: dict = {}
     llm_skipped = True
-    if use_llm:
+    confirmed: list[str] = []
+    corrections: list[dict] = []
+    verdict_log: dict = {}
+    llm_raw_head = ""
+    if use_llm and not rules_only:
         client = _worker_client()
-        if client and (force_llm or not _rule_complete(ev["family"], got)):
+        if client:
             profile = PROFILE[ev["family"]]
             if ev["family"] == "MERGER":
                 keys = ("acquire", "acquisition", "merger", "consideration", "per share",
@@ -376,10 +447,39 @@ def process_event(ev: dict, cmap: dict, titles: dict, use_llm: bool, force_llm: 
                 docs = sorted(docs, key=lambda d: (abs((base.dt.date.fromisoformat(d["filed"]) - day).days),
                                                    -sum(d["text"].lower().count(k) for k in keys)))
             ctx = {"id": ev["id"], "family": ev["family"], "ticker": ticker, "anchor": anchor}
-            fields, llm_quotes, usage = llm_extract(client, profile, ctx, docs)
+            fields, llm_quotes, verdicts, usage = llm_verify(client, profile, ctx, docs, rule_snapshot, rule_evidence)
+            llm_raw_head = usage.pop("raw_head", "")
+            schema_fields = set(task_profiles.fields_for(profile))
             for k, v in fields.items():
-                if k in task_profiles.fields_for(profile) and v not in (None, ""):
-                    got.setdefault(k, v)
+                if k not in schema_fields or k == "ticker" or v in (None, ""):
+                    continue
+                old = got.get(k)
+                verdict = verdicts.get(k) or {}
+                status = str(verdict.get("status") or "").strip().lower()
+                quote = verdict.get("quote") or (llm_quotes or {}).get(k) or ""
+                if old in (None, ""):
+                    got[k] = v
+                    rule_keys.discard(k)
+                    corrections.append({"field": k, "rule": None, "llm": v, "status": "added",
+                                        "quote": str(quote)[:320], "source": verdict.get("source") or ""})
+                    continue
+                if _same_value(k, old, v):
+                    confirmed.append(k)
+                    verdict_log[k] = "confirmed"
+                    continue
+                if status == "unsupported":
+                    verdict_log[k] = "unsupported"
+                    continue
+                # The LLM explicitly verified a different value: override the rule
+                # value, but only when it supplies supporting evidence.
+                if quote:
+                    got[k] = v
+                    rule_keys.discard(k)
+                    corrections.append({"field": k, "rule": old, "llm": v, "status": "corrected",
+                                        "quote": str(quote)[:320], "source": verdict.get("source") or ""})
+                    verdict_log[k] = "corrected"
+                else:
+                    verdict_log[k] = "difference_without_quote_kept_rule"
             llm_skipped = False
             metrics.update({"model_calls": usage["calls"], "input_tokens": usage["input_tokens"],
                             "output_tokens": usage["output_tokens"],
@@ -389,10 +489,21 @@ def process_event(ev: dict, cmap: dict, titles: dict, use_llm: bool, force_llm: 
     metrics.update({"duration_s": round(time.monotonic() - started, 2),
                     "requests": stats.get("requests", 0), "bytes": stats.get("bytes", 0)})
     evidence = _build_evidence(got, docs, llm_quotes, rule_keys)
+    confirmed_set = set(confirmed)
+    for e in evidence:
+        if e["field"] in confirmed_set and e["field"] in rule_keys:
+            e["extractor"] = "rule+llm_confirmed"
+        elif e["field"] in {c["field"] for c in corrections}:
+            e["extractor"] = "llm_verified"
     sources = [{"url": d["url"], "form": d["form"], "filed": d["filed"]}
                for d in docs[:6] if "index" not in d["url"].lower()]
+    verification = {"rule_fields": rule_snapshot, "confirmed": sorted(confirmed),
+                    "corrections": corrections, "verdicts": verdict_log,
+                    "llm_skipped": llm_skipped,
+                    "llm_raw_head": llm_raw_head}
     return {"event": ev["id"], "family": ev["family"], "profile": PROFILE[ev["family"]],
-            "fields": got, "evidence": evidence, "sources": sources, "llm_skipped": llm_skipped,
+            "fields": got, "evidence": evidence, "sources": sources,
+            "verification": verification, "llm_skipped": llm_skipped,
             "anchor_key": anchor_key, "anchor_leaked": anchor_leaked,
             "metrics": metrics}
 
@@ -401,9 +512,10 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", default="")
     ap.add_argument("--limit", type=int, default=0)
-    ap.add_argument("--llm", action="store_true")
+    ap.add_argument("--llm", action="store_true", help="run LLM verification (default when --llm is given)")
+    ap.add_argument("--rules-only", action="store_true", help="disable LLM verification for A/B baselines")
     ap.add_argument("--workers", type=int, default=4)
-    ap.add_argument("--force-llm", action="store_true", help="run the LLM pass for every event (audit / A-B)")
+    ap.add_argument("--force-llm", action="store_true", help="kept for compatibility; verification always runs")
     args = ap.parse_args()
     events = [e for e in base.load_events(ROOT / "data/ground-truth.sqlite")
               if e["family"] != "CASH_DIVIDEND"]
@@ -418,13 +530,13 @@ def main() -> None:
     workers = max(1, args.workers)
     if workers == 1 or len(events) == 1:
         for ev in events:
-            result = process_event(ev, cmap, titles, args.llm, args.force_llm)
+            result = process_event(ev, cmap, titles, args.llm, args.force_llm, args.rules_only)
             if result:
                 print(json.dumps(result, ensure_ascii=False), flush=True)
         return
     results: list[dict] = [None] * len(events)  # type: ignore[list-item]
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        future_map = {pool.submit(process_event, ev, cmap, titles, args.llm, args.force_llm): idx
+        future_map = {pool.submit(process_event, ev, cmap, titles, args.llm, args.force_llm, args.rules_only): idx
                       for idx, ev in enumerate(events)}
         for future, idx in future_map.items():
             results[idx] = future.result()

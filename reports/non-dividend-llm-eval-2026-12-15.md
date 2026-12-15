@@ -278,3 +278,24 @@
 ### 4) 真正的泛化风险（不是"背答案"，但要承认）
 - 规则抽取本身是**看着这 20 题失败样例迭代修出来的**（如 acronym 还原、cash vs total、acquired 日期绑定、Item 2.01），所以 17/20 是开发集成绩；CLEAN（公告日 anchor）仅 5/8 更接近泛化底线。
 - 下一步泛化验证：在未参与调参的 holdout（新 US CA 事件 / 加拿大 20 例）上对比 rule-only vs LLM，确认"跳过条件"不会漏掉 LLM 能补的字段；保留 `--force-llm` 作为审计开关与 `llm_skipped` 标记。
+
+## 11:40 更新：架构修正 —— LLM 改为「全局核实规则结果」（可确认/纠正/补缺/标不支持）
+
+### 为什么之前 LLM 等于没起作用（两个 bug）
+1. **system prompt 用错**：`task_profiles.prompt_for()` 是 research-agent 的规划器提示（强制 `{"reason","pick"}` 菜单 JSON），而 user prompt 要的是字段 JSON → 模型返回 planner 格式，解析得到空字段被静默忽略；随后"规则完备跳过"又让多数题根本不调模型。→ 实际 LLM 一直没在抽取/核实。
+2. **合并逻辑 `got.setdefault`**：只补缺、不覆盖，即使 LLM 返回了纠正值也会被丢掉；且没有核实审计记录。
+
+### 修复
+- `_verify_system(profile)`：保留 profile 的目标与一手来源政策，去掉 `EACH STEP/OUTPUT/MENU` 规划段，改为核实契约。
+- `llm_verify()`：把**规则全部候选字段 + 每条证据句/URL + 一手文档**交给 LLM；要求逐字段 `confirmed | corrected | added | unsupported`，纠正/新增必须带 quote+source。
+- 合并：LLM 可**覆盖**规则值（需 quote；无 quote 的差异保留规则并记录 `difference_without_quote_kept_rule`）；确认字段标 `confirmed`，纠正/新增写入 `corrections`；输出 `verification` 审计（rule_fields/confirmed/corrections/verdicts）。
+- 默认每次 `--llm` 都执行核实（不再按规则完备跳过）；`--rules-only` 仅作 A/B 基线；`--force-llm` 保留兼容。
+
+### A/B（20 事件，同一评测）
+| 模式 | PASS | 逐字段 | LLM 调用 | tokens in/out | 成本 | 墙钟 |
+|---|---|---|---|---|---|---|
+| 规则-only（`--rules-only`）| 17/20 | 52/55 | 0 | 0 | $0 | ~30s |
+| LLM 全局核实（默认）| **17/20** | **52/55** | **20** | 144,227 / 18,349 | $0.472 | 130s（4 workers）|
+- 无回退（PASS/字段相同）；核实记录：**confirmed 44 次、corrections/additions 12 条**。
+- 校正示例：AMD target `Silo AI On August` → `Silo AI Oy (Silo AI)`；MSFT cash `$111.6 billion` → `$95.00 per share in cash`；NVDA effective `2024-06-06` → `2024-06-07`（GT 6-10 仍差，属 GT 口径）；ANET/AVGO legal_effective、AMD/AMZN/AZO/MSFT/JNJ-Ollin/BURL announcement_date、BURL description 由 LLM 补齐（其中 BURL description 与 GT 表述不同仍 FAIL，但字段已非空）。
+- 证据：`reports/non-dividend-llm-results-verify.jsonl`、`-ruleonly.jsonl`；webapp 已按核实版重建（20 calls、$0.47、avg 21.9s/事件；证据 extractor 标 `rule+llm_confirmed` / `llm_verified`）。
