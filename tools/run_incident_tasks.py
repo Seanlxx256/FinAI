@@ -13,6 +13,8 @@ import argparse
 import json
 import subprocess
 import sys
+import threading
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date, timedelta
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
@@ -212,6 +214,14 @@ def main():
                         help="1 = review every step and record the verdict in the audit trail")
     parser.add_argument("--limit", type=int, default=0,
                         help="run only N incidents")
+    parser.add_argument("--jobs", type=int, default=4,
+                        help="parallel incident subprocesses (1-4; keep <=4 for the SEC 10 req/s ceiling)")
+    parser.add_argument("--research-actions", type=int, default=12,
+                        help="max research-agent actions per case (default 12; MSFT outlier used 44/92 calls)")
+    parser.add_argument("--research-plans", type=int, default=16,
+                        help="max research-agent plans per case")
+    parser.add_argument("--research-seconds", type=int, default=180,
+                        help="research-agent wall-clock budget per case")
     parser.add_argument("--offset", type=int, default=0,
                         help="skip the first N incidents")
     parser.add_argument("--llm-planner", type=int, default=0,
@@ -268,14 +278,15 @@ def main():
             return ""
 
     start_head = _head()
-    results = []
-    for index, incident in enumerate(incidents, 1):
+    results: list[dict] = [{} for _ in incidents]  # type: ignore[list-item]
+    print_lock = threading.Lock()
+
+    def execute(index: int, incident: dict) -> None:
         current_head = _head()
         if start_head and current_head != start_head:
-            # Somebody committed mid-batch. Do not throw the run away: each case
-            # records its own HEAD below, so the batch can be judged per case.
-            print(f"  NOTE: HEAD moved {start_head[:10]} -> {current_head[:10]}; "
-                  "cases are attributed per commit in the summary.")
+            with print_lock:
+                print(f"  NOTE: HEAD moved {start_head[:10]} -> {current_head[:10]}; "
+                      "cases are attributed per commit in the summary.")
         slug = f"{incident['ticker']}-{incident['announcement_date']}"
         target = args.out / slug
         if not args.skip_run:
@@ -285,12 +296,6 @@ def main():
                 "--ticker", incident["ticker"],
                 "--registry", str(ROOT / "data" / "watchlists" / "jglo-us-46"),
                 "--query", "window",
-                # The SEC filing may predate the press-release announcement (ABBV
-                # files the 8-K a week before the release), so the discovery window
-                # is wider than the announcement day itself.
-                # Forward window: a declaration is often only tagged in the
-                # next periodic report (MCD announced 9-17, 10-Q filed 10-23 =
-                # +36 days, so +30 excluded it entirely).
                 "--start", (announced - timedelta(days=14)).isoformat(),
                 "--end", (announced + timedelta(days=60)).isoformat(),
                 "--out", str(target),
@@ -299,19 +304,12 @@ def main():
                 "--max-model-calls", str(args.max_model_calls),
                 "--max-model-tokens", str(args.max_model_tokens),
                 "--web-search", "off",
-                # Correctness first: read the filing inventory until the five
-                # fields are resolved rather than capping the work. A quarter's
-                # CIK can publish 20+ filings and the dividend note may sit in a
-                # 10-Q after an untagged 8-K, so the old 6/3/1-round caps are
-                # deliberately gone.
-                # Discovery itself needs a wall clock: 20 filings x 8 documents
-                # cannot be captured in the 150s default, which silently
-                # truncated MSFT to one document and zero candidates.
                 "--max-discovery-seconds", "300",
                 "--max-filings", "8", "--max-docs", "8",
-                "--max-research-actions", "40", "--max-research-seconds", "600",
+                "--max-research-actions", str(args.research_actions),
+                "--max-research-seconds", str(args.research_seconds),
                 "--research-rounds", "3",
-                "--max-research-plans", "60",
+                "--max-research-plans", str(args.research_plans),
                 "--announcement-date", incident["announcement_date"],
                 "--review-candidates", str(args.review_candidates),
                 "--step-critic", str(args.step_critic),
@@ -323,25 +321,31 @@ def main():
             case_head = _head()
             runner_ok = True
         ok, got, missing, optional_missing = evaluate(target, incident)
-        # A discovery round can transiently return no candidate at all (the
-        # planner walked a different path); retry once before reporting a miss.
         if not args.skip_run and not args.no_retry and not ok and not got:
-            print(f"  {slug} returned no candidate, retrying once")
-            # The first attempt already created the output directory; a fresh
-            # run refuses to reuse it (mkdir exist_ok=False). Clear it first.
+            with print_lock:
+                print(f"  {slug} returned no candidate, retrying once")
             import shutil as _shutil
             _shutil.rmtree(target, ignore_errors=True)
             case_head = _head()
             runner_ok = _run(command, slug)
             ok, got, missing, optional_missing = evaluate(target, incident)
-        # A crash is not a research result: keep the per-case HEAD and runner
-        # status so a mixed-tree batch can still be judged case by case.
         crashed = not runner_ok and not got
-        results.append({**incident, "success": ok, "missing": missing,
-                        "optional_missing": optional_missing, "got": got,
-                        "head": case_head, "runner_ok": runner_ok, "valid": not crashed})
-        print(f"[{index:2}/{len(incidents)}] {'PASS' if ok else 'FAIL'} {slug:23} "
-              f"core_missing={missing} optional_missing={optional_missing}")
+        results[index] = {**incident, "success": ok, "missing": missing,
+                          "optional_missing": optional_missing, "got": got,
+                          "head": case_head, "runner_ok": runner_ok, "valid": not crashed}
+        with print_lock:
+            print(f"[{index + 1:2}/{len(incidents)}] {'PASS' if ok else 'FAIL'} {slug:23} "
+                  f"core_missing={missing} optional_missing={optional_missing}", flush=True)
+
+    workers = max(1, min(4, args.jobs))
+    if workers == 1 or len(incidents) == 1:
+        for idx, incident in enumerate(incidents):
+            execute(idx, incident)
+    else:
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            futures = [pool.submit(execute, idx, incident) for idx, incident in enumerate(incidents)]
+            for future in as_completed(futures):
+                future.result()
 
     reflection = _run_reflection(results)
     args.out.mkdir(parents=True, exist_ok=True)
