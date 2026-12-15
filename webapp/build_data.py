@@ -327,6 +327,18 @@ def build_dividends() -> tuple[list[dict], dict]:
         evidence = case_evidence(case, ticker) if case else []
         metrics = case_metrics(case / "model-budget.sqlite") if case else {}
         metrics["duration_s"] = duration_seconds(case)
+        live_model = ""
+        if case and (case / "protocol.json").exists():
+            try:
+                live_model = json.loads((case / "protocol.json").read_text()).get("live_model_id") or ""
+            except Exception:
+                live_model = ""
+        model_calls = int(metrics.get("calls", 0) or 0)
+        row_model = live_model if (model_calls and live_model) else ("rules-only" if not model_calls else (live_model or "unknown"))
+        row_models = ([{"model": row_model, "calls": model_calls,
+                        "input_tokens": metrics.get("input_tokens", 0),
+                        "output_tokens": metrics.get("output_tokens", 0),
+                        "cost_usd": metrics.get("cost_usd", 0.0)}] if model_calls else [])
         if metrics.get("calls"):
             metrics["tokens_total"] = metrics["input_tokens"] + metrics["output_tokens"]
             metrics["cost_per_call"] = round(metrics["cost_usd"] / metrics["calls"], 5)
@@ -362,6 +374,7 @@ def build_dividends() -> tuple[list[dict], dict]:
             "evidence": evidence,
             "note_default": BLOCK_NOTES.get(ticker, ""),
             "metrics": metrics,
+            "model": row_model, "models": row_models, "escalation_reason": [],
         })
     rows.sort(key=lambda r: (r["status"] != "verified", r["ticker"]))
     benchmark = [r for r in rows]
@@ -428,6 +441,11 @@ def build_non_dividends() -> list[dict]:
                    "cached_input_tokens": 0, "model_latency_ms": m_in.get("model_latency_ms", 0),
                    "web_search_calls": 0, "cost_usd": round(cost, 4),
                    "llm_skipped": bool(item.get("llm_skipped"))}
+        model_used = item.get("model_used") or "rules-only"
+        escalated = bool(item.get("escalated"))
+        models = m_in.get("models") or (item.get("verification") or {}).get("models") or []
+        esc_reason = (item.get("verification") or {}).get("escalation_reason") or []
+        metrics.update({"model_used": model_used, "escalated": escalated, "models": models})
         metrics["tokens_total"] = metrics["input_tokens"] + metrics["output_tokens"]
         if calls:
             metrics["cost_per_call"] = round(cost / calls, 5)
@@ -492,6 +510,7 @@ def build_non_dividends() -> list[dict]:
             "gt_match": checks_ok, "gt": expected, "agent": agent, "missing": missing,
             "field_comparison": field_comparison,
             "evidence": evidence, "note_default": " ".join(notes), "metrics": metrics,
+            "model": model_used, "models": models, "escalation_reason": esc_reason,
             "anchor_leaked": bool(leaked), "anchor_key": anchor_key or "",
         })
     return rows
@@ -526,6 +545,7 @@ def build_canada() -> list[dict]:
             "gt": {}, "agent": {k: values.get(k) for k in ("amount_per_share", "record_date", "payment_date") if values.get(k)},
             "missing": [] if values.get("record_date") else ["record", "pay"],
             "evidence": evidence, "note_default": values.get("note", ""), "metrics": {},
+            "model": "rules-only", "models": [], "escalation_reason": [],
         })
     return rows
 
@@ -561,6 +581,7 @@ def main() -> None:
         "avg_cost_usd": round(sum(r["metrics"].get("cost_usd", 0) for r in non_div) / max(nd_cases, 1), 4),
         "avg_confidence": round(sum(r["confidence"] for r in non_div) / max(nd_cases, 1), 2),
         "evidence_coverage": sum(1 for r in non_div if r["evidence"]),
+        "escalated_cases": sum(1 for r in non_div if len(r.get("models") or []) > 1),
         "source": "reports/non-dividend-llm-results-clean.jsonl",
     }
     summary["non_dividend"] = nd_summary

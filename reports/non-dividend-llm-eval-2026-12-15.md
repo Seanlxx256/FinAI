@@ -312,3 +312,25 @@
 - 无护栏时 mini 为 16/20（WDC completion 被改成 2-24）；护栏后 WDC 保持 2025-02-21，与 sol 持平。
 - 证据：`reports/non-dividend-llm-results-mini-verify.jsonl`、`-verify.jsonl`。
 - 注意：mini 仍会多改一些**非计分字段**（announcement/legal_effective 等，个别与 GT 不符），需在 CLEAN/holdout 上复核；当前 dev 20 题 PASS/字段与 sol 持平、成本约 1/6.4、耗时约 1/2。
+
+## 12:00 更新：混合路由（4.1-mini 默认 + 6.1-sol 冲突升级）+ webapp 模型列
+
+### 路由策略（`tools/run_ca_agent.py`）
+- 默认：`--verify-model gpt-4.1-mini` 对规则全部字段做核验；`--escalate-model gpt-6.1-sol`。
+- 升级条件（任一）：主模型想**覆盖**关键字段（announcement/record/effective/legal_effective/market_effective/completion/cash_consideration/new_per_old）的规则值；或把关键字段标 unsupported；或主模型没返回任何字段。
+- 升级时由 sol 对同一输入重做核验，最终采用 sol 结果，记录两者用量与 `escalation_reason`；可 `--no-escalate` 关闭升级，`--rules-only` 纯规则基线。
+- 计价按 `data/model-prices.json` 分模型计算（mini $0.40/$1.60，sol $2/$10）。
+
+### A/B（20 事件）
+| 配置 | PASS | 字段 | 调用 | 成本 | 墙钟 | 升级 |
+|---|---|---|---|---|---|---|
+| sol+guard | 17/20 | 52/55 | 20 | $0.481 | 130s | — |
+| mini+guard | 17/20 | 52/55 | 20 | $0.075 | 70s | — |
+| **hybrid（mini→sol）** | **17/20** | **52/55** | **24**（20 mini + 4 sol）| **$0.186** | **95s** | 4/20 |
+
+升级的 4 笔：NVDA（effective 06-06→06-07）、WDC（completion 02-21→02-23）、AVGO–VMware（cash 改 per-share）、MSFT–ATVI（cash 改 per-share）；WDC 经 sol 复核后保留 2025-02-21 → PASS 不掉。成本约 sol 的 39%、耗时约 73%；相比纯 mini 多花 $0.11 换关键日期/金额的二次把关。
+
+### webapp
+- 主表新增 **Model** 列：`4.1-mini` / `6.1-sol` / `4.1-mini → 6.1-sol` / `rules-only`（股息行读 `protocol.json.live_model_id`；加拿大/无模型行 rules-only）。
+- 详情页新增 **Model(s) used**（每模型 calls、tokens in/out、成本）与 **Escalated to stronger model: <reason>**；KPI 非股息卡显示 "4.1-mini default + 6.1-sol escalation on 4/20"；CSV 增加 Model 列。
+- 截图：`webapp/preview-hybrid-model.png`；证据：`reports/non-dividend-llm-results-hybrid.jsonl`。

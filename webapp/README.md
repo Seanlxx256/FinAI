@@ -95,3 +95,7 @@ python3 webapp/server.py        # or copy webapp/ to nginx; SMTP env vars as abo
 - Evidence URLs now point to the specific source document (SEC `.../document.htm`, issuer press release) rather than the EDGAR filing directory, and include the quote extracted from that document. Q4 candidates resolve to the issuer press-release URL when available.
 - Dividend evidence is derived from `research.sqlite.occurrence` + snapshot metadata; non-dividend evidence comes from each runner result's `evidence` array (field → URL + quote).
 - Rebuild after any data change: `python3 webapp/build_data.py` (cache-bust hashes in `index.html` are refreshed automatically).
+
+## Update 2026-12-15 (model column)
+- Main table and CSV now include **Model** (per row): `gpt-4.1-mini` (default verifier), `gpt-4.1-mini+gpt-6.1-sol` (escalated on key date/amount conflicts), `gpt-6.1-sol` (dividend pipeline runs), `rules-only`.
+- Detail view lists each model's calls / tokens / cost and the escalation reason.

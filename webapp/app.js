@@ -13,6 +13,13 @@
   const STATUS_LABEL = { verified: "Verified", indicative: "Indicative", blocked: "Blocked" };
   const TYPE_LABEL = { CASH_DIVIDEND: "Cash Dividend", STOCK_SPLIT: "Stock Split", MERGER: "Merger", SPIN_OFF: "Spin-off", OTHER_CORPORATE_ACTION: "Other CA" };
   const REGION_LABEL = { US: "United States", CA: "Canada" };
+  const MODEL_SHORT = { "gpt-4.1-mini": "4.1-mini", "gpt-6.1-sol": "6.1-sol" };
+  function modelLabel(r) {
+    const m = r.model || "";
+    if (!m) return "—";
+    if (m.includes("+")) return m.split("+").map(x => MODEL_SHORT[x] || x).join(" → ");
+    return MODEL_SHORT[m] || m;
+  }
 
   function loadJSON(key) { try { return JSON.parse(localStorage.getItem(key) || "{}"); } catch (e) { return {}; } }
   function saveJSON(key, value) { localStorage.setItem(key, JSON.stringify(value)); }
@@ -48,7 +55,7 @@
     ["Event coverage", num(rows.length), "Dividend benchmark (40) + non-dividend LLM (20) + Canada pilot"],
     ["Dividend benchmark", pct(S.pass / S.benchmark_cases), S.pass + " / " + S.benchmark_cases + " core fields identical"],
     ["Non-dividend (LLM)", ND.cases ? (ND.pass + " / " + ND.cases) : "—",
-      ND.cases ? ("CLEAN " + ND.clean_pass + "/" + ND.clean_cases + " (announcement-anchored GT); field coverage below") : ""],
+      ND.cases ? ("CLEAN " + ND.clean_pass + "/" + ND.clean_cases + " · 4.1-mini default + 6.1-sol escalation on " + (ND.escalated_cases || 0) + "/" + ND.cases) : ""],
     ["Avg confidence", S.avg_confidence + " / 5", "5 = every field from SEC or issuer official source"],
     ["Avg time / case", "Div " + S.avg_duration_s + "s · Non-div " + (ND.avg_duration_s || 0) + "s", "Wall clock per case; non-dividend uses SEC cache + parallel fetch"],
     ["Model calls", "Div " + S.avg_calls + " · Non-div " + (ND.avg_calls || 0), "Total " + num(combinedCalls) + " calls"],
@@ -140,6 +147,7 @@
       <td class="ticker">${esc(r.ticker)}</td>
       <td>${esc(REGION_LABEL[r.region] || r.region)}</td>
       <td>${esc(TYPE_LABEL[r.ca_type] || r.ca_type)}</td>
+      <td class="model" title="${esc(r.model || "")}">${esc(modelLabel(r))}</td>
       <td>${r.event_date ? esc(r.event_date) : "—"}<span class="event-sub">${esc(r.event_date_label || "")}</span></td>
       <td class="num">${r.amount ? esc(r.amount) : "—"}${r.gt_match === false && r.gt && (r.gt.amount_per_share || r.gt.cash_consideration || r.gt.new_per_old) ? `<span class="event-sub bad">GT ${esc(r.gt.amount_per_share || r.gt.cash_consideration || r.gt.new_per_old)}</span>` : ""}${r.payment_date ? `<span class="event-sub">Pay ${esc(r.payment_date)}</span>` : ""}</td>
       <td><span class="badge ${r.status}">${esc(STATUS_LABEL[r.status] || r.status)}</span></td>
@@ -203,8 +211,11 @@
         <div class="metric-grid">${cards.map(([v, l]) => `<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("")}</div>` :
       `<h4 class="spaced">Run metrics · cost &amp; time</h4>
         <div class="metric-grid"><div><b>—</b><span>Not recorded for this run</span></div></div>`;
+    const modelNote = (r.models && r.models.length) ? `<h4 class="spaced">Model(s) used</h4>
+        <table class="mini"><tbody>${r.models.map(u => `<tr><td>${esc(u.model || "")}</td><td>${num(u.calls || 0)} call(s) · ${num(u.input_tokens || 0)}/${num(u.output_tokens || 0)} tok · ${money(u.cost_usd || 0)}</td></tr>`).join("")}</tbody></table>
+        ${(r.escalation_reason && r.escalation_reason.length) ? `<div class="trigger-note">Escalated to stronger model: ${esc(r.escalation_reason.join("; "))}</div>` : ""}` : "";
     const parts = r.confidence_parts || {};
-    return `<tr class="detail-row" data-detail="${esc(r.id)}"><td colspan="12"><div class="detail">
+    return `<tr class="detail-row" data-detail="${esc(r.id)}"><td colspan="13"><div class="detail">
       <div>
         <h4>Field comparison · GT vs Agent</h4>
         <table class="mini"><thead><tr><th>Field</th><th>GT</th><th>Agent</th></tr></thead><tbody>${fieldRows || `<tr><td colspan="3" class="muted">No field comparison</td></tr>`}</tbody></table>
@@ -215,6 +226,7 @@
           <tr><td>Consistency</td><td>${parts.verification ?? "—"} / 1</td></tr>
         </tbody></table>
         ${r.note_default ? `<div class="trigger-note">Channel note: ${esc(r.note_default)}</div>` : ""}
+        ${modelNote}
         ${metrics}
       </div>
       <div>
@@ -233,7 +245,7 @@
 
   /* ---------- CSV ---------- */
   function csvFor(list) {
-    const headers = ["Ticker", "Region", "CA Type", "Announcement Date", "Event Date", "Event Date Label",
+    const headers = ["Ticker", "Region", "CA Type", "Model", "Announcement Date", "Event Date", "Event Date Label",
       "Amount / Ratio", "Payment Date", "Status", "Confidence", "Confidence Parts", "Sources",
       "Evidence URLs", "GT Match", "Missing Fields", "Review Note"];
     const escCsv = (v) => {
@@ -244,7 +256,7 @@
     list.forEach(r => {
       const parts = r.confidence_parts || {};
       lines.push([
-        r.ticker, REGION_LABEL[r.region] || r.region, TYPE_LABEL[r.ca_type] || r.ca_type,
+        r.ticker, REGION_LABEL[r.region] || r.region, TYPE_LABEL[r.ca_type] || r.ca_type, r.model || "",
         r.announcement_date || "", r.event_date || "", r.event_date_label || "",
         r.amount || "", r.payment_date || "", STATUS_LABEL[r.status] || r.status, r.confidence,
         `C${parts.completeness ?? "-"}/A${parts.authority ?? "-"}/V${parts.verification ?? "-"}`,

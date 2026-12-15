@@ -87,21 +87,60 @@ def load_env(path: Path) -> None:
         os.environ.setdefault(key.strip(), value.strip().strip("'\""))
 
 
-def model_client():
+VERIFY_MODEL_DEFAULT = "gpt-4.1-mini"
+ESCALATE_MODEL_DEFAULT = "gpt-6.1-sol"
+
+
+def _load_prices() -> dict:
+    try:
+        return json.loads((ROOT / "data/model-prices.json").read_text())
+    except Exception:
+        return {}
+
+
+_PRICES = _load_prices()
+
+
+def _price_for(model_id: str) -> dict:
+    for rate in _PRICES.get("rates", []):
+        if rate.get("tier") == "default" and model_id in (rate.get("models") or []):
+            return rate.get("usd_per_million") or {}
+    return {"input": "2.00", "output": "10.00"}
+
+
+def _cost_for(model_id: str, tokens_in: int, tokens_out: int) -> float:
+    price = _price_for(model_id)
+    return round((tokens_in * float(price.get("input", 2.0)) + tokens_out * float(price.get("output", 10.0))) / 1_000_000, 6)
+
+
+def model_client(model_id: str | None = None):
     load_env(ROOT / ".env.ca-evidence")
-    from d2d.ai.client import EnvHttpClient
-    client = EnvHttpClient.from_env()
-    if getattr(client, "unavailable", False):
+    from d2d.ai import client as _client_mod
+    mid = model_id or os.environ.get("CA_EVIDENCE_VERIFY_MODEL") or VERIFY_MODEL_DEFAULT
+    endpoint = os.environ.get(_client_mod.ENV_ENDPOINT, "")
+    key = os.environ.get(_client_mod.ENV_API_KEY, "")
+    if not (endpoint and key):
         return None
-    return client
+    extra = tuple(h.strip() for h in os.environ.get(_client_mod.ENV_ALLOW_HOSTS, "").split(",") if h.strip())
+    try:
+        client = _client_mod.EnvHttpClient(
+            endpoint, key, mid, _client_mod.DEFAULT_ALLOWED_HOSTS + extra,
+            profile=os.environ.get(_client_mod.ENV_PROFILE, "chat"),
+            transport=os.environ.get(_client_mod.ENV_TRANSPORT, "python"))
+    except ValueError:
+        return None
+    return None if getattr(client, "unavailable", False) else client
 
 
-def _worker_client():
-    client = getattr(_TLS, "client", None)
-    if client is None:
-        client = model_client()
-        _TLS.client = client
-    return client
+def _worker_client(model_id: str | None = None):
+    load_env(ROOT / ".env.ca-evidence")
+    mid = model_id or os.environ.get("CA_EVIDENCE_VERIFY_MODEL") or VERIFY_MODEL_DEFAULT
+    cache = getattr(_TLS, "clients", None)
+    if cache is None:
+        cache = _TLS.clients = {}
+    if mid not in cache:
+        cache[mid] = model_client(mid)
+    return cache[mid]
 
 
 def _sentences(text: str) -> list[str]:
@@ -374,9 +413,10 @@ def llm_verify(client, profile: str, event: dict, docs: list[dict],
     tokens_in = int(getattr(response, "input_tokens", 0) or 0)
     tokens_out = int(getattr(response, "output_tokens", 0) or 0)
     latency = int(getattr(response, "latency_ms", latency) or latency)
-    cost = (tokens_in * 2.0 + tokens_out * 10.0) / 1_000_000  # gpt-6.1-sol price table
-    usage = {"calls": 1, "input_tokens": tokens_in, "output_tokens": tokens_out,
-             "model_latency_ms": latency, "cost_usd": round(cost, 6),
+    model_id = getattr(client, "model_id", "") or "unknown"
+    cost = _cost_for(model_id, tokens_in, tokens_out)
+    usage = {"model": model_id, "calls": 1, "input_tokens": tokens_in, "output_tokens": tokens_out,
+             "model_latency_ms": latency, "cost_usd": cost,
              "raw_head": text[:900]}
     return (parsed.get("fields", {}) or {}, parsed.get("quotes", {}) or {},
             parsed.get("verdicts", {}) or {}, usage)
@@ -394,7 +434,9 @@ def _same_value(field: str, a, b) -> bool:
     return ga.lower() == gb.lower()
 
 
-def process_event(ev: dict, cmap: dict, titles: dict, use_llm: bool, force_llm: bool = False, rules_only: bool = False) -> dict | None:
+def process_event(ev: dict, cmap: dict, titles: dict, use_llm: bool, force_llm: bool = False,
+                  rules_only: bool = False, verify_model: str = VERIFY_MODEL_DEFAULT,
+                  escalate_model: str = ESCALATE_MODEL_DEFAULT, escalate: bool = True) -> dict | None:
     ticker = ev["security_id"].split(":")[1]
     anchor, anchor_key, anchor_leaked = base.benchmark_anchor(ev)
     if not anchor:
@@ -475,10 +517,15 @@ def process_event(ev: dict, cmap: dict, titles: dict, use_llm: bool, force_llm: 
     confirmed: list[str] = []
     corrections: list[dict] = []
     verdict_log: dict = {}
-    llm_raw_head = ""
+    models_used: list[str] = []
+    models_usage: list[dict] = []
+    escalated = False
+    escalation_reason: list[str] = []
+    key_fields = {"announcement_date", "record_date", "effective_date", "legal_effective_date",
+                  "market_effective_date", "completion_date", "cash_consideration", "new_per_old"}
     if use_llm and not rules_only:
-        client = _worker_client()
-        if client:
+        primary = _worker_client(verify_model)
+        if primary:
             profile = PROFILE[ev["family"]]
             if ev["family"] == "MERGER":
                 keys = ("acquire", "acquisition", "merger", "consideration", "per share",
@@ -486,14 +533,38 @@ def process_event(ev: dict, cmap: dict, titles: dict, use_llm: bool, force_llm: 
                 docs = sorted(docs, key=lambda d: (abs((base.dt.date.fromisoformat(d["filed"]) - day).days),
                                                    -sum(d["text"].lower().count(k) for k in keys)))
             ctx = {"id": ev["id"], "family": ev["family"], "ticker": ticker, "anchor": anchor}
-            fields, llm_quotes, verdicts, usage = llm_verify(client, profile, ctx, docs, rule_snapshot, rule_evidence)
-            llm_raw_head = usage.pop("raw_head", "")
             schema_fields = set(task_profiles.fields_for(profile))
-            for k, v in fields.items():
+            fields, llm_quotes, verdicts, usage = llm_verify(primary, profile, ctx, docs, rule_snapshot, rule_evidence)
+            models_used.append(usage.get("model") or getattr(primary, "model_id", ""))
+            models_usage.append({k: v for k, v in usage.items() if k != "raw_head"})
+            llm_skipped = False
+            # Escalation trigger: primary wants to override a key date/amount,
+            # marks a key field unsupported, or fails to return anything.
+            for k, v in (fields or {}).items():
+                if k not in key_fields or v in (None, ""):
+                    continue
+                old = rule_snapshot.get(k)
+                status = str(((verdicts or {}).get(k) or {}).get("status") or "").strip().lower()
+                if old not in (None, "") and not _same_value(k, old, v):
+                    escalation_reason.append(f"{k}: rule {old!r} -> {v!r}")
+                elif status == "unsupported":
+                    escalation_reason.append(f"{k}: unsupported")
+            if not fields and rule_snapshot:
+                escalation_reason.append("primary returned no fields")
+            if escalate and escalation_reason and escalate_model and escalate_model != (getattr(primary, "model_id", "") or ""):
+                escalation_client = _worker_client(escalate_model)
+                if escalation_client:
+                    f2, q2, v2, u2 = llm_verify(escalation_client, profile, ctx, docs, rule_snapshot, rule_evidence)
+                    if f2 or v2:
+                        fields, llm_quotes, verdicts = f2, q2, v2
+                        models_used.append(u2.get("model") or escalate_model)
+                        models_usage.append({k: v for k, v in u2.items() if k != "raw_head"})
+                        escalated = True
+            for k, v in (fields or {}).items():
                 if k not in schema_fields or k == "ticker" or v in (None, ""):
                     continue
                 old = got.get(k)
-                verdict = verdicts.get(k) or {}
+                verdict = (verdicts or {}).get(k) or {}
                 status = str(verdict.get("status") or "").strip().lower()
                 quote = verdict.get("quote") or (llm_quotes or {}).get(k) or ""
                 if old in (None, ""):
@@ -521,11 +592,15 @@ def process_event(ev: dict, cmap: dict, titles: dict, use_llm: bool, force_llm: 
                     verdict_log[k] = "override_blocked_role_mismatch"
                 else:
                     verdict_log[k] = "difference_without_quote_kept_rule"
-            llm_skipped = False
-            metrics.update({"model_calls": usage["calls"], "input_tokens": usage["input_tokens"],
-                            "output_tokens": usage["output_tokens"],
-                            "cost_usd": usage.get("cost_usd", 0.0),
-                            "model_latency_ms": usage["model_latency_ms"]})
+            metrics.update({"model_calls": sum(u["calls"] for u in models_usage),
+                            "input_tokens": sum(u["input_tokens"] for u in models_usage),
+                            "output_tokens": sum(u["output_tokens"] for u in models_usage),
+                            "cost_usd": round(sum(u["cost_usd"] for u in models_usage), 6),
+                            "model_latency_ms": sum(u["model_latency_ms"] for u in models_usage),
+                            "models": models_usage,
+                            "escalated": escalated})
+    model_used = "+".join(models_used) if models_used else "rules-only"
+    metrics["model_used"] = model_used
     stats = base.get_stats()
     metrics.update({"duration_s": round(time.monotonic() - started, 2),
                     "requests": stats.get("requests", 0), "bytes": stats.get("bytes", 0)})
@@ -540,11 +615,13 @@ def process_event(ev: dict, cmap: dict, titles: dict, use_llm: bool, force_llm: 
                for d in docs[:6] if "index" not in d["url"].lower()]
     verification = {"rule_fields": rule_snapshot, "confirmed": sorted(confirmed),
                     "corrections": corrections, "verdicts": verdict_log,
-                    "llm_skipped": llm_skipped,
-                    "llm_raw_head": llm_raw_head}
+                    "llm_skipped": llm_skipped, "model_used": model_used,
+                    "escalated": escalated, "escalation_reason": escalation_reason,
+                    "models": models_usage}
     return {"event": ev["id"], "family": ev["family"], "profile": PROFILE[ev["family"]],
             "fields": got, "evidence": evidence, "sources": sources,
             "verification": verification, "llm_skipped": llm_skipped,
+            "model_used": model_used, "escalated": escalated,
             "anchor_key": anchor_key, "anchor_leaked": anchor_leaked,
             "metrics": metrics}
 
@@ -555,6 +632,11 @@ def main() -> None:
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--llm", action="store_true", help="run LLM verification (default when --llm is given)")
     ap.add_argument("--rules-only", action="store_true", help="disable LLM verification for A/B baselines")
+    ap.add_argument("--verify-model", default=os.environ.get("CA_EVIDENCE_VERIFY_MODEL") or VERIFY_MODEL_DEFAULT,
+                    help="primary verifier model (default gpt-4.1-mini)")
+    ap.add_argument("--escalate-model", default=os.environ.get("CA_EVIDENCE_ESCALATE_MODEL") or ESCALATE_MODEL_DEFAULT,
+                    help="escalation verifier for key-field conflicts (default gpt-6.1-sol)")
+    ap.add_argument("--no-escalate", action="store_true", help="never escalate conflicting key fields")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--force-llm", action="store_true", help="kept for compatibility; verification always runs")
     args = ap.parse_args()
@@ -567,17 +649,19 @@ def main() -> None:
     cmap = base.cik_map()
     titles = base.title_map() if any(e["family"] == "SPIN_OFF" for e in events) else {}
     if args.llm:
-        _worker_client()  # fail fast if the client is misconfigured
+        _worker_client(args.verify_model)  # fail fast if the client is misconfigured
     workers = max(1, args.workers)
     if workers == 1 or len(events) == 1:
         for ev in events:
-            result = process_event(ev, cmap, titles, args.llm, args.force_llm, args.rules_only)
+            result = process_event(ev, cmap, titles, args.llm, args.force_llm, args.rules_only,
+                                   args.verify_model, args.escalate_model, not args.no_escalate)
             if result:
                 print(json.dumps(result, ensure_ascii=False), flush=True)
         return
     results: list[dict] = [None] * len(events)  # type: ignore[list-item]
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        future_map = {pool.submit(process_event, ev, cmap, titles, args.llm, args.force_llm, args.rules_only): idx
+        future_map = {pool.submit(process_event, ev, cmap, titles, args.llm, args.force_llm, args.rules_only,
+                                  args.verify_model, args.escalate_model, not args.no_escalate): idx
                       for idx, ev in enumerate(events)}
         for future, idx in future_map.items():
             results[idx] = future.result()
