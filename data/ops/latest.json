@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T19:31:05Z",
+ "generated_at": "2026-12-15T19:57:30Z",
  "local_date": "2026-12-16",
  "metrics": {
   "dividend": {
@@ -61,13 +61,13 @@
   },
   "canada": {
    "cases": 20,
-   "evaluated": 18,
-   "pass": 18,
-   "blocked": 2,
-   "avg_duration_s": 10.7,
+   "evaluated": 19,
+   "pass": 19,
+   "blocked": 1,
+   "avg_duration_s": 10.8,
    "total_calls": 19,
-   "total_tokens": 66775,
-   "total_cost_usd": 0.0478
+   "total_tokens": 65807,
+   "total_cost_usd": 0.0361
   }
  },
  "ir": {
@@ -147,7 +147,7 @@
   {
    "level": "warn",
    "area": "canada",
-   "message": "Canada blocked: 2 (RY PDF exhibit; ATD no SEC CIK; TMX-only amount/pay)",
+   "message": "Canada blocked: 1 (RY PDF exhibit; ATD no SEC CIK; TMX-only amount/pay)",
    "action": "Add PDF extractor for RY and SEDAR+/IR page for ATD in a future round."
   },
   {
@@ -182,14 +182,14 @@
   }
  ],
  "versions": {
-  "git_head": "beedffe66",
+  "git_head": "e750fc294",
   "git_branch": "codex/combined-ca",
   "git_dirty": true,
   "pit_contract": "pit-2026-12-15",
   "benchmark_freeze": "pit-2026-12-15",
-  "snapshot_total_bytes": 353531,
+  "snapshot_total_bytes": 360270,
   "snapshot_files": {
-   "canada-runner-results.jsonl": "f93b0ef1aa96b3bc",
+   "canada-runner-results.jsonl": "b39dc8e230006f80",
    "dividend-results.json": "7441e7374ef11b40",
    "non-dividend-pit-results.jsonl": "dbc5ef5e4966b8f4"
   },
@@ -198,7 +198,7 @@
   "webapp_pointer": {
    "run_dir": "/tmp/full40_auto",
    "results_mtime": 1797329963.618473,
-   "refreshed_at": "2026-12-15T18:51:04Z",
+   "refreshed_at": "2026-12-15T19:56:53Z",
    "generated_from": "/tmp/full40_auto + reports/non-dividend-pit-results.jsonl + reports/canada-runner-results.jsonl",
    "rows": 79,
    "summary": {
@@ -218,13 +218,13 @@
   ],
   "models_in_webapp": {
    "gpt-6.1-sol": 40,
-   "gpt-4.1-mini+gpt-6.1-sol": 8,
-   "gpt-4.1-mini": 29,
-   "rules-only": 2
+   "gpt-4.1-mini+gpt-6.1-sol": 7,
+   "gpt-4.1-mini": 31,
+   "rules-only": 1
   }
  },
  "snapshot": {
-  "generated_at": "2026-12-15T18:51:12Z",
+  "generated_at": "2026-12-15T19:56:53Z",
   "purpose": "compact (<2MB) run snapshot for webapp reproducibility without /tmp artifacts",
   "sources": {
    "dividend": "/tmp/full40_auto (auto-merged IR registry)",
@@ -244,18 +244,18 @@
     "overlay_cases": 11
    },
    "canada": {
-    "evaluated": 18,
-    "pass": 18,
+    "evaluated": 19,
+    "pass": 19,
     "blocked": [
-     "RY",
      "ATD"
-    ]
+    ],
+    "note": "RY resolved via official RBC IR lead (T3_issuer_lead)"
    }
   },
   "files": {
    "canada-runner-results.jsonl": {
-    "bytes": 126983,
-    "sha256": "f93b0ef1aa96b3bc"
+    "bytes": 133722,
+    "sha256": "b39dc8e230006f80"
    },
    "dividend-results.json": {
     "bytes": 142375,
@@ -266,19 +266,19 @@
     "sha256": "dbc5ef5e4966b8f4"
    }
   },
-  "total_bytes": 353531
+  "total_bytes": 360270
  },
  "source_counts": {
   "pit_rows": 20,
-  "canada_runner_rows": 18,
+  "canada_runner_rows": 19,
   "canada_evidence_rows": 20
  },
  "counts": {
   "overall_cases": 79,
-  "overall_pass": 62,
+  "overall_pass": 63,
   "rows": 79,
-  "verified": 62,
+  "verified": 63,
   "indicative": 12,
-  "blocked": 5
+  "blocked": 4
  }
 }
