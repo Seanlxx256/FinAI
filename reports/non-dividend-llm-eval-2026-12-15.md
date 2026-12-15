@@ -299,3 +299,16 @@
 - 无回退（PASS/字段相同）；核实记录：**confirmed 44 次、corrections/additions 12 条**。
 - 校正示例：AMD target `Silo AI On August` → `Silo AI Oy (Silo AI)`；MSFT cash `$111.6 billion` → `$95.00 per share in cash`；NVDA effective `2024-06-06` → `2024-06-07`（GT 6-10 仍差，属 GT 口径）；ANET/AVGO legal_effective、AMD/AMZN/AZO/MSFT/JNJ-Ollin/BURL announcement_date、BURL description 由 LLM 补齐（其中 BURL description 与 GT 表述不同仍 FAIL，但字段已非空）。
 - 证据：`reports/non-dividend-llm-results-verify.jsonl`、`-ruleonly.jsonl`；webapp 已按核实版重建（20 calls、$0.47、avg 21.9s/事件；证据 extractor 标 `rule+llm_confirmed` / `llm_verified`）。
+
+## 11:45 更新：4.1-mini 优化（角色定义 + 覆盖护栏）→ 与 sol 持平
+
+- 在 `_verify_system` 中增加严格的 DATE-ROLE 定义（announcement/record/effective/legal/market/completion 各角色语义；"announced today the completion" 属于公告日而非 completion_date）+ OVERRIDE DISCIPLINE（宁保留规则值不乱改）。
+- 新增 `_role_quote_ok` 覆盖护栏：日期类字段的 LLM 覆盖必须 quote 与字段角色一致；completion_date 的"announced…completion"类句子若无显式 completed on / distribution date 证据则阻止覆盖并记 `override_blocked_role_mismatch`。
+- 实测（20 事件，同 prompt/评测）：
+  | 配置 | PASS | 字段 | 成本 | 墙钟 | avg | confirmed/corrections |
+  |---|---|---|---|---|---|---|
+  | sol + guard | 17/20 | 52/55 | $0.481 | 130s | 22.2s | 46 / 15 |
+  | **mini + guard** | **17/20** | **52/55** | **$0.075** | **70s** | **11.6s** | 61 / 23（护栏拦下 WDC completion 1 次）|
+- 无护栏时 mini 为 16/20（WDC completion 被改成 2-24）；护栏后 WDC 保持 2025-02-21，与 sol 持平。
+- 证据：`reports/non-dividend-llm-results-mini-verify.jsonl`、`-verify.jsonl`。
+- 注意：mini 仍会多改一些**非计分字段**（announcement/legal_effective 等，个别与 GT 不符），需在 CLEAN/holdout 上复核；当前 dev 20 题 PASS/字段与 sol 持平、成本约 1/6.4、耗时约 1/2。

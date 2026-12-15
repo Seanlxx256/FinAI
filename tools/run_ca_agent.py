@@ -261,6 +261,31 @@ def _rule_complete(family: str, got: dict) -> bool:
     return all(any(str(got.get(k) or "").strip() for k in group) for group in required)
 
 
+
+def _role_quote_ok(field: str, quote: str) -> bool:
+    """Guard against role-mismatched date overrides (e.g. moving completion_date
+    to the day the completion was *announced*)."""
+    q = quote or ""
+    if field not in ("announcement_date", "record_date", "effective_date",
+                     "legal_effective_date", "market_effective_date", "completion_date"):
+        return bool(q.strip())
+    if not q.strip():
+        return False
+    if field == "completion_date":
+        announced_completion = bool(re.search(r"announc", q, re.I) and re.search(r"complet", q, re.I))
+        explicit_role = bool(re.search(
+            r"(?:completed|completion|separation|distribution|spin-off)\s+(?:on|as of)\b|"
+            r"(?:on|as of)\s+[A-Z][a-z]+\s+\d{1,2},\s*\d{4}[^.]{0,80}(?:complet|distribution date|separation date|spin-off)|"
+            r"(?:distribution|separation)\s+date[^.]{0,80}(?:was|is|of)?\s*[A-Z][a-z]+\s+\d{1,2},\s*\d{4}", q, re.I))
+        if announced_completion and not explicit_role:
+            return False
+        return bool(re.search(r"complet|clos|consummat|separat|distribut|spin|exchange offer", q, re.I))
+    hints = FIELD_HINTS.get(field)
+    if hints:
+        return bool(re.search(hints[0], q, re.I) or re.search(hints[1], q, re.I))
+    return True
+
+
 def _verify_system(profile: str) -> str:
     """System prompt for verification mode.
 
@@ -275,7 +300,21 @@ def _verify_system(profile: str) -> str:
     return (prompt.rstrip() + "\n\nVERIFICATION TASK\n"
             "A deterministic extractor proposed values; verify every field against the primary documents, "
             "correct wrong values (do not only fill gaps), confirm supported values, add missed fields, "
-            "and mark unsupported fields.\n"
+            "and mark unsupported fields.\n\n"
+            "DATE-ROLE DEFINITIONS (apply strictly; the same date can only fill ONE role):\n"
+            "- announcement_date: when the action was announced/declared (press release or filing).\n"
+            "- record_date: the record date / holders-of-record date.\n"
+            "- effective_date / legal_effective_date: when the action legally took effect / distribution date; NOT the announcement date.\n"
+            "- market_effective_date: first day trading on a split-adjusted basis.\n"
+            "- completion_date: the legal closing / separation / distribution date. If a sentence only says "
+            "\"announced today the successful completion of the separation\" on the filing date, that date is the "
+            "announcement date; the completion_date is the date the separation/distribution actually occurred "
+            "(watch for a separate \"Distribution Date\" / \"Separation Date\" / \"on <date>, ... completed\").\n"
+            "- target: counterparty name; cash_consideration: the cash amount per share or total cash "
+            "(not enterprise value, not a stock component, not a per-share price combined with a mix of stock).\n\n"
+            "OVERRIDE DISCIPLINE: keep the rule value unless the quote proves it wrong FOR THAT ROLE. "
+            "Never move effective/completion/record dates to the announcement or filing date. "
+            "Prefer leaving a rule value unchanged over replacing it with an unverified alternative.\n"
             "OUTPUT: return exactly one JSON object with keys \"fields\" and \"verdicts\" as instructed.")
 
 
@@ -471,13 +510,15 @@ def process_event(ev: dict, cmap: dict, titles: dict, use_llm: bool, force_llm: 
                     verdict_log[k] = "unsupported"
                     continue
                 # The LLM explicitly verified a different value: override the rule
-                # value, but only when it supplies supporting evidence.
-                if quote:
+                # value only when it supplies role-consistent supporting evidence.
+                if quote and _role_quote_ok(k, quote):
                     got[k] = v
                     rule_keys.discard(k)
                     corrections.append({"field": k, "rule": old, "llm": v, "status": "corrected",
                                         "quote": str(quote)[:320], "source": verdict.get("source") or ""})
                     verdict_log[k] = "corrected"
+                elif quote:
+                    verdict_log[k] = "override_blocked_role_mismatch"
                 else:
                     verdict_log[k] = "difference_without_quote_kept_rule"
             llm_skipped = False
