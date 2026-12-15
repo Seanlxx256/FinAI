@@ -146,3 +146,20 @@ format, not a layout format. The email action now solves layout on every client:
 - Verified: EML output contains `multipart/alternative` (text + HTML) and both
   attachments; XLSX opens with openpyxl (`A1:S64`, freeze `A2`, filter, widths).
 - Samples: `reports/ca-evidence-email-sample.html`, `reports/ca-evidence-readable-sample.xlsx`.
+
+
+## 每一次 push 自动刷新（2026-12-15 新增）
+
+### 为什么之前没有自动刷新
+- 运行产物在 `/tmp/full40*`，不在仓库；`webapp/build_data.py` 是独立的手工步骤，且 `RUN` 曾写死 `/tmp/full40final`。
+- `.github/workflows/deploy-webapp.yml` 只负责把**已提交的** `webapp/` 发布到 GitHub Pages；CI 看不到 `/tmp` 运行目录，也没有运行 `build_data.py` 或检查数据新鲜度。
+- git 也没有 pre-push hook/刷新包装脚本，所以跑完新 run 后如果忘了重建、提交 `data.*`，push 出去的仍是旧页面。
+
+### 现在的机制
+1. **全量 run 结束自动刷新**：`tools/run_incident_tasks.py` 在完成 ≥30 题的全量跑后自动调用 `tools/refresh_webapp.py --run-dir <out>`（单题/小批测试不会覆盖页面；`--refresh-webapp` 可强制，`--no-refresh-webapp` 可关闭）。
+2. **统一刷新脚本** `tools/refresh_webapp.py`：自动选择最新 run（`CA_RUN_DIR` / `data/webapp-run.json` 指针 / `/tmp/full40_auto` / `/tmp/full40final` / `/tmp/full40*` 中 results 最新者）→ 重建 `data.json/data.js` → 写 `data/webapp-run.json`（run 路径、summary、时间）。
+3. **推荐 push 命令**：`bash tools/push_webapp.sh` = 刷新 → 若数据变化自动 commit → `git push origin codex/combined-ca`。
+4. **pre-push 检查**：已安装 `git config core.hooksPath .githooks`；`.githooks/pre-push` 调 `tools/check_webapp_fresh.py`，若最新 run（或 `reports/non-dividend-llm-results-clean.jsonl`）比 `webapp/data.json` 新，会**阻止 push**并提示刷新命令；临时绕过 `SKIP_WEBAPP_CHECK=1 git push`。
+5. **CI 校验**：deploy workflow 在发布前断言 `data.js == data.json` 且 rows 非空，避免发布半成品。
+
+> 非股息数据源仍是 `reports/non-dividend-llm-results-clean.jsonl`；跑 PIT 后需先把结果导出到该文件（或后续把 PIT runner 直连 `clean.jsonl`），刷新脚本会检查它的 mtime。

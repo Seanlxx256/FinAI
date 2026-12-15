@@ -247,6 +247,10 @@ def main():
     parser.add_argument("--llm-planner", type=int, default=0,
                         help="1 = the model chooses every step and records its reasoning")
     parser.add_argument("--skip-run", action="store_true", help="evaluate existing runs only")
+    parser.add_argument("--no-refresh-webapp", action="store_true",
+                        help="do not rebuild webapp data after a full run")
+    parser.add_argument("--refresh-webapp", action="store_true",
+                        help="rebuild webapp data even for a partial run")
     args = parser.parse_args()
 
     incidents = load_incidents(args.db, args.start, args.end)
@@ -397,6 +401,18 @@ def main():
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "results.json").write_text(json.dumps(results, ensure_ascii=False, indent=2))
     print("wrote", args.out / "results.json")
+    if (len(results) >= 30 or args.refresh_webapp) and not args.no_refresh_webapp:
+        try:
+            import subprocess as _sp
+            proc = _sp.run([sys.executable, str(ROOT / "tools" / "refresh_webapp.py"),
+                            "--run-dir", str(args.out)], cwd=str(ROOT), capture_output=True,
+                           text=True, timeout=180)
+            if proc.returncode == 0:
+                print(proc.stdout.strip().splitlines()[-1] if proc.stdout.strip() else "webapp refreshed")
+            else:
+                print("webapp refresh failed:", (proc.stderr or proc.stdout)[-300:], file=sys.stderr)
+        except Exception as exc:
+            print(f"webapp refresh skipped: {type(exc).__name__}: {exc}", file=sys.stderr)
 
 
 if __name__ == "__main__":

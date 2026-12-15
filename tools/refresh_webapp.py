@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+"""Refresh webapp/data.json + data.js from the latest (or specified) dividend run.
+
+Run after a benchmark run, or let `run_incident_tasks.py` call it automatically
+for full (>=30 case) runs.  Writes data/webapp-run.json so the freshness check
+and the pre-push hook know which run the webapp bundle reflects.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+POINTER = ROOT / "data/webapp-run.json"
+DATA = ROOT / "webapp/data.json"
+
+CANDIDATES = ["/tmp/full40_auto", "/tmp/full40final"]
+
+
+def candidate_runs(explicit: str | None = None) -> list[Path]:
+    out: list[Path] = []
+
+    def add(value):
+        if not value:
+            return
+        p = Path(value).expanduser()
+        if p not in out and (p / "results.json").exists():
+            out.append(p)
+
+    add(explicit)
+    add(os.environ.get("CA_RUN_DIR"))
+    if POINTER.exists():
+        try:
+            add(json.loads(POINTER.read_text()).get("run_dir"))
+        except (ValueError, OSError):
+            pass
+    for p in CANDIDATES:
+        add(p)
+    for p in sorted(Path("/tmp").glob("full40*")):
+        add(str(p))
+    return out
+
+
+def pick_run(explicit: str | None = None) -> Path | None:
+    runs = candidate_runs(explicit)
+    if not runs:
+        return None
+    if explicit and Path(explicit).expanduser() in runs:
+        return Path(explicit).expanduser()
+    return max(runs, key=lambda p: (p / "results.json").stat().st_mtime)
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--run-dir", default="")
+    ap.add_argument("--list", action="store_true")
+    args = ap.parse_args()
+    runs = candidate_runs(args.run_dir or None)
+    if args.list:
+        for p in runs:
+            print(p, (p / "results.json").stat().st_mtime)
+        return
+    run = pick_run(args.run_dir or None)
+    if run is None:
+        print("no dividend run with results.json found (set CA_RUN_DIR or --run-dir)", file=sys.stderr)
+        sys.exit(2)
+    env = dict(os.environ, CA_RUN_DIR=str(run))
+    proc = subprocess.run([sys.executable, str(ROOT / "webapp/build_data.py")],
+                          cwd=str(ROOT), env=env, capture_output=True, text=True)
+    if proc.returncode != 0:
+        print(proc.stdout[-800:], file=sys.stderr)
+        print(proc.stderr[-800:], file=sys.stderr)
+        sys.exit(proc.returncode)
+    data = json.loads(DATA.read_text())
+    summary = data.get("summary") or {}
+    pointer = {
+        "run_dir": str(run),
+        "results_mtime": (run / "results.json").stat().st_mtime,
+        "refreshed_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "generated_from": data.get("generated_from", ""),
+        "rows": len(data.get("rows") or []),
+        "summary": {k: summary.get(k) for k in (
+            "benchmark_cases", "pass", "avg_duration_s", "avg_calls", "total_calls",
+            "total_tokens", "total_cost_usd", "avg_cost_usd", "avg_confidence")},
+    }
+    POINTER.parent.mkdir(parents=True, exist_ok=True)
+    POINTER.write_text(json.dumps(pointer, ensure_ascii=False, indent=1) + "\n")
+    print(proc.stdout.strip())
+    print(f"webapp refreshed from {run} | pointer: {POINTER.relative_to(ROOT)}")
+
+
+if __name__ == "__main__":
+    main()
