@@ -43,8 +43,19 @@ def merge(auto: dict, manual: dict, extras: list[dict] | None = None):
             review.append({"ticker": ticker, "issue": "auto_failed", "reason": reason, "auto": ah, "manual": mh,
                            "robots_blocked": len(a.get("robots_blocked") or [])})
         elif root(ah) == root(mh):
-            entry = {"ir_home": ah, **entry}
-            source = "auto_verified"
+            apath = urlsplit(ah).path.strip("/")
+            mpath = urlsplit(mh).path.strip("/")
+            q4_ok = a.get("platform") == "Q4" and bool((a.get("q4_feed") or {}).get("count"))
+            strong_path = bool(apath) or q4_ok or ah.rstrip("/") == mh.rstrip("/")
+            if strong_path:
+                entry = {"ir_home": ah, **entry}
+                source = "auto_verified"
+            else:
+                # Same registered domain but auto only found the corporate root
+                # (e.g. www.abbvie.com) while manual carries the actual IR path
+                # (news.abbvie.com/index.php). Keep the deeper IR entry.
+                entry = {"ir_home": mh, **entry}
+                source = "auto_root_match_manual_path"
         elif a.get("status") == "verified":
             # A verified auto guess may still be a non-IR site (e.g. a locations
             # subdomain). Keep the manual IR entry and flag it for review until

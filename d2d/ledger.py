@@ -102,7 +102,11 @@ def save_documents(conn, blob_dir: Path | str, docs: list[dict], channel: str = 
 
 
 def _authority(method: str, model_id: str = "") -> int:
-    return AUTHORITY.get(method or "", 1)
+    if method in AUTHORITY:
+        return AUTHORITY[method]
+    if (method or "").startswith(("issuer", "rule", "announcement")):
+        return 3
+    return 1
 
 
 def _resolve_fields(conn, event_key: str, known_at: str | None = None) -> tuple[dict, dict]:
@@ -154,7 +158,7 @@ def record_event(conn, run_id: str, event_key: str, ticker: str, family: str, an
         doc_url = entry.get("url", "")
         doc_sha = docs_by_url.get(doc_url, "")
         method = entry.get("extractor") or ("rule" if model_used == "rules-only" else "llm")
-        if method not in AUTHORITY:
+        if method not in AUTHORITY and not method.startswith(("issuer", "rule", "announcement")):
             method = "llm"
         phase = "confirmation" if field in ("completion_date", "child_ticker") else "announced"
         authority = _authority(method)

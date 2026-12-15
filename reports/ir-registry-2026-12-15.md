@@ -58,3 +58,14 @@
 - **WFC**：raw HTML 仍未暴露 `newsroom.wf.com`（自动误收 `locations.wellsfargo.com` 为 verified 误报）→ 合并策略改严：root mismatch 一律保留手工 IR 并进复核，不再自动采用（`auto_conflict_manual_kept`）。
 - 复核 11 家现状（均为合规/网络阻断或独立域未被主页暴露）：MCD/AZO/DOV/MAR/TSLA/WDC（robots 401/403/denied）、MS/BURL（网络/robots）、WFC（独立域未暴露）、USB（品牌域 usbank.com 无法从公司名/年报推导）。
 - 合并结果：auto verified 26/46；同域匹配 manual **36/46（78%）**；11 家 manual fallback + 复核。
+
+## 18:10 更新：每日自动事件发现 watcher（ticker + as-of only）+ 修复 ABBV 回归
+
+- 新增 `tools/ca_daily_watch.py`：**只给 ticker + as-of 日期**（无公告日、无 family、无 GT），自动扫描窗口内 SEC 新事件 filing（8-K/8-K/A/425/S-4/10-12B）+ 自动 registry 中的 Q4/IR 新闻稿 → 分类（股息/拆股/并购/分拆，先判非股息特定签名避免把拆股 8-K 误判股息，再判严格股息：金额+record≥公告日+pay>record）→ 同 family 7 天内聚合 → 公告日取最早披露日 → 写账本（文档/观测/版本/变更/checkpoint）→ 与已有事件 10 天内同 family 复用 event_key 去重。
+- 验证：
+  - **BMY 2026-09-17, lookback 7**：只给 ticker+日期 → 自动发现 `BMY|2026-09-16` CASH_DIVIDEND，字段 `0.63 / 2026-10-02 / 2026-11-02 / 2026-09-16`，来源 **issuer_q4**（auto registry `news.bms.com`）；第二次运行同 as-of：版本仍为 v1、无新 change、观测按 run 追加 → 幂等。
+  - **CRWD 2026-06-04, lookback 5**：自动发现 `CRWD|2026-06-03` STOCK_SPLIT（4-for-1 + record 6-25/effective 7-01/market 7-02），来源 SEC 8-K。
+- 修复：
+  - 合并策略：auto 仅命中公司裸根域且无 Q4 feed 时保留手工 IR 路径（修复 **ABBV** 从 `www.abbvie.com` 回退到 `news.abbvie.com/index.php`；LOW/INTC 同理）；
+  - Q4 金额正则支持 `($0.63) per share`；ledger 认可 `issuer_q4_v1` 等抽取器权威度（不再记成 llm）；
+  - 全量 40 题已用修正后的 merged registry 重启（job `bash-cb4746ea3827483a`）。
