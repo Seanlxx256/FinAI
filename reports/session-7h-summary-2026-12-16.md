@@ -30,11 +30,15 @@
 - PIT GT 契约纠偏：AMZN/AZO cash 为 late-disclosed；NVDA effective 用 market alias；EW 首个披露在 10-Q；OTHER 中文 GT 描述需语义匹配。
 - WFC/USB 官方 lead 恢复；8 家 IR 仍 robots/WAF 阻断。
 
+- **R16 健壮性**：PIT 分类器 429 不重试并记录 `classifier call failed: ... 429`，非 429 瞬时错误重试 1 次；输出新增 `verification.llm_failed`/`metrics.llm_failed`。
+- **R19 透明化**：webapp run-meta 明示 PIT 为组合结果、股息为 R0 基线；证据索引 `reports/evidence-index-2026-12-16.md`；ops 报告 clean HEAD 为 `dirty=False`。
+
 ## 限制 / 未完成
-- **LLM provider 429**：04:35–05:50 起 mini/sol 均 429（详见 `reports/llm-429-incident-2026-12-16.md`）；PIT 20 题采用 **可审计组合**（R11 全量 19 题 + R12 EW 规则单题 + NVDA alias 重评，`reports/non-dividend-pit-composed-manifest.json`）；股息 36/40 为 R0 基线未重跑。配额恢复后应运行：`python3 tools/run_ca_pit.py --forward-days 60 --out reports/non-dividend-pit-results.jsonl`，再 `python3 tools/refresh_webapp.py`、`python3 tools/final_regression.py`。
+- **LLM provider 429**：04:35 起至 07:10 探测 mini/sol 均 429（详见 `reports/llm-429-incident-2026-12-16.md`）；PIT 20 题采用 **可审计组合**（R11 全量 19 题 + R12 EW 规则单题 + NVDA alias 重评，`reports/non-dividend-pit-composed-manifest.json`）；股息 36/40 为 R0 基线未重跑。配额恢复后应运行：`python3 tools/run_ca_pit.py --forward-days 60 --out reports/non-dividend-pit-results.jsonl`，再 `python3 tools/refresh_webapp.py`、`python3 tools/final_regression.py`。
 - ATD blocked；8 家 IR robots/WAF blocked；EW 以外的 11/20 公告日来自手工 overlay；无未调参 holdout；PIT IR/Q4 仅 Q4 平台（另有官方 lead）。
 - 加拿大 TMX `exDividendDate` 等于 record date（非交易所 ex-date）；GT `ex_date` 记 TMX 值并标注。
 
 ## 用户操作
 - 推送：`bash tools/push_webapp.sh`（分支 `codex/combined-ca`；会运行 webapp 刷新+检查+commit+push）。
-- 可选：恢复 LLM 配额后执行上述 PIT 重跑命令替换组合结果（ops 会提示）。
+- 可选（LLM 配额恢复后）：执行上述 PIT 重跑命令替换组合结果（ops 会提示）；完整步骤见 `reports/llm-429-incident-2026-12-16.md`。
+- 提交：本地 `codex/combined-ca` 领先 origin **33**（截至 R19），全部本地提交，未 push。
