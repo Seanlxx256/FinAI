@@ -30,3 +30,15 @@
 3. 交易所 profile JS shell：需渲染或改用其他官方来源（10-K exhibit/新闻稿）。
 4. 接入发现管线：自动 registry 作为默认/回退，生成合并版 + 待复核清单，记录 `last_verified_at` 定期重验；当前 `ir.json` 仍为手工种子。
 5. 审计：把每次 run 的 registry 快照与 diff 入库（版本化），并在 webapp/报告中展示来源证据链。
+
+## 16:55 更新：robots 缓存刷新 + 合并/复核（v5）
+
+- 发现 v1 失败中一批是 **robots 缓存把瞬时失败固定了 15 分钟**（`UNREACHABLE_RETRY_SECONDS=900`）；给 builder 加 `--refresh-robots` 后重测：
+  - **AMZN** → `https://ir.aboutamazon.com/`（与手工完全一致，verified）
+  - **BMY** → `https://news.bms.com/`（Q4，root 与手工一致，verified）
+  - 其余仍受 WAF/网络：MCD（mcdonalds.com robots 401/403、mcd.com RemoteDisconnected）、MS（连接超时/断开）、TSLA（robots denied）；DIS/WFC/WDC 主页 HTML 不暴露独立 IR 域（thewaltdisneycompany.com / newsroom.wf.com / investor.wdc.com）。
+- 合并脚本 `tools/merge_ir_registry.py`（auto→manual 优先级 + 冲突/失败入复核队列）：
+  - **auto verified = 25/46；与手工 ir.json 同注册域 = 35/46（76%）**；
+  - 合并版 `data/watchlists/jglo-us-46/ir_merged.json`：35 家 auto 优先、11 家 manual fallback；
+  - 复核清单 `data/registries/ir_review.json`（11 家）：DIS（root mismatch）、MCD/AZO/MS/USB/DOV/MAR/BURL/TSLA（auto failed）、WFC/WDC（partial mismatch）。
+- 下一步：把 `ir_merged.json` 接入发现管线（auto 优先、manual 回退、review 人工确认）；对 11 家复核项补渲染/搜索 lead/网络重试；定期 `last_verified_at` 重验；高覆盖后再替换手工 `ir.json`。
