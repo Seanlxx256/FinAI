@@ -314,10 +314,26 @@ def build_dividends() -> tuple[list[dict], dict]:
         ann = item["announcement_date"]
         expected = item.get("expected") or {}
         got_list = item.get("got") or []
+        # A case can carry several candidate interpretations (e.g. two recent
+        # dividends in one filing). Pick the candidate that matches the expected
+        # core fields, otherwise the first one, so the webapp/CSV row shows the
+        # same interpretation that was scored as PASS.
+        def _matches(g):
+            if not expected:
+                return 0
+            return sum(1 for k, v in expected.items()
+                       if k in ("announcement_date", "amount_per_share", "record_date", "payment_date")
+                       and str(g.get(k, g.get("distribution_amount") if k == "amount_per_share" else g.get("pay_date") if k == "payment_date" else "")) == str(v))
         merged = {}
-        for g in got_list:
+        ordered = sorted(got_list, key=_matches, reverse=True) if got_list else []
+        for g in ordered:
             for k, v in g.items():
                 merged.setdefault(k, v)
+        if expected and ordered:
+            best = ordered[0]
+            for k in ("distribution_amount", "record_date", "pay_date", "announcement_date"):
+                if best.get(k) not in (None, ""):
+                    merged[k] = best[k]
         # normalise agent keys to the core field names used by the webapp
         if merged.get("distribution_amount") and not merged.get("amount_per_share"):
             merged["amount_per_share"] = merged["distribution_amount"]

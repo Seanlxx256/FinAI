@@ -37,7 +37,12 @@ cd webapp && python3 -m http.server 8899 --bind 127.0.0.1
 ## Export & email
 
 - **Export CSV** — one click downloads the currently filtered table as
-  `ca-evidence-<timestamp>.csv` (all columns incl. evidence URLs, confidence parts, missing fields, review notes).
+  `ca-evidence-<timestamp>.csv` (UTF-8 BOM + CRLF, opens cleanly in Excel):
+  short scannable columns, per-channel evidence URL columns (SEC/T1, IR/T3,
+  Exchange/T2), a human-readable **Field Check** (`all 3 fields match ✓` or
+  exact GT mismatches), confidence as `5/5 (C2/A2/V1)`, missing fields and
+  review notes. Full evidence quotes remain in the row detail view; the same
+  readable CSV is attached by the email action.
 - **Send email** — opens a dialog; recipients, subject and message are prefilled from localStorage.
   The server attaches the same CSV and sends it through SMTP when configured:
 
@@ -99,3 +104,24 @@ python3 webapp/server.py        # or copy webapp/ to nginx; SMTP env vars as abo
 ## Update 2026-12-15 (model column)
 - Main table and CSV now include **Model** (per row): `gpt-4.1-mini` (default verifier), `gpt-4.1-mini+gpt-6.1-sol` (escalated on key date/amount conflicts), `gpt-6.1-sol` (dividend pipeline runs), `rules-only`.
 - Detail view lists each model's calls / tokens / cost and the escalation reason.
+
+
+### Readable email CSV (2026-12-15)
+The CSV attached by **Send email** / **Download CSV** in the email dialog (and the main
+Export CSV button) is now built by `webapp/export.js`:
+
+- UTF-8 **BOM + CRLF**, so Excel opens it without mojibake (Chinese review notes included).
+- One row per CA event, 19 short columns instead of one giant evidence/URL blob:
+  `Ticker, Region, CA Type, Model, Announcement Date, Event Date, Event Type,
+  Amount / Ratio, Payment Date, Status, Confidence, GT Result, Field Check,
+  Missing Fields, SEC/T1 URL(s), IR/T3 URL(s), Exchange/T2 URL(s), Evidence Count, Review Note`.
+- Per-channel evidence URLs (one per line inside the cell) instead of semicolon-joined URLs.
+- Human-readable GT check, e.g. `all 4 fields match ✓`, `3/4 ✓; record=missing ✗`,
+  `6/7 matched ✓; GT not captured: pre-split amount` — mirrors the scorer so
+  `GT Result=Match` never contradicts the field check.
+- Confidence as `5/5 (C2/A2/V1)`; review note falls back to the channel note if no
+  user note was saved.
+- Full evidence quotes remain in the webapp row detail view.
+
+A generated sample of the current data is at `reports/ca-evidence-readable-sample.csv`.
+Tests: `node webapp/export.test.cjs`.
