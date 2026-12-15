@@ -1,0 +1,40 @@
+# FinAI 公司行动 7 小时任务总结（2026-12-16 00:50–07:50）
+
+> 分支 `codex/combined-ca`；本地提交，未 push。最终推送请运行：`bash tools/push_webapp.sh`（自动刷新 webapp → commit → push）。
+> 日志与逐轮记录：`reports/session-7h-2026-12-16.md`；最终回归：`reports/final-regression-2026-12-16.md`（20/20 PASS）。
+
+## 最终成绩（webapp 80 行，overall 67/80）
+| 板块 | 结果 | 说明 |
+|---|---|---|
+| US 股息（40 题） | **36/40** | 4 失败均为数据源 WAF/不可达：DOV-2026-11-06、LOW-2026-08-28、MAR-2026-11-05、MCD-2026-09-17（不绕过）；基线 `/tmp/full40_auto`，已入快照 |
+| US 非股息 PIT（20 题） | **family 20/20 · PIT 18/18 · full 12/20** | 任务输入仅 ticker+公告日；2 题 `pit_na`（AVGO–VMware、MSFT–Activision 仅 completion）；AMZN/AZO cash 为 late-disclosed；EW 纳入（公告日 2026-05-06 10-Q）；NVDA alias；组合 provenance 见 manifest |
+| 加拿大现金股息（20 家） | **GT 19/20 · runner 19/19** | 仅 ATD blocked（无 SEC CIK、官网 robots 401/403、SEDAR+ 不可达；TMX 仅 amount/ex/pay）；RY 由官方 RBC IR 页补证 |
+| 证据/成本 | 242 calls · 453,966 tokens · **$0.7284**（$0.0091/case） | 股息 $0.42；PIT $0.2723；加拿大 $0.0361 |
+| 每日 watcher | 增量/幂等/摘要 PASS | BMY+CRWD 两日演示 + 同 rerun events=0（skipped_sec=9, skipped_q4=20）；cron 示例 `docs/daily-watch-runbook.md` |
+| IR registry | 46/46 last_verified；review 10→8 | WFC→newsroom.wf.com、USB→ir.usbank.com（官方 lead + robots/内容/Q4 校验）；8 家 robots/WAF 阻断如实 blocked |
+| Ops/监控 | ✅ | `tools/ca_ops_report.py` → `data/ops/latest.json` + `reports/ops-2026-12-16.md`（8+ alerts、版本/重放、cron） |
+
+## 关键交付
+- **P1.1**：`tools/ca_daily_watch.py`（checkpoint 水位/已见 URL、digest、幂等）、`tools/run_daily_watch.sh`、`docs/daily-watch-runbook.md`、演示 ledger/digest（`reports/daily-watch-demo-2026-12-16/`）。
+- **P1.2**：`tools/run_ca_pit.py`（关键词片段 family、stale-split 防护、IR/Q4+官方 lead、late-disclosed/alias 角色、OTHER 抽取、双语描述匹配）、`data/non-dividend-ir-leads.json`、`data/pit-field-roles.json`、`docs/ca-pit-gt-contract.md`。
+- **P1.3**：webapp 非股息改读 PIT 结果（full/PIT/CLEAN/overlay/look-ahead 分列）；快照 `reports/run-snapshot-2026-12-16/`（370KB）；holdout 规则（dev 已冻结；新增 GT 事件才作为 holdout；本轮无未调参 holdout，不虚报）；`reports/non-dividend-pit-r13-2026-12-16.md`。
+- **P2.1**：`tools/revalidate_ir_registry.py`、`data/registries/ir_health.json`、`ir_leads.json`、`reports/ir-revalidation-2026-12-16.md`。
+- **P2.2**：`tools/ca_ops_report.py`、`tools/run_ops_report.sh`、`docs/ops-runbook.md`、`tools/final_regression.py`。
+- **加拿大**：`tools/canada_dividend_evidence.py`（T2 TMX / T1 SEC / T3 Q4+官方 lead）、`data/canada-gt-draft.json`（19 家，含证据 URL）、`data/canada-ir-leads.json`、`tools/run_canada_dividends.py`（19/19 PASS）、webapp CA 20 行（19 verified + 1 blocked）、`reports/canada-dividends-2026-12-16.md`、`reports/canada-runner-2026-12-16.md`。
+- **Webapp**：80 行（US 60 + CA 20）；CSV/HTML 邮件/XLSX/Field Check/自动刷新/CI/pre-push 保留并验证；样本 `reports/ca-evidence-readable-sample.{csv,xlsx}`、`ca-evidence-email-sample.html`。
+
+## 关键发现 / 修复
+- AVGO 拆股 overlay 公告日错误（2023-12-07 → **2024-06-12**，8-K 0001730168-24-000077）；AMZN–One Medical family 修复（旧拆股 vs 新并购）。
+- 加拿大 TSX/US ticker 碰撞：CNR→CNI、T→TU、PPL→PBA（此前 SEC CIK 指向错误公司）。
+- 加拿大 RY 需官方 IR 页（PDF 年报不含股息声明）；forward 日期绑定避免旧股息污染；TD 第 4 个 exhibit、BCE/TRP 扩 exhibit 才命中。
+- PIT GT 契约纠偏：AMZN/AZO cash 为 late-disclosed；NVDA effective 用 market alias；EW 首个披露在 10-Q；OTHER 中文 GT 描述需语义匹配。
+- WFC/USB 官方 lead 恢复；8 家 IR 仍 robots/WAF 阻断。
+
+## 限制 / 未完成
+- **LLM provider 429**：04:35–05:30 起 mini/sol 均 429；PIT 20 题采用 **可审计组合**（R11 全量 19 题 + R12 EW 规则单题 + NVDA alias 重评，`reports/non-dividend-pit-composed-manifest.json`）；股息 36/40 为 R0 基线未重跑。配额恢复后应运行：`python3 tools/run_ca_pit.py --forward-days 60 --out reports/non-dividend-pit-results.jsonl`，再 `python3 tools/refresh_webapp.py`、`python3 tools/final_regression.py`。
+- ATD blocked；8 家 IR robots/WAF blocked；EW 以外的 11/20 公告日来自手工 overlay；无未调参 holdout；PIT IR/Q4 仅 Q4 平台（另有官方 lead）。
+- 加拿大 TMX `exDividendDate` 等于 record date（非交易所 ex-date）；GT `ex_date` 记 TMX 值并标注。
+
+## 用户操作
+- 推送：`bash tools/push_webapp.sh`（分支 `codex/combined-ca`；会运行 webapp 刷新+检查+commit+push）。
+- 可选：恢复 LLM 配额后执行上述 PIT 重跑命令替换组合结果（ops 会提示）。

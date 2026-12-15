@@ -8,8 +8,9 @@ bash tools/run_ops_report.sh --quiet     # cron 包装（返回非 0 表示执�
 只读取已提交/本地产物：`webapp/data.json`、`data/webapp-run.json`、`/tmp/full40_auto/results.json`（缺失时仅少 dividend 明细，不报错）、`reports/non-dividend-pit-results.jsonl`、`reports/canada-runner-results.jsonl`、`data/registries/ir_health.json`+`ir_review.json`+`ir_merge_manifest.json`、`data/ca_ledger/ledger.sqlite`、daily-watch demo ledger、`reports/run-snapshot-2026-12-16/manifest.json`。
 
 ## 报告覆盖
-- **Benchmarks**：US 股息 36/40（4 失败均为 WAF/不可达）、US PIT 非股息（full 8/19 / PIT 11/17 / family 19/19 / CLEAN 5/8 / overlay 11）、加拿大 18/18（+2 blocked）。
-- **成本/token/调用**：分节与合计；当前合计 239 calls / 446,084 tokens / $0.7148（$0.009/case）。
+- **Benchmarks**：US 股息 36/40（4 失败均为 WAF/不可达）、US PIT 非股息（20 题：**full 12/20 / PIT 18/18 / family 20/20 / CLEAN 8/8 / overlay 12**；2 题 pit_na）、加拿大 **19/19**（+1 blocked ATD）。
+- **成本/token/调用**：分节与合计；当前合计 **242 calls / 453,966 tokens / $0.7284（$0.0091/case）**（股息 $0.42、PIT $0.2723、加拿大 $0.0361）。
+- **组合 provenance 与 429**：PIT 20 题当前为可审计组合（R11 全量 19 题 + R12 EW 规则单题 + NVDA alias 重评）；04:35–05:10 LLM provider HTTP 429 导致无法干净全量重跑。ops 会对此发出 warn；配额恢复后重跑 `tools/run_ca_pit.py` 并替换 `reports/non-dividend-pit-results.jsonl`、快照与 webapp。
 - **源健康**：IR registry 46 家（ok 32 / robots_blocked 12 / http_error 1 / unreachable 1）、Q4 21、`last_verified_at` 46/46、lead-verified WFC/USB、review 8。
 - **Ledger & daily watch**：主 ledger 文档/观察/事件/版本/变更/冲突计数；daily-watch checkpoints（主 ledger 0 vs demo 3 → 告警）。
 - **Alerts**：⚠️/ℹ️ 逐条列出 + 建议动作（见 `data/ops/latest.json` 的 `alerts`）。
