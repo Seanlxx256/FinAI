@@ -42,3 +42,11 @@
   - 合并版 `data/watchlists/jglo-us-46/ir_merged.json`：35 家 auto 优先、11 家 manual fallback；
   - 复核清单 `data/registries/ir_review.json`（11 家）：DIS（root mismatch）、MCD/AZO/MS/USB/DOV/MAR/BURL/TSLA（auto failed）、WFC/WDC（partial mismatch）。
 - 下一步：把 `ir_merged.json` 接入发现管线（auto 优先、manual 回退、review 人工确认）；对 11 家复核项补渲染/搜索 lead/网络重试；定期 `last_verified_at` 重验；高覆盖后再替换手工 `ir.json`。
+
+## 17:15 更新：自动 registry 接入发现管线 + BMY 端到端验证
+
+- `tools/run_independent_discovery.py`：优先加载 `ir_merged.json`（自动发现 + 复核合并版），未找到或 `CA_IR_SOURCE=manual` 时回退 `ir.json`；`ir_merge_manifest.json` 记录每家来源（auto_verified / auto_conflict / manual_fallback）、auto 平台与发现方式。
+- `run_incident_tasks.py` 无需改参数：默认 registry 目录现在自动使用合并版（BMY 的 `ir_home` = 自动发现的 `https://news.bms.com/`，平台 Q4）。
+- 端到端验证：**BMY 2026-09-16 股息 → PASS**（core_missing=[]；record 2026-10-02 / pay 2026-11-02 / amount 0.63 / announcement 2026-09-16；Q4 通道 marked `ISSUER_Q4`；耗时 136s）。
+- 测试：新增 `tests/test_registry_selection.py`（合并版优先 / 手动回退 / `CA_IR_SOURCE=manual`），全套测试全绿。
+- 覆盖：auto verified 25/46；与手工同域 35/46（76%）；复核清单 11 家（见 `data/registries/ir_review.json`）。

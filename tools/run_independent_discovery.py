@@ -69,7 +69,11 @@ def reference_data(symbols_path, registry):
     registry = registry or (symbols_path.parent if isinstance(symbols_path,Path) else ROOT/'data/security_master')
     from d2d.security_master import defaults
     builtin,builtin_homes=defaults()
-    identities, archives = registry/'watchlist.json', registry/'ir.json'
+    identities = registry/'watchlist.json'
+    merged, manual_ir = registry/'ir_merged.json', registry/'ir.json'
+    # Prefer the auto-discovered + reviewed registry; fall back to the manual seed.
+    source = os.environ.get('CA_IR_SOURCE', 'auto')
+    archives = merged if (source != 'manual' and merged.exists()) else manual_ir
     ciks = json.loads(identities.read_bytes())['issuers'] if identities.exists() else {}
     ciks=builtin|ciks
     homes=builtin_homes|(json.loads(archives.read_bytes()) if archives.exists() else {})

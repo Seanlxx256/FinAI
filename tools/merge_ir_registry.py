@@ -31,23 +31,33 @@ def merge(auto: dict, manual: dict, extras: list[dict] | None = None):
         for ticker, entry in group.items():
             if ticker in manual and rank(entry, manual[ticker].get("ir_home", "")) > rank(best.get(ticker, {}), manual[ticker].get("ir_home", "")):
                 best[ticker] = entry
-    merged, review = {}, []
+    merged, review, manifest = {}, [], {}
     for ticker, m in manual.items():
         a = best.get(ticker, {})
         mh, ah = m.get("ir_home", ""), a.get("ir_home", "")
+        entry = {k: v for k, v in m.items() if k != "ir_home"}
         if a.get("status") == "failed" or not ah:
-            merged[ticker] = {"ir_home": mh, "source": "manual_fallback"}
+            entry = {"ir_home": mh, **entry}
+            source = "manual_fallback"
             review.append({"ticker": ticker, "issue": "auto_failed", "auto": ah, "manual": mh,
                            "robots_blocked": len(a.get("robots_blocked") or [])})
         elif root(ah) == root(mh):
-            merged[ticker] = {"ir_home": ah, "source": "auto_verified", "platform": a.get("platform", "")}
+            entry = {"ir_home": ah, **entry}
+            source = "auto_verified"
         elif a.get("status") == "verified":
-            merged[ticker] = {"ir_home": ah, "source": "auto_conflict", "platform": a.get("platform", "")}
+            entry = {"ir_home": ah, **entry}
+            source = "auto_conflict"
             review.append({"ticker": ticker, "issue": "root_mismatch", "auto": ah, "manual": mh})
         else:
-            merged[ticker] = {"ir_home": mh, "source": "manual_fallback", "platform": a.get("platform", "")}
+            entry = {"ir_home": mh, **entry}
+            source = "manual_fallback"
             review.append({"ticker": ticker, "issue": "auto_partial_mismatch", "auto": ah, "manual": mh})
-    return best, merged, review
+        merged[ticker] = entry
+        manifest[ticker] = {"source": source, "ir_home": entry["ir_home"], "auto_ir_home": ah,
+                            "auto_status": a.get("status", ""), "auto_platform": a.get("platform", ""),
+                            "auto_derived_from": a.get("derived_from", []),
+                            "checked_at": a.get("checked_at", "")}
+    return best, merged, review, manifest
 
 
 def main() -> None:
@@ -58,14 +68,16 @@ def main() -> None:
     ap.add_argument("--out-best", default=str(ROOT / "data/registries/ir_auto_best.json"))
     ap.add_argument("--out-merged", default=str(ROOT / "data/watchlists/jglo-us-46/ir_merged.json"))
     ap.add_argument("--out-review", default=str(ROOT / "data/registries/ir_review.json"))
+    ap.add_argument("--out-manifest", default=str(ROOT / "data/registries/ir_merge_manifest.json"))
     a = ap.parse_args()
     auto = json.loads(Path(a.auto).read_text())
     manual = json.loads(Path(a.manual).read_text())
     extras = [json.loads(Path(p).read_text()) for p in a.extra if Path(p).exists()]
-    best, merged, review = merge(auto, manual, extras)
+    best, merged, review, manifest = merge(auto, manual, extras)
     Path(a.out_best).write_text(json.dumps(best, indent=2, ensure_ascii=False) + "\n")
-    Path(a.out_merged).write_text(json.dumps({t: {"ir_home": v["ir_home"]} for t, v in merged.items()}, indent=2, ensure_ascii=False) + "\n")
+    Path(a.out_merged).write_text(json.dumps(merged, indent=2, ensure_ascii=False) + "\n")
     Path(a.out_review).write_text(json.dumps(review, indent=2, ensure_ascii=False) + "\n")
+    Path(a.out_manifest).write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n")
     match = sum(1 for t in manual if root(best.get(t, {}).get("ir_home", "")) == root(manual[t].get("ir_home", "")))
     verified = sum(1 for t in manual if best.get(t, {}).get("status") == "verified")
     print(f"auto verified={verified}/{len(manual)} | root-match manual={match}/{len(manual)} | review={len(review)}")
