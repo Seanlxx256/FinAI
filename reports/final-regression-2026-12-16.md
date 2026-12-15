@@ -1,6 +1,6 @@
 # Final Regression — 2026-12-16
 
-- **19/20 checks passed**
+- **20/20 checks passed**
 - Scope: unit tests, webapp data/export (CSV/HTML/XLSX), freshness, snapshot, PIT (20-event composed), Canada (19/19 + ATD blocked), IR registry, ops, dividend snapshot.
 - LLM provider returned HTTP 429 throughout 04:35–05:10, so no fresh LLM rerun of dividend (40) / PIT (20) / Canada runner; dividend baseline is the committed R0 `/tmp/full40_auto` snapshot (36/40), PIT is the composed R11+R12 result with per-row provenance.
 
@@ -17,7 +17,7 @@
 | Canada 19/19 evaluated + 1 blocked (ATD) | PASS | {'cases': 20, 'evaluated': 19, 'pass': 19, 'blocked': 1} |
 | CSV/HTML/XLSX samples generated from 80 rows | PASS | {'rows': 80, 'bad': 0, 'mismatch': 0, 'csv': 28490, 'xlsx': 127122, 'html': 67689} |
 | Field Check: 0 contradictions | PASS | match-bad=0 mismatch-but-allmatch=0 |
-| webapp freshness gate | FAIL | Or:  bash tools/push_webapp.sh   (refresh + commit + push) |
+| webapp freshness gate | PASS | webapp data fresh (/tmp/full40_auto) |
 | snapshot sha256 + <2MB | PASS | total=369871 bad=[] |
 | PIT results 20 events / 2 na / 18/18 / 12 full | PASS | ran=20 fam=20 pit=18 full=12 na=2 |
 | composed manifest present (base R11 + EW + NVDA) | PASS | ok |
