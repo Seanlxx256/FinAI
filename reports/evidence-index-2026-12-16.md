@@ -1,0 +1,45 @@
+# 证据索引（7h 任务，2026-12-16）
+
+> 每个对外数字对应的产物、校验方式与限制。最终回归：`reports/final-regression-2026-12-16.md`（20/20 PASS）。
+
+## 1. 核心指标
+| 指标 | 数值 | 产物 / 证据 | 校验 |
+|---|---|---|---|
+| Webapp 总行数 / 通过 | **80 行（US 60 + CA 20）/ overall 67** | `webapp/data.json`、`data.js`、`index.html` | `final_regression.py` 检查 rows/overall；`node webapp/export.test.cjs` |
+| US 股息 | **36/40**（DOV、LOW-08-28、MAR、MCD WAF/不可达） | `/tmp/full40_auto/results.json` → `reports/run-snapshot-2026-12-16/dividend-results.json`；`reports/full40-auto-2026-12-15.md` | final regression 校验 40 题/36 通过/4 预期失败；**LLM 429 未重跑**，R0 基线 |
+| US 非股息 PIT（20 题） | **family 20/20 · PIT 18/18 · full 12/20**（2 na） | `reports/non-dividend-pit-results.jsonl`、`reports/non-dividend-pit-composed-manifest.json` | final regression 校验计数；`tests/test_pit_roles.py`；**组合 provenance**（R11 全量 19 + R12 EW + NVDA alias） |
+| 加拿大 GT | **19/20 verified**（ATD blocked） | `data/canada-gt-draft.json`、`data/canada-dividend-evidence.jsonl`、`reports/canada-dividends-2026-12-16.md` | R15 全量重跑与之前逐字节一致；final regression 校验 |
+| 加拿大 runner | **19/19 core + all-fields PASS** | `reports/canada-runner-results.jsonl`、`reports/canada-runner-2026-12-16.md` | final regression 校验 19 行全 pass；`tests/test_canada_runner.py` |
+| 每日 watcher | BMY/CRWD 两日演示 + 同日 rerun events=0 | `reports/daily-watch-demo-2026-12-16/`、`data/daily_watch/`、`docs/daily-watch-runbook.md` | demo ledger；R15 规则模式复跑（4 events → 0 events, skipped_sec=9/skipped_q4=20）；`tests/test_daily_watch.py` |
+| IR registry | **46/46 last_verified**；review **10→8**；WFC/USB lead-verified Q4 | `data/registries/ir_health.json`、`ir_merge_manifest.json`、`ir_review.json`、`ir_leads.json`、`reports/ir-revalidation-2026-12-16.md` | final regression 校验；`tests/test_ir_revalidation.py` |
+| LLM 429 事故 | 04:35–05:50+ mini/sol 429；组合结果替代干净重跑 | `reports/llm-429-incident-2026-12-16.md`、`reports/non-dividend-pit-composed-manifest.json` | 每行 composition provenance；ops 告警；未把降级跑数当成绩 |
+| Ops / 成本 | 242 calls · 453,966 tokens · **$0.7284**（$0.0091/case） | `data/ops/latest.json`、`reports/ops-2026-12-16.md` | final regression + `tests/test_ops_report.py` |
+| 快照 | 370 KB (<2MB) | `reports/run-snapshot-2026-12-16/`（含 manifest/sha256） | final regression 校验 sha256 与大小 |
+| 回归门 | **20/20** | `reports/final-regression-2026-12-16.md`、`tools/final_regression.py` | 一键复跑 `python3 tools/final_regression.py` |
+
+## 2. 关键实现文件
+- PIT：`tools/run_ca_pit.py`、`d2d/sources/ca_extract.py`、`data/non-dividend-ir-leads.json`、`data/pit-field-roles.json`、`data/gt-announcement-overlay.json`、`tools/compose_pit_results.py`、`docs/ca-pit-gt-contract.md`。
+- 加拿大：`tools/canada_dividend_evidence.py`、`tools/run_canada_dividends.py`、`data/canada-ir-leads.json`、`data/canada-dividend-evidence.jsonl`、`data/canada-gt-draft.json`。
+- watcher：`tools/ca_daily_watch.py`、`tools/run_daily_watch.sh`、`docs/daily-watch-runbook.md`。
+- IR：`tools/revalidate_ir_registry.py`、`data/registries/*`、`reports/ir-revalidation-2026-12-16.md`。
+- Ops/回归：`tools/ca_ops_report.py`、`tools/run_ops_report.sh`、`docs/ops-runbook.md`、`tools/final_regression.py`。
+- Webapp：`webapp/build_data.py`、`webapp/app.js`、`webapp/export.js`、`webapp/data.{json,js}`、`reports/ca-evidence-readable-sample.{csv,xlsx}`、`reports/ca-evidence-email-sample.html`。
+
+## 3. 复现命令
+```bash
+cd /Users/slxx256/Desktop/QIS/runs/model-local/combined-ca
+python3 -m unittest discover -s tests && node webapp/export.test.cjs
+python3 tools/ca_ops_report.py
+python3 tools/final_regression.py
+# LLM 配额恢复后（替换组合 PIT 并刷新）：
+# set -a; . ./.env.ca-evidence; set +a
+# python3 tools/run_ca_pit.py --forward-days 60 --out reports/non-dividend-pit-results.jsonl
+# python3 tools/refresh_webapp.py && python3 tools/ca_ops_report.py && python3 tools/final_regression.py
+# 推送（用户执行）：
+bash tools/push_webapp.sh
+```
+
+## 4. 已知限制
+- LLM 429 导致 PIT 20 题为可审计组合；股息 36/40 为 R0 基线未重跑；EW 公告日/11+1 个 overlay 为人工公告日。
+- ATD blocked（无 SEC CIK；corporate robots 401/403；SEDAR+ TLS/robots 不可达）；8 家 IR robots/WAF blocked 不绕过。
+- 无未调参 holdout（dev 已冻结；新增 GT 才作 holdout）；加拿大 TMX ex=record 口径；PIT 的 IR/Q4 仅 Q4 平台 + 官方 lead。

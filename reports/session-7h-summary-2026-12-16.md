@@ -1,7 +1,7 @@
 # FinAI 公司行动 7 小时任务总结（2026-12-16 00:50–07:50）
 
 > 分支 `codex/combined-ca`；本地提交，未 push。最终推送请运行：`bash tools/push_webapp.sh`（自动刷新 webapp → commit → push）。
-> 日志与逐轮记录：`reports/session-7h-2026-12-16.md`；最终回归：`reports/final-regression-2026-12-16.md`（20/20 PASS）。
+> 日志与逐轮记录：`reports/session-7h-2026-12-16.md`；证据索引：`reports/evidence-index-2026-12-16.md`；最终回归：`reports/final-regression-2026-12-16.md`（20/20 PASS）。
 
 ## 最终成绩（webapp 80 行，overall 67/80）
 | 板块 | 结果 | 说明 |
