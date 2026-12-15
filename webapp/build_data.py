@@ -2,7 +2,8 @@
 """Build the CA evidence webapp dataset from the authoritative runs.
 
 Sources (all first-party evidence or measured run artefacts):
-  - /tmp/full40final : authoritative 40-incident dividend run (or the copied snapshot)
+  - 40-incident dividend run: $CA_RUN_DIR, else /tmp/full40_auto when present
+    (auto-merged IR registry run), else /tmp/full40final (legacy snapshot)
   - reports/other-ca-baseline.csv : non-dividend baseline
   - data/canada-ir-sites.csv : Canada IR pilot
   - data/watchlists/jglo-us-46/ir.json : issuer IR hosts (T3)
@@ -12,6 +13,7 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import os
 import glob
 import json
 import re
@@ -22,7 +24,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 OUT = Path(__file__).resolve().parent
-RUN = Path("/tmp/full40final")
+RUN = Path(os.environ.get("CA_RUN_DIR") or (
+    "/tmp/full40_auto" if Path("/tmp/full40_auto/results.json").exists() else "/tmp/full40final"))
 REGISTRY = json.loads((ROOT / "data/watchlists/jglo-us-46/ir.json").read_text())
 PRICES = json.loads((ROOT / "data/model-prices.json").read_text())
 
@@ -309,9 +312,11 @@ def confidence(present: int, total: int, official_fields: int, checks_ok: bool) 
 def build_dividends() -> tuple[list[dict], dict]:
     payload = json.loads((RUN / "results.json").read_text())
     rows = []
+    slug_counts: dict[tuple[str, str], int] = {}
     for item in payload:
         ticker = item["ticker"]
         ann = item["announcement_date"]
+        slug_counts[(ticker, ann)] = slug_counts.get((ticker, ann), 0) + 1
         expected = item.get("expected") or {}
         got_list = item.get("got") or []
         # A case can carry several candidate interpretations (e.g. two recent
@@ -339,7 +344,9 @@ def build_dividends() -> tuple[list[dict], dict]:
             merged["amount_per_share"] = merged["distribution_amount"]
         if merged.get("pay_date") and not merged.get("payment_date"):
             merged["payment_date"] = merged["pay_date"]
-        case = case_dir(ticker, ann)
+        occurrence = slug_counts[(ticker, ann)]
+        dup_case = RUN / f"{ticker}-{ann}-{occurrence}" if occurrence > 1 else None
+        case = dup_case if (dup_case is not None and dup_case.exists()) else case_dir(ticker, ann)
         evidence = case_evidence(case, ticker) if case else []
         metrics = case_metrics(case / "model-budget.sqlite") if case else {}
         metrics["duration_s"] = duration_seconds(case)
@@ -571,9 +578,12 @@ def cache_bust() -> None:
     """Rewrite asset query strings in index.html so browsers never serve a stale bundle."""
     index = OUT / "index.html"
     text = index.read_text()
-    for name in ("styles.css", "data.js", "app.js"):
-        digest = hashlib.sha256((OUT / name).read_bytes()).hexdigest()[:10]
-        text = re.sub(rf'{re.escape(name)}\?v=[0-9a-f]*', f"{name}?v={digest}", text)
+    for name in ("styles.css", "export.js", "data.js", "app.js"):
+        path = OUT / name
+        if not path.exists():
+            continue
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()[:10]
+        text = re.sub(rf'{re.escape(name)}\?v=[^"\']*', f"{name}?v={digest}", text)
     index.write_text(text)
 
 

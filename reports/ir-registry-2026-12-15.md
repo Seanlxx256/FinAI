@@ -81,3 +81,8 @@
   - **BMY 2026-09-17**：CASH_DIVIDEND 0.63/10-02/11-02；mini 核实确认日期，并补 `amount_per_share=0.63`；
   - 单测新增 2.01 completion 更新（MSFT-ATVI 式 633 天后完成）通过；全套测试全绿。
 - 全量 40 题（`/tmp/full40_auto`，job `bash-cb4746ea3827483a`）进行中：目前 **6 PASS / 0 FAIL**，AVGO 重试已 PASS，ABBV 修复后两笔均 PASS。
+
+## 18:30 更新：auto-merged registry 全量 40 题完成 → 36/40
+- `/tmp/full40_auto`：**36 PASS / 4 FAIL**，失败仍为预期 DOV / LOW-2026-08-28 / MAR / MCD；自动 IR registry 无准确率回退（ABBV 修复后两笔 PASS；BMY/DIS 自动入口 PASS；AVGO retry 后 PASS）。
+- 指标：avg 173.3s、calls 4.38/题（总 175）、tokens 156,373、成本 $0.42、pass 36/40；已重建 webapp（默认读 `/tmp/full40_auto`）。
+- 详见 `reports/full40-auto-2026-12-15.md`、`reports/full40-auto-results.json`。

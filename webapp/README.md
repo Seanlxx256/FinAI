@@ -6,7 +6,7 @@
 
 | 数据 | 来源 |
 |---|---|
-| 40 笔股息权威跑 | `/tmp/full40final`（results.json + events.sqlite + model-budget.sqlite）|
+| 40 笔股息权威跑 | `/tmp/full40_auto`（auto-merged IR registry，2026-12-15，36/40；可通过 `CA_RUN_DIR` 或 `build_data.py` 自动选择；无该目录时回退 `/tmp/full40final`）|
 | 证据 URL | discovery 候选的 accession（SEC 归档目录）/ 发行人 Q4 feed |
 | 置信度 | 完整性 2 + 权威性 2 + 一致性 1（满分 5）|
 | 耗时/调用/tokens/成本 | model-budget reservation 的 input/output tokens、latency；按 `data/model-prices.json` 估算 |
@@ -16,7 +16,8 @@
 ## 重新生成数据
 
 ```bash
-python3 webapp/build_data.py      # 生成 webapp/data.json + data.js
+python3 webapp/build_data.py      # 生成 webapp/data.json + data.js（默认取 /tmp/full40_auto，其次 /tmp/full40final）
+CA_RUN_DIR=/path/to/run python3 webapp/build_data.py   # 指定其他股息 run
 ```
 
 ## 本地预览
