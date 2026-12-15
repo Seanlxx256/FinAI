@@ -30,7 +30,9 @@ MONTH_RX = (r"(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|
 DATE_RX = re.compile(rf"({MONTH_RX})\s+(\d{{1,2}}),?\s+(20\d\d)", re.I)
 PAY_RX = re.compile(r"(?:payable|paid|payment|will\s+be\s+paid|to\s+be\s+paid|pay\s+date)\b[^.;]{0,90}?(" + MONTH_RX + r"\s+\d{1,2},?\s+20\d\d)", re.I)
 REC_RX = re.compile(r"(?:shareholders|holders)\s+of\s+record\b[^.;]{0,80}?(" + MONTH_RX + r"\s+\d{1,2},?\s+20\d\d)|\brecord\s+date\b[^.;]{0,80}?(" + MONTH_RX + r"\s+\d{1,2},?\s+20\d\d)", re.I)
-AMT_RX = re.compile(r"\$\s?(\d+(?:\.\d+)?)\s*(?:per\s+(?:common\s+|ordinary\s+)?share|per\s+common\s+share|a\s+share)", re.I)
+AMT_RX = re.compile(
+    r"\$\s?(\d+(?:\.\d+)?)\s*\)?\s*(?:per\s+(?:(?:fully\s+paid|paid-up|common|ordinary|class\s+[a-z])\s+)*share|"
+    r"per\s+(?:common\s+|ordinary\s+)?share|a\s+share)", re.I)
 EX_RX = re.compile(r"(?:ex[- ]dividend\s+date|ex[- ]date)(?:\s+is|\s+of|:)?\s*(" + MONTH_RX + r"\s+\d{1,2},?\s+20\d\d)", re.I)
 
 
@@ -174,10 +176,10 @@ def sec_candidates(cik: int, start: str) -> list[dict]:
         if filed >= start and form in ("6-K", "6-K/A", "8-K", "8-K/A", "40-F", "40-F/A"):
             out.append({"form": form, "filed": filed, "acc": acc, "primary": primary})
     out.sort(key=lambda x: x["filed"], reverse=True)
-    return out[:10]
+    return out[:12]
 
 
-def sec_docs(cand: dict, cik: int, max_docs: int = 3) -> list[dict]:
+def sec_docs(cand: dict, cik: int, max_docs: int = 7) -> list[dict]:
     baseurl = f"https://www.sec.gov/Archives/edgar/data/{cik}/{cand['acc'].replace('-', '')}/"
     try:
         idx = json.loads(base.fetch(baseurl + "index.json"))["directory"]["item"]
@@ -249,7 +251,8 @@ def main() -> None:
                                         "sentence": p["sentence"]})
         # T1 SEC filings
         if cik:
-            for cand in sec_candidates(int(cik), start)[:8]:
+            complete = False
+            for cand in sec_candidates(int(cik), start)[:10]:
                 for doc in sec_docs(cand, int(cik)):
                     if "dividend" not in doc["text"].lower():
                         continue
@@ -260,6 +263,10 @@ def main() -> None:
                     row["evidence"].append({"source": "T1_sec", "url": doc["url"], "filed": cand["filed"],
                                             "form": cand["form"], "amount": p["amount"], "record": p["record"],
                                             "pay": p["pay"], "announcement": ann, "sentence": p["sentence"]})
+                    if p.get("record") and p.get("pay"):
+                        complete = True
+                        break
+                if complete:
                     break
         # choose best evidence: prefer an entry with amount+record+pay matching TMX
         tmx_amt = row["tmx"]["amount"]

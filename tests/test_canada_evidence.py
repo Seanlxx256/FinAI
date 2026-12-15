@@ -30,3 +30,15 @@ class CanadaEvidenceParserTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CanadaAmountWordingTests(unittest.TestCase):
+    def test_td_fully_paid_common_share_wording(self):
+        from tools.canada_dividend_evidence import parse_dividend
+        txt = ("TORONTO – December 3, 2026 - The Toronto-Dominion Bank today announced that a dividend in an amount of "
+               "one dollar and sixteen cents ($1.16) per fully paid common share in the capital stock of the Bank has been "
+               "declared for the quarter ending January 31, 2027, payable on and after January 31, 2027, to shareholders of "
+               "record at the close of business on January 8, 2027.")
+        got = parse_dividend(txt, {"dividendAmount": "1.16", "dividendPayDate": "2027-01-31"})
+        self.assertTrue(got)
+        self.assertEqual((got["amount"], got["record"], got["pay"]), (1.16, "2027-01-08", "2027-01-31"))
