@@ -280,14 +280,22 @@ def main():
     start_head = _head()
     results: list[dict] = [{} for _ in incidents]  # type: ignore[list-item]
     print_lock = threading.Lock()
+    # Two GT events can share (ticker, announcement_date) (e.g. DIS has a
+    # duplicate row in the ground truth); give duplicates distinct output dirs
+    # so parallel workers never write into the same case directory.
+    slugs: list[str] = []
+    seen_slugs: dict[str, int] = {}
+    for incident in incidents:
+        base_slug = f"{incident['ticker']}-{incident['announcement_date']}"
+        seen_slugs[base_slug] = seen_slugs.get(base_slug, 0) + 1
+        slugs.append(base_slug if seen_slugs[base_slug] == 1 else f"{base_slug}-{seen_slugs[base_slug]}")
 
-    def execute(index: int, incident: dict) -> None:
+    def execute(index: int, incident: dict, slug: str) -> None:
         current_head = _head()
         if start_head and current_head != start_head:
             with print_lock:
                 print(f"  NOTE: HEAD moved {start_head[:10]} -> {current_head[:10]}; "
                       "cases are attributed per commit in the summary.")
-        slug = f"{incident['ticker']}-{incident['announcement_date']}"
         target = args.out / slug
         if not args.skip_run:
             announced = date.fromisoformat(incident["announcement_date"])
@@ -340,10 +348,10 @@ def main():
     workers = max(1, min(4, args.jobs))
     if workers == 1 or len(incidents) == 1:
         for idx, incident in enumerate(incidents):
-            execute(idx, incident)
+            execute(idx, incident, slugs[idx])
     else:
         with ThreadPoolExecutor(max_workers=workers) as pool:
-            futures = [pool.submit(execute, idx, incident) for idx, incident in enumerate(incidents)]
+            futures = [pool.submit(execute, idx, incident, slugs[idx]) for idx, incident in enumerate(incidents)]
             for future in as_completed(futures):
                 future.result()
 
