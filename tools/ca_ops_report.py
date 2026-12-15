@@ -181,7 +181,9 @@ def generate(out_json: Path, out_md: Path, history: bool = True) -> dict:
     versions = {
         "git_head": _git("rev-parse", "--short", "HEAD"),
         "git_branch": _git("rev-parse", "--abbrev-ref", "HEAD"),
-        "git_dirty": bool(_git("status", "--porcelain").replace(".DS_Store", "").strip()),
+        "git_dirty": bool([ln for ln in _git("status", "--porcelain").splitlines()
+                           if ln.strip() and ".DS_Store" not in ln
+                           and not ln[3:].startswith(("data/ops/", "reports/ops-", "reports/ca-evidence-", "reports/final-regression-"))]),
         "pit_contract": _json(ROOT / "docs/../data/pit-contract.json", {}).get("contract_version") if (ROOT / "data/pit-contract.json").exists() else None,
         "benchmark_freeze": _json(ROOT / "data/benchmark-freeze.json", {}).get("contract_version"),
         "snapshot_total_bytes": snap_manifest.get("total_bytes"),
