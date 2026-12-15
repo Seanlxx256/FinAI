@@ -453,6 +453,57 @@ def _norm_money(value) -> float | None:
     return amount
 
 
+
+
+_DESC_CONCEPTS = {
+    "buyback": ("repurchase", "buyback", "buy-back", "回购"),
+    "terminate": ("terminat", "discontinu", "expire", "ended", "终止", "停止", "结束"),
+    "authorize": ("authoriz", "approved", "approval", "获授权", "授权", "批准"),
+    "dividend": ("dividend", "股息", "分红"),
+    "delist": ("delist", "退市"),
+    "tender": ("tender offer", "要约收购"),
+    "split": ("stock split", "share split", "拆股"),
+}
+
+
+def _desc_numbers(s: str) -> set[float]:
+    """Extract money/share quantities: $750 million, 750,000,000, $75.7 million ..."""
+    out = set()
+    low = s.lower().replace(",", "")
+    for m in re.finditer(r"\$\s*(\d+(?:\.\d+)?)\s*(billion|million|bn|m|b)?\b", low):
+        v = float(m.group(1))
+        unit = (m.group(2) or "").lower()
+        if unit in ("billion", "bn", "b"):
+            v *= 1e9
+        elif unit in ("million", "m"):
+            v *= 1e6
+        out.add(round(v, 2))
+    for m in re.finditer(r"\b(\d{7,})\b", low):
+        out.add(round(float(m.group(1)), 2))
+    return out
+
+
+def _description_semantic_match(gt: str, agent: str) -> bool:
+    """Cross-language equivalence for GT descriptions (e.g. Chinese GT vs English agent).
+
+    Requires every non-generic concept in GT to appear in the agent text, and any GT
+    numeric amount to be present in the agent text (numeric equivalence, not string).
+    """
+    g_low, a_low = gt.lower(), agent.lower()
+    g_concepts = {k for k, words in _DESC_CONCEPTS.items() if any(w in g_low for w in words)}
+    if not g_concepts:
+        return False
+    for k in g_concepts:
+        if not any(w in a_low for w in _DESC_CONCEPTS[k]):
+            return False
+    g_nums = _desc_numbers(gt)
+    if g_nums:
+        a_nums = _desc_numbers(agent)
+        for n in g_nums:
+            if not any(abs(n - x) <= max(1.0, 0.01 * n) for x in a_nums):
+                return False
+    return True
+
 def _field_matches(key: str, gt, agent) -> bool:
     if key == "target":
         g, a = _norm_name(gt), _norm_name(agent)
@@ -472,8 +523,10 @@ def _field_matches(key: str, gt, agent) -> bool:
             return abs(g - a) <= max(1e5, 0.02 * abs(g))
         return str(gt).lower().replace(" ", "") in str(agent).lower().replace(" ", "")
     if key == "description":
-        return str(agent).lower().replace(" ", "") in str(gt).lower().replace(" ", "") or \
-               str(gt).lower().replace(" ", "") in str(agent).lower().replace(" ", "")
+        g, a = str(gt), str(agent)
+        if a.lower().replace(" ", "") in g.lower().replace(" ", "") or g.lower().replace(" ", "") in a.lower().replace(" ", ""):
+            return True
+        return _description_semantic_match(g, a)
     return str(agent).strip().lower() == str(gt).strip().lower()
 
 

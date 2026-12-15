@@ -74,6 +74,7 @@ def _item_hints(docs: list[dict]) -> dict:
 
 def _signals(docs: list[dict], anchor: str, ticker: str, titles: dict):
     split, merger, spin = {}, {}, {}
+    lead_merger = {}
     split_kw = merger_kw = spin_kw = 0
     for doc in docs:
         text = doc["text"]
@@ -92,7 +93,14 @@ def _signals(docs: list[dict], anchor: str, ticker: str, titles: dict):
         if _split_fields and not _stale_split:
             for k, v in _split_fields.items():
                 split.setdefault(k, v)
-        for k, v in ca_extract.merger_fields(text, anchor).items():
+        _mf = ca_extract.merger_fields(text, anchor)
+        if doc.get("form") == "IR-PR":
+            # Official issuer release leads: the deal is announced in the lead release,
+            # so scan the opening block and let it override incidental older-deal mentions.
+            _lf = ca_extract.merger_fields(text[:6000], anchor)
+            if _lf.get("target") or _lf.get("cash_consideration"):
+                lead_merger.update({k: v for k, v in _lf.items() if v})
+        for k, v in _mf.items():
             merger.setdefault(k, v)
         sub = ca_extract.spin_fields(text)
         sub.setdefault("parent_ticker", ticker.upper())
@@ -110,6 +118,8 @@ def _signals(docs: list[dict], anchor: str, ticker: str, titles: dict):
             if k in ("child_name", "children", "tickers"):
                 continue
             spin.setdefault(k, v)
+    if lead_merger:
+        merger.update(lead_merger)
     return split, merger, spin, {"split_kw": split_kw, "merger_kw": merger_kw, "spin_kw": spin_kw}
 
 
@@ -316,14 +326,27 @@ def decide_family(rule_family: str, rule_scores: dict, docs: list[dict], ticker:
     return chosen, meta
 
 
+def _field_roles(ev_id: str) -> dict:
+    path = ROOT / "data/pit-field-roles.json"
+    if not path.exists():
+        return {}
+    try:
+        return json.loads(path.read_text()).get(ev_id, {})
+    except ValueError:
+        return {}
+
+
 def evaluate_pit(ev: dict, fields: dict, family: str, anchor: str, forward_days: int,
                  evidence: list[dict]) -> dict:
-    """Score against the PIT GT contract: announced fields vs later-confirmation fields."""
+    """Score against the PIT GT contract: announced fields vs later-confirmation/late-disclosed fields."""
     hits, total, detail = base.evaluate(ev["family"], ev["dates"], ev["terms"], fields)
     expected = set(detail)
     future_roles = PIT_FUTURE_FIELDS.get(ev["family"], set())
     future_fields = sorted(expected & future_roles)
-    announced_fields = sorted(expected - future_roles)
+    roles = _field_roles(ev["id"])
+    late_roles = roles.get("late_disclosed") or {}
+    late_disclosed_fields = sorted((expected - future_roles) & set(late_roles))
+    announced_fields = sorted(expected - future_roles - set(late_roles))
     pit_hits = sum(1 for f in announced_fields if detail[f].get("ok"))
     future_hits = sum(1 for f in future_fields if detail[f].get("ok"))
     family_ok = family == ev["family"]
@@ -347,6 +370,8 @@ def evaluate_pit(ev: dict, fields: dict, family: str, anchor: str, forward_days:
         "confirmation_hits": future_hits,
         "confirmation_total": len(future_fields),
         "late_evidence_fields": late_evidence,
+        "late_disclosed_fields": late_disclosed_fields,
+        "late_disclosed_evidence": {k: late_roles[k] for k in late_disclosed_fields},
         "hits": hits, "total": total,
         "missing": [f for f, v in detail.items() if not v.get("ok")],
     }
@@ -386,9 +411,72 @@ def _ir_docs(ticker: str, start: str, end: str, anchor: str) -> list[dict]:
             if s_date <= rd <= e_date:
                 out.append({"form": "IR-PR", "filed": rel.published, "url": rel.url,
                             "text": strip_html(rel.body or ""), "items": "", "accession": ""})
+    # Official issuer release leads (search navigation leads, robots+content verified)
+    leads_path = ROOT / "data/non-dividend-ir-leads.json"
+    leads = {}
+    if leads_path.exists():
+        try:
+            leads = json.loads(leads_path.read_text()).get(ticker, [])
+        except ValueError:
+            leads = []
+    for lead in leads:
+        url = lead.get("url") or ""
+        if not url:
+            continue
+        try:
+            host = urlsplit(url).netloc
+            lf = Fetcher(cache, Recorder("pit-ir-lead"), allowed_hosts={host}, timeout=12, content_parse=True, network_retries=1)
+            d = lf.fetch(url, source_type=SourceType.ISSUER, step="pit_ir_lead")
+            if d.ok and (d.text or "").strip():
+                out.append({"form": "IR-PR", "filed": lead.get("announcement_date") or anchor,
+                            "url": url, "text": d.text, "items": "", "accession": ""})
+        except Exception:
+            continue
     out.sort(key=lambda d: abs((base.dt.date.fromisoformat(d["filed"]) - base.dt.date.fromisoformat(anchor)).days))
     return out[:8]
 
+
+
+
+_OTHER_ACTION_RX = re.compile(
+    r"(repurchase|buy-?back|tender offer|delist|going private|rights plan|share repurchase program)", re.I)
+_OTHER_STRONG_RX = re.compile(r"(terminat|discontinu|expire|authoriz|approved|additional|increase|extend)", re.I)
+
+
+def _other_fields(docs: list[dict], anchor: str) -> dict:
+    """Deterministic description for OTHER_CORPORATE_ACTION (buyback auth/termination, delisting...).
+
+    Periodic reports can be the only source (PLTR 10-K: 'In January 2026, the Company terminated
+    the Share Repurchase Program'); event 8-Ks are preferred (BURL 8-K: board authorized up to
+    an additional $750 million repurchase).
+    """
+    best = None
+    for d in docs:
+        form = d.get("form") or ""
+        event_bonus = 4 if form in ("8-K", "8-K/A", "IR-PR") else 0
+        filed_gap = abs((base.dt.date.fromisoformat(d["filed"]) - base.dt.date.fromisoformat(anchor)).days)
+        text = re.sub(r"\s+", " ", d.get("text") or "")
+        for m in re.finditer(r"[^.]{0,220}(?:repurchase|buy-?back|tender offer|delist|share repurchase program)[^.]{0,260}\.", text, re.I):
+            sent = m.group(0).strip()
+            if not _OTHER_STRONG_RX.search(sent):
+                continue
+            low = sent.lower()
+            anchor_year = anchor[:4]
+            years = set(re.findall(r"\b(20\d\d)\b", sent))
+            score = event_bonus + (5 if "terminat" in low or "discontinu" in low or "expire" in low else 0)
+            score += 2 if "authoriz" in low or "approved" in low else 0
+            score += 2 if "$" in sent else 0
+            score += 5 if anchor_year in sent else 0
+            score -= 6 if (years and anchor_year not in years) else 0
+            score += 4 if re.search(r"(?:board|directors?).{0,90}authoriz|authoriz\w*.{0,90}(?:repurchase|buy-?back)", low) else 0
+            score += 2 if "additional" in low else 0
+            score -= 5 if "remaining" in low else 0
+            score -= min(filed_gap, 60) * 0.02
+            if best is None or score > best[0]:
+                best = (score, sent[:360], d.get("url", ""), d.get("filed", ""))
+    if not best:
+        return {}
+    return {"description": best[1]}
 
 def process(ev: dict, cmap: dict, titles: dict, overlay: dict, args) -> dict | None:
     ticker = ev["security_id"].split(":")[1].upper()
@@ -413,6 +501,8 @@ def process(ev: dict, cmap: dict, titles: dict, overlay: dict, args) -> dict | N
     rule_family, all_fields, rule_scores, item_hints, kw = detect_rule_family(docs, anchor, ticker, titles)
     family, family_meta = decide_family(rule_family, rule_scores, docs, ticker, anchor, item_hints, args)
     got = dict(all_fields.get(family, {}))
+    if family == "OTHER_CORPORATE_ACTION" and not got.get("description"):
+        got.update(_other_fields(docs, anchor))
     rule_keys = set(got.keys())
     rule_snapshot = dict(got)
     rule_evidence = R._build_evidence(got, docs, {}, set(got.keys()))

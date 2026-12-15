@@ -497,6 +497,9 @@ def build_non_dividends() -> list[dict]:
         if calls:
             metrics["cost_per_call"] = round(cost / calls, 5)
         notes = []
+        if sc.get("late_disclosed_fields"):
+            notes.append("Late-disclosed GT field(s) excluded from PIT (value first disclosed after announcement): "
+                         + ", ".join(sc["late_disclosed_fields"]) + ".")
         if sc.get("pit_na"):
             notes.append("PIT: GT has no announcement-time fields (only post-announcement confirmation); excluded from PIT denominator.")
         if item.get("anchor_source") == "overlay":
@@ -533,6 +536,7 @@ def build_non_dividends() -> list[dict]:
             "pit_pass": pit_pass, "pit_expected": sc.get("pit_expected") or [],
             "pit_hits": sc.get("pit_hits", 0), "pit_total": sc.get("pit_total", 0),
             "pit_na": bool(sc.get("pit_na")), "confirmation_fields": sc.get("confirmation_fields") or [],
+            "late_disclosed_fields": sc.get("late_disclosed_fields") or [],
         })
     rows.sort(key=lambda r: (r["status"] != "verified", r["ticker"]))
     return rows

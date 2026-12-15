@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T19:56:53Z",
+ "generated_at": "2026-12-15T20:22:15Z",
  "purpose": "compact (<2MB) run snapshot for webapp reproducibility without /tmp artifacts",
  "sources": {
   "dividend": "/tmp/full40_auto (auto-merged IR registry)",
@@ -10,13 +10,22 @@
   "dividend": "36/40",
   "non_dividend": {
    "cases": 19,
-   "full_pass": 8,
-   "pit_pass": 11,
+   "full_pass": 10,
+   "pit_pass": 16,
    "pit_cases": 17,
    "family_ok": 19,
    "clean_cases": 8,
-   "clean_pass": 5,
-   "overlay_cases": 11
+   "clean_pass": 7,
+   "overlay_cases": 11,
+   "late_disclosed_fields": {
+    "amzn-onem-20230222": [
+     "cash_consideration"
+    ],
+    "azo-imc-20140927": [
+     "cash_consideration"
+    ]
+   },
+   "note": "AMZN/AZO cash GT values first disclosed after announcement -> excluded from PIT by data/pit-field-roles.json; NVDA effective_date GT convention remains PIT fail."
   },
   "canada": {
    "evaluated": 19,
@@ -37,9 +46,9 @@
    "sha256": "7441e7374ef11b40"
   },
   "non-dividend-pit-results.jsonl": {
-   "bytes": 84173,
-   "sha256": "dbc5ef5e4966b8f4"
+   "bytes": 90369,
+   "sha256": "3aec1911d773853e"
   }
  },
- "total_bytes": 360270
+ "total_bytes": 366466
 }
