@@ -24,6 +24,7 @@ import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from types import SimpleNamespace
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,6 +38,7 @@ from d2d.model import SourceType  # noqa: E402
 from d2d.net import Fetcher, Recorder  # noqa: E402
 from d2d.sources import ca_extract  # noqa: E402
 from d2d.sources.q4 import Q4Adapter, dividend_fields, strip_html  # noqa: E402
+from d2d.ai import task_profiles  # noqa: E402
 
 DIVIDEND_FIELDS = ("distribution_amount", "record_date", "payment_date", "ex_date")
 
@@ -164,13 +166,121 @@ def _merge_fields(family: str, cluster: list[dict], anchor: str, ticker: str, ti
     return fields, evidence
 
 
+KEY_FIELDS = {"announcement_date", "record_date", "effective_date", "legal_effective_date",
+              "market_effective_date", "completion_date", "cash_consideration", "new_per_old",
+              "distribution_amount", "payment_date", "target", "parent_ticker"}
+
+
+def llm_verify_cluster(family: str, ticker: str, anchor: str, docs: list[dict], got: dict,
+                       evidence: list[dict], args) -> tuple[dict, list[dict], str, dict]:
+    """Global LLM verification of rule fields, with guard + sol escalation (same policy as PIT)."""
+    primary = R._worker_client(args.verify_model)
+    if not primary or args.rules_only:
+        return got, evidence, "rules-only", {"model_used": "rules-only"}
+    profile = R.PROFILE[family]
+    ctx = {"id": f"{ticker}|{anchor}", "family": family, "ticker": ticker, "anchor": anchor}
+    schema_fields = set(task_profiles.fields_for(profile))
+    rule_snapshot = dict(got)
+    rule_evidence = list(evidence)
+    fields, quotes, verdicts, usage = R.llm_verify(primary, profile, ctx, docs, rule_snapshot, rule_evidence)
+    models, models_usage, escalation_reason = [usage.get("model") or args.verify_model], [usage], []
+    confirmed, corrections, verdict_log = [], [], {}
+    new_got = dict(got)
+    rule_keys = set(rule_snapshot)
+    key_fields = {"announcement_date", "record_date", "effective_date", "legal_effective_date",
+                  "market_effective_date", "completion_date", "cash_consideration", "new_per_old",
+                  "distribution_amount", "payment_date", "target", "parent_ticker"}
+    for k, v in (fields or {}).items():
+        if k not in key_fields or v in (None, ""):
+            continue
+        old = rule_snapshot.get(k)
+        status = str(((verdicts or {}).get(k) or {}).get("status") or "").strip().lower()
+        if old not in (None, "") and not R._same_value(k, old, v):
+            escalation_reason.append(f"{k}: rule {old!r} -> {v!r}")
+        elif status == "unsupported":
+            escalation_reason.append(f"{k}: unsupported")
+    if not fields and rule_snapshot:
+        escalation_reason.append("primary returned no fields")
+    if args.escalate and escalation_reason and args.escalate_model != args.verify_model:
+        esc = R._worker_client(args.escalate_model)
+        if esc:
+            f2, q2, v2, u2 = R.llm_verify(esc, profile, ctx, docs, rule_snapshot, rule_evidence)
+            if f2 or v2:
+                fields, quotes, verdicts = f2, q2, v2
+                models.append(u2.get("model") or args.escalate_model)
+                models_usage.append(u2)
+    for k, v in (fields or {}).items():
+        if k not in schema_fields or k == "ticker" or v in (None, ""):
+            continue
+        old = new_got.get(k)
+        verdict = (verdicts or {}).get(k) or {}
+        status = str(verdict.get("status") or "").strip().lower()
+        quote = verdict.get("quote") or (quotes or {}).get(k) or ""
+        if old in (None, ""):
+            new_got[k] = v
+            rule_keys.discard(k)
+            corrections.append({"field": k, "rule": None, "llm": v, "status": "added"})
+            continue
+        if R._same_value(k, old, v):
+            confirmed.append(k)
+            verdict_log[k] = "confirmed"
+            continue
+        if status == "unsupported":
+            verdict_log[k] = "unsupported"
+            continue
+        if quote and R._role_quote_ok(k, quote):
+            new_got[k] = v
+            rule_keys.discard(k)
+            corrections.append({"field": k, "rule": old, "llm": v, "status": "corrected"})
+            verdict_log[k] = "corrected"
+        elif quote:
+            verdict_log[k] = "override_blocked_role_mismatch"
+        else:
+            verdict_log[k] = "difference_without_quote_kept_rule"
+    new_evidence = R._build_evidence(new_got, docs, quotes, rule_keys)
+    detail = {"model_used": "+".join(models), "escalated": len(models) > 1,
+              "escalation_reason": escalation_reason, "models": models_usage,
+              "confirmed": sorted(confirmed), "corrections": corrections, "verdicts": verdict_log}
+    return new_got, new_evidence, "+".join(models), detail
+
+
+def process_completions(conn, ticker: str, completion_docs: list[dict], titles: dict, run_id: str,
+                        out: dict, blob_dir: Path, docs_by_url_extra: dict | None = None) -> None:
+    """Attach completion 8-K 2.01 filings to the existing announced event."""
+    for doc in completion_docs:
+        filed = doc.get("filed", "")
+        family, _all, *_ = PIT.detect_rule_family([doc], filed, ticker, titles)
+        if family == "OTHER_CORPORATE_ACTION":
+            low = (doc.get("text") or "").lower()
+            family = "SPIN_OFF" if any(k in low for k in ("spin-off", "spinoff", "separation", "distribution of")) else "MERGER"
+        row = conn.execute("SELECT event_key, anchor_date FROM events WHERE ticker=? AND family=? AND anchor_date<=? "
+                           "ORDER BY anchor_date DESC", (ticker, family, filed)).fetchone()
+        if not row:
+            out["notes"].append(f"completion_without_event:{family}:{filed}")
+            continue
+        a, f = _date(row["anchor_date"]), _date(filed)
+        if not a or not f or (f - a).days > 1100:
+            out["notes"].append(f"completion_too_far:{family}:{filed}")
+            continue
+        docs_by_url = L.save_documents(conn, blob_dir, [doc])
+        fields = {"completion_date": filed}
+        evidence = R._build_evidence(fields, [doc], {}, {"completion_date"})
+        rec = L.record_event(conn, run_id, row["event_key"], ticker, family, row["anchor_date"], "discovered",
+                             fields, evidence, docs_by_url=docs_by_url, model_used="rule", status="completed")
+        out["events"].append({"event_key": row["event_key"], "family": family, "anchor": row["anchor_date"],
+                              "fields": rec["fields"], "version": rec["version"], "changes": rec["changes"],
+                              "documents": 1, "sources": ["sec_completion"], "completion_update": True})
+
+
 def watch_ticker(ticker: str, cik: int | None, registry: dict, titles: dict, as_of: dt.date,
-                 lookback: int, ledger_path: str, run_id: str, blob_dir: Path, cache: Path, q4_year: int) -> dict:
+                 lookback: int, ledger_path: str, run_id: str, blob_dir: Path, cache: Path, q4_year: int,
+                 args=None) -> dict:
     conn = L.connect(ledger_path)
     start = as_of - dt.timedelta(days=lookback)
     out = {"ticker": ticker, "as_of": str(as_of), "window": [str(start), str(as_of)],
            "events": [], "notes": [], "documents": 0}
     items: list[dict] = []
+    completion_docs: list[dict] = []
     # ---- SEC new event filings ----
     if cik:
         try:
@@ -185,6 +295,10 @@ def watch_ticker(ticker: str, cik: int | None, registry: dict, titles: dict, as_
             if not d or not (start <= d <= as_of):
                 continue
             out["documents"] += 1
+            items_txt = doc.get("items") or ""
+            if "2.01" in items_txt and not any(code in items_txt for code in ("1.01", "8.01", "2.02")):
+                completion_docs.append(doc)
+                continue
             got = classify_doc(doc, ticker, titles)
             if not got:
                 continue
@@ -233,13 +347,50 @@ def watch_ticker(ticker: str, cik: int | None, registry: dict, titles: dict, as_
         fields, evidence = _merge_fields(ev["family"], ev["candidates"], anchor, ticker, titles, docs_by_url)
         if not fields:
             fields = {"announcement_date": anchor}
-        rec = L.record_event(conn, run_id, event_key, ticker, ev["family"], anchor, "discovered",
-                             fields, evidence, docs_by_url=docs_by_url, model_used="rules+q4",
-                             aliases=[f"{ticker}:{ev['family']}"] if existing is None else None)
-        out["events"].append({"event_key": event_key, "family": ev["family"], "anchor": anchor,
+        family = ev["family"]
+        llm_detail: dict = {}
+        model_used = "rules+q4"
+        docs_llm = [{**d, "text": strip_html(d["text"]) if d.get("form") == "IR-PR" else d.get("text", "")} for d in docs]
+        if args is not None and getattr(args, "llm", False) and not getattr(args, "rules_only", False):
+            # Family arbitration (non-dividend only): LLM reviews rule prior on the same docs.
+            if family != "CASH_DIVIDEND":
+                try:
+                    _rf, _all, _scores, _hints, _kw = PIT.detect_rule_family(docs_llm, anchor, ticker, titles)
+                    _ns = SimpleNamespace(rules_only=False, verify_model=args.verify_model,
+                                          escalate_model=args.escalate_model, escalate=args.escalate)
+                    chosen, fmeta = PIT.decide_family(_rf, _scores, docs_llm, ticker, anchor, _hints, _ns)
+                    if chosen != family and chosen in ("STOCK_SPLIT", "MERGER", "SPIN_OFF", "OTHER_CORPORATE_ACTION"):
+                        family = chosen
+                        _split, _merger, _spin, _ = PIT._signals(docs_llm, anchor, ticker, titles)
+                        fields = {"STOCK_SPLIT": _split, "MERGER": _merger, "SPIN_OFF": _spin}.get(family, {})
+                        fields.setdefault("announcement_date", anchor)
+                        docs_by_url = L.save_documents(conn, blob_dir, docs)
+                        fields, evidence = _merge_fields(family, [{**c, "fields": fields} for c in ev["candidates"]],
+                                                          anchor, ticker, titles, docs_by_url)
+                    llm_detail["family_rule"], llm_detail["family_llm"] = _rf, fmeta.get("llm_family", "")
+                    llm_detail["family_model"] = fmeta.get("family_model", "")
+                except Exception as exc:
+                    out["notes"].append(f"family_llm_error:{type(exc).__name__}")
+            if family == "OTHER_CORPORATE_ACTION":
+                fields = fields or {"announcement_date": anchor}
+            try:
+                fields, evidence, model_used, vdetail = llm_verify_cluster(family, ticker, anchor, docs_llm,
+                                                                           fields, evidence, args)
+                llm_detail.update(vdetail)
+            except Exception as exc:
+                out["notes"].append(f"verify_error:{type(exc).__name__}")
+        elif args is not None and getattr(args, "rules_only", False):
+            model_used = "rules"
+        rec = L.record_event(conn, run_id, event_key, ticker, family, anchor, "discovered",
+                             fields, evidence, docs_by_url=docs_by_url, model_used=model_used,
+                             aliases=[f"{ticker}:{family}"] if existing is None else None)
+        out["events"].append({"event_key": event_key, "family": family, "anchor": anchor,
                               "fields": fields, "version": rec["version"],
                               "changes": rec["changes"], "documents": len(docs),
-                              "sources": sorted({c["source"] for c in ev["candidates"]})})
+                              "sources": sorted({c["source"] for c in ev["candidates"]}),
+                              "verification": llm_detail})
+    if completion_docs:
+        process_completions(conn, ticker, completion_docs, titles, run_id, out, blob_dir)
     # ---- checkpoint ----
     ck = {"as_of": str(as_of), "window_start": str(start), "event_keys": [e["event_key"] for e in out["events"]]}
     prev = conn.execute("SELECT value FROM checkpoints WHERE source='daily_watch' AND key=?", (ticker,)).fetchone()
@@ -268,6 +419,11 @@ def main() -> None:
     ap.add_argument("--out", default="")
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--q4-year", type=int, default=0)
+    ap.add_argument("--llm", dest="llm", action="store_true", default=True)
+    ap.add_argument("--rules-only", dest="rules_only", action="store_true", default=False)
+    ap.add_argument("--verify-model", default=R.VERIFY_MODEL_DEFAULT)
+    ap.add_argument("--escalate-model", default=R.ESCALATE_MODEL_DEFAULT)
+    ap.add_argument("--no-escalate", dest="escalate", action="store_false", default=True)
     args = ap.parse_args()
     as_of = dt.date.fromisoformat(args.as_of)
     watch = json.loads(Path(args.watchlist).read_text())
@@ -284,7 +440,7 @@ def main() -> None:
     results: list = []
     with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
         futs = [pool.submit(watch_ticker, t, ciks.get(t), registry, titles, as_of, args.lookback_days,
-                            args.ledger, run_id, blob_dir, cache, q4_year) for t in tickers]
+                            args.ledger, run_id, blob_dir, cache, q4_year, args) for t in tickers]
         for fut in futs:
             res = fut.result()
             results.append(res)

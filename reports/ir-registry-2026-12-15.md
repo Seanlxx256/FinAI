@@ -69,3 +69,15 @@
   - 合并策略：auto 仅命中公司裸根域且无 Q4 feed 时保留手工 IR 路径（修复 **ABBV** 从 `www.abbvie.com` 回退到 `news.abbvie.com/index.php`；LOW/INTC 同理）；
   - Q4 金额正则支持 `($0.63) per share`；ledger 认可 `issuer_q4_v1` 等抽取器权威度（不再记成 llm）；
   - 全量 40 题已用修正后的 merged registry 重启（job `bash-cb4746ea3827483a`）。
+
+## 18:40 更新：watcher 接入 LLM 核实/家族仲裁 + 2.01 完成公告更新
+
+- `tools/ca_daily_watch.py` 新增：
+  - **LLM family 仲裁**（非股息）：复用 PIT 的 `decide_family`（mini，冲突升 sol）；
+  - **LLM 全局核实**：`llm_verify_cluster` 复用 `run_ca_agent.llm_verify`，按 quote 角色校验覆盖、关键日期/金额冲突升级 sol；所有 family（含股息）均接入（`R.PROFILE` 已有 dividend profile）。
+  - **8-K 2.01 完成公告更新**：将 completion event 挂到已有事件（同 ticker/family、公告后 ≤1100 天），写 `completion_date =  filing date` 并置状态 completed；找不到公告事件时记录 note。
+- 验证：
+  - **CRWD 2026-06-04**：STOCK_SPLIT 4-for-1；family 规则=LLM=STOCK_SPLIT；mini 核实确认 5 字段，并补 legal_effective_date=2026-07-01（added）；
+  - **BMY 2026-09-17**：CASH_DIVIDEND 0.63/10-02/11-02；mini 核实确认日期，并补 `amount_per_share=0.63`；
+  - 单测新增 2.01 completion 更新（MSFT-ATVI 式 633 天后完成）通过；全套测试全绿。
+- 全量 40 题（`/tmp/full40_auto`，job `bash-cb4746ea3827483a`）进行中：目前 **6 PASS / 0 FAIL**，AVGO 重试已 PASS，ABBV 修复后两笔均 PASS。

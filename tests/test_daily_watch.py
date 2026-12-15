@@ -33,3 +33,36 @@ class DailyWatchTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CompletionUpdateTests(unittest.TestCase):
+    def test_201_completion_updates_existing_event(self):
+        import tempfile
+        from pathlib import Path
+        from d2d import ledger as L
+        from tools.ca_daily_watch import process_completions
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            conn = L.connect(root / "ledger.sqlite")
+            L.run_start(conn, "r1")
+            docs = [{"url": "https://www.sec.gov/a.htm", "form": "8-K", "filed": "2022-01-18", "text": "merger agreement", "items": "1.01"}]
+            dbu = L.save_documents(conn, root / "blobs", docs)
+            L.record_event(conn, "r1", "MSFT|2022-01-18", "MSFT", "MERGER", "2022-01-18", "discovered",
+                           {"target": "Activision Blizzard", "announcement_date": "2022-01-18"},
+                           [{"field": "target", "value": "Activision Blizzard", "url": docs[0]["url"], "filed": "2022-01-18", "form": "8-K", "extractor": "rule"}],
+                           docs_by_url=dbu, model_used="rules")
+            comp = {"url": "https://www.sec.gov/b.htm", "form": "8-K", "filed": "2023-10-13",
+                    "text": "Completed the acquisition of Activision Blizzard.", "items": "2.01"}
+            out = {"ticker": "MSFT", "events": [], "notes": []}
+            process_completions(conn, "MSFT", [comp], {}, "r2", out, root / "blobs")
+            self.assertEqual(len(out["events"]), 1)
+            self.assertTrue(out["events"][0]["completion_update"])
+            self.assertEqual(out["events"][0]["family"], "MERGER")
+            self.assertEqual(out["events"][0]["fields"].get("completion_date"), "2023-10-13")
+            self.assertEqual(out["events"][0]["fields"].get("target"), "Activision Blizzard")
+            self.assertEqual(out["events"][0]["version"], 2)
+            conn.close()
+
+
+if __name__ == "__main__":
+    unittest.main()
