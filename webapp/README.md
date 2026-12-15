@@ -173,3 +173,7 @@ format, not a layout format. The email action now solves layout on every client:
   1 blocked in webapp: ATD (no SEC CIK; corporate.couche-tard.com robots 401/403). 20 CA rows in webapp (region=CA),
   evidence/model/confidence/metrics in the same schema as US rows; summary.canada + hero pass (67/80: US 36/40 + PIT 18/18 with 12/20 full + CA 19/19).
 - Reports: `reports/canada-runner-2026-12-16.md`, `reports/canada-dividends-2026-12-16.md`.
+
+
+### PIT provenance banner (2026-12-16 R19)
+- The hero run-meta line now states when the non-dividend PIT result is composed (R11 full run + R12 deterministic EW/NVDA fixes) and that the dividend row is the R0 baseline because the LLM provider returned HTTP 429 from 04:35 onward; see `reports/llm-429-incident-2026-12-16.md`.

@@ -46,7 +46,10 @@
   detectHelper();
 
   /* ---------- meta / KPIs ---------- */
-  $("#run-meta").textContent = "Data generated: " + new Date().toLocaleString("en-US", { hour12: false }) + " · 40-case US dividend run + 19-case US PIT non-dividend (ticker + announcement only) + 20-name Canada cash-dividend pilot";
+  const pitComposed = ((ND && ND.provenance) || "").toLowerCase().includes("composed");
+  $("#run-meta").textContent = "Data generated: " + new Date().toLocaleString("en-US", { hour12: false })
+    + " · 40-case US dividend run (R0 baseline) + 20-case US PIT non-dividend (ticker + announcement only) + 20-name Canada cash-dividend pilot"
+    + (pitComposed ? " · PIT result composed from R11 full run + R12 deterministic fixes (LLM provider 429; full rerun pending)" : "");
   $("#hero-total").textContent = num(rows.length);
   const heroPass = (S.pass + (ND.pass || 0) + (CA.pass || 0)) + "/" + (S.benchmark_cases + (ND.cases || 0) + (CA.cases || 0));
   $("#hero-pass").textContent = heroPass;
