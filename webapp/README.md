@@ -125,3 +125,23 @@ Export CSV button) is now built by `webapp/export.js`:
 
 A generated sample of the current data is at `reports/ca-evidence-readable-sample.csv`.
 Tests: `node webapp/export.test.cjs`.
+
+
+### HTML email table + Excel attachment (2026-12-15, second iteration)
+Why: a CSV cannot carry column widths / wrapped text, so Excel opens it cramped while
+macOS Pages happens to prettify CSV. That was not Mac-specific — CSV is simply a data
+format, not a layout format. The email action now solves layout on every client:
+
+- **Email body**: a clean HTML table (UBS red header, zebra rows, inline-safe CSS) with
+  Ticker, Region, CA Type, Ann/Event dates, Amount/Ratio, Payment, Status, GT result,
+  Field Check, clickable Evidence links (SEC / IR / EX) and Model. No giant URLs.
+- **Attachments**: readable CSV (data) **plus** a real `.xlsx` workbook generated in the
+  browser (`webapp/export.js`, no external libraries): fixed column widths, wrapped
+  text for Field Check/URLs/notes, frozen header row, AutoFilter, styled header.
+- **Paths updated**: local Mail.app helper (`webapp/server.py` `/api/mailapp` sets HTML
+  content + CSV & XLSX attachments), SMTP/EML (`/api/email` sends multipart/alternative
+  + CSV + XLSX), static `.eml` fallback (`buildEml`), Netlify Resend function (`html` +
+  attachments), and toolbar **Export Excel** / dialog **Download Excel** buttons.
+- Verified: EML output contains `multipart/alternative` (text + HTML) and both
+  attachments; XLSX opens with openpyxl (`A1:S64`, freeze `A2`, filter, widths).
+- Samples: `reports/ca-evidence-email-sample.html`, `reports/ca-evidence-readable-sample.xlsx`.

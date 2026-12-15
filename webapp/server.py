@@ -9,6 +9,7 @@ attachment) under webapp/outbox/ and returns a download link.
 """
 from __future__ import annotations
 
+import base64
 import json
 import os
 import re
@@ -95,7 +96,7 @@ class Handler(SimpleHTTPRequestHandler):
         return json.loads(self.rfile.read(length).decode("utf-8"))
 
     def _mailapp(self):
-        """Open an editable Mail.app compose window (recipient/subject/body/CSV attached)."""
+        """Open an editable Mail.app compose window (HTML body + CSV/Excel attachments)."""
         import subprocess, tempfile
         try:
             data = self._read_json()
@@ -107,12 +108,21 @@ class Handler(SimpleHTTPRequestHandler):
                 return self._json(400, {"error": "missing csv"})
             filename = re.sub(r"[^A-Za-z0-9._-]", "_", str(data.get("filename") or "ca-evidence.csv"))
             folder = Path(tempfile.mkdtemp(prefix="ca-webapp-"))
-            attachment = folder / filename
-            attachment.write_text(csv_text, encoding="utf-8")
+            attachments = [folder / filename]
+            attachments[0].write_text(csv_text, encoding="utf-8")
+            xlsx_name = re.sub(r"[^A-Za-z0-9._-]", "_", str(data.get("xlsx_filename") or "ca-evidence.xlsx"))
+            xlsx_b64 = str(data.get("xlsx_base64") or "")
+            if xlsx_b64:
+                try:
+                    (folder / xlsx_name).write_bytes(base64.b64decode(xlsx_b64, validate=True))
+                    attachments.append(folder / xlsx_name)
+                except Exception:
+                    pass
             subject = str(data.get("subject") or "CA Evidence export")
             body = str(data.get("message") or "")
+            html = str(data.get("html") or "")
             def _q(value: str) -> str:
-                return value.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n")
+                return value.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n").replace("\r", "")
             recipients = ", ".join('"' + _q(x) + '"' for x in to)
             script = (
                 'tell application "Mail"\n'
@@ -122,16 +132,17 @@ class Handler(SimpleHTTPRequestHandler):
                 '    repeat with addr in {' + recipients + '}\n'
                 '      make new to recipient at end of to recipients with properties {address:addr}\n'
                 '    end repeat\n'
-                '    make new attachment with properties {file name:POSIX file "' + str(attachment) + '"} at after the last paragraph\n'
-                '  end tell\n'
+                + ('    set html content of msg to "' + _q(html) + '"\n' if html else '')
+                + ''.join('    make new attachment with properties {file name:POSIX file "' + str(att) + '"} at after the last paragraph\n' for att in attachments)
+                + '  end tell\n'
                 '  activate\n'
                 'end tell\n'
             )
-            proc = subprocess.run(["osascript", "-e", script], capture_output=True, text=True, timeout=60)
+            proc = subprocess.run(["osascript", "-e", script], capture_output=True, text=True, timeout=90)
             if proc.returncode != 0:
                 return self._json(502, {"error": (proc.stderr or "osascript failed").strip()[:300]})
             return self._json(200, {"mode": "mailapp", "to": to, "filename": filename,
-                                    "attachment": str(attachment)})
+                                    "attachments": [str(a) for a in attachments]})
         except Exception as exc:
             return self._json(500, {"error": f"{exc.__class__.__name__}: {exc}"})
 
@@ -153,18 +164,33 @@ class Handler(SimpleHTTPRequestHandler):
                 return self._json(400, {"error": "missing csv"})
             filename = str(data.get("filename") or "ca-evidence.csv")
             filename = re.sub(r"[^A-Za-z0-9._-]", "_", filename)[:80] or "ca-evidence.csv"
+            xlsx_name = re.sub(r"[^A-Za-z0-9._-]", "_", str(data.get("xlsx_filename") or "ca-evidence.xlsx"))[:80] or "ca-evidence.xlsx"
+            xlsx_bytes = None
+            if data.get("xlsx_base64"):
+                try:
+                    xlsx_bytes = base64.b64decode(str(data.get("xlsx_base64")), validate=True)
+                except Exception:
+                    return self._json(400, {"error": "invalid xlsx attachment"})
+            html = str(data.get("html") or "")
             message = EmailMessage()
             message["Subject"] = str(data.get("subject") or "CA Evidence export")[:200]
             message["From"] = SMTP_FROM
             message["To"] = ", ".join(to)
-            message.set_content(str(data.get("message") or "") + f"\n\nRows: {data.get('rows', '')}\nFile: {filename}\n")
+            plain = str(data.get("message") or "") + f"\n\nRows: {data.get('rows', '')}\nAttached: {filename}" + (f", {xlsx_name}" if xlsx_bytes else "") + "\n"
+            message.set_content(plain)
+            if html:
+                message.add_alternative(html, subtype="html")
             message.add_attachment(csv_text.encode("utf-8"), maintype="text", subtype="csv", filename=filename)
+            if xlsx_bytes:
+                message.add_attachment(xlsx_bytes, maintype="application",
+                                       subtype="vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                                       filename=xlsx_name)
             if smtp_ready():
                 try:
                     send_via_smtp(message)
                 except Exception as exc:
                     return self._json(502, {"error": f"smtp send failed: {exc.__class__.__name__}: {exc}"})
-                return self._json(200, {"mode": "smtp", "to": to, "filename": filename})
+                return self._json(200, {"mode": "smtp", "to": to, "filename": filename, "attachments": [filename] + ([xlsx_name] if xlsx_bytes else [])})
             OUTBOX.mkdir(exist_ok=True)
             name = f"{time.strftime('%Y%m%d-%H%M%S')}-{uuid.uuid4().hex[:8]}.eml"
             (OUTBOX / name).write_bytes(message.as_bytes())

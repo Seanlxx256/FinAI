@@ -54,3 +54,22 @@ assert.equal(fieldCheck(rows[0]).allMatch, true);
 assert.equal(fieldCheck(rows[1]).allMatch, false);
 // every row has the same number of fields (accounting for quoted newlines handled by simple check on row1 only)
 console.log("export tests OK | lines:", lines.length, "| header cols:", header.length);
+
+// ---- HTML email body + XLSX workbook ----
+const { buildEmailHtml, buildXlsx, bytesToBase64 } = require("./export.js");
+const html = buildEmailHtml(rows, {
+  message: "Hello <team> & friends", labels, notes: {}, scopeLabel: "filtered view",
+  attachments: ["ca-evidence.csv", "ca-evidence.xlsx"],
+});
+assert.ok(html.startsWith("<!DOCTYPE html>"));
+assert.ok(html.includes("<table") && html.includes("<th>Field Check</th>") && html.includes("<th>Evidence</th>"));
+assert.ok(html.includes("Hello &lt;team&gt; &amp; friends"), "message HTML-escaped");
+assert.ok(html.includes("ca-evidence.xlsx") && html.includes("https://www.sec.gov/a.htm"));
+assert.ok(html.includes("all 3 fields match ✓") && html.includes("amount=1.82 (GT 1.73) ✗"));
+const xbytes = buildXlsx(rows, { labels, notes: {} });
+assert.equal(String.fromCharCode(xbytes[0], xbytes[1]), "PK", "xlsx is a zip");
+const b64 = bytesToBase64(xbytes);
+assert.ok(b64.length > 100 && Buffer.from(b64, "base64").equals(Buffer.from(xbytes)));
+const txt = Buffer.from(xbytes).toString("latin1");
+assert.ok(txt.includes("xl/worksheets/sheet1.xml") && txt.includes("xl/styles.xml"));
+console.log("email html + xlsx tests OK | html:", html.length, "| xlsx:", xbytes.length);
