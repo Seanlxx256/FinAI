@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T19:57:30Z",
+ "generated_at": "2026-12-15T20:22:25Z",
  "local_date": "2026-12-16",
  "metrics": {
   "dividend": {
@@ -47,17 +47,17 @@
   },
   "non_dividend": {
    "cases": 19,
-   "full_pass": 8,
-   "pit_pass": 11,
+   "full_pass": 10,
+   "pit_pass": 16,
    "pit_cases": 17,
    "family_ok": 19,
    "clean_cases": 8,
-   "clean_pass": 5,
+   "clean_pass": 7,
    "overlay_cases": 11,
-   "avg_duration_s": 24.7,
-   "total_calls": 45,
-   "total_tokens": 222936,
-   "total_cost_usd": 0.247
+   "avg_duration_s": 22.0,
+   "total_calls": 46,
+   "total_tokens": 231786,
+   "total_cost_usd": 0.2723
   },
   "canada": {
    "cases": 20,
@@ -153,13 +153,13 @@
   {
    "level": "warn",
    "area": "non_dividend_pit",
-   "message": "11 PIT announcement dates come from curated overlay; full 8/19 vs PIT 11/17",
+   "message": "11 PIT announcement dates come from curated overlay; full 10/19 vs PIT 16/17",
    "action": "GT look-ahead (completion/child fields) excluded from PIT; treat full as reference only."
   },
   {
    "level": "info",
    "area": "non_dividend_pit",
-   "message": "CLEAN (GT-provided announcement date) 5/8; no untouched holdout yet (frozen dev set; new GT events become holdout).",
+   "message": "CLEAN (GT-provided announcement date) 7/8; no untouched holdout yet (frozen dev set; new GT events become holdout).",
    "action": "Evaluate any newly added GT event before tuning."
   },
   {
@@ -182,23 +182,23 @@
   }
  ],
  "versions": {
-  "git_head": "e750fc294",
+  "git_head": "1147cc64f",
   "git_branch": "codex/combined-ca",
   "git_dirty": true,
   "pit_contract": "pit-2026-12-15",
   "benchmark_freeze": "pit-2026-12-15",
-  "snapshot_total_bytes": 360270,
+  "snapshot_total_bytes": 366466,
   "snapshot_files": {
    "canada-runner-results.jsonl": "b39dc8e230006f80",
    "dividend-results.json": "7441e7374ef11b40",
-   "non-dividend-pit-results.jsonl": "dbc5ef5e4966b8f4"
+   "non-dividend-pit-results.jsonl": "3aec1911d773853e"
   },
   "model_prices_sha": "1e1391d231bafdf7",
   "webapp_generated_from": "/tmp/full40_auto + reports/non-dividend-pit-results.jsonl + reports/canada-runner-results.jsonl",
   "webapp_pointer": {
    "run_dir": "/tmp/full40_auto",
    "results_mtime": 1797329963.618473,
-   "refreshed_at": "2026-12-15T19:56:53Z",
+   "refreshed_at": "2026-12-15T20:22:06Z",
    "generated_from": "/tmp/full40_auto + reports/non-dividend-pit-results.jsonl + reports/canada-runner-results.jsonl",
    "rows": 79,
    "summary": {
@@ -218,13 +218,13 @@
   ],
   "models_in_webapp": {
    "gpt-6.1-sol": 40,
-   "gpt-4.1-mini+gpt-6.1-sol": 7,
-   "gpt-4.1-mini": 31,
+   "gpt-4.1-mini+gpt-6.1-sol": 8,
+   "gpt-4.1-mini": 30,
    "rules-only": 1
   }
  },
  "snapshot": {
-  "generated_at": "2026-12-15T19:56:53Z",
+  "generated_at": "2026-12-15T20:22:15Z",
   "purpose": "compact (<2MB) run snapshot for webapp reproducibility without /tmp artifacts",
   "sources": {
    "dividend": "/tmp/full40_auto (auto-merged IR registry)",
@@ -235,13 +235,22 @@
    "dividend": "36/40",
    "non_dividend": {
     "cases": 19,
-    "full_pass": 8,
-    "pit_pass": 11,
+    "full_pass": 10,
+    "pit_pass": 16,
     "pit_cases": 17,
     "family_ok": 19,
     "clean_cases": 8,
-    "clean_pass": 5,
-    "overlay_cases": 11
+    "clean_pass": 7,
+    "overlay_cases": 11,
+    "late_disclosed_fields": {
+     "amzn-onem-20230222": [
+      "cash_consideration"
+     ],
+     "azo-imc-20140927": [
+      "cash_consideration"
+     ]
+    },
+    "note": "AMZN/AZO cash GT values first disclosed after announcement -> excluded from PIT by data/pit-field-roles.json; NVDA effective_date GT convention remains PIT fail."
    },
    "canada": {
     "evaluated": 19,
@@ -262,11 +271,11 @@
     "sha256": "7441e7374ef11b40"
    },
    "non-dividend-pit-results.jsonl": {
-    "bytes": 84173,
-    "sha256": "dbc5ef5e4966b8f4"
+    "bytes": 90369,
+    "sha256": "3aec1911d773853e"
    }
   },
-  "total_bytes": 360270
+  "total_bytes": 366466
  },
  "source_counts": {
   "pit_rows": 20,
@@ -275,10 +284,10 @@
  },
  "counts": {
   "overall_cases": 79,
-  "overall_pass": 63,
+  "overall_pass": 65,
   "rows": 79,
-  "verified": 63,
-  "indicative": 12,
+  "verified": 65,
+  "indicative": 10,
   "blocked": 4
  }
 }
