@@ -107,21 +107,19 @@ def host_candidates(domains: list[str], ticker: str = "") -> list[str]:
     extra_root = ticker_root if ticker_root and ticker_root not in roots else ""
     ir_subs = ["investor", "investors", "ir", "news", "newsroom", "pressroom", "press", "media"]
     for root in roots:
-        for sub in ir_subs:
-            add(f"{sub}.{root}")
         add("www." + root); add(root)
+        add("investor." + root); add("investors." + root); add("ir." + root)
+        add("news." + root); add("newsroom." + root); add("corporate." + root)
+        add("about." + root); add("pressroom." + root); add("press." + root); add("media." + root)
     if extra_root:
-        for sub in ir_subs:
-            add(f"{sub}.{extra_root}")
         add("www." + extra_root); add(extra_root)
-    for root in roots + ([extra_root] if extra_root else []):
-        for sub in ("corporate", "about"):
-            add(f"{sub}.{root}")
+        add("investor." + extra_root); add("investors." + extra_root); add("ir." + extra_root)
+        add("news." + extra_root); add("newsroom." + extra_root); add("corporate." + extra_root)
     return ordered
 
 
 DOMAIN_RX = re.compile(r"(?:https?://|www\.)[A-Za-z0-9][A-Za-z0-9./_\-]{3,}|(?<![@.\w])[a-z0-9][a-z0-9\-]*(?:\.[a-z0-9\-]+)+\.(?:com|net|org|xyz|io|co)\b", re.I)
-NAME_STOP = {"inc", "corp", "corporation", "company", "holdings", "holding", "group", "the", "plc", "ltd", "limited", "co", "international", "technologies", "technology", "systems", "brands", "financial", "services", "trust", "class", "common", "stock"}
+NAME_STOP = {"inc", "corp", "corporation", "company", "holdings", "holding", "group", "the", "plc", "ltd", "limited", "co", "com", "international", "technologies", "technology", "systems", "brands", "financial", "services", "trust", "class", "common", "stock"}
 
 
 def company_tokens(name: str) -> list[str]:
@@ -161,12 +159,27 @@ def name_domain_candidates(name: str, ticker: str) -> list[str]:
     """Fallback domains guessed from company-name tokens and ticker (must be
     content-verified before use)."""
     toks = company_tokens(name)
+    words = [w for w in re.findall(r"[a-z0-9]+", (name or "").lower())
+             if w not in NAME_STOP and len(w) >= 1]
     out = []
     for n in (2, 1):
         if len(toks) >= n:
             out.append("".join(toks[:n]) + ".com")
     if toks:
         out.append(toks[0] + ".com")
+    # Initials: Bristol-Myers Squibb -> bms.com, Advanced Micro Devices -> amd.com.
+    for seq in (words, toks):
+        if 2 <= len(seq) <= 4:
+            init = "".join(w[0] for w in seq)
+            if len(init) >= 2:
+                out.append(init + ".com")
+    if toks:
+        out.append(f"about{toks[0]}.com")
+    # Full name without corporate suffixes: The Walt Disney Company -> thewaltdisneycompany.com
+    all_words = [w for w in re.findall(r"[a-z0-9]+", (name or "").lower())
+                 if w not in ("inc", "corp", "corporation", "co", "ltd", "plc", "limited", "holdings", "holding", "group")]
+    if len(all_words) >= 2:
+        out.append("".join(all_words) + ".com")
     if ticker and ticker.isalpha():
         out.append(ticker.lower() + ".com")
     seen, res = set(), []
@@ -326,32 +339,47 @@ def discover_ticker(ticker: str, cik: int, name: str, cache: Path, end_year: int
             else:
                 note("exchange_profile", profile_url, False, getattr(pdoc, "error", "fetch_failed"))
 
+    name_guesses = name_domain_candidates(name, ticker)
     if not declared:
-        result["errors"].append("no_official_website_found")
-        return result
+        if not name_guesses:
+            result["errors"].append("no_official_website_found")
+            return result
+        # Filing declared no website and exchange profile unavailable: use
+        # name/ticker/initials guesses as content-verified candidates.
+        result["derived_from"].append("name_guess_fallback")
+        declared = [{"url": f"https://{g}/", "host": g, "label": "name_guess",
+                     "quote": "generated from company name / ticker"} for g in name_guesses]
 
     domains = [d["host"] for d in declared]
-    name_guesses = name_domain_candidates(name, ticker)
     declared_roots = {_root_domain(d) for d in domains}
-    guess_roots = {g for g in name_guesses if g not in declared_roots}
+    guess_roots = {_root_domain(g) for g in name_guesses}
     root_domains = list(dict.fromkeys(_root_domain(d) for d in domains))
     candidates = host_candidates(domains, ticker)
-    # Add name-guess hosts right after declared/ticker candidates (content-verified below).
+    # Name-guess hosts go right after the declared hosts (content-verified below).
+    declared_hosts = [d["host"] for d in declared]
+    guess_hosts = []
     for g in name_guesses:
-        for h in (f"investor.{g}", f"ir.{g}", f"news.{g}", f"www.{g}", g):
-            if h not in candidates:
-                candidates.append(h)
+        for h in (f"www.{g}", g, f"investor.{g}", f"ir.{g}", f"news.{g}"):
+            if h not in declared_hosts and h not in guess_hosts:
+                guess_hosts.append(h)
+    candidates = declared_hosts + guess_hosts + [h for h in candidates if h not in declared_hosts and h not in guess_hosts]
     best_ir, best_score, best_host = "", -1, ""
     home_candidates, platform, q4_info = [], "other", None
     probed, q4_probes = [], 0
+    reachable_html, external_hosts = {}, []
+    probed_hosts = set()
     ir_host_rx = re.compile(r"^(?:investor|investors|ir|news|newsroom|pressroom|press|media)\.", re.I)
     name_tokens = company_tokens(name)
-    for host in candidates[:N_VARIANTS + 6]:
+    official_root = re.compile(r"(?:investor|investors|ir|news|newsroom|pressroom|press|media|corporate|about)", re.I)
+
+    def probe(host: str, allow_external: bool = False):
+        nonlocal best_ir, best_score, best_host, platform, q4_info, q4_probes
+        probed_hosts.add(host)
         fetcher = Fetcher(cache, rec, allowed_hosts={host}, timeout=6, content_parse=True, network_retries=1)
         try:
             doc = fetcher.fetch(f"https://{host}/", source_type=SourceType.ISSUER, step="ir_host_probe")
         except Exception as exc:
-            probed.append({"host": host, "ok": False, "note": str(exc)[:120]}); continue
+            probed.append({"host": host, "ok": False, "note": str(exc)[:120]}); return
         ok = bool(getattr(doc, "ok", False))
         err_note = (getattr(doc, "error", "") or "")
         if "robots" in err_note.lower():
@@ -359,32 +387,66 @@ def discover_ticker(ticker: str, cik: int, name: str, cache: Path, end_year: int
         probed.append({"host": host, "ok": ok, "status": getattr(doc, "http_status", None),
                        "note": err_note[:120]})
         if not ok:
-            continue
+            return
         html = doc.text or ""
         low_html = html.lower()
-        # Guess-derived hosts must prove identity on the page (company token or ticker).
+        # Guess-derived hosts must prove issuer identity on the page:
+        # ticker token, normalized company name, or >=2 distinctive name tokens.
         is_guess = _root_domain(host) in guess_roots
-        if is_guess and not (any(tok in low_html for tok in name_tokens) or ticker.lower() in low_html):
-            probed[-1]["note"] = (probed[-1].get("note", "") + "; name_guess_content_mismatch")[:160]
-            continue
+        if is_guess:
+            page_norm = re.sub(r"[^a-z0-9]", "", low_html[:400000])
+            norm_name = "".join(name_tokens)
+            ticker_hit = bool(re.search(rf"(?<![a-z0-9]){re.escape(ticker.lower())}(?![a-z0-9])", low_html))
+            name_hit = bool(norm_name and norm_name[:14] in page_norm)
+            long_tokens = [t for t in name_tokens if len(t) >= 4]
+            multi_hit = sum(1 for t in long_tokens if t in low_html) >= 2
+            if not (ticker_hit or name_hit or multi_hit):
+                probed[-1]["note"] = (probed[-1].get("note", "") + "; name_guess_content_mismatch")[:160]
+                return
         base = f"https://{host}/"
         home_candidates.append(host)
-        if ir_host_rx.match(host) and not best_ir:
+        reachable_html[host] = html
+        if ir_host_rx.match(host) and best_score < 5:
             best_ir, best_score, best_host = base, 5, host
         plat = detect_platform(html, getattr(doc, "url", ""))
         if plat != "other" and platform == "other":
             platform = plat
-        if q4_probes < 3 and (plat == "Q4" or not q4_info):
+        if q4_probes < 4 and (plat == "Q4" or not q4_info):
             q4_probes += 1
-            probe = q4_probe_best(fetcher, host, q4_year)
-            if probe:
-                q4_info, platform = probe, "Q4"
+            found = q4_probe_best(fetcher, host, q4_year)
+            if found:
+                q4_info, platform = found, "Q4"
                 if best_score < 7:
                     best_ir, best_score, best_host = base, 7, host
         links = extract_ir_links(html, host)
-        if links and links[0]["score"] > best_score:
-            best_ir, best_score = links[0]["url"], links[0]["score"]
+        # Deeper press-release/archive page on the same host has priority.
+        same_host = [x for x in links if x["host"] == host]
+        if same_host and same_host[0]["score"] > best_score:
+            best_ir, best_score = same_host[0]["url"], same_host[0]["score"]
+        # Queue official-looking external domains linked from the page (aboutamazon.com, newsroom.wf.com, ...) for a second pass.
+        for m in re.finditer(r'href=["\'](https?://[^"\']+)["\']', html or "", re.I):
+            try:
+                h = urlsplit(m.group(1)).netloc.lower().replace("www.", "")
+            except ValueError:
+                continue
+            if not h or h in probed_hosts or h in EXCLUDE_HOSTS or any(h.endswith("." + x) for x in EXCLUDE_HOSTS):
+                continue
+            root = _root_domain(h)
+            official = (any(tok in h for tok in name_tokens) or ticker.lower() in h
+                        or root in declared_roots or root in guess_roots or bool(official_root.match(h)))
+            if official and h not in external_hosts:
+                external_hosts.append(h)
+
+    for host in candidates[:N_VARIANTS + 6]:
+        probe(host)
+    # Second pass: external official IR/newsroom domains discovered from reachable homepages.
+    for host in external_hosts[:8]:
+        if host not in probed_hosts:
+            probe(host, allow_external=True)
+            if best_score < 5 and host in reachable_html and (ir_host_rx.match(host) or any(t in host for t in name_tokens) or ticker.lower() in host):
+                best_ir, best_score, best_host = f"https://{host}/", 5, host
     result["attempts"] = probed
+    result["external_hosts"] = external_hosts[:8]
     if not home_candidates:
         result["errors"].append("no_candidate_host_reachable")
         result["platform"] = platform

@@ -20,9 +20,10 @@ class IssuerRegistryHelperTests(unittest.TestCase):
 
     def test_host_candidate_order_and_ticker_root(self):
         cands = host_candidates(["westerndigital.com"], "WDC")
-        self.assertLess(cands.index("investor.westerndigital.com"), cands.index("www.westerndigital.com"))
+        # Homepage www first, then IR subdomains; ticker-domain family follows declared brand family.
+        self.assertLess(cands.index("www.westerndigital.com"), cands.index("investor.westerndigital.com"))
         self.assertIn("investor.wdc.com", cands)
-        self.assertLess(cands.index("www.westerndigital.com"), cands.index("investor.wdc.com"))
+        self.assertLess(cands.index("investor.westerndigital.com"), cands.index("investor.wdc.com"))
 
     def test_ir_links_and_platform(self):
         html = ('<a href="/investor-relations">Investor Relations</a>'
