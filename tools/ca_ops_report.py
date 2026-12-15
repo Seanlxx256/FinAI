@@ -102,6 +102,10 @@ def build_alerts(metrics: dict, ir: dict, ledger: dict, demo: dict) -> list[dict
         a.append({"level": "warn", "area": "canada",
                   "message": f"Canada blocked: {ca['blocked']} (RY PDF exhibit; ATD no SEC CIK; TMX-only amount/pay)",
                   "action": "Add PDF extractor for RY and SEDAR+/IR page for ATD in a future round."})
+    if "composed" in (nd.get("provenance") or "").lower():
+        a.append({"level": "warn", "area": "non_dividend_pit",
+                  "message": "PIT 20-event results are composed (R11 LLM run + R12 deterministic EW/NVDA); full 20-event LLM rerun pending provider HTTP 429 (04:35–05:10).",
+                  "action": "Re-run tools/run_ca_pit.py when the API quota recovers, replace reports/non-dividend-pit-results.jsonl and regenerate snapshot/webapp/ops."})
     if nd.get("overlay_cases"):
         a.append({"level": "warn", "area": "non_dividend_pit",
                   "message": f"{nd['overlay_cases']} PIT announcement dates come from curated overlay; "
@@ -159,6 +163,7 @@ def generate(out_json: Path, out_md: Path, history: bool = True) -> dict:
                      "total_tokens": summary.get("total_tokens"), "total_cost_usd": summary.get("total_cost_usd"),
                      "failures": div_failures, "run_dir": str(run_dir)},
         "non_dividend": {"cases": nd_s.get("cases"), "full_pass": nd_s.get("pass"), "pit_pass": nd_s.get("pit_pass"),
+                         "provenance": nd_s.get("provenance", ""),
                          "pit_cases": nd_s.get("pit_cases"), "family_ok": nd_s.get("family_ok"),
                          "clean_cases": nd_s.get("clean_cases"), "clean_pass": nd_s.get("clean_pass"),
                          "overlay_cases": nd_s.get("overlay_cases"), "avg_duration_s": nd_s.get("avg_duration_s"),

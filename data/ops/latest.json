@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T20:51:58Z",
+ "generated_at": "2026-12-15T21:10:44Z",
  "local_date": "2026-12-16",
  "metrics": {
   "dividend": {
@@ -49,6 +49,7 @@
    "cases": 20,
    "full_pass": 12,
    "pit_pass": 18,
+   "provenance": "composed R11 full run (LLM available) + R12 deterministic EW targeted rule-based run + NVDA field-alias re-score; see reports/non-dividend-pit-composed-manifest.json",
    "pit_cases": 18,
    "family_ok": 20,
    "clean_cases": 8,
@@ -153,6 +154,12 @@
   {
    "level": "warn",
    "area": "non_dividend_pit",
+   "message": "PIT 20-event results are composed (R11 LLM run + R12 deterministic EW/NVDA); full 20-event LLM rerun pending provider HTTP 429 (04:35–05:10).",
+   "action": "Re-run tools/run_ca_pit.py when the API quota recovers, replace reports/non-dividend-pit-results.jsonl and regenerate snapshot/webapp/ops."
+  },
+  {
+   "level": "warn",
+   "area": "non_dividend_pit",
    "message": "12 PIT announcement dates come from curated overlay; full 12/20 vs PIT 18/18",
    "action": "GT look-ahead (completion/child fields) excluded from PIT; treat full as reference only."
   },
@@ -182,7 +189,7 @@
   }
  ],
  "versions": {
-  "git_head": "84327d11f",
+  "git_head": "5f018caca",
   "git_branch": "codex/combined-ca",
   "git_dirty": true,
   "pit_contract": "pit-2026-12-15",

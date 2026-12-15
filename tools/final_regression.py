@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+"""Final regression gate: tests, webapp consistency/exports, snapshot, PIT/Canada/IR/ops checks.
+
+Reads committed artifacts + /tmp/full40_auto when available. Writes
+reports/final-regression-2026-12-16.md and refreshes readable CSV/XLSX/HTML samples.
+Exit code 0 only if every check passes.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SNAPSHOT = ROOT / "reports/run-snapshot-2026-12-16"
+REPORT = ROOT / "reports/final-regression-2026-12-16.md"
+results: list[tuple[str, bool, str]] = []
+
+
+def check(name: str, ok: bool, detail: str = "") -> None:
+    results.append((name, bool(ok), detail))
+    print(("PASS " if ok else "FAIL ") + name + (" — " + detail if detail else ""), flush=True)
+
+
+def run(cmd: list[str], timeout: int = 300) -> tuple[bool, str]:
+    p = subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True, timeout=timeout)
+    tail = (p.stdout.strip().splitlines() or [""])[-1]
+    return p.returncode == 0, tail or (p.stderr.strip().splitlines()[-1] if p.stderr.strip() else "")
+
+
+def sha16(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:16]
+
+
+def main() -> int:
+    # 1) tests
+    ok, tail = run([sys.executable, "-m", "unittest", "discover", "-s", "tests"])
+    check("python unittest (726 tests)", ok, tail)
+    ok, tail = run(["node", "webapp/export.test.cjs"])
+    check("webapp export tests (CSV/HTML/XLSX)", ok, tail)
+    # 2) webapp data consistency
+    data = json.loads((ROOT / "webapp/data.json").read_text())
+    datajs = (ROOT / "webapp/data.js").read_text()
+    js_obj = json.loads(datajs[datajs.index("{"): datajs.rindex("}") + 1])
+    check("data.js == data.json", js_obj == data, f"rows={len(data['rows'])}")
+    s = data["summary"]
+    rows = data["rows"]
+    check("webapp 80 rows (US 60 + CA 20)", len(rows) == 80 and sum(1 for r in rows if r["region"] == "CA") == 20,
+          f"rows={len(rows)} CA={sum(1 for r in rows if r['region'] == 'CA')}")
+    check("webapp overall 67/80", s["overall_pass"] == 67 and s["overall_cases"] == 80, f"{s['overall_pass']}/{s['overall_cases']}")
+    check("dividend 36/40 (R0 baseline; no LLM rerun due 429)", s["pass"] == 36 and s["benchmark_cases"] == 40, f"{s['pass']}/{s['benchmark_cases']}")
+    nd = s["non_dividend"]
+    check("PIT non-div: family 20/20, PIT 18/18, full 12/20",
+          nd["family_ok"] == 20 and nd["pit_pass"] == 18 and nd["pit_cases"] == 18 and nd["full_pass"] == 12 and nd["cases"] == 20,
+          f"family {nd['family_ok']}/{nd['cases']} pit {nd['pit_pass']}/{nd['pit_cases']} full {nd['full_pass']}/{nd['cases']}")
+    check("PIT composed provenance recorded", "composed" in (nd.get("provenance") or "").lower(), (nd.get("provenance") or "")[:80])
+    ca = s["canada"]
+    check("Canada 19/19 evaluated + 1 blocked (ATD)", ca["cases"] == 20 and ca["evaluated"] == 19 and ca["pass"] == 19 and ca["blocked"] == 1, str({k: ca[k] for k in ("cases", "evaluated", "pass", "blocked")}))
+    # 3) export samples from current 80-row data
+    node_js = r'''
+const fs = require("fs");
+const ex = require("./webapp/export.js");
+const d = JSON.parse(fs.readFileSync("webapp/data.json", "utf8"));
+const labels = {region:{US:"United States",CA:"Canada"},type:{CASH_DIVIDEND:"Cash Dividend",STOCK_SPLIT:"Stock Split",MERGER:"Merger",SPIN_OFF:"Spin-off",OTHER_CORPORATE_ACTION:"Other CA"},status:{verified:"Verified",indicative:"Indicative",blocked:"Blocked"}};
+const opts = {labels, notes: {}};
+fs.writeFileSync("reports/ca-evidence-readable-sample.csv", ex.buildCsv(d.rows, opts));
+fs.writeFileSync("reports/ca-evidence-email-sample.html", ex.buildEmailHtml(d.rows, opts));
+fs.writeFileSync("reports/ca-evidence-readable-sample.xlsx", Buffer.from(ex.buildXlsx(d.rows, opts)));
+let bad = 0, mismatch = 0;
+for (const r of d.rows) {
+  const c = ex.fieldCheck(r);
+  if (r.gt_match === true && c.allMatch === false) bad++;
+  if (r.gt_match === false && c.allMatch === true) mismatch++;
+}
+console.log(JSON.stringify({rows: d.rows.length, bad, mismatch, csv: fs.statSync("reports/ca-evidence-readable-sample.csv").size, xlsx: fs.statSync("reports/ca-evidence-readable-sample.xlsx").size, html: fs.statSync("reports/ca-evidence-email-sample.html").size}));
+'''
+    p = subprocess.run(["node", "-e", node_js], cwd=str(ROOT), capture_output=True, text=True, timeout=120)
+    sample = json.loads(p.stdout.strip().splitlines()[-1]) if p.returncode == 0 and p.stdout.strip() else {}
+    check("CSV/HTML/XLSX samples generated from 80 rows", p.returncode == 0 and sample.get("rows") == 80 and sample.get("csv", 0) > 0 and sample.get("xlsx", 0) > 0 and sample.get("html", 0) > 0, str(sample))
+    check("Field Check: 0 contradictions", sample.get("bad") == 0 and sample.get("mismatch") == 0, f"match-bad={sample.get('bad')} mismatch-but-allmatch={sample.get('mismatch')}")
+    ok, tail = run([sys.executable, "tools/check_webapp_fresh.py"])
+    check("webapp freshness gate", ok, tail)
+    # 4) snapshot integrity
+    manifest = json.loads((SNAPSHOT / "manifest.json").read_text())
+    bad_files = []
+    for name, meta in (manifest.get("files") or {}).items():
+        fp = SNAPSHOT / name
+        if not fp.exists() or sha16(fp) != meta.get("sha256"):
+            bad_files.append(name)
+    check("snapshot sha256 + <2MB", not bad_files and manifest.get("total_bytes", 0) < 2 * 1024 * 1024,
+          f"total={manifest.get('total_bytes')} bad={bad_files}")
+    # 5) PIT result file & composed manifest
+    pit = [json.loads(l) for l in (ROOT / "reports/non-dividend-pit-results.jsonl").read_text().splitlines() if l.strip()]
+    ran = [r for r in pit if "fields" in r and "score" in r]
+    fam = sum(1 for r in ran if r["score"].get("family_ok"))
+    pp = sum(1 for r in ran if r["score"].get("pit_pass"))
+    fp_ = sum(1 for r in ran if r["score"].get("full_pass"))
+    na = sum(1 for r in ran if r["score"].get("pit_na"))
+    check("PIT results 20 events / 2 na / 18/18 / 12 full", len(ran) == 20 and na == 2 and fam == 20 and pp == 18 and fp_ == 12,
+          f"ran={len(ran)} fam={fam} pit={pp} full={fp_} na={na}")
+    cm = json.loads((ROOT / "reports/non-dividend-pit-composed-manifest.json").read_text())
+    check("composed manifest present (base R11 + EW + NVDA)", cm["summary"]["pit_pass"] == 18 and "ew-autus-20260206" in cm["overrides_applied"] and "nvda-split-20240610" in cm["rescored"], "ok")
+    # 6) Canada GT & evidence
+    gt = json.loads((ROOT / "data/canada-gt-draft.json").read_text())
+    ev = [json.loads(l) for l in (ROOT / "data/canada-dividend-evidence.jsonl").read_text().splitlines() if l.strip()]
+    st = {}
+    for e in ev:
+        st[e["status"]] = st.get(e["status"], 0) + 1
+    check("Canada GT 19 verified; evidence 19 verified + ATD blocked", len(gt) == 19 and st.get("verified") == 19 and st.get("blocked") == 1 and "ATD" not in gt, str(st))
+    cr = [json.loads(l) for l in (ROOT / "reports/canada-runner-results.jsonl").read_text().splitlines() if l.strip()]
+    check("Canada runner 19/19 core+all pass", len(cr) == 19 and all(r["score"]["core_pass"] and r["score"]["all_pass"] for r in cr), f"n={len(cr)}")
+    # 7) IR registry
+    health = json.loads((ROOT / "data/registries/ir_health.json").read_text())
+    man = json.loads((ROOT / "data/registries/ir_merge_manifest.json").read_text())
+    review = json.loads((ROOT / "data/registries/ir_review.json").read_text())
+    check("IR health 46 entries; last_verified 46/46; review 8; WFC/USB lead-verified Q4",
+          len(health) == 46 and all(m.get("last_verified_at") for m in man.values()) and len(review) == 8
+          and all(man[t].get("source") == "lead_verified" and health[t].get("platform") == "Q4" for t in ("WFC", "USB")),
+          f"review={[r['ticker'] for r in review]}")
+    # 8) ops & baseline snapshot
+    ops = json.loads((ROOT / "data/ops/latest.json").read_text())
+    check("ops latest reflects 80 rows / 67 pass", ops["counts"]["rows"] == 80 and ops["counts"]["overall_pass"] == 67, str(ops["counts"]))
+    div = json.loads((SNAPSHOT / "dividend-results.json").read_text())
+    fails = [f"{r.get('ticker')}-{r.get('announcement_date')}" for r in div if not r.get("success")]
+    check("dividend snapshot 40 cases / 36 pass / 4 expected WAF failures",
+          len(div) == 40 and len(fails) == 4 and set(f.split("-")[0] for f in fails) == {"DOV", "LOW", "MAR", "MCD"}, f"fails={fails}")
+    # report
+    passed = sum(1 for _, ok, _ in results if ok)
+    lines = ["# Final Regression — 2026-12-16", "",
+             f"- **{passed}/{len(results)} checks passed**",
+             "- Scope: unit tests, webapp data/export (CSV/HTML/XLSX), freshness, snapshot, PIT (20-event composed), Canada (19/19 + ATD blocked), IR registry, ops, dividend snapshot.",
+             "- LLM provider returned HTTP 429 throughout 04:35–05:10, so no fresh LLM rerun of dividend (40) / PIT (20) / Canada runner; dividend baseline is the committed R0 `/tmp/full40_auto` snapshot (36/40), PIT is the composed R11+R12 result with per-row provenance.", "",
+             "| Check | Result | Detail |", "|---|---|---|"]
+    for name, ok, detail in results:
+        lines.append(f"| {name} | {'PASS' if ok else 'FAIL'} | {detail.replace('|', '/')[:180]} |")
+    REPORT.write_text("\n".join(lines) + "\n")
+    print(f"\nfinal regression: {passed}/{len(results)} passed -> {REPORT}")
+    return 0 if passed == len(results) else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
