@@ -272,15 +272,93 @@ def process_completions(conn, ticker: str, completion_docs: list[dict], titles: 
                               "documents": 1, "sources": ["sec_completion"], "completion_update": True})
 
 
+def merge_seen(old, new, limit: int = 500) -> list:
+    """Checkpoint URL watermarks: append-only, bounded (keeps the newest entries)."""
+    return list(dict.fromkeys([*(old or []), *(new or [])]))[-limit:]
+
+
+def build_digest(results: list[dict], run_id: str, as_of: dt.date, lookback: int, ledger: str) -> dict:
+    """Daily digest payload: per-ticker events/changes, skipped watermarks, failures."""
+    events = []
+    changes = []
+    for r in results:
+        for e in r["events"]:
+            events.append({"ticker": r["ticker"], **e})
+            for c in e.get("changes") or []:
+                changes.append({"ticker": r["ticker"], "event_key": e["event_key"], **c})
+    payload = {
+        "run_id": run_id,
+        "as_of": str(as_of),
+        "window": [str(as_of - dt.timedelta(days=lookback)), str(as_of)],
+        "ledger": ledger,
+        "tickers": len(results),
+        "events": events,
+        "changes": changes,
+        "skipped": {"sec": sum((r.get("incremental") or {}).get("skipped_sec", 0) for r in results),
+                    "q4": sum((r.get("incremental") or {}).get("skipped_q4", 0) for r in results)},
+        "notes": [{"ticker": r["ticker"], "note": n} for r in results for n in r.get("notes", [])],
+        "per_ticker": [{"ticker": r["ticker"], "events": [e["event_key"] for e in r["events"]],
+                        "documents": r.get("documents", 0),
+                        "incremental": r.get("incremental", {}),
+                        "checkpoint": r.get("checkpoint", {}),
+                        "notes": r.get("notes", [])} for r in results],
+    }
+    return payload
+
+
+def digest_markdown(d: dict) -> str:
+    lines = [f"# Daily CA watch digest — {d['as_of']}",
+             "",
+             f"- run: `{d['run_id']}`",
+             f"- window: `{d['window'][0]} → {d['window'][1]}` (lookback)",
+             f"- tickers: {d['tickers']} · events: {len(d['events'])} · changes: {len(d['changes'])} · "
+             f"skipped seen docs (SEC/Q4): {d['skipped']['sec']}/{d['skipped']['q4']}",
+             f"- ledger: `{d['ledger']}`",
+             ""]
+    if d["events"]:
+        lines += ["## Events", "", "| Ticker | Event key | Family | Anchor | Fields | Changes | Sources |", "|---|---|---|---|---|---|---|"]
+        for e in d["events"]:
+            fields = ", ".join(f"{k}={v}" for k, v in (e.get("fields") or {}).items())
+            chs = ", ".join(f"{c['change_type']}:{c.get('field','')}" for c in e.get("changes") or []) or "—"
+            lines.append(f"| {e['ticker']} | {e['event_key']} | {e['family']} | {e['anchor']} | {fields[:160]} | {chs} | {','.join(e.get('sources') or [])} |")
+        lines.append("")
+    else:
+        lines += ["## Events", "", "No new events in this window.", ""]
+    notes = [n for n in d["notes"]]
+    if notes:
+        lines += ["## Notes / failures", ""] + [f"- {n['ticker']}: {n['note']}" for n in notes] + [""]
+    lines += ["## Per-ticker checkpoint", "", "| Ticker | Docs | New events | Skipped SEC/Q4 | As-of | Notes |", "|---|---|---|---|---|---|"]
+    for p in d["per_ticker"]:
+        inc = p.get("incremental") or {}
+        cp = p.get("checkpoint") or {}
+        lines.append(f"| {p['ticker']} | {p['documents']} | {len(p['events'])} | {inc.get('skipped_sec',0)}/{inc.get('skipped_q4',0)} | {cp.get('as_of','')} | {'; '.join(p.get('notes') or [])[:120]} |")
+    lines.append("")
+    return "\n".join(lines)
+
+
 def watch_ticker(ticker: str, cik: int | None, registry: dict, titles: dict, as_of: dt.date,
                  lookback: int, ledger_path: str, run_id: str, blob_dir: Path, cache: Path, q4_year: int,
                  args=None) -> dict:
     conn = L.connect(ledger_path)
     start = as_of - dt.timedelta(days=lookback)
     out = {"ticker": ticker, "as_of": str(as_of), "window": [str(start), str(as_of)],
-           "events": [], "notes": [], "documents": 0}
+           "events": [], "notes": [], "documents": 0,
+           "incremental": {"skipped_sec": 0, "skipped_q4": 0, "prev_as_of": ""}}
     items: list[dict] = []
     completion_docs: list[dict] = []
+    prev_row = conn.execute("SELECT value FROM checkpoints WHERE source='daily_watch' AND key=?", (ticker,)).fetchone()
+    old_ck = {}
+    if prev_row:
+        try:
+            old_ck = json.loads(prev_row["value"])
+        except ValueError:
+            old_ck = {}
+    full_scan = bool(getattr(args, "full_scan", False)) if args is not None else False
+    seen_sec = set() if full_scan else set(old_ck.get("sec_seen") or [])
+    seen_q4 = set() if full_scan else set(old_ck.get("q4_seen") or [])
+    out["incremental"]["prev_as_of"] = old_ck.get("as_of", "")
+    new_sec_urls: list[str] = []
+    new_q4_urls: list[str] = []
     # ---- SEC new event filings ----
     if cik:
         try:
@@ -294,6 +372,11 @@ def watch_ticker(ticker: str, cik: int | None, registry: dict, titles: dict, as_
             d = _date(doc.get("filed", ""))
             if not d or not (start <= d <= as_of):
                 continue
+            url = doc.get("url", "")
+            if url in seen_sec:
+                out["incremental"]["skipped_sec"] += 1
+                continue
+            new_sec_urls.append(url)
             out["documents"] += 1
             items_txt = doc.get("items") or ""
             if "2.01" in items_txt and not any(code in items_txt for code in ("1.01", "8.01", "2.02")):
@@ -323,6 +406,10 @@ def watch_ticker(ticker: str, cik: int | None, registry: dict, titles: dict, as_
                     rd = _date(rel.published)
                     if not rd or not (start <= rd <= as_of):
                         continue
+                    if rel.url in seen_q4:
+                        out["incremental"]["skipped_q4"] += 1
+                        continue
+                    new_q4_urls.append(rel.url)
                     out["documents"] += 1
                     try:
                         got = classify_release(rel, ticker, titles)
@@ -340,6 +427,12 @@ def watch_ticker(ticker: str, cik: int | None, registry: dict, titles: dict, as_
     for ev in group_candidates(items):
         existing = _existing_event(conn, ticker, ev["family"], ev["anchor"])
         event_key = existing or f"{ticker}|{ev['anchor']}"
+        if not existing:
+            row = conn.execute("SELECT event_key, family FROM events WHERE event_key=?", (event_key,)).fetchone()
+            if row and row["family"] != ev["family"]:
+                # Same ticker+date but a different CA family (e.g. board notice vs
+                # dividend): disambiguate instead of mutating the first event.
+                event_key = f"{ticker}|{ev['anchor']}|{ev['family']}"
         anchor = next((r["anchor_date"] for r in conn.execute("SELECT anchor_date FROM events WHERE event_key=?", (event_key,))),
                       ev["anchor"])
         docs = [c["doc"] for c in ev["candidates"]]
@@ -381,6 +474,15 @@ def watch_ticker(ticker: str, cik: int | None, registry: dict, titles: dict, as_
                 out["notes"].append(f"verify_error:{type(exc).__name__}")
         elif args is not None and getattr(args, "rules_only", False):
             model_used = "rules"
+        if family == "OTHER_CORPORATE_ACTION":
+            low_txt = " ".join((d.get("text") or "") for d in docs).lower()[:250000]
+            material = any(k in low_txt for k in (
+                "share repurchase", "buyback", "buy-back", "tender offer", "delisting",
+                "going private", "rights plan", "strategic review", "special dividend",
+                "spin-off", "spinoff", "separation", "reorganization", "recapitalization"))
+            if not material:
+                out["notes"].append(f"other_non_material_skipped:{event_key}")
+                continue
         rec = L.record_event(conn, run_id, event_key, ticker, family, anchor, "discovered",
                              fields, evidence, docs_by_url=docs_by_url, model_used=model_used,
                              aliases=[f"{ticker}:{family}"] if existing is None else None)
@@ -391,20 +493,21 @@ def watch_ticker(ticker: str, cik: int | None, registry: dict, titles: dict, as_
                               "verification": llm_detail})
     if completion_docs:
         process_completions(conn, ticker, completion_docs, titles, run_id, out, blob_dir)
-    # ---- checkpoint ----
-    ck = {"as_of": str(as_of), "window_start": str(start), "event_keys": [e["event_key"] for e in out["events"]]}
-    prev = conn.execute("SELECT value FROM checkpoints WHERE source='daily_watch' AND key=?", (ticker,)).fetchone()
-    if prev:
-        try:
-            old = json.loads(prev["value"])
-            ck["processed_events"] = sorted(set(old.get("processed_events", [])) | set(ck["event_keys"]))[-200:]
-        except ValueError:
-            pass
+    # ---- checkpoint (SEC/Q4 watermarks + processed event keys) ----
+    ck = {"as_of": str(as_of), "window_start": str(start),
+          "event_keys": [e["event_key"] for e in out["events"]],
+          "sec_seen": merge_seen(old_ck.get("sec_seen"), new_sec_urls),
+          "q4_seen": merge_seen(old_ck.get("q4_seen"), new_q4_urls),
+          "last_filed": max([d.get("filed", "") for d in completion_docs] + [i["date"] for i in items] + [old_ck.get("last_filed", "")] or [""]),
+          "last_release": max([i["date"] for i in items if i["source"] == "issuer_q4"] + [old_ck.get("last_release", "")] or [""]),
+          "processed_events": sorted(set(old_ck.get("processed_events", [])) | set(e["event_key"] for e in out["events"]))[-200:]}
     conn.execute("INSERT INTO checkpoints(source,key,value,updated_at) VALUES (?,?,?,?) "
                  "ON CONFLICT(source,key) DO UPDATE SET value=excluded.value, updated_at=excluded.updated_at",
                  ("daily_watch", ticker, json.dumps(ck, ensure_ascii=False), L.now_iso()))
     conn.commit()
     conn.close()
+    out["checkpoint"] = {"as_of": ck["as_of"], "sec_seen": len(ck["sec_seen"]), "q4_seen": len(ck["q4_seen"]),
+                         "last_filed": ck["last_filed"], "last_release": ck["last_release"]}
     return out
 
 
@@ -424,6 +527,9 @@ def main() -> None:
     ap.add_argument("--verify-model", default=R.VERIFY_MODEL_DEFAULT)
     ap.add_argument("--escalate-model", default=R.ESCALATE_MODEL_DEFAULT)
     ap.add_argument("--no-escalate", dest="escalate", action="store_false", default=True)
+    ap.add_argument("--full-scan", action="store_true", help="ignore checkpoint watermarks and rescan the whole window")
+    ap.add_argument("--digest-dir", default=str(ROOT / "data/daily_watch"), help="write <as-of>.md/.json digest here")
+    ap.add_argument("--no-digest", action="store_true")
     args = ap.parse_args()
     as_of = dt.date.fromisoformat(args.as_of)
     watch = json.loads(Path(args.watchlist).read_text())
@@ -453,9 +559,20 @@ def main() -> None:
     else:
         print(text, end="")
     discovered = sum(len(r["events"]) for r in results)
-    L.run_finish(conn, run_id, {"tickers": len(tickers), "events": discovered})
+    digest = build_digest(results, run_id, as_of, args.lookback_days, args.ledger)
+    if not args.no_digest:
+        ddir = Path(args.digest_dir)
+        ddir.mkdir(parents=True, exist_ok=True)
+        stem = f"{as_of}-{run_id}"
+        (ddir / f"{stem}.json").write_text(json.dumps(digest, ensure_ascii=False, indent=1) + "\n")
+        (ddir / f"{stem}.md").write_text(digest_markdown(digest))
+        (ddir / "latest.md").write_text(digest_markdown(digest))
+    L.run_finish(conn, run_id, {"tickers": len(tickers), "events": discovered,
+                                "skipped_sec": digest["skipped"]["sec"], "skipped_q4": digest["skipped"]["q4"]})
     conn.close()
-    print(f"tickers={len(tickers)} events={discovered} window=[{as_of - dt.timedelta(days=args.lookback_days)}, {as_of}]", file=sys.stderr)
+    print(f"tickers={len(tickers)} events={discovered} skipped_sec={digest['skipped']['sec']} "
+          f"skipped_q4={digest['skipped']['q4']} window=[{as_of - dt.timedelta(days=args.lookback_days)}, {as_of}]",
+          file=sys.stderr)
 
 
 if __name__ == "__main__":

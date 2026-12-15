@@ -66,3 +66,25 @@ class CompletionUpdateTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class IncrementalDigestTests(unittest.TestCase):
+    def test_merge_seen_bounded(self):
+        from tools.ca_daily_watch import merge_seen
+        self.assertEqual(merge_seen(["a", "b"], ["b", "c"]), ["a", "b", "c"])
+        self.assertEqual(merge_seen(["a", "b", "c"], ["d"], limit=2), ["c", "d"])
+
+    def test_digest_markdown_and_payload(self):
+        from tools.ca_daily_watch import build_digest, digest_markdown
+        import datetime as dt
+        results = [{"ticker": "AXP", "documents": 1, "notes": [], "events": [
+            {"event_key": "AXP|2026-12-03", "family": "CASH_DIVIDEND", "anchor": "2026-12-03",
+             "fields": {"amount_per_share": 0.95}, "sources": ["issuer_q4"], "changes": [{"change_type": "event.created"}]}],
+            "incremental": {"skipped_sec": 2, "skipped_q4": 1, "prev_as_of": "2026-09-29"},
+            "checkpoint": {"as_of": "2026-12-05", "sec_seen": 2, "q4_seen": 3}}]
+        d = build_digest(results, "watch-test", dt.date(2026, 12, 5), 7, "/tmp/l.sqlite")
+        self.assertEqual(len(d["events"]), 1)
+        self.assertEqual(d["skipped"], {"sec": 2, "q4": 1})
+        md = digest_markdown(d)
+        self.assertIn("AXP|2026-12-03", md)
+        self.assertIn("skipped seen docs (SEC/Q4): 2/1", md)
