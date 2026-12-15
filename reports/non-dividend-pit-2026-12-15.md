@@ -44,3 +44,16 @@
 - LLM 纠正了规则误判的 6 题：AZO（rule split→merger）、MMM（split→spin）、JNJ/WDC（merger→spin）、BURL/PLTR（merger→other）；AZO/WDC 触发 sol 仲裁。
 - 仍错 2 题：**AMZN–One Medical**（rule+mini 均判 STOCK_SPLIT，被 10-Q 的 20-for-1 叙述干扰）、**AVGO 拆股**（rule MERGER；mini 判 OTHER，未命中 10-for-1 条款）。→ 下一步：分类器摘录改为**关键词命中片段**（split/merger/separation 句附近），而非文档前 1500 字；AVGO 拆股/AMZN 并购预计可修。
 - 其他：AMD target/cash 证据来自公告后文件（late_evidence 标记）；JNJ parent 也有 late evidence；拆股/分拆 parent 大多 PIT pass；并购 target/cash 抽取仍偏弱（AMD/AZO/AMZN 0-1/2），与 early PIT 版一致，需加强 announce-time 文档选择。
+
+## 15:00 更新：地基 Phase 0 落地（GT 契约 + 证据账本）
+
+### 新增
+- `d2d/pit_contract.py` + `data/pit-contract.json` + `data/benchmark-freeze.json`：任务契约（ticker+公告日、无 family）、字段 phase（announced/confirmation）、dev 集冻结（61 GT 事件 + 哈希；之后新增事件为 holdout）。
+- `d2d/ledger.py` + `tools/ca_ledger.py`：append-only 证据账本（documents/observations/events/event_versions/changes/conflicts/runs/checkpoints）+ `state / as-of / changes / event` 查询；权威度优先级与冲突保留、as-of 知识时间回溯、幂等去重。
+- PIT runner `--ledger`：归档窗口文档（内容寻址 blob）、写观察/版本/变更/批次；GT 契约常量统一到 `pit_contract`。
+- 单测：`tests/test_ledger.py`（版本/as-of/低权威不覆盖/幂等/变更日志）、`tests/test_pit_contract.py`。
+
+### 首次账本跑（19 题，2026-12-15T06:48Z）
+- ledger：documents **209**、observations **66**、events **19**、event_versions **19**、changes **19**（event.created）、runs 1；无冲突（首次运行）。
+- 结果：family_ok **16/19**、full **6/19**、pit **9/17**（na=2）；avg ~30s；成本 $0.151。
+- 波动说明：与上一版（17/19、7/19、10/17）有 1 题抖动（AMD 本次抽到 Xilinx/$265M 旧交易；family 16 vs 17）；LLM 分类/抽取仍需关键词片段+公告时文档选择收敛，且需要 holdout 验证。

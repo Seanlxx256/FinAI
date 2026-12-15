@@ -35,6 +35,8 @@ import tools.run_other_ca as base  # noqa: E402
 import tools.run_ca_agent as R  # noqa: E402
 from d2d.sources import ca_extract  # noqa: E402
 from d2d.ai import task_profiles  # noqa: E402
+from d2d import pit_contract as pc  # noqa: E402
+from d2d import ledger as L  # noqa: E402
 
 OVERLAY_PATH = ROOT / "data/gt-announcement-overlay.json"
 FAMILIES = ("STOCK_SPLIT", "MERGER", "SPIN_OFF", "OTHER_CORPORATE_ACTION")
@@ -49,23 +51,12 @@ ITEM_HINTS = {
     "8.01": {"STOCK_SPLIT": 1, "MERGER": 0, "SPIN_OFF": 0},  # other events
 }
 
-# PIT GT contract: GT fields NOT knowable at announcement (later confirmations).
-PIT_FUTURE_FIELDS = {
-    "STOCK_SPLIT": set(),
-    "MERGER": {"completion_date"},
-    "SPIN_OFF": {"child_ticker", "completion_date"},
-    "OTHER_CORPORATE_ACTION": set(),
-}
+# PIT GT contract: GT fields NOT knowable at announcement (see d2d/pit_contract.py).
+PIT_FUTURE_FIELDS = pc.PIT_FUTURE_FIELDS
 
 
 def task_anchor(ev: dict, overlay: dict):
-    anchor, key, leaked = base.benchmark_anchor(ev)
-    if not leaked and anchor:
-        return anchor, key, "gt_announcement"
-    entry = overlay.get(ev["id"]) or {}
-    if entry.get("announcement_date"):
-        return entry["announcement_date"], "announcement_date", "overlay"
-    return None, None, "missing"
+    return pc.task_anchor(ev, overlay)
 
 
 def _item_hints(docs: list[dict]) -> dict:
@@ -356,6 +347,21 @@ def process(ev: dict, cmap: dict, titles: dict, overlay: dict, args) -> dict | N
     stats = base.get_stats()
     evidence = R._build_evidence(got, docs, llm_quotes, rule_keys)
     score = evaluate_pit(ev, got, family, anchor, args.forward_days, evidence)
+    model_used = "+".join(models_used) if models_used else "rules-only"
+    ledger_info = None
+    if getattr(args, "ledger", ""):
+        conn = L.connect(args.ledger)
+        try:
+            blob_dir = Path(args.ledger_blobs) if getattr(args, "ledger_blobs", "") else Path(args.ledger).parent / "blobs"
+            docs_by_url = L.save_documents(conn, blob_dir, docs)
+            event_key = f"{ticker}|{anchor}"
+            rec = L.record_event(conn, args.run_id, event_key, ticker, family, anchor, anchor_source,
+                                 got, evidence, docs_by_url=docs_by_url, model_used=model_used,
+                                 gt_event_id=ev["id"], aliases=[ev["id"]])
+            ledger_info = {"event_key": event_key, "version": rec["version"],
+                           "changes": rec["changes"], "conflicts": rec["conflicts"]}
+        finally:
+            conn.close()
     return {
         "event": ev["id"], "ticker": ticker,
         "family_gt": ev["family"], "family_detected": family,
@@ -383,6 +389,7 @@ def process(ev: dict, cmap: dict, titles: dict, overlay: dict, args) -> dict | N
                     "cost_usd": round(sum(u["cost_usd"] for u in models_usage), 6),
                     "model_used": "+".join(models_used) if models_used else "rules-only"},
         "score": score,
+        "ledger": ledger_info,
     }
 
 
@@ -400,6 +407,9 @@ def main() -> None:
     ap.add_argument("--max-docs", type=int, default=8)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--out", default="")
+    ap.add_argument("--ledger", default="", help="SQLite ledger path; archives documents and records observations/versions/changes")
+    ap.add_argument("--ledger-blobs", default="")
+    ap.add_argument("--run-id", default=time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()))
     args = ap.parse_args()
     events = [e for e in base.load_events(ROOT / "data/ground-truth.sqlite") if e["family"] != "CASH_DIVIDEND"]
     if args.only:
@@ -407,6 +417,10 @@ def main() -> None:
     overlay = json.loads(OVERLAY_PATH.read_text()) if OVERLAY_PATH.exists() else {}
     cmap = base.cik_map()
     titles = base.title_map()
+    if args.ledger:
+        _conn = L.connect(args.ledger)
+        L.run_start(_conn, args.run_id, args=vars(args), pipeline_version=pc.CONTRACT_VERSION)
+        _conn.close()
     results: list = [None] * len(events)
     with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
         futs = {pool.submit(process, ev, cmap, titles, overlay, args): i for i, ev in enumerate(events)}
@@ -426,6 +440,12 @@ def main() -> None:
     print(f"events={len(ran)} skipped={len(rows) - len(ran)} | family_ok={fam_ok}/{len(ran)} "
           f"| full_pass={full}/{len(ran)} | pit_pass={pit}/{len(pit_ran)} (na={len(ran) - len(pit_ran)})",
           file=sys.stderr)
+    if args.ledger:
+        _conn = L.connect(args.ledger)
+        L.run_finish(_conn, args.run_id, {"events": len(ran), "skipped": len(rows) - len(ran),
+                                          "family_ok": fam_ok, "full_pass": full, "pit_pass": pit,
+                                          "cost_usd": round(sum(r["metrics"]["cost_usd"] for r in ran), 6)})
+        _conn.close()
 
 
 if __name__ == "__main__":
