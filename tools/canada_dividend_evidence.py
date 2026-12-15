@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import csv
 import datetime as dt
+import html
 import json
 import re
 import sys
@@ -23,6 +24,8 @@ from tools.canada_ir_probe import tmx_quote  # noqa: E402
 from d2d.sources.q4 import dividend_fields, strip_html  # noqa: E402
 
 TICKERS = "RY TD ENB CNR CP BCE T SU CNQ BMO BNS CM MFC TRP CVE PPL FTS EMA WCN ATD".split()
+# TSX tickers whose US SEC ticker differs: CNR (TSX) = CNI (US); T (Telus) = TU (US, not AT&T T).
+SEC_TICKER_OVERRIDE = {"CNR": "CNI", "T": "TU", "PPL": "PBA"}
 MONTHS = {m[:3].lower(): i for i, m in enumerate(
     "January February March April May June July August September October November December".split(), 1)}
 MONTH_RX = (r"(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?"
@@ -33,12 +36,14 @@ REC_RX = re.compile(r"(?:shareholders|holders)\s+of\s+record\b[^.;]{0,80}?(" + M
 AMT_RX = re.compile(
     r"\$\s?(\d+(?:\.\d+)?)\s*\)?\s*(?:per\s+(?:(?:fully\s+paid|paid-up|common|ordinary|class\s+[a-z])\s+)*share|"
     r"per\s+(?:common\s+|ordinary\s+)?share|a\s+share)", re.I)
+DOLLAR_RX = re.compile(r"(?:C\$|\$)\s?(\d+(?:\.\d+)?)")
 EX_RX = re.compile(r"(?:ex[- ]dividend\s+date|ex[- ]date)(?:\s+is|\s+of|:)?\s*(" + MONTH_RX + r"\s+\d{1,2},?\s+20\d\d)", re.I)
 
 
 def norm_text(t: str) -> str:
-    t = strip_html(t or "")
-    t = t.replace("&#8217;", "'").replace("&#8211;", "-").replace("&#149;", " * ").replace("&ndash;", "-")
+    t = html.unescape(t or "")
+    t = strip_html(t)
+    t = t.replace("\xa0", " ").replace("&#149;", " * ")
     return re.sub(r"\s+", " ", t)
 
 
@@ -73,10 +78,21 @@ def parse_dividend(text: str, tmx: dict) -> dict | None:
     except (TypeError, ValueError):
         pass
     tmx_pay = (tmx.get("dividendPayDate") or "")[:10]
+    amount_hits = [(m.group(1), m.start(), m.end()) for m in AMT_RX.finditer(txt)]
+    # Fallback: "cash dividend on its common shares of C$0.625 (sixty-two ...)" has no
+    # 'per share' adjacent to the amount; accept a dollar amount near the word dividend.
+    seen_amt = {h[1] for h in amount_hits}
+    for m in DOLLAR_RX.finditer(txt):
+        if any(abs(m.start() - p) < 4 for p in seen_amt):
+            continue
+        ctx = txt[max(0, m.start() - 140):m.end() + 140].lower()
+        if "dividend" in ctx:
+            amount_hits.append((m.group(1), m.start(), m.end()))
+            seen_amt.add(m.start())
     candidates = []
-    for m in AMT_RX.finditer(txt):
+    for raw_amt, m_start, m_end in amount_hits:
         try:
-            amt = float(m.group(1))
+            amt = float(raw_amt)
         except ValueError:
             continue
         if tmx_amt is not None:
@@ -85,8 +101,8 @@ def parse_dividend(text: str, tmx: dict) -> dict | None:
             ok = True
         if not ok:
             continue
-        start = max(0, m.start() - 800)
-        win = txt[start:m.end() + 2200]
+        start = max(0, m_start - 800)
+        win = txt[start:m_end + 2200]
         low_win = win.lower()
         if any(w in low_win for w in ("preferred share", "preference share", "series a", "series b", "series c", "series d", "series e", "series f", "series g", "series h", "series i", "series j", "series k", "series l", "series m", "series n", "series o", "series p", "series q", "series r", "series s", "series t", "series u", "series v", "series w", "series x", "series y", "series z")) and "common share" not in low_win and "common dividend" not in low_win and "common share dividend" not in low_win:
             continue
@@ -132,7 +148,7 @@ def parse_dividend(text: str, tmx: dict) -> dict | None:
         ex_i = dates_iso(EX_RX.search(win).group(1)) if EX_RX.search(win) else None
         candidates.append({"amount": amt, "annualized": bool(tmx_amt is not None and abs(amt / 4 - tmx_amt) < 0.01),
                            "pay": pay_i, "record": rec_i, "ex": ex_i,
-                           "sentence": re.sub(r"\s+", " ", txt[max(0, m.start() - 180):m.end() + 380])[:520]})
+                           "sentence": re.sub(r"\s+", " ", txt[max(0, m_start - 180):m_end + 380])[:520]})
     if not candidates:
         return None
     if tmx_pay:
@@ -235,7 +251,7 @@ def main() -> None:
     out_rows = []
     for t in tickers:
         tmx = tmx_quote(t) or {}
-        cik = cmap.get(t)
+        cik = cmap.get(SEC_TICKER_OVERRIDE.get(t, t))
         row = {"ticker": t, "as_of": today.isoformat(), "cik": cik,
                "tmx": {"amount": tmx.get("dividendAmount"), "ex_date": (tmx.get("exDividendDate") or "")[:10],
                        "pay_date": (tmx.get("dividendPayDate") or "")[:10], "website": tmx.get("website")},

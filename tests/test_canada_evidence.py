@@ -42,3 +42,21 @@ class CanadaAmountWordingTests(unittest.TestCase):
         got = parse_dividend(txt, {"dividendAmount": "1.16", "dividendPayDate": "2027-01-31"})
         self.assertTrue(got)
         self.assertEqual((got["amount"], got["record"], got["pay"]), (1.16, "2027-01-08", "2027-01-31"))
+
+
+class CanadaTickerAndEntityTests(unittest.TestCase):
+    def test_tsx_us_ticker_overrides(self):
+        from tools.canada_dividend_evidence import SEC_TICKER_OVERRIDE
+        self.assertEqual(SEC_TICKER_OVERRIDE.get("CNR"), "CNI")   # Canadian National Railway
+        self.assertEqual(SEC_TICKER_OVERRIDE.get("T"), "TU")      # Telus (not AT&T)
+        self.assertEqual(SEC_TICKER_OVERRIDE.get("PPL"), "PBA")   # Pembina (not PPL Corp)
+
+    def test_numeric_entity_dates_and_cdollar_amount(self):
+        from tools.canada_dividend_evidence import parse_dividend
+        txt = ("CALGARY, ALBERTA – NOVEMBER 5, 2026 – Canadian Natural Resources Limited announces that its Board of "
+               "Directors has declared a quarterly cash dividend on its common shares of C$0.625 (sixty-two and one half "
+               "cents). The dividend will be payable on January 5,&#160;2027 to shareholders of record at the close of "
+               "business on December 15, 2026.")
+        got = parse_dividend(txt, {"dividendAmount": "0.625", "dividendPayDate": "2027-01-05"})
+        self.assertTrue(got)
+        self.assertEqual((got["amount"], got["record"], got["pay"]), (0.625, "2026-12-15", "2027-01-05"))
