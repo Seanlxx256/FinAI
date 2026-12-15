@@ -157,6 +157,25 @@ def discover_domains(text: str, name: str) -> list[dict]:
     return scored[:6]
 
 
+def name_domain_candidates(name: str, ticker: str) -> list[str]:
+    """Fallback domains guessed from company-name tokens and ticker (must be
+    content-verified before use)."""
+    toks = company_tokens(name)
+    out = []
+    for n in (2, 1):
+        if len(toks) >= n:
+            out.append("".join(toks[:n]) + ".com")
+    if toks:
+        out.append(toks[0] + ".com")
+    if ticker and ticker.isalpha():
+        out.append(ticker.lower() + ".com")
+    seen, res = set(), []
+    for d in out:
+        if d not in seen:
+            seen.add(d); res.append(d)
+    return res
+
+
 def extract_ir_links(html: str, base_host: str, limit: int = 12) -> list[dict]:
     links = []
     for m in re.finditer(r'<a\b[^>]*href=["\']([^"\']+)["\'][^>]*>(.*?)</a>', html or "", re.I | re.S):
@@ -242,7 +261,8 @@ def discover_ticker(ticker: str, cik: int, name: str, cache: Path, end_year: int
     sec = Fetcher(cache, rec, allowed_hosts={"www.sec.gov", "data.sec.gov"}, timeout=10, content_parse=True)
     result = {"ticker": ticker, "cik": cik, "company_name": name, "homepage": "", "ir_home": "",
               "platform": "unknown", "q4_feed": None, "sources": [], "attempts": [], "errors": [],
-              "status": "failed", "derived_from": []}
+              "robots_blocked": [], "status": "failed", "derived_from": [],
+              "schema_version": "ir-registry-v2", "builder": "tools/build_issuer_registry.py"}
 
     def note(step, url, ok, detail=""):
         result["sources"].append({"step": step, "url": url, "ok": bool(ok), "detail": str(detail)[:240],
@@ -295,6 +315,8 @@ def discover_ticker(ticker: str, cik: int, name: str, cache: Path, end_year: int
                 links = [m.group(1) for m in re.finditer(r'href=["\'](https?://[^"\']+)["\']', pdoc.text, re.I)]
                 sites = [u for u in links if urlsplit(u).netloc and urlsplit(u).netloc.replace("www.", "") not in EXCLUDE_HOSTS
                          and not any(x in urlsplit(u).netloc for x in ("nasdaq.com", "nyse.com", "sec.gov"))]
+                ntoks = company_tokens(name)
+                sites.sort(key=lambda u: (0 if any(t in u.lower() for t in ntoks) else 1, len(u)))
                 if sites:
                     u = sites[0]
                     declared = [{"url": u, "host": urlsplit(u).netloc.lower().replace("www.", ""),
@@ -309,24 +331,42 @@ def discover_ticker(ticker: str, cik: int, name: str, cache: Path, end_year: int
         return result
 
     domains = [d["host"] for d in declared]
+    name_guesses = name_domain_candidates(name, ticker)
+    declared_roots = {_root_domain(d) for d in domains}
+    guess_roots = {g for g in name_guesses if g not in declared_roots}
     root_domains = list(dict.fromkeys(_root_domain(d) for d in domains))
     candidates = host_candidates(domains, ticker)
+    # Add name-guess hosts right after declared/ticker candidates (content-verified below).
+    for g in name_guesses:
+        for h in (f"investor.{g}", f"ir.{g}", f"news.{g}", f"www.{g}", g):
+            if h not in candidates:
+                candidates.append(h)
     best_ir, best_score, best_host = "", -1, ""
     home_candidates, platform, q4_info = [], "other", None
     probed, q4_probes = [], 0
     ir_host_rx = re.compile(r"^(?:investor|investors|ir|news|newsroom|pressroom|press|media)\.", re.I)
-    for host in candidates[:N_VARIANTS]:
-        fetcher = Fetcher(cache, rec, allowed_hosts={host}, timeout=8, content_parse=True)
+    name_tokens = company_tokens(name)
+    for host in candidates[:N_VARIANTS + 6]:
+        fetcher = Fetcher(cache, rec, allowed_hosts={host}, timeout=6, content_parse=True, network_retries=1)
         try:
             doc = fetcher.fetch(f"https://{host}/", source_type=SourceType.ISSUER, step="ir_host_probe")
         except Exception as exc:
             probed.append({"host": host, "ok": False, "note": str(exc)[:120]}); continue
         ok = bool(getattr(doc, "ok", False))
+        err_note = (getattr(doc, "error", "") or "")
+        if "robots" in err_note.lower():
+            result["robots_blocked"].append({"host": host, "note": err_note[:160]})
         probed.append({"host": host, "ok": ok, "status": getattr(doc, "http_status", None),
-                       "note": (getattr(doc, "error", "") or "")[:120]})
+                       "note": err_note[:120]})
         if not ok:
             continue
         html = doc.text or ""
+        low_html = html.lower()
+        # Guess-derived hosts must prove identity on the page (company token or ticker).
+        is_guess = _root_domain(host) in guess_roots
+        if is_guess and not (any(tok in low_html for tok in name_tokens) or ticker.lower() in low_html):
+            probed[-1]["note"] = (probed[-1].get("note", "") + "; name_guess_content_mismatch")[:160]
+            continue
         base = f"https://{host}/"
         home_candidates.append(host)
         if ir_host_rx.match(host) and not best_ir:
@@ -359,7 +399,14 @@ def discover_ticker(ticker: str, cik: int, name: str, cache: Path, end_year: int
     result["platform"] = platform
     result["q4_feed"] = q4_info
     result["host_attempts"] = probed
+    result["checked_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    if q4_info:
+        result["derived_from"].append("q4_feed_probe")
+    if "name_guess" not in result["derived_from"] and any(_root_domain(h) in guess_roots for h in home_candidates):
+        result["derived_from"].append("name_guess")
     result["status"] = "verified" if (q4_info or best_ir != homepage) else "partial"
+    if result["robots_blocked"]:
+        result["errors"].append(f"robots_blocked_hosts={len(result['robots_blocked'])}")
     return result
 
 

@@ -36,3 +36,13 @@ class IssuerRegistryHelperTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class NameGuessTests(unittest.TestCase):
+    def test_name_and_ticker_domains(self):
+        from tools.build_issuer_registry import name_domain_candidates
+        got = name_domain_candidates("Western Digital Corp", "WDC")
+        self.assertIn("westerndigital.com", got)
+        self.assertIn("westerndigital.com", got)  # first-2-token guess
+        self.assertIn("wdc.com", got)
+        got2 = name_domain_candidates("AbbVie Inc", "ABBV")
+        self.assertIn("abbvie.com", got2)
