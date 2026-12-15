@@ -86,3 +86,9 @@
 - `/tmp/full40_auto`：**36 PASS / 4 FAIL**，失败仍为预期 DOV / LOW-2026-08-28 / MAR / MCD；自动 IR registry 无准确率回退（ABBV 修复后两笔 PASS；BMY/DIS 自动入口 PASS；AVGO retry 后 PASS）。
 - 指标：avg 173.3s、calls 4.38/题（总 175）、tokens 156,373、成本 $0.42、pass 36/40；已重建 webapp（默认读 `/tmp/full40_auto`）。
 - 详见 `reports/full40-auto-2026-12-15.md`、`reports/full40-auto-results.json`。
+
+## R8（2026-12-16 03:25）：IR registry 复验 + 官方 lead 恢复 WFC/USB
+- 新增 `tools/revalidate_ir_registry.py` + `data/registries/ir_leads.json` + `ir_health.json`：46 家全部复验并写 `last_verified_at`；健康 ok 32 / robots_blocked 12 / http_error 1 / unreachable 1。
+- 通过 web_search 官方 lead（导航线索）→ robots+身份内容校验 → Q4 feed 复核：**WFC → newsroom.wf.com（Q4, 65 releases）**、**USB → ir.usbank.com（Q4, 87 releases）** 恢复为 `lead_verified`；清单 10→8。
+- 剩余 8 家均为 robots_blocked/403（MCD/AZO/MS/DOV/MAR/BURL/WDC/TSLA），保持手工 fallback；不绕过。
+- 报告：`reports/ir-revalidation-2026-12-16.md`；测试：`tests/test_ir_revalidation.py`。
