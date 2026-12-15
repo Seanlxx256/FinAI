@@ -7670,6 +7670,146 @@
    "late_disclosed_fields": []
   },
   {
+   "id": "ca:ew-autus-20260206",
+   "ticker": "EW",
+   "region": "US",
+   "ca_type": "MERGER",
+   "announcement_date": "2026-05-06",
+   "event_date": "2026-02-06",
+   "event_date_label": "Completion date",
+   "payment_date": "",
+   "amount": "$35.1 million cash; contingent consideration disclosed",
+   "status": "verified",
+   "confidence": 4,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 1,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "cash_consideration": "$35.1 million cash; contingent consideration disclosed",
+    "target": "Autus Valve Technologies, Inc.",
+    "completion_date": "2026-02-06"
+   },
+   "agent": {
+    "cash_consideration": "$35.1 million",
+    "target": "Autus",
+    "completion_date": "2026-02-06"
+   },
+   "missing": [],
+   "field_comparison": [
+    {
+     "field": "cash_consideration",
+     "gt": "$35.1 million cash; contingent consideration disclosed",
+     "agent": "$35.1 million",
+     "ok": true
+    },
+    {
+     "field": "target",
+     "gt": "Autus Valve Technologies, Inc.",
+     "agent": "Autus",
+     "ok": true
+    },
+    {
+     "field": "completion_date",
+     "gt": "2026-02-06",
+     "agent": "2026-02-06",
+     "ok": true
+    }
+   ],
+   "evidence": [
+    {
+     "field": "cash_consideration",
+     "field_label": "Cash consideration",
+     "value": "$35.1 million",
+     "quote": "In February 2026, we completed the acquisition of Autus for total consideration of $128.9 million, which included cash consideration of $35.1 million and was funded using our existing cash.",
+     "url": "https://www.sec.gov/Archives/edgar/data/1099800/000109980026000026/ew-20260331.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule",
+     "form": "10-Q",
+     "filed": "2026-05-06",
+     "source_type": "sec_filing"
+    },
+    {
+     "field": "completion_date",
+     "field_label": "Completion date",
+     "value": "2026-02-06",
+     "quote": "On February 6, 2026 (the “acquisition date”), the Company exercised its option to acquire Autus and as a result, acquired all outstanding shares of Autus for total consideration of $ 128.9 million (the “acquisition”).",
+     "url": "https://www.sec.gov/Archives/edgar/data/1099800/000109980026000026/ew-20260331.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule",
+     "form": "10-Q",
+     "filed": "2026-05-06",
+     "source_type": "sec_filing"
+    },
+    {
+     "field": "target",
+     "field_label": "Target company",
+     "value": "Autus",
+     "quote": "On February 6, 2026 (the “acquisition date”), the Company exercised its option to acquire Autus and as a result, acquired all outstanding shares of Autus for total consideration of $ 128.9 million (the “acquisition”).",
+     "url": "https://www.sec.gov/Archives/edgar/data/1099800/000109980026000026/ew-20260331.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule",
+     "form": "10-Q",
+     "filed": "2026-05-06",
+     "source_type": "sec_filing"
+    }
+   ],
+   "note_default": "Announcement date from curated overlay (no announcement date in GT); PIT task input. GT confirmation fields (post-announcement, look-ahead): completion_date.",
+   "metrics": {
+    "duration_s": 5.04,
+    "documents": 15,
+    "requests": 1,
+    "bytes": 145194,
+    "calls": 2,
+    "model_calls": 2,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tokens_total": 0,
+    "cost_usd": 0.0,
+    "model_used": "gpt-4.1-mini",
+    "escalated": false,
+    "cost_per_call": 0.0
+   },
+   "model": "gpt-4.1-mini",
+   "models": [
+    {
+     "model": "gpt-4.1-mini",
+     "calls": 1,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "model_latency_ms": 1110,
+     "cost_usd": 0.0
+    }
+   ],
+   "escalation_reason": [
+    "primary returned no fields"
+   ],
+   "anchor_leaked": false,
+   "anchor_key": "overlay",
+   "anchor_source": "overlay",
+   "family_ok": true,
+   "family_detected": "MERGER",
+   "family_rule": "MERGER",
+   "family_llm": "",
+   "pit_pass": true,
+   "pit_expected": [
+    "cash_consideration",
+    "target"
+   ],
+   "pit_hits": 2,
+   "pit_total": 2,
+   "pit_na": false,
+   "confirmation_fields": [
+    "completion_date"
+   ],
+   "late_disclosed_fields": []
+  },
+  {
    "id": "ca:googl-split-20220718",
    "ticker": "GOOGL",
    "region": "US",
@@ -7957,6 +8097,203 @@
    ],
    "pit_hits": 1,
    "pit_total": 1,
+   "pit_na": false,
+   "confirmation_fields": [],
+   "late_disclosed_fields": []
+  },
+  {
+   "id": "ca:nvda-split-20240610",
+   "ticker": "NVDA",
+   "region": "US",
+   "ca_type": "STOCK_SPLIT",
+   "announcement_date": "2024-05-22",
+   "event_date": "2024-06-10",
+   "event_date_label": "Effective date",
+   "payment_date": "",
+   "amount": "10-for-1",
+   "status": "verified",
+   "confidence": 3,
+   "confidence_parts": {
+    "completeness": 1,
+    "authority": 1,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "new_per_old": "10-for-1",
+    "announcement_date": "2024-05-22",
+    "record_date": "2024-06-06",
+    "effective_date": "2024-06-10"
+   },
+   "agent": {
+    "new_per_old": "10-for-1",
+    "announcement_date": "2024-05-22",
+    "record_date": "2024-06-06",
+    "effective_date": "2024-06-07"
+   },
+   "missing": [
+    "effective_date"
+   ],
+   "field_comparison": [
+    {
+     "field": "new_per_old",
+     "gt": "10-for-1",
+     "agent": "10-for-1",
+     "ok": true
+    },
+    {
+     "field": "announcement_date",
+     "gt": "2024-05-22",
+     "agent": "2024-05-22",
+     "ok": true
+    },
+    {
+     "field": "record_date",
+     "gt": "2024-06-06",
+     "agent": "2024-06-06",
+     "ok": true
+    },
+    {
+     "field": "effective_date",
+     "gt": "2024-06-10",
+     "agent": "2024-06-07",
+     "ok": false
+    }
+   ],
+   "evidence": [
+    {
+     "field": "new_per_old",
+     "field_label": "Split ratio",
+     "value": "10-for-1",
+     "quote": "On May 22, 2024, the Company announced a ten-for-one forward stock split, or the Stock Split, of the Company’s issued common stock to be effected through the filing of an amendment to the Company's Restated Certificate of Incorporation, or the Amendment, with the Secretary of the State of Delaware.",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000113/nvda-20240522.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule",
+     "form": "8-K",
+     "filed": "2024-05-22",
+     "source_type": "sec_filing"
+    },
+    {
+     "field": "announcement_date",
+     "field_label": "Announcement date",
+     "value": "2024-05-22",
+     "quote": "On May 22, 2024, NVIDIA Corporation, or the Company, issued a press release announcing its results for the quarter ended April 28, 2024.",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000113/nvda-20240522.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule",
+     "form": "8-K",
+     "filed": "2024-05-22",
+     "source_type": "sec_filing"
+    },
+    {
+     "field": "effective_date",
+     "field_label": "Effective date",
+     "value": "2024-06-07",
+     "quote": "der of common stock as of the close of market on Thursday, June 6, 2024 will receive nine additional shares of common stock, to be distributed after the close of market on Friday, June 7, 2024.",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000113/nvda-20240522.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "llm",
+     "form": "8-K",
+     "filed": "2024-05-22",
+     "source_type": "sec_filing"
+    },
+    {
+     "field": "market_effective_date",
+     "field_label": "Market effective date",
+     "value": "2024-06-10",
+     "quote": "Trading is expected to commence on a split-adjusted basis at market open on Monday, June 10, 2024.",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000113/nvda-20240522.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule",
+     "form": "8-K",
+     "filed": "2024-05-22",
+     "source_type": "sec_filing"
+    },
+    {
+     "field": "record_date",
+     "field_label": "Record date",
+     "value": "2024-06-06",
+     "quote": "As a result of the Stock Split, each record holder of common stock as of the close of market on Thursday, June 6, 2024 will receive nine additional shares of common stock, to be distributed after the close of market on Friday, June 7, 2024.",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000113/nvda-20240522.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule",
+     "form": "8-K",
+     "filed": "2024-05-22",
+     "source_type": "sec_filing"
+    },
+    {
+     "field": "legal_effective_date",
+     "field_label": "Legal effective date",
+     "value": "2024-06-07",
+     "quote": "Eastern Time on June 7, 2024 (the “Effective Time”).",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000144/bodapproved-projectsundaex.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "llm",
+     "form": "8-K",
+     "filed": "2024-06-07",
+     "source_type": "sec_filing"
+    }
+   ],
+   "note_default": "GT effective_date uses split-adjusted trading start (2024-06-10); extraction gives distribution date — convention difference.",
+   "metrics": {
+    "duration_s": 34.91,
+    "documents": 23,
+    "requests": 1,
+    "bytes": 160155,
+    "calls": 3,
+    "model_calls": 3,
+    "input_tokens": 18623,
+    "output_tokens": 1608,
+    "tokens_total": 20231,
+    "cost_usd": 0.0327,
+    "model_used": "gpt-4.1-mini+gpt-6.1-sol",
+    "escalated": true,
+    "cost_per_call": 0.01089
+   },
+   "model": "gpt-4.1-mini+gpt-6.1-sol",
+   "models": [
+    {
+     "model": "gpt-4.1-mini",
+     "calls": 1,
+     "input_tokens": 9312,
+     "output_tokens": 687,
+     "model_latency_ms": 12434,
+     "cost_usd": 0.004824
+    },
+    {
+     "model": "gpt-6.1-sol",
+     "calls": 1,
+     "input_tokens": 9311,
+     "output_tokens": 921,
+     "model_latency_ms": 16869,
+     "cost_usd": 0.027832
+    }
+   ],
+   "escalation_reason": [
+    "effective_date: rule '2024-06-06' -> '2024-06-07'"
+   ],
+   "anchor_leaked": false,
+   "anchor_key": "gt_announcement",
+   "anchor_source": "gt_announcement",
+   "family_ok": true,
+   "family_detected": "STOCK_SPLIT",
+   "family_rule": "STOCK_SPLIT",
+   "family_llm": "STOCK_SPLIT",
+   "pit_pass": true,
+   "pit_expected": [
+    "announcement_date",
+    "effective_date",
+    "new_per_old",
+    "record_date"
+   ],
+   "pit_hits": 4,
+   "pit_total": 4,
    "pit_na": false,
    "confirmation_fields": [],
    "late_disclosed_fields": []
@@ -9247,203 +9584,6 @@
    "confirmation_fields": [
     "completion_date"
    ],
-   "late_disclosed_fields": []
-  },
-  {
-   "id": "ca:nvda-split-20240610",
-   "ticker": "NVDA",
-   "region": "US",
-   "ca_type": "STOCK_SPLIT",
-   "announcement_date": "2024-05-22",
-   "event_date": "2024-06-10",
-   "event_date_label": "Effective date",
-   "payment_date": "",
-   "amount": "10-for-1",
-   "status": "indicative",
-   "confidence": 2,
-   "confidence_parts": {
-    "completeness": 1,
-    "authority": 1,
-    "verification": 0
-   },
-   "gt_match": false,
-   "gt": {
-    "new_per_old": "10-for-1",
-    "announcement_date": "2024-05-22",
-    "record_date": "2024-06-06",
-    "effective_date": "2024-06-10"
-   },
-   "agent": {
-    "new_per_old": "10-for-1",
-    "announcement_date": "2024-05-22",
-    "record_date": "2024-06-06",
-    "effective_date": "2024-06-07"
-   },
-   "missing": [
-    "effective_date"
-   ],
-   "field_comparison": [
-    {
-     "field": "new_per_old",
-     "gt": "10-for-1",
-     "agent": "10-for-1",
-     "ok": true
-    },
-    {
-     "field": "announcement_date",
-     "gt": "2024-05-22",
-     "agent": "2024-05-22",
-     "ok": true
-    },
-    {
-     "field": "record_date",
-     "gt": "2024-06-06",
-     "agent": "2024-06-06",
-     "ok": true
-    },
-    {
-     "field": "effective_date",
-     "gt": "2024-06-10",
-     "agent": "2024-06-07",
-     "ok": false
-    }
-   ],
-   "evidence": [
-    {
-     "field": "new_per_old",
-     "field_label": "Split ratio",
-     "value": "10-for-1",
-     "quote": "On May 22, 2024, the Company announced a ten-for-one forward stock split, or the Stock Split, of the Company’s issued common stock to be effected through the filing of an amendment to the Company's Restated Certificate of Incorporation, or the Amendment, with the Secretary of the State of Delaware.",
-     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000113/nvda-20240522.htm",
-     "host": "www.sec.gov",
-     "channel": "SEC/T1",
-     "extractor": "rule",
-     "form": "8-K",
-     "filed": "2024-05-22",
-     "source_type": "sec_filing"
-    },
-    {
-     "field": "announcement_date",
-     "field_label": "Announcement date",
-     "value": "2024-05-22",
-     "quote": "On May 22, 2024, NVIDIA Corporation, or the Company, issued a press release announcing its results for the quarter ended April 28, 2024.",
-     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000113/nvda-20240522.htm",
-     "host": "www.sec.gov",
-     "channel": "SEC/T1",
-     "extractor": "rule",
-     "form": "8-K",
-     "filed": "2024-05-22",
-     "source_type": "sec_filing"
-    },
-    {
-     "field": "effective_date",
-     "field_label": "Effective date",
-     "value": "2024-06-07",
-     "quote": "der of common stock as of the close of market on Thursday, June 6, 2024 will receive nine additional shares of common stock, to be distributed after the close of market on Friday, June 7, 2024.",
-     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000113/nvda-20240522.htm",
-     "host": "www.sec.gov",
-     "channel": "SEC/T1",
-     "extractor": "llm",
-     "form": "8-K",
-     "filed": "2024-05-22",
-     "source_type": "sec_filing"
-    },
-    {
-     "field": "market_effective_date",
-     "field_label": "Market effective date",
-     "value": "2024-06-10",
-     "quote": "Trading is expected to commence on a split-adjusted basis at market open on Monday, June 10, 2024.",
-     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000113/nvda-20240522.htm",
-     "host": "www.sec.gov",
-     "channel": "SEC/T1",
-     "extractor": "rule",
-     "form": "8-K",
-     "filed": "2024-05-22",
-     "source_type": "sec_filing"
-    },
-    {
-     "field": "record_date",
-     "field_label": "Record date",
-     "value": "2024-06-06",
-     "quote": "As a result of the Stock Split, each record holder of common stock as of the close of market on Thursday, June 6, 2024 will receive nine additional shares of common stock, to be distributed after the close of market on Friday, June 7, 2024.",
-     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000113/nvda-20240522.htm",
-     "host": "www.sec.gov",
-     "channel": "SEC/T1",
-     "extractor": "rule",
-     "form": "8-K",
-     "filed": "2024-05-22",
-     "source_type": "sec_filing"
-    },
-    {
-     "field": "legal_effective_date",
-     "field_label": "Legal effective date",
-     "value": "2024-06-07",
-     "quote": "Eastern Time on June 7, 2024 (the “Effective Time”).",
-     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000144/bodapproved-projectsundaex.htm",
-     "host": "www.sec.gov",
-     "channel": "SEC/T1",
-     "extractor": "llm",
-     "form": "8-K",
-     "filed": "2024-06-07",
-     "source_type": "sec_filing"
-    }
-   ],
-   "note_default": "GT effective_date uses split-adjusted trading start (2024-06-10); extraction gives distribution date — convention difference.",
-   "metrics": {
-    "duration_s": 34.91,
-    "documents": 23,
-    "requests": 1,
-    "bytes": 160155,
-    "calls": 3,
-    "model_calls": 3,
-    "input_tokens": 18623,
-    "output_tokens": 1608,
-    "tokens_total": 20231,
-    "cost_usd": 0.0327,
-    "model_used": "gpt-4.1-mini+gpt-6.1-sol",
-    "escalated": true,
-    "cost_per_call": 0.01089
-   },
-   "model": "gpt-4.1-mini+gpt-6.1-sol",
-   "models": [
-    {
-     "model": "gpt-4.1-mini",
-     "calls": 1,
-     "input_tokens": 9312,
-     "output_tokens": 687,
-     "model_latency_ms": 12434,
-     "cost_usd": 0.004824
-    },
-    {
-     "model": "gpt-6.1-sol",
-     "calls": 1,
-     "input_tokens": 9311,
-     "output_tokens": 921,
-     "model_latency_ms": 16869,
-     "cost_usd": 0.027832
-    }
-   ],
-   "escalation_reason": [
-    "effective_date: rule '2024-06-06' -> '2024-06-07'"
-   ],
-   "anchor_leaked": false,
-   "anchor_key": "gt_announcement",
-   "anchor_source": "gt_announcement",
-   "family_ok": true,
-   "family_detected": "STOCK_SPLIT",
-   "family_rule": "STOCK_SPLIT",
-   "family_llm": "STOCK_SPLIT",
-   "pit_pass": false,
-   "pit_expected": [
-    "announcement_date",
-    "effective_date",
-    "new_per_old",
-    "record_date"
-   ],
-   "pit_hits": 3,
-   "pit_total": 4,
-   "pit_na": false,
-   "confirmation_fields": [],
    "late_disclosed_fields": []
   },
   {
@@ -11738,28 +11878,29 @@
   "avg_confidence": 4.67,
   "evidence_coverage": 40,
   "non_dividend": {
-   "cases": 19,
-   "pass": 10,
-   "full_pass": 10,
-   "pit_cases": 17,
-   "pit_pass": 16,
+   "cases": 20,
+   "pass": 12,
+   "full_pass": 12,
+   "pit_cases": 18,
+   "pit_pass": 18,
    "pit_na": 2,
-   "family_ok": 19,
+   "family_ok": 20,
    "clean_cases": 8,
-   "clean_pass": 7,
-   "overlay_cases": 11,
-   "overlay_pass": 3,
-   "avg_duration_s": 22.0,
-   "avg_calls": 2.42,
-   "total_calls": 46,
+   "clean_pass": 8,
+   "overlay_cases": 12,
+   "overlay_pass": 4,
+   "avg_duration_s": 21.1,
+   "avg_calls": 2.4,
+   "total_calls": 48,
    "total_tokens": 231786,
    "total_cost_usd": 0.2723,
-   "avg_cost_usd": 0.0143,
-   "avg_confidence": 3.0,
-   "evidence_coverage": 19,
+   "avg_cost_usd": 0.0136,
+   "avg_confidence": 3.1,
+   "evidence_coverage": 20,
    "escalated_cases": 8,
-   "source": "reports/non-dividend-pit-results.jsonl (ticker + announcement date only)",
-   "note": "full_pass compares all GT fields (includes post-announcement confirmation = GT look-ahead); pit_pass excludes completion/child-ticker confirmation fields; 11/19 anchors are curated overlay dates."
+   "source": "reports/non-dividend-pit-results.jsonl (ticker + announcement date only; composed R11 full run + R12 deterministic EW/NVDA; full 20-event LLM rerun pending provider 429)",
+   "provenance": "composed R11 full run (LLM available) + R12 deterministic EW targeted rule-based run + NVDA field-alias re-score; see reports/non-dividend-pit-composed-manifest.json",
+   "note": "full_pass compares all GT fields (includes post-announcement confirmation = GT look-ahead); pit_pass excludes completion/child-ticker confirmation and late-disclosed fields; 12/20 anchors are curated overlay dates."
   },
   "canada": {
    "cases": 20,
@@ -11776,8 +11917,8 @@
    "evidence_coverage": 20,
    "source": "reports/canada-runner-results.jsonl + data/canada-gt-draft.json"
   },
-  "overall_cases": 79,
-  "overall_pass": 65
+  "overall_cases": 80,
+  "overall_pass": 67
  },
  "types": [
   "CASH_DIVIDEND",

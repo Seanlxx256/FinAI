@@ -671,7 +671,8 @@ def main() -> None:
         "avg_confidence": round(sum(r["confidence"] for r in non_div) / max(nd_cases, 1), 2),
         "evidence_coverage": sum(1 for r in non_div if r["evidence"]),
         "escalated_cases": sum(1 for r in non_div if r["metrics"].get("escalated")),
-        "source": "reports/non-dividend-pit-results.jsonl (ticker + announcement date only)",
+        "source": "reports/non-dividend-pit-results.jsonl (ticker + announcement date only; composed R11 full run + R12 deterministic EW/NVDA; full 20-event LLM rerun pending provider 429)",
+        "provenance": "composed R11 full run (LLM available) + R12 deterministic EW targeted rule-based run + NVDA field-alias re-score; see reports/non-dividend-pit-composed-manifest.json",
         "note": f"full_pass compares all GT fields (includes post-announcement confirmation = GT look-ahead); pit_pass excludes completion/child-ticker confirmation and late-disclosed fields; {len(nd_overlay)}/{nd_cases} anchors are curated overlay dates.",
     }
     ca_eval = [r for r in canada if r["status"] != "blocked"]
