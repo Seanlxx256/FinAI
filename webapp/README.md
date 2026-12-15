@@ -88,3 +88,10 @@ python3 webapp/server.py        # or copy webapp/ to nginx; SMTP env vars as abo
 - Local SMTP mode: `CA_WEBAPP_SMTP_FROM` (falls back to `CA_WEBAPP_SMTP_USER`)
 - Local fallback `.eml`: `no-reply@localhost`
 - Netlify/Resend: `RESEND_FROM`
+
+## Update 2026-12-15 — unified LLM non-dividend rows + specific-document evidence
+- `build_data.py` now builds non-dividend rows from `reports/non-dividend-llm-results-clean.jsonl` (unified runner: rule extraction + LLM only when the rule pass is incomplete) instead of the old rule-only CSV.
+- Summary carries `non_dividend` (20 cases, 17 pass, CLEAN 5/8) and `overall_*`; the hero shows 53/60 and KPI cards split dividend vs non-dividend time/calls/cost.
+- Evidence URLs now point to the specific source document (SEC `.../document.htm`, issuer press release) rather than the EDGAR filing directory, and include the quote extracted from that document. Q4 candidates resolve to the issuer press-release URL when available.
+- Dividend evidence is derived from `research.sqlite.occurrence` + snapshot metadata; non-dividend evidence comes from each runner result's `evidence` array (field → URL + quote).
+- Rebuild after any data change: `python3 webapp/build_data.py` (cache-bust hashes in `index.html` are refreshed automatically).

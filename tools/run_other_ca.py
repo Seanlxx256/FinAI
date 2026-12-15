@@ -28,6 +28,33 @@ WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven"
 
 STATS = {"requests": 0, "bytes": 0, "failures": 0, "cache_hits": 0}
 _STATS_LOCK = threading.Lock()
+_TL = threading.local()
+
+
+def reset_stats():
+    """Reset both the global counters and the current thread's counters."""
+    with _STATS_LOCK:
+        for key in STATS:
+            STATS[key] = 0
+    _TL.data = {"requests": 0, "bytes": 0, "failures": 0, "cache_hits": 0}
+
+
+def get_stats():
+    """Return request counters for the current thread (or global fallback)."""
+    data = getattr(_TL, "data", None)
+    if data is None:
+        return {key: STATS.get(key, 0) for key in ("requests", "bytes", "failures", "cache_hits")}
+    return dict(data)
+
+
+def _bump(**increments):
+    data = getattr(_TL, "data", None)
+    if data is None:
+        data = _TL.data = {"requests": 0, "bytes": 0, "failures": 0, "cache_hits": 0}
+    with _STATS_LOCK:
+        for key, value in increments.items():
+            STATS[key] = STATS.get(key, 0) + value
+            data[key] = data.get(key, 0) + value
 _RATE_LOCK = threading.Lock()
 _RATE_LAST = [0.0]
 _CACHE_DIR = _Path("/tmp/ca-sec-cache")
@@ -52,16 +79,13 @@ def fetch(url, timeout=60, tries=2, use_cache=True):
     cache = _cache_path(url) if use_cache and url.startswith("https://www.sec.gov/Archives/") else None
     if cache is not None and cache.exists():
         raw = cache.read_bytes()
-        with _STATS_LOCK:
-            STATS["cache_hits"] += 1
+        _bump(cache_hits=1)
         return raw
     for _ in range(tries):
         try:
             _throttle()
             raw = urlopen(Request(url, headers=UA), timeout=timeout, context=CTX).read()
-            with _STATS_LOCK:
-                STATS["requests"] += 1
-                STATS["bytes"] += len(raw)
+            _bump(requests=1, bytes=len(raw))
             if cache is not None and len(raw) <= 8_000_000:
                 try:
                     _CACHE_DIR.mkdir(exist_ok=True)
@@ -70,8 +94,7 @@ def fetch(url, timeout=60, tries=2, use_cache=True):
                     pass
             return raw
         except Exception:
-            with _STATS_LOCK:
-                STATS["failures"] += 1
+            _bump(failures=1)
             time.sleep(1.0)
     return b""
 

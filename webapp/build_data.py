@@ -16,9 +16,11 @@ import glob
 import json
 import re
 import sqlite3
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 OUT = Path(__file__).resolve().parent
 RUN = Path("/tmp/full40final")
 REGISTRY = json.loads((ROOT / "data/watchlists/jglo-us-46/ir.json").read_text())
@@ -42,9 +44,16 @@ CA_VALUES = {
 }
 FIELD_LABELS = {
     "amount_per_share": "Amount / share", "record_date": "Record date", "payment_date": "Payment date",
-    "new_per_old": "Split ratio", "effective_date": "Effective date", "completion_date": "Completion date",
+    "announcement_date": "Announcement date", "new_per_old": "Split ratio",
+    "effective_date": "Effective date", "completion_date": "Completion date",
     "legal_effective_date": "Legal effective date", "market_effective_date": "Market effective date",
+    "target": "Target company", "cash_consideration": "Cash consideration",
+    "parent_ticker": "Parent ticker", "child_ticker": "Child ticker", "description": "Description",
 }
+_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
+           "September", "October", "November", "December"]
+_PARSE_CACHE: dict = {}
+NON_DIV_RESULTS = ROOT / "reports/non-dividend-llm-results-clean.jsonl"
 
 
 def price_for(model_id: str) -> dict:
@@ -105,38 +114,152 @@ def _sec_index(ticker: str, accession: str) -> str:
 FIELD_ALIASES = {"distribution_amount": "amount_per_share", "pay_date": "payment_date"}
 
 
-def case_evidence(db: Path, ticker: str) -> list[dict]:
-    """Per-field evidence rows from the discovery candidates (URL per channel)."""
+def _sha(url: str) -> str:
+    return hashlib.sha256(url.encode()).hexdigest()
+
+
+def _case_occurrences(case: Path) -> list[dict]:
+    """document URL inventory for a case, from research.sqlite + snapshot metadata."""
     out, seen = [], set()
     try:
-        conn = sqlite3.connect(db)
+        conn = sqlite3.connect(case / "research.sqlite")
+        rows = list(conn.execute("SELECT DISTINCT digest, url, source_type, published FROM occurrence"))
+        conn.close()
+        for r in rows:
+            if r[1] and r[1] not in seen:
+                seen.add(r[1])
+                out.append({"digest": r[0], "url": r[1], "source_type": r[2], "published": r[3]})
+    except Exception:
+        pass
+    snap = case / "snapshots"
+    if snap.exists():
+        for meta in sorted(snap.glob("*/*.json")):
+            try:
+                data = json.loads(meta.read_text())
+            except Exception:
+                continue
+            url = data.get("url") or ""
+            if not url or url in seen:
+                continue
+            seen.add(url)
+            out.append({"digest": "", "url": url,
+                        "source_type": "REGULATOR" if "sec.gov" in url else "ISSUER", "published": ""})
+    return out
+
+
+def _parsed_text(case: Path, url: str) -> str:
+    key = (str(case), url)
+    if key in _PARSE_CACHE:
+        return _PARSE_CACHE[key]
+    text = ""
+    body = case / "snapshots" / _sha(url)[:2] / f"{_sha(url)}.body"
+    if body.exists():
+        try:
+            from d2d.content.parse import parse_document
+            text = parse_document(body.read_bytes(), url=url).get("text", "")
+        except Exception:
+            text = ""
+    _PARSE_CACHE[key] = text
+    return text
+
+
+def _needles(value) -> list[str]:
+    raw = str(value or "").strip()
+    out = [raw] if raw else []
+    m = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", raw)
+    if m:
+        year, month, day = m.groups()
+        name = _MONTHS[int(month) - 1]
+        out += [f"{name} {int(day)}, {year}", f"{name[:3]}. {int(day)}, {year}",
+                f"{name[:3]} {int(day)}, {year}"]
+    return [n for n in out if n]
+
+
+def _sentence_around(text: str, start_pos: int, end_pos: int, limit: int = 320) -> str:
+    start = max(text.rfind(". ", 0, start_pos), text.rfind("\n", 0, start_pos)) + 1
+    start = max(start, start_pos - 180)  # keep the matched value inside the quote
+    end = text.find(". ", end_pos)
+    if end == -1 or end - start > limit:
+        end = min(len(text), end_pos + 160)
+    else:
+        end += 1
+    return re.sub(r"\s+", " ", text[start:end]).strip()[:limit]
+
+
+def _quote_for(case: Path, url: str, value, span) -> str:
+    text = _parsed_text(case, url)
+    if not text:
+        return ""
+    needles = _needles(value)
+    if isinstance(span, list) and len(span) == 2:
+        a, z = span
+        if isinstance(a, int) and isinstance(z, int) and 0 <= a < z <= len(text):
+            snippet = text[a:z]
+            if not needles or any(n.lower() in snippet.lower() for n in needles):
+                return _sentence_around(text, a, z)
+    low = text.lower()
+    for needle in needles:
+        idx = low.find(needle.lower())
+        if idx >= 0:
+            return _sentence_around(text, idx, idx + len(needle))
+    return ""
+
+
+def case_evidence(case: Path, ticker: str) -> list[dict]:
+    """Per-field evidence rows with the SPECIFIC source document URL + quote."""
+    out, seen = [], set()
+    try:
+        conn = sqlite3.connect(case / "events.sqlite")
         rows = [r[0] for r in conn.execute("SELECT metadata FROM discovery_candidate")]
         conn.close()
     except Exception:
         return out
-    q4_url = _q4_feed(ticker)
+    occurrences = _case_occurrences(case)
     for raw in rows:
         try:
             cand = json.loads(raw)
         except Exception:
             continue
+        suggestions = cand.get("field_suggestions") or []
+        values = [str(sug.get("value", "")) for sug in suggestions if sug.get("field")]
         is_q4 = "ISSUER_Q4" in (cand.get("event_flags") or [])
-        url = q4_url if is_q4 else _sec_index(ticker, cand.get("accession", ""))
         channel = "Issuer IR/T3" if is_q4 else "SEC/T1"
-        for sug in cand.get("field_suggestions") or []:
+        if is_q4:
+            issuer_occs = [o for o in occurrences if o["source_type"] != "REGULATOR"]
+            occ = next((o for o in issuer_occs if o.get("published") == cand.get("publication_date")), None)
+            occ = occ or (issuer_occs[0] if issuer_occs else None)
+            url = occ["url"] if occ else _q4_feed(ticker)
+        else:
+            acc = (cand.get("accession") or "").replace("-", "")
+            matches = [o for o in occurrences if acc and acc in o["url"] and o["source_type"] == "REGULATOR"]
+            matches = [o for o in matches if not o["url"].endswith(("index.json", "index-headers.html", "index.html"))] or matches
+            # pick the matching document whose text contains the suggested value
+            url = ""
+            for occ in matches:
+                for value in values:
+                    if _quote_for(case, occ["url"], value, None):
+                        url = occ["url"]
+                        break
+                if url:
+                    break
+            if not url:
+                url = matches[0]["url"] if matches else _sec_index(ticker, cand.get("accession", ""))
+        for sug in suggestions:
             field = sug.get("field")
             if not field:
                 continue
             field = FIELD_ALIASES.get(field, field)
-            key = (field, url, str(sug.get("value")))
+            value = str(sug.get("value", ""))
+            quote = _quote_for(case, url, value, sug.get("span"))
+            key = (field, url, value)
             if key in seen:
                 continue
             seen.add(key)
             out.append({"field": field, "field_label": FIELD_LABELS.get(field, field),
-                        "value": str(sug.get("value", "")),
-                        "quote": (sug.get("quote") or "")[:280],
+                        "value": value, "quote": quote,
                         "url": url, "host": url.split("/")[2] if "//" in url else "",
-                        "channel": channel, "extractor": sug.get("extractor") or ""})
+                        "channel": channel, "extractor": sug.get("extractor") or "",
+                        "source_type": "press_release" if is_q4 else "sec_filing"})
     return out
 
 
@@ -201,7 +324,7 @@ def build_dividends() -> tuple[list[dict], dict]:
         if merged.get("pay_date") and not merged.get("payment_date"):
             merged["payment_date"] = merged["pay_date"]
         case = case_dir(ticker, ann)
-        evidence = case_evidence(case / "events.sqlite", ticker) if case else []
+        evidence = case_evidence(case, ticker) if case else []
         metrics = case_metrics(case / "model-budget.sqlite") if case else {}
         metrics["duration_s"] = duration_seconds(case)
         if metrics.get("calls"):
@@ -263,41 +386,106 @@ def build_dividends() -> tuple[list[dict], dict]:
 
 
 def build_non_dividends() -> list[dict]:
+    """Rows from the unified LLM runner (reports/non-dividend-llm-results-clean.jsonl).
+
+    Every row carries per-field evidence (specific SEC document URL + quote),
+    the field comparison against GT (normalised), and LLM/rule run metrics.
+    """
+    from tools import run_other_ca as ca_base
+    events = {e["id"]: e for e in ca_base.load_events(ROOT / "data/ground-truth.sqlite")
+              if e["family"] != "CASH_DIVIDEND"}
     rows = []
-    path = ROOT / "reports/other-ca-baseline.csv"
-    for r in csv.DictReader(path.open()):
-        detail = json.loads(r["detail"])
-        expected, agent, official = {}, {}, 0
-        for field, v in detail.items():
-            if v.get("gt") is not None:
-                expected[field] = v["gt"]
-            if v.get("agent") is not None:
-                agent[field] = v["agent"]
-        present = sum(1 for f in expected if agent.get(f) not in (None, ""))
-        total = len(expected)
-        checks_ok = r["result"] == "PASS"
-        score, parts = confidence(present, total, total if checks_ok else present, checks_ok)
+    if not NON_DIV_RESULTS.exists():
+        return rows
+    for line in NON_DIV_RESULTS.read_text().splitlines():
+        if not line.strip():
+            continue
+        item = json.loads(line)
+        eid = item.get("event")
+        ev = events.get(eid)
+        if not ev or "fields" not in item:
+            continue
+        family = ev["family"]
+        fields = item.get("fields") or {}
+        hits, total, detail = ca_base.evaluate(family, ev["dates"], ev["terms"], fields)
+        expected = {f: v.get("gt") for f, v in detail.items() if v.get("gt") is not None}
+        agent = {f: v.get("agent") for f, v in detail.items() if v.get("agent") not in (None, "")}
+        field_comparison = [{"field": f, "gt": v.get("gt", ""), "agent": v.get("agent", ""),
+                             "ok": bool(v.get("ok"))} for f, v in detail.items()]
+        present, total_fields = hits, total
+        checks_ok = bool(total_fields and present == total_fields)
+        score, parts = confidence(present, total_fields, present, checks_ok)
+        missing = [f for f, v in detail.items() if not v.get("ok")]
+        anchor, anchor_key, leaked = ca_base.benchmark_anchor(ev)
+        m_in = item.get("metrics") or {}
+        calls = int(m_in.get("model_calls") or 0)
+        cost = float(m_in.get("cost_usd") or 0.0)
+        duration = float(m_in.get("duration_s") or 0.0)
+        metrics = {"duration_s": round(duration, 2), "documents": m_in.get("documents", 0),
+                   "requests": m_in.get("requests", 0), "bytes": m_in.get("bytes", 0),
+                   "failures": m_in.get("failures", 0), "calls": calls, "model_calls": calls,
+                   "input_tokens": m_in.get("input_tokens", 0), "output_tokens": m_in.get("output_tokens", 0),
+                   "cached_input_tokens": 0, "model_latency_ms": m_in.get("model_latency_ms", 0),
+                   "web_search_calls": 0, "cost_usd": round(cost, 4),
+                   "llm_skipped": bool(item.get("llm_skipped"))}
+        metrics["tokens_total"] = metrics["input_tokens"] + metrics["output_tokens"]
+        if calls:
+            metrics["cost_per_call"] = round(cost / calls, 5)
+        if duration > 0:
+            metrics["latency_share"] = round(min(1.0, metrics["model_latency_ms"] / (duration * 1000)), 3)
         evidence = []
-        sec_urls = [u for u in (r.get("sources") or "").split(";") if u]
-        for i, u in enumerate(sec_urls):
-            evidence.append({"field": "all", "field_label": "SEC filing", "value": "",
-                             "quote": "", "url": u, "host": "www.sec.gov",
-                             "channel": "SEC/T1", "extractor": "sec_filing"})
-        date_field = next((f for f in ("effective_date", "completion_date", "legal_effective_date") if expected.get(f)), "")
-        try:
-            metrics = json.loads(r.get("metrics") or "{}")
-        except Exception:
-            metrics = {}
+        allowed_fields = set(expected.keys())
+        for e in item.get("evidence") or []:
+            url = e.get("url") or ""
+            if not url or "index-headers" in url or url.endswith("index.json"):
+                continue
+            if e.get("field") not in allowed_fields:
+                continue
+            evidence.append({"field": e.get("field", "all"),
+                             "field_label": e.get("field_label") or FIELD_LABELS.get(e.get("field"), e.get("field", "")),
+                             "value": e.get("value", ""), "quote": (e.get("quote") or "")[:320],
+                             "url": url, "host": e.get("host") or (url.split("/")[2] if "//" in url else ""),
+                             "channel": e.get("channel") or "SEC/T1", "extractor": e.get("extractor") or "rule",
+                             "form": e.get("form", ""), "filed": e.get("filed", ""),
+                             "source_type": "sec_filing"})
+        if not evidence:
+            for src in (item.get("sources") or [])[:3]:
+                url = src.get("url") or ""
+                if not url or "index" in url.lower():
+                    continue
+                evidence.append({"field": "consulted", "field_label": "Examined document", "value": "",
+                                 "quote": "Candidate source document examined for this event (no field matched).",
+                                 "url": url, "host": url.split("/")[2] if "//" in url else "",
+                                 "channel": "SEC/T1", "extractor": "rule",
+                                 "form": src.get("form", ""), "filed": src.get("filed", ""),
+                                 "source_type": "sec_filing"})
+        notes = []
+        if leaked:
+            notes.append(f"Anchor is an answer-side date ({anchor_key}); GT lacks an announcement date, so this case is excluded from the CLEAN generalisation benchmark.")
+        if eid == "nvda-split-20240610":
+            notes.append("GT effective_date = split-adjusted trading start (2024-06-10); extraction gives the distribution date (2024-06-06) — convention difference.")
+        if family == "OTHER_CORPORATE_ACTION":
+            notes.append("GT stores a free-text description; field comparison is indicative only.")
+        status = "verified" if checks_ok else ("blocked" if present == 0 else "indicative")
+        if status == "indicative":
+            score = min(score, 4)
+        elif status == "blocked":
+            score = min(score, 1)
+        date_field = next((f for f in ("effective_date", "legal_effective_date", "completion_date",
+                                       "market_effective_date", "record_date", "announcement_date")
+                           if expected.get(f)), "")
         rows.append({
-            "id": "ca:" + r["event"],
-            "ticker": r["ticker"], "region": "US", "ca_type": r["family"],
-            "announcement_date": r["anchor"],
-            "event_date": expected.get(date_field, ""), "event_date_label": FIELD_LABELS.get(date_field, "Event date"),
-            "payment_date": "", "amount": expected.get("cash_consideration", "") or expected.get("new_per_old", ""),
-            "status": "verified" if checks_ok else ("blocked" if present == 0 else "indicative"),
-            "confidence": score, "confidence_parts": parts, "gt_match": checks_ok,
-            "gt": expected, "agent": agent, "missing": [f for f in expected if agent.get(f) in (None, "")],
-            "evidence": evidence, "note_default": "", "metrics": metrics,
+            "id": "ca:" + eid, "ticker": ev["security_id"].split(":")[1], "region": "US",
+            "ca_type": family, "announcement_date": anchor or "",
+            "event_date": expected.get(date_field, ""),
+            "event_date_label": FIELD_LABELS.get(date_field, "Event date"),
+            "payment_date": "",
+            "amount": expected.get("cash_consideration", "") or expected.get("new_per_old", ""),
+            "status": status, "confidence": score, "confidence_parts": parts,
+            "gt_match": checks_ok, "gt": expected, "agent": agent, "missing": missing,
+            "field_comparison": field_comparison,
+            "evidence": evidence, "note_default": " ".join(notes), "metrics": metrics,
+            "anchor_leaked": bool(leaked), "anchor_key": anchor_key or "",
         })
     return rows
 
@@ -349,9 +537,30 @@ def cache_bust() -> None:
 def main() -> None:
     CIKS.update(ticker_ciks())
     dividends, summary = build_dividends()
-    rows = dividends + build_non_dividends() + build_canada()
+    non_div = build_non_dividends()
+    rows = dividends + non_div + build_canada()
+    nd_cases = len(non_div)
+    nd_clean = [r for r in non_div if not r.get("anchor_leaked")]
+    nd_summary = {
+        "cases": nd_cases,
+        "pass": sum(1 for r in non_div if r["status"] == "verified"),
+        "clean_cases": len(nd_clean),
+        "clean_pass": sum(1 for r in nd_clean if r["status"] == "verified"),
+        "avg_duration_s": round(sum(r["metrics"].get("duration_s", 0) for r in non_div) / max(nd_cases, 1), 1),
+        "avg_calls": round(sum(r["metrics"].get("calls", 0) for r in non_div) / max(nd_cases, 1), 2),
+        "total_calls": sum(r["metrics"].get("calls", 0) for r in non_div),
+        "total_tokens": sum(r["metrics"].get("tokens_total", 0) for r in non_div),
+        "total_cost_usd": round(sum(r["metrics"].get("cost_usd", 0) for r in non_div), 4),
+        "avg_cost_usd": round(sum(r["metrics"].get("cost_usd", 0) for r in non_div) / max(nd_cases, 1), 4),
+        "avg_confidence": round(sum(r["confidence"] for r in non_div) / max(nd_cases, 1), 2),
+        "evidence_coverage": sum(1 for r in non_div if r["evidence"]),
+        "source": "reports/non-dividend-llm-results-clean.jsonl",
+    }
+    summary["non_dividend"] = nd_summary
+    summary["overall_cases"] = summary["benchmark_cases"] + nd_cases
+    summary["overall_pass"] = summary["pass"] + nd_summary["pass"]
     payload = {
-        "generated_from": str(RUN),
+        "generated_from": f"{RUN} + reports/non-dividend-llm-results-clean.jsonl",
         "rows": rows,
         "summary": summary,
         "types": sorted({r["ca_type"] for r in rows}),

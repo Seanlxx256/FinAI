@@ -18,6 +18,7 @@
   function saveJSON(key, value) { localStorage.setItem(key, JSON.stringify(value)); }
 
   const S = D.summary;
+  const ND = S.non_dividend || {};
   const rows = D.rows;
   let STATIC_MODE = false;
   let LOCAL_HELPER = "";
@@ -37,16 +38,21 @@
   detectHelper();
 
   /* ---------- meta / KPIs ---------- */
-  $("#run-meta").textContent = "Data generated: " + new Date().toLocaleString("en-US", { hour12: false });
+  $("#run-meta").textContent = "Data generated: " + new Date().toLocaleString("en-US", { hour12: false }) + " · 40-case dividend run + 20-case unified LLM non-dividend run";
   $("#hero-total").textContent = num(rows.length);
-  $("#hero-pass").textContent = S.pass + "/" + S.benchmark_cases;
+  const heroPass = (S.pass + (ND.pass || 0)) + "/" + (S.benchmark_cases + (ND.cases || 0));
+  $("#hero-pass").textContent = heroPass;
+  const combinedCalls = (S.total_calls || 0) + (ND.total_calls || 0);
+  const combinedCost = (S.total_cost_usd || 0) + (ND.total_cost_usd || 0);
   const kpis = [
-    ["Event coverage", num(rows.length), "All records incl. non-dividend and Canada pilot"],
-    ["Dividend benchmark pass", pct(S.pass / S.benchmark_cases), S.pass + " / " + S.benchmark_cases + " with all core fields identical"],
+    ["Event coverage", num(rows.length), "Dividend benchmark (40) + non-dividend LLM (20) + Canada pilot"],
+    ["Dividend benchmark", pct(S.pass / S.benchmark_cases), S.pass + " / " + S.benchmark_cases + " core fields identical"],
+    ["Non-dividend (LLM)", ND.cases ? (ND.pass + " / " + ND.cases) : "—",
+      ND.cases ? ("CLEAN " + ND.clean_pass + "/" + ND.clean_cases + " (announcement-anchored GT); field coverage below") : ""],
     ["Avg confidence", S.avg_confidence + " / 5", "5 = every field from SEC or issuer official source"],
-    ["Avg time / case", S.avg_duration_s + "s", "Wall clock, 40-case authoritative run"],
-    ["Avg model calls", S.avg_calls, "Total " + num(S.total_calls) + " calls"],
-    ["Total cost (est.)", money(S.total_cost_usd), num(S.total_tokens) + " tokens · model price table"],
+    ["Avg time / case", "Div " + S.avg_duration_s + "s · Non-div " + (ND.avg_duration_s || 0) + "s", "Wall clock per case; non-dividend uses SEC cache + parallel fetch"],
+    ["Model calls", "Div " + S.avg_calls + " · Non-div " + (ND.avg_calls || 0), "Total " + num(combinedCalls) + " calls"],
+    ["Total cost (est.)", money(combinedCost), "Div " + money(S.total_cost_usd) + " · Non-div " + money(ND.total_cost_usd || 0)],
   ];
   $("#kpis").innerHTML = kpis.map(([label, value, sub]) =>
     `<div class="kpi"><b>${esc(value)}</b><span>${esc(label)}</span><span class="kpi-sub">${esc(sub)}</span></div>`).join("");
@@ -135,7 +141,7 @@
       <td>${esc(REGION_LABEL[r.region] || r.region)}</td>
       <td>${esc(TYPE_LABEL[r.ca_type] || r.ca_type)}</td>
       <td>${r.event_date ? esc(r.event_date) : "—"}<span class="event-sub">${esc(r.event_date_label || "")}</span></td>
-      <td class="num">${r.amount ? esc(r.amount) : "—"}${r.gt_match === false && r.gt && r.gt.amount_per_share ? `<span class="event-sub bad">GT ${esc(r.gt.amount_per_share)}</span>` : ""}${r.payment_date ? `<span class="event-sub">Pay ${esc(r.payment_date)}</span>` : ""}</td>
+      <td class="num">${r.amount ? esc(r.amount) : "—"}${r.gt_match === false && r.gt && (r.gt.amount_per_share || r.gt.cash_consideration || r.gt.new_per_old) ? `<span class="event-sub bad">GT ${esc(r.gt.amount_per_share || r.gt.cash_consideration || r.gt.new_per_old)}</span>` : ""}${r.payment_date ? `<span class="event-sub">Pay ${esc(r.payment_date)}</span>` : ""}</td>
       <td><span class="badge ${r.status}">${esc(STATUS_LABEL[r.status] || r.status)}</span></td>
       <td>${confCell(r)}</td>
       <td><div class="chips">${sourceChips(r)}</div></td>
@@ -145,43 +151,58 @@
       <td><button class="expand" data-toggle="${esc(r.id)}" aria-label="Toggle details">${state.open.has(r.id) ? "−" : "+"}</button></td>
     </tr>`;
   }
+  const FIELD_NAMES = { amount_per_share: "Amount / share", record_date: "Record date", payment_date: "Payment date",
+    announcement_date: "Announcement date", new_per_old: "Split ratio", effective_date: "Effective date",
+    completion_date: "Completion date", legal_effective_date: "Legal effective date",
+    market_effective_date: "Market effective date", target: "Target company",
+    cash_consideration: "Cash consideration", parent_ticker: "Parent ticker", child_ticker: "Child ticker",
+    description: "Description" };
   function detailRow(r) {
-    const fields = ["amount_per_share", "record_date", "payment_date", "new_per_old", "effective_date", "completion_date", "legal_effective_date", "market_effective_date"];
     const gt = r.gt || {}, agent = r.agent || {};
-    const fieldRows = fields.filter(f => gt[f] != null || agent[f] != null).map(f => {
-      const g = gt[f], a = agent[f];
-      const ok = g != null && a != null && String(g).toLowerCase() === String(a).toLowerCase();
-      return `<tr><td>${esc(f)}</td><td>${g == null ? "—" : esc(g)}</td><td class="${a == null ? "bad" : ok ? "ok" : "bad"}">${a == null ? "—" : esc(a)}</td></tr>`;
-    }).join("");
+    let pairs;
+    if (Array.isArray(r.field_comparison) && r.field_comparison.length) {
+      pairs = r.field_comparison.map(x => ({ f: x.field, g: x.gt, a: x.agent, ok: !!x.ok }));
+    } else {
+      const fields = ["amount_per_share", "record_date", "payment_date", "announcement_date", "new_per_old",
+        "effective_date", "completion_date", "legal_effective_date", "market_effective_date", "target",
+        "cash_consideration", "parent_ticker", "child_ticker"];
+      pairs = fields.filter(f => gt[f] != null || agent[f] != null).map(f => ({
+        f, g: gt[f], a: agent[f],
+        ok: gt[f] != null && agent[f] != null && String(gt[f]).toLowerCase() === String(agent[f]).toLowerCase()
+      }));
+    }
+    const fieldRows = pairs.map(({ f, g, a, ok }) => (
+      `<tr><td>${esc(FIELD_NAMES[f] || f)}</td><td>${g == null || g === "" ? "—" : esc(g)}</td>` +
+      `<td class="${a == null || a === "" ? "bad" : ok ? "ok" : "bad"}">${a == null || a === "" ? "—" : esc(a)}</td></tr>`
+    )).join("");
     const uniq = [...new Map(r.evidence.map(e => [e.field + e.url + e.value, e])).values()];
-    const evItems = uniq.slice(0, 8).map(e => `<li>
-        <div class="meta">${esc(e.field_label)} · ${esc(e.channel)}${e.extractor ? " · " + esc(e.extractor) : ""}</div>
+    const evItems = uniq.slice(0, 12).map(e => `<li>
+        <div class="meta">${esc(e.field_label)} · ${esc(e.channel)}${e.extractor ? " · " + esc(e.extractor) : ""}${e.form ? " · " + esc(e.form) + " " + esc(e.filed || "") : ""}</div>
         ${e.value ? `<div class="q"><b>${esc(e.value)}</b>${e.quote ? " — " + esc(e.quote) : ""}</div>` : ""}
         <a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.url.slice(0, 110))}</a></li>`).join("") ||
       `<li class="muted">No first-party evidence: ${esc(r.note_default || "source unreachable")}</li>`;
     const m = r.metrics || {};
-    const ruleMetrics = (m.documents && !m.calls) ? `<h4 class="spaced">Run metrics · cost &amp; time</h4>
-        <div class="metric-grid">
-          <div><b>${m.duration_s || 0}s</b><span>Wall clock</span></div>
-          <div><b>${num(m.documents || 0)}</b><span>SEC documents read</span></div>
-          <div><b>${num(m.requests || 0)}</b><span>HTTP requests</span></div>
-          <div><b>${((m.bytes || 0) / 1e6).toFixed(1)} MB</b><span>Downloaded</span></div>
-          <div><b>${num(m.failures || 0)}</b><span>Fetch failures</span></div>
-          <div><b>$0.00</b><span>LLM cost (rule-based)</span></div>
-        </div>` : "";
-    const metrics = ruleMetrics || (m.calls ? `<h4 class="spaced">Run metrics · cost &amp; time</h4>
-        <div class="metric-grid">
-          <div><b>${m.duration_s || 0}s</b><span>Wall clock</span></div>
-          <div><b>${money(m.cost_usd || 0)}</b><span>Est. cost</span></div>
-          <div><b>${num(m.calls)}</b><span>Model calls</span></div>
-          <div><b>${num(m.input_tokens || 0)} / ${num(m.output_tokens || 0)}</b><span>Tokens in / out</span></div>
-          <div><b>${((m.model_latency_ms || 0) / 1000).toFixed(1)}s</b><span>Model latency</span></div>
-          <div><b>${((m.latency_share || 0) * 100).toFixed(0)}%</b><span>Latency / wall clock</span></div>
-          <div><b>${money(m.cost_per_call || 0)}</b><span>Cost / call</span></div>
-          <div><b>${m.web_search_calls || 0}</b><span>Web searches</span></div>
-          <div><b>${num(m.cached_input_tokens || 0)}</b><span>Cached input tokens</span></div>
-        </div>` : `<h4 class="spaced">Run metrics · cost &amp; time</h4>
-        <div class="metric-grid"><div><b>—</b><span>Not recorded for this run</span></div></div>`);
+    const hasDocs = m.documents !== undefined;
+    const calls = m.calls != null ? m.calls : (m.model_calls || 0);
+    const cards = [[`${m.duration_s || 0}s`, "Wall clock"]];
+    if (hasDocs) {
+      cards.push([num(m.documents || 0), "SEC documents read"], [num(m.requests || 0), "HTTP requests"],
+        [`${((m.bytes || 0) / 1e6).toFixed(1)} MB`, "Downloaded"], [num(m.failures || 0), "Fetch failures"]);
+    }
+    if (calls > 0) {
+      cards.push([money(m.cost_usd || 0), "Est. cost"], [num(calls), "Model calls"],
+        [`${num(m.input_tokens || 0)} / ${num(m.output_tokens || 0)}`, "Tokens in / out"],
+        [`${((m.model_latency_ms || 0) / 1000).toFixed(1)}s`, "Model latency"]);
+      if (m.cost_per_call) cards.push([money(m.cost_per_call), "Cost / call"]);
+      if (m.latency_share) cards.push([`${Math.round(m.latency_share * 100)}%`, "Latency / wall clock"]);
+      if (m.web_search_calls) cards.push([m.web_search_calls, "Web searches"]);
+    } else if (hasDocs) {
+      cards.push(["$0.00", m.llm_skipped ? "LLM skipped (rule-complete)" : "LLM cost"], ["0", "Model calls"]);
+    }
+    const metrics = cards.length > 1 ? `<h4 class="spaced">Run metrics · cost &amp; time</h4>
+        <div class="metric-grid">${cards.map(([v, l]) => `<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("")}</div>` :
+      `<h4 class="spaced">Run metrics · cost &amp; time</h4>
+        <div class="metric-grid"><div><b>—</b><span>Not recorded for this run</span></div></div>`;
     const parts = r.confidence_parts || {};
     return `<tr class="detail-row" data-detail="${esc(r.id)}"><td colspan="12"><div class="detail">
       <div>

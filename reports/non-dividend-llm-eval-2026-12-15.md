@@ -229,3 +229,31 @@
   - 可用：MSFT–ATVI 2022-01-18（ex99.1）、AVGO–VMware 2022-05-26（ex99.1）、GOOGL 拆股 2022-02-01（8-K）、AZO–IMC 2014-09-02（8-K newsrelease）、MMM 分拆 2022-07-26（8-K）、JNJ 2021-11-15（8-K pressrelease 11-12）、AMZN–One Medical 活动命中 1Life 自身 8-K **2022-07-22**（目标公司 8-K，可作公告日证据）
   - 需修正：AVGO 拆股（FTS 只命中 2024-06-12，实际公告 2023-12-07 的 8-K 未被索引/查询命中）、AMZN 拆股（"Amazon" 查询误中其他公司）、AMD–Silo（"Silo AI" 短语 tokenization 失败）、EW–Autus（无命中）、WDC（2022-06-08 是战略评估，实际分拆公告 2023-10-30 需再确认）
 - 教训：FTS 对短语/连字符 tokenization 敏感；并购公告日可用**目标公司 8-K**（如 1Life 2022-07-22）作证据；下一轮逐题用更精确查询（如 `"1Life Healthcare"`、`"ten-for-one"`/`"10-for-1"` + 发行人名）并允许目标公司 CIK。
+
+## 10:25 更新：性能优化（准确率 A/B 无回退）+ webapp 重建 + 证据 URL 修复
+
+### 1) 优化 1/2/3（A/B 验证：准确率不变）
+- 优化内容：① 事件级并发（ThreadPool 4 workers，thread-local 请求计数）② prompt 裁剪（MERGER 5 篇×9k、其余 4 篇×8k）③ 规则完备则跳过 LLM（CORE_FIELDS：split=ratio+announcement+有效日+record/market；merger=target+cash+completion；spin=parent+child+completion）
+- A/B 结果（同一 20 题、同一评测）：
+  | 指标 | 优化前（基线）| 优化后 |
+  |---|---|---|
+  | PASS | 17/20 | **17/20**（逐事件 0 差异）|
+  | 逐字段 | 52/55 | **52/55**（diffs=[]）|
+  | 全量墙钟 | 243s | **~37s**（6.5×）|
+  | LLM 调用 | 20 | **2**（18 题规则完备跳过）|
+  | tokens in/out | 210,640 / 3,975 | **11,195 / 419** |
+  | 成本 | $0.461 | **$0.027**（−94%）|
+  | 平均单事件 | 4.9s | 5.2s（含证据抽取）|
+- 证据：`reports/non-dividend-llm-results-clean.jsonl`（含 `evidence` 与 `sources`）
+
+### 2) webapp 之前为何没更新
+- `webapp/data.json/data.js` 是 12-14 22:11 生成的旧数据；`build_data.py` 的非股息部分仍读取 `reports/other-ca-baseline.csv`（规则版 7/20、无 LLM 指标），没有接统一 LLM runner 的新结果；夜间改进完成后没有重跑 `build_data.py`，也没有再提交 data 文件。
+- 已更新 `build_data.py`：
+  - 非股息改读 `reports/non-dividend-llm-results-clean.jsonl`（17/20；CLEAN 5/8；LLM 指标；`field_comparison` 规范化逐字段对比；anchor 泄漏标注）
+  - summary 增加 `non_dividend`（cases/pass/clean/avg duration/calls/cost）与 combined 数字
+  - 重建 `data.json`/`data.js`，刷新 `?v=` 缓存哈希；页面 KPI/表格/详情可显示两类跑批结果（hero 53/60；非股息 17/20；CLEAN 5/8）
+
+### 3) 证据为何是"文件列表"、已修复
+- 股息：`case_evidence()` 原来用 `accession` 拼 EDGAR 目录 URL（`.../data/{cik}/{acc}/`）→ 点开就是 filing 文件列表。现改为从 `research.sqlite` occurrence + snapshots 元数据解析到**具体文档 URL**（如 `.../a8-kex991q4202609262026.htm`），并用 `parse_document` + span 抽取原始句子作为 quote；Q4 候选映射到发行人新闻稿 URL（无则回退 Q4 feed）。
+- 非股息：旧版来自规则 baseline 的 `sources`（全部抓取文档，含 `index-headers.html`，field=all）。新版每个字段证据来自 LLM runner 的 `evidence`：**字段 → 匹配文档 URL + 命中句**（rule/llm 标注、form/filed、match_quality），过滤 index 页；无命中字段时展示 3 篇"Examined document"。
+- 重建校验：63 行（40 股息 + 20 非股息 + 3 加拿大）、目录/index 证据 URL = 0、页面无 console error；截图 `webapp/preview-non-div.png`。
