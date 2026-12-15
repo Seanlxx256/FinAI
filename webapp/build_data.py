@@ -20,12 +20,15 @@ import re
 import sqlite3
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 OUT = Path(__file__).resolve().parent
 RUN = Path(os.environ.get("CA_RUN_DIR") or (
     "/tmp/full40_auto" if Path("/tmp/full40_auto/results.json").exists() else "/tmp/full40final"))
+CANADA_RESULTS = ROOT / "reports/canada-runner-results.jsonl"
+CANADA_EVIDENCE = ROOT / "data/canada-dividend-evidence.jsonl"
 REGISTRY = json.loads((ROOT / "data/watchlists/jglo-us-46/ir.json").read_text())
 PRICES = json.loads((ROOT / "data/model-prices.json").read_text())
 
@@ -540,38 +543,88 @@ def build_non_dividends() -> list[dict]:
 
 
 def build_canada() -> list[dict]:
+    """Canada 20-name current-period cash dividends: 18 runner-evaluated GT rows + 2 blocked."""
     rows = []
-    for r in csv.DictReader((ROOT / "data/canada-ir-sites.csv").open()):
-        host = (r.get("q4_host") or "").strip()
-        if not host:
-            continue
-        values = CA_VALUES.get(r["ticker"], {})
-        evidence = [{"field": "all", "field_label": "Q4 新闻稿 feed", "value": "",
-                     "quote": "", "url": f"https://{host}/feed/PressRelease.svc/GetPressReleaseList?LanguageId=1&bodyType=1",
-                     "host": host, "channel": "Issuer IR/T3", "extractor": "issuer_q4_v1"},
-                    {"field": "payment_date", "field_label": "TMX pay date cross-check", "value": r.get("tmx_pay_date", ""),
-                     "quote": "", "url": "https://money.tmx.com/graphql", "host": "money.tmx.com",
-                     "channel": "Exchange/T2", "extractor": "tmx_quote"}]
-        total = 5
-        present = 4 if values.get("record_date") else 1
-        official = 4 if values.get("record_date") else 1
-        score, parts = confidence(present, total, official, False)
+    results = []
+    if CANADA_RESULTS.exists():
+        results = [json.loads(line) for line in CANADA_RESULTS.read_text().splitlines() if line.strip()]
+    ev_rows = {}
+    if CANADA_EVIDENCE.exists():
+        ev_rows = {r["ticker"]: r for r in (json.loads(line) for line in CANADA_EVIDENCE.read_text().splitlines() if line.strip())}
+    ev_fields = ("announcement_date", "amount_per_share", "record_date", "payment_date", "ex_date")
+    for r in results:
+        ticker = r["ticker"]
+        got = r.get("got") or {}
+        gt = r.get("gt") or {}
+        sc = r.get("score") or {}
+        metrics = r.get("metrics") or {}
+        missing = sc.get("missing") or []
+        evidence = []
+        for e in r.get("evidence") or []:
+            ch = e.get("channel")
+            if not ch:
+                src = e.get("source")
+                ch = "SEC/T1" if src == "T1_sec" else ("Issuer IR/T3" if src == "T3_issuer_q4" else "")
+            if not ch:
+                continue
+            evidence.append({"field": e.get("field", "all"), "field_label": e.get("field_label", e.get("field", "evidence")),
+                             "value": e.get("value", ""), "quote": e.get("quote", ""), "url": e.get("url", ""),
+                             "host": e.get("host", (urlsplit(e.get("url", "")).netloc if e.get("url") else "")),
+                             "channel": ch, "extractor": e.get("extractor", "")})
+        official = len([e for e in evidence if e["channel"] in ("SEC/T1", "Issuer IR/T3")]) or 1
+        present = 5 - len([m for m in missing if m in ("amount_per_share", "record_date", "payment_date", "announcement_date")])
+        score, parts = confidence(max(0, present), 5, official, bool(sc.get("core_pass")))
+        status = "verified" if sc.get("core_pass") else ("indicative" if got.get("amount_per_share") else "blocked")
+        model = metrics.get("model_used") or (r.get("verification") or {}).get("model_used", "rules-only")
+        metrics = {"duration_s": metrics.get("duration_s", 0), "calls": metrics.get("calls", 0),
+                   "input_tokens": metrics.get("input_tokens", 0), "output_tokens": metrics.get("output_tokens", 0),
+                   "tokens_total": int(metrics.get("input_tokens", 0)) + int(metrics.get("output_tokens", 0)),
+                   "cost_usd": metrics.get("cost_usd", 0)}
         rows.append({
-            "id": "ca:" + r["ticker"], "ticker": r["ticker"], "region": "CA",
-            "ca_type": "CASH_DIVIDEND",
-            "announcement_date": values.get("announcement_date", ""),
-            "event_date": values.get("record_date", ""), "event_date_label": "Record date",
-            "payment_date": values.get("payment_date", ""),
-            "amount": values.get("amount_per_share", "") or r.get("tmx_dividend", ""),
-            "status": "indicative" if values.get("record_date") else "blocked",
-            "confidence": score, "confidence_parts": parts, "gt_match": None,
-            "gt": {}, "agent": {k: values.get(k) for k in ("amount_per_share", "record_date", "payment_date") if values.get(k)},
-            "missing": [] if values.get("record_date") else ["record", "pay"],
-            "evidence": evidence, "note_default": values.get("note", ""), "metrics": {},
-            "model": "rules-only", "models": [], "escalation_reason": [],
+            "id": f"ca:{ticker}", "ticker": ticker, "region": "CA", "ca_type": "CASH_DIVIDEND",
+            "announcement_date": gt.get("announcement_date") or got.get("announcement_date", ""),
+            "event_date": got.get("record_date", ""), "event_date_label": "Record date",
+            "payment_date": got.get("payment_date", ""),
+            "amount": got.get("amount_per_share", ""),
+            "status": status, "confidence": score, "confidence_parts": parts,
+            "gt_match": bool(sc.get("core_pass")),
+            "gt": {k: gt[k] for k in ev_fields if k in gt},
+            "agent": {k: got[k] for k in ev_fields if k in got},
+            "missing": missing,
+            "evidence": evidence,
+            "note_default": "; ".join(r.get("notes") or []),
+            "metrics": metrics, "model": model,
+            "models": [{"model": model, "calls": metrics.get("calls", 0),
+                        "input_tokens": metrics.get("input_tokens", 0),
+                        "output_tokens": metrics.get("output_tokens", 0),
+                        "cost_usd": metrics.get("cost_usd", 0)}] if metrics.get("calls") else [],
+            "escalation_reason": (r.get("verification") or {}).get("escalation_reason", []),
         })
+    done = {r["ticker"] for r in results}
+    for ticker, e in ev_rows.items():
+        if ticker in done:
+            continue
+        tmx = e.get("tmx") or {}
+        note = ("Dividend news release is a PDF exhibit (d103290dex991.pdf); no PDF extractor in this environment"
+                if ticker == "RY" else
+                ("No SEC CIK (SEDAR+/IR only); TMX gives current amount/ex/pay only" if ticker == "ATD" else
+                 "No complete first-party evidence in window"))
+        rows.append({
+            "id": f"ca:{ticker}", "ticker": ticker, "region": "CA", "ca_type": "CASH_DIVIDEND",
+            "announcement_date": "", "event_date": "", "event_date_label": "Record date",
+            "payment_date": tmx.get("pay_date", ""), "amount": tmx.get("amount", ""),
+            "status": "blocked", "confidence": 1,
+            "confidence_parts": {"completeness": 0, "authority": 1, "verification": 0},
+            "gt_match": None, "gt": {}, "agent": {},
+            "missing": ["announcement_date", "record_date", "payment_date"],
+            "evidence": [{"field": "all", "field_label": "TMX quote cross-check",
+                          "value": f"amount={tmx.get('amount')} ex={tmx.get('ex_date')} pay={tmx.get('pay_date')}",
+                          "quote": "", "url": "https://money.tmx.com/graphql", "host": "money.tmx.com",
+                          "channel": "Exchange/T2", "extractor": "tmx_quote"}],
+            "note_default": note, "metrics": {}, "model": "rules-only", "models": [], "escalation_reason": [],
+        })
+    rows.sort(key=lambda r: (r["status"] != "verified", r["ticker"]))
     return rows
-
 
 
 def cache_bust() -> None:
@@ -591,8 +644,24 @@ def main() -> None:
     CIKS.update(ticker_ciks())
     dividends, summary = build_dividends()
     non_div = build_non_dividends()
-    rows = dividends + non_div + build_canada()
+    canada = build_canada()
+    rows = dividends + non_div + canada
     nd_cases = len(non_div)
+    ca_eval = [r for r in canada if r["status"] != "blocked"]
+    ca_summary = {
+        "cases": len(canada), "evaluated": len(ca_eval),
+        "pass": sum(1 for r in ca_eval if r["status"] == "verified"),
+        "blocked": sum(1 for r in canada if r["status"] == "blocked"),
+        "avg_duration_s": round(sum(r["metrics"].get("duration_s", 0) for r in ca_eval) / max(len(ca_eval), 1), 1),
+        "avg_calls": round(sum(r["metrics"].get("calls", 0) for r in ca_eval) / max(len(ca_eval), 1), 2),
+        "total_calls": sum(r["metrics"].get("calls", 0) for r in ca_eval),
+        "total_tokens": sum(r["metrics"].get("tokens_total", 0) for r in ca_eval),
+        "total_cost_usd": round(sum(r["metrics"].get("cost_usd", 0) for r in ca_eval), 4),
+        "avg_cost_usd": round(sum(r["metrics"].get("cost_usd", 0) for r in ca_eval) / max(len(ca_eval), 1), 4),
+        "avg_confidence": round(sum(r["confidence"] for r in ca_eval) / max(len(ca_eval), 1), 2),
+        "evidence_coverage": sum(1 for r in canada if r["evidence"]),
+        "source": "reports/canada-runner-results.jsonl + data/canada-gt-draft.json",
+    }
     nd_clean = [r for r in non_div if not r.get("anchor_leaked")]
     nd_summary = {
         "cases": nd_cases,
@@ -611,10 +680,11 @@ def main() -> None:
         "source": "reports/non-dividend-llm-results-clean.jsonl",
     }
     summary["non_dividend"] = nd_summary
-    summary["overall_cases"] = summary["benchmark_cases"] + nd_cases
-    summary["overall_pass"] = summary["pass"] + nd_summary["pass"]
+    summary["canada"] = ca_summary
+    summary["overall_cases"] = summary["benchmark_cases"] + nd_cases + ca_summary["cases"]
+    summary["overall_pass"] = summary["pass"] + nd_summary["pass"] + ca_summary["pass"]
     payload = {
-        "generated_from": f"{RUN} + reports/non-dividend-llm-results-clean.jsonl",
+        "generated_from": f"{RUN} + reports/non-dividend-llm-results-clean.jsonl + reports/canada-runner-results.jsonl",
         "rows": rows,
         "summary": summary,
         "types": sorted({r["ca_type"] for r in rows}),

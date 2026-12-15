@@ -11,7 +11,7 @@
 | 置信度 | 完整性 2 + 权威性 2 + 一致性 1（满分 5）|
 | 耗时/调用/tokens/成本 | model-budget reservation 的 input/output tokens、latency；按 `data/model-prices.json` 估算 |
 | 非股息 17 例 | `reports/other-ca-baseline.csv` |
-| 加拿大试点 | `data/canada-ir-sites.csv` + Q4 抽取验证值 |
+| 加拿大 20 家现金股息 | `reports/canada-runner-results.jsonl`（18 家 verified + 2 blocked RY/ATD）；GT `data/canada-gt-draft.json`；TMX/SEC/Q4 证据 |
 
 ## 重新生成数据
 
@@ -163,3 +163,13 @@ format, not a layout format. The email action now solves layout on every client:
 5. **CI 校验**：deploy workflow 在发布前断言 `data.js == data.json` 且 rows 非空，避免发布半成品。
 
 > 非股息数据源仍是 `reports/non-dividend-llm-results-clean.jsonl`；跑 PIT 后需先把结果导出到该文件（或后续把 PIT runner 直连 `clean.jsonl`），刷新脚本会检查它的 mtime。
+
+
+### Canada 20-name cash-dividend pilot (2026-12-16)
+- Runner: `tools/run_canada_dividends.py` — input ticker + announcement date; discovery window −14/+60d;
+  T1 SEC 6-K/8-K (TSX→US overrides CNR→CNI, T→TU, PPL→PBA), T2 TMX quote cross-check, T3 Q4 when available;
+  hybrid LLM verify (4.1-mini default, 6.1-sol escalation).
+- Result: **18/18 core + all-fields PASS** on the 18 GT-verified names; 2 blocked in webapp: RY (PDF-only
+  dividend exhibit) and ATD (no SEC CIK). 20 CA rows in webapp (region=CA), evidence/model/confidence/metrics
+  in the same schema as US rows; summary.canada + hero pass (71/80 overall with US 36/40 + non-div 17/20 + CA 18/18).
+- Reports: `reports/canada-runner-2026-12-16.md`, `reports/canada-dividends-2026-12-16.md`.

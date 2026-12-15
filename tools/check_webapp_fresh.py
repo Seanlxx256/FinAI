@@ -33,6 +33,9 @@ def main() -> None:
     nd = ROOT / "reports/non-dividend-llm-results-clean.jsonl"
     if nd.exists() and nd.stat().st_mtime > data_mtime + 2:
         stale.append("reports/non-dividend-llm-results-clean.jsonl newer than webapp data")
+    ca = ROOT / "reports/canada-runner-results.jsonl"
+    if ca.exists() and ca.stat().st_mtime > data_mtime + 2:
+        stale.append("reports/canada-runner-results.jsonl newer than webapp data")
     if stale:
         print("STALE webapp data:", file=sys.stderr)
         for item in stale:

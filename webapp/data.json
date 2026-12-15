@@ -1,5 +1,5 @@
 {
- "generated_from": "/tmp/full40_auto + reports/non-dividend-llm-results-clean.jsonl",
+ "generated_from": "/tmp/full40_auto + reports/non-dividend-llm-results-clean.jsonl + reports/canada-runner-results.jsonl",
  "rows": [
   {
    "id": "div:AAPL:2026-11-02",
@@ -9478,44 +9478,103 @@
    "anchor_key": "announcement_date"
   },
   {
-   "id": "ca:CP",
-   "ticker": "CP",
+   "id": "ca:BCE",
+   "ticker": "BCE",
    "region": "CA",
    "ca_type": "CASH_DIVIDEND",
-   "announcement_date": "",
-   "event_date": "",
+   "announcement_date": "2026-11-05",
+   "event_date": "2026-12-15",
    "event_date_label": "Record date",
-   "payment_date": "",
-   "amount": "0.268",
-   "status": "blocked",
-   "confidence": 2,
+   "payment_date": "2027-01-15",
+   "amount": 0.4375,
+   "status": "verified",
+   "confidence": 5,
    "confidence_parts": {
-    "completeness": 0,
+    "completeness": 2,
     "authority": 2,
-    "verification": 0
+    "verification": 1
    },
-   "gt_match": null,
-   "gt": {},
-   "agent": {},
-   "missing": [
-    "record",
-    "pay"
-   ],
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-11-05",
+    "amount_per_share": 0.4375,
+    "record_date": "2026-12-15",
+    "payment_date": "2027-01-15",
+    "ex_date": "2026-12-15"
+   },
+   "agent": {
+    "announcement_date": "2026-11-05",
+    "amount_per_share": 0.4375,
+    "record_date": "2026-12-15",
+    "payment_date": "2027-01-15",
+    "ex_date": "2026-12-15"
+   },
+   "missing": [],
    "evidence": [
     {
-     "field": "all",
-     "field_label": "Q4 新闻稿 feed",
-     "value": "",
-     "quote": "",
-     "url": "https://investor.cpkcr.com/feed/PressRelease.svc/GetPressReleaseList?LanguageId=1&bodyType=1",
-     "host": "investor.cpkcr.com",
-     "channel": "Issuer IR/T3",
-     "extractor": "issuer_q4_v1"
+     "field": "ticker",
+     "field_label": "Ticker",
+     "value": "BCE",
+     "quote": "<FILENAME>q32026-bceprq32026enfinalv.htm <DESCRIPTION>BCE INC.",
+     "url": "https://www.sec.gov/Archives/edgar/data/718940/000071894026000014/q32026-bceprq32026enfinalv.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "record_date",
+     "field_label": "Record date",
+     "value": "2026-12-15",
+     "quote": "0%\">BCE&#8217;s Board of Directors has declared a quarterly dividend of $0.4375 per common share, payable on January 15, 2027 to shareholders of record at the close of business on December 15, 2026.</font></div><div style=\"margin-top:9pt\"><font style=\"color:#000000;font-family:'Arial',sans-serif;font-size:11pt;font-wei",
+     "url": "https://www.sec.gov/Archives/edgar/data/718940/000071894026000014/q32026-bceprq32026enfinalv.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
     },
     {
      "field": "payment_date",
-     "field_label": "TMX pay date cross-check",
-     "value": "2027-01-25",
+     "field_label": "payment_date",
+     "value": "2027-01-15",
+     "quote": "family:'Arial',sans-serif;font-size:11pt;font-weight:400;line-height:120%\">BCE&#8217;s Board of Directors has declared a quarterly dividend of $0.4375 per common share, payable on January 15, 2027 to shareholders of record at the close of business on December 15, 2026.</font></div><div style=\"margin-top:9pt\"><font styl",
+     "url": "https://www.sec.gov/Archives/edgar/data/718940/000071894026000014/q32026-bceprq32026enfinalv.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "announcement_date",
+     "field_label": "Announcement date",
+     "value": "2026-11-05",
+     "quote": "div style=\"padding-left:18pt\"><font><br></font></div><div><font style=\"color:#000000;font-family:'Arial',sans-serif;font-size:11pt;font-weight:400;line-height:120%\">MONTR&#201;AL, November 5, 2026 &#8211; BCE Inc.",
+     "url": "https://www.sec.gov/Archives/edgar/data/718940/000071894026000014/q32026-bceprq32026enfinalv.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "amount_per_share",
+     "field_label": "amount_per_share",
+     "value": "0.4375",
+     "quote": "div><font style=\"color:#000000;font-family:'Arial',sans-serif;font-size:11pt;font-weight:400;line-height:120%\">BCE&#8217;s Board of Directors has declared a quarterly dividend of $0.4375 per common share, payable on January 15, 2027 to shareholders of record at the close of business on December 15, 2026.</font></div><d",
+     "url": "https://www.sec.gov/Archives/edgar/data/718940/000071894026000014/q32026-bceprq32026enfinalv.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "all",
+     "field_label": "all",
+     "value": "",
+     "quote": "tion revenue from direct-to-consumer services and video-on-demand services. ___________________ COMMON SHARE DIVIDEND BCE’s Board of Directors has declared a quarterly dividend of $0.4375 per common share, payable on January 15, 2027 to shareholders of record at the close of business on December 15, 2026. OUTLOOK FOR 2026 BCE confirmed its financial guidance targets for 2026, as provided on February 5, 2026, and as updated on March 16, 2026 to incorporate the expected financial impact of Bell AI",
+     "url": "https://www.sec.gov/Archives/edgar/data/718940/000071894026000014/q32026-bceprq32026enfinalv.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "canada_rule_v1"
+    },
+    {
+     "field": "all",
+     "field_label": "TMX quote cross-check",
+     "value": "amount=0.4375 ex=2026-12-15 pay=2027-01-15",
      "quote": "",
      "url": "https://money.tmx.com/graphql",
      "host": "money.tmx.com",
@@ -9523,10 +9582,717 @@
      "extractor": "tmx_quote"
     }
    ],
-   "note_default": "Q4 directory reachable; fields not extracted (pilot)",
-   "metrics": {},
-   "model": "rules-only",
-   "models": [],
+   "note_default": "",
+   "metrics": {
+    "duration_s": 10.8,
+    "calls": 1,
+    "input_tokens": 3526,
+    "output_tokens": 445,
+    "tokens_total": 3971,
+    "cost_usd": 0.00212
+   },
+   "model": "gpt-4.1-mini",
+   "models": [
+    {
+     "model": "gpt-4.1-mini",
+     "calls": 1,
+     "input_tokens": 3526,
+     "output_tokens": 445,
+     "cost_usd": 0.00212
+    }
+   ],
+   "escalation_reason": []
+  },
+  {
+   "id": "ca:BMO",
+   "ticker": "BMO",
+   "region": "CA",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-12-02",
+   "event_date": "2027-01-27",
+   "event_date_label": "Record date",
+   "payment_date": "2027-02-26",
+   "amount": 1.77,
+   "status": "verified",
+   "confidence": 3,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 0,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-12-02",
+    "amount_per_share": 1.77,
+    "record_date": "2027-01-27",
+    "payment_date": "2027-02-26",
+    "ex_date": "2027-01-27"
+   },
+   "agent": {
+    "announcement_date": "2026-12-02",
+    "amount_per_share": 1.77,
+    "record_date": "2027-01-27",
+    "payment_date": "2027-02-26",
+    "ex_date": "2027-01-27"
+   },
+   "missing": [],
+   "evidence": [
+    {
+     "field": "ticker",
+     "field_label": "Ticker",
+     "value": "BMO",
+     "quote": "link=\"http://www.w3.org/1999/xlink\" xmlns:xbrli=\"http://www.xbrl.org/2003/instance\" xmlns:iso4217=\"http://www.xbrl.org/2003/iso4217\" xmlns:dei=\"http://xbrl.sec.gov/dei/2025\" xmlns:bmo=\"http://www.bmo.com/20261031\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:deprecated=\"http://www.xbrl.org/2009/arcrole/d",
+     "url": "https://www.sec.gov/Archives/edgar/data/927971/000119312526485117/d12340dex992.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "all",
+     "field_label": "all",
+     "value": "",
+     "quote": "dividend yield of 3% based on the year-end closing share price. On December 2, 2026, we announced that the Board of Directors had declared a quarterly dividend on common shares of $1.77 per share, an increase of $0.06 per share from the prior quarter and $0.10 or 6% from the prior year. The dividend is payable on February 26, 2027 to shareholders of record on January 27, 2027. Shareholder Dividend Reinvestment and Share Purchase Plan Common shareholders may elect to have their cash dividends rei",
+     "url": "https://www.sec.gov/Archives/edgar/data/927971/000119312526485117/d12340dex992.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "canada_rule_v1"
+    },
+    {
+     "field": "all",
+     "field_label": "TMX quote cross-check",
+     "value": "amount=1.77 ex=2027-01-27 pay=2027-02-26",
+     "quote": "",
+     "url": "https://money.tmx.com/graphql",
+     "host": "money.tmx.com",
+     "channel": "Exchange/T2",
+     "extractor": "tmx_quote"
+    }
+   ],
+   "note_default": "",
+   "metrics": {
+    "duration_s": 11.5,
+    "calls": 1,
+    "input_tokens": 3267,
+    "output_tokens": 339,
+    "tokens_total": 3606,
+    "cost_usd": 0.00185
+   },
+   "model": "gpt-4.1-mini",
+   "models": [
+    {
+     "model": "gpt-4.1-mini",
+     "calls": 1,
+     "input_tokens": 3267,
+     "output_tokens": 339,
+     "cost_usd": 0.00185
+    }
+   ],
+   "escalation_reason": []
+  },
+  {
+   "id": "ca:BNS",
+   "ticker": "BNS",
+   "region": "CA",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-12-08",
+   "event_date": "2027-01-05",
+   "event_date_label": "Record date",
+   "payment_date": "2027-01-27",
+   "amount": 1.14,
+   "status": "verified",
+   "confidence": 3,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 0,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-12-08",
+    "amount_per_share": 1.14,
+    "record_date": "2027-01-05",
+    "payment_date": "2027-01-27",
+    "ex_date": "2027-01-05"
+   },
+   "agent": {
+    "announcement_date": "2026-12-08",
+    "amount_per_share": 1.14,
+    "record_date": "2027-01-05",
+    "payment_date": "2027-01-27",
+    "ex_date": "2027-01-05"
+   },
+   "missing": [],
+   "evidence": [
+    {
+     "field": "ticker",
+     "field_label": "Ticker",
+     "value": "BNS",
+     "quote": "link=\"http://www.w3.org/1999/xlink\" xmlns:xbrli=\"http://www.xbrl.org/2003/instance\" xmlns:iso4217=\"http://www.xbrl.org/2003/iso4217\" xmlns:dei=\"http://xbrl.sec.gov/dei/2025\" xmlns:bns=\"http://www.scotiabank.com/20261031\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:deprecated=\"http://www.xbrl.org/2009/ar",
+     "url": "https://www.sec.gov/Archives/edgar/data/9631/000119312526491127/d168818dex993.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "all",
+     "field_label": "all",
+     "value": "",
+     "quote": "hares in fiscal 2026 and 2025 were $ 5,486 million ($ 4.48 per share) and $ 5,369 million ($ 4.32 per share), respectively. The Board of Directors approved a quarterly dividend of $ 1.14 per common share at its meeting on December 1, 2026. This quarterly dividend applies to shareholders of record at the close of business on January 5, 2027 , and is payable January 27, 2027 . Refer to Note 23(c) – Restriction on payment of dividends and retirement of shares. Normal Course Issuer Bid On April 2, 2",
+     "url": "https://www.sec.gov/Archives/edgar/data/9631/000119312526491127/d168818dex993.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "canada_rule_v1"
+    },
+    {
+     "field": "all",
+     "field_label": "TMX quote cross-check",
+     "value": "amount=1.14 ex=2027-01-05 pay=2027-01-27",
+     "quote": "",
+     "url": "https://money.tmx.com/graphql",
+     "host": "money.tmx.com",
+     "channel": "Exchange/T2",
+     "extractor": "tmx_quote"
+    }
+   ],
+   "note_default": "",
+   "metrics": {
+    "duration_s": 10.9,
+    "calls": 1,
+    "input_tokens": 3266,
+    "output_tokens": 351,
+    "tokens_total": 3617,
+    "cost_usd": 0.00187
+   },
+   "model": "gpt-4.1-mini",
+   "models": [
+    {
+     "model": "gpt-4.1-mini",
+     "calls": 1,
+     "input_tokens": 3266,
+     "output_tokens": 351,
+     "cost_usd": 0.00187
+    }
+   ],
+   "escalation_reason": []
+  },
+  {
+   "id": "ca:CM",
+   "ticker": "CM",
+   "region": "CA",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-12-03",
+   "event_date": "2026-12-29",
+   "event_date_label": "Record date",
+   "payment_date": "2027-01-28",
+   "amount": 1.27,
+   "status": "verified",
+   "confidence": 4,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 1,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-12-03",
+    "amount_per_share": 1.27,
+    "record_date": "2026-12-29",
+    "payment_date": "2027-01-28",
+    "ex_date": "2026-12-29"
+   },
+   "agent": {
+    "announcement_date": "2026-12-03",
+    "amount_per_share": 1.27,
+    "record_date": "2026-12-29",
+    "payment_date": "2027-01-28",
+    "ex_date": "2026-12-29"
+   },
+   "missing": [],
+   "evidence": [
+    {
+     "field": "ticker",
+     "field_label": "Ticker",
+     "value": "CM",
+     "quote": "font-family:Arial\">TORONTO, December&nbsp;3, 2026 - CIBC (TSX: CM) (NYSE: CM) announced today that its Board of Directors declared a dividend of $1.27 per share on common shares for the quarter ending January&nbsp;31, 2027 an increase of $0.20 per share from the previous quarter.",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045520/000119312526485988/d257310dex991.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "amount_per_share",
+     "field_label": "amount_per_share",
+     "value": "1.27",
+     "quote": "font-family:Arial\">TORONTO, December&nbsp;3, 2026 - CIBC (TSX: CM) (NYSE: CM) announced today that its Board of Directors declared a dividend of $1.27 per share on common shares for the quarter ending January&nbsp;31, 2027 an increase of $0.20 per share from the previous quarter.",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045520/000119312526485988/d257310dex991.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "all",
+     "field_label": "all",
+     "value": "",
+     "quote": "ncreases Dividends for the Quarter Ending January 31, 2027 TORONTO, December 3, 2026 - CIBC (TSX: CM) (NYSE: CM) announced today that its Board of Directors declared a dividend of $1.27 per share on common shares for the quarter ending January 31, 2027 an increase of $0.20 per share from the previous quarter. This dividend is payable on January 28, 2027 to shareholders of record at the close of business on December 29, 2026. Class A Preferred Shares The Board of Directors also declared the follo",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045520/000119312526485988/d257310dex991.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "canada_rule_v1"
+    },
+    {
+     "field": "all",
+     "field_label": "TMX quote cross-check",
+     "value": "amount=1.27 ex=2026-12-29 pay=2027-01-28",
+     "quote": "",
+     "url": "https://money.tmx.com/graphql",
+     "host": "money.tmx.com",
+     "channel": "Exchange/T2",
+     "extractor": "tmx_quote"
+    }
+   ],
+   "note_default": "",
+   "metrics": {
+    "duration_s": 13.8,
+    "calls": 1,
+    "input_tokens": 1935,
+    "output_tokens": 535,
+    "tokens_total": 2470,
+    "cost_usd": 0.00163
+   },
+   "model": "gpt-4.1-mini",
+   "models": [
+    {
+     "model": "gpt-4.1-mini",
+     "calls": 1,
+     "input_tokens": 1935,
+     "output_tokens": 535,
+     "cost_usd": 0.00163
+    }
+   ],
+   "escalation_reason": []
+  },
+  {
+   "id": "ca:CNQ",
+   "ticker": "CNQ",
+   "region": "CA",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-11-05",
+   "event_date": "2026-12-15",
+   "event_date_label": "Record date",
+   "payment_date": "2027-01-05",
+   "amount": 0.625,
+   "status": "verified",
+   "confidence": 5,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 2,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-11-05",
+    "amount_per_share": 0.625,
+    "record_date": "2026-12-15",
+    "payment_date": "2027-01-05",
+    "ex_date": "2026-12-15"
+   },
+   "agent": {
+    "announcement_date": "2026-11-05",
+    "amount_per_share": 0.625,
+    "record_date": "2026-12-15",
+    "payment_date": "2027-01-05",
+    "ex_date": "2026-12-15"
+   },
+   "missing": [],
+   "evidence": [
+    {
+     "field": "ticker",
+     "field_label": "Ticker",
+     "value": "CNQ",
+     "quote": "style=\"margin-top:10pt;text-align:center\"><font style=\"color:#000000;font-family:'Univers LT 45 Light',sans-serif;font-size:10pt;font-weight:400;line-height:120%\">Trading Symbol - CNQ</font></div><div style=\"text-align:center\"><font style=\"color:#000000;font-family:'Univers LT 45 Light',sans-serif;font-size:10pt;font-w",
+     "url": "https://www.sec.gov/Archives/edgar/data/1017413/000101741326000052/a11052026dividend.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "record_date",
+     "field_label": "Record date",
+     "value": "2026-12-15",
+     "quote": "rs LT 45 Light',sans-serif;font-size:10pt;font-weight:400;line-height:120%\"> dividend will be payable on January 5,&#160;2027 to shareholders of record at the close of business on December 15, 2026.</font></div><div style=\"margin-bottom:3pt;margin-top:5pt;text-align:justify\"><font style=\"color:#000000;font-family:'Univ",
+     "url": "https://www.sec.gov/Archives/edgar/data/1017413/000101741326000052/a11052026dividend.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "announcement_date",
+     "field_label": "Announcement date",
+     "value": "2026-11-05",
+     "quote": "NOVEMBER 5, 2026 &#8211; FOR IMMEDIATE RELEASE</font></div><div style=\"margin-bottom:3pt;margin-top:5pt;text-align:justify\"><font style=\"background-color:#ffffff;color:#000000;font-family:'Univers LT 45 Light',sans-serif",
+     "url": "https://www.sec.gov/Archives/edgar/data/1017413/000101741326000052/a11052026dividend.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "amount_per_share",
+     "field_label": "amount_per_share",
+     "value": "0.625",
+     "quote": "a quarterly cash dividend on its </font><font style=\"color:#000000;font-family:'Univers LT 45 Light',sans-serif;font-size:10pt;font-weight:400;line-height:120%\">common shares of C$0.625 (sixty-two and one half cents).",
+     "url": "https://www.sec.gov/Archives/edgar/data/1017413/000101741326000052/a11052026dividend.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "all",
+     "field_label": "all",
+     "value": "",
+     "quote": " – NOVEMBER 5, 2026 – FOR IMMEDIATE RELEASE Canadian Natural Resources Limited announces that its Board of Directors has declared a quarterly cash dividend on its common shares of C$0.625 (sixty-two and one half cents). The dividend will be payable on January 5, 2027 to shareholders of record at the close of business on December 15, 2026. Following the previously announced dividend increase in March of this year, 2026 marks the 26 th consecutive year of dividend increases with a compound annual ",
+     "url": "https://www.sec.gov/Archives/edgar/data/1017413/000101741326000052/a11052026dividend.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "canada_rule_v1"
+    },
+    {
+     "field": "all",
+     "field_label": "TMX quote cross-check",
+     "value": "amount=0.625 ex=2026-12-15 pay=2027-01-05",
+     "quote": "",
+     "url": "https://money.tmx.com/graphql",
+     "host": "money.tmx.com",
+     "channel": "Exchange/T2",
+     "extractor": "tmx_quote"
+    }
+   ],
+   "note_default": "",
+   "metrics": {
+    "duration_s": 9.0,
+    "calls": 1,
+    "input_tokens": 3219,
+    "output_tokens": 405,
+    "tokens_total": 3624,
+    "cost_usd": 0.00194
+   },
+   "model": "gpt-4.1-mini",
+   "models": [
+    {
+     "model": "gpt-4.1-mini",
+     "calls": 1,
+     "input_tokens": 3219,
+     "output_tokens": 405,
+     "cost_usd": 0.00194
+    }
+   ],
+   "escalation_reason": []
+  },
+  {
+   "id": "ca:CNR",
+   "ticker": "CNR",
+   "region": "CA",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-10-30",
+   "event_date": "2026-12-09",
+   "event_date_label": "Record date",
+   "payment_date": "2026-12-30",
+   "amount": 0.915,
+   "status": "verified",
+   "confidence": 4,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 1,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-10-30",
+    "amount_per_share": 0.915,
+    "record_date": "2026-12-09",
+    "payment_date": "2026-12-30",
+    "ex_date": "2026-12-09"
+   },
+   "agent": {
+    "announcement_date": "2026-10-30",
+    "amount_per_share": 0.915,
+    "record_date": "2026-12-09",
+    "payment_date": "2026-12-30",
+    "ex_date": "2026-12-09"
+   },
+   "missing": [],
+   "evidence": [
+    {
+     "field": "ticker",
+     "field_label": "Ticker",
+     "value": "CNR",
+     "quote": "CNR) (NYSE&#58; CNI) today reported its financial and operating results for the third quarter ended September 30, 2026.",
+     "url": "https://www.sec.gov/Archives/edgar/data/16868/000001686826000041/a2026q3pressreleasestatssu.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "amount_per_share",
+     "field_label": "amount_per_share",
+     "value": "0.915",
+     "quote": "A quarterly dividend of ninety-one and a half cents (C$0.9150) per common share will be paid on December&#160;30, 2026, to shareholders of record at the close of business on December&#160;9, 2026.</font></div><div style=\"text-align:justify\"><font><br></font></div><div style=",
+     "url": "https://www.sec.gov/Archives/edgar/data/16868/000001686826000041/a2026q3pressreleasestatssu.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "all",
+     "field_label": "all",
+     "value": "",
+     "quote": "le. Dividends CN's Board of Directors has approved a fourth-quarter 2026 dividend on the Company’s common shares outstanding. A quarterly dividend of ninety-one and a half cents (C$0.9150) per common share will be paid on December 30, 2026, to shareholders of record at the close of business on December 9, 2026. 2026 financial guidance (1)(2) The Company continues to assume to deliver low single-digit RTM growth in 2026. The Company continues to expect adjusted diluted EPS growth in the mid-to-hi",
+     "url": "https://www.sec.gov/Archives/edgar/data/16868/000001686826000041/a2026q3pressreleasestatssu.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "canada_rule_v1"
+    },
+    {
+     "field": "all",
+     "field_label": "TMX quote cross-check",
+     "value": "amount=0.915 ex=2026-12-09 pay=2026-12-30",
+     "quote": "",
+     "url": "https://money.tmx.com/graphql",
+     "host": "money.tmx.com",
+     "channel": "Exchange/T2",
+     "extractor": "tmx_quote"
+    }
+   ],
+   "note_default": "",
+   "metrics": {
+    "duration_s": 11.1,
+    "calls": 1,
+    "input_tokens": 2997,
+    "output_tokens": 604,
+    "tokens_total": 3601,
+    "cost_usd": 0.00216
+   },
+   "model": "gpt-4.1-mini",
+   "models": [
+    {
+     "model": "gpt-4.1-mini",
+     "calls": 1,
+     "input_tokens": 2997,
+     "output_tokens": 604,
+     "cost_usd": 0.00216
+    }
+   ],
+   "escalation_reason": []
+  },
+  {
+   "id": "ca:CP",
+   "ticker": "CP",
+   "region": "CA",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-10-28",
+   "event_date": "2026-12-31",
+   "event_date_label": "Record date",
+   "payment_date": "2027-01-25",
+   "amount": 0.268,
+   "status": "verified",
+   "confidence": 5,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 2,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-10-28",
+    "amount_per_share": 0.268,
+    "record_date": "2026-12-31",
+    "payment_date": "2027-01-25",
+    "ex_date": "2026-12-31"
+   },
+   "agent": {
+    "announcement_date": "2026-10-28",
+    "amount_per_share": 0.268,
+    "record_date": "2026-12-31",
+    "payment_date": "2027-01-25",
+    "ex_date": "2026-12-31"
+   },
+   "missing": [],
+   "evidence": [
+    {
+     "field": "ticker",
+     "field_label": "Ticker",
+     "value": "CP",
+     "quote": ":us-gaap=\"http://fasb.org/us-gaap/2026\" xmlns:exch=\"http://xbrl.sec.gov/exch/2026\" xmlns:xbrli=\"http://www.xbrl.org/2003/instance\" xmlns:xbrldi=\"http://xbrl.org/2006/xbrldi\" xmlns:cp=\"http://www.cpr.ca/20261028\" xmlns:link=\"http://www.xbrl.org/2003/linkbase\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" xml:lang=\"en-US\"><",
+     "url": "https://www.sec.gov/Archives/edgar/data/16875/000001687526000035/cp-20261028.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "record_date",
+     "field_label": "Record date",
+     "value": "2026-12-31",
+     "quote": "The dividend is payable on January 25, 2027 to holders of record at the close of business on December 31, 2026.",
+     "url": "https://www.sec.gov/Archives/edgar/data/16875/000001687526000035/cp-20261028.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "payment_date",
+     "field_label": "payment_date",
+     "value": "2027-01-25",
+     "quote": "The dividend is payable on January 25, 2027 to holders of record at the close of business on December 31, 2026.",
+     "url": "https://www.sec.gov/Archives/edgar/data/16875/000001687526000035/cp-20261028.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "announcement_date",
+     "field_label": "Announcement date",
+     "value": "2026-10-28",
+     "quote": "0;line-height:120%\">&#160;</span></div><div style=\"text-align:justify\"><span style=\"color:#000000;font-family:'Arial',sans-serif;font-size:9pt;font-weight:400;line-height:120%\">On October 28, 2026, Canadian Pacific Kansas City Limited (the \"Corporation\") issued a press release announcing that the Corporation's board of",
+     "url": "https://www.sec.gov/Archives/edgar/data/16875/000001687526000035/cp-20261028.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "amount_per_share",
+     "field_label": "amount_per_share",
+     "value": "0.268",
+     "quote": "er 28, 2026, Canadian Pacific Kansas City Limited (the \"Corporation\") issued a press release announcing that the Corporation's board of directors declared a quarterly dividend of $0.268 per share on the Corporation's outstanding common shares.",
+     "url": "https://www.sec.gov/Archives/edgar/data/16875/000001687526000035/cp-20261028.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "all",
+     "field_label": "all",
+     "value": "",
+     "quote": "ber 28, 2026, Canadian Pacific Kansas City Limited (the \"Corporation\") issued a press release announcing that the Corporation's board of directors declared a quarterly dividend of $0.268 per share on the Corporation's outstanding common shares. The dividend is payable on January 25, 2027 to holders of record at the close of business on December 31, 2026. A copy of this press release is attached as Exhibit 99.1. Exhibit No. Exhibit Description Exhibit 99.1 Press release issued October 28, 2026. E",
+     "url": "https://www.sec.gov/Archives/edgar/data/16875/000001687526000035/cp-20261028.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "canada_rule_v1"
+    },
+    {
+     "field": "all",
+     "field_label": "TMX quote cross-check",
+     "value": "amount=0.268 ex=2026-12-31 pay=2027-01-25",
+     "quote": "",
+     "url": "https://money.tmx.com/graphql",
+     "host": "money.tmx.com",
+     "channel": "Exchange/T2",
+     "extractor": "tmx_quote"
+    }
+   ],
+   "note_default": "",
+   "metrics": {
+    "duration_s": 10.7,
+    "calls": 1,
+    "input_tokens": 3803,
+    "output_tokens": 549,
+    "tokens_total": 4352,
+    "cost_usd": 0.0024
+   },
+   "model": "gpt-4.1-mini",
+   "models": [
+    {
+     "model": "gpt-4.1-mini",
+     "calls": 1,
+     "input_tokens": 3803,
+     "output_tokens": 549,
+     "cost_usd": 0.0024
+    }
+   ],
+   "escalation_reason": []
+  },
+  {
+   "id": "ca:CVE",
+   "ticker": "CVE",
+   "region": "CA",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-11-04",
+   "event_date": "2026-12-15",
+   "event_date_label": "Record date",
+   "payment_date": "2026-12-31",
+   "amount": 0.22,
+   "status": "verified",
+   "confidence": 3,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 0,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-11-04",
+    "amount_per_share": 0.22,
+    "record_date": "2026-12-15",
+    "payment_date": "2026-12-31",
+    "ex_date": "2026-12-15"
+   },
+   "agent": {
+    "announcement_date": "2026-11-04",
+    "amount_per_share": 0.22,
+    "record_date": "2026-12-15",
+    "payment_date": "2026-12-31",
+    "ex_date": "2026-12-15"
+   },
+   "missing": [],
+   "evidence": [
+    {
+     "field": "ticker",
+     "field_label": "Ticker",
+     "value": "CVE",
+     "quote": "brli=\"http://www.xbrl.org/2003/instance\" xmlns:iso4217=\"http://www.xbrl.org/2003/iso4217\" xmlns:xbrldi=\"http://xbrl.org/2006/xbrldi\" xmlns:utr=\"http://www.xbrl.org/2009/utr\" xmlns:cve=\"http://www.cenovus.com/20260930\" xmlns:link=\"http://www.xbrl.org/2003/linkbase\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" xml:lang=\"en",
+     "url": "https://www.sec.gov/Archives/edgar/data/1475260/000147526026000041/cve-20260930.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "all",
+     "field_label": "all",
+     "value": "",
+     "quote": "e sole discretion of the Company’s Board of Directors and is considered quarterly. On November 3, 2026, the Company’s Board of Directors declared a fourth quarter base dividend of $ 0.22 per common share, payable on December 31, 2026, to common shareholders of record as at December 15, 2026. C) Preferred Share Dividends For the nine months ended September 30, 2026, the Company declared and paid preferred share dividends of $ 2 million (2025 – $ 10 million). Cenovus Energy Inc. – Q3 2026 Interim ",
+     "url": "https://www.sec.gov/Archives/edgar/data/1475260/000147526026000041/cve-20260930.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "canada_rule_v1"
+    },
+    {
+     "field": "all",
+     "field_label": "TMX quote cross-check",
+     "value": "amount=0.22 ex=2026-12-15 pay=2026-12-31",
+     "quote": "",
+     "url": "https://money.tmx.com/graphql",
+     "host": "money.tmx.com",
+     "channel": "Exchange/T2",
+     "extractor": "tmx_quote"
+    }
+   ],
+   "note_default": "",
+   "metrics": {
+    "duration_s": 8.8,
+    "calls": 1,
+    "input_tokens": 3828,
+    "output_tokens": 391,
+    "tokens_total": 4219,
+    "cost_usd": 0.00216
+   },
+   "model": "gpt-4.1-mini",
+   "models": [
+    {
+     "model": "gpt-4.1-mini",
+     "calls": 1,
+     "input_tokens": 3828,
+     "output_tokens": 391,
+     "cost_usd": 0.00216
+    }
+   ],
    "escalation_reason": []
   },
   {
@@ -9538,37 +10304,75 @@
    "event_date": "2026-10-30",
    "event_date_label": "Record date",
    "payment_date": "2026-11-13",
-   "amount": "0.74",
-   "status": "indicative",
-   "confidence": 3,
+   "amount": 0.74,
+   "status": "verified",
+   "confidence": 4,
    "confidence_parts": {
-    "completeness": 1,
-    "authority": 2,
-    "verification": 0
+    "completeness": 2,
+    "authority": 1,
+    "verification": 1
    },
-   "gt_match": null,
-   "gt": {},
-   "agent": {
-    "amount_per_share": "0.74",
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-10-13",
+    "amount_per_share": 0.74,
     "record_date": "2026-10-30",
-    "payment_date": "2026-11-13"
+    "payment_date": "2026-11-13",
+    "ex_date": "2026-10-30"
+   },
+   "agent": {
+    "announcement_date": "2026-10-13",
+    "amount_per_share": 0.74,
+    "record_date": "2026-10-30",
+    "payment_date": "2026-11-13",
+    "ex_date": "2026-10-30"
    },
    "missing": [],
    "evidence": [
     {
-     "field": "all",
-     "field_label": "Q4 新闻稿 feed",
-     "value": "",
-     "quote": "",
-     "url": "https://investors.emera.com/feed/PressRelease.svc/GetPressReleaseList?LanguageId=1&bodyType=1",
+     "field": "record_date",
+     "field_label": "Record date",
+     "value": "2026-10-30",
+     "quote": "a Declares Quarterly Dividends First Preferred Shares, each of which is payable on and after November 13, 2026 to the applicable shareholders of record at the close of business on October 30, 2026, as follows: $0.74 per common share; $0.3094 per Series A First Preferred Share; $0.40213 per Series C First Preferred Shar",
+     "url": "https://investors.emera.com/news/news-details/2026/Emera-Declares-Quarterly-Dividends-aba5f8c8b/default.aspx",
      "host": "investors.emera.com",
-     "channel": "Issuer IR/T3",
-     "extractor": "issuer_q4_v1"
+     "channel": "SEC/T1",
+     "extractor": "rule"
     },
     {
      "field": "payment_date",
-     "field_label": "TMX pay date cross-check",
+     "field_label": "payment_date",
      "value": "2026-11-13",
+     "quote": "Emera Declares Quarterly Dividends First Preferred Shares, each of which is payable on and after November 13, 2026 to the applicable shareholders of record at the close of business on October 30, 2026, as follows: $0.74 per common share; $0.3094 per Series A First Preferred Share; $0.40213 per Series C First Preferr",
+     "url": "https://investors.emera.com/news/news-details/2026/Emera-Declares-Quarterly-Dividends-aba5f8c8b/default.aspx",
+     "host": "investors.emera.com",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "amount_per_share",
+     "field_label": "amount_per_share",
+     "value": "0.74",
+     "quote": "First Preferred Shares, each of which is payable on and after November 13, 2026 to the applicable shareholders of record at the close of business on October 30, 2026, as follows: $0.74 per common share; $0.3094 per Series A First Preferred Share; $0.40213 per Series C First Preferred Share; $0.28125 per Series E First ",
+     "url": "https://investors.emera.com/news/news-details/2026/Emera-Declares-Quarterly-Dividends-aba5f8c8b/default.aspx",
+     "host": "investors.emera.com",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "all",
+     "field_label": "all",
+     "value": "",
+     "quote": " First Preferred Shares, each of which is payable on and after November 13, 2026 to the applicable shareholders of record at the close of business on October 30, 2026, as follows: $0.74 per common share; $0.3094 per Series A First Preferred Share; $0.40213 per Series C First Preferred Share; $0.28125 per Series E First Preferred Share; $0.35931 per Series F First Preferred Share; $0.39525 per Series H First Preferred Share; $0.39660 per Series J First Preferred Share; and $0.28750 per Series L F",
+     "url": "https://investors.emera.com/news/news-details/2026/Emera-Declares-Quarterly-Dividends-aba5f8c8b/default.aspx",
+     "host": "investors.emera.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "canada_rule_v1"
+    },
+    {
+     "field": "all",
+     "field_label": "TMX quote cross-check",
+     "value": "amount=0.74 ex=2026-10-30 pay=2026-11-13",
      "quote": "",
      "url": "https://money.tmx.com/graphql",
      "host": "money.tmx.com",
@@ -9576,10 +10380,955 @@
      "extractor": "tmx_quote"
     }
    ],
-   "note_default": "Extracted from issuer Q4 press release; pay date cross-checked with TMX 2026-11-13",
-   "metrics": {},
-   "model": "rules-only",
-   "models": [],
+   "note_default": "",
+   "metrics": {
+    "duration_s": 9.7,
+    "calls": 1,
+    "input_tokens": 1158,
+    "output_tokens": 464,
+    "tokens_total": 1622,
+    "cost_usd": 0.00121
+   },
+   "model": "gpt-4.1-mini",
+   "models": [
+    {
+     "model": "gpt-4.1-mini",
+     "calls": 1,
+     "input_tokens": 1158,
+     "output_tokens": 464,
+     "cost_usd": 0.00121
+    }
+   ],
+   "escalation_reason": []
+  },
+  {
+   "id": "ca:ENB",
+   "ticker": "ENB",
+   "region": "CA",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-12-02",
+   "event_date": "2027-02-16",
+   "event_date_label": "Record date",
+   "payment_date": "2027-03-01",
+   "amount": 1.0,
+   "status": "verified",
+   "confidence": 4,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 1,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-12-02",
+    "amount_per_share": 1.0,
+    "record_date": "2027-02-16",
+    "payment_date": "2027-03-01",
+    "ex_date": "2027-02-16"
+   },
+   "agent": {
+    "announcement_date": "2026-12-02",
+    "amount_per_share": 1.0,
+    "record_date": "2027-02-16",
+    "payment_date": "2027-03-01",
+    "ex_date": "2027-02-16"
+   },
+   "missing": [],
+   "evidence": [
+    {
+     "field": "ticker",
+     "field_label": "Ticker",
+     "value": "ENB",
+     "quote": "margin: 0pt 0\"><FONT STYLE=\"font-size: 10pt\"><B>Enbridge Declares 3% Dividend Increase, Announces 2027 Financial Guidance</B></FONT></P> <P STYLE=\"font: 10pt Times New Roman, Times, Serif; margin: 0pt 0\"><FONT STYLE=\"font-size: 10pt\">&nbsp;</FONT></P> <P STYLE=\"font",
+     "url": "https://www.sec.gov/Archives/edgar/data/895728/000110465926133818/tm2630833d4_ex99-1.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "amount_per_share",
+     "field_label": "amount_per_share",
+     "value": "1.0",
+     "quote": "32<SUP>nd</SUP> consecutive annual common share dividend increase, raising by 3.1% to $1.00 per quarter ($4.00 annualized), effective March&nbsp;1, 2027</FONT></TD></TR></TABLE> <P STYLE=\"font: 10pt Times New Roman, Times, Serif; margin: 0pt 0\"><FONT STYLE=\"font",
+     "url": "https://www.sec.gov/Archives/edgar/data/895728/000110465926133818/tm2630833d4_ex99-1.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "all",
+     "field_label": "all",
+     "value": "",
+     "quote": " Act of 1976 and other customary closing conditions. Dividend Increase Enbridge announces that the quarterly common share dividend for 2027 will be increased by 3.1% from $0.97 to $1.00 per common share, commencing with the dividend payable on March 1, 2027, to shareholders of record on February 16, 2027. Capital Investments and Financing Plan Enbridge expects to deploy approximately $11 billion of growth capital in 2027, exclusive of maintenance capital. We expect the balance sheet to remain st",
+     "url": "https://www.sec.gov/Archives/edgar/data/895728/000110465926133818/tm2630833d4_ex99-1.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "canada_rule_v1"
+    },
+    {
+     "field": "all",
+     "field_label": "TMX quote cross-check",
+     "value": "amount=1 ex=2027-02-16 pay=2027-03-01",
+     "quote": "",
+     "url": "https://money.tmx.com/graphql",
+     "host": "money.tmx.com",
+     "channel": "Exchange/T2",
+     "extractor": "tmx_quote"
+    }
+   ],
+   "note_default": "",
+   "metrics": {
+    "duration_s": 8.2,
+    "calls": 1,
+    "input_tokens": 3323,
+    "output_tokens": 334,
+    "tokens_total": 3657,
+    "cost_usd": 0.00186
+   },
+   "model": "gpt-4.1-mini",
+   "models": [
+    {
+     "model": "gpt-4.1-mini",
+     "calls": 1,
+     "input_tokens": 3323,
+     "output_tokens": 334,
+     "cost_usd": 0.00186
+    }
+   ],
+   "escalation_reason": []
+  },
+  {
+   "id": "ca:FTS",
+   "ticker": "FTS",
+   "region": "CA",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-12-03",
+   "event_date": "2027-02-16",
+   "event_date_label": "Record date",
+   "payment_date": "2027-03-01",
+   "amount": 0.665,
+   "status": "verified",
+   "confidence": 5,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 2,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-12-03",
+    "amount_per_share": 0.665,
+    "record_date": "2027-02-16",
+    "payment_date": "2027-03-01",
+    "ex_date": "2027-02-16"
+   },
+   "agent": {
+    "announcement_date": "2026-12-03",
+    "amount_per_share": 0.665,
+    "record_date": "2027-02-16",
+    "payment_date": "2027-03-01",
+    "ex_date": "2027-02-16"
+   },
+   "missing": [],
+   "evidence": [
+    {
+     "field": "ticker",
+     "field_label": "Ticker",
+     "value": "FTS",
+     "quote": "(TSX/NYSE: FTS) has declared the following dividends payable on March 1, 2027 to the Shareholders of Record of the following Shares of the Corporation at the close of business on February 16, 2027:</P> <P STYLE=\"font-size: 10pt; t",
+     "url": "https://www.sec.gov/Archives/edgar/data/1666175/000117184326007896/exh_991.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "record_date",
+     "field_label": "Record date",
+     "value": "2027-02-16",
+     "quote": "the Corporation at the close of business on February 16, 2027:</P> <P STYLE=\"font-size: 10pt; text-align: justify; margin: 0pt 0\">&nbsp;</P> <TABLE CELLPADDING=\"0\" CELLSPACING=\"0\" WIDTH=\"100%\" STYLE=\"font-size: 10pt; margin-top: 0pt; margin-bottom: 0pt\"><TR STYL",
+     "url": "https://www.sec.gov/Archives/edgar/data/1666175/000117184326007896/exh_991.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "payment_date",
+     "field_label": "payment_date",
+     "value": "2027-03-01",
+     "quote": "(TSX/NYSE: FTS) has declared the following dividends payable on March 1, 2027 to the Shareholders of Record of the following Shares of the Corporation at the close of business on February 16, 2027:</P> <P STYLE=\"font-size: 10pt; text-align: justify; margin: 0pt 0\">&nbsp;</P> <TABLE",
+     "url": "https://www.sec.gov/Archives/edgar/data/1666175/000117184326007896/exh_991.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "announcement_date",
+     "field_label": "Announcement date",
+     "value": "2026-12-03",
+     "quote": "December 3, 2026</P> <P STYLE=\"font-size: 10pt; text-align: justify; margin: 0pt 0; text-indent: 3in\">&nbsp;</P> <P STYLE=\"font-size: 10pt; text-align: center; margin: 0pt 0\"><B>FORTIS INC.",
+     "url": "https://www.sec.gov/Archives/edgar/data/1666175/000117184326007896/exh_991.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "amount_per_share",
+     "field_label": "amount_per_share",
+     "value": "0.665",
+     "quote": "<TD STYLE=\"width: 0\"></TD><TD STYLE=\"width: 0.25in\"><FONT STYLE=\"font-family: Symbol\">&middot;</FONT></TD><TD STYLE=\"text-align: justify\">$0.665 per share on the Common Shares.</TD></TR></TABLE> <P STYLE=\"font-size: 10pt; text-align: justify; margin: 0pt 0\">&nbsp;</P> <P STYLE=\"font-size: 10pt; text-align: justi",
+     "url": "https://www.sec.gov/Archives/edgar/data/1666175/000117184326007896/exh_991.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "all",
+     "field_label": "all",
+     "value": "",
+     "quote": "e First Preference Shares, Series \"J\"; · $0.3418125 per share on the First Preference Shares, Series \"K\"; · $0.3433125 per share on the First Preference Shares, Series \"M\"; and, · $0.665 per share on the Common Shares. The Corporation has designated the common share dividend and preference share dividends as eligible dividends for federal and provincial dividend tax credit purposes. All amounts are given in Canadian dollars unless otherwise indicated. About Fortis Fortis is a diversified leader ",
+     "url": "https://www.sec.gov/Archives/edgar/data/1666175/000117184326007896/exh_991.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "canada_rule_v1"
+    },
+    {
+     "field": "all",
+     "field_label": "TMX quote cross-check",
+     "value": "amount=0.665 ex=2027-02-16 pay=2027-03-01",
+     "quote": "",
+     "url": "https://money.tmx.com/graphql",
+     "host": "money.tmx.com",
+     "channel": "Exchange/T2",
+     "extractor": "tmx_quote"
+    }
+   ],
+   "note_default": "",
+   "metrics": {
+    "duration_s": 9.6,
+    "calls": 1,
+    "input_tokens": 3793,
+    "output_tokens": 439,
+    "tokens_total": 4232,
+    "cost_usd": 0.00222
+   },
+   "model": "gpt-4.1-mini",
+   "models": [
+    {
+     "model": "gpt-4.1-mini",
+     "calls": 1,
+     "input_tokens": 3793,
+     "output_tokens": 439,
+     "cost_usd": 0.00222
+    }
+   ],
+   "escalation_reason": []
+  },
+  {
+   "id": "ca:MFC",
+   "ticker": "MFC",
+   "region": "CA",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-11-04",
+   "event_date": "2026-11-20",
+   "event_date_label": "Record date",
+   "payment_date": "2026-12-21",
+   "amount": 0.485,
+   "status": "verified",
+   "confidence": 5,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 2,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-11-04",
+    "amount_per_share": 0.485,
+    "record_date": "2026-11-20",
+    "payment_date": "2026-12-21",
+    "ex_date": "2026-11-20"
+   },
+   "agent": {
+    "announcement_date": "2026-11-04",
+    "amount_per_share": 0.485,
+    "record_date": "2026-11-20",
+    "payment_date": "2026-12-21",
+    "ex_date": "2026-11-20"
+   },
+   "missing": [],
+   "evidence": [
+    {
+     "field": "ticker",
+     "field_label": "Ticker",
+     "value": "MFC",
+     "quote": "MFC&#160; &#160; <font style=\"display:inline-block;height:6.91pt;width:0.46pt\"></font></font><font style=\"left:396pt;position:absolute\">SEHK&#58; 945</font></font></div><div style=\"line-height:6.91pt;position:absolute;t",
+     "url": "https://www.sec.gov/Archives/edgar/data/1086888/000108688826000104/a3q26newsrelease-commonsha.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "record_date",
+     "field_label": "Record date",
+     "value": "2026-11-20",
+     "quote": "sans-serif;font-size:10pt;font-style:normal;font-weight:normal;left:72pt;position:absolute;text-decoration:none;white-space:pre\">shareholders of record at the close of business on November 20, 2026.</font></div><div style=\"line-height:7.28pt;position:absolute;top:271.3pt;width:612pt\"><font style=\"font-family:&#39;Arial",
+     "url": "https://www.sec.gov/Archives/edgar/data/1086888/000108688826000104/a3q26newsrelease-commonsha.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "payment_date",
+     "field_label": "payment_date",
+     "value": "2026-12-21",
+     "quote": "10pt;font-style:normal;font-weight:normal;left:72pt;position:absolute;text-decoration:none;white-space:pre\">$0.485 per share on the common shares of Manulife, payable on and after December 21, 2026, to </font></div><div style=\"line-height:7.28pt;position:absolute;top:245.3pt;width:612pt\"><font style=\"font-family:&#39;A",
+     "url": "https://www.sec.gov/Archives/edgar/data/1086888/000108688826000104/a3q26newsrelease-commonsha.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "announcement_date",
+     "field_label": "Announcement date",
+     "value": "2026-11-04",
+     "quote": ":612pt\"><font style=\"font-family:&#39;Arial&#39;, sans-serif;font-size:9.5pt;font-style:normal;font-weight:normal;left:72pt;position:absolute;text-decoration:none;white-space:pre\">November 4, 2026</font></div><div style=\"line-height:10.19pt;position:absolute;top:198.801pt;width:612pt\"><font style=\"font-family:&#39;Aria",
+     "url": "https://www.sec.gov/Archives/edgar/data/1086888/000108688826000104/a3q26newsrelease-commonsha.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "amount_per_share",
+     "field_label": "amount_per_share",
+     "value": "0.485",
+     "quote": ":612pt\"><font style=\"font-family:&#39;Arial&#39;, sans-serif;font-size:10pt;font-style:normal;font-weight:normal;left:72pt;position:absolute;text-decoration:none;white-space:pre\">$0.485 per share on the common shares of Manulife, payable on and after December 21, 2026, to </font></div><div style=\"line-height:7.28pt;pos",
+     "url": "https://www.sec.gov/Archives/edgar/data/1086888/000108688826000104/a3q26newsrelease-commonsha.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "all",
+     "field_label": "all",
+     "value": "",
+     "quote": "For Immediate Release November 4, 2026 Manulife declares common share dividend Toronto - Manulife’s Board of Directors today announced a quarterly common shareholders’ dividend of $0.485 per share on the common shares of Manulife, payable on and after December 21, 2026, to shareholders of record at the close of business on November 20, 2026. In respect of the Company’s Canadian Dividend Reinvestment and Share Purchase Plan and its U.S. Dividend Reinvestment and Share Purchase Plan, the Company w",
+     "url": "https://www.sec.gov/Archives/edgar/data/1086888/000108688826000104/a3q26newsrelease-commonsha.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "canada_rule_v1"
+    },
+    {
+     "field": "all",
+     "field_label": "TMX quote cross-check",
+     "value": "amount=0.485 ex=2026-11-20 pay=2026-12-21",
+     "quote": "",
+     "url": "https://money.tmx.com/graphql",
+     "host": "money.tmx.com",
+     "channel": "Exchange/T2",
+     "extractor": "tmx_quote"
+    }
+   ],
+   "note_default": "",
+   "metrics": {
+    "duration_s": 24.6,
+    "calls": 2,
+    "input_tokens": 7153,
+    "output_tokens": 1044,
+    "tokens_total": 8197,
+    "cost_usd": 0.01558
+   },
+   "model": "gpt-4.1-mini+gpt-6.1-sol",
+   "models": [
+    {
+     "model": "gpt-4.1-mini+gpt-6.1-sol",
+     "calls": 2,
+     "input_tokens": 7153,
+     "output_tokens": 1044,
+     "cost_usd": 0.01558
+    }
+   ],
+   "escalation_reason": [
+    "primary returned no fields"
+   ]
+  },
+  {
+   "id": "ca:PPL",
+   "ticker": "PPL",
+   "region": "CA",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-11-05",
+   "event_date": "2026-12-15",
+   "event_date_label": "Record date",
+   "payment_date": "2026-12-31",
+   "amount": 0.735,
+   "status": "verified",
+   "confidence": 3,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 0,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-11-05",
+    "amount_per_share": 0.735,
+    "record_date": "2026-12-15",
+    "payment_date": "2026-12-31",
+    "ex_date": "2026-12-15"
+   },
+   "agent": {
+    "announcement_date": "2026-11-05",
+    "amount_per_share": 0.735,
+    "record_date": "2026-12-15",
+    "payment_date": "2026-12-31",
+    "ex_date": "2026-12-15"
+   },
+   "missing": [],
+   "evidence": [
+    {
+     "field": "ticker",
+     "field_label": "Ticker",
+     "value": "PPL",
+     "quote": "or the &#34;Company&#34;) is dated November&#160;5, 2026, and is supplementary to, and should be read in conjunction with, Pembina's unaudited condensed consolidated interim financial statements for the three and nine months ended September&#160;30, 2026 (&#34;Interim Financial Statemen",
+     "url": "https://www.sec.gov/Archives/edgar/data/1546066/000154606626000082/q32026interimreport.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "all",
+     "field_label": "all",
+     "value": "",
+     "quote": "Class A Preferred Share 12 12 89 102 On November 5, 2026, Pembina announced that its Board of Directors had declared a common share cash dividend for the fourth quarter of 2026 of $0.735 per share to be paid on December 31, 2026, to shareholders of record on December 15, 2026. Pembina Pipeline Corporation Third Quarter 2026 55 Pembina's Board of Directors also declared quarterly dividends for Pembina's Class A preferred shares on October 5, 2026 as outlined in the following table: Series Record ",
+     "url": "https://www.sec.gov/Archives/edgar/data/1546066/000154606626000082/q32026interimreport.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "canada_rule_v1"
+    },
+    {
+     "field": "all",
+     "field_label": "TMX quote cross-check",
+     "value": "amount=0.735 ex=2026-12-15 pay=2026-12-31",
+     "quote": "",
+     "url": "https://money.tmx.com/graphql",
+     "host": "money.tmx.com",
+     "channel": "Exchange/T2",
+     "extractor": "tmx_quote"
+    }
+   ],
+   "note_default": "",
+   "metrics": {
+    "duration_s": 8.4,
+    "calls": 1,
+    "input_tokens": 3357,
+    "output_tokens": 372,
+    "tokens_total": 3729,
+    "cost_usd": 0.00194
+   },
+   "model": "gpt-4.1-mini",
+   "models": [
+    {
+     "model": "gpt-4.1-mini",
+     "calls": 1,
+     "input_tokens": 3357,
+     "output_tokens": 372,
+     "cost_usd": 0.00194
+    }
+   ],
+   "escalation_reason": []
+  },
+  {
+   "id": "ca:SU",
+   "ticker": "SU",
+   "region": "CA",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-11-03",
+   "event_date": "2026-12-03",
+   "event_date_label": "Record date",
+   "payment_date": "2026-12-24",
+   "amount": 0.66,
+   "status": "verified",
+   "confidence": 5,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 2,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-11-03",
+    "amount_per_share": 0.66,
+    "record_date": "2026-12-03",
+    "payment_date": "2026-12-24",
+    "ex_date": "2026-12-03"
+   },
+   "agent": {
+    "announcement_date": "2026-11-03",
+    "amount_per_share": 0.66,
+    "record_date": "2026-12-03",
+    "payment_date": "2026-12-24",
+    "ex_date": "2026-12-03"
+   },
+   "missing": [],
+   "evidence": [
+    {
+     "field": "ticker",
+     "field_label": "Ticker",
+     "value": "SU",
+     "quote": "margin: 0pt 0\"><B>Suncor&nbsp;Energy&nbsp;increases dividend</B></P> <P STYLE=\"font: 14pt Times New Roman, Times, Serif; margin: 0pt 0\"><FONT STYLE=\"font-size: 10pt\">&nbsp;</FONT></P> <P STYLE=\"font: 10pt Times New Roman, Times, Serif;",
+     "url": "https://www.sec.gov/Archives/edgar/data/311337/000110465926122211/tm2628911d1_ex99-1.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "record_date",
+     "field_label": "Record date",
+     "value": "2026-12-03",
+     "quote": "of record at the close of business on&nbsp;December 3, 2026.</P> <P STYLE=\"font: 10pt Times New Roman, Times, Serif; margin: 0pt 0\">&nbsp;</P> <P STYLE=\"font: 10pt Times New Roman, Times, Serif; margin: 0pt 0\"><B><I>Suncor Energy - Canada&rsquo;s leading integr",
+     "url": "https://www.sec.gov/Archives/edgar/data/311337/000110465926122211/tm2628911d1_ex99-1.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "announcement_date",
+     "field_label": "Announcement date",
+     "value": "2026-11-03",
+     "quote": "margin: 0pt 0\"><B>Calgary, Alberta (November 3, 2026) </B>Suncor Energy&rsquo;s (TSX: SU) (NYSE: SU) Board of Directors has approved a quarterly&nbsp;dividend of $0.66&nbsp;per&nbsp;share on its common shares, representing a 10% increase over the prior qua",
+     "url": "https://www.sec.gov/Archives/edgar/data/311337/000110465926122211/tm2628911d1_ex99-1.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "amount_per_share",
+     "field_label": "amount_per_share",
+     "value": "0.66",
+     "quote": "SU) (NYSE: SU) Board of Directors has approved a quarterly&nbsp;dividend of $0.66&nbsp;per&nbsp;share on its common shares, representing a 10% increase over the prior quarterly dividend.</P> <P STYLE=\"font: 10pt Times New Roman, Times, Serif; margin: 0pt 0\">&nbsp;</P> <P STYLE=\"font: 10pt Times",
+     "url": "https://www.sec.gov/Archives/edgar/data/311337/000110465926122211/tm2628911d1_ex99-1.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "all",
+     "field_label": "all",
+     "value": "",
+     "quote": "end All financial figures are in Canadian dollars. Calgary, Alberta (November 3, 2026) Suncor Energy’s (TSX: SU) (NYSE: SU) Board of Directors has approved a quarterly dividend of $0.66 per share on its common shares, representing a 10% increase over the prior quarterly dividend. “The significant increase in our quarterly dividend reflects the strength and resiliency of our uniquely integrated business model, coupled with the materially higher performance we have achieved over the past several y",
+     "url": "https://www.sec.gov/Archives/edgar/data/311337/000110465926122211/tm2628911d1_ex99-1.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "canada_rule_v1"
+    },
+    {
+     "field": "all",
+     "field_label": "TMX quote cross-check",
+     "value": "amount=0.66 ex=2026-12-03 pay=2026-12-24",
+     "quote": "",
+     "url": "https://money.tmx.com/graphql",
+     "host": "money.tmx.com",
+     "channel": "Exchange/T2",
+     "extractor": "tmx_quote"
+    }
+   ],
+   "note_default": "",
+   "metrics": {
+    "duration_s": 9.1,
+    "calls": 1,
+    "input_tokens": 2767,
+    "output_tokens": 467,
+    "tokens_total": 3234,
+    "cost_usd": 0.00185
+   },
+   "model": "gpt-4.1-mini",
+   "models": [
+    {
+     "model": "gpt-4.1-mini",
+     "calls": 1,
+     "input_tokens": 2767,
+     "output_tokens": 467,
+     "cost_usd": 0.00185
+    }
+   ],
+   "escalation_reason": []
+  },
+  {
+   "id": "ca:T",
+   "ticker": "T",
+   "region": "CA",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-11-05",
+   "event_date": "2026-12-11",
+   "event_date_label": "Record date",
+   "payment_date": "2027-01-04",
+   "amount": 0.1875,
+   "status": "verified",
+   "confidence": 5,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 2,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-11-05",
+    "amount_per_share": 0.1875,
+    "record_date": "2026-12-11",
+    "payment_date": "2027-01-04",
+    "ex_date": "2026-12-11"
+   },
+   "agent": {
+    "announcement_date": "2026-11-05",
+    "amount_per_share": 0.1875,
+    "record_date": "2026-12-11",
+    "payment_date": "2027-01-04",
+    "ex_date": "2026-12-11"
+   },
+   "missing": [],
+   "evidence": [
+    {
+     "field": "ticker",
+     "field_label": "Ticker",
+     "value": "T",
+     "quote": "<DOCUMENT> <TYPE>EX-99.1 <SEQUENCE>2 <FILENAME>tm2624784d3_ex99-1.htm <DESCRIPTION>EXHIBIT 99.1 <TEXT> <HTML> <HEAD> <TITLE></TITLE> </HEAD> <BODY STYLE=\"font: 10pt Times New Roman, Times, Serif\"> <P STYLE=\"text-align: rig",
+     "url": "https://www.sec.gov/Archives/edgar/data/868675/000110465926123589/tm2624784d3_ex99-1.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "record_date",
+     "field_label": "Record date",
+     "value": "2026-12-11",
+     "quote": "of record at the close of business on December 11, 2026.</P> <P STYLE=\"font: 10pt Times New Roman, Times, Serif; text-align: left; margin-top: 0pt; margin-bottom: 0pt\">&nbsp;</P> <P STYLE=\"font: 10pt Times New Roman, Times, Serif; text-align: left; margin-",
+     "url": "https://www.sec.gov/Archives/edgar/data/868675/000110465926123589/tm2624784d3_ex99-1.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "payment_date",
+     "field_label": "payment_date",
+     "value": "2027-01-04",
+     "quote": "a quarterly dividend of $0.1875 Canadian per share on the issued and outstanding Common shares payable on January 4, 2027 to shareholders of record at the close of business on December 11, 2026.</P> <P STYLE=\"font: 10pt Times New Roman, Times, Serif; text-align: left; margin-top: 0pt; margin-bottom: 0pt\">&nbsp;</P> <P ",
+     "url": "https://www.sec.gov/Archives/edgar/data/868675/000110465926123589/tm2624784d3_ex99-1.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "announcement_date",
+     "field_label": "Announcement date",
+     "value": "2026-11-05",
+     "quote": "margin-bottom: 0pt\">November 5, 2026</P> <P STYLE=\"font: 10pt Times New Roman, Times, Serif; text-align: left; margin-top: 0pt; margin-bottom: 0pt\">&nbsp;</P> <P STYLE=\"font: 10pt Times New Roman, Times, Serif; text-align: left; margin-to",
+     "url": "https://www.sec.gov/Archives/edgar/data/868675/000110465926123589/tm2624784d3_ex99-1.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "amount_per_share",
+     "field_label": "amount_per_share",
+     "value": "0.1875",
+     "quote": "a quarterly dividend of $0.1875 Canadian per share on the issued and outstanding Common shares payable on January 4, 2027 to shareholders of record at the close of business on December 11, 2026.</P> <P STYLE=\"font: 10pt Times New Roman, Times,",
+     "url": "https://www.sec.gov/Archives/edgar/data/868675/000110465926123589/tm2624784d3_ex99-1.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "all",
+     "field_label": "all",
+     "value": "",
+     "quote": "ex99-1.htm EXHIBIT 99.1 Exhibit 99.1 News Release TELUS Corporation NOTICE OF CASH DIVIDEND NOTICE IS HEREBY GIVEN that the Board of Directors has declared a quarterly dividend of $0.1875 Canadian per share on the issued and outstanding Common shares payable on January 4, 2027 to shareholders of record at the close of business on December 11, 2026. By order of the Board Andrea Wood Executive Vice President and Chief Legal and Governance Officer Vancouver, British Columbia November 5, 2026 Contac",
+     "url": "https://www.sec.gov/Archives/edgar/data/868675/000110465926123589/tm2624784d3_ex99-1.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "canada_rule_v1"
+    },
+    {
+     "field": "all",
+     "field_label": "TMX quote cross-check",
+     "value": "amount=0.1875 ex=2026-12-11 pay=2027-01-04",
+     "quote": "",
+     "url": "https://money.tmx.com/graphql",
+     "host": "money.tmx.com",
+     "channel": "Exchange/T2",
+     "extractor": "tmx_quote"
+    }
+   ],
+   "note_default": "",
+   "metrics": {
+    "duration_s": 8.2,
+    "calls": 1,
+    "input_tokens": 3069,
+    "output_tokens": 417,
+    "tokens_total": 3486,
+    "cost_usd": 0.00189
+   },
+   "model": "gpt-4.1-mini",
+   "models": [
+    {
+     "model": "gpt-4.1-mini",
+     "calls": 1,
+     "input_tokens": 3069,
+     "output_tokens": 417,
+     "cost_usd": 0.00189
+    }
+   ],
+   "escalation_reason": []
+  },
+  {
+   "id": "ca:TD",
+   "ticker": "TD",
+   "region": "CA",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-12-03",
+   "event_date": "2027-01-08",
+   "event_date_label": "Record date",
+   "payment_date": "2027-01-31",
+   "amount": 1.16,
+   "status": "verified",
+   "confidence": 5,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 2,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-12-03",
+    "amount_per_share": 1.16,
+    "record_date": "2027-01-08",
+    "payment_date": "2027-01-31",
+    "ex_date": "2027-01-08"
+   },
+   "agent": {
+    "announcement_date": "2026-12-03",
+    "amount_per_share": 1.16,
+    "record_date": "2027-01-08",
+    "payment_date": "2027-01-31",
+    "ex_date": "2027-01-08"
+   },
+   "missing": [],
+   "evidence": [
+    {
+     "field": "ticker",
+     "field_label": "Ticker",
+     "value": "TD",
+     "quote": "<div id=\"a5\" style=\"position:absolute;font-family:&apos;Arial&apos;;font-weight:bold;left:275.11px;top:83px;\">TD BANK GROUP DECLARES DIVIDENDS </div><div id=\"a8\" style=\"position:absolute;font-family:&apos;Arial&apos;;left:310.63px;top:114px;\">(all amounts in Canadian dollars) </div><div id=\"a11\" style=\"position:absolut",
+     "url": "https://www.sec.gov/Archives/edgar/data/947263/000094726326000102/ex993.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "record_date",
+     "field_label": "Record date",
+     "value": "2027-01-08",
+     "quote": "line-block;width:6.52px;white-space:pre\"> </div>record at the </div><div id=\"a27\" style=\"position:absolute;font-family:&apos;Arial&apos;;left:48px;top:190px;\">close of business on January 8, 2027.<div style=\"display:inline-block;width:4.68px;white-space:pre\"> </div></div><div id=\"a31\" style=\"position:absolute;font-fami",
+     "url": "https://www.sec.gov/Archives/edgar/data/947263/000094726326000102/ex993.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "payment_date",
+     "field_label": "payment_date",
+     "value": "2027-01-31",
+     "quote": "lock;width:6.38px;white-space:pre\"> </div>has been </div><div id=\"a25\" style=\"position:absolute;font-family:&apos;Arial&apos;;left:48px;top:175px;\">declared for the quarter ending January 31, 2027, payable on and after January 31, 2027, to shareholders of<div style=\"display:inline-block;width:6.52px;white-space:pre\"> <",
+     "url": "https://www.sec.gov/Archives/edgar/data/947263/000094726326000102/ex993.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "announcement_date",
+     "field_label": "Announcement date",
+     "value": "2026-12-03",
+     "quote": "December 3, 2026 -</div><div id=\"a20\" style=\"position:absolute;font-family:&apos;Arial&apos;;left:250.27px;top:144px;\"><div style=\"display:inline-block;width:3.68px;white-space:pre\"> </div>The Toronto-Dominion Bank (the",
+     "url": "https://www.sec.gov/Archives/edgar/data/947263/000094726326000102/ex993.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "amount_per_share",
+     "field_label": "amount_per_share",
+     "value": "1.16",
+     "quote": "e\"> </div>announced that a dividend in an </div><div id=\"a24\" style=\"position:absolute;font-family:&apos;Arial&apos;;left:48px;top:160px;\">amount of one dollar and sixteen cents ($1.16) per fully paid common share in the capital stock of the Bank<div style=\"display:inline-block;width:6.38px;white-space:pre\"> </div>has ",
+     "url": "https://www.sec.gov/Archives/edgar/data/947263/000094726326000102/ex993.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "all",
+     "field_label": "all",
+     "value": "",
+     "quote": "(all amounts in Canadian dollars) TORONTO – December 3, 2026 - The Toronto-Dominion Bank (the \"Bank\") today announced that a dividend in an amount of one dollar and sixteen cents ($1.16) per fully paid common share in the capital stock of the Bank has been declared for the quarter ending January 31, 2027, payable on and after January 31, 2027, to shareholders of record at the close of business on January 8, 2027. In lieu of receiving their dividends in cash, holders of the Bank’s common shares m",
+     "url": "https://www.sec.gov/Archives/edgar/data/947263/000094726326000102/ex993.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "canada_rule_v1"
+    },
+    {
+     "field": "all",
+     "field_label": "TMX quote cross-check",
+     "value": "amount=1.16 ex=2027-01-08 pay=2027-01-31",
+     "quote": "",
+     "url": "https://money.tmx.com/graphql",
+     "host": "money.tmx.com",
+     "channel": "Exchange/T2",
+     "extractor": "tmx_quote"
+    }
+   ],
+   "note_default": "",
+   "metrics": {
+    "duration_s": 8.5,
+    "calls": 1,
+    "input_tokens": 3500,
+    "output_tokens": 360,
+    "tokens_total": 3860,
+    "cost_usd": 0.00198
+   },
+   "model": "gpt-4.1-mini",
+   "models": [
+    {
+     "model": "gpt-4.1-mini",
+     "calls": 1,
+     "input_tokens": 3500,
+     "output_tokens": 360,
+     "cost_usd": 0.00198
+    }
+   ],
+   "escalation_reason": []
+  },
+  {
+   "id": "ca:TRP",
+   "ticker": "TRP",
+   "region": "CA",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-11-05",
+   "event_date": "2026-12-31",
+   "event_date_label": "Record date",
+   "payment_date": "2027-01-29",
+   "amount": 0.8775,
+   "status": "verified",
+   "confidence": 5,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 2,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-11-05",
+    "amount_per_share": 0.8775,
+    "record_date": "2026-12-31",
+    "payment_date": "2027-01-29",
+    "ex_date": "2026-12-31"
+   },
+   "agent": {
+    "announcement_date": "2026-11-05",
+    "amount_per_share": 0.8775,
+    "record_date": "2026-12-31",
+    "payment_date": "2027-01-29",
+    "ex_date": "2026-12-31"
+   },
+   "missing": [],
+   "evidence": [
+    {
+     "field": "ticker",
+     "field_label": "Ticker",
+     "value": "TRP",
+     "quote": "<FILENAME>trp-09302026xexx991parta.htm <DESCRIPTION>NEWS RELEASE DATED NOVEMBER 5, 2026 <TEXT> <html><head> <!-- Document created using Wdesk --> <!-- Copyright 2026 Workiva --> <title>Document</title></head><body><div id=\"i0e381f",
+     "url": "https://www.sec.gov/Archives/edgar/data/1232384/000123238426000060/trp-09302026xexx991parta.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "record_date",
+     "field_label": "Record date",
+     "value": "2026-12-31",
+     "quote": "29, 2027, to shareholders of record at the close of business on Dec.",
+     "url": "https://www.sec.gov/Archives/edgar/data/1232384/000123238426000060/trp-09302026xexx991parta.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "payment_date",
+     "field_label": "payment_date",
+     "value": "2027-01-29",
+     "quote": "The common share dividend is payable on Jan.",
+     "url": "https://www.sec.gov/Archives/edgar/data/1232384/000123238426000060/trp-09302026xexx991parta.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "announcement_date",
+     "field_label": "Announcement date",
+     "value": "2026-11-05",
+     "quote": "<DESCRIPTION>NEWS RELEASE DATED NOVEMBER 5, 2026 <TEXT> <html><head> <!-- Document created using Wdesk --> <!-- Copyright 2026 Workiva --> <title>Document</title></head><body><div id=\"i0e381f9743684e7aafc51b4bd04e1ce7_1\"></div><div style=\"min-height:58",
+     "url": "https://www.sec.gov/Archives/edgar/data/1232384/000123238426000060/trp-09302026xexx991parta.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "amount_per_share",
+     "field_label": "amount_per_share",
+     "value": "0.8775",
+     "quote": "000000;font-family:'Calibri',sans-serif;font-size:10pt;font-weight:400;line-height:145%;padding-left:4.02pt\">TC Energy&#8217;s Board of Directors declared a quarterly dividend of $0.8775 per common share for the quarter ending Dec.&#160;31,&#160;2026</font></div><div style=\"padding-left:9pt;text-indent:-9pt\"><font styl",
+     "url": "https://www.sec.gov/Archives/edgar/data/1232384/000123238426000060/trp-09302026xexx991parta.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "all",
+     "field_label": "all",
+     "value": "",
+     "quote": "billion in third quarter 2025 ◦ Segmented earnings of $2.3 billion compared to $1.9 billion in third quarter 2025 • TC Energy’s Board of Directors declared a quarterly dividend of $0.8775 per common share for the quarter ending Dec. 31, 2026 • 2026 outlook: ◦ Comparable EBITDA is revised higher and now expected to be in the range of $11.8 to $12.0 billion 3 ◦ Comparable earnings per common share (EPS) outlook is expected to be higher than 2025, consistent with our 2025 Annual Report 1 Comparable",
+     "url": "https://www.sec.gov/Archives/edgar/data/1232384/000123238426000060/trp-09302026xexx991parta.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "canada_rule_v1"
+    },
+    {
+     "field": "all",
+     "field_label": "TMX quote cross-check",
+     "value": "amount=0.8775 ex=2026-12-31 pay=2027-01-29",
+     "quote": "",
+     "url": "https://money.tmx.com/graphql",
+     "host": "money.tmx.com",
+     "channel": "Exchange/T2",
+     "extractor": "tmx_quote"
+    }
+   ],
+   "note_default": "",
+   "metrics": {
+    "duration_s": 9.9,
+    "calls": 1,
+    "input_tokens": 3389,
+    "output_tokens": 426,
+    "tokens_total": 3815,
+    "cost_usd": 0.00204
+   },
+   "model": "gpt-4.1-mini",
+   "models": [
+    {
+     "model": "gpt-4.1-mini",
+     "calls": 1,
+     "input_tokens": 3389,
+     "output_tokens": 426,
+     "cost_usd": 0.00204
+    }
+   ],
    "escalation_reason": []
   },
   {
@@ -9591,36 +11340,75 @@
    "event_date": "2026-11-05",
    "event_date_label": "Record date",
    "payment_date": "2026-11-19",
-   "amount": "0.385",
-   "status": "indicative",
-   "confidence": 3,
+   "amount": 0.385,
+   "status": "verified",
+   "confidence": 4,
    "confidence_parts": {
-    "completeness": 1,
-    "authority": 2,
-    "verification": 0
+    "completeness": 2,
+    "authority": 1,
+    "verification": 1
    },
-   "gt_match": null,
-   "gt": {},
-   "agent": {
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-10-21",
+    "amount_per_share": 0.385,
     "record_date": "2026-11-05",
-    "payment_date": "2026-11-19"
+    "payment_date": "2026-11-19",
+    "ex_date": "2026-11-05"
+   },
+   "agent": {
+    "announcement_date": "2026-10-21",
+    "amount_per_share": 0.385,
+    "record_date": "2026-11-05",
+    "payment_date": "2026-11-19",
+    "ex_date": "2026-11-05"
    },
    "missing": [],
    "evidence": [
     {
-     "field": "all",
-     "field_label": "Q4 新闻稿 feed",
-     "value": "",
-     "quote": "",
-     "url": "https://investors.wasteconnections.com/feed/PressRelease.svc/GetPressReleaseList?LanguageId=1&bodyType=1",
+     "field": "record_date",
+     "field_label": "Record date",
+     "value": "2026-11-05",
+     "quote": "per common share of the Company, will be paid on November 19, 2026 to shareholders of record on the close of business on November 5, 2026.",
+     "url": "https://investors.wasteconnections.com/news/news-details/2026/Waste-Connections-Announces-10-0-Increase-in-Quarterly-Dividend/default.aspx",
      "host": "investors.wasteconnections.com",
-     "channel": "Issuer IR/T3",
-     "extractor": "issuer_q4_v1"
+     "channel": "SEC/T1",
+     "extractor": "rule"
     },
     {
      "field": "payment_date",
-     "field_label": "TMX pay date cross-check",
+     "field_label": "payment_date",
      "value": "2026-11-19",
+     "quote": "per common share of the Company, will be paid on November 19, 2026 to shareholders of record on the close of business on November 5, 2026.",
+     "url": "https://investors.wasteconnections.com/news/news-details/2026/Waste-Connections-Announces-10-0-Increase-in-Quarterly-Dividend/default.aspx",
+     "host": "investors.wasteconnections.com",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "amount_per_share",
+     "field_label": "amount_per_share",
+     "value": "0.385",
+     "quote": "The regular quarterly cash dividend, which increases to $0.385 U.S.",
+     "url": "https://investors.wasteconnections.com/news/news-details/2026/Waste-Connections-Announces-10-0-Increase-in-Quarterly-Dividend/default.aspx",
+     "host": "investors.wasteconnections.com",
+     "channel": "SEC/T1",
+     "extractor": "rule"
+    },
+    {
+     "field": "all",
+     "field_label": "all",
+     "value": "",
+     "quote": "as declared a regular quarterly cash dividend on the Company's common shares and approved a 10.0% increase in the dividend. The regular quarterly cash dividend, which increases to $0.385 U.S. per common share of the Company from $0.350 U.S. per common share of the Company, will be paid on November 19, 2026 to shareholders of record on the close of business on November 5, 2026. The Board intends to review the quarterly dividend each October, with a long-term objective of increasing the amount of ",
+     "url": "https://investors.wasteconnections.com/news/news-details/2026/Waste-Connections-Announces-10-0-Increase-in-Quarterly-Dividend/default.aspx",
+     "host": "investors.wasteconnections.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "canada_rule_v1"
+    },
+    {
+     "field": "all",
+     "field_label": "TMX quote cross-check",
+     "value": "amount=0.385 ex=2026-11-05 pay=2026-11-19",
      "quote": "",
      "url": "https://money.tmx.com/graphql",
      "host": "money.tmx.com",
@@ -9628,7 +11416,108 @@
      "extractor": "tmx_quote"
     }
    ],
-   "note_default": "Extracted from issuer Q4 press release; pay date cross-checked with TMX 2026-11-19",
+   "note_default": "",
+   "metrics": {
+    "duration_s": 9.2,
+    "calls": 1,
+    "input_tokens": 1027,
+    "output_tokens": 456,
+    "tokens_total": 1483,
+    "cost_usd": 0.00114
+   },
+   "model": "gpt-4.1-mini",
+   "models": [
+    {
+     "model": "gpt-4.1-mini",
+     "calls": 1,
+     "input_tokens": 1027,
+     "output_tokens": 456,
+     "cost_usd": 0.00114
+    }
+   ],
+   "escalation_reason": []
+  },
+  {
+   "id": "ca:ATD",
+   "ticker": "ATD",
+   "region": "CA",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "",
+   "event_date": "",
+   "event_date_label": "Record date",
+   "payment_date": "2026-12-17",
+   "amount": 0.235,
+   "status": "blocked",
+   "confidence": 1,
+   "confidence_parts": {
+    "completeness": 0,
+    "authority": 1,
+    "verification": 0
+   },
+   "gt_match": null,
+   "gt": {},
+   "agent": {},
+   "missing": [
+    "announcement_date",
+    "record_date",
+    "payment_date"
+   ],
+   "evidence": [
+    {
+     "field": "all",
+     "field_label": "TMX quote cross-check",
+     "value": "amount=0.235 ex=2026-12-03 pay=2026-12-17",
+     "quote": "",
+     "url": "https://money.tmx.com/graphql",
+     "host": "money.tmx.com",
+     "channel": "Exchange/T2",
+     "extractor": "tmx_quote"
+    }
+   ],
+   "note_default": "No SEC CIK (SEDAR+/IR only); TMX gives current amount/ex/pay only",
+   "metrics": {},
+   "model": "rules-only",
+   "models": [],
+   "escalation_reason": []
+  },
+  {
+   "id": "ca:RY",
+   "ticker": "RY",
+   "region": "CA",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "",
+   "event_date": "",
+   "event_date_label": "Record date",
+   "payment_date": "2027-02-24",
+   "amount": 1.89,
+   "status": "blocked",
+   "confidence": 1,
+   "confidence_parts": {
+    "completeness": 0,
+    "authority": 1,
+    "verification": 0
+   },
+   "gt_match": null,
+   "gt": {},
+   "agent": {},
+   "missing": [
+    "announcement_date",
+    "record_date",
+    "payment_date"
+   ],
+   "evidence": [
+    {
+     "field": "all",
+     "field_label": "TMX quote cross-check",
+     "value": "amount=1.89 ex=2027-01-26 pay=2027-02-24",
+     "quote": "",
+     "url": "https://money.tmx.com/graphql",
+     "host": "money.tmx.com",
+     "channel": "Exchange/T2",
+     "extractor": "tmx_quote"
+    }
+   ],
+   "note_default": "Dividend news release is a PDF exhibit (d103290dex991.pdf); no PDF extractor in this environment",
    "metrics": {},
    "model": "rules-only",
    "models": [],
@@ -9663,8 +11552,23 @@
    "escalated_cases": 4,
    "source": "reports/non-dividend-llm-results-clean.jsonl"
   },
-  "overall_cases": 60,
-  "overall_pass": 53
+  "canada": {
+   "cases": 20,
+   "evaluated": 18,
+   "pass": 18,
+   "blocked": 2,
+   "avg_duration_s": 10.7,
+   "avg_calls": 1.06,
+   "total_calls": 19,
+   "total_tokens": 66775,
+   "total_cost_usd": 0.0478,
+   "avg_cost_usd": 0.0027,
+   "avg_confidence": 4.28,
+   "evidence_coverage": 20,
+   "source": "reports/canada-runner-results.jsonl + data/canada-gt-draft.json"
+  },
+  "overall_cases": 80,
+  "overall_pass": 71
  },
  "types": [
   "CASH_DIVIDEND",

@@ -26,6 +26,7 @@
 
   const S = D.summary;
   const ND = S.non_dividend || {};
+  const CA = S.canada || {};
   const rows = D.rows;
   let STATIC_MODE = false;
   let LOCAL_HELPER = "";
@@ -45,21 +46,23 @@
   detectHelper();
 
   /* ---------- meta / KPIs ---------- */
-  $("#run-meta").textContent = "Data generated: " + new Date().toLocaleString("en-US", { hour12: false }) + " · 40-case dividend run + 20-case unified LLM non-dividend run";
+  $("#run-meta").textContent = "Data generated: " + new Date().toLocaleString("en-US", { hour12: false }) + " · 40-case US dividend run + 20-case US non-dividend + 20-name Canada cash-dividend pilot";
   $("#hero-total").textContent = num(rows.length);
-  const heroPass = (S.pass + (ND.pass || 0)) + "/" + (S.benchmark_cases + (ND.cases || 0));
+  const heroPass = (S.pass + (ND.pass || 0) + (CA.pass || 0)) + "/" + (S.benchmark_cases + (ND.cases || 0) + (CA.cases || 0));
   $("#hero-pass").textContent = heroPass;
-  const combinedCalls = (S.total_calls || 0) + (ND.total_calls || 0);
-  const combinedCost = (S.total_cost_usd || 0) + (ND.total_cost_usd || 0);
+  const combinedCalls = (S.total_calls || 0) + (ND.total_calls || 0) + (CA.total_calls || 0);
+  const combinedCost = (S.total_cost_usd || 0) + (ND.total_cost_usd || 0) + (CA.total_cost_usd || 0);
   const kpis = [
-    ["Event coverage", num(rows.length), "Dividend benchmark (40) + non-dividend LLM (20) + Canada pilot"],
+    ["Event coverage", num(rows.length), "US dividends (40) + US non-dividend (20) + Canada cash-dividend pilot (20)"],
     ["Dividend benchmark", pct(S.pass / S.benchmark_cases), S.pass + " / " + S.benchmark_cases + " core fields identical"],
     ["Non-dividend (LLM)", ND.cases ? (ND.pass + " / " + ND.cases) : "—",
       ND.cases ? ("CLEAN " + ND.clean_pass + "/" + ND.clean_cases + " · 4.1-mini default + 6.1-sol escalation on " + (ND.escalated_cases || 0) + "/" + ND.cases) : ""],
+    ["Canada cash div", CA.cases ? (CA.pass + " / " + CA.evaluated + (CA.blocked ? " (+" + CA.blocked + " blocked)" : "")) : "—",
+      CA.cases ? ("TMX + SEC/Q4; " + CA.cases + " names, " + CA.evidence_coverage + " with evidence") : ""],
     ["Avg confidence", S.avg_confidence + " / 5", "5 = every field from SEC or issuer official source"],
-    ["Avg time / case", "Div " + S.avg_duration_s + "s · Non-div " + (ND.avg_duration_s || 0) + "s", "Wall clock per case; non-dividend uses SEC cache + parallel fetch"],
-    ["Model calls", "Div " + S.avg_calls + " · Non-div " + (ND.avg_calls || 0), "Total " + num(combinedCalls) + " calls"],
-    ["Total cost (est.)", money(combinedCost), "Div " + money(S.total_cost_usd) + " · Non-div " + money(ND.total_cost_usd || 0)],
+    ["Avg time / case", "Div " + S.avg_duration_s + "s · Non-div " + (ND.avg_duration_s || 0) + "s · CA " + (CA.avg_duration_s || 0) + "s", "Wall clock per case; non-dividend uses SEC cache + parallel fetch"],
+    ["Model calls", "Div " + S.avg_calls + " · Non-div " + (ND.avg_calls || 0) + " · CA " + (CA.avg_calls || 0), "Total " + num(combinedCalls) + " calls"],
+    ["Total cost (est.)", money(combinedCost), "Div " + money(S.total_cost_usd) + " · Non-div " + money(ND.total_cost_usd || 0) + " · CA " + money(CA.total_cost_usd || 0)],
   ];
   $("#kpis").innerHTML = kpis.map(([label, value, sub]) =>
     `<div class="kpi"><b>${esc(value)}</b><span>${esc(label)}</span><span class="kpi-sub">${esc(sub)}</span></div>`).join("");
