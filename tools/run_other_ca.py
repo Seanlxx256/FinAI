@@ -221,9 +221,11 @@ def documents_for(cik, start, end, anchor=None, max_filings=8, max_docs=6, worke
             continue
     rows = []
     for chunk in chunks:
-        rows += [(f, d, a, doc) for f, d, a, doc in
-                 zip(chunk.get("form", []), chunk.get("filingDate", []),
-                     chunk.get("accessionNumber", []), chunk.get("primaryDocument", []))
+        forms = chunk.get("form", [])
+        items_list = chunk.get("items", [""] * len(forms))
+        rows += [(f, d, a, doc, it) for f, d, a, doc, it in
+                 zip(forms, chunk.get("filingDate", []), chunk.get("accessionNumber", []),
+                     chunk.get("primaryDocument", []), items_list)
                  if f in FORMS and start <= dt.date.fromisoformat(d) <= end]
     if anchor is not None:
         rows.sort(key=lambda row: (abs((dt.date.fromisoformat(row[1]) - anchor).days),
@@ -231,7 +233,7 @@ def documents_for(cik, start, end, anchor=None, max_filings=8, max_docs=6, worke
     rows = rows[:max_filings]
 
     def _fetch_index(row):
-        f, d, a, filing_primary = row
+        f, d, a, filing_primary, filing_items = row
         base = f"https://www.sec.gov/Archives/edgar/data/{cik}/{a.replace('-', '')}/"
         try:
             idx = json.loads(fetch(base + "index.json"))
@@ -250,7 +252,7 @@ def documents_for(cik, start, end, anchor=None, max_filings=8, max_docs=6, worke
                 return 3
             return 1 if low == (filing_primary or "").lower() else 2
         names.sort(key=_rank)
-        return (f, d, base, names[:max(max_docs, 6)])
+        return (f, d, a, base, names[:max(max_docs, 6)], filing_items)
 
     index_rows = []
     with ThreadPoolExecutor(max_workers=min(workers, max(1, len(rows)))) as pool:
@@ -258,19 +260,20 @@ def documents_for(cik, start, end, anchor=None, max_filings=8, max_docs=6, worke
             if res:
                 index_rows.append(res)
 
-    jobs = [(f, d, base, n) for (f, d, base, names) in index_rows for n in names]
+    jobs = [(f, d, a, base, n, items) for (f, d, a, base, names, items) in index_rows for n in names]
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        raws = list(pool.map(lambda job: fetch(job[2] + job[3]), jobs))
+        raws = list(pool.map(lambda job: fetch(job[3] + job[4]), jobs))
 
     out = []
-    for (f, d, base, n), raw in zip(jobs, raws):
+    for (f, d, a, base, n, items), raw in zip(jobs, raws):
         if not raw:
             continue
         try:
             text = parse_document(raw, url=base + n)["text"]
         except Exception:
             continue
-        out.append({"form": f, "filed": d, "url": base + n, "text": text})
+        out.append({"form": f, "filed": d, "url": base + n, "text": text,
+                    "items": items or "", "accession": a or ""})
     return out
 
 

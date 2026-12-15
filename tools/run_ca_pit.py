@@ -2,12 +2,21 @@
 """Point-in-time unified CA runner.
 
 Task input is ONLY ticker + announcement date (same contract as the dividend
-benchmark): the event family is inferred from the documents found in the
-point-in-time window [announcement - back_days, announcement + forward_days],
-then rule extraction runs and the LLM verifies globally (4.1-mini default,
-6.1-sol escalation on key date/amount conflicts).
+benchmark). The event family is inferred from the point-in-time window using:
 
-No GT family or answer-side anchor is passed to extraction.
+  1. 8-K item-code priority (2.01 completion, 1.01 material agreement,
+     2.02 earnings, 8.01 other events) and event-form filtering;
+  2. rule-extraction signatures (split ratio / merger target+cash / spin parent+child);
+  3. LLM family classification (gpt-4.1-mini primary, gpt-6.1-sol arbitration
+     when it disagrees with the rule prior).
+
+Extraction then runs for the selected family and the LLM verifies globally
+(mini default + sol escalation on key date/amount conflicts). No GT family or
+answer-side anchor is passed to extraction.
+
+PIT GT contract: only fields knowable at announcement are scored in `pit_pass`;
+completion dates / later child tickers are reported separately as confirmation
+fields. See docs/ca-pit-gt-contract.md.
 """
 from __future__ import annotations
 
@@ -28,6 +37,25 @@ from d2d.sources import ca_extract  # noqa: E402
 from d2d.ai import task_profiles  # noqa: E402
 
 OVERLAY_PATH = ROOT / "data/gt-announcement-overlay.json"
+FAMILIES = ("STOCK_SPLIT", "MERGER", "SPIN_OFF", "OTHER_CORPORATE_ACTION")
+EVENT_FORMS = {"8-K", "8-K/A", "425", "425/A", "S-4", "S-4/A", "10-12B", "10-12B/A", "DEFA14A"}
+MERGER_KW = re.compile(r"merger agreement|acquisition of|to acquire|acquire .{0,60} for|tender offer|definitive agreement", re.I)
+
+# Item-code priority hints (8-K items).
+ITEM_HINTS = {
+    "2.01": {"MERGER": 2, "SPIN_OFF": 2},   # completion of acquisition or disposition
+    "1.01": {"MERGER": 2, "SPIN_OFF": 1},   # entry into material definitive agreement
+    "2.02": {"STOCK_SPLIT": 1, "MERGER": 0, "SPIN_OFF": 0},  # earnings (split/dividend announcements)
+    "8.01": {"STOCK_SPLIT": 1, "MERGER": 0, "SPIN_OFF": 0},  # other events
+}
+
+# PIT GT contract: GT fields NOT knowable at announcement (later confirmations).
+PIT_FUTURE_FIELDS = {
+    "STOCK_SPLIT": set(),
+    "MERGER": {"completion_date"},
+    "SPIN_OFF": {"child_ticker", "completion_date"},
+    "OTHER_CORPORATE_ACTION": set(),
+}
 
 
 def task_anchor(ev: dict, overlay: dict):
@@ -40,8 +68,17 @@ def task_anchor(ev: dict, overlay: dict):
     return None, None, "missing"
 
 
-EVENT_FORMS = {"8-K", "8-K/A", "425", "425/A", "S-4", "S-4/A", "10-12B", "10-12B/A", "DEFA14A"}
-MERGER_KW = re.compile(r"merger agreement|acquisition of|to acquire|acquire .{0,60} for|tender offer|definitive agreement", re.I)
+def _item_hints(docs: list[dict]) -> dict:
+    hints = {"STOCK_SPLIT": 0, "MERGER": 0, "SPIN_OFF": 0}
+    for doc in docs:
+        if doc.get("form") not in EVENT_FORMS:
+            continue
+        items = doc.get("items") or ""
+        codes = {c.strip() for c in re.split(r"[,;\s]+", items) if c.strip()}
+        for code in codes:
+            for fam, weight in ITEM_HINTS.get(code, {}).items():
+                hints[fam] += weight
+    return hints
 
 
 def _signals(docs: list[dict], anchor: str, ticker: str, titles: dict):
@@ -75,57 +112,159 @@ def _signals(docs: list[dict], anchor: str, ticker: str, titles: dict):
             if k in ("child_name", "children", "tickers"):
                 continue
             spin.setdefault(k, v)
+    return split, merger, spin, {"split_kw": split_kw, "merger_kw": merger_kw, "spin_kw": spin_kw}
+
+
+def rule_family_scores(split, merger, spin, kw, item_hints):
     scores = {
         "STOCK_SPLIT": (5 if split.get("new_per_old") else 0)
         + (2 if split.get("effective_date") or split.get("legal_effective_date") or split.get("market_effective_date") else 0)
-        + (1 if split.get("record_date") else 0) + min(split_kw, 2),
+        + (1 if split.get("record_date") else 0) + min(kw["split_kw"], 2) + item_hints.get("STOCK_SPLIT", 0),
         "MERGER": (4 if merger.get("target") and merger.get("cash_consideration")
                    else (2 if merger.get("target") or merger.get("cash_consideration") else 0))
-        + (1 if merger.get("completion_date") else 0) + min(merger_kw, 2),
+        + (1 if merger.get("completion_date") else 0) + min(kw["merger_kw"], 2) + item_hints.get("MERGER", 0),
         "SPIN_OFF": (4 if spin.get("parent_ticker") and (spin.get("child_ticker") or spin.get("child_name"))
                      else (2 if spin.get("child_ticker") or spin.get("child_name") else 0))
-        + (1 if spin.get("completion_date") else 0) + min(spin_kw, 2),
+        + (1 if spin.get("completion_date") else 0) + min(kw["spin_kw"], 2) + item_hints.get("SPIN_OFF", 0),
     }
-    return split, merger, spin, scores
+    return scores
 
 
-def infer_family(docs: list[dict], anchor: str, ticker: str, titles: dict):
-    event_docs = [d for d in docs if d.get("form") in EVENT_FORMS] or docs
-    split, merger, spin, scores = _signals(event_docs, anchor, ticker, titles)
+def detect_rule_family(docs: list[dict], anchor: str, ticker: str, titles: dict):
+    """8-K-item-prioritised rule detection: event-form docs first, periodic reports only as fallback."""
+    event_docs = [d for d in docs if d.get("form") in EVENT_FORMS]
+    event_docs = event_docs or docs
+    item_hints = _item_hints(event_docs)
+    split, merger, spin, kw = _signals(event_docs, anchor, ticker, titles)
+    scores = rule_family_scores(split, merger, spin, kw, item_hints)
     if max(scores.values()) < 3:
-        split2, merger2, spin2, scores2 = _signals(docs, anchor, ticker, titles)
+        item_hints_all = _item_hints(docs)
+        split2, merger2, spin2, kw2 = _signals(docs, anchor, ticker, titles)
+        scores2 = rule_family_scores(split2, merger2, spin2, kw2, item_hints_all)
         if max(scores2.values()) > max(scores.values()):
-            split, merger, spin, scores = split2, merger2, spin2, scores2
-    family = max(scores, key=scores.get)
-    if scores[family] < 3:
-        return "OTHER_CORPORATE_ACTION", {}, scores
-    fields = {"STOCK_SPLIT": split, "MERGER": merger, "SPIN_OFF": spin}[family]
-    fields = {k: v for k, v in fields.items() if v not in (None, "")}
-    return family, fields, scores
+            split, merger, spin, kw, item_hints, scores = split2, merger2, spin2, kw2, item_hints_all, scores2
+    best = max(scores, key=scores.get)
+    family = best if scores[best] >= 3 else "OTHER_CORPORATE_ACTION"
+    all_fields = {"STOCK_SPLIT": split, "MERGER": merger, "SPIN_OFF": spin}
+    return family, all_fields, scores, item_hints, kw
 
 
-def evaluate_pit(ev: dict, fields: dict, family: str, anchor: str, forward_days: int) -> dict:
+def classify_family_llm(client, ticker: str, anchor: str, docs: list[dict],
+                        rule_family: str, rule_scores: dict, item_hints: dict) -> dict:
+    """LLM family classifier; receives 8-K items + rule prior and must verify independently."""
+    event_docs = [d for d in docs if d.get("form") in EVENT_FORMS] or docs
+    chosen = sorted(event_docs, key=lambda d: (
+        0 if d.get("form") in ("8-K", "8-K/A", "425", "425/A", "S-4", "S-4/A", "10-12B", "10-12B/A") else 1,
+        abs((base.dt.date.fromisoformat(d["filed"]) - base.dt.date.fromisoformat(anchor)).days)))[:6]
+    excerpts = "\n\n".join(
+        f"--- {d['form']} filed={d['filed']} items={d.get('items', '')} {d['url']}\n{d['text'][:1500]}"
+        for d in chosen)
+    user = (
+        f"Ticker {ticker}. Point-in-time task date (announcement date): {anchor}.\n"
+        "Identify which CORPORATE ACTION was announced around this date from the primary filings.\n"
+        "Choices: STOCK_SPLIT (forward/reverse stock split), MERGER (acquisition/merger/tender offer), "
+        "SPIN_OFF (spin-off/separation/exchange offer), OTHER_CORPORATE_ACTION (buyback, own-share tender, delisting, etc.).\n"
+        f"Rule-based prior: {rule_family} (scores={json.dumps(rule_scores)}, item_hints={json.dumps(item_hints)}). "
+        "The prior can be wrong; ignore routine mentions of older acquisitions/splits in periodic reports.\n"
+        "8-K item meanings: 2.01=completion of acquisition/disposition; 1.01=material definitive agreement; "
+        "2.02=earnings (may announce a split); 8.01=other events (split, buyback, etc.).\n\n"
+        "Documents:\n" + excerpts + "\n\n"
+        'Return JSON only: {"family": "<one of STOCK_SPLIT|MERGER|SPIN_OFF|OTHER_CORPORATE_ACTION>", '
+        '"confidence": 0.0-1.0, "reason": "short reason", "quote": "exact sentence", "source": "document URL"}.')
+    try:
+        response = client.complete(system="You classify corporate-action announcements for a US issuer.",
+                                   user=user, max_output_tokens=500, timeout=120)
+    except Exception:
+        return {"family": "", "confidence": 0.0, "reason": "classifier call failed"}
+    text = getattr(response, "text", "") or ""
+    parsed = {}
+    decoder = json.JSONDecoder()
+    for pos, char in enumerate(text):
+        if char != "{":
+            continue
+        try:
+            obj, _end = decoder.raw_decode(text[pos:])
+        except json.JSONDecodeError:
+            continue
+        if isinstance(obj, dict) and str(obj.get("family", "")).upper() in FAMILIES:
+            parsed = obj
+            break
+    if not parsed:
+        return {"family": "", "confidence": 0.0, "reason": "unparseable classifier output"}
+    fam = str(parsed.get("family", "")).upper()
+    try:
+        conf = float(parsed.get("confidence", 0.0) or 0.0)
+    except (TypeError, ValueError):
+        conf = 0.0
+    return {"family": fam, "confidence": max(0.0, min(1.0, conf)),
+            "reason": str(parsed.get("reason", ""))[:240],
+            "quote": str(parsed.get("quote", ""))[:280],
+            "source": str(parsed.get("source", ""))[:200]}
+
+
+def decide_family(rule_family: str, rule_scores: dict, docs: list[dict], ticker: str, anchor: str,
+                  item_hints: dict, args) -> tuple[str, dict]:
+    """Run LLM classifier; arbitrate with sol when it disagrees with the rule prior."""
+    meta = {"rule_family": rule_family, "llm_family": "", "llm_confidence": 0.0,
+            "family_model": "", "family_reason": "", "family_quote": "", "family_source": "",
+            "escalated": False}
+    if args.rules_only:
+        return rule_family, meta
+    primary = R._worker_client(args.verify_model)
+    if not primary:
+        return rule_family, meta
+    first = classify_family_llm(primary, ticker, anchor, docs, rule_family, rule_scores, item_hints)
+    meta.update({"llm_family": first.get("family", ""), "llm_confidence": first.get("confidence", 0.0),
+                 "family_model": args.verify_model, "family_reason": first.get("reason", ""),
+                 "family_quote": first.get("quote", ""), "family_source": first.get("source", "")})
+    chosen = first.get("family") or rule_family
+    # Conflict with rule prior -> arbitrate with the stronger model.
+    if args.escalate and first.get("family") and first["family"] != rule_family and args.escalate_model != args.verify_model:
+        esc = R._worker_client(args.escalate_model)
+        if esc:
+            second = classify_family_llm(esc, ticker, anchor, docs, rule_family, rule_scores, item_hints)
+            if second.get("family"):
+                chosen = second["family"]
+                meta.update({"family_model": args.escalate_model, "escalated": True,
+                             "llm_family": second["family"], "llm_confidence": second.get("confidence", 0.0),
+                             "family_reason": second.get("reason", ""), "family_quote": second.get("quote", ""),
+                             "family_source": second.get("source", "")})
+    return chosen, meta
+
+
+def evaluate_pit(ev: dict, fields: dict, family: str, anchor: str, forward_days: int,
+                 evidence: list[dict]) -> dict:
+    """Score against the PIT GT contract: announced fields vs later-confirmation fields."""
     hits, total, detail = base.evaluate(ev["family"], ev["dates"], ev["terms"], fields)
-    anchor_day = base.dt.date.fromisoformat(anchor)
-    knowable_total = knowable_hits = 0
-    future_fields = []
-    for field, item in detail.items():
-        gt_value = str(item.get("gt", ""))
-        if field.endswith("_date") and re.fullmatch(r"\d{4}-\d{2}-\d{2}", gt_value):
-            if base.dt.date.fromisoformat(gt_value) > anchor_day + base.dt.timedelta(days=forward_days):
-                future_fields.append(field)
-                continue
-        knowable_total += 1
-        knowable_hits += 1 if item.get("ok") else 0
+    expected = set(detail)
+    future_roles = PIT_FUTURE_FIELDS.get(ev["family"], set())
+    future_fields = sorted(expected & future_roles)
+    announced_fields = sorted(expected - future_roles)
+    pit_hits = sum(1 for f in announced_fields if detail[f].get("ok"))
+    future_hits = sum(1 for f in future_fields if detail[f].get("ok"))
     family_ok = family == ev["family"]
+    late_evidence = []
+    filed_by_field = {}
+    for e in evidence or []:
+        filed_by_field.setdefault(e.get("field"), set()).add(str(e.get("filed") or ""))
+    for f in announced_fields:
+        dates = {d for d in filed_by_field.get(f, set()) if d}
+        if dates and all(d > anchor for d in dates):
+            late_evidence.append(f)
     return {
         "family_ok": family_ok,
         "full_pass": bool(family_ok and total and hits == total),
-        "pit_pass": bool(family_ok and total > 0 and knowable_hits == knowable_total),
+        "pit_expected": announced_fields,
+        "pit_hits": pit_hits,
+        "pit_total": len(announced_fields),
+        "pit_pass": bool(family_ok and announced_fields and pit_hits == len(announced_fields)),
+        "pit_na": not announced_fields,
+        "confirmation_fields": future_fields,
+        "confirmation_hits": future_hits,
+        "confirmation_total": len(future_fields),
+        "late_evidence_fields": late_evidence,
         "hits": hits, "total": total,
-        "knowable_hits": knowable_hits, "knowable_total": knowable_total,
         "missing": [f for f, v in detail.items() if not v.get("ok")],
-        "future_fields": future_fields,
     }
 
 
@@ -140,8 +279,9 @@ def process(ev: dict, cmap: dict, titles: dict, overlay: dict, args) -> dict | N
     docs = base.documents_for(cmap[ticker], ann - base.dt.timedelta(days=args.back_days),
                               ann + base.dt.timedelta(days=args.forward_days), anchor=ann,
                               max_filings=args.max_filings, max_docs=args.max_docs)
-    family, rule_fields, scores = infer_family(docs, anchor, ticker, titles)
-    got = dict(rule_fields)
+    rule_family, all_fields, rule_scores, item_hints, kw = detect_rule_family(docs, anchor, ticker, titles)
+    family, family_meta = decide_family(rule_family, rule_scores, docs, ticker, anchor, item_hints, args)
+    got = dict(all_fields.get(family, {}))
     rule_keys = set(got.keys())
     rule_snapshot = dict(got)
     rule_evidence = R._build_evidence(got, docs, {}, set(got.keys()))
@@ -215,10 +355,19 @@ def process(ev: dict, cmap: dict, titles: dict, overlay: dict, args) -> dict | N
                     verdict_log[k] = "difference_without_quote_kept_rule"
     stats = base.get_stats()
     evidence = R._build_evidence(got, docs, llm_quotes, rule_keys)
-    score = evaluate_pit(ev, got, family, anchor, args.forward_days)
+    score = evaluate_pit(ev, got, family, anchor, args.forward_days, evidence)
     return {
         "event": ev["id"], "ticker": ticker,
-        "family_gt": ev["family"], "family_detected": family, "family_scores": scores,
+        "family_gt": ev["family"], "family_detected": family,
+        "family_rule": family_meta.get("rule_family", rule_family),
+        "family_llm": family_meta.get("llm_family", ""),
+        "family_confidence": family_meta.get("llm_confidence", 0.0),
+        "family_model": family_meta.get("family_model", ""),
+        "family_reason": family_meta.get("family_reason", ""),
+        "family_quote": family_meta.get("family_quote", ""),
+        "family_source": family_meta.get("family_source", ""),
+        "family_escalated": family_meta.get("escalated", False),
+        "family_scores": rule_scores, "item_hints": item_hints,
         "task_anchor": anchor, "anchor_source": anchor_source,
         "fields": got, "evidence": evidence,
         "verification": {"model_used": "+".join(models_used) if models_used else "rules-only",
@@ -227,7 +376,8 @@ def process(ev: dict, cmap: dict, titles: dict, overlay: dict, args) -> dict | N
                          "corrections": corrections, "verdicts": verdict_log},
         "metrics": {"duration_s": round(time.monotonic() - started, 2), "documents": len(docs),
                     "requests": stats.get("requests", 0), "bytes": stats.get("bytes", 0),
-                    "model_calls": sum(u["calls"] for u in models_usage),
+                    "model_calls": sum(u["calls"] for u in models_usage)
+                    + (1 if family_meta.get("family_model") else 0),
                     "input_tokens": sum(u["input_tokens"] for u in models_usage),
                     "output_tokens": sum(u["output_tokens"] for u in models_usage),
                     "cost_usd": round(sum(u["cost_usd"] for u in models_usage), 6),
@@ -240,7 +390,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", default="")
     ap.add_argument("--llm", action="store_true", default=True)
-    ap.add_argument("--rules-only", action="store_true")
+    ap.add_argument("--rules-only", action="store_true", help="disable LLM family classification and verification")
     ap.add_argument("--verify-model", default=R.VERIFY_MODEL_DEFAULT)
     ap.add_argument("--escalate-model", default=R.ESCALATE_MODEL_DEFAULT)
     ap.add_argument("--no-escalate", dest="escalate", action="store_false", default=True)
@@ -257,14 +407,13 @@ def main() -> None:
     overlay = json.loads(OVERLAY_PATH.read_text()) if OVERLAY_PATH.exists() else {}
     cmap = base.cik_map()
     titles = base.title_map()
-    results = [None] * len(events)
+    results: list = [None] * len(events)
     with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
         futs = {pool.submit(process, ev, cmap, titles, overlay, args): i for i, ev in enumerate(events)}
         for fut, i in futs.items():
             results[i] = fut.result()
     rows = [r for r in results if r]
-    lines = [json.dumps(r, ensure_ascii=False) for r in rows]
-    text = "\n".join(lines) + "\n"
+    text = "\n".join(json.dumps(r, ensure_ascii=False) for r in rows) + "\n"
     if args.out:
         Path(args.out).write_text(text)
     else:
@@ -272,8 +421,11 @@ def main() -> None:
     ran = [r for r in rows if "fields" in r]
     fam_ok = sum(1 for r in ran if r["score"]["family_ok"])
     full = sum(1 for r in ran if r["score"]["full_pass"])
-    pit = sum(1 for r in ran if r["score"]["pit_pass"])
-    print(f"events={len(ran)} skipped={len(rows)-len(ran)} | family_ok={fam_ok}/{len(ran)} | full_pass={full}/{len(ran)} | pit_pass={pit}/{len(ran)}", file=sys.stderr)
+    pit_ran = [r for r in ran if not r["score"].get("pit_na")]
+    pit = sum(1 for r in pit_ran if r["score"]["pit_pass"])
+    print(f"events={len(ran)} skipped={len(rows) - len(ran)} | family_ok={fam_ok}/{len(ran)} "
+          f"| full_pass={full}/{len(ran)} | pit_pass={pit}/{len(pit_ran)} (na={len(ran) - len(pit_ran)})",
+          file=sys.stderr)
 
 
 if __name__ == "__main__":

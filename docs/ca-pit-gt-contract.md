@@ -1,0 +1,32 @@
+# 非股息 PIT（时点）GT 与任务契约
+
+## 1. 任务输入
+- **只有 ticker + 公告日**（`announcement_date` / `disclosure_date`，取首次公开披露日；GT 缺失时用 `data/gt-announcement-overlay.json` 并标注来源）。
+- **不传入 family**：事件类型须由系统在窗口文档中发现（8-K item 优先级 + 规则先验 + LLM 分类）。
+- 发现窗口：`[公告日 - back_days, 公告日 + forward_days]`，默认 `back=14, forward=60`（与股息发现窗口同构）。
+
+## 2. 什么是"公告时可知字段"（PIT GT 口径）
+按 family 定义字段角色，**后续确认字段不计入 PIT 分数**：
+
+| Family | PIT 计分（公告时可知）| 后续确认（另列，不计入 pit_pass）|
+|---|---|---|
+| STOCK_SPLIT | `new_per_old`, `record_date`, `effective_date`, `legal_effective_date`, `market_effective_date` | —（拆股比例与日期均属公告条款；若仅见于公告后的修订文件，则记入 `late_evidence_fields`）|
+| MERGER | `target`, `cash_consideration` | `completion_date` |
+| SPIN_OFF | `parent_ticker` | `child_ticker`, `completion_date` |
+| OTHER_CORPORATE_ACTION | `description` | — |
+
+- `pit_pass = family 正确 且 PIT 计分字段全部命中`；`pit_expected` 为空的交易（如 GT 仅有 completion_date 的 AVGO/MSFT 并购）记为 `pit_na`，不纳入 pit_pass 分母。
+- `full_pass` 仍按全部 GT 字段计（含后续确认字段），仅作参考。
+- `late_evidence_fields`：PIT 字段的证据全部来自公告日之后的文件时列出（提示该字段并非公告时可知）。
+- 评测产物需同时报告：family 正确率、pit_pass、full_pass、confirmation 命中（completion/child ticker）、late evidence。
+
+## 3. 已知 GT 缺口（需要补）
+- AVGO–VMware、MSFT–Activision 的 GT 只有 `completion_date`（无 target/cash），PIT 下无可计分公告字段 → `pit_na`；建议补 target / consideration。
+- EW–Autus 无公告日（overlay 待补）；补前该题跳过。
+- 拆股日期虽按公告条款处理，但若 GT 日期实际只在数月后的修订文件中出现（而非公告/招股/新闻稿），需在 GT 中标记 `disclosed_at`；当前以 `late_evidence_fields` 暴露。
+
+## 4. 发现侧优先级
+1. 8-K items：`2.01`（完成收购/处置）→ MERGER/SPIN_OFF；`1.01`（重大协议）→ MERGER/SPIN_OFF；`8.01`/`2.02` → 拆股/其他；`425`/`S-4`/`10-12B` → MERGER/SPIN_OFF。
+2. 规则签名：拆股 ratio；并购 target+cash；分拆 parent+child / separation 文本。
+3. LLM family 分类（4.1-mini；与规则先验冲突时升级 6.1-sol 仲裁）。
+4. 忽略 10-Q/10-K 中对历史交易的常规提及（仅当事件类文件无信号时回退）。

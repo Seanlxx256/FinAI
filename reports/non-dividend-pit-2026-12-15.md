@@ -26,3 +26,21 @@
 - 原 non-div runner 的 17/20（输入含 family + 答案侧 anchor）**不是公平的时点任务结果**；改成 ticker+公告日后，首版规则发现=13/19 family、7/19 full、9/19 pit。
 - 下一步：① LLM family 分类 + 8-K item 优先级；② 定义 PIT GT 字段集/窗口口径；③ 补 EW 公告日；④ 再跑 A/B 与 webapp 更新。
 - 证据：`reports/non-dividend-pit-results.jsonl`、`data/gt-announcement-overlay.json`。
+
+## 14:20 更新：LLM family 分类 + 8-K item 优先级 + PIT GT 口径
+
+### 实现
+1. **8-K item 优先级**：`ITEM_HINTS`（2.01/1.01→并购或分拆；2.02/8.01→拆股等）；family 检测先用事件类文件（8-K/425/S-4/10-12B），周期性报告只在事件文件无信号时回退；`documents_for` 现返回 `items`/`accession` 供分类使用。
+2. **LLM family 分类**：`classify_family_llm()`（4.1-mini）；与规则先验冲突时升级 6.1-sol 仲裁；记录 `family_rule / family_llm / family_model / family_reason / family_quote`。
+3. **PIT GT 口径**：见 `docs/ca-pit-gt-contract.md`；`PIT_FUTURE_FIELDS`：并购 completion_date、分拆 child_ticker+completion_date 属"后续确认"，不计入 pit_pass；拆股条款日期计公告时可知；另报 `late_evidence_fields`（证据全在公告日之后）与 confirmation 命中。
+
+### 结果（19 可运行；EW 缺公告日）
+| 指标 | 上一版 | 本版 |
+|---|---|---|
+| family 正确 | 13/19 | **17/19** |
+| full PASS | 7/19 | 7/19 |
+| PIT PASS（announced fields）| — | **10/17**（2 题 pit_na：AVGO/MSFT 仅有 completion）|
+| 平均耗时 / 成本 | 18.4s / $0.254 | **30.4s / $0.195**（43 次调用，含分类与升级）|
+- LLM 纠正了规则误判的 6 题：AZO（rule split→merger）、MMM（split→spin）、JNJ/WDC（merger→spin）、BURL/PLTR（merger→other）；AZO/WDC 触发 sol 仲裁。
+- 仍错 2 题：**AMZN–One Medical**（rule+mini 均判 STOCK_SPLIT，被 10-Q 的 20-for-1 叙述干扰）、**AVGO 拆股**（rule MERGER；mini 判 OTHER，未命中 10-for-1 条款）。→ 下一步：分类器摘录改为**关键词命中片段**（split/merger/separation 句附近），而非文档前 1500 字；AVGO 拆股/AMZN 并购预计可修。
+- 其他：AMD target/cash 证据来自公告后文件（late_evidence 标记）；JNJ parent 也有 late evidence；拆股/分拆 parent 大多 PIT pass；并购 target/cash 抽取仍偏弱（AMD/AZO/AMZN 0-1/2），与 early PIT 版一致，需加强 announce-time 文档选择。
