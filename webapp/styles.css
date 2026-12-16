@@ -177,3 +177,60 @@ tbody td{padding:10px 9px}
 .conf-tip-fixed div{margin-top:2px;color:#ddd}
 .conf.low .conf-num{color:var(--red);border-bottom-color:var(--red)}
 .conf-legend{font-size:12px;color:var(--muted);margin:0 0 10px;letter-spacing:.01em}
+
+/* R29 (2026-12-16): core dividend fields visible in the main table; no trackpad needed.
+   Main table keeps Announcement / Ex-date / Record / Pay / Amount / Currency / Status / Confidence.
+   Secondary columns (model, sources, evidence URL, GT detail, review note) live in the expandable row. */
+.table-tools{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0 8px;border-top:1px solid var(--ink)}
+.table-tools .muted{max-width:920px;line-height:1.45}
+.scroll-tools{display:flex;gap:6px;flex-shrink:0}
+.scroll-tools .btn{padding:6px 10px;font-size:14px;line-height:1;min-width:34px;text-transform:none;letter-spacing:0}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.table-wrap{border-top:0!important;overflow-x:auto;scrollbar-width:auto;scrollbar-color:#999 #f0f0f0;outline:none}
+.table-wrap:focus-visible{box-shadow:inset 0 0 0 2px var(--red)}
+.table-wrap::-webkit-scrollbar{height:12px}
+.table-wrap::-webkit-scrollbar-track{background:#f0f0f0}
+.table-wrap::-webkit-scrollbar-thumb{background:#999;border-radius:6px}
+.table-wrap::-webkit-scrollbar-thumb:hover{background:#555}
+table{min-width:1040px!important}
+thead th{position:sticky;top:0;z-index:4}
+thead th:first-child{left:0;z-index:6;background:var(--white);box-shadow:1px 0 0 var(--line-strong)}
+tbody td.ticker{position:sticky;left:0;z-index:3;background:var(--white);box-shadow:1px 0 0 var(--line);white-space:nowrap}
+tbody tr:hover td.ticker{background:var(--wash)}
+tbody tr.detail-row td{background:var(--white)!important}
+tbody td.date-cell{white-space:nowrap;font-variant-numeric:tabular-nums}
+.market-type{white-space:nowrap}
+.market-type .mk{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.details-col{text-align:center;white-space:nowrap;width:54px}
+.expand{border:1px solid var(--line-strong);background:var(--white);width:28px;height:28px;font-size:16px;line-height:1;cursor:pointer;border-radius:0;color:var(--ink)}
+.expand:hover{border-color:var(--red);color:var(--red)}
+.note-edit{margin-top:12px;display:flex;flex-direction:column;gap:4px}
+.note-edit label{display:flex;flex-direction:column;gap:4px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.note-edit input{font-family:var(--sans);font-size:12px;padding:7px 8px;border:1px solid var(--line);width:100%;max-width:420px}
+.note-edit input:focus{border-color:var(--red);outline:none}
+.chip.derived{border-color:var(--red);color:var(--red)}
+@media (max-width:900px){.table-tools{flex-direction:column;align-items:flex-start}.scroll-tools{align-self:flex-end}}
+
+/* Keep expanded detail content from widening the main table: constrain grid children and wrap long URLs. */
+.detail{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+.detail>div{min-width:0}
+.detail a,.detail .q,.detail .meta,.evidence-list li,.trigger-note{overflow-wrap:anywhere;word-break:break-word}
+.detail table,.detail table.mini{width:100%;min-width:0!important;table-layout:fixed}
+.detail table.mini td,.detail table.mini th{white-space:normal}
+tr.detail-row td{white-space:normal}
+
+/* Compact table on narrower laptops so all core columns stay visible without scrolling where possible. */
+@media (max-width:1200px){
+  table{min-width:920px!important}
+  thead th{padding:9px 6px;font-size:9px;letter-spacing:.08em}
+  tbody td{padding:9px 6px;font-size:12px}
+  .badge{font-size:9px;padding:2px 5px;letter-spacing:.06em}
+  .market-type .mk{font-size:10px}
+  .event-sub{font-size:10px}
+  .details-col{width:40px}
+  .expand{width:24px;height:24px;font-size:14px}
+}
+
+/* Long non-dividend terms (e.g. "Approximately $3.5 billion, net of cash acquired") must wrap,
+   otherwise they stretch the Amount column and push Status/Conf/Details off-screen on 1024px laptops. */
+tbody td.num{white-space:normal;max-width:170px;overflow-wrap:anywhere}

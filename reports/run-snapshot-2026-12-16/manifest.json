@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-16T02:24:14Z",
+ "generated_at": "2026-12-16T08:47:08Z",
  "purpose": "compact (<2MB) run snapshot for webapp reproducibility without /tmp artifacts",
  "sources": {
-  "dividend": "/tmp/full40_auto (auto-merged IR registry)",
+  "dividend": "reports/us-dividend-core6-rules-results.json (fresh rules-only 40-case run, 2026-12-16; LLM provider 429)",
   "non_dividend": "reports/non-dividend-pit-results.jsonl (ticker+announcement only)",
   "canada": "reports/canada-runner-results.jsonl"
  },
  "metrics": {
-  "dividend": "36/40",
+  "dividend": "36/40 core6 (announcement/amount/ex-date/record/pay/currency; 4 failures DOV/LOW-2026-08-28/MAR/MCD)",
   "non_dividend": {
    "cases": 20,
    "full_pass": 12,
@@ -41,7 +41,8 @@
     "ATD"
    ],
    "note": "RY resolved via official RBC IR lead (T3_issuer_lead)"
-  }
+  },
+  "dividend_note": "ex_date derived via US T+1 rule; currency explicit or evidence-derived; old 4-core agent run (36/40) preserved in git history and reports/full40-auto-results.json"
  },
  "files": {
   "canada-runner-results.jsonl": {
@@ -49,26 +50,26 @@
    "sha256": "b39dc8e230006f80"
   },
   "dividend-results.json": {
-   "bytes": 142375,
-   "sha256": "7441e7374ef11b40"
+   "bytes": 156493,
+   "sha256": "597e5c73603280f0"
   },
   "dividend-summary.json": {
-   "bytes": 263,
-   "sha256": "3b1a280d25f6117b"
+   "bytes": 517,
+   "sha256": "87e975ffa5902ecd"
   },
   "dividend-webapp-rows.json": {
-   "bytes": 230715,
-   "sha256": "7d693fa97d1066c1"
+   "bytes": 212361,
+   "sha256": "f5d521a4c24be6d1"
   },
   "non-dividend-pit-results.jsonl": {
    "bytes": 93774,
    "sha256": "6393023e201c6ee9"
   }
  },
- "total_bytes": 600849,
+ "total_bytes": 596867,
  "durable_fallback": {
   "dividend_webapp_rows": "dividend-webapp-rows.json",
   "dividend_summary": "dividend-summary.json",
-  "note": "used by webapp/build_data.py + tools/refresh_webapp.py when /tmp/full40_auto is absent"
+  "note": "used by webapp/build_data.py + tools/refresh_webapp.py; US dividend rows are now the core6 rules-only run (2026-12-16)"
  }
 }

@@ -52,6 +52,14 @@
 
 
 
+
+## Webapp 更新 + 表格 UX（2026-12-16 16:55）
+- **webapp 已更新到 core6 rules-only run**：快照 `reports/run-snapshot-2026-12-16/` 的美国 dividend 三件套+manifest 已切换（36/40；ex_date/currency 核心字段；失败仍 DOV/LOW-08-28/MAR/MCD）；非股息 PIT 与 Canada 不变；整体仍 **80 行 / 67 通过**；`data/webapp-run.json` 指向快照，`check_webapp_fresh` 通过。
+- **主表**只保留核心列（Ticker / Market·Type / Announcement / Ex-date·Event / Record / Pay / Amount / Currency / Status+GT / Conf. / Details），6 个 US dividend core 字段直接可见；Model/Sources/Evidence URL/GT 字段对比/Review note/Metrics 全部进展开行（点击行或 +），详情含 Derived/T1 rule 与 GT vs Agent。
+- **无触控板优化**：1440 与 1024 实测核心列一屏可见；Ticker sticky；顶部 ←/→ 按钮、Shift+滚轮、聚焦后 ←/→ 键、加粗滚动条；长金额/URL 换行；窄屏才滚动。预览图 `webapp/preview-core6-table.png` / `-detail.png`。
+- **导出** CSV/HTML/XLSX 增 Ex-date / Record Date / Currency / Derived rule 列；export tests 通过；`final_regression` 新增 webapp core6 检查 → **26/26 passed**。
+- 历史 LLM agent core4 run（36/40）仍保存在 git 历史与 `reports/full40-auto-results.json`；旧 4-core 复评 33/40 记录在 `reports/us-dividend-core6-rescore-old-full40.json`。
+
 ## 美股 40 题 GT 增补 ex_date/currency + 新跑一轮（2026-12-16 16:15）
 - **GT**：40/40 补 `ex_date`（US T+1 规则推导；40 条 record 均为营业日 → ex=record；JNJ 原显式一致；URI 旧显式 11-10 与 T+1 冲突，GT=11-11）与 `currency`（全部 USD），并**升为核心**：core 6 字段（announcement_date/amount_per_share/record_date/payment_date/ex_date/currency）；optional 余 6 个（board_approval_date/amount_basis/pre_split_amount_per_share/declaration_total_per_share/installment_count/installment_number）。落库为 event_versions 新版本（39×v2 + 1×v3），审计 `data/us-dividend-core6-backfill.json`、CSV `data/us-dividend-core6-gt.csv`。
 - **评分/runner**：`load_incidents` core6；`FIELD_MAP` 加 currency；`evaluate` 支持证据推导（ex_date 缺失→T+1；候选显式 ex_date 保留以便抓错；currency 先同案候选，再金额语境文档证据，无证据不臆造）；`run_independent_discovery` output_schema required 加 ex_date/currency。

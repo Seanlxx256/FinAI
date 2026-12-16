@@ -13,6 +13,7 @@
   const FIELD_ORDER = [
     ["announcement_date", "announcement", ["announcement_date"]],
     ["amount_per_share", "amount", ["amount_per_share", "distribution_amount", "amount"]],
+    ["currency", "currency", ["currency"]],
     ["record_date", "record", ["record_date"]],
     ["payment_date", "pay", ["payment_date", "pay_date"]],
     ["new_per_old", "ratio", ["new_per_old"]],
@@ -154,8 +155,8 @@
     const status = (r) => (L.status && L.status[r.status]) || r.status || "";
     const channels = evidenceColumns(list);
     const headers = [
-      "Ticker", "Region", "CA Type", "Model", "Announcement Date", "Event Date", "Event Type",
-      "Amount / Ratio", "Payment Date", "Status", "Confidence", "GT Result", "Field Check",
+      "Ticker", "Region", "CA Type", "Model", "Announcement Date", "Ex-date", "Record Date", "Event Date", "Event Type",
+      "Amount / Ratio", "Currency", "Payment Date", "Status", "Confidence", "GT Result", "Field Check",
       "Missing Fields", ...channels.map(([, h]) => h), "Evidence Count", "Review Note",
     ];
     const lines = [headers.join(",")];
@@ -177,8 +178,8 @@
       const review = notes[r.id] || r.note_default || "";
       lines.push([
         r.ticker, region(r), type(r), r.model || "",
-        r.announcement_date || "", r.event_date || "", r.event_date_label || "",
-        r.amount || "", r.payment_date || "", status(r), conf, gtResult, check.text,
+        r.announcement_date || "", r.ex_date || "", r.record_date || "", r.event_date || "", r.event_date_label || "",
+        r.amount || "", r.currency || "", r.payment_date || "", status(r), conf, gtResult, check.text,
         missing, ...ecols, allUrls.size, review,
       ].map(escCsv).join(","));
     }
@@ -215,7 +216,7 @@
     const L = opts.labels || {};
     const label = (map, v, fallback) => (map && map[v]) || (fallback || v) || "";
     const hasNote = rows.some((r) => notes[r.id] || r.note_default);
-    const cols = ["Ticker", "Region", "CA Type", "Ann Date", "Event Date", "Amount / Ratio", "Payment", "Status", "GT", "Field Check", "Evidence", "Model"];
+    const cols = ["Ticker", "Region", "CA Type", "Ann Date", "Ex-date", "Record", "Pay", "Event", "Amount / Ratio", "Currency", "Status", "GT", "Field Check", "Evidence", "Model"];
     if (hasNote) cols.push("Note");
     let html = '<!DOCTYPE html><html><head><meta charset="utf-8"><style>'
       + "body{margin:0;padding:16px;background:#f4f4f4;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:#111}"
@@ -246,9 +247,12 @@
         + '<td class="nowrap">' + escHtml(label(L.region, r.region, r.region)) + "</td>"
         + '<td class="nowrap">' + escHtml(label(L.type, r.ca_type, r.ca_type)) + "</td>"
         + '<td class="nowrap">' + escHtml(r.announcement_date || "") + "</td>"
-        + '<td class="nowrap">' + escHtml(r.event_date || "") + (r.event_date_label ? '<div class="muted">' + escHtml(r.event_date_label) + "</div>" : "") + "</td>"
-        + "<td><b>" + escHtml(r.amount || "—") + "</b>" + (r.payment_date ? '<div class="muted">pay ' + escHtml(r.payment_date) + "</div>" : "") + "</td>"
+        + '<td class="nowrap">' + escHtml(r.ex_date || "—") + "</td>"
+        + '<td class="nowrap">' + escHtml(r.record_date || "—") + "</td>"
         + '<td class="nowrap">' + escHtml(r.payment_date || "—") + "</td>"
+        + '<td class="nowrap">' + escHtml(r.event_date || "") + (r.event_date_label ? '<div class="muted">' + escHtml(r.event_date_label) + "</div>" : "") + "</td>"
+        + "<td><b>" + escHtml(r.amount || "—") + "</b></td>"
+        + '<td class="nowrap">' + escHtml(r.currency || "—") + "</td>"
         + '<td class="nowrap"><span class="' + stCls + '">' + escHtml(label(L.status, r.status, r.status)) + "</span>" + (conf ? '<div class="muted">conf ' + escHtml(conf) + "</div>" : "") + "</td>"
         + '<td class="nowrap"><span class="' + gt[1] + '">' + gt[0] + "</span></td>"
         + "<td>" + escHtml(fieldCheck(r).text) + "</td>"
@@ -340,8 +344,8 @@
     const notes = opts.notes || {};
     const L = opts.labels || {};
     const label = (map, v, fallback) => (map && map[v]) || (fallback || v) || "";
-    const headers = ["Ticker", "Region", "CA Type", "Model", "Announcement Date", "Event Date", "Event Type",
-      "Amount / Ratio", "Payment Date", "Status", "Confidence", "GT Result", "Field Check", "Missing Fields",
+    const headers = ["Ticker", "Region", "CA Type", "Model", "Announcement Date", "Ex-date", "Record Date", "Event Date", "Event Type",
+      "Amount / Ratio", "Currency", "Payment Date", "Status", "Confidence", "GT Result", "Field Check", "Missing Fields",
       "SEC / T1 URL(s)", "IR / T3 URL(s)", "Exchange / T2 URL(s)", "Evidence Count", "Review Note"];
     const matrix = [headers];
     for (const r of rows) {
@@ -358,8 +362,8 @@
       for (const e of r.evidence || []) if (e && e.url) allUrls.add(e.url);
       matrix.push([
         r.ticker, label(L.region, r.region, r.region), label(L.type, r.ca_type, r.ca_type), r.model || "",
-        r.announcement_date || "", r.event_date || "", r.event_date_label || "", r.amount || "",
-        r.payment_date || "", label(L.status, r.status, r.status), conf,
+        r.announcement_date || "", r.ex_date || "", r.record_date || "", r.event_date || "", r.event_date_label || "", r.amount || "",
+        r.currency || "", r.payment_date || "", label(L.status, r.status, r.status), conf,
         r.gt_match === true ? "Match" : r.gt_match === false ? "Mismatch" : "No GT",
         fieldCheck(r).text, missing, urlCell("SEC/T1"), urlCell("Issuer IR/T3"), urlCell("Exchange/T2"),
         String(allUrls.size), notes[r.id] || r.note_default || "",
@@ -367,7 +371,7 @@
     }
     return matrix;
   }
-  const XLSX_WIDTHS = [9, 13, 15, 17, 13, 12, 12, 11, 12, 11, 16, 10, 52, 15, 52, 42, 36, 8, 32];
+  const XLSX_WIDTHS = [9, 13, 15, 17, 13, 11, 11, 12, 14, 12, 10, 12, 11, 16, 10, 52, 15, 52, 42, 36, 8, 32];
   function buildXlsx(rows, opts) {
     const matrix = xlsxMatrix(rows, opts);
     const ncol = matrix[0].length;

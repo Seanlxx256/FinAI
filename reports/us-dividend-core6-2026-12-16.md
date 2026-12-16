@@ -69,8 +69,8 @@
 - **不可直接等同于"模型更强"**：新 run 是 rules-only、旧 run 是 LLM agent；两者 discovery/IR registry 相同但模型不同；新 run 的 ex_date/currency 含推导成分。
 - **ex_date 推导**：39/40 并非原文显式 quote（JNJ 原 GT 有显式 ex_date，且与推导一致）；US 交易所规则允许显式推导（`d2d/contract.py` 已如此设计）。若要求"ex_date 必须原文 quote"，需单列更严口径（当前仅 JNJ 等显式）。
 - **currency 推导**：先同案候选显式 currency，再金额语境证据（`$0.63` 等），无证据不臆造；BMY 最初因快照含 EUR 噪声被误推 EUR，后改为金额语境优先 → USD；说明推导逻辑对噪声敏感，已用测试/证据约束。
-- **历史产物**：`reports/run-snapshot-2026-12-16`（40 行 webapp 快照，36/40，旧 4-core）未替换；`full40-auto-2026-12-15.md` 等历史报告仍有效但口径为 core4。新 run 在 `runs/model-local/us40-core6-rules-2026-12-16/`（gitignore）与 `reports/` 副本。
-- **未做**：LLM agent 新跑（429）；webapp/CSV/XLSX 切换到 core6；把 ex_date/currency 列加入 webapp；T2（美股无）。
+- **历史产物**：`full40-auto-2026-12-15.md`、`reports/full40-auto-results.json` 仍为历史 LLM agent core4 36/40（保存在 git 历史）；**webapp 快照 `reports/run-snapshot-2026-12-16/` 已切到本轮 core6 rules-only run（36/40）**；新 run 在 `runs/model-local/us40-core6-rules-2026-12-16/`（gitignore）与 `reports/` 副本。
+- **未做**：LLM agent 新跑（429）；T2（美股无）。
 
 ## 6. 复现/检查
 ```bash
@@ -85,3 +85,11 @@ python3 tools/run_incident_tasks.py --out runs/model-local/us40-core6-rules-2026
 ```
 - 输出：`data/us-dividend-core6-gt.csv`、`data/us-dividend-core6-backfill.json`、`reports/us-dividend-core6-rescore-old-full40.json`、`reports/us-dividend-core6-rules-results.json`（+ initial/reflection）、`data/us-dividend-core6-rules-summary.json`。
 - 下一步：LLM 配额恢复后跑一轮 **agent + core6**（与 rules-only 同口径对照）；再决定是否把 webapp/快照切到 core6 并展示 ex_date/currency 列。
+
+## 7. Webapp 更新与表格 UX（2026-12-16 16:55）
+- **数据已更新**：快照 `reports/run-snapshot-2026-12-16/` 的 `dividend-webapp-rows.json` / `dividend-results.json` / `dividend-summary.json` / `manifest.json` 已切到 core6 rules-only 40 条 run（36/40；ex_date、currency 进入 GT 与 agent 字段；4 个失败仍 DOV/LOW-08-28/MAR/MCD）；webapp 80 行 / 67 通过、Canada 19/19+ATD、PIT 不变；`data/webapp-run.json` 指向快照；`check_webapp_fresh` 通过。
+- **主表核心字段直接可见**：`Ticker · Market/Type · Announcement · Ex-date/Event · Record · Pay · Amount · Currency · Status(+GT ✓/✗) · Conf. · Details`；模型、Sources、Evidence URL、GT 字段对比、review note、run metrics 全部移入**展开行**（点击行或 +；详情里含 6 个 core 字段 GT vs Agent、证据原文/URL、Derived/T1 rule 推导项、confidence breakdown、模型与 metrics）。
+- **无触控板优化**：核心列默认一屏可见（1440/1024 实测均无需横向滚动即可看到 6 个 core 字段；长金额/长 URL 自动换行，避免把右侧列顶出屏幕）；Ticker 列 sticky；表格上方有 **← / →** 按钮、**Shift+滚轮**横向滚动、聚焦表格后 ←/→ 键；滚动条加粗；窄屏才滚动，并有文字提示；点击整行也可展开。
+- **导出同步**：CSV/HTML email/XLSX 增加 `Ex-date / Record Date / Currency` 与 `Derived/T1 rule URL(s)` 列；`fieldCheck` 纳入 currency，AAPL 等通过行显示 "all 6 fields match"；export tests 更新通过。
+- **实现文件**：`webapp/build_data.py`（core6 字段、推导证据、confidence total=7、rules-only timing note）、`webapp/app.js`、`webapp/index.html`、`webapp/styles.css`、`webapp/export.js`、`webapp/export.test.cjs`、`webapp/README.md`；快照见 `reports/run-snapshot-2026-12-16/`；预览图 `webapp/preview-core6-table.png`、`webapp/preview-core6-detail.png`。
+- **final_regression** 新增 webapp core6 检查 → **26/26 passed**；全套测试通过。

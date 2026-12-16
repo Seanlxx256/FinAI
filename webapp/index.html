@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FinAI · Corporate Actions Evidence</title>
-<link rel="stylesheet" href="styles.css?v=c8965de761">
+<link rel="stylesheet" href="styles.css?v=8426aaa273">
 </head>
 <body>
 <header class="topbar">
@@ -27,7 +27,7 @@
     <div>
       <p class="eyebrow">POINT-IN-TIME · FIRST-PARTY EVIDENCE</p>
       <h1>Corporate Actions Evidence</h1>
-      <p class="lede">Every field traces back to an SEC filing or an issuer's official page. Third-party leads are navigation only and never enter the evidence chain.</p>
+      <p class="lede">Every field traces back to an SEC filing or an issuer's official page — or a contract-allowed derivation (US T+1 ex-date from record date; currency from explicit/amount-context USD evidence). Third-party leads are navigation only and never enter the evidence chain.</p>
     </div>
     <div class="hero-side">
       <div class="hero-stat"><span id="hero-total">—</span><small>EVENTS</small></div>
@@ -53,7 +53,7 @@
         <option value="3">≥ 3</option><option value="4">≥ 4</option><option value="5">= 5</option></select></label>
       <label>Evidence source<select id="f-channel"><option value="">All</option>
         <option value="SEC/T1">SEC / T1</option><option value="Issuer IR/T3">Issuer IR / T3</option>
-        <option value="Exchange/T2">Exchange / T2</option><option value="none">No evidence (blocked)</option></select></label>
+        <option value="Exchange/T2">Exchange / T2</option><option value="Derived/T1 rule">Derived / T1 rule</option><option value="none">No evidence (blocked)</option></select></label>
       <label class="search">Search<input id="f-q" type="search" placeholder="ticker / event / note"></label>
       <button id="reset" class="btn ghost">Reset</button>
     </div>
@@ -65,23 +65,29 @@
     </div>
   </section>
 
-  <section class="table-wrap">
+  <div class="table-tools" aria-label="table navigation">
+    <span class="muted" id="table-hint">Core fields are shown directly: Announcement · Ex-date · Record · Pay · Amount · Currency. Expand a row for evidence, GT comparison, model, metrics and notes.</span>
+    <span class="scroll-tools">
+      <button id="scroll-left" class="btn ghost" type="button" title="Scroll table left" aria-label="Scroll table left">←</button>
+      <button id="scroll-right" class="btn ghost" type="button" title="Scroll table right" aria-label="Scroll table right">→</button>
+    </span>
+  </div>
+
+  <section class="table-wrap" tabindex="0" aria-label="Corporate actions table; scroll horizontally with shift+wheel or arrow buttons">
     <table id="ca-table">
       <thead>
         <tr>
           <th data-sort="ticker">Ticker</th>
-          <th data-sort="region">Region</th>
-          <th data-sort="ca_type">CA type</th>
-          <th>Model</th>
-          <th data-sort="event_date">Event date</th>
-          <th class="num">Amount / ratio</th>
+          <th data-sort="region">Market / Type</th>
+          <th data-sort="announcement_date">Announcement</th>
+          <th data-sort="ex_date">Ex-date / Event</th>
+          <th data-sort="record_date">Record</th>
+          <th data-sort="payment_date">Pay</th>
+          <th data-sort="amount" class="num">Amount</th>
+          <th data-sort="currency">Currency</th>
           <th data-sort="status">Status</th>
-          <th data-sort="confidence">Confidence</th>
-          <th>Sources</th>
-          <th>Evidence URL</th>
-          <th>GT</th>
-          <th>Review note</th>
-          <th></th>
+          <th data-sort="confidence">Conf.</th>
+          <th class="details-col">Details</th>
         </tr>
       </thead>
       <tbody id="tbody"></tbody>
@@ -104,6 +110,7 @@
           <li><b>T1 Regulator</b> · SEC EDGAR (8-K / 10-Q / 10-K / XBRL)</li>
           <li><b>T2 Exchange</b> · NYSE / TMX (current-period checks; not used for historical backfill)</li>
           <li><b>T3 Issuer IR</b> · official newsroom / Q4 press release body</li>
+          <li><b>Derived / T1 rule</b> · contract-allowed derivation: US T+1 ex-date from record date; currency from explicit/amount-context USD evidence</li>
           <li class="muted">Third-party leads (wire copies, search snippets) locate official pages only; they never become evidence.</li>
         </ul>
       </div>
@@ -112,7 +119,7 @@
         <ul class="sources">
           <li><b>Time</b> · wall-clock duration per case (seconds)</li>
           <li><b>Cost</b> · estimated from model price table (input/output tokens × rates)</li>
-          <li><b>GT</b> · ground-truth comparison: ✓ all fields match / ✗ mismatch / — no GT (pilot)</li>
+          <li><b>GT</b> · ground-truth comparison: ✓ all core fields match / ✗ mismatch / — no GT (pilot). US dividend core = announcement + amount + ex-date + record + pay + currency; expand a row for field-level GT vs Agent.</li>
           <li><b>Note</b> · saved in browser localStorage and included in the CSV export</li>
         </ul>
       </div>
@@ -145,8 +152,8 @@
   </form>
 </dialog>
 
-<script src="export.js?v=b1c4b75959"></script>
-<script src="data.js?v=c5f262ef99"></script>
-<script src="app.js?v=e66075180f"></script>
+<script src="export.js?v=f0440e1f67"></script>
+<script src="data.js?v=5027b6dbcc"></script>
+<script src="app.js?v=f78a410370"></script>
 </body>
 </html>

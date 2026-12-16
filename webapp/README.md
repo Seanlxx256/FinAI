@@ -6,7 +6,7 @@
 
 | 数据 | 来源 |
 |---|---|
-| 40 笔股息权威跑 | `/tmp/full40_auto`（auto-merged IR registry，2026-12-15，36/40；可通过 `CA_RUN_DIR` 或 `build_data.py` 自动选择；无该目录时回退 `/tmp/full40final`）|
+| 40 笔股息权威跑 | `reports/run-snapshot-2026-12-16/`（**core6 rules-only run，2026-12-16，36/40**；announcement/amount/ex-date/record/pay/currency 六个核心字段；旧 4-core LLM agent run 保存在 git 历史与 `reports/full40-auto-results.json`）|
 | 证据 URL | discovery 候选的 accession（SEC 归档目录）/ 发行人 Q4 feed |
 | 置信度 | 完整性 2 + 权威性 2 + 一致性 1（满分 5）|
 | 耗时/调用/tokens/成本 | model-budget reservation 的 input/output tokens、latency；按 `data/model-prices.json` 估算 |
@@ -16,7 +16,7 @@
 ## 重新生成数据
 
 ```bash
-python3 webapp/build_data.py      # 生成 webapp/data.json + data.js（默认取 /tmp/full40_auto，其次 /tmp/full40final）
+python3 webapp/build_data.py      # 生成 webapp/data.json + data.js（默认取 CA_RUN_DIR / 指针 / 快照 reports/run-snapshot-2026-12-16）
 CA_RUN_DIR=/path/to/run python3 webapp/build_data.py   # 指定其他股息 run
 ```
 
@@ -176,7 +176,7 @@ format, not a layout format. The email action now solves layout on every client:
 
 
 ### PIT provenance banner (2026-12-16 R19)
-- The hero run-meta line now states when the non-dividend PIT result is composed (R11 full run + R12 deterministic EW/NVDA fixes) and that the dividend row is the R0 baseline because the LLM provider returned HTTP 429 from 04:35 onward; see `reports/llm-429-incident-2026-12-16.md`.
+- The hero run-meta line states when the non-dividend PIT result is composed (R11 full run + R12 deterministic EW/NVDA fixes) and, since 2026-12-16, that the US dividend row is the **core6 rules-only run (36/40; LLM 429)** with ex-date via US T+1 rule and evidence-derived USD currency; the historical LLM agent run (core4 36/40; core6 rescore 33/40) is preserved in git history and `reports/full40-auto-results.json`. See `reports/us-dividend-core6-2026-12-16.md` and `reports/llm-429-incident-2026-12-16.md`.
 
 
 ### Durable dividend snapshot fallback (2026-12-16)
@@ -188,3 +188,10 @@ format, not a layout format. The email action now solves layout on every client:
 ### 扩展示例（2026-12-16 11:15）
 - 加拿大验证集已从 20 家扩展到 40 家（新增 18 verified GT + 2 blocked）；详见 `reports/canada-expanded-validation-2026-12-16.md`。Webapp 仍展示原 20 家 pilot（80 行/67 通过），扩展验证结果单列在 `reports/`，未混入 overall。
 - 币种复核：新增 18 家中 11 家以 USD 宣告；原 19 家中 WCN 亦为 USD（已修正 GT）；webapp 当前未展示 currency 列，后续可将 currency/frequency 纳入 schema。
+
+## 2026-12-16: core6 GT + table UX（无触控板友好）
+- **US dividend GT 核心字段 6 个**：`announcement_date, amount_per_share, record_date, payment_date, ex_date, currency`（ex_date 按 US T+1 规则；currency=USD 或金额语境证据推导）。webapp 快照已切到 **core6 rules-only 40 条 run（36/40）**；非股息 PIT / Canada 不变。
+- **主表只保留核心列**：Ticker · Market/Type · Announcement · Ex-date/Event · Record · Pay · Amount · Currency · Status · Conf. · Details。模型、来源、证据 URL、GT 字段对比、review note、run metrics 全部收进**展开行**（点击行或 +）。
+- **无触控板优化**：核心列默认一屏可见；Ticker 列 sticky；表格上方有 **← / →** 按钮、Shift+滚轮横向滚动、聚焦表格后 ←/→ 键；滚动条加粗可见；窄屏才需要横向滚动。
+- **主要文件**：`webapp/app.js`（主表/详情/滚动控制）、`webapp/index.html`（表头/滚动工具）、`webapp/styles.css`（sticky/滚动条/详情样式）、`webapp/export.js`（CSV/HTML/XLSX 增加 Ex-date / Record Date / Currency 列）、`webapp/build_data.py`（核心字段、推导证据、confidence total=7）。
+- **数据口径**：`reports/us-dividend-core6-2026-12-16.md`：旧 agent core4 36/40 → core6 33/40；新一轮 rules-only core6 36/40（初始 29/40 + 证据推导 7 题）；快照 `reports/run-snapshot-2026-12-16/` 的 dividend 三件套已更新，manifest 更新哈希。

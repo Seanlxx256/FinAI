@@ -1,4 +1,13 @@
 {
+ "schema_version": "core6-2026-12-16",
+ "dividend_core_fields": [
+  "announcement_date",
+  "amount_per_share",
+  "record_date",
+  "payment_date",
+  "ex_date",
+  "currency"
+ ],
  "generated_from": "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/reports/run-snapshot-2026-12-16 [committed dividend snapshot rows] + reports/non-dividend-pit-results.jsonl + reports/canada-runner-results.jsonl",
  "rows": [
   {
@@ -7,10 +16,13 @@
    "region": "US",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-11-02",
+   "ex_date": "2026-11-12",
+   "record_date": "2026-11-12",
    "event_date": "2026-11-12",
    "event_date_label": "Record date",
    "payment_date": "2026-11-16",
    "amount": "0.27",
+   "currency": "USD",
    "status": "verified",
    "confidence": 5,
    "confidence_parts": {
@@ -23,7 +35,9 @@
     "announcement_date": "2026-11-02",
     "amount_per_share": "0.27",
     "record_date": "2026-11-12",
-    "payment_date": "2026-11-16"
+    "payment_date": "2026-11-16",
+    "ex_date": "2026-11-12",
+    "currency": "USD"
    },
    "agent": {
     "distribution_amount": "0.27",
@@ -32,6 +46,7 @@
     "record_date": "2026-11-12",
     "announcement_date": "2026-11-02",
     "ticker": "AAPL",
+    "ex_date": "2026-11-12",
     "amount_per_share": "0.27",
     "payment_date": "2026-11-16"
    },
@@ -157,32 +172,24 @@
      "channel": "SEC/T1",
      "extractor": "task_announcement_date_v1",
      "source_type": "sec_filing"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date (derived)",
+     "value": "2026-11-12",
+     "quote": "Derived from record date via US T+1 settlement rule (effective 2024-05-28): ex-date = record date when a business day; else previous business day.",
+     "url": "",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "t_plus_1_derived_ex_date_v1"
     }
    ],
    "note_default": "",
    "metrics": {
-    "calls": 4,
-    "input_tokens": 4245,
-    "output_tokens": 247,
-    "cached_input_tokens": 3419,
-    "model_latency_ms": 20315,
-    "web_search_calls": 0,
-    "cost_usd": 0.0045,
-    "duration_s": 87,
-    "tokens_total": 4492,
-    "cost_per_call": 0.00112,
-    "latency_share": 0.234
+    "duration_s": 0
    },
-   "model": "gpt-6.1-sol",
-   "models": [
-    {
-     "model": "gpt-6.1-sol",
-     "calls": 4,
-     "input_tokens": 4245,
-     "output_tokens": 247,
-     "cost_usd": 0.0045
-    }
-   ],
+   "model": "rules-only",
+   "models": [],
    "escalation_reason": []
   },
   {
@@ -191,10 +198,13 @@
    "region": "US",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-09-10",
+   "ex_date": "2026-10-15",
+   "record_date": "2026-10-15",
    "event_date": "2026-10-15",
    "event_date_label": "Record date",
    "payment_date": "2026-11-16",
    "amount": "1.73",
+   "currency": "USD",
    "status": "verified",
    "confidence": 5,
    "confidence_parts": {
@@ -207,7 +217,9 @@
     "announcement_date": "2026-09-10",
     "amount_per_share": "1.73",
     "record_date": "2026-10-15",
-    "payment_date": "2026-11-16"
+    "payment_date": "2026-11-16",
+    "ex_date": "2026-10-15",
+    "currency": "USD"
    },
    "agent": {
     "distribution_amount": "1.73",
@@ -216,6 +228,7 @@
     "record_date": "2026-10-15",
     "announcement_date": "2026-09-10",
     "ticker": "ABBV",
+    "ex_date": "2026-10-15",
     "amount_per_share": "1.73",
     "payment_date": "2026-11-16"
    },
@@ -385,32 +398,24 @@
      "channel": "SEC/T1",
      "extractor": "task_announcement_date_v1",
      "source_type": "sec_filing"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date (derived)",
+     "value": "2026-10-15",
+     "quote": "Derived from record date via US T+1 settlement rule (effective 2024-05-28): ex-date = record date when a business day; else previous business day.",
+     "url": "",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "t_plus_1_derived_ex_date_v1"
     }
    ],
    "note_default": "",
    "metrics": {
-    "calls": 3,
-    "input_tokens": 3070,
-    "output_tokens": 286,
-    "cached_input_tokens": 1793,
-    "model_latency_ms": 11994,
-    "web_search_calls": 0,
-    "cost_usd": 0.0056,
-    "duration_s": 76,
-    "tokens_total": 3356,
-    "cost_per_call": 0.00187,
-    "latency_share": 0.158
+    "duration_s": 0
    },
-   "model": "gpt-6.1-sol",
-   "models": [
-    {
-     "model": "gpt-6.1-sol",
-     "calls": 3,
-     "input_tokens": 3070,
-     "output_tokens": 286,
-     "cost_usd": 0.0056
-    }
-   ],
+   "model": "rules-only",
+   "models": [],
    "escalation_reason": []
   },
   {
@@ -419,10 +424,13 @@
    "region": "US",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-10-30",
+   "ex_date": "2027-01-15",
+   "record_date": "2027-01-15",
    "event_date": "2027-01-15",
    "event_date_label": "Record date",
    "payment_date": "2027-02-16",
    "amount": "1.82",
+   "currency": "USD",
    "status": "verified",
    "confidence": 5,
    "confidence_parts": {
@@ -435,7 +443,9 @@
     "announcement_date": "2026-10-30",
     "amount_per_share": "1.82",
     "record_date": "2027-01-15",
-    "payment_date": "2027-02-16"
+    "payment_date": "2027-02-16",
+    "ex_date": "2027-01-15",
+    "currency": "USD"
    },
    "agent": {
     "distribution_amount": "1.82",
@@ -444,6 +454,7 @@
     "record_date": "2027-01-15",
     "announcement_date": "2026-10-30",
     "ticker": "ABBV",
+    "ex_date": "2027-01-15",
     "amount_per_share": "1.82",
     "payment_date": "2027-02-16"
    },
@@ -560,85 +571,22 @@
      "source_type": "sec_filing"
     },
     {
-     "field": "amount_per_share",
-     "field_label": "Amount / share",
-     "value": "1.82",
-     "quote": "",
-     "url": "",
-     "host": "",
-     "channel": "SEC/T1",
-     "extractor": "amount_increase_target_v1",
-     "source_type": "sec_filing"
-    },
-    {
-     "field": "currency",
-     "field_label": "currency",
-     "value": "USD",
-     "quote": "",
-     "url": "",
-     "host": "",
-     "channel": "SEC/T1",
-     "extractor": "currency_explicit_v1",
-     "source_type": "sec_filing"
-    },
-    {
-     "field": "payment_date",
-     "field_label": "Payment date",
-     "value": "2027-02-16",
-     "quote": "",
-     "url": "",
-     "host": "",
-     "channel": "SEC/T1",
-     "extractor": "pay_payable_v1",
-     "source_type": "sec_filing"
-    },
-    {
-     "field": "record_date",
-     "field_label": "Record date",
+     "field": "ex_date",
+     "field_label": "Ex-date (derived)",
      "value": "2027-01-15",
-     "quote": "",
+     "quote": "Derived from record date via US T+1 settlement rule (effective 2024-05-28): ex-date = record date when a business day; else previous business day.",
      "url": "",
      "host": "",
-     "channel": "SEC/T1",
-     "extractor": "record_holders_v1",
-     "source_type": "sec_filing"
-    },
-    {
-     "field": "announcement_date",
-     "field_label": "Announcement date",
-     "value": "2026-10-30",
-     "quote": "",
-     "url": "",
-     "host": "",
-     "channel": "SEC/T1",
-     "extractor": "task_announcement_date_v1",
-     "source_type": "sec_filing"
+     "channel": "Derived/T1 rule",
+     "extractor": "t_plus_1_derived_ex_date_v1"
     }
    ],
    "note_default": "",
    "metrics": {
-    "calls": 3,
-    "input_tokens": 3070,
-    "output_tokens": 256,
-    "cached_input_tokens": 1793,
-    "model_latency_ms": 11536,
-    "web_search_calls": 0,
-    "cost_usd": 0.0053,
-    "duration_s": 66,
-    "tokens_total": 3326,
-    "cost_per_call": 0.00177,
-    "latency_share": 0.175
+    "duration_s": 0
    },
-   "model": "gpt-6.1-sol",
-   "models": [
-    {
-     "model": "gpt-6.1-sol",
-     "calls": 3,
-     "input_tokens": 3070,
-     "output_tokens": 256,
-     "cost_usd": 0.0053
-    }
-   ],
+   "model": "rules-only",
+   "models": [],
    "escalation_reason": []
   },
   {
@@ -647,10 +595,13 @@
    "region": "US",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-08-06",
+   "ex_date": "2026-09-22",
+   "record_date": "2026-09-22",
    "event_date": "2026-09-22",
    "event_date_label": "Record date",
    "payment_date": "2026-10-14",
    "amount": "0.125",
+   "currency": "USD",
    "status": "verified",
    "confidence": 5,
    "confidence_parts": {
@@ -664,6 +615,8 @@
     "amount_per_share": "0.125",
     "record_date": "2026-09-22",
     "payment_date": "2026-10-14",
+    "ex_date": "2026-09-22",
+    "currency": "USD",
     "board_approval_date": "2026-08-05",
     "amount_basis": "post_split",
     "pre_split_amount_per_share": "0.25"
@@ -678,6 +631,7 @@
     "board_approval_date": "2026-08-05",
     "announcement_date": "2026-08-06",
     "ticker": "APH",
+    "ex_date": "2026-09-22",
     "amount_per_share": "0.125",
     "payment_date": "2026-10-14"
    },
@@ -902,32 +856,24 @@
      "channel": "SEC/T1",
      "extractor": "task_announcement_date_v1",
      "source_type": "sec_filing"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date (derived)",
+     "value": "2026-09-22",
+     "quote": "Derived from record date via US T+1 settlement rule (effective 2024-05-28): ex-date = record date when a business day; else previous business day.",
+     "url": "",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "t_plus_1_derived_ex_date_v1"
     }
    ],
    "note_default": "",
    "metrics": {
-    "calls": 7,
-    "input_tokens": 6171,
-    "output_tokens": 680,
-    "cached_input_tokens": 0,
-    "model_latency_ms": 27062,
-    "web_search_calls": 0,
-    "cost_usd": 0.0191,
-    "duration_s": 120,
-    "tokens_total": 6851,
-    "cost_per_call": 0.00273,
-    "latency_share": 0.226
+    "duration_s": 0
    },
-   "model": "gpt-6.1-sol",
-   "models": [
-    {
-     "model": "gpt-6.1-sol",
-     "calls": 7,
-     "input_tokens": 6171,
-     "output_tokens": 680,
-     "cost_usd": 0.0191
-    }
-   ],
+   "model": "rules-only",
+   "models": [],
    "escalation_reason": []
   },
   {
@@ -936,10 +882,13 @@
    "region": "US",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-10-28",
+   "ex_date": "2026-12-22",
+   "record_date": "2026-12-22",
    "event_date": "2026-12-22",
    "event_date_label": "Record date",
    "payment_date": "2027-01-13",
    "amount": "0.15",
+   "currency": "USD",
    "status": "verified",
    "confidence": 5,
    "confidence_parts": {
@@ -953,6 +902,8 @@
     "amount_per_share": "0.15",
     "record_date": "2026-12-22",
     "payment_date": "2027-01-13",
+    "ex_date": "2026-12-22",
+    "currency": "USD",
     "board_approval_date": "2026-10-27"
    },
    "agent": {
@@ -962,6 +913,7 @@
     "record_date": "2026-12-22",
     "announcement_date": "2026-10-28",
     "ticker": "APH",
+    "ex_date": "2026-12-22",
     "amount_per_share": "0.15",
     "payment_date": "2027-01-13"
    },
@@ -971,8 +923,8 @@
      "field": "amount_per_share",
      "field_label": "Amount / share",
      "value": "0.15",
-     "quote": "spectively ● Acquired Empire Electronics and signed definitive agreements to acquire AdvancedPCB, Dexgreen Limited and Humanetics Sensors ● Increases quarterly dividend by 20% to $0.15 per share ● Announces a new three-year, $4 billion stock repurchase program Wallingford, Connecticut, October 28, 2026.",
-     "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926119421/aph-ex99d1.htm",
+     "quote": "On October 27, 2026, the Company announced the approval of an increase to the Company’s quarterly dividend on its Common Stock from $0.125 per share to $0.15 per share, which is effective with dividends declared in the fourth quarter of 2026 and reflects the impact of the recent stock split in September 2026.",
+     "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926119421/aph-20261028x8k.htm",
      "host": "www.sec.gov",
      "channel": "SEC/T1",
      "extractor": "amount_increase_target_v1",
@@ -983,7 +935,7 @@
      "field_label": "currency",
      "value": "USD",
      "quote": "",
-     "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926119421/aph-ex99d1.htm",
+     "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926119421/aph-20261028x8k.htm",
      "host": "www.sec.gov",
      "channel": "SEC/T1",
      "extractor": "currency_explicit_v1",
@@ -993,8 +945,8 @@
      "field": "announcement_date",
      "field_label": "Announcement date",
      "value": "2026-10-28",
-     "quote": "Limited and Humanetics Sensors ● Increases quarterly dividend by 20% to $0.15 per share ● Announces a new three-year, $4 billion stock repurchase program Wallingford, Connecticut, October 28, 2026.",
-     "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926119421/aph-ex99d1.htm",
+     "quote": "AMPHENOL CORPORATION_ October 28, 2026 0000820313 false 0000820313 us-gaap:CommonClassAMember 2026-10-28 2026-10-28 0000820313 aph:UnsecuredSeniorNotes3Point125PercentDueJune2032Member 2026-10-28 2026-10-28 0000820313 aph:Senior3.875NotesDueMay2034Member 2026-10-2",
+     "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926119421/aph-20261028x8k.htm",
      "host": "www.sec.gov",
      "channel": "SEC/T1",
      "extractor": "task_announcement_date_v1",
@@ -1004,8 +956,8 @@
      "field": "payment_date",
      "field_label": "Payment date",
      "value": "2027-01-13",
-     "quote": "The new dividend amount will be paid on January 13, 2027 to shareholders of record as of December 22, 2026.",
-     "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926119421/aph-ex99d1.htm",
+     "quote": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926119421/aph-20261028x8k.htm",
      "host": "www.sec.gov",
      "channel": "SEC/T1",
      "extractor": "pay_payable_v1",
@@ -1015,8 +967,8 @@
      "field": "record_date",
      "field_label": "Record date",
      "value": "2026-12-22",
-     "quote": "The new dividend amount will be paid on January 13, 2027 to shareholders of record as of December 22, 2026.",
-     "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926119421/aph-ex99d1.htm",
+     "quote": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926119421/aph-20261028x8k.htm",
      "host": "www.sec.gov",
      "channel": "SEC/T1",
      "extractor": "record_holders_v1",
@@ -1065,32 +1017,24 @@
      "channel": "SEC/T1",
      "extractor": "task_announcement_date_v1",
      "source_type": "sec_filing"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date (derived)",
+     "value": "2026-12-22",
+     "quote": "Derived from record date via US T+1 settlement rule (effective 2024-05-28): ex-date = record date when a business day; else previous business day.",
+     "url": "",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "t_plus_1_derived_ex_date_v1"
     }
    ],
    "note_default": "",
    "metrics": {
-    "calls": 5,
-    "input_tokens": 3917,
-    "output_tokens": 514,
-    "cached_input_tokens": 0,
-    "model_latency_ms": 29131,
-    "web_search_calls": 0,
-    "cost_usd": 0.013,
-    "duration_s": 108,
-    "tokens_total": 4431,
-    "cost_per_call": 0.0026,
-    "latency_share": 0.27
+    "duration_s": 0
    },
-   "model": "gpt-6.1-sol",
-   "models": [
-    {
-     "model": "gpt-6.1-sol",
-     "calls": 5,
-     "input_tokens": 3917,
-     "output_tokens": 514,
-     "cost_usd": 0.013
-    }
-   ],
+   "model": "rules-only",
+   "models": [],
    "escalation_reason": []
   },
   {
@@ -1099,10 +1043,13 @@
    "region": "US",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-09-02",
+   "ex_date": "2026-09-21",
+   "record_date": "2026-09-21",
    "event_date": "2026-09-21",
    "event_date_label": "Record date",
    "payment_date": "2026-09-30",
    "amount": "0.65",
+   "currency": "USD",
    "status": "verified",
    "confidence": 5,
    "confidence_parts": {
@@ -1115,7 +1062,9 @@
     "announcement_date": "2026-09-02",
     "amount_per_share": "0.65",
     "record_date": "2026-09-21",
-    "payment_date": "2026-09-30"
+    "payment_date": "2026-09-30",
+    "ex_date": "2026-09-21",
+    "currency": "USD"
    },
    "agent": {
     "distribution_amount": "0.65",
@@ -1124,6 +1073,7 @@
     "record_date": "2026-09-21",
     "announcement_date": "2026-09-02",
     "ticker": "AVGO",
+    "ex_date": "2026-09-21",
     "amount_per_share": "0.65",
     "payment_date": "2026-09-30"
    },
@@ -1133,8 +1083,8 @@
      "field": "amount_per_share",
      "field_label": "Amount / share",
      "value": "0.65",
-     "quote": "llion for the third quarter, less capital expenditures of $0.5 billion, resulted in $13.7 billion of free cash flow, or 46 percent of revenue • Quarterly common stock dividend of $0.65 per share • Fourth quarter fiscal year 2026 revenue guidance of approximately $34.8 billion, an increase of 93 percent from the prior y",
-     "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000076/avgo-08022026x8kxex99.htm",
+     "quote": "On September 2, 2026 , the Company announced that the Board of Directors has declared a quarterly cash dividend on the Company’s common stock of $0.65 per share.",
+     "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000076/avgo-20260902.htm",
      "host": "www.sec.gov",
      "channel": "SEC/T1",
      "extractor": "amount_per_share_v1",
@@ -1145,7 +1095,7 @@
      "field_label": "currency",
      "value": "USD",
      "quote": "",
-     "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000076/avgo-08022026x8kxex99.htm",
+     "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000076/avgo-20260902.htm",
      "host": "www.sec.gov",
      "channel": "SEC/T1",
      "extractor": "currency_symbol_derived_v1",
@@ -1155,8 +1105,8 @@
      "field": "payment_date",
      "field_label": "Payment date",
      "value": "2026-09-30",
-     "quote": "The dividend is payable on September 30, 2026 to stockholders of record at the close of business (5:00 p.m.",
-     "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000076/avgo-08022026x8kxex99.htm",
+     "quote": "This dividend is payable on September 30, 2026 to common stockholders of record at the close of business (5:00 p.m., Eastern Time) on September 21, 2026.",
+     "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000076/avgo-20260902.htm",
      "host": "www.sec.gov",
      "channel": "SEC/T1",
      "extractor": "pay_payable_v1",
@@ -1166,8 +1116,8 @@
      "field": "record_date",
      "field_label": "Record date",
      "value": "2026-09-21",
-     "quote": "Eastern Time) on September 21, 2026.",
-     "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000076/avgo-08022026x8kxex99.htm",
+     "quote": "This dividend is payable on September 30, 2026 to common stockholders of record at the close of business (5:00 p.m., Eastern Time) on September 21, 2026.",
+     "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000076/avgo-20260902.htm",
      "host": "www.sec.gov",
      "channel": "SEC/T1",
      "extractor": "record_holders_v1",
@@ -1177,8 +1127,8 @@
      "field": "announcement_date",
      "field_label": "Announcement date",
      "value": "2026-09-02",
-     "quote": "– September 2, 2026 – Broadcom Inc.",
-     "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000076/avgo-08022026x8kxex99.htm",
+     "quote": "avgo-20260902 0001730168 FALSE 0001730168 2026-09-02 2026-09-02 UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C.",
+     "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000076/avgo-20260902.htm",
      "host": "www.sec.gov",
      "channel": "SEC/T1",
      "extractor": "task_announcement_date_v1",
@@ -1238,32 +1188,24 @@
      "channel": "SEC/T1",
      "extractor": "task_announcement_date_v1",
      "source_type": "sec_filing"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date (derived)",
+     "value": "2026-09-21",
+     "quote": "Derived from record date via US T+1 settlement rule (effective 2024-05-28): ex-date = record date when a business day; else previous business day.",
+     "url": "",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "t_plus_1_derived_ex_date_v1"
     }
    ],
    "note_default": "",
    "metrics": {
-    "calls": 4,
-    "input_tokens": 2115,
-    "output_tokens": 345,
-    "cached_input_tokens": 0,
-    "model_latency_ms": 17174,
-    "web_search_calls": 0,
-    "cost_usd": 0.0077,
-    "duration_s": 202,
-    "tokens_total": 2460,
-    "cost_per_call": 0.00193,
-    "latency_share": 0.085
+    "duration_s": 0
    },
-   "model": "gpt-6.1-sol",
-   "models": [
-    {
-     "model": "gpt-6.1-sol",
-     "calls": 4,
-     "input_tokens": 2115,
-     "output_tokens": 345,
-     "cost_usd": 0.0077
-    }
-   ],
+   "model": "rules-only",
+   "models": [],
    "escalation_reason": []
   },
   {
@@ -1272,10 +1214,13 @@
    "region": "US",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-09-28",
+   "ex_date": "2026-10-09",
+   "record_date": "2026-10-09",
    "event_date": "2026-10-09",
    "event_date_label": "Record date",
    "payment_date": "2026-11-10",
    "amount": "0.95",
+   "currency": "USD",
    "status": "verified",
    "confidence": 5,
    "confidence_parts": {
@@ -1288,7 +1233,9 @@
     "announcement_date": "2026-09-28",
     "amount_per_share": "0.95",
     "record_date": "2026-10-09",
-    "payment_date": "2026-11-10"
+    "payment_date": "2026-11-10",
+    "ex_date": "2026-10-09",
+    "currency": "USD"
    },
    "agent": {
     "distribution_amount": "0.95",
@@ -1296,6 +1243,7 @@
     "pay_date": "2026-11-10",
     "announcement_date": "2026-09-28",
     "ticker": "AXP",
+    "ex_date": "2026-10-09",
     "currency": "USD",
     "amount_per_share": "0.95",
     "payment_date": "2026-11-10"
@@ -1389,32 +1337,24 @@
      "channel": "Issuer IR/T3",
      "extractor": "amount_per_share_multi_component_v1",
      "source_type": "press_release"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date (derived)",
+     "value": "2026-10-09",
+     "quote": "Derived from record date via US T+1 settlement rule (effective 2024-05-28): ex-date = record date when a business day; else previous business day.",
+     "url": "",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "t_plus_1_derived_ex_date_v1"
     }
    ],
    "note_default": "mediaroom blocked by Cloudflare; recovered via ir.americanexpress.com (Q4)",
    "metrics": {
-    "calls": 8,
-    "input_tokens": 6217,
-    "output_tokens": 442,
-    "cached_input_tokens": 0,
-    "model_latency_ms": 26408,
-    "web_search_calls": 0,
-    "cost_usd": 0.0169,
-    "duration_s": 231,
-    "tokens_total": 6659,
-    "cost_per_call": 0.00211,
-    "latency_share": 0.114
+    "duration_s": 0
    },
-   "model": "gpt-6.1-sol",
-   "models": [
-    {
-     "model": "gpt-6.1-sol",
-     "calls": 8,
-     "input_tokens": 6217,
-     "output_tokens": 442,
-     "cost_usd": 0.0169
-    }
-   ],
+   "model": "rules-only",
+   "models": [],
    "escalation_reason": []
   },
   {
@@ -1423,10 +1363,13 @@
    "region": "US",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-10-21",
+   "ex_date": "2026-12-04",
+   "record_date": "2026-12-04",
    "event_date": "2026-12-04",
    "event_date_label": "Record date",
    "payment_date": "2026-12-24",
    "amount": "0.32",
+   "currency": "USD",
    "status": "verified",
    "confidence": 5,
    "confidence_parts": {
@@ -1439,7 +1382,9 @@
     "announcement_date": "2026-10-21",
     "amount_per_share": "0.32",
     "record_date": "2026-12-04",
-    "payment_date": "2026-12-24"
+    "payment_date": "2026-12-24",
+    "ex_date": "2026-12-04",
+    "currency": "USD"
    },
    "agent": {
     "distribution_amount": "0.32",
@@ -1644,28 +1589,10 @@
    ],
    "note_default": "",
    "metrics": {
-    "calls": 7,
-    "input_tokens": 5571,
-    "output_tokens": 508,
-    "cached_input_tokens": 0,
-    "model_latency_ms": 26159,
-    "web_search_calls": 0,
-    "cost_usd": 0.0162,
-    "duration_s": 174,
-    "tokens_total": 6079,
-    "cost_per_call": 0.00231,
-    "latency_share": 0.15
+    "duration_s": 0
    },
-   "model": "gpt-6.1-sol",
-   "models": [
-    {
-     "model": "gpt-6.1-sol",
-     "calls": 7,
-     "input_tokens": 5571,
-     "output_tokens": 508,
-     "cost_usd": 0.0162
-    }
-   ],
+   "model": "rules-only",
+   "models": [],
    "escalation_reason": []
   },
   {
@@ -1674,10 +1601,13 @@
    "region": "US",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-10-27",
+   "ex_date": "2026-11-10",
+   "record_date": "2026-11-10",
    "event_date": "2026-11-10",
    "event_date_label": "Record date",
    "payment_date": "2026-11-20",
    "amount": "0.23",
+   "currency": "USD",
    "status": "verified",
    "confidence": 5,
    "confidence_parts": {
@@ -1690,7 +1620,9 @@
     "announcement_date": "2026-10-27",
     "amount_per_share": "0.23",
     "record_date": "2026-11-10",
-    "payment_date": "2026-11-20"
+    "payment_date": "2026-11-20",
+    "ex_date": "2026-11-10",
+    "currency": "USD"
    },
    "agent": {
     "distribution_amount": "0.23",
@@ -1699,6 +1631,7 @@
     "pay_date": "2026-11-20",
     "announcement_date": "2026-10-27",
     "ticker": "BKR",
+    "ex_date": "2026-11-10",
     "amount_per_share": "0.23",
     "payment_date": "2026-11-20"
    },
@@ -1769,32 +1702,24 @@
      "channel": "Issuer IR/T3",
      "extractor": "amount_per_share_multi_component_v1",
      "source_type": "press_release"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date (derived)",
+     "value": "2026-11-10",
+     "quote": "Derived from record date via US T+1 settlement rule (effective 2024-05-28): ex-date = record date when a business day; else previous business day.",
+     "url": "",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "t_plus_1_derived_ex_date_v1"
     }
    ],
    "note_default": "",
    "metrics": {
-    "calls": 5,
-    "input_tokens": 3819,
-    "output_tokens": 300,
-    "cached_input_tokens": 0,
-    "model_latency_ms": 15838,
-    "web_search_calls": 0,
-    "cost_usd": 0.0106,
-    "duration_s": 254,
-    "tokens_total": 4119,
-    "cost_per_call": 0.00212,
-    "latency_share": 0.062
+    "duration_s": 0
    },
-   "model": "gpt-6.1-sol",
-   "models": [
-    {
-     "model": "gpt-6.1-sol",
-     "calls": 5,
-     "input_tokens": 3819,
-     "output_tokens": 300,
-     "cost_usd": 0.0106
-    }
-   ],
+   "model": "rules-only",
+   "models": [],
    "escalation_reason": []
   },
   {
@@ -1803,10 +1728,13 @@
    "region": "US",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-09-16",
+   "ex_date": "2026-10-02",
+   "record_date": "2026-10-02",
    "event_date": "2026-10-02",
    "event_date_label": "Record date",
    "payment_date": "2026-11-02",
    "amount": "0.63",
+   "currency": "USD",
    "status": "verified",
    "confidence": 5,
    "confidence_parts": {
@@ -1819,7 +1747,9 @@
     "announcement_date": "2026-09-16",
     "amount_per_share": "0.63",
     "record_date": "2026-10-02",
-    "payment_date": "2026-11-02"
+    "payment_date": "2026-11-02",
+    "ex_date": "2026-10-02",
+    "currency": "USD"
    },
    "agent": {
     "distribution_amount": "0.63",
@@ -1827,6 +1757,8 @@
     "pay_date": "2026-11-02",
     "announcement_date": "2026-09-16",
     "ticker": "BMY",
+    "ex_date": "2026-10-02",
+    "currency": "USD",
     "amount_per_share": "0.63",
     "payment_date": "2026-11-02"
    },
@@ -1875,32 +1807,34 @@
      "channel": "Issuer IR/T3",
      "extractor": "task_announcement_date_v1",
      "source_type": "press_release"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date (derived)",
+     "value": "2026-10-02",
+     "quote": "Derived from record date via US T+1 settlement rule (effective 2024-05-28): ex-date = record date when a business day; else previous business day.",
+     "url": "",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "t_plus_1_derived_ex_date_v1"
+    },
+    {
+     "field": "currency",
+     "field_label": "Currency (evidence-derived)",
+     "value": "USD",
+     "quote": "Derived from USD evidence / amount context in the case source documents.",
+     "url": "https://news.bms.com/",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "currency_evidence_derived_v1"
     }
    ],
    "note_default": "",
    "metrics": {
-    "calls": 3,
-    "input_tokens": 2092,
-    "output_tokens": 96,
-    "cached_input_tokens": 1302,
-    "model_latency_ms": 10179,
-    "web_search_calls": 0,
-    "cost_usd": 0.0027,
-    "duration_s": 249,
-    "tokens_total": 2188,
-    "cost_per_call": 0.0009,
-    "latency_share": 0.041
+    "duration_s": 0
    },
-   "model": "gpt-6.1-sol",
-   "models": [
-    {
-     "model": "gpt-6.1-sol",
-     "calls": 3,
-     "input_tokens": 2092,
-     "output_tokens": 96,
-     "cost_usd": 0.0027
-    }
-   ],
+   "model": "rules-only",
+   "models": [],
    "escalation_reason": []
   },
   {
@@ -1909,10 +1843,13 @@
    "region": "US",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-11-17",
+   "ex_date": "2026-12-16",
+   "record_date": "2026-12-16",
    "event_date": "2026-12-16",
    "event_date_label": "Record date",
    "payment_date": "2027-01-22",
    "amount": "1",
+   "currency": "USD",
    "status": "verified",
    "confidence": 5,
    "confidence_parts": {
@@ -1926,6 +1863,8 @@
     "amount_per_share": "1.00",
     "record_date": "2026-12-16",
     "payment_date": "2027-01-22",
+    "ex_date": "2026-12-16",
+    "currency": "USD",
     "declaration_total_per_share": "2.00",
     "installment_count": "2",
     "installment_number": "1"
@@ -1939,6 +1878,7 @@
     "installment_number": 1,
     "announcement_date": "2026-11-17",
     "ticker": "DIS",
+    "ex_date": "2026-12-16",
     "currency": "USD",
     "amount_per_share": "1",
     "payment_date": "2027-01-22"
@@ -2065,32 +2005,24 @@
      "channel": "SEC/T1",
      "extractor": "task_announcement_date_v1",
      "source_type": "sec_filing"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date (derived)",
+     "value": "2026-12-16",
+     "quote": "Derived from record date via US T+1 settlement rule (effective 2024-05-28): ex-date = record date when a business day; else previous business day.",
+     "url": "",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "t_plus_1_derived_ex_date_v1"
     }
    ],
    "note_default": "",
    "metrics": {
-    "calls": 4,
-    "input_tokens": 3903,
-    "output_tokens": 820,
-    "cached_input_tokens": 0,
-    "model_latency_ms": 27360,
-    "web_search_calls": 0,
-    "cost_usd": 0.016,
-    "duration_s": 101,
-    "tokens_total": 4723,
-    "cost_per_call": 0.004,
-    "latency_share": 0.271
+    "duration_s": 0
    },
-   "model": "gpt-6.1-sol",
-   "models": [
-    {
-     "model": "gpt-6.1-sol",
-     "calls": 4,
-     "input_tokens": 3903,
-     "output_tokens": 820,
-     "cost_usd": 0.016
-    }
-   ],
+   "model": "rules-only",
+   "models": [],
    "escalation_reason": []
   },
   {
@@ -2099,10 +2031,13 @@
    "region": "US",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-11-17",
+   "ex_date": "2027-06-11",
+   "record_date": "2027-06-11",
    "event_date": "2027-06-11",
    "event_date_label": "Record date",
    "payment_date": "2027-07-13",
    "amount": "1",
+   "currency": "USD",
    "status": "verified",
    "confidence": 5,
    "confidence_parts": {
@@ -2116,6 +2051,8 @@
     "amount_per_share": "1.00",
     "record_date": "2027-06-11",
     "payment_date": "2027-07-13",
+    "ex_date": "2027-06-11",
+    "currency": "USD",
     "declaration_total_per_share": "2.00",
     "installment_count": "2",
     "installment_number": "2"
@@ -2129,6 +2066,7 @@
     "installment_number": 1,
     "announcement_date": "2026-11-17",
     "ticker": "DIS",
+    "ex_date": "2027-06-11",
     "currency": "USD",
     "amount_per_share": "1",
     "payment_date": "2027-07-13"
@@ -2255,32 +2193,24 @@
      "channel": "SEC/T1",
      "extractor": "task_announcement_date_v1",
      "source_type": "sec_filing"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date (derived)",
+     "value": "2027-06-11",
+     "quote": "Derived from record date via US T+1 settlement rule (effective 2024-05-28): ex-date = record date when a business day; else previous business day.",
+     "url": "",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "t_plus_1_derived_ex_date_v1"
     }
    ],
    "note_default": "",
    "metrics": {
-    "calls": 4,
-    "input_tokens": 3903,
-    "output_tokens": 644,
-    "cached_input_tokens": 3238,
-    "model_latency_ms": 21121,
-    "web_search_calls": 0,
-    "cost_usd": 0.0081,
-    "duration_s": 115,
-    "tokens_total": 4547,
-    "cost_per_call": 0.00202,
-    "latency_share": 0.184
+    "duration_s": 0
    },
-   "model": "gpt-6.1-sol",
-   "models": [
-    {
-     "model": "gpt-6.1-sol",
-     "calls": 4,
-     "input_tokens": 3903,
-     "output_tokens": 644,
-     "cost_usd": 0.0081
-    }
-   ],
+   "model": "rules-only",
+   "models": [],
    "escalation_reason": []
   },
   {
@@ -2289,10 +2219,13 @@
    "region": "US",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-08-06",
+   "ex_date": "2026-09-15",
+   "record_date": "2026-09-15",
    "event_date": "2026-09-15",
    "event_date_label": "Record date",
    "payment_date": "2026-10-15",
    "amount": "0.73",
+   "currency": "USD",
    "status": "verified",
    "confidence": 5,
    "confidence_parts": {
@@ -2305,7 +2238,9 @@
     "announcement_date": "2026-08-06",
     "amount_per_share": "0.73",
     "record_date": "2026-09-15",
-    "payment_date": "2026-10-15"
+    "payment_date": "2026-10-15",
+    "ex_date": "2026-09-15",
+    "currency": "USD"
    },
    "agent": {
     "distribution_amount": "0.73",
@@ -2314,6 +2249,7 @@
     "pay_date": "2026-10-15",
     "announcement_date": "2026-08-06",
     "ticker": "ECL",
+    "ex_date": "2026-09-15",
     "amount_per_share": "0.73",
     "payment_date": "2026-10-15"
    },
@@ -2384,32 +2320,24 @@
      "channel": "Issuer IR/T3",
      "extractor": "amount_per_share_v1",
      "source_type": "press_release"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date (derived)",
+     "value": "2026-09-15",
+     "quote": "Derived from record date via US T+1 settlement rule (effective 2024-05-28): ex-date = record date when a business day; else previous business day.",
+     "url": "",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "t_plus_1_derived_ex_date_v1"
     }
    ],
    "note_default": "",
    "metrics": {
-    "calls": 3,
-    "input_tokens": 2198,
-    "output_tokens": 132,
-    "cached_input_tokens": 0,
-    "model_latency_ms": 9246,
-    "web_search_calls": 0,
-    "cost_usd": 0.0057,
-    "duration_s": 272,
-    "tokens_total": 2330,
-    "cost_per_call": 0.0019,
-    "latency_share": 0.034
+    "duration_s": 0
    },
-   "model": "gpt-6.1-sol",
-   "models": [
-    {
-     "model": "gpt-6.1-sol",
-     "calls": 3,
-     "input_tokens": 2198,
-     "output_tokens": 132,
-     "cost_usd": 0.0057
-    }
-   ],
+   "model": "rules-only",
+   "models": [],
    "escalation_reason": []
   },
   {
@@ -2418,10 +2346,13 @@
    "region": "US",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-10-28",
+   "ex_date": "2026-12-07",
+   "record_date": "2026-12-07",
    "event_date": "2026-12-07",
    "event_date_label": "Record date",
    "payment_date": "2026-12-14",
    "amount": "0.22",
+   "currency": "USD",
    "status": "verified",
    "confidence": 5,
    "confidence_parts": {
@@ -2434,7 +2365,9 @@
     "announcement_date": "2026-10-28",
     "amount_per_share": "0.22",
     "record_date": "2026-12-07",
-    "payment_date": "2026-12-14"
+    "payment_date": "2026-12-14",
+    "ex_date": "2026-12-07",
+    "currency": "USD"
    },
    "agent": {
     "distribution_amount": "0.22",
@@ -2442,6 +2375,8 @@
     "record_date": "2026-12-07",
     "announcement_date": "2026-10-28",
     "ticker": "GOOGL",
+    "ex_date": "2026-12-07",
+    "currency": "USD",
     "amount_per_share": "0.22",
     "payment_date": "2026-12-14"
    },
@@ -2589,32 +2524,34 @@
      "channel": "SEC/T1",
      "extractor": "task_announcement_date_v1",
      "source_type": "sec_filing"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date (derived)",
+     "value": "2026-12-07",
+     "quote": "Derived from record date via US T+1 settlement rule (effective 2024-05-28): ex-date = record date when a business day; else previous business day.",
+     "url": "",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "t_plus_1_derived_ex_date_v1"
+    },
+    {
+     "field": "currency",
+     "field_label": "Currency (evidence-derived)",
+     "value": "USD",
+     "quote": "Derived from USD evidence / amount context in the case source documents.",
+     "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "currency_evidence_derived_v1"
     }
    ],
    "note_default": "",
    "metrics": {
-    "calls": 4,
-    "input_tokens": 4229,
-    "output_tokens": 872,
-    "cached_input_tokens": 0,
-    "model_latency_ms": 28543,
-    "web_search_calls": 0,
-    "cost_usd": 0.0172,
-    "duration_s": 213,
-    "tokens_total": 5101,
-    "cost_per_call": 0.0043,
-    "latency_share": 0.134
+    "duration_s": 0
    },
-   "model": "gpt-6.1-sol",
-   "models": [
-    {
-     "model": "gpt-6.1-sol",
-     "calls": 4,
-     "input_tokens": 4229,
-     "output_tokens": 872,
-     "cost_usd": 0.0172
-    }
-   ],
+   "model": "rules-only",
+   "models": [],
    "escalation_reason": []
   },
   {
@@ -2623,10 +2560,13 @@
    "region": "US",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-11-23",
+   "ex_date": "2026-12-09",
+   "record_date": "2026-12-09",
    "event_date": "2026-12-09",
    "event_date_label": "Record date",
    "payment_date": "2027-01-08",
    "amount": "0.17",
+   "currency": "USD",
    "status": "verified",
    "confidence": 5,
    "confidence_parts": {
@@ -2639,7 +2579,9 @@
     "announcement_date": "2026-11-23",
     "amount_per_share": "0.17",
     "record_date": "2026-12-09",
-    "payment_date": "2027-01-08"
+    "payment_date": "2027-01-08",
+    "ex_date": "2026-12-09",
+    "currency": "USD"
    },
    "agent": {
     "distribution_amount": "0.17",
@@ -2648,6 +2590,7 @@
     "record_date": "2026-12-09",
     "announcement_date": "2026-11-23",
     "ticker": "HPE",
+    "ex_date": "2026-12-09",
     "amount_per_share": "0.17",
     "payment_date": "2027-01-08"
    },
@@ -2784,32 +2727,24 @@
      "channel": "SEC/T1",
      "extractor": "task_announcement_date_v1",
      "source_type": "sec_filing"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date (derived)",
+     "value": "2026-12-09",
+     "quote": "Derived from record date via US T+1 settlement rule (effective 2024-05-28): ex-date = record date when a business day; else previous business day.",
+     "url": "",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "t_plus_1_derived_ex_date_v1"
     }
    ],
    "note_default": "",
    "metrics": {
-    "calls": 3,
-    "input_tokens": 1310,
-    "output_tokens": 199,
-    "cached_input_tokens": 0,
-    "model_latency_ms": 10927,
-    "web_search_calls": 0,
-    "cost_usd": 0.0046,
-    "duration_s": 261,
-    "tokens_total": 1509,
-    "cost_per_call": 0.00153,
-    "latency_share": 0.042
+    "duration_s": 0
    },
-   "model": "gpt-6.1-sol",
-   "models": [
-    {
-     "model": "gpt-6.1-sol",
-     "calls": 3,
-     "input_tokens": 1310,
-     "output_tokens": 199,
-     "cost_usd": 0.0046
-    }
-   ],
+   "model": "rules-only",
+   "models": [],
    "escalation_reason": []
   },
   {
@@ -2818,10 +2753,13 @@
    "region": "US",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-10-13",
+   "ex_date": "2026-11-24",
+   "record_date": "2026-11-24",
    "event_date": "2026-11-24",
    "event_date_label": "Record date",
    "payment_date": "2026-12-08",
    "amount": "1.34",
+   "currency": "USD",
    "status": "verified",
    "confidence": 5,
    "confidence_parts": {
@@ -2835,7 +2773,8 @@
     "amount_per_share": "1.34",
     "record_date": "2026-11-24",
     "payment_date": "2026-12-08",
-    "ex_date": "2026-11-24"
+    "ex_date": "2026-11-24",
+    "currency": "USD"
    },
    "agent": {
     "distribution_amount": "1.34",
@@ -2843,6 +2782,8 @@
     "record_date": "2026-11-24",
     "announcement_date": "2026-10-13",
     "ticker": "JNJ",
+    "ex_date": "2026-11-24",
+    "currency": "USD",
     "amount_per_share": "1.34",
     "payment_date": "2026-12-08"
    },
@@ -2924,32 +2865,34 @@
      "channel": "SEC/T1",
      "extractor": "task_announcement_date_v1",
      "source_type": "sec_filing"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date (derived)",
+     "value": "2026-11-24",
+     "quote": "Derived from record date via US T+1 settlement rule (effective 2024-05-28): ex-date = record date when a business day; else previous business day.",
+     "url": "",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "t_plus_1_derived_ex_date_v1"
+    },
+    {
+     "field": "currency",
+     "field_label": "Currency (evidence-derived)",
+     "value": "USD",
+     "quote": "Derived from USD evidence / amount context in the case source documents.",
+     "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000197/jnj-20260927.htm",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "currency_evidence_derived_v1"
     }
    ],
    "note_default": "",
    "metrics": {
-    "calls": 1,
-    "input_tokens": 449,
-    "output_tokens": 36,
-    "cached_input_tokens": 0,
-    "model_latency_ms": 3159,
-    "web_search_calls": 0,
-    "cost_usd": 0.0013,
-    "duration_s": 137,
-    "tokens_total": 485,
-    "cost_per_call": 0.0013,
-    "latency_share": 0.023
+    "duration_s": 0
    },
-   "model": "gpt-6.1-sol",
-   "models": [
-    {
-     "model": "gpt-6.1-sol",
-     "calls": 1,
-     "input_tokens": 449,
-     "output_tokens": 36,
-     "cost_usd": 0.0013
-    }
-   ],
+   "model": "rules-only",
+   "models": [],
    "escalation_reason": []
   },
   {
@@ -2958,10 +2901,13 @@
    "region": "US",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-11-13",
+   "ex_date": "2027-01-20",
+   "record_date": "2027-01-20",
    "event_date": "2027-01-20",
    "event_date_label": "Record date",
    "payment_date": "2027-02-03",
    "amount": "1.25",
+   "currency": "USD",
    "status": "verified",
    "confidence": 5,
    "confidence_parts": {
@@ -2974,7 +2920,9 @@
     "announcement_date": "2026-11-13",
     "amount_per_share": "1.25",
     "record_date": "2027-01-20",
-    "payment_date": "2027-02-03"
+    "payment_date": "2027-02-03",
+    "ex_date": "2027-01-20",
+    "currency": "USD"
    },
    "agent": {
     "pay_date": "2027-02-03",
@@ -2983,6 +2931,7 @@
     "currency": "USD",
     "announcement_date": "2026-11-13",
     "ticker": "LOW",
+    "ex_date": "2027-01-20",
     "amount_per_share": "1.25",
     "payment_date": "2027-02-03"
    },
@@ -3055,6 +3004,39 @@
      "source_type": "sec_filing"
     },
     {
+     "field": "amount_per_share",
+     "field_label": "Amount / share",
+     "value": "1.25",
+     "quote": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/60667/000006066726000143/low-20261211.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "xbrl_companyconcept_v1",
+     "source_type": "sec_filing"
+    },
+    {
+     "field": "currency",
+     "field_label": "currency",
+     "value": "USD",
+     "quote": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/60667/000006066726000143/low-20261211.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "xbrl_companyconcept_v1",
+     "source_type": "sec_filing"
+    },
+    {
+     "field": "announcement_date",
+     "field_label": "Announcement date",
+     "value": "2026-11-13",
+     "quote": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/60667/000006066726000143/low-20261211.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "task_announcement_date_v1",
+     "source_type": "sec_filing"
+    },
+    {
      "field": "payment_date",
      "field_label": "Payment date",
      "value": "2027-02-03",
@@ -3108,32 +3090,24 @@
      "channel": "SEC/T1",
      "extractor": "task_announcement_date_v1",
      "source_type": "sec_filing"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date (derived)",
+     "value": "2027-01-20",
+     "quote": "Derived from record date via US T+1 settlement rule (effective 2024-05-28): ex-date = record date when a business day; else previous business day.",
+     "url": "",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "t_plus_1_derived_ex_date_v1"
     }
    ],
    "note_default": "corporate.lowes.com / ir.lowes.com: 403 or SPA shell without body; partial fields only",
    "metrics": {
-    "calls": 5,
-    "input_tokens": 3249,
-    "output_tokens": 319,
-    "cached_input_tokens": 0,
-    "model_latency_ms": 16364,
-    "web_search_calls": 0,
-    "cost_usd": 0.0097,
-    "duration_s": 138,
-    "tokens_total": 3568,
-    "cost_per_call": 0.00194,
-    "latency_share": 0.119
+    "duration_s": 0
    },
-   "model": "gpt-6.1-sol",
-   "models": [
-    {
-     "model": "gpt-6.1-sol",
-     "calls": 5,
-     "input_tokens": 3249,
-     "output_tokens": 319,
-     "cost_usd": 0.0097
-    }
-   ],
+   "model": "rules-only",
+   "models": [],
    "escalation_reason": []
   },
   {
@@ -3142,10 +3116,13 @@
    "region": "US",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-12-01",
+   "ex_date": "2027-01-08",
+   "record_date": "2027-01-08",
    "event_date": "2027-01-08",
    "event_date_label": "Record date",
    "payment_date": "2027-02-09",
    "amount": "1.00",
+   "currency": "USD",
    "status": "verified",
    "confidence": 5,
    "confidence_parts": {
@@ -3158,7 +3135,9 @@
     "announcement_date": "2026-12-01",
     "amount_per_share": "1.00",
     "record_date": "2027-01-08",
-    "payment_date": "2027-02-09"
+    "payment_date": "2027-02-09",
+    "ex_date": "2027-01-08",
+    "currency": "USD"
    },
    "agent": {
     "record_date": "2027-01-08",
@@ -3167,6 +3146,7 @@
     "currency": "USD",
     "announcement_date": "2026-12-01",
     "ticker": "MA",
+    "ex_date": "2027-01-08",
     "amount_per_share": "1.00",
     "payment_date": "2027-02-09"
    },
@@ -3281,32 +3261,24 @@
      "channel": "SEC/T1",
      "extractor": "task_announcement_date_v1",
      "source_type": "sec_filing"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date (derived)",
+     "value": "2027-01-08",
+     "quote": "Derived from record date via US T+1 settlement rule (effective 2024-05-28): ex-date = record date when a business day; else previous business day.",
+     "url": "",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "t_plus_1_derived_ex_date_v1"
     }
    ],
    "note_default": "",
    "metrics": {
-    "calls": 2,
-    "input_tokens": 2284,
-    "output_tokens": 269,
-    "cached_input_tokens": 0,
-    "model_latency_ms": 11198,
-    "web_search_calls": 0,
-    "cost_usd": 0.0073,
-    "duration_s": 235,
-    "tokens_total": 2553,
-    "cost_per_call": 0.00365,
-    "latency_share": 0.048
+    "duration_s": 0
    },
-   "model": "gpt-6.1-sol",
-   "models": [
-    {
-     "model": "gpt-6.1-sol",
-     "calls": 2,
-     "input_tokens": 2284,
-     "output_tokens": 269,
-     "cost_usd": 0.0073
-    }
-   ],
+   "model": "rules-only",
+   "models": [],
    "escalation_reason": []
   },
   {
@@ -3315,10 +3287,13 @@
    "region": "US",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-09-10",
+   "ex_date": "2026-09-21",
+   "record_date": "2026-09-21",
    "event_date": "2026-09-21",
    "event_date_label": "Record date",
    "payment_date": "2026-09-28",
    "amount": "0.525",
+   "currency": "USD",
    "status": "verified",
    "confidence": 5,
    "confidence_parts": {
@@ -3331,7 +3306,9 @@
     "announcement_date": "2026-09-10",
     "amount_per_share": "0.525",
     "record_date": "2026-09-21",
-    "payment_date": "2026-09-28"
+    "payment_date": "2026-09-28",
+    "ex_date": "2026-09-21",
+    "currency": "USD"
    },
    "agent": {
     "distribution_amount": "0.525",
@@ -3339,6 +3316,8 @@
     "pay_date": "2026-09-28",
     "announcement_date": "2026-09-10",
     "ticker": "META",
+    "ex_date": "2026-09-21",
+    "currency": "USD",
     "amount_per_share": "0.525",
     "payment_date": "2026-09-28"
    },
@@ -3398,32 +3377,34 @@
      "channel": "Issuer IR/T3",
      "extractor": "amount_per_share_multi_component_v1",
      "source_type": "press_release"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date (derived)",
+     "value": "2026-09-21",
+     "quote": "Derived from record date via US T+1 settlement rule (effective 2024-05-28): ex-date = record date when a business day; else previous business day.",
+     "url": "",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "t_plus_1_derived_ex_date_v1"
+    },
+    {
+     "field": "currency",
+     "field_label": "Currency (evidence-derived)",
+     "value": "USD",
+     "quote": "Derived from USD evidence / amount context in the case source documents.",
+     "url": "https://investor.atmeta.com/",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "currency_evidence_derived_v1"
     }
    ],
    "note_default": "",
    "metrics": {
-    "calls": 4,
-    "input_tokens": 3437,
-    "output_tokens": 335,
-    "cached_input_tokens": 0,
-    "model_latency_ms": 14473,
-    "web_search_calls": 0,
-    "cost_usd": 0.0102,
-    "duration_s": 135,
-    "tokens_total": 3772,
-    "cost_per_call": 0.00255,
-    "latency_share": 0.107
+    "duration_s": 0
    },
-   "model": "gpt-6.1-sol",
-   "models": [
-    {
-     "model": "gpt-6.1-sol",
-     "calls": 4,
-     "input_tokens": 3437,
-     "output_tokens": 335,
-     "cost_usd": 0.0102
-    }
-   ],
+   "model": "rules-only",
+   "models": [],
    "escalation_reason": []
   },
   {
@@ -3432,10 +3413,13 @@
    "region": "US",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-11-03",
+   "ex_date": "2026-11-13",
+   "record_date": "2026-11-13",
    "event_date": "2026-11-13",
    "event_date_label": "Record date",
    "payment_date": "2026-12-11",
    "amount": "0.78",
+   "currency": "USD",
    "status": "verified",
    "confidence": 5,
    "confidence_parts": {
@@ -3448,7 +3432,9 @@
     "announcement_date": "2026-11-03",
     "amount_per_share": "0.78",
     "record_date": "2026-11-13",
-    "payment_date": "2026-12-11"
+    "payment_date": "2026-12-11",
+    "ex_date": "2026-11-13",
+    "currency": "USD"
    },
    "agent": {
     "ex_date": "2026-11-13",
@@ -3565,28 +3551,10 @@
    ],
    "note_default": "",
    "metrics": {
-    "calls": 5,
-    "input_tokens": 3041,
-    "output_tokens": 294,
-    "cached_input_tokens": 0,
-    "model_latency_ms": 15659,
-    "web_search_calls": 0,
-    "cost_usd": 0.009,
-    "duration_s": 219,
-    "tokens_total": 3335,
-    "cost_per_call": 0.0018,
-    "latency_share": 0.072
+    "duration_s": 0
    },
-   "model": "gpt-6.1-sol",
-   "models": [
-    {
-     "model": "gpt-6.1-sol",
-     "calls": 5,
-     "input_tokens": 3041,
-     "output_tokens": 294,
-     "cost_usd": 0.009
-    }
-   ],
+   "model": "rules-only",
+   "models": [],
    "escalation_reason": []
   },
   {
@@ -3595,10 +3563,13 @@
    "region": "US",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-10-14",
+   "ex_date": "2026-10-30",
+   "record_date": "2026-10-30",
    "event_date": "2026-10-30",
    "event_date_label": "Record date",
    "payment_date": "2026-11-13",
    "amount": "1.15",
+   "currency": "USD",
    "status": "verified",
    "confidence": 5,
    "confidence_parts": {
@@ -3611,7 +3582,9 @@
     "announcement_date": "2026-10-14",
     "amount_per_share": "1.15",
     "record_date": "2026-10-30",
-    "payment_date": "2026-11-13"
+    "payment_date": "2026-11-13",
+    "ex_date": "2026-10-30",
+    "currency": "USD"
    },
    "agent": {
     "distribution_amount": "1.15",
@@ -3620,6 +3593,7 @@
     "record_date": "2026-10-30",
     "announcement_date": "2026-10-14",
     "ticker": "MS",
+    "ex_date": "2026-10-30",
     "amount_per_share": "1.15",
     "payment_date": "2026-11-13"
    },
@@ -3734,32 +3708,24 @@
      "channel": "SEC/T1",
      "extractor": "task_announcement_date_v1",
      "source_type": "sec_filing"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date (derived)",
+     "value": "2026-10-30",
+     "quote": "Derived from record date via US T+1 settlement rule (effective 2024-05-28): ex-date = record date when a business day; else previous business day.",
+     "url": "",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "t_plus_1_derived_ex_date_v1"
     }
    ],
    "note_default": "",
    "metrics": {
-    "calls": 3,
-    "input_tokens": 2259,
-    "output_tokens": 274,
-    "cached_input_tokens": 0,
-    "model_latency_ms": 12154,
-    "web_search_calls": 0,
-    "cost_usd": 0.0073,
-    "duration_s": 198,
-    "tokens_total": 2533,
-    "cost_per_call": 0.00243,
-    "latency_share": 0.061
+    "duration_s": 0
    },
-   "model": "gpt-6.1-sol",
-   "models": [
-    {
-     "model": "gpt-6.1-sol",
-     "calls": 3,
-     "input_tokens": 2259,
-     "output_tokens": 274,
-     "cost_usd": 0.0073
-    }
-   ],
+   "model": "rules-only",
+   "models": [],
    "escalation_reason": []
   },
   {
@@ -3768,10 +3734,13 @@
    "region": "US",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-12-02",
+   "ex_date": "2027-02-18",
+   "record_date": "2027-02-18",
    "event_date": "2027-02-18",
    "event_date_label": "Record date",
    "payment_date": "2027-03-11",
    "amount": "0.98",
+   "currency": "USD",
    "status": "verified",
    "confidence": 5,
    "confidence_parts": {
@@ -3784,7 +3753,9 @@
     "announcement_date": "2026-12-02",
     "amount_per_share": "0.98",
     "record_date": "2027-02-18",
-    "payment_date": "2027-03-11"
+    "payment_date": "2027-03-11",
+    "ex_date": "2027-02-18",
+    "currency": "USD"
    },
    "agent": {
     "distribution_amount": "0.98",
@@ -3901,28 +3872,10 @@
    ],
    "note_default": "",
    "metrics": {
-    "calls": 22,
-    "input_tokens": 16536,
-    "output_tokens": 2696,
-    "cached_input_tokens": 0,
-    "model_latency_ms": 120681,
-    "web_search_calls": 0,
-    "cost_usd": 0.06,
-    "duration_s": 304,
-    "tokens_total": 19232,
-    "cost_per_call": 0.00273,
-    "latency_share": 0.397
+    "duration_s": 0
    },
-   "model": "gpt-6.1-sol",
-   "models": [
-    {
-     "model": "gpt-6.1-sol",
-     "calls": 22,
-     "input_tokens": 16536,
-     "output_tokens": 2696,
-     "cost_usd": 0.06
-    }
-   ],
+   "model": "rules-only",
+   "models": [],
    "escalation_reason": []
   },
   {
@@ -3931,10 +3884,13 @@
    "region": "US",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-09-30",
+   "ex_date": "2026-10-14",
+   "record_date": "2026-10-14",
    "event_date": "2026-10-14",
    "event_date_label": "Record date",
    "payment_date": "2026-10-29",
    "amount": "0.15",
+   "currency": "USD",
    "status": "verified",
    "confidence": 5,
    "confidence_parts": {
@@ -3947,7 +3903,9 @@
     "announcement_date": "2026-09-30",
     "amount_per_share": "0.15",
     "record_date": "2026-10-14",
-    "payment_date": "2026-10-29"
+    "payment_date": "2026-10-29",
+    "ex_date": "2026-10-14",
+    "currency": "USD"
    },
    "agent": {
     "distribution_amount": "0.15",
@@ -3956,6 +3914,7 @@
     "record_date": "2026-10-14",
     "announcement_date": "2026-09-30",
     "ticker": "MU",
+    "ex_date": "2026-10-14",
     "amount_per_share": "0.15",
     "payment_date": "2026-10-29"
    },
@@ -4081,32 +4040,24 @@
      "channel": "Issuer IR/T3",
      "extractor": "record_holders_v1",
      "source_type": "press_release"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date (derived)",
+     "value": "2026-10-14",
+     "quote": "Derived from record date via US T+1 settlement rule (effective 2024-05-28): ex-date = record date when a business day; else previous business day.",
+     "url": "",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "t_plus_1_derived_ex_date_v1"
     }
    ],
    "note_default": "",
    "metrics": {
-    "calls": 4,
-    "input_tokens": 2906,
-    "output_tokens": 278,
-    "cached_input_tokens": 0,
-    "model_latency_ms": 13244,
-    "web_search_calls": 0,
-    "cost_usd": 0.0086,
-    "duration_s": 129,
-    "tokens_total": 3184,
-    "cost_per_call": 0.00215,
-    "latency_share": 0.103
+    "duration_s": 0
    },
-   "model": "gpt-6.1-sol",
-   "models": [
-    {
-     "model": "gpt-6.1-sol",
-     "calls": 4,
-     "input_tokens": 2906,
-     "output_tokens": 278,
-     "cost_usd": 0.0086
-    }
-   ],
+   "model": "rules-only",
+   "models": [],
    "escalation_reason": []
   },
   {
@@ -4115,10 +4066,13 @@
    "region": "US",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-10-22",
+   "ex_date": "2026-11-27",
+   "record_date": "2026-11-27",
    "event_date": "2026-11-27",
    "event_date_label": "Record date",
    "payment_date": "2026-12-15",
    "amount": "0.6232",
+   "currency": "USD",
    "status": "verified",
    "confidence": 5,
    "confidence_parts": {
@@ -4131,7 +4085,9 @@
     "announcement_date": "2026-10-22",
     "amount_per_share": "0.6232",
     "record_date": "2026-11-27",
-    "payment_date": "2026-12-15"
+    "payment_date": "2026-12-15",
+    "ex_date": "2026-11-27",
+    "currency": "USD"
    },
    "agent": {
     "ex_date": "2026-11-27",
@@ -4248,28 +4204,10 @@
    ],
    "note_default": "",
    "metrics": {
-    "calls": 5,
-    "input_tokens": 3515,
-    "output_tokens": 424,
-    "cached_input_tokens": 0,
-    "model_latency_ms": 18200,
-    "web_search_calls": 0,
-    "cost_usd": 0.0113,
-    "duration_s": 108,
-    "tokens_total": 3939,
-    "cost_per_call": 0.00226,
-    "latency_share": 0.169
+    "duration_s": 0
    },
-   "model": "gpt-6.1-sol",
-   "models": [
-    {
-     "model": "gpt-6.1-sol",
-     "calls": 5,
-     "input_tokens": 3515,
-     "output_tokens": 424,
-     "cost_usd": 0.0113
-    }
-   ],
+   "model": "rules-only",
+   "models": [],
    "escalation_reason": []
   },
   {
@@ -4278,10 +4216,13 @@
    "region": "US",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-11-17",
+   "ex_date": "2026-12-02",
+   "record_date": "2026-12-02",
    "event_date": "2026-12-02",
    "event_date_label": "Record date",
    "payment_date": "2026-12-23",
    "amount": "0.25",
+   "currency": "USD",
    "status": "verified",
    "confidence": 5,
    "confidence_parts": {
@@ -4294,7 +4235,9 @@
     "announcement_date": "2026-11-17",
     "amount_per_share": "0.25",
     "record_date": "2026-12-02",
-    "payment_date": "2026-12-23"
+    "payment_date": "2026-12-23",
+    "ex_date": "2026-12-02",
+    "currency": "USD"
    },
    "agent": {
     "distribution_amount": "0.25",
@@ -4303,6 +4246,7 @@
     "record_date": "2026-12-02",
     "announcement_date": "2026-11-17",
     "ticker": "NVDA",
+    "ex_date": "2026-12-02",
     "amount_per_share": "0.25",
     "payment_date": "2026-12-23"
    },
@@ -4395,32 +4339,24 @@
      "channel": "SEC/T1",
      "extractor": "task_announcement_date_v1",
      "source_type": "sec_filing"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date (derived)",
+     "value": "2026-12-02",
+     "quote": "Derived from record date via US T+1 settlement rule (effective 2024-05-28): ex-date = record date when a business day; else previous business day.",
+     "url": "",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "t_plus_1_derived_ex_date_v1"
     }
    ],
    "note_default": "",
    "metrics": {
-    "calls": 3,
-    "input_tokens": 1975,
-    "output_tokens": 129,
-    "cached_input_tokens": 0,
-    "model_latency_ms": 10164,
-    "web_search_calls": 0,
-    "cost_usd": 0.0052,
-    "duration_s": 230,
-    "tokens_total": 2104,
-    "cost_per_call": 0.00173,
-    "latency_share": 0.044
+    "duration_s": 0
    },
-   "model": "gpt-6.1-sol",
-   "models": [
-    {
-     "model": "gpt-6.1-sol",
-     "calls": 3,
-     "input_tokens": 1975,
-     "output_tokens": 129,
-     "cost_usd": 0.0052
-    }
-   ],
+   "model": "rules-only",
+   "models": [],
    "escalation_reason": []
   },
   {
@@ -4429,10 +4365,13 @@
    "region": "US",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-10-22",
+   "ex_date": "2026-11-13",
+   "record_date": "2026-11-13",
    "event_date": "2026-11-13",
    "event_date_label": "Record date",
    "payment_date": "2026-11-27",
    "amount": "0.32",
+   "currency": "USD",
    "status": "verified",
    "confidence": 5,
    "confidence_parts": {
@@ -4445,7 +4384,9 @@
     "announcement_date": "2026-10-22",
     "amount_per_share": "0.32",
     "record_date": "2026-11-13",
-    "payment_date": "2026-11-27"
+    "payment_date": "2026-11-27",
+    "ex_date": "2026-11-13",
+    "currency": "USD"
    },
    "agent": {
     "distribution_amount": "0.32",
@@ -4454,6 +4395,7 @@
     "record_date": "2026-11-13",
     "announcement_date": "2026-10-22",
     "ticker": "SCHW",
+    "ex_date": "2026-11-13",
     "amount_per_share": "0.32",
     "payment_date": "2026-11-27"
    },
@@ -4524,32 +4466,24 @@
      "channel": "Issuer IR/T3",
      "extractor": "task_announcement_date_v1",
      "source_type": "press_release"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date (derived)",
+     "value": "2026-11-13",
+     "quote": "Derived from record date via US T+1 settlement rule (effective 2024-05-28): ex-date = record date when a business day; else previous business day.",
+     "url": "",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "t_plus_1_derived_ex_date_v1"
     }
    ],
    "note_default": "",
    "metrics": {
-    "calls": 2,
-    "input_tokens": 2921,
-    "output_tokens": 84,
-    "cached_input_tokens": 0,
-    "model_latency_ms": 5702,
-    "web_search_calls": 0,
-    "cost_usd": 0.0067,
-    "duration_s": 161,
-    "tokens_total": 3005,
-    "cost_per_call": 0.00335,
-    "latency_share": 0.035
+    "duration_s": 0
    },
-   "model": "gpt-6.1-sol",
-   "models": [
-    {
-     "model": "gpt-6.1-sol",
-     "calls": 2,
-     "input_tokens": 2921,
-     "output_tokens": 84,
-     "cost_usd": 0.0067
-    }
-   ],
+   "model": "rules-only",
+   "models": [],
    "escalation_reason": []
   },
   {
@@ -4558,10 +4492,13 @@
    "region": "US",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-08-05",
+   "ex_date": "2026-09-30",
+   "record_date": "2026-09-30",
    "event_date": "2026-09-30",
    "event_date_label": "Record date",
    "payment_date": "2026-10-30",
    "amount": "0.88",
+   "currency": "USD",
    "status": "verified",
    "confidence": 5,
    "confidence_parts": {
@@ -4574,7 +4511,9 @@
     "announcement_date": "2026-08-05",
     "amount_per_share": "0.88",
     "record_date": "2026-09-30",
-    "payment_date": "2026-10-30"
+    "payment_date": "2026-10-30",
+    "ex_date": "2026-09-30",
+    "currency": "USD"
    },
    "agent": {
     "distribution_amount": "0.88",
@@ -4713,28 +4652,10 @@
    ],
    "note_default": "",
    "metrics": {
-    "calls": 4,
-    "input_tokens": 4155,
-    "output_tokens": 596,
-    "cached_input_tokens": 0,
-    "model_latency_ms": 20174,
-    "web_search_calls": 0,
-    "cost_usd": 0.0143,
-    "duration_s": 261,
-    "tokens_total": 4751,
-    "cost_per_call": 0.00358,
-    "latency_share": 0.077
+    "duration_s": 0
    },
-   "model": "gpt-6.1-sol",
-   "models": [
-    {
-     "model": "gpt-6.1-sol",
-     "calls": 4,
-     "input_tokens": 4155,
-     "output_tokens": 596,
-     "cost_usd": 0.0143
-    }
-   ],
+   "model": "rules-only",
+   "models": [],
    "escalation_reason": []
   },
   {
@@ -4743,10 +4664,13 @@
    "region": "US",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-11-04",
+   "ex_date": "2026-12-07",
+   "record_date": "2026-12-07",
    "event_date": "2026-12-07",
    "event_date_label": "Record date",
    "payment_date": "2026-12-15",
    "amount": "2.32",
+   "currency": "USD",
    "status": "verified",
    "confidence": 5,
    "confidence_parts": {
@@ -4759,7 +4683,9 @@
     "announcement_date": "2026-11-04",
     "amount_per_share": "2.32",
     "record_date": "2026-12-07",
-    "payment_date": "2026-12-15"
+    "payment_date": "2026-12-15",
+    "ex_date": "2026-12-07",
+    "currency": "USD"
    },
    "agent": {
     "distribution_amount": "2.32",
@@ -4768,6 +4694,7 @@
     "record_date": "2026-12-07",
     "announcement_date": "2026-11-04",
     "ticker": "UNH",
+    "ex_date": "2026-12-07",
     "amount_per_share": "2.32",
     "payment_date": "2026-12-15"
    },
@@ -4834,6 +4761,39 @@
      "value": "2026-11-04",
      "quote": "",
      "url": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000266/unh-20260930.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "task_announcement_date_v1",
+     "source_type": "sec_filing"
+    },
+    {
+     "field": "amount_per_share",
+     "field_label": "Amount / share",
+     "value": "1.65",
+     "quote": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000288/unh-20261215.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "xbrl_companyconcept_v1",
+     "source_type": "sec_filing"
+    },
+    {
+     "field": "currency",
+     "field_label": "currency",
+     "value": "USD",
+     "quote": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000288/unh-20261215.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "xbrl_companyconcept_v1",
+     "source_type": "sec_filing"
+    },
+    {
+     "field": "announcement_date",
+     "field_label": "Announcement date",
+     "value": "2026-11-04",
+     "quote": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000288/unh-20261215.htm",
      "host": "www.sec.gov",
      "channel": "SEC/T1",
      "extractor": "task_announcement_date_v1",
@@ -4926,32 +4886,24 @@
      "channel": "SEC/T1",
      "extractor": "task_announcement_date_v1",
      "source_type": "sec_filing"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date (derived)",
+     "value": "2026-12-07",
+     "quote": "Derived from record date via US T+1 settlement rule (effective 2024-05-28): ex-date = record date when a business day; else previous business day.",
+     "url": "",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "t_plus_1_derived_ex_date_v1"
     }
    ],
    "note_default": "",
    "metrics": {
-    "calls": 4,
-    "input_tokens": 3566,
-    "output_tokens": 558,
-    "cached_input_tokens": 0,
-    "model_latency_ms": 23715,
-    "web_search_calls": 0,
-    "cost_usd": 0.0127,
-    "duration_s": 207,
-    "tokens_total": 4124,
-    "cost_per_call": 0.00317,
-    "latency_share": 0.115
+    "duration_s": 0
    },
-   "model": "gpt-6.1-sol",
-   "models": [
-    {
-     "model": "gpt-6.1-sol",
-     "calls": 4,
-     "input_tokens": 3566,
-     "output_tokens": 558,
-     "cost_usd": 0.0127
-    }
-   ],
+   "model": "rules-only",
+   "models": [],
    "escalation_reason": []
   },
   {
@@ -4960,10 +4912,13 @@
    "region": "US",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-10-21",
+   "ex_date": "2026-11-11",
+   "record_date": "2026-11-11",
    "event_date": "2026-11-11",
    "event_date_label": "Record date",
    "payment_date": "2026-11-25",
    "amount": "1.97",
+   "currency": "USD",
    "status": "verified",
    "confidence": 5,
    "confidence_parts": {
@@ -4976,7 +4931,9 @@
     "announcement_date": "2026-10-21",
     "amount_per_share": "1.97",
     "record_date": "2026-11-11",
-    "payment_date": "2026-11-25"
+    "payment_date": "2026-11-25",
+    "ex_date": "2026-11-11",
+    "currency": "USD"
    },
    "agent": {
     "distribution_amount": "1.97",
@@ -4984,8 +4941,8 @@
     "record_date": "2026-11-11",
     "announcement_date": "2026-10-21",
     "ticker": "URI",
+    "ex_date": "2026-11-11",
     "currency": "USD",
-    "ex_date": "2026-11-10",
     "amount_per_share": "1.97",
     "payment_date": "2026-11-25"
    },
@@ -5159,28 +5116,10 @@
    ],
    "note_default": "",
    "metrics": {
-    "calls": 5,
-    "input_tokens": 2954,
-    "output_tokens": 540,
-    "cached_input_tokens": 0,
-    "model_latency_ms": 20437,
-    "web_search_calls": 0,
-    "cost_usd": 0.0113,
-    "duration_s": 121,
-    "tokens_total": 3494,
-    "cost_per_call": 0.00226,
-    "latency_share": 0.169
+    "duration_s": 0
    },
-   "model": "gpt-6.1-sol",
-   "models": [
-    {
-     "model": "gpt-6.1-sol",
-     "calls": 5,
-     "input_tokens": 2954,
-     "output_tokens": 540,
-     "cost_usd": 0.0113
-    }
-   ],
+   "model": "rules-only",
+   "models": [],
    "escalation_reason": []
   },
   {
@@ -5189,10 +5128,13 @@
    "region": "US",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-09-08",
+   "ex_date": "2026-09-30",
+   "record_date": "2026-09-30",
    "event_date": "2026-09-30",
    "event_date_label": "Record date",
    "payment_date": "2026-10-15",
    "amount": "0.54",
+   "currency": "USD",
    "status": "verified",
    "confidence": 5,
    "confidence_parts": {
@@ -5205,7 +5147,9 @@
     "announcement_date": "2026-09-08",
     "amount_per_share": "0.54",
     "record_date": "2026-09-30",
-    "payment_date": "2026-10-15"
+    "payment_date": "2026-10-15",
+    "ex_date": "2026-09-30",
+    "currency": "USD"
    },
    "agent": {
     "distribution_amount": "0.54",
@@ -5214,6 +5158,7 @@
     "pay_date": "2026-10-15",
     "announcement_date": "2026-09-08",
     "ticker": "USB",
+    "ex_date": "2026-09-30",
     "amount_per_share": "0.54",
     "payment_date": "2026-10-15"
    },
@@ -5273,32 +5218,24 @@
      "channel": "Issuer IR/T3",
      "extractor": "task_announcement_date_v1",
      "source_type": "press_release"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date (derived)",
+     "value": "2026-09-30",
+     "quote": "Derived from record date via US T+1 settlement rule (effective 2024-05-28): ex-date = record date when a business day; else previous business day.",
+     "url": "",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "t_plus_1_derived_ex_date_v1"
     }
    ],
    "note_default": "",
    "metrics": {
-    "calls": 5,
-    "input_tokens": 4786,
-    "output_tokens": 195,
-    "cached_input_tokens": 0,
-    "model_latency_ms": 16472,
-    "web_search_calls": 0,
-    "cost_usd": 0.0115,
-    "duration_s": 358,
-    "tokens_total": 4981,
-    "cost_per_call": 0.0023,
-    "latency_share": 0.046
+    "duration_s": 0
    },
-   "model": "gpt-6.1-sol",
-   "models": [
-    {
-     "model": "gpt-6.1-sol",
-     "calls": 5,
-     "input_tokens": 4786,
-     "output_tokens": 195,
-     "cost_usd": 0.0115
-    }
-   ],
+   "model": "rules-only",
+   "models": [],
    "escalation_reason": []
   },
   {
@@ -5307,10 +5244,13 @@
    "region": "US",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-09-14",
+   "ex_date": "2026-09-30",
+   "record_date": "2026-09-30",
    "event_date": "2026-09-30",
    "event_date_label": "Record date",
    "payment_date": "2026-10-15",
    "amount": "0.52",
+   "currency": "USD",
    "status": "verified",
    "confidence": 5,
    "confidence_parts": {
@@ -5323,7 +5263,9 @@
     "announcement_date": "2026-09-14",
     "amount_per_share": "0.52",
     "record_date": "2026-09-30",
-    "payment_date": "2026-10-15"
+    "payment_date": "2026-10-15",
+    "ex_date": "2026-09-30",
+    "currency": "USD"
    },
    "agent": {
     "distribution_amount": "0.52",
@@ -5331,6 +5273,8 @@
     "pay_date": "2026-10-15",
     "announcement_date": "2026-09-14",
     "ticker": "VTR",
+    "ex_date": "2026-09-30",
+    "currency": "USD",
     "amount_per_share": "0.52",
     "payment_date": "2026-10-15"
    },
@@ -5340,8 +5284,8 @@
      "field": "amount_per_share",
      "field_label": "Amount / share",
      "value": "0.52",
-     "quote": "(NYSE: VTR) today announced that its Board of Directors has declared a quarterly dividend of $0.52 per common share.",
-     "url": "https://ir.ventasreit.com/feed/PressRelease.svc/GetPressReleaseList?LanguageId=1&bodyType=1&pressReleaseDateFilter=3&categoryId=00000000-0000-0000-0000-000000000000&pageSize=-1&pageNumber=0&tagList=&includeTags=true&excludeTags=false&year=2026",
+     "quote": "",
+     "url": "https://ir.ventasreit.com/search-results/default.aspx?SearchTerm=dividend+record+date+payment+2026",
      "host": "ir.ventasreit.com",
      "channel": "Issuer IR/T3",
      "extractor": "amount_declared_disambiguated_v1",
@@ -5351,8 +5295,8 @@
      "field": "record_date",
      "field_label": "Record date",
      "value": "2026-09-30",
-     "quote": "(NYSE: VTR) (“Ventas” or the “Company”) today reported results for the third quarter ended September 30, 2026.<\\/p><p><b><span class=\\\"bwuline\\\">CEO Remarks<\\/span><\\/b><\\/p><p>“Ventas delivered strong enterprise results and growth in the third quarter, as we executed",
-     "url": "https://ir.ventasreit.com/feed/PressRelease.svc/GetPressReleaseList?LanguageId=1&bodyType=1&pressReleaseDateFilter=3&categoryId=00000000-0000-0000-0000-000000000000&pageSize=-1&pageNumber=0&tagList=&includeTags=true&excludeTags=false&year=2026",
+     "quote": "",
+     "url": "https://ir.ventasreit.com/search-results/default.aspx?SearchTerm=dividend+record+date+payment+2026",
      "host": "ir.ventasreit.com",
      "channel": "Issuer IR/T3",
      "extractor": "issuer_q4_v1",
@@ -5362,8 +5306,8 @@
      "field": "payment_date",
      "field_label": "Payment date",
      "value": "2026-10-15",
-     "quote": "The dividend will be payable in cash on October 15, 2026, to stockholders of record as of the close of business on September 30, 2026.<\\/p><p><b><span class=\\\"bwuline\\\">About Ventas<\\/span><\\/b><\\/p><p>Ventas, Inc.",
-     "url": "https://ir.ventasreit.com/feed/PressRelease.svc/GetPressReleaseList?LanguageId=1&bodyType=1&pressReleaseDateFilter=3&categoryId=00000000-0000-0000-0000-000000000000&pageSize=-1&pageNumber=0&tagList=&includeTags=true&excludeTags=false&year=2026",
+     "quote": "",
+     "url": "https://ir.ventasreit.com/search-results/default.aspx?SearchTerm=dividend+record+date+payment+2026",
      "host": "ir.ventasreit.com",
      "channel": "Issuer IR/T3",
      "extractor": "issuer_q4_v1",
@@ -5374,37 +5318,39 @@
      "field_label": "Announcement date",
      "value": "2026-09-14",
      "quote": "",
-     "url": "https://ir.ventasreit.com/feed/PressRelease.svc/GetPressReleaseList?LanguageId=1&bodyType=1&pressReleaseDateFilter=3&categoryId=00000000-0000-0000-0000-000000000000&pageSize=-1&pageNumber=0&tagList=&includeTags=true&excludeTags=false&year=2026",
+     "url": "https://ir.ventasreit.com/search-results/default.aspx?SearchTerm=dividend+record+date+payment+2026",
      "host": "ir.ventasreit.com",
      "channel": "Issuer IR/T3",
      "extractor": "task_announcement_date_v1",
      "source_type": "press_release"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date (derived)",
+     "value": "2026-09-30",
+     "quote": "Derived from record date via US T+1 settlement rule (effective 2024-05-28): ex-date = record date when a business day; else previous business day.",
+     "url": "",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "t_plus_1_derived_ex_date_v1"
+    },
+    {
+     "field": "currency",
+     "field_label": "Currency (evidence-derived)",
+     "value": "USD",
+     "quote": "Derived from USD evidence / amount context in the case source documents.",
+     "url": "https://ir.ventasreit.com/search-results/default.aspx?SearchTerm=dividend+record+date+payment+2026",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "currency_evidence_derived_v1"
     }
    ],
    "note_default": "",
    "metrics": {
-    "calls": 2,
-    "input_tokens": 1990,
-    "output_tokens": 198,
-    "cached_input_tokens": 0,
-    "model_latency_ms": 9762,
-    "web_search_calls": 0,
-    "cost_usd": 0.006,
-    "duration_s": 142,
-    "tokens_total": 2188,
-    "cost_per_call": 0.003,
-    "latency_share": 0.069
+    "duration_s": 0
    },
-   "model": "gpt-6.1-sol",
-   "models": [
-    {
-     "model": "gpt-6.1-sol",
-     "calls": 2,
-     "input_tokens": 1990,
-     "output_tokens": 198,
-     "cost_usd": 0.006
-    }
-   ],
+   "model": "rules-only",
+   "models": [],
    "escalation_reason": []
   },
   {
@@ -5413,10 +5359,13 @@
    "region": "US",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-10-21",
+   "ex_date": "2026-12-04",
+   "record_date": "2026-12-04",
    "event_date": "2026-12-04",
    "event_date_label": "Record date",
    "payment_date": "2026-12-17",
    "amount": "0.175",
+   "currency": "USD",
    "status": "verified",
    "confidence": 5,
    "confidence_parts": {
@@ -5429,7 +5378,9 @@
     "announcement_date": "2026-10-21",
     "amount_per_share": "0.175",
     "record_date": "2026-12-04",
-    "payment_date": "2026-12-17"
+    "payment_date": "2026-12-17",
+    "ex_date": "2026-12-04",
+    "currency": "USD"
    },
    "agent": {
     "distribution_amount": "0.175",
@@ -5438,6 +5389,7 @@
     "record_date": "2026-12-04",
     "announcement_date": "2026-10-21",
     "ticker": "WDC",
+    "ex_date": "2026-12-04",
     "amount_per_share": "0.175",
     "payment_date": "2026-12-17"
    },
@@ -5541,32 +5493,24 @@
      "channel": "SEC/T1",
      "extractor": "task_announcement_date_v1",
      "source_type": "sec_filing"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date (derived)",
+     "value": "2026-12-04",
+     "quote": "Derived from record date via US T+1 settlement rule (effective 2024-05-28): ex-date = record date when a business day; else previous business day.",
+     "url": "",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "t_plus_1_derived_ex_date_v1"
     }
    ],
    "note_default": "",
    "metrics": {
-    "calls": 2,
-    "input_tokens": 1085,
-    "output_tokens": 176,
-    "cached_input_tokens": 0,
-    "model_latency_ms": 8398,
-    "web_search_calls": 0,
-    "cost_usd": 0.0039,
-    "duration_s": 105,
-    "tokens_total": 1261,
-    "cost_per_call": 0.00195,
-    "latency_share": 0.08
+    "duration_s": 0
    },
-   "model": "gpt-6.1-sol",
-   "models": [
-    {
-     "model": "gpt-6.1-sol",
-     "calls": 2,
-     "input_tokens": 1085,
-     "output_tokens": 176,
-     "cost_usd": 0.0039
-    }
-   ],
+   "model": "rules-only",
+   "models": [],
    "escalation_reason": []
   },
   {
@@ -5575,10 +5519,13 @@
    "region": "US",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-10-27",
+   "ex_date": "2026-11-06",
+   "record_date": "2026-11-06",
    "event_date": "2026-11-06",
    "event_date_label": "Record date",
    "payment_date": "2026-12-01",
    "amount": "0.50",
+   "currency": "USD",
    "status": "verified",
    "confidence": 5,
    "confidence_parts": {
@@ -5591,7 +5538,9 @@
     "announcement_date": "2026-10-27",
     "amount_per_share": "0.50",
     "record_date": "2026-11-06",
-    "payment_date": "2026-12-01"
+    "payment_date": "2026-12-01",
+    "ex_date": "2026-11-06",
+    "currency": "USD"
    },
    "agent": {
     "distribution_amount": "0.50",
@@ -5600,6 +5549,7 @@
     "pay_date": "2026-12-01",
     "announcement_date": "2026-10-27",
     "ticker": "WFC",
+    "ex_date": "2026-11-06",
     "amount_per_share": "0.50",
     "payment_date": "2026-12-01"
    },
@@ -5610,7 +5560,7 @@
      "field_label": "Amount / share",
      "value": "0.50",
      "quote": "",
-     "url": "https://newsroom.wf.com/overview/default.aspx",
+     "url": "https://newsroom.wf.com/English/news-releases/default.aspx",
      "host": "newsroom.wf.com",
      "channel": "Issuer IR/T3",
      "extractor": "amount_per_share_v1",
@@ -5621,7 +5571,7 @@
      "field_label": "currency",
      "value": "USD",
      "quote": "",
-     "url": "https://newsroom.wf.com/overview/default.aspx",
+     "url": "https://newsroom.wf.com/English/news-releases/default.aspx",
      "host": "newsroom.wf.com",
      "channel": "Issuer IR/T3",
      "extractor": "currency_symbol_derived_v1",
@@ -5632,7 +5582,7 @@
      "field_label": "Record date",
      "value": "2026-11-06",
      "quote": "",
-     "url": "https://newsroom.wf.com/overview/default.aspx",
+     "url": "https://newsroom.wf.com/English/news-releases/default.aspx",
      "host": "newsroom.wf.com",
      "channel": "Issuer IR/T3",
      "extractor": "issuer_q4_v1",
@@ -5643,7 +5593,7 @@
      "field_label": "Payment date",
      "value": "2026-12-01",
      "quote": "",
-     "url": "https://newsroom.wf.com/overview/default.aspx",
+     "url": "https://newsroom.wf.com/English/news-releases/default.aspx",
      "host": "newsroom.wf.com",
      "channel": "Issuer IR/T3",
      "extractor": "issuer_q4_v1",
@@ -5654,37 +5604,29 @@
      "field_label": "Announcement date",
      "value": "2026-10-27",
      "quote": "",
-     "url": "https://newsroom.wf.com/overview/default.aspx",
+     "url": "https://newsroom.wf.com/English/news-releases/default.aspx",
      "host": "newsroom.wf.com",
      "channel": "Issuer IR/T3",
      "extractor": "task_announcement_date_v1",
      "source_type": "press_release"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date (derived)",
+     "value": "2026-11-06",
+     "quote": "Derived from record date via US T+1 settlement rule (effective 2024-05-28): ex-date = record date when a business day; else previous business day.",
+     "url": "",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "t_plus_1_derived_ex_date_v1"
     }
    ],
    "note_default": "",
    "metrics": {
-    "calls": 2,
-    "input_tokens": 1561,
-    "output_tokens": 128,
-    "cached_input_tokens": 0,
-    "model_latency_ms": 7667,
-    "web_search_calls": 0,
-    "cost_usd": 0.0044,
-    "duration_s": 135,
-    "tokens_total": 1689,
-    "cost_per_call": 0.0022,
-    "latency_share": 0.057
+    "duration_s": 0
    },
-   "model": "gpt-6.1-sol",
-   "models": [
-    {
-     "model": "gpt-6.1-sol",
-     "calls": 2,
-     "input_tokens": 1561,
-     "output_tokens": 128,
-     "cost_usd": 0.0044
-    }
-   ],
+   "model": "rules-only",
+   "models": [],
    "escalation_reason": []
   },
   {
@@ -5693,10 +5635,13 @@
    "region": "US",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-10-30",
+   "ex_date": "2026-11-16",
+   "record_date": "2026-11-16",
    "event_date": "2026-11-16",
    "event_date_label": "Record date",
    "payment_date": "2026-12-10",
    "amount": "1.07",
+   "currency": "USD",
    "status": "verified",
    "confidence": 5,
    "confidence_parts": {
@@ -5709,7 +5654,9 @@
     "announcement_date": "2026-10-30",
     "amount_per_share": "1.07",
     "record_date": "2026-11-16",
-    "payment_date": "2026-12-10"
+    "payment_date": "2026-12-10",
+    "ex_date": "2026-11-16",
+    "currency": "USD"
    },
    "agent": {
     "distribution_amount": "1.07",
@@ -5718,6 +5665,7 @@
     "record_date": "2026-11-16",
     "announcement_date": "2026-10-30",
     "ticker": "XOM",
+    "ex_date": "2026-11-16",
     "amount_per_share": "1.07",
     "payment_date": "2026-12-10"
    },
@@ -5810,32 +5758,24 @@
      "channel": "SEC/T1",
      "extractor": "task_announcement_date_v1",
      "source_type": "sec_filing"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date (derived)",
+     "value": "2026-11-16",
+     "quote": "Derived from record date via US T+1 settlement rule (effective 2024-05-28): ex-date = record date when a business day; else previous business day.",
+     "url": "",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "t_plus_1_derived_ex_date_v1"
     }
    ],
    "note_default": "",
    "metrics": {
-    "calls": 2,
-    "input_tokens": 1936,
-    "output_tokens": 71,
-    "cached_input_tokens": 0,
-    "model_latency_ms": 5590,
-    "web_search_calls": 0,
-    "cost_usd": 0.0046,
-    "duration_s": 114,
-    "tokens_total": 2007,
-    "cost_per_call": 0.0023,
-    "latency_share": 0.049
+    "duration_s": 0
    },
-   "model": "gpt-6.1-sol",
-   "models": [
-    {
-     "model": "gpt-6.1-sol",
-     "calls": 2,
-     "input_tokens": 1936,
-     "output_tokens": 71,
-     "cost_usd": 0.0046
-    }
-   ],
+   "model": "rules-only",
+   "models": [],
    "escalation_reason": []
   },
   {
@@ -5844,10 +5784,13 @@
    "region": "US",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-11-13",
+   "ex_date": "2026-11-27",
+   "record_date": "2026-11-27",
    "event_date": "2026-11-27",
    "event_date_label": "Record date",
    "payment_date": "2026-12-11",
    "amount": "0.75",
+   "currency": "USD",
    "status": "verified",
    "confidence": 5,
    "confidence_parts": {
@@ -5860,7 +5803,9 @@
     "announcement_date": "2026-11-13",
     "amount_per_share": "0.75",
     "record_date": "2026-11-27",
-    "payment_date": "2026-12-11"
+    "payment_date": "2026-12-11",
+    "ex_date": "2026-11-27",
+    "currency": "USD"
    },
    "agent": {
     "distribution_amount": "0.75",
@@ -5869,6 +5814,7 @@
     "pay_date": "2026-12-11",
     "announcement_date": "2026-11-13",
     "ticker": "YUM",
+    "ex_date": "2026-11-27",
     "amount_per_share": "0.75",
     "payment_date": "2026-12-11"
    },
@@ -5928,32 +5874,24 @@
      "channel": "Issuer IR/T3",
      "extractor": "task_announcement_date_v1",
      "source_type": "press_release"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date (derived)",
+     "value": "2026-11-27",
+     "quote": "Derived from record date via US T+1 settlement rule (effective 2024-05-28): ex-date = record date when a business day; else previous business day.",
+     "url": "",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "t_plus_1_derived_ex_date_v1"
     }
    ],
    "note_default": "",
    "metrics": {
-    "calls": 3,
-    "input_tokens": 2898,
-    "output_tokens": 112,
-    "cached_input_tokens": 0,
-    "model_latency_ms": 9315,
-    "web_search_calls": 0,
-    "cost_usd": 0.0069,
-    "duration_s": 172,
-    "tokens_total": 3010,
-    "cost_per_call": 0.0023,
-    "latency_share": 0.054
+    "duration_s": 0
    },
-   "model": "gpt-6.1-sol",
-   "models": [
-    {
-     "model": "gpt-6.1-sol",
-     "calls": 3,
-     "input_tokens": 2898,
-     "output_tokens": 112,
-     "cost_usd": 0.0069
-    }
-   ],
+   "model": "rules-only",
+   "models": [],
    "escalation_reason": []
   },
   {
@@ -5962,10 +5900,13 @@
    "region": "US",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-11-03",
+   "ex_date": "2026-12-01",
+   "record_date": "2026-12-01",
    "event_date": "2026-12-01",
    "event_date_label": "Record date",
    "payment_date": "2026-12-22",
    "amount": "0.29",
+   "currency": "USD",
    "status": "verified",
    "confidence": 5,
    "confidence_parts": {
@@ -5978,7 +5919,9 @@
     "announcement_date": "2026-11-03",
     "amount_per_share": "0.29",
     "record_date": "2026-12-01",
-    "payment_date": "2026-12-22"
+    "payment_date": "2026-12-22",
+    "ex_date": "2026-12-01",
+    "currency": "USD"
    },
    "agent": {
     "distribution_amount": "0.29",
@@ -5987,6 +5930,7 @@
     "record_date": "2026-12-01",
     "announcement_date": "2026-11-03",
     "ticker": "YUMC",
+    "ex_date": "2026-12-01",
     "amount_per_share": "0.29",
     "payment_date": "2026-12-22"
    },
@@ -6101,32 +6045,24 @@
      "channel": "SEC/T1",
      "extractor": "task_announcement_date_v1",
      "source_type": "sec_filing"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date (derived)",
+     "value": "2026-12-01",
+     "quote": "Derived from record date via US T+1 settlement rule (effective 2024-05-28): ex-date = record date when a business day; else previous business day.",
+     "url": "",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "t_plus_1_derived_ex_date_v1"
     }
    ],
    "note_default": "",
    "metrics": {
-    "calls": 2,
-    "input_tokens": 830,
-    "output_tokens": 144,
-    "cached_input_tokens": 0,
-    "model_latency_ms": 7868,
-    "web_search_calls": 0,
-    "cost_usd": 0.0031,
-    "duration_s": 107,
-    "tokens_total": 974,
-    "cost_per_call": 0.00155,
-    "latency_share": 0.074
+    "duration_s": 0
    },
-   "model": "gpt-6.1-sol",
-   "models": [
-    {
-     "model": "gpt-6.1-sol",
-     "calls": 2,
-     "input_tokens": 830,
-     "output_tokens": 144,
-     "cost_usd": 0.0031
-    }
-   ],
+   "model": "rules-only",
+   "models": [],
    "escalation_reason": []
   },
   {
@@ -6135,10 +6071,13 @@
    "region": "US",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-11-06",
+   "ex_date": "2026-11-30",
+   "record_date": "2026-11-30",
    "event_date": "",
    "event_date_label": "Record date",
    "payment_date": "",
    "amount": "0.525",
+   "currency": "USD",
    "status": "blocked",
    "confidence": 1,
    "confidence_parts": {
@@ -6151,17 +6090,21 @@
     "announcement_date": "2026-11-06",
     "amount_per_share": "0.525",
     "record_date": "2026-11-30",
-    "payment_date": "2026-12-15"
+    "payment_date": "2026-12-15",
+    "ex_date": "2026-11-30",
+    "currency": "USD"
    },
    "agent": {
     "distribution_amount": "0.525",
     "announcement_date": "2026-11-06",
     "ticker": "DOV",
+    "currency": "USD",
     "amount_per_share": "0.525"
    },
    "missing": [
     "record_date",
-    "payment_date"
+    "payment_date",
+    "ex_date"
    ],
    "evidence": [
     {
@@ -6218,32 +6161,34 @@
      "channel": "SEC/T1",
      "extractor": "task_announcement_date_v1",
      "source_type": "sec_filing"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date (derived)",
+     "value": "2026-11-30",
+     "quote": "Derived from record date via US T+1 settlement rule (effective 2024-05-28): ex-date = record date when a business day; else previous business day.",
+     "url": "",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "t_plus_1_derived_ex_date_v1"
+    },
+    {
+     "field": "currency",
+     "field_label": "Currency (evidence-derived)",
+     "value": "USD",
+     "quote": "Derived from USD evidence / amount context in the case source documents.",
+     "url": "https://www.sec.gov/Archives/edgar/data/29905/000002990526000033/dov-20260930.htm",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "currency_evidence_derived_v1"
     }
    ],
    "note_default": "investors.dovercorporation.com / www.dovercorporation.com: 403",
    "metrics": {
-    "calls": 1,
-    "input_tokens": 1060,
-    "output_tokens": 33,
-    "cached_input_tokens": 0,
-    "model_latency_ms": 3029,
-    "web_search_calls": 0,
-    "cost_usd": 0.0024,
-    "duration_s": 197,
-    "tokens_total": 1093,
-    "cost_per_call": 0.0024,
-    "latency_share": 0.015
+    "duration_s": 0
    },
-   "model": "gpt-6.1-sol",
-   "models": [
-    {
-     "model": "gpt-6.1-sol",
-     "calls": 1,
-     "input_tokens": 1060,
-     "output_tokens": 33,
-     "cost_usd": 0.0024
-    }
-   ],
+   "model": "rules-only",
+   "models": [],
    "escalation_reason": []
   },
   {
@@ -6252,10 +6197,13 @@
    "region": "US",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-08-28",
+   "ex_date": "2026-10-21",
+   "record_date": "2026-10-21",
    "event_date": "",
    "event_date_label": "Record date",
    "payment_date": "",
    "amount": "",
+   "currency": "USD",
    "status": "blocked",
    "confidence": 1,
    "confidence_parts": {
@@ -6268,7 +6216,9 @@
     "announcement_date": "2026-08-28",
     "amount_per_share": "1.25",
     "record_date": "2026-10-21",
-    "payment_date": "2026-11-04"
+    "payment_date": "2026-11-04",
+    "ex_date": "2026-10-21",
+    "currency": "USD"
    },
    "agent": {
     "distribution_amount": "2.40",
@@ -6280,7 +6230,8 @@
    "missing": [
     "amount_per_share",
     "record_date",
-    "payment_date"
+    "payment_date",
+    "ex_date"
    ],
    "evidence": [
     {
@@ -6317,41 +6268,22 @@
      "source_type": "sec_filing"
     },
     {
-     "field": "announcement_date",
-     "field_label": "Announcement date",
-     "value": "2026-08-28",
-     "quote": "",
+     "field": "ex_date",
+     "field_label": "Ex-date (derived)",
+     "value": "2026-10-21",
+     "quote": "Derived from record date via US T+1 settlement rule (effective 2024-05-28): ex-date = record date when a business day; else previous business day.",
      "url": "",
      "host": "",
-     "channel": "SEC/T1",
-     "extractor": "task_announcement_date_v1",
-     "source_type": "sec_filing"
+     "channel": "Derived/T1 rule",
+     "extractor": "t_plus_1_derived_ex_date_v1"
     }
    ],
    "note_default": "corporate.lowes.com / ir.lowes.com: 403 or SPA shell without body; partial fields only",
    "metrics": {
-    "calls": 12,
-    "input_tokens": 9023,
-    "output_tokens": 1362,
-    "cached_input_tokens": 0,
-    "model_latency_ms": 65302,
-    "web_search_calls": 0,
-    "cost_usd": 0.0317,
-    "duration_s": 270,
-    "tokens_total": 10385,
-    "cost_per_call": 0.00264,
-    "latency_share": 0.242
+    "duration_s": 0
    },
-   "model": "gpt-6.1-sol",
-   "models": [
-    {
-     "model": "gpt-6.1-sol",
-     "calls": 12,
-     "input_tokens": 9023,
-     "output_tokens": 1362,
-     "cost_usd": 0.0317
-    }
-   ],
+   "model": "rules-only",
+   "models": [],
    "escalation_reason": []
   },
   {
@@ -6360,10 +6292,13 @@
    "region": "US",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-11-05",
+   "ex_date": "2026-02-26",
+   "record_date": "2026-02-26",
    "event_date": "",
    "event_date_label": "Record date",
    "payment_date": "",
    "amount": "0.73",
+   "currency": "USD",
    "status": "blocked",
    "confidence": 1,
    "confidence_parts": {
@@ -6376,7 +6311,9 @@
     "announcement_date": "2026-11-05",
     "amount_per_share": "0.73",
     "record_date": "2026-11-19",
-    "payment_date": "2026-12-31"
+    "payment_date": "2026-12-31",
+    "ex_date": "2026-11-19",
+    "currency": "USD"
    },
    "agent": {
     "distribution_amount": "0.73",
@@ -6384,13 +6321,15 @@
     "record_date": "2026-02-26",
     "announcement_date": "2026-11-05",
     "ticker": "MAR",
+    "ex_date": "2026-02-26",
     "currency": "USD",
     "amount_per_share": "0.73",
     "payment_date": "2026-03-31"
    },
    "missing": [
     "record_date",
-    "payment_date"
+    "payment_date",
+    "ex_date"
    ],
    "evidence": [
     {
@@ -6491,32 +6430,24 @@
      "channel": "SEC/T1",
      "extractor": "task_announcement_date_v1",
      "source_type": "sec_filing"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date (derived)",
+     "value": "2026-02-26",
+     "quote": "Derived from record date via US T+1 settlement rule (effective 2024-05-28): ex-date = record date when a business day; else previous business day.",
+     "url": "",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "t_plus_1_derived_ex_date_v1"
     }
    ],
    "note_default": "ir.marriott.com connection closed; marriott.gcs-web.com unreachable; no Q4 feed",
    "metrics": {
-    "calls": 3,
-    "input_tokens": 2101,
-    "output_tokens": 135,
-    "cached_input_tokens": 0,
-    "model_latency_ms": 9085,
-    "web_search_calls": 0,
-    "cost_usd": 0.0056,
-    "duration_s": 131,
-    "tokens_total": 2236,
-    "cost_per_call": 0.00187,
-    "latency_share": 0.069
+    "duration_s": 0
    },
-   "model": "gpt-6.1-sol",
-   "models": [
-    {
-     "model": "gpt-6.1-sol",
-     "calls": 3,
-     "input_tokens": 2101,
-     "output_tokens": 135,
-     "cost_usd": 0.0056
-    }
-   ],
+   "model": "rules-only",
+   "models": [],
    "escalation_reason": []
   },
   {
@@ -6525,23 +6456,28 @@
    "region": "US",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-09-17",
+   "ex_date": "2026-12-01",
+   "record_date": "2026-12-01",
    "event_date": "",
    "event_date_label": "Record date",
    "payment_date": "2026-12-15",
    "amount": "1.93",
-   "status": "indicative",
-   "confidence": 4,
+   "currency": "USD",
+   "status": "blocked",
+   "confidence": 1,
    "confidence_parts": {
-    "completeness": 1,
-    "authority": 2,
-    "verification": 1
+    "completeness": 0,
+    "authority": 1,
+    "verification": 0
    },
    "gt_match": false,
    "gt": {
     "announcement_date": "2026-09-17",
     "amount_per_share": "1.93",
     "record_date": "2026-12-01",
-    "payment_date": "2026-12-15"
+    "payment_date": "2026-12-15",
+    "ex_date": "2026-12-01",
+    "currency": "USD"
    },
    "agent": {
     "distribution_amount": "1.93",
@@ -6553,7 +6489,8 @@
     "payment_date": "2026-12-15"
    },
    "missing": [
-    "record_date"
+    "record_date",
+    "ex_date"
    ],
    "evidence": [
     {
@@ -6643,32 +6580,24 @@
      "channel": "SEC/T1",
      "extractor": "task_announcement_date_v1",
      "source_type": "sec_filing"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date (derived)",
+     "value": "2026-12-01",
+     "quote": "Derived from record date via US T+1 settlement rule (effective 2024-05-28): ex-date = record date when a business day; else previous business day.",
+     "url": "",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "t_plus_1_derived_ex_date_v1"
     }
    ],
    "note_default": "corporate.mcdonalds.com / mcdonalds.com: Akamai 403; SEC has no record date",
    "metrics": {
-    "calls": 5,
-    "input_tokens": 3827,
-    "output_tokens": 472,
-    "cached_input_tokens": 0,
-    "model_latency_ms": 21375,
-    "web_search_calls": 0,
-    "cost_usd": 0.0124,
-    "duration_s": 88,
-    "tokens_total": 4299,
-    "cost_per_call": 0.00248,
-    "latency_share": 0.243
+    "duration_s": 0
    },
-   "model": "gpt-6.1-sol",
-   "models": [
-    {
-     "model": "gpt-6.1-sol",
-     "calls": 5,
-     "input_tokens": 3827,
-     "output_tokens": 472,
-     "cost_usd": 0.0124
-    }
-   ],
+   "model": "rules-only",
+   "models": [],
    "escalation_reason": []
   },
   {
@@ -6679,8 +6608,11 @@
    "announcement_date": "2022-03-09",
    "event_date": "2022-06-06",
    "event_date_label": "Market effective date",
+   "ex_date": "",
+   "record_date": "",
    "payment_date": "",
    "amount": "20-for-1",
+   "currency": "",
    "status": "verified",
    "confidence": 5,
    "confidence_parts": {
@@ -6843,8 +6775,11 @@
    "announcement_date": "2024-11-07",
    "event_date": "2024-12-03",
    "event_date_label": "Legal effective date",
+   "ex_date": "",
+   "record_date": "",
    "payment_date": "",
    "amount": "4-for-1",
+   "currency": "",
    "status": "verified",
    "confidence": 4,
    "confidence_parts": {
@@ -7002,8 +6937,11 @@
    "announcement_date": "2024-05-20",
    "event_date": "2024-05-31",
    "event_date_label": "Record date",
+   "ex_date": "",
+   "record_date": "2024-05-31",
    "payment_date": "",
    "amount": "2-for-1",
+   "currency": "",
    "status": "verified",
    "confidence": 4,
    "confidence_parts": {
@@ -7178,8 +7116,11 @@
    "announcement_date": "2024-06-12",
    "event_date": "2024-07-12",
    "event_date_label": "Effective date",
+   "ex_date": "",
+   "record_date": "2024-07-11",
    "payment_date": "",
    "amount": "10-for-1",
+   "currency": "",
    "status": "verified",
    "confidence": 4,
    "confidence_parts": {
@@ -7386,8 +7327,11 @@
    "announcement_date": "2026-11-24",
    "event_date": "",
    "event_date_label": "Event date",
+   "ex_date": "",
+   "record_date": "",
    "payment_date": "",
-   "amount": "",
+   "amount": "获授权回购额度 $750,000,000",
+   "currency": "",
    "status": "verified",
    "confidence": 5,
    "confidence_parts": {
@@ -7492,8 +7436,11 @@
    "announcement_date": "2026-06-03",
    "event_date": "2026-07-01",
    "event_date_label": "Effective date",
+   "ex_date": "",
+   "record_date": "2026-06-25",
    "payment_date": "",
    "amount": "4-for-1",
+   "currency": "",
    "status": "verified",
    "confidence": 4,
    "confidence_parts": {
@@ -7677,8 +7624,11 @@
    "announcement_date": "2026-05-06",
    "event_date": "2026-02-06",
    "event_date_label": "Completion date",
+   "ex_date": "",
+   "record_date": "",
    "payment_date": "",
    "amount": "$35.1 million cash; contingent consideration disclosed",
+   "currency": "",
    "status": "verified",
    "confidence": 4,
    "confidence_parts": {
@@ -7817,8 +7767,11 @@
    "announcement_date": "2022-02-01",
    "event_date": "2022-07-15",
    "event_date_label": "Effective date",
+   "ex_date": "",
+   "record_date": "",
    "payment_date": "",
    "amount": "20-for-1",
+   "currency": "",
    "status": "verified",
    "confidence": 4,
    "confidence_parts": {
@@ -7980,8 +7933,11 @@
    "announcement_date": "2026-12-01",
    "event_date": "",
    "event_date_label": "Event date",
+   "ex_date": "",
+   "record_date": "",
    "payment_date": "",
    "amount": "",
+   "currency": "",
    "status": "verified",
    "confidence": 5,
    "confidence_parts": {
@@ -8109,8 +8065,11 @@
    "announcement_date": "2024-05-22",
    "event_date": "2024-06-10",
    "event_date_label": "Effective date",
+   "ex_date": "",
+   "record_date": "2024-06-06",
    "payment_date": "",
    "amount": "10-for-1",
+   "currency": "",
    "status": "verified",
    "confidence": 3,
    "confidence_parts": {
@@ -8306,8 +8265,11 @@
    "announcement_date": "2026-02-17",
    "event_date": "",
    "event_date_label": "Event date",
+   "ex_date": "",
+   "record_date": "",
    "payment_date": "",
-   "amount": "",
+   "amount": "披露回购计划于 2026-01 终止",
+   "currency": "",
    "status": "verified",
    "confidence": 5,
    "confidence_parts": {
@@ -8399,8 +8361,11 @@
    "announcement_date": "2022-08-05",
    "event_date": "2022-08-24",
    "event_date_label": "Effective date",
+   "ex_date": "",
+   "record_date": "2022-08-17",
    "payment_date": "",
    "amount": "3-for-1",
+   "currency": "",
    "status": "verified",
    "confidence": 3,
    "confidence_parts": {
@@ -8593,8 +8558,11 @@
    "announcement_date": "2024-07-10",
    "event_date": "2024-08-09",
    "event_date_label": "Completion date",
+   "ex_date": "",
+   "record_date": "",
    "payment_date": "",
    "amount": "$665 million",
+   "currency": "",
    "status": "indicative",
    "confidence": 2,
    "confidence_parts": {
@@ -8742,8 +8710,11 @@
    "announcement_date": "2022-07-22",
    "event_date": "2023-02-22",
    "event_date_label": "Completion date",
+   "ex_date": "",
+   "record_date": "",
    "payment_date": "",
    "amount": "Approximately $3.5 billion, net of cash acquired",
+   "currency": "",
    "status": "indicative",
    "confidence": 2,
    "confidence_parts": {
@@ -8897,8 +8868,11 @@
    "announcement_date": "2022-05-26",
    "event_date": "2023-11-22",
    "event_date_label": "Completion date",
+   "ex_date": "",
+   "record_date": "",
    "payment_date": "",
    "amount": "",
+   "currency": "",
    "status": "indicative",
    "confidence": 0,
    "confidence_parts": {
@@ -9042,8 +9016,11 @@
    "announcement_date": "2014-09-02",
    "event_date": "2014-09-27",
    "event_date_label": "Completion date",
+   "ex_date": "",
+   "record_date": "",
    "payment_date": "",
    "amount": "$75.7 million, net of cash",
+   "currency": "",
    "status": "indicative",
    "confidence": 2,
    "confidence_parts": {
@@ -9180,8 +9157,11 @@
    "announcement_date": "2021-11-12",
    "event_date": "2023-08-23",
    "event_date_label": "Completion date",
+   "ex_date": "",
+   "record_date": "",
    "payment_date": "",
    "amount": "",
+   "currency": "",
    "status": "indicative",
    "confidence": 2,
    "confidence_parts": {
@@ -9320,8 +9300,11 @@
    "announcement_date": "2022-07-26",
    "event_date": "2024-04-01",
    "event_date_label": "Completion date",
+   "ex_date": "",
+   "record_date": "",
    "payment_date": "",
    "amount": "",
+   "currency": "",
    "status": "indicative",
    "confidence": 2,
    "confidence_parts": {
@@ -9460,8 +9443,11 @@
    "announcement_date": "2022-01-18",
    "event_date": "2023-10-13",
    "event_date_label": "Completion date",
+   "ex_date": "",
+   "record_date": "",
    "payment_date": "",
    "amount": "",
+   "currency": "",
    "status": "indicative",
    "confidence": 0,
    "confidence_parts": {
@@ -9594,8 +9580,11 @@
    "announcement_date": "2023-10-30",
    "event_date": "2025-02-21",
    "event_date_label": "Completion date",
+   "ex_date": "",
+   "record_date": "",
    "payment_date": "",
    "amount": "",
+   "currency": "",
    "status": "indicative",
    "confidence": 2,
    "confidence_parts": {
@@ -9743,10 +9732,13 @@
    "region": "CA",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-11-05",
+   "ex_date": "2026-12-15",
+   "record_date": "2026-12-15",
    "event_date": "2026-12-15",
    "event_date_label": "Record date",
    "payment_date": "2027-01-15",
    "amount": 0.4375,
+   "currency": "CAD",
    "status": "verified",
    "confidence": 5,
    "confidence_parts": {
@@ -9760,7 +9752,8 @@
     "amount_per_share": 0.4375,
     "record_date": "2026-12-15",
     "payment_date": "2027-01-15",
-    "ex_date": "2026-12-15"
+    "ex_date": "2026-12-15",
+    "currency": "CAD"
    },
    "agent": {
     "announcement_date": "2026-11-05",
@@ -9869,10 +9862,13 @@
    "region": "CA",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-12-02",
+   "ex_date": "2027-01-27",
+   "record_date": "2027-01-27",
    "event_date": "2027-01-27",
    "event_date_label": "Record date",
    "payment_date": "2027-02-26",
    "amount": 1.77,
+   "currency": "CAD",
    "status": "verified",
    "confidence": 3,
    "confidence_parts": {
@@ -9886,7 +9882,8 @@
     "amount_per_share": 1.77,
     "record_date": "2027-01-27",
     "payment_date": "2027-02-26",
-    "ex_date": "2027-01-27"
+    "ex_date": "2027-01-27",
+    "currency": "CAD"
    },
    "agent": {
     "announcement_date": "2026-12-02",
@@ -9955,10 +9952,13 @@
    "region": "CA",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-12-08",
+   "ex_date": "2027-01-05",
+   "record_date": "2027-01-05",
    "event_date": "2027-01-05",
    "event_date_label": "Record date",
    "payment_date": "2027-01-27",
    "amount": 1.14,
+   "currency": "CAD",
    "status": "verified",
    "confidence": 3,
    "confidence_parts": {
@@ -9972,7 +9972,8 @@
     "amount_per_share": 1.14,
     "record_date": "2027-01-05",
     "payment_date": "2027-01-27",
-    "ex_date": "2027-01-05"
+    "ex_date": "2027-01-05",
+    "currency": "CAD"
    },
    "agent": {
     "announcement_date": "2026-12-08",
@@ -10041,10 +10042,13 @@
    "region": "CA",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-12-03",
+   "ex_date": "2026-12-29",
+   "record_date": "2026-12-29",
    "event_date": "2026-12-29",
    "event_date_label": "Record date",
    "payment_date": "2027-01-28",
    "amount": 1.27,
+   "currency": "CAD",
    "status": "verified",
    "confidence": 4,
    "confidence_parts": {
@@ -10058,7 +10062,8 @@
     "amount_per_share": 1.27,
     "record_date": "2026-12-29",
     "payment_date": "2027-01-28",
-    "ex_date": "2026-12-29"
+    "ex_date": "2026-12-29",
+    "currency": "CAD"
    },
    "agent": {
     "announcement_date": "2026-12-03",
@@ -10137,10 +10142,13 @@
    "region": "CA",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-11-05",
+   "ex_date": "2026-12-15",
+   "record_date": "2026-12-15",
    "event_date": "2026-12-15",
    "event_date_label": "Record date",
    "payment_date": "2027-01-05",
    "amount": 0.625,
+   "currency": "CAD",
    "status": "verified",
    "confidence": 5,
    "confidence_parts": {
@@ -10154,7 +10162,8 @@
     "amount_per_share": 0.625,
     "record_date": "2026-12-15",
     "payment_date": "2027-01-05",
-    "ex_date": "2026-12-15"
+    "ex_date": "2026-12-15",
+    "currency": "CAD"
    },
    "agent": {
     "announcement_date": "2026-11-05",
@@ -10253,10 +10262,13 @@
    "region": "CA",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-10-30",
+   "ex_date": "2026-12-09",
+   "record_date": "2026-12-09",
    "event_date": "2026-12-09",
    "event_date_label": "Record date",
    "payment_date": "2026-12-30",
    "amount": 0.915,
+   "currency": "CAD",
    "status": "verified",
    "confidence": 4,
    "confidence_parts": {
@@ -10270,7 +10282,8 @@
     "amount_per_share": 0.915,
     "record_date": "2026-12-09",
     "payment_date": "2026-12-30",
-    "ex_date": "2026-12-09"
+    "ex_date": "2026-12-09",
+    "currency": "CAD"
    },
    "agent": {
     "announcement_date": "2026-10-30",
@@ -10349,10 +10362,13 @@
    "region": "CA",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-10-28",
+   "ex_date": "2026-12-31",
+   "record_date": "2026-12-31",
    "event_date": "2026-12-31",
    "event_date_label": "Record date",
    "payment_date": "2027-01-25",
    "amount": 0.268,
+   "currency": "CAD",
    "status": "verified",
    "confidence": 5,
    "confidence_parts": {
@@ -10366,7 +10382,8 @@
     "amount_per_share": 0.268,
     "record_date": "2026-12-31",
     "payment_date": "2027-01-25",
-    "ex_date": "2026-12-31"
+    "ex_date": "2026-12-31",
+    "currency": "CAD"
    },
    "agent": {
     "announcement_date": "2026-10-28",
@@ -10475,10 +10492,13 @@
    "region": "CA",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-11-04",
+   "ex_date": "2026-12-15",
+   "record_date": "2026-12-15",
    "event_date": "2026-12-15",
    "event_date_label": "Record date",
    "payment_date": "2026-12-31",
    "amount": 0.22,
+   "currency": "CAD",
    "status": "verified",
    "confidence": 3,
    "confidence_parts": {
@@ -10492,7 +10512,8 @@
     "amount_per_share": 0.22,
     "record_date": "2026-12-15",
     "payment_date": "2026-12-31",
-    "ex_date": "2026-12-15"
+    "ex_date": "2026-12-15",
+    "currency": "CAD"
    },
    "agent": {
     "announcement_date": "2026-11-04",
@@ -10561,10 +10582,13 @@
    "region": "CA",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-10-13",
+   "ex_date": "2026-10-30",
+   "record_date": "2026-10-30",
    "event_date": "2026-10-30",
    "event_date_label": "Record date",
    "payment_date": "2026-11-13",
    "amount": 0.74,
+   "currency": "CAD",
    "status": "verified",
    "confidence": 4,
    "confidence_parts": {
@@ -10578,7 +10602,8 @@
     "amount_per_share": 0.74,
     "record_date": "2026-10-30",
     "payment_date": "2026-11-13",
-    "ex_date": "2026-10-30"
+    "ex_date": "2026-10-30",
+    "currency": "CAD"
    },
    "agent": {
     "announcement_date": "2026-10-13",
@@ -10667,10 +10692,13 @@
    "region": "CA",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-12-02",
+   "ex_date": "2027-02-16",
+   "record_date": "2027-02-16",
    "event_date": "2027-02-16",
    "event_date_label": "Record date",
    "payment_date": "2027-03-01",
    "amount": 1.0,
+   "currency": "CAD",
    "status": "verified",
    "confidence": 4,
    "confidence_parts": {
@@ -10684,7 +10712,8 @@
     "amount_per_share": 1.0,
     "record_date": "2027-02-16",
     "payment_date": "2027-03-01",
-    "ex_date": "2027-02-16"
+    "ex_date": "2027-02-16",
+    "currency": "CAD"
    },
    "agent": {
     "announcement_date": "2026-12-02",
@@ -10763,10 +10792,13 @@
    "region": "CA",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-12-03",
+   "ex_date": "2027-02-16",
+   "record_date": "2027-02-16",
    "event_date": "2027-02-16",
    "event_date_label": "Record date",
    "payment_date": "2027-03-01",
    "amount": 0.665,
+   "currency": "CAD",
    "status": "verified",
    "confidence": 5,
    "confidence_parts": {
@@ -10780,7 +10812,8 @@
     "amount_per_share": 0.665,
     "record_date": "2027-02-16",
     "payment_date": "2027-03-01",
-    "ex_date": "2027-02-16"
+    "ex_date": "2027-02-16",
+    "currency": "CAD"
    },
    "agent": {
     "announcement_date": "2026-12-03",
@@ -10889,10 +10922,13 @@
    "region": "CA",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-11-04",
+   "ex_date": "2026-11-20",
+   "record_date": "2026-11-20",
    "event_date": "2026-11-20",
    "event_date_label": "Record date",
    "payment_date": "2026-12-21",
    "amount": 0.485,
+   "currency": "CAD",
    "status": "verified",
    "confidence": 5,
    "confidence_parts": {
@@ -10906,7 +10942,8 @@
     "amount_per_share": 0.485,
     "record_date": "2026-11-20",
     "payment_date": "2026-12-21",
-    "ex_date": "2026-11-20"
+    "ex_date": "2026-11-20",
+    "currency": "CAD"
    },
    "agent": {
     "announcement_date": "2026-11-04",
@@ -11015,10 +11052,13 @@
    "region": "CA",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-11-05",
+   "ex_date": "2026-12-15",
+   "record_date": "2026-12-15",
    "event_date": "2026-12-15",
    "event_date_label": "Record date",
    "payment_date": "2026-12-31",
    "amount": 0.735,
+   "currency": "CAD",
    "status": "verified",
    "confidence": 3,
    "confidence_parts": {
@@ -11032,7 +11072,8 @@
     "amount_per_share": 0.735,
     "record_date": "2026-12-15",
     "payment_date": "2026-12-31",
-    "ex_date": "2026-12-15"
+    "ex_date": "2026-12-15",
+    "currency": "CAD"
    },
    "agent": {
     "announcement_date": "2026-11-05",
@@ -11101,10 +11142,13 @@
    "region": "CA",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-12-03",
+   "ex_date": "2027-01-26",
+   "record_date": "2027-01-26",
    "event_date": "2027-01-26",
    "event_date_label": "Record date",
    "payment_date": "2027-02-24",
    "amount": 1.89,
+   "currency": "CAD",
    "status": "verified",
    "confidence": 5,
    "confidence_parts": {
@@ -11118,7 +11162,8 @@
     "amount_per_share": 1.89,
     "record_date": "2027-01-26",
     "payment_date": "2027-02-24",
-    "ex_date": "2027-01-26"
+    "ex_date": "2027-01-26",
+    "currency": "CAD"
    },
    "agent": {
     "announcement_date": "2026-12-03",
@@ -11227,10 +11272,13 @@
    "region": "CA",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-11-03",
+   "ex_date": "2026-12-03",
+   "record_date": "2026-12-03",
    "event_date": "2026-12-03",
    "event_date_label": "Record date",
    "payment_date": "2026-12-24",
    "amount": 0.66,
+   "currency": "CAD",
    "status": "verified",
    "confidence": 5,
    "confidence_parts": {
@@ -11244,7 +11292,8 @@
     "amount_per_share": 0.66,
     "record_date": "2026-12-03",
     "payment_date": "2026-12-24",
-    "ex_date": "2026-12-03"
+    "ex_date": "2026-12-03",
+    "currency": "CAD"
    },
    "agent": {
     "announcement_date": "2026-11-03",
@@ -11343,10 +11392,13 @@
    "region": "CA",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-11-05",
+   "ex_date": "2026-12-11",
+   "record_date": "2026-12-11",
    "event_date": "2026-12-11",
    "event_date_label": "Record date",
    "payment_date": "2027-01-04",
    "amount": 0.1875,
+   "currency": "CAD",
    "status": "verified",
    "confidence": 5,
    "confidence_parts": {
@@ -11360,7 +11412,8 @@
     "amount_per_share": 0.1875,
     "record_date": "2026-12-11",
     "payment_date": "2027-01-04",
-    "ex_date": "2026-12-11"
+    "ex_date": "2026-12-11",
+    "currency": "CAD"
    },
    "agent": {
     "announcement_date": "2026-11-05",
@@ -11469,10 +11522,13 @@
    "region": "CA",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-12-03",
+   "ex_date": "2027-01-08",
+   "record_date": "2027-01-08",
    "event_date": "2027-01-08",
    "event_date_label": "Record date",
    "payment_date": "2027-01-31",
    "amount": 1.16,
+   "currency": "CAD",
    "status": "verified",
    "confidence": 5,
    "confidence_parts": {
@@ -11486,7 +11542,8 @@
     "amount_per_share": 1.16,
     "record_date": "2027-01-08",
     "payment_date": "2027-01-31",
-    "ex_date": "2027-01-08"
+    "ex_date": "2027-01-08",
+    "currency": "CAD"
    },
    "agent": {
     "announcement_date": "2026-12-03",
@@ -11595,10 +11652,13 @@
    "region": "CA",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-11-05",
+   "ex_date": "2026-12-31",
+   "record_date": "2026-12-31",
    "event_date": "2026-12-31",
    "event_date_label": "Record date",
    "payment_date": "2027-01-29",
    "amount": 0.8775,
+   "currency": "CAD",
    "status": "verified",
    "confidence": 5,
    "confidence_parts": {
@@ -11612,7 +11672,8 @@
     "amount_per_share": 0.8775,
     "record_date": "2026-12-31",
     "payment_date": "2027-01-29",
-    "ex_date": "2026-12-31"
+    "ex_date": "2026-12-31",
+    "currency": "CAD"
    },
    "agent": {
     "announcement_date": "2026-11-05",
@@ -11721,10 +11782,13 @@
    "region": "CA",
    "ca_type": "CASH_DIVIDEND",
    "announcement_date": "2026-10-21",
+   "ex_date": "2026-11-05",
+   "record_date": "2026-11-05",
    "event_date": "2026-11-05",
    "event_date_label": "Record date",
    "payment_date": "2026-11-19",
    "amount": 0.385,
+   "currency": "CAD",
    "status": "verified",
    "confidence": 4,
    "confidence_parts": {
@@ -11738,7 +11802,8 @@
     "amount_per_share": 0.385,
     "record_date": "2026-11-05",
     "payment_date": "2026-11-19",
-    "ex_date": "2026-11-05"
+    "ex_date": "2026-11-05",
+    "currency": "CAD"
    },
    "agent": {
     "announcement_date": "2026-10-21",
@@ -11868,15 +11933,17 @@
  "summary": {
   "benchmark_cases": 40,
   "pass": 36,
-  "avg_duration_s": 173.3,
-  "avg_calls": 4.38,
-  "total_calls": 175,
-  "total_tokens": 156373,
-  "total_cost_usd": 0.42,
-  "avg_cost_usd": 0.0105,
-  "avg_model_latency_s": 19.1,
-  "avg_confidence": 4.67,
+  "avg_duration_s": 0.0,
+  "avg_calls": 0.0,
+  "total_calls": 0,
+  "total_tokens": 0,
+  "total_cost_usd": 0,
+  "avg_cost_usd": 0.0,
+  "avg_model_latency_s": 0.0,
+  "avg_confidence": 4.6,
   "evidence_coverage": 40,
+  "timing_note": "US dividend 40: core6 rules-only run (LLM 429), 40 cases in ~30 min wall at 4 workers; per-case timing not recorded.",
+  "source": "reports/us-dividend-core6-rules-results.json (core6 rules-only run, 2026-12-16; LLM 429; ex_date T+1 + currency USD core)",
   "non_dividend": {
    "cases": 20,
    "pass": 12,
@@ -11950,6 +12017,6 @@
     "rule": "Amount cross-checked with SEC, record date <= payment date, inside announcement window, GT match = 1"
    }
   ],
-  "note": "5 = all five core fields from first-party SEC/issuer sources and cross-checked; wire copies and search snippets are navigation leads only and never scored."
+  "note": "Core = ticker + announcement + amount + record + pay + ex-date + currency (7 items). 5 = all core items present, first-party or contract-allowed derivation (US T+1 ex-date; evidence-derived currency), cross-checked and GT-matched; wire copies/search snippets are navigation leads only and never scored."
  }
 }

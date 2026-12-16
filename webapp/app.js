@@ -48,8 +48,8 @@
   /* ---------- meta / KPIs ---------- */
   const pitComposed = ((ND && ND.provenance) || "").toLowerCase().includes("composed");
   $("#run-meta").textContent = "Data generated: " + new Date().toLocaleString("en-US", { hour12: false })
-    + " · 40-case US dividend run (R0 baseline) + 20-case US PIT non-dividend (ticker + announcement only) + 20-name Canada cash-dividend pilot"
-    + (pitComposed ? " · PIT result composed from R11 full run + R12 deterministic fixes (LLM provider 429; full rerun pending)" : "");
+    + " · US dividend 40: core6 rules-only run (announcement / amount / ex-date / record / pay / currency; LLM 429) + 20-case US PIT non-dividend (ticker + announcement only) + 20-name Canada cash-dividend pilot"
+    + (pitComposed ? " · PIT result composed from R11 full run + R12 deterministic fixes" : "");
   $("#hero-total").textContent = num(rows.length);
   const heroPass = (S.pass + (ND.pass || 0) + (CA.pass || 0)) + "/" + (S.benchmark_cases + (ND.cases || 0) + (CA.cases || 0));
   $("#hero-pass").textContent = heroPass;
@@ -57,13 +57,13 @@
   const combinedCost = (S.total_cost_usd || 0) + (ND.total_cost_usd || 0) + (CA.total_cost_usd || 0);
   const kpis = [
     ["Event coverage", num(rows.length), "US dividends (40) + US PIT non-dividend (19) + Canada cash-dividend pilot (20)"],
-    ["Dividend benchmark", pct(S.pass / S.benchmark_cases), S.pass + " / " + S.benchmark_cases + " core fields identical"],
+    ["Dividend benchmark", pct(S.pass / S.benchmark_cases), S.pass + " / " + S.benchmark_cases + " · all 6 core fields identical (announcement, amount, ex-date, record, pay, currency)"],
     ["Non-dividend (PIT)", ND.cases ? (ND.pass + " / " + ND.cases + " full") : "—",
       ND.cases ? ("PIT " + (ND.pit_pass || 0) + "/" + (ND.pit_cases || 0) + " · family " + (ND.family_ok || 0) + "/" + ND.cases + " · CLEAN " + (ND.clean_pass || 0) + "/" + (ND.clean_cases || 0) + " · overlay " + (ND.overlay_cases || 0) + " · GT look-ahead completion/child fields excluded from PIT") : ""],
     ["Canada cash div", CA.cases ? (CA.pass + " / " + CA.evaluated + (CA.blocked ? " (+" + CA.blocked + " blocked)" : "")) : "—",
       CA.cases ? ("TMX + SEC/Q4; " + CA.cases + " names, " + CA.evidence_coverage + " with evidence") : ""],
-    ["Avg confidence", S.avg_confidence + " / 5", "5 = every field from SEC or issuer official source"],
-    ["Avg time / case", "Div " + S.avg_duration_s + "s · Non-div " + (ND.avg_duration_s || 0) + "s · CA " + (CA.avg_duration_s || 0) + "s", "Wall clock per case; non-dividend uses SEC cache + parallel fetch"],
+    ["Avg confidence", S.avg_confidence + " / 5", "5 = all core fields first-party or contract-allowed derivation (US T+1 ex-date / evidence-derived currency)"],
+    ["Avg time / case", "Div " + (S.avg_duration_s ? S.avg_duration_s + "s" : "rules-only") + " · Non-div " + (ND.avg_duration_s || 0) + "s · CA " + (CA.avg_duration_s || 0) + "s", S.timing_note || "Wall clock per case; non-dividend uses SEC cache + parallel fetch"],
     ["Model calls", "Div " + S.avg_calls + " · Non-div " + (ND.avg_calls || 0) + " · CA " + (CA.avg_calls || 0), "Total " + num(combinedCalls) + " calls"],
     ["Total cost (est.)", money(combinedCost), "Div " + money(S.total_cost_usd) + " · Non-div " + money(ND.total_cost_usd || 0) + " · CA " + money(CA.total_cost_usd || 0)],
   ];
@@ -99,12 +99,17 @@
       if (state.channel === "none") { if (r.evidence.length) return false; }
       else if (state.channel) { if (!r.evidence.some(e => e.channel === state.channel)) return false; }
       if (q) {
-        const hay = [r.ticker, r.ca_type, r.note_default, NOTES[r.id] || "", r.status, ...r.evidence.map(e => e.url)].join(" ").toLowerCase();
+        const hay = [r.ticker, r.ca_type, r.region, r.announcement_date, r.ex_date, r.record_date, r.payment_date, r.amount, r.currency, r.note_default, NOTES[r.id] || "", r.status, ...r.evidence.map(e => e.url)].join(" ").toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     }).sort((a, b) => {
       const k = state.sortKey; let va = a[k], vb = b[k];
+      if (k === "ex_date") { va = a.ex_date || a.event_date || ""; vb = b.ex_date || b.event_date || ""; }
+      if (k === "amount") {
+        const num = (x) => { const m = String(x == null ? "" : x).replace(/,/g, "").match(/-?\d+(?:\.\d+)?/); return m ? Number(m[0]) : -1; };
+        va = num(a.amount); vb = num(b.amount);
+      }
       if (k === "confidence") { va = a.confidence; vb = b.confidence; }
       if (k === "status") { const order = { verified: 0, indicative: 1, blocked: 2 }; va = order[a.status]; vb = order[b.status]; }
       return (va > vb ? 1 : va < vb ? -1 : 0) * state.dir;
@@ -113,7 +118,7 @@
 
   /* ---------- cells ---------- */
   const CONF_SCALE = {
-    5: "Very confident — all core fields from SEC filings / issuer official sources, cross-checked and GT-matched.",
+    5: "Very confident — all core fields from SEC filings / issuer official sources or contract-allowed derivation (US T+1 ex-date, evidence-derived currency), cross-checked and GT-matched.",
     4: "Confident — official evidence, but one field is missing or only secondarily confirmed.",
     3: "Moderate — official evidence without a GT baseline (pilot) or more than one field still unconfirmed.",
     2: "Low — partial evidence, significant gaps or non-first-party corroboration only.",
@@ -147,39 +152,51 @@
     if (r.gt_match === false) return `<span class="gt no">✗</span>`;
     return `<span class="muted">—</span>`;
   }
+  function gtMini(r) {
+    if (r.gt_match === true) return `<span class="gt yes" title="GT: all core fields match">✓</span>`;
+    if (r.gt_match === false) return `<span class="gt no" title="GT: mismatch (see Details)">✗</span>`;
+    return `<span class="muted" title="No GT">—</span>`;
+  }
   function mainRow(r) {
-    const note = NOTES[r.id] || "";
+    const exVal = r.ex_date || r.event_date || "";
+    const exLabel = r.ex_date ? "Ex-date" : (r.event_date_label || "");
+    const gtAmt = r.gt && (r.gt.amount_per_share || r.gt.cash_consideration || r.gt.new_per_old);
+    const amtSub = r.gt_match === false && gtAmt ? `<span class="event-sub bad">GT ${esc(gtAmt)}</span>` : "";
+    const exMissing = r.gt_match === false && r.gt && r.gt.ex_date && !r.ex_date ? `<span class="event-sub bad">GT ${esc(r.gt.ex_date)}</span>` : "";
+    const curMissing = r.gt_match === false && r.gt && r.gt.currency && !r.currency ? `<span class="event-sub bad">GT ${esc(r.gt.currency)}</span>` : "";
     return `<tr data-id="${esc(r.id)}">
       <td class="ticker">${esc(r.ticker)}</td>
-      <td>${esc(REGION_LABEL[r.region] || r.region)}</td>
-      <td>${esc(TYPE_LABEL[r.ca_type] || r.ca_type)}</td>
-      <td class="model" title="${esc(r.model || "")}">${esc(modelLabel(r))}</td>
-      <td>${r.event_date ? esc(r.event_date) : "—"}<span class="event-sub">${esc(r.event_date_label || "")}</span></td>
-      <td class="num">${r.amount ? esc(r.amount) : "—"}${r.gt_match === false && r.gt && (r.gt.amount_per_share || r.gt.cash_consideration || r.gt.new_per_old) ? `<span class="event-sub bad">GT ${esc(r.gt.amount_per_share || r.gt.cash_consideration || r.gt.new_per_old)}</span>` : ""}${r.payment_date ? `<span class="event-sub">Pay ${esc(r.payment_date)}</span>` : ""}</td>
-      <td><span class="badge ${r.status}">${esc(STATUS_LABEL[r.status] || r.status)}</span></td>
+      <td class="market-type"><span class="mk">${esc(REGION_LABEL[r.region] || r.region)}</span><span class="event-sub">${esc(TYPE_LABEL[r.ca_type] || r.ca_type)}</span></td>
+      <td class="date-cell">${r.announcement_date ? esc(r.announcement_date) : "—"}</td>
+      <td class="date-cell">${exVal ? esc(exVal) : "—"}${exVal && exLabel ? `<span class="event-sub">${esc(exLabel)}</span>` : ""}${exMissing}</td>
+      <td class="date-cell">${r.record_date ? esc(r.record_date) : "—"}</td>
+      <td class="date-cell">${r.payment_date ? esc(r.payment_date) : "—"}</td>
+      <td class="num">${r.amount ? esc(r.amount) : "—"}${amtSub}</td>
+      <td>${r.currency ? esc(r.currency) : "—"}${curMissing}</td>
+      <td><span class="badge ${r.status}">${esc(STATUS_LABEL[r.status] || r.status)}</span> ${gtMini(r)}</td>
       <td>${confCell(r)}</td>
-      <td><div class="chips">${sourceChips(r)}</div></td>
-      <td>${evidenceCell(r)}</td>
-      <td>${gtCell(r)}</td>
-      <td class="note-cell"><input data-note="${esc(r.id)}" placeholder="Add note…" value="${esc(note)}" class="${note ? "has-note" : ""}"></td>
-      <td><button class="expand" data-toggle="${esc(r.id)}" aria-label="Toggle details">${state.open.has(r.id) ? "−" : "+"}</button></td>
+      <td class="details-col"><button class="expand" data-toggle="${esc(r.id)}" aria-label="Toggle details" title="${state.open.has(r.id) ? "Hide" : "Show"} evidence / GT / model / metrics / note">${state.open.has(r.id) ? "−" : "+"}</button></td>
     </tr>`;
   }
   const FIELD_NAMES = { amount_per_share: "Amount / share", record_date: "Record date", payment_date: "Payment date",
-    announcement_date: "Announcement date", new_per_old: "Split ratio", effective_date: "Effective date",
+    announcement_date: "Announcement date", ex_date: "Ex-date", currency: "Currency",
+    new_per_old: "Split ratio", effective_date: "Effective date",
     completion_date: "Completion date", legal_effective_date: "Legal effective date",
     market_effective_date: "Market effective date", target: "Target company",
     cash_consideration: "Cash consideration", parent_ticker: "Parent ticker", child_ticker: "Child ticker",
-    description: "Description" };
+    description: "Description", board_approval_date: "Board approval date", amount_basis: "Amount basis",
+    pre_split_amount_per_share: "Pre-split amount", installment_number: "Installment", declaration_total_per_share: "Declaration total" };
   function detailRow(r) {
     const gt = r.gt || {}, agent = r.agent || {};
+    const note = NOTES[r.id] || "";
     let pairs;
     if (Array.isArray(r.field_comparison) && r.field_comparison.length) {
       pairs = r.field_comparison.map(x => ({ f: x.field, g: x.gt, a: x.agent, ok: !!x.ok }));
     } else {
-      const fields = ["amount_per_share", "record_date", "payment_date", "announcement_date", "new_per_old",
-        "effective_date", "completion_date", "legal_effective_date", "market_effective_date", "target",
-        "cash_consideration", "parent_ticker", "child_ticker"];
+      const fields = ["announcement_date", "amount_per_share", "ex_date", "record_date", "payment_date", "currency",
+        "new_per_old", "effective_date", "completion_date", "legal_effective_date", "market_effective_date", "target",
+        "cash_consideration", "parent_ticker", "child_ticker", "board_approval_date", "amount_basis",
+        "pre_split_amount_per_share", "installment_number", "declaration_total_per_share"];
       pairs = fields.filter(f => gt[f] != null || agent[f] != null).map(f => ({
         f, g: gt[f], a: agent[f],
         ok: gt[f] != null && agent[f] != null && String(gt[f]).toLowerCase() === String(agent[f]).toLowerCase()
@@ -190,10 +207,10 @@
       `<td class="${a == null || a === "" ? "bad" : ok ? "ok" : "bad"}">${a == null || a === "" ? "—" : esc(a)}</td></tr>`
     )).join("");
     const uniq = [...new Map(r.evidence.map(e => [e.field + e.url + e.value, e])).values()];
-    const evItems = uniq.slice(0, 12).map(e => `<li>
+    const evItems = uniq.slice(0, 16).map(e => `<li>
         <div class="meta">${esc(e.field_label)} · ${esc(e.channel)}${e.extractor ? " · " + esc(e.extractor) : ""}${e.form ? " · " + esc(e.form) + " " + esc(e.filed || "") : ""}</div>
         ${e.value ? `<div class="q"><b>${esc(e.value)}</b>${e.quote ? " — " + esc(e.quote) : ""}</div>` : ""}
-        <a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.url.slice(0, 110))}</a></li>`).join("") ||
+        ${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.url.slice(0, 110))}</a>` : `<span class="muted">contract-allowed derivation (no URL)</span>`}</li>`).join("") ||
       `<li class="muted">No first-party evidence: ${esc(r.note_default || "source unreachable")}</li>`;
     const m = r.metrics || {};
     const hasDocs = m.documents !== undefined;
@@ -210,8 +227,8 @@
       if (m.cost_per_call) cards.push([money(m.cost_per_call), "Cost / call"]);
       if (m.latency_share) cards.push([`${Math.round(m.latency_share * 100)}%`, "Latency / wall clock"]);
       if (m.web_search_calls) cards.push([m.web_search_calls, "Web searches"]);
-    } else if (hasDocs) {
-      cards.push(["$0.00", m.llm_skipped ? "LLM skipped (rule-complete)" : "LLM cost"], ["0", "Model calls"]);
+    } else if (hasDocs || r.model === "rules-only" || String(r.model || "").includes("rules")) {
+      cards.push(["$0.00", "LLM cost"], ["0", "Model calls"], ["rules-only", "Run mode"]);
     }
     const metrics = cards.length > 1 ? `<h4 class="spaced">Run metrics · cost &amp; time</h4>
         <div class="metric-grid">${cards.map(([v, l]) => `<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("")}</div>` :
@@ -221,10 +238,12 @@
         <table class="mini"><tbody>${r.models.map(u => `<tr><td>${esc(u.model || "")}</td><td>${num(u.calls || 0)} call(s) · ${num(u.input_tokens || 0)}/${num(u.output_tokens || 0)} tok · ${money(u.cost_usd || 0)}</td></tr>`).join("")}</tbody></table>
         ${(r.escalation_reason && r.escalation_reason.length) ? `<div class="trigger-note">Escalated to stronger model: ${esc(r.escalation_reason.join("; "))}</div>` : ""}` : "";
     const parts = r.confidence_parts || {};
-    return `<tr class="detail-row" data-detail="${esc(r.id)}"><td colspan="13"><div class="detail">
+    return `<tr class="detail-row" data-detail="${esc(r.id)}"><td colspan="11"><div class="detail">
       <div>
         <h4>Field comparison · GT vs Agent</h4>
         <table class="mini"><thead><tr><th>Field</th><th>GT</th><th>Agent</th></tr></thead><tbody>${fieldRows || `<tr><td colspan="3" class="muted">No field comparison</td></tr>`}</tbody></table>
+        <div class="note-edit"><label>Review note <input data-note="${esc(r.id)}" placeholder="Add note…" value="${esc(note)}" class="${note ? "has-note" : ""}"></label>
+        <span class="muted">Saved in this browser; included in CSV/Excel/email exports.</span></div>
         <h4 class="spaced">Confidence breakdown</h4>
         <table class="mini"><tbody>
           <tr><td>Completeness</td><td>${parts.completeness ?? "—"} / 2</td></tr>
@@ -247,6 +266,7 @@
     $("#row-count").textContent = "Showing " + data.length + " / " + rows.length;
     $("#empty").hidden = data.length > 0;
     $("#tbody").innerHTML = data.map(r => mainRow(r) + (state.open.has(r.id) ? detailRow(r) : "")).join("");
+    if (typeof syncScrollUi === "function") requestAnimationFrame(syncScrollUi);
   }
 
   /* ---------- CSV ---------- */
@@ -463,8 +483,40 @@
     const t = ev.target.closest("[data-toggle]");
     if (t) { const id = t.dataset.toggle; state.open.has(id) ? state.open.delete(id) : state.open.add(id); render(); return; }
     const more = ev.target.closest("[data-more]");
-    if (more) { state.open.add(more.dataset.more); render(); }
+    if (more) { state.open.add(more.dataset.more); render(); return; }
+    // Clicking a main row also expands/collapses details (skip links, inputs, buttons).
+    if (ev.target.closest("a, input, button, select, textarea, .detail-row")) return;
+    const tr = ev.target.closest("tr[data-id]");
+    if (tr) { const id = tr.dataset.id; state.open.has(id) ? state.open.delete(id) : state.open.add(id); render(); }
   });
+  // Horizontal navigation without a trackpad: buttons, Shift+wheel, arrow keys.
+  const tableWrap = document.querySelector(".table-wrap");
+  function syncScrollUi() {
+    if (!tableWrap) return;
+    const overflow = tableWrap.scrollWidth > tableWrap.clientWidth + 4;
+    const l = $("#scroll-left"), r = $("#scroll-right"), hint = $("#table-hint");
+    if (l) l.disabled = !overflow || tableWrap.scrollLeft <= 2;
+    if (r) r.disabled = !overflow || tableWrap.scrollLeft + tableWrap.clientWidth >= tableWrap.scrollWidth - 2;
+    if (hint) hint.textContent = overflow
+      ? "Core columns are Announcement · Ex-date · Record · Pay · Amount · Currency. Use ← / → (or Shift + wheel) to see more; Ticker stays pinned."
+      : "All core columns fit on screen: Announcement · Ex-date · Record · Pay · Amount · Currency. Expand a row for evidence, GT, model, metrics and notes.";
+  }
+  if (tableWrap) {
+    ["scroll-left", "scroll-right"].forEach((id, i) => {
+      const btn = $("#" + id);
+      if (btn) btn.addEventListener("click", () => tableWrap.scrollBy({ left: i ? 320 : -320, behavior: "smooth" }));
+    });
+    tableWrap.addEventListener("scroll", syncScrollUi, { passive: true });
+    tableWrap.addEventListener("wheel", (e) => {
+      if (e.shiftKey && Math.abs(e.deltaY) > Math.abs(e.deltaX)) { tableWrap.scrollLeft += e.deltaY; e.preventDefault(); }
+    }, { passive: false });
+    tableWrap.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        tableWrap.scrollBy({ left: e.key === "ArrowRight" ? 240 : -240, behavior: "smooth" }); e.preventDefault();
+      }
+    });
+    window.addEventListener("resize", syncScrollUi);
+  }
   document.addEventListener("input", (ev) => {
     const t = ev.target.closest("[data-note]");
     if (!t) return;

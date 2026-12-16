@@ -38,7 +38,7 @@ def sha16(path: Path) -> str:
 def main() -> int:
     # 1) tests
     ok, tail = run([sys.executable, "-m", "unittest", "discover", "-s", "tests"])
-    check("python unittest (726 tests)", ok, tail)
+    check("python unittest (full suite)", ok, tail)
     ok, tail = run(["node", "webapp/export.test.cjs"])
     check("webapp export tests (CSV/HTML/XLSX)", ok, tail)
     # 2) webapp data consistency
@@ -51,7 +51,7 @@ def main() -> int:
     check("webapp 80 rows (US 60 + CA 20)", len(rows) == 80 and sum(1 for r in rows if r["region"] == "CA") == 20,
           f"rows={len(rows)} CA={sum(1 for r in rows if r['region'] == 'CA')}")
     check("webapp overall 67/80", s["overall_pass"] == 67 and s["overall_cases"] == 80, f"{s['overall_pass']}/{s['overall_cases']}")
-    check("dividend 36/40 (R0 baseline; no LLM rerun due 429)", s["pass"] == 36 and s["benchmark_cases"] == 40, f"{s['pass']}/{s['benchmark_cases']}")
+    check("dividend 36/40 (core6 rules-only 2026-12-16; ex-date T+1 + currency USD; LLM 429)", s["pass"] == 36 and s["benchmark_cases"] == 40, f"{s['pass']}/{s['benchmark_cases']}")
     nd = s["non_dividend"]
     check("PIT non-div: family 20/20, PIT 18/18, full 12/20",
           nd["family_ok"] == 20 and nd["pit_pass"] == 18 and nd["pit_cases"] == 18 and nd["full_pass"] == 12 and nd["cases"] == 20,
@@ -59,6 +59,20 @@ def main() -> int:
     check("PIT composed provenance recorded", "composed" in (nd.get("provenance") or "").lower(), (nd.get("provenance") or "")[:80])
     ca = s["canada"]
     check("Canada 19/19 evaluated + 1 blocked (ATD)", ca["cases"] == 20 and ca["evaluated"] == 19 and ca["pass"] == 19 and ca["blocked"] == 1, str({k: ca[k] for k in ("cases", "evaluated", "pass", "blocked")}))
+    # 2b) webapp US dividend core6 columns visible (ex_date + currency) and snapshot is the core6 rules run
+    try:
+        _us_div = [r for r in rows if r["region"] == "US" and r["ca_type"] == "CASH_DIVIDEND"]
+        _html = (ROOT / "webapp/index.html").read_text()
+        _snap_rows = json.loads((SNAPSHOT / "dividend-webapp-rows.json").read_text())
+        _snap_sum = json.loads((SNAPSHOT / "dividend-summary.json").read_text())
+        check("webapp US dividend core6: 40 rows with ex_date+currency; table exposes Ex-date/Currency; snapshot=rules-only 36/40",
+              len(_us_div) == 40 and all(r.get("ex_date") and r.get("currency") for r in _us_div)
+              and all(r.get("ex_date") and r.get("currency") for r in _snap_rows)
+              and 'data-sort="ex_date"' in _html and 'data-sort="currency"' in _html and ">Currency<" in _html
+              and _snap_sum.get("pass") == 36 and _snap_sum.get("benchmark_cases") == 40,
+              f"rows={len(_us_div)} ex={sum(1 for r in _us_div if r.get('ex_date'))} cur={sum(1 for r in _us_div if r.get('currency'))} snap={_snap_sum.get('pass')}/{_snap_sum.get('benchmark_cases')}")
+    except Exception as exc:
+        check("webapp US dividend core6: 40 rows with ex_date+currency; table exposes Ex-date/Currency; snapshot=rules-only 36/40", False, f"{type(exc).__name__}: {exc}")
     # 3) export samples from current 80-row data
     node_js = r'''
 const fs = require("fs");
@@ -204,14 +218,14 @@ console.log(JSON.stringify({rows: d.rows.length, bad, mismatch, csv: fs.statSync
     check("ops latest reflects 80 rows / 67 pass", ops["counts"]["rows"] == 80 and ops["counts"]["overall_pass"] == 67, str(ops["counts"]))
     div = json.loads((SNAPSHOT / "dividend-results.json").read_text())
     fails = [f"{r.get('ticker')}-{r.get('announcement_date')}" for r in div if not r.get("success")]
-    check("dividend snapshot 40 cases / 36 pass / 4 expected WAF failures",
+    check("dividend snapshot 40 cases / 36 pass / 4 expected failures (core6 rules-only run)",
           len(div) == 40 and len(fails) == 4 and set(f.split("-")[0] for f in fails) == {"DOV", "LOW", "MAR", "MCD"}, f"fails={fails}")
     # report
     passed = sum(1 for _, ok, _ in results if ok)
     lines = ["# Final Regression — 2026-12-16", "",
              f"- **{passed}/{len(results)} checks passed**",
              "- Scope: unit tests, webapp data/export (CSV/HTML/XLSX), freshness, snapshot, PIT (20-event composed), Canada (19/19 + ATD blocked), IR registry, ops, dividend snapshot.",
-             "- LLM provider returned HTTP 429 throughout 04:35–05:10, so no fresh LLM rerun of dividend (40) / PIT (20) / Canada runner; dividend baseline is the committed R0 `/tmp/full40_auto` snapshot (36/40), PIT is the composed R11+R12 result with per-row provenance.", "",
+             "- LLM provider returned HTTP 429 throughout the day; the US dividend 40-case snapshot is the **core6 rules-only run (2026-12-16, 36/40; ex-date via US T+1 rule, currency USD/evidence-derived; failures DOV/LOW-2026-08-28/MAR/MCD)**, while the historical LLM agent run (2026-12-15, core4 36/40, core6 rescore 33/40) remains in git history and `reports/full40-auto-results.json`. PIT is the composed R11+R12 result; Canada is the 19/19 + ATD-blocked pilot.", "",
              "| Check | Result | Detail |", "|---|---|---|"]
     for name, ok, detail in results:
         lines.append(f"| {name} | {'PASS' if ok else 'FAIL'} | {detail.replace('|', '/')[:180]} |")
