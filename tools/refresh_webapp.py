@@ -107,8 +107,19 @@ def main() -> None:
             "benchmark_cases", "pass", "avg_duration_s", "avg_calls", "total_calls",
             "total_tokens", "total_cost_usd", "avg_cost_usd", "avg_confidence")},
     }
+    # Keep refreshed_at stable when nothing else changed, so repeated pushes/checks do
+    # not create timestamp-only commits.
+    if POINTER.exists():
+        try:
+            old = json.loads(POINTER.read_text())
+            keys = ("run_dir", "results_mtime", "generated_from", "rows", "summary")
+            if old.get("refreshed_at") and all(old.get(k) == pointer.get(k) for k in keys):
+                pointer["refreshed_at"] = old["refreshed_at"]
+        except (ValueError, OSError):
+            pass
     POINTER.parent.mkdir(parents=True, exist_ok=True)
     POINTER.write_text(json.dumps(pointer, ensure_ascii=False, indent=1) + "\n")
+
     print(proc.stdout.strip())
     kind = "live run" if (run / "results.json").exists() else "committed run snapshot"
     print(f"webapp refreshed from {run} ({kind}) | pointer: {POINTER.relative_to(ROOT)}")
