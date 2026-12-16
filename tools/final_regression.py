@@ -128,10 +128,12 @@ console.log(JSON.stringify({rows: d.rows.length, bad, mismatch, csv: fs.statSync
         _seeds = list(_csv.DictReader((ROOT / "data/markets/seed-universe.csv").open()))
         _tracker = list(_csv.DictReader((ROOT / "data/markets/expansion-tracker.csv").open()))
         _health = json.loads((ROOT / "data/markets/source-health.json").read_text())
-        check("multi-market foundation: 25 markets / 28 RIC suffixes / 75 seeds / health 25 / tracker 25",
+        _playbook = list(_csv.DictReader((ROOT / "data/markets/market-playbooks.csv").open()))
+        check("multi-market foundation: 25 markets / 28 RIC suffixes / 75 seeds / health 25 / tracker 25 / playbook 25 / deep research doc",
               _mreg.get("market_count") == 25 and len(_mreg.get("ric_suffix_index", {})) == 28 and len(_seeds) == 75
-              and len(_health.get("by_market", {})) == 25 and len(_tracker) == 25,
-              f"markets={_mreg.get('market_count')} suffixes={len(_mreg.get('ric_suffix_index', {}))} seeds={len(_seeds)} health={len(_health.get('by_market', {}))} tracker={len(_tracker)}")
+              and len(_health.get("by_market", {})) == 25 and len(_tracker) == 25 and len(_playbook) == 25
+              and (ROOT / "docs/market-reuse-deep-research.md").exists(),
+              f"markets={_mreg.get('market_count')} suffixes={len(_mreg.get('ric_suffix_index', {}))} seeds={len(_seeds)} health={len(_health.get('by_market', {}))} tracker={len(_tracker)} playbook={len(_playbook)}")
     except Exception as exc:
         check("multi-market foundation: 25 markets / 28 RIC suffixes / 75 seeds / health 25 / tracker 25", False, f"{type(exc).__name__}: {exc}")
     # 8) ops & baseline snapshot

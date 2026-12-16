@@ -1,6 +1,7 @@
 # 多市场公司行动扩展计划（Foundation → 25 个市场）
 
 > 输入清单：用户提供表格（`IMG_1592.HEIC`）：25 个 Country/market、Exchange/venue、RIC suffix。
+> 深度研究与每市场差异/playbook：`docs/market-reuse-deep-research.md`、`data/markets/market-playbooks.csv`。
 > 基础工作产物：`data/markets/markets.json` / `.csv`、`seed-universe.csv`、`expansion-tracker.csv`、`source-health.json`、`ca-gt.schema.json`、`tools/market_registry.py`、`tools/probe_market_sources.py`、`tests/test_markets.py`、报告 `reports/market-expansion-foundation-2026-12-16.md`、`reports/market-source-health-2026-12-16.md`。
 
 ## 1. 范围（严格对应图片 25 个市场）

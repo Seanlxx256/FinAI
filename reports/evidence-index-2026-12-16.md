@@ -16,6 +16,7 @@
 | LLM 429 事故 | 04:35–05:50+ mini/sol 429；组合结果替代干净重跑 | `reports/llm-429-incident-2026-12-16.md`、`reports/non-dividend-pit-composed-manifest.json` | 每行 composition provenance；ops 告警；未把降级跑数当成绩 |
 | Ops / 成本 | 242 calls · 453,966 tokens · **$0.7284**（$0.0091/case） | `data/ops/latest.json`、`reports/ops-2026-12-16.md` | final regression + `tests/test_ops_report.py` |
 | 快照 | ~587 KB (<2MB) | `reports/run-snapshot-2026-12-16/`（含 manifest/sha256） | final regression 校验 sha256 与大小 |
+| 多市场深度研究/playbook | 25 市场 ex/record 偏移、审批制度、频率、币种/单位、双上市/ADR、语言、来源/T2 差异与复用方案 | `docs/market-reuse-deep-research.md`、`data/markets/market-playbooks.csv`、`data/markets/markets.json` | `tests/test_markets.py`；final regression 多市场检查 |
 | 多市场扩展基础 | 25 市场/28 RIC suffix；75 种子；T1 可达 21/25（DK/FI/GB/TW 0）；GT schema + RIC 工具 + 来源探测 | `data/markets/*`、`tools/market_registry.py`、`tools/probe_market_sources.py`、`docs/market-expansion-plan.md`、`reports/market-expansion-foundation-2026-12-16.md` | `tests/test_markets.py`；final regression 新增 1 项 |
 | 回归门 | **20/20**（+ 多市场检查 → 21/21） | `reports/final-regression-2026-12-16.md`、`tools/final_regression.py` | 一键复跑 `python3 tools/final_regression.py` |
 

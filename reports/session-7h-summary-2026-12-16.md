@@ -55,6 +55,13 @@
 - 波次：0=US/CA；1=GB/AU/NZ/SG/ZA/IE/HK；2=欧洲 13 国；3=JP/KR/TW。建议先端到端打 AU+HK 模板，再批量。
 - 诚实边界：本轮仅为 foundation（注册表/种子/schema/来源探测/计划），未新增市场 GT/runner；下一步按 tracker 推进（详见 `reports/market-expansion-foundation-2026-12-16.md`）。
 
+
+## 多市场复用深度研究（2026-12-16 14:55）
+- 新增 `docs/market-reuse-deep-research.md` + `data/markets/market-playbooks.csv`（25 市场：结算周期、ex/record 偏移、审批制度、典型频率、来源/探测状态、报价单位、陷阱、adapter 策略、优先级）；`markets.json` 同步这些字段。
+- 核心差异：① ex/record：US/CA=0（T+1），多数 T+2 市场 record−1，ZA/TW/KR=record−2；UK 2027-10 转 T+1；② 审批：board vs AGM（final/interim、proposed vs final、technical record 陷阱）；③ 频率/财年 issuer-specific；④ 币种/单位（GBp/pence、USD 宣告、JPY/KRW 整数、ADR ratio/fees、税/归集）；⑤ dual-listing/ADR/股份类别需 listing-level + issuer 归组；⑥ 语言/数字/文档形态；⑦ 来源可得性（21/25 T1，DK/FI/GB/TW 0）与 T2 仅加拿大；⑧ 其他公司行动差异。
+- 复用方案：共享内核（证据/quote/GT 角色/规则+LLM/账本/评测）+ 每市场发现 adapter + locale/单位/审批生命周期参数化；GT schema v2 增 proposed/final、approval_date、period_type、listing/issuer、declared_unit、ex_date_rule 等。
+- 建议先做 AU+HK 模板（同步 UK 替代来源探测），再欧洲/亚洲；待用户确认优先市场与 T2/GT 粒度决策。
+
 ## 事后修复（2026-12-16 10:25）
 - `/tmp/full40_auto` 在任务后被系统清理，`bash tools/push_webapp.sh` 首次执行报 `no dividend run with results.json found`。
 - 已修复：webapp 刷新/构建在无 live run 时回退到已提交快照 `reports/run-snapshot-2026-12-16/{dividend-webapp-rows.json,dividend-summary.json}`（重建与原 80 行/67 通过完全一致）；指针记录快照路径；freshness/ops/final_regression 均支持；新增单测；最终回归 20/20。

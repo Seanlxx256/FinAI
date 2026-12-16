@@ -140,3 +140,32 @@ class MarketFoundationArtifactsTests(unittest.TestCase):
         # probe results are honest statuses only
         self.assertTrue(set(health["status_counts"]) <= {"ok", "http_error", "robots_blocked", "unreachable", "pilot_verified", "error", "failed", "skipped"})
         self.assertEqual(health["status_counts"].get("pilot_verified", 0), 2)
+
+
+class MarketPlaybookTests(unittest.TestCase):
+    def test_playbook_covers_all_markets_and_rules(self):
+        import csv as _csv
+        rows = {r["market_id"]: r for r in _csv.DictReader((ROOT / "data/markets/market-playbooks.csv").open())}
+        self.assertEqual(len(rows), 25)
+        for m in markets():
+            r = rows[m["market_id"]]
+            self.assertIn(r["ex_record_offset_bd"], {"-2", "-1", "0"})
+            self.assertIn(r["market_id"], {"US", "CA"} if r["ex_record_offset_bd"] == "0" else {m["market_id"]})
+            self.assertTrue(r["approval_regime"].strip())
+            self.assertTrue(r["primary_sources"].strip())
+            self.assertTrue(r["key_traps"].strip())
+            # registry enriched fields must match playbook
+            self.assertEqual(str(m["ex_record_offset_business_days"]), r["ex_record_offset_bd"])
+            self.assertEqual(m["approval_regime"], r["approval_regime"])
+        self.assertEqual(rows["US"]["ex_record_offset_bd"], "0")
+        self.assertEqual(rows["CA"]["ex_record_offset_bd"], "0")
+        self.assertEqual(rows["ZA"]["ex_record_offset_bd"], "-2")
+        self.assertEqual(rows["TW"]["ex_record_offset_bd"], "-2")
+        self.assertEqual(rows["KR"]["ex_record_offset_bd"], "-2")
+        self.assertEqual(rows["JP"]["ex_record_offset_bd"], "-1")
+        self.assertIn("T+1", rows["GB"]["settlement"])
+    def test_deep_research_doc_exists_with_citations(self):
+        doc = (ROOT / "docs/market-reuse-deep-research.md").read_text()
+        self.assertIn("ex_record_offset", doc)
+        self.assertIn("FINRA", doc)
+        self.assertIn("market-playbooks.csv", doc)

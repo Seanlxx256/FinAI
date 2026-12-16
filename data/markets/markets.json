@@ -78,7 +78,15 @@
    ],
    "exchanges_primary": [
     "ASX"
-   ]
+   ],
+   "settlement_cycle": "T+2",
+   "ex_record_offset_business_days": -1,
+   "approval_regime": "board (typically; verify)",
+   "typical_frequency": "semi-annual (some quarterly)",
+   "quote_unit_note": "AUD",
+   "key_traps": "Appendix 3A.1; record>=4bd after announcement; ex=record-1; franking; dual listing BHP.AX/BHP.L",
+   "adapter_strategy": "ASX announcement/3A.1 adapter + issuer IR",
+   "priority": "wave1"
   },
   {
    "market_id": "AT",
@@ -131,7 +139,15 @@
    ],
    "exchanges_primary": [
     "Vienna Stock Exchange"
-   ]
+   ],
+   "settlement_cycle": "T+2",
+   "ex_record_offset_business_days": -1,
+   "approval_regime": "AGM annual",
+   "typical_frequency": "annual",
+   "quote_unit_note": "EUR",
+   "key_traps": "exchange robots -> issuer IR; AGM; German formats; withholding 27.5%",
+   "adapter_strategy": "issuer IR + FMA; DE pack; AGM lifecycle",
+   "priority": "wave2"
   },
   {
    "market_id": "BE",
@@ -179,7 +195,15 @@
    ],
    "exchanges_primary": [
     "Euronext Brussels"
-   ]
+   ],
+   "settlement_cycle": "T+2",
+   "ex_record_offset_business_days": -1,
+   "approval_regime": "AGM annual / interim board",
+   "typical_frequency": "annual+interim",
+   "quote_unit_note": "EUR",
+   "key_traps": "AGM; coupon/ex-date; NL/FR/DE; withholding 30%; ex=record-1",
+   "adapter_strategy": "Euronext Brussels + issuer IR; NL/FR pack; AGM lifecycle",
+   "priority": "wave2"
   },
   {
    "market_id": "CA",
@@ -244,7 +268,15 @@
    ],
    "exchanges_primary": [
     "Toronto Stock Exchange (TSX)"
-   ]
+   ],
+   "settlement_cycle": "T+1",
+   "ex_record_offset_business_days": 0,
+   "approval_regime": "board",
+   "typical_frequency": "quarterly (REITs monthly)",
+   "quote_unit_note": "CAD",
+   "key_traps": "TMX ex=record due T+1; bilingual; USD-declaring issuers",
+   "adapter_strategy": "pilot existing; add currency/frequency; bilingual",
+   "priority": "pilot"
   },
   {
    "market_id": "DK",
@@ -290,7 +322,15 @@
    ],
    "exchanges_primary": [
     "Nasdaq Copenhagen"
-   ]
+   ],
+   "settlement_cycle": "T+2",
+   "ex_record_offset_business_days": -1,
+   "approval_regime": "AGM annual",
+   "typical_frequency": "annual/semi/quarterly (issuer-specific)",
+   "quote_unit_note": "DKK",
+   "key_traps": "AGM; ex-date; Danish formats; withholding 27/42%",
+   "adapter_strategy": "issuer IR/Q4 first; DA pack; AGM lifecycle",
+   "priority": "wave2"
   },
   {
    "market_id": "FI",
@@ -337,7 +377,15 @@
    ],
    "exchanges_primary": [
     "Nasdaq Helsinki"
-   ]
+   ],
+   "settlement_cycle": "T+2",
+   "ex_record_offset_business_days": -1,
+   "approval_regime": "AGM annual",
+   "typical_frequency": "annual",
+   "quote_unit_note": "EUR",
+   "key_traps": "AGM; ex-date; FI/SV; withholding 25.5/30%",
+   "adapter_strategy": "issuer IR/Q4 first; FI/SV pack",
+   "priority": "wave2"
   },
   {
    "market_id": "FR",
@@ -383,7 +431,15 @@
    ],
    "exchanges_primary": [
     "Euronext Paris"
-   ]
+   ],
+   "settlement_cycle": "T+2",
+   "ex_record_offset_business_days": -1,
+   "approval_regime": "AGM annual / board interim",
+   "typical_frequency": "annual+interim (some quarterly)",
+   "quote_unit_note": "EUR",
+   "key_traps": "AGM; ex after AGM; proposed vs approved; French formats; withholding",
+   "adapter_strategy": "Euronext/AMF + issuer IR; FR pack; AGM lifecycle",
+   "priority": "wave2"
   },
   {
    "market_id": "DE",
@@ -450,7 +506,15 @@
    ],
    "exchanges_primary": [
     "Xetra"
-   ]
+   ],
+   "settlement_cycle": "T+2",
+   "ex_record_offset_business_days": -1,
+   "approval_regime": "AGM annual",
+   "typical_frequency": "annual",
+   "quote_unit_note": "EUR",
+   "key_traps": "AGM technical record date != dividend record date; ex after AGM; German formats; withholding 26.375%",
+   "adapter_strategy": "issuer IR + exchange/regulator; DE pack; AGM lifecycle",
+   "priority": "wave2"
   },
   {
    "market_id": "HK",
@@ -504,7 +568,15 @@
    ],
    "exchanges_primary": [
     "HKEX"
-   ]
+   ],
+   "settlement_cycle": "T+2",
+   "ex_record_offset_business_days": -1,
+   "approval_regime": "final AGM / interim board",
+   "typical_frequency": "interim+final (semi-annual; some quarterly)",
+   "quote_unit_note": "HKD",
+   "key_traps": "book close/record; ex=record-1; AGM; HKD/USD/CNY; Chinese dates",
+   "adapter_strategy": "HKEXnews zh/en adapter + issuer IR",
+   "priority": "wave1"
   },
   {
    "market_id": "IE",
@@ -552,7 +624,15 @@
    ],
    "exchanges_primary": [
     "Euronext Dublin"
-   ]
+   ],
+   "settlement_cycle": "T+2",
+   "ex_record_offset_business_days": -1,
+   "approval_regime": "final AGM / interim board",
+   "typical_frequency": "semi-annual/annual",
+   "quote_unit_note": "EUR",
+   "key_traps": "MIC verify; ex=record-1; AGM final; few large payers",
+   "adapter_strategy": "Euronext Dublin notices + issuer IR",
+   "priority": "wave1"
   },
   {
    "market_id": "IT",
@@ -605,7 +685,15 @@
    ],
    "exchanges_primary": [
     "Borsa Italiana"
-   ]
+   ],
+   "settlement_cycle": "T+2",
+   "ex_record_offset_business_days": -1,
+   "approval_regime": "AGM annual / interim board",
+   "typical_frequency": "annual+interim",
+   "quote_unit_note": "EUR",
+   "key_traps": "AGM; ex=record-1; Italian formats; withholding 26%; savings shares",
+   "adapter_strategy": "Borsa/1info + issuer IR; IT pack; AGM lifecycle",
+   "priority": "wave2"
   },
   {
    "market_id": "JP",
@@ -672,7 +760,15 @@
    ],
    "exchanges_primary": [
     "Tokyo Stock Exchange"
-   ]
+   ],
+   "settlement_cycle": "T+2",
+   "ex_record_offset_business_days": -1,
+   "approval_regime": "AGM final / board interim (varies)",
+   "typical_frequency": "annual+interim (some quarterly)",
+   "quote_unit_note": "JPY",
+   "key_traps": "record date fixed Mar31/Sep30 before amount; AGM; ex-rights=record-1, last cum=record-2; fiscal Mar",
+   "adapter_strategy": "issuer IR/TDnet alt/EDINET + JP date rules + AGM lifecycle",
+   "priority": "wave3"
   },
   {
    "market_id": "NL",
@@ -719,7 +815,15 @@
    ],
    "exchanges_primary": [
     "Euronext Amsterdam"
-   ]
+   ],
+   "settlement_cycle": "T+2",
+   "ex_record_offset_business_days": -1,
+   "approval_regime": "AGM annual / interim board",
+   "typical_frequency": "annual+interim (some quarterly)",
+   "quote_unit_note": "EUR",
+   "key_traps": "AGM; ex=record-1; EUR; withholding 15%; US-declaring issuers",
+   "adapter_strategy": "Euronext Amsterdam + issuer IR; NL/EN; AGM lifecycle",
+   "priority": "wave2"
   },
   {
    "market_id": "NZ",
@@ -773,7 +877,15 @@
    ],
    "exchanges_primary": [
     "NZX"
-   ]
+   ],
+   "settlement_cycle": "T+2",
+   "ex_record_offset_business_days": -1,
+   "approval_regime": "board",
+   "typical_frequency": "semi-annual (some quarterly)",
+   "quote_unit_note": "NZD",
+   "key_traps": "ex=record-1; imputation credits; small market",
+   "adapter_strategy": "NZX announcements adapter + issuer IR",
+   "priority": "wave1"
   },
   {
    "market_id": "NO",
@@ -826,7 +938,15 @@
    ],
    "exchanges_primary": [
     "Oslo Børs"
-   ]
+   ],
+   "settlement_cycle": "T+2",
+   "ex_record_offset_business_days": -1,
+   "approval_regime": "AGM annual",
+   "typical_frequency": "quarterly/annual (issuer-specific)",
+   "quote_unit_note": "NOK",
+   "key_traps": "AGM; ex-date; Norwegian formats; withholding 25%",
+   "adapter_strategy": "Euronext Oslo + issuer IR; NO pack",
+   "priority": "wave2"
   },
   {
    "market_id": "PT",
@@ -872,7 +992,15 @@
    ],
    "exchanges_primary": [
     "Euronext Lisbon"
-   ]
+   ],
+   "settlement_cycle": "T+2",
+   "ex_record_offset_business_days": -1,
+   "approval_regime": "AGM annual",
+   "typical_frequency": "annual",
+   "quote_unit_note": "EUR",
+   "key_traps": "AGM; ex=record-1; Portuguese formats; withholding 28%",
+   "adapter_strategy": "Euronext/CMVM + issuer IR; PT pack",
+   "priority": "wave2"
   },
   {
    "market_id": "SG",
@@ -925,7 +1053,15 @@
    ],
    "exchanges_primary": [
     "SGX"
-   ]
+   ],
+   "settlement_cycle": "T+2",
+   "ex_record_offset_business_days": -1,
+   "approval_regime": "final AGM / interim board",
+   "typical_frequency": "semi-annual/quarterly",
+   "quote_unit_note": "SGD",
+   "key_traps": "SGXNet blocked; ex=record-1; AGM final; CDP; no withholding",
+   "adapter_strategy": "issuer IR/Q4 + SGXNet alternative",
+   "priority": "wave1"
   },
   {
    "market_id": "ZA",
@@ -972,7 +1108,15 @@
    ],
    "exchanges_primary": [
     "Johannesburg Stock Exchange (JSE)"
-   ]
+   ],
+   "settlement_cycle": "T+2 (JSE D-2 ex / D record)",
+   "ex_record_offset_business_days": -2,
+   "approval_regime": "board (verify)",
+   "typical_frequency": "annual/interim (some quarterly)",
+   "quote_unit_note": "ZAR",
+   "key_traps": "ex=record-2 (JSE timetable); SENS; NPN/ADR lines",
+   "adapter_strategy": "issuer IR/SENS + ex=record-2 rule",
+   "priority": "wave1"
   },
   {
    "market_id": "KR",
@@ -1025,7 +1169,15 @@
    ],
    "exchanges_primary": [
     "Korea Exchange (KRX)"
-   ]
+   ],
+   "settlement_cycle": "T+2",
+   "ex_record_offset_business_days": -2,
+   "approval_regime": "AGM",
+   "typical_frequency": "annual+interim",
+   "quote_unit_note": "KRW",
+   "key_traps": "year-end record Dec 31, ex~Dec 29; AGM approval/payment Mar-Apr; preferred; ADRs; Korean DART",
+   "adapter_strategy": "DART adapter + issuer IR; ex=record-2 book-close; AGM lifecycle",
+   "priority": "wave3"
   },
   {
    "market_id": "ES",
@@ -1071,7 +1223,15 @@
    ],
    "exchanges_primary": [
     "BME Madrid"
-   ]
+   ],
+   "settlement_cycle": "T+2",
+   "ex_record_offset_business_days": -1,
+   "approval_regime": "AGM annual / interim board",
+   "typical_frequency": "annual+interim",
+   "quote_unit_note": "EUR",
+   "key_traps": "AGM; scrip dividends common in banks/utilities; withholding 19%; Spanish formats",
+   "adapter_strategy": "BME/issuer IR; ES pack; AGM+scrip",
+   "priority": "wave2"
   },
   {
    "market_id": "SE",
@@ -1117,7 +1277,15 @@
    ],
    "exchanges_primary": [
     "Nasdaq Stockholm"
-   ]
+   ],
+   "settlement_cycle": "T+2",
+   "ex_record_offset_business_days": -1,
+   "approval_regime": "AGM annual",
+   "typical_frequency": "annual (some quarterly)",
+   "quote_unit_note": "SEK",
+   "key_traps": "AGM; A/B class shares (VOLV-B.ST); Swedish formats; withholding 30%",
+   "adapter_strategy": "issuer IR + Nasdaq alt; SV pack; class mapping",
+   "priority": "wave2"
   },
   {
    "market_id": "CH",
@@ -1166,7 +1334,15 @@
    ],
    "exchanges_primary": [
     "SIX Swiss Exchange"
-   ]
+   ],
+   "settlement_cycle": "T+2",
+   "ex_record_offset_business_days": -1,
+   "approval_regime": "AGM annual",
+   "typical_frequency": "annual",
+   "quote_unit_note": "CHF",
+   "key_traps": "ex usually one trading day before record; AGM; CHF; withholding 35%; DE/FR/IT/EN",
+   "adapter_strategy": "SIX + issuer IR; multilingual; AGM lifecycle",
+   "priority": "wave2"
   },
   {
    "market_id": "TW",
@@ -1219,7 +1395,15 @@
    ],
    "exchanges_primary": [
     "Taiwan Stock Exchange (TWSE)"
-   ]
+   ],
+   "settlement_cycle": "T+2",
+   "ex_record_offset_business_days": -2,
+   "approval_regime": "AGM",
+   "typical_frequency": "annual (some interim/semi)",
+   "quote_unit_note": "TWD",
+   "key_traps": "ex=record/book-close-2bd; AGM; cash+stock dividends bundled; Chinese; portals blocked",
+   "adapter_strategy": "issuer IR + alt APIs; zh extraction; ex=record-2; AGM lifecycle",
+   "priority": "wave3"
   },
   {
    "market_id": "GB",
@@ -1272,7 +1456,15 @@
    ],
    "exchanges_primary": [
     "London Stock Exchange (LSE)"
-   ]
+   ],
+   "settlement_cycle": "T+2 now; T+1 from 2027-10-11",
+   "ex_record_offset_business_days": -1,
+   "approval_regime": "final AGM / interim board",
+   "typical_frequency": "semi-annual (some quarterly)",
+   "quote_unit_note": "GBP/GBp (pence)",
+   "key_traps": "GBp/pence; final AGM; ex=record-1 until Oct 2027 then same day; dual listings",
+   "adapter_strategy": "RNS/issuer + date-effective ex rule + pence + AGM lifecycle",
+   "priority": "wave1"
   },
   {
    "market_id": "US",
@@ -1347,7 +1539,16 @@
    "exchanges_primary": [
     "NYSE",
     "Nasdaq"
-   ]
+   ],
+   "settlement_cycle": "T+1",
+   "ex_record_offset_business_days": 0,
+   "approval_regime": "board",
+   "typical_frequency": "quarterly (REITs monthly; specials)",
+   "quote_unit_note": "USD",
+   "key_traps": "ex=record (FINRA 11140); ADRs/OTC differ; special vs regular",
+   "adapter_strategy": "SEC adapter (existing)+IR+ADR mapping",
+   "priority": "pilot"
   }
- ]
+ ],
+ "playbook": "data/markets/market-playbooks.csv"
 }
