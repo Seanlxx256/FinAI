@@ -1,7 +1,7 @@
 # Final Regression — 2026-12-16
 
-- **26/26 checks passed**
-- Scope: unit tests, webapp data/export (CSV/HTML/XLSX), freshness, snapshot, PIT (20-event composed), Canada (19/19 + ATD blocked), IR registry, ops, dividend snapshot.
+- **27/27 checks passed**
+- Scope: unit tests, webapp data/export (CSV/HTML/XLSX), freshness, snapshot, PIT (20-event composed), Canada (19/19 + ATD blocked), IR registry, ops, dividend snapshot, unseen-issuer/no-registry holdout (5/20).
 - LLM provider returned HTTP 429 throughout the day; the US dividend 40-case snapshot is the **core6 rules-only run (2026-12-16, 36/40; ex-date via US T+1 rule, currency USD/evidence-derived; failures DOV/LOW-2026-08-28/MAR/MCD)**, while the historical LLM agent run (2026-12-15, core4 36/40, core6 rescore 33/40) remains in git history and `reports/full40-auto-results.json`. PIT is the composed R11+R12 result; Canada is the 19/19 + ATD-blocked pilot.
 
 | Check | Result | Detail |
@@ -30,5 +30,6 @@
 | T1-T3 25-market feasibility: playbook 25 rows / 25-market health / feasibility doc | PASS | rows=25 health=25 |
 | US dividend GT core6: 40 events / ex_date derived T+1 / currency USD / old 36->33 rescore (URI ex-date, BMY/META currency) | PASS | incidents=40 core_ok=True audit=40 old=36 new=33 |
 | US core6 fresh 40-case rules-only run: 36/40 (initial 29/40; failures DOV/LOW-08-28/MAR/MCD; URI passes via derived ex-date) | PASS | final=36/40 initial=29/40 fails=[('DOV', '2026-11-06'), ('LOW', '2026-08-28'), ('MAR', '2026-11-05'), ('MCD', '2026-09-17')] |
+| US holdout-20 no-registry rules-only: 5/20 core6 (announcement/amount/currency 20/20; record/pay/ex 5/20; all 15 failures missing date trio; disjoint from JGLO) | PASS | pass=5/20 fails_date_trio=True |
 | ops latest reflects 80 rows / 67 pass | PASS | {'overall_cases': 80, 'overall_pass': 67, 'rows': 80, 'verified': 67, 'indicative': 8, 'blocked': 5} |
 | dividend snapshot 40 cases / 36 pass / 4 expected failures (core6 rules-only run) | PASS | fails=['DOV-2026-11-06', 'LOW-2026-08-28', 'MAR-2026-11-05', 'MCD-2026-09-17'] |

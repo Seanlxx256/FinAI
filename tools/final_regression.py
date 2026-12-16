@@ -213,6 +213,22 @@ console.log(JSON.stringify({rows: d.rows.length, bad, mismatch, csv: fs.statSync
               f"final={sum(1 for x in _us_final if x['success'])}/40 initial={sum(1 for x in _us_init if x['success'])}/40 fails={sorted(_us_fails)}")
     except Exception as exc:
         check("US core6 fresh 40-case rules-only run: 36/40 (initial 29/40; failures DOV/LOW-08-28/MAR/MCD; URI passes via derived ex-date)", False, f"{type(exc).__name__}: {exc}")
+    # 7g) unseen-issuer / no-registry holdout (20 issuers, core6, rules-only)
+    try:
+        _hgt = json.loads((ROOT / "data/us-dividend-holdout-20-gt.json").read_text())["events"]
+        _hres = json.loads((ROOT / "reports/us-dividend-holdout-20-results.json").read_text())
+        _hsum = json.loads((ROOT / "data/us-dividend-holdout-20-summary.json").read_text())
+        _hok = {r["ticker"] for r in _hres if r["success"]}
+        _hfail_ok = all(r["missing"] == ["record_date", "payment_date", "ex_date"] for r in _hres if not r["success"])
+        _known = set((ROOT / "data/watchlists/jglo-us-46/universe.txt").read_text().split())
+        check("US holdout-20 no-registry rules-only: 5/20 core6 (announcement/amount/currency 20/20; record/pay/ex 5/20; all 15 failures missing date trio; disjoint from JGLO)",
+              len(_hgt) == 20 and len(_hres) == 20 and len(_hok) == 5 and _hok == {"ABT", "BAX", "CPB", "GS", "HLT"}
+              and _hfail_ok and not ({e["ticker"] for e in _hgt} & _known)
+              and _hsum["holdout"]["field_accuracy"]["amount_per_share"] == 20
+              and _hsum["holdout"]["field_accuracy"]["record_date"] == 5,
+              f"pass={len(_hok)}/20 fails_date_trio={_hfail_ok}")
+    except Exception as exc:
+        check("US holdout-20 no-registry rules-only: 5/20 core6 (announcement/amount/currency 20/20; record/pay/ex 5/20; all 15 failures missing date trio; disjoint from JGLO)", False, f"{type(exc).__name__}: {exc}")
     # 8) ops & baseline snapshot
     ops = json.loads((ROOT / "data/ops/latest.json").read_text())
     check("ops latest reflects 80 rows / 67 pass", ops["counts"]["rows"] == 80 and ops["counts"]["overall_pass"] == 67, str(ops["counts"]))
@@ -224,7 +240,7 @@ console.log(JSON.stringify({rows: d.rows.length, bad, mismatch, csv: fs.statSync
     passed = sum(1 for _, ok, _ in results if ok)
     lines = ["# Final Regression — 2026-12-16", "",
              f"- **{passed}/{len(results)} checks passed**",
-             "- Scope: unit tests, webapp data/export (CSV/HTML/XLSX), freshness, snapshot, PIT (20-event composed), Canada (19/19 + ATD blocked), IR registry, ops, dividend snapshot.",
+             "- Scope: unit tests, webapp data/export (CSV/HTML/XLSX), freshness, snapshot, PIT (20-event composed), Canada (19/19 + ATD blocked), IR registry, ops, dividend snapshot, unseen-issuer/no-registry holdout (5/20).",
              "- LLM provider returned HTTP 429 throughout the day; the US dividend 40-case snapshot is the **core6 rules-only run (2026-12-16, 36/40; ex-date via US T+1 rule, currency USD/evidence-derived; failures DOV/LOW-2026-08-28/MAR/MCD)**, while the historical LLM agent run (2026-12-15, core4 36/40, core6 rescore 33/40) remains in git history and `reports/full40-auto-results.json`. PIT is the composed R11+R12 result; Canada is the 19/19 + ATD-blocked pilot.", "",
              "| Check | Result | Detail |", "|---|---|---|"]
     for name, ok, detail in results:

@@ -93,3 +93,7 @@ python3 tools/run_incident_tasks.py --out runs/model-local/us40-core6-rules-2026
 - **导出同步**：CSV/HTML email/XLSX 增加 `Ex-date / Record Date / Currency` 与 `Derived/T1 rule URL(s)` 列；`fieldCheck` 纳入 currency，AAPL 等通过行显示 "all 6 fields match"；export tests 更新通过。
 - **实现文件**：`webapp/build_data.py`（core6 字段、推导证据、confidence total=7、rules-only timing note）、`webapp/app.js`、`webapp/index.html`、`webapp/styles.css`、`webapp/export.js`、`webapp/export.test.cjs`、`webapp/README.md`；快照见 `reports/run-snapshot-2026-12-16/`；预览图 `webapp/preview-core6-table.png`、`webapp/preview-core6-detail.png`。
 - **final_regression** 新增 webapp core6 检查 → **26/26 passed**；全套测试通过。
+
+## 8. 后续：20 只未见发行人 / 无注册表 holdout（R31，2026-12-16 18:00）
+- 为检验 36/40（90%）是否可外推到“没见过、无注册表”的发行人，新建并冻结 20 只 JGLO-46/既有 watchlist/开发文件外的美股股息发行人（无 IR home/Q4/lead，仅通用 EDGAR CIK 主数据，SEC-only 路径），rules-only 同窗口跑 core6：**5/20 = 25%**；announcement/amount/currency 20/20，record/payment/ex_date 5/20；15 个失败全缺日期三元组。
+- 40 题通过中 13 带 IR/T3 证据、23 仅 SEC；holdout ~2 min（SEC-only）vs 40 题 ~30 min（含 IR/Q4/CDX）；详见 `reports/us-dividend-holdout-20-2026-12-16.md`。**结论：90% 依赖 JGLO-46 注册表/IR 路由与开发集，不保证未见发行人的泛化；下一步做 registry-on 消融与自动 IR 注册表引导。**

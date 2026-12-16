@@ -53,6 +53,14 @@
 
 
 
+## 20 只未见发行人 · 无 IR 注册表 · rules-only holdout（2026-12-16 18:00）
+- **结论：5/20 = 25% core6**（40 题基准 36/40 = 90%）。字段级：**announcement 20/20、amount 20/20、currency 20/20；record 5/20、payment 5/20、ex_date 5/20**；15 个失败**全部只缺 record/payment/ex_date**（ex 由 record 推导）；通过：ABT、BAX、CPB、GS、HLT。
+- **速度**：holdout ~2.0 min / 20 题（4 并发，SEC-only）vs 40 题 ~30 min（含 IR/Q4/CDX 抓取）；快是因为跳过 IR，不是泛化好；0 LLM calls / $0。
+- **为何 40 题 90% 不能外推**：40 题在 JGLO-46 注册表内且为规则开发集；40 题通过中 **13 题带 IR/T3 证据**、23 题仅 SEC、4 失败均仅 SEC；SEC-only 子集 23/27=85%，而未见发行人无注册表 5/20=25%。**SEC 能拿到金额/公告/币种 20/20，但 record/pay 日期 15/15 不在抓取到的 SEC 股息语境中**（在 IR 新闻稿/股息页；无 IR 路由读不到）。
+- **队列/协议**：20 只 JGLO-46 外、既有 watchlist 外、开发文件零命中的美股股息发行人（ABT/TXN/QCOM/CAT/MO/GIS/CPB/TJX/HLT/ETN/PCAR/BAX/SO/GS/BLK/UPS/TGT/UNP/LMT/MDT）；窗口 2025-12-01..2026-12-07，每只最新普通现金股息；无 IR home/Q4/lead（仅通用 EDGAR CIK 主数据，SEC EDGAR+XBRL 路径）；ex_date T+1 推导、currency USD；17 条发行人 PR + 3 条 SEC 文件；选择偏差：优先保留 SEC 可披露发行人，非随机 S&P 样本。
+- **产物**：`data/us-dividend-holdout-20-gt.{json,csv,sqlite}`、`-freeze.json`、`-summary.json`、`data/watchlists/us-dividend-holdout-20-2026-12-16/`、`tools/build_us_dividend_holdout_20.py`、`reports/us-dividend-holdout-20-{results,reflection}.json`、主报告 `reports/us-dividend-holdout-20-2026-12-16.md`；测试 `tests/test_us_dividend_holdout20.py`；final regression **27/27**。
+- **下一步**：同 20 题 registry-on 消融（补官方 IR home）分离路由贡献；自动 bootstrap IR 注册表；补 SEC 10-Q/8-K 股息表格日期解析；随机/去偏 holdout 与 LLM+core6 对照。
+
 ## Webapp 更新 + 表格 UX（2026-12-16 16:55）
 - **webapp 已更新到 core6 rules-only run**：快照 `reports/run-snapshot-2026-12-16/` 的美国 dividend 三件套+manifest 已切换（36/40；ex_date/currency 核心字段；失败仍 DOV/LOW-08-28/MAR/MCD）；非股息 PIT 与 Canada 不变；整体仍 **80 行 / 67 通过**；`data/webapp-run.json` 指向快照，`check_webapp_fresh` 通过。
 - **主表**只保留核心列（Ticker / Market·Type / Announcement / Ex-date·Event / Record / Pay / Amount / Currency / Status+GT / Conf. / Details），6 个 US dividend core 字段直接可见；Model/Sources/Evidence URL/GT 字段对比/Review note/Metrics 全部进展开行（点击行或 +），详情含 Derived/T1 rule 与 GT vs Agent。
