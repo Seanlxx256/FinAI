@@ -1,0 +1,28 @@
+20 incidents
+[ 1/20] PASS ABT-2026-09-17          core_missing=[] optional_missing=[]
+[ 3/20] PASS BLK-2026-11-18          core_missing=[] optional_missing=[]
+[ 2/20] PASS BAX-2026-10-28          core_missing=[] optional_missing=[]
+[ 6/20] FAIL ETN-2026-10-27          core_missing=['record_date', 'payment_date', 'ex_date'] optional_missing=[]
+[ 8/20] PASS GS-2026-10-12           core_missing=[] optional_missing=[]
+[ 5/20] PASS CPB-2026-11-17          core_missing=[] optional_missing=[]
+[ 4/20] FAIL CAT-2026-10-14          core_missing=['record_date', 'payment_date', 'ex_date'] optional_missing=[]
+[10/20] FAIL LMT-2026-10-09          core_missing=['record_date', 'payment_date', 'ex_date'] optional_missing=[]
+[ 7/20] PASS GIS-2026-11-16          core_missing=[] optional_missing=[]
+[ 9/20] PASS HLT-2026-10-27          core_missing=[] optional_missing=[]
+[11/20] FAIL MDT-2026-12-03          core_missing=['record_date', 'payment_date', 'ex_date'] optional_missing=[]
+[13/20] PASS PCAR-2026-09-17         core_missing=[] optional_missing=[]
+[15/20] PASS SO-2026-10-20           core_missing=[] optional_missing=[]
+[12/20] PASS MO-2026-08-27           core_missing=[] optional_missing=[]
+[16/20] FAIL TGT-2026-09-23          core_missing=['record_date', 'payment_date', 'ex_date'] optional_missing=[]
+[14/20] PASS QCOM-2026-10-21         core_missing=[] optional_missing=[]
+[18/20] FAIL TXN-2026-10-15          core_missing=['record_date', 'payment_date', 'ex_date'] optional_missing=[]
+[20/20] PASS UPS-2026-11-04          core_missing=[] optional_missing=[]
+[17/20] FAIL TJX-2026-09-16          core_missing=['record_date', 'payment_date', 'ex_date'] optional_missing=[]
+[19/20] FAIL UNP-2026-11-23          core_missing=['record_date', 'payment_date', 'ex_date'] optional_missing=[]
+
+run reflection:
+  - 8 incidents are missing several extraction fields: check the document selection before the per-field patterns.
+
+success: 12/20 = 60.0%
+wrote runs/model-local/us-dividend-holdout20-auto-rules-2026-12-16/results.json
+EXIT:0

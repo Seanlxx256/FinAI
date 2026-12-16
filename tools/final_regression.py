@@ -229,6 +229,22 @@ console.log(JSON.stringify({rows: d.rows.length, bad, mismatch, csv: fs.statSync
               f"pass={len(_hok)}/20 fails_date_trio={_hfail_ok}")
     except Exception as exc:
         check("US holdout-20 no-registry rules-only: 5/20 core6 (announcement/amount/currency 20/20; record/pay/ex 5/20; all 15 failures missing date trio; disjoint from JGLO)", False, f"{type(exc).__name__}: {exc}")
+    # 7h) same holdout with agent auto-discovered IR/Q4 registry (no manual leads)
+    try:
+        _ares = json.loads((ROOT / "reports/us-dividend-holdout-20-auto-results.json").read_text())
+        _asum = json.loads((ROOT / "data/us-dividend-holdout-20-summary.json").read_text())
+        _aok = {r["ticker"] for r in _ares if r["success"]}
+        _afail_ok = all(r["missing"] == ["record_date", "payment_date", "ex_date"] for r in _ares if not r["success"])
+        _asrc = json.loads((ROOT / "data/watchlists/us-dividend-holdout-20-2026-12-16/auto_sources.json").read_text())
+        check("US holdout-20 auto-IR/Q4 rules-only: 12/20 core6 (recovered 7 vs registry-off 5/20; Q4=9 discovered; 6 passes via Q4; 8 failures date trio; no manual leads)",
+              len(_ares) == 20 and _aok == {"ABT", "BAX", "BLK", "CPB", "GIS", "GS", "HLT", "MO", "PCAR", "QCOM", "SO", "UPS"}
+              and _afail_ok and _asum["holdout_auto_ir"]["pass"] == 12
+              and _asum["holdout_auto_ir"]["recovered_vs_no_registry"] == ["BLK", "GIS", "MO", "PCAR", "QCOM", "SO", "UPS"]
+              and sum(1 for e in _asrc.values() if e.get("platform") == "Q4") == 9
+              and sum(1 for e in _asrc.values() if (e.get("q4_feed") or {}).get("count")) == 8,
+              f"pass={len(_aok)}/20 fails_date_trio={_afail_ok}")
+    except Exception as exc:
+        check("US holdout-20 auto-IR/Q4 rules-only: 12/20 core6 (recovered 7 vs registry-off 5/20; Q4=9 discovered; 6 passes via Q4; 8 failures date trio; no manual leads)", False, f"{type(exc).__name__}: {exc}")
     # 8) ops & baseline snapshot
     ops = json.loads((ROOT / "data/ops/latest.json").read_text())
     check("ops latest reflects 80 rows / 67 pass", ops["counts"]["rows"] == 80 and ops["counts"]["overall_pass"] == 67, str(ops["counts"]))
@@ -240,7 +256,7 @@ console.log(JSON.stringify({rows: d.rows.length, bad, mismatch, csv: fs.statSync
     passed = sum(1 for _, ok, _ in results if ok)
     lines = ["# Final Regression — 2026-12-16", "",
              f"- **{passed}/{len(results)} checks passed**",
-             "- Scope: unit tests, webapp data/export (CSV/HTML/XLSX), freshness, snapshot, PIT (20-event composed), Canada (19/19 + ATD blocked), IR registry, ops, dividend snapshot, unseen-issuer/no-registry holdout (5/20).",
+             "- Scope: unit tests, webapp data/export (CSV/HTML/XLSX), freshness, snapshot, PIT (20-event composed), Canada (19/19 + ATD blocked), IR registry, ops, dividend snapshot, unseen-issuer holdout: registry-off 5/20 and auto-IR/Q4 12/20.",
              "- LLM provider returned HTTP 429 throughout the day; the US dividend 40-case snapshot is the **core6 rules-only run (2026-12-16, 36/40; ex-date via US T+1 rule, currency USD/evidence-derived; failures DOV/LOW-2026-08-28/MAR/MCD)**, while the historical LLM agent run (2026-12-15, core4 36/40, core6 rescore 33/40) remains in git history and `reports/full40-auto-results.json`. PIT is the composed R11+R12 result; Canada is the 19/19 + ATD-blocked pilot.", "",
              "| Check | Result | Detail |", "|---|---|---|"]
     for name, ok, detail in results:

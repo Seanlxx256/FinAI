@@ -75,6 +75,30 @@ class Holdout20Tests(unittest.TestCase):
         self.assertEqual(h["field_accuracy"]["amount_per_share"], 20)
         self.assertEqual(self.summary["benchmark_40"]["pass"], 36)
 
+    def test_auto_ir_q4_ablation(self):
+        auto = json.loads((ROOT / "reports/us-dividend-holdout-20-auto-results.json").read_text())
+        self.assertEqual(len(auto), 20)
+        passes = {r["ticker"] for r in auto if r["success"]}
+        self.assertEqual(passes, {"ABT", "BAX", "BLK", "CPB", "GIS", "GS", "HLT", "MO", "PCAR", "QCOM", "SO", "UPS"})
+        for r in auto:
+            self.assertEqual(r["head"][:9], "3e5fde323")
+            self.assertFalse({"announcement_date", "amount_per_share", "currency"} & set(r["missing"]))
+            if not r["success"]:
+                self.assertEqual(r["missing"], ["record_date", "payment_date", "ex_date"])
+        h = self.summary["holdout_auto_ir"]
+        self.assertEqual((h["n"], h["pass"]), (20, 12))
+        self.assertEqual(h["field_accuracy"]["record_date"], 12)
+        self.assertEqual(h["recovered_vs_no_registry"], ["BLK", "GIS", "MO", "PCAR", "QCOM", "SO", "UPS"])
+        sources = json.loads((ROOT / "data/watchlists/us-dividend-holdout-20-2026-12-16/auto_sources.json").read_text())
+        self.assertEqual(len(sources), 20)
+        self.assertEqual(sum(1 for e in sources.values() if e.get("status") == "verified"), 18)
+        self.assertEqual(sum(1 for e in sources.values() if e.get("platform") == "Q4"), 9)
+        self.assertEqual(sum(1 for e in sources.values() if (e.get("q4_feed") or {}).get("count")), 8)
+        manifest = json.loads((ROOT / "data/watchlists/us-dividend-holdout-20-2026-12-16/auto_registry_manifest.json").read_text())
+        self.assertEqual(len(manifest), 20)
+        self.assertEqual(sum(1 for v in manifest.values() if v.get("ir_home")), 19)
+        self.assertEqual(sum(1 for v in manifest.values() if v.get("reason") == "q4_feed_origin"), 8)
+
     def test_report_and_protocol_present(self):
         self.assertTrue((ROOT / "reports/us-dividend-holdout-20-2026-12-16.md").is_file())
         protocol = json.loads((ROOT / "data/watchlists/us-dividend-holdout-20-2026-12-16/protocol.json").read_text())

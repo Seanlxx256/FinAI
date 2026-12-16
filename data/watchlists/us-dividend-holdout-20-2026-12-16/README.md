@@ -42,3 +42,10 @@ beyond its per-issuer discovery registry.
   frozen rules-only pipeline on unseen issuers when the per-issuer routing
   registry is absent. It does **not** measure LLM-agent performance (provider
   returned HTTP 429) or the theoretical ceiling with an IR registry.
+
+## Auto-IR/Q4 ablation (2026-12-16 18:45)
+The first run (`runs/model-local/us-dividend-holdout20-rules-2026-12-16`) was a **registry-off lower bound**: no IR home/Q4/lead and the discovery code returns `not_configured` when `ir_home` is absent, so it could read SEC EDGAR only. IR research is part of the agent's job, so a second run let the agent **auto-discover IR/Q4 from SEC** using `tools/build_issuer_registry.py` (SEC annual-filing declared sites -> candidate host probes -> Q4 feed detection; no manual leads):
+- builder output: 18 verified / 1 partial / 1 failed (ETN), **Q4=9**, 1162s; raw entries had templated/wrong URLs (CAT/GIS `{{...}}`, LMT/MDT/ABT/TXN/TJX/BAX/MO/TGT article or non-IR pages, GS wrong domain).
+- generic cleanup (Q4 feed origin preferred; template/article URLs rejected back to homepage/origin; ETN omitted) -> 19 routes, 8 Q4 origins (`auto_registry/ir_merged.json`, manifest `auto_registry_manifest.json`).
+- rerun with `--registry <holdout>/auto_registry` (rules unchanged; only CLI `--registry` added in commit `3e5fde323`): **12/20 = 60%** core6; recovered 7 (`BLK, GIS, MO, PCAR, QCOM, SO, UPS`; 6 via Q4, UPS via IR); remaining 8 (`CAT, ETN, LMT, MDT, TGT, TJX, TXN, UNP`) all miss record/payment/ex-date.
+- See `reports/us-dividend-holdout-20-2026-12-16.md` §8 and `reports/us-dividend-holdout-20-auto-results.json`.

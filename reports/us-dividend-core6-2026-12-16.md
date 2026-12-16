@@ -97,3 +97,6 @@ python3 tools/run_incident_tasks.py --out runs/model-local/us40-core6-rules-2026
 ## 8. 后续：20 只未见发行人 / 无注册表 holdout（R31，2026-12-16 18:00）
 - 为检验 36/40（90%）是否可外推到“没见过、无注册表”的发行人，新建并冻结 20 只 JGLO-46/既有 watchlist/开发文件外的美股股息发行人（无 IR home/Q4/lead，仅通用 EDGAR CIK 主数据，SEC-only 路径），rules-only 同窗口跑 core6：**5/20 = 25%**；announcement/amount/currency 20/20，record/payment/ex_date 5/20；15 个失败全缺日期三元组。
 - 40 题通过中 13 带 IR/T3 证据、23 仅 SEC；holdout ~2 min（SEC-only）vs 40 题 ~30 min（含 IR/Q4/CDX）；详见 `reports/us-dividend-holdout-20-2026-12-16.md`。**结论：90% 依赖 JGLO-46 注册表/IR 路由与开发集，不保证未见发行人的泛化；下一步做 registry-on 消融与自动 IR 注册表引导。**
+
+### R32 更正（18:45）：holdout 5/20 是 registry-off 下限；auto-IR/Q4 复跑 12/20
+- 用户指出 IR/Q4 应属于 agent 调研；5/20 是无 IR 路由且 discovery 不自动探索 IR 的结果（仅 SEC）。用 `build_issuer_registry.py` 为同一 20 只自动发现 IR/Q4（无手工 lead；18 verified/9 Q4/1 failed；经通用清洗 19 路由/8 Q4 origin）后复跑 rules-only：**12/20=60%**（+7：BLK、GIS、MO、PCAR、QCOM、SO、UPS；6 Q4 + 1 IR）；仍 8 题失败（全缺 record/pay/ex；自动路由错页/403/Q4 feed 未直连）。详见 `reports/us-dividend-holdout-20-2026-12-16.md` §8。

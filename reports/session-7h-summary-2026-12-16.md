@@ -53,6 +53,14 @@
 
 
 
+## auto-IR/Q4 复跑：修正“未见发行人 5/20”为 registry-off 下限（2026-12-16 18:45）
+- 用户指出 IR/Q4 是调研的一部分，agent 应自己从 SEC 找 IR；**正确**。5/20 是 registry-off 消融（无 ir_home 时 `_links` 直接 `not_configured`，只读 SEC），不是完整能力上限。
+- 用现有 `tools/build_issuer_registry.py` 为 20 只 holdout 自动发现 IR/Q4（无手工 lead，1162s）：**18 verified / 1 partial / 1 failed（ETN）/ Q4=9**；但自动结果有多处模板/错页（CAT/GIS `{{}}`、LMT/MDT/ABT/TXN/TJX/BAX/MO/TGT 指向文章或非 IR 页、GS 错域）。通用清洗（Q4 feed origin 优先；拒绝模板/文章 URL 回退 homepage/origin）→ 19 条路由、8 个 Q4 origin。
+- 以 `--registry <holdout>/auto_registry` 复跑（规则未改；仅加 CLI `--registry`，HEAD 3e5fde323）：**12/20 = 60%**（较 5/20 +7；解决 BLK、GIS、MO、PCAR、QCOM、SO、UPS；其中 6 题走 Q4、1 题走 IR 页）；announcement/amount/currency 仍 20/20，record/pay/ex 12/20；~16.2 分钟墙钟；0 LLM。
+- 仍失败 8 题（全缺日期三元组）：CAT（Q4 feed 已发现但 discovery 未直接消费 Q4 端点）、ETN（自动失败/403）、LMT（选到 sustainability 子域）、MDT（选到 connect 子域/403）、TGT（清洗回退 corporate 首页）、TJX（根域）、TXN（根域）、UNP（press-releases 页未出日期）。
+- 结论：IR/Q4 确实是必需调研；auto-IR 把未见发行人从 25%→60%；仍低于 40 题 90%，差距来自自动 IR/Q4 发现质量与接入，不是“未见发行人不可做”。下一步：Q4Adapter 直接接入 independent discovery、修自动注册表页面选择(LMT/TGT/TJX/TXN/MDT)、robots/403 走官方替代/人工 lead，再做 auto+review 对照。
+- 产物：`auto_sources.json`、`auto_ir.json`、`auto_registry_manifest.json`、`auto_registry/ir_merged.json`、`reports/us-dividend-holdout-20-auto-{results,reflection,run.log}`；更新 `data/us-dividend-holdout-20-summary.json`（含 no-registry 与 auto_ir 两口径）；报告 §8；`final_regression` **28/28**。
+
 ## 20 只未见发行人 · 无 IR 注册表 · rules-only holdout（2026-12-16 18:00）
 - **结论：5/20 = 25% core6**（40 题基准 36/40 = 90%）。字段级：**announcement 20/20、amount 20/20、currency 20/20；record 5/20、payment 5/20、ex_date 5/20**；15 个失败**全部只缺 record/payment/ex_date**（ex 由 record 推导）；通过：ABT、BAX、CPB、GS、HLT。
 - **速度**：holdout ~2.0 min / 20 题（4 并发，SEC-only）vs 40 题 ~30 min（含 IR/Q4/CDX 抓取）；快是因为跳过 IR，不是泛化好；0 LLM calls / $0。
