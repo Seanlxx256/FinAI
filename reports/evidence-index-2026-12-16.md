@@ -14,7 +14,7 @@
 | IR registry | **46/46 last_verified**；review **10→8**；WFC/USB lead-verified Q4 | `data/registries/ir_health.json`、`ir_merge_manifest.json`、`ir_review.json`、`ir_leads.json`、`reports/ir-revalidation-2026-12-16.md` | final regression 校验；`tests/test_ir_revalidation.py` |
 | LLM 429 事故 | 04:35–05:50+ mini/sol 429；组合结果替代干净重跑 | `reports/llm-429-incident-2026-12-16.md`、`reports/non-dividend-pit-composed-manifest.json` | 每行 composition provenance；ops 告警；未把降级跑数当成绩 |
 | Ops / 成本 | 242 calls · 453,966 tokens · **$0.7284**（$0.0091/case） | `data/ops/latest.json`、`reports/ops-2026-12-16.md` | final regression + `tests/test_ops_report.py` |
-| 快照 | 370 KB (<2MB) | `reports/run-snapshot-2026-12-16/`（含 manifest/sha256） | final regression 校验 sha256 与大小 |
+| 快照 | ~587 KB (<2MB) | `reports/run-snapshot-2026-12-16/`（含 manifest/sha256） | final regression 校验 sha256 与大小 |
 | 回归门 | **20/20** | `reports/final-regression-2026-12-16.md`、`tools/final_regression.py` | 一键复跑 `python3 tools/final_regression.py` |
 
 ## 2. 关键实现文件

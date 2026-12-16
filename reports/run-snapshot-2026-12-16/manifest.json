@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T20:51:30Z",
+ "generated_at": "2026-12-16T02:24:14Z",
  "purpose": "compact (<2MB) run snapshot for webapp reproducibility without /tmp artifacts",
  "sources": {
   "dividend": "/tmp/full40_auto (auto-merged IR registry)",
@@ -52,10 +52,23 @@
    "bytes": 142375,
    "sha256": "7441e7374ef11b40"
   },
+  "dividend-summary.json": {
+   "bytes": 263,
+   "sha256": "3b1a280d25f6117b"
+  },
+  "dividend-webapp-rows.json": {
+   "bytes": 230715,
+   "sha256": "7d693fa97d1066c1"
+  },
   "non-dividend-pit-results.jsonl": {
    "bytes": 93774,
    "sha256": "6393023e201c6ee9"
   }
  },
- "total_bytes": 369871
+ "total_bytes": 600849,
+ "durable_fallback": {
+  "dividend_webapp_rows": "dividend-webapp-rows.json",
+  "dividend_summary": "dividend-summary.json",
+  "note": "used by webapp/build_data.py + tools/refresh_webapp.py when /tmp/full40_auto is absent"
+ }
 }

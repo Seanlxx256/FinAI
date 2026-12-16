@@ -3,7 +3,9 @@
 
 Run after a benchmark run, or let `run_incident_tasks.py` call it automatically
 for full (>=30 case) runs.  Writes data/webapp-run.json so the freshness check
-and the pre-push hook know which run the webapp bundle reflects.
+and the pre-push hook know which run the webapp bundle reflects.  When no live
+/tmp run dir exists (ephemeral), falls back to the committed rows snapshot in
+reports/run-snapshot-2026-12-16/ so refresh/push stays reproducible from the repo.
 """
 from __future__ import annotations
 
@@ -20,6 +22,18 @@ POINTER = ROOT / "data/webapp-run.json"
 DATA = ROOT / "webapp/data.json"
 
 CANDIDATES = ["/tmp/full40_auto", "/tmp/full40final"]
+SNAPSHOT_DIR = ROOT / "reports/run-snapshot-2026-12-16"
+SNAPSHOT_DIV_ROWS = SNAPSHOT_DIR / "dividend-webapp-rows.json"
+
+
+def run_results_file(run: Path) -> Path:
+    """results.json for a live run dir, or the committed rows snapshot for the snapshot dir."""
+    p = run / "results.json"
+    return p if p.exists() else run / "dividend-webapp-rows.json"
+
+
+def run_mtime(run: Path) -> float:
+    return run_results_file(run).stat().st_mtime
 
 
 def candidate_runs(explicit: str | None = None) -> list[Path]:
@@ -48,11 +62,16 @@ def candidate_runs(explicit: str | None = None) -> list[Path]:
 
 def pick_run(explicit: str | None = None) -> Path | None:
     runs = candidate_runs(explicit)
-    if not runs:
-        return None
-    if explicit and Path(explicit).expanduser() in runs:
-        return Path(explicit).expanduser()
-    return max(runs, key=lambda p: (p / "results.json").stat().st_mtime)
+    if explicit:
+        p = Path(explicit).expanduser()
+        if p in runs or (p.resolve() == SNAPSHOT_DIR.resolve() and SNAPSHOT_DIV_ROWS.exists()):
+            return p
+    if runs:
+        return max(runs, key=run_mtime)
+    # No live run dir (e.g. /tmp was cleaned): fall back to the committed run snapshot.
+    if SNAPSHOT_DIV_ROWS.exists():
+        return SNAPSHOT_DIR
+    return None
 
 
 def main() -> None:
@@ -80,7 +99,7 @@ def main() -> None:
     summary = data.get("summary") or {}
     pointer = {
         "run_dir": str(run),
-        "results_mtime": (run / "results.json").stat().st_mtime,
+        "results_mtime": run_mtime(run),
         "refreshed_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "generated_from": data.get("generated_from", ""),
         "rows": len(data.get("rows") or []),
@@ -91,7 +110,8 @@ def main() -> None:
     POINTER.parent.mkdir(parents=True, exist_ok=True)
     POINTER.write_text(json.dumps(pointer, ensure_ascii=False, indent=1) + "\n")
     print(proc.stdout.strip())
-    print(f"webapp refreshed from {run} | pointer: {POINTER.relative_to(ROOT)}")
+    kind = "live run" if (run / "results.json").exists() else "committed run snapshot"
+    print(f"webapp refreshed from {run} ({kind}) | pointer: {POINTER.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

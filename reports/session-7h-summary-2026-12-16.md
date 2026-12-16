@@ -18,7 +18,7 @@
 ## 关键交付
 - **P1.1**：`tools/ca_daily_watch.py`（checkpoint 水位/已见 URL、digest、幂等）、`tools/run_daily_watch.sh`、`docs/daily-watch-runbook.md`、演示 ledger/digest（`reports/daily-watch-demo-2026-12-16/`）。
 - **P1.2**：`tools/run_ca_pit.py`（关键词片段 family、stale-split 防护、IR/Q4+官方 lead、late-disclosed/alias 角色、OTHER 抽取、双语描述匹配）、`data/non-dividend-ir-leads.json`、`data/pit-field-roles.json`、`docs/ca-pit-gt-contract.md`。
-- **P1.3**：webapp 非股息改读 PIT 结果（full/PIT/CLEAN/overlay/look-ahead 分列）；快照 `reports/run-snapshot-2026-12-16/`（370KB）；holdout 规则（dev 已冻结；新增 GT 事件才作为 holdout；本轮无未调参 holdout，不虚报）；`reports/non-dividend-pit-r13-2026-12-16.md`。
+- **P1.3**：webapp 非股息改读 PIT 结果（full/PIT/CLEAN/overlay/look-ahead 分列）；快照 `reports/run-snapshot-2026-12-16/`（~587KB）；holdout 规则（dev 已冻结；新增 GT 事件才作为 holdout；本轮无未调参 holdout，不虚报）；`reports/non-dividend-pit-r13-2026-12-16.md`。
 - **P2.1**：`tools/revalidate_ir_registry.py`、`data/registries/ir_health.json`、`ir_leads.json`、`reports/ir-revalidation-2026-12-16.md`。
 - **P2.2**：`tools/ca_ops_report.py`、`tools/run_ops_report.sh`、`docs/ops-runbook.md`、`tools/final_regression.py`。
 - **加拿大**：`tools/canada_dividend_evidence.py`（T2 TMX / T1 SEC / T3 Q4+官方 lead）、`data/canada-gt-draft.json`（19 家，含证据 URL）、`data/canada-ir-leads.json`、`tools/run_canada_dividends.py`（19/19 PASS）、webapp CA 20 行（19 verified + 1 blocked）、`reports/canada-dividends-2026-12-16.md`、`reports/canada-runner-2026-12-16.md`。
@@ -38,6 +38,10 @@
 - **LLM provider 429**：04:35 起至 07:50（最后一轮）探测 mini/sol 均 429（详见 `reports/llm-429-incident-2026-12-16.md`）；PIT 20 题采用 **可审计组合**（R11 全量 19 题 + R12 EW 规则单题 + NVDA alias 重评，`reports/non-dividend-pit-composed-manifest.json`）；股息 36/40 为 R0 基线未重跑。配额恢复后应运行：`python3 tools/run_ca_pit.py --forward-days 60 --out reports/non-dividend-pit-results.jsonl`，再 `python3 tools/refresh_webapp.py`、`python3 tools/final_regression.py`。
 - ATD blocked；8 家 IR robots/WAF blocked；EW 以外的 11/20 公告日来自手工 overlay；无未调参 holdout；PIT IR/Q4 仅 Q4 平台（另有官方 lead）。
 - 加拿大 TMX `exDividendDate` 等于 record date（非交易所 ex-date）；GT `ex_date` 记 TMX 值并标注。
+
+## 事后修复（2026-12-16 10:25）
+- `/tmp/full40_auto` 在任务后被系统清理，`bash tools/push_webapp.sh` 首次执行报 `no dividend run with results.json found`。
+- 已修复：webapp 刷新/构建在无 live run 时回退到已提交快照 `reports/run-snapshot-2026-12-16/{dividend-webapp-rows.json,dividend-summary.json}`（重建与原 80 行/67 通过完全一致）；指针记录快照路径；freshness/ops/final_regression 均支持；新增单测；最终回归 20/20。
 
 ## 用户操作
 - 推送：`bash tools/push_webapp.sh`（分支 `codex/combined-ca`；会运行 webapp 刷新+检查+commit+push）。

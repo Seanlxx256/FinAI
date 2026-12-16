@@ -17,8 +17,8 @@
 | Canada 19/19 evaluated + 1 blocked (ATD) | PASS | {'cases': 20, 'evaluated': 19, 'pass': 19, 'blocked': 1} |
 | CSV/HTML/XLSX samples generated from 80 rows | PASS | {'rows': 80, 'bad': 0, 'mismatch': 0, 'csv': 28490, 'xlsx': 127122, 'html': 67689} |
 | Field Check: 0 contradictions | PASS | match-bad=0 mismatch-but-allmatch=0 |
-| webapp freshness gate | PASS | webapp data fresh (/tmp/full40_auto) |
-| snapshot sha256 + <2MB | PASS | total=369871 bad=[] |
+| webapp freshness gate | PASS | webapp data fresh (/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/reports/run-snapshot-2026-12-16) |
+| snapshot sha256 + <2MB | PASS | total=600849 bad=[] |
 | PIT results 20 events / 2 na / 18/18 / 12 full | PASS | ran=20 fam=20 pit=18 full=12 na=2 |
 | composed manifest present (base R11 + EW + NVDA) | PASS | ok |
 | Canada GT 19 verified; evidence 19 verified + ATD blocked | PASS | {'verified': 19, 'blocked': 1} |

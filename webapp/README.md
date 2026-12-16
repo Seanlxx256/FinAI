@@ -177,3 +177,9 @@ format, not a layout format. The email action now solves layout on every client:
 
 ### PIT provenance banner (2026-12-16 R19)
 - The hero run-meta line now states when the non-dividend PIT result is composed (R11 full run + R12 deterministic EW/NVDA fixes) and that the dividend row is the R0 baseline because the LLM provider returned HTTP 429 from 04:35 onward; see `reports/llm-429-incident-2026-12-16.md`.
+
+
+### Durable dividend snapshot fallback (2026-12-16)
+- `/tmp/full40_auto` is ephemeral and was cleaned after the 7h run; `bash tools/push_webapp.sh` then failed with `no dividend run with results.json found`.
+- `webapp/build_data.py` and `tools/refresh_webapp.py` now fall back to `reports/run-snapshot-2026-12-16/` (`dividend-webapp-rows.json` + `dividend-summary.json`, archived from the committed 80-row bundle): rebuild gives **identical 40 dividend rows / summary**; pointer records the snapshot path; freshness check accepts it.
+- `/tmp` live runs still take priority when present; ops reads snapshot `dividend-results.json` when the live dir is gone.

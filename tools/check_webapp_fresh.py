@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from tools.refresh_webapp import DATA, POINTER, pick_run  # noqa: E402
+from tools.refresh_webapp import DATA, POINTER, pick_run, run_mtime  # noqa: E402
 
 
 def main() -> None:
@@ -19,7 +19,7 @@ def main() -> None:
     stale = []
     run = pick_run(os.environ.get("CA_RUN_DIR") or None)
     if run is not None:
-        r_mtime = (run / "results.json").stat().st_mtime
+        r_mtime = run_mtime(run)
         if r_mtime > data_mtime + 2:
             stale.append(f"run results newer than webapp data: {run}/results.json")
         ptr = {}

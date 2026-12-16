@@ -2,7 +2,8 @@
 """Build the CA evidence webapp dataset from the authoritative runs.
 
 Sources (all first-party evidence or measured run artefacts):
-  - 40-incident dividend run: $CA_RUN_DIR, else /tmp/full40_auto when present
+  - 40-incident dividend run: $CA_RUN_DIR, else /tmp/full40_auto when present,
+    else the committed rows snapshot reports/run-snapshot-2026-12-16/ (durable: /tmp may be cleaned)
     (auto-merged IR registry run), else /tmp/full40final (legacy snapshot)
   - reports/other-ca-baseline.csv : non-dividend baseline
   - data/canada-ir-sites.csv : Canada IR pilot
@@ -25,8 +26,13 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 OUT = Path(__file__).resolve().parent
+SNAPSHOT_DIR = ROOT / "reports/run-snapshot-2026-12-16"
+SNAPSHOT_DIV_ROWS = SNAPSHOT_DIR / "dividend-webapp-rows.json"
+SNAPSHOT_DIV_SUMMARY = SNAPSHOT_DIR / "dividend-summary.json"
 RUN = Path(os.environ.get("CA_RUN_DIR") or (
-    "/tmp/full40_auto" if Path("/tmp/full40_auto/results.json").exists() else "/tmp/full40final"))
+    "/tmp/full40_auto" if Path("/tmp/full40_auto/results.json").exists() else
+    "/tmp/full40final" if Path("/tmp/full40final/results.json").exists() else
+    str(SNAPSHOT_DIR)))
 CANADA_RESULTS = ROOT / "reports/canada-runner-results.jsonl"
 CANADA_EVIDENCE = ROOT / "data/canada-dividend-evidence.jsonl"
 REGISTRY = json.loads((ROOT / "data/watchlists/jglo-us-46/ir.json").read_text())
@@ -314,6 +320,20 @@ def confidence(present: int, total: int, official_fields: int, checks_ok: bool) 
 
 
 def build_dividends() -> tuple[list[dict], dict]:
+    if not (RUN / "results.json").exists():
+        # Live /tmp run dirs are ephemeral. Fall back to the committed 40-row webapp
+        # snapshot (archived from the R0 full40_auto run) so rebuilds/pushes remain
+        # reproducible from the repo alone.
+        if SNAPSHOT_DIV_ROWS.exists():
+            rows = json.loads(SNAPSHOT_DIV_ROWS.read_text())
+            if SNAPSHOT_DIV_SUMMARY.exists():
+                summary = json.loads(SNAPSHOT_DIV_SUMMARY.read_text())
+            else:
+                summary = {"benchmark_cases": len(rows), "pass": sum(1 for r in rows if r["status"] == "verified"),
+                           "avg_duration_s": round(sum(r["metrics"].get("duration_s", 0) for r in rows) / max(len(rows), 1), 1)}
+            return rows, summary
+        raise FileNotFoundError(
+            f"no dividend run with results.json found at {RUN} (set CA_RUN_DIR or restore {SNAPSHOT_DIV_ROWS})")
     payload = json.loads((RUN / "results.json").read_text())
     rows = []
     slug_counts: dict[tuple[str, str], int] = {}
@@ -694,8 +714,9 @@ def main() -> None:
     summary["canada"] = ca_summary
     summary["overall_cases"] = summary["benchmark_cases"] + nd_cases + ca_summary["cases"]
     summary["overall_pass"] = summary["pass"] + nd_summary["pass"] + ca_summary["pass"]
+    div_source = str(RUN) if (RUN / "results.json").exists() else f"{RUN} [committed dividend snapshot rows]"
     payload = {
-        "generated_from": f"{RUN} + reports/non-dividend-pit-results.jsonl + reports/canada-runner-results.jsonl",
+        "generated_from": f"{div_source} + reports/non-dividend-pit-results.jsonl + reports/canada-runner-results.jsonl",
         "rows": rows,
         "summary": summary,
         "types": sorted({r["ca_type"] for r in rows}),

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T23:50:24Z",
+ "generated_at": "2026-12-16T02:24:33Z",
  "local_date": "2026-12-16",
  "metrics": {
   "dividend": {
@@ -9,41 +9,8 @@
    "total_calls": 175,
    "total_tokens": 156373,
    "total_cost_usd": 0.42,
-   "failures": [
-    {
-     "ticker": "DOV",
-     "announcement_date": "2026-11-06",
-     "missing": [
-      "record_date",
-      "payment_date"
-     ]
-    },
-    {
-     "ticker": "LOW",
-     "announcement_date": "2026-08-28",
-     "missing": [
-      "amount_per_share",
-      "record_date",
-      "payment_date"
-     ]
-    },
-    {
-     "ticker": "MAR",
-     "announcement_date": "2026-11-05",
-     "missing": [
-      "record_date",
-      "payment_date"
-     ]
-    },
-    {
-     "ticker": "MCD",
-     "announcement_date": "2026-09-17",
-     "missing": [
-      "record_date"
-     ]
-    }
-   ],
-   "run_dir": "/tmp/full40_auto"
+   "failures": [],
+   "run_dir": "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/reports/run-snapshot-2026-12-16"
   },
   "non_dividend": {
    "cases": 20,
@@ -135,12 +102,6 @@
  "alerts": [
   {
    "level": "warn",
-   "area": "dividend",
-   "message": "4 dividend cases still fail (data-source WAF/unreachable): DOV-2026-11-06, LOW-2026-08-28, MAR-2026-11-05, MCD-2026-09-17",
-   "action": "No code fix expected; keep BLOCK_NOTES/evidence; recheck if IR host recovers."
-  },
-  {
-   "level": "warn",
    "area": "ir_registry",
    "message": "8 IR entries remain in review: MCD, AZO, MS, DOV, MAR, BURL, TSLA, WDC",
    "action": "robots_blocked/HTTP403; do not bypass. Retry via leads only if an official path becomes allowed."
@@ -189,24 +150,26 @@
   }
  ],
  "versions": {
-  "git_head": "fb646aeac",
+  "git_head": "d7e6fb015",
   "git_branch": "codex/combined-ca",
-  "git_dirty": false,
+  "git_dirty": true,
   "pit_contract": "pit-2026-12-15",
   "benchmark_freeze": "pit-2026-12-15",
-  "snapshot_total_bytes": 369871,
+  "snapshot_total_bytes": 600849,
   "snapshot_files": {
    "canada-runner-results.jsonl": "b39dc8e230006f80",
    "dividend-results.json": "7441e7374ef11b40",
+   "dividend-summary.json": "3b1a280d25f6117b",
+   "dividend-webapp-rows.json": "7d693fa97d1066c1",
    "non-dividend-pit-results.jsonl": "6393023e201c6ee9"
   },
   "model_prices_sha": "1e1391d231bafdf7",
-  "webapp_generated_from": "/tmp/full40_auto + reports/non-dividend-pit-results.jsonl + reports/canada-runner-results.jsonl",
+  "webapp_generated_from": "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/reports/run-snapshot-2026-12-16 [committed dividend snapshot rows] + reports/non-dividend-pit-results.jsonl + reports/canada-runner-results.jsonl",
   "webapp_pointer": {
-   "run_dir": "/tmp/full40_auto",
-   "results_mtime": 1797329963.618473,
-   "refreshed_at": "2026-12-15T22:50:20Z",
-   "generated_from": "/tmp/full40_auto + reports/non-dividend-pit-results.jsonl + reports/canada-runner-results.jsonl",
+   "run_dir": "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/reports/run-snapshot-2026-12-16",
+   "results_mtime": 1797387839.5342407,
+   "refreshed_at": "2026-12-16T02:24:14Z",
+   "generated_from": "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/reports/run-snapshot-2026-12-16 [committed dividend snapshot rows] + reports/non-dividend-pit-results.jsonl + reports/canada-runner-results.jsonl",
    "rows": 80,
    "summary": {
     "benchmark_cases": 40,
@@ -231,7 +194,7 @@
   }
  },
  "snapshot": {
-  "generated_at": "2026-12-15T20:51:30Z",
+  "generated_at": "2026-12-16T02:24:14Z",
   "purpose": "compact (<2MB) run snapshot for webapp reproducibility without /tmp artifacts",
   "sources": {
    "dividend": "/tmp/full40_auto (auto-merged IR registry)",
@@ -284,12 +247,25 @@
     "bytes": 142375,
     "sha256": "7441e7374ef11b40"
    },
+   "dividend-summary.json": {
+    "bytes": 263,
+    "sha256": "3b1a280d25f6117b"
+   },
+   "dividend-webapp-rows.json": {
+    "bytes": 230715,
+    "sha256": "7d693fa97d1066c1"
+   },
    "non-dividend-pit-results.jsonl": {
     "bytes": 93774,
     "sha256": "6393023e201c6ee9"
    }
   },
-  "total_bytes": 369871
+  "total_bytes": 600849,
+  "durable_fallback": {
+   "dividend_webapp_rows": "dividend-webapp-rows.json",
+   "dividend_summary": "dividend-summary.json",
+   "note": "used by webapp/build_data.py + tools/refresh_webapp.py when /tmp/full40_auto is absent"
+  }
  },
  "source_counts": {
   "pit_rows": 20,
