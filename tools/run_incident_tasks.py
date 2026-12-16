@@ -354,6 +354,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--db", type=Path, default=ROOT / "data/ground-truth.sqlite")
+    parser.add_argument("--registry", type=Path, default=ROOT / "data/watchlists/jglo-us-46",
+                        help="issuer identity/IR registry directory (watchlist.json, ir_merged.json/ir.json)")
     parser.add_argument("--start", type=date.fromisoformat, default=date(2025, 12, 1))
     parser.add_argument("--end", type=date.fromisoformat, default=date(2026, 12, 7))
     parser.add_argument("--research-policy", default="agent")
@@ -461,7 +463,7 @@ def main():
             command = [
                 sys.executable, str(ROOT / "tools" / "run_independent_discovery.py"),
                 "--ticker", incident["ticker"],
-                "--registry", str(ROOT / "data" / "watchlists" / "jglo-us-46"),
+                "--registry", str(args.registry),
                 "--query", "window",
                 "--start", (announced - timedelta(days=14)).isoformat(),
                 "--end", (announced + timedelta(days=60)).isoformat(),
