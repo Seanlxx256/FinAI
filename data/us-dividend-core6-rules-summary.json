@@ -1,0 +1,299 @@
+{
+ "generated_at": "2026-12-16T16:15:00+08:00",
+ "gt_core_fields": [
+  "announcement_date",
+  "amount_per_share",
+  "record_date",
+  "payment_date",
+  "ex_date",
+  "currency"
+ ],
+ "gt_optional_fields": [
+  "board_approval_date",
+  "amount_basis",
+  "pre_split_amount_per_share",
+  "declaration_total_per_share",
+  "installment_count",
+  "installment_number"
+ ],
+ "old_agent_run": {
+  "model": "gpt-6.1-sol research agent (historical full40_auto 2026-12-15)",
+  "core4_pass": 36,
+  "core6_pass": 33,
+  "n": 40,
+  "failures": [
+   [
+    "BMY",
+    "2026-09-16",
+    [
+     "currency"
+    ]
+   ],
+   [
+    "META",
+    "2026-09-10",
+    [
+     "currency"
+    ]
+   ],
+   [
+    "URI",
+    "2026-10-21",
+    [
+     "ex_date"
+    ]
+   ],
+   [
+    "DOV",
+    "2026-11-06",
+    [
+     "record_date",
+     "payment_date",
+     "ex_date"
+    ]
+   ],
+   [
+    "LOW",
+    "2026-08-28",
+    [
+     "amount_per_share",
+     "record_date",
+     "payment_date",
+     "ex_date"
+    ]
+   ],
+   [
+    "MAR",
+    "2026-11-05",
+    [
+     "record_date",
+     "payment_date",
+     "ex_date"
+    ]
+   ],
+   [
+    "MCD",
+    "2026-09-17",
+    [
+     "record_date",
+     "ex_date"
+    ]
+   ]
+  ]
+ },
+ "new_rules_only_run": {
+  "model": "rules-only (LLM 429; no model calls)",
+  "n": 40,
+  "initial_eval_pass": 29,
+  "derived_fields_eval_pass": 36,
+  "initial_failures": [
+   [
+    "BMY",
+    "2026-09-16",
+    [
+     "currency"
+    ]
+   ],
+   [
+    "DIS",
+    "2026-11-17",
+    [
+     "currency"
+    ]
+   ],
+   [
+    "DIS",
+    "2026-11-17",
+    [
+     "currency"
+    ]
+   ],
+   [
+    "DOV",
+    "2026-11-06",
+    [
+     "record_date",
+     "payment_date",
+     "ex_date",
+     "currency"
+    ]
+   ],
+   [
+    "GOOGL",
+    "2026-10-28",
+    [
+     "currency"
+    ]
+   ],
+   [
+    "JNJ",
+    "2026-10-13",
+    [
+     "currency"
+    ]
+   ],
+   [
+    "LOW",
+    "2026-08-28",
+    [
+     "amount_per_share",
+     "record_date",
+     "payment_date",
+     "ex_date"
+    ]
+   ],
+   [
+    "MAR",
+    "2026-11-05",
+    [
+     "amount_per_share",
+     "record_date",
+     "payment_date",
+     "ex_date"
+    ]
+   ],
+   [
+    "MCD",
+    "2026-09-17",
+    [
+     "record_date",
+     "ex_date"
+    ]
+   ],
+   [
+    "META",
+    "2026-09-10",
+    [
+     "currency"
+    ]
+   ],
+   [
+    "VTR",
+    "2026-09-14",
+    [
+     "currency"
+    ]
+   ]
+  ],
+  "final_failures": [
+   [
+    "DOV",
+    "2026-11-06",
+    [
+     "record_date",
+     "payment_date",
+     "ex_date"
+    ],
+    []
+   ],
+   [
+    "LOW",
+    "2026-08-28",
+    [
+     "amount_per_share",
+     "record_date",
+     "payment_date",
+     "ex_date"
+    ],
+    []
+   ],
+   [
+    "MAR",
+    "2026-11-05",
+    [
+     "record_date",
+     "payment_date",
+     "ex_date"
+    ],
+    []
+   ],
+   [
+    "MCD",
+    "2026-09-17",
+    [
+     "record_date",
+     "ex_date"
+    ],
+    []
+   ]
+  ],
+  "recovered_by_derivation": [
+   [
+    "BMY",
+    "2026-09-16",
+    [
+     "currency"
+    ]
+   ],
+   [
+    "DIS",
+    "2026-11-17",
+    [
+     "currency"
+    ]
+   ],
+   [
+    "DIS",
+    "2026-11-17",
+    [
+     "currency"
+    ]
+   ],
+   [
+    "GOOGL",
+    "2026-10-28",
+    [
+     "currency"
+    ]
+   ],
+   [
+    "JNJ",
+    "2026-10-13",
+    [
+     "currency"
+    ]
+   ],
+   [
+    "META",
+    "2026-09-10",
+    [
+     "currency"
+    ]
+   ],
+   [
+    "VTR",
+    "2026-09-14",
+    [
+     "currency"
+    ]
+   ]
+  ],
+  "optional_expected": {
+   "board_approval_date": 2,
+   "amount_basis": 1,
+   "pre_split_amount_per_share": 1,
+   "declaration_total_per_share": 2,
+   "installment_count": 2,
+   "installment_number": 2
+  },
+  "optional_missing": [
+   [
+    "APH",
+    "2026-10-28",
+    [
+     "board_approval_date"
+    ]
+   ],
+   [
+    "DIS",
+    "2026-11-17",
+    [
+     "installment_number"
+    ]
+   ]
+  ],
+  "wall_seconds_approx": 1800,
+  "workers": 4,
+  "commands": "python3 tools/run_incident_tasks.py --out runs/model-local/us40-core6-rules-2026-12-16 --research-policy rules --model off --jobs 4 --no-retry --no-refresh-webapp --start 2025-12-01 --end 2026-12-07"
+ }
+}

@@ -114,7 +114,7 @@ def _core_fields_complete(result):
         return False
     for candidate in candidates:
         names = {s.get("field") for s in (candidate.get("field_suggestions") or [])}
-        if {"distribution_amount", "record_date", "pay_date"} <= names:
+        if {"distribution_amount", "currency", "record_date", "pay_date"} <= names:
             return True
     return False
 
@@ -221,11 +221,12 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
     # are required; the rest are extracted when the source states them.
     output_schema = dict(
         family='CASH_DIVIDEND',
-        required=['amount_per_share', 'announcement_date', 'record_date', 'payment_date'],
-        optional=['ex_date', 'board_approval_date', 'amount_basis',
+        required=['amount_per_share', 'announcement_date', 'record_date', 'payment_date',
+                  'ex_date', 'currency'],
+        optional=['board_approval_date', 'amount_basis',
                   'pre_split_amount_per_share', 'declaration_total_per_share',
                   'installment_count', 'installment_number'],
-        evidence='each field quoted from the source with its span')
+        evidence='each field quoted from the source with its span; ex_date may be derived by the audited US T+1 rule')
     target_payment_date = getattr(a, 'target_payment_date', None)
     definition = dict(query=getattr(a,'query','window'),window=[str(a.start), str(a.end)], tickers=list(ids),
                     output_schema=output_schema,

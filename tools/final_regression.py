@@ -169,6 +169,36 @@ console.log(JSON.stringify({rows: d.rows.length, bad, mismatch, csv: fs.statSync
               f"rows={len(_t13)} health={len(_t13h.get('markets', []))}")
     except Exception as exc:
         check("T1-T3 25-market feasibility: playbook 25 rows / 25-market health / feasibility doc", False, f"{type(exc).__name__}: {exc}")
+    # 7e) US dividend GT core6 (ex_date + currency promoted to core; 40 rows)
+    try:
+        from datetime import date as _date
+        from tools.run_incident_tasks import load_incidents as _load_incidents
+        from d2d.contract import derive_ex_date as _derive_ex_date
+        _inc = _load_incidents(ROOT / "data/ground-truth.sqlite", _date(2025, 12, 1), _date(2026, 12, 7))
+        _audit = json.loads((ROOT / "data/us-dividend-core6-backfill.json").read_text())
+        _res = json.loads((ROOT / "reports/us-dividend-core6-rescore-old-full40.json").read_text())
+        _core_ok = all(set(i["core"]) == {"announcement_date", "amount_per_share", "record_date", "payment_date", "ex_date", "currency"}
+                       and i["core"]["currency"] == "USD"
+                       and i["core"]["ex_date"] == _derive_ex_date(_date.fromisoformat(i["core"]["record_date"]))[0].isoformat()
+                       for i in _inc)
+        check("US dividend GT core6: 40 events / ex_date derived T+1 / currency USD / old 36->33 rescore (URI ex-date, BMY/META currency)",
+              len(_inc) == 40 and _core_ok and _audit.get("events") == 40
+              and sum(1 for r in _res if r["old_core4_pass"]) == 36 and sum(1 for r in _res if r["new_core6_pass"]) == 33,
+              f"incidents={len(_inc)} core_ok={_core_ok} audit={_audit.get('events')} old={sum(1 for r in _res if r['old_core4_pass'])} new={sum(1 for r in _res if r['new_core6_pass'])}")
+    except Exception as exc:
+        check("US dividend GT core6: 40 events / ex_date derived T+1 / currency USD / old 36->33 rescore (URI ex-date, BMY/META currency)", False, f"{type(exc).__name__}: {exc}")
+    # 7f) new US 40-case rules-only round under core6 GT
+    try:
+        _us_final = json.loads((ROOT / "reports/us-dividend-core6-rules-results.json").read_text())
+        _us_init = json.loads((ROOT / "reports/us-dividend-core6-rules-initial-results.json").read_text())
+        _us_fails = {(x["ticker"], x["announcement_date"]) for x in _us_final if not x["success"]}
+        check("US core6 fresh 40-case rules-only run: 36/40 (initial 29/40; failures DOV/LOW-08-28/MAR/MCD; URI passes via derived ex-date)",
+              len(_us_final) == 40 and sum(1 for x in _us_final if x["success"]) == 36
+              and sum(1 for x in _us_init if x["success"]) == 29
+              and _us_fails == {("DOV", "2026-11-06"), ("LOW", "2026-08-28"), ("MAR", "2026-11-05"), ("MCD", "2026-09-17")},
+              f"final={sum(1 for x in _us_final if x['success'])}/40 initial={sum(1 for x in _us_init if x['success'])}/40 fails={sorted(_us_fails)}")
+    except Exception as exc:
+        check("US core6 fresh 40-case rules-only run: 36/40 (initial 29/40; failures DOV/LOW-08-28/MAR/MCD; URI passes via derived ex-date)", False, f"{type(exc).__name__}: {exc}")
     # 8) ops & baseline snapshot
     ops = json.loads((ROOT / "data/ops/latest.json").read_text())
     check("ops latest reflects 80 rows / 67 pass", ops["counts"]["rows"] == 80 and ops["counts"]["overall_pass"] == 67, str(ops["counts"]))

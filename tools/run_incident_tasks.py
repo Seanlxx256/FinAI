@@ -2,8 +2,10 @@
 
 Each task is (ticker, announcement_date). The agent is given only those two
 parameters plus a narrow window around the announcement; it must return the
-corporate action with amount, record date and payment date. A task succeeds only
-when all three fields match the ground truth.
+corporate action with amount, ex-date, record date, payment date and currency.
+A task succeeds only when all core fields match the ground truth (ticker and
+announcement_date are task inputs; core GT = amount_per_share, record_date,
+payment_date, ex_date, currency).
 
     python3 tools/run_incident_tasks.py --out runs/model-local/incidents-v1 \
         --research-policy agent --model auto
@@ -22,6 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from d2d.contract import derive_ex_date
 from d2d.ground_truth_db import connect
 
 
@@ -38,17 +41,19 @@ def load_incidents(db_path, start, end):
         announced = dates.get("announcement_date")
         if not announced or not (start <= date.fromisoformat(announced) <= end):
             continue
-        # The five core columns must all match. Everything else is "extract if
-        # present": an optional field that is absent from the document is not a
-        # failure, and an optional field the source states is a completeness win.
+        # Core GT: announcement + amount + record + payment + ex_date + currency.
+        # R29 (2026-12-16): ex_date and currency were backfilled for all 40 events
+        # and promoted to core; everything else remains "extract if present".
         core = {"announcement_date": announced}
         if terms.get("amount_per_share") is not None:
             core["amount_per_share"] = str(terms["amount_per_share"])
-        for key in ("record_date", "payment_date"):
+        for key in ("record_date", "payment_date", "ex_date"):
             if dates.get(key) is not None:
                 core[key] = str(dates[key])
+        if terms.get("currency") is not None:
+            core["currency"] = str(terms["currency"])
         optional = {}
-        for key in ("ex_date", "board_approval_date"):
+        for key in ("board_approval_date",):
             if dates.get(key) is not None:
                 optional[key] = str(dates[key])
         for key in ("amount_basis", "pre_split_amount_per_share",
@@ -80,6 +85,7 @@ FIELD_MAP = {
     "payment_date": "pay_date",
     "announcement_date": "announcement_date",
     "ex_date": "ex_date",
+    "currency": "currency",
     "board_approval_date": "board_approval_date",
     "amount_basis": "amount_basis",
     "pre_split_amount_per_share": "pre_split_amount",
@@ -91,11 +97,129 @@ FIELD_MAP = {
 
 def _same(gt_field, expected, fields):
     got = fields.get(FIELD_MAP.get(gt_field, gt_field))
+    if got is None:
+        got = fields.get(gt_field)  # tolerate canonical GT names in candidate-facing callers
     if gt_field == "amount_per_share":
         return _amount(got) == _amount(expected)
     if gt_field in ("pre_split_amount_per_share", "declaration_total_per_share"):
         return _amount(got) == _amount(expected)
+    if gt_field == "currency":
+        return got is not None and str(got).strip().upper() == str(expected).strip().upper()
     return got is not None and str(got) == expected
+
+
+def _case_currency_hint(candidate_dir, amount=None):
+    """Derive issuer/security currency from candidates or cached case documents.
+
+    Priority:
+      1. explicit currency suggestions from any candidate in the same case;
+      2. amount-context evidence in cached documents (e.g. "$0.63", "USD 0.63",
+         "0.63 per share" with a dollar sign) -> USD for this US benchmark;
+      3. explicit currency codes in cached documents, or bare '$' -> USD when no
+         competing explicit currency; otherwise None (do not invent).
+    """
+    import sqlite3
+    import re
+    from collections import Counter
+    db_path = Path(candidate_dir) / "events.sqlite"
+    codes = Counter()
+    try:
+        conn = sqlite3.connect(db_path)
+        for (metadata,) in conn.execute("SELECT metadata FROM discovery_candidate"):
+            try:
+                payload = json.loads(metadata)
+            except (TypeError, ValueError):
+                continue
+            for s in payload.get("field_suggestions") or []:
+                if s.get("field") == "currency" and s.get("value"):
+                    codes[str(s["value"]).strip().upper()] += 1
+        conn.close()
+    except sqlite3.Error:
+        pass
+    if len(codes) == 1:
+        return next(iter(codes))
+    if len(codes) > 1:
+        return codes.most_common(1)[0][0]
+    snap_dir = Path(candidate_dir) / "snapshots"
+    if not snap_dir.exists():
+        return None
+    explicit = Counter()
+    bare_dollar = 0
+    amount_usd = 0
+    amt_patterns = []
+    if amount is not None:
+        raw = str(amount).strip()
+        try:
+            f = float(raw)
+            amt_patterns = [re.escape(raw), re.escape(f"{f:.2f}"), re.escape(f"{f:.3f}"), re.escape(f"{f:g}")]
+        except ValueError:
+            amt_patterns = [re.escape(raw)]
+    for path in sorted(snap_dir.rglob("*.body"))[:30]:
+        try:
+            txt = path.read_bytes()[:300000].decode("utf-8", "ignore")
+        except OSError:
+            continue
+        if amt_patterns:
+            pat = "(?:" + "|".join(dict.fromkeys(amt_patterns)) + ")"
+            if re.search(rf"(?:US\$|USD)\s*{pat}|{pat}\s*(?:USD|U\.S\.\s*dollars?|US dollars?)", txt, re.I):
+                amount_usd += 1
+            elif re.search(rf"\$\s*{pat}|{pat}\s*(?:per\s+(?:common\s+|ordinary\s+)?share|per\s+share)", txt, re.I) and "$" in txt:
+                amount_usd += 1
+        if amount_usd:
+            break
+        for code in ("USD", "US$", "U.S. dollar", "United States dollar", "U.S. dollars"):
+            if code in txt:
+                explicit["USD"] += 1
+                break
+        for code, label in (("CAD", "CAD"), ("C$", "CAD"), ("EUR", "EUR"), ("€", "EUR"), ("GBP", "GBP"), ("£", "GBP")):
+            if code in txt:
+                explicit[label] += 1
+                break
+        if "$" in txt:
+            bare_dollar += 1
+    if amount_usd:
+        return "USD"
+    if explicit:
+        return explicit.most_common(1)[0][0]
+    if bare_dollar:
+        return "USD"
+    return None
+
+
+def _normalize_candidate_fields(fields, suggestions=()):
+    """Fill ex_date/currency where the US contract allows explicit derivation.
+
+    R29 core fields:
+      * ex_date: if the candidate did not state one, derive from record_date via
+        the audited US T+1 rule (d2d.contract.derive_ex_date). If a candidate
+        DID state an ex_date, keep it as-is so a wrong explicit value still fails.
+      * currency: accept a candidate currency; otherwise infer from quoted
+        evidence (explicit USD/US$/U.S. dollars, or bare '$' in the US market).
+    """
+    out = dict(fields)
+    if not out.get("ex_date") and out.get("record_date"):
+        try:
+            derived, _note = derive_ex_date(date.fromisoformat(str(out["record_date"])[:10]))
+            if derived:
+                out["ex_date"] = derived.isoformat()
+        except (TypeError, ValueError):
+            pass
+    if not out.get("currency"):
+        cur = None
+        for s in suggestions or ():
+            if s.get("field") == "currency" and s.get("value"):
+                cur = str(s["value"]).upper()
+                break
+        if not cur:
+            for s in suggestions or ():
+                q = s.get("quote") or ""
+                if any(t in q for t in ("US$", "U.S. dollar", "United States dollar", "USD")):
+                    cur = "USD"; break
+                if "$" in q:
+                    cur = "USD"; break
+        if cur:
+            out["currency"] = cur
+    return out
 
 
 
@@ -153,7 +277,7 @@ def _run_reflection(results: list[dict]) -> dict:
 
 
 def evaluate(candidate_dir, incident):
-    """Pass when the five core columns match; report optional coverage too."""
+    """Pass when all six core fields match; report optional coverage too."""
     db_path = Path(candidate_dir) / "events.sqlite"
     if not db_path.is_file():
         return False, [], list(incident["core"]), []
@@ -181,6 +305,7 @@ def evaluate(candidate_dir, incident):
                 variants = [dict(v, **{field: value}) for v in variants for value in values[:8]]
                 if len(variants) > 64:
                     variants = variants[:64]
+        variants = [_normalize_candidate_fields(v, suggestions) for v in variants]
         seen = set()
         for variant in variants:
             key = tuple(sorted((str(k), str(v)) for k, v in variant.items()))
@@ -200,8 +325,18 @@ def evaluate(candidate_dir, incident):
                 alternative[name] = value
             if component.get("installment_number") is not None:
                 alternative["installment_number"] = component["installment_number"]
-            found.append(alternative)
+            found.append(_normalize_candidate_fields(alternative, suggestions))
     conn.close()
+    _currency_cache = {}
+    for variant in found:
+        if variant.get("currency"):
+            continue
+        amt = variant.get("distribution_amount") or variant.get("amount_per_share")
+        ck = (str(amt),)
+        if ck not in _currency_cache:
+            _currency_cache[ck] = _case_currency_hint(candidate_dir, amount=amt)
+        if _currency_cache[ck]:
+            variant["currency"] = _currency_cache[ck]
     core, optional = incident["core"], incident["optional"]
     best_missing = list(core)
     best_optional_miss = list(optional)

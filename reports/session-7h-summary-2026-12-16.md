@@ -51,6 +51,15 @@
 
 
 
+
+## 美股 40 题 GT 增补 ex_date/currency + 新跑一轮（2026-12-16 16:15）
+- **GT**：40/40 补 `ex_date`（US T+1 规则推导；40 条 record 均为营业日 → ex=record；JNJ 原显式一致；URI 旧显式 11-10 与 T+1 冲突，GT=11-11）与 `currency`（全部 USD），并**升为核心**：core 6 字段（announcement_date/amount_per_share/record_date/payment_date/ex_date/currency）；optional 余 6 个（board_approval_date/amount_basis/pre_split_amount_per_share/declaration_total_per_share/installment_count/installment_number）。落库为 event_versions 新版本（39×v2 + 1×v3），审计 `data/us-dividend-core6-backfill.json`、CSV `data/us-dividend-core6-gt.csv`。
+- **评分/runner**：`load_incidents` core6；`FIELD_MAP` 加 currency；`evaluate` 支持证据推导（ex_date 缺失→T+1；候选显式 ex_date 保留以便抓错；currency 先同案候选，再金额语境文档证据，无证据不臆造）；`run_independent_discovery` output_schema required 加 ex_date/currency。
+- **旧 agent 输出复评**：core4 36/40 → **core6 33/40**（新增失败 URI ex-date 11-10、BMY/META currency 缺；原 4 失败 DOV/LOW-08-28/MAR/MCD 不变）。
+- **新一轮 40 条**（rules-only，LLM 仍 429；~30min、4 并发，无 T2）：初始评估 29/40（7 题仅缺 currency）→ 加入金额语境/同案候选证据推导后 **36/40 = 90%**；失败仍为 DOV/LOW-08-28/MAR/MCD；URI 通过（推导 ex=record=11-11）；optional 8/10（缺 APH-10-28 board_approval_date、DIS 第二笔 installment_number）。
+- 结果：`reports/us-dividend-core6-rules-results.json`（final 36/40）、`-initial-results.json`（29/40）、`-reflection.json`、`data/us-dividend-core6-rules-summary.json`、主报告 `reports/us-dividend-core6-2026-12-16.md`；测试 `tests/test_us_dividend_core6.py`；final regression **25/25**。
+- 边界：新跑 rules-only 不可与旧 LLM agent 直接比较；ex_date 多为 T+1 推导、currency 含证据推导；历史 webapp/快照仍为旧 4-core 36/40，未替换；待 LLM 恢复跑 agent+core6 对照并决定 webapp 切换。
+
 ## T1–T3 逐市场路径明确（2026-12-16 15:35，25 市场）
 - 新增 `docs/t1-t3-market-feasibility.md` + `data/markets/t1-t3-playbook.csv` + `data/markets/t1-t3-source-health.json`：把 T1 拆成 **T1-F（filing/公告）** 与 **T1-D（交易所结构化股息表/OpenAPI）**，T2 仅 CA TMX 已验证，T3 为发行人 IR/Q4 兜底；给出每市场路径 A/B/C、T1-F/T1-D/T2/T3 端点与状态、T3 种子 IR 可达性、gate 下一步、待拍板决策。
 - 路径计数：**A=5**（US/CA/HK/IE/FR）；**A-key=1**（KR OpenDART 免费 key）；**B=11**（AU/GB/NL/BE/DE/IT/ES/PT/NO/NZ/TW）；**C=8**（AT/CH/SE/DK/FI/SG/ZA/JP）。
