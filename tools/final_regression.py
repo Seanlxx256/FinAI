@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 SNAPSHOT = ROOT / "reports/run-snapshot-2026-12-16"
 REPORT = ROOT / "reports/final-regression-2026-12-16.md"
 results: list[tuple[str, bool, str]] = []
@@ -119,6 +120,20 @@ console.log(JSON.stringify({rows: d.rows.length, bad, mismatch, csv: fs.statSync
           len(health) == 46 and all(m.get("last_verified_at") for m in man.values()) and len(review) == 8
           and all(man[t].get("source") == "lead_verified" and health[t].get("platform") == "Q4" for t in ("WFC", "USB")),
           f"review={[r['ticker'] for r in review]}")
+    # 7b) multi-market expansion foundation
+    try:
+        from tools.market_registry import registry as _market_registry
+        import csv as _csv
+        _mreg = _market_registry()
+        _seeds = list(_csv.DictReader((ROOT / "data/markets/seed-universe.csv").open()))
+        _tracker = list(_csv.DictReader((ROOT / "data/markets/expansion-tracker.csv").open()))
+        _health = json.loads((ROOT / "data/markets/source-health.json").read_text())
+        check("multi-market foundation: 25 markets / 28 RIC suffixes / 75 seeds / health 25 / tracker 25",
+              _mreg.get("market_count") == 25 and len(_mreg.get("ric_suffix_index", {})) == 28 and len(_seeds) == 75
+              and len(_health.get("by_market", {})) == 25 and len(_tracker) == 25,
+              f"markets={_mreg.get('market_count')} suffixes={len(_mreg.get('ric_suffix_index', {}))} seeds={len(_seeds)} health={len(_health.get('by_market', {}))} tracker={len(_tracker)}")
+    except Exception as exc:
+        check("multi-market foundation: 25 markets / 28 RIC suffixes / 75 seeds / health 25 / tracker 25", False, f"{type(exc).__name__}: {exc}")
     # 8) ops & baseline snapshot
     ops = json.loads((ROOT / "data/ops/latest.json").read_text())
     check("ops latest reflects 80 rows / 67 pass", ops["counts"]["rows"] == 80 and ops["counts"]["overall_pass"] == 67, str(ops["counts"]))

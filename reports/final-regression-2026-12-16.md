@@ -1,6 +1,6 @@
 # Final Regression — 2026-12-16
 
-- **20/20 checks passed**
+- **21/21 checks passed**
 - Scope: unit tests, webapp data/export (CSV/HTML/XLSX), freshness, snapshot, PIT (20-event composed), Canada (19/19 + ATD blocked), IR registry, ops, dividend snapshot.
 - LLM provider returned HTTP 429 throughout 04:35–05:10, so no fresh LLM rerun of dividend (40) / PIT (20) / Canada runner; dividend baseline is the committed R0 `/tmp/full40_auto` snapshot (36/40), PIT is the composed R11+R12 result with per-row provenance.
 
@@ -24,5 +24,6 @@
 | Canada GT 19 verified; evidence 19 verified + ATD blocked | PASS | {'verified': 19, 'blocked': 1} |
 | Canada runner 19/19 core+all pass | PASS | n=19 |
 | IR health 46 entries; last_verified 46/46; review 8; WFC/USB lead-verified Q4 | PASS | review=['MCD', 'AZO', 'MS', 'DOV', 'MAR', 'BURL', 'TSLA', 'WDC'] |
+| multi-market foundation: 25 markets / 28 RIC suffixes / 75 seeds / health 25 / tracker 25 | PASS | markets=25 suffixes=28 seeds=75 health=25 tracker=25 |
 | ops latest reflects 80 rows / 67 pass | PASS | {'overall_cases': 80, 'overall_pass': 67, 'rows': 80, 'verified': 67, 'indicative': 9, 'blocked': 4} |
 | dividend snapshot 40 cases / 36 pass / 4 expected WAF failures | PASS | fails=['DOV-2026-11-06', 'LOW-2026-08-28', 'MAR-2026-11-05', 'MCD-2026-09-17'] |

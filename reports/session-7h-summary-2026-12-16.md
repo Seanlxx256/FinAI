@@ -48,6 +48,13 @@
 - 诚实定位：**新样本开发验证，不是未调参 holdout**（首轮 13 verified/6 blocked/1 partial 后做了通用修复）；未验证：无 TMX 的 ticker-only、SEDAR+ 中小公司、special/DRIP/非 CAD 拆股并购、下季度前瞻 holdout。
 - 产物：`data/canada-expanded-gt.json`、`data/canada-expanded-evidence.jsonl`、`reports/canada-expanded-validation-2026-12-16.md`、`reports/canada-expanded-2026-12-16/`（runner 结果+6 组消融+summary）。
 
+
+## 多市场扩展基础工作（2026-12-16 14:35）
+- 按图片清单转录 **25 市场 / 28 RIC suffix**；交付 `data/markets/markets.json`+`markets.csv`、`seed-universe.csv`（75 家候选）、`expansion-tracker.csv`、`ca-gt.schema.json`、`tools/market_registry.py`、`tools/probe_market_sources.py`、`tests/test_markets.py`、`docs/market-expansion-plan.md`。
+- 来源探测（robots 合规）：67 probes，T1 可达 **21/25**；0 可达 T1：DK、FI、GB、TW；6 个候选 URL 待修正（ASX/HKEX/Bundesanzeiger/CNMV/NZ FMA/JSE）。
+- 波次：0=US/CA；1=GB/AU/NZ/SG/ZA/IE/HK；2=欧洲 13 国；3=JP/KR/TW。建议先端到端打 AU+HK 模板，再批量。
+- 诚实边界：本轮仅为 foundation（注册表/种子/schema/来源探测/计划），未新增市场 GT/runner；下一步按 tracker 推进（详见 `reports/market-expansion-foundation-2026-12-16.md`）。
+
 ## 事后修复（2026-12-16 10:25）
 - `/tmp/full40_auto` 在任务后被系统清理，`bash tools/push_webapp.sh` 首次执行报 `no dividend run with results.json found`。
 - 已修复：webapp 刷新/构建在无 live run 时回退到已提交快照 `reports/run-snapshot-2026-12-16/{dividend-webapp-rows.json,dividend-summary.json}`（重建与原 80 行/67 通过完全一致）；指针记录快照路径；freshness/ops/final_regression 均支持；新增单测；最终回归 20/20。

@@ -16,7 +16,8 @@
 | LLM 429 事故 | 04:35–05:50+ mini/sol 429；组合结果替代干净重跑 | `reports/llm-429-incident-2026-12-16.md`、`reports/non-dividend-pit-composed-manifest.json` | 每行 composition provenance；ops 告警；未把降级跑数当成绩 |
 | Ops / 成本 | 242 calls · 453,966 tokens · **$0.7284**（$0.0091/case） | `data/ops/latest.json`、`reports/ops-2026-12-16.md` | final regression + `tests/test_ops_report.py` |
 | 快照 | ~587 KB (<2MB) | `reports/run-snapshot-2026-12-16/`（含 manifest/sha256） | final regression 校验 sha256 与大小 |
-| 回归门 | **20/20** | `reports/final-regression-2026-12-16.md`、`tools/final_regression.py` | 一键复跑 `python3 tools/final_regression.py` |
+| 多市场扩展基础 | 25 市场/28 RIC suffix；75 种子；T1 可达 21/25（DK/FI/GB/TW 0）；GT schema + RIC 工具 + 来源探测 | `data/markets/*`、`tools/market_registry.py`、`tools/probe_market_sources.py`、`docs/market-expansion-plan.md`、`reports/market-expansion-foundation-2026-12-16.md` | `tests/test_markets.py`；final regression 新增 1 项 |
+| 回归门 | **20/20**（+ 多市场检查 → 21/21） | `reports/final-regression-2026-12-16.md`、`tools/final_regression.py` | 一键复跑 `python3 tools/final_regression.py` |
 
 ## 2. 关键实现文件
 - PIT：`tools/run_ca_pit.py`、`d2d/sources/ca_extract.py`、`data/non-dividend-ir-leads.json`、`data/pit-field-roles.json`、`data/gt-announcement-overlay.json`、`tools/compose_pit_results.py`、`docs/ca-pit-gt-contract.md`。
