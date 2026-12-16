@@ -19,7 +19,7 @@ SEED_PATH = ROOT / "data/markets/seed-universe.csv"
 SCHEMA_PATH = ROOT / "data/markets/ca-gt.schema.json"
 DATE_RX = re.compile(r"^20\d\d-\d\d-\d\d$")
 FAMILIES = {"CASH_DIVIDEND", "STOCK_SPLIT", "MERGER", "SPIN_OFF", "OTHER_CORPORATE_ACTION"}
-TIERS = {"T1_SEC", "T1_EXCHANGE", "T1_REGULATOR", "T2_EXCHANGE_QUOTE", "T3_ISSUER_Q4", "T3_ISSUER_IR_LEAD"}
+TIERS = {"T1_SEC", "T1_EXCHANGE", "T1_REGULATOR", "T1_EXCHANGE_DATA", "T2_EXCHANGE_QUOTE", "T3_ISSUER_Q4", "T3_ISSUER_IR_LEAD"}
 STATUSES = {"verified", "partial", "blocked", "needs_review"}
 FREQUENCIES = {"quarterly", "semi_annual", "annual", "monthly", "irregular", None}
 

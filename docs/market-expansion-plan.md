@@ -91,6 +91,10 @@ Runner → ledger → webapp/ops/快照/回归
 6. **语言/币种进入 GT**：当前 Canada 无 currency/frequency 列（WCN/ABX 等 USD 已确认），新市场 schema 必须带；webapp 后续增加 currency/frequency 显示。
 
 ## 6. P1 进展（2026-12-16）
-- **AU + HK 首批试点已完成**：6 事件（BHP.AX/CBA.AX/WBC.AX；0005.HK/0941.HK/0016.HK）GT v2 + 证据 + runner；T1/T3-only（无 T2、无 LLM）**core/all/v2 6/6**；T1-only 6/6；T3-only 2/6；26/26 引用为源文档精确子串。详见 `reports/english-markets-pilot-2026-12-16.md`。
+- **AU + HK 首批试点已完成**：6 事件（BHP.AX/CBA.AX/WBC.AX；0005.HK/0941.HK/0016.HK）GT v2 + 证据 + runner；T1/T3-only（无 T2、无 LLM）**core/all/v2 6/6**；按来源层级拆分：**纯 T1-F 4/6、T1-F+T1-D 6/6、T1-F+T3 6/6、T3-only 2/6**；26/26 引用为源文档精确子串。详见 `reports/english-markets-pilot-2026-12-16.md`。
 - 已修复/更新：HK book-close ex/record 例外；ASX 官方股息表作为 T1；ASX 3A.1 terms gate 合规边界；HK PDFKit fallback；GB 源探测修正（TLS 问题而非 robots；FCA NSM/LSE RNS/IR 状态）。
 - 下一步：扩 AU+HK 至 10+ 家/市场；UK 试点（修 CA bundle + FCA NSM 人工辅助 + HSBC/Shell IR，Unilever 标 blocked）；随后 NZ/IE/SG/ZA。
+
+## 7. T1–T3 逐市场路径（2026-12-16 更新）
+- 见 `docs/t1-t3-market-feasibility.md` 与 `data/markets/t1-t3-playbook.csv`：25 市场按 A（T1-F 可走：US/CA/HK/IE/FR）、A-key（KR OpenDART）、B（T1-F 部分/受限或 T1-D/T3 组合：AU/GB/NL/BE/DE/IT/ES/PT/NO/NZ/TW）、C（T3-first/T1-F 阻断或付费：AT/CH/SE/DK/FI/SG/ZA/JP）分类；每市场给出端点、状态、T3 种子 IR、gate 下一步。
+- 关键修正：TW 可用 TWSE OpenAPI（T1-D/T1-F-lite）；IE 有 Euronext Dublin OAM T1-F API；GB 为 TLS 非 robots；NZ 有 NZX 股息表（T1-D）；KR 走 OpenDART 免费 key；JP TDnet robots Disallow/付费 API；AT/SE/DK/FI/SG/ZA 公开 T1-F 阻断 → T3-first 或授权。

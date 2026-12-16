@@ -424,7 +424,7 @@ def asx_dividends(code: str) -> list[dict]:
     """ASX official public dividends table (T1_EXCHANGE): ex/record/pay/type/franking/further info."""
     url = (f"https://www.asx.com.au/asx/v2/markets/dividends.do?asxCodes={code.lower()}"
            f"&by=asxCodes&view=all/1000")
-    doc = fetch_doc(url, "T1_EXCHANGE", timeout=30)
+    doc = fetch_doc(url, "T1_EXCHANGE_DATA", timeout=30)
     if not doc["ok"]:
         return []
     return parse_asx_dividends_text(doc["text"], code, url)
@@ -463,17 +463,18 @@ def _asx_meta_evidence(rows: list[dict], code: str, anchor: str) -> dict | None:
 
 def _extract_cba(anchor: str, as_of: str, allow_tiers) -> dict:
     docs, evidence, notes = [], [], []
-    t1 = "T1_EXCHANGE" in allow_tiers
+    t1m = "T1_EXCHANGE" in allow_tiers
+    t1d = "T1_EXCHANGE_DATA" in allow_tiers
     t3 = "T3_ISSUER_IR_LEAD" in allow_tiers
-    rows = asx_dividends("CBA") if t1 else []
+    rows = asx_dividends("CBA") if t1d else []
     row = _asx_dividend_for_anchor(rows, anchor) if rows else None
-    asx_meta = asx_announcements("CBA", int(anchor[:4])) if t1 else []
+    asx_meta = asx_announcements("CBA", int(anchor[:4])) if t1m else []
     ev_meta = _asx_meta_evidence(asx_meta, "CBA", anchor)
     if ev_meta:
         evidence.append(ev_meta); notes.append(f"ASX metadata: {ev_meta['quote']}")
     if row:
-        evidence.append({"field": "all", "label": "ASX official dividends table (T1_EXCHANGE)",
-                         "url": row["url"], "tier": "T1_EXCHANGE",
+        evidence.append({"field": "all", "label": "ASX official dividends table (T1_EXCHANGE_DATA / T1-D)",
+                         "url": row["url"], "tier": "T1_EXCHANGE_DATA",
                          "quote": f"CBA * {row['company']} {row['div_amount_raw']} {row['ex_date'][8:10]}/{row['ex_date'][5:7]}/{row['ex_date'][:4]} {row['record_date'][8:10]}/{row['record_date'][5:7]}/{row['record_date'][:4]} {row['payment_date'][8:10]}/{row['payment_date'][5:7]}/{row['payment_date'][:4]} {row['franking_pct']}% {row['period_type'].title()} {row['further']}",
                          "published": row["ex_date"]})
         notes.append(f"ASX dividends table: {row['ex_date']} ex / {row['record_date']} record / {row['payment_date']} pay / {row['currency']} {row['amount_per_share']}")
@@ -529,7 +530,7 @@ def _extract_cba(anchor: str, as_of: str, allow_tiers) -> dict:
                 "evidence": evidence, "notes": notes, "fields": fields, "tiers_used": sorted({e["tier"] for e in evidence})}
     return {"ticker": "CBA.AX", "anchor": anchor, "ok": True, "error": "", "docs": docs, "evidence": evidence,
             "notes": notes, "fields": fields, "tiers_used": sorted({e["tier"] for e in evidence}),
-            "source_tier": "T1_EXCHANGE" if row else "T3_ISSUER_IR_LEAD"}
+            "source_tier": "T1_EXCHANGE_DATA" if row else "T3_ISSUER_IR_LEAD"}
 
 
 def _snippet(text: str, needle: str, width: int = 360) -> str:
@@ -541,17 +542,18 @@ def _snippet(text: str, needle: str, width: int = 360) -> str:
 
 def _extract_wbc(anchor: str, as_of: str, allow_tiers) -> dict:
     docs, evidence, notes = [], [], []
-    t1 = "T1_EXCHANGE" in allow_tiers
+    t1m = "T1_EXCHANGE" in allow_tiers
+    t1d = "T1_EXCHANGE_DATA" in allow_tiers
     t3 = "T3_ISSUER_IR_LEAD" in allow_tiers
-    rows = asx_dividends("WBC") if t1 else []
+    rows = asx_dividends("WBC") if t1d else []
     row = _asx_dividend_for_anchor(rows, anchor) if rows else None
-    asx_meta = asx_announcements("WBC", int(anchor[:4])) if t1 else []
+    asx_meta = asx_announcements("WBC", int(anchor[:4])) if t1m else []
     ev_meta = _asx_meta_evidence(asx_meta, "WBC", anchor)
     if ev_meta:
         evidence.append(ev_meta); notes.append(f"ASX metadata: {ev_meta['quote']}")
     if row:
-        evidence.append({"field": "all", "label": "ASX official dividends table (T1_EXCHANGE)",
-                         "url": row["url"], "tier": "T1_EXCHANGE",
+        evidence.append({"field": "all", "label": "ASX official dividends table (T1_EXCHANGE_DATA / T1-D)",
+                         "url": row["url"], "tier": "T1_EXCHANGE_DATA",
                          "quote": f"WBC * {row['company']} {row['div_amount_raw']} {row['ex_date'][8:10]}/{row['ex_date'][5:7]}/{row['ex_date'][:4]} {row['record_date'][8:10]}/{row['record_date'][5:7]}/{row['record_date'][:4]} {row['payment_date'][8:10]}/{row['payment_date'][5:7]}/{row['payment_date'][:4]} {row['franking_pct']}% {row['period_type'].title()} {row['further']}",
                          "published": row["ex_date"]})
         notes.append(f"ASX dividends table: {row['ex_date']} ex / {row['record_date']} record / {row['payment_date']} pay / {row['currency']} {row['amount_per_share']}")
@@ -597,23 +599,24 @@ def _extract_wbc(anchor: str, as_of: str, allow_tiers) -> dict:
                 "evidence": evidence, "notes": notes, "fields": fields, "tiers_used": sorted({e["tier"] for e in evidence})}
     return {"ticker": "WBC.AX", "anchor": anchor, "ok": True, "error": "", "docs": docs, "evidence": evidence,
             "notes": notes, "fields": fields, "tiers_used": sorted({e["tier"] for e in evidence}),
-            "source_tier": "T1_EXCHANGE" if row else "T3_ISSUER_IR_LEAD"}
+            "source_tier": "T1_EXCHANGE_DATA" if row else "T3_ISSUER_IR_LEAD"}
 
 
 def _extract_bhp(anchor: str, as_of: str, allow_tiers) -> dict:
     """BHP.AX: ASX official dividends table (T1_EXCHANGE) + ASX metadata + SEC 6-K (T1_SEC, cross-listed)."""
     docs, evidence, notes = [], [], []
     t1_ex = "T1_EXCHANGE" in allow_tiers
+    t1d = "T1_EXCHANGE_DATA" in allow_tiers
     t1_sec = "T1_SEC" in allow_tiers
-    rows = asx_dividends("BHP") if t1_ex else []
+    rows = asx_dividends("BHP") if t1d else []
     row = _asx_dividend_for_anchor(rows, anchor) if rows else None
     asx_meta = asx_announcements("BHP", int(anchor[:4])) if t1_ex else []
     ev_meta = _asx_meta_evidence(asx_meta, "BHP", anchor)
     if ev_meta:
         evidence.append(ev_meta); notes.append(f"ASX metadata: {ev_meta['quote']}")
     if row:
-        evidence.append({"field": "all", "label": "ASX official dividends table (T1_EXCHANGE)",
-                         "url": row["url"], "tier": "T1_EXCHANGE",
+        evidence.append({"field": "all", "label": "ASX official dividends table (T1_EXCHANGE_DATA / T1-D)",
+                         "url": row["url"], "tier": "T1_EXCHANGE_DATA",
                          "quote": f"BHP {row['company']} {row['div_amount_raw']} {row['ex_date'][8:10]}/{row['ex_date'][5:7]}/{row['ex_date'][:4]} {row['record_date'][8:10]}/{row['record_date'][5:7]}/{row['record_date'][:4]} {row['payment_date'][8:10]}/{row['payment_date'][5:7]}/{row['payment_date'][:4]} {row['franking_pct']}% {row['period_type'].title()} {row['further']}",
                          "published": row["ex_date"]})
         notes.append(f"ASX dividends table: {row['ex_date']} ex / {row['record_date']} record / {row['payment_date']} pay / {row['currency']} {row['amount_per_share']} (Div Amount column is USD declared amount in cents; AUD equivalent differs)")
@@ -690,7 +693,7 @@ def _extract_bhp(anchor: str, as_of: str, allow_tiers) -> dict:
                 "evidence": evidence, "notes": notes, "fields": fields, "tiers_used": sorted({e["tier"] for e in evidence})}
     return {"ticker": "BHP.AX", "anchor": anchor, "ok": True, "error": "", "docs": docs, "evidence": evidence,
             "notes": notes, "fields": fields, "tiers_used": sorted({e["tier"] for e in evidence}),
-            "source_tier": "T1_SEC" if sec_evidence else ("T1_EXCHANGE" if row else "")}
+            "source_tier": "T1_SEC" if sec_evidence else ("T1_EXCHANGE_DATA" if row else "")}
 
 
 def extract_event(ticker: str, anchor: str, as_of: str = AS_OF_DEFAULT, allow_tiers=None) -> dict:

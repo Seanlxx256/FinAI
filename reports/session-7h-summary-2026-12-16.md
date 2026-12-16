@@ -50,9 +50,17 @@
 
 
 
+
+## T1–T3 逐市场路径明确（2026-12-16 15:35，25 市场）
+- 新增 `docs/t1-t3-market-feasibility.md` + `data/markets/t1-t3-playbook.csv` + `data/markets/t1-t3-source-health.json`：把 T1 拆成 **T1-F（filing/公告）** 与 **T1-D（交易所结构化股息表/OpenAPI）**，T2 仅 CA TMX 已验证，T3 为发行人 IR/Q4 兜底；给出每市场路径 A/B/C、T1-F/T1-D/T2/T3 端点与状态、T3 种子 IR 可达性、gate 下一步、待拍板决策。
+- 路径计数：**A=5**（US/CA/HK/IE/FR）；**A-key=1**（KR OpenDART 免费 key）；**B=11**（AU/GB/NL/BE/DE/IT/ES/PT/NO/NZ/TW）；**C=8**（AT/CH/SE/DK/FI/SG/ZA/JP）。
+- 关键修正/新发现：GB 是 TLS 非 robots（FCA NSM artefacts 可读但搜索 API 受限、LSE RNS 文章可达、Unilever IR 403）；IE 有 **Euronext Dublin OAM T1-F API**（免费、无 key、已见股息公告）；FR AMF OAM API；IT Borsa per-ISIN 股息表（T1-D）；NZ NZX 股息表（T1-D）；TW TWSE OpenAPI 免费（T1-D/T1-F-lite；MOPS 仍 blocked）；KR OpenDART 免费 key；JP TDnet robots Disallow/付费 API；AT/SE/DK/FI/SG/ZA 公开 T1-F 阻断 → T3-first 或授权。
+- 英语市场建议顺序：**IE（OAM API）→ GB（NSM/LSE+T3）→ AU（T1-D+T3 或 ASX 授权）→ NZ（T1-D+T3）→ SG/ZA（T3-first 或授权）**；随后 FR/IT 欧洲模板、TW/KR/JP。
+- 待拍板：付费/授权 T1（SGX/JSE/TDnet/欧盟 CA）；免费 key（OpenDART 等）；ASX/LSE/FCA NSM/Euronext 条款；headline 口径（T1-F-only vs T1-F+T1-D/T3）；T2 是否继续默认关闭。
+
 ## 英语市场首批试点（2026-12-16 15:10，AU + HK）
-- **6 事件**（BHP.AX/CBA.AX/WBC.AX；0005.HK/0941.HK/0016.HK）GT v2 + 证据 + runner；**T1/T3-only（无 T2、无 LLM，429 持续）**：full **6/6** core/5-field/v2；**T1-only 6/6**；**T1_EXCHANGE-only 6/6**；T3-only 2/6（CBA/WBC）；**26/26 引用为源文档精确子串**；GT v2 0 error/0 warning；final regression **22/22**。
-- 验证到真实差异：AU 用 ASX 官方股息表（T1；ex/record/pay/amount/franking）+ 公告元数据；ASX 3A.1 PDF 被 terms interstitial 拦截（未自动接受），BHP IR 被 Akamai 阻断→SEC 6-K；**BHP "Div Amount 99c" 是 USD 宣告额不是 AUD**。HK 用 HKEXnews EF001/EF002（T1 结构化表单）；**HK book close 导致 ex≠record−1**：China Mobile ex 25 Aug/record 31 Aug（4bd）、SHK ex 10 Nov/record 12 Nov（2bd）；HSBC 为 −1bd；**SHK final 为 proposed(9/10)→AGM approved(11/5)→paid(11/19)**；HSBC/China Mobile 为 board/directors 批准；HSBC/China Mobile 宣告币种≠支付币种（USD→HKD/GBP；RMB→HKD）；HSBC dual-primary + ADS 1:5。
+- **6 事件**（BHP.AX/CBA.AX/WBC.AX；0005.HK/0941.HK/0016.HK）GT v2 + 证据 + runner；**T1/T3-only（无 T2、无 LLM，429 持续）**：full **6/6** core/5-field/v2；按口径拆分：**T1-F（filing/公告）仅 4/6**（BHP+HK3；AU CBA/WBC 的 3A.1 被 ASX terms 拦截）、**T1-F+T1-D（ASX 官方股息表）6/6**、**T1-F+T3 6/6**、T3-only 2/6（CBA/WBC）；**26/26 引用为源文档精确子串**；GT v2 0 error/0 warning；final regression **22/22**。
+- 验证到真实差异：AU 用 ASX 官方股息表（**T1-D 交易所结构化表**；ex/record/pay/amount/franking）+ 公告元数据（T1-F）；ASX 3A.1 PDF 被 terms interstitial 拦截（未自动接受），BHP IR 被 Akamai 阻断→SEC 6-K（T1-F）；**BHP "Div Amount 99c" 是 USD 宣告额不是 AUD**。HK 用 HKEXnews EF001/EF002（T1 结构化表单）；**HK book close 导致 ex≠record−1**：China Mobile ex 25 Aug/record 31 Aug（4bd）、SHK ex 10 Nov/record 12 Nov（2bd）；HSBC 为 −1bd；**SHK final 为 proposed(9/10)→AGM approved(11/5)→paid(11/19)**；HSBC/China Mobile 为 board/directors 批准；HSBC/China Mobile 宣告币种≠支付币种（USD→HKD/GBP；RMB→HKD）；HSBC dual-primary + ADS 1:5。
 - **UK 源探测修正**：此前 GB "robots_blocked" 是 Python TLS 证书校验失败（Sectigo R46 缺失），不是 robots；FCA NSM artefacts 可读（robots allow，但 FAQ 禁止程序化搜索 API，仅 UI/CSV）；LSE RNS 文章页可达（terms 审核；apidata 搜索 403）；HSBC IR 可读、Shell `.model.json` 可读、Unilever IR 403；GB 不是 0 可达 T1，需修 CA bundle 后做 UK 试点。
 - 产物：`data/markets/english-pilot-gt.json`、`gt-v2.schema.json`、`english-pilot-evidence.jsonl`、`english-pilot-source-health.json`、`reports/english-markets-pilot-2026-12-16.md`、`reports/english-pilot-runner-*`、`reports/english-pilot-2026-12-16/`、`tools/english_market_evidence.py`、`tools/run_english_dividends.py`、`tools/verify_english_gt.py`、`tools/pdfkit_text.swift`、`tests/test_english_markets.py`。
 - 诚实边界：6 事件为开发集（非 holdout）；结构化表单/表格红利；LLM 未验证；T2 未接；中文版/ADR listing/UK 正式 GT/其他英语市场未做；webapp 未并入（仍是 80 行 pilot）。

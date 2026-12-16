@@ -9,16 +9,16 @@
    "tier": "T1_EXCHANGE",
    "status": "ok",
    "http": 200,
-   "note": "metadata (date/headline/idsId); ASX PDF links terms-gated; API markitdigital only latest 5"
+   "note": "T1-F announcement metadata (date/headline/idsId); ASX PDF links terms-gated; API markitdigital only latest 5"
   },
   {
    "market": "AU",
    "source": "ASX official dividends table",
    "url": "https://www.asx.com.au/asx/v2/markets/dividends.do?asxCodes=bhp&by=asxCodes&view=all/1000",
-   "tier": "T1_EXCHANGE",
+   "tier": "T1_EXCHANGE_DATA",
    "status": "ok",
    "http": 200,
-   "note": "ex/record/pay/type/franking/further info; BHP Div Amount 99c is USD declared (Further info USD 0.99), not AUD"
+   "note": "T1-D exchange structured dividend table (not a filing): ex/record/pay/type/franking/further info; BHP Div Amount 99c is USD declared (Further info USD 0.99), not AUD; classify separately from T1-F filings"
   },
   {
    "market": "AU",
@@ -158,5 +158,11 @@
  ],
  "robots_blocked_markets_correction": {
   "GB": "not 0 reachable T1: LSE/FCA robots allow; earlier failure was TLS cert verification; FCA NSM artefacts reachable. DK/FI/TW remain blocked as probed."
+ },
+ "tier_taxonomy": {
+  "T1-F": "T1_SEC/T1_EXCHANGE/T1_REGULATOR filings & announcements (primary evidence target)",
+  "T1-D": "T1_EXCHANGE_DATA official exchange structured dividend/corporate-action table (cross-check/alternate, not pure filing)",
+  "T2": "T2_EXCHANGE_QUOTE market data/quote hint (optional; only CA TMX verified)",
+  "T3": "T3_ISSUER_IR_LEAD/T3_ISSUER_Q4 issuer IR/Q4/lead (fallback/corroboration)"
  }
 }

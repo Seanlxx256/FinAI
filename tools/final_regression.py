@@ -142,17 +142,33 @@ console.log(JSON.stringify({rows: d.rows.length, bad, mismatch, csv: fs.statSync
         _v2errs = [e["event_id"] for e in ev_gt if validate_gt_event_v2(e)[0]]
         _qc = json.loads((ROOT / "data/markets/english-pilot-quote-check.json").read_text())
         _full = json.loads((ROOT / "reports/english-pilot-runner-results-summary.json").read_text())
-        _t1 = json.loads((ROOT / "reports/english-pilot-2026-12-16/ablation-t1-only-summary.json").read_text())
+        _t1f = json.loads((ROOT / "reports/english-pilot-2026-12-16/ablation-t1f-only-summary.json").read_text())
+        _t1fd = json.loads((ROOT / "reports/english-pilot-2026-12-16/ablation-t1f-plus-t1d-summary.json").read_text())
+        _t1ft3 = json.loads((ROOT / "reports/english-pilot-2026-12-16/ablation-t1f-plus-t3-summary.json").read_text())
         _t3 = json.loads((ROOT / "reports/english-pilot-2026-12-16/ablation-t3-only-summary.json").read_text())
-        check("English pilot (AU+HK): 6 GT v2 valid / quotes 26+ exact / full 6/6 / T1-only 6/6 / T3-only 2/6",
+        check("English pilot (AU+HK): 6 GT v2 / quotes 26+ / full 6/6 / T1-F-only 4/6 / T1-F+T1-D 6/6 / T1-F+T3 6/6 / T3-only 2/6",
               len(ev_gt) == 6 and not _v2errs and _qc.get("failures") == 0 and _qc.get("refs", 0) >= 26
               and (_full.get("core_pass"), _full.get("all_pass"), _full.get("v2_pass")) == (6, 6, 6)
-              and (_t1.get("core_pass"), _t1.get("all_pass"), _t1.get("v2_pass")) == (6, 6, 6)
+              and (_t1f.get("core_pass"), _t1f.get("all_pass"), _t1f.get("v2_pass")) == (4, 4, 4)
+              and (_t1fd.get("core_pass"), _t1fd.get("all_pass"), _t1fd.get("v2_pass")) == (6, 6, 6)
+              and (_t1ft3.get("core_pass"), _t1ft3.get("all_pass"), _t1ft3.get("v2_pass")) == (6, 6, 6)
               and (_t3.get("core_pass"), _t3.get("all_pass"), _t3.get("v2_pass")) == (2, 2, 2)
               and (ROOT / "reports/english-markets-pilot-2026-12-16.md").exists(),
-              f"gt={len(ev_gt)} v2_bad={_v2errs} quotes={_qc.get('refs')}/{_qc.get('failures')} full={_full.get('core_pass')}/6 t1={_t1.get('core_pass')}/6 t3={_t3.get('core_pass')}/6")
+              f"gt={len(ev_gt)} quotes={_qc.get('refs')}/{_qc.get('failures')} full={_full.get('core_pass')}/6 t1f={_t1f.get('core_pass')}/6 t1fd={_t1fd.get('core_pass')}/6 t1ft3={_t1ft3.get('core_pass')}/6 t3={_t3.get('core_pass')}/6")
     except Exception as exc:
-        check("English pilot (AU+HK): 6 GT v2 valid / quotes 26+ exact / full 6/6 / T1-only 6/6 / T3-only 2/6", False, f"{type(exc).__name__}: {exc}")
+        check("English pilot (AU+HK): 6 GT v2 / quotes 26+ / full 6/6 / T1-F-only 4/6 / T1-F+T1-D 6/6 / T1-F+T3 6/6 / T3-only 2/6", False, f"{type(exc).__name__}: {exc}")
+    # 7d) T1-T3 per-market feasibility plan (25 markets)
+    try:
+        _t13 = list(_csv.DictReader((ROOT / "data/markets/t1-t3-playbook.csv").open()))
+        _t13h = json.loads((ROOT / "data/markets/t1-t3-source-health.json").read_text())
+        _t13_ids = {r["market_id"] for r in _t13}
+        check("T1-T3 25-market feasibility: playbook 25 rows / 25-market health / feasibility doc",
+              len(_t13) == 25 and _t13_ids == {m["market_id"] for m in _mreg["markets"]}
+              and len(_t13h.get("markets", [])) == 25
+              and (ROOT / "docs/t1-t3-market-feasibility.md").exists(),
+              f"rows={len(_t13)} health={len(_t13h.get('markets', []))}")
+    except Exception as exc:
+        check("T1-T3 25-market feasibility: playbook 25 rows / 25-market health / feasibility doc", False, f"{type(exc).__name__}: {exc}")
     # 8) ops & baseline snapshot
     ops = json.loads((ROOT / "data/ops/latest.json").read_text())
     check("ops latest reflects 80 rows / 67 pass", ops["counts"]["rows"] == 80 and ops["counts"]["overall_pass"] == 67, str(ops["counts"]))

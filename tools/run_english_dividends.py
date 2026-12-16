@@ -27,7 +27,7 @@ from tools.english_market_evidence import AS_OF_DEFAULT, extract_event  # noqa: 
 CORE_FIELDS = ("amount_per_share", "record_date", "payment_date")
 FIVE_FIELDS = ("announcement_date", "amount_per_share", "record_date", "payment_date", "ex_date")
 V2_FIELDS = ("currency", "period_type", "frequency", "approval_required", "approval_date", "event_status", "announcement_status")
-ALLOWED_TIERS = {"T1_EXCHANGE", "T1_SEC", "T3_ISSUER_IR_LEAD"}
+ALLOWED_TIERS = {"T1_EXCHANGE", "T1_SEC", "T1_REGULATOR", "T1_EXCHANGE_DATA", "T3_ISSUER_IR_LEAD"}
 
 
 def _same(a, b):
@@ -70,8 +70,8 @@ def main() -> None:
     ap.add_argument("--out", default=str(ROOT / "reports/english-pilot-runner-results.jsonl"))
     ap.add_argument("--report", default=str(ROOT / "reports/english-pilot-runner-2026-12-16.md"))
     ap.add_argument("--evidence-out", default=str(ROOT / "data/markets/english-pilot-evidence.jsonl"))
-    ap.add_argument("--tiers", default="T1_EXCHANGE,T1_SEC,T3_ISSUER_IR_LEAD",
-                    help="allowed evidence tiers (comma-separated); default full T1+T3")
+    ap.add_argument("--tiers", default="T1_EXCHANGE,T1_SEC,T1_EXCHANGE_DATA,T3_ISSUER_IR_LEAD",
+                    help="allowed evidence tiers (comma-separated); default full T1-F+T1-D+T3")
     ap.add_argument("--as-of", default=AS_OF_DEFAULT)
     ap.add_argument("--mode-label", default="")
     args = ap.parse_args()

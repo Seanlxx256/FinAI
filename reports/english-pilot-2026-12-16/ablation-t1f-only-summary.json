@@ -1,20 +1,22 @@
 {
- "mode": "t1-only",
+ "mode": "t1f-only",
  "as_of": "2026-12-16",
  "n": 6,
- "core_pass": 6,
- "all_pass": 6,
- "v2_pass": 6,
+ "core_pass": 4,
+ "all_pass": 4,
+ "v2_pass": 4,
  "tiers_allowed": [
   "T1_EXCHANGE",
   "T1_SEC"
  ],
  "tiers_used_counts": {
+  "T3_ISSUER_IR_LEAD": 0,
+  "T1_EXCHANGE_DATA": 0,
   "T1_SEC": 1,
-  "T1_EXCHANGE": 6,
-  "T3_ISSUER_IR_LEAD": 0
+  "T1_REGULATOR": 0,
+  "T1_EXCHANGE": 6
  },
- "avg_duration_s": 5.7,
+ "avg_duration_s": 6.0,
  "events": [
   {
    "event_id": "AU-BHP.AX-2026-08-18-CASH_DIVIDEND",
@@ -34,30 +36,56 @@
   {
    "event_id": "AU-CBA.AX-2026-08-12-CASH_DIVIDEND",
    "ric": "CBA.AX",
-   "core_pass": true,
-   "all_pass": true,
-   "v2_pass": true,
-   "missing": [],
-   "missing_v2": [],
+   "core_pass": false,
+   "all_pass": false,
+   "v2_pass": false,
+   "missing": [
+    "announcement_date",
+    "amount_per_share",
+    "record_date",
+    "payment_date",
+    "ex_date"
+   ],
+   "missing_v2": [
+    "currency",
+    "period_type",
+    "frequency",
+    "approval_required",
+    "event_status",
+    "announcement_status"
+   ],
    "tiers_used": [
     "T1_EXCHANGE"
    ],
-   "ok": true,
-   "error": ""
+   "ok": false,
+   "error": "incomplete_fields"
   },
   {
    "event_id": "AU-WBC.AX-2026-11-02-CASH_DIVIDEND",
    "ric": "WBC.AX",
-   "core_pass": true,
-   "all_pass": true,
-   "v2_pass": true,
-   "missing": [],
-   "missing_v2": [],
+   "core_pass": false,
+   "all_pass": false,
+   "v2_pass": false,
+   "missing": [
+    "announcement_date",
+    "amount_per_share",
+    "record_date",
+    "payment_date",
+    "ex_date"
+   ],
+   "missing_v2": [
+    "currency",
+    "period_type",
+    "frequency",
+    "approval_required",
+    "event_status",
+    "announcement_status"
+   ],
    "tiers_used": [
     "T1_EXCHANGE"
    ],
-   "ok": true,
-   "error": ""
+   "ok": false,
+   "error": "incomplete_fields"
   },
   {
    "event_id": "HK-0005.HK-2026-10-27-CASH_DIVIDEND",

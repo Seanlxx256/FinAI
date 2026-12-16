@@ -1,15 +1,22 @@
 # 英语市场首批试点：AU + HK 端到端（GT v2、T1/T3-only、6 事件）— 2026-12-16
 
-> 目标：按"先英语市场"推进，用 **T1/T3-only（无 T2 行情提示）** 打通澳大利亚 + 香港的"GT → 证据 → 规则抽取 → runner → 消融"闭环，验证多市场复用设计（ex/record 规则、AGM 生命周期、币种/报价单位、双上市/ADR、语言、来源可得性）。
+> 目标：按"先英语市场"推进，用 **T1/T3-only（无 T2 行情提示）** 打通澳大利亚 + 香港的"GT → 证据 → 规则抽取 → runner → 消融"闭环；并区分 **T1-F（filing/公告文件）**、**T1-D（交易所结构化股息表）**、**T2（行情/提示）**、**T3（发行人 IR/Q4）**（见 §0）。，验证多市场复用设计（ex/record 规则、AGM 生命周期、币种/报价单位、双上市/ADR、语言、来源可得性）。
 > 产物：GT `data/markets/english-pilot-gt.json`（6 事件）；证据 `data/markets/english-pilot-evidence.jsonl`；runner 结果/报告 `reports/english-pilot-runner-results.jsonl`、`reports/english-pilot-runner-2026-12-16.md`；消融 `reports/english-pilot-2026-12-16/`；引用核验 `data/markets/english-pilot-quote-check.json` + `reports/english-pilot-gt-verification-2026-12-16.md`；模块 `tools/english_market_evidence.py` + `tools/run_english_dividends.py` + `tools/verify_english_gt.py`；测试 `tests/test_english_markets.py`。
+
+## 0. 口径修正：T1 不是一种东西（T1-F vs T1-D）
+- **T1-F（filing/公告）**：交易所/监管正式文件（ASX Appendix 3A.1、HKEX EF001/EF002、SEC 6-K/8-K、FCA NSM/LSE RNS、Euronext/DART/EDINET 等）。是"从披露文件抽取"的主目标。
+- **T1-D（交易所结构化数据表）**：交易所官方股息/公司行动表/API，直接给出 amount/ex/record/pay（本试点：**ASX official dividends table**）。它虽是 T1 来源，但行为像"结构化答案表"，**不能当作纯 filing 抽取**；在报告中单列。
+- **T2（行情/提示）**：TMX GraphQL 式报价/金额提示（本试点**未使用**）。
+- **T3（发行人）**：发行人 IR/Q4/官方 lead（本试点：CBA/WBC/HSBC/China Mobile/SHK IR）。
+→ 上一版把 ASX 股息表记作 T1_EXCHANGE 会夸大"纯 T1-F"能力；本版已拆为 `T1_EXCHANGE_DATA`（T1-D）并重跑消融：**纯 T1-F 4/6（BHP+HK3）；T1-F+T1-D 6/6；T1-F+T3 6/6；T3-only 2/6**。AU 的 CBA/WBC 纯 T1-F 受 ASX 3A.1 terms gate 限制，需要"授权 ASX 访问"或接受 T1-D/T3 口径。这一区分是接下来 25 市场 T1–T3 规划的基础。
 
 ## 1. 结果速览
 | 指标 | 结果 |
 |---|---|
 | 事件 | **6**：AU 3（BHP.AX、CBA.AX、WBC.AX）+ HK 3（0005.HK、0941.HK、0016.HK），均为 2026 年最新现金股息 |
 | GT 校验 | GT v2 全部通过（0 errors / 0 warnings）；**26/26 条证据引用为源文档精确子串**（`quote-check failures=0`） |
-| Runner（full T1+T3，rules-only） | **core PASS 6/6**（amount/record/pay）· **5-field all PASS 6/6**（+announcement/ex）· **v2 lifecycle PASS 6/6**（currency/period/frequency/approval/status）|
-| 消融 | **T1-only 6/6**；**T1_EXCHANGE-only 6/6**；T3-only 2/6（仅 CBA/WBC；BHP/HK 依赖 T1） |
+| Runner（full T1-F+T1-D+T3，rules-only） | **core PASS 6/6**（amount/record/pay）· **5-field all PASS 6/6**（+announcement/ex）· **v2 lifecycle PASS 6/6**（currency/period/frequency/approval/status）|
+| 消融 | **T1-F+T1-D（无 T2/T3）6/6**；**T1-F+T3（无 T1-D/T2）6/6**；**纯 T1-F 4/6**（BHP+HK3；CBA/WBC 的 3A.1 被 ASX terms 拦截）；**T3-only 2/6**（CBA/WBC） |
 | T2 使用 | **无**（无任何交易所行情/金额提示；不依赖 TMX 式 hint） |
 | LLM | 未使用（15:05 探测 mini/sol 仍 429）；全部规则/结构化解析；无 LLM 调用 |
 | 平均耗时 | full ~10.0s/事件；T1-only ~5.7s；T1_EXCHANGE-only ~5.2s；T3-only ~6.7s（含缓存命中/首次抓取差异） |
@@ -18,12 +25,12 @@
 ## 2. 事件 GT（listing-level + issuer_event_id）
 | 事件 / RIC | 公告日（首次披露） | 金额（宣告币种） | Ex | Record | Pay | 期间/频率 | 审批 | 状态（as_of 2026-12-16） | GT 来源 |
 |---|---|---|---|---|---|---|---|---|---|
-| AU-BHP.AX-2026-08-18 | 2026-08-18 | **USD 0.99** | 2026-09-03 | 2026-09-04 | 2026-09-23 | final / semi_annual | board；无需 AGM | paid | T1_SEC 6-K/20-F + ASX 官方股息表 + ASX 元数据 |
-| AU-CBA.AX-2026-08-12 | 2026-08-12 | **AUD 2.70** | 2026-08-19 | 2026-08-20 | 2026-09-29 | final / semi_annual | board；无需 AGM | paid | T1_EXCHANGE ASX 股息表 + ASX 元数据；T3 CBA IR/3A.1 佐证 |
-| AU-WBC.AX-2026-11-02 | 2026-11-02 | **AUD 0.77** | 2026-11-05 | 2026-11-06 | 2026-12-21 | final / semi_annual | board；无需 AGM | approved（尚未派发） | T1_EXCHANGE ASX 股息表 + ASX 元数据；T3 WBC IR/media 佐证 |
-| HK-0005.HK-2026-10-27 | 2026-10-27 | **USD 0.10**（HKD 0.783194 / GBP 0.076926） | 2026-11-05 | 2026-11-06 | 2026-12-17 | 3rd interim / quarterly | Directors；无需 AGM | approved（尚未派发） | T1_EXCHANGE HKEXnews EF002 + 7 Dec 汇率更新 + HSBC IR |
-| HK-0941.HK-2026-08-13 | 2026-08-13 | **RMB 2.51**（HKD 2.9003） | 2026-08-25 | 2026-08-31 | 2026-09-30 | interim / semi_annual | Board；无需 AGM | paid | T1_EXCHANGE HKEXnews EF001（+14 Aug updated form）+ 中移动 IR |
-| HK-0016.HK-2026-09-10 | 2026-09-10 | **HKD 2.93** | 2026-11-10 | 2026-11-12 | 2026-11-19 | final / semi_annual | **AGM 2026-11-05 批准** | paid | T1_EXCHANGE HKEXnews EF001 + 年报 + AGM poll + SHKP IR |
+| AU-BHP.AX-2026-08-18 | 2026-08-18 | **USD 0.99** | 2026-09-03 | 2026-09-04 | 2026-09-23 | final / semi_annual | board；无需 AGM | paid | **T1-F** SEC 6-K/20-F + **T1-F** ASX 元数据 + **T1-D** ASX 官方股息表 |
+| AU-CBA.AX-2026-08-12 | 2026-08-12 | **AUD 2.70** | 2026-08-19 | 2026-08-20 | 2026-09-29 | final / semi_annual | board；无需 AGM | paid | **T1-D** ASX 官方股息表 + **T1-F** ASX 元数据；**T3** CBA IR/3A.1 佐证（T1-F 3A.1 terms-gated）|
+| AU-WBC.AX-2026-11-02 | 2026-11-02 | **AUD 0.77** | 2026-11-05 | 2026-11-06 | 2026-12-21 | final / semi_annual | board；无需 AGM | approved（尚未派发） | **T1-D** ASX 官方股息表 + **T1-F** ASX 元数据；**T3** WBC IR/media 佐证（T1-F 3A.1 terms-gated）|
+| HK-0005.HK-2026-10-27 | 2026-10-27 | **USD 0.10**（HKD 0.783194 / GBP 0.076926） | 2026-11-05 | 2026-11-06 | 2026-12-17 | 3rd interim / quarterly | Directors；无需 AGM | approved（尚未派发） | **T1-F** HKEXnews EF002 + 7 Dec 汇率更新；**T3** HSBC IR 佐证 |
+| HK-0941.HK-2026-08-13 | 2026-08-13 | **RMB 2.51**（HKD 2.9003） | 2026-08-25 | 2026-08-31 | 2026-09-30 | interim / semi_annual | Board；无需 AGM | paid | **T1-F** HKEXnews EF001（+14 Aug updated form）；**T3** 中移动 IR 佐证 |
+| HK-0016.HK-2026-09-10 | 2026-09-10 | **HKD 2.93** | 2026-11-10 | 2026-11-12 | 2026-11-19 | final / semi_annual | **AGM 2026-11-05 批准** | paid | **T1-F** HKEXnews EF001 + 年报 + AGM poll；**T3** SHKP IR |
 
 - 每个事件带 `issuer_event_id`（如 `BHP-ISIN-AU000000BHP4-FY2026-FINAL`、`HSBC-ISIN-GB0005405286-2026-3RD-INTERIM`）；HSBC 标 `listing_role: dual_primary`（0005.HK 与 HSBA.L）；BHP 标注 ASX/NYSE/JSE 不同 ex 日。
 - GT v2 新增/启用的字段：`issuer_event_id`、`listing_role`、`announcement_type`、`announcement_status`、`approval_required/date/body`、`event_status`、`period_type`、`alternate_currency_amounts`、`book_close_period`、`ex_date_rule`、`ex_record_exception`、`ex_date_derived`、`supporting_evidence`。校验器会检查 RIC/市场、日期顺序、AGM/状态一致性、ex/record 偏移是否偏离市场默认（偏离须显式 `ex_record_exception`）。
@@ -54,7 +61,7 @@
 ### 3.5 来源可得性与 T1/T3 分层
 - **AU**：
   * `ASX announcements` legacy endpoint（`/asx/v2/statistics/announcements.do`）可读元数据（日期/标题/idsId）；新 `asx.api.markitdigital.com` API 只返回最近 5 条，不适合发现。
-  * **ASX 官方股息表** `/asx/v2/markets/dividends.do?asxCodes=...` 可读，直接给出 ex/record/pay/type/franking/Further info → 作为 **T1_EXCHANGE** 主证据；ASX 元数据给公告日。
+  * **ASX 官方股息表** `/asx/v2/markets/dividends.do?asxCodes=...` 可读，直接给出 ex/record/pay/type/franking/Further info → 作为 **T1-D（T1_EXCHANGE_DATA）** 主证据（交易所结构化表，不是 filing）；ASX 元数据给公告日。
   * ASX Appendix 3A.1 PDF 被 **terms interstitial** 拦截（"commercial use requires ASX written authority"）——**未自动接受条款**；改用 ASX 股息表 + 发行人 IR/CBA 托管的 3A.1（T3）。这是明确的合规边界。
   * BHP IR 被 Akamai 403/robots 阻断（不绕过）→ 用 SEC 6-K/20-F（T1_SEC）+ ASX 股息表；CBA/WBC IR 页面与 PDF 可读（T3），CBA 的 ASX 列表后端 `yourir.info/api` 被 robots 禁止（未用）。
 - **HK**：
@@ -72,7 +79,12 @@
 ## 4. Runner 与消融
 - **流程**：任务输入 `RIC + announcement_date` → 按市场适配器发现（AU：ASX 元数据 + ASX 股息表 + 发行人 IR；BHP 额外 SEC；HK：HKEXnews 搜索 + EF001/EF002）→ 规则解析/字段抽取 → 与 GT v2 对比（core 3 字段、5 字段 all、v2 生命周期）；不传 GT 字段、无 T2、无 LLM。
 - **结果**：full **6/6** core / 5-field / v2；T1-only **6/6**；T1_EXCHANGE-only **6/6**；T3-only **2/6**（CBA/WBC；BHP IR 阻断、HK 仅实现 T1 路径）。
-- **为什么 T1 能全中**：ASX 官方股息表 + HKEX EF001/EF002 是**结构化 T1 披露**；T3 在 CBA/WBC/HK 上用于交叉核验、公告语境与替代币种。T3-only 覆盖低（2/6）说明"不能只靠发行人 IR"；T1/T3-only 主指标下 T1 是关键，且**不需要 T2** 即可 6/6（样本均为结构化表单/表格，不能外推到自由文本市场）。
+- **为什么能全中 / 各路径的含义**：HK 3 靠 **T1-F**（HKEX EF001/EF002 结构化表单）；BHP 靠 **T1-F**（SEC 6-K/20-F）+ **T1-D**（ASX 表，用于 ex/record/pay；纯 T1-F 也可由 record 经 ASX 规则推导 ex）；**CBA/WBC 纯 T1-F 不可行**（ASX 3A.1 被 terms gate 拦截），只能走 **T1-D + T1-F 元数据** 或 **T1-F 元数据 + T3 发行人 IR**。因此：
+  - 纯 T1-F：**4/6**（BHP+HK3）；
+  - T1-F + T1-D：**6/6**；
+  - T1-F + T3：**6/6**（CBA/WBC 用发行人 IR/发行人托管 3A.1 补足）；
+  - T3-only：**2/6**。
+- **不需要 T2** 即可完成 6/6；但样本均为结构化表单/表格（HKEX EF001/EF002、ASX 股息表、ASX 元数据），不能外推到自由文本/本地语言市场。
 - 逐字段：amount/currency/record/pay/ex/announcement/period/frequency/approval_required/approval_date/event_status/announcement_status 全部 6/6。
 
 ## 5. 诚实定位与仍未验证
@@ -81,7 +93,7 @@
 - **LLM 仍未验证**：429 导致 rules-only；当前结构化任务不需要 LLM，但非结构化/多语言市场需要 LLM 抽取+核实，需配额恢复后补 A/B。
 - **T2 缺位**：本试点无 T2；若未来接 T2（官方/授权行情），需与 T1/T3-only 分开报（加拿大 no-TMX 消融已警示）。
 - **未覆盖**：中文版 HKEX 表格（本次用英文版）、HK 人民币柜台、ADR/ADS 独立 RIC（只作为同 issuer 备注）、BHP 的 LSE/JSE/NYSE listing 独立 GT、非现金/股票股利、AGM 提案金额与最终金额不同的案例、UK 正式 GT、NZ/IE/SG/ZA。
-- **ASX terms gate**：未自动接受 ASX 条款；生产使用 ASX PDF 前需法务/授权确认。FCA NSM 搜索 API 同样受 FAQ 限制。
+- **ASX terms gate**：未自动接受 ASX 条款；生产使用 ASX 3A.1 PDF 前需法务/授权确认（否则 AU 的纯 T1-F 只能覆盖 BHP 等 SEC 申报者，CBA/WBC 需 T1-D 或 T3 口径）。FCA NSM 搜索 API 同样受 FAQ 限制。
 - **Webapp/ops**：本试点是 validation 层，尚未并入 80 行 webapp/ops；GT 文件与 runner 可独立复现。
 
 ## 6. 下一步
@@ -96,9 +108,10 @@
 cd /Users/slxx256/Desktop/QIS/runs/model-local/combined-ca
 # 全量 T1+T3（无 T2、无 LLM）
 python3 tools/run_english_dividends.py
-# 消融
-python3 tools/run_english_dividends.py --tiers T1_EXCHANGE,T1_SEC --out /tmp/en-t1.jsonl --report /tmp/en-t1.md --evidence-out /tmp/en-t1-ev.jsonl
-python3 tools/run_english_dividends.py --tiers T1_EXCHANGE --out /tmp/en-t1ex.jsonl --report /tmp/en-t1ex.md --evidence-out /tmp/en-t1ex-ev.jsonl
+# 消融（T1-F=公告/元数据；T1-D=ASX 结构化股息表；T3=发行人 IR）
+python3 tools/run_english_dividends.py --tiers T1_EXCHANGE,T1_SEC --out /tmp/en-t1f.jsonl --report /tmp/en-t1f.md --evidence-out /tmp/en-t1f-ev.jsonl
+python3 tools/run_english_dividends.py --tiers T1_EXCHANGE,T1_SEC,T1_EXCHANGE_DATA --out /tmp/en-t1fd.jsonl --report /tmp/en-t1fd.md --evidence-out /tmp/en-t1fd-ev.jsonl
+python3 tools/run_english_dividends.py --tiers T1_EXCHANGE,T1_SEC,T3_ISSUER_IR_LEAD --out /tmp/en-t1ft3.jsonl --report /tmp/en-t1ft3.md --evidence-out /tmp/en-t1ft3-ev.jsonl
 python3 tools/run_english_dividends.py --tiers T3_ISSUER_IR_LEAD --out /tmp/en-t3.jsonl --report /tmp/en-t3.md --evidence-out /tmp/en-t3-ev.jsonl
 # GT 引用核验 / GT v2 校验
 python3 tools/verify_english_gt.py

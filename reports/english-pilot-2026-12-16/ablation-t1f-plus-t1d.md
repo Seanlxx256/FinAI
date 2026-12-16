@@ -1,14 +1,14 @@
 # English-market pilot runner (AU + HK) — 2026-12-16
 
-- mode: **t1-only** · rules-only (no LLM, no T2 hint) · events: 6
+- mode: **t1f-plus-t1d** · rules-only (no LLM, no T2 hint) · events: 6
 - **core PASS (amount/record/pay): 6/6** · 5-field all PASS (incl announcement/ex): 6/6 · v2 lifecycle+currency PASS: 6/6
-- allowed tiers: T1_EXCHANGE, T1_SEC; tiers actually used: ['T1_EXCHANGE', 'T1_SEC']
+- allowed tiers: T1_EXCHANGE, T1_SEC, T1_EXCHANGE_DATA; tiers actually used: ['T1_EXCHANGE', 'T1_EXCHANGE_DATA', 'T1_SEC']
 
 | Event | Market | Core | 5-field | v2 | Amount | Ex | Record | Pay | Currency | Approval | Status | Tiers | Missing |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| AU-BHP.AX-2026-08-18-CASH_DIVIDEND | AU | PASS | PASS | PASS | 0.99 USD ✅ | 2026-09-03 ✅ | 2026-09-04 ✅ | 2026-09-23 ✅ | USD ✅ | False ✅ | paid ✅ | T1_EXCHANGE,T1_SEC | - |
-| AU-CBA.AX-2026-08-12-CASH_DIVIDEND | AU | PASS | PASS | PASS | 2.7 AUD ✅ | 2026-08-19 ✅ | 2026-08-20 ✅ | 2026-09-29 ✅ | AUD ✅ | False ✅ | paid ✅ | T1_EXCHANGE | - |
-| AU-WBC.AX-2026-11-02-CASH_DIVIDEND | AU | PASS | PASS | PASS | 0.77 AUD ✅ | 2026-11-05 ✅ | 2026-11-06 ✅ | 2026-12-21 ✅ | AUD ✅ | False ✅ | approved ✅ | T1_EXCHANGE | - |
+| AU-BHP.AX-2026-08-18-CASH_DIVIDEND | AU | PASS | PASS | PASS | 0.99 USD ✅ | 2026-09-03 ✅ | 2026-09-04 ✅ | 2026-09-23 ✅ | USD ✅ | False ✅ | paid ✅ | T1_EXCHANGE,T1_EXCHANGE_DATA,T1_SEC | - |
+| AU-CBA.AX-2026-08-12-CASH_DIVIDEND | AU | PASS | PASS | PASS | 2.7 AUD ✅ | 2026-08-19 ✅ | 2026-08-20 ✅ | 2026-09-29 ✅ | AUD ✅ | False ✅ | paid ✅ | T1_EXCHANGE,T1_EXCHANGE_DATA | - |
+| AU-WBC.AX-2026-11-02-CASH_DIVIDEND | AU | PASS | PASS | PASS | 0.77 AUD ✅ | 2026-11-05 ✅ | 2026-11-06 ✅ | 2026-12-21 ✅ | AUD ✅ | False ✅ | approved ✅ | T1_EXCHANGE,T1_EXCHANGE_DATA | - |
 | HK-0005.HK-2026-10-27-CASH_DIVIDEND | HK | PASS | PASS | PASS | 0.1 USD ✅ | 2026-11-05 ✅ | 2026-11-06 ✅ | 2026-12-17 ✅ | USD ✅ | False ✅ | approved ✅ | T1_EXCHANGE | - |
 | HK-0941.HK-2026-08-13-CASH_DIVIDEND | HK | PASS | PASS | PASS | 2.51 CNY ✅ | 2026-08-25 ✅ | 2026-08-31 ✅ | 2026-09-30 ✅ | CNY ✅ | False ✅ | paid ✅ | T1_EXCHANGE | - |
 | HK-0016.HK-2026-09-10-CASH_DIVIDEND | HK | PASS | PASS | PASS | 2.93 HKD ✅ | 2026-11-10 ✅ | 2026-11-12 ✅ | 2026-11-19 ✅ | HKD ✅ | True/2026-11-05 ✅ | paid ✅ | T1_EXCHANGE | - |
@@ -35,7 +35,7 @@
 ### AU-BHP.AX-2026-08-18-CASH_DIVIDEND (BHP.AX, anchor 2026-08-18)
 - **T1_EXCHANGE** · ASX announcement metadata (Dividend/Distribution - BHP) · https://www.asx.com.au/asx/v2/statistics/announcements.do?by=asxCode&asxCode=BHP&timeframe=Y&year=2026
   > 2026-08-18 Dividend/Distribution - BHP
-- **T1_EXCHANGE** · ASX official dividends table (T1_EXCHANGE) · https://www.asx.com.au/asx/v2/markets/dividends.do?asxCodes=bhp&by=asxCodes&view=all/1000
+- **T1_EXCHANGE_DATA** · ASX official dividends table (T1_EXCHANGE_DATA / T1-D) · https://www.asx.com.au/asx/v2/markets/dividends.do?asxCodes=bhp&by=asxCodes&view=all/1000
   > BHP BHP GROUP LIMITED 99c 03/09/2026 04/09/2026 23/09/2026 100% Final USD 0.99, 0.99 FRANK null
 - **T1_SEC** · SEC 6-K dividend disclosure · https://www.sec.gov/Archives/edgar/data/811809/000119312526355840/d54971d6k.htm
   > Subsequent to year-end, on 18 August 2026, BHP Group Limited determined a final dividend of 99 US cents per share (US$5,029 million), which will be paid on 23 September 2026 (30 June 2025: final dividend of 60 US cents per share - US$3,045 million; 30 June 202
@@ -48,7 +48,7 @@
 ### AU-CBA.AX-2026-08-12-CASH_DIVIDEND (CBA.AX, anchor 2026-08-12)
 - **T1_EXCHANGE** · ASX announcement metadata (Dividend/Distribution - CBA) · https://www.asx.com.au/asx/v2/statistics/announcements.do?by=asxCode&asxCode=CBA&timeframe=Y&year=2026
   > 2026-08-12 Dividend/Distribution - CBA
-- **T1_EXCHANGE** · ASX official dividends table (T1_EXCHANGE) · https://www.asx.com.au/asx/v2/markets/dividends.do?asxCodes=cba&by=asxCodes&view=all/1000
+- **T1_EXCHANGE_DATA** · ASX official dividends table (T1_EXCHANGE_DATA / T1-D) · https://www.asx.com.au/asx/v2/markets/dividends.do?asxCodes=cba&by=asxCodes&view=all/1000
   > CBA * COMMONWEALTH BANK. 270c 19/08/2026 20/08/2026 29/09/2026 100% Final AUD 2.7 FRANKED, 30% null
 - note: ASX metadata: 2026-08-12 Dividend/Distribution - CBA
 - note: ASX dividends table: 2026-08-19 ex / 2026-08-20 record / 2026-09-29 pay / AUD 2.7
@@ -56,7 +56,7 @@
 ### AU-WBC.AX-2026-11-02-CASH_DIVIDEND (WBC.AX, anchor 2026-11-02)
 - **T1_EXCHANGE** · ASX announcement metadata (Dividend/Distribution - WBC) · https://www.asx.com.au/asx/v2/statistics/announcements.do?by=asxCode&asxCode=WBC&timeframe=Y&year=2026
   > 2026-11-02 Dividend/Distribution - WBC
-- **T1_EXCHANGE** · ASX official dividends table (T1_EXCHANGE) · https://www.asx.com.au/asx/v2/markets/dividends.do?asxCodes=wbc&by=asxCodes&view=all/1000
+- **T1_EXCHANGE_DATA** · ASX official dividends table (T1_EXCHANGE_DATA / T1-D) · https://www.asx.com.au/asx/v2/markets/dividends.do?asxCodes=wbc&by=asxCodes&view=all/1000
   > WBC * WESTPAC BANKING CORP 77c 05/11/2026 06/11/2026 21/12/2026 100% Final AUD 0.77 FRANKED, 30 null
 - note: ASX metadata: 2026-11-02 Dividend/Distribution - WBC
 - note: ASX dividends table: 2026-11-05 ex / 2026-11-06 record / 2026-12-21 pay / AUD 0.77

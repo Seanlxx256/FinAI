@@ -186,3 +186,12 @@ class MarketAdapter:
 - 日本 record date/AGM 说明（F-1 摘录）：[SEC F-1](https://content-archive.fast-edgar.com/20260212/A822QQ2CZZ2ROZZZ27922ZYMA8N9YZ22Z282/index.html#50)
 - 德国 AGM technical record date 示例：[Hamborner REIT AGM PDF](https://www.hauptversammlung.de/fileadmin/public/user_upload/HAMBORNER_TO26.pdf)
 - 新加坡 T+2 ex/record 说明（二级，待官方复核）：[Syfe](https://www.syfe.com/magazine/ex-dividend-and-record-dates-singapore/)
+
+## 9. 全市场 T1–T3 可达性补充研究（2026-12-16，EU-13 + APAC-7 + UK）
+> 完整规划与逐市场路径见 `docs/t1-t3-market-feasibility.md` 与 `data/markets/t1-t3-playbook.csv`。要点：
+1. **T1 必须拆成 T1-F（filing）与 T1-D（exchange structured data）**：ASX 官方股息表、Borsa Italiana 股息表、NZX dividends table、TWSE OpenAPI 是 T1-D（行为近似答案表）；不能与 T1-F 混报。T2 仍仅 CA TMX 验证。
+2. **新发现的可行 T1-F/T1-D**：IE Euronext Dublin OAM API（免费、无 key、已见股息公告）；FR AMF OAM API（无 key、含 PDF/ISIN/LEI）；IT Borsa per-ISIN 股息表（T1-D，Div. Cda/Div. Ass.）+ 1info；TW TWSE OpenAPI（T1-D/T1-F-lite；MOPS 仍 blocked；pay date 需 material/IR）；KR OpenDART 免费 key；NZ NZX dividends table（T1-D）。
+3. **纠正**：TW 不是全阻断（TWSE OpenAPI 免费可用）；IE 有现成 T1-F API；GB 是 TLS 问题不是 robots；FCA NSM artefacts 可读但搜索 API 受限（UI/CSV only）；AT/SE/DK/FI/SG/ZA/JP 的公开 T1-F 发现被阻断/付费/robots 禁止 → T3-first 或采购授权（TDnet API/J-Quants Pro/SGXNet/JSE CA）。
+4. **T3 阻断**：TTE、ALV、ASML、BNP、NESN、IBE、ERIC-B、ORSTED、NOKIA、DNB、AIB、OCBC、FSR、TSMC 等发行人的 IR 被 Cloudflare/Akamai/robots 拦截；BE/AT/IT/PT/NO（部分）/HK/JP/NZ 种子 IR 较可读。
+5. **建议英文市场优先**：IE（T1-F OAM）→ GB（NSM/LSE+T3）→ AU（T1-D+T3，或申请 ASX 授权）→ NZ（T1-D+T3）→ SG/ZA（T3-first 或授权）；之后 FR（T1-F API）与 IT（T1-D+T3）作为欧洲模板，TW（T1-D OpenAPI）、KR（OpenDART key）、JP（T3/付费 TDnet）。
+6. **主指标口径建议**：同时报 `T1-F-only`、`T1-F+T3`、`T1-F+T1-D`、`T3-only`，T2 默认关闭；对 T1-F blocked 市场明确标 T3-first，不把 T3 冒充 T1。

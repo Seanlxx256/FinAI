@@ -95,6 +95,8 @@ class EnglishGTTests(unittest.TestCase):
         self.assertFalse(self.by["0005.HK"]["ex_record_exception"])
         self.assertEqual(self.by["BHP.AX"]["ex_date"], "2026-09-03")
         self.assertEqual(self.by["BHP.AX"]["currency"], "USD")
+        self.assertEqual(self.by["CBA.AX"]["source_tier"], "T1_EXCHANGE_DATA")  # exchange table, not filing
+        self.assertEqual(self.by["BHP.AX"]["source_tier"], "T1_SEC")
         self.assertEqual(self.by["CBA.AX"]["currency"], "AUD")
         self.assertEqual(self.by["WBC.AX"]["event_status"], "approved")
 
@@ -116,16 +118,19 @@ class EnglishGTTests(unittest.TestCase):
         base = ROOT / "reports/english-pilot-2026-12-16"
         full = json.loads((ROOT / "reports/english-pilot-runner-results-summary.json").read_text())
         self.assertEqual((full["n"], full["core_pass"], full["all_pass"], full["v2_pass"]), (6, 6, 6, 6))
-        t1 = json.loads((base / "ablation-t1-only-summary.json").read_text())
-        self.assertEqual((t1["core_pass"], t1["all_pass"], t1["v2_pass"]), (6, 6, 6))
-        t1ex = json.loads((base / "ablation-t1-exchange-only-summary.json").read_text())
-        self.assertEqual((t1ex["core_pass"], t1ex["all_pass"], t1ex["v2_pass"]), (6, 6, 6))
+        t1d = json.loads((base / "ablation-t1f-plus-t1d-summary.json").read_text())
+        self.assertEqual((t1d["core_pass"], t1d["all_pass"], t1d["v2_pass"]), (6, 6, 6))
+        t1f = json.loads((base / "ablation-t1f-only-summary.json").read_text())
+        self.assertEqual((t1f["core_pass"], t1f["all_pass"], t1f["v2_pass"]), (4, 4, 4))  # CBA/WBC need T1-D or T3
+        t1f_t3 = json.loads((base / "ablation-t1f-plus-t3-summary.json").read_text())
+        self.assertEqual((t1f_t3["core_pass"], t1f_t3["all_pass"], t1f_t3["v2_pass"]), (6, 6, 6))
         t3 = json.loads((base / "ablation-t3-only-summary.json").read_text())
         self.assertEqual((t3["core_pass"], t3["all_pass"], t3["v2_pass"]), (2, 2, 2))
         self.assertTrue(all("T3_ISSUER_IR_LEAD" in e["tiers_used"] for e in t3["events"] if e["core_pass"]))
 
     def test_source_health_corrections(self):
         h = json.loads((ROOT / "data/markets/english-pilot-source-health.json").read_text())
+        self.assertIn("T1-D", h["tier_taxonomy"])
         self.assertIn("GB", h["robots_blocked_markets_correction"])
         self.assertIn("TLS", h["robots_blocked_markets_correction"]["GB"])
         notes = " ".join(c.get("note", "") for c in h["checks"])
