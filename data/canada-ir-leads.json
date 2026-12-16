@@ -3,5 +3,36 @@
     "url": "https://www.rbc.com/investor-relations/share-information.html",
     "source": "web_search lead (official RBC Share Information page; Dec 3, 2026 dividend declaration text)",
     "note": "Official RBC IR page; contains Dec 3, 2026 dividend declaration ($1.89, record Jan 26 2027, payable Feb 24 2027); robots allowed"
+  },
+  "BN": {
+    "url": "https://bn.brookfield.com/share-information/bn/distributions",
+    "source": "web_search lead (official Brookfield BN distributions page)",
+    "note": "Official BN declared distributions table; declared in USD",
+    "extract": {
+      "kind": "regex",
+      "currency": "USD",
+      "pattern": "(?P<declaration>[A-Z][a-z]{2} \\d{1,2}, 20\\d\\d)\\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\\s*-\\s*(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\\s+20\\d\\d\\s+(?P<record>[A-Z][a-z]{2} \\d{1,2}, 20\\d\\d)\\s+(?P<payment>[A-Z][a-z]{2} \\d{1,2}, 20\\d\\d)\\s+\\$\\s*(?P<amount>[\\d.]+)\\s*USD"
+    }
+  },
+  "GWO": {
+    "url": "https://www.greatwestlifeco.com/investor-relations/share-information/common-share-information.html",
+    "source": "web_search lead (official Great-West Lifeco common share information page)",
+    "note": "Official GWO dividend history table (2026 row)",
+    "extract": {
+      "kind": "regex",
+      "year": "2026",
+      "currency": "CAD",
+      "pattern": "2026\\s+Declared date\\s+Record date\\s+Payment date\\s+Quarterly dividend \\(\\$\\)\\s+(?P<declaration>[A-Z][a-z]{2} \\d{1,2})\\s+(?P<record>[A-Z][a-z]{2} \\d{1,2})\\s+(?P<payment>[A-Z][a-z]{2} \\d{1,2})\\s+(?P<amount>[\\d.]+)"
+    }
+  },
+  "TOU": {
+    "url": "https://www.tourmalineoil.com/investors",
+    "source": "web_search lead (official Tourmaline Oil investors page, Base Dividend block)",
+    "note": "Official TOU base dividend label block (C$ per common share)",
+    "extract": {
+      "kind": "regex",
+      "currency": "CAD",
+      "pattern": "(?P<declaration>[A-Z][a-z]+ \\d{1,2}, 20\\d\\d)\\s+Declaration date\\s+(?P<record>[A-Z][a-z]+ \\d{1,2}, 20\\d\\d)\\s+Record date\\s+(?P<payment>[A-Z][a-z]+ \\d{1,2}, 20\\d\\d)\\s+Payment date\\s+\\$\\s*(?P<amount>[\\d.]+)\\s+Amount \\(C\\$ per common share\\)"
+    }
   }
 }

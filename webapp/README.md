@@ -183,3 +183,8 @@ format, not a layout format. The email action now solves layout on every client:
 - `/tmp/full40_auto` is ephemeral and was cleaned after the 7h run; `bash tools/push_webapp.sh` then failed with `no dividend run with results.json found`.
 - `webapp/build_data.py` and `tools/refresh_webapp.py` now fall back to `reports/run-snapshot-2026-12-16/` (`dividend-webapp-rows.json` + `dividend-summary.json`, archived from the committed 80-row bundle): rebuild gives **identical 40 dividend rows / summary**; pointer records the snapshot path; freshness check accepts it.
 - `/tmp` live runs still take priority when present; ops reads snapshot `dividend-results.json` when the live dir is gone.
+
+
+### 扩展示例（2026-12-16 11:15）
+- 加拿大验证集已从 20 家扩展到 40 家（新增 18 verified GT + 2 blocked）；详见 `reports/canada-expanded-validation-2026-12-16.md`。Webapp 仍展示原 20 家 pilot（80 行/67 通过），扩展验证结果单列在 `reports/`，未混入 overall。
+- 币种复核：新增 18 家中 11 家以 USD 宣告；原 19 家中 WCN 亦为 USD（已修正 GT）；webapp 当前未展示 currency 列，后续可将 currency/frequency 纳入 schema。

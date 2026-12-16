@@ -9,7 +9,7 @@
 |---|---|---|
 | US 股息（40 题） | **36/40** | 4 失败均为数据源 WAF/不可达：DOV-2026-11-06、LOW-2026-08-28、MAR-2026-11-05、MCD-2026-09-17（不绕过）；基线 `/tmp/full40_auto`，已入快照 |
 | US 非股息 PIT（20 题） | **family 20/20 · PIT 18/18 · full 12/20** | 任务输入仅 ticker+公告日；2 题 `pit_na`（AVGO–VMware、MSFT–Activision 仅 completion）；AMZN/AZO cash 为 late-disclosed；EW 纳入（公告日 2026-05-06 10-Q）；NVDA alias；组合 provenance 见 manifest |
-| 加拿大现金股息（20 家） | **GT 19/20 · runner 19/19** | 仅 ATD blocked（无 SEC CIK、官网 robots 401/403、SEDAR+ 不可达；TMX 仅 amount/ex/pay）；RY 由官方 RBC IR 页补证 |
+| 加拿大现金股息（20 家；扩展验证 40 家见下） | **GT 19/20 · runner 19/19**；扩展后 **37/40 GT verified、37/37 runner** | 仅 ATD blocked（无 SEC CIK、官网 robots 401/403、SEDAR+ 不可达；TMX 仅 amount/ex/pay）；RY 由官方 RBC IR 页补证 |
 | 证据/成本 | 242 calls · 453,966 tokens · **$0.7284**（$0.0091/case） | 股息 $0.42；PIT $0.2723；加拿大 $0.0361 |
 | 每日 watcher | 增量/幂等/摘要 PASS | BMY+CRWD 两日演示 + 同 rerun events=0（skipped_sec=9, skipped_q4=20）；cron 示例 `docs/daily-watch-runbook.md` |
 | IR registry | 46/46 last_verified；review 10→8 | WFC→newsroom.wf.com、USB→ir.usbank.com（官方 lead + robots/内容/Q4 校验）；8 家 robots/WAF 阻断如实 blocked |
@@ -38,6 +38,15 @@
 - **LLM provider 429**：04:35 起至 07:50（最后一轮）探测 mini/sol 均 429（详见 `reports/llm-429-incident-2026-12-16.md`）；PIT 20 题采用 **可审计组合**（R11 全量 19 题 + R12 EW 规则单题 + NVDA alias 重评，`reports/non-dividend-pit-composed-manifest.json`）；股息 36/40 为 R0 基线未重跑。配额恢复后应运行：`python3 tools/run_ca_pit.py --forward-days 60 --out reports/non-dividend-pit-results.jsonl`，再 `python3 tools/refresh_webapp.py`、`python3 tools/final_regression.py`。
 - ATD blocked；8 家 IR robots/WAF blocked；EW 以外的 11/20 公告日来自手工 overlay；无未调参 holdout；PIT IR/Q4 仅 Q4 平台（另有官方 lead）。
 - 加拿大 TMX `exDividendDate` 等于 record date（非交易所 ex-date）；GT `ex_date` 记 TMX 值并标注。
+
+
+## 扩展验证（2026-12-16 11:15，20→40 家，新样本）
+- 新增 20 家 TSX 股息公司：**GT 18 verified / 2 blocked**（IFC robots 405；L 无可抓取当前股息证据）；合计加拿大 **37 GT verified / 3 blocked**。
+- 发现并修正：**11/18 新增公司以 USD 宣告**；原 GT 中 **WCN 也应为 USD**（原误标 CAD）；RCI.B 公告日=2026-10-22（非季末 9/30）；CCO 为年度股息；BN/GWO/TOU 需官方 IR 表/标签页 lead。
+- Runner（LLM 429 → 规则模式）：原 19 家 **19/19**、新增 18 家 **18/18**（core+all），公告日全对；LLM 纠正数 0。
+- 消融：**关闭 TMX amount/pay hint → 25/37（67.6%）**（原 12/19、新 13/18；错误均为 amount 选错）；**盲公告日（仅 TMX pay 推导窗口）→ 37/37**；说明高成功率高度依赖 TMX 提示，公告日可由公开 TMX 数据推导。
+- 诚实定位：**新样本开发验证，不是未调参 holdout**（首轮 13 verified/6 blocked/1 partial 后做了通用修复）；未验证：无 TMX 的 ticker-only、SEDAR+ 中小公司、special/DRIP/非 CAD 拆股并购、下季度前瞻 holdout。
+- 产物：`data/canada-expanded-gt.json`、`data/canada-expanded-evidence.jsonl`、`reports/canada-expanded-validation-2026-12-16.md`、`reports/canada-expanded-2026-12-16/`（runner 结果+6 组消融+summary）。
 
 ## 事后修复（2026-12-16 10:25）
 - `/tmp/full40_auto` 在任务后被系统清理，`bash tools/push_webapp.sh` 首次执行报 `no dividend run with results.json found`。

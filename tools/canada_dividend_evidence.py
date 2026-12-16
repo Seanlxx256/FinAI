@@ -25,13 +25,21 @@ from d2d.sources.q4 import dividend_fields, strip_html  # noqa: E402
 
 TICKERS = "RY TD ENB CNR CP BCE T SU CNQ BMO BNS CM MFC TRP CVE PPL FTS EMA WCN ATD".split()
 # TSX tickers whose US SEC ticker differs: CNR (TSX) = CNI (US); T (Telus) = TU (US, not AT&T T).
-SEC_TICKER_OVERRIDE = {"CNR": "CNI", "T": "TU", "PPL": "PBA"}
+SEC_TICKER_OVERRIDE = {"CNR": "CNI", "T": "TU", "PPL": "PBA", "ABX": "B", "CCO": "CCJ", "RCI.B": "RCI", "GIB.A": "GIB"}
 MONTHS = {m[:3].lower(): i for i, m in enumerate(
     "January February March April May June July August September October November December".split(), 1)}
 MONTH_RX = (r"(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?"
             r"|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?")
 DATE_RX = re.compile(rf"({MONTH_RX})\s+(\d{{1,2}}),?\s+(20\d\d)", re.I)
-PAY_RX = re.compile(r"(?:payable|paid|payment|will\s+be\s+paid|to\s+be\s+paid|pay\s+date)\b[^.;]{0,90}?(" + MONTH_RX + r"\s+\d{1,2},?\s+20\d\d)", re.I)
+PAY_RX = re.compile(
+    r"(?:payable(?:\s+on)?|"
+    r"paid\s+(?:on|or\s+about|on\s+or\s+about|on\s+or\s+after|by)|"
+    r"will\s+be\s+paid\s+(?:on|or\s+about|on\s+or\s+about|on\s+or\s+after|by)|"
+    r"to\s+be\s+paid\s+(?:on|or\s+about|on\s+or\s+about|on\s+or\s+after|by)|"
+    r"payment\s+date|pay\s+date|"
+    r"distributed\s+(?:on|or\s+about|on\s+or\s+about)|distribution\s+date)"
+    r"\b[^.;]{0,90}?(" + MONTH_RX + r"\s+\d{1,2},?\s+20\d\d)", re.I)
+CENTS_RX = re.compile(r"(\d+(?:\.\d+)?)\s*(?:cents?|¢)\s+per\s+(?:common\s+|ordinary\s+)?share", re.I)
 REC_RX = re.compile(r"(?:shareholders|holders)\s+of\s+record\b[^.;]{0,80}?(" + MONTH_RX + r"\s+\d{1,2},?\s+20\d\d)|\brecord\s+date\b[^.;]{0,80}?(" + MONTH_RX + r"\s+\d{1,2},?\s+20\d\d)", re.I)
 AMT_RX = re.compile(
     r"\$\s?(\d+(?:\.\d+)?)\s*\)?\s*(?:per\s+(?:(?:fully\s+paid|paid-up|common|ordinary|class\s+[a-z])\s+)*share|"
@@ -69,6 +77,42 @@ def iso_date(s: str | None) -> dt.date | None:
         return None
 
 
+def infer_currency(text: str, sentence: str = "") -> str | None:
+    """Infer declared dividend currency from explicit markers near the amount/sentence.
+
+    Returns "USD"/"CAD", or None when the document does not state it (caller may default to CAD).
+    """
+    sent = sentence or ""
+    head = (text or "")[:12000]
+    if re.search(r"US\$|USD|U\.S\.\s*dollars?|U\.S\.\s*per\b|United States dollars", sent, re.I):
+        return "USD"
+    if re.search(r"C\$|CAD|Canadian\s+dollars?", sent, re.I):
+        return "CAD"
+    # Press releases often state the convention once (e.g. "All amounts expressed in U.S. dollars")
+    if re.search(r"U\.?S\.?\s*dollars|United States dollars|US\$|USD", head, re.I) and not re.search(r"Canadian\s+dollars|C\$|CAD", head, re.I):
+        return "USD"
+    if re.search(r"Canadian\s+dollars|C\$|CAD", head, re.I) and not re.search(r"U\.?S\.?\s*dollars|United States dollars|US\$|USD", head, re.I):
+        return "CAD"
+    # Full-document fallback for financial statements ("In thousands of U.S. dollars", "millions of Canadian dollars")
+    if re.search(r"(?:in|amounts in)[^.]{0,40}U\.?S\.?\s*dollars|United States dollars", text or "", re.I) and not re.search(r"Canadian\s+dollars", text or "", re.I):
+        return "USD"
+    if re.search(r"Canadian\s+dollars", text or "", re.I) and not re.search(r"U\.?S\.?\s*dollars|United States dollars", text or "", re.I):
+        return "CAD"
+    return None
+
+
+def declared_date_in_sentence(sentence: str) -> str | None:
+    """Explicit declaration date inside a dividend sentence ('declared ... on October 22, 2026')."""
+    # Only an explicit "declared ... on <date>" (or "as of"), and never the payable/record
+    # date later in the same sentence (BCE/CVE: "declared ... payable on January 15, 2027").
+    m = re.search(
+        r"(?:declared?|declaration|announced)\b"
+        r"(?:(?!payable|paid|record|to\s+shareholders|to\s+holders|distributed).){0,120}?"
+        r"\b(?:on|as\s+of)\s+(" + MONTH_RX + r"\s+\d{1,2},?\s+20\d\d)",
+        sentence or "", re.I)
+    return dates_iso(m.group(1)) if m else None
+
+
 def parse_dividend(text: str, tmx: dict) -> dict | None:
     """Find the common-share dividend sentence matching the TMX current amount."""
     txt = norm_text(text)
@@ -90,6 +134,13 @@ def parse_dividend(text: str, tmx: dict) -> dict | None:
             amount_hits.append((m.group(1), m.start(), m.end()))
             seen_amt.add(m.start())
     candidates = []
+    # "87 cents per share" wording (Imperial Oil etc.) -> $0.87
+    for m in CENTS_RX.finditer(txt):
+        try:
+            cents_amt = float(m.group(1)) / 100.0
+        except ValueError:
+            continue
+        amount_hits.append((f"{cents_amt:.4f}", m.start(), m.end()))
     for raw_amt, m_start, m_end in amount_hits:
         try:
             amt = float(raw_amt)
@@ -243,6 +294,14 @@ def q4_hits(host: str, year: int, tmx: dict) -> list[dict]:
 
 
 IR_LEADS = ROOT / "data/canada-ir-leads.json"
+CURRENCY_NOTES_PATH = ROOT / "data/canada-currency-evidence.json"
+
+
+def _currency_notes() -> dict:
+    try:
+        return json.loads(CURRENCY_NOTES_PATH.read_text())
+    except (OSError, ValueError):
+        return {}
 
 
 def _lead_announcement(txt: str, p: dict, pay: str | None, record: str | None) -> str | None:
@@ -280,11 +339,46 @@ def _lead_announcement(txt: str, p: dict, pay: str | None, record: str | None) -
     return max(cands) if cands else None
 
 
+def _lead_regex_extract(txt: str, lead: dict) -> dict | None:
+    """Structured official IR pages (tables / label blocks) via a lead-scoped regex.
+
+    The regex only extracts values from the fetched official page; it does not invent values.
+    Named groups: declaration, record, payment, amount (dates may omit year -> spec['year']).
+    """
+    spec = lead.get("extract") or {}
+    if spec.get("kind") != "regex":
+        return None
+    m = re.search(spec.get("pattern", ""), txt, re.I | re.S)
+    if not m:
+        return None
+    g = {k: (v or "").strip() for k, v in m.groupdict().items()}
+    year = str(spec.get("year") or "")
+
+    def full_date(v: str) -> str | None:
+        if not v:
+            return None
+        val = v if re.search(r"20\d\d", v) else f"{v}, {year}" if year else v
+        return dates_iso(val)
+
+    try:
+        amt = float(g.get("amount", "").replace(",", ""))
+    except ValueError:
+        return None
+    if spec.get("amount_in_cents"):
+        amt = round(amt / 100.0, 4)
+    ann, rec, pay = full_date(g.get("declaration", "")), full_date(g.get("record", "")), full_date(g.get("payment", ""))
+    if not (ann and rec and pay):
+        return None
+    return {"amount": amt, "record": rec, "pay": pay, "announcement": ann,
+            "sentence": re.sub(r"\s+", " ", m.group(0))[:500],
+            "currency": spec.get("currency")}
+
+
 def ir_lead_evidence(ticker: str, tmx: dict) -> dict | None:
     """Fetch an official issuer IR page from data/canada-ir-leads.json (robots-respecting).
 
     Search results are only navigation leads; this function verifies the official page
-    content and extracts the dividend declaration sentence (T3 issuer evidence).
+    content and extracts the dividend declaration (sentence parser or lead-scoped regex).
     """
     if not IR_LEADS.exists():
         return None
@@ -305,6 +399,16 @@ def ir_lead_evidence(ticker: str, tmx: dict) -> dict | None:
     if not doc.ok or not (doc.text or "").strip():
         return None
     txt = norm_text(doc.text)
+    structured = _lead_regex_extract(txt, lead)
+    if structured:
+        return {"source": "T3_issuer_lead", "url": url, "filed": structured["announcement"], "form": "IR-PAGE",
+                "headline": lead.get("note", "official issuer IR page"),
+                "amount": structured["amount"], "record": structured["record"], "pay": structured["pay"],
+                "announcement": structured["announcement"], "sentence": structured["sentence"],
+                "currency": structured.get("currency") or lead.get("currency"),
+                "doc_text": txt[:200000], "lead_source": lead.get("source", ""),
+                "fields": {"amount_per_share": structured["amount"], "record_date": structured["record"],
+                           "payment_date": structured["pay"], "announcement_date": structured["announcement"]}}
     p = parse_dividend(txt, tmx)
     if not p or not (p.get("pay") and p.get("record")):
         return None
@@ -315,7 +419,10 @@ def ir_lead_evidence(ticker: str, tmx: dict) -> dict | None:
             "headline": lead.get("note", "official issuer IR page"),
             "amount": p["amount"], "record": p["record"], "pay": p["pay"],
             "announcement": ann, "sentence": p["sentence"],
-            "doc_text": txt[:200000], "lead_source": lead.get("source", "")}
+            "currency": infer_currency(txt, p.get("sentence", "")) or lead.get("currency"),
+            "doc_text": txt[:200000], "lead_source": lead.get("source", ""),
+            "fields": {"amount_per_share": p["amount"], "record_date": p["record"],
+                       "payment_date": p["pay"], "announcement_date": ann}}
 
 def main() -> None:
     ap = argparse.ArgumentParser()
@@ -345,6 +452,7 @@ def main() -> None:
                 row["evidence"].append({"source": "T3_issuer_q4", "url": h["url"], "filed": h["published"],
                                         "headline": h["headline"], "amount": p["amount"], "record": p["record"],
                                         "pay": p["pay"], "announcement": h["published"],
+                                        "currency": infer_currency(p.get("sentence", ""), p.get("sentence", "")),
                                         "sentence": p["sentence"]})
         # T1 SEC filings
         if cik:
@@ -356,10 +464,20 @@ def main() -> None:
                     p = parse_dividend(doc["text"], tmx)
                     if not p:
                         continue
-                    ann = dateline(doc["text"], cand["filed"]) or cand["filed"]
+                    ann = dateline(doc["text"], cand["filed"])
+                    _filed = iso_date(cand["filed"])
+                    _decl = declared_date_in_sentence(p.get("sentence", ""))
+                    # A periodic report's dateline may be the quarter-end (Rogers: 2026-09-30) while the
+                    # dividend sentence states the actual declaration date (October 22, 2026); prefer it
+                    # when the dateline is far from the filing date.
+                    if _decl and _filed and (not ann or abs((iso_date(ann) - _filed).days) > 7):
+                        ann = _decl
+                    ann = ann or cand["filed"]
                     row["evidence"].append({"source": "T1_sec", "url": doc["url"], "filed": cand["filed"],
                                             "form": cand["form"], "amount": p["amount"], "record": p["record"],
-                                            "pay": p["pay"], "announcement": ann, "sentence": p["sentence"]})
+                                            "pay": p["pay"], "announcement": ann,
+                                            "currency": infer_currency(doc["text"], p.get("sentence", "")),
+                                            "sentence": p["sentence"]})
                     if p.get("record") and p.get("pay"):
                         complete = True
                         break
@@ -368,7 +486,7 @@ def main() -> None:
         # T3 official issuer IR page lead (search/lead verified by robots+content)
         lead_ev = ir_lead_evidence(t, tmx)
         if lead_ev:
-            row["evidence"].append({k: lead_ev[k] for k in ("source", "url", "filed", "headline", "amount", "record", "pay", "announcement", "sentence")})
+            row["evidence"].append({k: lead_ev[k] for k in ("source", "url", "filed", "headline", "amount", "record", "pay", "announcement", "sentence", "currency") if lead_ev.get(k) is not None})
         # choose best evidence: prefer an entry with amount+record+pay matching TMX
         tmx_amt = row["tmx"]["amount"]
         tmx_pay = row["tmx"]["pay_date"]
@@ -383,11 +501,22 @@ def main() -> None:
             a, r, p = e["announcement"], e["record"], e["pay"]
             da, dr, dp = iso_date(a), iso_date(r), iso_date(p)
             sanity = bool(da and dr and dp and da <= dr < dp)
-            row["gt_draft"] = {"ticker": t, "currency": "CAD", "amount_per_share": e["amount"],
+            cur = e.get("currency") or infer_currency(e.get("sentence", ""), e.get("sentence", ""))
+            cur_note = None
+            if not cur:
+                note = _currency_notes().get(t) or {}
+                cur = note.get("currency")
+                cur_note = note or None
+            if not cur:
+                cur = "CAD"
+            row["gt_draft"] = {"ticker": t, "currency": cur, "amount_per_share": e["amount"],
                                "announcement_date": a, "record_date": r, "payment_date": p,
                                "ex_date": row["tmx"]["ex_date"] or e.get("ex") or ""}
             row["status"] = "verified" if sanity else "needs_review"
             row["primary"] = {"source": e["source"], "url": e["url"], "sentence": e["sentence"]}
+            if cur_note:
+                row["gt_draft"]["currency_evidence_url"] = cur_note.get("evidence_url", "")
+                row["gt_draft"]["currency_quote"] = cur_note.get("quote", "")
             if not sanity:
                 row["notes"].append("date order failed")
         elif row["evidence"]:

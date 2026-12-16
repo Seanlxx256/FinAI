@@ -28,7 +28,8 @@ import tools.run_other_ca as base  # noqa: E402
 import tools.run_ca_agent as R  # noqa: E402
 from tools.canada_ir_probe import tmx_quote  # noqa: E402
 from tools.canada_dividend_evidence import (  # noqa: E402
-    SEC_TICKER_OVERRIDE, dateline, ir_lead_evidence, parse_dividend, q4_hits, sec_candidates, sec_docs,
+    SEC_TICKER_OVERRIDE, _currency_notes, dateline, declared_date_in_sentence, infer_currency, ir_lead_evidence,
+    parse_dividend, q4_hits, sec_candidates, sec_docs,
 )
 from d2d.ai import task_profiles  # noqa: E402
 from d2d.sources.q4 import strip_html  # noqa: E402
@@ -55,12 +56,14 @@ def _same(a, b):
         return False
 
 
-def discover(ticker: str, anchor: str, cmap: dict, sites: dict, days_back: int = 14, days_forward: int = 60):
+def discover(ticker: str, anchor: str, cmap: dict, sites: dict, days_back: int = 14, days_forward: int = 60,
+             use_tmx_hint: bool = True):
     """Discover evidence docs/fields in the point-in-time window around the anchor."""
     start = (dt.date.fromisoformat(anchor) - dt.timedelta(days=days_back)).isoformat()
     end = (dt.date.fromisoformat(anchor) + dt.timedelta(days=days_forward)).isoformat()
     tmx = tmx_quote(ticker) or {}
-    tmx_hint = {"dividendAmount": tmx.get("dividendAmount"), "dividendPayDate": tmx.get("dividendPayDate")}
+    tmx_hint = ({"dividendAmount": tmx.get("dividendAmount"), "dividendPayDate": tmx.get("dividendPayDate")}
+                if use_tmx_hint else {})
     evidence, docs, notes, requests = [], [], [], 0
     # T1 SEC
     cik = cmap.get(SEC_TICKER_OVERRIDE.get(ticker, ticker))
@@ -118,11 +121,12 @@ def discover(ticker: str, anchor: str, cmap: dict, sites: dict, days_back: int =
         if lead:
             evidence.append({"source": "T3_issuer_lead", "url": lead["url"], "form": "IR-PAGE",
                              "filed": lead["announcement"], "quote": lead.get("sentence", "")[:500],
-                             "announcement": lead["announcement"]})
+                             "announcement": lead["announcement"], "currency": lead.get("currency"),
+                             "fields": lead.get("fields")})
             docs.append({"form": "IR-PAGE", "filed": lead["announcement"], "url": lead["url"],
                          "text": lead.get("doc_text", ""), "items": ""})
     return {"tmx": tmx, "tmx_hint": tmx_hint, "evidence": evidence, "docs": docs,
-            "notes": notes, "requests": requests, "window": [start, end]}
+            "notes": notes, "requests": requests, "window": [start, end], "use_tmx_hint": use_tmx_hint}
 
 
 def verify(fields: dict, docs: list[dict], evidence: list[dict], args) -> tuple[dict, dict, list[dict]]:
@@ -234,6 +238,11 @@ def main() -> None:
     ap.add_argument("--escalate-model", default=R.ESCALATE_MODEL_DEFAULT)
     ap.add_argument("--no-escalate", dest="escalate", action="store_false", default=True)
     ap.add_argument("--workers", type=int, default=2)
+    ap.add_argument("--no-tmx-hint", action="store_true",
+                    help="ablation: do not pass TMX amount/pay as a parsing/candidate hint")
+    ap.add_argument("--anchor-mode", choices=("gt", "tmx"), default="gt",
+                    help="ablation: gt = use GT announcement date as task input (default); "
+                         "tmx = blind to GT announcement date, derive window from TMX pay date (T2) only")
     args = ap.parse_args()
     gt = json.loads(Path(args.gt).read_text())
     tickers = [t.strip() for t in args.tickers.split(",")] if args.tickers else sorted(gt)
@@ -245,20 +254,52 @@ def main() -> None:
         if not expected:
             continue
         anchor = expected["announcement_date"]
+        blind_anchor = None
+        if args.anchor_mode == "tmx":
+            # Blind to GT announcement date: derive a point-in-time window from public TMX data only.
+            q = tmx_quote(t) or {}
+            pay = str(q.get("dividendPayDate") or "")[:10]
+            if pay:
+                try:
+                    blind_anchor = (dt.date.fromisoformat(pay) - dt.timedelta(days=35)).isoformat()
+                except ValueError:
+                    blind_anchor = None
+            anchor = blind_anchor or anchor
         t0 = time.monotonic()
         # Transient SEC/TMX failures are common; retry discovery once before giving up.
         for attempt in range(2):
-            disc = discover(t, anchor, cmap, sites)
+            disc = discover(t, anchor, cmap, sites,
+                            days_back=(60 if args.anchor_mode == "tmx" else 14),
+                            days_forward=(21 if args.anchor_mode == "tmx" else 60),
+                            use_tmx_hint=not args.no_tmx_hint)
             rule_fields = {"ticker": t}
             selected = None
+            cur = ""
             for ev, doc in zip(disc["evidence"], disc["docs"]):
+                if ev.get("fields"):
+                    # Structured official IR lead (table / label block): values already extracted from the page.
+                    rule_fields = {"ticker": t, **ev["fields"]}
+                    cur = ev.get("currency") or ""
+                    selected = (ev, doc)
+                    break
                 p = parse_dividend(doc["text"], disc["tmx_hint"])
                 if p and p.get("pay") and p.get("record"):
                     ann = (ev.get("announcement") or ev["filed"]) if ev["source"] in ("T3_issuer_q4", "T3_issuer_lead") else (dateline(doc["text"], ev["filed"]) or ev["filed"])
+                    if ev["source"] not in ("T3_issuer_q4", "T3_issuer_lead"):
+                        _decl = declared_date_in_sentence(p.get("sentence", ""))
+                        try:
+                            _filed = dt.date.fromisoformat(ev["filed"])
+                            if _decl and (not ann or abs((dt.date.fromisoformat(ann) - _filed).days) > 7):
+                                ann = _decl
+                        except (TypeError, ValueError):
+                            pass
                     rule_fields = {"ticker": t, "amount_per_share": p["amount"], "record_date": p["record"],
                                    "payment_date": p["pay"], "announcement_date": ann}
                     if p.get("ex"):
                         rule_fields["ex_date"] = p["ex"]
+                    cur = ev.get("currency") or infer_currency(doc.get("text", ""), p.get("sentence", "")) or ""
+                    if not cur:
+                        cur = (_currency_notes().get(t) or {}).get("currency", "")
                     selected = (ev, doc)
                     break
             if selected is not None:
@@ -292,7 +333,8 @@ def main() -> None:
         usages = vdetail.get("models") or []
         rows.append({
             "ticker": t, "announcement_date": anchor, "task_window": disc["window"],
-            "family": "CASH_DIVIDEND", "currency": "CAD",
+            "anchor_mode": args.anchor_mode, "task_anchor": anchor,
+            "family": "CASH_DIVIDEND", "currency": cur or "CAD",
             "got": got, "gt": expected, "evidence": final_evidence,
             "score": score, "verification": vdetail,
             "metrics": {"duration_s": round(time.monotonic() - t0, 1), "requests": disc["requests"],

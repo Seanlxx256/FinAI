@@ -47,3 +47,7 @@
 - **FTS** T1_sec https://www.sec.gov/Archives/edgar/data/1666175/000117184326007896/exh_991.htm — “e First Preference Shares, Series "J"; · $0.3418125 per share on the First Preference Shares, Series "K"; · $0.3433125 per share on the First Preference Shares, Series "M"; and, · $0.665 per share on the Common Shares. T”
 - **EMA** T3_issuer_q4 https://investors.emera.com/news/news-details/2026/Emera-Declares-Quarterly-Dividends-aba5f8c8b/default.aspx — “ First Preferred Shares, each of which is payable on and after November 13, 2026 to the applicable shareholders of record at the close of business on October 30, 2026, as follows: $0.74 per common share; $0.3094 per Seri”
 - **WCN** T3_issuer_q4 https://investors.wasteconnections.com/news/news-details/2026/Waste-Connections-Announces-10-0-Increase-in-Quarterly-Dividend/default.aspx — “as declared a regular quarterly cash dividend on the Company's common shares and approved a 10.0% increase in the dividend. The regular quarterly cash dividend, which increases to $0.385 U.S. per common share of the Comp”
+
+## R24 币种修正与扩展验证（2026-12-16 11:15）
+- 复核 19 家币种：**WCN 为 USD**（`$0.385 U.S. per common share`），原 GT 误标 CAD，已修正；其余 18 家 CAD 不变。
+- 扩展 20 家新样本见 `reports/canada-expanded-validation-2026-12-16.md`：18 verified / 2 blocked；其中 11 家为 USD；BN/GWO/TOU 通过官方 IR 表格/标签 lead 取得证据；总计 40 家：37 GT verified / 3 blocked。
