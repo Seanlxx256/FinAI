@@ -55,18 +55,53 @@
    "regulator": "ASIC",
    "sources": [
     {
-     "name": "ASX company announcements",
-     "url": "https://www.asx.com.au/markets/company/announcements",
-     "tier": "T1",
+     "name": "ASX announcements (legacy metadata endpoint)",
+     "url": "https://www.asx.com.au/asx/v2/statistics/announcements.do?by=asxCode&asxCode=BHP&timeframe=Y&year=2026",
+     "tier": "T1_EXCHANGE",
      "role": "exchange_filing",
-     "notes": ""
+     "notes": "metadata only; PDF resolver terms-gated"
     },
     {
-     "name": "ASIC",
-     "url": "https://asic.gov.au/",
-     "tier": "T1",
-     "role": "regulator",
-     "notes": ""
+     "name": "ASX official dividends table",
+     "url": "https://www.asx.com.au/asx/v2/markets/dividends.do?asxCodes=bhp&by=asxCodes&view=all/1000",
+     "tier": "T1_EXCHANGE",
+     "role": "exchange_filing",
+     "notes": "ex/record/pay/type/franking; further info has declared currency/amount; BHP 99c is USD"
+    },
+    {
+     "name": "ASX Appendix 3A.1 PDF resolver",
+     "url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03149953",
+     "tier": "T1_EXCHANGE",
+     "role": "exchange_filing",
+     "notes": "terms interstitial; commercial use needs ASX authority; not auto-accepted"
+    },
+    {
+     "name": "CBA dividend info + financial calendar + issuer-hosted 3A.1",
+     "url": "https://www.commbank.com.au/about-us/investors/dividend-information.html",
+     "tier": "T3_ISSUER_IR_LEAD",
+     "role": "issuer_ir",
+     "notes": "accessible; 21 Sep 3A.1 is update not declaration"
+    },
+    {
+     "name": "WBC dividend info + financial calendar + media release",
+     "url": "https://www.westpac.com.au/about-westpac/investor-centre/dividend-information/",
+     "tier": "T3_ISSUER_IR_LEAD",
+     "role": "issuer_ir",
+     "notes": "accessible; 3A.1 also at rns-pdf.londonstockexchange.com"
+    },
+    {
+     "name": "BHP IR dividends",
+     "url": "https://www.bhp.com/investor-hub/shareholder-information/dividends",
+     "tier": "T3_ISSUER_IR_LEAD",
+     "role": "issuer_ir",
+     "notes": "robots/Akamai 403; use SEC 6-K/20-F instead"
+    },
+    {
+     "name": "SEC EDGAR (BHP 6-K/20-F; CIK 811809)",
+     "url": "https://www.sec.gov/Archives/edgar/data/811809/000119312526355840/d54971d6k.htm",
+     "tier": "T1_SEC",
+     "role": "regulator_filing",
+     "notes": "BHP cross-listed; T1 amount/announcement/record"
     }
    ],
    "coverage_status": "foundation",
@@ -84,8 +119,8 @@
    "approval_regime": "board (typically; verify)",
    "typical_frequency": "semi-annual (some quarterly)",
    "quote_unit_note": "AUD",
-   "key_traps": "Appendix 3A.1; record>=4bd after announcement; ex=record-1; franking; dual listing BHP.AX/BHP.L",
-   "adapter_strategy": "ASX announcement/3A.1 adapter + issuer IR",
+   "key_traps": "ASX 3A.1 PDFs terms-gated (interstitial; not auto-accepted); use ASX official dividends table + announcement metadata (T1) and issuer IR (T3). BHP ASX 'Div Amount 99c' is USD declared, not AUD; dual-listing ex-dates differ (ASX 3 Sep, NYSE 4 Sep, JSE 1 Sep); BHP IR robots-blocked; CBA/WBC issuer pages + CBA-hosted 3A.1 update accessible.",
+   "adapter_strategy": "ASX announcements metadata + ASX official dividends table (T1_EXCHANGE) + issuer IR/issuer-hosted 3A.1 (T3) + SEC 6-K for BHP (T1_SEC); ex=record-1bd; no T2 needed",
    "priority": "wave1"
   },
   {
@@ -538,25 +573,46 @@
    "regulator": "SFC",
    "sources": [
     {
-     "name": "HKEXnews",
-     "url": "https://www.hkexnews.hk/",
-     "tier": "T1",
+     "name": "HKEXnews title search API",
+     "url": "https://www1.hkexnews.hk/search/titleSearchServlet.do",
+     "tier": "T1_EXCHANGE",
      "role": "exchange_filing",
-     "notes": ""
+     "notes": "requires stockId from activestock_sehk_e.json; robots 404→allowed"
     },
     {
-     "name": "HKEX",
-     "url": "https://www.hkex.com.hk/",
-     "tier": "T1",
-     "role": "exchange",
-     "notes": ""
+     "name": "HKEXnews EF001/EF002 dividend announcement PDFs",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1027/2026102700176.pdf",
+     "tier": "T1_EXCHANGE",
+     "role": "exchange_filing",
+     "notes": "structured form: declared currency, ex/record/pay, approval, book close"
     },
     {
-     "name": "SFC",
-     "url": "https://www.sfc.hk/en/",
-     "tier": "T1",
-     "role": "regulator",
-     "notes": ""
+     "name": "HSBC IR dividend timetable",
+     "url": "https://www.hsbc.com/investors/shareholder-and-dividend-information/dividend-information-and-timetable",
+     "tier": "T3_ISSUER_IR_LEAD",
+     "role": "issuer_ir",
+     "notes": "accessible; USD/HKD/GBP equivalents; HSBC dual-primary"
+    },
+    {
+     "name": "China Mobile IR dividend history",
+     "url": "https://www.chinamobileltd.com/en/ir/dividend.php",
+     "tier": "T3_ISSUER_IR_LEAD",
+     "role": "issuer_ir",
+     "notes": "accessible; RMB2.51 (HKD2.9003)"
+    },
+    {
+     "name": "SHKP IR dividend history",
+     "url": "https://www.shkp.com/en-US/investor-relations/stock-information/dividend-history",
+     "tier": "T3_ISSUER_IR_LEAD",
+     "role": "issuer_ir",
+     "notes": "accessible; FY2025/26 final HKD 2.93; AGM 5 Nov 2026"
+    },
+    {
+     "name": "HKEXnews annual results / AGM poll PDFs",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1105/2026110500744.pdf",
+     "tier": "T1_EXCHANGE",
+     "role": "exchange_filing",
+     "notes": "PDFKit fallback needed (no ToUnicode CMap)"
     }
    ],
    "coverage_status": "foundation",
@@ -574,9 +630,10 @@
    "approval_regime": "final AGM / interim board",
    "typical_frequency": "interim+final (semi-annual; some quarterly)",
    "quote_unit_note": "HKD",
-   "key_traps": "book close/record; ex=record-1; AGM; HKD/USD/CNY; Chinese dates",
-   "adapter_strategy": "HKEXnews zh/en adapter + issuer IR",
-   "priority": "wave1"
+   "key_traps": "ex-date is announced, not derived: book-close exceptions (CM ex 25 Aug/record 31 Aug 4bd; SHK ex 10 Nov/record 12 Nov 2bd); HSBC ex=record-1bd; AGM final (SHK approved 5 Nov) vs board-declared interim/quarterly (HSBC; China Mobile); declared currency differs from payment (HSBC USD→HKD 0.783194/GBP; China Mobile RMB 2.51→HKD 2.9003); 7 Dec rate update / 14 Aug updated form retain original announcement date; dual-primary HSBC 0005.HK vs HSBA.L; ADS ex-date differs.",
+   "adapter_strategy": "HKEXnews titleSearchServlet + EF001/EF002 structured dividend forms (T1_EXCHANGE) + issuer IR corroboration (HSBC/China Mobile/SHK); parse declared vs payment currency, approval date, book close; PDFKit fallback for results/AGM PDFs",
+   "priority": "wave1",
+   "ex_record_rule_note": "typical -1bd (T+2), but HK book close can put record 2–4bd after ex: China Mobile 2026 interim ex 25 Aug / record 31 Aug (4bd); SHK final ex 10 Nov / record 12 Nov (2bd); HSBC ex 5 Nov / record 6 Nov (-1bd). Always use announced ex-date; never derive from record."
   },
   {
    "market_id": "IE",
@@ -1426,25 +1483,39 @@
    "regulator": "FCA",
    "sources": [
     {
-     "name": "LSE",
-     "url": "https://www.londonstockexchange.com/",
-     "tier": "T1",
-     "role": "exchange",
-     "notes": ""
+     "name": "FCA National Storage Mechanism artefacts",
+     "url": "https://data.fca.org.uk/artefacts/NSM/RNS/c97c8495-94d5-4bdf-9821-dbc0621c54b6.html",
+     "tier": "T1_REGULATOR",
+     "role": "regulator_filing",
+     "notes": "robots allow (use=reference); static HTML/PDF; search UI/CSV only per FCA FAQ; API not permitted"
     },
     {
-     "name": "LSE RNS news",
-     "url": "https://www.londonstockexchange.com/news?tab=news-explorer",
-     "tier": "T1",
+     "name": "LSE RNS article pages",
+     "url": "https://www.londonstockexchange.com/en/news",
+     "tier": "T1_EXCHANGE",
      "role": "exchange_filing",
-     "notes": ""
+     "notes": "reachable with working CA bundle; terms review needed; apidata search robots 403"
     },
     {
-     "name": "FCA",
-     "url": "https://www.fca.org.uk/",
-     "tier": "T1",
-     "role": "regulator",
-     "notes": ""
+     "name": "HSBC IR dividend timetable",
+     "url": "https://www.hsbc.com/investors/shareholder-and-dividend-information/dividend-information-and-timetable",
+     "tier": "T3_ISSUER_IR_LEAD",
+     "role": "issuer_ir",
+     "notes": "accessible; best T3"
+    },
+    {
+     "name": "Shell IR dividend information model JSON",
+     "url": "https://www.shell.com/investors/dividend-information.model.json",
+     "tier": "T3_ISSUER_IR_LEAD",
+     "role": "issuer_ir",
+     "notes": "accessible; timetable fragment 503 intermittent"
+    },
+    {
+     "name": "Unilever IR",
+     "url": "https://www.unilever.com/investors/",
+     "tier": "T3_ISSUER_IR_LEAD",
+     "role": "issuer_ir",
+     "notes": "robots/Akamai 403; blocked; use NSM/LSE artefacts"
     }
    ],
    "coverage_status": "foundation",
@@ -1462,8 +1533,8 @@
    "approval_regime": "final AGM / interim board",
    "typical_frequency": "semi-annual (some quarterly)",
    "quote_unit_note": "GBP/GBp (pence)",
-   "key_traps": "GBp/pence; final AGM; ex=record-1 until Oct 2027 then same day; dual listings",
-   "adapter_strategy": "RNS/issuer + date-effective ex rule + pence + AGM lifecycle",
+   "key_traps": "LSE/FCA earlier robots_blocked was TLS cert failure (Sectigo R46 missing), not robots: FCA NSM artefacts reachable (robots allow; use=reference); LSE RNS article pages reachable (terms/private-investor declaration to review; apidata search robots 403); FCA NSM search API not permitted programmatically per FAQ (UI/CSV only); Unilever IR 403 (Akamai); Shell/HSBC IR accessible. Final AGM / interim board; USD/EUR declarations (SHEL/HSBA USD; ULVR EUR with GBP equivalent); GBp/pence; T+2 until 2027-10-11 then T+1 ex=record.",
+   "adapter_strategy": "FCA NSM artefacts (T1_REGULATOR; operator-assisted UI/CSV discovery or pre-seeded URLs) + LSE RNS article pages/issuer IR (T3; terms review) + issuer IR for Shell/HSBC; do not automate FCA NSM search API without permission; fix TLS CA bundle before repo Fetcher use",
    "priority": "wave1"
   },
   {

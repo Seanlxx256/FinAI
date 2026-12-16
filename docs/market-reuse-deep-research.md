@@ -161,6 +161,16 @@ class MarketAdapter:
 4. 以 playbook 为输入，逐市场填 GT（每市场 3 → 10+ 家），并按本报告 4.5 出 per-market 指标。
 5. 继续记录"带 T2 / 无 T2"和"规则 / LLM"两套对比；在 webapp/ops 增加 market/currency/frequency/approval 维度。
 
+
+## 8. 试点验证后的修正（2026-12-16，AU + HK 6 事件 + UK 源探测）
+1. **HK ex/record 例外已验证**：默认 −1bd 只适用于无簿闭的 HSBC（ex 11-05 / record 11-06）；China Mobile 2026 interim 为 ex 08-25 / record 08-31（**4bd**，book close 08-27..31）；SHK final 为 ex 11-10 / record 11-12（**2bd**，book close 11-12）。必须用公告 ex-date，不能从 record 反推；GT 设 `ex_record_exception=true`，校验器仅告警。
+2. **AU T1 可行**：ASX 官方股息表（`/asx/v2/markets/dividends.do`）可读并给出 ex/record/pay/type/franking/Further info；ASX 元数据给公告日；ASX Appendix 3A.1 PDF 被 terms interstitial 拦截（未自动接受）；BHP IR 被 Akamai 阻断 → SEC 6-K/20-F；**BHP 的 ASX "Div Amount 99c" 是 USD 宣告额，不是 AUD**。
+3. **HK T1 可行**：HKEXnews `titleSearchServlet.do` + EF001/EF002 结构化股息表单，直接给宣告币种、ex/record/pay、AGM approval、book close、default/alternative currency；年度业绩/AGM poll PDF 需 PDFKit fallback（无 ToUnicode）。
+4. **AGM 生命周期已验证**：SHK 2026-09-10 建议 → 2026-11-05 AGM 通过 → 11-19 派发；HSBC/China Mobile 为 board/directors 批准（HKEX form `Date of shareholders' approval: Not applicable`）→ "首次披露 + approval/status" 口径可行；更新/汇率公告保留原公告日（HSBC 7 Dec、CM 14 Aug）。
+5. **币种**：HSBC 宣告 USD 0.10 / HK register HKD 0.783194 / GBP 0.076926 / ADS USD 0.50；China Mobile 宣告 RMB 2.51 / HK default HKD 2.9003；BHP USD 0.99；SHK HKD 2.93；CBA AUD 2.70；WBC AUD 0.77。
+6. **T1/T3-only 结果**：full 6/6、T1-only 6/6、T1_EXCHANGE-only 6/6、T3-only 2/6（CBA/WBC）；无 T2、无 LLM（429）；6 事件为开发集，非 holdout。
+7. **UK 修正**：之前 GB `robots_blocked` 实为 Python TLS 证书校验失败（Sectigo R46 缺失），不是 robots 政策；FCA NSM artefacts 可读（robots allow，但 FAQ 禁止程序化搜索 API，仅 UI/CSV）；LSE RNS 文章页可达（terms 审核；apidata 搜索 403）；HSBC IR 可读、Shell `.model.json` 可读、Unilever IR 403。GB 不是 0 可达 T1，应在修 CA bundle 后重探。
+
 ## 7. 主要参考
 - FINRA Rule 11140 T+1 修订：[FINRA 24-04](https://www.finra.org/rules-guidance/notices/24-04)
 - LSE Dividend Procedure Timetable 2027（T+2→T+1 生效日）：[PDF](https://docs.londonstockexchange.com/sites/default/files/documents/dividend-procedure-timetable-2027.pdf)

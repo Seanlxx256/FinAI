@@ -122,7 +122,7 @@ console.log(JSON.stringify({rows: d.rows.length, bad, mismatch, csv: fs.statSync
           f"review={[r['ticker'] for r in review]}")
     # 7b) multi-market expansion foundation
     try:
-        from tools.market_registry import registry as _market_registry
+        from tools.market_registry import registry as _market_registry, validate_gt_event_v2
         import csv as _csv
         _mreg = _market_registry()
         _seeds = list(_csv.DictReader((ROOT / "data/markets/seed-universe.csv").open()))
@@ -136,6 +136,23 @@ console.log(JSON.stringify({rows: d.rows.length, bad, mismatch, csv: fs.statSync
               f"markets={_mreg.get('market_count')} suffixes={len(_mreg.get('ric_suffix_index', {}))} seeds={len(_seeds)} health={len(_health.get('by_market', {}))} tracker={len(_tracker)} playbook={len(_playbook)}")
     except Exception as exc:
         check("multi-market foundation: 25 markets / 28 RIC suffixes / 75 seeds / health 25 / tracker 25", False, f"{type(exc).__name__}: {exc}")
+    # 7c) English-market pilot (AU + HK): GT v2 + T1/T3-only runner + quote verification
+    try:
+        ev_gt = json.loads((ROOT / "data/markets/english-pilot-gt.json").read_text())["events"]
+        _v2errs = [e["event_id"] for e in ev_gt if validate_gt_event_v2(e)[0]]
+        _qc = json.loads((ROOT / "data/markets/english-pilot-quote-check.json").read_text())
+        _full = json.loads((ROOT / "reports/english-pilot-runner-results-summary.json").read_text())
+        _t1 = json.loads((ROOT / "reports/english-pilot-2026-12-16/ablation-t1-only-summary.json").read_text())
+        _t3 = json.loads((ROOT / "reports/english-pilot-2026-12-16/ablation-t3-only-summary.json").read_text())
+        check("English pilot (AU+HK): 6 GT v2 valid / quotes 26+ exact / full 6/6 / T1-only 6/6 / T3-only 2/6",
+              len(ev_gt) == 6 and not _v2errs and _qc.get("failures") == 0 and _qc.get("refs", 0) >= 26
+              and (_full.get("core_pass"), _full.get("all_pass"), _full.get("v2_pass")) == (6, 6, 6)
+              and (_t1.get("core_pass"), _t1.get("all_pass"), _t1.get("v2_pass")) == (6, 6, 6)
+              and (_t3.get("core_pass"), _t3.get("all_pass"), _t3.get("v2_pass")) == (2, 2, 2)
+              and (ROOT / "reports/english-markets-pilot-2026-12-16.md").exists(),
+              f"gt={len(ev_gt)} v2_bad={_v2errs} quotes={_qc.get('refs')}/{_qc.get('failures')} full={_full.get('core_pass')}/6 t1={_t1.get('core_pass')}/6 t3={_t3.get('core_pass')}/6")
+    except Exception as exc:
+        check("English pilot (AU+HK): 6 GT v2 valid / quotes 26+ exact / full 6/6 / T1-only 6/6 / T3-only 2/6", False, f"{type(exc).__name__}: {exc}")
     # 8) ops & baseline snapshot
     ops = json.loads((ROOT / "data/ops/latest.json").read_text())
     check("ops latest reflects 80 rows / 67 pass", ops["counts"]["rows"] == 80 and ops["counts"]["overall_pass"] == 67, str(ops["counts"]))

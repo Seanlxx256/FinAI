@@ -1,0 +1,162 @@
+{
+ "generated_at": "2026-12-16T15:05:00+08:00",
+ "note": "English-market pilot source checks (AU/HK) + UK follow-up. Supersedes/corrects GB rows in source-health.json (earlier robots_blocked was TLS cert failure in Python, not robots policy).",
+ "checks": [
+  {
+   "market": "AU",
+   "source": "ASX announcements endpoint (legacy)",
+   "url": "https://www.asx.com.au/asx/v2/statistics/announcements.do?by=asxCode&asxCode=BHP&timeframe=Y&year=2026",
+   "tier": "T1_EXCHANGE",
+   "status": "ok",
+   "http": 200,
+   "note": "metadata (date/headline/idsId); ASX PDF links terms-gated; API markitdigital only latest 5"
+  },
+  {
+   "market": "AU",
+   "source": "ASX official dividends table",
+   "url": "https://www.asx.com.au/asx/v2/markets/dividends.do?asxCodes=bhp&by=asxCodes&view=all/1000",
+   "tier": "T1_EXCHANGE",
+   "status": "ok",
+   "http": 200,
+   "note": "ex/record/pay/type/franking/further info; BHP Div Amount 99c is USD declared (Further info USD 0.99), not AUD"
+  },
+  {
+   "market": "AU",
+   "source": "ASX Appendix 3A.1 PDF resolver",
+   "url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03149953",
+   "tier": "T1_EXCHANGE",
+   "status": "terms_gated",
+   "http": 200,
+   "note": "HTML terms page (commercial use requires ASX written authority); not auto-accepted. Issuer-hosted 3A.1 (CBA) and issuer IR used instead"
+  },
+  {
+   "market": "AU",
+   "source": "CBA dividend info / financial calendar / issuer-hosted 3A.1",
+   "url": "https://www.commbank.com.au/about-us/investors/dividend-information.html",
+   "tier": "T3_ISSUER_IR_LEAD",
+   "status": "ok",
+   "http": 200,
+   "note": "robots allow; issuer-hosted 21 Sep 2026 Appendix 3A.1 is an update, not original declaration; CBA ASX list backend yourir.info/api disallowed (not used)"
+  },
+  {
+   "market": "AU",
+   "source": "WBC dividend info / financial calendar / media release",
+   "url": "https://www.westpac.com.au/about-westpac/investor-centre/dividend-information/",
+   "tier": "T3_ISSUER_IR_LEAD",
+   "status": "ok",
+   "http": 200,
+   "note": "robots allow; WBC Appendix 3A.1 also on rns-pdf.londonstockexchange.com (200; robots allow)"
+  },
+  {
+   "market": "AU",
+   "source": "BHP IR dividends pages",
+   "url": "https://www.bhp.com/investor-hub/shareholder-information/dividends",
+   "tier": "T3_ISSUER_IR_LEAD",
+   "status": "robots_blocked",
+   "http": 403,
+   "note": "Akamai WAF; not bypassed. BHP evidence from SEC 6-K/20-F (T1_SEC) + ASX dividends table (T1_EXCHANGE)"
+  },
+  {
+   "market": "HK",
+   "source": "HKEXnews title search API",
+   "url": "https://www1.hkexnews.hk/search/titleSearchServlet.do",
+   "tier": "T1_EXCHANGE",
+   "status": "ok",
+   "http": 200,
+   "note": "requires stockId from activestock_sehk_e.json; robots.txt 404 -> allowed; returns JSON rows"
+  },
+  {
+   "market": "HK",
+   "source": "HKEXnews EF001/EF002 dividend announcement PDFs",
+   "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1027/2026102700176.pdf",
+   "tier": "T1_EXCHANGE",
+   "status": "ok",
+   "http": 200,
+   "note": "structured forms: declared currency, ex/record/pay, approval, book close; ex-date announced (book-close exceptions: China Mobile 4bd, SHK 2bd; HSBC -1bd)"
+  },
+  {
+   "market": "HK",
+   "source": "HSBC IR dividend timetable",
+   "url": "https://www.hsbc.com/investors/shareholder-and-dividend-information/dividend-information-and-timetable",
+   "tier": "T3_ISSUER_IR_LEAD",
+   "status": "ok",
+   "http": 200,
+   "note": "robots allow all; corroborates USD declared / HKD 0.783194 / GBP 0.076926"
+  },
+  {
+   "market": "HK",
+   "source": "China Mobile IR dividend history",
+   "url": "https://www.chinamobileltd.com/en/ir/dividend.php",
+   "tier": "T3_ISSUER_IR_LEAD",
+   "status": "ok",
+   "http": 200,
+   "note": "RMB2.51 (HKD2.9003); allowed for generic research UA"
+  },
+  {
+   "market": "HK",
+   "source": "SHKP IR dividend history / annual results",
+   "url": "https://www.shkp.com/en-US/investor-relations/stock-information/dividend-history",
+   "tier": "T3_ISSUER_IR_LEAD",
+   "status": "ok",
+   "http": 200,
+   "note": "IR paths allowed; AGM poll/annual results PDFs need PDFKit"
+  },
+  {
+   "market": "GB",
+   "source": "FCA National Storage Mechanism artefacts (data.fca.org.uk)",
+   "url": "https://data.fca.org.uk/artefacts/NSM/RNS/c97c8495-94d5-4bdf-9821-dbc0621c54b6.html",
+   "tier": "T1_REGULATOR",
+   "status": "ok",
+   "http": 200,
+   "note": "robots allow / (use=reference); static HTML/PDF. Search backend not permitted programmatically per FCA FAQ (UI only); use UI/CSV or pre-seeded artefact URLs"
+  },
+  {
+   "market": "GB",
+   "source": "FCA NSM search API",
+   "url": "https://api.data.fca.org.uk/search?index=nsm-search",
+   "tier": "T1_REGULATOR",
+   "status": "restricted",
+   "http": 200,
+   "note": "technically reachable but FCA FAQ says direct programmatic access to NSM/datasets not permitted; only via website UI"
+  },
+  {
+   "market": "GB",
+   "source": "LSE / RNS article pages",
+   "url": "https://www.londonstockexchange.com/en/news",
+   "tier": "T1_EXCHANGE",
+   "status": "ok_with_tls_workaround",
+   "http": 200,
+   "note": "earlier robots_blocked was TLS cert verification failure (Sectigo R46 missing in env); robots allows news/article; LSE terms/private-investor declaration require review; apidata search endpoint robots 403 (not used)"
+  },
+  {
+   "market": "GB",
+   "source": "Unilever IR",
+   "url": "https://www.unilever.com/investors/",
+   "tier": "T3_ISSUER_IR_LEAD",
+   "status": "robots_blocked",
+   "http": 403,
+   "note": "Akamai 403 on robots/content; not bypassed; use FCA NSM/LSE artefacts"
+  },
+  {
+   "market": "GB",
+   "source": "Shell IR model JSON / HSBC IR",
+   "url": "https://www.shell.com/investors/dividend-information.model.json",
+   "tier": "T3_ISSUER_IR_LEAD",
+   "status": "ok",
+   "http": 200,
+   "note": "Shell .model.json readable; timetable fragment 503 intermittent; HSBC IR fully readable (best T3)"
+  },
+  {
+   "market": "GB",
+   "source": "UK seed candidates (from NSM/IR, 2026)",
+   "url": "https://data.fca.org.uk/artefacts/NSM/GNW/dc77fc49-7062-45cd-9fca-c1c0993e107f.html",
+   "tier": "T1_REGULATOR",
+   "status": "candidate",
+   "http": 200,
+   "note": "Shell Q3 2026: ann 29 Oct 2026, US$0.3906, ex 12 Nov, record 13 Nov, pay 21 Dec; HSBC 3rd interim same as HK; Unilever Q3: ann 28 Oct, declared EUR 0.4664 (LSE GBP eq £0.3907), ex 12 Nov, record 13 Nov, pay 18 Dec"
+  }
+ ],
+ "robots_blocked_markets_correction": {
+  "GB": "not 0 reachable T1: LSE/FCA robots allow; earlier failure was TLS cert verification; FCA NSM artefacts reachable. DK/FI/TW remain blocked as probed."
+ }
+}

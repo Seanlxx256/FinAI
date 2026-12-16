@@ -89,3 +89,8 @@ Runner → ledger → webapp/ops/快照/回归
 4. **T2 行情/交叉校验**：加拿大 TMX 是唯一已验证；他市场需要官方或授权源；若没有，指标拆成“T1/T3-only”与“T2-assisted”两套口径（避免把 TMX 类答案信号当纯文本能力）。
 5. **运行顺序建议**：先 Wave 1 做 2 个市场端到端（如 AU + HK），形成可复用模板后再批量跑 Wave 2/3；先做现金股息，拆股/并购/分拆按市场成熟度扩展。
 6. **语言/币种进入 GT**：当前 Canada 无 currency/frequency 列（WCN/ABX 等 USD 已确认），新市场 schema 必须带；webapp 后续增加 currency/frequency 显示。
+
+## 6. P1 进展（2026-12-16）
+- **AU + HK 首批试点已完成**：6 事件（BHP.AX/CBA.AX/WBC.AX；0005.HK/0941.HK/0016.HK）GT v2 + 证据 + runner；T1/T3-only（无 T2、无 LLM）**core/all/v2 6/6**；T1-only 6/6；T3-only 2/6；26/26 引用为源文档精确子串。详见 `reports/english-markets-pilot-2026-12-16.md`。
+- 已修复/更新：HK book-close ex/record 例外；ASX 官方股息表作为 T1；ASX 3A.1 terms gate 合规边界；HK PDFKit fallback；GB 源探测修正（TLS 问题而非 robots；FCA NSM/LSE RNS/IR 状态）。
+- 下一步：扩 AU+HK 至 10+ 家/市场；UK 试点（修 CA bundle + FCA NSM 人工辅助 + HSBC/Shell IR，Unilever 标 blocked）；随后 NZ/IE/SG/ZA。

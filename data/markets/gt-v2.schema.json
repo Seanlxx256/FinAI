@@ -1,0 +1,368 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://finai.example/schemas/gt-v2-event.json",
+ "title": "Corporate Action GT event v2 (multi-market, listing + issuer grouping, AGM lifecycle)",
+ "type": "object",
+ "required": [
+  "event_id",
+  "issuer_event_id",
+  "market_id",
+  "ric",
+  "company",
+  "family",
+  "currency",
+  "announcement_date",
+  "announcement_type",
+  "approval_required",
+  "event_status",
+  "period_type",
+  "source_tier",
+  "evidence_url",
+  "as_of",
+  "verification_status"
+ ],
+ "properties": {
+  "event_id": {
+   "type": "string",
+   "description": "Listing-level event id: <MARKET>-<RIC>-<announcement_date>-<family>"
+  },
+  "issuer_event_id": {
+   "type": "string",
+   "description": "Economic event key shared across listings/ADRs (ISIN + period/decision)"
+  },
+  "listing_role": {
+   "type": "string",
+   "enum": [
+    "primary",
+    "secondary",
+    "dual_primary",
+    "adr",
+    "otc"
+   ],
+   "description": "Role of this listing in the issuer event"
+  },
+  "underlying_ric": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "For ADR/secondary lines: primary or underlying RIC"
+  },
+  "adr_ratio": {
+   "type": [
+    "number",
+    "null"
+   ],
+   "description": "Underlying ordinary shares per ADR (if applicable)"
+  },
+  "market_id": {
+   "type": "string",
+   "description": "ISO 3166-1 alpha-2 market id from data/markets/markets.json"
+  },
+  "exchange": {
+   "type": "string"
+  },
+  "mic": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "ric": {
+   "type": "string",
+   "description": "Listing RIC (local ticker + RIC suffix)"
+  },
+  "local_ticker": {
+   "type": "string"
+  },
+  "isin": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "company": {
+   "type": "string"
+  },
+  "family": {
+   "type": "string",
+   "enum": [
+    "CASH_DIVIDEND",
+    "STOCK_SPLIT",
+    "MERGER",
+    "SPIN_OFF",
+    "OTHER_CORPORATE_ACTION"
+   ]
+  },
+  "currency": {
+   "type": "string",
+   "description": "ISO 4217 declared currency (e.g. USD/AUD/HKD/CNY/GBP)"
+  },
+  "declared_unit": {
+   "type": "string",
+   "enum": [
+    "major",
+    "GBp",
+    "cents",
+    "pence"
+   ],
+   "description": "Unit in which amount_per_share is expressed; major = ISO currency major unit"
+  },
+  "amount_per_share": {
+   "type": [
+    "number",
+    "null"
+   ],
+   "description": "Gross declared cash amount per share in the declared unit/currency"
+  },
+  "alternate_currency_amounts": {
+   "type": "object",
+   "description": "Optional issuer-stated equivalents, e.g. {HKD: 2.9003}"
+  },
+  "announcement_date": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "pattern": "^20\\d\\d-\\d\\d-\\d\\d$",
+   "description": "First public disclosure of this specific dividend (board declaration / results proposal / AGM notice / exchange notice)"
+  },
+  "announcement_type": {
+   "type": "string",
+   "enum": [
+    "board_declaration",
+    "results_proposal",
+    "agm_notice",
+    "agm_resolution",
+    "exchange_notice",
+    "other"
+   ]
+  },
+  "approval_required": {
+   "type": "boolean",
+   "description": "True when final approval is by shareholders/AGM (e.g. UK/EU final, JP/KR/TW, HK/SG final)"
+  },
+  "approval_date": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "pattern": "^20\\d\\d-\\d\\d-\\d\\d$"
+  },
+  "approval_body": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "enum": [
+    "board",
+    "agm",
+    null
+   ]
+  },
+  "event_status": {
+   "type": "string",
+   "enum": [
+    "proposed",
+    "approved",
+    "paid",
+    "cancelled"
+   ]
+  },
+  "amount_proposed": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "amount_final": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "period_type": {
+   "type": "string",
+   "enum": [
+    "interim",
+    "final",
+    "special",
+    "annual",
+    "quarterly",
+    "monthly",
+    "irregular",
+    "other"
+   ]
+  },
+  "frequency": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "enum": [
+    "quarterly",
+    "semi_annual",
+    "annual",
+    "monthly",
+    "irregular",
+    null
+   ]
+  },
+  "ex_date": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "pattern": "^20\\d\\d-\\d\\d-\\d\\d$"
+  },
+  "record_date": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "pattern": "^20\\d\\d-\\d\\d-\\d\\d$"
+  },
+  "payment_date": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "pattern": "^20\\d\\d-\\d\\d-\\d\\d$"
+  },
+  "ex_date_rule": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "Observed/policy rule note, e.g. 'record-1bd (T+2)' or 'record (T+1)'"
+  },
+  "payment_form": {
+   "type": "string",
+   "enum": [
+    "cash",
+    "stock",
+    "scrip",
+    "mixed",
+    "unknown"
+   ],
+   "default": "cash"
+  },
+  "source_tier": {
+   "type": "string",
+   "enum": [
+    "T1_SEC",
+    "T1_EXCHANGE",
+    "T1_REGULATOR",
+    "T2_EXCHANGE_QUOTE",
+    "T3_ISSUER_Q4",
+    "T3_ISSUER_IR_LEAD"
+   ]
+  },
+  "evidence_url": {
+   "type": "string"
+  },
+  "evidence_quote": {
+   "type": "string",
+   "description": "Exact sentence/table row from the original document (original language)"
+  },
+  "evidence_language": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "default": "en"
+  },
+  "as_of": {
+   "type": "string",
+   "pattern": "^20\\d\\d-\\d\\d-\\d\\d$"
+  },
+  "verification_status": {
+   "type": "string",
+   "enum": [
+    "verified",
+    "partial",
+    "blocked",
+    "needs_review"
+   ]
+  },
+  "robots_ok": {
+   "type": "boolean"
+  },
+  "extraction_method": {
+   "type": "string",
+   "enum": [
+    "rule",
+    "llm_verified",
+    "lead_table",
+    "lead_label_block",
+    "manual"
+   ]
+  },
+  "notes": {
+   "type": "string"
+  },
+  "ex_record_exception": {
+   "type": "boolean",
+   "description": "True when ex/record offset intentionally differs from the market default (e.g. book close/HK special)"
+  },
+  "announcement_status": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "enum": [
+    "proposed",
+    "approved",
+    "declared",
+    null
+   ],
+   "description": "Status at first public disclosure (proposed when AGM approval required; approved/declared otherwise)"
+  },
+  "book_close_period": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "HK book-close window or Not applicable"
+  },
+  "ex_date_derived": {
+   "type": [
+    "boolean"
+   ],
+   "default": false,
+   "description": "True when ex_date is derived via market rule rather than stated in evidence"
+  },
+  "supporting_evidence": {
+   "type": "array",
+   "description": "Additional first-party evidence (URL+quote) supporting other fields",
+   "items": {
+    "type": "object",
+    "properties": {
+     "url": {
+      "type": "string"
+     },
+     "quote": {
+      "type": "string"
+     },
+     "tier": {
+      "type": "string"
+     },
+     "fields": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "label": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "url",
+     "quote"
+    ]
+   }
+  }
+ },
+ "additionalProperties": true
+}

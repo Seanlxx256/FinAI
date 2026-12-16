@@ -182,6 +182,141 @@ def validate_gt_event(ev: dict, check_market_currency: bool = False) -> tuple[li
     return errors, warnings
 
 
+V2_REQUIRED = ["event_id", "issuer_event_id", "market_id", "ric", "company", "family", "currency",
+               "announcement_date", "announcement_type", "approval_required", "event_status", "period_type",
+               "source_tier", "evidence_url", "as_of", "verification_status"]
+V2_ANNOUNCEMENT_TYPES = {"board_declaration", "results_proposal", "agm_notice", "agm_resolution", "exchange_notice", "other"}
+V2_EVENT_STATUS = {"proposed", "approved", "paid", "cancelled"}
+V2_PERIOD_TYPES = {"interim", "final", "special", "annual", "quarterly", "monthly", "irregular", "other"}
+V2_LISTING_ROLES = {"primary", "secondary", "dual_primary", "adr", "otc"}
+V2_ANNOUNCEMENT_STATUS = {"proposed", "approved", "declared"}
+V2_UNITS = {"major", "GBp", "cents", "pence"}
+V2_PAYMENT_FORMS = {"cash", "stock", "scrip", "mixed", "unknown"}
+V2_METHODS = {"rule", "llm_verified", "lead_table", "lead_label_block", "manual"}
+
+
+def _business_days_between(earlier: str, later: str) -> int:
+    """Whole business days (Mon-Fri) from earlier date to later date (later >= earlier)."""
+    import datetime as _dt
+    a, b = _dt.date.fromisoformat(earlier), _dt.date.fromisoformat(later)
+    n = 0
+    cur = a
+    while cur < b:
+        cur += _dt.timedelta(days=1)
+        if cur.weekday() < 5:
+            n += 1
+    return n
+
+
+def validate_gt_event_v2(ev: dict, check_ex_record: bool = True) -> tuple[list[str], list[str]]:
+    """Validate a multi-market GT v2 event (listing + issuer grouping + AGM lifecycle).
+
+    Returns (errors, warnings). Also checks ex/record offset against market registry defaults.
+    """
+    errors: list[str] = []
+    warnings: list[str] = []
+    for k in V2_REQUIRED:
+        if ev.get(k) in (None, ""):
+            errors.append(f"missing required field: {k}")
+    if ev.get("announcement_type") and ev["announcement_type"] not in V2_ANNOUNCEMENT_TYPES:
+        errors.append(f"invalid announcement_type: {ev['announcement_type']}")
+    if ev.get("event_status") and ev["event_status"] not in V2_EVENT_STATUS:
+        errors.append(f"invalid event_status: {ev['event_status']}")
+    if ev.get("period_type") and ev["period_type"] not in V2_PERIOD_TYPES:
+        errors.append(f"invalid period_type: {ev['period_type']}")
+    if ev.get("listing_role") and ev["listing_role"] not in V2_LISTING_ROLES:
+        errors.append(f"invalid listing_role: {ev['listing_role']}")
+    if ev.get("announcement_status") and ev["announcement_status"] not in V2_ANNOUNCEMENT_STATUS:
+        errors.append(f"invalid announcement_status: {ev['announcement_status']}")
+    if ev.get("declared_unit") and ev["declared_unit"] not in V2_UNITS:
+        errors.append(f"invalid declared_unit: {ev['declared_unit']}")
+    if ev.get("payment_form") and ev["payment_form"] not in V2_PAYMENT_FORMS:
+        errors.append(f"invalid payment_form: {ev['payment_form']}")
+    if ev.get("extraction_method") and ev["extraction_method"] not in V2_METHODS:
+        errors.append(f"invalid extraction_method: {ev['extraction_method']}")
+    if ev.get("currency") and not re.fullmatch(r"[A-Z]{3}", str(ev["currency"])):
+        errors.append(f"currency must be ISO 4217 alpha-3: {ev.get('currency')}")
+    if not isinstance(ev.get("approval_required"), bool):
+        errors.append("approval_required must be boolean")
+    for d in ("announcement_date", "approval_date", "ex_date", "record_date", "payment_date", "as_of"):
+        v = ev.get(d)
+        if v not in (None, "") and not DATE_RX.match(str(v)):
+            errors.append(f"{d} must be YYYY-MM-DD: {v}")
+    def dt(k):
+        return str(ev.get(k)) if ev.get(k) and DATE_RX.match(str(ev.get(k))) else None
+    ann, appr, exd, rec, pay = dt("announcement_date"), dt("approval_date"), dt("ex_date"), dt("record_date"), dt("payment_date")
+    if ann and appr and appr < ann:
+        errors.append(f"approval_date {appr} before announcement_date {ann}")
+    if ann and pay and pay < ann:
+        errors.append(f"payment_date {pay} before announcement_date {ann}")
+    if rec and pay and rec > pay:
+        errors.append(f"record_date {rec} after payment_date {pay}")
+    if ev.get("event_status") == "approved" and ev.get("approval_required") and not appr:
+        warnings.append("event_status=approved with approval_required=true but no approval_date")
+    if ev.get("event_status") == "proposed" and appr:
+        warnings.append("event_status=proposed but approval_date present")
+    if ev.get("announcement_status") == "proposed" and ev.get("approval_required") is False:
+        warnings.append("announcement_status=proposed but approval_required=false")
+    if ev.get("approval_required") is True and ev.get("announcement_status") == "approved":
+        warnings.append("approval_required=true but announcement_status=approved (should be proposed at first disclosure)")
+    for se in ev.get("supporting_evidence") or []:
+        if not isinstance(se, dict) or not se.get("url") or not se.get("quote"):
+            errors.append("supporting_evidence items require url and quote")
+        elif not re.match(r"^https?://", str(se.get("url"))):
+            errors.append(f"supporting_evidence url must be http(s): {se.get('url')}")
+    if ev.get("approval_required") and ev.get("approval_body") == "board":
+        warnings.append("approval_required=true but approval_body=board")
+    if ev.get("event_status") in ("approved", "paid") and ev.get("approval_required") and not appr:
+        warnings.append("approved/paid AGM-required event should record approval_date")
+    # RIC / market / venue checks
+    parsed = parse_ric(ev.get("ric", ""))
+    if not parsed:
+        errors.append(f"cannot parse RIC: {ev.get('ric')}")
+    elif ev.get("market_id") and parsed["market_id"] != str(ev["market_id"]).upper():
+        errors.append(f"RIC {ev['ric']} belongs to {parsed['market_id']}, event market_id={ev['market_id']}")
+    m = market(str(ev.get("market_id", "")))
+    if m and parsed and parsed["suffix"] not in suffixes_for(m["market_id"]):
+        errors.append(f"RIC suffix {parsed['suffix']} not in market {m['market_id']} table")
+    if ev.get("evidence_url") and not re.match(r"^https?://", str(ev["evidence_url"])):
+        errors.append("evidence_url must be http(s)")
+    if ev.get("family") == "CASH_DIVIDEND":
+        ap = ev.get("amount_per_share")
+        if ap is None:
+            errors.append("CASH_DIVIDEND requires amount_per_share")
+        elif not isinstance(ap, (int, float)) or ap <= 0:
+            errors.append(f"amount_per_share must be a positive number: {ap}")
+        if ev.get("declared_unit") == "GBp" and ev.get("currency") != "GBP":
+            errors.append("declared_unit=GBp requires currency=GBP")
+        if ev.get("period_type") in (None, ""):
+            warnings.append("CASH_DIVIDEND missing period_type")
+        if ev.get("event_status") == "proposed" and ev.get("approval_required") is False:
+            warnings.append("proposed dividend with approval_required=false (check board vs AGM)")
+        if ev.get("event_status") == "paid" and pay is None:
+            warnings.append("event_status=paid but payment_date missing")
+    # AGM approval consistency
+    if ev.get("approval_required") is True and ev.get("event_status") == "approved" and not ev.get("approval_date"):
+        warnings.append("approval_required=true and event_status=approved: approval_date recommended")
+    # ex/record offset against market rule
+    if check_ex_record and exd and rec and m:
+        expected = m.get("ex_record_offset_business_days")
+        diff = _business_days_between(exd, rec)
+        if expected is not None:
+            actual = -diff if exd < rec else (diff if exd > rec else 0)
+            # registry offset is ex - record in business days (negative when ex earlier)
+            if actual != int(expected) and not ev.get("ex_record_exception"):
+                warnings.append(f"ex/record offset {actual} bd (ex {exd}, record {rec}) differs from market default {expected}; set ex_record_exception with reason if intentional")
+    if ev.get("ex_date") and ev.get("record_date") and ev["ex_date"] > ev["record_date"] and not ev.get("ex_record_exception"):
+        warnings.append("ex_date after record_date (unusual; set ex_record_exception with reason if intentional)")
+    return errors, warnings
+
+
+def validate_any_gt_event(ev: dict) -> tuple[list[str], list[str]]:
+    """Validate either v1/v2 GT event depending on presence of issuer_event_id."""
+    if "issuer_event_id" in ev:
+        return validate_gt_event_v2(ev)
+    return validate_gt_event(ev)
+
+
 def export_csv(out: Path | None = None) -> Path:
     out = out or ROOT / "data/markets/markets.csv"
     rows = markets()
@@ -204,6 +339,7 @@ def main() -> None:
     ap.add_argument("--exchange", default="")
     ap.add_argument("--parse", metavar="RIC")
     ap.add_argument("--validate", metavar="JSONL_OR_JSON", help="validate GT event file(s)")
+    ap.add_argument("--v2", action="store_true", help="validate as multi-market GT v2 (listing+issuer+AGM lifecycle)")
     ap.add_argument("--export-csv", action="store_true")
     args = ap.parse_args()
     if args.list:
@@ -225,7 +361,7 @@ def main() -> None:
             items = raw if isinstance(raw, list) else (raw.get("markets") if isinstance(raw, dict) and "markets" in raw else [raw])
         bad = 0
         for i, ev in enumerate(items):
-            errs, warns = validate_gt_event(ev)
+            errs, warns = validate_gt_event_v2(ev) if args.v2 else validate_gt_event(ev)
             if errs:
                 bad += 1
                 print(f"[{i}] {ev.get('event_id') or ev.get('ric')}: ERRORS {errs}")
