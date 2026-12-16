@@ -42,8 +42,9 @@
 ## 事后修复（2026-12-16 10:25）
 - `/tmp/full40_auto` 在任务后被系统清理，`bash tools/push_webapp.sh` 首次执行报 `no dividend run with results.json found`。
 - 已修复：webapp 刷新/构建在无 live run 时回退到已提交快照 `reports/run-snapshot-2026-12-16/{dividend-webapp-rows.json,dividend-summary.json}`（重建与原 80 行/67 通过完全一致）；指针记录快照路径；freshness/ops/final_regression 均支持；新增单测；最终回归 20/20。
+- 验证：`bash tools/push_webapp.sh` 现在完整通过 refresh/freshness/commit（"webapp data already up to date."），仅在 `git push` 步骤因本非交互 shell 无 GitHub HTTPS 凭据失败（`could not read Username for 'https://github.com': Device not configured`；remote `https://github.com/Seanlxx256/FinAI.git`，credential.helper=osxkeychain）。请在终端执行推送（会使用钥匙串/提示输入凭据）。
 
 ## 用户操作
-- 推送：`bash tools/push_webapp.sh`（分支 `codex/combined-ca`；会运行 webapp 刷新+检查+commit+push）。
+- 推送（在终端中执行，需 GitHub 凭据；agent 环境无法读取）：`bash tools/push_webapp.sh` 或直接 `git push origin codex/combined-ca`（分支 `codex/combined-ca`；当前本地领先 **40** 个提交）。
 - 可选（LLM 配额恢复后）：执行上述 PIT 重跑命令替换组合结果（ops 会提示）；完整步骤见 `reports/llm-429-incident-2026-12-16.md`。
 - 提交：本地 `codex/combined-ca` 领先 origin **35+**（R0–R21 共 35 个本地提交），全部本地提交，未 push；最终状态见 `git log --oneline origin/codex/combined-ca..HEAD`。
