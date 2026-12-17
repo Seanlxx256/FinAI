@@ -106,7 +106,14 @@ def _distribution_fields(text: str) -> tuple[str, dict]:
     if amount:
         fields["amount_per_share"] = _number(amount.value)
     if by_name.get("currency"):
-        fields["currency"] = str(by_name["currency"].value)
+        ccy_item = by_name["currency"]
+        fields["currency"] = str(ccy_item.value)
+        ccy_ex = str(getattr(ccy_item, "extractor", "") or "")
+        ccy_q = str(getattr(ccy_item, "quote", "") or "")
+        if "explicit" in ccy_ex or "xbrl" in ccy_ex or re.search(r"US\$|\bUSD\b|U\.S\.\s*dollars?|United\s+States\s+dollars?", ccy_q, re.I):
+            fields["currency_basis"] = "explicit"
+        else:
+            fields["currency_basis"] = "symbol_derived"
     for raw_name, field_name in (("record_date", "record_date"),
                                  ("ex_date", "ex_date"),
                                  ("pay_date", "payment_date")):
@@ -156,8 +163,11 @@ def _distribution_fields(text: str) -> tuple[str, dict]:
         if year:
             fields["tax_year"] = int(year.group(1))
         fields["status"] = "reported" if is_tax_char else "announced"
-        if "currency" not in fields and ("$" in text or re.search(r"\b(?:USD|U\.S\.\s*dollars?)\b", text, re.I)):
-            fields["currency"] = "USD"
+        if "currency" not in fields:
+            ccy, basis = ca_pilot._currency_with_basis(text)
+            if ccy:
+                fields["currency"] = ccy
+                fields["currency_basis"] = basis
         if is_tax_char:
             # Retrospective annual 1099-DIV / tax-character notices summarize historical
             # prior-year distributions (and often preferred share series). Do NOT pull
@@ -352,8 +362,16 @@ def extract_merger(text: str, anchor: str | None = None) -> dict:
         fields["transaction_structure"] = "tender_offer"
     elif re.search(r"merger|acquisition|acquire", low):
         fields["transaction_structure"] = "merger"
-    if cash_val or "$" in text or re.search(r"\bUSD\b", text):
+    if cash_val:
+        ccy, basis = ca_pilot._currency_with_basis(str(cash_val))
+        if not ccy:
+            ccy, basis = ca_pilot._currency_with_basis(text)
+        if ccy:
+            fields["currency"] = ccy
+            fields["currency_basis"] = basis
+    elif re.search(r"US\$|\bUSD\b|U\.S\.\s*dollars?|United\s+States\s+dollars?", text, re.I):
         fields["currency"] = "USD"
+        fields["currency_basis"] = "explicit"
     fields.setdefault("status", "announced")
     return fields
 
@@ -396,7 +414,11 @@ def extract_rights(text: str) -> dict:
         if _is_par_value_match(text, price.start(), price.end()):
             continue
         fields["subscription_price"] = "$" + price.group(1)
-        fields["currency"] = "USD"
+        ctx = text[max(0, price.start() - 25):min(len(text), price.end() + 25)]
+        ccy, basis = ca_pilot._currency_with_basis(ctx)
+        if ccy:
+            fields["currency"] = ccy
+            fields["currency_basis"] = basis
         break
     record = _date_after(text, r"record\s+date|holders?\s+of\s+record")
     if record:

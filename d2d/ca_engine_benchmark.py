@@ -121,25 +121,38 @@ def evaluate_engine_reference(ref: dict, predictions: list[dict],
     expected_fields = _resolved_expected_fields(ref, schema["spec_required"])
     predicted_fields = (prediction or {}).get("fields") or {}
     predicted_status = (prediction or {}).get("field_status") or {}
+    predicted_basis = (prediction or {}).get("field_basis") or {}
     details = {}
     value_hits = value_total = 0
+    strict_value_hits = 0
     status_hits = status_total = 0
     fabricated = 0
+    derived_count = 0
     for field, item in expected_fields.items():
         gt_status = item.get("status")
         gt_value = item.get("value")
         got = predicted_fields.get(field)
         got_status = predicted_status.get(field)
+        got_basis = predicted_basis.get(field)
         if got_status is None:
             got_status = ("PRESENT" if got not in (None, "", [], {})
                           else "NOT_DISCLOSED_AT_ANNOUNCEMENT")
+        is_derived = (
+            got_status == "DERIVED"
+            or (isinstance(got_basis, str) and got_basis != "explicit" and got_basis.endswith("derived"))
+        )
+        if is_derived and got not in (None, "", [], {}):
+            derived_count += 1
         value_scored = gt_status in {"PRESENT", "DERIVED"} and gt_value not in (None, "", [], {})
         if value_scored:
             value_total += 1
             ok = engine_value_matches(field, gt_value, got)
             value_hits += int(ok)
+            strict_ok = bool(ok and not is_derived)
+            strict_value_hits += int(strict_ok)
         else:
             ok = None
+            strict_ok = None
         if gt_status == "NOT_DISCLOSED_AT_ANNOUNCEMENT":
             status_ok = got in (None, "", [], {}) and got_status == "NOT_DISCLOSED_AT_ANNOUNCEMENT"
         elif gt_status == "NOT_APPLICABLE":
@@ -156,7 +169,9 @@ def evaluate_engine_reference(ref: dict, predictions: list[dict],
             "gt_status": gt_status,
             "predicted_value": got,
             "predicted_status": got_status,
+            "predicted_basis": got_basis,
             "value_ok": ok,
+            "strict_explicit_ok": strict_ok,
             "status_ok": status_ok,
         }
     return {
@@ -165,10 +180,14 @@ def evaluate_engine_reference(ref: dict, predictions: list[dict],
         "engine_action_type": engine_type(str(ref.get("action_type") or "")),
         "event_found": prediction is not None,
         "prediction_count": len(predictions),
+        "direct_evidence": (prediction or {}).get("direct_evidence", derived_count == 0) if prediction is not None else False,
+        "derived_field_count": derived_count,
         "fields": details,
         "value_hits": value_hits,
         "value_total": value_total,
         "value_accuracy": (value_hits / value_total) if value_total else None,
+        "strict_explicit_value_hits": strict_value_hits,
+        "strict_explicit_value_accuracy": (strict_value_hits / value_total) if value_total else None,
         "status_hits": status_hits,
         "status_total": status_total,
         "status_accuracy": (status_hits / status_total) if status_total else None,
@@ -193,12 +212,17 @@ def evaluate_engine_dataset(references, predictions_by_task: dict[str, list[dict
     for row in rows:
         bucket = by_type.setdefault(row["action_type"], {
             "events": 0, "event_found": 0, "value_hits": 0, "value_total": 0,
+            "strict_explicit_value_hits": 0, "derived_field_count": 0,
+            "direct_evidence_events": 0,
             "status_hits": 0, "status_total": 0, "fabricated_fields": 0,
         })
         bucket["events"] += 1
         bucket["event_found"] += int(row["event_found"])
         bucket["value_hits"] += row["value_hits"]
         bucket["value_total"] += row["value_total"]
+        bucket["strict_explicit_value_hits"] += row["strict_explicit_value_hits"]
+        bucket["derived_field_count"] += row["derived_field_count"]
+        bucket["direct_evidence_events"] += int(bool(row["direct_evidence"]))
         bucket["status_hits"] += row["status_hits"]
         bucket["status_total"] += row["status_total"]
         bucket["fabricated_fields"] += row["fabricated_fields"]
@@ -206,6 +230,10 @@ def evaluate_engine_dataset(references, predictions_by_task: dict[str, list[dict
         bucket["event_recall"] = bucket["event_found"] / bucket["events"] if bucket["events"] else 0
         bucket["value_accuracy"] = (bucket["value_hits"] / bucket["value_total"]
                                     if bucket["value_total"] else None)
+        bucket["strict_explicit_value_accuracy"] = (
+            bucket["strict_explicit_value_hits"] / bucket["value_total"]
+            if bucket["value_total"] else None
+        )
         bucket["status_accuracy"] = (bucket["status_hits"] / bucket["status_total"]
                                      if bucket["status_total"] else None)
     overall = {
@@ -213,6 +241,9 @@ def evaluate_engine_dataset(references, predictions_by_task: dict[str, list[dict
         "event_found": sum(r["event_found"] for r in rows),
         "value_hits": sum(r["value_hits"] for r in rows),
         "value_total": sum(r["value_total"] for r in rows),
+        "strict_explicit_value_hits": sum(r["strict_explicit_value_hits"] for r in rows),
+        "derived_field_count": sum(r["derived_field_count"] for r in rows),
+        "direct_evidence_events": sum(1 for r in rows if r["direct_evidence"]),
         "status_hits": sum(r["status_hits"] for r in rows),
         "status_total": sum(r["status_total"] for r in rows),
         "fabricated_fields": sum(r["fabricated_fields"] for r in rows),
@@ -220,8 +251,28 @@ def evaluate_engine_dataset(references, predictions_by_task: dict[str, list[dict
     overall["event_recall"] = overall["event_found"] / overall["events"] if overall["events"] else 0
     overall["value_accuracy"] = (overall["value_hits"] / overall["value_total"]
                                  if overall["value_total"] else None)
+    overall["strict_explicit_value_accuracy"] = (
+        overall["strict_explicit_value_hits"] / overall["value_total"]
+        if overall["value_total"] else None
+    )
     overall["status_accuracy"] = (overall["status_hits"] / overall["status_total"]
                                   if overall["status_total"] else None)
+    dual_metrics = {
+        "contract": {
+            "description": "Allows US T+1 ex_date derivation and amount-adjacent symbol currency derivation",
+            "value_hits": overall["value_hits"],
+            "value_total": overall["value_total"],
+            "value_accuracy": overall["value_accuracy"],
+        },
+        "strict_explicit": {
+            "description": "Counts only explicit/direct evidence (excludes symbol_derived, context_derived, t_plus_1_derived)",
+            "value_hits": overall["strict_explicit_value_hits"],
+            "value_total": overall["value_total"],
+            "value_accuracy": overall["strict_explicit_value_accuracy"],
+            "derived_field_count": overall["derived_field_count"],
+            "direct_evidence_events": overall["direct_evidence_events"],
+        },
+    }
     schema_issue_rows = [
         {
             "reference_id": r["reference_id"],
@@ -236,4 +287,10 @@ def evaluate_engine_dataset(references, predictions_by_task: dict[str, list[dict
         "same_day_subset_rows": sum(1 for r in rows if r.get("same_day_subset")),
         "issues": schema_issue_rows,
     }
-    return {"overall": overall, "by_action_type": by_type, "rows": rows, "schema_validation": schema_validation}
+    return {
+        "overall": overall,
+        "dual_metrics": dual_metrics,
+        "by_action_type": by_type,
+        "rows": rows,
+        "schema_validation": schema_validation,
+    }

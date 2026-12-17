@@ -112,6 +112,32 @@ VERIFY_MODEL_DEFAULT = "gpt-4.1-mini"
 ESCALATE_MODEL_DEFAULT = "gpt-6.1-sol"
 
 
+def resolve_verify_model(model_id: str | None = None) -> str:
+    """Resolve primary verification model:
+    explicit argument > CA_EVIDENCE_VERIFY_MODEL > CA_EVIDENCE_MODEL_ID > VERIFY_MODEL_DEFAULT.
+    """
+    return (
+        (model_id or "").strip()
+        or os.environ.get("CA_EVIDENCE_VERIFY_MODEL", "").strip()
+        or os.environ.get("CA_EVIDENCE_MODEL_ID", "").strip()
+        or VERIFY_MODEL_DEFAULT
+    )
+
+
+def resolve_escalate_model(model_id: str | None = None) -> str | None:
+    """Resolve escalation model without forcing gpt-6.1-sol on non-GPT local setups (e.g. DashScope DeepSeek)."""
+    explicit = (model_id or "").strip()
+    if explicit:
+        return explicit
+    env_esc = os.environ.get("CA_EVIDENCE_ESCALATE_MODEL", "").strip()
+    if env_esc:
+        return env_esc
+    verify_mid = resolve_verify_model(None)
+    if verify_mid.lower().startswith("gpt-") and not os.environ.get("CA_EVIDENCE_MODEL_ID", "").strip():
+        return ESCALATE_MODEL_DEFAULT
+    return None
+
+
 def _load_prices() -> dict:
     try:
         return json.loads((ROOT / "data/model-prices.json").read_text())
@@ -137,7 +163,7 @@ def _cost_for(model_id: str, tokens_in: int, tokens_out: int) -> float:
 def model_client(model_id: str | None = None):
     load_env(ROOT / ".env.ca-evidence")
     from d2d.ai import client as _client_mod
-    mid = model_id or os.environ.get("CA_EVIDENCE_VERIFY_MODEL") or VERIFY_MODEL_DEFAULT
+    mid = resolve_verify_model(model_id)
     endpoint = os.environ.get(_client_mod.ENV_ENDPOINT, "")
     key = os.environ.get(_client_mod.ENV_API_KEY, "")
     if not (endpoint and key):
@@ -155,7 +181,7 @@ def model_client(model_id: str | None = None):
 
 def _worker_client(model_id: str | None = None):
     load_env(ROOT / ".env.ca-evidence")
-    mid = model_id or os.environ.get("CA_EVIDENCE_VERIFY_MODEL") or VERIFY_MODEL_DEFAULT
+    mid = resolve_verify_model(model_id)
     cache = getattr(_TLS, "clients", None)
     if cache is None:
         cache = _TLS.clients = {}
@@ -456,8 +482,8 @@ def _same_value(field: str, a, b) -> bool:
 
 
 def process_event(ev: dict, cmap: dict, titles: dict, use_llm: bool, force_llm: bool = False,
-                  rules_only: bool = False, verify_model: str = VERIFY_MODEL_DEFAULT,
-                  escalate_model: str = ESCALATE_MODEL_DEFAULT, escalate: bool = True) -> dict | None:
+                  rules_only: bool = False, verify_model: str | None = None,
+                  escalate_model: str | None = None, escalate: bool = True) -> dict | None:
     ticker = ev["security_id"].split(":")[1]
     anchor, anchor_key, anchor_leaked = base.benchmark_anchor(ev)
     if not anchor:
@@ -547,7 +573,10 @@ def process_event(ev: dict, cmap: dict, titles: dict, use_llm: bool, force_llm: 
     key_fields = {"announcement_date", "record_date", "effective_date", "legal_effective_date",
                   "market_effective_date", "completion_date", "cash_consideration", "new_per_old"}
     if use_llm and not rules_only:
-        primary = _worker_client(verify_model)
+        load_env(ROOT / ".env.ca-evidence")
+        effective_verify = resolve_verify_model(verify_model)
+        effective_escalate = resolve_escalate_model(escalate_model)
+        primary = _worker_client(effective_verify)
         if primary:
             profile = PROFILE[ev["family"]]
             if ev["family"] == "MERGER":
@@ -574,13 +603,13 @@ def process_event(ev: dict, cmap: dict, titles: dict, use_llm: bool, force_llm: 
                     escalation_reason.append(f"{k}: unsupported")
             if not fields and rule_snapshot:
                 escalation_reason.append("primary returned no fields")
-            if escalate and escalation_reason and escalate_model and escalate_model != (getattr(primary, "model_id", "") or ""):
-                escalation_client = _worker_client(escalate_model)
+            if escalate and escalation_reason and effective_escalate and effective_escalate != (getattr(primary, "model_id", "") or ""):
+                escalation_client = _worker_client(effective_escalate)
                 if escalation_client:
                     f2, q2, v2, u2 = llm_verify(escalation_client, profile, ctx, docs, rule_snapshot, rule_evidence)
                     if f2 or v2:
                         fields, llm_quotes, verdicts = f2, q2, v2
-                        models_used.append(u2.get("model") or escalate_model)
+                        models_used.append(u2.get("model") or effective_escalate)
                         models_usage.append({k: v for k, v in u2.items() if k != "raw_head"})
                         escalated = True
             for k, v in (fields or {}).items():
@@ -655,10 +684,10 @@ def main() -> None:
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--llm", action="store_true", help="run LLM verification (default when --llm is given)")
     ap.add_argument("--rules-only", action="store_true", help="disable LLM verification for A/B baselines")
-    ap.add_argument("--verify-model", default=os.environ.get("CA_EVIDENCE_VERIFY_MODEL") or VERIFY_MODEL_DEFAULT,
-                    help="primary verifier model (default gpt-4.1-mini)")
-    ap.add_argument("--escalate-model", default=os.environ.get("CA_EVIDENCE_ESCALATE_MODEL") or ESCALATE_MODEL_DEFAULT,
-                    help="escalation verifier for key-field conflicts (default gpt-6.1-sol)")
+    ap.add_argument("--verify-model", default=None,
+                    help="primary verifier model (defaults to CA_EVIDENCE_VERIFY_MODEL > CA_EVIDENCE_MODEL_ID > gpt-4.1-mini)")
+    ap.add_argument("--escalate-model", default=None,
+                    help="escalation verifier for key-field conflicts (defaults to CA_EVIDENCE_ESCALATE_MODEL; disabled on non-GPT local models)")
     ap.add_argument("--no-escalate", action="store_true", help="never escalate conflicting key fields")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--force-llm", action="store_true", help="kept for compatibility; verification always runs")

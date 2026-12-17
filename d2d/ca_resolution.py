@@ -18,6 +18,7 @@ import time
 
 from .ai.usage import scope
 from .batch_audit import digest
+from . import ca_pilot
 from .ca_engine_spec import ENGINE_REQUIRED_FIELDS
 from .ca_profiles import (
     CAProfile,
@@ -159,9 +160,15 @@ def _verify_field_value(kind: str, value: object, phrase: str) -> tuple[bool, ob
         return True, format(target.normalize(), "f") if target == target.to_integral() else str(target), ""
     if kind == "currency":
         code = raw_val.upper()
-        if code == "USD" and ("$" in phrase or re.search(r"\b(?:USD|U\.S\.\s*dollars?|US\$)\b", phrase, re.I)):
+        if code == "USD" and (
+            re.search(r"\$\s*\d", phrase)
+            or re.search(r"\b(?:USD|U\.S\.\s*dollars?|United\s+States\s+dollars?|US\$)\b", phrase, re.I)
+        ):
             return True, "USD", ""
-        if code == "CAD" and re.search(r"\b(?:CAD|C\$|Canadian\s+dollars?)\b", phrase, re.I):
+        if code == "CAD" and (
+            re.search(r"C\$\s*\d", phrase, re.I)
+            or re.search(r"\b(?:CAD|C\$|Canadian\s+dollars?)\b", phrase, re.I)
+        ):
             return True, "CAD", ""
         if re.search(rf"\b{re.escape(code)}\b", phrase, re.I):
             return True, code, ""
@@ -360,17 +367,89 @@ def _value_equal(profile: CAProfile, field: str, left, right) -> bool:
     return str(left).strip().lower() == str(right).strip().lower()
 
 
+_DATE_ROLE_PATTERNS = {
+    "announcement_date": r"announc|declar|approv|board of directors|press release|filed",
+    "record_date": r"record\s+date|of\s+record|record\s+holder|holders?\s+of\s+record|close\s+of\s+business",
+    "ex_date": r"ex[- ]?div|ex[- ]?dist|ex[- ]?date|trading\s+ex|split[- ]?adjusted",
+    "payment_date": r"pay(?:able|ment)?|paid\s+on|distribut",
+    "pay_date": r"pay(?:able|ment)?|paid\s+on|distribut",
+    "effective_date": r"effective|split[- ]?adjusted|begin\s+trading|commence.{0,20}trading|amendment|consummat|distribut",
+    "legal_effective_date": r"filed\s+an\s+amendment|certificate\s+of\s+amendment|effective\s+time|effective",
+    "market_effective_date": r"split[- ]?adjusted|begin\s+trading|commence.{0,20}trading|trading.{0,20}commence|market\s+open",
+    "completion_date": r"complet|clos(?:ed|ing)|consummat|separat|distribut|spin[- ]?off|exchange\s+offer",
+    "distribution_date": r"distribut|payable|paid\s+on|spin[- ]?off|separat",
+    "expiration_date": r"expir|deadline|end\s+of|terminat|close\s+of",
+    "delisting_date": r"delist|remov|withdraw|cease\s+trading|last\s+day|form\s+25|effective",
+    "suspension_start_date": r"suspend|suspension|halt|trading\s+in\s+the\s+securities|commencing",
+}
+
+
+def role_quote_ok(field: str, quote: str, *, passage_quote: str = "") -> bool:
+    """Ported from upstream run_ca_agent._role_quote_ok: guard against role-mismatched
+    date overrides (e.g. moving effective_date/completion_date/record_date onto announcement_date).
+    """
+    q = (quote or "").strip()
+    if field not in _DATE_ROLE_PATTERNS:
+        return bool(q)
+    if not q:
+        return False
+    ctx = passage_quote.strip() if (passage_quote and q in passage_quote) else q
+    if field == "completion_date":
+        announced_completion = bool(re.search(r"announc", ctx, re.I) and re.search(r"complet", ctx, re.I))
+        explicit_role = bool(re.search(
+            r"(?:completed|completion|separation|distribution|spin-off)\s+(?:on|as of)\b|"
+            r"(?:on|as of)\s+[A-Z][a-z]+\s+\d{1,2},\s*\d{4}(?:(?!announc)[^.]){0,80}(?:complet|distribution date|separation date|spin-off)|"
+            r"(?:distribution|separation)\s+date[^.]{0,80}(?:was|is|of)?\s*[A-Z][a-z]+\s+\d{1,2},\s*\d{4}",
+            ctx,
+            re.I,
+        ))
+        if announced_completion and not explicit_role:
+            return False
+    return bool(re.search(_DATE_ROLE_PATTERNS[field], ctx, re.I))
+
+
+def classify_currency_basis(quote: str | None = None, *, value: object = None,
+                            extractor: str | None = None) -> tuple[str | None, str | None]:
+    """Classify (currency_code, basis) rigorously without blind USD defaulting.
+
+    Basis hierarchy aligned with upstream commit 65ff01e:
+      - 'explicit': explicit ISO code (USD/CAD/EUR/GBP), US$/C$, 'U.S. dollars', or XBRL unit
+      - 'symbol_derived': currency symbol directly adjacent to a numeric amount (e.g. '$0.75')
+      - None: unsupported -> caller MUST NOT blindly invent 'USD'
+    """
+    ex = str(extractor or "").lower()
+    q = str(quote or "")
+    val_str = str(value or "")
+    if "explicit" in ex or "xbrl" in ex:
+        code, _ = ca_pilot._currency_with_basis(q)
+        return (code or (val_str.upper() if len(val_str) == 3 else None), "explicit")
+    code, basis = ca_pilot._currency_with_basis(q)
+    if code:
+        return code, basis
+    code, basis = ca_pilot._currency_with_basis(val_str)
+    if code:
+        return code, basis
+    return None, None
+
+
 def _normalize_engine_prediction(profile: CAProfile, ticker: str, cik: str | None,
                                  company_name: str | None, merged_fields: dict,
                                  merged_quotes: dict, not_disclosed: set[str],
                                  sources: list[dict], origin: str,
                                  case_state: str, issues: list[str],
-                                 *, announcement_date: str | None = None) -> dict:
-    """Emit benchmark/engine-compatible prediction with zero fabricated fields."""
+                                 *, announcement_date: str | None = None,
+                                 verdict_log: dict | None = None) -> dict:
+    """Emit benchmark/engine-compatible prediction with zero fabricated fields and explicit basis."""
     fields = dict(merged_fields)
     statuses: dict[str, str] = {}
     derived_fields: set[str] = set()
+    field_basis: dict[str, str] = {}
     quotes = dict(merged_quotes)
+
+    # Consume any extractor-provided currency_basis before normalizing required fields.
+    raw_ccy_basis = fields.pop("currency_basis", None)
+    if isinstance(raw_ccy_basis, str) and raw_ccy_basis:
+        field_basis["currency"] = raw_ccy_basis
 
     # Alias normalization between canonical CA fields and US engine-required fields.
     if profile.action_type in ("REGULAR_CASH_DIVIDEND", "SPECIAL_CASH_DIVIDEND", "RETURN_OF_CAPITAL"):
@@ -382,15 +461,43 @@ def _normalize_engine_prediction(profile: CAProfile, ticker: str, cik: str | Non
             fields["payment_date"] = fields["pay_date"]
             if "pay_date" in quotes:
                 quotes.setdefault("payment_date", quotes["pay_date"])
-        if "amount_per_share" in fields and "currency" not in fields:
-            fields["currency"] = "USD"
+        # Rigorous currency resolution (no blind USD default — aligned with upstream 65ff01e).
+        amt_ctx = " ".join(
+            str(x) for x in (
+                quotes.get("currency"),
+                quotes.get("amount_per_share"),
+                quotes.get("distribution_amount"),
+                fields.get("amount_per_share"),
+                fields.get("distribution_amount"),
+            ) if x not in (None, "")
+        )
+        if fields.get("currency"):
+            inferred_ccy, inferred_basis = classify_currency_basis(amt_ctx)
+            basis = field_basis.get("currency") or inferred_basis or "context_derived"
+            if inferred_basis == "explicit":
+                basis = "explicit"
+            field_basis["currency"] = basis
+            if basis != "explicit":
+                derived_fields.add("currency")
+        elif "amount_per_share" in fields:
+            inferred_ccy, inferred_basis = classify_currency_basis(amt_ctx)
+            if inferred_ccy and inferred_basis:
+                fields["currency"] = inferred_ccy
+                field_basis["currency"] = inferred_basis
+                if inferred_basis != "explicit":
+                    derived_fields.add("currency")
         if profile.action_type == "REGULAR_CASH_DIVIDEND":
             # US T+1 settlement rule (effective 2024-05-28): regular cash dividend
             # ex-date equals record date when no distinct ex-date is disclosed.
             rec = fields.get("record_date")
-            if not fields.get("ex_date") and isinstance(rec, str) and rec >= "2024-05-28":
+            if fields.get("ex_date"):
+                field_basis["ex_date"] = "explicit"
+            elif isinstance(rec, str) and rec >= "2024-05-28":
                 fields["ex_date"] = rec
                 derived_fields.add("ex_date")
+                field_basis["ex_date"] = "t_plus_1_derived"
+        elif fields.get("ex_date"):
+            field_basis["ex_date"] = "explicit"
         if profile.action_type == "RETURN_OF_CAPITAL":
             if "distribution_nature" in fields and "official_capital_return_classification" not in fields:
                 fields["official_capital_return_classification"] = fields["distribution_nature"]
@@ -399,16 +506,34 @@ def _normalize_engine_prediction(profile: CAProfile, ticker: str, cik: str | Non
             fields["split_direction"] = fields["direction"]
         if "effective_date" in fields and "ex_date" not in fields:
             fields["ex_date"] = fields.get("market_effective_date") or fields["effective_date"]
+        if fields.get("ex_date"):
+            field_basis["ex_date"] = "explicit"
     elif profile.action_type == "STOCK_OR_BONUS_DIVIDEND":
         if "ratio" in fields and "split_ratio" not in fields:
             fields["split_ratio"] = fields["ratio"]
         fields["split_direction"] = "bonus"
         if not fields.get("ex_date") and fields.get("distribution_date"):
             fields["ex_date"] = fields["distribution_date"]
+        if fields.get("ex_date"):
+            field_basis["ex_date"] = "explicit"
     elif profile.action_type == "DEMERGER_OR_SPIN_OFF":
         if "distribution_ratio" in fields and "stock_rate" not in fields:
             fields["stock_rate"] = fields["distribution_ratio"]
     elif profile.action_type == "BUYBACK_OR_TENDER":
+        if fields.get("currency"):
+            ccy_ctx = " ".join(
+                str(x) for x in (
+                    quotes.get("currency"), quotes.get("buyback_price"),
+                    quotes.get("authorization_amount"), fields.get("buyback_price"),
+                ) if x not in (None, "")
+            )
+            _c, inferred_basis = classify_currency_basis(ccy_ctx)
+            basis = field_basis.get("currency") or inferred_basis or "symbol_derived"
+            if inferred_basis == "explicit":
+                basis = "explicit"
+            field_basis["currency"] = basis
+            if basis != "explicit":
+                derived_fields.add("currency")
         # Event date for US buyback authorizations/executions defaults to the announcement/disclosure date
         # when not explicitly extracted as a tender expiration/event date.
         if announcement_date:
@@ -422,6 +547,21 @@ def _normalize_engine_prediction(profile: CAProfile, ticker: str, cik: str | Non
                 and not fields.get("expiration_date")
             ):
                 fields["event_date"] = str(announcement_date)
+    elif profile.action_type == "RIGHTS_ISSUE":
+        if fields.get("currency"):
+            ccy_ctx = " ".join(
+                str(x) for x in (
+                    quotes.get("currency"), quotes.get("subscription_price"),
+                    fields.get("subscription_price"),
+                ) if x not in (None, "")
+            )
+            _c, inferred_basis = classify_currency_basis(ccy_ctx)
+            basis = field_basis.get("currency") or inferred_basis or "symbol_derived"
+            if inferred_basis == "explicit":
+                basis = "explicit"
+            field_basis["currency"] = basis
+            if basis != "explicit":
+                derived_fields.add("currency")
     elif profile.action_type == "MERGER_AND_ACQUISITION":
         # Strip non-numeric prose from stock_term (e.g. 'all-stock transaction')
         st_val = fields.get("stock_term")
@@ -451,9 +591,30 @@ def _normalize_engine_prediction(profile: CAProfile, ticker: str, cik: str | Non
             fields["receiving_security"] = None
             fields["receiving_currency"] = None
 
-        # Populate cash_ccy for cash / mixed consideration when omitted
-        if has_cash and not fields.get("cash_ccy"):
-            fields["cash_ccy"] = "USD"
+        # Populate cash_ccy only when currency evidence exists (no blind USD default).
+        if has_cash:
+            cash_ctx = " ".join(
+                str(x) for x in (
+                    quotes.get("cash_ccy"), quotes.get("cash_term"),
+                    fields.get("cash_term"),
+                ) if x not in (None, "")
+            )
+            inferred_ccy, inferred_basis = classify_currency_basis(cash_ctx)
+            if fields.get("cash_ccy"):
+                basis = inferred_basis or field_basis.get("currency") or "context_derived"
+                field_basis["cash_ccy"] = basis
+                if basis != "explicit":
+                    derived_fields.add("cash_ccy")
+            elif inferred_ccy and inferred_basis:
+                fields["cash_ccy"] = inferred_ccy
+                field_basis["cash_ccy"] = inferred_basis
+                if inferred_basis != "explicit":
+                    derived_fields.add("cash_ccy")
+            elif fields.get("currency") and field_basis.get("currency"):
+                fields["cash_ccy"] = fields["currency"]
+                field_basis["cash_ccy"] = field_basis["currency"]
+                if field_basis["cash_ccy"] != "explicit":
+                    derived_fields.add("cash_ccy")
 
         # Enrich acquirer_identity with SEC submissions company_name when the filing issuer is the acquirer
         tgt_norm = str(fields.get("target_identity") or "").strip().lower()
@@ -464,7 +625,7 @@ def _normalize_engine_prediction(profile: CAProfile, ticker: str, cik: str | Non
             if not issuer_is_target and (not acq_raw or acq_raw.upper() == ticker.upper()):
                 fields["acquirer_identity"] = company_name
 
-        # For stock or mixed deals, resolve generic receiving_security to acquirer entity & fill receiving_currency
+        # For stock or mixed deals, resolve generic receiving_security to acquirer entity & evidenced receiving_currency
         if has_stock or ctype in ("stock", "mixed"):
             rec_sec = str(fields.get("receiving_security") or "").strip()
             generic_sec = (
@@ -479,8 +640,33 @@ def _normalize_engine_prediction(profile: CAProfile, ticker: str, cik: str | Non
             )
             if generic_sec and fields.get("acquirer_identity"):
                 fields["receiving_security"] = str(fields["acquirer_identity"])
-            if fields.get("receiving_security") and not fields.get("receiving_currency"):
-                fields["receiving_currency"] = "USD"
+            if fields.get("receiving_security"):
+                rec_ctx = " ".join(
+                    str(x) for x in (
+                        quotes.get("receiving_currency"), quotes.get("receiving_security"),
+                        quotes.get("stock_term"),
+                    ) if x not in (None, "")
+                )
+                inferred_ccy, inferred_basis = classify_currency_basis(rec_ctx)
+                if fields.get("receiving_currency"):
+                    basis = inferred_basis or "context_derived"
+                    field_basis["receiving_currency"] = basis
+                    if basis != "explicit":
+                        derived_fields.add("receiving_currency")
+                elif inferred_ccy and inferred_basis:
+                    fields["receiving_currency"] = inferred_ccy
+                    field_basis["receiving_currency"] = inferred_basis
+                    if inferred_basis != "explicit":
+                        derived_fields.add("receiving_currency")
+                elif fields.get("cash_ccy") or fields.get("currency"):
+                    # Deal-evidenced currency propagated as context_derived (never marked explicit).
+                    fields["receiving_currency"] = fields.get("cash_ccy") or fields.get("currency")
+                    field_basis["receiving_currency"] = "context_derived"
+                    derived_fields.add("receiving_currency")
+                elif re.search(r"\b(?:NYSE|Nasdaq|NYSE\s+American)\b", rec_ctx, re.I):
+                    fields["receiving_currency"] = "USD"
+                    field_basis["receiving_currency"] = "context_derived"
+                    derived_fields.add("receiving_currency")
 
         existing_ed = fields.get("event_dates")
         ed_dict: dict[str, str] = {}
@@ -529,7 +715,7 @@ def _normalize_engine_prediction(profile: CAProfile, ticker: str, cik: str | Non
 
     for key, val in list(fields.items()):
         if key not in statuses and val not in (None, "", [], {}):
-            statuses[key] = "PRESENT"
+            statuses[key] = "DERIVED" if key in derived_fields else "PRESENT"
     for key in not_disclosed:
         if fields.get(key) in (None, "", [], {}):
             statuses.setdefault(key, "NOT_DISCLOSED_AT_ANNOUNCEMENT")
@@ -542,16 +728,46 @@ def _normalize_engine_prediction(profile: CAProfile, ticker: str, cik: str | Non
             seen_urls.add(url)
             dedup_sources.append(src)
 
-    return {
+    # Confidence preserves HIGH semantics while explicitly surfacing direct_evidence / evidence_authority.
+    req_derived = sorted(k for k in required if statuses.get(k) == "DERIVED")
+    req_missing = [k for k in required if statuses.get(k) == "NOT_DISCLOSED_AT_ANNOUNCEMENT"]
+    req_present = [k for k in required if statuses.get(k) in {"PRESENT", "DERIVED"}]
+    direct_evidence = len(req_derived) == 0
+    evidence_authority = "direct_only" if direct_evidence else "includes_derived"
+    if not req_missing and case_state != "human_review_required":
+        conf_level = "HIGH"
+    elif req_present:
+        conf_level = "MEDIUM"
+    else:
+        conf_level = "LOW"
+
+    currency_basis = field_basis.get("currency") or field_basis.get("cash_ccy") or field_basis.get("receiving_currency")
+    ex_date_basis = field_basis.get("ex_date")
+
+    out = {
         "action_type": profile.action_type,
         "fields": fields,
         "field_status": statuses,
+        "field_basis": field_basis,
+        "currency_basis": currency_basis,
+        "ex_date_basis": ex_date_basis,
+        "direct_evidence": direct_evidence,
+        "evidence_authority": evidence_authority,
+        "confidence": {
+            "level": conf_level,
+            "direct_evidence": direct_evidence,
+            "evidence_authority": evidence_authority,
+            "derived_fields": req_derived,
+        },
         "quotes": quotes,
         "sources": dedup_sources,
         "origin": origin,
         "case_state": case_state,
         "issues": issues,
     }
+    if verdict_log:
+        out["verdict_log"] = dict(verdict_log)
+    return out
 
 
 def build_ca_case(row: dict, profile: CAProfile, cache, window: list[str],
@@ -569,6 +785,7 @@ def build_ca_case(row: dict, profile: CAProfile, cache, window: list[str],
     pending = []
     merged_fields: dict = {}
     merged_quotes: dict = {}
+    verdict_log: dict[str, str] = {}
     not_disclosed: set[str] = set()
     all_sources: list[dict] = []
     used_rule = False
@@ -658,13 +875,28 @@ def build_ca_case(row: dict, profile: CAProfile, cache, window: list[str],
             and not rule_fields
         )
         doc_fields = {}
+        passage_quote = str((risk or {}).get("quote") or "")
         if not is_historical:
-            # Prefer grounded model_fields when available (exact verbatim quote), fill gaps from rule_fields
+            # Override discipline ported from upstream run_ca_agent.py:
+            # Allow grounded LLM values to fill missing fields or confirm rule values,
+            # but only override a conflicting rule date value when the supporting quote
+            # is role-consistent (role_quote_ok).
             for k, v in model_fields.items():
+                m_quote = model_quotes.get(k, "")
+                if k in rule_fields and not _value_equal(profile, k, rule_fields[k], v):
+                    if k in _DATE_ROLE_PATTERNS and not role_quote_ok(k, m_quote, passage_quote=passage_quote):
+                        verdict_log[k] = "override_blocked_role_mismatch"
+                        issues.add("override_blocked_role_mismatch")
+                        continue
+                    verdict_log[k] = "corrected"
+                elif k in rule_fields:
+                    verdict_log.setdefault(k, "confirmed")
+                else:
+                    verdict_log.setdefault(k, "added")
                 doc_fields[k] = v
                 used_model = True
-                if k in model_quotes:
-                    merged_quotes.setdefault(k, model_quotes[k])
+                if m_quote:
+                    merged_quotes.setdefault(k, m_quote)
             for k, v in rule_fields.items():
                 if k not in doc_fields:
                     doc_fields[k] = v
@@ -760,6 +992,7 @@ def build_ca_case(row: dict, profile: CAProfile, cache, window: list[str],
         merged_fields, merged_quotes, not_disclosed, all_sources,
         origin, state, sorted({p["reason"] for p in pending}),
         announcement_date=announcement_date,
+        verdict_log=verdict_log,
     )
     return case, prediction
 
@@ -768,6 +1001,8 @@ __all__ = [
     "ca_passages",
     "ca_verify_terms",
     "ca_semantic_check",
+    "classify_currency_basis",
+    "role_quote_ok",
     "build_ca_case",
     "publish_research_states",
     "review_work",

@@ -56,6 +56,7 @@ from d2d.research_tools import issuer_fetcher_factories
 from d2d.security_master import (
     defaults as security_master_defaults,
     historical_identities as security_master_historical,
+    merged_ir_origins as security_master_merged_ir,
 )
 from d2d.snapshots import atomic_write
 from d2d.sources.sec import SecAdapter
@@ -438,8 +439,12 @@ def _render_summary_md(args, out_dir: Path, cfg: dict, task_results: list[dict],
         f"- **References Evaluated**: `{overall.get('events', 0)}`",
         f"- **Event Recall**: `{overall.get('event_found', 0)}/{overall.get('events', 0)}` "
         f"({(overall.get('event_recall') or 0) * 100:.1f}%)",
-        f"- **Value Accuracy**: `{overall.get('value_hits', 0)}/{overall.get('value_total', 0)}` "
+        f"- **Value Accuracy (Contract)**: `{overall.get('value_hits', 0)}/{overall.get('value_total', 0)}` "
         f"({((overall.get('value_accuracy') or 0) * 100):.1f}%)",
+        f"- **Value Accuracy (Strict Explicit-Only)**: `{overall.get('strict_explicit_value_hits', 0)}/{overall.get('value_total', 0)}` "
+        f"({((overall.get('strict_explicit_value_accuracy') or 0) * 100):.1f}%) "
+        f"| direct-evidence events: `{overall.get('direct_evidence_events', 0)}/{overall.get('event_found', 0)}` "
+        f"| derived fields: `{overall.get('derived_field_count', 0)}`",
         f"- **Status Accuracy**: `{overall.get('status_hits', 0)}/{overall.get('status_total', 0)}` "
         f"({((overall.get('status_accuracy') or 0) * 100):.1f}%)",
         f"- **Fabricated Fields**: `{overall.get('fabricated_fields', 0)}`",
@@ -530,6 +535,8 @@ def main() -> None:
     ap.add_argument("--no-12k", action="store_true")
     ap.add_argument("--no-issuer-q4", action="store_true")
     ap.add_argument("--max-sec-requests", type=int, default=500)
+    ap.add_argument("--ledger-db", type=Path, default=None,
+                    help="Optional SQLite path to append 11-CA predictions into d2d.ledger")
     args = ap.parse_args()
 
     out_dir = args.out_dir.resolve()
@@ -570,7 +577,8 @@ def main() -> None:
     ref_task_ids = [task.task_id for task in tasks for _ in task.reference_ids]
 
     shared_model, model_cfg = _build_model_client(args, out_dir)
-    builtin_ciks, builtin_homes = security_master_defaults()
+    builtin_ciks, _builtin_homes = security_master_defaults()
+    builtin_homes = security_master_merged_ir()
     builtin_ciks = {**security_master_historical(), **builtin_ciks}
 
     access_batch = SourceAccessBatch()
@@ -647,6 +655,22 @@ def main() -> None:
     with closing(sqlite3.connect(events_db)) as db:
         published_cases = publish_research_states(db, all_cases) if all_cases else []
         queue = review_work(db)
+
+    if args.ledger_db is not None:
+        from d2d import ledger as ca_ledger
+        run_id = f"ca-blind-{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}"
+        with closing(ca_ledger.connect(args.ledger_db)) as lconn:
+            ca_ledger.run_start(lconn, run_id, args={"groundtruth": str(args.groundtruth), "tasks": len(task_results)})
+            recorded = 0
+            for res in task_results:
+                inp = res.get("input") or {}
+                for pred in res.get("predictions") or []:
+                    ca_ledger.record_ca_prediction(
+                        lconn, run_id, inp.get("ticker", ""), inp.get("announcement_date", ""),
+                        pred, model_used=str(model_cfg.get("model_id") or "rules-only"),
+                    )
+                    recorded += 1
+            ca_ledger.run_finish(lconn, run_id, stats={"tasks": len(task_results), "predictions_recorded": recorded})
 
     evaluation = evaluate_engine_dataset(refs, predictions_by_task, task_ids=ref_task_ids)
     usage = _load_usage_summary(out_dir / "model-usage.sqlite", out_dir / "model-budget.sqlite")

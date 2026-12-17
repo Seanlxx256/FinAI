@@ -71,11 +71,35 @@ def _money(number: str, scale: str | None) -> str | None:
     return str(value * factor)
 
 
-def _currency(text: str) -> str:
-    for symbol, code in _CURRENCY.items():
-        if symbol in text:
-            return code
-    return "USD"
+def _currency_with_basis(text: str) -> tuple[str | None, str | None]:
+    """Infer currency code + evidence basis without blind USD defaulting.
+
+    Returns (code, basis) where basis is 'explicit' (ISO code, US$/C$, 'U.S. dollars')
+    or 'symbol_derived' (currency symbol directly adjacent to a numeric amount),
+    or (None, None) when no currency evidence is present.
+    """
+    if not text:
+        return None, None
+    if re.search(r"US\$|\bUSD\b|U\.S\.\s*dollars?|United\s+States\s+dollars?", text, re.I):
+        return "USD", "explicit"
+    if re.search(r"C\$|CAD\$|\bCAD\b|Canadian\s+dollars?", text, re.I):
+        return "CAD", "explicit"
+    if re.search(r"\bEUR\b|\beuros?\b", text, re.I):
+        return "EUR", "explicit"
+    if re.search(r"\bGBP\b|pounds?\s+sterling", text, re.I):
+        return "GBP", "explicit"
+    if re.search(r"\$\s*\d", text):
+        return "USD", "symbol_derived"
+    if re.search(r"€\s*\d", text):
+        return "EUR", "symbol_derived"
+    if re.search(r"£\s*\d", text):
+        return "GBP", "symbol_derived"
+    return None, None
+
+
+def _currency(text: str) -> str | None:
+    code, _basis = _currency_with_basis(text)
+    return code
 
 
 def _stage(text: str) -> str | None:
@@ -125,14 +149,20 @@ def extract_buyback(text: str) -> dict:
         value = _money(amount.group(1), amount.group(2))
         if value:
             fields["authorization_amount"] = value
-            fields["currency"] = _currency(amount.group(0))
+            ccy, basis = _currency_with_basis(amount.group(0))
+            if ccy:
+                fields["currency"] = ccy
+                fields["currency_basis"] = basis
 
     price = re.search(
         r"\$\s*(\d+(?:\.\d+)?)\s*(?:to|through|and|-|–)\s*\$\s*(\d+(?:\.\d+)?)"
         r"\s*(?:per share)?", text, re.I)
     if price:
         fields["price_range"] = {"min": price.group(1), "max": price.group(2)}
-        fields["currency"] = _currency(price.group(0))
+        ccy, basis = _currency_with_basis(price.group(0))
+        if ccy and (not fields.get("currency") or basis == "explicit"):
+            fields["currency"] = ccy
+            fields["currency_basis"] = basis
 
     # Single per-share buyback/tender price (average execution price or fixed tender price).
     for bp_rx in (
@@ -147,7 +177,10 @@ def extract_buyback(text: str) -> dict:
                 continue
             num = bp.group(1).replace(",", "")
             fields["buyback_price"] = f"${num} per share"
-            fields.setdefault("currency", _currency(bp.group(0)))
+            ccy, basis = _currency_with_basis(bp.group(0))
+            if ccy and not fields.get("currency"):
+                fields["currency"] = ccy
+                fields["currency_basis"] = basis
             break
 
     # Buyback ratio (% of outstanding shares authorized or repurchased).

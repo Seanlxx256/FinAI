@@ -47,7 +47,25 @@ CREATE TABLE IF NOT EXISTS checkpoints(source TEXT, key TEXT, value TEXT, update
   PRIMARY KEY(source, key));
 """
 
-AUTHORITY = {"human": 5, "rule+llm_confirmed": 4, "llm_verified": 4, "rule": 3, "llm": 2}
+AUTHORITY = {
+    "human": 5,
+    "rule+llm_confirmed": 4,
+    "llm_verified": 4,
+    "rule": 3,
+    "llm": 2,
+    "derived": 2,
+}
+
+# 11-CA confirmation-phase fields (extended from legacy 4-family completion_date/child_ticker)
+CONFIRMATION_PHASE_FIELDS = {
+    "completion_date",
+    "child_ticker",
+    "effective_date",
+    "legal_effective_date",
+    "market_effective_date",
+    "delisting_date",
+    "suspension_end_date",
+}
 
 
 def now_iso() -> str:
@@ -160,7 +178,7 @@ def record_event(conn, run_id: str, event_key: str, ticker: str, family: str, an
         method = entry.get("extractor") or ("rule" if model_used == "rules-only" else "llm")
         if method not in AUTHORITY and not method.startswith(("issuer", "rule", "announcement")):
             method = "llm"
-        phase = "confirmation" if field in ("completion_date", "child_ticker") else "announced"
+        phase = "confirmation" if field in CONFIRMATION_PHASE_FIELDS else "announced"
         authority = _authority(method)
         # Check current highest-authority observation for this field.
         cur = conn.execute("SELECT * FROM observations WHERE event_key=? AND field=? AND status='active' "
@@ -256,6 +274,76 @@ def as_of(conn, known_at: str) -> dict:
                                 "anchor_date": ev["anchor_date"], "fields": fields,
                                 "field_meta": meta}
     return out
+
+
+def record_ca_prediction(conn, run_id: str, ticker: str, announcement_date: str,
+                         prediction: dict, *, docs_by_url: dict | None = None,
+                         observed_at: str | None = None, model_used: str = "") -> dict:
+    """Adapter for writing a local 11-CA engine prediction into the append-only ledger.
+
+    Preserves bitemporal auditability, assigns lower authority ('derived'=2) to derived
+    fields so direct/explicit observations always take precedence, and keys events by
+    (ticker, action_type, announcement_date).
+    """
+    action_type = str(prediction.get("action_type") or "UNKNOWN").strip().upper()
+    event_key = f"{ticker.upper()}:{action_type}:{announcement_date}"
+    fields = prediction.get("fields") or {}
+    field_status = prediction.get("field_status") or {}
+    field_basis = prediction.get("field_basis") or {}
+    quotes = prediction.get("quotes") or {}
+    sources = prediction.get("sources") or []
+    verdict_log = prediction.get("verdict_log") or {}
+    origin = str(prediction.get("origin") or "rule")
+    primary_src = sources[0] if sources else {}
+
+    flat_fields: dict[str, str] = {}
+    evidence: list[dict] = []
+    for key, val in fields.items():
+        if val in (None, "", [], {}):
+            continue
+        str_val = json.dumps(val, sort_keys=True, ensure_ascii=False) if isinstance(val, (dict, list)) else str(val)
+        flat_fields[key] = str_val
+        is_derived = (
+            field_status.get(key) == "DERIVED"
+            or (isinstance(field_basis.get(key), str) and field_basis[key].endswith("derived"))
+        )
+        verdict = verdict_log.get(key)
+        if is_derived:
+            extractor = "derived"
+        elif verdict == "confirmed":
+            extractor = "rule+llm_confirmed"
+        elif verdict in ("corrected", "added"):
+            extractor = "llm_verified"
+        elif origin == "llm+rule":
+            extractor = "rule+llm_confirmed"
+        elif origin == "llm":
+            extractor = "llm"
+        else:
+            extractor = "rule"
+        evidence.append({
+            "field": key,
+            "value": str_val,
+            "quote": str(quotes.get(key) or ""),
+            "url": str(primary_src.get("url") or ""),
+            "form": str(primary_src.get("form") or ""),
+            "filed": str(primary_src.get("filed") or announcement_date),
+            "extractor": extractor,
+        })
+
+    return record_event(
+        conn,
+        run_id=run_id,
+        event_key=event_key,
+        ticker=ticker.upper(),
+        family=action_type,
+        anchor_date=announcement_date,
+        anchor_kind="announcement_date",
+        fields=flat_fields,
+        evidence=evidence,
+        observed_at=observed_at,
+        docs_by_url=docs_by_url,
+        model_used=model_used or origin,
+    )
 
 
 def change_log(conn, since: str | None = None, event_key: str | None = None) -> list[dict]:
