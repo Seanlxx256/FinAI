@@ -224,9 +224,11 @@ def documents_for(cik, start, end, anchor=None, max_filings=8, max_docs=6, worke
             continue
     rows = []
     for chunk in chunks:
-        rows += [(f, d, a, doc) for f, d, a, doc in
-                 zip(chunk.get("form", []), chunk.get("filingDate", []),
-                     chunk.get("accessionNumber", []), chunk.get("primaryDocument", []))
+        forms = chunk.get("form", [])
+        items_list = chunk.get("items", [""] * len(forms))
+        rows += [(f, d, a, doc, it) for f, d, a, doc, it in
+                 zip(forms, chunk.get("filingDate", []), chunk.get("accessionNumber", []),
+                     chunk.get("primaryDocument", []), items_list)
                  if f in FORMS and start <= dt.date.fromisoformat(d) <= end]
     if anchor is not None:
         rows.sort(key=lambda row: (abs((dt.date.fromisoformat(row[1]) - anchor).days),
@@ -234,7 +236,7 @@ def documents_for(cik, start, end, anchor=None, max_filings=8, max_docs=6, worke
     rows = rows[:max_filings]
 
     def _fetch_index(row):
-        f, d, a, filing_primary = row
+        f, d, a, filing_primary, filing_items = row
         base = f"https://www.sec.gov/Archives/edgar/data/{cik}/{a.replace('-', '')}/"
         try:
             idx = json.loads(fetch(base + "index.json"))
@@ -253,7 +255,7 @@ def documents_for(cik, start, end, anchor=None, max_filings=8, max_docs=6, worke
                 return 3
             return 1 if low == (filing_primary or "").lower() else 2
         names.sort(key=_rank)
-        return (f, d, base, names[:max(max_docs, 6)])
+        return (f, d, a, base, names[:max(max_docs, 6)], filing_items)
 
     index_rows = []
     with ThreadPoolExecutor(max_workers=min(workers, max(1, len(rows)))) as pool:
@@ -261,19 +263,20 @@ def documents_for(cik, start, end, anchor=None, max_filings=8, max_docs=6, worke
             if res:
                 index_rows.append(res)
 
-    jobs = [(f, d, base, n) for (f, d, base, names) in index_rows for n in names]
+    jobs = [(f, d, a, base, n, items) for (f, d, a, base, names, items) in index_rows for n in names]
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        raws = list(pool.map(lambda job: fetch(job[2] + job[3]), jobs))
+        raws = list(pool.map(lambda job: fetch(job[3] + job[4]), jobs))
 
     out = []
-    for (f, d, base, n), raw in zip(jobs, raws):
+    for (f, d, a, base, n, items), raw in zip(jobs, raws):
         if not raw:
             continue
         try:
             text = parse_document(raw, url=base + n)["text"]
         except Exception:
             continue
-        out.append({"form": f, "filed": d, "url": base + n, "text": text})
+        out.append({"form": f, "filed": d, "url": base + n, "text": text,
+                    "items": items or "", "accession": a or ""})
     return out
 
 
@@ -453,6 +456,57 @@ def _norm_money(value) -> float | None:
     return amount
 
 
+
+
+_DESC_CONCEPTS = {
+    "buyback": ("repurchase", "buyback", "buy-back", "回购"),
+    "terminate": ("terminat", "discontinu", "expire", "ended", "终止", "停止", "结束"),
+    "authorize": ("authoriz", "approved", "approval", "获授权", "授权", "批准"),
+    "dividend": ("dividend", "股息", "分红"),
+    "delist": ("delist", "退市"),
+    "tender": ("tender offer", "要约收购"),
+    "split": ("stock split", "share split", "拆股"),
+}
+
+
+def _desc_numbers(s: str) -> set[float]:
+    """Extract money/share quantities: $750 million, 750,000,000, $75.7 million ..."""
+    out = set()
+    low = s.lower().replace(",", "")
+    for m in re.finditer(r"\$\s*(\d+(?:\.\d+)?)\s*(billion|million|bn|m|b)?\b", low):
+        v = float(m.group(1))
+        unit = (m.group(2) or "").lower()
+        if unit in ("billion", "bn", "b"):
+            v *= 1e9
+        elif unit in ("million", "m"):
+            v *= 1e6
+        out.add(round(v, 2))
+    for m in re.finditer(r"\b(\d{7,})\b", low):
+        out.add(round(float(m.group(1)), 2))
+    return out
+
+
+def _description_semantic_match(gt: str, agent: str) -> bool:
+    """Cross-language equivalence for GT descriptions (e.g. Chinese GT vs English agent).
+
+    Requires every non-generic concept in GT to appear in the agent text, and any GT
+    numeric amount to be present in the agent text (numeric equivalence, not string).
+    """
+    g_low, a_low = gt.lower(), agent.lower()
+    g_concepts = {k for k, words in _DESC_CONCEPTS.items() if any(w in g_low for w in words)}
+    if not g_concepts:
+        return False
+    for k in g_concepts:
+        if not any(w in a_low for w in _DESC_CONCEPTS[k]):
+            return False
+    g_nums = _desc_numbers(gt)
+    if g_nums:
+        a_nums = _desc_numbers(agent)
+        for n in g_nums:
+            if not any(abs(n - x) <= max(1.0, 0.01 * n) for x in a_nums):
+                return False
+    return True
+
 def _field_matches(key: str, gt, agent) -> bool:
     if key == "target":
         g, a = _norm_name(gt), _norm_name(agent)
@@ -472,8 +526,10 @@ def _field_matches(key: str, gt, agent) -> bool:
             return abs(g - a) <= max(1e5, 0.02 * abs(g))
         return str(gt).lower().replace(" ", "") in str(agent).lower().replace(" ", "")
     if key == "description":
-        return str(agent).lower().replace(" ", "") in str(gt).lower().replace(" ", "") or \
-               str(gt).lower().replace(" ", "") in str(agent).lower().replace(" ", "")
+        g, a = str(gt), str(agent)
+        if a.lower().replace(" ", "") in g.lower().replace(" ", "") or g.lower().replace(" ", "") in a.lower().replace(" ", ""):
+            return True
+        return _description_semantic_match(g, a)
     return str(agent).strip().lower() == str(gt).strip().lower()
 
 

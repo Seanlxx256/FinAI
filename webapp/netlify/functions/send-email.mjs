@@ -11,12 +11,19 @@ export default async (req) => {
   const csv = String(body.csv || "");
   if (!csv || csv.length > 6_000_000) return json(400, { error: "missing csv" });
   const filename = String(body.filename || "ca-evidence.csv").replace(/[^A-Za-z0-9._-]/g, "_");
+  const attachments = [{ filename, content: Buffer.from(csv).toString("base64") }];
+  let xlsxName = "";
+  if (body.xlsx_base64) {
+    xlsxName = String(body.xlsx_filename || "ca-evidence.xlsx").replace(/[^A-Za-z0-9._-]/g, "_");
+    attachments.push({ filename: xlsxName, content: String(body.xlsx_base64) });
+  }
   const payload = {
     from: process.env.RESEND_FROM || "FinAI CA Evidence <onboarding@resend.dev>",
     to,
     subject: String(body.subject || "CA Evidence export").slice(0, 200),
-    text: String(body.message || "") + `\n\nRows: ${body.rows || ""}\nFile: ${filename}\n`,
-    attachments: [{ filename, content: Buffer.from(csv).toString("base64") }],
+    text: String(body.message || "") + `\n\nRows: ${body.rows || ""}\nAttached: ${filename}` + (xlsxName ? `, ${xlsxName}` : "") + "\n",
+    ...(body.html ? { html: String(body.html) } : {}),
+    attachments,
   };
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
@@ -25,7 +32,7 @@ export default async (req) => {
   });
   const out = await res.json().catch(() => ({}));
   if (!res.ok) return json(502, { error: out.message || "resend error" });
-  return json(200, { mode: "smtp", to, filename, provider: "resend" });
+  return json(200, { mode: "smtp", to, filename, attachments: [filename, ...(xlsxName ? [xlsxName] : [])], provider: "resend" });
 };
 function json(code, payload) {
   return new Response(JSON.stringify(payload), { status: code, headers: { "Content-Type": "application/json" } });

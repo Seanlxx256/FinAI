@@ -6,17 +6,18 @@
 
 | 数据 | 来源 |
 |---|---|
-| 40 笔股息权威跑 | `/tmp/full40final`（results.json + events.sqlite + model-budget.sqlite）|
+| 40 笔股息权威跑 | `reports/run-snapshot-2026-12-16/`（**core6 rules-only run，2026-12-16，36/40**；announcement/amount/ex-date/record/pay/currency 六个核心字段；旧 4-core LLM agent run 保存在 git 历史与 `reports/full40-auto-results.json`）|
 | 证据 URL | discovery 候选的 accession（SEC 归档目录）/ 发行人 Q4 feed |
 | 置信度 | 完整性 2 + 权威性 2 + 一致性 1（满分 5）|
 | 耗时/调用/tokens/成本 | model-budget reservation 的 input/output tokens、latency；按 `data/model-prices.json` 估算 |
-| 非股息 17 例 | `reports/other-ca-baseline.csv` |
-| 加拿大试点 | `data/canada-ir-sites.csv` + Q4 抽取验证值 |
+| 非股息 PIT（20 runnable）| `reports/non-dividend-pit-results.jsonl`（ticker+公告日；**full 12/20、PIT 18/18、family 20/20**、CLEAN 8/8、overlay 12 题；late-disclosed 字段单列；组合 provenance 见 manifest）；旧 17/20 泄漏口径已不在页面使用 |
+| 加拿大 20 家现金股息 | `reports/canada-runner-results.jsonl`（18 家 verified + 2 blocked RY/ATD）；GT `data/canada-gt-draft.json`；TMX/SEC/Q4 证据 |
 
 ## 重新生成数据
 
 ```bash
-python3 webapp/build_data.py      # 生成 webapp/data.json + data.js
+python3 webapp/build_data.py      # 生成 webapp/data.json + data.js（默认取 CA_RUN_DIR / 指针 / 快照 reports/run-snapshot-2026-12-16）
+CA_RUN_DIR=/path/to/run python3 webapp/build_data.py   # 指定其他股息 run
 ```
 
 ## 本地预览
@@ -37,7 +38,12 @@ cd webapp && python3 -m http.server 8899 --bind 127.0.0.1
 ## Export & email
 
 - **Export CSV** — one click downloads the currently filtered table as
-  `ca-evidence-<timestamp>.csv` (all columns incl. evidence URLs, confidence parts, missing fields, review notes).
+  `ca-evidence-<timestamp>.csv` (UTF-8 BOM + CRLF, opens cleanly in Excel):
+  short scannable columns, per-channel evidence URL columns (SEC/T1, IR/T3,
+  Exchange/T2), a human-readable **Field Check** (`all 3 fields match ✓` or
+  exact GT mismatches), confidence as `5/5 (C2/A2/V1)`, missing fields and
+  review notes. Full evidence quotes remain in the row detail view; the same
+  readable CSV is attached by the email action.
 - **Send email** — opens a dialog; recipients, subject and message are prefilled from localStorage.
   The server attaches the same CSV and sends it through SMTP when configured:
 
@@ -95,3 +101,103 @@ python3 webapp/server.py        # or copy webapp/ to nginx; SMTP env vars as abo
 - Evidence URLs now point to the specific source document (SEC `.../document.htm`, issuer press release) rather than the EDGAR filing directory, and include the quote extracted from that document. Q4 candidates resolve to the issuer press-release URL when available.
 - Dividend evidence is derived from `research.sqlite.occurrence` + snapshot metadata; non-dividend evidence comes from each runner result's `evidence` array (field → URL + quote).
 - Rebuild after any data change: `python3 webapp/build_data.py` (cache-bust hashes in `index.html` are refreshed automatically).
+
+## Update 2026-12-15 (model column)
+- Main table and CSV now include **Model** (per row): `gpt-4.1-mini` (default verifier), `gpt-4.1-mini+gpt-6.1-sol` (escalated on key date/amount conflicts), `gpt-6.1-sol` (dividend pipeline runs), `rules-only`.
+- Detail view lists each model's calls / tokens / cost and the escalation reason.
+
+
+### Readable email CSV (2026-12-15)
+The CSV attached by **Send email** / **Download CSV** in the email dialog (and the main
+Export CSV button) is now built by `webapp/export.js`:
+
+- UTF-8 **BOM + CRLF**, so Excel opens it without mojibake (Chinese review notes included).
+- One row per CA event, 19 short columns instead of one giant evidence/URL blob:
+  `Ticker, Region, CA Type, Model, Announcement Date, Event Date, Event Type,
+  Amount / Ratio, Payment Date, Status, Confidence, GT Result, Field Check,
+  Missing Fields, SEC/T1 URL(s), IR/T3 URL(s), Exchange/T2 URL(s), Evidence Count, Review Note`.
+- Per-channel evidence URLs (one per line inside the cell) instead of semicolon-joined URLs.
+- Human-readable GT check, e.g. `all 4 fields match ✓`, `3/4 ✓; record=missing ✗`,
+  `6/7 matched ✓; GT not captured: pre-split amount` — mirrors the scorer so
+  `GT Result=Match` never contradicts the field check.
+- Confidence as `5/5 (C2/A2/V1)`; review note falls back to the channel note if no
+  user note was saved.
+- Full evidence quotes remain in the webapp row detail view.
+
+A generated sample of the current data is at `reports/ca-evidence-readable-sample.csv`.
+Tests: `node webapp/export.test.cjs`.
+
+
+### HTML email table + Excel attachment (2026-12-15, second iteration)
+Why: a CSV cannot carry column widths / wrapped text, so Excel opens it cramped while
+macOS Pages happens to prettify CSV. That was not Mac-specific — CSV is simply a data
+format, not a layout format. The email action now solves layout on every client:
+
+- **Email body**: a clean HTML table (UBS red header, zebra rows, inline-safe CSS) with
+  Ticker, Region, CA Type, Ann/Event dates, Amount/Ratio, Payment, Status, GT result,
+  Field Check, clickable Evidence links (SEC / IR / EX) and Model. No giant URLs.
+- **Attachments**: readable CSV (data) **plus** a real `.xlsx` workbook generated in the
+  browser (`webapp/export.js`, no external libraries): fixed column widths, wrapped
+  text for Field Check/URLs/notes, frozen header row, AutoFilter, styled header.
+- **Paths updated**: local Mail.app helper (`webapp/server.py` `/api/mailapp` sets HTML
+  content + CSV & XLSX attachments), SMTP/EML (`/api/email` sends multipart/alternative
+  + CSV + XLSX), static `.eml` fallback (`buildEml`), Netlify Resend function (`html` +
+  attachments), and toolbar **Export Excel** / dialog **Download Excel** buttons.
+- Verified: EML output contains `multipart/alternative` (text + HTML) and both
+  attachments; XLSX opens with openpyxl (`A1:S64`, freeze `A2`, filter, widths).
+- Samples: `reports/ca-evidence-email-sample.html`, `reports/ca-evidence-readable-sample.xlsx`.
+
+
+## 每一次 push 自动刷新（2026-12-15 新增）
+
+### 为什么之前没有自动刷新
+- 运行产物在 `/tmp/full40*`，不在仓库；`webapp/build_data.py` 是独立的手工步骤，且 `RUN` 曾写死 `/tmp/full40final`。
+- `.github/workflows/deploy-webapp.yml` 只负责把**已提交的** `webapp/` 发布到 GitHub Pages；CI 看不到 `/tmp` 运行目录，也没有运行 `build_data.py` 或检查数据新鲜度。
+- git 也没有 pre-push hook/刷新包装脚本，所以跑完新 run 后如果忘了重建、提交 `data.*`，push 出去的仍是旧页面。
+
+### 现在的机制
+1. **全量 run 结束自动刷新**：`tools/run_incident_tasks.py` 在完成 ≥30 题的全量跑后自动调用 `tools/refresh_webapp.py --run-dir <out>`（单题/小批测试不会覆盖页面；`--refresh-webapp` 可强制，`--no-refresh-webapp` 可关闭）。
+2. **统一刷新脚本** `tools/refresh_webapp.py`：自动选择最新 run（`CA_RUN_DIR` / `data/webapp-run.json` 指针 / `/tmp/full40_auto` / `/tmp/full40final` / `/tmp/full40*` 中 results 最新者）→ 重建 `data.json/data.js` → 写 `data/webapp-run.json`（run 路径、summary、时间）。
+3. **推荐 push 命令**：`bash tools/push_webapp.sh` = 刷新 → 若数据变化自动 commit → `git push origin codex/combined-ca`。
+4. **pre-push 检查**：已安装 `git config core.hooksPath .githooks`；`.githooks/pre-push` 调 `tools/check_webapp_fresh.py`，若最新 run（或 `reports/non-dividend-llm-results-clean.jsonl`）比 `webapp/data.json` 新，会**阻止 push**并提示刷新命令；临时绕过 `SKIP_WEBAPP_CHECK=1 git push`。
+5. **CI 校验**：deploy workflow 在发布前断言 `data.js == data.json` 且 rows 非空，避免发布半成品。
+
+> 非股息数据源仍是 `reports/non-dividend-llm-results-clean.jsonl`；跑 PIT 后需先把结果导出到该文件（或后续把 PIT runner 直连 `clean.jsonl`），刷新脚本会检查它的 mtime。
+
+
+### Canada 20-name cash-dividend pilot (2026-12-16)
+- Runner: `tools/run_canada_dividends.py` — input ticker + announcement date; discovery window −14/+60d;
+  T1 SEC 6-K/8-K (TSX→US overrides CNR→CNI, T→TU, PPL→PBA), T2 TMX quote cross-check, T3 Q4 when available;
+  hybrid LLM verify (4.1-mini default, 6.1-sol escalation).
+- Result: **19/19 core + all-fields PASS** on the 19 GT-verified names (RY resolved via official RBC IR page lead, T3);
+  1 blocked in webapp: ATD (no SEC CIK; corporate.couche-tard.com robots 401/403). 20 CA rows in webapp (region=CA),
+  evidence/model/confidence/metrics in the same schema as US rows; summary.canada + hero pass (67/80: US 36/40 + PIT 18/18 with 12/20 full + CA 19/19).
+- Reports: `reports/canada-runner-2026-12-16.md`, `reports/canada-dividends-2026-12-16.md`.
+
+
+### PIT provenance banner (2026-12-16 R19)
+- The hero run-meta line states when the non-dividend PIT result is composed (R11 full run + R12 deterministic EW/NVDA fixes) and, since 2026-12-16, that the US dividend row is the **core6 rules-only run (36/40; LLM 429)** with ex-date via US T+1 rule and evidence-derived USD currency; the historical LLM agent run (core4 36/40; core6 rescore 33/40) is preserved in git history and `reports/full40-auto-results.json`. See `reports/us-dividend-core6-2026-12-16.md` and `reports/llm-429-incident-2026-12-16.md`.
+
+
+### Durable dividend snapshot fallback (2026-12-16)
+- `/tmp/full40_auto` is ephemeral and was cleaned after the 7h run; `bash tools/push_webapp.sh` then failed with `no dividend run with results.json found`.
+- `webapp/build_data.py` and `tools/refresh_webapp.py` now fall back to `reports/run-snapshot-2026-12-16/` (`dividend-webapp-rows.json` + `dividend-summary.json`, archived from the committed 80-row bundle): rebuild gives **identical 40 dividend rows / summary**; pointer records the snapshot path; freshness check accepts it.
+- `/tmp` live runs still take priority when present; ops reads snapshot `dividend-results.json` when the live dir is gone.
+
+
+### 扩展示例（2026-12-16 11:15）
+- 加拿大验证集已从 20 家扩展到 40 家（新增 18 verified GT + 2 blocked）；详见 `reports/canada-expanded-validation-2026-12-16.md`。Webapp 仍展示原 20 家 pilot（80 行/67 通过），扩展验证结果单列在 `reports/`，未混入 overall。
+- 币种复核：新增 18 家中 11 家以 USD 宣告；原 19 家中 WCN 亦为 USD（已修正 GT）；webapp 当前未展示 currency 列，后续可将 currency/frequency 纳入 schema。
+
+## 2026-12-16: core6 GT + table UX（无触控板友好）
+- **US dividend GT 核心字段 6 个**：`announcement_date, amount_per_share, record_date, payment_date, ex_date, currency`（ex_date 按 US T+1 规则；currency=USD 或金额语境证据推导）。webapp 快照已切到 **core6 rules-only 40 条 run（36/40）**；非股息 PIT / Canada 不变。
+- **主表只保留核心列**：Ticker · Market/Type · Announcement · Ex-date/Event · Record · Pay · Amount · Currency · Status · Conf. · Details。模型、来源、证据 URL、GT 字段对比、review note、run metrics 全部收进**展开行**（点击行或 +）。
+- **无触控板优化**：核心列默认一屏可见；Ticker 列 sticky；表格上方有 **← / →** 按钮、Shift+滚轮横向滚动、聚焦表格后 ←/→ 键；滚动条加粗可见；窄屏才需要横向滚动。
+- **主要文件**：`webapp/app.js`（主表/详情/滚动控制）、`webapp/index.html`（表头/滚动工具）、`webapp/styles.css`（sticky/滚动条/详情样式）、`webapp/export.js`（CSV/HTML/XLSX 增加 Ex-date / Record Date / Currency 列）、`webapp/build_data.py`（核心字段、推导证据、confidence total=7）。
+- **数据口径**：`reports/us-dividend-core6-2026-12-16.md`：旧 agent core4 36/40 → core6 33/40；新一轮 rules-only core6 36/40（初始 29/40 + 证据推导 7 题）；快照 `reports/run-snapshot-2026-12-16/` 的 dividend 三件套已更新，manifest 更新哈希。
+
+## 2026-12-17: currency 严格口径 + confidence 修正（R33）
+- **证据分级**：currency 显式（USD/US$/U.S. dollars/XBRL ISO）或 ex-date 显式/table → direct；裸 `$` 紧邻金额（仅 US benchmark）与 T+1 ex-date → contract-derived（标记 `symbol_derived`/`evidence_derived`/`t_plus_1_derived`），不计 authority；无显式证据且无金额语境 → **不推断**，currency missing。
+- **confidence**：`authority` 只计 direct 字段；满通过但含任一推导字段时 **封顶 4/5**；5/5 仅当所有可评分 core 字段均直接证据。40 题：BAC、NEE 为 5/5，其余 34 个通过为 4/5，4 个失败为 1/5；avg 4.6→3.75；`explicit_core6_pass=2` vs `contract_core6_pass=36`。
+- **UI**：主表显示 `Ex-date · T+1 derived`、`derived` 标记；详情显示 Ex-date basis / Currency basis 与推导提示；rubric note 更新。
+- 改文件：`tools/run_incident_tasks.py`（`_currency_hint_detail`、`_normalize_candidate_fields._basis`、严格金额语境）、`webapp/build_data.py`、`app.js`、`index.html`；tests `CurrencyRigorTests`；final regression 29/29；报告 §9。

@@ -25,7 +25,10 @@ class NoAnswerLeakTests(unittest.TestCase):
 
     def test_prompt_does_not_embed_event_id(self):
         text = (ROOT / "tools/run_ca_agent.py").read_text()
-        self.assertNotIn("event['id']}", text.split("def llm_extract", 1)[1].split("def ", 2)[0])
+        self.assertIn("def llm_verify(", text)
+        body = text.split("def llm_verify(", 1)[1].split("def _same_value(", 1)[0]
+        self.assertNotIn("event['id']", body)
+        self.assertNotIn('event["id"]', body)
 
 
 if __name__ == "__main__":

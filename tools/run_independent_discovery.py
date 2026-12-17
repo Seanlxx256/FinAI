@@ -72,7 +72,11 @@ def reference_data(symbols_path, registry):
     registry = registry or (symbols_path.parent if isinstance(symbols_path,Path) else ROOT/'data/security_master')
     from d2d.security_master import defaults
     builtin,builtin_homes=defaults()
-    identities, archives = registry/'watchlist.json', registry/'ir.json'
+    identities = registry/'watchlist.json'
+    merged, manual_ir = registry/'ir_merged.json', registry/'ir.json'
+    # Prefer the auto-discovered + reviewed registry; fall back to the manual seed.
+    source = os.environ.get('CA_IR_SOURCE', 'auto')
+    archives = merged if (source != 'manual' and merged.exists()) else manual_ir
     ciks = json.loads(identities.read_bytes())['issuers'] if identities.exists() else {}
     ciks=builtin|ciks
     homes=builtin_homes|(json.loads(archives.read_bytes()) if archives.exists() else {})
@@ -113,7 +117,7 @@ def _core_fields_complete(result):
         return False
     for candidate in candidates:
         names = {s.get("field") for s in (candidate.get("field_suggestions") or [])}
-        if {"distribution_amount", "record_date", "pay_date"} <= names:
+        if {"distribution_amount", "currency", "record_date", "pay_date"} <= names:
             return True
     return False
 
@@ -221,11 +225,12 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
     # are required; the rest are extracted when the source states them.
     output_schema = dict(
         family='CASH_DIVIDEND',
-        required=['amount_per_share', 'announcement_date', 'record_date', 'payment_date'],
-        optional=['ex_date', 'board_approval_date', 'amount_basis',
+        required=['amount_per_share', 'announcement_date', 'record_date', 'payment_date',
+                  'ex_date', 'currency'],
+        optional=['board_approval_date', 'amount_basis',
                   'pre_split_amount_per_share', 'declaration_total_per_share',
                   'installment_count', 'installment_number'],
-        evidence='each field quoted from the source with its span')
+        evidence='each field quoted from the source with its span; ex_date may be derived by the audited US T+1 rule')
     target_payment_date = getattr(a, 'target_payment_date', None)
     definition = dict(query=getattr(a,'query','window'),window=[str(a.start), str(a.end)], tickers=list(ids),
                     output_schema=output_schema,

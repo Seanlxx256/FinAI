@@ -1,0 +1,17 @@
+{
+  "contract_version": "pit-2026-12-15",
+  "task_input": ["ticker", "announcement_date"],
+  "family_provided": false,
+  "discovery_window_days": {"back": 14, "forward": 60},
+  "pit_future_fields": {
+    "STOCK_SPLIT": [],
+    "MERGER": ["completion_date"],
+    "SPIN_OFF": ["child_ticker", "completion_date"],
+    "OTHER_CORPORATE_ACTION": []
+  },
+  "pit_metrics": ["family_ok", "pit_pass", "full_pass", "confirmation_hits", "confirmation_total", "late_evidence_fields", "pit_na"],
+  "gt_gaps": [
+    "AVGO-VMware and MSFT-Activision GT carry only completion_date (pit_na); add target/cash_consideration",
+    "EW-Autus has no announcement_date (overlay pending); skipped until filled"
+  ]
+}

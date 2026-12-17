@@ -37,6 +37,12 @@ _EX99_LOOSE_RX = re.compile(r"ex(?:hibit)?[-_. ]?99", re.I)
 # declaration; spending a fetch on them starves the real press release.
 _CERT_RX = re.compile(r"ex(?:hibit)?[-_. ]?3[12]|ex(?:hibit)?[-_. ]?23|certification",
                       re.I)
+# Non-99 exhibits (contracts EX-10, indentures EX-4, legal opinions EX-5,
+# subsidiaries EX-21, underwriting EX-1, merger agreements EX-2, bylaws EX-3,
+# etc.) are never the dividend-declaration carrier and fetching them wastes
+# SEC requests on every 8-K/10-K/10-Q. The primary report and EX-99 / press
+# release style documents stay eligible.
+_NON99_EXHIBIT_RX = re.compile(r"ex(?:hibit)?[-_. ]?(?!99)\d", re.I)
 # Some filers drop the "ex" prefix entirely (e.g. XOM "livef8k3q26991.htm");
 # a trailing 99.1 token is still the exhibit number.
 _TRAIL99_RX = re.compile(r"99[-_.]?[12]\.html?$", re.I)
@@ -65,6 +71,9 @@ def score_document(name: str, primary: str | None) -> int:
         s -= 15
     if primary and name == primary:
         s += 1
+    elif _NON99_EXHIBIT_RX.search(n) and not (_EX99_RX.search(n) or _EX99_LOOSE_RX.search(n)
+                                             or _TRAIL99_RX.search(n) or _PRESS_RX.search(n)):
+        return -100  # irrelevant exhibit: do not spend a fetch on it
     if "index" in n:
         s -= 8
     return s

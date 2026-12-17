@@ -26,6 +26,17 @@ jobs:
       - uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Verify committed webapp data bundle
+        run: |
+          python3 - <<'PY'
+          import json
+          data = json.load(open('webapp/data.json'))
+          raw = open('webapp/data.js').read().strip()
+          payload = json.loads(raw.split('=', 1)[1].rstrip(';'))
+          assert payload == data, 'data.js does not match data.json'
+          assert data.get('rows'), 'empty rows'
+          print('webapp bundle OK:', len(data['rows']), 'rows;', data.get('generated_from'))
+          PY
       - uses: actions/upload-pages-artifact@v3
         with:
           path: webapp

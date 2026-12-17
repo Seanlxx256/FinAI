@@ -102,6 +102,28 @@ def looks_like_policy(body: str, content_type: str | None = None) -> bool:
     return bool(_DIRECTIVE_RX.search(head))
 
 
+
+_MULTI_SUFFIXES = ("co.uk", "com.au", "co.jp", "com.cn", "com.br", "co.in", "com.sg", "com.hk")
+
+
+def _same_site(a: str, b: str) -> bool:
+    """Same registrable site, e.g. mcd.com <-> www.mcd.com (robots redirects)."""
+    a = (a or "").lower().split(":")[0]
+    b = (b or "").lower().split(":")[0]
+    if not a or not b:
+        return False
+    if a == b:
+        return True
+
+    def root(h: str) -> str:
+        parts = h.split(".")
+        if len(parts) >= 3 and ".".join(parts[-2:]) in _MULTI_SUFFIXES:
+            return ".".join(parts[-3:])
+        return ".".join(parts[-2:]) if len(parts) >= 2 else h
+
+    return root(a) == root(b)
+
+
 class RobotsPolicy:
     def __init__(self, cache_dir: Path, user_agent: str,
                  max_age_hours: float = MAX_AGE_HOURS, timeout: float = 15.0, *, opener=None):
@@ -169,6 +191,7 @@ class RobotsPolicy:
 
         attempts = []
         open_url = self.opener or urllib.request.urlopen
+        redirects = 0
         for delay in (*_TRANSIENT_BACKOFF, None):
             body, state, detail, content_type = "", "unreachable", "", None
             retry = False
@@ -194,12 +217,17 @@ class RobotsPolicy:
                 # A robots.txt may sit behind a same-host redirect (AbbVie
                 # answers /robots.txt with a 302); follow it once.
                 location = exc.headers.get("Location") if getattr(exc, "headers", None) else None
-                if exc.code in (301, 302, 303, 307, 308) and location:
+                if exc.code in (301, 302, 303, 307, 308) and location and redirects < 3:
                     target = urljoin(url, location)
-                    if urlsplit(target).netloc == host:
+                    target_host = urlsplit(target).netloc
+                    # RFC 9309: follow robots.txt redirects. Restrict to the
+                    # same registrable site (root <-> www) so we never chase
+                    # robots into an unrelated host.
+                    if _same_site(target_host, host):
                         req = urllib.request.Request(target, headers={
                             "User-Agent": self.user_agent, "Accept-Encoding": "identity"})
                         retry = True
+                        redirects += 1
             except (OSError, ValueError, IncompleteRead) as exc:
                 reason = getattr(exc, "reason", exc)
                 code = getattr(reason, "errno", None)

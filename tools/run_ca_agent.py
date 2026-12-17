@@ -57,10 +57,14 @@ MONTHS = ["January", "February", "March", "April", "May", "June", "July", "Augus
           "September", "October", "November", "December"]
 WORD_NUM = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
             "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "twenty": 20}
-# Core fields a family must have before the LLM pass can be skipped.
+# Family-level core field schema (derived from the corporate-action taxonomy, not
+# from individual benchmark answers). The LLM pass is skipped only when the rule
+# pass has filled every role in this schema — the superset of fields a family's
+# event can carry — so a missing date role still gets an LLM pass.
 CORE_FIELDS = {
     "STOCK_SPLIT": (("new_per_old",), ("announcement_date",),
-                    ("effective_date", "legal_effective_date"), ("record_date", "market_effective_date")),
+                    ("effective_date", "legal_effective_date"), ("record_date",),
+                    ("market_effective_date",)),
     "MERGER": (("target",), ("cash_consideration",), ("completion_date",)),
     "SPIN_OFF": (("parent_ticker",), ("child_ticker",), ("completion_date",)),
     "BUYBACK": (("event_stage",), ("buyback_method",),
@@ -104,21 +108,60 @@ def load_env(path: Path) -> None:
         os.environ.setdefault(key.strip(), value.strip().strip("'\""))
 
 
-def model_client():
+VERIFY_MODEL_DEFAULT = "gpt-4.1-mini"
+ESCALATE_MODEL_DEFAULT = "gpt-6.1-sol"
+
+
+def _load_prices() -> dict:
+    try:
+        return json.loads((ROOT / "data/model-prices.json").read_text())
+    except Exception:
+        return {}
+
+
+_PRICES = _load_prices()
+
+
+def _price_for(model_id: str) -> dict:
+    for rate in _PRICES.get("rates", []):
+        if rate.get("tier") == "default" and model_id in (rate.get("models") or []):
+            return rate.get("usd_per_million") or {}
+    return {"input": "2.00", "output": "10.00"}
+
+
+def _cost_for(model_id: str, tokens_in: int, tokens_out: int) -> float:
+    price = _price_for(model_id)
+    return round((tokens_in * float(price.get("input", 2.0)) + tokens_out * float(price.get("output", 10.0))) / 1_000_000, 6)
+
+
+def model_client(model_id: str | None = None):
     load_env(ROOT / ".env.ca-evidence")
-    from d2d.ai.client import EnvHttpClient
-    client = EnvHttpClient.from_env()
-    if getattr(client, "unavailable", False):
+    from d2d.ai import client as _client_mod
+    mid = model_id or os.environ.get("CA_EVIDENCE_VERIFY_MODEL") or VERIFY_MODEL_DEFAULT
+    endpoint = os.environ.get(_client_mod.ENV_ENDPOINT, "")
+    key = os.environ.get(_client_mod.ENV_API_KEY, "")
+    if not (endpoint and key):
         return None
-    return client
+    extra = tuple(h.strip() for h in os.environ.get(_client_mod.ENV_ALLOW_HOSTS, "").split(",") if h.strip())
+    try:
+        client = _client_mod.EnvHttpClient(
+            endpoint, key, mid, _client_mod.DEFAULT_ALLOWED_HOSTS + extra,
+            profile=os.environ.get(_client_mod.ENV_PROFILE, "chat"),
+            transport=os.environ.get(_client_mod.ENV_TRANSPORT, "python"))
+    except ValueError:
+        return None
+    return None if getattr(client, "unavailable", False) else client
 
 
-def _worker_client():
-    client = getattr(_TLS, "client", None)
-    if client is None:
-        client = model_client()
-        _TLS.client = client
-    return client
+def _worker_client(model_id: str | None = None):
+    load_env(ROOT / ".env.ca-evidence")
+    mid = model_id or os.environ.get("CA_EVIDENCE_VERIFY_MODEL") or VERIFY_MODEL_DEFAULT
+    cache = getattr(_TLS, "clients", None)
+    if cache is None:
+        cache = _TLS.clients = {}
+    if mid not in cache:
+        cache[mid] = model_client(mid)
+    return cache[mid]
 
 
 def _sentences(text: str) -> list[str]:
@@ -278,36 +321,143 @@ def _rule_complete(family: str, got: dict) -> bool:
     return all(any(str(got.get(k) or "").strip() for k in group) for group in required)
 
 
-def llm_extract(client, profile: str, event: dict, docs: list[dict]) -> tuple[dict, dict, dict]:
-    fields = task_profiles.fields_for(profile)
+
+def _role_quote_ok(field: str, quote: str) -> bool:
+    """Guard against role-mismatched date overrides (e.g. moving completion_date
+    to the day the completion was *announced*)."""
+    q = quote or ""
+    if field not in ("announcement_date", "record_date", "effective_date",
+                     "legal_effective_date", "market_effective_date", "completion_date"):
+        return bool(q.strip())
+    if not q.strip():
+        return False
+    if field == "completion_date":
+        announced_completion = bool(re.search(r"announc", q, re.I) and re.search(r"complet", q, re.I))
+        explicit_role = bool(re.search(
+            r"(?:completed|completion|separation|distribution|spin-off)\s+(?:on|as of)\b|"
+            r"(?:on|as of)\s+[A-Z][a-z]+\s+\d{1,2},\s*\d{4}[^.]{0,80}(?:complet|distribution date|separation date|spin-off)|"
+            r"(?:distribution|separation)\s+date[^.]{0,80}(?:was|is|of)?\s*[A-Z][a-z]+\s+\d{1,2},\s*\d{4}", q, re.I))
+        if announced_completion and not explicit_role:
+            return False
+        return bool(re.search(r"complet|clos|consummat|separat|distribut|spin|exchange offer", q, re.I))
+    hints = FIELD_HINTS.get(field)
+    if hints:
+        return bool(re.search(hints[0], q, re.I) or re.search(hints[1], q, re.I))
+    return True
+
+
+def _verify_system(profile: str) -> str:
+    """System prompt for verification mode.
+
+    The profile prompt's planner/menu section forces `{"reason", "pick"}` JSON,
+    which is wrong for verification; keep the goal + primary-source policy and
+    replace the output contract with a verification contract.
+    """
+    prompt = task_profiles.prompt_for(profile) or "Verify corporate-action fields from primary sources."
+    for marker in ("\nEACH STEP", "\nOUTPUT", "\nMENU"):
+        if marker in prompt:
+            prompt = prompt.split(marker)[0]
+    return (prompt.rstrip() + "\n\nVERIFICATION TASK\n"
+            "A deterministic extractor proposed values; verify every field against the primary documents, "
+            "correct wrong values (do not only fill gaps), confirm supported values, add missed fields, "
+            "and mark unsupported fields.\n\n"
+            "DATE-ROLE DEFINITIONS (apply strictly; the same date can only fill ONE role):\n"
+            "- announcement_date: when the action was announced/declared (press release or filing).\n"
+            "- record_date: the record date / holders-of-record date.\n"
+            "- effective_date / legal_effective_date: when the action legally took effect / distribution date; NOT the announcement date.\n"
+            "- market_effective_date: first day trading on a split-adjusted basis.\n"
+            "- completion_date: the legal closing / separation / distribution date. If a sentence only says "
+            "\"announced today the successful completion of the separation\" on the filing date, that date is the "
+            "announcement date; the completion_date is the date the separation/distribution actually occurred "
+            "(watch for a separate \"Distribution Date\" / \"Separation Date\" / \"on <date>, ... completed\").\n"
+            "- target: counterparty name; cash_consideration: the cash amount per share or total cash "
+            "(not enterprise value, not a stock component, not a per-share price combined with a mix of stock).\n\n"
+            "OVERRIDE DISCIPLINE: keep the rule value unless the quote proves it wrong FOR THAT ROLE. "
+            "Never move effective/completion/record dates to the announcement or filing date. "
+            "Prefer leaving a rule value unchanged over replacing it with an unverified alternative.\n"
+            "OUTPUT: return exactly one JSON object with keys \"fields\" and \"verdicts\" as instructed.")
+
+
+def llm_verify(client, profile: str, event: dict, docs: list[dict],
+               rule_fields: dict, rule_evidence: list[dict]) -> tuple[dict, dict, dict, dict]:
+    """LLM as global verifier: review ALL rule-extracted fields against the
+    primary documents, confirm or correct them, fill gaps, and flag unsupported
+    values. It returns final field values + verdicts + quotes + usage."""
+    schema_fields = task_profiles.fields_for(profile)
+    evidence_lines = []
+    for e in rule_evidence:
+        evidence_lines.append(f"- {e['field']}: {e['value']}  [quote: {(e.get('quote') or '')[:280]!r}  source: {e.get('url','')}]")
+    rule_lines = [f"- {k}: {v}" for k, v in rule_fields.items() if v not in (None, "")]
+    excerpts = []
     n_docs = 5 if event["family"] == "MERGER" else 4
     n_chars = 9000 if event["family"] == "MERGER" else 8000
-    excerpts = []
     for doc in docs[:n_docs]:
         excerpts.append(f"--- {doc['form']} {doc['filed']} {doc['url']}\n{doc['text'][:n_chars]}")
     # NOTE: never include the event id or any GT-derived date in the prompt.
-    user = (f"Task: identify {event['family'].lower().replace('_', ' ')} for ticker {event['ticker']}. "
-            f"Task date (known before extraction): {event['anchor']}\n"
-            f"Fields to fill: {', '.join(fields)}\n\n"
-            "Primary documents (SEC / issuer):\n" + "\n\n".join(excerpts) +
-            "\n\nReturn JSON: {\"fields\": {field: value}, \"quotes\": {field: exact sentence}}")
+    user = (f"Task: verify the corporate-action fields for ticker {event['ticker']} "
+            f"({event['family'].lower().replace('_', ' ')}). Task date (known before extraction): {event['anchor']}\n\n"
+            "A deterministic extractor produced the candidate values below. Verify EVERY field against the "
+            "primary documents. You must CORRECT a rule value when the documents show it is wrong "
+            "(do not merely fill missing fields), confirm values that are supported, fill fields the rule "
+            "pass missed, and mark a field unsupported when no document supports it.\n\n"
+            "Rule-extracted candidates:\n" + ("\n".join(rule_lines) or "- (none)") + "\n\n"
+            "Rule evidence (quote + source):\n" + ("\n".join(evidence_lines) or "- (none)") + "\n\n"
+            f"Target field schema: {', '.join(schema_fields)}\n\n"
+            "Primary documents (SEC / issuer):\n" + "\n\n".join(excerpts) + "\n\n"
+            "Return JSON only: {\"fields\": {field: verified value}, "
+            "\"verdicts\": {field: {\"status\": \"confirmed|corrected|added|unsupported\", "
+            "\"quote\": \"exact supporting sentence\", \"source\": \"document URL\"}}}. "
+            "Only change a rule value when the documents prove it wrong; every corrected/added value needs a quote and source.")
     started = time.monotonic()
-    response = client.complete(system=task_profiles.prompt_for(profile) or "Extract fields from the documents.",
-                               user=user, max_output_tokens=900, timeout=120)
+    response = client.complete(system=_verify_system(profile),
+                               user=user, max_output_tokens=1200, timeout=150)
     latency = int((time.monotonic() - started) * 1000)
     text = getattr(response, "text", "") or ""
-    match = re.search(r"\{.*\}", text, re.S)
-    parsed = json.loads(match.group(0)) if match else {}
+    parsed = {}
+    decoder = json.JSONDecoder()
+    for pos, char in enumerate(text):
+        if char != "{":
+            continue
+        try:
+            obj, _end = decoder.raw_decode(text[pos:])
+        except json.JSONDecodeError:
+            continue
+        if isinstance(obj, dict) and ("fields" in obj or "verdicts" in obj):
+            parsed = obj
+            break
+    if not parsed:
+        try:
+            match = re.search(r"\{.*\}", text, re.S)
+            parsed = json.loads(match.group(0)) if match else {}
+        except json.JSONDecodeError:
+            parsed = {}
     tokens_in = int(getattr(response, "input_tokens", 0) or 0)
     tokens_out = int(getattr(response, "output_tokens", 0) or 0)
     latency = int(getattr(response, "latency_ms", latency) or latency)
-    cost = (tokens_in * 2.0 + tokens_out * 10.0) / 1_000_000  # gpt-6.1-sol price table
-    return (parsed.get("fields", {}), parsed.get("quotes", {}) or {},
-            {"calls": 1, "input_tokens": tokens_in, "output_tokens": tokens_out,
-             "model_latency_ms": latency, "cost_usd": round(cost, 6)})
+    model_id = getattr(client, "model_id", "") or "unknown"
+    cost = _cost_for(model_id, tokens_in, tokens_out)
+    usage = {"model": model_id, "calls": 1, "input_tokens": tokens_in, "output_tokens": tokens_out,
+             "model_latency_ms": latency, "cost_usd": cost,
+             "raw_head": text[:900]}
+    return (parsed.get("fields", {}) or {}, parsed.get("quotes", {}) or {},
+            parsed.get("verdicts", {}) or {}, usage)
 
 
-def process_event(ev: dict, cmap: dict, titles: dict, use_llm: bool) -> dict | None:
+def _same_value(field: str, a, b) -> bool:
+    ga, gb = str(a).strip(), str(b).strip()
+    if field == "new_per_old":
+        return base._norm_ratio(ga) == base._norm_ratio(gb)
+    if field == "cash_consideration":
+        x, y = base._norm_money(ga), base._norm_money(gb)
+        return x is not None and y is not None and abs(x - y) <= max(1e5, 0.02 * abs(x))
+    if field == "target":
+        return base._norm_name(ga) == base._norm_name(gb)
+    return ga.lower() == gb.lower()
+
+
+def process_event(ev: dict, cmap: dict, titles: dict, use_llm: bool, force_llm: bool = False,
+                  rules_only: bool = False, verify_model: str = VERIFY_MODEL_DEFAULT,
+                  escalate_model: str = ESCALATE_MODEL_DEFAULT, escalate: bool = True) -> dict | None:
     ticker = ev["security_id"].split(":")[1]
     anchor, anchor_key, anchor_leaked = base.benchmark_anchor(ev)
     if not anchor:
@@ -383,11 +533,22 @@ def process_event(ev: dict, cmap: dict, titles: dict, use_llm: bool) -> dict | N
     metrics = {"duration_s": round(time.monotonic() - started, 2), "documents": len(docs),
                "requests": 0, "bytes": 0, "model_calls": 0, "input_tokens": 0,
                "output_tokens": 0, "cost_usd": 0.0}
+    rule_snapshot = dict(got)
+    rule_evidence = _build_evidence(got, docs, {}, set(got.keys()))
     llm_quotes: dict = {}
     llm_skipped = True
-    if use_llm:
-        client = _worker_client()
-        if client and not _rule_complete(ev["family"], got):
+    confirmed: list[str] = []
+    corrections: list[dict] = []
+    verdict_log: dict = {}
+    models_used: list[str] = []
+    models_usage: list[dict] = []
+    escalated = False
+    escalation_reason: list[str] = []
+    key_fields = {"announcement_date", "record_date", "effective_date", "legal_effective_date",
+                  "market_effective_date", "completion_date", "cash_consideration", "new_per_old"}
+    if use_llm and not rules_only:
+        primary = _worker_client(verify_model)
+        if primary:
             profile = PROFILE[ev["family"]]
             if ev["family"] == "MERGER":
                 keys = ("acquire", "acquisition", "merger", "consideration", "per share",
@@ -395,23 +556,95 @@ def process_event(ev: dict, cmap: dict, titles: dict, use_llm: bool) -> dict | N
                 docs = sorted(docs, key=lambda d: (abs((base.dt.date.fromisoformat(d["filed"]) - day).days),
                                                    -sum(d["text"].lower().count(k) for k in keys)))
             ctx = {"id": ev["id"], "family": ev["family"], "ticker": ticker, "anchor": anchor}
-            fields, llm_quotes, usage = llm_extract(client, profile, ctx, docs)
-            for k, v in fields.items():
-                if k in task_profiles.fields_for(profile) and v not in (None, ""):
-                    got.setdefault(k, v)
+            schema_fields = set(task_profiles.fields_for(profile))
+            fields, llm_quotes, verdicts, usage = llm_verify(primary, profile, ctx, docs, rule_snapshot, rule_evidence)
+            models_used.append(usage.get("model") or getattr(primary, "model_id", ""))
+            models_usage.append({k: v for k, v in usage.items() if k != "raw_head"})
             llm_skipped = False
-            metrics.update({"model_calls": usage["calls"], "input_tokens": usage["input_tokens"],
-                            "output_tokens": usage["output_tokens"],
-                            "cost_usd": usage.get("cost_usd", 0.0),
-                            "model_latency_ms": usage["model_latency_ms"]})
+            # Escalation trigger: primary wants to override a key date/amount,
+            # marks a key field unsupported, or fails to return anything.
+            for k, v in (fields or {}).items():
+                if k not in key_fields or v in (None, ""):
+                    continue
+                old = rule_snapshot.get(k)
+                status = str(((verdicts or {}).get(k) or {}).get("status") or "").strip().lower()
+                if old not in (None, "") and not _same_value(k, old, v):
+                    escalation_reason.append(f"{k}: rule {old!r} -> {v!r}")
+                elif status == "unsupported":
+                    escalation_reason.append(f"{k}: unsupported")
+            if not fields and rule_snapshot:
+                escalation_reason.append("primary returned no fields")
+            if escalate and escalation_reason and escalate_model and escalate_model != (getattr(primary, "model_id", "") or ""):
+                escalation_client = _worker_client(escalate_model)
+                if escalation_client:
+                    f2, q2, v2, u2 = llm_verify(escalation_client, profile, ctx, docs, rule_snapshot, rule_evidence)
+                    if f2 or v2:
+                        fields, llm_quotes, verdicts = f2, q2, v2
+                        models_used.append(u2.get("model") or escalate_model)
+                        models_usage.append({k: v for k, v in u2.items() if k != "raw_head"})
+                        escalated = True
+            for k, v in (fields or {}).items():
+                if k not in schema_fields or k == "ticker" or v in (None, ""):
+                    continue
+                old = got.get(k)
+                verdict = (verdicts or {}).get(k) or {}
+                status = str(verdict.get("status") or "").strip().lower()
+                quote = verdict.get("quote") or (llm_quotes or {}).get(k) or ""
+                if old in (None, ""):
+                    got[k] = v
+                    rule_keys.discard(k)
+                    corrections.append({"field": k, "rule": None, "llm": v, "status": "added",
+                                        "quote": str(quote)[:320], "source": verdict.get("source") or ""})
+                    continue
+                if _same_value(k, old, v):
+                    confirmed.append(k)
+                    verdict_log[k] = "confirmed"
+                    continue
+                if status == "unsupported":
+                    verdict_log[k] = "unsupported"
+                    continue
+                # The LLM explicitly verified a different value: override the rule
+                # value only when it supplies role-consistent supporting evidence.
+                if quote and _role_quote_ok(k, quote):
+                    got[k] = v
+                    rule_keys.discard(k)
+                    corrections.append({"field": k, "rule": old, "llm": v, "status": "corrected",
+                                        "quote": str(quote)[:320], "source": verdict.get("source") or ""})
+                    verdict_log[k] = "corrected"
+                elif quote:
+                    verdict_log[k] = "override_blocked_role_mismatch"
+                else:
+                    verdict_log[k] = "difference_without_quote_kept_rule"
+            metrics.update({"model_calls": sum(u["calls"] for u in models_usage),
+                            "input_tokens": sum(u["input_tokens"] for u in models_usage),
+                            "output_tokens": sum(u["output_tokens"] for u in models_usage),
+                            "cost_usd": round(sum(u["cost_usd"] for u in models_usage), 6),
+                            "model_latency_ms": sum(u["model_latency_ms"] for u in models_usage),
+                            "models": models_usage,
+                            "escalated": escalated})
+    model_used = "+".join(models_used) if models_used else "rules-only"
+    metrics["model_used"] = model_used
     stats = base.get_stats()
     metrics.update({"duration_s": round(time.monotonic() - started, 2),
                     "requests": stats.get("requests", 0), "bytes": stats.get("bytes", 0)})
     evidence = _build_evidence(got, docs, llm_quotes, rule_keys)
+    confirmed_set = set(confirmed)
+    for e in evidence:
+        if e["field"] in confirmed_set and e["field"] in rule_keys:
+            e["extractor"] = "rule+llm_confirmed"
+        elif e["field"] in {c["field"] for c in corrections}:
+            e["extractor"] = "llm_verified"
     sources = [{"url": d["url"], "form": d["form"], "filed": d["filed"]}
                for d in docs[:6] if "index" not in d["url"].lower()]
+    verification = {"rule_fields": rule_snapshot, "confirmed": sorted(confirmed),
+                    "corrections": corrections, "verdicts": verdict_log,
+                    "llm_skipped": llm_skipped, "model_used": model_used,
+                    "escalated": escalated, "escalation_reason": escalation_reason,
+                    "models": models_usage}
     return {"event": ev["id"], "family": ev["family"], "profile": PROFILE[ev["family"]],
-            "fields": got, "evidence": evidence, "sources": sources, "llm_skipped": llm_skipped,
+            "fields": got, "evidence": evidence, "sources": sources,
+            "verification": verification, "llm_skipped": llm_skipped,
+            "model_used": model_used, "escalated": escalated,
             "anchor_key": anchor_key, "anchor_leaked": anchor_leaked,
             "metrics": metrics}
 
@@ -420,8 +653,15 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", default="")
     ap.add_argument("--limit", type=int, default=0)
-    ap.add_argument("--llm", action="store_true")
+    ap.add_argument("--llm", action="store_true", help="run LLM verification (default when --llm is given)")
+    ap.add_argument("--rules-only", action="store_true", help="disable LLM verification for A/B baselines")
+    ap.add_argument("--verify-model", default=os.environ.get("CA_EVIDENCE_VERIFY_MODEL") or VERIFY_MODEL_DEFAULT,
+                    help="primary verifier model (default gpt-4.1-mini)")
+    ap.add_argument("--escalate-model", default=os.environ.get("CA_EVIDENCE_ESCALATE_MODEL") or ESCALATE_MODEL_DEFAULT,
+                    help="escalation verifier for key-field conflicts (default gpt-6.1-sol)")
+    ap.add_argument("--no-escalate", action="store_true", help="never escalate conflicting key fields")
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--force-llm", action="store_true", help="kept for compatibility; verification always runs")
     args = ap.parse_args()
     events = [e for e in base.load_events(ROOT / "data/ground-truth.sqlite")
               if e["family"] != "CASH_DIVIDEND"]
@@ -432,17 +672,19 @@ def main() -> None:
     cmap = base.cik_map()
     titles = base.title_map() if any(e["family"] == "SPIN_OFF" for e in events) else {}
     if args.llm:
-        _worker_client()  # fail fast if the client is misconfigured
+        _worker_client(args.verify_model)  # fail fast if the client is misconfigured
     workers = max(1, args.workers)
     if workers == 1 or len(events) == 1:
         for ev in events:
-            result = process_event(ev, cmap, titles, args.llm)
+            result = process_event(ev, cmap, titles, args.llm, args.force_llm, args.rules_only,
+                                   args.verify_model, args.escalate_model, not args.no_escalate)
             if result:
                 print(json.dumps(result, ensure_ascii=False), flush=True)
         return
     results: list[dict] = [None] * len(events)  # type: ignore[list-item]
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        future_map = {pool.submit(process_event, ev, cmap, titles, args.llm): idx
+        future_map = {pool.submit(process_event, ev, cmap, titles, args.llm, args.force_llm, args.rules_only,
+                                  args.verify_model, args.escalate_model, not args.no_escalate): idx
                       for idx, ev in enumerate(events)}
         for future, idx in future_map.items():
             results[idx] = future.result()

@@ -257,3 +257,80 @@
 - 股息：`case_evidence()` 原来用 `accession` 拼 EDGAR 目录 URL（`.../data/{cik}/{acc}/`）→ 点开就是 filing 文件列表。现改为从 `research.sqlite` occurrence + snapshots 元数据解析到**具体文档 URL**（如 `.../a8-kex991q4202609262026.htm`），并用 `parse_document` + span 抽取原始句子作为 quote；Q4 候选映射到发行人新闻稿 URL（无则回退 Q4 feed）。
 - 非股息：旧版来自规则 baseline 的 `sources`（全部抓取文档，含 `index-headers.html`，field=all）。新版每个字段证据来自 LLM runner 的 `evidence`：**字段 → 匹配文档 URL + 命中句**（rule/llm 标注、form/filed、match_quality），过滤 index 页；无命中字段时展示 3 篇"Examined document"。
 - 重建校验：63 行（40 股息 + 20 非股息 + 3 加拿大）、目录/index 证据 URL = 0、页面无 console error；截图 `webapp/preview-non-div.png`。
+
+## 11:10 更新：「规则完备跳过 LLM」是不是背答案？——审计与收紧
+
+### 1) 它是什么
+`CORE_FIELDS` 是 **family 级 schema**（拆股：ratio+公告日+生效日+record+market；并购：target+cash+completion；分拆：parent+child+completion），不包含 event id、ticker、GT 值或逐题规则；`tests/test_no_answer_leak.py` 禁止抽取/Agent 代码硬编码 ticker/公司名。跳过只是省调用，不改变抽取值。
+
+### 2) 收紧：拆股改为"全角色超集"才跳过
+原 `record/market` 用 OR，可能在新题（GT 同时要两个日期角色）上提前跳过 LLM；现拆股要求 5 个角色全齐才跳过。重跑：LLM 调用 2→4（ANET、APH、OTHER×2），PASS **17/20**、逐字段 **52/55** 不变；耗时 41.6s、成本 $0.052。
+
+### 3) 三方 A/B（同一 20 题、同一评测）
+| 运行 | PASS | 逐字段 | LLM 调用 | 成本 |
+|---|---|---|---|---|
+| 纯规则（不调 LLM）| 17/20 | 52/55 | 0 | $0 |
+| 默认（规则完备跳过 LLM，收紧版）| 17/20 | 52/55 | 4 | $0.052 |
+| `--force-llm` 强制全量 LLM | 17/20 | 52/55 | 20 | $0.308 |
+- **`force-llm` 相对纯规则改动字段数 = 0**；三种模式逐事件无差异。→ 在这 20 题上，跳过 LLM 没有藏起任何 LLM 贡献（LLM 目前对该 dev set 无增益）。
+- 证据：`reports/non-dividend-llm-results-ruleonly.jsonl`、`-clean.jsonl`（默认）、`-forcellm.jsonl`。
+
+### 4) 真正的泛化风险（不是"背答案"，但要承认）
+- 规则抽取本身是**看着这 20 题失败样例迭代修出来的**（如 acronym 还原、cash vs total、acquired 日期绑定、Item 2.01），所以 17/20 是开发集成绩；CLEAN（公告日 anchor）仅 5/8 更接近泛化底线。
+- 下一步泛化验证：在未参与调参的 holdout（新 US CA 事件 / 加拿大 20 例）上对比 rule-only vs LLM，确认"跳过条件"不会漏掉 LLM 能补的字段；保留 `--force-llm` 作为审计开关与 `llm_skipped` 标记。
+
+## 11:40 更新：架构修正 —— LLM 改为「全局核实规则结果」（可确认/纠正/补缺/标不支持）
+
+### 为什么之前 LLM 等于没起作用（两个 bug）
+1. **system prompt 用错**：`task_profiles.prompt_for()` 是 research-agent 的规划器提示（强制 `{"reason","pick"}` 菜单 JSON），而 user prompt 要的是字段 JSON → 模型返回 planner 格式，解析得到空字段被静默忽略；随后"规则完备跳过"又让多数题根本不调模型。→ 实际 LLM 一直没在抽取/核实。
+2. **合并逻辑 `got.setdefault`**：只补缺、不覆盖，即使 LLM 返回了纠正值也会被丢掉；且没有核实审计记录。
+
+### 修复
+- `_verify_system(profile)`：保留 profile 的目标与一手来源政策，去掉 `EACH STEP/OUTPUT/MENU` 规划段，改为核实契约。
+- `llm_verify()`：把**规则全部候选字段 + 每条证据句/URL + 一手文档**交给 LLM；要求逐字段 `confirmed | corrected | added | unsupported`，纠正/新增必须带 quote+source。
+- 合并：LLM 可**覆盖**规则值（需 quote；无 quote 的差异保留规则并记录 `difference_without_quote_kept_rule`）；确认字段标 `confirmed`，纠正/新增写入 `corrections`；输出 `verification` 审计（rule_fields/confirmed/corrections/verdicts）。
+- 默认每次 `--llm` 都执行核实（不再按规则完备跳过）；`--rules-only` 仅作 A/B 基线；`--force-llm` 保留兼容。
+
+### A/B（20 事件，同一评测）
+| 模式 | PASS | 逐字段 | LLM 调用 | tokens in/out | 成本 | 墙钟 |
+|---|---|---|---|---|---|---|
+| 规则-only（`--rules-only`）| 17/20 | 52/55 | 0 | 0 | $0 | ~30s |
+| LLM 全局核实（默认）| **17/20** | **52/55** | **20** | 144,227 / 18,349 | $0.472 | 130s（4 workers）|
+- 无回退（PASS/字段相同）；核实记录：**confirmed 44 次、corrections/additions 12 条**。
+- 校正示例：AMD target `Silo AI On August` → `Silo AI Oy (Silo AI)`；MSFT cash `$111.6 billion` → `$95.00 per share in cash`；NVDA effective `2024-06-06` → `2024-06-07`（GT 6-10 仍差，属 GT 口径）；ANET/AVGO legal_effective、AMD/AMZN/AZO/MSFT/JNJ-Ollin/BURL announcement_date、BURL description 由 LLM 补齐（其中 BURL description 与 GT 表述不同仍 FAIL，但字段已非空）。
+- 证据：`reports/non-dividend-llm-results-verify.jsonl`、`-ruleonly.jsonl`；webapp 已按核实版重建（20 calls、$0.47、avg 21.9s/事件；证据 extractor 标 `rule+llm_confirmed` / `llm_verified`）。
+
+## 11:45 更新：4.1-mini 优化（角色定义 + 覆盖护栏）→ 与 sol 持平
+
+- 在 `_verify_system` 中增加严格的 DATE-ROLE 定义（announcement/record/effective/legal/market/completion 各角色语义；"announced today the completion" 属于公告日而非 completion_date）+ OVERRIDE DISCIPLINE（宁保留规则值不乱改）。
+- 新增 `_role_quote_ok` 覆盖护栏：日期类字段的 LLM 覆盖必须 quote 与字段角色一致；completion_date 的"announced…completion"类句子若无显式 completed on / distribution date 证据则阻止覆盖并记 `override_blocked_role_mismatch`。
+- 实测（20 事件，同 prompt/评测）：
+  | 配置 | PASS | 字段 | 成本 | 墙钟 | avg | confirmed/corrections |
+  |---|---|---|---|---|---|---|
+  | sol + guard | 17/20 | 52/55 | $0.481 | 130s | 22.2s | 46 / 15 |
+  | **mini + guard** | **17/20** | **52/55** | **$0.075** | **70s** | **11.6s** | 61 / 23（护栏拦下 WDC completion 1 次）|
+- 无护栏时 mini 为 16/20（WDC completion 被改成 2-24）；护栏后 WDC 保持 2025-02-21，与 sol 持平。
+- 证据：`reports/non-dividend-llm-results-mini-verify.jsonl`、`-verify.jsonl`。
+- 注意：mini 仍会多改一些**非计分字段**（announcement/legal_effective 等，个别与 GT 不符），需在 CLEAN/holdout 上复核；当前 dev 20 题 PASS/字段与 sol 持平、成本约 1/6.4、耗时约 1/2。
+
+## 12:00 更新：混合路由（4.1-mini 默认 + 6.1-sol 冲突升级）+ webapp 模型列
+
+### 路由策略（`tools/run_ca_agent.py`）
+- 默认：`--verify-model gpt-4.1-mini` 对规则全部字段做核验；`--escalate-model gpt-6.1-sol`。
+- 升级条件（任一）：主模型想**覆盖**关键字段（announcement/record/effective/legal_effective/market_effective/completion/cash_consideration/new_per_old）的规则值；或把关键字段标 unsupported；或主模型没返回任何字段。
+- 升级时由 sol 对同一输入重做核验，最终采用 sol 结果，记录两者用量与 `escalation_reason`；可 `--no-escalate` 关闭升级，`--rules-only` 纯规则基线。
+- 计价按 `data/model-prices.json` 分模型计算（mini $0.40/$1.60，sol $2/$10）。
+
+### A/B（20 事件）
+| 配置 | PASS | 字段 | 调用 | 成本 | 墙钟 | 升级 |
+|---|---|---|---|---|---|---|
+| sol+guard | 17/20 | 52/55 | 20 | $0.481 | 130s | — |
+| mini+guard | 17/20 | 52/55 | 20 | $0.075 | 70s | — |
+| **hybrid（mini→sol）** | **17/20** | **52/55** | **24**（20 mini + 4 sol）| **$0.186** | **95s** | 4/20 |
+
+升级的 4 笔：NVDA（effective 06-06→06-07）、WDC（completion 02-21→02-23）、AVGO–VMware（cash 改 per-share）、MSFT–ATVI（cash 改 per-share）；WDC 经 sol 复核后保留 2025-02-21 → PASS 不掉。成本约 sol 的 39%、耗时约 73%；相比纯 mini 多花 $0.11 换关键日期/金额的二次把关。
+
+### webapp
+- 主表新增 **Model** 列：`4.1-mini` / `6.1-sol` / `4.1-mini → 6.1-sol` / `rules-only`（股息行读 `protocol.json.live_model_id`；加拿大/无模型行 rules-only）。
+- 详情页新增 **Model(s) used**（每模型 calls、tokens in/out、成本）与 **Escalated to stronger model: <reason>**；KPI 非股息卡显示 "4.1-mini default + 6.1-sol escalation on 4/20"；CSV 增加 Model 列。
+- 截图：`webapp/preview-hybrid-model.png`；证据：`reports/non-dividend-llm-results-hybrid.jsonl`。
