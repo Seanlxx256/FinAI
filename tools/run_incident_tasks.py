@@ -414,6 +414,8 @@ def main():
     parser.add_argument("--end", type=date.fromisoformat, default=date(2026, 12, 7))
     parser.add_argument("--research-policy", default="agent")
     parser.add_argument("--model", default="auto")
+    parser.add_argument("--web-search", choices=("auto", "off", "openai", "brave"), default="auto",
+                        help="subprocess web search mode; auto enables web search for agent policy, off for rules/baseline (pass --web-search off to disable)")
     parser.add_argument("--max-model-calls", type=int, default=40)
     parser.add_argument("--no-retry", action="store_true",
                         help="do not re-run a discovery that returned no candidate")
@@ -526,7 +528,7 @@ def main():
                 "--model", args.model,
                 "--max-model-calls", str(args.max_model_calls),
                 "--max-model-tokens", str(args.max_model_tokens),
-                "--web-search", "off",
+                "--web-search", args.web_search,
                 "--max-discovery-seconds", "300",
                 "--max-filings", "8", "--max-docs", "8",
                 "--max-research-actions", str(args.research_actions),

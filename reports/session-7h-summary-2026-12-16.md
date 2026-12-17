@@ -53,6 +53,11 @@
 
 
 
+## Agent 模式默认自动打开 web search（R34，2026-12-17 16:05）
+- `--research-policy agent` 且未显式指定 `--web-search` 时，默认 **auto**：模型带 `web_search_client` → **openai**；否则有 `BRAVE_SEARCH_API_KEY` → **brave**；两者都无 → 明确报错（提示配置模型/key 或显式 `--web-search off`）。`rules`/`baseline` 的 auto 仍为 **off**；显式 `--web-search off` 永远生效；`baseline` + 非 off 仍报错。
+- `run_incident_tasks.py` 不再硬编码 `--web-search off`，新增 `--web-search {auto,off,openai,brave}`（默认 auto）并传给子进程；因此批量跑 `agent` 默认开搜索、`rules` 自动保持离线。`run_independent_discovery.py` CLI 默认也改为 auto；OpenAI web search 的 planner 预算自动预留（每 ticker 1 planner call + 16k tokens；默认 24k token 预算下 planner=16k）。
+- 当前 40 题 / holdout 结果仍是 rules-only、无 web search（policy rules 下 auto 解析为 off），数据不变；LLM 429 仍未跑 live agent。新增 `tests/test_web_search_defaults.py`（4 tests）；全套测试通过；final regression **29/29**。
+
 ## Currency 严格口径 + confidence 修正（R33，2026-12-17 14:40）
 - 审计发现：40 题通过 36 中 currency explicit 仅 11、symbol_derived 20、evidence_derived 5；ex_date explicit 5、T+1 31；**仅 BAC/NEE 两题 currency+ex_date 均 explicit**；strict explicit-only core6 **2/40** vs contract-allowed 36/40。此前“31/36 显式 currency”说法不准确，且 webapp 给推导字段打 5/5 过宽。
 - 修正：evaluator 新增 `_currency_hint_detail`（explicit > symbol/table > derived；缺失时只接受紧邻金额的 `US$`/`USD` 或 `$`；删除任意裸 `$`/无关显式码兜底；无证据不推断）；`_normalize_candidate_fields` 输出 `_basis`；通过数不变（36/40、5/20、12/20；DOV/BLK/MO/UPS 等失败题补列 currency missing）。webapp 按最终匹配值分类 currency/ex-date basis；authority 只计 direct，推导字段封顶 4/5；summary 增 explicit_core6_pass=2、contract_core6_pass=36；avg confidence 4.6→3.75；5/5 仅 BAC/NEE，34 通过 4/5，失败 1/5；主表/详情加 derived 标记与 basis；快照+manifest 重建。

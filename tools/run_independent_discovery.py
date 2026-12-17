@@ -119,6 +119,34 @@ def _core_fields_complete(result):
     return False
 
 
+def resolve_web_search(requested, policy, model):
+    """Resolve the effective web-search mode.
+
+    "auto" (the CLI default) enables web search for the agent policy only:
+    OpenAI web search when the configured model exposes a web_search_client,
+    else Brave when BRAVE_SEARCH_API_KEY is set; if neither is available the
+    agent fails loudly rather than silently running without search. Rules and
+    baseline policies stay offline; an explicit --web-search off always wins.
+    """
+    requested = (requested or 'auto').lower()
+    if requested == 'off':
+        return 'off'
+    if requested in ('openai', 'brave'):
+        return requested
+    if requested != 'auto':
+        raise ValueError('invalid web-search mode: ' + str(requested))
+    if policy != 'agent':
+        return 'off'
+    if model is not None and callable(getattr(model, 'web_search_client', None)):
+        return 'openai'
+    if os.environ.get('BRAVE_SEARCH_API_KEY', '').strip():
+        return 'brave'
+    raise ValueError(
+        'research-policy agent enables web search by default, but no web search '
+        'is configured: provide an OpenAI-compatible model with web_search_client '
+        'or BRAVE_SEARCH_API_KEY, or pass --web-search off explicitly')
+
+
 def run(a):
     if getattr(a,'query','window')=='latest-known':
         a.end=a.end or (datetime.now(ZoneInfo('America/New_York')).date()-timedelta(days=1))
@@ -136,6 +164,8 @@ def run(a):
             'CA_EVIDENCE_MODEL_API_KEY', 'CA_EVIDENCE_MODEL_ID', 'CA_EVIDENCE_MODEL_ENDPOINT'))
         model, cfg = configure(a.model_env or (private if private.is_file() and not explicit_env else None))
         if a.model == 'required' and not model: raise ValueError('model configuration incomplete')
+    policy = getattr(a, 'research_policy', 'agent')
+    a.web_search = resolve_web_search(getattr(a, 'web_search', 'off'), policy, model)
     expected=getattr(a,'expected_model',None)
     if expected and (not model or model.model_id!=expected or cfg.get('endpoint_host')!=getattr(a,'expected_model_host','api.openai.com')):
         raise ValueError('the required model or endpoint differs from the configured model')
@@ -196,8 +226,12 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
     if min(max_calls,max_tokens)<0:raise ValueError('negative model budget')
     planner_calls=getattr(a,'planner_max_calls',None)
     planner_tokens=getattr(a,'planner_max_tokens',None)
-    if planner_calls is None:planner_calls=max_calls//2
-    if planner_tokens is None:planner_tokens=max_tokens//2
+    if planner_calls is None:
+        planner_calls=max_calls//2
+        if web_search=='openai': planner_calls=max(planner_calls, len(ids))
+    if planner_tokens is None:
+        planner_tokens=max_tokens//2
+        if web_search=='openai': planner_tokens=max(planner_tokens, WEB_SEARCH_RESERVATION*len(ids))
     if not (0<=planner_calls<=max_calls and 0<=planner_tokens<=max_tokens):
         raise ValueError('planner allowance must fit within the global budget')
     if web_search=='openai' and (planner_calls<len(ids) or planner_tokens<WEB_SEARCH_RESERVATION*len(ids)):
@@ -481,8 +515,8 @@ if __name__=='__main__':
     p.add_argument('--expected-model-host', default='api.openai.com',
                    help='expected model API hostname')
     p.add_argument('--search-index',choices=('issuer','gdelt'),default='issuer')
-    p.add_argument('--web-search',choices=('off','openai','brave'),default='off',
-                   help='web search fallback using the configured OpenAI key or BRAVE_SEARCH_API_KEY')
+    p.add_argument('--web-search',choices=('auto','off','openai','brave'),default='auto',
+                   help='web search fallback: auto (default: enabled for agent when a web-search-capable model or BRAVE_SEARCH_API_KEY is available; off for rules/baseline), off, openai, or brave')
     p.add_argument('--local-model',help='explicit installed Ollama model tag; loopback only')
     p.add_argument('--research-policy',choices=('baseline','rules','agent'),default='agent')
     p.add_argument('--planning-trigger',choices=('evidence','menu'),default='evidence')
