@@ -13,6 +13,7 @@ payment_date, ex_date, currency).
 
 import argparse
 import json
+import re
 import subprocess
 import sys
 import threading
@@ -108,21 +109,50 @@ def _same(gt_field, expected, fields):
     return got is not None and str(got) == expected
 
 
-def _case_currency_hint(candidate_dir, amount=None):
-    """Derive issuer/security currency from candidates or cached case documents.
+_CURRENCY_EXPLICIT_EXTRACTORS = {
+    "currency_explicit_v1", "currency_explicit_v2", "currency_clause_v1", "xbrl_companyconcept_v1",
+}
+_CURRENCY_DERIVED_EXTRACTORS = {
+    "currency_symbol_derived_v1", "currency_evidence_derived_v1", "table_date_v2",
+}
 
-    Priority:
-      1. explicit currency suggestions from any candidate in the same case;
-      2. amount-context evidence in cached documents (e.g. "$0.63", "USD 0.63",
-         "0.63 per share" with a dollar sign) -> USD for this US benchmark;
-      3. explicit currency codes in cached documents, or bare '$' -> USD when no
-         competing explicit currency; otherwise None (do not invent).
+
+def _suggestion_currency_basis(suggestion):
+    """Classify a currency suggestion as direct vs derived (never guess)."""
+    ex = str((suggestion or {}).get("extractor") or "")
+    quote = str((suggestion or {}).get("quote") or "")
+    if ex in _CURRENCY_EXPLICIT_EXTRACTORS:
+        return "explicit"
+    if ex == "table_date_v2":
+        return "table_derived"
+    if ex == "currency_evidence_derived_v1":
+        return "evidence_derived"
+    if ex == "currency_symbol_derived_v1" or "symbol" in ex:
+        return "symbol_derived"
+    if re.search(r"US\$|\bUSD\b|U\.S\.\s*dollars?|United States dollars?", quote, re.I):
+        return "explicit"
+    if "$" in quote:
+        return "symbol_derived"
+    return "derived"
+
+
+def _currency_hint_detail(candidate_dir, amount=None):
+    """Return (currency, basis) from candidates or cached documents; None if unsupported.
+
+    Rigorous hierarchy:
+      1. candidate currency suggestions: explicit code/XBRL unit > symbol/table derived;
+      2. amount-context evidence in cached documents:
+         - explicit USD / US$ / U.S. dollars adjacent to the amount -> explicit;
+         - bare '$' adjacent to the amount in this US benchmark -> symbol_derived;
+      3. otherwise None. A bare '$' anywhere in a document, or an explicit code with
+         no amount context, is NOT sufficient to infer the dividend currency.
     """
     import sqlite3
     import re
     from collections import Counter
     db_path = Path(candidate_dir) / "events.sqlite"
-    codes = Counter()
+    candidate = Counter()
+    candidate_basis = {}
     try:
         conn = sqlite3.connect(db_path)
         for (metadata,) in conn.execute("SELECT metadata FROM discovery_candidate"):
@@ -132,95 +162,117 @@ def _case_currency_hint(candidate_dir, amount=None):
                 continue
             for s in payload.get("field_suggestions") or []:
                 if s.get("field") == "currency" and s.get("value"):
-                    codes[str(s["value"]).strip().upper()] += 1
+                    code = str(s["value"]).strip().upper()
+                    basis = _suggestion_currency_basis(s)
+                    candidate[code] += 1
+                    # explicit beats derived for the same or any code
+                    if code not in candidate_basis or (basis == "explicit" and candidate_basis[code] != "explicit"):
+                        candidate_basis[code] = basis
         conn.close()
     except sqlite3.Error:
         pass
-    if len(codes) == 1:
-        return next(iter(codes))
-    if len(codes) > 1:
-        return codes.most_common(1)[0][0]
+    if candidate:
+        explicit_codes = [c for c in candidate if candidate_basis.get(c) == "explicit"]
+        pick = max(explicit_codes, key=lambda c: candidate[c]) if explicit_codes else candidate.most_common(1)[0][0]
+        return pick, candidate_basis.get(pick, "derived")
+    # No candidate currency: look for amount-context evidence in cached snapshots.
     snap_dir = Path(candidate_dir) / "snapshots"
-    if not snap_dir.exists():
+    if not snap_dir.exists() or amount is None:
         return None
-    explicit = Counter()
-    bare_dollar = 0
-    amount_usd = 0
-    amt_patterns = []
-    if amount is not None:
-        raw = str(amount).strip()
-        try:
-            f = float(raw)
-            amt_patterns = [re.escape(raw), re.escape(f"{f:.2f}"), re.escape(f"{f:.3f}"), re.escape(f"{f:g}")]
-        except ValueError:
-            amt_patterns = [re.escape(raw)]
+    raw = str(amount).strip()
+    try:
+        f = float(raw)
+        amt_patterns = [re.escape(raw), re.escape(f"{f:.2f}"), re.escape(f"{f:.3f}"), re.escape(f"{f:g}")]
+    except ValueError:
+        amt_patterns = [re.escape(raw)]
+    pat = "(?:" + "|".join(dict.fromkeys(amt_patterns)) + ")"
+    found_bare = False
     for path in sorted(snap_dir.rglob("*.body"))[:30]:
         try:
             txt = path.read_bytes()[:300000].decode("utf-8", "ignore")
         except OSError:
             continue
-        if amt_patterns:
-            pat = "(?:" + "|".join(dict.fromkeys(amt_patterns)) + ")"
-            if re.search(rf"(?:US\$|USD)\s*{pat}|{pat}\s*(?:USD|U\.S\.\s*dollars?|US dollars?)", txt, re.I):
-                amount_usd += 1
-            elif re.search(rf"\$\s*{pat}|{pat}\s*(?:per\s+(?:common\s+|ordinary\s+)?share|per\s+share)", txt, re.I) and "$" in txt:
-                amount_usd += 1
-        if amount_usd:
-            break
-        for code in ("USD", "US$", "U.S. dollar", "United States dollar", "U.S. dollars"):
-            if code in txt:
-                explicit["USD"] += 1
-                break
-        for code, label in (("CAD", "CAD"), ("C$", "CAD"), ("EUR", "EUR"), ("€", "EUR"), ("GBP", "GBP"), ("£", "GBP")):
-            if code in txt:
-                explicit[label] += 1
-                break
-        if "$" in txt:
-            bare_dollar += 1
-    if amount_usd:
-        return "USD"
-    if explicit:
-        return explicit.most_common(1)[0][0]
-    if bare_dollar:
-        return "USD"
+        if re.search(rf"(?:US\$|USD)\s*{pat}|{pat}\s*(?:USD|U\.S\.\s*dollars?|US dollars?)", txt, re.I):
+            return "USD", "explicit_amount_context"
+        if re.search(rf"\$\s*{pat}|{pat}\s*(?:US)?\$", txt, re.I):
+            found_bare = True
+    if found_bare:
+        return "USD", "symbol_derived_amount_context"
     return None
 
 
+def _case_currency_hint(candidate_dir, amount=None):
+    """Backward-compatible wrapper returning only the currency code (or None)."""
+    detail = _currency_hint_detail(candidate_dir, amount=amount)
+    return detail[0] if detail else None
+
+
 def _normalize_candidate_fields(fields, suggestions=()):
-    """Fill ex_date/currency where the US contract allows explicit derivation.
+    """Fill ex_date/currency where the US contract allows derivation, with basis.
 
     R29 core fields:
       * ex_date: if the candidate did not state one, derive from record_date via
         the audited US T+1 rule (d2d.contract.derive_ex_date). If a candidate
         DID state an ex_date, keep it as-is so a wrong explicit value still fails.
-      * currency: accept a candidate currency; otherwise infer from quoted
-        evidence (explicit USD/US$/U.S. dollars, or bare '$' in the US market).
+      * currency: accept an explicit candidate currency; otherwise only a quote
+        with explicit USD/US$/U.S. dollars, or bare '$' amount context (tagged
+        symbol_derived). No blind USD default.
+    Output carries `_basis` = {"ex_date": ..., "currency": ...} for confidence.
     """
     out = dict(fields)
-    if not out.get("ex_date") and out.get("record_date"):
+    basis = dict(out.pop("_basis", {}) or {})
+    if out.get("ex_date"):
+        val = str(out["ex_date"])
+        ex_matches = [s for s in (suggestions or ()) if s.get("field") == "ex_date" and str(s.get("value")) == val]
+        ex_exts = {str(s.get("extractor") or "") for s in ex_matches}
+        if ex_exts & {"ex_explicit_v1", "table_date_v2"}:
+            basis["ex_date"] = "explicit"
+        elif "t_plus_1_derived_ex_date_v1" in ex_exts:
+            basis["ex_date"] = "t_plus_1_derived"
+        else:
+            basis["ex_date"] = "explicit"
+    elif out.get("record_date"):
         try:
             derived, _note = derive_ex_date(date.fromisoformat(str(out["record_date"])[:10]))
             if derived:
                 out["ex_date"] = derived.isoformat()
+                basis["ex_date"] = "t_plus_1_derived"
         except (TypeError, ValueError):
             pass
-    if not out.get("currency"):
-        cur = None
-        for s in suggestions or ():
-            if s.get("field") == "currency" and s.get("value"):
-                cur = str(s["value"]).upper()
+    cs = [s for s in (suggestions or ()) if s.get("field") == "currency" and s.get("value")]
+    if out.get("currency"):
+        val = str(out["currency"]).upper()
+        matches = [s for s in cs if str(s.get("value", "")).upper() == val] or (cs[:1] if cs else [])
+        match_bases = [_suggestion_currency_basis(s) for s in matches]
+        for prefer in ("explicit", "table_derived", "symbol_derived", "evidence_derived", "derived"):
+            if prefer in match_bases:
+                basis["currency"] = prefer
                 break
+        else:
+            basis["currency"] = "derived"
+    else:
+        cur, cbasis = None, None
+        for s in cs:
+            code = str(s.get("value") or "").strip().upper()
+            if not code:
+                continue
+            b = _suggestion_currency_basis(s)
+            if cur is None or (b == "explicit" and cbasis != "explicit"):
+                cur, cbasis = code, b
         if not cur:
             for s in suggestions or ():
                 q = s.get("quote") or ""
-                if any(t in q for t in ("US$", "U.S. dollar", "United States dollar", "USD")):
-                    cur = "USD"; break
+                if re.search(r"US\$|\bUSD\b|U\.S\.\s*dollars?|US dollars?", q, re.I):
+                    cur, cbasis = "USD", "explicit"
+                    break
                 if "$" in q:
-                    cur = "USD"; break
+                    cur, cbasis = "USD", "symbol_derived"
         if cur:
             out["currency"] = cur
+            basis["currency"] = cbasis or "derived"
+    if basis:
+        out["_basis"] = basis
     return out
-
 
 
 # Discovery is bounded at 150s and research at 600s per round set; the outer
@@ -334,9 +386,11 @@ def evaluate(candidate_dir, incident):
         amt = variant.get("distribution_amount") or variant.get("amount_per_share")
         ck = (str(amt),)
         if ck not in _currency_cache:
-            _currency_cache[ck] = _case_currency_hint(candidate_dir, amount=amt)
-        if _currency_cache[ck]:
-            variant["currency"] = _currency_cache[ck]
+            _currency_cache[ck] = _currency_hint_detail(candidate_dir, amount=amt)
+        detail = _currency_cache[ck]
+        if detail:
+            variant["currency"] = detail[0]
+            variant.setdefault("_basis", {})["currency"] = detail[1]
     core, optional = incident["core"], incident["optional"]
     best_missing = list(core)
     best_optional_miss = list(optional)

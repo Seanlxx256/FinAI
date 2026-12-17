@@ -295,5 +295,29 @@
   "wall_seconds_approx": 1800,
   "workers": 4,
   "commands": "python3 tools/run_incident_tasks.py --out runs/model-local/us40-core6-rules-2026-12-16 --research-policy rules --model off --jobs 4 --no-retry --no-refresh-webapp --start 2025-12-01 --end 2026-12-07"
+ },
+ "provenance_audit_v2": {
+  "evaluator": "2026-12-17 strict currency + basis tags; pass count unchanged 36/40",
+  "passing_currency_basis": {
+   "explicit": 11,
+   "symbol_derived": 20,
+   "evidence_derived": 5
+  },
+  "passing_ex_date_basis": {
+   "explicit": 5,
+   "t_plus_1_derived": 31
+  },
+  "explicit_only_core6_pass": 2,
+  "explicit_only_examples": [
+   "BAC-2026-10-21",
+   "NEE-2026-10-22"
+  ],
+  "contract_allowed_core6_pass": 36,
+  "confidence_after_fix": {
+   "5": 2,
+   "4": 34,
+   "failed_1": 4
+  },
+  "note": "Only explicit code/XBRL unit currency and explicit/table ex-date count as direct; bare-$ derived USD and T+1 ex-date cap confidence at 4. Earlier statement \"31/36 explicit currency suggestions\" was wrong: explicit evidence appears in 11 passes, symbol-derived in 20, evidence-derived in 5."
  }
 }

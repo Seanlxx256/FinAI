@@ -27,7 +27,7 @@
   - `FIELD_MAP`：新增 `currency → currency`；`_same`：currency 大小写归一，保留 amount/decimal 与日期比较；候选兼容 canonical GT 字段名（`payment_date`/`amount_per_share`）。
   - `evaluate`：**core 必须 6 项全匹配**；新增推导层 `_normalize_candidate_fields`：
     * `ex_date` 缺失且 record_date 存在 → `derive_ex_date`（T+1）；**候选显式给出 ex_date 则保留原值**（因此 URI 11-10 仍算错）；
-    * `currency` 缺失 → 先看同案其他候选的显式 currency；再看缓存文档中**金额语境**（`$0.63`、`USD 0.63`、`0.63 USD` 等）；最后看显式货币码/裸 `$`（美国 benchmark 语境）；**无证据不臆造**。
+    * `currency` 缺失 → 先看同案候选的显式 currency（`USD`/`US$`/`U.S. dollars` 或 XBRL ISO 单位；symbol/table 推导单独标记）；再看缓存文档中**紧邻金额**的语境（`US$0.63`/`USD 0.63` 或 `$0.63`）；**不再用文档中任意裸 `$` 或与金额无关的显式码兜底**；无证据不臆造。详见 §9 修正。
   - 新增 `_case_currency_hint(candidate_dir, amount)`。
 - `tools/run_independent_discovery.py`：`output_schema.required` 增加 `ex_date, currency`，optional 移除 `ex_date`；`_core_fields_complete` 要求 amount/currency/record/pay 齐备（ex_date 允许推导）。
 - `d2d/contract.py` 的 `US_DIST_FIELDS` 早已把 `distribution_amount, currency, ex_date` 列为 AF-critical，`record_date, pay_date` 为 cash-timing；本次让 40 题 benchmark GT 与之一致。
@@ -68,7 +68,7 @@
 | **新一轮（2026-12-16）** | **rules-only**（429） | **core6** | **36/40** | 证据推导 ex_date/currency；失败 4 题与旧一致 |
 - **不可直接等同于"模型更强"**：新 run 是 rules-only、旧 run 是 LLM agent；两者 discovery/IR registry 相同但模型不同；新 run 的 ex_date/currency 含推导成分。
 - **ex_date 推导**：39/40 并非原文显式 quote（JNJ 原 GT 有显式 ex_date，且与推导一致）；US 交易所规则允许显式推导（`d2d/contract.py` 已如此设计）。若要求"ex_date 必须原文 quote"，需单列更严口径（当前仅 JNJ 等显式）。
-- **currency 推导**：先同案候选显式 currency，再金额语境证据（`$0.63` 等），无证据不臆造；BMY 最初因快照含 EUR 噪声被误推 EUR，后改为金额语境优先 → USD；说明推导逻辑对噪声敏感，已用测试/证据约束。
+- **currency 推导（R33 更新）**：先同案候选显式 currency（文本/XBRL），再看紧邻金额的证据（`US$0.63`/`$0.63`）；无依据不臆造。审计显示 40 题中大量 currency 实际来自裸 `$` 的 symbol 推导，已单独标记并降低 confidence（见 §9）。
 - **历史产物**：`full40-auto-2026-12-15.md`、`reports/full40-auto-results.json` 仍为历史 LLM agent core4 36/40（保存在 git 历史）；**webapp 快照 `reports/run-snapshot-2026-12-16/` 已切到本轮 core6 rules-only run（36/40）**；新 run 在 `runs/model-local/us40-core6-rules-2026-12-16/`（gitignore）与 `reports/` 副本。
 - **未做**：LLM agent 新跑（429）；T2（美股无）。
 
@@ -100,3 +100,41 @@ python3 tools/run_incident_tasks.py --out runs/model-local/us40-core6-rules-2026
 
 ### R32 更正（18:45）：holdout 5/20 是 registry-off 下限；auto-IR/Q4 复跑 12/20
 - 用户指出 IR/Q4 应属于 agent 调研；5/20 是无 IR 路由且 discovery 不自动探索 IR 的结果（仅 SEC）。用 `build_issuer_registry.py` 为同一 20 只自动发现 IR/Q4（无手工 lead；18 verified/9 Q4/1 failed；经通用清洗 19 路由/8 Q4 origin）后复跑 rules-only：**12/20=60%**（+7：BLK、GIS、MO、PCAR、QCOM、SO、UPS；6 Q4 + 1 IR）；仍 8 题失败（全缺 record/pay/ex；自动路由错页/403/Q4 feed 未直连）。详见 `reports/us-dividend-holdout-20-2026-12-16.md` §8。
+
+## 9. Currency 严格口径与 confidence 修正（R33，2026-12-17）
+用户指出：**currency 找不到显式写法时应该如何严谨处理？若是推断的，confidence 必须降低。** 这是对的；审计后确认此前 webapp 把 symbol/context 推导的 currency 与 T+1 推导的 ex_date 也按 5/5 计，属于过度自信；同时此前“40 题通过中 31 题有显式 currency suggestion”的说法不准确（把 symbol 推导也算进了“显式”）。已按以下口径修正：
+
+### 9.1 证据分级与处理规则
+| 级别 | 情形 | 处理 |
+|---|---|---|
+| **E1 显式** | 源文写 `USD`/`US$`/`U.S. dollars`/`United States dollars`（`currency_explicit_v1/v2`、`currency_clause_v1`），或 XBRL ISO 单位（`xbrl_companyconcept_v1`） | 计为 direct；可支撑 5/5 的 authority |
+| **E2 语境推导** | 仅裸 `$`，但**紧邻股息金额**且本 benchmark 为美国发行人/美国普通股（`$0.63`；`symbol_derived_amount_context`）；或 table/symbol 建议 | 仅作为 contract-allowed 推导；**不计 direct authority**；confidence 最高 4/5；标记 `symbol_derived` / `table_derived` / `evidence_derived` |
+| **E3 证据不足** | 文档任意位置出现 `$` 但不在金额语境；只有显式币种码但无金额/无归属；外国私人发行人/多币种/冲突；无候选 currency 也无金额语境 | **不推断 USD**；currency 记为 missing（core6 失败，或 indicative/blocked）；绝不默认 USD |
+| **ex_date** | 显式/table 日期（`ex_explicit_v1`/`table_date_v2`）vs T+1 规则推导（`t_plus_1_derived_ex_date_v1`） | T+1 是确定性合约规则，但同样**不是原文 quote**：标记 derived，不计 direct authority；只有显式/table ex-date 才可支撑 5/5 |
+
+### 9.2 审计结果（40 题基准，新严格 evaluator）
+- **通过仍为 36/40**（contract-allowed core6）；pass 数不变。
+- 40 题 currency 证据：**explicit 14、symbol_derived 20、evidence_derived 6**（共 40；失败题含 DOV 等）。
+- 36 个通过中：**currency explicit 11、symbol_derived 20、evidence_derived 5**；**ex_date explicit 5、T+1 derived 31**。
+- **同时 currency 与 ex_date 都显式/直接证据的只有 2 题：BAC、NEE**。
+- 因此：
+  - **contract-allowed core6：36/40**；
+  - **strict explicit-only core6：2/40**（BAC、NEE；只算显式/结构化 currency + 显式/table ex-date）——这个严格口径必须单列，不能拿 36/40 说“全部字段都有原文显式证据”。
+- 失败题中，严格口径会把无法支撑的 currency 也列入 missing：DOV（原缺 record/pay/ex → 再缺 currency）；holdout registry-off 的 BLK/MO/UPS 同样补列 currency；**通过数不变**。
+- Holdout：registry-off 5/20（pass 中 currency explicit 2、symbol 3；ex 全 T+1；explicit-only 0/20）；auto-IR 12/20（currency explicit 3、symbol 8、amount-context 1；ex explicit 1；explicit-only 0/20）。
+
+### 9.3 实现变更
+- `tools/run_incident_tasks.py`：
+  - 新增 `_currency_hint_detail()`：返回 `(currency, basis)`；候选 currency 按 extractor 分级（explicit > symbol/table/derived）；缺失时**只接受紧邻金额的 `US$`/`USD`（explicit_amount_context）或 `$`（symbol_derived_amount_context）**；删除“文档任意裸 `$` → USD”和与金额无关的码兜底；无依据返回 None。
+  - `_normalize_candidate_fields()` 输出 `_basis`（ex_date: explicit / t_plus_1_derived；currency: explicit / symbol_derived / table_derived / evidence_derived）；优先显式证据。
+  - 结果文件 `got[*]._basis` 带 provenance；通过数保持 36/40、5/20、12/20；已在 `data/us-dividend-core6-rules-summary.json`、`data/us-dividend-holdout-20-summary.json` 追加 strictness/evidence 统计。
+- `webapp/build_data.py`：
+  - 依据**匹配最终值**的 evidence 分类 `ex_date_basis`/`currency_basis`；`authority` 只计 direct 字段（amount/record/pay official + 显式 ex_date + 显式 currency）；推导字段不计 authority → 满通过但含推导时 confidence 封顶 4。
+  - summary 新增 `explicit_core6_pass`（=2）与 `contract_core6_pass`（=36）、basis 计数；confidence rubric 更新为“5 必须全部直接证据；推导封顶 4；无法支撑的 currency 不推断”。
+- `webapp/app.js` / `index.html`：confidence 说明、`Ex-date · T+1 derived`/`derived` 标记、详情增加 Ex-date basis / Currency basis、推导提示；`webapp 40 题 avg confidence 4.6 → 3.75`；5/5 仅 BAC、NEE；34 题为 4/5；失败 4 题为 1/5。
+- 快照 `reports/run-snapshot-2026-12-16/` 的 dividend rows/summary/manifest 已重建；`tests/test_us_dividend_core6.py` 增加 CurrencyRigorTests；final regression 新增 confidence rigor 检查 → **29/29**。
+
+### 9.4 仍需改进
+- 部分 `currency_explicit_v1`/`xbrl_companyconcept_v1` 的 evidence quote 为空或未包含货币 token；严格说“显式”应有可定位 quote/unit 绑定。当前 confidence 将它们计为 explicit（XBRL 单位是结构化明示），但证据链展示需补强。
+- `table_date_v2` 在 table currency 提取路径中未区分 explicit/derived；本轮按保守口径计为 derived，后续应把表格原始币种 token 带入 basis。
+- 若业务要求“所有 core 字段必须原文 quote”，应直接使用 strict explicit-only 口径（本批 2/40），而不是 contract-allowed 36/40。

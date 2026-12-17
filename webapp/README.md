@@ -195,3 +195,9 @@ format, not a layout format. The email action now solves layout on every client:
 - **无触控板优化**：核心列默认一屏可见；Ticker 列 sticky；表格上方有 **← / →** 按钮、Shift+滚轮横向滚动、聚焦表格后 ←/→ 键；滚动条加粗可见；窄屏才需要横向滚动。
 - **主要文件**：`webapp/app.js`（主表/详情/滚动控制）、`webapp/index.html`（表头/滚动工具）、`webapp/styles.css`（sticky/滚动条/详情样式）、`webapp/export.js`（CSV/HTML/XLSX 增加 Ex-date / Record Date / Currency 列）、`webapp/build_data.py`（核心字段、推导证据、confidence total=7）。
 - **数据口径**：`reports/us-dividend-core6-2026-12-16.md`：旧 agent core4 36/40 → core6 33/40；新一轮 rules-only core6 36/40（初始 29/40 + 证据推导 7 题）；快照 `reports/run-snapshot-2026-12-16/` 的 dividend 三件套已更新，manifest 更新哈希。
+
+## 2026-12-17: currency 严格口径 + confidence 修正（R33）
+- **证据分级**：currency 显式（USD/US$/U.S. dollars/XBRL ISO）或 ex-date 显式/table → direct；裸 `$` 紧邻金额（仅 US benchmark）与 T+1 ex-date → contract-derived（标记 `symbol_derived`/`evidence_derived`/`t_plus_1_derived`），不计 authority；无显式证据且无金额语境 → **不推断**，currency missing。
+- **confidence**：`authority` 只计 direct 字段；满通过但含任一推导字段时 **封顶 4/5**；5/5 仅当所有可评分 core 字段均直接证据。40 题：BAC、NEE 为 5/5，其余 34 个通过为 4/5，4 个失败为 1/5；avg 4.6→3.75；`explicit_core6_pass=2` vs `contract_core6_pass=36`。
+- **UI**：主表显示 `Ex-date · T+1 derived`、`derived` 标记；详情显示 Ex-date basis / Currency basis 与推导提示；rubric note 更新。
+- 改文件：`tools/run_incident_tasks.py`（`_currency_hint_detail`、`_normalize_candidate_fields._basis`、严格金额语境）、`webapp/build_data.py`、`app.js`、`index.html`；tests `CurrencyRigorTests`；final regression 29/29；报告 §9。

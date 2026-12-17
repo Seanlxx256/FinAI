@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import csv
 import hashlib
+from collections import Counter
 import os
 import glob
 import json
@@ -408,16 +409,45 @@ def build_dividends() -> tuple[list[dict], dict]:
         core_keys = ("announcement_date", "amount_per_share", "record_date", "payment_date", "ex_date", "currency")
         # total = ticker + 6 core fields; ticker and announcement are task inputs
         present = max(0, min(7, 7 - len([m for m in missing if m in core_keys])))
+        ex_val = merged.get("ex_date") or expected.get("ex_date") or ""
+        cur_val = merged.get("currency") or expected.get("currency") or ""
+        # Provenance basis: only explicit/explicitly structured currency and
+        # ex-date evidence counts as "direct"; symbol-derived currency (bare '$')
+        # and the T+1 ex-date rule are contract-allowed derivations and must be
+        # visible as such. 5/5 confidence requires every core field to be direct.
+        cur_exts = {e.get("extractor") for e in evidence
+                    if e.get("field") == "currency" and str(e.get("value", "")).upper() == str(cur_val).upper()}
+        ex_exts = {e.get("extractor") for e in evidence
+                   if e.get("field") == "ex_date" and str(e.get("value", "")) == str(ex_val)}
+        if not cur_val:
+            cur_basis = "missing"
+        elif cur_exts & {"currency_explicit_v1", "currency_explicit_v2", "currency_clause_v1", "xbrl_companyconcept_v1"}:
+            cur_basis = "explicit"
+        elif "currency_symbol_derived_v1" in cur_exts:
+            cur_basis = "symbol_derived"
+        elif "table_date_v2" in cur_exts:
+            cur_basis = "table_derived"
+        elif "currency_evidence_derived_v1" in cur_exts:
+            cur_basis = "evidence_derived"
+        else:
+            cur_basis = "evidence_derived"
+        if not ex_val:
+            ex_basis = "missing"
+        elif ex_exts & {"ex_explicit_v1", "table_date_v2"}:
+            ex_basis = "explicit"
+        else:
+            ex_basis = "t_plus_1_derived"
         official_substantive = 0
         for field in ("amount_per_share", "record_date", "payment_date"):
             rows_for = [e for e in evidence if e["field"] == field]
             if rows_for and all("SEC/T1" in e["channel"] or "IR/T3" in e["channel"] or "Derived" in e["channel"] for e in rows_for):
                 official_substantive += 1
-        # ex_date (T+1 rule) and currency (explicit/evidence-derived) count as
-        # contract-allowed core fields when present.
-        if merged.get("ex_date") or expected.get("ex_date"):
+        # Only direct evidence counts toward authority; derived ex_date/currency
+        # do NOT (authority is official/present, so a full pass with any derived
+        # core field caps confidence at 4/5).
+        if ex_val and ex_basis == "explicit":
             official_substantive += 1
-        if merged.get("currency") or expected.get("currency"):
+        if cur_val and cur_basis == "explicit":
             official_substantive += 1
         official = 2 + official_substantive  # ticker + announcement count as given inputs
         checks_ok = bool(item["success"]) or (len(missing) == 1 and official_substantive >= 1)
@@ -429,8 +459,6 @@ def build_dividends() -> tuple[list[dict], dict]:
             score = min(score, 4)
         # Contract-allowed derivations: make ex_date/currency provenance visible in
         # the UI/export detail even when the source suggestion list did not carry them.
-        ex_val = merged.get("ex_date") or expected.get("ex_date") or ""
-        cur_val = merged.get("currency") or expected.get("currency") or ""
         if ex_val and not any(e.get("field") == "ex_date" for e in evidence):
             evidence.append({
                 "field": "ex_date", "field_label": "Ex-date (derived)", "value": ex_val,
@@ -455,6 +483,7 @@ def build_dividends() -> tuple[list[dict], dict]:
             "payment_date": "" if "payment_date" in (item.get("missing") or []) else (merged.get("pay_date") or ""),
             "amount": "" if "amount_per_share" in (item.get("missing") or []) else (merged.get("distribution_amount") or merged.get("amount_per_share") or ""),
             "currency": cur_val,
+            "ex_date_basis": ex_basis, "currency_basis": cur_basis,
             "status": status, "confidence": score, "confidence_parts": parts,
             "gt_match": bool(item["success"]),
             "gt": expected, "agent": merged,
@@ -482,6 +511,11 @@ def build_dividends() -> tuple[list[dict], dict]:
         "avg_model_latency_s": round(sum(r["metrics"].get("model_latency_ms", 0) for r in benchmark) / max(len(benchmark), 1) / 1000, 1),
         "avg_confidence": round(sum(r["confidence"] for r in benchmark) / max(len(benchmark), 1), 2),
         "evidence_coverage": sum(1 for r in benchmark if r["evidence"]),
+        "ex_date_basis_counts": dict(Counter(r.get("ex_date_basis", "missing") for r in benchmark)),
+        "currency_basis_counts": dict(Counter(r.get("currency_basis", "missing") for r in benchmark)),
+        "explicit_core6_pass": sum(1 for r in benchmark if r["status"] == "verified"
+                                   and r.get("ex_date_basis") == "explicit" and r.get("currency_basis") == "explicit"),
+        "contract_core6_pass": sum(1 for r in benchmark if r["status"] == "verified"),
     }
     return rows, summary
 
@@ -775,11 +809,11 @@ def main() -> None:
         "confidence_rubric": {
             "total": 5,
             "parts": [
-                {"name": "Completeness", "max": 2, "rule": "All core fields present = 2; one missing = 1; two or more missing = 0"},
-                {"name": "Authority", "max": 2, "rule": "All fields from SEC filings/XBRL or issuer official site/Q4 press release = 2; at least half = 1; otherwise 0"},
+                {"name": "Completeness", "max": 2, "rule": "All core values present (derivation allowed) = 2; one missing = 1; two or more missing = 0"},
+                {"name": "Authority", "max": 2, "rule": "Only DIRECT first-party evidence counts: amount/record/pay from SEC/XBRL or issuer official page; currency from explicit USD/US$/U.S. dollars or XBRL ISO unit; ex-date from an explicit/table quote. T+1-derived ex-date and symbol/context-derived currency count as derived and do NOT raise authority. Full 2 only when every present core field is direct; >= half = 1; otherwise 0"},
                 {"name": "Consistency", "max": 1, "rule": "Amount cross-checked with SEC, record date <= payment date, inside announcement window, GT match = 1"},
             ],
-            "note": "Core = ticker + announcement + amount + record + pay + ex-date + currency (7 items). 5 = all core items present, first-party or contract-allowed derivation (US T+1 ex-date; evidence-derived currency), cross-checked and GT-matched; wire copies/search snippets are navigation leads only and never scored.",
+            "note": "Core = ticker + announcement + amount + record + pay + ex-date + currency (7 items). 5/5 requires ALL scoreable core fields to be directly evidenced and GT-matched. A contract-allowed derivation (US T+1 ex-date; USD inferred from bare '$' amount context) caps confidence at 4/5. Currency with no explicit code and no unambiguous US-jurisdiction/amount-context evidence is NOT inferred and is scored missing. Wire copies/search snippets are navigation leads only and never scored.",
         },
     }
     (OUT / "data.json").write_text(json.dumps(payload, ensure_ascii=False, indent=1))

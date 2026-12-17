@@ -149,3 +149,8 @@ python3 tools/run_incident_tasks.py \
 - `auto_ir.json`、`auto_registry_manifest.json`、`auto_registry/ir_merged.json`（清洗后 19 条路由，8 个 Q4 origin）
 - `reports/us-dividend-holdout-20-auto-results.json`、`reports/us-dividend-holdout-20-auto-reflection.json`、`reports/us-dividend-holdout-20-auto-run.log`
 - 更新后的 `data/us-dividend-holdout-20-summary.json` 同时包含 `holdout`（registry-off）与 `holdout_auto_ir`（auto-IR/Q4）两套口径。
+
+## 9. Currency/ex-date provenance 与 confidence 修正（2026-12-17）
+- 按用户要求，currency 无显式写法时不再从任意 `$` 推断；只有候选显式币种/XBRL、或**紧邻金额**的 `US$`/`USD`（explicit）与 `$`（symbol_derived，仅 US benchmark 语境）可接受；否则 currency 记为 missing。ex_date 的 T+1 推导与 currency 推导均不计 direct authority。
+- 重审 holdout：registry-off 仍 5/20（pass currency：explicit 2、symbol 3；ex_date 全 T+1；explicit-only 0/20）；auto-IR 仍 12/20（currency：explicit 3、symbol 8、amount-context 1；ex_date explicit 1；explicit-only 0/20）。失败数不变；严格口径下 BLK/MO/UPS 等失败题会额外列出 currency missing。
+- 详细规则与 40 题基准审计见 `reports/us-dividend-core6-2026-12-16.md` §9。

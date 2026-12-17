@@ -244,7 +244,22 @@
   "evidence_channels": "SEC/T1 only (no IR/T3 configured; candidates event_flags no ISSUER_Q4)",
   "wall_note": "2.0 min wall from case-dir mtime span (17:52:58–17:54:59) at 4 workers; per-case timing not recorded. SEC-only path (no IR/Q4/CDX crawling).",
   "failure_diagnosis": "All 15 failures miss exactly record_date, payment_date and ex_date (derived from record_date); amount_per_share, announcement_date and currency matched on 20/20. In the fetched SEC documents, GT record/payment dates were not found in dividend context for these 15 cases; they appear in issuer IR releases that the no-registry run cannot route to (or in SEC documents not fetched). Passes (ABT, BAX, CPB, GS, HLT) had SEC filings containing the declaration dates.",
-  "note": "registry-off lower bound: no IR home/Q4/lead; SEC-only path; NOT the final unseen-issuer agent capability"
+  "note": "registry-off lower bound: no IR home/Q4/lead; SEC-only path; NOT the final unseen-issuer agent capability",
+  "provenance": {
+   "pass": 5,
+   "currency_basis": {
+    "symbol_derived": 3,
+    "explicit": 2
+   },
+   "ex_date_basis": {
+    "t_plus_1_derived": 5
+   },
+   "both_explicit": 0,
+   "currency_explicit_passes": 2,
+   "explicit_only_core6": 0
+  },
+  "currency_explicit_passes": 2,
+  "explicit_only_core6": 0
  },
  "benchmark_40": {
   "n": 40,
@@ -491,6 +506,24 @@
    "UNP": "auto picked up.com/press-releases; no dividend declaration candidate; page/CDX path not yielding dates."
   },
   "run_head": "3e5fde3237",
-  "command": "python3 tools/run_incident_tasks.py --db data/us-dividend-holdout-20.sqlite --registry <holdout>/auto_registry --start 2025-12-01 --end 2026-12-07 --research-policy rules --model off --jobs 4 --no-retry --no-refresh-webapp --out runs/model-local/us-dividend-holdout20-auto-rules-2026-12-16"
- }
+  "command": "python3 tools/run_incident_tasks.py --db data/us-dividend-holdout-20.sqlite --registry <holdout>/auto_registry --start 2025-12-01 --end 2026-12-07 --research-policy rules --model off --jobs 4 --no-retry --no-refresh-webapp --out runs/model-local/us-dividend-holdout20-auto-rules-2026-12-16",
+  "provenance": {
+   "pass": 12,
+   "currency_basis": {
+    "symbol_derived": 8,
+    "explicit": 3,
+    "symbol_derived_amount_context": 1
+   },
+   "ex_date_basis": {
+    "t_plus_1_derived": 11,
+    "explicit": 1
+   },
+   "both_explicit": 0,
+   "currency_explicit_passes": 3,
+   "explicit_only_core6": 0
+  },
+  "currency_explicit_passes": 3,
+  "explicit_only_core6": 0
+ },
+ "strictness_note": "Strict evaluator (2026-12-17) does not infer currency from bare $ without amount context or from explicit codes without amount context. Pass counts unchanged (5/20, 12/20; 36/40 known); some already-failing cases additionally list currency as missing. Only explicit currency+XBRL and explicit ex-date count as direct evidence; all other decoded USD is tagged symbol/context/table-derived."
 }

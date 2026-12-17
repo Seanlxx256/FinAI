@@ -7,7 +7,7 @@ from pathlib import Path
 
 from d2d.contract import derive_ex_date
 from tools.run_incident_tasks import (
-    _case_currency_hint, _normalize_candidate_fields, _same, evaluate, load_incidents,
+    _case_currency_hint, _currency_hint_detail, _normalize_candidate_fields, _same, evaluate, load_incidents,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -99,6 +99,55 @@ class NewRulesRunTests(unittest.TestCase):
         snap.mkdir(parents=True)
         (snap / "doc.body").write_text("EUR exposure noted. The Board declared a dividend of $0.63 per share payable on November 2, 2026.", encoding="utf-8")
         self.assertEqual(_case_currency_hint(d, amount="0.63"), "USD")
+
+
+class CurrencyRigorTests(unittest.TestCase):
+    def test_normalize_basis_explicit_vs_symbol(self):
+        n = _normalize_candidate_fields({"record_date": "2026-11-12"},
+            [{"field": "currency", "value": "USD", "extractor": "currency_explicit_v1"}])
+        self.assertEqual(n["_basis"]["currency"], "explicit")
+        self.assertEqual(n["_basis"]["ex_date"], "t_plus_1_derived")
+        n2 = _normalize_candidate_fields({"record_date": "2026-11-12", "currency": "USD"},
+            [{"field": "currency", "value": "USD", "extractor": "currency_symbol_derived_v1"}])
+        self.assertEqual(n2["_basis"]["currency"], "symbol_derived")
+        n3 = _normalize_candidate_fields({"record_date": "2026-11-12", "ex_date": "2026-11-12"}, [])
+        self.assertEqual(n3["_basis"]["ex_date"], "explicit")
+
+    def test_currency_hint_requires_amount_context(self):
+        d = tempfile.mkdtemp()
+        snap = Path(d) / "snapshots" / "a"; snap.mkdir(parents=True)
+        (snap / "doc.body").write_text("The Board declared a dividend of $0.63 per share, payable Nov 16, 2026.", encoding="utf-8")
+        self.assertEqual(_currency_hint_detail(d, amount="0.63"), ("USD", "symbol_derived_amount_context"))
+        self.assertIsNone(_currency_hint_detail(d, amount="0.99"))  # no amount-context match; no blind USD
+        self.assertEqual(_case_currency_hint(d, amount="0.63"), "USD")
+        d2 = tempfile.mkdtemp(); snap2 = Path(d2) / "snapshots" / "a"; snap2.mkdir(parents=True)
+        (snap2 / "doc.body").write_text("Dividend of US$0.63 per share payable Nov. 16, 2026.", encoding="utf-8")
+        self.assertEqual(_currency_hint_detail(d2, amount="0.63"), ("USD", "explicit_amount_context"))
+        d3 = tempfile.mkdtemp(); snap3 = Path(d3) / "snapshots" / "a"; snap3.mkdir(parents=True)
+        (snap3 / "doc.body").write_text("EUR exposure noted; the dividend amount is 0.63 per share and the ticker uses $ elsewhere.", encoding="utf-8")
+        self.assertIsNone(_currency_hint_detail(d3, amount="0.63"))
+
+    def test_webapp_confidence_caps_derived_fields(self):
+        data = json.loads((ROOT / "webapp/data.json").read_text())
+        us = [r for r in data["rows"] if r["region"] == "US" and r["ca_type"] == "CASH_DIVIDEND"]
+        self.assertEqual(len(us), 40)
+        passes = [r for r in us if r["gt_match"]]
+        self.assertEqual(len(passes), 36)
+        five = {(r["ticker"], r["announcement_date"]) for r in passes if r["confidence"] == 5}
+        self.assertEqual(five, {("BAC", "2026-10-21"), ("NEE", "2026-10-22")})
+        self.assertTrue(all(r["confidence"] == 4 for r in passes if (r["ticker"], r["announcement_date"]) not in five))
+        for r in passes:
+            self.assertIn(r.get("currency_basis"), {"explicit", "symbol_derived", "evidence_derived", "table_derived"})
+            self.assertIn(r.get("ex_date_basis"), {"explicit", "t_plus_1_derived"})
+            if r["currency_basis"] != "explicit" or r["ex_date_basis"] != "explicit":
+                self.assertLessEqual(r["confidence"], 4, r["ticker"])
+        s = data["summary"]
+        self.assertEqual(s["explicit_core6_pass"], 2)
+        self.assertEqual(s["contract_core6_pass"], 36)
+        self.assertEqual(s["currency_basis_counts"], {"explicit": 14, "symbol_derived": 20, "evidence_derived": 6})
+        self.assertEqual(s["ex_date_basis_counts"], {"explicit": 5, "t_plus_1_derived": 35})
+        self.assertIn("caps confidence at 4", data["confidence_rubric"]["note"])
+        self.assertIn("NOT inferred", data["confidence_rubric"]["note"])
 
 
 class EvaluateCore6Tests(unittest.TestCase):

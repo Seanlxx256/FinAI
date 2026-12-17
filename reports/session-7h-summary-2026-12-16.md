@@ -53,6 +53,11 @@
 
 
 
+## Currency 严格口径 + confidence 修正（R33，2026-12-17 14:40）
+- 审计发现：40 题通过 36 中 currency explicit 仅 11、symbol_derived 20、evidence_derived 5；ex_date explicit 5、T+1 31；**仅 BAC/NEE 两题 currency+ex_date 均 explicit**；strict explicit-only core6 **2/40** vs contract-allowed 36/40。此前“31/36 显式 currency”说法不准确，且 webapp 给推导字段打 5/5 过宽。
+- 修正：evaluator 新增 `_currency_hint_detail`（explicit > symbol/table > derived；缺失时只接受紧邻金额的 `US$`/`USD` 或 `$`；删除任意裸 `$`/无关显式码兜底；无证据不推断）；`_normalize_candidate_fields` 输出 `_basis`；通过数不变（36/40、5/20、12/20；DOV/BLK/MO/UPS 等失败题补列 currency missing）。webapp 按最终匹配值分类 currency/ex-date basis；authority 只计 direct，推导字段封顶 4/5；summary 增 explicit_core6_pass=2、contract_core6_pass=36；avg confidence 4.6→3.75；5/5 仅 BAC/NEE，34 通过 4/5，失败 1/5；主表/详情加 derived 标记与 basis；快照+manifest 重建。
+- 产物/测试：`tests/test_us_dividend_core6.py` CurrencyRigorTests；final regression 新增 confidence rigor 检查 → **29/29**；报告 `us-dividend-core6-2026-12-16.md` §9；summary JSON 更新。
+
 ## auto-IR/Q4 复跑：修正“未见发行人 5/20”为 registry-off 下限（2026-12-16 18:45）
 - 用户指出 IR/Q4 是调研的一部分，agent 应自己从 SEC 找 IR；**正确**。5/20 是 registry-off 消融（无 ir_home 时 `_links` 直接 `not_configured`，只读 SEC），不是完整能力上限。
 - 用现有 `tools/build_issuer_registry.py` 为 20 只 holdout 自动发现 IR/Q4（无手工 lead，1162s）：**18 verified / 1 partial / 1 failed（ETN）/ Q4=9**；但自动结果有多处模板/错页（CAT/GIS `{{}}`、LMT/MDT/ABT/TXN/TJX/BAX/MO/TGT 指向文章或非 IR 页、GS 错域）。通用清洗（Q4 feed origin 优先；拒绝模板/文章 URL 回退 homepage/origin）→ 19 条路由、8 个 Q4 origin。

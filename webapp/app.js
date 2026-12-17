@@ -62,7 +62,7 @@
       ND.cases ? ("PIT " + (ND.pit_pass || 0) + "/" + (ND.pit_cases || 0) + " · family " + (ND.family_ok || 0) + "/" + ND.cases + " · CLEAN " + (ND.clean_pass || 0) + "/" + (ND.clean_cases || 0) + " · overlay " + (ND.overlay_cases || 0) + " · GT look-ahead completion/child fields excluded from PIT") : ""],
     ["Canada cash div", CA.cases ? (CA.pass + " / " + CA.evaluated + (CA.blocked ? " (+" + CA.blocked + " blocked)" : "")) : "—",
       CA.cases ? ("TMX + SEC/Q4; " + CA.cases + " names, " + CA.evidence_coverage + " with evidence") : ""],
-    ["Avg confidence", S.avg_confidence + " / 5", "5 = all core fields first-party or contract-allowed derivation (US T+1 ex-date / evidence-derived currency)"],
+    ["Avg confidence", S.avg_confidence + " / 5", "5 = every scoreable core field directly evidenced; T+1 ex-date or bare-'$' inferred currency is derived and caps at 4"],
     ["Avg time / case", "Div " + (S.avg_duration_s ? S.avg_duration_s + "s" : "rules-only") + " · Non-div " + (ND.avg_duration_s || 0) + "s · CA " + (CA.avg_duration_s || 0) + "s", S.timing_note || "Wall clock per case; non-dividend uses SEC cache + parallel fetch"],
     ["Model calls", "Div " + S.avg_calls + " · Non-div " + (ND.avg_calls || 0) + " · CA " + (CA.avg_calls || 0), "Total " + num(combinedCalls) + " calls"],
     ["Total cost (est.)", money(combinedCost), "Div " + money(S.total_cost_usd) + " · Non-div " + money(ND.total_cost_usd || 0) + " · CA " + money(CA.total_cost_usd || 0)],
@@ -99,7 +99,7 @@
       if (state.channel === "none") { if (r.evidence.length) return false; }
       else if (state.channel) { if (!r.evidence.some(e => e.channel === state.channel)) return false; }
       if (q) {
-        const hay = [r.ticker, r.ca_type, r.region, r.announcement_date, r.ex_date, r.record_date, r.payment_date, r.amount, r.currency, r.note_default, NOTES[r.id] || "", r.status, ...r.evidence.map(e => e.url)].join(" ").toLowerCase();
+        const hay = [r.ticker, r.ca_type, r.region, r.announcement_date, r.ex_date, r.record_date, r.payment_date, r.amount, r.currency, r.ex_date_basis, r.currency_basis, r.note_default, NOTES[r.id] || "", r.status, ...r.evidence.map(e => e.url)].join(" ").toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -118,9 +118,9 @@
 
   /* ---------- cells ---------- */
   const CONF_SCALE = {
-    5: "Very confident — all core fields from SEC filings / issuer official sources or contract-allowed derivation (US T+1 ex-date, evidence-derived currency), cross-checked and GT-matched.",
-    4: "Confident — official evidence, but one field is missing or only secondarily confirmed.",
-    3: "Moderate — official evidence without a GT baseline (pilot) or more than one field still unconfirmed.",
+    5: "Very confident — every scoreable core field is DIRECTLY evidenced (explicit currency code/XBRL unit and explicit ex-date), cross-checked and GT-matched.",
+    4: "Confident — all core values present and GT-matched, but at least one value is contract-derived (US T+1 ex-date or USD inferred from bare '$' amount context), or one field is missing.",
+    3: "Moderate — derived fields plus gaps, or official evidence without a GT baseline (pilot).",
     2: "Low — partial evidence, significant gaps or non-first-party corroboration only.",
     1: "Very low — blocked sources, only fragments of first-party evidence available.",
     0: "No evidence — no first-party source reachable; nothing can be verified.",
@@ -128,8 +128,12 @@
   function confCell(r) {
     const parts = r.confidence_parts || {};
     const scale = CONF_SCALE[r.confidence] || "";
+    const derived = [];
+    if (r.ex_date_basis && r.ex_date_basis !== "explicit" && r.ex_date_basis !== "missing") derived.push("ex-date=" + r.ex_date_basis);
+    if (r.currency_basis && r.currency_basis !== "explicit" && r.currency_basis !== "missing") derived.push("currency=" + r.currency_basis);
     const tip = [`${r.confidence}/5`, scale,
-      `Breakdown: completeness ${parts.completeness ?? "-"}/2 · authority ${parts.authority ?? "-"}/2 · consistency ${parts.verification ?? "-"}/1`].join("|");
+      `Breakdown: completeness ${parts.completeness ?? "-"}/2 · authority ${parts.authority ?? "-"}/2 · consistency ${parts.verification ?? "-"}/1`,
+      ...(derived.length ? ["Derived (not direct; caps score at 4): " + derived.join(", ")] : [])].join("|");
     return `<span class="conf ${r.confidence <= 2 ? "low" : ""}" data-tip="${esc(tip)}" tabindex="0"><b class="conf-num">${r.confidence}</b></span>`;
   }
   function sourceChips(r) {
@@ -159,7 +163,11 @@
   }
   function mainRow(r) {
     const exVal = r.ex_date || r.event_date || "";
-    const exLabel = r.ex_date ? "Ex-date" : (r.event_date_label || "");
+    const exLabel = r.ex_date
+      ? (r.ex_date_basis === "explicit" ? "Ex-date" : "Ex-date · T+1 derived")
+      : (r.event_date_label || "");
+    const curDerived = r.currency && r.currency_basis && r.currency_basis !== "explicit" && r.currency_basis !== "missing";
+    const curSub = curDerived ? `<span class="event-sub" title="Derived currency: ${esc(r.currency_basis)}; confidence capped at 4">derived</span>` : "";
     const gtAmt = r.gt && (r.gt.amount_per_share || r.gt.cash_consideration || r.gt.new_per_old);
     const amtSub = r.gt_match === false && gtAmt ? `<span class="event-sub bad">GT ${esc(gtAmt)}</span>` : "";
     const exMissing = r.gt_match === false && r.gt && r.gt.ex_date && !r.ex_date ? `<span class="event-sub bad">GT ${esc(r.gt.ex_date)}</span>` : "";
@@ -172,7 +180,7 @@
       <td class="date-cell">${r.record_date ? esc(r.record_date) : "—"}</td>
       <td class="date-cell">${r.payment_date ? esc(r.payment_date) : "—"}</td>
       <td class="num">${r.amount ? esc(r.amount) : "—"}${amtSub}</td>
-      <td>${r.currency ? esc(r.currency) : "—"}${curMissing}</td>
+      <td>${r.currency ? esc(r.currency) : "—"}${curSub}${curMissing}</td>
       <td><span class="badge ${r.status}">${esc(STATUS_LABEL[r.status] || r.status)}</span> ${gtMini(r)}</td>
       <td>${confCell(r)}</td>
       <td class="details-col"><button class="expand" data-toggle="${esc(r.id)}" aria-label="Toggle details" title="${state.open.has(r.id) ? "Hide" : "Show"} evidence / GT / model / metrics / note">${state.open.has(r.id) ? "−" : "+"}</button></td>
@@ -247,9 +255,12 @@
         <h4 class="spaced">Confidence breakdown</h4>
         <table class="mini"><tbody>
           <tr><td>Completeness</td><td>${parts.completeness ?? "—"} / 2</td></tr>
-          <tr><td>Authority</td><td>${parts.authority ?? "—"} / 2</td></tr>
+          <tr><td>Authority (direct evidence only)</td><td>${parts.authority ?? "—"} / 2</td></tr>
           <tr><td>Consistency</td><td>${parts.verification ?? "—"} / 1</td></tr>
+          <tr><td>Ex-date basis</td><td>${esc(r.ex_date_basis || "—")}</td></tr>
+          <tr><td>Currency basis</td><td>${esc(r.currency_basis || "—")}</td></tr>
         </tbody></table>
+        ${(r.currency_basis && r.currency_basis !== "explicit" || r.ex_date_basis && r.ex_date_basis !== "explicit") ? `<div class="trigger-note">Confidence capped at 4: at least one core field is contract-derived rather than directly quoted. Currency with no explicit code/XBRL unit and no unambiguous US amount context is not inferred (scored missing).</div>` : ""}
         ${r.note_default ? `<div class="trigger-note">Channel note: ${esc(r.note_default)}</div>` : ""}
         ${modelNote}
         ${metrics}

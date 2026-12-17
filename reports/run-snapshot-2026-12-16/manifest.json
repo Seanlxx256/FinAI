@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T08:47:08Z",
+ "generated_at": "2026-12-17T06:32:07Z",
  "purpose": "compact (<2MB) run snapshot for webapp reproducibility without /tmp artifacts",
  "sources": {
   "dividend": "reports/us-dividend-core6-rules-results.json (fresh rules-only 40-case run, 2026-12-16; LLM provider 429)",
@@ -42,7 +42,8 @@
    ],
    "note": "RY resolved via official RBC IR lead (T3_issuer_lead)"
   },
-  "dividend_note": "ex_date derived via US T+1 rule; currency explicit or evidence-derived; old 4-core agent run (36/40) preserved in git history and reports/full40-auto-results.json"
+  "dividend_note": "ex_date derived via US T+1 rule; currency explicit or evidence-derived; old 4-core agent run (36/40) preserved in git history and reports/full40-auto-results.json",
+  "dividend_confidence": "5/5 only BAC/NEE (explicit ex-date + explicit currency); 34 passes capped at 4/5; explicit-only core6 2/40 vs contract-allowed 36/40"
  },
  "files": {
   "canada-runner-results.jsonl": {
@@ -54,19 +55,19 @@
    "sha256": "597e5c73603280f0"
   },
   "dividend-summary.json": {
-   "bytes": 517,
-   "sha256": "87e975ffa5902ecd"
+   "bytes": 797,
+   "sha256": "5014a9c02032945d"
   },
   "dividend-webapp-rows.json": {
-   "bytes": 212361,
-   "sha256": "f5d521a4c24be6d1"
+   "bytes": 215169,
+   "sha256": "23d66647eef3803a"
   },
   "non-dividend-pit-results.jsonl": {
    "bytes": 93774,
    "sha256": "6393023e201c6ee9"
   }
  },
- "total_bytes": 596867,
+ "total_bytes": 599955,
  "durable_fallback": {
   "dividend_webapp_rows": "dividend-webapp-rows.json",
   "dividend_summary": "dividend-summary.json",

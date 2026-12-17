@@ -1,7 +1,7 @@
 # Final Regression — 2026-12-16
 
-- **28/28 checks passed**
-- Scope: unit tests, webapp data/export (CSV/HTML/XLSX), freshness, snapshot, PIT (20-event composed), Canada (19/19 + ATD blocked), IR registry, ops, dividend snapshot, unseen-issuer holdout: registry-off 5/20 and auto-IR/Q4 12/20.
+- **29/29 checks passed**
+- Scope: unit tests, webapp data/export (CSV/HTML/XLSX), freshness, snapshot, PIT (20-event composed), Canada (19/19 + ATD blocked), IR registry, ops, dividend snapshot, unseen-issuer holdout: registry-off 5/20 and auto-IR/Q4 12/20; currency/ex-date provenance + confidence cap (derived fields <=4/5).
 - LLM provider returned HTTP 429 throughout the day; the US dividend 40-case snapshot is the **core6 rules-only run (2026-12-16, 36/40; ex-date via US T+1 rule, currency USD/evidence-derived; failures DOV/LOW-2026-08-28/MAR/MCD)**, while the historical LLM agent run (2026-12-15, core4 36/40, core6 rescore 33/40) remains in git history and `reports/full40-auto-results.json`. PIT is the composed R11+R12 result; Canada is the 19/19 + ATD-blocked pilot.
 
 | Check | Result | Detail |
@@ -19,7 +19,7 @@
 | CSV/HTML/XLSX samples generated from 80 rows | PASS | {'rows': 80, 'bad': 0, 'mismatch': 0, 'csv': 31229, 'xlsx': 142666, 'html': 74021} |
 | Field Check: 0 contradictions | PASS | match-bad=0 mismatch-but-allmatch=0 |
 | webapp freshness gate | PASS | webapp data fresh (/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/reports/run-snapshot-2026-12-16) |
-| snapshot sha256 + <2MB | PASS | total=596867 bad=[] |
+| snapshot sha256 + <2MB | PASS | total=599955 bad=[] |
 | PIT results 20 events / 2 na / 18/18 / 12 full | PASS | ran=20 fam=20 pit=18 full=12 na=2 |
 | composed manifest present (base R11 + EW + NVDA) | PASS | ok |
 | Canada GT 19 verified; evidence 19 verified + ATD blocked | PASS | {'verified': 19, 'blocked': 1} |
@@ -32,5 +32,6 @@
 | US core6 fresh 40-case rules-only run: 36/40 (initial 29/40; failures DOV/LOW-08-28/MAR/MCD; URI passes via derived ex-date) | PASS | final=36/40 initial=29/40 fails=[('DOV', '2026-11-06'), ('LOW', '2026-08-28'), ('MAR', '2026-11-05'), ('MCD', '2026-09-17')] |
 | US holdout-20 no-registry rules-only: 5/20 core6 (announcement/amount/currency 20/20; record/pay/ex 5/20; all 15 failures missing date trio; disjoint from JGLO) | PASS | pass=5/20 fails_date_trio=True |
 | US holdout-20 auto-IR/Q4 rules-only: 12/20 core6 (recovered 7 vs registry-off 5/20; Q4=9 discovered; 6 passes via Q4; 8 failures date trio; no manual leads) | PASS | pass=12/20 fails_date_trio=True |
+| webapp confidence rigor: only BAC/NEE 5/5 (explicit ex-date+currency); 34 passes capped at 4; explicit-only core6 2/40 vs contract 36/40; derived fields tagged | PASS | five=[('BAC', '2026-10-21'), ('NEE', '2026-10-22')] explicit=2 avg=3.75 |
 | ops latest reflects 80 rows / 67 pass | PASS | {'overall_cases': 80, 'overall_pass': 67, 'rows': 80, 'verified': 67, 'indicative': 8, 'blocked': 5} |
 | dividend snapshot 40 cases / 36 pass / 4 expected failures (core6 rules-only run) | PASS | fails=['DOV-2026-11-06', 'LOW-2026-08-28', 'MAR-2026-11-05', 'MCD-2026-09-17'] |

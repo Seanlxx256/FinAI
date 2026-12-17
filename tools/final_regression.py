@@ -245,6 +245,21 @@ console.log(JSON.stringify({rows: d.rows.length, bad, mismatch, csv: fs.statSync
               f"pass={len(_aok)}/20 fails_date_trio={_afail_ok}")
     except Exception as exc:
         check("US holdout-20 auto-IR/Q4 rules-only: 12/20 core6 (recovered 7 vs registry-off 5/20; Q4=9 discovered; 6 passes via Q4; 8 failures date trio; no manual leads)", False, f"{type(exc).__name__}: {exc}")
+    # 7i) confidence rigor: derived currency / T+1 ex-date caps at 4; only explicit-both keeps 5
+    try:
+        _usdiv = [r for r in rows if r["region"] == "US" and r["ca_type"] == "CASH_DIVIDEND"]
+        _passes = [r for r in _usdiv if r["gt_match"]]
+        _five = {(r["ticker"], r["announcement_date"]) for r in _passes if r["confidence"] == 5}
+        _snap = json.loads((SNAPSHOT / "dividend-summary.json").read_text())
+        check("webapp confidence rigor: only BAC/NEE 5/5 (explicit ex-date+currency); 34 passes capped at 4; explicit-only core6 2/40 vs contract 36/40; derived fields tagged",
+              len(_passes) == 36 and _five == {("BAC", "2026-10-21"), ("NEE", "2026-10-22")}
+              and all(r["confidence"] <= 4 for r in _passes if (r["ticker"], r["announcement_date"]) not in _five)
+              and s["explicit_core6_pass"] == 2 and s["contract_core6_pass"] == 36
+              and s["currency_basis_counts"] == {"explicit": 14, "symbol_derived": 20, "evidence_derived": 6}
+              and _snap.get("explicit_core6_pass") == 2 and _snap.get("avg_confidence") == 3.75,
+              f"five={sorted(_five)} explicit={s['explicit_core6_pass']} avg={s['avg_confidence']}")
+    except Exception as exc:
+        check("webapp confidence rigor: only BAC/NEE 5/5 (explicit ex-date+currency); 34 passes capped at 4; explicit-only core6 2/40 vs contract 36/40; derived fields tagged", False, f"{type(exc).__name__}: {exc}")
     # 8) ops & baseline snapshot
     ops = json.loads((ROOT / "data/ops/latest.json").read_text())
     check("ops latest reflects 80 rows / 67 pass", ops["counts"]["rows"] == 80 and ops["counts"]["overall_pass"] == 67, str(ops["counts"]))
@@ -256,7 +271,7 @@ console.log(JSON.stringify({rows: d.rows.length, bad, mismatch, csv: fs.statSync
     passed = sum(1 for _, ok, _ in results if ok)
     lines = ["# Final Regression — 2026-12-16", "",
              f"- **{passed}/{len(results)} checks passed**",
-             "- Scope: unit tests, webapp data/export (CSV/HTML/XLSX), freshness, snapshot, PIT (20-event composed), Canada (19/19 + ATD blocked), IR registry, ops, dividend snapshot, unseen-issuer holdout: registry-off 5/20 and auto-IR/Q4 12/20.",
+             "- Scope: unit tests, webapp data/export (CSV/HTML/XLSX), freshness, snapshot, PIT (20-event composed), Canada (19/19 + ATD blocked), IR registry, ops, dividend snapshot, unseen-issuer holdout: registry-off 5/20 and auto-IR/Q4 12/20; currency/ex-date provenance + confidence cap (derived fields <=4/5).",
              "- LLM provider returned HTTP 429 throughout the day; the US dividend 40-case snapshot is the **core6 rules-only run (2026-12-16, 36/40; ex-date via US T+1 rule, currency USD/evidence-derived; failures DOV/LOW-2026-08-28/MAR/MCD)**, while the historical LLM agent run (2026-12-15, core4 36/40, core6 rescore 33/40) remains in git history and `reports/full40-auto-results.json`. PIT is the composed R11+R12 result; Canada is the 19/19 + ATD-blocked pilot.", "",
              "| Check | Result | Detail |", "|---|---|---|"]
     for name, ok, detail in results:
