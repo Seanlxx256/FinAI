@@ -53,6 +53,16 @@
 
 
 
+## Webapp 补齐所有事件级 case：All Suites (324)（2026-12-17 19:20）
+- 合并后在 webapp 新增 3 套此前未展示的 case 集合并设 **All Suites (324)** 为默认视图：
+  - **Canada Expanded（18）**：18 家扩充 TSX 发行人，rules-only **18/18** core+all pass；与 legacy Canada pilot 20（19+ATD blocked）分开；
+  - **English Markets Pilot（6）**：AU 3 + HK 3，full **6/6**；详情含 tier ablation（T1-F-only 4/6、T1-F+T1D 6/6、T1-F+T3 6/6、T3-only 2/6）；
+  - **US Dividend Holdout-20（20）**：未见发行人；auto-IR/Q4 **12/20** vs registry-off **5/20**；逐行 detail 同时显示两种模式的 PASS/FAIL/missing/basis；证据含 holdout GT source + Derived/T1 rule；`data/us-dividend-holdout-20-basis.json` 保存逐题 provenance。
+- 总计 **324 行** = CA11 200 + Legacy 80（40 US div + 20 PIT + 20 CA）+ Canada Exp 18 + English 6 + Holdout 20；地区扩到 AU/HK；Dataset 选择器 6 档（All/CA11/Legacy/CA-exp/English/Holdout）；**239/324 verified**（CA11 verified 136 + legacy 67 + CA-exp 18 + English 6 + holdout 12）。
+- 现有 R33/R34 与 CA11 口径保持不变：Legacy 仍 67/80（US div 36/40）；CA11 200（recall 193/200；contract 83.6% / strict 78.5%）；holdout auto 12/20 / registry-off 5/20；default_suite 改 `all`。
+- 产物：`webapp/build_data.py` 新增 `build_canada_expanded()`/`build_english_pilot()`/`build_holdout()`；`app.js` suite/KPI/detail 扩展；`tests/test_webapp_all_suites.py`、`tests/test_webapp_snapshot_fallback.py`、`tests/test_ops_report.py`、`final_regression` 适配；ops 324 rows；导出 CSV/HTML/XLSX 324 行；预览图 `webapp/preview-all-suites.png`、`webapp/preview-holdout.png`。
+- 验证：全套 **875 tests OK（skipped=1）**；`final_regression` **30/30**；`check_webapp_fresh` 通过。
+
 ## Agent 模式默认自动打开 web search（R34，2026-12-17 16:05）
 - `--research-policy agent` 且未显式指定 `--web-search` 时，默认 **auto**：模型带 `web_search_client` → **openai**；否则有 `BRAVE_SEARCH_API_KEY` → **brave**；两者都无 → 明确报错（提示配置模型/key 或显式 `--web-search off`）。`rules`/`baseline` 的 auto 仍为 **off**；显式 `--web-search off` 永远生效；`baseline` + 非 off 仍报错。
 - `run_incident_tasks.py` 不再硬编码 `--web-search off`，新增 `--web-search {auto,off,openai,brave}`（默认 auto）并传给子进程；因此批量跑 `agent` 默认开搜索、`rules` 自动保持离线。`run_independent_discovery.py` CLI 默认也改为 auto；OpenAI web search 的 planner 预算自动预留（每 ticker 1 planner call + 16k tokens；默认 24k token 预算下 planner=16k）。

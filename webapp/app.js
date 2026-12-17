@@ -29,7 +29,7 @@
     SPIN_OFF: "Spin-off",
     OTHER_CORPORATE_ACTION: "Other CA",
   };
-  const REGION_LABEL = { US: "United States", CA: "Canada" };
+  const REGION_LABEL = { US: "United States", CA: "Canada", AU: "Australia", HK: "Hong Kong" };
   const MODEL_SHORT = { "gpt-4.1-mini": "4.1-mini", "gpt-6.1-sol": "6.1-sol", "deepseek-v4.1-flash": "DeepSeek-v4.1-flash" };
   function modelLabel(r) {
     const m = r.model || "";
@@ -45,6 +45,9 @@
   const ND = S.non_dividend || {};
   const CA = S.canada || {};
   const CA11 = S.ca11_blind || {};
+  const CX = S.canada_expanded || {};
+  const EN = S.english_pilot || {};
+  const HO = S.holdout || {};
   const rows = D.rows;
   let STATIC_MODE = false;
   let LOCAL_HELPER = "";
@@ -121,6 +124,46 @@
         ["Status accuracy", pct(CA11.status_accuracy || 0), (CA11.status_hits || 0) + " / " + (CA11.status_total || 0) + " · fabricated fields: " + (CA11.fabricated_fields || 0)],
         ["Model & tokens", num(CA11.total_calls || 0) + " calls", (CA11.model || "deepseek-v4.1-flash") + " · " + Math.round((CA11.input_tokens || 0) / 1000) + "K in / " + Math.round((CA11.output_tokens || 0) / 1000) + "K out · avg " + (CA11.avg_duration_s || 0) + "s/task"],
       ];
+    } else if (state.suite === "holdout") {
+      $("#run-meta").textContent = "US dividend unseen-issuer holdout-20 · rules-only · registry-off (SEC-only) 5/20 vs auto-IR/Q4 12/20 · 0 LLM calls";
+      $("#hero-total").textContent = num(HO.cases || 0);
+      $("#hero-pass").textContent = (HO.auto_pass || 0) + "/" + (HO.cases || 0);
+      if ($("#hero-pass-label")) $("#hero-pass-label").textContent = "AUTO-IR/Q4 PASS · HOLDOUT-20";
+      kpis = [
+        ["Holdout cases", num(HO.cases || 0), "20 unseen US issuers outside JGLO-46 / prior cohorts; strict same window"],
+        ["Auto-IR/Q4 pass", (HO.auto_pass || 0) + " / " + (HO.cases || 0), "IR/Q4 auto-discovered from SEC annual filings, no manual leads · " + (HO.auto_wall_minutes || 16.2) + " min wall"],
+        ["Registry-off pass", (HO.registry_off_pass || 0) + " / " + (HO.cases || 0), "SEC-only lower bound · " + (HO.registry_off_wall_minutes || 2.0) + " min wall"],
+        ["Field accuracy (auto)", (HO.field_accuracy_auto?.record_date || 0) + "/" + (HO.cases || 0) + " dates", "announcement " + (HO.field_accuracy_auto?.announcement_date || 0) + "/" + (HO.cases || 0) + " · amount " + (HO.field_accuracy_auto?.amount_per_share || 0) + "/" + (HO.cases || 0) + " · currency " + (HO.field_accuracy_auto?.currency || 0) + "/" + (HO.cases || 0)],
+        ["Explicit-only core6", (HO.explicit_only_core6 || 0) + " / " + (HO.cases || 0), "both explicit currency + explicit ex-date (derived fields cap confidence at 4/5)"],
+        ["Recovered by IR/Q4", num((HO.recovered || []).length), (HO.recovered || []).join(", ") || "—"],
+      ];
+    } else if (state.suite === "canada_expanded") {
+      $("#run-meta").textContent = "Canada expanded 18 · rules-only · T1 SEC 6-K/8-K + T2 TMX cross-check · separate from legacy Canada pilot 20";
+      $("#hero-total").textContent = num(CX.cases || 0);
+      $("#hero-pass").textContent = (CX.pass || 0) + "/" + (CX.cases || 0);
+      if ($("#hero-pass-label")) $("#hero-pass-label").textContent = "CORE+ALL PASS · CANADA EXPANDED";
+      kpis = [
+        ["Cases", num(CX.cases || 0), "18 additional TSX names (ABX, AEM, BAM, ..., WPM)"],
+        ["Core + all pass", (CX.pass || 0) + " / " + (CX.cases || 0), "announcement / amount / ex / record / pay / currency"],
+        ["Evidence coverage", (CX.evidence_coverage || 0) + " / " + (CX.cases || 0), "SEC 6-K/8-K + TMX quote"],
+        ["Avg confidence", CX.avg_confidence + " / 5", "direct first-party evidence"],
+        ["Avg time / case", (CX.avg_duration_s || 0) + "s", "rules-only, calls " + (CX.avg_calls || 0)],
+        ["Cost", money(CX.total_cost_usd || 0), "T1/T2 rules-only"],
+      ];
+    } else if (state.suite === "english_pilot") {
+      $("#run-meta").textContent = "English markets pilot (AU 3 + HK 3) · T1+T3 rules-only · tier ablation T1-F-only 4/6, T1-F+T1-D 6/6, T1-F+T3 6/6, T3-only 2/6";
+      $("#hero-total").textContent = num(EN.cases || 0);
+      $("#hero-pass").textContent = (EN.pass || 0) + "/" + (EN.cases || 0);
+      if ($("#hero-pass-label")) $("#hero-pass-label").textContent = "FULL PASS · ENGLISH PILOT";
+      const ab = EN.ablation || {};
+      kpis = [
+        ["Cases", num(EN.cases || 0), "AU 3 + HK 3; bid/ask-level listing events"],
+        ["Full pass", (EN.pass || 0) + " / " + (EN.cases || 0), "T1-F + T1-D + T3; quotes 26/26 exact substring"],
+        ["T1-F only", (ab["t1f-only"]?.core_pass ?? 4) + " / 6", "SEC/exchange filings only"],
+        ["T1-F + T1-D", (ab["t1f-plus-t1d"]?.core_pass ?? 6) + " / 6", "adds ASX official dividends table"],
+        ["T1-F + T3", (ab["t1f-plus-t3"]?.core_pass ?? 6) + " / 6", "adds issuer IR lead"],
+        ["T3 only", (ab["t3-only"]?.core_pass ?? 2) + " / 6", "issuer IR only"],
+      ];
     } else if (state.suite === "legacy") {
       $("#run-meta").textContent = "Legacy suite · US dividend 40 (core6 rules-only) + 20-case US PIT non-dividend + 20-name Canada cash-dividend pilot"
         + (pitComposed ? " · PIT result composed from R11 full run + R12 deterministic fixes" : "");
@@ -142,17 +185,18 @@
       ];
     } else {
       const verifiedAll = list.filter(r => r.status === "verified").length;
-      $("#run-meta").textContent = "Combined view · 11-CA Blind Engine (" + (CA11.events || 0) + " US events) + Legacy Core6/PIT/Canada (" + (rows.length - (CA11.events || 0)) + " events)";
+      const flat = Object.values(S.all_suites || {}).reduce((a, b) => a + b, 0);
+      $("#run-meta").textContent = "All suites · 11-CA Blind Engine (" + (CA11.events || 0) + ") + Legacy Core6/PIT/Canada (" + (S.all_suites?.legacy || 80) + ") + Canada Expanded (" + (CX.cases || 0) + ") + English Pilot (" + (EN.cases || 0) + ") + US Holdout-20 (" + (HO.cases || 0) + ")";
       $("#hero-total").textContent = num(list.length);
       $("#hero-pass").textContent = verifiedAll + "/" + list.length;
       if ($("#hero-pass-label")) $("#hero-pass-label").textContent = "VERIFIED · ALL SUITES";
       kpis = [
-        ["Total events", num(list.length), "11-CA Blind (" + (CA11.events || 0) + ") + Legacy (" + (rows.length - (CA11.events || 0)) + ")"],
+        ["Total events", num(list.length), "CA11 " + (CA11.events || 0) + " · Legacy " + (S.all_suites?.legacy || 80) + " · CA-exp " + (CX.cases || 0) + " · English " + (EN.cases || 0) + " · Holdout " + (HO.cases || 0)],
         ["11-CA Blind recall", pct(CA11.event_recall || 0), (CA11.event_found || 0) + " / " + (CA11.events || 0) + " · 11 CA types"],
-        ["11-CA Value (Contract)", pct(CA11.value_accuracy || 0), (CA11.value_hits || 0) + " / " + (CA11.value_total || 0) + " · Explicit " + pct(CA11.strict_explicit_value_accuracy || 0)],
-        ["11-CA Status acc", pct(CA11.status_accuracy || 0), (CA11.status_hits || 0) + " / " + (CA11.status_total || 0) + " · Fab " + (CA11.fabricated_fields || 0)],
-        ["Legacy Div core6", S.pass + " / " + S.benchmark_cases, "PIT " + (ND.pit_pass || 0) + "/" + (ND.pit_cases || 0) + " · Canada " + (CA.pass || 0) + "/" + (CA.evaluated || 0)],
-        ["Verified total", num(verifiedAll), num(list.filter(r => r.status === "indicative").length) + " indicative · " + num(list.filter(r => r.status === "blocked").length) + " blocked"],
+        ["Legacy core 67/80", (S.overall_pass || 0) + "/" + (S.overall_cases || 0), "US div " + (S.pass || 0) + "/" + (S.benchmark_cases || 40) + " · PIT " + (ND.pit_pass || 0) + "/" + (ND.pit_cases || 0) + " · CA " + (CA.pass || 0) + "/" + (CA.evaluated || 0)],
+        ["Canada expanded", (CX.pass || 0) + " / " + (CX.cases || 0), "rules-only T1/T2; separate 18-name set"],
+        ["English pilot", (EN.pass || 0) + " / " + (EN.cases || 0), "AU+HK; T1-F-only 4/6 · T1-F+T1D 6/6 · T1-F+T3 6/6"],
+        ["US holdout-20", "auto " + (HO.auto_pass || 0) + " / " + (HO.cases || 0), "registry-off " + (HO.registry_off_pass || 0) + "/" + (HO.cases || 0) + " · " + num(verifiedAll) + " verified · " + num(list.filter(r => r.status === "indicative").length) + " indicative · " + num(list.filter(r => r.status === "blocked").length) + " blocked"],
       ];
     }
     $("#kpis").innerHTML = kpis.map(([label, value, sub]) =>
@@ -182,7 +226,7 @@
       if (state.channel === "none") { if (r.evidence.length) return false; }
       else if (state.channel) { if (!r.evidence.some(e => e.channel === state.channel)) return false; }
       if (q) {
-        const hay = [r.ticker, r.ca_type, r.region, r.announcement_date, r.ex_date, r.record_date, r.payment_date, r.amount, r.currency, r.ex_date_basis, r.currency_basis, r.note_default, NOTES[r.id] || "", r.status, ...r.evidence.map(e => e.url)].join(" ").toLowerCase();
+        const hay = [r.ticker, r.ca_type, r.region, r.suite, r.market_id, r.exchange, r.announcement_date, r.ex_date, r.record_date, r.payment_date, r.amount, r.currency, r.ex_date_basis, r.currency_basis, r.note_default, NOTES[r.id] || "", r.status, ...r.evidence.map(e => e.url)].join(" ").toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -289,6 +333,10 @@
     official_capital_return_classification: "ROC tax classification",
     exchange: "Exchange", market: "Market", status: "Status", reason: "Reason",
     description: "Description", board_approval_date: "Board approval date", amount_basis: "Amount basis",
+    period_type: "Period type", frequency: "Frequency", event_status: "Event status", announcement_type: "Announcement type",
+    announcement_status: "Announcement status", approval_required: "Approval required", approval_date: "Approval date",
+    declared_unit: "Declared unit", ex_date_rule: "Ex-date rule", ex_record_exception: "Ex/record exception",
+    market_id: "Market", exchange: "Exchange", ric: "RIC",
     pre_split_amount_per_share: "Pre-split amount", installment_number: "Installment", declaration_total_per_share: "Declaration total",
   };
   function detailRow(r) {
@@ -350,11 +398,19 @@
         <div class="metric-grid">${cards.map(([v, l]) => `<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("")}</div>` :
       `<h4 class="spaced">Run metrics · cost &amp; time</h4>
         <div class="metric-grid"><div><b>—</b><span>Not recorded for this run</span></div></div>`;
+    const modeTable = Array.isArray(r.mode_results) && r.mode_results.length
+      ? `<h4 class="spaced">Evaluation modes · holdout-20</h4>
+         <table class="mini"><thead><tr><th>Mode</th><th>Result</th><th>Missing</th><th>Basis</th></tr></thead><tbody>${r.mode_results.map(m => `<tr><td>${esc(m.label || m.mode)}</td><td class="${m.success ? "ok" : "bad"}">${m.success ? "PASS ✓" : "FAIL ✗"}</td><td>${esc((m.missing || []).join(", ") || "—")}</td><td>${esc((m.currency_basis || "—") + " / " + (m.ex_date_basis || "—"))}</td></tr>`).join("")}</tbody></table>`
+      : "";
+    const tierTable = r.tier_mode
+      ? `<h4 class="spaced">Tier ablation · AU+HK pilot</h4>
+         <table class="mini"><thead><tr><th>Mode</th><th>Core pass</th><th>n</th></tr></thead><tbody>${Object.entries(r.tier_mode).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v.pass)}</td><td>${esc(v.n)}</td></tr>`).join("")}</tbody></table>`
+      : "";
     const modelNote = (r.models && r.models.length) ? `<h4 class="spaced">Model(s) used</h4>
         <table class="mini"><tbody>${r.models.map(u => `<tr><td>${esc(u.model || "")}</td><td>${num(u.calls || 0)} call(s) · ${num(u.input_tokens || 0)}/${num(u.output_tokens || 0)} tok · ${money(u.cost_usd || 0)}</td></tr>`).join("")}</tbody></table>
         ${(r.escalation_reason && r.escalation_reason.length) ? `<div class="trigger-note">Escalated to stronger model: ${esc(r.escalation_reason.join("; "))}</div>` : ""}` : "";
     const parts = r.confidence_parts || {};
-    const derivedBases = new Set(["t_plus_1_derived", "symbol_derived", "evidence_derived", "context_derived"]);
+    const derivedBases = new Set(["t_plus_1_derived", "symbol_derived", "symbol_derived_amount_context", "evidence_derived", "context_derived"]);
     const hasDerivedCore = derivedBases.has(r.currency_basis) || derivedBases.has(r.ex_date_basis) || r.direct_evidence === false;
     return `<tr class="detail-row" data-detail="${esc(r.id)}"><td colspan="11"><div class="detail">
       <div>
@@ -373,6 +429,8 @@
         </tbody></table>
         ${hasDerivedCore ? `<div class="trigger-note">Authority capped (non-direct evidence): at least one core field is contract-derived (e.g. US T+1 ex-date or amount-adjacent '$' currency) rather than directly quoted. Business confidence remains ${esc(r.confidence_level || "unchanged")} with direct_evidence=false.</div>` : ""}
         ${r.note_default ? `<div class="trigger-note">Channel note: ${esc(r.note_default)}</div>` : ""}
+        ${modeTable}
+        ${tierTable}
         ${modelNote}
         ${metrics}
       </div>

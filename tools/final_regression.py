@@ -49,10 +49,12 @@ def main() -> int:
     s = data["summary"]
     rows = data["rows"]
     _blind = [r for r in rows if r.get("suite") == "ca11_blind"]
-    check("webapp 280 rows (80 core tracks + 200 CA11 blind: US 60 + CA 20 + blind 200)",
-          len(rows) == 280 and sum(1 for r in rows if r["region"] == "CA") == 20 and len(_blind) == 200
+    _suites = {k: sum(1 for r in rows if (r.get("suite") or "legacy") == k) for k in ("ca11_blind", "legacy", "canada_expanded", "english_pilot", "holdout")}
+    check("webapp 324 rows = CA11 200 + legacy 80 + CA-expanded 18 + English 6 + holdout 20; default all",
+          len(rows) == 324 and _suites == {"ca11_blind": 200, "legacy": 80, "canada_expanded": 18, "english_pilot": 6, "holdout": 20}
+          and data.get("default_suite") == "all" and (s.get("all_suites") or {}) == _suites
           and (s.get("ca11_blind") or {}).get("events") == 200,
-          f"rows={len(rows)} CA={sum(1 for r in rows if r['region'] == 'CA')} blind={len(_blind)}")
+          f"rows={len(rows)} suites={_suites} default={data.get('default_suite')}")
     check("webapp overall 67/80", s["overall_pass"] == 67 and s["overall_cases"] == 80, f"{s['overall_pass']}/{s['overall_cases']}")
     check("dividend 36/40 (core6 rules-only 2026-12-16; ex-date T+1 + currency USD; LLM 429)", s["pass"] == 36 and s["benchmark_cases"] == 40, f"{s['pass']}/{s['benchmark_cases']}")
     nd = s["non_dividend"]
@@ -64,7 +66,7 @@ def main() -> int:
     check("Canada 19/19 evaluated + 1 blocked (ATD)", ca["cases"] == 20 and ca["evaluated"] == 19 and ca["pass"] == 19 and ca["blocked"] == 1, str({k: ca[k] for k in ("cases", "evaluated", "pass", "blocked")}))
     # 2b) webapp US dividend core6 columns visible (ex_date + currency) and snapshot is the core6 rules run
     try:
-        _us_div = [r for r in rows if r["region"] == "US" and r["ca_type"] == "CASH_DIVIDEND"]
+        _us_div = [r for r in rows if r.get("suite") == "legacy" and r["region"] == "US" and r["ca_type"] == "CASH_DIVIDEND"]
         _html = (ROOT / "webapp/index.html").read_text()
         _snap_rows = json.loads((SNAPSHOT / "dividend-webapp-rows.json").read_text())
         _snap_sum = json.loads((SNAPSHOT / "dividend-summary.json").read_text())
@@ -76,12 +78,12 @@ def main() -> int:
               f"rows={len(_us_div)} ex={sum(1 for r in _us_div if r.get('ex_date'))} cur={sum(1 for r in _us_div if r.get('currency'))} snap={_snap_sum.get('pass')}/{_snap_sum.get('benchmark_cases')}")
     except Exception as exc:
         check("webapp US dividend core6: 40 rows with ex_date+currency; table exposes Ex-date/Currency; snapshot=rules-only 36/40", False, f"{type(exc).__name__}: {exc}")
-    # 3) export samples from current 280-row data (80 core + 200 CA11 blind)
+    # 3) export samples from current 324-row data (all suites)
     node_js = r'''
 const fs = require("fs");
 const ex = require("./webapp/export.js");
 const d = JSON.parse(fs.readFileSync("webapp/data.json", "utf8"));
-const labels = {region:{US:"United States",CA:"Canada"},type:{CASH_DIVIDEND:"Cash Dividend",STOCK_SPLIT:"Stock Split",MERGER:"Merger",SPIN_OFF:"Spin-off",OTHER_CORPORATE_ACTION:"Other CA"},status:{verified:"Verified",indicative:"Indicative",blocked:"Blocked"}};
+const labels = {region:{US:"United States",CA:"Canada",AU:"Australia",HK:"Hong Kong"},type:{CASH_DIVIDEND:"Cash Dividend",STOCK_SPLIT:"Stock Split",MERGER:"Merger",SPIN_OFF:"Spin-off",OTHER_CORPORATE_ACTION:"Other CA"},status:{verified:"Verified",indicative:"Indicative",blocked:"Blocked"}};
 const opts = {labels, notes: {}};
 fs.writeFileSync("reports/ca-evidence-readable-sample.csv", ex.buildCsv(d.rows, opts));
 fs.writeFileSync("reports/ca-evidence-email-sample.html", ex.buildEmailHtml(d.rows, opts));
@@ -97,8 +99,8 @@ console.log(JSON.stringify({rows: d.rows.length, blind, bad, mismatch, csv: fs.s
 '''
     p = subprocess.run(["node", "-e", node_js], cwd=str(ROOT), capture_output=True, text=True, timeout=120)
     sample = json.loads(p.stdout.strip().splitlines()[-1]) if p.returncode == 0 and p.stdout.strip() else {}
-    check("CSV/HTML/XLSX samples generated from 280 rows (80 core + 200 CA11 blind)", p.returncode == 0 and sample.get("rows") == 280 and sample.get("blind") == 200 and sample.get("csv", 0) > 0 and sample.get("xlsx", 0) > 0 and sample.get("html", 0) > 0, str(sample))
-    check("Field Check on 80 core rows: 0 contradictions (CA11 blind suite has separate dual metrics)", sample.get("bad") == 0 and sample.get("mismatch") == 0, f"match-bad={sample.get('bad')} mismatch-but-allmatch={sample.get('mismatch')}")
+    check("CSV/HTML/XLSX samples generated from 324 rows (all suites)", p.returncode == 0 and sample.get("rows") == 324 and sample.get("blind") == 200 and sample.get("csv", 0) > 0 and sample.get("xlsx", 0) > 0 and sample.get("html", 0) > 0, str(sample))
+    check("Field Check on non-blind rows: 0 contradictions (CA11 blind suite has separate dual metrics)", sample.get("bad") == 0 and sample.get("mismatch") == 0, f"match-bad={sample.get('bad')} mismatch-but-allmatch={sample.get('mismatch')}")
     ok, tail = run([sys.executable, "tools/check_webapp_fresh.py"])
     check("webapp freshness gate", ok, tail)
     # 4) snapshot integrity
@@ -251,7 +253,7 @@ console.log(JSON.stringify({rows: d.rows.length, blind, bad, mismatch, csv: fs.s
         check("US holdout-20 auto-IR/Q4 rules-only: 12/20 core6 (recovered 7 vs registry-off 5/20; Q4=9 discovered; 6 passes via Q4; 8 failures date trio; no manual leads)", False, f"{type(exc).__name__}: {exc}")
     # 7i) confidence rigor: derived currency / T+1 ex-date caps at 4; only explicit-both keeps 5
     try:
-        _usdiv = [r for r in rows if r["region"] == "US" and r["ca_type"] == "CASH_DIVIDEND"]
+        _usdiv = [r for r in rows if r.get("suite") == "legacy" and r["region"] == "US" and r["ca_type"] == "CASH_DIVIDEND"]
         _passes = [r for r in _usdiv if r["gt_match"]]
         _five = {(r["ticker"], r["announcement_date"]) for r in _passes if r["confidence"] == 5}
         _snap = json.loads((SNAPSHOT / "dividend-summary.json").read_text())
@@ -264,9 +266,24 @@ console.log(JSON.stringify({rows: d.rows.length, blind, bad, mismatch, csv: fs.s
               f"five={sorted(_five)} explicit={s['explicit_core6_pass']} avg={s['avg_confidence']}")
     except Exception as exc:
         check("webapp confidence rigor: only BAC/NEE 5/5 (explicit ex-date+currency); 34 passes capped at 4; explicit-only core6 2/40 vs contract 36/40; derived fields tagged", False, f"{type(exc).__name__}: {exc}")
+    # 7j) all-suite coverage: Canada expanded 18, English pilot 6, US holdout-20
+    try:
+        _cx = s.get("canada_expanded") or {}; _en = s.get("english_pilot") or {}; _ho = s.get("holdout") or {}
+        _hrows = [r for r in rows if r.get("suite") == "holdout"]
+        _crows = [r for r in rows if r.get("suite") == "canada_expanded"]
+        _erows = [r for r in rows if r.get("suite") == "english_pilot"]
+        check("all event-level suites present: Canada-expanded 18/18 + English pilot 6/6 + holdout-20 auto 12/20 / registry-off 5/20 + AU/HK regions",
+              _cx.get("cases") == 18 and _cx.get("pass") == 18 and len(_crows) == 18
+              and _en.get("cases") == 6 and _en.get("pass") == 6 and len(_erows) == 6
+              and _ho.get("cases") == 20 and _ho.get("auto_pass") == 12 and _ho.get("registry_off_pass") == 5 and len(_hrows) == 20
+              and any(r.get("region") == "AU" for r in _erows) and any(r.get("region") == "HK" for r in _erows)
+              and all(len(r.get("mode_results") or []) == 2 for r in _hrows),
+              f"cx={_cx.get('pass')}/{_cx.get('cases')} en={_en.get('pass')}/{_en.get('cases')} ho={_ho.get('auto_pass')}/{_ho.get('cases')}/{_ho.get('registry_off_pass')}")
+    except Exception as exc:
+        check("all event-level suites present: Canada-expanded 18/18 + English pilot 6/6 + holdout-20 auto 12/20 / registry-off 5/20 + AU/HK regions", False, f"{type(exc).__name__}: {exc}")
     # 8) ops & baseline snapshot
     ops = json.loads((ROOT / "data/ops/latest.json").read_text())
-    check("ops latest reflects 280 rows (80 core + 200 blind) / 67 of 80 core pass", ops["counts"]["rows"] == 280 and ops["counts"]["overall_cases"] == 80 and ops["counts"]["overall_pass"] == 67, str(ops["counts"]))
+    check("ops latest reflects 324 rows (all suites) / 67 of 80 legacy pass", ops["counts"]["rows"] == 324 and ops["counts"]["overall_cases"] == 80 and ops["counts"]["overall_pass"] == 67, str(ops["counts"]))
     div = json.loads((SNAPSHOT / "dividend-results.json").read_text())
     fails = [f"{r.get('ticker')}-{r.get('announcement_date')}" for r in div if not r.get("success")]
     check("dividend snapshot 40 cases / 36 pass / 4 expected failures (core6 rules-only run)",
@@ -275,7 +292,7 @@ console.log(JSON.stringify({rows: d.rows.length, blind, bad, mismatch, csv: fs.s
     passed = sum(1 for _, ok, _ in results if ok)
     lines = ["# Final Regression — 2026-12-16", "",
              f"- **{passed}/{len(results)} checks passed**",
-             "- Scope: unit tests, merged webapp (80 core rows + 200 CA11 blind rows), export (CSV/HTML/XLSX), freshness, snapshots, PIT (20-event composed), Canada (19/19 + ATD blocked), IR registry, ops, dividend snapshot, unseen-issuer holdout: registry-off 5/20 and auto-IR/Q4 12/20; currency/ex-date provenance + confidence cap (derived fields <=4/5).",
+             "- Scope: unit tests, merged webapp all suites (324 rows: CA11 200 + legacy 80 + Canada-expanded 18 + English pilot 6 + US holdout-20), export (CSV/HTML/XLSX), freshness, snapshots, PIT (20-event composed), Canada (19/19 + ATD blocked), IR registry, ops, dividend snapshot, unseen-issuer holdout: registry-off 5/20 and auto-IR/Q4 12/20; currency/ex-date provenance + confidence cap (derived fields <=4/5).",
              "- LLM provider returned HTTP 429 throughout the day; the US dividend 40-case snapshot is the **core6 rules-only run (2026-12-16, 36/40; ex-date via US T+1 rule, currency USD/evidence-derived; failures DOV/LOW-2026-08-28/MAR/MCD)**, while the historical LLM agent run (2026-12-15, core4 36/40, core6 rescore 33/40) remains in git history and `reports/full40-auto-results.json`. PIT is the composed R11+R12 result; Canada is the 19/19 + ATD-blocked pilot.", "",
              "| Check | Result | Detail |", "|---|---|---|"]
     for name, ok, detail in results:

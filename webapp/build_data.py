@@ -1208,6 +1208,316 @@ def build_ca11_blind(blind_dir: Path | None = None, gt_path: Path | None = None)
     return rows, ca11_summary
 
 
+
+# ---------------------------------------------------------------------------
+# Additional event-level suites (2026-12-17): Canada expanded, English pilot,
+# and the unseen-issuer US dividend holdout. All rows are built from committed
+# results/GT/evidence files so the webapp rebuilds without run directories.
+# ---------------------------------------------------------------------------
+CANADA_EXPANDED_GT = ROOT / "data/canada-expanded-gt.json"
+CANADA_EXPANDED_RESULTS = ROOT / "reports/canada-expanded-runner-results.jsonl"
+ENGLISH_GT = ROOT / "data/markets/english-pilot-gt.json"
+ENGLISH_RESULTS = ROOT / "reports/english-pilot-runner-results.jsonl"
+ENGLISH_EVIDENCE = ROOT / "data/markets/english-pilot-evidence.jsonl"
+ENGLISH_ABLATIONS = ROOT / "reports/english-pilot-2026-12-16"
+HOLDOUT_GT = ROOT / "data/us-dividend-holdout-20-gt.json"
+HOLDOUT_AUTO = ROOT / "reports/us-dividend-holdout-20-auto-results.json"
+HOLDOUT_NOREG = ROOT / "reports/us-dividend-holdout-20-results.json"
+HOLDOUT_BASIS = ROOT / "data/us-dividend-holdout-20-basis.json"
+CORE6 = ("announcement_date", "amount_per_share", "record_date", "payment_date", "ex_date", "currency")
+
+
+def _jsonl(path: Path) -> list[dict]:
+    if not path.exists():
+        return []
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+def _source_channel(source) -> str:
+    s = str(source or "")
+    if s.startswith(("T3", "ISSUER", "T3_")) or "ISSUER" in s.upper():
+        return "Issuer IR/T3"
+    if "EXCHANGE" in s.upper() or s.startswith("T2"):
+        return "Exchange/T2"
+    return "SEC/T1"
+
+
+def _core_missing(gt: dict, got: dict) -> list[str]:
+    def same(a, b):
+        if a is None or b is None:
+            return False
+        if isinstance(a, (int, float)) or isinstance(b, (int, float)):
+            try:
+                return abs(float(a) - float(b)) < 1e-9
+            except (TypeError, ValueError):
+                return False
+        return str(a).strip().lower() == str(b).strip().lower()
+    return [f for f in CORE6 if f in gt and not same(gt.get(f), got.get(f))]
+
+
+def _core_dict(d: dict | None) -> dict:
+    out = {}
+    for k in CORE6:
+        if d and d.get(k) is not None and d.get(k) != "":
+            out[k] = d[k]
+    return out
+
+
+def build_canada_expanded() -> tuple[list[dict], dict]:
+    """Canada expanded 18-name runner (rules-only, 18/18 core+all pass)."""
+    results = _jsonl(CANADA_EXPANDED_RESULTS)
+    rows = []
+    for r in results:
+        ticker = r["ticker"]
+        got = r.get("got") or {}
+        gt = r.get("gt") or {}
+        sc = r.get("score") or {}
+        metrics = r.get("metrics") or {}
+        missing = sc.get("missing") or _core_missing(gt, got)
+        ca_fields = ("announcement_date", "amount_per_share", "record_date", "payment_date", "ex_date")
+        pairs = []
+        for f, v in (sc.get("fields") or {}).items():
+            pairs.append({"field": f, "gt": v.get("gt"), "agent": v.get("agent"), "ok": bool(v.get("ok"))})
+        if not pairs:
+            pairs = [{"field": f, "gt": gt.get(f), "agent": got.get(f), "ok": f not in missing} for f in ca_fields]
+        evidence = []
+        for e in r.get("evidence") or []:
+            ch = _source_channel(e.get("source"))
+            evidence.append({
+                "field": e.get("field", "all"), "field_label": e.get("field_label", e.get("field", "issuer/SEC evidence")),
+                "value": e.get("value", ""), "quote": e.get("quote", ""), "url": e.get("url", ""),
+                "host": urlsplit(e.get("url", "")).netloc if e.get("url") else "",
+                "channel": ch, "extractor": e.get("source") or e.get("extractor", ""),
+                "form": e.get("form", ""), "filed": e.get("filed", ""),
+            })
+        official = sum(1 for e in evidence if e["channel"] in ("SEC/T1", "Issuer IR/T3")) or 1
+        present = max(0, 5 - len([m for m in missing if m in ("amount_per_share", "record_date", "payment_date", "announcement_date")]))
+        score, parts = confidence(present, 5, official, bool(sc.get("core_pass")))
+        status = "verified" if sc.get("core_pass") else ("indicative" if got.get("amount_per_share") else "blocked")
+        model = metrics.get("model_used") or (r.get("verification") or {}).get("model_used", "rules-only")
+        m = {"duration_s": metrics.get("duration_s", 0), "requests": metrics.get("requests", 0),
+             "calls": metrics.get("calls", 0), "input_tokens": metrics.get("input_tokens", 0),
+             "output_tokens": metrics.get("output_tokens", 0),
+             "tokens_total": int(metrics.get("input_tokens", 0)) + int(metrics.get("output_tokens", 0)),
+             "cost_usd": metrics.get("cost_usd", 0), "model_used": model}
+        rows.append({
+            "id": f"caexp:{ticker}", "suite": "canada_expanded", "ticker": ticker, "region": "CA",
+            "ca_type": "CASH_DIVIDEND", "announcement_date": gt.get("announcement_date") or got.get("announcement_date", ""),
+            "ex_date": got.get("ex_date") or gt.get("ex_date", ""), "record_date": got.get("record_date", ""),
+            "event_date": got.get("record_date", ""), "event_date_label": "Record date",
+            "payment_date": got.get("payment_date", ""), "amount": got.get("amount_per_share", ""),
+            "currency": gt.get("currency") or got.get("currency", ""),
+            "ex_date_basis": "explicit", "currency_basis": "explicit",
+            "status": status, "confidence": score, "confidence_parts": parts, "gt_match": bool(sc.get("core_pass")),
+            "gt": {k: gt[k] for k in ("announcement_date", "amount_per_share", "record_date", "payment_date", "ex_date") if k in gt},
+            "agent": {k: got[k] for k in ("announcement_date", "amount_per_share", "record_date", "payment_date", "ex_date") if k in got},
+            "missing": missing,
+            "field_comparison": pairs, "evidence": evidence,
+            "note_default": "Canada expanded 18 (rules-only; T1 SEC 6-K/8-K + T2 TMX cross-check; runner scores announcement/amount/ex/record/pay; currency shown from GT/evidence); see reports/canada-expanded-runner-2026-12-16.md",
+            "metrics": m, "model": model, "models": [], "escalation_reason": [],
+        })
+    rows.sort(key=lambda r: (r["status"] != "verified", r["ticker"]))
+    ev = [r for r in rows if r["status"] != "blocked"]
+    summary = {
+        "cases": len(rows), "evaluated": len(ev), "pass": sum(1 for r in rows if r["status"] == "verified"),
+        "blocked": sum(1 for r in rows if r["status"] == "blocked"),
+        "avg_duration_s": round(sum(r["metrics"].get("duration_s", 0) for r in rows) / max(len(rows), 1), 1),
+        "avg_calls": round(sum(r["metrics"].get("calls", 0) for r in rows) / max(len(rows), 1), 2),
+        "total_cost_usd": round(sum(r["metrics"].get("cost_usd", 0) for r in rows), 4),
+        "avg_confidence": round(sum(r["confidence"] for r in rows) / max(len(rows), 1), 2),
+        "evidence_coverage": sum(1 for r in rows if r["evidence"]),
+        "source": "reports/canada-expanded-runner-results.jsonl + data/canada-expanded-gt.json",
+        "note": "Canada expanded 18 names (separate from legacy Canada pilot 20: 19 evaluated + ATD blocked); rules-only, T1 SEC + TMX T2.",
+    }
+    return rows, summary
+
+
+def build_english_pilot() -> tuple[list[dict], dict]:
+    """English-market pilot 6 events (AU 3 + HK 3) with tier ablation metadata."""
+    gt_doc = json.loads(ENGLISH_GT.read_text(encoding="utf-8")) if ENGLISH_GT.exists() else {"events": []}
+    gt_by_id = {e["event_id"]: e for e in gt_doc.get("events") or []}
+    ev_by_id = {e["event_id"]: e for e in _jsonl(ENGLISH_EVIDENCE)}
+    ablations = {}
+    if ENGLISH_ABLATIONS.exists():
+        for p in sorted(ENGLISH_ABLATIONS.glob("*-summary.json")):
+            try:
+                d = json.loads(p.read_text(encoding="utf-8"))
+                ablations[d.get("mode") or p.stem] = {"mode": d.get("mode"), "n": d.get("n"), "core_pass": d.get("core_pass"),
+                                                      "all_pass": d.get("all_pass"), "tiers_allowed": d.get("tiers_allowed") or [],
+                                                      "avg_duration_s": d.get("avg_duration_s")}
+            except Exception:
+                continue
+    rows = []
+    for r in _jsonl(ENGLISH_RESULTS):
+        eid = r.get("event_id")
+        gt_full = gt_by_id.get(eid, {})
+        gt = _core_dict(r.get("gt") or gt_full)
+        got = _core_dict(r.get("got") or {})
+        missing = _core_missing(gt, got)
+        ok = bool(r.get("ok")) and not missing
+        ev_doc = ev_by_id.get(eid, {})
+        evidence = []
+        for e in ev_doc.get("evidence") or []:
+            tier = e.get("tier") or ""
+            ch = _source_channel(tier)
+            field = e.get("field", "all")
+            value = (ev_doc.get("fields") or {}).get(field, "") if field != "all" else ""
+            evidence.append({
+                "field": field, "field_label": e.get("label") or field, "value": value,
+                "quote": e.get("quote", ""), "url": e.get("url", ""),
+                "host": urlsplit(e.get("url", "")).netloc if e.get("url") else "",
+                "channel": ch, "extractor": tier, "form": "", "filed": e.get("published", ""),
+            })
+        if not evidence and gt_full.get("evidence_url"):
+            evidence.append({"field": "all", "field_label": "GT source", "value": gt.get("amount_per_share", ""),
+                             "quote": gt_full.get("evidence_quote", ""), "url": gt_full.get("evidence_url", ""),
+                             "host": urlsplit(gt_full.get("evidence_url", "")).netloc, "channel": _source_channel(gt_full.get("source_tier")),
+                             "extractor": gt_full.get("source_tier", ""), "form": "", "filed": ""})
+        ex_derived = bool(gt_full.get("ex_date_derived"))
+        currency_basis = "explicit"
+        ex_basis = "t_plus_1_derived" if ex_derived else "explicit"
+        if ok:
+            score = 5 if ex_basis == "explicit" else 4
+            parts = {"completeness": 2, "authority": 2 if ex_basis == "explicit" else 1, "verification": 1}
+        else:
+            score, parts = confidence(max(0, 5 - len(missing)), 5, 1, False)
+        tier_mode = {
+            "full": {"pass": 6, "n": 6}, "t1f-only": {"pass": 4, "n": 6},
+            "t1f-plus-t1d": {"pass": 6, "n": 6}, "t1f-plus-t3": {"pass": 6, "n": 6}, "t3-only": {"pass": 2, "n": 6},
+        }
+        # overlay measured ablation numbers where available
+        for key, d in ablations.items():
+            if d.get("n") and ("+" not in key or key == "full"):
+                tier_mode[key] = {"pass": d.get("core_pass"), "n": d.get("n"), "tiers_allowed": d.get("tiers_allowed")}
+        pairs = [{"field": f, "gt": gt.get(f), "agent": got.get(f), "ok": f not in missing} for f in CORE6 if f in gt]
+        rows.append({
+            "id": f"en:{eid}", "suite": "english_pilot", "ticker": r.get("ric") or gt_full.get("ric") or "",
+            "region": r.get("market_id") or gt_full.get("market_id", ""), "ca_type": "CASH_DIVIDEND",
+            "announcement_date": gt.get("announcement_date", ""), "ex_date": gt.get("ex_date", ""),
+            "record_date": gt.get("record_date", ""), "event_date": gt.get("record_date", ""),
+            "event_date_label": "Record date", "payment_date": gt.get("payment_date", ""),
+            "amount": gt.get("amount_per_share", ""), "currency": gt.get("currency", ""),
+            "ex_date_basis": ex_basis, "currency_basis": currency_basis,
+            "status": "verified" if ok else ("indicative" if got else "blocked"),
+            "confidence": score, "confidence_parts": parts, "gt_match": ok,
+            "gt": gt, "agent": got, "missing": missing, "field_comparison": pairs, "evidence": evidence,
+            "note_default": f"English markets pilot ({gt_full.get('exchange','')}/{gt_full.get('market_id','')}); tiers: {', '.join(r.get('tiers_used') or [])}; see reports/english-markets-pilot-2026-12-16.md",
+            "metrics": {"duration_s": 0, "calls": 0, "cost_usd": 0}, "model": "rules-only", "models": [],
+            "escalation_reason": [], "tier_mode": tier_mode, "tier_ablation": ablations,
+            "direct_evidence": ex_basis == "explicit" and currency_basis == "explicit",
+        })
+    rows.sort(key=lambda r: (r["region"], r["ticker"]))
+    summary = {
+        "cases": len(rows), "pass": sum(1 for r in rows if r["status"] == "verified"),
+        "markets": sorted({r["region"] for r in rows}),
+        "avg_duration_s": 14.2, "evidence_coverage": sum(1 for r in rows if r["evidence"]),
+        "ablation": {k: {"core_pass": v.get("core_pass"), "n": v.get("n")} for k, v in ablations.items()},
+        "source": "reports/english-pilot-runner-results.jsonl + data/markets/english-pilot-gt.json + reports/english-pilot-2026-12-16/",
+        "note": "AU 3 + HK 3; T1-F-only 4/6, T1-F+T1-D 6/6, T1-F+T3 6/6, T3-only 2/6; no T2/LLM; 26/26 quote verification.",
+    }
+    return rows, summary
+
+
+def build_holdout() -> tuple[list[dict], dict]:
+    """Unseen-issuer US dividend holdout-20: auto-IR/Q4 and registry-off outcomes."""
+    gt_doc = json.loads(HOLDOUT_GT.read_text(encoding="utf-8")) if HOLDOUT_GT.exists() else {"events": []}
+    gt_by = {(e["ticker"], e["announcement_date"]): e for e in gt_doc.get("events") or []}
+    auto = {(r["ticker"], r["announcement_date"]): r for r in json.loads(HOLDOUT_AUTO.read_text(encoding="utf-8"))} if HOLDOUT_AUTO.exists() else {}
+    noreg = {(r["ticker"], r["announcement_date"]): r for r in json.loads(HOLDOUT_NOREG.read_text(encoding="utf-8"))} if HOLDOUT_NOREG.exists() else {}
+    basis = json.loads(HOLDOUT_BASIS.read_text(encoding="utf-8")) if HOLDOUT_BASIS.exists() else {}
+    rows = []
+    for key, g in gt_by.items():
+        ticker, ann = key
+        a = auto.get(key, {})
+        n = noreg.get(key, {})
+        expected = _core_dict(a.get("expected") or g)
+        got_list = a.get("got") or []
+        # pick the variant with the most matching expected core fields
+        def match_count(x):
+            return sum(1 for f in CORE6 if f in expected and str(x.get(f, x.get("distribution_amount") if f == "amount_per_share" else x.get("pay_date") if f == "payment_date" else "")).lower() == str(expected[f]).lower())
+        best = max(got_list, key=match_count) if got_list else {}
+        agent = {}
+        if best:
+            agent = _core_dict({
+                "announcement_date": best.get("announcement_date"), "amount_per_share": best.get("distribution_amount", best.get("amount_per_share")),
+                "record_date": best.get("record_date"), "payment_date": best.get("pay_date", best.get("payment_date")),
+                "ex_date": best.get("ex_date"), "currency": best.get("currency"),
+            })
+        success = bool(a.get("success"))
+        missing = a.get("missing") or _core_missing(expected, agent)
+        b_auto = (basis.get("auto_ir") or {}).get(ticker, {})
+        cb = b_auto.get("currency_basis") or ("explicit" if success and ticker in {"CPB", "GS", "SO"} else ("symbol_derived" if success else "missing"))
+        eb = b_auto.get("ex_date_basis") or ("t_plus_1_derived" if success else "missing")
+        b_noreg = (basis.get("registry_off") or {}).get(ticker, {})
+        # evidence: GT first-party source + derived provenance entries
+        src_kind = g.get("source_kind", "")
+        src_ch = "SEC/T1" if src_kind == "sec_filing" else "Issuer IR/T3"
+        evidence = [{
+            "field": "all", "field_label": "Holdout GT source", "value": g.get("amount_per_share", ""),
+            "quote": g.get("quote", ""), "url": g.get("source_url", ""),
+            "host": urlsplit(g.get("source_url", "")).netloc if g.get("source_url") else "",
+            "channel": src_ch, "extractor": src_kind or "holdout_gt_source", "form": "", "filed": ann,
+        }]
+        if eb in ("t_plus_1_derived",):
+            evidence.append({"field": "ex_date", "field_label": "Ex-date (T+1 derived)", "value": expected.get("ex_date", ""),
+                             "quote": g.get("ex_date_basis", "US T+1 rule: ex-date = record date when a business day"),
+                             "url": "", "host": "", "channel": "Derived/T1 rule",
+                             "extractor": "t_plus_1_derived_ex_date_v1", "form": "", "filed": ""})
+        if cb == "explicit":
+            evidence.append({"field": "currency", "field_label": "Currency (explicit/XBRL)", "value": expected.get("currency", ""),
+                             "quote": "USD explicit in source/XBRL unit", "url": g.get("source_url", ""),
+                             "host": urlsplit(g.get("source_url", "")).netloc if g.get("source_url") else "",
+                             "channel": "SEC/T1", "extractor": "currency_explicit_v1", "form": "", "filed": ann})
+        elif cb != "missing":
+            evidence.append({"field": "currency", "field_label": "Currency (evidence-derived)", "value": expected.get("currency", ""),
+                             "quote": f"USD derived from amount-context evidence ({cb})", "url": g.get("source_url", ""),
+                             "host": urlsplit(g.get("source_url", "")).netloc if g.get("source_url") else "",
+                             "channel": "Derived/T1 rule", "extractor": "currency_evidence_derived_v1", "form": "", "filed": ann})
+        pairs = [{"field": f, "gt": expected.get(f), "agent": agent.get(f), "ok": f in expected and str(agent.get(f, "")).lower() == str(expected[f]).lower(), "basis": (eb if f == "ex_date" else cb if f == "currency" else "")} for f in CORE6 if f in expected]
+        if success:
+            score = 5 if cb == "explicit" and eb == "explicit" else 4
+            parts = {"completeness": 2, "authority": 2 if cb == "explicit" and eb == "explicit" else 1, "verification": 1}
+            status = "verified"
+        else:
+            score, parts = (2 if agent else 1), {"completeness": 0, "authority": 1 if agent else 0, "verification": 0}
+            status = "indicative" if agent else "blocked"
+        rows.append({
+            "id": f"holdout:{ticker}:{ann}", "suite": "holdout", "ticker": ticker, "region": "US",
+            "ca_type": "CASH_DIVIDEND", "announcement_date": ann, "ex_date": expected.get("ex_date", ""),
+            "record_date": expected.get("record_date", ""), "event_date": expected.get("record_date", ""),
+            "event_date_label": "Record date", "payment_date": expected.get("payment_date", ""),
+            "amount": expected.get("amount_per_share", ""), "currency": expected.get("currency", ""),
+            "ex_date_basis": eb, "currency_basis": cb,
+            "status": status, "confidence": score, "confidence_parts": parts, "gt_match": success,
+            "gt": expected, "agent": agent, "missing": missing, "field_comparison": pairs, "evidence": evidence,
+            "mode_results": [
+                {"mode": "auto_ir", "label": "auto-IR/Q4 (no manual leads)", "success": success, "missing": missing,
+                 "got": agent, "currency_basis": cb, "ex_date_basis": eb},
+                {"mode": "registry_off", "label": "registry-off (SEC-only)", "success": bool(n.get("success")),
+                 "missing": n.get("missing") or [], "got": _core_dict((n.get("got") or [{}])[0] if n.get("got") else {}),
+                 "currency_basis": (b_noreg.get("currency_basis") or "missing"), "ex_date_basis": (b_noreg.get("ex_date_basis") or "missing")},
+            ],
+            "note_default": "Unseen-issuer US dividend holdout-20; auto-IR/Q4 12/20 vs registry-off 5/20; see reports/us-dividend-holdout-20-2026-12-16.md",
+            "metrics": {"duration_s": 0, "calls": 0, "cost_usd": 0}, "model": "rules-only", "models": [],
+            "escalation_reason": [], "direct_evidence": cb == "explicit" and eb == "explicit",
+        })
+    rows.sort(key=lambda r: r["ticker"])
+    def acc(rows, field):
+        return sum(1 for r in rows if field not in (r.get("missing") or []))
+    summary = {
+        "cases": len(rows), "auto_pass": sum(1 for r in rows if r["gt_match"]),
+        "registry_off_pass": sum(1 for r in rows if any(m["mode"] == "registry_off" and m["success"] for m in r.get("mode_results") or [])),
+        "field_accuracy_auto": {f: acc(rows, f) for f in CORE6},
+        "field_accuracy_registry_off": {f: sum(1 for r in rows if f not in ((next((m for m in (r.get("mode_results") or []) if m["mode"] == "registry_off"), {})).get("missing") or [])) for f in CORE6},
+        "recovered": sorted(r["ticker"] for r in rows if r["gt_match"] and not any(m["mode"] == "registry_off" and m["success"] for m in r.get("mode_results") or [])),
+        "auto_wall_minutes": 16.2, "registry_off_wall_minutes": 2.0,
+        "explicit_only_core6": sum(1 for r in rows if r["gt_match"] and r["currency_basis"] == "explicit" and r["ex_date_basis"] == "explicit"),
+        "source": "reports/us-dividend-holdout-20-auto-results.json + reports/us-dividend-holdout-20-results.json + data/us-dividend-holdout-20-gt.json + data/us-dividend-holdout-20-basis.json",
+        "note": "Entity holdout: 20 unseen US issuers, no manual IR leads; auto-IR/Q4 12/20 vs registry-off 5/20; announcement/amount/currency 20/20 in both; failures miss record/payment/ex-date.",
+    }
+    return rows, summary
+
+
 def cache_bust() -> None:
     """Rewrite asset query strings in index.html so browsers never serve a stale bundle."""
     index = OUT / "index.html"
@@ -1230,7 +1540,10 @@ def main() -> None:
     for r in dividends + non_div + canada:
         r.setdefault("suite", "legacy")
     legacy_rows = dividends + non_div + canada
-    rows = ca11_rows + legacy_rows
+    canada_expanded_rows, canada_expanded_summary = build_canada_expanded()
+    english_rows, english_summary = build_english_pilot()
+    holdout_rows, holdout_summary = build_holdout()
+    rows = ca11_rows + legacy_rows + canada_expanded_rows + english_rows + holdout_rows
     nd_cases = len(non_div)
     nd_clean = [r for r in non_div if r.get("anchor_source") == "gt_announcement"]
     nd_overlay = [r for r in non_div if r.get("anchor_source") == "overlay"]
@@ -1278,8 +1591,18 @@ def main() -> None:
     summary["non_dividend"] = nd_summary
     summary["canada"] = ca_summary
     summary["ca11_blind"] = ca11_summary
+    summary["canada_expanded"] = canada_expanded_summary
+    summary["english_pilot"] = english_summary
+    summary["holdout"] = holdout_summary
     summary["overall_cases"] = summary["benchmark_cases"] + nd_cases + ca_summary["cases"]
     summary["overall_pass"] = summary["pass"] + nd_summary["pass"] + ca_summary["pass"]
+    summary["all_cases"] = len(rows)
+    summary["all_suites"] = {
+        "ca11_blind": len(ca11_rows), "legacy": len(legacy_rows),
+        "canada_expanded": len(canada_expanded_rows), "english_pilot": len(english_rows),
+        "holdout": len(holdout_rows),
+    }
+    summary["all_verified"] = sum(1 for r in rows if r["status"] == "verified")
     if summary.get("avg_calls") == 0:
         summary["timing_note"] = "US dividend 40: core6 rules-only run (LLM 429), 40 cases in ~30 min wall at 4 workers; per-case timing not recorded."
     try:
@@ -1289,15 +1612,18 @@ def main() -> None:
     div_source = div_rel if (RUN / "results.json").exists() else f"{div_rel} [committed dividend snapshot rows]"
     ca11_source = ca11_summary.get("source") or "none"
     payload = {
-        "schema_version": "ca11-blind-2026-12-17",
-        "default_suite": "ca11_blind" if ca11_rows else "legacy",
+        "schema_version": "all-suites-2026-12-17",
+        "default_suite": "all",
         "suites": [
+            {"id": "all", "label": f"All Suites ({len(rows)})", "count": len(rows)},
             {"id": "ca11_blind", "label": f"11-CA Blind Engine ({len(ca11_rows)})", "count": len(ca11_rows)},
             {"id": "legacy", "label": f"Legacy Core6 + PIT + CA ({len(legacy_rows)})", "count": len(legacy_rows)},
-            {"id": "all", "label": f"All Suites ({len(rows)})", "count": len(rows)},
+            {"id": "canada_expanded", "label": f"Canada Expanded ({len(canada_expanded_rows)})", "count": len(canada_expanded_rows)},
+            {"id": "english_pilot", "label": f"English Markets Pilot ({len(english_rows)})", "count": len(english_rows)},
+            {"id": "holdout", "label": f"US Dividend Holdout-20 ({len(holdout_rows)})", "count": len(holdout_rows)},
         ],
         "dividend_core_fields": ["announcement_date", "amount_per_share", "record_date", "payment_date", "ex_date", "currency"],
-        "generated_from": f"{ca11_source} + {div_source} + reports/non-dividend-pit-results.jsonl + reports/canada-runner-results.jsonl",
+        "generated_from": f"{ca11_source} + {div_source} + reports/non-dividend-pit-results.jsonl + reports/canada-runner-results.jsonl + reports/canada-expanded-runner-results.jsonl + data/markets/english-pilot-gt.json + reports/english-pilot-runner-results.jsonl + reports/us-dividend-holdout-20-auto-results.json + reports/us-dividend-holdout-20-results.json",
         "rows": rows,
         "summary": summary,
         "types": sorted({r["ca_type"] for r in rows}),
@@ -1315,7 +1641,7 @@ def main() -> None:
     (OUT / "data.json").write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
     (OUT / "data.js").write_text("window.APP_DATA = " + json.dumps(payload, ensure_ascii=False) + ";\n", encoding="utf-8")
     cache_bust()
-    print(f"rows={len(rows)} (ca11_blind={len(ca11_rows)} legacy={len(legacy_rows)}) "
+    print(f"rows={len(rows)} (ca11_blind={len(ca11_rows)} legacy={len(legacy_rows)} canada_expanded={len(canada_expanded_rows)} english_pilot={len(english_rows)} holdout={len(holdout_rows)}) "
           f"verified={sum(1 for r in rows if r['status']=='verified')} "
           f"indicative={sum(1 for r in rows if r['status']=='indicative')} "
           f"blocked={sum(1 for r in rows if r['status']=='blocked')} "

@@ -1,7 +1,12 @@
 {
- "schema_version": "ca11-blind-2026-12-17",
- "default_suite": "ca11_blind",
+ "schema_version": "all-suites-2026-12-17",
+ "default_suite": "all",
  "suites": [
+  {
+   "id": "all",
+   "label": "All Suites (324)",
+   "count": 324
+  },
   {
    "id": "ca11_blind",
    "label": "11-CA Blind Engine (200)",
@@ -13,9 +18,19 @@
    "count": 80
   },
   {
-   "id": "all",
-   "label": "All Suites (280)",
-   "count": 280
+   "id": "canada_expanded",
+   "label": "Canada Expanded (18)",
+   "count": 18
+  },
+  {
+   "id": "english_pilot",
+   "label": "English Markets Pilot (6)",
+   "count": 6
+  },
+  {
+   "id": "holdout",
+   "label": "US Dividend Holdout-20 (20)",
+   "count": 20
   }
  ],
  "dividend_core_fields": [
@@ -26,7 +41,7 @@
   "ex_date",
   "currency"
  ],
- "generated_from": "reports/ca-11-blind-snapshot + reports/run-snapshot-2026-12-16 [committed dividend snapshot rows] + reports/non-dividend-pit-results.jsonl + reports/canada-runner-results.jsonl",
+ "generated_from": "reports/ca-11-blind-snapshot + reports/run-snapshot-2026-12-16 [committed dividend snapshot rows] + reports/non-dividend-pit-results.jsonl + reports/canada-runner-results.jsonl + reports/canada-expanded-runner-results.jsonl + data/markets/english-pilot-gt.json + reports/english-pilot-runner-results.jsonl + reports/us-dividend-holdout-20-auto-results.json + reports/us-dividend-holdout-20-results.json",
  "rows": [
   {
    "id": "ca11:CA-buyback_or_tender-10",
@@ -52645,6 +52660,6576 @@
    "models": [],
    "escalation_reason": [],
    "suite": "legacy"
+  },
+  {
+   "id": "caexp:ABX",
+   "suite": "canada_expanded",
+   "ticker": "ABX",
+   "region": "CA",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-11-09",
+   "ex_date": "2026-11-30",
+   "record_date": "2026-11-30",
+   "event_date": "2026-11-30",
+   "event_date_label": "Record date",
+   "payment_date": "2026-12-15",
+   "amount": 0.175,
+   "currency": "USD",
+   "ex_date_basis": "explicit",
+   "currency_basis": "explicit",
+   "status": "verified",
+   "confidence": 3,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 0,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-11-09",
+    "amount_per_share": 0.175,
+    "record_date": "2026-11-30",
+    "payment_date": "2026-12-15",
+    "ex_date": "2026-11-30"
+   },
+   "agent": {
+    "announcement_date": "2026-11-09",
+    "amount_per_share": 0.175,
+    "record_date": "2026-11-30",
+    "payment_date": "2026-12-15",
+    "ex_date": "2026-11-30"
+   },
+   "missing": [
+    "currency"
+   ],
+   "field_comparison": [
+    {
+     "field": "announcement_date",
+     "gt": "2026-11-09",
+     "agent": "2026-11-09",
+     "ok": true
+    },
+    {
+     "field": "amount_per_share",
+     "gt": 0.175,
+     "agent": 0.175,
+     "ok": true
+    },
+    {
+     "field": "record_date",
+     "gt": "2026-11-30",
+     "agent": "2026-11-30",
+     "ok": true
+    },
+    {
+     "field": "payment_date",
+     "gt": "2026-12-15",
+     "agent": "2026-12-15",
+     "ok": true
+    },
+    {
+     "field": "ex_date",
+     "gt": "2026-11-30",
+     "agent": "2026-11-30",
+     "ok": true
+    }
+   ],
+   "evidence": [
+    {
+     "field": "all",
+     "field_label": "issuer/SEC evidence",
+     "value": "",
+     "quote": "25 million ounces 1 of gold, and 190,000–220,000 tonnes 1 of copper. – Returned $1.04 billion to shareholders through $761 million of share repurchases and a quarterly dividend of $0.175 per share, driving a 23% year-over-year increase in total shareholder returns. The Company also strengthened its balance sheet, ending the quarter with net cash 5 of $0.9 billion, up from $0.3 billion in Q3 2025. All amounts expressed in U.S. dollars TORONTO, November 9, 2026 – Barrick Mining Corporation (NYSE:B",
+     "url": "https://www.sec.gov/Archives/edgar/data/756894/000119312526453391/d141003dex991.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "T1_sec",
+     "form": "6-K",
+     "filed": "2026-11-09"
+    },
+    {
+     "field": "all",
+     "field_label": "TMX quote cross-check",
+     "value": "amount=0.175 ex=2026-11-30 pay=2026-12-15",
+     "quote": "",
+     "url": "https://money.tmx.com/graphql",
+     "host": "money.tmx.com",
+     "channel": "SEC/T1",
+     "extractor": "tmx_quote",
+     "form": "",
+     "filed": ""
+    }
+   ],
+   "note_default": "Canada expanded 18 (rules-only; T1 SEC 6-K/8-K + T2 TMX cross-check; runner scores announcement/amount/ex/record/pay; currency shown from GT/evidence); see reports/canada-expanded-runner-2026-12-16.md",
+   "metrics": {
+    "duration_s": 3.2,
+    "requests": 9,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tokens_total": 0,
+    "cost_usd": 0,
+    "model_used": "rules-only"
+   },
+   "model": "rules-only",
+   "models": [],
+   "escalation_reason": []
+  },
+  {
+   "id": "caexp:AEM",
+   "suite": "canada_expanded",
+   "ticker": "AEM",
+   "region": "CA",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-10-28",
+   "ex_date": "2026-12-01",
+   "record_date": "2026-12-01",
+   "event_date": "2026-12-01",
+   "event_date_label": "Record date",
+   "payment_date": "2026-12-15",
+   "amount": 0.45,
+   "currency": "USD",
+   "ex_date_basis": "explicit",
+   "currency_basis": "explicit",
+   "status": "verified",
+   "confidence": 3,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 0,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-10-28",
+    "amount_per_share": 0.45,
+    "record_date": "2026-12-01",
+    "payment_date": "2026-12-15",
+    "ex_date": "2026-12-01"
+   },
+   "agent": {
+    "announcement_date": "2026-10-28",
+    "amount_per_share": 0.45,
+    "record_date": "2026-12-01",
+    "payment_date": "2026-12-15",
+    "ex_date": "2026-12-01"
+   },
+   "missing": [
+    "currency"
+   ],
+   "field_comparison": [
+    {
+     "field": "announcement_date",
+     "gt": "2026-10-28",
+     "agent": "2026-10-28",
+     "ok": true
+    },
+    {
+     "field": "amount_per_share",
+     "gt": 0.45,
+     "agent": 0.45,
+     "ok": true
+    },
+    {
+     "field": "record_date",
+     "gt": "2026-12-01",
+     "agent": "2026-12-01",
+     "ok": true
+    },
+    {
+     "field": "payment_date",
+     "gt": "2026-12-15",
+     "agent": "2026-12-15",
+     "ok": true
+    },
+    {
+     "field": "ex_date",
+     "gt": "2026-12-01",
+     "agent": "2026-12-01",
+     "ok": true
+    }
+   ],
+   "evidence": [
+    {
+     "field": "all",
+     "field_label": "issuer/SEC evidence",
+     "value": "",
+     "quote": "quarterly shareholder returns – The Company returned a total of $478 million to shareholders during the third quarter of 2026, including the declaration of a quarterly dividend of $0.45 per share and the repurchase of 1,297,940 common shares under the Company’s normal course issuer bid (“NCIB”). Share repurchases were completed at an average price of $192.60 per share for an aggregate cost of approximately $250 million. At current spot gold prices and subject to operational needs, the Company an",
+     "url": "https://www.sec.gov/Archives/edgar/data/2809/000110465926121185/tm2628539d1_ex99-1.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "T1_sec",
+     "form": "6-K",
+     "filed": "2026-11-02"
+    },
+    {
+     "field": "all",
+     "field_label": "TMX quote cross-check",
+     "value": "amount=0.45 ex=2026-12-01 pay=2026-12-15",
+     "quote": "",
+     "url": "https://money.tmx.com/graphql",
+     "host": "money.tmx.com",
+     "channel": "SEC/T1",
+     "extractor": "tmx_quote",
+     "form": "",
+     "filed": ""
+    }
+   ],
+   "note_default": "Canada expanded 18 (rules-only; T1 SEC 6-K/8-K + T2 TMX cross-check; runner scores announcement/amount/ex/record/pay; currency shown from GT/evidence); see reports/canada-expanded-runner-2026-12-16.md",
+   "metrics": {
+    "duration_s": 2.9,
+    "requests": 1,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tokens_total": 0,
+    "cost_usd": 0,
+    "model_used": "rules-only"
+   },
+   "model": "rules-only",
+   "models": [],
+   "escalation_reason": []
+  },
+  {
+   "id": "caexp:BAM",
+   "suite": "canada_expanded",
+   "ticker": "BAM",
+   "region": "CA",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-11-06",
+   "ex_date": "2026-11-30",
+   "record_date": "2026-11-30",
+   "event_date": "2026-11-30",
+   "event_date_label": "Record date",
+   "payment_date": "2026-12-31",
+   "amount": 0.5025,
+   "currency": "USD",
+   "ex_date_basis": "explicit",
+   "currency_basis": "explicit",
+   "status": "verified",
+   "confidence": 3,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 0,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-11-06",
+    "amount_per_share": 0.5025,
+    "record_date": "2026-11-30",
+    "payment_date": "2026-12-31",
+    "ex_date": "2026-11-30"
+   },
+   "agent": {
+    "announcement_date": "2026-11-06",
+    "amount_per_share": 0.5025,
+    "record_date": "2026-11-30",
+    "payment_date": "2026-12-31",
+    "ex_date": "2026-11-30"
+   },
+   "missing": [
+    "currency"
+   ],
+   "field_comparison": [
+    {
+     "field": "announcement_date",
+     "gt": "2026-11-06",
+     "agent": "2026-11-06",
+     "ok": true
+    },
+    {
+     "field": "amount_per_share",
+     "gt": 0.5025,
+     "agent": 0.5025,
+     "ok": true
+    },
+    {
+     "field": "record_date",
+     "gt": "2026-11-30",
+     "agent": "2026-11-30",
+     "ok": true
+    },
+    {
+     "field": "payment_date",
+     "gt": "2026-12-31",
+     "agent": "2026-12-31",
+     "ok": true
+    },
+    {
+     "field": "ex_date",
+     "gt": "2026-11-30",
+     "agent": "2026-11-30",
+     "ok": true
+    }
+   ],
+   "evidence": [
+    {
+     "field": "all",
+     "field_label": "issuer/SEC evidence",
+     "value": "",
+     "quote": "ash, short term financial assets, and undrawn capacity on our revolving credit facility. Common Dividend Declaration The board of directors of BAM declared a quarterly dividend of $0.5025 per share, payable on December 31, 2026, to shareholders of record as of the close of business on November 30, 2026. End Notes The results in all periods reflect the new presentation for our partner managers that we previously announced. This new presentation shows our proportionate share of their fee revenues ",
+     "url": "https://www.sec.gov/Archives/edgar/data/1937926/000117184326007210/exh_991.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "T1_sec",
+     "form": "8-K",
+     "filed": "2026-11-06"
+    },
+    {
+     "field": "all",
+     "field_label": "TMX quote cross-check",
+     "value": "amount=0.5025 ex=2026-11-30 pay=2026-12-31",
+     "quote": "",
+     "url": "https://money.tmx.com/graphql",
+     "host": "money.tmx.com",
+     "channel": "SEC/T1",
+     "extractor": "tmx_quote",
+     "form": "",
+     "filed": ""
+    }
+   ],
+   "note_default": "Canada expanded 18 (rules-only; T1 SEC 6-K/8-K + T2 TMX cross-check; runner scores announcement/amount/ex/record/pay; currency shown from GT/evidence); see reports/canada-expanded-runner-2026-12-16.md",
+   "metrics": {
+    "duration_s": 2.4,
+    "requests": 11,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tokens_total": 0,
+    "cost_usd": 0,
+    "model_used": "rules-only"
+   },
+   "model": "rules-only",
+   "models": [],
+   "escalation_reason": []
+  },
+  {
+   "id": "caexp:BEPC",
+   "suite": "canada_expanded",
+   "ticker": "BEPC",
+   "region": "CA",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-11-27",
+   "ex_date": "2026-12-08",
+   "record_date": "2026-12-08",
+   "event_date": "2026-12-08",
+   "event_date_label": "Record date",
+   "payment_date": "2026-12-21",
+   "amount": 0.392,
+   "currency": "USD",
+   "ex_date_basis": "explicit",
+   "currency_basis": "explicit",
+   "status": "verified",
+   "confidence": 3,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 0,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-11-27",
+    "amount_per_share": 0.392,
+    "record_date": "2026-12-08",
+    "payment_date": "2026-12-21",
+    "ex_date": "2026-12-08"
+   },
+   "agent": {
+    "announcement_date": "2026-11-27",
+    "amount_per_share": 0.392,
+    "record_date": "2026-12-08",
+    "payment_date": "2026-12-21",
+    "ex_date": "2026-12-08"
+   },
+   "missing": [
+    "currency"
+   ],
+   "field_comparison": [
+    {
+     "field": "announcement_date",
+     "gt": "2026-11-27",
+     "agent": "2026-11-27",
+     "ok": true
+    },
+    {
+     "field": "amount_per_share",
+     "gt": 0.392,
+     "agent": 0.392,
+     "ok": true
+    },
+    {
+     "field": "record_date",
+     "gt": "2026-12-08",
+     "agent": "2026-12-08",
+     "ok": true
+    },
+    {
+     "field": "payment_date",
+     "gt": "2026-12-21",
+     "agent": "2026-12-21",
+     "ok": true
+    },
+    {
+     "field": "ex_date",
+     "gt": "2026-12-08",
+     "agent": "2026-12-08",
+     "ok": true
+    }
+   ],
+   "evidence": [
+    {
+     "field": "all",
+     "field_label": "issuer/SEC evidence",
+     "value": "",
+     "quote": "f record as at the close of business on December 8, 2026. In conjunction with BEP’s distribution declaration, the Board of Directors of BEPC has declared an equivalent dividend of $0.392 per BEPC share, also payable on December 21, 2026 to shareholders of record as at the close of business on December 8, 2026. It is expected that the Simplification will be completed in December 2026, following the payment of distributions and dividends on December 21, 2026. As a result of the expected timing of ",
+     "url": "https://www.sec.gov/Archives/edgar/data/1791863/000117184326007742/exh_991.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "T1_sec",
+     "form": "6-K",
+     "filed": "2026-11-27"
+    },
+    {
+     "field": "all",
+     "field_label": "TMX quote cross-check",
+     "value": "amount=0.392 ex=2026-12-08 pay=2026-12-21",
+     "quote": "",
+     "url": "https://money.tmx.com/graphql",
+     "host": "money.tmx.com",
+     "channel": "SEC/T1",
+     "extractor": "tmx_quote",
+     "form": "",
+     "filed": ""
+    }
+   ],
+   "note_default": "Canada expanded 18 (rules-only; T1 SEC 6-K/8-K + T2 TMX cross-check; runner scores announcement/amount/ex/record/pay; currency shown from GT/evidence); see reports/canada-expanded-runner-2026-12-16.md",
+   "metrics": {
+    "duration_s": 2.4,
+    "requests": 6,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tokens_total": 0,
+    "cost_usd": 0,
+    "model_used": "rules-only"
+   },
+   "model": "rules-only",
+   "models": [],
+   "escalation_reason": []
+  },
+  {
+   "id": "caexp:BN",
+   "suite": "canada_expanded",
+   "ticker": "BN",
+   "region": "CA",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-11-12",
+   "ex_date": "2026-12-16",
+   "record_date": "2026-12-16",
+   "event_date": "2026-12-16",
+   "event_date_label": "Record date",
+   "payment_date": "2026-12-31",
+   "amount": 0.07,
+   "currency": "USD",
+   "ex_date_basis": "explicit",
+   "currency_basis": "explicit",
+   "status": "verified",
+   "confidence": 3,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 0,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-11-12",
+    "amount_per_share": 0.07,
+    "record_date": "2026-12-16",
+    "payment_date": "2026-12-31",
+    "ex_date": "2026-12-16"
+   },
+   "agent": {
+    "announcement_date": "2026-11-12",
+    "amount_per_share": 0.07,
+    "record_date": "2026-12-16",
+    "payment_date": "2026-12-31",
+    "ex_date": "2026-12-16"
+   },
+   "missing": [
+    "currency"
+   ],
+   "field_comparison": [
+    {
+     "field": "announcement_date",
+     "gt": "2026-11-12",
+     "agent": "2026-11-12",
+     "ok": true
+    },
+    {
+     "field": "amount_per_share",
+     "gt": 0.07,
+     "agent": 0.07,
+     "ok": true
+    },
+    {
+     "field": "record_date",
+     "gt": "2026-12-16",
+     "agent": "2026-12-16",
+     "ok": true
+    },
+    {
+     "field": "payment_date",
+     "gt": "2026-12-31",
+     "agent": "2026-12-31",
+     "ok": true
+    },
+    {
+     "field": "ex_date",
+     "gt": "2026-12-16",
+     "agent": "2026-12-16",
+     "ok": true
+    }
+   ],
+   "evidence": [
+    {
+     "field": "all",
+     "field_label": "issuer/SEC evidence",
+     "value": "",
+     "quote": "Nov 12, 2026 Oct - Dec 2026 Dec 16, 2026 Dec 31, 2026 $0.07 USD",
+     "url": "https://bn.brookfield.com/share-information/bn/distributions",
+     "host": "bn.brookfield.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "T3_issuer_lead",
+     "form": "IR-PAGE",
+     "filed": "2026-11-12"
+    },
+    {
+     "field": "all",
+     "field_label": "TMX quote cross-check",
+     "value": "amount=0.07 ex=2026-12-16 pay=2026-12-31",
+     "quote": "",
+     "url": "https://money.tmx.com/graphql",
+     "host": "money.tmx.com",
+     "channel": "SEC/T1",
+     "extractor": "tmx_quote",
+     "form": "",
+     "filed": ""
+    }
+   ],
+   "note_default": "Canada expanded 18 (rules-only; T1 SEC 6-K/8-K + T2 TMX cross-check; runner scores announcement/amount/ex/record/pay; currency shown from GT/evidence); see reports/canada-expanded-runner-2026-12-16.md",
+   "metrics": {
+    "duration_s": 2.2,
+    "requests": 13,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tokens_total": 0,
+    "cost_usd": 0,
+    "model_used": "rules-only"
+   },
+   "model": "rules-only",
+   "models": [],
+   "escalation_reason": []
+  },
+  {
+   "id": "caexp:CCO",
+   "suite": "canada_expanded",
+   "ticker": "CCO",
+   "region": "CA",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-10-30",
+   "ex_date": "2026-11-30",
+   "record_date": "2026-11-30",
+   "event_date": "2026-11-30",
+   "event_date_label": "Record date",
+   "payment_date": "2026-12-15",
+   "amount": 0.24,
+   "currency": "CAD",
+   "ex_date_basis": "explicit",
+   "currency_basis": "explicit",
+   "status": "verified",
+   "confidence": 3,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 0,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-10-30",
+    "amount_per_share": 0.24,
+    "record_date": "2026-11-30",
+    "payment_date": "2026-12-15",
+    "ex_date": "2026-11-30"
+   },
+   "agent": {
+    "announcement_date": "2026-10-30",
+    "amount_per_share": 0.24,
+    "record_date": "2026-11-30",
+    "payment_date": "2026-12-15",
+    "ex_date": "2026-11-30"
+   },
+   "missing": [
+    "currency"
+   ],
+   "field_comparison": [
+    {
+     "field": "announcement_date",
+     "gt": "2026-10-30",
+     "agent": "2026-10-30",
+     "ok": true
+    },
+    {
+     "field": "amount_per_share",
+     "gt": 0.24,
+     "agent": 0.24,
+     "ok": true
+    },
+    {
+     "field": "record_date",
+     "gt": "2026-11-30",
+     "agent": "2026-11-30",
+     "ok": true
+    },
+    {
+     "field": "payment_date",
+     "gt": "2026-12-15",
+     "agent": "2026-12-15",
+     "ok": true
+    },
+    {
+     "field": "ex_date",
+     "gt": "2026-11-30",
+     "agent": "2026-11-30",
+     "ok": true
+    }
+   ],
+   "evidence": [
+    {
+     "field": "all",
+     "field_label": "issuer/SEC evidence",
+     "value": "",
+     "quote": "n cash and cash equivalents, $1.0 billion in total debt and a $1.0 billion undrawn revolving credit facility. • Dividend: Our board of directors declared a 2026 annual dividend of $0.24 per common share, payable on December 15, 2026, to shareholders of record on November 30, 2026. The decision to declare an annual dividend is reviewed regularly by our board in the context of our cash flow, financial position, strategy and other relevant factors, including appropriate alignment with the cyclical ",
+     "url": "https://www.sec.gov/Archives/edgar/data/1009001/000119312526439858/d106072dex991.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "T1_sec",
+     "form": "6-K",
+     "filed": "2026-10-30"
+    },
+    {
+     "field": "all",
+     "field_label": "TMX quote cross-check",
+     "value": "amount=0.24 ex=2026-11-30 pay=2026-12-15",
+     "quote": "",
+     "url": "https://money.tmx.com/graphql",
+     "host": "money.tmx.com",
+     "channel": "SEC/T1",
+     "extractor": "tmx_quote",
+     "form": "",
+     "filed": ""
+    }
+   ],
+   "note_default": "Canada expanded 18 (rules-only; T1 SEC 6-K/8-K + T2 TMX cross-check; runner scores announcement/amount/ex/record/pay; currency shown from GT/evidence); see reports/canada-expanded-runner-2026-12-16.md",
+   "metrics": {
+    "duration_s": 2.7,
+    "requests": 10,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tokens_total": 0,
+    "cost_usd": 0,
+    "model_used": "rules-only"
+   },
+   "model": "rules-only",
+   "models": [],
+   "escalation_reason": []
+  },
+  {
+   "id": "caexp:GIB.A",
+   "suite": "canada_expanded",
+   "ticker": "GIB.A",
+   "region": "CA",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-11-11",
+   "ex_date": "2026-11-27",
+   "record_date": "2026-11-27",
+   "event_date": "2026-11-27",
+   "event_date_label": "Record date",
+   "payment_date": "2026-12-18",
+   "amount": 0.185,
+   "currency": "CAD",
+   "ex_date_basis": "explicit",
+   "currency_basis": "explicit",
+   "status": "verified",
+   "confidence": 3,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 0,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-11-11",
+    "amount_per_share": 0.185,
+    "record_date": "2026-11-27",
+    "payment_date": "2026-12-18",
+    "ex_date": "2026-11-27"
+   },
+   "agent": {
+    "announcement_date": "2026-11-11",
+    "amount_per_share": 0.185,
+    "record_date": "2026-11-27",
+    "payment_date": "2026-12-18",
+    "ex_date": "2026-11-27"
+   },
+   "missing": [
+    "currency"
+   ],
+   "field_comparison": [
+    {
+     "field": "announcement_date",
+     "gt": "2026-11-11",
+     "agent": "2026-11-11",
+     "ok": true
+    },
+    {
+     "field": "amount_per_share",
+     "gt": 0.185,
+     "agent": 0.185,
+     "ok": true
+    },
+    {
+     "field": "record_date",
+     "gt": "2026-11-27",
+     "agent": "2026-11-27",
+     "ok": true
+    },
+    {
+     "field": "payment_date",
+     "gt": "2026-12-18",
+     "agent": "2026-12-18",
+     "ok": true
+    },
+    {
+     "field": "ex_date",
+     "gt": "2026-11-27",
+     "agent": "2026-11-27",
+     "ok": true
+    }
+   ],
+   "evidence": [
+    {
+     "field": "all",
+     "field_label": "issuer/SEC evidence",
+     "value": "",
+     "quote": "eptember 30, 2025). On November 10, 2026, the Company’s Board of Directors approved a quarterly cash dividend for holders of Class A shares and Class B shares (multiple voting) of $0.185 per share. This dividend is payable on December 18, 2026 to shareholders of record as of the close of business on November 27, 2026. Future dividends and the amounts will be at the discretion of the Board of Directors after taking into account the Company’s cash flows, earnings, financial position, market condit",
+     "url": "https://www.sec.gov/Archives/edgar/data/1061574/000106157426000020/cgi-fy26_q4xmda.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "T1_sec",
+     "form": "6-K",
+     "filed": "2026-11-12"
+    },
+    {
+     "field": "all",
+     "field_label": "TMX quote cross-check",
+     "value": "amount=0.185 ex=2026-11-27 pay=2026-12-18",
+     "quote": "",
+     "url": "https://money.tmx.com/graphql",
+     "host": "money.tmx.com",
+     "channel": "SEC/T1",
+     "extractor": "tmx_quote",
+     "form": "",
+     "filed": ""
+    }
+   ],
+   "note_default": "Canada expanded 18 (rules-only; T1 SEC 6-K/8-K + T2 TMX cross-check; runner scores announcement/amount/ex/record/pay; currency shown from GT/evidence); see reports/canada-expanded-runner-2026-12-16.md",
+   "metrics": {
+    "duration_s": 2.7,
+    "requests": 2,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tokens_total": 0,
+    "cost_usd": 0,
+    "model_used": "rules-only"
+   },
+   "model": "rules-only",
+   "models": [],
+   "escalation_reason": []
+  },
+  {
+   "id": "caexp:GWO",
+   "suite": "canada_expanded",
+   "ticker": "GWO",
+   "region": "CA",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-11-04",
+   "ex_date": "2026-12-03",
+   "record_date": "2026-12-03",
+   "event_date": "2026-12-03",
+   "event_date_label": "Record date",
+   "payment_date": "2026-12-31",
+   "amount": 0.67,
+   "currency": "CAD",
+   "ex_date_basis": "explicit",
+   "currency_basis": "explicit",
+   "status": "verified",
+   "confidence": 3,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 0,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-11-04",
+    "amount_per_share": 0.67,
+    "record_date": "2026-12-03",
+    "payment_date": "2026-12-31",
+    "ex_date": "2026-12-03"
+   },
+   "agent": {
+    "announcement_date": "2026-11-04",
+    "amount_per_share": 0.67,
+    "record_date": "2026-12-03",
+    "payment_date": "2026-12-31",
+    "ex_date": "2026-12-03"
+   },
+   "missing": [
+    "currency"
+   ],
+   "field_comparison": [
+    {
+     "field": "announcement_date",
+     "gt": "2026-11-04",
+     "agent": "2026-11-04",
+     "ok": true
+    },
+    {
+     "field": "amount_per_share",
+     "gt": 0.67,
+     "agent": 0.67,
+     "ok": true
+    },
+    {
+     "field": "record_date",
+     "gt": "2026-12-03",
+     "agent": "2026-12-03",
+     "ok": true
+    },
+    {
+     "field": "payment_date",
+     "gt": "2026-12-31",
+     "agent": "2026-12-31",
+     "ok": true
+    },
+    {
+     "field": "ex_date",
+     "gt": "2026-12-03",
+     "agent": "2026-12-03",
+     "ok": true
+    }
+   ],
+   "evidence": [
+    {
+     "field": "all",
+     "field_label": "issuer/SEC evidence",
+     "value": "",
+     "quote": "2026 Declared date Record date Payment date Quarterly dividend ($) Nov 4 Dec 3 Dec 31 0.6700",
+     "url": "https://www.greatwestlifeco.com/investor-relations/share-information/common-share-information.html",
+     "host": "www.greatwestlifeco.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "T3_issuer_lead",
+     "form": "IR-PAGE",
+     "filed": "2026-11-04"
+    },
+    {
+     "field": "all",
+     "field_label": "TMX quote cross-check",
+     "value": "amount=0.67 ex=2026-12-03 pay=2026-12-31",
+     "quote": "",
+     "url": "https://money.tmx.com/graphql",
+     "host": "money.tmx.com",
+     "channel": "SEC/T1",
+     "extractor": "tmx_quote",
+     "form": "",
+     "filed": ""
+    }
+   ],
+   "note_default": "Canada expanded 18 (rules-only; T1 SEC 6-K/8-K + T2 TMX cross-check; runner scores announcement/amount/ex/record/pay; currency shown from GT/evidence); see reports/canada-expanded-runner-2026-12-16.md",
+   "metrics": {
+    "duration_s": 11.8,
+    "requests": 0,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tokens_total": 0,
+    "cost_usd": 0,
+    "model_used": "rules-only"
+   },
+   "model": "rules-only",
+   "models": [],
+   "escalation_reason": []
+  },
+  {
+   "id": "caexp:IMO",
+   "suite": "canada_expanded",
+   "ticker": "IMO",
+   "region": "CA",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-10-30",
+   "ex_date": "2026-12-03",
+   "record_date": "2026-12-03",
+   "event_date": "2026-12-03",
+   "event_date_label": "Record date",
+   "payment_date": "2027-01-01",
+   "amount": 0.87,
+   "currency": "CAD",
+   "ex_date_basis": "explicit",
+   "currency_basis": "explicit",
+   "status": "verified",
+   "confidence": 3,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 0,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-10-30",
+    "amount_per_share": 0.87,
+    "record_date": "2026-12-03",
+    "payment_date": "2027-01-01",
+    "ex_date": "2026-12-03"
+   },
+   "agent": {
+    "announcement_date": "2026-10-30",
+    "amount_per_share": 0.87,
+    "record_date": "2026-12-03",
+    "payment_date": "2027-01-01",
+    "ex_date": "2026-12-03"
+   },
+   "missing": [
+    "currency"
+   ],
+   "field_comparison": [
+    {
+     "field": "announcement_date",
+     "gt": "2026-10-30",
+     "agent": "2026-10-30",
+     "ok": true
+    },
+    {
+     "field": "amount_per_share",
+     "gt": 0.87,
+     "agent": 0.87,
+     "ok": true
+    },
+    {
+     "field": "record_date",
+     "gt": "2026-12-03",
+     "agent": "2026-12-03",
+     "ok": true
+    },
+    {
+     "field": "payment_date",
+     "gt": "2027-01-01",
+     "agent": "2027-01-01",
+     "ok": true
+    },
+    {
+     "field": "ex_date",
+     "gt": "2026-12-03",
+     "agent": "2026-12-03",
+     "ok": true
+    }
+   ],
+   "evidence": [
+    {
+     "field": "all",
+     "field_label": "issuer/SEC evidence",
+     "value": "",
+     "quote": "ion FD Disclosure On October 30, 2026, Imperial Oil Limited (the “company”) by means of a press release announced that the board of directors declared a quarterly cash dividend of 87 cents per share on the outstanding common shares of the company for the fourth quarter of 2026. The dividend is payable on January 1, 2027, to shareholders of record at the close of business on December 3, 2026. A copy of the press release is attached as Exhibit 99.1 to this report. Item 9.01 Financial Statements an",
+     "url": "https://www.sec.gov/Archives/edgar/data/49938/000004993826000048/imo-20261030.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "T1_sec",
+     "form": "8-K",
+     "filed": "2026-10-30"
+    },
+    {
+     "field": "all",
+     "field_label": "TMX quote cross-check",
+     "value": "amount=0.87 ex=2026-12-03 pay=2027-01-01",
+     "quote": "",
+     "url": "https://money.tmx.com/graphql",
+     "host": "money.tmx.com",
+     "channel": "SEC/T1",
+     "extractor": "tmx_quote",
+     "form": "",
+     "filed": ""
+    }
+   ],
+   "note_default": "Canada expanded 18 (rules-only; T1 SEC 6-K/8-K + T2 TMX cross-check; runner scores announcement/amount/ex/record/pay; currency shown from GT/evidence); see reports/canada-expanded-runner-2026-12-16.md",
+   "metrics": {
+    "duration_s": 2.8,
+    "requests": 10,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tokens_total": 0,
+    "cost_usd": 0,
+    "model_used": "rules-only"
+   },
+   "model": "rules-only",
+   "models": [],
+   "escalation_reason": []
+  },
+  {
+   "id": "caexp:NTR",
+   "suite": "canada_expanded",
+   "ticker": "NTR",
+   "region": "CA",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-11-04",
+   "ex_date": "2026-12-31",
+   "record_date": "2026-12-31",
+   "event_date": "2026-12-31",
+   "event_date_label": "Record date",
+   "payment_date": "2027-01-15",
+   "amount": 0.55,
+   "currency": "USD",
+   "ex_date_basis": "explicit",
+   "currency_basis": "explicit",
+   "status": "verified",
+   "confidence": 3,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 0,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-11-04",
+    "amount_per_share": 0.55,
+    "record_date": "2026-12-31",
+    "payment_date": "2027-01-15",
+    "ex_date": "2026-12-31"
+   },
+   "agent": {
+    "announcement_date": "2026-11-04",
+    "amount_per_share": 0.55,
+    "record_date": "2026-12-31",
+    "payment_date": "2027-01-15",
+    "ex_date": "2026-12-31"
+   },
+   "missing": [
+    "currency"
+   ],
+   "field_comparison": [
+    {
+     "field": "announcement_date",
+     "gt": "2026-11-04",
+     "agent": "2026-11-04",
+     "ok": true
+    },
+    {
+     "field": "amount_per_share",
+     "gt": 0.55,
+     "agent": 0.55,
+     "ok": true
+    },
+    {
+     "field": "record_date",
+     "gt": "2026-12-31",
+     "agent": "2026-12-31",
+     "ok": true
+    },
+    {
+     "field": "payment_date",
+     "gt": "2027-01-15",
+     "agent": "2027-01-15",
+     "ok": true
+    },
+    {
+     "field": "ex_date",
+     "gt": "2026-12-31",
+     "agent": "2026-12-31",
+     "ok": true
+    }
+   ],
+   "evidence": [
+    {
+     "field": "all",
+     "field_label": "issuer/SEC evidence",
+     "value": "",
+     "quote": " EX-99.1 2 d184413dex991.htm EX-99.1 EX-99.1 Exhibit 99.1 NYSE, TSX: NTR News Release November 4, 2026 Nutrien Declares Quarterly Dividend of US$0.55 per Share SASKATOON, Saskatchewan - Nutrien Ltd. (TSX and NYSE: NTR) announced today that its Board of Directors has declared a quarterly dividend of US$0.55 per share payable on January 15, 2027, to shareholders of record on December 31, 2026. Registered shareholders who are residents of Canada as reflected in Nutrien’s shareholders register, as w",
+     "url": "https://www.sec.gov/Archives/edgar/data/1725964/000119312526447603/d184413dex991.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "T1_sec",
+     "form": "6-K",
+     "filed": "2026-11-04"
+    },
+    {
+     "field": "all",
+     "field_label": "TMX quote cross-check",
+     "value": "amount=0.55 ex=2026-12-31 pay=2027-01-15",
+     "quote": "",
+     "url": "https://money.tmx.com/graphql",
+     "host": "money.tmx.com",
+     "channel": "SEC/T1",
+     "extractor": "tmx_quote",
+     "form": "",
+     "filed": ""
+    }
+   ],
+   "note_default": "Canada expanded 18 (rules-only; T1 SEC 6-K/8-K + T2 TMX cross-check; runner scores announcement/amount/ex/record/pay; currency shown from GT/evidence); see reports/canada-expanded-runner-2026-12-16.md",
+   "metrics": {
+    "duration_s": 2.5,
+    "requests": 3,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tokens_total": 0,
+    "cost_usd": 0,
+    "model_used": "rules-only"
+   },
+   "model": "rules-only",
+   "models": [],
+   "escalation_reason": []
+  },
+  {
+   "id": "caexp:OTEX",
+   "suite": "canada_expanded",
+   "ticker": "OTEX",
+   "region": "CA",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-11-05",
+   "ex_date": "2026-12-04",
+   "record_date": "2026-12-04",
+   "event_date": "2026-12-04",
+   "event_date_label": "Record date",
+   "payment_date": "2026-12-18",
+   "amount": 0.28,
+   "currency": "USD",
+   "ex_date_basis": "explicit",
+   "currency_basis": "explicit",
+   "status": "verified",
+   "confidence": 3,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 0,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-11-05",
+    "amount_per_share": 0.28,
+    "record_date": "2026-12-04",
+    "payment_date": "2026-12-18",
+    "ex_date": "2026-12-04"
+   },
+   "agent": {
+    "announcement_date": "2026-11-05",
+    "amount_per_share": 0.28,
+    "record_date": "2026-12-04",
+    "payment_date": "2026-12-18",
+    "ex_date": "2026-12-04"
+   },
+   "missing": [
+    "currency"
+   ],
+   "field_comparison": [
+    {
+     "field": "announcement_date",
+     "gt": "2026-11-05",
+     "agent": "2026-11-05",
+     "ok": true
+    },
+    {
+     "field": "amount_per_share",
+     "gt": 0.28,
+     "agent": 0.28,
+     "ok": true
+    },
+    {
+     "field": "record_date",
+     "gt": "2026-12-04",
+     "agent": "2026-12-04",
+     "ok": true
+    },
+    {
+     "field": "payment_date",
+     "gt": "2026-12-18",
+     "agent": "2026-12-18",
+     "ok": true
+    },
+    {
+     "field": "ex_date",
+     "gt": "2026-12-04",
+     "agent": "2026-12-04",
+     "ok": true
+    }
+   ],
+   "evidence": [
+    {
+     "field": "all",
+     "field_label": "issuer/SEC evidence",
+     "value": "",
+     "quote": "criptions revenues and Client support revenues. Dividend As part of the quarterly, non-cumulative cash dividend program, the Board declared on November 3, 2026, a cash dividend of $0.280 per common share. The record date for this dividend is December 4, 2026 and the payment date is December 18, 2026. OpenText believes strongly in returning value to its shareholders. Any future declarations of dividends and the establishment of future record and payment dates are all subject to the final determin",
+     "url": "https://www.sec.gov/Archives/edgar/data/1002638/000100263826000097/q1-27pressreleaseexhibit991.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "T1_sec",
+     "form": "8-K",
+     "filed": "2026-11-05"
+    },
+    {
+     "field": "all",
+     "field_label": "TMX quote cross-check",
+     "value": "amount=0.28 ex=2026-12-04 pay=2026-12-18",
+     "quote": "",
+     "url": "https://money.tmx.com/graphql",
+     "host": "money.tmx.com",
+     "channel": "SEC/T1",
+     "extractor": "tmx_quote",
+     "form": "",
+     "filed": ""
+    }
+   ],
+   "note_default": "Canada expanded 18 (rules-only; T1 SEC 6-K/8-K + T2 TMX cross-check; runner scores announcement/amount/ex/record/pay; currency shown from GT/evidence); see reports/canada-expanded-runner-2026-12-16.md",
+   "metrics": {
+    "duration_s": 2.9,
+    "requests": 11,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tokens_total": 0,
+    "cost_usd": 0,
+    "model_used": "rules-only"
+   },
+   "model": "rules-only",
+   "models": [],
+   "escalation_reason": []
+  },
+  {
+   "id": "caexp:QSR",
+   "suite": "canada_expanded",
+   "ticker": "QSR",
+   "region": "CA",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-10-29",
+   "ex_date": "2026-12-22",
+   "record_date": "2026-12-22",
+   "event_date": "2026-12-22",
+   "event_date_label": "Record date",
+   "payment_date": "2027-01-05",
+   "amount": 0.65,
+   "currency": "USD",
+   "ex_date_basis": "explicit",
+   "currency_basis": "explicit",
+   "status": "verified",
+   "confidence": 3,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 0,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-10-29",
+    "amount_per_share": 0.65,
+    "record_date": "2026-12-22",
+    "payment_date": "2027-01-05",
+    "ex_date": "2026-12-22"
+   },
+   "agent": {
+    "announcement_date": "2026-10-29",
+    "amount_per_share": 0.65,
+    "record_date": "2026-12-22",
+    "payment_date": "2027-01-05",
+    "ex_date": "2026-12-22"
+   },
+   "missing": [
+    "currency"
+   ],
+   "field_comparison": [
+    {
+     "field": "announcement_date",
+     "gt": "2026-10-29",
+     "agent": "2026-10-29",
+     "ok": true
+    },
+    {
+     "field": "amount_per_share",
+     "gt": 0.65,
+     "agent": 0.65,
+     "ok": true
+    },
+    {
+     "field": "record_date",
+     "gt": "2026-12-22",
+     "agent": "2026-12-22",
+     "ok": true
+    },
+    {
+     "field": "payment_date",
+     "gt": "2027-01-05",
+     "agent": "2027-01-05",
+     "ok": true
+    },
+    {
+     "field": "ex_date",
+     "gt": "2026-12-22",
+     "agent": "2026-12-22",
+     "ok": true
+    }
+   ],
+   "evidence": [
+    {
+     "field": "all",
+     "field_label": "issuer/SEC evidence",
+     "value": "",
+     "quote": "rt-up businesses. The increase in Segment G&A was primarily due to higher compensation-related expenses. 8 Cash and Liquidity The RBI Board of Directors has declared a dividend of $0.65 per common share and partnership exchangeable unit of RBI LP for the fourth quarter of 2026. The dividend will be payable on January 5, 2027 to shareholders and unitholders of record at the close of business on December 22, 2026. On August 6, 2025, our Board of Directors approved a share repurchase program author",
+     "url": "https://www.sec.gov/Archives/edgar/data/1618756/000161875626000051/qsr_2026930xpressrelease.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "T1_sec",
+     "form": "8-K",
+     "filed": "2026-10-29"
+    },
+    {
+     "field": "all",
+     "field_label": "TMX quote cross-check",
+     "value": "amount=0.65 ex=2026-12-22 pay=2027-01-05",
+     "quote": "",
+     "url": "https://money.tmx.com/graphql",
+     "host": "money.tmx.com",
+     "channel": "SEC/T1",
+     "extractor": "tmx_quote",
+     "form": "",
+     "filed": ""
+    }
+   ],
+   "note_default": "Canada expanded 18 (rules-only; T1 SEC 6-K/8-K + T2 TMX cross-check; runner scores announcement/amount/ex/record/pay; currency shown from GT/evidence); see reports/canada-expanded-runner-2026-12-16.md",
+   "metrics": {
+    "duration_s": 2.8,
+    "requests": 13,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tokens_total": 0,
+    "cost_usd": 0,
+    "model_used": "rules-only"
+   },
+   "model": "rules-only",
+   "models": [],
+   "escalation_reason": []
+  },
+  {
+   "id": "caexp:RCI.B",
+   "suite": "canada_expanded",
+   "ticker": "RCI.B",
+   "region": "CA",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-10-22",
+   "ex_date": "2026-12-08",
+   "record_date": "2026-12-08",
+   "event_date": "2026-12-08",
+   "event_date_label": "Record date",
+   "payment_date": "2027-01-05",
+   "amount": 0.5,
+   "currency": "CAD",
+   "ex_date_basis": "explicit",
+   "currency_basis": "explicit",
+   "status": "verified",
+   "confidence": 3,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 0,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-10-22",
+    "amount_per_share": 0.5,
+    "record_date": "2026-12-08",
+    "payment_date": "2027-01-05",
+    "ex_date": "2026-12-08"
+   },
+   "agent": {
+    "announcement_date": "2026-10-22",
+    "amount_per_share": 0.5,
+    "record_date": "2026-12-08",
+    "payment_date": "2027-01-05",
+    "ex_date": "2026-12-08"
+   },
+   "missing": [
+    "currency"
+   ],
+   "field_comparison": [
+    {
+     "field": "announcement_date",
+     "gt": "2026-10-22",
+     "agent": "2026-10-22",
+     "ok": true
+    },
+    {
+     "field": "amount_per_share",
+     "gt": 0.5,
+     "agent": 0.5,
+     "ok": true
+    },
+    {
+     "field": "record_date",
+     "gt": "2026-12-08",
+     "agent": "2026-12-08",
+     "ok": true
+    },
+    {
+     "field": "payment_date",
+     "gt": "2027-01-05",
+     "agent": "2027-01-05",
+     "ok": true
+    },
+    {
+     "field": "ex_date",
+     "gt": "2026-12-08",
+     "agent": "2026-12-08",
+     "ok": true
+    }
+   ],
+   "evidence": [
+    {
+     "field": "all",
+     "field_label": "issuer/SEC evidence",
+     "value": "",
+     "quote": "25 in trailing 12-month adjusted EBITDA). See \"Financial Condition\" for more information. We also returned $270 million in dividends to shareholders this quarter and we declared a $0.50 per share dividend on October 22, 2026. Summary of Consolidated Financial Results Three months ended September 30 Nine months ended September 30 (In millions of dollars, except margins and per share amounts) 2026 2025 % Chg 2026 2025 % Chg Revenue Wireless 2,688 2,661 1 7,819 7,745 1 Cable 1,987 1,981 — 5,919 5,8",
+     "url": "https://www.sec.gov/Archives/edgar/data/733099/000073309926000019/rci-09302026xexhibit991.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "T1_sec",
+     "form": "6-K",
+     "filed": "2026-10-23"
+    },
+    {
+     "field": "all",
+     "field_label": "TMX quote cross-check",
+     "value": "amount=0.5 ex=2026-12-08 pay=2027-01-05",
+     "quote": "",
+     "url": "https://money.tmx.com/graphql",
+     "host": "money.tmx.com",
+     "channel": "SEC/T1",
+     "extractor": "tmx_quote",
+     "form": "",
+     "filed": ""
+    }
+   ],
+   "note_default": "Canada expanded 18 (rules-only; T1 SEC 6-K/8-K + T2 TMX cross-check; runner scores announcement/amount/ex/record/pay; currency shown from GT/evidence); see reports/canada-expanded-runner-2026-12-16.md",
+   "metrics": {
+    "duration_s": 2.9,
+    "requests": 2,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tokens_total": 0,
+    "cost_usd": 0,
+    "model_used": "rules-only"
+   },
+   "model": "rules-only",
+   "models": [],
+   "escalation_reason": []
+  },
+  {
+   "id": "caexp:SLF",
+   "suite": "canada_expanded",
+   "ticker": "SLF",
+   "region": "CA",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-11-04",
+   "ex_date": "2026-11-25",
+   "record_date": "2026-11-25",
+   "event_date": "2026-11-25",
+   "event_date_label": "Record date",
+   "payment_date": "2026-12-31",
+   "amount": 1.0,
+   "currency": "CAD",
+   "ex_date_basis": "explicit",
+   "currency_basis": "explicit",
+   "status": "verified",
+   "confidence": 3,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 0,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-11-04",
+    "amount_per_share": 1.0,
+    "record_date": "2026-11-25",
+    "payment_date": "2026-12-31",
+    "ex_date": "2026-11-25"
+   },
+   "agent": {
+    "announcement_date": "2026-11-04",
+    "amount_per_share": 1.0,
+    "record_date": "2026-11-25",
+    "payment_date": "2026-12-31",
+    "ex_date": "2026-11-25"
+   },
+   "missing": [
+    "currency"
+   ],
+   "field_comparison": [
+    {
+     "field": "announcement_date",
+     "gt": "2026-11-04",
+     "agent": "2026-11-04",
+     "ok": true
+    },
+    {
+     "field": "amount_per_share",
+     "gt": 1.0,
+     "agent": 1.0,
+     "ok": true
+    },
+    {
+     "field": "record_date",
+     "gt": "2026-11-25",
+     "agent": "2026-11-25",
+     "ok": true
+    },
+    {
+     "field": "payment_date",
+     "gt": "2026-12-31",
+     "agent": "2026-12-31",
+     "ok": true
+    },
+    {
+     "field": "ex_date",
+     "gt": "2026-11-25",
+     "agent": "2026-11-25",
+     "ok": true
+    }
+   ],
+   "evidence": [
+    {
+     "field": "all",
+     "field_label": "issuer/SEC evidence",
+     "value": "",
+     "quote": "in Q4 2026 TORONTO, Nov. 4, 2026 /CNW/ -- The Board of Directors (the \"Board\") of Sun Life Financial Inc. (the \"Company\") (TSX: SLF) (NYSE: SLF) today announced that a dividend of $1.00 per share on the common shares of the Company has been declared, payable December 31, 2026 to shareholders of record at the close of business on November 25, 2026. This represents a 4 cent increase to the amount paid in the previous quarter. The Board also announced that the following dividends have been declared",
+     "url": "https://www.sec.gov/Archives/edgar/data/1097362/000127956926001042/ex991.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "T1_sec",
+     "form": "6-K",
+     "filed": "2026-11-05"
+    },
+    {
+     "field": "all",
+     "field_label": "TMX quote cross-check",
+     "value": "amount=1 ex=2026-11-25 pay=2026-12-31",
+     "quote": "",
+     "url": "https://money.tmx.com/graphql",
+     "host": "money.tmx.com",
+     "channel": "SEC/T1",
+     "extractor": "tmx_quote",
+     "form": "",
+     "filed": ""
+    }
+   ],
+   "note_default": "Canada expanded 18 (rules-only; T1 SEC 6-K/8-K + T2 TMX cross-check; runner scores announcement/amount/ex/record/pay; currency shown from GT/evidence); see reports/canada-expanded-runner-2026-12-16.md",
+   "metrics": {
+    "duration_s": 3.3,
+    "requests": 9,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tokens_total": 0,
+    "cost_usd": 0,
+    "model_used": "rules-only"
+   },
+   "model": "rules-only",
+   "models": [],
+   "escalation_reason": []
+  },
+  {
+   "id": "caexp:TFII",
+   "suite": "canada_expanded",
+   "ticker": "TFII",
+   "region": "CA",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-12-10",
+   "ex_date": "2026-12-31",
+   "record_date": "2026-12-31",
+   "event_date": "2026-12-31",
+   "event_date_label": "Record date",
+   "payment_date": "2027-01-15",
+   "amount": 0.5,
+   "currency": "USD",
+   "ex_date_basis": "explicit",
+   "currency_basis": "explicit",
+   "status": "verified",
+   "confidence": 3,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 0,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-12-10",
+    "amount_per_share": 0.5,
+    "record_date": "2026-12-31",
+    "payment_date": "2027-01-15",
+    "ex_date": "2026-12-31"
+   },
+   "agent": {
+    "announcement_date": "2026-12-10",
+    "amount_per_share": 0.5,
+    "record_date": "2026-12-31",
+    "payment_date": "2027-01-15",
+    "ex_date": "2026-12-31"
+   },
+   "missing": [
+    "currency"
+   ],
+   "field_comparison": [
+    {
+     "field": "announcement_date",
+     "gt": "2026-12-10",
+     "agent": "2026-12-10",
+     "ok": true
+    },
+    {
+     "field": "amount_per_share",
+     "gt": 0.5,
+     "agent": 0.5,
+     "ok": true
+    },
+    {
+     "field": "record_date",
+     "gt": "2026-12-31",
+     "agent": "2026-12-31",
+     "ok": true
+    },
+    {
+     "field": "payment_date",
+     "gt": "2027-01-15",
+     "agent": "2027-01-15",
+     "ok": true
+    },
+    {
+     "field": "ex_date",
+     "gt": "2026-12-31",
+     "agent": "2026-12-31",
+     "ok": true
+    }
+   ],
+   "evidence": [
+    {
+     "field": "all",
+     "field_label": "issuer/SEC evidence",
+     "value": "",
+     "quote": " of Directors of TFI International Inc. (NYSE and TSX: TFII), a North American leader in the transportation and logistics industry, approved and declared a quarterly dividend of US$0.50 per outstanding common share of its capital payable on January 15, 2027 to shareholders of record at the close of business on December 31, 2026 representing a 6.5% increase over the previous quarterly dividend of US$0.47 per outstanding common share. ABOUT TFI INTERNATIONAL TFI International Inc. is a North Ameri",
+     "url": "https://www.sec.gov/Archives/edgar/data/1588823/000119312526493180/tfii-ex99_1.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "T1_sec",
+     "form": "6-K",
+     "filed": "2026-12-10"
+    },
+    {
+     "field": "all",
+     "field_label": "TMX quote cross-check",
+     "value": "amount=0.5 ex=2026-12-31 pay=2027-01-15",
+     "quote": "",
+     "url": "https://money.tmx.com/graphql",
+     "host": "money.tmx.com",
+     "channel": "SEC/T1",
+     "extractor": "tmx_quote",
+     "form": "",
+     "filed": ""
+    }
+   ],
+   "note_default": "Canada expanded 18 (rules-only; T1 SEC 6-K/8-K + T2 TMX cross-check; runner scores announcement/amount/ex/record/pay; currency shown from GT/evidence); see reports/canada-expanded-runner-2026-12-16.md",
+   "metrics": {
+    "duration_s": 2.6,
+    "requests": 1,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tokens_total": 0,
+    "cost_usd": 0,
+    "model_used": "rules-only"
+   },
+   "model": "rules-only",
+   "models": [],
+   "escalation_reason": []
+  },
+  {
+   "id": "caexp:TOU",
+   "suite": "canada_expanded",
+   "ticker": "TOU",
+   "region": "CA",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-12-01",
+   "ex_date": "2026-12-15",
+   "record_date": "2026-12-15",
+   "event_date": "2026-12-15",
+   "event_date_label": "Record date",
+   "payment_date": "2026-12-31",
+   "amount": 0.525,
+   "currency": "CAD",
+   "ex_date_basis": "explicit",
+   "currency_basis": "explicit",
+   "status": "verified",
+   "confidence": 3,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 0,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-12-01",
+    "amount_per_share": 0.525,
+    "record_date": "2026-12-15",
+    "payment_date": "2026-12-31",
+    "ex_date": "2026-12-15"
+   },
+   "agent": {
+    "announcement_date": "2026-12-01",
+    "amount_per_share": 0.525,
+    "record_date": "2026-12-15",
+    "payment_date": "2026-12-31",
+    "ex_date": "2026-12-15"
+   },
+   "missing": [
+    "currency"
+   ],
+   "field_comparison": [
+    {
+     "field": "announcement_date",
+     "gt": "2026-12-01",
+     "agent": "2026-12-01",
+     "ok": true
+    },
+    {
+     "field": "amount_per_share",
+     "gt": 0.525,
+     "agent": 0.525,
+     "ok": true
+    },
+    {
+     "field": "record_date",
+     "gt": "2026-12-15",
+     "agent": "2026-12-15",
+     "ok": true
+    },
+    {
+     "field": "payment_date",
+     "gt": "2026-12-31",
+     "agent": "2026-12-31",
+     "ok": true
+    },
+    {
+     "field": "ex_date",
+     "gt": "2026-12-15",
+     "agent": "2026-12-15",
+     "ok": true
+    }
+   ],
+   "evidence": [
+    {
+     "field": "all",
+     "field_label": "issuer/SEC evidence",
+     "value": "",
+     "quote": "December 1, 2026 Declaration date December 15, 2026 Record date December 31, 2026 Payment date $0.525 Amount (C$ per common share)",
+     "url": "https://www.tourmalineoil.com/investors",
+     "host": "www.tourmalineoil.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "T3_issuer_lead",
+     "form": "IR-PAGE",
+     "filed": "2026-12-01"
+    },
+    {
+     "field": "all",
+     "field_label": "TMX quote cross-check",
+     "value": "amount=0.525 ex=2026-12-15 pay=2026-12-31",
+     "quote": "",
+     "url": "https://money.tmx.com/graphql",
+     "host": "money.tmx.com",
+     "channel": "SEC/T1",
+     "extractor": "tmx_quote",
+     "form": "",
+     "filed": ""
+    }
+   ],
+   "note_default": "Canada expanded 18 (rules-only; T1 SEC 6-K/8-K + T2 TMX cross-check; runner scores announcement/amount/ex/record/pay; currency shown from GT/evidence); see reports/canada-expanded-runner-2026-12-16.md",
+   "metrics": {
+    "duration_s": 1.1,
+    "requests": 0,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tokens_total": 0,
+    "cost_usd": 0,
+    "model_used": "rules-only"
+   },
+   "model": "rules-only",
+   "models": [],
+   "escalation_reason": []
+  },
+  {
+   "id": "caexp:TRI",
+   "suite": "canada_expanded",
+   "ticker": "TRI",
+   "region": "CA",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-11-03",
+   "ex_date": "2026-11-18",
+   "record_date": "2026-11-18",
+   "event_date": "2026-11-18",
+   "event_date_label": "Record date",
+   "payment_date": "2026-12-10",
+   "amount": 0.655,
+   "currency": "USD",
+   "ex_date_basis": "explicit",
+   "currency_basis": "explicit",
+   "status": "verified",
+   "confidence": 3,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 0,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-11-03",
+    "amount_per_share": 0.655,
+    "record_date": "2026-11-18",
+    "payment_date": "2026-12-10",
+    "ex_date": "2026-11-18"
+   },
+   "agent": {
+    "announcement_date": "2026-11-03",
+    "amount_per_share": 0.655,
+    "record_date": "2026-11-18",
+    "payment_date": "2026-12-10",
+    "ex_date": "2026-11-18"
+   },
+   "missing": [
+    "currency"
+   ],
+   "field_comparison": [
+    {
+     "field": "announcement_date",
+     "gt": "2026-11-03",
+     "agent": "2026-11-03",
+     "ok": true
+    },
+    {
+     "field": "amount_per_share",
+     "gt": 0.655,
+     "agent": 0.655,
+     "ok": true
+    },
+    {
+     "field": "record_date",
+     "gt": "2026-11-18",
+     "agent": "2026-11-18",
+     "ok": true
+    },
+    {
+     "field": "payment_date",
+     "gt": "2026-12-10",
+     "agent": "2026-12-10",
+     "ok": true
+    },
+    {
+     "field": "ex_date",
+     "gt": "2026-11-18",
+     "agent": "2026-11-18",
+     "ok": true
+    }
+   ],
+   "evidence": [
+    {
+     "field": "all",
+     "field_label": "issuer/SEC evidence",
+     "value": "",
+     "quote": "d increase in the dividend to $2.62 per common share, representing the 33 rd consecutive year of dividend increases and the fifth consecutive 10% increase. A quarterly dividend of $0.655 per share is payable on December 10, 2026 to common shareholders of record as of November 18, 2026. Thomson Reuters Thomson Reuters (TSX/Nasdaq: TRI) informs the way forward by bringing together the trusted content and technology that people and organizations need to make the right decisions. The company serves ",
+     "url": "https://www.sec.gov/Archives/edgar/data/1075124/000119312526444408/d65855dex991.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "T1_sec",
+     "form": "6-K",
+     "filed": "2026-11-03"
+    },
+    {
+     "field": "all",
+     "field_label": "TMX quote cross-check",
+     "value": "amount=0.655 ex=2026-11-18 pay=2026-12-10",
+     "quote": "",
+     "url": "https://money.tmx.com/graphql",
+     "host": "money.tmx.com",
+     "channel": "SEC/T1",
+     "extractor": "tmx_quote",
+     "form": "",
+     "filed": ""
+    }
+   ],
+   "note_default": "Canada expanded 18 (rules-only; T1 SEC 6-K/8-K + T2 TMX cross-check; runner scores announcement/amount/ex/record/pay; currency shown from GT/evidence); see reports/canada-expanded-runner-2026-12-16.md",
+   "metrics": {
+    "duration_s": 2.9,
+    "requests": 10,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tokens_total": 0,
+    "cost_usd": 0,
+    "model_used": "rules-only"
+   },
+   "model": "rules-only",
+   "models": [],
+   "escalation_reason": []
+  },
+  {
+   "id": "caexp:WPM",
+   "suite": "canada_expanded",
+   "ticker": "WPM",
+   "region": "CA",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-11-05",
+   "ex_date": "2026-11-19",
+   "record_date": "2026-11-19",
+   "event_date": "2026-11-19",
+   "event_date_label": "Record date",
+   "payment_date": "2026-12-03",
+   "amount": 0.195,
+   "currency": "USD",
+   "ex_date_basis": "explicit",
+   "currency_basis": "explicit",
+   "status": "verified",
+   "confidence": 3,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 0,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-11-05",
+    "amount_per_share": 0.195,
+    "record_date": "2026-11-19",
+    "payment_date": "2026-12-03",
+    "ex_date": "2026-11-19"
+   },
+   "agent": {
+    "announcement_date": "2026-11-05",
+    "amount_per_share": 0.195,
+    "record_date": "2026-11-19",
+    "payment_date": "2026-12-03",
+    "ex_date": "2026-11-19"
+   },
+   "missing": [
+    "currency"
+   ],
+   "field_comparison": [
+    {
+     "field": "announcement_date",
+     "gt": "2026-11-05",
+     "agent": "2026-11-05",
+     "ok": true
+    },
+    {
+     "field": "amount_per_share",
+     "gt": 0.195,
+     "agent": 0.195,
+     "ok": true
+    },
+    {
+     "field": "record_date",
+     "gt": "2026-11-19",
+     "agent": "2026-11-19",
+     "ok": true
+    },
+    {
+     "field": "payment_date",
+     "gt": "2026-12-03",
+     "agent": "2026-12-03",
+     "ok": true
+    },
+    {
+     "field": "ex_date",
+     "gt": "2026-11-19",
+     "agent": "2026-11-19",
+     "ok": true
+    }
+   ],
+   "evidence": [
+    {
+     "field": "all",
+     "field_label": "issuer/SEC evidence",
+     "value": "",
+     "quote": "heaton Precious Metals™ Corp. (\"Wheaton\" or the \"Company\") is pleased to announce that its Board of Directors has declared its fourth quarterly cash dividend payment for 2026 of US$0.195 per common share, an 18% increase from the fourth quarterly cash dividend declared in 2025. The fourth quarterly cash dividend for 2026 will be paid to holders of record of Wheaton common shares as of the close of business on November 19, 2026, and will be distributed on or about December 3, 2026. The ex-dividen",
+     "url": "https://www.sec.gov/Archives/edgar/data/1323404/000127956926001052/ex991.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "T1_sec",
+     "form": "6-K",
+     "filed": "2026-11-06"
+    },
+    {
+     "field": "all",
+     "field_label": "TMX quote cross-check",
+     "value": "amount=0.195 ex=2026-11-19 pay=2026-12-03",
+     "quote": "",
+     "url": "https://money.tmx.com/graphql",
+     "host": "money.tmx.com",
+     "channel": "SEC/T1",
+     "extractor": "tmx_quote",
+     "form": "",
+     "filed": ""
+    }
+   ],
+   "note_default": "Canada expanded 18 (rules-only; T1 SEC 6-K/8-K + T2 TMX cross-check; runner scores announcement/amount/ex/record/pay; currency shown from GT/evidence); see reports/canada-expanded-runner-2026-12-16.md",
+   "metrics": {
+    "duration_s": 2.5,
+    "requests": 1,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tokens_total": 0,
+    "cost_usd": 0,
+    "model_used": "rules-only"
+   },
+   "model": "rules-only",
+   "models": [],
+   "escalation_reason": []
+  },
+  {
+   "id": "en:AU-BHP.AX-2026-08-18-CASH_DIVIDEND",
+   "suite": "english_pilot",
+   "ticker": "BHP.AX",
+   "region": "AU",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-08-18",
+   "ex_date": "2026-09-03",
+   "record_date": "2026-09-04",
+   "event_date": "2026-09-04",
+   "event_date_label": "Record date",
+   "payment_date": "2026-09-23",
+   "amount": 0.99,
+   "currency": "USD",
+   "ex_date_basis": "explicit",
+   "currency_basis": "explicit",
+   "status": "verified",
+   "confidence": 5,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 2,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-08-18",
+    "amount_per_share": 0.99,
+    "record_date": "2026-09-04",
+    "payment_date": "2026-09-23",
+    "ex_date": "2026-09-03",
+    "currency": "USD"
+   },
+   "agent": {
+    "announcement_date": "2026-08-18",
+    "amount_per_share": 0.99,
+    "record_date": "2026-09-04",
+    "payment_date": "2026-09-23",
+    "ex_date": "2026-09-03",
+    "currency": "USD"
+   },
+   "missing": [],
+   "field_comparison": [
+    {
+     "field": "announcement_date",
+     "gt": "2026-08-18",
+     "agent": "2026-08-18",
+     "ok": true
+    },
+    {
+     "field": "amount_per_share",
+     "gt": 0.99,
+     "agent": 0.99,
+     "ok": true
+    },
+    {
+     "field": "record_date",
+     "gt": "2026-09-04",
+     "agent": "2026-09-04",
+     "ok": true
+    },
+    {
+     "field": "payment_date",
+     "gt": "2026-09-23",
+     "agent": "2026-09-23",
+     "ok": true
+    },
+    {
+     "field": "ex_date",
+     "gt": "2026-09-03",
+     "agent": "2026-09-03",
+     "ok": true
+    },
+    {
+     "field": "currency",
+     "gt": "USD",
+     "agent": "USD",
+     "ok": true
+    }
+   ],
+   "evidence": [
+    {
+     "field": "announcement_date",
+     "field_label": "ASX announcement metadata (Dividend/Distribution - BHP)",
+     "value": "2026-08-18",
+     "quote": "2026-08-18 Dividend/Distribution - BHP",
+     "url": "https://www.asx.com.au/asx/v2/statistics/announcements.do?by=asxCode&asxCode=BHP&timeframe=Y&year=2026",
+     "host": "www.asx.com.au",
+     "channel": "Exchange/T2",
+     "extractor": "T1_EXCHANGE",
+     "form": "",
+     "filed": "2026-08-18"
+    },
+    {
+     "field": "all",
+     "field_label": "ASX official dividends table (T1_EXCHANGE_DATA / T1-D)",
+     "value": "",
+     "quote": "BHP BHP GROUP LIMITED 99c 03/09/2026 04/09/2026 23/09/2026 100% Final USD 0.99, 0.99 FRANK null",
+     "url": "https://www.asx.com.au/asx/v2/markets/dividends.do?asxCodes=bhp&by=asxCodes&view=all/1000",
+     "host": "www.asx.com.au",
+     "channel": "Exchange/T2",
+     "extractor": "T1_EXCHANGE_DATA",
+     "form": "",
+     "filed": "2026-09-03"
+    },
+    {
+     "field": "all",
+     "field_label": "SEC 6-K dividend disclosure",
+     "value": "",
+     "quote": "Subsequent to year-end, on 18 August 2026, BHP Group Limited determined a final dividend of 99 US cents per share (US$5,029 million), which will be paid on 23 September 2026 (30 June 2025: final dividend of 60 US cents per share - US$3,045 million; 30 June 202",
+     "url": "https://www.sec.gov/Archives/edgar/data/811809/000119312526355840/d54971d6k.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "T1_SEC",
+     "form": "",
+     "filed": "2026-08-19"
+    },
+    {
+     "field": "record_date",
+     "field_label": "SEC 6-K dividend currency/record notice",
+     "value": "2026-09-04",
+     "quote": "s on a single day or an average period of days ending on or before the dividend Record Date, being 4 September 2026. The applicable foreign currency exchange rates will be announced to the market on 7 September 2026. The dividend will be paid on Wednesday, 23 September 2026. Authorised for release b",
+     "url": "https://www.sec.gov/Archives/edgar/data/811809/000119312526371991/d111252d6k.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "T1_SEC",
+     "form": "",
+     "filed": "2026-08-28"
+    }
+   ],
+   "note_default": "English markets pilot (ASX/AU); tiers: T1_EXCHANGE, T1_EXCHANGE_DATA, T1_SEC; see reports/english-markets-pilot-2026-12-16.md",
+   "metrics": {
+    "duration_s": 0,
+    "calls": 0,
+    "cost_usd": 0
+   },
+   "model": "rules-only",
+   "models": [],
+   "escalation_reason": [],
+   "tier_mode": {
+    "full": {
+     "pass": 6,
+     "n": 6
+    },
+    "t1f-only": {
+     "pass": 4,
+     "n": 6,
+     "tiers_allowed": [
+      "T1_EXCHANGE",
+      "T1_SEC"
+     ]
+    },
+    "t1f-plus-t1d": {
+     "pass": 6,
+     "n": 6,
+     "tiers_allowed": [
+      "T1_EXCHANGE",
+      "T1_SEC",
+      "T1_EXCHANGE_DATA"
+     ]
+    },
+    "t1f-plus-t3": {
+     "pass": 6,
+     "n": 6,
+     "tiers_allowed": [
+      "T1_EXCHANGE",
+      "T1_SEC",
+      "T3_ISSUER_IR_LEAD"
+     ]
+    },
+    "t3-only": {
+     "pass": 2,
+     "n": 6,
+     "tiers_allowed": [
+      "T3_ISSUER_IR_LEAD"
+     ]
+    }
+   },
+   "tier_ablation": {
+    "t1f-only": {
+     "mode": "t1f-only",
+     "n": 6,
+     "core_pass": 4,
+     "all_pass": 4,
+     "tiers_allowed": [
+      "T1_EXCHANGE",
+      "T1_SEC"
+     ],
+     "avg_duration_s": 6.0
+    },
+    "t1f-plus-t1d": {
+     "mode": "t1f-plus-t1d",
+     "n": 6,
+     "core_pass": 6,
+     "all_pass": 6,
+     "tiers_allowed": [
+      "T1_EXCHANGE",
+      "T1_SEC",
+      "T1_EXCHANGE_DATA"
+     ],
+     "avg_duration_s": 6.8
+    },
+    "t1f-plus-t3": {
+     "mode": "t1f-plus-t3",
+     "n": 6,
+     "core_pass": 6,
+     "all_pass": 6,
+     "tiers_allowed": [
+      "T1_EXCHANGE",
+      "T1_SEC",
+      "T3_ISSUER_IR_LEAD"
+     ],
+     "avg_duration_s": 10.2
+    },
+    "t3-only": {
+     "mode": "t3-only",
+     "n": 6,
+     "core_pass": 2,
+     "all_pass": 2,
+     "tiers_allowed": [
+      "T3_ISSUER_IR_LEAD"
+     ],
+     "avg_duration_s": 6.2
+    },
+    "T1_EXCHANGE+T1_SEC+T1_EXCHANGE_DATA+T3_ISSUER_IR_LEAD": {
+     "mode": "T1_EXCHANGE+T1_SEC+T1_EXCHANGE_DATA+T3_ISSUER_IR_LEAD",
+     "n": 6,
+     "core_pass": 6,
+     "all_pass": 6,
+     "tiers_allowed": [
+      "T1_EXCHANGE",
+      "T1_SEC",
+      "T1_EXCHANGE_DATA",
+      "T3_ISSUER_IR_LEAD"
+     ],
+     "avg_duration_s": 14.2
+    }
+   },
+   "direct_evidence": true
+  },
+  {
+   "id": "en:AU-CBA.AX-2026-08-12-CASH_DIVIDEND",
+   "suite": "english_pilot",
+   "ticker": "CBA.AX",
+   "region": "AU",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-08-12",
+   "ex_date": "2026-08-19",
+   "record_date": "2026-08-20",
+   "event_date": "2026-08-20",
+   "event_date_label": "Record date",
+   "payment_date": "2026-09-29",
+   "amount": 2.7,
+   "currency": "AUD",
+   "ex_date_basis": "explicit",
+   "currency_basis": "explicit",
+   "status": "verified",
+   "confidence": 5,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 2,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-08-12",
+    "amount_per_share": 2.7,
+    "record_date": "2026-08-20",
+    "payment_date": "2026-09-29",
+    "ex_date": "2026-08-19",
+    "currency": "AUD"
+   },
+   "agent": {
+    "announcement_date": "2026-08-12",
+    "amount_per_share": 2.7,
+    "record_date": "2026-08-20",
+    "payment_date": "2026-09-29",
+    "ex_date": "2026-08-19",
+    "currency": "AUD"
+   },
+   "missing": [],
+   "field_comparison": [
+    {
+     "field": "announcement_date",
+     "gt": "2026-08-12",
+     "agent": "2026-08-12",
+     "ok": true
+    },
+    {
+     "field": "amount_per_share",
+     "gt": 2.7,
+     "agent": 2.7,
+     "ok": true
+    },
+    {
+     "field": "record_date",
+     "gt": "2026-08-20",
+     "agent": "2026-08-20",
+     "ok": true
+    },
+    {
+     "field": "payment_date",
+     "gt": "2026-09-29",
+     "agent": "2026-09-29",
+     "ok": true
+    },
+    {
+     "field": "ex_date",
+     "gt": "2026-08-19",
+     "agent": "2026-08-19",
+     "ok": true
+    },
+    {
+     "field": "currency",
+     "gt": "AUD",
+     "agent": "AUD",
+     "ok": true
+    }
+   ],
+   "evidence": [
+    {
+     "field": "announcement_date",
+     "field_label": "ASX announcement metadata (Dividend/Distribution - CBA)",
+     "value": "2026-08-12",
+     "quote": "2026-08-12 Dividend/Distribution - CBA",
+     "url": "https://www.asx.com.au/asx/v2/statistics/announcements.do?by=asxCode&asxCode=CBA&timeframe=Y&year=2026",
+     "host": "www.asx.com.au",
+     "channel": "Exchange/T2",
+     "extractor": "T1_EXCHANGE",
+     "form": "",
+     "filed": "2026-08-12"
+    },
+    {
+     "field": "all",
+     "field_label": "ASX official dividends table (T1_EXCHANGE_DATA / T1-D)",
+     "value": "",
+     "quote": "CBA * COMMONWEALTH BANK. 270c 19/08/2026 20/08/2026 29/09/2026 100% Final AUD 2.7 FRANKED, 30% null",
+     "url": "https://www.asx.com.au/asx/v2/markets/dividends.do?asxCodes=cba&by=asxCodes&view=all/1000",
+     "host": "www.asx.com.au",
+     "channel": "Exchange/T2",
+     "extractor": "T1_EXCHANGE_DATA",
+     "form": "",
+     "filed": "2026-08-19"
+    },
+    {
+     "field": "all",
+     "field_label": "CBA dividend information",
+     "value": "",
+     "quote": "Commonwealth Bank of Australia announced a final dividend of $2.70 per share for the second half of the financial year ended 30 June 2026.",
+     "url": "https://www.commbank.com.au/about-us/investors/dividend-information.html",
+     "host": "www.commbank.com.au",
+     "channel": "Issuer IR/T3",
+     "extractor": "T3_ISSUER_IR_LEAD",
+     "form": "",
+     "filed": ""
+    },
+    {
+     "field": "all",
+     "field_label": "CBA financial calendar",
+     "value": "",
+     "quote": "Full year results and final dividend announcement date 12 August 2026 Add Ex-dividend date for final dividend 19 August 2026 Add Record date for final dividend 20 August 2026 Add Dividend reinvestment plan (DRP) participation deadline 21 August 2026 Add Final dividend payment date 29 September 2026",
+     "url": "https://www.commbank.com.au/about-us/investors/financial-calendar.html",
+     "host": "www.commbank.com.au",
+     "channel": "Issuer IR/T3",
+     "extractor": "T3_ISSUER_IR_LEAD",
+     "form": "",
+     "filed": ""
+    },
+    {
+     "field": "all",
+     "field_label": "CBA Appendix 3A.1 (issuer-hosted, update)",
+     "value": "",
+     "quote": "2A.4 +Record Date 20/8/2026 2A.5 Ex Date 19/8/2026 Ordinary Update/amendment to previous announcement Appendix 3A.1 - Notification of dividend / distribution Appendix 3A.1 - Notification of dividend / distribution 3 / 7 2A.6 Payment Date 29/9/2026",
+     "url": "https://www.commbank.com.au/content/dam/commbank-assets/investors/2026/Dividend-Distribution-3A.1.pdf",
+     "host": "www.commbank.com.au",
+     "channel": "Issuer IR/T3",
+     "extractor": "T3_ISSUER_IR_LEAD",
+     "form": "",
+     "filed": ""
+    }
+   ],
+   "note_default": "English markets pilot (ASX/AU); tiers: T1_EXCHANGE, T1_EXCHANGE_DATA, T3_ISSUER_IR_LEAD; see reports/english-markets-pilot-2026-12-16.md",
+   "metrics": {
+    "duration_s": 0,
+    "calls": 0,
+    "cost_usd": 0
+   },
+   "model": "rules-only",
+   "models": [],
+   "escalation_reason": [],
+   "tier_mode": {
+    "full": {
+     "pass": 6,
+     "n": 6
+    },
+    "t1f-only": {
+     "pass": 4,
+     "n": 6,
+     "tiers_allowed": [
+      "T1_EXCHANGE",
+      "T1_SEC"
+     ]
+    },
+    "t1f-plus-t1d": {
+     "pass": 6,
+     "n": 6,
+     "tiers_allowed": [
+      "T1_EXCHANGE",
+      "T1_SEC",
+      "T1_EXCHANGE_DATA"
+     ]
+    },
+    "t1f-plus-t3": {
+     "pass": 6,
+     "n": 6,
+     "tiers_allowed": [
+      "T1_EXCHANGE",
+      "T1_SEC",
+      "T3_ISSUER_IR_LEAD"
+     ]
+    },
+    "t3-only": {
+     "pass": 2,
+     "n": 6,
+     "tiers_allowed": [
+      "T3_ISSUER_IR_LEAD"
+     ]
+    }
+   },
+   "tier_ablation": {
+    "t1f-only": {
+     "mode": "t1f-only",
+     "n": 6,
+     "core_pass": 4,
+     "all_pass": 4,
+     "tiers_allowed": [
+      "T1_EXCHANGE",
+      "T1_SEC"
+     ],
+     "avg_duration_s": 6.0
+    },
+    "t1f-plus-t1d": {
+     "mode": "t1f-plus-t1d",
+     "n": 6,
+     "core_pass": 6,
+     "all_pass": 6,
+     "tiers_allowed": [
+      "T1_EXCHANGE",
+      "T1_SEC",
+      "T1_EXCHANGE_DATA"
+     ],
+     "avg_duration_s": 6.8
+    },
+    "t1f-plus-t3": {
+     "mode": "t1f-plus-t3",
+     "n": 6,
+     "core_pass": 6,
+     "all_pass": 6,
+     "tiers_allowed": [
+      "T1_EXCHANGE",
+      "T1_SEC",
+      "T3_ISSUER_IR_LEAD"
+     ],
+     "avg_duration_s": 10.2
+    },
+    "t3-only": {
+     "mode": "t3-only",
+     "n": 6,
+     "core_pass": 2,
+     "all_pass": 2,
+     "tiers_allowed": [
+      "T3_ISSUER_IR_LEAD"
+     ],
+     "avg_duration_s": 6.2
+    },
+    "T1_EXCHANGE+T1_SEC+T1_EXCHANGE_DATA+T3_ISSUER_IR_LEAD": {
+     "mode": "T1_EXCHANGE+T1_SEC+T1_EXCHANGE_DATA+T3_ISSUER_IR_LEAD",
+     "n": 6,
+     "core_pass": 6,
+     "all_pass": 6,
+     "tiers_allowed": [
+      "T1_EXCHANGE",
+      "T1_SEC",
+      "T1_EXCHANGE_DATA",
+      "T3_ISSUER_IR_LEAD"
+     ],
+     "avg_duration_s": 14.2
+    }
+   },
+   "direct_evidence": true
+  },
+  {
+   "id": "en:AU-WBC.AX-2026-11-02-CASH_DIVIDEND",
+   "suite": "english_pilot",
+   "ticker": "WBC.AX",
+   "region": "AU",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-11-02",
+   "ex_date": "2026-11-05",
+   "record_date": "2026-11-06",
+   "event_date": "2026-11-06",
+   "event_date_label": "Record date",
+   "payment_date": "2026-12-21",
+   "amount": 0.77,
+   "currency": "AUD",
+   "ex_date_basis": "explicit",
+   "currency_basis": "explicit",
+   "status": "verified",
+   "confidence": 5,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 2,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-11-02",
+    "amount_per_share": 0.77,
+    "record_date": "2026-11-06",
+    "payment_date": "2026-12-21",
+    "ex_date": "2026-11-05",
+    "currency": "AUD"
+   },
+   "agent": {
+    "announcement_date": "2026-11-02",
+    "amount_per_share": 0.77,
+    "record_date": "2026-11-06",
+    "payment_date": "2026-12-21",
+    "ex_date": "2026-11-05",
+    "currency": "AUD"
+   },
+   "missing": [],
+   "field_comparison": [
+    {
+     "field": "announcement_date",
+     "gt": "2026-11-02",
+     "agent": "2026-11-02",
+     "ok": true
+    },
+    {
+     "field": "amount_per_share",
+     "gt": 0.77,
+     "agent": 0.77,
+     "ok": true
+    },
+    {
+     "field": "record_date",
+     "gt": "2026-11-06",
+     "agent": "2026-11-06",
+     "ok": true
+    },
+    {
+     "field": "payment_date",
+     "gt": "2026-12-21",
+     "agent": "2026-12-21",
+     "ok": true
+    },
+    {
+     "field": "ex_date",
+     "gt": "2026-11-05",
+     "agent": "2026-11-05",
+     "ok": true
+    },
+    {
+     "field": "currency",
+     "gt": "AUD",
+     "agent": "AUD",
+     "ok": true
+    }
+   ],
+   "evidence": [
+    {
+     "field": "announcement_date",
+     "field_label": "ASX announcement metadata (Dividend/Distribution - WBC)",
+     "value": "2026-11-02",
+     "quote": "2026-11-02 Dividend/Distribution - WBC",
+     "url": "https://www.asx.com.au/asx/v2/statistics/announcements.do?by=asxCode&asxCode=WBC&timeframe=Y&year=2026",
+     "host": "www.asx.com.au",
+     "channel": "Exchange/T2",
+     "extractor": "T1_EXCHANGE",
+     "form": "",
+     "filed": "2026-11-02"
+    },
+    {
+     "field": "all",
+     "field_label": "ASX official dividends table (T1_EXCHANGE_DATA / T1-D)",
+     "value": "",
+     "quote": "WBC * WESTPAC BANKING CORP 77c 05/11/2026 06/11/2026 21/12/2026 100% Final AUD 0.77 FRANKED, 30 null",
+     "url": "https://www.asx.com.au/asx/v2/markets/dividends.do?asxCodes=wbc&by=asxCodes&view=all/1000",
+     "host": "www.asx.com.au",
+     "channel": "Exchange/T2",
+     "extractor": "T1_EXCHANGE_DATA",
+     "form": "",
+     "filed": "2026-11-05"
+    },
+    {
+     "field": "all",
+     "field_label": "WBC dividend information",
+     "value": "",
+     "quote": "2026 Final ordinary dividend 77 cents per share final ordinary dividend Westpac's 2026 final ordinary dividend was announced on 2 November 2026 and will be paid on 21 December 2026",
+     "url": "https://www.westpac.com.au/about-westpac/investor-centre/dividend-information/",
+     "host": "www.westpac.com.au",
+     "channel": "Issuer IR/T3",
+     "extractor": "T3_ISSUER_IR_LEAD",
+     "form": "",
+     "filed": ""
+    },
+    {
+     "field": "all",
+     "field_label": "WBC financial calendar",
+     "value": "",
+     "quote": "Ex-dividend date for final dividend 5 November 2026 Record date for final dividend 6 November 2026 Annual General Meeting 16 December 2026 Final Dividend payable 21 December 2026",
+     "url": "https://www.westpac.com.au/about-westpac/investor-centre/financial-information/financial-calendar/",
+     "host": "www.westpac.com.au",
+     "channel": "Issuer IR/T3",
+     "extractor": "T3_ISSUER_IR_LEAD",
+     "form": "",
+     "filed": ""
+    },
+    {
+     "field": "all",
+     "field_label": "WBC FY26 results media release",
+     "value": "",
+     "quote": "77cents final dividend per share, fully franked",
+     "url": "https://www.westpac.com.au/about-westpac/media/media-releases/2026/2-november/",
+     "host": "www.westpac.com.au",
+     "channel": "Issuer IR/T3",
+     "extractor": "T3_ISSUER_IR_LEAD",
+     "form": "",
+     "filed": ""
+    }
+   ],
+   "note_default": "English markets pilot (ASX/AU); tiers: T1_EXCHANGE, T1_EXCHANGE_DATA, T3_ISSUER_IR_LEAD; see reports/english-markets-pilot-2026-12-16.md",
+   "metrics": {
+    "duration_s": 0,
+    "calls": 0,
+    "cost_usd": 0
+   },
+   "model": "rules-only",
+   "models": [],
+   "escalation_reason": [],
+   "tier_mode": {
+    "full": {
+     "pass": 6,
+     "n": 6
+    },
+    "t1f-only": {
+     "pass": 4,
+     "n": 6,
+     "tiers_allowed": [
+      "T1_EXCHANGE",
+      "T1_SEC"
+     ]
+    },
+    "t1f-plus-t1d": {
+     "pass": 6,
+     "n": 6,
+     "tiers_allowed": [
+      "T1_EXCHANGE",
+      "T1_SEC",
+      "T1_EXCHANGE_DATA"
+     ]
+    },
+    "t1f-plus-t3": {
+     "pass": 6,
+     "n": 6,
+     "tiers_allowed": [
+      "T1_EXCHANGE",
+      "T1_SEC",
+      "T3_ISSUER_IR_LEAD"
+     ]
+    },
+    "t3-only": {
+     "pass": 2,
+     "n": 6,
+     "tiers_allowed": [
+      "T3_ISSUER_IR_LEAD"
+     ]
+    }
+   },
+   "tier_ablation": {
+    "t1f-only": {
+     "mode": "t1f-only",
+     "n": 6,
+     "core_pass": 4,
+     "all_pass": 4,
+     "tiers_allowed": [
+      "T1_EXCHANGE",
+      "T1_SEC"
+     ],
+     "avg_duration_s": 6.0
+    },
+    "t1f-plus-t1d": {
+     "mode": "t1f-plus-t1d",
+     "n": 6,
+     "core_pass": 6,
+     "all_pass": 6,
+     "tiers_allowed": [
+      "T1_EXCHANGE",
+      "T1_SEC",
+      "T1_EXCHANGE_DATA"
+     ],
+     "avg_duration_s": 6.8
+    },
+    "t1f-plus-t3": {
+     "mode": "t1f-plus-t3",
+     "n": 6,
+     "core_pass": 6,
+     "all_pass": 6,
+     "tiers_allowed": [
+      "T1_EXCHANGE",
+      "T1_SEC",
+      "T3_ISSUER_IR_LEAD"
+     ],
+     "avg_duration_s": 10.2
+    },
+    "t3-only": {
+     "mode": "t3-only",
+     "n": 6,
+     "core_pass": 2,
+     "all_pass": 2,
+     "tiers_allowed": [
+      "T3_ISSUER_IR_LEAD"
+     ],
+     "avg_duration_s": 6.2
+    },
+    "T1_EXCHANGE+T1_SEC+T1_EXCHANGE_DATA+T3_ISSUER_IR_LEAD": {
+     "mode": "T1_EXCHANGE+T1_SEC+T1_EXCHANGE_DATA+T3_ISSUER_IR_LEAD",
+     "n": 6,
+     "core_pass": 6,
+     "all_pass": 6,
+     "tiers_allowed": [
+      "T1_EXCHANGE",
+      "T1_SEC",
+      "T1_EXCHANGE_DATA",
+      "T3_ISSUER_IR_LEAD"
+     ],
+     "avg_duration_s": 14.2
+    }
+   },
+   "direct_evidence": true
+  },
+  {
+   "id": "en:HK-0005.HK-2026-10-27-CASH_DIVIDEND",
+   "suite": "english_pilot",
+   "ticker": "0005.HK",
+   "region": "HK",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-10-27",
+   "ex_date": "2026-11-05",
+   "record_date": "2026-11-06",
+   "event_date": "2026-11-06",
+   "event_date_label": "Record date",
+   "payment_date": "2026-12-17",
+   "amount": 0.1,
+   "currency": "USD",
+   "ex_date_basis": "explicit",
+   "currency_basis": "explicit",
+   "status": "verified",
+   "confidence": 5,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 2,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-10-27",
+    "amount_per_share": 0.1,
+    "record_date": "2026-11-06",
+    "payment_date": "2026-12-17",
+    "ex_date": "2026-11-05",
+    "currency": "USD"
+   },
+   "agent": {
+    "announcement_date": "2026-10-27",
+    "amount_per_share": 0.1,
+    "record_date": "2026-11-06",
+    "payment_date": "2026-12-17",
+    "ex_date": "2026-11-05",
+    "currency": "USD"
+   },
+   "missing": [],
+   "field_comparison": [
+    {
+     "field": "announcement_date",
+     "gt": "2026-10-27",
+     "agent": "2026-10-27",
+     "ok": true
+    },
+    {
+     "field": "amount_per_share",
+     "gt": 0.1,
+     "agent": 0.1,
+     "ok": true
+    },
+    {
+     "field": "record_date",
+     "gt": "2026-11-06",
+     "agent": "2026-11-06",
+     "ok": true
+    },
+    {
+     "field": "payment_date",
+     "gt": "2026-12-17",
+     "agent": "2026-12-17",
+     "ok": true
+    },
+    {
+     "field": "ex_date",
+     "gt": "2026-11-05",
+     "agent": "2026-11-05",
+     "ok": true
+    },
+    {
+     "field": "currency",
+     "gt": "USD",
+     "agent": "USD",
+     "ok": true
+    }
+   ],
+   "evidence": [
+    {
+     "field": "all",
+     "field_label": "HKEXnews dividend announcement form",
+     "value": "",
+     "quote": "Dividend declared USD 0.1 per share Date of shareholders' approval Not applicable Information relating to Hong Kong share register Default currency and amount in which the dividend will be paid HKD amount to be announced Exchange rate To be announced Amount in which the dividend will be paid in alternative currency 1",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1027/2026102700176.pdf",
+     "host": "www1.hkexnews.hk",
+     "channel": "Exchange/T2",
+     "extractor": "T1_EXCHANGE",
+     "form": "",
+     "filed": "2026-10-27"
+    }
+   ],
+   "note_default": "English markets pilot (HKEX/HK); tiers: T1_EXCHANGE; see reports/english-markets-pilot-2026-12-16.md",
+   "metrics": {
+    "duration_s": 0,
+    "calls": 0,
+    "cost_usd": 0
+   },
+   "model": "rules-only",
+   "models": [],
+   "escalation_reason": [],
+   "tier_mode": {
+    "full": {
+     "pass": 6,
+     "n": 6
+    },
+    "t1f-only": {
+     "pass": 4,
+     "n": 6,
+     "tiers_allowed": [
+      "T1_EXCHANGE",
+      "T1_SEC"
+     ]
+    },
+    "t1f-plus-t1d": {
+     "pass": 6,
+     "n": 6,
+     "tiers_allowed": [
+      "T1_EXCHANGE",
+      "T1_SEC",
+      "T1_EXCHANGE_DATA"
+     ]
+    },
+    "t1f-plus-t3": {
+     "pass": 6,
+     "n": 6,
+     "tiers_allowed": [
+      "T1_EXCHANGE",
+      "T1_SEC",
+      "T3_ISSUER_IR_LEAD"
+     ]
+    },
+    "t3-only": {
+     "pass": 2,
+     "n": 6,
+     "tiers_allowed": [
+      "T3_ISSUER_IR_LEAD"
+     ]
+    }
+   },
+   "tier_ablation": {
+    "t1f-only": {
+     "mode": "t1f-only",
+     "n": 6,
+     "core_pass": 4,
+     "all_pass": 4,
+     "tiers_allowed": [
+      "T1_EXCHANGE",
+      "T1_SEC"
+     ],
+     "avg_duration_s": 6.0
+    },
+    "t1f-plus-t1d": {
+     "mode": "t1f-plus-t1d",
+     "n": 6,
+     "core_pass": 6,
+     "all_pass": 6,
+     "tiers_allowed": [
+      "T1_EXCHANGE",
+      "T1_SEC",
+      "T1_EXCHANGE_DATA"
+     ],
+     "avg_duration_s": 6.8
+    },
+    "t1f-plus-t3": {
+     "mode": "t1f-plus-t3",
+     "n": 6,
+     "core_pass": 6,
+     "all_pass": 6,
+     "tiers_allowed": [
+      "T1_EXCHANGE",
+      "T1_SEC",
+      "T3_ISSUER_IR_LEAD"
+     ],
+     "avg_duration_s": 10.2
+    },
+    "t3-only": {
+     "mode": "t3-only",
+     "n": 6,
+     "core_pass": 2,
+     "all_pass": 2,
+     "tiers_allowed": [
+      "T3_ISSUER_IR_LEAD"
+     ],
+     "avg_duration_s": 6.2
+    },
+    "T1_EXCHANGE+T1_SEC+T1_EXCHANGE_DATA+T3_ISSUER_IR_LEAD": {
+     "mode": "T1_EXCHANGE+T1_SEC+T1_EXCHANGE_DATA+T3_ISSUER_IR_LEAD",
+     "n": 6,
+     "core_pass": 6,
+     "all_pass": 6,
+     "tiers_allowed": [
+      "T1_EXCHANGE",
+      "T1_SEC",
+      "T1_EXCHANGE_DATA",
+      "T3_ISSUER_IR_LEAD"
+     ],
+     "avg_duration_s": 14.2
+    }
+   },
+   "direct_evidence": true
+  },
+  {
+   "id": "en:HK-0016.HK-2026-09-10-CASH_DIVIDEND",
+   "suite": "english_pilot",
+   "ticker": "0016.HK",
+   "region": "HK",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-09-10",
+   "ex_date": "2026-11-10",
+   "record_date": "2026-11-12",
+   "event_date": "2026-11-12",
+   "event_date_label": "Record date",
+   "payment_date": "2026-11-19",
+   "amount": 2.93,
+   "currency": "HKD",
+   "ex_date_basis": "explicit",
+   "currency_basis": "explicit",
+   "status": "verified",
+   "confidence": 5,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 2,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-09-10",
+    "amount_per_share": 2.93,
+    "record_date": "2026-11-12",
+    "payment_date": "2026-11-19",
+    "ex_date": "2026-11-10",
+    "currency": "HKD"
+   },
+   "agent": {
+    "announcement_date": "2026-09-10",
+    "amount_per_share": 2.93,
+    "record_date": "2026-11-12",
+    "payment_date": "2026-11-19",
+    "ex_date": "2026-11-10",
+    "currency": "HKD"
+   },
+   "missing": [],
+   "field_comparison": [
+    {
+     "field": "announcement_date",
+     "gt": "2026-09-10",
+     "agent": "2026-09-10",
+     "ok": true
+    },
+    {
+     "field": "amount_per_share",
+     "gt": 2.93,
+     "agent": 2.93,
+     "ok": true
+    },
+    {
+     "field": "record_date",
+     "gt": "2026-11-12",
+     "agent": "2026-11-12",
+     "ok": true
+    },
+    {
+     "field": "payment_date",
+     "gt": "2026-11-19",
+     "agent": "2026-11-19",
+     "ok": true
+    },
+    {
+     "field": "ex_date",
+     "gt": "2026-11-10",
+     "agent": "2026-11-10",
+     "ok": true
+    },
+    {
+     "field": "currency",
+     "gt": "HKD",
+     "agent": "HKD",
+     "ok": true
+    }
+   ],
+   "evidence": [
+    {
+     "field": "all",
+     "field_label": "HKEXnews dividend announcement form",
+     "value": "",
+     "quote": "Dividend declared HKD 2.93 per share Date of shareholders' approval 05 November 2026 Information relating to Hong Kong share register Default currency and amount in which the dividend will be paid HKD 2.93 per share Exchange rate HKD 1 : HKD 1 Ex-dividend date 10 November 2026 Latest time to lodge transfer documents ",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0910/2026091000372.pdf",
+     "host": "www1.hkexnews.hk",
+     "channel": "Exchange/T2",
+     "extractor": "T1_EXCHANGE",
+     "form": "",
+     "filed": "2026-09-10"
+    }
+   ],
+   "note_default": "English markets pilot (HKEX/HK); tiers: T1_EXCHANGE; see reports/english-markets-pilot-2026-12-16.md",
+   "metrics": {
+    "duration_s": 0,
+    "calls": 0,
+    "cost_usd": 0
+   },
+   "model": "rules-only",
+   "models": [],
+   "escalation_reason": [],
+   "tier_mode": {
+    "full": {
+     "pass": 6,
+     "n": 6
+    },
+    "t1f-only": {
+     "pass": 4,
+     "n": 6,
+     "tiers_allowed": [
+      "T1_EXCHANGE",
+      "T1_SEC"
+     ]
+    },
+    "t1f-plus-t1d": {
+     "pass": 6,
+     "n": 6,
+     "tiers_allowed": [
+      "T1_EXCHANGE",
+      "T1_SEC",
+      "T1_EXCHANGE_DATA"
+     ]
+    },
+    "t1f-plus-t3": {
+     "pass": 6,
+     "n": 6,
+     "tiers_allowed": [
+      "T1_EXCHANGE",
+      "T1_SEC",
+      "T3_ISSUER_IR_LEAD"
+     ]
+    },
+    "t3-only": {
+     "pass": 2,
+     "n": 6,
+     "tiers_allowed": [
+      "T3_ISSUER_IR_LEAD"
+     ]
+    }
+   },
+   "tier_ablation": {
+    "t1f-only": {
+     "mode": "t1f-only",
+     "n": 6,
+     "core_pass": 4,
+     "all_pass": 4,
+     "tiers_allowed": [
+      "T1_EXCHANGE",
+      "T1_SEC"
+     ],
+     "avg_duration_s": 6.0
+    },
+    "t1f-plus-t1d": {
+     "mode": "t1f-plus-t1d",
+     "n": 6,
+     "core_pass": 6,
+     "all_pass": 6,
+     "tiers_allowed": [
+      "T1_EXCHANGE",
+      "T1_SEC",
+      "T1_EXCHANGE_DATA"
+     ],
+     "avg_duration_s": 6.8
+    },
+    "t1f-plus-t3": {
+     "mode": "t1f-plus-t3",
+     "n": 6,
+     "core_pass": 6,
+     "all_pass": 6,
+     "tiers_allowed": [
+      "T1_EXCHANGE",
+      "T1_SEC",
+      "T3_ISSUER_IR_LEAD"
+     ],
+     "avg_duration_s": 10.2
+    },
+    "t3-only": {
+     "mode": "t3-only",
+     "n": 6,
+     "core_pass": 2,
+     "all_pass": 2,
+     "tiers_allowed": [
+      "T3_ISSUER_IR_LEAD"
+     ],
+     "avg_duration_s": 6.2
+    },
+    "T1_EXCHANGE+T1_SEC+T1_EXCHANGE_DATA+T3_ISSUER_IR_LEAD": {
+     "mode": "T1_EXCHANGE+T1_SEC+T1_EXCHANGE_DATA+T3_ISSUER_IR_LEAD",
+     "n": 6,
+     "core_pass": 6,
+     "all_pass": 6,
+     "tiers_allowed": [
+      "T1_EXCHANGE",
+      "T1_SEC",
+      "T1_EXCHANGE_DATA",
+      "T3_ISSUER_IR_LEAD"
+     ],
+     "avg_duration_s": 14.2
+    }
+   },
+   "direct_evidence": true
+  },
+  {
+   "id": "en:HK-0941.HK-2026-08-13-CASH_DIVIDEND",
+   "suite": "english_pilot",
+   "ticker": "0941.HK",
+   "region": "HK",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-08-13",
+   "ex_date": "2026-08-25",
+   "record_date": "2026-08-31",
+   "event_date": "2026-08-31",
+   "event_date_label": "Record date",
+   "payment_date": "2026-09-30",
+   "amount": 2.51,
+   "currency": "CNY",
+   "ex_date_basis": "explicit",
+   "currency_basis": "explicit",
+   "status": "verified",
+   "confidence": 5,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 2,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-08-13",
+    "amount_per_share": 2.51,
+    "record_date": "2026-08-31",
+    "payment_date": "2026-09-30",
+    "ex_date": "2026-08-25",
+    "currency": "CNY"
+   },
+   "agent": {
+    "announcement_date": "2026-08-13",
+    "amount_per_share": 2.51,
+    "record_date": "2026-08-31",
+    "payment_date": "2026-09-30",
+    "ex_date": "2026-08-25",
+    "currency": "CNY"
+   },
+   "missing": [],
+   "field_comparison": [
+    {
+     "field": "announcement_date",
+     "gt": "2026-08-13",
+     "agent": "2026-08-13",
+     "ok": true
+    },
+    {
+     "field": "amount_per_share",
+     "gt": 2.51,
+     "agent": 2.51,
+     "ok": true
+    },
+    {
+     "field": "record_date",
+     "gt": "2026-08-31",
+     "agent": "2026-08-31",
+     "ok": true
+    },
+    {
+     "field": "payment_date",
+     "gt": "2026-09-30",
+     "agent": "2026-09-30",
+     "ok": true
+    },
+    {
+     "field": "ex_date",
+     "gt": "2026-08-25",
+     "agent": "2026-08-25",
+     "ok": true
+    },
+    {
+     "field": "currency",
+     "gt": "CNY",
+     "agent": "CNY",
+     "ok": true
+    }
+   ],
+   "evidence": [
+    {
+     "field": "all",
+     "field_label": "HKEXnews dividend announcement form",
+     "value": "",
+     "quote": "Dividend declared RMB 2.51 per share Date of shareholders' approval Not applicable Information relating to Hong Kong share register Default currency and amount in which the dividend will be paid HKD 2.9003 per share Exchange rate RMB 1 : HKD 1.1555 Ex-dividend date 25 August 2026 Latest time to lodge transfer documen",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0813/2026081300280.pdf",
+     "host": "www1.hkexnews.hk",
+     "channel": "Exchange/T2",
+     "extractor": "T1_EXCHANGE",
+     "form": "",
+     "filed": "2026-08-13"
+    }
+   ],
+   "note_default": "English markets pilot (HKEX/HK); tiers: T1_EXCHANGE; see reports/english-markets-pilot-2026-12-16.md",
+   "metrics": {
+    "duration_s": 0,
+    "calls": 0,
+    "cost_usd": 0
+   },
+   "model": "rules-only",
+   "models": [],
+   "escalation_reason": [],
+   "tier_mode": {
+    "full": {
+     "pass": 6,
+     "n": 6
+    },
+    "t1f-only": {
+     "pass": 4,
+     "n": 6,
+     "tiers_allowed": [
+      "T1_EXCHANGE",
+      "T1_SEC"
+     ]
+    },
+    "t1f-plus-t1d": {
+     "pass": 6,
+     "n": 6,
+     "tiers_allowed": [
+      "T1_EXCHANGE",
+      "T1_SEC",
+      "T1_EXCHANGE_DATA"
+     ]
+    },
+    "t1f-plus-t3": {
+     "pass": 6,
+     "n": 6,
+     "tiers_allowed": [
+      "T1_EXCHANGE",
+      "T1_SEC",
+      "T3_ISSUER_IR_LEAD"
+     ]
+    },
+    "t3-only": {
+     "pass": 2,
+     "n": 6,
+     "tiers_allowed": [
+      "T3_ISSUER_IR_LEAD"
+     ]
+    }
+   },
+   "tier_ablation": {
+    "t1f-only": {
+     "mode": "t1f-only",
+     "n": 6,
+     "core_pass": 4,
+     "all_pass": 4,
+     "tiers_allowed": [
+      "T1_EXCHANGE",
+      "T1_SEC"
+     ],
+     "avg_duration_s": 6.0
+    },
+    "t1f-plus-t1d": {
+     "mode": "t1f-plus-t1d",
+     "n": 6,
+     "core_pass": 6,
+     "all_pass": 6,
+     "tiers_allowed": [
+      "T1_EXCHANGE",
+      "T1_SEC",
+      "T1_EXCHANGE_DATA"
+     ],
+     "avg_duration_s": 6.8
+    },
+    "t1f-plus-t3": {
+     "mode": "t1f-plus-t3",
+     "n": 6,
+     "core_pass": 6,
+     "all_pass": 6,
+     "tiers_allowed": [
+      "T1_EXCHANGE",
+      "T1_SEC",
+      "T3_ISSUER_IR_LEAD"
+     ],
+     "avg_duration_s": 10.2
+    },
+    "t3-only": {
+     "mode": "t3-only",
+     "n": 6,
+     "core_pass": 2,
+     "all_pass": 2,
+     "tiers_allowed": [
+      "T3_ISSUER_IR_LEAD"
+     ],
+     "avg_duration_s": 6.2
+    },
+    "T1_EXCHANGE+T1_SEC+T1_EXCHANGE_DATA+T3_ISSUER_IR_LEAD": {
+     "mode": "T1_EXCHANGE+T1_SEC+T1_EXCHANGE_DATA+T3_ISSUER_IR_LEAD",
+     "n": 6,
+     "core_pass": 6,
+     "all_pass": 6,
+     "tiers_allowed": [
+      "T1_EXCHANGE",
+      "T1_SEC",
+      "T1_EXCHANGE_DATA",
+      "T3_ISSUER_IR_LEAD"
+     ],
+     "avg_duration_s": 14.2
+    }
+   },
+   "direct_evidence": true
+  },
+  {
+   "id": "holdout:ABT:2026-09-17",
+   "suite": "holdout",
+   "ticker": "ABT",
+   "region": "US",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-09-17",
+   "ex_date": "2026-10-15",
+   "record_date": "2026-10-15",
+   "event_date": "2026-10-15",
+   "event_date_label": "Record date",
+   "payment_date": "2026-11-16",
+   "amount": "0.63",
+   "currency": "USD",
+   "ex_date_basis": "t_plus_1_derived",
+   "currency_basis": "symbol_derived",
+   "status": "verified",
+   "confidence": 4,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 1,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-09-17",
+    "amount_per_share": "0.63",
+    "record_date": "2026-10-15",
+    "payment_date": "2026-11-16",
+    "ex_date": "2026-10-15",
+    "currency": "USD"
+   },
+   "agent": {
+    "announcement_date": "2026-09-17",
+    "amount_per_share": "0.63",
+    "record_date": "2026-10-15",
+    "payment_date": "2026-11-16",
+    "ex_date": "2026-10-15",
+    "currency": "USD"
+   },
+   "missing": [],
+   "field_comparison": [
+    {
+     "field": "announcement_date",
+     "gt": "2026-09-17",
+     "agent": "2026-09-17",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "amount_per_share",
+     "gt": "0.63",
+     "agent": "0.63",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "record_date",
+     "gt": "2026-10-15",
+     "agent": "2026-10-15",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "payment_date",
+     "gt": "2026-11-16",
+     "agent": "2026-11-16",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "ex_date",
+     "gt": "2026-10-15",
+     "agent": "2026-10-15",
+     "ok": true,
+     "basis": "t_plus_1_derived"
+    },
+    {
+     "field": "currency",
+     "gt": "USD",
+     "agent": "USD",
+     "ok": true,
+     "basis": "symbol_derived"
+    }
+   ],
+   "evidence": [
+    {
+     "field": "all",
+     "field_label": "Holdout GT source",
+     "value": "0.63",
+     "quote": "The board of directors of Abbott (NYSE: ABT) today declared a quarterly common dividend of 63 cents per share. ... The cash dividend is payable Nov. 16, 2026, to shareholders of record at the close of business on Oct. 15, 2026.",
+     "url": "https://abbott.mediaroom.com/2026-09-17-Abbott-declares-411th-consecutive-quarterly-dividend",
+     "host": "abbott.mediaroom.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "issuer_press_release",
+     "form": "",
+     "filed": "2026-09-17"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date (T+1 derived)",
+     "value": "2026-10-15",
+     "quote": "US T+1 settlement (effective 2024-05-28): ex-date equals the record date, which is an exchange business day. Derived, not quoted.",
+     "url": "",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "t_plus_1_derived_ex_date_v1",
+     "form": "",
+     "filed": ""
+    },
+    {
+     "field": "currency",
+     "field_label": "Currency (evidence-derived)",
+     "value": "USD",
+     "quote": "USD derived from amount-context evidence (symbol_derived)",
+     "url": "https://abbott.mediaroom.com/2026-09-17-Abbott-declares-411th-consecutive-quarterly-dividend",
+     "host": "abbott.mediaroom.com",
+     "channel": "Derived/T1 rule",
+     "extractor": "currency_evidence_derived_v1",
+     "form": "",
+     "filed": "2026-09-17"
+    }
+   ],
+   "mode_results": [
+    {
+     "mode": "auto_ir",
+     "label": "auto-IR/Q4 (no manual leads)",
+     "success": true,
+     "missing": [],
+     "got": {
+      "announcement_date": "2026-09-17",
+      "amount_per_share": "0.63",
+      "record_date": "2026-10-15",
+      "payment_date": "2026-11-16",
+      "ex_date": "2026-10-15",
+      "currency": "USD"
+     },
+     "currency_basis": "symbol_derived",
+     "ex_date_basis": "t_plus_1_derived"
+    },
+    {
+     "mode": "registry_off",
+     "label": "registry-off (SEC-only)",
+     "success": true,
+     "missing": [],
+     "got": {
+      "announcement_date": "2026-09-17",
+      "record_date": "2026-10-15",
+      "ex_date": "2026-10-15",
+      "currency": "USD"
+     },
+     "currency_basis": "symbol_derived",
+     "ex_date_basis": "t_plus_1_derived"
+    }
+   ],
+   "note_default": "Unseen-issuer US dividend holdout-20; auto-IR/Q4 12/20 vs registry-off 5/20; see reports/us-dividend-holdout-20-2026-12-16.md",
+   "metrics": {
+    "duration_s": 0,
+    "calls": 0,
+    "cost_usd": 0
+   },
+   "model": "rules-only",
+   "models": [],
+   "escalation_reason": [],
+   "direct_evidence": false
+  },
+  {
+   "id": "holdout:BAX:2026-10-28",
+   "suite": "holdout",
+   "ticker": "BAX",
+   "region": "US",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-10-28",
+   "ex_date": "2026-11-27",
+   "record_date": "2026-11-27",
+   "event_date": "2026-11-27",
+   "event_date_label": "Record date",
+   "payment_date": "2027-01-04",
+   "amount": "0.01",
+   "currency": "USD",
+   "ex_date_basis": "t_plus_1_derived",
+   "currency_basis": "symbol_derived",
+   "status": "verified",
+   "confidence": 4,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 1,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-10-28",
+    "amount_per_share": "0.01",
+    "record_date": "2026-11-27",
+    "payment_date": "2027-01-04",
+    "ex_date": "2026-11-27",
+    "currency": "USD"
+   },
+   "agent": {
+    "announcement_date": "2026-10-28",
+    "amount_per_share": "0.01",
+    "record_date": "2026-11-27",
+    "payment_date": "2027-01-04",
+    "ex_date": "2026-11-27",
+    "currency": "USD"
+   },
+   "missing": [],
+   "field_comparison": [
+    {
+     "field": "announcement_date",
+     "gt": "2026-10-28",
+     "agent": "2026-10-28",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "amount_per_share",
+     "gt": "0.01",
+     "agent": "0.01",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "record_date",
+     "gt": "2026-11-27",
+     "agent": "2026-11-27",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "payment_date",
+     "gt": "2027-01-04",
+     "agent": "2027-01-04",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "ex_date",
+     "gt": "2026-11-27",
+     "agent": "2026-11-27",
+     "ok": true,
+     "basis": "t_plus_1_derived"
+    },
+    {
+     "field": "currency",
+     "gt": "USD",
+     "agent": "USD",
+     "ok": true,
+     "basis": "symbol_derived"
+    }
+   ],
+   "evidence": [
+    {
+     "field": "all",
+     "field_label": "Holdout GT source",
+     "value": "0.01",
+     "quote": "Effective October 28, 2026, the Company's Board of Directors declared a quarterly cash dividend of $0.01 per share ... The dividend is payable on January 4, 2027, to stockholders of record as of November 27, 2026.",
+     "url": "https://www.sec.gov/Archives/edgar/data/10456/000001045626000004/0000010456-26-000004.txt",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "sec_filing",
+     "form": "",
+     "filed": "2026-10-28"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date (T+1 derived)",
+     "value": "2026-11-27",
+     "quote": "US T+1 settlement (effective 2024-05-28): ex-date equals the record date, which is an exchange business day. Derived, not quoted.",
+     "url": "",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "t_plus_1_derived_ex_date_v1",
+     "form": "",
+     "filed": ""
+    },
+    {
+     "field": "currency",
+     "field_label": "Currency (evidence-derived)",
+     "value": "USD",
+     "quote": "USD derived from amount-context evidence (symbol_derived)",
+     "url": "https://www.sec.gov/Archives/edgar/data/10456/000001045626000004/0000010456-26-000004.txt",
+     "host": "www.sec.gov",
+     "channel": "Derived/T1 rule",
+     "extractor": "currency_evidence_derived_v1",
+     "form": "",
+     "filed": "2026-10-28"
+    }
+   ],
+   "mode_results": [
+    {
+     "mode": "auto_ir",
+     "label": "auto-IR/Q4 (no manual leads)",
+     "success": true,
+     "missing": [],
+     "got": {
+      "announcement_date": "2026-10-28",
+      "amount_per_share": "0.01",
+      "record_date": "2026-11-27",
+      "payment_date": "2027-01-04",
+      "ex_date": "2026-11-27",
+      "currency": "USD"
+     },
+     "currency_basis": "symbol_derived",
+     "ex_date_basis": "t_plus_1_derived"
+    },
+    {
+     "mode": "registry_off",
+     "label": "registry-off (SEC-only)",
+     "success": true,
+     "missing": [],
+     "got": {
+      "announcement_date": "2026-10-28",
+      "record_date": "2026-11-27",
+      "ex_date": "2026-11-27",
+      "currency": "USD"
+     },
+     "currency_basis": "symbol_derived",
+     "ex_date_basis": "t_plus_1_derived"
+    }
+   ],
+   "note_default": "Unseen-issuer US dividend holdout-20; auto-IR/Q4 12/20 vs registry-off 5/20; see reports/us-dividend-holdout-20-2026-12-16.md",
+   "metrics": {
+    "duration_s": 0,
+    "calls": 0,
+    "cost_usd": 0
+   },
+   "model": "rules-only",
+   "models": [],
+   "escalation_reason": [],
+   "direct_evidence": false
+  },
+  {
+   "id": "holdout:BLK:2026-11-18",
+   "suite": "holdout",
+   "ticker": "BLK",
+   "region": "US",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-11-18",
+   "ex_date": "2026-12-08",
+   "record_date": "2026-12-08",
+   "event_date": "2026-12-08",
+   "event_date_label": "Record date",
+   "payment_date": "2026-12-22",
+   "amount": "5.73",
+   "currency": "USD",
+   "ex_date_basis": "explicit",
+   "currency_basis": "symbol_derived",
+   "status": "verified",
+   "confidence": 4,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 1,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-11-18",
+    "amount_per_share": "5.73",
+    "record_date": "2026-12-08",
+    "payment_date": "2026-12-22",
+    "ex_date": "2026-12-08",
+    "currency": "USD"
+   },
+   "agent": {
+    "announcement_date": "2026-11-18",
+    "amount_per_share": "5.73",
+    "record_date": "2026-12-08",
+    "payment_date": "2026-12-22",
+    "ex_date": "2026-12-08",
+    "currency": "USD"
+   },
+   "missing": [],
+   "field_comparison": [
+    {
+     "field": "announcement_date",
+     "gt": "2026-11-18",
+     "agent": "2026-11-18",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "amount_per_share",
+     "gt": "5.73",
+     "agent": "5.73",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "record_date",
+     "gt": "2026-12-08",
+     "agent": "2026-12-08",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "payment_date",
+     "gt": "2026-12-22",
+     "agent": "2026-12-22",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "ex_date",
+     "gt": "2026-12-08",
+     "agent": "2026-12-08",
+     "ok": true,
+     "basis": "explicit"
+    },
+    {
+     "field": "currency",
+     "gt": "USD",
+     "agent": "USD",
+     "ok": true,
+     "basis": "symbol_derived"
+    }
+   ],
+   "evidence": [
+    {
+     "field": "all",
+     "field_label": "Holdout GT source",
+     "value": "5.73",
+     "quote": "BlackRock, Inc. (NYSE:BLK) today announced that its Board of Directors has declared a quarterly cash dividend of $5.73 per share of common stock, payable December 22, 2026 to shareholders of record at the close of business on December 8, 2026.",
+     "url": "https://ir.blackrock.com/news-and-events/press-releases/press-releases-details/2026/BlackRock-Declares-Quarterly-Dividend-of-5-73-on-Common-Stock-2a2ddcea5/",
+     "host": "ir.blackrock.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "issuer_press_release",
+     "form": "",
+     "filed": "2026-11-18"
+    },
+    {
+     "field": "currency",
+     "field_label": "Currency (evidence-derived)",
+     "value": "USD",
+     "quote": "USD derived from amount-context evidence (symbol_derived)",
+     "url": "https://ir.blackrock.com/news-and-events/press-releases/press-releases-details/2026/BlackRock-Declares-Quarterly-Dividend-of-5-73-on-Common-Stock-2a2ddcea5/",
+     "host": "ir.blackrock.com",
+     "channel": "Derived/T1 rule",
+     "extractor": "currency_evidence_derived_v1",
+     "form": "",
+     "filed": "2026-11-18"
+    }
+   ],
+   "mode_results": [
+    {
+     "mode": "auto_ir",
+     "label": "auto-IR/Q4 (no manual leads)",
+     "success": true,
+     "missing": [],
+     "got": {
+      "announcement_date": "2026-11-18",
+      "amount_per_share": "5.73",
+      "record_date": "2026-12-08",
+      "payment_date": "2026-12-22",
+      "ex_date": "2026-12-08",
+      "currency": "USD"
+     },
+     "currency_basis": "symbol_derived",
+     "ex_date_basis": "explicit"
+    },
+    {
+     "mode": "registry_off",
+     "label": "registry-off (SEC-only)",
+     "success": false,
+     "missing": [
+      "record_date",
+      "payment_date",
+      "ex_date"
+     ],
+     "got": {
+      "announcement_date": "2026-11-18",
+      "currency": "USD"
+     },
+     "currency_basis": "missing",
+     "ex_date_basis": "missing"
+    }
+   ],
+   "note_default": "Unseen-issuer US dividend holdout-20; auto-IR/Q4 12/20 vs registry-off 5/20; see reports/us-dividend-holdout-20-2026-12-16.md",
+   "metrics": {
+    "duration_s": 0,
+    "calls": 0,
+    "cost_usd": 0
+   },
+   "model": "rules-only",
+   "models": [],
+   "escalation_reason": [],
+   "direct_evidence": false
+  },
+  {
+   "id": "holdout:CAT:2026-10-14",
+   "suite": "holdout",
+   "ticker": "CAT",
+   "region": "US",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-10-14",
+   "ex_date": "2026-10-26",
+   "record_date": "2026-10-26",
+   "event_date": "2026-10-26",
+   "event_date_label": "Record date",
+   "payment_date": "2026-11-19",
+   "amount": "1.63",
+   "currency": "USD",
+   "ex_date_basis": "missing",
+   "currency_basis": "missing",
+   "status": "indicative",
+   "confidence": 2,
+   "confidence_parts": {
+    "completeness": 0,
+    "authority": 1,
+    "verification": 0
+   },
+   "gt_match": false,
+   "gt": {
+    "announcement_date": "2026-10-14",
+    "amount_per_share": "1.63",
+    "record_date": "2026-10-26",
+    "payment_date": "2026-11-19",
+    "ex_date": "2026-10-26",
+    "currency": "USD"
+   },
+   "agent": {
+    "announcement_date": "2026-10-14",
+    "amount_per_share": "1.63",
+    "currency": "USD"
+   },
+   "missing": [
+    "record_date",
+    "payment_date",
+    "ex_date"
+   ],
+   "field_comparison": [
+    {
+     "field": "announcement_date",
+     "gt": "2026-10-14",
+     "agent": "2026-10-14",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "amount_per_share",
+     "gt": "1.63",
+     "agent": "1.63",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "record_date",
+     "gt": "2026-10-26",
+     "agent": null,
+     "ok": false,
+     "basis": ""
+    },
+    {
+     "field": "payment_date",
+     "gt": "2026-11-19",
+     "agent": null,
+     "ok": false,
+     "basis": ""
+    },
+    {
+     "field": "ex_date",
+     "gt": "2026-10-26",
+     "agent": null,
+     "ok": false,
+     "basis": "missing"
+    },
+    {
+     "field": "currency",
+     "gt": "USD",
+     "agent": "USD",
+     "ok": true,
+     "basis": "missing"
+    }
+   ],
+   "evidence": [
+    {
+     "field": "all",
+     "field_label": "Holdout GT source",
+     "value": "1.63",
+     "quote": "The Board of Directors of Caterpillar Inc. (NYSE: CAT) voted to maintain the quarterly dividend of one dollar and sixty-three cents ($1.63) per share of common stock payable Nov. 19 to shareholders of record at the close of business Oct. 26.",
+     "url": "https://investors.caterpillar.com/news/news-details/2026/Caterpillar-Inc--Maintains-Dividend-6d7c77af4/default.aspx",
+     "host": "investors.caterpillar.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "issuer_press_release",
+     "form": "",
+     "filed": "2026-10-14"
+    }
+   ],
+   "mode_results": [
+    {
+     "mode": "auto_ir",
+     "label": "auto-IR/Q4 (no manual leads)",
+     "success": false,
+     "missing": [
+      "record_date",
+      "payment_date",
+      "ex_date"
+     ],
+     "got": {
+      "announcement_date": "2026-10-14",
+      "amount_per_share": "1.63",
+      "currency": "USD"
+     },
+     "currency_basis": "missing",
+     "ex_date_basis": "missing"
+    },
+    {
+     "mode": "registry_off",
+     "label": "registry-off (SEC-only)",
+     "success": false,
+     "missing": [
+      "record_date",
+      "payment_date",
+      "ex_date"
+     ],
+     "got": {
+      "announcement_date": "2026-10-14",
+      "currency": "USD"
+     },
+     "currency_basis": "missing",
+     "ex_date_basis": "missing"
+    }
+   ],
+   "note_default": "Unseen-issuer US dividend holdout-20; auto-IR/Q4 12/20 vs registry-off 5/20; see reports/us-dividend-holdout-20-2026-12-16.md",
+   "metrics": {
+    "duration_s": 0,
+    "calls": 0,
+    "cost_usd": 0
+   },
+   "model": "rules-only",
+   "models": [],
+   "escalation_reason": [],
+   "direct_evidence": false
+  },
+  {
+   "id": "holdout:CPB:2026-11-17",
+   "suite": "holdout",
+   "ticker": "CPB",
+   "region": "US",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-11-17",
+   "ex_date": "2027-01-14",
+   "record_date": "2027-01-14",
+   "event_date": "2027-01-14",
+   "event_date_label": "Record date",
+   "payment_date": "2027-02-08",
+   "amount": "0.25",
+   "currency": "USD",
+   "ex_date_basis": "t_plus_1_derived",
+   "currency_basis": "explicit",
+   "status": "verified",
+   "confidence": 4,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 1,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-11-17",
+    "amount_per_share": "0.25",
+    "record_date": "2027-01-14",
+    "payment_date": "2027-02-08",
+    "ex_date": "2027-01-14",
+    "currency": "USD"
+   },
+   "agent": {
+    "announcement_date": "2026-11-17",
+    "amount_per_share": "0.25",
+    "record_date": "2027-01-14",
+    "payment_date": "2027-02-08",
+    "ex_date": "2027-01-14",
+    "currency": "USD"
+   },
+   "missing": [],
+   "field_comparison": [
+    {
+     "field": "announcement_date",
+     "gt": "2026-11-17",
+     "agent": "2026-11-17",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "amount_per_share",
+     "gt": "0.25",
+     "agent": "0.25",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "record_date",
+     "gt": "2027-01-14",
+     "agent": "2027-01-14",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "payment_date",
+     "gt": "2027-02-08",
+     "agent": "2027-02-08",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "ex_date",
+     "gt": "2027-01-14",
+     "agent": "2027-01-14",
+     "ok": true,
+     "basis": "t_plus_1_derived"
+    },
+    {
+     "field": "currency",
+     "gt": "USD",
+     "agent": "USD",
+     "ok": true,
+     "basis": "explicit"
+    }
+   ],
+   "evidence": [
+    {
+     "field": "all",
+     "field_label": "Holdout GT source",
+     "value": "0.25",
+     "quote": "The Board of Directors of The Campbell's Company (NASDAQ:CPB) (Campbell's) today declared a regular quarterly dividend on the company's capital stock of $0.25 per share. The quarterly dividend is payable February 8, 2027, to shareholders of record at the close of business as of January 14, 2027.",
+     "url": "https://investor.thecampbellscompany.com/news-releases/news-release-details/campbells-company-declares-quarterly-dividend-5",
+     "host": "investor.thecampbellscompany.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "issuer_press_release",
+     "form": "",
+     "filed": "2026-11-17"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date (T+1 derived)",
+     "value": "2027-01-14",
+     "quote": "US T+1 settlement (effective 2024-05-28): ex-date equals the record date, which is an exchange business day. Derived, not quoted.",
+     "url": "",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "t_plus_1_derived_ex_date_v1",
+     "form": "",
+     "filed": ""
+    },
+    {
+     "field": "currency",
+     "field_label": "Currency (explicit/XBRL)",
+     "value": "USD",
+     "quote": "USD explicit in source/XBRL unit",
+     "url": "https://investor.thecampbellscompany.com/news-releases/news-release-details/campbells-company-declares-quarterly-dividend-5",
+     "host": "investor.thecampbellscompany.com",
+     "channel": "SEC/T1",
+     "extractor": "currency_explicit_v1",
+     "form": "",
+     "filed": "2026-11-17"
+    }
+   ],
+   "mode_results": [
+    {
+     "mode": "auto_ir",
+     "label": "auto-IR/Q4 (no manual leads)",
+     "success": true,
+     "missing": [],
+     "got": {
+      "announcement_date": "2026-11-17",
+      "amount_per_share": "0.25",
+      "record_date": "2027-01-14",
+      "payment_date": "2027-02-08",
+      "ex_date": "2027-01-14",
+      "currency": "USD"
+     },
+     "currency_basis": "explicit",
+     "ex_date_basis": "t_plus_1_derived"
+    },
+    {
+     "mode": "registry_off",
+     "label": "registry-off (SEC-only)",
+     "success": true,
+     "missing": [],
+     "got": {
+      "announcement_date": "2026-11-17",
+      "currency": "USD"
+     },
+     "currency_basis": "explicit",
+     "ex_date_basis": "t_plus_1_derived"
+    }
+   ],
+   "note_default": "Unseen-issuer US dividend holdout-20; auto-IR/Q4 12/20 vs registry-off 5/20; see reports/us-dividend-holdout-20-2026-12-16.md",
+   "metrics": {
+    "duration_s": 0,
+    "calls": 0,
+    "cost_usd": 0
+   },
+   "model": "rules-only",
+   "models": [],
+   "escalation_reason": [],
+   "direct_evidence": false
+  },
+  {
+   "id": "holdout:ETN:2026-10-27",
+   "suite": "holdout",
+   "ticker": "ETN",
+   "region": "US",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-10-27",
+   "ex_date": "2026-11-10",
+   "record_date": "2026-11-10",
+   "event_date": "2026-11-10",
+   "event_date_label": "Record date",
+   "payment_date": "2026-11-27",
+   "amount": "1.10",
+   "currency": "USD",
+   "ex_date_basis": "missing",
+   "currency_basis": "missing",
+   "status": "indicative",
+   "confidence": 2,
+   "confidence_parts": {
+    "completeness": 0,
+    "authority": 1,
+    "verification": 0
+   },
+   "gt_match": false,
+   "gt": {
+    "announcement_date": "2026-10-27",
+    "amount_per_share": "1.10",
+    "record_date": "2026-11-10",
+    "payment_date": "2026-11-27",
+    "ex_date": "2026-11-10",
+    "currency": "USD"
+   },
+   "agent": {
+    "announcement_date": "2026-10-27",
+    "amount_per_share": "1.10",
+    "record_date": "2026-03-10",
+    "payment_date": "2026-03-27",
+    "ex_date": "2026-03-10",
+    "currency": "USD"
+   },
+   "missing": [
+    "record_date",
+    "payment_date",
+    "ex_date"
+   ],
+   "field_comparison": [
+    {
+     "field": "announcement_date",
+     "gt": "2026-10-27",
+     "agent": "2026-10-27",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "amount_per_share",
+     "gt": "1.10",
+     "agent": "1.10",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "record_date",
+     "gt": "2026-11-10",
+     "agent": "2026-03-10",
+     "ok": false,
+     "basis": ""
+    },
+    {
+     "field": "payment_date",
+     "gt": "2026-11-27",
+     "agent": "2026-03-27",
+     "ok": false,
+     "basis": ""
+    },
+    {
+     "field": "ex_date",
+     "gt": "2026-11-10",
+     "agent": "2026-03-10",
+     "ok": false,
+     "basis": "missing"
+    },
+    {
+     "field": "currency",
+     "gt": "USD",
+     "agent": "USD",
+     "ok": true,
+     "basis": "missing"
+    }
+   ],
+   "evidence": [
+    {
+     "field": "all",
+     "field_label": "Holdout GT source",
+     "value": "1.10",
+     "quote": "The Board of Directors of intelligent power management company Eaton (NYSE:ETN) today declared a quarterly dividend of $1.10 per ordinary share. The dividend is payable November 27, 2026, to shareholders of record at the close of business on November 10, 2026.",
+     "url": "https://www.eaton.com/us/en-us/company/news-insights/news-releases/2026/eaton-declares-quarterly-dividend-payable-November-26.html",
+     "host": "www.eaton.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "issuer_press_release",
+     "form": "",
+     "filed": "2026-10-27"
+    }
+   ],
+   "mode_results": [
+    {
+     "mode": "auto_ir",
+     "label": "auto-IR/Q4 (no manual leads)",
+     "success": false,
+     "missing": [
+      "record_date",
+      "payment_date",
+      "ex_date"
+     ],
+     "got": {
+      "announcement_date": "2026-10-27",
+      "amount_per_share": "1.10",
+      "record_date": "2026-03-10",
+      "payment_date": "2026-03-27",
+      "ex_date": "2026-03-10",
+      "currency": "USD"
+     },
+     "currency_basis": "missing",
+     "ex_date_basis": "missing"
+    },
+    {
+     "mode": "registry_off",
+     "label": "registry-off (SEC-only)",
+     "success": false,
+     "missing": [
+      "record_date",
+      "payment_date",
+      "ex_date"
+     ],
+     "got": {
+      "announcement_date": "2026-10-27",
+      "currency": "USD"
+     },
+     "currency_basis": "missing",
+     "ex_date_basis": "missing"
+    }
+   ],
+   "note_default": "Unseen-issuer US dividend holdout-20; auto-IR/Q4 12/20 vs registry-off 5/20; see reports/us-dividend-holdout-20-2026-12-16.md",
+   "metrics": {
+    "duration_s": 0,
+    "calls": 0,
+    "cost_usd": 0
+   },
+   "model": "rules-only",
+   "models": [],
+   "escalation_reason": [],
+   "direct_evidence": false
+  },
+  {
+   "id": "holdout:GIS:2026-11-16",
+   "suite": "holdout",
+   "ticker": "GIS",
+   "region": "US",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-11-16",
+   "ex_date": "2027-01-11",
+   "record_date": "2027-01-11",
+   "event_date": "2027-01-11",
+   "event_date_label": "Record date",
+   "payment_date": "2027-02-01",
+   "amount": "0.61",
+   "currency": "USD",
+   "ex_date_basis": "t_plus_1_derived",
+   "currency_basis": "symbol_derived",
+   "status": "verified",
+   "confidence": 4,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 1,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-11-16",
+    "amount_per_share": "0.61",
+    "record_date": "2027-01-11",
+    "payment_date": "2027-02-01",
+    "ex_date": "2027-01-11",
+    "currency": "USD"
+   },
+   "agent": {
+    "announcement_date": "2026-11-16",
+    "amount_per_share": "0.61",
+    "record_date": "2027-01-11",
+    "payment_date": "2027-02-01",
+    "ex_date": "2027-01-11",
+    "currency": "USD"
+   },
+   "missing": [],
+   "field_comparison": [
+    {
+     "field": "announcement_date",
+     "gt": "2026-11-16",
+     "agent": "2026-11-16",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "amount_per_share",
+     "gt": "0.61",
+     "agent": "0.61",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "record_date",
+     "gt": "2027-01-11",
+     "agent": "2027-01-11",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "payment_date",
+     "gt": "2027-02-01",
+     "agent": "2027-02-01",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "ex_date",
+     "gt": "2027-01-11",
+     "agent": "2027-01-11",
+     "ok": true,
+     "basis": "t_plus_1_derived"
+    },
+    {
+     "field": "currency",
+     "gt": "USD",
+     "agent": "USD",
+     "ok": true,
+     "basis": "symbol_derived"
+    }
+   ],
+   "evidence": [
+    {
+     "field": "all",
+     "field_label": "Holdout GT source",
+     "value": "0.61",
+     "quote": "The General Mills Board of Directors has declared a quarterly dividend at the prevailing rate of $0.61 per share, payable Feb. 1, 2027, to shareholders of record as of Jan. 11, 2027.",
+     "url": "https://investors.generalmills.com/press-releases/press-release-details/2026/General-Mills-Quarterly-Dividend-Declared/",
+     "host": "investors.generalmills.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "issuer_press_release",
+     "form": "",
+     "filed": "2026-11-16"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date (T+1 derived)",
+     "value": "2027-01-11",
+     "quote": "US T+1 settlement (effective 2024-05-28): ex-date equals the record date, which is an exchange business day. Derived, not quoted.",
+     "url": "",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "t_plus_1_derived_ex_date_v1",
+     "form": "",
+     "filed": ""
+    },
+    {
+     "field": "currency",
+     "field_label": "Currency (evidence-derived)",
+     "value": "USD",
+     "quote": "USD derived from amount-context evidence (symbol_derived)",
+     "url": "https://investors.generalmills.com/press-releases/press-release-details/2026/General-Mills-Quarterly-Dividend-Declared/",
+     "host": "investors.generalmills.com",
+     "channel": "Derived/T1 rule",
+     "extractor": "currency_evidence_derived_v1",
+     "form": "",
+     "filed": "2026-11-16"
+    }
+   ],
+   "mode_results": [
+    {
+     "mode": "auto_ir",
+     "label": "auto-IR/Q4 (no manual leads)",
+     "success": true,
+     "missing": [],
+     "got": {
+      "announcement_date": "2026-11-16",
+      "amount_per_share": "0.61",
+      "record_date": "2027-01-11",
+      "payment_date": "2027-02-01",
+      "ex_date": "2027-01-11",
+      "currency": "USD"
+     },
+     "currency_basis": "symbol_derived",
+     "ex_date_basis": "t_plus_1_derived"
+    },
+    {
+     "mode": "registry_off",
+     "label": "registry-off (SEC-only)",
+     "success": false,
+     "missing": [
+      "record_date",
+      "payment_date",
+      "ex_date"
+     ],
+     "got": {
+      "announcement_date": "2026-11-16",
+      "currency": "USD"
+     },
+     "currency_basis": "missing",
+     "ex_date_basis": "missing"
+    }
+   ],
+   "note_default": "Unseen-issuer US dividend holdout-20; auto-IR/Q4 12/20 vs registry-off 5/20; see reports/us-dividend-holdout-20-2026-12-16.md",
+   "metrics": {
+    "duration_s": 0,
+    "calls": 0,
+    "cost_usd": 0
+   },
+   "model": "rules-only",
+   "models": [],
+   "escalation_reason": [],
+   "direct_evidence": false
+  },
+  {
+   "id": "holdout:GS:2026-10-12",
+   "suite": "holdout",
+   "ticker": "GS",
+   "region": "US",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-10-12",
+   "ex_date": "2026-12-02",
+   "record_date": "2026-12-02",
+   "event_date": "2026-12-02",
+   "event_date_label": "Record date",
+   "payment_date": "2026-12-30",
+   "amount": "5.00",
+   "currency": "USD",
+   "ex_date_basis": "t_plus_1_derived",
+   "currency_basis": "explicit",
+   "status": "verified",
+   "confidence": 4,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 1,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-10-12",
+    "amount_per_share": "5.00",
+    "record_date": "2026-12-02",
+    "payment_date": "2026-12-30",
+    "ex_date": "2026-12-02",
+    "currency": "USD"
+   },
+   "agent": {
+    "announcement_date": "2026-10-12",
+    "amount_per_share": "5.00",
+    "record_date": "2026-12-02",
+    "payment_date": "2026-12-30",
+    "ex_date": "2026-12-02",
+    "currency": "USD"
+   },
+   "missing": [],
+   "field_comparison": [
+    {
+     "field": "announcement_date",
+     "gt": "2026-10-12",
+     "agent": "2026-10-12",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "amount_per_share",
+     "gt": "5.00",
+     "agent": "5.00",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "record_date",
+     "gt": "2026-12-02",
+     "agent": "2026-12-02",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "payment_date",
+     "gt": "2026-12-30",
+     "agent": "2026-12-30",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "ex_date",
+     "gt": "2026-12-02",
+     "agent": "2026-12-02",
+     "ok": true,
+     "basis": "t_plus_1_derived"
+    },
+    {
+     "field": "currency",
+     "gt": "USD",
+     "agent": "USD",
+     "ok": true,
+     "basis": "explicit"
+    }
+   ],
+   "evidence": [
+    {
+     "field": "all",
+     "field_label": "Holdout GT source",
+     "value": "5.00",
+     "quote": "On October 12, 2026, the Board of Directors of The Goldman Sachs Group, Inc. declared a dividend of $5.00 per common share to be paid on December 30, 2026 to common shareholders of record on December 2, 2026.",
+     "url": "https://www.sec.gov/Archives/edgar/data/886982/000088698226000529/a3q26gsearningsresults.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "sec_filing",
+     "form": "",
+     "filed": "2026-10-12"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date (T+1 derived)",
+     "value": "2026-12-02",
+     "quote": "US T+1 settlement (effective 2024-05-28): ex-date equals the record date, which is an exchange business day. Derived, not quoted.",
+     "url": "",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "t_plus_1_derived_ex_date_v1",
+     "form": "",
+     "filed": ""
+    },
+    {
+     "field": "currency",
+     "field_label": "Currency (explicit/XBRL)",
+     "value": "USD",
+     "quote": "USD explicit in source/XBRL unit",
+     "url": "https://www.sec.gov/Archives/edgar/data/886982/000088698226000529/a3q26gsearningsresults.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "currency_explicit_v1",
+     "form": "",
+     "filed": "2026-10-12"
+    }
+   ],
+   "mode_results": [
+    {
+     "mode": "auto_ir",
+     "label": "auto-IR/Q4 (no manual leads)",
+     "success": true,
+     "missing": [],
+     "got": {
+      "announcement_date": "2026-10-12",
+      "amount_per_share": "5.00",
+      "record_date": "2026-12-02",
+      "payment_date": "2026-12-30",
+      "ex_date": "2026-12-02",
+      "currency": "USD"
+     },
+     "currency_basis": "explicit",
+     "ex_date_basis": "t_plus_1_derived"
+    },
+    {
+     "mode": "registry_off",
+     "label": "registry-off (SEC-only)",
+     "success": true,
+     "missing": [],
+     "got": {
+      "announcement_date": "2026-10-12",
+      "record_date": "2026-12-02",
+      "ex_date": "2026-12-02",
+      "currency": "USD"
+     },
+     "currency_basis": "explicit",
+     "ex_date_basis": "t_plus_1_derived"
+    }
+   ],
+   "note_default": "Unseen-issuer US dividend holdout-20; auto-IR/Q4 12/20 vs registry-off 5/20; see reports/us-dividend-holdout-20-2026-12-16.md",
+   "metrics": {
+    "duration_s": 0,
+    "calls": 0,
+    "cost_usd": 0
+   },
+   "model": "rules-only",
+   "models": [],
+   "escalation_reason": [],
+   "direct_evidence": false
+  },
+  {
+   "id": "holdout:HLT:2026-10-27",
+   "suite": "holdout",
+   "ticker": "HLT",
+   "region": "US",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-10-27",
+   "ex_date": "2026-12-01",
+   "record_date": "2026-12-01",
+   "event_date": "2026-12-01",
+   "event_date_label": "Record date",
+   "payment_date": "2026-12-29",
+   "amount": "0.15",
+   "currency": "USD",
+   "ex_date_basis": "t_plus_1_derived",
+   "currency_basis": "symbol_derived",
+   "status": "verified",
+   "confidence": 4,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 1,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-10-27",
+    "amount_per_share": "0.15",
+    "record_date": "2026-12-01",
+    "payment_date": "2026-12-29",
+    "ex_date": "2026-12-01",
+    "currency": "USD"
+   },
+   "agent": {
+    "announcement_date": "2026-10-27",
+    "amount_per_share": "0.15",
+    "record_date": "2026-12-01",
+    "payment_date": "2026-12-29",
+    "ex_date": "2026-12-01",
+    "currency": "USD"
+   },
+   "missing": [],
+   "field_comparison": [
+    {
+     "field": "announcement_date",
+     "gt": "2026-10-27",
+     "agent": "2026-10-27",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "amount_per_share",
+     "gt": "0.15",
+     "agent": "0.15",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "record_date",
+     "gt": "2026-12-01",
+     "agent": "2026-12-01",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "payment_date",
+     "gt": "2026-12-29",
+     "agent": "2026-12-29",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "ex_date",
+     "gt": "2026-12-01",
+     "agent": "2026-12-01",
+     "ok": true,
+     "basis": "t_plus_1_derived"
+    },
+    {
+     "field": "currency",
+     "gt": "USD",
+     "agent": "USD",
+     "ok": true,
+     "basis": "symbol_derived"
+    }
+   ],
+   "evidence": [
+    {
+     "field": "all",
+     "field_label": "Holdout GT source",
+     "value": "0.15",
+     "quote": "In October 2026, our board of directors authorized a regular quarterly cash dividend of $0.15 per share of common stock to be paid on December 29, 2026 to holders of record of our common stock as of the close of business on December 1, 2026.",
+     "url": "https://www.sec.gov/Archives/edgar/data/1585689/000158568926000049/0001585689-26-000049.txt",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "sec_filing",
+     "form": "",
+     "filed": "2026-10-27"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date (T+1 derived)",
+     "value": "2026-12-01",
+     "quote": "US T+1 settlement (effective 2024-05-28): ex-date equals the record date, which is an exchange business day. Derived, not quoted.",
+     "url": "",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "t_plus_1_derived_ex_date_v1",
+     "form": "",
+     "filed": ""
+    },
+    {
+     "field": "currency",
+     "field_label": "Currency (evidence-derived)",
+     "value": "USD",
+     "quote": "USD derived from amount-context evidence (symbol_derived)",
+     "url": "https://www.sec.gov/Archives/edgar/data/1585689/000158568926000049/0001585689-26-000049.txt",
+     "host": "www.sec.gov",
+     "channel": "Derived/T1 rule",
+     "extractor": "currency_evidence_derived_v1",
+     "form": "",
+     "filed": "2026-10-27"
+    }
+   ],
+   "mode_results": [
+    {
+     "mode": "auto_ir",
+     "label": "auto-IR/Q4 (no manual leads)",
+     "success": true,
+     "missing": [],
+     "got": {
+      "announcement_date": "2026-10-27",
+      "amount_per_share": "0.15",
+      "record_date": "2026-12-01",
+      "payment_date": "2026-12-29",
+      "ex_date": "2026-12-01",
+      "currency": "USD"
+     },
+     "currency_basis": "symbol_derived",
+     "ex_date_basis": "t_plus_1_derived"
+    },
+    {
+     "mode": "registry_off",
+     "label": "registry-off (SEC-only)",
+     "success": true,
+     "missing": [],
+     "got": {
+      "announcement_date": "2026-10-27",
+      "record_date": "2026-12-01",
+      "ex_date": "2026-12-01",
+      "currency": "USD"
+     },
+     "currency_basis": "symbol_derived",
+     "ex_date_basis": "t_plus_1_derived"
+    }
+   ],
+   "note_default": "Unseen-issuer US dividend holdout-20; auto-IR/Q4 12/20 vs registry-off 5/20; see reports/us-dividend-holdout-20-2026-12-16.md",
+   "metrics": {
+    "duration_s": 0,
+    "calls": 0,
+    "cost_usd": 0
+   },
+   "model": "rules-only",
+   "models": [],
+   "escalation_reason": [],
+   "direct_evidence": false
+  },
+  {
+   "id": "holdout:LMT:2026-10-09",
+   "suite": "holdout",
+   "ticker": "LMT",
+   "region": "US",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-10-09",
+   "ex_date": "2026-12-01",
+   "record_date": "2026-12-01",
+   "event_date": "2026-12-01",
+   "event_date_label": "Record date",
+   "payment_date": "2026-12-31",
+   "amount": "3.60",
+   "currency": "USD",
+   "ex_date_basis": "missing",
+   "currency_basis": "missing",
+   "status": "indicative",
+   "confidence": 2,
+   "confidence_parts": {
+    "completeness": 0,
+    "authority": 1,
+    "verification": 0
+   },
+   "gt_match": false,
+   "gt": {
+    "announcement_date": "2026-10-09",
+    "amount_per_share": "3.60",
+    "record_date": "2026-12-01",
+    "payment_date": "2026-12-31",
+    "ex_date": "2026-12-01",
+    "currency": "USD"
+   },
+   "agent": {
+    "announcement_date": "2026-10-09",
+    "amount_per_share": "3.60",
+    "payment_date": "2028-08-23",
+    "currency": "USD"
+   },
+   "missing": [
+    "record_date",
+    "payment_date",
+    "ex_date"
+   ],
+   "field_comparison": [
+    {
+     "field": "announcement_date",
+     "gt": "2026-10-09",
+     "agent": "2026-10-09",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "amount_per_share",
+     "gt": "3.60",
+     "agent": "3.60",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "record_date",
+     "gt": "2026-12-01",
+     "agent": null,
+     "ok": false,
+     "basis": ""
+    },
+    {
+     "field": "payment_date",
+     "gt": "2026-12-31",
+     "agent": "2028-08-23",
+     "ok": false,
+     "basis": ""
+    },
+    {
+     "field": "ex_date",
+     "gt": "2026-12-01",
+     "agent": null,
+     "ok": false,
+     "basis": "missing"
+    },
+    {
+     "field": "currency",
+     "gt": "USD",
+     "agent": "USD",
+     "ok": true,
+     "basis": "missing"
+    }
+   ],
+   "evidence": [
+    {
+     "field": "all",
+     "field_label": "Holdout GT source",
+     "value": "3.60",
+     "quote": "The Lockheed Martin Corporation (NYSE: LMT) board of directors has authorized a fourth quarter 2026 dividend of $3.60 per share ... The dividend is payable on December 31, 2026, to holders of record as of the close of business on December 1, 2026.",
+     "url": "https://news.lockheedmartin.com/2026-10-09-Lockheed-Martin-Declares-Fourth-Quarter-2026-Dividend",
+     "host": "news.lockheedmartin.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "issuer_press_release",
+     "form": "",
+     "filed": "2026-10-09"
+    }
+   ],
+   "mode_results": [
+    {
+     "mode": "auto_ir",
+     "label": "auto-IR/Q4 (no manual leads)",
+     "success": false,
+     "missing": [
+      "record_date",
+      "payment_date",
+      "ex_date"
+     ],
+     "got": {
+      "announcement_date": "2026-10-09",
+      "amount_per_share": "3.60",
+      "payment_date": "2028-08-23",
+      "currency": "USD"
+     },
+     "currency_basis": "missing",
+     "ex_date_basis": "missing"
+    },
+    {
+     "mode": "registry_off",
+     "label": "registry-off (SEC-only)",
+     "success": false,
+     "missing": [
+      "record_date",
+      "payment_date",
+      "ex_date"
+     ],
+     "got": {
+      "announcement_date": "2026-10-09",
+      "currency": "USD"
+     },
+     "currency_basis": "missing",
+     "ex_date_basis": "missing"
+    }
+   ],
+   "note_default": "Unseen-issuer US dividend holdout-20; auto-IR/Q4 12/20 vs registry-off 5/20; see reports/us-dividend-holdout-20-2026-12-16.md",
+   "metrics": {
+    "duration_s": 0,
+    "calls": 0,
+    "cost_usd": 0
+   },
+   "model": "rules-only",
+   "models": [],
+   "escalation_reason": [],
+   "direct_evidence": false
+  },
+  {
+   "id": "holdout:MDT:2026-12-03",
+   "suite": "holdout",
+   "ticker": "MDT",
+   "region": "US",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-12-03",
+   "ex_date": "2026-12-23",
+   "record_date": "2026-12-23",
+   "event_date": "2026-12-23",
+   "event_date_label": "Record date",
+   "payment_date": "2027-01-15",
+   "amount": "0.72",
+   "currency": "USD",
+   "ex_date_basis": "missing",
+   "currency_basis": "missing",
+   "status": "indicative",
+   "confidence": 2,
+   "confidence_parts": {
+    "completeness": 0,
+    "authority": 1,
+    "verification": 0
+   },
+   "gt_match": false,
+   "gt": {
+    "announcement_date": "2026-12-03",
+    "amount_per_share": "0.72",
+    "record_date": "2026-12-23",
+    "payment_date": "2027-01-15",
+    "ex_date": "2026-12-23",
+    "currency": "USD"
+   },
+   "agent": {
+    "announcement_date": "2026-12-03",
+    "amount_per_share": "0.72",
+    "currency": "USD"
+   },
+   "missing": [
+    "record_date",
+    "payment_date",
+    "ex_date"
+   ],
+   "field_comparison": [
+    {
+     "field": "announcement_date",
+     "gt": "2026-12-03",
+     "agent": "2026-12-03",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "amount_per_share",
+     "gt": "0.72",
+     "agent": "0.72",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "record_date",
+     "gt": "2026-12-23",
+     "agent": null,
+     "ok": false,
+     "basis": ""
+    },
+    {
+     "field": "payment_date",
+     "gt": "2027-01-15",
+     "agent": null,
+     "ok": false,
+     "basis": ""
+    },
+    {
+     "field": "ex_date",
+     "gt": "2026-12-23",
+     "agent": null,
+     "ok": false,
+     "basis": "missing"
+    },
+    {
+     "field": "currency",
+     "gt": "USD",
+     "agent": "USD",
+     "ok": true,
+     "basis": "missing"
+    }
+   ],
+   "evidence": [
+    {
+     "field": "all",
+     "field_label": "Holdout GT source",
+     "value": "0.72",
+     "quote": "The board of directors of Medtronic plc (NYSE:MDT) on Thursday, December 3, 2026, approved the company's cash dividend for the third quarter of fiscal year 2027 of $0.72 per ordinary share. ... The dividend is payable on January 15, 2027, to shareholders of record at the close of business on December 23, 2026.",
+     "url": "https://news.medtronic.com/2026-12-03-Medtronic-announces-cash-dividend-for-third-quarter-of-fiscal-year-2027",
+     "host": "news.medtronic.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "issuer_press_release",
+     "form": "",
+     "filed": "2026-12-03"
+    }
+   ],
+   "mode_results": [
+    {
+     "mode": "auto_ir",
+     "label": "auto-IR/Q4 (no manual leads)",
+     "success": false,
+     "missing": [
+      "record_date",
+      "payment_date",
+      "ex_date"
+     ],
+     "got": {
+      "announcement_date": "2026-12-03",
+      "amount_per_share": "0.72",
+      "currency": "USD"
+     },
+     "currency_basis": "missing",
+     "ex_date_basis": "missing"
+    },
+    {
+     "mode": "registry_off",
+     "label": "registry-off (SEC-only)",
+     "success": false,
+     "missing": [
+      "record_date",
+      "payment_date",
+      "ex_date"
+     ],
+     "got": {
+      "announcement_date": "2026-12-03",
+      "currency": "USD"
+     },
+     "currency_basis": "missing",
+     "ex_date_basis": "missing"
+    }
+   ],
+   "note_default": "Unseen-issuer US dividend holdout-20; auto-IR/Q4 12/20 vs registry-off 5/20; see reports/us-dividend-holdout-20-2026-12-16.md",
+   "metrics": {
+    "duration_s": 0,
+    "calls": 0,
+    "cost_usd": 0
+   },
+   "model": "rules-only",
+   "models": [],
+   "escalation_reason": [],
+   "direct_evidence": false
+  },
+  {
+   "id": "holdout:MO:2026-08-27",
+   "suite": "holdout",
+   "ticker": "MO",
+   "region": "US",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-08-27",
+   "ex_date": "2026-09-15",
+   "record_date": "2026-09-15",
+   "event_date": "2026-09-15",
+   "event_date_label": "Record date",
+   "payment_date": "2026-10-09",
+   "amount": "1.11",
+   "currency": "USD",
+   "ex_date_basis": "t_plus_1_derived",
+   "currency_basis": "symbol_derived_amount_context",
+   "status": "verified",
+   "confidence": 4,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 1,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-08-27",
+    "amount_per_share": "1.11",
+    "record_date": "2026-09-15",
+    "payment_date": "2026-10-09",
+    "ex_date": "2026-09-15",
+    "currency": "USD"
+   },
+   "agent": {
+    "announcement_date": "2026-08-27",
+    "amount_per_share": "1.11",
+    "record_date": "2026-09-15",
+    "payment_date": "2026-10-09",
+    "ex_date": "2026-09-15",
+    "currency": "USD"
+   },
+   "missing": [],
+   "field_comparison": [
+    {
+     "field": "announcement_date",
+     "gt": "2026-08-27",
+     "agent": "2026-08-27",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "amount_per_share",
+     "gt": "1.11",
+     "agent": "1.11",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "record_date",
+     "gt": "2026-09-15",
+     "agent": "2026-09-15",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "payment_date",
+     "gt": "2026-10-09",
+     "agent": "2026-10-09",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "ex_date",
+     "gt": "2026-09-15",
+     "agent": "2026-09-15",
+     "ok": true,
+     "basis": "t_plus_1_derived"
+    },
+    {
+     "field": "currency",
+     "gt": "USD",
+     "agent": "USD",
+     "ok": true,
+     "basis": "symbol_derived_amount_context"
+    }
+   ],
+   "evidence": [
+    {
+     "field": "all",
+     "field_label": "Holdout GT source",
+     "value": "1.11",
+     "quote": "Altria Group, Inc. (Altria) (NYSE: MO) today announced that our Board of Directors voted to increase our regular quarterly dividend by 4.7% to $1.11 per share versus the previous rate of $1.06 per share. The quarterly dividend is payable on October 9, 2026 to shareholders of record as of September 15, 2026.",
+     "url": "https://investor.altria.com/press-releases/news-details/2026/Altria-Increases-Quarterly-Dividend-to-1-11-Per-Share/default.aspx",
+     "host": "investor.altria.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "issuer_press_release",
+     "form": "",
+     "filed": "2026-08-27"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date (T+1 derived)",
+     "value": "2026-09-15",
+     "quote": "US T+1 settlement (effective 2024-05-28): ex-date equals the record date, which is an exchange business day. Derived, not quoted.",
+     "url": "",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "t_plus_1_derived_ex_date_v1",
+     "form": "",
+     "filed": ""
+    },
+    {
+     "field": "currency",
+     "field_label": "Currency (evidence-derived)",
+     "value": "USD",
+     "quote": "USD derived from amount-context evidence (symbol_derived_amount_context)",
+     "url": "https://investor.altria.com/press-releases/news-details/2026/Altria-Increases-Quarterly-Dividend-to-1-11-Per-Share/default.aspx",
+     "host": "investor.altria.com",
+     "channel": "Derived/T1 rule",
+     "extractor": "currency_evidence_derived_v1",
+     "form": "",
+     "filed": "2026-08-27"
+    }
+   ],
+   "mode_results": [
+    {
+     "mode": "auto_ir",
+     "label": "auto-IR/Q4 (no manual leads)",
+     "success": true,
+     "missing": [],
+     "got": {
+      "announcement_date": "2026-08-27",
+      "amount_per_share": "1.11",
+      "record_date": "2026-09-15",
+      "payment_date": "2026-10-09",
+      "ex_date": "2026-09-15",
+      "currency": "USD"
+     },
+     "currency_basis": "symbol_derived_amount_context",
+     "ex_date_basis": "t_plus_1_derived"
+    },
+    {
+     "mode": "registry_off",
+     "label": "registry-off (SEC-only)",
+     "success": false,
+     "missing": [
+      "record_date",
+      "payment_date",
+      "ex_date"
+     ],
+     "got": {
+      "announcement_date": "2026-08-27",
+      "currency": "USD"
+     },
+     "currency_basis": "missing",
+     "ex_date_basis": "missing"
+    }
+   ],
+   "note_default": "Unseen-issuer US dividend holdout-20; auto-IR/Q4 12/20 vs registry-off 5/20; see reports/us-dividend-holdout-20-2026-12-16.md",
+   "metrics": {
+    "duration_s": 0,
+    "calls": 0,
+    "cost_usd": 0
+   },
+   "model": "rules-only",
+   "models": [],
+   "escalation_reason": [],
+   "direct_evidence": false
+  },
+  {
+   "id": "holdout:PCAR:2026-09-17",
+   "suite": "holdout",
+   "ticker": "PCAR",
+   "region": "US",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-09-17",
+   "ex_date": "2026-11-11",
+   "record_date": "2026-11-11",
+   "event_date": "2026-11-11",
+   "event_date_label": "Record date",
+   "payment_date": "2026-12-02",
+   "amount": "0.35",
+   "currency": "USD",
+   "ex_date_basis": "t_plus_1_derived",
+   "currency_basis": "symbol_derived",
+   "status": "verified",
+   "confidence": 4,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 1,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-09-17",
+    "amount_per_share": "0.35",
+    "record_date": "2026-11-11",
+    "payment_date": "2026-12-02",
+    "ex_date": "2026-11-11",
+    "currency": "USD"
+   },
+   "agent": {
+    "announcement_date": "2026-09-17",
+    "amount_per_share": "0.35",
+    "record_date": "2026-11-11",
+    "payment_date": "2026-12-02",
+    "ex_date": "2026-11-11",
+    "currency": "USD"
+   },
+   "missing": [],
+   "field_comparison": [
+    {
+     "field": "announcement_date",
+     "gt": "2026-09-17",
+     "agent": "2026-09-17",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "amount_per_share",
+     "gt": "0.35",
+     "agent": "0.35",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "record_date",
+     "gt": "2026-11-11",
+     "agent": "2026-11-11",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "payment_date",
+     "gt": "2026-12-02",
+     "agent": "2026-12-02",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "ex_date",
+     "gt": "2026-11-11",
+     "agent": "2026-11-11",
+     "ok": true,
+     "basis": "t_plus_1_derived"
+    },
+    {
+     "field": "currency",
+     "gt": "USD",
+     "agent": "USD",
+     "ok": true,
+     "basis": "symbol_derived"
+    }
+   ],
+   "evidence": [
+    {
+     "field": "all",
+     "field_label": "Holdout GT source",
+     "value": "0.35",
+     "quote": "PACCAR Inc's Board of Directors today declared a regular quarterly cash dividend of thirty-five cents ($.35) per share, payable on December 2, 2026, to stockholders of record at the close of business on November 11, 2026.",
+     "url": "https://investors.paccar.com/financial-news/news-details/2026/PACCAR-Declares-Regular-Quarterly-Cash-Dividend-f39403fcd/default.aspx",
+     "host": "investors.paccar.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "issuer_press_release",
+     "form": "",
+     "filed": "2026-09-17"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date (T+1 derived)",
+     "value": "2026-11-11",
+     "quote": "US T+1 settlement (effective 2024-05-28): ex-date equals the record date, which is an exchange business day. Derived, not quoted.",
+     "url": "",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "t_plus_1_derived_ex_date_v1",
+     "form": "",
+     "filed": ""
+    },
+    {
+     "field": "currency",
+     "field_label": "Currency (evidence-derived)",
+     "value": "USD",
+     "quote": "USD derived from amount-context evidence (symbol_derived)",
+     "url": "https://investors.paccar.com/financial-news/news-details/2026/PACCAR-Declares-Regular-Quarterly-Cash-Dividend-f39403fcd/default.aspx",
+     "host": "investors.paccar.com",
+     "channel": "Derived/T1 rule",
+     "extractor": "currency_evidence_derived_v1",
+     "form": "",
+     "filed": "2026-09-17"
+    }
+   ],
+   "mode_results": [
+    {
+     "mode": "auto_ir",
+     "label": "auto-IR/Q4 (no manual leads)",
+     "success": true,
+     "missing": [],
+     "got": {
+      "announcement_date": "2026-09-17",
+      "amount_per_share": "0.35",
+      "record_date": "2026-11-11",
+      "payment_date": "2026-12-02",
+      "ex_date": "2026-11-11",
+      "currency": "USD"
+     },
+     "currency_basis": "symbol_derived",
+     "ex_date_basis": "t_plus_1_derived"
+    },
+    {
+     "mode": "registry_off",
+     "label": "registry-off (SEC-only)",
+     "success": false,
+     "missing": [
+      "record_date",
+      "payment_date",
+      "ex_date"
+     ],
+     "got": {
+      "announcement_date": "2026-09-17",
+      "currency": "USD"
+     },
+     "currency_basis": "missing",
+     "ex_date_basis": "missing"
+    }
+   ],
+   "note_default": "Unseen-issuer US dividend holdout-20; auto-IR/Q4 12/20 vs registry-off 5/20; see reports/us-dividend-holdout-20-2026-12-16.md",
+   "metrics": {
+    "duration_s": 0,
+    "calls": 0,
+    "cost_usd": 0
+   },
+   "model": "rules-only",
+   "models": [],
+   "escalation_reason": [],
+   "direct_evidence": false
+  },
+  {
+   "id": "holdout:QCOM:2026-10-21",
+   "suite": "holdout",
+   "ticker": "QCOM",
+   "region": "US",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-10-21",
+   "ex_date": "2026-12-03",
+   "record_date": "2026-12-03",
+   "event_date": "2026-12-03",
+   "event_date_label": "Record date",
+   "payment_date": "2026-12-17",
+   "amount": "0.92",
+   "currency": "USD",
+   "ex_date_basis": "t_plus_1_derived",
+   "currency_basis": "symbol_derived",
+   "status": "verified",
+   "confidence": 4,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 1,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-10-21",
+    "amount_per_share": "0.92",
+    "record_date": "2026-12-03",
+    "payment_date": "2026-12-17",
+    "ex_date": "2026-12-03",
+    "currency": "USD"
+   },
+   "agent": {
+    "announcement_date": "2026-10-21",
+    "amount_per_share": "0.92",
+    "record_date": "2026-12-03",
+    "payment_date": "2026-12-17",
+    "ex_date": "2026-12-03",
+    "currency": "USD"
+   },
+   "missing": [],
+   "field_comparison": [
+    {
+     "field": "announcement_date",
+     "gt": "2026-10-21",
+     "agent": "2026-10-21",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "amount_per_share",
+     "gt": "0.92",
+     "agent": "0.92",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "record_date",
+     "gt": "2026-12-03",
+     "agent": "2026-12-03",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "payment_date",
+     "gt": "2026-12-17",
+     "agent": "2026-12-17",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "ex_date",
+     "gt": "2026-12-03",
+     "agent": "2026-12-03",
+     "ok": true,
+     "basis": "t_plus_1_derived"
+    },
+    {
+     "field": "currency",
+     "gt": "USD",
+     "agent": "USD",
+     "ok": true,
+     "basis": "symbol_derived"
+    }
+   ],
+   "evidence": [
+    {
+     "field": "all",
+     "field_label": "Holdout GT source",
+     "value": "0.92",
+     "quote": "Qualcomm Incorporated (NASDAQ: QCOM) today announced a quarterly cash dividend of $0.92 per common share, payable on December 17, 2026, to stockholders of record at the close of business on December 3, 2026.",
+     "url": "https://investor.qualcomm.com/news-events/press-releases/news-details/2026/Qualcomm-Announces-Quarterly-Cash-Dividend-1703d4886/default.aspx",
+     "host": "investor.qualcomm.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "issuer_press_release",
+     "form": "",
+     "filed": "2026-10-21"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date (T+1 derived)",
+     "value": "2026-12-03",
+     "quote": "US T+1 settlement (effective 2024-05-28): ex-date equals the record date, which is an exchange business day. Derived, not quoted.",
+     "url": "",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "t_plus_1_derived_ex_date_v1",
+     "form": "",
+     "filed": ""
+    },
+    {
+     "field": "currency",
+     "field_label": "Currency (evidence-derived)",
+     "value": "USD",
+     "quote": "USD derived from amount-context evidence (symbol_derived)",
+     "url": "https://investor.qualcomm.com/news-events/press-releases/news-details/2026/Qualcomm-Announces-Quarterly-Cash-Dividend-1703d4886/default.aspx",
+     "host": "investor.qualcomm.com",
+     "channel": "Derived/T1 rule",
+     "extractor": "currency_evidence_derived_v1",
+     "form": "",
+     "filed": "2026-10-21"
+    }
+   ],
+   "mode_results": [
+    {
+     "mode": "auto_ir",
+     "label": "auto-IR/Q4 (no manual leads)",
+     "success": true,
+     "missing": [],
+     "got": {
+      "announcement_date": "2026-10-21",
+      "amount_per_share": "0.92",
+      "record_date": "2026-12-03",
+      "payment_date": "2026-12-17",
+      "ex_date": "2026-12-03",
+      "currency": "USD"
+     },
+     "currency_basis": "symbol_derived",
+     "ex_date_basis": "t_plus_1_derived"
+    },
+    {
+     "mode": "registry_off",
+     "label": "registry-off (SEC-only)",
+     "success": false,
+     "missing": [
+      "record_date",
+      "payment_date",
+      "ex_date"
+     ],
+     "got": {
+      "announcement_date": "2026-10-21",
+      "currency": "USD"
+     },
+     "currency_basis": "missing",
+     "ex_date_basis": "missing"
+    }
+   ],
+   "note_default": "Unseen-issuer US dividend holdout-20; auto-IR/Q4 12/20 vs registry-off 5/20; see reports/us-dividend-holdout-20-2026-12-16.md",
+   "metrics": {
+    "duration_s": 0,
+    "calls": 0,
+    "cost_usd": 0
+   },
+   "model": "rules-only",
+   "models": [],
+   "escalation_reason": [],
+   "direct_evidence": false
+  },
+  {
+   "id": "holdout:SO:2026-10-20",
+   "suite": "holdout",
+   "ticker": "SO",
+   "region": "US",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-10-20",
+   "ex_date": "2026-11-16",
+   "record_date": "2026-11-16",
+   "event_date": "2026-11-16",
+   "event_date_label": "Record date",
+   "payment_date": "2026-12-07",
+   "amount": "0.76",
+   "currency": "USD",
+   "ex_date_basis": "t_plus_1_derived",
+   "currency_basis": "explicit",
+   "status": "verified",
+   "confidence": 4,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 1,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-10-20",
+    "amount_per_share": "0.76",
+    "record_date": "2026-11-16",
+    "payment_date": "2026-12-07",
+    "ex_date": "2026-11-16",
+    "currency": "USD"
+   },
+   "agent": {
+    "announcement_date": "2026-10-20",
+    "amount_per_share": "0.76",
+    "record_date": "2026-11-16",
+    "payment_date": "2026-12-07",
+    "ex_date": "2026-11-16",
+    "currency": "USD"
+   },
+   "missing": [],
+   "field_comparison": [
+    {
+     "field": "announcement_date",
+     "gt": "2026-10-20",
+     "agent": "2026-10-20",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "amount_per_share",
+     "gt": "0.76",
+     "agent": "0.76",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "record_date",
+     "gt": "2026-11-16",
+     "agent": "2026-11-16",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "payment_date",
+     "gt": "2026-12-07",
+     "agent": "2026-12-07",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "ex_date",
+     "gt": "2026-11-16",
+     "agent": "2026-11-16",
+     "ok": true,
+     "basis": "t_plus_1_derived"
+    },
+    {
+     "field": "currency",
+     "gt": "USD",
+     "agent": "USD",
+     "ok": true,
+     "basis": "explicit"
+    }
+   ],
+   "evidence": [
+    {
+     "field": "all",
+     "field_label": "Holdout GT source",
+     "value": "0.76",
+     "quote": "Southern Company today announced a regular quarterly dividend of 76 cents per share on the company's common stock, payable December 7, 2026, to shareholders of record as of November 16, 2026.",
+     "url": "https://southerncompany.mediaroom.com/2026-10-20-Southern-Company-announces-quarterly-dividend",
+     "host": "southerncompany.mediaroom.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "issuer_press_release",
+     "form": "",
+     "filed": "2026-10-20"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date (T+1 derived)",
+     "value": "2026-11-16",
+     "quote": "US T+1 settlement (effective 2024-05-28): ex-date equals the record date, which is an exchange business day. Derived, not quoted.",
+     "url": "",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "t_plus_1_derived_ex_date_v1",
+     "form": "",
+     "filed": ""
+    },
+    {
+     "field": "currency",
+     "field_label": "Currency (explicit/XBRL)",
+     "value": "USD",
+     "quote": "USD explicit in source/XBRL unit",
+     "url": "https://southerncompany.mediaroom.com/2026-10-20-Southern-Company-announces-quarterly-dividend",
+     "host": "southerncompany.mediaroom.com",
+     "channel": "SEC/T1",
+     "extractor": "currency_explicit_v1",
+     "form": "",
+     "filed": "2026-10-20"
+    }
+   ],
+   "mode_results": [
+    {
+     "mode": "auto_ir",
+     "label": "auto-IR/Q4 (no manual leads)",
+     "success": true,
+     "missing": [],
+     "got": {
+      "announcement_date": "2026-10-20",
+      "amount_per_share": "0.76",
+      "record_date": "2026-11-16",
+      "payment_date": "2026-12-07",
+      "ex_date": "2026-11-16",
+      "currency": "USD"
+     },
+     "currency_basis": "explicit",
+     "ex_date_basis": "t_plus_1_derived"
+    },
+    {
+     "mode": "registry_off",
+     "label": "registry-off (SEC-only)",
+     "success": false,
+     "missing": [
+      "record_date",
+      "payment_date",
+      "ex_date"
+     ],
+     "got": {
+      "announcement_date": "2026-10-20",
+      "currency": "USD"
+     },
+     "currency_basis": "missing",
+     "ex_date_basis": "missing"
+    }
+   ],
+   "note_default": "Unseen-issuer US dividend holdout-20; auto-IR/Q4 12/20 vs registry-off 5/20; see reports/us-dividend-holdout-20-2026-12-16.md",
+   "metrics": {
+    "duration_s": 0,
+    "calls": 0,
+    "cost_usd": 0
+   },
+   "model": "rules-only",
+   "models": [],
+   "escalation_reason": [],
+   "direct_evidence": false
+  },
+  {
+   "id": "holdout:TGT:2026-09-23",
+   "suite": "holdout",
+   "ticker": "TGT",
+   "region": "US",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-09-23",
+   "ex_date": "2026-11-11",
+   "record_date": "2026-11-11",
+   "event_date": "2026-11-11",
+   "event_date_label": "Record date",
+   "payment_date": "2026-12-01",
+   "amount": "1.16",
+   "currency": "USD",
+   "ex_date_basis": "missing",
+   "currency_basis": "missing",
+   "status": "indicative",
+   "confidence": 2,
+   "confidence_parts": {
+    "completeness": 0,
+    "authority": 1,
+    "verification": 0
+   },
+   "gt_match": false,
+   "gt": {
+    "announcement_date": "2026-09-23",
+    "amount_per_share": "1.16",
+    "record_date": "2026-11-11",
+    "payment_date": "2026-12-01",
+    "ex_date": "2026-11-11",
+    "currency": "USD"
+   },
+   "agent": {
+    "announcement_date": "2026-09-23",
+    "amount_per_share": "1.16",
+    "currency": "USD"
+   },
+   "missing": [
+    "record_date",
+    "payment_date",
+    "ex_date"
+   ],
+   "field_comparison": [
+    {
+     "field": "announcement_date",
+     "gt": "2026-09-23",
+     "agent": "2026-09-23",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "amount_per_share",
+     "gt": "1.16",
+     "agent": "1.16",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "record_date",
+     "gt": "2026-11-11",
+     "agent": null,
+     "ok": false,
+     "basis": ""
+    },
+    {
+     "field": "payment_date",
+     "gt": "2026-12-01",
+     "agent": null,
+     "ok": false,
+     "basis": ""
+    },
+    {
+     "field": "ex_date",
+     "gt": "2026-11-11",
+     "agent": null,
+     "ok": false,
+     "basis": "missing"
+    },
+    {
+     "field": "currency",
+     "gt": "USD",
+     "agent": "USD",
+     "ok": true,
+     "basis": "missing"
+    }
+   ],
+   "evidence": [
+    {
+     "field": "all",
+     "field_label": "Holdout GT source",
+     "value": "1.16",
+     "quote": "The board of directors of Target Corporation (NYSE:TGT) has declared a quarterly dividend of $1.16 per common share. The dividend is payable December 1, 2026 to shareholders of record at the close of business November 11, 2026.",
+     "url": "https://corporate.target.com/getmedia/3da067e6-43fa-4f04-9b66-670c24ec9319/target-corporation-declares-regular-quarterly-dividend-09-2026.pdf",
+     "host": "corporate.target.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "issuer_press_release",
+     "form": "",
+     "filed": "2026-09-23"
+    }
+   ],
+   "mode_results": [
+    {
+     "mode": "auto_ir",
+     "label": "auto-IR/Q4 (no manual leads)",
+     "success": false,
+     "missing": [
+      "record_date",
+      "payment_date",
+      "ex_date"
+     ],
+     "got": {
+      "announcement_date": "2026-09-23",
+      "amount_per_share": "1.16",
+      "currency": "USD"
+     },
+     "currency_basis": "missing",
+     "ex_date_basis": "missing"
+    },
+    {
+     "mode": "registry_off",
+     "label": "registry-off (SEC-only)",
+     "success": false,
+     "missing": [
+      "record_date",
+      "payment_date",
+      "ex_date"
+     ],
+     "got": {
+      "announcement_date": "2026-09-23",
+      "currency": "USD"
+     },
+     "currency_basis": "missing",
+     "ex_date_basis": "missing"
+    }
+   ],
+   "note_default": "Unseen-issuer US dividend holdout-20; auto-IR/Q4 12/20 vs registry-off 5/20; see reports/us-dividend-holdout-20-2026-12-16.md",
+   "metrics": {
+    "duration_s": 0,
+    "calls": 0,
+    "cost_usd": 0
+   },
+   "model": "rules-only",
+   "models": [],
+   "escalation_reason": [],
+   "direct_evidence": false
+  },
+  {
+   "id": "holdout:TJX:2026-09-16",
+   "suite": "holdout",
+   "ticker": "TJX",
+   "region": "US",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-09-16",
+   "ex_date": "2026-11-12",
+   "record_date": "2026-11-12",
+   "event_date": "2026-11-12",
+   "event_date_label": "Record date",
+   "payment_date": "2026-12-03",
+   "amount": "0.48",
+   "currency": "USD",
+   "ex_date_basis": "missing",
+   "currency_basis": "missing",
+   "status": "indicative",
+   "confidence": 2,
+   "confidence_parts": {
+    "completeness": 0,
+    "authority": 1,
+    "verification": 0
+   },
+   "gt_match": false,
+   "gt": {
+    "announcement_date": "2026-09-16",
+    "amount_per_share": "0.48",
+    "record_date": "2026-11-12",
+    "payment_date": "2026-12-03",
+    "ex_date": "2026-11-12",
+    "currency": "USD"
+   },
+   "agent": {
+    "announcement_date": "2026-09-16",
+    "amount_per_share": "0.48",
+    "currency": "USD"
+   },
+   "missing": [
+    "record_date",
+    "payment_date",
+    "ex_date"
+   ],
+   "field_comparison": [
+    {
+     "field": "announcement_date",
+     "gt": "2026-09-16",
+     "agent": "2026-09-16",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "amount_per_share",
+     "gt": "0.48",
+     "agent": "0.48",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "record_date",
+     "gt": "2026-11-12",
+     "agent": null,
+     "ok": false,
+     "basis": ""
+    },
+    {
+     "field": "payment_date",
+     "gt": "2026-12-03",
+     "agent": null,
+     "ok": false,
+     "basis": ""
+    },
+    {
+     "field": "ex_date",
+     "gt": "2026-11-12",
+     "agent": null,
+     "ok": false,
+     "basis": "missing"
+    },
+    {
+     "field": "currency",
+     "gt": "USD",
+     "agent": "USD",
+     "ok": true,
+     "basis": "missing"
+    }
+   ],
+   "evidence": [
+    {
+     "field": "all",
+     "field_label": "Holdout GT source",
+     "value": "0.48",
+     "quote": "The TJX Companies, Inc. (NYSE: TJX) today announced the declaration of a quarterly dividend on its common stock of $.48 per share payable December 3, 2026, to shareholders of record on November 12, 2026.",
+     "url": "https://investor.tjx.com/news-releases/news-release-details/tjx-companies-inc-announces-quarterly-common-stock-dividend-77",
+     "host": "investor.tjx.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "issuer_press_release",
+     "form": "",
+     "filed": "2026-09-16"
+    }
+   ],
+   "mode_results": [
+    {
+     "mode": "auto_ir",
+     "label": "auto-IR/Q4 (no manual leads)",
+     "success": false,
+     "missing": [
+      "record_date",
+      "payment_date",
+      "ex_date"
+     ],
+     "got": {
+      "announcement_date": "2026-09-16",
+      "amount_per_share": "0.48",
+      "currency": "USD"
+     },
+     "currency_basis": "missing",
+     "ex_date_basis": "missing"
+    },
+    {
+     "mode": "registry_off",
+     "label": "registry-off (SEC-only)",
+     "success": false,
+     "missing": [
+      "record_date",
+      "payment_date",
+      "ex_date"
+     ],
+     "got": {
+      "announcement_date": "2026-09-16",
+      "currency": "USD"
+     },
+     "currency_basis": "missing",
+     "ex_date_basis": "missing"
+    }
+   ],
+   "note_default": "Unseen-issuer US dividend holdout-20; auto-IR/Q4 12/20 vs registry-off 5/20; see reports/us-dividend-holdout-20-2026-12-16.md",
+   "metrics": {
+    "duration_s": 0,
+    "calls": 0,
+    "cost_usd": 0
+   },
+   "model": "rules-only",
+   "models": [],
+   "escalation_reason": [],
+   "direct_evidence": false
+  },
+  {
+   "id": "holdout:TXN:2026-10-15",
+   "suite": "holdout",
+   "ticker": "TXN",
+   "region": "US",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-10-15",
+   "ex_date": "2026-10-30",
+   "record_date": "2026-10-30",
+   "event_date": "2026-10-30",
+   "event_date_label": "Record date",
+   "payment_date": "2026-11-10",
+   "amount": "1.52",
+   "currency": "USD",
+   "ex_date_basis": "missing",
+   "currency_basis": "missing",
+   "status": "indicative",
+   "confidence": 2,
+   "confidence_parts": {
+    "completeness": 0,
+    "authority": 1,
+    "verification": 0
+   },
+   "gt_match": false,
+   "gt": {
+    "announcement_date": "2026-10-15",
+    "amount_per_share": "1.52",
+    "record_date": "2026-10-30",
+    "payment_date": "2026-11-10",
+    "ex_date": "2026-10-30",
+    "currency": "USD"
+   },
+   "agent": {
+    "announcement_date": "2026-10-15",
+    "amount_per_share": "1.52",
+    "currency": "USD"
+   },
+   "missing": [
+    "record_date",
+    "payment_date",
+    "ex_date"
+   ],
+   "field_comparison": [
+    {
+     "field": "announcement_date",
+     "gt": "2026-10-15",
+     "agent": "2026-10-15",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "amount_per_share",
+     "gt": "1.52",
+     "agent": "1.52",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "record_date",
+     "gt": "2026-10-30",
+     "agent": null,
+     "ok": false,
+     "basis": ""
+    },
+    {
+     "field": "payment_date",
+     "gt": "2026-11-10",
+     "agent": null,
+     "ok": false,
+     "basis": ""
+    },
+    {
+     "field": "ex_date",
+     "gt": "2026-10-30",
+     "agent": null,
+     "ok": false,
+     "basis": "missing"
+    },
+    {
+     "field": "currency",
+     "gt": "USD",
+     "agent": "USD",
+     "ok": true,
+     "basis": "missing"
+    }
+   ],
+   "evidence": [
+    {
+     "field": "all",
+     "field_label": "Holdout GT source",
+     "value": "1.52",
+     "quote": "The board of directors of Texas Instruments Incorporated (Nasdaq: TXN) today declared a quarterly cash dividend of $1.52 per share of common stock, payable Nov. 10, 2026, to stockholders of record on Oct. 30, 2026.",
+     "url": "https://www.ti.com/en-us/about-ti/newsroom/news-releases/2026/2026-10-15-texas-instruments-board-declares-fourth-quarter-2026-quarterly-dividend",
+     "host": "www.ti.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "issuer_press_release",
+     "form": "",
+     "filed": "2026-10-15"
+    }
+   ],
+   "mode_results": [
+    {
+     "mode": "auto_ir",
+     "label": "auto-IR/Q4 (no manual leads)",
+     "success": false,
+     "missing": [
+      "record_date",
+      "payment_date",
+      "ex_date"
+     ],
+     "got": {
+      "announcement_date": "2026-10-15",
+      "amount_per_share": "1.52",
+      "currency": "USD"
+     },
+     "currency_basis": "missing",
+     "ex_date_basis": "missing"
+    },
+    {
+     "mode": "registry_off",
+     "label": "registry-off (SEC-only)",
+     "success": false,
+     "missing": [
+      "record_date",
+      "payment_date",
+      "ex_date"
+     ],
+     "got": {
+      "announcement_date": "2026-10-15",
+      "currency": "USD"
+     },
+     "currency_basis": "missing",
+     "ex_date_basis": "missing"
+    }
+   ],
+   "note_default": "Unseen-issuer US dividend holdout-20; auto-IR/Q4 12/20 vs registry-off 5/20; see reports/us-dividend-holdout-20-2026-12-16.md",
+   "metrics": {
+    "duration_s": 0,
+    "calls": 0,
+    "cost_usd": 0
+   },
+   "model": "rules-only",
+   "models": [],
+   "escalation_reason": [],
+   "direct_evidence": false
+  },
+  {
+   "id": "holdout:UNP:2026-11-23",
+   "suite": "holdout",
+   "ticker": "UNP",
+   "region": "US",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-11-23",
+   "ex_date": "2026-12-04",
+   "record_date": "2026-12-04",
+   "event_date": "2026-12-04",
+   "event_date_label": "Record date",
+   "payment_date": "2026-12-30",
+   "amount": "1.42",
+   "currency": "USD",
+   "ex_date_basis": "missing",
+   "currency_basis": "missing",
+   "status": "indicative",
+   "confidence": 2,
+   "confidence_parts": {
+    "completeness": 0,
+    "authority": 1,
+    "verification": 0
+   },
+   "gt_match": false,
+   "gt": {
+    "announcement_date": "2026-11-23",
+    "amount_per_share": "1.42",
+    "record_date": "2026-12-04",
+    "payment_date": "2026-12-30",
+    "ex_date": "2026-12-04",
+    "currency": "USD"
+   },
+   "agent": {
+    "announcement_date": "2026-11-23",
+    "amount_per_share": "1.42",
+    "currency": "USD"
+   },
+   "missing": [
+    "record_date",
+    "payment_date",
+    "ex_date"
+   ],
+   "field_comparison": [
+    {
+     "field": "announcement_date",
+     "gt": "2026-11-23",
+     "agent": "2026-11-23",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "amount_per_share",
+     "gt": "1.42",
+     "agent": "1.42",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "record_date",
+     "gt": "2026-12-04",
+     "agent": null,
+     "ok": false,
+     "basis": ""
+    },
+    {
+     "field": "payment_date",
+     "gt": "2026-12-30",
+     "agent": null,
+     "ok": false,
+     "basis": ""
+    },
+    {
+     "field": "ex_date",
+     "gt": "2026-12-04",
+     "agent": null,
+     "ok": false,
+     "basis": "missing"
+    },
+    {
+     "field": "currency",
+     "gt": "USD",
+     "agent": "USD",
+     "ok": true,
+     "basis": "missing"
+    }
+   ],
+   "evidence": [
+    {
+     "field": "all",
+     "field_label": "Holdout GT source",
+     "value": "1.42",
+     "quote": "The Board of Directors of Union Pacific Corporation (NYSE: UNP) has declared a quarterly dividend of $1.42 per share on the company's common stock, payable Dec. 30, 2026, to shareholders of record Dec. 4, 2026.",
+     "url": "https://www.up.com/press-releases/financial/4q26-dividend-declared-261123",
+     "host": "www.up.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "issuer_press_release",
+     "form": "",
+     "filed": "2026-11-23"
+    }
+   ],
+   "mode_results": [
+    {
+     "mode": "auto_ir",
+     "label": "auto-IR/Q4 (no manual leads)",
+     "success": false,
+     "missing": [
+      "record_date",
+      "payment_date",
+      "ex_date"
+     ],
+     "got": {
+      "announcement_date": "2026-11-23",
+      "amount_per_share": "1.42",
+      "currency": "USD"
+     },
+     "currency_basis": "missing",
+     "ex_date_basis": "missing"
+    },
+    {
+     "mode": "registry_off",
+     "label": "registry-off (SEC-only)",
+     "success": false,
+     "missing": [
+      "record_date",
+      "payment_date",
+      "ex_date"
+     ],
+     "got": {
+      "announcement_date": "2026-11-23",
+      "currency": "USD"
+     },
+     "currency_basis": "missing",
+     "ex_date_basis": "missing"
+    }
+   ],
+   "note_default": "Unseen-issuer US dividend holdout-20; auto-IR/Q4 12/20 vs registry-off 5/20; see reports/us-dividend-holdout-20-2026-12-16.md",
+   "metrics": {
+    "duration_s": 0,
+    "calls": 0,
+    "cost_usd": 0
+   },
+   "model": "rules-only",
+   "models": [],
+   "escalation_reason": [],
+   "direct_evidence": false
+  },
+  {
+   "id": "holdout:UPS:2026-11-04",
+   "suite": "holdout",
+   "ticker": "UPS",
+   "region": "US",
+   "ca_type": "CASH_DIVIDEND",
+   "announcement_date": "2026-11-04",
+   "ex_date": "2026-11-16",
+   "record_date": "2026-11-16",
+   "event_date": "2026-11-16",
+   "event_date_label": "Record date",
+   "payment_date": "2026-12-03",
+   "amount": "1.64",
+   "currency": "USD",
+   "ex_date_basis": "t_plus_1_derived",
+   "currency_basis": "symbol_derived",
+   "status": "verified",
+   "confidence": 4,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 1,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "announcement_date": "2026-11-04",
+    "amount_per_share": "1.64",
+    "record_date": "2026-11-16",
+    "payment_date": "2026-12-03",
+    "ex_date": "2026-11-16",
+    "currency": "USD"
+   },
+   "agent": {
+    "announcement_date": "2026-11-04",
+    "amount_per_share": "1.64",
+    "record_date": "2026-11-16",
+    "payment_date": "2026-12-03",
+    "ex_date": "2026-11-16",
+    "currency": "USD"
+   },
+   "missing": [],
+   "field_comparison": [
+    {
+     "field": "announcement_date",
+     "gt": "2026-11-04",
+     "agent": "2026-11-04",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "amount_per_share",
+     "gt": "1.64",
+     "agent": "1.64",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "record_date",
+     "gt": "2026-11-16",
+     "agent": "2026-11-16",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "payment_date",
+     "gt": "2026-12-03",
+     "agent": "2026-12-03",
+     "ok": true,
+     "basis": ""
+    },
+    {
+     "field": "ex_date",
+     "gt": "2026-11-16",
+     "agent": "2026-11-16",
+     "ok": true,
+     "basis": "t_plus_1_derived"
+    },
+    {
+     "field": "currency",
+     "gt": "USD",
+     "agent": "USD",
+     "ok": true,
+     "basis": "symbol_derived"
+    }
+   ],
+   "evidence": [
+    {
+     "field": "all",
+     "field_label": "Holdout GT source",
+     "value": "1.64",
+     "quote": "UPS（NYSE:UPS）今天宣布所有发行在外的 A 股和 B 股配发每股 1.64 美元的定期季股利。股利应于 2026 年 12 月 3 日支付给 2026 年 11 月 16 日当天登记的股东。",
+     "url": "https://about.ups.com/tw/zh/newsroom/press-releases/financials/ups-announces-quarterly-dividend7.html",
+     "host": "about.ups.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "issuer_press_release",
+     "form": "",
+     "filed": "2026-11-04"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date (T+1 derived)",
+     "value": "2026-11-16",
+     "quote": "US T+1 settlement (effective 2024-05-28): ex-date equals the record date, which is an exchange business day. Derived, not quoted.",
+     "url": "",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "t_plus_1_derived_ex_date_v1",
+     "form": "",
+     "filed": ""
+    },
+    {
+     "field": "currency",
+     "field_label": "Currency (evidence-derived)",
+     "value": "USD",
+     "quote": "USD derived from amount-context evidence (symbol_derived)",
+     "url": "https://about.ups.com/tw/zh/newsroom/press-releases/financials/ups-announces-quarterly-dividend7.html",
+     "host": "about.ups.com",
+     "channel": "Derived/T1 rule",
+     "extractor": "currency_evidence_derived_v1",
+     "form": "",
+     "filed": "2026-11-04"
+    }
+   ],
+   "mode_results": [
+    {
+     "mode": "auto_ir",
+     "label": "auto-IR/Q4 (no manual leads)",
+     "success": true,
+     "missing": [],
+     "got": {
+      "announcement_date": "2026-11-04",
+      "amount_per_share": "1.64",
+      "record_date": "2026-11-16",
+      "payment_date": "2026-12-03",
+      "ex_date": "2026-11-16",
+      "currency": "USD"
+     },
+     "currency_basis": "symbol_derived",
+     "ex_date_basis": "t_plus_1_derived"
+    },
+    {
+     "mode": "registry_off",
+     "label": "registry-off (SEC-only)",
+     "success": false,
+     "missing": [
+      "record_date",
+      "payment_date",
+      "ex_date"
+     ],
+     "got": {
+      "announcement_date": "2026-11-04",
+      "currency": "USD"
+     },
+     "currency_basis": "missing",
+     "ex_date_basis": "missing"
+    }
+   ],
+   "note_default": "Unseen-issuer US dividend holdout-20; auto-IR/Q4 12/20 vs registry-off 5/20; see reports/us-dividend-holdout-20-2026-12-16.md",
+   "metrics": {
+    "duration_s": 0,
+    "calls": 0,
+    "cost_usd": 0
+   },
+   "model": "rules-only",
+   "models": [],
+   "escalation_reason": [],
+   "direct_evidence": false
   }
  ],
  "summary": {
@@ -52937,8 +59522,99 @@
    "source": "reports/ca-11-blind-snapshot",
    "groundtruth": "ca-engine-groundtruth-v2.2-sameday.json"
   },
+  "canada_expanded": {
+   "cases": 18,
+   "evaluated": 18,
+   "pass": 18,
+   "blocked": 0,
+   "avg_duration_s": 3.1,
+   "avg_calls": 0.0,
+   "total_cost_usd": 0,
+   "avg_confidence": 3.0,
+   "evidence_coverage": 18,
+   "source": "reports/canada-expanded-runner-results.jsonl + data/canada-expanded-gt.json",
+   "note": "Canada expanded 18 names (separate from legacy Canada pilot 20: 19 evaluated + ATD blocked); rules-only, T1 SEC + TMX T2."
+  },
+  "english_pilot": {
+   "cases": 6,
+   "pass": 6,
+   "markets": [
+    "AU",
+    "HK"
+   ],
+   "avg_duration_s": 14.2,
+   "evidence_coverage": 6,
+   "ablation": {
+    "t1f-only": {
+     "core_pass": 4,
+     "n": 6
+    },
+    "t1f-plus-t1d": {
+     "core_pass": 6,
+     "n": 6
+    },
+    "t1f-plus-t3": {
+     "core_pass": 6,
+     "n": 6
+    },
+    "t3-only": {
+     "core_pass": 2,
+     "n": 6
+    },
+    "T1_EXCHANGE+T1_SEC+T1_EXCHANGE_DATA+T3_ISSUER_IR_LEAD": {
+     "core_pass": 6,
+     "n": 6
+    }
+   },
+   "source": "reports/english-pilot-runner-results.jsonl + data/markets/english-pilot-gt.json + reports/english-pilot-2026-12-16/",
+   "note": "AU 3 + HK 3; T1-F-only 4/6, T1-F+T1-D 6/6, T1-F+T3 6/6, T3-only 2/6; no T2/LLM; 26/26 quote verification."
+  },
+  "holdout": {
+   "cases": 20,
+   "auto_pass": 12,
+   "registry_off_pass": 5,
+   "field_accuracy_auto": {
+    "announcement_date": 20,
+    "amount_per_share": 20,
+    "record_date": 12,
+    "payment_date": 12,
+    "ex_date": 12,
+    "currency": 20
+   },
+   "field_accuracy_registry_off": {
+    "announcement_date": 20,
+    "amount_per_share": 20,
+    "record_date": 5,
+    "payment_date": 5,
+    "ex_date": 5,
+    "currency": 20
+   },
+   "recovered": [
+    "BLK",
+    "GIS",
+    "MO",
+    "PCAR",
+    "QCOM",
+    "SO",
+    "UPS"
+   ],
+   "auto_wall_minutes": 16.2,
+   "registry_off_wall_minutes": 2.0,
+   "explicit_only_core6": 0,
+   "source": "reports/us-dividend-holdout-20-auto-results.json + reports/us-dividend-holdout-20-results.json + data/us-dividend-holdout-20-gt.json + data/us-dividend-holdout-20-basis.json",
+   "note": "Entity holdout: 20 unseen US issuers, no manual IR leads; auto-IR/Q4 12/20 vs registry-off 5/20; announcement/amount/currency 20/20 in both; failures miss record/payment/ex-date."
+  },
   "overall_cases": 80,
-  "overall_pass": 67
+  "overall_pass": 67,
+  "all_cases": 324,
+  "all_suites": {
+   "ca11_blind": 200,
+   "legacy": 80,
+   "canada_expanded": 18,
+   "english_pilot": 6,
+   "holdout": 20
+  },
+  "all_verified": 239
  },
  "types": [
   "BUYBACK_OR_TENDER",
@@ -52959,7 +59635,9 @@
   "TRADING_SUSPENSION"
  ],
  "regions": [
+  "AU",
   "CA",
+  "HK",
   "US"
  ],
  "confidence_rubric": {

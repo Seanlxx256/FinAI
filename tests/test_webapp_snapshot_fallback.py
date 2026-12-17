@@ -65,10 +65,13 @@ class SnapshotFallbackTests(unittest.TestCase):
         raw_js = (ROOT / "webapp/data.js").read_text(encoding="utf-8").strip()
         payload = json.loads(raw_js.split("=", 1)[1].rstrip(";"))
         self.assertEqual(payload, data)
-        self.assertEqual(data["default_suite"], "ca11_blind")
-        self.assertEqual(len(data["rows"]), 280)
+        self.assertEqual(data["default_suite"], "all")
+        self.assertEqual(len(data["rows"]), 324)
         self.assertEqual(sum(1 for r in data["rows"] if r.get("suite") == "ca11_blind"), 200)
         self.assertEqual(sum(1 for r in data["rows"] if r.get("suite") == "legacy"), 80)
+        self.assertEqual(sum(1 for r in data["rows"] if r.get("suite") == "canada_expanded"), 18)
+        self.assertEqual(sum(1 for r in data["rows"] if r.get("suite") == "english_pilot"), 6)
+        self.assertEqual(sum(1 for r in data["rows"] if r.get("suite") == "holdout"), 20)
         self.assertNotIn("[object Object]", raw_json)
 
 

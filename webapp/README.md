@@ -225,3 +225,14 @@ format, not a layout format. The email action now solves layout on every client:
 - **confidence**：`authority` 只计 direct 字段；满通过但含任一推导字段时 **封顶 4/5**；5/5 仅当所有可评分 core 字段均直接证据。40 题：BAC、NEE 为 5/5，其余 34 个通过为 4/5，4 个失败为 1/5；avg 4.6→3.75；`explicit_core6_pass=2` vs `contract_core6_pass=36`。
 - **UI**：主表显示 `Ex-date · T+1 derived`、`derived` 标记；详情显示 Ex-date basis / Currency basis 与推导提示；rubric note 更新。
 - 改文件：`tools/run_incident_tasks.py`（`_currency_hint_detail`、`_normalize_candidate_fields._basis`、严格金额语境）、`webapp/build_data.py`、`app.js`、`index.html`；tests `CurrencyRigorTests`；final regression 29/29；报告 §9。
+
+## 2026-12-17: All event-level suites in webapp (324 rows)
+- 新增数据集并设为 **All Suites (324)** 默认视图；Dataset 选择器：
+  - **All Suites (324)** = CA11 Blind 200 + Legacy 80 + Canada Expanded 18 + English Pilot 6 + US Holdout-20；
+  - **11-CA Blind Engine (200)**（不变）；
+  - **Legacy Core6 + PIT + CA (80)**：US dividend 40 + PIT 20 + Canada pilot 20（不变，overall 67/80）；
+  - **Canada Expanded (18)**：18 家扩充 TSX 发行人，rules-only 18/18 core+all pass（`reports/canada-expanded-runner-results.jsonl`、`data/canada-expanded-gt.json`）；与 Legacy Canada pilot 20 分开；
+  - **English Markets Pilot (6)**：AU 3 + HK 3，full 6/6；详情含 T1-F-only 4/6、T1-F+T1D 6/6、T1-F+T3 6/6、T3-only 2/6 消融；证据来自 `data/markets/english-pilot-evidence.jsonl`；
+  - **US Dividend Holdout-20 (20)**：未见发行人（entity holdout）；auto-IR/Q4 **12/20** vs registry-off **5/20**；详情显示两种模式的 PASS/FAIL/missing/basis；GT evidence + Derived/T1 rule 标记；`data/us-dividend-holdout-20-basis.json` 保存逐题 provenance。
+- 地区扩展到 AU/HK；导出 CSV/HTML/XLSX 按 324 行生成；`data/webapp-run.json`/ops/final regression 同步到 324 行；CA11 blind 仍使用独立 dual metrics，不做通用 fieldCheck 矛盾比较。
+- 文件：`webapp/build_data.py` 新增 `build_canada_expanded()`、`build_english_pilot()`、`build_holdout()`；`app.js` suite/KPI/detail 扩展；`tests/test_webapp_all_suites.py`；预览图 `webapp/preview-all-suites.png`、`webapp/preview-holdout.png`。

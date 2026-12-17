@@ -129,7 +129,7 @@ class CurrencyRigorTests(unittest.TestCase):
 
     def test_webapp_confidence_caps_derived_fields(self):
         data = json.loads((ROOT / "webapp/data.json").read_text())
-        us = [r for r in data["rows"] if r["region"] == "US" and r["ca_type"] == "CASH_DIVIDEND"]
+        us = [r for r in data["rows"] if r.get("suite") == "legacy" and r["region"] == "US" and r["ca_type"] == "CASH_DIVIDEND"]
         self.assertEqual(len(us), 40)
         passes = [r for r in us if r["gt_match"]]
         self.assertEqual(len(passes), 36)
