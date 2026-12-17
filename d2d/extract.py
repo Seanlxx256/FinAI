@@ -203,6 +203,28 @@ EX_RX = re.compile(
 DECLARED_RX = re.compile(r"\b(declared|declares|announced|announces|approved)\b", re.I)
 SPECIAL_RX = re.compile(r"\bspecial\s+(?:cash\s+)?dividend\b", re.I)
 STOCK_DIV_RX = re.compile(r"\b(stock\s+dividend|share\s+dividend|stock\s+split|share\s+split)\b", re.I)
+_SHARE_CLASS_DIV_PREFIX_RX = re.compile(
+    r"(?:\b(?:common|preferred|capital|ordinary|voting|treasury|per)|"
+    r"\bclass\s+[a-z0-9]+(?:\s+common)?)\s+$",
+    re.I,
+)
+_STOCK_SPLIT_ONLY_RX = re.compile(r"\b(stock\s+split|share\s+split)\b", re.I)
+_STOCK_DIV_ONLY_RX = re.compile(r"\b(?:stock|share)\s+dividends?\b", re.I)
+
+
+def has_stock_distribution_phrase(text: str, *, include_splits: bool = True) -> bool:
+    """Return True for actual stock/share dividends (and optionally splits),
+    ignoring cash dividends phrased as 'common stock dividend' or 'preferred stock dividend'."""
+    if not text:
+        return False
+    if include_splits and _STOCK_SPLIT_ONLY_RX.search(text):
+        return True
+    for match in _STOCK_DIV_ONLY_RX.finditer(text):
+        prefix = text[max(0, match.start() - 32):match.start()]
+        if _SHARE_CLASS_DIV_PREFIX_RX.search(prefix):
+            continue
+        return True
+    return False
 ROC_RX = re.compile(r"\breturn\s+of\s+capital\b", re.I)
 
 _SENT_BREAK = re.compile(r"(?<=[.;])\s+")
@@ -648,7 +670,7 @@ def classify_event(text: str) -> tuple[str, list[str]]:
         flags.append("SPECIAL_DIVIDEND")
     if ROC_RX.search(region):
         flags.append("RETURN_OF_CAPITAL")
-    if STOCK_DIV_RX.search(region):
+    if has_stock_distribution_phrase(region, include_splits=True):
         flags.append("STOCK_DISTRIBUTION")
     has_cash_amount = _first_usable_amount(text) is not None
     if has_cash_amount and DECLARED_RX.search(text):

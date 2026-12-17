@@ -29,11 +29,13 @@ sys.path.insert(0, str(ROOT))
 
 import tools.run_other_ca as base  # noqa: E402
 from d2d.ai import task_profiles  # noqa: E402
+from d2d import ca_pilot  # noqa: E402
 from d2d.sources import ca_extract  # noqa: E402
 
 RULE = {"STOCK_SPLIT": ca_extract.split_fields, "MERGER": ca_extract.merger_fields,
-        "SPIN_OFF": ca_extract.spin_fields}
+        "SPIN_OFF": ca_extract.spin_fields, "BUYBACK": ca_pilot.extract_buyback}
 PROFILE = {"STOCK_SPLIT": "split", "MERGER": "merger", "SPIN_OFF": "spin_off",
+           "BUYBACK": "buyback",
            "OTHER_CORPORATE_ACTION": "other", "CASH_DIVIDEND": "dividend"}
 FIELD_LABELS = {
     "ticker": "Ticker", "new_per_old": "Split ratio", "announcement_date": "Announcement date",
@@ -42,6 +44,14 @@ FIELD_LABELS = {
     "target": "Target company", "cash_consideration": "Cash consideration",
     "completion_date": "Completion date", "parent_ticker": "Parent ticker",
     "child_ticker": "Child ticker", "description": "Description",
+    "event_stage": "Event stage", "buyback_method": "Buyback method",
+    "authorization_amount": "Authorization amount", "currency": "Currency",
+    "price_range": "Price range", "expiration_date": "Expiration date",
+    "program_term": "Program term", "status": "Status",
+    "direction": "Split direction", "split_ratio": "Split ratio",
+    "split_ratio_direction": "Split ratio direction",
+    "parent": "Parent", "subsidiary": "Subsidiary",
+    "distribution_ratio": "Distribution ratio",
 }
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
           "September", "October", "November", "December"]
@@ -53,6 +63,8 @@ CORE_FIELDS = {
                     ("effective_date", "legal_effective_date"), ("record_date", "market_effective_date")),
     "MERGER": (("target",), ("cash_consideration",), ("completion_date",)),
     "SPIN_OFF": (("parent_ticker",), ("child_ticker",), ("completion_date",)),
+    "BUYBACK": (("event_stage",), ("buyback_method",),
+                ("authorization_amount", "price_range"), ("currency",)),
 }
 FIELD_HINTS = {
     "announcement_date": (r"announc|declar|approv|board of directors", r"will pay|to be paid"),
@@ -68,6 +80,15 @@ FIELD_HINTS = {
                            r"consideration|acquired|acquisition"),
     "child_ticker": (r"NYSE|Nasdaq|TSX|symbol", r"shares of"),
     "parent_ticker": (r"NYSE|Nasdaq|TSX|symbol", r"common stock"),
+    "event_stage": (r"authoriz|tender offer|repurchase program|complet|repurchased",
+                    r"buyback|share repurchase"),
+    "buyback_method": (r"tender offer|open market|accelerated share repurchase|\bASR\b",
+                       r"repurchase|buyback"),
+    "authorization_amount": (r"authoriz|repurchase program|buyback|tender offer",
+                             r"repurchase|buyback"),
+    "price_range": (r"per share|tender offer|price range", r"offer"),
+    "expiration_date": (r"expire|expiration date", r"tender offer|program"),
+    "program_term": (r"program|repurchase|buyback", r"expiration|term|years"),
 }
 _TLS = threading.local()
 
@@ -136,7 +157,7 @@ def _search_positions(field: str, value, text: str) -> list[int]:
         patterns = _date_variants(raw)
     elif field == "new_per_old":
         patterns = _ratio_variants(raw)
-    elif field == "cash_consideration":
+    elif field in ("cash_consideration", "authorization_amount"):
         m = re.search(r"(\d[\d,.]*)\s*(million|billion)?", raw, re.I)
         if m:
             num = re.escape(m.group(1)).replace(r"\.", r"[.,]?").replace(",", r",?")
@@ -180,7 +201,7 @@ def _value_in_quote(field: str, value, quote: str) -> bool:
         return any(re.search(v, quote, re.I) for v in _date_variants(raw))
     if field == "new_per_old":
         return any(v.lower() in low for v in _ratio_variants(raw))
-    if field == "cash_consideration":
+    if field in ("cash_consideration", "authorization_amount"):
         m = re.search(r"(\d[\d,.]*)", raw)
         return bool(m and ("$" in low) and m.group(1).replace(",", "") in low.replace(",", ""))
     tokens = [w.lower() for w in raw.split() if len(w) > 3]
@@ -335,7 +356,8 @@ def process_event(ev: dict, cmap: dict, titles: dict, use_llm: bool) -> dict | N
     for doc in docs:
         # splits need the event anchor to ignore earlier splits in old filings
         if ev["family"] == "STOCK_SPLIT":
-            sub = ca_extract.split_fields(doc["text"], anchor)
+            sub = ca_pilot.normalize_split_fields(
+                ca_extract.split_fields(doc["text"], anchor))
         elif ev["family"] == "MERGER":
             sub = ca_extract.merger_fields(doc["text"], anchor)
         elif ev["family"] == "SPIN_OFF":
@@ -352,6 +374,7 @@ def process_event(ev: dict, cmap: dict, titles: dict, use_llm: bool) -> dict | N
                 if child and child != ticker.upper():
                     sub["child_ticker"] = child
                     break
+            sub = ca_pilot.normalize_spinoff_fields(sub, parent=ticker)
         else:
             rule = RULE.get(ev["family"])
             sub = rule(doc["text"]) if rule else {}

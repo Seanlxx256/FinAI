@@ -12,6 +12,8 @@ from dataclasses import dataclass
 from datetime import date
 from urllib.parse import urlsplit
 
+from .. import ca_extract, ca_pilot
+
 LIST_URL = ("{base}/feed/PressRelease.svc/GetPressReleaseList?LanguageId=1&bodyType=1"
             "&pressReleaseDateFilter=3&categoryId=00000000-0000-0000-0000-000000000000"
             "&pageSize=-1&pageNumber=0&tagList=&includeTags=true&excludeTags=false&year={year}")
@@ -168,6 +170,36 @@ class Q4Adapter:
                                 "span": [0, min(len(quote), 240)],
                                 "extractor": "issuer_q4_v1", "source_url": release.url})
         return {"fields": fields, "suggestions": suggestions, "url": release.url}
+
+
+_ACTION_KEYWORDS = {
+    "BUYBACK": ("repurchase", "buyback", "tender offer"),
+    "STOCK_SPLIT": ("stock split", "share split", "reverse stock split"),
+    "SPIN_OFF": ("spin-off", "spin off", "demerger", "separation"),
+    "MERGER": ("merger", "acquisition", "acquire", "tender offer"),
+}
+
+
+def action_fields(text: str) -> tuple[str | None, dict]:
+    """Classify a first-party release and extract the pilot family fields."""
+    low = (text or "").lower()
+    if any(word in low for word in _ACTION_KEYWORDS["BUYBACK"]):
+        fields = ca_pilot.extract_buyback(text)
+        if fields:
+            return "BUYBACK", fields
+    if any(word in low for word in _ACTION_KEYWORDS["STOCK_SPLIT"]):
+        fields = ca_pilot.normalize_split_fields(ca_extract.extract_split(text))
+        if fields.get("split_ratio"):
+            return "STOCK_SPLIT", fields
+    if any(word in low for word in _ACTION_KEYWORDS["SPIN_OFF"]):
+        fields = ca_pilot.normalize_spinoff_fields(ca_extract.extract_spinoff(text))
+        if fields.get("distribution_ratio") or fields.get("child_name"):
+            return "SPIN_OFF", fields
+    if any(word in low for word in _ACTION_KEYWORDS["MERGER"]):
+        fields = ca_extract.extract_merger(text)
+        if fields.get("cash_per_share") or fields.get("completion_date"):
+            return "MERGER", fields
+    return None, {}
 
 
 def _source_type():

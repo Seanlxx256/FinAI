@@ -4,7 +4,10 @@ from collections import Counter
 from contextlib import contextmanager
 from dataclasses import asdict
 from datetime import date, datetime
-import fcntl
+try:
+    import fcntl
+except ImportError:
+    fcntl = None
 import hashlib
 import json
 from pathlib import Path
@@ -211,7 +214,8 @@ def _connect(path, *, writer=False, create=False):
     with path.with_suffix(path.suffix + ".lock").open("a") as lock:
         if writer:
             try:
-                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                if fcntl is not None:
+                    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
             except BlockingIOError as exc:
                 raise ValueError("another worker owns this batch") from exc
         db = sqlite3.connect(path)

@@ -4,7 +4,10 @@ from collections import Counter
 from datetime import date, datetime, timezone, timedelta
 from zoneinfo import ZoneInfo
 import hashlib
-import fcntl
+try:
+    import fcntl
+except ImportError:
+    fcntl = None
 import sqlite3
 import time
 from contextlib import closing, contextmanager
@@ -161,7 +164,8 @@ def _capture(a, model, cfg):
     resume=getattr(a,'resume',False)
     root.mkdir(parents=True, exist_ok=resume)
     with (root/'worker.lock').open('a') as lock:
-        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        if fcntl is not None:
+            fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         if resume and not (root/'protocol.json').is_file() and any(x.name!='worker.lock' for x in root.iterdir()):
             raise ValueError('cannot resume a directory without an original protocol')
         return _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener)

@@ -99,15 +99,132 @@ PROFILES: dict[str, dict] = {
             "\"pick\": <menu integer>}. The reason is mandatory and audited."
         ),
     },
+    "buyback": {
+        "fields": ["ticker", "announcement_date", "event_stage", "buyback_method",
+                   "authorization_amount", "currency", "price_range", "expiration_date",
+                   "program_term", "status"],
+        "label": "share buyback / tender offer",
+        "plan": (
+            "You are investigating ONE share buyback or tender offer of a US issuer.\n\n"
+            "GOAL\nFill the buyback fields from primary sources: event stage (authorization, "
+            "program, tender, execution, completion), method, authorization amount, currency, "
+            "price range, expiration and program term. Keep authorization separate from actual "
+            "repurchases.\n\n"
+            f"{_PRIMARY}\n\n"
+            "EACH STEP\n"
+            "1. SEC inventory: 8-K items 7.01/8.01, 10-Q/10-K, SC TO-I/SC TO-T, and DEF 14A.\n"
+            "2. If the original is missing, search the issuer site/newsroom or official archives.\n"
+            "3. Do not mix an authorization amount with actual cash spent or shares repurchased.\n"
+            "4. A tender offer needs its price range and expiration date; a program needs its term.\n\n"
+            "OUTPUT\nReturn exactly one JSON object: {\"reason\": \"<what is missing, why this tool>\", "
+            "\"pick\": <menu integer>}. The reason is mandatory and audited."
+        ),
+    },
+    "special_dividend": {
+        "fields": ["ticker", "announcement_date", "amount_per_share", "currency",
+                   "is_special", "share_class", "record_date", "ex_date", "payment_date", "status"],
+        "label": "special cash dividend",
+        "plan": (
+            "You are investigating ONE special cash dividend of a US issuer.\n\n"
+            "GOAL\nConfirm the cash distribution and extract amount, currency, record/payment/ex "
+            "dates. Separate a special dividend from a concurrent regular dividend; do not combine "
+            "their amounts or dates.\n\n"
+            f"{_PRIMARY}\n\n"
+            "OUTPUT\nReturn exactly one JSON object: {\"reason\": \"<what is missing, why this tool>\", "
+            "\"pick\": <menu integer>}."
+        ),
+    },
+    "return_of_capital": {
+        "fields": ["ticker", "announcement_date", "distribution_nature", "amount_per_share",
+                   "currency", "share_class", "record_date", "distribution_date", "status",
+                   "tax_year"],
+        "label": "return of capital",
+        "plan": (
+            "You are investigating ONE return-of-capital distribution or tax-character notice.\n\n"
+            "GOAL\nDetermine whether the document announces a cash distribution, a tax-character "
+            "notice, or both. Extract the amount only when stated; do not infer a missing amount "
+            "from a tax-character percentage.\n\n"
+            f"{_PRIMARY}\n\n"
+            "OUTPUT\nReturn exactly one JSON object: {\"reason\": \"<what is missing, why this tool>\", "
+            "\"pick\": <menu integer>}."
+        ),
+    },
+    "stock_dividend": {
+        "fields": ["ticker", "announcement_date", "ratio", "ratio_basis",
+                   "security_issued", "record_date", "distribution_date", "status"],
+        "label": "stock / bonus dividend",
+        "plan": (
+            "You are investigating ONE stock or bonus dividend of a US issuer.\n\n"
+            "GOAL\nDistinguish a stock dividend from a stock split and extract the distribution "
+            "ratio, its basis, the security issued, and record/distribution dates.\n\n"
+            f"{_PRIMARY}\n\n"
+            "OUTPUT\nReturn exactly one JSON object: {\"reason\": \"<what is missing, why this tool>\", "
+            "\"pick\": <menu integer>}."
+        ),
+    },
+    "delisting": {
+        "fields": ["ticker", "announcement_date", "exchange", "security", "reason",
+                   "voluntary", "last_trading_date", "effective_date", "status"],
+        "label": "delisting",
+        "plan": (
+            "You are investigating ONE exchange delisting of a US issuer.\n\n"
+            "GOAL\nIdentify the exchange, security, reason, voluntariness, last trading date, and "
+            "delisting effective date. A delisting from one venue is not a delisting from every "
+            "venue; state the affected exchange explicitly.\n\n"
+            f"{_PRIMARY}\n\n"
+            "OUTPUT\nReturn exactly one JSON object: {\"reason\": \"<what is missing, why this tool>\", "
+            "\"pick\": <menu integer>}."
+        ),
+    },
+    "trading_suspension": {
+        "fields": ["ticker", "announcement_date", "security", "market", "reason",
+                   "suspension_start", "suspension_end", "status"],
+        "label": "trading suspension",
+        "plan": (
+            "You are investigating ONE trading suspension of a US issuer.\n\n"
+            "GOAL\nUse the regulator/exchange notice itself (for example an SEC 12(k) order), not "
+            "a news summary. Extract the market, reason, suspension start and end, and status.\n\n"
+            f"{_PRIMARY}\n\n"
+            "OUTPUT\nReturn exactly one JSON object: {\"reason\": \"<what is missing, why this tool>\", "
+            "\"pick\": <menu integer>}."
+        ),
+    },
+    "rights_issue": {
+        "fields": ["ticker", "announcement_date", "subscription_ratio", "subscription_price",
+                   "currency", "record_date", "subscription_period", "transferable", "status"],
+        "label": "rights issue",
+        "plan": (
+            "You are investigating ONE rights offering / rights issue of a US issuer.\n\n"
+            "GOAL\nExtract subscription ratio, price, currency, record date, subscription period, "
+            "and transferability. Do not confuse a private placement or a shelf registration with "
+            "a rights issue.\n\n"
+            f"{_PRIMARY}\n\n"
+            "OUTPUT\nReturn exactly one JSON object: {\"reason\": \"<what is missing, why this tool>\", "
+            "\"pick\": <menu integer>}."
+        ),
+    },
 }
 
 ALIASES = {
     "cash_dividend": "dividend",
     "cash-distribution": "dividend",
+    "regular_cash_dividend": "dividend",
     "stock_split": "split",
+    "stock_split_reverse": "split",
     "merger": "merger",
+    "merger_and_acquisition": "merger",
     "spin_off": "spin_off",
+    "demerger_or_spin_off": "spin_off",
     "other_corporate_action": "other",
+    "buyback_tender": "buyback",
+    "share_repurchase": "buyback",
+    "buyback_or_tender": "buyback",
+    "special_cash_dividend": "special_dividend",
+    "return_of_capital": "return_of_capital",
+    "stock_or_bonus_dividend": "stock_dividend",
+    "delisting": "delisting",
+    "trading_suspension": "trading_suspension",
+    "rights_issue": "rights_issue",
 }
 
 

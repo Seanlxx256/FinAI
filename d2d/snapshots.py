@@ -1,6 +1,9 @@
 """Versioned official source bytes and the legacy latest-by-URL cache."""
 from contextlib import contextmanager
-import fcntl
+try:
+    import fcntl
+except ImportError:  # Windows: no advisory flock; single-process snapshots are still atomic.
+    fcntl = None
 import hashlib
 import json
 import os
@@ -22,20 +25,22 @@ def version_base(base, sha):
 
 def atomic_write(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as temp:
-        try:
+    fd, temp_name = tempfile.mkstemp(dir=path.parent)
+    try:
+        with os.fdopen(fd, "wb") as temp:
             temp.write(data)
             temp.flush()
             os.fsync(temp.fileno())
-            os.replace(temp.name, path)
-        finally:
-            Path(temp.name).unlink(missing_ok=True)
+        os.replace(temp_name, path)
+    finally:
+        Path(temp_name).unlink(missing_ok=True)
 
 
 @contextmanager
 def write_lock(base):
     with base.with_suffix(".lock").open("a") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
+        if fcntl is not None:
+            fcntl.flock(lock, fcntl.LOCK_EX)
         yield
 
 
@@ -46,7 +51,8 @@ def read_lock(base):
         yield
         return
     with path.open("r") as lock:
-        fcntl.flock(lock,fcntl.LOCK_SH)
+        if fcntl is not None:
+            fcntl.flock(lock, fcntl.LOCK_SH)
         yield
 
 
