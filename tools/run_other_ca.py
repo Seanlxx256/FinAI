@@ -20,7 +20,10 @@ ROOT = Path(__file__).resolve().parents[1]
 CTX, _ = verified_tls_context()
 UA = {"User-Agent": "CA-Evidence-Research/0.1 (research@finai.example)"}
 FORMS = {"8-K", "8-K/A", "10-Q", "10-Q/A", "10-K", "10-K/A", "DEF 14A", "DEFA14A",
-         "S-4", "S-4/A", "425", "10-12B", "10-12B/A", "10", "10/A"}
+         "S-4", "S-4/A", "425", "10-12B", "10-12B/A", "10", "10/A",
+         "SC TO-I", "SC TO-I/A", "SC TO-T", "SC TO-T/A", "SC 14D9", "SC 14D9/A",
+         "S-3", "S-3/A", "424B", "424B3", "424B4", "424B5", "DEFM14A",
+         "Form 25", "25-NSE", "6-K"}
 MONTHS = "January February March April May June July August September October November December".split()
 WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
          "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "twenty": 20}

@@ -29,11 +29,13 @@ sys.path.insert(0, str(ROOT))
 
 import tools.run_other_ca as base  # noqa: E402
 from d2d.ai import task_profiles  # noqa: E402
+from d2d import ca_pilot  # noqa: E402
 from d2d.sources import ca_extract  # noqa: E402
 
 RULE = {"STOCK_SPLIT": ca_extract.split_fields, "MERGER": ca_extract.merger_fields,
-        "SPIN_OFF": ca_extract.spin_fields}
+        "SPIN_OFF": ca_extract.spin_fields, "BUYBACK": ca_pilot.extract_buyback}
 PROFILE = {"STOCK_SPLIT": "split", "MERGER": "merger", "SPIN_OFF": "spin_off",
+           "BUYBACK": "buyback",
            "OTHER_CORPORATE_ACTION": "other", "CASH_DIVIDEND": "dividend"}
 FIELD_LABELS = {
     "ticker": "Ticker", "new_per_old": "Split ratio", "announcement_date": "Announcement date",
@@ -42,6 +44,14 @@ FIELD_LABELS = {
     "target": "Target company", "cash_consideration": "Cash consideration",
     "completion_date": "Completion date", "parent_ticker": "Parent ticker",
     "child_ticker": "Child ticker", "description": "Description",
+    "event_stage": "Event stage", "buyback_method": "Buyback method",
+    "authorization_amount": "Authorization amount", "currency": "Currency",
+    "price_range": "Price range", "expiration_date": "Expiration date",
+    "program_term": "Program term", "status": "Status",
+    "direction": "Split direction", "split_ratio": "Split ratio",
+    "split_ratio_direction": "Split ratio direction",
+    "parent": "Parent", "subsidiary": "Subsidiary",
+    "distribution_ratio": "Distribution ratio",
 }
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
           "September", "October", "November", "December"]
@@ -57,6 +67,8 @@ CORE_FIELDS = {
                     ("market_effective_date",)),
     "MERGER": (("target",), ("cash_consideration",), ("completion_date",)),
     "SPIN_OFF": (("parent_ticker",), ("child_ticker",), ("completion_date",)),
+    "BUYBACK": (("event_stage",), ("buyback_method",),
+                ("authorization_amount", "price_range"), ("currency",)),
 }
 FIELD_HINTS = {
     "announcement_date": (r"announc|declar|approv|board of directors", r"will pay|to be paid"),
@@ -72,6 +84,15 @@ FIELD_HINTS = {
                            r"consideration|acquired|acquisition"),
     "child_ticker": (r"NYSE|Nasdaq|TSX|symbol", r"shares of"),
     "parent_ticker": (r"NYSE|Nasdaq|TSX|symbol", r"common stock"),
+    "event_stage": (r"authoriz|tender offer|repurchase program|complet|repurchased",
+                    r"buyback|share repurchase"),
+    "buyback_method": (r"tender offer|open market|accelerated share repurchase|\bASR\b",
+                       r"repurchase|buyback"),
+    "authorization_amount": (r"authoriz|repurchase program|buyback|tender offer",
+                             r"repurchase|buyback"),
+    "price_range": (r"per share|tender offer|price range", r"offer"),
+    "expiration_date": (r"expire|expiration date", r"tender offer|program"),
+    "program_term": (r"program|repurchase|buyback", r"expiration|term|years"),
 }
 _TLS = threading.local()
 
@@ -89,6 +110,32 @@ def load_env(path: Path) -> None:
 
 VERIFY_MODEL_DEFAULT = "gpt-4.1-mini"
 ESCALATE_MODEL_DEFAULT = "gpt-6.1-sol"
+
+
+def resolve_verify_model(model_id: str | None = None) -> str:
+    """Resolve primary verification model:
+    explicit argument > CA_EVIDENCE_VERIFY_MODEL > CA_EVIDENCE_MODEL_ID > VERIFY_MODEL_DEFAULT.
+    """
+    return (
+        (model_id or "").strip()
+        or os.environ.get("CA_EVIDENCE_VERIFY_MODEL", "").strip()
+        or os.environ.get("CA_EVIDENCE_MODEL_ID", "").strip()
+        or VERIFY_MODEL_DEFAULT
+    )
+
+
+def resolve_escalate_model(model_id: str | None = None) -> str | None:
+    """Resolve escalation model without forcing gpt-6.1-sol on non-GPT local setups (e.g. DashScope DeepSeek)."""
+    explicit = (model_id or "").strip()
+    if explicit:
+        return explicit
+    env_esc = os.environ.get("CA_EVIDENCE_ESCALATE_MODEL", "").strip()
+    if env_esc:
+        return env_esc
+    verify_mid = resolve_verify_model(None)
+    if verify_mid.lower().startswith("gpt-") and not os.environ.get("CA_EVIDENCE_MODEL_ID", "").strip():
+        return ESCALATE_MODEL_DEFAULT
+    return None
 
 
 def _load_prices() -> dict:
@@ -116,7 +163,7 @@ def _cost_for(model_id: str, tokens_in: int, tokens_out: int) -> float:
 def model_client(model_id: str | None = None):
     load_env(ROOT / ".env.ca-evidence")
     from d2d.ai import client as _client_mod
-    mid = model_id or os.environ.get("CA_EVIDENCE_VERIFY_MODEL") or VERIFY_MODEL_DEFAULT
+    mid = resolve_verify_model(model_id)
     endpoint = os.environ.get(_client_mod.ENV_ENDPOINT, "")
     key = os.environ.get(_client_mod.ENV_API_KEY, "")
     if not (endpoint and key):
@@ -134,7 +181,7 @@ def model_client(model_id: str | None = None):
 
 def _worker_client(model_id: str | None = None):
     load_env(ROOT / ".env.ca-evidence")
-    mid = model_id or os.environ.get("CA_EVIDENCE_VERIFY_MODEL") or VERIFY_MODEL_DEFAULT
+    mid = resolve_verify_model(model_id)
     cache = getattr(_TLS, "clients", None)
     if cache is None:
         cache = _TLS.clients = {}
@@ -179,7 +226,7 @@ def _search_positions(field: str, value, text: str) -> list[int]:
         patterns = _date_variants(raw)
     elif field == "new_per_old":
         patterns = _ratio_variants(raw)
-    elif field == "cash_consideration":
+    elif field in ("cash_consideration", "authorization_amount"):
         m = re.search(r"(\d[\d,.]*)\s*(million|billion)?", raw, re.I)
         if m:
             num = re.escape(m.group(1)).replace(r"\.", r"[.,]?").replace(",", r",?")
@@ -223,7 +270,7 @@ def _value_in_quote(field: str, value, quote: str) -> bool:
         return any(re.search(v, quote, re.I) for v in _date_variants(raw))
     if field == "new_per_old":
         return any(v.lower() in low for v in _ratio_variants(raw))
-    if field == "cash_consideration":
+    if field in ("cash_consideration", "authorization_amount"):
         m = re.search(r"(\d[\d,.]*)", raw)
         return bool(m and ("$" in low) and m.group(1).replace(",", "") in low.replace(",", ""))
     tokens = [w.lower() for w in raw.split() if len(w) > 3]
@@ -435,8 +482,8 @@ def _same_value(field: str, a, b) -> bool:
 
 
 def process_event(ev: dict, cmap: dict, titles: dict, use_llm: bool, force_llm: bool = False,
-                  rules_only: bool = False, verify_model: str = VERIFY_MODEL_DEFAULT,
-                  escalate_model: str = ESCALATE_MODEL_DEFAULT, escalate: bool = True) -> dict | None:
+                  rules_only: bool = False, verify_model: str | None = None,
+                  escalate_model: str | None = None, escalate: bool = True) -> dict | None:
     ticker = ev["security_id"].split(":")[1]
     anchor, anchor_key, anchor_leaked = base.benchmark_anchor(ev)
     if not anchor:
@@ -485,7 +532,8 @@ def process_event(ev: dict, cmap: dict, titles: dict, use_llm: bool, force_llm: 
     for doc in docs:
         # splits need the event anchor to ignore earlier splits in old filings
         if ev["family"] == "STOCK_SPLIT":
-            sub = ca_extract.split_fields(doc["text"], anchor)
+            sub = ca_pilot.normalize_split_fields(
+                ca_extract.split_fields(doc["text"], anchor))
         elif ev["family"] == "MERGER":
             sub = ca_extract.merger_fields(doc["text"], anchor)
         elif ev["family"] == "SPIN_OFF":
@@ -502,6 +550,7 @@ def process_event(ev: dict, cmap: dict, titles: dict, use_llm: bool, force_llm: 
                 if child and child != ticker.upper():
                     sub["child_ticker"] = child
                     break
+            sub = ca_pilot.normalize_spinoff_fields(sub, parent=ticker)
         else:
             rule = RULE.get(ev["family"])
             sub = rule(doc["text"]) if rule else {}
@@ -524,7 +573,10 @@ def process_event(ev: dict, cmap: dict, titles: dict, use_llm: bool, force_llm: 
     key_fields = {"announcement_date", "record_date", "effective_date", "legal_effective_date",
                   "market_effective_date", "completion_date", "cash_consideration", "new_per_old"}
     if use_llm and not rules_only:
-        primary = _worker_client(verify_model)
+        load_env(ROOT / ".env.ca-evidence")
+        effective_verify = resolve_verify_model(verify_model)
+        effective_escalate = resolve_escalate_model(escalate_model)
+        primary = _worker_client(effective_verify)
         if primary:
             profile = PROFILE[ev["family"]]
             if ev["family"] == "MERGER":
@@ -551,13 +603,13 @@ def process_event(ev: dict, cmap: dict, titles: dict, use_llm: bool, force_llm: 
                     escalation_reason.append(f"{k}: unsupported")
             if not fields and rule_snapshot:
                 escalation_reason.append("primary returned no fields")
-            if escalate and escalation_reason and escalate_model and escalate_model != (getattr(primary, "model_id", "") or ""):
-                escalation_client = _worker_client(escalate_model)
+            if escalate and escalation_reason and effective_escalate and effective_escalate != (getattr(primary, "model_id", "") or ""):
+                escalation_client = _worker_client(effective_escalate)
                 if escalation_client:
                     f2, q2, v2, u2 = llm_verify(escalation_client, profile, ctx, docs, rule_snapshot, rule_evidence)
                     if f2 or v2:
                         fields, llm_quotes, verdicts = f2, q2, v2
-                        models_used.append(u2.get("model") or escalate_model)
+                        models_used.append(u2.get("model") or effective_escalate)
                         models_usage.append({k: v for k, v in u2.items() if k != "raw_head"})
                         escalated = True
             for k, v in (fields or {}).items():
@@ -632,10 +684,10 @@ def main() -> None:
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--llm", action="store_true", help="run LLM verification (default when --llm is given)")
     ap.add_argument("--rules-only", action="store_true", help="disable LLM verification for A/B baselines")
-    ap.add_argument("--verify-model", default=os.environ.get("CA_EVIDENCE_VERIFY_MODEL") or VERIFY_MODEL_DEFAULT,
-                    help="primary verifier model (default gpt-4.1-mini)")
-    ap.add_argument("--escalate-model", default=os.environ.get("CA_EVIDENCE_ESCALATE_MODEL") or ESCALATE_MODEL_DEFAULT,
-                    help="escalation verifier for key-field conflicts (default gpt-6.1-sol)")
+    ap.add_argument("--verify-model", default=None,
+                    help="primary verifier model (defaults to CA_EVIDENCE_VERIFY_MODEL > CA_EVIDENCE_MODEL_ID > gpt-4.1-mini)")
+    ap.add_argument("--escalate-model", default=None,
+                    help="escalation verifier for key-field conflicts (defaults to CA_EVIDENCE_ESCALATE_MODEL; disabled on non-GPT local models)")
     ap.add_argument("--no-escalate", action="store_true", help="never escalate conflicting key fields")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--force-llm", action="store_true", help="kept for compatibility; verification always runs")

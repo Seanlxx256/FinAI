@@ -198,6 +198,30 @@ format, not a layout format. The email action now solves layout on every client:
 
 ## 2026-12-17: currency 严格口径 + confidence 修正（R33）
 - **证据分级**：currency 显式（USD/US$/U.S. dollars/XBRL ISO）或 ex-date 显式/table → direct；裸 `$` 紧邻金额（仅 US benchmark）与 T+1 ex-date → contract-derived（标记 `symbol_derived`/`evidence_derived`/`t_plus_1_derived`），不计 authority；无显式证据且无金额语境 → **不推断**，currency missing。
+
+## 2026-12-17: 11-CA Blind Engine (200 events) 完整接入 + 代码直连
+- **新增默认数据集 `11-CA Blind Engine (200)`**：来自持久化快照 `reports/ca-11-blind-snapshot/`（由 `runs/ca-blind-full-v2.2-sameday` + `data/ca-engine-groundtruth-v2.2-sameday.json` 发布），覆盖全部 11 类公司行动（Regular/Special Cash Dividend, Return of Capital, Stock Split/Reverse, Stock/Bonus Dividend, Buyback/Tender, M&A, Demerger/Spin-off, Rights Issue, Delisting, Trading Suspension）。
+- **双口径指标同屏展示**：
+  - Event Recall: **193 / 200 (96.5%)**
+  - Contract Value Acc (含 US T+1 ex-date + 金额紧邻 `$` 推导): **529 / 633 (83.6%)**
+  - Strict Explicit-Only Value Acc (仅显式原文/ISO/XBRL): **497 / 633 (78.5%)**
+  - Status Acc: **740 / 816 (90.7%)** · Fabricated Fields: **7**
+- **Dataset 切换器**：工具栏新增 `Dataset` 下拉，可在 `11-CA Blind Engine (200)`、`Legacy Core6 + PIT + CA (80)` 与 `All Suites (280)` 间一键切换，KPI / 分布图 / 筛选选项 / 表格与 CSV·Excel·邮件导出同步联动。
+- **展开行 provenance 展示**：显示业务置信度 (`HIGH/MEDIUM/LOW` + `direct_evidence`) 及逐字段 `basis` 标签（`explicit` / `t_plus_1_derived` / `symbol_derived`）。
+- **代码 ↔ Webapp 一键闭环**：
+  ```bash
+  # 方式 1：跑完 blind runner 后一步发布快照 + 刷新 webapp
+  python tools/run_ca_blind_agent.py --groundtruth data/ca-engine-groundtruth-v2.2-sameday.json \
+      --out-dir runs/ca-blind-new --publish-webapp-snapshot --refresh-webapp
+
+  # 方式 2：将已有 blind run 发布为可提交快照并刷新 webapp
+  python tools/publish_ca11_snapshot.py --run-dir runs/ca-blind-full-v2.2-sameday
+  python tools/refresh_webapp.py
+
+  # 校验 freshness（CI / pre-push 同款）
+  python tools/check_webapp_fresh.py
+  ```
+- **CI 部署**：`.github/workflows/deploy-webapp.yml` 同时监听 `codex/combined-ca` 与 `1217` 分支的 `webapp/**` 变更。
 - **confidence**：`authority` 只计 direct 字段；满通过但含任一推导字段时 **封顶 4/5**；5/5 仅当所有可评分 core 字段均直接证据。40 题：BAC、NEE 为 5/5，其余 34 个通过为 4/5，4 个失败为 1/5；avg 4.6→3.75；`explicit_core6_pass=2` vs `contract_core6_pass=36`。
 - **UI**：主表显示 `Ex-date · T+1 derived`、`derived` 标记；详情显示 Ex-date basis / Currency basis 与推导提示；rubric note 更新。
 - 改文件：`tools/run_incident_tasks.py`（`_currency_hint_detail`、`_normalize_candidate_fields._basis`、严格金额语境）、`webapp/build_data.py`、`app.js`、`index.html`；tests `CurrencyRigorTests`；final regression 29/29；报告 §9。

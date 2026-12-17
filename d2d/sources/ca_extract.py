@@ -262,6 +262,9 @@ _TARGET_NOISE = ("asset", "liability", "goodwill", "intangible", "business combi
 def _valid_target(name: str) -> bool:
     if not name or len(name) < 2:
         return False
+    # Reject pure numbers / percentages like "100" from "acquire 100% of ..."
+    if not re.search(r"[A-Za-z]{2,}", name):
+        return False
     low = name.lower()
     if any(word in low for word in _TARGET_NOISE):
         return False

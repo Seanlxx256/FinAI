@@ -383,8 +383,13 @@ class EnvHttpClient:
         elif self.profile == "completion_tokens":
             request["max_completion_tokens"] = max_output_tokens
         else:
+            from urllib.parse import urlsplit
             request.update(max_tokens=max_output_tokens, temperature=0)
-            if self.profile in ("qwen_chat", "qwen_chat_turbo", "qwen_chat_web_turbo"):
+            allow_thinking = os.environ.get("CA_EVIDENCE_ENABLE_THINKING", "").strip().lower() in ("1", "true", "yes")
+            if not allow_thinking and (
+                self.profile in ("qwen_chat", "qwen_chat_turbo", "qwen_chat_web_turbo")
+                or is_qwen_host(urlsplit(self.endpoint).hostname)
+            ):
                 request["enable_thinking"] = False
             if chat_web:
                 request.update(enable_search=True, include_tool_usage=True,

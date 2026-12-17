@@ -13,12 +13,17 @@ class TaskProfileTests(unittest.TestCase):
         self.assertIn("new_per_old", fields_for("split"))
         self.assertIn("cash_consideration", fields_for("merger"))
         self.assertIn("child_ticker", fields_for("spin_off"))
+        self.assertIn("event_stage", fields_for("buyback"))
 
     def test_aliases_and_unknown_profiles(self):
         self.assertEqual(normalize("CASH_DIVIDEND"), "dividend")
         self.assertEqual(normalize("stock_split"), "split")
+        self.assertEqual(normalize("buyback"), "buyback")
+        self.assertEqual(label_for("buyback"), "share buyback / tender offer")
+        self.assertEqual(normalize("rights_issue"), "rights_issue")
+        self.assertEqual(normalize("special_cash_dividend"), "special_dividend")
         with self.assertRaises(ValueError):
-            normalize("buyback")
+            normalize("not_a_real_ca_profile")
         self.assertEqual(label_for("merger"), "merger / acquisition")
 
     def test_family_prompts_gate_on_primary_sources(self):
