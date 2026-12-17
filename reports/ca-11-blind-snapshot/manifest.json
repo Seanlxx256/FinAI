@@ -1,0 +1,56 @@
+{
+ "schema_version": "ca11-blind-snapshot-v1",
+ "published_at": "2026-12-17T09:02:51Z",
+ "source_run_dir": "runs/ca-blind-full-v2.2-sameday",
+ "groundtruth": "data/ca-engine-groundtruth-v2.2-sameday.json",
+ "task_count": 198,
+ "reference_count": 200,
+ "model_config": {
+  "configuration": "ready",
+  "endpoint_host": "dashscope.aliyuncs.com",
+  "model_id": "deepseek-v4.1-flash",
+  "network_requests": 0,
+  "request_profile": "chat",
+  "tls_ca_count": 37,
+  "tls_trust_store": "python_default",
+  "transport": "python"
+ },
+ "usage": {
+  "calls": 759,
+  "cached_calls": 20,
+  "input_tokens": 613693,
+  "output_tokens": 91816
+ },
+ "overall": {
+  "events": 200,
+  "event_found": 193,
+  "value_hits": 529,
+  "value_total": 633,
+  "strict_explicit_value_hits": 497,
+  "derived_field_count": 34,
+  "direct_evidence_events": 159,
+  "status_hits": 740,
+  "status_total": 816,
+  "fabricated_fields": 7,
+  "event_recall": 0.965,
+  "value_accuracy": 0.8357030015797788,
+  "strict_explicit_value_accuracy": 0.7851500789889415,
+  "status_accuracy": 0.9068627450980392
+ },
+ "dual_metrics": {
+  "contract": {
+   "description": "Allows US T+1 ex_date derivation and amount-adjacent symbol currency derivation",
+   "value_hits": 529,
+   "value_total": 633,
+   "value_accuracy": 0.8357030015797788
+  },
+  "strict_explicit": {
+   "description": "Counts only explicit/direct evidence (excludes symbol_derived, context_derived, t_plus_1_derived)",
+   "value_hits": 497,
+   "value_total": 633,
+   "value_accuracy": 0.7851500789889415,
+   "derived_field_count": 34,
+   "direct_evidence_events": 159
+  }
+ }
+}

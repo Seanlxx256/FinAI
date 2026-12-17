@@ -28,10 +28,48 @@ class SnapshotFallbackTests(unittest.TestCase):
         self.assertGreater(refresh_webapp.run_mtime(run), 0)
 
     def test_snapshot_summary_matches_rows(self):
-        rows = json.loads((ROOT / "reports/run-snapshot-2026-12-16/dividend-webapp-rows.json").read_text())
-        summary = json.loads((ROOT / "reports/run-snapshot-2026-12-16/dividend-summary.json").read_text())
+        rows = json.loads((ROOT / "reports/run-snapshot-2026-12-16/dividend-webapp-rows.json").read_text(encoding="utf-8"))
+        summary = json.loads((ROOT / "reports/run-snapshot-2026-12-16/dividend-summary.json").read_text(encoding="utf-8"))
         self.assertEqual(summary["benchmark_cases"], len(rows))
         self.assertEqual(summary["pass"], sum(1 for r in rows if r["status"] == "verified"))
+
+    def test_build_ca11_blind_from_committed_snapshot(self):
+        import build_data
+        rows, summary = build_data.build_ca11_blind(build_data.CA11_SNAPSHOT_DIR)
+        self.assertEqual(len(rows), 200)
+        self.assertEqual(summary["events"], 200)
+        self.assertEqual(summary["event_found"], 193)
+        self.assertEqual(summary["value_hits"], 529)
+        self.assertEqual(summary["value_total"], 633)
+        self.assertEqual(summary["strict_explicit_value_hits"], 497)
+        self.assertEqual(summary["status_hits"], 740)
+        self.assertEqual(summary["status_total"], 816)
+        self.assertEqual(summary["fabricated_fields"], 7)
+        self.assertEqual(len({r["ca_type"] for r in rows}), 11)
+        self.assertTrue(all(r["suite"] == "ca11_blind" for r in rows))
+        self.assertNotIn("[object Object]", json.dumps(rows, ensure_ascii=False))
+
+    def test_pick_blind_run_prefers_committed_snapshot(self):
+        from tools import refresh_webapp
+        with mock.patch.dict("os.environ", {}, clear=False):
+            os_env = dict(__import__("os").environ)
+            os_env.pop("CA_BLIND_RUN_DIR", None)
+            with mock.patch.dict("os.environ", os_env, clear=True):
+                blind = refresh_webapp.pick_blind_run()
+        self.assertEqual(blind, refresh_webapp.CA11_SNAPSHOT_DIR)
+        self.assertGreater(refresh_webapp.blind_mtime(blind), 0)
+
+    def test_committed_webapp_bundle_consistency(self):
+        raw_json = (ROOT / "webapp/data.json").read_text(encoding="utf-8")
+        data = json.loads(raw_json)
+        raw_js = (ROOT / "webapp/data.js").read_text(encoding="utf-8").strip()
+        payload = json.loads(raw_js.split("=", 1)[1].rstrip(";"))
+        self.assertEqual(payload, data)
+        self.assertEqual(data["default_suite"], "ca11_blind")
+        self.assertEqual(len(data["rows"]), 280)
+        self.assertEqual(sum(1 for r in data["rows"] if r.get("suite") == "ca11_blind"), 200)
+        self.assertEqual(sum(1 for r in data["rows"] if r.get("suite") == "legacy"), 80)
+        self.assertNotIn("[object Object]", raw_json)
 
 
 def sumary_count(summary):

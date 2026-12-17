@@ -30,10 +30,16 @@ OUT = Path(__file__).resolve().parent
 SNAPSHOT_DIR = ROOT / "reports/run-snapshot-2026-12-16"
 SNAPSHOT_DIV_ROWS = SNAPSHOT_DIR / "dividend-webapp-rows.json"
 SNAPSHOT_DIV_SUMMARY = SNAPSHOT_DIR / "dividend-summary.json"
+CA11_SNAPSHOT_DIR = ROOT / "reports/ca-11-blind-snapshot"
+CA11_DEFAULT_GT = ROOT / "data/ca-engine-groundtruth-v2.2-sameday.json"
 RUN = Path(os.environ.get("CA_RUN_DIR") or (
     "/tmp/full40_auto" if Path("/tmp/full40_auto/results.json").exists() else
     "/tmp/full40final" if Path("/tmp/full40final/results.json").exists() else
     str(SNAPSHOT_DIR)))
+CA11_RUN = Path(os.environ.get("CA_BLIND_RUN_DIR") or (
+    str(CA11_SNAPSHOT_DIR)
+    if (CA11_SNAPSHOT_DIR / "predictions.jsonl").exists()
+    else str(ROOT / "runs/ca-blind-full-v2.2-sameday")))
 CANADA_RESULTS = ROOT / "reports/canada-runner-results.jsonl"
 CANADA_EVIDENCE = ROOT / "data/canada-dividend-evidence.jsonl"
 REGISTRY = json.loads((ROOT / "data/watchlists/jglo-us-46/ir.json").read_text())
@@ -57,11 +63,23 @@ CA_VALUES = {
 }
 FIELD_LABELS = {
     "amount_per_share": "Amount / share", "record_date": "Record date", "payment_date": "Payment date",
-    "announcement_date": "Announcement date", "new_per_old": "Split ratio",
+    "announcement_date": "Announcement date", "ex_date": "Ex-date", "currency": "Currency",
+    "new_per_old": "Split ratio", "split_ratio": "Split ratio", "split_direction": "Split direction",
     "effective_date": "Effective date", "completion_date": "Completion date",
     "legal_effective_date": "Legal effective date", "market_effective_date": "Market effective date",
-    "target": "Target company", "cash_consideration": "Cash consideration",
-    "parent_ticker": "Parent ticker", "child_ticker": "Child ticker", "description": "Description",
+    "distribution_date": "Distribution date", "event_date": "Event date", "expiration_date": "Expiration date",
+    "delisting_date": "Delisting date", "suspension_start": "Suspension start", "suspension_end": "Suspension end",
+    "target": "Target company", "target_identity": "Target identity", "acquirer_identity": "Acquirer identity",
+    "issuer_identity": "Issuer identity", "parent_identity": "Parent identity",
+    "cash_consideration": "Cash consideration", "cash_term": "Cash term", "cash_ccy": "Cash currency",
+    "stock_term": "Stock term", "option_election": "Option election",
+    "receiving_security": "Receiving security", "receiving_currency": "Receiving currency",
+    "event_dates": "Event dates", "parent_ticker": "Parent ticker", "child_ticker": "Child ticker",
+    "stock_rate": "Spin-off ratio", "child_ccy": "Child currency", "child_issuance": "Child issuance",
+    "buyback_price": "Buyback price", "buyback_ratio": "Buyback ratio", "authorization_amount": "Authorization amount",
+    "subscription_price": "Subscription price", "subscription_ratio": "Subscription ratio",
+    "official_capital_return_classification": "ROC tax classification",
+    "exchange": "Exchange", "market": "Market", "status": "Status", "description": "Description",
 }
 _MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
            "September", "October", "November", "December"]
@@ -326,9 +344,9 @@ def build_dividends() -> tuple[list[dict], dict]:
         # snapshot (archived from the R0 full40_auto run) so rebuilds/pushes remain
         # reproducible from the repo alone.
         if SNAPSHOT_DIV_ROWS.exists():
-            rows = json.loads(SNAPSHOT_DIV_ROWS.read_text())
+            rows = json.loads(SNAPSHOT_DIV_ROWS.read_text(encoding="utf-8"))
             if SNAPSHOT_DIV_SUMMARY.exists():
-                summary = json.loads(SNAPSHOT_DIV_SUMMARY.read_text())
+                summary = json.loads(SNAPSHOT_DIV_SUMMARY.read_text(encoding="utf-8"))
             else:
                 summary = {"benchmark_cases": len(rows), "pass": sum(1 for r in rows if r["status"] == "verified"),
                            "avg_duration_s": round(sum(r["metrics"].get("duration_s", 0) for r in rows) / max(len(rows), 1), 1)}
@@ -535,7 +553,7 @@ def build_non_dividends() -> list[dict]:
     rows = []
     if not PIT_RESULTS.exists():
         return rows
-    for line in PIT_RESULTS.read_text().splitlines():
+    for line in PIT_RESULTS.read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue
         item = json.loads(line)
@@ -645,10 +663,10 @@ def build_canada() -> list[dict]:
     rows = []
     results = []
     if CANADA_RESULTS.exists():
-        results = [json.loads(line) for line in CANADA_RESULTS.read_text().splitlines() if line.strip()]
+        results = [json.loads(line) for line in CANADA_RESULTS.read_text(encoding="utf-8").splitlines() if line.strip()]
     ev_rows = {}
     if CANADA_EVIDENCE.exists():
-        ev_rows = {r["ticker"]: r for r in (json.loads(line) for line in CANADA_EVIDENCE.read_text().splitlines() if line.strip())}
+        ev_rows = {r["ticker"]: r for r in (json.loads(line) for line in CANADA_EVIDENCE.read_text(encoding="utf-8").splitlines() if line.strip())}
     ev_fields = ("announcement_date", "amount_per_share", "record_date", "payment_date", "ex_date", "currency")
     for r in results:
         ticker = r["ticker"]
@@ -728,17 +746,479 @@ def build_canada() -> list[dict]:
     return rows
 
 
+def _fmt_ca11_val(val) -> str:
+    """Format structured 11-CA field values cleanly for table, detail, CSV, and Excel views."""
+    if val is None or val == "":
+        return ""
+    if isinstance(val, bool):
+        return "Yes" if val else "No"
+    if isinstance(val, dict):
+        if "new" in val and "old" in val:
+            return f"{val['new']}-for-{val['old']}"
+        if "child" in val and "parent" in val:
+            return f"{val['child']} per {val['parent']}"
+        if "min" in val and "max" in val:
+            return f"${val['min']}–${val['max']}"
+        if "ticker" in val or "name" in val:
+            t = str(val.get("ticker") or "").strip()
+            n = str(val.get("name") or "").strip()
+            if t and n and t.lower() not in n.lower():
+                return f"{t} ({n})"
+            return n or t
+        if "election_type" in val:
+            return str(val["election_type"])
+        return "; ".join(f"{k}={v}" for k, v in val.items() if v not in (None, ""))
+    if isinstance(val, list):
+        return "; ".join(_fmt_ca11_val(x) for x in val if x not in (None, ""))
+    return str(val).strip()
+
+
+def _ca11_key_amount(action_type: str, fields: dict) -> str:
+    """Pick the most informative compact value for the main table Amount / Key Term column."""
+    if action_type in ("REGULAR_CASH_DIVIDEND", "SPECIAL_CASH_DIVIDEND", "RETURN_OF_CAPITAL"):
+        amt = fields.get("amount_per_share") or fields.get("distribution_amount")
+        if amt not in (None, ""):
+            return _fmt_ca11_val(amt)
+        if action_type == "RETURN_OF_CAPITAL":
+            cls = fields.get("official_capital_return_classification") or fields.get("distribution_nature")
+            if cls:
+                return "1099-DIV ROC" if "tax" in str(cls) else str(cls)
+        return ""
+    if action_type in ("STOCK_SPLIT_REVERSE", "STOCK_OR_BONUS_DIVIDEND"):
+        ratio = _fmt_ca11_val(fields.get("split_ratio") or fields.get("new_per_old"))
+        direction = str(fields.get("split_direction") or fields.get("direction") or "").strip()
+        if ratio and direction:
+            return f"{ratio} ({direction})"
+        return ratio or direction
+    if action_type == "BUYBACK_OR_TENDER":
+        if fields.get("buyback_price"):
+            return _fmt_ca11_val(fields["buyback_price"])
+        if fields.get("buyback_ratio"):
+            return _fmt_ca11_val(fields["buyback_ratio"])
+        if fields.get("authorization_amount"):
+            val = str(fields["authorization_amount"]).strip()
+            try:
+                num = float(val.replace(",", "").lstrip("$"))
+                if num >= 1e9:
+                    return f"${num / 1e9:.2f}B"
+                if num >= 1e6:
+                    return f"${num / 1e6:.1f}M"
+            except ValueError:
+                pass
+            return val
+        return str(fields.get("event_stage") or "")
+    if action_type == "MERGER_AND_ACQUISITION":
+        parts = []
+        if fields.get("cash_term"):
+            parts.append(_fmt_ca11_val(fields["cash_term"]))
+        if fields.get("stock_term"):
+            parts.append(_fmt_ca11_val(fields["stock_term"]))
+        return " + ".join(parts) or str(fields.get("consideration_type") or "")
+    if action_type == "DEMERGER_OR_SPIN_OFF":
+        rate = _fmt_ca11_val(fields.get("stock_rate") or fields.get("distribution_ratio"))
+        child = _fmt_ca11_val(fields.get("child_ticker"))
+        if rate and child:
+            return f"{rate} ({child})"
+        return rate or child
+    if action_type == "RIGHTS_ISSUE":
+        parts = []
+        if fields.get("subscription_price"):
+            parts.append(_fmt_ca11_val(fields["subscription_price"]))
+        if fields.get("subscription_ratio"):
+            parts.append(_fmt_ca11_val(fields["subscription_ratio"]))
+        return " · ".join(parts)
+    if action_type == "DELISTING":
+        exch = str(fields.get("exchange") or "").strip()
+        vol = fields.get("voluntary")
+        tag = "voluntary" if vol is True else ("involuntary" if vol is False else "")
+        return f"{exch} ({tag})" if exch and tag else (exch or tag or "Form 25 / Delisting")
+    if action_type == "TRADING_SUSPENSION":
+        return str(fields.get("status") or "SEC 12(k) suspended")
+    return ""
+
+
+def _resolve_ca11_source(blind_dir: Path | None = None) -> Path | None:
+    candidates = []
+    if blind_dir is not None:
+        candidates.append(Path(blind_dir))
+    if os.environ.get("CA_BLIND_RUN_DIR"):
+        candidates.append(Path(os.environ["CA_BLIND_RUN_DIR"]))
+    candidates.extend([CA11_RUN, CA11_SNAPSHOT_DIR, ROOT / "runs/ca-blind-full-v2.2-sameday"])
+    seen = set()
+    for p in candidates:
+        rp = p.resolve()
+        if rp in seen:
+            continue
+        seen.add(rp)
+        if (p / "predictions.jsonl").exists() and (p / "evaluation.json").exists():
+            return p
+    return None
+
+
+def build_ca11_blind(blind_dir: Path | None = None, gt_path: Path | None = None) -> tuple[list[dict], dict]:
+    """Build 200-row 11-CA Blind Engine webapp rows + dual-metric summary.
+
+    Reads from CA_BLIND_RUN_DIR (or live runs/ca-blind-full-v2.2-sameday) and falls back
+    cleanly to the committed durable snapshot reports/ca-11-blind-snapshot/.
+    """
+    src_dir = _resolve_ca11_source(blind_dir)
+    if src_dir is None:
+        return [], {}
+
+    from d2d.ca_benchmark import build_pair_tasks, load_references
+    from d2d.ca_engine_benchmark import _select_engine_prediction, evaluate_engine_dataset
+    from tools.publish_ca11_snapshot import _enrich_prediction_provenance
+
+    manifest = {}
+    if (src_dir / "manifest.json").exists():
+        try:
+            manifest = json.loads((src_dir / "manifest.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            manifest = {}
+
+    gt_file = Path(gt_path or (ROOT / manifest["groundtruth"] if manifest.get("groundtruth") else CA11_DEFAULT_GT))
+    if not gt_file.exists():
+        gt_file = CA11_DEFAULT_GT
+    refs = load_references(gt_file)
+    refs_by_id = {str(r["reference_id"]): r for r in refs}
+
+    # Load predictions and enrich provenance if needed
+    pred_records: list[dict] = []
+    preds_by_task: dict[str, list[dict]] = {}
+    task_by_pair: dict[tuple[str, str], str] = {}
+    for line in (src_dir / "predictions.jsonl").read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        item = json.loads(line)
+        tid = str(item["task_id"])
+        enriched = [_enrich_prediction_provenance(p) for p in (item.get("predictions") or [])]
+        item["predictions"] = enriched
+        pred_records.append(item)
+        preds_by_task[tid] = enriched
+        inp = item.get("input") or {}
+        task_by_pair[(str(inp.get("ticker") or "").upper(), str(inp.get("announcement_date") or ""))] = tid
+
+    # Per-task timing/discovery metadata
+    task_meta: dict[str, dict] = {}
+    if (src_dir / "task-meta.json").exists():
+        try:
+            task_meta = json.loads((src_dir / "task-meta.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            task_meta = {}
+    elif (src_dir / "progress.jsonl").exists():
+        for line in (src_dir / "progress.jsonl").read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            r = json.loads(line)
+            if r.get("task_id"):
+                task_meta[str(r["task_id"])] = r
+
+    # Raw eval usage + model_config
+    raw_eval = json.loads((src_dir / "evaluation.json").read_text(encoding="utf-8"))
+    usage = raw_eval.get("usage") or {}
+    model_cfg = raw_eval.get("model_config") or {}
+    model_id = str(model_cfg.get("model_id") or "deepseek-v4.1-flash")
+
+    # Align refs with tasks in this run and compute fresh dual metrics
+    tasks = build_pair_tasks(refs)
+    matched_refs = []
+    matched_tids = []
+    for task in tasks:
+        tid = task_by_pair.get((task.ticker.upper(), task.announcement_date))
+        if tid is None and task.task_id in preds_by_task:
+            tid = task.task_id
+        if tid is None:
+            continue
+        for rid in task.reference_ids:
+            matched_refs.append(refs_by_id[rid])
+            matched_tids.append(tid)
+
+    evaluation = evaluate_engine_dataset(matched_refs, preds_by_task, task_ids=matched_tids)
+    eval_rows = evaluation.get("rows") or []
+
+    rows: list[dict] = []
+    for ref, tid, erow in zip(matched_refs, matched_tids, eval_rows):
+        rid = str(ref["reference_id"])
+        ticker = str(ref.get("ticker") or "").upper()
+        ann_date = str(ref.get("announcement_date") or "")
+        action_type = str(ref.get("action_type") or "").upper()
+        task_preds = preds_by_task.get(tid) or []
+        pred = _select_engine_prediction(ref, task_preds)
+        tmeta = task_meta.get(tid) or {}
+
+        fields = dict((pred or {}).get("fields") or {})
+        statuses = dict((pred or {}).get("field_status") or {})
+        field_basis = dict((pred or {}).get("field_basis") or {})
+        quotes = dict((pred or {}).get("quotes") or {})
+        sources = list((pred or {}).get("sources") or [])
+        origin = str((pred or {}).get("origin") or "rules-only")
+        case_state = str((pred or {}).get("case_state") or ("needs_evidence" if pred is None else "awaiting_event_signoff"))
+        conf_obj = dict((pred or {}).get("confidence") or {})
+        direct_evidence = bool((pred or {}).get("direct_evidence", False)) if pred is not None else False
+        conf_level = str(conf_obj.get("level") or ("LOW" if pred is None else "MEDIUM"))
+
+        # Build field comparison + gt / agent maps from evaluation row
+        gt_map: dict[str, str] = {}
+        agent_map: dict[str, str] = {}
+        field_comparison: list[dict] = []
+        missing: list[str] = []
+        for fname, fdet in (erow.get("fields") or {}).items():
+            gv = _fmt_ca11_val(fdet.get("gt_value"))
+            av = _fmt_ca11_val(fdet.get("predicted_value"))
+            g_st = fdet.get("gt_status") or ""
+            a_st = fdet.get("predicted_status") or ""
+            ok = fdet.get("value_ok") if fdet.get("value_ok") is not None else fdet.get("status_ok")
+            if gv:
+                gt_map[fname] = gv
+            if av:
+                agent_map[fname] = av
+            if g_st in ("PRESENT", "DERIVED") and not av:
+                missing.append(fname)
+            field_comparison.append({
+                "field": fname,
+                "gt": gv or (f"[{g_st}]" if g_st in ("NOT_DISCLOSED_AT_ANNOUNCEMENT", "NOT_APPLICABLE") else ""),
+                "agent": av or (f"[{a_st}]" if a_st in ("NOT_DISCLOSED_AT_ANNOUNCEMENT", "NOT_APPLICABLE") else ""),
+                "gt_status": g_st,
+                "agent_status": a_st,
+                "basis": fdet.get("predicted_basis") or field_basis.get(fname) or "",
+                "ok": bool(ok),
+            })
+
+        # For 0-required-term types (DELISTING / TRADING_SUSPENSION), surface extracted fields nicely
+        if not field_comparison and fields:
+            for fk in ("exchange", "voluntary", "delisting_date", "market", "suspension_start", "suspension_end", "status", "reason"):
+                if fields.get(fk) not in (None, ""):
+                    fv = _fmt_ca11_val(fields[fk])[:180]
+                    agent_map[fk] = fv
+                    field_comparison.append({"field": fk, "gt": "—", "agent": fv, "ok": True})
+
+        # Evidence list: field quotes + official source URLs
+        evidence: list[dict] = []
+        seen_ev: set[tuple[str, str, str]] = set()
+        primary_src = sources[0] if sources else {}
+        primary_url = str(primary_src.get("url") or "")
+        primary_channel = (
+            "SEC/T1" if "sec.gov" in primary_url.lower()
+            else ("Issuer IR/T3" if primary_url else "Derived/T1 rule")
+        )
+        for qfield, qtext in quotes.items():
+            val_str = _fmt_ca11_val(fields.get(qfield))
+            key = (qfield, primary_url, val_str)
+            if key in seen_ev:
+                continue
+            seen_ev.add(key)
+            evidence.append({
+                "field": qfield,
+                "field_label": FIELD_LABELS.get(qfield, qfield.replace("_", " ").title()),
+                "value": val_str[:180],
+                "quote": str(qtext or "")[:320],
+                "url": primary_url,
+                "host": urlsplit(primary_url).netloc if "//" in primary_url else "",
+                "channel": primary_channel,
+                "extractor": origin,
+                "form": str(primary_src.get("form") or ""),
+                "filed": str(primary_src.get("filed") or ann_date),
+            })
+        for src in sources:
+            surl = str(src.get("url") or "")
+            if not surl:
+                continue
+            sch = "SEC/T1" if "sec.gov" in surl.lower() else "Issuer IR/T3"
+            key = ("source", surl, str(src.get("form") or ""))
+            if key in seen_ev:
+                continue
+            seen_ev.add(key)
+            evidence.append({
+                "field": "source",
+                "field_label": f"Source ({src.get('form') or 'Document'})",
+                "value": f"{src.get('form') or 'Official'} filed {src.get('filed') or ann_date}",
+                "quote": "",
+                "url": surl,
+                "host": urlsplit(surl).netloc if "//" in surl else "",
+                "channel": sch,
+                "extractor": origin,
+                "form": str(src.get("form") or ""),
+                "filed": str(src.get("filed") or ann_date),
+            })
+        ex_basis = (pred or {}).get("ex_date_basis") or field_basis.get("ex_date") or ("missing" if not fields.get("ex_date") else "explicit")
+        ccy_val = str(fields.get("currency") or fields.get("cash_ccy") or fields.get("receiving_currency") or "")
+        ccy_basis = (pred or {}).get("currency_basis") or field_basis.get("currency") or field_basis.get("cash_ccy") or field_basis.get("receiving_currency") or ("missing" if not ccy_val else "context_derived")
+        if fields.get("ex_date") and ex_basis == "t_plus_1_derived" and not any(e["field"] == "ex_date" for e in evidence):
+            evidence.append({
+                "field": "ex_date", "field_label": "Ex-date (T+1 derived)", "value": str(fields["ex_date"]),
+                "quote": "Derived from record date via US T+1 settlement rule (effective 2024-05-28).",
+                "url": "", "host": "", "channel": "Derived/T1 rule", "extractor": "t_plus_1_derived",
+            })
+
+        # Dates & Amount columns
+        ex_val = str(fields.get("ex_date") or "")
+        event_date = ""
+        event_date_label = ""
+        if not ex_val:
+            for dk, dlbl in (
+                ("event_date", "Event date"),
+                ("effective_date", "Effective date"),
+                ("completion_date", "Completion date"),
+                ("distribution_date", "Distribution date"),
+                ("delisting_date", "Delisting date"),
+                ("suspension_start", "Suspension start"),
+                ("expiration_date", "Expiration date"),
+                ("record_date", "Record date"),
+            ):
+                if fields.get(dk):
+                    event_date = str(fields[dk])
+                    event_date_label = dlbl
+                    break
+            if not event_date and isinstance(fields.get("event_dates"), dict):
+                ed = fields["event_dates"]
+                for dk in ("completion_date", "effective_date", "record_date", "announcement_date"):
+                    if ed.get(dk):
+                        event_date = str(ed[dk])
+                        event_date_label = FIELD_LABELS.get(dk, dk)
+                        break
+
+        # Status & 0-5 Confidence aligned with direct_evidence & GT
+        val_hits = int(erow.get("value_hits") or 0)
+        val_total = int(erow.get("value_total") or 0)
+        st_hits = int(erow.get("status_hits") or 0)
+        st_total = int(erow.get("status_total") or 0)
+        fab = int(erow.get("fabricated_fields") or 0)
+        found = bool(erow.get("event_found"))
+        has_official = any(e["channel"] in ("SEC/T1", "Issuer IR/T3") for e in evidence)
+        if not found:
+            status = "blocked"
+            gt_match = False
+            score, parts = 0, {"completeness": 0, "authority": 0, "verification": 0}
+        elif val_total == 0:
+            status = "verified"
+            gt_match = True
+            auth = 2 if (has_official and direct_evidence) else (1 if has_official else 0)
+            score = min(5, 2 + auth + 1)
+            parts = {"completeness": 2, "authority": auth, "verification": 1}
+        else:
+            val_perfect = (val_hits == val_total and fab == 0)
+            status = "verified" if val_perfect else "indicative"
+            gt_match = bool(val_perfect)
+            comp = 2 if val_hits == val_total else (1 if val_hits >= max(1, val_total - 1) else 0)
+            auth = 2 if (has_official and direct_evidence) else (1 if has_official else 0)
+            ver = 1 if (val_perfect and st_hits == st_total) else 0
+            score = max(1, min(5, comp + auth + ver))
+            if status == "indicative":
+                score = min(score, 4)
+            parts = {"completeness": comp, "authority": auth, "verification": ver}
+
+        note_parts = []
+        if not found:
+            note_parts.append(f"Missed in strict same-day blind discovery (discovery={tmeta.get('discovery') or 'NONE'}, routed={tmeta.get('routed') or []}).")
+        else:
+            if tmeta.get("discovery"):
+                note_parts.append(f"Discovery: {tmeta['discovery']} · Router: {tmeta.get('router_mode') or 'deterministic'}")
+            if fab:
+                note_parts.append(f"Fabricated fields: {fab}")
+            if (pred or {}).get("verdict_log"):
+                note_parts.append("Verdicts: " + ", ".join(f"{k}={v}" for k, v in (pred["verdict_log"]).items()))
+
+        row_model = model_id if "llm" in origin else "rules-only"
+        rows.append({
+            "id": f"ca11:{rid}",
+            "suite": "ca11_blind",
+            "reference_id": rid,
+            "task_id": tid,
+            "ticker": ticker,
+            "region": "US",
+            "ca_type": action_type,
+            "announcement_date": ann_date,
+            "ex_date": ex_val,
+            "record_date": str(fields.get("record_date") or ""),
+            "payment_date": str(fields.get("payment_date") or fields.get("pay_date") or ""),
+            "event_date": event_date,
+            "event_date_label": event_date_label,
+            "amount": _ca11_key_amount(action_type, fields),
+            "currency": ccy_val,
+            "ex_date_basis": ex_basis,
+            "currency_basis": ccy_basis,
+            "direct_evidence": direct_evidence,
+            "evidence_authority": (pred or {}).get("evidence_authority") or ("direct_only" if direct_evidence else "includes_derived"),
+            "confidence_level": conf_level,
+            "status": status,
+            "confidence": score,
+            "confidence_parts": parts,
+            "gt_match": gt_match,
+            "gt": gt_map,
+            "agent": agent_map,
+            "field_comparison": field_comparison,
+            "missing": missing,
+            "evidence": evidence,
+            "note_default": " | ".join(note_parts),
+            "metrics": {
+                "duration_s": round(float(tmeta.get("duration_s") or 0), 2),
+                "documents": len(sources),
+                "calls": 1 if "llm" in origin else 0,
+                "origin": origin,
+                "case_state": case_state,
+                "discovery": tmeta.get("discovery") or "",
+                "router_mode": tmeta.get("router_mode") or "",
+            },
+            "model": row_model,
+            "models": [],
+            "escalation_reason": [],
+        })
+
+    rows.sort(key=lambda r: (r["status"] == "blocked", r["ca_type"], r["ticker"], r["announcement_date"]))
+    ov = evaluation.get("overall") or {}
+    dm = evaluation.get("dual_metrics") or {}
+    durations = [r["metrics"]["duration_s"] for r in rows if r["metrics"]["duration_s"] > 0]
+    try:
+        src_rel = str(src_dir.resolve().relative_to(ROOT.resolve())).replace("\\", "/")
+    except ValueError:
+        src_rel = str(src_dir)
+    ca11_summary = {
+        "events": ov.get("events", len(rows)),
+        "event_found": ov.get("event_found", 0),
+        "event_recall": ov.get("event_recall", 0.0),
+        "verified": sum(1 for r in rows if r["status"] == "verified"),
+        "indicative": sum(1 for r in rows if r["status"] == "indicative"),
+        "blocked": sum(1 for r in rows if r["status"] == "blocked"),
+        "value_hits": ov.get("value_hits", 0),
+        "value_total": ov.get("value_total", 0),
+        "value_accuracy": ov.get("value_accuracy"),
+        "strict_explicit_value_hits": ov.get("strict_explicit_value_hits", 0),
+        "strict_explicit_value_accuracy": ov.get("strict_explicit_value_accuracy"),
+        "derived_field_count": ov.get("derived_field_count", 0),
+        "direct_evidence_events": ov.get("direct_evidence_events", 0),
+        "status_hits": ov.get("status_hits", 0),
+        "status_total": ov.get("status_total", 0),
+        "status_accuracy": ov.get("status_accuracy"),
+        "fabricated_fields": ov.get("fabricated_fields", 0),
+        "dual_metrics": dm,
+        "by_action_type": evaluation.get("by_action_type") or {},
+        "action_type_count": len(evaluation.get("by_action_type") or {}),
+        "model": model_id,
+        "endpoint_host": model_cfg.get("endpoint_host", ""),
+        "total_calls": int(usage.get("calls") or 0),
+        "cached_calls": int(usage.get("cached_calls") or 0),
+        "input_tokens": int(usage.get("input_tokens") or 0),
+        "output_tokens": int(usage.get("output_tokens") or 0),
+        "avg_duration_s": round(sum(durations) / max(len(durations), 1), 1) if durations else 0.0,
+        "avg_confidence": round(sum(r["confidence"] for r in rows) / max(len(rows), 1), 2),
+        "evidence_coverage": sum(1 for r in rows if r["evidence"]),
+        "source": src_rel,
+        "groundtruth": str(gt_file.name),
+    }
+    return rows, ca11_summary
+
+
 def cache_bust() -> None:
     """Rewrite asset query strings in index.html so browsers never serve a stale bundle."""
     index = OUT / "index.html"
-    text = index.read_text()
+    text = index.read_text(encoding="utf-8")
     for name in ("styles.css", "export.js", "data.js", "app.js"):
         path = OUT / name
         if not path.exists():
             continue
         digest = hashlib.sha256(path.read_bytes()).hexdigest()[:10]
         text = re.sub(rf'{re.escape(name)}\?v=[^"\']*', f"{name}?v={digest}", text)
-    index.write_text(text)
+    index.write_text(text, encoding="utf-8")
 
 
 def main() -> None:
@@ -746,7 +1226,11 @@ def main() -> None:
     dividends, summary = build_dividends()
     non_div = build_non_dividends()
     canada = build_canada()
-    rows = dividends + non_div + canada
+    ca11_rows, ca11_summary = build_ca11_blind()
+    for r in dividends + non_div + canada:
+        r.setdefault("suite", "legacy")
+    legacy_rows = dividends + non_div + canada
+    rows = ca11_rows + legacy_rows
     nd_cases = len(non_div)
     nd_clean = [r for r in non_div if r.get("anchor_source") == "gt_announcement"]
     nd_overlay = [r for r in non_div if r.get("anchor_source") == "overlay"]
@@ -793,15 +1277,27 @@ def main() -> None:
     }
     summary["non_dividend"] = nd_summary
     summary["canada"] = ca_summary
+    summary["ca11_blind"] = ca11_summary
     summary["overall_cases"] = summary["benchmark_cases"] + nd_cases + ca_summary["cases"]
     summary["overall_pass"] = summary["pass"] + nd_summary["pass"] + ca_summary["pass"]
     if summary.get("avg_calls") == 0:
         summary["timing_note"] = "US dividend 40: core6 rules-only run (LLM 429), 40 cases in ~30 min wall at 4 workers; per-case timing not recorded."
-    div_source = str(RUN) if (RUN / "results.json").exists() else f"{RUN} [committed dividend snapshot rows]"
+    try:
+        div_rel = RUN.resolve().relative_to(ROOT.resolve()).as_posix()
+    except ValueError:
+        div_rel = str(RUN)
+    div_source = div_rel if (RUN / "results.json").exists() else f"{div_rel} [committed dividend snapshot rows]"
+    ca11_source = ca11_summary.get("source") or "none"
     payload = {
-        "schema_version": "core6-2026-12-16",
+        "schema_version": "ca11-blind-2026-12-17",
+        "default_suite": "ca11_blind" if ca11_rows else "legacy",
+        "suites": [
+            {"id": "ca11_blind", "label": f"11-CA Blind Engine ({len(ca11_rows)})", "count": len(ca11_rows)},
+            {"id": "legacy", "label": f"Legacy Core6 + PIT + CA ({len(legacy_rows)})", "count": len(legacy_rows)},
+            {"id": "all", "label": f"All Suites ({len(rows)})", "count": len(rows)},
+        ],
         "dividend_core_fields": ["announcement_date", "amount_per_share", "record_date", "payment_date", "ex_date", "currency"],
-        "generated_from": f"{div_source} + reports/non-dividend-pit-results.jsonl + reports/canada-runner-results.jsonl",
+        "generated_from": f"{ca11_source} + {div_source} + reports/non-dividend-pit-results.jsonl + reports/canada-runner-results.jsonl",
         "rows": rows,
         "summary": summary,
         "types": sorted({r["ca_type"] for r in rows}),
@@ -809,20 +1305,21 @@ def main() -> None:
         "confidence_rubric": {
             "total": 5,
             "parts": [
-                {"name": "Completeness", "max": 2, "rule": "All core values present (derivation allowed) = 2; one missing = 1; two or more missing = 0"},
-                {"name": "Authority", "max": 2, "rule": "Only DIRECT first-party evidence counts: amount/record/pay from SEC/XBRL or issuer official page; currency from explicit USD/US$/U.S. dollars or XBRL ISO unit; ex-date from an explicit/table quote. T+1-derived ex-date and symbol/context-derived currency count as derived and do NOT raise authority. Full 2 only when every present core field is direct; >= half = 1; otherwise 0"},
-                {"name": "Consistency", "max": 1, "rule": "Amount cross-checked with SEC, record date <= payment date, inside announcement window, GT match = 1"},
+                {"name": "Completeness", "max": 2, "rule": "All required values present (derivation allowed) = 2; one missing = 1; two or more missing = 0"},
+                {"name": "Authority", "max": 2, "rule": "Only DIRECT first-party evidence counts: amount/record/pay/terms from SEC/XBRL or issuer official page; currency from explicit USD/US$/U.S. dollars or XBRL ISO unit; ex-date from an explicit/table quote. T+1-derived ex-date and symbol/context-derived currency count as derived and do NOT raise authority (cap 4/5 while preserving business HIGH + direct_evidence=false)."},
+                {"name": "Consistency", "max": 1, "rule": "Cross-checked with first-party filings, zero fabricated fields, and GT match = 1"},
             ],
-            "note": "Core = ticker + announcement + amount + record + pay + ex-date + currency (7 items). 5/5 requires ALL scoreable core fields to be directly evidenced and GT-matched. A contract-allowed derivation (US T+1 ex-date; USD inferred from bare '$' amount context) caps confidence at 4/5. Currency with no explicit code and no unambiguous US-jurisdiction/amount-context evidence is NOT inferred and is scored missing. Wire copies/search snippets are navigation leads only and never scored.",
+            "note": "Any contract-derived core field (US T+1 ex-date or amount-adjacent '$' currency) caps confidence at 4/5 while preserving business HIGH with direct_evidence=false. Currency without explicit code/XBRL unit or unambiguous US amount context is NOT inferred. 11-CA Blind Engine runs strictly from (ticker, announcement_date) with same-day window [T, T] and dual scoring: Contract vs Strict Explicit-Only.",
         },
     }
-    (OUT / "data.json").write_text(json.dumps(payload, ensure_ascii=False, indent=1))
-    (OUT / "data.js").write_text("window.APP_DATA = " + json.dumps(payload, ensure_ascii=False) + ";\n")
+    (OUT / "data.json").write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
+    (OUT / "data.js").write_text("window.APP_DATA = " + json.dumps(payload, ensure_ascii=False) + ";\n", encoding="utf-8")
     cache_bust()
-    print(f"rows={len(rows)} verified={sum(1 for r in rows if r['status']=='verified')} "
+    print(f"rows={len(rows)} (ca11_blind={len(ca11_rows)} legacy={len(legacy_rows)}) "
+          f"verified={sum(1 for r in rows if r['status']=='verified')} "
           f"indicative={sum(1 for r in rows if r['status']=='indicative')} "
           f"blocked={sum(1 for r in rows if r['status']=='blocked')} "
-          f"avg_s={summary['avg_duration_s']} avg_calls={summary['avg_calls']} cost=${summary['total_cost_usd']}")
+          f"ca11_recall={ca11_summary.get('event_found', 0)}/{ca11_summary.get('events', 0)}")
 
 
 if __name__ == "__main__":

@@ -537,6 +537,10 @@ def main() -> None:
     ap.add_argument("--max-sec-requests", type=int, default=500)
     ap.add_argument("--ledger-db", type=Path, default=None,
                     help="Optional SQLite path to append 11-CA predictions into d2d.ledger")
+    ap.add_argument("--publish-webapp-snapshot", action="store_true",
+                    help="Publish this run into reports/ca-11-blind-snapshot/ for durable webapp builds")
+    ap.add_argument("--refresh-webapp", action="store_true",
+                    help="Rebuild webapp/data.json + webapp/data.js from this run (or published snapshot)")
     args = ap.parse_args()
 
     out_dir = args.out_dir.resolve()
@@ -692,12 +696,27 @@ def main() -> None:
     print(
         f"[ca-blind] DONE | recall={overall.get('event_found', 0)}/{overall.get('events', 0)} "
         f"| val_acc={overall.get('value_hits', 0)}/{overall.get('value_total', 0)} "
+        f"| strict_explicit={overall.get('strict_explicit_value_hits', 0)}/{overall.get('strict_explicit_value_total', 0)} "
         f"| status_acc={overall.get('status_hits', 0)}/{overall.get('status_total', 0)} "
         f"| fab={overall.get('fabricated_fields', 0)} "
         f"| llm_calls={usage['calls']} in_tok={usage['input_tokens']} out_tok={usage['output_tokens']} "
         f"| review_queue={len(queue)}",
         flush=True,
     )
+
+    blind_webapp_src = out_dir
+    if args.publish_webapp_snapshot:
+        from tools.publish_ca11_snapshot import DEFAULT_OUT_DIR as CA11_SNAPSHOT_OUT, publish_snapshot
+        manifest = publish_snapshot(out_dir, args.groundtruth, CA11_SNAPSHOT_OUT)
+        blind_webapp_src = CA11_SNAPSHOT_OUT
+        print(
+            f"[ca-blind] published webapp snapshot -> {CA11_SNAPSHOT_OUT.relative_to(ROOT)} "
+            f"(tasks={manifest['tasks']} events={manifest['overall']['events']})",
+            flush=True,
+        )
+    if args.refresh_webapp:
+        from tools.refresh_webapp import refresh_webapp
+        refresh_webapp(blind_dir=str(blind_webapp_src))
 
 
 if __name__ == "__main__":
