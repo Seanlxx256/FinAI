@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-16T08:52:44Z",
- "local_date": "2026-12-16",
+ "generated_at": "2026-12-17T09:57:18Z",
+ "local_date": "2026-12-17",
  "metrics": {
   "dividend": {
    "cases": 40,
@@ -10,7 +10,7 @@
    "total_tokens": 0,
    "total_cost_usd": 0,
    "failures": [],
-   "run_dir": "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/reports/run-snapshot-2026-12-16"
+   "run_dir": "reports/run-snapshot-2026-12-16"
   },
   "non_dividend": {
    "cases": 20,
@@ -150,27 +150,29 @@
   }
  ],
  "versions": {
-  "git_head": "499243d33",
+  "git_head": "a10ac0457",
   "git_branch": "codex/combined-ca",
   "git_dirty": true,
   "pit_contract": "pit-2026-12-15",
   "benchmark_freeze": "pit-2026-12-15",
-  "snapshot_total_bytes": 596867,
+  "snapshot_total_bytes": 599955,
   "snapshot_files": {
    "canada-runner-results.jsonl": "b39dc8e230006f80",
    "dividend-results.json": "597e5c73603280f0",
-   "dividend-summary.json": "87e975ffa5902ecd",
-   "dividend-webapp-rows.json": "f5d521a4c24be6d1",
+   "dividend-summary.json": "5014a9c02032945d",
+   "dividend-webapp-rows.json": "23d66647eef3803a",
    "non-dividend-pit-results.jsonl": "6393023e201c6ee9"
   },
   "model_prices_sha": "1e1391d231bafdf7",
-  "webapp_generated_from": "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/reports/run-snapshot-2026-12-16 [committed dividend snapshot rows] + reports/non-dividend-pit-results.jsonl + reports/canada-runner-results.jsonl",
+  "webapp_generated_from": "reports/ca-11-blind-snapshot + reports/run-snapshot-2026-12-16 [committed dividend snapshot rows] + reports/non-dividend-pit-results.jsonl + reports/canada-runner-results.jsonl",
   "webapp_pointer": {
-   "run_dir": "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/reports/run-snapshot-2026-12-16",
-   "results_mtime": 1797410828.0914986,
-   "refreshed_at": "2026-12-16T08:47:12Z",
-   "generated_from": "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/reports/run-snapshot-2026-12-16 [committed dividend snapshot rows] + reports/non-dividend-pit-results.jsonl + reports/canada-runner-results.jsonl",
-   "rows": 80,
+   "run_dir": "reports/run-snapshot-2026-12-16",
+   "results_mtime": 1797496636.4805915,
+   "blind_run_dir": "reports/ca-11-blind-snapshot",
+   "blind_mtime": 1797498171.6037464,
+   "refreshed_at": "2026-12-17T09:08:23Z",
+   "generated_from": "reports/ca-11-blind-snapshot + reports/run-snapshot-2026-12-16 [committed dividend snapshot rows] + reports/non-dividend-pit-results.jsonl + reports/canada-runner-results.jsonl",
+   "rows": 280,
    "summary": {
     "benchmark_cases": 40,
     "pass": 36,
@@ -180,20 +182,38 @@
     "total_tokens": 0,
     "total_cost_usd": 0,
     "avg_cost_usd": 0.0,
-    "avg_confidence": 4.6
+    "avg_confidence": 3.75
+   },
+   "ca11_blind": {
+    "events": 200,
+    "event_found": 193,
+    "event_recall": 0.965,
+    "value_hits": 529,
+    "value_total": 633,
+    "value_accuracy": 0.8357030015797788,
+    "strict_explicit_value_hits": 497,
+    "strict_explicit_value_total": null,
+    "strict_explicit_value_accuracy": 0.7851500789889415,
+    "status_hits": 740,
+    "status_total": 816,
+    "status_accuracy": 0.9068627450980392,
+    "fabricated_fields": 7,
+    "total_calls": 759,
+    "total_tokens": null
    }
   },
   "ledger_pipeline_versions": [
    "pit-2026-12-15"
   ],
   "models_in_webapp": {
-   "rules-only": 41,
+   "deepseek-v4.1-flash": 134,
+   "rules-only": 107,
    "gpt-4.1-mini+gpt-6.1-sol": 8,
    "gpt-4.1-mini": 31
   }
  },
  "snapshot": {
-  "generated_at": "2026-12-16T08:47:08Z",
+  "generated_at": "2026-12-17T06:32:07Z",
   "purpose": "compact (<2MB) run snapshot for webapp reproducibility without /tmp artifacts",
   "sources": {
    "dividend": "reports/us-dividend-core6-rules-results.json (fresh rules-only 40-case run, 2026-12-16; LLM provider 429)",
@@ -236,7 +256,8 @@
     ],
     "note": "RY resolved via official RBC IR lead (T3_issuer_lead)"
    },
-   "dividend_note": "ex_date derived via US T+1 rule; currency explicit or evidence-derived; old 4-core agent run (36/40) preserved in git history and reports/full40-auto-results.json"
+   "dividend_note": "ex_date derived via US T+1 rule; currency explicit or evidence-derived; old 4-core agent run (36/40) preserved in git history and reports/full40-auto-results.json",
+   "dividend_confidence": "5/5 only BAC/NEE (explicit ex-date + explicit currency); 34 passes capped at 4/5; explicit-only core6 2/40 vs contract-allowed 36/40"
   },
   "files": {
    "canada-runner-results.jsonl": {
@@ -248,19 +269,19 @@
     "sha256": "597e5c73603280f0"
    },
    "dividend-summary.json": {
-    "bytes": 517,
-    "sha256": "87e975ffa5902ecd"
+    "bytes": 797,
+    "sha256": "5014a9c02032945d"
    },
    "dividend-webapp-rows.json": {
-    "bytes": 212361,
-    "sha256": "f5d521a4c24be6d1"
+    "bytes": 215169,
+    "sha256": "23d66647eef3803a"
    },
    "non-dividend-pit-results.jsonl": {
     "bytes": 93774,
     "sha256": "6393023e201c6ee9"
    }
   },
-  "total_bytes": 596867,
+  "total_bytes": 599955,
   "durable_fallback": {
    "dividend_webapp_rows": "dividend-webapp-rows.json",
    "dividend_summary": "dividend-summary.json",
@@ -275,9 +296,9 @@
  "counts": {
   "overall_cases": 80,
   "overall_pass": 67,
-  "rows": 80,
-  "verified": 67,
-  "indicative": 8,
-  "blocked": 5
+  "rows": 280,
+  "verified": 203,
+  "indicative": 65,
+  "blocked": 12
  }
 }
