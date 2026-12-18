@@ -928,7 +928,7 @@ def build_ca11_blind(blind_dir: Path | None = None, gt_path: Path | None = None)
         if tid is None and task.task_id in preds_by_task:
             tid = task.task_id
         if tid is None:
-            continue
+            tid = f"missing:{task.ticker}:{task.announcement_date}"
         for rid in task.reference_ids:
             matched_refs.append(refs_by_id[rid])
             matched_tids.append(tid)
@@ -1123,6 +1123,7 @@ def build_ca11_blind(blind_dir: Path | None = None, gt_path: Path | None = None)
             "id": f"ca11:{rid}",
             "suite": "ca11_blind",
             "reference_id": rid,
+            "completeness_group": erow["completeness_group"],
             "task_id": tid,
             "ticker": ticker,
             "region": "US",
@@ -1173,6 +1174,7 @@ def build_ca11_blind(blind_dir: Path | None = None, gt_path: Path | None = None)
     except ValueError:
         src_rel = str(src_dir)
     ca11_summary = {
+        "completeness": ov["completeness"],
         "events": ov.get("events", len(rows)),
         "event_found": ov.get("event_found", 0),
         "event_recall": ov.get("event_recall", 0.0),

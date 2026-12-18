@@ -260,3 +260,25 @@
 | `ca-0195` | `SEC_FILINGS` | `MERGER_AND_ACQUISITION` | `deterministic` | 6.83 | `MERGER_AND_ACQUISITION:human_review_required` |
 | `ca-0196` | `SEC_FILINGS` | `MERGER_AND_ACQUISITION` | `deterministic+llm` | 9.44 | `MERGER_AND_ACQUISITION:human_review_required` |
 | `ca-0197` | `SEC_FILINGS` | `RIGHTS_ISSUE` | `deterministic+llm` | 17.63 | `RIGHTS_ISSUE:human_review_required` |
+
+
+## Required 字段完整性（主评分）
+
+- 正确率 **(A+B)/(A+B+C) = 121/180 (67.2%)**；D=20 不计分母。
+- A=69，B=52，C=59；值与状态全通过=115；已找全但状态/误填有问题=6。
+- C 中事件未检出=7；事件已检出但字段未全对=52。
+- Contract 口径含允许推导；A/B 不自动代表无误填、证据全通过或可生产交付。
+
+| CA 类型 | 总数 | A | B | C | D | 正确率 (A+B)/可评 |
+|---|---:|---:|---:|---:|---:|---:|
+| BUYBACK_OR_TENDER | 25 | 4 | 19 | 2 | 0 | 23/25 (92.0%) |
+| DELISTING | 10 | 0 | 0 | 0 | 10 | N/A |
+| DEMERGER_OR_SPIN_OFF | 11 | 0 | 8 | 3 | 0 | 8/11 (72.7%) |
+| MERGER_AND_ACQUISITION | 22 | 10 | 1 | 11 | 0 | 11/22 (50.0%) |
+| REGULAR_CASH_DIVIDEND | 41 | 32 | 0 | 9 | 0 | 32/41 (78.0%) |
+| RETURN_OF_CAPITAL | 10 | 0 | 10 | 0 | 0 | 10/10 (100.0%) |
+| RIGHTS_ISSUE | 11 | 0 | 0 | 11 | 0 | 0/11 (0.0%) |
+| SPECIAL_CASH_DIVIDEND | 20 | 2 | 13 | 5 | 0 | 15/20 (75.0%) |
+| STOCK_OR_BONUS_DIVIDEND | 20 | 13 | 1 | 6 | 0 | 14/20 (70.0%) |
+| STOCK_SPLIT_REVERSE | 20 | 8 | 0 | 12 | 0 | 8/20 (40.0%) |
+| TRADING_SUSPENSION | 10 | 0 | 0 | 0 | 10 | N/A |

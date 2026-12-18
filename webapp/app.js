@@ -45,6 +45,7 @@
   const ND = S.non_dividend || {};
   const CA = S.canada || {};
   const CA11 = S.ca11_blind || {};
+  const COMPLETENESS = CA11.completeness || {};
   const rows = D.rows;
   let STATIC_MODE = false;
   let LOCAL_HELPER = "";
@@ -111,9 +112,11 @@
         + (CA11.model || "deepseek-v4.1-flash") + " · GT: " + (CA11.groundtruth || "v2.2-sameday")
         + " · dual metrics (Contract + Strict Explicit-Only)";
       $("#hero-total").textContent = num(CA11.events);
-      $("#hero-pass").textContent = (CA11.event_found || 0) + "/" + CA11.events;
-      if ($("#hero-pass-label")) $("#hero-pass-label").textContent = "EVENT RECALL · 11-CA BLIND (" + pct(CA11.event_recall || 0) + ")";
+      $("#hero-pass").textContent = COMPLETENESS.accuracy == null ? "N/A" : pct(COMPLETENESS.accuracy);
+      if ($("#hero-pass-label")) $("#hero-pass-label").textContent = "ACCURACY · (A+B)/EVALUABLE = " + (COMPLETENESS.passed || 0) + "/" + (COMPLETENESS.evaluated || 0);
       kpis = [
+        ["Accuracy · Required completeness", COMPLETENESS.accuracy == null ? "N/A" : pct(COMPLETENESS.accuracy), "(A+B)/evaluable = " + (COMPLETENESS.passed || 0) + "/" + (COMPLETENESS.evaluated || 0) + " · D excluded"],
+        ["A / B / C / D", ["A", "B", "C", "D"].map(g => COMPLETENESS[g] || 0).join(" / "), "A: all applicable · B: available complete · C: incomplete/wrong · D: not scored"],
         ["Event coverage", num(CA11.events), (CA11.action_type_count || 11) + " US CA families · blind (ticker, announcement_date) only"],
         ["Event recall", pct(CA11.event_recall || 0), (CA11.event_found || 0) + " / " + CA11.events + " detected · " + (CA11.verified || 0) + " verified · " + (CA11.indicative || 0) + " indicative · " + (CA11.blocked || 0) + " missed"],
         ["Value acc (Contract)", pct(CA11.value_accuracy || 0), (CA11.value_hits || 0) + " / " + (CA11.value_total || 0) + " · allows US T+1 ex-date & amount-adjacent '$'"],
@@ -148,7 +151,7 @@
       if ($("#hero-pass-label")) $("#hero-pass-label").textContent = "VERIFIED · ALL SUITES";
       kpis = [
         ["Total events", num(list.length), "11-CA Blind (" + (CA11.events || 0) + ") + Legacy (" + (rows.length - (CA11.events || 0)) + ")"],
-        ["11-CA Blind recall", pct(CA11.event_recall || 0), (CA11.event_found || 0) + " / " + (CA11.events || 0) + " · 11 CA types"],
+        ["11-CA Accuracy · (A+B)/Evaluable", COMPLETENESS.accuracy == null ? "N/A" : pct(COMPLETENESS.accuracy), (COMPLETENESS.passed || 0) + " / " + (COMPLETENESS.evaluated || 0) + " · D excluded"],
         ["11-CA Value (Contract)", pct(CA11.value_accuracy || 0), (CA11.value_hits || 0) + " / " + (CA11.value_total || 0) + " · Explicit " + pct(CA11.strict_explicit_value_accuracy || 0)],
         ["11-CA Status acc", pct(CA11.status_accuracy || 0), (CA11.status_hits || 0) + " / " + (CA11.status_total || 0) + " · Fab " + (CA11.fabricated_fields || 0)],
         ["Legacy Div core6", S.pass + " / " + S.benchmark_cases, "PIT " + (ND.pit_pass || 0) + "/" + (ND.pit_cases || 0) + " · Canada " + (CA.pass || 0) + "/" + (CA.evaluated || 0)],
@@ -157,6 +160,21 @@
     }
     $("#kpis").innerHTML = kpis.map(([label, value, sub]) =>
       `<div class="kpi"><b>${esc(value)}</b><span>${esc(label)}</span><span class="kpi-sub">${esc(sub)}</span></div>`).join("");
+    const panel = $("#completeness-panel");
+    if (panel) {
+      panel.hidden = state.suite === "legacy" || !CA11.completeness;
+      const scoreRow = (label, total, c) => `<tr><td>${esc(label)}</td><td>${total}</td>`
+        + ["A", "B", "C", "D"].map(g => `<td>${c[g] || 0}</td>`).join("")
+        + `<td>${c.accuracy == null ? "N/A" : pct(c.accuracy) + " (" + c.passed + "/" + c.evaluated + ")"}</td></tr>`;
+      $("#completeness-body").innerHTML = Object.entries(CA11.by_action_type || {})
+        .map(([type, b]) => scoreRow(TYPE_LABEL[type] || type, b.events, b.completeness || {})).join("")
+        + scoreRow("Total (D excluded from denominator)", CA11.events, COMPLETENESS);
+      $("#completeness-note").textContent = "Full-suite metrics (unaffected by the detail filters below): "
+        + (COMPLETENESS.value_and_status_passed || 0) + " events pass both value and status checks; "
+        + (COMPLETENESS.complete_with_status_issues || 0) + " A/B events still have fabrication or status issues. Group C: "
+        + (COMPLETENESS.event_missing || 0) + " events not detected; "
+        + (COMPLETENESS.event_found_fields_incomplete || 0) + " detected events with missing or incorrect required values.";
+    }
     bars($("#dist-status"), countBy(list, "status"), list.length, true);
     bars($("#dist-type"), countBy(list, "ca_type"), list.length, false);
     bars($("#dist-region"), countBy(list, "region"), list.length, false);
@@ -323,6 +341,7 @@
     const cards = [[`${m.duration_s || 0}s`, "Wall clock"]];
     if (r.suite === "ca11_blind") {
       cards.push(
+        [r.completeness_group || "—", "Required completeness group"],
         [num(m.documents || 0), "Source documents"],
         [m.discovery || "—", "Discovery channel"],
         [m.router_mode || "—", "Router mode"],

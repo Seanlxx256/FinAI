@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FinAI · Corporate Actions Evidence</title>
-<link rel="stylesheet" href="styles.css?v=d4a3f39409">
+<link rel="stylesheet" href="styles.css?v=f50749fc22">
 </head>
 <body>
 <header class="topbar">
@@ -31,11 +31,17 @@
     </div>
     <div class="hero-side">
       <div class="hero-stat"><span id="hero-total">—</span><small>EVENTS</small></div>
-      <div class="hero-stat red"><span id="hero-pass">—</span><small id="hero-pass-label">EVENT RECALL · 11-CA BLIND</small></div>
+      <div class="hero-stat red"><span id="hero-pass">—</span><small id="hero-pass-label">ACCURACY · (A+B)/EVALUABLE EVENTS</small></div>
     </div>
   </section>
 
   <section class="kpis" id="kpis"></section>
+  <section class="method" id="completeness-panel" hidden>
+    <h2>Required Field Completeness</h2>
+    <p>A: All applicable required fields have correct values. B: All required values available at announcement are correct; remaining required fields were not disclosed. C: Available required values are missing or incorrect. D: Delisting and suspension are excluded from scoring. Accuracy = (A+B)/(A+B+C), including contract-allowed derivations. Fabrication, status errors and evidence quality are assessed separately.</p>
+    <div class="table-wrap"><table><thead><tr><th>CA Type</th><th>Total</th><th>A: All Applicable Correct</th><th>B: All Available Correct</th><th>C: Missing / Incorrect</th><th>D: Not Scored</th><th>Accuracy</th></tr></thead><tbody id="completeness-body"></tbody></table></div>
+    <p id="completeness-note" class="muted"></p>
+  </section>
 
   <section class="overview">
     <div class="overview-block"><h3>Status distribution</h3><div id="dist-status" class="bars"></div></div>
@@ -154,7 +160,7 @@
 </dialog>
 
 <script src="export.js?v=80a58e9467"></script>
-<script src="data.js?v=3700e4abc6"></script>
-<script src="app.js?v=e6be8bcd93"></script>
+<script src="data.js?v=03b9ad906b"></script>
+<script src="app.js?v=7f1c3d9acc"></script>
 </body>
 </html>

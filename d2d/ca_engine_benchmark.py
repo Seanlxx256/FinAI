@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from .ca_benchmark import field_matches, _name_match, _norm_ratio, _norm_text
 from .ca_engine_spec import ENGINE_REQUIRED_FIELDS, engine_type, required_fields
+from .ca_completeness import classify_completeness, summarize_completeness
 
 IDENTITY_FIELDS = {"issuer_identity", "parent_identity", "target_identity", "acquirer_identity"}
 
@@ -174,7 +175,7 @@ def evaluate_engine_reference(ref: dict, predictions: list[dict],
             "strict_explicit_ok": strict_ok,
             "status_ok": status_ok,
         }
-    return {
+    result = {
         "reference_id": ref.get("reference_id"),
         "action_type": ref.get("action_type"),
         "engine_action_type": engine_type(str(ref.get("action_type") or "")),
@@ -196,6 +197,8 @@ def evaluate_engine_reference(ref: dict, predictions: list[dict],
         "schema_issues": schema["schema_issues"],
         "same_day_subset": schema["is_same_day_subset"],
     }
+    result["completeness_group"] = classify_completeness(result)
+    return result
 
 
 def evaluate_engine_dataset(references, predictions_by_task: dict[str, list[dict]],
@@ -257,6 +260,10 @@ def evaluate_engine_dataset(references, predictions_by_task: dict[str, list[dict
     )
     overall["status_accuracy"] = (overall["status_hits"] / overall["status_total"]
                                   if overall["status_total"] else None)
+    overall["completeness"] = summarize_completeness(rows)
+    for action, bucket in by_type.items():
+        bucket["completeness"] = summarize_completeness(
+            row for row in rows if row["action_type"] == action)
     dual_metrics = {
         "contract": {
             "description": "Allows US T+1 ex_date derivation and amount-adjacent symbol currency derivation",
