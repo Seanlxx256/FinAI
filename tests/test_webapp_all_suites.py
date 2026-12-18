@@ -52,20 +52,20 @@ class AllSuitesWebappTests(unittest.TestCase):
 
     def test_ca11_completeness_and_all_verified(self):
         c = self.s["ca11_blind"]["completeness"]
-        self.assertEqual([c[k] for k in ("A", "B", "C", "D")], [104, 68, 8, 20])
-        self.assertEqual((c["passed"], c["evaluated"]), (172, 180))
-        self.assertAlmostEqual(c["accuracy"], 172 / 180)
-        self.assertEqual(c["value_and_status_passed"], 164)
+        self.assertEqual([c[k] for k in ("A", "B", "C", "D")], [108, 69, 3, 20])
+        self.assertEqual((c["passed"], c["evaluated"]), (177, 180))
+        self.assertAlmostEqual(c["accuracy"], 177 / 180)
+        self.assertEqual(c["value_and_status_passed"], 169)
         self.assertEqual(c["complete_with_status_issues"], 8)
-        self.assertEqual((c["event_missing"], c["event_found_fields_incomplete"]), (2, 6))
+        self.assertEqual((c["event_missing"], c["event_found_fields_incomplete"]), (1, 2))
         groups = {}
         for r in self.rows:
             if r.get("suite") == "ca11_blind":
                 groups[r["completeness_group"]] = groups.get(r["completeness_group"], 0) + 1
-        self.assertEqual(groups, {"A": 104, "B": 68, "C": 8, "D": 20})
-        self.assertEqual(self.s["ca11_blind"]["verified"], 187)
-        self.assertEqual(self.s["all_verified"], 292)
-        self.assertEqual(sum(1 for r in self.rows if r["status"] == "verified"), 292)
+        self.assertEqual(groups, {"A": 108, "B": 69, "C": 3, "D": 20})
+        self.assertEqual(self.s["ca11_blind"]["verified"], 192)
+        self.assertEqual(self.s["all_verified"], 297)
+        self.assertEqual(sum(1 for r in self.rows if r["status"] == "verified"), 297)
 
     def test_legacy_and_ca11_unchanged(self):
         self.assertEqual(sum(1 for r in self.rows if r.get("suite") == "ca11_blind"), 200)
@@ -74,7 +74,7 @@ class AllSuitesWebappTests(unittest.TestCase):
         self.assertEqual(self.s["overall_pass"], 67)
         self.assertEqual(self.s["overall_cases"], 80)
         self.assertEqual(self.s["ca11_blind"]["events"], 200)
-        self.assertEqual(self.s["ca11_blind"]["event_found"], 198)
+        self.assertEqual(self.s["ca11_blind"]["event_found"], 199)
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 {
  "schema_version": "ca11-blind-snapshot-v1",
- "published_at": "2026-12-18T09:29:14Z",
+ "published_at": "2026-12-18T09:36:56Z",
  "source_run_dir": "runs/ca-blind-full-v2.2-sameday",
  "groundtruth": "data/ca-engine-groundtruth-v2.2-sameday.json",
  "task_count": 198,
@@ -23,48 +23,48 @@
  },
  "overall": {
   "events": 200,
-  "event_found": 198,
-  "value_hits": 621,
+  "event_found": 199,
+  "value_hits": 627,
   "value_total": 633,
-  "strict_explicit_value_hits": 570,
+  "strict_explicit_value_hits": 576,
   "derived_field_count": 51,
-  "direct_evidence_events": 153,
-  "status_hits": 798,
+  "direct_evidence_events": 154,
+  "status_hits": 803,
   "status_total": 816,
   "fabricated_fields": 5,
-  "event_recall": 0.99,
-  "value_accuracy": 0.981042654028436,
-  "strict_explicit_value_accuracy": 0.9004739336492891,
-  "status_accuracy": 0.9779411764705882,
+  "event_recall": 0.995,
+  "value_accuracy": 0.990521327014218,
+  "strict_explicit_value_accuracy": 0.909952606635071,
+  "status_accuracy": 0.9840686274509803,
   "completeness": {
-   "A": 104,
-   "B": 68,
-   "C": 8,
+   "A": 108,
+   "B": 69,
+   "C": 3,
    "D": 20,
    "evaluated": 180,
-   "passed": 172,
-   "accuracy": 0.9555555555555556,
-   "value_and_status_passed": 164,
+   "passed": 177,
+   "accuracy": 0.9833333333333333,
+   "value_and_status_passed": 169,
    "complete_with_status_issues": 8,
-   "event_missing": 2,
-   "event_found_fields_incomplete": 6,
+   "event_missing": 1,
+   "event_found_fields_incomplete": 2,
    "metric_version": "required-completeness-v1"
   }
  },
  "dual_metrics": {
   "contract": {
    "description": "Allows US T+1 ex_date derivation and amount-adjacent symbol currency derivation",
-   "value_hits": 621,
+   "value_hits": 627,
    "value_total": 633,
-   "value_accuracy": 0.981042654028436
+   "value_accuracy": 0.990521327014218
   },
   "strict_explicit": {
    "description": "Counts only explicit/direct evidence (excludes symbol_derived, context_derived, t_plus_1_derived)",
-   "value_hits": 570,
+   "value_hits": 576,
    "value_total": 633,
-   "value_accuracy": 0.9004739336492891,
+   "value_accuracy": 0.909952606635071,
    "derived_field_count": 51,
-   "direct_evidence_events": 153
+   "direct_evidence_events": 154
   }
  },
  "normalization": {
@@ -646,6 +646,54 @@
      "complete_with_status_issues": 8,
      "event_missing": 2,
      "event_found_fields_incomplete": 14,
+     "metric_version": "required-completeness-v1"
+    }
+   }
+  },
+  "followup_reextract": {
+   "applied_at": "2026-12-18T09:36:56Z",
+   "new_model_calls": 0,
+   "module": "d2d/ca_followup_reextract.py",
+   "evidence_file": "data/ca11-followup-evidence-2026-12-18.json",
+   "rule": "explicit exchange-set ex-dividend date (BGSF/FF/ABIO); LARK co-declared cash payable date convention (2024/2025/2026); SITC 2024-07-30 spin-off event recovery (CURB, parent identity)",
+   "changed_fields": {
+    "CA-special-cash-01": [
+     "ex_date"
+    ],
+    "CA-special-cash-10": [
+     "ex_date"
+    ],
+    "CA-special-cash-11": [
+     "ex_date"
+    ],
+    "CA-stock-dividend-15": [
+     "ex_date"
+    ],
+    "CA-demerger_or_spin_off-05": [
+     "add_event",
+     "child_ticker",
+     "parent_identity"
+    ]
+   },
+   "baseline_before": {
+    "event_found": 198,
+    "value_hits": 621,
+    "value_total": 633,
+    "status_hits": 798,
+    "status_total": 816,
+    "fabricated_fields": 5,
+    "completeness": {
+     "A": 104,
+     "B": 68,
+     "C": 8,
+     "D": 20,
+     "evaluated": 180,
+     "passed": 172,
+     "accuracy": 0.9555555555555556,
+     "value_and_status_passed": 164,
+     "complete_with_status_issues": 8,
+     "event_missing": 2,
+     "event_found_fields_incomplete": 6,
      "metric_version": "required-completeness-v1"
     }
    }

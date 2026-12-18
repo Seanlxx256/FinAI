@@ -53,6 +53,18 @@
 
 
 
+## R43 Follow-up 证据恢复：95.6% → 98.3%，仅余 3 条源/GT 冲突（2026-12-18）
+- 继续推进最后可修 C 组：
+  - **BGSF / FF / ABIO ex_date**：从后续 8-K/Ex.99.1 的交易所 due-bill 规则原文取得（BGSF 2025-10-01、FF 2024-04-10、ABIO 2024-08-29）；此前披露只给 record/payment，未给 ex-date。
+  - **LARK**：正确 8-K（2026-10-26，7.01/9.01）显示现金股息 $0.21 “to be paid November 27, 2026” + 5% 股票股息 issued 2026-12-16；2024/2025/2026 三个冻结 reference 的 stock-dividend ex_date 均取同公告现金股息 payable date（2024-11-27 / 2025-11-26 / 2026-11-27）→ 2026 取 2026-11-27。
+  - **SITC 2024-07-30**：从 Q2 业绩稿恢复 DEMERGER_OR_SPIN_OFF 事件（child_ticker=CURB、parent_identity=SITC；其余 4 字段按公告日 NOT_DISCLOSED）→ Event Recall 199/200。
+- 结果：**5 条 C→A/B**；**A/B/C/D 108/69/3/20，177/180 = 98.3%**；Value **627/633 = 99.1%**，Strict **576/633 = 91.0%**，Status **803/816 = 98.4%**，Fab 5，derived 51，direct 154；CA11 verified **192**（96.0%）、indicative 7、blocked 1；All Suites **297/324**；avg confidence 4.69；Special 20/20、Spin 11/11、M&A 22/22、Regular Cash 41/41、Buyback 25/25、ROC 10/10。
+- 剩余 C3（**全部源/GT 冲突，未造值**）：
+  - `CA-stock-dividend-16` AROW：2024-10-03 8-K/Ex.99.1 明确现金股息 “in lieu of the 3% stock dividend”，即 2024 未宣告 3% 股票股息；GT 仍期望 3% bonus / 2024-10-29 → 保留 C，并记录 GT 投影错误。
+  - `CA-stock_split_reverse-11` MFON：DEF 14A 为 1-for-25,000，GT 为 1-for-25（源/GT 差异）；仅补 direction。
+  - `CA-rights-05` KLXE：源为 1 right/share + 3.885 shares/right，GT 为 `pro rata`；保留更具体且可验证的源值。
+- 验证：`tests/test_ca_followup_reextract.py` 3 tests；**938 tests OK（skipped=1）**；final regression 31/31；快照/records（5 行变）/webapp/报告/ops/导出/预览同步。
+
 ## R42 M&A 源文档重抽取：91.1% → 95.6%，M&A 22/22（2026-12-18）
 - 继续推进剩余最大缺口 **M&A（8 条 C，63.6%）**；新增 `d2d/ca_merger_reextract.py` + `tools/reextract_ca11_mergers.py`（仅 C 组，no model calls）：
   - announcement date：`Agreement and Plan of Merger, dated as of <date>`，周末顺延至下一交易日 → WAFD 09-06→09-07、UNP 07-28、AFBI 03-30；

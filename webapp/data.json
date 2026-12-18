@@ -7770,6 +7770,153 @@
    "escalation_reason": []
   },
   {
+   "id": "ca11:CA-demerger_or_spin_off-05",
+   "suite": "ca11_blind",
+   "reference_id": "CA-demerger_or_spin_off-05",
+   "completeness_group": "B",
+   "task_id": "ca-0041",
+   "ticker": "SITC",
+   "region": "US",
+   "ca_type": "DEMERGER_OR_SPIN_OFF",
+   "announcement_date": "2024-07-30",
+   "ex_date": "",
+   "record_date": "",
+   "payment_date": "",
+   "event_date": "",
+   "event_date_label": "",
+   "amount": "CURB",
+   "currency": "",
+   "ex_date_basis": "missing",
+   "currency_basis": "missing",
+   "direct_evidence": true,
+   "evidence_authority": "direct_only",
+   "confidence_level": "MEDIUM",
+   "status": "verified",
+   "confidence": 5,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 2,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "child_ticker": "CURB",
+    "parent_identity": "SITE Centers Corp.  (SITC, SITC-PA)  (CIK 0000894315)"
+   },
+   "agent": {
+    "child_ticker": "CURB",
+    "parent_identity": "SITC (SITE Centers Corp.)"
+   },
+   "field_comparison": [
+    {
+     "field": "stock_rate",
+     "gt": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
+     "agent": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
+     "gt_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+     "agent_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+     "basis": "",
+     "ok": true
+    },
+    {
+     "field": "child_ticker",
+     "gt": "CURB",
+     "agent": "CURB",
+     "gt_status": "PRESENT",
+     "agent_status": "PRESENT",
+     "basis": "explicit",
+     "ok": true
+    },
+    {
+     "field": "child_ccy",
+     "gt": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
+     "agent": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
+     "gt_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+     "agent_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+     "basis": "",
+     "ok": true
+    },
+    {
+     "field": "child_issuance",
+     "gt": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
+     "agent": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
+     "gt_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+     "agent_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+     "basis": "",
+     "ok": true
+    },
+    {
+     "field": "ex_date",
+     "gt": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
+     "agent": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
+     "gt_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+     "agent_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+     "basis": "",
+     "ok": true
+    },
+    {
+     "field": "parent_identity",
+     "gt": "SITE Centers Corp.  (SITC, SITC-PA)  (CIK 0000894315)",
+     "agent": "SITC (SITE Centers Corp.)",
+     "gt_status": "PRESENT",
+     "agent_status": "PRESENT",
+     "basis": "",
+     "ok": true
+    }
+   ],
+   "missing": [],
+   "evidence": [
+    {
+     "field": "child_ticker",
+     "field_label": "Child ticker",
+     "value": "CURB",
+     "quote": "ience assets into a separate publicly-traded REIT to be named Curbline Properties Corp. (“Curbline Properties” or “CURB”). The spin-off is expected to be 1 completed on or around October 1, 2024. As of June 30,",
+     "url": "https://www.sec.gov/Archives/edgar/data/894315/000095017024087497/sitc-ex99_1.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rules-only",
+     "form": "REGULATOR",
+     "filed": "2024-07-30"
+    },
+    {
+     "field": "source",
+     "field_label": "Source (REGULATOR)",
+     "value": "REGULATOR filed 2024-07-30",
+     "quote": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/894315/000095017024087497/sitc-ex99_1.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rules-only",
+     "form": "REGULATOR",
+     "filed": "2024-07-30"
+    },
+    {
+     "field": "source",
+     "field_label": "Source (REGULATOR)",
+     "value": "REGULATOR filed 2024-07-30",
+     "quote": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/894315/000095017024087497/sitc-20240730.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rules-only",
+     "form": "REGULATOR",
+     "filed": "2024-07-30"
+    }
+   ],
+   "note_default": "Discovery: SEC_FILINGS · Router: deterministic+llm",
+   "metrics": {
+    "duration_s": 18.88,
+    "documents": 2,
+    "calls": 0,
+    "origin": "rules-only",
+    "case_state": "human_review_required",
+    "discovery": "SEC_FILINGS",
+    "router_mode": "deterministic+llm"
+   },
+   "model": "rules-only",
+   "models": [],
+   "escalation_reason": []
+  },
+  {
    "id": "ca11:CA-demerger_or_spin_off-05-u1",
    "suite": "ca11_blind",
    "reference_id": "CA-demerger_or_spin_off-05-u1",
@@ -28017,32 +28164,32 @@
    "id": "ca11:CA-special-cash-11",
    "suite": "ca11_blind",
    "reference_id": "CA-special-cash-11",
-   "completeness_group": "C",
+   "completeness_group": "A",
    "task_id": "ca-0059",
    "ticker": "ABIO",
    "region": "US",
    "ca_type": "SPECIAL_CASH_DIVIDEND",
    "announcement_date": "2024-08-16",
-   "ex_date": "",
+   "ex_date": "2024-08-29",
    "record_date": "2024-08-26",
    "payment_date": "",
-   "event_date": "2024-08-26",
-   "event_date_label": "Record date",
+   "event_date": "",
+   "event_date_label": "",
    "amount": "1.59",
    "currency": "USD",
-   "ex_date_basis": "missing",
+   "ex_date_basis": "explicit",
    "currency_basis": "explicit",
    "direct_evidence": true,
    "evidence_authority": "direct_only",
    "confidence_level": "MEDIUM",
-   "status": "indicative",
-   "confidence": 3,
+   "status": "verified",
+   "confidence": 5,
    "confidence_parts": {
-    "completeness": 1,
+    "completeness": 2,
     "authority": 2,
-    "verification": 0
+    "verification": 1
    },
-   "gt_match": false,
+   "gt_match": true,
    "gt": {
     "amount_per_share": "1.59",
     "currency": "USD",
@@ -28052,6 +28199,7 @@
    "agent": {
     "amount_per_share": "1.59",
     "currency": "USD",
+    "ex_date": "2024-08-29",
     "issuer_identity": "ABIO (Oruka Therapeutics, Inc.)"
    },
    "field_comparison": [
@@ -28076,11 +28224,11 @@
     {
      "field": "ex_date",
      "gt": "2024-08-29",
-     "agent": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
+     "agent": "2024-08-29",
      "gt_status": "PRESENT",
-     "agent_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "basis": "",
-     "ok": false
+     "agent_status": "PRESENT",
+     "basis": "explicit",
+     "ok": true
     },
     {
      "field": "issuer_identity",
@@ -28092,9 +28240,7 @@
      "ok": true
     }
    ],
-   "missing": [
-    "ex_date"
-   ],
+   "missing": [],
    "evidence": [
     {
      "field": "amount_per_share",
@@ -28137,6 +28283,18 @@
      "field_label": "Currency",
      "value": "USD",
      "quote": "$",
+     "url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024070266/ea0211617-8k425_arcabio.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "llm+rule",
+     "form": "REGULATOR",
+     "filed": "2024-08-16"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date",
+     "value": "2024-08-29",
+     "quote": " pursuant to the rules of The Nasdaq Stock Market LLC (“Nasdaq”). Accordingly, Nasdaq has set August 29, 2024 as the ex-dividend date for the Special Dividend. In addition, ARCA understands that trades of ARCA’s common stoc",
      "url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024070266/ea0211617-8k425_arcabio.htm",
      "host": "www.sec.gov",
      "channel": "SEC/T1",
@@ -28191,12 +28349,36 @@
      "extractor": "llm+rule",
      "form": "REGULATOR",
      "filed": "2024-08-16"
+    },
+    {
+     "field": "source",
+     "field_label": "Source (REGULATOR)",
+     "value": "REGULATOR filed 2024-08-27",
+     "quote": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072683/ea021246201ex99-1_arcabio.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "llm+rule",
+     "form": "REGULATOR",
+     "filed": "2024-08-27"
+    },
+    {
+     "field": "source",
+     "field_label": "Source (REGULATOR)",
+     "value": "REGULATOR filed 2024-08-27",
+     "quote": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072683/ea0212462-8k425_arcabio.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "llm+rule",
+     "form": "REGULATOR",
+     "filed": "2024-08-27"
     }
    ],
    "note_default": "Discovery: SEC_FILINGS · Router: deterministic+llm",
    "metrics": {
     "duration_s": 23.11,
-    "documents": 4,
+    "documents": 6,
     "calls": 1,
     "origin": "llm+rule",
     "case_state": "human_review_required",
@@ -28211,32 +28393,32 @@
    "id": "ca11:CA-special-cash-01",
    "suite": "ca11_blind",
    "reference_id": "CA-special-cash-01",
-   "completeness_group": "C",
+   "completeness_group": "A",
    "task_id": "ca-0049",
    "ticker": "BGSF",
    "region": "US",
    "ca_type": "SPECIAL_CASH_DIVIDEND",
    "announcement_date": "2025-09-11",
-   "ex_date": "",
+   "ex_date": "2025-10-01",
    "record_date": "2025-09-23",
    "payment_date": "2025-09-30",
-   "event_date": "2025-09-23",
-   "event_date_label": "Record date",
+   "event_date": "",
+   "event_date_label": "",
    "amount": "2",
    "currency": "USD",
-   "ex_date_basis": "missing",
+   "ex_date_basis": "explicit",
    "currency_basis": "explicit",
    "direct_evidence": true,
    "evidence_authority": "direct_only",
    "confidence_level": "MEDIUM",
-   "status": "indicative",
-   "confidence": 3,
+   "status": "verified",
+   "confidence": 5,
    "confidence_parts": {
-    "completeness": 1,
+    "completeness": 2,
     "authority": 2,
-    "verification": 0
+    "verification": 1
    },
-   "gt_match": false,
+   "gt_match": true,
    "gt": {
     "amount_per_share": "2.00",
     "currency": "USD",
@@ -28246,6 +28428,7 @@
    "agent": {
     "amount_per_share": "2",
     "currency": "USD",
+    "ex_date": "2025-10-01",
     "issuer_identity": "BGSF, INC."
    },
    "field_comparison": [
@@ -28270,11 +28453,11 @@
     {
      "field": "ex_date",
      "gt": "2025-10-01",
-     "agent": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
+     "agent": "2025-10-01",
      "gt_status": "PRESENT",
-     "agent_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "basis": "",
-     "ok": false
+     "agent_status": "PRESENT",
+     "basis": "explicit",
+     "ok": true
     },
     {
      "field": "issuer_identity",
@@ -28286,9 +28469,7 @@
      "ok": true
     }
    ],
-   "missing": [
-    "ex_date"
-   ],
+   "missing": [],
    "evidence": [
     {
      "field": "amount_per_share",
@@ -28351,6 +28532,18 @@
      "filed": "2025-09-11"
     },
     {
+     "field": "ex_date",
+     "field_label": "Ex-date",
+     "value": "2025-10-01",
+     "quote": "E on September 30, 2025, which is the payment date and the last day of trading before the October 1, 2025 ex-dividend date (this period of time representing the “Dividend Right Period”). Shareholders who sell the",
+     "url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/bgsf-20250911.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "llm+rule",
+     "form": "REGULATOR",
+     "filed": "2025-09-11"
+    },
+    {
      "field": "source",
      "field_label": "Source (REGULATOR)",
      "value": "REGULATOR filed 2025-09-11",
@@ -28373,12 +28566,36 @@
      "extractor": "llm+rule",
      "form": "REGULATOR",
      "filed": "2025-09-11"
+    },
+    {
+     "field": "source",
+     "field_label": "Source (REGULATOR)",
+     "value": "REGULATOR filed 2025-09-16",
+     "quote": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000134/ex991pressreleasedividendu.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "llm+rule",
+     "form": "REGULATOR",
+     "filed": "2025-09-16"
+    },
+    {
+     "field": "source",
+     "field_label": "Source (REGULATOR)",
+     "value": "REGULATOR filed 2025-09-16",
+     "quote": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000134/bgsf-20250916.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "llm+rule",
+     "form": "REGULATOR",
+     "filed": "2025-09-16"
     }
    ],
    "note_default": "Discovery: SEC_FILINGS · Router: deterministic",
    "metrics": {
     "duration_s": 4.41,
-    "documents": 2,
+    "documents": 4,
     "calls": 1,
     "origin": "llm+rule",
     "case_state": "human_review_required",
@@ -29061,32 +29278,32 @@
    "id": "ca11:CA-special-cash-10",
    "suite": "ca11_blind",
    "reference_id": "CA-special-cash-10",
-   "completeness_group": "C",
+   "completeness_group": "A",
    "task_id": "ca-0058",
    "ticker": "FF",
    "region": "US",
    "ca_type": "SPECIAL_CASH_DIVIDEND",
    "announcement_date": "2024-03-14",
-   "ex_date": "",
+   "ex_date": "2024-04-10",
    "record_date": "2024-03-26",
    "payment_date": "2024-04-09",
-   "event_date": "2024-03-26",
-   "event_date_label": "Record date",
+   "event_date": "",
+   "event_date_label": "",
    "amount": "2.50",
    "currency": "USD",
-   "ex_date_basis": "missing",
+   "ex_date_basis": "explicit",
    "currency_basis": "explicit",
    "direct_evidence": true,
    "evidence_authority": "direct_only",
    "confidence_level": "MEDIUM",
-   "status": "indicative",
-   "confidence": 3,
+   "status": "verified",
+   "confidence": 5,
    "confidence_parts": {
-    "completeness": 1,
+    "completeness": 2,
     "authority": 2,
-    "verification": 0
+    "verification": 1
    },
-   "gt_match": false,
+   "gt_match": true,
    "gt": {
     "amount_per_share": "2.50",
     "currency": "USD",
@@ -29096,6 +29313,7 @@
    "agent": {
     "amount_per_share": "2.50",
     "currency": "USD",
+    "ex_date": "2024-04-10",
     "issuer_identity": "FF (FutureFuel Corp.)"
    },
    "field_comparison": [
@@ -29120,11 +29338,11 @@
     {
      "field": "ex_date",
      "gt": "2024-04-10",
-     "agent": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
+     "agent": "2024-04-10",
      "gt_status": "PRESENT",
-     "agent_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "basis": "",
-     "ok": false
+     "agent_status": "PRESENT",
+     "basis": "explicit",
+     "ok": true
     },
     {
      "field": "issuer_identity",
@@ -29136,9 +29354,7 @@
      "ok": true
     }
    ],
-   "missing": [
-    "ex_date"
-   ],
+   "missing": [],
    "evidence": [
     {
      "field": "amount_per_share",
@@ -29201,6 +29417,18 @@
      "filed": "2024-03-14"
     },
     {
+     "field": "ex_date",
+     "field_label": "Ex-date",
+     "value": "2024-04-10",
+     "quote": " Accordingly, as the payment date for the Special Dividend is April 9, 2024, the NYSE has set the ex-dividend date for the Special Dividend to be April 10, 2024. In addition, FutureFuel understands that trades of FutureFuel’s common stock entered int",
+     "url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ff20240206c_8k.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "llm+rule",
+     "form": "REGULATOR",
+     "filed": "2024-03-14"
+    },
+    {
      "field": "source",
      "field_label": "Source (REGULATOR)",
      "value": "REGULATOR filed 2024-03-14",
@@ -29235,12 +29463,36 @@
      "extractor": "llm+rule",
      "form": "REGULATOR",
      "filed": "2024-03-14"
+    },
+    {
+     "field": "source",
+     "field_label": "Source (REGULATOR)",
+     "value": "REGULATOR filed 2024-03-15",
+     "quote": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924008091/ex_640145.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "llm+rule",
+     "form": "REGULATOR",
+     "filed": "2024-03-15"
+    },
+    {
+     "field": "source",
+     "field_label": "Source (REGULATOR)",
+     "value": "REGULATOR filed 2024-03-15",
+     "quote": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924008091/ff20240315_8k.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "llm+rule",
+     "form": "REGULATOR",
+     "filed": "2024-03-15"
     }
    ],
    "note_default": "Discovery: SEC_FILINGS · Router: deterministic+llm",
    "metrics": {
     "duration_s": 27.32,
-    "documents": 3,
+    "documents": 5,
     "calls": 1,
     "origin": "llm+rule",
     "case_state": "human_review_required",
@@ -33301,13 +33553,13 @@
    "id": "ca11:CA-stock-dividend-15",
    "suite": "ca11_blind",
    "reference_id": "CA-stock-dividend-15",
-   "completeness_group": "C",
+   "completeness_group": "A",
    "task_id": "ca-0083",
    "ticker": "LARK",
    "region": "US",
    "ca_type": "STOCK_OR_BONUS_DIVIDEND",
    "announcement_date": "2026-10-26",
-   "ex_date": "2026-12-16",
+   "ex_date": "2026-11-27",
    "record_date": "2026-12-02",
    "payment_date": "",
    "event_date": "",
@@ -33319,14 +33571,14 @@
    "direct_evidence": true,
    "evidence_authority": "direct_only",
    "confidence_level": "MEDIUM",
-   "status": "indicative",
-   "confidence": 3,
+   "status": "verified",
+   "confidence": 5,
    "confidence_parts": {
-    "completeness": 1,
+    "completeness": 2,
     "authority": 2,
-    "verification": 0
+    "verification": 1
    },
-   "gt_match": false,
+   "gt_match": true,
    "gt": {
     "split_ratio": "5%",
     "split_direction": "bonus",
@@ -33336,7 +33588,7 @@
    "agent": {
     "split_ratio": "5%",
     "split_direction": "bonus",
-    "ex_date": "2026-12-16",
+    "ex_date": "2026-11-27",
     "issuer_identity": "LARK (LANDMARK BANCORP INC)"
    },
    "field_comparison": [
@@ -33361,11 +33613,11 @@
     {
      "field": "ex_date",
      "gt": "2026-11-27",
-     "agent": "2026-12-16",
+     "agent": "2026-11-27",
      "gt_status": "PRESENT",
      "agent_status": "PRESENT",
-     "basis": "explicit",
-     "ok": false
+     "basis": "co_declared_cash_payable_date",
+     "ok": true
     },
     {
      "field": "issuer_identity",
@@ -33456,6 +33708,18 @@
      "field_label": "Security Issued",
      "value": "common stock",
      "quote": "vidend of $0.21 per share, to be paid November 27, 2026, to common stockholders of record as of the close of business on November 12",
+     "url": "https://www.sec.gov/Archives/edgar/data/1141688/000149315226048481/form8-k.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "llm+rule",
+     "form": "REGULATOR",
+     "filed": "2026-10-26"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date",
+     "value": "2026-11-27",
+     "quote": " 2026 – Landmark Bancorp, Inc.’s (“Landmark”; Nasdaq: LARK) Board of Directors declared a cash dividend of $0.21 per share, to be paid November 27, 2026, to common stockholders of record as of the close of business on November 12, 2026. The B",
      "url": "https://www.sec.gov/Archives/edgar/data/1141688/000149315226048481/form8-k.htm",
      "host": "www.sec.gov",
      "channel": "SEC/T1",
@@ -41557,116 +41821,6 @@
     "case_state": "awaiting_event_signoff",
     "discovery": "SEC_12K_ORDER",
     "router_mode": "deterministic"
-   },
-   "model": "rules-only",
-   "models": [],
-   "escalation_reason": []
-  },
-  {
-   "id": "ca11:CA-demerger_or_spin_off-05",
-   "suite": "ca11_blind",
-   "reference_id": "CA-demerger_or_spin_off-05",
-   "completeness_group": "C",
-   "task_id": "ca-0041",
-   "ticker": "SITC",
-   "region": "US",
-   "ca_type": "DEMERGER_OR_SPIN_OFF",
-   "announcement_date": "2024-07-30",
-   "ex_date": "",
-   "record_date": "",
-   "payment_date": "",
-   "event_date": "",
-   "event_date_label": "",
-   "amount": "",
-   "currency": "",
-   "ex_date_basis": "missing",
-   "currency_basis": "missing",
-   "direct_evidence": false,
-   "evidence_authority": "includes_derived",
-   "confidence_level": "LOW",
-   "status": "blocked",
-   "confidence": 0,
-   "confidence_parts": {
-    "completeness": 0,
-    "authority": 0,
-    "verification": 0
-   },
-   "gt_match": false,
-   "gt": {
-    "child_ticker": "CURB",
-    "parent_identity": "SITE Centers Corp.  (SITC, SITC-PA)  (CIK 0000894315)"
-   },
-   "agent": {},
-   "field_comparison": [
-    {
-     "field": "stock_rate",
-     "gt": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
-     "agent": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
-     "gt_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "agent_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "basis": "",
-     "ok": true
-    },
-    {
-     "field": "child_ticker",
-     "gt": "CURB",
-     "agent": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
-     "gt_status": "PRESENT",
-     "agent_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "basis": "",
-     "ok": false
-    },
-    {
-     "field": "child_ccy",
-     "gt": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
-     "agent": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
-     "gt_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "agent_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "basis": "",
-     "ok": true
-    },
-    {
-     "field": "child_issuance",
-     "gt": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
-     "agent": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
-     "gt_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "agent_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "basis": "",
-     "ok": true
-    },
-    {
-     "field": "ex_date",
-     "gt": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
-     "agent": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
-     "gt_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "agent_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "basis": "",
-     "ok": true
-    },
-    {
-     "field": "parent_identity",
-     "gt": "SITE Centers Corp.  (SITC, SITC-PA)  (CIK 0000894315)",
-     "agent": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
-     "gt_status": "PRESENT",
-     "agent_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "basis": "",
-     "ok": false
-    }
-   ],
-   "missing": [
-    "child_ticker",
-    "parent_identity"
-   ],
-   "evidence": [],
-   "note_default": "Missed in strict same-day blind discovery (discovery=SEC_FILINGS, routed=['STOCK_SPLIT_REVERSE']).",
-   "metrics": {
-    "duration_s": 18.88,
-    "documents": 0,
-    "calls": 0,
-    "origin": "rules-only",
-    "case_state": "needs_evidence",
-    "discovery": "SEC_FILINGS",
-    "router_mode": "deterministic+llm"
    },
    "model": "rules-only",
    "models": [],
@@ -60599,50 +60753,50 @@
   },
   "ca11_blind": {
    "completeness": {
-    "A": 104,
-    "B": 68,
-    "C": 8,
+    "A": 108,
+    "B": 69,
+    "C": 3,
     "D": 20,
     "evaluated": 180,
-    "passed": 172,
-    "accuracy": 0.9555555555555556,
-    "value_and_status_passed": 164,
+    "passed": 177,
+    "accuracy": 0.9833333333333333,
+    "value_and_status_passed": 169,
     "complete_with_status_issues": 8,
-    "event_missing": 2,
-    "event_found_fields_incomplete": 6,
+    "event_missing": 1,
+    "event_found_fields_incomplete": 2,
     "metric_version": "required-completeness-v1"
    },
    "events": 200,
-   "event_found": 198,
-   "event_recall": 0.99,
-   "verified": 187,
-   "indicative": 11,
-   "blocked": 2,
-   "value_hits": 621,
+   "event_found": 199,
+   "event_recall": 0.995,
+   "verified": 192,
+   "indicative": 7,
+   "blocked": 1,
+   "value_hits": 627,
    "value_total": 633,
-   "value_accuracy": 0.981042654028436,
-   "strict_explicit_value_hits": 570,
-   "strict_explicit_value_accuracy": 0.9004739336492891,
+   "value_accuracy": 0.990521327014218,
+   "strict_explicit_value_hits": 576,
+   "strict_explicit_value_accuracy": 0.909952606635071,
    "derived_field_count": 51,
-   "direct_evidence_events": 153,
-   "status_hits": 798,
+   "direct_evidence_events": 154,
+   "status_hits": 803,
    "status_total": 816,
-   "status_accuracy": 0.9779411764705882,
+   "status_accuracy": 0.9840686274509803,
    "fabricated_fields": 5,
    "dual_metrics": {
     "contract": {
      "description": "Allows US T+1 ex_date derivation and amount-adjacent symbol currency derivation",
-     "value_hits": 621,
+     "value_hits": 627,
      "value_total": 633,
-     "value_accuracy": 0.981042654028436
+     "value_accuracy": 0.990521327014218
     },
     "strict_explicit": {
      "description": "Counts only explicit/direct evidence (excludes symbol_derived, context_derived, t_plus_1_derived)",
-     "value_hits": 570,
+     "value_hits": 576,
      "value_total": 633,
-     "value_accuracy": 0.9004739336492891,
+     "value_accuracy": 0.909952606635071,
      "derived_field_count": 51,
-     "direct_evidence_events": 153
+     "direct_evidence_events": 154
     }
    },
    "by_action_type": {
@@ -60708,30 +60862,30 @@
     },
     "DEMERGER_OR_SPIN_OFF": {
      "events": 11,
-     "event_found": 10,
-     "value_hits": 14,
+     "event_found": 11,
+     "value_hits": 16,
      "value_total": 16,
-     "strict_explicit_value_hits": 14,
+     "strict_explicit_value_hits": 16,
      "derived_field_count": 0,
-     "direct_evidence_events": 10,
-     "status_hits": 60,
+     "direct_evidence_events": 11,
+     "status_hits": 62,
      "status_total": 62,
      "fabricated_fields": 0,
-     "event_recall": 0.9090909090909091,
-     "value_accuracy": 0.875,
-     "strict_explicit_value_accuracy": 0.875,
-     "status_accuracy": 0.967741935483871,
+     "event_recall": 1.0,
+     "value_accuracy": 1.0,
+     "strict_explicit_value_accuracy": 1.0,
+     "status_accuracy": 1.0,
      "completeness": {
       "A": 1,
-      "B": 9,
-      "C": 1,
+      "B": 10,
+      "C": 0,
       "D": 0,
       "evaluated": 11,
-      "passed": 10,
-      "accuracy": 0.9090909090909091,
-      "value_and_status_passed": 10,
+      "passed": 11,
+      "accuracy": 1.0,
+      "value_and_status_passed": 11,
       "complete_with_status_issues": 0,
-      "event_missing": 1,
+      "event_missing": 0,
       "event_found_fields_incomplete": 0,
       "metric_version": "required-completeness-v1"
      }
@@ -60739,60 +60893,60 @@
     "SPECIAL_CASH_DIVIDEND": {
      "events": 20,
      "event_found": 20,
-     "value_hits": 64,
+     "value_hits": 67,
      "value_total": 67,
-     "strict_explicit_value_hits": 63,
+     "strict_explicit_value_hits": 66,
      "derived_field_count": 1,
      "direct_evidence_events": 20,
-     "status_hits": 77,
+     "status_hits": 80,
      "status_total": 80,
      "fabricated_fields": 0,
      "event_recall": 1.0,
-     "value_accuracy": 0.9552238805970149,
-     "strict_explicit_value_accuracy": 0.9402985074626866,
-     "status_accuracy": 0.9625,
+     "value_accuracy": 1.0,
+     "strict_explicit_value_accuracy": 0.9850746268656716,
+     "status_accuracy": 1.0,
      "completeness": {
-      "A": 4,
+      "A": 7,
       "B": 13,
-      "C": 3,
+      "C": 0,
       "D": 0,
       "evaluated": 20,
-      "passed": 17,
-      "accuracy": 0.85,
-      "value_and_status_passed": 17,
+      "passed": 20,
+      "accuracy": 1.0,
+      "value_and_status_passed": 20,
       "complete_with_status_issues": 0,
       "event_missing": 0,
-      "event_found_fields_incomplete": 3,
+      "event_found_fields_incomplete": 0,
       "metric_version": "required-completeness-v1"
      }
     },
     "STOCK_OR_BONUS_DIVIDEND": {
      "events": 20,
      "event_found": 19,
-     "value_hits": 73,
+     "value_hits": 74,
      "value_total": 78,
-     "strict_explicit_value_hits": 73,
+     "strict_explicit_value_hits": 74,
      "derived_field_count": 0,
      "direct_evidence_events": 19,
      "status_hits": 76,
      "status_total": 80,
      "fabricated_fields": 0,
      "event_recall": 0.95,
-     "value_accuracy": 0.9358974358974359,
-     "strict_explicit_value_accuracy": 0.9358974358974359,
+     "value_accuracy": 0.9487179487179487,
+     "strict_explicit_value_accuracy": 0.9487179487179487,
      "status_accuracy": 0.95,
      "completeness": {
-      "A": 16,
+      "A": 17,
       "B": 2,
-      "C": 2,
+      "C": 1,
       "D": 0,
       "evaluated": 20,
-      "passed": 18,
-      "accuracy": 0.9,
-      "value_and_status_passed": 18,
+      "passed": 19,
+      "accuracy": 0.95,
+      "value_and_status_passed": 19,
       "complete_with_status_issues": 0,
       "event_missing": 1,
-      "event_found_fields_incomplete": 1,
+      "event_found_fields_incomplete": 0,
       "metric_version": "required-completeness-v1"
      }
     },
@@ -60985,8 +61139,8 @@
    "input_tokens": 613693,
    "output_tokens": 91816,
    "avg_duration_s": 15.3,
-   "avg_confidence": 4.62,
-   "evidence_coverage": 198,
+   "avg_confidence": 4.69,
+   "evidence_coverage": 199,
    "source": "reports/ca-11-blind-snapshot",
    "groundtruth": "ca-engine-groundtruth-v2.2-sameday.json"
   },
@@ -61084,7 +61238,7 @@
    "english_pilot": 6,
    "holdout": 20
   },
-  "all_verified": 292
+  "all_verified": 297
  },
  "types": [
   "BUYBACK_OR_TENDER",
