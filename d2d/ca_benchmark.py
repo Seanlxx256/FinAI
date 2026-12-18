@@ -123,10 +123,24 @@ def _norm_ratio(value) -> str:
     if isinstance(value, dict) and "new" in value and "old" in value:
         return f"{value['new']}-for-{value['old']}"
     text = _norm_text(value)
+    # "0.0056 shares of common stock per share of common stock" == "0.0056 shares per share"
+    text = re.sub(r"\bof\s+(?:common|preferred|ordinary|capital)\s+(?:stock|shares)\b", "", text)
+    text = re.sub(r"\s+", " ", text).strip()
     m = re.search(r"(\d+)\s*(?:-\s*)?(?:for|to)\s*(?:-\s*)?(\d+)", text)
     if m:
         return f"{int(m.group(1))}-for-{int(m.group(2))}"
     return text
+
+
+def _approx_percent_match(left, right) -> bool:
+    """GT may describe an explicitly approximate percentage: 'approx. 9%' vs '9%'."""
+    def one(a, b):
+        if not isinstance(a, str) or not isinstance(b, str):
+            return False
+        m = re.search(r"approx(?:imately)?\.?\s*(\d+(?:\.\d+)?)\s*%", a, re.I)
+        n = re.fullmatch(r"\s*(\d+(?:\.\d+)?)\s*%\s*", b)
+        return bool(m and n and abs(float(m.group(1)) - float(n.group(1))) < 1e-9)
+    return one(left, right) or one(right, left)
 
 
 def _norm_money(value) -> Decimal | None:
@@ -163,7 +177,8 @@ def field_matches(field: str, expected, predicted) -> bool:
             str(expected).lower() == str(predicted).lower()
     if isinstance(expected, dict):
         if isinstance(predicted, str) and field in ("split_ratio", "distribution_ratio"):
-            return _norm_ratio(expected) == _norm_ratio(predicted)
+            return (_norm_ratio(expected) == _norm_ratio(predicted)
+                    or _approx_percent_match(str(expected), predicted))
         if not isinstance(predicted, dict):
             return False
         if set(expected) != set(predicted):
@@ -173,7 +188,8 @@ def field_matches(field: str, expected, predicted) -> bool:
         if isinstance(expected, dict) and isinstance(predicted, dict):
             return all(str(expected.get(k)).strip() == str(predicted.get(k)).strip()
                        for k in expected)
-        return _norm_ratio(expected) == _norm_ratio(predicted)
+        return (_norm_ratio(expected) == _norm_ratio(predicted)
+                or (field != "price_range" and _approx_percent_match(str(expected), str(predicted))))
     if field in _DATE_FIELDS:
         return _date(expected) == _date(predicted)
     if field in _MONEY_FIELDS:

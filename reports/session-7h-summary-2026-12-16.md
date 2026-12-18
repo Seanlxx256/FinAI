@@ -53,6 +53,19 @@
 
 
 
+## R37 CA11 后处理标准化：121/180 (67.2%) → 126/180 (70.0%)（2026-12-18）
+- 用户要求继续提升验证率；在不重新调用 LLM 的前提下，对归档 CA11 predictions 做**确定性证据修复 + 评测等价归一化**：
+  - 新增 `d2d/ca_prediction_repair.py`（并接入 `ca_resolution._normalize_engine_prediction` 与 `publish_ca11_snapshot`）：仅用已提取 quote 补全空字段——M&A `cash_term`（显式 `$` quote，IBCP 17.51）、`option_election`（election 语言，TCBX stock_or_cash）、`cash_ccy`（mixed/现金/选举 + 显式交易币种，BY/TCBX/IBCP）；不覆盖非空字段、不无证据造值、幂等。
+  - `d2d/ca_benchmark.py`：share-ratio 文本归一（`"0.0056 shares of common stock per share of common stock"` ≡ `"0.0056 shares per share"`，SCCO）；GT 显式 approx 百分比（`"variable (price-based; approx. 9%)"` ≡ `"9%"`，METC）。
+  - `tools/normalize_ca11_snapshot.py` 重新发布快照（无新模型调用，保留 source_run_dir/task-meta，manifest 增加 `normalization`）；`tools/sync_ca11_records.py` 同步 `records-200.csv`（仅 5 行变化，其余 195 行逐列一致）。
+- 结果：5 条 C→A/B（merger-03 C→B、merger-05 C→A、merger-06 C→B、stock-dividend-17 C→A、stock-dividend-19 C→A）：
+  - **A/B/C/D = 72/54/54/20；主正确率 126/180 = 70.0%**（原 69/52/59/20、121/180=67.2%）
+  - Value **536/633 = 84.7%**（+7）；Strict **504/633 = 79.6%**（+7）；Status **745/816 = 91.3%**（+5）；Fab 仍 7；derived 34；direct 159
+  - CA11 webapp verified **141**（+5）/ indicative 52 / blocked 7；All Suites verified **246/324**
+  - 单类型：M&A 11/3/8 (63.6%)、Stock/Bonus 15/1/4 (80.0%)；Rights 0/11、Split 8/20 仍为最大缺口
+- 测试：新增 `tests/test_ca_prediction_repair.py`；更新 completeness/webapp/records baseline；**900 tests OK（skipped=1）**；`final_regression` **31/31**；记录 CSV/预览/ops 同步。下一步仍是 Rights/M&A/Split 的真实抽取（需重跑/新规则），本轮不夸大。
+- 另：BLK/SO 的 Q4 主机（ir.blackrock.com / investor.southerncompany.com）在 2026-12-18 仍返回 robots 403；holdout 保持 14/20，缓存验证预期恢复 16/20。
+
 ## R36 合并远端 CA11 completeness + holdout auto-IR 修复（2026-12-18）
 - **整合远端 `d14aaa49b`（CA11 required-field completeness + English webapp）**：以 merge 方式并入，保留本地 All Suites 324 行与 holdout 改动；冲突仅在 `webapp/{app.js,index.html,data.js}`，全部解决并重建。
   - Webapp CA11 主正确率改为 **(A+B)/(A+B+C) = 121/180 = 67.2%**（A/B/C/D = 69/52/59/20；D=退市+停牌不计分母），按类型表 + 行详情 `completeness_group`；Event recall 96.5%、Value Contract 83.6%、Strict 78.5%、Status 90.7%、Fab 7 保留为诊断。规范 `docs/ca-required-completeness-scoring-20261218.md`。

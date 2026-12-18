@@ -276,15 +276,15 @@ console.log(JSON.stringify({rows: d.rows.length, blind, bad, mismatch, csv: fs.s
         for r in rows:
             if r.get("suite") == "ca11_blind":
                 _groups[r.get("completeness_group")] = _groups.get(r.get("completeness_group"), 0) + 1
-        check("webapp CA11 required-field completeness: A/B/C/D 69/52/59/20, 121/180 = 67.2%; rows carry completeness_group; all suites 241 verified",
-              [_comp.get(k) for k in ("A", "B", "C", "D")] == [69, 52, 59, 20]
-              and (_comp.get("passed"), _comp.get("evaluated")) == (121, 180)
-              and abs((_comp.get("accuracy") or 0) - 121 / 180) < 1e-9
-              and _groups == {"A": 69, "B": 52, "C": 59, "D": 20}
-              and (s.get("all_verified") == 241) and sum(1 for r in rows if r["status"] == "verified") == 241,
+        check("webapp CA11 required-field completeness: A/B/C/D 72/54/54/20, 126/180 = 70.0%; rows carry completeness_group; all suites 246 verified",
+              [_comp.get(k) for k in ("A", "B", "C", "D")] == [72, 54, 54, 20]
+              and (_comp.get("passed"), _comp.get("evaluated")) == (126, 180)
+              and abs((_comp.get("accuracy") or 0) - 126 / 180) < 1e-9
+              and _groups == {"A": 72, "B": 54, "C": 54, "D": 20}
+              and (s.get("all_verified") == 246) and sum(1 for r in rows if r["status"] == "verified") == 246,
               f"groups={_groups} comp={_comp.get('passed')}/{_comp.get('evaluated')} verified={sum(1 for r in rows if r['status'] == 'verified')}")
     except Exception as exc:
-        check("webapp CA11 required-field completeness: A/B/C/D 69/52/59/20, 121/180 = 67.2%; rows carry completeness_group; all suites 241 verified", False, f"{type(exc).__name__}: {exc}")
+        check("webapp CA11 required-field completeness: A/B/C/D 72/54/54/20, 126/180 = 70.0%; rows carry completeness_group; all suites 246 verified", False, f"{type(exc).__name__}: {exc}")
     # 7j) all-suite coverage: Canada expanded 18, English pilot 6, US holdout-20
     try:
         _cx = s.get("canada_expanded") or {}; _en = s.get("english_pilot") or {}; _ho = s.get("holdout") or {}

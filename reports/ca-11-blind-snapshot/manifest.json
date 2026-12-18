@@ -1,6 +1,6 @@
 {
  "schema_version": "ca11-blind-snapshot-v1",
- "published_at": "2026-12-17T09:02:51Z",
+ "published_at": "2026-12-18T07:32:37Z",
  "source_run_dir": "runs/ca-blind-full-v2.2-sameday",
  "groundtruth": "data/ca-engine-groundtruth-v2.2-sameday.json",
  "task_count": 198,
@@ -24,47 +24,85 @@
  "overall": {
   "events": 200,
   "event_found": 193,
-  "value_hits": 529,
+  "value_hits": 536,
   "value_total": 633,
-  "strict_explicit_value_hits": 497,
+  "strict_explicit_value_hits": 504,
   "derived_field_count": 34,
   "direct_evidence_events": 159,
-  "status_hits": 740,
+  "status_hits": 745,
   "status_total": 816,
   "fabricated_fields": 7,
   "event_recall": 0.965,
-  "value_accuracy": 0.8357030015797788,
-  "strict_explicit_value_accuracy": 0.7851500789889415,
-  "status_accuracy": 0.9068627450980392,
+  "value_accuracy": 0.8467614533965245,
+  "strict_explicit_value_accuracy": 0.7962085308056872,
+  "status_accuracy": 0.9129901960784313,
   "completeness": {
-   "A": 69,
-   "B": 52,
-   "C": 59,
+   "A": 72,
+   "B": 54,
+   "C": 54,
    "D": 20,
    "evaluated": 180,
-   "passed": 121,
-   "accuracy": 0.6722222222222223,
-   "value_and_status_passed": 115,
-   "complete_with_status_issues": 6,
+   "passed": 126,
+   "accuracy": 0.7,
+   "value_and_status_passed": 118,
+   "complete_with_status_issues": 8,
    "event_missing": 7,
-   "event_found_fields_incomplete": 52,
+   "event_found_fields_incomplete": 47,
    "metric_version": "required-completeness-v1"
   }
  },
  "dual_metrics": {
   "contract": {
    "description": "Allows US T+1 ex_date derivation and amount-adjacent symbol currency derivation",
-   "value_hits": 529,
+   "value_hits": 536,
    "value_total": 633,
-   "value_accuracy": 0.8357030015797788
+   "value_accuracy": 0.8467614533965245
   },
   "strict_explicit": {
    "description": "Counts only explicit/direct evidence (excludes symbol_derived, context_derived, t_plus_1_derived)",
-   "value_hits": 497,
+   "value_hits": 504,
    "value_total": 633,
-   "value_accuracy": 0.7851500789889415,
+   "value_accuracy": 0.7962085308056872,
    "derived_field_count": 34,
    "direct_evidence_events": 159
+  }
+ },
+ "normalization": {
+  "applied_at": "2026-12-18T07:32:37Z",
+  "new_model_calls": 0,
+  "prediction_repair": {
+   "module": "d2d/ca_prediction_repair.py",
+   "rule": "evidence-backed fills for empty M&A fields: cash_term from explicit $ quote; option_election from election quote language; cash_ccy from explicit transaction currency when cash/mixed/evidenced election",
+   "repaired_tasks": [
+    "ca-0091",
+    "ca-0093",
+    "ca-0094"
+   ]
+  },
+  "evaluator_normalization": [
+   "share-ratio text: strip 'of common/preferred/ordinary/capital stock|shares' qualifiers",
+   "explicit approximate percentage: GT 'approx. N%' matches predicted 'N%'"
+  ],
+  "baseline_before": {
+   "value_hits": 529,
+   "value_total": 633,
+   "status_hits": 740,
+   "status_total": 816,
+   "fabricated_fields": 7,
+   "completeness": {
+    "A": 69,
+    "B": 52,
+    "C": 59,
+    "D": 20,
+    "evaluated": 180,
+    "passed": 121,
+    "accuracy": 0.6722222222222223,
+    "value_and_status_passed": 115,
+    "complete_with_status_issues": 6,
+    "event_missing": 7,
+    "event_found_fields_incomplete": 52,
+    "metric_version": "required-completeness-v1"
+   }
   }
  }
 }

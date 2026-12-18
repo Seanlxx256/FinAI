@@ -22,6 +22,7 @@ if str(ROOT) not in sys.path:
 from d2d.ca_engine_benchmark import evaluate_engine_dataset  # noqa: E402
 from d2d.ca_engine_spec import ENGINE_REQUIRED_FIELDS  # noqa: E402
 from d2d.ca_resolution import classify_currency_basis  # noqa: E402
+from d2d.ca_prediction_repair import repair_prediction_evidence  # noqa: E402
 from d2d.ca_benchmark import build_pair_tasks, load_references  # noqa: E402
 
 DEFAULT_RUN_DIR = ROOT / "runs/ca-blind-full-v2.2-sameday"
@@ -117,7 +118,7 @@ def publish_snapshot(run_dir: Path, snapshot_dir: Path = DEFAULT_SNAPSHOT_DIR,
         if not line.strip():
             continue
         item = json.loads(line)
-        enriched_preds = [_enrich_prediction_provenance(p) for p in (item.get("predictions") or [])]
+        enriched_preds = [_enrich_prediction_provenance(repair_prediction_evidence(p)) for p in (item.get("predictions") or [])]
         item["predictions"] = enriched_preds
         pred_rows.append(item)
         predictions_by_task[str(item["task_id"])] = enriched_preds

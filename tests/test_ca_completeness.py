@@ -58,15 +58,20 @@ class CompletenessTest(unittest.TestCase):
                 task_ids.append(by_pair[(task.ticker, task.announcement_date)])
         result = evaluate_engine_dataset(aligned, {r["task_id"]: r["predictions"] for r in records}, task_ids=task_ids)
         score = result["overall"]["completeness"]
-        self.assertEqual([score[k] for k in ("A", "B", "C", "D")], [69, 52, 59, 20])
-        self.assertEqual((score["passed"], score["evaluated"]), (121, 180))
-        self.assertAlmostEqual(score["accuracy"], 121 / 180)
-        self.assertEqual(score["value_and_status_passed"], 115)
-        self.assertEqual(score["complete_with_status_issues"], 6)
-        self.assertEqual((score["event_missing"], score["event_found_fields_incomplete"]), (7, 52))
+        # 2026-12-18 deterministic normalization baseline (no new model calls):
+        # 3 evidence-backed M&A repairs + share-ratio text equivalence +
+        # explicit approximate-percentage equivalence moved 5 C rows to A/B.
+        self.assertEqual([score[k] for k in ("A", "B", "C", "D")], [72, 54, 54, 20])
+        self.assertEqual((score["passed"], score["evaluated"]), (126, 180))
+        self.assertAlmostEqual(score["accuracy"], 126 / 180)
+        self.assertEqual(score["value_and_status_passed"], 118)
+        self.assertEqual(score["complete_with_status_issues"], 8)
+        self.assertEqual((score["event_missing"], score["event_found_fields_incomplete"]), (7, 47))
         for key in ("A", "B", "C", "D", "passed", "evaluated"):
             self.assertEqual(sum(b["completeness"][key] for b in result["by_action_type"].values()), score[key])
-        self.assertEqual((result["overall"]["value_hits"], result["overall"]["fabricated_fields"]), (529, 7))
+        self.assertEqual((result["overall"]["value_hits"], result["overall"]["fabricated_fields"]), (536, 7))
+        self.assertEqual(result["overall"]["status_hits"], 745)
+        self.assertEqual(result["overall"]["strict_explicit_value_hits"], 504)
 
     def test_snapshot_publish_keeps_missing_task_in_denominator_and_refreshes_summary(self):
         from tools.publish_ca11_snapshot import publish_snapshot
@@ -83,10 +88,10 @@ class CompletenessTest(unittest.TestCase):
             manifest = publish_snapshot(run_dir, dest, root / "data/ca-engine-groundtruth-v2.2-sameday.json")
             score = manifest["overall"]["completeness"]
             self.assertEqual((score["evaluated"], score["D"]), (180, 20))
-            self.assertEqual((score["passed"], score["event_missing"]), (120, 8))
+            self.assertEqual((score["passed"], score["event_missing"]), (125, 8))
             text = (dest / "summary.md").read_text(encoding="utf-8")
             self.assertEqual(text.count("## Required 字段完整性（主评分）"), 1)
-            self.assertIn("120/180", text)
+            self.assertIn("125/180", text)
 
 
 if __name__ == "__main__":

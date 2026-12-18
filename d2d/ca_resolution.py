@@ -767,7 +767,8 @@ def _normalize_engine_prediction(profile: CAProfile, ticker: str, cik: str | Non
     }
     if verdict_log:
         out["verdict_log"] = dict(verdict_log)
-    return out
+    from .ca_prediction_repair import repair_prediction_evidence
+    return repair_prediction_evidence(out)
 
 
 def build_ca_case(row: dict, profile: CAProfile, cache, window: list[str],

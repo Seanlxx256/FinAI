@@ -4,7 +4,7 @@
 
 ## 11-CA 主正确率（2026-12-18）
 
-页面主正确率为 **(A+B)/(A+B+C)**，当前 **121/180 = 67.2%**。A=全部适用required正确有值，B=当日可得required全部找对但部分未披露，C=未找全/取错；D为不参与引擎字段评分的20条退市/停牌，单列排除。页面按类型显示A/B/C/D，行详情显示分组。原有事件召回、字段值/状态准确率、误填和显式证据指标仍作诊断，A/B不代表无误填或自动READY。完整规范见 [设计文档](../docs/ca-required-completeness-scoring-20261218.md)。
+页面主正确率为 **(A+B)/(A+B+C)**，当前 **126/180 = 70.0%**（2026-12-18 后处理标准化后；原 121/180 = 67.2%）。A=全部适用required正确有值，B=当日可得required全部找对但部分未披露，C=未找全/取错；D为不参与引擎字段评分的20条退市/停牌，单列排除。当前 A/B/C/D = **72/54/54/20**。页面按类型显示A/B/C/D，行详情显示分组。原有事件召回、字段值/状态准确率、误填和显式证据指标仍作诊断，A/B不代表无误填或自动READY。完整规范见 [设计文档](../docs/ca-required-completeness-scoring-20261218.md)。
 
 ## 数据来源（均可复现）
 
@@ -243,8 +243,13 @@ format, not a layout format. The email action now solves layout on every client:
 
 
 ## 2026-12-18: required-field completeness + holdout auto-IR fixes (merged)
-- **11-CA 主正确率**（来自 `codex/combined-ca` 远端提交 `d14aaa49b`）：Webapp 默认 CA11 视图以 **(A+B)/(A+B+C) = 121/180 = 67.2%** 为主指标（A/B/C/D = 69/52/59/20；D=退市+停牌不计分母），按类型显示 A/B/C/D，行详情显示 `completeness_group`；Event Recall 96.5%、Value Contract 83.6%、Explicit 78.5%、Status 90.7%、Fab 7 仍作诊断。规范见 `docs/ca-required-completeness-scoring-20261218.md`。
-- **All Suites 324 行**：语义保持 CA11 200 + Legacy 80 + Canada Expanded 18 + English Pilot 6 + Holdout 20；合并后 verified **241/324**（holdout 14），本页 completeness 面板仅在 `11-CA Blind` / `All Suites` 显示。
+- **11-CA 主正确率**（来自 `codex/combined-ca` 远端提交 `d14aaa49b`，并在 2026-12-18 加入后处理标准化）：Webapp 默认 CA11 视图以 **(A+B)/(A+B+C) = 126/180 = 70.0%** 为主指标（A/B/C/D = 72/54/54/20；D=退市+停牌不计分母），按类型显示 A/B/C/D，行详情显示 `completeness_group`；Event Recall 96.5%、Value Contract 84.7%、Explicit 79.6%、Status 91.3%、Fab 7 仍作诊断。规范见 `docs/ca-required-completeness-scoring-20261218.md`。
+- **All Suites 324 行**：语义保持 CA11 200 + Legacy 80 + Canada Expanded 18 + English Pilot 6 + Holdout 20；合并后 verified **246/324**（CA11 141 + Legacy 67 + CA-exp 18 + English 6 + Holdout 14），本页 completeness 面板仅在 `11-CA Blind` / `All Suites` 显示。
 - **Holdout auto-IR 2026-12-18 重跑 14/20**：修复 Q4 无年份 record/pay 日期、dividend-path 链接优先、发布日 fallback（date class/ITEMDATE/可见 dateline）、canonical 多值/www 等价、ordinary-share 措辞、auto-IR 通用新闻室选择；CAT/LMT/MDT/UNP 恢复；BLK/SO 因 Q4 主机 robots 403 当日未过（2026-12-16 曾通过；离线缓存验证新解析仍可抽取）；剩余 ETN/TGT/TJX/TXN。详见 `reports/us-dividend-holdout-20-2026-12-16.md` §10。
 - **CI/部署**：workflow 同时监听 `codex/combined-ca` 与 `1217`；Pages actions 已升级到 Node 24 原生版本（checkout@v6/configure-pages@v6/upload-pages-artifact@v5/deploy-pages@v5）；push `codex/combined-ca` 即触发校验 + 部署。
 - **验证**：full tests OK；`final_regression 31/31`；preview 更新为合并后 UI。
+
+
+## 2026-12-18: CA11 post-normalization baseline (70.0%)
+- Deterministic post-processing on archived predictions (no new model calls): evidence-backed M&A fills (3 rows: `CA-merger-03/05/06`) + evaluator equivalence normalizers (share-ratio qualifier text; explicit approximate %). 5 rows C→A/B: completeness A/B/C/D `69/52/59/20 → 72/54/54/20`, **126/180 = 70.0%**; Value `536/633 = 84.7%`, Strict `504/633 = 79.6%`, Status `745/816 = 91.3%`, Fab 7; webapp CA11 verified `141`, indicative `52`, blocked `7`; All Suites verified **246/324**.
+- Implemented in `d2d/ca_prediction_repair.py`, `d2d/ca_benchmark.py`, `tools/normalize_ca11_snapshot.py`, `tools/sync_ca11_records.py`; manifest records `normalization`, snapshot predictions/evaluation/records/summary updated; tests 900 OK; final regression 31/31.
