@@ -28,8 +28,8 @@ from pathlib import Path
 from collections import OrderedDict
 
 from .model import Outcome, ResearchAttempt, SourceDocument, SourceType
-from .robots import RobotsPolicy
-from .textutil import html_to_text
+from .robots import RobotsPolicy, UNREACHABLE_RETRY_SECONDS
+from .textutil import date_window, html_to_text
 from .transport import source_opener
 from . import snapshots
 
@@ -67,6 +67,35 @@ def normalize_url(url: str) -> str:
     query = urllib.parse.quote(parts.query, safe="=&%?/:@+$,~!*()'")
     frag = urllib.parse.quote(parts.fragment, safe="=&%?/:@+$,~!*()'")
     return urllib.parse.urlunsplit((parts.scheme, parts.netloc, path, query, frag))
+
+
+def public_same_site_location(url, location):
+    """Allow an official same-registrable-domain redirect, e.g.
+    www.jnj.com -> www.investor.jnj.com. Cross-site targets stay rejected."""
+    if not isinstance(location, str) or not location or len(location) > 1800:
+        return None
+    if re.search(r'[\x00-\x20\\]', location):
+        return None
+    try:
+        target = urllib.parse.urldefrag(urllib.parse.urljoin(url, location)).url
+        a, b = urlsplit(url), urlsplit(target)
+        if a.scheme != 'https' or b.scheme != 'https' or b.username or b.password:
+            return None
+        if b.query or target == url:
+            return None
+        if re.search(r'/(?:login|sign[-_]?in|account|auth|logout|subscribe|checkout)(?:/|$)',
+                     b.path, re.I):
+            return None
+        ah, bh = (a.hostname or '').lower(), (b.hostname or '').lower()
+        if not ah or not bh:
+            return None
+        abase = '.'.join(ah.split('.')[-2:])
+        bbase = '.'.join(bh.split('.')[-2:])
+        if ah != bh and (abase != bbase or not bh.endswith('.' + abase)):
+            return None
+        return normalize_url(target)
+    except (ValueError, UnicodeError):
+        return None
 
 
 def public_location(url, location):
@@ -151,8 +180,11 @@ def _retry_delay(value):
     return 60
 
 
-_MONTH_RX = re.compile(r"\b(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.?\s+\d{1,2},?\s+\d{4}", re.I)
 _PER_SHARE_RX = re.compile(r"(?:\$|USD\s?)\s*\d+(?:\.\d+)?\s*(?:USD|per\s+share)?|\b\d+\.\d{2,4}\s*USD\b", re.I)
+
+
+def _has_dividend_data(text: str) -> bool:
+    return bool(_PER_SHARE_RX.search(text) and date_window(text))
 
 
 def _dividend_page_without_data(doc) -> bool:
@@ -162,20 +194,21 @@ def _dividend_page_without_data(doc) -> bool:
         return False
     if not re.search(r"\bdividends?\b", text, re.I):
         return False
-    return not (_PER_SHARE_RX.search(text) and _MONTH_RX.search(text))
+    return not _has_dividend_data(text)
 
 
 class Fetcher:
     def __init__(self, cache_dir: Path, recorder: Recorder, mode: str = "live",
                  max_age_hours: float = 24.0, timeout: float = 25.0,
                  content_parse: bool = False, *, opener=None, allowed_hosts=None,
-                 access_batch=None, access_route="default"):
+                 access_batch=None, access_route="default", network_retries=2):
         self.cache_dir = Path(cache_dir)
         self.cache_dir.mkdir(parents=True, exist_ok=True)
         self.recorder = recorder
         self.mode = mode
         self.max_age_hours = max_age_hours
         self.timeout = timeout
+        self.network_retries = network_retries
         self.opener = opener
         self.allowed_hosts = allowed_hosts
         self.hosts_by_source = None
@@ -251,24 +284,38 @@ class Fetcher:
             doc.text = parsed["text"]
         elif parsed["quality_status"] in ("parse_failed", "binary_unhandled"):
             doc.text = ""
-        if self.mode != "replay" and self.render_js_shells and (
-                (parsed["quality_status"] == "js_shell" and not parsed["text"].strip())
-                or _dividend_page_without_data(doc)):
-            self._render_js_shell(doc)
+        if (self.mode != "replay" and self.render_js_shells and doc.ok
+                and doc.content_quality in ("ok", "js_shell", "template_shell")):
+            missing_data = _dividend_page_without_data(doc)
+            if missing_data or (parsed["quality_status"] == "js_shell" and not parsed["text"].strip()):
+                self._render_js_shell(doc, require_dividend_data=missing_data)
         self.parse_elapsed_ms += (time.monotonic() - started) * 1000
 
-    def _render_js_shell(self, doc) -> bool:
+    def _render_js_shell(self, doc, *, require_dividend_data=False) -> bool:
         from .content.render import render_html
-        dom, note = render_html(doc.url, timeout=18, virtual_time_ms=4000)
+        dom, note = render_html(doc.url, timeout=30, virtual_time_ms=8000)
+        trace = self.parse_records[-1] if self.parse_records else {}
+        trace["render"] = note
         if not dom:
-            if self.parse_records:
-                self.parse_records[-1]["render"] = note
+            trace["render_decision"] = "no_rendered_document"
             return False
         rendered_raw = dom.encode("utf-8")
+        parsed, _, _ = self.parse_snapshot(rendered_raw, {
+            "content_type": "text/html; charset=utf-8", "http_status": 200, "content_encoding": ""})
+        trace.update(rendered_sha256=parsed["content_hash"], rendered_text_chars=len(parsed["text"]),
+                     rendered_quality=parsed["quality_status"])
+        if parsed["quality_status"] != "ok" or not parsed["text"].strip():
+            trace["render_decision"] = "rendered_document_unusable"
+            return False
+        if require_dividend_data and not _has_dividend_data(parsed["text"]):
+            trace["render_decision"] = "rendered_document_missing_dividend_data"
+            return False
         meta = self._write_cache(doc.url, rendered_raw, 200,
-                                 "text/html; charset=utf-8", official=True)
-        parsed, _, _ = self.parse_snapshot(rendered_raw, meta)
+                                 "text/html; charset=utf-8", official=True, content_encoding="")
+        trace["render_decision"] = "rendered_document_selected"
         doc.sha256 = meta["sha256"]
+        doc.doc_id = SourceDocument.make_id(doc.url, rendered_raw)
+        doc.fetched_at = meta["fetched_at"]
         doc.snapshot_path = str(self.snapshot_body(doc.url, meta))
         doc.text = parsed["text"]
         doc.content_quality = parsed["quality_status"]
@@ -276,10 +323,22 @@ class Fetcher:
         doc.parser_version = parsed["parser_version"]
         doc.page_spans = parsed["pages"]
         doc.table_count = len(parsed["tables"])
-        if self.parse_records:
-            self.parse_records[-1].update(render=note, rendered_sha256=meta["sha256"],
-                                          rendered_text_chars=len(parsed["text"]))
         return True
+
+    def _record_document(self, attempt, doc, raw, meta):
+        if self.content_parse:
+            self._apply_parse(doc, raw, meta)
+        if doc.sha256:
+            attempt.document = {
+                "doc_id": doc.doc_id, "sha256": doc.sha256, "published": doc.published_at,
+                "fetched_at": doc.fetched_at, "accession": doc.accession,
+                "content_quality": doc.content_quality,
+            }
+            if self.content_parse:
+                trace = self.parse_records[-1]
+                attempt.document.update({k: trace[k] for k in (
+                    "render", "render_decision", "rendered_sha256",
+                    "rendered_text_chars", "rendered_quality") if k in trace})
 
     # ---------------- cache helpers ----------------
     def _key(self, url: str) -> str:
@@ -315,7 +374,8 @@ class Fetcher:
             self.cache_pin_invalid = True
             return None
 
-    def _write_cache(self, url: str, raw: bytes, status: int, ctype: str, *, official=False) -> dict:
+    def _write_cache(self, url: str, raw: bytes, status: int, ctype: str, *,
+                     official=False, content_encoding=None) -> dict:
         body_p, meta_p = self._paths(url)
         meta = {
             "url": url, "fetched_at": now_iso(), "http_status": status,
@@ -323,7 +383,8 @@ class Fetcher:
             "bytes": len(raw),
             # Recorded from P1 onward. Older sidecars lack it and the parse layer
             # reports that as a limitation instead of assuming identity.
-            "content_encoding": getattr(self, "_last_content_encoding", "") or "",
+            "content_encoding": (getattr(self, "_last_content_encoding", "") or ""
+                                 if content_encoding is None else content_encoding),
         }
         with snapshots.write_lock(body_p):
             if official:
@@ -406,12 +467,11 @@ class Fetcher:
                     sha256=meta["sha256"], snapshot_path=str(cached_path or self.snapshot_body(url,meta)),
                     published_at=published_at, title=title, text=text,
                     form=form, items=items, accession=accession)
-                self.recorder.add(step, source_type.value, url, Outcome.CACHED,
+                attempt = self.recorder.add(step, source_type.value, url, Outcome.CACHED,
                                   int((time.monotonic() - t0) * 1000),
                                   meta["http_status"], f"snapshot age {age_h:.1f}h",
                                   from_cache=True)
-                if self.content_parse:
-                    self._apply_parse(doc, raw, meta)
+                self._record_document(attempt, doc, raw, meta)
                 return doc
 
         if self.mode == "replay":
@@ -426,7 +486,11 @@ class Fetcher:
         if hold := self.access_batch.blocked(self.access_route, url):
             self.access_batch.skipped += 1
             why = f"shared {hold['scope']} failure: {hold['reason']}"
-            self.recorder.add(step, source_type.value, url, Outcome(hold["outcome"]),
+            outcome = Outcome(hold["outcome"])
+            if outcome in {Outcome.TIMEOUT, Outcome.HTTP_ERROR} and hold["retry_after_seconds"] is not None:
+                outcome = Outcome.SKIPPED_COOLDOWN
+                why = f"cooldown: {why}"
+            self.recorder.add(step, source_type.value, url, outcome,
                               int((time.monotonic() - t0) * 1000), hold["http_status"], why)
             return SourceDocument("", url, source_type, now_iso(), hold["http_status"], False, error=why)
         if self.opener is None:
@@ -437,7 +501,7 @@ class Fetcher:
             policy = self.robots.report().get(urlsplit(url).netloc, {})
             state = policy.get("state")
             if state in ("denied", "unreachable", "not_a_policy"):
-                delay = 900 if state == "unreachable" else None
+                delay = UNREACHABLE_RETRY_SECONDS if state == "unreachable" else None
                 self.access_batch.hold(self.access_route, url, Outcome.ROBOTS_DISALLOWED, None,
                                        why, seconds=delay, whole_host=True)
             self.recorder.add(step, source_type.value, url, Outcome.ROBOTS_DISALLOWED,
@@ -453,14 +517,14 @@ class Fetcher:
             self.access_batch.hold(self.access_route, url, outcome, status, err)
         elif status == 404:
             outcome = Outcome.NOT_FOUND
-        elif err == "timeout":
+        elif err.startswith("timeout:"):
             outcome = Outcome.TIMEOUT
         elif status is None or not 200 <= status < 300:
             outcome = Outcome.HTTP_ERROR
         else:
             outcome = Outcome.OK
 
-        if err == "timeout" or (status and 500 <= status < 600) or err.startswith("network:"):
+        if outcome == Outcome.TIMEOUT or (status and 500 <= status < 600) or err.startswith("network:"):
             self.access_batch.hold(self.access_route, url, outcome, status, err, seconds=45, whole_host=True)
 
         meta = {}
@@ -468,7 +532,7 @@ class Fetcher:
             official = source_type in (SourceType.ISSUER,SourceType.REGULATOR,SourceType.EXCHANGE)
             meta = self._write_cache(url, raw, status, ctype, official=official)
 
-        self.recorder.add(step, source_type.value, url, outcome, elapsed, status, err)
+        attempt = self.recorder.add(step, source_type.value, url, outcome, elapsed, status, err)
 
         text = self._decode(raw, ctype) if raw is not None else ""
         doc = SourceDocument(
@@ -478,8 +542,7 @@ class Fetcher:
             sha256=meta.get("sha256", ""), snapshot_path=str(self.snapshot_body(url,meta)) if meta else "",
             published_at=published_at, title=title, error=err, text=text,
             form=form, items=items, accession=accession)
-        if self.content_parse:
-            self._apply_parse(doc, raw, meta or {"content_type": ctype, "http_status": status})
+        self._record_document(attempt, doc, raw, meta or {"content_type": ctype, "http_status": status})
         return doc
 
     # ---------------- network ----------------
@@ -497,8 +560,9 @@ class Fetcher:
             if time.monotonic() < reopen_at.get(host, float("inf")):
                 return None, None, "", "host circuit open"
             trips[host] = 1
-        retries = 2
+        retries = self.network_retries
         budget = getattr(self, "_timeout_override", None) or self.timeout
+        redirects = 0
         for attempt in range(retries + 1):
             self._throttle(url)
             req = urllib.request.Request(url, headers={
@@ -506,9 +570,11 @@ class Fetcher:
                 "Accept": "text/html,application/json,application/xhtml+xml,*/*",
                 "Accept-Encoding": "identity",
             })
+            stage = "waiting for headers"
             try:
                 open_url = self.opener or urllib.request.urlopen
                 with open_url(req, timeout=budget) as resp:
+                    stage = "reading response body"
                     self._last_content_encoding = resp.headers.get("Content-Encoding", "")
                     raw = self._read_bounded(resp, budget)
                     trips.pop(host, None)
@@ -516,8 +582,20 @@ class Fetcher:
                     return raw, resp.status, resp.headers.get("Content-Type", ""), ""
             except urllib.error.HTTPError as e:
                 if e.code in (301,302,303,307,308):
-                    location=public_location(url,e.headers.get('Location') if e.headers else None)
+                    location=public_same_site_location(url,e.headers.get('Location') if e.headers else None)
                     e.close()
+                    # Follow a public same-site redirect in-place. A subdomain
+                    # target must pass its own robots check; this is what lets
+                    # www.jnj.com reach www.investor.jnj.com without weakening
+                    # policy for unrelated hosts.
+                    if location and redirects < 2:
+                        if urlsplit(location).netloc.lower() != urlsplit(url).netloc.lower():
+                            allowed, why = self.robots.check(location)
+                            if not allowed:
+                                return None, e.code, "", f"http {e.code}; redirect blocked by robots: {why}"
+                        url = location
+                        redirects += 1
+                        continue
                     return None,e.code,"",f"http {e.code}"+(f" same-origin location {location}" if location else "")
                 e.close()
                 if e.code in (401, 403):
@@ -539,9 +617,9 @@ class Fetcher:
                     trips[host] = trips.get(host, 0) + 1
                     if trips[host] >= 2:
                         reopen_at[host] = time.monotonic() + 45
-                    if attempt < 1 and trips[host] < 2:
+                    if attempt < min(1, retries) and trips[host] < 2:
                         continue
-                    return None, None, "", "timeout"
+                    return None, None, "", f"timeout: {stage}"
                 if attempt < retries:
                     time.sleep(1.0)
                     continue

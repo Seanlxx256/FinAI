@@ -1163,7 +1163,7 @@ class TestHostCircuitBreaker(unittest.TestCase):
             self.assertEqual(f._network(url)[3],"host circuit open")
         f.opener.assert_not_called()
         with patch("d2d.net.time.monotonic",return_value=100), patch.object(f,"_throttle"):
-            self.assertEqual(f._network(url)[3],"timeout")
+            self.assertTrue(f._network(url)[3].startswith("timeout"))
             self.assertEqual(f._network(url)[3],"host circuit open")
         f.opener.assert_called_once()
 
@@ -2053,3 +2053,19 @@ class GroundingTolerance(unittest.TestCase):
                       "declared a payout of $0.32 per share",
                       ""):
             self.assertIsNone(_normalized_span(self.TEXT, quote), repr(quote))
+
+class SecDocumentRelevanceTests(unittest.TestCase):
+    def test_non_dividend_exhibits_are_skipped(self):
+        from d2d.sources.sec import score_document
+        for name in ("a10-kexhibit101309262026.htm", "a10-kexhibit21109262026.htm",
+                     "a10-kexhibit4109262026.htm", "ef20085077_ex1-1.htm",
+                     "ef20085077_ex4-1.htm", "ef20085077_ex5-1.htm"):
+            self.assertLess(score_document(name, "aapl-20260926.htm"), 0, name)
+        self.assertLess(score_document("a10-kexhibit21109262026.htm", None), 0)
+
+    def test_primary_and_ex99_still_selected(self):
+        from d2d.sources.sec import score_document
+        self.assertGreater(score_document("a8-kex991q4202609262026.htm", "aapl-20261102.htm"), 0)
+        self.assertGreater(score_document("livef8k3q26991.htm", None), 0)
+        self.assertGreater(score_document("aapl-20260926.htm", "aapl-20260926.htm"), 0)
+        self.assertGreater(score_document("exhibit991.htm", None), 0)

@@ -21,7 +21,7 @@ from datetime import date
 from decimal import Decimal, InvalidOperation
 
 from ..textutil import parse_date, date_window
-from ..extract import PAY_RX, PAY_RX2, RECORD_RX, RECORD_RX2, EX_RX
+from ..extract import PAY_RX, PAY_RX2, RECORD_RX, RECORD_RX2, EX_RX, PREPOSED_DIVIDEND_AMOUNT_RX
 from . import SCHEMA_VERSION
 
 TOP_KEYS = {"schema_version", "events"}
@@ -165,7 +165,9 @@ def _check_amount(obj, chunks, errors) -> dict | None:
         errors.append("amount_raw: value does not appear in its own quote (rewritten number)")
         return None
     per_share = re.finditer(r"(?<![\d.,])(\d[\d,]*(?:\.\d+)?)\s*per\s+(?:(?:common|ordinary)\s+)?share\b", f["quote"], re.I)
-    if dec not in {_norm_number(m.group(1)) for m in per_share}:
+    rates = {_norm_number(m.group(1)) for m in per_share}
+    rates.update(_norm_number(m["amt"]) for m in PREPOSED_DIVIDEND_AMOUNT_RX.finditer(f["quote"]))
+    if dec not in rates:
         errors.append("amount_raw: amount is not explicitly per share in its own quote")
         return None
     f["decimal"] = dec

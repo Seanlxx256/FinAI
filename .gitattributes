@@ -1,0 +1,8 @@
+# Keep frozen JSON, hash, watchlist, and shell files LF across platforms so SHA-256 checks stay deterministic on Windows.
+*.json text eol=lf
+*.sha256 text eol=lf
+*.sh text eol=lf
+data/watchlists/**/*.txt text eol=lf
+universe.txt text eol=lf
+# CSV files written by Python csv.writer use CRLF in upstream git objects; preserve exact bytes.
+*.csv -text

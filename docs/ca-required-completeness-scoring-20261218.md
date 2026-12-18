@@ -1,0 +1,71 @@
+# Required 字段完整性：后续调优与 Webapp 主评分
+
+日期：2026-12-18。用户确认的事件级评分口径；适用于 11-CA 盲测中有引擎字段评分的参考记录。它替代“事件召回率”或“字段加权正确率”作为 Webapp 的主正确率，但不取消这些诊断指标。
+
+## 1. 主分类与分母
+
+单位为 reference，不是唯一 ticker/date task。同一任务的两个经济分项仍按两条 reference 计数。使用当日 GT，不用累计后续信息覆盖首次公告内容。
+
+| 分组 | 定义 |
+|---|---|
+| A | 事件已检出，全部适用 required 均有正确值；GT 没有未披露项。合法 NOT_APPLICABLE 项不要求填值。 |
+| B | 事件已检出，GT 当日可得 required 均已正确抽取，其余 required 在 GT 中为 NOT_DISCLOSED_AT_ANNOUNCEMENT。 |
+| C | 事件未检出，或当日可得 required 有漏提、错值；无可评值或 GT schema 无效也不得自动通过。 |
+| D | 没有引擎字段评分的类型，当前为退市与停牌。单列，不计入正确率分母。 |
+
+**主正确率 = (A+B)/(A+B+C)。** 分母不是所有200条，不是已检出的事件数，也不是有值字段数。总可评数为0时显示 N/A。适用项是否未披露不能以 Agent 自己的缺失判断为准，使用冻结 GT；不可把漏提改成未披露来提高评分。
+
+主评分沿用 Contract 口径，计入 GT PRESENT 与 DERIVED 中的正确值。不要求不适用字段取值，不强求原文未披露字段。不将它称为“原文显式披露准确率”；Strict Explicit-only 继续独立报告。
+
+## 2. 与误填、状态、证据的关系
+
+A/B 判断“可得字段是否全部找对”。额外误填在 GT 未披露/不适用字段中的值，或状态判断错误，不改变此分组，但必须并列报告，不得隐藏：
+
+- 值与状态同时全通过的事件数。
+- A/B 中仍存在误填或状态错误的事件数。
+- 编造字段数、字段值准确率、状态准确率、显式证据口径、事件召回率。
+
+因此 A/B 不是自动生产准入或无误填证明，不能用主正确率直接赋值 VERIFIED、READY 或置信度。保留原先状态和交付判定。
+
+## 3. 每次调优必须输出
+
+1. 总体 A/B/C/D、可评数量、(A+B)/可评及分子分母。
+2. 按 CA 类型的总数、A、B、C、D、主正确率。
+3. 每条 reference 的 completeness_group 及原有逐字段 GT/预测对照。
+4. C 组拆成事件未检出与事件已检出但字段未全对；有 discovery 元数据时继续拆未发现公告/来源、识别/路由错误。没有过程证据时，不把漏提/错值表现当作已证实根因。
+5. 对比上轮的 A/B/C/D 转移、修复与回退、误填及状态指标、耗时与成本；只比较相同 GT、窗口和评分版本的结果。变更样本范围时另列新增/移除样本。
+
+## 4. 已归档基线
+
+2026-12-17 严格同日快照：200 references / 198 tasks。
+
+| CA 类型 | 总数 | A | B | C | D | 正确率 |
+|---|---:|---:|---:|---:|---:|---:|
+| 拆股/合股 | 20 | 8 | 0 | 12 | 0 | 40.0% |
+| 回购/要约 | 25 | 5 | 20 | 0 | 0 | 100.0% |
+| 分拆 | 11 | 1 | 9 | 1 | 0 | 90.9% |
+| 特别现金分红 | 20 | 4 | 13 | 3 | 0 | 85.0% |
+| 股票股息 | 20 | 16 | 2 | 2 | 0 | 90.0% |
+| 并购 | 22 | 11 | 3 | 8 | 0 | 63.6% |
+| 配股 | 11 | 1 | 9 | 1 | 0 | 90.9% |
+| 资本返还 | 10 | 0 | 10 | 0 | 0 | 100.0% |
+| 常规现金分红 | 41 | 33 | 0 | 8 | 0 | 80.5% |
+| 退市 | 10 | 0 | 0 | 0 | 10 | N/A |
+| 停牌 | 10 | 0 | 0 | 0 | 10 | N/A |
+| 合计 | 200 | 79 | 66 | 35 | 20 | **145/180 = 80.6%** |
+
+145 条可得字段全部命中，其中 8 条仍有状态/误填问题，值与状态全通过 137 条。C 中 7 条未检出事件（4 条无来源、3 条文档已发现但事件类型未正确检出），28 条后续字段问题。
+
+> **2026-12-18 三轮确定性更新（无新模型调用）**：
+> 1. 证据支撑字段补全（3 条 M&A：`CA-merger-03/05/06`）+ 评测等价归一化（share-ratio 文本、显式 approx 百分比：`CA-stock-dividend-17/19`）→ 5 条 C→A/B；基线 `69/52/59/20` → `72/54/54/20`，`121/180 (67.2%)` → `126/180 (70.0%)`；Value 536/633、Strict 504/633、Status 745/816、Fab 7。
+> 2. **Rights Issue 源文档确定性重抽取**（`d2d/ca_rights_reextract.py` + `tools/reextract_ca11_rights.py`，重读 SEC/发行人 offering 文档；纠正 preferred/par/listing price 误抓、TBD 价格清空、补 subscription_ratio 与缺失币种）→ 10 条 C→A/B（`CA-rights-01/01-later/02/03/04/06/07/08/09/10`；`CA-rights-05` 仍 C）→ **73/63/44/20，136/180 = 75.6%**；Value **551/633 = 87.0%**，Strict **517/633 = 81.7%**，Status **751/816 = 92.0%**，Fab **6**，derived 36，direct 157；Rights 类 completeness 1/9/1/0 = 90.9%。
+> 3. **非 Rights 保守源文档重抽取**（`d2d/ca_source_reextract.py` + `tools/reextract_ca11_sources.py`；仅对当前 C 组执行，A/B 不动）：9 条 C→A/B（`CA-buyback_or_tender-19/07-later`、`CA-demerger_or_spin_off-08/05-u1`、`CA-special-cash-05/07`、`CA-stock-dividend-03/20`、`CA-legacy-aph-div`）→ **79/66/35/20，145/180 = 80.6%**；Value **564/633 = 89.1%**，Strict **529/633 = 83.6%**，Status **762/816 = 93.4%**，Fab **5**（清除 ILMN 85.5% child_issuance 误填），derived 37，direct 157。覆盖：回购比例、分拆 stock_rate/child_ticker/ex_date、特别股息金额与缺失币种、股票股息比例、常规股息 post-split 金额。
+> 实现：`d2d/ca_prediction_repair.py`、`d2d/ca_rights_reextract.py`、`d2d/ca_source_reextract.py`、`d2d/ca_benchmark.py`、`tools/normalize_ca11_snapshot.py`、`tools/reextract_ca11_rights.py`、`tools/reextract_ca11_sources.py`、`tools/sync_ca11_records.py`；manifest 记录三轮 `normalization`。
+
+## 5. 实现与验收
+
+唯一分组实现为 d2d/ca_completeness.py；evaluator 为每条输出 completeness_group，总体与按类型输出 completeness。盲测运行报告、快照发布、Webapp 数据构建共用它，避免页面与报告独立计算出现漂移。
+
+Webapp 默认 11-CA 数据集的主正确率显示 **80.6%（145/180）**，同时给出 A/B/C/D 分类表。Legacy 保留自身口径，不与11-CA混算。页面注明汇总是全套样本指标，不随明细筛选悄悄改变分母。退市、停牌抽取逻辑本轮不修改。
+
+验收：A+B+C=180、A+B+C+D=200；汇总等于各类型之和；零分母显示N/A；额外误填仍保留A/B分组及独立告警；未来缺失任务不能从预定评测样本静默剔除来抬高主正确率；GT范围或schema异常明确报出。

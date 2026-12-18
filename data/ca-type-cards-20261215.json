@@ -1,0 +1,610 @@
+{
+  "schema_version": "ca-type-cards-1",
+  "created_at": "2026-12-15",
+  "scope": "US-listed corporate actions, expanded universe",
+  "input": [
+    "ticker",
+    "announcement_date"
+  ],
+  "announcement_date_definition": "issuer first public disclosure of the action through an official channel",
+  "official_source_policy": {
+    "tier1": [
+      "sec.gov",
+      "issuer official host",
+      "exchange or regulator official notice"
+    ],
+    "tier2_lead_only": [
+      "prnewswire.com",
+      "businesswire.com",
+      "nasdaq.com",
+      "other wire and aggregator"
+    ],
+    "rule": "Tier 2/3 may be a discovery lead but never the final evidence."
+  },
+  "sample_targets": {
+    "common": 30,
+    "rare_min": 15,
+    "rare_max": 30,
+    "rare_types": [
+      "SPIN_OFF",
+      "DELISTING",
+      "TRADING_SUSPENSION"
+    ]
+  },
+  "date_conventions": {
+    "date": "YYYY-MM-DD",
+    "datetime": "YYYY-MM-DDTHH:MM:SS\u00b1HH:MM",
+    "missing": null,
+    "unknown": "explicit status, not an invented value"
+  },
+  "event_matching": [
+    "security_id",
+    "action_type",
+    "announcement_date",
+    "announcement_event_id"
+  ],
+  "type_cards": [
+    {
+      "action_type": "REGULAR_CASH_DIVIDEND",
+      "aliases": [
+        "cash dividend",
+        "ordinary dividend"
+      ],
+      "family_contract": "CASH_DIVIDEND",
+      "subtype": "regular",
+      "sec_forms": [
+        "8-K item 8.01",
+        "10-Q",
+        "10-K",
+        "DEF 14A"
+      ],
+      "official_source_priority": [
+        "SEC filing or exhibit",
+        "issuer press release or IR",
+        "exchange or regulator notice",
+        "Q4 issuer IR platform",
+        "issuer official host variants"
+      ],
+      "required_fields": [
+        "amount_per_share",
+        "currency",
+        "share_class",
+        "record_date",
+        "ex_date",
+        "payment_date",
+        "frequency",
+        "status"
+      ],
+      "extended_fields": [
+        "declaration_date",
+        "board_approval_date",
+        "annualized_rate",
+        "increase_vs_prior",
+        "security_type",
+        "adr_ratio",
+        "tax_withholding"
+      ],
+      "test_focus": [
+        "regular versus special",
+        "common versus preferred versus ADS",
+        "same-day multiple dividends"
+      ],
+      "pilot": false
+    },
+    {
+      "action_type": "SPECIAL_CASH_DIVIDEND",
+      "aliases": [
+        "special dividend",
+        "one-time dividend"
+      ],
+      "family_contract": "CASH_DIVIDEND",
+      "subtype": "special",
+      "sec_forms": [
+        "8-K item 8.01",
+        "10-Q",
+        "10-K"
+      ],
+      "official_source_priority": [
+        "SEC filing or exhibit",
+        "issuer press release or IR",
+        "exchange notice",
+        "Q4 issuer IR platform",
+        "issuer official host variants"
+      ],
+      "required_fields": [
+        "amount_per_share",
+        "currency",
+        "is_special",
+        "share_class",
+        "record_date",
+        "ex_date",
+        "payment_date",
+        "status"
+      ],
+      "extended_fields": [
+        "concurrent_regular_dividend",
+        "one_time_recurring",
+        "rationale",
+        "financing_source",
+        "total_distribution_amount",
+        "tax_treatment"
+      ],
+      "test_focus": [
+        "split regular and special as separate events",
+        "do not merge separate amounts or dates"
+      ],
+      "pilot": false
+    },
+    {
+      "action_type": "RETURN_OF_CAPITAL",
+      "aliases": [
+        "ROC",
+        "capital distribution",
+        "return of capital distribution"
+      ],
+      "family_contract": "CASH_DIVIDEND",
+      "subtype": "return_of_capital",
+      "sec_forms": [
+        "8-K item 8.01",
+        "10-Q",
+        "10-K"
+      ],
+      "official_source_priority": [
+        "issuer official distribution or tax notice",
+        "SEC filing or exhibit",
+        "Q4 issuer IR platform",
+        "issuer official host"
+      ],
+      "required_fields": [
+        "distribution_nature",
+        "amount_per_share",
+        "currency",
+        "share_class",
+        "record_date",
+        "distribution_date",
+        "status"
+      ],
+      "extended_fields": [
+        "components",
+        "announced_distribution_character",
+        "final_tax_character",
+        "character_known_at",
+        "tax_year",
+        "combined_with_dividend"
+      ],
+      "test_focus": [
+        "ROC versus ordinary dividend",
+        "components may have separate amounts",
+        "tax character can be finalized after announcement"
+      ],
+      "pilot": false
+    },
+    {
+      "action_type": "STOCK_OR_BONUS_DIVIDEND",
+      "aliases": [
+        "stock dividend",
+        "bonus issue",
+        "scrip dividend"
+      ],
+      "family_contract": "STOCK_DIVIDEND",
+      "subtype": null,
+      "sec_forms": [
+        "8-K item 8.01",
+        "10-Q",
+        "10-K",
+        "DEF 14A"
+      ],
+      "official_source_priority": [
+        "SEC filing or exhibit",
+        "issuer press release or IR",
+        "Q4 issuer IR platform",
+        "issuer official host"
+      ],
+      "required_fields": [
+        "distribution_ratio",
+        "ratio_basis",
+        "security_issued",
+        "record_date",
+        "distribution_date",
+        "status"
+      ],
+      "extended_fields": [
+        "fractional_treatment",
+        "cash_in_lieu",
+        "tax_treatment",
+        "par_value_change",
+        "legal_form"
+      ],
+      "test_focus": [
+        "stock dividend versus split",
+        "legal form from issuer or filing",
+        "new shares versus new class"
+      ],
+      "pilot": false
+    },
+    {
+      "action_type": "STOCK_SPLIT_REVERSE",
+      "aliases": [
+        "stock split",
+        "reverse stock split",
+        "share split"
+      ],
+      "family_contract": "STOCK_SPLIT_OR_REVERSE",
+      "subtype": "forward_or_reverse",
+      "sec_forms": [
+        "8-K item 8.01",
+        "10-Q",
+        "10-K",
+        "DEF 14A"
+      ],
+      "official_source_priority": [
+        "SEC filing or exhibit",
+        "issuer press release or IR",
+        "exchange notice",
+        "Q4 issuer IR platform",
+        "issuer official host variants"
+      ],
+      "required_fields": [
+        "direction",
+        "split_ratio",
+        "split_ratio_direction",
+        "share_class",
+        "effective_date",
+        "status"
+      ],
+      "extended_fields": [
+        "record_date",
+        "distribution_date",
+        "legal_effective_date",
+        "market_effective_date",
+        "adjusted_trading_date",
+        "fractional_treatment",
+        "cash_in_lieu",
+        "par_value_change",
+        "ticker_change"
+      ],
+      "test_focus": [
+        "forward versus reverse",
+        "ratio direction must be explicit",
+        "record versus legal versus market effective date",
+        "split versus stock dividend"
+      ],
+      "pilot": true,
+      "pilot_priority": 1
+    },
+    {
+      "action_type": "MERGER_AND_ACQUISITION",
+      "aliases": [
+        "merger",
+        "acquisition",
+        "takeover",
+        "m&a"
+      ],
+      "family_contract": "CASH_MERGER",
+      "subtype": "cash_stock_or_mixed",
+      "sec_forms": [
+        "8-K item 1.01",
+        "8-K item 2.01",
+        "DEFM14A",
+        "S-4",
+        "SC TO-T",
+        "SC 14D9",
+        "10-K"
+      ],
+      "official_source_priority": [
+        "SEC merger filing or exhibit",
+        "issuer press release or IR",
+        "exchange notice",
+        "Q4 issuer IR platform",
+        "issuer official host"
+      ],
+      "required_fields": [
+        "acquirer",
+        "target",
+        "transaction_structure",
+        "consideration_type",
+        "status"
+      ],
+      "conditional_required_fields": {
+        "cash": [
+          "cash_per_share",
+          "currency"
+        ],
+        "stock": [
+          "exchange_ratio"
+        ],
+        "mixed": [
+          "cash_per_share",
+          "exchange_ratio",
+          "currency"
+        ],
+        "completed": [
+          "completion_date"
+        ]
+      },
+      "extended_fields": [
+        "total_equity_value",
+        "enterprise_value",
+        "premium",
+        "financing",
+        "conditions",
+        "regulatory_approvals",
+        "shareholder_vote",
+        "expected_close_date",
+        "termination_date",
+        "break_fee",
+        "competing_bids"
+      ],
+      "test_focus": [
+        "acquirer versus target",
+        "cash versus stock versus mixed",
+        "announcement versus completion",
+        "definitive versus preliminary proposal"
+      ],
+      "pilot": false
+    },
+    {
+      "action_type": "DEMERGER_OR_SPIN_OFF",
+      "aliases": [
+        "spin-off",
+        "demerger",
+        "separation",
+        "split-off"
+      ],
+      "family_contract": "SPIN_OFF",
+      "subtype": "spin_off_or_demerger",
+      "sec_forms": [
+        "8-K item 2.01",
+        "8-K item 8.01",
+        "Form 10-12B",
+        "Form 10",
+        "information statement",
+        "S-1"
+      ],
+      "official_source_priority": [
+        "SEC separation filing or information statement",
+        "issuer press release or IR",
+        "exchange notice",
+        "Q4 issuer IR platform",
+        "issuer official host"
+      ],
+      "required_fields": [
+        "parent",
+        "subsidiary",
+        "distribution_ratio",
+        "distribution_ratio_basis",
+        "record_date",
+        "distribution_date",
+        "status"
+      ],
+      "extended_fields": [
+        "transaction_structure",
+        "when_issued",
+        "ex_distribution_date",
+        "effective_date",
+        "listing_exchange",
+        "child_ticker",
+        "tax_treatment",
+        "fractional_treatment",
+        "completion_date"
+      ],
+      "test_focus": [
+        "parent versus subsidiary",
+        "ratio direction",
+        "record versus distribution versus effective",
+        "spin-off versus split-off or carve-out"
+      ],
+      "pilot": true,
+      "pilot_priority": 3
+    },
+    {
+      "action_type": "DELISTING",
+      "aliases": [
+        "delisting",
+        "voluntary delisting",
+        "involuntary delisting"
+      ],
+      "family_contract": "DELISTING",
+      "subtype": "voluntary_or_involuntary",
+      "sec_forms": [
+        "8-K item 3.01",
+        "Form 25",
+        "exchange rule filing"
+      ],
+      "official_source_priority": [
+        "exchange official delisting notice",
+        "SEC item 3.01 filing",
+        "issuer official press release",
+        "Regulator notice"
+      ],
+      "required_fields": [
+        "security",
+        "exchange",
+        "delisting_reason",
+        "voluntary",
+        "last_trading_date",
+        "delisting_effective_date",
+        "status"
+      ],
+      "extended_fields": [
+        "exchange_notice_id",
+        "merger_related",
+        "successor_security",
+        "successor_exchange",
+        "appeal",
+        "compliance_failure",
+        "ticker_change"
+      ],
+      "test_focus": [
+        "voluntary versus involuntary",
+        "merger-induced delisting",
+        "last trading versus effective date"
+      ],
+      "pilot": false
+    },
+    {
+      "action_type": "TRADING_SUSPENSION",
+      "aliases": [
+        "trading halt",
+        "trading suspension",
+        "suspension"
+      ],
+      "family_contract": "TRADING_SUSPENSION",
+      "subtype": "exchange_halt_or_regulatory",
+      "sec_forms": [
+        "8-K (if issued)",
+        "exchange trading halt notice",
+        "SEC trading suspension order"
+      ],
+      "official_source_priority": [
+        "exchange trading halt notice",
+        "issuer official press release",
+        "SEC order or filing",
+        "issuer official host"
+      ],
+      "required_fields": [
+        "security",
+        "market",
+        "reason",
+        "suspension_start",
+        "suspension_status"
+      ],
+      "extended_fields": [
+        "timezone",
+        "suspension_end",
+        "resumption_date",
+        "duration",
+        "halt_code",
+        "market_wide",
+        "voluntary"
+      ],
+      "test_focus": [
+        "intraday start time with timezone",
+        "temporary suspension versus delisting",
+        "resumption status"
+      ],
+      "pilot": false
+    },
+    {
+      "action_type": "BUYBACK_OR_TENDER",
+      "aliases": [
+        "share repurchase",
+        "buyback",
+        "tender offer",
+        "partial tender"
+      ],
+      "family_contract": "BUYBACK",
+      "subtype": "authorization_program_tender_execution_completion",
+      "sec_forms": [
+        "8-K item 7.01",
+        "8-K item 8.01",
+        "10-Q",
+        "10-K",
+        "SC TO-I",
+        "SC TO-T",
+        "DEF 14A"
+      ],
+      "official_source_priority": [
+        "SEC tender or issuer filing",
+        "issuer press release or IR",
+        "exchange notice",
+        "Q4 issuer IR platform",
+        "issuer official host"
+      ],
+      "required_fields": [
+        "event_stage",
+        "buyback_method",
+        "authorization_amount",
+        "currency",
+        "status"
+      ],
+      "conditional_required_fields": {
+        "tender": [
+          "price_range",
+          "expiration_date"
+        ],
+        "program": [
+          "program_term"
+        ],
+        "completed": [
+          "actual_shares_repurchased",
+          "actual_cash_spent"
+        ]
+      },
+      "extended_fields": [
+        "shares_authorized",
+        "price_range",
+        "program_term",
+        "number_of_shares",
+        "percentage_of_shares",
+        "tender_offer_expiration",
+        "tender_offer_conditions",
+        "actual_shares_repurchased",
+        "actual_cash_spent",
+        "remaining_authorization",
+        "asr_terms",
+        "financing"
+      ],
+      "test_focus": [
+        "authorization versus program versus execution",
+        "open-market program versus tender offer",
+        "partial buyback",
+        "same-day multiple stages"
+      ],
+      "pilot": true,
+      "pilot_priority": 2
+    },
+    {
+      "action_type": "RIGHTS_ISSUE",
+      "aliases": [
+        "rights offering",
+        "rights issue",
+        "subscription rights"
+      ],
+      "family_contract": "RIGHTS_ISSUE",
+      "subtype": "renounceable_or_non_renounceable",
+      "sec_forms": [
+        "8-K",
+        "S-3",
+        "424B",
+        "prospectus supplement"
+      ],
+      "official_source_priority": [
+        "SEC rights offering filing or prospectus",
+        "issuer press release or IR",
+        "exchange notice",
+        "Q4 issuer IR platform",
+        "issuer official host"
+      ],
+      "required_fields": [
+        "subscription_ratio",
+        "subscription_price",
+        "currency",
+        "record_date",
+        "subscription_period_start",
+        "subscription_period_end",
+        "rights_transferable",
+        "status"
+      ],
+      "extended_fields": [
+        "entitlement",
+        "rights_trading_symbol",
+        "rights_trading_period",
+        "standby_underwriting",
+        "oversubscription_right",
+        "minimum_subscription",
+        "fractional_treatment",
+        "use_of_proceeds",
+        "shareholder_approval",
+        "offering_size"
+      ],
+      "test_focus": [
+        "subscription ratio direction",
+        "record date versus subscription period",
+        "rights transferability",
+        "rights issue versus private placement"
+      ],
+      "pilot": false
+    }
+  ]
+}

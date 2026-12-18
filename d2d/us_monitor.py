@@ -1,7 +1,10 @@
 """Single-worker durable polling of US disclosure windows."""
 from contextlib import closing
 from datetime import date, datetime, timedelta
-import fcntl
+try:
+    import fcntl
+except ImportError:
+    fcntl = None
 import json
 from pathlib import Path
 import sqlite3
@@ -89,7 +92,8 @@ def tick(root, tickers, start, *, through=None, max_jobs=10, registry=None, mode
                        getattr(planner,'calls',None),getattr(planner,'tokens',None)])
 
     with (root / "worker.lock").open("a") as lock, closing(sqlite3.connect(root / "monitor.sqlite")) as db:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        if fcntl is not None:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         db.executescript(_SCHEMA)
         with db:
             db.execute("CREATE TABLE IF NOT EXISTS settings(id INTEGER PRIMARY KEY,model TEXT)")
@@ -375,7 +379,8 @@ def process_inbox(root, inbox, journal, max_jobs, run_claim):
     import hashlib
     root = Path(root)
     with (root / "intake.lock").open("a") as lock, closing(sqlite3.connect(root/"monitor.sqlite")) as db:
-        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        if fcntl is not None:
+            fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         db.execute("""CREATE TABLE IF NOT EXISTS intake(
             digest TEXT PRIMARY KEY, name TEXT, body TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending',
             tries INTEGER NOT NULL DEFAULT 0, due REAL NOT NULL DEFAULT 0, detail TEXT)""")
@@ -505,7 +510,8 @@ def prepare_holds(root, journal, limit, prepare):
     from .publication import read_current
     root = Path(root)
     with (root/"reviews.lock").open("a") as lock, closing(sqlite3.connect(root/"monitor.sqlite")) as db:
-        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        if fcntl is not None:
+            fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         db.execute("""CREATE TABLE IF NOT EXISTS review_packet(
             claim_key TEXT, revision INTEGER, at REAL, path TEXT, error TEXT,
             PRIMARY KEY(claim_key,revision))""")

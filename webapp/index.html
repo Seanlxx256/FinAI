@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinAI · Corporate Actions Evidence</title>
+<link rel="stylesheet" href="styles.css?v=0f95c60219">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand">
+      <span class="brand-mark"></span>
+      <span class="brand-name">FinAI</span>
+      <span class="brand-divider"></span>
+      <span class="brand-sub">Corporate Actions Evidence</span>
+    </div>
+    <div class="topbar-meta">
+      <span id="run-meta">loading…</span>
+      <a class="source-badge" href="#method">Source policy T1 / T2 / T3</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">POINT-IN-TIME · FIRST-PARTY EVIDENCE</p>
+      <h1>Corporate Actions Evidence</h1>
+      <p class="lede">Every field traces back to an SEC filing or an issuer's official page — or a contract-allowed derivation (US T+1 ex-date from record date; currency from explicit/amount-context USD evidence). Third-party leads are navigation only and never enter the evidence chain.</p>
+    </div>
+    <div class="hero-side">
+      <div class="hero-stat"><span id="hero-total">—</span><small>EVENTS</small></div>
+      <div class="hero-stat red"><span id="hero-pass">—</span><small id="hero-pass-label">ACCURACY · (A+B)/EVALUABLE EVENTS</small></div>
+    </div>
+  </section>
+
+  <section class="kpis" id="kpis"></section>
+  <section class="method" id="completeness-panel" hidden>
+    <h2>Required Field Completeness</h2>
+    <p>A: All applicable required fields have correct values. B: All required values available at announcement are correct; remaining required fields were not disclosed. C: Available required values are missing or incorrect. D: Delisting and suspension are excluded from scoring. Accuracy = (A+B)/(A+B+C), including contract-allowed derivations. Fabrication, status errors and evidence quality are assessed separately.</p>
+    <div class="table-wrap"><table><thead><tr><th>CA Type</th><th>Total</th><th>A: All Applicable Correct</th><th>B: All Available Correct</th><th>C: Missing / Incorrect</th><th>D: Not Scored</th><th>Accuracy</th></tr></thead><tbody id="completeness-body"></tbody></table></div>
+    <p id="completeness-note" class="muted"></p>
+  </section>
+
+  <section class="overview">
+    <div class="overview-block"><h3>Status distribution</h3><div id="dist-status" class="bars"></div></div>
+    <div class="overview-block"><h3>CA type</h3><div id="dist-type" class="bars"></div></div>
+    <div class="overview-block"><h3>Region</h3><div id="dist-region" class="bars"></div></div>
+  </section>
+
+  <section class="toolbar" aria-label="filters">
+    <div class="filters">
+      <label>Dataset<select id="f-suite"></select></label>
+      <label>Region<select id="f-region"><option value="">All</option></select></label>
+      <label>CA type<select id="f-type"><option value="">All</option></select></label>
+      <label>Status<select id="f-status"><option value="">All</option>
+        <option value="verified">Verified</option><option value="indicative">Indicative</option><option value="blocked">Blocked</option></select></label>
+      <label>Min confidence<select id="f-conf"><option value="0">All</option>
+        <option value="3">≥ 3</option><option value="4">≥ 4</option><option value="5">= 5</option></select></label>
+      <label>Evidence source<select id="f-channel"><option value="">All</option>
+        <option value="SEC/T1">SEC / T1</option><option value="Issuer IR/T3">Issuer IR / T3</option>
+        <option value="Exchange/T2">Exchange / T2</option><option value="Derived/T1 rule">Derived / T1 rule</option><option value="none">No evidence (blocked)</option></select></label>
+      <label class="search">Search<input id="f-q" type="search" placeholder="ticker / event / note"></label>
+      <button id="reset" class="btn ghost">Reset</button>
+    </div>
+    <div class="toolbar-side">
+      <span id="row-count" class="muted">—</span>
+      <button id="export-csv" class="btn ghost">Export CSV</button>
+      <button id="export-xlsx" class="btn ghost">Export Excel</button>
+      <button id="open-email" class="btn">Send email</button>
+    </div>
+  </section>
+
+  <div class="table-tools" aria-label="table navigation">
+    <span class="muted" id="table-hint">Core fields are shown directly: Announcement · Ex-date · Record · Pay · Amount · Currency. Expand a row for evidence, GT comparison, model, metrics and notes.</span>
+    <span class="scroll-tools">
+      <button id="scroll-left" class="btn ghost" type="button" title="Scroll table left" aria-label="Scroll table left">←</button>
+      <button id="scroll-right" class="btn ghost" type="button" title="Scroll table right" aria-label="Scroll table right">→</button>
+    </span>
+  </div>
+
+  <section class="table-wrap" tabindex="0" aria-label="Corporate actions table; scroll horizontally with shift+wheel or arrow buttons">
+    <table id="ca-table">
+      <thead>
+        <tr>
+          <th data-sort="ticker">Ticker</th>
+          <th data-sort="region">Market / Type</th>
+          <th data-sort="announcement_date">Announcement</th>
+          <th data-sort="ex_date">Ex-date / Event</th>
+          <th data-sort="record_date">Record</th>
+          <th data-sort="payment_date">Pay</th>
+          <th data-sort="amount" class="num">Amount / Term</th>
+          <th data-sort="currency">Currency</th>
+          <th data-sort="status">Status</th>
+          <th data-sort="confidence">Conf.</th>
+          <th class="details-col">Details</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <div id="empty" class="empty" hidden>No rows match the current filters.</div>
+  </section>
+
+  <section class="method" id="method">
+    <h2>Method &amp; definitions</h2>
+    <div class="method-grid">
+      <div>
+        <h3>Confidence score (0–5)</h3>
+        <p class="conf-legend">5 Very confident · 4 Confident · 3 Moderate · 2 Low · 1 Very low · 0 No evidence</p>
+        <ul id="rubric"></ul>
+        <p class="muted" id="rubric-note"></p>
+      </div>
+      <div>
+        <h3>Source tiers</h3>
+        <ul class="sources">
+          <li><b>T1 Regulator</b> · SEC EDGAR (8-K / 10-Q / 10-K / XBRL)</li>
+          <li><b>T2 Exchange</b> · NYSE / TMX (current-period checks; not used for historical backfill)</li>
+          <li><b>T3 Issuer IR</b> · official newsroom / Q4 press release body</li>
+          <li><b>Derived / T1 rule</b> · contract-allowed derivation: US T+1 ex-date from record date; bare-'$' USD only with US-issuer + amount context (tagged derived, confidence capped at 4; never inferred from bare '$' alone)</li>
+          <li class="muted">Third-party leads (wire copies, search snippets) locate official pages only; they never become evidence.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Metric definitions</h3>
+        <ul class="sources">
+          <li><b>Time</b> · wall-clock duration per case (seconds)</li>
+          <li><b>Cost</b> · estimated from model price table (input/output tokens × rates)</li>
+          <li><b>GT</b> · ground-truth comparison: ✓ all core fields match / ✗ mismatch / — no GT (pilot). US dividend core = announcement + amount + ex-date + record + pay + currency; expand a row for field-level GT vs Agent.</li>
+          <li><b>Note</b> · saved in browser localStorage and included in the CSV export</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer"><div class="wrap">FinAI · CA Evidence · generated from authoritative run files by <code>python3 webapp/build_data.py</code></div></footer>
+
+<dialog id="email-dialog">
+  <form method="dialog" id="email-form">
+    <h2>Send evidence table by email</h2>
+    <p class="muted" id="email-summary">—</p>
+    <label>Recipients <input id="email-to" type="text" placeholder="a@company.com, b@company.com" autocomplete="off" required></label>
+    <label>Subject <input id="email-subject" type="text"></label>
+    <label>Message <textarea id="email-body" rows="3"></textarea></label>
+    <fieldset>
+      <legend>Rows to send</legend>
+      <label class="inline"><input type="radio" name="scope" value="filtered" checked> Currently filtered rows</label>
+      <label class="inline"><input type="radio" name="scope" value="all"> All rows</label>
+    </fieldset>
+    <p class="muted" id="email-hint"></p>
+    <p class="muted" id="email-status"></p>
+    <div class="dialog-actions">
+      <button type="button" id="email-csv" class="btn ghost">Download CSV</button>
+      <button type="button" id="email-xlsx" class="btn ghost">Download Excel</button>
+      <button type="button" id="email-cancel" class="btn ghost">Cancel</button>
+      <button type="submit" id="email-send" class="btn">Send</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="export.js?v=f47793dabc"></script>
+<script src="data.js?v=bcca28c90b"></script>
+<script src="app.js?v=bc9fbab917"></script>
+</body>
+</html>

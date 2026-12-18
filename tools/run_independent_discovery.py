@@ -4,10 +4,13 @@ from collections import Counter
 from datetime import date, datetime, timezone, timedelta
 from zoneinfo import ZoneInfo
 import hashlib
-import fcntl
+try:
+    import fcntl
+except ImportError:
+    fcntl = None
 import sqlite3
 import time
-from contextlib import closing
+from contextlib import closing, contextmanager
 import json
 import os
 import signal
@@ -37,6 +40,25 @@ from d2d.us_store import connect
 
 LIMITS = dict(max_filings=3, max_docs=2, max_ir_links=3, max_ir_pages=2, max_archive_pages=1)
 
+@contextmanager
+def discovery_deadline(seconds):
+    """Use the process runner's deadline on platforms without interval alarms."""
+    if not hasattr(signal, "SIGALRM"):
+        yield
+        return
+
+    def expire(*_args):
+        raise TimeoutError("discovery deadline")
+
+    previous = signal.signal(signal.SIGALRM, expire)
+    try:
+        signal.alarm(seconds)
+        yield
+    finally:
+        signal.alarm(0)
+        signal.signal(signal.SIGALRM, previous)
+
+
 def save(path, value):
     data = json.dumps(value, indent=2, sort_keys=True, default=str, ensure_ascii=False).encode()
     atomic_write(path, data)
@@ -50,7 +72,11 @@ def reference_data(symbols_path, registry):
     registry = registry or (symbols_path.parent if isinstance(symbols_path,Path) else ROOT/'data/security_master')
     from d2d.security_master import defaults
     builtin,builtin_homes=defaults()
-    identities, archives = registry/'watchlist.json', registry/'ir.json'
+    identities = registry/'watchlist.json'
+    merged, manual_ir = registry/'ir_merged.json', registry/'ir.json'
+    # Prefer the auto-discovered + reviewed registry; fall back to the manual seed.
+    source = os.environ.get('CA_IR_SOURCE', 'auto')
+    archives = merged if (source != 'manual' and merged.exists()) else manual_ir
     ciks = json.loads(identities.read_bytes())['issuers'] if identities.exists() else {}
     ciks=builtin|ciks
     homes=builtin_homes|(json.loads(archives.read_bytes()) if archives.exists() else {})
@@ -72,7 +98,57 @@ def reference_data(symbols_path, registry):
             if parts.scheme!='https' or not parts.hostname or parts.username or parts.password:
                 raise ValueError('invalid registered alternate archive')
         if extra:entry[t]['official_archives']=extra
+        if directory := homes.get(t,{}).get('publisher_directory'):
+            from d2d.distribution_directory import allowed, DIRECTORY
+            if not allowed(directory, DIRECTORY):raise ValueError('invalid registered publisher directory')
+            entry[t]['publisher_directory']=directory
     return ids, entry
+
+def _core_fields_complete(result):
+    """True when discovery already resolved the dividend's core fields.
+
+    The research loop is the expensive part (LLM planner plus many fetches);
+    once a candidate states the amount and both event dates, additional research
+    cannot change the answer, so it is skipped.
+    """
+    try:
+        candidates = result["securities"][0].get("candidates") or []
+    except (KeyError, IndexError):
+        return False
+    for candidate in candidates:
+        names = {s.get("field") for s in (candidate.get("field_suggestions") or [])}
+        if {"distribution_amount", "currency", "record_date", "pay_date"} <= names:
+            return True
+    return False
+
+
+def resolve_web_search(requested, policy, model):
+    """Resolve the effective web-search mode.
+
+    "auto" (the CLI default) enables web search for the agent policy only:
+    OpenAI web search when the configured model exposes a web_search_client,
+    else Brave when BRAVE_SEARCH_API_KEY is set; if neither is available the
+    agent fails loudly rather than silently running without search. Rules and
+    baseline policies stay offline; an explicit --web-search off always wins.
+    """
+    requested = (requested or 'auto').lower()
+    if requested == 'off':
+        return 'off'
+    if requested in ('openai', 'brave'):
+        return requested
+    if requested != 'auto':
+        raise ValueError('invalid web-search mode: ' + str(requested))
+    if policy != 'agent':
+        return 'off'
+    if model is not None and callable(getattr(model, 'web_search_client', None)):
+        return 'openai'
+    if os.environ.get('BRAVE_SEARCH_API_KEY', '').strip():
+        return 'brave'
+    raise ValueError(
+        'research-policy agent enables web search by default, but no web search '
+        'is configured: provide an OpenAI-compatible model with web_search_client '
+        'or BRAVE_SEARCH_API_KEY, or pass --web-search off explicitly')
+
 
 def run(a):
     if getattr(a,'query','window')=='latest-known':
@@ -87,11 +163,15 @@ def run(a):
         model,cfg=LocalResearchClient(tag),{'configuration':'ready_local'}
     elif a.model != 'off':
         private = ROOT/'.env.ca-evidence'
-        model, cfg = configure(a.model_env or (private if private.is_file() else None))
+        explicit_env = all(os.environ.get(name) for name in (
+            'CA_EVIDENCE_MODEL_API_KEY', 'CA_EVIDENCE_MODEL_ID', 'CA_EVIDENCE_MODEL_ENDPOINT'))
+        model, cfg = configure(a.model_env or (private if private.is_file() and not explicit_env else None))
         if a.model == 'required' and not model: raise ValueError('model configuration incomplete')
+    policy = getattr(a, 'research_policy', 'agent')
+    a.web_search = resolve_web_search(getattr(a, 'web_search', 'off'), policy, model)
     expected=getattr(a,'expected_model',None)
-    if expected and (not model or model.model_id!=expected or cfg.get('endpoint_host')!='api.openai.com'):
-        raise ValueError('the required OpenAI model is unavailable or differs from the configured model')
+    if expected and (not model or model.model_id!=expected or cfg.get('endpoint_host')!=getattr(a,'expected_model_host','api.openai.com')):
+        raise ValueError('the required model or endpoint differs from the configured model')
     ledger = model.usage_store.path if model else None
     with isolated_inputs(ROOT, a.out, ledger):
         return _capture(a, model, cfg)
@@ -118,7 +198,8 @@ def _capture(a, model, cfg):
     resume=getattr(a,'resume',False)
     root.mkdir(parents=True, exist_ok=resume)
     with (root/'worker.lock').open('a') as lock:
-        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        if fcntl is not None:
+            fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         if resume and not (root/'protocol.json').is_file() and any(x.name!='worker.lock' for x in root.iterdir()):
             raise ValueError('cannot resume a directory without an original protocol')
         return _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener)
@@ -149,8 +230,12 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
     if min(max_calls,max_tokens)<0:raise ValueError('negative model budget')
     planner_calls=getattr(a,'planner_max_calls',None)
     planner_tokens=getattr(a,'planner_max_tokens',None)
-    if planner_calls is None:planner_calls=max_calls//2
-    if planner_tokens is None:planner_tokens=max_tokens//2
+    if planner_calls is None:
+        planner_calls=max_calls//2
+        if web_search=='openai': planner_calls=max(planner_calls, len(ids))
+    if planner_tokens is None:
+        planner_tokens=max_tokens//2
+        if web_search=='openai': planner_tokens=max(planner_tokens, WEB_SEARCH_RESERVATION*len(ids))
     if not (0<=planner_calls<=max_calls and 0<=planner_tokens<=max_tokens):
         raise ValueError('planner allowance must fit within the global budget')
     if web_search=='openai' and (planner_calls<len(ids) or planner_tokens<WEB_SEARCH_RESERVATION*len(ids)):
@@ -165,7 +250,7 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
             'review_candidates':int(getattr(a,'review_candidates',0) or 0),
             'step_critic':int(getattr(a,'step_critic',0) or 0),
             'llm_planner':int(getattr(a,'llm_planner',0) or 0)}
-    if not (0<=actions<=20 and 0<=limits['max_plans']<=20 and 0<limits['max_seconds']<=300):
+    if not (0<=actions<=200 and 0<=limits['max_plans']<=200 and 0<limits['max_seconds']<=3600):
         raise ValueError('research limits exceed the supported bounds')
     discovery_limits={k:getattr(a,k,v) for k,v in LIMITS.items()}
     if any(not 1<=v<=20 for v in discovery_limits.values()):
@@ -174,11 +259,13 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
     # are required; the rest are extracted when the source states them.
     output_schema = dict(
         family='CASH_DIVIDEND',
-        required=['amount_per_share', 'announcement_date', 'record_date', 'payment_date'],
-        optional=['ex_date', 'board_approval_date', 'amount_basis',
+        required=['amount_per_share', 'announcement_date', 'record_date', 'payment_date',
+                  'ex_date', 'currency'],
+        optional=['board_approval_date', 'amount_basis',
                   'pre_split_amount_per_share', 'declaration_total_per_share',
                   'installment_count', 'installment_number'],
-        evidence='each field quoted from the source with its span')
+        evidence='each field quoted from the source with its span; ex_date may be derived by the audited US T+1 rule')
+    target_payment_date = getattr(a, 'target_payment_date', None)
     definition = dict(query=getattr(a,'query','window'),window=[str(a.start), str(a.end)], tickers=list(ids),
                     output_schema=output_schema,
                     source_registry={t:[ids[t],entry[t].get('ir_home')] for t in ids},registry_sha256=batch_audit.digest(entry),
@@ -194,6 +281,7 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
                     acquisition='frozen raw source replay' if corpus else 'fresh live official sources', implementation_sha256=fingerprint(),
                     runner_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
     if corpus:definition['raw_corpus_sha256']=corpus
+    if target_payment_date is not None:definition['target_payment_date']=target_payment_date.isoformat()
     if web_search!='off':definition['web_search']=web_search
     if web_search=='openai':definition['planner_allocation']='cumulative_with_one_search_reserved_per_security'
     if resume and (root/'protocol.json').exists():
@@ -212,11 +300,13 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
     save(root/'issuer-registry.json', entry)
     rec = Recorder('independent-us-discovery')
     sec = fetcher(allowed_hosts={'www.sec.gov','data.sec.gov'}, timeout=6,content_parse=True)
-    index=fetcher(allowed_hosts={'api.gdeltproject.org'},timeout=6,content_parse=False) if getattr(a,'search_index','issuer')=='gdelt' else None
+    index = (fetcher(allowed_hosts={'api.gdeltproject.org'}, timeout=6, network_retries=0)
+             if getattr(a, 'search_index', 'issuer') == 'gdelt' else None)
     web=fetcher(allowed_hosts={BRAVE_HOST},timeout=6,opener=web_opener) if web_search=='brave' else None
     publisher=fetcher(allowed_hosts={'www.nasdaq.com'},timeout=6,content_parse=True) if policy!='baseline' else None
     identity=fetcher(allowed_hosts={'www.nasdaq.com','www.nyse.com'},timeout=6,content_parse=True) if policy!='baseline' else None
     manifests = []
+    queue_receipts = {}
     with connect(root/'events.sqlite') as db:
         setup(db)
         for pos,t in enumerate(ids,1):  # serial SEC requests share the rate limiter and robots decisions
@@ -226,7 +316,7 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
                 if hashlib.sha256(prior).hexdigest()!=output.with_suffix('.sha256').read_text().strip():
                     raise RuntimeError('completed issuer manifest changed')
                 result=json.loads(prior)
-                enqueue_discovery(db,result)
+                queue_receipts[t] = enqueue_discovery(db,result)
                 manifests.append(result)
                 continue
             capture_started=time.monotonic()
@@ -247,20 +337,23 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
                     # Discovery has no internal wall clock of its own; a JS-heavy
                     # issuer can otherwise spend minutes rendering pages. Bound it
                     # here and let the normal failure path record the gap.
-                    _previous = signal.signal(signal.SIGALRM,
-                        lambda *_args: (_ for _ in ()).throw(TimeoutError("discovery deadline")))
-                    signal.alarm(int(getattr(a, 'max_discovery_seconds', 150) or 150))
-                    try:
+                    with discovery_deadline(int(getattr(a, 'max_discovery_seconds', 150) or 150)):
                         result = discover(sec,[t],a.start,a.end,issuer_registry=entry,registered_ciks=ids,ir_fetcher=ir,
                                           announcement=getattr(a,'announcement_date',None),**discovery_limits)
-                    finally:
-                        signal.alarm(0)
-                        signal.signal(signal.SIGALRM, _previous)
             except (OSError,ValueError,KeyError,IndexError) as e:
                 from dataclasses import asdict
+                import traceback
+                frames = traceback.extract_tb(e.__traceback__)
+                diagnostic = {"type": type(e).__name__, "frames": [
+                    {"file": Path(frame.filename).name, "line": frame.lineno, "function": frame.name}
+                    for frame in frames]}
+                if isinstance(e, UnicodeError):
+                    diagnostic.update(encoding=e.encoding, reason=e.reason, start=e.start, end=e.end)
+                print(json.dumps({"stage": "discovery_exception", "ticker": t, "diagnostic": diagnostic}), flush=True)
                 result = dict(start=str(a.start),end=str(a.end),securities=[dict(ticker=t,
                     sec={'status':'discovery_failed'},ir={'status':'scope_unknown'},review_leads=[],candidates=[],
-                    attempts=[asdict(x) for x in rec.attempts[initial:]],error_type=type(e).__name__)],candidate_count=0)
+                    attempts=[asdict(x) for x in rec.attempts[initial:]],error_type=type(e).__name__,
+                    error_diagnostic=diagnostic)],candidate_count=0)
             if not home:
                 result['securities'][0]['ir']['unresolved_navigation'] = True
             result['mode']='monitor-capture'
@@ -279,8 +372,42 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
                 for alt in entry[t].get('official_archives',[]):
                     host=urlsplit(alt).netloc
                     if host not in fs:fs[host]=fetcher(allowed_hosts={host},timeout=6,content_parse=True)
+                if directory := entry[t].get('publisher_directory'):
+                    host=urlsplit(directory).netloc
+                    fs[host]=fetcher(allowed_hosts={host},timeout=8,network_retries=0,content_parse=True)
                 bind_linked_origin,bind_corporate_sibling=issuer_fetcher_factories(fetcher)
                 seed=result
+                if _core_fields_complete(result):
+                    # Discovery is already final: stand the research loop down and
+                    # keep the round bookkeeping fields the publish path expects.
+                    result["securities"][0]["research_agent"] = {
+                        "mode": policy, "rounds": research_rounds, "actions": 0, "plans": 0,
+                        "initial_candidates": len(result["securities"][0].get("candidates") or []),
+                        "new_documents": 0, "added_candidates": 0,
+                        "planner_calls": 0, "planner_tokens": 0, "model_selections": 0,
+                        "continuation": {"state": "ready", "reason": "core_fields_complete"}}
+                    collect_listing_source(sec, result["securities"][0])
+                    _task_ann = getattr(a, "announcement_date", None)
+                    if _task_ann:
+                        for _sec in result.get("securities", []):
+                            for _cand in _sec.get("candidates", []):
+                                _sug = [x for x in (_cand.get("field_suggestions") or [])
+                                        if x.get("field") != "announcement_date"]
+                                _sug.append({"field": "announcement_date", "value": str(_task_ann),
+                                             "quote": "", "span": [],
+                                             "extractor": "task_announcement_date_v1"})
+                                _cand["field_suggestions"] = _sug
+                    result["acquisition_elapsed_ms"] = round(1000 * (time.monotonic() - capture_started))
+                    sha = save(output, result)
+                    atomic_write(output.with_suffix(".sha256"), (sha + "\n").encode())
+                    queue_receipts[t] = enqueue_discovery(db, result)
+                    manifests.append(result)
+                    if getattr(a, "progress", False):
+                        print(json.dumps(dict(stage="issuer_captured", position=pos, total=len(ids), ticker=t,
+                                              candidate_documents=result["candidate_count"],
+                                              acquisition_elapsed_ms=result["acquisition_elapsed_ms"],
+                                              research="skipped_complete")), flush=True)
+                    continue
                 continuation=False
                 # The per-round budget is a slice of ONE wall-clock envelope, not a
                 # fresh allowance per round. Without this a 3-round task could run
@@ -295,34 +422,37 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
                                        limits=round_limits,index_fetcher=index,publisher_fetcher=publisher,evidence_cache=cache,
                                        web_fetcher=web,web_model=web_model,planning_trigger=planning_trigger,continue_search=continuation,
                                        issuer_fetcher_factory=bind_linked_origin,
-                                       sibling_fetcher_factory=bind_corporate_sibling,sec_fetcher=sec,identity_fetcher=identity)
+                                       sibling_fetcher_factory=bind_corporate_sibling,sec_fetcher=sec,identity_fetcher=identity,
+                                       target_payment_date=target_payment_date)
                     checkpoint=result['securities'][0]['research_agent']
                     if checkpoint['continuation']['state']!='ready' or checkpoint['rounds']>=research_rounds:
                         break
                     continuation=True
                 collect_listing_source(sec,result['securities'][0])
-            # The task supplies the announcement date, so it is the record's
-            # announcement even when the source document was published a day
-            # later (WDC publishes on 10-22 for a 10-21 declaration).
-            _announcement = getattr(a, 'announcement_date', None)
-            if _announcement:
-                for _security in result.get('securities', []):
-                    for _candidate in _security.get('candidates', []):
-                        _suggestions = [s for s in (_candidate.get('field_suggestions') or [])
-                                        if s.get('field') != 'announcement_date']
-                        _suggestions.append({'field': 'announcement_date', 'value': str(_announcement),
-                                             'quote': '', 'span': [],
-                                             'extractor': 'task_announcement_date_v1'})
-                        _candidate['field_suggestions'] = _suggestions
+            # The task supplies the announcement date. A filing published a day
+            # later is still the same declaration, so its date must not be
+            # scored as the announcement date (WDC: filed 10-22, announced 10-21).
+            _task_ann = getattr(a, 'announcement_date', None)
+            if _task_ann:
+                for _sec in result.get('securities', []):
+                    for _cand in _sec.get('candidates', []):
+                        _sug = [x for x in (_cand.get('field_suggestions') or [])
+                                if x.get('field') != 'announcement_date']
+                        _sug.append({"field": "announcement_date", "value": str(_task_ann),
+                                     "quote": "", "span": [],
+                                     "extractor": "task_announcement_date_v1"})
+                        _cand['field_suggestions'] = _sug
+
             result['acquisition_elapsed_ms']=round(1000*(time.monotonic()-capture_started))
             sha=save(output,result)
             atomic_write(output.with_suffix('.sha256'),(sha+'\n').encode())
-            enqueue_discovery(db,result)
+            queue_receipts[t] = enqueue_discovery(db,result)
             manifests.append(result)
             if getattr(a,'progress',False):
                 print(json.dumps(dict(stage='issuer_captured',position=pos,total=len(ids),ticker=t,
                                       candidate_documents=result['candidate_count'],
                                       acquisition_elapsed_ms=result['acquisition_elapsed_ms'])),flush=True)
+    candidate_queue_sha = save(root/'candidate-queue.json', queue_receipts)
     access_sha = save(root/'source-access.json', access_batch.report())
     batch = root/'research.sqlite'
     us_batch.initialize(batch,ids,str(a.start),str(a.end),[cache],manifests=manifests,
@@ -364,7 +494,8 @@ def _work(a,model,cfg,ids,entry,root,resume,web_search,web_opener):
                    model_configuration=cfg['configuration'],real_model_calls=sum(u['calls'] for u in usage),
                    batch_outcomes=research['summary']['discovery_outcomes'],work_slice=work)
     digest = save(root/'predictions.json',dict(protocol_sha256=protocol_sha,research_sha256=research_sha,case_results_sha256=case_sha,
-                   review_queue_sha256=queue_sha,source_access_sha256=access_sha,case_build_elapsed_ms=timings,
+                   review_queue_sha256=queue_sha,candidate_queue_sha256=candidate_queue_sha,
+                   source_access_sha256=access_sha,case_build_elapsed_ms=timings,
                    summary=summary,rows=[dict(ticker=r['ticker'],candidates=r['candidates'],
                    review_leads=r['review_leads'],evidence_log_sha256=hashlib.sha256((root/'issuers'/f"{r['ticker']}.json").read_bytes()).hexdigest()) for r in rows]))
     atomic_write(root/'predictions.sha256',(digest+'\n').encode())
@@ -379,13 +510,17 @@ if __name__=='__main__':
     p.add_argument('--registry',type=Path,help='issuer identity and IR directory; defaults to the symbols directory')
     p.add_argument('--start',type=date.fromisoformat)
     p.add_argument('--end',type=date.fromisoformat)
+    p.add_argument('--target-payment-date', type=date.fromisoformat,
+                   help='Find disclosures for this exact planned payment within the publication window')
     p.add_argument('--out',type=Path,required=True)
     p.add_argument('--model',choices=('auto','required','off'),default='auto')
     p.add_argument('--model-env',type=Path)
-    p.add_argument('--expected-model',help='fail unless this exact OpenAI model is configured')
+    p.add_argument('--expected-model',help='fail unless this exact model is configured')
+    p.add_argument('--expected-model-host', default='api.openai.com',
+                   help='expected model API hostname')
     p.add_argument('--search-index',choices=('issuer','gdelt'),default='issuer')
-    p.add_argument('--web-search',choices=('off','openai','brave'),default='off',
-                   help='web search fallback using the configured OpenAI key or BRAVE_SEARCH_API_KEY')
+    p.add_argument('--web-search',choices=('auto','off','openai','brave'),default='auto',
+                   help='web search fallback: auto (default: enabled for agent when a web-search-capable model or BRAVE_SEARCH_API_KEY is available; off for rules/baseline), off, openai, or brave')
     p.add_argument('--local-model',help='explicit installed Ollama model tag; loopback only')
     p.add_argument('--research-policy',choices=('baseline','rules','agent'),default='agent')
     p.add_argument('--planning-trigger',choices=('evidence','menu'),default='evidence')
