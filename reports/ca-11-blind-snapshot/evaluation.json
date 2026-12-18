@@ -1,48 +1,48 @@
 {
  "overall": {
   "events": 200,
-  "event_found": 193,
-  "value_hits": 578,
+  "event_found": 198,
+  "value_hits": 603,
   "value_total": 633,
-  "strict_explicit_value_hits": 543,
-  "derived_field_count": 37,
-  "direct_evidence_events": 157,
-  "status_hits": 766,
+  "strict_explicit_value_hits": 554,
+  "derived_field_count": 49,
+  "direct_evidence_events": 156,
+  "status_hits": 789,
   "status_total": 816,
   "fabricated_fields": 5,
-  "event_recall": 0.965,
-  "value_accuracy": 0.9131121642969984,
-  "strict_explicit_value_accuracy": 0.8578199052132701,
-  "status_accuracy": 0.9387254901960784,
+  "event_recall": 0.99,
+  "value_accuracy": 0.95260663507109,
+  "strict_explicit_value_accuracy": 0.8751974723538705,
+  "status_accuracy": 0.9669117647058824,
   "completeness": {
-   "A": 90,
+   "A": 98,
    "B": 66,
-   "C": 24,
+   "C": 16,
    "D": 20,
    "evaluated": 180,
-   "passed": 156,
-   "accuracy": 0.8666666666666667,
-   "value_and_status_passed": 148,
+   "passed": 164,
+   "accuracy": 0.9111111111111111,
+   "value_and_status_passed": 156,
    "complete_with_status_issues": 8,
-   "event_missing": 7,
-   "event_found_fields_incomplete": 17,
+   "event_missing": 2,
+   "event_found_fields_incomplete": 14,
    "metric_version": "required-completeness-v1"
   }
  },
  "dual_metrics": {
   "contract": {
    "description": "Allows US T+1 ex_date derivation and amount-adjacent symbol currency derivation",
-   "value_hits": 578,
+   "value_hits": 603,
    "value_total": 633,
-   "value_accuracy": 0.9131121642969984
+   "value_accuracy": 0.95260663507109
   },
   "strict_explicit": {
    "description": "Counts only explicit/direct evidence (excludes symbol_derived, context_derived, t_plus_1_derived)",
-   "value_hits": 543,
+   "value_hits": 554,
    "value_total": 633,
-   "value_accuracy": 0.8578199052132701,
-   "derived_field_count": 37,
-   "direct_evidence_events": 157
+   "value_accuracy": 0.8751974723538705,
+   "derived_field_count": 49,
+   "direct_evidence_events": 156
   }
  },
  "by_action_type": {
@@ -348,31 +348,31 @@
   },
   "REGULAR_CASH_DIVIDEND": {
    "events": 41,
-   "event_found": 36,
-   "value_hits": 139,
+   "event_found": 41,
+   "value_hits": 164,
    "value_total": 164,
-   "strict_explicit_value_hits": 107,
-   "derived_field_count": 34,
-   "direct_evidence_events": 2,
-   "status_hits": 141,
+   "strict_explicit_value_hits": 118,
+   "derived_field_count": 46,
+   "direct_evidence_events": 1,
+   "status_hits": 164,
    "status_total": 164,
    "fabricated_fields": 0,
-   "event_recall": 0.8780487804878049,
-   "value_accuracy": 0.8475609756097561,
-   "strict_explicit_value_accuracy": 0.6524390243902439,
-   "status_accuracy": 0.8597560975609756,
+   "event_recall": 1.0,
+   "value_accuracy": 1.0,
+   "strict_explicit_value_accuracy": 0.7195121951219512,
+   "status_accuracy": 1.0,
    "completeness": {
-    "A": 33,
+    "A": 41,
     "B": 0,
-    "C": 8,
+    "C": 0,
     "D": 0,
     "evaluated": 41,
-    "passed": 33,
-    "accuracy": 0.8048780487804879,
-    "value_and_status_passed": 33,
+    "passed": 41,
+    "accuracy": 1.0,
+    "value_and_status_passed": 41,
     "complete_with_status_issues": 0,
-    "event_missing": 5,
-    "event_found_fields_incomplete": 3,
+    "event_missing": 0,
+    "event_found_fields_incomplete": 0,
     "metric_version": "required-completeness-v1"
    }
   }
@@ -11682,40 +11682,40 @@
    "reference_id": "CA-legacy-axp-div-2026-10-09",
    "action_type": "REGULAR_CASH_DIVIDEND",
    "engine_action_type": "REGULAR_DIVIDEND",
-   "event_found": false,
-   "prediction_count": 0,
+   "event_found": true,
+   "prediction_count": 1,
    "direct_evidence": false,
-   "derived_field_count": 0,
+   "derived_field_count": 2,
    "fields": {
     "amount_per_share": {
      "gt_value": "0.95",
      "gt_status": "PRESENT",
-     "predicted_value": null,
-     "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "predicted_basis": null,
-     "value_ok": false,
-     "strict_explicit_ok": false,
-     "status_ok": false
+     "predicted_value": "0.95",
+     "predicted_status": "PRESENT",
+     "predicted_basis": "explicit",
+     "value_ok": true,
+     "strict_explicit_ok": true,
+     "status_ok": true
     },
     "currency": {
      "gt_value": "USD",
      "gt_status": "PRESENT",
-     "predicted_value": null,
-     "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "predicted_basis": null,
-     "value_ok": false,
+     "predicted_value": "USD",
+     "predicted_status": "DERIVED",
+     "predicted_basis": "symbol_derived",
+     "value_ok": true,
      "strict_explicit_ok": false,
-     "status_ok": false
+     "status_ok": true
     },
     "ex_date": {
      "gt_value": "2026-10-09",
      "gt_status": "DERIVED",
-     "predicted_value": null,
-     "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "predicted_basis": null,
-     "value_ok": false,
+     "predicted_value": "2026-10-09",
+     "predicted_status": "DERIVED",
+     "predicted_basis": "t_plus_1_derived",
+     "value_ok": true,
      "strict_explicit_ok": false,
-     "status_ok": false
+     "status_ok": true
     },
     "issuer_identity": {
      "gt_value": {
@@ -11724,66 +11724,70 @@
       "cik": "0000004962"
      },
      "gt_status": "PRESENT",
-     "predicted_value": null,
-     "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+     "predicted_value": {
+      "ticker": "AXP",
+      "cik": "0000004962",
+      "name": "AMERICAN EXPRESS CO"
+     },
+     "predicted_status": "PRESENT",
      "predicted_basis": null,
-     "value_ok": false,
-     "strict_explicit_ok": false,
-     "status_ok": false
+     "value_ok": true,
+     "strict_explicit_ok": true,
+     "status_ok": true
     }
    },
-   "value_hits": 0,
+   "value_hits": 4,
    "value_total": 4,
-   "value_accuracy": 0.0,
-   "strict_explicit_value_hits": 0,
-   "strict_explicit_value_accuracy": 0.0,
-   "status_hits": 0,
+   "value_accuracy": 1.0,
+   "strict_explicit_value_hits": 2,
+   "strict_explicit_value_accuracy": 0.5,
+   "status_hits": 4,
    "status_total": 4,
-   "status_accuracy": 0.0,
+   "status_accuracy": 1.0,
    "fabricated_fields": 0,
    "engine_scorable": true,
    "schema_issues": [],
    "same_day_subset": false,
-   "completeness_group": "C"
+   "completeness_group": "A"
   },
   {
    "reference_id": "CA-legacy-bac-div-2026-12-04",
    "action_type": "REGULAR_CASH_DIVIDEND",
    "engine_action_type": "REGULAR_DIVIDEND",
-   "event_found": false,
-   "prediction_count": 1,
+   "event_found": true,
+   "prediction_count": 2,
    "direct_evidence": false,
-   "derived_field_count": 0,
+   "derived_field_count": 2,
    "fields": {
     "amount_per_share": {
      "gt_value": "0.32",
      "gt_status": "PRESENT",
-     "predicted_value": null,
-     "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "predicted_basis": null,
-     "value_ok": false,
-     "strict_explicit_ok": false,
-     "status_ok": false
+     "predicted_value": "0.32",
+     "predicted_status": "PRESENT",
+     "predicted_basis": "explicit",
+     "value_ok": true,
+     "strict_explicit_ok": true,
+     "status_ok": true
     },
     "currency": {
      "gt_value": "USD",
      "gt_status": "PRESENT",
-     "predicted_value": null,
-     "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "predicted_basis": null,
-     "value_ok": false,
+     "predicted_value": "USD",
+     "predicted_status": "DERIVED",
+     "predicted_basis": "symbol_derived",
+     "value_ok": true,
      "strict_explicit_ok": false,
-     "status_ok": false
+     "status_ok": true
     },
     "ex_date": {
      "gt_value": "2026-12-04",
      "gt_status": "DERIVED",
-     "predicted_value": null,
-     "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "predicted_basis": null,
-     "value_ok": false,
+     "predicted_value": "2026-12-04",
+     "predicted_status": "DERIVED",
+     "predicted_basis": "t_plus_1_derived",
+     "value_ok": true,
      "strict_explicit_ok": false,
-     "status_ok": false
+     "status_ok": true
     },
     "issuer_identity": {
      "gt_value": {
@@ -11792,27 +11796,31 @@
       "cik": "0000070858"
      },
      "gt_status": "PRESENT",
-     "predicted_value": null,
-     "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+     "predicted_value": {
+      "ticker": "BAC",
+      "cik": "0000070858",
+      "name": "BANK OF AMERICA CORP /DE/"
+     },
+     "predicted_status": "PRESENT",
      "predicted_basis": null,
-     "value_ok": false,
-     "strict_explicit_ok": false,
-     "status_ok": false
+     "value_ok": true,
+     "strict_explicit_ok": true,
+     "status_ok": true
     }
    },
-   "value_hits": 0,
+   "value_hits": 4,
    "value_total": 4,
-   "value_accuracy": 0.0,
-   "strict_explicit_value_hits": 0,
-   "strict_explicit_value_accuracy": 0.0,
-   "status_hits": 0,
+   "value_accuracy": 1.0,
+   "strict_explicit_value_hits": 2,
+   "strict_explicit_value_accuracy": 0.5,
+   "status_hits": 4,
    "status_total": 4,
-   "status_accuracy": 0.0,
+   "status_accuracy": 1.0,
    "fabricated_fields": 0,
    "engine_scorable": true,
    "schema_issues": [],
    "same_day_subset": false,
-   "completeness_group": "C"
+   "completeness_group": "A"
   },
   {
    "reference_id": "CA-legacy-bkr-div-2026-11-10",
@@ -11963,7 +11971,7 @@
    "action_type": "REGULAR_CASH_DIVIDEND",
    "engine_action_type": "REGULAR_DIVIDEND",
    "event_found": true,
-   "prediction_count": 3,
+   "prediction_count": 4,
    "direct_evidence": false,
    "derived_field_count": 1,
    "fields": {
@@ -12035,14 +12043,14 @@
    "action_type": "REGULAR_CASH_DIVIDEND",
    "engine_action_type": "REGULAR_DIVIDEND",
    "event_found": true,
-   "prediction_count": 3,
+   "prediction_count": 4,
    "direct_evidence": false,
    "derived_field_count": 1,
    "fields": {
     "amount_per_share": {
      "gt_value": "1.00",
      "gt_status": "PRESENT",
-     "predicted_value": "1",
+     "predicted_value": "1.00",
      "predicted_status": "PRESENT",
      "predicted_basis": null,
      "value_ok": true,
@@ -12062,10 +12070,10 @@
     "ex_date": {
      "gt_value": "2027-06-11",
      "gt_status": "DERIVED",
-     "predicted_value": "2026-12-16",
+     "predicted_value": "2027-06-11",
      "predicted_status": "DERIVED",
      "predicted_basis": "t_plus_1_derived",
-     "value_ok": false,
+     "value_ok": true,
      "strict_explicit_ok": false,
      "status_ok": true
     },
@@ -12088,9 +12096,9 @@
      "status_ok": true
     }
    },
-   "value_hits": 3,
+   "value_hits": 4,
    "value_total": 4,
-   "value_accuracy": 0.75,
+   "value_accuracy": 1.0,
    "strict_explicit_value_hits": 3,
    "strict_explicit_value_accuracy": 0.75,
    "status_hits": 4,
@@ -12100,46 +12108,46 @@
    "engine_scorable": true,
    "schema_issues": [],
    "same_day_subset": false,
-   "completeness_group": "C"
+   "completeness_group": "A"
   },
   {
    "reference_id": "CA-legacy-dov-div-2026-11-30",
    "action_type": "REGULAR_CASH_DIVIDEND",
    "engine_action_type": "REGULAR_DIVIDEND",
-   "event_found": false,
-   "prediction_count": 0,
+   "event_found": true,
+   "prediction_count": 1,
    "direct_evidence": false,
-   "derived_field_count": 0,
+   "derived_field_count": 2,
    "fields": {
     "amount_per_share": {
      "gt_value": "0.525",
      "gt_status": "PRESENT",
-     "predicted_value": null,
-     "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "predicted_basis": null,
-     "value_ok": false,
-     "strict_explicit_ok": false,
-     "status_ok": false
+     "predicted_value": "0.525",
+     "predicted_status": "PRESENT",
+     "predicted_basis": "explicit",
+     "value_ok": true,
+     "strict_explicit_ok": true,
+     "status_ok": true
     },
     "currency": {
      "gt_value": "USD",
      "gt_status": "PRESENT",
-     "predicted_value": null,
-     "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "predicted_basis": null,
-     "value_ok": false,
+     "predicted_value": "USD",
+     "predicted_status": "DERIVED",
+     "predicted_basis": "symbol_derived",
+     "value_ok": true,
      "strict_explicit_ok": false,
-     "status_ok": false
+     "status_ok": true
     },
     "ex_date": {
      "gt_value": "2026-11-30",
      "gt_status": "DERIVED",
-     "predicted_value": null,
-     "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "predicted_basis": null,
-     "value_ok": false,
+     "predicted_value": "2026-11-30",
+     "predicted_status": "DERIVED",
+     "predicted_basis": "t_plus_1_derived",
+     "value_ok": true,
      "strict_explicit_ok": false,
-     "status_ok": false
+     "status_ok": true
     },
     "issuer_identity": {
      "gt_value": {
@@ -12148,27 +12156,31 @@
       "cik": "0000029905"
      },
      "gt_status": "PRESENT",
-     "predicted_value": null,
-     "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+     "predicted_value": {
+      "ticker": "DOV",
+      "cik": "0000029905",
+      "name": "DOVER Corp"
+     },
+     "predicted_status": "PRESENT",
      "predicted_basis": null,
-     "value_ok": false,
-     "strict_explicit_ok": false,
-     "status_ok": false
+     "value_ok": true,
+     "strict_explicit_ok": true,
+     "status_ok": true
     }
    },
-   "value_hits": 0,
+   "value_hits": 4,
    "value_total": 4,
-   "value_accuracy": 0.0,
-   "strict_explicit_value_hits": 0,
-   "strict_explicit_value_accuracy": 0.0,
-   "status_hits": 0,
+   "value_accuracy": 1.0,
+   "strict_explicit_value_hits": 2,
+   "strict_explicit_value_accuracy": 0.5,
+   "status_hits": 4,
    "status_total": 4,
-   "status_accuracy": 0.0,
+   "status_accuracy": 1.0,
    "fabricated_fields": 0,
    "engine_scorable": true,
    "schema_issues": [],
    "same_day_subset": false,
-   "completeness_group": "C"
+   "completeness_group": "A"
   },
   {
    "reference_id": "CA-legacy-ecl-div-2026-09-15",
@@ -12392,38 +12404,38 @@
    "engine_action_type": "REGULAR_DIVIDEND",
    "event_found": true,
    "prediction_count": 3,
-   "direct_evidence": true,
-   "derived_field_count": 0,
+   "direct_evidence": false,
+   "derived_field_count": 2,
    "fields": {
     "amount_per_share": {
      "gt_value": "0.125",
      "gt_status": "PRESENT",
-     "predicted_value": null,
-     "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "predicted_basis": null,
-     "value_ok": false,
-     "strict_explicit_ok": false,
-     "status_ok": false
+     "predicted_value": "0.125",
+     "predicted_status": "PRESENT",
+     "predicted_basis": "explicit",
+     "value_ok": true,
+     "strict_explicit_ok": true,
+     "status_ok": true
     },
     "currency": {
      "gt_value": "USD",
      "gt_status": "PRESENT",
-     "predicted_value": null,
-     "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "predicted_basis": null,
-     "value_ok": false,
+     "predicted_value": "USD",
+     "predicted_status": "DERIVED",
+     "predicted_basis": "symbol_derived",
+     "value_ok": true,
      "strict_explicit_ok": false,
-     "status_ok": false
+     "status_ok": true
     },
     "ex_date": {
      "gt_value": "2024-08-07",
      "gt_status": "DERIVED",
-     "predicted_value": null,
-     "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "predicted_basis": null,
-     "value_ok": false,
+     "predicted_value": "2024-08-07",
+     "predicted_status": "DERIVED",
+     "predicted_basis": "t_plus_1_derived",
+     "value_ok": true,
      "strict_explicit_ok": false,
-     "status_ok": false
+     "status_ok": true
     },
     "issuer_identity": {
      "gt_value": {
@@ -12444,19 +12456,19 @@
      "status_ok": true
     }
    },
-   "value_hits": 1,
+   "value_hits": 4,
    "value_total": 4,
-   "value_accuracy": 0.25,
-   "strict_explicit_value_hits": 1,
-   "strict_explicit_value_accuracy": 0.25,
-   "status_hits": 1,
+   "value_accuracy": 1.0,
+   "strict_explicit_value_hits": 2,
+   "strict_explicit_value_accuracy": 0.5,
+   "status_hits": 4,
    "status_total": 4,
-   "status_accuracy": 0.25,
+   "status_accuracy": 1.0,
    "fabricated_fields": 0,
    "engine_scorable": true,
    "schema_issues": [],
    "same_day_subset": false,
-   "completeness_group": "C"
+   "completeness_group": "A"
   },
   {
    "reference_id": "CA-legacy-jnj-div-2026-11-24",
@@ -12750,40 +12762,40 @@
    "reference_id": "CA-legacy-mar-div-2026-11-19",
    "action_type": "REGULAR_CASH_DIVIDEND",
    "engine_action_type": "REGULAR_DIVIDEND",
-   "event_found": false,
-   "prediction_count": 0,
+   "event_found": true,
+   "prediction_count": 1,
    "direct_evidence": false,
-   "derived_field_count": 0,
+   "derived_field_count": 2,
    "fields": {
     "amount_per_share": {
      "gt_value": "0.73",
      "gt_status": "PRESENT",
-     "predicted_value": null,
-     "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "predicted_basis": null,
-     "value_ok": false,
-     "strict_explicit_ok": false,
-     "status_ok": false
+     "predicted_value": "0.73",
+     "predicted_status": "PRESENT",
+     "predicted_basis": "explicit",
+     "value_ok": true,
+     "strict_explicit_ok": true,
+     "status_ok": true
     },
     "currency": {
      "gt_value": "USD",
      "gt_status": "PRESENT",
-     "predicted_value": null,
-     "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "predicted_basis": null,
-     "value_ok": false,
+     "predicted_value": "USD",
+     "predicted_status": "DERIVED",
+     "predicted_basis": "symbol_derived",
+     "value_ok": true,
      "strict_explicit_ok": false,
-     "status_ok": false
+     "status_ok": true
     },
     "ex_date": {
      "gt_value": "2026-11-19",
      "gt_status": "DERIVED",
-     "predicted_value": null,
-     "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "predicted_basis": null,
-     "value_ok": false,
+     "predicted_value": "2026-11-19",
+     "predicted_status": "DERIVED",
+     "predicted_basis": "t_plus_1_derived",
+     "value_ok": true,
      "strict_explicit_ok": false,
-     "status_ok": false
+     "status_ok": true
     },
     "issuer_identity": {
      "gt_value": {
@@ -12792,66 +12804,70 @@
       "cik": "0001048286"
      },
      "gt_status": "PRESENT",
-     "predicted_value": null,
-     "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+     "predicted_value": {
+      "ticker": "MAR",
+      "cik": "0001048286",
+      "name": "MARRIOTT INTERNATIONAL INC /MD/"
+     },
+     "predicted_status": "PRESENT",
      "predicted_basis": null,
-     "value_ok": false,
-     "strict_explicit_ok": false,
-     "status_ok": false
+     "value_ok": true,
+     "strict_explicit_ok": true,
+     "status_ok": true
     }
    },
-   "value_hits": 0,
+   "value_hits": 4,
    "value_total": 4,
-   "value_accuracy": 0.0,
-   "strict_explicit_value_hits": 0,
-   "strict_explicit_value_accuracy": 0.0,
-   "status_hits": 0,
+   "value_accuracy": 1.0,
+   "strict_explicit_value_hits": 2,
+   "strict_explicit_value_accuracy": 0.5,
+   "status_hits": 4,
    "status_total": 4,
-   "status_accuracy": 0.0,
+   "status_accuracy": 1.0,
    "fabricated_fields": 0,
    "engine_scorable": true,
    "schema_issues": [],
    "same_day_subset": false,
-   "completeness_group": "C"
+   "completeness_group": "A"
   },
   {
    "reference_id": "CA-legacy-mcd-div-2026-12-01",
    "action_type": "REGULAR_CASH_DIVIDEND",
    "engine_action_type": "REGULAR_DIVIDEND",
-   "event_found": false,
-   "prediction_count": 0,
+   "event_found": true,
+   "prediction_count": 1,
    "direct_evidence": false,
-   "derived_field_count": 0,
+   "derived_field_count": 2,
    "fields": {
     "amount_per_share": {
      "gt_value": "1.93",
      "gt_status": "PRESENT",
-     "predicted_value": null,
-     "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "predicted_basis": null,
-     "value_ok": false,
-     "strict_explicit_ok": false,
-     "status_ok": false
+     "predicted_value": "1.93",
+     "predicted_status": "PRESENT",
+     "predicted_basis": "explicit",
+     "value_ok": true,
+     "strict_explicit_ok": true,
+     "status_ok": true
     },
     "currency": {
      "gt_value": "USD",
      "gt_status": "PRESENT",
-     "predicted_value": null,
-     "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "predicted_basis": null,
-     "value_ok": false,
+     "predicted_value": "USD",
+     "predicted_status": "DERIVED",
+     "predicted_basis": "symbol_derived",
+     "value_ok": true,
      "strict_explicit_ok": false,
-     "status_ok": false
+     "status_ok": true
     },
     "ex_date": {
      "gt_value": "2026-12-01",
      "gt_status": "DERIVED",
-     "predicted_value": null,
-     "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "predicted_basis": null,
-     "value_ok": false,
+     "predicted_value": "2026-12-01",
+     "predicted_status": "DERIVED",
+     "predicted_basis": "t_plus_1_derived",
+     "value_ok": true,
      "strict_explicit_ok": false,
-     "status_ok": false
+     "status_ok": true
     },
     "issuer_identity": {
      "gt_value": {
@@ -12860,27 +12876,31 @@
       "cik": "0000063908"
      },
      "gt_status": "PRESENT",
-     "predicted_value": null,
-     "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+     "predicted_value": {
+      "ticker": "MCD",
+      "cik": "0000063908",
+      "name": "MCDONALDS CORP"
+     },
+     "predicted_status": "PRESENT",
      "predicted_basis": null,
-     "value_ok": false,
-     "strict_explicit_ok": false,
-     "status_ok": false
+     "value_ok": true,
+     "strict_explicit_ok": true,
+     "status_ok": true
     }
    },
-   "value_hits": 0,
+   "value_hits": 4,
    "value_total": 4,
-   "value_accuracy": 0.0,
-   "strict_explicit_value_hits": 0,
-   "strict_explicit_value_accuracy": 0.0,
-   "status_hits": 0,
+   "value_accuracy": 1.0,
+   "strict_explicit_value_hits": 2,
+   "strict_explicit_value_accuracy": 0.5,
+   "status_hits": 4,
    "status_total": 4,
-   "status_accuracy": 0.0,
+   "status_accuracy": 1.0,
    "fabricated_fields": 0,
    "engine_scorable": true,
    "schema_issues": [],
    "same_day_subset": false,
-   "completeness_group": "C"
+   "completeness_group": "A"
   },
   {
    "reference_id": "CA-legacy-meta-div-2026-09-21",
@@ -13274,10 +13294,10 @@
     "ex_date": {
      "gt_value": "2026-11-27",
      "gt_status": "DERIVED",
-     "predicted_value": "2026-06-05",
+     "predicted_value": "2026-11-27",
      "predicted_status": "DERIVED",
      "predicted_basis": "t_plus_1_derived",
-     "value_ok": false,
+     "value_ok": true,
      "strict_explicit_ok": false,
      "status_ok": true
     },
@@ -13300,9 +13320,9 @@
      "status_ok": true
     }
    },
-   "value_hits": 3,
+   "value_hits": 4,
    "value_total": 4,
-   "value_accuracy": 0.75,
+   "value_accuracy": 1.0,
    "strict_explicit_value_hits": 3,
    "strict_explicit_value_accuracy": 0.75,
    "status_hits": 4,
@@ -13312,7 +13332,7 @@
    "engine_scorable": true,
    "schema_issues": [],
    "same_day_subset": false,
-   "completeness_group": "C"
+   "completeness_group": "A"
   },
   {
    "reference_id": "CA-legacy-nvda-div-finai-2026-11-17",

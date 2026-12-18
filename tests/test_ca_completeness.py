@@ -61,23 +61,27 @@ class CompletenessTest(unittest.TestCase):
         # 2026-12-18 deterministic baseline (no new model calls):
         # M&A evidence repair + ratio/approx equivalence (5 rows), Rights Issue
         # source re-extraction (10 rows), conservative non-Rights source
-        # re-extraction (9 rows), and stock-split ex_date/ratio re-extraction
-        # (12 rows, 11 C->A/B) moved 35 C rows to A/B.
-        self.assertEqual([score[k] for k in ("A", "B", "C", "D")], [90, 66, 24, 20])
-        self.assertEqual((score["passed"], score["evaluated"]), (156, 180))
-        self.assertAlmostEqual(score["accuracy"], 156 / 180)
-        self.assertEqual(score["value_and_status_passed"], 148)
+        # re-extraction (9 rows), stock-split ex_date/ratio re-extraction
+        # (12 rows, 11 C->A/B), and regular-cash recovery (5 missed events +
+        # INTC/NEE + DIS second installment, 8 rows) moved 43 C rows to A/B.
+        self.assertEqual([score[k] for k in ("A", "B", "C", "D")], [98, 66, 16, 20])
+        self.assertEqual((score["passed"], score["evaluated"]), (164, 180))
+        self.assertAlmostEqual(score["accuracy"], 164 / 180)
+        self.assertEqual(score["value_and_status_passed"], 156)
         self.assertEqual(score["complete_with_status_issues"], 8)
-        self.assertEqual((score["event_missing"], score["event_found_fields_incomplete"]), (7, 17))
+        self.assertEqual((score["event_missing"], score["event_found_fields_incomplete"]), (2, 14))
         for key in ("A", "B", "C", "D", "passed", "evaluated"):
             self.assertEqual(sum(b["completeness"][key] for b in result["by_action_type"].values()), score[key])
-        self.assertEqual((result["overall"]["value_hits"], result["overall"]["fabricated_fields"]), (578, 5))
-        self.assertEqual(result["overall"]["status_hits"], 766)
-        self.assertEqual(result["overall"]["strict_explicit_value_hits"], 543)
+        self.assertEqual((result["overall"]["value_hits"], result["overall"]["fabricated_fields"]), (603, 5))
+        self.assertEqual(result["overall"]["status_hits"], 789)
+        self.assertEqual(result["overall"]["strict_explicit_value_hits"], 554)
+        self.assertEqual(result["overall"]["event_found"], 198)
         rights = result["by_action_type"]["RIGHTS_ISSUE"]["completeness"]
         self.assertEqual([rights[k] for k in ("A", "B", "C", "D")], [1, 9, 1, 0])
         split = result["by_action_type"]["STOCK_SPLIT_REVERSE"]["completeness"]
         self.assertEqual([split[k] for k in ("A", "B", "C", "D")], [19, 0, 1, 0])
+        cash = result["by_action_type"]["REGULAR_CASH_DIVIDEND"]["completeness"]
+        self.assertEqual([cash[k] for k in ("A", "B", "C", "D")], [41, 0, 0, 0])
         self.assertEqual(result["by_action_type"]["BUYBACK_OR_TENDER"]["completeness"]["accuracy"], 1.0)
 
     def test_snapshot_publish_keeps_missing_task_in_denominator_and_refreshes_summary(self):
@@ -95,10 +99,10 @@ class CompletenessTest(unittest.TestCase):
             manifest = publish_snapshot(run_dir, dest, root / "data/ca-engine-groundtruth-v2.2-sameday.json")
             score = manifest["overall"]["completeness"]
             self.assertEqual((score["evaluated"], score["D"]), (180, 20))
-            self.assertEqual((score["passed"], score["event_missing"]), (155, 8))
+            self.assertEqual((score["passed"], score["event_missing"]), (163, 3))
             text = (dest / "summary.md").read_text(encoding="utf-8")
             self.assertEqual(text.count("## Required 字段完整性（主评分）"), 1)
-            self.assertIn("155/180", text)
+            self.assertIn("163/180", text)
 
 
 if __name__ == "__main__":

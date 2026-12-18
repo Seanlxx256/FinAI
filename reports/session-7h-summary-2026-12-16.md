@@ -53,6 +53,16 @@
 
 
 
+## R41 Regular Cash 证据恢复：86.7% → 91.1%，Event Recall 99.0%（2026-12-18）
+- 本轮攻 **Regular Cash（剩余 8 条 C）**：新增 `data/ca11-regular-cash-evidence-2026-12-18.json`（逐条来源 URL、原文摘录、provenance、sha256）与 `d2d/ca_regular_cash_reextract.py` + `tools/recover_ca11_regular_cash.py`（无模型调用；抽取器不读 GT 值）：
+  - 5 条漏召回（AXP/BAC/DOV/MAR/MCD）：发行人公告 / 10-Q 原文重建 prediction（amount、record/payment、USD；`ex_date = record_date` 标 `t_plus_1_derived`）；其中 AXP/MAR 通过 web_search+web_fetch 官方发布镜像，BAC 用 SEC 10-Q，DOV/MCD 用索引的官方 release（WAF 阻止直取）。
+  - INTC：8-K Exhibit 99.1 `q224_earningsrelease.htm` → $0.125、record 2024-08-07、payment 2024-09-01。
+  - NEE：2026-10-22 IR release → 修正 stale 6 月日期为 record 2026-11-27 / payment 2026-12-15。
+  - DIS 同公告双 reference：按 “two installments of $1.00 … (record date June 11, 2027)” 新增第二个 installment prediction（2027-06-11 / 2027-07-13）；第一个仍为 2026-12-16。
+- 结果：**8 条 C→A/B**，Regular Cash **41/41 = 100%**（164/164 value、164/164 status）；Event Recall **198/200 = 99.0%**；**A/B/C/D 98/66/16/20，164/180 = 91.1%**；Value **603/633 = 95.3%**，Strict **554/633 = 87.5%**，Status **789/816 = 96.7%**，Fab 5，derived 49，direct 156；CA11 verified **179**、indicative 19、blocked 2；All Suites **284/324**；avg confidence 4.54。
+- 余下 C16：M&A 8、Special 3、Stock/Bonus 2、Spin 1（SITC 05 miss）、Rights 1（rights-05）、Split 1（MFON 源/GT 差异）。
+- 验证：`tests/test_ca_regular_cash_reextract.py` 5 tests；**927 tests OK（skipped=1）**；final regression 31/31；快照/records（8 行变）/webapp/报告/ops/导出/预览同步。
+
 ## R40 Stock Split 源文档重抽取：80.6% → 86.7%（2026-12-18）
 - 继续推进最大剩余缺口 **Stock Split（原 8/20，C=12）**；新增 `d2d/ca_split_reextract.py` + `tools/reextract_ca11_splits.py`（仅 C 组，no model calls）：
   - ex_date 按披露优先级：split effective date（reverse 多数）→ FINRA Daily List 次一工作日（LMED）→ stock-dividend Effective Time record date（YOSH）→ trading date（COKE/CSPI）；

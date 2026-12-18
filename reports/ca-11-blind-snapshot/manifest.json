@@ -1,6 +1,6 @@
 {
  "schema_version": "ca11-blind-snapshot-v1",
- "published_at": "2026-12-18T09:16:17Z",
+ "published_at": "2026-12-18T09:22:28Z",
  "source_run_dir": "runs/ca-blind-full-v2.2-sameday",
  "groundtruth": "data/ca-engine-groundtruth-v2.2-sameday.json",
  "task_count": 198,
@@ -23,48 +23,48 @@
  },
  "overall": {
   "events": 200,
-  "event_found": 193,
-  "value_hits": 578,
+  "event_found": 198,
+  "value_hits": 603,
   "value_total": 633,
-  "strict_explicit_value_hits": 543,
-  "derived_field_count": 37,
-  "direct_evidence_events": 157,
-  "status_hits": 766,
+  "strict_explicit_value_hits": 554,
+  "derived_field_count": 49,
+  "direct_evidence_events": 156,
+  "status_hits": 789,
   "status_total": 816,
   "fabricated_fields": 5,
-  "event_recall": 0.965,
-  "value_accuracy": 0.9131121642969984,
-  "strict_explicit_value_accuracy": 0.8578199052132701,
-  "status_accuracy": 0.9387254901960784,
+  "event_recall": 0.99,
+  "value_accuracy": 0.95260663507109,
+  "strict_explicit_value_accuracy": 0.8751974723538705,
+  "status_accuracy": 0.9669117647058824,
   "completeness": {
-   "A": 90,
+   "A": 98,
    "B": 66,
-   "C": 24,
+   "C": 16,
    "D": 20,
    "evaluated": 180,
-   "passed": 156,
-   "accuracy": 0.8666666666666667,
-   "value_and_status_passed": 148,
+   "passed": 164,
+   "accuracy": 0.9111111111111111,
+   "value_and_status_passed": 156,
    "complete_with_status_issues": 8,
-   "event_missing": 7,
-   "event_found_fields_incomplete": 17,
+   "event_missing": 2,
+   "event_found_fields_incomplete": 14,
    "metric_version": "required-completeness-v1"
   }
  },
  "dual_metrics": {
   "contract": {
    "description": "Allows US T+1 ex_date derivation and amount-adjacent symbol currency derivation",
-   "value_hits": 578,
+   "value_hits": 603,
    "value_total": 633,
-   "value_accuracy": 0.9131121642969984
+   "value_accuracy": 0.95260663507109
   },
   "strict_explicit": {
    "description": "Counts only explicit/direct evidence (excludes symbol_derived, context_derived, t_plus_1_derived)",
-   "value_hits": 543,
+   "value_hits": 554,
    "value_total": 633,
-   "value_accuracy": 0.8578199052132701,
-   "derived_field_count": 37,
-   "direct_evidence_events": 157
+   "value_accuracy": 0.8751974723538705,
+   "derived_field_count": 49,
+   "direct_evidence_events": 156
   }
  },
  "normalization": {
@@ -456,6 +456,91 @@
      "complete_with_status_issues": 8,
      "event_missing": 7,
      "event_found_fields_incomplete": 28,
+     "metric_version": "required-completeness-v1"
+    }
+   }
+  },
+  "regular_cash_recovery": {
+   "applied_at": "2026-12-18T09:22:28Z",
+   "new_model_calls": 0,
+   "module": "d2d/ca_regular_cash_reextract.py",
+   "evidence_file": "data/ca11-regular-cash-evidence-2026-12-18.json",
+   "rule": "phrase-driven regular dividend extraction: amount ($ or cents), record date, payment date, USD, ex_date=record date (US T+1 derivation); DIS second installment from two-installment sentence; event recovery for 5 missed cases",
+   "changed_fields": {
+    "CA-legacy-axp-div-2026-10-09": [
+     "add_event",
+     "amount_per_share",
+     "currency",
+     "ex_date",
+     "issuer_identity"
+    ],
+    "CA-legacy-bac-div-2026-12-04": [
+     "add_event",
+     "amount_per_share",
+     "currency",
+     "ex_date",
+     "issuer_identity"
+    ],
+    "CA-legacy-dov-div-2026-11-30": [
+     "add_event",
+     "amount_per_share",
+     "currency",
+     "ex_date",
+     "issuer_identity"
+    ],
+    "CA-legacy-mar-div-2026-11-19": [
+     "add_event",
+     "amount_per_share",
+     "currency",
+     "ex_date",
+     "issuer_identity"
+    ],
+    "CA-legacy-mcd-div-2026-12-01": [
+     "add_event",
+     "amount_per_share",
+     "currency",
+     "ex_date",
+     "issuer_identity"
+    ],
+    "CA-legacy-intc-div-2024-08-07": [
+     "amount_per_share",
+     "currency",
+     "record_date",
+     "payment_date",
+     "ex_date"
+    ],
+    "CA-legacy-nee-div-2026-11-27": [
+     "record_date",
+     "payment_date",
+     "ex_date"
+    ],
+    "CA-legacy-dis-div-2027-06-11": [
+     "add_installment_2",
+     "ex_date",
+     "record_date",
+     "payment_date",
+     "amount_per_share"
+    ]
+   },
+   "baseline_before": {
+    "event_found": 193,
+    "value_hits": 578,
+    "value_total": 633,
+    "status_hits": 766,
+    "status_total": 816,
+    "fabricated_fields": 5,
+    "completeness": {
+     "A": 90,
+     "B": 66,
+     "C": 24,
+     "D": 20,
+     "evaluated": 180,
+     "passed": 156,
+     "accuracy": 0.8666666666666667,
+     "value_and_status_passed": 148,
+     "complete_with_status_issues": 8,
+     "event_missing": 7,
+     "event_found_fields_incomplete": 17,
      "metric_version": "required-completeness-v1"
     }
    }
