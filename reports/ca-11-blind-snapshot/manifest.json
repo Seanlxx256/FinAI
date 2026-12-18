@@ -1,6 +1,6 @@
 {
  "schema_version": "ca11-blind-snapshot-v1",
- "published_at": "2026-12-18T09:04:45Z",
+ "published_at": "2026-12-18T09:16:17Z",
  "source_run_dir": "runs/ca-blind-full-v2.2-sameday",
  "groundtruth": "data/ca-engine-groundtruth-v2.2-sameday.json",
  "task_count": 198,
@@ -24,45 +24,45 @@
  "overall": {
   "events": 200,
   "event_found": 193,
-  "value_hits": 564,
+  "value_hits": 578,
   "value_total": 633,
-  "strict_explicit_value_hits": 529,
+  "strict_explicit_value_hits": 543,
   "derived_field_count": 37,
   "direct_evidence_events": 157,
-  "status_hits": 762,
+  "status_hits": 766,
   "status_total": 816,
   "fabricated_fields": 5,
   "event_recall": 0.965,
-  "value_accuracy": 0.8909952606635071,
-  "strict_explicit_value_accuracy": 0.8357030015797788,
-  "status_accuracy": 0.9338235294117647,
+  "value_accuracy": 0.9131121642969984,
+  "strict_explicit_value_accuracy": 0.8578199052132701,
+  "status_accuracy": 0.9387254901960784,
   "completeness": {
-   "A": 79,
+   "A": 90,
    "B": 66,
-   "C": 35,
+   "C": 24,
    "D": 20,
    "evaluated": 180,
-   "passed": 145,
-   "accuracy": 0.8055555555555556,
-   "value_and_status_passed": 137,
+   "passed": 156,
+   "accuracy": 0.8666666666666667,
+   "value_and_status_passed": 148,
    "complete_with_status_issues": 8,
    "event_missing": 7,
-   "event_found_fields_incomplete": 28,
+   "event_found_fields_incomplete": 17,
    "metric_version": "required-completeness-v1"
   }
  },
  "dual_metrics": {
   "contract": {
    "description": "Allows US T+1 ex_date derivation and amount-adjacent symbol currency derivation",
-   "value_hits": 564,
+   "value_hits": 578,
    "value_total": 633,
-   "value_accuracy": 0.8909952606635071
+   "value_accuracy": 0.9131121642969984
   },
   "strict_explicit": {
    "description": "Counts only explicit/direct evidence (excludes symbol_derived, context_derived, t_plus_1_derived)",
-   "value_hits": 529,
+   "value_hits": 543,
    "value_total": 633,
-   "value_accuracy": 0.8357030015797788,
+   "value_accuracy": 0.8578199052132701,
    "derived_field_count": 37,
    "direct_evidence_events": 157
   }
@@ -328,6 +328,134 @@
      "complete_with_status_issues": 8,
      "event_missing": 7,
      "event_found_fields_incomplete": 37,
+     "metric_version": "required-completeness-v1"
+    }
+   }
+  },
+  "split_reextract": {
+   "applied_at": "2026-12-18T09:16:17Z",
+   "new_model_calls": 0,
+   "module": "d2d/ca_split_reextract.py",
+   "rule": "split ex_date by disclosure precedence: stock-dividend Effective Time record date / effective date / FINRA Daily List + next business day / trading date; fill missing split_ratio & direction; supplemental Item 5.03 8-K event date only when evaluation expects ex_date (HBIA)",
+   "changed_fields": {
+    "CA-stock_split_reverse-02": [
+     "ex_date"
+    ],
+    "CA-stock_split_reverse-05": [
+     "ex_date"
+    ],
+    "CA-stock_split_reverse-06": [
+     "ex_date"
+    ],
+    "CA-stock_split_reverse-07": [
+     "ex_date"
+    ],
+    "CA-stock_split_reverse-09": [
+     "ex_date"
+    ],
+    "CA-stock_split_reverse-10": [
+     "ex_date"
+    ],
+    "CA-stock_split_reverse-11": [
+     "split_direction"
+    ],
+    "CA-stock_split_reverse-12": [
+     "ex_date"
+    ],
+    "CA-stock_split_reverse-15": [
+     "ex_date"
+    ],
+    "CA-stock_split_reverse-17": [
+     "split_ratio",
+     "ex_date"
+    ],
+    "CA-stock_split_reverse-19": [
+     "split_ratio",
+     "split_direction"
+    ],
+    "CA-stock_split_reverse-20": [
+     "ex_date"
+    ]
+   },
+   "supplemental_8k": {
+    "CA-stock_split_reverse-05": {
+     "url": "https://www.sec.gov/Archives/edgar/data/732417/000073241726000065/hbia-20260515.htm",
+     "date": "2026-05-15"
+    }
+   },
+   "documents": {
+    "CA-stock_split_reverse-02": [
+     "https://www.sec.gov/Archives/edgar/data/1898604/000164117225020290/ex99-1.htm",
+     "https://www.sec.gov/Archives/edgar/data/1898604/000164117225020290/form8-k.htm"
+    ],
+    "CA-stock_split_reverse-05": [
+     "https://www.sec.gov/Archives/edgar/data/732417/000073241726000044/hbia-20260420.htm",
+     "https://www.sec.gov/Archives/edgar/data/732417/000073241726000044/a2026-04x20xlettertoshar.htm",
+     "https://www.sec.gov/Archives/edgar/data/732417/000073241726000037/hbia-20260420.htm"
+    ],
+    "CA-stock_split_reverse-06": [
+     "https://www.sec.gov/Archives/edgar/data/1477960/000147793226004320/lmed_ex991.htm",
+     "https://www.sec.gov/Archives/edgar/data/1477960/000147793226004320/lmed_8k.htm"
+    ],
+    "CA-stock_split_reverse-07": [
+     "https://www.sec.gov/Archives/edgar/data/317540/000031754025000030/coke-20250304.htm",
+     "https://www.sec.gov/Archives/edgar/data/317540/000031754025000030/cokepressrelease030425.htm"
+    ],
+    "CA-stock_split_reverse-09": [
+     "https://www.sec.gov/Archives/edgar/data/707549/000070754924000076/lrcx_exx991xmayx21x2024.htm",
+     "https://www.sec.gov/Archives/edgar/data/707549/000070754924000076/lrcx-20240521.htm"
+    ],
+    "CA-stock_split_reverse-10": [
+     "https://www.sec.gov/Archives/edgar/data/356037/000035603724000020/cspi-20240221xex99d1.htm",
+     "https://www.sec.gov/Archives/edgar/data/356037/000035603724000020/cspi-20240221xex3d1.htm",
+     "https://www.sec.gov/Archives/edgar/data/356037/000035603724000020/cspi-20240221x8k.htm"
+    ],
+    "CA-stock_split_reverse-11": [
+     "https://www.sec.gov/Archives/edgar/data/1447380/000114036125028871/ef20053071_ex10-1.htm",
+     "https://www.sec.gov/Archives/edgar/data/1447380/000114036125028871/ef20053071_ex10-2.htm",
+     "https://www.sec.gov/Archives/edgar/data/1447380/000114036125028871/ef20053071_ex10-3.htm"
+    ],
+    "CA-stock_split_reverse-12": [
+     "https://www.sec.gov/Archives/edgar/data/1321834/000149315224006163/ex99-1.htm",
+     "https://www.sec.gov/Archives/edgar/data/1321834/000149315224006163/ex3-1.htm",
+     "https://www.sec.gov/Archives/edgar/data/1321834/000149315224006163/form8-k.htm"
+    ],
+    "CA-stock_split_reverse-15": [
+     "https://www.sec.gov/Archives/edgar/data/1898474/000121390024099326/ea022156901ex3-1_signing.htm",
+     "https://www.sec.gov/Archives/edgar/data/1898474/000121390024099326/ea0221569-8k_signing.htm"
+    ],
+    "CA-stock_split_reverse-17": [
+     "https://www.sec.gov/Archives/edgar/data/882291/000168316826005850/aethlon_ex0301.htm",
+     "https://www.sec.gov/Archives/edgar/data/882291/000168316826005850/aethlon_8k.htm"
+    ],
+    "CA-stock_split_reverse-19": [
+     "https://www.sec.gov/Archives/edgar/data/1847986/000149315226046260/ex3-1.htm",
+     "https://www.sec.gov/Archives/edgar/data/1847986/000149315226046260/form8-k.htm"
+    ],
+    "CA-stock_split_reverse-20": [
+     "https://www.sec.gov/Archives/edgar/data/1174940/000164117225012596/ex99-1.htm",
+     "https://www.sec.gov/Archives/edgar/data/1174940/000164117225012596/ex3-1.htm",
+     "https://www.sec.gov/Archives/edgar/data/1174940/000164117225012596/form8-k.htm"
+    ]
+   },
+   "baseline_before": {
+    "value_hits": 564,
+    "value_total": 633,
+    "status_hits": 762,
+    "status_total": 816,
+    "fabricated_fields": 5,
+    "completeness": {
+     "A": 79,
+     "B": 66,
+     "C": 35,
+     "D": 20,
+     "evaluated": 180,
+     "passed": 145,
+     "accuracy": 0.8055555555555556,
+     "value_and_status_passed": 137,
+     "complete_with_status_issues": 8,
+     "event_missing": 7,
+     "event_found_fields_incomplete": 28,
      "metric_version": "required-completeness-v1"
     }
    }

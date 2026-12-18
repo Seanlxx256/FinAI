@@ -2,45 +2,45 @@
  "overall": {
   "events": 200,
   "event_found": 193,
-  "value_hits": 564,
+  "value_hits": 578,
   "value_total": 633,
-  "strict_explicit_value_hits": 529,
+  "strict_explicit_value_hits": 543,
   "derived_field_count": 37,
   "direct_evidence_events": 157,
-  "status_hits": 762,
+  "status_hits": 766,
   "status_total": 816,
   "fabricated_fields": 5,
   "event_recall": 0.965,
-  "value_accuracy": 0.8909952606635071,
-  "strict_explicit_value_accuracy": 0.8357030015797788,
-  "status_accuracy": 0.9338235294117647,
+  "value_accuracy": 0.9131121642969984,
+  "strict_explicit_value_accuracy": 0.8578199052132701,
+  "status_accuracy": 0.9387254901960784,
   "completeness": {
-   "A": 79,
+   "A": 90,
    "B": 66,
-   "C": 35,
+   "C": 24,
    "D": 20,
    "evaluated": 180,
-   "passed": 145,
-   "accuracy": 0.8055555555555556,
-   "value_and_status_passed": 137,
+   "passed": 156,
+   "accuracy": 0.8666666666666667,
+   "value_and_status_passed": 148,
    "complete_with_status_issues": 8,
    "event_missing": 7,
-   "event_found_fields_incomplete": 28,
+   "event_found_fields_incomplete": 17,
    "metric_version": "required-completeness-v1"
   }
  },
  "dual_metrics": {
   "contract": {
    "description": "Allows US T+1 ex_date derivation and amount-adjacent symbol currency derivation",
-   "value_hits": 564,
+   "value_hits": 578,
    "value_total": 633,
-   "value_accuracy": 0.8909952606635071
+   "value_accuracy": 0.9131121642969984
   },
   "strict_explicit": {
    "description": "Counts only explicit/direct evidence (excludes symbol_derived, context_derived, t_plus_1_derived)",
-   "value_hits": 529,
+   "value_hits": 543,
    "value_total": 633,
-   "value_accuracy": 0.8357030015797788,
+   "value_accuracy": 0.8578199052132701,
    "derived_field_count": 37,
    "direct_evidence_events": 157
   }
@@ -49,30 +49,30 @@
   "STOCK_SPLIT_REVERSE": {
    "events": 20,
    "event_found": 20,
-   "value_hits": 64,
+   "value_hits": 78,
    "value_total": 79,
-   "strict_explicit_value_hits": 64,
+   "strict_explicit_value_hits": 78,
    "derived_field_count": 0,
    "direct_evidence_events": 20,
-   "status_hits": 75,
+   "status_hits": 79,
    "status_total": 80,
    "fabricated_fields": 0,
    "event_recall": 1.0,
-   "value_accuracy": 0.810126582278481,
-   "strict_explicit_value_accuracy": 0.810126582278481,
-   "status_accuracy": 0.9375,
+   "value_accuracy": 0.9873417721518988,
+   "strict_explicit_value_accuracy": 0.9873417721518988,
+   "status_accuracy": 0.9875,
    "completeness": {
-    "A": 8,
+    "A": 19,
     "B": 0,
-    "C": 12,
+    "C": 1,
     "D": 0,
     "evaluated": 20,
-    "passed": 8,
-    "accuracy": 0.4,
-    "value_and_status_passed": 8,
+    "passed": 19,
+    "accuracy": 0.95,
+    "value_and_status_passed": 19,
     "complete_with_status_issues": 0,
     "event_missing": 0,
-    "event_found_fields_incomplete": 12,
+    "event_found_fields_incomplete": 1,
     "metric_version": "required-completeness-v1"
    }
   },
@@ -488,11 +488,11 @@
     "ex_date": {
      "gt_value": "2025-07-28",
      "gt_status": "PRESENT",
-     "predicted_value": "2025-07-31",
+     "predicted_value": "2025-07-28",
      "predicted_status": "PRESENT",
      "predicted_basis": "explicit",
-     "value_ok": false,
-     "strict_explicit_ok": false,
+     "value_ok": true,
+     "strict_explicit_ok": true,
      "status_ok": true
     },
     "issuer_identity": {
@@ -514,11 +514,11 @@
      "status_ok": true
     }
    },
-   "value_hits": 3,
+   "value_hits": 4,
    "value_total": 4,
-   "value_accuracy": 0.75,
-   "strict_explicit_value_hits": 3,
-   "strict_explicit_value_accuracy": 0.75,
+   "value_accuracy": 1.0,
+   "strict_explicit_value_hits": 4,
+   "strict_explicit_value_accuracy": 1.0,
    "status_hits": 4,
    "status_total": 4,
    "status_accuracy": 1.0,
@@ -526,7 +526,7 @@
    "engine_scorable": true,
    "schema_issues": [],
    "same_day_subset": false,
-   "completeness_group": "C"
+   "completeness_group": "A"
   },
   {
    "reference_id": "CA-stock_split_reverse-03",
@@ -713,11 +713,11 @@
     "ex_date": {
      "gt_value": "2026-05-15",
      "gt_status": "PRESENT",
-     "predicted_value": "2026-06-01",
+     "predicted_value": "2026-05-15",
      "predicted_status": "PRESENT",
      "predicted_basis": "explicit",
-     "value_ok": false,
-     "strict_explicit_ok": false,
+     "value_ok": true,
+     "strict_explicit_ok": true,
      "status_ok": true
     },
     "issuer_identity": {
@@ -739,11 +739,11 @@
      "status_ok": true
     }
    },
-   "value_hits": 3,
+   "value_hits": 4,
    "value_total": 4,
-   "value_accuracy": 0.75,
-   "strict_explicit_value_hits": 3,
-   "strict_explicit_value_accuracy": 0.75,
+   "value_accuracy": 1.0,
+   "strict_explicit_value_hits": 4,
+   "strict_explicit_value_accuracy": 1.0,
    "status_hits": 4,
    "status_total": 4,
    "status_accuracy": 1.0,
@@ -751,7 +751,7 @@
    "engine_scorable": true,
    "schema_issues": [],
    "same_day_subset": false,
-   "completeness_group": "C"
+   "completeness_group": "A"
   },
   {
    "reference_id": "CA-stock_split_reverse-06",
@@ -788,11 +788,11 @@
     "ex_date": {
      "gt_value": "2026-07-15",
      "gt_status": "PRESENT",
-     "predicted_value": "2026-07-14",
+     "predicted_value": "2026-07-15",
      "predicted_status": "PRESENT",
      "predicted_basis": "explicit",
-     "value_ok": false,
-     "strict_explicit_ok": false,
+     "value_ok": true,
+     "strict_explicit_ok": true,
      "status_ok": true
     },
     "issuer_identity": {
@@ -814,11 +814,11 @@
      "status_ok": true
     }
    },
-   "value_hits": 3,
+   "value_hits": 4,
    "value_total": 4,
-   "value_accuracy": 0.75,
-   "strict_explicit_value_hits": 3,
-   "strict_explicit_value_accuracy": 0.75,
+   "value_accuracy": 1.0,
+   "strict_explicit_value_hits": 4,
+   "strict_explicit_value_accuracy": 1.0,
    "status_hits": 4,
    "status_total": 4,
    "status_accuracy": 1.0,
@@ -826,7 +826,7 @@
    "engine_scorable": true,
    "schema_issues": [],
    "same_day_subset": false,
-   "completeness_group": "C"
+   "completeness_group": "A"
   },
   {
    "reference_id": "CA-stock_split_reverse-07",
@@ -863,11 +863,11 @@
     "ex_date": {
      "gt_value": "2025-05-27",
      "gt_status": "PRESENT",
-     "predicted_value": "2025-05-23",
+     "predicted_value": "2025-05-27",
      "predicted_status": "PRESENT",
      "predicted_basis": "explicit",
-     "value_ok": false,
-     "strict_explicit_ok": false,
+     "value_ok": true,
+     "strict_explicit_ok": true,
      "status_ok": true
     },
     "issuer_identity": {
@@ -889,11 +889,11 @@
      "status_ok": true
     }
    },
-   "value_hits": 3,
+   "value_hits": 4,
    "value_total": 4,
-   "value_accuracy": 0.75,
-   "strict_explicit_value_hits": 3,
-   "strict_explicit_value_accuracy": 0.75,
+   "value_accuracy": 1.0,
+   "strict_explicit_value_hits": 4,
+   "strict_explicit_value_accuracy": 1.0,
    "status_hits": 4,
    "status_total": 4,
    "status_accuracy": 1.0,
@@ -901,7 +901,7 @@
    "engine_scorable": true,
    "schema_issues": [],
    "same_day_subset": false,
-   "completeness_group": "C"
+   "completeness_group": "A"
   },
   {
    "reference_id": "CA-stock_split_reverse-08",
@@ -1013,11 +1013,11 @@
     "ex_date": {
      "gt_value": "2024-10-02",
      "gt_status": "PRESENT",
-     "predicted_value": "2024-10-03",
+     "predicted_value": "2024-10-02",
      "predicted_status": "PRESENT",
      "predicted_basis": "explicit",
-     "value_ok": false,
-     "strict_explicit_ok": false,
+     "value_ok": true,
+     "strict_explicit_ok": true,
      "status_ok": true
     },
     "issuer_identity": {
@@ -1039,11 +1039,11 @@
      "status_ok": true
     }
    },
-   "value_hits": 3,
+   "value_hits": 4,
    "value_total": 4,
-   "value_accuracy": 0.75,
-   "strict_explicit_value_hits": 3,
-   "strict_explicit_value_accuracy": 0.75,
+   "value_accuracy": 1.0,
+   "strict_explicit_value_hits": 4,
+   "strict_explicit_value_accuracy": 1.0,
    "status_hits": 4,
    "status_total": 4,
    "status_accuracy": 1.0,
@@ -1051,7 +1051,7 @@
    "engine_scorable": true,
    "schema_issues": [],
    "same_day_subset": false,
-   "completeness_group": "C"
+   "completeness_group": "A"
   },
   {
    "reference_id": "CA-stock_split_reverse-10",
@@ -1088,11 +1088,11 @@
     "ex_date": {
      "gt_value": "2024-03-21",
      "gt_status": "PRESENT",
-     "predicted_value": "2024-03-06",
+     "predicted_value": "2024-03-21",
      "predicted_status": "PRESENT",
      "predicted_basis": "explicit",
-     "value_ok": false,
-     "strict_explicit_ok": false,
+     "value_ok": true,
+     "strict_explicit_ok": true,
      "status_ok": true
     },
     "issuer_identity": {
@@ -1114,11 +1114,11 @@
      "status_ok": true
     }
    },
-   "value_hits": 3,
+   "value_hits": 4,
    "value_total": 4,
-   "value_accuracy": 0.75,
-   "strict_explicit_value_hits": 3,
-   "strict_explicit_value_accuracy": 0.75,
+   "value_accuracy": 1.0,
+   "strict_explicit_value_hits": 4,
+   "strict_explicit_value_accuracy": 1.0,
    "status_hits": 4,
    "status_total": 4,
    "status_accuracy": 1.0,
@@ -1126,7 +1126,7 @@
    "engine_scorable": true,
    "schema_issues": [],
    "same_day_subset": false,
-   "completeness_group": "C"
+   "completeness_group": "A"
   },
   {
    "reference_id": "CA-stock_split_reverse-11",
@@ -1153,12 +1153,12 @@
     "split_direction": {
      "gt_value": "reverse",
      "gt_status": "PRESENT",
-     "predicted_value": null,
-     "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "predicted_basis": null,
-     "value_ok": false,
-     "strict_explicit_ok": false,
-     "status_ok": false
+     "predicted_value": "reverse",
+     "predicted_status": "PRESENT",
+     "predicted_basis": "explicit",
+     "value_ok": true,
+     "strict_explicit_ok": true,
+     "status_ok": true
     },
     "ex_date": {
      "gt_value": null,
@@ -1189,14 +1189,14 @@
      "status_ok": true
     }
    },
-   "value_hits": 1,
+   "value_hits": 2,
    "value_total": 3,
-   "value_accuracy": 0.3333333333333333,
-   "strict_explicit_value_hits": 1,
-   "strict_explicit_value_accuracy": 0.3333333333333333,
-   "status_hits": 2,
+   "value_accuracy": 0.6666666666666666,
+   "strict_explicit_value_hits": 2,
+   "strict_explicit_value_accuracy": 0.6666666666666666,
+   "status_hits": 3,
    "status_total": 4,
-   "status_accuracy": 0.5,
+   "status_accuracy": 0.75,
    "fabricated_fields": 0,
    "engine_scorable": true,
    "schema_issues": [],
@@ -1238,11 +1238,11 @@
     "ex_date": {
      "gt_value": "2024-02-14",
      "gt_status": "PRESENT",
-     "predicted_value": "2024-02-15",
+     "predicted_value": "2024-02-14",
      "predicted_status": "PRESENT",
      "predicted_basis": "explicit",
-     "value_ok": false,
-     "strict_explicit_ok": false,
+     "value_ok": true,
+     "strict_explicit_ok": true,
      "status_ok": true
     },
     "issuer_identity": {
@@ -1264,11 +1264,11 @@
      "status_ok": true
     }
    },
-   "value_hits": 3,
+   "value_hits": 4,
    "value_total": 4,
-   "value_accuracy": 0.75,
-   "strict_explicit_value_hits": 3,
-   "strict_explicit_value_accuracy": 0.75,
+   "value_accuracy": 1.0,
+   "strict_explicit_value_hits": 4,
+   "strict_explicit_value_accuracy": 1.0,
    "status_hits": 4,
    "status_total": 4,
    "status_accuracy": 1.0,
@@ -1276,7 +1276,7 @@
    "engine_scorable": true,
    "schema_issues": [],
    "same_day_subset": false,
-   "completeness_group": "C"
+   "completeness_group": "A"
   },
   {
    "reference_id": "CA-stock_split_reverse-13",
@@ -1463,11 +1463,11 @@
     "ex_date": {
      "gt_value": "2024-11-16",
      "gt_status": "PRESENT",
-     "predicted_value": "2024-11-18",
+     "predicted_value": "2024-11-16",
      "predicted_status": "PRESENT",
      "predicted_basis": "explicit",
-     "value_ok": false,
-     "strict_explicit_ok": false,
+     "value_ok": true,
+     "strict_explicit_ok": true,
      "status_ok": true
     },
     "issuer_identity": {
@@ -1489,11 +1489,11 @@
      "status_ok": true
     }
    },
-   "value_hits": 3,
+   "value_hits": 4,
    "value_total": 4,
-   "value_accuracy": 0.75,
-   "strict_explicit_value_hits": 3,
-   "strict_explicit_value_accuracy": 0.75,
+   "value_accuracy": 1.0,
+   "strict_explicit_value_hits": 4,
+   "strict_explicit_value_accuracy": 1.0,
    "status_hits": 4,
    "status_total": 4,
    "status_accuracy": 1.0,
@@ -1501,7 +1501,7 @@
    "engine_scorable": true,
    "schema_issues": [],
    "same_day_subset": false,
-   "completeness_group": "C"
+   "completeness_group": "A"
   },
   {
    "reference_id": "CA-stock_split_reverse-16",
@@ -1593,12 +1593,12 @@
       "old": 5
      },
      "gt_status": "PRESENT",
-     "predicted_value": null,
-     "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "predicted_basis": null,
-     "value_ok": false,
-     "strict_explicit_ok": false,
-     "status_ok": false
+     "predicted_value": "1-for-5",
+     "predicted_status": "PRESENT",
+     "predicted_basis": "explicit",
+     "value_ok": true,
+     "strict_explicit_ok": true,
+     "status_ok": true
     },
     "split_direction": {
      "gt_value": "reverse",
@@ -1613,11 +1613,11 @@
     "ex_date": {
      "gt_value": "2026-07-31",
      "gt_status": "PRESENT",
-     "predicted_value": "2026-08-04",
+     "predicted_value": "2026-07-31",
      "predicted_status": "PRESENT",
      "predicted_basis": "explicit",
-     "value_ok": false,
-     "strict_explicit_ok": false,
+     "value_ok": true,
+     "strict_explicit_ok": true,
      "status_ok": true
     },
     "issuer_identity": {
@@ -1639,19 +1639,19 @@
      "status_ok": true
     }
    },
-   "value_hits": 2,
+   "value_hits": 4,
    "value_total": 4,
-   "value_accuracy": 0.5,
-   "strict_explicit_value_hits": 2,
-   "strict_explicit_value_accuracy": 0.5,
-   "status_hits": 3,
+   "value_accuracy": 1.0,
+   "strict_explicit_value_hits": 4,
+   "strict_explicit_value_accuracy": 1.0,
+   "status_hits": 4,
    "status_total": 4,
-   "status_accuracy": 0.75,
+   "status_accuracy": 1.0,
    "fabricated_fields": 0,
    "engine_scorable": true,
    "schema_issues": [],
    "same_day_subset": false,
-   "completeness_group": "C"
+   "completeness_group": "A"
   },
   {
    "reference_id": "CA-stock_split_reverse-18",
@@ -1743,22 +1743,22 @@
       "old": 8
      },
      "gt_status": "PRESENT",
-     "predicted_value": null,
-     "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "predicted_basis": null,
-     "value_ok": false,
-     "strict_explicit_ok": false,
-     "status_ok": false
+     "predicted_value": "1-for-8",
+     "predicted_status": "PRESENT",
+     "predicted_basis": "explicit",
+     "value_ok": true,
+     "strict_explicit_ok": true,
+     "status_ok": true
     },
     "split_direction": {
      "gt_value": "reverse",
      "gt_status": "PRESENT",
-     "predicted_value": null,
-     "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "predicted_basis": null,
-     "value_ok": false,
-     "strict_explicit_ok": false,
-     "status_ok": false
+     "predicted_value": "reverse",
+     "predicted_status": "PRESENT",
+     "predicted_basis": "explicit",
+     "value_ok": true,
+     "strict_explicit_ok": true,
+     "status_ok": true
     },
     "ex_date": {
      "gt_value": "2026-10-12",
@@ -1789,19 +1789,19 @@
      "status_ok": true
     }
    },
-   "value_hits": 2,
+   "value_hits": 4,
    "value_total": 4,
-   "value_accuracy": 0.5,
-   "strict_explicit_value_hits": 2,
-   "strict_explicit_value_accuracy": 0.5,
-   "status_hits": 2,
+   "value_accuracy": 1.0,
+   "strict_explicit_value_hits": 4,
+   "strict_explicit_value_accuracy": 1.0,
+   "status_hits": 4,
    "status_total": 4,
-   "status_accuracy": 0.5,
+   "status_accuracy": 1.0,
    "fabricated_fields": 0,
    "engine_scorable": true,
    "schema_issues": [],
    "same_day_subset": false,
-   "completeness_group": "C"
+   "completeness_group": "A"
   },
   {
    "reference_id": "CA-stock_split_reverse-20",
@@ -1838,11 +1838,11 @@
     "ex_date": {
      "gt_value": "2025-06-03",
      "gt_status": "PRESENT",
-     "predicted_value": "2025-05-27",
+     "predicted_value": "2025-06-03",
      "predicted_status": "PRESENT",
      "predicted_basis": "explicit",
-     "value_ok": false,
-     "strict_explicit_ok": false,
+     "value_ok": true,
+     "strict_explicit_ok": true,
      "status_ok": true
     },
     "issuer_identity": {
@@ -1864,11 +1864,11 @@
      "status_ok": true
     }
    },
-   "value_hits": 3,
+   "value_hits": 4,
    "value_total": 4,
-   "value_accuracy": 0.75,
-   "strict_explicit_value_hits": 3,
-   "strict_explicit_value_accuracy": 0.75,
+   "value_accuracy": 1.0,
+   "strict_explicit_value_hits": 4,
+   "strict_explicit_value_accuracy": 1.0,
    "status_hits": 4,
    "status_total": 4,
    "status_accuracy": 1.0,
@@ -1876,7 +1876,7 @@
    "engine_scorable": true,
    "schema_issues": [],
    "same_day_subset": false,
-   "completeness_group": "C"
+   "completeness_group": "A"
   },
   {
    "reference_id": "CA-buyback_or_tender-01",

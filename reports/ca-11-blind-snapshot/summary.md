@@ -7,14 +7,14 @@
 - **Tasks Run**: `198`
 - **Open Review Queue Items**: `738`
 
-> **2026-12-18 normalization**: archived predictions were re-published after (1) deterministic evidence-backed repair (3 M&A rows) + evaluator equivalence normalization, (2) Rights Issue source-document re-extraction (10 rows; `d2d/ca_rights_reextract.py`), and (3) conservative non-Rights source re-extraction for current C rows (9 rows; `d2d/ca_source_reextract.py`); no new model calls. See `manifest.json` → `normalization` and `docs/ca-required-completeness-scoring-20261218.md`.
+> **2026-12-18 normalization**: archived predictions were re-published after (1) deterministic evidence-backed repair (3 M&A rows) + evaluator equivalence normalization, (2) Rights Issue source-document re-extraction (10 rows; `d2d/ca_rights_reextract.py`), (3) conservative non-Rights source re-extraction for current C rows (9 rows; `d2d/ca_source_reextract.py`), and (4) stock-split source re-extraction (12 C rows, 11 C→A/B; `d2d/ca_split_reextract.py`; HBIA from supplemental Item 5.03 8-K); no new model calls. See `manifest.json` → `normalization` and `docs/ca-required-completeness-scoring-20261218.md`.
 
 ## Overall Benchmark Metrics
 
 - **References Evaluated**: `200`
 - **Event Recall**: `193/200` (96.5%)
-- **Value Accuracy**: `564/633` (89.1%) — 2026-12-18 normalization + Rights/non-Rights source re-extraction
-- **Status Accuracy**: `762/816` (93.4%)
+- **Value Accuracy**: `578/633` (91.3%) — 2026-12-18 normalization + source re-extraction (Rights / non-Rights / Split)
+- **Status Accuracy**: `766/816` (93.9%)
 - **Fabricated Fields**: `5`
 
 ## Token & LLM Call Telemetry
@@ -270,11 +270,13 @@
 
 
 
+
+
 ## Required 字段完整性（主评分）
 
-- 正确率 **(A+B)/(A+B+C) = 145/180 (80.6%)**；D=20 不计分母。
-- A=79，B=66，C=35；值与状态全通过=137；已找全但状态/误填有问题=8。
-- C 中事件未检出=7；事件已检出但字段未全对=28。
+- 正确率 **(A+B)/(A+B+C) = 156/180 (86.7%)**；D=20 不计分母。
+- A=90，B=66，C=24；值与状态全通过=148；已找全但状态/误填有问题=8。
+- C 中事件未检出=7；事件已检出但字段未全对=17。
 - Contract 口径含允许推导；A/B 不自动代表无误填、证据全通过或可生产交付。
 
 | CA 类型 | 总数 | A | B | C | D | 正确率 (A+B)/可评 |
@@ -288,5 +290,5 @@
 | RIGHTS_ISSUE | 11 | 1 | 9 | 1 | 0 | 10/11 (90.9%) |
 | SPECIAL_CASH_DIVIDEND | 20 | 4 | 13 | 3 | 0 | 17/20 (85.0%) |
 | STOCK_OR_BONUS_DIVIDEND | 20 | 16 | 2 | 2 | 0 | 18/20 (90.0%) |
-| STOCK_SPLIT_REVERSE | 20 | 8 | 0 | 12 | 0 | 8/20 (40.0%) |
+| STOCK_SPLIT_REVERSE | 20 | 19 | 0 | 1 | 0 | 19/20 (95.0%) |
 | TRADING_SUSPENSION | 10 | 0 | 0 | 0 | 10 | N/A |

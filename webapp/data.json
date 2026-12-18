@@ -34084,32 +34084,32 @@
    "id": "ca11:CA-stock_split_reverse-17",
    "suite": "ca11_blind",
    "reference_id": "CA-stock_split_reverse-17",
-   "completeness_group": "C",
+   "completeness_group": "A",
    "task_id": "ca-0016",
    "ticker": "AEMD",
    "region": "US",
    "ca_type": "STOCK_SPLIT_REVERSE",
    "announcement_date": "2026-07-31",
-   "ex_date": "2026-08-04",
+   "ex_date": "2026-07-31",
    "record_date": "",
    "payment_date": "",
    "event_date": "",
    "event_date_label": "",
-   "amount": "reverse",
+   "amount": "1-for-5 (reverse)",
    "currency": "",
    "ex_date_basis": "explicit",
    "currency_basis": "missing",
    "direct_evidence": true,
    "evidence_authority": "direct_only",
    "confidence_level": "MEDIUM",
-   "status": "indicative",
-   "confidence": 2,
+   "status": "verified",
+   "confidence": 5,
    "confidence_parts": {
-    "completeness": 0,
+    "completeness": 2,
     "authority": 2,
-    "verification": 0
+    "verification": 1
    },
-   "gt_match": false,
+   "gt_match": true,
    "gt": {
     "split_ratio": "1-for-5",
     "split_direction": "reverse",
@@ -34117,19 +34117,20 @@
     "issuer_identity": "AETHLON MEDICAL INC  (AEMD)  (CIK 0000882291)"
    },
    "agent": {
+    "split_ratio": "1-for-5",
     "split_direction": "reverse",
-    "ex_date": "2026-08-04",
+    "ex_date": "2026-07-31",
     "issuer_identity": "AEMD (AETHLON MEDICAL INC)"
    },
    "field_comparison": [
     {
      "field": "split_ratio",
      "gt": "1-for-5",
-     "agent": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
+     "agent": "1-for-5",
      "gt_status": "PRESENT",
-     "agent_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "basis": "",
-     "ok": false
+     "agent_status": "PRESENT",
+     "basis": "explicit",
+     "ok": true
     },
     {
      "field": "split_direction",
@@ -34143,11 +34144,11 @@
     {
      "field": "ex_date",
      "gt": "2026-07-31",
-     "agent": "2026-08-04",
+     "agent": "2026-07-31",
      "gt_status": "PRESENT",
      "agent_status": "PRESENT",
      "basis": "explicit",
-     "ok": false
+     "ok": true
     },
     {
      "field": "issuer_identity",
@@ -34159,9 +34160,7 @@
      "ok": true
     }
    ],
-   "missing": [
-    "split_ratio"
-   ],
+   "missing": [],
    "evidence": [
     {
      "field": "split_direction",
@@ -34202,8 +34201,20 @@
     {
      "field": "ex_date",
      "field_label": "Ex-date",
-     "value": "2026-08-04",
-     "quote": "basis on The Nasdaq Capital Market when the market opens on August 4, 2026, under the existing trading symbol “AEMD”. The CUSIP number",
+     "value": "2026-07-31",
+     "quote": "2026-07-31",
+     "url": "https://www.sec.gov/Archives/edgar/data/882291/000168316826005850/aethlon_8k.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "llm+rule",
+     "form": "REGULATOR",
+     "filed": "2026-07-31"
+    },
+    {
+     "field": "split_ratio",
+     "field_label": "Split ratio",
+     "value": "1-for-5",
+     "quote": "Revised Statutes (“NRS”) with the Secretary of State of the State of Nevada authorizing a 1-for-5 reverse stock split (the “Reverse Stock Split”) of the Company’s issued and outstanding s",
      "url": "https://www.sec.gov/Archives/edgar/data/882291/000168316826005850/aethlon_8k.htm",
      "host": "www.sec.gov",
      "channel": "SEC/T1",
@@ -35025,13 +35036,13 @@
    "id": "ca11:CA-stock_split_reverse-07",
    "suite": "ca11_blind",
    "reference_id": "CA-stock_split_reverse-07",
-   "completeness_group": "C",
+   "completeness_group": "A",
    "task_id": "ca-0006",
    "ticker": "COKE",
    "region": "US",
    "ca_type": "STOCK_SPLIT_REVERSE",
    "announcement_date": "2025-03-04",
-   "ex_date": "2025-05-23",
+   "ex_date": "2025-05-27",
    "record_date": "2025-05-16",
    "payment_date": "",
    "event_date": "",
@@ -35043,14 +35054,14 @@
    "direct_evidence": true,
    "evidence_authority": "direct_only",
    "confidence_level": "MEDIUM",
-   "status": "indicative",
-   "confidence": 3,
+   "status": "verified",
+   "confidence": 5,
    "confidence_parts": {
-    "completeness": 1,
+    "completeness": 2,
     "authority": 2,
-    "verification": 0
+    "verification": 1
    },
-   "gt_match": false,
+   "gt_match": true,
    "gt": {
     "split_ratio": "10-for-1",
     "split_direction": "forward",
@@ -35060,7 +35071,7 @@
    "agent": {
     "split_ratio": "10-for-1",
     "split_direction": "forward",
-    "ex_date": "2025-05-23",
+    "ex_date": "2025-05-27",
     "issuer_identity": "COKE (Coca-Cola Consolidated, Inc.)"
    },
    "field_comparison": [
@@ -35085,11 +35096,11 @@
     {
      "field": "ex_date",
      "gt": "2025-05-27",
-     "agent": "2025-05-23",
+     "agent": "2025-05-27",
      "gt_status": "PRESENT",
      "agent_status": "PRESENT",
      "basis": "explicit",
-     "ok": false
+     "ok": true
     },
     {
      "field": "issuer_identity",
@@ -35202,8 +35213,8 @@
     {
      "field": "ex_date",
      "field_label": "Ex-date",
-     "value": "2025-05-23",
-     "quote": "eld as of such date reflected in their accounts on or about May 23, 2025. Trading is expected to begin on a split-adjusted basis on ",
+     "value": "2025-05-27",
+     "quote": "B Common Stock held as of such date reflected in their accounts on or about May 23, 2025. Trading is expected to begin on a split-adjusted basis on or about May 27, 2025. A copy of the news release discussing these announcements is filed as Exhibit 99.1 and i",
      "url": "https://www.sec.gov/Archives/edgar/data/317540/000031754025000030/coke-20250304.htm",
      "host": "www.sec.gov",
      "channel": "SEC/T1",
@@ -35278,13 +35289,13 @@
    "id": "ca11:CA-stock_split_reverse-10",
    "suite": "ca11_blind",
    "reference_id": "CA-stock_split_reverse-10",
-   "completeness_group": "C",
+   "completeness_group": "A",
    "task_id": "ca-0009",
    "ticker": "CSPI",
    "region": "US",
    "ca_type": "STOCK_SPLIT_REVERSE",
    "announcement_date": "2024-02-22",
-   "ex_date": "2024-03-06",
+   "ex_date": "2024-03-21",
    "record_date": "2024-03-06",
    "payment_date": "2024-03-20",
    "event_date": "",
@@ -35296,14 +35307,14 @@
    "direct_evidence": true,
    "evidence_authority": "direct_only",
    "confidence_level": "MEDIUM",
-   "status": "indicative",
-   "confidence": 3,
+   "status": "verified",
+   "confidence": 5,
    "confidence_parts": {
-    "completeness": 1,
+    "completeness": 2,
     "authority": 2,
-    "verification": 0
+    "verification": 1
    },
-   "gt_match": false,
+   "gt_match": true,
    "gt": {
     "split_ratio": "2-for-1",
     "split_direction": "forward",
@@ -35313,7 +35324,7 @@
    "agent": {
     "split_ratio": "2-for-1",
     "split_direction": "forward",
-    "ex_date": "2024-03-06",
+    "ex_date": "2024-03-21",
     "issuer_identity": "CSPI (CSP INC /MA/)"
    },
    "field_comparison": [
@@ -35338,11 +35349,11 @@
     {
      "field": "ex_date",
      "gt": "2024-03-21",
-     "agent": "2024-03-06",
+     "agent": "2024-03-21",
      "gt_status": "PRESENT",
      "agent_status": "PRESENT",
      "basis": "explicit",
-     "ok": false
+     "ok": true
     },
     {
      "field": "issuer_identity",
@@ -35395,8 +35406,8 @@
     {
      "field": "ex_date",
      "field_label": "Ex-date",
-     "value": "2024-03-06",
-     "quote": "record as of the close of business on March 6, 2024",
+     "value": "2024-03-21",
+     "quote": ", Equiniti Trust Company, LLC, will be March 20, 2024. CSPi’s Common Stock is expected to trade on a post-split basis at the market open on March 21, 2024. Upon completion of the stock split, the Company expects to have approximately 9,753,900 ",
      "url": "https://www.sec.gov/Archives/edgar/data/356037/000035603724000020/cspi-20240221x8k.htm",
      "host": "www.sec.gov",
      "channel": "SEC/T1",
@@ -35555,7 +35566,7 @@
    "id": "ca11:CA-stock_split_reverse-19",
    "suite": "ca11_blind",
    "reference_id": "CA-stock_split_reverse-19",
-   "completeness_group": "C",
+   "completeness_group": "A",
    "task_id": "ca-0018",
    "ticker": "DFLI",
    "region": "US",
@@ -35566,21 +35577,21 @@
    "payment_date": "",
    "event_date": "",
    "event_date_label": "",
-   "amount": "",
+   "amount": "1-for-8 (reverse)",
    "currency": "",
    "ex_date_basis": "explicit",
    "currency_basis": "missing",
    "direct_evidence": true,
    "evidence_authority": "direct_only",
    "confidence_level": "MEDIUM",
-   "status": "indicative",
-   "confidence": 2,
+   "status": "verified",
+   "confidence": 5,
    "confidence_parts": {
-    "completeness": 0,
+    "completeness": 2,
     "authority": 2,
-    "verification": 0
+    "verification": 1
    },
-   "gt_match": false,
+   "gt_match": true,
    "gt": {
     "split_ratio": "1-for-8",
     "split_direction": "reverse",
@@ -35588,6 +35599,8 @@
     "issuer_identity": "Dragonfly Energy Holdings Corp.  (DFLI, DFLIW)  (CIK 0001847986)"
    },
    "agent": {
+    "split_ratio": "1-for-8",
+    "split_direction": "reverse",
     "ex_date": "2026-10-12",
     "issuer_identity": "DFLI (Dragonfly Energy Holdings Corp.)"
    },
@@ -35595,20 +35608,20 @@
     {
      "field": "split_ratio",
      "gt": "1-for-8",
-     "agent": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
+     "agent": "1-for-8",
      "gt_status": "PRESENT",
-     "agent_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "basis": "",
-     "ok": false
+     "agent_status": "PRESENT",
+     "basis": "explicit",
+     "ok": true
     },
     {
      "field": "split_direction",
      "gt": "reverse",
-     "agent": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
+     "agent": "reverse",
      "gt_status": "PRESENT",
-     "agent_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "basis": "",
-     "ok": false
+     "agent_status": "PRESENT",
+     "basis": "explicit",
+     "ok": true
     },
     {
      "field": "ex_date",
@@ -35629,10 +35642,7 @@
      "ok": true
     }
    ],
-   "missing": [
-    "split_ratio",
-    "split_direction"
-   ],
+   "missing": [],
    "evidence": [
     {
      "field": "effective_date",
@@ -35663,6 +35673,30 @@
      "field_label": "Ex-date",
      "value": "2026-10-12",
      "quote": "it will become effective as of 12:01 a.m., Pacific Time, on October 12, 2026 (the “Effective Date”), with the Common Stock trading on Th",
+     "url": "https://www.sec.gov/Archives/edgar/data/1847986/000149315226046260/form8-k.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule",
+     "form": "REGULATOR",
+     "filed": "2026-10-08"
+    },
+    {
+     "field": "split_ratio",
+     "field_label": "Split ratio",
+     "value": "1-for-8",
+     "quote": " shares of common stock, par value $0.0001 per share (“Common Stock”), each at a ratio of 1-for-8 (collectively, the “Reverse Stock Split”), pursuant to Nevada Revised Statutes (“NRS”) 78",
+     "url": "https://www.sec.gov/Archives/edgar/data/1847986/000149315226046260/form8-k.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule",
+     "form": "REGULATOR",
+     "filed": "2026-10-08"
+    },
+    {
+     "field": "split_direction",
+     "field_label": "Split direction",
+     "value": "reverse",
+     "quote": "he Exchange Act. ☐ Item 3.03 Material Modification to Rights of Security Holders. 1-for-8 Reverse Stock Split The Board of Directors (“Board”) of Dragonfly Energy Holdings Corp., a Nevada corporation",
      "url": "https://www.sec.gov/Archives/edgar/data/1847986/000149315226046260/form8-k.htm",
      "host": "www.sec.gov",
      "channel": "SEC/T1",
@@ -36171,13 +36205,13 @@
    "id": "ca11:CA-stock_split_reverse-05",
    "suite": "ca11_blind",
    "reference_id": "CA-stock_split_reverse-05",
-   "completeness_group": "C",
+   "completeness_group": "A",
    "task_id": "ca-0004",
    "ticker": "HBIA",
    "region": "US",
    "ca_type": "STOCK_SPLIT_REVERSE",
    "announcement_date": "2026-04-24",
-   "ex_date": "2026-06-01",
+   "ex_date": "2026-05-15",
    "record_date": "2026-06-01",
    "payment_date": "",
    "event_date": "",
@@ -36189,14 +36223,14 @@
    "direct_evidence": true,
    "evidence_authority": "direct_only",
    "confidence_level": "MEDIUM",
-   "status": "indicative",
-   "confidence": 3,
+   "status": "verified",
+   "confidence": 5,
    "confidence_parts": {
-    "completeness": 1,
+    "completeness": 2,
     "authority": 2,
-    "verification": 0
+    "verification": 1
    },
-   "gt_match": false,
+   "gt_match": true,
    "gt": {
     "split_ratio": "2-for-1",
     "split_direction": "forward",
@@ -36206,7 +36240,7 @@
    "agent": {
     "split_ratio": "2-for-1",
     "split_direction": "forward",
-    "ex_date": "2026-06-01",
+    "ex_date": "2026-05-15",
     "issuer_identity": "HBIA (HILLS BANCORPORATION)"
    },
    "field_comparison": [
@@ -36231,11 +36265,11 @@
     {
      "field": "ex_date",
      "gt": "2026-05-15",
-     "agent": "2026-06-01",
+     "agent": "2026-05-15",
      "gt_status": "PRESENT",
      "agent_status": "PRESENT",
      "basis": "explicit",
-     "ok": false
+     "ok": true
     },
     {
      "field": "issuer_identity",
@@ -36288,8 +36322,8 @@
     {
      "field": "ex_date",
      "field_label": "Ex-date",
-     "value": "2026-06-01",
-     "quote": "close of business on June 1, 2026",
+     "value": "2026-05-15",
+     "quote": "8-K CURRENT REPORT Pursuant to Section 13 OR 15(d) of The Securities Exchange Act of 1934 May 15, 2026 Date of Report (date of earliest event reported) HILLS BANCORPORATION (Exact name of registrant as specified in its charter) Iowa 0-12668 ",
      "url": "https://www.sec.gov/Archives/edgar/data/732417/000073241726000044/hbia-20260420.htm",
      "host": "www.sec.gov",
      "channel": "SEC/T1",
@@ -36392,12 +36426,24 @@
      "extractor": "llm+rule",
      "form": "REGULATOR",
      "filed": "2026-04-24"
+    },
+    {
+     "field": "source",
+     "field_label": "Source (Document)",
+     "value": "Official filed 2026-04-24",
+     "quote": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/732417/000073241726000065/hbia-20260515.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "llm+rule",
+     "form": "",
+     "filed": "2026-04-24"
     }
    ],
    "note_default": "Discovery: SEC_FILINGS · Router: deterministic",
    "metrics": {
     "duration_s": 16.75,
-    "documents": 5,
+    "documents": 6,
     "calls": 1,
     "origin": "llm+rule",
     "case_state": "human_review_required",
@@ -36412,13 +36458,13 @@
    "id": "ca11:CA-stock_split_reverse-06",
    "suite": "ca11_blind",
    "reference_id": "CA-stock_split_reverse-06",
-   "completeness_group": "C",
+   "completeness_group": "A",
    "task_id": "ca-0005",
    "ticker": "LMED",
    "region": "US",
    "ca_type": "STOCK_SPLIT_REVERSE",
    "announcement_date": "2026-07-15",
-   "ex_date": "2026-07-14",
+   "ex_date": "2026-07-15",
    "record_date": "",
    "payment_date": "",
    "event_date": "",
@@ -36430,14 +36476,14 @@
    "direct_evidence": true,
    "evidence_authority": "direct_only",
    "confidence_level": "MEDIUM",
-   "status": "indicative",
-   "confidence": 3,
+   "status": "verified",
+   "confidence": 5,
    "confidence_parts": {
-    "completeness": 1,
+    "completeness": 2,
     "authority": 2,
-    "verification": 0
+    "verification": 1
    },
-   "gt_match": false,
+   "gt_match": true,
    "gt": {
     "split_ratio": "5-for-1",
     "split_direction": "forward",
@@ -36447,7 +36493,7 @@
    "agent": {
     "split_ratio": "5-for-1",
     "split_direction": "forward",
-    "ex_date": "2026-07-14",
+    "ex_date": "2026-07-15",
     "issuer_identity": "LMED (LataMed AI Corp.)"
    },
    "field_comparison": [
@@ -36472,11 +36518,11 @@
     {
      "field": "ex_date",
      "gt": "2026-07-15",
-     "agent": "2026-07-14",
+     "agent": "2026-07-15",
      "gt_status": "PRESENT",
      "agent_status": "PRESENT",
      "basis": "explicit",
-     "ok": false
+     "ok": true
     },
     {
      "field": "issuer_identity",
@@ -36577,8 +36623,8 @@
     {
      "field": "ex_date",
      "field_label": "Ex-date",
-     "value": "2026-07-14",
-     "quote": "ation of the corporate action on the FINRA Daily List dated July 14, 2026. The furnishing of the press release is not an admission as",
+     "value": "2026-07-15",
+     "quote": " effective at the opening of trading following publication of the corporate action on the FINRA Daily List dated July 14, 2026. In connection with the forward stock split, the Company's common stock will begin tradin",
      "url": "https://www.sec.gov/Archives/edgar/data/1477960/000147793226004320/lmed_8k.htm",
      "host": "www.sec.gov",
      "channel": "SEC/T1",
@@ -36629,13 +36675,13 @@
    "id": "ca11:CA-stock_split_reverse-09",
    "suite": "ca11_blind",
    "reference_id": "CA-stock_split_reverse-09",
-   "completeness_group": "C",
+   "completeness_group": "A",
    "task_id": "ca-0008",
    "ticker": "LRCX",
    "region": "US",
    "ca_type": "STOCK_SPLIT_REVERSE",
    "announcement_date": "2024-05-21",
-   "ex_date": "2024-10-03",
+   "ex_date": "2024-10-02",
    "record_date": "",
    "payment_date": "",
    "event_date": "",
@@ -36647,14 +36693,14 @@
    "direct_evidence": true,
    "evidence_authority": "direct_only",
    "confidence_level": "MEDIUM",
-   "status": "indicative",
-   "confidence": 3,
+   "status": "verified",
+   "confidence": 5,
    "confidence_parts": {
-    "completeness": 1,
+    "completeness": 2,
     "authority": 2,
-    "verification": 0
+    "verification": 1
    },
-   "gt_match": false,
+   "gt_match": true,
    "gt": {
     "split_ratio": "10-for-1",
     "split_direction": "forward",
@@ -36664,7 +36710,7 @@
    "agent": {
     "split_ratio": "10-for-1",
     "split_direction": "forward",
-    "ex_date": "2024-10-03",
+    "ex_date": "2024-10-02",
     "issuer_identity": "LRCX (LAM RESEARCH CORP)"
    },
    "field_comparison": [
@@ -36689,11 +36735,11 @@
     {
      "field": "ex_date",
      "gt": "2024-10-02",
-     "agent": "2024-10-03",
+     "agent": "2024-10-02",
      "gt_status": "PRESENT",
      "agent_status": "PRESENT",
      "basis": "explicit",
-     "ok": false
+     "ok": true
     },
     {
      "field": "issuer_identity",
@@ -36746,8 +36792,8 @@
     {
      "field": "ex_date",
      "field_label": "Ex-date",
-     "value": "2024-10-03",
-     "quote": " Stock is expected to commence on a split-adjusted basis on October 3, 2024. The press release is attached hereto as Exhibit 99.1. The ",
+     "value": "2024-10-02",
+     "quote": "2024-10-02",
      "url": "https://www.sec.gov/Archives/edgar/data/707549/000070754924000076/lrcx-20240521.htm",
      "host": "www.sec.gov",
      "channel": "SEC/T1",
@@ -36881,7 +36927,7 @@
    "payment_date": "",
    "event_date": "",
    "event_date_label": "",
-   "amount": "",
+   "amount": "reverse",
    "currency": "",
    "ex_date_basis": "missing",
    "currency_basis": "missing",
@@ -36889,9 +36935,9 @@
    "evidence_authority": "direct_only",
    "confidence_level": "MEDIUM",
    "status": "indicative",
-   "confidence": 2,
+   "confidence": 3,
    "confidence_parts": {
-    "completeness": 0,
+    "completeness": 1,
     "authority": 2,
     "verification": 0
    },
@@ -36902,6 +36948,7 @@
     "issuer_identity": "MOBIVITY HOLDINGS CORP.  (MFON)  (CIK 0001447380)"
    },
    "agent": {
+    "split_direction": "reverse",
     "issuer_identity": "MFON (MOBIVITY HOLDINGS CORP.)"
    },
    "field_comparison": [
@@ -36917,11 +36964,11 @@
     {
      "field": "split_direction",
      "gt": "reverse",
-     "agent": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
+     "agent": "reverse",
      "gt_status": "PRESENT",
-     "agent_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "basis": "",
-     "ok": false
+     "agent_status": "PRESENT",
+     "basis": "explicit",
+     "ok": true
     },
     {
      "field": "ex_date",
@@ -36943,8 +36990,7 @@
     }
    ],
    "missing": [
-    "split_ratio",
-    "split_direction"
+    "split_ratio"
    ],
    "evidence": [
     {
@@ -36976,6 +37022,18 @@
      "field_label": "Status",
      "value": "announced",
      "quote": "e Notes Offering. Convertible Note Amendments As previously announced, on March 17, 2025, the Company entered into a convertible ",
+     "url": "https://www.sec.gov/Archives/edgar/data/1447380/000114036125028871/ef20053071_8k.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rule",
+     "form": "REGULATOR",
+     "filed": "2025-08-05"
+    },
+    {
+     "field": "split_direction",
+     "field_label": "Split direction",
+     "value": "reverse",
+     "quote": "corporate restructuring or other strategic alternative transaction including, a potential reverse stock split. Section 4.02 Expenses . Unless otherwise specified in this Agreement, each party will pa",
      "url": "https://www.sec.gov/Archives/edgar/data/1447380/000114036125028871/ef20053071_8k.htm",
      "host": "www.sec.gov",
      "channel": "SEC/T1",
@@ -37351,13 +37409,13 @@
    "id": "ca11:CA-stock_split_reverse-20",
    "suite": "ca11_blind",
    "reference_id": "CA-stock_split_reverse-20",
-   "completeness_group": "C",
+   "completeness_group": "A",
    "task_id": "ca-0019",
    "ticker": "OGEN",
    "region": "US",
    "ca_type": "STOCK_SPLIT_REVERSE",
    "announcement_date": "2025-05-28",
-   "ex_date": "2025-05-27",
+   "ex_date": "2025-06-03",
    "record_date": "",
    "payment_date": "",
    "event_date": "",
@@ -37369,14 +37427,14 @@
    "direct_evidence": true,
    "evidence_authority": "direct_only",
    "confidence_level": "MEDIUM",
-   "status": "indicative",
-   "confidence": 3,
+   "status": "verified",
+   "confidence": 5,
    "confidence_parts": {
-    "completeness": 1,
+    "completeness": 2,
     "authority": 2,
-    "verification": 0
+    "verification": 1
    },
-   "gt_match": false,
+   "gt_match": true,
    "gt": {
     "split_ratio": "1-for-30",
     "split_direction": "reverse",
@@ -37386,7 +37444,7 @@
    "agent": {
     "split_ratio": "1-for-30",
     "split_direction": "reverse",
-    "ex_date": "2025-05-27",
+    "ex_date": "2025-06-03",
     "issuer_identity": "OGEN (ORAGENICS INC)"
    },
    "field_comparison": [
@@ -37411,11 +37469,11 @@
     {
      "field": "ex_date",
      "gt": "2025-06-03",
-     "agent": "2025-05-27",
+     "agent": "2025-06-03",
      "gt_status": "PRESENT",
      "agent_status": "PRESENT",
      "basis": "explicit",
-     "ok": false
+     "ok": true
     },
     {
      "field": "issuer_identity",
@@ -37456,8 +37514,8 @@
     {
      "field": "ex_date",
      "field_label": "Ex-date",
-     "value": "2025-05-27",
-     "quote": "false --12-31 0001174940 0001174940 2025-05-27 2025-05-27 iso4217:USD xbrli:shares iso4217:USD xbrli:share",
+     "value": "2025-06-03",
+     "quote": "2025-06-03",
      "url": "https://www.sec.gov/Archives/edgar/data/1174940/000164117225012596/form8-k.htm",
      "host": "www.sec.gov",
      "channel": "SEC/T1",
@@ -37568,13 +37626,13 @@
    "id": "ca11:CA-stock_split_reverse-15",
    "suite": "ca11_blind",
    "reference_id": "CA-stock_split_reverse-15",
-   "completeness_group": "C",
+   "completeness_group": "A",
    "task_id": "ca-0014",
    "ticker": "SGN",
    "region": "US",
    "ca_type": "STOCK_SPLIT_REVERSE",
    "announcement_date": "2024-11-18",
-   "ex_date": "2024-11-18",
+   "ex_date": "2024-11-16",
    "record_date": "",
    "payment_date": "",
    "event_date": "",
@@ -37586,14 +37644,14 @@
    "direct_evidence": true,
    "evidence_authority": "direct_only",
    "confidence_level": "MEDIUM",
-   "status": "indicative",
-   "confidence": 3,
+   "status": "verified",
+   "confidence": 5,
    "confidence_parts": {
-    "completeness": 1,
+    "completeness": 2,
     "authority": 2,
-    "verification": 0
+    "verification": 1
    },
-   "gt_match": false,
+   "gt_match": true,
    "gt": {
     "split_ratio": "1-for-48",
     "split_direction": "reverse",
@@ -37603,7 +37661,7 @@
    "agent": {
     "split_ratio": "1-for-48",
     "split_direction": "reverse",
-    "ex_date": "2024-11-18",
+    "ex_date": "2024-11-16",
     "issuer_identity": "SGN (Signing Day Sports, Inc.)"
    },
    "field_comparison": [
@@ -37628,11 +37686,11 @@
     {
      "field": "ex_date",
      "gt": "2024-11-16",
-     "agent": "2024-11-18",
+     "agent": "2024-11-16",
      "gt_status": "PRESENT",
      "agent_status": "PRESENT",
      "basis": "explicit",
-     "ok": false
+     "ok": true
     },
     {
      "field": "issuer_identity",
@@ -37745,8 +37803,8 @@
     {
      "field": "ex_date",
      "field_label": "Ex-date",
-     "value": "2024-11-18",
-     "quote": "djusted basis on the NYSE American when the market opens on November 18, 2024, under the existing trading symbol “SGN”. The CUSIP number ",
+     "value": "2024-11-16",
+     "quote": "2024-11-16",
      "url": "https://www.sec.gov/Archives/edgar/data/1898474/000121390024099326/ea0221569-8k_signing.htm",
      "host": "www.sec.gov",
      "channel": "SEC/T1",
@@ -37797,13 +37855,13 @@
    "id": "ca11:CA-stock_split_reverse-12",
    "suite": "ca11_blind",
    "reference_id": "CA-stock_split_reverse-12",
-   "completeness_group": "C",
+   "completeness_group": "A",
    "task_id": "ca-0011",
    "ticker": "TNFA",
    "region": "US",
    "ca_type": "STOCK_SPLIT_REVERSE",
    "announcement_date": "2024-02-13",
-   "ex_date": "2024-02-15",
+   "ex_date": "2024-02-14",
    "record_date": "",
    "payment_date": "",
    "event_date": "",
@@ -37815,14 +37873,14 @@
    "direct_evidence": true,
    "evidence_authority": "direct_only",
    "confidence_level": "MEDIUM",
-   "status": "indicative",
-   "confidence": 3,
+   "status": "verified",
+   "confidence": 5,
    "confidence_parts": {
-    "completeness": 1,
+    "completeness": 2,
     "authority": 2,
-    "verification": 0
+    "verification": 1
    },
-   "gt_match": false,
+   "gt_match": true,
    "gt": {
     "split_ratio": "1-for-30",
     "split_direction": "reverse",
@@ -37832,7 +37890,7 @@
    "agent": {
     "split_ratio": "1-for-30",
     "split_direction": "reverse",
-    "ex_date": "2024-02-15",
+    "ex_date": "2024-02-14",
     "issuer_identity": "TNFA (Q/C TECHNOLOGIES, INC.)"
    },
    "field_comparison": [
@@ -37857,11 +37915,11 @@
     {
      "field": "ex_date",
      "gt": "2024-02-14",
-     "agent": "2024-02-15",
+     "agent": "2024-02-14",
      "gt_status": "PRESENT",
      "agent_status": "PRESENT",
      "basis": "explicit",
-     "ok": false
+     "ok": true
     },
     {
      "field": "issuer_identity",
@@ -37998,8 +38056,8 @@
     {
      "field": "ex_date",
      "field_label": "Ex-date",
-     "value": "2024-02-15",
-     "quote": " Stock Split-adjusted basis on The Nasdaq Capital Market on February 15, 2024. The trading symbol for the Common Stock will remain “MYMD.",
+     "value": "2024-02-14",
+     "quote": "2024-02-14",
      "url": "https://www.sec.gov/Archives/edgar/data/1321834/000149315224006163/form8-k.htm",
      "host": "www.sec.gov",
      "channel": "SEC/T1",
@@ -38592,13 +38650,13 @@
    "id": "ca11:CA-stock_split_reverse-02",
    "suite": "ca11_blind",
    "reference_id": "CA-stock_split_reverse-02",
-   "completeness_group": "C",
+   "completeness_group": "A",
    "task_id": "ca-0001",
    "ticker": "YOSH",
    "region": "US",
    "ca_type": "STOCK_SPLIT_REVERSE",
    "announcement_date": "2025-07-18",
-   "ex_date": "2025-07-31",
+   "ex_date": "2025-07-28",
    "record_date": "2025-07-28",
    "payment_date": "",
    "event_date": "",
@@ -38610,14 +38668,14 @@
    "direct_evidence": true,
    "evidence_authority": "direct_only",
    "confidence_level": "MEDIUM",
-   "status": "indicative",
-   "confidence": 3,
+   "status": "verified",
+   "confidence": 5,
    "confidence_parts": {
-    "completeness": 1,
+    "completeness": 2,
     "authority": 2,
-    "verification": 0
+    "verification": 1
    },
-   "gt_match": false,
+   "gt_match": true,
    "gt": {
     "split_ratio": "4-for-1",
     "split_direction": "forward",
@@ -38627,7 +38685,7 @@
    "agent": {
     "split_ratio": "4-for-1",
     "split_direction": "forward",
-    "ex_date": "2025-07-31",
+    "ex_date": "2025-07-28",
     "issuer_identity": "YOSH (Vestand Inc.)"
    },
    "field_comparison": [
@@ -38652,11 +38710,11 @@
     {
      "field": "ex_date",
      "gt": "2025-07-28",
-     "agent": "2025-07-31",
+     "agent": "2025-07-28",
      "gt_status": "PRESENT",
      "agent_status": "PRESENT",
      "basis": "explicit",
-     "ok": false
+     "ok": true
     },
     {
      "field": "issuer_identity",
@@ -38769,8 +38827,8 @@
     {
      "field": "ex_date",
      "field_label": "Ex-date",
-     "value": "2025-07-31",
-     "quote": "egin trading on a post-split basis when the market opens on July 31, 2025. Item 7.01 Regulation FD Disclosure. On July 18, 2025, the ",
+     "value": "2025-07-28",
+     "quote": "mmon Stock held, the holder will receive three additional shares in the respective class. At the effective time of the forward stock split, each holder of one share of Class A Common Stock outstanding on July 28, 2025, the record date for the stock split, will",
      "url": "https://www.sec.gov/Archives/edgar/data/1898604/000164117225020290/form8-k.htm",
      "host": "www.sec.gov",
      "channel": "SEC/T1",
@@ -59840,48 +59898,48 @@
   },
   "ca11_blind": {
    "completeness": {
-    "A": 79,
+    "A": 90,
     "B": 66,
-    "C": 35,
+    "C": 24,
     "D": 20,
     "evaluated": 180,
-    "passed": 145,
-    "accuracy": 0.8055555555555556,
-    "value_and_status_passed": 137,
+    "passed": 156,
+    "accuracy": 0.8666666666666667,
+    "value_and_status_passed": 148,
     "complete_with_status_issues": 8,
     "event_missing": 7,
-    "event_found_fields_incomplete": 28,
+    "event_found_fields_incomplete": 17,
     "metric_version": "required-completeness-v1"
    },
    "events": 200,
    "event_found": 193,
    "event_recall": 0.965,
-   "verified": 160,
-   "indicative": 33,
+   "verified": 171,
+   "indicative": 22,
    "blocked": 7,
-   "value_hits": 564,
+   "value_hits": 578,
    "value_total": 633,
-   "value_accuracy": 0.8909952606635071,
-   "strict_explicit_value_hits": 529,
-   "strict_explicit_value_accuracy": 0.8357030015797788,
+   "value_accuracy": 0.9131121642969984,
+   "strict_explicit_value_hits": 543,
+   "strict_explicit_value_accuracy": 0.8578199052132701,
    "derived_field_count": 37,
    "direct_evidence_events": 157,
-   "status_hits": 762,
+   "status_hits": 766,
    "status_total": 816,
-   "status_accuracy": 0.9338235294117647,
+   "status_accuracy": 0.9387254901960784,
    "fabricated_fields": 5,
    "dual_metrics": {
     "contract": {
      "description": "Allows US T+1 ex_date derivation and amount-adjacent symbol currency derivation",
-     "value_hits": 564,
+     "value_hits": 578,
      "value_total": 633,
-     "value_accuracy": 0.8909952606635071
+     "value_accuracy": 0.9131121642969984
     },
     "strict_explicit": {
      "description": "Counts only explicit/direct evidence (excludes symbol_derived, context_derived, t_plus_1_derived)",
-     "value_hits": 529,
+     "value_hits": 543,
      "value_total": 633,
-     "value_accuracy": 0.8357030015797788,
+     "value_accuracy": 0.8578199052132701,
      "derived_field_count": 37,
      "direct_evidence_events": 157
     }
@@ -59890,30 +59948,30 @@
     "STOCK_SPLIT_REVERSE": {
      "events": 20,
      "event_found": 20,
-     "value_hits": 64,
+     "value_hits": 78,
      "value_total": 79,
-     "strict_explicit_value_hits": 64,
+     "strict_explicit_value_hits": 78,
      "derived_field_count": 0,
      "direct_evidence_events": 20,
-     "status_hits": 75,
+     "status_hits": 79,
      "status_total": 80,
      "fabricated_fields": 0,
      "event_recall": 1.0,
-     "value_accuracy": 0.810126582278481,
-     "strict_explicit_value_accuracy": 0.810126582278481,
-     "status_accuracy": 0.9375,
+     "value_accuracy": 0.9873417721518988,
+     "strict_explicit_value_accuracy": 0.9873417721518988,
+     "status_accuracy": 0.9875,
      "completeness": {
-      "A": 8,
+      "A": 19,
       "B": 0,
-      "C": 12,
+      "C": 1,
       "D": 0,
       "evaluated": 20,
-      "passed": 8,
-      "accuracy": 0.4,
-      "value_and_status_passed": 8,
+      "passed": 19,
+      "accuracy": 0.95,
+      "value_and_status_passed": 19,
       "complete_with_status_issues": 0,
       "event_missing": 0,
-      "event_found_fields_incomplete": 12,
+      "event_found_fields_incomplete": 1,
       "metric_version": "required-completeness-v1"
      }
     },
@@ -60226,7 +60284,7 @@
    "input_tokens": 613693,
    "output_tokens": 91816,
    "avg_duration_s": 15.3,
-   "avg_confidence": 4.28,
+   "avg_confidence": 4.41,
    "evidence_coverage": 193,
    "source": "reports/ca-11-blind-snapshot",
    "groundtruth": "ca-engine-groundtruth-v2.2-sameday.json"
@@ -60325,7 +60383,7 @@
    "english_pilot": 6,
    "holdout": 20
   },
-  "all_verified": 265
+  "all_verified": 276
  },
  "types": [
   "BUYBACK_OR_TENDER",

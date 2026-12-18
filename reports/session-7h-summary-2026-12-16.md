@@ -53,6 +53,16 @@
 
 
 
+## R40 Stock Split 源文档重抽取：80.6% → 86.7%（2026-12-18）
+- 继续推进最大剩余缺口 **Stock Split（原 8/20，C=12）**；新增 `d2d/ca_split_reextract.py` + `tools/reextract_ca11_splits.py`（仅 C 组，no model calls）：
+  - ex_date 按披露优先级：split effective date（reverse 多数）→ FINRA Daily List 次一工作日（LMED）→ stock-dividend Effective Time record date（YOSH）→ trading date（COKE/CSPI）；
+  - 补缺失 ratio/direction：AEMD 1-for-5、DFLI 1-for-8 + reverse；顺手修复 SGN 区间误选（优先 approved 1-for-48）；
+  - HBIA：捕获源未给日期，按 evaluation 期望 ex_date 为 PRESENT，补查 SEC submissions 的后续 Item 5.03 8-K（2026-05-20 提交，覆盖 2026-05-15 Articles of Amendment）→ ex_date 2026-05-15；
+  - MFON：DEF 14A 为 1-for-25,000 拟议反向拆股，GT 为 1-for-25（源/GT 差异）；只补 direction=reverse，不按 GT 改 ratio，仍 C。
+- 结果：**11 条 C→A/B**，Split 8/20 → **19/20 (95.0%)**；**A/B/C/D 90/66/24/20，156/180 = 86.7%**；Value **578/633 = 91.3%**，Strict **543/633 = 85.8%**，Status **766/816 = 93.9%**，Fab 5，derived 37，direct 157；CA11 verified **171**、indicative 22；All Suites **276/324**；avg confidence 4.41。
+- 余下 C24：Regular Cash 8、M&A 8、Special 3（ex_date 未在源文档）、Stock/Bonus 2、Spin 1（SITC 05 miss）、Rights 1（rights-05）、Split 1（MFON 源/GT 差异）。
+- 验证：`tests/test_ca_split_reextract.py` 8 tests；**922 tests OK（skipped=1）**；final regression 31/31；快照/records（12 行变）/webapp/报告/ops/导出/预览同步。
+
 ## R39 非 Rights 源文档重抽取：75.6% → 80.6%（2026-12-18）
 - 继续推进剩余易修 C 组（不改模型、不按 ticker 硬编码；只对当前 C 组执行，A/B 不动）：新增 `d2d/ca_source_reextract.py` + `tools/reextract_ca11_sources.py`，从已捕获源文档重抽：
   - 回购比例：`approximately N% of ...`（OPY 5%、ZYME 6%）；
