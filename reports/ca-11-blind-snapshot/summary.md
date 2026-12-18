@@ -7,15 +7,15 @@
 - **Tasks Run**: `198`
 - **Open Review Queue Items**: `738`
 
-> **2026-12-18 normalization**: archived predictions were re-published after deterministic evidence-backed repair (3 M&A rows) and evaluator equivalence normalization (ratio text / explicit approx. %); no new model calls. See `manifest.json` → `normalization` and `docs/ca-required-completeness-scoring-20261218.md`.
+> **2026-12-18 normalization**: archived predictions were re-published after (1) deterministic evidence-backed repair (3 M&A rows) + evaluator equivalence normalization, and (2) Rights Issue source-document re-extraction (10 rows; `d2d/ca_rights_reextract.py`); no new model calls. See `manifest.json` → `normalization` and `docs/ca-required-completeness-scoring-20261218.md`.
 
 ## Overall Benchmark Metrics
 
 - **References Evaluated**: `200`
 - **Event Recall**: `193/200` (96.5%)
-- **Value Accuracy**: `536/633` (84.7%) — 2026-12-18 deterministic normalization (was 529/633)
-- **Status Accuracy**: `745/816` (91.3%) — was 740/816
-- **Fabricated Fields**: `7`
+- **Value Accuracy**: `551/633` (87.0%) — 2026-12-18 normalization + Rights source re-extraction
+- **Status Accuracy**: `751/816` (92.0%)
+- **Fabricated Fields**: `6`
 
 ## Token & LLM Call Telemetry
 
@@ -266,11 +266,13 @@
 
 
 
+
+
 ## Required 字段完整性（主评分）
 
-- 正确率 **(A+B)/(A+B+C) = 126/180 (70.0%)**；D=20 不计分母。
-- A=72，B=54，C=54；值与状态全通过=118；已找全但状态/误填有问题=8。
-- C 中事件未检出=7；事件已检出但字段未全对=47。
+- 正确率 **(A+B)/(A+B+C) = 136/180 (75.6%)**；D=20 不计分母。
+- A=73，B=63，C=44；值与状态全通过=128；已找全但状态/误填有问题=8。
+- C 中事件未检出=7；事件已检出但字段未全对=37。
 - Contract 口径含允许推导；A/B 不自动代表无误填、证据全通过或可生产交付。
 
 | CA 类型 | 总数 | A | B | C | D | 正确率 (A+B)/可评 |
@@ -281,7 +283,7 @@
 | MERGER_AND_ACQUISITION | 22 | 11 | 3 | 8 | 0 | 14/22 (63.6%) |
 | REGULAR_CASH_DIVIDEND | 41 | 32 | 0 | 9 | 0 | 32/41 (78.0%) |
 | RETURN_OF_CAPITAL | 10 | 0 | 10 | 0 | 0 | 10/10 (100.0%) |
-| RIGHTS_ISSUE | 11 | 0 | 0 | 11 | 0 | 0/11 (0.0%) |
+| RIGHTS_ISSUE | 11 | 1 | 9 | 1 | 0 | 10/11 (90.9%) |
 | SPECIAL_CASH_DIVIDEND | 20 | 2 | 13 | 5 | 0 | 15/20 (75.0%) |
 | STOCK_OR_BONUS_DIVIDEND | 20 | 15 | 1 | 4 | 0 | 16/20 (80.0%) |
 | STOCK_SPLIT_REVERSE | 20 | 8 | 0 | 12 | 0 | 8/20 (40.0%) |

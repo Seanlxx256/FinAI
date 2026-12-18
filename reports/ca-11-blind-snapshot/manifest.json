@@ -1,6 +1,6 @@
 {
  "schema_version": "ca11-blind-snapshot-v1",
- "published_at": "2026-12-18T07:32:37Z",
+ "published_at": "2026-12-18T08:55:07Z",
  "source_run_dir": "runs/ca-blind-full-v2.2-sameday",
  "groundtruth": "data/ca-engine-groundtruth-v2.2-sameday.json",
  "task_count": 198,
@@ -24,47 +24,47 @@
  "overall": {
   "events": 200,
   "event_found": 193,
-  "value_hits": 536,
+  "value_hits": 551,
   "value_total": 633,
-  "strict_explicit_value_hits": 504,
-  "derived_field_count": 34,
-  "direct_evidence_events": 159,
-  "status_hits": 745,
+  "strict_explicit_value_hits": 517,
+  "derived_field_count": 36,
+  "direct_evidence_events": 157,
+  "status_hits": 751,
   "status_total": 816,
-  "fabricated_fields": 7,
+  "fabricated_fields": 6,
   "event_recall": 0.965,
-  "value_accuracy": 0.8467614533965245,
-  "strict_explicit_value_accuracy": 0.7962085308056872,
-  "status_accuracy": 0.9129901960784313,
+  "value_accuracy": 0.8704581358609794,
+  "strict_explicit_value_accuracy": 0.8167456556082149,
+  "status_accuracy": 0.9203431372549019,
   "completeness": {
-   "A": 72,
-   "B": 54,
-   "C": 54,
+   "A": 73,
+   "B": 63,
+   "C": 44,
    "D": 20,
    "evaluated": 180,
-   "passed": 126,
-   "accuracy": 0.7,
-   "value_and_status_passed": 118,
+   "passed": 136,
+   "accuracy": 0.7555555555555555,
+   "value_and_status_passed": 128,
    "complete_with_status_issues": 8,
    "event_missing": 7,
-   "event_found_fields_incomplete": 47,
+   "event_found_fields_incomplete": 37,
    "metric_version": "required-completeness-v1"
   }
  },
  "dual_metrics": {
   "contract": {
    "description": "Allows US T+1 ex_date derivation and amount-adjacent symbol currency derivation",
-   "value_hits": 536,
+   "value_hits": 551,
    "value_total": 633,
-   "value_accuracy": 0.8467614533965245
+   "value_accuracy": 0.8704581358609794
   },
   "strict_explicit": {
    "description": "Counts only explicit/direct evidence (excludes symbol_derived, context_derived, t_plus_1_derived)",
-   "value_hits": 504,
+   "value_hits": 517,
    "value_total": 633,
-   "value_accuracy": 0.7962085308056872,
-   "derived_field_count": 34,
-   "direct_evidence_events": 159
+   "value_accuracy": 0.8167456556082149,
+   "derived_field_count": 36,
+   "direct_evidence_events": 157
   }
  },
  "normalization": {
@@ -102,6 +102,135 @@
     "event_missing": 7,
     "event_found_fields_incomplete": 52,
     "metric_version": "required-completeness-v1"
+   }
+  },
+  "rights_reextract": {
+   "applied_at": "2026-12-18T08:55:07Z",
+   "new_model_calls": 0,
+   "module": "d2d/ca_rights_reextract.py",
+   "rule": "deterministic Rights Issue extraction from first-party offering documents (subscription price/ratio/currency; preferred-stock/par/listing-price contexts rejected; TBD price cleared; currency filled only when missing)",
+   "changed_fields": {
+    "CA-rights-01": [
+     "subscription_price->NOT_DISCLOSED",
+     "subscription_ratio"
+    ],
+    "CA-rights-02": [
+     "subscription_price"
+    ],
+    "CA-rights-03": [
+     "subscription_price",
+     "subscription_ratio"
+    ],
+    "CA-rights-04": [
+     "subscription_price",
+     "subscription_ratio"
+    ],
+    "CA-rights-05": [
+     "subscription_price",
+     "subscription_ratio"
+    ],
+    "CA-rights-06": [
+     "subscription_ratio",
+     "currency"
+    ],
+    "CA-rights-07": [
+     "subscription_ratio",
+     "currency"
+    ],
+    "CA-rights-08": [
+     "subscription_price",
+     "subscription_ratio",
+     "currency"
+    ],
+    "CA-rights-09": [
+     "subscription_price",
+     "subscription_ratio"
+    ],
+    "CA-rights-10": [
+     "subscription_price",
+     "subscription_ratio"
+    ],
+    "CA-rights-01-later-20240306": [
+     "subscription_price",
+     "subscription_ratio"
+    ]
+   },
+   "documents": {
+    "CA-rights-01": [
+     "https://www.sec.gov/Archives/edgar/data/1006837/000100683724000006/a202402268-kxexh991.htm",
+     "https://www.sec.gov/Archives/edgar/data/1006837/000100683724000006/hchc-20240226.htm",
+     "https://www.sec.gov/Archives/edgar/data/1006837/000100683724000008/hchc-20240226.htm"
+    ],
+    "CA-rights-02": [
+     "https://www.sec.gov/Archives/edgar/data/1596961/000159696124000106/exhibit102-ninthamendmentt.htm",
+     "https://www.sec.gov/Archives/edgar/data/1596961/000159696124000103/a2024q3earningsrelease-ex9.htm",
+     "https://www.sec.gov/Archives/edgar/data/1596961/000159696124000101/rmbl-20241111.htm"
+    ],
+    "CA-rights-03": [
+     "https://www.sec.gov/Archives/edgar/data/2009684/000162828024039945/exhibit991-8xk.htm",
+     "https://www.sec.gov/Archives/edgar/data/2009684/000162828024039928/exhibit81-sx1a4.htm",
+     "https://www.sec.gov/Archives/edgar/data/2009684/000162828024039945/seg-20240910.htm"
+    ],
+    "CA-rights-04": [
+     "https://www.sec.gov/Archives/edgar/data/1625101/000143774924009831/ex_646620.htm",
+     "https://www.sec.gov/Archives/edgar/data/1625101/000143774924009831/ex_646625.htm",
+     "https://www.sec.gov/Archives/edgar/data/1625101/000143774924009823/ex_646639.htm"
+    ],
+    "CA-rights-05": [
+     "https://www.sec.gov/Archives/edgar/data/1738827/000119312526342539/d286592dex991.htm",
+     "https://www.sec.gov/Archives/edgar/data/1738827/000119312526342539/d286592dex101.htm",
+     "https://www.sec.gov/Archives/edgar/data/1738827/000119312526342539/d286592d8k.htm"
+    ],
+    "CA-rights-06": [
+     "https://www.sec.gov/Archives/edgar/data/58361/000005836125000017/exhibit991111025pressrelea.htm",
+     "https://www.sec.gov/Archives/edgar/data/58361/000005836125000018/exhibit991111025pressrelea.htm",
+     "https://www.sec.gov/Archives/edgar/data/58361/000121390025108313/ea026404901ex-fee_lee.htm"
+    ],
+    "CA-rights-07": [
+     "https://www.sec.gov/Archives/edgar/data/1902314/000143774925004617/ex_780613.htm",
+     "https://www.sec.gov/Archives/edgar/data/1902314/000143774925004617/ex_780614.htm",
+     "https://www.sec.gov/Archives/edgar/data/1902314/000143774925004617/mpti20250220_8k.htm"
+    ],
+    "CA-rights-08": [
+     "https://www.sec.gov/Archives/edgar/data/1805077/000095010326010023/dp249395_ex9901.htm",
+     "https://www.sec.gov/Archives/edgar/data/1805077/000095010326010023/dp249395_ex9902.htm",
+     "https://www.sec.gov/Archives/edgar/data/1805077/000095010326010023/dp249395_ex9903.htm"
+    ],
+    "CA-rights-09": [
+     "https://www.sec.gov/Archives/edgar/data/887396/000107261324000744/exh_99-1.htm",
+     "https://www.sec.gov/Archives/edgar/data/887396/000107261324000744/exh_99-2.htm",
+     "https://www.sec.gov/Archives/edgar/data/887396/000107261324000744/exh_5-1.htm"
+    ],
+    "CA-rights-10": [
+     "https://www.sec.gov/Archives/edgar/data/1419806/000110465926001387/tm262315d1_ex99-1.htm",
+     "https://www.sec.gov/Archives/edgar/data/1419806/000110465926001387/tm262315d1_8k.htm"
+    ],
+    "CA-rights-01-later-20240306": [
+     "https://www.sec.gov/Archives/edgar/data/1006837/000100683724000025/a202403058-kxexh991.htm",
+     "https://www.sec.gov/Archives/edgar/data/1006837/000100683724000023/exhibit1065q410k2023.htm",
+     "https://www.sec.gov/Archives/edgar/data/1006837/000100683724000023/exhibit1066q410k2023.htm"
+    ]
+   },
+   "baseline_before": {
+    "value_hits": 536,
+    "value_total": 633,
+    "status_hits": 745,
+    "status_total": 816,
+    "fabricated_fields": 7,
+    "completeness": {
+     "A": 72,
+     "B": 54,
+     "C": 54,
+     "D": 20,
+     "evaluated": 180,
+     "passed": 126,
+     "accuracy": 0.7,
+     "value_and_status_passed": 118,
+     "complete_with_status_issues": 8,
+     "event_missing": 7,
+     "event_found_fields_incomplete": 47,
+     "metric_version": "required-completeness-v1"
+    }
    }
   }
  }

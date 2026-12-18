@@ -16,7 +16,7 @@
 | PIT composed provenance recorded | PASS | composed R11 full run (LLM available) + R12 deterministic EW targeted rule-based |
 | Canada 19/19 evaluated + 1 blocked (ATD) | PASS | {'cases': 20, 'evaluated': 19, 'pass': 19, 'blocked': 1} |
 | webapp US dividend core6: 40 rows with ex_date+currency; table exposes Ex-date/Currency; snapshot=rules-only 36/40 | PASS | rows=40 ex=40 cur=40 snap=36/40 |
-| CSV/HTML/XLSX samples generated from 324 rows (all suites) | PASS | {'rows': 324, 'blind': 200, 'bad': 0, 'mismatch': 0, 'csv': 154961, 'xlsx': 569669, 'html': 298715} |
+| CSV/HTML/XLSX samples generated from 324 rows (all suites) | PASS | {'rows': 324, 'blind': 200, 'bad': 0, 'mismatch': 0, 'csv': 154578, 'xlsx': 569505, 'html': 298305} |
 | Field Check on non-blind rows: 0 contradictions (CA11 blind suite has separate dual metrics) | PASS | match-bad=0 mismatch-but-allmatch=0 |
 | webapp freshness gate | PASS | webapp data fresh (div=reports/run-snapshot-2026-12-16, blind=reports/ca-11-blind-snapshot) |
 | snapshot sha256 + <2MB | PASS | total=599955 bad=[] |
@@ -33,7 +33,7 @@
 | US holdout-20 no-registry rules-only: 5/20 core6 (announcement/amount/currency 20/20; record/pay/ex 5/20; all 15 failures missing date trio; disjoint from JGLO) | PASS | pass=5/20 fails_date_trio=True |
 | US holdout-20 auto-IR/Q4 rules-only: 14/20 core6 (recovered 9 vs registry-off 5/20; CAT/LMT/MDT/UNP fixed 2026-12-18; BLK/SO transient robots 403; Q4=9 discovered; no manual leads) | PASS | pass=14/20 fails_date_trio=True |
 | webapp confidence rigor: only BAC/NEE 5/5 (explicit ex-date+currency); 34 passes capped at 4; explicit-only core6 2/40 vs contract 36/40; derived fields tagged | PASS | five=[('BAC', '2026-10-21'), ('NEE', '2026-10-22')] explicit=2 avg=3.75 |
-| webapp CA11 required-field completeness: A/B/C/D 72/54/54/20, 126/180 = 70.0%; rows carry completeness_group; all suites 246 verified | PASS | groups={'B': 54, 'A': 72, 'C': 54, 'D': 20} comp=126/180 verified=246 |
+| webapp CA11 required-field completeness: A/B/C/D 73/63/44/20, 136/180 = 75.6%; Rights 10/11; rows carry completeness_group; all suites 256 verified | PASS | groups={'B': 63, 'A': 73, 'C': 44, 'D': 20} comp=136/180 verified=256 |
 | all event-level suites present: Canada-expanded 18/18 + English pilot 6/6 + holdout-20 auto 14/20 / registry-off 5/20 + AU/HK regions | PASS | cx=18/18 en=6/6 ho=14/20/5 |
 | ops latest reflects 324 rows (all suites) / 67 of 80 legacy pass | PASS | {'overall_cases': 80, 'overall_pass': 67, 'rows': 324, 'verified': 246, 'indicative': 66, 'blocked': 12} |
 | dividend snapshot 40 cases / 36 pass / 4 expected failures (core6 rules-only run) | PASS | fails=['DOV-2026-11-06', 'LOW-2026-08-28', 'MAR-2026-11-05', 'MCD-2026-09-17'] |

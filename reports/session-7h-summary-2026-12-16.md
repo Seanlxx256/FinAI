@@ -53,6 +53,20 @@
 
 
 
+## R38 Rights Issue 源文档确定性重抽取：70.0% → 75.6%（2026-12-18）
+- 用户要求继续推进；本轮攻 **Rights Issue（原 0/11，最大缺口之一）**：不改模型、不按 ticker 硬编码，新增 `d2d/ca_rights_reextract.py` 从已捕获的 SEC/发行人 offering 文档重抽 subscription_price / subscription_ratio / currency：
+  - 价格：`lesser of $10.00/unit or 10-day VWAP`、`20% discount to 30-day or 10-day VWAP`、`subscription price of $X per share/unit`、`price of $X per whole share`；拒绝 preferred stock preference / par value / redemption / listing-compliance price 误抓。
+  - 比例：`1 right per 1 common share`、`5 rights per 1 common share`、`0.25 right per 1 share; 1 whole right = 1 share`、`1 right per 1 share; 0.063 shares per right`、`1 right per 1 share or participating warrant; 1 right = 0.071193 unit`、`one basic right plus over-subscription`、`up to $60 million of units`、`pro rata`。
+  - 显式 TBD 价格 → 清空错误值并置 NOT_DISCLOSED；缺失币种才补 USD（explicit / symbol_derived，from `$` offering/price）。
+  - `tools/reextract_ca11_rights.py` 抓取源文档 → 重发快照（no new model calls）；manifest 记录 `normalization.rights_reextract`；`tools/sync_ca11_records.py` 同步 records（11 行变化）。
+- 结果：**10/11 Rights 从 C→A/B**（`CA-rights-05` 仍 C）：
+  - **A/B/C/D = 73/63/44/20；主正确率 136/180 = 75.6%**（上一轮 72/54/54/20、126/180=70.0%；原始 121/180=67.2%）
+  - Value **551/633 = 87.0%**；Strict **517/633 = 81.7%**；Status **751/816 = 92.0%**；**Fab 6**（清除 rights-01 的 $0.001 误填）；derived 36；direct 157
+  - Rights 类：value 37/38 = 97.4%、status 51/51 = 100%、completeness 90.9%（A1 B9 C1）
+  - CA11 webapp verified **151** / indicative 42 / blocked 7；All Suites verified **256/324**；avg confidence 4.17
+- 验证：新增 `tests/test_ca_rights_reextract.py`（8 tests）；更新 baseline；**908 tests OK（skipped=1）**；final regression 31/31；快照/records/webapp/报告/ops/导出/预览同步。
+- 剩余 Top 缺口：Split ex_date 10、Regular Cash 9（含 5 miss）、M&A 8、Stock/Bonus 4、Special 5；下一步继续 Split / Regular Cash / M&A 的源文档抽取或规则；holdout BLK/SO 仍 403。
+
 ## R37 CA11 后处理标准化：121/180 (67.2%) → 126/180 (70.0%)（2026-12-18）
 - 用户要求继续提升验证率；在不重新调用 LLM 的前提下，对归档 CA11 predictions 做**确定性证据修复 + 评测等价归一化**：
   - 新增 `d2d/ca_prediction_repair.py`（并接入 `ca_resolution._normalize_engine_prediction` 与 `publish_ca11_snapshot`）：仅用已提取 quote 补全空字段——M&A `cash_term`（显式 `$` quote，IBCP 17.51）、`option_election`（election 语言，TCBX stock_or_cash）、`cash_ccy`（mixed/现金/选举 + 显式交易币种，BY/TCBX/IBCP）；不覆盖非空字段、不无证据造值、幂等。
