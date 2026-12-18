@@ -48,6 +48,7 @@
   const CX = S.canada_expanded || {};
   const EN = S.english_pilot || {};
   const HO = S.holdout || {};
+  const COMPLETENESS = CA11.completeness || {};
   const rows = D.rows;
   let STATIC_MODE = false;
   let LOCAL_HELPER = "";
@@ -114,9 +115,11 @@
         + (CA11.model || "deepseek-v4.1-flash") + " · GT: " + (CA11.groundtruth || "v2.2-sameday")
         + " · dual metrics (Contract + Strict Explicit-Only)";
       $("#hero-total").textContent = num(CA11.events);
-      $("#hero-pass").textContent = (CA11.event_found || 0) + "/" + CA11.events;
-      if ($("#hero-pass-label")) $("#hero-pass-label").textContent = "EVENT RECALL · 11-CA BLIND (" + pct(CA11.event_recall || 0) + ")";
+      $("#hero-pass").textContent = COMPLETENESS.accuracy == null ? "N/A" : pct(COMPLETENESS.accuracy);
+      if ($("#hero-pass-label")) $("#hero-pass-label").textContent = "ACCURACY · (A+B)/EVALUABLE = " + (COMPLETENESS.passed || 0) + "/" + (COMPLETENESS.evaluated || 0);
       kpis = [
+        ["Accuracy · Required completeness", COMPLETENESS.accuracy == null ? "N/A" : pct(COMPLETENESS.accuracy), "(A+B)/evaluable = " + (COMPLETENESS.passed || 0) + "/" + (COMPLETENESS.evaluated || 0) + " · D excluded"],
+        ["A / B / C / D", ["A", "B", "C", "D"].map(g => COMPLETENESS[g] || 0).join(" / "), "A: all applicable · B: available complete · C: incomplete/wrong · D: not scored"],
         ["Event coverage", num(CA11.events), (CA11.action_type_count || 11) + " US CA families · blind (ticker, announcement_date) only"],
         ["Event recall", pct(CA11.event_recall || 0), (CA11.event_found || 0) + " / " + CA11.events + " detected · " + (CA11.verified || 0) + " verified · " + (CA11.indicative || 0) + " indicative · " + (CA11.blocked || 0) + " missed"],
         ["Value acc (Contract)", pct(CA11.value_accuracy || 0), (CA11.value_hits || 0) + " / " + (CA11.value_total || 0) + " · allows US T+1 ex-date & amount-adjacent '$'"],
@@ -125,7 +128,7 @@
         ["Model & tokens", num(CA11.total_calls || 0) + " calls", (CA11.model || "deepseek-v4.1-flash") + " · " + Math.round((CA11.input_tokens || 0) / 1000) + "K in / " + Math.round((CA11.output_tokens || 0) / 1000) + "K out · avg " + (CA11.avg_duration_s || 0) + "s/task"],
       ];
     } else if (state.suite === "holdout") {
-      $("#run-meta").textContent = "US dividend unseen-issuer holdout-20 · rules-only · registry-off (SEC-only) 5/20 vs auto-IR/Q4 12/20 · 0 LLM calls";
+      $("#run-meta").textContent = "US dividend unseen-issuer holdout-20 · rules-only · registry-off (SEC-only) " + (HO.registry_off_pass || 5) + "/" + (HO.cases || 20) + " vs auto-IR/Q4 " + (HO.auto_pass || 14) + "/" + (HO.cases || 20) + " · 0 LLM calls";
       $("#hero-total").textContent = num(HO.cases || 0);
       $("#hero-pass").textContent = (HO.auto_pass || 0) + "/" + (HO.cases || 0);
       if ($("#hero-pass-label")) $("#hero-pass-label").textContent = "AUTO-IR/Q4 PASS · HOLDOUT-20";
@@ -192,7 +195,7 @@
       if ($("#hero-pass-label")) $("#hero-pass-label").textContent = "VERIFIED · ALL SUITES";
       kpis = [
         ["Total events", num(list.length), "CA11 " + (CA11.events || 0) + " · Legacy " + (S.all_suites?.legacy || 80) + " · CA-exp " + (CX.cases || 0) + " · English " + (EN.cases || 0) + " · Holdout " + (HO.cases || 0)],
-        ["11-CA Blind recall", pct(CA11.event_recall || 0), (CA11.event_found || 0) + " / " + (CA11.events || 0) + " · 11 CA types"],
+        ["11-CA Accuracy · (A+B)/Evaluable", COMPLETENESS.accuracy == null ? "N/A" : pct(COMPLETENESS.accuracy), (COMPLETENESS.passed || 0) + " / " + (COMPLETENESS.evaluated || 0) + " · A/B/C/D " + ["A", "B", "C", "D"].map(g => COMPLETENESS[g] || 0).join("/") + " · Value " + pct(CA11.value_accuracy || 0) + " · Status " + pct(CA11.status_accuracy || 0)],
         ["Legacy core 67/80", (S.overall_pass || 0) + "/" + (S.overall_cases || 0), "US div " + (S.pass || 0) + "/" + (S.benchmark_cases || 40) + " · PIT " + (ND.pit_pass || 0) + "/" + (ND.pit_cases || 0) + " · CA " + (CA.pass || 0) + "/" + (CA.evaluated || 0)],
         ["Canada expanded", (CX.pass || 0) + " / " + (CX.cases || 0), "rules-only T1/T2; separate 18-name set"],
         ["English pilot", (EN.pass || 0) + " / " + (EN.cases || 0), "AU+HK; T1-F-only 4/6 · T1-F+T1D 6/6 · T1-F+T3 6/6"],
@@ -201,6 +204,21 @@
     }
     $("#kpis").innerHTML = kpis.map(([label, value, sub]) =>
       `<div class="kpi"><b>${esc(value)}</b><span>${esc(label)}</span><span class="kpi-sub">${esc(sub)}</span></div>`).join("");
+    const panel = $("#completeness-panel");
+    if (panel) {
+      panel.hidden = !["ca11_blind", "all"].includes(state.suite) || !CA11.completeness;
+      const scoreRow = (label, total, c) => `<tr><td>${esc(label)}</td><td>${total}</td>`
+        + ["A", "B", "C", "D"].map(g => `<td>${c[g] || 0}</td>`).join("")
+        + `<td>${c.accuracy == null ? "N/A" : pct(c.accuracy) + " (" + c.passed + "/" + c.evaluated + ")"}</td></tr>`;
+      $("#completeness-body").innerHTML = Object.entries(CA11.by_action_type || {})
+        .map(([type, b]) => scoreRow(TYPE_LABEL[type] || type, b.events, b.completeness || {})).join("")
+        + scoreRow("Total (D excluded from denominator)", CA11.events, COMPLETENESS);
+      $("#completeness-note").textContent = "Full-suite metrics (unaffected by the detail filters below): "
+        + (COMPLETENESS.value_and_status_passed || 0) + " events pass both value and status checks; "
+        + (COMPLETENESS.complete_with_status_issues || 0) + " A/B events still have fabrication or status issues. Group C: "
+        + (COMPLETENESS.event_missing || 0) + " events not detected; "
+        + (COMPLETENESS.event_found_fields_incomplete || 0) + " detected events with missing or incorrect required values.";
+    }
     bars($("#dist-status"), countBy(list, "status"), list.length, true);
     bars($("#dist-type"), countBy(list, "ca_type"), list.length, false);
     bars($("#dist-region"), countBy(list, "region"), list.length, false);
@@ -371,6 +389,7 @@
     const cards = [[`${m.duration_s || 0}s`, "Wall clock"]];
     if (r.suite === "ca11_blind") {
       cards.push(
+        [r.completeness_group || "—", "Required completeness group"],
         [num(m.documents || 0), "Source documents"],
         [m.discovery || "—", "Discovery channel"],
         [m.router_mode || "—", "Router mode"],

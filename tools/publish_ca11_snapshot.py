@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 import time
 from pathlib import Path
@@ -182,7 +183,7 @@ def publish_snapshot(run_dir: Path, snapshot_dir: Path = DEFAULT_SNAPSHOT_DIR,
         if tid is None and task.task_id in predictions_by_task:
             tid = task.task_id
         if tid is None:
-            continue
+            tid = f"missing:{task.ticker}:{task.announcement_date}"
         for rid in task.reference_ids:
             matched_refs.append(refs_by_id[rid])
             matched_task_ids.append(tid)
@@ -205,8 +206,14 @@ def publish_snapshot(run_dir: Path, snapshot_dir: Path = DEFAULT_SNAPSHOT_DIR,
         encoding="utf-8",
     )
     summary_src = run_dir / "summary.md"
+    from d2d.ca_completeness import render_completeness_markdown
     if summary_src.exists():
-        (snapshot_dir / "summary.md").write_text(summary_src.read_text(encoding="utf-8"), encoding="utf-8")
+        summary_text = summary_src.read_text(encoding="utf-8")
+        summary_text = re.sub(r"(?ms)^## Required 字段完整性（主评分）\n.*?(?=^## |\Z)", "", summary_text)
+        summary_text += "\n\n" + render_completeness_markdown(evaluation) + "\n"
+        (snapshot_dir / "summary.md").write_text(summary_text, encoding="utf-8")
+    else:
+        (snapshot_dir / "summary.md").write_text(render_completeness_markdown(evaluation) + "\n", encoding="utf-8")
 
     try:
         rel_gt = str(gt_path.resolve().relative_to(ROOT.resolve())).replace("\\", "/")

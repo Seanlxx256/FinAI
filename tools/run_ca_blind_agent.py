@@ -424,6 +424,7 @@ def _render_summary_md(args, out_dir: Path, cfg: dict, task_results: list[dict],
                        evaluation: dict, review_queue: list[dict], usage: dict) -> str:
     overall = evaluation.get("overall") or {}
     by_type = evaluation.get("by_action_type") or evaluation.get("by_type") or {}
+    from d2d.ca_completeness import render_completeness_markdown
     lines = [
         "# Blind Multi-CA Workflow B Evaluation Summary",
         "",
@@ -473,7 +474,9 @@ def _render_summary_md(args, out_dir: Path, cfg: dict, task_results: list[dict],
 
     lines.extend([
         "",
-        "## Per-CA Family Metrics",
+        render_completeness_markdown(evaluation),
+        "",
+        "## Per-CA Family Metrics (field-level diagnostics)",
         "",
         "| CA Action Type | Events | Event Recall | Value Accuracy | Status Accuracy | Fabricated |",
         "|---|---:|---:|---:|---:|---:|",

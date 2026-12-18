@@ -22,18 +22,19 @@ class AllSuitesWebappTests(unittest.TestCase):
     def test_holdout_rows_have_both_modes(self):
         rows = [r for r in self.rows if r.get("suite") == "holdout"]
         self.assertEqual(len(rows), 20)
-        self.assertEqual(sum(1 for r in rows if r["gt_match"]), 12)
-        self.assertEqual(sum(1 for r in rows if r["status"] == "verified"), 12)
+        self.assertEqual(sum(1 for r in rows if r["gt_match"]), 14)
+        self.assertEqual(sum(1 for r in rows if r["status"] == "verified"), 14)
         for r in rows:
             self.assertEqual(len(r["mode_results"]), 2)
             self.assertEqual(r["mode_results"][0]["mode"], "auto_ir")
             self.assertEqual(r["mode_results"][1]["mode"], "registry_off")
             self.assertEqual(r["mode_results"][0]["success"], r["gt_match"])
-        self.assertEqual(self.s["holdout"]["auto_pass"], 12)
+        self.assertEqual(self.s["holdout"]["auto_pass"], 14)
         self.assertEqual(self.s["holdout"]["registry_off_pass"], 5)
-        self.assertEqual(self.s["holdout"]["recovered"], ["BLK", "GIS", "MO", "PCAR", "QCOM", "SO", "UPS"])
-        self.assertEqual(self.s["holdout"]["field_accuracy_auto"]["record_date"], 12)
+        self.assertEqual(self.s["holdout"]["recovered"], ["CAT", "GIS", "LMT", "MDT", "MO", "PCAR", "QCOM", "UNP", "UPS"])
+        self.assertEqual(self.s["holdout"]["field_accuracy_auto"]["record_date"], 14)
         self.assertEqual(self.s["holdout"]["field_accuracy_registry_off"]["record_date"], 5)
+        self.assertEqual(self.s["holdout"]["auto_wall_minutes"], 14.1)
 
     def test_canada_expanded_and_english(self):
         cx = [r for r in self.rows if r.get("suite") == "canada_expanded"]
@@ -48,6 +49,21 @@ class AllSuitesWebappTests(unittest.TestCase):
         self.assertEqual(en[0]["tier_mode"]["t1f-only"]["pass"], 4)
         self.assertEqual(self.s["english_pilot"]["ablation"]["t1f-only"]["core_pass"], 4)
         self.assertEqual(self.s["canada_expanded"]["pass"], 18)
+
+    def test_ca11_completeness_and_all_verified(self):
+        c = self.s["ca11_blind"]["completeness"]
+        self.assertEqual([c[k] for k in ("A", "B", "C", "D")], [69, 52, 59, 20])
+        self.assertEqual((c["passed"], c["evaluated"]), (121, 180))
+        self.assertAlmostEqual(c["accuracy"], 121 / 180)
+        self.assertEqual(c["value_and_status_passed"], 115)
+        self.assertEqual(c["complete_with_status_issues"], 6)
+        groups = {}
+        for r in self.rows:
+            if r.get("suite") == "ca11_blind":
+                groups[r["completeness_group"]] = groups.get(r["completeness_group"], 0) + 1
+        self.assertEqual(groups, {"A": 69, "B": 52, "C": 59, "D": 20})
+        self.assertEqual(self.s["all_verified"], 241)
+        self.assertEqual(sum(1 for r in self.rows if r["status"] == "verified"), 241)
 
     def test_legacy_and_ca11_unchanged(self):
         self.assertEqual(sum(1 for r in self.rows if r.get("suite") == "ca11_blind"), 200)

@@ -928,7 +928,7 @@ def build_ca11_blind(blind_dir: Path | None = None, gt_path: Path | None = None)
         if tid is None and task.task_id in preds_by_task:
             tid = task.task_id
         if tid is None:
-            continue
+            tid = f"missing:{task.ticker}:{task.announcement_date}"
         for rid in task.reference_ids:
             matched_refs.append(refs_by_id[rid])
             matched_tids.append(tid)
@@ -1123,6 +1123,7 @@ def build_ca11_blind(blind_dir: Path | None = None, gt_path: Path | None = None)
             "id": f"ca11:{rid}",
             "suite": "ca11_blind",
             "reference_id": rid,
+            "completeness_group": erow["completeness_group"],
             "task_id": tid,
             "ticker": ticker,
             "region": "US",
@@ -1173,6 +1174,7 @@ def build_ca11_blind(blind_dir: Path | None = None, gt_path: Path | None = None)
     except ValueError:
         src_rel = str(src_dir)
     ca11_summary = {
+        "completeness": ov["completeness"],
         "events": ov.get("events", len(rows)),
         "event_found": ov.get("event_found", 0),
         "event_recall": ov.get("event_recall", 0.0),
@@ -1497,23 +1499,31 @@ def build_holdout() -> tuple[list[dict], dict]:
                  "missing": n.get("missing") or [], "got": _core_dict((n.get("got") or [{}])[0] if n.get("got") else {}),
                  "currency_basis": (b_noreg.get("currency_basis") or "missing"), "ex_date_basis": (b_noreg.get("ex_date_basis") or "missing")},
             ],
-            "note_default": "Unseen-issuer US dividend holdout-20; auto-IR/Q4 12/20 vs registry-off 5/20; see reports/us-dividend-holdout-20-2026-12-16.md",
+            "note_default": "Unseen-issuer US dividend holdout-20; auto-IR/Q4 14/20 vs registry-off 5/20 (2026-12-18 run; BLK/SO Q4 hosts returned transient robots 403); see reports/us-dividend-holdout-20-2026-12-16.md",
             "metrics": {"duration_s": 0, "calls": 0, "cost_usd": 0}, "model": "rules-only", "models": [],
             "escalation_reason": [], "direct_evidence": cb == "explicit" and eb == "explicit",
         })
     rows.sort(key=lambda r: r["ticker"])
     def acc(rows, field):
         return sum(1 for r in rows if field not in (r.get("missing") or []))
+    try:
+        _hs = json.loads((ROOT / "data/us-dividend-holdout-20-summary.json").read_text())
+        _auto = _hs.get("holdout_auto_ir") or {}
+        _noreg = _hs.get("holdout") or {}
+    except (OSError, ValueError):
+        _auto, _noreg = {}, {}
+    _auto_pass = sum(1 for r in rows if r["gt_match"])
+    _noreg_pass = sum(1 for r in rows if any(m["mode"] == "registry_off" and m["success"] for m in r.get("mode_results") or []))
     summary = {
-        "cases": len(rows), "auto_pass": sum(1 for r in rows if r["gt_match"]),
-        "registry_off_pass": sum(1 for r in rows if any(m["mode"] == "registry_off" and m["success"] for m in r.get("mode_results") or [])),
+        "cases": len(rows), "auto_pass": _auto_pass,
+        "registry_off_pass": _noreg_pass,
         "field_accuracy_auto": {f: acc(rows, f) for f in CORE6},
         "field_accuracy_registry_off": {f: sum(1 for r in rows if f not in ((next((m for m in (r.get("mode_results") or []) if m["mode"] == "registry_off"), {})).get("missing") or [])) for f in CORE6},
         "recovered": sorted(r["ticker"] for r in rows if r["gt_match"] and not any(m["mode"] == "registry_off" and m["success"] for m in r.get("mode_results") or [])),
-        "auto_wall_minutes": 16.2, "registry_off_wall_minutes": 2.0,
+        "auto_wall_minutes": _auto.get("wall_minutes", 16.2), "registry_off_wall_minutes": _noreg.get("wall_minutes", 2.0),
         "explicit_only_core6": sum(1 for r in rows if r["gt_match"] and r["currency_basis"] == "explicit" and r["ex_date_basis"] == "explicit"),
         "source": "reports/us-dividend-holdout-20-auto-results.json + reports/us-dividend-holdout-20-results.json + data/us-dividend-holdout-20-gt.json + data/us-dividend-holdout-20-basis.json",
-        "note": "Entity holdout: 20 unseen US issuers, no manual IR leads; auto-IR/Q4 12/20 vs registry-off 5/20; announcement/amount/currency 20/20 in both; failures miss record/payment/ex-date.",
+        "note": f"Entity holdout: 20 unseen US issuers, no manual IR leads; auto-IR/Q4 {_auto_pass}/20 vs registry-off {_noreg_pass}/20; announcement/amount/currency 20/20 in both; auto failures miss date trio (BLK also currency due transient Q4 robots 403 on 2026-12-18).",
     }
     return rows, summary
 

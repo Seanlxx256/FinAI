@@ -2,6 +2,8 @@
 
 > 目的：回答“如果这个 agent 真的从没见过这个股票 / 没有预置注册表，还能不能保持 90% 和这么快？”
 > 做法：冻结当前规则（HEAD `34d714300`），新建 20 只 **JGLO-46 之外、此前所有 watchlist/开发文件均未出现** 的美股股息发行人，**不提供任何 IR home / Q4 feed / IR lead**（仅有通用 EDGAR CIK 主数据），rules-only 跑同一 core6 任务。
+> **2026-12-18 更新**：auto-IR/Q4 重跑 **14/20**（上一轮 12/20；修复 CAT/LMT/MDT/UNP；BLK/SO 当日 Q4 主机 robots 403 未过，见 §10）。下面 §0–§7 的历史数字保留作审计。
+>
 > **2026-12-16 18:45 重要修正**：下面 §0–§7 的 5/20 是 **registry-off 消融**（IR 注册表为空，且当前 `run_independent_discovery` 在 `ir_home` 缺失时不会自动探索 IR，直接 `not_configured` 只读 SEC）。**IR 调研本来是 agent 的一部分，Q4 也应该用**；不能把 5/20 当作“未见发行人完整 agent 能力”的上限。仓库已有 `tools/build_issuer_registry.py`（SEC 年报→官网→候选 host→Q4 feed 自动发现）；我们已为同一 20 只 holdout 自动构建 IR/Q4 注册表（无手工 lead）并复跑：**12/20 = 60%**（比 5/20 高 7 题；6 题由 Q4 通道恢复、1 题由 IR 页面恢复；announcement/amount/currency 仍 20/20；record/pay/ex 12/20；~16.2 分钟墙钟）。剩余 8 题是自动发现质量/403/Q4 feed 未直接接入等实现缺口；详见 **§8**。
 > 结果一句话（registry-off）：**announcement / amount / currency 20/20 全对；record / pay / ex-date 只有 5/20；core6 通过 5/20 = 25%**；auto-IR 重跑后 **12/20 = 60%**。快是因为跳过 IR，不是泛化好。
 
@@ -154,3 +156,29 @@ python3 tools/run_incident_tasks.py \
 - 按用户要求，currency 无显式写法时不再从任意 `$` 推断；只有候选显式币种/XBRL、或**紧邻金额**的 `US$`/`USD`（explicit）与 `$`（symbol_derived，仅 US benchmark 语境）可接受；否则 currency 记为 missing。ex_date 的 T+1 推导与 currency 推导均不计 direct authority。
 - 重审 holdout：registry-off 仍 5/20（pass currency：explicit 2、symbol 3；ex_date 全 T+1；explicit-only 0/20）；auto-IR 仍 12/20（currency：explicit 3、symbol 8、amount-context 1；ex_date explicit 1；explicit-only 0/20）。失败数不变；严格口径下 BLK/MO/UPS 等失败题会额外列出 currency missing。
 - 详细规则与 40 题基准审计见 `reports/us-dividend-core6-2026-12-16.md` §9。
+
+
+## 10. 2026-12-18 auto-IR/Q4 重跑：14/20（+4 新恢复；BLK/SO 遇 transient host block）
+
+用户要求继续做 CA11/验证率提升后，本轮先做 holdout 自动 IR/Q4 接入与解析修复（代码/注册表改动见提交历史；2026-12-18 run HEAD `47e274cb8`）。
+
+### 10.1 修复项（均通用规则，无按 ticker 人工 lead）
+1. **Q4 无年份日期解析**（`d2d/sources/q4.py`）：Q4 release 常见 "payable Nov. 19 ... record Oct. 26" 不带年份；按 announcement date 推断 record/pay 年份，并处理跨年 rollover；修复 **CAT**。
+2. **IR dividend-path 链接优先**（`d2d/us_discovery.py`）：在窄 article budget 下把含 `dividend/distribution` 的链接排到其他 release 前；使 LMT/MDT/TXN 等的 dividend release 不再被其他新闻挤出。
+3. **发布日 fallback**：当 canonical/og 匹配但页面无标准时间标记时，支持 date/publish class（UNP）、ITEMDATE/datePublished metadata（LMT）、可见 dateline；修复 **UNP/LMT**。
+4. **Canonical 与 host 等价**（`d2d/content/official_article.py`）：允许 canonical 列表中一个 article 匹配（LMT 同时给出站点根 + article canonical）；`www.` 与裸域等价（UNP `up.com` -> `www.up.com`）。
+5. **ordinary share 措辞**（`d2d/extract.py`）：金额正则与 `has_distribution_content` 接受 `$0.72 per ordinary share`，并支持 "payable on ..."；修复 **MDT**。
+6. **Auto-IR 通用清洗**（`tools/sanitize_auto_ir_registry.py`）：Q4 origin 优先；拒绝模板/无关子域（sustainability/connect/...）；优先 discovery 中实际可达的 news/newsroom host（MDT -> news.medtronic.com）；article/PDF/annual/product 页回退 news host 或 homepage。raw 仅重探 MDT/LMT（builder + bad-subdomain denylist；LMT -> news.lockheedmartin.com）。
+
+### 10.2 结果（live run 2026-12-18 14:49–15:03，4 workers，14.1 min）
+- **14/20 = 70%** core6；较 2026-12-16（12/20）**新恢复 4 题：CAT（Q4）、LMT（newsroom）、MDT（newsroom）、UNP（date class）**；相对 registry-off 5/20 恢复 9 题。
+- 通过：ABT, BAX, CAT, CPB, GIS, GS, HLT, LMT, MDT, MO, PCAR, QCOM, UNP, UPS（SEC-only 5；Q4 5；IR 4）。
+- 失败：BLK（另缺 currency）、ETN、SO、TGT、TJX、TXN（均缺 record/pay/ex-date 三元组）。
+- **BLK / SO 说明**：两题在 2026-12-16 均通过（Q4）；2026-12-18 run 中 `ir.blackrock.com` 与 `investor.southerncompany.com` 的 robots.txt 返回 403（Cloudflare/anti-bot），discovery 按策略将 host 视为 off limits；非代码回归。离线回放 2026-12-16 缓存的 2026 Q4 feed，新解析器仍可完整抽取（BLK 5.73 / record 12-08 / pay 12-22；SO record 11-16 / pay 12-07）。待主机恢复后预期 **16/20**。
+- 真正剩余缺口：ETN（自动发现失败/403）、TGT（archive 为 JS，未暴露 /press/release 链接；无 Q4）、TJX（investor.tjx.com robots 401/403）、TXN（TI newsroom 列表未含 10-15 release；investor.ti.com 403）。
+
+### 10.3 产物
+- `reports/us-dividend-holdout-20-auto-results.json`（14/20）、`reports/us-dividend-holdout-20-auto-reflection-2026-12-18.json`、`reports/us-dividend-holdout-20-auto-run-2026-12-18.log`
+- `data/us-dividend-holdout-20-summary.json`（`holdout_auto_ir`: pass 14, previous_round_pass 12, recovered_this_round `[CAT,LMT,MDT,UNP]`, recovered_vs_no_registry 9, channel_attribution, provenance）、`data/us-dividend-holdout-20-basis.json`
+- `data/watchlists/us-dividend-holdout-20-2026-12-16/{auto_sources.json,auto_ir.json,auto_registry_manifest.json,auto_registry/}`；`tools/sanitize_auto_ir_registry.py`、`tools/update_holdout_auto_artifacts.py`
+- 测试：`tests/test_q4.py`（无年份/跨年）、`tests/test_holdout_discovery_fixes.py`（ordinary-share/canonical/publication/sanitizer）；全套测试与 final regression 同步。

@@ -53,6 +53,17 @@
 
 
 
+## R36 合并远端 CA11 completeness + holdout auto-IR 修复（2026-12-18）
+- **整合远端 `d14aaa49b`（CA11 required-field completeness + English webapp）**：以 merge 方式并入，保留本地 All Suites 324 行与 holdout 改动；冲突仅在 `webapp/{app.js,index.html,data.js}`，全部解决并重建。
+  - Webapp CA11 主正确率改为 **(A+B)/(A+B+C) = 121/180 = 67.2%**（A/B/C/D = 69/52/59/20；D=退市+停牌不计分母），按类型表 + 行详情 `completeness_group`；Event recall 96.5%、Value Contract 83.6%、Strict 78.5%、Status 90.7%、Fab 7 保留为诊断。规范 `docs/ca-required-completeness-scoring-20261218.md`。
+  - All Suites 324 行：CA11 200 + Legacy 80 + Canada Expanded 18 + English Pilot 6 + Holdout 20；合并后 **verified 241/324**（holdout 14）；completeness 面板仅在 CA11/All 显示。
+- **Holdout auto-IR/Q4 修复与重跑 14/20**（previous 12/20；**+CAT/LMT/MDT/UNP**；recovered vs registry-off 9）：
+  - Q4 无年份 record/pay 日期按 announcement 推断（`d2d/sources/q4.py`）；IR dividend-path 链接优先 + 发布日 fallback（`d2d/us_discovery.py`）；canonical 多值/www 等价（`official_article.py`）；ordinary-share 措辞（`extract.py`）；auto-IR 通用清洗 `tools/sanitize_auto_ir_registry.py`（Q4 origin / 拒 bad subdomain / 优先可达 news host；MDT->news.medtronic.com，LMT->news.lockheedmartin.com）。
+  - 2026-12-18 run（HEAD `47e274cb8`，4 workers，14.1 min）：**14/20**；失败 BLK(另缺 currency)/ETN/SO/TGT/TJX/TXN。**BLK/SO 为当日 Q4 主机 robots 403 transient**（2026-12-16 曾通过；离线缓存验证新解析仍能抽出完整字段；预期恢复后 16/20）；真正剩余缺口 ETN/TGT/TJX/TXN。
+  - 产物：`reports/us-dividend-holdout-20-auto-results.json`、`data/us-dividend-holdout-20-{summary,basis}.json`、`reports/us-dividend-holdout-20-auto-{run,reflection}-2026-12-18.*`、`tools/{sanitize_auto_ir_registry,update_holdout_auto_artifacts}.py`、`tests/test_holdout_discovery_fixes.py`。
+- **Webapp/运维同步**：`webapp/data.json|js` 324 行 rebuilt；`data/webapp-run.json` rows=324；ops rows=324 / verified=241；导出 CSV/HTML/XLSX 324 行；预览图 `preview-all-suites.png`（67.2% completeness + 241/324）与 `preview-holdout.png`（14/20）；`webapp/README` 记录 2026-12-18 合并。
+- **验证**：**892 tests OK（skipped=1）**；`final_regression` **31/31**；`check_webapp_fresh` 通过。
+
 ## Webapp 补齐所有事件级 case：All Suites (324)（2026-12-17 19:20）
 - 合并后在 webapp 新增 3 套此前未展示的 case 集合并设 **All Suites (324)** 为默认视图：
   - **Canada Expanded（18）**：18 家扩充 TSX 发行人，rules-only **18/18** core+all pass；与 legacy Canada pilot 20（19+ATD blocked）分开；
