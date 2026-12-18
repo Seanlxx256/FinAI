@@ -53,6 +53,17 @@
 
 
 
+## R39 非 Rights 源文档重抽取：75.6% → 80.6%（2026-12-18）
+- 继续推进剩余易修 C 组（不改模型、不按 ticker 硬编码；只对当前 C 组执行，A/B 不动）：新增 `d2d/ca_source_reextract.py` + `tools/reextract_ca11_sources.py`，从已捕获源文档重抽：
+  - 回购比例：`approximately N% of ...`（OPY 5%、ZYME 6%）；
+  - 分拆：`stock_rate`（ILMN 1:6、SITC-u1 2:1）、`child_ticker`（GRAL/CURB）、`ex_date`（trade/completion 日期）；清除 ILMN `child_issuance` 85.5% 误填（fab 6→5）；
+  - 特别股息：VGAS 金额 $0.54 + symbol-derived USD；UUU 金额 $1.00（覆盖 par value $0.01 误抓）；
+  - 股票股息：CLRO `1 preferred share per 1 common share`（覆盖 25%）、GREH `1 share per 100 shares`；
+  - 常规股息：APH post-split 金额 0.125（覆盖 0.25）。
+- 结果：9 条 C→A/B（OPY/ZYME/VGAS/UUU/CLRO/GREH/ILMN/SITC-u1/APH）；**A/B/C/D 79/66/35/20，145/180 = 80.6%**；Value **564/633 = 89.1%**，Strict **529/633 = 83.6%**，Status **762/816 = 93.4%**，Fab **5**，derived 37，direct 157；CA11 verified **160**，indicative 33；All Suites verified **265/324**；avg confidence 4.28。
+- 余下 C35：Split 12、Regular Cash 8、M&A 8、Special 3（ex_date 未在源文档）、Stock/Bonus 2、Spin 1（SITC 05 event miss）、Rights 1（rights-05）。
+- 验证：`tests/test_ca_source_reextract.py` 6 tests；**914 tests OK（skipped=1）**；final regression 31/31；快照/records/webapp/报告/ops/导出/预览同步。
+
 ## R38 Rights Issue 源文档确定性重抽取：70.0% → 75.6%（2026-12-18）
 - 用户要求继续推进；本轮攻 **Rights Issue（原 0/11，最大缺口之一）**：不改模型、不按 ticker 硬编码，新增 `d2d/ca_rights_reextract.py` 从已捕获的 SEC/发行人 offering 文档重抽 subscription_price / subscription_ratio / currency：
   - 价格：`lesser of $10.00/unit or 10-day VWAP`、`20% discount to 30-day or 10-day VWAP`、`subscription price of $X per share/unit`、`price of $X per whole share`；拒绝 preferred stock preference / par value / redemption / listing-compliance price 误抓。

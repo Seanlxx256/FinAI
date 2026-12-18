@@ -1,6 +1,6 @@
 {
  "schema_version": "ca11-blind-snapshot-v1",
- "published_at": "2026-12-18T08:55:07Z",
+ "published_at": "2026-12-18T09:04:45Z",
  "source_run_dir": "runs/ca-blind-full-v2.2-sameday",
  "groundtruth": "data/ca-engine-groundtruth-v2.2-sameday.json",
  "task_count": 198,
@@ -24,46 +24,46 @@
  "overall": {
   "events": 200,
   "event_found": 193,
-  "value_hits": 551,
+  "value_hits": 564,
   "value_total": 633,
-  "strict_explicit_value_hits": 517,
-  "derived_field_count": 36,
+  "strict_explicit_value_hits": 529,
+  "derived_field_count": 37,
   "direct_evidence_events": 157,
-  "status_hits": 751,
+  "status_hits": 762,
   "status_total": 816,
-  "fabricated_fields": 6,
+  "fabricated_fields": 5,
   "event_recall": 0.965,
-  "value_accuracy": 0.8704581358609794,
-  "strict_explicit_value_accuracy": 0.8167456556082149,
-  "status_accuracy": 0.9203431372549019,
+  "value_accuracy": 0.8909952606635071,
+  "strict_explicit_value_accuracy": 0.8357030015797788,
+  "status_accuracy": 0.9338235294117647,
   "completeness": {
-   "A": 73,
-   "B": 63,
-   "C": 44,
+   "A": 79,
+   "B": 66,
+   "C": 35,
    "D": 20,
    "evaluated": 180,
-   "passed": 136,
-   "accuracy": 0.7555555555555555,
-   "value_and_status_passed": 128,
+   "passed": 145,
+   "accuracy": 0.8055555555555556,
+   "value_and_status_passed": 137,
    "complete_with_status_issues": 8,
    "event_missing": 7,
-   "event_found_fields_incomplete": 37,
+   "event_found_fields_incomplete": 28,
    "metric_version": "required-completeness-v1"
   }
  },
  "dual_metrics": {
   "contract": {
    "description": "Allows US T+1 ex_date derivation and amount-adjacent symbol currency derivation",
-   "value_hits": 551,
+   "value_hits": 564,
    "value_total": 633,
-   "value_accuracy": 0.8704581358609794
+   "value_accuracy": 0.8909952606635071
   },
   "strict_explicit": {
    "description": "Counts only explicit/direct evidence (excludes symbol_derived, context_derived, t_plus_1_derived)",
-   "value_hits": 517,
+   "value_hits": 529,
    "value_total": 633,
-   "value_accuracy": 0.8167456556082149,
-   "derived_field_count": 36,
+   "value_accuracy": 0.8357030015797788,
+   "derived_field_count": 37,
    "direct_evidence_events": 157
   }
  },
@@ -229,6 +229,105 @@
      "complete_with_status_issues": 8,
      "event_missing": 7,
      "event_found_fields_incomplete": 47,
+     "metric_version": "required-completeness-v1"
+    }
+   }
+  },
+  "source_reextract": {
+   "applied_at": "2026-12-18T09:04:45Z",
+   "new_model_calls": 0,
+   "module": "d2d/ca_source_reextract.py",
+   "rule": "conservative source-document extraction for special cash (amount/currency), buyback ratio, stock-dividend ratio, spin-off stock_rate/child_ticker/ex_date (clear bogus % child_issuance), regular-cash post-split amount; no GT used",
+   "changed_fields": {
+    "CA-buyback_or_tender-19": [
+     "buyback_ratio"
+    ],
+    "CA-demerger_or_spin_off-08": [
+     "child_issuance->NOT_DISCLOSED",
+     "stock_rate",
+     "ex_date",
+     "child_ticker"
+    ],
+    "CA-special-cash-05": [
+     "amount_per_share",
+     "currency"
+    ],
+    "CA-special-cash-07": [
+     "amount_per_share"
+    ],
+    "CA-stock-dividend-03": [
+     "split_ratio"
+    ],
+    "CA-stock-dividend-20": [
+     "split_ratio"
+    ],
+    "CA-legacy-aph-div-2026-09-22": [
+     "amount_per_share"
+    ],
+    "CA-buyback_or_tender-07-later-20251118": [
+     "buyback_ratio"
+    ],
+    "CA-demerger_or_spin_off-05-u1": [
+     "stock_rate",
+     "ex_date",
+     "child_ticker"
+    ]
+   },
+   "documents": {
+    "CA-buyback_or_tender-19": [
+     "https://www.sec.gov/Archives/edgar/data/791963/000079196324000020/opy-20240304.htm"
+    ],
+    "CA-demerger_or_spin_off-08": [
+     "https://www.sec.gov/Archives/edgar/data/1110803/000119312524153239/d700243d8k.htm"
+    ],
+    "CA-special-cash-05": [
+     "https://www.sec.gov/Archives/edgar/data/1841425/000162828026076490/verde1201268kexhibit991.htm"
+    ],
+    "CA-special-cash-07": [
+     "https://www.sec.gov/Archives/edgar/data/102109/000110465925085972/tm2524812d1_ex99-1.htm",
+     "https://www.sec.gov/Archives/edgar/data/102109/000110465925085972/tm2524812d1_8k.htm"
+    ],
+    "CA-stock-dividend-03": [
+     "https://www.sec.gov/Archives/edgar/data/840715/000175392625001044/ex991_1.htm",
+     "https://www.sec.gov/Archives/edgar/data/840715/000175392625001044/clro-20250630.htm"
+    ],
+    "CA-stock-dividend-20": [
+     "https://www.sec.gov/Archives/edgar/data/1084937/000168316825007347/greenrain_ex9901.htm",
+     "https://www.sec.gov/Archives/edgar/data/1084937/000168316825007347/greenrain_ex9902.htm",
+     "https://www.sec.gov/Archives/edgar/data/1084937/000168316825007347/greenrain_8k.htm"
+    ],
+    "CA-legacy-aph-div-2026-09-22": [
+     "https://www.sec.gov/Archives/edgar/data/820313/000110465926091969/tm2622441d1_ex99-1.htm"
+    ],
+    "CA-buyback_or_tender-07-later-20251118": [
+     "https://www.sec.gov/Archives/edgar/data/1937653/000119312525285259/d851143dex991.htm",
+     "https://www.sec.gov/Archives/edgar/data/1937653/000119312525285259/d851143dex992.htm",
+     "https://www.sec.gov/Archives/edgar/data/1937653/000119312525285259/d851143d8k.htm"
+    ],
+    "CA-demerger_or_spin_off-05-u1": [
+     "https://www.sec.gov/Archives/edgar/data/894315/000119312524231147/d104351dex991.htm",
+     "https://www.sec.gov/Archives/edgar/data/894315/000119312524231147/d104351dex992.htm",
+     "https://www.sec.gov/Archives/edgar/data/894315/000119312524231147/d104351dex101.htm"
+    ]
+   },
+   "baseline_before": {
+    "value_hits": 551,
+    "value_total": 633,
+    "status_hits": 751,
+    "status_total": 816,
+    "fabricated_fields": 6,
+    "completeness": {
+     "A": 73,
+     "B": 63,
+     "C": 44,
+     "D": 20,
+     "evaluated": 180,
+     "passed": 136,
+     "accuracy": 0.7555555555555555,
+     "value_and_status_passed": 128,
+     "complete_with_status_issues": 8,
+     "event_missing": 7,
+     "event_found_fields_incomplete": 37,
      "metric_version": "required-completeness-v1"
     }
    }

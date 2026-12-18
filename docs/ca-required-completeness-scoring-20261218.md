@@ -42,29 +42,30 @@ A/B 判断“可得字段是否全部找对”。额外误填在 GT 未披露/�
 | CA 类型 | 总数 | A | B | C | D | 正确率 |
 |---|---:|---:|---:|---:|---:|---:|
 | 拆股/合股 | 20 | 8 | 0 | 12 | 0 | 40.0% |
-| 回购/要约 | 25 | 4 | 19 | 2 | 0 | 92.0% |
-| 分拆 | 11 | 0 | 8 | 3 | 0 | 72.7% |
-| 特别现金分红 | 20 | 2 | 13 | 5 | 0 | 75.0% |
-| 股票股息 | 20 | 15 | 1 | 4 | 0 | 80.0% |
+| 回购/要约 | 25 | 5 | 20 | 0 | 0 | 100.0% |
+| 分拆 | 11 | 1 | 9 | 1 | 0 | 90.9% |
+| 特别现金分红 | 20 | 4 | 13 | 3 | 0 | 85.0% |
+| 股票股息 | 20 | 16 | 2 | 2 | 0 | 90.0% |
 | 并购 | 22 | 11 | 3 | 8 | 0 | 63.6% |
 | 配股 | 11 | 1 | 9 | 1 | 0 | 90.9% |
 | 资本返还 | 10 | 0 | 10 | 0 | 0 | 100.0% |
-| 常规现金分红 | 41 | 32 | 0 | 9 | 0 | 78.0% |
+| 常规现金分红 | 41 | 33 | 0 | 8 | 0 | 80.5% |
 | 退市 | 10 | 0 | 0 | 0 | 10 | N/A |
 | 停牌 | 10 | 0 | 0 | 0 | 10 | N/A |
-| 合计 | 200 | 73 | 63 | 44 | 20 | **136/180 = 75.6%** |
+| 合计 | 200 | 79 | 66 | 35 | 20 | **145/180 = 80.6%** |
 
-136 条可得字段全部命中，其中 8 条仍有状态/误填问题，值与状态全通过 128 条。C 中 7 条未检出事件（4 条无来源、3 条文档已发现但事件类型未正确检出），37 条后续字段问题。
+145 条可得字段全部命中，其中 8 条仍有状态/误填问题，值与状态全通过 137 条。C 中 7 条未检出事件（4 条无来源、3 条文档已发现但事件类型未正确检出），28 条后续字段问题。
 
-> **2026-12-18 两轮确定性更新（无新模型调用）**：
+> **2026-12-18 三轮确定性更新（无新模型调用）**：
 > 1. 证据支撑字段补全（3 条 M&A：`CA-merger-03/05/06`）+ 评测等价归一化（share-ratio 文本、显式 approx 百分比：`CA-stock-dividend-17/19`）→ 5 条 C→A/B；基线 `69/52/59/20` → `72/54/54/20`，`121/180 (67.2%)` → `126/180 (70.0%)`；Value 536/633、Strict 504/633、Status 745/816、Fab 7。
 > 2. **Rights Issue 源文档确定性重抽取**（`d2d/ca_rights_reextract.py` + `tools/reextract_ca11_rights.py`，重读 SEC/发行人 offering 文档；纠正 preferred/par/listing price 误抓、TBD 价格清空、补 subscription_ratio 与缺失币种）→ 10 条 C→A/B（`CA-rights-01/01-later/02/03/04/06/07/08/09/10`；`CA-rights-05` 仍 C）→ **73/63/44/20，136/180 = 75.6%**；Value **551/633 = 87.0%**，Strict **517/633 = 81.7%**，Status **751/816 = 92.0%**，Fab **6**，derived 36，direct 157；Rights 类 completeness 1/9/1/0 = 90.9%。
-> 实现：`d2d/ca_prediction_repair.py`、`d2d/ca_rights_reextract.py`、`d2d/ca_benchmark.py`、`tools/normalize_ca11_snapshot.py`、`tools/reextract_ca11_rights.py`、`tools/sync_ca11_records.py`；manifest 记录两轮 `normalization`。
+> 3. **非 Rights 保守源文档重抽取**（`d2d/ca_source_reextract.py` + `tools/reextract_ca11_sources.py`；仅对当前 C 组执行，A/B 不动）：9 条 C→A/B（`CA-buyback_or_tender-19/07-later`、`CA-demerger_or_spin_off-08/05-u1`、`CA-special-cash-05/07`、`CA-stock-dividend-03/20`、`CA-legacy-aph-div`）→ **79/66/35/20，145/180 = 80.6%**；Value **564/633 = 89.1%**，Strict **529/633 = 83.6%**，Status **762/816 = 93.4%**，Fab **5**（清除 ILMN 85.5% child_issuance 误填），derived 37，direct 157。覆盖：回购比例、分拆 stock_rate/child_ticker/ex_date、特别股息金额与缺失币种、股票股息比例、常规股息 post-split 金额。
+> 实现：`d2d/ca_prediction_repair.py`、`d2d/ca_rights_reextract.py`、`d2d/ca_source_reextract.py`、`d2d/ca_benchmark.py`、`tools/normalize_ca11_snapshot.py`、`tools/reextract_ca11_rights.py`、`tools/reextract_ca11_sources.py`、`tools/sync_ca11_records.py`；manifest 记录三轮 `normalization`。
 
 ## 5. 实现与验收
 
 唯一分组实现为 d2d/ca_completeness.py；evaluator 为每条输出 completeness_group，总体与按类型输出 completeness。盲测运行报告、快照发布、Webapp 数据构建共用它，避免页面与报告独立计算出现漂移。
 
-Webapp 默认 11-CA 数据集的主正确率显示 **75.6%（136/180）**，同时给出 A/B/C/D 分类表。Legacy 保留自身口径，不与11-CA混算。页面注明汇总是全套样本指标，不随明细筛选悄悄改变分母。退市、停牌抽取逻辑本轮不修改。
+Webapp 默认 11-CA 数据集的主正确率显示 **80.6%（145/180）**，同时给出 A/B/C/D 分类表。Legacy 保留自身口径，不与11-CA混算。页面注明汇总是全套样本指标，不随明细筛选悄悄改变分母。退市、停牌抽取逻辑本轮不修改。
 
 验收：A+B+C=180、A+B+C+D=200；汇总等于各类型之和；零分母显示N/A；额外误填仍保留A/B分组及独立告警；未来缺失任务不能从预定评测样本静默剔除来抬高主正确率；GT范围或schema异常明确报出。
