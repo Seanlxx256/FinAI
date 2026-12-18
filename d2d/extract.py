@@ -29,7 +29,7 @@ AMOUNT_RX = re.compile(
 # anchored even though the class name sits in between.
 DIVIDEND_SHARE_AMOUNT_RX = re.compile(
     r"dividend[^.\n]{0,90}?(?P<cur>US\$|C\$|\$)\s?(?P<amt>\d+\.\d{2,4})"
-    r"\s+(?:a|per)\s+share", re.I)
+    r"\s+(?:a|per)\s+(?:common\s+|ordinary\s+)?share", re.I)
 
 # Financial statements write the rate after the label:
 # SCHW "Dividends declared per common share 19 % — $ 0.32".
@@ -801,7 +801,7 @@ def mentions_security(text: str, name: str | None, ticker: str) -> bool:
 # as "this page has nothing" -- that permanently skips a productive page.
 # --------------------------------------------------------------------------
 _MONEY_PER_SHARE_RX = re.compile(
-    r"(?:US\$|C\$|\$)\s?\d+\.\d{2,4}\)?\s*(?:per\s+share|a\s+share|/\s*share)", re.I)
+    r"(?:US\$|C\$|\$)\s?\d+\.\d{2,4}\)?\s*(?:per\s+(?:common\s+|ordinary\s+)?share|a\s+share|/\s*share)", re.I)
 _DIVIDEND_WORD_RX = re.compile(r"\bdividend|\bdistribution\b", re.I)
 
 

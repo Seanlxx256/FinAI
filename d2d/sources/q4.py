@@ -22,7 +22,10 @@ MONTHS = "January February March April May June July August September October No
 # Abbreviations are common in releases ("Dec. 1, 2026"), so accept both forms.
 MONTH_RX = (r"(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?"
             r"|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?")
+# Releases often omit the year on the record/payable dates ("payable Nov. 19 to
+# shareholders of record ... Oct. 26"); the announcement date supplies it.
 DATE_RX = re.compile(r"(" + MONTH_RX + r")\s+(\d{1,2}),?\s+(20\d\d)", re.I)
+DATE_MD_RX = re.compile(r"(" + MONTH_RX + r")\s+(\d{1,2})(?:,?\s+(20\d\d))?", re.I)
 AMOUNT_RX = re.compile(
     r"\$\s?(\d+\.\d{2,4})\s*\)?\s+(?:per\s+(?:common\s+|ordinary\s+|class\s+[a-z]\s+)?share|a\s+share)",
     re.I)
@@ -42,24 +45,73 @@ def _month_number(name: str) -> int:
     return 0
 
 
-def _date(text: str) -> str:
-    m = DATE_RX.search(text or "")
+def _date(text: str, default_year: int | None = None) -> str:
+    m = DATE_MD_RX.search(text or "")
+    if not m:
+        return ""
+    month = _month_number(m.group(1))
+    year = int(m.group(3)) if m.group(3) else default_year
+    if not month or not year:
+        return ""
+    try:
+        return date(year, month, int(m.group(2))).isoformat()
+    except ValueError:
+        return ""
+
+
+def _yearless(text: str) -> bool:
+    m = DATE_MD_RX.search(text or "")
+    return bool(m and not m.group(3))
+
+
+def _date_for(text: str, announced: date | None, kind: str, record: date | None = None) -> str:
+    """Resolve a date, inferring a missing year from the announcement date.
+
+    record: must fall on/after the announcement. payment: must fall after the
+    record date. If the month/day already passed, the next year is intended.
+    """
+    m = DATE_MD_RX.search(text or "")
     if not m:
         return ""
     month = _month_number(m.group(1))
     if not month:
         return ""
+    explicit = m.group(3)
+    if explicit:
+        try:
+            return date(int(explicit), month, int(m.group(2))).isoformat()
+        except ValueError:
+            return ""
+    if announced is None:
+        return ""
+    year = announced.year
     try:
-        return date(int(m.group(3)), month, int(m.group(2))).isoformat()
+        value = date(year, month, int(m.group(2)))
     except ValueError:
         return ""
+    if kind == "record":
+        if value < announced:
+            try:
+                value = date(year + 1, month, int(m.group(2)))
+            except ValueError:
+                return ""
+    else:
+        floor = record or announced
+        if value <= floor:
+            try:
+                value = date(year + 1, month, int(m.group(2)))
+            except ValueError:
+                return ""
+    return value.isoformat()
 
 
-def dividend_fields(html_body: str) -> dict:
+def dividend_fields(html_body: str, announced: date | None = None) -> dict:
     """Amount and the record/payable dates stated in one release body.
 
     Dates are read forwards from the keyword rather than by sentence splitting:
     "Dec. 1" contains a period, so splitting on dots would cut the date off.
+    When ``announced`` is given, yearless record/payment dates are resolved
+    against it (common on Q4 releases: "payable Nov. 19 ... record Oct. 26").
     """
     text = strip_html(html_body)
     out = {}
@@ -68,6 +120,7 @@ def dividend_fields(html_body: str) -> dict:
         out["distribution_amount"] = amount.group(1)
     # Issuers phrase the payment date in several ways: "payable", "to be paid",
     # "will be distributed", "payment date".
+    record_value = None
     for key, words in (("record_date", ("record",)),
                        ("pay_date", ("payable", "pay date", "payment date",
                                      "to be paid", "will be paid", "be paid",
@@ -76,9 +129,17 @@ def dividend_fields(html_body: str) -> dict:
             index = text.lower().find(word)
             if index < 0:
                 continue
-            match = DATE_RX.search(text, index)
+            match = DATE_MD_RX.search(text, index)
             if match:
-                out[key] = _date(match.group(0))
+                resolved = _date_for(match.group(0), announced, "record" if key == "record_date" else "pay",
+                                     record=record_value)
+                if resolved:
+                    out[key] = resolved
+                    if key == "record_date":
+                        try:
+                            record_value = date.fromisoformat(resolved)
+                        except ValueError:
+                            record_value = None
                 break
     return {k: v for k, v in out.items() if v}
 
@@ -135,7 +196,7 @@ class Q4Adapter:
                     continue
                 if gap > window_days:
                     continue
-                fields = dividend_fields(release.body)
+                fields = dividend_fields(release.body, announced=announced)
                 if not (fields.get("record_date") and fields.get("pay_date")):
                     continue
                 try:

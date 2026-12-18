@@ -105,6 +105,40 @@ def _issuer_publication(raw, url):
             break
         days.update(explicit | corroborated | wire | header_days)
         basis = basis or ("publisher.datePublished" if explicit else "publisher article date header" if header_days else "publisher dateline" if wire else "time.datetime + visible release date")
+        # Some issuer CMSs put the release date only in a hero element with a
+        # "date"/"publish" class (e.g. <p class="...-hero-date">Nov. 23, 2026</p>).
+        if not days:
+            fallback = set()
+            for match in re.finditer(r'<[^>]+class=["\'][^"\']*(?:date|publish|dateline)[^"\']*["\'][^>]*>(.*?)</[^>]+>',
+                                     markup, re.I | re.S):
+                label = re.sub(r"<[^>]+>", " ", match.group(1))
+                fallback |= {day for day, _, _ in date_window(label) if day}
+            if len(fallback) == 1:
+                days.update(fallback)
+                basis = "publisher date class"
+        if not days:
+            # CMS metadata/comment dates (e.g. "ITEMDATE: 2026-10-09 16:30:00").
+            meta_days = set()
+            for rx in (r"ITEMDATE:\s*(20\d\d-\d{1,2}-\d{1,2})",
+                       r'"datePublished"\s*:\s*"(20\d\d-\d{1,2}-\d{1,2})',
+                       r'property=["\']article:published_time["\'][^>]*content=["\'](20\d\d-\d{1,2}-\d{1,2})'):
+                for match in re.finditer(rx, markup, re.I):
+                    try:
+                        meta_days.add(date.fromisoformat(match.group(1)))
+                    except ValueError:
+                        pass
+            if len(meta_days) == 1:
+                days.update(meta_days)
+                basis = "publisher metadata date"
+        if not days:
+            # Last resort: a dateline date near the top of the visible release.
+            body = re.sub(r"<(script|style)\b[^>]*>.*?</\1>", " ", markup, flags=re.I | re.S)
+            head = re.sub(r"<[^>]+>", " ", body)
+            head = re.sub(r"\s+", " ", head)[:2500]
+            fallback = {day for day, _, _ in date_window(head) if day}
+            if len(fallback) == 1:
+                days.update(fallback)
+                basis = "publisher visible dateline"
     return (next(iter(days)), basis) if len(days) == 1 else (None, "publisher_dates_disagree" if days else None)
 
 
@@ -441,10 +475,12 @@ def _links(fetcher, entry, start, end, limit, *, max_pages=3, approved_live=Fals
     # press releases outrank it and the article limit starves it. Promote any
     # undated link whose path mentions a dividend, whatever the site calls the
     # page ("dividend-history", "dividends-and-stock-history", ...).
+    # A dividend-named release is the target even when it has a date: promote
+    # every dividend-path link (not only undated histories) so the small
+    # article budget does not spend itself on other releases.
     _history = [(rank, label) for href, (rank, label) in links.items()
                 if href not in navigation | visited | set(alternate_feeds)
-                and rank[0]
-                and re.search(r"dividend", urlsplit(href).path, re.I)]
+                and re.search(r"dividend|distribution", urlsplit(href).path, re.I)]
     if _history:
         _history_set = {rank for rank, _ in _history}
         ranked = _history + [(rank, label) for rank, label in ranked if rank not in _history_set]

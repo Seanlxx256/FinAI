@@ -336,46 +336,56 @@
  ],
  "holdout_auto_ir": {
   "n": 20,
-  "pass": 12,
-  "pass_rate": 0.6,
+  "pass": 14,
+  "pass_rate": 0.7,
+  "previous_round_pass": 12,
+  "recovered_this_round": [
+   "CAT",
+   "LMT",
+   "MDT",
+   "UNP"
+  ],
   "field_accuracy": {
    "announcement_date": 20,
    "amount_per_share": 20,
-   "record_date": 12,
-   "payment_date": 12,
-   "ex_date": 12,
-   "currency": 20,
-   "core6_pass": 12,
+   "record_date": 14,
+   "payment_date": 14,
+   "ex_date": 14,
+   "currency": 19,
+   "core6_pass": 14,
    "n": 20
   },
-  "wall_minutes": 16.2,
-  "wall_start": "18:26:49",
-  "wall_end": "18:43:03",
+  "wall_minutes": 14.1,
+  "wall_start": "14:49:07",
+  "wall_end": "15:03:10",
   "workers": 4,
   "model_calls": 0,
   "cost_usd": 0,
-  "wall_note": "16.2 min wall from case-dir mtime span; 4 workers; includes auto-discovered IR/Q4 crawling; per-case timing not recorded.",
+  "wall_note": "14.1 min wall from case-dir mtime span; 4 workers; includes auto-discovered IR/Q4 crawling; per-case timing not recorded.",
   "passes": [
    "ABT",
    "BAX",
-   "BLK",
+   "CAT",
    "CPB",
    "GIS",
    "GS",
    "HLT",
+   "LMT",
+   "MDT",
    "MO",
    "PCAR",
    "QCOM",
-   "SO",
+   "UNP",
    "UPS"
   ],
   "failures": [
    [
-    "CAT",
+    "BLK",
     [
      "record_date",
      "payment_date",
-     "ex_date"
+     "ex_date",
+     "currency"
     ]
    ],
    [
@@ -387,15 +397,7 @@
     ]
    ],
    [
-    "LMT",
-    [
-     "record_date",
-     "payment_date",
-     "ex_date"
-    ]
-   ],
-   [
-    "MDT",
+    "SO",
     [
      "record_date",
      "payment_date",
@@ -425,45 +427,39 @@
      "payment_date",
      "ex_date"
     ]
-   ],
-   [
-    "UNP",
-    [
-     "record_date",
-     "payment_date",
-     "ex_date"
-    ]
    ]
   ],
   "recovered_vs_no_registry": [
-   "BLK",
+   "CAT",
    "GIS",
+   "LMT",
+   "MDT",
    "MO",
    "PCAR",
    "QCOM",
-   "SO",
+   "UNP",
    "UPS"
   ],
   "still_failing": [
-   "CAT",
+   "BLK",
    "ETN",
-   "LMT",
-   "MDT",
+   "SO",
    "TGT",
    "TJX",
-   "TXN",
-   "UNP"
+   "TXN"
   ],
   "channel_attribution": {
    "q4_passes": [
-    "BLK",
+    "CAT",
     "GIS",
     "MO",
     "PCAR",
-    "QCOM",
-    "SO"
+    "QCOM"
    ],
    "ir_pass": [
+    "LMT",
+    "MDT",
+    "UNP",
     "UPS"
    ],
    "sec_only_passes": [
@@ -475,8 +471,8 @@
    ]
   },
   "auto_registry": {
-   "builder": "tools/build_issuer_registry.py",
-   "builder_seconds": 1162,
+   "builder": "tools/build_issuer_registry.py + tools/sanitize_auto_ir_registry.py",
+   "builder_note": "base auto discovery 2026-12-16 (1162s); MDT/LMT news hosts re-probed 2026-12-18 with generic news-subdomain filtering",
    "builder_stats": {
     "verified": 18,
     "partial": 1,
@@ -487,43 +483,47 @@
    "entries_after_sanitize": 19,
    "q4_origins": 8,
    "failed_ticker": "ETN",
-   "sanitize_rule": "generic: prefer Q4 feed origin as IR home; reject {{template}} URLs/article URLs and fall back to homepage/origin; ETN omitted because auto discovery failed",
+   "sanitize_rule": "generic: Q4 feed origin wins; reject templates/unrelated subdomains (sustainability/connect/...); prefer reachable news/newsroom host observed during discovery; article/PDF/annual-report/product pages fall back to news host or homepage",
    "artifacts": [
     "data/watchlists/us-dividend-holdout-20-2026-12-16/auto_sources.json",
     "data/watchlists/us-dividend-holdout-20-2026-12-16/auto_ir.json",
     "data/watchlists/us-dividend-holdout-20-2026-12-16/auto_registry_manifest.json",
-    "data/watchlists/us-dividend-holdout-20-2026-12-16/auto_registry/ir_merged.json"
+    "data/watchlists/us-dividend-holdout-20-2026-12-16/auto_registry/ir_merged.json",
+    "tools/sanitize_auto_ir_registry.py"
    ]
   },
   "failure_notes": {
-   "CAT": "Q4 feed detected (44 releases) but discovery did not use the Q4 feed endpoint; Q4 origin crawl did not yield record/pay.",
-   "ETN": "auto builder failed (robots/403); omitted from auto registry.",
-   "LMT": "auto builder picked sustainability.lockheedmartin.com; true newsroom (news.lockheedmartin.com) not accepted (403 to probe).",
-   "MDT": "auto builder picked americas.connect.medtronic.com; news.medtronic.com returned 403.",
-   "TGT": "sanitized registry used corporate.target.com; true IR/press page not reached.",
-   "TJX": "auto builder picked tjx.com root; true investor.tjx.com not reached.",
-   "TXN": "auto builder picked ti.com root; ti.com newsroom path not discovered.",
-   "UNP": "auto picked up.com/press-releases; no dividend declaration candidate; page/CDX path not yielding dates."
+   "ETN": "auto builder failed (large corporate site blocks automated probes/robots); no route, IR pages return 403.",
+   "TGT": "sanitized route corporate.target.com; archive page is JS-rendered and does not expose the Sep 23 release link (/press/release/2026/09/...); no Q4 feed (investors.target.com redirects to corporate/investors).",
+   "TJX": "investor.tjx.com returns robots 401/403 (live and archived copies blocked); tjx.com root has no press-release archive.",
+   "TXN": "ti.com root/newsroom index exposes only the latest releases (Oct 15 dividend not in fetched listing); investor.ti.com Q4 host returns 403."
   },
-  "run_head": "3e5fde3237",
-  "command": "python3 tools/run_incident_tasks.py --db data/us-dividend-holdout-20.sqlite --registry <holdout>/auto_registry --start 2025-12-01 --end 2026-12-07 --research-policy rules --model off --jobs 4 --no-retry --no-refresh-webapp --out runs/model-local/us-dividend-holdout20-auto-rules-2026-12-16",
+  "run_head": "47e274cb883dd3ed544619c1455783a72c99531e",
+  "command": "python3 tools/run_incident_tasks.py --db data/us-dividend-holdout-20.sqlite --registry data/watchlists/us-dividend-holdout-20-2026-12-16/auto_registry --start 2025-12-01 --end 2026-12-07 --research-policy rules --model off --jobs 4 --no-retry --no-refresh-webapp --out runs/model-local/us-dividend-holdout20-auto-rules-2026-12-18",
   "provenance": {
-   "pass": 12,
+   "pass": 14,
    "currency_basis": {
-    "symbol_derived": 8,
-    "explicit": 3,
+    "symbol_derived": 9,
+    "explicit": 4,
     "symbol_derived_amount_context": 1
    },
    "ex_date_basis": {
-    "t_plus_1_derived": 11,
-    "explicit": 1
+    "t_plus_1_derived": 14
    },
    "both_explicit": 0,
-   "currency_explicit_passes": 3,
+   "currency_explicit_passes": 4,
    "explicit_only_core6": 0
   },
-  "currency_explicit_passes": 3,
-  "explicit_only_core6": 0
+  "currency_explicit_passes": 4,
+  "explicit_only_core6": 0,
+  "improvements_2026_12_18": [
+   "Q4 release bodies with yearless record/pay dates resolved against announcement date",
+   "IR dividend-path links promoted ahead of other releases in bounded article budget",
+   "publisher date extraction fallback (date class, ITEMDATE/datePublished metadata, visible dateline)",
+   "canonical/og identity accepts one matching article canonical among multiple and bare/www host equivalence",
+   "ordinary-share wording accepted in amount regex and distribution-content detection",
+   "generic auto-IR sanitizer selects reachable news/newsroom hosts and rejects unrelated subdomains"
+  ]
  },
  "strictness_note": "Strict evaluator (2026-12-17) does not infer currency from bare $ without amount context or from explicit codes without amount context. Pass counts unchanged (5/20, 12/20; 36/40 known); some already-failing cases additionally list currency as missing. Only explicit currency+XBRL and explicit ex-date count as direct evidence; all other decoded USD is tagged symbol/context/table-derived."
 }

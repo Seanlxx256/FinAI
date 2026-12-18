@@ -31,12 +31,34 @@ class _Fetcher:
         return _Doc(json.dumps(self.payload))
 
 
+CAT_BODY = (
+    '<p>The Board of Directors of Caterpillar Inc. voted to maintain the quarterly dividend '
+    'of one dollar and sixty-three cents ($1.63) per share of common stock payable Nov. 19 '
+    'to shareholders of record at the close of business Oct. 26.</p>'
+)
+
+
 class Q4Tests(unittest.TestCase):
     def test_release_body_yields_amount_record_and_pay(self):
         fields = dividend_fields(BODY)
         self.assertEqual(fields["distribution_amount"], "0.50")
         self.assertEqual(fields["record_date"], "2026-11-06")
         self.assertEqual(fields["pay_date"], "2026-12-01")
+
+    def test_yearless_record_and_pay_dates_resolve_against_announcement(self):
+        from datetime import date
+        fields = dividend_fields(CAT_BODY, announced=date(2026, 10, 14))
+        self.assertEqual(fields["distribution_amount"], "1.63")
+        self.assertEqual(fields["record_date"], "2026-10-26")
+        self.assertEqual(fields["pay_date"], "2026-11-19")
+
+    def test_yearless_payment_rolls_over_year_end(self):
+        from datetime import date
+        body = ("<p>dividend of $0.50 per share payable Feb. 19 to shareholders of record "
+                "at the close of business Jan. 22.</p>")
+        fields = dividend_fields(body, announced=date(2026, 12, 15))
+        self.assertEqual(fields["record_date"], "2027-01-22")
+        self.assertEqual(fields["pay_date"], "2027-02-19")
 
     def test_adapter_prefers_the_dividend_release(self):
         found = Q4Adapter(_Fetcher(PAYLOAD)).find_dividend("https://newsroom.wf.com", "2026-10-27")

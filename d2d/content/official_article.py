@@ -16,15 +16,25 @@ def same_article(url,identities):
     """An old HTTP canonical is tolerated only if an HTTPS publisher identity corroborates the exact path."""
     if not identities:return False
     seen=[]
+    matched=False
+    base=urlsplit(url)
+    # Treat bare and www-prefixed hosts as the same publisher origin: many
+    # sites redirect links to www while the feed/archive emits the bare host.
+    def _host(netloc):
+        return netloc.lower()[4:] if netloc.lower().startswith('www.') else netloc.lower()
     for value in identities:
-        if not value:return False
+        if not value:continue
         try:
-            p=urlsplit(urljoin(url,value));base=urlsplit(url)
-        except ValueError:return False
-        if (p.scheme not in ('http','https') or p.netloc.lower()!=base.netloc.lower() or p.username or p.password
-                or p.path.rstrip('/')!=base.path.rstrip('/') or p.query!=base.query):return False
-        seen.append(p.scheme)
-    return 'https' in seen and base.scheme=='https'
+            p=urlsplit(urljoin(url,value))
+        except ValueError:continue
+        if (p.scheme in ('http','https') and not p.username and not p.password
+                and _host(p.netloc)==_host(base.netloc)
+                and p.path.rstrip('/')==base.path.rstrip('/') and p.query==base.query):
+            matched=True
+            seen.append(p.scheme)
+    # Some CMSs emit two canonicals (a site-wide root plus the article itself);
+    # one exact article match is enough for the publisher identity check.
+    return matched and ('https' in seen or base.scheme=='https') and base.scheme=='https'
 
 class Article(HTMLParser):
     def __init__(self):

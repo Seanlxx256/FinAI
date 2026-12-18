@@ -46,6 +46,13 @@ SITE_LABEL_RX = re.compile(
     r"our\s+(?:corporate\s+)?website|internet\s+website|website)\s*(?:is\s+(?:located\s+)?at|at|:)?\s*"
     r"(https?://[A-Za-z0-9./_\-]+|(?:www\.)?[A-Za-z0-9\-]+(?:\.[A-Za-z0-9\-]+)+)", re.I)
 VARIANT_SUBS = ["", "www", "ir", "investor", "investors", "news", "newsroom", "pressroom", "press", "about", "corporate", "media"]
+# Corporate subdomains that are not the IR/newsroom: ESG, employee/customer
+# portals and asset hosts. They are reachable and link-rich, so without an
+# explicit denylist they outrank the actual newsroom (LMT sustainability.*,
+# MDT americas.connect.*).
+BAD_IR_HOST_RX = re.compile(
+    r"^(?:sustainability|esg|csr|foundation|connect|careers|jobs|academy|manuals?|dam|assets?|img|cdn|shop|store)\.",
+    re.I)
 IR_LINK_RX = re.compile(r"investor|financial|news|press|media|release|newsroom|ir\b", re.I)
 PLATFORM_MARKERS = [
     ("Q4", re.compile(r"q4cdn|GetPressReleaseList|q4inc|PressRelease\.svc", re.I)),
@@ -425,7 +432,8 @@ def discover_ticker(ticker: str, cik: int, name: str, cache: Path, end_year: int
         base = f"https://{host}/"
         home_candidates.append(host)
         reachable_html[host] = html
-        if ir_host_rx.match(host) and best_score < 5:
+        bad_host = bool(BAD_IR_HOST_RX.match(host))
+        if ir_host_rx.match(host) and not bad_host and best_score < 5:
             best_ir, best_score, best_host = base, 5, host
         plat = detect_platform(link_html, getattr(doc, "url", ""))
         if plat != "other" and platform == "other":
@@ -435,12 +443,12 @@ def discover_ticker(ticker: str, cik: int, name: str, cache: Path, end_year: int
             found = q4_probe_best(fetcher, host, q4_year)
             if found:
                 q4_info, platform = found, "Q4"
-                if best_score < 7:
+                if best_score < 7 and not bad_host:
                     best_ir, best_score, best_host = base, 7, host
         links = extract_ir_links(link_html, host)
         # Deeper press-release/archive page on the same host has priority.
         same_host = [x for x in links if x["host"] == host]
-        if same_host and same_host[0]["score"] > best_score:
+        if same_host and not bad_host and same_host[0]["score"] > best_score:
             best_ir, best_score = same_host[0]["url"], same_host[0]["score"]
         # Queue official-looking external domains linked from the page (aboutamazon.com, newsroom.wf.com, ...) for a second pass.
         for m in re.finditer(r'href=["\'](https?://[^"\']+)["\']', link_html or "", re.I):
@@ -449,6 +457,8 @@ def discover_ticker(ticker: str, cik: int, name: str, cache: Path, end_year: int
             except ValueError:
                 continue
             if not h or h in probed_hosts or h in EXCLUDE_HOSTS or any(h.endswith("." + x) for x in EXCLUDE_HOSTS):
+                continue
+            if BAD_IR_HOST_RX.match(h):
                 continue
             root = _root_domain(h)
             official = (any(tok in h for tok in name_tokens) or ticker.lower() in h
@@ -462,7 +472,7 @@ def discover_ticker(ticker: str, cik: int, name: str, cache: Path, end_year: int
     for host in external_hosts[:8]:
         if host not in probed_hosts:
             probe(host, allow_external=True)
-            if best_score < 5 and host in reachable_html and (ir_host_rx.match(host) or any(t in host for t in name_tokens) or ticker.lower() in host):
+            if best_score < 5 and host in reachable_html and not BAD_IR_HOST_RX.match(host) and (ir_host_rx.match(host) or any(t in host for t in name_tokens) or ticker.lower() in host):
                 best_ir, best_score, best_host = f"https://{host}/", 5, host
     result["attempts"] = probed
     result["external_hosts"] = external_hosts[:8]
