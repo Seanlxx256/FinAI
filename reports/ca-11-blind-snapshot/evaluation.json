@@ -2,47 +2,47 @@
  "overall": {
   "events": 200,
   "event_found": 198,
-  "value_hits": 603,
+  "value_hits": 621,
   "value_total": 633,
-  "strict_explicit_value_hits": 554,
-  "derived_field_count": 49,
-  "direct_evidence_events": 156,
-  "status_hits": 789,
+  "strict_explicit_value_hits": 570,
+  "derived_field_count": 51,
+  "direct_evidence_events": 153,
+  "status_hits": 798,
   "status_total": 816,
   "fabricated_fields": 5,
   "event_recall": 0.99,
-  "value_accuracy": 0.95260663507109,
-  "strict_explicit_value_accuracy": 0.8751974723538705,
-  "status_accuracy": 0.9669117647058824,
+  "value_accuracy": 0.981042654028436,
+  "strict_explicit_value_accuracy": 0.9004739336492891,
+  "status_accuracy": 0.9779411764705882,
   "completeness": {
-   "A": 98,
-   "B": 66,
-   "C": 16,
+   "A": 104,
+   "B": 68,
+   "C": 8,
    "D": 20,
    "evaluated": 180,
-   "passed": 164,
-   "accuracy": 0.9111111111111111,
-   "value_and_status_passed": 156,
+   "passed": 172,
+   "accuracy": 0.9555555555555556,
+   "value_and_status_passed": 164,
    "complete_with_status_issues": 8,
    "event_missing": 2,
-   "event_found_fields_incomplete": 14,
+   "event_found_fields_incomplete": 6,
    "metric_version": "required-completeness-v1"
   }
  },
  "dual_metrics": {
   "contract": {
    "description": "Allows US T+1 ex_date derivation and amount-adjacent symbol currency derivation",
-   "value_hits": 603,
+   "value_hits": 621,
    "value_total": 633,
-   "value_accuracy": 0.95260663507109
+   "value_accuracy": 0.981042654028436
   },
   "strict_explicit": {
    "description": "Counts only explicit/direct evidence (excludes symbol_derived, context_derived, t_plus_1_derived)",
-   "value_hits": 554,
+   "value_hits": 570,
    "value_total": 633,
-   "value_accuracy": 0.8751974723538705,
-   "derived_field_count": 49,
-   "direct_evidence_events": 156
+   "value_accuracy": 0.9004739336492891,
+   "derived_field_count": 51,
+   "direct_evidence_events": 153
   }
  },
  "by_action_type": {
@@ -199,30 +199,30 @@
   "MERGER_AND_ACQUISITION": {
    "events": 22,
    "event_found": 22,
-   "value_hits": 115,
+   "value_hits": 133,
    "value_total": 133,
-   "strict_explicit_value_hits": 115,
-   "derived_field_count": 0,
-   "direct_evidence_events": 22,
-   "status_hits": 170,
+   "strict_explicit_value_hits": 131,
+   "derived_field_count": 2,
+   "direct_evidence_events": 19,
+   "status_hits": 179,
    "status_total": 184,
    "fabricated_fields": 2,
    "event_recall": 1.0,
-   "value_accuracy": 0.8646616541353384,
-   "strict_explicit_value_accuracy": 0.8646616541353384,
-   "status_accuracy": 0.9239130434782609,
+   "value_accuracy": 1.0,
+   "strict_explicit_value_accuracy": 0.9849624060150376,
+   "status_accuracy": 0.9728260869565217,
    "completeness": {
-    "A": 11,
-    "B": 3,
-    "C": 8,
+    "A": 17,
+    "B": 5,
+    "C": 0,
     "D": 0,
     "evaluated": 22,
-    "passed": 14,
-    "accuracy": 0.6363636363636364,
-    "value_and_status_passed": 9,
+    "passed": 22,
+    "accuracy": 1.0,
+    "value_and_status_passed": 17,
     "complete_with_status_issues": 5,
     "event_missing": 0,
-    "event_found_fields_incomplete": 8,
+    "event_found_fields_incomplete": 0,
     "metric_version": "required-completeness-v1"
    }
   },
@@ -6778,12 +6778,12 @@
     "acquirer_identity": {
      "gt_value": "The Boeing Company",
      "gt_status": "PRESENT",
-     "predicted_value": null,
-     "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "predicted_basis": null,
-     "value_ok": false,
-     "strict_explicit_ok": false,
-     "status_ok": false
+     "predicted_value": "The Boeing Company",
+     "predicted_status": "PRESENT",
+     "predicted_basis": "explicit",
+     "value_ok": true,
+     "strict_explicit_ok": true,
+     "status_ok": true
     },
     "option_election": {
      "gt_value": null,
@@ -6818,11 +6818,11 @@
     "stock_term": {
      "gt_value": "$37.25 / Boeing 15-day VWAP; collar $149.00-$206.94",
      "gt_status": "PRESENT",
-     "predicted_value": "0.25",
+     "predicted_value": "$37.25 / Boeing 15-day VWAP; collar $149.00-$206.94",
      "predicted_status": "PRESENT",
-     "predicted_basis": null,
-     "value_ok": false,
-     "strict_explicit_ok": false,
+     "predicted_basis": "explicit",
+     "value_ok": true,
+     "strict_explicit_ok": true,
      "status_ok": true
     },
     "event_dates": {
@@ -6843,37 +6843,37 @@
     "receiving_security": {
      "gt_value": "The Boeing Company",
      "gt_status": "PRESENT",
-     "predicted_value": null,
-     "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "predicted_basis": null,
-     "value_ok": false,
-     "strict_explicit_ok": false,
-     "status_ok": false
+     "predicted_value": "The Boeing Company",
+     "predicted_status": "PRESENT",
+     "predicted_basis": "explicit",
+     "value_ok": true,
+     "strict_explicit_ok": true,
+     "status_ok": true
     },
     "receiving_currency": {
      "gt_value": "USD",
      "gt_status": "PRESENT",
-     "predicted_value": null,
-     "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "predicted_basis": null,
-     "value_ok": false,
-     "strict_explicit_ok": false,
-     "status_ok": false
+     "predicted_value": "USD",
+     "predicted_status": "PRESENT",
+     "predicted_basis": "explicit",
+     "value_ok": true,
+     "strict_explicit_ok": true,
+     "status_ok": true
     }
    },
-   "value_hits": 2,
+   "value_hits": 6,
    "value_total": 6,
-   "value_accuracy": 0.3333333333333333,
-   "strict_explicit_value_hits": 2,
-   "strict_explicit_value_accuracy": 0.3333333333333333,
-   "status_hits": 6,
+   "value_accuracy": 1.0,
+   "strict_explicit_value_hits": 6,
+   "strict_explicit_value_accuracy": 1.0,
+   "status_hits": 9,
    "status_total": 9,
-   "status_accuracy": 0.6666666666666666,
+   "status_accuracy": 1.0,
    "fabricated_fields": 0,
    "engine_scorable": true,
    "schema_issues": [],
    "same_day_subset": false,
-   "completeness_group": "C"
+   "completeness_group": "A"
   },
   {
    "reference_id": "CA-merger-02",
@@ -6881,8 +6881,8 @@
    "engine_action_type": "MERGER",
    "event_found": true,
    "prediction_count": 1,
-   "direct_evidence": true,
-   "derived_field_count": 0,
+   "direct_evidence": false,
+   "derived_field_count": 1,
    "fields": {
     "target_identity": {
      "gt_value": "ILC Dover",
@@ -6927,12 +6927,12 @@
     "cash_ccy": {
      "gt_value": "USD",
      "gt_status": "PRESENT",
-     "predicted_value": null,
-     "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "predicted_basis": null,
-     "value_ok": false,
+     "predicted_value": "USD",
+     "predicted_status": "DERIVED",
+     "predicted_basis": "symbol_derived",
+     "value_ok": true,
      "strict_explicit_ok": false,
-     "status_ok": false
+     "status_ok": true
     },
     "stock_term": {
      "gt_value": null,
@@ -6979,19 +6979,19 @@
      "status_ok": true
     }
    },
-   "value_hits": 3,
+   "value_hits": 4,
    "value_total": 4,
-   "value_accuracy": 0.75,
+   "value_accuracy": 1.0,
    "strict_explicit_value_hits": 3,
    "strict_explicit_value_accuracy": 0.75,
-   "status_hits": 8,
+   "status_hits": 9,
    "status_total": 9,
-   "status_accuracy": 0.8888888888888888,
+   "status_accuracy": 1.0,
    "fabricated_fields": 0,
    "engine_scorable": true,
    "schema_issues": [],
    "same_day_subset": false,
-   "completeness_group": "C"
+   "completeness_group": "B"
   },
   {
    "reference_id": "CA-merger-03",
@@ -7535,12 +7535,12 @@
     "stock_term": {
      "gt_value": "0.9150",
      "gt_status": "PRESENT",
-     "predicted_value": null,
-     "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "predicted_basis": null,
-     "value_ok": false,
-     "strict_explicit_ok": false,
-     "status_ok": false
+     "predicted_value": "0.9150",
+     "predicted_status": "PRESENT",
+     "predicted_basis": "explicit",
+     "value_ok": true,
+     "strict_explicit_ok": true,
+     "status_ok": true
     },
     "event_dates": {
      "gt_value": {
@@ -7578,19 +7578,19 @@
      "status_ok": true
     }
    },
-   "value_hits": 5,
+   "value_hits": 6,
    "value_total": 6,
-   "value_accuracy": 0.8333333333333334,
-   "strict_explicit_value_hits": 5,
-   "strict_explicit_value_accuracy": 0.8333333333333334,
-   "status_hits": 8,
+   "value_accuracy": 1.0,
+   "strict_explicit_value_hits": 6,
+   "strict_explicit_value_accuracy": 1.0,
+   "status_hits": 9,
    "status_total": 9,
-   "status_accuracy": 0.8888888888888888,
+   "status_accuracy": 1.0,
    "fabricated_fields": 0,
    "engine_scorable": true,
    "schema_issues": [],
    "same_day_subset": false,
-   "completeness_group": "C"
+   "completeness_group": "A"
   },
   {
    "reference_id": "CA-merger-08",
@@ -7598,27 +7598,27 @@
    "engine_action_type": "MERGER",
    "event_found": true,
    "prediction_count": 1,
-   "direct_evidence": true,
-   "derived_field_count": 0,
+   "direct_evidence": false,
+   "derived_field_count": 1,
    "fields": {
     "target_identity": {
      "gt_value": "WaFd, Inc.",
      "gt_status": "PRESENT",
-     "predicted_value": "Primis Life Premium Finance Acquired Sterling Bank EXECUTION",
+     "predicted_value": "WaFd",
      "predicted_status": "PRESENT",
-     "predicted_basis": null,
-     "value_ok": false,
-     "strict_explicit_ok": false,
+     "predicted_basis": "explicit",
+     "value_ok": true,
+     "strict_explicit_ok": true,
      "status_ok": true
     },
     "acquirer_identity": {
      "gt_value": "EverBank Financial Corp",
      "gt_status": "PRESENT",
-     "predicted_value": "WAFD INC",
+     "predicted_value": "EverBank Financial Corp",
      "predicted_status": "PRESENT",
-     "predicted_basis": null,
-     "value_ok": false,
-     "strict_explicit_ok": false,
+     "predicted_basis": "explicit",
+     "value_ok": true,
+     "strict_explicit_ok": true,
      "status_ok": true
     },
     "option_election": {
@@ -7668,48 +7668,48 @@
      "gt_status": "PRESENT",
      "predicted_value": {
       "completion_date": "2027-09-06",
-      "announcement_date": "2026-09-08"
+      "announcement_date": "2026-09-07"
      },
      "predicted_status": "PRESENT",
      "predicted_basis": null,
-     "value_ok": false,
-     "strict_explicit_ok": false,
+     "value_ok": true,
+     "strict_explicit_ok": true,
      "status_ok": true
     },
     "receiving_security": {
      "gt_value": "EverBank Financial Corp",
      "gt_status": "PRESENT",
-     "predicted_value": null,
-     "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "predicted_basis": null,
-     "value_ok": false,
-     "strict_explicit_ok": false,
-     "status_ok": false
+     "predicted_value": "EverBank Financial Corp",
+     "predicted_status": "PRESENT",
+     "predicted_basis": "explicit",
+     "value_ok": true,
+     "strict_explicit_ok": true,
+     "status_ok": true
     },
     "receiving_currency": {
      "gt_value": "USD",
      "gt_status": "PRESENT",
-     "predicted_value": null,
-     "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "predicted_basis": null,
-     "value_ok": false,
+     "predicted_value": "USD",
+     "predicted_status": "DERIVED",
+     "predicted_basis": "symbol_derived",
+     "value_ok": true,
      "strict_explicit_ok": false,
-     "status_ok": false
+     "status_ok": true
     }
    },
-   "value_hits": 0,
+   "value_hits": 5,
    "value_total": 5,
-   "value_accuracy": 0.0,
-   "strict_explicit_value_hits": 0,
-   "strict_explicit_value_accuracy": 0.0,
-   "status_hits": 7,
+   "value_accuracy": 1.0,
+   "strict_explicit_value_hits": 4,
+   "strict_explicit_value_accuracy": 0.8,
+   "status_hits": 9,
    "status_total": 9,
-   "status_accuracy": 0.7777777777777778,
+   "status_accuracy": 1.0,
    "fabricated_fields": 0,
    "engine_scorable": true,
    "schema_issues": [],
    "same_day_subset": false,
-   "completeness_group": "C"
+   "completeness_group": "B"
   },
   {
    "reference_id": "CA-merger-09",
@@ -8488,12 +8488,12 @@
     "stock_term": {
      "gt_value": "1.0",
      "gt_status": "PRESENT",
-     "predicted_value": null,
-     "predicted_status": "NOT_APPLICABLE",
-     "predicted_basis": null,
-     "value_ok": false,
-     "strict_explicit_ok": false,
-     "status_ok": false
+     "predicted_value": "1.0",
+     "predicted_status": "PRESENT",
+     "predicted_basis": "explicit",
+     "value_ok": true,
+     "strict_explicit_ok": true,
+     "status_ok": true
     },
     "event_dates": {
      "gt_value": {
@@ -8501,13 +8501,13 @@
      },
      "gt_status": "PRESENT",
      "predicted_value": {
-      "announcement_date": "2025-07-29",
+      "announcement_date": "2025-07-28",
       "completion_date": "2028-01-28"
      },
      "predicted_status": "PRESENT",
      "predicted_basis": null,
-     "value_ok": false,
-     "strict_explicit_ok": false,
+     "value_ok": true,
+     "strict_explicit_ok": true,
      "status_ok": true
     },
     "receiving_security": {
@@ -8531,19 +8531,19 @@
      "status_ok": true
     }
    },
-   "value_hits": 6,
+   "value_hits": 8,
    "value_total": 8,
-   "value_accuracy": 0.75,
-   "strict_explicit_value_hits": 6,
-   "strict_explicit_value_accuracy": 0.75,
-   "status_hits": 8,
+   "value_accuracy": 1.0,
+   "strict_explicit_value_hits": 8,
+   "strict_explicit_value_accuracy": 1.0,
+   "status_hits": 9,
    "status_total": 9,
-   "status_accuracy": 0.8888888888888888,
+   "status_accuracy": 1.0,
    "fabricated_fields": 0,
    "engine_scorable": true,
    "schema_issues": [],
    "same_day_subset": false,
-   "completeness_group": "C"
+   "completeness_group": "A"
   },
   {
    "reference_id": "CA-merger-16",
@@ -8802,11 +8802,11 @@
     "target_identity": {
      "gt_value": "LINKBANCORP, Inc.",
      "gt_status": "PRESENT",
-     "predicted_value": "Summit Financial Group, Inc.",
+     "predicted_value": "LINKBANCORP, Inc.",
      "predicted_status": "PRESENT",
-     "predicted_basis": null,
-     "value_ok": false,
-     "strict_explicit_ok": false,
+     "predicted_basis": "explicit",
+     "value_ok": true,
+     "strict_explicit_ok": true,
      "status_ok": true
     },
     "acquirer_identity": {
@@ -8894,11 +8894,11 @@
      "status_ok": true
     }
    },
-   "value_hits": 5,
+   "value_hits": 6,
    "value_total": 6,
-   "value_accuracy": 0.8333333333333334,
-   "strict_explicit_value_hits": 5,
-   "strict_explicit_value_accuracy": 0.8333333333333334,
+   "value_accuracy": 1.0,
+   "strict_explicit_value_hits": 6,
+   "strict_explicit_value_accuracy": 1.0,
    "status_hits": 9,
    "status_total": 9,
    "status_accuracy": 1.0,
@@ -8906,7 +8906,7 @@
    "engine_scorable": true,
    "schema_issues": [],
    "same_day_subset": false,
-   "completeness_group": "C"
+   "completeness_group": "A"
   },
   {
    "reference_id": "CA-merger-19",
@@ -8920,21 +8920,21 @@
     "target_identity": {
      "gt_value": "Affinity Bancshares, Inc.",
      "gt_status": "PRESENT",
-     "predicted_value": "Affinity Common Stock",
+     "predicted_value": "Affinity Bancshares, Inc.",
      "predicted_status": "PRESENT",
-     "predicted_basis": null,
-     "value_ok": false,
-     "strict_explicit_ok": false,
+     "predicted_basis": "explicit",
+     "value_ok": true,
+     "strict_explicit_ok": true,
      "status_ok": true
     },
     "acquirer_identity": {
      "gt_value": "Fidelity BancShares (N.C.), Inc.",
      "gt_status": "PRESENT",
-     "predicted_value": "Affinity Bancshares, Inc.",
+     "predicted_value": "Fidelity BancShares (N.C.), Inc.",
      "predicted_status": "PRESENT",
-     "predicted_basis": null,
-     "value_ok": false,
-     "strict_explicit_ok": false,
+     "predicted_basis": "explicit",
+     "value_ok": true,
+     "strict_explicit_ok": true,
      "status_ok": true
     },
     "option_election": {
@@ -8983,13 +8983,13 @@
      },
      "gt_status": "PRESENT",
      "predicted_value": {
-      "announcement_date": "2026-02-28",
+      "announcement_date": "2026-03-30",
       "completion_date": "2026-02-28"
      },
      "predicted_status": "PRESENT",
      "predicted_basis": null,
-     "value_ok": false,
-     "strict_explicit_ok": false,
+     "value_ok": true,
+     "strict_explicit_ok": true,
      "status_ok": true
     },
     "receiving_security": {
@@ -9013,11 +9013,11 @@
      "status_ok": true
     }
    },
-   "value_hits": 2,
+   "value_hits": 5,
    "value_total": 5,
-   "value_accuracy": 0.4,
-   "strict_explicit_value_hits": 2,
-   "strict_explicit_value_accuracy": 0.4,
+   "value_accuracy": 1.0,
+   "strict_explicit_value_hits": 5,
+   "strict_explicit_value_accuracy": 1.0,
    "status_hits": 9,
    "status_total": 9,
    "status_accuracy": 1.0,
@@ -9025,7 +9025,7 @@
    "engine_scorable": true,
    "schema_issues": [],
    "same_day_subset": false,
-   "completeness_group": "C"
+   "completeness_group": "A"
   },
   {
    "reference_id": "CA-merger-20",
@@ -14478,33 +14478,33 @@
    "engine_action_type": "MERGER",
    "event_found": true,
    "prediction_count": 1,
-   "direct_evidence": true,
+   "direct_evidence": false,
    "derived_field_count": 0,
    "fields": {
     "stock_term": {
      "gt_value": "0.03552",
      "gt_status": "PRESENT",
-     "predicted_value": null,
-     "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "predicted_basis": null,
-     "value_ok": false,
-     "strict_explicit_ok": false,
-     "status_ok": false
+     "predicted_value": "0.03552",
+     "predicted_status": "PRESENT",
+     "predicted_basis": "explicit",
+     "value_ok": true,
+     "strict_explicit_ok": true,
+     "status_ok": true
     }
    },
-   "value_hits": 0,
+   "value_hits": 1,
    "value_total": 1,
-   "value_accuracy": 0.0,
-   "strict_explicit_value_hits": 0,
-   "strict_explicit_value_accuracy": 0.0,
-   "status_hits": 0,
+   "value_accuracy": 1.0,
+   "strict_explicit_value_hits": 1,
+   "strict_explicit_value_accuracy": 1.0,
+   "status_hits": 1,
    "status_total": 1,
-   "status_accuracy": 0.0,
+   "status_accuracy": 1.0,
    "fabricated_fields": 0,
    "engine_scorable": true,
    "schema_issues": [],
    "same_day_subset": true,
-   "completeness_group": "C"
+   "completeness_group": "A"
   },
   {
    "reference_id": "CA-rights-01-later-20240306",

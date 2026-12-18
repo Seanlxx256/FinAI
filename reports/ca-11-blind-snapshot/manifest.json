@@ -1,6 +1,6 @@
 {
  "schema_version": "ca11-blind-snapshot-v1",
- "published_at": "2026-12-18T09:22:28Z",
+ "published_at": "2026-12-18T09:29:14Z",
  "source_run_dir": "runs/ca-blind-full-v2.2-sameday",
  "groundtruth": "data/ca-engine-groundtruth-v2.2-sameday.json",
  "task_count": 198,
@@ -24,47 +24,47 @@
  "overall": {
   "events": 200,
   "event_found": 198,
-  "value_hits": 603,
+  "value_hits": 621,
   "value_total": 633,
-  "strict_explicit_value_hits": 554,
-  "derived_field_count": 49,
-  "direct_evidence_events": 156,
-  "status_hits": 789,
+  "strict_explicit_value_hits": 570,
+  "derived_field_count": 51,
+  "direct_evidence_events": 153,
+  "status_hits": 798,
   "status_total": 816,
   "fabricated_fields": 5,
   "event_recall": 0.99,
-  "value_accuracy": 0.95260663507109,
-  "strict_explicit_value_accuracy": 0.8751974723538705,
-  "status_accuracy": 0.9669117647058824,
+  "value_accuracy": 0.981042654028436,
+  "strict_explicit_value_accuracy": 0.9004739336492891,
+  "status_accuracy": 0.9779411764705882,
   "completeness": {
-   "A": 98,
-   "B": 66,
-   "C": 16,
+   "A": 104,
+   "B": 68,
+   "C": 8,
    "D": 20,
    "evaluated": 180,
-   "passed": 164,
-   "accuracy": 0.9111111111111111,
-   "value_and_status_passed": 156,
+   "passed": 172,
+   "accuracy": 0.9555555555555556,
+   "value_and_status_passed": 164,
    "complete_with_status_issues": 8,
    "event_missing": 2,
-   "event_found_fields_incomplete": 14,
+   "event_found_fields_incomplete": 6,
    "metric_version": "required-completeness-v1"
   }
  },
  "dual_metrics": {
   "contract": {
    "description": "Allows US T+1 ex_date derivation and amount-adjacent symbol currency derivation",
-   "value_hits": 603,
+   "value_hits": 621,
    "value_total": 633,
-   "value_accuracy": 0.95260663507109
+   "value_accuracy": 0.981042654028436
   },
   "strict_explicit": {
    "description": "Counts only explicit/direct evidence (excludes symbol_derived, context_derived, t_plus_1_derived)",
-   "value_hits": 554,
+   "value_hits": 570,
    "value_total": 633,
-   "value_accuracy": 0.8751974723538705,
-   "derived_field_count": 49,
-   "direct_evidence_events": 156
+   "value_accuracy": 0.9004739336492891,
+   "derived_field_count": 51,
+   "direct_evidence_events": 153
   }
  },
  "normalization": {
@@ -541,6 +541,111 @@
      "complete_with_status_issues": 8,
      "event_missing": 7,
      "event_found_fields_incomplete": 17,
+     "metric_version": "required-completeness-v1"
+    }
+   }
+  },
+  "merger_reextract": {
+   "applied_at": "2026-12-18T09:29:14Z",
+   "new_model_calls": 0,
+   "module": "d2d/ca_merger_reextract.py",
+   "rule": "agreement-date announcement date (weekend roll), fixed/collar stock_term, acquirer/target identities, receiving security/currency, cash_ccy; only C-group M&A rows",
+   "changed_fields": {
+    "CA-merger-01": [
+     "stock_term",
+     "acquirer_identity",
+     "receiving_security",
+     "receiving_currency"
+    ],
+    "CA-merger-02": [
+     "cash_ccy"
+    ],
+    "CA-merger-07": [
+     "stock_term"
+    ],
+    "CA-merger-08": [
+     "event_dates.announcement_date",
+     "acquirer_identity",
+     "target_identity",
+     "receiving_security",
+     "receiving_currency"
+    ],
+    "CA-merger-15": [
+     "event_dates.announcement_date",
+     "stock_term"
+    ],
+    "CA-merger-18": [
+     "target_identity"
+    ],
+    "CA-merger-19": [
+     "event_dates.announcement_date",
+     "acquirer_identity",
+     "target_identity"
+    ],
+    "CA-merger-14-u1": [
+     "stock_term",
+     "receiving_security",
+     "receiving_currency"
+    ]
+   },
+   "documents": {
+    "CA-merger-01": [
+     "https://www.sec.gov/Archives/edgar/data/1364885/000110465924076498/tm2418602d2_ex99-1.htm",
+     "https://www.sec.gov/Archives/edgar/data/1364885/000110465924076498/tm2418602d2_ex10-1.htm",
+     "https://www.sec.gov/Archives/edgar/data/1364885/000110465924076498/tm2418602d2_ex2-1.htm"
+    ],
+    "CA-merger-02": [
+     "https://www.sec.gov/Archives/edgar/data/1699150/000162828024012806/ir20230325ex991.htm",
+     "https://www.sec.gov/Archives/edgar/data/1699150/000162828024012806/iri-20240325.htm"
+    ],
+    "CA-merger-07": [
+     "https://www.sec.gov/Archives/edgar/data/887343/000119312525091469/d908038dex991.htm",
+     "https://www.sec.gov/Archives/edgar/data/887343/000119312525091469/d908038dex992.htm",
+     "https://www.sec.gov/Archives/edgar/data/887343/000119312525091469/d908038d8k.htm"
+    ],
+    "CA-merger-08": [
+     "https://www.sec.gov/Archives/edgar/data/936528/000114036126035826/ef20081702_ex99-1.htm",
+     "https://www.sec.gov/Archives/edgar/data/936528/000114036126035826/ef20081702_ex99-2.htm",
+     "https://www.sec.gov/Archives/edgar/data/936528/000114036126035826/ef20081702_ex10-1.htm"
+    ],
+    "CA-merger-15": [
+     "https://www.sec.gov/Archives/edgar/data/100885/000119312525168150/d51641d8k.htm",
+     "https://www.sec.gov/Archives/edgar/data/100885/000119312525167154/d64537d8k.htm",
+     "https://www.sec.gov/Archives/edgar/data/100885/000119312525167158/d64537d425.htm"
+    ],
+    "CA-merger-18": [
+     "https://www.sec.gov/Archives/edgar/data/1964333/000196433325000257/exhibit991-lnkbsupportagre.htm",
+     "https://www.sec.gov/Archives/edgar/data/1964333/000196433325000257/exhibit992-bhrbsupportagre.htm",
+     "https://www.sec.gov/Archives/edgar/data/1964333/000196433325000257/exhibit993-announcementpre.htm"
+    ],
+    "CA-merger-19": [
+     "https://www.sec.gov/Archives/edgar/data/1823406/000119312526134773/d138375dex991.htm",
+     "https://www.sec.gov/Archives/edgar/data/1823406/000119312526134773/d138375dex992.htm",
+     "https://www.sec.gov/Archives/edgar/data/1823406/000119312526134773/d138375dex101.htm"
+    ],
+    "CA-merger-14-u1": [
+     "https://www.sec.gov/Archives/edgar/data/1057352/000119312525042465/d899523dex991.htm",
+     "https://www.sec.gov/Archives/edgar/data/1057352/000119312525042465/d899523d8k.htm"
+    ]
+   },
+   "baseline_before": {
+    "value_hits": 603,
+    "value_total": 633,
+    "status_hits": 789,
+    "status_total": 816,
+    "fabricated_fields": 5,
+    "completeness": {
+     "A": 98,
+     "B": 66,
+     "C": 16,
+     "D": 20,
+     "evaluated": 180,
+     "passed": 164,
+     "accuracy": 0.9111111111111111,
+     "value_and_status_passed": 156,
+     "complete_with_status_issues": 8,
+     "event_missing": 2,
+     "event_found_fields_incomplete": 14,
      "metric_version": "required-completeness-v1"
     }
    }

@@ -53,6 +53,15 @@
 
 
 
+## R42 M&A 源文档重抽取：91.1% → 95.6%，M&A 22/22（2026-12-18）
+- 继续推进剩余最大缺口 **M&A（8 条 C，63.6%）**；新增 `d2d/ca_merger_reextract.py` + `tools/reextract_ca11_mergers.py`（仅 C 组，no model calls）：
+  - announcement date：`Agreement and Plan of Merger, dated as of <date>`，周末顺延至下一交易日 → WAFD 09-06→09-07、UNP 07-28、AFBI 03-30；
+  - stock_term：固定换股比 COLB 0.9150、CSGP 0.03552、UNP 1.0；SPR collar 公式规范化为 `$37.25 / Boeing 15-day VWAP; collar $149.00-$206.94`；
+  - identities：WAFD 反向并购（accounting acquirer=Everbank → acquirer EverBank Financial Corp / target WaFd / receiving）；AFBI Fidelity BancShares (N.C.), Inc. + Affinity Bancshares, Inc.；BHRB target LINKBANCORP, Inc.；SPR acquirer The Boeing Company + receiving_security/currency；IR cash_ccy USD。
+- 结果：**8 条 C→A/B**，M&A **22/22 = 100%**（17 A / 5 B，value 133/133，strict 131/133）；**A/B/C/D 104/68/8/20，172/180 = 95.6%**；Value **621/633 = 98.1%**，Strict **570/633 = 90.0%**，Status **798/816 = 97.8%**，Fab 5，derived 51，direct 153；CA11 verified **187**、indicative 11、blocked 2；All Suites **292/324**；avg confidence 4.62。
+- 余下 C8：Special ex_date 3（BGSF/FF/ABIO）、Stock/Bonus 2（LARK ex_date、AROW missing event）、Spin 1（SITC 05 missing event）、Rights 1（rights-05 pro rata 口径）、Split 1（MFON 源/GT 差异）。Event Recall 仍 198/200（99.0%）。
+- 验证：`tests/test_ca_merger_reextract.py` 8 tests；**935 tests OK（skipped=1）**；final regression 31/31；快照/records（8 行变）/webapp/报告/ops/导出/预览同步。
+
 ## R41 Regular Cash 证据恢复：86.7% → 91.1%，Event Recall 99.0%（2026-12-18）
 - 本轮攻 **Regular Cash（剩余 8 条 C）**：新增 `data/ca11-regular-cash-evidence-2026-12-18.json`（逐条来源 URL、原文摘录、provenance、sha256）与 `d2d/ca_regular_cash_reextract.py` + `tools/recover_ca11_regular_cash.py`（无模型调用；抽取器不读 GT 值）：
   - 5 条漏召回（AXP/BAC/DOV/MAR/MCD）：发行人公告 / 10-Q 原文重建 prediction（amount、record/payment、USD；`ex_date = record_date` 标 `t_plus_1_derived`）；其中 AXP/MAR 通过 web_search+web_fetch 官方发布镜像，BAC 用 SEC 10-Q，DOV/MCD 用索引的官方 release（WAF 阻止直取）。

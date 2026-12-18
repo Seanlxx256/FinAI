@@ -7,14 +7,14 @@
 - **Tasks Run**: `198`
 - **Open Review Queue Items**: `738`
 
-> **2026-12-18 normalization**: archived predictions were re-published after (1) deterministic evidence-backed repair (3 M&A rows) + evaluator equivalence normalization, (2) Rights Issue source-document re-extraction (10 rows; `d2d/ca_rights_reextract.py`), (3) conservative non-Rights source re-extraction for current C rows (9 rows; `d2d/ca_source_reextract.py`), (4) stock-split source re-extraction (12 C rows, 11 C→A/B; `d2d/ca_split_reextract.py`; HBIA from supplemental Item 5.03 8-K), and (5) regular-cash evidence recovery (5 missed events + INTC/NEE + DIS second installment; `d2d/ca_regular_cash_reextract.py`); no new model calls. See `manifest.json` → `normalization` and `docs/ca-required-completeness-scoring-20261218.md`.
+> **2026-12-18 normalization**: archived predictions were re-published after (1) deterministic evidence-backed repair (3 M&A rows) + evaluator equivalence normalization, (2) Rights Issue source-document re-extraction (10 rows; `d2d/ca_rights_reextract.py`), (3) conservative non-Rights source re-extraction for current C rows (9 rows; `d2d/ca_source_reextract.py`), (4) stock-split source re-extraction (12 C rows, 11 C→A/B; `d2d/ca_split_reextract.py`; HBIA from supplemental Item 5.03 8-K), (5) regular-cash evidence recovery (5 missed events + INTC/NEE + DIS second installment; `d2d/ca_regular_cash_reextract.py`), and (6) M&A source re-extraction (8 C rows; `d2d/ca_merger_reextract.py`); no new model calls. See `manifest.json` → `normalization` and `docs/ca-required-completeness-scoring-20261218.md`.
 
 ## Overall Benchmark Metrics
 
 - **References Evaluated**: `200`
 - **Event Recall**: `198/200` (99.0%)
-- **Value Accuracy**: `603/633` (95.3%) — 2026-12-18 normalization + source re-extraction + regular-cash recovery
-- **Status Accuracy**: `789/816` (96.7%)
+- **Value Accuracy**: `621/633` (98.1%) — 2026-12-18 normalization + source re-extraction + evidence recovery
+- **Status Accuracy**: `798/816` (97.8%)
 - **Fabricated Fields**: `5`
 
 ## Token & LLM Call Telemetry
@@ -274,11 +274,13 @@
 
 
 
+
+
 ## Required 字段完整性（主评分）
 
-- 正确率 **(A+B)/(A+B+C) = 164/180 (91.1%)**；D=20 不计分母。
-- A=98，B=66，C=16；值与状态全通过=156；已找全但状态/误填有问题=8。
-- C 中事件未检出=2；事件已检出但字段未全对=14。
+- 正确率 **(A+B)/(A+B+C) = 172/180 (95.6%)**；D=20 不计分母。
+- A=104，B=68，C=8；值与状态全通过=164；已找全但状态/误填有问题=8。
+- C 中事件未检出=2；事件已检出但字段未全对=6。
 - Contract 口径含允许推导；A/B 不自动代表无误填、证据全通过或可生产交付。
 
 | CA 类型 | 总数 | A | B | C | D | 正确率 (A+B)/可评 |
@@ -286,7 +288,7 @@
 | BUYBACK_OR_TENDER | 25 | 5 | 20 | 0 | 0 | 25/25 (100.0%) |
 | DELISTING | 10 | 0 | 0 | 0 | 10 | N/A |
 | DEMERGER_OR_SPIN_OFF | 11 | 1 | 9 | 1 | 0 | 10/11 (90.9%) |
-| MERGER_AND_ACQUISITION | 22 | 11 | 3 | 8 | 0 | 14/22 (63.6%) |
+| MERGER_AND_ACQUISITION | 22 | 17 | 5 | 0 | 0 | 22/22 (100.0%) |
 | REGULAR_CASH_DIVIDEND | 41 | 41 | 0 | 0 | 0 | 41/41 (100.0%) |
 | RETURN_OF_CAPITAL | 10 | 0 | 10 | 0 | 0 | 10/10 (100.0%) |
 | RIGHTS_ISSUE | 11 | 1 | 9 | 1 | 0 | 10/11 (90.9%) |

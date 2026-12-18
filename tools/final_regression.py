@@ -276,15 +276,15 @@ console.log(JSON.stringify({rows: d.rows.length, blind, bad, mismatch, csv: fs.s
         for r in rows:
             if r.get("suite") == "ca11_blind":
                 _groups[r.get("completeness_group")] = _groups.get(r.get("completeness_group"), 0) + 1
-        check("webapp CA11 required-field completeness: A/B/C/D 98/66/16/20, 164/180 = 91.1%; event recall 198/200; Regular Cash 41/41; Split 19/20; Rights 10/11; all suites 284 verified",
-              [_comp.get(k) for k in ("A", "B", "C", "D")] == [98, 66, 16, 20]
-              and (_comp.get("passed"), _comp.get("evaluated")) == (164, 180)
-              and abs((_comp.get("accuracy") or 0) - 164 / 180) < 1e-9
-              and _groups == {"A": 98, "B": 66, "C": 16, "D": 20}
-              and (s.get("all_verified") == 284) and sum(1 for r in rows if r["status"] == "verified") == 284,
+        check("webapp CA11 required-field completeness: A/B/C/D 104/68/8/20, 172/180 = 95.6%; event recall 198/200; M&A 22/22; Regular Cash 41/41; Split 19/20; all suites 292 verified",
+              [_comp.get(k) for k in ("A", "B", "C", "D")] == [104, 68, 8, 20]
+              and (_comp.get("passed"), _comp.get("evaluated")) == (172, 180)
+              and abs((_comp.get("accuracy") or 0) - 172 / 180) < 1e-9
+              and _groups == {"A": 104, "B": 68, "C": 8, "D": 20}
+              and (s.get("all_verified") == 292) and sum(1 for r in rows if r["status"] == "verified") == 292,
               f"groups={_groups} comp={_comp.get('passed')}/{_comp.get('evaluated')} verified={sum(1 for r in rows if r['status'] == 'verified')}")
     except Exception as exc:
-        check("webapp CA11 required-field completeness: A/B/C/D 98/66/16/20, 164/180 = 91.1%; event recall 198/200; Regular Cash 41/41; Split 19/20; Rights 10/11; all suites 284 verified", False, f"{type(exc).__name__}: {exc}")
+        check("webapp CA11 required-field completeness: A/B/C/D 104/68/8/20, 172/180 = 95.6%; event recall 198/200; M&A 22/22; Regular Cash 41/41; Split 19/20; all suites 292 verified", False, f"{type(exc).__name__}: {exc}")
     # 7j) all-suite coverage: Canada expanded 18, English pilot 6, US holdout-20
     try:
         _cx = s.get("canada_expanded") or {}; _en = s.get("english_pilot") or {}; _ho = s.get("holdout") or {}
