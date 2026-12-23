@@ -9,6 +9,15 @@
 
 ## 0. 文档定位
 
+### Daily空结果口径补充（2026-12-18）
+
+真实daily没有GT，不得仅凭空结果判定发现失败。完整有效检查后的结论为“截至本次截止时间，在配置监控范围内未发现新增披露”，不承诺全网零遗漏。Agent结束与coverage完整分开判断；检查失败记录部分完成，已发现的有效更新仍保留。无新增披露不代表字段永久未披露或事件结案。旧NO_CA/NONE不得覆盖已有open事件状态。详见 [Daily空结果判定与覆盖边界](ca-daily-empty-result-policy-20261218.md)，本补充优先于下文可能引起“绝对无事件”误解的旧表述。
+
+### 公告节点与 daily 补全分开核验（2026-12-18 补充）
+
+同一经济事件的不同日期公告分别建立GT记录：各自仅用该日可得证据独立评分；首次公告B类不因后续补齐而改写成A。daily工作流另外检验增量发现、同事件关联、required字段补全与延迟。BGSF示例为9月11日公告节点B、9月16日补充公告节点A，二者关联同一经济事件及不同版本。规范见 [公告日期与后续补全验证设计](ca-announcement-and-followup-validation-design-20261218.md)。该补充优先于将后续证据回填进首次公告评分的实现方式，尚未直接修改冻结GT或运行代码。
+
+
 ### 2026-12-18 评分口径更新（优先于本文旧版指标展示）
 
 后续调优与 Webapp 的主正确率统一采用 **(A+B)/(A+B+C)**：A=全部适用 required 均有正确值；B=当日可得 required 已全部找对，其余未披露；C=未找全或取错；D=不参与引擎字段评分，排除分母。采用冻结 GT 的 Contract 口径，不以 Agent 自报未披露替代 GT。A/B 中的误填、状态错误继续单列，不能据此自动认定 READY。每轮必须输出总体、按类型分类表及逐条分组，并比较修复和回退。
@@ -461,7 +470,7 @@ market × ticker × 已完成日期窗口 × action type 范围
 3. 检查 required source matrix，记录每个来源的结论
 4. 生成候选事件：ticker + 候选公告日 + 来源文档
 5. 无候选：
-   - coverage 完整 → NO_CA / NONE
+   - coverage 完整且无待处理候选 → 本轮配置范围内未发现新增披露（兼容旧NO_CA；不覆盖已有事件状态）
    - coverage 不完整 → UNKNOWN / BLOCKED
 6. 有候选：
    - 按候选公告日构造 Agent 任务
@@ -508,7 +517,7 @@ NOT_RUN      尚未执行
 
 `required source matrix` 必须按 action type 和 source policy version 配置并签署，完整覆盖 **SEC EDGAR、SEC Section 12(k) 停牌令、Issuer IR（含 Q4 API 与非 Q4 官方 IR 新闻页/RSS/Sitemap）及交易所官方来源**。无注册的发行人 IR/Q4 来源、未配置的交易所来源，不能自动当作“没有信息”；必须显示为来源缺口或由明确策略豁免。
 
-只有 `event_state = NONE` 且 `coverage_state = COMPLETE` 才能输出 `NO_CA`。其他情况不能把未发现事件解释成没有事件。
+只有配置的必需来源、窗口、分页、解析和候选处理全部有效完成，且未发现新相关披露时，才可输出“截至cutoff，在配置监控范围内未发现新增披露”。旧NO_CA仅作该有限结论的兼容标记，不证明全网没有事件；已有open事件保留生命周期状态。部分来源失败时报告已检查范围结果及缺口，不仅凭空结果称为发现失败。
 
 ### 5.4 确定事件身份、去重与版本
 
@@ -668,12 +677,12 @@ Trading 通道**不接收**：
 
 - 只有 INDICATIVE / POSSIBLE 的事件；
 - BLOCKED/UNKNOWN；
-- NO_CA 的“没有事件”；
+- NO_CA 的“本轮配置范围内未发现新增披露”；
 - 来源覆盖不完整但还没有形成 READY 事件的候选。
 
 `NO_CA`、coverage 和监控完整性只进入 `ops`，不能作为交易事件推送。
 
-对已经发现的单个事件，Trading 准入只由 `VERIFIED + READY` 决定；`coverage_state` 主要限制能否对“没有事件”下 `NO_CA` 结论，以及监控是否完整。`coverage_state` 仍需随 Trading 结果包披露，以便下游了解该事件周围监控的完整程度；它不单独否决一个已有充分官方证据的 READY 事件。
+对已经发现的单个事件，Trading 准入只由 `VERIFIED + READY` 决定；`coverage_state` 主要限制能否对配置范围输出“未发现新增披露”结论，以及监控是否完整。`coverage_state` 仍需随 Trading 结果包披露，以便下游了解该事件周围监控的完整程度；它不单独否决一个已有充分官方证据的 READY 事件。
 
 ### 6.3 Trading 结果包
 
@@ -922,6 +931,8 @@ Gate B 通过条件应以“目标窗口全部可解释”为核心，而不是�
 ---
 
 ## 11. 参考材料
+
+2026-12-18 新流程实现、执行命令、验收证据和未完成边界见 [单日检索与持续追踪实施](ca-workflow-v3-implementation.md)。新入口与旧历史补证成绩分开；`temporal-followup-01` 修订后有 203 个公告节点，8 条完成来源审核、175 条待审、20 条排除，详情见 [GT 修订报告](ca-gt-temporal-followup-revision-01.md)。
 
 - [agent-workflow-20261211.md](agent-workflow-20261211.md)
 - [ca-all-agent-design-20261215.md](ca-all-agent-design-20261215.md)

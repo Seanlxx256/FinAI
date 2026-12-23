@@ -58,6 +58,16 @@ def main() -> None:
         "reports/non-dividend-pit-results.jsonl",
         "reports/canada-runner-results.jsonl",
         "data/canada-gt-draft.json",
+        "reports/ca-workflow-v3/latest.json",
+        "data/ca-announcement-groundtruth-v3-review.json",
+        "data/ca-lifecycle-groundtruth-v1.json",
+        "reports/ca-gt74/review-02.json",
+        "data/ca-announcement-groundtruth-v3.1-followup-02.json",
+        "data/ca-gt-maintenance-current.json",
+        "data/ca-announcement-groundtruth-v3.2-required-restored-03.json",
+        "data/ca-lifecycle-groundtruth-v1.2-required-restored-03.json",
+        "data/ca-gt74/followup-queue-03.json",
+        "reports/ca-gt74/review-03.json",
     ):
         fp = ROOT / rel
         if fp.exists() and fp.stat().st_mtime > data_mtime + 2:

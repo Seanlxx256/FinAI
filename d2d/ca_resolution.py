@@ -446,6 +446,10 @@ def _normalize_engine_prediction(profile: CAProfile, ticker: str, cik: str | Non
     field_basis: dict[str, str] = {}
     quotes = dict(merged_quotes)
 
+    if profile.action_type in {"DELISTING", "TRADING_SUSPENSION"}:
+        from .ca_operational import normalize_operational
+        operational = normalize_operational(dict(action_type=profile.action_type, fields=fields, quotes=quotes), not_disclosed)
+        fields, quotes = operational['fields'], operational['quotes']
     # Consume any extractor-provided currency_basis before normalizing required fields.
     raw_ccy_basis = fields.pop("currency_basis", None)
     if isinstance(raw_ccy_basis, str) and raw_ccy_basis:
@@ -713,6 +717,10 @@ def _normalize_engine_prediction(profile: CAProfile, ticker: str, cik: str | Non
             statuses[key] = "NOT_DISCLOSED_AT_ANNOUNCEMENT"
             fields[key] = None
 
+    if profile.action_type in {"DELISTING", "TRADING_SUSPENSION"}:
+        for key in required:
+            if fields.get(key) in (None, "", [], {}) and key not in not_disclosed:
+                statuses[key] = "UNRESOLVED"
     for key, val in list(fields.items()):
         if key not in statuses and val not in (None, "", [], {}):
             statuses[key] = "DERIVED" if key in derived_fields else "PRESENT"
@@ -765,6 +773,11 @@ def _normalize_engine_prediction(profile: CAProfile, ticker: str, cik: str | Non
         "case_state": case_state,
         "issues": issues,
     }
+    if profile.action_type in {"DELISTING", "TRADING_SUSPENSION"}:
+        out['price_adjustment_effect']='TRADING_STATUS_ONLY'
+        out['date_precision']={k:'day' if isinstance(v,str) and len(v)==10 else 'timestamp' for k,v in fields.items() if k.endswith('_at') and v}
+        if any(statuses.get(k)=='UNRESOLVED' for k in required):
+            out['confidence']['level']='MEDIUM' if req_present else 'LOW'
     if verdict_log:
         out["verdict_log"] = dict(verdict_log)
     from .ca_prediction_repair import repair_prediction_evidence

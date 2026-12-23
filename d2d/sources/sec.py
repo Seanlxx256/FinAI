@@ -50,7 +50,8 @@ _PRESS_RX = re.compile(r"press|release|earnings|dividend", re.I)
 _VIEWER_RX = re.compile(r"^R\d+\.htm|index-headers|FilingSummary|MetaLinks|Show\.js", re.I)
 
 
-def score_document(name: str, primary: str | None) -> int:
+def score_document(name: str, primary: str | None, *,
+                   include_generic_exhibits: bool = False) -> int:
     n = name.lower()
     if any(n.endswith(e) for e in _SKIP_EXT) or _VIEWER_RX.search(name):
         return -100
@@ -73,7 +74,8 @@ def score_document(name: str, primary: str | None) -> int:
         s += 1
     elif _NON99_EXHIBIT_RX.search(n) and not (_EX99_RX.search(n) or _EX99_LOOSE_RX.search(n)
                                              or _TRAIL99_RX.search(n) or _PRESS_RX.search(n)):
-        return -100  # irrelevant exhibit: do not spend a fetch on it
+        if not include_generic_exhibits:
+            return -100  # irrelevant exhibit: do not spend a fetch on it
     if "index" in n:
         s -= 8
     return s
@@ -139,7 +141,8 @@ class SecAdapter:
 
     # ---------------- document retrieval ----------------
     def filing_documents(self, cik: int, filing: dict, *, exhibits: bool,
-                         max_docs: int = 2) -> list[SourceDocument]:
+                         max_docs: int = 2,
+                         include_generic_exhibits: bool = False) -> list[SourceDocument]:
         acc = filing["accessionNumber"].replace("-", "")
         base = ARCHIVE.format(cik=cik, acc=acc)
         fd = filing.get("filingDate")
@@ -162,7 +165,9 @@ class SecAdapter:
             names = [i["name"] for i in idx.get("directory", {}).get("item", [])]
         if not names and filing.get("primaryDocument"):
             names = [filing["primaryDocument"]]
-        ranked = sorted(((score_document(n, filing.get("primaryDocument")), n) for n in names),
+        ranked = sorted(((score_document(n, filing.get("primaryDocument"),
+                                         include_generic_exhibits=include_generic_exhibits), n)
+                         for n in names),
                         key=lambda t: t[0], reverse=True)
         primary = filing.get("primaryDocument")
         if primary:

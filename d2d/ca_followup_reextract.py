@@ -45,6 +45,7 @@ def extract_ex_dividend_date(text: str):
         r"set\s+(" + DATE + r")\s+as\s+the\s+[\u201c\"']?ex-dividend\s+date",
         r"(" + DATE + r")\s+ex-dividend\s+date",
         r"[\u201c\"']?ex-dividend\s+date\b[^.]{0,90}?(?:to\s+be|is|of|on)\s+(" + DATE + r")",
+        r"(?:will\s+)?trade\s+ex[- ]dividend\s+on\s+(" + DATE + r")",
     )
     for pat in pats:
         m = re.search(pat, t, re.I)
@@ -114,17 +115,35 @@ def apply_lark_stock_dividend_exdate(pred: dict, text: str):
     return out, ["ex_date"]
 
 
-def build_sitc_spinoff_prediction(existing_split_pred: dict, text: str, sources=None):
-    """Build the missed SITC 2024-07-30 DEMERGER_OR_SPIN_OFF prediction."""
+def build_coannounced_spinoff_prediction(existing_pred: dict, text: str, sources=None):
+    """Build a missed spin-off event when another CA family routed the release.
+
+    Only creates the event when the source explicitly describes a spin-off and
+    gives the child's ticker in the standard ``named Child ... (“... ” or
+    “TICKER”)`` form.  Required economics remain NOT_DISCLOSED unless the
+    source states an actual ratio or ex-date.
+    """
     t = clean_text(text)
-    m = re.search(r"Curbline\s+Properties[^.]{0,120}?[\u201c\"]([A-Z]{1,5})[\u201d\"]", t)
-    if not m:
+    quoted_ticker = re.search(
+        r"spin[-\s]?off[^.]{0,320}?\b(?:named|into)\s+[^.]{2,140}?"
+        r"\(\s*[\u201c\"][^\u201d\"]{1,100}[\u201d\"]\s+or\s+"
+        r"[\u201c\"]([A-Z]{1,5})[\u201d\"]\s*\)",
+        t, re.I | re.S,
+    )
+    if not quoted_ticker:
+        # Existing Curbline wording remains a fallback for older captures.
+        quoted_ticker = re.search(
+            r"Curbline\s+Properties[^.]{0,120}?[\u201c\"]([A-Z]{1,5})[\u201d\"]",
+            t, re.I,
+        )
+    if not quoted_ticker:
         return None
-    ticker = m.group(1)
-    parent = (existing_split_pred.get("fields") or {}).get("issuer_identity") or {}
+    ticker = quoted_ticker.group(1)
+    parent = (existing_pred.get("fields") or {}).get("issuer_identity") or {}
     fields = {
         "stock_rate": None, "child_ticker": ticker, "child_ccy": None,
-        "child_issuance": None, "ex_date": None, "parent_identity": dict(parent) if parent else None,
+        "child_issuance": None, "ex_date": None,
+        "parent_identity": dict(parent) if parent else None,
     }
     statuses = {
         "stock_rate": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
@@ -134,15 +153,14 @@ def build_sitc_spinoff_prediction(existing_split_pred: dict, text: str, sources=
         "ex_date": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
         "parent_identity": "PRESENT" if parent else "NOT_DISCLOSED_AT_ANNOUNCEMENT",
     }
-    # remove None-valued optional fields (evaluator treats absent as missing; keep
-    # explicit statuses for the required names)
+    # Keep explicit statuses for required names; remove null optional values.
     for k in list(fields):
         if fields[k] is None:
             fields.pop(k)
     field_basis = {"child_ticker": "explicit"}
-    quotes = {"child_ticker": _snip(t, m)}
-    srcs = list(sources or existing_split_pred.get("sources") or [])
-    pred = {
+    quotes = {"child_ticker": _snip(t, quoted_ticker)}
+    srcs = list(sources or existing_pred.get("sources") or [])
+    return {
         "action_type": "DEMERGER_OR_SPIN_OFF",
         "subtype": None,
         "fields": fields,
@@ -151,10 +169,24 @@ def build_sitc_spinoff_prediction(existing_split_pred: dict, text: str, sources=
         "quotes": quotes,
         "sources": srcs,
         "demerger_recovery": {
-            "version": "demerger-event-recovery-v1",
-            "evidence_file": "data/ca11-followup-evidence-2026-12-18.json",
-            "notes": "Jul-30-2024 SITE Centers Q2 release announced Curbline Properties (CURB) spin-off; stock_rate/ex_date not yet disclosed",
+            "version": "demerger-event-recovery-v2",
+            "notes": "Co-announced spin-off: source names the child and ticker; stock_rate/ex_date not yet disclosed",
         },
         "case_state": "human_review_required",
     }
+
+
+def build_sitc_spinoff_prediction(existing_split_pred: dict, text: str, sources=None):
+    """Backward-compatible SITC 2024-07-30 missed spin-off builder."""
+    t = clean_text(text)
+    m = re.search(r"Curbline\s+Properties[^.]{0,120}?[\u201c\"]([A-Z]{1,5})[\u201d\"]", t)
+    if not m:
+        return None
+    pred = build_coannounced_spinoff_prediction(existing_split_pred, text, sources=sources)
+    if pred:
+        pred["demerger_recovery"] = {
+            "version": "demerger-event-recovery-v1",
+            "evidence_file": "data/ca11-followup-evidence-2026-12-18.json",
+            "notes": "Jul-30-2024 SITE Centers Q2 release announced Curbline Properties (CURB) spin-off; stock_rate/ex_date not yet disclosed",
+        }
     return pred

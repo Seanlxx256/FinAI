@@ -110,6 +110,13 @@ def publish_snapshot(run_dir: Path, snapshot_dir: Path = DEFAULT_SNAPSHOT_DIR,
     raw_eval = json.loads(eval_file.read_text(encoding="utf-8")) if eval_file.exists() else {}
     usage = raw_eval.get("usage") or {}
     model_config = raw_eval.get("model_config") or {}
+    run_manifest = {}
+    if (run_dir / "manifest.json").exists():
+        try:
+            run_manifest = json.loads((run_dir / "manifest.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            run_manifest = {}
+    reference_task_ids = run_manifest.get("reference_task_ids") or {}
 
     # Load and enrich predictions
     pred_rows = []
@@ -187,7 +194,8 @@ def publish_snapshot(run_dir: Path, snapshot_dir: Path = DEFAULT_SNAPSHOT_DIR,
             tid = f"missing:{task.ticker}:{task.announcement_date}"
         for rid in task.reference_ids:
             matched_refs.append(refs_by_id[rid])
-            matched_task_ids.append(tid)
+            mapped = str(reference_task_ids.get(rid) or "")
+            matched_task_ids.append(mapped if mapped in predictions_by_task else tid)
 
     evaluation = evaluate_engine_dataset(matched_refs, predictions_by_task, task_ids=matched_task_ids)
     evaluation["usage"] = usage
@@ -232,6 +240,7 @@ def publish_snapshot(run_dir: Path, snapshot_dir: Path = DEFAULT_SNAPSHOT_DIR,
         "groundtruth": rel_gt,
         "task_count": len(pred_rows),
         "reference_count": len(matched_refs),
+        "reference_task_ids": reference_task_ids,
         "model_config": model_config,
         "usage": {
             "calls": usage.get("calls", 0),

@@ -201,7 +201,8 @@ class Fetcher:
     def __init__(self, cache_dir: Path, recorder: Recorder, mode: str = "live",
                  max_age_hours: float = 24.0, timeout: float = 25.0,
                  content_parse: bool = False, *, opener=None, allowed_hosts=None,
-                 access_batch=None, access_route="default", network_retries=2):
+                 access_batch=None, access_route="default", network_retries=2,user_agent=None):
+        self.user_agent=user_agent or USER_AGENT
         self.cache_dir = Path(cache_dir)
         self.cache_dir.mkdir(parents=True, exist_ok=True)
         self.recorder = recorder
@@ -228,7 +229,7 @@ class Fetcher:
         # robots.txt is enforced here, at the single network entry point, so no
         # adapter can route around it. The policy cache sits beside the snapshots.
         self.render_js_shells = os.environ.get("CA_EVIDENCE_RENDER_JS", "1") == "1"
-        self.robots = RobotsPolicy(self.cache_dir.parent / "robots", USER_AGENT, opener=opener)
+        self.robots = RobotsPolicy(self.cache_dir.parent / "robots", self.user_agent, opener=opener)
 
     # ---------------- P1 parse layer ----------------
     def parse_snapshot(self, raw: bytes, meta: dict) -> tuple[dict, str, Path | None]:
@@ -566,7 +567,7 @@ class Fetcher:
         for attempt in range(retries + 1):
             self._throttle(url)
             req = urllib.request.Request(url, headers={
-                "User-Agent": USER_AGENT,
+                "User-Agent": self.user_agent,
                 "Accept": "text/html,application/json,application/xhtml+xml,*/*",
                 "Accept-Encoding": "identity",
             })

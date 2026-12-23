@@ -701,8 +701,8 @@ class CABlindWorkflowTests(unittest.TestCase):
         )
 
         # 5) DELISTING / TRADING_SUSPENSION keep operational core_fields when engine_fields is empty
-        self.assertEqual(get_profile("DELISTING").runtime_required_fields(), ("exchange", "last_trading_date", "effective_date"))
-        self.assertEqual(get_profile("TRADING_SUSPENSION").runtime_required_fields(), ("market", "suspension_start", "suspension_end"))
+        self.assertEqual(get_profile("DELISTING").runtime_required_fields(), ("last_trading_date", "delisting_effective_date", "affected_exchange"))
+        self.assertEqual(get_profile("TRADING_SUSPENSION").runtime_required_fields(), ("halt_start_at", "trading_resumption_at", "affected_market"))
 
         # 6) build_ca_case must trigger semantic check when buyback lacks engine required fields even if old core_fields present
         u = "https://www.sec.gov/Archives/edgar/data/99/bb.htm"

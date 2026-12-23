@@ -1,0 +1,123 @@
+{
+  "revision_id": "temporal-followup-01",
+  "search_as_of": "2026-12-18",
+  "policy": "Official sources only; retain the original task anchor; split later field disclosures; extend incomplete roots only; stop at the first complete reviewed node; never infer publication date from an event date.",
+  "split_reviews": [
+    {
+      "reference_id": "CA-special-cash-10",
+      "ticker": "FF",
+      "name": "FutureFuel Corp.",
+      "first_date": "2024-03-14",
+      "first_source": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ex_623201.htm",
+      "first_amount": "2.50",
+      "first_amount_quote": "special cash dividend of $2.50 per share",
+      "first_absence_basis": "Reviewed the complete earnings release, including the special dividend terms. Record and payment dates are stated, but an ex-dividend date is not stated.",
+      "followup_date": "2024-03-15",
+      "followup_source": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924008091/ex_640145.htm",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924008091/0001437749-24-008091-index.htm",
+      "sec_filing_date": "2024-03-15",
+      "sec_accepted_at": "2024-03-15T16:03:11-04:00",
+      "followup_amount": "2.50",
+      "followup_amount_quote": "$2.50 per share special cash dividend",
+      "ex_date": "2024-04-10",
+      "ex_date_quote": "ex-dividend date for the Special Dividend to be April 10, 2024",
+      "record_date": "2024-03-26",
+      "payment_date": "2024-04-09",
+      "interval_review": "Adjacent daily nodes; no intervening calendar day. Stop after the March 15 supplement."
+    },
+    {
+      "reference_id": "CA-special-cash-11",
+      "ticker": "ABIO",
+      "name": "ARCA biopharma, Inc.",
+      "first_date": "2024-08-16",
+      "first_source": "https://www.sec.gov/Archives/edgar/data/907654/000121390024070263/ea021161701ex99-1_arcabio.htm",
+      "first_amount": "1.59",
+      "first_amount_quote": "Special dividend estimated to be $1.59 per share",
+      "first_amount_qualifier": "estimated",
+      "first_absence_basis": "Reviewed the complete initial release. August 29 is an expected merger closing date, not an announced ex-dividend date.",
+      "followup_date": "2024-08-26",
+      "followup_source": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072683/ea021246201ex99-1_arcabio.htm",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072683/0001213900-24-072683-index.htm",
+      "sec_filing_date": "2024-08-27",
+      "sec_accepted_at": "2024-08-26T19:51:15-04:00",
+      "followup_amount": "1.613",
+      "followup_amount_quote": "$1.613 per share",
+      "followup_amount_qualifier": "final",
+      "ex_date": "2024-08-29",
+      "ex_date_quote": "Nasdaq has set August 29, 2024 as the ex-dividend date",
+      "record_date": "2024-08-26",
+      "payment_date": "2024-08-28",
+      "interval_review": "Targeted official-source searches reviewed August 16-26. August 26 is the earliest complete source verified in this review, not a claim of exhaustive historical discovery."
+    }
+  ],
+  "same_day_source_repairs": [
+    {
+      "reference_id": "CA-legacy-wdc-div-2026-12-04",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/a4ex991-pressreleaseq127.htm",
+      "date": "2026-10-22",
+      "sec_accepted_at": "2026-10-22T16:04:29-04:00",
+      "amount": "0.175",
+      "amount_quote": "cash dividend of $0.175 per share",
+      "name": "Western Digital Corporation",
+      "review_status": "source_reviewed",
+      "ex_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+      "basis": "The same-day earnings release states amount, record and payment terms. The next-day 10-Q is unnecessary evidence for those fields. The release does not state an ex-dividend date. The current dividend-history page is rounded to 0.18 and has no historical publication timestamp."
+    },
+    {
+      "reference_id": "CA-legacy-yumc-div-2026-12-01",
+      "source_url": "https://ir.yumchina.com/news-releases/news-release-details/yum-china-reports-third-quarter-2026-results",
+      "date": "2026-11-03",
+      "amount": "0.29",
+      "amount_quote": "cash dividend of $0.29 per share",
+      "name": "Yum China Holdings, Inc.",
+      "review_status": "source_reviewed",
+      "ex_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+      "basis": "The same-day issuer release supports the dividend terms; the November 5 10-Q is not required. A Hong Kong register ex-date must not be used as the US common-share ex-date. The reviewed earnings release does not state a US ex-dividend date."
+    },
+    {
+      "reference_id": "CA-legacy-bac-div-2026-12-04",
+      "source_url": "https://newsroom.bankofamerica.com/content/newsroom/press-releases/2026/10/bank-of-america-declares-fourth-quarter-2026-stock-dividends",
+      "date": "2026-10-21",
+      "amount": "0.32",
+      "amount_quote": "$0.32 per share",
+      "name": "Bank of America Corporation",
+      "review_status": "requires_adjudication",
+      "ex_status": "UNRESOLVED",
+      "basis": "The indexed official release is timestamped October 21 at 4:15 PM Eastern and supports amount/record/payment. Direct page rendering returned only a JavaScript shell, so full-document absence is not certified. Do not infer an ex-date or create a duplicate October 30 dividend from the later 10-Q."
+    }
+  ],
+  "role_corrections": [
+    {
+      "reference_id": "CA-stock_split_reverse-05",
+      "field": "ex_date",
+      "old_value": "2026-05-15",
+      "new_value": null,
+      "new_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/732417/000073241726000044/a2026-04x20xlettertoshar.htm",
+      "source_date": "2026-04-24",
+      "review_status": "requires_adjudication",
+      "basis": "The initial shareholder letter states the ratio, June 1 record date and June 8 distribution date, but no trading ex-date. May 15 in the subsequent 8-K is the articles-of-amendment legal effective date. Its May 20 signature is not proof of publication. Current OTC Markets security notes show June 9 as ex-date but lack a publication timestamp; retain as an undated lead, not a dated completion node.",
+      "candidate_url": "https://www.otcmarkets.com/stock/HBIA/security",
+      "candidate_value": "2026-06-09",
+      "candidate_publication_date": null
+    }
+  ],
+  "followup_search_reviews": [
+    {"ticker":"HBIA","reference_id":"CA-stock_split_reverse-05","query":"Hills Bancorporation 2026 stock split ex-dividend official sources","urls":["https://www.sec.gov/Archives/edgar/data/732417/000073241726000065/hbia-20260515.htm","https://www.otcmarkets.com/stock/HBIA/security"],"result":"Later SEC document states legal amendment date, not trading ex-date. Current official market-operator notes have an ex-date but no verified publication date; keep open."},
+    {"ticker":"BAC","reference_id":"CA-legacy-bac-div-2026-12-04","query":"Bank of America October 2026 dividend official ex-dividend publication date","urls":["https://investor.bankofamerica.com/shareholder-information/dividends?wcmmode=disabled"],"result":"Current official history states December 4 ex-date but does not prove the historical first publication date. October 30 10-Q adds no explicit ex-date. Keep open."},
+    {"ticker":"WDC","reference_id":"CA-legacy-wdc-div-2026-12-04","query":"Western Digital October 2026 dividend official ex-dividend publication date","urls":["https://investor.wdc.com/stock-information/dividend-history"],"result":"Official current history states December 4 ex-date but is undated and rounds amount to 0.18. Do not replace the 0.175 declaration or invent a dated completion node."},
+    {"ticker":"YUMC","reference_id":"CA-legacy-yumc-div-2026-12-01","query":"Yum China November 2026 US common stock dividend official ex-dividend publication date","urls":["https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1103/2026110302207.pdf"],"result":"Dated HKEX notice gives Hong Kong register ex-date November 30. The test targets US common shares; market-specific date is a lead, not admissible US ex-date. Keep open."},
+    {"ticker":"RELI","reference_id":"CA-special-cash-02","query":"Reliance Global Group 2025 special dividend ex dividend October 30 official sources","urls":["https://relianceglobalgroup.com/2025/09/29/reliance-global-group-announces-special-cash-dividend-of-0-03-per-share/","https://relianceglobalgroup.com/2025/11/06/reliance-global-group-reports-third-quarter-2025-financial-results-and-provides-business-update-strengthens-core-platform-and-financial-position/"],"result":"Later issuer update repeats known terms without a verified explicit ex-date; leave open. Initial issuer date predates the SEC anchor; retain the requested anchor, do not add a backward node."},
+    {"ticker":"SSY","reference_id":"CA-special-cash-03","query":"SunLink Health Systems July 2025 special dividend ex-dividend official sources","urls":["https://www.sec.gov/Archives/edgar/data/96793/000095017025098257/ssy-ex99_1.htm"],"result":"July 24 supplement describes due bills through July 30 but does not explicitly state an ex-date; no unapproved one-day derivation. Leave open without adding a no-gain node."},
+    {"ticker":"GNTY","reference_id":"CA-special-cash-06","query":"Guaranty Bancshares September 2025 special cash dividend ex-dividend official sources","urls":["https://www.sec.gov/Archives/edgar/data/1058867/000119312525228588/ownership.xml"],"result":"Later ownership footnote confirms the $2.30 payment but does not supply the required ex-date; leave open."},
+    {"ticker":"TDG","reference_id":"CA-special-cash-08","query":"TransDigm August 2025 special dividend ex-dividend official sources","urls":["https://www.sec.gov/Archives/edgar/data/1260221/000126022125000078/exhibit991tdg2025q4earning.htm","https://transdigmgroupinc.gcs-web.com/dividend-information"],"result":"Later earnings release confirms payment, not an explicit ex-date. The historical issuer information page has no proof of when an ex-date became public; leave open."},
+    {"ticker":"TCPC","reference_id":"CA-special-cash-12","query":"BlackRock TCP Capital February 27 2025 special dividend ex dividend official sources","urls":["https://tcpcapital.com/investor-relations/stock-information/dividend-history/default.aspx","https://www.sec.gov/Archives/edgar/data/1370755/000095017025104590/tcpc-20250630.htm"],"result":"Issuer history gives March 17 ex-date but row declaration date is not the page publication date. The later 10-Q table labels it record date. Preserve as an undated lead, not a dated completion."},
+    {"ticker":"CWT","reference_id":"CA-special-cash-15","query":"California Water Service January 2025 special dividend ex dividend official sources","urls":["https://www.sec.gov/Archives/edgar/data/1035201/000110465925007222/tm254826d1_ex99-1.htm"],"result":"No dated later official source explicitly establishing ex-date verified in this targeted search; leave open, not globally not-disclosed."},
+    {"ticker":"EVI","reference_id":"CA-special-cash-16","query":"EVI Industries September 2024 special dividend ex-dividend official sources","urls":["https://www.sec.gov/Archives/edgar/data/65312/000117494724001248/evi-20240930.htm"],"result":"Later 10-Q confirms amount, record date and paid date but not ex-date; leave open."},
+    {"ticker":"SWI","reference_id":"CA-special-cash-17","query":"SolarWinds March 2024 special dividend ex-dividend official sources","urls":["https://www.sec.gov/Archives/edgar/data/1739942/000173994225000013/swi-20241231.htm"],"result":"Later annual report repeats dividend terms without a verified ex-date for this event; leave open."},
+    {"ticker":"SIGA","reference_id":"CA-special-cash-18","query":"SIGA 2024 special dividend ex dividend date April 11 official sources","urls":["https://www.sec.gov/Archives/edgar/data/1010086/000143774924015124/siga20240331_10q.htm"],"result":"Later 10-Q confirms April 11 payment, not ex-date. A 2025 special dividend is a different economic event; leave the 2024 gap open."},
+    {"ticker":"ETD","reference_id":"CA-special-cash-19","query":"Ethan Allen July 31 2024 special dividend ex dividend official sources","urls":["https://ir.ethanallen.com/sec-filings/all-sec-filings/content/0001437749-24-027664/eth20240630_10k.htm"],"result":"No dated later official ex-date disclosure verified. Retain known July 2024 dividend; do not substitute another annual special dividend."},
+    {"ticker":"ORI","reference_id":"CA-special-cash-20","query":"Old Republic December 12 2025 special dividend ex dividend official sources","urls":["https://ir.oldrepublic.com/stock-info/dividend-history/default.aspx","https://www.sec.gov/Archives/edgar/data/74260/000007426026000008/ori-20251231.htm"],"result":"History lists record/payment without an ex-date. Later annual report confirms January 14 payment; December 2026 announcement is a different dividend. Leave open."},
+    {"ticker":"MFON","reference_id":"CA-stock_split_reverse-11","query":"Mobivity 2025 reverse stock split official sources","urls":["https://www.sec.gov/Archives/edgar/data/1447380/000114036125034415/ny20052678x2_prer14a.htm"],"result":"Later preliminary proxy is a proposal, not proof of trading ex-date. It says 1-for-25,000, which conflicts with inherited 1-for-25. Resolve the original source before admitting a completion node."}
+  ]
+}

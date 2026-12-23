@@ -132,6 +132,77 @@ def _norm_ratio(value) -> str:
     return text
 
 
+_RATIO_WORDS = {
+    "zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5,
+    "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
+    "eleven": 11, "twelve": 12, "fifteen": 15, "twenty": 20,
+    "twenty five": 25, "twenty-five": 25,
+}
+
+
+def _ratio_number(value) -> Decimal | None:
+    if isinstance(value, bool) or value is None:
+        return None
+    if isinstance(value, (int, float, Decimal)):
+        try:
+            return Decimal(str(value))
+        except InvalidOperation:
+            return None
+    text = str(value).strip().lower().replace(",", "")
+    if text in _RATIO_WORDS:
+        return Decimal(_RATIO_WORDS[text])
+    if re.fullmatch(r"\d+(?:\.\d+)?", text):
+        try:
+            return Decimal(text)
+        except InvalidOperation:
+            return None
+    return None
+
+
+def _stock_rate_pair(value):
+    """Return (child, parent) for both GT dict shapes and narrative ratios."""
+    if isinstance(value, dict):
+        for child_key, parent_key in (("child", "parent"), ("new", "old")):
+            if child_key in value and parent_key in value:
+                child = _ratio_number(value.get(child_key))
+                parent = _ratio_number(value.get(parent_key))
+                if child is not None and parent is not None and parent > 0:
+                    return child, parent
+        return None
+    if not isinstance(value, str):
+        return None
+    text = value.strip()
+    number = r"(?:\d+(?:\.\d+)?|zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty(?:[- ]five)?)"
+    # Canonical short forms: "1:2", "1-for-2", "1 for 2", "1 to 2".
+    match = re.search(r"(?<![\d.])(" + number + r")\s*(?::|-?for-?|to)\s*(" + number + r")\b", text, re.I)
+    if match:
+        child, parent = _ratio_number(match.group(1)), _ratio_number(match.group(2))
+        if child is not None and parent is not None and parent > 0:
+            return child, parent
+    # Narrative forms: "one share of X for every four shares of Y".
+    match = re.search(
+        r"(?<![\d.])(" + number + r")\s+(?:[A-Za-z0-9.&'’-]+\s+){0,8}?shares?\b"
+        r"[^.;]{0,140}?\bfor\s+(?:every|each)\s+"
+        r"(?:(" + number + r")\s+)?(?:[A-Za-z0-9.&'’-]+\s+){0,5}?shares?\b",
+        text, re.I,
+    )
+    if match:
+        child = _ratio_number(match.group(1))
+        parent = _ratio_number(match.group(2)) if match.group(2) else Decimal(1)
+        if child is not None and parent is not None and parent > 0:
+            return child, parent
+    return None
+
+
+def _stock_rate_matches(expected, predicted) -> bool:
+    left, right = _stock_rate_pair(expected), _stock_rate_pair(predicted)
+    if left is not None and right is not None:
+        return left[0] * right[1] == right[0] * left[1]
+    if isinstance(expected, str) and isinstance(predicted, str):
+        return _norm_text(expected) == _norm_text(predicted)
+    return False
+
+
 def _approx_percent_match(left, right) -> bool:
     """GT may describe an explicitly approximate percentage: 'approx. 9%' vs '9%'."""
     def one(a, b):
@@ -175,6 +246,8 @@ def field_matches(field: str, expected, predicted) -> bool:
     if isinstance(expected, bool):
         return bool(expected) == bool(predicted) if isinstance(predicted, bool) else \
             str(expected).lower() == str(predicted).lower()
+    if field == "stock_rate":
+        return _stock_rate_matches(expected, predicted)
     if isinstance(expected, dict):
         if isinstance(predicted, str) and field in ("split_ratio", "distribution_ratio"):
             return (_norm_ratio(expected) == _norm_ratio(predicted)

@@ -77,6 +77,19 @@ class SourceReextractTests(unittest.TestCase):
         self.assertEqual(out["fields"]["amount_per_share"], "0.125")
         self.assertIn("amount_per_share", changed)
 
+    def test_special_amount_wins_over_regular_amount_in_same_sentence(self):
+        text = ("The Company announced a first quarter regular dividend of $0.25 per share and a special dividend "
+                "of $0.04 per share, both payable on March 31, 2025.")
+        pred = n("SPECIAL_CASH_DIVIDEND", amount_per_share="0.25", currency="USD")
+        pred["quotes"] = {
+            "amount_per_share": "declaration of a first quarter regular dividend of $0.25 per share and a special dividend of $0.04 per share"
+        }
+        out, changed = apply_source_reextract(pred, text)
+        self.assertEqual(out["fields"]["amount_per_share"], "0.04")
+        self.assertIn("amount_per_share", changed)
+        correct = n("SPECIAL_CASH_DIVIDEND", amount_per_share="0.04", currency="USD")
+        self.assertEqual(apply_source_reextract(correct, text), (correct, []))
+
     def test_non_target_and_no_match_unchanged(self):
         pred = n("RIGHTS_ISSUE", subscription_price=None)
         self.assertEqual(apply_source_reextract(pred, "special cash dividend of $1.00 per share"), (pred, []))

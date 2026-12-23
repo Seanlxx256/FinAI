@@ -43,6 +43,7 @@
  ],
  "generated_from": "reports/ca-11-blind-snapshot + reports/run-snapshot-2026-12-16 [committed dividend snapshot rows] + reports/non-dividend-pit-results.jsonl + reports/canada-runner-results.jsonl + reports/canada-expanded-runner-results.jsonl + data/markets/english-pilot-gt.json + reports/english-pilot-runner-results.jsonl + reports/us-dividend-holdout-20-auto-results.json + reports/us-dividend-holdout-20-results.json",
  "workflow_validation_source": "reports/ca-workflow-v3/latest.json",
+ "daily_validation_source": "reports/ca-daily-shadow-20261224/result.json",
  "rows": [
   {
    "id": "ca11:CA-buyback_or_tender-10",
@@ -68626,6 +68627,227 @@
     "data/ca-announcement-groundtruth-v3-review.json": "e79abcd1e90f4f15a5e55f17837c8c9e61c103bcb6e235c60ae0f3b6a01c6e2a",
     "data/ca-lifecycle-groundtruth-v1.json": "93da03f41311a50f545ac7a98818ff28f8a79dc4579d0906ced236dbc0cd3fc3"
    }
+  },
+  "daily_validation": {
+   "kind": "LIVE_DAILY_GT_WINDOW_SCORE",
+   "report_path": "reports/ca-daily-shadow-20261224/result.json",
+   "gt_status": "review_candidate_not_frozen",
+   "gt_path": "data\\ca-lifecycle-groundtruth-v1.4-daily-support-01.json",
+   "candidate": true,
+   "score_window": "Lifecycle event start/end windows; candidate GT is used for shadow validation",
+   "source_reviewed_events": 9,
+   "source_reviewed_not_run": [],
+   "events": 9,
+   "daily_checks": 45,
+   "initial_complete": 9,
+   "final_complete": 5,
+   "completion_rate": 0.5555555555555556,
+   "event_success": 5,
+   "event_success_rate": 0.5555555555555556,
+   "association_confirmed": 8,
+   "eligible_for_completion": 9,
+   "eligible_completed": 5,
+   "eligible_completion_rate": 0.5555555555555556,
+   "followup_expected": 9,
+   "followup_detected": 5,
+   "fields_expected": 10,
+   "fields_observed": 5,
+   "fields_applied": 5,
+   "source_coverage": {
+    "PARTIAL": 45
+   },
+   "model_health": {
+    "HEALTHY": 20,
+    "NOT_REQUESTED": 25
+   },
+   "wrong_overwrites": [],
+   "future_evidence_violations": [],
+   "duplicate_target_events": 0,
+   "historical_snapshots_preserved": true,
+   "downstream_ready": 2,
+   "freeze_id": "review_candidate_not_frozen",
+   "rows": [
+    {
+     "ticker": "LQR",
+     "start": "2024-02-02",
+     "end": "2024-02-12",
+     "checks": 11,
+     "initial_complete": true,
+     "final_required_complete": false,
+     "association_confirmed": true,
+     "event_success": false,
+     "followup_detected": 0,
+     "followup_expected": 1,
+     "fields_expected": 1,
+     "fields_observed": 0,
+     "fields_applied": 0,
+     "coverage": {
+      "PARTIAL": 11
+     },
+     "downstream_ready": false,
+     "run_missing": false
+    },
+    {
+     "ticker": "SIGA",
+     "start": "2024-03-12",
+     "end": "2024-03-13",
+     "checks": 2,
+     "initial_complete": true,
+     "final_required_complete": true,
+     "association_confirmed": true,
+     "event_success": true,
+     "followup_detected": 1,
+     "followup_expected": 1,
+     "fields_expected": 1,
+     "fields_observed": 1,
+     "fields_applied": 1,
+     "coverage": {
+      "PARTIAL": 2
+     },
+     "downstream_ready": false,
+     "run_missing": false
+    },
+    {
+     "ticker": "FF",
+     "start": "2024-03-14",
+     "end": "2024-03-15",
+     "checks": 2,
+     "initial_complete": true,
+     "final_required_complete": true,
+     "association_confirmed": true,
+     "event_success": true,
+     "followup_detected": 1,
+     "followup_expected": 1,
+     "fields_expected": 1,
+     "fields_observed": 1,
+     "fields_applied": 1,
+     "coverage": {
+      "PARTIAL": 2
+     },
+     "downstream_ready": false,
+     "run_missing": false
+    },
+    {
+     "ticker": "ETD",
+     "start": "2024-07-31",
+     "end": "2024-08-02",
+     "checks": 3,
+     "initial_complete": true,
+     "final_required_complete": true,
+     "association_confirmed": true,
+     "event_success": true,
+     "followup_detected": 1,
+     "followup_expected": 1,
+     "fields_expected": 1,
+     "fields_observed": 1,
+     "fields_applied": 1,
+     "coverage": {
+      "PARTIAL": 3
+     },
+     "downstream_ready": false,
+     "run_missing": false
+    },
+    {
+     "ticker": "ABIO",
+     "start": "2024-08-16",
+     "end": "2024-08-26",
+     "checks": 11,
+     "initial_complete": true,
+     "final_required_complete": false,
+     "association_confirmed": false,
+     "event_success": false,
+     "followup_detected": 0,
+     "followup_expected": 1,
+     "fields_expected": 2,
+     "fields_observed": 0,
+     "fields_applied": 0,
+     "coverage": {
+      "PARTIAL": 11
+     },
+     "downstream_ready": false,
+     "run_missing": false
+    },
+    {
+     "ticker": "BGSF",
+     "start": "2025-09-11",
+     "end": "2025-09-16",
+     "checks": 6,
+     "initial_complete": true,
+     "final_required_complete": false,
+     "association_confirmed": true,
+     "event_success": false,
+     "followup_detected": 0,
+     "followup_expected": 1,
+     "fields_expected": 1,
+     "fields_observed": 0,
+     "fields_applied": 0,
+     "coverage": {
+      "PARTIAL": 6
+     },
+     "downstream_ready": false,
+     "run_missing": false
+    },
+    {
+     "ticker": "GNTY",
+     "start": "2025-09-17",
+     "end": "2025-09-18",
+     "checks": 2,
+     "initial_complete": true,
+     "final_required_complete": false,
+     "association_confirmed": true,
+     "event_success": false,
+     "followup_detected": 0,
+     "followup_expected": 1,
+     "fields_expected": 1,
+     "fields_observed": 0,
+     "fields_applied": 0,
+     "coverage": {
+      "PARTIAL": 2
+     },
+     "downstream_ready": false,
+     "run_missing": false
+    },
+    {
+     "ticker": "ORI",
+     "start": "2025-12-12",
+     "end": "2025-12-17",
+     "checks": 6,
+     "initial_complete": true,
+     "final_required_complete": true,
+     "association_confirmed": true,
+     "event_success": true,
+     "followup_detected": 1,
+     "followup_expected": 1,
+     "fields_expected": 1,
+     "fields_observed": 1,
+     "fields_applied": 1,
+     "coverage": {
+      "PARTIAL": 6
+     },
+     "downstream_ready": true,
+     "run_missing": false
+    },
+    {
+     "ticker": "COST",
+     "start": "2026-11-10",
+     "end": "2026-11-11",
+     "checks": 2,
+     "initial_complete": true,
+     "final_required_complete": true,
+     "association_confirmed": true,
+     "event_success": true,
+     "followup_detected": 1,
+     "followup_expected": 1,
+     "fields_expected": 1,
+     "fields_observed": 1,
+     "fields_applied": 1,
+     "coverage": {
+      "PARTIAL": 2
+     },
+     "downstream_ready": true,
+     "run_missing": false
+    }
+   ]
   },
   "gt74_review": {
    "schema_version": "ca-gt44-supplement-report-v1",

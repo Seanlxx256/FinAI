@@ -299,6 +299,7 @@ def blind_initial_capture(
     include_12k: bool = True,
     include_ir_q4: bool = True,
     sec_adapter: SecAdapter | None = None,
+    daily_runtime: bool = False,
 ) -> dict:
     """Deterministic Stage-1 capture across all 11 CA form types without knowing CA type.
 
@@ -414,7 +415,8 @@ def blind_initial_capture(
             seen_urls: set[str] = set()
             for day, filing in selected_pairs:
                 try:
-                    fdocs = sec.filing_documents(cik, filing, exhibits=True, max_docs=max_docs)
+                    fdocs = sec.filing_documents(cik, filing, exhibits=True, max_docs=max_docs,
+                                                 include_generic_exhibits=True)
                 except Exception:
                     fdocs = []
                 for doc in fdocs:
@@ -445,11 +447,37 @@ def blind_initial_capture(
     # (newsroom pages, RSS/Atom feeds, dividend-history registries, and archive pages).
     ir_block: dict = {"status": "not_examined", "dated_articles": [], "archive_pages": []}
     ir_home = (entry or {}).get("ir_home") or ""
-    ir_win_days = min(1, max(lookback_days, lookahead_days))
+    origin_proofs = {}
+    if daily_runtime:
+        from .research_agent import registered_websites
+        origin_proofs = registered_websites({"ticker": ticker, "sec": coverage}, sec_fetcher.cache_dir)
+        if not ir_home and not origin_proofs:
+            # Reuse the existing official identity tool, not guessed domains
+            # or GT answer URLs. The annual filing must predate the cutoff.
+            from .issuer_origin import filing_option, execute_profile
+            origin_row={"ticker":ticker,"sec":coverage}
+            try:
+                option=filing_option(origin_row,sec_fetcher.cache_dir,win_end)
+                if option:
+                    confirmed=execute_profile(option,origin_row,sec_fetcher,end=win_end)
+                    origin_proofs.update(confirmed.get('confirmed_origins',{}))
+            except (OSError,ValueError,RuntimeError):
+                pass # The source receipt still reports missing issuer coverage.
+        if not ir_home and origin_proofs:
+            ir_home = next(iter(origin_proofs.values()))["home"]
+            entry = {**(entry or {}), "ir_home": ir_home}
+            from urllib.parse import urlsplit as _split
+            factory = getattr(sec_fetcher, "daily_issuer_factory", None)
+            if factory:
+                ir_fetcher = factory(_split(ir_home).netloc)
+    ir_win_days = (max((anchor-win_start).days, (win_end-anchor).days)
+                   if daily_runtime else min(1, max(lookback_days, lookahead_days)))
     if include_ir_q4 and ir_home and ir_fetcher is not None:
         q4_docs, dated_articles = _issuer_q4_capture(
             ir_fetcher, sec_fetcher.cache_dir, ir_home, anchor, window_days=ir_win_days,
         )
+        if daily_runtime:
+            q4_docs = [d for d in q4_docs if win_start.isoformat() <= str(d.get("filed") or "")[:10] <= win_end.isoformat()]
         if q4_docs:
             captured_docs.extend(q4_docs)
             ir_block = {
@@ -459,7 +487,7 @@ def blind_initial_capture(
                 "archive_pages": [],
             }
             discovery_sources.append("ISSUER_Q4")
-        else:
+        if daily_runtime or not q4_docs:
             ir_start = max(win_start, anchor - timedelta(days=ir_win_days))
             ir_end = min(win_end, anchor + timedelta(days=ir_win_days))
             if ir_end < ir_start:
@@ -473,7 +501,14 @@ def blind_initial_capture(
                 max_ir_links=max_docs,
                 max_ir_pages=2,
             )
-            ir_block = ir_meta
+            ir_block = ({**ir_meta, "q4_checked": True, "q4_documents": len(q4_docs)} if daily_runtime else ir_meta)
+            if daily_runtime:
+                # Do not relabel a date-less current page as a historical release.
+                dated_urls = {a.get("url") for a in ir_meta.get("dated_articles", []) if a.get("published")}
+                ir_docs = [d for d in ir_docs if d.get("url") in dated_urls]
+                ir_block.update(window_start=win_start.isoformat(), window_end=win_end.isoformat(),
+                                window_complete=False, pagination_complete=False,
+                                coverage_note="Bounded official page/Q4 scan; exhaustive archive completion not certified")
             if ir_docs:
                 seen_cap = {d.get("url") for d in captured_docs}
                 added_ir = [d for d in ir_docs if d.get("url") not in seen_cap]
@@ -497,6 +532,10 @@ def blind_initial_capture(
             captured_docs.extend(order_docs)
             discovery_sources.append("SEC_12K_ORDER")
 
+    if daily_runtime:
+        coverage.update(window_start=win_start.isoformat(), window_end=win_end.isoformat(),
+                        window_complete=False, pagination_complete=False,
+                        coverage_note="Filing and exhibit caps recorded; no exhaustive completion inferred")
     rows = list(sec_fetcher.recorder.attempts[attempt_start:])
     if ir_fetcher is not None and ir_fetcher is not sec_fetcher:
         rows.extend(ir_fetcher.recorder.attempts)
@@ -528,6 +567,7 @@ def blind_initial_capture(
         "discovery": "+".join(discovery_sources) if discovery_sources else "NONE",
         "docs": captured_docs,
         "report": report,
+        **({"origin_proofs": origin_proofs} if daily_runtime else {}),
     }
 
 

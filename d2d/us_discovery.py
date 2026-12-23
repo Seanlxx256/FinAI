@@ -172,6 +172,7 @@ class _ArchiveNavigation(HTMLParser):
         self.forward = []
         self.cards = []
         self.link_days = {}
+        self.page_sizes = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -195,6 +196,14 @@ class _ArchiveNavigation(HTMLParser):
         if position[:2] != self.position[:2] or position[0] != "https":
             return
         rel = (attrs.get("rel") or "").lower().split()
+        controls = dict(parse_qsl(urlsplit(url).query, keep_blank_values=True))
+        if (controls and set(controls) <= {'o','l'}
+                and all(re.fullmatch(r'[0-9]{1,6}',v) for v in controls.values())
+                and re.search(r'(?:news|press|release|archive)',urlsplit(url).path,re.I)):
+            self.pages.add(url)
+            if 'l' in controls and 0 < int(controls['l']) <= 100 and int(controls.get('o','0')) == 0:
+                self.page_sizes.append((int(controls['l']),url))
+            return
         numbered = position == self.position and number is not None
         if not numbered and "next" not in rel:
             return
@@ -431,6 +440,8 @@ def _links(fetcher, entry, start, end, limit, *, max_pages=3, approved_live=Fals
                 if href not in links or rank < links[href][0]:
                     links[href] = (rank, label)
         next_url = next((candidate for _, _, candidate in sorted(nav.forward) if candidate not in visited), None)
+        if not next_url and nav.page_sizes:
+            next_url = next((u for _,u in sorted(nav.page_sizes,reverse=True) if u not in visited),None)
         if not next_url and not alternate_feeds:
             next_url = next(iter(sorted(hubs - visited)), None)
         if not next_url:

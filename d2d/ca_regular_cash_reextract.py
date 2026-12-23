@@ -77,13 +77,23 @@ def extract_regular_cash_fields(text: str):
 
     # ---- amount (dollar form first) -------------------------------------
     amt = None; am = None
+    increase = re.search(r"quarterly\s+(?:cash\s+)?dividend\s+from\s+\$[\d.]+\s+per\s+share\s+to\s+\$([\d.]+)\s+per\s+share", t, re.I)
+    if increase:
+        amt, am = increase.group(1), increase
     amt_pats = (
         r"(?:quarterly|regular quarterly|special|annual)\s+(?:cash\s+)?(?:common\s+stock\s+)?dividend\s+of\s+(?:US\$|\$)\s*([\d,]+(?:\.\d+)?)",
         r"dividend\s+of\s+(?:US\$|\$)\s*([\d,]+(?:\.\d+)?)",
         r"(?:US\$|\$)\s*([\d,]+(?:\.\d+)?)\s+per\s+(?:common\s+)?share",
     )
     for idx, pat in enumerate(amt_pats):
+        if amt:
+            break
         for mm in re.finditer(pat, t, re.I):
+            share_clause = re.split(r"[.;]", t[mm.end():mm.end()+180])[0].lower()
+            if "preferred" in share_clause or "depositary" in share_clause:
+                continue
+            if idx == 2 and not re.search(r"dividend", t[max(0,mm.start()-80):mm.end()+80], re.I):
+                continue
             ctx = t[max(0, mm.start() - 120):mm.end() + 120].lower()
             # The "dividend of $X" patterns are unambiguous; only the generic
             # "$X per share" fallback must guard against par-value matches.
@@ -108,6 +118,11 @@ def extract_regular_cash_fields(text: str):
         quotes["amount_per_share"] = _snip(t, am)
         basis["amount_per_share"] = "explicit"
 
+    # Date roles must follow this dividend amount, not an earlier stock split.
+    date_text = t[am.start():] if am else t
+    common_scope = re.search(r"common\s+stock\s+dividend\s+is\s+payable", date_text, re.I)
+    if common_scope:
+        date_text = date_text[common_scope.start():]
     # ---- record date -----------------------------------------------------
     rec = None; rm = None
     rec_pats = (
@@ -115,25 +130,29 @@ def extract_regular_cash_fields(text: str):
         r"record\s+date\s*(?:of|on|is|will\s+be|as\s+of|:)?\s*(?:the\s+close\s+of\s+business\s+on\s+)?(" + DATE + r")",
     )
     for pat in rec_pats:
-        mm = re.search(pat, t, re.I)
+        mm = re.search(pat, date_text, re.I)
         if mm:
             rec = iso_date(mm.group(1)); rm = mm
             break
+    if not rec:
+        mm = re.search(r"stockholders?\s+of\s+record\s+for\s+[^.]{0,180}?as\s+of\s+(" + DATE + r")", date_text, re.I)
+        if mm:
+            rec, rm = iso_date(mm.group(1)), mm
     if rec:
         fields["record_date"] = rec
-        quotes["record_date"] = _snip(t, rm)
+        quotes["record_date"] = _snip(date_text, rm)
         basis["record_date"] = "explicit"
 
     # ---- payment date (optional) ----------------------------------------
     pay = None; pm = None
-    mm = re.search(r"(?:payable|paid)\s+(?:on\s+)?(" + DATE + r")", t, re.I)
+    mm = re.search(r"(?:payable|paid)\s+(?:on\s+)?(" + DATE + r")", date_text, re.I)
     if not mm:
-        mm = re.search(r"to\s+be\s+paid\s+(?:on\s+)?(" + DATE + r")", t, re.I)
+        mm = re.search(r"to\s+be\s+paid\s+(?:on\s+)?(" + DATE + r")", date_text, re.I)
     if mm:
         pay = iso_date(mm.group(1)); pm = mm
     if pay:
         fields["payment_date"] = pay
-        quotes["payment_date"] = _snip(t, pm)
+        quotes["payment_date"] = _snip(date_text, pm)
         basis["payment_date"] = "explicit"
 
     # ---- ex-date: US T+1 derivation = record date ------------------------

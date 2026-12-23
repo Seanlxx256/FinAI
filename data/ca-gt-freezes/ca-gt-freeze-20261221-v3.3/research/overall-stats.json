@@ -1,0 +1,1019 @@
+{
+  "schema_version": "ca-gt-overall-stats-v1",
+  "version": "ca-announcement-gt-v3.3-gt44-supplement-01",
+  "definitions": {
+    "gt": "one announcement reference node; one economic event can have multiple GT nodes",
+    "event": "one economic_event_id",
+    "required_complete": "all engine_required_fields are PRESENT/DERIVED with a value, or explicitly NOT_APPLICABLE",
+    "conflict_handling": "ONIT 6% and SPRU $2.70 are flagged requires_adjudication and excluded from accepted values",
+    "always_missing": "initial required gap existed and no initial gap field has been filled",
+    "currently_missing_any_required": "still missing at least one required field (includes partial and always-missing)"
+  },
+  "nodes": {
+    "total": 230,
+    "engine_applicable": 210,
+    "operational_excluded": 20,
+    "required_contract_empty": 20,
+    "required_complete": 108,
+    "required_incomplete": 102,
+    "ex_date_missing": 60,
+    "only_ex_date_missing": 30,
+    "complete_by_review_status": {
+      "inherited_unreviewed": 92,
+      "requires_adjudication": 5,
+      "gap_fields_reviewed": 2,
+      "source_reviewed": 9
+    }
+  },
+  "events": {
+    "total": 191,
+    "engine_applicable": 171,
+    "operational_excluded": 20,
+    "initial_complete": 96,
+    "initial_missing": 75,
+    "initial_missing_to_full": 12,
+    "initial_missing_to_partial": 18,
+    "always_missing_no_initial_gap_filled": 45,
+    "currently_full_required": 108,
+    "currently_missing_any_required": 63,
+    "ex_date_missing": 40,
+    "only_ex_date_missing": 21
+  },
+  "full_events": [
+    {
+      "event_id": "CA-buyback_or_tender-02",
+      "ticker": "FGNX",
+      "action_type": "BUYBACK_OR_TENDER"
+    },
+    {
+      "event_id": "CA-buyback_or_tender-07",
+      "ticker": "ZYME",
+      "action_type": "BUYBACK_OR_TENDER"
+    },
+    {
+      "event_id": "bgsf-special-20250911",
+      "ticker": "BGSF",
+      "action_type": "SPECIAL_CASH_DIVIDEND"
+    },
+    {
+      "event_id": "CA-special-cash-06",
+      "ticker": "GNTY",
+      "action_type": "SPECIAL_CASH_DIVIDEND"
+    },
+    {
+      "event_id": "CA-special-cash-10",
+      "ticker": "FF",
+      "action_type": "SPECIAL_CASH_DIVIDEND"
+    },
+    {
+      "event_id": "CA-special-cash-11",
+      "ticker": "ABIO",
+      "action_type": "SPECIAL_CASH_DIVIDEND"
+    },
+    {
+      "event_id": "CA-special-cash-13",
+      "ticker": "COST",
+      "action_type": "SPECIAL_CASH_DIVIDEND"
+    },
+    {
+      "event_id": "CA-special-cash-18",
+      "ticker": "SIGA",
+      "action_type": "SPECIAL_CASH_DIVIDEND"
+    },
+    {
+      "event_id": "CA-special-cash-19",
+      "ticker": "ETD",
+      "action_type": "SPECIAL_CASH_DIVIDEND"
+    },
+    {
+      "event_id": "CA-special-cash-20",
+      "ticker": "ORI",
+      "action_type": "SPECIAL_CASH_DIVIDEND"
+    },
+    {
+      "event_id": "CA-stock-dividend-18",
+      "ticker": "LQR",
+      "action_type": "STOCK_OR_BONUS_DIVIDEND"
+    },
+    {
+      "event_id": "CA-merger-14",
+      "ticker": "CSGP",
+      "action_type": "MERGER_AND_ACQUISITION"
+    }
+  ],
+  "partial_events": [
+    {
+      "event_id": "CA-buyback_or_tender-05",
+      "ticker": "MQ",
+      "action_type": "BUYBACK_OR_TENDER",
+      "initial_missing": [
+        "buyback_price",
+        "buyback_ratio"
+      ],
+      "pending_required_fields": [
+        "buyback_ratio"
+      ]
+    },
+    {
+      "event_id": "CA-buyback_or_tender-08",
+      "ticker": "PD",
+      "action_type": "BUYBACK_OR_TENDER",
+      "initial_missing": [
+        "buyback_price",
+        "buyback_ratio"
+      ],
+      "pending_required_fields": [
+        "buyback_ratio"
+      ]
+    },
+    {
+      "event_id": "CA-buyback_or_tender-09",
+      "ticker": "IBTA",
+      "action_type": "BUYBACK_OR_TENDER",
+      "initial_missing": [
+        "buyback_price",
+        "buyback_ratio"
+      ],
+      "pending_required_fields": [
+        "buyback_ratio"
+      ]
+    },
+    {
+      "event_id": "CA-buyback_or_tender-12",
+      "ticker": "ONIT",
+      "action_type": "BUYBACK_OR_TENDER",
+      "initial_missing": [
+        "buyback_price",
+        "buyback_ratio"
+      ],
+      "pending_required_fields": [
+        "buyback_ratio"
+      ]
+    },
+    {
+      "event_id": "CA-buyback_or_tender-13",
+      "ticker": "SFIX",
+      "action_type": "BUYBACK_OR_TENDER",
+      "initial_missing": [
+        "buyback_price",
+        "buyback_ratio"
+      ],
+      "pending_required_fields": [
+        "buyback_ratio"
+      ]
+    },
+    {
+      "event_id": "CA-buyback_or_tender-15",
+      "ticker": "TW",
+      "action_type": "BUYBACK_OR_TENDER",
+      "initial_missing": [
+        "buyback_price",
+        "buyback_ratio"
+      ],
+      "pending_required_fields": [
+        "buyback_ratio"
+      ]
+    },
+    {
+      "event_id": "CA-buyback_or_tender-17",
+      "ticker": "DINO",
+      "action_type": "BUYBACK_OR_TENDER",
+      "initial_missing": [
+        "buyback_price",
+        "buyback_ratio"
+      ],
+      "pending_required_fields": [
+        "buyback_ratio"
+      ]
+    },
+    {
+      "event_id": "CA-buyback_or_tender-19",
+      "ticker": "OPY",
+      "action_type": "BUYBACK_OR_TENDER",
+      "initial_missing": [
+        "buyback_price",
+        "buyback_ratio"
+      ],
+      "pending_required_fields": [
+        "buyback_ratio"
+      ]
+    },
+    {
+      "event_id": "CA-buyback_or_tender-20",
+      "ticker": "RMBS",
+      "action_type": "BUYBACK_OR_TENDER",
+      "initial_missing": [
+        "buyback_price",
+        "buyback_ratio"
+      ],
+      "pending_required_fields": [
+        "buyback_ratio"
+      ]
+    },
+    {
+      "event_id": "CA-demerger_or_spin_off-02",
+      "ticker": "FLEX",
+      "action_type": "DEMERGER_OR_SPIN_OFF",
+      "initial_missing": [
+        "stock_rate",
+        "child_ticker",
+        "child_ccy",
+        "child_issuance",
+        "ex_date"
+      ],
+      "pending_required_fields": [
+        "child_ccy",
+        "child_issuance",
+        "ex_date"
+      ]
+    },
+    {
+      "event_id": "CA-demerger_or_spin_off-05",
+      "ticker": "SITC",
+      "action_type": "DEMERGER_OR_SPIN_OFF",
+      "initial_missing": [
+        "stock_rate",
+        "child_ccy",
+        "child_issuance",
+        "ex_date"
+      ],
+      "pending_required_fields": [
+        "child_ccy",
+        "child_issuance"
+      ]
+    },
+    {
+      "event_id": "CA-demerger_or_spin_off-07",
+      "ticker": "FDX",
+      "action_type": "DEMERGER_OR_SPIN_OFF",
+      "initial_missing": [
+        "stock_rate",
+        "child_ticker",
+        "child_ccy",
+        "child_issuance",
+        "ex_date"
+      ],
+      "pending_required_fields": [
+        "child_ccy",
+        "child_issuance",
+        "ex_date"
+      ]
+    },
+    {
+      "event_id": "CA-demerger_or_spin_off-09",
+      "ticker": "HON",
+      "action_type": "DEMERGER_OR_SPIN_OFF",
+      "initial_missing": [
+        "stock_rate",
+        "child_ticker",
+        "child_ccy",
+        "child_issuance",
+        "ex_date"
+      ],
+      "pending_required_fields": [
+        "child_ccy",
+        "child_issuance",
+        "ex_date"
+      ]
+    },
+    {
+      "event_id": "CA-demerger-hon-solstice-2024-10-08",
+      "ticker": "HON",
+      "action_type": "DEMERGER_OR_SPIN_OFF",
+      "initial_missing": [
+        "stock_rate",
+        "child_ticker",
+        "child_ccy",
+        "child_issuance",
+        "ex_date"
+      ],
+      "pending_required_fields": [
+        "child_ccy",
+        "child_issuance",
+        "ex_date"
+      ]
+    },
+    {
+      "event_id": "CA-demerger-ge-healthcare-2021-11-09",
+      "ticker": "GE",
+      "action_type": "DEMERGER_OR_SPIN_OFF",
+      "initial_missing": [
+        "stock_rate",
+        "child_ticker",
+        "child_ccy",
+        "child_issuance",
+        "ex_date"
+      ],
+      "pending_required_fields": [
+        "child_ccy",
+        "child_issuance",
+        "ex_date"
+      ]
+    },
+    {
+      "event_id": "CA-demerger-ge-vernova-2021-11-09",
+      "ticker": "GE",
+      "action_type": "DEMERGER_OR_SPIN_OFF",
+      "initial_missing": [
+        "stock_rate",
+        "child_ticker",
+        "child_ccy",
+        "child_issuance",
+        "ex_date"
+      ],
+      "pending_required_fields": [
+        "child_ccy",
+        "child_issuance",
+        "ex_date"
+      ]
+    },
+    {
+      "event_id": "CA-demerger-dd-11",
+      "ticker": "DD",
+      "action_type": "DEMERGER_OR_SPIN_OFF",
+      "initial_missing": [
+        "stock_rate",
+        "child_ticker",
+        "child_ccy",
+        "child_issuance",
+        "ex_date"
+      ],
+      "pending_required_fields": [
+        "child_ccy",
+        "child_issuance",
+        "ex_date"
+      ]
+    },
+    {
+      "event_id": "CA-rights-01",
+      "ticker": "VATE",
+      "action_type": "RIGHTS_ISSUE",
+      "initial_missing": [
+        "subscription_price",
+        "ex_date"
+      ],
+      "pending_required_fields": [
+        "ex_date"
+      ]
+    }
+  ],
+  "always_missing_events": [
+    {
+      "event_id": "CA-stock_split_reverse-05",
+      "ticker": "HBIA",
+      "action_type": "STOCK_SPLIT_REVERSE",
+      "initial_missing": [
+        "ex_date"
+      ],
+      "pending_required_fields": [
+        "ex_date"
+      ]
+    },
+    {
+      "event_id": "CA-stock_split_reverse-11",
+      "ticker": "MFON",
+      "action_type": "STOCK_SPLIT_REVERSE",
+      "initial_missing": [
+        "ex_date"
+      ],
+      "pending_required_fields": [
+        "ex_date"
+      ]
+    },
+    {
+      "event_id": "CA-buyback_or_tender-01",
+      "ticker": "PRG",
+      "action_type": "BUYBACK_OR_TENDER",
+      "initial_missing": [
+        "buyback_price",
+        "buyback_ratio"
+      ],
+      "pending_required_fields": [
+        "buyback_price",
+        "buyback_ratio"
+      ]
+    },
+    {
+      "event_id": "CA-buyback_or_tender-03",
+      "ticker": "BOC",
+      "action_type": "BUYBACK_OR_TENDER",
+      "initial_missing": [
+        "buyback_price",
+        "buyback_ratio"
+      ],
+      "pending_required_fields": [
+        "buyback_price",
+        "buyback_ratio"
+      ]
+    },
+    {
+      "event_id": "CA-buyback_or_tender-04",
+      "ticker": "TTMI",
+      "action_type": "BUYBACK_OR_TENDER",
+      "initial_missing": [
+        "buyback_price",
+        "buyback_ratio"
+      ],
+      "pending_required_fields": [
+        "buyback_price",
+        "buyback_ratio"
+      ]
+    },
+    {
+      "event_id": "CA-buyback_or_tender-06",
+      "ticker": "BUR",
+      "action_type": "BUYBACK_OR_TENDER",
+      "initial_missing": [
+        "buyback_price",
+        "buyback_ratio"
+      ],
+      "pending_required_fields": [
+        "buyback_price",
+        "buyback_ratio"
+      ]
+    },
+    {
+      "event_id": "CA-buyback_or_tender-10",
+      "ticker": "ALLY",
+      "action_type": "BUYBACK_OR_TENDER",
+      "initial_missing": [
+        "buyback_price",
+        "buyback_ratio"
+      ],
+      "pending_required_fields": [
+        "buyback_price",
+        "buyback_ratio"
+      ]
+    },
+    {
+      "event_id": "CA-buyback_or_tender-11",
+      "ticker": "EQT",
+      "action_type": "BUYBACK_OR_TENDER",
+      "initial_missing": [
+        "buyback_price",
+        "buyback_ratio"
+      ],
+      "pending_required_fields": [
+        "buyback_price",
+        "buyback_ratio"
+      ]
+    },
+    {
+      "event_id": "CA-buyback_or_tender-14",
+      "ticker": "GO",
+      "action_type": "BUYBACK_OR_TENDER",
+      "initial_missing": [
+        "buyback_price",
+        "buyback_ratio"
+      ],
+      "pending_required_fields": [
+        "buyback_price",
+        "buyback_ratio"
+      ]
+    },
+    {
+      "event_id": "CA-buyback_or_tender-16",
+      "ticker": "CART",
+      "action_type": "BUYBACK_OR_TENDER",
+      "initial_missing": [
+        "buyback_price",
+        "buyback_ratio"
+      ],
+      "pending_required_fields": [
+        "buyback_price",
+        "buyback_ratio"
+      ]
+    },
+    {
+      "event_id": "CA-buyback_or_tender-18",
+      "ticker": "SPRU",
+      "action_type": "BUYBACK_OR_TENDER",
+      "initial_missing": [
+        "buyback_price",
+        "buyback_ratio"
+      ],
+      "pending_required_fields": [
+        "buyback_price",
+        "buyback_ratio"
+      ]
+    },
+    {
+      "event_id": "CA-demerger_or_spin_off-08",
+      "ticker": "ILMN",
+      "action_type": "DEMERGER_OR_SPIN_OFF",
+      "initial_missing": [
+        "child_ccy",
+        "child_issuance"
+      ],
+      "pending_required_fields": [
+        "child_ccy",
+        "child_issuance"
+      ]
+    },
+    {
+      "event_id": "CA-demerger_or_spin_off-10",
+      "ticker": "LBTYA",
+      "action_type": "DEMERGER_OR_SPIN_OFF",
+      "initial_missing": [
+        "stock_rate",
+        "child_ticker",
+        "child_ccy",
+        "child_issuance",
+        "ex_date"
+      ],
+      "pending_required_fields": [
+        "stock_rate",
+        "child_ticker",
+        "child_ccy",
+        "child_issuance",
+        "ex_date"
+      ]
+    },
+    {
+      "event_id": "CA-special-cash-02",
+      "ticker": "RELI",
+      "action_type": "SPECIAL_CASH_DIVIDEND",
+      "initial_missing": [
+        "ex_date"
+      ],
+      "pending_required_fields": [
+        "ex_date"
+      ]
+    },
+    {
+      "event_id": "CA-special-cash-03",
+      "ticker": "SSY",
+      "action_type": "SPECIAL_CASH_DIVIDEND",
+      "initial_missing": [
+        "ex_date"
+      ],
+      "pending_required_fields": [
+        "ex_date"
+      ]
+    },
+    {
+      "event_id": "CA-special-cash-09",
+      "ticker": "INDV",
+      "action_type": "SPECIAL_CASH_DIVIDEND",
+      "initial_missing": [
+        "ex_date"
+      ],
+      "pending_required_fields": [
+        "ex_date"
+      ]
+    },
+    {
+      "event_id": "CA-special-cash-12",
+      "ticker": "TCPC",
+      "action_type": "SPECIAL_CASH_DIVIDEND",
+      "initial_missing": [
+        "ex_date"
+      ],
+      "pending_required_fields": [
+        "ex_date"
+      ]
+    },
+    {
+      "event_id": "CA-special-cash-15",
+      "ticker": "CWT",
+      "action_type": "SPECIAL_CASH_DIVIDEND",
+      "initial_missing": [
+        "ex_date"
+      ],
+      "pending_required_fields": [
+        "ex_date"
+      ]
+    },
+    {
+      "event_id": "CA-special-cash-16",
+      "ticker": "EVI",
+      "action_type": "SPECIAL_CASH_DIVIDEND",
+      "initial_missing": [
+        "ex_date"
+      ],
+      "pending_required_fields": [
+        "ex_date"
+      ]
+    },
+    {
+      "event_id": "CA-stock-dividend-20",
+      "ticker": "GREH",
+      "action_type": "STOCK_OR_BONUS_DIVIDEND",
+      "initial_missing": [
+        "ex_date"
+      ],
+      "pending_required_fields": [
+        "ex_date"
+      ]
+    },
+    {
+      "event_id": "CA-merger-02",
+      "ticker": "IR",
+      "action_type": "MERGER_AND_ACQUISITION",
+      "initial_missing": [
+        "cash_term"
+      ],
+      "pending_required_fields": [
+        "cash_term"
+      ]
+    },
+    {
+      "event_id": "CA-merger-06",
+      "ticker": "TCBX",
+      "action_type": "MERGER_AND_ACQUISITION",
+      "initial_missing": [
+        "cash_term"
+      ],
+      "pending_required_fields": [
+        "cash_term"
+      ]
+    },
+    {
+      "event_id": "CA-merger-08",
+      "ticker": "WAFD",
+      "action_type": "MERGER_AND_ACQUISITION",
+      "initial_missing": [
+        "stock_term"
+      ],
+      "pending_required_fields": [
+        "stock_term"
+      ]
+    },
+    {
+      "event_id": "CA-rights-02",
+      "ticker": "RMBL",
+      "action_type": "RIGHTS_ISSUE",
+      "initial_missing": [
+        "ex_date"
+      ],
+      "pending_required_fields": [
+        "ex_date"
+      ]
+    },
+    {
+      "event_id": "CA-rights-03",
+      "ticker": "SEG",
+      "action_type": "RIGHTS_ISSUE",
+      "initial_missing": [
+        "ex_date"
+      ],
+      "pending_required_fields": [
+        "ex_date"
+      ]
+    },
+    {
+      "event_id": "CA-rights-04",
+      "ticker": "PLSE",
+      "action_type": "RIGHTS_ISSUE",
+      "initial_missing": [
+        "ex_date"
+      ],
+      "pending_required_fields": [
+        "ex_date"
+      ]
+    },
+    {
+      "event_id": "CA-rights-05",
+      "ticker": "KLXE",
+      "action_type": "RIGHTS_ISSUE",
+      "initial_missing": [
+        "ex_date"
+      ],
+      "pending_required_fields": [
+        "ex_date"
+      ]
+    },
+    {
+      "event_id": "CA-rights-06",
+      "ticker": "LEE",
+      "action_type": "RIGHTS_ISSUE",
+      "initial_missing": [
+        "subscription_price",
+        "ex_date"
+      ],
+      "pending_required_fields": [
+        "subscription_price",
+        "ex_date"
+      ]
+    },
+    {
+      "event_id": "CA-rights-07",
+      "ticker": "MPTI",
+      "action_type": "RIGHTS_ISSUE",
+      "initial_missing": [
+        "subscription_price",
+        "ex_date"
+      ],
+      "pending_required_fields": [
+        "subscription_price",
+        "ex_date"
+      ]
+    },
+    {
+      "event_id": "CA-rights-08",
+      "ticker": "EOSE",
+      "action_type": "RIGHTS_ISSUE",
+      "initial_missing": [
+        "ex_date"
+      ],
+      "pending_required_fields": [
+        "ex_date"
+      ]
+    },
+    {
+      "event_id": "CA-rights-09",
+      "ticker": "EP",
+      "action_type": "RIGHTS_ISSUE",
+      "initial_missing": [
+        "ex_date"
+      ],
+      "pending_required_fields": [
+        "ex_date"
+      ]
+    },
+    {
+      "event_id": "CA-rights-10",
+      "ticker": "REEMF",
+      "action_type": "RIGHTS_ISSUE",
+      "initial_missing": [
+        "ex_date"
+      ],
+      "pending_required_fields": [
+        "ex_date"
+      ]
+    },
+    {
+      "event_id": "CA-roc-01",
+      "ticker": "AHT",
+      "action_type": "RETURN_OF_CAPITAL",
+      "initial_missing": [
+        "amount_per_share",
+        "ex_date"
+      ],
+      "pending_required_fields": [
+        "amount_per_share",
+        "ex_date"
+      ]
+    },
+    {
+      "event_id": "CA-roc-02",
+      "ticker": "AHT",
+      "action_type": "RETURN_OF_CAPITAL",
+      "initial_missing": [
+        "amount_per_share",
+        "ex_date"
+      ],
+      "pending_required_fields": [
+        "amount_per_share",
+        "ex_date"
+      ]
+    },
+    {
+      "event_id": "CA-roc-03",
+      "ticker": "AHT",
+      "action_type": "RETURN_OF_CAPITAL",
+      "initial_missing": [
+        "amount_per_share",
+        "ex_date"
+      ],
+      "pending_required_fields": [
+        "amount_per_share",
+        "ex_date"
+      ]
+    },
+    {
+      "event_id": "CA-roc-04",
+      "ticker": "BHR",
+      "action_type": "RETURN_OF_CAPITAL",
+      "initial_missing": [
+        "amount_per_share",
+        "ex_date"
+      ],
+      "pending_required_fields": [
+        "amount_per_share",
+        "ex_date"
+      ]
+    },
+    {
+      "event_id": "CA-roc-05",
+      "ticker": "BHR",
+      "action_type": "RETURN_OF_CAPITAL",
+      "initial_missing": [
+        "amount_per_share",
+        "ex_date"
+      ],
+      "pending_required_fields": [
+        "amount_per_share",
+        "ex_date"
+      ]
+    },
+    {
+      "event_id": "CA-roc-06",
+      "ticker": "BHR",
+      "action_type": "RETURN_OF_CAPITAL",
+      "initial_missing": [
+        "ex_date"
+      ],
+      "pending_required_fields": [
+        "ex_date"
+      ]
+    },
+    {
+      "event_id": "CA-roc-07",
+      "ticker": "RWT",
+      "action_type": "RETURN_OF_CAPITAL",
+      "initial_missing": [
+        "amount_per_share",
+        "ex_date"
+      ],
+      "pending_required_fields": [
+        "amount_per_share",
+        "ex_date"
+      ]
+    },
+    {
+      "event_id": "CA-roc-08",
+      "ticker": "RWT",
+      "action_type": "RETURN_OF_CAPITAL",
+      "initial_missing": [
+        "amount_per_share",
+        "ex_date"
+      ],
+      "pending_required_fields": [
+        "amount_per_share",
+        "ex_date"
+      ]
+    },
+    {
+      "event_id": "CA-roc-09",
+      "ticker": "RWT",
+      "action_type": "RETURN_OF_CAPITAL",
+      "initial_missing": [
+        "amount_per_share",
+        "ex_date"
+      ],
+      "pending_required_fields": [
+        "amount_per_share",
+        "ex_date"
+      ]
+    },
+    {
+      "event_id": "CA-roc-10",
+      "ticker": "GNL",
+      "action_type": "RETURN_OF_CAPITAL",
+      "initial_missing": [
+        "amount_per_share",
+        "ex_date"
+      ],
+      "pending_required_fields": [
+        "amount_per_share",
+        "ex_date"
+      ]
+    },
+    {
+      "event_id": "CA-legacy-bac-div-2026-12-04",
+      "ticker": "BAC",
+      "action_type": "REGULAR_CASH_DIVIDEND",
+      "initial_missing": [
+        "ex_date"
+      ],
+      "pending_required_fields": [
+        "ex_date"
+      ]
+    },
+    {
+      "event_id": "CA-legacy-wdc-div-2026-12-04",
+      "ticker": "WDC",
+      "action_type": "REGULAR_CASH_DIVIDEND",
+      "initial_missing": [
+        "ex_date"
+      ],
+      "pending_required_fields": [
+        "ex_date"
+      ]
+    },
+    {
+      "event_id": "CA-legacy-yumc-div-2026-12-01",
+      "ticker": "YUMC",
+      "action_type": "REGULAR_CASH_DIVIDEND",
+      "initial_missing": [
+        "ex_date"
+      ],
+      "pending_required_fields": [
+        "ex_date"
+      ]
+    }
+  ],
+  "only_ex_date_events": [
+    {
+      "event_id": "CA-stock_split_reverse-05",
+      "ticker": "HBIA",
+      "action_type": "STOCK_SPLIT_REVERSE"
+    },
+    {
+      "event_id": "CA-stock_split_reverse-11",
+      "ticker": "MFON",
+      "action_type": "STOCK_SPLIT_REVERSE"
+    },
+    {
+      "event_id": "CA-special-cash-02",
+      "ticker": "RELI",
+      "action_type": "SPECIAL_CASH_DIVIDEND"
+    },
+    {
+      "event_id": "CA-special-cash-03",
+      "ticker": "SSY",
+      "action_type": "SPECIAL_CASH_DIVIDEND"
+    },
+    {
+      "event_id": "CA-special-cash-09",
+      "ticker": "INDV",
+      "action_type": "SPECIAL_CASH_DIVIDEND"
+    },
+    {
+      "event_id": "CA-special-cash-12",
+      "ticker": "TCPC",
+      "action_type": "SPECIAL_CASH_DIVIDEND"
+    },
+    {
+      "event_id": "CA-special-cash-15",
+      "ticker": "CWT",
+      "action_type": "SPECIAL_CASH_DIVIDEND"
+    },
+    {
+      "event_id": "CA-special-cash-16",
+      "ticker": "EVI",
+      "action_type": "SPECIAL_CASH_DIVIDEND"
+    },
+    {
+      "event_id": "CA-stock-dividend-20",
+      "ticker": "GREH",
+      "action_type": "STOCK_OR_BONUS_DIVIDEND"
+    },
+    {
+      "event_id": "CA-rights-01",
+      "ticker": "VATE",
+      "action_type": "RIGHTS_ISSUE"
+    },
+    {
+      "event_id": "CA-rights-02",
+      "ticker": "RMBL",
+      "action_type": "RIGHTS_ISSUE"
+    },
+    {
+      "event_id": "CA-rights-03",
+      "ticker": "SEG",
+      "action_type": "RIGHTS_ISSUE"
+    },
+    {
+      "event_id": "CA-rights-04",
+      "ticker": "PLSE",
+      "action_type": "RIGHTS_ISSUE"
+    },
+    {
+      "event_id": "CA-rights-05",
+      "ticker": "KLXE",
+      "action_type": "RIGHTS_ISSUE"
+    },
+    {
+      "event_id": "CA-rights-08",
+      "ticker": "EOSE",
+      "action_type": "RIGHTS_ISSUE"
+    },
+    {
+      "event_id": "CA-rights-09",
+      "ticker": "EP",
+      "action_type": "RIGHTS_ISSUE"
+    },
+    {
+      "event_id": "CA-rights-10",
+      "ticker": "REEMF",
+      "action_type": "RIGHTS_ISSUE"
+    },
+    {
+      "event_id": "CA-roc-06",
+      "ticker": "BHR",
+      "action_type": "RETURN_OF_CAPITAL"
+    },
+    {
+      "event_id": "CA-legacy-bac-div-2026-12-04",
+      "ticker": "BAC",
+      "action_type": "REGULAR_CASH_DIVIDEND"
+    },
+    {
+      "event_id": "CA-legacy-wdc-div-2026-12-04",
+      "ticker": "WDC",
+      "action_type": "REGULAR_CASH_DIVIDEND"
+    },
+    {
+      "event_id": "CA-legacy-yumc-div-2026-12-01",
+      "ticker": "YUMC",
+      "action_type": "REGULAR_CASH_DIVIDEND"
+    }
+  ],
+  "notes": [
+    "Operational-excluded nodes have no required-field contract.",
+    "The 5 complete nodes marked requires_adjudication have field values present but remain flagged for decision.",
+    "This summary covers all 230 GT nodes / 191 events, not only the 44-event supplement subset."
+  ]
+}

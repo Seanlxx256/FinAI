@@ -1,0 +1,186 @@
+{
+  "schema_version": "ca-gt44-candidate-patch-v1",
+  "version": "ca-announcement-gt-v3.3-gt44-supplement-01",
+  "parent": "data/ca-announcement-groundtruth-v3.2-required-restored-03.json",
+  "parent_sha256": "8a1d0b6ecd2ec500010d48aa50949db27aa638e6d9e4fc0213dc4ab2a9652fc3",
+  "new_reference_ids": [
+    "CA-buyback_or_tender-02-later-20251121",
+    "CA-buyback_or_tender-05-later-20260505",
+    "CA-buyback_or_tender-08-later-20260827",
+    "CA-buyback_or_tender-12-later-20261105-10q",
+    "CA-buyback_or_tender-13-later-20261210",
+    "CA-buyback_or_tender-15-later-20261029",
+    "CA-buyback_or_tender-19-later-20240726",
+    "CA-buyback_or_tender-17-later-20261030",
+    "CA-demerger-dd-11-followup-20251015-qnity"
+  ],
+  "new_nodes": [
+    {
+      "reference_id": "CA-buyback_or_tender-02-later-20251121",
+      "announcement_date": "2025-11-21",
+      "fields": [
+        "buyback_price",
+        "buyback_ratio"
+      ]
+    },
+    {
+      "reference_id": "CA-buyback_or_tender-05-later-20260505",
+      "announcement_date": "2026-05-05",
+      "fields": [
+        "buyback_price"
+      ]
+    },
+    {
+      "reference_id": "CA-buyback_or_tender-08-later-20260827",
+      "announcement_date": "2026-08-27",
+      "fields": [
+        "buyback_price"
+      ]
+    },
+    {
+      "reference_id": "CA-buyback_or_tender-12-later-20261105-10q",
+      "announcement_date": "2026-11-05",
+      "fields": [
+        "buyback_price"
+      ]
+    },
+    {
+      "reference_id": "CA-buyback_or_tender-13-later-20261210",
+      "announcement_date": "2026-12-10",
+      "fields": [
+        "buyback_price"
+      ]
+    },
+    {
+      "reference_id": "CA-buyback_or_tender-15-later-20261029",
+      "announcement_date": "2026-10-29",
+      "fields": [
+        "buyback_price"
+      ]
+    },
+    {
+      "reference_id": "CA-buyback_or_tender-19-later-20240726",
+      "announcement_date": "2024-07-26",
+      "fields": [
+        "buyback_price"
+      ]
+    },
+    {
+      "reference_id": "CA-buyback_or_tender-17-later-20261030",
+      "announcement_date": "2026-10-30",
+      "fields": [
+        "buyback_price"
+      ]
+    },
+    {
+      "reference_id": "CA-demerger-dd-11-followup-20251015-qnity",
+      "announcement_date": "2025-10-15",
+      "fields": [
+        "stock_rate",
+        "child_ticker"
+      ]
+    }
+  ],
+  "field_value_changes": [
+    {
+      "reference_id": "CA-buyback_or_tender-07-later-20251118",
+      "field": "buyback_ratio",
+      "old_status": "PRESENT",
+      "old_value": "approximately 6%",
+      "new_status": "PRESENT",
+      "new_value": 0.06,
+      "reason": "Normalize reported percent to 0-1 ratio per GT44 contract; same source and original value retained."
+    }
+  ],
+  "review_updates": [
+    {
+      "reference_id": "CA-buyback_or_tender-07-later-20241031",
+      "old_review_status": "inherited_unreviewed",
+      "new_review_status": "gap_fields_reviewed",
+      "decision": "ACCEPTED"
+    },
+    {
+      "reference_id": "CA-buyback_or_tender-07-later-20251118",
+      "old_review_status": "inherited_unreviewed",
+      "new_review_status": "gap_fields_reviewed",
+      "decision": "ACCEPTED"
+    },
+    {
+      "reference_id": "CA-buyback_or_tender-09-later-20261102",
+      "old_review_status": "inherited_unreviewed",
+      "new_review_status": "gap_fields_reviewed",
+      "decision": "ACCEPTED"
+    },
+    {
+      "reference_id": "CA-merger-14-u1",
+      "old_review_status": "inherited_unreviewed",
+      "new_review_status": "gap_fields_reviewed",
+      "decision": "ACCEPTED"
+    },
+    {
+      "reference_id": "CA-rights-01-later-20240306",
+      "old_review_status": "inherited_unreviewed",
+      "new_review_status": "gap_fields_reviewed",
+      "decision": "ACCEPTED"
+    },
+    {
+      "reference_id": "CA-demerger_or_spin_off-05-u1",
+      "old_review_status": "inherited_unreviewed",
+      "new_review_status": "gap_fields_reviewed",
+      "decision": "ACCEPTED"
+    },
+    {
+      "reference_id": "CA-buyback_or_tender-12-later-20261105",
+      "old_review_status": "inherited_unreviewed",
+      "new_review_status": "requires_adjudication",
+      "decision": "FLAGGED_CONFLICT"
+    },
+    {
+      "reference_id": "CA-buyback_or_tender-18-later-20250515",
+      "old_review_status": "inherited_unreviewed",
+      "new_review_status": "requires_adjudication",
+      "decision": "FLAGGED_CONFLICT"
+    }
+  ],
+  "conflicts": [
+    {
+      "reference_id": "CA-buyback_or_tender-12-later-20261105",
+      "event_id": "CA-buyback_or_tender-12",
+      "reason": "The asserted 6% covers 457,971 shares cumulatively through 2026-09-30. Q3 2026 10-Q shows 242,753 shares repurchased under the February 2026 $10m program plus 215,218 shares under the June 2026 $20m program; the 6% cannot be assigned solely to the June 2026 event. The node is flagged and not used for event-level ratio completion."
+    },
+    {
+      "reference_id": "CA-buyback_or_tender-18-later-20250515",
+      "event_id": "CA-buyback_or_tender-18",
+      "reason": "The $2.70 average in the 2025-05-15 Q1 2025 release relates to the prior share repurchase program during Q1 2025, before the new program announced 2025-05-14 became effective on 2025-05-15. It cannot be assigned to the new program. Q2 2025 $2.10 is also before or at the transition and not clearly attributable; Q3 2025, Q1 2026, and Q3 2026 10-Qs report no repurchases. Existing node flagged."
+    }
+  ],
+  "counts": {
+    "target_events": 44,
+    "baseline_references": 221,
+    "new_references": 230,
+    "baseline_related_nodes": 62,
+    "new_nodes": 9,
+    "related_nodes_after": 71,
+    "existing_nodes_reviewed": 11,
+    "existing_nodes_promoted": 6,
+    "existing_nodes_reconfirmed": 3,
+    "existing_nodes_flagged_conflict": 2,
+    "same_day_corrections": 0,
+    "field_value_normalizations": 1,
+    "research_status": {
+      "NO_ADDITIONAL_DISCLOSURE_FOUND_IN_CHECKED_SCOPE": 9,
+      "FOUND_NON_EX_COMPLETE": 4,
+      "FOUND_FOLLOWUP_PARTIAL": 8,
+      "REVIEWED_EXISTING_NODE": 1,
+      "NEEDS_CONTRACT_DECISION": 22
+    },
+    "events_non_ex_complete": 4,
+    "events_full_required_complete": 3,
+    "initial_pending_non_ex_fields": 78,
+    "pending_non_ex_fields": 61,
+    "pending_required_fields": 79,
+    "pending_ex_date_fields": 18,
+    "resolved_non_ex_fields": 17,
+    "initial_not_disclosed_buybacks_preserved": 17
+  }
+}

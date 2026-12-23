@@ -84,6 +84,37 @@ def repair_prediction_evidence(pred: dict) -> dict:
         )
         changed = True
 
+    # Cash-election deals can leave cash_term unresolved (the amount is a
+    # conditional branch) while the transaction currency is still explicit in
+    # the quoted cash branch, e.g. "(i) approximately $12.60 in cash".  Do not
+    # infer USD blindly: require a cash-specific currency quote.
+    if not _non_empty(fields.get("cash_ccy")) and (ctype in ("cash", "mixed") or has_cash or has_election):
+        cash_quote = ""
+        for key, value in quotes.items():
+            text = str(value or "")
+            m = re.search(
+                r"(?:US\$|USD\s?|C\$|CAD\s?|EUR\s?|€|£|\$)\s*"
+                r"[\d,]+(?:\.\d+)?\s+in\s+cash",
+                text, re.I,
+            )
+            if not m:
+                m = re.search(
+                    r"cash\s+(?:consideration|payment)\s+of\s+"
+                    r"(?:US\$|USD\s?|C\$|CAD\s?|EUR\s?|€|£|\$)\s*[\d,]+(?:\.\d+)?",
+                    text, re.I,
+                )
+            if m:
+                cash_quote = m.group(0)
+                break
+        if cash_quote:
+            from .ca_pilot import _currency_with_basis
+            code, ccy_basis = _currency_with_basis(cash_quote)
+            if code:
+                fields["cash_ccy"] = code
+                statuses["cash_ccy"] = "PRESENT"
+                basis["cash_ccy"] = ccy_basis or "symbol_derived"
+                changed = True
+
     if not changed:
         return pred
     out = dict(pred)

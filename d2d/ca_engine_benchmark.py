@@ -27,6 +27,9 @@ def _identity_matches(expected, predicted) -> bool:
 
 
 def engine_value_matches(field: str, expected, predicted) -> bool:
+    if field in {'halt_start_at','trading_resumption_at','delisting_effective_date','regulatory_suspension_end_at'}:
+        if isinstance(expected,str) and len(expected)==10 and isinstance(predicted,str):
+            return field_matches('ex_date',expected,predicted[:10])
     if field in IDENTITY_FIELDS:
         return _identity_matches(expected, predicted)
     if field == "event_dates":
@@ -41,6 +44,8 @@ def validate_reference_required_fields(ref: dict) -> dict:
     """Validate a GT reference's engine_fields / same_day_fields against ENGINE_REQUIRED_FIELDS."""
     action = str(ref.get("action_type") or "").strip().upper()
     spec_req = ENGINE_REQUIRED_FIELDS.get(action, ())
+    if action in {"DELISTING", "TRADING_SUSPENSION"} and ref.get('engine_applicable') is False:
+        spec_req = ()  # Frozen legacy D records retain their historical contract.
     spec_set = set(spec_req)
     engine_f = ref.get("engine_fields")
     same_day_f = ref.get("same_day_fields")

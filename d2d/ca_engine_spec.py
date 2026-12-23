@@ -15,8 +15,8 @@ ENGINE_ACTION_TYPE = {
     "RIGHTS_ISSUE": "RIGHTS_ISSUE",
     "MERGER_AND_ACQUISITION": "MERGER",
     "BUYBACK_OR_TENDER": "BUY_BACK",
-    "DELISTING": None,
-    "TRADING_SUSPENSION": None,
+    "DELISTING": "DELISTING_STATUS",
+    "TRADING_SUSPENSION": "TRADING_STATUS",
 }
 
 ENGINE_REQUIRED_FIELDS = {
@@ -34,8 +34,8 @@ ENGINE_REQUIRED_FIELDS = {
                                "cash_term", "cash_ccy", "stock_term", "event_dates",
                                "receiving_security", "receiving_currency"),
     "BUYBACK_OR_TENDER": ("buyback_price", "buyback_ratio", "event_date"),
-    "DELISTING": (),
-    "TRADING_SUSPENSION": (),
+    "DELISTING": ("delisting_effective_date",),
+    "TRADING_SUSPENSION": ("halt_start_at", "trading_resumption_at", "affected_market", "issuer_identity"),
 }
 
 

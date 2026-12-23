@@ -38,7 +38,10 @@ class CAProfile:
 
     def plan_system(self, default_plan_system: str = "") -> str:
         prompt = task_profiles.prompt_for(self.profile_key)
-        return prompt or default_plan_system
+        base = prompt or default_plan_system
+        if self.action_type in {"DELISTING", "TRADING_SUSPENSION"}:
+            return base + "\nRequired operational fields: " + ", ".join(self.engine_fields) + ". Read official sources. A regulator order ending is not proof of resumed trading. Preserve unknown fields and actual date precision; never invent a time or resumption."
+        return base
 
     def runtime_required_fields(self) -> tuple[str, ...]:
         """Runtime stopping/review target fields aligned with ENGINE_REQUIRED_FIELDS.
@@ -441,6 +444,8 @@ PROFILES_BY_ACTION: dict[str, CAProfile] = {
             "voluntary": "bool",
             "last_trading_date": "date",
             "effective_date": "date",
+            "delisting_effective_date": "date",
+            "affected_exchange": "text",
         },
         date_order_pairs=(("last_trading_date", "effective_date"),),
         context_guidance="State the exact affected exchange explicitly; distinguish a voluntary transfer/delisting from an involuntary deficiency delisting.",
@@ -469,10 +474,14 @@ PROFILES_BY_ACTION: dict[str, CAProfile] = {
             "reason": "text",
             "suspension_start": "date",
             "suspension_end": "date",
+            "halt_start_at": "date",
+            "trading_resumption_at": "date",
+            "regulatory_suspension_end_at": "date",
+            "affected_market": "text",
         },
         date_order_pairs=(("suspension_start", "suspension_end"),),
         extra_sources=("sec_12k_order",),
-        context_guidance="Extract suspension_start and suspension_end strictly from the regulator/exchange order text.",
+        context_guidance="Extract start and order-end strictly from the regulator/exchange order. regulatory_suspension_end_at is NOT trading_resumption_at. Only an explicit trading resumption disclosure can supply trading_resumption_at. Date-only evidence must remain date-only.",
     ),
 }
 
@@ -509,6 +518,9 @@ def extract_profile_fields(profile: CAProfile, text: str, ticker: str, anchor: s
     fields = dict(extract_for(profile.action_type, text, ticker, anchor) or {})
     if not fields:
         return {}
+    if profile.action_type in {"DELISTING", "TRADING_SUSPENSION"}:
+        from .ca_operational import extract_operational_fields
+        return extract_operational_fields(profile.action_type, text, fields)
     # Align dividend aliases so both Dividend-native and CA-engine keys are present.
     if profile.action_type == "REGULAR_CASH_DIVIDEND":
         if "amount_per_share" in fields and "distribution_amount" not in fields:

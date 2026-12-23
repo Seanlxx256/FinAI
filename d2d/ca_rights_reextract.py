@@ -173,6 +173,16 @@ def extract_rights_fields(text: str) -> tuple[dict, dict, dict, dict]:
         if match:
             ratio = "pro rata"
             quote = _quote(t, match)
+    if (ratio and ratio != "pro rata" and "shares per right" in ratio
+            and re.search(
+                r"on\s+a\s+pro\s+rata\s+basis[^.;]{0,80}?(?:transferable\s+)?subscription\s+rights?"
+                r"|pro\s+rata\s+subscription\s+rights?", t, re.I)):
+        # A concrete entitlement ratio (for example "3.885 shares per right")
+        # can coexist with a pro-rata distribution.  Preserve both facts so a
+        # detailed ratio is not recorded as if the grant were not pro rata.
+        # Only detailed ratios are combined; simple ratios keep their canonical
+        # form used by the rest of the rights cohort.
+        ratio = "pro rata; " + ratio
     if ratio:
         out["subscription_ratio"] = ratio
         quotes["subscription_ratio"] = quote

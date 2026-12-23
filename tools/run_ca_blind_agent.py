@@ -23,7 +23,7 @@ from __future__ import annotations
 
 import argparse
 from contextlib import closing
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 import hashlib
 import json
 import os
@@ -47,6 +47,11 @@ from d2d.ca_blind_router import (
     route_ca_families,
 )
 from d2d.ca_engine_benchmark import evaluate_engine_dataset
+from d2d.ca_exchange_notices import (
+    discover_special_cash_notice,
+    recover_special_cash_prediction,
+    should_check_exchange_notice,
+)
 from d2d.ca_profiles import get_profile, required_fields_complete
 from d2d.ca_resolution import build_ca_case
 from d2d.net import Fetcher, Recorder, SourceAccessBatch
@@ -214,6 +219,7 @@ def _run_one_task(
     ticker = task.ticker.upper()
     ann_date = task.announcement_date
     entry = dict(builtin_homes.get(ticker) or {})
+    daily_runtime = bool(getattr(args, "daily_runtime", False))
     reg_cik = builtin_ciks.get(ticker)
 
     # On-demand official issuer fetcher factory (Dividend pattern)
@@ -223,7 +229,8 @@ def _run_one_task(
 
     def issuer_factory(host: str) -> Fetcher:
         if host not in issuer_cache:
-            issuer_cache[host] = Fetcher(
+            factory = getattr(args, "issuer_fetcher_class", Fetcher) if daily_runtime else Fetcher
+            issuer_cache[host] = factory(
                 cache_dir,
                 Recorder("ca-blind-issuer"),
                 allowed_hosts={host},
@@ -235,22 +242,59 @@ def _run_one_task(
     ir_fetcher = issuer_factory(ir_host) if ir_host else None
 
     # Stage 1: Blind multi-source deterministic capture (ZERO LLM)
-    capture = blind_initial_capture(
-        sec_fetcher,
-        ticker,
-        ann_date,
-        entry=entry,
-        registered_cik=reg_cik,
-        ir_fetcher=ir_fetcher,
-        titles=titles,
-        lookback_days=args.lookback_days,
-        lookahead_days=args.lookahead_days,
-        max_filings=args.max_filings,
-        max_docs=args.max_docs,
-        include_12k=not args.no_12k,
-        include_ir_q4=not args.no_issuer_q4,
-        sec_adapter=sec_adapter,
-    )
+    prepared = getattr(args, "daily_prepared_capture", None) if daily_runtime else None
+    if prepared is None:
+        capture = blind_initial_capture(
+            sec_fetcher,
+            ticker,
+            ann_date,
+            entry=entry,
+            registered_cik=reg_cik,
+            ir_fetcher=ir_fetcher,
+            titles=titles,
+            lookback_days=args.lookback_days,
+            lookahead_days=args.lookahead_days,
+            max_filings=args.max_filings,
+            max_docs=args.max_docs,
+            include_12k=not args.no_12k,
+            include_ir_q4=not args.no_issuer_q4,
+            sec_adapter=sec_adapter,
+            **({"start": date.fromisoformat(task.window_start),
+                "end": date.fromisoformat(ann_date), "daily_runtime": True}
+               if daily_runtime else {}),
+        )
+    else:
+        capture = prepared
+    if daily_runtime:
+        from d2d.ca_daily_runtime import certify_sec_capture
+        certify_sec_capture(capture, getattr(sec_fetcher, 'daily_json_reads', {}))
+        # Known URL revisions must go through the same route/research/resolve
+        # chain. No extraction is performed by the scheduler.
+        seen_docs = {(d.get("url"), d.get("sha256")) for d in capture["docs"]}
+        for observed in getattr(args, "observed_url_updates", []):
+            if (observed.get("url"), observed.get("sha256")) not in seen_docs:
+                capture["docs"].append(observed)
+
+    if daily_runtime and prepared is None:
+        known = getattr(args, 'daily_known_versions', set())
+        capture['docs'] = [d for d in capture['docs'] if hashlib.sha256((d.get('url','')+d.get('sha256','')).encode()).hexdigest() not in known]
+        days = {str(d.get('filed') or '')[:10] for d in capture['docs'] if d.get('filed')}
+        if days and days != {ann_date}:
+            from d2d.ca_daily_runtime import resolve_capture_days
+            return resolve_capture_days(task, capture, sec_fetcher=sec_fetcher, sec_adapter=sec_adapter,
+                titles=titles, builtin_ciks=builtin_ciks, builtin_homes=builtin_homes,
+                shared_model=shared_model, cache_dir=cache_dir, out_dir=out_dir, access_batch=access_batch,args=args)
+
+    if not daily_runtime and not capture["docs"]:
+        from d2d.ca_origin_recovery import recover_empty_capture
+        capture, recovered_home = recover_empty_capture(capture,cache=cache_dir,
+            sec_fetcher=sec_fetcher,issuer_factory=issuer_factory,cutoff=ann_date,
+            max_docs=args.max_docs,current_home=ir_home)
+        if recovered_home:
+            entry={**entry,"ir_home":recovered_home}
+            ir_host=urlsplit(recovered_home).netloc
+            ir_fetcher=issuer_factory(ir_host)
+    _save_json(out_dir / "source-diagnostics" / (task.task_id + ".json"), capture["report"])
 
     # Stage 2a: Blind 11-family CA routing (rules + Form/Item priors; tiny LLM router only if empty/ambiguous)
     routing = route_ca_families(
@@ -267,6 +311,8 @@ def _run_one_task(
     cases: list[dict] = []
     family_runs: list[dict] = []
 
+    daily_source_row = capture["report"]["securities"][0]
+    daily_confirmations = []
     research_budget = dict(RESEARCH_LIMITS)
     research_budget["max_actions"] = args.max_research_actions
     research_budget["max_plans"] = args.max_research_plans
@@ -277,6 +323,8 @@ def _run_one_task(
         research_budget["llm_planner"] = 1 if (shared_model is not None and args.max_research_plans > 0) else 0
 
     for action_type in routing["families"]:
+        from d2d.ca_operational import family_model_client
+        family_model = family_model_client(shared_model, action_type, out_dir / "operational-budgets" / _safe_id(task.task_id))
         profile = get_profile(action_type)
         pre_cands = routing["candidates_by_family"].get(action_type) or []
         seed_report = build_family_seed_report(capture, action_type, pre_cands)
@@ -300,8 +348,8 @@ def _run_one_task(
                     entry=entry,
                     fetchers=fetchers,
                     sec_fetcher=sec_fetcher,
-                    model=shared_model,
-                    mode=("agent" if shared_model is not None else "rules"),
+                    model=family_model,
+                    mode=("agent" if family_model is not None else "rules"),
                     limits=research_budget,
                     db_path=journal_path,
                     issuer_fetcher_factory=issuer_factory,
@@ -320,6 +368,8 @@ def _run_one_task(
             investigated = seed_report
 
         final_row = investigated["securities"][0]
+        if daily_runtime and final_row.get("source_confirmation"):
+            daily_confirmations.append(final_row["source_confirmation"])
         # Reuse Dividend's SEC XBRL structured per-payment facts when a regular cash
         # dividend candidate still lacks amount_per_share (zero HTML parsing, zero WAF).
         if action_type == "REGULAR_CASH_DIVIDEND":
@@ -370,14 +420,30 @@ def _run_one_task(
             profile,
             cache_dir,
             (capture["start"], capture["end"]),
-            model=shared_model,
+            model=family_model,
             company_name=capture.get("company_name"),
-            use_semantic_check=(shared_model is not None and not args.no_semantic_check),
+            use_semantic_check=(family_model is not None and not args.no_semantic_check),
             announcement_date=ann_date,
         )
         cases.append(case)
-        if prediction is not None:
-            predictions.append(prediction)
+        from d2d.ca_runtime_reextract import (
+            merged_case_documents,
+            repair_predictions_from_case,
+        )
+        repair_case = {
+            **case,
+            "ticker": ticker,
+            "documents": merged_case_documents(case, capture["docs"]),
+        }
+        repaired, repair_audit = repair_predictions_from_case(
+            prediction, repair_case, cache_dir,
+            start=capture["start"], cutoff=ann_date,
+        )
+        if repair_audit:
+            case["runtime_source_reextract"] = repair_audit
+        if repaired:
+            prediction = repaired[0]
+            predictions.extend(repaired)
         family_runs.append({
             "action_type": action_type,
             "seeded_candidates": len(pre_cands),
@@ -394,6 +460,88 @@ def _run_one_task(
             ),
         })
 
+    # Targeted failed-case repair: some special-cash announcements are disclosed
+    # only through the official OCC/MIAX notice, while the primary filing/IR
+    # capture finds nothing (SIGA/ORI/COST/ETD) or omits the exchange-set
+    # ex-distribution date (TDG/SWI).  This path is opt-in because it is a
+    # source-discovery expansion; the normal successful route is untouched.
+    exchange_recovery = None
+    if getattr(args, "exchange_notices", False) and should_check_exchange_notice(capture, predictions):
+        from dataclasses import asdict
+        exchange_recorder = Recorder("ca-blind-exchange")
+        exchange_fetcher = Fetcher(
+            cache_dir,
+            exchange_recorder,
+            allowed_hosts={"www.miaxglobal.com"},
+            content_parse=True,
+            access_batch=access_batch,
+        )
+        try:
+            notice, search_attempts = discover_special_cash_notice(
+                ticker,
+                capture.get("company_name") or ticker,
+                ann_date,
+                exchange_fetcher,
+            )
+            if notice:
+                coverage = ((capture.get("report") or {}).get("securities") or [{}])[0].get("sec") or {}
+                predictions, audit = recover_special_cash_prediction(
+                    predictions,
+                    notice,
+                    ticker=ticker,
+                    company_name=capture.get("company_name") or ticker,
+                    cik=(coverage.get("cik") or reg_cik),
+                )
+                exchange_recovery = {
+                    "audit": audit,
+                    "search_attempts": search_attempts,
+                    "fetcher_attempts": [asdict(a) for a in exchange_recorder.attempts],
+                }
+                # Keep the official memo in the task's document evidence.  It is
+                # appended only after the normal route has completed, so it
+                # cannot change the primary routing/research behavior.
+                capture.setdefault("docs", []).append({
+                    "doc_id": notice.get("doc_id") or "",
+                    "url": notice.get("url") or "",
+                    "sha256": notice.get("sha256") or "",
+                    "form": "EXCHANGE_NOTICE",
+                    "items": "",
+                    "accession": "",
+                    "filed": notice.get("memo_date") or ann_date,
+                    "source_type": "EXCHANGE",
+                    "fetched_at": notice.get("fetched_at") or "",
+                    "title": notice.get("title") or "",
+                    "text": notice.get("text") or "",
+                    "content_available_at": notice.get("memo_date") or ann_date,
+                    "public_published_at": notice.get("memo_date") or ann_date,
+                    "exchange_notice": {
+                        "memo_number": notice.get("memo_number"),
+                        "memo_date": notice.get("memo_date"),
+                        "alert_url": notice.get("alert_url"),
+                    },
+                })
+                current_discovery = str(capture.get("discovery") or "")
+                if "MIAX_OCC_NOTICE" not in current_discovery:
+                    capture["discovery"] = (
+                        f"{current_discovery}+MIAX_OCC_NOTICE" if current_discovery and current_discovery != "NONE"
+                        else "MIAX_OCC_NOTICE"
+                    )
+            else:
+                exchange_recovery = {
+                    "audit": None,
+                    "search_attempts": search_attempts,
+                    "fetcher_attempts": [asdict(a) for a in exchange_recorder.attempts],
+                }
+        except Exception as exc:  # a discovery failure must never break the benchmark task
+            exchange_recovery = {
+                "error": f"{type(exc).__name__}: {exc}",
+                "fetcher_attempts": [asdict(a) for a in exchange_recorder.attempts],
+            }
+        _save_json(
+            out_dir / "source-diagnostics" / f"{task.task_id}.exchange-notice.json",
+            exchange_recovery or {},
+        )
+
     return {
         "task_id": task.task_id,
         "input": task.as_input(),
@@ -403,8 +551,13 @@ def _run_one_task(
         "discovery": capture["discovery"],
         "company_name": capture["company_name"],
         "window": [capture["start"], capture["end"]],
+        **({"core_source_row": daily_source_row,
+            "core_origin_proofs": capture.get("origin_proofs", {}),
+            "core_source_confirmations": daily_confirmations} if daily_runtime else {}),
         "documents": [
-            {"url": d.get("url"), "sha256": d.get("sha256"), "form": d.get("form"), "filed": d.get("filed")}
+            ({k: d.get(k) for k in ("url", "sha256", "form", "filed", "title", "source_type",
+                                     "content_available_at", "public_published_at")}
+             if daily_runtime else {"url": d.get("url"), "sha256": d.get("sha256"), "form": d.get("form"), "filed": d.get("filed")})
             for d in capture["docs"]
         ],
         "routing": {
@@ -513,6 +666,8 @@ def main() -> None:
     ap.add_argument("--action-type", action="append", default=[],
                     help="Filter which GT tasks to run by action_type (NEVER passed to the agent!)")
     ap.add_argument("--ticker", action="append", default=[])
+    ap.add_argument("--reference-id", action="append", default=[],
+                    help="Select exact GT reference ids (selection only; never passed to the agent)")
     ap.add_argument("--cohort", default="")
     ap.add_argument("--limit", type=int, default=0, help="Max number of unique (ticker, date) tasks to run")
     ap.add_argument("--per-type-limit", type=int, default=0,
@@ -537,6 +692,9 @@ def main() -> None:
     ap.add_argument("--no-semantic-check", action="store_true")
     ap.add_argument("--no-12k", action="store_true")
     ap.add_argument("--no-issuer-q4", action="store_true")
+    ap.add_argument("--exchange-notices", action="store_true",
+                    help="Enable the opt-in MIAX/OCC special-cash notice recovery for "
+                         "incomplete captures (targeted failed-case repair; default off)")
     ap.add_argument("--max-sec-requests", type=int, default=500)
     ap.add_argument("--ledger-db", type=Path, default=None,
                     help="Optional SQLite path to append 11-CA predictions into d2d.ledger")
@@ -563,6 +721,9 @@ def main() -> None:
     if args.ticker:
         want_tickers = {t.strip().upper() for t in args.ticker}
         refs = [r for r in refs if str(r.get("ticker") or "").upper() in want_tickers]
+    if args.reference_id:
+        want_refs = {str(r).strip() for r in args.reference_id if str(r).strip()}
+        refs = [r for r in refs if str(r.get("reference_id") or "") in want_refs]
     if args.cohort:
         refs = [r for r in refs if r.get("cohort") == args.cohort]
 

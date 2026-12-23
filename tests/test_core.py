@@ -143,6 +143,12 @@ class TestRegressionsFromRealFilings(unittest.TestCase):
         # ExxonMobil style: no "ex" prefix at all, trailing exhibit number
         self.assertGreater(score_document("livef8k3q26991.htm", None), 0)
 
+    def test_ca_discovery_can_include_generic_numeric_exhibits(self):
+        from d2d.sources.sec import score_document
+        self.assertEqual(score_document("ex_646620.htm", "plse20240327_8k.htm"), -100)
+        self.assertGreaterEqual(score_document("ex_646620.htm", "plse20240327_8k.htm",
+                                               include_generic_exhibits=True), 0)
+
     def test_sox_certifications_rank_below_press_release(self):
         from d2d.sources.sec import score_document
         cert = score_document("exhibit31109302026.htm", None)

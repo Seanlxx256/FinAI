@@ -1,0 +1,730 @@
+{
+  "BUYBACK_OR_TENDER": {
+    "action_type": "BUYBACK_OR_TENDER",
+    "context_guidance": "Keep authorization_amount separate from per-share buyback_price or shares already repurchased. Extract buyback_price when a specific or average per-share repurchase/tender price is disclosed (e.g. '$11.79 per share'), and buyback_ratio when a percentage of outstanding shares is disclosed (e.g. '5%' or '6%'). For an open-market authorization with no disclosed per-share price or percentage, omit buyback_price/buyback_ratio and list them in not_disclosed. Set event_date to the announcement/disclosure date of this buyback notice, not an earlier board meeting date.",
+    "core_fields": [
+      "event_stage",
+      "authorization_amount",
+      "buyback_price",
+      "event_date"
+    ],
+    "date_order_pairs": [],
+    "engine_fields": [
+      "buyback_price",
+      "buyback_ratio",
+      "event_date"
+    ],
+    "extra_sources": [],
+    "field_kinds": {
+      "authorization_amount": "decimal",
+      "buyback_price": "decimal",
+      "buyback_ratio": "ratio",
+      "currency": "currency",
+      "event_date": "date",
+      "event_stage": "enum",
+      "expiration_date": "date",
+      "price_range": "price_range"
+    },
+    "label": "share buyback or tender offer",
+    "link_action_pattern": "\\b(?:authori[sz]\\w+|program|repurchase|buyback|tender\\s+offer|million|billion|expir\\w+|price\\s+range)\\b",
+    "link_anchor_pattern": "\\b(?:repurchase|buyback|buy[- ]back|tender\\s+offer|self[- ]tender)\\b",
+    "lookahead_days": 10,
+    "lookback_days": 10,
+    "passage_anchor_pattern": "\\b(?:repurchase\\s+program|share\\s+repurchase|stock\\s+repurchase|buyback|tender\\s+offer)\\b",
+    "passage_boosters": [
+      [
+        "(?:US\\$|USD|\\$)\\s*\\d[\\d,.]*\\s*(?:million|billion|per\\s+share)",
+        6
+      ],
+      [
+        "\\b(?:authori[sz]\\w+|board\\s+of\\s+directors|approv\\w+|commenc\\w+)\\b",
+        4
+      ],
+      [
+        "\\b(?:expir\\w+|price\\s+range|dutch\\s+auction|shares\\s+of\\s+common)\\b",
+        4
+      ]
+    ],
+    "profile_key": "buyback",
+    "sec_forms": [
+      "8-K",
+      "8-K/A",
+      "6-K",
+      "6-K/A",
+      "10-Q",
+      "10-Q/A",
+      "10-K",
+      "10-K/A",
+      "SC TO-I",
+      "SC TO-I/A",
+      "SC TO-T",
+      "SC TO-T/A",
+      "SC 14D9",
+      "SC 14D9/A",
+      "DEF 14A"
+    ],
+    "sec_priority_items": [
+      "8.01",
+      "7.01",
+      "1.01",
+      "2.02"
+    ],
+    "site_search_queries": [
+      "share repurchase",
+      "tender offer"
+    ],
+    "web_recovery_hint": "issuer investor relations SEC EDGAR share repurchase authorization tender offer"
+  },
+  "DEMERGER_OR_SPIN_OFF": {
+    "action_type": "DEMERGER_OR_SPIN_OFF",
+    "context_guidance": "Never invent child_ticker or child_issuance; only extract if explicitly stated in the quoted passage.",
+    "core_fields": [
+      "stock_rate",
+      "child_ticker",
+      "ex_date",
+      "distribution_date"
+    ],
+    "date_order_pairs": [
+      [
+        "record_date",
+        "distribution_date"
+      ]
+    ],
+    "engine_fields": [
+      "stock_rate",
+      "child_ticker",
+      "child_ccy",
+      "child_issuance",
+      "ex_date",
+      "parent_identity"
+    ],
+    "extra_sources": [],
+    "field_kinds": {
+      "child_ccy": "currency",
+      "child_issuance": "text",
+      "child_ticker": "ticker",
+      "completion_date": "date",
+      "distribution_date": "date",
+      "ex_date": "date",
+      "record_date": "date",
+      "stock_rate": "ratio"
+    },
+    "label": "spin-off or demerger",
+    "link_action_pattern": "\\b(?:spin[- ]?off|separation|distribution\\s+ratio|record\\s+date|when[- ]issued|ticker|symbol)\\b",
+    "link_anchor_pattern": "\\b(?:spin[- ]?off|separation|demerger|split[- ]off|distribution\\s+of\\s+.{0,30}shares)\\b",
+    "lookahead_days": 14,
+    "lookback_days": 14,
+    "passage_anchor_pattern": "\\b(?:spin[- ]?off|separation\\s+and\\s+distribution|demerger|pro\\s+rata\\s+distribution)\\b",
+    "passage_boosters": [
+      [
+        "\\b(?:for\\s+every|per\\s+share\\s+of|distribution\\s+ratio|shares?\\s+of)\\b",
+        6
+      ],
+      [
+        "\\b(?:NYSE|Nasdaq|NASDAQ|ticker|symbol)\\b",
+        5
+      ],
+      [
+        "\\b(?:record\\s+date|distribution\\s+date|when[- ]issued|ex-distribution|ex-date)\\b",
+        4
+      ]
+    ],
+    "profile_key": "spin_off",
+    "sec_forms": [
+      "8-K",
+      "8-K/A",
+      "6-K",
+      "6-K/A",
+      "10-Q",
+      "10-Q/A",
+      "10-K",
+      "10-K/A",
+      "10-12B",
+      "10-12B/A",
+      "10",
+      "10/A",
+      "S-4",
+      "S-4/A",
+      "425"
+    ],
+    "sec_priority_items": [
+      "2.01",
+      "8.01",
+      "1.01",
+      "7.01"
+    ],
+    "site_search_queries": [
+      "spin-off",
+      "separation distribution"
+    ],
+    "web_recovery_hint": "issuer investor relations SEC EDGAR spin-off separation distribution ratio record date"
+  },
+  "MERGER_AND_ACQUISITION": {
+    "action_type": "MERGER_AND_ACQUISITION",
+    "context_guidance": "Bind consideration strictly to THIS deal; NEVER use implied stock value ('valued at $X per share'), closing share price, liquidation preference, par value, or termination fees as cash_term. stock_term MUST be a numeric exchange ratio (e.g. '0.690' or '2.1794') or collar formula \u2014 NEVER prose like 'all-stock transaction'. Use the acquirer's full legal entity name for acquirer_identity and receiving_security (when stock is received), not 'Parent Common Stock'. For all-cash deals omit stock_term/receiving_security/receiving_currency; for all-stock deals omit cash_term/cash_ccy. Include option_election ('stock_or_cash') ONLY when holders may elect cash or stock.",
+    "core_fields": [
+      "target_identity",
+      "acquirer_identity",
+      "cash_term",
+      "stock_term",
+      "event_dates"
+    ],
+    "date_order_pairs": [],
+    "engine_fields": [
+      "target_identity",
+      "acquirer_identity",
+      "option_election",
+      "cash_term",
+      "cash_ccy",
+      "stock_term",
+      "event_dates",
+      "receiving_security",
+      "receiving_currency"
+    ],
+    "extra_sources": [],
+    "field_kinds": {
+      "acquirer_identity": "text",
+      "cash_ccy": "currency",
+      "cash_term": "decimal",
+      "completion_date": "date",
+      "event_dates": "date",
+      "option_election": "text",
+      "receiving_currency": "currency",
+      "receiving_security": "text",
+      "stock_term": "ratio",
+      "target_identity": "text"
+    },
+    "label": "merger or acquisition",
+    "link_action_pattern": "\\b(?:acquire|merger|agreement|per\\s+share|exchange\\s+ratio|closing|complete[sd]?|all[- ]cash|all[- ]stock)\\b",
+    "link_anchor_pattern": "\\b(?:merger|acquisition|acquire[sd]?|definitive\\s+agreement|business\\s+combination|tender\\s+offer)\\b",
+    "lookahead_days": 14,
+    "lookback_days": 14,
+    "passage_anchor_pattern": "\\b(?:merger\\s+agreement|agreement\\s+and\\s+plan\\s+of\\s+merger|definitive\\s+agreement|acquire\\s+all|exchange\\s+ratio)\\b",
+    "passage_boosters": [
+      [
+        "(?:US\\$|USD|\\$)\\s*\\d[\\d,.]*\\s+per\\s+share",
+        6
+      ],
+      [
+        "\\b(?:exchange\\s+ratio|shares?\\s+of\\s+.{0,40}\\s+for\\s+each|in\\s+cash|election)\\b",
+        5
+      ],
+      [
+        "\\b(?:closing|completion|effective\\s+time|expected\\s+to\\s+close)\\b",
+        3
+      ]
+    ],
+    "profile_key": "merger",
+    "sec_forms": [
+      "8-K",
+      "8-K/A",
+      "6-K",
+      "6-K/A",
+      "10-Q",
+      "10-Q/A",
+      "10-K",
+      "10-K/A",
+      "S-4",
+      "S-4/A",
+      "425",
+      "DEFM14A",
+      "PREM14A",
+      "SC TO-T",
+      "SC TO-T/A",
+      "SC 14D9",
+      "SC 13E3"
+    ],
+    "sec_priority_items": [
+      "1.01",
+      "2.01",
+      "5.01",
+      "8.01",
+      "3.03"
+    ],
+    "site_search_queries": [
+      "merger agreement",
+      "acquisition"
+    ],
+    "web_recovery_hint": "issuer investor relations SEC EDGAR merger acquisition definitive agreement consideration"
+  },
+  "REGULAR_CASH_DIVIDEND": {
+    "action_type": "REGULAR_CASH_DIVIDEND",
+    "context_guidance": "Prefer the new declared rate when an increase 'from $X to $Y' is described.",
+    "core_fields": [
+      "distribution_amount",
+      "record_date",
+      "pay_date"
+    ],
+    "date_order_pairs": [
+      [
+        "record_date",
+        "pay_date"
+      ],
+      [
+        "record_date",
+        "payment_date"
+      ]
+    ],
+    "engine_fields": [
+      "amount_per_share",
+      "currency",
+      "ex_date",
+      "issuer_identity"
+    ],
+    "extra_sources": [
+      "dividend_registry"
+    ],
+    "field_kinds": {
+      "amount_per_share": "decimal",
+      "currency": "currency",
+      "distribution_amount": "decimal",
+      "ex_date": "date",
+      "pay_date": "date",
+      "payment_date": "date",
+      "record_date": "date"
+    },
+    "label": "regular cash dividend",
+    "link_action_pattern": "\\b(?:declar\\w+|announc\\w+|authori[sz]\\w+|quarterly|regular|approv\\w+|increase\\w*|board|payable|cash|results|earnings)\\b",
+    "link_anchor_pattern": "\\b(?:dividends?|distributions?)\\b",
+    "lookahead_days": 10,
+    "lookback_days": 10,
+    "passage_anchor_pattern": "\\b(?:dividends?|distributions?|cash payout|return of capital)\\b",
+    "passage_boosters": [
+      [
+        "\\b(?:per\\s+(?:common\\s+|ordinary\\s+)?share|per\\s+share)\\b",
+        6
+      ],
+      [
+        "\\b(?:shareholders?|stockholders?|holders)\\s+of\\s+record\\b",
+        4
+      ],
+      [
+        "\\b(?:payable|payment\\s+date|pay\\s+date)\\b",
+        3
+      ],
+      [
+        "(?:US\\$|USD|C\\$|CAD|\\$)\\s*\\d+(?:\\.\\d+)?",
+        3
+      ]
+    ],
+    "profile_key": "dividend",
+    "sec_forms": [
+      "8-K",
+      "8-K/A",
+      "6-K",
+      "6-K/A",
+      "10-Q",
+      "10-Q/A",
+      "10-K",
+      "10-K/A",
+      "DEF 14A",
+      "DEFA14A"
+    ],
+    "sec_priority_items": [
+      "8.01",
+      "2.02",
+      "7.01"
+    ],
+    "site_search_queries": [
+      "dividend",
+      "quarterly results"
+    ],
+    "web_recovery_hint": "issuer investor relations SEC EDGAR cash dividend announcement"
+  },
+  "RETURN_OF_CAPITAL": {
+    "action_type": "RETURN_OF_CAPITAL",
+    "context_guidance": "Distinguish a newly declared return-of-capital distribution from a retrospective annual Form 1099-DIV / tax-character notice. For annual tax-character notices, set official_capital_return_classification='return_of_capital_tax_character', mark ex_date in not_disclosed, and do NOT extract preferred-stock or historical quarterly dividend rows as amount_per_share (only extract amount_per_share if a single 100% return-of-capital Common Stock per-share amount is explicitly stated; otherwise list amount_per_share in not_disclosed). Never invent an amount from a percentage.",
+    "core_fields": [
+      "distribution_nature",
+      "amount_per_share",
+      "record_date"
+    ],
+    "date_order_pairs": [
+      [
+        "record_date",
+        "distribution_date"
+      ]
+    ],
+    "engine_fields": [
+      "amount_per_share",
+      "currency",
+      "ex_date",
+      "official_capital_return_classification",
+      "issuer_identity"
+    ],
+    "extra_sources": [],
+    "field_kinds": {
+      "amount_per_share": "decimal",
+      "currency": "currency",
+      "distribution_date": "date",
+      "distribution_nature": "text",
+      "ex_date": "date",
+      "official_capital_return_classification": "text",
+      "record_date": "date",
+      "tax_year": "text"
+    },
+    "label": "return of capital distribution",
+    "link_action_pattern": "\\b(?:return\\s+of\\s+capital|distribution|tax|section\\s+19|19a|per\\s+share|payable)\\b",
+    "link_anchor_pattern": "\\b(?:return\\s+of\\s+capital|section\\s+19|19a-1|tax\\s+(?:character|treatment|information)|distributions?)\\b",
+    "lookahead_days": 10,
+    "lookback_days": 10,
+    "passage_anchor_pattern": "\\b(?:return\\s+of\\s+capital|section\\s+19\\(a\\)|19a-1|tax\\s+(?:character|treatment))\\b",
+    "passage_boosters": [
+      [
+        "\\b(?:per\\s+share|distribution)\\b",
+        5
+      ],
+      [
+        "\\b(?:tax\\s+year|1099|ordinary\\s+income|capital\\s+gain)\\b",
+        4
+      ],
+      [
+        "\\b(?:record\\s+date|payable|ex-date|ex-dividend)\\b",
+        3
+      ],
+      [
+        "(?:US\\$|USD|\\$)\\s*\\d+(?:\\.\\d+)?",
+        3
+      ]
+    ],
+    "profile_key": "return_of_capital",
+    "sec_forms": [
+      "8-K",
+      "8-K/A",
+      "6-K",
+      "6-K/A",
+      "10-Q",
+      "10-Q/A",
+      "10-K",
+      "10-K/A",
+      "N-CSR",
+      "N-CSRS",
+      "DEF 14A"
+    ],
+    "sec_priority_items": [
+      "8.01",
+      "7.01",
+      "2.02"
+    ],
+    "site_search_queries": [
+      "return of capital",
+      "distribution tax"
+    ],
+    "web_recovery_hint": "issuer investor relations return of capital distribution notice Section 19a"
+  },
+  "RIGHTS_ISSUE": {
+    "action_type": "RIGHTS_ISSUE",
+    "context_guidance": "Do not confuse a private placement, ATM offering, or shelf registration with a shareholder rights offering.",
+    "core_fields": [
+      "subscription_ratio",
+      "subscription_price",
+      "record_date",
+      "ex_date"
+    ],
+    "date_order_pairs": [],
+    "engine_fields": [
+      "subscription_price",
+      "subscription_ratio",
+      "currency",
+      "ex_date",
+      "issuer_identity"
+    ],
+    "extra_sources": [],
+    "field_kinds": {
+      "currency": "currency",
+      "ex_date": "date",
+      "record_date": "date",
+      "subscription_period": "period",
+      "subscription_price": "decimal",
+      "subscription_ratio": "ratio",
+      "transferable": "bool"
+    },
+    "label": "rights offering or rights issue",
+    "link_action_pattern": "\\b(?:subscription\\s+price|subscription\\s+right|transferable|record\\s+date|expir\\w+|basic\\s+subscription)\\b",
+    "link_anchor_pattern": "\\b(?:rights\\s+(?:offering|issue)|subscription\\s+rights)\\b",
+    "lookahead_days": 10,
+    "lookback_days": 10,
+    "passage_anchor_pattern": "\\b(?:rights\\s+(?:offering|issue)|subscription\\s+rights?)\\b",
+    "passage_boosters": [
+      [
+        "\\b(?:subscription\\s+price|\\$\\s*\\d+(?:\\.\\d+)?\\s+per\\s+(?:share|right|unit))\\b",
+        6
+      ],
+      [
+        "\\b(?:right\\s+(?:for|per)\\s+|basic\\s+subscription|over-?subscription)\\b",
+        5
+      ],
+      [
+        "\\b(?:record\\s+date|subscription\\s+period|expir\\w+|transferable|non-transferable)\\b",
+        4
+      ]
+    ],
+    "profile_key": "rights_issue",
+    "sec_forms": [
+      "8-K",
+      "8-K/A",
+      "6-K",
+      "6-K/A",
+      "10-Q",
+      "10-Q/A",
+      "10-K",
+      "10-K/A",
+      "S-3",
+      "S-3/A",
+      "S-1",
+      "S-1/A",
+      "424B",
+      "424B3",
+      "424B4",
+      "424B5",
+      "DEF 14A"
+    ],
+    "sec_priority_items": [
+      "8.01",
+      "1.01",
+      "3.02",
+      "7.01"
+    ],
+    "site_search_queries": [
+      "rights offering",
+      "subscription rights"
+    ],
+    "web_recovery_hint": "issuer investor relations SEC EDGAR rights offering subscription price ratio record date"
+  },
+  "SPECIAL_CASH_DIVIDEND": {
+    "action_type": "SPECIAL_CASH_DIVIDEND",
+    "context_guidance": "Separate the special dividend amount/dates from any concurrent regular quarterly dividend; never sum them.",
+    "core_fields": [
+      "amount_per_share",
+      "record_date",
+      "payment_date"
+    ],
+    "date_order_pairs": [
+      [
+        "record_date",
+        "payment_date"
+      ]
+    ],
+    "engine_fields": [
+      "amount_per_share",
+      "currency",
+      "ex_date",
+      "issuer_identity"
+    ],
+    "extra_sources": [],
+    "field_kinds": {
+      "amount_per_share": "decimal",
+      "currency": "currency",
+      "ex_date": "date",
+      "is_special": "bool",
+      "payment_date": "date",
+      "record_date": "date"
+    },
+    "label": "special cash dividend",
+    "link_action_pattern": "\\b(?:special|extraordinary|supplemental|one[- ]time|declar\\w+|announc\\w+|payable|cash)\\b",
+    "link_anchor_pattern": "\\b(?:special\\s+(?:cash\\s+)?dividend|extraordinary\\s+dividend|one[- ]time\\s+dividend|dividends?)\\b",
+    "lookahead_days": 10,
+    "lookback_days": 10,
+    "passage_anchor_pattern": "\\b(?:special\\s+(?:cash\\s+)?dividend|extraordinary\\s+dividend|supplemental\\s+(?:cash\\s+)?dividend)\\b",
+    "passage_boosters": [
+      [
+        "\\b(?:per\\s+(?:common\\s+|ordinary\\s+)?share|per\\s+share)\\b",
+        6
+      ],
+      [
+        "\\b(?:shareholders?|stockholders?|holders)\\s+of\\s+record\\b",
+        4
+      ],
+      [
+        "\\b(?:payable|payment\\s+date|pay\\s+date|ex-dividend|ex-date)\\b",
+        3
+      ],
+      [
+        "(?:US\\$|USD|C\\$|CAD|\\$)\\s*\\d+(?:\\.\\d+)?",
+        3
+      ]
+    ],
+    "profile_key": "special_dividend",
+    "sec_forms": [
+      "8-K",
+      "8-K/A",
+      "6-K",
+      "6-K/A",
+      "10-Q",
+      "10-Q/A",
+      "10-K",
+      "10-K/A",
+      "DEF 14A",
+      "DEFA14A"
+    ],
+    "sec_priority_items": [
+      "8.01",
+      "7.01",
+      "2.02"
+    ],
+    "site_search_queries": [
+      "special dividend",
+      "dividend"
+    ],
+    "web_recovery_hint": "issuer investor relations SEC EDGAR special cash dividend announcement"
+  },
+  "STOCK_OR_BONUS_DIVIDEND": {
+    "action_type": "STOCK_OR_BONUS_DIVIDEND",
+    "context_guidance": "Extract percentage (e.g. '5%') or share ratio verbatim; set split_direction='forward'.",
+    "core_fields": [
+      "split_ratio",
+      "record_date",
+      "distribution_date"
+    ],
+    "date_order_pairs": [
+      [
+        "record_date",
+        "distribution_date"
+      ]
+    ],
+    "engine_fields": [
+      "split_ratio",
+      "split_direction",
+      "ex_date",
+      "issuer_identity"
+    ],
+    "extra_sources": [],
+    "field_kinds": {
+      "distribution_date": "date",
+      "ex_date": "date",
+      "ratio": "ratio",
+      "record_date": "date",
+      "security_issued": "text",
+      "split_direction": "enum",
+      "split_ratio": "ratio"
+    },
+    "label": "stock or bonus dividend",
+    "link_action_pattern": "\\b(?:stock\\s+dividend|bonus|percent|%|record\\s+date|payable|distributed|shares?)\\b",
+    "link_anchor_pattern": "\\b(?:stock\\s+dividend|share\\s+dividend|bonus\\s+(?:issue|share|dividend)|scrip\\s+dividend)\\b",
+    "lookahead_days": 10,
+    "lookback_days": 10,
+    "passage_anchor_pattern": "\\b(?:stock\\s+dividend|share\\s+dividend|bonus\\s+(?:issue|dividend)|scrip\\s+dividend)\\b",
+    "passage_boosters": [
+      [
+        "\\d+(?:\\.\\d+)?\\s*%",
+        6
+      ],
+      [
+        "\\b(?:shareholders?|stockholders?|holders)\\s+of\\s+record\\b",
+        4
+      ],
+      [
+        "\\b(?:payable|distributed|distribution\\s+date|ex-dividend|ex-date)\\b",
+        4
+      ],
+      [
+        "\\b(?:common\\s+stock|common\\s+shares|fractional\\s+shares)\\b",
+        2
+      ]
+    ],
+    "profile_key": "stock_dividend",
+    "sec_forms": [
+      "8-K",
+      "8-K/A",
+      "6-K",
+      "6-K/A",
+      "10-Q",
+      "10-Q/A",
+      "10-K",
+      "10-K/A",
+      "DEF 14A",
+      "DEFA14A"
+    ],
+    "sec_priority_items": [
+      "8.01",
+      "7.01",
+      "3.03"
+    ],
+    "site_search_queries": [
+      "stock dividend",
+      "share dividend"
+    ],
+    "web_recovery_hint": "issuer investor relations SEC EDGAR stock dividend record date distribution date"
+  },
+  "STOCK_SPLIT_REVERSE": {
+    "action_type": "STOCK_SPLIT_REVERSE",
+    "context_guidance": "Use canonical split_ratio like '10-for-1' (forward) or '1-for-20' (reverse) and split_direction 'forward' or 'reverse'. Do not copy historical splits.",
+    "core_fields": [
+      "split_ratio",
+      "split_direction",
+      "effective_date"
+    ],
+    "date_order_pairs": [
+      [
+        "record_date",
+        "effective_date"
+      ]
+    ],
+    "engine_fields": [
+      "split_ratio",
+      "split_direction",
+      "ex_date",
+      "issuer_identity"
+    ],
+    "extra_sources": [],
+    "field_kinds": {
+      "direction": "enum",
+      "effective_date": "date",
+      "ex_date": "date",
+      "market_effective_date": "date",
+      "record_date": "date",
+      "split_direction": "enum",
+      "split_ratio": "ratio"
+    },
+    "label": "stock split or reverse stock split",
+    "link_action_pattern": "\\b(?:split|reverse|forward|for[- ]one|for[- ]1|effective|split[- ]adjusted|record\\s+date|ratio)\\b",
+    "link_anchor_pattern": "\\b(?:stock\\s+split|share\\s+split|reverse\\s+(?:stock\\s+|share\\s+)?split|forward\\s+split)\\b",
+    "lookahead_days": 10,
+    "lookback_days": 10,
+    "passage_anchor_pattern": "\\b(?:stock\\s+split|share\\s+split|reverse\\s+(?:stock\\s+|share\\s+)?split|split[- ]adjusted)\\b",
+    "passage_boosters": [
+      [
+        "\\b(?:\\d+|one|two|three|four|five|ten|twenty)\\s*(?:-|\\s+)(?:for|to)(?:-|\\s+)(?:\\d+|one|two|three|four|five|ten|twenty)\\b",
+        7
+      ],
+      [
+        "\\b(?:effective|begin\\s+trading|split[- ]adjusted|market\\s+open|ex-date)\\b",
+        5
+      ],
+      [
+        "\\b(?:record\\s+date|holders?\\s+of\\s+record|certificate\\s+of\\s+amendment)\\b",
+        3
+      ],
+      [
+        "\\b(?:reverse|forward)\\b",
+        3
+      ]
+    ],
+    "profile_key": "split",
+    "sec_forms": [
+      "8-K",
+      "8-K/A",
+      "6-K",
+      "6-K/A",
+      "10-Q",
+      "10-Q/A",
+      "10-K",
+      "10-K/A",
+      "DEF 14A",
+      "DEFA14A",
+      "PRE 14A"
+    ],
+    "sec_priority_items": [
+      "5.03",
+      "8.01",
+      "3.03",
+      "7.01",
+      "5.07"
+    ],
+    "site_search_queries": [
+      "stock split",
+      "reverse stock split"
+    ],
+    "web_recovery_hint": "issuer investor relations SEC EDGAR stock split ratio effective date"
+  }
+}

@@ -1,0 +1,1037 @@
+{
+  "status": "COMPLETED",
+  "test_kind": "BLIND_SINGLE_ANNOUNCEMENT_WARM_CACHE_RETEST",
+  "not_daily_test": true,
+  "run": "runs\\operational19-v4-r3",
+  "gt": {
+    "records": 19,
+    "required_complete": 8,
+    "required_incomplete": 11,
+    "derived_dates": {
+      "HYZN": "2025-03-14",
+      "SANW": "2025-08-03",
+      "AFIB": "2024-05-26"
+    },
+    "LASE_removed": true
+  },
+  "overall": {
+    "A": 4,
+    "B": 7,
+    "C": 8,
+    "D": 0,
+    "event_missing": 0,
+    "event_found_fields_incomplete": 8,
+    "value_and_status_passed": 10,
+    "complete_with_status_issues": 1,
+    "evaluated": 19,
+    "passed": 11,
+    "accuracy": 0.5789473684210527
+  },
+  "by_action": {
+    "DELISTING": {
+      "A": 4,
+      "B": 1,
+      "C": 4,
+      "D": 0,
+      "event_missing": 0,
+      "event_found_fields_incomplete": 4,
+      "value_and_status_passed": 4,
+      "complete_with_status_issues": 1,
+      "evaluated": 9,
+      "accuracy": 0.5555555555555556
+    },
+    "TRADING_SUSPENSION": {
+      "A": 0,
+      "B": 6,
+      "C": 4,
+      "D": 0,
+      "event_missing": 0,
+      "event_found_fields_incomplete": 4,
+      "value_and_status_passed": 6,
+      "complete_with_status_issues": 0,
+      "evaluated": 10,
+      "accuracy": 0.6
+    }
+  },
+  "model": {
+    "model_id": "deepseek-v4.1-flash",
+    "transport": "windows_curl",
+    "receipt_counts": {
+      "succeeded": 29,
+      "cache_hit": 1
+    },
+    "input_tokens": 20193,
+    "output_tokens": 3560
+  },
+  "timing": {
+    "seconds": 58.2
+  },
+  "runtime_pdf_dependency": {
+    "package": "pypdf",
+    "version": "7.4.2",
+    "run_local_only": true
+  },
+  "source_failures_resolved": "Existing SEC 12(k) discovery could fetch index and PDFs but runtime lacked pypdf. Installed only into the isolated snapshot; all 10 suspension events found in final run.",
+  "primary_date_precision": "day, same as original date-level baseline. Source timestamps retained separately, not promoted into primary requirements.",
+  "strict_runtime_state_caveat": "TCON is B on the agreed completeness metric, but missing-date status remains UNRESOLVED rather than GT NOT_DISCLOSED_AT_ANNOUNCEMENT.",
+  "intermediate_runs": {
+    "runs/operational19-v4": "INVALID_HARNESS: missing price table and cli.py; no successful model calls. Excluded.",
+    "runs/operational19-v4-r2": "PDF_RUNTIME_INCOMPLETE; successful model calls but no PDF dependency; not final configured-runtime result."
+  },
+  "scope": "No source code, model configuration, GT pointer or other CA data in shared workspace edited; only isolated snapshot and new reports.",
+  "details": [
+    {
+      "reference_id": "CA-delisting-02",
+      "ticker": "INDV",
+      "action_type": "DELISTING",
+      "group": "A",
+      "event_found": true,
+      "mismatches": {},
+      "status_issues": {},
+      "full_field_details": {
+        "delisting_effective_date": {
+          "gt_status": "PRESENT",
+          "gt_value": "2025-07-25",
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": "2025-07-25",
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        }
+      },
+      "seconds": 10.67
+    },
+    {
+      "reference_id": "CA-delisting-03",
+      "ticker": "TCON",
+      "action_type": "DELISTING",
+      "group": "B",
+      "event_found": true,
+      "mismatches": {},
+      "status_issues": {
+        "delisting_effective_date": {
+          "gt_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "gt_value": null,
+          "predicted_basis": null,
+          "predicted_status": "UNRESOLVED",
+          "predicted_value": null,
+          "status_ok": false,
+          "strict_explicit_ok": null,
+          "value_ok": null
+        }
+      },
+      "full_field_details": {
+        "delisting_effective_date": {
+          "gt_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "gt_value": null,
+          "predicted_basis": null,
+          "predicted_status": "UNRESOLVED",
+          "predicted_value": null,
+          "status_ok": false,
+          "strict_explicit_ok": null,
+          "value_ok": null
+        }
+      },
+      "seconds": 3.97
+    },
+    {
+      "reference_id": "CA-delisting-04",
+      "ticker": "SYRS",
+      "action_type": "DELISTING",
+      "group": "C",
+      "event_found": true,
+      "mismatches": {
+        "delisting_effective_date": {
+          "gt_value": "2025-03-20",
+          "prediction": "2025-01-06",
+          "gt_status": "PRESENT",
+          "predicted_status": "PRESENT"
+        }
+      },
+      "status_issues": {},
+      "full_field_details": {
+        "delisting_effective_date": {
+          "gt_status": "PRESENT",
+          "gt_value": "2025-03-20",
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": "2025-01-06",
+          "status_ok": true,
+          "strict_explicit_ok": false,
+          "value_ok": false
+        }
+      },
+      "seconds": 3.22
+    },
+    {
+      "reference_id": "CA-delisting-01",
+      "ticker": "SSRM",
+      "action_type": "DELISTING",
+      "group": "A",
+      "event_found": true,
+      "mismatches": {},
+      "status_issues": {},
+      "full_field_details": {
+        "delisting_effective_date": {
+          "gt_status": "PRESENT",
+          "gt_value": "2025-04-08",
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": "2025-04-08",
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        }
+      },
+      "seconds": 18.47
+    },
+    {
+      "reference_id": "CA-delisting-07",
+      "ticker": "UPLD",
+      "action_type": "DELISTING",
+      "group": "A",
+      "event_found": true,
+      "mismatches": {},
+      "status_issues": {},
+      "full_field_details": {
+        "delisting_effective_date": {
+          "gt_status": "PRESENT",
+          "gt_value": "2026-12-28",
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": "2026-12-28",
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        }
+      },
+      "seconds": 3.92
+    },
+    {
+      "reference_id": "CA-delisting-05",
+      "ticker": "HYZN",
+      "action_type": "DELISTING",
+      "group": "C",
+      "event_found": true,
+      "mismatches": {
+        "delisting_effective_date": {
+          "gt_value": "2025-03-14",
+          "prediction": null,
+          "gt_status": "DERIVED",
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+        }
+      },
+      "status_issues": {
+        "delisting_effective_date": {
+          "gt_status": "DERIVED",
+          "gt_value": "2025-03-14",
+          "predicted_basis": null,
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_value": null,
+          "status_ok": false,
+          "strict_explicit_ok": false,
+          "value_ok": false
+        }
+      },
+      "full_field_details": {
+        "delisting_effective_date": {
+          "gt_status": "DERIVED",
+          "gt_value": "2025-03-14",
+          "predicted_basis": null,
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_value": null,
+          "status_ok": false,
+          "strict_explicit_ok": false,
+          "value_ok": false
+        }
+      },
+      "seconds": 7.28
+    },
+    {
+      "reference_id": "CA-delisting-08",
+      "ticker": "GLBZ",
+      "action_type": "DELISTING",
+      "group": "A",
+      "event_found": true,
+      "mismatches": {},
+      "status_issues": {},
+      "full_field_details": {
+        "delisting_effective_date": {
+          "gt_status": "PRESENT",
+          "gt_value": "2026-01-01",
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": "2026-01-01",
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        }
+      },
+      "seconds": 4.12
+    },
+    {
+      "reference_id": "CA-delisting-10",
+      "ticker": "AFIB",
+      "action_type": "DELISTING",
+      "group": "C",
+      "event_found": true,
+      "mismatches": {
+        "delisting_effective_date": {
+          "gt_value": "2024-05-26",
+          "prediction": "2024-05-09",
+          "gt_status": "DERIVED",
+          "predicted_status": "PRESENT"
+        }
+      },
+      "status_issues": {},
+      "full_field_details": {
+        "delisting_effective_date": {
+          "gt_status": "DERIVED",
+          "gt_value": "2024-05-26",
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": "2024-05-09",
+          "status_ok": true,
+          "strict_explicit_ok": false,
+          "value_ok": false
+        }
+      },
+      "seconds": 2.34
+    },
+    {
+      "reference_id": "CA-delisting-09",
+      "ticker": "SANW",
+      "action_type": "DELISTING",
+      "group": "C",
+      "event_found": true,
+      "mismatches": {
+        "delisting_effective_date": {
+          "gt_value": "2025-08-03",
+          "prediction": null,
+          "gt_status": "DERIVED",
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+        }
+      },
+      "status_issues": {
+        "delisting_effective_date": {
+          "gt_status": "DERIVED",
+          "gt_value": "2025-08-03",
+          "predicted_basis": null,
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_value": null,
+          "status_ok": false,
+          "strict_explicit_ok": false,
+          "value_ok": false
+        }
+      },
+      "full_field_details": {
+        "delisting_effective_date": {
+          "gt_status": "DERIVED",
+          "gt_value": "2025-08-03",
+          "predicted_basis": null,
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_value": null,
+          "status_ok": false,
+          "strict_explicit_ok": false,
+          "value_ok": false
+        }
+      },
+      "seconds": 5.44
+    },
+    {
+      "reference_id": "CA-suspension-01",
+      "ticker": "MGN",
+      "action_type": "TRADING_SUSPENSION",
+      "group": "B",
+      "event_found": true,
+      "mismatches": {},
+      "status_issues": {},
+      "full_field_details": {
+        "affected_market": {
+          "gt_status": "PRESENT",
+          "gt_value": "US securities markets",
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": "US securities markets",
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        },
+        "halt_start_at": {
+          "gt_status": "PRESENT",
+          "gt_value": "2026-12-14",
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": "2026-12-14",
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        },
+        "issuer_identity": {
+          "gt_status": "PRESENT",
+          "gt_value": {
+            "cik": "0001995075",
+            "name": "Megan Holdings Limited",
+            "ticker": "MGN"
+          },
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": {
+            "cik": "0001995075",
+            "name": "Megan Holdings Ltd.",
+            "ticker": "MGN"
+          },
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        },
+        "trading_resumption_at": {
+          "gt_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "gt_value": null,
+          "predicted_basis": null,
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_value": null,
+          "status_ok": true,
+          "strict_explicit_ok": null,
+          "value_ok": null
+        }
+      },
+      "seconds": 5.61
+    },
+    {
+      "reference_id": "CA-suspension-02",
+      "ticker": "TJGC",
+      "action_type": "TRADING_SUSPENSION",
+      "group": "C",
+      "event_found": true,
+      "mismatches": {
+        "affected_market": {
+          "gt_value": "US securities markets",
+          "prediction": "securities of TJGC Group Limited",
+          "gt_status": "PRESENT",
+          "predicted_status": "PRESENT"
+        }
+      },
+      "status_issues": {},
+      "full_field_details": {
+        "affected_market": {
+          "gt_status": "PRESENT",
+          "gt_value": "US securities markets",
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": "securities of TJGC Group Limited",
+          "status_ok": true,
+          "strict_explicit_ok": false,
+          "value_ok": false
+        },
+        "halt_start_at": {
+          "gt_status": "PRESENT",
+          "gt_value": "2026-10-15",
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": "2026-10-15",
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        },
+        "issuer_identity": {
+          "gt_status": "PRESENT",
+          "gt_value": {
+            "cik": "0001969928",
+            "name": "TJGC Group Limited",
+            "ticker": "TJGC"
+          },
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": {
+            "cik": "0001969928",
+            "name": "TJGC GROUP Ltd",
+            "ticker": "TJGC"
+          },
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        },
+        "trading_resumption_at": {
+          "gt_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "gt_value": null,
+          "predicted_basis": null,
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_value": null,
+          "status_ok": true,
+          "strict_explicit_ok": null,
+          "value_ok": null
+        }
+      },
+      "seconds": 5.61
+    },
+    {
+      "reference_id": "CA-suspension-03",
+      "ticker": "HCHL",
+      "action_type": "TRADING_SUSPENSION",
+      "group": "C",
+      "event_found": true,
+      "mismatches": {
+        "affected_market": {
+          "gt_value": "US securities markets",
+          "prediction": "securities of Happy City \nHoldings Limited (“HCHL”)",
+          "gt_status": "PRESENT",
+          "predicted_status": "PRESENT"
+        }
+      },
+      "status_issues": {},
+      "full_field_details": {
+        "affected_market": {
+          "gt_status": "PRESENT",
+          "gt_value": "US securities markets",
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": "securities of Happy City \nHoldings Limited (“HCHL”)",
+          "status_ok": true,
+          "strict_explicit_ok": false,
+          "value_ok": false
+        },
+        "halt_start_at": {
+          "gt_status": "PRESENT",
+          "gt_value": "2026-06-12",
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": "2026-06-12",
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        },
+        "issuer_identity": {
+          "gt_status": "PRESENT",
+          "gt_value": {
+            "cik": "0002046656",
+            "name": "Happy City Holdings Limited",
+            "ticker": "HCHL"
+          },
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": {
+            "cik": "0002046656",
+            "name": "Happy City Holdings Ltd",
+            "ticker": "HCHL"
+          },
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        },
+        "trading_resumption_at": {
+          "gt_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "gt_value": null,
+          "predicted_basis": null,
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_value": null,
+          "status_ok": true,
+          "strict_explicit_ok": null,
+          "value_ok": null
+        }
+      },
+      "seconds": 5.84
+    },
+    {
+      "reference_id": "CA-suspension-04",
+      "ticker": "TCGL",
+      "action_type": "TRADING_SUSPENSION",
+      "group": "B",
+      "event_found": true,
+      "mismatches": {},
+      "status_issues": {},
+      "full_field_details": {
+        "affected_market": {
+          "gt_status": "PRESENT",
+          "gt_value": "US securities markets",
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": "US securities markets",
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        },
+        "halt_start_at": {
+          "gt_status": "PRESENT",
+          "gt_value": "2026-02-02",
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": "2026-02-02",
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        },
+        "issuer_identity": {
+          "gt_status": "PRESENT",
+          "gt_value": {
+            "cik": "0002047190",
+            "name": "TechCreate Group Ltd.",
+            "ticker": "TCGL"
+          },
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": {
+            "ticker": "TCGL"
+          },
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        },
+        "trading_resumption_at": {
+          "gt_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "gt_value": null,
+          "predicted_basis": null,
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_value": null,
+          "status_ok": true,
+          "strict_explicit_ok": null,
+          "value_ok": null
+        }
+      },
+      "seconds": 5.0
+    },
+    {
+      "reference_id": "CA-suspension-05",
+      "ticker": "JMG",
+      "action_type": "TRADING_SUSPENSION",
+      "group": "C",
+      "event_found": true,
+      "mismatches": {
+        "affected_market": {
+          "gt_value": "US securities markets",
+          "prediction": "securities of JM Group Limited",
+          "gt_status": "PRESENT",
+          "predicted_status": "PRESENT"
+        }
+      },
+      "status_issues": {},
+      "full_field_details": {
+        "affected_market": {
+          "gt_status": "PRESENT",
+          "gt_value": "US securities markets",
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": "securities of JM Group Limited",
+          "status_ok": true,
+          "strict_explicit_ok": false,
+          "value_ok": false
+        },
+        "halt_start_at": {
+          "gt_status": "PRESENT",
+          "gt_value": "2026-01-15",
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": "2026-01-15",
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        },
+        "issuer_identity": {
+          "gt_status": "PRESENT",
+          "gt_value": {
+            "cik": "0002049717",
+            "name": "JM Group Limited",
+            "ticker": "JMG"
+          },
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": {
+            "ticker": "JMG"
+          },
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        },
+        "trading_resumption_at": {
+          "gt_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "gt_value": null,
+          "predicted_basis": null,
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_value": null,
+          "status_ok": true,
+          "strict_explicit_ok": null,
+          "value_ok": null
+        }
+      },
+      "seconds": 5.22
+    },
+    {
+      "reference_id": "CA-suspension-06",
+      "ticker": "MAGH",
+      "action_type": "TRADING_SUSPENSION",
+      "group": "B",
+      "event_found": true,
+      "mismatches": {},
+      "status_issues": {},
+      "full_field_details": {
+        "affected_market": {
+          "gt_status": "PRESENT",
+          "gt_value": "US securities markets",
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": "US securities markets",
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        },
+        "halt_start_at": {
+          "gt_status": "PRESENT",
+          "gt_value": "2025-12-05",
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": "2025-12-05",
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        },
+        "issuer_identity": {
+          "gt_status": "PRESENT",
+          "gt_value": {
+            "cik": "0002046117",
+            "name": "Magnitude International Ltd",
+            "ticker": "MAGH"
+          },
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": {
+            "cik": "0002046117",
+            "name": "Magnitude International Ltd",
+            "ticker": "MAGH"
+          },
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        },
+        "trading_resumption_at": {
+          "gt_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "gt_value": null,
+          "predicted_basis": null,
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_value": null,
+          "status_ok": true,
+          "strict_explicit_ok": null,
+          "value_ok": null
+        }
+      },
+      "seconds": 5.31
+    },
+    {
+      "reference_id": "CA-suspension-07",
+      "ticker": "MAMK",
+      "action_type": "TRADING_SUSPENSION",
+      "group": "B",
+      "event_found": true,
+      "mismatches": {},
+      "status_issues": {},
+      "full_field_details": {
+        "affected_market": {
+          "gt_status": "PRESENT",
+          "gt_value": "US securities markets",
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": "US securities markets",
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        },
+        "halt_start_at": {
+          "gt_status": "PRESENT",
+          "gt_value": "2025-11-17",
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": "2025-11-17",
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        },
+        "issuer_identity": {
+          "gt_status": "PRESENT",
+          "gt_value": {
+            "cik": "0002008007",
+            "name": "MaxsMaking Inc.",
+            "ticker": "MAMK"
+          },
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": {
+            "ticker": "MAMK"
+          },
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        },
+        "trading_resumption_at": {
+          "gt_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "gt_value": null,
+          "predicted_basis": null,
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_value": null,
+          "status_ok": true,
+          "strict_explicit_ok": null,
+          "value_ok": null
+        }
+      },
+      "seconds": 5.56
+    },
+    {
+      "reference_id": "CA-suspension-08",
+      "ticker": "MCTA",
+      "action_type": "TRADING_SUSPENSION",
+      "group": "B",
+      "event_found": true,
+      "mismatches": {},
+      "status_issues": {},
+      "full_field_details": {
+        "affected_market": {
+          "gt_status": "PRESENT",
+          "gt_value": "US securities markets",
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": "US securities markets",
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        },
+        "halt_start_at": {
+          "gt_status": "PRESENT",
+          "gt_value": "2025-11-12",
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": "2025-11-12",
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        },
+        "issuer_identity": {
+          "gt_status": "PRESENT",
+          "gt_value": {
+            "cik": "0002035992",
+            "name": "Charming Medical Limited",
+            "ticker": "MCTA"
+          },
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": {
+            "cik": "0002035992",
+            "name": "Charming Medical Ltd",
+            "ticker": "MCTA"
+          },
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        },
+        "trading_resumption_at": {
+          "gt_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "gt_value": null,
+          "predicted_basis": null,
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_value": null,
+          "status_ok": true,
+          "strict_explicit_ok": null,
+          "value_ok": null
+        }
+      },
+      "seconds": 5.34
+    },
+    {
+      "reference_id": "CA-suspension-09",
+      "ticker": "LAWR",
+      "action_type": "TRADING_SUSPENSION",
+      "group": "B",
+      "event_found": true,
+      "mismatches": {},
+      "status_issues": {},
+      "full_field_details": {
+        "affected_market": {
+          "gt_status": "PRESENT",
+          "gt_value": "US securities markets",
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": "US securities markets",
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        },
+        "halt_start_at": {
+          "gt_status": "PRESENT",
+          "gt_value": "2025-10-23",
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": "2025-10-23",
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        },
+        "issuer_identity": {
+          "gt_status": "PRESENT",
+          "gt_value": {
+            "cik": "0002007599",
+            "name": "Robot Consulting Co., Ltd.",
+            "ticker": "LAWR"
+          },
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": {
+            "cik": "0002007599",
+            "name": "Robot Consulting Co., Ltd.",
+            "ticker": "LAWR"
+          },
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        },
+        "trading_resumption_at": {
+          "gt_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "gt_value": null,
+          "predicted_basis": null,
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_value": null,
+          "status_ok": true,
+          "strict_explicit_ok": null,
+          "value_ok": null
+        }
+      },
+      "seconds": 5.88
+    },
+    {
+      "reference_id": "CA-suspension-10",
+      "ticker": "PC",
+      "action_type": "TRADING_SUSPENSION",
+      "group": "C",
+      "event_found": true,
+      "mismatches": {
+        "affected_market": {
+          "gt_value": "US securities markets",
+          "prediction": "securities of Premium Catering \n(Holdings) Limited (“PC”)",
+          "gt_status": "PRESENT",
+          "predicted_status": "PRESENT"
+        }
+      },
+      "status_issues": {},
+      "full_field_details": {
+        "affected_market": {
+          "gt_status": "PRESENT",
+          "gt_value": "US securities markets",
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": "securities of Premium Catering \n(Holdings) Limited (“PC”)",
+          "status_ok": true,
+          "strict_explicit_ok": false,
+          "value_ok": false
+        },
+        "halt_start_at": {
+          "gt_status": "PRESENT",
+          "gt_value": "2025-10-17",
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": "2025-10-17",
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        },
+        "issuer_identity": {
+          "gt_status": "PRESENT",
+          "gt_value": {
+            "cik": "0001998056",
+            "name": "Premium Catering (Holdings) Limited",
+            "ticker": "PC"
+          },
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": {
+            "cik": "0001998056",
+            "name": "Premium Catering (Holdings) Ltd",
+            "ticker": "PC"
+          },
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        },
+        "trading_resumption_at": {
+          "gt_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "gt_value": null,
+          "predicted_basis": null,
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_value": null,
+          "status_ok": true,
+          "strict_explicit_ok": null,
+          "value_ok": null
+        }
+      },
+      "seconds": 6.33
+    }
+  ],
+  "source_time_diagnostic": [
+    {
+      "ticker": "MGN",
+      "source_timestamp": "2026-12-14T20:00:00-05:00",
+      "predicted_value": "2026-12-14",
+      "primary_day_matches": true,
+      "intraday_precision_reported": false
+    },
+    {
+      "ticker": "TJGC",
+      "source_timestamp": "2026-10-15T04:00:00-04:00",
+      "predicted_value": "2026-10-15",
+      "primary_day_matches": true,
+      "intraday_precision_reported": false
+    },
+    {
+      "ticker": "HCHL",
+      "source_timestamp": "2026-06-12T04:00:00-04:00",
+      "predicted_value": "2026-06-12",
+      "primary_day_matches": true,
+      "intraday_precision_reported": false
+    },
+    {
+      "ticker": "TCGL",
+      "source_timestamp": "2026-02-02T04:00:00-05:00",
+      "predicted_value": "2026-02-02",
+      "primary_day_matches": true,
+      "intraday_precision_reported": false
+    },
+    {
+      "ticker": "JMG",
+      "source_timestamp": "2026-01-15T04:00:00-05:00",
+      "predicted_value": "2026-01-15",
+      "primary_day_matches": true,
+      "intraday_precision_reported": false
+    },
+    {
+      "ticker": "MAGH",
+      "source_timestamp": "2025-12-05T04:00:00-05:00",
+      "predicted_value": "2025-12-05",
+      "primary_day_matches": true,
+      "intraday_precision_reported": false
+    },
+    {
+      "ticker": "MAMK",
+      "source_timestamp": "2025-11-17T04:00:00-05:00",
+      "predicted_value": "2025-11-17",
+      "primary_day_matches": true,
+      "intraday_precision_reported": false
+    },
+    {
+      "ticker": "MCTA",
+      "source_timestamp": "2025-11-12T04:00:00-05:00",
+      "predicted_value": "2025-11-12",
+      "primary_day_matches": true,
+      "intraday_precision_reported": false
+    },
+    {
+      "ticker": "LAWR",
+      "source_timestamp": "2025-10-23T04:00:00-04:00",
+      "predicted_value": "2025-10-23",
+      "primary_day_matches": true,
+      "intraday_precision_reported": false
+    },
+    {
+      "ticker": "PC",
+      "source_timestamp": "2025-10-17T04:00:00-04:00",
+      "predicted_value": "2025-10-17",
+      "primary_day_matches": true,
+      "intraday_precision_reported": false
+    }
+  ]
+}

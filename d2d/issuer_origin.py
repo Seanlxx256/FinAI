@@ -23,7 +23,7 @@ EXCHANGES = {
 _LABELS = {'company website','corporate website','issuer website','investor relations website'}
 _HOST = re.compile(r'(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}')
 _DECLARED_SITE = re.compile(
-    r'\b(?:our|the company[’\']s|the registrant[’\']s)\s+(?P<label>investor relations website|'
+    r'\b(?:(?:our|the company[’\']s|the registrant[’\']s)\s+|we\s+maintain\s+an?\s+)(?P<label>investor relations website|'
     r'corporate website|website|internet website)\s+(?:is(?: located)? at|is|at)\s+'
     r'(?P<url>(?:https://|www\.)[^\s<>")]{3,300})',re.I)
 
@@ -147,7 +147,8 @@ def pinned_origins(cache, row, url, sha, end=None):
         return {}
     data, reference = identity
     raw, meta, _ = pinned_pair(cache,url,sha)
-    if meta['http_status']!=200 or len(raw)>3_000_000:
+    max_bytes=8_000_000 if filing and url==filing['url'] else 3_000_000
+    if meta['http_status']!=200 or len(raw)>max_bytes:
         return {}
     parsed = parse_document(raw,url=url,content_type=meta.get('content_type',''),
                             content_encoding=meta.get('content_encoding',''),http_status=200)
@@ -163,8 +164,11 @@ def pinned_origins(cache, row, url, sha, end=None):
                 matches.setdefault(host,dict(home=target,source_label=m['label'].lower(),
                     profile_url=url,profile_sha256=sha,security_identity=reference,
                     quote=m.group(),span=list(m.span())))
-        # A single issuer domain may be used. Multiple distinct domains in
-        # the filing require review before admitting any of them.
+        # A unique explicitly designated IR site outranks a corporate subsite
+        # (for example sustainability). Conflicting IR domains still require review.
+        investor={h:p for h,p in matches.items() if p['source_label']=='investor relations website'}
+        if investor:
+            return investor if len(investor)==1 else {}
         return matches if len(matches)==1 else {}
     body, _, _ = inflate(raw,meta.get('content_encoding',''),max_bytes=3_000_000)
     parser = ProfileLinks()

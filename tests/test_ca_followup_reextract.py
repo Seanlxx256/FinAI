@@ -31,6 +31,14 @@ class FollowupReextractTests(unittest.TestCase):
             out2, ch2 = apply_special_cash_exdate(out, EV[tk]["text"])
             self.assertEqual(ch2, [])
 
+    def test_special_cash_trade_ex_dividend_on(self):
+        text = ("FIZZ will trade ex-dividend on June 24, 2024, and the payment date for this dividend "
+                "will be on or before July 24, 2024.")
+        self.assertEqual(extract_ex_dividend_date(text)[0], "2024-06-24")
+        out, ch = apply_special_cash_exdate(pred("SPECIAL_CASH_DIVIDEND", amount_per_share="3.25", ex_date=None), text)
+        self.assertEqual(out["fields"]["ex_date"], "2024-06-24")
+        self.assertIn("ex_date", ch)
+
     def test_lark_co_declared_cash_payable_date(self):
         d, q = extract_co_declared_cash_payable_date(EV["LARK"]["text"])
         self.assertEqual(d, "2026-11-27")

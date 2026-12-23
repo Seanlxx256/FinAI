@@ -32,10 +32,79 @@ SNAPSHOT_DIV_ROWS = SNAPSHOT_DIR / "dividend-webapp-rows.json"
 SNAPSHOT_DIV_SUMMARY = SNAPSHOT_DIR / "dividend-summary.json"
 CA11_SNAPSHOT_DIR = ROOT / "reports/ca-11-blind-snapshot"
 CA11_DEFAULT_GT = ROOT / "data/ca-engine-groundtruth-v2.2-sameday.json"
+DAILY_SHADOW_REPORT = ROOT / "reports/ca-daily-shadow-20261224/result.json"
 RUN = Path(os.environ.get("CA_RUN_DIR") or (
     "/tmp/full40_auto" if Path("/tmp/full40_auto/results.json").exists() else
     "/tmp/full40final" if Path("/tmp/full40final/results.json").exists() else
     str(SNAPSHOT_DIR)))
+def build_daily_validation(path: Path) -> dict | None:
+    """Compact live daily-shadow evaluation for the Part 2 panel."""
+    if not path.exists():
+        return None
+    data = json.loads(path.read_text(encoding="utf-8"))
+    rows = []
+    for r in data.get("rows", []):
+        disclosures = r.get("disclosures") or []
+        updates = r.get("updates") or []
+        rows.append({
+            "ticker": r.get("ticker"),
+            "start": r.get("start"),
+            "end": r.get("end"),
+            "checks": r.get("checks", 0),
+            "initial_complete": bool(r.get("initial_complete")),
+            "final_required_complete": bool(r.get("final_required_complete")),
+            "association_confirmed": bool(r.get("association_confirmed")),
+            "event_success": bool(r.get("event_success")),
+            "followup_detected": int(r.get("followup_detected") or 0),
+            "followup_expected": len(disclosures),
+            "fields_expected": len(updates),
+            "fields_observed": sum(1 for u in updates if u.get("observed_at") is not None),
+            "fields_applied": sum(1 for u in updates if u.get("applied_at") is not None),
+            "coverage": r.get("coverage") or {},
+            "downstream_ready": bool(r.get("downstream_ready")),
+            "run_missing": bool(r.get("run_missing")),
+        })
+    try:
+        report_path = str(Path(path).resolve().relative_to(ROOT.resolve()))
+    except ValueError:
+        report_path = str(path)
+    result = {
+        "kind": data.get("kind"),
+        "report_path": report_path.replace("\\", "/"),
+        "gt_status": data.get("gt_status"),
+        "gt_path": data.get("gt_path"),
+        "candidate": "candidate" in str(data.get("gt_status") or "").lower(),
+        "score_window": data.get("score_window"),
+        "source_reviewed_events": data.get("source_reviewed_events"),
+        "source_reviewed_not_run": data.get("source_reviewed_not_run") or [],
+        "events": data.get("events"),
+        "daily_checks": data.get("daily_checks"),
+        "initial_complete": data.get("initial_complete"),
+        "final_complete": data.get("completed"),
+        "completion_rate": data.get("completion_rate"),
+        "event_success": data.get("event_success"),
+        "event_success_rate": data.get("event_success_rate"),
+        "association_confirmed": data.get("association_confirmed"),
+        "eligible_for_completion": data.get("eligible_for_completion"),
+        "eligible_completed": data.get("eligible_completed"),
+        "eligible_completion_rate": data.get("eligible_completion_rate"),
+        "followup_expected": data.get("followup_documents_expected"),
+        "followup_detected": data.get("followup_documents_found"),
+        "fields_expected": data.get("fields_expected"),
+        "fields_observed": data.get("fields_observed"),
+        "fields_applied": data.get("fields_applied"),
+        "source_coverage": data.get("source_coverage") or {},
+        "model_health": data.get("model_health") or {},
+        "wrong_overwrites": data.get("wrong_overwrites") or [],
+        "future_evidence_violations": data.get("future_evidence_violations") or [],
+        "duplicate_target_events": data.get("duplicate_target_events"),
+        "historical_snapshots_preserved": data.get("historical_snapshots_preserved"),
+        "downstream_ready": data.get("downstream_ready"),
+        "freeze_id": data.get("freeze_id"),
+        "rows": sorted(rows, key=lambda x: (str(x.get("start")), str(x.get("ticker")))),
+    }
+    return result
+
 CA11_RUN = Path(os.environ.get("CA_BLIND_RUN_DIR") or (
     str(CA11_SNAPSHOT_DIR)
     if (CA11_SNAPSHOT_DIR / "predictions.jsonl").exists()
@@ -1604,6 +1673,9 @@ def main() -> None:
     workflow_report = ROOT / "reports/ca-workflow-v3/latest.json"
     if workflow_report.exists():
         summary["workflow_validation"] = json.loads(workflow_report.read_text(encoding="utf-8"))
+    daily_validation = build_daily_validation(DAILY_SHADOW_REPORT)
+    if daily_validation:
+        summary["daily_validation"] = daily_validation
     gt74_report = ROOT / "reports/ca-gt74/review-02.json"
     gt74_pointer = ROOT / "data/ca-gt-maintenance-current.json"
     if gt74_pointer.exists():
@@ -1644,6 +1716,7 @@ def main() -> None:
         "dividend_core_fields": ["announcement_date", "amount_per_share", "record_date", "payment_date", "ex_date", "currency"],
         "generated_from": f"{ca11_source} + {div_source} + reports/non-dividend-pit-results.jsonl + reports/canada-runner-results.jsonl + reports/canada-expanded-runner-results.jsonl + data/markets/english-pilot-gt.json + reports/english-pilot-runner-results.jsonl + reports/us-dividend-holdout-20-auto-results.json + reports/us-dividend-holdout-20-results.json",
         "workflow_validation_source": "reports/ca-workflow-v3/latest.json" if workflow_report.exists() else None,
+        "daily_validation_source": str(DAILY_SHADOW_REPORT.relative_to(ROOT)).replace("\\", "/") if DAILY_SHADOW_REPORT.exists() else None,
         "rows": rows,
         "summary": summary,
         "types": sorted({r["ca_type"] for r in rows}),

@@ -1,9 +1,10 @@
 {
  "schema_version": "ca11-blind-snapshot-v1",
- "source_run_dir": "D:\\Administrator\\desktop\\新建文件夹\\ChatGPT\\corporate action\\outputs\\full229-20261223-v6\\run",
- "groundtruth": "reports/ca-full229-retest-20261223/groundtruth.json",
- "reference_count": 229,
+ "published_at": "2026-12-23T08:18:23Z",
+ "source_run_dir": "runs/ca-final-combined-20261223",
+ "groundtruth": "reports/ca-final-target-retest-20261223/groundtruth-229-candidate.json",
  "task_count": 229,
+ "reference_count": 229,
  "reference_task_ids": {
   "CA-stock_split_reverse-02": "001_YOSH_2025-07-18",
   "CA-stock_split_reverse-01": "000_FTLF_2025-02-05",
@@ -246,65 +247,55 @@
   "transport": "windows_curl"
  },
  "usage": {
-  "calls": 822,
-  "input_tokens": 687073,
-  "output_tokens": 98561
+  "calls": 832,
+  "cached_calls": 0,
+  "input_tokens": 693596,
+  "output_tokens": 99698
  },
  "overall": {
   "events": 229,
-  "event_found": 208,
-  "value_hits": 625,
-  "value_total": 723,
-  "strict_explicit_value_hits": 503,
-  "derived_field_count": 126,
-  "direct_evidence_events": 125,
-  "status_hits": 854,
+  "event_found": 217,
+  "value_hits": 696,
+  "value_total": 746,
+  "strict_explicit_value_hits": 559,
+  "derived_field_count": 139,
+  "direct_evidence_events": 118,
+  "status_hits": 908,
   "status_total": 976,
-  "fabricated_fields": 9,
-  "event_recall": 0.9082969432314411,
-  "value_accuracy": 0.8644536652835408,
-  "strict_explicit_value_accuracy": 0.6957123098201936,
-  "status_accuracy": 0.875,
+  "fabricated_fields": 11,
+  "event_recall": 0.9475982532751092,
+  "value_accuracy": 0.9329758713136729,
+  "strict_explicit_value_accuracy": 0.7493297587131368,
+  "status_accuracy": 0.930327868852459,
   "completeness": {
-   "A": 96,
-   "B": 80,
-   "C": 53,
+   "A": 119,
+   "B": 88,
+   "C": 22,
    "D": 0,
    "evaluated": 229,
-   "passed": 176,
-   "accuracy": 0.7685589519650655,
-   "value_and_status_passed": 165,
-   "complete_with_status_issues": 11,
-   "event_missing": 21,
-   "event_found_fields_incomplete": 32,
+   "passed": 207,
+   "accuracy": 0.9039301310043668,
+   "value_and_status_passed": 192,
+   "complete_with_status_issues": 15,
+   "event_missing": 12,
+   "event_found_fields_incomplete": 10,
    "metric_version": "required-completeness-v1"
   }
  },
  "dual_metrics": {
   "contract": {
    "description": "Allows US T+1 ex_date derivation and amount-adjacent symbol currency derivation",
-   "value_hits": 625,
-   "value_total": 723,
-   "value_accuracy": 0.8644536652835408
+   "value_hits": 696,
+   "value_total": 746,
+   "value_accuracy": 0.9329758713136729
   },
   "strict_explicit": {
    "description": "Counts only explicit/direct evidence (excludes symbol_derived, context_derived, t_plus_1_derived)",
-   "value_hits": 503,
-   "value_total": 723,
-   "value_accuracy": 0.6957123098201936,
-   "derived_field_count": 126,
-   "direct_evidence_events": 125
+   "value_hits": 559,
+   "value_total": 746,
+   "value_accuracy": 0.7493297587131368,
+   "derived_field_count": 139,
+   "direct_evidence_events": 118
   }
- },
- "run_mode": "LIVE_FRESH_CACHE_ALIGNED_RESEARCH",
- "internal_research_errors": 0,
- "model_receipt_states": {
-  "succeeded": 822,
-  "suppressed": 59,
-  "cache_hit": 18
- },
- "model_error_kinds": {
-  "none": 840,
-  "shared_budget_exhausted": 59
  }
 }

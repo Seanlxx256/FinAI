@@ -21,6 +21,7 @@ Rules never use GT; they are conservative and only act on explicit phrases.
 from __future__ import annotations
 
 import re
+from decimal import Decimal, InvalidOperation
 
 from .ca_rights_reextract import NUM_WORDS, clean_text
 
@@ -47,6 +48,101 @@ def _snip(t: str, m, pad: int = 90) -> str:
     return t[max(0, m.start() - pad):m.end() + pad][:260]
 
 
+_MARKET_DATE_RX = re.compile(
+    r"\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|"
+    r"Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|"
+    r"Dec(?:ember)?)\.?\s+(\d{1,2}),?\s+(\d{4})", re.I,
+)
+
+
+def _iso_market_date(text: str):
+    """Parse a month-name date, including abbreviated months used in alerts."""
+    m = _MARKET_DATE_RX.search(str(text or ""))
+    if not m:
+        return None
+    token = m.group(1).rstrip(".").lower()
+    month = next((name for name in MONTHS if name.startswith(token[:3])), None)
+    if not month:
+        return None
+    return f"{int(m.group(3)):04d}-{MONTHS[month]:02d}-{int(m.group(2)):02d}"
+
+
+def _ex_distribution_market_start(t: str):
+    """Return the explicit start of a two-market/ex-distribution trading period.
+
+    The spin-off contract uses the beginning of the ex-distribution market as
+    the stock ex-date.  Distribution dates, record dates and the child's
+    regular-way start are deliberately not interchangeable.  Only use this when
+    the document actually describes the ex-distribution market/two markets.
+    """
+    for marker in re.finditer(r"ex[-\s]*distribution\s+market|two\s+markets", t, re.I):
+        context = t[max(0, marker.start() - 520):min(len(t), marker.start() + 80)]
+        starts = list(re.finditer(
+            r"(?:beginning|starting|commencing)\s+(?:on\s+)?(?:or\s+about\s+)?("
+            r"(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|"
+            r"Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|"
+            r"Dec(?:ember)?)\.?\s+\d{1,2},\s+\d{4})"
+            r"|\bfrom\s+(?:on\s+)?(?:or\s+about\s+)?("
+            r"(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|"
+            r"Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|"
+            r"Dec(?:ember)?)\.?\s+\d{1,2},\s+\d{4})",
+            context, re.I,
+        ))
+        if not starts:
+            continue
+        match = starts[-1]
+        iso = _iso_market_date(match.group(1) or match.group(2))
+        if iso:
+            return iso, _snip(t, marker)
+    return None, ""
+
+
+def _explicit_child_issuance(t: str):
+    """Extract an explicit share count of the distributed child common stock."""
+    patterns = (
+        r"(?:will\s+distribute|expects\s+to\s+distribute|distribution\s+of|"
+        r"distributing)\s+(?:approximately\s+|about\s+|up\s+to\s+)?"
+        r"(\d{1,3}(?:,\d{3})+|\d+)\s+shares?\s+of\s+(?:its|our|the\s+company[’']s)?\s*"
+        r"common\s+(?:stock|shares?)",
+        r"(\d{1,3}(?:,\d{3})+|\d+)\s+shares?\s+of\s+(?:its|our|the\s+company[’']s)?\s*"
+        r"common\s+(?:stock|shares?)\s+(?:will\s+be\s+)?distributed",
+    )
+    for pattern in patterns:
+        m = re.search(pattern, t, re.I | re.S)
+        if not m:
+            continue
+        # A percentage of outstanding shares is an ownership ratio, never a
+        # share-count issuance.
+        tail = t[m.start():m.start() + 220]
+        if "%" in tail and not re.search(r"\bshares?\b", m.group(0), re.I):
+            continue
+        return m.group(1), _snip(t, m)
+    return None, ""
+
+
+def _number(value):
+    if value in (None, ""):
+        return None
+    raw = str(value).strip().replace("$", "").replace(",", "")
+    if not re.fullmatch(r"-?\d+(?:\.\d+)?", raw):
+        return None
+    try:
+        return Decimal(raw)
+    except InvalidOperation:
+        return None
+
+
+def _regular_dividend_amount(quote: str, text: str):
+    for source in (quote, text):
+        m = re.search(
+            r"(?:regular|quarterly)\s+(?:cash\s+)?dividend\s+of\s+"
+            r"(?:US\$|USD\s?|\$)?\s*([\d,]+(?:\.\d+)?)\s+per\s+share",
+            source or "", re.I)
+        if m:
+            return _number(m.group(1))
+    return None
+
+
 def _set(fields, statuses, basis, quotes, key, value, st="PRESENT", bs="explicit", quote=""):
     fields[key] = value
     statuses[key] = st
@@ -67,6 +163,8 @@ def extract_special_cash(t: str):
         m = re.search(r"special\s+cash\s+dividend\s+of\s+(?:US\$|USD\s?|\$)\s*([\d,]+(?:\.\d+)?)\s+per\s+share", t, re.I)
     if not m:
         m = re.search(r"declared\s+.*?special\s+(?:cash\s+)?dividend[^.]{0,120}?(?:US\$|USD\s?|\$)\s*([\d,]+(?:\.\d+)?)\s+per\s+share", t, re.I)
+    if not m:
+        m = re.search(r"(?:US\$|USD\s?|\$)\s*([\d,]+(?:\.\d+)?)\s+per\s+share\s+special\s+(?:cash\s+)?dividend", t, re.I)
     if m:
         fields["amount_per_share"] = m.group(1).replace(",", "")
         basis["amount_per_share"] = "explicit"
@@ -122,6 +220,14 @@ def extract_stock_dividend(t: str):
 
 def extract_spinoff(t: str):
     fields, statuses, basis, quotes = {}, {}, {}, {}
+    # The exchange-set ex-distribution market is the stock ex-date.  This must
+    # precede the child's regular-way trading date; the two dates differ in
+    # FLEX/FDX/HON/GEV-style spin-offs.
+    ex_dist, ex_dist_quote = _ex_distribution_market_start(t)
+    if ex_dist:
+        fields["ex_date"] = ex_dist
+        basis["ex_date"] = "ex_distribution_market_start"
+        quotes["ex_date"] = ex_dist_quote
     # two shares of Child for every one share of Parent / one share of Child for every six Parent shares
     m = re.search(
         r"\b(one|two|three|four|five|six|seven|eight|nine|ten|\d+)\s+shares?\s+of\s+"
@@ -136,6 +242,34 @@ def extract_spinoff(t: str):
             fields["stock_rate"] = {"child": child, "parent": parent}
             basis["stock_rate"] = "explicit"
             quotes["stock_rate"] = _snip(t, m)
+    # Legal disclosures commonly spell numbers twice ("one (1)") or refer
+    # to the parent as "the Company's" instead of repeating its name.
+    if "stock_rate" not in fields:
+        m = re.search(
+            r"\b(one|two|three|four|five|six|seven|eight|nine|ten|\d+)"
+            r"(?:\s*\(\d+\))?\s+shares?\s+of\s+"
+            r"[A-Z][A-Za-z0-9.&'’-]*(?:\s+[A-Z][A-Za-z0-9.&'’-]*){0,3}?"
+            r"\s+common\s+(?:stock|shares?)\s+for\s+(?:every|each)\s+"
+            r"(one|two|three|four|five|six|seven|eight|nine|ten|\d+)"
+            r"(?:\s*\(\d+\))?\s+shares?\s+of\s+"
+            r"(?:the\s+Company[’']s|[A-Z][A-Za-z0-9.&'’-]*(?:\s+[A-Z][A-Za-z0-9.&'’-]*){0,3}?)"
+            r"\s+common\s+(?:stock|shares?)", t, re.I)
+        if m:
+            child, parent = _num(m.group(1)), _num(m.group(2))
+            if child and parent:
+                fields["stock_rate"] = {"child": child, "parent": parent}
+                basis["stock_rate"] = "explicit"
+                quotes["stock_rate"] = _snip(t, m)
+    # A child may have a regular-way symbol and a separate when-issued symbol.
+    # Match the regular-way child trading sentence, not the parent's symbol.
+    m = re.search(
+        r"common\s+stock\s+is\s+expected\s+to\s+begin\s+"
+        r"[\"“”' ]*regular[- ]way[\"“”' ]*\s+trading"
+        r"[^.;]{0,180}?under\s+the\s+symbol\s*[\"“”' ]+([A-Z]{1,5})[\"“”' ]*(?=[.;,]|$)", t)
+    if m:
+        fields["child_ticker"] = m.group(1)
+        basis["child_ticker"] = "explicit"
+        quotes["child_ticker"] = _snip(t, m)
     # trading date: "begin trading ... on <date>" (ILMN)
     if "ex_date" not in fields:
         m = re.search(r"begin\s+(?:regular[- ]way\s+)?trading[^.]{0,160}?\bon\s+([A-Z][a-z]+\s+\d{1,2},?\s+\d{4})", t, re.I)
@@ -158,10 +292,17 @@ def extract_spinoff(t: str):
                 quotes["ex_date"] = _snip(t, m)
     # child ticker when stated explicitly
     m = re.search(r"ticker\s+symbol\s*[\u201c\u201d\"']?\s*([A-Z]{1,5})\b", t)
-    if m and m.group(1) not in ("THE", "AND", "NYSE", "NASDAQ"):
+    if "child_ticker" not in fields and m and m.group(1) not in ("THE", "AND", "NYSE", "NASDAQ"):
         fields["child_ticker"] = m.group(1)
         basis["child_ticker"] = "explicit"
         quotes["child_ticker"] = _snip(t, m)
+    issuance, issuance_quote = _explicit_child_issuance(t)
+    if issuance:
+        # Share counts, not percentages, are child issuance.  Keep the printed
+        # comma grouping so the value remains a verbatim source quote.
+        fields["child_issuance"] = issuance
+        basis["child_issuance"] = "explicit"
+        quotes["child_issuance"] = issuance_quote
     return fields, quotes, basis, statuses
 
 
@@ -214,7 +355,7 @@ def apply_source_reextract(pred: dict, text: str) -> tuple[dict, list[str]]:
             _set(fields, statuses, field_basis, old_quotes, key, value,
                  bs=basis.get(key, "explicit"), quote=quotes.get(key, ""))
             changed.append(key)
-        elif key in ("amount_per_share", "split_ratio") and value != fields.get(key):
+        elif key in ("amount_per_share", "split_ratio", "stock_rate", "ex_date") and value != fields.get(key):
             # Override only for known mis-contexts:
             # - special cash: current amount came from a par-value quote
             # - stock dividend: current ratio is a percentage from a different context
@@ -222,7 +363,22 @@ def apply_source_reextract(pred: dict, text: str) -> tuple[dict, list[str]]:
             override = False
             if action == "SPECIAL_CASH_DIVIDEND" and "par value" in cur_quote:
                 override = True
+            if action == "SPECIAL_CASH_DIVIDEND" and key == "amount_per_share":
+                # A release often declares a regular and a special dividend in
+                # one sentence.  If the current value is the regular amount,
+                # the explicit special amount is the correct special event.
+                regular = _regular_dividend_amount(cur_quote, text)
+                if regular is not None and _number(fields.get(key)) == regular:
+                    override = True
             if action == "STOCK_OR_BONUS_DIVIDEND" and re.fullmatch(r"\d+(?:\.\d+)?%", str(fields.get(key)).strip()):
+                override = True
+            if action == "DEMERGER_OR_SPIN_OFF" and key == "stock_rate" and "%" in str(fields.get(key) or ""):
+                # "80.1% of the outstanding child shares" is an ownership
+                # percentage, not the 1-for-2 distribution ratio.
+                override = True
+            if action == "DEMERGER_OR_SPIN_OFF" and key == "ex_date" and basis.get(key) == "ex_distribution_market_start":
+                # The child's regular-way trading date is not the stock
+                # ex-date.  An explicit ex-distribution market start wins.
                 override = True
             if action == "REGULAR_CASH_DIVIDEND" and key == "amount_per_share":
                 override = True

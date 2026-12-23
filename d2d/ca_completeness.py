@@ -13,6 +13,12 @@ def classify_completeness(row: dict) -> str:
     fields = row.get("fields") or {}
     if not fields and not row.get("schema_issues"):
         return "D"
+    if row.get("action_type") in {"DELISTING", "TRADING_SUSPENSION"} and fields:
+        absences = [f for f in fields.values() if f.get("gt_status") == "NOT_DISCLOSED_AT_ANNOUNCEMENT"]
+        if any(f.get("predicted_value") not in (None, "", [], {}) for f in absences):
+            return "C"
+        if (len(absences) == len(fields) and row.get("event_found") and not row.get("schema_issues")):
+            return "B"  # Verified original-source absence; event detection still required.
     # Empty/unknown value sets and invalid GT must never pass vacuously.
     if (not row.get("event_found") or not row.get("value_total")
             or row.get("value_hits") != row.get("value_total")

@@ -50,6 +50,7 @@
   const HO = S.holdout || {};
   const COMPLETENESS = CA11.completeness || {};
   const WORKFLOW = S.workflow_validation || null;
+  const DAILY = S.daily_validation || null;
   const GT74 = S.gt74_review || null;
   const rows = D.rows;
   let STATIC_MODE = false;
@@ -137,7 +138,7 @@
     let kpis = [];
     const workflowPanel = $("#workflow-validation");
     if (workflowPanel) {
-      workflowPanel.hidden = !WORKFLOW || !["all", "ca11_blind"].includes(state.suite);
+      workflowPanel.hidden = !(WORKFLOW || DAILY) || !["all", "ca11_blind"].includes(state.suite);
       if (WORKFLOW) {
         const a = WORKFLOW.announcement, f = WORKFLOW.followup;
         $("#workflow-validation-scope").textContent = "GT: " + WORKFLOW.gt_version + " · " + a.total_reference_count
@@ -152,6 +153,35 @@
           + "; fields recovered: " + f.fields_recovered + "/" + f.fields_expected + ".";
         $("#workflow-followup-summary").textContent += " Reviewed lifecycle cases not run: " + (f.source_reviewed_not_run || 0) + ".";
         $("#workflow-daily").innerHTML = WORKFLOW.daily_checks.map(r => `<tr><td>${esc(r.cutoff)}</td><td>${esc(r.coverage_state)}</td><td>${esc(r.disclosure_result)}</td><td>${r.new_announcements}</td><td>${r.event_updates}</td><td>${r.pending_candidates}</td></tr>`).join("");
+      }
+      if (DAILY) {
+        const d = DAILY;
+        if (WORKFLOW) {
+          $("#workflow-validation-scope").textContent += " Part 2 uses the live daily shadow queue and " + (d.candidate ? "candidate GT (not frozen)." : "the daily evaluator GT.");
+        } else {
+          $("#workflow-validation-scope").textContent = "Daily shadow validation · " + (d.candidate ? "candidate GT (not frozen)." : "daily evaluator GT.");
+        }
+        const notRun = (d.source_reviewed_not_run || []).length;
+        $("#workflow-followup-summary").textContent =
+          "Live daily shadow queue · " + (d.source_reviewed_events || d.events) + " source-reviewed events · "
+          + d.events + " run · " + d.daily_checks + " daily checks · event success " + d.event_success + "/" + d.events
+          + " (" + pct(d.event_success_rate || 0) + ") · final required " + d.final_complete + "/" + d.events
+          + " (" + pct(d.completion_rate || 0) + ") · eligible completed " + d.eligible_completed + "/" + d.eligible_for_completion
+          + " (" + pct(d.eligible_completion_rate || 0) + ") · association " + d.association_confirmed + "/" + d.events
+          + " · follow-up detected " + d.followup_detected + "/" + d.followup_expected
+          + " · fields observed " + d.fields_observed + "/" + d.fields_expected
+          + ", applied " + d.fields_applied + "/" + d.fields_expected
+          + " · source coverage " + (Object.entries(d.source_coverage || {}).map(([k, v]) => k + " " + v).join(", ") || "—")
+          + (d.candidate ? " · candidate GT (not frozen)" : "")
+          + (notRun ? " · " + notRun + " reviewed not run" : "") + ".";
+        $("#workflow-daily").innerHTML = (d.rows || []).map(r => {
+          const coverage = Object.entries(r.coverage || {}).map(([k, v]) => k + " " + v).join(" · ") || "—";
+          return `<tr><td>${esc(r.ticker)}</td><td>${esc(r.start)} → ${esc(r.end)}</td><td>${r.checks}</td>`
+            + `<td>${r.initial_complete ? "yes" : "no"}</td><td>${r.final_required_complete ? "yes" : "no"}</td>`
+            + `<td>${r.association_confirmed ? "yes" : "no"}</td>`
+            + `<td>${r.followup_detected}/${r.followup_expected}</td>`
+            + `<td>${r.fields_applied}/${r.fields_expected}</td><td>${esc(coverage)}</td></tr>`;
+        }).join("");
       }
     }
     if (state.suite === "ca11_blind" && CA11.events) {
@@ -172,6 +202,12 @@
         ["Status accuracy", pct(CA11.status_accuracy || 0), (CA11.status_hits || 0) + " / " + (CA11.status_total || 0) + " · fabricated fields: " + (CA11.fabricated_fields || 0)],
         ["Model & tokens", num(CA11.total_calls || 0) + " calls", (CA11.model || "deepseek-v4.1-flash") + " · " + Math.round((CA11.input_tokens || 0) / 1000) + "K in / " + Math.round((CA11.output_tokens || 0) / 1000) + "K out · avg " + (CA11.avg_duration_s || 0) + "s/task"],
       ];
+      if (DAILY && DAILY.events) {
+        kpis.push(["Daily shadow success", (DAILY.event_success || 0) + "/" + DAILY.events,
+          "final required " + (DAILY.final_complete || 0) + "/" + DAILY.events + " · eligible " + (DAILY.eligible_completed || 0) + "/" + (DAILY.eligible_for_completion || 0)
+          + " · association " + (DAILY.association_confirmed || 0) + "/" + DAILY.events
+          + " · " + (DAILY.daily_checks || 0) + " daily checks · " + (DAILY.candidate ? "candidate GT (not frozen)" : "daily GT")]);
+      }
     } else if (state.suite === "holdout") {
       $("#run-meta").textContent = "US dividend unseen-issuer holdout-20 · rules-only · registry-off (SEC-only) " + (HO.registry_off_pass || 5) + "/" + (HO.cases || 20) + " vs auto-IR/Q4 " + (HO.auto_pass || 14) + "/" + (HO.cases || 20) + " · 0 LLM calls";
       $("#hero-total").textContent = num(HO.cases || 0);

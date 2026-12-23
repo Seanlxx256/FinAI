@@ -81,6 +81,26 @@ class RightsReextractTests(unittest.TestCase):
         out, _ = apply_rights_reextract(_pred(subscription_price="$5.05", subscription_ratio="1 right per 1 common share", currency="USD"), ep_text)
         self.assertEqual(out["fields"]["subscription_ratio"], "1 right per 1 share; 0.063 shares per right")
 
+    def test_pro_rata_grant_keeps_concrete_ratio(self):
+        text = (
+            "The Company will distribute to all holders of record, at no cost and on a pro rata basis, "
+            "transferable subscription rights to purchase shares. Each holder will receive one subscription "
+            "right for each share owned. Each right entitles the holder to purchase 3.885 shares."
+        )
+        out, _ = apply_rights_reextract(_pred(subscription_ratio=None), text)
+        self.assertEqual(
+            out["fields"]["subscription_ratio"],
+            "pro rata; 1 right per 1 share; 3.885 shares per right",
+        )
+        # Pro-rata language about over-subscription allocation alone must not
+        # relabel a concrete entitlement as a pro-rata grant.
+        other = (
+            "Each holder will receive one subscription right for each share owned. "
+            "Unsubscribed shares will be allocated pro rata among holders exercising an over-subscription right."
+        )
+        out, _ = apply_rights_reextract(_pred(subscription_ratio=None), other)
+        self.assertNotIn("pro rata;", out["fields"]["subscription_ratio"])
+
     def test_formula_prices(self):
         vwap = (
             "The Class B Common Stock will be priced at the lower of (i) 20% discount to the 30-day volume-weighted "
