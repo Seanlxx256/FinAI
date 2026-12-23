@@ -931,7 +931,7 @@ def build_ca11_blind(blind_dir: Path | None = None, gt_path: Path | None = None)
             tid = f"missing:{task.ticker}:{task.announcement_date}"
         for rid in task.reference_ids:
             matched_refs.append(refs_by_id[rid])
-            matched_tids.append(tid)
+            matched_tids.append((manifest.get("reference_task_ids") or {}).get(rid, tid))
 
     evaluation = evaluate_engine_dataset(matched_refs, preds_by_task, task_ids=matched_tids)
     eval_rows = evaluation.get("rows") or []
@@ -1601,6 +1601,15 @@ def main() -> None:
     summary["non_dividend"] = nd_summary
     summary["canada"] = ca_summary
     summary["ca11_blind"] = ca11_summary
+    workflow_report = ROOT / "reports/ca-workflow-v3/latest.json"
+    if workflow_report.exists():
+        summary["workflow_validation"] = json.loads(workflow_report.read_text(encoding="utf-8"))
+    gt74_report = ROOT / "reports/ca-gt74/review-02.json"
+    gt74_pointer = ROOT / "data/ca-gt-maintenance-current.json"
+    if gt74_pointer.exists():
+        gt74_report = ROOT / json.loads(gt74_pointer.read_text(encoding="utf-8"))["report"]
+    if gt74_report.exists():
+        summary["gt74_review"] = json.loads(gt74_report.read_text(encoding="utf-8"))
     summary["canada_expanded"] = canada_expanded_summary
     summary["english_pilot"] = english_summary
     summary["holdout"] = holdout_summary
@@ -1626,7 +1635,7 @@ def main() -> None:
         "default_suite": "all",
         "suites": [
             {"id": "all", "label": f"All Suites ({len(rows)})", "count": len(rows)},
-            {"id": "ca11_blind", "label": f"11-CA Blind Engine ({len(ca11_rows)})", "count": len(ca11_rows)},
+            {"id": "ca11_blind", "label": f"11-CA Archive ({len(ca11_rows)})", "count": len(ca11_rows)},
             {"id": "legacy", "label": f"Legacy Core6 + PIT + CA ({len(legacy_rows)})", "count": len(legacy_rows)},
             {"id": "canada_expanded", "label": f"Canada Expanded ({len(canada_expanded_rows)})", "count": len(canada_expanded_rows)},
             {"id": "english_pilot", "label": f"English Markets Pilot ({len(english_rows)})", "count": len(english_rows)},
@@ -1634,6 +1643,7 @@ def main() -> None:
         ],
         "dividend_core_fields": ["announcement_date", "amount_per_share", "record_date", "payment_date", "ex_date", "currency"],
         "generated_from": f"{ca11_source} + {div_source} + reports/non-dividend-pit-results.jsonl + reports/canada-runner-results.jsonl + reports/canada-expanded-runner-results.jsonl + data/markets/english-pilot-gt.json + reports/english-pilot-runner-results.jsonl + reports/us-dividend-holdout-20-auto-results.json + reports/us-dividend-holdout-20-results.json",
+        "workflow_validation_source": "reports/ca-workflow-v3/latest.json" if workflow_report.exists() else None,
         "rows": rows,
         "summary": summary,
         "types": sorted({r["ca_type"] for r in rows}),
