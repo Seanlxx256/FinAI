@@ -49,6 +49,8 @@
   const EN = S.english_pilot || {};
   const HO = S.holdout || {};
   const COMPLETENESS = CA11.completeness || {};
+  const WORKFLOW = S.workflow_validation || null;
+  const GT74 = S.gt74_review || null;
   const rows = D.rows;
   let STATIC_MODE = false;
   let LOCAL_HELPER = "";
@@ -107,16 +109,51 @@
 
   function renderDashboard() {
     const list = activeSuiteRows();
+    const gt74Panel = $("#gt74-review");
+    if (gt74Panel) {
+      gt74Panel.hidden = !GT74 || !["all", "ca11_blind"].includes(state.suite);
+      if (GT74) {
+        const counts = GT74.counts;
+        $("#gt74-summary").textContent = "GT: " + GT74.gt_version + " · " + GT74.reference_count + " announcement records. " + GT74.target_roots + " original incomplete roots: "
+          + (counts.RESOLVED_ORIGINAL_GAPS || 0) + " original gaps resolved; "
+          + (counts.TERMINATED_WITHOUT_COMPLETION || 0) + " cancelled or withdrawn without completion; "
+          + (counts.OPEN_REVIEW || 0) + " still open. " + GT74.added_announcement_nodes
+          + " new announcement records. This is GT maintenance, not agent accuracy. Agent rerun: NOT RUN.";
+        $("#gt74-rows").innerHTML = GT74.rows.map(r => {
+          const pending = r.gap_outcome === "RESOLVED_ORIGINAL_GAPS" ? [] : (r.remaining_required || r.original_missing || []);
+          return `<tr><td>${esc(r.ticker)}</td><td>${esc(r.start)}</td><td>${esc(r.result.replaceAll("_", " "))}</td><td>${esc(r.reviewed_fields.join(", ") || "—")}</td><td>${esc(pending.join(", ") || "—")}</td><td>${esc(r.evidence_published_date || "Unverified")}</td><td>${r.evidence_url ? `<a href="${esc(r.evidence_url)}" target="_blank" rel="noopener noreferrer">Official evidence</a>` : "Pending"}</td><td>${esc(r.basis)}</td></tr>`;
+        }).join("");
+      }
+    }
     const pitComposed = ((ND && ND.provenance) || "").toLowerCase().includes("composed");
     let kpis = [];
+    const workflowPanel = $("#workflow-validation");
+    if (workflowPanel) {
+      workflowPanel.hidden = !WORKFLOW || !["all", "ca11_blind"].includes(state.suite);
+      if (WORKFLOW) {
+        const a = WORKFLOW.announcement, f = WORKFLOW.followup;
+        $("#workflow-validation-scope").textContent = "GT: " + WORKFLOW.gt_version + " · " + a.total_reference_count
+          + " announcement references · " + (a.source_reviewed_count || a.reviewed_evaluable) + " source-reviewed · " + a.reviewed_evaluable + " evaluated · " + (a.source_reviewed_not_run || 0) + " reviewed but not run · " + a.pending_gt_review
+          + " pending GT review · " + a.operational_excluded + " operational exclusions. Run mode: " + WORKFLOW.run_mode
+          + ". Historical SEC body + officially rendered text replay; model " + (WORKFLOW.model_enabled ? "enabled" : "off") + ". No new full-suite accuracy claim.";
+        $("#workflow-announcements").innerHTML = a.rows.map(r => `<tr><td>${esc(r.ticker)}</td><td>${esc(r.announcement_date)}</td><td>${esc(r.completeness_group)}</td><td>${r.value_hits}/${r.value_total}</td><td>${esc(r.coverage_state)}</td><td>${esc(r.run_mode)}</td></tr>`).join("");
+        $("#workflow-followup-summary").textContent = "Economic events: " + f.events + ". Initially complete: " + f.initial_complete
+          + "/" + f.events + "; complete at window end: " + f.final_complete + "/" + f.events
+          + ". Eligible events completed: " + f.eligible_completed + "/" + f.eligible_for_completion
+          + ". Follow-up disclosures detected: " + f.followup_detected + "/" + f.followup_expected
+          + "; fields recovered: " + f.fields_recovered + "/" + f.fields_expected + ".";
+        $("#workflow-followup-summary").textContent += " Reviewed lifecycle cases not run: " + (f.source_reviewed_not_run || 0) + ".";
+        $("#workflow-daily").innerHTML = WORKFLOW.daily_checks.map(r => `<tr><td>${esc(r.cutoff)}</td><td>${esc(r.coverage_state)}</td><td>${esc(r.disclosure_result)}</td><td>${r.new_announcements}</td><td>${r.event_updates}</td><td>${r.pending_candidates}</td></tr>`).join("");
+      }
+    }
     if (state.suite === "ca11_blind" && CA11.events) {
-      $("#run-meta").textContent = "11-CA Blind Engine (strict same-day [T, T]) · "
+      $("#run-meta").textContent = "11-CA archive · "
         + CA11.events + " US events across " + (CA11.action_type_count || 11) + " CA types · model: "
         + (CA11.model || "deepseek-v4.1-flash") + " · GT: " + (CA11.groundtruth || "v2.2-sameday")
-        + " · dual metrics (Contract + Strict Explicit-Only)";
+        + " · POSTPROCESSED: mixed-time evidence under review · dual field metrics";
       $("#hero-total").textContent = num(CA11.events);
       $("#hero-pass").textContent = COMPLETENESS.accuracy == null ? "N/A" : pct(COMPLETENESS.accuracy);
-      if ($("#hero-pass-label")) $("#hero-pass-label").textContent = "ACCURACY · (A+B)/EVALUABLE = " + (COMPLETENESS.passed || 0) + "/" + (COMPLETENESS.evaluated || 0);
+      if ($("#hero-pass-label")) $("#hero-pass-label").textContent = "ARCHIVED POSTPROCESSED ACCURACY · " + (COMPLETENESS.passed || 0) + "/" + (COMPLETENESS.evaluated || 0);
       kpis = [
         ["Accuracy · Required completeness", COMPLETENESS.accuracy == null ? "N/A" : pct(COMPLETENESS.accuracy), "(A+B)/evaluable = " + (COMPLETENESS.passed || 0) + "/" + (COMPLETENESS.evaluated || 0) + " · D excluded"],
         ["A / B / C / D", ["A", "B", "C", "D"].map(g => COMPLETENESS[g] || 0).join(" / "), "A: all applicable · B: available complete · C: incomplete/wrong · D: not scored"],
