@@ -57,6 +57,14 @@ CREATE TRIGGER IF NOT EXISTS signed_event_no_update BEFORE UPDATE ON discovery_s
 BEGIN SELECT RAISE(ABORT,'signed event commitments are immutable'); END;
 CREATE TRIGGER IF NOT EXISTS signed_event_no_delete BEFORE DELETE ON discovery_signed_event
 BEGIN SELECT RAISE(ABORT,'signed event commitments are immutable'); END;
+CREATE TABLE IF NOT EXISTS discovery_disclosure_review (
+    candidate_id TEXT NOT NULL REFERENCES discovery_candidate(id),
+    event_id INTEGER NOT NULL, version INTEGER NOT NULL,
+    document_id INTEGER NOT NULL, published_at TEXT NOT NULL, pins TEXT NOT NULL,
+    PRIMARY KEY(candidate_id,event_id,document_id,published_at),
+    FOREIGN KEY(event_id,document_id,published_at)
+        REFERENCES event_disclosure(event_id,document_id,published_at)
+);
 CREATE TABLE IF NOT EXISTS discovery_snapshot_location (
     candidate_id TEXT NOT NULL REFERENCES discovery_candidate(id), cache_root TEXT NOT NULL,
     PRIMARY KEY(candidate_id,cache_root)
@@ -98,10 +106,12 @@ def enqueue_discovery(db, report):
     """Queue document identities and evidence offsets. Keep source text in snapshots."""
     queued = 0
     skipped = []
+    dispositions = []
     run_id = _digest(_json(report).encode())
     coverage = {key: report.get(key) for key in ("start", "end", "mode", "candidate_count")}
     coverage["securities"] = [{key: security.get(key) for key in
-                               ("ticker", "sec", "ir", "research_agent", "review_leads", "documents_available", "attempt_counts")}
+                               ("ticker", "sec", "ir", "research_agent", "review_leads",
+                                "documents_available", "attempt_counts", "candidate_checks")}
                               for security in report["securities"]]
     with db:
         db.execute("BEGIN IMMEDIATE")
@@ -110,9 +120,11 @@ def enqueue_discovery(db, report):
         for security in report["securities"]:
             ticker = _required(security, "ticker").upper()
             for candidate in security["candidates"]:
+                reference = {"ticker": ticker, "doc_id": candidate.get("doc_id"),
+                             "url": candidate.get("url"), "sha256": candidate.get("sha256")}
                 if not candidate.get("sha256") or candidate.get("source_type") not in {"REGULATOR", "ISSUER"}:
-                    skipped.append({"ticker": ticker, "doc_id": candidate.get("doc_id"),
-                                    "reason": "official document digest required"})
+                    skipped.append({**reference, "reason": "official document digest required"})
+                    dispositions.append({**skipped[-1], "outcome": "skipped"})
                     continue
                 digest = _sha256(_required(candidate, "sha256"))
                 url = normalize_url(_required(candidate, "url"))
@@ -131,8 +143,10 @@ def enqueue_discovery(db, report):
                 cursor = db.execute("INSERT OR IGNORE INTO discovery_candidate VALUES (?,?,?,?,?,?)",
                                     (key, ticker, url, digest, _json(metadata), _now()))
                 queued += cursor.rowcount
+                dispositions.append({**reference, "candidate_id": key,
+                                     "outcome": "queued" if cursor.rowcount else "already_queued"})
                 db.execute("INSERT OR IGNORE INTO discovery_run_candidate VALUES (?,?)", (run_id, key))
-    return {"run_id": run_id, "queued": queued, "skipped": skipped}
+    return {"run_id": run_id, "queued": queued, "skipped": skipped, "dispositions": dispositions}
 
 
 def list_candidates(db, *, pending_only=True):
@@ -447,7 +461,7 @@ def sign_discovery(db, submission, cache_dir):
                 event["document"] = {"url": candidate["url"], "sha256": candidate["sha256"],
                                      "retain_until": retained_until}
                 events.append(event)
-                pin_rows.append((key, event["source_event_id"], pins))
+                pin_rows.append((key, event["source_event_id"], _timestamp(event["published_at"]), pins))
 
         imported = None
         if events:
@@ -467,9 +481,21 @@ def sign_discovery(db, submission, cache_dir):
                        ((candidate_id, submission_id, action, primary, note)
                         for candidate_id, action, primary, note in links))
         db.executemany("INSERT OR IGNORE INTO discovery_snapshot_location VALUES (?,?)",
-                       ((candidate_id, cache_root) for candidate_id, _, _ in pin_rows))
+                       ((candidate_id, cache_root) for candidate_id, _, _, _ in pin_rows))
         db.executemany("INSERT INTO discovery_evaluation_scope VALUES (?,?,?)", scope_rows)
-        for candidate_id, event_key, pins in pin_rows:
+        for candidate_id, event_key, published, pins in pin_rows:
+            supplemental = db.execute("""SELECT x.* FROM event_disclosure x
+                                         JOIN event e ON e.id=x.event_id
+                                         JOIN document_version d ON d.id=x.document_id
+                                         JOIN discovery_candidate c ON c.url=d.url AND c.sha256=d.sha256
+                                         WHERE e.source_id=? AND e.source_event_id=?
+                                         AND c.id=? AND x.published_at=?""",
+                                      (source_id, event_key, candidate_id, published)).fetchone()
+            if supplemental:
+                db.execute("INSERT INTO discovery_disclosure_review VALUES (?,?,?,?,?,?)",
+                           (candidate_id, supplemental["event_id"], supplemental["version"],
+                            supplemental["document_id"], published, _json(pins)))
+                continue
             version = db.execute("""SELECT e.id,e.source_id,e.source_event_id,e.security_id,sec.mic,sec.share_class,
                                            v.version,v.payload,v.published_at,v.observed_at,doc.url,doc.sha256
                                       FROM event e JOIN event_version v ON v.event_id=e.id

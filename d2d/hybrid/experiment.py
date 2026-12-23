@@ -79,7 +79,7 @@ def run_variant(root: Path, cases: list[dict], variant: str, out_dir: Path,
             "covered": _covered(payload),
             "attempts": len(payload["attempts"]),
             "retrieval_attempts": sum(1 for a in payload["attempts"]
-                                      if a["outcome"] not in ("SKIPPED_DEAD_END",
+                                      if a["outcome"] not in ("SKIPPED_COOLDOWN", "SKIPPED_DEAD_END",
                                                               "SKIPPED_SUFFICIENT",
                                                               "MEMORY_CHECK")),
             "urls": sorted({a["url"] for a in payload["attempts"] if a["url"]}),

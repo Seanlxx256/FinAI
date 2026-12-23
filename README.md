@@ -15,9 +15,9 @@ supports offline replay without third-party packages.
 
 ## 0. Current State (the only authoritative summary)
 
-**v3.2 · 2026-11-30 · 91 cases / 841 snapshots / 342 unit tests / sentinel PASS**
+**v3.2 · 2026-11-30 · 91 cases / 841 snapshots / 636 unit tests / sentinel PASS**
 
-The 342 tests include regression coverage for US event discovery, paired signed pilot evaluation, model setup, quote grounding, source references, merged table cells and version conflicts.
+The 636 tests include regression coverage for US event discovery, paired signed pilot evaluation, model setup, quote grounding, source references, merged table cells and version conflicts.
 The figures below are from the frozen evaluation. See `implementation_handoff/04_IMPLEMENTATION_LOG.md`.
 
 The US verifier blocks a matched announcement when the declaration prose exposes
@@ -500,7 +500,7 @@ python3 cli.py sentinel-check                        # mandatory after any patte
 python3 cli.py robots                                # per-host policy state and allow/deny
 python3 cli.py consistency                           # verify README §0 against the report
 python3 cli.py freeze --tag v3.2                     # pin code/data/metric hashes
-python3 -m unittest discover -s tests -q             # 342 unit tests; pypdf comparison skips if absent
+python3 -m unittest discover -s tests -q             # 636 unit tests; pypdf comparison skips if absent
 python3 cli.py hybrid-baseline --run-id r0-20261201  # P0 baseline, taxonomy, review packets
 python3 cli.py hybrid-eval --run-id <new-run-id>     # document and model offline; add --live-model for provider calls
 python3 cli.py optimize-shadow runs/hybrid/r0-20261201/H1/ai_shadow.json

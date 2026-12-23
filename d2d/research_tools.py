@@ -90,7 +90,7 @@ class Links(HTMLParser):
             self.form=(a.get('action') or '',[]) if (a.get('method') or 'get').lower()=='get' else None
         if tag=='input' and self.form is not None:
             name=a.get('name') or ''
-            if (a.get('type') or 'text').lower() in ('text','search') and name.lower() in ('q','s','search','query','keyword','keywords','searchtext'):
+            if (a.get('type') or 'text').lower() in ('text','search') and name.lower() in ('q','s','search','query','keyword','keywords','searchtext','searchterm'):
                 self.form[1].append(name)
     def handle_data(self,t):
         if self.anchor and len(self.anchor[1])<300:self.anchor[1]+=' '+t
@@ -124,16 +124,60 @@ def sitemap_option(url,label,source):
     return None
 
 
-def classified(url,label,source,start,end,*,published=None,sitemap=False):
+def _is_non_dividend(profile):
+    return profile is not None and getattr(profile, "action_type", None) != "REGULAR_CASH_DIVIDEND"
+
+
+def ca_reviewable(text, profile=None):
+    if not _is_non_dividend(profile):
+        return reviewable(text)
+    return bool(profile.passage_anchor_rx().search(text or ""))
+
+
+def _ca_candidate(doc, profile, ticker="", anchor=None):
+    if not _is_non_dividend(profile):
+        return _candidate(doc)
+    if not doc.ok or not (doc.text or "").strip():
+        return None
+    from .ca_profiles import rule_field_suggestions
+    day = doc.published_at or anchor
+    suggestions = rule_field_suggestions(profile, doc.text, ticker, day)
+    if not suggestions:
+        return None
+    return {
+        "status": "needs_event_review",
+        "doc_id": doc.doc_id,
+        "source_type": doc.source_type.value,
+        "url": doc.url,
+        "sha256": doc.sha256,
+        "accession": doc.accession or None,
+        "form": doc.form or None,
+        "publication_date": day,
+        "fetched_at": doc.fetched_at,
+        "event_type_hint": profile.action_type,
+        "event_flags": [],
+        "competing_components": [],
+        "field_suggestions": suggestions,
+    }
+
+
+def classified(url,label,source,start,end,*,published=None,sitemap=False,profile=None):
     if sitemap:
         return sitemap_option(url,label,source)
     words=terms(url,label)
     if not words:return None
-    if not sitemap and (_DIVIDEND_HISTORY.search(words) or
-                        (_INVESTOR_FAQ.search(words) and re.search(r'\binvestors?\b',words))):
-        return action('search_archive',url,'Investor FAQ or dividend history',source,79)
-    if _BACKGROUND.search(words):
-        return action('search_archive',url,'Issuer dividend history; look for original release links',source,44)
+    path = urlsplit(url).path.lower()
+    if re.search(r"/rss/[^/]*(?:pressrelease|news)[^/]*", path) or ("rss" in words and "feed" in words):
+        return action("search_feed" if path.endswith((".aspx", ".xml")) and "/rss/" in path else "search_archive",
+                      url, label or "Publisher news feed", source, 113)
+    if re.search(r"\bsubscribe\b", words) and re.search(r"\bnews\b", words):
+        return action("search_archive", url, label or "Publisher subscription and feed links", source, 90)
+    if not _is_non_dividend(profile):
+        if not sitemap and (_DIVIDEND_HISTORY.search(words) or
+                            (_INVESTOR_FAQ.search(words) and re.search(r'\binvestors?\b',words))):
+            return action('search_archive',url,'Investor FAQ or dividend history',source,79)
+        if _BACKGROUND.search(words):
+            return action('search_archive',url,'Issuer dividend history; look for original release links',source,44)
     if not sitemap and _CURRENT_ARCHIVE.fullmatch(' '.join(label.split())):
         return action('search_archive',url,label,source,108)
     # The URL can prioritize where to look. It cannot supply a publication date.
@@ -142,9 +186,11 @@ def classified(url,label,source,start,end,*,published=None,sitemap=False):
     if published and not start<=date.fromisoformat(published)<=end:return None
     bonus=8 if hint and start<=hint<=end else 4 if any(y in words for y in hints) else 0
     if hint and not start<=hint<=end:bonus=-42
-    if _RATE.search(words):
-        rank=95 if _ACTION.search(words) else 55
-        if re.search(r'\b(?:preferred|preference|depositary)\b',words):rank-=32
+    anchor_rx = profile.link_anchor_rx() if _is_non_dividend(profile) else _RATE
+    action_rx = profile.link_action_rx() if _is_non_dividend(profile) else _ACTION
+    if anchor_rx.search(words):
+        rank=95 if action_rx.search(words) else 55
+        if not _is_non_dividend(profile) and re.search(r'\b(?:preferred|preference|depositary)\b',words):rank-=32
         candidate = action('read_release',url,label,source,rank+bonus,published=published)
         if hint:
             candidate['url_date_hint'] = hint.isoformat()
@@ -153,7 +199,9 @@ def classified(url,label,source,start,end,*,published=None,sitemap=False):
         if re.search(r"\b(?:conference calls?|webcasts?|to announce|will (?:announce|release|report)|date of release|contact|faq)\b",words):
             return None
         article=(bool(hint) or bool(re.search(r'\b(?:reports|announces|releases|posts)\b.*\b(?:earnings|results)\b',words))
-                 or bool(re.search(r'/news-(?:details|release[s]?)/.+/.+',urlsplit(url).path,re.I)))
+                 or bool(re.search(
+                     r'/(?:news|investor-news)-(?:details|release[s]?)/.+/.+'
+                     r'|/press-releases?/.+/.+', urlsplit(url).path, re.I)))
         candidate = action('read_release' if article else 'search_archive',url,label,source,
                            69+bonus if article else 59+bonus,published=published)
         if article and hint:
@@ -161,7 +209,7 @@ def classified(url,label,source,start,end,*,published=None,sitemap=False):
         return candidate
     return None
 
-def markup_options(raw,url,home,start,end,source):
+def markup_options(raw,url,home,start,end,source,*,profile=None):
     raw,_,_=inflate(raw,max_bytes=10_000_000)
     if len(raw)>10_000_000:return []
     parser=Links();parser.feed(decode_text(raw,'')['text']);items=[]
@@ -173,7 +221,7 @@ def markup_options(raw,url,home,start,end,source):
     for href,label in parser.items:
         target=legal(home,origin_link(url,href))
         if target and target!=url:
-            v=classified(target,' '.join(label.split())[:180],source,start,end)
+            v=classified(target,' '.join(label.split())[:180],source,start,end,profile=profile)
             dates=listing_dates.get(target,set())
             if v and v['tool']=='read_release' and len(dates)==1:
                 day=next(iter(dates))
@@ -182,21 +230,34 @@ def markup_options(raw,url,home,start,end,source):
                 v['timing_hint']='publisher listing '+day.isoformat()
                 v['listing_date']=day.isoformat()
             if v:items.append(v)
+    # Search routes embedded in publisher JavaScript are navigation evidence.
+    # Use only observed same-origin search paths and a single literal query key.
+    primary_query = profile.site_search_queries[0] if _is_non_dividend(profile) and profile.site_search_queries else "dividend"
+    markup = decode_text(raw, '')['text']
+    for match in re.finditer(r"""["'](/search-results(?:/default\.aspx)?\?SearchTerm=)["']""", markup):
+        target = legal(home, urljoin(url, match[1] + urlencode({"q": primary_query}).split("=", 1)[1]))
+        if target:
+            items.append(action("search_site", target, "Search issuer news for " + primary_query,
+                                source, 115))
     for href in parser.feeds:
         if (target:=legal(home,origin_link(url,href))) and 'comments' not in urlsplit(target).path.split('/'):
             items.append(action('search_feed',target,'Publisher feed',source,82))
-    items.extend(linked_dividend_registries(raw,url,source))
+    if not _is_non_dividend(profile):
+        items.extend(linked_dividend_registries(raw,url,source))
+    site_queries = ([(q, 87 if idx == 0 else 64) for idx, q in enumerate(profile.site_search_queries[:2])]
+                    if _is_non_dividend(profile) and profile.site_search_queries
+                    else [('dividend',87),('quarterly results',64)])
     for href,key in parser.search:
         target=legal(home,origin_link(url,href or url))
         if not target:continue
         p=urlsplit(target)
         if p.query or not (re.search(r'search',p.path,re.I) or (p.path in ('','/') and key.lower()=='s')):continue
-        for query,rank in [('dividend',87),('quarterly results',64)]:
+        for query,rank in site_queries:
             target=urlunsplit((p.scheme,p.netloc,p.path,urlencode({key:query}),''))
             items.append(action('search_site',target,'Search issuer site for '+query,source,rank))
     return items
 
-def xml_options(raw,url,home,start,end,source):
+def xml_options(raw,url,home,start,end,source,*,profile=None):
     raw,_,_=inflate(raw,max_bytes=10_000_000)
     if len(raw)>10_000_000 or re.search(br'<!\s*(?:DOCTYPE|ENTITY)',raw,re.I):return [],'unusable_xml'
     try:root=ET.fromstring(raw)
@@ -206,7 +267,7 @@ def xml_options(raw,url,home,start,end,source):
     if name(root) in ('feed','rss','RDF'):
         for href,title,day in feed_entries(raw,url):
             if target:=legal(home,href):
-                v=classified(target,title,source,start,end,published=day.isoformat() if day else None)
+                v=classified(target,title,source,start,end,published=day.isoformat() if day else None,profile=profile)
                 if v:items.append(v)
         return items,'publisher_feed'
     if name(root) not in ('sitemapindex','urlset'):return [],'not_publisher_index'
@@ -216,7 +277,7 @@ def xml_options(raw,url,home,start,end,source):
         if not href or not (target:=legal(home,origin_link(url,href))):continue
         # lastmod may describe a later edit; never use it as the declaration date.
         title=next((node.text or '' for node in child.iter() if name(node)=='title'),'')
-        v=classified(target,title,source,start,end,sitemap=name(child)=='sitemap')
+        v=classified(target,title,source,start,end,sitemap=name(child)=='sitemap',profile=profile)
         if v:
             modified=next((exact_day((n.text or '').strip()) for n in child if name(n)=='lastmod'),None)
             if modified and name(child)=='url':
@@ -280,7 +341,14 @@ def linked_news_sites(raw, url):
         return {}
     parent = host.removeprefix('www.')
     parser = Links()
-    parser.feed(decode_text(inflate(raw,max_bytes=5_000_000)[0],'')['text'])
+    # `raw` can already be decoded text (the caller may pass a cached body);
+    # decode_text only accepts bytes, so normalise instead of crashing the run.
+    _body = inflate(raw, max_bytes=5_000_000)[0]
+    if isinstance(_body, str):
+        _text = _body
+    else:
+        _text = decode_text(_body, '')['text']
+    parser.feed(_text)
     sites = {}
     for href, label in parser.items:
         label = ' '.join(label.casefold().split())
@@ -470,7 +538,7 @@ def execute_linked_release_pdf(spec, home, fetcher, start, end):
     return obs
 
 
-def sec_release_options(hits,row,cache,start,end):
+def sec_release_options(hits,row,cache,start,end,*,profile=None):
     """Bind search URLs to the issuer's exact SEC filing metadata before use."""
     identity = row['sec']
     if identity.get('status')!='examined' or not identity.get('identity_sha256') or cache is None:
@@ -480,13 +548,15 @@ def sec_release_options(hits,row,cache,start,end):
         cik = int(identity['cik'])
         identity_url = f'https://data.sec.gov/submissions/CIK{cik:010d}.json'
         raw,_,_ = pinned_pair(cache,identity_url,sha)
-        profile = json.loads(raw)
-        if (str(profile['cik']).lstrip('0')!=str(cik) or not isinstance(profile['tickers'],list)
-                or row['ticker'] not in profile['tickers']):
+        profile_json = json.loads(raw)
+        if (str(profile_json['cik']).lstrip('0')!=str(cik) or not isinstance(profile_json['tickers'],list)
+                or row['ticker'] not in profile_json['tickers']):
             return []
-        filings = {f['accessionNumber'].replace('-',''):f for f in SecAdapter._recent(profile)}
+        filings = {f['accessionNumber'].replace('-',''):f for f in SecAdapter._recent(profile_json)}
     except (AttributeError, IndexError, KeyError, OSError, TypeError, ValueError):
         return []
+    allowed_forms = (set(profile.sec_forms) if _is_non_dividend(profile)
+                     else {'8-K','8-K/A','6-K','6-K/A','10-Q','10-Q/A'})
     pattern = re.compile(rf'/Archives/edgar/data/{cik}/(\d{{18}})/([A-Za-z0-9_.-]+\.(?:html?|pdf))',re.I)
     results = []
     for hit in hits:
@@ -499,23 +569,28 @@ def sec_release_options(hits,row,cache,start,end):
             continue
         filing = filings.get(found[1],{})
         day = exact_day(filing.get('filingDate'))
-        if not day or not start<=day<=end or filing.get('form') not in ('8-K','8-K/A','6-K','6-K/A','10-Q','10-Q/A'):
+        if not day or not start<=day<=end or filing.get('form') not in allowed_forms:
             continue
         results.append({**action('read_indexed_sec_release',url,'Read SEC filing or exhibit',sha,109,published=str(day)),
                         'filing':filing,'sec_identity_url':identity_url})
     return ranked(results)
 
 
-def execute_indexed_sec_release(spec,row,fetcher,start,end):
-    if sec_release_options([{'normalized_url':spec['url']}],row,fetcher.cache_dir,start,end)!=[spec]:
+def execute_indexed_sec_release(spec,row,fetcher,start,end,*,profile=None):
+    if sec_release_options([{'normalized_url':spec['url']}],row,fetcher.cache_dir,start,end,profile=profile)!=[spec]:
         raise ValueError('SEC search URL is not bound to a scoped filing')
     filing = spec['filing']
     doc = fetcher.fetch(spec['url'],source_type=SourceType.REGULATOR,step='research_read_indexed_sec_release',
                         published_at=spec['published'],form=filing['form'],items=filing.get('items') or '',
                         accession=filing['accessionNumber'])
-    candidate = _candidate(doc) if not preferred_headline(doc) else None
+    if _is_non_dividend(profile):
+        candidate = _ca_candidate(doc, profile, ticker=row.get('ticker', ''), anchor=spec['published'])
+        miss_outcome = f'no_{profile.profile_key}_evidence'
+    else:
+        candidate = _candidate(doc) if not preferred_headline(doc) else None
+        miss_outcome = 'no_dividend_evidence'
     return dict(url=doc.url,sha256=doc.sha256 or None,options=[],candidate=candidate,lead=None,
-                outcome='official_candidate' if candidate else doc.error or 'no_dividend_evidence',
+                outcome='official_candidate' if candidate else doc.error or miss_outcome,
                 sec_identity=dict(url=spec['sec_identity_url'],sha256=spec['origin']))
 
 
@@ -553,7 +628,7 @@ def assess_candidate(candidate, cache):
                                    set(e.get('grounding_rejections',[]))))
         for e in events], unbound_declaration=any(t['declaration']['recognized'] for t in traces) and not events)
 
-def inspect_pinned(spec,home,cache,start,end,model,ticker,case_id):
+def inspect_pinned(spec,home,cache,start,end,model,ticker,case_id,*,profile=None):
     from .research_resolution import semantic_check
     url,sha,day=spec['url'],spec['snapshot_sha256'],exact_day(spec.get('published'))
     obs=dict(url=url,sha256=sha,outcome='no_eligible_passage',options=[],candidate=None,lead=None)
@@ -564,20 +639,32 @@ def inspect_pinned(spec,home,cache,start,end,model,ticker,case_id):
                           http_status=meta.get('http_status'),legacy_sidecar='content_encoding' not in meta)
     if parsed['quality_status']!='ok':return obs
     text=parsed['text']
-    if not reviewable(text):return obs
+    if not ca_reviewable(text, profile):return obs
     doc=SourceDocument(SourceDocument.make_id(url,raw),url,SourceType.ISSUER,meta['fetched_at'],meta['http_status'],True,text=text,snapshot_path=str(snapshot))
-    if preferred_headline(doc):return obs
+    if not _is_non_dividend(profile) and preferred_headline(doc):return obs
     item=dict(url=url,sha256=sha,publication_date=day.isoformat(),field_suggestions=[])
-    read=semantic_check(model,ticker,case_id,item,text)
+    if _is_non_dividend(profile):
+        from .ca_resolution import ca_semantic_check
+        read = ca_semantic_check(model, ticker, case_id, item, text, profile)
+        event_hint = profile.action_type
+    else:
+        read=semantic_check(model,ticker,case_id,item,text)
+        event_hint = 'cash_dividend'
     obs.update(context_assessment=read,outcome='model_passage_'+read.get('kind',read['status']))
     if read['status']=='grounded_proposal' and read['kind']=='current':
+        if _is_non_dividend(profile):
+            item['field_suggestions'] = [
+                {'field': k, 'value': detail['value'], 'quote': detail['quote'],
+                 'span': detail['span'], 'extractor': 'model_passage_v1'}
+                for k, detail in (read.get('proposed_terms') or {}).items()
+            ]
         item.update(status='needs_event_review',doc_id=doc.doc_id,source_type=SourceType.ISSUER.value,
-            accession=None,fetched_at=doc.fetched_at,event_type_hint='cash_dividend',
+            accession=None,fetched_at=doc.fetched_at,event_type_hint=event_hint,
             event_flags=['model_only_research_proposal'],competing_components=[],discovery_context=read)
         obs.update(candidate=item,outcome='model_challenges_rule_exclusion')
     return obs
 
-def initial_options(row,home,start,end,cache,fetcher):
+def initial_options(row,home,start,end,cache,fetcher,*,profile=None):
     if not home or not fetcher:return []
     # A denied/challenged host is not an invitation to try neighboring paths.
     if any(a['step']=='official_ir_home' and (a['outcome'] in ('ACCESS_DENIED','ROBOTS_DISALLOWED')
@@ -597,18 +684,32 @@ def initial_options(row,home,start,end,cache,fetcher):
         if not c.get('in_window') or (c['url'],c['sha256']) in known or legal(home,c['url'])!=c['url']:continue
         try:
             from .research_resolution import pinned_text
-            if reviewable(pinned_text(cache,c['url'],c['sha256'])):
-                items.append(reread_option(c['url'],c['sha256'],c['published']))
+            if ca_reviewable(pinned_text(cache,c['url'],c['sha256']), profile):
+                if not _is_non_dividend(profile) and re.search(r'/(?:dividend-history|dividend_history)(?:/|$|\\.)',
+                             urlsplit(c['url']).path, re.I):
+                    items.append(action('search_archive',c['url'],
+                                        'Issuer dividend history navigation',
+                                        'standard publisher index',100))
+                else:
+                    items.append(reread_option(c['url'],c['sha256'],c['published']))
         except (OSError,TypeError,ValueError,KeyError):continue
     for attempt in row['attempts']:
-        if attempt.get('step') in ('official_ir_home','official_ir_archive_page'):
+        if attempt.get('step') in ('official_ir_home','official_ir_archive_page','official_ir_root','official_ir_announcement'):
+            metadata = attempt.get('document') or {}
+            if attempt.get('http_status') == 200 and metadata.get('sha256'):
+                try:
+                    raw, _, _ = pinned_pair(cache,attempt['url'],metadata['sha256'])
+                    items.extend(markup_options(raw,attempt['url'],home,start,end,metadata['sha256'],profile=profile))
+                except (OSError,ValueError,KeyError,TypeError):
+                    pass
+        if attempt.get('step') in ('official_ir_home','official_ir_archive_page','official_ir_root','official_ir_announcement'):
             lead=redirect_option(attempt.get('url',''),attempt.get('detail'),home,'search_archive','Publisher redirected its archive')
             if lead:items.append(lead)
     items.append(action('search_sitemap',origin+'/sitemap.xml','Find publisher sitemap','standard publisher index',46))
     for page in row['ir'].get('archive_pages',[]):
         try:
             body,_,_=pinned_pair(cache,page['url'],page['sha256'])
-            items.extend(markup_options(body,page['url'],home,start,end,page['sha256']))
+            items.extend(markup_options(body,page['url'],home,start,end,page['sha256'],profile=profile))
         except (OSError,ValueError,TypeError):continue
     return ranked(items)
 
@@ -684,7 +785,7 @@ def _table_candidate(doc, start, end):
     }
 
 
-def execute(spec,home,fetcher,start,end):
+def execute(spec,home,fetcher,start,end,*,profile=None,ticker=''):
     url=spec['url'];kind=spec['tool']
     if kind not in TYPES or legal(home,url)!=url:raise ValueError("out-of-scope tool action")
     doc=fetcher.fetch(url,source_type=SourceType.ISSUER,step='research_'+kind,title=spec['label'])
@@ -701,22 +802,32 @@ def execute(spec,home,fetcher,start,end):
     # Validate captured bytes against their durable transport sidecar before use.
     raw,_,_=pinned_pair(fetcher.cache_dir,url,doc.sha256)
     if kind in ('search_sitemap','search_feed'):
-        options,obs['outcome']=xml_options(raw,url,home,start,end,doc.sha256)
+        options,obs['outcome']=xml_options(raw,url,home,start,end,doc.sha256,profile=profile)
         obs['options']=ranked(options);return obs
     if kind in ('search_site','search_archive'):
         if doc.content_quality not in ('','ok','js_shell','template_shell'):return obs
-        options=markup_options(raw,url,home,start,end,doc.sha256)
+        options=markup_options(raw,url,home,start,end,doc.sha256,profile=profile)
         if kind=='search_archive' and not any(item['tool']=='read_release' for item in options):
             for sitemap in fetcher.robots.advertised_sitemaps(url)[:12]:
                 if (target:=legal(home,sitemap)) and (option:=sitemap_option(target,'','publisher robots.txt')):
                     options.append(option)
         obs['options']=ranked(options);obs['outcome']='publisher_links'
-        if kind=='search_archive' and _DIVIDEND_HISTORY.search(terms(url,'')):
+        if not _is_non_dividend(profile) and kind=='search_archive' and _DIVIDEND_HISTORY.search(terms(url,'')):
             ref=dict(url=url,sha256=doc.sha256,format='html_table')
             if rows:=reproduce_dividend_registry(fetcher.cache_dir,ref):
                 obs.update(dividend_registry=ref,registry_rows=len(rows))
-            # The dividend-history table itself is evidence, not just navigation:
-            # promote the window-dated row to a candidate.
+            news_indexes=[
+                item for item in options
+                if item.get('tool')=='search_archive'
+                and re.search(r'/(?:investor-news|news|press-releases?)(?:/|$)',
+                              urlsplit(item.get('url') or '').path, re.I)]
+            if news_indexes:
+                for item in news_indexes:
+                    item['rank']=max(item.get('rank',0),130)
+                obs['options']=ranked(options)
+                obs['outcome']='publisher_links'
+                obs['history_navigation_only']=True
+                return obs
             if doc.content_quality in ('', 'ok') and (cand := _table_candidate(doc, start, end)):
                 obs.update(outcome='official_candidate', candidate=cand)
         return obs
@@ -725,23 +836,47 @@ def execute(spec,home,fetcher,start,end):
         if option:=linked_release_pdf(raw,url,doc.sha256,start,end):
             obs['options'].append(option)
     if doc.content_quality not in ('','ok'):return obs
-    cand=_candidate(doc)
+    cand = _ca_candidate(doc, profile, ticker=ticker, anchor=spec.get('published')) if _is_non_dividend(profile) else _candidate(doc)
+    if (not _is_non_dividend(profile) and not cand and doc.ok and doc.content_quality in ('', 'ok')
+            and reviewable(doc.text) and re.search(r'\bper\s+share\b', doc.text, re.I)):
+        cand = {
+            "status": "needs_event_review", "doc_id": doc.doc_id,
+            "source_type": doc.source_type.value, "url": doc.url,
+            "sha256": doc.sha256, "accession": doc.accession or None,
+            "publication_date": doc.published_at, "fetched_at": doc.fetched_at,
+            "event_type_hint": "CASH_DIVIDEND", "event_flags": [],
+            "competing_components": [], "field_suggestions": [],
+        }
     day,basis=_issuer_publication(raw,url)
+    if day is None and not basis:
+        hinted = exact_day(spec.get('url_date_hint') or spec.get('published'))
+        if hinted and start <= hinted <= end:
+            day, basis = hinted, 'search/archive URL date hint'
     feed_day=exact_day(spec.get('published'))
     if day and feed_day and day!=feed_day:day,basis=None,'publisher_dates_disagree'
     elif day is None and basis is None and feed_day:day,basis=feed_day,'publisher feed entry'
-    # A candidate missing its amount is a partial read (e.g. a "from $X to $Y"
-    # increase the sentence rules did not match). Still emit the candidate, but
-    # offer the model a chance to read the raw wording and fill the gap.
-    missing_amount = cand is not None and not any(
-        s.get("field") == "distribution_amount" for s in cand.get("field_suggestions", []))
-    if not cand or missing_amount:
-        if day and start<=day<=end and not preferred_headline(doc) and reviewable(doc.text):
-            obs['options']=[reread_option(url,doc.sha256,day.isoformat())]
-        if not cand:
-            obs['outcome']='no_dividend_evidence';return obs
-    reason=('different_security_class' if preferred_headline(doc) else (basis or 'publication_date_unresolved') if not day
-            else 'outside_disclosure_window' if not start<=day<=end else 'stale_event_dates' if _stale_candidate(cand,start) else None)
+    if day:
+        fetcher.recorder.attempts[-1].document['published'] = day.isoformat()
+    if _is_non_dividend(profile):
+        from .ca_profiles import required_fields_complete
+        missing_req = cand is not None and not required_fields_complete(profile, [cand])
+        if not cand or missing_req:
+            if day and start<=day<=end and ca_reviewable(doc.text, profile):
+                obs['options']=[reread_option(url,doc.sha256,day.isoformat())]
+            if not cand:
+                obs['outcome']=f'no_{profile.profile_key}_evidence';return obs
+        reason=((basis or 'publication_date_unresolved') if not day
+                else 'outside_disclosure_window' if not start<=day<=end else None)
+    else:
+        missing_amount = cand is not None and not any(
+            s.get("field") == "distribution_amount" for s in cand.get("field_suggestions", []))
+        if not cand or missing_amount:
+            if day and start<=day<=end and not preferred_headline(doc) and reviewable(doc.text):
+                obs['options']=[reread_option(url,doc.sha256,day.isoformat())]
+            if not cand:
+                obs['outcome']='no_dividend_evidence';return obs
+        reason=('different_security_class' if preferred_headline(doc) else (basis or 'publication_date_unresolved') if not day
+                else 'outside_disclosure_window' if not start<=day<=end else 'stale_event_dates' if _stale_candidate(cand,start) else None)
     if reason:
         obs.update(outcome=reason,lead=dict(url=url,sha256=doc.sha256,doc_id=doc.doc_id,reason=reason))
     else:
