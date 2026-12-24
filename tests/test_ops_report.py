@@ -34,7 +34,7 @@ class OpsReportTests(unittest.TestCase):
             self.assertEqual(payload["ir"]["last_verified_coverage"], "46/46")
             self.assertEqual(len(payload["ir"]["review"]), 8)
             self.assertEqual(payload["counts"]["rows"], 353)  # 229 CA11 + 80 legacy + 18 CA-expanded + 6 English + 20 holdout
-            self.assertEqual(payload["counts"]["verified"], 303)
+            self.assertEqual(payload["counts"]["verified"], 306)
             self.assertLess(payload["versions"]["snapshot_total_bytes"], 2 * 1024 * 1024)
             self.assertIn("CA Ops Report", (Path(td) / "ops.md").read_text())
 

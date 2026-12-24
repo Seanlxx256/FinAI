@@ -4,15 +4,15 @@
 
 ## 11-CA 主正确率（2026-12-24，229 条 review-candidate GT）
 
-页面当前主结果是无后处理补丁的 **clean live baseline**：**206/229 = 89.96%**，A/B/C/D = **119/87/23/0**（`gpt-6.1-sol`，4 workers，pypdf 可用、exchange-notice recovery 默认开启；单次连续 229 全量，0 failed/timeout）。A=全部适用required正确有值，B=当日可得required全部找对但部分未披露，C=未找全/取错；D为不参与引擎字段评分的记录，单列排除。页面按类型显示A/B/C/D，行详情显示分组。原有事件召回、字段值/状态准确率、误填和显式证据指标仍作诊断，A/B不代表无误填或自动READY。
+页面当前主结果是无后处理补丁的 **clean live baseline**：**209/229 = 91.27%**，A/B/C/D = **123/86/20/0**（`gpt-6.1-sol`，4 workers，pypdf 可用、exchange-notice recovery 与 web-search fallback 默认开启；单次连续 229 全量，0 failed/timeout）。A=全部适用required正确有值，B=当日可得required全部找对但部分未披露，C=未找全/取错；D为不参与引擎字段评分的记录，单列排除。页面按类型显示A/B/C/D，行详情显示分组。原有事件召回、字段值/状态准确率、误填和显式证据指标仍作诊断，A/B不代表无误填或自动READY。
 
-**口径**：这不是离线修补后的 219/229 诊断快照；219 快照仍保留在 [ca-11-blind-snapshot](../reports/ca-11-blind-snapshot/README.md) 供对比。页面数据来自 [ca-live-baseline-snapshot-20261224](../reports/ca-live-baseline-snapshot-20261224/README.md)；GT 仍为 `REVIEW_CANDIDATE_NOT_FROZEN`，冻结指针未改。协议见 [ca-live-baseline-protocol-20261224](../docs/ca-live-baseline-protocol-20261224.md)，详细报告见 [ca-live-baseline-20261224](../reports/ca-live-baseline-20261224/README.md)。本文件下方 2026-12-18 及更早的历史段落保留原貌，当前数字以本段和 `webapp/data.json` 为准。完整评分规范见 [设计文档](../docs/ca-required-completeness-scoring-20261218.md)。
+**口径**：这不是离线修补后的 219/229 诊断快照；219 快照仍保留在 [ca-11-blind-snapshot](../reports/ca-11-blind-snapshot/README.md) 供对比。页面数据来自 [ca-live-baseline-snapshot-20261225](../reports/ca-live-baseline-snapshot-20261225/README.md)；GT 仍为 `REVIEW_CANDIDATE_NOT_FROZEN`，冻结指针未改。协议见 [ca-live-baseline-protocol-20261224](../docs/ca-live-baseline-protocol-20261224.md)，详细报告见 [ca-live-baseline-20261225](../reports/ca-live-baseline-20261225/README.md)。本文件下方 2026-12-18 及更早的历史段落保留原貌，当前数字以本段和 `webapp/data.json` 为准。完整评分规范见 [设计文档](../docs/ca-required-completeness-scoring-20261218.md)。
 
 ## 数据来源（均可复现）
 
 | 数据 | 来源 |
 |---|---|
-| CA11 229 review-candidate | 当前 clean live baseline：`reports/ca-live-baseline-snapshot-20261224/`（206/229）；离线诊断快照另存 `reports/ca-11-blind-snapshot/`（219/229）。GT：`reports/ca-final-target-retest-20261223/groundtruth-229-candidate.json`，**review candidate not frozen** |
+| CA11 229 review-candidate | 当前 clean live baseline：`reports/ca-live-baseline-snapshot-20261225/`（209/229）；上一版 `reports/ca-live-baseline-snapshot-20261224/`（206/229）；离线诊断快照另存 `reports/ca-11-blind-snapshot/`（219/229）。GT：`reports/ca-final-target-retest-20261223/groundtruth-229-candidate.json`，**review candidate not frozen** |
 | 40 笔股息权威跑 | `reports/run-snapshot-2026-12-16/`（**core6 rules-only run，2026-12-16，36/40**；announcement/amount/ex-date/record/pay/currency 六个核心字段；旧 4-core LLM agent run 保存在 git 历史与 `reports/full40-auto-results.json`）|
 | 证据 URL | discovery 候选的 accession（SEC 归档目录）/ 发行人 Q4 feed |
 | 置信度 | 完整性 2 + 权威性 2 + 一致性 1（满分 5）|

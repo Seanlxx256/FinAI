@@ -12,9 +12,12 @@
 > not the agent's primary score. The primary KPI is the no-postprocessing live
 > baseline from `tools/run_ca_live_baseline.py`; protocol in
 > [`docs/ca-live-baseline-protocol-20261224.md`](docs/ca-live-baseline-protocol-20261224.md).
-> The clean no-postprocessing live baseline on `gpt-6.1-sol` is **206/229 =
-> 89.96%** (4 workers, pypdf + exchange-notice recovery default-on); historical
-> `deepseek-v4.1-flash` raw live was 176/229.
+> The current clean no-postprocessing live baseline on `gpt-6.1-sol` is
+> **209/229 = 91.27%** (A123/B86/C20/D0, 4 workers, pypdf + exchange-notice
+> recovery + web-search fallback default-on; see
+> [`reports/ca-live-baseline-20261225/README.md`](reports/ca-live-baseline-20261225/README.md)).
+> The previous clean baseline was 206/229; historical `deepseek-v4.1-flash`
+> raw live was 176/229.
 
 CA Evidence is an independent Python project for finding, extracting, and verifying
 corporate actions from documentary evidence. The implemented verification

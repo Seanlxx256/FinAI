@@ -1,5 +1,10 @@
 # CA live baseline — 2026-12-24 (no postprocessing)
 
+> **Superseded as primary baseline by the 2026-12-25 default web-search run
+> (209/229, `reports/ca-live-baseline-20261225/`).** This file remains the
+> detailed record of the clean 206 baseline and its pypdf/exchange-notice
+> history.
+
 **Primary KPI:** one uninterrupted, current-code, 229-task blind live run with
 **no offline repair layer**, four workers, `gpt-6.1-sol` (OpenAI / `macos_curl`),
 pypdf available, and exchange-notice recovery default-on.

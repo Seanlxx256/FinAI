@@ -85,3 +85,21 @@ KPI. The clean primary remains **206/229** and the webapp still points to it.
 2. Run one fresh full 229 with `--web-search` while the network is stable to
    validate the +2/3 vs the 206 baseline as a single clean run.
 3. Continue M&A identity/date verification and leave GT/source conflicts alone.
+
+## 2026-12-25 follow-up — default-on, clean 209/229
+
+The fallback was further hardened: the second query became a
+`site:prnewswire.com` dividend search and a third exact quarterly-cash query
+was added; ticker matching now requires a domain label (not a substring) and
+the page must mention the issuer ticker or all distinctive company-name
+tokens. The 60k token cap makes the extra queries fit. The 6-case targeted
+validation gave **4/6 A: NEE, MCD, DOV, MAR**; GNTY and LQR remain C.
+
+The new default-config full run
+`runs/ca-live-baseline-4w-websearch2-20261224` gave **209/229 = 91.27%**
+(A123/B86/C20/D0, 223 event found, 713/746 contract value, 571/746 strict,
+931/976 status, 9 fabricated, 0 failed/timeout, 37.38 min). Web search
+triggered on 12 tasks and recovered 5 C→A (DOV, MAR, MCD, MSFT, NEE). The
+clean primary baseline is now 209; see
+`reports/ca-live-baseline-20261225/README.md`. The two variance regressions
+(IBCP A→C, ILMN `stock_rate="1/6"` B→C) are recorded there.

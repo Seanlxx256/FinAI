@@ -89,14 +89,21 @@ credential/provider, because the historical 229 baseline used
 `gpt-6.1-sol` (OpenAI). A model change is a new baseline, not a paired
 comparison.
 
-## Current status (2026-12-24)
+## Current status (2026-12-25)
 
-The local OpenAI credential recovered during the session. The **clean primary
-baseline** is now one uninterrupted 229-task no-postprocessing run at
-**4 workers with `gpt-6.1-sol`**: **206/229 = 89.96%**
-(A119/B87/C23/D0), 2691.15s (44.85 min), 818 calls, 0 failed/timeout.
-`exchange_notices` is default-on and pypdf is present; no offline repair was
-applied. See `reports/ca-live-baseline-20261224/README.md`.
+The **clean primary baseline** is now the default-config single 229-task
+no-postprocessing run at **4 workers with `gpt-6.1-sol`**: **209/229 = 91.27%**
+(A123/B86/C20/D0), 2242.88s (37.38 min), 850 calls, 0 failed/timeout,
+937,399 input / 142,903 output tokens. Default config: pypdf present,
+`exchange_notices=true`, `web_search=true` (three fallback queries, 60k
+per-case token cap, 8 calls), no offline repair. See
+`reports/ca-live-baseline-20261225/README.md`.
+
+The previous clean baseline (2026-12-24) was 206/229 (A119/B87/C23/D0),
+2691.15s: same model/workers with pypdf + exchange notices, no web search.
+The 2026-12-25 run changes 5 C→A (DOV, MAR, MCD, MSFT, NEE), 1 A→C (IBCP) and
+1 B→C (ILMN stock_rate slash-form variance), net +3. See
+`reports/ca-live-baseline-20261224/README.md` for that run's history.
 
 The first raw run (before the pypdf path fix and before exchange notices were
 default-on) was 189/229 (A112/B77/C40/D0), 2971.86s, 805 calls. It exposed
@@ -142,3 +149,21 @@ were the only C→A gains. The resulting repaired composite 208/229 is
 diagnostic only. The clean primary remains **206/229**, and the webapp points
 at that clean snapshot. See
 `reports/ca-live-baseline-20261224/web-search-fallback.md`.
+
+## 2026-12-25 default web-search run
+
+The fallback was hardened and made default-on: three queries (general →
+`site:prnewswire.com` dividend → PRNewswire quarterly cash dividend), a
+ticker-domain fix, an issuer-name/ticker mention gate, and a 60k token cap.
+The 6-case targeted validation gave **4/6 A (NEE, MCD, DOV, MAR)**;
+GNTY and LQR remain C (robots / 302 / no usable wire).
+
+The clean 229 run `runs/ca-live-baseline-4w-websearch2-20261224` then gave
+**209/229 (A123/B86/C20/D0)**, 223 event found, 713/746 contract value,
+571/746 strict explicit, 931/976 status, 9 fabricated fields, 0 failed/timeout.
+Web search triggered on 12 tasks and recovered 5 C→A (DOV, MAR, MCD, MSFT,
+NEE); no postprocessing was applied. One A→C (IBCP M&A identity variance) and
+one B→C (ILMN `stock_rate` returned as `"1/6"`, a canonicalization gap) are
+recorded in the run summary; a generic slash-fraction normalizer is the next
+loop fix. The webapp points at the tracked snapshot
+`reports/ca-live-baseline-snapshot-20261225/`.
