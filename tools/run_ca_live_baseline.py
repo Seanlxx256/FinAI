@@ -210,6 +210,8 @@ def _child_cmd(task, run_dir: Path, args, gt_file: Path, case_dir: Path, cache_d
         cmd.append("--step-critic")
     if getattr(args, "exchange_notices", False):
         cmd.append("--exchange-notices")
+    if getattr(args, "web_search", False):
+        cmd.append("--web-search")
     return cmd
 
 
@@ -336,6 +338,7 @@ def assemble(run_dir: Path, tasks, args, gt_file: Path, execution):
         "llm_planner": True, "review_candidates": bool(getattr(args, "review_candidates", False)),
         "step_critic": bool(getattr(args, "step_critic", False)),
         "exchange_notices": bool(getattr(args, "exchange_notices", False)),
+        "web_search": bool(getattr(args, "web_search", False)),
         "execution": {"completed": sum(1 for e in execution if e["status"] in ("COMPLETED", "RESUMED")),
                       "failed": sum(1 for e in execution if e["status"] == "FAILED"),
                       "timeout": sum(1 for e in execution if e["status"] == "TIMEOUT"),
@@ -371,6 +374,8 @@ def main():
                     help="MIAX/OCC exchange-notice recovery (default ON, matching current live loop)")
     ap.add_argument("--no-exchange-notices", dest="exchange_notices", action="store_false",
                     help="Disable exchange-notice recovery for a controlled comparison")
+    ap.add_argument("--web-search", action="store_true",
+                    help="Enable the OpenAI web-search fallback for empty captures (pilot)")
     ap.add_argument("--skip-eval", action="store_true")
     ap.add_argument("--max-model-calls", type=int, default=DEFAULT_BUDGETS["model_calls_per_case"])
     ap.add_argument("--max-model-tokens", type=int, default=DEFAULT_BUDGETS["model_tokens_per_case"])
@@ -407,6 +412,7 @@ def main():
         "workers": args.workers, "model": args.model, "workers_max": 4,
         "review_candidates": bool(args.review_candidates), "step_critic": bool(args.step_critic),
         "exchange_notices": bool(args.exchange_notices),
+        "web_search": bool(args.web_search),
         "budgets": budgets, "no_offline_postprocessing": True,
         "model_env_exists": Path(args.model_env).is_file(),
         "task_ids": [t["task_id"] for t in tasks],

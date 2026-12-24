@@ -210,6 +210,7 @@ def _run_one_task(
     builtin_ciks: dict,
     builtin_homes: dict,
     shared_model,
+    web_model=None,
     cache_dir: Path,
     out_dir: Path,
     access_batch: SourceAccessBatch,
@@ -294,6 +295,31 @@ def _run_one_task(
             entry={**entry,"ir_home":recovered_home}
             ir_host=urlsplit(recovered_home).netloc
             ir_fetcher=issuer_factory(ir_host)
+    if not daily_runtime and not capture["docs"] and web_model is not None:
+        from d2d.ca_web_fallback import discover_web_documents
+        from d2d.model import SourceType
+
+        def _fetch_web_result(url, host):
+            if host in ("www.sec.gov", "sec.gov", "data.sec.gov"):
+                return sec_fetcher.fetch(url, source_type=SourceType.REGULATOR,
+                                         step="web_fallback_sec", published_at=ann_date)
+            return issuer_factory(host).fetch(url, source_type=SourceType.ISSUER,
+                                              step="web_fallback_issuer", published_at=ann_date)
+
+        web_cik = (reg_cik or ((capture.get("report") or {}).get("securities") or [{}])[0]
+                   .get("sec", {}).get("cik"))
+        web_docs, web_audit = discover_web_documents(
+            ticker, capture.get("company_name") or entry.get("name") or ticker,
+            ann_date, web_model, _fetch_web_result, cik=web_cik)
+        _save_json(out_dir / "source-diagnostics" / (task.task_id + ".web-search.json"), web_audit)
+        if web_docs:
+            capture["docs"].extend(web_docs)
+            current_discovery = str(capture.get("discovery") or "NONE")
+            if "WEB_SEARCH" not in current_discovery:
+                capture["discovery"] = (
+                    f"{current_discovery}+WEB_SEARCH"
+                    if current_discovery and current_discovery != "NONE" else "WEB_SEARCH")
+            print(f"[ca-blind] web fallback added {len(web_docs)} doc(s) for {task.task_id}", flush=True)
     _save_json(out_dir / "source-diagnostics" / (task.task_id + ".json"), capture["report"])
 
     # Stage 2a: Blind 11-family CA routing (rules + Form/Item priors; tiny LLM router only if empty/ambiguous)
@@ -699,6 +725,9 @@ def main() -> None:
                          "the gate only runs for empty/special-cash-incomplete captures.")
     ap.add_argument("--no-exchange-notices", dest="exchange_notices", action="store_false",
                     help="Disable exchange-notice recovery for a controlled comparison.")
+    ap.add_argument("--web-search", action="store_true",
+                    help="Enable the OpenAI Responses web-search fallback for empty captures "
+                         "(off by default while being validated)")
     ap.add_argument("--max-sec-requests", type=int, default=500)
     ap.add_argument("--ledger-db", type=Path, default=None,
                     help="Optional SQLite path to append 11-CA predictions into d2d.ledger")
@@ -749,6 +778,14 @@ def main() -> None:
     ref_task_ids = [task.task_id for task in tasks for _ in task.reference_ids]
 
     shared_model, model_cfg = _build_model_client(args, out_dir)
+    web_model = None
+    if getattr(args, "web_search", False) and shared_model is not None:
+        factory = getattr(shared_model.client, "web_search_client", None)
+        if callable(factory):
+            try:
+                web_model = SharedClient(shared_model.path, factory(), shared_model.calls, shared_model.tokens)
+            except Exception as exc:
+                print(f"[ca-blind][WARN] web search unavailable: {type(exc).__name__}: {exc}", flush=True)
     builtin_ciks, _builtin_homes = security_master_defaults()
     builtin_homes = security_master_merged_ir()
     builtin_ciks = {**security_master_historical(), **builtin_ciks}
@@ -790,6 +827,7 @@ def main() -> None:
                 builtin_ciks=builtin_ciks,
                 builtin_homes=builtin_homes,
                 shared_model=shared_model,
+                web_model=web_model,
                 cache_dir=cache_dir,
                 out_dir=out_dir,
                 access_batch=access_batch,
