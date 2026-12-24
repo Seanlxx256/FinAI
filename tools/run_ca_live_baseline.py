@@ -89,7 +89,8 @@ def _sha256(path: Path) -> str:
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def build_plan(snapshot_dir: Path = SNAPSHOT, gt_path: Path = GROUNDTRUTH, limit: int = 0):
+def build_plan(snapshot_dir: Path = SNAPSHOT, gt_path: Path = GROUNDTRUTH, limit: int = 0,
+               task_ids: set[str] | None = None):
     """Create one task per evaluation-unit ID, using only GT + task mapping.
 
     It does NOT read the snapshot's predictions.  A task normally has one
@@ -128,6 +129,11 @@ def build_plan(snapshot_dir: Path = SNAPSHOT, gt_path: Path = GROUNDTRUTH, limit
             "reference_ids": rids,
             "references": task_refs,
         })
+    if task_ids:
+        tasks = [t for t in tasks if t["task_id"] in task_ids]
+        unknown = sorted(set(task_ids) - {t["task_id"] for t in tasks})
+        if unknown:
+            raise ValueError(f"unknown --task-id: {unknown[:5]}")
     if limit and limit > 0:
         tasks = tasks[:limit]
     selected_ids = {rid for t in tasks for rid in t["reference_ids"]}
@@ -181,7 +187,7 @@ def prepare(run_dir: Path, tasks, selected_refs, selected_mapping, gt_path: Path
 
 
 def _child_cmd(task, run_dir: Path, args, gt_file: Path, case_dir: Path, cache_dir: Path):
-    return [
+    cmd = [
         sys.executable, str(RUNNER),
         "--groundtruth", str(gt_file),
         "--out-dir", str(case_dir),
@@ -198,6 +204,13 @@ def _child_cmd(task, run_dir: Path, args, gt_file: Path, case_dir: Path, cache_d
         "--max-families", str(args.budgets["max_families"]),
         "--max-sec-requests", str(args.budgets["max_sec_requests"]),
     ]
+    if getattr(args, "review_candidates", False):
+        cmd.append("--review-candidates")
+    if getattr(args, "step_critic", False):
+        cmd.append("--step-critic")
+    if getattr(args, "exchange_notices", False):
+        cmd.append("--exchange-notices")
+    return cmd
 
 
 def run_case(task, run_dir: Path, args, gt_file: Path, cache_dir: Path):
@@ -320,6 +333,9 @@ def assemble(run_dir: Path, tasks, args, gt_file: Path, execution):
         "note": "raw per-case blind-runner outputs merged; no residual/normalization/evidence-recovery layer applied",
         "tasks": len(tasks), "references": sum(len(t["reference_ids"]) for t in tasks),
         "workers": args.workers, "budgets": args.budgets, "model": args.model,
+        "llm_planner": True, "review_candidates": bool(getattr(args, "review_candidates", False)),
+        "step_critic": bool(getattr(args, "step_critic", False)),
+        "exchange_notices": bool(getattr(args, "exchange_notices", False)),
         "execution": {"completed": sum(1 for e in execution if e["status"] in ("COMPLETED", "RESUMED")),
                       "failed": sum(1 for e in execution if e["status"] == "FAILED"),
                       "timeout": sum(1 for e in execution if e["status"] == "TIMEOUT"),
@@ -342,8 +358,16 @@ def main():
     ap.add_argument("--model", choices=("auto", "required", "off"), default="required")
     ap.add_argument("--model-env", type=Path, default=ROOT / ".env.ca-evidence")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--task-id", action="append", default=[],
+                    help="Run only the named evaluation-unit task(s); repeatable")
     ap.add_argument("--resume", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--review-candidates", action="store_true",
+                    help="Enable the existing semantic candidate-review LLM pass")
+    ap.add_argument("--step-critic", action="store_true",
+                    help="Enable the existing per-step LLM critic pass")
+    ap.add_argument("--exchange-notices", action="store_true",
+                    help="Enable the existing MIAX/OCC exchange-notice recovery path")
     ap.add_argument("--skip-eval", action="store_true")
     ap.add_argument("--max-model-calls", type=int, default=DEFAULT_BUDGETS["model_calls_per_case"])
     ap.add_argument("--max-model-tokens", type=int, default=DEFAULT_BUDGETS["model_tokens_per_case"])
@@ -372,11 +396,14 @@ def main():
     args.budgets = budgets
 
     all_refs = read_json(args.groundtruth).get("references") or []
-    tasks, selected_refs, selected_mapping = build_plan(args.snapshot_dir, args.groundtruth, args.limit)
+    tasks, selected_refs, selected_mapping = build_plan(
+        args.snapshot_dir, args.groundtruth, args.limit, set(args.task_id) or None)
     run_dir = args.run_dir if args.run_dir.is_absolute() else (ROOT / args.run_dir)
     plan = {
         "run_dir": str(run_dir), "tasks": len(tasks), "references": len(selected_refs),
         "workers": args.workers, "model": args.model, "workers_max": 4,
+        "review_candidates": bool(args.review_candidates), "step_critic": bool(args.step_critic),
+        "exchange_notices": bool(args.exchange_notices),
         "budgets": budgets, "no_offline_postprocessing": True,
         "model_env_exists": Path(args.model_env).is_file(),
         "task_ids": [t["task_id"] for t in tasks],
@@ -386,6 +413,16 @@ def main():
         return 0
     if not Path(args.model_env).is_file() and args.model != "off":
         raise SystemExit(f"model env file not found: {args.model_env}")
+    # pypdf is intentionally vendored under the git-ignored docs/_pypdf path.
+    # Without it, SEC 12(k) trading-suspension PDFs silently parse to empty
+    # text and every TRADING_SUSPENSION case looks like an event miss.
+    if any(r.get("action_type") == "TRADING_SUSPENSION" for r in selected_refs):
+        sys.path.insert(0, str(ROOT / "docs" / "_pypdf"))
+        try:
+            import pypdf  # noqa: F401
+        except ImportError:
+            raise SystemExit("missing pypdf: install into docs/_pypdf (pip install --target docs/_pypdf pypdf) "
+                             "before a baseline that includes TRADING_SUSPENSION")
     if args.model != "off" and not os.environ.get("CA_EVIDENCE_MODEL_API_KEY"):
         print("[live-baseline] note: model credentials are read from --model-env by each child runner", flush=True)
     gt_file = prepare(run_dir, tasks, selected_refs, selected_mapping, args.groundtruth,

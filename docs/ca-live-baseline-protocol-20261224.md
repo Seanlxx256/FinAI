@@ -66,10 +66,12 @@ tokens, 4 research actions, 2 research plans, 30s research budget, 8 filings,
 
 ## Concurrency (validated vs not yet validated)
 
-- **2 workers** is the canonical baseline setting.
-- **4 workers** is allowed by the runner for a pilot; expected full-run wall
-  time is ~25–35 min if SEC and provider limits hold, vs 45–55 min at 2. Do a
-  20–30-case pilot before using 4 for a full baseline.
+- **4 workers** was validated on 2026-12-24: a 20-case pilot completed 20/20
+  (0 failed/timeout) in 120s; the full 229 run at 4 workers completed 229/229
+  in 2971.86s (49.5 min), with no cache or database errors.
+- **2 workers** was the historical baseline setting; it has not been re-run
+  with `gpt-6.1-sol`. Keep worker count recorded; future comparisons must use
+  the same worker count.
 - **>4 workers** is refused by the runner: the per-process SEC throttle
   (0.55s per SEC host, per process) is not a global limiter; 8 workers could
   collectively exceed the SEC 10 req/s ceiling. A global limiter is required
@@ -89,14 +91,24 @@ comparison.
 
 ## Current status (2026-12-24)
 
-The live baseline has **not** been run: the local OpenAI credential returned
-HTTP 429 `organization_spend_limit_exceeded` on a minimal ping (also for
-`gpt-4.1-mini` / `gpt-4.1`); no usable DashScope/`deepseek-v4.1-flash`
-credential was found locally. The runner was smoke-tested with `--model off`:
-2 tasks / 2 workers completed and assembled in 7.46s; 4 tasks / 4 workers
-completed in 20.43s, with no cache or database errors. This validates the
-orchestration/merge path only, not live model concurrency.
+The local OpenAI credential recovered during the session. The first raw
+no-postprocessing 229 run was executed at **4 workers with `gpt-6.1-sol`**:
+189/229 (A112/B77/C40/D0), 2971.86s, 805 calls, 0 failed/timeout. This is a new
+model baseline and is not comparable to the historical
+`deepseek-v4.1-flash` 176/229 result.
 
-Once a working model environment is restored, run the 20–30-case 4-worker
-pilot first; then the 229-task 2-worker baseline. Offline repairs stay out of
-the primary score.
+The run exposed missing local PDF dependency: 10/10 `TRADING_SUSPENSION`
+cases were C because `pypdf` was not importable and the Fetcher returned
+`binary_unhandled`. Installing `pypdf` into the ignored `docs/_pypdf` and
+wiring it into `d2d/content/pdf.py` fixed parsing; a live 10-case suspension
+retest gave 10/10 B (33.78s). After the same fix, a 7-case special-cash live
+retest with `--exchange-notices` gave 6/7 A (GNTY remains C); the exchange
+notice tool was previously opt-in and the raw run did not enable it.
+Composites: 189 raw → 199 with suspension retest → 205 with special-cash
+retest. They are **not single uninterrupted runs**; the next clean full run
+must validate the fixed environment and defaulted tools. See
+`reports/ca-live-baseline-20261224/README.md` and `summary.json`.
+
+The `--review-candidates --step-critic` supervision experiment on the five M&A
+regressions improved 0/5 to 1/5 at 31 calls / 241s; it is not yet a justified
+default. Offline repairs remain excluded from the primary score.

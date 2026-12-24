@@ -25,6 +25,14 @@ class LiveBaselinePlanTests(unittest.TestCase):
         self.assertEqual(set(mapping), {str(r["reference_id"]) for r in refs})
         self.assertEqual(set(mapping.values()), {t["task_id"] for t in tasks})
 
+    def test_task_id_filter_selects_exact_targets(self):
+        tasks, refs, mapping = build_plan(
+            SNAPSHOT, GROUNDTRUTH, task_ids={"219_MGN_2026-12-14", "220_TJGC_2026-10-14"})
+        self.assertEqual({t["task_id"] for t in tasks}, {"219_MGN_2026-12-14", "220_TJGC_2026-10-14"})
+        self.assertEqual({r["reference_id"] for r in refs}, set(mapping))
+        with self.assertRaises(ValueError):
+            build_plan(SNAPSHOT, GROUNDTRUTH, task_ids={"not-a-task"})
+
     def test_default_budgets_match_full_229_retest(self):
         self.assertEqual(DEFAULT_BUDGETS["model_calls_per_case"], 8)
         self.assertEqual(DEFAULT_BUDGETS["model_tokens_per_case"], 20000)

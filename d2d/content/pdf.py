@@ -16,8 +16,17 @@ they are reported ``unavailable``; a scanned page is never described as extracte
 
 from __future__ import annotations
 
+from pathlib import Path
 import re
+import sys
 import zlib
+
+# pypdf is an optional dependency.  The workspace keeps a git-ignored copy at
+# docs/_pypdf so PDF extraction (12(k) orders, OCC memos, ...) works on a
+# checkout without a writable Python site-packages directory.
+_VENDORED_PYPDF = Path(__file__).resolve().parents[2] / "docs" / "_pypdf"
+if _VENDORED_PYPDF.is_dir() and str(_VENDORED_PYPDF) not in sys.path:
+    sys.path.insert(0, str(_VENDORED_PYPDF))
 
 _OBJ_RX = re.compile(rb"(\d+)\s+(\d+)\s+obj\b(.*?)\bendobj", re.S)
 _STREAM_RX = re.compile(rb"stream\r?\n?(.*?)\r?\n?endstream", re.S)
