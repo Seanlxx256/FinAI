@@ -1,0 +1,204 @@
+{
+  "cases": [
+    {
+      "action_type": "TRADING_SUSPENSION",
+      "case_id": "251ef5c83bd3a68a1d2915a3c47a8f32d16972cc64cd9579b40ccf58834e9f44",
+      "documents": [
+        {
+          "action_type": "TRADING_SUSPENSION",
+          "context_assessment": {
+            "action_type": "TRADING_SUSPENSION",
+            "cached": false,
+            "called": true,
+            "document_sha256": "214d4399c9ec9422bed16fa0e1732e21260ed6ee5ac74696a25b80d46f231e51",
+            "field_rejections": {},
+            "input_tokens": 559,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "halt_start_at",
+              "suspension_end",
+              "suspension_start",
+              "trading_resumption_at"
+            ],
+            "output_tokens": 147,
+            "prompt_sha256": "d2d279e730b4192922bce17e614c41becc257ef9b28794e7cbea59c834b31c7e",
+            "proposed_terms": {
+              "affected_market": {
+                "alignment": "model_field_quote",
+                "quote": "securities of Happy City \nHoldings Limited (“HCHL”)",
+                "span": [
+                  460,
+                  511
+                ],
+                "value": "securities of Happy City \nHoldings Limited (“HCHL”)"
+              },
+              "market": {
+                "alignment": "model_field_quote",
+                "quote": "suspension in the trading",
+                "span": [
+                  427,
+                  452
+                ],
+                "value": "trading"
+              }
+            },
+            "quote": "It appears to the Securities and Exchange Commission that the public interest and the \nprotection of investors require a suspension in the trading of the securities of Happy City \nHoldings Limited (“HCHL”) (CIK No. 0002046656)",
+            "rejected_terms": [],
+            "span": [
+              306,
+              532
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "d6ae73ab123a47a9a040c0412e665860"
+          },
+          "document_review": {
+            "receipt_id": "d6ae73ab123a47a9a040c0412e665860",
+            "route": "TRADING_SUSPENSION",
+            "status": "completed"
+          },
+          "issues": [
+            "rule_model_conflict"
+          ],
+          "missing_terms": [],
+          "model_events": [
+            {
+              "component": "trading_suspension",
+              "fields": {
+                "affected_market": {
+                  "value": "securities of Happy City \nHoldings Limited (“HCHL”)"
+                },
+                "market": {
+                  "value": "trading"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "publication_date": "2026-06-11",
+          "rule_events": [
+            {
+              "component": "trading_suspension",
+              "fields": {
+                "affected_market": {
+                  "value": "US securities markets"
+                },
+                "halt_start_at": {
+                  "value": "2026-06-12"
+                },
+                "market": {
+                  "value": "US securities markets"
+                },
+                "reason": {
+                  "value": "potential manipulation in the \nsecurities of HCHL effectuated through recommendations made to investors by unknown \npersons via social media to purchase and/or hold the securities of HCHL, and to send screenshots \ndocumenting their transaction, which appear to be designed to artificially inflate the"
+                },
+                "regulatory_suspension_end_at": {
+                  "value": "2026-06-26"
+                },
+                "security": {
+                  "value": "the issuer's securities"
+                },
+                "status": {
+                  "value": "suspended"
+                },
+                "suspension_end": {
+                  "value": "2026-06-26"
+                },
+                "suspension_start": {
+                  "value": "2026-06-12"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "214d4399c9ec9422bed16fa0e1732e21260ed6ee5ac74696a25b80d46f231e51",
+          "url": "https://www.sec.gov/files/litigation/suspensions/2026/34-105675.pdf"
+        }
+      ],
+      "issues": [
+        {
+          "reason": "rule_model_conflict",
+          "sha256": "214d4399c9ec9422bed16fa0e1732e21260ed6ee5ac74696a25b80d46f231e51",
+          "url": "https://www.sec.gov/files/litigation/suspensions/2026/34-105675.pdf"
+        }
+      ],
+      "latest_known_candidate_publication": "2026-06-11",
+      "official_verdict": null,
+      "open_review_ids": [
+        "4148f912edc27c71609b3805acc51d2ae9cb69a33901173b96a91ddcc2174eda"
+      ],
+      "research_audit_head": "6459c69bae0e4a9fe9ff9f8ef0c6c904ab541ab3db6c73355ee9549d258a6f8d",
+      "research_followup": {
+        "action": "find_corroborating_official_terms",
+        "document": "214d4399c9ec9422bed16fa0e1732e21260ed6ee5ac74696a25b80d46f231e51",
+        "event_key": "01e4f673797249fea82db00ccfb44441d5b312c56a2fd6dc3de83006d4be7866",
+        "fields": {
+          "affected_market": "US securities markets",
+          "halt_start_at": "2026-06-12",
+          "market": "US securities markets",
+          "reason": "potential manipulation in the \nsecurities of HCHL effectuated through recommendations made to investors by unknown \npersons via social media to purchase and/or hold the securities of HCHL, and to send screenshots \ndocumenting their transaction, which appear to be designed to artificially inflate the",
+          "regulatory_suspension_end_at": "2026-06-26",
+          "security": "the issuer's securities",
+          "status": "suspended",
+          "suspension_end": "2026-06-26",
+          "suspension_start": "2026-06-12"
+        },
+        "missing": [
+          "trading_resumption_at"
+        ],
+        "published": "2026-06-11"
+      },
+      "revision": "8296d9b1c80b51c2e13f4cf6b3c78aae61060af152c4f3a2c87829c9aba1045a",
+      "runtime_source_reextract": [
+        {
+          "basis": "regulatory_scope_normalized",
+          "changes": {
+            "affected_market": {
+              "new": "US securities markets",
+              "old": "securities of Happy City \nHoldings Limited (“HCHL”)"
+            }
+          },
+          "derivation": null,
+          "field": "affected_market",
+          "fields": [
+            "affected_market"
+          ],
+          "function": "operational_source_reextract_v5",
+          "new": "US securities markets",
+          "new_status": "PRESENT",
+          "old": "securities of Happy City \nHoldings Limited (“HCHL”)",
+          "old_status": "PRESENT",
+          "reason": "SEC 12(k) market scope; issuer security name is not a market",
+          "source": {
+            "document_id": "214d4399c9ec9422bed16fa0e1732e21260ed6ee5ac74696a25b80d46f231e51",
+            "quote": "trading in the securities of the above-listed company is suspended for the period from 4:00 AM \nET on June 12, 2026, through 11:59 PM ET on June 26, 2026. \nBy the Commission. \n \nVanessa A. Countryman \nSecretary",
+            "source_published_at": "2026-06-11",
+            "source_sha256": "214d4399c9ec9422bed16fa0e1732e21260ed6ee5ac74696a25b80d46f231e51",
+            "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-105675.pdf",
+            "span": [
+              1364,
+              1574
+            ]
+          },
+          "source_published_at": "2026-06-11",
+          "source_sha256": "214d4399c9ec9422bed16fa0e1732e21260ed6ee5ac74696a25b80d46f231e51",
+          "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-105675.pdf"
+        }
+      ],
+      "scope_complete": false,
+      "search_continuation": {
+        "blocked_hosts": [],
+        "frontier": [],
+        "state": "waiting_sources"
+      },
+      "search_stop": "no_new_permitted_leads",
+      "state": "human_review_required",
+      "ticker": "HCHL",
+      "window": [
+        "2026-06-11",
+        "2026-06-11"
+      ]
+    }
+  ],
+  "task_count": 1
+}

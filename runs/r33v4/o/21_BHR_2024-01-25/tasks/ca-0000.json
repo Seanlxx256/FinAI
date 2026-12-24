@@ -1,0 +1,351 @@
+{
+  "cases": [
+    {
+      "action_type": "RETURN_OF_CAPITAL",
+      "case_id": "8706d6e69ae0c1e9af861f1f2419d8335ccce123d8a50d74582ca13e9cbf0357",
+      "documents": [
+        {
+          "action_type": "RETURN_OF_CAPITAL",
+          "context_assessment": {
+            "action_type": "RETURN_OF_CAPITAL",
+            "cached": false,
+            "called": true,
+            "document_sha256": "ea74071355fe3bdc5f3f2f9fa8d828bb3c653189623d7b0487b4d26081095e5d",
+            "field_rejections": {},
+            "input_tokens": 847,
+            "kind": "unclear",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "amount_per_share",
+              "currency",
+              "distribution_nature",
+              "ex_date",
+              "official_capital_return_classification",
+              "record_date"
+            ],
+            "output_tokens": 127,
+            "prompt_sha256": "e8693eb6ac7f99995a44eab20c244c8988ff743c1bb132bf2df2cda9ca4929bd",
+            "proposed_terms": {},
+            "quote": "UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM 8-K CURRENT REPORT PURSUANT TO SECTION 13 OR 15(D) OF THE SECURITIES EXCHANGE ACT OF 1934 Date of Report (date of earliest event reported): January 25, 2024 BRAEMAR HOTELS & RESORTS INC.",
+            "rejected_terms": [],
+            "span": [
+              260,
+              523
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "423089ba9f0c467f8662decb66552d51"
+          },
+          "document_review": {
+            "receipt_id": "423089ba9f0c467f8662decb66552d51",
+            "route": "RETURN_OF_CAPITAL",
+            "status": "completed"
+          },
+          "issues": [
+            "terms_incomplete"
+          ],
+          "missing_terms": [
+            "amount_per_share",
+            "currency",
+            "ex_date"
+          ],
+          "model_events": [],
+          "publication_date": "2024-01-25",
+          "rule_events": [
+            {
+              "component": "return_of_capital",
+              "fields": {
+                "distribution_nature": {
+                  "value": "return_of_capital_tax_character"
+                },
+                "official_capital_return_classification": {
+                  "value": "return_of_capital_tax_character"
+                },
+                "share_class": {
+                  "value": "COMMON"
+                },
+                "status": {
+                  "value": "reported"
+                },
+                "tax_year": {
+                  "value": 2023
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "ea74071355fe3bdc5f3f2f9fa8d828bb3c653189623d7b0487b4d26081095e5d",
+          "url": "https://www.sec.gov/Archives/edgar/data/1574085/000157408524000006/bhr-20240125.htm"
+        },
+        {
+          "action_type": "RETURN_OF_CAPITAL",
+          "context_assessment": {
+            "action_type": "RETURN_OF_CAPITAL",
+            "cached": false,
+            "called": true,
+            "document_sha256": "7a62fa2f7b3685fd3f67530972e6d14756ac6be9b66473b581c32bea7f83103f",
+            "field_rejections": {},
+            "input_tokens": 1260,
+            "kind": "historical",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "amount_per_share",
+              "currency",
+              "distribution_nature",
+              "ex_date",
+              "official_capital_return_classification",
+              "record_date"
+            ],
+            "output_tokens": 69,
+            "prompt_sha256": "95d01e8d4f41b64fc38de91c922e7d2e844c4349752e837417314b1fa291a52e",
+            "proposed_terms": {},
+            "quote": "The amounts below represent the income tax treatment applicable to each distribution that is reportable in 2023.",
+            "rejected_terms": [],
+            "span": [
+              626,
+              738
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "2ae6d310e07941cdbd2ca1fddb4b2839"
+          },
+          "document_review": {
+            "receipt_id": "2ae6d310e07941cdbd2ca1fddb4b2839",
+            "route": "RETURN_OF_CAPITAL",
+            "status": "completed"
+          },
+          "issues": [
+            "rule_model_conflict",
+            "terms_incomplete"
+          ],
+          "missing_terms": [
+            "amount_per_share",
+            "ex_date"
+          ],
+          "model_events": [],
+          "publication_date": "2024-01-25",
+          "rule_events": [
+            {
+              "component": "return_of_capital",
+              "fields": {
+                "currency": {
+                  "value": "USD"
+                },
+                "currency_basis": {
+                  "value": "symbol_derived"
+                },
+                "distribution_nature": {
+                  "value": "return_of_capital_tax_character"
+                },
+                "official_capital_return_classification": {
+                  "value": "return_of_capital_tax_character"
+                },
+                "share_class": {
+                  "value": "COMMON"
+                },
+                "status": {
+                  "value": "reported"
+                },
+                "tax_year": {
+                  "value": 2023
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "7a62fa2f7b3685fd3f67530972e6d14756ac6be9b66473b581c32bea7f83103f",
+          "url": "https://www.sec.gov/Archives/edgar/data/1574085/000157408524000006/bhr2023q4taxreportingpr.htm"
+        }
+      ],
+      "issues": [
+        {
+          "reason": "terms_incomplete",
+          "sha256": "ea74071355fe3bdc5f3f2f9fa8d828bb3c653189623d7b0487b4d26081095e5d",
+          "url": "https://www.sec.gov/Archives/edgar/data/1574085/000157408524000006/bhr-20240125.htm"
+        },
+        {
+          "reason": "rule_model_conflict",
+          "sha256": "7a62fa2f7b3685fd3f67530972e6d14756ac6be9b66473b581c32bea7f83103f",
+          "url": "https://www.sec.gov/Archives/edgar/data/1574085/000157408524000006/bhr2023q4taxreportingpr.htm"
+        },
+        {
+          "reason": "terms_incomplete",
+          "sha256": "7a62fa2f7b3685fd3f67530972e6d14756ac6be9b66473b581c32bea7f83103f",
+          "url": "https://www.sec.gov/Archives/edgar/data/1574085/000157408524000006/bhr2023q4taxreportingpr.htm"
+        }
+      ],
+      "latest_known_candidate_publication": "2024-01-25",
+      "official_verdict": null,
+      "research_audit_head": "0c7c71f11e1cbb7434784725d64fa946ac03c5273d9a39850165459a2d10ae0c",
+      "research_followup": {
+        "action": "find_corroborating_official_terms",
+        "document": "ea74071355fe3bdc5f3f2f9fa8d828bb3c653189623d7b0487b4d26081095e5d",
+        "event_key": "ee0fe51a9df6f37cd3a6ab6817af4754ea13a6ae35e476eac39a32df63f76c89",
+        "fields": {
+          "currency": "USD",
+          "currency_basis": "symbol_derived",
+          "distribution_nature": "return_of_capital_tax_character",
+          "official_capital_return_classification": "return_of_capital_tax_character",
+          "share_class": "COMMON",
+          "status": "reported",
+          "tax_year": 2023
+        },
+        "missing": [
+          "amount_per_share",
+          "ex_date"
+        ],
+        "published": "2024-01-25"
+      },
+      "scope_complete": false,
+      "search_continuation": {
+        "blocked_hosts": [],
+        "frontier": [],
+        "state": "waiting_sources"
+      },
+      "search_stop": "no_new_permitted_leads",
+      "state": "human_review_required",
+      "ticker": "BHR",
+      "window": [
+        "2024-01-25",
+        "2024-01-25"
+      ]
+    }
+  ],
+  "cohort": "source_backed",
+  "company_name": "Braemar Hotels & Resorts Inc.",
+  "completed_at": "2026-12-22T07:34:20Z",
+  "discovery": "SEC_FILINGS",
+  "documents": [
+    {
+      "filed": "2024-01-25",
+      "form": "8-K",
+      "sha256": "ea74071355fe3bdc5f3f2f9fa8d828bb3c653189623d7b0487b4d26081095e5d",
+      "url": "https://www.sec.gov/Archives/edgar/data/1574085/000157408524000006/bhr-20240125.htm"
+    },
+    {
+      "filed": "2024-01-25",
+      "form": "8-K",
+      "sha256": "7a62fa2f7b3685fd3f67530972e6d14756ac6be9b66473b581c32bea7f83103f",
+      "url": "https://www.sec.gov/Archives/edgar/data/1574085/000157408524000006/bhr2023q4taxreportingpr.htm"
+    }
+  ],
+  "duration_s": 72.69,
+  "family_runs": [
+    {
+      "action_type": "RETURN_OF_CAPITAL",
+      "case_state": "human_review_required",
+      "fields_found": [
+        "currency",
+        "distribution_nature",
+        "issuer_identity",
+        "official_capital_return_classification",
+        "share_class",
+        "status",
+        "tax_year"
+      ],
+      "final_candidates": 2,
+      "issues": [
+        "terms_incomplete",
+        "rule_model_conflict",
+        "terms_incomplete"
+      ],
+      "research_actions": 0,
+      "research_error": "",
+      "research_status": "ran",
+      "research_stop": "no_new_permitted_leads",
+      "seeded_candidates": 2
+    }
+  ],
+  "input": {
+    "announcement_date": "2024-01-25",
+    "task_id": "ca-0000",
+    "ticker": "BHR"
+  },
+  "predictions": [
+    {
+      "action_type": "RETURN_OF_CAPITAL",
+      "case_state": "human_review_required",
+      "confidence": {
+        "derived_fields": [
+          "currency"
+        ],
+        "direct_evidence": false,
+        "evidence_authority": "includes_derived",
+        "level": "MEDIUM"
+      },
+      "currency_basis": "symbol_derived",
+      "direct_evidence": false,
+      "evidence_authority": "includes_derived",
+      "ex_date_basis": null,
+      "field_basis": {
+        "currency": "symbol_derived"
+      },
+      "field_status": {
+        "amount_per_share": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+        "currency": "DERIVED",
+        "distribution_nature": "PRESENT",
+        "ex_date": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+        "issuer_identity": "PRESENT",
+        "official_capital_return_classification": "PRESENT",
+        "share_class": "PRESENT",
+        "status": "PRESENT",
+        "tax_year": "PRESENT"
+      },
+      "fields": {
+        "amount_per_share": null,
+        "currency": "USD",
+        "distribution_nature": "return_of_capital_tax_character",
+        "ex_date": null,
+        "issuer_identity": {
+          "cik": "0001574085",
+          "name": "Braemar Hotels & Resorts Inc.",
+          "ticker": "BHR"
+        },
+        "official_capital_return_classification": "return_of_capital_tax_character",
+        "share_class": "COMMON",
+        "status": "reported",
+        "tax_year": 2023
+      },
+      "issues": [
+        "rule_model_conflict",
+        "terms_incomplete"
+      ],
+      "origin": "rule",
+      "quotes": {
+        "share_class": "TELS & RESORTS ANNOUNCES TAX REPORTING INFORMATION FOR 2023 COMMON AND PREFERRED SHARE DISTRIBUTIONS DALLAS – January 25, 2024",
+        "status": "EXCHANGE ACT OF 1934 Date of Report (date of earliest event reported): January 25, 2024 BRAEMAR HOTELS & RESORTS INC. (Exact nam",
+        "tax_year": " announced certain tax reporting information related to its 2023 common and preferred dividends. The information in this For"
+      },
+      "sources": [
+        {
+          "filed": "2024-01-25",
+          "form": "REGULATOR",
+          "sha256": "ea74071355fe3bdc5f3f2f9fa8d828bb3c653189623d7b0487b4d26081095e5d",
+          "url": "https://www.sec.gov/Archives/edgar/data/1574085/000157408524000006/bhr-20240125.htm"
+        },
+        {
+          "filed": "2024-01-25",
+          "form": "REGULATOR",
+          "sha256": "7a62fa2f7b3685fd3f67530972e6d14756ac6be9b66473b581c32bea7f83103f",
+          "url": "https://www.sec.gov/Archives/edgar/data/1574085/000157408524000006/bhr2023q4taxreportingpr.htm"
+        }
+      ]
+    }
+  ],
+  "routing": {
+    "families": [
+      "RETURN_OF_CAPITAL"
+    ],
+    "reasons": [
+      "routed:RETURN_OF_CAPITAL"
+    ],
+    "router_mode": "deterministic",
+    "router_receipt": {},
+    "scores": {
+      "RETURN_OF_CAPITAL": 9.5
+    }
+  },
+  "task_id": "ca-0000",
+  "window": [
+    "2024-01-25",
+    "2024-01-25"
+  ]
+}

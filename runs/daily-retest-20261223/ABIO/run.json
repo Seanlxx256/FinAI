@@ -1,0 +1,52 @@
+{
+  "run_id": "76f65e9a-0e20-42c0-8dc5-f27ffcff234e",
+  "model_id": "deepseek-v4.1-flash",
+  "mode": "daily",
+  "ticker": "ABIO",
+  "start": "2024-08-16",
+  "end": "2024-08-26",
+  "policy": {
+    "version": "daily-original-chain-v1",
+    "required_sources": [
+      "sec",
+      "issuer_official"
+    ],
+    "source_scope": "Original SEC and verified issuer official sources. No answer URLs or future disclosure schedule.",
+    "daily": {
+      "overlap_days": 1,
+      "followup_interval_days": 1,
+      "source_transport": "windows_curl"
+    },
+    "issuers": {
+      "BGSF": {
+        "cik": "0001474903",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "FF": {
+        "cik": "0001337298",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "ABIO": {
+        "cik": "0000907654",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      }
+    }
+  },
+  "run_mode": "live_original_full_chain",
+  "implementation_sha256": "35e70c4eac70e857f52e5b66a060386345922b032db5d5cd7585337c07ce0396",
+  "model_mode": "required",
+  "max_requests": 80,
+  "max_model_calls": 8,
+  "max_model_tokens": 20000,
+  "max_research_actions": 4,
+  "max_research_plans": 2,
+  "max_research_seconds": 30.0,
+  "experimental_v4": false,
+  "model_transport": "windows_curl"
+}

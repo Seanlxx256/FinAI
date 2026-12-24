@@ -1,0 +1,509 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+	 xmlns:media="http://search.yahoo.com/mrss/" >
+
+<channel>
+	<title>Rambus</title>
+	<atom:link href="https://www.rambus.com/feed/" rel="self" type="application/rss+xml" />
+	<link>https://www.rambus.com/</link>
+	<description>At Rambus, we create cutting-edge semiconductor and IP products, providing industry-leading chips and silicon IP to make data faster and safer.</description>
+	<lastBuildDate>Fri, 11 Dec 2026 22:41:15 +0000</lastBuildDate>
+	<language>en-US</language>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	<generator>https://wordpress.org/?v=7.1.5</generator>
+	<item>
+		<title>Extending Trusted Execution Beyond the Chip Boundary</title>
+		<link>https://go.rambus.com/extending-trusted-execution-beyond-the-chip-boundary#new_tab</link>
+					<comments>https://go.rambus.com/extending-trusted-execution-beyond-the-chip-boundary#new_tab#respond</comments>
+		
+		<dc:creator><![CDATA[fongj@rambus.com]]></dc:creator>
+		<pubDate>Fri, 11 Dec 2026 22:41:15 +0000</pubDate>
+				<category><![CDATA[Papers]]></category>
+		<category><![CDATA[Security IP]]></category>
+		<guid isPermaLink="false">https://www.rambus.com/?p=67274</guid>
+
+					<description><![CDATA[Trusted execution environments protect sensitive computation, but what happens when critical data moves beyond the processor to external memory? This exposed memory path can create significant security vulnerabilities, putting mission-critical information at risk of interception or manipulation. Download this white paper to explore how authenticated inline memory encryption (IME) extends security protections beyond the processor [&#8230;]]]></description>
+										<content:encoded><![CDATA[<p>Trusted execution environments protect sensitive computation, but what happens when critical data moves beyond the processor to external memory? This exposed memory path can create significant security vulnerabilities, putting mission-critical information at risk of interception or manipulation. Download this white paper to explore how authenticated inline memory encryption (IME) extends security protections beyond the processor to safeguard data confidentiality and integrity.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://go.rambus.com/extending-trusted-execution-beyond-the-chip-boundary#new_tab/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		
+	</item>
+		<item>
+		<title>Every Boundary Counts: Designing Trust to Outlast the Algorithm</title>
+		<link>https://www.rambus.com/blogs/every-boundary-counts-designing-trust-to-outlast-the-algorithm/</link>
+					<comments>https://www.rambus.com/blogs/every-boundary-counts-designing-trust-to-outlast-the-algorithm/#respond</comments>
+		
+		<dc:creator><![CDATA[Nicole Petta]]></dc:creator>
+		<pubDate>Fri, 04 Dec 2026 01:25:39 +0000</pubDate>
+				<guid isPermaLink="false">https://www.rambus.com/?post_type=blogs&#038;p=67241</guid>
+
+					<description><![CDATA[Written by Nicole Petta and Scott Best In brief: the NSA has this week issued urgent new guidance on pervasively deployed, legacy cryptographic protocols. In short, this advisory is strongly calling into question the viability of these protocols and urges a rapid transition to recently standardized post-quantum cryptography (PQC). The advisory also underscores the importance [&#8230;]]]></description>
+										<content:encoded><![CDATA[<p><strong>Written by Nicole Petta and Scott Best </strong></p>
+<p><strong>In brief: </strong>the NSA has this week issued urgent new guidance on pervasively deployed, legacy cryptographic protocols. In short, this advisory is strongly calling into question the viability of these protocols and urges a rapid transition to recently standardized post-quantum cryptography (PQC). The advisory also underscores the importance of cryptographic agility, hardware security and long-term system resilience, with significant implications for the semiconductor industry.</p>
+<ul>
+<li><strong><u>Act now, and not only for quantum.</u> </strong><u></u>NSA&#8217;s advisory [1][2] urges National Security Systems owners, operators and vendors to eliminate use of some legacy protocols and transition to post-quantum cryptography without delay. Major industry leaders in AI systems issued an unprecedented joint statement of support [3], implying that legacy algorithms are becoming obsolete through advances in AI-assisted mathematics and cryptanalysis, running on conventional (non-quantum) compute.</li>
+<li><strong><u>Software updates alone may not be enough.</u></strong> Certain cryptographic algorithms embedded in hardware, such as ECC P-256 used for key-agreement protocols and secure boot signature verification, can create persistent vulnerabilities that firmware updates may not eliminate. Fielded systems may need mitigation plans or hardware changes.</li>
+<li><strong><u>Design for the system’s lifetime.</u> </strong>A hardware root of trust built for crypto-agility can add new algorithms, retire old ones, and update keys and trust anchors without necessarily replacing the silicon.</li>
+</ul>
+<h2><strong>NSA’s latest cybersecurity advisory</strong></h2>
+<p>NSA&#8217;s latest cybersecurity <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" target="_blank" rel="noopener">advisory</a>, <em>Immediate Actions to Push Toward Post-Quantum</em>, and its accompanying announcement urge National Security Systems (NSS) owners, operators and vendors to accelerate their transition to post-quantum cryptography (PQC) without delay. The advisory outlines several priority actions, ranging from updating the protocols in software and firmware for systems that can be upgraded, to developing mitigation plans for systems that cannot.</p>
+<p>Although directed primarily at National Security Systems, the guidance has broader implications for the semiconductor industry, particularly given NSA&#8217;s emphasis on quantum-resistant hardware roots of trust, firmware authentication, and cryptographic agility. Its recommendations raise an important question for those of us designing the next generation of silicon:</p>
+<p><em>Are we architecting systems today that will allow us to respond to the next change in cryptography?</em></p>
+<h2><strong>Cryptographic obsolescence </strong></h2>
+<p>Much of the current discussion around cryptographic modernization has focused on the threat posed by quantum computing. However, cryptographic algorithms can also become obsolete through advances in mathematics, conventional computing and cryptanalysis. The emergence of AI-assisted mathematical research and cryptanalysis introduces another dimension to this challenge, with the potential to accelerate discoveries affecting both classical and post-quantum cryptography.</p>
+<p>NSA&#8217;s acknowledgment of recent discoveries affecting existing cryptographic systems reinforces the need to design systems that can respond to changes in cryptography, regardless of what drives those changes. And some of those changes are actionable and immediate. For example, in response to the NSA advisory, some industry experts who monitor quantum-safe protocol announcements are advising their readers to “drop 256-bit ECC key exchange ASAP” and to “accelerate a full transition to ML-DSA and ML-KEM everywhere, prioritizing it over everything else.” [4]</p>
+<p>In other words, we are today actively seeing the consequences of cryptographic obsolescence in defense, aerospace and industrial control systems, where legacy cryptography remains in use. These systems were designed around specific performance, power and resource constraints, and in many cases remain operational for decades. Replacing an algorithm is not necessarily a simple software update. It may require additional processing capability, memory, changes to system architecture or even hardware replacement. It is a heavy lift, but it must be done.</p>
+<h2><strong>The role of the hardware root of trust</strong></h2>
+<p>The hardware root of trust (RoT) provides the foundation upon which many of the security functions of a system depend, including secure boot, firmware authentication, key management and attestation. NSA&#8217;s advisory recommends re-signing software and firmware using approved algorithms, updating certificate chains and trust anchors, and upgrading firmware to enable PQC where possible. Its accompanying announcement identifies quantum-resistant firmware signatures and hardware roots of trust as priorities for modernization.</p>
+<p>Consider a legacy system that relies on ECC P-256 for secure boot, with the signature verification algorithm permanently implemented in silicon. While updating the system’s firmware may introduce software-level support for PQC protocols, it does not eliminate the hardware&#8217;s underlying dependence on ECC P-256. This illustrates why implementing NSA&#8217;s recommendations may require changes beyond software and firmware. Designing cryptographic agility into the hardware root of trust can help reduce these limitations and provide a path for future modernization without necessarily replacing the silicon.</p>
+<h3><strong>Modernizing fielded systems</strong></h3>
+<p>NSA&#8217;s guidance emphasizes the need to assess cryptographic risk and prioritize modernization. For systems that cannot be upgraded to support PQC, NSA recommends developing mitigation plans that may include isolation, monitoring and hardware refresh.</p>
+<p>For defense, aerospace and industrial control systems, hardware replacement can be costly, disruptive and, in some cases, impractical. Understanding the architectural limitations of existing systems is therefore essential to determining viable modernization and mitigation strategies.</p>
+<h3><strong>Cryptographic agility</strong></h3>
+<p>As organizations undertake the cryptographic inventories recommended by NSA, it is important to identify not only the algorithms used in software and firmware, but also those implemented in hardware and whether they can be updated. As we transition to PQC, how do we avoid creating the same problem for ourselves in the future?</p>
+<p>NSA&#8217;s announcement emphasizes not only the immediate transition to PQC protocols, but also the importance of designing systems that can accommodate future cryptographic changes – i.e., cryptographic agility; aka, “crypto-agility.” From a hardware architecture perspective, this includes:</p>
+<ul>
+<li>The ability to securely introduce new cryptographic algorithms and retire obsolete ones.</li>
+<li>Sufficient processing capability and memory to accommodate future algorithms.</li>
+<li>The ability to update keys, certificates and trust anchors.</li>
+<li>Secure migration mechanisms that maintain the chain of trust and prevent rollback to vulnerable cryptography.</li>
+<li>Minimizing immutable cryptographic dependencies within the hardware security boundary.</li>
+</ul>
+<p>There will always be trade-offs associated with implementing these capabilities, particularly in resource-constrained systems. The objective is not to anticipate every future algorithm, but rather to minimize the architectural constraints that prevent us from responding to future threats.</p>
+<p>These considerations are driving changes in how we architect hardware roots of trust. At Rambus, cryptographic agility has been a key design consideration in the development of the <a href="https://go.rambus.com/rt-1664-product-brief">RT-1664 hardware root of trust</a>. Its availability as soft IP enables deployment in both ASIC and FPGA-based designs, while the incorporation of embedded FPGA (eFPGA) technology in ASIC implementations extends cryptographic agility beyond software and firmware to the hardware level.</p>
+<h3><strong>Designing for the operational lifetime of the system</strong></h3>
+<p>NSA recommends incorporating Commercial National Security Algorithm Suite (CNSA) 2.0 requirements into acquisitions, prioritizing appropriately validated products and confirming vendor PQC readiness. For organizations acquiring new hardware or selecting semiconductor security IP, this presents an opportunity to evaluate not only whether a product supports today&#8217;s approved cryptographic algorithms, but also whether its architecture provides a secure path to future cryptographic modernization.</p>
+<p>For defense, aerospace and industrial control systems, where hardware may outlast several generations of cryptographic algorithms, these considerations need to be addressed early in the design and acquisition process. The lifetime of a cryptographic algorithm should not dictate the lifetime of the hardware it protects.</p>
+<p>Every boundary counts — not just at the time of design, but throughout the operational lifetime of the system.</p>
+<h4><strong>Frequently asked questions</strong></h4>
+<p><strong>What is cryptographic agility?</strong></p>
+<p>Cryptographic agility, or “crypto-agility,” is the ability of a system to accommodate future cryptographic changes. From a hardware architecture perspective, this includes securely introducing new cryptographic algorithms and retiring obsolete ones, updating keys, certificates and trust anchors, and minimizing immutable cryptographic dependencies within the hardware security boundary.</p>
+<p><strong>Why might a firmware update not be enough to move to post-quantum cryptography?</strong></p>
+<p>If a legacy system relies on ECC P-256 for secure boot, with the signature verification algorithm permanently implemented in silicon, a firmware update may add software-level support for PQC protocols but does not eliminate the hardware&#8217;s underlying dependence on ECC P-256. Implementing NSA&#8217;s recommendations may therefore require changes beyond software and firmware.</p>
+<p><strong>What does NSA recommend for systems that cannot be upgraded to PQC?</strong></p>
+<p>NSA recommends developing mitigation plans that may include isolation, monitoring and hardware refresh, along with assessing cryptographic risk and prioritizing modernization. For defense, aerospace and industrial control systems, hardware replacement can be costly, disruptive and, in some cases, impractical.</p>
+<p><strong>Do we know if the new PQC protocols themselves are safe from AI-assisted cryptanalysis?</strong></p>
+<p>A recent study by Anthropic indicates that they are. An excellent summary of that study’s results was published recently by Cloudflare. [5]</p>
+<p><strong>References</strong></p>
+<ol>
+<li>NSA, <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" target="_blank" rel="noopener"><em>NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems</em></a>, December 2, 2026.</li>
+<li>NSA, <a href="https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF" target="_blank" rel="noopener"><em>Immediate Actions to Push Toward Post-Quantum</em></a>, Cybersecurity Advisory, December 2026, PP-26-4956.</li>
+<li><a href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography" target="_blank" rel="noopener">Joint Statement</a> by Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle, 2 Dec 2026</li>
+<li>Cryptography Dispatches, <a href="https://words.filippo.io/nsa-advisory/" target="_blank" rel="noopener"><em>What to Make of the NSA Advisory</em></a><em>,</em> 2 Dec 2026</li>
+<li>Cloudflare, <a href="https://blog.cloudflare.com/pq-is-still-safe/" target="_blank" rel="noopener"><em>Post-quantum cryptography is still safe</em></a><em>,</em> 3 Dec 2026</li>
+</ol>
+<p>About <strong>Scott Best</strong><br />
+Scott Best is senior technical director of Product Management, Silicon IP at Rambus. Since joining Rambus in 1998, he has become one of the company’s most prolific inventors, holding over 300 patents worldwide. His technical leadership spans high-speed memory PHY design, advanced 3D and 2.5D memory architectures, and cryptographic security solutions serving U.S. Defense programs. Best played a key role in the development of the CELL microprocessor for the PlayStation 3 and later drove innovation in anti-counterfeiting and silicon security technologies. Today, he leads efforts to deliver cutting-edge hardware security solutions that protect critical systems against tampering and counterfeiting threats.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://www.rambus.com/blogs/every-boundary-counts-designing-trust-to-outlast-the-algorithm/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		
+	</item>
+		<item>
+		<title>Every Boundary Counts: Security and Assurance in Heterogeneous Defense Systems</title>
+		<link>https://go.rambus.com/every-boundary-counts#new_tab</link>
+					<comments>https://go.rambus.com/every-boundary-counts#new_tab#respond</comments>
+		
+		<dc:creator><![CDATA[fongj@rambus.com]]></dc:creator>
+		<pubDate>Thu, 03 Dec 2026 22:33:33 +0000</pubDate>
+				<category><![CDATA[Papers]]></category>
+		<category><![CDATA[Security IP]]></category>
+		<guid isPermaLink="false">https://www.rambus.com/?p=67238</guid>
+
+					<description><![CDATA[As defense systems increasingly leverage advanced commercial semiconductors and heterogeneous chiplet architectures, ensuring security and assurance across diverse components has never been more critical. This white paper explores how hardware Roots of Trust, well-defined trust boundaries, and verifiable security mechanisms can enable defense organizations to harness commercial innovation while maintaining mission-critical security.]]></description>
+										<content:encoded><![CDATA[<p>As defense systems increasingly leverage advanced commercial semiconductors and heterogeneous chiplet architectures, ensuring security and assurance across diverse components has never been more critical. This white paper explores how hardware Roots of Trust, well-defined trust boundaries, and verifiable security mechanisms can enable defense organizations to harness commercial innovation while maintaining mission-critical security.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://go.rambus.com/every-boundary-counts#new_tab/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		
+	</item>
+		<item>
+		<title>A Theoretical Attack with a Practical Lesson for Chip Security</title>
+		<link>https://www.rambus.com/blogs/a-theoretical-attack-with-a-practical-lesson-for-chip-security/</link>
+					<comments>https://www.rambus.com/blogs/a-theoretical-attack-with-a-practical-lesson-for-chip-security/#respond</comments>
+		
+		<dc:creator><![CDATA[Scott Best]]></dc:creator>
+		<pubDate>Tue, 01 Dec 2026 18:05:18 +0000</pubDate>
+				<guid isPermaLink="false">https://www.rambus.com/?post_type=blogs&#038;p=67219</guid>
+
+					<description><![CDATA[For several days recently, the cryptography community was buzzing with speculation: had an AI lab discovered a vulnerability capable of undermining the reliability of fundamental cryptographic algorithms? The reality turned out to be considerably less alarming, but in some ways more important for the long term.]]></description>
+										<content:encoded><![CDATA[<p>Written by Scott Best and Paul Karazuba</p>
+<p>For several days recently, the cryptography community was buzzing with speculation: had an AI lab discovered a vulnerability capable of undermining the reliability of fundamental cryptographic algorithms? The reality turned out to be considerably less alarming, but in some ways more important for the long term.</p>
+<p>Research associated with Anthropic has <a href="https://x.com/AnthropicAI/status/2127538548119339339" target="_blank" rel="noopener">identified a new theoretical quantum-computer attack against the lattice-based mathematics</a> underlying two new post-quantum cryptographic algorithms only recently standardized by NIST. According to an announcement by <a href="https://cirg.org/statements/1/" target="_blank" rel="noopener">CIRG.org</a>, independent researchers who reviewed the work described the approach as theoretically possible but completely impractical. The quantum-computer requirements to effect the attack were said to be so “galactic” in scale that the result does not constitute a viable attack against real-world systems today.</p>
+<p>That provides some reassurance. But the semiconductor industry should not dismiss the result simply because the attack itself is impractical. The more significant development is how AI-based approaches could change the process of discovering vulnerabilities and challenging the assumptions on which security depends. For chip designers, the lesson is straightforward: the useful lifetime of silicon is getting longer, while the useful lifetime of security assumptions may be getting shorter. Security therefore needs to be designed into silicon from Day 0, with sufficient assurance, defense in depth and cryptographic agility to adapt to a threat environment that could change substantially during the life of a device.</p>
+<h2>What Did Anthropic Actually Find?</h2>
+<p>Importantly, the reported work does not mean encryption in general has been broken, nor does it give attackers a practical means of decrypting protected smartphones, financial transactions or government communications. Instead, the research concerns lattice-based cryptography, an important mathematical foundation for a relatively new generation of algorithms intended to withstand attacks from both conventional and quantum computers.</p>
+<p>The new research is significant because AI has identified a previously unknown theoretical approach to attack the mathematics underpinning this class of cryptography. But “theoretical possibility” and “practical exploitability” are very different things, especially in the unconstrained imagination of a generative AI system. In cryptography, the possible existence of a cryptanalysis algorithm does not in any way mean that the algorithm can be performed with resources that could conceivably exist.</p>
+<p>In this case, they cannot. CIRG researchers characterized the attack on the new ML-KEM and ML-DSA algorithms as theoretically possible but completely impractical (“the scale of the new attack is galactic”), with resource requirements bearing little relationship to any conceivable real-world quantum computer. Contemporary reporting on the released research also noted that the attack requires vastly more computation against the protocols than previously known attacks – ones which themselves were already considered beyond practical reach.</p>
+<p>The immediate conclusion is therefore reassuring: while this is a mathematically meaningful result, it is not a practical attack against today&#8217;s deployed post-quantum cryptography. Organizations should continue their transition to standardized post-quantum mechanisms rather than interpreting the finding as evidence that this transition has failed.</p>
+<h2>The Bigger Story Is AI</h2>
+<p>Paying attention to only the good news, however, would miss the most interesting part of the story. Perhaps the more consequential development is how the result was discovered: the research is attributed to an internal research version of Anthropic’s Claude, and reporting around the release described four theoretical papers addressing lattice cryptography along with formal verification of proofs using Lean 4.</p>
+<p>AI is already changing software development, scientific research and engineering. Security research is unlikely to be an exception. Traditionally, developing a new cryptanalytic technique has required extremely specialized expertise and significant human effort to explore a vast range of mathematical possibilities. AI does not eliminate the need for expert cryptographers, independent review or rigorous validation. What it can potentially change is the speed and scale of exploration.</p>
+<p>The efficiency of this new AI-based force-multiplier changes the economics of security research. An AI system does not need to invent a push-button method for breaking cryptography in order to change the threat environment. Even incremental improvements in the speed at which vulnerabilities can be identified and investigated could dramatically increase the amount of scrutiny applied to hardware and software systems.</p>
+<p>The same capabilities that improve defensive research will also become available to attackers. This does not mean every cryptographic primitive is suddenly vulnerable. It means the industry should expect its assumptions to be tested more aggressively, more systematically and certainly much faster than in the past.</p>
+<h3>When Security Assumptions Evolve Faster Than Silicon</h3>
+<p>This new threat model is a particular problem for semiconductor designers because silicon operates on a fundamentally different lifecycle than software. A sophisticated SoC can take years to design, verify and bring into production. After deployment, it may remain in service for a decade or longer, particularly in automotive, data center, industrial, aerospace and infrastructure applications. Security decisions made during the initial architecture can consequently remain embedded in a device long after the threat landscape that existed at design time has changed.</p>
+<p>In other words, the useful lifetime of silicon is getting longer, while the useful lifetime of some security assumptions may be getting shorter. The question for designers therefore cannot simply be whether an SoC implements algorithms considered secure at tape-out. Designers also need to consider what happens if standards, algorithms or attack techniques change five or ten years later. Can cryptographic functions be updated? Can compromised or deprecated algorithms be disabled? Can firmware be authenticated and securely installed? Can keys be protected throughout their lifecycle? Can compromised credentials be revoked? Does the device have a hardware foundation of trust from which those operations can be securely controlled?</p>
+<p>These are architectural questions, not simply cryptographic ones, and they make crypto agility increasingly important. True crypto agility means more than implementing multiple algorithms. The security architecture must provide a controlled mechanism for transitioning between algorithms, keys and security policies without undermining the root of trust protecting the device. The industry is already undertaking an enormous transition to post-quantum cryptography. It would be optimistic to assume this will be the final cryptographic migration devices will ever need to support.</p>
+<p>The lesson from the Anthropic research is therefore not that ML-KEM or ML-DSA should be considered compromised – they are no weaker today than they were a week ago. Rather, the lesson is that sophisticated security architectures cannot depend indefinitely on the assumption that our understanding of cryptographic attacks will remain static.</p>
+<h2>Security Needs More Than Strong Algorithms</h2>
+<p>Unfortunately, crypto agility by itself is not enough, as real-world security depends on considerably more than the mathematical strength of an algorithm. A system can implement strong cryptography and still be compromised through poor key management, insecure firmware, inadequate provisioning, implementation vulnerabilities, side-channel leakage, fault injection or weaknesses elsewhere in the security architecture.</p>
+<p>This is why defense in depth is fundamental to silicon security. A robust architecture begins with a hardware-based foundation for trust and extends protection across the device lifecycle. Depending on the system and threat model, this can include secure boot, hardware isolation, secure key storage and derivation, authenticated updates, secure debug, lifecycle-state management, provisioning, attestation, and defenses against relevant physical attacks. No single mechanism guarantees security. The objective is to ensure that compromising one layer does not automatically compromise the entire system.</p>
+<p>The addition of AI in an adversary’s toolkit strengthens the argument for taking this approach. With increasingly powerful tools for identifying weaknesses, manufacturers need architectures capable of surviving the failure of an individual assumption or defensive layer.</p>
+<h3>Moving Beyond &#8220;Good Enough&#8221; Security</h3>
+<p>Microelectronic security is too often approached as a checklist: determine the minimum functionality required, satisfy the relevant specification, and optimize for area, power and acquisition cost. Those considerations will always matter in semiconductor design, but the lowest-cost implementation satisfying today&#8217;s requirements may not provide the assurance, adaptability or lifecycle protection required by tomorrow&#8217;s threat environment.</p>
+<p>Security IP should therefore be evaluated against a broader standard. Chipmakers should examine whether the security architecture provides the appropriate hardware root of trust, isolation and lifecycle control. They should look for genuine crypto agility, disciplined key management, support for applicable standards and validation requirements, and resistance to side-channel analysis, fault injection or other physical attacks where the threat model requires it. Just as importantly, they should consider the experience and long-term support of the IP provider. A security supplier may need to help customers respond to new standards, algorithms and attack techniques many years after the original SoC design has been completed.</p>
+<p>The distinction is between implementing a security function and engineering a security architecture. For chips expected to remain in service for years, that distinction can ultimately matter far more than minimizing the upfront cost or area of the security IP.</p>
+<h3>Designing Security for the AI Era</h3>
+<p>The recent cryptography headlines carry two very different messages. The first is reassuring: the reported attack associated with Anthropic’s Claude does not provide a realistic method for defeating today&#8217;s standardized lattice-based post-quantum cryptography. Its computational requirements place it far beyond practical reach, and organizations should continue moving toward standardized post-quantum mechanisms.</p>
+<p>The second message is more important for the long term: AI is becoming a powerful new instrument for examining the foundations of digital security. We should expect those capabilities to improve and the security assumptions underlying tomorrow&#8217;s chips to face increasingly sophisticated scrutiny.</p>
+<p>For semiconductor designers, the right response is neither panic nor complacency. It is better security engineering. Security needs to be considered from Day 0, implemented through defense in depth, rooted appropriately in hardware, supported by disciplined key management, and designed to adapt as algorithms, standards and threats evolve.</p>
+<p>For more than 25 years, Rambus has developed hardware-based security technologies for semiconductors and connected systems. The rapidly changing security landscape reinforces a principle that has long guided this work: protecting silicon is not a one-time feature but a lifecycle responsibility. Chipmakers should increasingly evaluate security IP based on the quality, assurance and adaptability of the protection it can provide throughout the life of a device, not merely on the lowest price, smallest implementation or minimum feature set that satisfies today&#8217;s requirements.</p>
+<p>The Anthropic result is not the cryptographic catastrophe that some early speculation feared it might be. But it is still a sign of something important: AI is changing the security game, both at the protocol layer as well as the silicon layer. And the silicon industry needs to design accordingly.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://www.rambus.com/blogs/a-theoretical-attack-with-a-practical-lesson-for-chip-security/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+		
+	</item>
+		<item>
+		<title>FMS: Future of Memory and Storage</title>
+		<link>https://www.rambus.com/event/fms-2027/</link>
+		
+		<dc:creator><![CDATA[fongj@rambus.com]]></dc:creator>
+		<pubDate>Mon, 30 Nov 2026 23:01:09 +0000</pubDate>
+				<guid isPermaLink="false">https://www.rambus.com/?post_type=event&#038;p=67218</guid>
+
+					<description><![CDATA[Stop by Booth #J128 at FMS: Future of Memory and Storage! Stay tuned for more details. To learn more, click the link here: https://www.terrapinn.com/conference/future-memory-storage/index.stm]]></description>
+										<content:encoded><![CDATA[<p>Stop by Booth #J128 at FMS: Future of Memory and Storage! Stay tuned for more details.</p>
+<p>To learn more, click the link here: <a href="https://www.terrapinn.com/conference/future-memory-storage/index.stm">https://www.terrapinn.com/conference/future-memory-storage/index.stm</a></p>
+]]></content:encoded>
+					
+		
+		
+		
+	</item>
+		<item>
+		<title>GOMACTech</title>
+		<link>https://www.rambus.com/event/gomactech-2027/</link>
+		
+		<dc:creator><![CDATA[fongj@rambus.com]]></dc:creator>
+		<pubDate>Mon, 30 Nov 2026 22:56:31 +0000</pubDate>
+				<guid isPermaLink="false">https://www.rambus.com/?post_type=event&#038;p=67217</guid>
+
+					<description><![CDATA[Join us at GOMACTech! Our team will be in booth #401 to chat with you about our solutions. To learn more about GOMACTech, follow the link here: https://www.gomactech.net/.]]></description>
+										<content:encoded><![CDATA[<p>Join us at GOMACTech! Our team will be in booth #401 to chat with you about our solutions.</p>
+<p>To learn more about GOMACTech, follow the link here: <a href="https://www.gomactech.net/">https://www.gomactech.net/</a>.</p>
+]]></content:encoded>
+					
+		
+		
+		
+	</item>
+		<item>
+		<title>Embedded World 2027</title>
+		<link>https://www.rambus.com/event/embedded-world-2027/</link>
+		
+		<dc:creator><![CDATA[fongj@rambus.com]]></dc:creator>
+		<pubDate>Mon, 30 Nov 2026 22:44:58 +0000</pubDate>
+				<guid isPermaLink="false">https://www.rambus.com/?post_type=event&#038;p=67216</guid>
+
+					<description><![CDATA[Join us for Embedded World 2027! Stop by stand #5-372 to speak with our experts about our solution. Stay tuned for more information! To learn more about Embedded World, follow the link here: https://www.embedded-world.de/en.]]></description>
+										<content:encoded><![CDATA[<p>Join us for Embedded World 2027! Stop by stand #5-372 to speak with our experts about our solution. Stay tuned for more information!</p>
+<p>To learn more about Embedded World, follow the link here: <a href="https://www.embedded-world.de/en">https://www.embedded-world.de/en</a>.</p>
+]]></content:encoded>
+					
+		
+		
+		
+	</item>
+		<item>
+		<title>KV Cache Offload</title>
+		<link>https://www.rambus.com/glossary/kv-cache-offload/</link>
+		
+		<dc:creator><![CDATA[fongj@rambus.com]]></dc:creator>
+		<pubDate>Tue, 24 Nov 2026 00:22:51 +0000</pubDate>
+				<guid isPermaLink="false">https://www.rambus.com/?page_id=67199</guid>
+
+					<description><![CDATA[Learn how KV cache offload moves LLM data from HBM to larger memory tiers to increase capacity and support scalable AI inference.]]></description>
+										<content:encoded><![CDATA[		<div data-elementor-type="wp-page" data-elementor-id="67199" class="elementor elementor-67199" data-elementor-post-type="page">
+						<section class="elementor-section elementor-top-section elementor-element elementor-element-859f376 elementor-section-stretched elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="859f376" data-element_type="section" data-e-type="section" data-settings="{&quot;stretch_section&quot;:&quot;section-stretched&quot;,&quot;background_background&quot;:&quot;classic&quot;}">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-2406721" data-id="2406721" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-e67572a elementor-widget elementor-widget-breadcrumbs" data-id="e67572a" data-element_type="widget" data-e-type="widget" data-widget_type="breadcrumbs.default">
+				<div class="elementor-widget-container">
+					<p id="breadcrumbs"><span><span><a href="https://www.rambus.com/">Home</a></span></span></p>				</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-51926e7 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="51926e7" data-element_type="section" data-e-type="section">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-c92ccea" data-id="c92ccea" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-b5d86e8 elementor-widget elementor-widget-heading" data-id="b5d86e8" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h1 class="elementor-heading-title elementor-size-default">KV Cache Offload</h1>				</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-84a2e9e elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="84a2e9e" data-element_type="section" data-e-type="section">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-762195e sticky-section-wrapper" data-id="762195e" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<section class="elementor-section elementor-inner-section elementor-element elementor-element-0d1a701 sticky-section elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="0d1a701" data-element_type="section" data-e-type="section">
+						<div class="elementor-container elementor-column-gap-no">
+					<div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-884a722" data-id="884a722" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-617ba17 elementor-widget elementor-widget-text-editor" data-id="617ba17" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<p><b>Table of Contents</b></p>								</div>
+				</div>
+				<div class="elementor-element elementor-element-0029873 elementor-widget elementor-widget-text-editor" data-id="0029873" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<ol>
+ 	<li><a href="#whatis">What is KV Cache Offload?</a></li>
+ 	<li><a href="#howitworks">How KV Cache Offload Works</a></li>
+ 	<li><a href="#features">KV Cache Offload Key Features and Benefits </a></li>
+ 	<li><a href="#enabling">Enabling Technologies</a></li>
+ 	<li><a href="#rambus">Rambus Technologies relevant to KV Cache Offload</a></li>
+</ol>								</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-df66b5f sticky-section-wrapper" data-id="df66b5f" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<section class="elementor-section elementor-inner-section elementor-element elementor-element-82bd16c section-family elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="82bd16c" data-element_type="section" data-e-type="section">
+						<div class="elementor-container elementor-column-gap-no">
+					<div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-aadb5ff product-table sticky-section" data-id="aadb5ff" data-element_type="column" data-e-type="column" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-8c76a5f elementor-widget elementor-widget-text-editor" data-id="8c76a5f" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<h2 id="whatis">What is KV Cache Offload?</h2><p><strong>KV cache offload</strong> is an AI inference technique that moves some or all of a large language model’s (LLM’s) <strong>key-value (KV) cache from limited accelerator memory, typically HBM, to another memory tier such as host DRAM</strong>. By freeing accelerator-local memory, KV cache offload can help inference systems accommodate longer contexts or more concurrent requests from users. The trade-off is data-movement overhead: offloaded KV data must be transferred back when the accelerator needs it, making <strong>memory bandwidth, interconnect bandwidth, latency, and cache-management policy</strong> important to performance.</p><h2 id="howitworks">How KV Cache Offload Works</h2><p>During ransformer inference, attention layers retain keys and values for previously processed tokens. The KV cache grows as more tokens are processed and can consume substantial accelerator-memory capacity.</p><p>A typical offload architecture works as follows:</p><ol><li><strong>Generate the KV cache:</strong> Attention layers calculate key and value tensors as input and generated tokens are processed.</li><li><strong>Keep active data near compute:</strong> Frequently required KV-cache blocks remain in accelerator-local memory such as HBM.</li><li><strong>Offload selected blocks:</strong> When local memory is constrained, the inference system can transfer KV-cache data to a larger-capacity tier such as CPU-attached DRAM.</li><li><strong>Retrieve data when needed:</strong> Offloaded KV blocks are transferred back when subsequent attention operations require them.</li><li><strong>Manage placement:</strong> Inference software determines which blocks remain local, which are offloaded, and when transfers occur.</li></ol><div> </div><p>This makes KV cache offload a form of <strong>AI memory tiering</strong>. It trades the speed of accelerator-local memory for access to a larger effective memory pool.</p><h2 id="features">KV Cache Offload Key Features and Benefits</h2><p>KV cache offload can provide several advantages:</p><ul><li><strong>Reduces HBM capacity pressure:</strong> Offloading frees accelerator memory for active KV data, model parameters, and other inference resources.</li><li><strong>Supports larger inference workloads:</strong> Additional effective memory capacity can help accommodate longer sequences and greater request concurrency.</li><li><strong>Enables memory tiering:</strong> KV data can be distributed between high-bandwidth accelerator memory and higher-capacity system memory according to workload needs.</li><li><strong>Improves resource flexibility:</strong> Serving software can dynamically manage KV-cache placement instead of requiring all cached attention state to remain in accelerator memory.</li><li><strong>Introduces a bandwidth and latency trade-off:</strong> Moving KV data between memory tiers consumes interconnect bandwidth and can increase inference latency if transfers are not effectively scheduled.</li></ul><div> </div><p>For this reason, KV cache offload differs from simply increasing KV-cache capacity. <strong>The performance benefit depends on whether the cost of transferring offloaded data is lower than the benefit gained from freeing scarce accelerator memory.</strong></p><div> </div><h2 id="enabling">Enabling Technologies</h2><p>KV cache offload depends on the broader AI memory hierarchy, including <strong>HBM, DDR DRAM, memory controllers, GPUs and AI accelerators, PCI Express, CXL, DMA/data-movement mechanisms, and inference-serving software</strong>.</p><p>HBM provides high bandwidth close to an AI accelerator, while DDR can provide a larger-capacity host-memory tier. <strong>PCI Express</strong> provides connectivity between CPUs and accelerator devices. <strong>Compute Express Link (CXL)</strong> is an industry-standard interconnect built on the PCIe physical layer that supports processor, accelerator, and memory-device connectivity, making CXL relevant to broader AI memory expansion and tiering architectures. See the <a href="https://computeexpresslink.org/">https://computeexpresslink.org/</a> for specifications and architectural information.</p><p>Software techniques such as <strong>paged KV-cache management, KV-cache reuse, quantization, prefix caching, and disaggregated inference</strong> can complement offloading by reducing the amount of cache capacity required or improving how KV data is allocated and moved.</p><h3><strong>KV cache offload and AI memory architecture</strong></h3><p>KV cache offload highlights a fundamental challenge in generative AI: <strong>memory capacity, bandwidth, and data movement must be optimized together</strong>. Accelerator-attached HBM offers high bandwidth but finite capacity, while host DRAM offers another, typically larger memory tier but requires KV data to cross an interconnect.</p><p>The resulting architecture seeks to keep <strong>hot KV-cache data close to the accelerator while placing less immediately needed data in higher-capacity memory tiers</strong>. As context lengths and inference concurrency grow, this type of memory management can become increasingly important to system efficiency.</p><h2 id="rambus">Rambus technologies relevant to KV cache offload</h2><p>Rambus does not provide the KV-cache offload algorithm itself, but its technologies address parts of the underlying AI memory and connectivity infrastructure.</p>								</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<div class="elementor-element elementor-element-fced305 elementor-widget elementor-widget-text-editor" data-id="fced305" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<p><a href="/interface-ip/glossary/">Back to Glossary</a></p>								</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				</div>
+		]]></content:encoded>
+					
+		
+		
+		
+	</item>
+		<item>
+		<title>KV Cache</title>
+		<link>https://www.rambus.com/glossary/kv-cache/</link>
+		
+		<dc:creator><![CDATA[fongj@rambus.com]]></dc:creator>
+		<pubDate>Tue, 24 Nov 2026 00:14:14 +0000</pubDate>
+				<guid isPermaLink="false">https://www.rambus.com/?page_id=67190</guid>
+
+					<description><![CDATA[Learn how KV cache stores attention keys and values to accelerate LLM inference and how memory capacity and bandwidth affect AI performance.]]></description>
+										<content:encoded><![CDATA[		<div data-elementor-type="wp-page" data-elementor-id="67190" class="elementor elementor-67190" data-elementor-post-type="page">
+						<section class="elementor-section elementor-top-section elementor-element elementor-element-6dca44f elementor-section-stretched elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="6dca44f" data-element_type="section" data-e-type="section" data-settings="{&quot;stretch_section&quot;:&quot;section-stretched&quot;,&quot;background_background&quot;:&quot;classic&quot;}">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-b5e9b11" data-id="b5e9b11" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-317c6e1 elementor-widget elementor-widget-breadcrumbs" data-id="317c6e1" data-element_type="widget" data-e-type="widget" data-widget_type="breadcrumbs.default">
+				<div class="elementor-widget-container">
+					<p id="breadcrumbs"><span><span><a href="https://www.rambus.com/">Home</a></span></span></p>				</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-d1617d5 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="d1617d5" data-element_type="section" data-e-type="section">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-5530dea" data-id="5530dea" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-b137df0 elementor-widget elementor-widget-heading" data-id="b137df0" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h1 class="elementor-heading-title elementor-size-default">KV Cache</h1>				</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-59f00d2 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="59f00d2" data-element_type="section" data-e-type="section">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-af6382c sticky-section-wrapper" data-id="af6382c" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<section class="elementor-section elementor-inner-section elementor-element elementor-element-7fc6641 sticky-section elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="7fc6641" data-element_type="section" data-e-type="section">
+						<div class="elementor-container elementor-column-gap-no">
+					<div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-6b12275" data-id="6b12275" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-1a75b63 elementor-widget elementor-widget-text-editor" data-id="1a75b63" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<p><b>Table of Contents</b></p>								</div>
+				</div>
+				<div class="elementor-element elementor-element-e23419c elementor-widget elementor-widget-text-editor" data-id="e23419c" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<ol><li><a href="#whatis">What is KV Cache?</a></li><li><a href="#howitworks">How KV Cache Works</a></li><li><a href="#features">KV Cache Key Features and Benefits </a></li><li><a href="#enabling">Enabling Technologies</a></li><li><a href="#rambus">KV Cache and Rambus Technologies</a></li></ol>								</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-e893b5e sticky-section-wrapper" data-id="e893b5e" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<section class="elementor-section elementor-inner-section elementor-element elementor-element-30b7a09 section-family elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="30b7a09" data-element_type="section" data-e-type="section">
+						<div class="elementor-container elementor-column-gap-no">
+					<div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-3b44a80 product-table sticky-section" data-id="3b44a80" data-element_type="column" data-e-type="column" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-119fc16 elementor-widget elementor-widget-text-editor" data-id="119fc16" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<h2 id="whatis">What is KV Cache?</h2><p>KV cache (key-value cache) is a memory optimization used during inference in Transformer-based AI models, particularly large language models (LLMs). It stores the key (K) and value (V) tensors calculated by attention layers for previously processed tokens. When the model generates subsequent tokens, it reuses these tensors instead of recomputing them, reducing redundant computation and accelerating autoregressive generation.</p><p>For AI hardware, KV cache is important because its footprint grows with factors including sequence length, model architecture, batch size or request concurrency, and numerical precision. As a result, KV cache can become a significant consumer of accelerator memory and an important consideration for HBM capacity and bandwidth.</p><h2 id="howitworks">How KV Cache Works</h2><p>Transformer attention generates <strong>query (Q), key (K), and value (V)</strong> representations. During autoregressive inference, previously calculated keys and values remain useful as each new token is generated.</p><p>The process typically works like this:</p><ol><li><strong>Process the initial tokens.</strong> The model computes Q, K, and V representations through its attention layers.</li><li><strong>Cache K and V.</strong> Keys and values associated with processed tokens are retained in accelerator memory.</li><li><strong>Generate the next token.</strong> The model computes representations for the new token and attends to the previously cached K and V data.</li><li><strong>Update the cache.</strong> The new token&#8217;s K and V tensors are added for use during subsequent decoding.</li><li><strong>Repeat.</strong> The cache grows as generation continues until the sequence ends or the serving system releases or reuses the allocated memory.</li></ol><div> </div><p>This exchanges increased memory consumption for lower computational overhead during token-by-token decoding.</p><h2 id="features">KV Cache Key Features and Benefits</h2><ul><li><strong>Reduces redundant computation:</strong> Keys and values for previously processed tokens do not need to be recalculated during every decoding step.</li><li><strong>Accelerates autoregressive inference:</strong> Reusing cached attention data makes token generation more computationally efficient.</li><li><strong>Supports long-context processing:</strong> Previously generated attention state can remain available as the sequence grows, although longer contexts increase memory requirements.</li><li><strong>Creates a capacity-bandwidth trade-off:</strong> The optimization reduces computation but requires space to retain K/V tensors and sufficient memory bandwidth to access them.</li><li><strong>Affects inference concurrency:</strong> When many requests are served simultaneously, their KV caches compete for available accelerator-memory capacity.</li></ul><div> </div><h2 id="enabling">Enabling Technologies</h2><p>KV cache depends on both software and hardware. At the software level, inference engines can use techniques such as paged KV-cache management, cache reuse, quantization, and KV cache offload to improve memory utilization.</p><p>At the hardware level, technologies such as HBM, memory controllers, GPUs and AI accelerators, DDR DRAM, PCI Express, and CXL can form parts of the broader memory hierarchy supporting inference. HBM is particularly relevant for accelerator-local KV cache because it provides the high memory bandwidth required by data-intensive AI workloads.</p><p>KV cache is also distinct from a conventional processor cache. CPU and GPU hardware caches automatically retain frequently accessed data, whereas an LLM KV cache is explicitly managed as part of Transformer inference and contains previously computed attention keys and values.</p><h2 id="rambus">KV Cache and Rambus Technologies</h2><p>Rambus does not provide the KV-cache algorithm itself, but its memory and interface technologies address the infrastructure underneath AI inference. HBM memory controller IP can connect AI accelerators and other high-performance SoCs to HBM, while DDR5 memory interface chips support server memory systems that can form another tier in the AI memory hierarchy. High-speed PCIe and CXL technologies are also relevant where AI architectures move data among accelerators, processors, and expanded memory resources.</p>								</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<div class="elementor-element elementor-element-eb0821c elementor-widget elementor-widget-text-editor" data-id="eb0821c" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<p><a href="/interface-ip/glossary/">Back to Glossary</a></p>								</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				</div>
+		]]></content:encoded>
+					
+		
+		
+		
+	</item>
+		<item>
+		<title>AI Training</title>
+		<link>https://www.rambus.com/glossary/ai-training/</link>
+		
+		<dc:creator><![CDATA[fongj@rambus.com]]></dc:creator>
+		<pubDate>Mon, 23 Nov 2026 23:09:20 +0000</pubDate>
+				<category><![CDATA[glossary]]></category>
+		<guid isPermaLink="false">https://www.rambus.com/?page_id=67179</guid>
+
+					<description><![CDATA[Learn how AI training uses data, accelerators, HBM, distributed computing and optimization to build and improve machine learning models.]]></description>
+										<content:encoded><![CDATA[		<div data-elementor-type="wp-page" data-elementor-id="67179" class="elementor elementor-67179" data-elementor-post-type="page">
+						<section class="elementor-section elementor-top-section elementor-element elementor-element-f493430 elementor-section-stretched elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="f493430" data-element_type="section" data-e-type="section" data-settings="{&quot;stretch_section&quot;:&quot;section-stretched&quot;,&quot;background_background&quot;:&quot;classic&quot;}">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-a187ce6" data-id="a187ce6" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-637ce7f elementor-widget elementor-widget-breadcrumbs" data-id="637ce7f" data-element_type="widget" data-e-type="widget" data-widget_type="breadcrumbs.default">
+				<div class="elementor-widget-container">
+					<p id="breadcrumbs"><span><span><a href="https://www.rambus.com/">Home</a></span></span></p>				</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-93d13ec elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="93d13ec" data-element_type="section" data-e-type="section">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-eaed302" data-id="eaed302" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-b65e1df elementor-widget elementor-widget-heading" data-id="b65e1df" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h1 class="elementor-heading-title elementor-size-default">AI Training</h1>				</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-2858d59 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="2858d59" data-element_type="section" data-e-type="section">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-76ac915 sticky-section-wrapper" data-id="76ac915" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<section class="elementor-section elementor-inner-section elementor-element elementor-element-768e32b sticky-section elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="768e32b" data-element_type="section" data-e-type="section">
+						<div class="elementor-container elementor-column-gap-no">
+					<div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-4b3c058" data-id="4b3c058" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-2b04832 elementor-widget elementor-widget-text-editor" data-id="2b04832" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<p><b>Table of Contents</b></p>								</div>
+				</div>
+				<div class="elementor-element elementor-element-a1ff721 elementor-widget elementor-widget-text-editor" data-id="a1ff721" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<ol>
+ 	<li><a href="#whatis">What is AI Training?</a></li>
+ 	<li><a href="#howitworks">How AI Training Works</a></li>
+ 	<li><a href="#features">Key Features and Benefits of AI Training</a></li>
+ 	<li><a href="#enabling">Enabling Technologies</a></li>
+ 	<li><a href="#rambus">Rambus Technologies for AI Training</a></li>
+</ol>								</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-e5048c6 sticky-section-wrapper" data-id="e5048c6" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<section class="elementor-section elementor-inner-section elementor-element elementor-element-3d6044c section-family elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="3d6044c" data-element_type="section" data-e-type="section">
+						<div class="elementor-container elementor-column-gap-no">
+					<div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-ad51158 product-table sticky-section" data-id="ad51158" data-element_type="column" data-e-type="column" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-d3efe38 elementor-widget elementor-widget-text-editor" data-id="d3efe38" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<h2 id="whatis">What is AI Training?</h2><p>AI training is the process of teaching an artificial intelligence model to perform tasks by exposing it to data and iteratively adjusting the model’s parameters to reduce error. For neural networks and large language models (LLMs), training involves substantial computation and data movement, making memory bandwidth, memory capacity, and high-speed connectivity important parts of the underlying infrastructure.</p><h2 id="howitworks">How AI Training Works</h2><p>Training a neural network typically follows a repeating cycle:</p><ol><li><strong>Data preparation:</strong> Training data is collected, cleaned, transformed, and organized into inputs the model can process.</li><li><strong>Forward pass:</strong> Data moves through the neural network to produce predictions.</li><li><strong>Loss calculation:</strong> A loss function measures the difference between predicted and expected outputs.</li><li><strong>Backpropagation:</strong> The model calculates gradients that show how its parameters contributed to the loss.</li><li><strong>Optimization:</strong> An optimizer adjusts model weights using those gradients.</li><li><strong>Iteration and evaluation:</strong> The process repeats over batches of data while validation techniques measure how well the model generalizes.</li></ol><div> </div><p>For large models, training can be distributed across many GPUs or AI accelerators. Techniques such as <strong>data parallelism, tensor parallelism, pipeline parallelism, and mixed-precision training</strong> help scale computation across those resources. <a href="https://docs.pytorch.org/docs/stable/notes/ddp.html">PyTorch Distributed Data Parallel</a> provides one widely used example of distributed model training.</p><h2 id="features">Key Features and Benefits of AI Training</h2><p>AI training enables models to learn representations and statistical patterns from examples rather than relying solely on explicitly programmed rules. Depending on the architecture and dataset, training can enable capabilities such as <strong>language processing, computer vision, classification, recommendation, forecasting, and generative AI</strong>.</p><p>Several forms of training are commonly used:</p><ul><li><strong>Pretraining</strong> develops a general model from a large dataset.</li><li><strong>Fine-tuning</strong> further trains a pretrained model for a more specialized task or domain.</li><li><strong>Distributed training</strong> divides large training workloads across multiple compute devices or systems.</li><li><strong>Mixed-precision training</strong> uses lower-precision numerical formats where appropriate to improve computational and memory efficiency.</li></ul><div> </div><p>Training should also be distinguished from <strong>AI inference</strong>. Training creates or modifies the model&#8217;s parameters, while inference uses the trained model to generate predictions or outputs.</p><h3>Why memory matters for AI training</h3><p>Modern AI training requires accelerators to repeatedly access <strong>model weights, activations, gradients, optimizer state, and training data</strong>. As model size and compute throughput increase, supplying processors with this data can become a significant system-design challenge.</p><p><strong>HBM (High Bandwidth Memory)</strong> addresses this challenge by providing very high memory bandwidth close to GPUs and AI accelerators. Server <strong>DDR memory</strong> supplies larger system-memory pools, while high-speed interfaces connect CPUs, accelerators, networking devices, and other components.</p><p>The resulting infrastructure is effectively a <strong>memory hierarchy</strong>: frequently accessed data can remain close to compute in high-bandwidth memory, while larger-capacity tiers handle data that does not require the same access characteristics. This balance among bandwidth, capacity, latency, power, and data movement influences the efficiency of large-scale training systems.</p><h2 id="enabling">Enabling Technologies</h2><p>AI training infrastructure commonly combines GPUs and AI accelerators, HBM, DDR DRAM, memory controllers and PHYs, PCI Express, high-performance networking and storage, advanced packaging, and distributed-training software.</p><p>For memory-intensive AI accelerators, the memory controller is a critical interface between the processor and its attached memory. As accelerator performance rises, increasing memory bandwidth and efficiently moving data through the system help keep compute resources utilized.</p><p>The hierarchy should not be confused with <strong>AI memory architecture at the application level</strong>. Vector databases, retrieval-augmented generation (RAG), and conversational memory determine what information an AI application retains and retrieves. The hardware memory hierarchy determines where model and application data physically resides and how quickly accelerators can access it.</p><h2 id="rambus">Rambus Technologies for AI Training</h2><p>Rambus provides technologies for the memory and connectivity infrastructure underlying AI workloads rather than AI training algorithms themselves. Relevant technologies include Rambus HBM Memory Controller IP for connecting high-performance SoCs to HBM, Rambus DDR5 Memory Interface Chips for server memory modules, and Rambus Interface IP for high-speed memory and connectivity interfaces.</p>								</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<div class="elementor-element elementor-element-e182a62 elementor-widget elementor-widget-text-editor" data-id="e182a62" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<p><a href="/interface-ip/glossary/">Back to Glossary</a></p>								</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				</div>
+		]]></content:encoded>
+					
+		
+		
+		
+	</item>
+	</channel>
+</rss>

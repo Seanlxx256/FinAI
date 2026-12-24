@@ -1,0 +1,51 @@
+{
+  "run_id": "6896e3bc-0de2-4adc-b32e-44573ab86238",
+  "model_id": "deepseek-v4.1-flash",
+  "mode": "daily",
+  "ticker": "FF",
+  "start": "2024-03-14",
+  "end": "2024-03-15",
+  "policy": {
+    "version": "daily-original-chain-v1",
+    "required_sources": [
+      "sec",
+      "issuer_official"
+    ],
+    "source_scope": "Original SEC and verified issuer official sources. No answer URLs or future disclosure schedule.",
+    "daily": {
+      "overlap_days": 1,
+      "followup_interval_days": 1
+    },
+    "issuers": {
+      "BGSF": {
+        "cik": "0001474903",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "FF": {
+        "cik": "0001337298",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "ABIO": {
+        "cik": "0000907654",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      }
+    }
+  },
+  "run_mode": "live_original_full_chain",
+  "implementation_sha256": "6cd0f335bc083668117402636806fee9e615f64c278796c687a10dd420b7de8d",
+  "model_mode": "required",
+  "max_requests": 80,
+  "max_model_calls": 8,
+  "max_model_tokens": 20000,
+  "max_research_actions": 4,
+  "max_research_plans": 2,
+  "max_research_seconds": 30.0,
+  "experimental_v4": false,
+  "model_transport": "windows_curl"
+}

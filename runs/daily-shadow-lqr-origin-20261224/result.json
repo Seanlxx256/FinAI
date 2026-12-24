@@ -1,0 +1,3012 @@
+{
+  "run_id": "cd39c3ed-67f1-47c6-8ea7-ee2e6009ad79",
+  "model_id": "deepseek-v4.1-flash",
+  "mode": "daily",
+  "ticker": "LQR",
+  "start": "2024-02-02",
+  "end": "2024-02-12",
+  "policy": {
+    "version": "daily-shadow-v2",
+    "required_sources": [
+      "sec",
+      "issuer_official"
+    ],
+    "source_scope": "Shadow daily validation from official SEC, verified issuer and approved exchange/OCC sources. No answer URLs or future disclosure schedule.",
+    "daily": {
+      "overlap_days": 1,
+      "followup_interval_days": 1,
+      "source_transport": "windows_curl",
+      "exchange_notices": true
+    },
+    "allowed_sources": [
+      "exchange_official"
+    ],
+    "exchange_hosts": [
+      "www.miaxglobal.com"
+    ],
+    "issuers": {
+      "LQR": {
+        "name": "LQR House Inc.",
+        "cik": "0001843165",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "SIGA": {
+        "name": "SIGA Technologies, Inc.",
+        "cik": "0001010086",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "FF": {
+        "name": "FutureFuel Corp.",
+        "cik": "0001337298",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "ETD": {
+        "name": "Ethan Allen Interiors Inc.",
+        "cik": "0000896156",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "ABIO": {
+        "name": "ARCA biopharma, Inc.",
+        "cik": "0000907654",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "BGSF": {
+        "name": "BGSF, Inc.",
+        "cik": "0001474903",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "GNTY": {
+        "name": "Guaranty Bancshares, Inc.",
+        "cik": "0001058867",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "ORI": {
+        "name": "Old Republic International Corporation",
+        "cik": "0000074260",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "COST": {
+        "name": "Costco Wholesale Corporation",
+        "cik": "0000909832",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      }
+    }
+  },
+  "run_mode": "live_original_full_chain",
+  "implementation_sha256": "209a1848ca283ae8a3f2d4a97920535e9a3eda44036dd12c6677a1f84862cb9c",
+  "model_mode": "required",
+  "max_requests": 80,
+  "max_model_calls": 8,
+  "max_model_tokens": 20000,
+  "max_research_actions": 4,
+  "max_research_plans": 2,
+  "max_research_seconds": 30.0,
+  "experimental_v4": false,
+  "model_transport": "windows_curl",
+  "sweeps": [
+    {
+      "sweep_id": "cd39c3ed-67f1-47c6-8ea7-ee2e6009ad79:LQR:2024-02-02",
+      "ticker": "LQR",
+      "cutoff": "2024-02-02",
+      "policy_version": "daily-shadow-v2",
+      "events_as_of": [
+        {
+          "action_type": "STOCK_OR_BONUS_DIVIDEND",
+          "fields": {
+            "split_ratio": "50%",
+            "split_direction": "bonus",
+            "ratio": "50%",
+            "record_date": "2024-02-12",
+            "issuer_identity": {
+              "ticker": "LQR",
+              "cik": "0001843165",
+              "name": "LQR House Inc."
+            }
+          },
+          "field_status": {
+            "split_ratio": "PRESENT",
+            "split_direction": "PRESENT",
+            "ratio": "PRESENT",
+            "record_date": "PRESENT",
+            "issuer_identity": "PRESENT",
+            "ex_date": "UNRESOLVED"
+          },
+          "field_evidence": {
+            "split_ratio": {
+              "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+              "quote": "50% stock dividend",
+              "span": [
+                2250,
+                2268
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+              "status": "PRESENT"
+            },
+            "split_direction": {
+              "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+              "quote": "stock dividend",
+              "span": [
+                2254,
+                2268
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+              "status": "PRESENT"
+            },
+            "ratio": {
+              "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+              "quote": "ny”) issued a press release announcing the declaration of a 50% stock dividend by its Board of Directors. A copy of the rel",
+              "span": [
+                2190,
+                2313
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+              "status": "PRESENT"
+            },
+            "record_date": {
+              "document_id": "02b4f0c4ed62fc9fb30ecc94211a183010de19cec6f630b8fb02957468a5bf4c",
+              "quote": "record at the close of business on February 12, 2024",
+              "span": [
+                582,
+                634
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685ex99-1_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "5d70222508381fbc6df2104b7c2af09badcd777f38b46d7770b581db3f168702",
+              "status": "PRESENT"
+            },
+            "issuer_identity": {
+              "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+              "quote": "LQR",
+              "span": [
+                320,
+                323
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+              "status": "PRESENT"
+            }
+          },
+          "ticker": "LQR",
+          "followup_status": "OPEN",
+          "missing_required": [
+            "ex_date"
+          ],
+          "known_at": "2024-02-02",
+          "last_announcement_id": "eee2734a1aa758e4ce167b690f993275e73ef76fc6125b6642b3ba430e9d3f7a",
+          "downstream_ready": false,
+          "event_id": "69dcfdc1-2939-4242-b6b5-5b5349feba3e",
+          "version": 1
+        }
+      ],
+      "coverage_state": "PARTIAL",
+      "disclosure_result": "EVENT_UPDATED",
+      "missing_sources": [
+        "issuer_official"
+      ],
+      "pending_candidates": 0,
+      "message": "Event updated; coverage incomplete.",
+      "documents_checked": 2,
+      "new_announcements": 1,
+      "event_updates": 1,
+      "raw_predictions": [
+        {
+          "action_type": "STOCK_OR_BONUS_DIVIDEND",
+          "fields": {
+            "split_ratio": "50%",
+            "split_direction": "bonus",
+            "ratio": "50%",
+            "record_date": "2024-02-12",
+            "issuer_identity": {
+              "ticker": "LQR",
+              "cik": "0001843165",
+              "name": "LQR House Inc."
+            }
+          },
+          "field_status": {
+            "split_ratio": "PRESENT",
+            "split_direction": "PRESENT",
+            "ex_date": "UNRESOLVED",
+            "issuer_identity": "PRESENT",
+            "ratio": "PRESENT",
+            "record_date": "PRESENT"
+          },
+          "field_evidence": {
+            "split_ratio": {
+              "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+              "quote": "50% stock dividend",
+              "span": [
+                2250,
+                2268
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+              "status": "PRESENT"
+            },
+            "split_direction": {
+              "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+              "quote": "stock dividend",
+              "span": [
+                2254,
+                2268
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+              "status": "PRESENT"
+            },
+            "ratio": {
+              "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+              "quote": "ny”) issued a press release announcing the declaration of a 50% stock dividend by its Board of Directors. A copy of the rel",
+              "span": [
+                2190,
+                2313
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+              "status": "PRESENT"
+            },
+            "record_date": {
+              "document_id": "02b4f0c4ed62fc9fb30ecc94211a183010de19cec6f630b8fb02957468a5bf4c",
+              "quote": "record at the close of business on February 12, 2024",
+              "span": [
+                582,
+                634
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685ex99-1_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "5d70222508381fbc6df2104b7c2af09badcd777f38b46d7770b581db3f168702",
+              "status": "PRESENT"
+            },
+            "issuer_identity": {
+              "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+              "quote": "LQR",
+              "span": [
+                320,
+                323
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+              "status": "PRESENT"
+            }
+          },
+          "origin": "original_full_chain_with_v3_gate",
+          "component_key": "2024-02-12|||",
+          "reviewed_absences": {},
+          "legacy_case_state": "awaiting_event_signoff",
+          "raw_prediction": {
+            "action_type": "STOCK_OR_BONUS_DIVIDEND",
+            "fields": {
+              "split_ratio": "50%",
+              "split_direction": "bonus",
+              "status": "announced",
+              "ratio": "50%",
+              "ratio_basis": "percent_of_existing_shares",
+              "security_issued": "common stock",
+              "record_date": "2024-02-12",
+              "issuer_identity": {
+                "ticker": "LQR",
+                "cik": "0001843165",
+                "name": "LQR House Inc."
+              },
+              "ex_date": null
+            },
+            "field_status": {
+              "split_ratio": "PRESENT",
+              "split_direction": "PRESENT",
+              "ex_date": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "issuer_identity": "PRESENT",
+              "status": "PRESENT",
+              "ratio": "PRESENT",
+              "ratio_basis": "PRESENT",
+              "security_issued": "PRESENT",
+              "record_date": "PRESENT",
+              "distribution_date": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+            },
+            "field_basis": {},
+            "currency_basis": null,
+            "ex_date_basis": null,
+            "direct_evidence": true,
+            "evidence_authority": "direct_only",
+            "confidence": {
+              "level": "MEDIUM",
+              "direct_evidence": true,
+              "evidence_authority": "direct_only",
+              "derived_fields": []
+            },
+            "quotes": {
+              "split_ratio": "50% stock dividend",
+              "split_direction": "stock dividend",
+              "ratio": "ny”) issued a press release announcing the declaration of a 50% stock dividend by its Board of Directors. A copy of the rel",
+              "record_date": "record at the close of business on February 12, 2024"
+            },
+            "sources": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+                "form": "REGULATOR",
+                "filed": "2024-02-02",
+                "sha256": "7d35cabe061f8e826937b6cc30cd7ca49be53522fd1b9eece0307bcf09635f8d"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685ex99-1_lqrhouse.htm",
+                "form": "REGULATOR",
+                "filed": "2024-02-02",
+                "sha256": "ffa3652455ea31a3690474bc40bb3f91ecb6c403a2701d26faf61913efabe684"
+              }
+            ],
+            "origin": "llm+rule",
+            "case_state": "awaiting_event_signoff",
+            "issues": [],
+            "verdict_log": {
+              "split_ratio": "confirmed",
+              "split_direction": "confirmed",
+              "record_date": "confirmed"
+            }
+          },
+          "primary_document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e"
+        }
+      ],
+      "accepted_predictions": [
+        {
+          "action_type": "STOCK_OR_BONUS_DIVIDEND",
+          "fields": {
+            "split_ratio": "50%",
+            "split_direction": "bonus",
+            "ratio": "50%",
+            "record_date": "2024-02-12",
+            "issuer_identity": {
+              "ticker": "LQR",
+              "cik": "0001843165",
+              "name": "LQR House Inc."
+            }
+          },
+          "field_status": {
+            "split_ratio": "PRESENT",
+            "split_direction": "PRESENT",
+            "ratio": "PRESENT",
+            "record_date": "PRESENT",
+            "issuer_identity": "PRESENT",
+            "ex_date": "UNRESOLVED"
+          },
+          "field_evidence": {
+            "split_ratio": {
+              "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+              "quote": "50% stock dividend",
+              "span": [
+                2250,
+                2268
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+              "status": "PRESENT"
+            },
+            "split_direction": {
+              "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+              "quote": "stock dividend",
+              "span": [
+                2254,
+                2268
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+              "status": "PRESENT"
+            },
+            "ratio": {
+              "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+              "quote": "ny”) issued a press release announcing the declaration of a 50% stock dividend by its Board of Directors. A copy of the rel",
+              "span": [
+                2190,
+                2313
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+              "status": "PRESENT"
+            },
+            "record_date": {
+              "document_id": "02b4f0c4ed62fc9fb30ecc94211a183010de19cec6f630b8fb02957468a5bf4c",
+              "quote": "record at the close of business on February 12, 2024",
+              "span": [
+                582,
+                634
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685ex99-1_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "5d70222508381fbc6df2104b7c2af09badcd777f38b46d7770b581db3f168702",
+              "status": "PRESENT"
+            },
+            "issuer_identity": {
+              "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+              "quote": "LQR",
+              "span": [
+                320,
+                323
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+              "status": "PRESENT"
+            }
+          },
+          "origin": "original_full_chain_with_v3_gate",
+          "component_key": "2024-02-12|||",
+          "reviewed_absences": {},
+          "legacy_case_state": "awaiting_event_signoff",
+          "raw_prediction": {
+            "action_type": "STOCK_OR_BONUS_DIVIDEND",
+            "fields": {
+              "split_ratio": "50%",
+              "split_direction": "bonus",
+              "status": "announced",
+              "ratio": "50%",
+              "ratio_basis": "percent_of_existing_shares",
+              "security_issued": "common stock",
+              "record_date": "2024-02-12",
+              "issuer_identity": {
+                "ticker": "LQR",
+                "cik": "0001843165",
+                "name": "LQR House Inc."
+              },
+              "ex_date": null
+            },
+            "field_status": {
+              "split_ratio": "PRESENT",
+              "split_direction": "PRESENT",
+              "ex_date": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "issuer_identity": "PRESENT",
+              "status": "PRESENT",
+              "ratio": "PRESENT",
+              "ratio_basis": "PRESENT",
+              "security_issued": "PRESENT",
+              "record_date": "PRESENT",
+              "distribution_date": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+            },
+            "field_basis": {},
+            "currency_basis": null,
+            "ex_date_basis": null,
+            "direct_evidence": true,
+            "evidence_authority": "direct_only",
+            "confidence": {
+              "level": "MEDIUM",
+              "direct_evidence": true,
+              "evidence_authority": "direct_only",
+              "derived_fields": []
+            },
+            "quotes": {
+              "split_ratio": "50% stock dividend",
+              "split_direction": "stock dividend",
+              "ratio": "ny”) issued a press release announcing the declaration of a 50% stock dividend by its Board of Directors. A copy of the rel",
+              "record_date": "record at the close of business on February 12, 2024"
+            },
+            "sources": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+                "form": "REGULATOR",
+                "filed": "2024-02-02",
+                "sha256": "7d35cabe061f8e826937b6cc30cd7ca49be53522fd1b9eece0307bcf09635f8d"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685ex99-1_lqrhouse.htm",
+                "form": "REGULATOR",
+                "filed": "2024-02-02",
+                "sha256": "ffa3652455ea31a3690474bc40bb3f91ecb6c403a2701d26faf61913efabe684"
+              }
+            ],
+            "origin": "llm+rule",
+            "case_state": "awaiting_event_signoff",
+            "issues": [],
+            "verdict_log": {
+              "split_ratio": "confirmed",
+              "split_direction": "confirmed",
+              "record_date": "confirmed"
+            }
+          },
+          "primary_document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+          "rejected_fields": []
+        }
+      ],
+      "rejected_documents": [],
+      "source_checks": [
+        {
+          "source_id": "sec",
+          "success": true,
+          "window_complete": true,
+          "pagination_complete": true,
+          "parse_complete": true,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": false,
+          "details": {
+            "scope": "EDGAR blind multi-CA filings and exhibits",
+            "complete": false,
+            "identity_source": "registered_cohort",
+            "cik": "1843165",
+            "identity_sha256": "2d9b294a84d73abfccda4b8c84e1def950dc6691abbd048c4c69fde3c707f7d9",
+            "status": "examined",
+            "matching_filings": 1,
+            "filings_attempted": 1,
+            "recent_list_oldest": "2021-01-29",
+            "older_index_not_examined": false,
+            "start_precedes_recent": false,
+            "budget_limited": false,
+            "max_documents_per_filing": 12,
+            "filings": [
+              {
+                "filed": "2024-02-02",
+                "form": "8-K",
+                "items": "7.01,9.01",
+                "accession": "0001213900-24-009212",
+                "primary_document": "ea192685-8k_lqrhouse.htm",
+                "selected": true
+              }
+            ],
+            "window_start": "2024-02-02",
+            "window_end": "2024-02-02",
+            "window_complete": true,
+            "pagination_complete": true,
+            "coverage_note": "Certified from actual submission/archive/index reads and document caps",
+            "parse_complete": true,
+            "expected_documents": 2,
+            "coverage_scope": "Configured EDGAR CA form set; all qualified documents in selected filings"
+          }
+        },
+        {
+          "source_id": "issuer_official",
+          "success": false,
+          "window_complete": false,
+          "pagination_complete": false,
+          "parse_complete": false,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": false,
+          "details": {
+            "scope": "configured issuer archive and same-host articles",
+            "complete": false,
+            "archive_pages": [],
+            "archive_stop": "page_unavailable",
+            "cdx_urls": [],
+            "unavailable_reason": "http 302",
+            "unavailable_page": "https://invest.lqrhouse.com/",
+            "status": "home_unavailable",
+            "q4_checked": true,
+            "q4_documents": 0,
+            "window_start": "2024-02-02",
+            "window_end": "2024-02-02",
+            "window_complete": false,
+            "pagination_complete": false,
+            "coverage_note": "Bounded official page/Q4 scan; exhaustive archive completion not certified"
+          }
+        }
+      ],
+      "run_mode": "live_original_full_chain",
+      "search_stop_reason": "PENDING_REVIEW",
+      "search_missing_fields": [
+        "ex_date"
+      ],
+      "requests_used": 7,
+      "request_budget": 80,
+      "core_field_rejections": [
+        {
+          "action_type": "STOCK_OR_BONUS_DIVIDEND",
+          "field": "status",
+          "value": "announced",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "STOCK_OR_BONUS_DIVIDEND",
+          "field": "ratio_basis",
+          "value": "percent_of_existing_shares",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "STOCK_OR_BONUS_DIVIDEND",
+          "field": "security_issued",
+          "value": "common stock",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        }
+      ],
+      "core_rejected_documents": [],
+      "planning_contract": "original-profile-contract",
+      "source_retry_attempts": 0,
+      "source_retry_robots_reset": [],
+      "daily_exchange_followup": {
+        "enabled": true,
+        "open_special_cash_events": 0,
+        "cutoff": "2024-02-02"
+      },
+      "window_start": "2024-02-02",
+      "model_health": {
+        "status": "HEALTHY",
+        "succeeded": 2,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    },
+    {
+      "sweep_id": "cd39c3ed-67f1-47c6-8ea7-ee2e6009ad79:LQR:2024-02-03",
+      "ticker": "LQR",
+      "cutoff": "2024-02-03",
+      "policy_version": "daily-shadow-v2",
+      "events_as_of": [
+        {
+          "action_type": "STOCK_OR_BONUS_DIVIDEND",
+          "fields": {
+            "split_ratio": "50%",
+            "split_direction": "bonus",
+            "ratio": "50%",
+            "record_date": "2024-02-12",
+            "issuer_identity": {
+              "ticker": "LQR",
+              "cik": "0001843165",
+              "name": "LQR House Inc."
+            }
+          },
+          "field_status": {
+            "split_ratio": "PRESENT",
+            "split_direction": "PRESENT",
+            "ratio": "PRESENT",
+            "record_date": "PRESENT",
+            "issuer_identity": "PRESENT",
+            "ex_date": "UNRESOLVED"
+          },
+          "field_evidence": {
+            "split_ratio": {
+              "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+              "quote": "50% stock dividend",
+              "span": [
+                2250,
+                2268
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+              "status": "PRESENT"
+            },
+            "split_direction": {
+              "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+              "quote": "stock dividend",
+              "span": [
+                2254,
+                2268
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+              "status": "PRESENT"
+            },
+            "ratio": {
+              "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+              "quote": "ny”) issued a press release announcing the declaration of a 50% stock dividend by its Board of Directors. A copy of the rel",
+              "span": [
+                2190,
+                2313
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+              "status": "PRESENT"
+            },
+            "record_date": {
+              "document_id": "02b4f0c4ed62fc9fb30ecc94211a183010de19cec6f630b8fb02957468a5bf4c",
+              "quote": "record at the close of business on February 12, 2024",
+              "span": [
+                582,
+                634
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685ex99-1_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "5d70222508381fbc6df2104b7c2af09badcd777f38b46d7770b581db3f168702",
+              "status": "PRESENT"
+            },
+            "issuer_identity": {
+              "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+              "quote": "LQR",
+              "span": [
+                320,
+                323
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+              "status": "PRESENT"
+            }
+          },
+          "ticker": "LQR",
+          "followup_status": "OPEN",
+          "missing_required": [
+            "ex_date"
+          ],
+          "known_at": "2024-02-02",
+          "last_announcement_id": "eee2734a1aa758e4ce167b690f993275e73ef76fc6125b6642b3ba430e9d3f7a",
+          "downstream_ready": false,
+          "event_id": "69dcfdc1-2939-4242-b6b5-5b5349feba3e",
+          "version": 1
+        }
+      ],
+      "coverage_state": "PARTIAL",
+      "disclosure_result": "CHECK_PARTIAL_NO_NEW_DISCLOSURE_IN_CHECKED_SOURCES",
+      "missing_sources": [
+        "issuer_official"
+      ],
+      "pending_candidates": 0,
+      "message": "Checks partially completed; no new disclosure found in checked sources. Remaining sources require retry.",
+      "documents_checked": 0,
+      "new_announcements": 0,
+      "event_updates": 0,
+      "raw_predictions": [],
+      "accepted_predictions": [],
+      "rejected_documents": [],
+      "source_checks": [
+        {
+          "source_id": "sec",
+          "success": true,
+          "window_complete": true,
+          "pagination_complete": true,
+          "parse_complete": true,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": false,
+          "details": {
+            "scope": "EDGAR blind multi-CA filings and exhibits",
+            "complete": false,
+            "identity_source": "registered_cohort",
+            "cik": "1843165",
+            "identity_sha256": "2d9b294a84d73abfccda4b8c84e1def950dc6691abbd048c4c69fde3c707f7d9",
+            "status": "examined",
+            "matching_filings": 1,
+            "filings_attempted": 1,
+            "recent_list_oldest": "2021-01-29",
+            "older_index_not_examined": false,
+            "start_precedes_recent": false,
+            "budget_limited": false,
+            "max_documents_per_filing": 12,
+            "filings": [
+              {
+                "filed": "2024-02-02",
+                "form": "8-K",
+                "items": "7.01,9.01",
+                "accession": "0001213900-24-009212",
+                "primary_document": "ea192685-8k_lqrhouse.htm",
+                "selected": true
+              }
+            ],
+            "window_start": "2024-02-02",
+            "window_end": "2024-02-03",
+            "window_complete": true,
+            "pagination_complete": true,
+            "coverage_note": "Certified from actual submission/archive/index reads and document caps",
+            "parse_complete": true,
+            "expected_documents": 2,
+            "coverage_scope": "Configured EDGAR CA form set; all qualified documents in selected filings"
+          }
+        },
+        {
+          "source_id": "issuer_official",
+          "success": false,
+          "window_complete": false,
+          "pagination_complete": false,
+          "parse_complete": false,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": false,
+          "details": {
+            "scope": "configured issuer archive and same-host articles",
+            "complete": false,
+            "archive_pages": [],
+            "archive_stop": "page_unavailable",
+            "cdx_urls": [],
+            "unavailable_reason": "http 302",
+            "unavailable_page": "https://invest.lqrhouse.com/",
+            "status": "home_unavailable",
+            "q4_checked": true,
+            "q4_documents": 0,
+            "window_start": "2024-02-02",
+            "window_end": "2024-02-03",
+            "window_complete": false,
+            "pagination_complete": false,
+            "coverage_note": "Bounded official page/Q4 scan; exhaustive archive completion not certified"
+          }
+        }
+      ],
+      "run_mode": "live_original_full_chain",
+      "search_stop_reason": "SOURCE_BLOCKED",
+      "search_missing_fields": [],
+      "requests_used": 6,
+      "request_budget": 80,
+      "core_field_rejections": [],
+      "core_rejected_documents": [],
+      "planning_contract": "original-profile-contract",
+      "source_retry_attempts": 0,
+      "source_retry_robots_reset": [],
+      "daily_exchange_followup": {
+        "enabled": true,
+        "open_special_cash_events": 0,
+        "cutoff": "2024-02-03"
+      },
+      "window_start": "2024-02-02",
+      "model_health": {
+        "status": "NOT_REQUESTED",
+        "succeeded": 0,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    },
+    {
+      "sweep_id": "cd39c3ed-67f1-47c6-8ea7-ee2e6009ad79:LQR:2024-02-04",
+      "ticker": "LQR",
+      "cutoff": "2024-02-04",
+      "policy_version": "daily-shadow-v2",
+      "events_as_of": [
+        {
+          "action_type": "STOCK_OR_BONUS_DIVIDEND",
+          "fields": {
+            "split_ratio": "50%",
+            "split_direction": "bonus",
+            "ratio": "50%",
+            "record_date": "2024-02-12",
+            "issuer_identity": {
+              "ticker": "LQR",
+              "cik": "0001843165",
+              "name": "LQR House Inc."
+            }
+          },
+          "field_status": {
+            "split_ratio": "PRESENT",
+            "split_direction": "PRESENT",
+            "ratio": "PRESENT",
+            "record_date": "PRESENT",
+            "issuer_identity": "PRESENT",
+            "ex_date": "UNRESOLVED"
+          },
+          "field_evidence": {
+            "split_ratio": {
+              "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+              "quote": "50% stock dividend",
+              "span": [
+                2250,
+                2268
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+              "status": "PRESENT"
+            },
+            "split_direction": {
+              "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+              "quote": "stock dividend",
+              "span": [
+                2254,
+                2268
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+              "status": "PRESENT"
+            },
+            "ratio": {
+              "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+              "quote": "ny”) issued a press release announcing the declaration of a 50% stock dividend by its Board of Directors. A copy of the rel",
+              "span": [
+                2190,
+                2313
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+              "status": "PRESENT"
+            },
+            "record_date": {
+              "document_id": "02b4f0c4ed62fc9fb30ecc94211a183010de19cec6f630b8fb02957468a5bf4c",
+              "quote": "record at the close of business on February 12, 2024",
+              "span": [
+                582,
+                634
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685ex99-1_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "5d70222508381fbc6df2104b7c2af09badcd777f38b46d7770b581db3f168702",
+              "status": "PRESENT"
+            },
+            "issuer_identity": {
+              "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+              "quote": "LQR",
+              "span": [
+                320,
+                323
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+              "status": "PRESENT"
+            }
+          },
+          "ticker": "LQR",
+          "followup_status": "OPEN",
+          "missing_required": [
+            "ex_date"
+          ],
+          "known_at": "2024-02-02",
+          "last_announcement_id": "eee2734a1aa758e4ce167b690f993275e73ef76fc6125b6642b3ba430e9d3f7a",
+          "downstream_ready": false,
+          "event_id": "69dcfdc1-2939-4242-b6b5-5b5349feba3e",
+          "version": 1
+        }
+      ],
+      "coverage_state": "PARTIAL",
+      "disclosure_result": "CHECK_PARTIAL_NO_NEW_DISCLOSURE_IN_CHECKED_SOURCES",
+      "missing_sources": [
+        "issuer_official"
+      ],
+      "pending_candidates": 0,
+      "message": "Checks partially completed; no new disclosure found in checked sources. Remaining sources require retry.",
+      "documents_checked": 0,
+      "new_announcements": 0,
+      "event_updates": 0,
+      "raw_predictions": [],
+      "accepted_predictions": [],
+      "rejected_documents": [],
+      "source_checks": [
+        {
+          "source_id": "sec",
+          "success": true,
+          "window_complete": true,
+          "pagination_complete": true,
+          "parse_complete": true,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": false,
+          "details": {
+            "scope": "EDGAR blind multi-CA filings and exhibits",
+            "complete": false,
+            "identity_source": "registered_cohort",
+            "cik": "1843165",
+            "identity_sha256": "2d9b294a84d73abfccda4b8c84e1def950dc6691abbd048c4c69fde3c707f7d9",
+            "status": "examined",
+            "matching_filings": 1,
+            "filings_attempted": 1,
+            "recent_list_oldest": "2021-01-29",
+            "older_index_not_examined": false,
+            "start_precedes_recent": false,
+            "budget_limited": false,
+            "max_documents_per_filing": 12,
+            "filings": [
+              {
+                "filed": "2024-02-02",
+                "form": "8-K",
+                "items": "7.01,9.01",
+                "accession": "0001213900-24-009212",
+                "primary_document": "ea192685-8k_lqrhouse.htm",
+                "selected": true
+              }
+            ],
+            "window_start": "2024-02-02",
+            "window_end": "2024-02-04",
+            "window_complete": true,
+            "pagination_complete": true,
+            "coverage_note": "Certified from actual submission/archive/index reads and document caps",
+            "parse_complete": true,
+            "expected_documents": 2,
+            "coverage_scope": "Configured EDGAR CA form set; all qualified documents in selected filings"
+          }
+        },
+        {
+          "source_id": "issuer_official",
+          "success": false,
+          "window_complete": false,
+          "pagination_complete": false,
+          "parse_complete": false,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": false,
+          "details": {
+            "scope": "configured issuer archive and same-host articles",
+            "complete": false,
+            "archive_pages": [],
+            "archive_stop": "page_unavailable",
+            "cdx_urls": [],
+            "unavailable_reason": "http 302",
+            "unavailable_page": "https://invest.lqrhouse.com/",
+            "status": "home_unavailable",
+            "q4_checked": true,
+            "q4_documents": 0,
+            "window_start": "2024-02-02",
+            "window_end": "2024-02-04",
+            "window_complete": false,
+            "pagination_complete": false,
+            "coverage_note": "Bounded official page/Q4 scan; exhaustive archive completion not certified"
+          }
+        }
+      ],
+      "run_mode": "live_original_full_chain",
+      "search_stop_reason": "SOURCE_BLOCKED",
+      "search_missing_fields": [],
+      "requests_used": 6,
+      "request_budget": 80,
+      "core_field_rejections": [],
+      "core_rejected_documents": [],
+      "planning_contract": "original-profile-contract",
+      "source_retry_attempts": 0,
+      "source_retry_robots_reset": [],
+      "daily_exchange_followup": {
+        "enabled": true,
+        "open_special_cash_events": 0,
+        "cutoff": "2024-02-04"
+      },
+      "window_start": "2024-02-02",
+      "model_health": {
+        "status": "NOT_REQUESTED",
+        "succeeded": 0,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    },
+    {
+      "sweep_id": "cd39c3ed-67f1-47c6-8ea7-ee2e6009ad79:LQR:2024-02-05",
+      "ticker": "LQR",
+      "cutoff": "2024-02-05",
+      "policy_version": "daily-shadow-v2",
+      "events_as_of": [
+        {
+          "action_type": "STOCK_OR_BONUS_DIVIDEND",
+          "fields": {
+            "split_ratio": "50%",
+            "split_direction": "bonus",
+            "ratio": "50%",
+            "record_date": "2024-02-12",
+            "issuer_identity": {
+              "ticker": "LQR",
+              "cik": "0001843165",
+              "name": "LQR House Inc."
+            }
+          },
+          "field_status": {
+            "split_ratio": "PRESENT",
+            "split_direction": "PRESENT",
+            "ratio": "PRESENT",
+            "record_date": "PRESENT",
+            "issuer_identity": "PRESENT",
+            "ex_date": "UNRESOLVED"
+          },
+          "field_evidence": {
+            "split_ratio": {
+              "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+              "quote": "50% stock dividend",
+              "span": [
+                2250,
+                2268
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+              "status": "PRESENT"
+            },
+            "split_direction": {
+              "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+              "quote": "stock dividend",
+              "span": [
+                2254,
+                2268
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+              "status": "PRESENT"
+            },
+            "ratio": {
+              "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+              "quote": "ny”) issued a press release announcing the declaration of a 50% stock dividend by its Board of Directors. A copy of the rel",
+              "span": [
+                2190,
+                2313
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+              "status": "PRESENT"
+            },
+            "record_date": {
+              "document_id": "02b4f0c4ed62fc9fb30ecc94211a183010de19cec6f630b8fb02957468a5bf4c",
+              "quote": "record at the close of business on February 12, 2024",
+              "span": [
+                582,
+                634
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685ex99-1_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "5d70222508381fbc6df2104b7c2af09badcd777f38b46d7770b581db3f168702",
+              "status": "PRESENT"
+            },
+            "issuer_identity": {
+              "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+              "quote": "LQR",
+              "span": [
+                320,
+                323
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+              "status": "PRESENT"
+            }
+          },
+          "ticker": "LQR",
+          "followup_status": "OPEN",
+          "missing_required": [
+            "ex_date"
+          ],
+          "known_at": "2024-02-02",
+          "last_announcement_id": "eee2734a1aa758e4ce167b690f993275e73ef76fc6125b6642b3ba430e9d3f7a",
+          "downstream_ready": false,
+          "event_id": "69dcfdc1-2939-4242-b6b5-5b5349feba3e",
+          "version": 1
+        }
+      ],
+      "coverage_state": "PARTIAL",
+      "disclosure_result": "CHECK_PARTIAL_NO_NEW_DISCLOSURE_IN_CHECKED_SOURCES",
+      "missing_sources": [
+        "issuer_official"
+      ],
+      "pending_candidates": 0,
+      "message": "Checks partially completed; no new disclosure found in checked sources. Remaining sources require retry.",
+      "documents_checked": 0,
+      "new_announcements": 0,
+      "event_updates": 0,
+      "raw_predictions": [],
+      "accepted_predictions": [],
+      "rejected_documents": [],
+      "source_checks": [
+        {
+          "source_id": "sec",
+          "success": true,
+          "window_complete": true,
+          "pagination_complete": true,
+          "parse_complete": true,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": false,
+          "details": {
+            "scope": "EDGAR blind multi-CA filings and exhibits",
+            "complete": false,
+            "identity_source": "registered_cohort",
+            "cik": "1843165",
+            "identity_sha256": "2d9b294a84d73abfccda4b8c84e1def950dc6691abbd048c4c69fde3c707f7d9",
+            "status": "examined",
+            "matching_filings": 1,
+            "filings_attempted": 1,
+            "recent_list_oldest": "2021-01-29",
+            "older_index_not_examined": false,
+            "start_precedes_recent": false,
+            "budget_limited": false,
+            "max_documents_per_filing": 12,
+            "filings": [
+              {
+                "filed": "2024-02-02",
+                "form": "8-K",
+                "items": "7.01,9.01",
+                "accession": "0001213900-24-009212",
+                "primary_document": "ea192685-8k_lqrhouse.htm",
+                "selected": true
+              }
+            ],
+            "window_start": "2024-02-02",
+            "window_end": "2024-02-05",
+            "window_complete": true,
+            "pagination_complete": true,
+            "coverage_note": "Certified from actual submission/archive/index reads and document caps",
+            "parse_complete": true,
+            "expected_documents": 2,
+            "coverage_scope": "Configured EDGAR CA form set; all qualified documents in selected filings"
+          }
+        },
+        {
+          "source_id": "issuer_official",
+          "success": false,
+          "window_complete": false,
+          "pagination_complete": false,
+          "parse_complete": false,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": false,
+          "details": {
+            "scope": "configured issuer archive and same-host articles",
+            "complete": false,
+            "archive_pages": [],
+            "archive_stop": "page_unavailable",
+            "cdx_urls": [],
+            "unavailable_reason": "http 302",
+            "unavailable_page": "https://invest.lqrhouse.com/",
+            "status": "home_unavailable",
+            "q4_checked": true,
+            "q4_documents": 0,
+            "window_start": "2024-02-02",
+            "window_end": "2024-02-05",
+            "window_complete": false,
+            "pagination_complete": false,
+            "coverage_note": "Bounded official page/Q4 scan; exhaustive archive completion not certified"
+          }
+        }
+      ],
+      "run_mode": "live_original_full_chain",
+      "search_stop_reason": "SOURCE_BLOCKED",
+      "search_missing_fields": [],
+      "requests_used": 6,
+      "request_budget": 80,
+      "core_field_rejections": [],
+      "core_rejected_documents": [],
+      "planning_contract": "original-profile-contract",
+      "source_retry_attempts": 0,
+      "source_retry_robots_reset": [],
+      "daily_exchange_followup": {
+        "enabled": true,
+        "open_special_cash_events": 0,
+        "cutoff": "2024-02-05"
+      },
+      "window_start": "2024-02-02",
+      "model_health": {
+        "status": "NOT_REQUESTED",
+        "succeeded": 0,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    },
+    {
+      "sweep_id": "cd39c3ed-67f1-47c6-8ea7-ee2e6009ad79:LQR:2024-02-06",
+      "ticker": "LQR",
+      "cutoff": "2024-02-06",
+      "policy_version": "daily-shadow-v2",
+      "events_as_of": [
+        {
+          "action_type": "STOCK_OR_BONUS_DIVIDEND",
+          "fields": {
+            "split_ratio": "50%",
+            "split_direction": "bonus",
+            "ratio": "50%",
+            "record_date": "2024-02-12",
+            "issuer_identity": {
+              "ticker": "LQR",
+              "cik": "0001843165",
+              "name": "LQR House Inc."
+            }
+          },
+          "field_status": {
+            "split_ratio": "PRESENT",
+            "split_direction": "PRESENT",
+            "ratio": "PRESENT",
+            "record_date": "PRESENT",
+            "issuer_identity": "PRESENT",
+            "ex_date": "UNRESOLVED"
+          },
+          "field_evidence": {
+            "split_ratio": {
+              "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+              "quote": "50% stock dividend",
+              "span": [
+                2250,
+                2268
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+              "status": "PRESENT"
+            },
+            "split_direction": {
+              "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+              "quote": "stock dividend",
+              "span": [
+                2254,
+                2268
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+              "status": "PRESENT"
+            },
+            "ratio": {
+              "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+              "quote": "ny”) issued a press release announcing the declaration of a 50% stock dividend by its Board of Directors. A copy of the rel",
+              "span": [
+                2190,
+                2313
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+              "status": "PRESENT"
+            },
+            "record_date": {
+              "document_id": "02b4f0c4ed62fc9fb30ecc94211a183010de19cec6f630b8fb02957468a5bf4c",
+              "quote": "record at the close of business on February 12, 2024",
+              "span": [
+                582,
+                634
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685ex99-1_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "5d70222508381fbc6df2104b7c2af09badcd777f38b46d7770b581db3f168702",
+              "status": "PRESENT"
+            },
+            "issuer_identity": {
+              "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+              "quote": "LQR",
+              "span": [
+                320,
+                323
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+              "status": "PRESENT"
+            }
+          },
+          "ticker": "LQR",
+          "followup_status": "OPEN",
+          "missing_required": [
+            "ex_date"
+          ],
+          "known_at": "2024-02-02",
+          "last_announcement_id": "eee2734a1aa758e4ce167b690f993275e73ef76fc6125b6642b3ba430e9d3f7a",
+          "downstream_ready": false,
+          "event_id": "69dcfdc1-2939-4242-b6b5-5b5349feba3e",
+          "version": 1
+        }
+      ],
+      "coverage_state": "PARTIAL",
+      "disclosure_result": "CHECK_PARTIAL_NO_NEW_DISCLOSURE_IN_CHECKED_SOURCES",
+      "missing_sources": [
+        "issuer_official"
+      ],
+      "pending_candidates": 0,
+      "message": "Checks partially completed; no new disclosure found in checked sources. Remaining sources require retry.",
+      "documents_checked": 0,
+      "new_announcements": 0,
+      "event_updates": 0,
+      "raw_predictions": [],
+      "accepted_predictions": [],
+      "rejected_documents": [],
+      "source_checks": [
+        {
+          "source_id": "sec",
+          "success": true,
+          "window_complete": true,
+          "pagination_complete": true,
+          "parse_complete": true,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": false,
+          "details": {
+            "scope": "EDGAR blind multi-CA filings and exhibits",
+            "complete": false,
+            "identity_source": "registered_cohort",
+            "cik": "1843165",
+            "identity_sha256": "2d9b294a84d73abfccda4b8c84e1def950dc6691abbd048c4c69fde3c707f7d9",
+            "status": "examined",
+            "matching_filings": 1,
+            "filings_attempted": 1,
+            "recent_list_oldest": "2021-01-29",
+            "older_index_not_examined": false,
+            "start_precedes_recent": false,
+            "budget_limited": false,
+            "max_documents_per_filing": 12,
+            "filings": [
+              {
+                "filed": "2024-02-02",
+                "form": "8-K",
+                "items": "7.01,9.01",
+                "accession": "0001213900-24-009212",
+                "primary_document": "ea192685-8k_lqrhouse.htm",
+                "selected": true
+              }
+            ],
+            "window_start": "2024-02-02",
+            "window_end": "2024-02-06",
+            "window_complete": true,
+            "pagination_complete": true,
+            "coverage_note": "Certified from actual submission/archive/index reads and document caps",
+            "parse_complete": true,
+            "expected_documents": 2,
+            "coverage_scope": "Configured EDGAR CA form set; all qualified documents in selected filings"
+          }
+        },
+        {
+          "source_id": "issuer_official",
+          "success": false,
+          "window_complete": false,
+          "pagination_complete": false,
+          "parse_complete": false,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": false,
+          "details": {
+            "scope": "configured issuer archive and same-host articles",
+            "complete": false,
+            "archive_pages": [],
+            "archive_stop": "page_unavailable",
+            "cdx_urls": [],
+            "unavailable_reason": "http 302",
+            "unavailable_page": "https://invest.lqrhouse.com/",
+            "status": "home_unavailable",
+            "q4_checked": true,
+            "q4_documents": 0,
+            "window_start": "2024-02-02",
+            "window_end": "2024-02-06",
+            "window_complete": false,
+            "pagination_complete": false,
+            "coverage_note": "Bounded official page/Q4 scan; exhaustive archive completion not certified"
+          }
+        }
+      ],
+      "run_mode": "live_original_full_chain",
+      "search_stop_reason": "SOURCE_BLOCKED",
+      "search_missing_fields": [],
+      "requests_used": 6,
+      "request_budget": 80,
+      "core_field_rejections": [],
+      "core_rejected_documents": [],
+      "planning_contract": "original-profile-contract",
+      "source_retry_attempts": 0,
+      "source_retry_robots_reset": [],
+      "daily_exchange_followup": {
+        "enabled": true,
+        "open_special_cash_events": 0,
+        "cutoff": "2024-02-06"
+      },
+      "window_start": "2024-02-02",
+      "model_health": {
+        "status": "NOT_REQUESTED",
+        "succeeded": 0,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    },
+    {
+      "sweep_id": "cd39c3ed-67f1-47c6-8ea7-ee2e6009ad79:LQR:2024-02-07",
+      "ticker": "LQR",
+      "cutoff": "2024-02-07",
+      "policy_version": "daily-shadow-v2",
+      "events_as_of": [
+        {
+          "action_type": "STOCK_OR_BONUS_DIVIDEND",
+          "fields": {
+            "split_ratio": "50%",
+            "split_direction": "bonus",
+            "ratio": "50%",
+            "record_date": "2024-02-12",
+            "issuer_identity": {
+              "ticker": "LQR",
+              "cik": "0001843165",
+              "name": "LQR House Inc."
+            }
+          },
+          "field_status": {
+            "split_ratio": "PRESENT",
+            "split_direction": "PRESENT",
+            "ratio": "PRESENT",
+            "record_date": "PRESENT",
+            "issuer_identity": "PRESENT",
+            "ex_date": "UNRESOLVED"
+          },
+          "field_evidence": {
+            "split_ratio": {
+              "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+              "quote": "50% stock dividend",
+              "span": [
+                2250,
+                2268
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+              "status": "PRESENT"
+            },
+            "split_direction": {
+              "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+              "quote": "stock dividend",
+              "span": [
+                2254,
+                2268
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+              "status": "PRESENT"
+            },
+            "ratio": {
+              "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+              "quote": "ny”) issued a press release announcing the declaration of a 50% stock dividend by its Board of Directors. A copy of the rel",
+              "span": [
+                2190,
+                2313
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+              "status": "PRESENT"
+            },
+            "record_date": {
+              "document_id": "02b4f0c4ed62fc9fb30ecc94211a183010de19cec6f630b8fb02957468a5bf4c",
+              "quote": "record at the close of business on February 12, 2024",
+              "span": [
+                582,
+                634
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685ex99-1_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "5d70222508381fbc6df2104b7c2af09badcd777f38b46d7770b581db3f168702",
+              "status": "PRESENT"
+            },
+            "issuer_identity": {
+              "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+              "quote": "LQR",
+              "span": [
+                320,
+                323
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+              "status": "PRESENT"
+            }
+          },
+          "ticker": "LQR",
+          "followup_status": "OPEN",
+          "missing_required": [
+            "ex_date"
+          ],
+          "known_at": "2024-02-02",
+          "last_announcement_id": "eee2734a1aa758e4ce167b690f993275e73ef76fc6125b6642b3ba430e9d3f7a",
+          "downstream_ready": false,
+          "event_id": "69dcfdc1-2939-4242-b6b5-5b5349feba3e",
+          "version": 1
+        }
+      ],
+      "coverage_state": "PARTIAL",
+      "disclosure_result": "CHECK_PARTIAL_NO_NEW_DISCLOSURE_IN_CHECKED_SOURCES",
+      "missing_sources": [
+        "issuer_official"
+      ],
+      "pending_candidates": 0,
+      "message": "Checks partially completed; no new disclosure found in checked sources. Remaining sources require retry.",
+      "documents_checked": 0,
+      "new_announcements": 0,
+      "event_updates": 0,
+      "raw_predictions": [],
+      "accepted_predictions": [],
+      "rejected_documents": [],
+      "source_checks": [
+        {
+          "source_id": "sec",
+          "success": true,
+          "window_complete": true,
+          "pagination_complete": true,
+          "parse_complete": true,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": false,
+          "details": {
+            "scope": "EDGAR blind multi-CA filings and exhibits",
+            "complete": false,
+            "identity_source": "registered_cohort",
+            "cik": "1843165",
+            "identity_sha256": "2d9b294a84d73abfccda4b8c84e1def950dc6691abbd048c4c69fde3c707f7d9",
+            "status": "examined",
+            "matching_filings": 1,
+            "filings_attempted": 1,
+            "recent_list_oldest": "2021-01-29",
+            "older_index_not_examined": false,
+            "start_precedes_recent": false,
+            "budget_limited": false,
+            "max_documents_per_filing": 12,
+            "filings": [
+              {
+                "filed": "2024-02-02",
+                "form": "8-K",
+                "items": "7.01,9.01",
+                "accession": "0001213900-24-009212",
+                "primary_document": "ea192685-8k_lqrhouse.htm",
+                "selected": true
+              }
+            ],
+            "window_start": "2024-02-02",
+            "window_end": "2024-02-07",
+            "window_complete": true,
+            "pagination_complete": true,
+            "coverage_note": "Certified from actual submission/archive/index reads and document caps",
+            "parse_complete": true,
+            "expected_documents": 2,
+            "coverage_scope": "Configured EDGAR CA form set; all qualified documents in selected filings"
+          }
+        },
+        {
+          "source_id": "issuer_official",
+          "success": false,
+          "window_complete": false,
+          "pagination_complete": false,
+          "parse_complete": false,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": false,
+          "details": {
+            "scope": "configured issuer archive and same-host articles",
+            "complete": false,
+            "archive_pages": [],
+            "archive_stop": "page_unavailable",
+            "cdx_urls": [],
+            "unavailable_reason": "http 302",
+            "unavailable_page": "https://invest.lqrhouse.com/",
+            "status": "home_unavailable",
+            "q4_checked": true,
+            "q4_documents": 0,
+            "window_start": "2024-02-02",
+            "window_end": "2024-02-07",
+            "window_complete": false,
+            "pagination_complete": false,
+            "coverage_note": "Bounded official page/Q4 scan; exhaustive archive completion not certified"
+          }
+        }
+      ],
+      "run_mode": "live_original_full_chain",
+      "search_stop_reason": "SOURCE_BLOCKED",
+      "search_missing_fields": [],
+      "requests_used": 6,
+      "request_budget": 80,
+      "core_field_rejections": [],
+      "core_rejected_documents": [],
+      "planning_contract": "original-profile-contract",
+      "source_retry_attempts": 0,
+      "source_retry_robots_reset": [],
+      "daily_exchange_followup": {
+        "enabled": true,
+        "open_special_cash_events": 0,
+        "cutoff": "2024-02-07"
+      },
+      "window_start": "2024-02-02",
+      "model_health": {
+        "status": "NOT_REQUESTED",
+        "succeeded": 0,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    },
+    {
+      "sweep_id": "cd39c3ed-67f1-47c6-8ea7-ee2e6009ad79:LQR:2024-02-08",
+      "ticker": "LQR",
+      "cutoff": "2024-02-08",
+      "policy_version": "daily-shadow-v2",
+      "events_as_of": [
+        {
+          "action_type": "STOCK_OR_BONUS_DIVIDEND",
+          "fields": {
+            "split_ratio": "50%",
+            "split_direction": "bonus",
+            "ratio": "50%",
+            "record_date": "2024-02-12",
+            "issuer_identity": {
+              "ticker": "LQR",
+              "cik": "0001843165",
+              "name": "LQR House Inc."
+            }
+          },
+          "field_status": {
+            "split_ratio": "PRESENT",
+            "split_direction": "PRESENT",
+            "ratio": "PRESENT",
+            "record_date": "PRESENT",
+            "issuer_identity": "PRESENT",
+            "ex_date": "UNRESOLVED"
+          },
+          "field_evidence": {
+            "split_ratio": {
+              "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+              "quote": "50% stock dividend",
+              "span": [
+                2250,
+                2268
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+              "status": "PRESENT"
+            },
+            "split_direction": {
+              "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+              "quote": "stock dividend",
+              "span": [
+                2254,
+                2268
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+              "status": "PRESENT"
+            },
+            "ratio": {
+              "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+              "quote": "ny”) issued a press release announcing the declaration of a 50% stock dividend by its Board of Directors. A copy of the rel",
+              "span": [
+                2190,
+                2313
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+              "status": "PRESENT"
+            },
+            "record_date": {
+              "document_id": "02b4f0c4ed62fc9fb30ecc94211a183010de19cec6f630b8fb02957468a5bf4c",
+              "quote": "record at the close of business on February 12, 2024",
+              "span": [
+                582,
+                634
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685ex99-1_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "5d70222508381fbc6df2104b7c2af09badcd777f38b46d7770b581db3f168702",
+              "status": "PRESENT"
+            },
+            "issuer_identity": {
+              "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+              "quote": "LQR",
+              "span": [
+                320,
+                323
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+              "status": "PRESENT"
+            }
+          },
+          "ticker": "LQR",
+          "followup_status": "OPEN",
+          "missing_required": [
+            "ex_date"
+          ],
+          "known_at": "2024-02-02",
+          "last_announcement_id": "eee2734a1aa758e4ce167b690f993275e73ef76fc6125b6642b3ba430e9d3f7a",
+          "downstream_ready": false,
+          "event_id": "69dcfdc1-2939-4242-b6b5-5b5349feba3e",
+          "version": 1
+        }
+      ],
+      "coverage_state": "PARTIAL",
+      "disclosure_result": "CHECK_PARTIAL_NO_NEW_DISCLOSURE_IN_CHECKED_SOURCES",
+      "missing_sources": [
+        "issuer_official"
+      ],
+      "pending_candidates": 0,
+      "message": "Checks partially completed; no new disclosure found in checked sources. Remaining sources require retry.",
+      "documents_checked": 0,
+      "new_announcements": 0,
+      "event_updates": 0,
+      "raw_predictions": [],
+      "accepted_predictions": [],
+      "rejected_documents": [],
+      "source_checks": [
+        {
+          "source_id": "sec",
+          "success": true,
+          "window_complete": true,
+          "pagination_complete": true,
+          "parse_complete": true,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": false,
+          "details": {
+            "scope": "EDGAR blind multi-CA filings and exhibits",
+            "complete": false,
+            "identity_source": "registered_cohort",
+            "cik": "1843165",
+            "identity_sha256": "2d9b294a84d73abfccda4b8c84e1def950dc6691abbd048c4c69fde3c707f7d9",
+            "status": "examined",
+            "matching_filings": 1,
+            "filings_attempted": 1,
+            "recent_list_oldest": "2021-01-29",
+            "older_index_not_examined": false,
+            "start_precedes_recent": false,
+            "budget_limited": false,
+            "max_documents_per_filing": 12,
+            "filings": [
+              {
+                "filed": "2024-02-02",
+                "form": "8-K",
+                "items": "7.01,9.01",
+                "accession": "0001213900-24-009212",
+                "primary_document": "ea192685-8k_lqrhouse.htm",
+                "selected": true
+              }
+            ],
+            "window_start": "2024-02-02",
+            "window_end": "2024-02-08",
+            "window_complete": true,
+            "pagination_complete": true,
+            "coverage_note": "Certified from actual submission/archive/index reads and document caps",
+            "parse_complete": true,
+            "expected_documents": 2,
+            "coverage_scope": "Configured EDGAR CA form set; all qualified documents in selected filings"
+          }
+        },
+        {
+          "source_id": "issuer_official",
+          "success": false,
+          "window_complete": false,
+          "pagination_complete": false,
+          "parse_complete": false,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": false,
+          "details": {
+            "scope": "configured issuer archive and same-host articles",
+            "complete": false,
+            "archive_pages": [],
+            "archive_stop": "page_unavailable",
+            "cdx_urls": [],
+            "unavailable_reason": "http 302",
+            "unavailable_page": "https://invest.lqrhouse.com/",
+            "status": "home_unavailable",
+            "q4_checked": true,
+            "q4_documents": 0,
+            "window_start": "2024-02-02",
+            "window_end": "2024-02-08",
+            "window_complete": false,
+            "pagination_complete": false,
+            "coverage_note": "Bounded official page/Q4 scan; exhaustive archive completion not certified"
+          }
+        }
+      ],
+      "run_mode": "live_original_full_chain",
+      "search_stop_reason": "SOURCE_BLOCKED",
+      "search_missing_fields": [],
+      "requests_used": 6,
+      "request_budget": 80,
+      "core_field_rejections": [],
+      "core_rejected_documents": [],
+      "planning_contract": "original-profile-contract",
+      "source_retry_attempts": 0,
+      "source_retry_robots_reset": [],
+      "daily_exchange_followup": {
+        "enabled": true,
+        "open_special_cash_events": 0,
+        "cutoff": "2024-02-08"
+      },
+      "window_start": "2024-02-02",
+      "model_health": {
+        "status": "NOT_REQUESTED",
+        "succeeded": 0,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    },
+    {
+      "sweep_id": "cd39c3ed-67f1-47c6-8ea7-ee2e6009ad79:LQR:2024-02-09",
+      "ticker": "LQR",
+      "cutoff": "2024-02-09",
+      "policy_version": "daily-shadow-v2",
+      "events_as_of": [
+        {
+          "action_type": "STOCK_OR_BONUS_DIVIDEND",
+          "fields": {
+            "split_ratio": "50%",
+            "split_direction": "bonus",
+            "ratio": "50%",
+            "record_date": "2024-02-12",
+            "issuer_identity": {
+              "ticker": "LQR",
+              "cik": "0001843165",
+              "name": "LQR House Inc."
+            }
+          },
+          "field_status": {
+            "split_ratio": "PRESENT",
+            "split_direction": "PRESENT",
+            "ratio": "PRESENT",
+            "record_date": "PRESENT",
+            "issuer_identity": "PRESENT",
+            "ex_date": "UNRESOLVED"
+          },
+          "field_evidence": {
+            "split_ratio": {
+              "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+              "quote": "50% stock dividend",
+              "span": [
+                2250,
+                2268
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+              "status": "PRESENT"
+            },
+            "split_direction": {
+              "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+              "quote": "stock dividend",
+              "span": [
+                2254,
+                2268
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+              "status": "PRESENT"
+            },
+            "ratio": {
+              "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+              "quote": "ny”) issued a press release announcing the declaration of a 50% stock dividend by its Board of Directors. A copy of the rel",
+              "span": [
+                2190,
+                2313
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+              "status": "PRESENT"
+            },
+            "record_date": {
+              "document_id": "02b4f0c4ed62fc9fb30ecc94211a183010de19cec6f630b8fb02957468a5bf4c",
+              "quote": "record at the close of business on February 12, 2024",
+              "span": [
+                582,
+                634
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685ex99-1_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "5d70222508381fbc6df2104b7c2af09badcd777f38b46d7770b581db3f168702",
+              "status": "PRESENT"
+            },
+            "issuer_identity": {
+              "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+              "quote": "LQR",
+              "span": [
+                320,
+                323
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+              "status": "PRESENT"
+            }
+          },
+          "ticker": "LQR",
+          "followup_status": "OPEN",
+          "missing_required": [
+            "ex_date"
+          ],
+          "known_at": "2024-02-02",
+          "last_announcement_id": "eee2734a1aa758e4ce167b690f993275e73ef76fc6125b6642b3ba430e9d3f7a",
+          "downstream_ready": false,
+          "event_id": "69dcfdc1-2939-4242-b6b5-5b5349feba3e",
+          "version": 1
+        }
+      ],
+      "coverage_state": "PARTIAL",
+      "disclosure_result": "CHECK_PARTIAL_NO_NEW_DISCLOSURE_IN_CHECKED_SOURCES",
+      "missing_sources": [
+        "issuer_official"
+      ],
+      "pending_candidates": 0,
+      "message": "Checks partially completed; no new disclosure found in checked sources. Remaining sources require retry.",
+      "documents_checked": 0,
+      "new_announcements": 0,
+      "event_updates": 0,
+      "raw_predictions": [],
+      "accepted_predictions": [],
+      "rejected_documents": [],
+      "source_checks": [
+        {
+          "source_id": "sec",
+          "success": true,
+          "window_complete": true,
+          "pagination_complete": true,
+          "parse_complete": true,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": false,
+          "details": {
+            "scope": "EDGAR blind multi-CA filings and exhibits",
+            "complete": false,
+            "identity_source": "registered_cohort",
+            "cik": "1843165",
+            "identity_sha256": "2d9b294a84d73abfccda4b8c84e1def950dc6691abbd048c4c69fde3c707f7d9",
+            "status": "examined",
+            "matching_filings": 1,
+            "filings_attempted": 1,
+            "recent_list_oldest": "2021-01-29",
+            "older_index_not_examined": false,
+            "start_precedes_recent": false,
+            "budget_limited": false,
+            "max_documents_per_filing": 12,
+            "filings": [
+              {
+                "filed": "2024-02-02",
+                "form": "8-K",
+                "items": "7.01,9.01",
+                "accession": "0001213900-24-009212",
+                "primary_document": "ea192685-8k_lqrhouse.htm",
+                "selected": true
+              }
+            ],
+            "window_start": "2024-02-02",
+            "window_end": "2024-02-09",
+            "window_complete": true,
+            "pagination_complete": true,
+            "coverage_note": "Certified from actual submission/archive/index reads and document caps",
+            "parse_complete": true,
+            "expected_documents": 2,
+            "coverage_scope": "Configured EDGAR CA form set; all qualified documents in selected filings"
+          }
+        },
+        {
+          "source_id": "issuer_official",
+          "success": false,
+          "window_complete": false,
+          "pagination_complete": false,
+          "parse_complete": false,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": false,
+          "details": {
+            "scope": "configured issuer archive and same-host articles",
+            "complete": false,
+            "archive_pages": [],
+            "archive_stop": "page_unavailable",
+            "cdx_urls": [],
+            "unavailable_reason": "http 302",
+            "unavailable_page": "https://invest.lqrhouse.com/",
+            "status": "home_unavailable",
+            "q4_checked": true,
+            "q4_documents": 0,
+            "window_start": "2024-02-02",
+            "window_end": "2024-02-09",
+            "window_complete": false,
+            "pagination_complete": false,
+            "coverage_note": "Bounded official page/Q4 scan; exhaustive archive completion not certified"
+          }
+        }
+      ],
+      "run_mode": "live_original_full_chain",
+      "search_stop_reason": "SOURCE_BLOCKED",
+      "search_missing_fields": [],
+      "requests_used": 6,
+      "request_budget": 80,
+      "core_field_rejections": [],
+      "core_rejected_documents": [],
+      "planning_contract": "original-profile-contract",
+      "source_retry_attempts": 0,
+      "source_retry_robots_reset": [],
+      "daily_exchange_followup": {
+        "enabled": true,
+        "open_special_cash_events": 0,
+        "cutoff": "2024-02-09"
+      },
+      "window_start": "2024-02-02",
+      "model_health": {
+        "status": "NOT_REQUESTED",
+        "succeeded": 0,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    },
+    {
+      "sweep_id": "cd39c3ed-67f1-47c6-8ea7-ee2e6009ad79:LQR:2024-02-10",
+      "ticker": "LQR",
+      "cutoff": "2024-02-10",
+      "policy_version": "daily-shadow-v2",
+      "events_as_of": [
+        {
+          "action_type": "STOCK_OR_BONUS_DIVIDEND",
+          "fields": {
+            "split_ratio": "50%",
+            "split_direction": "bonus",
+            "ratio": "50%",
+            "record_date": "2024-02-12",
+            "issuer_identity": {
+              "ticker": "LQR",
+              "cik": "0001843165",
+              "name": "LQR House Inc."
+            }
+          },
+          "field_status": {
+            "split_ratio": "PRESENT",
+            "split_direction": "PRESENT",
+            "ratio": "PRESENT",
+            "record_date": "PRESENT",
+            "issuer_identity": "PRESENT",
+            "ex_date": "UNRESOLVED"
+          },
+          "field_evidence": {
+            "split_ratio": {
+              "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+              "quote": "50% stock dividend",
+              "span": [
+                2250,
+                2268
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+              "status": "PRESENT"
+            },
+            "split_direction": {
+              "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+              "quote": "stock dividend",
+              "span": [
+                2254,
+                2268
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+              "status": "PRESENT"
+            },
+            "ratio": {
+              "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+              "quote": "ny”) issued a press release announcing the declaration of a 50% stock dividend by its Board of Directors. A copy of the rel",
+              "span": [
+                2190,
+                2313
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+              "status": "PRESENT"
+            },
+            "record_date": {
+              "document_id": "02b4f0c4ed62fc9fb30ecc94211a183010de19cec6f630b8fb02957468a5bf4c",
+              "quote": "record at the close of business on February 12, 2024",
+              "span": [
+                582,
+                634
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685ex99-1_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "5d70222508381fbc6df2104b7c2af09badcd777f38b46d7770b581db3f168702",
+              "status": "PRESENT"
+            },
+            "issuer_identity": {
+              "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+              "quote": "LQR",
+              "span": [
+                320,
+                323
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+              "status": "PRESENT"
+            }
+          },
+          "ticker": "LQR",
+          "followup_status": "OPEN",
+          "missing_required": [
+            "ex_date"
+          ],
+          "known_at": "2024-02-02",
+          "last_announcement_id": "eee2734a1aa758e4ce167b690f993275e73ef76fc6125b6642b3ba430e9d3f7a",
+          "downstream_ready": false,
+          "event_id": "69dcfdc1-2939-4242-b6b5-5b5349feba3e",
+          "version": 1
+        }
+      ],
+      "coverage_state": "PARTIAL",
+      "disclosure_result": "CHECK_PARTIAL_NO_NEW_DISCLOSURE_IN_CHECKED_SOURCES",
+      "missing_sources": [
+        "issuer_official"
+      ],
+      "pending_candidates": 0,
+      "message": "Checks partially completed; no new disclosure found in checked sources. Remaining sources require retry.",
+      "documents_checked": 0,
+      "new_announcements": 0,
+      "event_updates": 0,
+      "raw_predictions": [],
+      "accepted_predictions": [],
+      "rejected_documents": [],
+      "source_checks": [
+        {
+          "source_id": "sec",
+          "success": true,
+          "window_complete": true,
+          "pagination_complete": true,
+          "parse_complete": true,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": false,
+          "details": {
+            "scope": "EDGAR blind multi-CA filings and exhibits",
+            "complete": false,
+            "identity_source": "registered_cohort",
+            "cik": "1843165",
+            "identity_sha256": "2d9b294a84d73abfccda4b8c84e1def950dc6691abbd048c4c69fde3c707f7d9",
+            "status": "examined",
+            "matching_filings": 1,
+            "filings_attempted": 1,
+            "recent_list_oldest": "2021-01-29",
+            "older_index_not_examined": false,
+            "start_precedes_recent": false,
+            "budget_limited": false,
+            "max_documents_per_filing": 12,
+            "filings": [
+              {
+                "filed": "2024-02-02",
+                "form": "8-K",
+                "items": "7.01,9.01",
+                "accession": "0001213900-24-009212",
+                "primary_document": "ea192685-8k_lqrhouse.htm",
+                "selected": true
+              }
+            ],
+            "window_start": "2024-02-02",
+            "window_end": "2024-02-10",
+            "window_complete": true,
+            "pagination_complete": true,
+            "coverage_note": "Certified from actual submission/archive/index reads and document caps",
+            "parse_complete": true,
+            "expected_documents": 2,
+            "coverage_scope": "Configured EDGAR CA form set; all qualified documents in selected filings"
+          }
+        },
+        {
+          "source_id": "issuer_official",
+          "success": false,
+          "window_complete": false,
+          "pagination_complete": false,
+          "parse_complete": false,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": false,
+          "details": {
+            "scope": "configured issuer archive and same-host articles",
+            "complete": false,
+            "archive_pages": [],
+            "archive_stop": "page_unavailable",
+            "cdx_urls": [],
+            "unavailable_reason": "http 302",
+            "unavailable_page": "https://invest.lqrhouse.com/",
+            "status": "home_unavailable",
+            "q4_checked": true,
+            "q4_documents": 0,
+            "window_start": "2024-02-02",
+            "window_end": "2024-02-10",
+            "window_complete": false,
+            "pagination_complete": false,
+            "coverage_note": "Bounded official page/Q4 scan; exhaustive archive completion not certified"
+          }
+        }
+      ],
+      "run_mode": "live_original_full_chain",
+      "search_stop_reason": "SOURCE_BLOCKED",
+      "search_missing_fields": [],
+      "requests_used": 6,
+      "request_budget": 80,
+      "core_field_rejections": [],
+      "core_rejected_documents": [],
+      "planning_contract": "original-profile-contract",
+      "source_retry_attempts": 0,
+      "source_retry_robots_reset": [],
+      "daily_exchange_followup": {
+        "enabled": true,
+        "open_special_cash_events": 0,
+        "cutoff": "2024-02-10"
+      },
+      "window_start": "2024-02-02",
+      "model_health": {
+        "status": "NOT_REQUESTED",
+        "succeeded": 0,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    },
+    {
+      "sweep_id": "cd39c3ed-67f1-47c6-8ea7-ee2e6009ad79:LQR:2024-02-11",
+      "ticker": "LQR",
+      "cutoff": "2024-02-11",
+      "policy_version": "daily-shadow-v2",
+      "events_as_of": [
+        {
+          "action_type": "STOCK_OR_BONUS_DIVIDEND",
+          "fields": {
+            "split_ratio": "50%",
+            "split_direction": "bonus",
+            "ratio": "50%",
+            "record_date": "2024-02-12",
+            "issuer_identity": {
+              "ticker": "LQR",
+              "cik": "0001843165",
+              "name": "LQR House Inc."
+            }
+          },
+          "field_status": {
+            "split_ratio": "PRESENT",
+            "split_direction": "PRESENT",
+            "ratio": "PRESENT",
+            "record_date": "PRESENT",
+            "issuer_identity": "PRESENT",
+            "ex_date": "UNRESOLVED"
+          },
+          "field_evidence": {
+            "split_ratio": {
+              "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+              "quote": "50% stock dividend",
+              "span": [
+                2250,
+                2268
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+              "status": "PRESENT"
+            },
+            "split_direction": {
+              "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+              "quote": "stock dividend",
+              "span": [
+                2254,
+                2268
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+              "status": "PRESENT"
+            },
+            "ratio": {
+              "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+              "quote": "ny”) issued a press release announcing the declaration of a 50% stock dividend by its Board of Directors. A copy of the rel",
+              "span": [
+                2190,
+                2313
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+              "status": "PRESENT"
+            },
+            "record_date": {
+              "document_id": "02b4f0c4ed62fc9fb30ecc94211a183010de19cec6f630b8fb02957468a5bf4c",
+              "quote": "record at the close of business on February 12, 2024",
+              "span": [
+                582,
+                634
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685ex99-1_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "5d70222508381fbc6df2104b7c2af09badcd777f38b46d7770b581db3f168702",
+              "status": "PRESENT"
+            },
+            "issuer_identity": {
+              "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+              "quote": "LQR",
+              "span": [
+                320,
+                323
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+              "status": "PRESENT"
+            }
+          },
+          "ticker": "LQR",
+          "followup_status": "OPEN",
+          "missing_required": [
+            "ex_date"
+          ],
+          "known_at": "2024-02-02",
+          "last_announcement_id": "eee2734a1aa758e4ce167b690f993275e73ef76fc6125b6642b3ba430e9d3f7a",
+          "downstream_ready": false,
+          "event_id": "69dcfdc1-2939-4242-b6b5-5b5349feba3e",
+          "version": 1
+        }
+      ],
+      "coverage_state": "PARTIAL",
+      "disclosure_result": "CHECK_PARTIAL_NO_NEW_DISCLOSURE_IN_CHECKED_SOURCES",
+      "missing_sources": [
+        "issuer_official"
+      ],
+      "pending_candidates": 0,
+      "message": "Checks partially completed; no new disclosure found in checked sources. Remaining sources require retry.",
+      "documents_checked": 0,
+      "new_announcements": 0,
+      "event_updates": 0,
+      "raw_predictions": [],
+      "accepted_predictions": [],
+      "rejected_documents": [],
+      "source_checks": [
+        {
+          "source_id": "sec",
+          "success": true,
+          "window_complete": true,
+          "pagination_complete": true,
+          "parse_complete": true,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": false,
+          "details": {
+            "scope": "EDGAR blind multi-CA filings and exhibits",
+            "complete": false,
+            "identity_source": "registered_cohort",
+            "cik": "1843165",
+            "identity_sha256": "2d9b294a84d73abfccda4b8c84e1def950dc6691abbd048c4c69fde3c707f7d9",
+            "status": "examined",
+            "matching_filings": 1,
+            "filings_attempted": 1,
+            "recent_list_oldest": "2021-01-29",
+            "older_index_not_examined": false,
+            "start_precedes_recent": false,
+            "budget_limited": false,
+            "max_documents_per_filing": 12,
+            "filings": [
+              {
+                "filed": "2024-02-02",
+                "form": "8-K",
+                "items": "7.01,9.01",
+                "accession": "0001213900-24-009212",
+                "primary_document": "ea192685-8k_lqrhouse.htm",
+                "selected": true
+              }
+            ],
+            "window_start": "2024-02-02",
+            "window_end": "2024-02-11",
+            "window_complete": true,
+            "pagination_complete": true,
+            "coverage_note": "Certified from actual submission/archive/index reads and document caps",
+            "parse_complete": true,
+            "expected_documents": 2,
+            "coverage_scope": "Configured EDGAR CA form set; all qualified documents in selected filings"
+          }
+        },
+        {
+          "source_id": "issuer_official",
+          "success": false,
+          "window_complete": false,
+          "pagination_complete": false,
+          "parse_complete": false,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": false,
+          "details": {
+            "scope": "configured issuer archive and same-host articles",
+            "complete": false,
+            "archive_pages": [],
+            "archive_stop": "page_unavailable",
+            "cdx_urls": [],
+            "unavailable_reason": "http 302",
+            "unavailable_page": "https://invest.lqrhouse.com/",
+            "status": "home_unavailable",
+            "q4_checked": true,
+            "q4_documents": 0,
+            "window_start": "2024-02-02",
+            "window_end": "2024-02-11",
+            "window_complete": false,
+            "pagination_complete": false,
+            "coverage_note": "Bounded official page/Q4 scan; exhaustive archive completion not certified"
+          }
+        }
+      ],
+      "run_mode": "live_original_full_chain",
+      "search_stop_reason": "SOURCE_BLOCKED",
+      "search_missing_fields": [],
+      "requests_used": 6,
+      "request_budget": 80,
+      "core_field_rejections": [],
+      "core_rejected_documents": [],
+      "planning_contract": "original-profile-contract",
+      "source_retry_attempts": 0,
+      "source_retry_robots_reset": [],
+      "daily_exchange_followup": {
+        "enabled": true,
+        "open_special_cash_events": 0,
+        "cutoff": "2024-02-11"
+      },
+      "window_start": "2024-02-02",
+      "model_health": {
+        "status": "NOT_REQUESTED",
+        "succeeded": 0,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    },
+    {
+      "sweep_id": "cd39c3ed-67f1-47c6-8ea7-ee2e6009ad79:LQR:2024-02-12",
+      "ticker": "LQR",
+      "cutoff": "2024-02-12",
+      "policy_version": "daily-shadow-v2",
+      "events_as_of": [
+        {
+          "action_type": "STOCK_OR_BONUS_DIVIDEND",
+          "fields": {
+            "split_ratio": "50%",
+            "split_direction": "bonus",
+            "ratio": "50%",
+            "record_date": "2024-02-12",
+            "issuer_identity": {
+              "ticker": "LQR",
+              "cik": "0001843165",
+              "name": "LQR House Inc."
+            }
+          },
+          "field_status": {
+            "split_ratio": "PRESENT",
+            "split_direction": "PRESENT",
+            "ratio": "PRESENT",
+            "record_date": "PRESENT",
+            "issuer_identity": "PRESENT",
+            "ex_date": "UNRESOLVED"
+          },
+          "field_evidence": {
+            "split_ratio": {
+              "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+              "quote": "50% stock dividend",
+              "span": [
+                2250,
+                2268
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+              "status": "PRESENT"
+            },
+            "split_direction": {
+              "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+              "quote": "stock dividend",
+              "span": [
+                2254,
+                2268
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+              "status": "PRESENT"
+            },
+            "ratio": {
+              "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+              "quote": "ny”) issued a press release announcing the declaration of a 50% stock dividend by its Board of Directors. A copy of the rel",
+              "span": [
+                2190,
+                2313
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+              "status": "PRESENT"
+            },
+            "record_date": {
+              "document_id": "02b4f0c4ed62fc9fb30ecc94211a183010de19cec6f630b8fb02957468a5bf4c",
+              "quote": "record at the close of business on February 12, 2024",
+              "span": [
+                582,
+                634
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685ex99-1_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "5d70222508381fbc6df2104b7c2af09badcd777f38b46d7770b581db3f168702",
+              "status": "PRESENT"
+            },
+            "issuer_identity": {
+              "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+              "quote": "LQR",
+              "span": [
+                320,
+                323
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+              "source_published_at": "2024-02-02",
+              "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+              "status": "PRESENT"
+            }
+          },
+          "ticker": "LQR",
+          "followup_status": "OPEN",
+          "missing_required": [
+            "ex_date"
+          ],
+          "known_at": "2024-02-02",
+          "last_announcement_id": "eee2734a1aa758e4ce167b690f993275e73ef76fc6125b6642b3ba430e9d3f7a",
+          "downstream_ready": false,
+          "event_id": "69dcfdc1-2939-4242-b6b5-5b5349feba3e",
+          "version": 1
+        }
+      ],
+      "coverage_state": "PARTIAL",
+      "disclosure_result": "CHECK_PARTIAL_NO_NEW_DISCLOSURE_IN_CHECKED_SOURCES",
+      "missing_sources": [
+        "issuer_official"
+      ],
+      "pending_candidates": 0,
+      "message": "Checks partially completed; no new disclosure found in checked sources. Remaining sources require retry.",
+      "documents_checked": 0,
+      "new_announcements": 0,
+      "event_updates": 0,
+      "raw_predictions": [],
+      "accepted_predictions": [],
+      "rejected_documents": [],
+      "source_checks": [
+        {
+          "source_id": "sec",
+          "success": true,
+          "window_complete": true,
+          "pagination_complete": true,
+          "parse_complete": true,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": false,
+          "details": {
+            "scope": "EDGAR blind multi-CA filings and exhibits",
+            "complete": false,
+            "identity_source": "registered_cohort",
+            "cik": "1843165",
+            "identity_sha256": "2d9b294a84d73abfccda4b8c84e1def950dc6691abbd048c4c69fde3c707f7d9",
+            "status": "examined",
+            "matching_filings": 1,
+            "filings_attempted": 1,
+            "recent_list_oldest": "2021-01-29",
+            "older_index_not_examined": false,
+            "start_precedes_recent": false,
+            "budget_limited": false,
+            "max_documents_per_filing": 12,
+            "filings": [
+              {
+                "filed": "2024-02-02",
+                "form": "8-K",
+                "items": "7.01,9.01",
+                "accession": "0001213900-24-009212",
+                "primary_document": "ea192685-8k_lqrhouse.htm",
+                "selected": true
+              }
+            ],
+            "window_start": "2024-02-02",
+            "window_end": "2024-02-12",
+            "window_complete": true,
+            "pagination_complete": true,
+            "coverage_note": "Certified from actual submission/archive/index reads and document caps",
+            "parse_complete": true,
+            "expected_documents": 2,
+            "coverage_scope": "Configured EDGAR CA form set; all qualified documents in selected filings"
+          }
+        },
+        {
+          "source_id": "issuer_official",
+          "success": false,
+          "window_complete": false,
+          "pagination_complete": false,
+          "parse_complete": false,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": false,
+          "details": {
+            "scope": "configured issuer archive and same-host articles",
+            "complete": false,
+            "archive_pages": [],
+            "archive_stop": "page_unavailable",
+            "cdx_urls": [],
+            "unavailable_reason": "http 302",
+            "unavailable_page": "https://invest.lqrhouse.com/",
+            "status": "home_unavailable",
+            "q4_checked": true,
+            "q4_documents": 0,
+            "window_start": "2024-02-02",
+            "window_end": "2024-02-12",
+            "window_complete": false,
+            "pagination_complete": false,
+            "coverage_note": "Bounded official page/Q4 scan; exhaustive archive completion not certified"
+          }
+        }
+      ],
+      "run_mode": "live_original_full_chain",
+      "search_stop_reason": "SOURCE_BLOCKED",
+      "search_missing_fields": [],
+      "requests_used": 6,
+      "request_budget": 80,
+      "core_field_rejections": [],
+      "core_rejected_documents": [],
+      "planning_contract": "original-profile-contract",
+      "source_retry_attempts": 0,
+      "source_retry_robots_reset": [],
+      "daily_exchange_followup": {
+        "enabled": true,
+        "open_special_cash_events": 0,
+        "cutoff": "2024-02-12"
+      },
+      "window_start": "2024-02-02",
+      "model_health": {
+        "status": "NOT_REQUESTED",
+        "succeeded": 0,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    }
+  ],
+  "events": [
+    {
+      "action_type": "STOCK_OR_BONUS_DIVIDEND",
+      "fields": {
+        "split_ratio": "50%",
+        "split_direction": "bonus",
+        "ratio": "50%",
+        "record_date": "2024-02-12",
+        "issuer_identity": {
+          "ticker": "LQR",
+          "cik": "0001843165",
+          "name": "LQR House Inc."
+        }
+      },
+      "field_status": {
+        "split_ratio": "PRESENT",
+        "split_direction": "PRESENT",
+        "ratio": "PRESENT",
+        "record_date": "PRESENT",
+        "issuer_identity": "PRESENT",
+        "ex_date": "UNRESOLVED"
+      },
+      "field_evidence": {
+        "split_ratio": {
+          "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+          "quote": "50% stock dividend",
+          "span": [
+            2250,
+            2268
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+          "source_published_at": "2024-02-02",
+          "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+          "status": "PRESENT"
+        },
+        "split_direction": {
+          "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+          "quote": "stock dividend",
+          "span": [
+            2254,
+            2268
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+          "source_published_at": "2024-02-02",
+          "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+          "status": "PRESENT"
+        },
+        "ratio": {
+          "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+          "quote": "ny”) issued a press release announcing the declaration of a 50% stock dividend by its Board of Directors. A copy of the rel",
+          "span": [
+            2190,
+            2313
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+          "source_published_at": "2024-02-02",
+          "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+          "status": "PRESENT"
+        },
+        "record_date": {
+          "document_id": "02b4f0c4ed62fc9fb30ecc94211a183010de19cec6f630b8fb02957468a5bf4c",
+          "quote": "record at the close of business on February 12, 2024",
+          "span": [
+            582,
+            634
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685ex99-1_lqrhouse.htm",
+          "source_published_at": "2024-02-02",
+          "text_sha256": "5d70222508381fbc6df2104b7c2af09badcd777f38b46d7770b581db3f168702",
+          "status": "PRESENT"
+        },
+        "issuer_identity": {
+          "document_id": "fafff44982a119c6e2680ec0a8036aab67fdbdecef86a8c56546892b78cb499e",
+          "quote": "LQR",
+          "span": [
+            320,
+            323
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+          "source_published_at": "2024-02-02",
+          "text_sha256": "1f68cd9e7fcbb644452f22e2474adca83b6dd9ef5d1c81d757ad134634eec9bf",
+          "status": "PRESENT"
+        }
+      },
+      "ticker": "LQR",
+      "followup_status": "OPEN",
+      "missing_required": [
+        "ex_date"
+      ],
+      "known_at": "2024-02-02",
+      "last_announcement_id": "eee2734a1aa758e4ce167b690f993275e73ef76fc6125b6642b3ba430e9d3f7a",
+      "downstream_ready": false,
+      "event_id": "69dcfdc1-2939-4242-b6b5-5b5349feba3e",
+      "version": 1
+    }
+  ],
+  "model_enabled": true,
+  "usage": {
+    "calls": 2,
+    "cached_calls": 0,
+    "input_tokens": 1398,
+    "output_tokens": 244
+  },
+  "usage_per_check": [
+    {
+      "cutoff": "2024-02-02",
+      "calls": 2,
+      "cached_calls": 0,
+      "input_tokens": 1398,
+      "output_tokens": 244,
+      "by_operation": {
+        "inspect_stock_dividend_context": {
+          "calls": 2,
+          "cached": 0,
+          "skipped": 0,
+          "input_tokens": 1398,
+          "output_tokens": 244
+        }
+      },
+      "health": {
+        "status": "HEALTHY",
+        "succeeded": 2,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    },
+    {
+      "cutoff": "2024-02-03",
+      "calls": 0,
+      "cached_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "by_operation": {},
+      "health": {
+        "status": "NOT_REQUESTED",
+        "succeeded": 0,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    },
+    {
+      "cutoff": "2024-02-04",
+      "calls": 0,
+      "cached_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "by_operation": {},
+      "health": {
+        "status": "NOT_REQUESTED",
+        "succeeded": 0,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    },
+    {
+      "cutoff": "2024-02-05",
+      "calls": 0,
+      "cached_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "by_operation": {},
+      "health": {
+        "status": "NOT_REQUESTED",
+        "succeeded": 0,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    },
+    {
+      "cutoff": "2024-02-06",
+      "calls": 0,
+      "cached_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "by_operation": {},
+      "health": {
+        "status": "NOT_REQUESTED",
+        "succeeded": 0,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    },
+    {
+      "cutoff": "2024-02-07",
+      "calls": 0,
+      "cached_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "by_operation": {},
+      "health": {
+        "status": "NOT_REQUESTED",
+        "succeeded": 0,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    },
+    {
+      "cutoff": "2024-02-08",
+      "calls": 0,
+      "cached_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "by_operation": {},
+      "health": {
+        "status": "NOT_REQUESTED",
+        "succeeded": 0,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    },
+    {
+      "cutoff": "2024-02-09",
+      "calls": 0,
+      "cached_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "by_operation": {},
+      "health": {
+        "status": "NOT_REQUESTED",
+        "succeeded": 0,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    },
+    {
+      "cutoff": "2024-02-10",
+      "calls": 0,
+      "cached_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "by_operation": {},
+      "health": {
+        "status": "NOT_REQUESTED",
+        "succeeded": 0,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    },
+    {
+      "cutoff": "2024-02-11",
+      "calls": 0,
+      "cached_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "by_operation": {},
+      "health": {
+        "status": "NOT_REQUESTED",
+        "succeeded": 0,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    },
+    {
+      "cutoff": "2024-02-12",
+      "calls": 0,
+      "cached_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "by_operation": {},
+      "health": {
+        "status": "NOT_REQUESTED",
+        "succeeded": 0,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    }
+  ]
+}

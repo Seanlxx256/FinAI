@@ -1,0 +1,253 @@
+{
+  "cases": [
+    {
+      "action_type": "BUYBACK_OR_TENDER",
+      "case_id": "c12a3bb00ddc32197f14ef30df55373bde151729e4e0648f753232afe8add4ac",
+      "documents": [
+        {
+          "action_type": "BUYBACK_OR_TENDER",
+          "context_assessment": {
+            "action_type": "BUYBACK_OR_TENDER",
+            "cached": false,
+            "called": true,
+            "document_sha256": "1cab167ed3fd81f0e9fa25b8e943d4a9a456097057c3395199ff4f3bfaf0f476",
+            "field_rejections": {},
+            "input_tokens": 1059,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "buyback_price",
+              "buyback_ratio"
+            ],
+            "output_tokens": 144,
+            "prompt_sha256": "d6b448ddf2822539314e6bca196a00d874288251c06c1d76d81a7df804a3aad8",
+            "proposed_terms": {
+              "authorization_amount": {
+                "alignment": "model_field_quote",
+                "quote": "$250 million",
+                "span": [
+                  5015,
+                  5027
+                ],
+                "value": "250000000"
+              },
+              "event_date": {
+                "alignment": "model_field_quote",
+                "quote": "November 10, 2025",
+                "span": [
+                  4819,
+                  4836
+                ],
+                "value": "2025-11-10"
+              },
+              "event_stage": {
+                "alignment": "model_field_quote",
+                "quote": "intends to enter into",
+                "span": [
+                  4868,
+                  4889
+                ],
+                "value": "intends to enter into"
+              }
+            },
+            "quote": "On November 10, 2025, the Company announced that it intends to enter into an accelerated share repurchase agreement (the “ ASR Agreement ”) with Goldman Sachs & Co. LLC to repurchase an aggregate of $250 million of Common Stock as part of the Share Repurchase Program.",
+            "rejected_terms": [],
+            "span": [
+              4816,
+              5084
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "bf3ca03d9d404a7ba8296ae30f121cab"
+          },
+          "document_review": {
+            "receipt_id": "bf3ca03d9d404a7ba8296ae30f121cab",
+            "route": "BUYBACK_OR_TENDER",
+            "status": "completed"
+          },
+          "issues": [
+            "rule_model_conflict"
+          ],
+          "missing_terms": [],
+          "model_events": [
+            {
+              "component": "buyback",
+              "fields": {
+                "authorization_amount": {
+                  "value": "250000000"
+                },
+                "event_date": {
+                  "value": "2025-11-10"
+                },
+                "event_stage": {
+                  "value": "intends to enter into"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "publication_date": "2025-11-10",
+          "rule_events": [
+            {
+              "component": "buyback",
+              "fields": {
+                "authorization_amount": {
+                  "value": "2500000000.0"
+                },
+                "buyback_method": {
+                  "value": "asr"
+                },
+                "currency": {
+                  "value": "USD"
+                },
+                "currency_basis": {
+                  "value": "symbol_derived"
+                },
+                "event_stage": {
+                  "value": "execution"
+                },
+                "program_term": {
+                  "value": "no_expiration"
+                },
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "1cab167ed3fd81f0e9fa25b8e943d4a9a456097057c3395199ff4f3bfaf0f476",
+          "url": "https://www.sec.gov/Archives/edgar/data/1579091/000157909125000095/cart-20251110.htm"
+        },
+        {
+          "action_type": "BUYBACK_OR_TENDER",
+          "context_assessment": {
+            "cached": false,
+            "called": true,
+            "input_tokens": null,
+            "model_id": "deepseek-v4.1-flash",
+            "output_tokens": null,
+            "prompt_sha256": "a8b1c4b954c7419dbccc1aff6cb2492d45f2ec91102962da0ad531e5698e07f4",
+            "reason": "tls_error",
+            "status": "unavailable",
+            "usage_event_id": "b905ef69ee7e48b78dc80766761a1224"
+          },
+          "document_review": {
+            "receipt_id": "b905ef69ee7e48b78dc80766761a1224",
+            "route": "BUYBACK_OR_TENDER",
+            "status": "not_required"
+          },
+          "issues": [
+            "context_review_incomplete"
+          ],
+          "missing_terms": [],
+          "model_events": [],
+          "publication_date": "2025-11-10",
+          "rule_events": [
+            {
+              "component": "buyback",
+              "fields": {
+                "authorization_amount": {
+                  "value": "1500000000.0"
+                },
+                "buyback_method": {
+                  "value": "asr"
+                },
+                "currency": {
+                  "value": "USD"
+                },
+                "currency_basis": {
+                  "value": "symbol_derived"
+                },
+                "event_stage": {
+                  "value": "execution"
+                },
+                "price_range": {
+                  "value": "{'min': '285', 'max': '295'}"
+                },
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "0c728f4b4c3091496e892f94db66fc4447fb97ac519c4250791df606ac15a9d5",
+          "url": "https://www.sec.gov/Archives/edgar/data/1579091/000157909125000095/cartthirdquarter2025shar.htm"
+        }
+      ],
+      "issues": [
+        {
+          "documents": [
+            "0c728f4b4c3091496e892f94db66fc4447fb97ac519c4250791df606ac15a9d5",
+            "1cab167ed3fd81f0e9fa25b8e943d4a9a456097057c3395199ff4f3bfaf0f476"
+          ],
+          "field": "event_stage",
+          "reason": "official_terms_conflict"
+        },
+        {
+          "documents": [
+            "0c728f4b4c3091496e892f94db66fc4447fb97ac519c4250791df606ac15a9d5",
+            "1cab167ed3fd81f0e9fa25b8e943d4a9a456097057c3395199ff4f3bfaf0f476"
+          ],
+          "field": "authorization_amount",
+          "reason": "official_terms_conflict"
+        },
+        {
+          "reason": "rule_model_conflict",
+          "sha256": "1cab167ed3fd81f0e9fa25b8e943d4a9a456097057c3395199ff4f3bfaf0f476",
+          "url": "https://www.sec.gov/Archives/edgar/data/1579091/000157909125000095/cart-20251110.htm"
+        },
+        {
+          "reason": "context_review_incomplete",
+          "sha256": "0c728f4b4c3091496e892f94db66fc4447fb97ac519c4250791df606ac15a9d5",
+          "url": "https://www.sec.gov/Archives/edgar/data/1579091/000157909125000095/cartthirdquarter2025shar.htm"
+        }
+      ],
+      "latest_known_candidate_publication": "2025-11-10",
+      "official_verdict": null,
+      "open_review_ids": [
+        "195c57426588f8b98341c3128bdd83d791a5cd8007a021203e735081fb9c38e1",
+        "2939c62378428d90196f5ff943174273f95be1a85ff853d6a9d7a43fd212472b",
+        "3f7bdfb5de487f4a9b0d81a938d7a05f15f98b2e8286691cc7836879bd6c96d0",
+        "8799a1dd9af840649c3a603d469f2612478c268cdc4ebf297a5f89d075aaf412"
+      ],
+      "research_audit_head": "9441ab5b8dcc0dc61cffa9a37598b802e294e4b270869f313640797e66fc46c8",
+      "research_followup": {
+        "action": "resolve_evidence_conflict",
+        "document": "1cab167ed3fd81f0e9fa25b8e943d4a9a456097057c3395199ff4f3bfaf0f476",
+        "event_key": "11509ca0f1395b2a1887b37fd6f52de4797ee79b6248a25448c1116cdf3e2ea2",
+        "fields": {
+          "authorization_amount": "2500000000.0",
+          "buyback_method": "asr",
+          "currency": "USD",
+          "currency_basis": "symbol_derived",
+          "event_stage": "execution",
+          "price_range": "{'min': '285', 'max': '295'}",
+          "program_term": "no_expiration",
+          "status": "announced"
+        },
+        "missing": [
+          "buyback_price",
+          "buyback_ratio",
+          "event_date"
+        ],
+        "published": "2025-11-10"
+      },
+      "revision": "bf762b6600304f8dcc9c2c3bb88261ea3bc5ba2cc7f2278904d952b1e7d301f9",
+      "scope_complete": false,
+      "search_continuation": {
+        "blocked_hosts": [],
+        "frontier": [],
+        "state": "waiting_sources"
+      },
+      "search_stop": "no_new_permitted_leads",
+      "state": "human_review_required",
+      "ticker": "CART",
+      "window": [
+        "2025-11-10",
+        "2025-11-10"
+      ]
+    }
+  ],
+  "task_count": 1
+}

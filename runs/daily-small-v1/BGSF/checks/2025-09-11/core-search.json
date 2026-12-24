@@ -1,0 +1,164 @@
+{
+  "proposals": [],
+  "policy": {
+    "version": "daily-original-chain-v1",
+    "required_sources": [
+      "sec",
+      "issuer_official"
+    ],
+    "source_scope": "Original SEC and verified issuer official sources. No answer URLs or future disclosure schedule.",
+    "daily": {
+      "overlap_days": 1,
+      "followup_interval_days": 1
+    },
+    "issuers": {
+      "BGSF": {
+        "cik": "0001474903",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": [],
+        "name": "BGSF"
+      },
+      "FF": {
+        "cik": "0001337298",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "ABIO": {
+        "cik": "0000907654",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      }
+    },
+    "workflow_mode": "daily"
+  },
+  "source_checks": [
+    {
+      "source_id": "sec",
+      "success": false,
+      "window_complete": false,
+      "pagination_complete": false,
+      "parse_complete": false,
+      "budget_exhausted": false,
+      "scope_basis": "original_full_chain_bounded_capture",
+      "missing_origin": false,
+      "details": {
+        "scope": "EDGAR blind multi-CA filings and exhibits",
+        "complete": false,
+        "identity_source": "registered_cohort",
+        "cik": "1474903",
+        "status": "submissions_unavailable",
+        "window_start": "2025-09-11",
+        "window_end": "2025-09-11",
+        "window_complete": false,
+        "pagination_complete": false,
+        "coverage_note": "Certified from actual submission/archive/index reads and document caps",
+        "parse_complete": true,
+        "expected_documents": 0,
+        "coverage_scope": "Configured EDGAR CA form set; all qualified documents in selected filings"
+      }
+    },
+    {
+      "source_id": "issuer_official",
+      "success": false,
+      "window_complete": false,
+      "pagination_complete": false,
+      "parse_complete": false,
+      "budget_exhausted": false,
+      "scope_basis": "original_full_chain_bounded_capture",
+      "missing_origin": true,
+      "details": {
+        "status": "not_examined",
+        "dated_articles": [],
+        "archive_pages": []
+      }
+    }
+  ],
+  "stop_reason": "SOURCE_BLOCKED",
+  "missing_fields": [],
+  "requests_used": 1,
+  "request_budget": 80,
+  "field_rejections": [],
+  "rejected_documents": [],
+  "original_chain": {
+    "task_id": "BGSF-2025-09-11-2025-09-11",
+    "input": {
+      "ticker": "BGSF",
+      "window_start": "2025-09-11",
+      "cutoff": "2025-09-11"
+    },
+    "cohort": "shared-core-runtime",
+    "completed_at": "2026-12-22T08:05:13Z",
+    "duration_s": 19.58,
+    "discovery": "NONE",
+    "company_name": "",
+    "window": [
+      "2025-09-11",
+      "2025-09-11"
+    ],
+    "core_source_row": {
+      "ticker": "BGSF",
+      "sec": {
+        "scope": "EDGAR blind multi-CA filings and exhibits",
+        "complete": false,
+        "identity_source": "registered_cohort",
+        "cik": "1474903",
+        "status": "submissions_unavailable",
+        "window_start": "2025-09-11",
+        "window_end": "2025-09-11",
+        "window_complete": false,
+        "pagination_complete": false,
+        "coverage_note": "Certified from actual submission/archive/index reads and document caps",
+        "parse_complete": true,
+        "expected_documents": 0,
+        "coverage_scope": "Configured EDGAR CA form set; all qualified documents in selected filings"
+      },
+      "ir": {
+        "status": "not_examined",
+        "dated_articles": [],
+        "archive_pages": []
+      },
+      "candidates": [],
+      "review_leads": [],
+      "candidate_checks": [],
+      "documents_available": 0,
+      "attempt_counts": {
+        "ROBOTS_DISALLOWED": 1
+      },
+      "attempts": [
+        {
+          "seq": 1,
+          "route_version": "shared-ca-sec",
+          "step": "sec_submissions",
+          "source_type": "REGULATOR",
+          "url": "https://data.sec.gov/submissions/CIK0001474903.json",
+          "outcome": "ROBOTS_DISALLOWED",
+          "elapsed_ms": 19575,
+          "http_status": null,
+          "detail": "robots.txt unreachable; not assuming permission (connection_deadline)",
+          "from_cache": false,
+          "document": {}
+        }
+      ]
+    },
+    "core_origin_proofs": {},
+    "core_source_confirmations": [],
+    "documents": [],
+    "routing": {
+      "families": [],
+      "scores": {},
+      "router_mode": "none",
+      "router_receipt": {},
+      "reasons": [
+        "no_corporate_action_detected"
+      ]
+    },
+    "family_runs": [],
+    "predictions": [],
+    "cases": []
+  },
+  "model_planning_contract": "original-profile-contract",
+  "run_mode": "live_original_full_chain"
+}

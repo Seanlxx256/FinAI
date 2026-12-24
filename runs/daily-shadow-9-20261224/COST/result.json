@@ -1,0 +1,2049 @@
+{
+  "run_id": "98a07ff0-2bbc-4e9b-a65e-160d8e8e632e",
+  "model_id": "deepseek-v4.1-flash",
+  "mode": "daily",
+  "ticker": "COST",
+  "start": "2026-11-10",
+  "end": "2026-11-11",
+  "policy": {
+    "version": "daily-shadow-v2",
+    "required_sources": [
+      "sec",
+      "issuer_official"
+    ],
+    "source_scope": "Shadow daily validation from official SEC, verified issuer and approved exchange/OCC sources. No answer URLs or future disclosure schedule.",
+    "daily": {
+      "overlap_days": 1,
+      "followup_interval_days": 1,
+      "source_transport": "windows_curl",
+      "exchange_notices": true
+    },
+    "allowed_sources": [
+      "exchange_official"
+    ],
+    "exchange_hosts": [
+      "www.miaxglobal.com"
+    ],
+    "issuers": {
+      "LQR": {
+        "name": "LQR House Inc.",
+        "cik": "0001843165",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "SIGA": {
+        "name": "SIGA Technologies, Inc.",
+        "cik": "0001010086",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "FF": {
+        "name": "FutureFuel Corp.",
+        "cik": "0001337298",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "ETD": {
+        "name": "Ethan Allen Interiors Inc.",
+        "cik": "0000896156",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "ABIO": {
+        "name": "ARCA biopharma, Inc.",
+        "cik": "0000907654",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "BGSF": {
+        "name": "BGSF, Inc.",
+        "cik": "0001474903",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "GNTY": {
+        "name": "Guaranty Bancshares, Inc.",
+        "cik": "0001058867",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "ORI": {
+        "name": "Old Republic International Corporation",
+        "cik": "0000074260",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "COST": {
+        "name": "Costco Wholesale Corporation",
+        "cik": "0000909832",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      }
+    }
+  },
+  "run_mode": "live_original_full_chain",
+  "implementation_sha256": "209a1848ca283ae8a3f2d4a97920535e9a3eda44036dd12c6677a1f84862cb9c",
+  "model_mode": "required",
+  "max_requests": 80,
+  "max_model_calls": 8,
+  "max_model_tokens": 20000,
+  "max_research_actions": 4,
+  "max_research_plans": 2,
+  "max_research_seconds": 30.0,
+  "experimental_v4": false,
+  "model_transport": "windows_curl",
+  "sweeps": [
+    {
+      "sweep_id": "98a07ff0-2bbc-4e9b-a65e-160d8e8e632e:COST:2026-11-10",
+      "ticker": "COST",
+      "cutoff": "2026-11-10",
+      "policy_version": "daily-shadow-v2",
+      "events_as_of": [
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "fields": {
+            "amount_per_share": "30",
+            "record_date": "2026-11-24",
+            "payment_date": "2026-12-04",
+            "currency": "USD",
+            "status": "announced",
+            "issuer_identity": {
+              "ticker": "COST",
+              "cik": "0000909832",
+              "name": "COSTCO WHOLESALE CORP /NEW"
+            }
+          },
+          "field_status": {
+            "amount_per_share": "PRESENT",
+            "record_date": "PRESENT",
+            "payment_date": "PRESENT",
+            "currency": "DERIVED",
+            "status": "PRESENT",
+            "issuer_identity": "PRESENT",
+            "ex_date": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+          },
+          "field_evidence": {
+            "amount_per_share": {
+              "document_id": "6ee35126a0856898d87deb099c552380e92920a314cba1c573d04ca4e69ad805",
+              "quote": "$30 per share",
+              "span": [
+                2991,
+                3004
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/cost-20261107.htm",
+              "source_published_at": "2026-11-10",
+              "text_sha256": "3afbb6d00613ab0906ce7c22cb43e1b6777f3b178d5c071adb60e1f424361fab",
+              "status": "PRESENT"
+            },
+            "record_date": {
+              "document_id": "6ee35126a0856898d87deb099c552380e92920a314cba1c573d04ca4e69ad805",
+              "quote": "On November 10, 2026, the Board of Directors declared a special cash dividend on the Company's common stock of $30 per share, payable December 4, 2026, to shareholders of record at the close of business on November 24, 2026.",
+              "span": [
+                2880,
+                3104
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/cost-20261107.htm",
+              "source_published_at": "2026-11-10",
+              "text_sha256": "3afbb6d00613ab0906ce7c22cb43e1b6777f3b178d5c071adb60e1f424361fab",
+              "status": "PRESENT"
+            },
+            "payment_date": {
+              "document_id": "6ee35126a0856898d87deb099c552380e92920a314cba1c573d04ca4e69ad805",
+              "quote": "On November 10, 2026, the Board of Directors declared a special cash dividend on the Company's common stock of $30 per share, payable December 4, 2026, to shareholders of record at the close of business on November 24, 2026.",
+              "span": [
+                2880,
+                3104
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/cost-20261107.htm",
+              "source_published_at": "2026-11-10",
+              "text_sha256": "3afbb6d00613ab0906ce7c22cb43e1b6777f3b178d5c071adb60e1f424361fab",
+              "status": "PRESENT"
+            },
+            "currency": {
+              "document_id": "6ee35126a0856898d87deb099c552380e92920a314cba1c573d04ca4e69ad805",
+              "quote": "$30 per share",
+              "span": [
+                2991,
+                3004
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/cost-20261107.htm",
+              "source_published_at": "2026-11-10",
+              "text_sha256": "3afbb6d00613ab0906ce7c22cb43e1b6777f3b178d5c071adb60e1f424361fab",
+              "status": "DERIVED",
+              "derivation": {
+                "rule_id": "us_symbol_currency_v1",
+                "inputs": [
+                  "6ee35126a0856898d87deb099c552380e92920a314cba1c573d04ca4e69ad805"
+                ]
+              }
+            },
+            "status": {
+              "document_id": "353f3b01f918ba3c1bf5a913d3c6b08dafe65bdf7d8373426d3a190f8edd303b",
+              "quote": "orporation (“Costco” or the “Company”) (Nasdaq: COST) today announced that its Board of Directors has declared a special cash div",
+              "span": [
+                238,
+                367
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/costex9918-k111026.htm",
+              "source_published_at": "2026-11-10",
+              "text_sha256": "02311cda44d22cb3af9facd767d83e0aba161a0863bf06c63676d8c94f8a0e52",
+              "status": "PRESENT"
+            },
+            "issuer_identity": {
+              "document_id": "6ee35126a0856898d87deb099c552380e92920a314cba1c573d04ca4e69ad805",
+              "quote": "COST",
+              "span": [
+                20,
+                24
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/cost-20261107.htm",
+              "source_published_at": "2026-11-10",
+              "text_sha256": "3afbb6d00613ab0906ce7c22cb43e1b6777f3b178d5c071adb60e1f424361fab",
+              "status": "PRESENT"
+            }
+          },
+          "ticker": "COST",
+          "followup_status": "OPEN",
+          "missing_required": [
+            "ex_date"
+          ],
+          "known_at": "2026-11-10",
+          "last_announcement_id": "b75e25291572bd8aa7b6362bbcba130067a6ed45975b75fd893a5db2e91d0bbd",
+          "downstream_ready": false,
+          "event_id": "3b835c90-d30f-48c9-bfa7-64e97d8971af",
+          "version": 1
+        },
+        {
+          "action_type": "BUYBACK_OR_TENDER",
+          "fields": {
+            "event_stage": "reauthorized",
+            "authorization_amount": "4000000000",
+            "status": "announced"
+          },
+          "field_status": {
+            "event_stage": "PRESENT",
+            "authorization_amount": "PRESENT",
+            "status": "PRESENT",
+            "buyback_price": "UNRESOLVED",
+            "buyback_ratio": "UNRESOLVED",
+            "event_date": "UNRESOLVED"
+          },
+          "field_evidence": {
+            "event_stage": {
+              "document_id": "353f3b01f918ba3c1bf5a913d3c6b08dafe65bdf7d8373426d3a190f8edd303b",
+              "quote": "reauthorized a common-stock repurchase program",
+              "span": [
+                637,
+                683
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/costex9918-k111026.htm",
+              "source_published_at": "2026-11-10",
+              "text_sha256": "02311cda44d22cb3af9facd767d83e0aba161a0863bf06c63676d8c94f8a0e52",
+              "status": "PRESENT"
+            },
+            "authorization_amount": {
+              "document_id": "353f3b01f918ba3c1bf5a913d3c6b08dafe65bdf7d8373426d3a190f8edd303b",
+              "quote": "up to $4 billion",
+              "span": [
+                687,
+                703
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/costex9918-k111026.htm",
+              "source_published_at": "2026-11-10",
+              "text_sha256": "02311cda44d22cb3af9facd767d83e0aba161a0863bf06c63676d8c94f8a0e52",
+              "status": "PRESENT"
+            },
+            "status": {
+              "document_id": "353f3b01f918ba3c1bf5a913d3c6b08dafe65bdf7d8373426d3a190f8edd303b",
+              "quote": "orporation (“Costco” or the “Company”) (Nasdaq: COST) today announced that its Board of Directors has declared a special cash div",
+              "span": [
+                238,
+                367
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/costex9918-k111026.htm",
+              "source_published_at": "2026-11-10",
+              "text_sha256": "02311cda44d22cb3af9facd767d83e0aba161a0863bf06c63676d8c94f8a0e52",
+              "status": "PRESENT"
+            }
+          },
+          "review_status": "PENDING_REVIEW",
+          "semantic_conflicts": [
+            "model_grounding_incomplete",
+            "rule_model_conflict"
+          ],
+          "ticker": "COST",
+          "followup_status": "OPEN_REVIEW",
+          "missing_required": [
+            "buyback_price",
+            "buyback_ratio",
+            "event_date"
+          ],
+          "known_at": "2026-11-10",
+          "last_announcement_id": "307dce12070008ff386c0651fd64d4303e5f6178dcc89045d7badba9f461efba",
+          "downstream_ready": false,
+          "event_id": "206e0e48-c1a8-490a-83f6-b14b3e4af246",
+          "version": 1
+        }
+      ],
+      "coverage_state": "PARTIAL",
+      "disclosure_result": "PENDING_REVIEW",
+      "missing_sources": [
+        "issuer_official"
+      ],
+      "pending_candidates": 1,
+      "message": "Pending review; coverage incomplete.",
+      "documents_checked": 2,
+      "new_announcements": 2,
+      "event_updates": 2,
+      "raw_predictions": [
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "fields": {
+            "amount_per_share": "30",
+            "record_date": "2026-11-24",
+            "payment_date": "2026-12-04",
+            "currency": "USD",
+            "status": "announced",
+            "issuer_identity": {
+              "ticker": "COST",
+              "cik": "0000909832",
+              "name": "COSTCO WHOLESALE CORP /NEW"
+            }
+          },
+          "field_status": {
+            "amount_per_share": "PRESENT",
+            "currency": "DERIVED",
+            "ex_date": "UNRESOLVED",
+            "issuer_identity": "PRESENT",
+            "record_date": "PRESENT",
+            "payment_date": "PRESENT",
+            "status": "PRESENT"
+          },
+          "field_evidence": {
+            "amount_per_share": {
+              "document_id": "6ee35126a0856898d87deb099c552380e92920a314cba1c573d04ca4e69ad805",
+              "quote": "$30 per share",
+              "span": [
+                2991,
+                3004
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/cost-20261107.htm",
+              "source_published_at": "2026-11-10",
+              "text_sha256": "3afbb6d00613ab0906ce7c22cb43e1b6777f3b178d5c071adb60e1f424361fab",
+              "status": "PRESENT"
+            },
+            "record_date": {
+              "document_id": "6ee35126a0856898d87deb099c552380e92920a314cba1c573d04ca4e69ad805",
+              "quote": "On November 10, 2026, the Board of Directors declared a special cash dividend on the Company's common stock of $30 per share, payable December 4, 2026, to shareholders of record at the close of business on November 24, 2026.",
+              "span": [
+                2880,
+                3104
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/cost-20261107.htm",
+              "source_published_at": "2026-11-10",
+              "text_sha256": "3afbb6d00613ab0906ce7c22cb43e1b6777f3b178d5c071adb60e1f424361fab",
+              "status": "PRESENT"
+            },
+            "payment_date": {
+              "document_id": "6ee35126a0856898d87deb099c552380e92920a314cba1c573d04ca4e69ad805",
+              "quote": "On November 10, 2026, the Board of Directors declared a special cash dividend on the Company's common stock of $30 per share, payable December 4, 2026, to shareholders of record at the close of business on November 24, 2026.",
+              "span": [
+                2880,
+                3104
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/cost-20261107.htm",
+              "source_published_at": "2026-11-10",
+              "text_sha256": "3afbb6d00613ab0906ce7c22cb43e1b6777f3b178d5c071adb60e1f424361fab",
+              "status": "PRESENT"
+            },
+            "currency": {
+              "document_id": "6ee35126a0856898d87deb099c552380e92920a314cba1c573d04ca4e69ad805",
+              "quote": "$30 per share",
+              "span": [
+                2991,
+                3004
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/cost-20261107.htm",
+              "source_published_at": "2026-11-10",
+              "text_sha256": "3afbb6d00613ab0906ce7c22cb43e1b6777f3b178d5c071adb60e1f424361fab",
+              "status": "DERIVED",
+              "derivation": {
+                "rule_id": "us_symbol_currency_v1",
+                "inputs": [
+                  "6ee35126a0856898d87deb099c552380e92920a314cba1c573d04ca4e69ad805"
+                ]
+              }
+            },
+            "status": {
+              "document_id": "353f3b01f918ba3c1bf5a913d3c6b08dafe65bdf7d8373426d3a190f8edd303b",
+              "quote": "orporation (“Costco” or the “Company”) (Nasdaq: COST) today announced that its Board of Directors has declared a special cash div",
+              "span": [
+                238,
+                367
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/costex9918-k111026.htm",
+              "source_published_at": "2026-11-10",
+              "text_sha256": "02311cda44d22cb3af9facd767d83e0aba161a0863bf06c63676d8c94f8a0e52",
+              "status": "PRESENT"
+            },
+            "issuer_identity": {
+              "document_id": "6ee35126a0856898d87deb099c552380e92920a314cba1c573d04ca4e69ad805",
+              "quote": "COST",
+              "span": [
+                20,
+                24
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/cost-20261107.htm",
+              "source_published_at": "2026-11-10",
+              "text_sha256": "3afbb6d00613ab0906ce7c22cb43e1b6777f3b178d5c071adb60e1f424361fab",
+              "status": "PRESENT"
+            }
+          },
+          "origin": "original_full_chain_with_v3_gate",
+          "component_key": "2026-11-24|2026-12-04||",
+          "reviewed_absences": {
+            "ex_date": {
+              "document_id": "6ee35126a0856898d87deb099c552380e92920a314cba1c573d04ca4e69ad805",
+              "method": "full_document_no_ex_date_role_expression",
+              "scope": "this_announcement_only"
+            }
+          },
+          "legacy_case_state": "awaiting_event_signoff",
+          "raw_prediction": {
+            "action_type": "SPECIAL_CASH_DIVIDEND",
+            "fields": {
+              "amount_per_share": "30",
+              "record_date": "2026-11-24",
+              "payment_date": "2026-12-04",
+              "currency": "USD",
+              "is_special": true,
+              "status": "announced",
+              "share_class": "COMMON",
+              "issuer_identity": {
+                "ticker": "COST",
+                "cik": "0000909832",
+                "name": "COSTCO WHOLESALE CORP /NEW"
+              },
+              "ex_date": null
+            },
+            "field_status": {
+              "amount_per_share": "PRESENT",
+              "currency": "DERIVED",
+              "ex_date": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "issuer_identity": "PRESENT",
+              "record_date": "PRESENT",
+              "payment_date": "PRESENT",
+              "is_special": "PRESENT",
+              "status": "PRESENT",
+              "share_class": "PRESENT"
+            },
+            "field_basis": {
+              "currency": "symbol_derived",
+              "record_date": "explicit",
+              "payment_date": "explicit"
+            },
+            "currency_basis": "symbol_derived",
+            "ex_date_basis": null,
+            "direct_evidence": false,
+            "evidence_authority": "includes_derived",
+            "confidence": {
+              "level": "MEDIUM",
+              "direct_evidence": false,
+              "evidence_authority": "includes_derived",
+              "derived_fields": [
+                "currency"
+              ]
+            },
+            "quotes": {
+              "amount_per_share": "$30 per share",
+              "record_date": "special cash dividend of $30 per share on Costco common stock. It is payable December 4, 2026, to shareholders of record as of the close of business on November 24, 2026. The total amount of the payment will be approximately $13.3 billion. The Company also announced th",
+              "payment_date": "special cash dividend of $30 per share on Costco common stock. It is payable December 4, 2026, to shareholders of record as of the close of business on November 24, 2026. The total amount of th",
+              "currency": "$30 per share",
+              "status": "orporation (“Costco” or the “Company”) (Nasdaq: COST) today announced that its Board of Directors has declared a special cash div"
+            },
+            "sources": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/cost-20261107.htm",
+                "form": "REGULATOR",
+                "filed": "2026-11-10",
+                "sha256": "e59ab6e4f96c4d7bb42295099b49f2cf71b716d3457c35e0f0883c49ae2584a9"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/costex9918-k111026.htm",
+                "form": "REGULATOR",
+                "filed": "2026-11-10",
+                "sha256": "c22241a73b2e97fc4d6c174a7b325a9aec745b7bd705d857d5239bfacf42c252"
+              }
+            ],
+            "origin": "llm+rule",
+            "case_state": "awaiting_event_signoff",
+            "issues": [],
+            "verdict_log": {
+              "amount_per_share": "confirmed",
+              "record_date": "confirmed",
+              "payment_date": "confirmed",
+              "currency": "confirmed"
+            },
+            "daily_anchor_extraction": [
+              "record_date",
+              "payment_date",
+              "record_date",
+              "payment_date"
+            ]
+          },
+          "primary_document_id": "6ee35126a0856898d87deb099c552380e92920a314cba1c573d04ca4e69ad805"
+        },
+        {
+          "action_type": "BUYBACK_OR_TENDER",
+          "fields": {
+            "event_stage": "reauthorized",
+            "authorization_amount": "4000000000",
+            "status": "announced"
+          },
+          "field_status": {
+            "buyback_price": "UNRESOLVED",
+            "buyback_ratio": "UNRESOLVED",
+            "event_date": "UNRESOLVED",
+            "event_stage": "PRESENT",
+            "authorization_amount": "PRESENT",
+            "status": "PRESENT"
+          },
+          "field_evidence": {
+            "event_stage": {
+              "document_id": "353f3b01f918ba3c1bf5a913d3c6b08dafe65bdf7d8373426d3a190f8edd303b",
+              "quote": "reauthorized a common-stock repurchase program",
+              "span": [
+                637,
+                683
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/costex9918-k111026.htm",
+              "source_published_at": "2026-11-10",
+              "text_sha256": "02311cda44d22cb3af9facd767d83e0aba161a0863bf06c63676d8c94f8a0e52",
+              "status": "PRESENT"
+            },
+            "authorization_amount": {
+              "document_id": "353f3b01f918ba3c1bf5a913d3c6b08dafe65bdf7d8373426d3a190f8edd303b",
+              "quote": "up to $4 billion",
+              "span": [
+                687,
+                703
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/costex9918-k111026.htm",
+              "source_published_at": "2026-11-10",
+              "text_sha256": "02311cda44d22cb3af9facd767d83e0aba161a0863bf06c63676d8c94f8a0e52",
+              "status": "PRESENT"
+            },
+            "status": {
+              "document_id": "353f3b01f918ba3c1bf5a913d3c6b08dafe65bdf7d8373426d3a190f8edd303b",
+              "quote": "orporation (“Costco” or the “Company”) (Nasdaq: COST) today announced that its Board of Directors has declared a special cash div",
+              "span": [
+                238,
+                367
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/costex9918-k111026.htm",
+              "source_published_at": "2026-11-10",
+              "text_sha256": "02311cda44d22cb3af9facd767d83e0aba161a0863bf06c63676d8c94f8a0e52",
+              "status": "PRESENT"
+            }
+          },
+          "origin": "original_full_chain_with_v3_gate",
+          "component_key": "|||",
+          "reviewed_absences": {},
+          "legacy_case_state": "human_review_required",
+          "raw_prediction": {
+            "action_type": "BUYBACK_OR_TENDER",
+            "fields": {
+              "event_stage": "reauthorized",
+              "authorization_amount": "4000000000",
+              "currency": "USD",
+              "status": "announced",
+              "event_date": "2026-11-10",
+              "buyback_price": null,
+              "buyback_ratio": null
+            },
+            "field_status": {
+              "buyback_price": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "buyback_ratio": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "event_date": "PRESENT",
+              "event_stage": "PRESENT",
+              "authorization_amount": "PRESENT",
+              "currency": "DERIVED",
+              "status": "PRESENT"
+            },
+            "field_basis": {
+              "currency": "symbol_derived"
+            },
+            "currency_basis": "symbol_derived",
+            "ex_date_basis": null,
+            "direct_evidence": true,
+            "evidence_authority": "direct_only",
+            "confidence": {
+              "level": "MEDIUM",
+              "direct_evidence": true,
+              "evidence_authority": "direct_only",
+              "derived_fields": []
+            },
+            "quotes": {
+              "event_stage": "reauthorized a common-stock repurchase program",
+              "authorization_amount": "up to $4 billion",
+              "status": "orporation (“Costco” or the “Company”) (Nasdaq: COST) today announced that its Board of Directors has declared a special cash div"
+            },
+            "sources": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/costex9918-k111026.htm",
+                "form": "REGULATOR",
+                "filed": "2026-11-10",
+                "sha256": "c22241a73b2e97fc4d6c174a7b325a9aec745b7bd705d857d5239bfacf42c252"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/cost-20261107.htm",
+                "form": "REGULATOR",
+                "filed": "2026-11-10",
+                "sha256": "e59ab6e4f96c4d7bb42295099b49f2cf71b716d3457c35e0f0883c49ae2584a9"
+              }
+            ],
+            "origin": "llm+rule",
+            "case_state": "human_review_required",
+            "issues": [
+              "model_grounding_incomplete",
+              "rule_model_conflict",
+              "terms_incomplete"
+            ],
+            "verdict_log": {
+              "event_stage": "corrected",
+              "authorization_amount": "confirmed"
+            }
+          },
+          "semantic_conflicts": [
+            "model_grounding_incomplete",
+            "rule_model_conflict"
+          ],
+          "primary_document_id": "353f3b01f918ba3c1bf5a913d3c6b08dafe65bdf7d8373426d3a190f8edd303b"
+        }
+      ],
+      "accepted_predictions": [
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "fields": {
+            "amount_per_share": "30",
+            "record_date": "2026-11-24",
+            "payment_date": "2026-12-04",
+            "currency": "USD",
+            "status": "announced",
+            "issuer_identity": {
+              "ticker": "COST",
+              "cik": "0000909832",
+              "name": "COSTCO WHOLESALE CORP /NEW"
+            }
+          },
+          "field_status": {
+            "amount_per_share": "PRESENT",
+            "record_date": "PRESENT",
+            "payment_date": "PRESENT",
+            "currency": "DERIVED",
+            "status": "PRESENT",
+            "issuer_identity": "PRESENT",
+            "ex_date": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+          },
+          "field_evidence": {
+            "amount_per_share": {
+              "document_id": "6ee35126a0856898d87deb099c552380e92920a314cba1c573d04ca4e69ad805",
+              "quote": "$30 per share",
+              "span": [
+                2991,
+                3004
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/cost-20261107.htm",
+              "source_published_at": "2026-11-10",
+              "text_sha256": "3afbb6d00613ab0906ce7c22cb43e1b6777f3b178d5c071adb60e1f424361fab",
+              "status": "PRESENT"
+            },
+            "record_date": {
+              "document_id": "6ee35126a0856898d87deb099c552380e92920a314cba1c573d04ca4e69ad805",
+              "quote": "On November 10, 2026, the Board of Directors declared a special cash dividend on the Company's common stock of $30 per share, payable December 4, 2026, to shareholders of record at the close of business on November 24, 2026.",
+              "span": [
+                2880,
+                3104
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/cost-20261107.htm",
+              "source_published_at": "2026-11-10",
+              "text_sha256": "3afbb6d00613ab0906ce7c22cb43e1b6777f3b178d5c071adb60e1f424361fab",
+              "status": "PRESENT"
+            },
+            "payment_date": {
+              "document_id": "6ee35126a0856898d87deb099c552380e92920a314cba1c573d04ca4e69ad805",
+              "quote": "On November 10, 2026, the Board of Directors declared a special cash dividend on the Company's common stock of $30 per share, payable December 4, 2026, to shareholders of record at the close of business on November 24, 2026.",
+              "span": [
+                2880,
+                3104
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/cost-20261107.htm",
+              "source_published_at": "2026-11-10",
+              "text_sha256": "3afbb6d00613ab0906ce7c22cb43e1b6777f3b178d5c071adb60e1f424361fab",
+              "status": "PRESENT"
+            },
+            "currency": {
+              "document_id": "6ee35126a0856898d87deb099c552380e92920a314cba1c573d04ca4e69ad805",
+              "quote": "$30 per share",
+              "span": [
+                2991,
+                3004
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/cost-20261107.htm",
+              "source_published_at": "2026-11-10",
+              "text_sha256": "3afbb6d00613ab0906ce7c22cb43e1b6777f3b178d5c071adb60e1f424361fab",
+              "status": "DERIVED",
+              "derivation": {
+                "rule_id": "us_symbol_currency_v1",
+                "inputs": [
+                  "6ee35126a0856898d87deb099c552380e92920a314cba1c573d04ca4e69ad805"
+                ]
+              }
+            },
+            "status": {
+              "document_id": "353f3b01f918ba3c1bf5a913d3c6b08dafe65bdf7d8373426d3a190f8edd303b",
+              "quote": "orporation (“Costco” or the “Company”) (Nasdaq: COST) today announced that its Board of Directors has declared a special cash div",
+              "span": [
+                238,
+                367
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/costex9918-k111026.htm",
+              "source_published_at": "2026-11-10",
+              "text_sha256": "02311cda44d22cb3af9facd767d83e0aba161a0863bf06c63676d8c94f8a0e52",
+              "status": "PRESENT"
+            },
+            "issuer_identity": {
+              "document_id": "6ee35126a0856898d87deb099c552380e92920a314cba1c573d04ca4e69ad805",
+              "quote": "COST",
+              "span": [
+                20,
+                24
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/cost-20261107.htm",
+              "source_published_at": "2026-11-10",
+              "text_sha256": "3afbb6d00613ab0906ce7c22cb43e1b6777f3b178d5c071adb60e1f424361fab",
+              "status": "PRESENT"
+            }
+          },
+          "origin": "original_full_chain_with_v3_gate",
+          "component_key": "2026-11-24|2026-12-04||",
+          "reviewed_absences": {
+            "ex_date": {
+              "document_id": "6ee35126a0856898d87deb099c552380e92920a314cba1c573d04ca4e69ad805",
+              "method": "full_document_no_ex_date_role_expression",
+              "scope": "this_announcement_only"
+            }
+          },
+          "legacy_case_state": "awaiting_event_signoff",
+          "raw_prediction": {
+            "action_type": "SPECIAL_CASH_DIVIDEND",
+            "fields": {
+              "amount_per_share": "30",
+              "record_date": "2026-11-24",
+              "payment_date": "2026-12-04",
+              "currency": "USD",
+              "is_special": true,
+              "status": "announced",
+              "share_class": "COMMON",
+              "issuer_identity": {
+                "ticker": "COST",
+                "cik": "0000909832",
+                "name": "COSTCO WHOLESALE CORP /NEW"
+              },
+              "ex_date": null
+            },
+            "field_status": {
+              "amount_per_share": "PRESENT",
+              "currency": "DERIVED",
+              "ex_date": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "issuer_identity": "PRESENT",
+              "record_date": "PRESENT",
+              "payment_date": "PRESENT",
+              "is_special": "PRESENT",
+              "status": "PRESENT",
+              "share_class": "PRESENT"
+            },
+            "field_basis": {
+              "currency": "symbol_derived",
+              "record_date": "explicit",
+              "payment_date": "explicit"
+            },
+            "currency_basis": "symbol_derived",
+            "ex_date_basis": null,
+            "direct_evidence": false,
+            "evidence_authority": "includes_derived",
+            "confidence": {
+              "level": "MEDIUM",
+              "direct_evidence": false,
+              "evidence_authority": "includes_derived",
+              "derived_fields": [
+                "currency"
+              ]
+            },
+            "quotes": {
+              "amount_per_share": "$30 per share",
+              "record_date": "special cash dividend of $30 per share on Costco common stock. It is payable December 4, 2026, to shareholders of record as of the close of business on November 24, 2026. The total amount of the payment will be approximately $13.3 billion. The Company also announced th",
+              "payment_date": "special cash dividend of $30 per share on Costco common stock. It is payable December 4, 2026, to shareholders of record as of the close of business on November 24, 2026. The total amount of th",
+              "currency": "$30 per share",
+              "status": "orporation (“Costco” or the “Company”) (Nasdaq: COST) today announced that its Board of Directors has declared a special cash div"
+            },
+            "sources": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/cost-20261107.htm",
+                "form": "REGULATOR",
+                "filed": "2026-11-10",
+                "sha256": "e59ab6e4f96c4d7bb42295099b49f2cf71b716d3457c35e0f0883c49ae2584a9"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/costex9918-k111026.htm",
+                "form": "REGULATOR",
+                "filed": "2026-11-10",
+                "sha256": "c22241a73b2e97fc4d6c174a7b325a9aec745b7bd705d857d5239bfacf42c252"
+              }
+            ],
+            "origin": "llm+rule",
+            "case_state": "awaiting_event_signoff",
+            "issues": [],
+            "verdict_log": {
+              "amount_per_share": "confirmed",
+              "record_date": "confirmed",
+              "payment_date": "confirmed",
+              "currency": "confirmed"
+            },
+            "daily_anchor_extraction": [
+              "record_date",
+              "payment_date",
+              "record_date",
+              "payment_date"
+            ]
+          },
+          "primary_document_id": "6ee35126a0856898d87deb099c552380e92920a314cba1c573d04ca4e69ad805",
+          "rejected_fields": []
+        },
+        {
+          "action_type": "BUYBACK_OR_TENDER",
+          "fields": {
+            "event_stage": "reauthorized",
+            "authorization_amount": "4000000000",
+            "status": "announced"
+          },
+          "field_status": {
+            "event_stage": "PRESENT",
+            "authorization_amount": "PRESENT",
+            "status": "PRESENT",
+            "buyback_price": "UNRESOLVED",
+            "buyback_ratio": "UNRESOLVED",
+            "event_date": "UNRESOLVED"
+          },
+          "field_evidence": {
+            "event_stage": {
+              "document_id": "353f3b01f918ba3c1bf5a913d3c6b08dafe65bdf7d8373426d3a190f8edd303b",
+              "quote": "reauthorized a common-stock repurchase program",
+              "span": [
+                637,
+                683
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/costex9918-k111026.htm",
+              "source_published_at": "2026-11-10",
+              "text_sha256": "02311cda44d22cb3af9facd767d83e0aba161a0863bf06c63676d8c94f8a0e52",
+              "status": "PRESENT"
+            },
+            "authorization_amount": {
+              "document_id": "353f3b01f918ba3c1bf5a913d3c6b08dafe65bdf7d8373426d3a190f8edd303b",
+              "quote": "up to $4 billion",
+              "span": [
+                687,
+                703
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/costex9918-k111026.htm",
+              "source_published_at": "2026-11-10",
+              "text_sha256": "02311cda44d22cb3af9facd767d83e0aba161a0863bf06c63676d8c94f8a0e52",
+              "status": "PRESENT"
+            },
+            "status": {
+              "document_id": "353f3b01f918ba3c1bf5a913d3c6b08dafe65bdf7d8373426d3a190f8edd303b",
+              "quote": "orporation (“Costco” or the “Company”) (Nasdaq: COST) today announced that its Board of Directors has declared a special cash div",
+              "span": [
+                238,
+                367
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/costex9918-k111026.htm",
+              "source_published_at": "2026-11-10",
+              "text_sha256": "02311cda44d22cb3af9facd767d83e0aba161a0863bf06c63676d8c94f8a0e52",
+              "status": "PRESENT"
+            }
+          },
+          "origin": "original_full_chain_with_v3_gate",
+          "component_key": "|||",
+          "reviewed_absences": {},
+          "legacy_case_state": "human_review_required",
+          "raw_prediction": {
+            "action_type": "BUYBACK_OR_TENDER",
+            "fields": {
+              "event_stage": "reauthorized",
+              "authorization_amount": "4000000000",
+              "currency": "USD",
+              "status": "announced",
+              "event_date": "2026-11-10",
+              "buyback_price": null,
+              "buyback_ratio": null
+            },
+            "field_status": {
+              "buyback_price": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "buyback_ratio": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "event_date": "PRESENT",
+              "event_stage": "PRESENT",
+              "authorization_amount": "PRESENT",
+              "currency": "DERIVED",
+              "status": "PRESENT"
+            },
+            "field_basis": {
+              "currency": "symbol_derived"
+            },
+            "currency_basis": "symbol_derived",
+            "ex_date_basis": null,
+            "direct_evidence": true,
+            "evidence_authority": "direct_only",
+            "confidence": {
+              "level": "MEDIUM",
+              "direct_evidence": true,
+              "evidence_authority": "direct_only",
+              "derived_fields": []
+            },
+            "quotes": {
+              "event_stage": "reauthorized a common-stock repurchase program",
+              "authorization_amount": "up to $4 billion",
+              "status": "orporation (“Costco” or the “Company”) (Nasdaq: COST) today announced that its Board of Directors has declared a special cash div"
+            },
+            "sources": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/costex9918-k111026.htm",
+                "form": "REGULATOR",
+                "filed": "2026-11-10",
+                "sha256": "c22241a73b2e97fc4d6c174a7b325a9aec745b7bd705d857d5239bfacf42c252"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/cost-20261107.htm",
+                "form": "REGULATOR",
+                "filed": "2026-11-10",
+                "sha256": "e59ab6e4f96c4d7bb42295099b49f2cf71b716d3457c35e0f0883c49ae2584a9"
+              }
+            ],
+            "origin": "llm+rule",
+            "case_state": "human_review_required",
+            "issues": [
+              "model_grounding_incomplete",
+              "rule_model_conflict",
+              "terms_incomplete"
+            ],
+            "verdict_log": {
+              "event_stage": "corrected",
+              "authorization_amount": "confirmed"
+            }
+          },
+          "semantic_conflicts": [
+            "model_grounding_incomplete",
+            "rule_model_conflict"
+          ],
+          "primary_document_id": "353f3b01f918ba3c1bf5a913d3c6b08dafe65bdf7d8373426d3a190f8edd303b",
+          "rejected_fields": []
+        }
+      ],
+      "rejected_documents": [],
+      "source_checks": [
+        {
+          "source_id": "sec",
+          "success": true,
+          "window_complete": true,
+          "pagination_complete": true,
+          "parse_complete": true,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": false,
+          "details": {
+            "scope": "EDGAR blind multi-CA filings and exhibits",
+            "complete": false,
+            "identity_source": "registered_cohort",
+            "cik": "909832",
+            "identity_sha256": "c54b40f379818bb84e21be23edc69ab47ab20cf2b080f3b4159e384b5a19d90b",
+            "status": "examined",
+            "matching_filings": 1,
+            "filings_attempted": 1,
+            "recent_list_oldest": "2017-03-09",
+            "older_index_not_examined": true,
+            "start_precedes_recent": false,
+            "budget_limited": false,
+            "max_documents_per_filing": 12,
+            "filings": [
+              {
+                "filed": "2026-11-10",
+                "form": "8-K",
+                "items": "5.02,8.01,9.01",
+                "accession": "0000909832-26-000134",
+                "primary_document": "cost-20261107.htm",
+                "selected": true
+              }
+            ],
+            "window_start": "2026-11-10",
+            "window_end": "2026-11-10",
+            "window_complete": true,
+            "pagination_complete": true,
+            "coverage_note": "Certified from actual submission/archive/index reads and document caps",
+            "parse_complete": true,
+            "expected_documents": 2,
+            "coverage_scope": "Configured EDGAR CA form set; all qualified documents in selected filings"
+          }
+        },
+        {
+          "source_id": "issuer_official",
+          "success": false,
+          "window_complete": false,
+          "pagination_complete": false,
+          "parse_complete": false,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": true,
+          "details": {
+            "status": "not_examined",
+            "dated_articles": [],
+            "archive_pages": []
+          }
+        }
+      ],
+      "run_mode": "live_original_full_chain",
+      "search_stop_reason": "PENDING_REVIEW",
+      "search_missing_fields": [
+        "buyback_price",
+        "buyback_ratio",
+        "event_date",
+        "ex_date"
+      ],
+      "requests_used": 5,
+      "request_budget": 80,
+      "core_field_rejections": [
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "field": "is_special",
+          "value": true,
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "field": "share_class",
+          "value": "COMMON",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "BUYBACK_OR_TENDER",
+          "field": "currency",
+          "value": "USD",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "BUYBACK_OR_TENDER",
+          "field": "event_date",
+          "value": "2026-11-10",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        }
+      ],
+      "core_rejected_documents": [],
+      "planning_contract": "original-profile-contract",
+      "source_retry_attempts": 2,
+      "source_retry_robots_reset": [
+        "data.sec.gov",
+        "www.sec.gov"
+      ],
+      "daily_exchange_followup": {
+        "enabled": true,
+        "open_special_cash_events": 0,
+        "cutoff": "2026-11-10"
+      },
+      "window_start": "2026-11-10",
+      "model_health": {
+        "status": "HEALTHY",
+        "succeeded": 5,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    },
+    {
+      "sweep_id": "98a07ff0-2bbc-4e9b-a65e-160d8e8e632e:COST:2026-11-11",
+      "ticker": "COST",
+      "cutoff": "2026-11-11",
+      "policy_version": "daily-shadow-v2",
+      "events_as_of": [
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "fields": {
+            "amount_per_share": "30",
+            "record_date": "2026-11-24",
+            "payment_date": "2026-12-04",
+            "currency": "USD",
+            "status": "announced",
+            "issuer_identity": {
+              "ticker": "COST",
+              "cik": "0000909832",
+              "name": "COSTCO WHOLESALE CORP /NEW"
+            }
+          },
+          "field_status": {
+            "amount_per_share": "PRESENT",
+            "record_date": "PRESENT",
+            "payment_date": "PRESENT",
+            "currency": "DERIVED",
+            "status": "PRESENT",
+            "issuer_identity": "PRESENT",
+            "ex_date": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+          },
+          "field_evidence": {
+            "amount_per_share": {
+              "document_id": "6ee35126a0856898d87deb099c552380e92920a314cba1c573d04ca4e69ad805",
+              "quote": "$30 per share",
+              "span": [
+                2991,
+                3004
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/cost-20261107.htm",
+              "source_published_at": "2026-11-10",
+              "text_sha256": "3afbb6d00613ab0906ce7c22cb43e1b6777f3b178d5c071adb60e1f424361fab",
+              "status": "PRESENT"
+            },
+            "record_date": {
+              "document_id": "6ee35126a0856898d87deb099c552380e92920a314cba1c573d04ca4e69ad805",
+              "quote": "On November 10, 2026, the Board of Directors declared a special cash dividend on the Company's common stock of $30 per share, payable December 4, 2026, to shareholders of record at the close of business on November 24, 2026.",
+              "span": [
+                2880,
+                3104
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/cost-20261107.htm",
+              "source_published_at": "2026-11-10",
+              "text_sha256": "3afbb6d00613ab0906ce7c22cb43e1b6777f3b178d5c071adb60e1f424361fab",
+              "status": "PRESENT"
+            },
+            "payment_date": {
+              "document_id": "6ee35126a0856898d87deb099c552380e92920a314cba1c573d04ca4e69ad805",
+              "quote": "On November 10, 2026, the Board of Directors declared a special cash dividend on the Company's common stock of $30 per share, payable December 4, 2026, to shareholders of record at the close of business on November 24, 2026.",
+              "span": [
+                2880,
+                3104
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/cost-20261107.htm",
+              "source_published_at": "2026-11-10",
+              "text_sha256": "3afbb6d00613ab0906ce7c22cb43e1b6777f3b178d5c071adb60e1f424361fab",
+              "status": "PRESENT"
+            },
+            "currency": {
+              "document_id": "6ee35126a0856898d87deb099c552380e92920a314cba1c573d04ca4e69ad805",
+              "quote": "$30 per share",
+              "span": [
+                2991,
+                3004
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/cost-20261107.htm",
+              "source_published_at": "2026-11-10",
+              "text_sha256": "3afbb6d00613ab0906ce7c22cb43e1b6777f3b178d5c071adb60e1f424361fab",
+              "status": "DERIVED",
+              "derivation": {
+                "rule_id": "us_symbol_currency_v1",
+                "inputs": [
+                  "6ee35126a0856898d87deb099c552380e92920a314cba1c573d04ca4e69ad805"
+                ]
+              }
+            },
+            "status": {
+              "document_id": "353f3b01f918ba3c1bf5a913d3c6b08dafe65bdf7d8373426d3a190f8edd303b",
+              "quote": "orporation (“Costco” or the “Company”) (Nasdaq: COST) today announced that its Board of Directors has declared a special cash div",
+              "span": [
+                238,
+                367
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/costex9918-k111026.htm",
+              "source_published_at": "2026-11-10",
+              "text_sha256": "02311cda44d22cb3af9facd767d83e0aba161a0863bf06c63676d8c94f8a0e52",
+              "status": "PRESENT"
+            },
+            "issuer_identity": {
+              "document_id": "6ee35126a0856898d87deb099c552380e92920a314cba1c573d04ca4e69ad805",
+              "quote": "COST",
+              "span": [
+                20,
+                24
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/cost-20261107.htm",
+              "source_published_at": "2026-11-10",
+              "text_sha256": "3afbb6d00613ab0906ce7c22cb43e1b6777f3b178d5c071adb60e1f424361fab",
+              "status": "PRESENT"
+            }
+          },
+          "ticker": "COST",
+          "followup_status": "OPEN",
+          "missing_required": [
+            "ex_date"
+          ],
+          "known_at": "2026-11-10",
+          "last_announcement_id": "b75e25291572bd8aa7b6362bbcba130067a6ed45975b75fd893a5db2e91d0bbd",
+          "downstream_ready": false,
+          "event_id": "3b835c90-d30f-48c9-bfa7-64e97d8971af",
+          "version": 1
+        },
+        {
+          "action_type": "BUYBACK_OR_TENDER",
+          "fields": {
+            "event_stage": "reauthorized",
+            "authorization_amount": "4000000000",
+            "status": "announced"
+          },
+          "field_status": {
+            "event_stage": "PRESENT",
+            "authorization_amount": "PRESENT",
+            "status": "PRESENT",
+            "buyback_price": "UNRESOLVED",
+            "buyback_ratio": "UNRESOLVED",
+            "event_date": "UNRESOLVED"
+          },
+          "field_evidence": {
+            "event_stage": {
+              "document_id": "353f3b01f918ba3c1bf5a913d3c6b08dafe65bdf7d8373426d3a190f8edd303b",
+              "quote": "reauthorized a common-stock repurchase program",
+              "span": [
+                637,
+                683
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/costex9918-k111026.htm",
+              "source_published_at": "2026-11-10",
+              "text_sha256": "02311cda44d22cb3af9facd767d83e0aba161a0863bf06c63676d8c94f8a0e52",
+              "status": "PRESENT"
+            },
+            "authorization_amount": {
+              "document_id": "353f3b01f918ba3c1bf5a913d3c6b08dafe65bdf7d8373426d3a190f8edd303b",
+              "quote": "up to $4 billion",
+              "span": [
+                687,
+                703
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/costex9918-k111026.htm",
+              "source_published_at": "2026-11-10",
+              "text_sha256": "02311cda44d22cb3af9facd767d83e0aba161a0863bf06c63676d8c94f8a0e52",
+              "status": "PRESENT"
+            },
+            "status": {
+              "document_id": "353f3b01f918ba3c1bf5a913d3c6b08dafe65bdf7d8373426d3a190f8edd303b",
+              "quote": "orporation (“Costco” or the “Company”) (Nasdaq: COST) today announced that its Board of Directors has declared a special cash div",
+              "span": [
+                238,
+                367
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/costex9918-k111026.htm",
+              "source_published_at": "2026-11-10",
+              "text_sha256": "02311cda44d22cb3af9facd767d83e0aba161a0863bf06c63676d8c94f8a0e52",
+              "status": "PRESENT"
+            }
+          },
+          "review_status": "PENDING_REVIEW",
+          "semantic_conflicts": [
+            "model_grounding_incomplete",
+            "rule_model_conflict"
+          ],
+          "ticker": "COST",
+          "followup_status": "OPEN_REVIEW",
+          "missing_required": [
+            "buyback_price",
+            "buyback_ratio",
+            "event_date"
+          ],
+          "known_at": "2026-11-10",
+          "last_announcement_id": "307dce12070008ff386c0651fd64d4303e5f6178dcc89045d7badba9f461efba",
+          "downstream_ready": false,
+          "event_id": "206e0e48-c1a8-490a-83f6-b14b3e4af246",
+          "version": 1
+        }
+      ],
+      "coverage_state": "PARTIAL",
+      "disclosure_result": "NEW_DISCLOSURE_NO_FIELD_CHANGE",
+      "missing_sources": [
+        "issuer_official"
+      ],
+      "pending_candidates": 0,
+      "message": "New disclosure no field change; coverage incomplete.",
+      "documents_checked": 1,
+      "new_announcements": 1,
+      "event_updates": 0,
+      "raw_predictions": [
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "fields": {
+            "amount_per_share": "30",
+            "record_date": "2026-11-24",
+            "payment_date": "2026-12-04",
+            "currency": "USD",
+            "status": "announced",
+            "issuer_identity": {
+              "ticker": "COST",
+              "cik": "0000909832",
+              "name": "COSTCO WHOLESALE CORP /NEW"
+            }
+          },
+          "field_status": {
+            "amount_per_share": "PRESENT",
+            "currency": "DERIVED",
+            "ex_date": "UNRESOLVED",
+            "issuer_identity": "PRESENT",
+            "record_date": "PRESENT",
+            "payment_date": "PRESENT",
+            "status": "PRESENT"
+          },
+          "field_evidence": {
+            "amount_per_share": {
+              "document_id": "ddf4c5a1d05b01d8bc204dcf5602578fc04a8def9bac816ea02248dee009ae7d",
+              "quote": "$30.00 per COST Common Share",
+              "span": [
+                210,
+                238
+              ],
+              "source_url": "https://www.miaxglobal.com/sites/default/files/alert-files/COST_Dividend_60200.pdf",
+              "source_published_at": "2026-11-11",
+              "text_sha256": "7aa114c20d79e0de0686efc752764f33aa8c5f8a9a5174814ef5d0ea751f4ab1",
+              "status": "PRESENT"
+            },
+            "record_date": {
+              "document_id": "ddf4c5a1d05b01d8bc204dcf5602578fc04a8def9bac816ea02248dee009ae7d",
+              "quote": "Special Cash Dividend of $30.00 per COST Common Share. The record date is November 24, 2026; the payable date is December 4, 2026. The ex- distribution date for this distribution will be Nove",
+              "span": [
+                185,
+                376
+              ],
+              "source_url": "https://www.miaxglobal.com/sites/default/files/alert-files/COST_Dividend_60200.pdf",
+              "source_published_at": "2026-11-11",
+              "text_sha256": "7aa114c20d79e0de0686efc752764f33aa8c5f8a9a5174814ef5d0ea751f4ab1",
+              "status": "PRESENT"
+            },
+            "payment_date": {
+              "document_id": "ddf4c5a1d05b01d8bc204dcf5602578fc04a8def9bac816ea02248dee009ae7d",
+              "quote": "payable date is December 4, 2026",
+              "span": [
+                282,
+                314
+              ],
+              "source_url": "https://www.miaxglobal.com/sites/default/files/alert-files/COST_Dividend_60200.pdf",
+              "source_published_at": "2026-11-11",
+              "text_sha256": "7aa114c20d79e0de0686efc752764f33aa8c5f8a9a5174814ef5d0ea751f4ab1",
+              "status": "PRESENT"
+            },
+            "currency": {
+              "document_id": "ddf4c5a1d05b01d8bc204dcf5602578fc04a8def9bac816ea02248dee009ae7d",
+              "quote": "$30.00 per COST Common Share",
+              "span": [
+                210,
+                238
+              ],
+              "source_url": "https://www.miaxglobal.com/sites/default/files/alert-files/COST_Dividend_60200.pdf",
+              "source_published_at": "2026-11-11",
+              "text_sha256": "7aa114c20d79e0de0686efc752764f33aa8c5f8a9a5174814ef5d0ea751f4ab1",
+              "status": "DERIVED",
+              "derivation": {
+                "rule_id": "us_symbol_currency_v1",
+                "inputs": [
+                  "ddf4c5a1d05b01d8bc204dcf5602578fc04a8def9bac816ea02248dee009ae7d"
+                ]
+              }
+            },
+            "status": {
+              "document_id": "ddf4c5a1d05b01d8bc204dcf5602578fc04a8def9bac816ea02248dee009ae7d",
+              "quote": "ST Date: 11/24/2026 Costco Wholesale Corporation (COST) has announced a Special Cash Dividend of $30.00 per COST Common Share. Th",
+              "span": [
+                113,
+                242
+              ],
+              "source_url": "https://www.miaxglobal.com/sites/default/files/alert-files/COST_Dividend_60200.pdf",
+              "source_published_at": "2026-11-11",
+              "text_sha256": "7aa114c20d79e0de0686efc752764f33aa8c5f8a9a5174814ef5d0ea751f4ab1",
+              "status": "PRESENT"
+            },
+            "issuer_identity": {
+              "document_id": "ddf4c5a1d05b01d8bc204dcf5602578fc04a8def9bac816ea02248dee009ae7d",
+              "quote": "COST",
+              "span": [
+                105,
+                109
+              ],
+              "source_url": "https://www.miaxglobal.com/sites/default/files/alert-files/COST_Dividend_60200.pdf",
+              "source_published_at": "2026-11-11",
+              "text_sha256": "7aa114c20d79e0de0686efc752764f33aa8c5f8a9a5174814ef5d0ea751f4ab1",
+              "status": "PRESENT"
+            }
+          },
+          "origin": "original_full_chain_with_v3_gate",
+          "component_key": "2026-11-24|2026-12-04||",
+          "reviewed_absences": {
+            "ex_date": {
+              "document_id": "ddf4c5a1d05b01d8bc204dcf5602578fc04a8def9bac816ea02248dee009ae7d",
+              "method": "full_document_no_ex_date_role_expression",
+              "scope": "this_announcement_only"
+            }
+          },
+          "legacy_case_state": "awaiting_event_signoff",
+          "raw_prediction": {
+            "action_type": "SPECIAL_CASH_DIVIDEND",
+            "fields": {
+              "amount_per_share": "30",
+              "record_date": "2026-11-24",
+              "payment_date": "2026-12-04",
+              "ex_date": "2026-11-24",
+              "currency": "USD",
+              "is_special": true,
+              "status": "announced",
+              "share_class": "COMMON",
+              "issuer_identity": {
+                "ticker": "COST",
+                "cik": "0000909832",
+                "name": "COSTCO WHOLESALE CORP /NEW"
+              }
+            },
+            "field_status": {
+              "amount_per_share": "PRESENT",
+              "currency": "DERIVED",
+              "ex_date": "PRESENT",
+              "issuer_identity": "PRESENT",
+              "record_date": "PRESENT",
+              "payment_date": "PRESENT",
+              "is_special": "PRESENT",
+              "status": "PRESENT",
+              "share_class": "PRESENT"
+            },
+            "field_basis": {
+              "currency": "symbol_derived",
+              "ex_date": "explicit",
+              "record_date": "explicit"
+            },
+            "currency_basis": "symbol_derived",
+            "ex_date_basis": "explicit",
+            "direct_evidence": false,
+            "evidence_authority": "includes_derived",
+            "confidence": {
+              "level": "HIGH",
+              "direct_evidence": false,
+              "evidence_authority": "includes_derived",
+              "derived_fields": [
+                "currency"
+              ]
+            },
+            "quotes": {
+              "amount_per_share": "$30.00 per COST Common Share",
+              "record_date": "Special Cash Dividend of $30.00 per COST Common Share. The record date is November 24, 2026; the payable date is December 4, 2026. The ex- distribution date for this distribution will be Nove",
+              "payment_date": "payable date is December 4, 2026",
+              "ex_date": "ex- distribution date for this distribution will be November 24, 2026",
+              "status": "ST Date: 11/24/2026 Costco Wholesale Corporation (COST) has announced a Special Cash Dividend of $30.00 per COST Common Share. Th"
+            },
+            "sources": [
+              {
+                "url": "https://www.miaxglobal.com/sites/default/files/alert-files/COST_Dividend_60200.pdf",
+                "form": "EXCHANGE",
+                "filed": "2026-11-11",
+                "sha256": "81c52339a89c0a911fa4a5d66614a15ec73108958ed10e69234ff9d0ac7c841d"
+              }
+            ],
+            "origin": "llm+rule",
+            "case_state": "awaiting_event_signoff",
+            "issues": [],
+            "verdict_log": {
+              "amount_per_share": "confirmed",
+              "record_date": "confirmed",
+              "payment_date": "added",
+              "ex_date": "added"
+            },
+            "exchange_notice": {
+              "memo_number": "60200",
+              "memo_date": "2026-11-11",
+              "alert_url": "https://www.miaxglobal.com/alert/2026/11/23/miax-exchange-group-options-markets-corporate-action-alert-costco-wholesale-2",
+              "alert_date": "2026-11-23",
+              "option_symbol": ""
+            },
+            "daily_anchor_extraction": [
+              "record_date"
+            ]
+          },
+          "primary_document_id": "ddf4c5a1d05b01d8bc204dcf5602578fc04a8def9bac816ea02248dee009ae7d"
+        }
+      ],
+      "accepted_predictions": [
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "fields": {
+            "amount_per_share": "30",
+            "record_date": "2026-11-24",
+            "payment_date": "2026-12-04",
+            "currency": "USD",
+            "status": "announced",
+            "issuer_identity": {
+              "ticker": "COST",
+              "cik": "0000909832",
+              "name": "COSTCO WHOLESALE CORP /NEW"
+            }
+          },
+          "field_status": {
+            "amount_per_share": "PRESENT",
+            "record_date": "PRESENT",
+            "payment_date": "PRESENT",
+            "currency": "DERIVED",
+            "status": "PRESENT",
+            "issuer_identity": "PRESENT",
+            "ex_date": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+          },
+          "field_evidence": {
+            "amount_per_share": {
+              "document_id": "ddf4c5a1d05b01d8bc204dcf5602578fc04a8def9bac816ea02248dee009ae7d",
+              "quote": "$30.00 per COST Common Share",
+              "span": [
+                210,
+                238
+              ],
+              "source_url": "https://www.miaxglobal.com/sites/default/files/alert-files/COST_Dividend_60200.pdf",
+              "source_published_at": "2026-11-11",
+              "text_sha256": "7aa114c20d79e0de0686efc752764f33aa8c5f8a9a5174814ef5d0ea751f4ab1",
+              "status": "PRESENT"
+            },
+            "record_date": {
+              "document_id": "ddf4c5a1d05b01d8bc204dcf5602578fc04a8def9bac816ea02248dee009ae7d",
+              "quote": "Special Cash Dividend of $30.00 per COST Common Share. The record date is November 24, 2026; the payable date is December 4, 2026. The ex- distribution date for this distribution will be Nove",
+              "span": [
+                185,
+                376
+              ],
+              "source_url": "https://www.miaxglobal.com/sites/default/files/alert-files/COST_Dividend_60200.pdf",
+              "source_published_at": "2026-11-11",
+              "text_sha256": "7aa114c20d79e0de0686efc752764f33aa8c5f8a9a5174814ef5d0ea751f4ab1",
+              "status": "PRESENT"
+            },
+            "payment_date": {
+              "document_id": "ddf4c5a1d05b01d8bc204dcf5602578fc04a8def9bac816ea02248dee009ae7d",
+              "quote": "payable date is December 4, 2026",
+              "span": [
+                282,
+                314
+              ],
+              "source_url": "https://www.miaxglobal.com/sites/default/files/alert-files/COST_Dividend_60200.pdf",
+              "source_published_at": "2026-11-11",
+              "text_sha256": "7aa114c20d79e0de0686efc752764f33aa8c5f8a9a5174814ef5d0ea751f4ab1",
+              "status": "PRESENT"
+            },
+            "currency": {
+              "document_id": "ddf4c5a1d05b01d8bc204dcf5602578fc04a8def9bac816ea02248dee009ae7d",
+              "quote": "$30.00 per COST Common Share",
+              "span": [
+                210,
+                238
+              ],
+              "source_url": "https://www.miaxglobal.com/sites/default/files/alert-files/COST_Dividend_60200.pdf",
+              "source_published_at": "2026-11-11",
+              "text_sha256": "7aa114c20d79e0de0686efc752764f33aa8c5f8a9a5174814ef5d0ea751f4ab1",
+              "status": "DERIVED",
+              "derivation": {
+                "rule_id": "us_symbol_currency_v1",
+                "inputs": [
+                  "ddf4c5a1d05b01d8bc204dcf5602578fc04a8def9bac816ea02248dee009ae7d"
+                ]
+              }
+            },
+            "status": {
+              "document_id": "ddf4c5a1d05b01d8bc204dcf5602578fc04a8def9bac816ea02248dee009ae7d",
+              "quote": "ST Date: 11/24/2026 Costco Wholesale Corporation (COST) has announced a Special Cash Dividend of $30.00 per COST Common Share. Th",
+              "span": [
+                113,
+                242
+              ],
+              "source_url": "https://www.miaxglobal.com/sites/default/files/alert-files/COST_Dividend_60200.pdf",
+              "source_published_at": "2026-11-11",
+              "text_sha256": "7aa114c20d79e0de0686efc752764f33aa8c5f8a9a5174814ef5d0ea751f4ab1",
+              "status": "PRESENT"
+            },
+            "issuer_identity": {
+              "document_id": "ddf4c5a1d05b01d8bc204dcf5602578fc04a8def9bac816ea02248dee009ae7d",
+              "quote": "COST",
+              "span": [
+                105,
+                109
+              ],
+              "source_url": "https://www.miaxglobal.com/sites/default/files/alert-files/COST_Dividend_60200.pdf",
+              "source_published_at": "2026-11-11",
+              "text_sha256": "7aa114c20d79e0de0686efc752764f33aa8c5f8a9a5174814ef5d0ea751f4ab1",
+              "status": "PRESENT"
+            }
+          },
+          "origin": "original_full_chain_with_v3_gate",
+          "component_key": "2026-11-24|2026-12-04||",
+          "reviewed_absences": {
+            "ex_date": {
+              "document_id": "ddf4c5a1d05b01d8bc204dcf5602578fc04a8def9bac816ea02248dee009ae7d",
+              "method": "full_document_no_ex_date_role_expression",
+              "scope": "this_announcement_only"
+            }
+          },
+          "legacy_case_state": "awaiting_event_signoff",
+          "raw_prediction": {
+            "action_type": "SPECIAL_CASH_DIVIDEND",
+            "fields": {
+              "amount_per_share": "30",
+              "record_date": "2026-11-24",
+              "payment_date": "2026-12-04",
+              "ex_date": "2026-11-24",
+              "currency": "USD",
+              "is_special": true,
+              "status": "announced",
+              "share_class": "COMMON",
+              "issuer_identity": {
+                "ticker": "COST",
+                "cik": "0000909832",
+                "name": "COSTCO WHOLESALE CORP /NEW"
+              }
+            },
+            "field_status": {
+              "amount_per_share": "PRESENT",
+              "currency": "DERIVED",
+              "ex_date": "PRESENT",
+              "issuer_identity": "PRESENT",
+              "record_date": "PRESENT",
+              "payment_date": "PRESENT",
+              "is_special": "PRESENT",
+              "status": "PRESENT",
+              "share_class": "PRESENT"
+            },
+            "field_basis": {
+              "currency": "symbol_derived",
+              "ex_date": "explicit",
+              "record_date": "explicit"
+            },
+            "currency_basis": "symbol_derived",
+            "ex_date_basis": "explicit",
+            "direct_evidence": false,
+            "evidence_authority": "includes_derived",
+            "confidence": {
+              "level": "HIGH",
+              "direct_evidence": false,
+              "evidence_authority": "includes_derived",
+              "derived_fields": [
+                "currency"
+              ]
+            },
+            "quotes": {
+              "amount_per_share": "$30.00 per COST Common Share",
+              "record_date": "Special Cash Dividend of $30.00 per COST Common Share. The record date is November 24, 2026; the payable date is December 4, 2026. The ex- distribution date for this distribution will be Nove",
+              "payment_date": "payable date is December 4, 2026",
+              "ex_date": "ex- distribution date for this distribution will be November 24, 2026",
+              "status": "ST Date: 11/24/2026 Costco Wholesale Corporation (COST) has announced a Special Cash Dividend of $30.00 per COST Common Share. Th"
+            },
+            "sources": [
+              {
+                "url": "https://www.miaxglobal.com/sites/default/files/alert-files/COST_Dividend_60200.pdf",
+                "form": "EXCHANGE",
+                "filed": "2026-11-11",
+                "sha256": "81c52339a89c0a911fa4a5d66614a15ec73108958ed10e69234ff9d0ac7c841d"
+              }
+            ],
+            "origin": "llm+rule",
+            "case_state": "awaiting_event_signoff",
+            "issues": [],
+            "verdict_log": {
+              "amount_per_share": "confirmed",
+              "record_date": "confirmed",
+              "payment_date": "added",
+              "ex_date": "added"
+            },
+            "exchange_notice": {
+              "memo_number": "60200",
+              "memo_date": "2026-11-11",
+              "alert_url": "https://www.miaxglobal.com/alert/2026/11/23/miax-exchange-group-options-markets-corporate-action-alert-costco-wholesale-2",
+              "alert_date": "2026-11-23",
+              "option_symbol": ""
+            },
+            "daily_anchor_extraction": [
+              "record_date"
+            ]
+          },
+          "primary_document_id": "ddf4c5a1d05b01d8bc204dcf5602578fc04a8def9bac816ea02248dee009ae7d",
+          "rejected_fields": []
+        }
+      ],
+      "rejected_documents": [],
+      "source_checks": [
+        {
+          "source_id": "sec",
+          "success": true,
+          "window_complete": true,
+          "pagination_complete": true,
+          "parse_complete": true,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": false,
+          "details": {
+            "scope": "EDGAR blind multi-CA filings and exhibits",
+            "complete": false,
+            "identity_source": "registered_cohort",
+            "cik": "909832",
+            "identity_sha256": "c54b40f379818bb84e21be23edc69ab47ab20cf2b080f3b4159e384b5a19d90b",
+            "status": "examined",
+            "matching_filings": 1,
+            "filings_attempted": 1,
+            "recent_list_oldest": "2017-03-09",
+            "older_index_not_examined": true,
+            "start_precedes_recent": false,
+            "budget_limited": false,
+            "max_documents_per_filing": 12,
+            "filings": [
+              {
+                "filed": "2026-11-10",
+                "form": "8-K",
+                "items": "5.02,8.01,9.01",
+                "accession": "0000909832-26-000134",
+                "primary_document": "cost-20261107.htm",
+                "selected": true
+              }
+            ],
+            "window_start": "2026-11-10",
+            "window_end": "2026-11-11",
+            "window_complete": true,
+            "pagination_complete": true,
+            "coverage_note": "Certified from actual submission/archive/index reads and document caps",
+            "parse_complete": true,
+            "expected_documents": 2,
+            "coverage_scope": "Configured EDGAR CA form set; all qualified documents in selected filings"
+          }
+        },
+        {
+          "source_id": "issuer_official",
+          "success": false,
+          "window_complete": false,
+          "pagination_complete": false,
+          "parse_complete": false,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": true,
+          "details": {
+            "status": "not_examined",
+            "dated_articles": [],
+            "archive_pages": []
+          }
+        }
+      ],
+      "run_mode": "live_original_full_chain",
+      "search_stop_reason": "PENDING_REVIEW",
+      "search_missing_fields": [
+        "ex_date"
+      ],
+      "requests_used": 5,
+      "request_budget": 80,
+      "core_field_rejections": [
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "field": "ex_date",
+          "value": "2026-11-24",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "field": "is_special",
+          "value": true,
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "field": "share_class",
+          "value": "COMMON",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        }
+      ],
+      "core_rejected_documents": [],
+      "planning_contract": "original-profile-contract",
+      "source_retry_attempts": 0,
+      "source_retry_robots_reset": [],
+      "daily_exchange_followup": {
+        "enabled": true,
+        "open_special_cash_events": 1,
+        "cutoff": "2026-11-11",
+        "search_attempts": [
+          {
+            "query": "COST",
+            "candidates": 1,
+            "alert_dates": [
+              "2026-11-23"
+            ]
+          }
+        ],
+        "notice": {
+          "memo_number": "60200",
+          "memo_date": "2026-11-11",
+          "url": "https://www.miaxglobal.com/sites/default/files/alert-files/COST_Dividend_60200.pdf"
+        }
+      },
+      "window_start": "2026-11-10",
+      "model_health": {
+        "status": "HEALTHY",
+        "succeeded": 1,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    }
+  ],
+  "events": [
+    {
+      "action_type": "SPECIAL_CASH_DIVIDEND",
+      "fields": {
+        "amount_per_share": "30",
+        "record_date": "2026-11-24",
+        "payment_date": "2026-12-04",
+        "currency": "USD",
+        "status": "announced",
+        "issuer_identity": {
+          "ticker": "COST",
+          "cik": "0000909832",
+          "name": "COSTCO WHOLESALE CORP /NEW"
+        }
+      },
+      "field_status": {
+        "amount_per_share": "PRESENT",
+        "record_date": "PRESENT",
+        "payment_date": "PRESENT",
+        "currency": "DERIVED",
+        "status": "PRESENT",
+        "issuer_identity": "PRESENT",
+        "ex_date": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+      },
+      "field_evidence": {
+        "amount_per_share": {
+          "document_id": "6ee35126a0856898d87deb099c552380e92920a314cba1c573d04ca4e69ad805",
+          "quote": "$30 per share",
+          "span": [
+            2991,
+            3004
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/cost-20261107.htm",
+          "source_published_at": "2026-11-10",
+          "text_sha256": "3afbb6d00613ab0906ce7c22cb43e1b6777f3b178d5c071adb60e1f424361fab",
+          "status": "PRESENT"
+        },
+        "record_date": {
+          "document_id": "6ee35126a0856898d87deb099c552380e92920a314cba1c573d04ca4e69ad805",
+          "quote": "On November 10, 2026, the Board of Directors declared a special cash dividend on the Company's common stock of $30 per share, payable December 4, 2026, to shareholders of record at the close of business on November 24, 2026.",
+          "span": [
+            2880,
+            3104
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/cost-20261107.htm",
+          "source_published_at": "2026-11-10",
+          "text_sha256": "3afbb6d00613ab0906ce7c22cb43e1b6777f3b178d5c071adb60e1f424361fab",
+          "status": "PRESENT"
+        },
+        "payment_date": {
+          "document_id": "6ee35126a0856898d87deb099c552380e92920a314cba1c573d04ca4e69ad805",
+          "quote": "On November 10, 2026, the Board of Directors declared a special cash dividend on the Company's common stock of $30 per share, payable December 4, 2026, to shareholders of record at the close of business on November 24, 2026.",
+          "span": [
+            2880,
+            3104
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/cost-20261107.htm",
+          "source_published_at": "2026-11-10",
+          "text_sha256": "3afbb6d00613ab0906ce7c22cb43e1b6777f3b178d5c071adb60e1f424361fab",
+          "status": "PRESENT"
+        },
+        "currency": {
+          "document_id": "6ee35126a0856898d87deb099c552380e92920a314cba1c573d04ca4e69ad805",
+          "quote": "$30 per share",
+          "span": [
+            2991,
+            3004
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/cost-20261107.htm",
+          "source_published_at": "2026-11-10",
+          "text_sha256": "3afbb6d00613ab0906ce7c22cb43e1b6777f3b178d5c071adb60e1f424361fab",
+          "status": "DERIVED",
+          "derivation": {
+            "rule_id": "us_symbol_currency_v1",
+            "inputs": [
+              "6ee35126a0856898d87deb099c552380e92920a314cba1c573d04ca4e69ad805"
+            ]
+          }
+        },
+        "status": {
+          "document_id": "353f3b01f918ba3c1bf5a913d3c6b08dafe65bdf7d8373426d3a190f8edd303b",
+          "quote": "orporation (“Costco” or the “Company”) (Nasdaq: COST) today announced that its Board of Directors has declared a special cash div",
+          "span": [
+            238,
+            367
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/costex9918-k111026.htm",
+          "source_published_at": "2026-11-10",
+          "text_sha256": "02311cda44d22cb3af9facd767d83e0aba161a0863bf06c63676d8c94f8a0e52",
+          "status": "PRESENT"
+        },
+        "issuer_identity": {
+          "document_id": "6ee35126a0856898d87deb099c552380e92920a314cba1c573d04ca4e69ad805",
+          "quote": "COST",
+          "span": [
+            20,
+            24
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/cost-20261107.htm",
+          "source_published_at": "2026-11-10",
+          "text_sha256": "3afbb6d00613ab0906ce7c22cb43e1b6777f3b178d5c071adb60e1f424361fab",
+          "status": "PRESENT"
+        }
+      },
+      "ticker": "COST",
+      "followup_status": "OPEN",
+      "missing_required": [
+        "ex_date"
+      ],
+      "known_at": "2026-11-10",
+      "last_announcement_id": "b75e25291572bd8aa7b6362bbcba130067a6ed45975b75fd893a5db2e91d0bbd",
+      "downstream_ready": false,
+      "event_id": "3b835c90-d30f-48c9-bfa7-64e97d8971af",
+      "version": 1
+    },
+    {
+      "action_type": "BUYBACK_OR_TENDER",
+      "fields": {
+        "event_stage": "reauthorized",
+        "authorization_amount": "4000000000",
+        "status": "announced"
+      },
+      "field_status": {
+        "event_stage": "PRESENT",
+        "authorization_amount": "PRESENT",
+        "status": "PRESENT",
+        "buyback_price": "UNRESOLVED",
+        "buyback_ratio": "UNRESOLVED",
+        "event_date": "UNRESOLVED"
+      },
+      "field_evidence": {
+        "event_stage": {
+          "document_id": "353f3b01f918ba3c1bf5a913d3c6b08dafe65bdf7d8373426d3a190f8edd303b",
+          "quote": "reauthorized a common-stock repurchase program",
+          "span": [
+            637,
+            683
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/costex9918-k111026.htm",
+          "source_published_at": "2026-11-10",
+          "text_sha256": "02311cda44d22cb3af9facd767d83e0aba161a0863bf06c63676d8c94f8a0e52",
+          "status": "PRESENT"
+        },
+        "authorization_amount": {
+          "document_id": "353f3b01f918ba3c1bf5a913d3c6b08dafe65bdf7d8373426d3a190f8edd303b",
+          "quote": "up to $4 billion",
+          "span": [
+            687,
+            703
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/costex9918-k111026.htm",
+          "source_published_at": "2026-11-10",
+          "text_sha256": "02311cda44d22cb3af9facd767d83e0aba161a0863bf06c63676d8c94f8a0e52",
+          "status": "PRESENT"
+        },
+        "status": {
+          "document_id": "353f3b01f918ba3c1bf5a913d3c6b08dafe65bdf7d8373426d3a190f8edd303b",
+          "quote": "orporation (“Costco” or the “Company”) (Nasdaq: COST) today announced that its Board of Directors has declared a special cash div",
+          "span": [
+            238,
+            367
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/costex9918-k111026.htm",
+          "source_published_at": "2026-11-10",
+          "text_sha256": "02311cda44d22cb3af9facd767d83e0aba161a0863bf06c63676d8c94f8a0e52",
+          "status": "PRESENT"
+        }
+      },
+      "review_status": "PENDING_REVIEW",
+      "semantic_conflicts": [
+        "model_grounding_incomplete",
+        "rule_model_conflict"
+      ],
+      "ticker": "COST",
+      "followup_status": "OPEN_REVIEW",
+      "missing_required": [
+        "buyback_price",
+        "buyback_ratio",
+        "event_date"
+      ],
+      "known_at": "2026-11-10",
+      "last_announcement_id": "307dce12070008ff386c0651fd64d4303e5f6178dcc89045d7badba9f461efba",
+      "downstream_ready": false,
+      "event_id": "206e0e48-c1a8-490a-83f6-b14b3e4af246",
+      "version": 1
+    }
+  ],
+  "model_enabled": true,
+  "usage": {
+    "calls": 6,
+    "cached_calls": 0,
+    "input_tokens": 4420,
+    "output_tokens": 800
+  },
+  "usage_per_check": [
+    {
+      "cutoff": "2026-11-10",
+      "calls": 5,
+      "cached_calls": 0,
+      "input_tokens": 3851,
+      "output_tokens": 609,
+      "by_operation": {
+        "route_ca_families": {
+          "calls": 1,
+          "cached": 0,
+          "skipped": 0,
+          "input_tokens": 836,
+          "output_tokens": 61
+        },
+        "inspect_special_dividend_context": {
+          "calls": 2,
+          "cached": 0,
+          "skipped": 0,
+          "input_tokens": 1482,
+          "output_tokens": 293
+        },
+        "inspect_buyback_context": {
+          "calls": 2,
+          "cached": 0,
+          "skipped": 0,
+          "input_tokens": 1533,
+          "output_tokens": 255
+        }
+      },
+      "health": {
+        "status": "HEALTHY",
+        "succeeded": 5,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    },
+    {
+      "cutoff": "2026-11-11",
+      "calls": 1,
+      "cached_calls": 0,
+      "input_tokens": 569,
+      "output_tokens": 191,
+      "by_operation": {
+        "inspect_special_dividend_context": {
+          "calls": 1,
+          "cached": 0,
+          "skipped": 0,
+          "input_tokens": 569,
+          "output_tokens": 191
+        }
+      },
+      "health": {
+        "status": "HEALTHY",
+        "succeeded": 1,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    }
+  ]
+}

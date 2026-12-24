@@ -1,0 +1,104 @@
+{
+  "sweep_id": "0ab84290-4834-48c0-acd6-29724c8dc990:BGSF:2025-09-13",
+  "ticker": "BGSF",
+  "cutoff": "2025-09-13",
+  "policy_version": "daily-original-chain-v1",
+  "events_as_of": [],
+  "coverage_state": "PARTIAL",
+  "disclosure_result": "CHECK_PARTIAL_NO_NEW_DISCLOSURE_IN_CHECKED_SOURCES",
+  "missing_sources": [
+    "sec",
+    "issuer_official"
+  ],
+  "pending_candidates": 0,
+  "message": "Checks partially completed; no new disclosure found in checked sources. Remaining sources require retry.",
+  "documents_checked": 0,
+  "new_announcements": 0,
+  "event_updates": 0,
+  "raw_predictions": [],
+  "accepted_predictions": [],
+  "rejected_documents": [],
+  "source_checks": [
+    {
+      "source_id": "sec",
+      "success": true,
+      "window_complete": false,
+      "pagination_complete": true,
+      "parse_complete": true,
+      "budget_exhausted": false,
+      "scope_basis": "original_full_chain_bounded_capture",
+      "missing_origin": false,
+      "details": {
+        "scope": "EDGAR blind multi-CA filings and exhibits",
+        "complete": false,
+        "identity_source": "registered_cohort",
+        "cik": "1474903",
+        "identity_sha256": "d6a16cf3a02811fff1cee5b6d7ebb4598251eb7961db8886216639d1ad8141fe",
+        "status": "examined",
+        "matching_filings": 2,
+        "filings_attempted": 2,
+        "recent_list_oldest": "2009-10-21",
+        "older_index_not_examined": false,
+        "start_precedes_recent": false,
+        "budget_limited": false,
+        "max_documents_per_filing": 12,
+        "filings": [
+          {
+            "filed": "2025-09-12",
+            "form": "8-K",
+            "items": "1.02,2.01,7.01,9.01",
+            "accession": "0001474903-25-000125",
+            "primary_document": "bgsf-20250908.htm",
+            "selected": true
+          },
+          {
+            "filed": "2025-09-11",
+            "form": "8-K",
+            "items": "8.01,9.01",
+            "accession": "0001474903-25-000122",
+            "primary_document": "bgsf-20250911.htm",
+            "selected": true
+          }
+        ],
+        "window_start": "2025-09-11",
+        "window_end": "2025-09-13",
+        "window_complete": false,
+        "pagination_complete": true,
+        "coverage_note": "Certified from actual submission/archive/index reads and document caps",
+        "parse_complete": false,
+        "expected_documents": 0,
+        "coverage_scope": "Configured EDGAR CA form set; all qualified documents in selected filings"
+      }
+    },
+    {
+      "source_id": "issuer_official",
+      "success": false,
+      "window_complete": false,
+      "pagination_complete": false,
+      "parse_complete": false,
+      "budget_exhausted": false,
+      "scope_basis": "original_full_chain_bounded_capture",
+      "missing_origin": true,
+      "details": {
+        "status": "not_examined",
+        "dated_articles": [],
+        "archive_pages": []
+      }
+    }
+  ],
+  "run_mode": "live_original_full_chain",
+  "search_stop_reason": "SOURCE_BLOCKED",
+  "search_missing_fields": [],
+  "requests_used": 6,
+  "request_budget": 80,
+  "core_field_rejections": [],
+  "core_rejected_documents": [],
+  "planning_contract": "original-profile-contract",
+  "window_start": "2025-09-11",
+  "model_health": {
+    "status": "NOT_REQUESTED",
+    "succeeded": 0,
+    "failed": 0,
+    "error_kinds": {}
+  }
+}

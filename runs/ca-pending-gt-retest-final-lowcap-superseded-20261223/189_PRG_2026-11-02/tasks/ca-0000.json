@@ -1,0 +1,293 @@
+{
+  "cases": [
+    {
+      "action_type": "BUYBACK_OR_TENDER",
+      "case_id": "18142fb007db909736a30c06b537eabf1f7c52812bc6dc8196d5533a1e650eb3",
+      "documents": [
+        {
+          "action_type": "BUYBACK_OR_TENDER",
+          "context_assessment": {
+            "action_type": "BUYBACK_OR_TENDER",
+            "cached": false,
+            "called": true,
+            "document_sha256": "f3c8b7e5de61715e91f2649682e12815c7b3a68ecf2132526299469ecc9f2bb5",
+            "field_rejections": {
+              "event_date": [
+                "date_mismatch_with_phrase"
+              ]
+            },
+            "input_tokens": 703,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "buyback_price",
+              "buyback_ratio"
+            ],
+            "output_tokens": 159,
+            "prompt_sha256": "ede3cbbfeaa79a602fa2669909b2cdc79af35c2275f3a8f6c7a506375addfbfa",
+            "proposed_terms": {
+              "authorization_amount": {
+                "alignment": "model_field_quote",
+                "quote": "$100 million",
+                "span": [
+                  2305,
+                  2317
+                ],
+                "value": "100000000"
+              },
+              "event_stage": {
+                "alignment": "model_field_quote",
+                "quote": "accelerated share repurchase program",
+                "span": [
+                  2171,
+                  2207
+                ],
+                "value": "accelerated share repurchase program"
+              }
+            },
+            "quote": "On October 29, 2026, PROG Holdings, Inc. (the “Company”) entered into an accelerated share repurchase program (the “ASR Program”) with Bank of America, N.A. (“Bank of America”) to repurchase an aggregate of $100 million (the “Repurchase Price”) of the Company’s outstanding common stock",
+            "rejected_terms": [
+              "event_date:date_mismatch_with_phrase"
+            ],
+            "span": [
+              2098,
+              2384
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "1ef7b683684a4843af19bfc9202baf25"
+          },
+          "document_review": {
+            "receipt_id": "1ef7b683684a4843af19bfc9202baf25",
+            "route": "BUYBACK_OR_TENDER",
+            "status": "completed"
+          },
+          "issues": [
+            "model_grounding_incomplete",
+            "rule_model_conflict",
+            "terms_incomplete"
+          ],
+          "missing_terms": [
+            "event_date"
+          ],
+          "model_events": [
+            {
+              "component": "buyback",
+              "fields": {
+                "authorization_amount": {
+                  "value": "100000000"
+                },
+                "event_stage": {
+                  "value": "accelerated share repurchase program"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "publication_date": "2026-11-02",
+          "rule_events": [
+            {
+              "component": "buyback",
+              "fields": {
+                "authorization_amount": {
+                  "value": "100000000"
+                },
+                "buyback_method": {
+                  "value": "asr"
+                },
+                "currency": {
+                  "value": "USD"
+                },
+                "currency_basis": {
+                  "value": "symbol_derived"
+                },
+                "event_stage": {
+                  "value": "program"
+                },
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "f3c8b7e5de61715e91f2649682e12815c7b3a68ecf2132526299469ecc9f2bb5",
+          "url": "https://www.sec.gov/Archives/edgar/data/1808834/000180883426000126/prg-20261029.htm"
+        }
+      ],
+      "issues": [
+        {
+          "reason": "model_grounding_incomplete",
+          "sha256": "f3c8b7e5de61715e91f2649682e12815c7b3a68ecf2132526299469ecc9f2bb5",
+          "url": "https://www.sec.gov/Archives/edgar/data/1808834/000180883426000126/prg-20261029.htm"
+        },
+        {
+          "reason": "rule_model_conflict",
+          "sha256": "f3c8b7e5de61715e91f2649682e12815c7b3a68ecf2132526299469ecc9f2bb5",
+          "url": "https://www.sec.gov/Archives/edgar/data/1808834/000180883426000126/prg-20261029.htm"
+        },
+        {
+          "reason": "terms_incomplete",
+          "sha256": "f3c8b7e5de61715e91f2649682e12815c7b3a68ecf2132526299469ecc9f2bb5",
+          "url": "https://www.sec.gov/Archives/edgar/data/1808834/000180883426000126/prg-20261029.htm"
+        }
+      ],
+      "latest_known_candidate_publication": "2026-11-02",
+      "official_verdict": null,
+      "research_audit_head": "4e91c2d31f3e0c6a7dac52abf7fc8d82eb135cadd3131660f52eaaa1b38bb1f7",
+      "research_followup": {
+        "action": "find_corroborating_official_terms",
+        "document": "f3c8b7e5de61715e91f2649682e12815c7b3a68ecf2132526299469ecc9f2bb5",
+        "event_key": "09aafc71f25a6cfab04a72f5d0941bd6690850fcb292e15e4211c0cc650d982d",
+        "fields": {
+          "authorization_amount": "100000000",
+          "buyback_method": "asr",
+          "currency": "USD",
+          "currency_basis": "symbol_derived",
+          "event_stage": "program",
+          "status": "announced"
+        },
+        "missing": [
+          "buyback_price",
+          "buyback_ratio",
+          "event_date"
+        ],
+        "published": "2026-11-02"
+      },
+      "scope_complete": false,
+      "search_continuation": {
+        "blocked_hosts": [],
+        "frontier": [],
+        "state": "waiting_sources"
+      },
+      "search_stop": "no_new_permitted_leads",
+      "state": "human_review_required",
+      "ticker": "PRG",
+      "window": [
+        "2026-11-02",
+        "2026-11-02"
+      ]
+    }
+  ],
+  "cohort": "source_backed",
+  "company_name": "PROG Holdings, Inc.",
+  "completed_at": "2026-12-23T08:19:27Z",
+  "discovery": "SEC_FILINGS",
+  "documents": [
+    {
+      "filed": "2026-11-02",
+      "form": "8-K",
+      "sha256": "f3c8b7e5de61715e91f2649682e12815c7b3a68ecf2132526299469ecc9f2bb5",
+      "url": "https://www.sec.gov/Archives/edgar/data/1808834/000180883426000126/prg-20261029.htm"
+    }
+  ],
+  "duration_s": 8.52,
+  "family_runs": [
+    {
+      "action_type": "BUYBACK_OR_TENDER",
+      "case_state": "human_review_required",
+      "fields_found": [
+        "authorization_amount",
+        "buyback_method",
+        "currency",
+        "event_date",
+        "event_stage",
+        "status"
+      ],
+      "final_candidates": 1,
+      "issues": [
+        "model_grounding_incomplete",
+        "rule_model_conflict",
+        "terms_incomplete"
+      ],
+      "research_actions": 0,
+      "research_error": "",
+      "research_status": "ran",
+      "research_stop": "no_new_permitted_leads",
+      "seeded_candidates": 1
+    }
+  ],
+  "input": {
+    "announcement_date": "2026-11-02",
+    "task_id": "ca-0000",
+    "ticker": "PRG"
+  },
+  "predictions": [
+    {
+      "action_type": "BUYBACK_OR_TENDER",
+      "case_state": "human_review_required",
+      "confidence": {
+        "derived_fields": [],
+        "direct_evidence": true,
+        "evidence_authority": "direct_only",
+        "level": "MEDIUM"
+      },
+      "currency_basis": "symbol_derived",
+      "direct_evidence": true,
+      "evidence_authority": "direct_only",
+      "ex_date_basis": null,
+      "field_basis": {
+        "currency": "symbol_derived"
+      },
+      "field_status": {
+        "authorization_amount": "PRESENT",
+        "buyback_method": "PRESENT",
+        "buyback_price": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+        "buyback_ratio": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+        "currency": "DERIVED",
+        "event_date": "PRESENT",
+        "event_stage": "PRESENT",
+        "status": "PRESENT"
+      },
+      "fields": {
+        "authorization_amount": "100000000",
+        "buyback_method": "asr",
+        "buyback_price": null,
+        "buyback_ratio": null,
+        "currency": "USD",
+        "event_date": "2026-11-02",
+        "event_stage": "accelerated share repurchase program",
+        "status": "announced"
+      },
+      "issues": [
+        "model_grounding_incomplete",
+        "rule_model_conflict",
+        "terms_incomplete"
+      ],
+      "origin": "llm+rule",
+      "quotes": {
+        "authorization_amount": "$100 million",
+        "event_stage": "accelerated share repurchase program"
+      },
+      "sources": [
+        {
+          "filed": "2026-11-02",
+          "form": "REGULATOR",
+          "sha256": "f3c8b7e5de61715e91f2649682e12815c7b3a68ecf2132526299469ecc9f2bb5",
+          "url": "https://www.sec.gov/Archives/edgar/data/1808834/000180883426000126/prg-20261029.htm"
+        }
+      ],
+      "verdict_log": {
+        "authorization_amount": "confirmed",
+        "event_stage": "corrected"
+      }
+    }
+  ],
+  "routing": {
+    "families": [
+      "BUYBACK_OR_TENDER"
+    ],
+    "reasons": [
+      "routed:BUYBACK_OR_TENDER"
+    ],
+    "router_mode": "deterministic",
+    "router_receipt": {},
+    "scores": {
+      "BUYBACK_OR_TENDER": 5.5
+    }
+  },
+  "task_id": "ca-0000",
+  "window": [
+    "2026-11-02",
+    "2026-11-02"
+  ]
+}

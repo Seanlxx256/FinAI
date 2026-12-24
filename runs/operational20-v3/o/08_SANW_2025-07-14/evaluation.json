@@ -1,0 +1,184 @@
+{
+  "by_action_type": {
+    "DELISTING": {
+      "completeness": {
+        "A": 0,
+        "B": 0,
+        "C": 1,
+        "D": 0,
+        "accuracy": 0.0,
+        "complete_with_status_issues": 0,
+        "evaluated": 1,
+        "event_found_fields_incomplete": 1,
+        "event_missing": 0,
+        "metric_version": "required-completeness-v1",
+        "passed": 0,
+        "value_and_status_passed": 0
+      },
+      "derived_field_count": 0,
+      "direct_evidence_events": 1,
+      "event_found": 1,
+      "event_recall": 1.0,
+      "events": 1,
+      "fabricated_fields": 0,
+      "status_accuracy": 0.75,
+      "status_hits": 3,
+      "status_total": 4,
+      "strict_explicit_value_accuracy": 0.6666666666666666,
+      "strict_explicit_value_hits": 2,
+      "value_accuracy": 0.6666666666666666,
+      "value_hits": 2,
+      "value_total": 3
+    }
+  },
+  "dual_metrics": {
+    "contract": {
+      "description": "Allows US T+1 ex_date derivation and amount-adjacent symbol currency derivation",
+      "value_accuracy": 0.6666666666666666,
+      "value_hits": 2,
+      "value_total": 3
+    },
+    "strict_explicit": {
+      "derived_field_count": 0,
+      "description": "Counts only explicit/direct evidence (excludes symbol_derived, context_derived, t_plus_1_derived)",
+      "direct_evidence_events": 1,
+      "value_accuracy": 0.6666666666666666,
+      "value_hits": 2,
+      "value_total": 3
+    }
+  },
+  "model_config": {
+    "configuration": "ready",
+    "endpoint_host": "dashscope.aliyuncs.com",
+    "model_id": "deepseek-v4.1-flash",
+    "network_requests": 0,
+    "request_profile": "chat",
+    "tls_ca_count": 37,
+    "tls_trust_store": "python_default",
+    "transport": "windows_curl"
+  },
+  "overall": {
+    "completeness": {
+      "A": 0,
+      "B": 0,
+      "C": 1,
+      "D": 0,
+      "accuracy": 0.0,
+      "complete_with_status_issues": 0,
+      "evaluated": 1,
+      "event_found_fields_incomplete": 1,
+      "event_missing": 0,
+      "metric_version": "required-completeness-v1",
+      "passed": 0,
+      "value_and_status_passed": 0
+    },
+    "derived_field_count": 0,
+    "direct_evidence_events": 1,
+    "event_found": 1,
+    "event_recall": 1.0,
+    "events": 1,
+    "fabricated_fields": 0,
+    "status_accuracy": 0.75,
+    "status_hits": 3,
+    "status_total": 4,
+    "strict_explicit_value_accuracy": 0.6666666666666666,
+    "strict_explicit_value_hits": 2,
+    "value_accuracy": 0.6666666666666666,
+    "value_hits": 2,
+    "value_total": 3
+  },
+  "rows": [
+    {
+      "action_type": "DELISTING",
+      "completeness_group": "C",
+      "derived_field_count": 0,
+      "direct_evidence": true,
+      "engine_action_type": "DELISTING_STATUS",
+      "engine_scorable": true,
+      "event_found": true,
+      "fabricated_fields": 0,
+      "fields": {
+        "affected_exchange": {
+          "gt_status": "PRESENT",
+          "gt_value": "Nasdaq Capital Market",
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": "Nasdaq",
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        },
+        "delisting_effective_date": {
+          "gt_status": "PRESENT",
+          "gt_value": "2025-08-04",
+          "predicted_basis": null,
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_value": null,
+          "status_ok": false,
+          "strict_explicit_ok": false,
+          "value_ok": false
+        },
+        "issuer_identity": {
+          "gt_status": "PRESENT",
+          "gt_value": {
+            "cik": "0001477246",
+            "ticker": "SANW"
+          },
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": {
+            "cik": "0001477246",
+            "name": "S&W Seed Co",
+            "ticker": "SANW"
+          },
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        },
+        "last_trading_date": {
+          "gt_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "gt_value": null,
+          "predicted_basis": null,
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_value": null,
+          "status_ok": true,
+          "strict_explicit_ok": null,
+          "value_ok": null
+        }
+      },
+      "prediction_count": 1,
+      "reference_id": "CA-delisting-09",
+      "same_day_subset": false,
+      "schema_issues": [],
+      "status_accuracy": 0.75,
+      "status_hits": 3,
+      "status_total": 4,
+      "strict_explicit_value_accuracy": 0.6666666666666666,
+      "strict_explicit_value_hits": 2,
+      "value_accuracy": 0.6666666666666666,
+      "value_hits": 2,
+      "value_total": 3
+    }
+  ],
+  "schema_validation": {
+    "issue_rows": 0,
+    "issues": [],
+    "same_day_subset_rows": 0,
+    "valid": true
+  },
+  "usage": {
+    "by_operation": {
+      "inspect_delisting_context": {
+        "cached": 0,
+        "calls": 2,
+        "input_tokens": 1079,
+        "output_tokens": 231,
+        "skipped": 0
+      }
+    },
+    "cached_calls": 0,
+    "calls": 2,
+    "input_tokens": 1079,
+    "output_tokens": 231
+  }
+}

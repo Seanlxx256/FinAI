@@ -1,0 +1,222 @@
+{
+  "by_action_type": {
+    "DEMERGER_OR_SPIN_OFF": {
+      "completeness": {
+        "A": 0,
+        "B": 0,
+        "C": 1,
+        "D": 0,
+        "accuracy": 0.0,
+        "complete_with_status_issues": 0,
+        "evaluated": 1,
+        "event_found_fields_incomplete": 1,
+        "event_missing": 0,
+        "metric_version": "required-completeness-v1",
+        "passed": 0,
+        "value_and_status_passed": 0
+      },
+      "derived_field_count": 0,
+      "direct_evidence_events": 1,
+      "event_found": 1,
+      "event_recall": 1.0,
+      "events": 1,
+      "fabricated_fields": 0,
+      "status_accuracy": 1.0,
+      "status_hits": 6,
+      "status_total": 6,
+      "strict_explicit_value_accuracy": 0.75,
+      "strict_explicit_value_hits": 3,
+      "value_accuracy": 0.75,
+      "value_hits": 3,
+      "value_total": 4
+    }
+  },
+  "dual_metrics": {
+    "contract": {
+      "description": "Allows US T+1 ex_date derivation and amount-adjacent symbol currency derivation",
+      "value_accuracy": 0.75,
+      "value_hits": 3,
+      "value_total": 4
+    },
+    "strict_explicit": {
+      "derived_field_count": 0,
+      "description": "Counts only explicit/direct evidence (excludes symbol_derived, context_derived, t_plus_1_derived)",
+      "direct_evidence_events": 1,
+      "value_accuracy": 0.75,
+      "value_hits": 3,
+      "value_total": 4
+    }
+  },
+  "model_config": {
+    "configuration": "ready",
+    "endpoint_host": "dashscope.aliyuncs.com",
+    "model_id": "deepseek-v4.1-flash",
+    "network_requests": 0,
+    "request_profile": "chat",
+    "tls_ca_count": 38,
+    "tls_trust_store": "python_default",
+    "transport": "windows_curl"
+  },
+  "overall": {
+    "completeness": {
+      "A": 0,
+      "B": 0,
+      "C": 1,
+      "D": 0,
+      "accuracy": 0.0,
+      "complete_with_status_issues": 0,
+      "evaluated": 1,
+      "event_found_fields_incomplete": 1,
+      "event_missing": 0,
+      "metric_version": "required-completeness-v1",
+      "passed": 0,
+      "value_and_status_passed": 0
+    },
+    "derived_field_count": 0,
+    "direct_evidence_events": 1,
+    "event_found": 1,
+    "event_recall": 1.0,
+    "events": 1,
+    "fabricated_fields": 0,
+    "status_accuracy": 1.0,
+    "status_hits": 6,
+    "status_total": 6,
+    "strict_explicit_value_accuracy": 0.75,
+    "strict_explicit_value_hits": 3,
+    "value_accuracy": 0.75,
+    "value_hits": 3,
+    "value_total": 4
+  },
+  "rows": [
+    {
+      "action_type": "DEMERGER_OR_SPIN_OFF",
+      "completeness_group": "C",
+      "derived_field_count": 0,
+      "direct_evidence": true,
+      "engine_action_type": "SPIN_OFF",
+      "engine_scorable": true,
+      "event_found": true,
+      "fabricated_fields": 0,
+      "fields": {
+        "child_ccy": {
+          "gt_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "gt_value": null,
+          "predicted_basis": null,
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_value": null,
+          "status_ok": true,
+          "strict_explicit_ok": null,
+          "value_ok": null
+        },
+        "child_issuance": {
+          "gt_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "gt_value": null,
+          "predicted_basis": null,
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_value": null,
+          "status_ok": true,
+          "strict_explicit_ok": null,
+          "value_ok": null
+        },
+        "child_ticker": {
+          "gt_status": "PRESENT",
+          "gt_value": "HONA",
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": "HONA",
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        },
+        "ex_date": {
+          "gt_status": "PRESENT",
+          "gt_value": "2026-06-15",
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": "2026-06-15",
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        },
+        "parent_identity": {
+          "gt_status": "PRESENT",
+          "gt_value": {
+            "cik": "0000773840",
+            "name": "Honeywell International Inc.",
+            "ticker": "HON"
+          },
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": {
+            "cik": "0000773840",
+            "name": "HONEYWELL INTERNATIONAL INC",
+            "ticker": "HON"
+          },
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        },
+        "stock_rate": {
+          "gt_status": "PRESENT",
+          "gt_value": {
+            "new": 1,
+            "old": 2
+          },
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": "1:2",
+          "status_ok": true,
+          "strict_explicit_ok": false,
+          "value_ok": false
+        }
+      },
+      "prediction_count": 2,
+      "reference_id": "CA-demerger_or_spin_off-09-review02-20260605",
+      "same_day_subset": false,
+      "schema_issues": [],
+      "status_accuracy": 1.0,
+      "status_hits": 6,
+      "status_total": 6,
+      "strict_explicit_value_accuracy": 0.75,
+      "strict_explicit_value_hits": 3,
+      "value_accuracy": 0.75,
+      "value_hits": 3,
+      "value_total": 4
+    }
+  ],
+  "schema_validation": {
+    "issue_rows": 0,
+    "issues": [],
+    "same_day_subset_rows": 0,
+    "valid": true
+  },
+  "usage": {
+    "by_operation": {
+      "inspect_spin_off_context": {
+        "cached": 0,
+        "calls": 2,
+        "input_tokens": 1234,
+        "output_tokens": 367,
+        "skipped": 0
+      },
+      "inspect_split_context": {
+        "cached": 0,
+        "calls": 2,
+        "input_tokens": 1221,
+        "output_tokens": 328,
+        "skipped": 0
+      },
+      "route_ca_families": {
+        "cached": 0,
+        "calls": 1,
+        "input_tokens": 784,
+        "output_tokens": 55,
+        "skipped": 0
+      }
+    },
+    "cached_calls": 0,
+    "calls": 5,
+    "input_tokens": 3239,
+    "output_tokens": 750
+  }
+}

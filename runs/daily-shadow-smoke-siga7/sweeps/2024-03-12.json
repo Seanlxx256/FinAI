@@ -1,0 +1,111 @@
+{
+  "sweep_id": "48cf26a0-42d3-4a6e-9a14-c3dda6c9975c:SIGA:2024-03-12",
+  "ticker": "SIGA",
+  "cutoff": "2024-03-12",
+  "policy_version": "daily-shadow-v2",
+  "events_as_of": [],
+  "coverage_state": "PARTIAL",
+  "disclosure_result": "CHECK_PARTIAL_NO_NEW_DISCLOSURE_IN_CHECKED_SOURCES",
+  "missing_sources": [
+    "sec",
+    "issuer_official"
+  ],
+  "pending_candidates": 0,
+  "message": "Checks partially completed; no new disclosure found in checked sources. Remaining sources require retry.",
+  "documents_checked": 0,
+  "new_announcements": 0,
+  "event_updates": 0,
+  "raw_predictions": [],
+  "accepted_predictions": [],
+  "rejected_documents": [],
+  "source_checks": [
+    {
+      "source_id": "sec",
+      "success": true,
+      "window_complete": false,
+      "pagination_complete": true,
+      "parse_complete": true,
+      "budget_exhausted": false,
+      "scope_basis": "original_full_chain_bounded_capture",
+      "missing_origin": false,
+      "details": {
+        "scope": "EDGAR blind multi-CA filings and exhibits",
+        "complete": false,
+        "identity_source": "registered_cohort",
+        "cik": "1010086",
+        "identity_sha256": "71485a572b44a746046409fc1248af9f6340f60fe54b8f2b770b50e68e90945d",
+        "status": "examined",
+        "matching_filings": 2,
+        "filings_attempted": 2,
+        "recent_list_oldest": "2003-07-25",
+        "older_index_not_examined": true,
+        "start_precedes_recent": false,
+        "budget_limited": false,
+        "max_documents_per_filing": 12,
+        "filings": [
+          {
+            "filed": "2024-03-12",
+            "form": "8-K",
+            "items": "2.02,9.01",
+            "accession": "0001140361-24-012801",
+            "primary_document": "ef20023953_8k.htm",
+            "selected": true
+          },
+          {
+            "filed": "2024-03-12",
+            "form": "10-K",
+            "items": "",
+            "accession": "0001437749-24-007487",
+            "primary_document": "siga20231231_10k.htm",
+            "selected": true
+          }
+        ],
+        "window_start": "2024-03-12",
+        "window_end": "2024-03-12",
+        "window_complete": false,
+        "pagination_complete": true,
+        "coverage_note": "Certified from actual submission/archive/index reads and document caps",
+        "parse_complete": false,
+        "expected_documents": 0,
+        "coverage_scope": "Configured EDGAR CA form set; all qualified documents in selected filings"
+      }
+    },
+    {
+      "source_id": "issuer_official",
+      "success": false,
+      "window_complete": false,
+      "pagination_complete": false,
+      "parse_complete": false,
+      "budget_exhausted": false,
+      "scope_basis": "original_full_chain_bounded_capture",
+      "missing_origin": true,
+      "details": {
+        "status": "not_examined",
+        "dated_articles": [],
+        "archive_pages": []
+      }
+    }
+  ],
+  "run_mode": "live_original_full_chain",
+  "search_stop_reason": "SOURCE_BLOCKED",
+  "search_missing_fields": [],
+  "requests_used": 6,
+  "request_budget": 80,
+  "core_field_rejections": [],
+  "core_rejected_documents": [],
+  "planning_contract": "original-profile-contract",
+  "source_retry_attempts": 0,
+  "source_retry_robots_reset": [],
+  "daily_exchange_followup": {
+    "enabled": true,
+    "open_special_cash_events": 0,
+    "cutoff": "2024-03-12"
+  },
+  "window_start": "2024-03-12",
+  "model_health": {
+    "status": "NOT_REQUESTED",
+    "succeeded": 0,
+    "failed": 0,
+    "error_kinds": {}
+  }
+}

@@ -1,0 +1,419 @@
+{
+  "cases": [
+    {
+      "action_type": "REGULAR_CASH_DIVIDEND",
+      "case_id": "ce5f26db0fdeb55b622848e25d58c170561326440c00930c61672fa57e9b189e",
+      "documents": [
+        {
+          "action_type": "REGULAR_CASH_DIVIDEND",
+          "context_assessment": {
+            "cached": false,
+            "called": true,
+            "document_sha256": "3ffceeac922705f4db3100297c423c796efdf66414c95fd9be3c0ac851976752",
+            "field_rejections": {
+              "pay_date": [
+                "date_roles.pay_date: quote does not support this date role"
+              ],
+              "record_date": [
+                "date_roles.record_date: quote does not support this date role"
+              ]
+            },
+            "input_tokens": 2100,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "output_tokens": 151,
+            "prompt_sha256": "e832eaa2fbfecad8874f4d529653495092e6d81a624225a7a79fba5195771f89",
+            "proposed_terms": {
+              "amount": {
+                "alignment": "model_field_quote",
+                "quote": "$0.60 per share",
+                "span": [
+                  4594,
+                  4609
+                ],
+                "value": "0.60"
+              }
+            },
+            "quote": "On July 18, 2024, the Board of Directors authorized a quarterly cash dividend of $0.60 per share of common stock and a stock dividend of 0.0056 shares of common stock per share of common stock, payable on August 26, 2024, to shareholders of record at the close of business on August 9, 2024.",
+            "rejected_terms": [
+              "pay_date",
+              "record_date"
+            ],
+            "span": [
+              4513,
+              4804
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "45b61f7b975248b5b0958f2fff2fbcfd"
+          },
+          "document_review": {
+            "receipt_id": "45b61f7b975248b5b0958f2fff2fbcfd",
+            "route": "REGULAR_CASH_DIVIDEND",
+            "status": "completed"
+          },
+          "issues": [
+            "model_grounding_incomplete",
+            "terms_incomplete"
+          ],
+          "missing_terms": [
+            "currency",
+            "ex_date"
+          ],
+          "model_events": [
+            {
+              "component": "dividend",
+              "fields": {
+                "amount": {
+                  "value": "0.60"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "publication_date": "2024-07-19",
+          "rule_events": [
+            {
+              "component": "dividend",
+              "fields": {
+                "announcement_date": {
+                  "value": "2024-07-19"
+                },
+                "distribution_amount": {
+                  "value": "0.60"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "3ffceeac922705f4db3100297c423c796efdf66414c95fd9be3c0ac851976752",
+          "url": "https://www.sec.gov/Archives/edgar/data/1001838/000155837024009916/scco-20240719xex99d1.htm"
+        }
+      ],
+      "issues": [
+        {
+          "reason": "model_grounding_incomplete",
+          "sha256": "3ffceeac922705f4db3100297c423c796efdf66414c95fd9be3c0ac851976752",
+          "url": "https://www.sec.gov/Archives/edgar/data/1001838/000155837024009916/scco-20240719xex99d1.htm"
+        },
+        {
+          "reason": "terms_incomplete",
+          "sha256": "3ffceeac922705f4db3100297c423c796efdf66414c95fd9be3c0ac851976752",
+          "url": "https://www.sec.gov/Archives/edgar/data/1001838/000155837024009916/scco-20240719xex99d1.htm"
+        }
+      ],
+      "latest_known_candidate_publication": "2024-07-19",
+      "official_verdict": null,
+      "open_review_ids": [
+        "6f339f7b8df5f14163f29a93d2db8cb1c37c91e018ffd8e6c0c791f2bc19b3b8",
+        "d743f9e0bc822cf2a834ef701620763eae6f3795b3434ee178ae0cd49fa51985"
+      ],
+      "research_audit_head": "acd3fbe9ed19c66696239bbb13094c9dd54bbadfdd3c1e19265a6cb6ef3f2215",
+      "research_followup": {
+        "action": "find_corroborating_official_terms",
+        "component": "unknown",
+        "component_unresolved": true,
+        "document": "3ffceeac922705f4db3100297c423c796efdf66414c95fd9be3c0ac851976752",
+        "event_key": "29228062a882a2c68aef79fbc1a9059e5caec07a5359704fff3c3c336c50a420",
+        "fields": {
+          "amount": "0.60",
+          "pay_date": "2024-08-26",
+          "record_date": "2024-08-09"
+        },
+        "missing": [
+          "currency"
+        ],
+        "published": "2024-07-19"
+      },
+      "revision": "9c5a42d02d5742677743d20be44274b34c16dac601984a91bc3f148b500ea6b5",
+      "scope_complete": false,
+      "search_continuation": {
+        "blocked_hosts": [],
+        "frontier": [],
+        "state": "waiting_sources"
+      },
+      "search_stop": "origin_confirmation_unresolved",
+      "state": "human_review_required",
+      "ticker": "SCCO",
+      "window": [
+        "2024-07-19",
+        "2024-07-19"
+      ]
+    },
+    {
+      "action_type": "STOCK_OR_BONUS_DIVIDEND",
+      "case_id": "5ff0ff829fc4f005e4943b08b532856bc818b9713aa74f7e16b1f1a06c90f4a5",
+      "documents": [
+        {
+          "action_type": "STOCK_OR_BONUS_DIVIDEND",
+          "context_assessment": {
+            "action_type": "STOCK_OR_BONUS_DIVIDEND",
+            "cached": false,
+            "called": true,
+            "document_sha256": "4342538480f1b961102535b179743b9a5f124fc5942488a4fe2736f3a710a0f3",
+            "field_rejections": {},
+            "input_tokens": 604,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "ex_date"
+            ],
+            "output_tokens": 212,
+            "prompt_sha256": "fa378b0ed7bc7e6b545c455208cc64592d2a686cf6e0215f76d77e37d9622014",
+            "proposed_terms": {
+              "distribution_date": {
+                "alignment": "model_field_quote",
+                "quote": "payable on August 26, 2024",
+                "span": [
+                  2565,
+                  2591
+                ],
+                "value": "2024-08-26"
+              },
+              "record_date": {
+                "alignment": "model_field_quote",
+                "quote": "record at the close of business on August 9, 2024",
+                "span": [
+                  2612,
+                  2661
+                ],
+                "value": "2024-08-09"
+              },
+              "split_direction": {
+                "alignment": "model_field_quote",
+                "quote": "stock dividend of 0.0056 shares of common stock per share of common stock",
+                "span": [
+                  2491,
+                  2564
+                ],
+                "value": "forward"
+              },
+              "split_ratio": {
+                "alignment": "model_field_quote",
+                "quote": "stock dividend of 0.0056 shares of common stock per share of common stock",
+                "span": [
+                  2491,
+                  2564
+                ],
+                "value": "0.0056 shares of common stock per share of common stock"
+              }
+            },
+            "quote": "on July 18, 2024, the Board of Directors authorized a quarterly cash dividend of .60 per share of common stock and a stock dividend of 0.0056 shares of common stock per share of common stock payable on August 26, 2024, to shareholders of record at the close of business on August 9, 2024",
+            "rejected_terms": [],
+            "span": [
+              2374,
+              2661
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "8ab8a8f109674393a2f3033f0026101b"
+          },
+          "document_review": {
+            "receipt_id": "8ab8a8f109674393a2f3033f0026101b",
+            "route": "STOCK_OR_BONUS_DIVIDEND",
+            "status": "completed"
+          },
+          "issues": [],
+          "missing_terms": [],
+          "model_events": [
+            {
+              "component": "stock_dividend",
+              "fields": {
+                "distribution_date": {
+                  "value": "2024-08-26"
+                },
+                "record_date": {
+                  "value": "2024-08-09"
+                },
+                "split_direction": {
+                  "value": "forward"
+                },
+                "split_ratio": {
+                  "value": "0.0056 shares of common stock per share of common stock"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "publication_date": "2024-07-19",
+          "rule_events": [
+            {
+              "component": "stock_dividend",
+              "fields": {
+                "distribution_date": {
+                  "value": "2024-08-26"
+                },
+                "record_date": {
+                  "value": "2024-08-09"
+                },
+                "security_issued": {
+                  "value": "common stock"
+                },
+                "split_direction": {
+                  "value": "forward"
+                },
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "4342538480f1b961102535b179743b9a5f124fc5942488a4fe2736f3a710a0f3",
+          "url": "https://www.sec.gov/Archives/edgar/data/1001838/000155837024009916/scco-20240719x8k.htm"
+        },
+        {
+          "action_type": "STOCK_OR_BONUS_DIVIDEND",
+          "context_assessment": {
+            "action_type": "STOCK_OR_BONUS_DIVIDEND",
+            "cached": false,
+            "called": true,
+            "document_sha256": "3ffceeac922705f4db3100297c423c796efdf66414c95fd9be3c0ac851976752",
+            "field_rejections": {},
+            "input_tokens": 883,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "ex_date"
+            ],
+            "output_tokens": 187,
+            "prompt_sha256": "eb3646ee12717440174527a2391af677c51cd53a4616561fb9b3a45a3f08ec51",
+            "proposed_terms": {
+              "distribution_date": {
+                "alignment": "model_field_quote",
+                "quote": "August 26, 2024",
+                "span": [
+                  4718,
+                  4733
+                ],
+                "value": "2024-08-26"
+              },
+              "record_date": {
+                "alignment": "model_field_quote",
+                "quote": "August 9, 2024",
+                "span": [
+                  4789,
+                  4803
+                ],
+                "value": "2024-08-09"
+              },
+              "split_direction": {
+                "alignment": "model_field_quote",
+                "quote": "stock dividend",
+                "span": [
+                  4632,
+                  4646
+                ],
+                "value": "forward"
+              },
+              "split_ratio": {
+                "alignment": "model_field_quote",
+                "quote": "0.0056 shares of common stock per share of common stock",
+                "span": [
+                  4650,
+                  4705
+                ],
+                "value": "0.0056 shares of common stock per share of common stock"
+              }
+            },
+            "quote": "On July 18, 2024, the Board of Directors authorized a quarterly cash dividend of $0.60 per share of common stock and a stock dividend of 0.0056 shares of common stock per share of common stock, payable on August 26, 2024, to shareholders of record at the close of business on August 9, 2024.",
+            "rejected_terms": [],
+            "span": [
+              4513,
+              4804
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "c276b3bf470d465991f3c41273080f76"
+          },
+          "document_review": {
+            "receipt_id": "c276b3bf470d465991f3c41273080f76",
+            "route": "STOCK_OR_BONUS_DIVIDEND",
+            "status": "completed"
+          },
+          "issues": [],
+          "missing_terms": [],
+          "model_events": [
+            {
+              "component": "stock_dividend",
+              "fields": {
+                "distribution_date": {
+                  "value": "2024-08-26"
+                },
+                "record_date": {
+                  "value": "2024-08-09"
+                },
+                "split_direction": {
+                  "value": "forward"
+                },
+                "split_ratio": {
+                  "value": "0.0056 shares of common stock per share of common stock"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "publication_date": "2024-07-19",
+          "rule_events": [
+            {
+              "component": "stock_dividend",
+              "fields": {
+                "distribution_date": {
+                  "value": "2024-08-26"
+                },
+                "record_date": {
+                  "value": "2024-08-09"
+                },
+                "security_issued": {
+                  "value": "common stock"
+                },
+                "split_direction": {
+                  "value": "forward"
+                },
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "3ffceeac922705f4db3100297c423c796efdf66414c95fd9be3c0ac851976752",
+          "url": "https://www.sec.gov/Archives/edgar/data/1001838/000155837024009916/scco-20240719xex99d1.htm"
+        }
+      ],
+      "issues": [],
+      "latest_known_candidate_publication": "2024-07-19",
+      "official_verdict": null,
+      "open_review_ids": [],
+      "research_audit_head": "14630a48df47012890026f66a8f7658bc08bdab677e314e448b29da22310459a",
+      "research_followup": {
+        "action": "find_corroborating_official_terms",
+        "document": "4342538480f1b961102535b179743b9a5f124fc5942488a4fe2736f3a710a0f3",
+        "event_key": "39225d57dd19c69323d44a69d31b2041e6a233445657aba2911aa264b089f276",
+        "fields": {
+          "distribution_date": "2024-08-26",
+          "record_date": "2024-08-09",
+          "security_issued": "common stock",
+          "split_direction": "forward",
+          "status": "announced"
+        },
+        "missing": [
+          "split_ratio"
+        ],
+        "published": "2024-07-19"
+      },
+      "revision": "7010caec0feb07fc738c800e9967affe2ad6cb511208af3e8e560671c9b656ef",
+      "scope_complete": false,
+      "search_continuation": {
+        "blocked_hosts": [],
+        "frontier": [],
+        "state": "waiting_sources"
+      },
+      "search_stop": "no_new_permitted_leads",
+      "state": "awaiting_event_signoff",
+      "ticker": "SCCO",
+      "window": [
+        "2024-07-19",
+        "2024-07-19"
+      ]
+    }
+  ],
+  "task_count": 1
+}

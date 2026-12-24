@@ -1,0 +1,422 @@
+{
+  "cases": [
+    {
+      "action_type": "DEMERGER_OR_SPIN_OFF",
+      "case_id": "fb8c2f4b59312aa6beffb5516234f3f1c4a7da1fbb23ce1fc56e3737604a9aed",
+      "documents": [
+        {
+          "action_type": "DEMERGER_OR_SPIN_OFF",
+          "context_assessment": {
+            "action_type": "DEMERGER_OR_SPIN_OFF",
+            "cached": false,
+            "called": true,
+            "document_sha256": "0f3d92e8d12de39f077b81bce26fe9bb9a338c20b7f2ae79f7f0f5746efa0b43",
+            "field_rejections": {},
+            "input_tokens": 882,
+            "kind": "conditional",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "child_ccy",
+              "child_issuance",
+              "child_ticker",
+              "distribution_date",
+              "ex_date",
+              "stock_rate"
+            ],
+            "output_tokens": 96,
+            "prompt_sha256": "237592aca147cd06057ac261ebb4a7316a37a8bb6d1058d9e75d9f4f906b24eb",
+            "proposed_terms": {},
+            "quote": "These forward-looking statements include, without limitation, statements regarding the planned spin-off of the Company’s cloud and power infrastructure business into an independent, publicly traded company; the expected timing of the spin-off and the ability to complete the spin-off",
+            "rejected_terms": [],
+            "span": [
+              4420,
+              4703
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "5a5a9ad6ec6442579d27b7d82a30f850"
+          },
+          "document_review": {
+            "receipt_id": "5a5a9ad6ec6442579d27b7d82a30f850",
+            "route": "DEMERGER_OR_SPIN_OFF",
+            "status": "completed"
+          },
+          "issues": [
+            "rule_model_conflict",
+            "terms_incomplete"
+          ],
+          "missing_terms": [
+            "stock_rate",
+            "child_ticker",
+            "child_ccy",
+            "child_issuance",
+            "ex_date"
+          ],
+          "model_events": [],
+          "publication_date": "2026-12-11",
+          "rule_events": [
+            {
+              "component": "spin_off",
+              "fields": {
+                "child_name": {
+                  "value": "Additional information concerning risks relating to the Company"
+                },
+                "children": {
+                  "value": "['Additional information concerning risks relating to the Company']"
+                },
+                "parent": {
+                  "value": "FLEX"
+                },
+                "status": {
+                  "value": "announced"
+                },
+                "subsidiary": {
+                  "value": "Additional information concerning risks relating to the Company"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "0f3d92e8d12de39f077b81bce26fe9bb9a338c20b7f2ae79f7f0f5746efa0b43",
+          "url": "https://www.sec.gov/Archives/edgar/data/866374/000086637426000048/flex-20261211.htm"
+        },
+        {
+          "action_type": "DEMERGER_OR_SPIN_OFF",
+          "context_assessment": {
+            "action_type": "DEMERGER_OR_SPIN_OFF",
+            "cached": false,
+            "called": true,
+            "document_sha256": "26d47df886867641d2da48da4c96f797cf513d7bc71e1c84105c7d3165da510f",
+            "field_rejections": {
+              "distribution_date": [
+                "quote_not_unique_in_passage"
+              ],
+              "stock_rate": [
+                "ratio_requires_numeric_value"
+              ]
+            },
+            "input_tokens": 957,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "child_ccy",
+              "child_issuance"
+            ],
+            "output_tokens": 202,
+            "prompt_sha256": "1e395422f974d3a7c987494746668c6ec232faf975624a27cb7c32c6301fe6e8",
+            "proposed_terms": {
+              "child_ticker": {
+                "alignment": "model_field_quote",
+                "quote": "“AXM”",
+                "span": [
+                  346,
+                  351
+                ],
+                "value": "AXM"
+              },
+              "ex_date": {
+                "alignment": "model_field_quote",
+                "quote": "Dec. 21, 2026",
+                "span": [
+                  158,
+                  171
+                ],
+                "value": "2026-12-21"
+              }
+            },
+            "quote": "FLEX BOARD OF DIRECTORS APPROVES SPIN-OFF OF AXIOM • Record date set for Dec. 21, 2026, with distribution expected Jan. 4, 2027 • Flex shareholders to receive one share of Axiom for every Flex ordinary share • Axiom to begin regular-way trading on Nasdaq under “AXM” on Jan. 4, 2027",
+            "rejected_terms": [
+              "distribution_date:quote_not_unique_in_passage",
+              "stock_rate:ratio_requires_numeric_value"
+            ],
+            "span": [
+              85,
+              367
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "1198766642ad4560bbfaf2ab930bbe10"
+          },
+          "document_review": {
+            "receipt_id": "1198766642ad4560bbfaf2ab930bbe10",
+            "route": "DEMERGER_OR_SPIN_OFF",
+            "status": "completed"
+          },
+          "issues": [
+            "model_grounding_incomplete",
+            "terms_incomplete"
+          ],
+          "missing_terms": [
+            "stock_rate"
+          ],
+          "model_events": [
+            {
+              "component": "spin_off",
+              "fields": {
+                "child_ticker": {
+                  "value": "AXM"
+                },
+                "ex_date": {
+                  "value": "2026-12-21"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "publication_date": "2026-12-11",
+          "rule_events": [
+            {
+              "component": "spin_off",
+              "fields": {
+                "child_name": {
+                  "value": "Infrastructure business, Axiom Solutions International, Inc"
+                },
+                "children": {
+                  "value": "['About Axiom Axiom Solutions International, Inc']"
+                },
+                "parent": {
+                  "value": "FLEX"
+                },
+                "record_date": {
+                  "value": "2026-12-21"
+                },
+                "status": {
+                  "value": "announced"
+                },
+                "subsidiary": {
+                  "value": "Infrastructure business, Axiom Solutions International, Inc"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "26d47df886867641d2da48da4c96f797cf513d7bc71e1c84105c7d3165da510f",
+          "url": "https://www.sec.gov/Archives/edgar/data/866374/000086637426000048/axflexx121126_sporexhcappr.htm"
+        }
+      ],
+      "issues": [
+        {
+          "reason": "rule_model_conflict",
+          "sha256": "0f3d92e8d12de39f077b81bce26fe9bb9a338c20b7f2ae79f7f0f5746efa0b43",
+          "url": "https://www.sec.gov/Archives/edgar/data/866374/000086637426000048/flex-20261211.htm"
+        },
+        {
+          "reason": "terms_incomplete",
+          "sha256": "0f3d92e8d12de39f077b81bce26fe9bb9a338c20b7f2ae79f7f0f5746efa0b43",
+          "url": "https://www.sec.gov/Archives/edgar/data/866374/000086637426000048/flex-20261211.htm"
+        },
+        {
+          "reason": "model_grounding_incomplete",
+          "sha256": "26d47df886867641d2da48da4c96f797cf513d7bc71e1c84105c7d3165da510f",
+          "url": "https://www.sec.gov/Archives/edgar/data/866374/000086637426000048/axflexx121126_sporexhcappr.htm"
+        },
+        {
+          "reason": "terms_incomplete",
+          "sha256": "26d47df886867641d2da48da4c96f797cf513d7bc71e1c84105c7d3165da510f",
+          "url": "https://www.sec.gov/Archives/edgar/data/866374/000086637426000048/axflexx121126_sporexhcappr.htm"
+        }
+      ],
+      "latest_known_candidate_publication": "2026-12-11",
+      "official_verdict": null,
+      "research_audit_head": "0157fb6ef5d67c61ebb41bd62eb6a317608e13b2731f17acd6eaad9bcfcebdf5",
+      "research_followup": {
+        "action": "find_corroborating_official_terms",
+        "document": "0f3d92e8d12de39f077b81bce26fe9bb9a338c20b7f2ae79f7f0f5746efa0b43",
+        "event_key": "1defea04458ef626702b0695e8576c07b9e4607886fe257213078f511154cde0",
+        "fields": {
+          "child_name": "Additional information concerning risks relating to the Company",
+          "children": "['Additional information concerning risks relating to the Company']",
+          "parent": "FLEX",
+          "record_date": "2026-12-21",
+          "status": "announced",
+          "subsidiary": "Additional information concerning risks relating to the Company"
+        },
+        "missing": [
+          "child_ccy",
+          "child_issuance",
+          "child_ticker",
+          "ex_date",
+          "stock_rate"
+        ],
+        "published": "2026-12-11"
+      },
+      "scope_complete": false,
+      "search_continuation": {
+        "blocked_hosts": [],
+        "frontier": [],
+        "state": "waiting_sources"
+      },
+      "search_stop": "no_new_permitted_leads",
+      "state": "human_review_required",
+      "ticker": "FLEX",
+      "window": [
+        "2026-12-11",
+        "2026-12-11"
+      ]
+    }
+  ],
+  "cohort": "source_backed",
+  "company_name": "FLEX LTD.",
+  "completed_at": "2026-12-22T06:06:59Z",
+  "discovery": "SEC_FILINGS",
+  "documents": [
+    {
+      "filed": "2026-12-11",
+      "form": "8-K",
+      "sha256": "0f3d92e8d12de39f077b81bce26fe9bb9a338c20b7f2ae79f7f0f5746efa0b43",
+      "url": "https://www.sec.gov/Archives/edgar/data/866374/000086637426000048/flex-20261211.htm"
+    },
+    {
+      "filed": "2026-12-11",
+      "form": "8-K",
+      "sha256": "26d47df886867641d2da48da4c96f797cf513d7bc71e1c84105c7d3165da510f",
+      "url": "https://www.sec.gov/Archives/edgar/data/866374/000086637426000048/axflexx121126_sporexhcappr.htm"
+    }
+  ],
+  "duration_s": 13.17,
+  "family_runs": [
+    {
+      "action_type": "DEMERGER_OR_SPIN_OFF",
+      "case_state": "human_review_required",
+      "fields_found": [
+        "child_name",
+        "child_ticker",
+        "children",
+        "ex_date",
+        "parent",
+        "parent_identity",
+        "record_date",
+        "status",
+        "subsidiary"
+      ],
+      "final_candidates": 2,
+      "issues": [
+        "rule_model_conflict",
+        "terms_incomplete",
+        "model_grounding_incomplete",
+        "terms_incomplete"
+      ],
+      "research_actions": 0,
+      "research_error": "",
+      "research_status": "ran",
+      "research_stop": "no_new_permitted_leads",
+      "seeded_candidates": 2
+    }
+  ],
+  "input": {
+    "announcement_date": "2026-12-11",
+    "task_id": "ca-0000",
+    "ticker": "FLEX"
+  },
+  "predictions": [
+    {
+      "action_type": "DEMERGER_OR_SPIN_OFF",
+      "case_state": "human_review_required",
+      "confidence": {
+        "derived_fields": [],
+        "direct_evidence": true,
+        "evidence_authority": "direct_only",
+        "level": "MEDIUM"
+      },
+      "currency_basis": null,
+      "direct_evidence": true,
+      "evidence_authority": "direct_only",
+      "ex_date_basis": null,
+      "field_basis": {},
+      "field_status": {
+        "child_ccy": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+        "child_issuance": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+        "child_name": "PRESENT",
+        "child_ticker": "PRESENT",
+        "children": "PRESENT",
+        "ex_date": "PRESENT",
+        "parent": "PRESENT",
+        "parent_identity": "PRESENT",
+        "record_date": "PRESENT",
+        "status": "PRESENT",
+        "stock_rate": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+        "subsidiary": "PRESENT"
+      },
+      "fields": {
+        "child_ccy": null,
+        "child_issuance": null,
+        "child_name": "Additional information concerning risks relating to the Company",
+        "child_ticker": "AXM",
+        "children": "['Additional information concerning risks relating to the Company']",
+        "ex_date": "2026-12-21",
+        "parent": "FLEX",
+        "parent_identity": {
+          "cik": "0000866374",
+          "name": "FLEX LTD.",
+          "ticker": "FLEX"
+        },
+        "record_date": "2026-12-21",
+        "status": "announced",
+        "stock_rate": null,
+        "subsidiary": "Additional information concerning risks relating to the Company"
+      },
+      "issues": [
+        "model_grounding_incomplete",
+        "rule_model_conflict",
+        "terms_incomplete"
+      ],
+      "origin": "llm+rule",
+      "quotes": {
+        "child_name": "es in general economic and/or industry-specific conditions. Additional information concerning risks relating to the Company’s business is described under “Risk Factors” and “Managemen",
+        "child_ticker": "“AXM”",
+        "ex_date": "Dec. 21, 2026",
+        "parent": "Report (Date of earliest event reported): December 11, 2026 FLEX LTD. (Exact Name of Registrant as Specified in Its Charter)",
+        "record_date": " DIRECTORS APPROVES SPIN-OFF OF AXIOM • Record date set for Dec. 21, 2026, with distribution expected Jan. 4, 2027 • Flex shareholder",
+        "status": "her Events. On December 11, 2026, Flex Ltd. (the “Company”) announced that the High Court of Singapore approved the capital reduc",
+        "subsidiary": "es in general economic and/or industry-specific conditions. Additional information concerning risks relating to the Company’s business is described under “Risk Factors” and “Managemen"
+      },
+      "sources": [
+        {
+          "filed": "2026-12-11",
+          "form": "REGULATOR",
+          "sha256": "0f3d92e8d12de39f077b81bce26fe9bb9a338c20b7f2ae79f7f0f5746efa0b43",
+          "url": "https://www.sec.gov/Archives/edgar/data/866374/000086637426000048/flex-20261211.htm"
+        },
+        {
+          "filed": "2026-12-11",
+          "form": "REGULATOR",
+          "sha256": "26d47df886867641d2da48da4c96f797cf513d7bc71e1c84105c7d3165da510f",
+          "url": "https://www.sec.gov/Archives/edgar/data/866374/000086637426000048/axflexx121126_sporexhcappr.htm"
+        }
+      ],
+      "verdict_log": {
+        "child_ticker": "added",
+        "ex_date": "added"
+      }
+    }
+  ],
+  "routing": {
+    "families": [
+      "DEMERGER_OR_SPIN_OFF"
+    ],
+    "reasons": [
+      "routed:DEMERGER_OR_SPIN_OFF"
+    ],
+    "router_mode": "deterministic+llm",
+    "router_receipt": {
+      "cached": false,
+      "called": true,
+      "families": [
+        "DEMERGER_OR_SPIN_OFF"
+      ],
+      "input_tokens": 757,
+      "model_id": "deepseek-v4.1-flash",
+      "output_tokens": 56,
+      "reason": "8-K discloses board approval of the planned spin-off of cloud and power infrastructure business (Axiom) with record date and distribution terms; no dividend or other action announced.",
+      "status": "ok",
+      "usage_event_id": "81562cee3cdc46e5806d2a280e42a371"
+    },
+    "scores": {
+      "DEMERGER_OR_SPIN_OFF": 13.5,
+      "REGULAR_CASH_DIVIDEND": 7.25
+    }
+  },
+  "task_id": "ca-0000",
+  "window": [
+    "2026-12-11",
+    "2026-12-11"
+  ]
+}

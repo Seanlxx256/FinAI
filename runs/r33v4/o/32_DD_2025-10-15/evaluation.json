@@ -1,0 +1,170 @@
+{
+  "by_action_type": {
+    "DEMERGER_OR_SPIN_OFF": {
+      "completeness": {
+        "A": 1,
+        "B": 0,
+        "C": 0,
+        "D": 0,
+        "accuracy": 1.0,
+        "complete_with_status_issues": 0,
+        "evaluated": 1,
+        "event_found_fields_incomplete": 0,
+        "event_missing": 0,
+        "metric_version": "required-completeness-v1",
+        "passed": 1,
+        "value_and_status_passed": 1
+      },
+      "derived_field_count": 0,
+      "direct_evidence_events": 1,
+      "event_found": 1,
+      "event_recall": 1.0,
+      "events": 1,
+      "fabricated_fields": 0,
+      "status_accuracy": 1.0,
+      "status_hits": 2,
+      "status_total": 2,
+      "strict_explicit_value_accuracy": 1.0,
+      "strict_explicit_value_hits": 2,
+      "value_accuracy": 1.0,
+      "value_hits": 2,
+      "value_total": 2
+    }
+  },
+  "dual_metrics": {
+    "contract": {
+      "description": "Allows US T+1 ex_date derivation and amount-adjacent symbol currency derivation",
+      "value_accuracy": 1.0,
+      "value_hits": 2,
+      "value_total": 2
+    },
+    "strict_explicit": {
+      "derived_field_count": 0,
+      "description": "Counts only explicit/direct evidence (excludes symbol_derived, context_derived, t_plus_1_derived)",
+      "direct_evidence_events": 1,
+      "value_accuracy": 1.0,
+      "value_hits": 2,
+      "value_total": 2
+    }
+  },
+  "model_config": {
+    "configuration": "ready",
+    "endpoint_host": "dashscope.aliyuncs.com",
+    "model_id": "deepseek-v4.1-flash",
+    "network_requests": 0,
+    "request_profile": "chat",
+    "tls_ca_count": 37,
+    "tls_trust_store": "python_default",
+    "transport": "python"
+  },
+  "overall": {
+    "completeness": {
+      "A": 1,
+      "B": 0,
+      "C": 0,
+      "D": 0,
+      "accuracy": 1.0,
+      "complete_with_status_issues": 0,
+      "evaluated": 1,
+      "event_found_fields_incomplete": 0,
+      "event_missing": 0,
+      "metric_version": "required-completeness-v1",
+      "passed": 1,
+      "value_and_status_passed": 1
+    },
+    "derived_field_count": 0,
+    "direct_evidence_events": 1,
+    "event_found": 1,
+    "event_recall": 1.0,
+    "events": 1,
+    "fabricated_fields": 0,
+    "status_accuracy": 1.0,
+    "status_hits": 2,
+    "status_total": 2,
+    "strict_explicit_value_accuracy": 1.0,
+    "strict_explicit_value_hits": 2,
+    "value_accuracy": 1.0,
+    "value_hits": 2,
+    "value_total": 2
+  },
+  "rows": [
+    {
+      "action_type": "DEMERGER_OR_SPIN_OFF",
+      "completeness_group": "A",
+      "derived_field_count": 0,
+      "direct_evidence": true,
+      "engine_action_type": "SPIN_OFF",
+      "engine_scorable": true,
+      "event_found": true,
+      "fabricated_fields": 0,
+      "fields": {
+        "child_ticker": {
+          "gt_status": "PRESENT",
+          "gt_value": "Q",
+          "predicted_basis": "explicit",
+          "predicted_status": "PRESENT",
+          "predicted_value": "Q",
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        },
+        "stock_rate": {
+          "gt_status": "PRESENT",
+          "gt_value": {
+            "child": 1,
+            "parent": 2
+          },
+          "predicted_basis": "explicit",
+          "predicted_status": "PRESENT",
+          "predicted_value": {
+            "child": 1,
+            "parent": 2
+          },
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        }
+      },
+      "prediction_count": 1,
+      "reference_id": "CA-demerger-dd-11-followup-20251015-qnity",
+      "same_day_subset": true,
+      "schema_issues": [],
+      "status_accuracy": 1.0,
+      "status_hits": 2,
+      "status_total": 2,
+      "strict_explicit_value_accuracy": 1.0,
+      "strict_explicit_value_hits": 2,
+      "value_accuracy": 1.0,
+      "value_hits": 2,
+      "value_total": 2
+    }
+  ],
+  "schema_validation": {
+    "issue_rows": 0,
+    "issues": [],
+    "same_day_subset_rows": 1,
+    "valid": true
+  },
+  "usage": {
+    "by_operation": {
+      "inspect_spin_off_context": {
+        "cached": 0,
+        "calls": 2,
+        "input_tokens": 1353,
+        "output_tokens": 396,
+        "skipped": 0
+      },
+      "route_ca_families": {
+        "cached": 0,
+        "calls": 1,
+        "input_tokens": 750,
+        "output_tokens": 53,
+        "skipped": 0
+      }
+    },
+    "cached_calls": 0,
+    "calls": 3,
+    "input_tokens": 2103,
+    "output_tokens": 449
+  }
+}

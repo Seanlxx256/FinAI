@@ -1,0 +1,4090 @@
+{
+  "run_id": "9d0ae94b-f97e-4303-9f14-e424eb5db288",
+  "model_id": "deepseek-v4.1-flash",
+  "mode": "daily",
+  "ticker": "BGSF",
+  "start": "2025-09-11",
+  "end": "2025-09-16",
+  "policy": {
+    "version": "daily-original-chain-v1",
+    "required_sources": [
+      "sec",
+      "issuer_official"
+    ],
+    "source_scope": "Original SEC and verified issuer official sources. No answer URLs or future disclosure schedule.",
+    "daily": {
+      "overlap_days": 1,
+      "followup_interval_days": 1
+    },
+    "issuers": {
+      "BGSF": {
+        "cik": "0001474903",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "FF": {
+        "cik": "0001337298",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "ABIO": {
+        "cik": "0000907654",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      }
+    }
+  },
+  "run_mode": "live_original_full_chain",
+  "implementation_sha256": "ad70b8a960ec0b98964b152c3602c8a09c6c534005c3218c51e69905c105eb36",
+  "model_mode": "required",
+  "max_requests": 80,
+  "max_model_calls": 8,
+  "max_model_tokens": 20000,
+  "max_research_actions": 4,
+  "max_research_plans": 2,
+  "max_research_seconds": 30.0,
+  "experimental_v4": false,
+  "model_transport": "windows_curl",
+  "sweeps": [
+    {
+      "sweep_id": "9d0ae94b-f97e-4303-9f14-e424eb5db288:BGSF:2025-09-11",
+      "ticker": "BGSF",
+      "cutoff": "2025-09-11",
+      "policy_version": "daily-original-chain-v1",
+      "events_as_of": [
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "fields": {
+            "amount_per_share": "2",
+            "record_date": "2025-09-23",
+            "payment_date": "2025-09-30",
+            "currency": "USD",
+            "status": "announced",
+            "issuer_identity": {
+              "ticker": "BGSF",
+              "cik": "0001474903",
+              "name": "BGSF, INC."
+            }
+          },
+          "field_status": {
+            "amount_per_share": "PRESENT",
+            "record_date": "PRESENT",
+            "payment_date": "PRESENT",
+            "currency": "DERIVED",
+            "status": "PRESENT",
+            "issuer_identity": "PRESENT",
+            "ex_date": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+          },
+          "field_evidence": {
+            "amount_per_share": {
+              "document_id": "83cd1e0defb80824f90117f3770c6f2cadf34e4447584e6f88452f1306a74b86",
+              "quote": "$2.00 per share",
+              "span": [
+                2169,
+                2184
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/bgsf-20250911.htm",
+              "source_published_at": "2025-09-11",
+              "text_sha256": "7cdddaaf840c113b4487cd6d120bdd83fcf964b1b4630f621305089afe855032",
+              "status": "PRESENT"
+            },
+            "record_date": {
+              "document_id": "83cd1e0defb80824f90117f3770c6f2cadf34e4447584e6f88452f1306a74b86",
+              "quote": "$2.00 per share of common stock. This special dividend will be payable on September 30, 2025 to all stockholders of record as of the close of business on September 23, 2025. A copy of the press release is attached hereto as Exhibit 99.1 and is incorporated herein by refer",
+              "span": [
+                2169,
+                2441
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/bgsf-20250911.htm",
+              "source_published_at": "2025-09-11",
+              "text_sha256": "7cdddaaf840c113b4487cd6d120bdd83fcf964b1b4630f621305089afe855032",
+              "status": "PRESENT"
+            },
+            "payment_date": {
+              "document_id": "4231da0a798b25c0a37cd559b907f94f7597025a19b95b26dfa56b529ca0783e",
+              "quote": "cash dividend of $2.00 per share of the Company’s common stock, par value $0.01 (“ Common Stock ”), payable on September 30, 2025, to the holders of record of all of the issued and outstanding shares of Common Stock as of the clo",
+              "span": [
+                383,
+                612
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/ex991pressreleasespecialdi.htm",
+              "source_published_at": "2025-09-11",
+              "text_sha256": "5f5a17a228dbb2a11f6a57d3df4c9e44613706dd96a499980c613277e3281445",
+              "status": "PRESENT"
+            },
+            "currency": {
+              "document_id": "83cd1e0defb80824f90117f3770c6f2cadf34e4447584e6f88452f1306a74b86",
+              "quote": "$2.00 per share",
+              "span": [
+                2169,
+                2184
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/bgsf-20250911.htm",
+              "source_published_at": "2025-09-11",
+              "text_sha256": "7cdddaaf840c113b4487cd6d120bdd83fcf964b1b4630f621305089afe855032",
+              "status": "DERIVED",
+              "derivation": {
+                "rule_id": "us_symbol_currency_v1",
+                "inputs": [
+                  "83cd1e0defb80824f90117f3770c6f2cadf34e4447584e6f88452f1306a74b86"
+                ]
+              }
+            },
+            "status": {
+              "document_id": "4231da0a798b25c0a37cd559b907f94f7597025a19b95b26dfa56b529ca0783e",
+              "quote": "ons for the specialized property management industry, today announced that its Board of Directors has authorized and declared a s",
+              "span": [
+                247,
+                376
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/ex991pressreleasespecialdi.htm",
+              "source_published_at": "2025-09-11",
+              "text_sha256": "5f5a17a228dbb2a11f6a57d3df4c9e44613706dd96a499980c613277e3281445",
+              "status": "PRESENT"
+            },
+            "issuer_identity": {
+              "document_id": "83cd1e0defb80824f90117f3770c6f2cadf34e4447584e6f88452f1306a74b86",
+              "quote": "BGSF",
+              "span": [
+                39,
+                43
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/bgsf-20250911.htm",
+              "source_published_at": "2025-09-11",
+              "text_sha256": "7cdddaaf840c113b4487cd6d120bdd83fcf964b1b4630f621305089afe855032",
+              "status": "PRESENT"
+            }
+          },
+          "ticker": "BGSF",
+          "followup_status": "OPEN",
+          "missing_required": [
+            "ex_date"
+          ],
+          "known_at": "2025-09-11",
+          "last_announcement_id": "632d9059c68e61e968e4f7cd174245b1153fb63f8403e31ff125c43217db9a7b",
+          "downstream_ready": false,
+          "event_id": "f71e6e1d-5a57-4da1-ab11-1a584144d572",
+          "version": 1
+        }
+      ],
+      "coverage_state": "PARTIAL",
+      "disclosure_result": "EVENT_UPDATED",
+      "missing_sources": [
+        "issuer_official"
+      ],
+      "pending_candidates": 0,
+      "message": "Event updated; coverage incomplete.",
+      "documents_checked": 2,
+      "new_announcements": 1,
+      "event_updates": 1,
+      "raw_predictions": [
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "fields": {
+            "amount_per_share": "2",
+            "record_date": "2025-09-23",
+            "payment_date": "2025-09-30",
+            "currency": "USD",
+            "status": "announced",
+            "issuer_identity": {
+              "ticker": "BGSF",
+              "cik": "0001474903",
+              "name": "BGSF, INC."
+            }
+          },
+          "field_status": {
+            "amount_per_share": "PRESENT",
+            "currency": "DERIVED",
+            "ex_date": "UNRESOLVED",
+            "issuer_identity": "PRESENT",
+            "record_date": "PRESENT",
+            "payment_date": "PRESENT",
+            "status": "PRESENT"
+          },
+          "field_evidence": {
+            "amount_per_share": {
+              "document_id": "83cd1e0defb80824f90117f3770c6f2cadf34e4447584e6f88452f1306a74b86",
+              "quote": "$2.00 per share",
+              "span": [
+                2169,
+                2184
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/bgsf-20250911.htm",
+              "source_published_at": "2025-09-11",
+              "text_sha256": "7cdddaaf840c113b4487cd6d120bdd83fcf964b1b4630f621305089afe855032",
+              "status": "PRESENT"
+            },
+            "record_date": {
+              "document_id": "83cd1e0defb80824f90117f3770c6f2cadf34e4447584e6f88452f1306a74b86",
+              "quote": "$2.00 per share of common stock. This special dividend will be payable on September 30, 2025 to all stockholders of record as of the close of business on September 23, 2025. A copy of the press release is attached hereto as Exhibit 99.1 and is incorporated herein by refer",
+              "span": [
+                2169,
+                2441
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/bgsf-20250911.htm",
+              "source_published_at": "2025-09-11",
+              "text_sha256": "7cdddaaf840c113b4487cd6d120bdd83fcf964b1b4630f621305089afe855032",
+              "status": "PRESENT"
+            },
+            "payment_date": {
+              "document_id": "4231da0a798b25c0a37cd559b907f94f7597025a19b95b26dfa56b529ca0783e",
+              "quote": "cash dividend of $2.00 per share of the Company’s common stock, par value $0.01 (“ Common Stock ”), payable on September 30, 2025, to the holders of record of all of the issued and outstanding shares of Common Stock as of the clo",
+              "span": [
+                383,
+                612
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/ex991pressreleasespecialdi.htm",
+              "source_published_at": "2025-09-11",
+              "text_sha256": "5f5a17a228dbb2a11f6a57d3df4c9e44613706dd96a499980c613277e3281445",
+              "status": "PRESENT"
+            },
+            "currency": {
+              "document_id": "83cd1e0defb80824f90117f3770c6f2cadf34e4447584e6f88452f1306a74b86",
+              "quote": "$2.00 per share",
+              "span": [
+                2169,
+                2184
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/bgsf-20250911.htm",
+              "source_published_at": "2025-09-11",
+              "text_sha256": "7cdddaaf840c113b4487cd6d120bdd83fcf964b1b4630f621305089afe855032",
+              "status": "DERIVED",
+              "derivation": {
+                "rule_id": "us_symbol_currency_v1",
+                "inputs": [
+                  "83cd1e0defb80824f90117f3770c6f2cadf34e4447584e6f88452f1306a74b86"
+                ]
+              }
+            },
+            "status": {
+              "document_id": "4231da0a798b25c0a37cd559b907f94f7597025a19b95b26dfa56b529ca0783e",
+              "quote": "ons for the specialized property management industry, today announced that its Board of Directors has authorized and declared a s",
+              "span": [
+                247,
+                376
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/ex991pressreleasespecialdi.htm",
+              "source_published_at": "2025-09-11",
+              "text_sha256": "5f5a17a228dbb2a11f6a57d3df4c9e44613706dd96a499980c613277e3281445",
+              "status": "PRESENT"
+            },
+            "issuer_identity": {
+              "document_id": "83cd1e0defb80824f90117f3770c6f2cadf34e4447584e6f88452f1306a74b86",
+              "quote": "BGSF",
+              "span": [
+                39,
+                43
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/bgsf-20250911.htm",
+              "source_published_at": "2025-09-11",
+              "text_sha256": "7cdddaaf840c113b4487cd6d120bdd83fcf964b1b4630f621305089afe855032",
+              "status": "PRESENT"
+            }
+          },
+          "origin": "original_full_chain_with_v3_gate",
+          "component_key": "2025-09-23|2025-09-30||",
+          "reviewed_absences": {
+            "ex_date": {
+              "document_id": "83cd1e0defb80824f90117f3770c6f2cadf34e4447584e6f88452f1306a74b86",
+              "method": "full_document_no_ex_date_role_expression",
+              "scope": "this_announcement_only"
+            }
+          },
+          "legacy_case_state": "awaiting_event_signoff",
+          "raw_prediction": {
+            "action_type": "SPECIAL_CASH_DIVIDEND",
+            "fields": {
+              "amount_per_share": "2",
+              "record_date": "2025-09-23",
+              "payment_date": "2025-09-30",
+              "currency": "USD",
+              "is_special": true,
+              "status": "announced",
+              "share_class": "COMMON",
+              "issuer_identity": {
+                "ticker": "BGSF",
+                "cik": "0001474903",
+                "name": "BGSF, INC."
+              },
+              "ex_date": null
+            },
+            "field_status": {
+              "amount_per_share": "PRESENT",
+              "currency": "DERIVED",
+              "ex_date": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "issuer_identity": "PRESENT",
+              "record_date": "PRESENT",
+              "payment_date": "PRESENT",
+              "is_special": "PRESENT",
+              "status": "PRESENT",
+              "share_class": "PRESENT"
+            },
+            "field_basis": {
+              "currency": "symbol_derived",
+              "record_date": "explicit",
+              "payment_date": "explicit"
+            },
+            "currency_basis": "symbol_derived",
+            "ex_date_basis": null,
+            "direct_evidence": false,
+            "evidence_authority": "includes_derived",
+            "confidence": {
+              "level": "MEDIUM",
+              "direct_evidence": false,
+              "evidence_authority": "includes_derived",
+              "derived_fields": [
+                "currency"
+              ]
+            },
+            "quotes": {
+              "amount_per_share": "$2.00 per share",
+              "record_date": "$2.00 per share of common stock. This special dividend will be payable on September 30, 2025 to all stockholders of record as of the close of business on September 23, 2025. A copy of the press release is attached hereto as Exhibit 99.1 and is incorporated herein by refer",
+              "payment_date": "cash dividend of $2.00 per share of the Company’s common stock, par value $0.01 (“ Common Stock ”), payable on September 30, 2025, to the holders of record of all of the issued and outstanding shares of Common Stock as of the clo",
+              "currency": "$2.00 per share",
+              "status": "ons for the specialized property management industry, today announced that its Board of Directors has authorized and declared a s"
+            },
+            "sources": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/bgsf-20250911.htm",
+                "form": "REGULATOR",
+                "filed": "2025-09-11",
+                "sha256": "1c4b511d132932f9b1150a54bbc2e701e3c561d19a144357b8e578bb23981e67"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/ex991pressreleasespecialdi.htm",
+                "form": "REGULATOR",
+                "filed": "2025-09-11",
+                "sha256": "ad34b8feac34f660f197377ac615a8d6dd01507f83e467ab4612deec72f30670"
+              }
+            ],
+            "origin": "llm+rule",
+            "case_state": "awaiting_event_signoff",
+            "issues": [],
+            "verdict_log": {
+              "amount_per_share": "confirmed",
+              "record_date": "confirmed",
+              "payment_date": "confirmed",
+              "currency": "confirmed"
+            },
+            "daily_anchor_extraction": [
+              "record_date",
+              "payment_date",
+              "payment_date"
+            ]
+          },
+          "primary_document_id": "83cd1e0defb80824f90117f3770c6f2cadf34e4447584e6f88452f1306a74b86"
+        }
+      ],
+      "accepted_predictions": [
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "fields": {
+            "amount_per_share": "2",
+            "record_date": "2025-09-23",
+            "payment_date": "2025-09-30",
+            "currency": "USD",
+            "status": "announced",
+            "issuer_identity": {
+              "ticker": "BGSF",
+              "cik": "0001474903",
+              "name": "BGSF, INC."
+            }
+          },
+          "field_status": {
+            "amount_per_share": "PRESENT",
+            "record_date": "PRESENT",
+            "payment_date": "PRESENT",
+            "currency": "DERIVED",
+            "status": "PRESENT",
+            "issuer_identity": "PRESENT",
+            "ex_date": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+          },
+          "field_evidence": {
+            "amount_per_share": {
+              "document_id": "83cd1e0defb80824f90117f3770c6f2cadf34e4447584e6f88452f1306a74b86",
+              "quote": "$2.00 per share",
+              "span": [
+                2169,
+                2184
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/bgsf-20250911.htm",
+              "source_published_at": "2025-09-11",
+              "text_sha256": "7cdddaaf840c113b4487cd6d120bdd83fcf964b1b4630f621305089afe855032",
+              "status": "PRESENT"
+            },
+            "record_date": {
+              "document_id": "83cd1e0defb80824f90117f3770c6f2cadf34e4447584e6f88452f1306a74b86",
+              "quote": "$2.00 per share of common stock. This special dividend will be payable on September 30, 2025 to all stockholders of record as of the close of business on September 23, 2025. A copy of the press release is attached hereto as Exhibit 99.1 and is incorporated herein by refer",
+              "span": [
+                2169,
+                2441
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/bgsf-20250911.htm",
+              "source_published_at": "2025-09-11",
+              "text_sha256": "7cdddaaf840c113b4487cd6d120bdd83fcf964b1b4630f621305089afe855032",
+              "status": "PRESENT"
+            },
+            "payment_date": {
+              "document_id": "4231da0a798b25c0a37cd559b907f94f7597025a19b95b26dfa56b529ca0783e",
+              "quote": "cash dividend of $2.00 per share of the Company’s common stock, par value $0.01 (“ Common Stock ”), payable on September 30, 2025, to the holders of record of all of the issued and outstanding shares of Common Stock as of the clo",
+              "span": [
+                383,
+                612
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/ex991pressreleasespecialdi.htm",
+              "source_published_at": "2025-09-11",
+              "text_sha256": "5f5a17a228dbb2a11f6a57d3df4c9e44613706dd96a499980c613277e3281445",
+              "status": "PRESENT"
+            },
+            "currency": {
+              "document_id": "83cd1e0defb80824f90117f3770c6f2cadf34e4447584e6f88452f1306a74b86",
+              "quote": "$2.00 per share",
+              "span": [
+                2169,
+                2184
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/bgsf-20250911.htm",
+              "source_published_at": "2025-09-11",
+              "text_sha256": "7cdddaaf840c113b4487cd6d120bdd83fcf964b1b4630f621305089afe855032",
+              "status": "DERIVED",
+              "derivation": {
+                "rule_id": "us_symbol_currency_v1",
+                "inputs": [
+                  "83cd1e0defb80824f90117f3770c6f2cadf34e4447584e6f88452f1306a74b86"
+                ]
+              }
+            },
+            "status": {
+              "document_id": "4231da0a798b25c0a37cd559b907f94f7597025a19b95b26dfa56b529ca0783e",
+              "quote": "ons for the specialized property management industry, today announced that its Board of Directors has authorized and declared a s",
+              "span": [
+                247,
+                376
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/ex991pressreleasespecialdi.htm",
+              "source_published_at": "2025-09-11",
+              "text_sha256": "5f5a17a228dbb2a11f6a57d3df4c9e44613706dd96a499980c613277e3281445",
+              "status": "PRESENT"
+            },
+            "issuer_identity": {
+              "document_id": "83cd1e0defb80824f90117f3770c6f2cadf34e4447584e6f88452f1306a74b86",
+              "quote": "BGSF",
+              "span": [
+                39,
+                43
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/bgsf-20250911.htm",
+              "source_published_at": "2025-09-11",
+              "text_sha256": "7cdddaaf840c113b4487cd6d120bdd83fcf964b1b4630f621305089afe855032",
+              "status": "PRESENT"
+            }
+          },
+          "origin": "original_full_chain_with_v3_gate",
+          "component_key": "2025-09-23|2025-09-30||",
+          "reviewed_absences": {
+            "ex_date": {
+              "document_id": "83cd1e0defb80824f90117f3770c6f2cadf34e4447584e6f88452f1306a74b86",
+              "method": "full_document_no_ex_date_role_expression",
+              "scope": "this_announcement_only"
+            }
+          },
+          "legacy_case_state": "awaiting_event_signoff",
+          "raw_prediction": {
+            "action_type": "SPECIAL_CASH_DIVIDEND",
+            "fields": {
+              "amount_per_share": "2",
+              "record_date": "2025-09-23",
+              "payment_date": "2025-09-30",
+              "currency": "USD",
+              "is_special": true,
+              "status": "announced",
+              "share_class": "COMMON",
+              "issuer_identity": {
+                "ticker": "BGSF",
+                "cik": "0001474903",
+                "name": "BGSF, INC."
+              },
+              "ex_date": null
+            },
+            "field_status": {
+              "amount_per_share": "PRESENT",
+              "currency": "DERIVED",
+              "ex_date": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "issuer_identity": "PRESENT",
+              "record_date": "PRESENT",
+              "payment_date": "PRESENT",
+              "is_special": "PRESENT",
+              "status": "PRESENT",
+              "share_class": "PRESENT"
+            },
+            "field_basis": {
+              "currency": "symbol_derived",
+              "record_date": "explicit",
+              "payment_date": "explicit"
+            },
+            "currency_basis": "symbol_derived",
+            "ex_date_basis": null,
+            "direct_evidence": false,
+            "evidence_authority": "includes_derived",
+            "confidence": {
+              "level": "MEDIUM",
+              "direct_evidence": false,
+              "evidence_authority": "includes_derived",
+              "derived_fields": [
+                "currency"
+              ]
+            },
+            "quotes": {
+              "amount_per_share": "$2.00 per share",
+              "record_date": "$2.00 per share of common stock. This special dividend will be payable on September 30, 2025 to all stockholders of record as of the close of business on September 23, 2025. A copy of the press release is attached hereto as Exhibit 99.1 and is incorporated herein by refer",
+              "payment_date": "cash dividend of $2.00 per share of the Company’s common stock, par value $0.01 (“ Common Stock ”), payable on September 30, 2025, to the holders of record of all of the issued and outstanding shares of Common Stock as of the clo",
+              "currency": "$2.00 per share",
+              "status": "ons for the specialized property management industry, today announced that its Board of Directors has authorized and declared a s"
+            },
+            "sources": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/bgsf-20250911.htm",
+                "form": "REGULATOR",
+                "filed": "2025-09-11",
+                "sha256": "1c4b511d132932f9b1150a54bbc2e701e3c561d19a144357b8e578bb23981e67"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/ex991pressreleasespecialdi.htm",
+                "form": "REGULATOR",
+                "filed": "2025-09-11",
+                "sha256": "ad34b8feac34f660f197377ac615a8d6dd01507f83e467ab4612deec72f30670"
+              }
+            ],
+            "origin": "llm+rule",
+            "case_state": "awaiting_event_signoff",
+            "issues": [],
+            "verdict_log": {
+              "amount_per_share": "confirmed",
+              "record_date": "confirmed",
+              "payment_date": "confirmed",
+              "currency": "confirmed"
+            },
+            "daily_anchor_extraction": [
+              "record_date",
+              "payment_date",
+              "payment_date"
+            ]
+          },
+          "primary_document_id": "83cd1e0defb80824f90117f3770c6f2cadf34e4447584e6f88452f1306a74b86",
+          "rejected_fields": []
+        }
+      ],
+      "rejected_documents": [],
+      "source_checks": [
+        {
+          "source_id": "sec",
+          "success": true,
+          "window_complete": true,
+          "pagination_complete": true,
+          "parse_complete": true,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": false,
+          "details": {
+            "scope": "EDGAR blind multi-CA filings and exhibits",
+            "complete": false,
+            "identity_source": "registered_cohort",
+            "cik": "1474903",
+            "identity_sha256": "d6a16cf3a02811fff1cee5b6d7ebb4598251eb7961db8886216639d1ad8141fe",
+            "status": "examined",
+            "matching_filings": 1,
+            "filings_attempted": 1,
+            "recent_list_oldest": "2009-10-21",
+            "older_index_not_examined": false,
+            "start_precedes_recent": false,
+            "budget_limited": false,
+            "max_documents_per_filing": 12,
+            "filings": [
+              {
+                "filed": "2025-09-11",
+                "form": "8-K",
+                "items": "8.01,9.01",
+                "accession": "0001474903-25-000122",
+                "primary_document": "bgsf-20250911.htm",
+                "selected": true
+              }
+            ],
+            "window_start": "2025-09-11",
+            "window_end": "2025-09-11",
+            "window_complete": true,
+            "pagination_complete": true,
+            "coverage_note": "Certified from actual submission/archive/index reads and document caps",
+            "parse_complete": true,
+            "expected_documents": 2,
+            "coverage_scope": "Configured EDGAR CA form set; all qualified documents in selected filings"
+          }
+        },
+        {
+          "source_id": "issuer_official",
+          "success": false,
+          "window_complete": false,
+          "pagination_complete": false,
+          "parse_complete": false,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": true,
+          "details": {
+            "status": "not_examined",
+            "dated_articles": [],
+            "archive_pages": []
+          }
+        }
+      ],
+      "run_mode": "live_original_full_chain",
+      "search_stop_reason": "PENDING_REVIEW",
+      "search_missing_fields": [
+        "ex_date"
+      ],
+      "requests_used": 5,
+      "request_budget": 80,
+      "core_field_rejections": [
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "field": "is_special",
+          "value": true,
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "field": "share_class",
+          "value": "COMMON",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        }
+      ],
+      "core_rejected_documents": [],
+      "planning_contract": "original-profile-contract",
+      "window_start": "2025-09-11",
+      "model_health": {
+        "status": "HEALTHY",
+        "succeeded": 2,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    },
+    {
+      "sweep_id": "9d0ae94b-f97e-4303-9f14-e424eb5db288:BGSF:2025-09-12",
+      "ticker": "BGSF",
+      "cutoff": "2025-09-12",
+      "policy_version": "daily-original-chain-v1",
+      "events_as_of": [
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "fields": {
+            "amount_per_share": "2",
+            "record_date": "2025-09-23",
+            "payment_date": "2025-09-30",
+            "currency": "USD",
+            "status": "announced",
+            "issuer_identity": {
+              "ticker": "BGSF",
+              "cik": "0001474903",
+              "name": "BGSF, INC."
+            }
+          },
+          "field_status": {
+            "amount_per_share": "PRESENT",
+            "record_date": "PRESENT",
+            "payment_date": "PRESENT",
+            "currency": "DERIVED",
+            "status": "PRESENT",
+            "issuer_identity": "PRESENT",
+            "ex_date": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+          },
+          "field_evidence": {
+            "amount_per_share": {
+              "document_id": "83cd1e0defb80824f90117f3770c6f2cadf34e4447584e6f88452f1306a74b86",
+              "quote": "$2.00 per share",
+              "span": [
+                2169,
+                2184
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/bgsf-20250911.htm",
+              "source_published_at": "2025-09-11",
+              "text_sha256": "7cdddaaf840c113b4487cd6d120bdd83fcf964b1b4630f621305089afe855032",
+              "status": "PRESENT"
+            },
+            "record_date": {
+              "document_id": "83cd1e0defb80824f90117f3770c6f2cadf34e4447584e6f88452f1306a74b86",
+              "quote": "$2.00 per share of common stock. This special dividend will be payable on September 30, 2025 to all stockholders of record as of the close of business on September 23, 2025. A copy of the press release is attached hereto as Exhibit 99.1 and is incorporated herein by refer",
+              "span": [
+                2169,
+                2441
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/bgsf-20250911.htm",
+              "source_published_at": "2025-09-11",
+              "text_sha256": "7cdddaaf840c113b4487cd6d120bdd83fcf964b1b4630f621305089afe855032",
+              "status": "PRESENT"
+            },
+            "payment_date": {
+              "document_id": "4231da0a798b25c0a37cd559b907f94f7597025a19b95b26dfa56b529ca0783e",
+              "quote": "cash dividend of $2.00 per share of the Company’s common stock, par value $0.01 (“ Common Stock ”), payable on September 30, 2025, to the holders of record of all of the issued and outstanding shares of Common Stock as of the clo",
+              "span": [
+                383,
+                612
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/ex991pressreleasespecialdi.htm",
+              "source_published_at": "2025-09-11",
+              "text_sha256": "5f5a17a228dbb2a11f6a57d3df4c9e44613706dd96a499980c613277e3281445",
+              "status": "PRESENT"
+            },
+            "currency": {
+              "document_id": "83cd1e0defb80824f90117f3770c6f2cadf34e4447584e6f88452f1306a74b86",
+              "quote": "$2.00 per share",
+              "span": [
+                2169,
+                2184
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/bgsf-20250911.htm",
+              "source_published_at": "2025-09-11",
+              "text_sha256": "7cdddaaf840c113b4487cd6d120bdd83fcf964b1b4630f621305089afe855032",
+              "status": "DERIVED",
+              "derivation": {
+                "rule_id": "us_symbol_currency_v1",
+                "inputs": [
+                  "83cd1e0defb80824f90117f3770c6f2cadf34e4447584e6f88452f1306a74b86"
+                ]
+              }
+            },
+            "status": {
+              "document_id": "4231da0a798b25c0a37cd559b907f94f7597025a19b95b26dfa56b529ca0783e",
+              "quote": "ons for the specialized property management industry, today announced that its Board of Directors has authorized and declared a s",
+              "span": [
+                247,
+                376
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/ex991pressreleasespecialdi.htm",
+              "source_published_at": "2025-09-11",
+              "text_sha256": "5f5a17a228dbb2a11f6a57d3df4c9e44613706dd96a499980c613277e3281445",
+              "status": "PRESENT"
+            },
+            "issuer_identity": {
+              "document_id": "83cd1e0defb80824f90117f3770c6f2cadf34e4447584e6f88452f1306a74b86",
+              "quote": "BGSF",
+              "span": [
+                39,
+                43
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/bgsf-20250911.htm",
+              "source_published_at": "2025-09-11",
+              "text_sha256": "7cdddaaf840c113b4487cd6d120bdd83fcf964b1b4630f621305089afe855032",
+              "status": "PRESENT"
+            }
+          },
+          "ticker": "BGSF",
+          "followup_status": "OPEN",
+          "missing_required": [
+            "ex_date"
+          ],
+          "known_at": "2025-09-11",
+          "last_announcement_id": "632d9059c68e61e968e4f7cd174245b1153fb63f8403e31ff125c43217db9a7b",
+          "downstream_ready": false,
+          "event_id": "f71e6e1d-5a57-4da1-ab11-1a584144d572",
+          "version": 1
+        },
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "fields": {
+            "status": "announced",
+            "target_identity": "Professional Division",
+            "acquirer_identity": "INSPYR Solutions",
+            "cash_term": "99000000",
+            "consideration_type": "cash"
+          },
+          "field_status": {
+            "status": "PRESENT",
+            "target_identity": "PRESENT",
+            "acquirer_identity": "PRESENT",
+            "cash_term": "PRESENT",
+            "consideration_type": "PRESENT",
+            "option_election": "UNRESOLVED",
+            "cash_ccy": "UNRESOLVED",
+            "stock_term": "UNRESOLVED",
+            "event_dates": "UNRESOLVED",
+            "receiving_security": "UNRESOLVED",
+            "receiving_currency": "UNRESOLVED"
+          },
+          "field_evidence": {
+            "status": {
+              "document_id": "00fdcdcd677ab3c1338b993907e815a6af29366b1e8d1d60baa55048c9005866",
+              "quote": "ons for the specialized property management industry, today announced the closing of its previously announced divestiture of its",
+              "span": [
+                291,
+                419
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000125/ex991pressreleaseinspyrclo.htm",
+              "source_published_at": "2025-09-12",
+              "text_sha256": "786c5ad4cec3429c41876b5f5943070c198268327e4d315f85f49f64623249a5",
+              "status": "PRESENT"
+            },
+            "target_identity": {
+              "document_id": "995ce9130c9589f996de7b55d90cb74756d5690d7e082af95db7bccd5e0ef6ba",
+              "quote": "Professional Division",
+              "span": [
+                3108,
+                3129
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000125/bgsf-20250908.htm",
+              "source_published_at": "2025-09-12",
+              "text_sha256": "cdd721c26fb8f0e7e40632a4034213777c85c0301aa78b4da84665fd5562b3a0",
+              "status": "PRESENT"
+            },
+            "acquirer_identity": {
+              "document_id": "995ce9130c9589f996de7b55d90cb74756d5690d7e082af95db7bccd5e0ef6ba",
+              "quote": "INSPYR Solutions",
+              "span": [
+                2555,
+                2571
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000125/bgsf-20250908.htm",
+              "source_published_at": "2025-09-12",
+              "text_sha256": "cdd721c26fb8f0e7e40632a4034213777c85c0301aa78b4da84665fd5562b3a0",
+              "status": "PRESENT"
+            },
+            "cash_term": {
+              "document_id": "995ce9130c9589f996de7b55d90cb74756d5690d7e082af95db7bccd5e0ef6ba",
+              "quote": "$99 million",
+              "span": [
+                3529,
+                3540
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000125/bgsf-20250908.htm",
+              "source_published_at": "2025-09-12",
+              "text_sha256": "cdd721c26fb8f0e7e40632a4034213777c85c0301aa78b4da84665fd5562b3a0",
+              "status": "PRESENT"
+            },
+            "consideration_type": {
+              "document_id": "00fdcdcd677ab3c1338b993907e815a6af29366b1e8d1d60baa55048c9005866",
+              "quote": "Solutions, a portfolio company of A&M Capital Partners, for cash of $99 million. Interim Co-CEOs Kelly Brown and Keith Schro",
+              "span": [
+                452,
+                576
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000125/ex991pressreleaseinspyrclo.htm",
+              "source_published_at": "2025-09-12",
+              "text_sha256": "786c5ad4cec3429c41876b5f5943070c198268327e4d315f85f49f64623249a5",
+              "status": "PRESENT"
+            }
+          },
+          "review_status": "PENDING_REVIEW",
+          "semantic_conflicts": [
+            "model_grounding_incomplete",
+            "rule_model_conflict"
+          ],
+          "ticker": "BGSF",
+          "followup_status": "OPEN_REVIEW",
+          "missing_required": [
+            "option_election",
+            "cash_ccy",
+            "stock_term",
+            "event_dates",
+            "receiving_security",
+            "receiving_currency"
+          ],
+          "known_at": "2025-09-12",
+          "last_announcement_id": "48c991a581fb96da731f1a87c2170eeeef37906ed901dc7401bddbc195d722b4",
+          "downstream_ready": false,
+          "event_id": "d0bffa63-933b-4f6e-9e6b-8ba749c23abb",
+          "version": 1
+        }
+      ],
+      "coverage_state": "PARTIAL",
+      "disclosure_result": "PENDING_REVIEW",
+      "missing_sources": [
+        "issuer_official"
+      ],
+      "pending_candidates": 1,
+      "message": "Pending review; coverage incomplete.",
+      "documents_checked": 3,
+      "new_announcements": 1,
+      "event_updates": 1,
+      "raw_predictions": [
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "fields": {
+            "status": "announced",
+            "target_identity": "Professional Division",
+            "acquirer_identity": "INSPYR Solutions",
+            "cash_term": "99000000",
+            "consideration_type": "cash"
+          },
+          "field_status": {
+            "target_identity": "PRESENT",
+            "acquirer_identity": "PRESENT",
+            "option_election": "UNRESOLVED",
+            "cash_term": "PRESENT",
+            "cash_ccy": "UNRESOLVED",
+            "stock_term": "UNRESOLVED",
+            "event_dates": "UNRESOLVED",
+            "receiving_security": "UNRESOLVED",
+            "receiving_currency": "UNRESOLVED",
+            "status": "PRESENT",
+            "consideration_type": "PRESENT"
+          },
+          "field_evidence": {
+            "status": {
+              "document_id": "00fdcdcd677ab3c1338b993907e815a6af29366b1e8d1d60baa55048c9005866",
+              "quote": "ons for the specialized property management industry, today announced the closing of its previously announced divestiture of its",
+              "span": [
+                291,
+                419
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000125/ex991pressreleaseinspyrclo.htm",
+              "source_published_at": "2025-09-12",
+              "text_sha256": "786c5ad4cec3429c41876b5f5943070c198268327e4d315f85f49f64623249a5",
+              "status": "PRESENT"
+            },
+            "target_identity": {
+              "document_id": "995ce9130c9589f996de7b55d90cb74756d5690d7e082af95db7bccd5e0ef6ba",
+              "quote": "Professional Division",
+              "span": [
+                3108,
+                3129
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000125/bgsf-20250908.htm",
+              "source_published_at": "2025-09-12",
+              "text_sha256": "cdd721c26fb8f0e7e40632a4034213777c85c0301aa78b4da84665fd5562b3a0",
+              "status": "PRESENT"
+            },
+            "acquirer_identity": {
+              "document_id": "995ce9130c9589f996de7b55d90cb74756d5690d7e082af95db7bccd5e0ef6ba",
+              "quote": "INSPYR Solutions",
+              "span": [
+                2555,
+                2571
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000125/bgsf-20250908.htm",
+              "source_published_at": "2025-09-12",
+              "text_sha256": "cdd721c26fb8f0e7e40632a4034213777c85c0301aa78b4da84665fd5562b3a0",
+              "status": "PRESENT"
+            },
+            "cash_term": {
+              "document_id": "995ce9130c9589f996de7b55d90cb74756d5690d7e082af95db7bccd5e0ef6ba",
+              "quote": "$99 million",
+              "span": [
+                3529,
+                3540
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000125/bgsf-20250908.htm",
+              "source_published_at": "2025-09-12",
+              "text_sha256": "cdd721c26fb8f0e7e40632a4034213777c85c0301aa78b4da84665fd5562b3a0",
+              "status": "PRESENT"
+            },
+            "consideration_type": {
+              "document_id": "00fdcdcd677ab3c1338b993907e815a6af29366b1e8d1d60baa55048c9005866",
+              "quote": "Solutions, a portfolio company of A&M Capital Partners, for cash of $99 million. Interim Co-CEOs Kelly Brown and Keith Schro",
+              "span": [
+                452,
+                576
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000125/ex991pressreleaseinspyrclo.htm",
+              "source_published_at": "2025-09-12",
+              "text_sha256": "786c5ad4cec3429c41876b5f5943070c198268327e4d315f85f49f64623249a5",
+              "status": "PRESENT"
+            }
+          },
+          "origin": "original_full_chain_with_v3_gate",
+          "component_key": "|||",
+          "reviewed_absences": {},
+          "legacy_case_state": "human_review_required",
+          "raw_prediction": {
+            "action_type": "MERGER_AND_ACQUISITION",
+            "fields": {
+              "completion_date": "2025-09-08",
+              "transaction_structure": "merger",
+              "status": "announced",
+              "target_identity": "Professional Division",
+              "acquirer_identity": "INSPYR Solutions",
+              "cash_term": "99000000",
+              "cash_ccy": "USD",
+              "consideration_type": "cash",
+              "stock_term": null,
+              "receiving_security": null,
+              "receiving_currency": null,
+              "event_dates": {
+                "completion_date": "2025-09-08",
+                "announcement_date": "2025-09-12"
+              },
+              "option_election": null
+            },
+            "field_status": {
+              "target_identity": "PRESENT",
+              "acquirer_identity": "PRESENT",
+              "option_election": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "cash_term": "PRESENT",
+              "cash_ccy": "DERIVED",
+              "stock_term": "NOT_APPLICABLE",
+              "event_dates": "PRESENT",
+              "receiving_security": "NOT_APPLICABLE",
+              "receiving_currency": "NOT_APPLICABLE",
+              "completion_date": "PRESENT",
+              "transaction_structure": "PRESENT",
+              "status": "PRESENT",
+              "consideration_type": "PRESENT"
+            },
+            "field_basis": {
+              "cash_ccy": "symbol_derived"
+            },
+            "currency_basis": "symbol_derived",
+            "ex_date_basis": null,
+            "direct_evidence": false,
+            "evidence_authority": "includes_derived",
+            "confidence": {
+              "level": "MEDIUM",
+              "direct_evidence": false,
+              "evidence_authority": "includes_derived",
+              "derived_fields": [
+                "cash_ccy"
+              ]
+            },
+            "quotes": {
+              "completion_date": "gsf-20250908 0001474903 False FY 2025 BGSF, INC. 0001474903 2025-09-08 2025-09-08 0001474903 2025-06-16 2025-06-16 UNITED STATES S",
+              "target_identity": "Professional Division",
+              "acquirer_identity": "INSPYR Solutions",
+              "cash_term": "$99 million",
+              "cash_ccy": "$99 million",
+              "consideration_type": "Solutions, a portfolio company of A&M Capital Partners, for cash of $99 million. Interim Co-CEOs Kelly Brown and Keith Schro",
+              "status": "ons for the specialized property management industry, today announced the closing of its previously announced divestiture of its "
+            },
+            "sources": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000125/bgsf-20250908.htm",
+                "form": "REGULATOR",
+                "filed": "2025-09-12",
+                "sha256": "9cc711dbb1797a39c5bbae4de7200b982bb1b02fffbc03e7643ef905b8fa4d8d"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000125/ex992unauditedproformafina.htm",
+                "form": "REGULATOR",
+                "filed": "2025-09-12",
+                "sha256": "bf028872384c0aa9014764cdd5557b3166e7d864c2c5807ed5b26ae5657f15be"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000125/ex991pressreleaseinspyrclo.htm",
+                "form": "REGULATOR",
+                "filed": "2025-09-12",
+                "sha256": "19a14368fda9337e2516a8aebf561a3742bbbe3decd070de082239527090bb58"
+              }
+            ],
+            "origin": "llm+rule",
+            "case_state": "human_review_required",
+            "issues": [
+              "model_grounding_incomplete",
+              "rule_model_conflict"
+            ],
+            "verdict_log": {
+              "target_identity": "added",
+              "acquirer_identity": "added",
+              "cash_term": "added",
+              "cash_ccy": "added"
+            }
+          },
+          "semantic_conflicts": [
+            "model_grounding_incomplete",
+            "rule_model_conflict"
+          ],
+          "primary_document_id": "995ce9130c9589f996de7b55d90cb74756d5690d7e082af95db7bccd5e0ef6ba"
+        }
+      ],
+      "accepted_predictions": [
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "fields": {
+            "status": "announced",
+            "target_identity": "Professional Division",
+            "acquirer_identity": "INSPYR Solutions",
+            "cash_term": "99000000",
+            "consideration_type": "cash"
+          },
+          "field_status": {
+            "status": "PRESENT",
+            "target_identity": "PRESENT",
+            "acquirer_identity": "PRESENT",
+            "cash_term": "PRESENT",
+            "consideration_type": "PRESENT",
+            "option_election": "UNRESOLVED",
+            "cash_ccy": "UNRESOLVED",
+            "stock_term": "UNRESOLVED",
+            "event_dates": "UNRESOLVED",
+            "receiving_security": "UNRESOLVED",
+            "receiving_currency": "UNRESOLVED"
+          },
+          "field_evidence": {
+            "status": {
+              "document_id": "00fdcdcd677ab3c1338b993907e815a6af29366b1e8d1d60baa55048c9005866",
+              "quote": "ons for the specialized property management industry, today announced the closing of its previously announced divestiture of its",
+              "span": [
+                291,
+                419
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000125/ex991pressreleaseinspyrclo.htm",
+              "source_published_at": "2025-09-12",
+              "text_sha256": "786c5ad4cec3429c41876b5f5943070c198268327e4d315f85f49f64623249a5",
+              "status": "PRESENT"
+            },
+            "target_identity": {
+              "document_id": "995ce9130c9589f996de7b55d90cb74756d5690d7e082af95db7bccd5e0ef6ba",
+              "quote": "Professional Division",
+              "span": [
+                3108,
+                3129
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000125/bgsf-20250908.htm",
+              "source_published_at": "2025-09-12",
+              "text_sha256": "cdd721c26fb8f0e7e40632a4034213777c85c0301aa78b4da84665fd5562b3a0",
+              "status": "PRESENT"
+            },
+            "acquirer_identity": {
+              "document_id": "995ce9130c9589f996de7b55d90cb74756d5690d7e082af95db7bccd5e0ef6ba",
+              "quote": "INSPYR Solutions",
+              "span": [
+                2555,
+                2571
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000125/bgsf-20250908.htm",
+              "source_published_at": "2025-09-12",
+              "text_sha256": "cdd721c26fb8f0e7e40632a4034213777c85c0301aa78b4da84665fd5562b3a0",
+              "status": "PRESENT"
+            },
+            "cash_term": {
+              "document_id": "995ce9130c9589f996de7b55d90cb74756d5690d7e082af95db7bccd5e0ef6ba",
+              "quote": "$99 million",
+              "span": [
+                3529,
+                3540
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000125/bgsf-20250908.htm",
+              "source_published_at": "2025-09-12",
+              "text_sha256": "cdd721c26fb8f0e7e40632a4034213777c85c0301aa78b4da84665fd5562b3a0",
+              "status": "PRESENT"
+            },
+            "consideration_type": {
+              "document_id": "00fdcdcd677ab3c1338b993907e815a6af29366b1e8d1d60baa55048c9005866",
+              "quote": "Solutions, a portfolio company of A&M Capital Partners, for cash of $99 million. Interim Co-CEOs Kelly Brown and Keith Schro",
+              "span": [
+                452,
+                576
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000125/ex991pressreleaseinspyrclo.htm",
+              "source_published_at": "2025-09-12",
+              "text_sha256": "786c5ad4cec3429c41876b5f5943070c198268327e4d315f85f49f64623249a5",
+              "status": "PRESENT"
+            }
+          },
+          "origin": "original_full_chain_with_v3_gate",
+          "component_key": "|||",
+          "reviewed_absences": {},
+          "legacy_case_state": "human_review_required",
+          "raw_prediction": {
+            "action_type": "MERGER_AND_ACQUISITION",
+            "fields": {
+              "completion_date": "2025-09-08",
+              "transaction_structure": "merger",
+              "status": "announced",
+              "target_identity": "Professional Division",
+              "acquirer_identity": "INSPYR Solutions",
+              "cash_term": "99000000",
+              "cash_ccy": "USD",
+              "consideration_type": "cash",
+              "stock_term": null,
+              "receiving_security": null,
+              "receiving_currency": null,
+              "event_dates": {
+                "completion_date": "2025-09-08",
+                "announcement_date": "2025-09-12"
+              },
+              "option_election": null
+            },
+            "field_status": {
+              "target_identity": "PRESENT",
+              "acquirer_identity": "PRESENT",
+              "option_election": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "cash_term": "PRESENT",
+              "cash_ccy": "DERIVED",
+              "stock_term": "NOT_APPLICABLE",
+              "event_dates": "PRESENT",
+              "receiving_security": "NOT_APPLICABLE",
+              "receiving_currency": "NOT_APPLICABLE",
+              "completion_date": "PRESENT",
+              "transaction_structure": "PRESENT",
+              "status": "PRESENT",
+              "consideration_type": "PRESENT"
+            },
+            "field_basis": {
+              "cash_ccy": "symbol_derived"
+            },
+            "currency_basis": "symbol_derived",
+            "ex_date_basis": null,
+            "direct_evidence": false,
+            "evidence_authority": "includes_derived",
+            "confidence": {
+              "level": "MEDIUM",
+              "direct_evidence": false,
+              "evidence_authority": "includes_derived",
+              "derived_fields": [
+                "cash_ccy"
+              ]
+            },
+            "quotes": {
+              "completion_date": "gsf-20250908 0001474903 False FY 2025 BGSF, INC. 0001474903 2025-09-08 2025-09-08 0001474903 2025-06-16 2025-06-16 UNITED STATES S",
+              "target_identity": "Professional Division",
+              "acquirer_identity": "INSPYR Solutions",
+              "cash_term": "$99 million",
+              "cash_ccy": "$99 million",
+              "consideration_type": "Solutions, a portfolio company of A&M Capital Partners, for cash of $99 million. Interim Co-CEOs Kelly Brown and Keith Schro",
+              "status": "ons for the specialized property management industry, today announced the closing of its previously announced divestiture of its "
+            },
+            "sources": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000125/bgsf-20250908.htm",
+                "form": "REGULATOR",
+                "filed": "2025-09-12",
+                "sha256": "9cc711dbb1797a39c5bbae4de7200b982bb1b02fffbc03e7643ef905b8fa4d8d"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000125/ex992unauditedproformafina.htm",
+                "form": "REGULATOR",
+                "filed": "2025-09-12",
+                "sha256": "bf028872384c0aa9014764cdd5557b3166e7d864c2c5807ed5b26ae5657f15be"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000125/ex991pressreleaseinspyrclo.htm",
+                "form": "REGULATOR",
+                "filed": "2025-09-12",
+                "sha256": "19a14368fda9337e2516a8aebf561a3742bbbe3decd070de082239527090bb58"
+              }
+            ],
+            "origin": "llm+rule",
+            "case_state": "human_review_required",
+            "issues": [
+              "model_grounding_incomplete",
+              "rule_model_conflict"
+            ],
+            "verdict_log": {
+              "target_identity": "added",
+              "acquirer_identity": "added",
+              "cash_term": "added",
+              "cash_ccy": "added"
+            }
+          },
+          "semantic_conflicts": [
+            "model_grounding_incomplete",
+            "rule_model_conflict"
+          ],
+          "primary_document_id": "995ce9130c9589f996de7b55d90cb74756d5690d7e082af95db7bccd5e0ef6ba",
+          "rejected_fields": []
+        }
+      ],
+      "rejected_documents": [],
+      "source_checks": [
+        {
+          "source_id": "sec",
+          "success": true,
+          "window_complete": true,
+          "pagination_complete": true,
+          "parse_complete": true,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": false,
+          "details": {
+            "scope": "EDGAR blind multi-CA filings and exhibits",
+            "complete": false,
+            "identity_source": "registered_cohort",
+            "cik": "1474903",
+            "identity_sha256": "d6a16cf3a02811fff1cee5b6d7ebb4598251eb7961db8886216639d1ad8141fe",
+            "status": "examined",
+            "matching_filings": 2,
+            "filings_attempted": 2,
+            "recent_list_oldest": "2009-10-21",
+            "older_index_not_examined": false,
+            "start_precedes_recent": false,
+            "budget_limited": false,
+            "max_documents_per_filing": 12,
+            "filings": [
+              {
+                "filed": "2025-09-12",
+                "form": "8-K",
+                "items": "1.02,2.01,7.01,9.01",
+                "accession": "0001474903-25-000125",
+                "primary_document": "bgsf-20250908.htm",
+                "selected": true
+              },
+              {
+                "filed": "2025-09-11",
+                "form": "8-K",
+                "items": "8.01,9.01",
+                "accession": "0001474903-25-000122",
+                "primary_document": "bgsf-20250911.htm",
+                "selected": true
+              }
+            ],
+            "window_start": "2025-09-11",
+            "window_end": "2025-09-12",
+            "window_complete": true,
+            "pagination_complete": true,
+            "coverage_note": "Certified from actual submission/archive/index reads and document caps",
+            "parse_complete": true,
+            "expected_documents": 5,
+            "coverage_scope": "Configured EDGAR CA form set; all qualified documents in selected filings"
+          }
+        },
+        {
+          "source_id": "issuer_official",
+          "success": false,
+          "window_complete": false,
+          "pagination_complete": false,
+          "parse_complete": false,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": true,
+          "details": {
+            "status": "not_examined",
+            "dated_articles": [],
+            "archive_pages": []
+          }
+        }
+      ],
+      "run_mode": "live_original_full_chain",
+      "search_stop_reason": "PENDING_REVIEW",
+      "search_missing_fields": [
+        "cash_ccy",
+        "event_dates",
+        "option_election",
+        "receiving_currency",
+        "receiving_security",
+        "stock_term"
+      ],
+      "requests_used": 9,
+      "request_budget": 80,
+      "core_field_rejections": [
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "field": "completion_date",
+          "value": "2025-09-08",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "field": "transaction_structure",
+          "value": "merger",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "field": "cash_ccy",
+          "value": "USD",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "field": "event_dates",
+          "value": {
+            "completion_date": "2025-09-08",
+            "announcement_date": "2025-09-12"
+          },
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        }
+      ],
+      "core_rejected_documents": [],
+      "planning_contract": "original-profile-contract",
+      "window_start": "2025-09-11",
+      "model_health": {
+        "status": "HEALTHY",
+        "succeeded": 3,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    },
+    {
+      "sweep_id": "9d0ae94b-f97e-4303-9f14-e424eb5db288:BGSF:2025-09-13",
+      "ticker": "BGSF",
+      "cutoff": "2025-09-13",
+      "policy_version": "daily-original-chain-v1",
+      "events_as_of": [
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "fields": {
+            "amount_per_share": "2",
+            "record_date": "2025-09-23",
+            "payment_date": "2025-09-30",
+            "currency": "USD",
+            "status": "announced",
+            "issuer_identity": {
+              "ticker": "BGSF",
+              "cik": "0001474903",
+              "name": "BGSF, INC."
+            }
+          },
+          "field_status": {
+            "amount_per_share": "PRESENT",
+            "record_date": "PRESENT",
+            "payment_date": "PRESENT",
+            "currency": "DERIVED",
+            "status": "PRESENT",
+            "issuer_identity": "PRESENT",
+            "ex_date": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+          },
+          "field_evidence": {
+            "amount_per_share": {
+              "document_id": "83cd1e0defb80824f90117f3770c6f2cadf34e4447584e6f88452f1306a74b86",
+              "quote": "$2.00 per share",
+              "span": [
+                2169,
+                2184
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/bgsf-20250911.htm",
+              "source_published_at": "2025-09-11",
+              "text_sha256": "7cdddaaf840c113b4487cd6d120bdd83fcf964b1b4630f621305089afe855032",
+              "status": "PRESENT"
+            },
+            "record_date": {
+              "document_id": "83cd1e0defb80824f90117f3770c6f2cadf34e4447584e6f88452f1306a74b86",
+              "quote": "$2.00 per share of common stock. This special dividend will be payable on September 30, 2025 to all stockholders of record as of the close of business on September 23, 2025. A copy of the press release is attached hereto as Exhibit 99.1 and is incorporated herein by refer",
+              "span": [
+                2169,
+                2441
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/bgsf-20250911.htm",
+              "source_published_at": "2025-09-11",
+              "text_sha256": "7cdddaaf840c113b4487cd6d120bdd83fcf964b1b4630f621305089afe855032",
+              "status": "PRESENT"
+            },
+            "payment_date": {
+              "document_id": "4231da0a798b25c0a37cd559b907f94f7597025a19b95b26dfa56b529ca0783e",
+              "quote": "cash dividend of $2.00 per share of the Company’s common stock, par value $0.01 (“ Common Stock ”), payable on September 30, 2025, to the holders of record of all of the issued and outstanding shares of Common Stock as of the clo",
+              "span": [
+                383,
+                612
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/ex991pressreleasespecialdi.htm",
+              "source_published_at": "2025-09-11",
+              "text_sha256": "5f5a17a228dbb2a11f6a57d3df4c9e44613706dd96a499980c613277e3281445",
+              "status": "PRESENT"
+            },
+            "currency": {
+              "document_id": "83cd1e0defb80824f90117f3770c6f2cadf34e4447584e6f88452f1306a74b86",
+              "quote": "$2.00 per share",
+              "span": [
+                2169,
+                2184
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/bgsf-20250911.htm",
+              "source_published_at": "2025-09-11",
+              "text_sha256": "7cdddaaf840c113b4487cd6d120bdd83fcf964b1b4630f621305089afe855032",
+              "status": "DERIVED",
+              "derivation": {
+                "rule_id": "us_symbol_currency_v1",
+                "inputs": [
+                  "83cd1e0defb80824f90117f3770c6f2cadf34e4447584e6f88452f1306a74b86"
+                ]
+              }
+            },
+            "status": {
+              "document_id": "4231da0a798b25c0a37cd559b907f94f7597025a19b95b26dfa56b529ca0783e",
+              "quote": "ons for the specialized property management industry, today announced that its Board of Directors has authorized and declared a s",
+              "span": [
+                247,
+                376
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/ex991pressreleasespecialdi.htm",
+              "source_published_at": "2025-09-11",
+              "text_sha256": "5f5a17a228dbb2a11f6a57d3df4c9e44613706dd96a499980c613277e3281445",
+              "status": "PRESENT"
+            },
+            "issuer_identity": {
+              "document_id": "83cd1e0defb80824f90117f3770c6f2cadf34e4447584e6f88452f1306a74b86",
+              "quote": "BGSF",
+              "span": [
+                39,
+                43
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/bgsf-20250911.htm",
+              "source_published_at": "2025-09-11",
+              "text_sha256": "7cdddaaf840c113b4487cd6d120bdd83fcf964b1b4630f621305089afe855032",
+              "status": "PRESENT"
+            }
+          },
+          "ticker": "BGSF",
+          "followup_status": "OPEN",
+          "missing_required": [
+            "ex_date"
+          ],
+          "known_at": "2025-09-11",
+          "last_announcement_id": "632d9059c68e61e968e4f7cd174245b1153fb63f8403e31ff125c43217db9a7b",
+          "downstream_ready": false,
+          "event_id": "f71e6e1d-5a57-4da1-ab11-1a584144d572",
+          "version": 1
+        },
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "fields": {
+            "status": "announced",
+            "target_identity": "Professional Division",
+            "acquirer_identity": "INSPYR Solutions",
+            "cash_term": "99000000",
+            "consideration_type": "cash"
+          },
+          "field_status": {
+            "status": "PRESENT",
+            "target_identity": "PRESENT",
+            "acquirer_identity": "PRESENT",
+            "cash_term": "PRESENT",
+            "consideration_type": "PRESENT",
+            "option_election": "UNRESOLVED",
+            "cash_ccy": "UNRESOLVED",
+            "stock_term": "UNRESOLVED",
+            "event_dates": "UNRESOLVED",
+            "receiving_security": "UNRESOLVED",
+            "receiving_currency": "UNRESOLVED"
+          },
+          "field_evidence": {
+            "status": {
+              "document_id": "00fdcdcd677ab3c1338b993907e815a6af29366b1e8d1d60baa55048c9005866",
+              "quote": "ons for the specialized property management industry, today announced the closing of its previously announced divestiture of its",
+              "span": [
+                291,
+                419
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000125/ex991pressreleaseinspyrclo.htm",
+              "source_published_at": "2025-09-12",
+              "text_sha256": "786c5ad4cec3429c41876b5f5943070c198268327e4d315f85f49f64623249a5",
+              "status": "PRESENT"
+            },
+            "target_identity": {
+              "document_id": "995ce9130c9589f996de7b55d90cb74756d5690d7e082af95db7bccd5e0ef6ba",
+              "quote": "Professional Division",
+              "span": [
+                3108,
+                3129
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000125/bgsf-20250908.htm",
+              "source_published_at": "2025-09-12",
+              "text_sha256": "cdd721c26fb8f0e7e40632a4034213777c85c0301aa78b4da84665fd5562b3a0",
+              "status": "PRESENT"
+            },
+            "acquirer_identity": {
+              "document_id": "995ce9130c9589f996de7b55d90cb74756d5690d7e082af95db7bccd5e0ef6ba",
+              "quote": "INSPYR Solutions",
+              "span": [
+                2555,
+                2571
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000125/bgsf-20250908.htm",
+              "source_published_at": "2025-09-12",
+              "text_sha256": "cdd721c26fb8f0e7e40632a4034213777c85c0301aa78b4da84665fd5562b3a0",
+              "status": "PRESENT"
+            },
+            "cash_term": {
+              "document_id": "995ce9130c9589f996de7b55d90cb74756d5690d7e082af95db7bccd5e0ef6ba",
+              "quote": "$99 million",
+              "span": [
+                3529,
+                3540
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000125/bgsf-20250908.htm",
+              "source_published_at": "2025-09-12",
+              "text_sha256": "cdd721c26fb8f0e7e40632a4034213777c85c0301aa78b4da84665fd5562b3a0",
+              "status": "PRESENT"
+            },
+            "consideration_type": {
+              "document_id": "00fdcdcd677ab3c1338b993907e815a6af29366b1e8d1d60baa55048c9005866",
+              "quote": "Solutions, a portfolio company of A&M Capital Partners, for cash of $99 million. Interim Co-CEOs Kelly Brown and Keith Schro",
+              "span": [
+                452,
+                576
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000125/ex991pressreleaseinspyrclo.htm",
+              "source_published_at": "2025-09-12",
+              "text_sha256": "786c5ad4cec3429c41876b5f5943070c198268327e4d315f85f49f64623249a5",
+              "status": "PRESENT"
+            }
+          },
+          "review_status": "PENDING_REVIEW",
+          "semantic_conflicts": [
+            "model_grounding_incomplete",
+            "rule_model_conflict"
+          ],
+          "ticker": "BGSF",
+          "followup_status": "OPEN_REVIEW",
+          "missing_required": [
+            "option_election",
+            "cash_ccy",
+            "stock_term",
+            "event_dates",
+            "receiving_security",
+            "receiving_currency"
+          ],
+          "known_at": "2025-09-12",
+          "last_announcement_id": "48c991a581fb96da731f1a87c2170eeeef37906ed901dc7401bddbc195d722b4",
+          "downstream_ready": false,
+          "event_id": "d0bffa63-933b-4f6e-9e6b-8ba749c23abb",
+          "version": 1
+        }
+      ],
+      "coverage_state": "PARTIAL",
+      "disclosure_result": "CHECK_PARTIAL_NO_NEW_DISCLOSURE_IN_CHECKED_SOURCES",
+      "missing_sources": [
+        "issuer_official"
+      ],
+      "pending_candidates": 0,
+      "message": "Checks partially completed; no new disclosure found in checked sources. Remaining sources require retry.",
+      "documents_checked": 0,
+      "new_announcements": 0,
+      "event_updates": 0,
+      "raw_predictions": [],
+      "accepted_predictions": [],
+      "rejected_documents": [],
+      "source_checks": [
+        {
+          "source_id": "sec",
+          "success": true,
+          "window_complete": true,
+          "pagination_complete": true,
+          "parse_complete": true,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": false,
+          "details": {
+            "scope": "EDGAR blind multi-CA filings and exhibits",
+            "complete": false,
+            "identity_source": "registered_cohort",
+            "cik": "1474903",
+            "identity_sha256": "d6a16cf3a02811fff1cee5b6d7ebb4598251eb7961db8886216639d1ad8141fe",
+            "status": "examined",
+            "matching_filings": 2,
+            "filings_attempted": 2,
+            "recent_list_oldest": "2009-10-21",
+            "older_index_not_examined": false,
+            "start_precedes_recent": false,
+            "budget_limited": false,
+            "max_documents_per_filing": 12,
+            "filings": [
+              {
+                "filed": "2025-09-12",
+                "form": "8-K",
+                "items": "1.02,2.01,7.01,9.01",
+                "accession": "0001474903-25-000125",
+                "primary_document": "bgsf-20250908.htm",
+                "selected": true
+              },
+              {
+                "filed": "2025-09-11",
+                "form": "8-K",
+                "items": "8.01,9.01",
+                "accession": "0001474903-25-000122",
+                "primary_document": "bgsf-20250911.htm",
+                "selected": true
+              }
+            ],
+            "window_start": "2025-09-11",
+            "window_end": "2025-09-13",
+            "window_complete": true,
+            "pagination_complete": true,
+            "coverage_note": "Certified from actual submission/archive/index reads and document caps",
+            "parse_complete": true,
+            "expected_documents": 5,
+            "coverage_scope": "Configured EDGAR CA form set; all qualified documents in selected filings"
+          }
+        },
+        {
+          "source_id": "issuer_official",
+          "success": false,
+          "window_complete": false,
+          "pagination_complete": false,
+          "parse_complete": false,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": true,
+          "details": {
+            "status": "not_examined",
+            "dated_articles": [],
+            "archive_pages": []
+          }
+        }
+      ],
+      "run_mode": "live_original_full_chain",
+      "search_stop_reason": "SOURCE_BLOCKED",
+      "search_missing_fields": [],
+      "requests_used": 9,
+      "request_budget": 80,
+      "core_field_rejections": [],
+      "core_rejected_documents": [],
+      "planning_contract": "original-profile-contract",
+      "window_start": "2025-09-11",
+      "model_health": {
+        "status": "NOT_REQUESTED",
+        "succeeded": 0,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    },
+    {
+      "sweep_id": "9d0ae94b-f97e-4303-9f14-e424eb5db288:BGSF:2025-09-14",
+      "ticker": "BGSF",
+      "cutoff": "2025-09-14",
+      "policy_version": "daily-original-chain-v1",
+      "events_as_of": [
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "fields": {
+            "amount_per_share": "2",
+            "record_date": "2025-09-23",
+            "payment_date": "2025-09-30",
+            "currency": "USD",
+            "status": "announced",
+            "issuer_identity": {
+              "ticker": "BGSF",
+              "cik": "0001474903",
+              "name": "BGSF, INC."
+            }
+          },
+          "field_status": {
+            "amount_per_share": "PRESENT",
+            "record_date": "PRESENT",
+            "payment_date": "PRESENT",
+            "currency": "DERIVED",
+            "status": "PRESENT",
+            "issuer_identity": "PRESENT",
+            "ex_date": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+          },
+          "field_evidence": {
+            "amount_per_share": {
+              "document_id": "83cd1e0defb80824f90117f3770c6f2cadf34e4447584e6f88452f1306a74b86",
+              "quote": "$2.00 per share",
+              "span": [
+                2169,
+                2184
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/bgsf-20250911.htm",
+              "source_published_at": "2025-09-11",
+              "text_sha256": "7cdddaaf840c113b4487cd6d120bdd83fcf964b1b4630f621305089afe855032",
+              "status": "PRESENT"
+            },
+            "record_date": {
+              "document_id": "83cd1e0defb80824f90117f3770c6f2cadf34e4447584e6f88452f1306a74b86",
+              "quote": "$2.00 per share of common stock. This special dividend will be payable on September 30, 2025 to all stockholders of record as of the close of business on September 23, 2025. A copy of the press release is attached hereto as Exhibit 99.1 and is incorporated herein by refer",
+              "span": [
+                2169,
+                2441
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/bgsf-20250911.htm",
+              "source_published_at": "2025-09-11",
+              "text_sha256": "7cdddaaf840c113b4487cd6d120bdd83fcf964b1b4630f621305089afe855032",
+              "status": "PRESENT"
+            },
+            "payment_date": {
+              "document_id": "4231da0a798b25c0a37cd559b907f94f7597025a19b95b26dfa56b529ca0783e",
+              "quote": "cash dividend of $2.00 per share of the Company’s common stock, par value $0.01 (“ Common Stock ”), payable on September 30, 2025, to the holders of record of all of the issued and outstanding shares of Common Stock as of the clo",
+              "span": [
+                383,
+                612
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/ex991pressreleasespecialdi.htm",
+              "source_published_at": "2025-09-11",
+              "text_sha256": "5f5a17a228dbb2a11f6a57d3df4c9e44613706dd96a499980c613277e3281445",
+              "status": "PRESENT"
+            },
+            "currency": {
+              "document_id": "83cd1e0defb80824f90117f3770c6f2cadf34e4447584e6f88452f1306a74b86",
+              "quote": "$2.00 per share",
+              "span": [
+                2169,
+                2184
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/bgsf-20250911.htm",
+              "source_published_at": "2025-09-11",
+              "text_sha256": "7cdddaaf840c113b4487cd6d120bdd83fcf964b1b4630f621305089afe855032",
+              "status": "DERIVED",
+              "derivation": {
+                "rule_id": "us_symbol_currency_v1",
+                "inputs": [
+                  "83cd1e0defb80824f90117f3770c6f2cadf34e4447584e6f88452f1306a74b86"
+                ]
+              }
+            },
+            "status": {
+              "document_id": "4231da0a798b25c0a37cd559b907f94f7597025a19b95b26dfa56b529ca0783e",
+              "quote": "ons for the specialized property management industry, today announced that its Board of Directors has authorized and declared a s",
+              "span": [
+                247,
+                376
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/ex991pressreleasespecialdi.htm",
+              "source_published_at": "2025-09-11",
+              "text_sha256": "5f5a17a228dbb2a11f6a57d3df4c9e44613706dd96a499980c613277e3281445",
+              "status": "PRESENT"
+            },
+            "issuer_identity": {
+              "document_id": "83cd1e0defb80824f90117f3770c6f2cadf34e4447584e6f88452f1306a74b86",
+              "quote": "BGSF",
+              "span": [
+                39,
+                43
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/bgsf-20250911.htm",
+              "source_published_at": "2025-09-11",
+              "text_sha256": "7cdddaaf840c113b4487cd6d120bdd83fcf964b1b4630f621305089afe855032",
+              "status": "PRESENT"
+            }
+          },
+          "ticker": "BGSF",
+          "followup_status": "OPEN",
+          "missing_required": [
+            "ex_date"
+          ],
+          "known_at": "2025-09-11",
+          "last_announcement_id": "632d9059c68e61e968e4f7cd174245b1153fb63f8403e31ff125c43217db9a7b",
+          "downstream_ready": false,
+          "event_id": "f71e6e1d-5a57-4da1-ab11-1a584144d572",
+          "version": 1
+        },
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "fields": {
+            "status": "announced",
+            "target_identity": "Professional Division",
+            "acquirer_identity": "INSPYR Solutions",
+            "cash_term": "99000000",
+            "consideration_type": "cash"
+          },
+          "field_status": {
+            "status": "PRESENT",
+            "target_identity": "PRESENT",
+            "acquirer_identity": "PRESENT",
+            "cash_term": "PRESENT",
+            "consideration_type": "PRESENT",
+            "option_election": "UNRESOLVED",
+            "cash_ccy": "UNRESOLVED",
+            "stock_term": "UNRESOLVED",
+            "event_dates": "UNRESOLVED",
+            "receiving_security": "UNRESOLVED",
+            "receiving_currency": "UNRESOLVED"
+          },
+          "field_evidence": {
+            "status": {
+              "document_id": "00fdcdcd677ab3c1338b993907e815a6af29366b1e8d1d60baa55048c9005866",
+              "quote": "ons for the specialized property management industry, today announced the closing of its previously announced divestiture of its",
+              "span": [
+                291,
+                419
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000125/ex991pressreleaseinspyrclo.htm",
+              "source_published_at": "2025-09-12",
+              "text_sha256": "786c5ad4cec3429c41876b5f5943070c198268327e4d315f85f49f64623249a5",
+              "status": "PRESENT"
+            },
+            "target_identity": {
+              "document_id": "995ce9130c9589f996de7b55d90cb74756d5690d7e082af95db7bccd5e0ef6ba",
+              "quote": "Professional Division",
+              "span": [
+                3108,
+                3129
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000125/bgsf-20250908.htm",
+              "source_published_at": "2025-09-12",
+              "text_sha256": "cdd721c26fb8f0e7e40632a4034213777c85c0301aa78b4da84665fd5562b3a0",
+              "status": "PRESENT"
+            },
+            "acquirer_identity": {
+              "document_id": "995ce9130c9589f996de7b55d90cb74756d5690d7e082af95db7bccd5e0ef6ba",
+              "quote": "INSPYR Solutions",
+              "span": [
+                2555,
+                2571
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000125/bgsf-20250908.htm",
+              "source_published_at": "2025-09-12",
+              "text_sha256": "cdd721c26fb8f0e7e40632a4034213777c85c0301aa78b4da84665fd5562b3a0",
+              "status": "PRESENT"
+            },
+            "cash_term": {
+              "document_id": "995ce9130c9589f996de7b55d90cb74756d5690d7e082af95db7bccd5e0ef6ba",
+              "quote": "$99 million",
+              "span": [
+                3529,
+                3540
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000125/bgsf-20250908.htm",
+              "source_published_at": "2025-09-12",
+              "text_sha256": "cdd721c26fb8f0e7e40632a4034213777c85c0301aa78b4da84665fd5562b3a0",
+              "status": "PRESENT"
+            },
+            "consideration_type": {
+              "document_id": "00fdcdcd677ab3c1338b993907e815a6af29366b1e8d1d60baa55048c9005866",
+              "quote": "Solutions, a portfolio company of A&M Capital Partners, for cash of $99 million. Interim Co-CEOs Kelly Brown and Keith Schro",
+              "span": [
+                452,
+                576
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000125/ex991pressreleaseinspyrclo.htm",
+              "source_published_at": "2025-09-12",
+              "text_sha256": "786c5ad4cec3429c41876b5f5943070c198268327e4d315f85f49f64623249a5",
+              "status": "PRESENT"
+            }
+          },
+          "review_status": "PENDING_REVIEW",
+          "semantic_conflicts": [
+            "model_grounding_incomplete",
+            "rule_model_conflict"
+          ],
+          "ticker": "BGSF",
+          "followup_status": "OPEN_REVIEW",
+          "missing_required": [
+            "option_election",
+            "cash_ccy",
+            "stock_term",
+            "event_dates",
+            "receiving_security",
+            "receiving_currency"
+          ],
+          "known_at": "2025-09-12",
+          "last_announcement_id": "48c991a581fb96da731f1a87c2170eeeef37906ed901dc7401bddbc195d722b4",
+          "downstream_ready": false,
+          "event_id": "d0bffa63-933b-4f6e-9e6b-8ba749c23abb",
+          "version": 1
+        }
+      ],
+      "coverage_state": "PARTIAL",
+      "disclosure_result": "CHECK_PARTIAL_NO_NEW_DISCLOSURE_IN_CHECKED_SOURCES",
+      "missing_sources": [
+        "issuer_official"
+      ],
+      "pending_candidates": 0,
+      "message": "Checks partially completed; no new disclosure found in checked sources. Remaining sources require retry.",
+      "documents_checked": 0,
+      "new_announcements": 0,
+      "event_updates": 0,
+      "raw_predictions": [],
+      "accepted_predictions": [],
+      "rejected_documents": [],
+      "source_checks": [
+        {
+          "source_id": "sec",
+          "success": true,
+          "window_complete": true,
+          "pagination_complete": true,
+          "parse_complete": true,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": false,
+          "details": {
+            "scope": "EDGAR blind multi-CA filings and exhibits",
+            "complete": false,
+            "identity_source": "registered_cohort",
+            "cik": "1474903",
+            "identity_sha256": "d6a16cf3a02811fff1cee5b6d7ebb4598251eb7961db8886216639d1ad8141fe",
+            "status": "examined",
+            "matching_filings": 2,
+            "filings_attempted": 2,
+            "recent_list_oldest": "2009-10-21",
+            "older_index_not_examined": false,
+            "start_precedes_recent": false,
+            "budget_limited": false,
+            "max_documents_per_filing": 12,
+            "filings": [
+              {
+                "filed": "2025-09-12",
+                "form": "8-K",
+                "items": "1.02,2.01,7.01,9.01",
+                "accession": "0001474903-25-000125",
+                "primary_document": "bgsf-20250908.htm",
+                "selected": true
+              },
+              {
+                "filed": "2025-09-11",
+                "form": "8-K",
+                "items": "8.01,9.01",
+                "accession": "0001474903-25-000122",
+                "primary_document": "bgsf-20250911.htm",
+                "selected": true
+              }
+            ],
+            "window_start": "2025-09-11",
+            "window_end": "2025-09-14",
+            "window_complete": true,
+            "pagination_complete": true,
+            "coverage_note": "Certified from actual submission/archive/index reads and document caps",
+            "parse_complete": true,
+            "expected_documents": 5,
+            "coverage_scope": "Configured EDGAR CA form set; all qualified documents in selected filings"
+          }
+        },
+        {
+          "source_id": "issuer_official",
+          "success": false,
+          "window_complete": false,
+          "pagination_complete": false,
+          "parse_complete": false,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": true,
+          "details": {
+            "status": "not_examined",
+            "dated_articles": [],
+            "archive_pages": []
+          }
+        }
+      ],
+      "run_mode": "live_original_full_chain",
+      "search_stop_reason": "SOURCE_BLOCKED",
+      "search_missing_fields": [],
+      "requests_used": 9,
+      "request_budget": 80,
+      "core_field_rejections": [],
+      "core_rejected_documents": [],
+      "planning_contract": "original-profile-contract",
+      "window_start": "2025-09-11",
+      "model_health": {
+        "status": "NOT_REQUESTED",
+        "succeeded": 0,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    },
+    {
+      "sweep_id": "9d0ae94b-f97e-4303-9f14-e424eb5db288:BGSF:2025-09-15",
+      "ticker": "BGSF",
+      "cutoff": "2025-09-15",
+      "policy_version": "daily-original-chain-v1",
+      "events_as_of": [
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "fields": {
+            "amount_per_share": "2",
+            "record_date": "2025-09-23",
+            "payment_date": "2025-09-30",
+            "currency": "USD",
+            "status": "announced",
+            "issuer_identity": {
+              "ticker": "BGSF",
+              "cik": "0001474903",
+              "name": "BGSF, INC."
+            }
+          },
+          "field_status": {
+            "amount_per_share": "PRESENT",
+            "record_date": "PRESENT",
+            "payment_date": "PRESENT",
+            "currency": "DERIVED",
+            "status": "PRESENT",
+            "issuer_identity": "PRESENT",
+            "ex_date": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+          },
+          "field_evidence": {
+            "amount_per_share": {
+              "document_id": "83cd1e0defb80824f90117f3770c6f2cadf34e4447584e6f88452f1306a74b86",
+              "quote": "$2.00 per share",
+              "span": [
+                2169,
+                2184
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/bgsf-20250911.htm",
+              "source_published_at": "2025-09-11",
+              "text_sha256": "7cdddaaf840c113b4487cd6d120bdd83fcf964b1b4630f621305089afe855032",
+              "status": "PRESENT"
+            },
+            "record_date": {
+              "document_id": "83cd1e0defb80824f90117f3770c6f2cadf34e4447584e6f88452f1306a74b86",
+              "quote": "$2.00 per share of common stock. This special dividend will be payable on September 30, 2025 to all stockholders of record as of the close of business on September 23, 2025. A copy of the press release is attached hereto as Exhibit 99.1 and is incorporated herein by refer",
+              "span": [
+                2169,
+                2441
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/bgsf-20250911.htm",
+              "source_published_at": "2025-09-11",
+              "text_sha256": "7cdddaaf840c113b4487cd6d120bdd83fcf964b1b4630f621305089afe855032",
+              "status": "PRESENT"
+            },
+            "payment_date": {
+              "document_id": "4231da0a798b25c0a37cd559b907f94f7597025a19b95b26dfa56b529ca0783e",
+              "quote": "cash dividend of $2.00 per share of the Company’s common stock, par value $0.01 (“ Common Stock ”), payable on September 30, 2025, to the holders of record of all of the issued and outstanding shares of Common Stock as of the clo",
+              "span": [
+                383,
+                612
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/ex991pressreleasespecialdi.htm",
+              "source_published_at": "2025-09-11",
+              "text_sha256": "5f5a17a228dbb2a11f6a57d3df4c9e44613706dd96a499980c613277e3281445",
+              "status": "PRESENT"
+            },
+            "currency": {
+              "document_id": "83cd1e0defb80824f90117f3770c6f2cadf34e4447584e6f88452f1306a74b86",
+              "quote": "$2.00 per share",
+              "span": [
+                2169,
+                2184
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/bgsf-20250911.htm",
+              "source_published_at": "2025-09-11",
+              "text_sha256": "7cdddaaf840c113b4487cd6d120bdd83fcf964b1b4630f621305089afe855032",
+              "status": "DERIVED",
+              "derivation": {
+                "rule_id": "us_symbol_currency_v1",
+                "inputs": [
+                  "83cd1e0defb80824f90117f3770c6f2cadf34e4447584e6f88452f1306a74b86"
+                ]
+              }
+            },
+            "status": {
+              "document_id": "4231da0a798b25c0a37cd559b907f94f7597025a19b95b26dfa56b529ca0783e",
+              "quote": "ons for the specialized property management industry, today announced that its Board of Directors has authorized and declared a s",
+              "span": [
+                247,
+                376
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/ex991pressreleasespecialdi.htm",
+              "source_published_at": "2025-09-11",
+              "text_sha256": "5f5a17a228dbb2a11f6a57d3df4c9e44613706dd96a499980c613277e3281445",
+              "status": "PRESENT"
+            },
+            "issuer_identity": {
+              "document_id": "83cd1e0defb80824f90117f3770c6f2cadf34e4447584e6f88452f1306a74b86",
+              "quote": "BGSF",
+              "span": [
+                39,
+                43
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/bgsf-20250911.htm",
+              "source_published_at": "2025-09-11",
+              "text_sha256": "7cdddaaf840c113b4487cd6d120bdd83fcf964b1b4630f621305089afe855032",
+              "status": "PRESENT"
+            }
+          },
+          "ticker": "BGSF",
+          "followup_status": "OPEN",
+          "missing_required": [
+            "ex_date"
+          ],
+          "known_at": "2025-09-11",
+          "last_announcement_id": "632d9059c68e61e968e4f7cd174245b1153fb63f8403e31ff125c43217db9a7b",
+          "downstream_ready": false,
+          "event_id": "f71e6e1d-5a57-4da1-ab11-1a584144d572",
+          "version": 1
+        },
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "fields": {
+            "status": "announced",
+            "target_identity": "Professional Division",
+            "acquirer_identity": "INSPYR Solutions",
+            "cash_term": "99000000",
+            "consideration_type": "cash"
+          },
+          "field_status": {
+            "status": "PRESENT",
+            "target_identity": "PRESENT",
+            "acquirer_identity": "PRESENT",
+            "cash_term": "PRESENT",
+            "consideration_type": "PRESENT",
+            "option_election": "UNRESOLVED",
+            "cash_ccy": "UNRESOLVED",
+            "stock_term": "UNRESOLVED",
+            "event_dates": "UNRESOLVED",
+            "receiving_security": "UNRESOLVED",
+            "receiving_currency": "UNRESOLVED"
+          },
+          "field_evidence": {
+            "status": {
+              "document_id": "00fdcdcd677ab3c1338b993907e815a6af29366b1e8d1d60baa55048c9005866",
+              "quote": "ons for the specialized property management industry, today announced the closing of its previously announced divestiture of its",
+              "span": [
+                291,
+                419
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000125/ex991pressreleaseinspyrclo.htm",
+              "source_published_at": "2025-09-12",
+              "text_sha256": "786c5ad4cec3429c41876b5f5943070c198268327e4d315f85f49f64623249a5",
+              "status": "PRESENT"
+            },
+            "target_identity": {
+              "document_id": "995ce9130c9589f996de7b55d90cb74756d5690d7e082af95db7bccd5e0ef6ba",
+              "quote": "Professional Division",
+              "span": [
+                3108,
+                3129
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000125/bgsf-20250908.htm",
+              "source_published_at": "2025-09-12",
+              "text_sha256": "cdd721c26fb8f0e7e40632a4034213777c85c0301aa78b4da84665fd5562b3a0",
+              "status": "PRESENT"
+            },
+            "acquirer_identity": {
+              "document_id": "995ce9130c9589f996de7b55d90cb74756d5690d7e082af95db7bccd5e0ef6ba",
+              "quote": "INSPYR Solutions",
+              "span": [
+                2555,
+                2571
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000125/bgsf-20250908.htm",
+              "source_published_at": "2025-09-12",
+              "text_sha256": "cdd721c26fb8f0e7e40632a4034213777c85c0301aa78b4da84665fd5562b3a0",
+              "status": "PRESENT"
+            },
+            "cash_term": {
+              "document_id": "995ce9130c9589f996de7b55d90cb74756d5690d7e082af95db7bccd5e0ef6ba",
+              "quote": "$99 million",
+              "span": [
+                3529,
+                3540
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000125/bgsf-20250908.htm",
+              "source_published_at": "2025-09-12",
+              "text_sha256": "cdd721c26fb8f0e7e40632a4034213777c85c0301aa78b4da84665fd5562b3a0",
+              "status": "PRESENT"
+            },
+            "consideration_type": {
+              "document_id": "00fdcdcd677ab3c1338b993907e815a6af29366b1e8d1d60baa55048c9005866",
+              "quote": "Solutions, a portfolio company of A&M Capital Partners, for cash of $99 million. Interim Co-CEOs Kelly Brown and Keith Schro",
+              "span": [
+                452,
+                576
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000125/ex991pressreleaseinspyrclo.htm",
+              "source_published_at": "2025-09-12",
+              "text_sha256": "786c5ad4cec3429c41876b5f5943070c198268327e4d315f85f49f64623249a5",
+              "status": "PRESENT"
+            }
+          },
+          "review_status": "PENDING_REVIEW",
+          "semantic_conflicts": [
+            "model_grounding_incomplete",
+            "rule_model_conflict"
+          ],
+          "ticker": "BGSF",
+          "followup_status": "OPEN_REVIEW",
+          "missing_required": [
+            "option_election",
+            "cash_ccy",
+            "stock_term",
+            "event_dates",
+            "receiving_security",
+            "receiving_currency"
+          ],
+          "known_at": "2025-09-12",
+          "last_announcement_id": "48c991a581fb96da731f1a87c2170eeeef37906ed901dc7401bddbc195d722b4",
+          "downstream_ready": false,
+          "event_id": "d0bffa63-933b-4f6e-9e6b-8ba749c23abb",
+          "version": 1
+        }
+      ],
+      "coverage_state": "PARTIAL",
+      "disclosure_result": "CHECK_PARTIAL_NO_NEW_DISCLOSURE_IN_CHECKED_SOURCES",
+      "missing_sources": [
+        "issuer_official"
+      ],
+      "pending_candidates": 0,
+      "message": "Checks partially completed; no new disclosure found in checked sources. Remaining sources require retry.",
+      "documents_checked": 0,
+      "new_announcements": 0,
+      "event_updates": 0,
+      "raw_predictions": [],
+      "accepted_predictions": [],
+      "rejected_documents": [],
+      "source_checks": [
+        {
+          "source_id": "sec",
+          "success": true,
+          "window_complete": true,
+          "pagination_complete": true,
+          "parse_complete": true,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": false,
+          "details": {
+            "scope": "EDGAR blind multi-CA filings and exhibits",
+            "complete": false,
+            "identity_source": "registered_cohort",
+            "cik": "1474903",
+            "identity_sha256": "d6a16cf3a02811fff1cee5b6d7ebb4598251eb7961db8886216639d1ad8141fe",
+            "status": "examined",
+            "matching_filings": 2,
+            "filings_attempted": 2,
+            "recent_list_oldest": "2009-10-21",
+            "older_index_not_examined": false,
+            "start_precedes_recent": false,
+            "budget_limited": false,
+            "max_documents_per_filing": 12,
+            "filings": [
+              {
+                "filed": "2025-09-12",
+                "form": "8-K",
+                "items": "1.02,2.01,7.01,9.01",
+                "accession": "0001474903-25-000125",
+                "primary_document": "bgsf-20250908.htm",
+                "selected": true
+              },
+              {
+                "filed": "2025-09-11",
+                "form": "8-K",
+                "items": "8.01,9.01",
+                "accession": "0001474903-25-000122",
+                "primary_document": "bgsf-20250911.htm",
+                "selected": true
+              }
+            ],
+            "window_start": "2025-09-11",
+            "window_end": "2025-09-15",
+            "window_complete": true,
+            "pagination_complete": true,
+            "coverage_note": "Certified from actual submission/archive/index reads and document caps",
+            "parse_complete": true,
+            "expected_documents": 5,
+            "coverage_scope": "Configured EDGAR CA form set; all qualified documents in selected filings"
+          }
+        },
+        {
+          "source_id": "issuer_official",
+          "success": false,
+          "window_complete": false,
+          "pagination_complete": false,
+          "parse_complete": false,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": true,
+          "details": {
+            "status": "not_examined",
+            "dated_articles": [],
+            "archive_pages": []
+          }
+        }
+      ],
+      "run_mode": "live_original_full_chain",
+      "search_stop_reason": "SOURCE_BLOCKED",
+      "search_missing_fields": [],
+      "requests_used": 9,
+      "request_budget": 80,
+      "core_field_rejections": [],
+      "core_rejected_documents": [],
+      "planning_contract": "original-profile-contract",
+      "window_start": "2025-09-11",
+      "model_health": {
+        "status": "NOT_REQUESTED",
+        "succeeded": 0,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    },
+    {
+      "sweep_id": "9d0ae94b-f97e-4303-9f14-e424eb5db288:BGSF:2025-09-16",
+      "ticker": "BGSF",
+      "cutoff": "2025-09-16",
+      "policy_version": "daily-original-chain-v1",
+      "events_as_of": [
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "fields": {
+            "amount_per_share": "2",
+            "record_date": "2025-09-23",
+            "payment_date": "2025-09-30",
+            "currency": "USD",
+            "status": "announced",
+            "issuer_identity": {
+              "ticker": "BGSF",
+              "cik": "0001474903",
+              "name": "BGSF, INC."
+            }
+          },
+          "field_status": {
+            "amount_per_share": "PRESENT",
+            "record_date": "PRESENT",
+            "payment_date": "PRESENT",
+            "currency": "DERIVED",
+            "status": "PRESENT",
+            "issuer_identity": "PRESENT",
+            "ex_date": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+          },
+          "field_evidence": {
+            "amount_per_share": {
+              "document_id": "83cd1e0defb80824f90117f3770c6f2cadf34e4447584e6f88452f1306a74b86",
+              "quote": "$2.00 per share",
+              "span": [
+                2169,
+                2184
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/bgsf-20250911.htm",
+              "source_published_at": "2025-09-11",
+              "text_sha256": "7cdddaaf840c113b4487cd6d120bdd83fcf964b1b4630f621305089afe855032",
+              "status": "PRESENT"
+            },
+            "record_date": {
+              "document_id": "83cd1e0defb80824f90117f3770c6f2cadf34e4447584e6f88452f1306a74b86",
+              "quote": "$2.00 per share of common stock. This special dividend will be payable on September 30, 2025 to all stockholders of record as of the close of business on September 23, 2025. A copy of the press release is attached hereto as Exhibit 99.1 and is incorporated herein by refer",
+              "span": [
+                2169,
+                2441
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/bgsf-20250911.htm",
+              "source_published_at": "2025-09-11",
+              "text_sha256": "7cdddaaf840c113b4487cd6d120bdd83fcf964b1b4630f621305089afe855032",
+              "status": "PRESENT"
+            },
+            "payment_date": {
+              "document_id": "4231da0a798b25c0a37cd559b907f94f7597025a19b95b26dfa56b529ca0783e",
+              "quote": "cash dividend of $2.00 per share of the Company’s common stock, par value $0.01 (“ Common Stock ”), payable on September 30, 2025, to the holders of record of all of the issued and outstanding shares of Common Stock as of the clo",
+              "span": [
+                383,
+                612
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/ex991pressreleasespecialdi.htm",
+              "source_published_at": "2025-09-11",
+              "text_sha256": "5f5a17a228dbb2a11f6a57d3df4c9e44613706dd96a499980c613277e3281445",
+              "status": "PRESENT"
+            },
+            "currency": {
+              "document_id": "83cd1e0defb80824f90117f3770c6f2cadf34e4447584e6f88452f1306a74b86",
+              "quote": "$2.00 per share",
+              "span": [
+                2169,
+                2184
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/bgsf-20250911.htm",
+              "source_published_at": "2025-09-11",
+              "text_sha256": "7cdddaaf840c113b4487cd6d120bdd83fcf964b1b4630f621305089afe855032",
+              "status": "DERIVED",
+              "derivation": {
+                "rule_id": "us_symbol_currency_v1",
+                "inputs": [
+                  "83cd1e0defb80824f90117f3770c6f2cadf34e4447584e6f88452f1306a74b86"
+                ]
+              }
+            },
+            "status": {
+              "document_id": "4231da0a798b25c0a37cd559b907f94f7597025a19b95b26dfa56b529ca0783e",
+              "quote": "ons for the specialized property management industry, today announced that its Board of Directors has authorized and declared a s",
+              "span": [
+                247,
+                376
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/ex991pressreleasespecialdi.htm",
+              "source_published_at": "2025-09-11",
+              "text_sha256": "5f5a17a228dbb2a11f6a57d3df4c9e44613706dd96a499980c613277e3281445",
+              "status": "PRESENT"
+            },
+            "issuer_identity": {
+              "document_id": "83cd1e0defb80824f90117f3770c6f2cadf34e4447584e6f88452f1306a74b86",
+              "quote": "BGSF",
+              "span": [
+                39,
+                43
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/bgsf-20250911.htm",
+              "source_published_at": "2025-09-11",
+              "text_sha256": "7cdddaaf840c113b4487cd6d120bdd83fcf964b1b4630f621305089afe855032",
+              "status": "PRESENT"
+            }
+          },
+          "ticker": "BGSF",
+          "followup_status": "OPEN",
+          "missing_required": [
+            "ex_date"
+          ],
+          "known_at": "2025-09-11",
+          "last_announcement_id": "632d9059c68e61e968e4f7cd174245b1153fb63f8403e31ff125c43217db9a7b",
+          "downstream_ready": false,
+          "event_id": "f71e6e1d-5a57-4da1-ab11-1a584144d572",
+          "version": 1
+        },
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "fields": {
+            "status": "announced",
+            "target_identity": "Professional Division",
+            "acquirer_identity": "INSPYR Solutions",
+            "cash_term": "99000000",
+            "consideration_type": "cash"
+          },
+          "field_status": {
+            "status": "PRESENT",
+            "target_identity": "PRESENT",
+            "acquirer_identity": "PRESENT",
+            "cash_term": "PRESENT",
+            "consideration_type": "PRESENT",
+            "option_election": "UNRESOLVED",
+            "cash_ccy": "UNRESOLVED",
+            "stock_term": "UNRESOLVED",
+            "event_dates": "UNRESOLVED",
+            "receiving_security": "UNRESOLVED",
+            "receiving_currency": "UNRESOLVED"
+          },
+          "field_evidence": {
+            "status": {
+              "document_id": "00fdcdcd677ab3c1338b993907e815a6af29366b1e8d1d60baa55048c9005866",
+              "quote": "ons for the specialized property management industry, today announced the closing of its previously announced divestiture of its",
+              "span": [
+                291,
+                419
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000125/ex991pressreleaseinspyrclo.htm",
+              "source_published_at": "2025-09-12",
+              "text_sha256": "786c5ad4cec3429c41876b5f5943070c198268327e4d315f85f49f64623249a5",
+              "status": "PRESENT"
+            },
+            "target_identity": {
+              "document_id": "995ce9130c9589f996de7b55d90cb74756d5690d7e082af95db7bccd5e0ef6ba",
+              "quote": "Professional Division",
+              "span": [
+                3108,
+                3129
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000125/bgsf-20250908.htm",
+              "source_published_at": "2025-09-12",
+              "text_sha256": "cdd721c26fb8f0e7e40632a4034213777c85c0301aa78b4da84665fd5562b3a0",
+              "status": "PRESENT"
+            },
+            "acquirer_identity": {
+              "document_id": "995ce9130c9589f996de7b55d90cb74756d5690d7e082af95db7bccd5e0ef6ba",
+              "quote": "INSPYR Solutions",
+              "span": [
+                2555,
+                2571
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000125/bgsf-20250908.htm",
+              "source_published_at": "2025-09-12",
+              "text_sha256": "cdd721c26fb8f0e7e40632a4034213777c85c0301aa78b4da84665fd5562b3a0",
+              "status": "PRESENT"
+            },
+            "cash_term": {
+              "document_id": "995ce9130c9589f996de7b55d90cb74756d5690d7e082af95db7bccd5e0ef6ba",
+              "quote": "$99 million",
+              "span": [
+                3529,
+                3540
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000125/bgsf-20250908.htm",
+              "source_published_at": "2025-09-12",
+              "text_sha256": "cdd721c26fb8f0e7e40632a4034213777c85c0301aa78b4da84665fd5562b3a0",
+              "status": "PRESENT"
+            },
+            "consideration_type": {
+              "document_id": "00fdcdcd677ab3c1338b993907e815a6af29366b1e8d1d60baa55048c9005866",
+              "quote": "Solutions, a portfolio company of A&M Capital Partners, for cash of $99 million. Interim Co-CEOs Kelly Brown and Keith Schro",
+              "span": [
+                452,
+                576
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000125/ex991pressreleaseinspyrclo.htm",
+              "source_published_at": "2025-09-12",
+              "text_sha256": "786c5ad4cec3429c41876b5f5943070c198268327e4d315f85f49f64623249a5",
+              "status": "PRESENT"
+            }
+          },
+          "review_status": "PENDING_REVIEW",
+          "semantic_conflicts": [
+            "model_grounding_incomplete",
+            "rule_model_conflict"
+          ],
+          "ticker": "BGSF",
+          "followup_status": "OPEN_REVIEW",
+          "missing_required": [
+            "option_election",
+            "cash_ccy",
+            "stock_term",
+            "event_dates",
+            "receiving_security",
+            "receiving_currency"
+          ],
+          "known_at": "2025-09-12",
+          "last_announcement_id": "48c991a581fb96da731f1a87c2170eeeef37906ed901dc7401bddbc195d722b4",
+          "downstream_ready": false,
+          "event_id": "d0bffa63-933b-4f6e-9e6b-8ba749c23abb",
+          "version": 1
+        },
+        {
+          "action_type": "BUYBACK_OR_TENDER",
+          "fields": {
+            "event_stage": "execution",
+            "buyback_method": "tender",
+            "program_term": "40 years"
+          },
+          "field_status": {
+            "event_stage": "PRESENT",
+            "buyback_method": "PRESENT",
+            "program_term": "PRESENT",
+            "buyback_price": "UNRESOLVED",
+            "buyback_ratio": "UNRESOLVED",
+            "event_date": "UNRESOLVED"
+          },
+          "field_evidence": {
+            "event_stage": {
+              "document_id": "f8bd779caaf92ac83bef035aaba787adf02c290a63ef71d21444eec3f90033d0",
+              "quote": "y identify strategic priorities and lead the discussion and execution of strategy. Mr. Hailey works closely with senior managemen",
+              "span": [
+                24370,
+                24499
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000131/definproxy2024.htm",
+              "source_published_at": "2025-09-16",
+              "text_sha256": "4f6423c9b6ee3fab3f0c7252c61ff9ed84af6e7d513cc8cb31db12a1d49a30c6",
+              "status": "PRESENT"
+            },
+            "buyback_method": {
+              "document_id": "f8bd779caaf92ac83bef035aaba787adf02c290a63ef71d21444eec3f90033d0",
+              "quote": "curities; b. at any time during the 24-month period after a tender offer, merger, consolidation, sale of assets, or contested",
+              "span": [
+                125057,
+                125182
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000131/definproxy2024.htm",
+              "source_published_at": "2025-09-16",
+              "text_sha256": "4f6423c9b6ee3fab3f0c7252c61ff9ed84af6e7d513cc8cb31db12a1d49a30c6",
+              "status": "PRESENT"
+            },
+            "program_term": {
+              "document_id": "f8bd779caaf92ac83bef035aaba787adf02c290a63ef71d21444eec3f90033d0",
+              "quote": "xecutive Officer of the Company in July 2025, bringing over 40 years of executive leadership experience in accounting, corporate",
+              "span": [
+                48341,
+                48469
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000131/definproxy2024.htm",
+              "source_published_at": "2025-09-16",
+              "text_sha256": "4f6423c9b6ee3fab3f0c7252c61ff9ed84af6e7d513cc8cb31db12a1d49a30c6",
+              "status": "PRESENT"
+            }
+          },
+          "ticker": "BGSF",
+          "followup_status": "OPEN",
+          "missing_required": [
+            "buyback_price",
+            "buyback_ratio",
+            "event_date"
+          ],
+          "known_at": "2025-09-16",
+          "last_announcement_id": "7b81e1bd6b274688f1c49568e77854c05640ad89d4a40f458eefd2c8f48bd8a0",
+          "downstream_ready": false,
+          "event_id": "cd76dbf4-ea06-4ec8-919c-707d503e3b89",
+          "version": 1
+        },
+        {
+          "action_type": "DEMERGER_OR_SPIN_OFF",
+          "fields": {
+            "parent": "BGSF",
+            "parent_identity": {
+              "ticker": "BGSF",
+              "cik": "0001474903",
+              "name": "BGSF, INC."
+            }
+          },
+          "field_status": {
+            "parent": "PRESENT",
+            "parent_identity": "PRESENT",
+            "stock_rate": "UNRESOLVED",
+            "child_ticker": "UNRESOLVED",
+            "child_ccy": "UNRESOLVED",
+            "child_issuance": "UNRESOLVED",
+            "ex_date": "UNRESOLVED"
+          },
+          "field_evidence": {
+            "parent": {
+              "document_id": "f8bd779caaf92ac83bef035aaba787adf02c290a63ef71d21444eec3f90033d0",
+              "quote": "onal Materials Soliciting Material Pursuant to § 240.14a-12 BGSF, Inc. Payment of Filing Fee (Check the appropriate box): No",
+              "span": [
+                473,
+                597
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000131/definproxy2024.htm",
+              "source_published_at": "2025-09-16",
+              "text_sha256": "4f6423c9b6ee3fab3f0c7252c61ff9ed84af6e7d513cc8cb31db12a1d49a30c6",
+              "status": "PRESENT"
+            },
+            "parent_identity": {
+              "document_id": "f8bd779caaf92ac83bef035aaba787adf02c290a63ef71d21444eec3f90033d0",
+              "quote": "BGSF",
+              "span": [
+                533,
+                537
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000131/definproxy2024.htm",
+              "source_published_at": "2025-09-16",
+              "text_sha256": "4f6423c9b6ee3fab3f0c7252c61ff9ed84af6e7d513cc8cb31db12a1d49a30c6",
+              "status": "PRESENT"
+            }
+          },
+          "review_status": "PENDING_REVIEW",
+          "semantic_conflicts": [
+            "context_review_incomplete",
+            "rule_model_conflict"
+          ],
+          "ticker": "BGSF",
+          "followup_status": "OPEN_REVIEW",
+          "missing_required": [
+            "stock_rate",
+            "child_ticker",
+            "child_ccy",
+            "child_issuance",
+            "ex_date"
+          ],
+          "known_at": "2025-09-16",
+          "last_announcement_id": "282d74e5c402a1287aca34d24f632d0fa54bfbd029cd94bc0eb14f649f1eadb2",
+          "downstream_ready": false,
+          "event_id": "ecb3bb1b-625f-4673-8143-5c5e60849652",
+          "version": 1
+        }
+      ],
+      "coverage_state": "PARTIAL",
+      "disclosure_result": "PENDING_REVIEW",
+      "missing_sources": [
+        "issuer_official"
+      ],
+      "pending_candidates": 2,
+      "message": "Pending review; coverage incomplete.",
+      "documents_checked": 2,
+      "new_announcements": 2,
+      "event_updates": 2,
+      "raw_predictions": [
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "fields": {
+            "completion_date": "2025-02-05"
+          },
+          "field_status": {
+            "target_identity": "UNRESOLVED",
+            "acquirer_identity": "UNRESOLVED",
+            "option_election": "UNRESOLVED",
+            "cash_term": "UNRESOLVED",
+            "cash_ccy": "UNRESOLVED",
+            "stock_term": "UNRESOLVED",
+            "event_dates": "UNRESOLVED",
+            "receiving_security": "UNRESOLVED",
+            "receiving_currency": "UNRESOLVED",
+            "completion_date": "PRESENT"
+          },
+          "field_evidence": {
+            "completion_date": {
+              "document_id": "f8bd779caaf92ac83bef035aaba787adf02c290a63ef71d21444eec3f90033d0",
+              "quote": "egarding the beneficial ownership of our common stock as of February 5, 2025 by: ◦ each person, or group of affiliated persons, known by",
+              "span": [
+                116104,
+                116240
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000131/definproxy2024.htm",
+              "source_published_at": "2025-09-16",
+              "text_sha256": "4f6423c9b6ee3fab3f0c7252c61ff9ed84af6e7d513cc8cb31db12a1d49a30c6",
+              "status": "PRESENT"
+            }
+          },
+          "origin": "original_full_chain_with_v3_gate",
+          "component_key": "|||",
+          "reviewed_absences": {},
+          "legacy_case_state": "human_review_required",
+          "raw_prediction": {
+            "action_type": "MERGER_AND_ACQUISITION",
+            "fields": {
+              "completion_date": "2025-02-05",
+              "transaction_structure": "tender_offer",
+              "currency": "USD",
+              "status": "announced",
+              "acquirer_identity": "BGSF, INC.",
+              "event_dates": {
+                "completion_date": "2025-02-05",
+                "announcement_date": "2025-09-16"
+              },
+              "target_identity": null,
+              "option_election": null,
+              "cash_term": null,
+              "cash_ccy": null,
+              "stock_term": null,
+              "receiving_security": null,
+              "receiving_currency": null
+            },
+            "field_status": {
+              "target_identity": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "acquirer_identity": "PRESENT",
+              "option_election": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "cash_term": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "cash_ccy": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "stock_term": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "event_dates": "PRESENT",
+              "receiving_security": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "receiving_currency": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "completion_date": "PRESENT",
+              "transaction_structure": "PRESENT",
+              "currency": "PRESENT",
+              "status": "PRESENT"
+            },
+            "field_basis": {
+              "currency": "explicit"
+            },
+            "currency_basis": "explicit",
+            "ex_date_basis": null,
+            "direct_evidence": true,
+            "evidence_authority": "direct_only",
+            "confidence": {
+              "level": "MEDIUM",
+              "direct_evidence": true,
+              "evidence_authority": "direct_only",
+              "derived_fields": []
+            },
+            "quotes": {
+              "completion_date": "egarding the beneficial ownership of our common stock as of February 5, 2025 by: ◦ each person, or group of affiliated persons, known by"
+            },
+            "sources": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000131/definproxy2024.htm",
+                "form": "REGULATOR",
+                "filed": "2025-09-16",
+                "sha256": "ee8451e5ea3a937de918a8e7d623f65f453dc6f144e1d783c952cd8048377e07"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000132/definaddmaterials2024.htm",
+                "form": "REGULATOR",
+                "filed": "2025-09-16",
+                "sha256": "60450ea60cf87c5b7ab19f775607a8394eedc46aa21bfe4f53a129134c9a0587"
+              }
+            ],
+            "origin": "rule",
+            "case_state": "human_review_required",
+            "issues": [
+              "terms_incomplete"
+            ]
+          },
+          "primary_document_id": "f8bd779caaf92ac83bef035aaba787adf02c290a63ef71d21444eec3f90033d0"
+        },
+        {
+          "action_type": "BUYBACK_OR_TENDER",
+          "fields": {
+            "event_stage": "execution",
+            "buyback_method": "tender",
+            "program_term": "40 years"
+          },
+          "field_status": {
+            "buyback_price": "UNRESOLVED",
+            "buyback_ratio": "UNRESOLVED",
+            "event_date": "UNRESOLVED",
+            "event_stage": "PRESENT",
+            "buyback_method": "PRESENT",
+            "program_term": "PRESENT"
+          },
+          "field_evidence": {
+            "event_stage": {
+              "document_id": "f8bd779caaf92ac83bef035aaba787adf02c290a63ef71d21444eec3f90033d0",
+              "quote": "y identify strategic priorities and lead the discussion and execution of strategy. Mr. Hailey works closely with senior managemen",
+              "span": [
+                24370,
+                24499
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000131/definproxy2024.htm",
+              "source_published_at": "2025-09-16",
+              "text_sha256": "4f6423c9b6ee3fab3f0c7252c61ff9ed84af6e7d513cc8cb31db12a1d49a30c6",
+              "status": "PRESENT"
+            },
+            "buyback_method": {
+              "document_id": "f8bd779caaf92ac83bef035aaba787adf02c290a63ef71d21444eec3f90033d0",
+              "quote": "curities; b. at any time during the 24-month period after a tender offer, merger, consolidation, sale of assets, or contested",
+              "span": [
+                125057,
+                125182
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000131/definproxy2024.htm",
+              "source_published_at": "2025-09-16",
+              "text_sha256": "4f6423c9b6ee3fab3f0c7252c61ff9ed84af6e7d513cc8cb31db12a1d49a30c6",
+              "status": "PRESENT"
+            },
+            "program_term": {
+              "document_id": "f8bd779caaf92ac83bef035aaba787adf02c290a63ef71d21444eec3f90033d0",
+              "quote": "xecutive Officer of the Company in July 2025, bringing over 40 years of executive leadership experience in accounting, corporate",
+              "span": [
+                48341,
+                48469
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000131/definproxy2024.htm",
+              "source_published_at": "2025-09-16",
+              "text_sha256": "4f6423c9b6ee3fab3f0c7252c61ff9ed84af6e7d513cc8cb31db12a1d49a30c6",
+              "status": "PRESENT"
+            }
+          },
+          "origin": "original_full_chain_with_v3_gate",
+          "component_key": "|||",
+          "reviewed_absences": {},
+          "legacy_case_state": "human_review_required",
+          "raw_prediction": {
+            "action_type": "BUYBACK_OR_TENDER",
+            "fields": {
+              "event_stage": "execution",
+              "buyback_method": "tender",
+              "program_term": "40 years",
+              "status": "announced",
+              "event_date": "2025-09-16",
+              "buyback_price": null,
+              "buyback_ratio": null
+            },
+            "field_status": {
+              "buyback_price": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "buyback_ratio": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "event_date": "PRESENT",
+              "event_stage": "PRESENT",
+              "buyback_method": "PRESENT",
+              "program_term": "PRESENT",
+              "status": "PRESENT"
+            },
+            "field_basis": {},
+            "currency_basis": null,
+            "ex_date_basis": null,
+            "direct_evidence": true,
+            "evidence_authority": "direct_only",
+            "confidence": {
+              "level": "MEDIUM",
+              "direct_evidence": true,
+              "evidence_authority": "direct_only",
+              "derived_fields": []
+            },
+            "quotes": {
+              "event_stage": "y identify strategic priorities and lead the discussion and execution of strategy. Mr. Hailey works closely with senior managemen",
+              "buyback_method": "curities; b. at any time during the 24-month period after a tender offer, merger, consolidation, sale of assets, or contested ",
+              "program_term": "xecutive Officer of the Company in July 2025, bringing over 40 years of executive leadership experience in accounting, corporate"
+            },
+            "sources": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000131/definproxy2024.htm",
+                "form": "REGULATOR",
+                "filed": "2025-09-16",
+                "sha256": "ee8451e5ea3a937de918a8e7d623f65f453dc6f144e1d783c952cd8048377e07"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000132/definaddmaterials2024.htm",
+                "form": "REGULATOR",
+                "filed": "2025-09-16",
+                "sha256": "60450ea60cf87c5b7ab19f775607a8394eedc46aa21bfe4f53a129134c9a0587"
+              }
+            ],
+            "origin": "rule",
+            "case_state": "human_review_required",
+            "issues": [
+              "terms_incomplete"
+            ]
+          },
+          "primary_document_id": "f8bd779caaf92ac83bef035aaba787adf02c290a63ef71d21444eec3f90033d0"
+        },
+        {
+          "action_type": "DEMERGER_OR_SPIN_OFF",
+          "fields": {
+            "parent": "BGSF",
+            "parent_identity": {
+              "ticker": "BGSF",
+              "cik": "0001474903",
+              "name": "BGSF, INC."
+            }
+          },
+          "field_status": {
+            "stock_rate": "UNRESOLVED",
+            "child_ticker": "UNRESOLVED",
+            "child_ccy": "UNRESOLVED",
+            "child_issuance": "UNRESOLVED",
+            "ex_date": "UNRESOLVED",
+            "parent_identity": "PRESENT",
+            "parent": "PRESENT"
+          },
+          "field_evidence": {
+            "parent": {
+              "document_id": "f8bd779caaf92ac83bef035aaba787adf02c290a63ef71d21444eec3f90033d0",
+              "quote": "onal Materials Soliciting Material Pursuant to § 240.14a-12 BGSF, Inc. Payment of Filing Fee (Check the appropriate box): No",
+              "span": [
+                473,
+                597
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000131/definproxy2024.htm",
+              "source_published_at": "2025-09-16",
+              "text_sha256": "4f6423c9b6ee3fab3f0c7252c61ff9ed84af6e7d513cc8cb31db12a1d49a30c6",
+              "status": "PRESENT"
+            },
+            "parent_identity": {
+              "document_id": "f8bd779caaf92ac83bef035aaba787adf02c290a63ef71d21444eec3f90033d0",
+              "quote": "BGSF",
+              "span": [
+                533,
+                537
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000131/definproxy2024.htm",
+              "source_published_at": "2025-09-16",
+              "text_sha256": "4f6423c9b6ee3fab3f0c7252c61ff9ed84af6e7d513cc8cb31db12a1d49a30c6",
+              "status": "PRESENT"
+            }
+          },
+          "origin": "original_full_chain_with_v3_gate",
+          "component_key": "|||",
+          "reviewed_absences": {},
+          "legacy_case_state": "human_review_required",
+          "raw_prediction": {
+            "action_type": "DEMERGER_OR_SPIN_OFF",
+            "fields": {
+              "parent": "BGSF",
+              "status": "announced",
+              "parent_identity": {
+                "ticker": "BGSF",
+                "cik": "0001474903",
+                "name": "BGSF, INC."
+              },
+              "stock_rate": null,
+              "child_ticker": null,
+              "child_ccy": null,
+              "child_issuance": null,
+              "ex_date": null
+            },
+            "field_status": {
+              "stock_rate": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "child_ticker": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "child_ccy": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "child_issuance": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "ex_date": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "parent_identity": "PRESENT",
+              "parent": "PRESENT",
+              "status": "PRESENT"
+            },
+            "field_basis": {},
+            "currency_basis": null,
+            "ex_date_basis": null,
+            "direct_evidence": true,
+            "evidence_authority": "direct_only",
+            "confidence": {
+              "level": "MEDIUM",
+              "direct_evidence": true,
+              "evidence_authority": "direct_only",
+              "derived_fields": []
+            },
+            "quotes": {
+              "parent": "onal Materials Soliciting Material Pursuant to § 240.14a-12 BGSF, Inc. Payment of Filing Fee (Check the appropriate box): No"
+            },
+            "sources": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000131/definproxy2024.htm",
+                "form": "REGULATOR",
+                "filed": "2025-09-16",
+                "sha256": "ee8451e5ea3a937de918a8e7d623f65f453dc6f144e1d783c952cd8048377e07"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000132/definaddmaterials2024.htm",
+                "form": "REGULATOR",
+                "filed": "2025-09-16",
+                "sha256": "60450ea60cf87c5b7ab19f775607a8394eedc46aa21bfe4f53a129134c9a0587"
+              }
+            ],
+            "origin": "rule",
+            "case_state": "human_review_required",
+            "issues": [
+              "context_review_incomplete",
+              "rule_model_conflict",
+              "terms_incomplete"
+            ]
+          },
+          "semantic_conflicts": [
+            "context_review_incomplete",
+            "rule_model_conflict"
+          ],
+          "primary_document_id": "f8bd779caaf92ac83bef035aaba787adf02c290a63ef71d21444eec3f90033d0"
+        }
+      ],
+      "accepted_predictions": [
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "fields": {
+            "completion_date": "2025-02-05"
+          },
+          "field_status": {
+            "completion_date": "PRESENT",
+            "target_identity": "UNRESOLVED",
+            "acquirer_identity": "UNRESOLVED",
+            "option_election": "UNRESOLVED",
+            "cash_term": "UNRESOLVED",
+            "cash_ccy": "UNRESOLVED",
+            "stock_term": "UNRESOLVED",
+            "event_dates": "UNRESOLVED",
+            "receiving_security": "UNRESOLVED",
+            "receiving_currency": "UNRESOLVED"
+          },
+          "field_evidence": {
+            "completion_date": {
+              "document_id": "f8bd779caaf92ac83bef035aaba787adf02c290a63ef71d21444eec3f90033d0",
+              "quote": "egarding the beneficial ownership of our common stock as of February 5, 2025 by: ◦ each person, or group of affiliated persons, known by",
+              "span": [
+                116104,
+                116240
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000131/definproxy2024.htm",
+              "source_published_at": "2025-09-16",
+              "text_sha256": "4f6423c9b6ee3fab3f0c7252c61ff9ed84af6e7d513cc8cb31db12a1d49a30c6",
+              "status": "PRESENT"
+            }
+          },
+          "origin": "original_full_chain_with_v3_gate",
+          "component_key": "|||",
+          "reviewed_absences": {},
+          "legacy_case_state": "human_review_required",
+          "raw_prediction": {
+            "action_type": "MERGER_AND_ACQUISITION",
+            "fields": {
+              "completion_date": "2025-02-05",
+              "transaction_structure": "tender_offer",
+              "currency": "USD",
+              "status": "announced",
+              "acquirer_identity": "BGSF, INC.",
+              "event_dates": {
+                "completion_date": "2025-02-05",
+                "announcement_date": "2025-09-16"
+              },
+              "target_identity": null,
+              "option_election": null,
+              "cash_term": null,
+              "cash_ccy": null,
+              "stock_term": null,
+              "receiving_security": null,
+              "receiving_currency": null
+            },
+            "field_status": {
+              "target_identity": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "acquirer_identity": "PRESENT",
+              "option_election": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "cash_term": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "cash_ccy": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "stock_term": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "event_dates": "PRESENT",
+              "receiving_security": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "receiving_currency": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "completion_date": "PRESENT",
+              "transaction_structure": "PRESENT",
+              "currency": "PRESENT",
+              "status": "PRESENT"
+            },
+            "field_basis": {
+              "currency": "explicit"
+            },
+            "currency_basis": "explicit",
+            "ex_date_basis": null,
+            "direct_evidence": true,
+            "evidence_authority": "direct_only",
+            "confidence": {
+              "level": "MEDIUM",
+              "direct_evidence": true,
+              "evidence_authority": "direct_only",
+              "derived_fields": []
+            },
+            "quotes": {
+              "completion_date": "egarding the beneficial ownership of our common stock as of February 5, 2025 by: ◦ each person, or group of affiliated persons, known by"
+            },
+            "sources": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000131/definproxy2024.htm",
+                "form": "REGULATOR",
+                "filed": "2025-09-16",
+                "sha256": "ee8451e5ea3a937de918a8e7d623f65f453dc6f144e1d783c952cd8048377e07"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000132/definaddmaterials2024.htm",
+                "form": "REGULATOR",
+                "filed": "2025-09-16",
+                "sha256": "60450ea60cf87c5b7ab19f775607a8394eedc46aa21bfe4f53a129134c9a0587"
+              }
+            ],
+            "origin": "rule",
+            "case_state": "human_review_required",
+            "issues": [
+              "terms_incomplete"
+            ]
+          },
+          "primary_document_id": "f8bd779caaf92ac83bef035aaba787adf02c290a63ef71d21444eec3f90033d0",
+          "rejected_fields": []
+        },
+        {
+          "action_type": "BUYBACK_OR_TENDER",
+          "fields": {
+            "event_stage": "execution",
+            "buyback_method": "tender",
+            "program_term": "40 years"
+          },
+          "field_status": {
+            "event_stage": "PRESENT",
+            "buyback_method": "PRESENT",
+            "program_term": "PRESENT",
+            "buyback_price": "UNRESOLVED",
+            "buyback_ratio": "UNRESOLVED",
+            "event_date": "UNRESOLVED"
+          },
+          "field_evidence": {
+            "event_stage": {
+              "document_id": "f8bd779caaf92ac83bef035aaba787adf02c290a63ef71d21444eec3f90033d0",
+              "quote": "y identify strategic priorities and lead the discussion and execution of strategy. Mr. Hailey works closely with senior managemen",
+              "span": [
+                24370,
+                24499
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000131/definproxy2024.htm",
+              "source_published_at": "2025-09-16",
+              "text_sha256": "4f6423c9b6ee3fab3f0c7252c61ff9ed84af6e7d513cc8cb31db12a1d49a30c6",
+              "status": "PRESENT"
+            },
+            "buyback_method": {
+              "document_id": "f8bd779caaf92ac83bef035aaba787adf02c290a63ef71d21444eec3f90033d0",
+              "quote": "curities; b. at any time during the 24-month period after a tender offer, merger, consolidation, sale of assets, or contested",
+              "span": [
+                125057,
+                125182
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000131/definproxy2024.htm",
+              "source_published_at": "2025-09-16",
+              "text_sha256": "4f6423c9b6ee3fab3f0c7252c61ff9ed84af6e7d513cc8cb31db12a1d49a30c6",
+              "status": "PRESENT"
+            },
+            "program_term": {
+              "document_id": "f8bd779caaf92ac83bef035aaba787adf02c290a63ef71d21444eec3f90033d0",
+              "quote": "xecutive Officer of the Company in July 2025, bringing over 40 years of executive leadership experience in accounting, corporate",
+              "span": [
+                48341,
+                48469
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000131/definproxy2024.htm",
+              "source_published_at": "2025-09-16",
+              "text_sha256": "4f6423c9b6ee3fab3f0c7252c61ff9ed84af6e7d513cc8cb31db12a1d49a30c6",
+              "status": "PRESENT"
+            }
+          },
+          "origin": "original_full_chain_with_v3_gate",
+          "component_key": "|||",
+          "reviewed_absences": {},
+          "legacy_case_state": "human_review_required",
+          "raw_prediction": {
+            "action_type": "BUYBACK_OR_TENDER",
+            "fields": {
+              "event_stage": "execution",
+              "buyback_method": "tender",
+              "program_term": "40 years",
+              "status": "announced",
+              "event_date": "2025-09-16",
+              "buyback_price": null,
+              "buyback_ratio": null
+            },
+            "field_status": {
+              "buyback_price": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "buyback_ratio": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "event_date": "PRESENT",
+              "event_stage": "PRESENT",
+              "buyback_method": "PRESENT",
+              "program_term": "PRESENT",
+              "status": "PRESENT"
+            },
+            "field_basis": {},
+            "currency_basis": null,
+            "ex_date_basis": null,
+            "direct_evidence": true,
+            "evidence_authority": "direct_only",
+            "confidence": {
+              "level": "MEDIUM",
+              "direct_evidence": true,
+              "evidence_authority": "direct_only",
+              "derived_fields": []
+            },
+            "quotes": {
+              "event_stage": "y identify strategic priorities and lead the discussion and execution of strategy. Mr. Hailey works closely with senior managemen",
+              "buyback_method": "curities; b. at any time during the 24-month period after a tender offer, merger, consolidation, sale of assets, or contested ",
+              "program_term": "xecutive Officer of the Company in July 2025, bringing over 40 years of executive leadership experience in accounting, corporate"
+            },
+            "sources": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000131/definproxy2024.htm",
+                "form": "REGULATOR",
+                "filed": "2025-09-16",
+                "sha256": "ee8451e5ea3a937de918a8e7d623f65f453dc6f144e1d783c952cd8048377e07"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000132/definaddmaterials2024.htm",
+                "form": "REGULATOR",
+                "filed": "2025-09-16",
+                "sha256": "60450ea60cf87c5b7ab19f775607a8394eedc46aa21bfe4f53a129134c9a0587"
+              }
+            ],
+            "origin": "rule",
+            "case_state": "human_review_required",
+            "issues": [
+              "terms_incomplete"
+            ]
+          },
+          "primary_document_id": "f8bd779caaf92ac83bef035aaba787adf02c290a63ef71d21444eec3f90033d0",
+          "rejected_fields": []
+        },
+        {
+          "action_type": "DEMERGER_OR_SPIN_OFF",
+          "fields": {
+            "parent": "BGSF",
+            "parent_identity": {
+              "ticker": "BGSF",
+              "cik": "0001474903",
+              "name": "BGSF, INC."
+            }
+          },
+          "field_status": {
+            "parent": "PRESENT",
+            "parent_identity": "PRESENT",
+            "stock_rate": "UNRESOLVED",
+            "child_ticker": "UNRESOLVED",
+            "child_ccy": "UNRESOLVED",
+            "child_issuance": "UNRESOLVED",
+            "ex_date": "UNRESOLVED"
+          },
+          "field_evidence": {
+            "parent": {
+              "document_id": "f8bd779caaf92ac83bef035aaba787adf02c290a63ef71d21444eec3f90033d0",
+              "quote": "onal Materials Soliciting Material Pursuant to § 240.14a-12 BGSF, Inc. Payment of Filing Fee (Check the appropriate box): No",
+              "span": [
+                473,
+                597
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000131/definproxy2024.htm",
+              "source_published_at": "2025-09-16",
+              "text_sha256": "4f6423c9b6ee3fab3f0c7252c61ff9ed84af6e7d513cc8cb31db12a1d49a30c6",
+              "status": "PRESENT"
+            },
+            "parent_identity": {
+              "document_id": "f8bd779caaf92ac83bef035aaba787adf02c290a63ef71d21444eec3f90033d0",
+              "quote": "BGSF",
+              "span": [
+                533,
+                537
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000131/definproxy2024.htm",
+              "source_published_at": "2025-09-16",
+              "text_sha256": "4f6423c9b6ee3fab3f0c7252c61ff9ed84af6e7d513cc8cb31db12a1d49a30c6",
+              "status": "PRESENT"
+            }
+          },
+          "origin": "original_full_chain_with_v3_gate",
+          "component_key": "|||",
+          "reviewed_absences": {},
+          "legacy_case_state": "human_review_required",
+          "raw_prediction": {
+            "action_type": "DEMERGER_OR_SPIN_OFF",
+            "fields": {
+              "parent": "BGSF",
+              "status": "announced",
+              "parent_identity": {
+                "ticker": "BGSF",
+                "cik": "0001474903",
+                "name": "BGSF, INC."
+              },
+              "stock_rate": null,
+              "child_ticker": null,
+              "child_ccy": null,
+              "child_issuance": null,
+              "ex_date": null
+            },
+            "field_status": {
+              "stock_rate": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "child_ticker": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "child_ccy": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "child_issuance": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "ex_date": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "parent_identity": "PRESENT",
+              "parent": "PRESENT",
+              "status": "PRESENT"
+            },
+            "field_basis": {},
+            "currency_basis": null,
+            "ex_date_basis": null,
+            "direct_evidence": true,
+            "evidence_authority": "direct_only",
+            "confidence": {
+              "level": "MEDIUM",
+              "direct_evidence": true,
+              "evidence_authority": "direct_only",
+              "derived_fields": []
+            },
+            "quotes": {
+              "parent": "onal Materials Soliciting Material Pursuant to § 240.14a-12 BGSF, Inc. Payment of Filing Fee (Check the appropriate box): No"
+            },
+            "sources": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000131/definproxy2024.htm",
+                "form": "REGULATOR",
+                "filed": "2025-09-16",
+                "sha256": "ee8451e5ea3a937de918a8e7d623f65f453dc6f144e1d783c952cd8048377e07"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000132/definaddmaterials2024.htm",
+                "form": "REGULATOR",
+                "filed": "2025-09-16",
+                "sha256": "60450ea60cf87c5b7ab19f775607a8394eedc46aa21bfe4f53a129134c9a0587"
+              }
+            ],
+            "origin": "rule",
+            "case_state": "human_review_required",
+            "issues": [
+              "context_review_incomplete",
+              "rule_model_conflict",
+              "terms_incomplete"
+            ]
+          },
+          "semantic_conflicts": [
+            "context_review_incomplete",
+            "rule_model_conflict"
+          ],
+          "primary_document_id": "f8bd779caaf92ac83bef035aaba787adf02c290a63ef71d21444eec3f90033d0",
+          "rejected_fields": []
+        }
+      ],
+      "rejected_documents": [],
+      "source_checks": [
+        {
+          "source_id": "sec",
+          "success": true,
+          "window_complete": true,
+          "pagination_complete": true,
+          "parse_complete": true,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": false,
+          "details": {
+            "scope": "EDGAR blind multi-CA filings and exhibits",
+            "complete": false,
+            "identity_source": "registered_cohort",
+            "cik": "1474903",
+            "identity_sha256": "d6a16cf3a02811fff1cee5b6d7ebb4598251eb7961db8886216639d1ad8141fe",
+            "status": "examined",
+            "matching_filings": 4,
+            "filings_attempted": 4,
+            "recent_list_oldest": "2009-10-21",
+            "older_index_not_examined": false,
+            "start_precedes_recent": false,
+            "budget_limited": false,
+            "max_documents_per_filing": 12,
+            "filings": [
+              {
+                "filed": "2025-09-16",
+                "form": "DEF 14A",
+                "items": "",
+                "accession": "0001474903-25-000131",
+                "primary_document": "definproxy2024.htm",
+                "selected": true
+              },
+              {
+                "filed": "2025-09-16",
+                "form": "DEFA14A",
+                "items": "",
+                "accession": "0001474903-25-000132",
+                "primary_document": "definaddmaterials2024.htm",
+                "selected": true
+              },
+              {
+                "filed": "2025-09-12",
+                "form": "8-K",
+                "items": "1.02,2.01,7.01,9.01",
+                "accession": "0001474903-25-000125",
+                "primary_document": "bgsf-20250908.htm",
+                "selected": true
+              },
+              {
+                "filed": "2025-09-11",
+                "form": "8-K",
+                "items": "8.01,9.01",
+                "accession": "0001474903-25-000122",
+                "primary_document": "bgsf-20250911.htm",
+                "selected": true
+              }
+            ],
+            "window_start": "2025-09-11",
+            "window_end": "2025-09-16",
+            "window_complete": true,
+            "pagination_complete": true,
+            "coverage_note": "Certified from actual submission/archive/index reads and document caps",
+            "parse_complete": true,
+            "expected_documents": 7,
+            "coverage_scope": "Configured EDGAR CA form set; all qualified documents in selected filings"
+          }
+        },
+        {
+          "source_id": "issuer_official",
+          "success": false,
+          "window_complete": false,
+          "pagination_complete": false,
+          "parse_complete": false,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": true,
+          "details": {
+            "status": "not_examined",
+            "dated_articles": [],
+            "archive_pages": []
+          }
+        }
+      ],
+      "run_mode": "live_original_full_chain",
+      "search_stop_reason": "PENDING_REVIEW",
+      "search_missing_fields": [
+        "acquirer_identity",
+        "buyback_price",
+        "buyback_ratio",
+        "cash_ccy",
+        "cash_term",
+        "child_ccy",
+        "child_issuance",
+        "child_ticker",
+        "event_date",
+        "event_dates",
+        "ex_date",
+        "option_election",
+        "receiving_currency",
+        "receiving_security",
+        "stock_rate",
+        "stock_term",
+        "target_identity"
+      ],
+      "requests_used": 13,
+      "request_budget": 80,
+      "core_field_rejections": [
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "field": "transaction_structure",
+          "value": "tender_offer",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "field": "currency",
+          "value": "USD",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "field": "status",
+          "value": "announced",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "field": "acquirer_identity",
+          "value": "BGSF, INC.",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "field": "event_dates",
+          "value": {
+            "completion_date": "2025-02-05",
+            "announcement_date": "2025-09-16"
+          },
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "BUYBACK_OR_TENDER",
+          "field": "status",
+          "value": "announced",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "BUYBACK_OR_TENDER",
+          "field": "event_date",
+          "value": "2025-09-16",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "DEMERGER_OR_SPIN_OFF",
+          "field": "status",
+          "value": "announced",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        }
+      ],
+      "core_rejected_documents": [],
+      "planning_contract": "original-profile-contract",
+      "window_start": "2025-09-11",
+      "model_health": {
+        "status": "HEALTHY",
+        "succeeded": 7,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    }
+  ],
+  "events": [
+    {
+      "action_type": "SPECIAL_CASH_DIVIDEND",
+      "fields": {
+        "amount_per_share": "2",
+        "record_date": "2025-09-23",
+        "payment_date": "2025-09-30",
+        "currency": "USD",
+        "status": "announced",
+        "issuer_identity": {
+          "ticker": "BGSF",
+          "cik": "0001474903",
+          "name": "BGSF, INC."
+        }
+      },
+      "field_status": {
+        "amount_per_share": "PRESENT",
+        "record_date": "PRESENT",
+        "payment_date": "PRESENT",
+        "currency": "DERIVED",
+        "status": "PRESENT",
+        "issuer_identity": "PRESENT",
+        "ex_date": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+      },
+      "field_evidence": {
+        "amount_per_share": {
+          "document_id": "83cd1e0defb80824f90117f3770c6f2cadf34e4447584e6f88452f1306a74b86",
+          "quote": "$2.00 per share",
+          "span": [
+            2169,
+            2184
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/bgsf-20250911.htm",
+          "source_published_at": "2025-09-11",
+          "text_sha256": "7cdddaaf840c113b4487cd6d120bdd83fcf964b1b4630f621305089afe855032",
+          "status": "PRESENT"
+        },
+        "record_date": {
+          "document_id": "83cd1e0defb80824f90117f3770c6f2cadf34e4447584e6f88452f1306a74b86",
+          "quote": "$2.00 per share of common stock. This special dividend will be payable on September 30, 2025 to all stockholders of record as of the close of business on September 23, 2025. A copy of the press release is attached hereto as Exhibit 99.1 and is incorporated herein by refer",
+          "span": [
+            2169,
+            2441
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/bgsf-20250911.htm",
+          "source_published_at": "2025-09-11",
+          "text_sha256": "7cdddaaf840c113b4487cd6d120bdd83fcf964b1b4630f621305089afe855032",
+          "status": "PRESENT"
+        },
+        "payment_date": {
+          "document_id": "4231da0a798b25c0a37cd559b907f94f7597025a19b95b26dfa56b529ca0783e",
+          "quote": "cash dividend of $2.00 per share of the Company’s common stock, par value $0.01 (“ Common Stock ”), payable on September 30, 2025, to the holders of record of all of the issued and outstanding shares of Common Stock as of the clo",
+          "span": [
+            383,
+            612
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/ex991pressreleasespecialdi.htm",
+          "source_published_at": "2025-09-11",
+          "text_sha256": "5f5a17a228dbb2a11f6a57d3df4c9e44613706dd96a499980c613277e3281445",
+          "status": "PRESENT"
+        },
+        "currency": {
+          "document_id": "83cd1e0defb80824f90117f3770c6f2cadf34e4447584e6f88452f1306a74b86",
+          "quote": "$2.00 per share",
+          "span": [
+            2169,
+            2184
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/bgsf-20250911.htm",
+          "source_published_at": "2025-09-11",
+          "text_sha256": "7cdddaaf840c113b4487cd6d120bdd83fcf964b1b4630f621305089afe855032",
+          "status": "DERIVED",
+          "derivation": {
+            "rule_id": "us_symbol_currency_v1",
+            "inputs": [
+              "83cd1e0defb80824f90117f3770c6f2cadf34e4447584e6f88452f1306a74b86"
+            ]
+          }
+        },
+        "status": {
+          "document_id": "4231da0a798b25c0a37cd559b907f94f7597025a19b95b26dfa56b529ca0783e",
+          "quote": "ons for the specialized property management industry, today announced that its Board of Directors has authorized and declared a s",
+          "span": [
+            247,
+            376
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/ex991pressreleasespecialdi.htm",
+          "source_published_at": "2025-09-11",
+          "text_sha256": "5f5a17a228dbb2a11f6a57d3df4c9e44613706dd96a499980c613277e3281445",
+          "status": "PRESENT"
+        },
+        "issuer_identity": {
+          "document_id": "83cd1e0defb80824f90117f3770c6f2cadf34e4447584e6f88452f1306a74b86",
+          "quote": "BGSF",
+          "span": [
+            39,
+            43
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/bgsf-20250911.htm",
+          "source_published_at": "2025-09-11",
+          "text_sha256": "7cdddaaf840c113b4487cd6d120bdd83fcf964b1b4630f621305089afe855032",
+          "status": "PRESENT"
+        }
+      },
+      "ticker": "BGSF",
+      "followup_status": "OPEN",
+      "missing_required": [
+        "ex_date"
+      ],
+      "known_at": "2025-09-11",
+      "last_announcement_id": "632d9059c68e61e968e4f7cd174245b1153fb63f8403e31ff125c43217db9a7b",
+      "downstream_ready": false,
+      "event_id": "f71e6e1d-5a57-4da1-ab11-1a584144d572",
+      "version": 1
+    },
+    {
+      "action_type": "MERGER_AND_ACQUISITION",
+      "fields": {
+        "status": "announced",
+        "target_identity": "Professional Division",
+        "acquirer_identity": "INSPYR Solutions",
+        "cash_term": "99000000",
+        "consideration_type": "cash"
+      },
+      "field_status": {
+        "status": "PRESENT",
+        "target_identity": "PRESENT",
+        "acquirer_identity": "PRESENT",
+        "cash_term": "PRESENT",
+        "consideration_type": "PRESENT",
+        "option_election": "UNRESOLVED",
+        "cash_ccy": "UNRESOLVED",
+        "stock_term": "UNRESOLVED",
+        "event_dates": "UNRESOLVED",
+        "receiving_security": "UNRESOLVED",
+        "receiving_currency": "UNRESOLVED"
+      },
+      "field_evidence": {
+        "status": {
+          "document_id": "00fdcdcd677ab3c1338b993907e815a6af29366b1e8d1d60baa55048c9005866",
+          "quote": "ons for the specialized property management industry, today announced the closing of its previously announced divestiture of its",
+          "span": [
+            291,
+            419
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000125/ex991pressreleaseinspyrclo.htm",
+          "source_published_at": "2025-09-12",
+          "text_sha256": "786c5ad4cec3429c41876b5f5943070c198268327e4d315f85f49f64623249a5",
+          "status": "PRESENT"
+        },
+        "target_identity": {
+          "document_id": "995ce9130c9589f996de7b55d90cb74756d5690d7e082af95db7bccd5e0ef6ba",
+          "quote": "Professional Division",
+          "span": [
+            3108,
+            3129
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000125/bgsf-20250908.htm",
+          "source_published_at": "2025-09-12",
+          "text_sha256": "cdd721c26fb8f0e7e40632a4034213777c85c0301aa78b4da84665fd5562b3a0",
+          "status": "PRESENT"
+        },
+        "acquirer_identity": {
+          "document_id": "995ce9130c9589f996de7b55d90cb74756d5690d7e082af95db7bccd5e0ef6ba",
+          "quote": "INSPYR Solutions",
+          "span": [
+            2555,
+            2571
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000125/bgsf-20250908.htm",
+          "source_published_at": "2025-09-12",
+          "text_sha256": "cdd721c26fb8f0e7e40632a4034213777c85c0301aa78b4da84665fd5562b3a0",
+          "status": "PRESENT"
+        },
+        "cash_term": {
+          "document_id": "995ce9130c9589f996de7b55d90cb74756d5690d7e082af95db7bccd5e0ef6ba",
+          "quote": "$99 million",
+          "span": [
+            3529,
+            3540
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000125/bgsf-20250908.htm",
+          "source_published_at": "2025-09-12",
+          "text_sha256": "cdd721c26fb8f0e7e40632a4034213777c85c0301aa78b4da84665fd5562b3a0",
+          "status": "PRESENT"
+        },
+        "consideration_type": {
+          "document_id": "00fdcdcd677ab3c1338b993907e815a6af29366b1e8d1d60baa55048c9005866",
+          "quote": "Solutions, a portfolio company of A&M Capital Partners, for cash of $99 million. Interim Co-CEOs Kelly Brown and Keith Schro",
+          "span": [
+            452,
+            576
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000125/ex991pressreleaseinspyrclo.htm",
+          "source_published_at": "2025-09-12",
+          "text_sha256": "786c5ad4cec3429c41876b5f5943070c198268327e4d315f85f49f64623249a5",
+          "status": "PRESENT"
+        }
+      },
+      "review_status": "PENDING_REVIEW",
+      "semantic_conflicts": [
+        "model_grounding_incomplete",
+        "rule_model_conflict"
+      ],
+      "ticker": "BGSF",
+      "followup_status": "OPEN_REVIEW",
+      "missing_required": [
+        "option_election",
+        "cash_ccy",
+        "stock_term",
+        "event_dates",
+        "receiving_security",
+        "receiving_currency"
+      ],
+      "known_at": "2025-09-12",
+      "last_announcement_id": "48c991a581fb96da731f1a87c2170eeeef37906ed901dc7401bddbc195d722b4",
+      "downstream_ready": false,
+      "event_id": "d0bffa63-933b-4f6e-9e6b-8ba749c23abb",
+      "version": 1
+    },
+    {
+      "action_type": "BUYBACK_OR_TENDER",
+      "fields": {
+        "event_stage": "execution",
+        "buyback_method": "tender",
+        "program_term": "40 years"
+      },
+      "field_status": {
+        "event_stage": "PRESENT",
+        "buyback_method": "PRESENT",
+        "program_term": "PRESENT",
+        "buyback_price": "UNRESOLVED",
+        "buyback_ratio": "UNRESOLVED",
+        "event_date": "UNRESOLVED"
+      },
+      "field_evidence": {
+        "event_stage": {
+          "document_id": "f8bd779caaf92ac83bef035aaba787adf02c290a63ef71d21444eec3f90033d0",
+          "quote": "y identify strategic priorities and lead the discussion and execution of strategy. Mr. Hailey works closely with senior managemen",
+          "span": [
+            24370,
+            24499
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000131/definproxy2024.htm",
+          "source_published_at": "2025-09-16",
+          "text_sha256": "4f6423c9b6ee3fab3f0c7252c61ff9ed84af6e7d513cc8cb31db12a1d49a30c6",
+          "status": "PRESENT"
+        },
+        "buyback_method": {
+          "document_id": "f8bd779caaf92ac83bef035aaba787adf02c290a63ef71d21444eec3f90033d0",
+          "quote": "curities; b. at any time during the 24-month period after a tender offer, merger, consolidation, sale of assets, or contested",
+          "span": [
+            125057,
+            125182
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000131/definproxy2024.htm",
+          "source_published_at": "2025-09-16",
+          "text_sha256": "4f6423c9b6ee3fab3f0c7252c61ff9ed84af6e7d513cc8cb31db12a1d49a30c6",
+          "status": "PRESENT"
+        },
+        "program_term": {
+          "document_id": "f8bd779caaf92ac83bef035aaba787adf02c290a63ef71d21444eec3f90033d0",
+          "quote": "xecutive Officer of the Company in July 2025, bringing over 40 years of executive leadership experience in accounting, corporate",
+          "span": [
+            48341,
+            48469
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000131/definproxy2024.htm",
+          "source_published_at": "2025-09-16",
+          "text_sha256": "4f6423c9b6ee3fab3f0c7252c61ff9ed84af6e7d513cc8cb31db12a1d49a30c6",
+          "status": "PRESENT"
+        }
+      },
+      "ticker": "BGSF",
+      "followup_status": "OPEN",
+      "missing_required": [
+        "buyback_price",
+        "buyback_ratio",
+        "event_date"
+      ],
+      "known_at": "2025-09-16",
+      "last_announcement_id": "7b81e1bd6b274688f1c49568e77854c05640ad89d4a40f458eefd2c8f48bd8a0",
+      "downstream_ready": false,
+      "event_id": "cd76dbf4-ea06-4ec8-919c-707d503e3b89",
+      "version": 1
+    },
+    {
+      "action_type": "DEMERGER_OR_SPIN_OFF",
+      "fields": {
+        "parent": "BGSF",
+        "parent_identity": {
+          "ticker": "BGSF",
+          "cik": "0001474903",
+          "name": "BGSF, INC."
+        }
+      },
+      "field_status": {
+        "parent": "PRESENT",
+        "parent_identity": "PRESENT",
+        "stock_rate": "UNRESOLVED",
+        "child_ticker": "UNRESOLVED",
+        "child_ccy": "UNRESOLVED",
+        "child_issuance": "UNRESOLVED",
+        "ex_date": "UNRESOLVED"
+      },
+      "field_evidence": {
+        "parent": {
+          "document_id": "f8bd779caaf92ac83bef035aaba787adf02c290a63ef71d21444eec3f90033d0",
+          "quote": "onal Materials Soliciting Material Pursuant to § 240.14a-12 BGSF, Inc. Payment of Filing Fee (Check the appropriate box): No",
+          "span": [
+            473,
+            597
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000131/definproxy2024.htm",
+          "source_published_at": "2025-09-16",
+          "text_sha256": "4f6423c9b6ee3fab3f0c7252c61ff9ed84af6e7d513cc8cb31db12a1d49a30c6",
+          "status": "PRESENT"
+        },
+        "parent_identity": {
+          "document_id": "f8bd779caaf92ac83bef035aaba787adf02c290a63ef71d21444eec3f90033d0",
+          "quote": "BGSF",
+          "span": [
+            533,
+            537
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000131/definproxy2024.htm",
+          "source_published_at": "2025-09-16",
+          "text_sha256": "4f6423c9b6ee3fab3f0c7252c61ff9ed84af6e7d513cc8cb31db12a1d49a30c6",
+          "status": "PRESENT"
+        }
+      },
+      "review_status": "PENDING_REVIEW",
+      "semantic_conflicts": [
+        "context_review_incomplete",
+        "rule_model_conflict"
+      ],
+      "ticker": "BGSF",
+      "followup_status": "OPEN_REVIEW",
+      "missing_required": [
+        "stock_rate",
+        "child_ticker",
+        "child_ccy",
+        "child_issuance",
+        "ex_date"
+      ],
+      "known_at": "2025-09-16",
+      "last_announcement_id": "282d74e5c402a1287aca34d24f632d0fa54bfbd029cd94bc0eb14f649f1eadb2",
+      "downstream_ready": false,
+      "event_id": "ecb3bb1b-625f-4673-8143-5c5e60849652",
+      "version": 1
+    }
+  ],
+  "model_enabled": true,
+  "usage": {
+    "calls": 12,
+    "cached_calls": 0,
+    "input_tokens": 8740,
+    "output_tokens": 1617
+  },
+  "usage_per_check": [
+    {
+      "cutoff": "2025-09-11",
+      "calls": 2,
+      "cached_calls": 0,
+      "input_tokens": 1192,
+      "output_tokens": 358,
+      "by_operation": {
+        "inspect_special_dividend_context": {
+          "calls": 2,
+          "cached": 0,
+          "skipped": 0,
+          "input_tokens": 1192,
+          "output_tokens": 358
+        }
+      },
+      "health": {
+        "status": "HEALTHY",
+        "succeeded": 2,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    },
+    {
+      "cutoff": "2025-09-12",
+      "calls": 3,
+      "cached_calls": 0,
+      "input_tokens": 2391,
+      "output_tokens": 436,
+      "by_operation": {
+        "inspect_merger_context": {
+          "calls": 3,
+          "cached": 0,
+          "skipped": 0,
+          "input_tokens": 2391,
+          "output_tokens": 436
+        }
+      },
+      "health": {
+        "status": "HEALTHY",
+        "succeeded": 3,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    },
+    {
+      "cutoff": "2025-09-13",
+      "calls": 0,
+      "cached_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "by_operation": {},
+      "health": {
+        "status": "NOT_REQUESTED",
+        "succeeded": 0,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    },
+    {
+      "cutoff": "2025-09-14",
+      "calls": 0,
+      "cached_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "by_operation": {},
+      "health": {
+        "status": "NOT_REQUESTED",
+        "succeeded": 0,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    },
+    {
+      "cutoff": "2025-09-15",
+      "calls": 0,
+      "cached_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "by_operation": {},
+      "health": {
+        "status": "NOT_REQUESTED",
+        "succeeded": 0,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    },
+    {
+      "cutoff": "2025-09-16",
+      "calls": 7,
+      "cached_calls": 0,
+      "input_tokens": 5157,
+      "output_tokens": 823,
+      "by_operation": {
+        "route_ca_families": {
+          "calls": 1,
+          "cached": 0,
+          "skipped": 0,
+          "input_tokens": 883,
+          "output_tokens": 38
+        },
+        "inspect_merger_context": {
+          "calls": 2,
+          "cached": 0,
+          "skipped": 0,
+          "input_tokens": 1636,
+          "output_tokens": 236
+        },
+        "inspect_buyback_context": {
+          "calls": 2,
+          "cached": 0,
+          "skipped": 0,
+          "input_tokens": 1400,
+          "output_tokens": 208
+        },
+        "inspect_spin_off_context": {
+          "calls": 2,
+          "cached": 0,
+          "skipped": 0,
+          "input_tokens": 1238,
+          "output_tokens": 341
+        }
+      },
+      "health": {
+        "status": "HEALTHY",
+        "succeeded": 7,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    }
+  ]
+}

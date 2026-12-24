@@ -1,0 +1,651 @@
+{
+  "proposals": [
+    {
+      "action_type": "RETURN_OF_CAPITAL",
+      "fields": {
+        "status": "reported",
+        "currency": "USD",
+        "issuer_identity": {
+          "ticker": "GNL",
+          "cik": "0001526113",
+          "name": "Global Net Lease, Inc."
+        }
+      },
+      "field_status": {
+        "amount_per_share": "UNRESOLVED",
+        "currency": "PRESENT",
+        "ex_date": "UNRESOLVED",
+        "official_capital_return_classification": "UNRESOLVED",
+        "issuer_identity": "PRESENT",
+        "status": "PRESENT"
+      },
+      "field_evidence": {
+        "status": {
+          "document_id": "556dad3c232bf3c8e66780c03da6537f6dcfc37d6b1b221ec9992f3a2f09125a",
+          "quote": "Exchange Act of 1934 Date of Report (Date of earliest event reported): February 2, 2026 Global Net Lease, Inc. (Exact name of re",
+          "span": [
+            581,
+            709
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1526113/000110465926008874/tm264611d1_8k.htm",
+          "source_published_at": "2026-02-02",
+          "text_sha256": "c03333feb46226a018afc4fd95d39daf624e540a2a6528c153251fa81f088bff",
+          "status": "PRESENT"
+        },
+        "currency": {
+          "document_id": "556dad3c232bf3c8e66780c03da6537f6dcfc37d6b1b221ec9992f3a2f09125a",
+          "quote": "p:SeriesEPreferredStockMember 2026-02-02 2026-02-02 iso4217:USD xbrli:shares iso4217:USD xbrli:shares UNITED STATES SECURIT",
+          "span": [
+            333,
+            456
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1526113/000110465926008874/tm264611d1_8k.htm",
+          "source_published_at": "2026-02-02",
+          "text_sha256": "c03333feb46226a018afc4fd95d39daf624e540a2a6528c153251fa81f088bff",
+          "status": "PRESENT"
+        },
+        "issuer_identity": {
+          "document_id": "556dad3c232bf3c8e66780c03da6537f6dcfc37d6b1b221ec9992f3a2f09125a",
+          "quote": "GNL",
+          "span": [
+            1862,
+            1865
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1526113/000110465926008874/tm264611d1_8k.htm",
+          "source_published_at": "2026-02-02",
+          "text_sha256": "c03333feb46226a018afc4fd95d39daf624e540a2a6528c153251fa81f088bff",
+          "status": "PRESENT"
+        }
+      },
+      "origin": "original_full_chain_with_v3_gate",
+      "component_key": "|||",
+      "reviewed_absences": {},
+      "legacy_case_state": "human_review_required",
+      "semantic_conflicts": [
+        "rule_model_conflict"
+      ],
+      "primary_document_id": "556dad3c232bf3c8e66780c03da6537f6dcfc37d6b1b221ec9992f3a2f09125a"
+    }
+  ],
+  "policy": {
+    "version": "sample-shared-core-v1",
+    "required_sources": [
+      "sec",
+      "issuer_official"
+    ],
+    "issuers": {
+      "GNL": {
+        "name": "Global Net Lease, Inc.",
+        "cik": 1526113,
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      }
+    }
+  },
+  "source_checks": [
+    {
+      "source_id": "sec",
+      "success": true,
+      "window_complete": false,
+      "pagination_complete": false,
+      "parse_complete": true,
+      "budget_exhausted": false,
+      "scope_basis": "original_full_chain_bounded_capture",
+      "missing_origin": false,
+      "details": {
+        "scope": "EDGAR blind multi-CA filings and exhibits",
+        "complete": false,
+        "identity_source": "registered_cohort",
+        "cik": "1526113",
+        "identity_sha256": "2bd800bdf518648f0a6d6432dc3c35577dc2852566c2dea6401e006ece863eb7",
+        "status": "examined",
+        "matching_filings": 1,
+        "filings_attempted": 1,
+        "recent_list_oldest": "2015-05-18",
+        "older_index_not_examined": true,
+        "start_precedes_recent": false,
+        "budget_limited": false,
+        "max_documents_per_filing": 12,
+        "filings": [
+          {
+            "filed": "2026-02-02",
+            "form": "8-K",
+            "items": "7.01,9.01",
+            "accession": "0001104659-26-008874",
+            "primary_document": "tm264611d1_8k.htm",
+            "selected": true
+          }
+        ]
+      }
+    },
+    {
+      "source_id": "issuer_official",
+      "success": false,
+      "window_complete": false,
+      "pagination_complete": false,
+      "parse_complete": false,
+      "budget_exhausted": false,
+      "scope_basis": "original_full_chain_bounded_capture",
+      "missing_origin": true,
+      "details": {
+        "status": "not_examined",
+        "dated_articles": [],
+        "archive_pages": []
+      }
+    }
+  ],
+  "stop_reason": "PENDING_REVIEW",
+  "missing_fields": [
+    "amount_per_share",
+    "ex_date",
+    "official_capital_return_classification"
+  ],
+  "requests_used": 6,
+  "request_budget": 35,
+  "field_rejections": [
+    {
+      "action_type": "RETURN_OF_CAPITAL",
+      "field": "distribution_nature",
+      "value": "return_of_capital_tax_character",
+      "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+    },
+    {
+      "action_type": "RETURN_OF_CAPITAL",
+      "field": "share_class",
+      "value": "COMMON",
+      "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+    },
+    {
+      "action_type": "RETURN_OF_CAPITAL",
+      "field": "official_capital_return_classification",
+      "value": "return_of_capital_tax_character",
+      "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+    }
+  ],
+  "rejected_documents": [],
+  "original_chain": {
+    "task_id": "GNL-2026-02-02-2026-02-02",
+    "core_source_row": {
+      "ticker": "GNL",
+      "sec": {
+        "scope": "EDGAR blind multi-CA filings and exhibits",
+        "complete": false,
+        "identity_source": "registered_cohort",
+        "cik": "1526113",
+        "identity_sha256": "2bd800bdf518648f0a6d6432dc3c35577dc2852566c2dea6401e006ece863eb7",
+        "status": "examined",
+        "matching_filings": 1,
+        "filings_attempted": 1,
+        "recent_list_oldest": "2015-05-18",
+        "older_index_not_examined": true,
+        "start_precedes_recent": false,
+        "budget_limited": false,
+        "max_documents_per_filing": 12,
+        "filings": [
+          {
+            "filed": "2026-02-02",
+            "form": "8-K",
+            "items": "7.01,9.01",
+            "accession": "0001104659-26-008874",
+            "primary_document": "tm264611d1_8k.htm",
+            "selected": true
+          }
+        ]
+      },
+      "ir": {
+        "status": "not_examined",
+        "dated_articles": [],
+        "archive_pages": []
+      },
+      "candidates": [],
+      "review_leads": [],
+      "candidate_checks": [],
+      "documents_available": 2,
+      "attempt_counts": {
+        "OK": 4
+      },
+      "attempts": [
+        {
+          "seq": 1,
+          "route_version": "shared-ca-sec",
+          "step": "sec_submissions",
+          "source_type": "REGULATOR",
+          "url": "https://data.sec.gov/submissions/CIK0001526113.json",
+          "outcome": "OK",
+          "elapsed_ms": 3688,
+          "http_status": 200,
+          "detail": "",
+          "from_cache": false,
+          "document": {
+            "doc_id": "fb553d622702ad95",
+            "sha256": "2bd800bdf518648f0a6d6432dc3c35577dc2852566c2dea6401e006ece863eb7",
+            "published": null,
+            "fetched_at": "2026-12-22T03:24:08+00:00",
+            "accession": "",
+            "content_quality": "ok"
+          }
+        },
+        {
+          "seq": 2,
+          "route_version": "shared-ca-sec",
+          "step": "sec_filing_index",
+          "source_type": "REGULATOR",
+          "url": "https://www.sec.gov/Archives/edgar/data/1526113/000110465926008874/index.json",
+          "outcome": "OK",
+          "elapsed_ms": 1812,
+          "http_status": 200,
+          "detail": "",
+          "from_cache": false,
+          "document": {
+            "doc_id": "80bb04327afd9822",
+            "sha256": "b2a03920a8e63ac4ed9afb093b2c0141c50ccfca7f3e59232691bff33011e0bb",
+            "published": null,
+            "fetched_at": "2026-12-22T03:24:09+00:00",
+            "accession": "",
+            "content_quality": "ok"
+          }
+        },
+        {
+          "seq": 3,
+          "route_version": "shared-ca-sec",
+          "step": "sec_exhibit_document",
+          "source_type": "REGULATOR",
+          "url": "https://www.sec.gov/Archives/edgar/data/1526113/000110465926008874/tm264611d1_8k.htm",
+          "outcome": "OK",
+          "elapsed_ms": 953,
+          "http_status": 200,
+          "detail": "",
+          "from_cache": false,
+          "document": {
+            "doc_id": "c6fd5f664131837a",
+            "sha256": "44b0b516f63a1fb296380544bd5e4583d1af258a7a2e3b5a7056f189c71deeee",
+            "published": "2026-02-02",
+            "fetched_at": "2026-12-22T03:24:10+00:00",
+            "accession": "0001104659-26-008874",
+            "content_quality": "ok"
+          }
+        },
+        {
+          "seq": 4,
+          "route_version": "shared-ca-sec",
+          "step": "sec_exhibit_document",
+          "source_type": "REGULATOR",
+          "url": "https://www.sec.gov/Archives/edgar/data/1526113/000110465926008874/tm264611d1_ex99-1.htm",
+          "outcome": "OK",
+          "elapsed_ms": 1453,
+          "http_status": 200,
+          "detail": "",
+          "from_cache": false,
+          "document": {
+            "doc_id": "4c5bf010801a2df0",
+            "sha256": "67e3948eb0aa135c16aa2835dbe6ba637da2f35f6a19a033c97d5f0ebcecd803",
+            "published": "2026-02-02",
+            "fetched_at": "2026-12-22T03:24:12+00:00",
+            "accession": "0001104659-26-008874",
+            "content_quality": "ok"
+          }
+        }
+      ]
+    },
+    "core_origin_proofs": {},
+    "core_source_confirmations": [
+      {}
+    ],
+    "input": {
+      "ticker": "GNL",
+      "window_start": "2026-02-02",
+      "cutoff": "2026-02-02"
+    },
+    "cohort": "shared-core-runtime",
+    "completed_at": "2026-12-22T03:24:34Z",
+    "duration_s": 29.62,
+    "discovery": "SEC_FILINGS",
+    "company_name": "Global Net Lease, Inc.",
+    "window": [
+      "2026-02-02",
+      "2026-02-02"
+    ],
+    "documents": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1526113/000110465926008874/tm264611d1_8k.htm",
+        "sha256": "44b0b516f63a1fb296380544bd5e4583d1af258a7a2e3b5a7056f189c71deeee",
+        "form": "8-K",
+        "filed": "2026-02-02"
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1526113/000110465926008874/tm264611d1_ex99-1.htm",
+        "sha256": "67e3948eb0aa135c16aa2835dbe6ba637da2f35f6a19a033c97d5f0ebcecd803",
+        "form": "8-K",
+        "filed": "2026-02-02"
+      }
+    ],
+    "routing": {
+      "families": [
+        "RETURN_OF_CAPITAL"
+      ],
+      "scores": {
+        "RETURN_OF_CAPITAL": 12.0,
+        "MERGER_AND_ACQUISITION": 6.0
+      },
+      "router_mode": "deterministic+llm",
+      "router_receipt": {
+        "usage_event_id": "220f8aca650d41019ac051026f49e8f3",
+        "called": true,
+        "cached": false,
+        "model_id": "deepseek-v4.1-flash",
+        "input_tokens": 778,
+        "output_tokens": 49,
+        "status": "ok",
+        "families": [
+          "RETURN_OF_CAPITAL"
+        ],
+        "reason": "8-K announces tax treatment of 2025 dividends, an annual dividend tax-character notice, which per rules must be classified as RETURN_OF_CAPITAL."
+      },
+      "reasons": [
+        "routed:RETURN_OF_CAPITAL"
+      ]
+    },
+    "family_runs": [
+      {
+        "action_type": "RETURN_OF_CAPITAL",
+        "seeded_candidates": 2,
+        "final_candidates": 2,
+        "research_status": "ran",
+        "research_error": "",
+        "research_actions": 1,
+        "research_stop": "no_new_permitted_leads",
+        "case_state": "human_review_required",
+        "issues": [
+          "terms_incomplete",
+          "rule_model_conflict",
+          "terms_incomplete"
+        ],
+        "fields_found": [
+          "currency",
+          "distribution_nature",
+          "issuer_identity",
+          "official_capital_return_classification",
+          "share_class",
+          "status"
+        ]
+      }
+    ],
+    "predictions": [
+      {
+        "action_type": "RETURN_OF_CAPITAL",
+        "fields": {
+          "distribution_nature": "return_of_capital_tax_character",
+          "status": "reported",
+          "currency": "USD",
+          "share_class": "COMMON",
+          "official_capital_return_classification": "return_of_capital_tax_character",
+          "issuer_identity": {
+            "ticker": "GNL",
+            "cik": "0001526113",
+            "name": "Global Net Lease, Inc."
+          },
+          "amount_per_share": null,
+          "ex_date": null
+        },
+        "field_status": {
+          "amount_per_share": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "currency": "PRESENT",
+          "ex_date": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "official_capital_return_classification": "PRESENT",
+          "issuer_identity": "PRESENT",
+          "distribution_nature": "PRESENT",
+          "status": "PRESENT",
+          "share_class": "PRESENT"
+        },
+        "field_basis": {
+          "currency": "explicit"
+        },
+        "currency_basis": "explicit",
+        "ex_date_basis": null,
+        "direct_evidence": true,
+        "evidence_authority": "direct_only",
+        "confidence": {
+          "level": "MEDIUM",
+          "direct_evidence": true,
+          "evidence_authority": "direct_only",
+          "derived_fields": []
+        },
+        "quotes": {
+          "status": "Exchange Act of 1934 Date of Report (Date of earliest event reported): February 2, 2026 Global Net Lease, Inc. (Exact name of re",
+          "currency": "p:SeriesEPreferredStockMember 2026-02-02 2026-02-02 iso4217:USD xbrli:shares iso4217:USD xbrli:shares UNITED STATES SECURIT"
+        },
+        "sources": [
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1526113/000110465926008874/tm264611d1_8k.htm",
+            "form": "REGULATOR",
+            "filed": "2026-02-02",
+            "sha256": "44b0b516f63a1fb296380544bd5e4583d1af258a7a2e3b5a7056f189c71deeee"
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1526113/000110465926008874/tm264611d1_ex99-1.htm",
+            "form": "REGULATOR",
+            "filed": "2026-02-02",
+            "sha256": "67e3948eb0aa135c16aa2835dbe6ba637da2f35f6a19a033c97d5f0ebcecd803"
+          }
+        ],
+        "origin": "rule",
+        "case_state": "human_review_required",
+        "issues": [
+          "rule_model_conflict",
+          "terms_incomplete"
+        ]
+      }
+    ],
+    "cases": [
+      {
+        "ticker": "GNL",
+        "action_type": "RETURN_OF_CAPITAL",
+        "case_id": "48472bc31117c0da1d559c949ffe5f83f55743da7bdc8083d2d10f85b84f1fe1",
+        "window": [
+          "2026-02-02",
+          "2026-02-02"
+        ],
+        "state": "human_review_required",
+        "scope_complete": false,
+        "latest_known_candidate_publication": "2026-02-02",
+        "official_verdict": null,
+        "documents": [
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1526113/000110465926008874/tm264611d1_8k.htm",
+            "sha256": "44b0b516f63a1fb296380544bd5e4583d1af258a7a2e3b5a7056f189c71deeee",
+            "publication_date": "2026-02-02",
+            "action_type": "RETURN_OF_CAPITAL",
+            "rule_events": [
+              {
+                "component": "return_of_capital",
+                "fields": {
+                  "distribution_nature": {
+                    "value": "return_of_capital_tax_character"
+                  },
+                  "status": {
+                    "value": "reported"
+                  },
+                  "currency": {
+                    "value": "USD"
+                  },
+                  "currency_basis": {
+                    "value": "explicit"
+                  },
+                  "share_class": {
+                    "value": "COMMON"
+                  },
+                  "official_capital_return_classification": {
+                    "value": "return_of_capital_tax_character"
+                  }
+                },
+                "issues": []
+              }
+            ],
+            "model_events": [],
+            "context_assessment": {
+              "usage_event_id": "bdef9a9543424cb68b3d40949cbb3f87",
+              "called": true,
+              "cached": false,
+              "model_id": "deepseek-v4.1-flash",
+              "prompt_sha256": "bb4e238eba7f58bdb5ec9659bbbab1e57216da412410c10e420aae2122273a45",
+              "input_tokens": 767,
+              "output_tokens": 118,
+              "status": "grounded_proposal",
+              "action_type": "RETURN_OF_CAPITAL",
+              "kind": "unclear",
+              "quote": "UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM 8-K CURRENT REPORT Pursuant to Section 13 OR 15(d) of The Securities Exchange Act of 1934 Date of Report (Date of earliest event reported): February 2, 2026 Global Net Lease, Inc.",
+              "span": [
+                435,
+                691
+              ],
+              "document_sha256": "44b0b516f63a1fb296380544bd5e4583d1af258a7a2e3b5a7056f189c71deeee",
+              "proposed_terms": {},
+              "not_disclosed": [
+                "amount_per_share",
+                "currency",
+                "distribution_nature",
+                "ex_date",
+                "official_capital_return_classification",
+                "record_date"
+              ],
+              "rejected_terms": [],
+              "field_rejections": {}
+            },
+            "missing_terms": [
+              "amount_per_share",
+              "ex_date"
+            ],
+            "issues": [
+              "terms_incomplete"
+            ],
+            "document_review": {
+              "status": "completed",
+              "route": "RETURN_OF_CAPITAL",
+              "receipt_id": "bdef9a9543424cb68b3d40949cbb3f87"
+            }
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1526113/000110465926008874/tm264611d1_ex99-1.htm",
+            "sha256": "67e3948eb0aa135c16aa2835dbe6ba637da2f35f6a19a033c97d5f0ebcecd803",
+            "publication_date": "2026-02-02",
+            "action_type": "RETURN_OF_CAPITAL",
+            "rule_events": [
+              {
+                "component": "return_of_capital",
+                "fields": {
+                  "distribution_nature": {
+                    "value": "return_of_capital_tax_character"
+                  },
+                  "status": {
+                    "value": "reported"
+                  },
+                  "currency": {
+                    "value": "USD"
+                  },
+                  "currency_basis": {
+                    "value": "symbol_derived"
+                  },
+                  "share_class": {
+                    "value": "COMMON"
+                  },
+                  "official_capital_return_classification": {
+                    "value": "return_of_capital_tax_character"
+                  }
+                },
+                "issues": []
+              }
+            ],
+            "model_events": [],
+            "context_assessment": {
+              "usage_event_id": "2b2e09fe49a449af9a678a2113043cee",
+              "called": true,
+              "cached": false,
+              "model_id": "deepseek-v4.1-flash",
+              "prompt_sha256": "df060d9cd390d240a88c968568e6f6acfd0e00cfe8e8973dc7264735c8a61f28",
+              "input_tokens": 771,
+              "output_tokens": 119,
+              "status": "grounded_proposal",
+              "action_type": "RETURN_OF_CAPITAL",
+              "kind": "historical",
+              "quote": "Treatment of 2025 Dividends NEW YORK – February 2, 2026 – Global Net Lease, Inc. (NYSE: GNL) (“GNL” or the “Company”) today announced the income tax classification of its dividends paid in 2025 for the Company’s common stock (“Common Stock”) and preferred stock (“Preferred Stock”).",
+              "span": [
+                89,
+                371
+              ],
+              "document_sha256": "67e3948eb0aa135c16aa2835dbe6ba637da2f35f6a19a033c97d5f0ebcecd803",
+              "proposed_terms": {},
+              "not_disclosed": [
+                "amount_per_share",
+                "currency",
+                "distribution_nature",
+                "ex_date",
+                "official_capital_return_classification",
+                "record_date"
+              ],
+              "rejected_terms": [],
+              "field_rejections": {}
+            },
+            "missing_terms": [
+              "amount_per_share",
+              "ex_date"
+            ],
+            "issues": [
+              "rule_model_conflict",
+              "terms_incomplete"
+            ],
+            "document_review": {
+              "status": "completed",
+              "route": "RETURN_OF_CAPITAL",
+              "receipt_id": "2b2e09fe49a449af9a678a2113043cee"
+            }
+          }
+        ],
+        "issues": [
+          {
+            "reason": "terms_incomplete",
+            "sha256": "44b0b516f63a1fb296380544bd5e4583d1af258a7a2e3b5a7056f189c71deeee",
+            "url": "https://www.sec.gov/Archives/edgar/data/1526113/000110465926008874/tm264611d1_8k.htm"
+          },
+          {
+            "reason": "rule_model_conflict",
+            "sha256": "67e3948eb0aa135c16aa2835dbe6ba637da2f35f6a19a033c97d5f0ebcecd803",
+            "url": "https://www.sec.gov/Archives/edgar/data/1526113/000110465926008874/tm264611d1_ex99-1.htm"
+          },
+          {
+            "reason": "terms_incomplete",
+            "sha256": "67e3948eb0aa135c16aa2835dbe6ba637da2f35f6a19a033c97d5f0ebcecd803",
+            "url": "https://www.sec.gov/Archives/edgar/data/1526113/000110465926008874/tm264611d1_ex99-1.htm"
+          }
+        ],
+        "search_stop": "no_new_permitted_leads",
+        "search_continuation": {
+          "blocked_hosts": [],
+          "frontier": [],
+          "state": "waiting_sources"
+        },
+        "research_followup": {
+          "action": "find_corroborating_official_terms",
+          "document": "44b0b516f63a1fb296380544bd5e4583d1af258a7a2e3b5a7056f189c71deeee",
+          "event_key": "a95ab3a42829b54542867dad155a04795ec4d1e5f146ec6292858c9b685ca67e",
+          "fields": {
+            "currency": "USD",
+            "currency_basis": "explicit",
+            "distribution_nature": "return_of_capital_tax_character",
+            "official_capital_return_classification": "return_of_capital_tax_character",
+            "share_class": "COMMON",
+            "status": "reported"
+          },
+          "missing": [
+            "amount_per_share",
+            "ex_date"
+          ],
+          "published": "2026-02-02"
+        },
+        "research_audit_head": "4e888d9805532d7e8aec13cd976ab3cb8e544a9c1b5711102c85550e0f222370"
+      }
+    ]
+  },
+  "model_planning_contract": "strict-required-v1",
+  "run_mode": "live_original_full_chain"
+}

@@ -1,0 +1,394 @@
+{
+  "cases": [
+    {
+      "action_type": "TRADING_SUSPENSION",
+      "case_id": "b7852e6f86500fcbb84f29de1ba9983c227991026e0fe6ceb8935a0c17993edc",
+      "documents": [
+        {
+          "action_type": "TRADING_SUSPENSION",
+          "context_assessment": {
+            "action_type": "TRADING_SUSPENSION",
+            "cached": false,
+            "called": true,
+            "document_sha256": "0c25a73babfb7df9baca9e821f70dbc00d88bfb5017cf3ff6c8abfa9f4a86f4c",
+            "field_rejections": {},
+            "input_tokens": 561,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "halt_start_at",
+              "suspension_end",
+              "suspension_start",
+              "trading_resumption_at"
+            ],
+            "output_tokens": 185,
+            "prompt_sha256": "e8e7ef4578ef7988ba88d3cd0ac4c9ba1b5bfb4837a4c346824efd2e7221bbec",
+            "proposed_terms": {
+              "affected_market": {
+                "alignment": "model_field_quote",
+                "quote": "trading of the securities of Robot Consulting \nCo., Ltd.",
+                "span": [
+                  447,
+                  503
+                ],
+                "value": "securities of Robot Consulting \nCo., Ltd."
+              },
+              "market": {
+                "alignment": "model_field_quote",
+                "quote": "trading of the securities of Robot Consulting \nCo., Ltd.",
+                "span": [
+                  447,
+                  503
+                ],
+                "value": "securities"
+              }
+            },
+            "quote": "It appears to the Securities and Exchange Commission that the public interest and the \nprotection of investors require a suspension in the trading of the securities of Robot Consulting \nCo., Ltd. (“LAWR”) (CIK No. 0002007599), a limited liability company incorporated and \nheadquartered in Japan, because of potential manipulation in the securities of LAWR effectuated \nthrough recommendations made to investors by unkno",
+            "rejected_terms": [],
+            "span": [
+              308,
+              728
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "14740b3ed1974667b5832f75dade7fb6"
+          },
+          "document_review": {
+            "receipt_id": "14740b3ed1974667b5832f75dade7fb6",
+            "route": "TRADING_SUSPENSION",
+            "status": "completed"
+          },
+          "issues": [
+            "rule_model_conflict"
+          ],
+          "missing_terms": [],
+          "model_events": [
+            {
+              "component": "trading_suspension",
+              "fields": {
+                "affected_market": {
+                  "value": "securities of Robot Consulting \nCo., Ltd."
+                },
+                "market": {
+                  "value": "securities"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "publication_date": "2025-10-22",
+          "rule_events": [
+            {
+              "component": "trading_suspension",
+              "fields": {
+                "affected_market": {
+                  "value": "US securities markets"
+                },
+                "halt_start_at": {
+                  "value": "2025-10-23"
+                },
+                "market": {
+                  "value": "US securities markets"
+                },
+                "reason": {
+                  "value": "potential manipulation in the securities of LAWR effectuated \nthrough recommendations made to investors by unknown persons via social media to purchase, \nhold, and/or sell the securities of LAWR and to send screenshots documenting their transaction, \nwhich appear to be designed to artificially infla"
+                },
+                "regulatory_suspension_end_at": {
+                  "value": "2025-11-05"
+                },
+                "security": {
+                  "value": "the issuer's securities"
+                },
+                "status": {
+                  "value": "suspended"
+                },
+                "suspension_end": {
+                  "value": "2025-11-05"
+                },
+                "suspension_start": {
+                  "value": "2025-10-23"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "0c25a73babfb7df9baca9e821f70dbc00d88bfb5017cf3ff6c8abfa9f4a86f4c",
+          "url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104169.pdf"
+        }
+      ],
+      "issues": [
+        {
+          "reason": "rule_model_conflict",
+          "sha256": "0c25a73babfb7df9baca9e821f70dbc00d88bfb5017cf3ff6c8abfa9f4a86f4c",
+          "url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104169.pdf"
+        }
+      ],
+      "latest_known_candidate_publication": "2025-10-22",
+      "official_verdict": null,
+      "research_audit_head": "e21364aeef2ac0ee5553fd3741812b0a42b8dc41961902d81cbf1975719b0bdf",
+      "research_followup": {
+        "action": "find_corroborating_official_terms",
+        "document": "0c25a73babfb7df9baca9e821f70dbc00d88bfb5017cf3ff6c8abfa9f4a86f4c",
+        "event_key": "c7eca1aa3b3f1ec4663f9c25f6c1919d7bb107b2594af776d02628bcf2f58914",
+        "fields": {
+          "affected_market": "US securities markets",
+          "halt_start_at": "2025-10-23",
+          "market": "US securities markets",
+          "reason": "potential manipulation in the securities of LAWR effectuated \nthrough recommendations made to investors by unknown persons via social media to purchase, \nhold, and/or sell the securities of LAWR and to send screenshots documenting their transaction, \nwhich appear to be designed to artificially infla",
+          "regulatory_suspension_end_at": "2025-11-05",
+          "security": "the issuer's securities",
+          "status": "suspended",
+          "suspension_end": "2025-11-05",
+          "suspension_start": "2025-10-23"
+        },
+        "missing": [
+          "trading_resumption_at"
+        ],
+        "published": "2025-10-22"
+      },
+      "runtime_source_reextract": [
+        {
+          "basis": "regulatory_scope_normalized",
+          "changes": {
+            "affected_market": {
+              "new": "US securities markets",
+              "old": "securities of Robot Consulting \nCo., Ltd."
+            }
+          },
+          "derivation": null,
+          "field": "affected_market",
+          "fields": [
+            "affected_market"
+          ],
+          "function": "operational_source_reextract_v5",
+          "new": "US securities markets",
+          "new_status": "PRESENT",
+          "old": "securities of Robot Consulting \nCo., Ltd.",
+          "old_status": "PRESENT",
+          "reason": "SEC 12(k) market scope; issuer security name is not a market",
+          "source": {
+            "document_id": "0c25a73babfb7df9baca9e821f70dbc00d88bfb5017cf3ff6c8abfa9f4a86f4c",
+            "quote": "trading in the securities of the above-listed company is suspended for the period from 4:00 AM \nET on October 23, 2025, through 11:59 PM ET on November 5, 2025. \nBy the Commission. \n \nVanessa A. Countryman \nSecretary",
+            "source_published_at": "2025-10-22",
+            "source_sha256": "0c25a73babfb7df9baca9e821f70dbc00d88bfb5017cf3ff6c8abfa9f4a86f4c",
+            "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104169.pdf",
+            "span": [
+              1394,
+              1610
+            ]
+          },
+          "source_published_at": "2025-10-22",
+          "source_sha256": "0c25a73babfb7df9baca9e821f70dbc00d88bfb5017cf3ff6c8abfa9f4a86f4c",
+          "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104169.pdf"
+        }
+      ],
+      "scope_complete": false,
+      "search_continuation": {
+        "blocked_hosts": [],
+        "frontier": [],
+        "state": "waiting_sources"
+      },
+      "search_stop": "no_new_permitted_leads",
+      "state": "human_review_required",
+      "ticker": "LAWR",
+      "window": [
+        "2025-10-22",
+        "2025-10-22"
+      ]
+    }
+  ],
+  "cohort": "source_backed",
+  "company_name": "Robot Consulting Co., Ltd.",
+  "completed_at": "2026-12-22T16:53:25Z",
+  "discovery": "SEC_12K_ORDER",
+  "documents": [
+    {
+      "filed": "2025-10-22",
+      "form": "SEC 12(k) order",
+      "sha256": "0c25a73babfb7df9baca9e821f70dbc00d88bfb5017cf3ff6c8abfa9f4a86f4c",
+      "url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104169.pdf"
+    }
+  ],
+  "duration_s": 4.04,
+  "family_runs": [
+    {
+      "action_type": "TRADING_SUSPENSION",
+      "case_state": "human_review_required",
+      "fields_found": [
+        "affected_market",
+        "halt_start_at",
+        "issuer_identity",
+        "market",
+        "reason",
+        "regulatory_suspension_end_at",
+        "security",
+        "status",
+        "suspension_end",
+        "suspension_start"
+      ],
+      "final_candidates": 1,
+      "issues": [
+        "rule_model_conflict"
+      ],
+      "research_actions": 0,
+      "research_error": "",
+      "research_status": "ran",
+      "research_stop": "no_new_permitted_leads",
+      "seeded_candidates": 1
+    }
+  ],
+  "input": {
+    "announcement_date": "2025-10-22",
+    "task_id": "ca-0000",
+    "ticker": "LAWR"
+  },
+  "predictions": [
+    {
+      "action_type": "TRADING_SUSPENSION",
+      "case_state": "human_review_required",
+      "confidence": {
+        "derived_fields": [],
+        "direct_evidence": true,
+        "evidence_authority": "direct_only",
+        "level": "MEDIUM"
+      },
+      "currency_basis": null,
+      "date_precision": {
+        "halt_start_at": "day",
+        "regulatory_suspension_end_at": "day"
+      },
+      "direct_evidence": true,
+      "evidence_authority": "direct_only",
+      "ex_date_basis": null,
+      "field_basis": {
+        "affected_market": "regulatory_scope_normalized"
+      },
+      "field_evidence": {
+        "affected_market": {
+          "document_id": "0c25a73babfb7df9baca9e821f70dbc00d88bfb5017cf3ff6c8abfa9f4a86f4c",
+          "quote": "trading in the securities of the above-listed company is suspended for the period from 4:00 AM \nET on October 23, 2025, through 11:59 PM ET on November 5, 2025. \nBy the Commission. \n \nVanessa A. Countryman \nSecretary",
+          "source_published_at": "2025-10-22",
+          "source_sha256": "0c25a73babfb7df9baca9e821f70dbc00d88bfb5017cf3ff6c8abfa9f4a86f4c",
+          "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104169.pdf",
+          "span": [
+            1394,
+            1610
+          ]
+        }
+      },
+      "field_normalizations": {
+        "affected_market": "sec12k_trading_scope_v1"
+      },
+      "field_status": {
+        "affected_market": "PRESENT",
+        "halt_start_at": "PRESENT",
+        "issuer_identity": "PRESENT",
+        "market": "PRESENT",
+        "reason": "PRESENT",
+        "regulatory_suspension_end_at": "PRESENT",
+        "security": "PRESENT",
+        "status": "PRESENT",
+        "suspension_end": "PRESENT",
+        "suspension_start": "PRESENT",
+        "trading_resumption_at": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+      },
+      "fields": {
+        "affected_market": "US securities markets",
+        "halt_start_at": "2025-10-23",
+        "issuer_identity": {
+          "cik": "0002007599",
+          "name": "Robot Consulting Co., Ltd.",
+          "ticker": "LAWR"
+        },
+        "market": "securities",
+        "reason": "potential manipulation in the securities of LAWR effectuated \nthrough recommendations made to investors by unknown persons via social media to purchase, \nhold, and/or sell the securities of LAWR and to send screenshots documenting their transaction, \nwhich appear to be designed to artificially infla",
+        "regulatory_suspension_end_at": "2025-11-05",
+        "security": "the issuer's securities",
+        "status": "suspended",
+        "suspension_end": "2025-11-05",
+        "suspension_start": "2025-10-23",
+        "trading_resumption_at": null
+      },
+      "issues": [
+        "rule_model_conflict"
+      ],
+      "operational_repair_evidence": [
+        {
+          "basis": "regulatory_scope_normalized",
+          "changes": {
+            "affected_market": {
+              "new": "US securities markets",
+              "old": "securities of Robot Consulting \nCo., Ltd."
+            }
+          },
+          "derivation": null,
+          "field": "affected_market",
+          "fields": [
+            "affected_market"
+          ],
+          "function": "operational_source_reextract_v5",
+          "new": "US securities markets",
+          "new_status": "PRESENT",
+          "old": "securities of Robot Consulting \nCo., Ltd.",
+          "old_status": "PRESENT",
+          "reason": "SEC 12(k) market scope; issuer security name is not a market",
+          "source": {
+            "document_id": "0c25a73babfb7df9baca9e821f70dbc00d88bfb5017cf3ff6c8abfa9f4a86f4c",
+            "quote": "trading in the securities of the above-listed company is suspended for the period from 4:00 AM \nET on October 23, 2025, through 11:59 PM ET on November 5, 2025. \nBy the Commission. \n \nVanessa A. Countryman \nSecretary",
+            "source_published_at": "2025-10-22",
+            "source_sha256": "0c25a73babfb7df9baca9e821f70dbc00d88bfb5017cf3ff6c8abfa9f4a86f4c",
+            "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104169.pdf",
+            "span": [
+              1394,
+              1610
+            ]
+          },
+          "source_published_at": "2025-10-22",
+          "source_sha256": "0c25a73babfb7df9baca9e821f70dbc00d88bfb5017cf3ff6c8abfa9f4a86f4c",
+          "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104169.pdf"
+        }
+      ],
+      "origin": "llm+rule",
+      "price_adjustment_effect": "TRADING_STATUS_ONLY",
+      "quotes": {
+        "affected_market": "trading in the securities of the above-listed company is suspended for the period from 4:00 AM \nET on October 23, 2025, through 11:59 PM ET on November 5, 2025. \nBy the Commission. \n \nVanessa A. Countryman \nSecretary",
+        "halt_start_at": "ted company is suspended for the period from 4:00 AM \nET on October 23, 2025, through 11:59 PM ET on November 5, 2025. \nBy the Commissio",
+        "market": "trading of the securities of Robot Consulting \nCo., Ltd.",
+        "reason": "ompany incorporated and \nheadquartered in Japan, because of potential manipulation in the securities of LAWR effectuated \nthrough recommendations made to investors by unknown persons via social media to purchase, \nhold, and/or sell the securities of LAWR and to send screenshots documenting their transaction, \nwhich appear to be designed to artificially inflate the price and trading volume of the securities \nof LAWR. ",
+        "regulatory_suspension_end_at": "rom 4:00 AM \nET on October 23, 2025, through 11:59 PM ET on November 5, 2025. \nBy the Commission. \n \nVanessa A. Countryman \nSecretary \n ",
+        "status": "t \ntrading in the securities of the above-listed company is suspended for the period from 4:00 AM \nET on October 23, 2025, throug",
+        "suspension_end": "rom 4:00 AM \nET on October 23, 2025, through 11:59 PM ET on November 5, 2025. \nBy the Commission. \n \nVanessa A. Countryman \nSecretary \n ",
+        "suspension_start": "ted company is suspended for the period from 4:00 AM \nET on October 23, 2025, through 11:59 PM ET on November 5, 2025. \nBy the Commissio"
+      },
+      "sources": [
+        {
+          "filed": "2025-10-22",
+          "form": "REGULATOR",
+          "sha256": "0c25a73babfb7df9baca9e821f70dbc00d88bfb5017cf3ff6c8abfa9f4a86f4c",
+          "url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104169.pdf"
+        }
+      ],
+      "verdict_log": {
+        "affected_market": "corrected",
+        "market": "corrected"
+      }
+    }
+  ],
+  "routing": {
+    "families": [
+      "TRADING_SUSPENSION"
+    ],
+    "reasons": [
+      "routed:TRADING_SUSPENSION"
+    ],
+    "router_mode": "deterministic",
+    "router_receipt": {},
+    "scores": {
+      "TRADING_SUSPENSION": 10.5
+    }
+  },
+  "task_id": "ca-0000",
+  "window": [
+    "2025-10-22",
+    "2025-10-22"
+  ]
+}

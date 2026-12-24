@@ -1,0 +1,514 @@
+{
+  "by_action_type": {
+    "REGULAR_CASH_DIVIDEND": {
+      "completeness": {
+        "A": 1,
+        "B": 0,
+        "C": 5,
+        "D": 0,
+        "accuracy": 0.16666666666666666,
+        "complete_with_status_issues": 0,
+        "evaluated": 6,
+        "event_found_fields_incomplete": 1,
+        "event_missing": 4,
+        "metric_version": "required-completeness-v1",
+        "passed": 1,
+        "value_and_status_passed": 1
+      },
+      "derived_field_count": 2,
+      "direct_evidence_events": 1,
+      "event_found": 2,
+      "event_recall": 0.3333333333333333,
+      "events": 6,
+      "fabricated_fields": 0,
+      "status_accuracy": 0.20833333333333334,
+      "status_hits": 5,
+      "status_total": 24,
+      "strict_explicit_value_accuracy": 0.13043478260869565,
+      "strict_explicit_value_hits": 3,
+      "value_accuracy": 0.21739130434782608,
+      "value_hits": 5,
+      "value_total": 23
+    }
+  },
+  "dual_metrics": {
+    "contract": {
+      "description": "Allows US T+1 ex_date derivation and amount-adjacent symbol currency derivation",
+      "value_accuracy": 0.21739130434782608,
+      "value_hits": 5,
+      "value_total": 23
+    },
+    "strict_explicit": {
+      "derived_field_count": 2,
+      "description": "Counts only explicit/direct evidence (excludes symbol_derived, context_derived, t_plus_1_derived)",
+      "direct_evidence_events": 1,
+      "value_accuracy": 0.13043478260869565,
+      "value_hits": 3,
+      "value_total": 23
+    }
+  },
+  "model_config": {
+    "configuration": "disabled"
+  },
+  "overall": {
+    "completeness": {
+      "A": 1,
+      "B": 0,
+      "C": 5,
+      "D": 0,
+      "accuracy": 0.16666666666666666,
+      "complete_with_status_issues": 0,
+      "evaluated": 6,
+      "event_found_fields_incomplete": 1,
+      "event_missing": 4,
+      "metric_version": "required-completeness-v1",
+      "passed": 1,
+      "value_and_status_passed": 1
+    },
+    "derived_field_count": 2,
+    "direct_evidence_events": 1,
+    "event_found": 2,
+    "event_recall": 0.3333333333333333,
+    "events": 6,
+    "fabricated_fields": 0,
+    "status_accuracy": 0.20833333333333334,
+    "status_hits": 5,
+    "status_total": 24,
+    "strict_explicit_value_accuracy": 0.13043478260869565,
+    "strict_explicit_value_hits": 3,
+    "value_accuracy": 0.21739130434782608,
+    "value_hits": 5,
+    "value_total": 23
+  },
+  "rows": [
+    {
+      "action_type": "REGULAR_CASH_DIVIDEND",
+      "completeness_group": "A",
+      "derived_field_count": 2,
+      "direct_evidence": false,
+      "engine_action_type": "REGULAR_DIVIDEND",
+      "engine_scorable": true,
+      "event_found": true,
+      "fabricated_fields": 0,
+      "fields": {
+        "amount_per_share": {
+          "gt_status": "PRESENT",
+          "gt_value": "1.73",
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": "1.73",
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        },
+        "currency": {
+          "gt_status": "PRESENT",
+          "gt_value": "USD",
+          "predicted_basis": "symbol_derived",
+          "predicted_status": "DERIVED",
+          "predicted_value": "USD",
+          "status_ok": true,
+          "strict_explicit_ok": false,
+          "value_ok": true
+        },
+        "ex_date": {
+          "gt_status": "DERIVED",
+          "gt_value": "2026-10-15",
+          "predicted_basis": "t_plus_1_derived",
+          "predicted_status": "DERIVED",
+          "predicted_value": "2026-10-15",
+          "status_ok": true,
+          "strict_explicit_ok": false,
+          "value_ok": true
+        },
+        "issuer_identity": {
+          "gt_status": "PRESENT",
+          "gt_value": {
+            "cik": "0001551152",
+            "name": null,
+            "ticker": "ABBV"
+          },
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": {
+            "cik": "0001551152",
+            "name": "AbbVie Inc.",
+            "ticker": "ABBV"
+          },
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        }
+      },
+      "prediction_count": 1,
+      "reference_id": "CA-legacy-abbv-div-2026-10-15",
+      "same_day_subset": false,
+      "schema_issues": [],
+      "status_accuracy": 1.0,
+      "status_hits": 4,
+      "status_total": 4,
+      "strict_explicit_value_accuracy": 0.5,
+      "strict_explicit_value_hits": 2,
+      "value_accuracy": 1.0,
+      "value_hits": 4,
+      "value_total": 4
+    },
+    {
+      "action_type": "REGULAR_CASH_DIVIDEND",
+      "completeness_group": "C",
+      "derived_field_count": 0,
+      "direct_evidence": false,
+      "engine_action_type": "REGULAR_DIVIDEND",
+      "engine_scorable": true,
+      "event_found": false,
+      "fabricated_fields": 0,
+      "fields": {
+        "amount_per_share": {
+          "gt_status": "PRESENT",
+          "gt_value": "0.32",
+          "predicted_basis": null,
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_value": null,
+          "status_ok": false,
+          "strict_explicit_ok": false,
+          "value_ok": false
+        },
+        "currency": {
+          "gt_status": "DERIVED",
+          "gt_value": "USD",
+          "predicted_basis": null,
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_value": null,
+          "status_ok": false,
+          "strict_explicit_ok": false,
+          "value_ok": false
+        },
+        "ex_date": {
+          "gt_status": "UNRESOLVED",
+          "gt_value": null,
+          "predicted_basis": null,
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_value": null,
+          "status_ok": false,
+          "strict_explicit_ok": null,
+          "value_ok": null
+        },
+        "issuer_identity": {
+          "gt_status": "PRESENT",
+          "gt_value": {
+            "cik": null,
+            "name": "Bank of America Corporation",
+            "ticker": "BAC"
+          },
+          "predicted_basis": null,
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_value": null,
+          "status_ok": false,
+          "strict_explicit_ok": false,
+          "value_ok": false
+        }
+      },
+      "prediction_count": 1,
+      "reference_id": "CA-legacy-bac-div-2026-12-04",
+      "same_day_subset": false,
+      "schema_issues": [],
+      "status_accuracy": 0.0,
+      "status_hits": 0,
+      "status_total": 4,
+      "strict_explicit_value_accuracy": 0.0,
+      "strict_explicit_value_hits": 0,
+      "value_accuracy": 0.0,
+      "value_hits": 0,
+      "value_total": 3
+    },
+    {
+      "action_type": "REGULAR_CASH_DIVIDEND",
+      "completeness_group": "C",
+      "derived_field_count": 0,
+      "direct_evidence": false,
+      "engine_action_type": "REGULAR_DIVIDEND",
+      "engine_scorable": true,
+      "event_found": false,
+      "fabricated_fields": 0,
+      "fields": {
+        "amount_per_share": {
+          "gt_status": "PRESENT",
+          "gt_value": "0.525",
+          "predicted_basis": null,
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_value": null,
+          "status_ok": false,
+          "strict_explicit_ok": false,
+          "value_ok": false
+        },
+        "currency": {
+          "gt_status": "PRESENT",
+          "gt_value": "USD",
+          "predicted_basis": null,
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_value": null,
+          "status_ok": false,
+          "strict_explicit_ok": false,
+          "value_ok": false
+        },
+        "ex_date": {
+          "gt_status": "DERIVED",
+          "gt_value": "2026-11-30",
+          "predicted_basis": null,
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_value": null,
+          "status_ok": false,
+          "strict_explicit_ok": false,
+          "value_ok": false
+        },
+        "issuer_identity": {
+          "gt_status": "PRESENT",
+          "gt_value": {
+            "cik": "0000029905",
+            "name": null,
+            "ticker": "DOV"
+          },
+          "predicted_basis": null,
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_value": null,
+          "status_ok": false,
+          "strict_explicit_ok": false,
+          "value_ok": false
+        }
+      },
+      "prediction_count": 0,
+      "reference_id": "CA-legacy-dov-div-2026-11-30",
+      "same_day_subset": false,
+      "schema_issues": [],
+      "status_accuracy": 0.0,
+      "status_hits": 0,
+      "status_total": 4,
+      "strict_explicit_value_accuracy": 0.0,
+      "strict_explicit_value_hits": 0,
+      "value_accuracy": 0.0,
+      "value_hits": 0,
+      "value_total": 4
+    },
+    {
+      "action_type": "REGULAR_CASH_DIVIDEND",
+      "completeness_group": "C",
+      "derived_field_count": 0,
+      "direct_evidence": false,
+      "engine_action_type": "REGULAR_DIVIDEND",
+      "engine_scorable": true,
+      "event_found": false,
+      "fabricated_fields": 0,
+      "fields": {
+        "amount_per_share": {
+          "gt_status": "PRESENT",
+          "gt_value": "0.73",
+          "predicted_basis": null,
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_value": null,
+          "status_ok": false,
+          "strict_explicit_ok": false,
+          "value_ok": false
+        },
+        "currency": {
+          "gt_status": "PRESENT",
+          "gt_value": "USD",
+          "predicted_basis": null,
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_value": null,
+          "status_ok": false,
+          "strict_explicit_ok": false,
+          "value_ok": false
+        },
+        "ex_date": {
+          "gt_status": "DERIVED",
+          "gt_value": "2026-11-19",
+          "predicted_basis": null,
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_value": null,
+          "status_ok": false,
+          "strict_explicit_ok": false,
+          "value_ok": false
+        },
+        "issuer_identity": {
+          "gt_status": "PRESENT",
+          "gt_value": {
+            "cik": "0001048286",
+            "name": null,
+            "ticker": "MAR"
+          },
+          "predicted_basis": null,
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_value": null,
+          "status_ok": false,
+          "strict_explicit_ok": false,
+          "value_ok": false
+        }
+      },
+      "prediction_count": 0,
+      "reference_id": "CA-legacy-mar-div-2026-11-19",
+      "same_day_subset": false,
+      "schema_issues": [],
+      "status_accuracy": 0.0,
+      "status_hits": 0,
+      "status_total": 4,
+      "strict_explicit_value_accuracy": 0.0,
+      "strict_explicit_value_hits": 0,
+      "value_accuracy": 0.0,
+      "value_hits": 0,
+      "value_total": 4
+    },
+    {
+      "action_type": "REGULAR_CASH_DIVIDEND",
+      "completeness_group": "C",
+      "derived_field_count": 0,
+      "direct_evidence": false,
+      "engine_action_type": "REGULAR_DIVIDEND",
+      "engine_scorable": true,
+      "event_found": false,
+      "fabricated_fields": 0,
+      "fields": {
+        "amount_per_share": {
+          "gt_status": "PRESENT",
+          "gt_value": "1.93",
+          "predicted_basis": null,
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_value": null,
+          "status_ok": false,
+          "strict_explicit_ok": false,
+          "value_ok": false
+        },
+        "currency": {
+          "gt_status": "PRESENT",
+          "gt_value": "USD",
+          "predicted_basis": null,
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_value": null,
+          "status_ok": false,
+          "strict_explicit_ok": false,
+          "value_ok": false
+        },
+        "ex_date": {
+          "gt_status": "DERIVED",
+          "gt_value": "2026-12-01",
+          "predicted_basis": null,
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_value": null,
+          "status_ok": false,
+          "strict_explicit_ok": false,
+          "value_ok": false
+        },
+        "issuer_identity": {
+          "gt_status": "PRESENT",
+          "gt_value": {
+            "cik": "0000063908",
+            "name": null,
+            "ticker": "MCD"
+          },
+          "predicted_basis": null,
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_value": null,
+          "status_ok": false,
+          "strict_explicit_ok": false,
+          "value_ok": false
+        }
+      },
+      "prediction_count": 0,
+      "reference_id": "CA-legacy-mcd-div-2026-12-01",
+      "same_day_subset": false,
+      "schema_issues": [],
+      "status_accuracy": 0.0,
+      "status_hits": 0,
+      "status_total": 4,
+      "strict_explicit_value_accuracy": 0.0,
+      "strict_explicit_value_hits": 0,
+      "value_accuracy": 0.0,
+      "value_hits": 0,
+      "value_total": 4
+    },
+    {
+      "action_type": "REGULAR_CASH_DIVIDEND",
+      "completeness_group": "C",
+      "derived_field_count": 0,
+      "direct_evidence": true,
+      "engine_action_type": "REGULAR_DIVIDEND",
+      "engine_scorable": true,
+      "event_found": true,
+      "fabricated_fields": 0,
+      "fields": {
+        "amount_per_share": {
+          "gt_status": "PRESENT",
+          "gt_value": "0.98",
+          "predicted_basis": null,
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_value": null,
+          "status_ok": false,
+          "strict_explicit_ok": false,
+          "value_ok": false
+        },
+        "currency": {
+          "gt_status": "PRESENT",
+          "gt_value": "USD",
+          "predicted_basis": null,
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_value": null,
+          "status_ok": false,
+          "strict_explicit_ok": false,
+          "value_ok": false
+        },
+        "ex_date": {
+          "gt_status": "DERIVED",
+          "gt_value": "2027-02-18",
+          "predicted_basis": null,
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_value": null,
+          "status_ok": false,
+          "strict_explicit_ok": false,
+          "value_ok": false
+        },
+        "issuer_identity": {
+          "gt_status": "PRESENT",
+          "gt_value": {
+            "cik": "0000789019",
+            "name": null,
+            "ticker": "MSFT"
+          },
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": {
+            "cik": "0000789019",
+            "name": "MICROSOFT CORP",
+            "ticker": "MSFT"
+          },
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        }
+      },
+      "prediction_count": 3,
+      "reference_id": "CA-legacy-msft-div-finai-2026-12-02",
+      "same_day_subset": false,
+      "schema_issues": [],
+      "status_accuracy": 0.25,
+      "status_hits": 1,
+      "status_total": 4,
+      "strict_explicit_value_accuracy": 0.25,
+      "strict_explicit_value_hits": 1,
+      "value_accuracy": 0.25,
+      "value_hits": 1,
+      "value_total": 4
+    }
+  ],
+  "schema_validation": {
+    "issue_rows": 0,
+    "issues": [],
+    "same_day_subset_rows": 0,
+    "valid": true
+  },
+  "usage": {
+    "by_operation": {},
+    "cached_calls": 0,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+  }
+}

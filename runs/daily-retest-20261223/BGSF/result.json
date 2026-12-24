@@ -1,0 +1,616 @@
+{
+  "run_id": "bc725fa6-b408-4b14-9be8-3285950b67e8",
+  "model_id": "deepseek-v4.1-flash",
+  "mode": "daily",
+  "ticker": "BGSF",
+  "start": "2025-09-11",
+  "end": "2025-09-16",
+  "policy": {
+    "version": "daily-original-chain-v1",
+    "required_sources": [
+      "sec",
+      "issuer_official"
+    ],
+    "source_scope": "Original SEC and verified issuer official sources. No answer URLs or future disclosure schedule.",
+    "daily": {
+      "overlap_days": 1,
+      "followup_interval_days": 1,
+      "source_transport": "windows_curl"
+    },
+    "issuers": {
+      "BGSF": {
+        "cik": "0001474903",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "FF": {
+        "cik": "0001337298",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "ABIO": {
+        "cik": "0000907654",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      }
+    }
+  },
+  "run_mode": "live_original_full_chain",
+  "implementation_sha256": "35e70c4eac70e857f52e5b66a060386345922b032db5d5cd7585337c07ce0396",
+  "model_mode": "required",
+  "max_requests": 80,
+  "max_model_calls": 8,
+  "max_model_tokens": 20000,
+  "max_research_actions": 4,
+  "max_research_plans": 2,
+  "max_research_seconds": 30.0,
+  "experimental_v4": false,
+  "model_transport": "windows_curl",
+  "sweeps": [
+    {
+      "sweep_id": "bc725fa6-b408-4b14-9be8-3285950b67e8:BGSF:2025-09-11",
+      "ticker": "BGSF",
+      "cutoff": "2025-09-11",
+      "policy_version": "daily-original-chain-v1",
+      "events_as_of": [],
+      "coverage_state": "UNAVAILABLE",
+      "disclosure_result": "CHECK_PARTIAL_NO_NEW_DISCLOSURE_IN_CHECKED_SOURCES",
+      "missing_sources": [
+        "sec",
+        "issuer_official"
+      ],
+      "pending_candidates": 0,
+      "message": "Checks partially completed; no new disclosure found in checked sources. Remaining sources require retry.",
+      "documents_checked": 0,
+      "new_announcements": 0,
+      "event_updates": 0,
+      "raw_predictions": [],
+      "accepted_predictions": [],
+      "rejected_documents": [],
+      "source_checks": [
+        {
+          "source_id": "sec",
+          "success": false,
+          "window_complete": false,
+          "pagination_complete": false,
+          "parse_complete": false,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": false,
+          "details": {
+            "scope": "EDGAR blind multi-CA filings and exhibits",
+            "complete": false,
+            "identity_source": "registered_cohort",
+            "cik": "1474903",
+            "status": "submissions_unavailable",
+            "window_start": "2025-09-11",
+            "window_end": "2025-09-11",
+            "window_complete": false,
+            "pagination_complete": false,
+            "coverage_note": "Certified from actual submission/archive/index reads and document caps",
+            "parse_complete": true,
+            "expected_documents": 0,
+            "coverage_scope": "Configured EDGAR CA form set; all qualified documents in selected filings"
+          }
+        },
+        {
+          "source_id": "issuer_official",
+          "success": false,
+          "window_complete": false,
+          "pagination_complete": false,
+          "parse_complete": false,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": true,
+          "details": {
+            "status": "not_examined",
+            "dated_articles": [],
+            "archive_pages": []
+          }
+        }
+      ],
+      "run_mode": "live_original_full_chain",
+      "search_stop_reason": "SOURCE_BLOCKED",
+      "search_missing_fields": [],
+      "requests_used": 1,
+      "request_budget": 80,
+      "core_field_rejections": [],
+      "core_rejected_documents": [],
+      "planning_contract": "original-profile-contract",
+      "window_start": "2025-09-11",
+      "model_health": {
+        "status": "NOT_REQUESTED",
+        "succeeded": 0,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    },
+    {
+      "sweep_id": "bc725fa6-b408-4b14-9be8-3285950b67e8:BGSF:2025-09-12",
+      "ticker": "BGSF",
+      "cutoff": "2025-09-12",
+      "policy_version": "daily-original-chain-v1",
+      "events_as_of": [],
+      "coverage_state": "UNAVAILABLE",
+      "disclosure_result": "CHECK_PARTIAL_NO_NEW_DISCLOSURE_IN_CHECKED_SOURCES",
+      "missing_sources": [
+        "sec",
+        "issuer_official"
+      ],
+      "pending_candidates": 0,
+      "message": "Checks partially completed; no new disclosure found in checked sources. Remaining sources require retry.",
+      "documents_checked": 0,
+      "new_announcements": 0,
+      "event_updates": 0,
+      "raw_predictions": [],
+      "accepted_predictions": [],
+      "rejected_documents": [],
+      "source_checks": [
+        {
+          "source_id": "sec",
+          "success": false,
+          "window_complete": false,
+          "pagination_complete": false,
+          "parse_complete": false,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": false,
+          "details": {
+            "scope": "EDGAR blind multi-CA filings and exhibits",
+            "complete": false,
+            "identity_source": "registered_cohort",
+            "cik": "1474903",
+            "status": "submissions_unavailable",
+            "window_start": "2025-09-11",
+            "window_end": "2025-09-12",
+            "window_complete": false,
+            "pagination_complete": false,
+            "coverage_note": "Certified from actual submission/archive/index reads and document caps",
+            "parse_complete": true,
+            "expected_documents": 0,
+            "coverage_scope": "Configured EDGAR CA form set; all qualified documents in selected filings"
+          }
+        },
+        {
+          "source_id": "issuer_official",
+          "success": false,
+          "window_complete": false,
+          "pagination_complete": false,
+          "parse_complete": false,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": true,
+          "details": {
+            "status": "not_examined",
+            "dated_articles": [],
+            "archive_pages": []
+          }
+        }
+      ],
+      "run_mode": "live_original_full_chain",
+      "search_stop_reason": "SOURCE_BLOCKED",
+      "search_missing_fields": [],
+      "requests_used": 1,
+      "request_budget": 80,
+      "core_field_rejections": [],
+      "core_rejected_documents": [],
+      "planning_contract": "original-profile-contract",
+      "window_start": "2025-09-11",
+      "model_health": {
+        "status": "NOT_REQUESTED",
+        "succeeded": 0,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    },
+    {
+      "sweep_id": "bc725fa6-b408-4b14-9be8-3285950b67e8:BGSF:2025-09-13",
+      "ticker": "BGSF",
+      "cutoff": "2025-09-13",
+      "policy_version": "daily-original-chain-v1",
+      "events_as_of": [],
+      "coverage_state": "UNAVAILABLE",
+      "disclosure_result": "CHECK_PARTIAL_NO_NEW_DISCLOSURE_IN_CHECKED_SOURCES",
+      "missing_sources": [
+        "sec",
+        "issuer_official"
+      ],
+      "pending_candidates": 0,
+      "message": "Checks partially completed; no new disclosure found in checked sources. Remaining sources require retry.",
+      "documents_checked": 0,
+      "new_announcements": 0,
+      "event_updates": 0,
+      "raw_predictions": [],
+      "accepted_predictions": [],
+      "rejected_documents": [],
+      "source_checks": [
+        {
+          "source_id": "sec",
+          "success": false,
+          "window_complete": false,
+          "pagination_complete": false,
+          "parse_complete": false,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": false,
+          "details": {
+            "scope": "EDGAR blind multi-CA filings and exhibits",
+            "complete": false,
+            "identity_source": "registered_cohort",
+            "cik": "1474903",
+            "status": "submissions_unavailable",
+            "window_start": "2025-09-11",
+            "window_end": "2025-09-13",
+            "window_complete": false,
+            "pagination_complete": false,
+            "coverage_note": "Certified from actual submission/archive/index reads and document caps",
+            "parse_complete": true,
+            "expected_documents": 0,
+            "coverage_scope": "Configured EDGAR CA form set; all qualified documents in selected filings"
+          }
+        },
+        {
+          "source_id": "issuer_official",
+          "success": false,
+          "window_complete": false,
+          "pagination_complete": false,
+          "parse_complete": false,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": true,
+          "details": {
+            "status": "not_examined",
+            "dated_articles": [],
+            "archive_pages": []
+          }
+        }
+      ],
+      "run_mode": "live_original_full_chain",
+      "search_stop_reason": "SOURCE_BLOCKED",
+      "search_missing_fields": [],
+      "requests_used": 1,
+      "request_budget": 80,
+      "core_field_rejections": [],
+      "core_rejected_documents": [],
+      "planning_contract": "original-profile-contract",
+      "window_start": "2025-09-11",
+      "model_health": {
+        "status": "NOT_REQUESTED",
+        "succeeded": 0,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    },
+    {
+      "sweep_id": "bc725fa6-b408-4b14-9be8-3285950b67e8:BGSF:2025-09-14",
+      "ticker": "BGSF",
+      "cutoff": "2025-09-14",
+      "policy_version": "daily-original-chain-v1",
+      "events_as_of": [],
+      "coverage_state": "UNAVAILABLE",
+      "disclosure_result": "CHECK_PARTIAL_NO_NEW_DISCLOSURE_IN_CHECKED_SOURCES",
+      "missing_sources": [
+        "sec",
+        "issuer_official"
+      ],
+      "pending_candidates": 0,
+      "message": "Checks partially completed; no new disclosure found in checked sources. Remaining sources require retry.",
+      "documents_checked": 0,
+      "new_announcements": 0,
+      "event_updates": 0,
+      "raw_predictions": [],
+      "accepted_predictions": [],
+      "rejected_documents": [],
+      "source_checks": [
+        {
+          "source_id": "sec",
+          "success": false,
+          "window_complete": false,
+          "pagination_complete": false,
+          "parse_complete": false,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": false,
+          "details": {
+            "scope": "EDGAR blind multi-CA filings and exhibits",
+            "complete": false,
+            "identity_source": "registered_cohort",
+            "cik": "1474903",
+            "status": "submissions_unavailable",
+            "window_start": "2025-09-11",
+            "window_end": "2025-09-14",
+            "window_complete": false,
+            "pagination_complete": false,
+            "coverage_note": "Certified from actual submission/archive/index reads and document caps",
+            "parse_complete": true,
+            "expected_documents": 0,
+            "coverage_scope": "Configured EDGAR CA form set; all qualified documents in selected filings"
+          }
+        },
+        {
+          "source_id": "issuer_official",
+          "success": false,
+          "window_complete": false,
+          "pagination_complete": false,
+          "parse_complete": false,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": true,
+          "details": {
+            "status": "not_examined",
+            "dated_articles": [],
+            "archive_pages": []
+          }
+        }
+      ],
+      "run_mode": "live_original_full_chain",
+      "search_stop_reason": "SOURCE_BLOCKED",
+      "search_missing_fields": [],
+      "requests_used": 1,
+      "request_budget": 80,
+      "core_field_rejections": [],
+      "core_rejected_documents": [],
+      "planning_contract": "original-profile-contract",
+      "window_start": "2025-09-11",
+      "model_health": {
+        "status": "NOT_REQUESTED",
+        "succeeded": 0,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    },
+    {
+      "sweep_id": "bc725fa6-b408-4b14-9be8-3285950b67e8:BGSF:2025-09-15",
+      "ticker": "BGSF",
+      "cutoff": "2025-09-15",
+      "policy_version": "daily-original-chain-v1",
+      "events_as_of": [],
+      "coverage_state": "UNAVAILABLE",
+      "disclosure_result": "CHECK_PARTIAL_NO_NEW_DISCLOSURE_IN_CHECKED_SOURCES",
+      "missing_sources": [
+        "sec",
+        "issuer_official"
+      ],
+      "pending_candidates": 0,
+      "message": "Checks partially completed; no new disclosure found in checked sources. Remaining sources require retry.",
+      "documents_checked": 0,
+      "new_announcements": 0,
+      "event_updates": 0,
+      "raw_predictions": [],
+      "accepted_predictions": [],
+      "rejected_documents": [],
+      "source_checks": [
+        {
+          "source_id": "sec",
+          "success": false,
+          "window_complete": false,
+          "pagination_complete": false,
+          "parse_complete": false,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": false,
+          "details": {
+            "scope": "EDGAR blind multi-CA filings and exhibits",
+            "complete": false,
+            "identity_source": "registered_cohort",
+            "cik": "1474903",
+            "status": "submissions_unavailable",
+            "window_start": "2025-09-11",
+            "window_end": "2025-09-15",
+            "window_complete": false,
+            "pagination_complete": false,
+            "coverage_note": "Certified from actual submission/archive/index reads and document caps",
+            "parse_complete": true,
+            "expected_documents": 0,
+            "coverage_scope": "Configured EDGAR CA form set; all qualified documents in selected filings"
+          }
+        },
+        {
+          "source_id": "issuer_official",
+          "success": false,
+          "window_complete": false,
+          "pagination_complete": false,
+          "parse_complete": false,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": true,
+          "details": {
+            "status": "not_examined",
+            "dated_articles": [],
+            "archive_pages": []
+          }
+        }
+      ],
+      "run_mode": "live_original_full_chain",
+      "search_stop_reason": "SOURCE_BLOCKED",
+      "search_missing_fields": [],
+      "requests_used": 1,
+      "request_budget": 80,
+      "core_field_rejections": [],
+      "core_rejected_documents": [],
+      "planning_contract": "original-profile-contract",
+      "window_start": "2025-09-11",
+      "model_health": {
+        "status": "NOT_REQUESTED",
+        "succeeded": 0,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    },
+    {
+      "sweep_id": "bc725fa6-b408-4b14-9be8-3285950b67e8:BGSF:2025-09-16",
+      "ticker": "BGSF",
+      "cutoff": "2025-09-16",
+      "policy_version": "daily-original-chain-v1",
+      "events_as_of": [],
+      "coverage_state": "UNAVAILABLE",
+      "disclosure_result": "CHECK_PARTIAL_NO_NEW_DISCLOSURE_IN_CHECKED_SOURCES",
+      "missing_sources": [
+        "sec",
+        "issuer_official"
+      ],
+      "pending_candidates": 0,
+      "message": "Checks partially completed; no new disclosure found in checked sources. Remaining sources require retry.",
+      "documents_checked": 0,
+      "new_announcements": 0,
+      "event_updates": 0,
+      "raw_predictions": [],
+      "accepted_predictions": [],
+      "rejected_documents": [],
+      "source_checks": [
+        {
+          "source_id": "sec",
+          "success": false,
+          "window_complete": false,
+          "pagination_complete": false,
+          "parse_complete": false,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": false,
+          "details": {
+            "scope": "EDGAR blind multi-CA filings and exhibits",
+            "complete": false,
+            "identity_source": "registered_cohort",
+            "cik": "1474903",
+            "status": "submissions_unavailable",
+            "window_start": "2025-09-11",
+            "window_end": "2025-09-16",
+            "window_complete": false,
+            "pagination_complete": false,
+            "coverage_note": "Certified from actual submission/archive/index reads and document caps",
+            "parse_complete": true,
+            "expected_documents": 0,
+            "coverage_scope": "Configured EDGAR CA form set; all qualified documents in selected filings"
+          }
+        },
+        {
+          "source_id": "issuer_official",
+          "success": false,
+          "window_complete": false,
+          "pagination_complete": false,
+          "parse_complete": false,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": true,
+          "details": {
+            "status": "not_examined",
+            "dated_articles": [],
+            "archive_pages": []
+          }
+        }
+      ],
+      "run_mode": "live_original_full_chain",
+      "search_stop_reason": "SOURCE_BLOCKED",
+      "search_missing_fields": [],
+      "requests_used": 1,
+      "request_budget": 80,
+      "core_field_rejections": [],
+      "core_rejected_documents": [],
+      "planning_contract": "original-profile-contract",
+      "window_start": "2025-09-11",
+      "model_health": {
+        "status": "NOT_REQUESTED",
+        "succeeded": 0,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    }
+  ],
+  "events": [],
+  "model_enabled": true,
+  "usage": {
+    "calls": 0,
+    "cached_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+  },
+  "usage_per_check": [
+    {
+      "cutoff": "2025-09-11",
+      "calls": 0,
+      "cached_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "by_operation": {},
+      "health": {
+        "status": "NOT_REQUESTED",
+        "succeeded": 0,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    },
+    {
+      "cutoff": "2025-09-12",
+      "calls": 0,
+      "cached_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "by_operation": {},
+      "health": {
+        "status": "NOT_REQUESTED",
+        "succeeded": 0,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    },
+    {
+      "cutoff": "2025-09-13",
+      "calls": 0,
+      "cached_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "by_operation": {},
+      "health": {
+        "status": "NOT_REQUESTED",
+        "succeeded": 0,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    },
+    {
+      "cutoff": "2025-09-14",
+      "calls": 0,
+      "cached_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "by_operation": {},
+      "health": {
+        "status": "NOT_REQUESTED",
+        "succeeded": 0,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    },
+    {
+      "cutoff": "2025-09-15",
+      "calls": 0,
+      "cached_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "by_operation": {},
+      "health": {
+        "status": "NOT_REQUESTED",
+        "succeeded": 0,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    },
+    {
+      "cutoff": "2025-09-16",
+      "calls": 0,
+      "cached_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "by_operation": {},
+      "health": {
+        "status": "NOT_REQUESTED",
+        "succeeded": 0,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    }
+  ]
+}

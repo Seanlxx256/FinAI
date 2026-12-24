@@ -1,0 +1,1853 @@
+{
+  "run_id": "92110283-f87e-495b-92a9-608f4dfde66e",
+  "model_id": "deepseek-v4.1-flash",
+  "mode": "daily",
+  "ticker": "GNTY",
+  "start": "2025-09-17",
+  "end": "2025-09-18",
+  "policy": {
+    "version": "daily-shadow-v2",
+    "required_sources": [
+      "sec",
+      "issuer_official"
+    ],
+    "source_scope": "Shadow daily validation from official SEC, verified issuer and approved exchange/OCC sources. No answer URLs or future disclosure schedule.",
+    "daily": {
+      "overlap_days": 1,
+      "followup_interval_days": 1,
+      "source_transport": "windows_curl",
+      "exchange_notices": true
+    },
+    "allowed_sources": [
+      "exchange_official"
+    ],
+    "exchange_hosts": [
+      "www.miaxglobal.com"
+    ],
+    "issuers": {
+      "LQR": {
+        "name": "LQR House Inc.",
+        "cik": "0001843165",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "SIGA": {
+        "name": "SIGA Technologies, Inc.",
+        "cik": "0001010086",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "FF": {
+        "name": "FutureFuel Corp.",
+        "cik": "0001337298",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "ETD": {
+        "name": "Ethan Allen Interiors Inc.",
+        "cik": "0000896156",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "ABIO": {
+        "name": "ARCA biopharma, Inc.",
+        "cik": "0000907654",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "BGSF": {
+        "name": "BGSF, Inc.",
+        "cik": "0001474903",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "GNTY": {
+        "name": "Guaranty Bancshares, Inc.",
+        "cik": "0001058867",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "ORI": {
+        "name": "Old Republic International Corporation",
+        "cik": "0000074260",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "COST": {
+        "name": "Costco Wholesale Corporation",
+        "cik": "0000909832",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      }
+    }
+  },
+  "run_mode": "live_original_full_chain",
+  "implementation_sha256": "faf9128bf5c96109c77f5da997bb2f0f05e305374231ecc811d5bd4e41d3da26",
+  "model_mode": "required",
+  "max_requests": 80,
+  "max_model_calls": 8,
+  "max_model_tokens": 20000,
+  "max_research_actions": 4,
+  "max_research_plans": 2,
+  "max_research_seconds": 30.0,
+  "experimental_v4": false,
+  "model_transport": "windows_curl",
+  "sweeps": [
+    {
+      "sweep_id": "92110283-f87e-495b-92a9-608f4dfde66e:GNTY:2025-09-17",
+      "ticker": "GNTY",
+      "cutoff": "2025-09-17",
+      "policy_version": "daily-shadow-v2",
+      "events_as_of": [
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "fields": {
+            "amount_per_share": "2.30",
+            "payment_date": "2025-09-23",
+            "currency": "USD",
+            "status": "announced",
+            "record_date": "2025-09-19",
+            "issuer_identity": {
+              "ticker": "GNTY",
+              "cik": "0001058867",
+              "name": "GUARANTY BANCSHARES INC /TX/"
+            }
+          },
+          "field_status": {
+            "amount_per_share": "PRESENT",
+            "payment_date": "PRESENT",
+            "currency": "DERIVED",
+            "status": "PRESENT",
+            "record_date": "PRESENT",
+            "issuer_identity": "PRESENT",
+            "ex_date": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+          },
+          "field_evidence": {
+            "amount_per_share": {
+              "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+              "quote": "$2.30 per share",
+              "span": [
+                5480,
+                5495
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+              "source_published_at": "2025-09-17",
+              "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+              "status": "PRESENT"
+            },
+            "payment_date": {
+              "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+              "quote": "The Special Dividend will be paid on September 23, 2025, to shareholders of record as of the close of business on the Record Date.",
+              "span": [
+                5513,
+                5643
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+              "source_published_at": "2025-09-17",
+              "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+              "status": "PRESENT"
+            },
+            "currency": {
+              "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+              "quote": "$2.30 per share",
+              "span": [
+                5480,
+                5495
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+              "source_published_at": "2025-09-17",
+              "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+              "status": "DERIVED",
+              "derivation": {
+                "rule_id": "us_symbol_currency_v1",
+                "inputs": [
+                  "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7"
+                ]
+              }
+            },
+            "status": {
+              "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+              "quote": "(the “Special Dividend”). On September 9, 2025, the Company announced that the Board of Directors of the Company (the “Board”) ha",
+              "span": [
+                5097,
+                5226
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+              "source_published_at": "2025-09-17",
+              "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+              "status": "PRESENT"
+            },
+            "record_date": {
+              "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+              "quote": "On September 9, 2025, the Company announced that the Board of Directors of the Company (the “Board”) had fixed September 19, 2025 (the “Record Date”) as the record date for determining the holders of Common Stock entitled to be paid the Special Dividend.",
+              "span": [
+                5123,
+                5377
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+              "source_published_at": "2025-09-17",
+              "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+              "status": "PRESENT"
+            },
+            "issuer_identity": {
+              "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+              "quote": "GNTY",
+              "span": [
+                1531,
+                1535
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+              "source_published_at": "2025-09-17",
+              "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+              "status": "PRESENT"
+            }
+          },
+          "review_status": "PENDING_REVIEW",
+          "semantic_conflicts": [
+            "model_grounding_incomplete"
+          ],
+          "ticker": "GNTY",
+          "followup_status": "OPEN_REVIEW",
+          "missing_required": [
+            "ex_date"
+          ],
+          "known_at": "2025-09-17",
+          "last_announcement_id": "600028f62bdb150c2cb83ecc39ec34dcc572790bd336187ec438ebd33ca9aaed",
+          "downstream_ready": false,
+          "event_id": "59403c0e-85bb-475b-9ece-81e23918811d",
+          "version": 1
+        },
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "fields": {
+            "completion_date": "2025-03-31",
+            "transaction_structure": "merger",
+            "status": "announced",
+            "acquirer_identity": "Glacier Bancorp, Inc.",
+            "event_dates": {
+              "announcement_date": "2025-06-24",
+              "completion_date": "2025-03-31"
+            }
+          },
+          "field_status": {
+            "completion_date": "PRESENT",
+            "transaction_structure": "PRESENT",
+            "status": "PRESENT",
+            "acquirer_identity": "PRESENT",
+            "event_dates": "PRESENT",
+            "target_identity": "UNRESOLVED",
+            "option_election": "UNRESOLVED",
+            "cash_term": "UNRESOLVED",
+            "cash_ccy": "UNRESOLVED",
+            "stock_term": "UNRESOLVED",
+            "receiving_security": "UNRESOLVED",
+            "receiving_currency": "UNRESOLVED"
+          },
+          "field_evidence": {
+            "completion_date": {
+              "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+              "quote": "attributable to the exercise of Company stock options after March 31, 2025, if any (the “Closing Capital Requirement”), the Company ma",
+              "span": [
+                4644,
+                4778
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+              "source_published_at": "2025-09-17",
+              "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+              "status": "PRESENT"
+            },
+            "transaction_structure": {
+              "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+              "quote": "g but not limited to the following: risks that the proposed merger transaction will not close when expected or at all because",
+              "span": [
+                6869,
+                6994
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+              "source_published_at": "2025-09-17",
+              "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+              "status": "PRESENT"
+            },
+            "status": {
+              "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+              "quote": "(the “Special Dividend”). On September 9, 2025, the Company announced that the Board of Directors of the Company (the “Board”) ha",
+              "span": [
+                5097,
+                5226
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+              "source_published_at": "2025-09-17",
+              "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+              "status": "PRESENT"
+            },
+            "acquirer_identity": {
+              "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+              "quote": "Glacier Bancorp, Inc.",
+              "span": [
+                2461,
+                2482
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+              "source_published_at": "2025-09-17",
+              "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+              "status": "PRESENT"
+            },
+            "event_dates": {
+              "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+              "quote": "June 24, 2025",
+              "span": [
+                2353,
+                2366
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+              "source_published_at": "2025-09-17",
+              "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+              "status": "PRESENT"
+            }
+          },
+          "review_status": "PENDING_REVIEW",
+          "semantic_conflicts": [
+            "model_grounding_incomplete",
+            "rule_model_conflict"
+          ],
+          "ticker": "GNTY",
+          "followup_status": "OPEN_REVIEW",
+          "missing_required": [
+            "target_identity",
+            "option_election",
+            "cash_term",
+            "cash_ccy",
+            "stock_term",
+            "receiving_security",
+            "receiving_currency"
+          ],
+          "known_at": "2025-09-17",
+          "last_announcement_id": "db914eb0fc1c31003746d45fb2e782ea5cd96ff95b35b8e1337b0adaf53040d3",
+          "downstream_ready": false,
+          "event_id": "87593d43-8aa6-4d7a-960d-33abeb14077d",
+          "version": 1
+        }
+      ],
+      "coverage_state": "PARTIAL",
+      "disclosure_result": "PENDING_REVIEW",
+      "missing_sources": [
+        "issuer_official"
+      ],
+      "pending_candidates": 2,
+      "message": "Pending review; coverage incomplete.",
+      "documents_checked": 2,
+      "new_announcements": 2,
+      "event_updates": 2,
+      "raw_predictions": [
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "fields": {
+            "amount_per_share": "2.30",
+            "payment_date": "2025-09-23",
+            "currency": "USD",
+            "status": "announced",
+            "record_date": "2025-09-19",
+            "issuer_identity": {
+              "ticker": "GNTY",
+              "cik": "0001058867",
+              "name": "GUARANTY BANCSHARES INC /TX/"
+            }
+          },
+          "field_status": {
+            "amount_per_share": "PRESENT",
+            "currency": "DERIVED",
+            "ex_date": "UNRESOLVED",
+            "issuer_identity": "PRESENT",
+            "payment_date": "PRESENT",
+            "status": "PRESENT",
+            "record_date": "PRESENT"
+          },
+          "field_evidence": {
+            "amount_per_share": {
+              "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+              "quote": "$2.30 per share",
+              "span": [
+                5480,
+                5495
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+              "source_published_at": "2025-09-17",
+              "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+              "status": "PRESENT"
+            },
+            "payment_date": {
+              "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+              "quote": "The Special Dividend will be paid on September 23, 2025, to shareholders of record as of the close of business on the Record Date.",
+              "span": [
+                5513,
+                5643
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+              "source_published_at": "2025-09-17",
+              "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+              "status": "PRESENT"
+            },
+            "currency": {
+              "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+              "quote": "$2.30 per share",
+              "span": [
+                5480,
+                5495
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+              "source_published_at": "2025-09-17",
+              "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+              "status": "DERIVED",
+              "derivation": {
+                "rule_id": "us_symbol_currency_v1",
+                "inputs": [
+                  "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7"
+                ]
+              }
+            },
+            "status": {
+              "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+              "quote": "(the “Special Dividend”). On September 9, 2025, the Company announced that the Board of Directors of the Company (the “Board”) ha",
+              "span": [
+                5097,
+                5226
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+              "source_published_at": "2025-09-17",
+              "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+              "status": "PRESENT"
+            },
+            "record_date": {
+              "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+              "quote": "On September 9, 2025, the Company announced that the Board of Directors of the Company (the “Board”) had fixed September 19, 2025 (the “Record Date”) as the record date for determining the holders of Common Stock entitled to be paid the Special Dividend.",
+              "span": [
+                5123,
+                5377
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+              "source_published_at": "2025-09-17",
+              "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+              "status": "PRESENT"
+            },
+            "issuer_identity": {
+              "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+              "quote": "GNTY",
+              "span": [
+                1531,
+                1535
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+              "source_published_at": "2025-09-17",
+              "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+              "status": "PRESENT"
+            }
+          },
+          "origin": "original_full_chain_with_v3_gate",
+          "component_key": "2025-09-19|2025-09-23||",
+          "reviewed_absences": {
+            "ex_date": {
+              "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+              "method": "full_document_no_ex_date_role_expression",
+              "scope": "this_announcement_only"
+            }
+          },
+          "legacy_case_state": "human_review_required",
+          "raw_prediction": {
+            "action_type": "SPECIAL_CASH_DIVIDEND",
+            "fields": {
+              "amount_per_share": "2.30",
+              "payment_date": "2025-09-23",
+              "currency": "USD",
+              "is_special": true,
+              "status": "announced",
+              "share_class": "COMMON",
+              "record_date": "2025-09-19",
+              "issuer_identity": {
+                "ticker": "GNTY",
+                "cik": "0001058867",
+                "name": "GUARANTY BANCSHARES INC /TX/"
+              },
+              "ex_date": null
+            },
+            "field_status": {
+              "amount_per_share": "PRESENT",
+              "currency": "DERIVED",
+              "ex_date": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "issuer_identity": "PRESENT",
+              "payment_date": "PRESENT",
+              "is_special": "PRESENT",
+              "status": "PRESENT",
+              "share_class": "PRESENT",
+              "record_date": "PRESENT"
+            },
+            "field_basis": {
+              "currency": "symbol_derived",
+              "payment_date": "explicit",
+              "record_date": "explicit"
+            },
+            "currency_basis": "symbol_derived",
+            "ex_date_basis": null,
+            "direct_evidence": false,
+            "evidence_authority": "includes_derived",
+            "confidence": {
+              "level": "MEDIUM",
+              "direct_evidence": false,
+              "evidence_authority": "includes_derived",
+              "derived_fields": [
+                "currency"
+              ]
+            },
+            "quotes": {
+              "amount_per_share": "$2.30 per share",
+              "payment_date": "$2.30 per share of common stock (the “Special Dividend”). The Special Dividend will be paid on September 23, 2025, to shareholders of record as of the close of business on September 19, 2025. The Special Dividend ",
+              "status": "(the “Special Dividend”). On September 9, 2025, the Company announced that the Board of Directors of the Company (the “Board”) ha",
+              "record_date": " common stock (the “Special Dividend”). The Special Dividend will be paid on September 23, 2025, to shareholders of record as of the close of business on September 19, 2025. The Special Dividend is being paid in connection with the previously announced Plan and Agreement "
+            },
+            "sources": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+                "form": "REGULATOR",
+                "filed": "2025-09-17",
+                "sha256": "9564287e9de4040be3ba3a74fd385b2af8d3cc27f6d0624aa5b3288cb578da46"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-ex99_1.htm",
+                "form": "REGULATOR",
+                "filed": "2025-09-17",
+                "sha256": "699bfec94bb4a16da76ec0d48b6253c017b82a99caca927742802ea2abac66b5"
+              }
+            ],
+            "origin": "llm+rule",
+            "case_state": "human_review_required",
+            "issues": [
+              "model_grounding_incomplete"
+            ],
+            "verdict_log": {
+              "amount_per_share": "confirmed",
+              "payment_date": "confirmed",
+              "record_date": "confirmed"
+            },
+            "daily_anchor_extraction": [
+              "payment_date",
+              "record_date",
+              "payment_date"
+            ]
+          },
+          "semantic_conflicts": [
+            "model_grounding_incomplete"
+          ],
+          "primary_document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7"
+        },
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "fields": {
+            "completion_date": "2025-03-31",
+            "transaction_structure": "merger",
+            "status": "announced",
+            "acquirer_identity": "Glacier Bancorp, Inc.",
+            "event_dates": {
+              "announcement_date": "2025-06-24",
+              "completion_date": "2025-03-31"
+            }
+          },
+          "field_status": {
+            "target_identity": "UNRESOLVED",
+            "acquirer_identity": "PRESENT",
+            "option_election": "UNRESOLVED",
+            "cash_term": "UNRESOLVED",
+            "cash_ccy": "UNRESOLVED",
+            "stock_term": "UNRESOLVED",
+            "event_dates": "PRESENT",
+            "receiving_security": "UNRESOLVED",
+            "receiving_currency": "UNRESOLVED",
+            "completion_date": "PRESENT",
+            "transaction_structure": "PRESENT",
+            "status": "PRESENT"
+          },
+          "field_evidence": {
+            "completion_date": {
+              "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+              "quote": "attributable to the exercise of Company stock options after March 31, 2025, if any (the “Closing Capital Requirement”), the Company ma",
+              "span": [
+                4644,
+                4778
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+              "source_published_at": "2025-09-17",
+              "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+              "status": "PRESENT"
+            },
+            "transaction_structure": {
+              "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+              "quote": "g but not limited to the following: risks that the proposed merger transaction will not close when expected or at all because",
+              "span": [
+                6869,
+                6994
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+              "source_published_at": "2025-09-17",
+              "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+              "status": "PRESENT"
+            },
+            "status": {
+              "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+              "quote": "(the “Special Dividend”). On September 9, 2025, the Company announced that the Board of Directors of the Company (the “Board”) ha",
+              "span": [
+                5097,
+                5226
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+              "source_published_at": "2025-09-17",
+              "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+              "status": "PRESENT"
+            },
+            "acquirer_identity": {
+              "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+              "quote": "Glacier Bancorp, Inc.",
+              "span": [
+                2461,
+                2482
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+              "source_published_at": "2025-09-17",
+              "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+              "status": "PRESENT"
+            },
+            "event_dates": {
+              "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+              "quote": "June 24, 2025",
+              "span": [
+                2353,
+                2366
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+              "source_published_at": "2025-09-17",
+              "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+              "status": "PRESENT"
+            }
+          },
+          "origin": "original_full_chain_with_v3_gate",
+          "component_key": "|||",
+          "reviewed_absences": {},
+          "legacy_case_state": "human_review_required",
+          "raw_prediction": {
+            "action_type": "MERGER_AND_ACQUISITION",
+            "fields": {
+              "completion_date": "2025-03-31",
+              "transaction_structure": "merger",
+              "status": "announced",
+              "acquirer_identity": "Glacier Bancorp, Inc.",
+              "event_dates": {
+                "announcement_date": "2025-06-24",
+                "completion_date": "2025-03-31"
+              },
+              "target_identity": null,
+              "option_election": null,
+              "cash_term": null,
+              "cash_ccy": null,
+              "stock_term": null,
+              "receiving_security": null,
+              "receiving_currency": null
+            },
+            "field_status": {
+              "target_identity": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "acquirer_identity": "PRESENT",
+              "option_election": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "cash_term": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "cash_ccy": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "stock_term": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "event_dates": "PRESENT",
+              "receiving_security": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "receiving_currency": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "completion_date": "PRESENT",
+              "transaction_structure": "PRESENT",
+              "status": "PRESENT"
+            },
+            "field_basis": {},
+            "currency_basis": null,
+            "ex_date_basis": null,
+            "direct_evidence": true,
+            "evidence_authority": "direct_only",
+            "confidence": {
+              "level": "MEDIUM",
+              "direct_evidence": true,
+              "evidence_authority": "direct_only",
+              "derived_fields": []
+            },
+            "quotes": {
+              "completion_date": "attributable to the exercise of Company stock options after March 31, 2025, if any (the “Closing Capital Requirement”), the Company ma",
+              "transaction_structure": "g but not limited to the following: risks that the proposed merger transaction will not close when expected or at all because ",
+              "status": "(the “Special Dividend”). On September 9, 2025, the Company announced that the Board of Directors of the Company (the “Board”) ha",
+              "acquirer_identity": "Glacier Bancorp, Inc.",
+              "event_dates": "June 24, 2025"
+            },
+            "sources": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+                "form": "REGULATOR",
+                "filed": "2025-09-17",
+                "sha256": "9564287e9de4040be3ba3a74fd385b2af8d3cc27f6d0624aa5b3288cb578da46"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-ex99_1.htm",
+                "form": "REGULATOR",
+                "filed": "2025-09-17",
+                "sha256": "699bfec94bb4a16da76ec0d48b6253c017b82a99caca927742802ea2abac66b5"
+              }
+            ],
+            "origin": "llm+rule",
+            "case_state": "human_review_required",
+            "issues": [
+              "model_grounding_incomplete",
+              "rule_model_conflict",
+              "terms_incomplete"
+            ],
+            "verdict_log": {
+              "acquirer_identity": "added",
+              "event_dates": "added"
+            }
+          },
+          "semantic_conflicts": [
+            "model_grounding_incomplete",
+            "rule_model_conflict"
+          ],
+          "primary_document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7"
+        }
+      ],
+      "accepted_predictions": [
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "fields": {
+            "amount_per_share": "2.30",
+            "payment_date": "2025-09-23",
+            "currency": "USD",
+            "status": "announced",
+            "record_date": "2025-09-19",
+            "issuer_identity": {
+              "ticker": "GNTY",
+              "cik": "0001058867",
+              "name": "GUARANTY BANCSHARES INC /TX/"
+            }
+          },
+          "field_status": {
+            "amount_per_share": "PRESENT",
+            "payment_date": "PRESENT",
+            "currency": "DERIVED",
+            "status": "PRESENT",
+            "record_date": "PRESENT",
+            "issuer_identity": "PRESENT",
+            "ex_date": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+          },
+          "field_evidence": {
+            "amount_per_share": {
+              "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+              "quote": "$2.30 per share",
+              "span": [
+                5480,
+                5495
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+              "source_published_at": "2025-09-17",
+              "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+              "status": "PRESENT"
+            },
+            "payment_date": {
+              "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+              "quote": "The Special Dividend will be paid on September 23, 2025, to shareholders of record as of the close of business on the Record Date.",
+              "span": [
+                5513,
+                5643
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+              "source_published_at": "2025-09-17",
+              "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+              "status": "PRESENT"
+            },
+            "currency": {
+              "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+              "quote": "$2.30 per share",
+              "span": [
+                5480,
+                5495
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+              "source_published_at": "2025-09-17",
+              "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+              "status": "DERIVED",
+              "derivation": {
+                "rule_id": "us_symbol_currency_v1",
+                "inputs": [
+                  "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7"
+                ]
+              }
+            },
+            "status": {
+              "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+              "quote": "(the “Special Dividend”). On September 9, 2025, the Company announced that the Board of Directors of the Company (the “Board”) ha",
+              "span": [
+                5097,
+                5226
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+              "source_published_at": "2025-09-17",
+              "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+              "status": "PRESENT"
+            },
+            "record_date": {
+              "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+              "quote": "On September 9, 2025, the Company announced that the Board of Directors of the Company (the “Board”) had fixed September 19, 2025 (the “Record Date”) as the record date for determining the holders of Common Stock entitled to be paid the Special Dividend.",
+              "span": [
+                5123,
+                5377
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+              "source_published_at": "2025-09-17",
+              "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+              "status": "PRESENT"
+            },
+            "issuer_identity": {
+              "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+              "quote": "GNTY",
+              "span": [
+                1531,
+                1535
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+              "source_published_at": "2025-09-17",
+              "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+              "status": "PRESENT"
+            }
+          },
+          "origin": "original_full_chain_with_v3_gate",
+          "component_key": "2025-09-19|2025-09-23||",
+          "reviewed_absences": {
+            "ex_date": {
+              "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+              "method": "full_document_no_ex_date_role_expression",
+              "scope": "this_announcement_only"
+            }
+          },
+          "legacy_case_state": "human_review_required",
+          "raw_prediction": {
+            "action_type": "SPECIAL_CASH_DIVIDEND",
+            "fields": {
+              "amount_per_share": "2.30",
+              "payment_date": "2025-09-23",
+              "currency": "USD",
+              "is_special": true,
+              "status": "announced",
+              "share_class": "COMMON",
+              "record_date": "2025-09-19",
+              "issuer_identity": {
+                "ticker": "GNTY",
+                "cik": "0001058867",
+                "name": "GUARANTY BANCSHARES INC /TX/"
+              },
+              "ex_date": null
+            },
+            "field_status": {
+              "amount_per_share": "PRESENT",
+              "currency": "DERIVED",
+              "ex_date": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "issuer_identity": "PRESENT",
+              "payment_date": "PRESENT",
+              "is_special": "PRESENT",
+              "status": "PRESENT",
+              "share_class": "PRESENT",
+              "record_date": "PRESENT"
+            },
+            "field_basis": {
+              "currency": "symbol_derived",
+              "payment_date": "explicit",
+              "record_date": "explicit"
+            },
+            "currency_basis": "symbol_derived",
+            "ex_date_basis": null,
+            "direct_evidence": false,
+            "evidence_authority": "includes_derived",
+            "confidence": {
+              "level": "MEDIUM",
+              "direct_evidence": false,
+              "evidence_authority": "includes_derived",
+              "derived_fields": [
+                "currency"
+              ]
+            },
+            "quotes": {
+              "amount_per_share": "$2.30 per share",
+              "payment_date": "$2.30 per share of common stock (the “Special Dividend”). The Special Dividend will be paid on September 23, 2025, to shareholders of record as of the close of business on September 19, 2025. The Special Dividend ",
+              "status": "(the “Special Dividend”). On September 9, 2025, the Company announced that the Board of Directors of the Company (the “Board”) ha",
+              "record_date": " common stock (the “Special Dividend”). The Special Dividend will be paid on September 23, 2025, to shareholders of record as of the close of business on September 19, 2025. The Special Dividend is being paid in connection with the previously announced Plan and Agreement "
+            },
+            "sources": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+                "form": "REGULATOR",
+                "filed": "2025-09-17",
+                "sha256": "9564287e9de4040be3ba3a74fd385b2af8d3cc27f6d0624aa5b3288cb578da46"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-ex99_1.htm",
+                "form": "REGULATOR",
+                "filed": "2025-09-17",
+                "sha256": "699bfec94bb4a16da76ec0d48b6253c017b82a99caca927742802ea2abac66b5"
+              }
+            ],
+            "origin": "llm+rule",
+            "case_state": "human_review_required",
+            "issues": [
+              "model_grounding_incomplete"
+            ],
+            "verdict_log": {
+              "amount_per_share": "confirmed",
+              "payment_date": "confirmed",
+              "record_date": "confirmed"
+            },
+            "daily_anchor_extraction": [
+              "payment_date",
+              "record_date",
+              "payment_date"
+            ]
+          },
+          "semantic_conflicts": [
+            "model_grounding_incomplete"
+          ],
+          "primary_document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+          "rejected_fields": []
+        },
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "fields": {
+            "completion_date": "2025-03-31",
+            "transaction_structure": "merger",
+            "status": "announced",
+            "acquirer_identity": "Glacier Bancorp, Inc.",
+            "event_dates": {
+              "announcement_date": "2025-06-24",
+              "completion_date": "2025-03-31"
+            }
+          },
+          "field_status": {
+            "completion_date": "PRESENT",
+            "transaction_structure": "PRESENT",
+            "status": "PRESENT",
+            "acquirer_identity": "PRESENT",
+            "event_dates": "PRESENT",
+            "target_identity": "UNRESOLVED",
+            "option_election": "UNRESOLVED",
+            "cash_term": "UNRESOLVED",
+            "cash_ccy": "UNRESOLVED",
+            "stock_term": "UNRESOLVED",
+            "receiving_security": "UNRESOLVED",
+            "receiving_currency": "UNRESOLVED"
+          },
+          "field_evidence": {
+            "completion_date": {
+              "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+              "quote": "attributable to the exercise of Company stock options after March 31, 2025, if any (the “Closing Capital Requirement”), the Company ma",
+              "span": [
+                4644,
+                4778
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+              "source_published_at": "2025-09-17",
+              "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+              "status": "PRESENT"
+            },
+            "transaction_structure": {
+              "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+              "quote": "g but not limited to the following: risks that the proposed merger transaction will not close when expected or at all because",
+              "span": [
+                6869,
+                6994
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+              "source_published_at": "2025-09-17",
+              "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+              "status": "PRESENT"
+            },
+            "status": {
+              "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+              "quote": "(the “Special Dividend”). On September 9, 2025, the Company announced that the Board of Directors of the Company (the “Board”) ha",
+              "span": [
+                5097,
+                5226
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+              "source_published_at": "2025-09-17",
+              "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+              "status": "PRESENT"
+            },
+            "acquirer_identity": {
+              "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+              "quote": "Glacier Bancorp, Inc.",
+              "span": [
+                2461,
+                2482
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+              "source_published_at": "2025-09-17",
+              "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+              "status": "PRESENT"
+            },
+            "event_dates": {
+              "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+              "quote": "June 24, 2025",
+              "span": [
+                2353,
+                2366
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+              "source_published_at": "2025-09-17",
+              "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+              "status": "PRESENT"
+            }
+          },
+          "origin": "original_full_chain_with_v3_gate",
+          "component_key": "|||",
+          "reviewed_absences": {},
+          "legacy_case_state": "human_review_required",
+          "raw_prediction": {
+            "action_type": "MERGER_AND_ACQUISITION",
+            "fields": {
+              "completion_date": "2025-03-31",
+              "transaction_structure": "merger",
+              "status": "announced",
+              "acquirer_identity": "Glacier Bancorp, Inc.",
+              "event_dates": {
+                "announcement_date": "2025-06-24",
+                "completion_date": "2025-03-31"
+              },
+              "target_identity": null,
+              "option_election": null,
+              "cash_term": null,
+              "cash_ccy": null,
+              "stock_term": null,
+              "receiving_security": null,
+              "receiving_currency": null
+            },
+            "field_status": {
+              "target_identity": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "acquirer_identity": "PRESENT",
+              "option_election": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "cash_term": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "cash_ccy": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "stock_term": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "event_dates": "PRESENT",
+              "receiving_security": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "receiving_currency": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "completion_date": "PRESENT",
+              "transaction_structure": "PRESENT",
+              "status": "PRESENT"
+            },
+            "field_basis": {},
+            "currency_basis": null,
+            "ex_date_basis": null,
+            "direct_evidence": true,
+            "evidence_authority": "direct_only",
+            "confidence": {
+              "level": "MEDIUM",
+              "direct_evidence": true,
+              "evidence_authority": "direct_only",
+              "derived_fields": []
+            },
+            "quotes": {
+              "completion_date": "attributable to the exercise of Company stock options after March 31, 2025, if any (the “Closing Capital Requirement”), the Company ma",
+              "transaction_structure": "g but not limited to the following: risks that the proposed merger transaction will not close when expected or at all because ",
+              "status": "(the “Special Dividend”). On September 9, 2025, the Company announced that the Board of Directors of the Company (the “Board”) ha",
+              "acquirer_identity": "Glacier Bancorp, Inc.",
+              "event_dates": "June 24, 2025"
+            },
+            "sources": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+                "form": "REGULATOR",
+                "filed": "2025-09-17",
+                "sha256": "9564287e9de4040be3ba3a74fd385b2af8d3cc27f6d0624aa5b3288cb578da46"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-ex99_1.htm",
+                "form": "REGULATOR",
+                "filed": "2025-09-17",
+                "sha256": "699bfec94bb4a16da76ec0d48b6253c017b82a99caca927742802ea2abac66b5"
+              }
+            ],
+            "origin": "llm+rule",
+            "case_state": "human_review_required",
+            "issues": [
+              "model_grounding_incomplete",
+              "rule_model_conflict",
+              "terms_incomplete"
+            ],
+            "verdict_log": {
+              "acquirer_identity": "added",
+              "event_dates": "added"
+            }
+          },
+          "semantic_conflicts": [
+            "model_grounding_incomplete",
+            "rule_model_conflict"
+          ],
+          "primary_document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+          "rejected_fields": []
+        }
+      ],
+      "rejected_documents": [],
+      "source_checks": [
+        {
+          "source_id": "sec",
+          "success": true,
+          "window_complete": true,
+          "pagination_complete": true,
+          "parse_complete": true,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": false,
+          "details": {
+            "scope": "EDGAR blind multi-CA filings and exhibits",
+            "complete": false,
+            "identity_source": "registered_cohort",
+            "cik": "1058867",
+            "identity_sha256": "03246a8cb0fc14341dbade7f37319e7c27ce78374d22b4a7405108a1df7900b7",
+            "status": "examined",
+            "matching_filings": 1,
+            "filings_attempted": 1,
+            "recent_list_oldest": "1998-03-31",
+            "older_index_not_examined": false,
+            "start_precedes_recent": false,
+            "budget_limited": false,
+            "max_documents_per_filing": 12,
+            "filings": [
+              {
+                "filed": "2025-09-17",
+                "form": "8-K",
+                "items": "5.07,8.01,9.01",
+                "accession": "0001193125-25-206250",
+                "primary_document": "gnty-20250917.htm",
+                "selected": true
+              }
+            ],
+            "window_start": "2025-09-17",
+            "window_end": "2025-09-17",
+            "window_complete": true,
+            "pagination_complete": true,
+            "coverage_note": "Certified from actual submission/archive/index reads and document caps",
+            "parse_complete": true,
+            "expected_documents": 2,
+            "coverage_scope": "Configured EDGAR CA form set; all qualified documents in selected filings"
+          }
+        },
+        {
+          "source_id": "issuer_official",
+          "success": false,
+          "window_complete": false,
+          "pagination_complete": false,
+          "parse_complete": false,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": true,
+          "details": {
+            "status": "not_examined",
+            "dated_articles": [],
+            "archive_pages": []
+          }
+        }
+      ],
+      "run_mode": "live_original_full_chain",
+      "search_stop_reason": "PENDING_REVIEW",
+      "search_missing_fields": [
+        "cash_ccy",
+        "cash_term",
+        "ex_date",
+        "option_election",
+        "receiving_currency",
+        "receiving_security",
+        "stock_term",
+        "target_identity"
+      ],
+      "requests_used": 4,
+      "request_budget": 80,
+      "core_field_rejections": [
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "field": "is_special",
+          "value": true,
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "field": "share_class",
+          "value": "COMMON",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        }
+      ],
+      "core_rejected_documents": [],
+      "planning_contract": "original-profile-contract",
+      "source_retry_attempts": 0,
+      "source_retry_robots_reset": [],
+      "daily_exchange_followup": {
+        "enabled": true,
+        "open_special_cash_events": 0,
+        "cutoff": "2025-09-17"
+      },
+      "window_start": "2025-09-17",
+      "model_health": {
+        "status": "HEALTHY",
+        "succeeded": 5,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    },
+    {
+      "sweep_id": "92110283-f87e-495b-92a9-608f4dfde66e:GNTY:2025-09-18",
+      "ticker": "GNTY",
+      "cutoff": "2025-09-18",
+      "policy_version": "daily-shadow-v2",
+      "events_as_of": [
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "fields": {
+            "amount_per_share": "2.30",
+            "payment_date": "2025-09-23",
+            "currency": "USD",
+            "status": "announced",
+            "record_date": "2025-09-19",
+            "issuer_identity": {
+              "ticker": "GNTY",
+              "cik": "0001058867",
+              "name": "GUARANTY BANCSHARES INC /TX/"
+            }
+          },
+          "field_status": {
+            "amount_per_share": "PRESENT",
+            "payment_date": "PRESENT",
+            "currency": "DERIVED",
+            "status": "PRESENT",
+            "record_date": "PRESENT",
+            "issuer_identity": "PRESENT",
+            "ex_date": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+          },
+          "field_evidence": {
+            "amount_per_share": {
+              "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+              "quote": "$2.30 per share",
+              "span": [
+                5480,
+                5495
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+              "source_published_at": "2025-09-17",
+              "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+              "status": "PRESENT"
+            },
+            "payment_date": {
+              "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+              "quote": "The Special Dividend will be paid on September 23, 2025, to shareholders of record as of the close of business on the Record Date.",
+              "span": [
+                5513,
+                5643
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+              "source_published_at": "2025-09-17",
+              "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+              "status": "PRESENT"
+            },
+            "currency": {
+              "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+              "quote": "$2.30 per share",
+              "span": [
+                5480,
+                5495
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+              "source_published_at": "2025-09-17",
+              "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+              "status": "DERIVED",
+              "derivation": {
+                "rule_id": "us_symbol_currency_v1",
+                "inputs": [
+                  "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7"
+                ]
+              }
+            },
+            "status": {
+              "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+              "quote": "(the “Special Dividend”). On September 9, 2025, the Company announced that the Board of Directors of the Company (the “Board”) ha",
+              "span": [
+                5097,
+                5226
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+              "source_published_at": "2025-09-17",
+              "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+              "status": "PRESENT"
+            },
+            "record_date": {
+              "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+              "quote": "On September 9, 2025, the Company announced that the Board of Directors of the Company (the “Board”) had fixed September 19, 2025 (the “Record Date”) as the record date for determining the holders of Common Stock entitled to be paid the Special Dividend.",
+              "span": [
+                5123,
+                5377
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+              "source_published_at": "2025-09-17",
+              "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+              "status": "PRESENT"
+            },
+            "issuer_identity": {
+              "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+              "quote": "GNTY",
+              "span": [
+                1531,
+                1535
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+              "source_published_at": "2025-09-17",
+              "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+              "status": "PRESENT"
+            }
+          },
+          "review_status": "PENDING_REVIEW",
+          "semantic_conflicts": [
+            "model_grounding_incomplete"
+          ],
+          "ticker": "GNTY",
+          "followup_status": "OPEN_REVIEW",
+          "missing_required": [
+            "ex_date"
+          ],
+          "known_at": "2025-09-17",
+          "last_announcement_id": "600028f62bdb150c2cb83ecc39ec34dcc572790bd336187ec438ebd33ca9aaed",
+          "downstream_ready": false,
+          "event_id": "59403c0e-85bb-475b-9ece-81e23918811d",
+          "version": 1
+        },
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "fields": {
+            "completion_date": "2025-03-31",
+            "transaction_structure": "merger",
+            "status": "announced",
+            "acquirer_identity": "Glacier Bancorp, Inc.",
+            "event_dates": {
+              "announcement_date": "2025-06-24",
+              "completion_date": "2025-03-31"
+            }
+          },
+          "field_status": {
+            "completion_date": "PRESENT",
+            "transaction_structure": "PRESENT",
+            "status": "PRESENT",
+            "acquirer_identity": "PRESENT",
+            "event_dates": "PRESENT",
+            "target_identity": "UNRESOLVED",
+            "option_election": "UNRESOLVED",
+            "cash_term": "UNRESOLVED",
+            "cash_ccy": "UNRESOLVED",
+            "stock_term": "UNRESOLVED",
+            "receiving_security": "UNRESOLVED",
+            "receiving_currency": "UNRESOLVED"
+          },
+          "field_evidence": {
+            "completion_date": {
+              "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+              "quote": "attributable to the exercise of Company stock options after March 31, 2025, if any (the “Closing Capital Requirement”), the Company ma",
+              "span": [
+                4644,
+                4778
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+              "source_published_at": "2025-09-17",
+              "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+              "status": "PRESENT"
+            },
+            "transaction_structure": {
+              "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+              "quote": "g but not limited to the following: risks that the proposed merger transaction will not close when expected or at all because",
+              "span": [
+                6869,
+                6994
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+              "source_published_at": "2025-09-17",
+              "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+              "status": "PRESENT"
+            },
+            "status": {
+              "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+              "quote": "(the “Special Dividend”). On September 9, 2025, the Company announced that the Board of Directors of the Company (the “Board”) ha",
+              "span": [
+                5097,
+                5226
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+              "source_published_at": "2025-09-17",
+              "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+              "status": "PRESENT"
+            },
+            "acquirer_identity": {
+              "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+              "quote": "Glacier Bancorp, Inc.",
+              "span": [
+                2461,
+                2482
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+              "source_published_at": "2025-09-17",
+              "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+              "status": "PRESENT"
+            },
+            "event_dates": {
+              "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+              "quote": "June 24, 2025",
+              "span": [
+                2353,
+                2366
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+              "source_published_at": "2025-09-17",
+              "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+              "status": "PRESENT"
+            }
+          },
+          "review_status": "PENDING_REVIEW",
+          "semantic_conflicts": [
+            "model_grounding_incomplete",
+            "rule_model_conflict"
+          ],
+          "ticker": "GNTY",
+          "followup_status": "OPEN_REVIEW",
+          "missing_required": [
+            "target_identity",
+            "option_election",
+            "cash_term",
+            "cash_ccy",
+            "stock_term",
+            "receiving_security",
+            "receiving_currency"
+          ],
+          "known_at": "2025-09-17",
+          "last_announcement_id": "db914eb0fc1c31003746d45fb2e782ea5cd96ff95b35b8e1337b0adaf53040d3",
+          "downstream_ready": false,
+          "event_id": "87593d43-8aa6-4d7a-960d-33abeb14077d",
+          "version": 1
+        }
+      ],
+      "coverage_state": "PARTIAL",
+      "disclosure_result": "CHECK_PARTIAL_NO_NEW_DISCLOSURE_IN_CHECKED_SOURCES",
+      "missing_sources": [
+        "issuer_official"
+      ],
+      "pending_candidates": 0,
+      "message": "Checks partially completed; no new disclosure found in checked sources. Remaining sources require retry.",
+      "documents_checked": 0,
+      "new_announcements": 0,
+      "event_updates": 0,
+      "raw_predictions": [],
+      "accepted_predictions": [],
+      "rejected_documents": [],
+      "source_checks": [
+        {
+          "source_id": "sec",
+          "success": true,
+          "window_complete": true,
+          "pagination_complete": true,
+          "parse_complete": true,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": false,
+          "details": {
+            "scope": "EDGAR blind multi-CA filings and exhibits",
+            "complete": false,
+            "identity_source": "registered_cohort",
+            "cik": "1058867",
+            "identity_sha256": "03246a8cb0fc14341dbade7f37319e7c27ce78374d22b4a7405108a1df7900b7",
+            "status": "examined",
+            "matching_filings": 1,
+            "filings_attempted": 1,
+            "recent_list_oldest": "1998-03-31",
+            "older_index_not_examined": false,
+            "start_precedes_recent": false,
+            "budget_limited": false,
+            "max_documents_per_filing": 12,
+            "filings": [
+              {
+                "filed": "2025-09-17",
+                "form": "8-K",
+                "items": "5.07,8.01,9.01",
+                "accession": "0001193125-25-206250",
+                "primary_document": "gnty-20250917.htm",
+                "selected": true
+              }
+            ],
+            "window_start": "2025-09-17",
+            "window_end": "2025-09-18",
+            "window_complete": true,
+            "pagination_complete": true,
+            "coverage_note": "Certified from actual submission/archive/index reads and document caps",
+            "parse_complete": true,
+            "expected_documents": 2,
+            "coverage_scope": "Configured EDGAR CA form set; all qualified documents in selected filings"
+          }
+        },
+        {
+          "source_id": "issuer_official",
+          "success": false,
+          "window_complete": false,
+          "pagination_complete": false,
+          "parse_complete": false,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": true,
+          "details": {
+            "status": "not_examined",
+            "dated_articles": [],
+            "archive_pages": []
+          }
+        }
+      ],
+      "run_mode": "live_original_full_chain",
+      "search_stop_reason": "SOURCE_BLOCKED",
+      "search_missing_fields": [],
+      "requests_used": 4,
+      "request_budget": 80,
+      "core_field_rejections": [],
+      "core_rejected_documents": [],
+      "planning_contract": "original-profile-contract",
+      "source_retry_attempts": 0,
+      "source_retry_robots_reset": [],
+      "daily_exchange_followup": {
+        "enabled": true,
+        "open_special_cash_events": 1,
+        "cutoff": "2025-09-18",
+        "search_attempts": [
+          {
+            "query": "GNTY",
+            "candidates": 0,
+            "alert_dates": []
+          },
+          {
+            "query": "GNTY special cash dividend",
+            "candidates": 0,
+            "alert_dates": []
+          },
+          {
+            "query": "Guaranty Bancshares, Inc. special cash dividend",
+            "candidates": 0,
+            "alert_dates": []
+          },
+          {
+            "query": "Guaranty Bancshares, special cash dividend",
+            "candidates": 0,
+            "alert_dates": []
+          }
+        ]
+      },
+      "window_start": "2025-09-17",
+      "model_health": {
+        "status": "NOT_REQUESTED",
+        "succeeded": 0,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    }
+  ],
+  "events": [
+    {
+      "action_type": "SPECIAL_CASH_DIVIDEND",
+      "fields": {
+        "amount_per_share": "2.30",
+        "payment_date": "2025-09-23",
+        "currency": "USD",
+        "status": "announced",
+        "record_date": "2025-09-19",
+        "issuer_identity": {
+          "ticker": "GNTY",
+          "cik": "0001058867",
+          "name": "GUARANTY BANCSHARES INC /TX/"
+        }
+      },
+      "field_status": {
+        "amount_per_share": "PRESENT",
+        "payment_date": "PRESENT",
+        "currency": "DERIVED",
+        "status": "PRESENT",
+        "record_date": "PRESENT",
+        "issuer_identity": "PRESENT",
+        "ex_date": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+      },
+      "field_evidence": {
+        "amount_per_share": {
+          "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+          "quote": "$2.30 per share",
+          "span": [
+            5480,
+            5495
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+          "source_published_at": "2025-09-17",
+          "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+          "status": "PRESENT"
+        },
+        "payment_date": {
+          "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+          "quote": "The Special Dividend will be paid on September 23, 2025, to shareholders of record as of the close of business on the Record Date.",
+          "span": [
+            5513,
+            5643
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+          "source_published_at": "2025-09-17",
+          "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+          "status": "PRESENT"
+        },
+        "currency": {
+          "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+          "quote": "$2.30 per share",
+          "span": [
+            5480,
+            5495
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+          "source_published_at": "2025-09-17",
+          "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+          "status": "DERIVED",
+          "derivation": {
+            "rule_id": "us_symbol_currency_v1",
+            "inputs": [
+              "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7"
+            ]
+          }
+        },
+        "status": {
+          "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+          "quote": "(the “Special Dividend”). On September 9, 2025, the Company announced that the Board of Directors of the Company (the “Board”) ha",
+          "span": [
+            5097,
+            5226
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+          "source_published_at": "2025-09-17",
+          "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+          "status": "PRESENT"
+        },
+        "record_date": {
+          "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+          "quote": "On September 9, 2025, the Company announced that the Board of Directors of the Company (the “Board”) had fixed September 19, 2025 (the “Record Date”) as the record date for determining the holders of Common Stock entitled to be paid the Special Dividend.",
+          "span": [
+            5123,
+            5377
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+          "source_published_at": "2025-09-17",
+          "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+          "status": "PRESENT"
+        },
+        "issuer_identity": {
+          "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+          "quote": "GNTY",
+          "span": [
+            1531,
+            1535
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+          "source_published_at": "2025-09-17",
+          "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+          "status": "PRESENT"
+        }
+      },
+      "review_status": "PENDING_REVIEW",
+      "semantic_conflicts": [
+        "model_grounding_incomplete"
+      ],
+      "ticker": "GNTY",
+      "followup_status": "OPEN_REVIEW",
+      "missing_required": [
+        "ex_date"
+      ],
+      "known_at": "2025-09-17",
+      "last_announcement_id": "600028f62bdb150c2cb83ecc39ec34dcc572790bd336187ec438ebd33ca9aaed",
+      "downstream_ready": false,
+      "event_id": "59403c0e-85bb-475b-9ece-81e23918811d",
+      "version": 1
+    },
+    {
+      "action_type": "MERGER_AND_ACQUISITION",
+      "fields": {
+        "completion_date": "2025-03-31",
+        "transaction_structure": "merger",
+        "status": "announced",
+        "acquirer_identity": "Glacier Bancorp, Inc.",
+        "event_dates": {
+          "announcement_date": "2025-06-24",
+          "completion_date": "2025-03-31"
+        }
+      },
+      "field_status": {
+        "completion_date": "PRESENT",
+        "transaction_structure": "PRESENT",
+        "status": "PRESENT",
+        "acquirer_identity": "PRESENT",
+        "event_dates": "PRESENT",
+        "target_identity": "UNRESOLVED",
+        "option_election": "UNRESOLVED",
+        "cash_term": "UNRESOLVED",
+        "cash_ccy": "UNRESOLVED",
+        "stock_term": "UNRESOLVED",
+        "receiving_security": "UNRESOLVED",
+        "receiving_currency": "UNRESOLVED"
+      },
+      "field_evidence": {
+        "completion_date": {
+          "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+          "quote": "attributable to the exercise of Company stock options after March 31, 2025, if any (the “Closing Capital Requirement”), the Company ma",
+          "span": [
+            4644,
+            4778
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+          "source_published_at": "2025-09-17",
+          "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+          "status": "PRESENT"
+        },
+        "transaction_structure": {
+          "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+          "quote": "g but not limited to the following: risks that the proposed merger transaction will not close when expected or at all because",
+          "span": [
+            6869,
+            6994
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+          "source_published_at": "2025-09-17",
+          "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+          "status": "PRESENT"
+        },
+        "status": {
+          "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+          "quote": "(the “Special Dividend”). On September 9, 2025, the Company announced that the Board of Directors of the Company (the “Board”) ha",
+          "span": [
+            5097,
+            5226
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+          "source_published_at": "2025-09-17",
+          "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+          "status": "PRESENT"
+        },
+        "acquirer_identity": {
+          "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+          "quote": "Glacier Bancorp, Inc.",
+          "span": [
+            2461,
+            2482
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+          "source_published_at": "2025-09-17",
+          "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+          "status": "PRESENT"
+        },
+        "event_dates": {
+          "document_id": "6c0dc056feababfccf5497436ab5d236b99d31db2ef891cc913d0636aa2e43e7",
+          "quote": "June 24, 2025",
+          "span": [
+            2353,
+            2366
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+          "source_published_at": "2025-09-17",
+          "text_sha256": "580cf8222ebd7994625201d84b4810aa956ba8d89562e4cc184c9b0295628991",
+          "status": "PRESENT"
+        }
+      },
+      "review_status": "PENDING_REVIEW",
+      "semantic_conflicts": [
+        "model_grounding_incomplete",
+        "rule_model_conflict"
+      ],
+      "ticker": "GNTY",
+      "followup_status": "OPEN_REVIEW",
+      "missing_required": [
+        "target_identity",
+        "option_election",
+        "cash_term",
+        "cash_ccy",
+        "stock_term",
+        "receiving_security",
+        "receiving_currency"
+      ],
+      "known_at": "2025-09-17",
+      "last_announcement_id": "db914eb0fc1c31003746d45fb2e782ea5cd96ff95b35b8e1337b0adaf53040d3",
+      "downstream_ready": false,
+      "event_id": "87593d43-8aa6-4d7a-960d-33abeb14077d",
+      "version": 1
+    }
+  ],
+  "model_enabled": true,
+  "usage": {
+    "calls": 5,
+    "cached_calls": 0,
+    "input_tokens": 3704,
+    "output_tokens": 720
+  },
+  "usage_per_check": [
+    {
+      "cutoff": "2025-09-17",
+      "calls": 5,
+      "cached_calls": 0,
+      "input_tokens": 3704,
+      "output_tokens": 720,
+      "by_operation": {
+        "route_ca_families": {
+          "calls": 1,
+          "cached": 0,
+          "skipped": 0,
+          "input_tokens": 812,
+          "output_tokens": 48
+        },
+        "inspect_special_dividend_context": {
+          "calls": 2,
+          "cached": 0,
+          "skipped": 0,
+          "input_tokens": 1195,
+          "output_tokens": 304
+        },
+        "inspect_merger_context": {
+          "calls": 2,
+          "cached": 0,
+          "skipped": 0,
+          "input_tokens": 1697,
+          "output_tokens": 368
+        }
+      },
+      "health": {
+        "status": "HEALTHY",
+        "succeeded": 5,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    },
+    {
+      "cutoff": "2025-09-18",
+      "calls": 0,
+      "cached_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "by_operation": {},
+      "health": {
+        "status": "NOT_REQUESTED",
+        "succeeded": 0,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    }
+  ]
+}

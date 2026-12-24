@@ -1,0 +1,870 @@
+{
+  "cases": [
+    {
+      "action_type": "MERGER_AND_ACQUISITION",
+      "case_id": "5463b017e6f09924c3b145877df18970b3c27a6f1c5bb7fd0400a6e61b27618b",
+      "documents": [
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "context_assessment": {
+            "action_type": "MERGER_AND_ACQUISITION",
+            "cached": false,
+            "called": true,
+            "document_sha256": "064182739fd6b5707686ad87e38f1a50c7f7c523b3e87fe2d32905faa1f21b10",
+            "field_rejections": {
+              "cash_term": [
+                "invalid_decimal"
+              ]
+            },
+            "input_tokens": 805,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "acquirer_identity",
+              "option_election",
+              "receiving_currency",
+              "receiving_security",
+              "stock_term",
+              "target_identity"
+            ],
+            "output_tokens": 186,
+            "prompt_sha256": "5f0bb89974edb118318f300b36178d2703d15fa4b5392f7ef9106f2ff6740804",
+            "proposed_terms": {
+              "cash_ccy": {
+                "alignment": "model_field_quote",
+                "quote": "$23.00",
+                "span": [
+                  3495,
+                  3501
+                ],
+                "value": "USD"
+              },
+              "event_dates": {
+                "alignment": "model_field_quote",
+                "quote": "February 28, 2026",
+                "span": [
+                  3761,
+                  3778
+                ],
+                "value": "2026-02-28"
+              }
+            },
+            "quote": "Under the terms of the Agreement, each Company stockholder will be entitled to receive $23.00 in cash per share of Company common stock, subject to adjustment to the extent the Company’s adjusted stockholders’ equity prior to the consummation of the Mergers, as calculated under the Agreement, is below the Company’s adjusted stockholders’ equity as of February 28, 2026.",
+            "rejected_terms": [
+              "cash_term:invalid_decimal"
+            ],
+            "span": [
+              3408,
+              3779
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "9e0c06e8be6942689a70f5cefe3df92e"
+          },
+          "document_review": {
+            "receipt_id": "9e0c06e8be6942689a70f5cefe3df92e",
+            "route": "MERGER_AND_ACQUISITION",
+            "status": "completed"
+          },
+          "issues": [
+            "model_grounding_incomplete"
+          ],
+          "missing_terms": [],
+          "model_events": [
+            {
+              "component": "merger",
+              "fields": {
+                "cash_ccy": {
+                  "value": "USD"
+                },
+                "event_dates": {
+                  "value": "2026-02-28"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "publication_date": "2026-03-31",
+          "rule_events": [
+            {
+              "component": "merger",
+              "fields": {
+                "cash_ccy": {
+                  "value": "USD"
+                },
+                "cash_per_share": {
+                  "value": "$23.00"
+                },
+                "cash_term": {
+                  "value": "23.00"
+                },
+                "completion_date": {
+                  "value": "2026-02-28"
+                },
+                "consideration_type": {
+                  "value": "cash"
+                },
+                "currency": {
+                  "value": "USD"
+                },
+                "currency_basis": {
+                  "value": "symbol_derived"
+                },
+                "status": {
+                  "value": "announced"
+                },
+                "transaction_structure": {
+                  "value": "merger"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "064182739fd6b5707686ad87e38f1a50c7f7c523b3e87fe2d32905faa1f21b10",
+          "url": "https://www.sec.gov/Archives/edgar/data/1823406/000119312526134773/d138375d8k.htm"
+        },
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "context_assessment": {
+            "action_type": "MERGER_AND_ACQUISITION",
+            "cached": false,
+            "called": true,
+            "document_sha256": "464c528e8bb1eb0f3604d2ac4a069fc01b9064ac19c9360f7d453b361eba30df",
+            "field_rejections": {
+              "acquirer_identity": [
+                "quote_not_unique_in_passage"
+              ],
+              "cash_ccy": [
+                "currency_not_in_phrase"
+              ],
+              "cash_term": [
+                "invalid_decimal"
+              ],
+              "target_identity": [
+                "quote_not_unique_in_passage"
+              ]
+            },
+            "input_tokens": 754,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "event_dates",
+              "option_election",
+              "receiving_currency",
+              "receiving_security",
+              "stock_term"
+            ],
+            "output_tokens": 174,
+            "prompt_sha256": "a8763a91583d852f4710975d757395b6ad9e306977c9b9a5076b34303ae2e91d",
+            "proposed_terms": {},
+            "quote": "BancShares, Fidelity and Affinity have entered into an Agreement and Plan of Merger, dated as of the date hereof (the “Merger Agreement”), pursuant to which Affinity and its wholly-owned subsidiary, Affinity Bank, National Association (“Bank”), will be acquired by Fidelity and all of the outstanding shares of Affinity Common Stock will be exchanged for and converted into the right to receive cash from Fidelity",
+            "rejected_terms": [
+              "acquirer_identity:quote_not_unique_in_passage",
+              "cash_ccy:currency_not_in_phrase",
+              "cash_term:invalid_decimal",
+              "target_identity:quote_not_unique_in_passage"
+            ],
+            "span": [
+              679,
+              1092
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "6eb8228885da4bd480f6c8441564212c"
+          },
+          "document_review": {
+            "receipt_id": "6eb8228885da4bd480f6c8441564212c",
+            "route": "MERGER_AND_ACQUISITION",
+            "status": "completed"
+          },
+          "issues": [
+            "model_grounding_incomplete"
+          ],
+          "missing_terms": [],
+          "model_events": [],
+          "publication_date": "2026-03-31",
+          "rule_events": [
+            {
+              "component": "merger",
+              "fields": {
+                "status": {
+                  "value": "announced"
+                },
+                "target": {
+                  "value": "Affinity Common Stock"
+                },
+                "target_identity": {
+                  "value": "Affinity Common Stock"
+                },
+                "transaction_structure": {
+                  "value": "merger"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "464c528e8bb1eb0f3604d2ac4a069fc01b9064ac19c9360f7d453b361eba30df",
+          "url": "https://www.sec.gov/Archives/edgar/data/1823406/000119312526134773/d138375dex991.htm"
+        },
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "context_assessment": {
+            "action_type": "MERGER_AND_ACQUISITION",
+            "cached": false,
+            "called": true,
+            "document_sha256": "84262c544f1429c345e1c53a01a1823e1fa7e85fc9fad5b704667a411ca4d9f1",
+            "field_rejections": {
+              "event_dates": [
+                "quote_missing_from_passage"
+              ]
+            },
+            "input_tokens": 905,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "cash_ccy",
+              "cash_term",
+              "option_election",
+              "receiving_currency",
+              "receiving_security",
+              "stock_term"
+            ],
+            "output_tokens": 207,
+            "prompt_sha256": "62e6f7a289c8c1465cdda318a69053d5e04a654d175027eefb07f4ed2114f3dd",
+            "proposed_terms": {
+              "acquirer_identity": {
+                "alignment": "model_field_quote",
+                "quote": "Fidelity BancShares (N.C.), Inc.",
+                "span": [
+                  269,
+                  301
+                ],
+                "value": "Fidelity BancShares (N.C.), Inc."
+              },
+              "target_identity": {
+                "alignment": "model_field_quote",
+                "quote": "Affinity Bancshares, Inc.",
+                "span": [
+                  381,
+                  406
+                ],
+                "value": "Affinity Bancshares, Inc."
+              }
+            },
+            "quote": "Fidelity BancShares (N.C.), Inc. (“Fidelity”), the holding company for The Fidelity Bank (“Fidelity Bank”), and Affinity Bancshares, Inc. (NASDAQ: AFBI) (“Affinity”), the holding company for Affinity Bank, today jointly announced the signing of a definitive merger agreement in which Fidelity Bank has agreed to acquire 100% of the common stock of Affinity in an all-c",
+            "rejected_terms": [
+              "event_dates:quote_missing_from_passage"
+            ],
+            "span": [
+              269,
+              637
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "076e4cd80e544dc091389326cd87ce6a"
+          },
+          "document_review": {
+            "receipt_id": "076e4cd80e544dc091389326cd87ce6a",
+            "route": "MERGER_AND_ACQUISITION",
+            "status": "completed"
+          },
+          "issues": [
+            "model_grounding_incomplete"
+          ],
+          "missing_terms": [],
+          "model_events": [
+            {
+              "component": "merger",
+              "fields": {
+                "acquirer_identity": {
+                  "value": "Fidelity BancShares (N.C.), Inc."
+                },
+                "target_identity": {
+                  "value": "Affinity Bancshares, Inc."
+                }
+              },
+              "issues": []
+            }
+          ],
+          "publication_date": "2026-03-31",
+          "rule_events": [
+            {
+              "component": "merger",
+              "fields": {
+                "consideration_type": {
+                  "value": "cash"
+                },
+                "status": {
+                  "value": "announced"
+                },
+                "transaction_structure": {
+                  "value": "merger"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "84262c544f1429c345e1c53a01a1823e1fa7e85fc9fad5b704667a411ca4d9f1",
+          "url": "https://www.sec.gov/Archives/edgar/data/1823406/000119312526134773/d138375dex992.htm"
+        },
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "context_assessment": {
+            "cached": false,
+            "called": true,
+            "input_tokens": 1122,
+            "model_id": "deepseek-v4.1-flash",
+            "output_tokens": 187,
+            "prompt_sha256": "39e68b9a6a5d57c7c741c25152d93f635cdd9bb4e6536aefb5e5665a757506ad",
+            "reason": "invalid_or_unanchored_context",
+            "status": "unusable",
+            "usage_event_id": "cbb9b350fc7a4e94aab68cb01d643b4f"
+          },
+          "document_review": {
+            "receipt_id": "cbb9b350fc7a4e94aab68cb01d643b4f",
+            "route": "MERGER_AND_ACQUISITION",
+            "status": "not_required"
+          },
+          "issues": [
+            "context_review_incomplete"
+          ],
+          "missing_terms": [],
+          "model_events": [],
+          "publication_date": "2026-03-31",
+          "rule_events": [
+            {
+              "component": "merger",
+              "fields": {
+                "status": {
+                  "value": "announced"
+                },
+                "transaction_structure": {
+                  "value": "merger"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "c52843862590169bae2d408c5067a36dbaf100a647242d965f4cfc61cba03780",
+          "url": "https://www.sec.gov/Archives/edgar/data/1823406/000119312526134773/d138375dex101.htm"
+        },
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "context_assessment": null,
+          "document_review": {
+            "receipt_id": null,
+            "route": "MERGER_AND_ACQUISITION",
+            "status": "not_required"
+          },
+          "issues": [],
+          "missing_terms": [],
+          "model_events": [],
+          "publication_date": "2026-03-31",
+          "rule_events": [
+            {
+              "component": "merger",
+              "fields": {
+                "status": {
+                  "value": "announced"
+                },
+                "transaction_structure": {
+                  "value": "merger"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "73ae9465d8da0e78192b8e2e0ccf774d1e025d0bc95daa9711323cb92f5272ae",
+          "url": "https://www.sec.gov/Archives/edgar/data/1823406/000119312526134773/d138375dex102.htm"
+        },
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "context_assessment": null,
+          "document_review": {
+            "receipt_id": null,
+            "route": "MERGER_AND_ACQUISITION",
+            "status": "not_required"
+          },
+          "issues": [],
+          "missing_terms": [],
+          "model_events": [],
+          "publication_date": "2026-03-31",
+          "rule_events": [
+            {
+              "component": "merger",
+              "fields": {
+                "status": {
+                  "value": "announced"
+                },
+                "transaction_structure": {
+                  "value": "merger"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "973b9bb328b77eefdadd96fba35e265197ee552682dae95ceff26e3a68a65e42",
+          "url": "https://www.sec.gov/Archives/edgar/data/1823406/000119312526134773/d138375dex103.htm"
+        },
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "context_assessment": null,
+          "document_review": {
+            "receipt_id": null,
+            "route": "MERGER_AND_ACQUISITION",
+            "status": "not_required"
+          },
+          "issues": [],
+          "missing_terms": [],
+          "model_events": [],
+          "publication_date": "2026-03-31",
+          "rule_events": [
+            {
+              "component": "merger",
+              "fields": {
+                "completion_date": {
+                  "value": "2025-12-31"
+                },
+                "status": {
+                  "value": "announced"
+                },
+                "transaction_structure": {
+                  "value": "tender_offer"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "5e032c644019ea8230b622a5fa4c3a5c430c6ffe3944e63bfcf55f10f330254a",
+          "url": "https://www.sec.gov/Archives/edgar/data/1823406/000119312526134773/d138375dex21.htm"
+        },
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "context_assessment": null,
+          "document_review": {
+            "receipt_id": null,
+            "route": "MERGER_AND_ACQUISITION",
+            "status": "not_required"
+          },
+          "issues": [],
+          "missing_terms": [],
+          "model_events": [],
+          "publication_date": "2026-03-31",
+          "rule_events": [
+            {
+              "component": "merger",
+              "fields": {
+                "cash_ccy": {
+                  "value": "USD"
+                },
+                "cash_per_share": {
+                  "value": "$23.00"
+                },
+                "cash_term": {
+                  "value": "23.00"
+                },
+                "completion_date": {
+                  "value": "2026-02-28"
+                },
+                "consideration_type": {
+                  "value": "cash"
+                },
+                "currency": {
+                  "value": "USD"
+                },
+                "currency_basis": {
+                  "value": "symbol_derived"
+                },
+                "status": {
+                  "value": "announced"
+                },
+                "target": {
+                  "value": "Affinity Common Stock"
+                },
+                "target_identity": {
+                  "value": "Affinity Common Stock"
+                },
+                "transaction_structure": {
+                  "value": "tender_offer"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "80b1cf504367e7d8c3669a895ad3b3bc12d564222dd5d99f97c48b08673b3bbf",
+          "url": "https://www.sec.gov/Archives/edgar/data/1823406/000119312526134783/d138375ddefa14a.htm"
+        }
+      ],
+      "issues": [
+        {
+          "documents": [
+            "464c528e8bb1eb0f3604d2ac4a069fc01b9064ac19c9360f7d453b361eba30df",
+            "80b1cf504367e7d8c3669a895ad3b3bc12d564222dd5d99f97c48b08673b3bbf",
+            "84262c544f1429c345e1c53a01a1823e1fa7e85fc9fad5b704667a411ca4d9f1"
+          ],
+          "field": "target_identity",
+          "reason": "official_terms_conflict"
+        },
+        {
+          "reason": "model_grounding_incomplete",
+          "sha256": "064182739fd6b5707686ad87e38f1a50c7f7c523b3e87fe2d32905faa1f21b10",
+          "url": "https://www.sec.gov/Archives/edgar/data/1823406/000119312526134773/d138375d8k.htm"
+        },
+        {
+          "reason": "model_grounding_incomplete",
+          "sha256": "464c528e8bb1eb0f3604d2ac4a069fc01b9064ac19c9360f7d453b361eba30df",
+          "url": "https://www.sec.gov/Archives/edgar/data/1823406/000119312526134773/d138375dex991.htm"
+        },
+        {
+          "reason": "model_grounding_incomplete",
+          "sha256": "84262c544f1429c345e1c53a01a1823e1fa7e85fc9fad5b704667a411ca4d9f1",
+          "url": "https://www.sec.gov/Archives/edgar/data/1823406/000119312526134773/d138375dex992.htm"
+        },
+        {
+          "reason": "context_review_incomplete",
+          "sha256": "c52843862590169bae2d408c5067a36dbaf100a647242d965f4cfc61cba03780",
+          "url": "https://www.sec.gov/Archives/edgar/data/1823406/000119312526134773/d138375dex101.htm"
+        }
+      ],
+      "latest_known_candidate_publication": "2026-03-31",
+      "official_verdict": null,
+      "research_audit_head": "c25a82c56b076b7f3686b3a12b871ef61cf281f835b5ca3bc12fd6645b7627ca",
+      "research_followup": {
+        "action": "find_corroborating_official_terms",
+        "document": "064182739fd6b5707686ad87e38f1a50c7f7c523b3e87fe2d32905faa1f21b10",
+        "event_key": "98e1591bffda21f68102a87e2a7d70fbef068c8ffee790b5c3bdcd2cf1de62d4",
+        "fields": {
+          "cash_ccy": "USD",
+          "cash_per_share": "$23.00",
+          "cash_term": "23.00",
+          "completion_date": "2026-02-28",
+          "consideration_type": "cash",
+          "currency": "USD",
+          "currency_basis": "symbol_derived",
+          "status": "announced",
+          "target": "Affinity Common Stock",
+          "target_identity": "Affinity Common Stock",
+          "transaction_structure": "merger"
+        },
+        "missing": [
+          "acquirer_identity"
+        ],
+        "published": "2026-03-31"
+      },
+      "runtime_source_reextract": [
+        {
+          "changes": {
+            "event_dates": {
+              "new": {
+                "announcement_date": "2026-03-30",
+                "completion_date": "2026-02-28"
+              },
+              "old": {
+                "announcement_date": "2026-02-28",
+                "completion_date": "2026-02-28"
+              }
+            },
+            "target_identity": {
+              "new": "Affinity Bancshares, Inc.",
+              "old": "Affinity Common Stock"
+            }
+          },
+          "fields": [
+            "event_dates.announcement_date",
+            "target_identity"
+          ],
+          "function": "apply_merger_reextract",
+          "source_published_at": "2026-03-31",
+          "source_sha256": "464c528e8bb1eb0f3604d2ac4a069fc01b9064ac19c9360f7d453b361eba30df",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1823406/000119312526134773/d138375dex991.htm",
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1823406/000119312526134773/d138375dex991.htm",
+            "https://www.sec.gov/Archives/edgar/data/1823406/000119312526134773/d138375dex992.htm",
+            "https://www.sec.gov/Archives/edgar/data/1823406/000119312526134773/d138375dex101.htm"
+          ]
+        }
+      ],
+      "scope_complete": false,
+      "search_continuation": {
+        "blocked_hosts": [],
+        "frontier": [],
+        "state": "waiting_sources"
+      },
+      "search_stop": "no_new_permitted_leads",
+      "state": "human_review_required",
+      "ticker": "AFBI",
+      "window": [
+        "2026-03-31",
+        "2026-03-31"
+      ]
+    }
+  ],
+  "cohort": "source_backed",
+  "company_name": "Affinity Bancshares, Inc.",
+  "completed_at": "2026-12-22T07:30:46Z",
+  "discovery": "SEC_FILINGS",
+  "documents": [
+    {
+      "filed": "2026-03-31",
+      "form": "8-K",
+      "sha256": "064182739fd6b5707686ad87e38f1a50c7f7c523b3e87fe2d32905faa1f21b10",
+      "url": "https://www.sec.gov/Archives/edgar/data/1823406/000119312526134773/d138375d8k.htm"
+    },
+    {
+      "filed": "2026-03-31",
+      "form": "8-K",
+      "sha256": "464c528e8bb1eb0f3604d2ac4a069fc01b9064ac19c9360f7d453b361eba30df",
+      "url": "https://www.sec.gov/Archives/edgar/data/1823406/000119312526134773/d138375dex991.htm"
+    },
+    {
+      "filed": "2026-03-31",
+      "form": "8-K",
+      "sha256": "84262c544f1429c345e1c53a01a1823e1fa7e85fc9fad5b704667a411ca4d9f1",
+      "url": "https://www.sec.gov/Archives/edgar/data/1823406/000119312526134773/d138375dex992.htm"
+    },
+    {
+      "filed": "2026-03-31",
+      "form": "8-K",
+      "sha256": "c52843862590169bae2d408c5067a36dbaf100a647242d965f4cfc61cba03780",
+      "url": "https://www.sec.gov/Archives/edgar/data/1823406/000119312526134773/d138375dex101.htm"
+    },
+    {
+      "filed": "2026-03-31",
+      "form": "8-K",
+      "sha256": "73ae9465d8da0e78192b8e2e0ccf774d1e025d0bc95daa9711323cb92f5272ae",
+      "url": "https://www.sec.gov/Archives/edgar/data/1823406/000119312526134773/d138375dex102.htm"
+    },
+    {
+      "filed": "2026-03-31",
+      "form": "8-K",
+      "sha256": "973b9bb328b77eefdadd96fba35e265197ee552682dae95ceff26e3a68a65e42",
+      "url": "https://www.sec.gov/Archives/edgar/data/1823406/000119312526134773/d138375dex103.htm"
+    },
+    {
+      "filed": "2026-03-31",
+      "form": "8-K",
+      "sha256": "5e032c644019ea8230b622a5fa4c3a5c430c6ffe3944e63bfcf55f10f330254a",
+      "url": "https://www.sec.gov/Archives/edgar/data/1823406/000119312526134773/d138375dex21.htm"
+    },
+    {
+      "filed": "2026-03-31",
+      "form": "DEFA14A",
+      "sha256": "80b1cf504367e7d8c3669a895ad3b3bc12d564222dd5d99f97c48b08673b3bbf",
+      "url": "https://www.sec.gov/Archives/edgar/data/1823406/000119312526134783/d138375ddefa14a.htm"
+    }
+  ],
+  "duration_s": 32.94,
+  "family_runs": [
+    {
+      "action_type": "MERGER_AND_ACQUISITION",
+      "case_state": "human_review_required",
+      "fields_found": [
+        "acquirer_identity",
+        "cash_ccy",
+        "cash_per_share",
+        "cash_term",
+        "completion_date",
+        "consideration_type",
+        "currency",
+        "event_dates",
+        "status",
+        "target",
+        "target_identity",
+        "transaction_structure"
+      ],
+      "final_candidates": 8,
+      "issues": [
+        "official_terms_conflict",
+        "model_grounding_incomplete",
+        "model_grounding_incomplete",
+        "model_grounding_incomplete",
+        "context_review_incomplete"
+      ],
+      "research_actions": 0,
+      "research_error": "",
+      "research_status": "ran",
+      "research_stop": "no_new_permitted_leads",
+      "seeded_candidates": 8
+    }
+  ],
+  "input": {
+    "announcement_date": "2026-03-31",
+    "task_id": "ca-0000",
+    "ticker": "AFBI"
+  },
+  "predictions": [
+    {
+      "action_type": "MERGER_AND_ACQUISITION",
+      "case_state": "human_review_required",
+      "confidence": {
+        "derived_fields": [
+          "cash_ccy"
+        ],
+        "direct_evidence": false,
+        "evidence_authority": "includes_derived",
+        "level": "MEDIUM"
+      },
+      "currency_basis": "symbol_derived",
+      "direct_evidence": false,
+      "evidence_authority": "includes_derived",
+      "ex_date_basis": null,
+      "field_basis": {
+        "cash_ccy": "symbol_derived",
+        "currency": "symbol_derived",
+        "target_identity": "explicit"
+      },
+      "field_status": {
+        "acquirer_identity": "PRESENT",
+        "cash_ccy": "DERIVED",
+        "cash_per_share": "PRESENT",
+        "cash_term": "PRESENT",
+        "completion_date": "PRESENT",
+        "consideration_type": "PRESENT",
+        "currency": "PRESENT",
+        "event_dates": "PRESENT",
+        "option_election": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+        "receiving_currency": "NOT_APPLICABLE",
+        "receiving_security": "NOT_APPLICABLE",
+        "status": "PRESENT",
+        "stock_term": "NOT_APPLICABLE",
+        "target": "PRESENT",
+        "target_identity": "PRESENT",
+        "transaction_structure": "PRESENT"
+      },
+      "fields": {
+        "acquirer_identity": "Fidelity BancShares (N.C.), Inc.",
+        "cash_ccy": "USD",
+        "cash_per_share": "$23.00",
+        "cash_term": "23.00",
+        "completion_date": "2026-02-28",
+        "consideration_type": "cash",
+        "currency": "USD",
+        "event_dates": {
+          "announcement_date": "2026-03-30",
+          "completion_date": "2026-02-28"
+        },
+        "option_election": null,
+        "receiving_currency": null,
+        "receiving_security": null,
+        "status": "announced",
+        "stock_term": null,
+        "target": "Affinity Common Stock",
+        "target_identity": "Affinity Bancshares, Inc.",
+        "transaction_structure": "merger"
+      },
+      "issues": [
+        "context_review_incomplete",
+        "model_grounding_incomplete",
+        "official_terms_conflict"
+      ],
+      "merger_reextract": {
+        "fields": [
+          "event_dates.announcement_date",
+          "target_identity"
+        ],
+        "version": "merger-source-reextract-v1"
+      },
+      "origin": "llm+rule",
+      "quotes": {
+        "acquirer_identity": "Fidelity BancShares (N.C.), Inc.",
+        "cash_ccy": "$23.00",
+        "cash_per_share": "ement, each Company stockholder will be entitled to receive $23.00 in cash per share of Company common stock, subject to adjus",
+        "cash_term": "ment, each Company stockholder will be entitled to receive $23.00 in cash per share of Company common stock, subject to adjus",
+        "completion_date": " is below the Company’s adjusted stockholders’ equity as of February 28, 2026. The Agreement contains customary representations and warra",
+        "consideration_type": "h Company stockholder will be entitled to receive $23.00 in cash per share of Company common stock, subject to adjustment to",
+        "event_dates": "elity ”), Fidelity Bancshares (N.C.), Inc. and the Bank and the Company are parties to an Agreement and Plan of Merger, dated as of March 30, 2026 (the “ Merger Agreement ”), pursuant to which, a series of transactions will occur (colle",
+        "status": "ity”), the holding company for Affinity Bank, today jointly announced the signing of a definitive merger agreement in which Fidel",
+        "target": "e acquired by Fidelity and all of the outstanding shares of Affinity Common Stock will be exchanged for and converted into the right to recei",
+        "target_identity": "s (N.C.), Inc. (“Fidelity”), the holding company for The Fidelity Bank (“Fidelity Bank”), and Affinity Bancshares, Inc. (NASDAQ: AFBI) (“Affinity”), the holding company for Affinity Bank, today jointly announced the signing of a definiti",
+        "transaction_structure": " wholly owned subsidiary of Fidelity Bank to facilitate the merger (“Merger Sub,” and together with Fidelity BancShares and Fi"
+      },
+      "sources": [
+        {
+          "filed": "2026-03-31",
+          "form": "REGULATOR",
+          "sha256": "064182739fd6b5707686ad87e38f1a50c7f7c523b3e87fe2d32905faa1f21b10",
+          "url": "https://www.sec.gov/Archives/edgar/data/1823406/000119312526134773/d138375d8k.htm"
+        },
+        {
+          "filed": "2026-03-31",
+          "form": "REGULATOR",
+          "sha256": "464c528e8bb1eb0f3604d2ac4a069fc01b9064ac19c9360f7d453b361eba30df",
+          "url": "https://www.sec.gov/Archives/edgar/data/1823406/000119312526134773/d138375dex991.htm"
+        },
+        {
+          "filed": "2026-03-31",
+          "form": "REGULATOR",
+          "sha256": "84262c544f1429c345e1c53a01a1823e1fa7e85fc9fad5b704667a411ca4d9f1",
+          "url": "https://www.sec.gov/Archives/edgar/data/1823406/000119312526134773/d138375dex992.htm"
+        },
+        {
+          "filed": "2026-03-31",
+          "form": "REGULATOR",
+          "sha256": "c52843862590169bae2d408c5067a36dbaf100a647242d965f4cfc61cba03780",
+          "url": "https://www.sec.gov/Archives/edgar/data/1823406/000119312526134773/d138375dex101.htm"
+        },
+        {
+          "filed": "2026-03-31",
+          "form": "REGULATOR",
+          "sha256": "73ae9465d8da0e78192b8e2e0ccf774d1e025d0bc95daa9711323cb92f5272ae",
+          "url": "https://www.sec.gov/Archives/edgar/data/1823406/000119312526134773/d138375dex102.htm"
+        },
+        {
+          "filed": "2026-03-31",
+          "form": "REGULATOR",
+          "sha256": "973b9bb328b77eefdadd96fba35e265197ee552682dae95ceff26e3a68a65e42",
+          "url": "https://www.sec.gov/Archives/edgar/data/1823406/000119312526134773/d138375dex103.htm"
+        },
+        {
+          "filed": "2026-03-31",
+          "form": "REGULATOR",
+          "sha256": "5e032c644019ea8230b622a5fa4c3a5c430c6ffe3944e63bfcf55f10f330254a",
+          "url": "https://www.sec.gov/Archives/edgar/data/1823406/000119312526134773/d138375dex21.htm"
+        },
+        {
+          "filed": "2026-03-31",
+          "form": "REGULATOR",
+          "sha256": "80b1cf504367e7d8c3669a895ad3b3bc12d564222dd5d99f97c48b08673b3bbf",
+          "url": "https://www.sec.gov/Archives/edgar/data/1823406/000119312526134783/d138375ddefa14a.htm"
+        }
+      ],
+      "verdict_log": {
+        "acquirer_identity": "added",
+        "cash_ccy": "confirmed",
+        "event_dates": "added",
+        "target_identity": "added"
+      }
+    }
+  ],
+  "routing": {
+    "families": [
+      "MERGER_AND_ACQUISITION"
+    ],
+    "reasons": [
+      "routed:MERGER_AND_ACQUISITION"
+    ],
+    "router_mode": "deterministic+llm",
+    "router_receipt": {
+      "cached": false,
+      "called": true,
+      "families": [
+        "MERGER_AND_ACQUISITION"
+      ],
+      "input_tokens": 1663,
+      "model_id": "deepseek-v4.1-flash",
+      "output_tokens": 50,
+      "reason": "8-K discloses entry into a definitive merger agreement for Fidelity BancShares to acquire Affinity Bancshares; no dividend or other action announced.",
+      "status": "ok",
+      "usage_event_id": "08c27d1d186a4823b1ccaf1025ad207f"
+    },
+    "scores": {
+      "BUYBACK_OR_TENDER": 10.0,
+      "MERGER_AND_ACQUISITION": 34.25,
+      "REGULAR_CASH_DIVIDEND": 3.25,
+      "STOCK_OR_BONUS_DIVIDEND": 5.5,
+      "STOCK_SPLIT_REVERSE": 4.0
+    }
+  },
+  "task_id": "ca-0000",
+  "window": [
+    "2026-03-31",
+    "2026-03-31"
+  ]
+}

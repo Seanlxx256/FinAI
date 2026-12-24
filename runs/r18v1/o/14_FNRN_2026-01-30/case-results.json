@@ -1,0 +1,171 @@
+{
+  "cases": [
+    {
+      "action_type": "STOCK_OR_BONUS_DIVIDEND",
+      "case_id": "690fd79bf187fecc8e592f5ef13df20ffdb13f522aabde0e142cde649b3c00c0",
+      "documents": [
+        {
+          "action_type": "STOCK_OR_BONUS_DIVIDEND",
+          "context_assessment": {
+            "action_type": "STOCK_OR_BONUS_DIVIDEND",
+            "cached": false,
+            "called": true,
+            "document_sha256": "fe16be97f6d258f12aed2d0dd9d29c02ed7823db98120e49c7cd360d8f8b1e19",
+            "field_rejections": {},
+            "input_tokens": 646,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "ex_date"
+            ],
+            "output_tokens": 134,
+            "prompt_sha256": "16bc1fba87395cd2b88be7c71c0d7dffd01bc080370c9dae17721b49af89538b",
+            "proposed_terms": {
+              "distribution_date": {
+                "alignment": "model_field_quote",
+                "quote": "March 25, 2026",
+                "span": [
+                  2923,
+                  2937
+                ],
+                "value": "2026-03-25"
+              },
+              "record_date": {
+                "alignment": "model_field_quote",
+                "quote": "February 27, 2026",
+                "span": [
+                  2970,
+                  2987
+                ],
+                "value": "2026-02-27"
+              },
+              "split_direction": {
+                "alignment": "model_field_quote",
+                "quote": "stock dividend",
+                "span": [
+                  2899,
+                  2913
+                ],
+                "value": "forward"
+              },
+              "split_ratio": {
+                "alignment": "model_field_quote",
+                "quote": "5% stock dividend",
+                "span": [
+                  2896,
+                  2913
+                ],
+                "value": "5%"
+              }
+            },
+            "quote": "On January 22, 2026, the Board of Directors declared a 5% stock dividend, payable March 25, 2026 to shareholders of record as of February 27, 2026.",
+            "rejected_terms": [],
+            "span": [
+              2841,
+              2988
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "7dc7284315bf4997811c628301b6d57f"
+          },
+          "document_review": {
+            "receipt_id": "7dc7284315bf4997811c628301b6d57f",
+            "route": "STOCK_OR_BONUS_DIVIDEND",
+            "status": "completed"
+          },
+          "issues": [],
+          "missing_terms": [],
+          "model_events": [
+            {
+              "component": "stock_dividend",
+              "fields": {
+                "distribution_date": {
+                  "value": "2026-03-25"
+                },
+                "record_date": {
+                  "value": "2026-02-27"
+                },
+                "split_direction": {
+                  "value": "forward"
+                },
+                "split_ratio": {
+                  "value": "5%"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "publication_date": "2026-01-30",
+          "rule_events": [
+            {
+              "component": "stock_dividend",
+              "fields": {
+                "ratio": {
+                  "value": "5%"
+                },
+                "ratio_basis": {
+                  "value": "percent_of_existing_shares"
+                },
+                "record_date": {
+                  "value": "2026-02-27"
+                },
+                "security_issued": {
+                  "value": "common stock"
+                },
+                "split_direction": {
+                  "value": "forward"
+                },
+                "split_ratio": {
+                  "value": "5%"
+                },
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "fe16be97f6d258f12aed2d0dd9d29c02ed7823db98120e49c7cd360d8f8b1e19",
+          "url": "https://www.sec.gov/Archives/edgar/data/1114927/000143774926002447/fnrn20251217_8k.htm"
+        }
+      ],
+      "issues": [],
+      "latest_known_candidate_publication": "2026-01-30",
+      "official_verdict": null,
+      "open_review_ids": [],
+      "research_audit_head": "4ad96539e0e763ddeea4e74b6d2a918b4efe3d2c66fb256fa0ff2cfb7f566774",
+      "research_followup": {
+        "action": "find_corroborating_official_terms",
+        "document": "fe16be97f6d258f12aed2d0dd9d29c02ed7823db98120e49c7cd360d8f8b1e19",
+        "event_key": "ff87f3973eece5744a08e6fc0e90d4ec4b78ef30eb7031d83c13e6dfb141fc46",
+        "fields": {
+          "ratio": "5%",
+          "ratio_basis": "percent_of_existing_shares",
+          "record_date": "2026-02-27",
+          "security_issued": "common stock",
+          "split_direction": "forward",
+          "split_ratio": "5%",
+          "status": "announced"
+        },
+        "missing": [
+          "ex_date"
+        ],
+        "published": "2026-01-30"
+      },
+      "revision": "6cbc76b74415a0a70465e91bbb2a75c0407bdf4bd35b65a16878c01120764aaa",
+      "scope_complete": false,
+      "search_continuation": {
+        "blocked_hosts": [],
+        "frontier": [],
+        "state": "waiting_sources"
+      },
+      "search_stop": "no_new_permitted_leads",
+      "state": "awaiting_event_signoff",
+      "ticker": "FNRN",
+      "window": [
+        "2026-01-30",
+        "2026-01-30"
+      ]
+    }
+  ],
+  "task_count": 1
+}

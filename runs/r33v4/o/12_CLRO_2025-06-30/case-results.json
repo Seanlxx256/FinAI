@@ -1,0 +1,209 @@
+{
+  "cases": [
+    {
+      "action_type": "STOCK_OR_BONUS_DIVIDEND",
+      "case_id": "df57eea63ffe8625e9de42032a110e66b89168edea872026e4e1dc70b697bdea",
+      "documents": [
+        {
+          "action_type": "STOCK_OR_BONUS_DIVIDEND",
+          "context_assessment": {
+            "action_type": "STOCK_OR_BONUS_DIVIDEND",
+            "cached": false,
+            "called": true,
+            "document_sha256": "11d7bab0ce70b3a3236abcd1c5c639b957764c3358fb9d26adec2ba6eb94c726",
+            "field_rejections": {},
+            "input_tokens": 604,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "ex_date",
+              "split_direction",
+              "split_ratio"
+            ],
+            "output_tokens": 129,
+            "prompt_sha256": "00617367a105ef4f0f3e7adbfc76edbfe845e4fda01dcf845251ef3f1cee2726",
+            "proposed_terms": {
+              "distribution_date": {
+                "alignment": "model_field_quote",
+                "quote": "July 18, 2025",
+                "span": [
+                  3569,
+                  3582
+                ],
+                "value": "2025-07-18"
+              },
+              "record_date": {
+                "alignment": "model_field_quote",
+                "quote": "July 11, 2025",
+                "span": [
+                  3434,
+                  3447
+                ],
+                "value": "2025-07-11"
+              }
+            },
+            "quote": "The Board of Directors has fixed July 11, 2025 as the record date (the “Record Date”) for the Special Stock Dividend, and the Special Stock Dividend will be payable on July 18, 2025 to stockholders of record as of the Record Date.",
+            "rejected_terms": [],
+            "span": [
+              3401,
+              3631
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "f9d411057b4d46b4bd6a34402df402d9"
+          },
+          "document_review": {
+            "receipt_id": "f9d411057b4d46b4bd6a34402df402d9",
+            "route": "STOCK_OR_BONUS_DIVIDEND",
+            "status": "completed"
+          },
+          "issues": [
+            "rule_model_conflict"
+          ],
+          "missing_terms": [],
+          "model_events": [
+            {
+              "component": "stock_dividend",
+              "fields": {
+                "distribution_date": {
+                  "value": "2025-07-18"
+                },
+                "record_date": {
+                  "value": "2025-07-11"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "publication_date": "2025-06-30",
+          "rule_events": [
+            {
+              "component": "stock_dividend",
+              "fields": {
+                "distribution_date": {
+                  "value": "2025-07-18"
+                },
+                "ratio": {
+                  "value": "25%"
+                },
+                "ratio_basis": {
+                  "value": "percent_of_existing_shares"
+                },
+                "record_date": {
+                  "value": "2025-07-18"
+                },
+                "security_issued": {
+                  "value": "common stock"
+                },
+                "split_direction": {
+                  "value": "forward"
+                },
+                "split_ratio": {
+                  "value": "25%"
+                },
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "11d7bab0ce70b3a3236abcd1c5c639b957764c3358fb9d26adec2ba6eb94c726",
+          "url": "https://www.sec.gov/Archives/edgar/data/840715/000175392625001044/clro-20250630.htm"
+        },
+        {
+          "action_type": "STOCK_OR_BONUS_DIVIDEND",
+          "context_assessment": null,
+          "document_review": {
+            "receipt_id": null,
+            "route": "STOCK_OR_BONUS_DIVIDEND",
+            "status": "not_required"
+          },
+          "issues": [],
+          "missing_terms": [],
+          "model_events": [],
+          "publication_date": "2025-06-30",
+          "rule_events": [
+            {
+              "component": "stock_dividend",
+              "fields": {
+                "distribution_date": {
+                  "value": "2025-07-18"
+                },
+                "ratio": {
+                  "value": "25%"
+                },
+                "ratio_basis": {
+                  "value": "percent_of_existing_shares"
+                },
+                "record_date": {
+                  "value": "2025-07-11"
+                },
+                "security_issued": {
+                  "value": "common stock"
+                },
+                "split_direction": {
+                  "value": "forward"
+                },
+                "split_ratio": {
+                  "value": "25%"
+                },
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "ff636ca16547e2feb76c26dadf11c2f4d3e8c8a05368c2064f226d94c762c33e",
+          "url": "https://www.sec.gov/Archives/edgar/data/840715/000175392625001044/ex991_1.htm"
+        }
+      ],
+      "issues": [
+        {
+          "reason": "rule_model_conflict",
+          "sha256": "11d7bab0ce70b3a3236abcd1c5c639b957764c3358fb9d26adec2ba6eb94c726",
+          "url": "https://www.sec.gov/Archives/edgar/data/840715/000175392625001044/clro-20250630.htm"
+        }
+      ],
+      "latest_known_candidate_publication": "2025-06-30",
+      "official_verdict": null,
+      "open_review_ids": [
+        "181eb036f675af4f962ffbf48d379b2461ecc4205e767f340b79ff92fbdd5a74"
+      ],
+      "research_audit_head": null,
+      "research_followup": null,
+      "revision": "5f15eae8a590442c4bff9b4451288ad7f27cc4fd85a4d4181907f907c98c7ee4",
+      "runtime_source_reextract": [
+        {
+          "changes": {
+            "split_ratio": {
+              "new": "1 preferred share per 1 common share",
+              "old": "25%"
+            }
+          },
+          "fields": [
+            "split_ratio"
+          ],
+          "function": "apply_source_reextract",
+          "source_published_at": "2025-06-30",
+          "source_sha256": "ff636ca16547e2feb76c26dadf11c2f4d3e8c8a05368c2064f226d94c762c33e",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/840715/000175392625001044/ex991_1.htm",
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/840715/000175392625001044/ex991_1.htm",
+            "https://www.sec.gov/Archives/edgar/data/840715/000175392625001044/clro-20250630.htm"
+          ]
+        }
+      ],
+      "scope_complete": false,
+      "search_continuation": null,
+      "search_stop": "baseline",
+      "state": "human_review_required",
+      "ticker": "CLRO",
+      "window": [
+        "2025-06-30",
+        "2025-06-30"
+      ]
+    }
+  ],
+  "task_count": 1
+}

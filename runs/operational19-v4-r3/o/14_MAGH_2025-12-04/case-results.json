@@ -1,0 +1,169 @@
+{
+  "cases": [
+    {
+      "action_type": "TRADING_SUSPENSION",
+      "case_id": "8b787d70e87d80ecec4447e56e181916075889730b2a5f40d0400dc3d2fd4ecc",
+      "documents": [
+        {
+          "action_type": "TRADING_SUSPENSION",
+          "context_assessment": {
+            "action_type": "TRADING_SUSPENSION",
+            "cached": false,
+            "called": true,
+            "document_sha256": "271c3aa3dac4b4f165e990bb76cf92e142b33cb7d0bf1967d5f491a674fa5b89",
+            "field_rejections": {
+              "market": [
+                "quote_missing_from_passage"
+              ]
+            },
+            "input_tokens": 556,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "affected_market",
+              "halt_start_at",
+              "suspension_end",
+              "trading_resumption_at"
+            ],
+            "output_tokens": 124,
+            "prompt_sha256": "a15e3ef0f96a8f55a1ec40a5e93fa3aada32cf21864e4f630e3ec85d51962716",
+            "proposed_terms": {
+              "suspension_start": {
+                "alignment": "model_field_quote",
+                "quote": "December 4, 2025",
+                "span": [
+                  128,
+                  144
+                ],
+                "value": "2025-12-04"
+              }
+            },
+            "quote": "Release No. 104317 / December 4, 2025 \n____________________________________ \nIN THE MATTER OF : \n MAGNITUDE : ORDER OF SUSPENSION \n INTERNATIONAL LTD : OF TRADING",
+            "rejected_terms": [
+              "market:quote_missing_from_passage"
+            ],
+            "span": [
+              107,
+              269
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "ada6989c9f5f40378f2248347309117e"
+          },
+          "document_review": {
+            "receipt_id": "ada6989c9f5f40378f2248347309117e",
+            "route": "TRADING_SUSPENSION",
+            "status": "completed"
+          },
+          "issues": [
+            "model_grounding_incomplete",
+            "rule_model_conflict"
+          ],
+          "missing_terms": [],
+          "model_events": [
+            {
+              "component": "trading_suspension",
+              "fields": {
+                "suspension_start": {
+                  "value": "2025-12-04"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "publication_date": "2025-12-04",
+          "rule_events": [
+            {
+              "component": "trading_suspension",
+              "fields": {
+                "affected_market": {
+                  "value": "US securities markets"
+                },
+                "halt_start_at": {
+                  "value": "2025-12-05"
+                },
+                "market": {
+                  "value": "US securities markets"
+                },
+                "reason": {
+                  "value": "potential manipulation in the \nsecurities of MAGH effectuated through recommendations made to investors by unknown \npersons via social media to purchase, hold, and/or sell the securities of MAGH and to send \nscreenshots documenting their transaction, which appear to be designed to artificially infla"
+                },
+                "regulatory_suspension_end_at": {
+                  "value": "2025-12-18"
+                },
+                "security": {
+                  "value": "the issuer's securities"
+                },
+                "status": {
+                  "value": "suspended"
+                },
+                "suspension_end": {
+                  "value": "2025-12-18"
+                },
+                "suspension_start": {
+                  "value": "2025-12-05"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "271c3aa3dac4b4f165e990bb76cf92e142b33cb7d0bf1967d5f491a674fa5b89",
+          "url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104317.pdf"
+        }
+      ],
+      "issues": [
+        {
+          "reason": "model_grounding_incomplete",
+          "sha256": "271c3aa3dac4b4f165e990bb76cf92e142b33cb7d0bf1967d5f491a674fa5b89",
+          "url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104317.pdf"
+        },
+        {
+          "reason": "rule_model_conflict",
+          "sha256": "271c3aa3dac4b4f165e990bb76cf92e142b33cb7d0bf1967d5f491a674fa5b89",
+          "url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104317.pdf"
+        }
+      ],
+      "latest_known_candidate_publication": "2025-12-04",
+      "official_verdict": null,
+      "open_review_ids": [
+        "377188a0fb0e48466e6bf3acd1d3eef68b53c9e3e7e2b547c0d24496fce451a3",
+        "e64f92c8a9ca4f2bc5c9d3094d7223df009f6d476681c164d99ab2a8791a2729"
+      ],
+      "research_audit_head": "699972e953a7baa8e23efb2316b3cbab3b3ca04140171038746f48a970206b37",
+      "research_followup": {
+        "action": "find_corroborating_official_terms",
+        "document": "271c3aa3dac4b4f165e990bb76cf92e142b33cb7d0bf1967d5f491a674fa5b89",
+        "event_key": "e5c733f09461efe99a903e71bced88c37ba51bbce3abdb6014b8ca1cf39775fa",
+        "fields": {
+          "affected_market": "US securities markets",
+          "halt_start_at": "2025-12-05",
+          "market": "US securities markets",
+          "reason": "potential manipulation in the \nsecurities of MAGH effectuated through recommendations made to investors by unknown \npersons via social media to purchase, hold, and/or sell the securities of MAGH and to send \nscreenshots documenting their transaction, which appear to be designed to artificially infla",
+          "regulatory_suspension_end_at": "2025-12-18",
+          "security": "the issuer's securities",
+          "status": "suspended",
+          "suspension_end": "2025-12-18",
+          "suspension_start": "2025-12-05"
+        },
+        "missing": [
+          "trading_resumption_at"
+        ],
+        "published": "2025-12-04"
+      },
+      "revision": "bf8b072e21c3a23ce5eba7632242ef6ed45e825c7aa8fbfb7333e129e2989ffb",
+      "scope_complete": false,
+      "search_continuation": {
+        "blocked_hosts": [],
+        "frontier": [],
+        "state": "waiting_sources"
+      },
+      "search_stop": "no_new_permitted_leads",
+      "state": "human_review_required",
+      "ticker": "MAGH",
+      "window": [
+        "2025-12-04",
+        "2025-12-04"
+      ]
+    }
+  ],
+  "task_count": 1
+}

@@ -1,0 +1,287 @@
+{
+  "cases": [
+    {
+      "action_type": "STOCK_SPLIT_REVERSE",
+      "case_id": "43b067dbfb3eb737f25accc7524f3d70763b2cbb098b7be2be0ef2aad2da34d5",
+      "documents": [
+        {
+          "action_type": "STOCK_SPLIT_REVERSE",
+          "context_assessment": {
+            "action_type": "STOCK_SPLIT_REVERSE",
+            "cached": false,
+            "called": true,
+            "document_sha256": "78ed9a3c00af1da6cc170ccd50054cd0c594b38b6e6b0f9179e0f9387ae2739c",
+            "field_rejections": {
+              "effective_date": [
+                "quote_missing_from_passage"
+              ]
+            },
+            "input_tokens": 623,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "ex_date"
+            ],
+            "output_tokens": 161,
+            "prompt_sha256": "a02af4223023f1633da762826262eb120bdc991402dce5d9d01bd9b63e25ede0",
+            "proposed_terms": {
+              "split_direction": {
+                "alignment": "model_field_quote",
+                "quote": "forward stock split",
+                "span": [
+                  2187,
+                  2206
+                ],
+                "value": "forward"
+              },
+              "split_ratio": {
+                "alignment": "model_field_quote",
+                "quote": "ratio of 2-for-1",
+                "span": [
+                  2338,
+                  2354
+                ],
+                "value": "2-for-1"
+              }
+            },
+            "quote": "On February 5, 2025, FitLife Brands, Inc. (the “Company”) announced that the Board of Directors of the Company has approved a forward stock split of the Company’s authorized, issued and outstanding shares of common stock, par value $0.01 per share (the “ Common Stock ”), at a ratio of 2-for-1 (the “ Forward Split ”).",
+            "rejected_terms": [
+              "effective_date:quote_missing_from_passage"
+            ],
+            "span": [
+              2061,
+              2379
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "9c12e78c886d4f7ca210e9bec7bd6151"
+          },
+          "document_review": {
+            "receipt_id": "9c12e78c886d4f7ca210e9bec7bd6151",
+            "route": "STOCK_SPLIT_REVERSE",
+            "status": "completed"
+          },
+          "issues": [
+            "model_grounding_incomplete"
+          ],
+          "missing_terms": [],
+          "model_events": [
+            {
+              "component": "split",
+              "fields": {
+                "split_direction": {
+                  "value": "forward"
+                },
+                "split_ratio": {
+                  "value": "2-for-1"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "publication_date": "2025-02-05",
+          "rule_events": [
+            {
+              "component": "split",
+              "fields": {
+                "announcement_date": {
+                  "value": "2025-02-05"
+                },
+                "effective_date": {
+                  "value": "2025-02-06"
+                },
+                "ex_date": {
+                  "value": "2025-02-07"
+                },
+                "market_effective_date": {
+                  "value": "2025-02-07"
+                },
+                "share_class": {
+                  "value": "COMMON"
+                },
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "78ed9a3c00af1da6cc170ccd50054cd0c594b38b6e6b0f9179e0f9387ae2739c",
+          "url": "https://www.sec.gov/Archives/edgar/data/1374328/000143774925002916/ftlf20250205_8k.htm"
+        }
+      ],
+      "issues": [
+        {
+          "reason": "model_grounding_incomplete",
+          "sha256": "78ed9a3c00af1da6cc170ccd50054cd0c594b38b6e6b0f9179e0f9387ae2739c",
+          "url": "https://www.sec.gov/Archives/edgar/data/1374328/000143774925002916/ftlf20250205_8k.htm"
+        }
+      ],
+      "latest_known_candidate_publication": "2025-02-05",
+      "official_verdict": null,
+      "research_audit_head": "8a6e820f49c06d93aa36bb8874ebd2f9c7124a09196dc151b06fd7d061607f2f",
+      "research_followup": {
+        "action": "find_corroborating_official_terms",
+        "document": "78ed9a3c00af1da6cc170ccd50054cd0c594b38b6e6b0f9179e0f9387ae2739c",
+        "event_key": "65351c1a8b05b894910d2178a3a87ab6be328976c94a6ec5f40240f57629147d",
+        "fields": {
+          "announcement_date": "2025-02-05",
+          "effective_date": "2025-02-06",
+          "ex_date": "2025-02-07",
+          "market_effective_date": "2025-02-07",
+          "share_class": "COMMON",
+          "status": "announced"
+        },
+        "missing": [
+          "split_direction",
+          "split_ratio"
+        ],
+        "published": "2025-02-05"
+      },
+      "scope_complete": false,
+      "search_continuation": {
+        "blocked_hosts": [],
+        "frontier": [],
+        "state": "waiting_sources"
+      },
+      "search_stop": "no_new_permitted_leads",
+      "state": "human_review_required",
+      "ticker": "FTLF",
+      "window": [
+        "2025-02-05",
+        "2025-02-05"
+      ]
+    }
+  ],
+  "cohort": "source_backed",
+  "company_name": "FITLIFE BRANDS, INC.",
+  "completed_at": "2026-12-22T03:55:48Z",
+  "discovery": "SEC_FILINGS",
+  "documents": [
+    {
+      "filed": "2025-02-05",
+      "form": "8-K",
+      "sha256": "78ed9a3c00af1da6cc170ccd50054cd0c594b38b6e6b0f9179e0f9387ae2739c",
+      "url": "https://www.sec.gov/Archives/edgar/data/1374328/000143774925002916/ftlf20250205_8k.htm"
+    }
+  ],
+  "duration_s": 6.73,
+  "family_runs": [
+    {
+      "action_type": "STOCK_SPLIT_REVERSE",
+      "case_state": "human_review_required",
+      "fields_found": [
+        "announcement_date",
+        "effective_date",
+        "ex_date",
+        "issuer_identity",
+        "market_effective_date",
+        "share_class",
+        "split_direction",
+        "split_ratio",
+        "status"
+      ],
+      "final_candidates": 1,
+      "issues": [
+        "model_grounding_incomplete"
+      ],
+      "research_actions": 0,
+      "research_error": "",
+      "research_status": "ran",
+      "research_stop": "no_new_permitted_leads",
+      "seeded_candidates": 1
+    }
+  ],
+  "input": {
+    "announcement_date": "2025-02-05",
+    "task_id": "ca-0000",
+    "ticker": "FTLF"
+  },
+  "predictions": [
+    {
+      "action_type": "STOCK_SPLIT_REVERSE",
+      "case_state": "human_review_required",
+      "confidence": {
+        "derived_fields": [],
+        "direct_evidence": true,
+        "evidence_authority": "direct_only",
+        "level": "MEDIUM"
+      },
+      "currency_basis": null,
+      "direct_evidence": true,
+      "evidence_authority": "direct_only",
+      "ex_date_basis": "explicit",
+      "field_basis": {
+        "ex_date": "explicit"
+      },
+      "field_status": {
+        "announcement_date": "PRESENT",
+        "effective_date": "PRESENT",
+        "ex_date": "PRESENT",
+        "issuer_identity": "PRESENT",
+        "market_effective_date": "PRESENT",
+        "share_class": "PRESENT",
+        "split_direction": "PRESENT",
+        "split_ratio": "PRESENT",
+        "status": "PRESENT"
+      },
+      "fields": {
+        "announcement_date": "2025-02-05",
+        "effective_date": "2025-02-06",
+        "ex_date": "2025-02-07",
+        "issuer_identity": {
+          "cik": "0001374328",
+          "name": "FITLIFE BRANDS, INC.",
+          "ticker": "FTLF"
+        },
+        "market_effective_date": "2025-02-07",
+        "share_class": "COMMON",
+        "split_direction": "forward",
+        "split_ratio": "2-for-1",
+        "status": "announced"
+      },
+      "issues": [
+        "model_grounding_incomplete"
+      ],
+      "origin": "llm+rule",
+      "quotes": {
+        "announcement_date": "ftlf20250205_8k.htm false 0001374328 0001374328 2025-02-05 2025-02-05 UNITED STATES SECURITIES AND EXCHANGE COMMISSION",
+        "effective_date": "y of State of the State of Nevada with an effective date of February 6, 2025 (the “ Effective Date ”). The Common Stock will begin tradi",
+        "ex_date": "adjusted basis on the Nasdaq Capital Market (\" Nasdaq \") on February 7, 2025 (the \" Trading Date \"). Effects of the Forward Stock Split ",
+        "market_effective_date": "adjusted basis on the Nasdaq Capital Market (\" Nasdaq \") on February 7, 2025 (the \" Trading Date \"). Effects of the Forward Stock Split ",
+        "split_direction": "forward stock split",
+        "split_ratio": "ratio of 2-for-1",
+        "status": ". On February 5, 2025, FitLife Brands, Inc. (the “Company”) announced that the Board of Directors of the Company has approved a f"
+      },
+      "sources": [
+        {
+          "filed": "2025-02-05",
+          "form": "REGULATOR",
+          "sha256": "78ed9a3c00af1da6cc170ccd50054cd0c594b38b6e6b0f9179e0f9387ae2739c",
+          "url": "https://www.sec.gov/Archives/edgar/data/1374328/000143774925002916/ftlf20250205_8k.htm"
+        }
+      ],
+      "verdict_log": {
+        "split_direction": "added",
+        "split_ratio": "added"
+      }
+    }
+  ],
+  "routing": {
+    "families": [
+      "STOCK_SPLIT_REVERSE"
+    ],
+    "reasons": [
+      "routed:STOCK_SPLIT_REVERSE"
+    ],
+    "router_mode": "deterministic",
+    "router_receipt": {},
+    "scores": {
+      "STOCK_SPLIT_REVERSE": 4.0
+    }
+  },
+  "task_id": "ca-0000",
+  "window": [
+    "2025-02-05",
+    "2025-02-05"
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "by_action_type": {
+    "TRADING_SUSPENSION": {
+      "completeness": {
+        "A": 0,
+        "B": 1,
+        "C": 0,
+        "D": 0,
+        "accuracy": 1.0,
+        "complete_with_status_issues": 0,
+        "evaluated": 1,
+        "event_found_fields_incomplete": 0,
+        "event_missing": 0,
+        "metric_version": "required-completeness-v1",
+        "passed": 1,
+        "value_and_status_passed": 1
+      },
+      "derived_field_count": 0,
+      "direct_evidence_events": 1,
+      "event_found": 1,
+      "event_recall": 1.0,
+      "events": 1,
+      "fabricated_fields": 0,
+      "status_accuracy": 1.0,
+      "status_hits": 4,
+      "status_total": 4,
+      "strict_explicit_value_accuracy": 1.0,
+      "strict_explicit_value_hits": 3,
+      "value_accuracy": 1.0,
+      "value_hits": 3,
+      "value_total": 3
+    }
+  },
+  "dual_metrics": {
+    "contract": {
+      "description": "Allows US T+1 ex_date derivation and amount-adjacent symbol currency derivation",
+      "value_accuracy": 1.0,
+      "value_hits": 3,
+      "value_total": 3
+    },
+    "strict_explicit": {
+      "derived_field_count": 0,
+      "description": "Counts only explicit/direct evidence (excludes symbol_derived, context_derived, t_plus_1_derived)",
+      "direct_evidence_events": 1,
+      "value_accuracy": 1.0,
+      "value_hits": 3,
+      "value_total": 3
+    }
+  },
+  "model_config": {
+    "configuration": "ready",
+    "endpoint_host": "dashscope.aliyuncs.com",
+    "model_id": "deepseek-v4.1-flash",
+    "network_requests": 0,
+    "request_profile": "chat",
+    "tls_ca_count": 37,
+    "tls_trust_store": "python_default",
+    "transport": "windows_curl"
+  },
+  "overall": {
+    "completeness": {
+      "A": 0,
+      "B": 1,
+      "C": 0,
+      "D": 0,
+      "accuracy": 1.0,
+      "complete_with_status_issues": 0,
+      "evaluated": 1,
+      "event_found_fields_incomplete": 0,
+      "event_missing": 0,
+      "metric_version": "required-completeness-v1",
+      "passed": 1,
+      "value_and_status_passed": 1
+    },
+    "derived_field_count": 0,
+    "direct_evidence_events": 1,
+    "event_found": 1,
+    "event_recall": 1.0,
+    "events": 1,
+    "fabricated_fields": 0,
+    "status_accuracy": 1.0,
+    "status_hits": 4,
+    "status_total": 4,
+    "strict_explicit_value_accuracy": 1.0,
+    "strict_explicit_value_hits": 3,
+    "value_accuracy": 1.0,
+    "value_hits": 3,
+    "value_total": 3
+  },
+  "rows": [
+    {
+      "action_type": "TRADING_SUSPENSION",
+      "completeness_group": "B",
+      "derived_field_count": 0,
+      "direct_evidence": true,
+      "engine_action_type": "TRADING_STATUS",
+      "engine_scorable": true,
+      "event_found": true,
+      "fabricated_fields": 0,
+      "fields": {
+        "affected_market": {
+          "gt_status": "PRESENT",
+          "gt_value": "US securities markets",
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": "US securities markets",
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        },
+        "halt_start_at": {
+          "gt_status": "PRESENT",
+          "gt_value": "2025-11-12",
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": "2025-11-12",
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        },
+        "issuer_identity": {
+          "gt_status": "PRESENT",
+          "gt_value": {
+            "cik": "0002035992",
+            "name": "Charming Medical Limited",
+            "ticker": "MCTA"
+          },
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": {
+            "cik": "0002035992",
+            "name": "Charming Medical Ltd",
+            "ticker": "MCTA"
+          },
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        },
+        "trading_resumption_at": {
+          "gt_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "gt_value": null,
+          "predicted_basis": null,
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_value": null,
+          "status_ok": true,
+          "strict_explicit_ok": null,
+          "value_ok": null
+        }
+      },
+      "prediction_count": 1,
+      "reference_id": "CA-suspension-08",
+      "same_day_subset": false,
+      "schema_issues": [],
+      "status_accuracy": 1.0,
+      "status_hits": 4,
+      "status_total": 4,
+      "strict_explicit_value_accuracy": 1.0,
+      "strict_explicit_value_hits": 3,
+      "value_accuracy": 1.0,
+      "value_hits": 3,
+      "value_total": 3
+    }
+  ],
+  "schema_validation": {
+    "issue_rows": 0,
+    "issues": [],
+    "same_day_subset_rows": 0,
+    "valid": true
+  },
+  "usage": {
+    "by_operation": {
+      "inspect_trading_suspension_context": {
+        "cached": 0,
+        "calls": 1,
+        "input_tokens": 554,
+        "output_tokens": 128,
+        "skipped": 0
+      }
+    },
+    "cached_calls": 0,
+    "calls": 1,
+    "input_tokens": 554,
+    "output_tokens": 128
+  }
+}

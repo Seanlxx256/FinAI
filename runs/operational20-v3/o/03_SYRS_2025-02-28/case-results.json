@@ -1,0 +1,308 @@
+{
+  "cases": [
+    {
+      "action_type": "DELISTING",
+      "case_id": "158bd5b58d27834ce3564df2f4a9a5e78fad62e3955386400108cbee827c84ab",
+      "documents": [
+        {
+          "action_type": "DELISTING",
+          "context_assessment": {
+            "action_type": "DELISTING",
+            "cached": false,
+            "called": true,
+            "document_sha256": "e6aa55cae3778fb1b7661c9ed84c2bd2f89220ee614264a66fc226e9a3b44d08",
+            "field_rejections": {
+              "effective_date": [
+                "quote_must_contain_one_date"
+              ]
+            },
+            "input_tokens": 824,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "affected_exchange",
+              "delisting_effective_date",
+              "last_trading_date"
+            ],
+            "output_tokens": 175,
+            "prompt_sha256": "c6d6fecb42e5dd796d42c65010c0efc40c9b12e5bf00ec16cd0bb6f2bc6ae1a9",
+            "proposed_terms": {
+              "exchange": {
+                "alignment": "model_field_quote",
+                "quote": "The Nasdaq Stock Market LLC (“Nasdaq”)",
+                "span": [
+                  2438,
+                  2476
+                ],
+                "value": "Nasdaq"
+              }
+            },
+            "quote": "approved the voluntary delisting of the Company’s common stock, par value $0.001 per share (the “Common Stock”). The Company has notified The Nasdaq Stock Market LLC (“Nasdaq”) of its intent to file a Form 25 with the Securities and Exchange Commission (the “SEC”) relating to the delisting of the Common Stock on or about March 10, 2025, and anticipates that the delisting of the Common Stock will become effective 10 days after the filing.",
+            "rejected_terms": [
+              "effective_date:quote_must_contain_one_date"
+            ],
+            "span": [
+              2300,
+              2741
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "ce8b609376ea429f9e9f7b8f7ef3f77f"
+          },
+          "document_review": {
+            "receipt_id": "ce8b609376ea429f9e9f7b8f7ef3f77f",
+            "route": "DELISTING",
+            "status": "completed"
+          },
+          "issues": [
+            "model_grounding_incomplete"
+          ],
+          "missing_terms": [],
+          "model_events": [
+            {
+              "component": "delisting",
+              "fields": {
+                "exchange": {
+                  "value": "Nasdaq"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "publication_date": "2025-02-28",
+          "rule_events": [
+            {
+              "component": "delisting",
+              "fields": {
+                "affected_exchange": {
+                  "value": "Nasdaq"
+                },
+                "delisting_effective_date": {
+                  "value": "2025-01-06"
+                },
+                "effective_date": {
+                  "value": "2025-01-06"
+                },
+                "exchange": {
+                  "value": "Nasdaq"
+                },
+                "reason": {
+                  "value": "provisions ( see General Instruction A"
+                },
+                "security": {
+                  "value": "common stock"
+                },
+                "status": {
+                  "value": "announced"
+                },
+                "voluntary": {
+                  "value": true
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "e6aa55cae3778fb1b7661c9ed84c2bd2f89220ee614264a66fc226e9a3b44d08",
+          "url": "https://www.sec.gov/Archives/edgar/data/1556263/000119312525042498/d926755d8k.htm"
+        },
+        {
+          "action_type": "DELISTING",
+          "context_assessment": {
+            "action_type": "DELISTING",
+            "cached": false,
+            "called": true,
+            "document_sha256": "ea099fcbbf31e572ed982d0167bfcf198d5f5d517d062e13c2bccd975df2b24e",
+            "field_rejections": {
+              "exchange": [
+                "quote_not_unique_in_passage"
+              ]
+            },
+            "input_tokens": 653,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "delisting_effective_date",
+              "last_trading_date"
+            ],
+            "output_tokens": 169,
+            "prompt_sha256": "b6c3b22150e55639134483410be6fdc21762b13a45adfaf1da5ba278b1383d18",
+            "proposed_terms": {
+              "affected_exchange": {
+                "alignment": "model_field_quote",
+                "quote": "Nasdaq Global Select Market",
+                "span": [
+                  721,
+                  748
+                ],
+                "value": "Nasdaq Global Select Market"
+              },
+              "effective_date": {
+                "alignment": "model_field_quote",
+                "quote": "on or about March 20, 2025",
+                "span": [
+                  980,
+                  1006
+                ],
+                "value": "2025-03-20"
+              }
+            },
+            "quote": "The Company today notified Nasdaq of its intention to voluntarily delist its shares of common stock from the Nasdaq Global Select Market. The Company intends to file a Form 25 with the Securities and Exchange Commission (“SEC”) to effect the delisting and deregistration of its common stock on or about March 10, 2025 and the delisting is expected to become effective on or about March 20, 2025.",
+            "rejected_terms": [
+              "exchange:quote_not_unique_in_passage"
+            ],
+            "span": [
+              612,
+              1007
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "ea880223db7f4040a71d41c24ac90178"
+          },
+          "document_review": {
+            "receipt_id": "ea880223db7f4040a71d41c24ac90178",
+            "route": "DELISTING",
+            "status": "completed"
+          },
+          "issues": [
+            "model_grounding_incomplete",
+            "rule_model_conflict"
+          ],
+          "missing_terms": [],
+          "model_events": [
+            {
+              "component": "delisting",
+              "fields": {
+                "affected_exchange": {
+                  "value": "Nasdaq Global Select Market"
+                },
+                "effective_date": {
+                  "value": "2025-03-20"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "publication_date": "2025-02-28",
+          "rule_events": [
+            {
+              "component": "delisting",
+              "fields": {
+                "affected_exchange": {
+                  "value": "Nasdaq"
+                },
+                "delisting_effective_date": {
+                  "value": "2025-03-20"
+                },
+                "effective_date": {
+                  "value": "2025-03-20"
+                },
+                "exchange": {
+                  "value": "Nasdaq"
+                },
+                "reason": {
+                  "value": "the delisting of the Company’s common stock from Nasdaq, the Company intends to file a Form 15 with the SEC on or about March 20, 2025 to suspend its reporting obligations under the Act"
+                },
+                "security": {
+                  "value": "common stock"
+                },
+                "status": {
+                  "value": "announced"
+                },
+                "voluntary": {
+                  "value": true
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "ea099fcbbf31e572ed982d0167bfcf198d5f5d517d062e13c2bccd975df2b24e",
+          "url": "https://www.sec.gov/Archives/edgar/data/1556263/000119312525042498/d926755dex991.htm"
+        }
+      ],
+      "issues": [
+        {
+          "documents": [
+            "e6aa55cae3778fb1b7661c9ed84c2bd2f89220ee614264a66fc226e9a3b44d08",
+            "ea099fcbbf31e572ed982d0167bfcf198d5f5d517d062e13c2bccd975df2b24e"
+          ],
+          "field": "effective_date",
+          "reason": "official_terms_conflict"
+        },
+        {
+          "documents": [
+            "e6aa55cae3778fb1b7661c9ed84c2bd2f89220ee614264a66fc226e9a3b44d08",
+            "ea099fcbbf31e572ed982d0167bfcf198d5f5d517d062e13c2bccd975df2b24e"
+          ],
+          "field": "delisting_effective_date",
+          "reason": "official_terms_conflict"
+        },
+        {
+          "documents": [
+            "e6aa55cae3778fb1b7661c9ed84c2bd2f89220ee614264a66fc226e9a3b44d08",
+            "ea099fcbbf31e572ed982d0167bfcf198d5f5d517d062e13c2bccd975df2b24e"
+          ],
+          "field": "affected_exchange",
+          "reason": "official_terms_conflict"
+        },
+        {
+          "reason": "model_grounding_incomplete",
+          "sha256": "e6aa55cae3778fb1b7661c9ed84c2bd2f89220ee614264a66fc226e9a3b44d08",
+          "url": "https://www.sec.gov/Archives/edgar/data/1556263/000119312525042498/d926755d8k.htm"
+        },
+        {
+          "reason": "model_grounding_incomplete",
+          "sha256": "ea099fcbbf31e572ed982d0167bfcf198d5f5d517d062e13c2bccd975df2b24e",
+          "url": "https://www.sec.gov/Archives/edgar/data/1556263/000119312525042498/d926755dex991.htm"
+        },
+        {
+          "reason": "rule_model_conflict",
+          "sha256": "ea099fcbbf31e572ed982d0167bfcf198d5f5d517d062e13c2bccd975df2b24e",
+          "url": "https://www.sec.gov/Archives/edgar/data/1556263/000119312525042498/d926755dex991.htm"
+        }
+      ],
+      "latest_known_candidate_publication": "2025-02-28",
+      "official_verdict": null,
+      "open_review_ids": [
+        "0bc702b168e1c239726ecea71bef93e2c21cd246565d10d6d0985e314c558e38",
+        "3dbf41957bc695f2e50a19014064cdd54662574680a5ff069a4d50726b146c2d",
+        "68e560c7a218cbe4cb0d478e610d1cd0eea94bca5345c9a5785873917a9464af",
+        "8742a104931c2bbfef1b5666ba7c9cae124952660db0517e1248486c88d23337",
+        "bfbc69943e7c3a0880d7f7d8e79672310abc05c70f592aa476731acb8552d2fb",
+        "e123697c052b2b3226540f6634cf75ce6523177114a40ea866ee443ef55915f1"
+      ],
+      "research_audit_head": "84667a2f784333a5f633d9970c009dfa1a6dd6c7c5cd9037afdd054a0023ac55",
+      "research_followup": {
+        "action": "resolve_evidence_conflict",
+        "document": "e6aa55cae3778fb1b7661c9ed84c2bd2f89220ee614264a66fc226e9a3b44d08",
+        "event_key": "f16f8d49d5ce208d16c0949c4ff1ed5e7ecfdee8218570b648d8cc733a46e335",
+        "fields": {
+          "affected_exchange": "Nasdaq",
+          "delisting_effective_date": "2025-01-06",
+          "effective_date": "2025-01-06",
+          "exchange": "Nasdaq",
+          "reason": "provisions ( see General Instruction A",
+          "security": "common stock",
+          "status": "announced",
+          "voluntary": true
+        },
+        "missing": [
+          "last_trading_date"
+        ],
+        "published": "2025-02-28"
+      },
+      "revision": "06ca1dd9503c3a9fe1847b759a2c8de67209c43afde1f7e57bdd9f30a17e60c5",
+      "scope_complete": false,
+      "search_continuation": {
+        "blocked_hosts": [],
+        "frontier": [],
+        "state": "waiting_sources"
+      },
+      "search_stop": "no_new_permitted_leads",
+      "state": "human_review_required",
+      "ticker": "SYRS",
+      "window": [
+        "2025-02-28",
+        "2025-02-28"
+      ]
+    }
+  ],
+  "task_count": 1
+}

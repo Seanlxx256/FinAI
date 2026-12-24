@@ -1,0 +1,451 @@
+{
+  "cases": [
+    {
+      "action_type": "MERGER_AND_ACQUISITION",
+      "case_id": "21ca0af66c703d589a342050699538f4fc5cc96f3467ad229a5f338da39f8160",
+      "documents": [
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "context_assessment": {
+            "action_type": "MERGER_AND_ACQUISITION",
+            "cached": false,
+            "called": true,
+            "document_sha256": "41efa0e71b084f4d534bd3c3d59015773265d1da5a6e61153abece1cea8bffe3",
+            "field_rejections": {
+              "acquirer_identity": [
+                "quote_not_unique_in_passage"
+              ],
+              "cash_term": [
+                "invalid_decimal"
+              ],
+              "stock_term": [
+                "ratio_requires_numeric_value"
+              ],
+              "target_identity": [
+                "quote_missing_from_passage"
+              ]
+            },
+            "input_tokens": 1244,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "event_dates",
+              "option_election"
+            ],
+            "output_tokens": 227,
+            "prompt_sha256": "64cf8369b5b4e7372249413a7f6ea48fc9baab820af973946d1bed8c9db58daf",
+            "proposed_terms": {
+              "cash_ccy": {
+                "alignment": "model_field_quote",
+                "quote": "$2.75",
+                "span": [
+                  3855,
+                  3860
+                ],
+                "value": "USD"
+              },
+              "receiving_currency": {
+                "alignment": "model_field_quote",
+                "quote": "$0.01 per share",
+                "span": [
+                  3719,
+                  3734
+                ],
+                "value": "USD"
+              },
+              "receiving_security": {
+                "alignment": "model_field_quote",
+                "quote": "common stock of CoStar",
+                "span": [
+                  3685,
+                  3707
+                ],
+                "value": "CoStar Group, Inc. common stock"
+              }
+            },
+            "quote": "will be converted into (i) a number of shares of common stock of CoStar, par value $0.01 per share (each, a “CoStar Share”) equal to the Exchange Ratio (such consideration, the “Per Share Stock Consideration”) and (ii) $2.75 in cash per share, without interest (the “Per Share Cash Consideration”).",
+            "rejected_terms": [
+              "acquirer_identity:quote_not_unique_in_passage",
+              "cash_term:invalid_decimal",
+              "stock_term:ratio_requires_numeric_value",
+              "target_identity:quote_missing_from_passage"
+            ],
+            "span": [
+              3636,
+              3934
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "f1cd4cbf70684fd59dec5d89cf8903d9"
+          },
+          "document_review": {
+            "receipt_id": "f1cd4cbf70684fd59dec5d89cf8903d9",
+            "route": "MERGER_AND_ACQUISITION",
+            "status": "completed"
+          },
+          "issues": [
+            "model_grounding_incomplete"
+          ],
+          "missing_terms": [],
+          "model_events": [
+            {
+              "component": "merger",
+              "fields": {
+                "cash_ccy": {
+                  "value": "USD"
+                },
+                "receiving_currency": {
+                  "value": "USD"
+                },
+                "receiving_security": {
+                  "value": "CoStar Group, Inc. common stock"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "publication_date": "2024-04-22",
+          "rule_events": [
+            {
+              "component": "merger",
+              "fields": {
+                "cash_ccy": {
+                  "value": "USD"
+                },
+                "cash_per_share": {
+                  "value": "$2.75"
+                },
+                "cash_term": {
+                  "value": "2.75"
+                },
+                "completion_date": {
+                  "value": "2024-01-01"
+                },
+                "consideration_type": {
+                  "value": "mixed"
+                },
+                "currency": {
+                  "value": "USD"
+                },
+                "currency_basis": {
+                  "value": "symbol_derived"
+                },
+                "status": {
+                  "value": "announced"
+                },
+                "target": {
+                  "value": "Matterport"
+                },
+                "target_identity": {
+                  "value": "Matterport"
+                },
+                "transaction_structure": {
+                  "value": "tender_offer"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "41efa0e71b084f4d534bd3c3d59015773265d1da5a6e61153abece1cea8bffe3",
+          "url": "https://www.sec.gov/Archives/edgar/data/1057352/000119312524103938/d828310d425.htm"
+        },
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "context_assessment": {
+            "cached": false,
+            "called": true,
+            "input_tokens": 1230,
+            "model_id": "deepseek-v4.1-flash",
+            "output_tokens": 298,
+            "prompt_sha256": "010ad24e6cd7e7d1307ee654e955904f57ca37da0e560350b8e997dec2aff56a",
+            "reason": "invalid_or_unanchored_context",
+            "status": "unusable",
+            "usage_event_id": "84767d15589349feba8906515fd2b745"
+          },
+          "document_review": {
+            "receipt_id": "84767d15589349feba8906515fd2b745",
+            "route": "MERGER_AND_ACQUISITION",
+            "status": "not_required"
+          },
+          "issues": [
+            "context_review_incomplete"
+          ],
+          "missing_terms": [],
+          "model_events": [],
+          "publication_date": "2024-04-22",
+          "rule_events": [
+            {
+              "component": "merger",
+              "fields": {
+                "cash_ccy": {
+                  "value": "USD"
+                },
+                "cash_per_share": {
+                  "value": "$2.75"
+                },
+                "cash_term": {
+                  "value": "2.75"
+                },
+                "completion_date": {
+                  "value": "2025-01-21"
+                },
+                "consideration_type": {
+                  "value": "cash"
+                },
+                "currency": {
+                  "value": "USD"
+                },
+                "currency_basis": {
+                  "value": "symbol_derived"
+                },
+                "status": {
+                  "value": "announced"
+                },
+                "target": {
+                  "value": "Matterport"
+                },
+                "target_identity": {
+                  "value": "Matterport"
+                },
+                "transaction_structure": {
+                  "value": "merger"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "fe02bf1f5037c64c21d68db5ea666cdd046c8bbac2758e5786bf493cbc82cefa",
+          "url": "https://www.sec.gov/Archives/edgar/data/1057352/000119312524103937/d828310d8k.htm"
+        },
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "context_assessment": {
+            "action_type": "MERGER_AND_ACQUISITION",
+            "cached": false,
+            "called": true,
+            "document_sha256": "8ae9f6085442394ba9c30ad650ce078d373def33139c1eafc7fa2b775d4ff7ba",
+            "field_rejections": {},
+            "input_tokens": 676,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "cash_ccy",
+              "cash_term",
+              "event_dates",
+              "option_election",
+              "receiving_currency",
+              "receiving_security",
+              "stock_term"
+            ],
+            "output_tokens": 121,
+            "prompt_sha256": "4944b3a14658c276eed9e0461acc809bae00472cd548fa45f7e25ea8e9884ca9",
+            "proposed_terms": {
+              "acquirer_identity": {
+                "alignment": "model_field_quote",
+                "quote": "CoStar Group",
+                "span": [
+                  57,
+                  69
+                ],
+                "value": "CoStar Group, Inc."
+              },
+              "target_identity": {
+                "alignment": "model_field_quote",
+                "quote": "Matterport",
+                "span": [
+                  81,
+                  91
+                ],
+                "value": "Matterport"
+              }
+            },
+            "quote": "CoStar Group to Acquire Matterport, the Global Leader in Immersive 3D Digital Twins and Artificial Intelligence for the Real Estate Industry That Makes Properties Intuitive and Interactive Online",
+            "rejected_terms": [],
+            "span": [
+              57,
+              252
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "761018addaee407a8ae70a09d0ee6390"
+          },
+          "document_review": {
+            "receipt_id": "761018addaee407a8ae70a09d0ee6390",
+            "route": "MERGER_AND_ACQUISITION",
+            "status": "completed"
+          },
+          "issues": [],
+          "missing_terms": [],
+          "model_events": [
+            {
+              "component": "merger",
+              "fields": {
+                "acquirer_identity": {
+                  "value": "CoStar Group, Inc."
+                },
+                "target_identity": {
+                  "value": "Matterport"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "publication_date": "2024-04-22",
+          "rule_events": [
+            {
+              "component": "merger",
+              "fields": {
+                "consideration_type": {
+                  "value": "mixed"
+                },
+                "status": {
+                  "value": "announced"
+                },
+                "target": {
+                  "value": "Matterport"
+                },
+                "target_identity": {
+                  "value": "Matterport"
+                },
+                "transaction_structure": {
+                  "value": "merger"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "8ae9f6085442394ba9c30ad650ce078d373def33139c1eafc7fa2b775d4ff7ba",
+          "url": "https://www.sec.gov/Archives/edgar/data/1057352/000119312524103937/d828310dex991.htm"
+        },
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "context_assessment": {
+            "cached": false,
+            "called": true,
+            "input_tokens": 1054,
+            "model_id": "deepseek-v4.1-flash",
+            "output_tokens": 349,
+            "prompt_sha256": "8a4722d6630abb98230c1f884f38759b4438b0a0707d9e9c695952f69bc81932",
+            "reason": "invalid_or_unanchored_context",
+            "status": "unusable",
+            "usage_event_id": "8a0d816fa29346b8a812695a9325af21"
+          },
+          "document_review": {
+            "receipt_id": "8a0d816fa29346b8a812695a9325af21",
+            "route": "MERGER_AND_ACQUISITION",
+            "status": "not_required"
+          },
+          "issues": [
+            "context_review_incomplete"
+          ],
+          "missing_terms": [],
+          "model_events": [],
+          "publication_date": "2024-04-22",
+          "rule_events": [
+            {
+              "component": "merger",
+              "fields": {
+                "completion_date": {
+                  "value": "2024-01-01"
+                },
+                "consideration_type": {
+                  "value": "mixed"
+                },
+                "status": {
+                  "value": "announced"
+                },
+                "target": {
+                  "value": "Parent Shares"
+                },
+                "target_identity": {
+                  "value": "Parent Shares"
+                },
+                "transaction_structure": {
+                  "value": "tender_offer"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "870daa9e13c56bde2395cdb44c71e9042413c035849c80b31f9de934cc43c483",
+          "url": "https://www.sec.gov/Archives/edgar/data/1057352/000119312524103937/d828310dex21.htm"
+        }
+      ],
+      "issues": [
+        {
+          "documents": [
+            "41efa0e71b084f4d534bd3c3d59015773265d1da5a6e61153abece1cea8bffe3",
+            "870daa9e13c56bde2395cdb44c71e9042413c035849c80b31f9de934cc43c483",
+            "8ae9f6085442394ba9c30ad650ce078d373def33139c1eafc7fa2b775d4ff7ba",
+            "fe02bf1f5037c64c21d68db5ea666cdd046c8bbac2758e5786bf493cbc82cefa"
+          ],
+          "field": "target_identity",
+          "reason": "official_terms_conflict"
+        },
+        {
+          "reason": "model_grounding_incomplete",
+          "sha256": "41efa0e71b084f4d534bd3c3d59015773265d1da5a6e61153abece1cea8bffe3",
+          "url": "https://www.sec.gov/Archives/edgar/data/1057352/000119312524103938/d828310d425.htm"
+        },
+        {
+          "reason": "context_review_incomplete",
+          "sha256": "fe02bf1f5037c64c21d68db5ea666cdd046c8bbac2758e5786bf493cbc82cefa",
+          "url": "https://www.sec.gov/Archives/edgar/data/1057352/000119312524103937/d828310d8k.htm"
+        },
+        {
+          "reason": "context_review_incomplete",
+          "sha256": "870daa9e13c56bde2395cdb44c71e9042413c035849c80b31f9de934cc43c483",
+          "url": "https://www.sec.gov/Archives/edgar/data/1057352/000119312524103937/d828310dex21.htm"
+        }
+      ],
+      "latest_known_candidate_publication": "2024-04-22",
+      "official_verdict": null,
+      "open_review_ids": [
+        "2928bdda1ab1be3e7fd788b3cb7e2bffab8eab9a695ed749ec4f63f6fd25e561",
+        "46b3da153b2019a5da6b85fa80848d18f55dd954146ffe4a1913c19b4ef019b3",
+        "ae10d55c62d9d1f0416d1ee8711ab3ac1d7dfb03268c717c89ddc98d75d0340e",
+        "d5abba2c0538841900fb6d74fd99b34ced78b5fcdf64f3b4cc1dcf4ae4bfe09b"
+      ],
+      "research_audit_head": "76ef22c50c1a6ec1890ea371d46f23d8b70b05390756dd3a8e10e5a9c8caa5c7",
+      "research_followup": {
+        "action": "resolve_evidence_conflict",
+        "document": "41efa0e71b084f4d534bd3c3d59015773265d1da5a6e61153abece1cea8bffe3",
+        "event_key": "7acfd94f7efc15aeb07c020851c606a627691e7fa5888efb7454f7c496d7ab48",
+        "fields": {
+          "cash_ccy": "USD",
+          "cash_per_share": "$2.75",
+          "cash_term": "2.75",
+          "completion_date": "2024-01-01",
+          "consideration_type": "mixed",
+          "currency": "USD",
+          "currency_basis": "symbol_derived",
+          "status": "announced",
+          "target": "Matterport",
+          "target_identity": "Matterport",
+          "transaction_structure": "tender_offer"
+        },
+        "missing": [
+          "acquirer_identity",
+          "option_election",
+          "receiving_currency",
+          "receiving_security",
+          "stock_term"
+        ],
+        "published": "2024-04-22"
+      },
+      "revision": "6ffeb8097b40b9b54271d91e1b6ed5779d0de2d30bca8ab155aa10a6609c0433",
+      "scope_complete": false,
+      "search_continuation": {
+        "blocked_hosts": [],
+        "frontier": [],
+        "state": "waiting_sources"
+      },
+      "search_stop": "no_new_permitted_leads",
+      "state": "human_review_required",
+      "ticker": "CSGP",
+      "window": [
+        "2024-04-22",
+        "2024-04-22"
+      ]
+    }
+  ],
+  "task_count": 1
+}

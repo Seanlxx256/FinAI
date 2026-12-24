@@ -1,0 +1,246 @@
+{
+  "by_action_type": {
+    "MERGER_AND_ACQUISITION": {
+      "completeness": {
+        "A": 1,
+        "B": 0,
+        "C": 0,
+        "D": 0,
+        "accuracy": 1.0,
+        "complete_with_status_issues": 0,
+        "evaluated": 1,
+        "event_found_fields_incomplete": 0,
+        "event_missing": 0,
+        "metric_version": "required-completeness-v1",
+        "passed": 1,
+        "value_and_status_passed": 1
+      },
+      "derived_field_count": 2,
+      "direct_evidence_events": 0,
+      "event_found": 1,
+      "event_recall": 1.0,
+      "events": 1,
+      "fabricated_fields": 0,
+      "status_accuracy": 1.0,
+      "status_hits": 9,
+      "status_total": 9,
+      "strict_explicit_value_accuracy": 0.75,
+      "strict_explicit_value_hits": 6,
+      "value_accuracy": 1.0,
+      "value_hits": 8,
+      "value_total": 8
+    }
+  },
+  "dual_metrics": {
+    "contract": {
+      "description": "Allows US T+1 ex_date derivation and amount-adjacent symbol currency derivation",
+      "value_accuracy": 1.0,
+      "value_hits": 8,
+      "value_total": 8
+    },
+    "strict_explicit": {
+      "derived_field_count": 2,
+      "description": "Counts only explicit/direct evidence (excludes symbol_derived, context_derived, t_plus_1_derived)",
+      "direct_evidence_events": 0,
+      "value_accuracy": 0.75,
+      "value_hits": 6,
+      "value_total": 8
+    }
+  },
+  "model_config": {
+    "configuration": "ready",
+    "endpoint_host": "dashscope.aliyuncs.com",
+    "model_id": "deepseek-v4.1-flash",
+    "network_requests": 0,
+    "request_profile": "chat",
+    "tls_ca_count": 37,
+    "tls_trust_store": "python_default",
+    "transport": "python"
+  },
+  "overall": {
+    "completeness": {
+      "A": 1,
+      "B": 0,
+      "C": 0,
+      "D": 0,
+      "accuracy": 1.0,
+      "complete_with_status_issues": 0,
+      "evaluated": 1,
+      "event_found_fields_incomplete": 0,
+      "event_missing": 0,
+      "metric_version": "required-completeness-v1",
+      "passed": 1,
+      "value_and_status_passed": 1
+    },
+    "derived_field_count": 2,
+    "direct_evidence_events": 0,
+    "event_found": 1,
+    "event_recall": 1.0,
+    "events": 1,
+    "fabricated_fields": 0,
+    "status_accuracy": 1.0,
+    "status_hits": 9,
+    "status_total": 9,
+    "strict_explicit_value_accuracy": 0.75,
+    "strict_explicit_value_hits": 6,
+    "value_accuracy": 1.0,
+    "value_hits": 8,
+    "value_total": 8
+  },
+  "rows": [
+    {
+      "action_type": "MERGER_AND_ACQUISITION",
+      "completeness_group": "A",
+      "derived_field_count": 2,
+      "direct_evidence": false,
+      "engine_action_type": "MERGER",
+      "engine_scorable": true,
+      "event_found": true,
+      "fabricated_fields": 0,
+      "fields": {
+        "acquirer_identity": {
+          "gt_status": "PRESENT",
+          "gt_value": "Union Pacific Corporation",
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": "Union Pacific",
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        },
+        "cash_ccy": {
+          "gt_status": "PRESENT",
+          "gt_value": "USD",
+          "predicted_basis": "symbol_derived",
+          "predicted_status": "DERIVED",
+          "predicted_value": "USD",
+          "status_ok": true,
+          "strict_explicit_ok": false,
+          "value_ok": true
+        },
+        "cash_term": {
+          "gt_status": "PRESENT",
+          "gt_value": "88.82",
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": "88.82",
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        },
+        "event_dates": {
+          "gt_status": "PRESENT",
+          "gt_value": {
+            "announcement_date": "2025-07-28"
+          },
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": {
+            "announcement_date": "2025-07-28",
+            "completion_date": "2026-05-28"
+          },
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        },
+        "option_election": {
+          "gt_status": "NOT_APPLICABLE",
+          "gt_value": null,
+          "predicted_basis": null,
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_value": null,
+          "status_ok": true,
+          "strict_explicit_ok": null,
+          "value_ok": null
+        },
+        "receiving_currency": {
+          "gt_status": "PRESENT",
+          "gt_value": "USD",
+          "predicted_basis": "context_derived",
+          "predicted_status": "DERIVED",
+          "predicted_value": "USD",
+          "status_ok": true,
+          "strict_explicit_ok": false,
+          "value_ok": true
+        },
+        "receiving_security": {
+          "gt_status": "PRESENT",
+          "gt_value": "Union Pacific Corporation",
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": "Union Pacific",
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        },
+        "stock_term": {
+          "gt_status": "PRESENT",
+          "gt_value": "1.0",
+          "predicted_basis": "explicit",
+          "predicted_status": "PRESENT",
+          "predicted_value": "1.0",
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        },
+        "target_identity": {
+          "gt_status": "PRESENT",
+          "gt_value": "Norfolk Southern Corporation",
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": "Norfolk Southern",
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        }
+      },
+      "prediction_count": 1,
+      "reference_id": "CA-merger-15",
+      "same_day_subset": false,
+      "schema_issues": [],
+      "status_accuracy": 1.0,
+      "status_hits": 9,
+      "status_total": 9,
+      "strict_explicit_value_accuracy": 0.75,
+      "strict_explicit_value_hits": 6,
+      "value_accuracy": 1.0,
+      "value_hits": 8,
+      "value_total": 8
+    }
+  ],
+  "schema_validation": {
+    "issue_rows": 0,
+    "issues": [],
+    "same_day_subset_rows": 0,
+    "valid": true
+  },
+  "usage": {
+    "by_operation": {
+      "choose_next_tool": {
+        "cached": 0,
+        "calls": 2,
+        "input_tokens": 2480,
+        "output_tokens": 265,
+        "skipped": 0
+      },
+      "inspect_merger_context": {
+        "cached": 0,
+        "calls": 4,
+        "input_tokens": 3306,
+        "output_tokens": 709,
+        "skipped": 0
+      },
+      "route_ca_families": {
+        "cached": 0,
+        "calls": 1,
+        "input_tokens": 1349,
+        "output_tokens": 51,
+        "skipped": 0
+      }
+    },
+    "cached_calls": 0,
+    "calls": 7,
+    "input_tokens": 7135,
+    "output_tokens": 1025
+  }
+}

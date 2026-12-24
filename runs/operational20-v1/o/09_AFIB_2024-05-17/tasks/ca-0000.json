@@ -1,0 +1,237 @@
+{
+  "cases": [
+    {
+      "action_type": "DELISTING",
+      "case_id": "39094acf4a9e95b510266b53b070d7200835cd793588b49acc8c4cd3d9ca68ed",
+      "documents": [
+        {
+          "action_type": "DELISTING",
+          "context_assessment": {
+            "cached": false,
+            "called": true,
+            "input_tokens": 606,
+            "model_id": "deepseek-v4.1-flash",
+            "output_tokens": 232,
+            "prompt_sha256": "b65ec62364e7ca09f79391303fb877e400eea838756292b2b7644164b4cf273f",
+            "reason": "invalid_or_unanchored_context",
+            "status": "unusable",
+            "usage_event_id": "47b5b5dabc4143bca4e7fd339541a557"
+          },
+          "document_review": {
+            "receipt_id": "47b5b5dabc4143bca4e7fd339541a557",
+            "route": "DELISTING",
+            "status": "not_required"
+          },
+          "issues": [
+            "context_review_incomplete",
+            "terms_incomplete"
+          ],
+          "missing_terms": [
+            "last_trading_date",
+            "delisting_effective_date",
+            "affected_exchange"
+          ],
+          "model_events": [],
+          "publication_date": "2024-05-17",
+          "rule_events": [
+            {
+              "component": "delisting",
+              "fields": {
+                "exchange": {
+                  "value": "Nasdaq"
+                },
+                "reason": {
+                  "value": "provisions (see General Instruction A"
+                },
+                "security": {
+                  "value": "common stock"
+                },
+                "status": {
+                  "value": "announced"
+                },
+                "voluntary": {
+                  "value": false
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "63ac819f41c213a7c2860aa728b34ba3af380a487bb276eeb382c1f299229ea0",
+          "url": "https://www.sec.gov/Archives/edgar/data/1522860/000162828024024029/afib-20240517.htm"
+        }
+      ],
+      "issues": [
+        {
+          "reason": "context_review_incomplete",
+          "sha256": "63ac819f41c213a7c2860aa728b34ba3af380a487bb276eeb382c1f299229ea0",
+          "url": "https://www.sec.gov/Archives/edgar/data/1522860/000162828024024029/afib-20240517.htm"
+        },
+        {
+          "reason": "terms_incomplete",
+          "sha256": "63ac819f41c213a7c2860aa728b34ba3af380a487bb276eeb382c1f299229ea0",
+          "url": "https://www.sec.gov/Archives/edgar/data/1522860/000162828024024029/afib-20240517.htm"
+        }
+      ],
+      "latest_known_candidate_publication": "2024-05-17",
+      "official_verdict": null,
+      "research_audit_head": "4e5d1c661c85a56758947fb38da7cc1f59ab6e1851d771b46aa55ffafd01b5c7",
+      "research_followup": {
+        "action": "find_corroborating_official_terms",
+        "document": "63ac819f41c213a7c2860aa728b34ba3af380a487bb276eeb382c1f299229ea0",
+        "event_key": "474faa5a587d5ba951fdc7fccbda20eed5adce2fdeec804077bc2f8fc4f592d3",
+        "fields": {
+          "exchange": "Nasdaq",
+          "reason": "provisions (see General Instruction A",
+          "security": "common stock",
+          "status": "announced",
+          "voluntary": false
+        },
+        "missing": [
+          "affected_exchange",
+          "delisting_effective_date",
+          "last_trading_date"
+        ],
+        "published": "2024-05-17"
+      },
+      "scope_complete": false,
+      "search_continuation": {
+        "blocked_hosts": [],
+        "frontier": [],
+        "state": "waiting_sources"
+      },
+      "search_stop": "no_new_permitted_leads",
+      "state": "human_review_required",
+      "ticker": "AFIB",
+      "window": [
+        "2024-05-17",
+        "2024-05-17"
+      ]
+    }
+  ],
+  "cohort": "source_backed",
+  "company_name": "Acutus Medical, Inc.",
+  "completed_at": "2026-12-22T14:36:44Z",
+  "discovery": "SEC_FILINGS",
+  "documents": [
+    {
+      "filed": "2024-05-17",
+      "form": "8-K",
+      "sha256": "63ac819f41c213a7c2860aa728b34ba3af380a487bb276eeb382c1f299229ea0",
+      "url": "https://www.sec.gov/Archives/edgar/data/1522860/000162828024024029/afib-20240517.htm"
+    }
+  ],
+  "duration_s": 7.28,
+  "family_runs": [
+    {
+      "action_type": "DELISTING",
+      "case_state": "human_review_required",
+      "fields_found": [
+        "affected_exchange",
+        "exchange",
+        "issuer_identity",
+        "reason",
+        "security",
+        "status",
+        "voluntary"
+      ],
+      "final_candidates": 1,
+      "issues": [
+        "context_review_incomplete",
+        "terms_incomplete"
+      ],
+      "research_actions": 0,
+      "research_error": "",
+      "research_status": "ran",
+      "research_stop": "no_new_permitted_leads",
+      "seeded_candidates": 1
+    }
+  ],
+  "input": {
+    "announcement_date": "2024-05-17",
+    "task_id": "ca-0000",
+    "ticker": "AFIB"
+  },
+  "predictions": [
+    {
+      "action_type": "DELISTING",
+      "case_state": "human_review_required",
+      "confidence": {
+        "derived_fields": [],
+        "direct_evidence": true,
+        "evidence_authority": "direct_only",
+        "level": "MEDIUM"
+      },
+      "currency_basis": null,
+      "date_precision": {},
+      "direct_evidence": true,
+      "evidence_authority": "direct_only",
+      "ex_date_basis": null,
+      "field_basis": {},
+      "field_status": {
+        "affected_exchange": "PRESENT",
+        "delisting_effective_date": "UNRESOLVED",
+        "exchange": "PRESENT",
+        "issuer_identity": "PRESENT",
+        "last_trading_date": "UNRESOLVED",
+        "reason": "PRESENT",
+        "security": "PRESENT",
+        "status": "PRESENT",
+        "voluntary": "PRESENT"
+      },
+      "fields": {
+        "affected_exchange": "Nasdaq",
+        "delisting_effective_date": null,
+        "exchange": "Nasdaq",
+        "issuer_identity": {
+          "cik": "0001522860",
+          "name": "Acutus Medical, Inc.",
+          "ticker": "AFIB"
+        },
+        "last_trading_date": null,
+        "reason": "provisions (see General Instruction A",
+        "security": "common stock",
+        "status": "announced",
+        "voluntary": false
+      },
+      "issues": [
+        "context_review_incomplete",
+        "terms_incomplete"
+      ],
+      "origin": "rule",
+      "price_adjustment_effect": "TRADING_STATUS_ONLY",
+      "quotes": {
+        "affected_exchange": "mon Stock, par value $0.001 AFIB N/A 1 1 On April 30, 2024, Nasdaq informed us that it was commencing delisting proceedings an",
+        "exchange": "mon Stock, par value $0.001 AFIB N/A 1 1 On April 30, 2024, Nasdaq informed us that it was commencing delisting proceedings an",
+        "reason": "ing obligation of the registrant under any of the following provisions (see General Instruction A.2. below): o Written communications pursuant to Rule 425 un",
+        "security": "med us that it was commencing delisting proceedings and our common stock stopped trading on Nasdaq and commenced trading on the OTC ",
+        "status": "isting Rule 5550(a)(2) and 5550(b). On May 15, 2024, Nasdaq announced that it will formally delist the common stock of the Compan"
+      },
+      "sources": [
+        {
+          "filed": "2024-05-17",
+          "form": "REGULATOR",
+          "sha256": "63ac819f41c213a7c2860aa728b34ba3af380a487bb276eeb382c1f299229ea0",
+          "url": "https://www.sec.gov/Archives/edgar/data/1522860/000162828024024029/afib-20240517.htm"
+        }
+      ]
+    }
+  ],
+  "routing": {
+    "families": [
+      "DELISTING"
+    ],
+    "reasons": [
+      "routed:DELISTING"
+    ],
+    "router_mode": "deterministic",
+    "router_receipt": {},
+    "scores": {
+      "DELISTING": 5.5
+    }
+  },
+  "task_id": "ca-0000",
+  "window": [
+    "2024-05-17",
+    "2024-05-17"
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "cases": [
+    {
+      "action_type": "SPECIAL_CASH_DIVIDEND",
+      "case_id": "89cca0bfaa97e31ec9baae9bf54f482cfc60c251271be67c5aae2a6190618d85",
+      "documents": [
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "context_assessment": null,
+          "document_review": {
+            "receipt_id": null,
+            "route": "SPECIAL_CASH_DIVIDEND",
+            "status": "not_required"
+          },
+          "issues": [],
+          "missing_terms": [],
+          "model_events": [],
+          "publication_date": "2025-09-02",
+          "rule_events": [
+            {
+              "component": "special_dividend",
+              "fields": {
+                "amount_per_share": {
+                  "value": "0.01"
+                },
+                "currency": {
+                  "value": "USD"
+                },
+                "currency_basis": {
+                  "value": "symbol_derived"
+                },
+                "ex_date": {
+                  "value": "2025-09-26"
+                },
+                "is_special": {
+                  "value": true
+                },
+                "payment_date": {
+                  "value": "2025-09-25"
+                },
+                "record_date": {
+                  "value": "2025-09-18"
+                },
+                "share_class": {
+                  "value": "COMMON"
+                },
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "d1a59d93140bc922e5753c67de9682be1915f4c8aef0ea58e161830a82ae8bd9",
+          "url": "https://www.sec.gov/Archives/edgar/data/102109/000110465925085972/tm2524812d1_8k.htm"
+        },
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "context_assessment": {
+            "action_type": "SPECIAL_CASH_DIVIDEND",
+            "cached": false,
+            "called": true,
+            "document_sha256": "92ae8c3fea868f4a2950216d6630a40107fcda2a74d99a7d9c9c008e845a9565",
+            "field_rejections": {},
+            "input_tokens": 835,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "currency",
+              "ex_date"
+            ],
+            "output_tokens": 145,
+            "prompt_sha256": "41d3b88b9b910b90eaaf42001e4c08077f5c452bd04095e5b543eea02a5eb95a",
+            "proposed_terms": {
+              "amount_per_share": {
+                "alignment": "model_field_quote",
+                "quote": "$1.00 per share",
+                "span": [
+                  479,
+                  494
+                ],
+                "value": "1"
+              },
+              "payment_date": {
+                "alignment": "model_field_quote",
+                "quote": "September 25, 2025",
+                "span": [
+                  619,
+                  637
+                ],
+                "value": "2025-09-25"
+              },
+              "record_date": {
+                "alignment": "model_field_quote",
+                "quote": "September 18, 2025",
+                "span": [
+                  575,
+                  593
+                ],
+                "value": "2025-09-18"
+              }
+            },
+            "quote": "today announced that its Board of Directors has declared a one-time special cash dividend of $1.00 per share of the Company’s outstanding common stock. The record date for this dividend is September 18, 2025, and the payment date is September 25, 2025.",
+            "rejected_terms": [],
+            "span": [
+              386,
+              638
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "7568f5e513094b4aa1ebc80d86a1b94a"
+          },
+          "document_review": {
+            "receipt_id": "7568f5e513094b4aa1ebc80d86a1b94a",
+            "route": "SPECIAL_CASH_DIVIDEND",
+            "status": "completed"
+          },
+          "issues": [],
+          "missing_terms": [],
+          "model_events": [
+            {
+              "component": "special_dividend",
+              "fields": {
+                "amount_per_share": {
+                  "value": "1"
+                },
+                "payment_date": {
+                  "value": "2025-09-25"
+                },
+                "record_date": {
+                  "value": "2025-09-18"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "publication_date": "2025-09-02",
+          "rule_events": [
+            {
+              "component": "special_dividend",
+              "fields": {
+                "amount_per_share": {
+                  "value": "1.00"
+                },
+                "currency": {
+                  "value": "USD"
+                },
+                "currency_basis": {
+                  "value": "symbol_derived"
+                },
+                "ex_date": {
+                  "value": "2025-09-26"
+                },
+                "is_special": {
+                  "value": true
+                },
+                "payment_date": {
+                  "value": "2025-09-25"
+                },
+                "record_date": {
+                  "value": "2025-09-18"
+                },
+                "share_class": {
+                  "value": "COMMON"
+                },
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "92ae8c3fea868f4a2950216d6630a40107fcda2a74d99a7d9c9c008e845a9565",
+          "url": "https://www.sec.gov/Archives/edgar/data/102109/000110465925085972/tm2524812d1_ex99-1.htm"
+        }
+      ],
+      "issues": [
+        {
+          "documents": [
+            "92ae8c3fea868f4a2950216d6630a40107fcda2a74d99a7d9c9c008e845a9565",
+            "d1a59d93140bc922e5753c67de9682be1915f4c8aef0ea58e161830a82ae8bd9"
+          ],
+          "field": "amount_per_share",
+          "reason": "official_terms_conflict"
+        }
+      ],
+      "latest_known_candidate_publication": "2025-09-02",
+      "official_verdict": null,
+      "open_review_ids": [
+        "1332608af8318b3586894fd49ae931b0995b0d011d61b5e9e556292a48277c31"
+      ],
+      "research_audit_head": null,
+      "research_followup": null,
+      "revision": "0f2d2b2358d94213b784461dbad93a85b461ff86b5f6654c3b6dab90f32d0a74",
+      "runtime_source_reextract": [
+        {
+          "changes": {
+            "amount_per_share": {
+              "new": "1.00",
+              "old": "0.01"
+            }
+          },
+          "fields": [
+            "amount_per_share"
+          ],
+          "function": "apply_source_reextract",
+          "source_published_at": "2025-09-02",
+          "source_sha256": "92ae8c3fea868f4a2950216d6630a40107fcda2a74d99a7d9c9c008e845a9565",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/102109/000110465925085972/tm2524812d1_ex99-1.htm"
+        }
+      ],
+      "scope_complete": false,
+      "search_continuation": null,
+      "search_stop": "baseline",
+      "state": "human_review_required",
+      "ticker": "UUU",
+      "window": [
+        "2025-09-02",
+        "2025-09-02"
+      ]
+    }
+  ],
+  "task_count": 1
+}

@@ -1,0 +1,372 @@
+{
+  "proposals": [],
+  "policy": {
+    "version": "daily-shadow-v2",
+    "required_sources": [
+      "sec",
+      "issuer_official"
+    ],
+    "source_scope": "Shadow daily validation from official SEC, verified issuer and approved exchange/OCC sources. No answer URLs or future disclosure schedule.",
+    "daily": {
+      "overlap_days": 1,
+      "followup_interval_days": 1,
+      "source_transport": "windows_curl",
+      "exchange_notices": true
+    },
+    "allowed_sources": [
+      "exchange_official"
+    ],
+    "exchange_hosts": [
+      "www.miaxglobal.com"
+    ],
+    "issuers": {
+      "LQR": {
+        "name": "LQR House Inc.",
+        "cik": "0001843165",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "SIGA": {
+        "name": "SIGA Technologies, Inc.",
+        "cik": "0001010086",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "FF": {
+        "name": "FutureFuel Corp.",
+        "cik": "0001337298",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "ETD": {
+        "name": "Ethan Allen Interiors Inc.",
+        "cik": "0000896156",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "ABIO": {
+        "name": "ARCA biopharma, Inc.",
+        "cik": "0000907654",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "BGSF": {
+        "name": "BGSF, Inc.",
+        "cik": "0001474903",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "GNTY": {
+        "name": "Guaranty Bancshares, Inc.",
+        "cik": "0001058867",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "ORI": {
+        "name": "OLD REPUBLIC INTERNATIONAL CORP",
+        "cik": "0000074260",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": [
+          "www.oldrepublic.com"
+        ]
+      },
+      "COST": {
+        "name": "Costco Wholesale Corporation",
+        "cik": "0000909832",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      }
+    },
+    "workflow_mode": "daily"
+  },
+  "source_checks": [
+    {
+      "source_id": "sec",
+      "success": true,
+      "window_complete": true,
+      "pagination_complete": true,
+      "parse_complete": true,
+      "budget_exhausted": false,
+      "scope_basis": "original_full_chain_bounded_capture",
+      "missing_origin": false,
+      "details": {
+        "scope": "EDGAR blind multi-CA filings and exhibits",
+        "complete": false,
+        "identity_source": "registered_cohort",
+        "cik": "74260",
+        "identity_sha256": "acb0e15fb33ac44ae77e194dda5223e9a18346069693dd7fcbe332afcb825b7b",
+        "status": "examined",
+        "matching_filings": 1,
+        "filings_attempted": 1,
+        "recent_list_oldest": "2011-03-02",
+        "older_index_not_examined": true,
+        "start_precedes_recent": false,
+        "budget_limited": false,
+        "max_documents_per_filing": 12,
+        "filings": [
+          {
+            "filed": "2025-12-12",
+            "form": "8-K",
+            "items": "8.01,9.01",
+            "accession": "0000074260-25-000166",
+            "primary_document": "ori-20251212.htm",
+            "selected": true
+          }
+        ],
+        "window_start": "2025-12-12",
+        "window_end": "2025-12-14",
+        "window_complete": true,
+        "pagination_complete": true,
+        "coverage_note": "Certified from actual submission/archive/index reads and document caps",
+        "parse_complete": true,
+        "expected_documents": 2,
+        "coverage_scope": "Configured EDGAR CA form set; all qualified documents in selected filings"
+      }
+    },
+    {
+      "source_id": "issuer_official",
+      "success": false,
+      "window_complete": false,
+      "pagination_complete": false,
+      "parse_complete": false,
+      "budget_exhausted": false,
+      "scope_basis": "original_full_chain_bounded_capture",
+      "missing_origin": false,
+      "details": {
+        "scope": "configured issuer archive and same-host articles",
+        "complete": false,
+        "archive_pages": [],
+        "archive_stop": "page_unavailable",
+        "cdx_urls": [],
+        "unavailable_reason": "shared host failure: robots.txt unreachable; not assuming permission (ValueError)",
+        "unavailable_page": "https://www.oldrepublic.com",
+        "status": "home_unavailable",
+        "q4_checked": true,
+        "q4_documents": 0,
+        "window_start": "2025-12-12",
+        "window_end": "2025-12-14",
+        "window_complete": false,
+        "pagination_complete": false,
+        "coverage_note": "Bounded official page/Q4 scan; exhaustive archive completion not certified"
+      }
+    }
+  ],
+  "stop_reason": "SOURCE_BLOCKED",
+  "missing_fields": [],
+  "requests_used": 6,
+  "request_budget": 80,
+  "field_rejections": [],
+  "rejected_documents": [],
+  "original_chain": {
+    "task_id": "ORI-2025-12-12-2025-12-14",
+    "input": {
+      "ticker": "ORI",
+      "window_start": "2025-12-12",
+      "cutoff": "2025-12-14"
+    },
+    "cohort": "shared-core-runtime",
+    "completed_at": "2026-12-23T16:28:04Z",
+    "duration_s": 3.89,
+    "discovery": "SEC_FILINGS",
+    "company_name": "OLD REPUBLIC INTERNATIONAL CORP",
+    "window": [
+      "2025-12-12",
+      "2025-12-14"
+    ],
+    "core_source_row": {
+      "ticker": "ORI",
+      "sec": {
+        "scope": "EDGAR blind multi-CA filings and exhibits",
+        "complete": false,
+        "identity_source": "registered_cohort",
+        "cik": "74260",
+        "identity_sha256": "acb0e15fb33ac44ae77e194dda5223e9a18346069693dd7fcbe332afcb825b7b",
+        "status": "examined",
+        "matching_filings": 1,
+        "filings_attempted": 1,
+        "recent_list_oldest": "2011-03-02",
+        "older_index_not_examined": true,
+        "start_precedes_recent": false,
+        "budget_limited": false,
+        "max_documents_per_filing": 12,
+        "filings": [
+          {
+            "filed": "2025-12-12",
+            "form": "8-K",
+            "items": "8.01,9.01",
+            "accession": "0000074260-25-000166",
+            "primary_document": "ori-20251212.htm",
+            "selected": true
+          }
+        ],
+        "window_start": "2025-12-12",
+        "window_end": "2025-12-14",
+        "window_complete": true,
+        "pagination_complete": true,
+        "coverage_note": "Certified from actual submission/archive/index reads and document caps",
+        "parse_complete": true,
+        "expected_documents": 2,
+        "coverage_scope": "Configured EDGAR CA form set; all qualified documents in selected filings"
+      },
+      "ir": {
+        "scope": "configured issuer archive and same-host articles",
+        "complete": false,
+        "archive_pages": [],
+        "archive_stop": "page_unavailable",
+        "cdx_urls": [],
+        "unavailable_reason": "shared host failure: robots.txt unreachable; not assuming permission (ValueError)",
+        "unavailable_page": "https://www.oldrepublic.com",
+        "status": "home_unavailable",
+        "q4_checked": true,
+        "q4_documents": 0,
+        "window_start": "2025-12-12",
+        "window_end": "2025-12-14",
+        "window_complete": false,
+        "pagination_complete": false,
+        "coverage_note": "Bounded official page/Q4 scan; exhaustive archive completion not certified"
+      },
+      "candidates": [],
+      "review_leads": [],
+      "candidate_checks": [],
+      "documents_available": 2,
+      "attempt_counts": {
+        "CACHED": 4,
+        "ROBOTS_DISALLOWED": 2
+      },
+      "attempts": [
+        {
+          "seq": 1,
+          "route_version": "shared-ca-sec",
+          "step": "sec_submissions",
+          "source_type": "REGULATOR",
+          "url": "https://data.sec.gov/submissions/CIK0000074260.json",
+          "outcome": "CACHED",
+          "elapsed_ms": 1,
+          "http_status": 200,
+          "detail": "snapshot age 0.0h",
+          "from_cache": true,
+          "document": {
+            "doc_id": "5c1d44841f8d9a36",
+            "sha256": "acb0e15fb33ac44ae77e194dda5223e9a18346069693dd7fcbe332afcb825b7b",
+            "published": null,
+            "fetched_at": "2026-12-23T16:26:23+00:00",
+            "accession": "",
+            "content_quality": "ok"
+          }
+        },
+        {
+          "seq": 2,
+          "route_version": "shared-ca-sec",
+          "step": "sec_filing_index",
+          "source_type": "REGULATOR",
+          "url": "https://www.sec.gov/Archives/edgar/data/74260/000007426025000166/index.json",
+          "outcome": "CACHED",
+          "elapsed_ms": 1,
+          "http_status": 200,
+          "detail": "snapshot age 0.0h",
+          "from_cache": true,
+          "document": {
+            "doc_id": "6d987de54ec0dc97",
+            "sha256": "fd53fbd1a16d56d8501028996cb06235cbf6cf906f2e47b516a32111cd045702",
+            "published": null,
+            "fetched_at": "2026-12-23T16:26:24+00:00",
+            "accession": "",
+            "content_quality": "ok"
+          }
+        },
+        {
+          "seq": 3,
+          "route_version": "shared-ca-sec",
+          "step": "sec_exhibit_document",
+          "source_type": "REGULATOR",
+          "url": "https://www.sec.gov/Archives/edgar/data/74260/000007426025000166/ori-20251212.htm",
+          "outcome": "CACHED",
+          "elapsed_ms": 2,
+          "http_status": 200,
+          "detail": "snapshot age 0.0h",
+          "from_cache": true,
+          "document": {
+            "doc_id": "7b0742a314540cee",
+            "sha256": "7f398d9720b6dd8103e3ae173b2431bf5be4145e59d736be872e5c9260212df3",
+            "published": "2025-12-12",
+            "fetched_at": "2026-12-23T16:26:25+00:00",
+            "accession": "0000074260-25-000166",
+            "content_quality": "ok"
+          }
+        },
+        {
+          "seq": 4,
+          "route_version": "shared-ca-sec",
+          "step": "sec_exhibit_document",
+          "source_type": "REGULATOR",
+          "url": "https://www.sec.gov/Archives/edgar/data/74260/000007426025000166/pressrelease-specialdivi.htm",
+          "outcome": "CACHED",
+          "elapsed_ms": 2,
+          "http_status": 200,
+          "detail": "snapshot age 0.0h",
+          "from_cache": true,
+          "document": {
+            "doc_id": "129268fccbb48002",
+            "sha256": "3cb288ffac6bf61f0f59b6ba2352ad66462b76d953168aa960a2d61d9c72bb67",
+            "published": "2025-12-12",
+            "fetched_at": "2026-12-23T16:26:40+00:00",
+            "accession": "0000074260-25-000166",
+            "content_quality": "ok"
+          }
+        },
+        {
+          "seq": 1,
+          "route_version": "ca-blind-issuer",
+          "step": "issuer_q4_releases",
+          "source_type": "ISSUER",
+          "url": "https://www.oldrepublic.com/feed/PressRelease.svc/GetPressReleaseList?LanguageId=1&bodyType=1&pressReleaseDateFilter=3&categoryId=00000000-0000-0000-0000-000000000000&pageSize=-1&pageNumber=0&tagList=&includeTags=true&excludeTags=false&year=2025",
+          "outcome": "ROBOTS_DISALLOWED",
+          "elapsed_ms": 0,
+          "http_status": null,
+          "detail": "robots.txt unreachable; not assuming permission (ValueError)",
+          "from_cache": false,
+          "document": {}
+        },
+        {
+          "seq": 2,
+          "route_version": "ca-blind-issuer",
+          "step": "official_ir_home",
+          "source_type": "ISSUER",
+          "url": "https://www.oldrepublic.com",
+          "outcome": "ROBOTS_DISALLOWED",
+          "elapsed_ms": 0,
+          "http_status": null,
+          "detail": "shared host failure: robots.txt unreachable; not assuming permission (ValueError)",
+          "from_cache": false,
+          "document": {}
+        }
+      ]
+    },
+    "core_origin_proofs": {},
+    "core_source_confirmations": [],
+    "documents": [],
+    "routing": {
+      "families": [],
+      "scores": {},
+      "router_mode": "none",
+      "router_receipt": {},
+      "reasons": [
+        "no_corporate_action_detected"
+      ]
+    },
+    "family_runs": [],
+    "predictions": [],
+    "cases": []
+  },
+  "model_planning_contract": "original-profile-contract",
+  "run_mode": "live_original_full_chain"
+}

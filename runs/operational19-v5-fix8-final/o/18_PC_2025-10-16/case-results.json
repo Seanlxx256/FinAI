@@ -1,0 +1,204 @@
+{
+  "cases": [
+    {
+      "action_type": "TRADING_SUSPENSION",
+      "case_id": "a87d26bd69f477420dba267865122495d51a3cb044553f5d6aea7c05d7d22084",
+      "documents": [
+        {
+          "action_type": "TRADING_SUSPENSION",
+          "context_assessment": {
+            "action_type": "TRADING_SUSPENSION",
+            "cached": false,
+            "called": true,
+            "document_sha256": "e45446f0419620c27f566c35eb879877995b03ed5a0ea4fe3b9d6518f248bb22",
+            "field_rejections": {},
+            "input_tokens": 559,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "halt_start_at",
+              "suspension_end",
+              "suspension_start",
+              "trading_resumption_at"
+            ],
+            "output_tokens": 150,
+            "prompt_sha256": "872f662232377d709ed989efc8772e4a9cee0997293fd11e9ae297c5ec710e2c",
+            "proposed_terms": {
+              "affected_market": {
+                "alignment": "model_field_quote",
+                "quote": "securities of Premium Catering \n(Holdings) Limited (“PC”)",
+                "span": [
+                  471,
+                  528
+                ],
+                "value": "securities of Premium Catering \n(Holdings) Limited (“PC”)"
+              },
+              "market": {
+                "alignment": "model_field_quote",
+                "quote": "suspension in the trading",
+                "span": [
+                  438,
+                  463
+                ],
+                "value": "trading"
+              }
+            },
+            "quote": "It appears to the Securities and Exchange Commission that the public interest and the \nprotection of investors require a suspension in the trading of the securities of Premium Catering \n(Holdings) Limited (“PC”) (CIK No. 0001998056)",
+            "rejected_terms": [],
+            "span": [
+              317,
+              549
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "2fc30b38b32447d0b8f7dc4da95a28cb"
+          },
+          "document_review": {
+            "receipt_id": "2fc30b38b32447d0b8f7dc4da95a28cb",
+            "route": "TRADING_SUSPENSION",
+            "status": "completed"
+          },
+          "issues": [
+            "rule_model_conflict"
+          ],
+          "missing_terms": [],
+          "model_events": [
+            {
+              "component": "trading_suspension",
+              "fields": {
+                "affected_market": {
+                  "value": "securities of Premium Catering \n(Holdings) Limited (“PC”)"
+                },
+                "market": {
+                  "value": "trading"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "publication_date": "2025-10-16",
+          "rule_events": [
+            {
+              "component": "trading_suspension",
+              "fields": {
+                "affected_market": {
+                  "value": "US securities markets"
+                },
+                "halt_start_at": {
+                  "value": "2025-10-17"
+                },
+                "market": {
+                  "value": "US securities markets"
+                },
+                "reason": {
+                  "value": "potential \nmanipulation in the securities of PC effectuated through recommendations made to investors by \nunknown persons via social media to purchase the securities of PC, which appear to be designed \nto artificially inflate the price and trading volume of the securities of PC"
+                },
+                "regulatory_suspension_end_at": {
+                  "value": "2025-10-30"
+                },
+                "security": {
+                  "value": "the issuer's securities"
+                },
+                "status": {
+                  "value": "suspended"
+                },
+                "suspension_end": {
+                  "value": "2025-10-30"
+                },
+                "suspension_start": {
+                  "value": "2025-10-17"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "e45446f0419620c27f566c35eb879877995b03ed5a0ea4fe3b9d6518f248bb22",
+          "url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104168.pdf"
+        }
+      ],
+      "issues": [
+        {
+          "reason": "rule_model_conflict",
+          "sha256": "e45446f0419620c27f566c35eb879877995b03ed5a0ea4fe3b9d6518f248bb22",
+          "url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104168.pdf"
+        }
+      ],
+      "latest_known_candidate_publication": "2025-10-16",
+      "official_verdict": null,
+      "open_review_ids": [
+        "22540aee7de05d12cc2bb9fdfc660d3951ee87d74078d1a654bd23c6827c6716"
+      ],
+      "research_audit_head": "11c1522fd4bc6ab6bb369e22046c99b695516593e3baaa044f285ac8f287d04f",
+      "research_followup": {
+        "action": "find_corroborating_official_terms",
+        "document": "e45446f0419620c27f566c35eb879877995b03ed5a0ea4fe3b9d6518f248bb22",
+        "event_key": "961e796e5d8db777bb2c0d89fe9cf8e6bb2010799858ea8a92435041db4b8b68",
+        "fields": {
+          "affected_market": "US securities markets",
+          "halt_start_at": "2025-10-17",
+          "market": "US securities markets",
+          "reason": "potential \nmanipulation in the securities of PC effectuated through recommendations made to investors by \nunknown persons via social media to purchase the securities of PC, which appear to be designed \nto artificially inflate the price and trading volume of the securities of PC",
+          "regulatory_suspension_end_at": "2025-10-30",
+          "security": "the issuer's securities",
+          "status": "suspended",
+          "suspension_end": "2025-10-30",
+          "suspension_start": "2025-10-17"
+        },
+        "missing": [
+          "trading_resumption_at"
+        ],
+        "published": "2025-10-16"
+      },
+      "revision": "d2db732f7ee3238e1f561ee5ef38edd067c879745a3db5f2ec3bc930e71fdc5a",
+      "runtime_source_reextract": [
+        {
+          "basis": "regulatory_scope_normalized",
+          "changes": {
+            "affected_market": {
+              "new": "US securities markets",
+              "old": "securities of Premium Catering \n(Holdings) Limited (“PC”)"
+            }
+          },
+          "derivation": null,
+          "field": "affected_market",
+          "fields": [
+            "affected_market"
+          ],
+          "function": "operational_source_reextract_v5",
+          "new": "US securities markets",
+          "new_status": "PRESENT",
+          "old": "securities of Premium Catering \n(Holdings) Limited (“PC”)",
+          "old_status": "PRESENT",
+          "reason": "SEC 12(k) market scope; issuer security name is not a market",
+          "source": {
+            "document_id": "e45446f0419620c27f566c35eb879877995b03ed5a0ea4fe3b9d6518f248bb22",
+            "quote": "trading in the securities of the above-listed company is suspended for the period from 4:00 AM \nET on October 17, 2025, through 11:59 PM ET on October 30, 2025. \nBy the Commission. \n \nVanessa A. Countryman \nSecretary",
+            "source_published_at": "2025-10-16",
+            "source_sha256": "e45446f0419620c27f566c35eb879877995b03ed5a0ea4fe3b9d6518f248bb22",
+            "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104168.pdf",
+            "span": [
+              1328,
+              1544
+            ]
+          },
+          "source_published_at": "2025-10-16",
+          "source_sha256": "e45446f0419620c27f566c35eb879877995b03ed5a0ea4fe3b9d6518f248bb22",
+          "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104168.pdf"
+        }
+      ],
+      "scope_complete": false,
+      "search_continuation": {
+        "blocked_hosts": [],
+        "frontier": [],
+        "state": "waiting_sources"
+      },
+      "search_stop": "no_new_permitted_leads",
+      "state": "human_review_required",
+      "ticker": "PC",
+      "window": [
+        "2025-10-16",
+        "2025-10-16"
+      ]
+    }
+  ],
+  "task_count": 1
+}

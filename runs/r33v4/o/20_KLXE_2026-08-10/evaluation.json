@@ -1,0 +1,230 @@
+{
+  "by_action_type": {
+    "RIGHTS_ISSUE": {
+      "completeness": {
+        "A": 0,
+        "B": 0,
+        "C": 1,
+        "D": 0,
+        "accuracy": 0.0,
+        "complete_with_status_issues": 0,
+        "evaluated": 1,
+        "event_found_fields_incomplete": 1,
+        "event_missing": 0,
+        "metric_version": "required-completeness-v1",
+        "passed": 0,
+        "value_and_status_passed": 0
+      },
+      "derived_field_count": 1,
+      "direct_evidence_events": 0,
+      "event_found": 1,
+      "event_recall": 1.0,
+      "events": 1,
+      "fabricated_fields": 0,
+      "status_accuracy": 1.0,
+      "status_hits": 5,
+      "status_total": 5,
+      "strict_explicit_value_accuracy": 0.5,
+      "strict_explicit_value_hits": 2,
+      "value_accuracy": 0.75,
+      "value_hits": 3,
+      "value_total": 4
+    }
+  },
+  "dual_metrics": {
+    "contract": {
+      "description": "Allows US T+1 ex_date derivation and amount-adjacent symbol currency derivation",
+      "value_accuracy": 0.75,
+      "value_hits": 3,
+      "value_total": 4
+    },
+    "strict_explicit": {
+      "derived_field_count": 1,
+      "description": "Counts only explicit/direct evidence (excludes symbol_derived, context_derived, t_plus_1_derived)",
+      "direct_evidence_events": 0,
+      "value_accuracy": 0.5,
+      "value_hits": 2,
+      "value_total": 4
+    }
+  },
+  "model_config": {
+    "configuration": "ready",
+    "endpoint_host": "dashscope.aliyuncs.com",
+    "model_id": "deepseek-v4.1-flash",
+    "network_requests": 0,
+    "request_profile": "chat",
+    "tls_ca_count": 37,
+    "tls_trust_store": "python_default",
+    "transport": "python"
+  },
+  "overall": {
+    "completeness": {
+      "A": 0,
+      "B": 0,
+      "C": 1,
+      "D": 0,
+      "accuracy": 0.0,
+      "complete_with_status_issues": 0,
+      "evaluated": 1,
+      "event_found_fields_incomplete": 1,
+      "event_missing": 0,
+      "metric_version": "required-completeness-v1",
+      "passed": 0,
+      "value_and_status_passed": 0
+    },
+    "derived_field_count": 1,
+    "direct_evidence_events": 0,
+    "event_found": 1,
+    "event_recall": 1.0,
+    "events": 1,
+    "fabricated_fields": 0,
+    "status_accuracy": 1.0,
+    "status_hits": 5,
+    "status_total": 5,
+    "strict_explicit_value_accuracy": 0.5,
+    "strict_explicit_value_hits": 2,
+    "value_accuracy": 0.75,
+    "value_hits": 3,
+    "value_total": 4
+  },
+  "rows": [
+    {
+      "action_type": "RIGHTS_ISSUE",
+      "completeness_group": "C",
+      "derived_field_count": 1,
+      "direct_evidence": false,
+      "engine_action_type": "RIGHTS_ISSUE",
+      "engine_scorable": true,
+      "event_found": true,
+      "fabricated_fields": 0,
+      "fields": {
+        "currency": {
+          "gt_status": "PRESENT",
+          "gt_value": "USD",
+          "predicted_basis": "symbol_derived",
+          "predicted_status": "DERIVED",
+          "predicted_value": "USD",
+          "status_ok": true,
+          "strict_explicit_ok": false,
+          "value_ok": true
+        },
+        "ex_date": {
+          "gt_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "gt_value": null,
+          "predicted_basis": null,
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_value": null,
+          "status_ok": true,
+          "strict_explicit_ok": null,
+          "value_ok": null
+        },
+        "issuer_identity": {
+          "gt_status": "PRESENT",
+          "gt_value": {
+            "cik": "0001738827",
+            "name": "KLX Energy Services Holdings, Inc.",
+            "ticker": "KLXE"
+          },
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": {
+            "cik": "0001738827",
+            "name": "KLX Energy Services Holdings, Inc.",
+            "ticker": "KLXE"
+          },
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        },
+        "subscription_price": {
+          "gt_status": "PRESENT",
+          "gt_value": "1.49",
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": "1.49",
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        },
+        "subscription_ratio": {
+          "gt_status": "PRESENT",
+          "gt_value": "pro rata",
+          "predicted_basis": "explicit",
+          "predicted_status": "PRESENT",
+          "predicted_value": "1 right per 1 share; 3.885 shares per right",
+          "status_ok": true,
+          "strict_explicit_ok": false,
+          "value_ok": false
+        }
+      },
+      "prediction_count": 5,
+      "reference_id": "CA-rights-05",
+      "same_day_subset": false,
+      "schema_issues": [],
+      "status_accuracy": 1.0,
+      "status_hits": 5,
+      "status_total": 5,
+      "strict_explicit_value_accuracy": 0.5,
+      "strict_explicit_value_hits": 2,
+      "value_accuracy": 0.75,
+      "value_hits": 3,
+      "value_total": 4
+    }
+  ],
+  "schema_validation": {
+    "issue_rows": 0,
+    "issues": [],
+    "same_day_subset_rows": 0,
+    "valid": true
+  },
+  "usage": {
+    "by_operation": {
+      "inspect_buyback_context": {
+        "cached": 4,
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "skipped": 0
+      },
+      "inspect_delisting_context": {
+        "cached": 4,
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "skipped": 0
+      },
+      "inspect_dividend_context": {
+        "cached": 4,
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "skipped": 0
+      },
+      "inspect_merger_context": {
+        "cached": 1,
+        "calls": 3,
+        "input_tokens": 2668,
+        "output_tokens": 389,
+        "skipped": 0
+      },
+      "inspect_rights_issue_context": {
+        "cached": 0,
+        "calls": 4,
+        "input_tokens": 2318,
+        "output_tokens": 736,
+        "skipped": 0
+      },
+      "route_ca_families": {
+        "cached": 1,
+        "calls": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "skipped": 0
+      }
+    },
+    "cached_calls": 14,
+    "calls": 8,
+    "input_tokens": 4986,
+    "output_tokens": 1125
+  }
+}

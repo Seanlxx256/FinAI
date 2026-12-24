@@ -1,0 +1,68 @@
+--- a/d2d/research_agent.py
++++ b/d2d/research_agent.py
+@@ -232 +232 @@
+-                web_fetcher=None,
++                web_fetcher=None, web_model=None,
+@@ -254,2 +254,2 @@
+-    if web_fetcher is not None:
+-        definition['web_search'] = 'brave'
++    if web_fetcher is not None or web_model is not None:
++        definition['web_search'] = 'openai' if web_model is not None else 'brave'
+@@ -275 +275 @@
+-                  evidence_cache,planning_trigger)
++                  evidence_cache,planning_trigger,web_model)
+@@ -281 +281 @@
+-          evidence_cache,planning_trigger):
++          evidence_cache,planning_trigger,web_model):
+@@ -385,2 +385,3 @@
+-        if (web_index.available(web_fetcher)
+-                and web_index.BRAVE_HOST not in blocked_hosts
++        web_host = urlsplit(web_index.OPENAI_SEARCH_URL).netloc if web_model is not None else web_index.BRAVE_HOST
++        if ((web_model is not None or web_index.available(web_fetcher))
++                and web_host not in blocked_hosts
+@@ -401 +402 @@
+-                fallback = web_index.web_option(row['ticker'], start, end, hint)
++                fallback = web_index.web_option(row['ticker'], start, end, hint, openai=web_model is not None)
+@@ -411 +412 @@
+-                   or (x['tool']==web_index.WEB_ACTION and web_index.available(web_fetcher)))]
++                   or (x['tool']==web_index.WEB_ACTION and (web_model is not None or web_index.available(web_fetcher))))]
+@@ -454 +455 @@
+-        offset=len(f.recorder.attempts)
++        offset=len(f.recorder.attempts) if f is not None else 0
+@@ -456 +457,4 @@
+-            obs=(web_index.execute_web(spec,sources,f,row['ticker'],start,end) if spec['tool']==web_index.WEB_ACTION
++            obs=(web_index.execute_openai_web(spec,sources,web_model,row['ticker'],case_id,start,end,
++                                                  min(30,deadline-time.monotonic()))
++                 if spec['tool']==web_index.WEB_ACTION and web_model is not None
++                 else web_index.execute_web(spec,sources,f,row['ticker'],start,end) if spec['tool']==web_index.WEB_ACTION
+@@ -465 +469 @@
+-        attempts=f.recorder.attempts[offset:]
++        attempts=f.recorder.attempts[offset:] if f is not None else []
+@@ -467 +471,3 @@
+-            obs['suspend_host']=urlsplit(spec['url']).netloc;blocked_hosts.add(obs['suspend_host'])
++            obs['suspend_host']=urlsplit(spec['url']).netloc
++        if obs.get('suspend_host'):
++            blocked_hosts.add(obs['suspend_host'])
+--- a/tools/run_independent_discovery.py
++++ b/tools/run_independent_discovery.py
+@@ -101,3 +101,9 @@
+-    if web_search == 'brave':
+-        if getattr(a, 'research_policy', 'agent') == 'baseline':
+-            raise ValueError('Brave Search requires an active research policy')
++    if web_search != 'off' and getattr(a, 'research_policy', 'agent') == 'baseline':
++        raise ValueError('web search requires an active research policy')
++    if web_search == 'openai':
++        if getattr(a,'raw_replay_sha256',None):
++            raise ValueError('OpenAI web search requires a live search run')
++        if not callable(getattr(model,'web_search_client',None)):
++            raise ValueError('OpenAI web search needs the configured OpenAI model and credential')
++        web_opener = model.web_search_client()
++    elif web_search == 'brave':
+@@ -232,0 +239 @@
++                web_model=SharedClient(root/'model-budget.sqlite',web_opener,planner.calls,planner.tokens) if web_search=='openai' else None
+@@ -242 +249 @@
+-                                       web_fetcher=web,planning_trigger=planning_trigger,continue_search=continuation)
++                                       web_fetcher=web,web_model=web_model,planning_trigger=planning_trigger,continue_search=continuation)
+@@ -317 +324 @@
+-    p.add_argument('--web-search',choices=('off','brave'),default='off',
++    p.add_argument('--web-search',choices=('off','openai','brave'),default='off',

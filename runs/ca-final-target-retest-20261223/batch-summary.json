@@ -1,0 +1,103 @@
+{
+  "kind": "TARGETED_FINAL_REPAIR_RETEST",
+  "scope": 8,
+  "targets": {
+    "CA-special-cash-08": "TDG",
+    "CA-special-cash-17": "SWI",
+    "CA-special-cash-18-review02-20240313": "SIGA",
+    "CA-special-cash-20-review02-20251217": "ORI",
+    "CA-special-cash-13-review02-20261111": "COST",
+    "CA-special-cash-19-review02-20240802": "ETD",
+    "CA-legacy-axp-div-2026-10-09": "AXP",
+    "CA-legacy-abbv-div-2026-10-15": "ABBV"
+  },
+  "groundtruth": "data\\ca-announcement-groundtruth-v3.5-pending-adjudicated-01.json",
+  "source_cache_started_empty": true,
+  "model": "deepseek-v4.1-flash",
+  "transport": "windows_curl",
+  "exchange_notices": true,
+  "per_case_budget": {
+    "max_model_calls": 8,
+    "max_model_tokens": 20000,
+    "max_research_actions": 4,
+    "max_research_plans": 2,
+    "max_research_seconds": 30,
+    "process_timeout_seconds": 240
+  },
+  "workers": 2,
+  "wall_seconds": 156.49,
+  "statuses": [
+    {
+      "reference_id": "CA-special-cash-08",
+      "task_id": "057_TDG_2025-08-20",
+      "ticker": "TDG",
+      "returncode": 0,
+      "status": "COMPLETED",
+      "seconds": 35.65,
+      "log": "runs\\ca-final-target-retest-20261223\\logs\\057_TDG_2025-08-20.log"
+    },
+    {
+      "reference_id": "CA-special-cash-17",
+      "task_id": "066_SWI_2024-03-15",
+      "ticker": "SWI",
+      "returncode": 0,
+      "status": "COMPLETED",
+      "seconds": 24.17,
+      "log": "runs\\ca-final-target-retest-20261223\\logs\\066_SWI_2024-03-15.log"
+    },
+    {
+      "reference_id": "CA-special-cash-18-review02-20240313",
+      "task_id": "183_SIGA_2024-03-13",
+      "ticker": "SIGA",
+      "returncode": 0,
+      "status": "COMPLETED",
+      "seconds": 13.81,
+      "log": "runs\\ca-final-target-retest-20261223\\logs\\183_SIGA_2024-03-13.log"
+    },
+    {
+      "reference_id": "CA-special-cash-20-review02-20251217",
+      "task_id": "184_ORI_2025-12-17",
+      "ticker": "ORI",
+      "returncode": 0,
+      "status": "COMPLETED",
+      "seconds": 91.73,
+      "log": "runs\\ca-final-target-retest-20261223\\logs\\184_ORI_2025-12-17.log"
+    },
+    {
+      "reference_id": "CA-special-cash-13-review02-20261111",
+      "task_id": "186_COST_2026-11-11",
+      "ticker": "COST",
+      "returncode": 0,
+      "status": "COMPLETED",
+      "seconds": 18.22,
+      "log": "runs\\ca-final-target-retest-20261223\\logs\\186_COST_2026-11-11.log"
+    },
+    {
+      "reference_id": "CA-special-cash-19-review02-20240802",
+      "task_id": "187_ETD_2024-08-02",
+      "ticker": "ETD",
+      "returncode": 0,
+      "status": "COMPLETED",
+      "seconds": 48.01,
+      "log": "runs\\ca-final-target-retest-20261223\\logs\\187_ETD_2024-08-02.log"
+    },
+    {
+      "reference_id": "CA-legacy-axp-div-2026-10-09",
+      "task_id": "136_AXP_2026-09-28",
+      "ticker": "AXP",
+      "returncode": 0,
+      "status": "COMPLETED",
+      "seconds": 27.78,
+      "log": "runs\\ca-final-target-retest-20261223\\logs\\136_AXP_2026-09-28.log"
+    },
+    {
+      "reference_id": "CA-legacy-abbv-div-2026-10-15",
+      "task_id": "131_ABBV_2026-09-10",
+      "ticker": "ABBV",
+      "returncode": 0,
+      "status": "COMPLETED",
+      "seconds": 29.1,
+      "log": "runs\\ca-final-target-retest-20261223\\logs\\131_ABBV_2026-09-10.log"
+    }
+  ]
+}

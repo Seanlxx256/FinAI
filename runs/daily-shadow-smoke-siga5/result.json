@@ -1,0 +1,1430 @@
+{
+  "run_id": "89dfe799-e74d-4be8-a533-b10ac1b79e12",
+  "model_id": "deepseek-v4.1-flash",
+  "mode": "daily",
+  "ticker": "SIGA",
+  "start": "2024-03-12",
+  "end": "2024-03-13",
+  "policy": {
+    "version": "daily-shadow-v2",
+    "required_sources": [
+      "sec",
+      "issuer_official"
+    ],
+    "source_scope": "Shadow daily validation from official SEC, verified issuer and approved exchange/OCC sources. No answer URLs or future disclosure schedule.",
+    "daily": {
+      "overlap_days": 1,
+      "followup_interval_days": 1,
+      "source_transport": "windows_curl",
+      "exchange_notices": true
+    },
+    "allowed_sources": [
+      "exchange_official"
+    ],
+    "exchange_hosts": [
+      "www.miaxglobal.com"
+    ],
+    "issuers": {
+      "LQR": {
+        "name": "LQR House Inc.",
+        "cik": "0001843165",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "SIGA": {
+        "name": "SIGA Technologies, Inc.",
+        "cik": "0001010086",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "FF": {
+        "name": "FutureFuel Corp.",
+        "cik": "0001337298",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "ETD": {
+        "name": "Ethan Allen Interiors Inc.",
+        "cik": "0000896156",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "ABIO": {
+        "name": "ARCA biopharma, Inc.",
+        "cik": "0000907654",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "BGSF": {
+        "name": "BGSF, Inc.",
+        "cik": "0001474903",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "GNTY": {
+        "name": "Guaranty Bancshares, Inc.",
+        "cik": "0001058867",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "ORI": {
+        "name": "Old Republic International Corporation",
+        "cik": "0000074260",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "COST": {
+        "name": "Costco Wholesale Corporation",
+        "cik": "0000909832",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      }
+    }
+  },
+  "run_mode": "live_original_full_chain",
+  "implementation_sha256": "f346fe3a6b78ccd3cce60c1510269452f70b0fae5761c8d98bf72aa06255248c",
+  "model_mode": "required",
+  "max_requests": 80,
+  "max_model_calls": 8,
+  "max_model_tokens": 20000,
+  "max_research_actions": 4,
+  "max_research_plans": 2,
+  "max_research_seconds": 30.0,
+  "experimental_v4": false,
+  "model_transport": "windows_curl",
+  "sweeps": [
+    {
+      "sweep_id": "89dfe799-e74d-4be8-a533-b10ac1b79e12:SIGA:2024-03-12",
+      "ticker": "SIGA",
+      "cutoff": "2024-03-12",
+      "policy_version": "daily-shadow-v2",
+      "events_as_of": [
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "fields": {
+            "amount_per_share": "0.60",
+            "status": "announced",
+            "currency": "USD",
+            "issuer_identity": {
+              "ticker": "SIGA",
+              "cik": "0001010086",
+              "name": "SIGA TECHNOLOGIES INC"
+            }
+          },
+          "field_status": {
+            "amount_per_share": "PRESENT",
+            "status": "PRESENT",
+            "currency": "DERIVED",
+            "issuer_identity": "PRESENT",
+            "ex_date": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+          },
+          "field_evidence": {
+            "amount_per_share": {
+              "document_id": "dba662159aa106099c2d599e73503ea041ce688afae79275994f1f73a83ce9df",
+              "quote": "$0.60 per Share",
+              "span": [
+                290,
+                305
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1010086/000114036124012801/ef20023953_ex99-1.htm",
+              "source_published_at": "2024-03-12",
+              "text_sha256": "b1c106e55f3eae491a98379be8ef26fdb75124d044996df00b7e30ceb14db2db",
+              "status": "PRESENT"
+            },
+            "status": {
+              "document_id": "0826dd90a37c6224e6b3f3a2d111b850b5f798db2383973c2ffbd56197ac09b9",
+              "quote": "Stockpile\") since 2013. In connection with IV TPOXX®, SIGA announced on May 19, 2022 that the FDA approved this formulation for",
+              "span": [
+                24763,
+                24890
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1010086/000143774924007487/siga20231231_10k.htm",
+              "source_published_at": "2024-03-12",
+              "text_sha256": "38b3eec669085d12da790040ca22dbe173f1c7a216989259aad6f978611a7fe5",
+              "status": "PRESENT"
+            },
+            "currency": {
+              "document_id": "dba662159aa106099c2d599e73503ea041ce688afae79275994f1f73a83ce9df",
+              "quote": "$0.60",
+              "span": [
+                290,
+                295
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1010086/000114036124012801/ef20023953_ex99-1.htm",
+              "source_published_at": "2024-03-12",
+              "text_sha256": "b1c106e55f3eae491a98379be8ef26fdb75124d044996df00b7e30ceb14db2db",
+              "status": "DERIVED",
+              "derivation": {
+                "rule_id": "us_symbol_currency_v1",
+                "inputs": [
+                  "dba662159aa106099c2d599e73503ea041ce688afae79275994f1f73a83ce9df"
+                ]
+              }
+            },
+            "issuer_identity": {
+              "document_id": "dba662159aa106099c2d599e73503ea041ce688afae79275994f1f73a83ce9df",
+              "quote": "SIGA",
+              "span": [
+                58,
+                62
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1010086/000114036124012801/ef20023953_ex99-1.htm",
+              "source_published_at": "2024-03-12",
+              "text_sha256": "b1c106e55f3eae491a98379be8ef26fdb75124d044996df00b7e30ceb14db2db",
+              "status": "PRESENT"
+            }
+          },
+          "review_status": "PENDING_REVIEW",
+          "semantic_conflicts": [
+            "rule_model_conflict"
+          ],
+          "ticker": "SIGA",
+          "followup_status": "OPEN_REVIEW",
+          "missing_required": [
+            "ex_date"
+          ],
+          "known_at": "2024-03-12",
+          "last_announcement_id": "e343c8524f929ff27eb005d90a51b987c5443e5a8a5669ebfaaaac0bb00cd6fd",
+          "downstream_ready": false,
+          "event_id": "5ef939a7-1c2e-49a6-b967-433c73d8dfd8",
+          "version": 1
+        }
+      ],
+      "coverage_state": "PARTIAL",
+      "disclosure_result": "PENDING_REVIEW",
+      "missing_sources": [
+        "issuer_official"
+      ],
+      "pending_candidates": 1,
+      "message": "Pending review; coverage incomplete.",
+      "documents_checked": 11,
+      "new_announcements": 1,
+      "event_updates": 1,
+      "raw_predictions": [
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "fields": {
+            "amount_per_share": "0.60",
+            "status": "announced",
+            "currency": "USD",
+            "issuer_identity": {
+              "ticker": "SIGA",
+              "cik": "0001010086",
+              "name": "SIGA TECHNOLOGIES INC"
+            }
+          },
+          "field_status": {
+            "amount_per_share": "PRESENT",
+            "currency": "DERIVED",
+            "ex_date": "UNRESOLVED",
+            "issuer_identity": "PRESENT",
+            "status": "PRESENT"
+          },
+          "field_evidence": {
+            "amount_per_share": {
+              "document_id": "dba662159aa106099c2d599e73503ea041ce688afae79275994f1f73a83ce9df",
+              "quote": "$0.60 per Share",
+              "span": [
+                290,
+                305
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1010086/000114036124012801/ef20023953_ex99-1.htm",
+              "source_published_at": "2024-03-12",
+              "text_sha256": "b1c106e55f3eae491a98379be8ef26fdb75124d044996df00b7e30ceb14db2db",
+              "status": "PRESENT"
+            },
+            "status": {
+              "document_id": "0826dd90a37c6224e6b3f3a2d111b850b5f798db2383973c2ffbd56197ac09b9",
+              "quote": "Stockpile\") since 2013. In connection with IV TPOXX®, SIGA announced on May 19, 2022 that the FDA approved this formulation for",
+              "span": [
+                24763,
+                24890
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1010086/000143774924007487/siga20231231_10k.htm",
+              "source_published_at": "2024-03-12",
+              "text_sha256": "38b3eec669085d12da790040ca22dbe173f1c7a216989259aad6f978611a7fe5",
+              "status": "PRESENT"
+            },
+            "currency": {
+              "document_id": "dba662159aa106099c2d599e73503ea041ce688afae79275994f1f73a83ce9df",
+              "quote": "$0.60",
+              "span": [
+                290,
+                295
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1010086/000114036124012801/ef20023953_ex99-1.htm",
+              "source_published_at": "2024-03-12",
+              "text_sha256": "b1c106e55f3eae491a98379be8ef26fdb75124d044996df00b7e30ceb14db2db",
+              "status": "DERIVED",
+              "derivation": {
+                "rule_id": "us_symbol_currency_v1",
+                "inputs": [
+                  "dba662159aa106099c2d599e73503ea041ce688afae79275994f1f73a83ce9df"
+                ]
+              }
+            },
+            "issuer_identity": {
+              "document_id": "dba662159aa106099c2d599e73503ea041ce688afae79275994f1f73a83ce9df",
+              "quote": "SIGA",
+              "span": [
+                58,
+                62
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1010086/000114036124012801/ef20023953_ex99-1.htm",
+              "source_published_at": "2024-03-12",
+              "text_sha256": "b1c106e55f3eae491a98379be8ef26fdb75124d044996df00b7e30ceb14db2db",
+              "status": "PRESENT"
+            }
+          },
+          "origin": "original_full_chain_with_v3_gate",
+          "component_key": "|||",
+          "reviewed_absences": {
+            "ex_date": {
+              "document_id": "dba662159aa106099c2d599e73503ea041ce688afae79275994f1f73a83ce9df",
+              "method": "full_document_no_ex_date_role_expression",
+              "scope": "this_announcement_only"
+            }
+          },
+          "legacy_case_state": "human_review_required",
+          "raw_prediction": {
+            "action_type": "SPECIAL_CASH_DIVIDEND",
+            "fields": {
+              "amount_per_share": "0.60",
+              "is_special": true,
+              "status": "announced",
+              "share_class": "COMMON",
+              "record_date": "2024-03-26",
+              "payment_date": "2024-04-11",
+              "currency": "USD",
+              "issuer_identity": {
+                "ticker": "SIGA",
+                "cik": "0001010086",
+                "name": "SIGA TECHNOLOGIES INC"
+              },
+              "ex_date": null
+            },
+            "field_status": {
+              "amount_per_share": "PRESENT",
+              "currency": "DERIVED",
+              "ex_date": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "issuer_identity": "PRESENT",
+              "is_special": "PRESENT",
+              "status": "PRESENT",
+              "share_class": "PRESENT",
+              "record_date": "PRESENT",
+              "payment_date": "PRESENT"
+            },
+            "field_basis": {
+              "currency": "symbol_derived"
+            },
+            "currency_basis": "symbol_derived",
+            "ex_date_basis": null,
+            "direct_evidence": false,
+            "evidence_authority": "includes_derived",
+            "confidence": {
+              "level": "MEDIUM",
+              "direct_evidence": false,
+              "evidence_authority": "includes_derived",
+              "derived_fields": [
+                "currency"
+              ]
+            },
+            "quotes": {
+              "amount_per_share": "$0.60 per Share",
+              "record_date": "March 26, 2024",
+              "payment_date": "April 11, 2024",
+              "currency": "$0.60",
+              "status": " Stockpile\") since 2013. In connection with IV TPOXX®, SIGA announced on May 19, 2022 that the FDA approved this formulation for "
+            },
+            "sources": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1010086/000114036124012801/ef20023953_ex99-1.htm",
+                "form": "REGULATOR",
+                "filed": "2024-03-12",
+                "sha256": "402c94b9c049e3477762d8a1fdc2e8c858d85d5b141c9abc7153d6693090f368"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1010086/000143774924007487/siga20231231_10k.htm",
+                "form": "REGULATOR",
+                "filed": "2024-03-12",
+                "sha256": "c233c42fff5161f2d0534c4d2da1531d97d0c50c172f507cc746cff6b865c367"
+              }
+            ],
+            "origin": "llm+rule",
+            "case_state": "human_review_required",
+            "issues": [
+              "rule_model_conflict"
+            ],
+            "verdict_log": {
+              "amount_per_share": "corrected",
+              "record_date": "corrected",
+              "payment_date": "corrected",
+              "currency": "added"
+            }
+          },
+          "semantic_conflicts": [
+            "rule_model_conflict"
+          ],
+          "primary_document_id": "dba662159aa106099c2d599e73503ea041ce688afae79275994f1f73a83ce9df"
+        }
+      ],
+      "accepted_predictions": [
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "fields": {
+            "amount_per_share": "0.60",
+            "status": "announced",
+            "currency": "USD",
+            "issuer_identity": {
+              "ticker": "SIGA",
+              "cik": "0001010086",
+              "name": "SIGA TECHNOLOGIES INC"
+            }
+          },
+          "field_status": {
+            "amount_per_share": "PRESENT",
+            "status": "PRESENT",
+            "currency": "DERIVED",
+            "issuer_identity": "PRESENT",
+            "ex_date": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+          },
+          "field_evidence": {
+            "amount_per_share": {
+              "document_id": "dba662159aa106099c2d599e73503ea041ce688afae79275994f1f73a83ce9df",
+              "quote": "$0.60 per Share",
+              "span": [
+                290,
+                305
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1010086/000114036124012801/ef20023953_ex99-1.htm",
+              "source_published_at": "2024-03-12",
+              "text_sha256": "b1c106e55f3eae491a98379be8ef26fdb75124d044996df00b7e30ceb14db2db",
+              "status": "PRESENT"
+            },
+            "status": {
+              "document_id": "0826dd90a37c6224e6b3f3a2d111b850b5f798db2383973c2ffbd56197ac09b9",
+              "quote": "Stockpile\") since 2013. In connection with IV TPOXX®, SIGA announced on May 19, 2022 that the FDA approved this formulation for",
+              "span": [
+                24763,
+                24890
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1010086/000143774924007487/siga20231231_10k.htm",
+              "source_published_at": "2024-03-12",
+              "text_sha256": "38b3eec669085d12da790040ca22dbe173f1c7a216989259aad6f978611a7fe5",
+              "status": "PRESENT"
+            },
+            "currency": {
+              "document_id": "dba662159aa106099c2d599e73503ea041ce688afae79275994f1f73a83ce9df",
+              "quote": "$0.60",
+              "span": [
+                290,
+                295
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1010086/000114036124012801/ef20023953_ex99-1.htm",
+              "source_published_at": "2024-03-12",
+              "text_sha256": "b1c106e55f3eae491a98379be8ef26fdb75124d044996df00b7e30ceb14db2db",
+              "status": "DERIVED",
+              "derivation": {
+                "rule_id": "us_symbol_currency_v1",
+                "inputs": [
+                  "dba662159aa106099c2d599e73503ea041ce688afae79275994f1f73a83ce9df"
+                ]
+              }
+            },
+            "issuer_identity": {
+              "document_id": "dba662159aa106099c2d599e73503ea041ce688afae79275994f1f73a83ce9df",
+              "quote": "SIGA",
+              "span": [
+                58,
+                62
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1010086/000114036124012801/ef20023953_ex99-1.htm",
+              "source_published_at": "2024-03-12",
+              "text_sha256": "b1c106e55f3eae491a98379be8ef26fdb75124d044996df00b7e30ceb14db2db",
+              "status": "PRESENT"
+            }
+          },
+          "origin": "original_full_chain_with_v3_gate",
+          "component_key": "|||",
+          "reviewed_absences": {
+            "ex_date": {
+              "document_id": "dba662159aa106099c2d599e73503ea041ce688afae79275994f1f73a83ce9df",
+              "method": "full_document_no_ex_date_role_expression",
+              "scope": "this_announcement_only"
+            }
+          },
+          "legacy_case_state": "human_review_required",
+          "raw_prediction": {
+            "action_type": "SPECIAL_CASH_DIVIDEND",
+            "fields": {
+              "amount_per_share": "0.60",
+              "is_special": true,
+              "status": "announced",
+              "share_class": "COMMON",
+              "record_date": "2024-03-26",
+              "payment_date": "2024-04-11",
+              "currency": "USD",
+              "issuer_identity": {
+                "ticker": "SIGA",
+                "cik": "0001010086",
+                "name": "SIGA TECHNOLOGIES INC"
+              },
+              "ex_date": null
+            },
+            "field_status": {
+              "amount_per_share": "PRESENT",
+              "currency": "DERIVED",
+              "ex_date": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "issuer_identity": "PRESENT",
+              "is_special": "PRESENT",
+              "status": "PRESENT",
+              "share_class": "PRESENT",
+              "record_date": "PRESENT",
+              "payment_date": "PRESENT"
+            },
+            "field_basis": {
+              "currency": "symbol_derived"
+            },
+            "currency_basis": "symbol_derived",
+            "ex_date_basis": null,
+            "direct_evidence": false,
+            "evidence_authority": "includes_derived",
+            "confidence": {
+              "level": "MEDIUM",
+              "direct_evidence": false,
+              "evidence_authority": "includes_derived",
+              "derived_fields": [
+                "currency"
+              ]
+            },
+            "quotes": {
+              "amount_per_share": "$0.60 per Share",
+              "record_date": "March 26, 2024",
+              "payment_date": "April 11, 2024",
+              "currency": "$0.60",
+              "status": " Stockpile\") since 2013. In connection with IV TPOXX®, SIGA announced on May 19, 2022 that the FDA approved this formulation for "
+            },
+            "sources": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1010086/000114036124012801/ef20023953_ex99-1.htm",
+                "form": "REGULATOR",
+                "filed": "2024-03-12",
+                "sha256": "402c94b9c049e3477762d8a1fdc2e8c858d85d5b141c9abc7153d6693090f368"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1010086/000143774924007487/siga20231231_10k.htm",
+                "form": "REGULATOR",
+                "filed": "2024-03-12",
+                "sha256": "c233c42fff5161f2d0534c4d2da1531d97d0c50c172f507cc746cff6b865c367"
+              }
+            ],
+            "origin": "llm+rule",
+            "case_state": "human_review_required",
+            "issues": [
+              "rule_model_conflict"
+            ],
+            "verdict_log": {
+              "amount_per_share": "corrected",
+              "record_date": "corrected",
+              "payment_date": "corrected",
+              "currency": "added"
+            }
+          },
+          "semantic_conflicts": [
+            "rule_model_conflict"
+          ],
+          "primary_document_id": "dba662159aa106099c2d599e73503ea041ce688afae79275994f1f73a83ce9df",
+          "rejected_fields": []
+        }
+      ],
+      "rejected_documents": [],
+      "source_checks": [
+        {
+          "source_id": "sec",
+          "success": true,
+          "window_complete": true,
+          "pagination_complete": true,
+          "parse_complete": true,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": false,
+          "details": {
+            "scope": "EDGAR blind multi-CA filings and exhibits",
+            "complete": false,
+            "identity_source": "registered_cohort",
+            "cik": "1010086",
+            "identity_sha256": "71485a572b44a746046409fc1248af9f6340f60fe54b8f2b770b50e68e90945d",
+            "status": "examined",
+            "matching_filings": 2,
+            "filings_attempted": 2,
+            "recent_list_oldest": "2003-07-25",
+            "older_index_not_examined": true,
+            "start_precedes_recent": false,
+            "budget_limited": false,
+            "max_documents_per_filing": 12,
+            "filings": [
+              {
+                "filed": "2024-03-12",
+                "form": "8-K",
+                "items": "2.02,9.01",
+                "accession": "0001140361-24-012801",
+                "primary_document": "ef20023953_8k.htm",
+                "selected": true
+              },
+              {
+                "filed": "2024-03-12",
+                "form": "10-K",
+                "items": "",
+                "accession": "0001437749-24-007487",
+                "primary_document": "siga20231231_10k.htm",
+                "selected": true
+              }
+            ],
+            "window_start": "2024-03-12",
+            "window_end": "2024-03-12",
+            "window_complete": true,
+            "pagination_complete": true,
+            "coverage_note": "Certified from actual submission/archive/index reads and document caps",
+            "parse_complete": true,
+            "expected_documents": 11,
+            "coverage_scope": "Configured EDGAR CA form set; all qualified documents in selected filings"
+          }
+        },
+        {
+          "source_id": "issuer_official",
+          "success": false,
+          "window_complete": false,
+          "pagination_complete": false,
+          "parse_complete": false,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": true,
+          "details": {
+            "status": "not_examined",
+            "dated_articles": [],
+            "archive_pages": []
+          }
+        }
+      ],
+      "run_mode": "live_original_full_chain",
+      "search_stop_reason": "PENDING_REVIEW",
+      "search_missing_fields": [
+        "ex_date"
+      ],
+      "requests_used": 15,
+      "request_budget": 80,
+      "core_field_rejections": [
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "field": "is_special",
+          "value": true,
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "field": "share_class",
+          "value": "COMMON",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "field": "record_date",
+          "value": "2024-03-26",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "field": "payment_date",
+          "value": "2024-04-11",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        }
+      ],
+      "core_rejected_documents": [],
+      "planning_contract": "original-profile-contract",
+      "source_retry_attempts": 0,
+      "source_retry_robots_reset": [],
+      "daily_exchange_followup": {
+        "enabled": true,
+        "open_special_cash_events": 0,
+        "cutoff": "2024-03-12"
+      },
+      "window_start": "2024-03-12",
+      "model_health": {
+        "status": "HEALTHY",
+        "succeeded": 3,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    },
+    {
+      "sweep_id": "89dfe799-e74d-4be8-a533-b10ac1b79e12:SIGA:2024-03-13",
+      "ticker": "SIGA",
+      "cutoff": "2024-03-13",
+      "policy_version": "daily-shadow-v2",
+      "events_as_of": [
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "fields": {
+            "amount_per_share": "0.60",
+            "status": "announced",
+            "currency": "USD",
+            "issuer_identity": {
+              "ticker": "SIGA",
+              "cik": "0001010086",
+              "name": "SIGA TECHNOLOGIES INC"
+            }
+          },
+          "field_status": {
+            "amount_per_share": "PRESENT",
+            "status": "PRESENT",
+            "currency": "DERIVED",
+            "issuer_identity": "PRESENT",
+            "ex_date": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+          },
+          "field_evidence": {
+            "amount_per_share": {
+              "document_id": "dba662159aa106099c2d599e73503ea041ce688afae79275994f1f73a83ce9df",
+              "quote": "$0.60 per Share",
+              "span": [
+                290,
+                305
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1010086/000114036124012801/ef20023953_ex99-1.htm",
+              "source_published_at": "2024-03-12",
+              "text_sha256": "b1c106e55f3eae491a98379be8ef26fdb75124d044996df00b7e30ceb14db2db",
+              "status": "PRESENT"
+            },
+            "status": {
+              "document_id": "0826dd90a37c6224e6b3f3a2d111b850b5f798db2383973c2ffbd56197ac09b9",
+              "quote": "Stockpile\") since 2013. In connection with IV TPOXX®, SIGA announced on May 19, 2022 that the FDA approved this formulation for",
+              "span": [
+                24763,
+                24890
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1010086/000143774924007487/siga20231231_10k.htm",
+              "source_published_at": "2024-03-12",
+              "text_sha256": "38b3eec669085d12da790040ca22dbe173f1c7a216989259aad6f978611a7fe5",
+              "status": "PRESENT"
+            },
+            "currency": {
+              "document_id": "dba662159aa106099c2d599e73503ea041ce688afae79275994f1f73a83ce9df",
+              "quote": "$0.60",
+              "span": [
+                290,
+                295
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1010086/000114036124012801/ef20023953_ex99-1.htm",
+              "source_published_at": "2024-03-12",
+              "text_sha256": "b1c106e55f3eae491a98379be8ef26fdb75124d044996df00b7e30ceb14db2db",
+              "status": "DERIVED",
+              "derivation": {
+                "rule_id": "us_symbol_currency_v1",
+                "inputs": [
+                  "dba662159aa106099c2d599e73503ea041ce688afae79275994f1f73a83ce9df"
+                ]
+              }
+            },
+            "issuer_identity": {
+              "document_id": "dba662159aa106099c2d599e73503ea041ce688afae79275994f1f73a83ce9df",
+              "quote": "SIGA",
+              "span": [
+                58,
+                62
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1010086/000114036124012801/ef20023953_ex99-1.htm",
+              "source_published_at": "2024-03-12",
+              "text_sha256": "b1c106e55f3eae491a98379be8ef26fdb75124d044996df00b7e30ceb14db2db",
+              "status": "PRESENT"
+            }
+          },
+          "review_status": "PENDING_REVIEW",
+          "semantic_conflicts": [
+            "rule_model_conflict"
+          ],
+          "ticker": "SIGA",
+          "followup_status": "OPEN_REVIEW",
+          "missing_required": [
+            "ex_date"
+          ],
+          "known_at": "2024-03-12",
+          "last_announcement_id": "e343c8524f929ff27eb005d90a51b987c5443e5a8a5669ebfaaaac0bb00cd6fd",
+          "downstream_ready": false,
+          "event_id": "5ef939a7-1c2e-49a6-b967-433c73d8dfd8",
+          "version": 1
+        }
+      ],
+      "coverage_state": "PARTIAL",
+      "disclosure_result": "PENDING_REVIEW",
+      "missing_sources": [
+        "issuer_official"
+      ],
+      "pending_candidates": 1,
+      "message": "Pending review; coverage incomplete.",
+      "documents_checked": 1,
+      "new_announcements": 0,
+      "event_updates": 0,
+      "raw_predictions": [
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "fields": {
+            "amount_per_share": "0.60",
+            "record_date": "2024-03-26",
+            "currency": "USD",
+            "status": "announced",
+            "issuer_identity": {
+              "ticker": "SIGA",
+              "cik": "0001010086",
+              "name": "SIGA TECHNOLOGIES INC"
+            }
+          },
+          "field_status": {
+            "amount_per_share": "PRESENT",
+            "currency": "DERIVED",
+            "ex_date": "UNRESOLVED",
+            "issuer_identity": "PRESENT",
+            "record_date": "PRESENT",
+            "status": "PRESENT"
+          },
+          "field_evidence": {
+            "amount_per_share": {
+              "document_id": "66312696b27c4fd7981f31ab1d5766f0b9036ab5f879c6f8501be6d5765689e2",
+              "quote": "$0.60 per SIGA Common Share",
+              "span": [
+                190,
+                217
+              ],
+              "source_url": "https://www.miaxglobal.com/sites/default/files/alert-files/SIGA_Dividend__54300.pdf",
+              "source_published_at": "2024-03-13",
+              "text_sha256": "daf3cd4c2a88f2a8a60d6d16956c84130cb91e6d7d01ee5e3e2377aeae750313",
+              "status": "PRESENT"
+            },
+            "record_date": {
+              "document_id": "66312696b27c4fd7981f31ab1d5766f0b9036ab5f879c6f8501be6d5765689e2",
+              "quote": "Special Cash Dividend of $0.60 per SIGA Common Share. The record date is March 26, 2024; the payable date is April 11, 2024. The ex-distribution date for this distribution will be March 2",
+              "span": [
+                165,
+                352
+              ],
+              "source_url": "https://www.miaxglobal.com/sites/default/files/alert-files/SIGA_Dividend__54300.pdf",
+              "source_published_at": "2024-03-13",
+              "text_sha256": "daf3cd4c2a88f2a8a60d6d16956c84130cb91e6d7d01ee5e3e2377aeae750313",
+              "status": "PRESENT"
+            },
+            "currency": {
+              "document_id": "66312696b27c4fd7981f31ab1d5766f0b9036ab5f879c6f8501be6d5765689e2",
+              "quote": "$0.60",
+              "span": [
+                190,
+                195
+              ],
+              "source_url": "https://www.miaxglobal.com/sites/default/files/alert-files/SIGA_Dividend__54300.pdf",
+              "source_published_at": "2024-03-13",
+              "text_sha256": "daf3cd4c2a88f2a8a60d6d16956c84130cb91e6d7d01ee5e3e2377aeae750313",
+              "status": "DERIVED",
+              "derivation": {
+                "rule_id": "us_symbol_currency_v1",
+                "inputs": [
+                  "66312696b27c4fd7981f31ab1d5766f0b9036ab5f879c6f8501be6d5765689e2"
+                ]
+              }
+            },
+            "status": {
+              "document_id": "66312696b27c4fd7981f31ab1d5766f0b9036ab5f879c6f8501be6d5765689e2",
+              "quote": "l: SIGA Date: 03/25/2024 SIGA Technologies, Inc. (SIGA) has announced a Special Cash Dividend of $0.60 per SIGA Common Share. The",
+              "span": [
+                93,
+                222
+              ],
+              "source_url": "https://www.miaxglobal.com/sites/default/files/alert-files/SIGA_Dividend__54300.pdf",
+              "source_published_at": "2024-03-13",
+              "text_sha256": "daf3cd4c2a88f2a8a60d6d16956c84130cb91e6d7d01ee5e3e2377aeae750313",
+              "status": "PRESENT"
+            },
+            "issuer_identity": {
+              "document_id": "66312696b27c4fd7981f31ab1d5766f0b9036ab5f879c6f8501be6d5765689e2",
+              "quote": "SIGA",
+              "span": [
+                37,
+                41
+              ],
+              "source_url": "https://www.miaxglobal.com/sites/default/files/alert-files/SIGA_Dividend__54300.pdf",
+              "source_published_at": "2024-03-13",
+              "text_sha256": "daf3cd4c2a88f2a8a60d6d16956c84130cb91e6d7d01ee5e3e2377aeae750313",
+              "status": "PRESENT"
+            }
+          },
+          "origin": "original_full_chain_with_v3_gate",
+          "component_key": "2024-03-26|||",
+          "reviewed_absences": {},
+          "legacy_case_state": "human_review_required",
+          "raw_prediction": {
+            "action_type": "SPECIAL_CASH_DIVIDEND",
+            "fields": {
+              "amount_per_share": "0.60",
+              "record_date": "2024-03-26",
+              "payment_date": "2024-04-11",
+              "currency": "USD",
+              "ex_date": "2024-03-25",
+              "is_special": true,
+              "status": "announced",
+              "share_class": "COMMON",
+              "issuer_identity": {
+                "ticker": "SIGA",
+                "cik": "0001010086",
+                "name": "SIGA TECHNOLOGIES INC"
+              }
+            },
+            "field_status": {
+              "amount_per_share": "PRESENT",
+              "currency": "DERIVED",
+              "ex_date": "PRESENT",
+              "issuer_identity": "PRESENT",
+              "record_date": "PRESENT",
+              "payment_date": "PRESENT",
+              "is_special": "PRESENT",
+              "status": "PRESENT",
+              "share_class": "PRESENT"
+            },
+            "field_basis": {
+              "currency": "symbol_derived",
+              "ex_date": "explicit",
+              "record_date": "explicit"
+            },
+            "currency_basis": "symbol_derived",
+            "ex_date_basis": "explicit",
+            "direct_evidence": false,
+            "evidence_authority": "includes_derived",
+            "confidence": {
+              "level": "MEDIUM",
+              "direct_evidence": false,
+              "evidence_authority": "includes_derived",
+              "derived_fields": [
+                "currency"
+              ]
+            },
+            "quotes": {
+              "amount_per_share": "$0.60 per SIGA Common Share",
+              "record_date": "Special Cash Dividend of $0.60 per SIGA Common Share. The record date is March 26, 2024; the payable date is April 11, 2024. The ex-distribution date for this distribution will be March 2",
+              "payment_date": "April 11, 2024",
+              "currency": "$0.60",
+              "ex_date": "March 25, 2024",
+              "status": "l: SIGA Date: 03/25/2024 SIGA Technologies, Inc. (SIGA) has announced a Special Cash Dividend of $0.60 per SIGA Common Share. The"
+            },
+            "sources": [
+              {
+                "url": "https://www.miaxglobal.com/sites/default/files/alert-files/SIGA_Dividend__54300.pdf",
+                "form": "EXCHANGE",
+                "filed": "2024-03-13",
+                "sha256": "ea317acc06b216074244ffb32ae4685eea6937bf21544a0b10cc7b1d5a6c58a3"
+              }
+            ],
+            "origin": "llm+rule",
+            "case_state": "human_review_required",
+            "issues": [
+              "rule_model_conflict"
+            ],
+            "verdict_log": {
+              "amount_per_share": "confirmed",
+              "record_date": "confirmed",
+              "payment_date": "added",
+              "currency": "confirmed",
+              "ex_date": "corrected"
+            },
+            "exchange_notice": {
+              "memo_number": "54300",
+              "memo_date": "2024-03-13",
+              "alert_url": "https://www.miaxglobal.com/alert/2024/03/22/miax-exchange-group-options-markets-corporate-action-alert-siga-1",
+              "alert_date": "2024-03-22",
+              "option_symbol": "SIGA"
+            },
+            "daily_anchor_extraction": [
+              "record_date"
+            ]
+          },
+          "semantic_conflicts": [
+            "rule_model_conflict"
+          ],
+          "primary_document_id": "66312696b27c4fd7981f31ab1d5766f0b9036ab5f879c6f8501be6d5765689e2"
+        }
+      ],
+      "accepted_predictions": [
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "fields": {
+            "amount_per_share": "0.60",
+            "record_date": "2024-03-26",
+            "currency": "USD",
+            "status": "announced",
+            "issuer_identity": {
+              "ticker": "SIGA",
+              "cik": "0001010086",
+              "name": "SIGA TECHNOLOGIES INC"
+            }
+          },
+          "field_status": {
+            "amount_per_share": "PRESENT",
+            "record_date": "PRESENT",
+            "currency": "DERIVED",
+            "status": "PRESENT",
+            "issuer_identity": "PRESENT",
+            "ex_date": "UNRESOLVED"
+          },
+          "field_evidence": {
+            "amount_per_share": {
+              "document_id": "66312696b27c4fd7981f31ab1d5766f0b9036ab5f879c6f8501be6d5765689e2",
+              "quote": "$0.60 per SIGA Common Share",
+              "span": [
+                190,
+                217
+              ],
+              "source_url": "https://www.miaxglobal.com/sites/default/files/alert-files/SIGA_Dividend__54300.pdf",
+              "source_published_at": "2024-03-13",
+              "text_sha256": "daf3cd4c2a88f2a8a60d6d16956c84130cb91e6d7d01ee5e3e2377aeae750313",
+              "status": "PRESENT"
+            },
+            "record_date": {
+              "document_id": "66312696b27c4fd7981f31ab1d5766f0b9036ab5f879c6f8501be6d5765689e2",
+              "quote": "Special Cash Dividend of $0.60 per SIGA Common Share. The record date is March 26, 2024; the payable date is April 11, 2024. The ex-distribution date for this distribution will be March 2",
+              "span": [
+                165,
+                352
+              ],
+              "source_url": "https://www.miaxglobal.com/sites/default/files/alert-files/SIGA_Dividend__54300.pdf",
+              "source_published_at": "2024-03-13",
+              "text_sha256": "daf3cd4c2a88f2a8a60d6d16956c84130cb91e6d7d01ee5e3e2377aeae750313",
+              "status": "PRESENT"
+            },
+            "currency": {
+              "document_id": "66312696b27c4fd7981f31ab1d5766f0b9036ab5f879c6f8501be6d5765689e2",
+              "quote": "$0.60",
+              "span": [
+                190,
+                195
+              ],
+              "source_url": "https://www.miaxglobal.com/sites/default/files/alert-files/SIGA_Dividend__54300.pdf",
+              "source_published_at": "2024-03-13",
+              "text_sha256": "daf3cd4c2a88f2a8a60d6d16956c84130cb91e6d7d01ee5e3e2377aeae750313",
+              "status": "DERIVED",
+              "derivation": {
+                "rule_id": "us_symbol_currency_v1",
+                "inputs": [
+                  "66312696b27c4fd7981f31ab1d5766f0b9036ab5f879c6f8501be6d5765689e2"
+                ]
+              }
+            },
+            "status": {
+              "document_id": "66312696b27c4fd7981f31ab1d5766f0b9036ab5f879c6f8501be6d5765689e2",
+              "quote": "l: SIGA Date: 03/25/2024 SIGA Technologies, Inc. (SIGA) has announced a Special Cash Dividend of $0.60 per SIGA Common Share. The",
+              "span": [
+                93,
+                222
+              ],
+              "source_url": "https://www.miaxglobal.com/sites/default/files/alert-files/SIGA_Dividend__54300.pdf",
+              "source_published_at": "2024-03-13",
+              "text_sha256": "daf3cd4c2a88f2a8a60d6d16956c84130cb91e6d7d01ee5e3e2377aeae750313",
+              "status": "PRESENT"
+            },
+            "issuer_identity": {
+              "document_id": "66312696b27c4fd7981f31ab1d5766f0b9036ab5f879c6f8501be6d5765689e2",
+              "quote": "SIGA",
+              "span": [
+                37,
+                41
+              ],
+              "source_url": "https://www.miaxglobal.com/sites/default/files/alert-files/SIGA_Dividend__54300.pdf",
+              "source_published_at": "2024-03-13",
+              "text_sha256": "daf3cd4c2a88f2a8a60d6d16956c84130cb91e6d7d01ee5e3e2377aeae750313",
+              "status": "PRESENT"
+            }
+          },
+          "origin": "original_full_chain_with_v3_gate",
+          "component_key": "2024-03-26|||",
+          "reviewed_absences": {},
+          "legacy_case_state": "human_review_required",
+          "raw_prediction": {
+            "action_type": "SPECIAL_CASH_DIVIDEND",
+            "fields": {
+              "amount_per_share": "0.60",
+              "record_date": "2024-03-26",
+              "payment_date": "2024-04-11",
+              "currency": "USD",
+              "ex_date": "2024-03-25",
+              "is_special": true,
+              "status": "announced",
+              "share_class": "COMMON",
+              "issuer_identity": {
+                "ticker": "SIGA",
+                "cik": "0001010086",
+                "name": "SIGA TECHNOLOGIES INC"
+              }
+            },
+            "field_status": {
+              "amount_per_share": "PRESENT",
+              "currency": "DERIVED",
+              "ex_date": "PRESENT",
+              "issuer_identity": "PRESENT",
+              "record_date": "PRESENT",
+              "payment_date": "PRESENT",
+              "is_special": "PRESENT",
+              "status": "PRESENT",
+              "share_class": "PRESENT"
+            },
+            "field_basis": {
+              "currency": "symbol_derived",
+              "ex_date": "explicit",
+              "record_date": "explicit"
+            },
+            "currency_basis": "symbol_derived",
+            "ex_date_basis": "explicit",
+            "direct_evidence": false,
+            "evidence_authority": "includes_derived",
+            "confidence": {
+              "level": "MEDIUM",
+              "direct_evidence": false,
+              "evidence_authority": "includes_derived",
+              "derived_fields": [
+                "currency"
+              ]
+            },
+            "quotes": {
+              "amount_per_share": "$0.60 per SIGA Common Share",
+              "record_date": "Special Cash Dividend of $0.60 per SIGA Common Share. The record date is March 26, 2024; the payable date is April 11, 2024. The ex-distribution date for this distribution will be March 2",
+              "payment_date": "April 11, 2024",
+              "currency": "$0.60",
+              "ex_date": "March 25, 2024",
+              "status": "l: SIGA Date: 03/25/2024 SIGA Technologies, Inc. (SIGA) has announced a Special Cash Dividend of $0.60 per SIGA Common Share. The"
+            },
+            "sources": [
+              {
+                "url": "https://www.miaxglobal.com/sites/default/files/alert-files/SIGA_Dividend__54300.pdf",
+                "form": "EXCHANGE",
+                "filed": "2024-03-13",
+                "sha256": "ea317acc06b216074244ffb32ae4685eea6937bf21544a0b10cc7b1d5a6c58a3"
+              }
+            ],
+            "origin": "llm+rule",
+            "case_state": "human_review_required",
+            "issues": [
+              "rule_model_conflict"
+            ],
+            "verdict_log": {
+              "amount_per_share": "confirmed",
+              "record_date": "confirmed",
+              "payment_date": "added",
+              "currency": "confirmed",
+              "ex_date": "corrected"
+            },
+            "exchange_notice": {
+              "memo_number": "54300",
+              "memo_date": "2024-03-13",
+              "alert_url": "https://www.miaxglobal.com/alert/2024/03/22/miax-exchange-group-options-markets-corporate-action-alert-siga-1",
+              "alert_date": "2024-03-22",
+              "option_symbol": "SIGA"
+            },
+            "daily_anchor_extraction": [
+              "record_date"
+            ]
+          },
+          "semantic_conflicts": [
+            "rule_model_conflict"
+          ],
+          "primary_document_id": "66312696b27c4fd7981f31ab1d5766f0b9036ab5f879c6f8501be6d5765689e2",
+          "rejected_fields": []
+        }
+      ],
+      "rejected_documents": [],
+      "source_checks": [
+        {
+          "source_id": "sec",
+          "success": true,
+          "window_complete": true,
+          "pagination_complete": true,
+          "parse_complete": true,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": false,
+          "details": {
+            "scope": "EDGAR blind multi-CA filings and exhibits",
+            "complete": false,
+            "identity_source": "registered_cohort",
+            "cik": "1010086",
+            "identity_sha256": "71485a572b44a746046409fc1248af9f6340f60fe54b8f2b770b50e68e90945d",
+            "status": "examined",
+            "matching_filings": 2,
+            "filings_attempted": 2,
+            "recent_list_oldest": "2003-07-25",
+            "older_index_not_examined": true,
+            "start_precedes_recent": false,
+            "budget_limited": false,
+            "max_documents_per_filing": 12,
+            "filings": [
+              {
+                "filed": "2024-03-12",
+                "form": "8-K",
+                "items": "2.02,9.01",
+                "accession": "0001140361-24-012801",
+                "primary_document": "ef20023953_8k.htm",
+                "selected": true
+              },
+              {
+                "filed": "2024-03-12",
+                "form": "10-K",
+                "items": "",
+                "accession": "0001437749-24-007487",
+                "primary_document": "siga20231231_10k.htm",
+                "selected": true
+              }
+            ],
+            "window_start": "2024-03-12",
+            "window_end": "2024-03-13",
+            "window_complete": true,
+            "pagination_complete": true,
+            "coverage_note": "Certified from actual submission/archive/index reads and document caps",
+            "parse_complete": true,
+            "expected_documents": 11,
+            "coverage_scope": "Configured EDGAR CA form set; all qualified documents in selected filings"
+          }
+        },
+        {
+          "source_id": "issuer_official",
+          "success": false,
+          "window_complete": false,
+          "pagination_complete": false,
+          "parse_complete": false,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": true,
+          "details": {
+            "status": "not_examined",
+            "dated_articles": [],
+            "archive_pages": []
+          }
+        }
+      ],
+      "run_mode": "live_original_full_chain",
+      "search_stop_reason": "PENDING_REVIEW",
+      "search_missing_fields": [
+        "ex_date"
+      ],
+      "requests_used": 15,
+      "request_budget": 80,
+      "core_field_rejections": [
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "field": "payment_date",
+          "value": "2024-04-11",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "field": "ex_date",
+          "value": "2024-03-25",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "field": "is_special",
+          "value": true,
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "field": "share_class",
+          "value": "COMMON",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        }
+      ],
+      "core_rejected_documents": [],
+      "planning_contract": "original-profile-contract",
+      "source_retry_attempts": 0,
+      "source_retry_robots_reset": [],
+      "daily_exchange_followup": {
+        "enabled": true,
+        "open_special_cash_events": 1,
+        "cutoff": "2024-03-13",
+        "search_attempts": [
+          {
+            "query": "SIGA",
+            "candidates": 1,
+            "alert_dates": [
+              "2024-03-22"
+            ]
+          }
+        ],
+        "notice": {
+          "memo_number": "54300",
+          "memo_date": "2024-03-13",
+          "url": "https://www.miaxglobal.com/sites/default/files/alert-files/SIGA_Dividend__54300.pdf"
+        }
+      },
+      "window_start": "2024-03-12",
+      "model_health": {
+        "status": "HEALTHY",
+        "succeeded": 1,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    }
+  ],
+  "events": [
+    {
+      "action_type": "SPECIAL_CASH_DIVIDEND",
+      "fields": {
+        "amount_per_share": "0.60",
+        "status": "announced",
+        "currency": "USD",
+        "issuer_identity": {
+          "ticker": "SIGA",
+          "cik": "0001010086",
+          "name": "SIGA TECHNOLOGIES INC"
+        }
+      },
+      "field_status": {
+        "amount_per_share": "PRESENT",
+        "status": "PRESENT",
+        "currency": "DERIVED",
+        "issuer_identity": "PRESENT",
+        "ex_date": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+      },
+      "field_evidence": {
+        "amount_per_share": {
+          "document_id": "dba662159aa106099c2d599e73503ea041ce688afae79275994f1f73a83ce9df",
+          "quote": "$0.60 per Share",
+          "span": [
+            290,
+            305
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1010086/000114036124012801/ef20023953_ex99-1.htm",
+          "source_published_at": "2024-03-12",
+          "text_sha256": "b1c106e55f3eae491a98379be8ef26fdb75124d044996df00b7e30ceb14db2db",
+          "status": "PRESENT"
+        },
+        "status": {
+          "document_id": "0826dd90a37c6224e6b3f3a2d111b850b5f798db2383973c2ffbd56197ac09b9",
+          "quote": "Stockpile\") since 2013. In connection with IV TPOXX®, SIGA announced on May 19, 2022 that the FDA approved this formulation for",
+          "span": [
+            24763,
+            24890
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1010086/000143774924007487/siga20231231_10k.htm",
+          "source_published_at": "2024-03-12",
+          "text_sha256": "38b3eec669085d12da790040ca22dbe173f1c7a216989259aad6f978611a7fe5",
+          "status": "PRESENT"
+        },
+        "currency": {
+          "document_id": "dba662159aa106099c2d599e73503ea041ce688afae79275994f1f73a83ce9df",
+          "quote": "$0.60",
+          "span": [
+            290,
+            295
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1010086/000114036124012801/ef20023953_ex99-1.htm",
+          "source_published_at": "2024-03-12",
+          "text_sha256": "b1c106e55f3eae491a98379be8ef26fdb75124d044996df00b7e30ceb14db2db",
+          "status": "DERIVED",
+          "derivation": {
+            "rule_id": "us_symbol_currency_v1",
+            "inputs": [
+              "dba662159aa106099c2d599e73503ea041ce688afae79275994f1f73a83ce9df"
+            ]
+          }
+        },
+        "issuer_identity": {
+          "document_id": "dba662159aa106099c2d599e73503ea041ce688afae79275994f1f73a83ce9df",
+          "quote": "SIGA",
+          "span": [
+            58,
+            62
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1010086/000114036124012801/ef20023953_ex99-1.htm",
+          "source_published_at": "2024-03-12",
+          "text_sha256": "b1c106e55f3eae491a98379be8ef26fdb75124d044996df00b7e30ceb14db2db",
+          "status": "PRESENT"
+        }
+      },
+      "review_status": "PENDING_REVIEW",
+      "semantic_conflicts": [
+        "rule_model_conflict"
+      ],
+      "ticker": "SIGA",
+      "followup_status": "OPEN_REVIEW",
+      "missing_required": [
+        "ex_date"
+      ],
+      "known_at": "2024-03-12",
+      "last_announcement_id": "e343c8524f929ff27eb005d90a51b987c5443e5a8a5669ebfaaaac0bb00cd6fd",
+      "downstream_ready": false,
+      "event_id": "5ef939a7-1c2e-49a6-b967-433c73d8dfd8",
+      "version": 1
+    }
+  ],
+  "model_enabled": true,
+  "usage": {
+    "calls": 4,
+    "cached_calls": 0,
+    "input_tokens": 3810,
+    "output_tokens": 454
+  },
+  "usage_per_check": [
+    {
+      "cutoff": "2024-03-12",
+      "calls": 3,
+      "cached_calls": 0,
+      "input_tokens": 3232,
+      "output_tokens": 268,
+      "by_operation": {
+        "route_ca_families": {
+          "calls": 1,
+          "cached": 0,
+          "skipped": 0,
+          "input_tokens": 1582,
+          "output_tokens": 50
+        },
+        "inspect_special_dividend_context": {
+          "calls": 2,
+          "cached": 0,
+          "skipped": 0,
+          "input_tokens": 1650,
+          "output_tokens": 218
+        }
+      },
+      "health": {
+        "status": "HEALTHY",
+        "succeeded": 3,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    },
+    {
+      "cutoff": "2024-03-13",
+      "calls": 1,
+      "cached_calls": 0,
+      "input_tokens": 578,
+      "output_tokens": 186,
+      "by_operation": {
+        "inspect_special_dividend_context": {
+          "calls": 1,
+          "cached": 0,
+          "skipped": 0,
+          "input_tokens": 578,
+          "output_tokens": 186
+        }
+      },
+      "health": {
+        "status": "HEALTHY",
+        "succeeded": 1,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    }
+  ]
+}

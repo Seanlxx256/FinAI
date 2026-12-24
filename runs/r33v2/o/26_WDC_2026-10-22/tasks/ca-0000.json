@@ -1,0 +1,371 @@
+{
+  "cases": [
+    {
+      "action_type": "REGULAR_CASH_DIVIDEND",
+      "case_id": "56a05605cce21e83113b1874100f485236f35cf6319d1363f4d2c95ec0dc0c52",
+      "documents": [
+        {
+          "action_type": "REGULAR_CASH_DIVIDEND",
+          "context_assessment": {
+            "action_type": "REGULAR_CASH_DIVIDEND",
+            "cached": false,
+            "called": true,
+            "document_sha256": "da3967c9cfe01a868ee7c3acd63b2b3817a697fefa56f9c81400d9c61c2a0e3e",
+            "field_rejections": {},
+            "input_tokens": 824,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "currency",
+              "distribution_amount",
+              "ex_date"
+            ],
+            "output_tokens": 145,
+            "prompt_sha256": "2f3eb8fc488e2b40db815b61efea7c0a0bb9fc3a6071bae07e496cdf944c89ac",
+            "proposed_terms": {
+              "amount_per_share": {
+                "alignment": "model_field_quote",
+                "quote": "$0.175 per share",
+                "span": [
+                  3727,
+                  3743
+                ],
+                "value": "0.175"
+              },
+              "pay_date": {
+                "alignment": "model_field_quote",
+                "quote": "December 17, 2026",
+                "span": [
+                  3797,
+                  3814
+                ],
+                "value": "2026-12-17"
+              },
+              "record_date": {
+                "alignment": "model_field_quote",
+                "quote": "December 4, 2026",
+                "span": [
+                  3872,
+                  3888
+                ],
+                "value": "2026-12-04"
+              }
+            },
+            "quote": "WD’s Board of Directors declared a cash dividend of $0.175 per share of the company’s common stock, which will be paid on December 17, 2026 to stockholders of record as of the close of business on December 4, 2026.",
+            "rejected_terms": [],
+            "span": [
+              3675,
+              3889
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "d0fa22f831c146fab7ace0577173cd86"
+          },
+          "document_review": {
+            "receipt_id": "d0fa22f831c146fab7ace0577173cd86",
+            "route": "REGULAR_CASH_DIVIDEND",
+            "status": "completed"
+          },
+          "issues": [],
+          "missing_terms": [],
+          "model_events": [
+            {
+              "component": "dividend",
+              "fields": {
+                "amount_per_share": {
+                  "value": "0.175"
+                },
+                "pay_date": {
+                  "value": "2026-12-17"
+                },
+                "record_date": {
+                  "value": "2026-12-04"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "publication_date": "2026-10-22",
+          "rule_events": [
+            {
+              "component": "dividend",
+              "fields": {
+                "amount_per_share": {
+                  "value": "0.175"
+                },
+                "currency": {
+                  "value": "USD"
+                },
+                "currency_basis": {
+                  "value": "symbol_derived"
+                },
+                "distribution_amount": {
+                  "value": "0.175"
+                },
+                "frequency": {
+                  "value": "regular"
+                },
+                "pay_date": {
+                  "value": "2026-12-17"
+                },
+                "payment_date": {
+                  "value": "2026-12-17"
+                },
+                "record_date": {
+                  "value": "2026-12-04"
+                },
+                "share_class": {
+                  "value": "COMMON"
+                },
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "da3967c9cfe01a868ee7c3acd63b2b3817a697fefa56f9c81400d9c61c2a0e3e",
+          "url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/a4ex991-pressreleaseq127.htm"
+        },
+        {
+          "action_type": "REGULAR_CASH_DIVIDEND",
+          "context_assessment": {
+            "action_type": "REGULAR_CASH_DIVIDEND",
+            "cached": false,
+            "called": true,
+            "document_sha256": "2a9f41b80b40817f8b287b99f2b7b2b2df3c0c562ed816ca6e035f25c435dabd",
+            "field_rejections": {},
+            "input_tokens": 716,
+            "kind": "unclear",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "amount_per_share",
+              "currency",
+              "distribution_amount",
+              "ex_date",
+              "pay_date",
+              "record_date"
+            ],
+            "output_tokens": 108,
+            "prompt_sha256": "b6abe455143a811bee89ef2a4c3c92f0d87332c7f2cab0e53e236f79ee71caa4",
+            "proposed_terms": {},
+            "quote": "UNITED STATES SECURITIES AND EXCHANGE COMMISSION WASHINGTON, D.C. 20549 FORM 8-K CURRENT REPORT Pursuant to Section 13 or 15(d) of the Securities Exchange Act of 1934 Date of Report (Date of earliest event reported): October 22, 2026",
+            "rejected_terms": [],
+            "span": [
+              63,
+              296
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "b480801ef36f41ad81820ddf451eabb2"
+          },
+          "document_review": {
+            "receipt_id": "b480801ef36f41ad81820ddf451eabb2",
+            "route": "REGULAR_CASH_DIVIDEND",
+            "status": "completed"
+          },
+          "issues": [],
+          "missing_terms": [],
+          "model_events": [],
+          "publication_date": "2026-10-22",
+          "rule_events": [
+            {
+              "component": "dividend",
+              "fields": {
+                "frequency": {
+                  "value": "regular"
+                },
+                "share_class": {
+                  "value": "COMMON"
+                },
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "2a9f41b80b40817f8b287b99f2b7b2b2df3c0c562ed816ca6e035f25c435dabd",
+          "url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/wdc-20261022.htm"
+        }
+      ],
+      "issues": [],
+      "latest_known_candidate_publication": "2026-10-22",
+      "official_verdict": null,
+      "research_audit_head": null,
+      "research_followup": null,
+      "scope_complete": false,
+      "search_continuation": null,
+      "search_stop": "baseline",
+      "state": "awaiting_event_signoff",
+      "ticker": "WDC",
+      "window": [
+        "2026-10-22",
+        "2026-10-22"
+      ]
+    }
+  ],
+  "cohort": "source_backed",
+  "company_name": "WESTERN DIGITAL CORP",
+  "completed_at": "2026-12-22T07:03:04Z",
+  "discovery": "SEC_FILINGS",
+  "documents": [
+    {
+      "filed": "2026-10-22",
+      "form": "8-K",
+      "sha256": "2a9f41b80b40817f8b287b99f2b7b2b2df3c0c562ed816ca6e035f25c435dabd",
+      "url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/wdc-20261022.htm"
+    },
+    {
+      "filed": "2026-10-22",
+      "form": "8-K",
+      "sha256": "da3967c9cfe01a868ee7c3acd63b2b3817a697fefa56f9c81400d9c61c2a0e3e",
+      "url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/a4ex991-pressreleaseq127.htm"
+    }
+  ],
+  "duration_s": 28.73,
+  "family_runs": [
+    {
+      "action_type": "REGULAR_CASH_DIVIDEND",
+      "case_state": "awaiting_event_signoff",
+      "fields_found": [
+        "amount_per_share",
+        "currency",
+        "distribution_amount",
+        "ex_date",
+        "frequency",
+        "issuer_identity",
+        "pay_date",
+        "payment_date",
+        "record_date",
+        "share_class",
+        "status"
+      ],
+      "final_candidates": 2,
+      "issues": [],
+      "research_actions": 0,
+      "research_error": "",
+      "research_status": "skipped_complete",
+      "research_stop": "baseline",
+      "seeded_candidates": 2
+    }
+  ],
+  "input": {
+    "announcement_date": "2026-10-22",
+    "task_id": "ca-0000",
+    "ticker": "WDC"
+  },
+  "predictions": [
+    {
+      "action_type": "REGULAR_CASH_DIVIDEND",
+      "case_state": "awaiting_event_signoff",
+      "confidence": {
+        "derived_fields": [
+          "currency",
+          "ex_date"
+        ],
+        "direct_evidence": false,
+        "evidence_authority": "includes_derived",
+        "level": "HIGH"
+      },
+      "currency_basis": "symbol_derived",
+      "direct_evidence": false,
+      "evidence_authority": "includes_derived",
+      "ex_date_basis": "t_plus_1_derived",
+      "field_basis": {
+        "currency": "symbol_derived",
+        "ex_date": "t_plus_1_derived"
+      },
+      "field_status": {
+        "amount_per_share": "PRESENT",
+        "currency": "DERIVED",
+        "distribution_amount": "PRESENT",
+        "ex_date": "DERIVED",
+        "frequency": "PRESENT",
+        "issuer_identity": "PRESENT",
+        "pay_date": "PRESENT",
+        "payment_date": "PRESENT",
+        "record_date": "PRESENT",
+        "share_class": "PRESENT",
+        "status": "PRESENT"
+      },
+      "fields": {
+        "amount_per_share": "0.175",
+        "currency": "USD",
+        "distribution_amount": "0.175",
+        "ex_date": "2026-12-04",
+        "frequency": "regular",
+        "issuer_identity": {
+          "cik": "0000106040",
+          "name": "WESTERN DIGITAL CORP",
+          "ticker": "WDC"
+        },
+        "pay_date": "2026-12-17",
+        "payment_date": "2026-12-17",
+        "record_date": "2026-12-04",
+        "share_class": "COMMON",
+        "status": "announced"
+      },
+      "issues": [],
+      "origin": "llm+rule",
+      "quotes": {
+        "amount_per_share": "$0.175 per share",
+        "distribution_amount": "ders, we are raising our quarterly cash dividend by 17% to $0.175 per share,” said Irving Tan, CEO of WD. “We are executing w",
+        "pay_date": "December 17, 2026",
+        "payment_date": " share of the company’s common stock, which will be paid on December 17, 2026 to stockholders of record as of the close of business on De",
+        "record_date": "December 4, 2026",
+        "status": "ober 22, 2026 , Western Digital Corporation (the “Company”) announced financial results for the first quarter of fiscal 2027, end"
+      },
+      "sources": [
+        {
+          "filed": "2026-10-22",
+          "form": "REGULATOR",
+          "sha256": "da3967c9cfe01a868ee7c3acd63b2b3817a697fefa56f9c81400d9c61c2a0e3e",
+          "url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/a4ex991-pressreleaseq127.htm"
+        },
+        {
+          "filed": "2026-10-22",
+          "form": "REGULATOR",
+          "sha256": "2a9f41b80b40817f8b287b99f2b7b2b2df3c0c562ed816ca6e035f25c435dabd",
+          "url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/wdc-20261022.htm"
+        }
+      ],
+      "verdict_log": {
+        "amount_per_share": "confirmed",
+        "pay_date": "confirmed",
+        "record_date": "confirmed"
+      }
+    }
+  ],
+  "routing": {
+    "families": [
+      "REGULAR_CASH_DIVIDEND"
+    ],
+    "reasons": [
+      "routed:REGULAR_CASH_DIVIDEND"
+    ],
+    "router_mode": "deterministic+llm",
+    "router_receipt": {
+      "cached": false,
+      "called": true,
+      "families": [
+        "REGULAR_CASH_DIVIDEND"
+      ],
+      "input_tokens": 879,
+      "model_id": "deepseek-v4.1-flash",
+      "output_tokens": 50,
+      "reason": "8-K earnings release announces a 17% increase in the quarterly cash dividend to $0.175 per share, a newly announced regular dividend action.",
+      "status": "ok",
+      "usage_event_id": "c1ad5e9b176645cea8f13acfaadba630"
+    },
+    "scores": {
+      "BUYBACK_OR_TENDER": 3.25,
+      "DEMERGER_OR_SPIN_OFF": 2.25,
+      "MERGER_AND_ACQUISITION": 2.25,
+      "REGULAR_CASH_DIVIDEND": 8.0
+    }
+  },
+  "task_id": "ca-0000",
+  "window": [
+    "2026-10-22",
+    "2026-10-22"
+  ]
+}

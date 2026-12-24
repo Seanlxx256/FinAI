@@ -1,0 +1,506 @@
+{
+  "run_id": "0b008238-2ecd-4f99-8fd1-778798d359b6",
+  "mode": "announcement",
+  "ticker": "BGSF",
+  "start": "2025-09-16",
+  "end": "2025-09-16",
+  "policy": {
+    "version": "official-asof-v1",
+    "source_scope": "SEC only; issuer RSS requires explicit independent registration",
+    "issuers": {
+      "BGSF": {
+        "name": "BGSF, Inc.",
+        "cik": "0001474903",
+        "approved_hosts": [],
+        "market": "US",
+        "currency": "USD"
+      }
+    },
+    "required_sources": [
+      "sec"
+    ]
+  },
+  "run_mode": "official_document_replay",
+  "sweeps": [
+    {
+      "sweep_id": "0b008238-2ecd-4f99-8fd1-778798d359b6:BGSF:2025-09-16",
+      "ticker": "BGSF",
+      "cutoff": "2025-09-16",
+      "policy_version": "official-asof-v1",
+      "coverage_state": "COMPLETE",
+      "disclosure_result": "EVENT_UPDATED",
+      "missing_sources": [],
+      "pending_candidates": 0,
+      "message": "Event updated.",
+      "documents_checked": 1,
+      "new_announcements": 1,
+      "event_updates": 1,
+      "raw_predictions": [
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "fields": {
+            "amount_per_share": "2.00",
+            "currency": "USD",
+            "record_date": "2025-09-23",
+            "payment_date": "2025-09-30",
+            "ex_date": "2025-10-01",
+            "is_special": true,
+            "status": "announced",
+            "share_class": "COMMON",
+            "issuer_identity": {
+              "ticker": "BGSF",
+              "cik": "0001474903",
+              "name": "BGSF, Inc."
+            }
+          },
+          "field_status": {
+            "amount_per_share": "PRESENT",
+            "currency": "DERIVED",
+            "ex_date": "PRESENT",
+            "issuer_identity": "PRESENT",
+            "record_date": "PRESENT",
+            "payment_date": "PRESENT",
+            "is_special": "PRESENT",
+            "status": "PRESENT",
+            "share_class": "PRESENT"
+          },
+          "field_basis": {
+            "currency": "symbol_derived",
+            "ex_date": "explicit"
+          },
+          "currency_basis": "symbol_derived",
+          "ex_date_basis": "explicit",
+          "direct_evidence": false,
+          "evidence_authority": "includes_derived",
+          "confidence": {
+            "level": "HIGH",
+            "direct_evidence": false,
+            "evidence_authority": "includes_derived",
+            "derived_fields": [
+              "currency"
+            ]
+          },
+          "quotes": {
+            "amount_per_share": "nal Information Regarding Pending Special Cash Dividend of $2.00 Per Share PLANO, TX / ACCESS Newswire / September 16, 2025 ",
+            "currency": "",
+            "currency_basis": "",
+            "record_date": "holders of record of all of the issued and outstanding shares of Common Stock as of the close of business on September 23, 2025. Because the paymen",
+            "payment_date": "ock, par value $0.01 per share (“Common Stock”), payable on September 30, 2025 to the holders of record of all of the issued and outstandi",
+            "ex_date": "E on September 30, 2025, which is the payment date and the last day of trading before the October 1, 2025 ex-dividend date (this period of time representing the “Dividend Right Period”). Shareholders who sell the",
+            "is_special": "",
+            "status": "ons for the specialized property management industry, today announced additional information regarding the previously announced p",
+            "share_class": ""
+          },
+          "sources": [],
+          "origin": "rule",
+          "case_state": "pending_validation",
+          "issues": [],
+          "field_evidence": {
+            "amount_per_share": {
+              "document_id": "db817078fe9bc703a7ebd836a700b17c56189152a0f2770bb510343e2045c315",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000134/ex991pressreleasedividendu.htm",
+              "quote": "onal Information Regarding Pending Special Cash Dividend of $2.00 Per Share PLANO, TX / ACCESS Newswire / September 16, 2025 – BGSF, In",
+              "span": [
+                127,
+                262
+              ],
+              "source_published_at": "2025-09-16",
+              "text_sha256": "9c32bd75ae9d013d5a88cf2118bbb3077d6bdeeeac5e352dab6e30c60adafde6",
+              "status": "PRESENT"
+            },
+            "currency": {
+              "document_id": "db817078fe9bc703a7ebd836a700b17c56189152a0f2770bb510343e2045c315",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000134/ex991pressreleasedividendu.htm",
+              "quote": "onal Information Regarding Pending Special Cash Dividend of $2.00 Per Share PLANO, TX / ACCESS Newswire / September 16, 2025 ",
+              "span": [
+                127,
+                252
+              ],
+              "source_published_at": "2025-09-16",
+              "text_sha256": "9c32bd75ae9d013d5a88cf2118bbb3077d6bdeeeac5e352dab6e30c60adafde6",
+              "status": "DERIVED",
+              "derivation": {
+                "rule_id": "us_symbol_currency_v1",
+                "inputs": [
+                  "db817078fe9bc703a7ebd836a700b17c56189152a0f2770bb510343e2045c315"
+                ],
+                "policy_version": "official-asof-v1"
+              }
+            },
+            "record_date": {
+              "document_id": "db817078fe9bc703a7ebd836a700b17c56189152a0f2770bb510343e2045c315",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000134/ex991pressreleasedividendu.htm",
+              "quote": "holders of record of all of the issued and outstanding shares of Common Stock as of the close of business on September 23, 2025. Because the paymen",
+              "span": [
+                633,
+                780
+              ],
+              "source_published_at": "2025-09-16",
+              "text_sha256": "9c32bd75ae9d013d5a88cf2118bbb3077d6bdeeeac5e352dab6e30c60adafde6",
+              "status": "PRESENT"
+            },
+            "payment_date": {
+              "document_id": "db817078fe9bc703a7ebd836a700b17c56189152a0f2770bb510343e2045c315",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000134/ex991pressreleasedividendu.htm",
+              "quote": "ock, par value $0.01 per share (“Common Stock”), payable on September 30, 2025 to the holders of record of all of the issued and outstandi",
+              "span": [
+                547,
+                685
+              ],
+              "source_published_at": "2025-09-16",
+              "text_sha256": "9c32bd75ae9d013d5a88cf2118bbb3077d6bdeeeac5e352dab6e30c60adafde6",
+              "status": "PRESENT"
+            },
+            "ex_date": {
+              "document_id": "db817078fe9bc703a7ebd836a700b17c56189152a0f2770bb510343e2045c315",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000134/ex991pressreleasedividendu.htm",
+              "quote": "E on September 30, 2025, which is the payment date and the last day of trading before the October 1, 2025 ex-dividend date (this period of time representing the “Dividend Right Period”). Shareholders who sell the",
+              "span": [
+                1115,
+                1327
+              ],
+              "source_published_at": "2025-09-16",
+              "text_sha256": "9c32bd75ae9d013d5a88cf2118bbb3077d6bdeeeac5e352dab6e30c60adafde6",
+              "status": "PRESENT"
+            },
+            "status": {
+              "document_id": "db817078fe9bc703a7ebd836a700b17c56189152a0f2770bb510343e2045c315",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000134/ex991pressreleasedividendu.htm",
+              "quote": "ons for the specialized property management industry, today announced additional information regarding the previously announced p",
+              "span": [
+                344,
+                473
+              ],
+              "source_published_at": "2025-09-16",
+              "text_sha256": "9c32bd75ae9d013d5a88cf2118bbb3077d6bdeeeac5e352dab6e30c60adafde6",
+              "status": "PRESENT"
+            },
+            "issuer_identity": {
+              "document_id": "db817078fe9bc703a7ebd836a700b17c56189152a0f2770bb510343e2045c315",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000134/ex991pressreleasedividendu.htm",
+              "quote": " EX-99.1 Document 【0†Image: bgstaffingstackedlogo2020a.jpg】 BGSF, Inc. Announces Additional Information Regarding Pending Special ",
+              "span": [
+                40,
+                170
+              ],
+              "source_published_at": "2025-09-16",
+              "text_sha256": "9c32bd75ae9d013d5a88cf2118bbb3077d6bdeeeac5e352dab6e30c60adafde6",
+              "status": "PRESENT"
+            }
+          },
+          "component_key": "2025-09-23|2025-09-30|",
+          "reviewed_absences": {}
+        }
+      ],
+      "accepted_predictions": [
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "fields": {
+            "amount_per_share": "2.00",
+            "currency": "USD",
+            "record_date": "2025-09-23",
+            "payment_date": "2025-09-30",
+            "ex_date": "2025-10-01",
+            "status": "announced",
+            "issuer_identity": {
+              "ticker": "BGSF",
+              "cik": "0001474903",
+              "name": "BGSF, Inc."
+            }
+          },
+          "field_status": {
+            "amount_per_share": "PRESENT",
+            "currency": "DERIVED",
+            "record_date": "PRESENT",
+            "payment_date": "PRESENT",
+            "ex_date": "PRESENT",
+            "status": "PRESENT",
+            "issuer_identity": "PRESENT"
+          },
+          "field_basis": {
+            "currency": "symbol_derived",
+            "ex_date": "explicit"
+          },
+          "currency_basis": "symbol_derived",
+          "ex_date_basis": "explicit",
+          "direct_evidence": false,
+          "evidence_authority": "includes_derived",
+          "confidence": {
+            "level": "HIGH",
+            "direct_evidence": false,
+            "evidence_authority": "includes_derived",
+            "derived_fields": [
+              "currency"
+            ]
+          },
+          "quotes": {
+            "amount_per_share": "nal Information Regarding Pending Special Cash Dividend of $2.00 Per Share PLANO, TX / ACCESS Newswire / September 16, 2025 ",
+            "currency": "",
+            "currency_basis": "",
+            "record_date": "holders of record of all of the issued and outstanding shares of Common Stock as of the close of business on September 23, 2025. Because the paymen",
+            "payment_date": "ock, par value $0.01 per share (“Common Stock”), payable on September 30, 2025 to the holders of record of all of the issued and outstandi",
+            "ex_date": "E on September 30, 2025, which is the payment date and the last day of trading before the October 1, 2025 ex-dividend date (this period of time representing the “Dividend Right Period”). Shareholders who sell the",
+            "is_special": "",
+            "status": "ons for the specialized property management industry, today announced additional information regarding the previously announced p",
+            "share_class": ""
+          },
+          "sources": [],
+          "origin": "rule",
+          "case_state": "pending_validation",
+          "issues": [],
+          "field_evidence": {
+            "amount_per_share": {
+              "document_id": "db817078fe9bc703a7ebd836a700b17c56189152a0f2770bb510343e2045c315",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000134/ex991pressreleasedividendu.htm",
+              "quote": "onal Information Regarding Pending Special Cash Dividend of $2.00 Per Share PLANO, TX / ACCESS Newswire / September 16, 2025 – BGSF, In",
+              "span": [
+                127,
+                262
+              ],
+              "source_published_at": "2025-09-16",
+              "text_sha256": "9c32bd75ae9d013d5a88cf2118bbb3077d6bdeeeac5e352dab6e30c60adafde6",
+              "status": "PRESENT"
+            },
+            "currency": {
+              "document_id": "db817078fe9bc703a7ebd836a700b17c56189152a0f2770bb510343e2045c315",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000134/ex991pressreleasedividendu.htm",
+              "quote": "onal Information Regarding Pending Special Cash Dividend of $2.00 Per Share PLANO, TX / ACCESS Newswire / September 16, 2025 ",
+              "span": [
+                127,
+                252
+              ],
+              "source_published_at": "2025-09-16",
+              "text_sha256": "9c32bd75ae9d013d5a88cf2118bbb3077d6bdeeeac5e352dab6e30c60adafde6",
+              "status": "DERIVED",
+              "derivation": {
+                "rule_id": "us_symbol_currency_v1",
+                "inputs": [
+                  "db817078fe9bc703a7ebd836a700b17c56189152a0f2770bb510343e2045c315"
+                ],
+                "policy_version": "official-asof-v1"
+              }
+            },
+            "record_date": {
+              "document_id": "db817078fe9bc703a7ebd836a700b17c56189152a0f2770bb510343e2045c315",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000134/ex991pressreleasedividendu.htm",
+              "quote": "holders of record of all of the issued and outstanding shares of Common Stock as of the close of business on September 23, 2025. Because the paymen",
+              "span": [
+                633,
+                780
+              ],
+              "source_published_at": "2025-09-16",
+              "text_sha256": "9c32bd75ae9d013d5a88cf2118bbb3077d6bdeeeac5e352dab6e30c60adafde6",
+              "status": "PRESENT"
+            },
+            "payment_date": {
+              "document_id": "db817078fe9bc703a7ebd836a700b17c56189152a0f2770bb510343e2045c315",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000134/ex991pressreleasedividendu.htm",
+              "quote": "ock, par value $0.01 per share (“Common Stock”), payable on September 30, 2025 to the holders of record of all of the issued and outstandi",
+              "span": [
+                547,
+                685
+              ],
+              "source_published_at": "2025-09-16",
+              "text_sha256": "9c32bd75ae9d013d5a88cf2118bbb3077d6bdeeeac5e352dab6e30c60adafde6",
+              "status": "PRESENT"
+            },
+            "ex_date": {
+              "document_id": "db817078fe9bc703a7ebd836a700b17c56189152a0f2770bb510343e2045c315",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000134/ex991pressreleasedividendu.htm",
+              "quote": "E on September 30, 2025, which is the payment date and the last day of trading before the October 1, 2025 ex-dividend date (this period of time representing the “Dividend Right Period”). Shareholders who sell the",
+              "span": [
+                1115,
+                1327
+              ],
+              "source_published_at": "2025-09-16",
+              "text_sha256": "9c32bd75ae9d013d5a88cf2118bbb3077d6bdeeeac5e352dab6e30c60adafde6",
+              "status": "PRESENT"
+            },
+            "status": {
+              "document_id": "db817078fe9bc703a7ebd836a700b17c56189152a0f2770bb510343e2045c315",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000134/ex991pressreleasedividendu.htm",
+              "quote": "ons for the specialized property management industry, today announced additional information regarding the previously announced p",
+              "span": [
+                344,
+                473
+              ],
+              "source_published_at": "2025-09-16",
+              "text_sha256": "9c32bd75ae9d013d5a88cf2118bbb3077d6bdeeeac5e352dab6e30c60adafde6",
+              "status": "PRESENT"
+            },
+            "issuer_identity": {
+              "document_id": "db817078fe9bc703a7ebd836a700b17c56189152a0f2770bb510343e2045c315",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000134/ex991pressreleasedividendu.htm",
+              "quote": " EX-99.1 Document 【0†Image: bgstaffingstackedlogo2020a.jpg】 BGSF, Inc. Announces Additional Information Regarding Pending Special ",
+              "span": [
+                40,
+                170
+              ],
+              "source_published_at": "2025-09-16",
+              "text_sha256": "9c32bd75ae9d013d5a88cf2118bbb3077d6bdeeeac5e352dab6e30c60adafde6",
+              "status": "PRESENT"
+            }
+          },
+          "component_key": "2025-09-23|2025-09-30|",
+          "reviewed_absences": {},
+          "rejected_fields": [
+            {
+              "field": "is_special",
+              "value": true,
+              "issues": [
+                "unbound_field_source"
+              ]
+            },
+            {
+              "field": "share_class",
+              "value": "COMMON",
+              "issues": [
+                "unbound_field_source"
+              ]
+            }
+          ]
+        }
+      ],
+      "rejected_documents": [],
+      "source_checks": [
+        {
+          "source_id": "sec",
+          "success": true,
+          "window_complete": true,
+          "pagination_complete": true,
+          "parse_complete": true,
+          "budget_exhausted": false,
+          "scope_basis": "fixed_replay_fixture_only"
+        }
+      ],
+      "run_mode": "official_document_replay"
+    }
+  ],
+  "events": [
+    {
+      "action_type": "SPECIAL_CASH_DIVIDEND",
+      "fields": {
+        "amount_per_share": "2.00",
+        "currency": "USD",
+        "record_date": "2025-09-23",
+        "payment_date": "2025-09-30",
+        "ex_date": "2025-10-01",
+        "status": "announced",
+        "issuer_identity": {
+          "ticker": "BGSF",
+          "cik": "0001474903",
+          "name": "BGSF, Inc."
+        }
+      },
+      "field_status": {
+        "amount_per_share": "PRESENT",
+        "currency": "DERIVED",
+        "record_date": "PRESENT",
+        "payment_date": "PRESENT",
+        "ex_date": "PRESENT",
+        "status": "PRESENT",
+        "issuer_identity": "PRESENT"
+      },
+      "field_evidence": {
+        "amount_per_share": {
+          "document_id": "db817078fe9bc703a7ebd836a700b17c56189152a0f2770bb510343e2045c315",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000134/ex991pressreleasedividendu.htm",
+          "quote": "onal Information Regarding Pending Special Cash Dividend of $2.00 Per Share PLANO, TX / ACCESS Newswire / September 16, 2025 – BGSF, In",
+          "span": [
+            127,
+            262
+          ],
+          "source_published_at": "2025-09-16",
+          "text_sha256": "9c32bd75ae9d013d5a88cf2118bbb3077d6bdeeeac5e352dab6e30c60adafde6",
+          "status": "PRESENT"
+        },
+        "currency": {
+          "document_id": "db817078fe9bc703a7ebd836a700b17c56189152a0f2770bb510343e2045c315",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000134/ex991pressreleasedividendu.htm",
+          "quote": "onal Information Regarding Pending Special Cash Dividend of $2.00 Per Share PLANO, TX / ACCESS Newswire / September 16, 2025 ",
+          "span": [
+            127,
+            252
+          ],
+          "source_published_at": "2025-09-16",
+          "text_sha256": "9c32bd75ae9d013d5a88cf2118bbb3077d6bdeeeac5e352dab6e30c60adafde6",
+          "status": "DERIVED",
+          "derivation": {
+            "rule_id": "us_symbol_currency_v1",
+            "inputs": [
+              "db817078fe9bc703a7ebd836a700b17c56189152a0f2770bb510343e2045c315"
+            ],
+            "policy_version": "official-asof-v1"
+          }
+        },
+        "record_date": {
+          "document_id": "db817078fe9bc703a7ebd836a700b17c56189152a0f2770bb510343e2045c315",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000134/ex991pressreleasedividendu.htm",
+          "quote": "holders of record of all of the issued and outstanding shares of Common Stock as of the close of business on September 23, 2025. Because the paymen",
+          "span": [
+            633,
+            780
+          ],
+          "source_published_at": "2025-09-16",
+          "text_sha256": "9c32bd75ae9d013d5a88cf2118bbb3077d6bdeeeac5e352dab6e30c60adafde6",
+          "status": "PRESENT"
+        },
+        "payment_date": {
+          "document_id": "db817078fe9bc703a7ebd836a700b17c56189152a0f2770bb510343e2045c315",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000134/ex991pressreleasedividendu.htm",
+          "quote": "ock, par value $0.01 per share (“Common Stock”), payable on September 30, 2025 to the holders of record of all of the issued and outstandi",
+          "span": [
+            547,
+            685
+          ],
+          "source_published_at": "2025-09-16",
+          "text_sha256": "9c32bd75ae9d013d5a88cf2118bbb3077d6bdeeeac5e352dab6e30c60adafde6",
+          "status": "PRESENT"
+        },
+        "ex_date": {
+          "document_id": "db817078fe9bc703a7ebd836a700b17c56189152a0f2770bb510343e2045c315",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000134/ex991pressreleasedividendu.htm",
+          "quote": "E on September 30, 2025, which is the payment date and the last day of trading before the October 1, 2025 ex-dividend date (this period of time representing the “Dividend Right Period”). Shareholders who sell the",
+          "span": [
+            1115,
+            1327
+          ],
+          "source_published_at": "2025-09-16",
+          "text_sha256": "9c32bd75ae9d013d5a88cf2118bbb3077d6bdeeeac5e352dab6e30c60adafde6",
+          "status": "PRESENT"
+        },
+        "status": {
+          "document_id": "db817078fe9bc703a7ebd836a700b17c56189152a0f2770bb510343e2045c315",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000134/ex991pressreleasedividendu.htm",
+          "quote": "ons for the specialized property management industry, today announced additional information regarding the previously announced p",
+          "span": [
+            344,
+            473
+          ],
+          "source_published_at": "2025-09-16",
+          "text_sha256": "9c32bd75ae9d013d5a88cf2118bbb3077d6bdeeeac5e352dab6e30c60adafde6",
+          "status": "PRESENT"
+        },
+        "issuer_identity": {
+          "document_id": "db817078fe9bc703a7ebd836a700b17c56189152a0f2770bb510343e2045c315",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000134/ex991pressreleasedividendu.htm",
+          "quote": " EX-99.1 Document 【0†Image: bgstaffingstackedlogo2020a.jpg】 BGSF, Inc. Announces Additional Information Regarding Pending Special ",
+          "span": [
+            40,
+            170
+          ],
+          "source_published_at": "2025-09-16",
+          "text_sha256": "9c32bd75ae9d013d5a88cf2118bbb3077d6bdeeeac5e352dab6e30c60adafde6",
+          "status": "PRESENT"
+        }
+      },
+      "ticker": "BGSF",
+      "followup_status": "COMPLETE",
+      "missing_required": [],
+      "known_at": "2025-09-16",
+      "last_announcement_id": "d4c6e8ea9b9db4f06e6591547429a6cf85306d69396d84256c4cdb79a27560cd",
+      "event_id": "a0ce548c-c276-438e-9dfe-d57498d7a979",
+      "version": 1
+    }
+  ]
+}

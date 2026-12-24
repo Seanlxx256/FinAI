@@ -1,0 +1,276 @@
+{
+  "proposals": [],
+  "policy": {
+    "version": "daily-original-chain-v1",
+    "required_sources": [
+      "sec",
+      "issuer_official"
+    ],
+    "source_scope": "Original SEC and verified issuer official sources. No answer URLs or future disclosure schedule.",
+    "daily": {
+      "overlap_days": 1,
+      "followup_interval_days": 1
+    },
+    "issuers": {
+      "BGSF": {
+        "cik": "0001474903",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "FF": {
+        "cik": "0001337298",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "ABIO": {
+        "cik": "0000907654",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": [],
+        "name": "Oruka Therapeutics, Inc."
+      }
+    },
+    "workflow_mode": "daily"
+  },
+  "source_checks": [
+    {
+      "source_id": "sec",
+      "success": true,
+      "window_complete": false,
+      "pagination_complete": true,
+      "parse_complete": true,
+      "budget_exhausted": false,
+      "scope_basis": "original_full_chain_bounded_capture",
+      "missing_origin": false,
+      "details": {
+        "scope": "EDGAR blind multi-CA filings and exhibits",
+        "complete": false,
+        "identity_source": "registered_cohort",
+        "cik": "907654",
+        "identity_sha256": "e1ee87b02ca085b10543068fac093592d740a4919ca8c7eec03ce10f77974f73",
+        "status": "examined",
+        "matching_filings": 2,
+        "filings_attempted": 2,
+        "recent_list_oldest": "2010-01-11",
+        "older_index_not_examined": true,
+        "start_precedes_recent": false,
+        "budget_limited": false,
+        "max_documents_per_filing": 12,
+        "filings": [
+          {
+            "filed": "2024-08-16",
+            "form": "425",
+            "items": "",
+            "accession": "0001213900-24-070266",
+            "primary_document": "ea0211617-8k425_arcabio.htm",
+            "selected": true
+          },
+          {
+            "filed": "2024-08-16",
+            "form": "8-K",
+            "items": "8.01,9.01",
+            "accession": "0001213900-24-070263",
+            "primary_document": "ea0211617-8k425_arcabio.htm",
+            "selected": true
+          }
+        ],
+        "window_start": "2024-08-16",
+        "window_end": "2024-08-22",
+        "window_complete": false,
+        "pagination_complete": true,
+        "coverage_note": "Certified from actual submission/archive/index reads and document caps",
+        "parse_complete": false,
+        "expected_documents": 0,
+        "coverage_scope": "Configured EDGAR CA form set; all qualified documents in selected filings"
+      }
+    },
+    {
+      "source_id": "issuer_official",
+      "success": false,
+      "window_complete": false,
+      "pagination_complete": false,
+      "parse_complete": false,
+      "budget_exhausted": false,
+      "scope_basis": "original_full_chain_bounded_capture",
+      "missing_origin": true,
+      "details": {
+        "status": "not_examined",
+        "dated_articles": [],
+        "archive_pages": []
+      }
+    }
+  ],
+  "stop_reason": "SOURCE_BLOCKED",
+  "missing_fields": [],
+  "requests_used": 5,
+  "request_budget": 80,
+  "field_rejections": [],
+  "rejected_documents": [],
+  "original_chain": {
+    "task_id": "ABIO-2024-08-16-2024-08-22",
+    "input": {
+      "ticker": "ABIO",
+      "window_start": "2024-08-16",
+      "cutoff": "2024-08-22"
+    },
+    "cohort": "shared-core-runtime",
+    "completed_at": "2026-12-22T09:22:32Z",
+    "duration_s": 0.02,
+    "discovery": "NONE",
+    "company_name": "Oruka Therapeutics, Inc.",
+    "window": [
+      "2024-08-16",
+      "2024-08-22"
+    ],
+    "core_source_row": {
+      "ticker": "ABIO",
+      "sec": {
+        "scope": "EDGAR blind multi-CA filings and exhibits",
+        "complete": false,
+        "identity_source": "registered_cohort",
+        "cik": "907654",
+        "identity_sha256": "e1ee87b02ca085b10543068fac093592d740a4919ca8c7eec03ce10f77974f73",
+        "status": "examined",
+        "matching_filings": 2,
+        "filings_attempted": 2,
+        "recent_list_oldest": "2010-01-11",
+        "older_index_not_examined": true,
+        "start_precedes_recent": false,
+        "budget_limited": false,
+        "max_documents_per_filing": 12,
+        "filings": [
+          {
+            "filed": "2024-08-16",
+            "form": "425",
+            "items": "",
+            "accession": "0001213900-24-070266",
+            "primary_document": "ea0211617-8k425_arcabio.htm",
+            "selected": true
+          },
+          {
+            "filed": "2024-08-16",
+            "form": "8-K",
+            "items": "8.01,9.01",
+            "accession": "0001213900-24-070263",
+            "primary_document": "ea0211617-8k425_arcabio.htm",
+            "selected": true
+          }
+        ],
+        "window_start": "2024-08-16",
+        "window_end": "2024-08-22",
+        "window_complete": false,
+        "pagination_complete": true,
+        "coverage_note": "Certified from actual submission/archive/index reads and document caps",
+        "parse_complete": false,
+        "expected_documents": 0,
+        "coverage_scope": "Configured EDGAR CA form set; all qualified documents in selected filings"
+      },
+      "ir": {
+        "status": "not_examined",
+        "dated_articles": [],
+        "archive_pages": []
+      },
+      "candidates": [],
+      "review_leads": [],
+      "candidate_checks": [],
+      "documents_available": 0,
+      "attempt_counts": {
+        "CACHED": 1,
+        "ROBOTS_DISALLOWED": 4
+      },
+      "attempts": [
+        {
+          "seq": 1,
+          "route_version": "shared-ca-sec",
+          "step": "sec_submissions",
+          "source_type": "REGULATOR",
+          "url": "https://data.sec.gov/submissions/CIK0000907654.json",
+          "outcome": "CACHED",
+          "elapsed_ms": 1,
+          "http_status": 200,
+          "detail": "snapshot age 0.0h",
+          "from_cache": true,
+          "document": {
+            "doc_id": "948a3fba7d3b9166",
+            "sha256": "e1ee87b02ca085b10543068fac093592d740a4919ca8c7eec03ce10f77974f73",
+            "published": null,
+            "fetched_at": "2026-12-22T09:22:27+00:00",
+            "accession": "",
+            "content_quality": "ok"
+          }
+        },
+        {
+          "seq": 2,
+          "route_version": "shared-ca-sec",
+          "step": "sec_filing_index",
+          "source_type": "REGULATOR",
+          "url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024070266/index.json",
+          "outcome": "ROBOTS_DISALLOWED",
+          "elapsed_ms": 7,
+          "http_status": null,
+          "detail": "robots.txt unreachable; not assuming permission (tls_SSLEOFError)",
+          "from_cache": false,
+          "document": {}
+        },
+        {
+          "seq": 3,
+          "route_version": "shared-ca-sec",
+          "step": "sec_exhibit_document",
+          "source_type": "REGULATOR",
+          "url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024070266/ea0211617-8k425_arcabio.htm",
+          "outcome": "ROBOTS_DISALLOWED",
+          "elapsed_ms": 0,
+          "http_status": null,
+          "detail": "shared host failure: robots.txt unreachable; not assuming permission (tls_SSLEOFError)",
+          "from_cache": false,
+          "document": {}
+        },
+        {
+          "seq": 4,
+          "route_version": "shared-ca-sec",
+          "step": "sec_filing_index",
+          "source_type": "REGULATOR",
+          "url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024070263/index.json",
+          "outcome": "ROBOTS_DISALLOWED",
+          "elapsed_ms": 0,
+          "http_status": null,
+          "detail": "shared host failure: robots.txt unreachable; not assuming permission (tls_SSLEOFError)",
+          "from_cache": false,
+          "document": {}
+        },
+        {
+          "seq": 5,
+          "route_version": "shared-ca-sec",
+          "step": "sec_exhibit_document",
+          "source_type": "REGULATOR",
+          "url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024070263/ea0211617-8k425_arcabio.htm",
+          "outcome": "ROBOTS_DISALLOWED",
+          "elapsed_ms": 0,
+          "http_status": null,
+          "detail": "shared host failure: robots.txt unreachable; not assuming permission (tls_SSLEOFError)",
+          "from_cache": false,
+          "document": {}
+        }
+      ]
+    },
+    "core_origin_proofs": {},
+    "core_source_confirmations": [],
+    "documents": [],
+    "routing": {
+      "families": [],
+      "scores": {},
+      "router_mode": "none",
+      "router_receipt": {},
+      "reasons": [
+        "no_corporate_action_detected"
+      ]
+    },
+    "family_runs": [],
+    "predictions": [],
+    "cases": []
+  },
+  "model_planning_contract": "original-profile-contract",
+  "run_mode": "live_original_full_chain"
+}

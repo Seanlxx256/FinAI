@@ -1,0 +1,710 @@
+{
+  "cases": [
+    {
+      "action_type": "BUYBACK_OR_TENDER",
+      "case_id": "e4d5b6012f053b15c1b99210473b481c910ba4d35d8881c4124787fea0ed4ab3",
+      "documents": [
+        {
+          "action_type": "BUYBACK_OR_TENDER",
+          "context_assessment": {
+            "action_type": "BUYBACK_OR_TENDER",
+            "cached": false,
+            "called": true,
+            "document_sha256": "1fa4e4006121c58779fed75c5ae8cde72247470ed6070dcdf22b4d8209d5289c",
+            "field_rejections": {
+              "event_date": [
+                "date_mismatch_with_phrase"
+              ]
+            },
+            "input_tokens": 871,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "buyback_price",
+              "buyback_ratio"
+            ],
+            "output_tokens": 162,
+            "prompt_sha256": "692ad101eba6cc406956b40eecdc9e8f2c64c09b2319845208b77f4ac14003da",
+            "proposed_terms": {
+              "authorization_amount": {
+                "alignment": "model_field_quote",
+                "quote": "up to $50 million",
+                "span": [
+                  2335,
+                  2352
+                ],
+                "value": "50000000"
+              },
+              "event_stage": {
+                "alignment": "model_field_quote",
+                "quote": "authorized a share repurchase program",
+                "span": [
+                  2219,
+                  2256
+                ],
+                "value": "authorized"
+              }
+            },
+            "quote": "On May 13, 2025, Spruce Power Holding Corporation (the “Company”) issued a press release announcing that the Company’s board of directors authorized a share repurchase program (the “Share Repurchase Program”) pursuant to which the Company may repurchase up to $50 million of the Company’s common stock on or before May 15, 2027",
+            "rejected_terms": [
+              "event_date:date_mismatch_with_phrase"
+            ],
+            "span": [
+              2081,
+              2408
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "c3618b68480445d58130c82f8e2b39f1"
+          },
+          "document_review": {
+            "receipt_id": "c3618b68480445d58130c82f8e2b39f1",
+            "route": "BUYBACK_OR_TENDER",
+            "status": "completed"
+          },
+          "issues": [
+            "model_grounding_incomplete",
+            "rule_model_conflict",
+            "terms_incomplete"
+          ],
+          "missing_terms": [
+            "event_date"
+          ],
+          "model_events": [
+            {
+              "component": "buyback",
+              "fields": {
+                "authorization_amount": {
+                  "value": "50000000"
+                },
+                "event_stage": {
+                  "value": "authorized"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "publication_date": "2025-05-14",
+          "rule_events": [
+            {
+              "component": "buyback",
+              "fields": {
+                "authorization_amount": {
+                  "value": "50000000"
+                },
+                "buyback_method": {
+                  "value": "open_market"
+                },
+                "currency": {
+                  "value": "USD"
+                },
+                "currency_basis": {
+                  "value": "symbol_derived"
+                },
+                "event_stage": {
+                  "value": "authorization"
+                },
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "1fa4e4006121c58779fed75c5ae8cde72247470ed6070dcdf22b4d8209d5289c",
+          "url": "https://www.sec.gov/Archives/edgar/data/1772720/000162828025025332/spru-20250513.htm"
+        },
+        {
+          "action_type": "BUYBACK_OR_TENDER",
+          "context_assessment": {
+            "action_type": "BUYBACK_OR_TENDER",
+            "cached": false,
+            "called": true,
+            "document_sha256": "b811e4596459e7f1e0148d5e8b9e71df2fda49d017e8a99f5f0902f63dd2e46e",
+            "field_rejections": {
+              "event_date": [
+                "quote_must_contain_one_date"
+              ]
+            },
+            "input_tokens": 788,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "buyback_price",
+              "buyback_ratio",
+              "event_stage"
+            ],
+            "output_tokens": 146,
+            "prompt_sha256": "1500915a3fa06c1e77cb02ca88f9571467f7caa1d43075da691e981bdde0281a",
+            "proposed_terms": {
+              "authorization_amount": {
+                "alignment": "model_field_quote",
+                "quote": "up to $50 million",
+                "span": [
+                  325,
+                  342
+                ],
+                "value": "50000000"
+              }
+            },
+            "quote": "Spruce Power Announces $50 Million Share Repurchase Program DENVER, COLORADO – Spruce Power Holding Corporation (NYSE: SPRU) (“Spruce”) today announced that its board of directors has authorized share repurchase program (the \"Share Repurchase Program\") to repurchase up to $50 million of Spruce’s common stock on or before May 15, 2027",
+            "rejected_terms": [
+              "event_date:quote_must_contain_one_date"
+            ],
+            "span": [
+              58,
+              393
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "995fea3b73954d9881449fedd98e8ec2"
+          },
+          "document_review": {
+            "receipt_id": "995fea3b73954d9881449fedd98e8ec2",
+            "route": "BUYBACK_OR_TENDER",
+            "status": "completed"
+          },
+          "issues": [
+            "model_grounding_incomplete",
+            "terms_incomplete"
+          ],
+          "missing_terms": [
+            "event_date"
+          ],
+          "model_events": [
+            {
+              "component": "buyback",
+              "fields": {
+                "authorization_amount": {
+                  "value": "50000000"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "publication_date": "2025-05-14",
+          "rule_events": [
+            {
+              "component": "buyback",
+              "fields": {
+                "authorization_amount": {
+                  "value": "50000000"
+                },
+                "buyback_method": {
+                  "value": "open_market"
+                },
+                "currency": {
+                  "value": "USD"
+                },
+                "currency_basis": {
+                  "value": "symbol_derived"
+                },
+                "event_stage": {
+                  "value": "execution"
+                },
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "b811e4596459e7f1e0148d5e8b9e71df2fda49d017e8a99f5f0902f63dd2e46e",
+          "url": "https://www.sec.gov/Archives/edgar/data/1772720/000162828025025332/pressrelease_sprucepoweran.htm"
+        },
+        {
+          "action_type": "BUYBACK_OR_TENDER",
+          "context_assessment": {
+            "action_type": "BUYBACK_OR_TENDER",
+            "cached": false,
+            "called": true,
+            "document_sha256": "2f3819f9f9a1b05ddb25c7065085b00356dd84453ef48eaeb29e43f2773bc702",
+            "field_rejections": {},
+            "input_tokens": 852,
+            "kind": "historical",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "authorization_amount",
+              "buyback_price",
+              "buyback_ratio",
+              "event_date",
+              "event_stage"
+            ],
+            "output_tokens": 95,
+            "prompt_sha256": "4c6dad5f3e1b4188042da668dcec8d8d5de588377d6b28007c49e67665f5f2e6",
+            "proposed_terms": {},
+            "quote": "During the first quarter of 2025, Spruce repurchased 0.3 million shares of common stock at a weighted average price per share of $2.70 for a total cost of $0.8 million, inclusive of transaction costs.",
+            "rejected_terms": [],
+            "span": [
+              4900,
+              5100
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "15c7cb579ce34421b130ec08a960da3f"
+          },
+          "document_review": {
+            "receipt_id": "15c7cb579ce34421b130ec08a960da3f",
+            "route": "BUYBACK_OR_TENDER",
+            "status": "completed"
+          },
+          "issues": [
+            "rule_model_conflict",
+            "terms_incomplete"
+          ],
+          "missing_terms": [
+            "event_date"
+          ],
+          "model_events": [],
+          "publication_date": "2025-05-14",
+          "rule_events": [
+            {
+              "component": "buyback",
+              "fields": {
+                "authorization_amount": {
+                  "value": "2.70"
+                },
+                "buyback_price": {
+                  "value": "$2.70 per share"
+                },
+                "currency": {
+                  "value": "USD"
+                },
+                "currency_basis": {
+                  "value": "symbol_derived"
+                },
+                "event_stage": {
+                  "value": "execution"
+                },
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "2f3819f9f9a1b05ddb25c7065085b00356dd84453ef48eaeb29e43f2773bc702",
+          "url": "https://www.sec.gov/Archives/edgar/data/1772720/000162828025025583/spruearningsrelease-3312025.htm"
+        },
+        {
+          "action_type": "BUYBACK_OR_TENDER",
+          "context_assessment": {
+            "action_type": "BUYBACK_OR_TENDER",
+            "cached": false,
+            "called": true,
+            "document_sha256": "bd454f3a897cc84519fb0d67d422bb284c922fb37be2d4597ece1cfab97248b4",
+            "field_rejections": {},
+            "input_tokens": 1145,
+            "kind": "historical",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "authorization_amount",
+              "buyback_price",
+              "buyback_ratio",
+              "event_date",
+              "event_stage"
+            ],
+            "output_tokens": 108,
+            "prompt_sha256": "733a9a882e2d0d8f6483163c34dd82a8a81047c2be4fda15e684a90095a7ed63",
+            "proposed_terms": {},
+            "quote": "During the three months ended March 31, 2025, we repurchased 0.3 million shares of common stock under our Repurchase Program in open market transactions at a weighted-average price of $2.70 per share for an aggregate purchase price of $0.8 million, inclusive of transaction costs.",
+            "rejected_terms": [],
+            "span": [
+              118067,
+              118347
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "ea1326d12f424072a3f0bd65f9e64ad5"
+          },
+          "document_review": {
+            "receipt_id": "ea1326d12f424072a3f0bd65f9e64ad5",
+            "route": "BUYBACK_OR_TENDER",
+            "status": "completed"
+          },
+          "issues": [
+            "rule_model_conflict",
+            "terms_incomplete"
+          ],
+          "missing_terms": [
+            "event_date"
+          ],
+          "model_events": [],
+          "publication_date": "2025-05-14",
+          "rule_events": [
+            {
+              "component": "buyback",
+              "fields": {
+                "authorization_amount": {
+                  "value": "826"
+                },
+                "buyback_method": {
+                  "value": "open_market"
+                },
+                "buyback_price": {
+                  "value": "$2.70 per share"
+                },
+                "currency": {
+                  "value": "USD"
+                },
+                "currency_basis": {
+                  "value": "symbol_derived"
+                },
+                "event_stage": {
+                  "value": "execution"
+                },
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "bd454f3a897cc84519fb0d67d422bb284c922fb37be2d4597ece1cfab97248b4",
+          "url": "https://www.sec.gov/Archives/edgar/data/1772720/000162828025025590/spru-20250331.htm"
+        },
+        {
+          "action_type": "BUYBACK_OR_TENDER",
+          "context_assessment": null,
+          "document_review": {
+            "receipt_id": null,
+            "route": "BUYBACK_OR_TENDER",
+            "status": "not_required"
+          },
+          "issues": [
+            "terms_incomplete"
+          ],
+          "missing_terms": [
+            "event_date"
+          ],
+          "model_events": [],
+          "publication_date": "2025-05-14",
+          "rule_events": [
+            {
+              "component": "buyback",
+              "fields": {
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "a1c12c460a40b5400caf9b817c6154ab83f2d069821dfab7510ac05f9495c661",
+          "url": "https://www.sec.gov/Archives/edgar/data/1772720/000162828025025583/spru-20250514.htm"
+        }
+      ],
+      "issues": [
+        {
+          "documents": [
+            "1fa4e4006121c58779fed75c5ae8cde72247470ed6070dcdf22b4d8209d5289c",
+            "2f3819f9f9a1b05ddb25c7065085b00356dd84453ef48eaeb29e43f2773bc702",
+            "b811e4596459e7f1e0148d5e8b9e71df2fda49d017e8a99f5f0902f63dd2e46e",
+            "bd454f3a897cc84519fb0d67d422bb284c922fb37be2d4597ece1cfab97248b4"
+          ],
+          "field": "event_stage",
+          "reason": "official_terms_conflict"
+        },
+        {
+          "documents": [
+            "1fa4e4006121c58779fed75c5ae8cde72247470ed6070dcdf22b4d8209d5289c",
+            "2f3819f9f9a1b05ddb25c7065085b00356dd84453ef48eaeb29e43f2773bc702",
+            "b811e4596459e7f1e0148d5e8b9e71df2fda49d017e8a99f5f0902f63dd2e46e",
+            "bd454f3a897cc84519fb0d67d422bb284c922fb37be2d4597ece1cfab97248b4"
+          ],
+          "field": "authorization_amount",
+          "reason": "official_terms_conflict"
+        },
+        {
+          "documents": [
+            "2f3819f9f9a1b05ddb25c7065085b00356dd84453ef48eaeb29e43f2773bc702",
+            "bd454f3a897cc84519fb0d67d422bb284c922fb37be2d4597ece1cfab97248b4"
+          ],
+          "field": "buyback_price",
+          "reason": "official_terms_conflict"
+        },
+        {
+          "reason": "model_grounding_incomplete",
+          "sha256": "1fa4e4006121c58779fed75c5ae8cde72247470ed6070dcdf22b4d8209d5289c",
+          "url": "https://www.sec.gov/Archives/edgar/data/1772720/000162828025025332/spru-20250513.htm"
+        },
+        {
+          "reason": "rule_model_conflict",
+          "sha256": "1fa4e4006121c58779fed75c5ae8cde72247470ed6070dcdf22b4d8209d5289c",
+          "url": "https://www.sec.gov/Archives/edgar/data/1772720/000162828025025332/spru-20250513.htm"
+        },
+        {
+          "reason": "terms_incomplete",
+          "sha256": "1fa4e4006121c58779fed75c5ae8cde72247470ed6070dcdf22b4d8209d5289c",
+          "url": "https://www.sec.gov/Archives/edgar/data/1772720/000162828025025332/spru-20250513.htm"
+        },
+        {
+          "reason": "model_grounding_incomplete",
+          "sha256": "b811e4596459e7f1e0148d5e8b9e71df2fda49d017e8a99f5f0902f63dd2e46e",
+          "url": "https://www.sec.gov/Archives/edgar/data/1772720/000162828025025332/pressrelease_sprucepoweran.htm"
+        },
+        {
+          "reason": "terms_incomplete",
+          "sha256": "b811e4596459e7f1e0148d5e8b9e71df2fda49d017e8a99f5f0902f63dd2e46e",
+          "url": "https://www.sec.gov/Archives/edgar/data/1772720/000162828025025332/pressrelease_sprucepoweran.htm"
+        },
+        {
+          "reason": "rule_model_conflict",
+          "sha256": "2f3819f9f9a1b05ddb25c7065085b00356dd84453ef48eaeb29e43f2773bc702",
+          "url": "https://www.sec.gov/Archives/edgar/data/1772720/000162828025025583/spruearningsrelease-3312025.htm"
+        },
+        {
+          "reason": "terms_incomplete",
+          "sha256": "2f3819f9f9a1b05ddb25c7065085b00356dd84453ef48eaeb29e43f2773bc702",
+          "url": "https://www.sec.gov/Archives/edgar/data/1772720/000162828025025583/spruearningsrelease-3312025.htm"
+        },
+        {
+          "reason": "rule_model_conflict",
+          "sha256": "bd454f3a897cc84519fb0d67d422bb284c922fb37be2d4597ece1cfab97248b4",
+          "url": "https://www.sec.gov/Archives/edgar/data/1772720/000162828025025590/spru-20250331.htm"
+        },
+        {
+          "reason": "terms_incomplete",
+          "sha256": "bd454f3a897cc84519fb0d67d422bb284c922fb37be2d4597ece1cfab97248b4",
+          "url": "https://www.sec.gov/Archives/edgar/data/1772720/000162828025025590/spru-20250331.htm"
+        },
+        {
+          "reason": "terms_incomplete",
+          "sha256": "a1c12c460a40b5400caf9b817c6154ab83f2d069821dfab7510ac05f9495c661",
+          "url": "https://www.sec.gov/Archives/edgar/data/1772720/000162828025025583/spru-20250514.htm"
+        }
+      ],
+      "latest_known_candidate_publication": "2025-05-14",
+      "official_verdict": null,
+      "research_audit_head": "9fac909d979a336bcc99fbde5b0f842625e95d2dfd892528f3e21303e95ad235",
+      "research_followup": {
+        "action": "resolve_evidence_conflict",
+        "document": "1fa4e4006121c58779fed75c5ae8cde72247470ed6070dcdf22b4d8209d5289c",
+        "event_key": "1362abb4189fe19414edb363f7d51b4d6acdae9daa38ddaff0e082ca3ce8c585",
+        "fields": {
+          "authorization_amount": "50000000",
+          "buyback_method": "open_market",
+          "buyback_price": "$2.70 per share",
+          "currency": "USD",
+          "currency_basis": "symbol_derived",
+          "event_stage": "authorization",
+          "status": "announced"
+        },
+        "missing": [
+          "buyback_ratio",
+          "event_date"
+        ],
+        "published": "2025-05-14"
+      },
+      "scope_complete": false,
+      "search_continuation": {
+        "blocked_hosts": [],
+        "frontier": [],
+        "state": "waiting_sources"
+      },
+      "search_stop": "no_new_permitted_leads",
+      "state": "human_review_required",
+      "ticker": "SPRU",
+      "window": [
+        "2025-05-14",
+        "2025-05-14"
+      ]
+    }
+  ],
+  "cohort": "source_backed",
+  "company_name": "SPRUCE POWER HOLDING CORP",
+  "completed_at": "2026-12-22T06:00:07Z",
+  "discovery": "SEC_FILINGS",
+  "documents": [
+    {
+      "filed": "2025-05-14",
+      "form": "8-K",
+      "sha256": "1fa4e4006121c58779fed75c5ae8cde72247470ed6070dcdf22b4d8209d5289c",
+      "url": "https://www.sec.gov/Archives/edgar/data/1772720/000162828025025332/spru-20250513.htm"
+    },
+    {
+      "filed": "2025-05-14",
+      "form": "8-K",
+      "sha256": "b811e4596459e7f1e0148d5e8b9e71df2fda49d017e8a99f5f0902f63dd2e46e",
+      "url": "https://www.sec.gov/Archives/edgar/data/1772720/000162828025025332/pressrelease_sprucepoweran.htm"
+    },
+    {
+      "filed": "2025-05-14",
+      "form": "8-K",
+      "sha256": "a1c12c460a40b5400caf9b817c6154ab83f2d069821dfab7510ac05f9495c661",
+      "url": "https://www.sec.gov/Archives/edgar/data/1772720/000162828025025583/spru-20250514.htm"
+    },
+    {
+      "filed": "2025-05-14",
+      "form": "8-K",
+      "sha256": "2f3819f9f9a1b05ddb25c7065085b00356dd84453ef48eaeb29e43f2773bc702",
+      "url": "https://www.sec.gov/Archives/edgar/data/1772720/000162828025025583/spruearningsrelease-3312025.htm"
+    },
+    {
+      "filed": "2025-05-14",
+      "form": "10-Q",
+      "sha256": "bd454f3a897cc84519fb0d67d422bb284c922fb37be2d4597ece1cfab97248b4",
+      "url": "https://www.sec.gov/Archives/edgar/data/1772720/000162828025025590/spru-20250331.htm"
+    }
+  ],
+  "duration_s": 31.22,
+  "family_runs": [
+    {
+      "action_type": "BUYBACK_OR_TENDER",
+      "case_state": "human_review_required",
+      "fields_found": [
+        "authorization_amount",
+        "buyback_method",
+        "buyback_price",
+        "currency",
+        "event_date",
+        "event_stage",
+        "status"
+      ],
+      "final_candidates": 5,
+      "issues": [
+        "official_terms_conflict",
+        "official_terms_conflict",
+        "official_terms_conflict",
+        "model_grounding_incomplete",
+        "rule_model_conflict",
+        "terms_incomplete",
+        "model_grounding_incomplete",
+        "terms_incomplete",
+        "rule_model_conflict",
+        "terms_incomplete",
+        "rule_model_conflict",
+        "terms_incomplete",
+        "terms_incomplete"
+      ],
+      "research_actions": 0,
+      "research_error": "",
+      "research_status": "ran",
+      "research_stop": "no_new_permitted_leads",
+      "seeded_candidates": 5
+    }
+  ],
+  "input": {
+    "announcement_date": "2025-05-14",
+    "task_id": "ca-0000",
+    "ticker": "SPRU"
+  },
+  "predictions": [
+    {
+      "action_type": "BUYBACK_OR_TENDER",
+      "case_state": "human_review_required",
+      "confidence": {
+        "derived_fields": [],
+        "direct_evidence": true,
+        "evidence_authority": "direct_only",
+        "level": "MEDIUM"
+      },
+      "currency_basis": "explicit",
+      "direct_evidence": true,
+      "evidence_authority": "direct_only",
+      "ex_date_basis": null,
+      "field_basis": {
+        "currency": "explicit"
+      },
+      "field_status": {
+        "authorization_amount": "PRESENT",
+        "buyback_method": "PRESENT",
+        "buyback_price": "PRESENT",
+        "buyback_ratio": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+        "currency": "PRESENT",
+        "event_date": "PRESENT",
+        "event_stage": "PRESENT",
+        "status": "PRESENT"
+      },
+      "fields": {
+        "authorization_amount": "50000000",
+        "buyback_method": "open_market",
+        "buyback_price": "$2.70 per share",
+        "buyback_ratio": null,
+        "currency": "USD",
+        "event_date": "2025-05-14",
+        "event_stage": "authorized",
+        "status": "announced"
+      },
+      "issues": [
+        "model_grounding_incomplete",
+        "official_terms_conflict",
+        "rule_model_conflict",
+        "terms_incomplete"
+      ],
+      "origin": "llm+rule",
+      "quotes": {
+        "authorization_amount": "up to $50 million",
+        "buyback_price": " in open market transactions at a weighted-average price of $2.70 per share for an aggregate purchase price of $0.8 million, inclusive ",
+        "currency": "331 0001772720 12-31 Q1 2025 false P1Y xbrli:shares iso4217:USD iso4217:USD xbrli:shares spru:contract spru:entiy xbrli:pur",
+        "event_stage": "authorized a share repurchase program",
+        "status": "uce Power Holding Corporation (NYSE: SPRU) (“Spruce”) today announced that its board of directors has authorized share repurchase"
+      },
+      "sources": [
+        {
+          "filed": "2025-05-14",
+          "form": "REGULATOR",
+          "sha256": "1fa4e4006121c58779fed75c5ae8cde72247470ed6070dcdf22b4d8209d5289c",
+          "url": "https://www.sec.gov/Archives/edgar/data/1772720/000162828025025332/spru-20250513.htm"
+        },
+        {
+          "filed": "2025-05-14",
+          "form": "REGULATOR",
+          "sha256": "b811e4596459e7f1e0148d5e8b9e71df2fda49d017e8a99f5f0902f63dd2e46e",
+          "url": "https://www.sec.gov/Archives/edgar/data/1772720/000162828025025332/pressrelease_sprucepoweran.htm"
+        },
+        {
+          "filed": "2025-05-14",
+          "form": "REGULATOR",
+          "sha256": "2f3819f9f9a1b05ddb25c7065085b00356dd84453ef48eaeb29e43f2773bc702",
+          "url": "https://www.sec.gov/Archives/edgar/data/1772720/000162828025025583/spruearningsrelease-3312025.htm"
+        },
+        {
+          "filed": "2025-05-14",
+          "form": "REGULATOR",
+          "sha256": "bd454f3a897cc84519fb0d67d422bb284c922fb37be2d4597ece1cfab97248b4",
+          "url": "https://www.sec.gov/Archives/edgar/data/1772720/000162828025025590/spru-20250331.htm"
+        },
+        {
+          "filed": "2025-05-14",
+          "form": "REGULATOR",
+          "sha256": "a1c12c460a40b5400caf9b817c6154ab83f2d069821dfab7510ac05f9495c661",
+          "url": "https://www.sec.gov/Archives/edgar/data/1772720/000162828025025583/spru-20250514.htm"
+        }
+      ],
+      "verdict_log": {
+        "authorization_amount": "confirmed",
+        "event_stage": "corrected"
+      }
+    }
+  ],
+  "routing": {
+    "families": [
+      "BUYBACK_OR_TENDER"
+    ],
+    "reasons": [
+      "routed:BUYBACK_OR_TENDER"
+    ],
+    "router_mode": "deterministic+llm",
+    "router_receipt": {
+      "cached": false,
+      "called": true,
+      "families": [
+        "BUYBACK_OR_TENDER"
+      ],
+      "input_tokens": 1381,
+      "model_id": "deepseek-v4.1-flash",
+      "output_tokens": 57,
+      "reason": "Board authorized a new $50 million share repurchase program announced May 13, 2025; earnings release and 10-Q merely recap prior activity with no new dividend or other action.",
+      "status": "ok",
+      "usage_event_id": "1d98e64f6f2441baa33885137c5b5c49"
+    },
+    "scores": {
+      "BUYBACK_OR_TENDER": 20.125,
+      "DEMERGER_OR_SPIN_OFF": 1.125,
+      "MERGER_AND_ACQUISITION": 3.375,
+      "REGULAR_CASH_DIVIDEND": 4.0
+    }
+  },
+  "task_id": "ca-0000",
+  "window": [
+    "2025-05-14",
+    "2025-05-14"
+  ]
+}

@@ -1,0 +1,775 @@
+{
+  "cases": [
+    {
+      "action_type": "MERGER_AND_ACQUISITION",
+      "case_id": "2f7d82236bb4d0cea23f0759771bf98799e28641f501e6b44b45cd3f4326d23f",
+      "documents": [
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "context_assessment": {
+            "action_type": "MERGER_AND_ACQUISITION",
+            "cached": false,
+            "called": true,
+            "document_sha256": "2d75675703ffa9f6aa554ee6ed406940b2134679745f6ce5b040f6581f73c859",
+            "field_rejections": {},
+            "input_tokens": 786,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "cash_ccy",
+              "cash_term",
+              "option_election",
+              "receiving_currency",
+              "stock_term"
+            ],
+            "output_tokens": 179,
+            "prompt_sha256": "405aaf27dd2563b01f3d2f8d0faf5e3e5e69bd7b174d08867d364b9aae575325",
+            "proposed_terms": {
+              "acquirer_identity": {
+                "alignment": "model_field_quote",
+                "quote": "SSR Mining Inc.",
+                "span": [
+                  2139,
+                  2154
+                ],
+                "value": "SSR Mining Inc."
+              },
+              "event_dates": {
+                "alignment": "model_field_quote",
+                "quote": "March 3, 2025",
+                "span": [
+                  2124,
+                  2137
+                ],
+                "value": "2025-03-03"
+              },
+              "receiving_security": {
+                "alignment": "model_field_quote",
+                "quote": "Cripple Creek & Victor gold mine",
+                "span": [
+                  2260,
+                  2292
+                ],
+                "value": "Cripple Creek & Victor gold mine"
+              },
+              "target_identity": {
+                "alignment": "model_field_quote",
+                "quote": "Cripple Creek & Victor gold mine",
+                "span": [
+                  2260,
+                  2292
+                ],
+                "value": "Cripple Creek & Victor gold mine"
+              }
+            },
+            "quote": "On March 3, 2025, SSR Mining Inc., a British Columbia corporation, announced the completion of the previously announced acquisition of the Cripple Creek & Victor gold mine from Newmont Corporation on February 28, 2025.",
+            "rejected_terms": [],
+            "span": [
+              2121,
+              2339
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "1a72c5d8fb284121b349bcddac1534fd"
+          },
+          "document_review": {
+            "receipt_id": "1a72c5d8fb284121b349bcddac1534fd",
+            "route": "MERGER_AND_ACQUISITION",
+            "status": "completed"
+          },
+          "issues": [],
+          "missing_terms": [],
+          "model_events": [
+            {
+              "component": "merger",
+              "fields": {
+                "acquirer_identity": {
+                  "value": "SSR Mining Inc."
+                },
+                "event_dates": {
+                  "value": "2025-03-03"
+                },
+                "receiving_security": {
+                  "value": "Cripple Creek & Victor gold mine"
+                },
+                "target_identity": {
+                  "value": "Cripple Creek & Victor gold mine"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "publication_date": "2025-03-03",
+          "rule_events": [
+            {
+              "component": "merger",
+              "fields": {
+                "completion_date": {
+                  "value": "2025-03-03"
+                },
+                "status": {
+                  "value": "announced"
+                },
+                "transaction_structure": {
+                  "value": "merger"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "2d75675703ffa9f6aa554ee6ed406940b2134679745f6ce5b040f6581f73c859",
+          "url": "https://www.sec.gov/Archives/edgar/data/921638/000092163825000047/ssrm-20250228.htm"
+        },
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "context_assessment": {
+            "action_type": "MERGER_AND_ACQUISITION",
+            "cached": false,
+            "called": true,
+            "document_sha256": "1a88a3ee5f63d2910f041149438b6f8bb74584042aa75c7035b5050e513c8316",
+            "field_rejections": {
+              "cash_ccy": [
+                "quote_not_unique_in_passage"
+              ],
+              "event_dates": [
+                "quote_missing_from_passage"
+              ],
+              "target_identity": [
+                "quote_missing_from_passage"
+              ]
+            },
+            "input_tokens": 794,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "option_election",
+              "receiving_currency",
+              "receiving_security",
+              "stock_term"
+            ],
+            "output_tokens": 154,
+            "prompt_sha256": "c6b060abd1ad7bcbd4fbeb71a7a82920b558d333414f0dc9ff7d2771d768c9e6",
+            "proposed_terms": {
+              "acquirer_identity": {
+                "alignment": "model_field_quote",
+                "quote": "SSR Mining",
+                "span": [
+                  482,
+                  492
+                ],
+                "value": "SSR Mining Inc."
+              },
+              "cash_term": {
+                "alignment": "model_field_quote",
+                "quote": "$100 million",
+                "span": [
+                  500,
+                  512
+                ],
+                "value": "100000000"
+              }
+            },
+            "quote": "SSR Mining made a $100 million cash payment to Newmont, with up to $175 million in additional milestone-based payments to be made in the future.",
+            "rejected_terms": [
+              "cash_ccy:quote_not_unique_in_passage",
+              "event_dates:quote_missing_from_passage",
+              "target_identity:quote_missing_from_passage"
+            ],
+            "span": [
+              482,
+              626
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "4c8fec64c1e449db815fa3ae2e04024e"
+          },
+          "document_review": {
+            "receipt_id": "4c8fec64c1e449db815fa3ae2e04024e",
+            "route": "MERGER_AND_ACQUISITION",
+            "status": "completed"
+          },
+          "issues": [
+            "model_grounding_incomplete"
+          ],
+          "missing_terms": [],
+          "model_events": [
+            {
+              "component": "merger",
+              "fields": {
+                "acquirer_identity": {
+                  "value": "SSR Mining Inc."
+                },
+                "cash_term": {
+                  "value": "100000000"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "publication_date": "2025-03-03",
+          "rule_events": [
+            {
+              "component": "merger",
+              "fields": {
+                "completion_date": {
+                  "value": "2025-02-28"
+                },
+                "status": {
+                  "value": "announced"
+                },
+                "transaction_structure": {
+                  "value": "merger"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "1a88a3ee5f63d2910f041149438b6f8bb74584042aa75c7035b5050e513c8316",
+          "url": "https://www.sec.gov/Archives/edgar/data/921638/000092163825000047/ssrminingannouncesclosingo.htm"
+        },
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "context_assessment": {
+            "action_type": "MERGER_AND_ACQUISITION",
+            "cached": false,
+            "called": true,
+            "document_sha256": "85865a4e197c367b92b5cdbcc69f7eb6df404cd299493e36ce8621f5005fada1",
+            "field_rejections": {},
+            "input_tokens": 921,
+            "kind": "unclear",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "acquirer_identity",
+              "cash_ccy",
+              "cash_term",
+              "event_dates",
+              "option_election",
+              "receiving_currency",
+              "receiving_security",
+              "stock_term",
+              "target_identity"
+            ],
+            "output_tokens": 98,
+            "prompt_sha256": "50af147565995b0091d88c3e58b583e518d797b5aa4b62c28fe9b49471c58f09",
+            "proposed_terms": {},
+            "quote": "Date of Report (Date of earliest event reported): March 2, 2025 SSR Mining Inc. (Exact name of Registrant as Specified in Its Charter)",
+            "rejected_terms": [],
+            "span": [
+              231,
+              365
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "27f2654c24d64753b2d4b22208c4e55f"
+          },
+          "document_review": {
+            "receipt_id": "27f2654c24d64753b2d4b22208c4e55f",
+            "route": "MERGER_AND_ACQUISITION",
+            "status": "completed"
+          },
+          "issues": [],
+          "missing_terms": [],
+          "model_events": [],
+          "publication_date": "2025-03-03",
+          "rule_events": [
+            {
+              "component": "merger",
+              "fields": {
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "85865a4e197c367b92b5cdbcc69f7eb6df404cd299493e36ce8621f5005fada1",
+          "url": "https://www.sec.gov/Archives/edgar/data/921638/000092163825000049/ssrm-20250302.htm"
+        },
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "context_assessment": {
+            "action_type": "MERGER_AND_ACQUISITION",
+            "cached": false,
+            "called": true,
+            "document_sha256": "4b8a141f3e62d6b8e6c6d1af2f7f4b31122e2be583be09ad2d6e1c5db42726a0",
+            "field_rejections": {},
+            "input_tokens": 884,
+            "kind": "other_security",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "acquirer_identity",
+              "cash_ccy",
+              "cash_term",
+              "event_dates",
+              "option_election",
+              "receiving_currency",
+              "receiving_security",
+              "stock_term",
+              "target_identity"
+            ],
+            "output_tokens": 156,
+            "prompt_sha256": "2ff5361fbbad069986ebe3393f10045b747302545be871e48f9749718e45605d",
+            "proposed_terms": {},
+            "quote": "SSR MINING TO VOLUNTARILY DELIST FROM ASX DENVER - SSR Mining Inc. (Nasdaq/TSX: SSRM, ASX: SSR) (\"SSR Mining\" or the “Company\") announces that the Company has requested and received formal approval from the Australian Securities Exchange (“ASX”) to be removed from the official list of ASX entities pursuant to ASX Listing Rule 17.11 (“Delisting”).",
+            "rejected_terms": [],
+            "span": [
+              129,
+              477
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "c6b6ffc6975248ce967e89e484e6c312"
+          },
+          "document_review": {
+            "receipt_id": "c6b6ffc6975248ce967e89e484e6c312",
+            "route": "MERGER_AND_ACQUISITION",
+            "status": "completed"
+          },
+          "issues": [
+            "rule_model_conflict"
+          ],
+          "missing_terms": [],
+          "model_events": [],
+          "publication_date": "2025-03-03",
+          "rule_events": [
+            {
+              "component": "merger",
+              "fields": {
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "4b8a141f3e62d6b8e6c6d1af2f7f4b31122e2be583be09ad2d6e1c5db42726a0",
+          "url": "https://www.sec.gov/Archives/edgar/data/921638/000092163825000049/ssrminingtovoluntarilydeli.htm"
+        }
+      ],
+      "issues": [
+        {
+          "reason": "model_grounding_incomplete",
+          "sha256": "1a88a3ee5f63d2910f041149438b6f8bb74584042aa75c7035b5050e513c8316",
+          "url": "https://www.sec.gov/Archives/edgar/data/921638/000092163825000047/ssrminingannouncesclosingo.htm"
+        },
+        {
+          "reason": "rule_model_conflict",
+          "sha256": "4b8a141f3e62d6b8e6c6d1af2f7f4b31122e2be583be09ad2d6e1c5db42726a0",
+          "url": "https://www.sec.gov/Archives/edgar/data/921638/000092163825000049/ssrminingtovoluntarilydeli.htm"
+        }
+      ],
+      "latest_known_candidate_publication": "2025-03-03",
+      "official_verdict": null,
+      "open_review_ids": [
+        "79a29483c8c15012e94cf283dad79f9581ab16191235cad96f8af68fa383714f",
+        "b8a35b82a88136df49cacde00c050f44f10bb31808f7feb8a74677521218ce68"
+      ],
+      "research_audit_head": "724f7ce4b22110e27d4bbf3eb121f32fc65ee1475422c6f904af80ce8c053ffa",
+      "research_followup": {
+        "action": "find_corroborating_official_terms",
+        "document": "2d75675703ffa9f6aa554ee6ed406940b2134679745f6ce5b040f6581f73c859",
+        "event_key": "9e0836ff6903d95bdbc16a8f8ebe4b309ce60c3c96365d4a97b9107308b01b39",
+        "fields": {
+          "completion_date": "2025-03-03",
+          "status": "announced",
+          "transaction_structure": "merger"
+        },
+        "missing": [
+          "acquirer_identity",
+          "cash_ccy",
+          "cash_term",
+          "option_election",
+          "receiving_currency",
+          "receiving_security",
+          "stock_term",
+          "target_identity"
+        ],
+        "published": "2025-03-03"
+      },
+      "revision": "9e983052d0477a7e1c4df774681eeaff7b9608af522eac0fde055f4575c1d236",
+      "scope_complete": false,
+      "search_continuation": {
+        "blocked_hosts": [],
+        "frontier": [],
+        "state": "waiting_sources"
+      },
+      "search_stop": "no_new_permitted_leads",
+      "state": "human_review_required",
+      "ticker": "SSRM",
+      "window": [
+        "2025-03-03",
+        "2025-03-03"
+      ]
+    },
+    {
+      "action_type": "DELISTING",
+      "case_id": "da7eed75560b7cc34b068cbc7ff206b65f3ae7c52969914cd4755d89dfbacce6",
+      "documents": [
+        {
+          "action_type": "DELISTING",
+          "context_assessment": {
+            "action_type": "DELISTING",
+            "cached": false,
+            "called": true,
+            "document_sha256": "85865a4e197c367b92b5cdbcc69f7eb6df404cd299493e36ce8621f5005fada1",
+            "field_rejections": {},
+            "input_tokens": 563,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "effective_date"
+            ],
+            "output_tokens": 207,
+            "prompt_sha256": "d091343a270c28c7be5affc9725e308325f06fcb4e043404cc2b05048af97fa4",
+            "proposed_terms": {
+              "delisting_effective_date": {
+                "alignment": "model_field_quote",
+                "quote": "the Delisting will occur on April 8, 2025",
+                "span": [
+                  2457,
+                  2498
+                ],
+                "value": "2025-04-08"
+              },
+              "exchange": {
+                "alignment": "model_field_quote",
+                "quote": "Australian Securities Exchange (“ASX”)",
+                "span": [
+                  2290,
+                  2328
+                ],
+                "value": "ASX"
+              },
+              "last_trading_date": {
+                "alignment": "model_field_quote",
+                "quote": "cease to trade on the ASX at the close of trade on April 4, 2025",
+                "span": [
+                  2572,
+                  2636
+                ],
+                "value": "2025-04-04"
+              }
+            },
+            "quote": "announced that the Company has requested and received formal approval from the Australian Securities Exchange (“ASX”) to be removed from the official list of ASX entities pursuant to ASX Listing Rule 17.11 (“Delisting”). The Company expects that the Delisting will occur on April 8, 2025. The Company’s CHESS depositary interests (“CDIs”) will be suspended and cease to trade on the ASX at the close of trade on April 4, 2025.",
+            "rejected_terms": [],
+            "span": [
+              2211,
+              2637
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "b3b44c009a8f4bcdb369e2989e853b78"
+          },
+          "document_review": {
+            "receipt_id": "b3b44c009a8f4bcdb369e2989e853b78",
+            "route": "DELISTING",
+            "status": "completed"
+          },
+          "issues": [],
+          "missing_terms": [],
+          "model_events": [
+            {
+              "component": "delisting",
+              "fields": {
+                "delisting_effective_date": {
+                  "value": "2025-04-08"
+                },
+                "exchange": {
+                  "value": "ASX"
+                },
+                "last_trading_date": {
+                  "value": "2025-04-04"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "publication_date": "2025-03-03",
+          "rule_events": [
+            {
+              "component": "delisting",
+              "fields": {
+                "affected_exchange": {
+                  "value": "ASX"
+                },
+                "exchange": {
+                  "value": "ASX"
+                },
+                "reason": {
+                  "value": "provisions: ¨ Written communications pursuant to Rule 425 under the Securities Act (17 CFR 230"
+                },
+                "status": {
+                  "value": "announced"
+                },
+                "voluntary": {
+                  "value": true
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "85865a4e197c367b92b5cdbcc69f7eb6df404cd299493e36ce8621f5005fada1",
+          "url": "https://www.sec.gov/Archives/edgar/data/921638/000092163825000049/ssrm-20250302.htm"
+        },
+        {
+          "action_type": "DELISTING",
+          "context_assessment": {
+            "action_type": "DELISTING",
+            "cached": false,
+            "called": true,
+            "document_sha256": "4b8a141f3e62d6b8e6c6d1af2f7f4b31122e2be583be09ad2d6e1c5db42726a0",
+            "field_rejections": {
+              "exchange": [
+                "quote_not_unique_in_passage"
+              ]
+            },
+            "input_tokens": 962,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "effective_date"
+            ],
+            "output_tokens": 148,
+            "prompt_sha256": "a352c51d71343e4908ccb1ad8e0b0efe2c1ef88fe2c49928988133638363c8bb",
+            "proposed_terms": {
+              "delisting_effective_date": {
+                "alignment": "model_field_quote",
+                "quote": "8 April, 2025",
+                "span": [
+                  1861,
+                  1874
+                ],
+                "value": "2025-04-08"
+              },
+              "last_trading_date": {
+                "alignment": "model_field_quote",
+                "quote": "4 April, 2025",
+                "span": [
+                  1712,
+                  1725
+                ],
+                "value": "2025-04-04"
+              }
+            },
+            "quote": "4 April, 2025 (Suspension Date) • Last day of trading for CDIs on the ASX • CDIs are suspended from official quotation after close of market trading 8 April, 2025 (Delisting Date) • The Company will be removed from the official list of ASX entities at the close of market trading",
+            "rejected_terms": [
+              "exchange:quote_not_unique_in_passage"
+            ],
+            "span": [
+              1712,
+              1991
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "a7af56c0f27047c781e0cdc6a9558936"
+          },
+          "document_review": {
+            "receipt_id": "a7af56c0f27047c781e0cdc6a9558936",
+            "route": "DELISTING",
+            "status": "completed"
+          },
+          "issues": [
+            "model_grounding_incomplete"
+          ],
+          "missing_terms": [],
+          "model_events": [
+            {
+              "component": "delisting",
+              "fields": {
+                "delisting_effective_date": {
+                  "value": "2025-04-08"
+                },
+                "last_trading_date": {
+                  "value": "2025-04-04"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "publication_date": "2025-03-03",
+          "rule_events": [
+            {
+              "component": "delisting",
+              "fields": {
+                "reason": {
+                  "value": "the Delisting from the ASX, the Company’s common shares (“Shares”) will continue to be traded on the Nasdaq and the Toronto Stock Exchange (“TSX”) under the trading symbol ‘SSRM’"
+                },
+                "status": {
+                  "value": "announced"
+                },
+                "voluntary": {
+                  "value": true
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "4b8a141f3e62d6b8e6c6d1af2f7f4b31122e2be583be09ad2d6e1c5db42726a0",
+          "url": "https://www.sec.gov/Archives/edgar/data/921638/000092163825000049/ssrminingtovoluntarilydeli.htm"
+        },
+        {
+          "action_type": "DELISTING",
+          "context_assessment": {
+            "action_type": "DELISTING",
+            "cached": false,
+            "called": true,
+            "document_sha256": "2d75675703ffa9f6aa554ee6ed406940b2134679745f6ce5b040f6581f73c859",
+            "field_rejections": {},
+            "input_tokens": 702,
+            "kind": "unclear",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "delisting_effective_date",
+              "effective_date",
+              "exchange",
+              "last_trading_date"
+            ],
+            "output_tokens": 56,
+            "prompt_sha256": "efcfed34a4a7ec5f15e1291c6ec582e06d34ea63e77083e3c79c982d4831a4ea",
+            "proposed_terms": {},
+            "quote": "Securities registered pursuant to Section 12(b) of the Act: Ti",
+            "rejected_terms": [],
+            "span": [
+              1338,
+              1400
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "6967b07ba0d34d24910f5173813ec738"
+          },
+          "document_review": {
+            "receipt_id": "6967b07ba0d34d24910f5173813ec738",
+            "route": "DELISTING",
+            "status": "completed"
+          },
+          "issues": [],
+          "missing_terms": [],
+          "model_events": [],
+          "publication_date": "2025-03-03",
+          "rule_events": [
+            {
+              "component": "delisting",
+              "fields": {
+                "reason": {
+                  "value": "provisions: ¨ Written communications pursuant to Rule 425 under the Securities Act (17 CFR 230"
+                },
+                "status": {
+                  "value": "announced"
+                },
+                "voluntary": {
+                  "value": false
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "2d75675703ffa9f6aa554ee6ed406940b2134679745f6ce5b040f6581f73c859",
+          "url": "https://www.sec.gov/Archives/edgar/data/921638/000092163825000047/ssrm-20250228.htm"
+        },
+        {
+          "action_type": "DELISTING",
+          "context_assessment": {
+            "action_type": "DELISTING",
+            "cached": false,
+            "called": true,
+            "document_sha256": "1a88a3ee5f63d2910f041149438b6f8bb74584042aa75c7035b5050e513c8316",
+            "field_rejections": {},
+            "input_tokens": 674,
+            "kind": "other_security",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "delisting_effective_date",
+              "effective_date",
+              "exchange",
+              "last_trading_date"
+            ],
+            "output_tokens": 119,
+            "prompt_sha256": "f9bc8351f58453ffd3971d0bbe16c1bdb6e1c14ea4e1959c915e65a917c7ffec",
+            "proposed_terms": {},
+            "quote": "SSR Mining Inc. (Nasdaq/TSX: SSRM; ASX: SSR) (“SSR Mining” or the “Company”) is pleased to announce the completion of the previously announced acquisition (the “Transaction”) of the Cripple Creek & Victor (“CC&V”) gold mine from Newmont Corporation (“Newmont”) on February 28, 2025.",
+            "rejected_terms": [],
+            "span": [
+              161,
+              443
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "db72af1c36be4a598b2c4b3988646885"
+          },
+          "document_review": {
+            "receipt_id": "db72af1c36be4a598b2c4b3988646885",
+            "route": "DELISTING",
+            "status": "completed"
+          },
+          "issues": [
+            "rule_model_conflict"
+          ],
+          "missing_terms": [],
+          "model_events": [],
+          "publication_date": "2025-03-03",
+          "rule_events": [
+            {
+              "component": "delisting",
+              "fields": {
+                "reason": {
+                  "value": "we can give no assurance that they will prove to be correct"
+                },
+                "status": {
+                  "value": "announced"
+                },
+                "voluntary": {
+                  "value": false
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "1a88a3ee5f63d2910f041149438b6f8bb74584042aa75c7035b5050e513c8316",
+          "url": "https://www.sec.gov/Archives/edgar/data/921638/000092163825000047/ssrminingannouncesclosingo.htm"
+        }
+      ],
+      "issues": [
+        {
+          "reason": "model_grounding_incomplete",
+          "sha256": "4b8a141f3e62d6b8e6c6d1af2f7f4b31122e2be583be09ad2d6e1c5db42726a0",
+          "url": "https://www.sec.gov/Archives/edgar/data/921638/000092163825000049/ssrminingtovoluntarilydeli.htm"
+        },
+        {
+          "reason": "rule_model_conflict",
+          "sha256": "1a88a3ee5f63d2910f041149438b6f8bb74584042aa75c7035b5050e513c8316",
+          "url": "https://www.sec.gov/Archives/edgar/data/921638/000092163825000047/ssrminingannouncesclosingo.htm"
+        }
+      ],
+      "latest_known_candidate_publication": "2025-03-03",
+      "official_verdict": null,
+      "open_review_ids": [
+        "5488063949717531fa4933b84c6a6da07cf27717cb2d2a79347bfbd4fe70da25",
+        "7a07caef2e6de68b1182ab30bed147316c2eecf85731da3c7d2ef2bc4bdea738"
+      ],
+      "research_audit_head": "c27a1cd8ae3ec7c2948d4a00c37c291a520feb6bd85f30879834d9d97610eb4f",
+      "research_followup": {
+        "action": "find_corroborating_official_terms",
+        "document": "85865a4e197c367b92b5cdbcc69f7eb6df404cd299493e36ce8621f5005fada1",
+        "event_key": "fa6f0366674e304231718ba4db4a7d0ee07402dcb9526ef459902fc64d3dc3a7",
+        "fields": {
+          "affected_exchange": "ASX",
+          "exchange": "ASX",
+          "reason": "provisions: ¨ Written communications pursuant to Rule 425 under the Securities Act (17 CFR 230",
+          "status": "announced",
+          "voluntary": true
+        },
+        "missing": [
+          "delisting_effective_date"
+        ],
+        "published": "2025-03-03"
+      },
+      "revision": "224236bbe515384f60e53f4d81d73bc257a804dff3261c1d864a8aae83c9b5a9",
+      "scope_complete": false,
+      "search_continuation": {
+        "blocked_hosts": [],
+        "frontier": [],
+        "state": "waiting_sources"
+      },
+      "search_stop": "no_new_permitted_leads",
+      "state": "human_review_required",
+      "ticker": "SSRM",
+      "window": [
+        "2025-03-03",
+        "2025-03-03"
+      ]
+    }
+  ],
+  "task_count": 1
+}

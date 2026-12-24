@@ -1,0 +1,181 @@
+{
+  "by_action_type": {
+    "BUYBACK_OR_TENDER": {
+      "completeness": {
+        "A": 0,
+        "B": 0,
+        "C": 1,
+        "D": 0,
+        "accuracy": 0.0,
+        "complete_with_status_issues": 0,
+        "evaluated": 1,
+        "event_found_fields_incomplete": 1,
+        "event_missing": 0,
+        "metric_version": "required-completeness-v1",
+        "passed": 0,
+        "value_and_status_passed": 0
+      },
+      "derived_field_count": 0,
+      "direct_evidence_events": 1,
+      "event_found": 1,
+      "event_recall": 1.0,
+      "events": 1,
+      "fabricated_fields": 0,
+      "status_accuracy": 0.3333333333333333,
+      "status_hits": 1,
+      "status_total": 3,
+      "strict_explicit_value_accuracy": null,
+      "strict_explicit_value_hits": 0,
+      "value_accuracy": null,
+      "value_hits": 0,
+      "value_total": 0
+    }
+  },
+  "dual_metrics": {
+    "contract": {
+      "description": "Allows US T+1 ex_date derivation and amount-adjacent symbol currency derivation",
+      "value_accuracy": null,
+      "value_hits": 0,
+      "value_total": 0
+    },
+    "strict_explicit": {
+      "derived_field_count": 0,
+      "description": "Counts only explicit/direct evidence (excludes symbol_derived, context_derived, t_plus_1_derived)",
+      "direct_evidence_events": 1,
+      "value_accuracy": null,
+      "value_hits": 0,
+      "value_total": 0
+    }
+  },
+  "model_config": {
+    "configuration": "ready",
+    "endpoint_host": "dashscope.aliyuncs.com",
+    "model_id": "deepseek-v4.1-flash",
+    "network_requests": 0,
+    "request_profile": "chat",
+    "tls_ca_count": 37,
+    "tls_trust_store": "python_default",
+    "transport": "python"
+  },
+  "overall": {
+    "completeness": {
+      "A": 0,
+      "B": 0,
+      "C": 1,
+      "D": 0,
+      "accuracy": 0.0,
+      "complete_with_status_issues": 0,
+      "evaluated": 1,
+      "event_found_fields_incomplete": 1,
+      "event_missing": 0,
+      "metric_version": "required-completeness-v1",
+      "passed": 0,
+      "value_and_status_passed": 0
+    },
+    "derived_field_count": 0,
+    "direct_evidence_events": 1,
+    "event_found": 1,
+    "event_recall": 1.0,
+    "events": 1,
+    "fabricated_fields": 0,
+    "status_accuracy": 0.3333333333333333,
+    "status_hits": 1,
+    "status_total": 3,
+    "strict_explicit_value_accuracy": null,
+    "strict_explicit_value_hits": 0,
+    "value_accuracy": null,
+    "value_hits": 0,
+    "value_total": 0
+  },
+  "rows": [
+    {
+      "action_type": "BUYBACK_OR_TENDER",
+      "completeness_group": "C",
+      "derived_field_count": 0,
+      "direct_evidence": true,
+      "engine_action_type": "BUY_BACK",
+      "engine_scorable": true,
+      "event_found": true,
+      "fabricated_fields": 0,
+      "fields": {
+        "buyback_price": {
+          "gt_status": "UNRESOLVED",
+          "gt_value": null,
+          "predicted_basis": null,
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_value": null,
+          "status_ok": false,
+          "strict_explicit_ok": null,
+          "value_ok": null
+        },
+        "buyback_ratio": {
+          "gt_status": "UNRESOLVED",
+          "gt_value": null,
+          "predicted_basis": null,
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_value": null,
+          "status_ok": false,
+          "strict_explicit_ok": null,
+          "value_ok": null
+        },
+        "event_date": {
+          "gt_status": "UNRESOLVED",
+          "gt_value": null,
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": "2026-02-26",
+          "status_ok": true,
+          "strict_explicit_ok": null,
+          "value_ok": null
+        }
+      },
+      "prediction_count": 2,
+      "reference_id": "CA-buyback_or_tender-16-review02-20260226",
+      "same_day_subset": false,
+      "schema_issues": [],
+      "status_accuracy": 0.3333333333333333,
+      "status_hits": 1,
+      "status_total": 3,
+      "strict_explicit_value_accuracy": null,
+      "strict_explicit_value_hits": 0,
+      "value_accuracy": null,
+      "value_hits": 0,
+      "value_total": 0
+    }
+  ],
+  "schema_validation": {
+    "issue_rows": 0,
+    "issues": [],
+    "same_day_subset_rows": 0,
+    "valid": true
+  },
+  "usage": {
+    "by_operation": {
+      "inspect_buyback_context": {
+        "cached": 0,
+        "calls": 1,
+        "input_tokens": 629,
+        "output_tokens": 112,
+        "skipped": 0
+      },
+      "inspect_merger_context": {
+        "cached": 0,
+        "calls": 1,
+        "input_tokens": 1256,
+        "output_tokens": 366,
+        "skipped": 0
+      },
+      "route_ca_families": {
+        "cached": 0,
+        "calls": 1,
+        "input_tokens": 590,
+        "output_tokens": 33,
+        "skipped": 0
+      }
+    },
+    "cached_calls": 0,
+    "calls": 3,
+    "input_tokens": 2475,
+    "output_tokens": 511
+  }
+}
