@@ -19,6 +19,8 @@ from d2d.research_tools import action,execute,markup_options,xml_options,redirec
 from d2d.model import SourceType
 from d2d.research_resolution import build_cases
 from d2d.transport import _connect_public
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from test_content import make_pdf
 
 class Choice:
@@ -340,8 +342,12 @@ class InvestigatorTests(unittest.TestCase):
         self.assertEqual(result['outcome'],'issuer_origin_confirmed')
         self.assertEqual(result['confirmed_origins'][self.host]['home'],self.home)
         self.assertIsNone(result['candidate'])
+        # A unique explicitly designated IR site outranks a corporate subsite.
         clash=self.put(opt['url'],html+'<p>Our corporate website is at https://second.test/.</p></body></html>')
-        self.assertFalse(pinned_origins(self.cache,row,opt['url'],clash['sha256'],self.end))
+        self.assertEqual(pinned_origins(self.cache,row,opt['url'],clash['sha256'],self.end)[self.host]['home'],self.home)
+        # Two conflicting explicitly designated IR sites still require review.
+        clash2=self.put(opt['url'],html+'<p>Our investor relations website is at https://ir2.issuer.test/.</p></body></html>')
+        self.assertEqual(pinned_origins(self.cache,row,opt['url'],clash2['sha256'],self.end),{})
 
     def test_release_shell_recovers_only_a_linked_same_origin_article(self):
         shell = self.base+'/board-dividend-shell'

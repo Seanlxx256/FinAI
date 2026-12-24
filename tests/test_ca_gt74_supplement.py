@@ -6,6 +6,7 @@ import tempfile
 import unittest
 
 from tools.supplement_ca_gt74 import build, validate_decision
+from d2d.hashing import sha256_text_matches
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -26,7 +27,7 @@ class GT74SupplementTests(unittest.TestCase):
         cls.decisions = read(ROOT / "data/ca-gt74/decisions-followup-02.json")["decisions"]
 
     def test_baseline_hash_and_unrelated_roots_unchanged(self):
-        self.assertEqual(hashlib.sha256(self.base.read_bytes()).hexdigest(), self.gt["parent_gt_sha256"])
+        self.assertTrue(sha256_text_matches(self.base, self.gt["parent_gt_sha256"]))
         target_ids = {t["reference_id"] for t in self.targets}
         for old in self.old["references"]:
             if old.get("root_reference_id", old["reference_id"]) not in target_ids:
@@ -34,7 +35,7 @@ class GT74SupplementTests(unittest.TestCase):
         lifecycle = read(ROOT / "data/ca-lifecycle-groundtruth-v1.1-followup-02.json")
         parent = ROOT / lifecycle["parent_gt"]
         parent_events = read(parent)["events"]
-        self.assertEqual(lifecycle["parent_gt_sha256"], hashlib.sha256(parent.read_bytes()).hexdigest())
+        self.assertTrue(sha256_text_matches(parent, lifecycle["parent_gt_sha256"]))
         self.assertEqual(lifecycle["events"][:len(parent_events)], parent_events)
 
     def test_74_roots_partition_without_claiming_new_score(self):

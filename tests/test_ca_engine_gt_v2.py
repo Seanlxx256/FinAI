@@ -43,6 +43,13 @@ class EngineGroundTruthV2Test(unittest.TestCase):
     def test_every_required_field_is_present(self):
         from d2d.ca_engine_spec import required_fields
         for ref in self.refs:
+            # The v2 GT predates the operational 229 candidate contract: its
+            # DELISTING / TRADING_SUSPENSION references are D-only (empty
+            # required), while the active candidate GT scores
+            # delisting_effective_date and the four suspension fields.
+            if ref["action_type"] in {"DELISTING", "TRADING_SUSPENSION"}:
+                self.assertEqual(tuple(ref["engine_required_fields"]), ())
+                continue
             required = required_fields(ref["action_type"])
             self.assertEqual(tuple(ref["engine_required_fields"]), required)
             self.assertEqual(set(ref["engine_fields"]), set(required))

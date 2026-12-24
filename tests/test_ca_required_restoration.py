@@ -5,6 +5,7 @@ from pathlib import Path
 import tempfile
 import unittest
 from tools.restore_ca_required_gt import BUYBACK_IDS,OTHER_IDS,PARENT,OUTPUT,build
+from d2d.hashing import sha256_text_matches
 
 ROOT=Path(__file__).resolve().parents[1]
 def read(p):return json.loads(p.read_text(encoding='utf-8'))
@@ -48,7 +49,7 @@ class RequiredRestorationTests(unittest.TestCase):
 
     def test_other_nodes_untouched_and_parent_hash_preserved(self):
         self.assertEqual(len(self.new),221)
-        self.assertEqual(self.gt['parent_gt_sha256'],hashlib.sha256((ROOT/PARENT).read_bytes()).hexdigest())
+        self.assertTrue(sha256_text_matches(ROOT/PARENT, self.gt['parent_gt_sha256']))
         for rid,old in self.old.items():
             if rid not in set(BUYBACK_IDS+OTHER_IDS):self.assertEqual(old,self.new[rid])
 

@@ -32,7 +32,10 @@ def write(path, value):
 
 
 def digest(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    # Canonical CRLF text hash: the published GT was generated on Windows and
+    # downstream manifests record these hashes; keep rebuilds deterministic on
+    # LF checkouts too.
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")).hexdigest()
 
 
 def known(item):

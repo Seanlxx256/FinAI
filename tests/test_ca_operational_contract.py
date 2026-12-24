@@ -38,7 +38,11 @@ class OperationalContractTests(unittest.TestCase):
     def test_new_delisting_fields_are_scored(self):
         req=ENGINE_REQUIRED_FIELDS['DELISTING']
         vals={'last_trading_date':'2025-09-01','delisting_effective_date':'2025-09-02','affected_exchange':'Nasdaq','issuer_identity':{'ticker':'TEST'}}
-        ref={'reference_id':'new','action_type':'DELISTING','engine_applicable':True,'engine_fields':{k:{'value':v,'status':'PRESENT'} for k,v in vals.items()}}
+        # The active 229 candidate GT scores delisting_effective_date only;
+        # other operational fields remain available in extraction output but
+        # are not unknown schema fields in the candidate's engine_fields.
+        self.assertEqual(req, ('delisting_effective_date',))
+        ref={'reference_id':'new','action_type':'DELISTING','engine_applicable':True,'engine_fields':{k:{'value':vals[k],'status':'PRESENT'} for k in req}}
         result=evaluate_engine_reference(ref,[{'action_type':'DELISTING','fields':vals}])
         self.assertEqual(result['completeness_group'],'A')
 

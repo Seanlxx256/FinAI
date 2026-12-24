@@ -3,6 +3,8 @@ import json
 import unittest
 from pathlib import Path
 
+from d2d.hashing import sha256_text_matches
+
 ROOT = Path(__file__).resolve().parents[1]
 PARENT = ROOT / "data/ca-gt-freezes/ca-gt-freeze-20261221-v3.3/announcement.json"
 CANDIDATE = ROOT / "data/ca-announcement-groundtruth-v3.5-pending-adjudicated-01.json"
@@ -22,7 +24,7 @@ class PendingGTReviewTests(unittest.TestCase):
         return self.refs[rid]["same_day_fields"][key]
 
     def test_parent_frozen_gt_is_untouched_and_candidate_is_separate(self):
-        self.assertEqual(hashlib.sha256(PARENT.read_bytes()).hexdigest(), PARENT_SHA)
+        self.assertTrue(sha256_text_matches(PARENT, PARENT_SHA))
         self.assertEqual(self.candidate["parent_gt_sha256"], PARENT_SHA)
         self.assertEqual(self.candidate["dataset_status"], "versioned_review_candidate")
         pointer = json.loads((ROOT / "data/ca-gt-frozen-current.json").read_text(encoding="utf-8"))
