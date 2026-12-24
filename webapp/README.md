@@ -6,6 +6,8 @@
 
 页面主正确率为 **(A+B)/(A+B+C)**，当前 **219/229 = 95.6%**，A/B/C/D = **131/88/10/0**。A=全部适用required正确有值，B=当日可得required全部找对但部分未披露，C=未找全/取错；D为不参与引擎字段评分的记录，单列排除。页面按类型显示A/B/C/D，行详情显示分组。原有事件召回、字段值/状态准确率、误填和显式证据指标仍作诊断，A/B不代表无误填或自动READY。
 
+> **2026-12-24 KPI note:** 本页的 219/229 是**离线修复后的组合诊断快照**，不是 agent 自主主成绩。主 KPI 改为无后处理补丁的 live baseline（[协议](../docs/ca-live-baseline-protocol-20261224.md)）；最近一次 raw live 为 176/229，新 live 基线待模型凭据恢复后运行。
+
 **口径**：这是 229 条 review-candidate GT 上的**组合修复成绩**，不是重跑一轮 229 全量 live：原始 229 live 176/229 → 确定性 C 修复 199/229 → 8 条目标 live 复测 207/229 → SEC T+1 定向复测 209/229 → 2026-12-24 确定性 residual repair 219/229。GT 仍为 `REVIEW_CANDIDATE_NOT_FROZEN`，冻结指针未改。详情见 [229 快照说明](../reports/ca-11-blind-snapshot/README.md) 与 [residual repair 报告](../reports/ca-229-residual-repair-20261224/README.md)。本文件下方 2026-12-18 及更早的历史段落保留原貌，当前数字以本段和 `webapp/data.json` 为准。完整评分规范见 [设计文档](../docs/ca-required-completeness-scoring-20261218.md)。
 
 ## 数据来源（均可复现）

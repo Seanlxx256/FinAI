@@ -2,6 +2,15 @@
 
 Published: 2026-12-24
 
+> **Metric policy note (2026-12-24).** This 219/229 snapshot is an
+> **offline-repaired, combined diagnostic upper bound**, not the autonomous
+> agent's primary score. From now on the primary KPI is the
+> **no-postprocessing live baseline** produced by
+> `tools/run_ca_live_baseline.py` (see
+> [the live-baseline protocol](../../docs/ca-live-baseline-protocol-20261224.md)).
+> The last raw all-live baseline remains **176/229**; the new live baseline has
+> not yet been run because the local model credential is spend-limited.
+
 ## Headline
 
 Required-completeness primary score (D excluded):

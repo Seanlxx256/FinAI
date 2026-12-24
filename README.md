@@ -7,6 +7,13 @@
 > live run; GT is **not frozen**. See also
 > [`reports/ca-229-residual-repair-20261224/README.md`](reports/ca-229-residual-repair-20261224/README.md).
 > Sections below retain the 2026-11-30 / earlier state; §0 is historical.
+>
+> **KPI policy (2026-12-24):** 219/229 is a combined **diagnostic upper bound**,
+> not the agent's primary score. The primary KPI is the no-postprocessing live
+> baseline from `tools/run_ca_live_baseline.py`; protocol in
+> [`docs/ca-live-baseline-protocol-20261224.md`](docs/ca-live-baseline-protocol-20261224.md).
+> Last raw all-live baseline: 176/229. The new live baseline is pending a
+> working model credential.
 
 CA Evidence is an independent Python project for finding, extracting, and verifying
 corporate actions from documentary evidence. The implemented verification
