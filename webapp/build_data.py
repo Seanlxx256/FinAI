@@ -1253,7 +1253,7 @@ def build_ca11_blind(blind_dir: Path | None = None, gt_path: Path | None = None)
                 "low_confidence_count": rq.get("low_confidence_count", 0),
                 "gt_pending_count": rq.get("gt_pending_count", 0),
                 "policy": rq.get("policy"),
-                "path": "reports/ca-11-blind-snapshot/review-queue.json",
+                "path": f"{src_rel}/review-queue.json",
             }
         except (OSError, ValueError):
             review_queue = {}

@@ -34,7 +34,7 @@ class AllSuitesWebappTests(unittest.TestCase):
         self.assertEqual(self.s["holdout"]["recovered"], ["CAT", "GIS", "LMT", "MDT", "MO", "PCAR", "QCOM", "UNP", "UPS"])
         self.assertEqual(self.s["holdout"]["field_accuracy_auto"]["record_date"], 14)
         self.assertEqual(self.s["holdout"]["field_accuracy_registry_off"]["record_date"], 5)
-        self.assertEqual(self.s["holdout"]["auto_wall_minutes"], 16.2)
+        self.assertEqual(self.s["holdout"]["auto_wall_minutes"], 14.1)
 
     def test_canada_expanded_and_english(self):
         cx = [r for r in self.rows if r.get("suite") == "canada_expanded"]
@@ -52,12 +52,12 @@ class AllSuitesWebappTests(unittest.TestCase):
 
     def test_ca11_completeness_and_all_verified(self):
         c = self.s["ca11_blind"]["completeness"]
-        self.assertEqual([c[k] for k in ("A", "B", "C", "D")], [131, 88, 10, 0])
-        self.assertEqual((c["passed"], c["evaluated"]), (219, 229))
-        self.assertAlmostEqual(c["accuracy"], 219 / 229)
-        self.assertEqual(c["value_and_status_passed"], 204)
-        self.assertEqual(c["complete_with_status_issues"], 15)
-        self.assertEqual((c["event_missing"], c["event_found_fields_incomplete"]), (3, 7))
+        self.assertEqual([c[k] for k in ("A", "B", "C", "D")], [119, 87, 23, 0])
+        self.assertEqual((c["passed"], c["evaluated"]), (206, 229))
+        self.assertAlmostEqual(c["accuracy"], 206 / 229)
+        self.assertEqual(c["value_and_status_passed"], 193)
+        self.assertEqual(c["complete_with_status_issues"], 13)
+        self.assertEqual((c["event_missing"], c["event_found_fields_incomplete"]), (10, 13))
         groups = {}
         for r in self.rows:
             if r.get("suite") == "ca11_blind":
@@ -65,10 +65,10 @@ class AllSuitesWebappTests(unittest.TestCase):
         # 229 candidates no longer contain D-only rows (old D delisting/suspension
         # universe is now scored in the candidate GT), so D is absent from the
         # row group counter.
-        self.assertEqual(groups, {"A": 131, "B": 88, "C": 10})
-        self.assertEqual(self.s["ca11_blind"]["verified"], 209)
-        self.assertEqual(self.s["all_verified"], 314)
-        self.assertEqual(sum(1 for r in self.rows if r["status"] == "verified"), 314)
+        self.assertEqual(groups, {"A": 119, "B": 87, "C": 23})
+        self.assertEqual(self.s["ca11_blind"]["verified"], 198)
+        self.assertEqual(self.s["all_verified"], 303)
+        self.assertEqual(sum(1 for r in self.rows if r["status"] == "verified"), 303)
 
     def test_legacy_and_ca11_unchanged(self):
         self.assertEqual(sum(1 for r in self.rows if r.get("suite") == "ca11_blind"), 229)
@@ -77,7 +77,7 @@ class AllSuitesWebappTests(unittest.TestCase):
         self.assertEqual(self.s["overall_pass"], 67)
         self.assertEqual(self.s["overall_cases"], 80)
         self.assertEqual(self.s["ca11_blind"]["events"], 229)
-        self.assertEqual(self.s["ca11_blind"]["event_found"], 226)
+        self.assertEqual(self.s["ca11_blind"]["event_found"], 219)
 
 
 if __name__ == "__main__":

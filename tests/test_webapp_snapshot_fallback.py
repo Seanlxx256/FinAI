@@ -56,7 +56,18 @@ class SnapshotFallbackTests(unittest.TestCase):
             os_env.pop("CA_BLIND_RUN_DIR", None)
             with mock.patch.dict("os.environ", os_env, clear=True):
                 blind = refresh_webapp.pick_blind_run()
-        self.assertEqual(blind, refresh_webapp.CA11_SNAPSHOT_DIR)
+        pointer = json.loads(refresh_webapp.POINTER.read_text(encoding="utf-8"))
+        expected = refresh_webapp.resolve_stored_path(pointer.get("blind_run_dir"))
+        self.assertEqual(blind, expected)
+        self.assertTrue(refresh_webapp.is_valid_blind_dir(blind))
+        # Without a pointer, fall back to the historical committed snapshot.
+        with mock.patch.object(refresh_webapp, "POINTER", ROOT / "data/missing-pointer.json"):
+            with mock.patch.dict("os.environ", {}, clear=False):
+                os_env = dict(__import__("os").environ)
+                os_env.pop("CA_BLIND_RUN_DIR", None)
+                with mock.patch.dict("os.environ", os_env, clear=True):
+                    fallback = refresh_webapp.pick_blind_run()
+        self.assertEqual(fallback, refresh_webapp.CA11_SNAPSHOT_DIR)
         self.assertGreater(refresh_webapp.blind_mtime(blind), 0)
 
     def test_committed_webapp_bundle_consistency(self):

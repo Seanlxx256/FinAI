@@ -113,6 +113,17 @@ def pick_blind_run(explicit: str | None = None) -> Path | None:
         p = resolve_stored_path(raw)
         if p and is_valid_blind_dir(p):
             return p
+    # The committed webapp pointer identifies the currently published CA11
+    # source (the clean live baseline since 2026-12-24).  Honour it before the
+    # historical diagnostic snapshot so a normal refresh/check uses the source
+    # that webapp/data.json was actually built from.
+    if POINTER.exists():
+        try:
+            p = resolve_stored_path(json.loads(POINTER.read_text(encoding="utf-8")).get("blind_run_dir"))
+            if p and is_valid_blind_dir(p):
+                return p
+        except (ValueError, OSError):
+            pass
     if is_valid_blind_dir(CA11_SNAPSHOT_DIR):
         return CA11_SNAPSHOT_DIR
     if is_valid_blind_dir(CA11_LIVE_DEFAULT):
