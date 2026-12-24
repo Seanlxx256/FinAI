@@ -122,3 +122,23 @@ default. A separate web-search feasibility probe succeeded (~12.6k input
 tokens; official issuer URLs returned), but integration needs a search budget
 above the normal 20k per-case cap. Offline repairs remain excluded from the
 primary score.
+
+## Post-206 web-search fallback iteration
+
+`d2d/ca_web_fallback.py` adds an opt-in `--web-search` fallback for **empty
+captures only**: OpenAI Responses search returns direct announcement URLs,
+which are restricted to issuer/SEC/wire hosts, CIK-checked, date-gated, fetched
+through the normal Fetcher (robots apply), then routed and extracted normally.
+Final 6-case targeted gates: **3/6 A (NEE, MCD, MAR)**; DOV, GNTY, LQR remain C.
+
+The first full 229 attempt with `--web-search`
+(`runs/ca-live-baseline-4w-websearch-20261224`) is **invalid**: a local DNS
+outage hit 18 tasks (17 stock-dividend captures lost network; web search also
+failed with `dns_lookup_failed`), producing 189/229. It must not be reported as
+a regression or baseline. After connectivity returned, 22 affected/regressed
+tasks were retried: 20/22 passed, restoring all 18 A→C rows except MAR (which
+also failed targeted variations because search results changed); NEE and MCD
+were the only C→A gains. The resulting repaired composite 208/229 is
+diagnostic only. The clean primary remains **206/229**, and the webapp points
+at that clean snapshot. See
+`reports/ca-live-baseline-20261224/web-search-fallback.md`.

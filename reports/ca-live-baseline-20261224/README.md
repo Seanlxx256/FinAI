@@ -70,15 +70,26 @@ not default; it is too costly for the coverage gain.
 - Known GT/source/schema conflicts should not be patched offline. The 5
   GT-pending references remain PRG, CART, RMBS, MPTI, LEE.
 
-## Next loop work (after this baseline)
+## Web-search fallback iteration (after this run)
 
-1. Integrate a **web-search fallback** into the live loop. Feasibility probe:
-   OpenAI Responses web search returns official issuer URLs; it cost ~12.6k
-   input tokens, above the 20k per-case budget's 16k reservation after normal
-   calls. The next iteration needs a separate/adjusted search budget and a
-   no-capture fallback that turns web results into routable official docs.
-   Target: regular cash BAC/DOV/MAR/MCD/NEE, LQR, GNTY, and issuer-IR robots
-   gaps.
+An opt-in `--web-search` path for **empty captures** was added in
+`d2d/ca_web_fallback.py` and live-tested on the missing-source cases. Final
+targeted gates gave **3/6 A: NEE, MCD, MAR** (DOV, GNTY, LQR remain C).
+A full 229 attempt with `--web-search` was **invalidated by a local DNS outage**
+(18 tasks lost network access; 17 stock-dividend A rows became C). After
+connectivity returned, a retry of the 22 affected/regressed tasks recovered
+20/22; NEE and MCD were the only C→A gains. A diagnostic repaired composite is
+208/229 but is **not a clean single run** and not the primary KPI.
+
+See [web-search-fallback.md](web-search-fallback.md) for the gates, outcomes,
+invalid-run evidence, and the remaining flakiness (MAR). The clean primary
+baseline and webapp remain **206/229**.
+
+## Next loop work
+
+1. Make web-search result selection repeatable (one query is not enough for
+   MAR) before making `--web-search` default-on; then run one fresh full 229
+   with `--web-search` under stable network.
 2. Improve **M&A verification/extraction** for identity/date errors; the
    existing review/critic flags only recovered IBCP in 5 attempts.
 3. Do not touch GT/schema conflicts or use offline repairs in the primary score.
@@ -89,9 +100,14 @@ not default; it is too costly for the coverage gain.
 ## Artifacts
 
 - `reports/ca-live-baseline-20261224/summary.json` — machine-readable results
+- `reports/ca-live-baseline-20261224/web-search-fallback.md` — post-206 web-search iteration and invalid-run/retry evidence
+- `reports/ca-live-baseline-snapshot-20261224/` — tracked webapp source for the 206 baseline
 - `runs/ca-live-baseline-4w-exnotices-20261224/` — primary clean run (local, ignored)
 - `runs/ca-live-baseline-4w-20261224/` — first raw run, 189/229 (local, ignored)
 - `runs/ca-live-pilot-4w-exnotices-20261224/` — 20-case default-on pilot
 - `runs/ca-live-suspension-retest-20261224/` — 10-case pypdf live retest
 - `runs/ca-live-special-cash-exnotices-pypdf-7-20261224/` — 7-case exchange-notice retest
 - `runs/ca-live-merger-critic-5-20261224/` — review/critic experiment
+- `runs/ca-web-fallback-6c-20261224/` — final 6-case web-search gate validation
+- `runs/ca-live-baseline-4w-websearch-20261224/` — invalid 229 attempt (DNS outage; local, ignored)
+- `runs/ca-websearch-retry22-20261224/` — 22-task network-recovery retry (local, ignored)

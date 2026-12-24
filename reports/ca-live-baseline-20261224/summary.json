@@ -301,5 +301,64 @@
   "status_total": 976,
   "fabricated_fields": 11
  },
- "note": "primary_clean_full_run is one uninterrupted 229-task no-postprocessing live run with pypdf available and exchange-notice recovery default-on. first_raw_full_run lacked pypdf (10 suspension C); earlier composites (199/205) are superseded by this clean run."
+ "note": "primary_clean_full_run is one uninterrupted 229-task no-postprocessing live run with pypdf available and exchange-notice recovery default-on. first_raw_full_run lacked pypdf (10 suspension C); earlier composites (199/205) are superseded by this clean run.",
+ "web_search_iteration": {
+  "implemented_commit": "d4ec663db",
+  "status": "opt-in; clean primary unchanged",
+  "targeted_final": {
+   "run_dir": "runs/ca-web-fallback-6c-20261224",
+   "passed": 3,
+   "evaluated": 6,
+   "A": 3,
+   "B": 0,
+   "C": 3,
+   "passed_refs": [
+    "CA-legacy-nee-div-2026-11-27",
+    "CA-legacy-mcd-div-2026-12-01",
+    "CA-legacy-mar-div-2026-11-19"
+   ],
+   "remaining_c": [
+    "CA-legacy-dov-div-2026-11-30",
+    "CA-special-cash-06-review02-20250918",
+    "CA-stock-dividend-18-review02-20240212"
+   ]
+  },
+  "full_attempt": {
+   "run_dir": "runs/ca-live-baseline-4w-websearch-20261224",
+   "valid": false,
+   "reason": "local DNS outage affected 18 tasks; 189/229 A102/B87/C40 is not a baseline",
+   "wall_seconds": 7295.08,
+   "passed": 189,
+   "A": 102,
+   "B": 87,
+   "C": 40
+  },
+  "retry22": {
+   "run_dir": "runs/ca-websearch-retry22-20261224",
+   "passed": 20,
+   "evaluated": 22,
+   "A": 19,
+   "B": 1,
+   "C": 2,
+   "restored_regressions": 18,
+   "net_c_to_a": [
+    "CA-legacy-nee-div-2026-11-27",
+    "CA-legacy-mcd-div-2026-12-01"
+   ],
+   "still_c": [
+    "CA-legacy-mar-div-2026-11-19",
+    "CA-stock-dividend-16"
+   ]
+  },
+  "repaired_diagnostic_composite": {
+   "A": 121,
+   "B": 87,
+   "C": 21,
+   "passed": 208,
+   "evaluated": 229,
+   "is_clean_single_run": false,
+   "is_primary": false
+  },
+  "primary_unchanged": 206
+ }
 }
