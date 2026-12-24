@@ -8,12 +8,12 @@ Published: 2026-12-24
 > **no-postprocessing live baseline** produced by
 > `tools/run_ca_live_baseline.py` (see
 > [the live-baseline protocol](../../docs/ca-live-baseline-protocol-20261224.md)).
-> The new raw all-live baseline on `gpt-6.1-sol` is **189/229** (4 workers,
-> 0 failed/timeout); an environment-fix live retest for 10 suspension cases
-> gives a 199/229 composite, then `--exchange-notices` retest for 6
-> special-cash cases gives 205/229. Those are not a single full run; see
+> The clean no-postprocessing live baseline on `gpt-6.1-sol` is **206/229 =
+> 89.96%** (A119/B87/C23/D0, 4 workers, pypdf present, exchange-notice recovery
+> default-on, 0 failed/timeout); see
 > [ca-live-baseline-20261224](../ca-live-baseline-20261224/README.md). The
-> historical `deepseek-v4.1-flash` all-live baseline was 176/229.
+> earlier raw run before the pypdf/exchange fixes was 189/229; the historical
+> `deepseek-v4.1-flash` all-live baseline was 176/229.
 
 ## Headline
 

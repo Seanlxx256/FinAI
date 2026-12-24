@@ -1,97 +1,97 @@
 # CA live baseline — 2026-12-24 (no postprocessing)
 
-Primary KPI run now exists: **current code, 229 tasks, blind inputs only, one
-attempt per case, no offline repair layer**, four workers, `gpt-6.1-sol`
-(OpenAI / `macos_curl`). This is a new model baseline; it is not comparable to
-the historical `deepseek-v4.1-flash` 176/229 number.
+**Primary KPI:** one uninterrupted, current-code, 229-task blind live run with
+**no offline repair layer**, four workers, `gpt-6.1-sol` (OpenAI / `macos_curl`),
+pypdf available, and exchange-notice recovery default-on.
 
-## Headline
+This is a **new model baseline**; it is not a paired comparison with the
+historical `deepseek-v4.1-flash` result (176/229).
 
-| Stage | Passed | A / B / C / D | Note |
-|---|---:|---|---|
-| 4-worker pilot (20 tasks) | 17/20 | 16 / 1 / 3 / 0 | 120s; 0 failed/timeout; validated 4-worker mechanics |
-| **Raw full single run (229)** | **189/229 = 82.53%** | **112 / 77 / 40 / 0** | 4 workers, 2971.86s (49.5min), 0 failed/timeout; environment lacked pypdf (see below) |
-| Env-corrected composite | 199/229 = 86.90% | 112 / 87 / 30 / 0 | raw run + 10-case suspension live retest after pypdf fix |
-| Env + exchange-tool composite | 205/229 = 89.52% | 118 / 87 / 24 / 0 | + 6/7 special-cash live retest with exchange notices |
+## Primary result — clean full run
 
-The last two rows are **composites of a full run plus targeted live retests**,
-not a single uninterrupted 229 run. They are shown to document the validated
-tool fixes; the clean full rerun with fixes is the next step before treating
-205 as a new primary baseline. The 219/229 offline-repaired snapshot is not a
-live baseline and remains a diagnostic upper bound.
+| Field | Value |
+|---|---:|
+| Run | `runs/ca-live-baseline-4w-exnotices-20261224` |
+| Required completeness | **206 / 229 = 89.96%** |
+| A / B / C / D | **119 / 87 / 23 / 0** |
+| Event found | 219 / 229 (95.63%) |
+| Contract value | 701 / 746 (93.97%) |
+| Strict explicit value | 564 / 746 (75.60%) |
+| Status accuracy | 917 / 976 (93.95%) |
+| Fabricated fields | 9 |
+| value-and-status passed | 193; complete with status issues: 13 |
+| event missing / fields incomplete | 10 / 13 |
+| Wall time | 2691.15s (44.85 min), 4 workers |
+| Cases | 229/229 completed, 0 failed, 0 timeout |
+| Duration | mean 46.8s, median 33.0s, P90 99.4s, max 212.1s |
+| Usage | 818 model calls (76 cached), 656,412 input / 138,942 output tokens |
 
-## Raw full run details
+No postprocessing step was applied to this snapshot. `manifest.baseline_protocol`
+records `no_offline_postprocessing=true`, `workers=4`, `exchange_notices=true`,
+`review_candidates=false`, `step_critic=false`, and the exact budgets.
+The 219/229 offline-repaired snapshot remains a **diagnostic upper bound** and
+is not the primary score.
 
-- Command: `python3 tools/run_ca_live_baseline.py --run-dir runs/ca-live-baseline-4w-20261224 --workers 4 --model required`
-- Model: `gpt-6.1-sol` via `api.openai.com`, `macos_curl`; no GT fields in prompts.
-- 229/229 completed, 0 failed, 0 timeout; 805 model calls (73 cached),
-  640,386 input tokens, 136,235 output tokens.
-- Per-case duration: mean 51.8s, median 37.9s, P90 102.1s, max 229.15s.
-  Wall time 2971.86s; 4 workers effectively overlapped the cases.
-- Required completeness: **189/229 = 82.53%**; A/B/C/D = 112/77/40/0.
-- Event found: 205/229 (89.52%); contract value 649/746 (87.0%);
-  strict explicit 519/746 (69.6%); status 866/976 (88.7%); fabricated 9.
-- value-and-status passed 176; complete with status issues 13;
-  event missing 24; event found but fields incomplete 16.
-- Artifacts: `runs/ca-live-baseline-4w-20261224/` (ignored local run dir;
-  `baseline-run.json`, `evaluation.json`, `manifest.json`, per-case outputs/logs).
-- Machine-readable summary: `reports/ca-live-baseline-20261224/summary.json`.
+## History: first raw run and fixes validated before the clean run
 
-### What the raw run exposed
+The first raw full run (`runs/ca-live-baseline-4w-20261224`, same model, 4
+workers) gave **189/229 = 82.53%** (A112/B77/C40/D0, 2971.86s, 0 failed/timeout).
+Its C set exposed two environment/tool gaps, not model failures:
 
-**Environment gap: missing pypdf.** The checkout had no importable `pypdf`
-(the vendored `docs/_pypdf` directory was absent and system pip could not write
-to user site). All 10 `TRADING_SUSPENSION` cases captured the SEC 12(k) PDF but
-parsed it to empty text, so the raw run reported 0/10 for that family. Installing
-`pypdf` into the ignored `docs/_pypdf` and wiring that path into
-`d2d/content/pdf.py` fixed the parser. A targeted **live retest of the 10
-suspension tasks** then produced **10/10 B** in 33.78s, 10 model calls.
-This is an environment/parser fix, not a model improvement.
+1. **Missing pypdf** — all 10 `TRADING_SUSPENSION` cases parsed SEC 12(k) PDFs
+   to `binary_unhandled`. Installed `pypdf` into ignored `docs/_pypdf` and wired
+   it into `d2d/content/pdf.py`; a live retest of the 10 cases gave **10/10 B**
+   (33.78s, 10 calls).
+2. **Exchange notices were opt-in** — the raw run did not enable
+   `--exchange-notices`. After the pypdf path fix, a 7-case special-cash live
+   retest with the flag gave **6/7 A** (188.37s; GNTY remains C).
+   Exchange-notice recovery is now **default-on** in `run_ca_blind_agent.py` and
+   `run_ca_live_baseline.py`; a 20-case 4-worker pilot (118.05s, 17/20) showed
+   no impact on non-triggering cases. The clean run validates it: 6 special-cash
+   cases became A and no non-C row regressed.
 
-**Tool gap: exchange notices were opt-in.** The baseline ran without
-`--exchange-notices`. The 7 special-cash C cases were first retested with the
-flag before the PDF path fix and all failed because the OCC memo PDFs parsed to
-`binary_unhandled`. After the pypdf path fix, the same 7-case live retest gave
-**6/7 A** (SIGA, ORI, COST, ETD, TDG, SWI) in 188.37s; GNTY remained C
-(the expected memo #57278 was not found by the exchange lookup). The exchange
-notice path is a general agent tool, but it is currently opt-in;
-making it a default conditional fallback needs a fresh full run to verify no
-false positives/regressions.
+Transition from the first raw run to the clean run: **17 C → A/B, 0 A/B/C
+regressions** (10 suspension C→B, 6 special-cash C→A, and IBCP C→A on the rerun;
+IBCP's change is run-to-run/model variance, not a targeted change).
 
-**LLM supervision experiment.** The 5 M&A regressions in the raw run
-(MBWM, IBCP, WAFD, WBA, PAYX) were all model-extraction mistakes:
-wrong target/acquirer identity, wrong agreement year, etc. A 5-case live retest
-with the existing `--review-candidates --step-critic` flags improved 0/5 to
-**1/5** (IBCP), at 31 calls and 241s for the 5 cases. The flags are not a
-free win; they need more targeted design and cost control before becoming
-default.
+A supervision experiment on five M&A regressions with
+`--review-candidates --step-critic` changed 0/5 to 1/5 at 31 calls / 241s. It is
+not default; it is too costly for the coverage gain.
 
-## Environment-corrected C set (30 rows)
+## Remaining C (23 rows)
 
-After the 10 suspension cases are restored to B:
+- **Event missing (10):** AROW, BAC, DOV, MAR, MCD, NEE, GNTY, LQR, MPTI, LEE.
+  Mostly missing source discovery: regular-cash issuer releases / IR pages
+  blocked (BAC, DOV, MAR, MCD, NEE), a special-cash notice (GNTY), a stock
+  dividend press release (LQR), or GT-pending rights (MPTI, LEE).
+- **Field failures (13):** split conflicts 3 (NRIM, MFON, SGN), merger 4
+  (MBWM, WAFD, WBA, PAYX) plus the `CA-merger-14-u1` schema residual, MSFT
+  currency, ZYME buyback ratio, and 3 review02 buyback rows (PRG, CART, RMBS).
+- Known GT/source/schema conflicts should not be patched offline. The 5
+  GT-pending references remain PRG, CART, RMBS, MPTI, LEE.
 
-- 14 event missing: AROW, BAC, DOV, MAR, MCD, NEE, SIGA, ORI, GNTY, COST, ETD,
-  LQR, MPTI, LEE.
-- 16 field failures: split 3 (NRIM ex-date, MFON ratio, SGN ex-date), special
-  cash ex-date 2 (TDG, SWI), merger 5 (MBWM, IBCP, WAFD, WBA, PAYX), MSFT
-  currency, ZYME buyback ratio, `CA-merger-14-u1` schema, buyback review02 3
-  (PRG, CART, RMBS).
-- After the exchange-notice/PDF fix retest, 6 of the 14 missing events are A
-  (SIGA, ORI, COST, ETD, TDG, SWI) and GNTY remains C; the composite becomes
-  205/229 (A118/B87/C24). 
-- The 3 split cases, `CA-merger-14-u1`, and the review02 buyback/rights cases
-  include known source/GT/schema conflicts; they should not be patched offline.
+## Next loop work (after this baseline)
 
-## Next steps
+1. Integrate a **web-search fallback** into the live loop. Feasibility probe:
+   OpenAI Responses web search returns official issuer URLs; it cost ~12.6k
+   input tokens, above the 20k per-case budget's 16k reservation after normal
+   calls. The next iteration needs a separate/adjusted search budget and a
+   no-capture fallback that turns web results into routable official docs.
+   Target: regular cash BAC/DOV/MAR/MCD/NEE, LQR, GNTY, and issuer-IR robots
+   gaps.
+2. Improve **M&A verification/extraction** for identity/date errors; the
+   existing review/critic flags only recovered IBCP in 5 attempts.
+3. Do not touch GT/schema conflicts or use offline repairs in the primary score.
+4. Compare the next iteration against this clean baseline with the same model,
+   workers, budgets, and cache policy; recheck pypdf and exchange-notice
+   preconditions in the runner.
 
-1. Make the pypdf dependency preflight part of the baseline runner (done for
-   `TRADING_SUSPENSION`), and keep `docs/_pypdf` installation in setup docs.
-2. Decide how to make exchange-notice recovery a general, conditional agent
-   tool (currently opt-in); rerun a full 229 with the defaulted tool to verify
-   the 205 composite and check for false positives.
-3. Improve live-loop M&A verification and identity extraction; the existing
-   review/critic flags only fixed 1/5 and doubled latency.
-4. Add a general source-discovery fallback for issuer IR/web and later-filing
-   updates for regular cash / LQR / GNTY, without offline row patches.
-5. Only after that, compare against this raw baseline on the same model,
-   workers, budgets, and cache policy; report a clean single-run number.
+## Artifacts
+
+- `reports/ca-live-baseline-20261224/summary.json` — machine-readable results
+- `runs/ca-live-baseline-4w-exnotices-20261224/` — primary clean run (local, ignored)
+- `runs/ca-live-baseline-4w-20261224/` — first raw run, 189/229 (local, ignored)
+- `runs/ca-live-pilot-4w-exnotices-20261224/` — 20-case default-on pilot
+- `runs/ca-live-suspension-retest-20261224/` — 10-case pypdf live retest
+- `runs/ca-live-special-cash-exnotices-pypdf-7-20261224/` — 7-case exchange-notice retest
+- `runs/ca-live-merger-critic-5-20261224/` — review/critic experiment

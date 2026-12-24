@@ -366,8 +366,11 @@ def main():
                     help="Enable the existing semantic candidate-review LLM pass")
     ap.add_argument("--step-critic", action="store_true",
                     help="Enable the existing per-step LLM critic pass")
-    ap.add_argument("--exchange-notices", action="store_true",
-                    help="Enable the existing MIAX/OCC exchange-notice recovery path")
+    ap.add_argument("--exchange-notices", dest="exchange_notices", action="store_true",
+                    default=True,
+                    help="MIAX/OCC exchange-notice recovery (default ON, matching current live loop)")
+    ap.add_argument("--no-exchange-notices", dest="exchange_notices", action="store_false",
+                    help="Disable exchange-notice recovery for a controlled comparison")
     ap.add_argument("--skip-eval", action="store_true")
     ap.add_argument("--max-model-calls", type=int, default=DEFAULT_BUDGETS["model_calls_per_case"])
     ap.add_argument("--max-model-tokens", type=int, default=DEFAULT_BUDGETS["model_tokens_per_case"])

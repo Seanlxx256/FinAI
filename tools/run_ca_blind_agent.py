@@ -692,9 +692,13 @@ def main() -> None:
     ap.add_argument("--no-semantic-check", action="store_true")
     ap.add_argument("--no-12k", action="store_true")
     ap.add_argument("--no-issuer-q4", action="store_true")
-    ap.add_argument("--exchange-notices", action="store_true",
-                    help="Enable the opt-in MIAX/OCC special-cash notice recovery for "
-                         "incomplete captures (targeted failed-case repair; default off)")
+    ap.add_argument("--exchange-notices", dest="exchange_notices", action="store_true",
+                    default=True,
+                    help="MIAX/OCC special-cash notice recovery for incomplete captures. "
+                         "Default ON after the 2026-12-24 PDF/exchange-notice validation; "
+                         "the gate only runs for empty/special-cash-incomplete captures.")
+    ap.add_argument("--no-exchange-notices", dest="exchange_notices", action="store_false",
+                    help="Disable exchange-notice recovery for a controlled comparison.")
     ap.add_argument("--max-sec-requests", type=int, default=500)
     ap.add_argument("--ledger-db", type=Path, default=None,
                     help="Optional SQLite path to append 11-CA predictions into d2d.ledger")

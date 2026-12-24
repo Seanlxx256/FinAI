@@ -91,11 +91,18 @@ comparison.
 
 ## Current status (2026-12-24)
 
-The local OpenAI credential recovered during the session. The first raw
-no-postprocessing 229 run was executed at **4 workers with `gpt-6.1-sol`**:
-189/229 (A112/B77/C40/D0), 2971.86s, 805 calls, 0 failed/timeout. This is a new
-model baseline and is not comparable to the historical
-`deepseek-v4.1-flash` 176/229 result.
+The local OpenAI credential recovered during the session. The **clean primary
+baseline** is now one uninterrupted 229-task no-postprocessing run at
+**4 workers with `gpt-6.1-sol`**: **206/229 = 89.96%**
+(A119/B87/C23/D0), 2691.15s (44.85 min), 818 calls, 0 failed/timeout.
+`exchange_notices` is default-on and pypdf is present; no offline repair was
+applied. See `reports/ca-live-baseline-20261224/README.md`.
+
+The first raw run (before the pypdf path fix and before exchange notices were
+default-on) was 189/229 (A112/B77/C40/D0), 2971.86s, 805 calls. It exposed
+those two gaps; the clean run validates the fixes with no A/B/C regressions
+from the first run (17 C→A/B). This is a new model baseline and is not
+comparable to the historical `deepseek-v4.1-flash` 176/229 result.
 
 The run exposed missing local PDF dependency: 10/10 `TRADING_SUSPENSION`
 cases were C because `pypdf` was not importable and the Fetcher returned
@@ -111,4 +118,7 @@ must validate the fixed environment and defaulted tools. See
 
 The `--review-candidates --step-critic` supervision experiment on the five M&A
 regressions improved 0/5 to 1/5 at 31 calls / 241s; it is not yet a justified
-default. Offline repairs remain excluded from the primary score.
+default. A separate web-search feasibility probe succeeded (~12.6k input
+tokens; official issuer URLs returned), but integration needs a search budget
+above the normal 20k per-case cap. Offline repairs remain excluded from the
+primary score.
