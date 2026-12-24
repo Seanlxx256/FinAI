@@ -11,7 +11,7 @@
 - All 45 checks are source **PARTIAL**: SEC capture completed, but the configured `issuer_official` coverage is still incomplete. No check was `UNAVAILABLE` in the final run.
 - Model health: 20 checks `HEALTHY`, 25 `NOT_REQUESTED`; 62 model calls, 47,662 input tokens, 7,566 output tokens.
 - **GT is a review candidate, not frozen**: `data/ca-lifecycle-groundtruth-v1.4-daily-support-01.json`. The frozen pointer for the 229 CA11 benchmark was not changed.
-- CA11 benchmark remains **207/229 = 90.39%** (A/B/C/D = 119/88/22/0). No mainflow announcement logic was changed for the daily queue.
+- CA11 benchmark at this strict-T baseline was **207/229 = 90.39%** (A/B/C/D = 119/88/22/0); the SEC T+1 layer moved it to 209/229 and the separate 2026-12-24 residual repair layer now puts the snapshot at **219/229 = 95.63%** (131/88/10/0). No mainflow announcement logic was changed for the daily queue.
 
 ## Passing events
 

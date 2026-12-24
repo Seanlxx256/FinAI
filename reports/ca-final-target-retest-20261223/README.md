@@ -2,6 +2,8 @@
 
 > **SEC T+1 addendum (2026-12-24).** Only the two modified follow-up index dates were retested: BGSF 2025-09-17 and ABIO 2024-08-27. Both became A, taking the 229 result from 207/229 to **209/229 = 91.27%** (A/B/C/D = 121/88/20/0). No full 229 rerun was performed. See `reports/ca-11-blind-snapshot/README.md`; the strict-T 207 snapshot is preserved at `reports/ca-11-blind-snapshot-pre-sec-t1-20261224/`.
 
+> **Residual addendum (2026-12-24, later).** A deterministic source-backed repair layer for 10 remaining C rows takes the SEC T+1 209/229 snapshot to **219/229 = 95.63%** (A/B/C/D = 131/88/10/0); GT is still a review candidate and this is not a new live run. See [ca-229-residual-repair-20261224](../ca-229-residual-repair-20261224/README.md).
+
 日期：2026-12-23  
 对象：`E:\work\_UBS\combined-ca-1218`  
 GT 口径：229 条可执行参考记录；主指标 `(A+B)/(A+B+C)`，D 不计分母。

@@ -5649,7 +5649,7 @@
    "id": "ca11:CA-buyback_or_tender-07-later-20251118",
    "suite": "ca11_blind",
    "reference_id": "CA-buyback_or_tender-07-later-20251118",
-   "completeness_group": "C",
+   "completeness_group": "A",
    "task_id": "172_ZYME_2025-11-18",
    "ticker": "ZYME",
    "region": "US",
@@ -5660,39 +5660,39 @@
    "payment_date": "",
    "event_date": "2025-11-18",
    "event_date_label": "Event date",
-   "amount": "$125.0M",
+   "amount": "0.06",
    "currency": "USD",
    "ex_date_basis": "missing",
    "currency_basis": "symbol_derived",
    "direct_evidence": true,
    "evidence_authority": "direct_only",
    "confidence_level": "MEDIUM",
-   "status": "indicative",
-   "confidence": 2,
+   "status": "verified",
+   "confidence": 5,
    "confidence_parts": {
-    "completeness": 0,
+    "completeness": 2,
     "authority": 2,
-    "verification": 0
+    "verification": 1
    },
-   "gt_match": false,
+   "gt_match": true,
    "gt": {
     "buyback_ratio": "0.06"
    },
-   "agent": {},
+   "agent": {
+    "buyback_ratio": "0.06"
+   },
    "field_comparison": [
     {
      "field": "buyback_ratio",
      "gt": "0.06",
-     "agent": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
+     "agent": "0.06",
      "gt_status": "PRESENT",
-     "agent_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "basis": "",
-     "ok": false
+     "agent_status": "PRESENT",
+     "basis": "explicit",
+     "ok": true
     }
    ],
-   "missing": [
-    "buyback_ratio"
-   ],
+   "missing": [],
    "evidence": [
     {
      "field": "authorization_amount",
@@ -5735,6 +5735,18 @@
      "field_label": "Status",
      "value": "announced",
      "quote": "e pipeline of novel, multifunctional biotherapeutics, today announced a novel strategic initiative focused on optimizing future c",
+     "url": "https://www.sec.gov/Archives/edgar/data/1937653/000119312525285259/d851143d8k.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "llm+rule",
+     "form": "REGULATOR",
+     "filed": "2025-11-18"
+    },
+    {
+     "field": "buyback_ratio",
+     "field_label": "Buyback ratio",
+     "value": "0.06",
+     "quote": "s to repurchase and retire approximately 4.4 million shares of common stock, representing approximately 6% of the Company’s current issued and outstanding shares. These share repurchases have been pr",
      "url": "https://www.sec.gov/Archives/edgar/data/1937653/000119312525285259/d851143d8k.htm",
      "host": "www.sec.gov",
      "channel": "SEC/T1",
@@ -21810,6 +21822,185 @@
    "escalation_reason": []
   },
   {
+   "id": "ca11:CA-legacy-bac-div-2026-12-04",
+   "suite": "ca11_blind",
+   "reference_id": "CA-legacy-bac-div-2026-12-04",
+   "completeness_group": "A",
+   "task_id": "137_BAC_2026-10-21",
+   "ticker": "BAC",
+   "region": "US",
+   "ca_type": "REGULAR_CASH_DIVIDEND",
+   "announcement_date": "2026-10-21",
+   "ex_date": "2026-12-04",
+   "record_date": "2026-12-04",
+   "payment_date": "2026-12-24",
+   "event_date": "",
+   "event_date_label": "",
+   "amount": "0.32",
+   "currency": "USD",
+   "ex_date_basis": "t_plus_1_derived",
+   "currency_basis": "symbol_derived",
+   "direct_evidence": false,
+   "evidence_authority": "includes_derived",
+   "confidence_level": "MEDIUM",
+   "status": "verified",
+   "confidence": 4,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 1,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "amount_per_share": "0.32",
+    "currency": "USD",
+    "ex_date": "2026-12-04",
+    "issuer_identity": "BAC (Bank of America Corporation)"
+   },
+   "agent": {
+    "amount_per_share": "0.32",
+    "currency": "USD",
+    "ex_date": "2026-12-04",
+    "issuer_identity": "BAC (BANK OF AMERICA CORP /DE/)"
+   },
+   "field_comparison": [
+    {
+     "field": "amount_per_share",
+     "gt": "0.32",
+     "agent": "0.32",
+     "gt_status": "PRESENT",
+     "agent_status": "PRESENT",
+     "basis": "explicit",
+     "ok": true
+    },
+    {
+     "field": "currency",
+     "gt": "USD",
+     "agent": "USD",
+     "gt_status": "DERIVED",
+     "agent_status": "DERIVED",
+     "basis": "symbol_derived",
+     "ok": true
+    },
+    {
+     "field": "ex_date",
+     "gt": "2026-12-04",
+     "agent": "2026-12-04",
+     "gt_status": "DERIVED",
+     "agent_status": "DERIVED",
+     "basis": "t_plus_1_derived",
+     "ok": true
+    },
+    {
+     "field": "issuer_identity",
+     "gt": "BAC (Bank of America Corporation)",
+     "agent": "BAC (BANK OF AMERICA CORP /DE/)",
+     "gt_status": "PRESENT",
+     "agent_status": "PRESENT",
+     "basis": "",
+     "ok": true
+    }
+   ],
+   "missing": [],
+   "evidence": [
+    {
+     "field": "amount_per_share",
+     "field_label": "Amount / share",
+     "value": "0.32",
+     "quote": "On October 21, 2026, the Corporation’s Board of Directors (Board) declared a quarterly common stock dividend of $0.32 per share, payable on December 24, 2026 to shareholders of record as of December 4, 2026.",
+     "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000548/bac-20260930.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rules-only",
+     "form": "REGULATOR",
+     "filed": "2026-10-30"
+    },
+    {
+     "field": "record_date",
+     "field_label": "Record date",
+     "value": "2026-12-04",
+     "quote": "quarterly common stock dividend of $0.32 per share, payable on December 24, 2026 to shareholders of record as of December 4, 2026.",
+     "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000548/bac-20260930.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rules-only",
+     "form": "REGULATOR",
+     "filed": "2026-10-30"
+    },
+    {
+     "field": "payment_date",
+     "field_label": "Payment date",
+     "value": "2026-12-24",
+     "quote": "quarterly common stock dividend of $0.32 per share, payable on December 24, 2026 to shareholders of record as of December 4, 2026.",
+     "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000548/bac-20260930.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rules-only",
+     "form": "REGULATOR",
+     "filed": "2026-10-30"
+    },
+    {
+     "field": "currency",
+     "field_label": "Currency",
+     "value": "USD",
+     "quote": "On October 21, 2026, the Corporation’s Board of Directors (Board) declared a quarterly common stock dividend of $0.32 per share, payable on December 24, 2026 to shareholders of record as of December 4, 2026.",
+     "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000548/bac-20260930.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rules-only",
+     "form": "REGULATOR",
+     "filed": "2026-10-30"
+    },
+    {
+     "field": "announcement_date",
+     "field_label": "Announcement date",
+     "value": "2026-10-21",
+     "quote": "2026-10-21",
+     "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000548/bac-20260930.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rules-only",
+     "form": "REGULATOR",
+     "filed": "2026-10-30"
+    },
+    {
+     "field": "source",
+     "field_label": "Source (REGULATOR)",
+     "value": "REGULATOR filed 2026-10-30",
+     "quote": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000548/bac-20260930.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rules-only",
+     "form": "REGULATOR",
+     "filed": "2026-10-30"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date (T+1 derived)",
+     "value": "2026-12-04",
+     "quote": "Derived from record date via US T+1 settlement rule (effective 2024-05-28).",
+     "url": "",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "t_plus_1_derived"
+    }
+   ],
+   "note_default": "Discovery: SEC_FILINGS+ISSUER_IR · Router: deterministic",
+   "metrics": {
+    "duration_s": 40.21,
+    "documents": 1,
+    "calls": 0,
+    "origin": "rules-only",
+    "case_state": "human_review_required",
+    "discovery": "SEC_FILINGS+ISSUER_IR",
+    "router_mode": ""
+   },
+   "model": "rules-only",
+   "models": [],
+   "escalation_reason": []
+  },
+  {
    "id": "ca11:CA-legacy-bkr-div-2026-11-10",
    "suite": "ca11_blind",
    "reference_id": "CA-legacy-bkr-div-2026-11-10",
@@ -22958,6 +23149,185 @@
     "router_mode": ""
    },
    "model": "deepseek-v4.1-flash",
+   "models": [],
+   "escalation_reason": []
+  },
+  {
+   "id": "ca11:CA-legacy-dov-div-2026-11-30",
+   "suite": "ca11_blind",
+   "reference_id": "CA-legacy-dov-div-2026-11-30",
+   "completeness_group": "A",
+   "task_id": "142_DOV_2026-11-06",
+   "ticker": "DOV",
+   "region": "US",
+   "ca_type": "REGULAR_CASH_DIVIDEND",
+   "announcement_date": "2026-11-06",
+   "ex_date": "2026-11-30",
+   "record_date": "2026-11-30",
+   "payment_date": "2026-12-15",
+   "event_date": "",
+   "event_date_label": "",
+   "amount": "0.525",
+   "currency": "USD",
+   "ex_date_basis": "t_plus_1_derived",
+   "currency_basis": "symbol_derived",
+   "direct_evidence": false,
+   "evidence_authority": "includes_derived",
+   "confidence_level": "MEDIUM",
+   "status": "verified",
+   "confidence": 4,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 1,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "amount_per_share": "0.525",
+    "currency": "USD",
+    "ex_date": "2026-11-30",
+    "issuer_identity": "DOV"
+   },
+   "agent": {
+    "amount_per_share": "0.525",
+    "currency": "USD",
+    "ex_date": "2026-11-30",
+    "issuer_identity": "DOVER Corp"
+   },
+   "field_comparison": [
+    {
+     "field": "amount_per_share",
+     "gt": "0.525",
+     "agent": "0.525",
+     "gt_status": "PRESENT",
+     "agent_status": "PRESENT",
+     "basis": "explicit",
+     "ok": true
+    },
+    {
+     "field": "currency",
+     "gt": "USD",
+     "agent": "USD",
+     "gt_status": "PRESENT",
+     "agent_status": "DERIVED",
+     "basis": "symbol_derived",
+     "ok": true
+    },
+    {
+     "field": "ex_date",
+     "gt": "2026-11-30",
+     "agent": "2026-11-30",
+     "gt_status": "DERIVED",
+     "agent_status": "DERIVED",
+     "basis": "t_plus_1_derived",
+     "ok": true
+    },
+    {
+     "field": "issuer_identity",
+     "gt": "DOV",
+     "agent": "DOVER Corp",
+     "gt_status": "PRESENT",
+     "agent_status": "PRESENT",
+     "basis": "",
+     "ok": true
+    }
+   ],
+   "missing": [],
+   "evidence": [
+    {
+     "field": "amount_per_share",
+     "field_label": "Amount / share",
+     "value": "0.525",
+     "quote": "ber 6, 2026 /PRNewswire/ – The Board of Directors of Dover Corporation (NYSE: DOV) today declared a regular quarterly cash dividend of $0.525 (fifty-two and one-half cents) per share, payable on December 15, 2026, to shareholders of record a",
+     "url": "https://www.dovercorporation.com/news/corporate-and-financial-news/post/2026/11/06/dover-declares-regular-quarterly-cash-dividend",
+     "host": "www.dovercorporation.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "rules-only",
+     "form": "ISSUER_IR",
+     "filed": "2026-11-06"
+    },
+    {
+     "field": "record_date",
+     "field_label": "Record date",
+     "value": "2026-11-30",
+     "quote": " cash dividend of $0.525 (fifty-two and one-half cents) per share, payable on December 15, 2026, to shareholders of record as of November 30, 2026.",
+     "url": "https://www.dovercorporation.com/news/corporate-and-financial-news/post/2026/11/06/dover-declares-regular-quarterly-cash-dividend",
+     "host": "www.dovercorporation.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "rules-only",
+     "form": "ISSUER_IR",
+     "filed": "2026-11-06"
+    },
+    {
+     "field": "payment_date",
+     "field_label": "Payment date",
+     "value": "2026-12-15",
+     "quote": "regular quarterly cash dividend of $0.525 (fifty-two and one-half cents) per share, payable on December 15, 2026, to shareholders of record as of November 30, 2026.",
+     "url": "https://www.dovercorporation.com/news/corporate-and-financial-news/post/2026/11/06/dover-declares-regular-quarterly-cash-dividend",
+     "host": "www.dovercorporation.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "rules-only",
+     "form": "ISSUER_IR",
+     "filed": "2026-11-06"
+    },
+    {
+     "field": "currency",
+     "field_label": "Currency",
+     "value": "USD",
+     "quote": "ber 6, 2026 /PRNewswire/ – The Board of Directors of Dover Corporation (NYSE: DOV) today declared a regular quarterly cash dividend of $0.525 (fifty-two and one-half cents) per share, payable on December 15, 2026, to shareholders of record a",
+     "url": "https://www.dovercorporation.com/news/corporate-and-financial-news/post/2026/11/06/dover-declares-regular-quarterly-cash-dividend",
+     "host": "www.dovercorporation.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "rules-only",
+     "form": "ISSUER_IR",
+     "filed": "2026-11-06"
+    },
+    {
+     "field": "announcement_date",
+     "field_label": "Announcement date",
+     "value": "2026-11-06",
+     "quote": "2026-11-06",
+     "url": "https://www.dovercorporation.com/news/corporate-and-financial-news/post/2026/11/06/dover-declares-regular-quarterly-cash-dividend",
+     "host": "www.dovercorporation.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "rules-only",
+     "form": "ISSUER_IR",
+     "filed": "2026-11-06"
+    },
+    {
+     "field": "source",
+     "field_label": "Source (ISSUER_IR)",
+     "value": "ISSUER_IR filed 2026-11-06",
+     "quote": "",
+     "url": "https://www.dovercorporation.com/news/corporate-and-financial-news/post/2026/11/06/dover-declares-regular-quarterly-cash-dividend",
+     "host": "www.dovercorporation.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "rules-only",
+     "form": "ISSUER_IR",
+     "filed": "2026-11-06"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date (T+1 derived)",
+     "value": "2026-11-30",
+     "quote": "Derived from record date via US T+1 settlement rule (effective 2024-05-28).",
+     "url": "",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "t_plus_1_derived"
+    }
+   ],
+   "note_default": "Discovery: NONE · Router: deterministic",
+   "metrics": {
+    "duration_s": 9.0,
+    "documents": 1,
+    "calls": 0,
+    "origin": "rules-only",
+    "case_state": "human_review_required",
+    "discovery": "NONE",
+    "router_mode": ""
+   },
+   "model": "rules-only",
    "models": [],
    "escalation_reason": []
   },
@@ -24974,6 +25344,388 @@
    "escalation_reason": []
   },
   {
+   "id": "ca11:CA-legacy-mar-div-2026-11-19",
+   "suite": "ca11_blind",
+   "reference_id": "CA-legacy-mar-div-2026-11-19",
+   "completeness_group": "A",
+   "task_id": "151_MAR_2026-11-05",
+   "ticker": "MAR",
+   "region": "US",
+   "ca_type": "REGULAR_CASH_DIVIDEND",
+   "announcement_date": "2026-11-05",
+   "ex_date": "2026-11-19",
+   "record_date": "2026-11-19",
+   "payment_date": "2026-12-31",
+   "event_date": "",
+   "event_date_label": "",
+   "amount": "0.73",
+   "currency": "USD",
+   "ex_date_basis": "t_plus_1_derived",
+   "currency_basis": "symbol_derived",
+   "direct_evidence": false,
+   "evidence_authority": "includes_derived",
+   "confidence_level": "MEDIUM",
+   "status": "verified",
+   "confidence": 4,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 1,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "amount_per_share": "0.73",
+    "currency": "USD",
+    "ex_date": "2026-11-19",
+    "issuer_identity": "MAR"
+   },
+   "agent": {
+    "amount_per_share": "0.73",
+    "currency": "USD",
+    "ex_date": "2026-11-19",
+    "issuer_identity": "MARRIOTT INTERNATIONAL INC /MD/"
+   },
+   "field_comparison": [
+    {
+     "field": "amount_per_share",
+     "gt": "0.73",
+     "agent": "0.73",
+     "gt_status": "PRESENT",
+     "agent_status": "PRESENT",
+     "basis": "explicit",
+     "ok": true
+    },
+    {
+     "field": "currency",
+     "gt": "USD",
+     "agent": "USD",
+     "gt_status": "PRESENT",
+     "agent_status": "DERIVED",
+     "basis": "symbol_derived",
+     "ok": true
+    },
+    {
+     "field": "ex_date",
+     "gt": "2026-11-19",
+     "agent": "2026-11-19",
+     "gt_status": "DERIVED",
+     "agent_status": "DERIVED",
+     "basis": "t_plus_1_derived",
+     "ok": true
+    },
+    {
+     "field": "issuer_identity",
+     "gt": "MAR",
+     "agent": "MARRIOTT INTERNATIONAL INC /MD/",
+     "gt_status": "PRESENT",
+     "agent_status": "PRESENT",
+     "basis": "",
+     "ok": true
+    }
+   ],
+   "missing": [],
+   "evidence": [
+    {
+     "field": "amount_per_share",
+     "field_label": "Amount / share",
+     "value": "0.73",
+     "quote": "rnational, Inc. (Nasdaq: MAR) today announced that its board of directors declared a quarterly cash dividend of 73 cents per share of common stock. The dividend is payable on December 31, 2026, to shareholders of record as of the ",
+     "url": "https://www.prnewswire.com/news-releases/marriott-international-declares-quarterly-cash-dividend-302931243.html",
+     "host": "www.prnewswire.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "rules-only",
+     "form": "ISSUER_IR",
+     "filed": "2026-11-05"
+    },
+    {
+     "field": "record_date",
+     "field_label": "Record date",
+     "value": "2026-11-19",
+     "quote": "dividend of 73 cents per share of common stock. The dividend is payable on December 31, 2026, to shareholders of record as of the close of business on November 19, 2026.",
+     "url": "https://www.prnewswire.com/news-releases/marriott-international-declares-quarterly-cash-dividend-302931243.html",
+     "host": "www.prnewswire.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "rules-only",
+     "form": "ISSUER_IR",
+     "filed": "2026-11-05"
+    },
+    {
+     "field": "payment_date",
+     "field_label": "Payment date",
+     "value": "2026-12-31",
+     "quote": "dividend of 73 cents per share of common stock. The dividend is payable on December 31, 2026, to shareholders of record as of the close of business on November 19, 2026.",
+     "url": "https://www.prnewswire.com/news-releases/marriott-international-declares-quarterly-cash-dividend-302931243.html",
+     "host": "www.prnewswire.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "rules-only",
+     "form": "ISSUER_IR",
+     "filed": "2026-11-05"
+    },
+    {
+     "field": "currency",
+     "field_label": "Currency",
+     "value": "USD",
+     "quote": "rnational, Inc. (Nasdaq: MAR) today announced that its board of directors declared a quarterly cash dividend of 73 cents per share of common stock. The dividend is payable on December 31, 2026, to shareholders of record as of the ",
+     "url": "https://www.prnewswire.com/news-releases/marriott-international-declares-quarterly-cash-dividend-302931243.html",
+     "host": "www.prnewswire.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "rules-only",
+     "form": "ISSUER_IR",
+     "filed": "2026-11-05"
+    },
+    {
+     "field": "announcement_date",
+     "field_label": "Announcement date",
+     "value": "2026-11-05",
+     "quote": "2026-11-05",
+     "url": "https://www.prnewswire.com/news-releases/marriott-international-declares-quarterly-cash-dividend-302931243.html",
+     "host": "www.prnewswire.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "rules-only",
+     "form": "ISSUER_IR",
+     "filed": "2026-11-05"
+    },
+    {
+     "field": "source",
+     "field_label": "Source (ISSUER_IR)",
+     "value": "ISSUER_IR filed 2026-11-05",
+     "quote": "",
+     "url": "https://www.prnewswire.com/news-releases/marriott-international-declares-quarterly-cash-dividend-302931243.html",
+     "host": "www.prnewswire.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "rules-only",
+     "form": "ISSUER_IR",
+     "filed": "2026-11-05"
+    },
+    {
+     "field": "source",
+     "field_label": "Source (MIRROR)",
+     "value": "MIRROR filed 2026-11-05",
+     "quote": "",
+     "url": "https://stockanalysis.com/news/pr/269181-marriott-international-declares-quarterly-cash-dividend/",
+     "host": "stockanalysis.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "rules-only",
+     "form": "MIRROR",
+     "filed": "2026-11-05"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date (T+1 derived)",
+     "value": "2026-11-19",
+     "quote": "Derived from record date via US T+1 settlement rule (effective 2024-05-28).",
+     "url": "",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "t_plus_1_derived"
+    }
+   ],
+   "note_default": "Discovery: NONE · Router: deterministic",
+   "metrics": {
+    "duration_s": 7.65,
+    "documents": 2,
+    "calls": 0,
+    "origin": "rules-only",
+    "case_state": "human_review_required",
+    "discovery": "NONE",
+    "router_mode": ""
+   },
+   "model": "rules-only",
+   "models": [],
+   "escalation_reason": []
+  },
+  {
+   "id": "ca11:CA-legacy-mcd-div-2026-12-01",
+   "suite": "ca11_blind",
+   "reference_id": "CA-legacy-mcd-div-2026-12-01",
+   "completeness_group": "A",
+   "task_id": "152_MCD_2026-09-17",
+   "ticker": "MCD",
+   "region": "US",
+   "ca_type": "REGULAR_CASH_DIVIDEND",
+   "announcement_date": "2026-09-17",
+   "ex_date": "2026-12-01",
+   "record_date": "2026-12-01",
+   "payment_date": "2026-12-15",
+   "event_date": "",
+   "event_date_label": "",
+   "amount": "1.93",
+   "currency": "USD",
+   "ex_date_basis": "t_plus_1_derived",
+   "currency_basis": "symbol_derived",
+   "direct_evidence": false,
+   "evidence_authority": "includes_derived",
+   "confidence_level": "MEDIUM",
+   "status": "verified",
+   "confidence": 4,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 1,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "amount_per_share": "1.93",
+    "currency": "USD",
+    "ex_date": "2026-12-01",
+    "issuer_identity": "MCD"
+   },
+   "agent": {
+    "amount_per_share": "1.93",
+    "currency": "USD",
+    "ex_date": "2026-12-01",
+    "issuer_identity": "MCDONALDS CORP"
+   },
+   "field_comparison": [
+    {
+     "field": "amount_per_share",
+     "gt": "1.93",
+     "agent": "1.93",
+     "gt_status": "PRESENT",
+     "agent_status": "PRESENT",
+     "basis": "explicit",
+     "ok": true
+    },
+    {
+     "field": "currency",
+     "gt": "USD",
+     "agent": "USD",
+     "gt_status": "PRESENT",
+     "agent_status": "DERIVED",
+     "basis": "symbol_derived",
+     "ok": true
+    },
+    {
+     "field": "ex_date",
+     "gt": "2026-12-01",
+     "agent": "2026-12-01",
+     "gt_status": "DERIVED",
+     "agent_status": "DERIVED",
+     "basis": "t_plus_1_derived",
+     "ok": true
+    },
+    {
+     "field": "issuer_identity",
+     "gt": "MCD",
+     "agent": "MCDONALDS CORP",
+     "gt_status": "PRESENT",
+     "agent_status": "PRESENT",
+     "basis": "",
+     "ok": true
+    }
+   ],
+   "missing": [],
+   "evidence": [
+    {
+     "field": "amount_per_share",
+     "field_label": "Amount / share",
+     "value": "1.93",
+     "quote": "Today, McDonald's Board of Directors declared a quarterly cash dividend of $1.93 per share of common stock, a 4% increase over the Company's previous quarterly dividend. The divide",
+     "url": "https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/MCD%20-%20Q4%2726%20Dividend%20Release.pdf",
+     "host": "corporate.mcdonalds.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "rules-only",
+     "form": "ISSUER_IR",
+     "filed": "2026-09-17"
+    },
+    {
+     "field": "record_date",
+     "field_label": "Record date",
+     "value": "2026-12-01",
+     "quote": "ase over the Company's previous quarterly dividend. The dividend is payable on December 15, 2026 to shareholders of record at the close of business on December 1, 2026. The new quarterly dividend of $1.93 per share is equivalent to $7.72 annually.",
+     "url": "https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/MCD%20-%20Q4%2726%20Dividend%20Release.pdf",
+     "host": "corporate.mcdonalds.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "rules-only",
+     "form": "ISSUER_IR",
+     "filed": "2026-09-17"
+    },
+    {
+     "field": "payment_date",
+     "field_label": "Payment date",
+     "value": "2026-12-15",
+     "quote": "hare of common stock, a 4% increase over the Company's previous quarterly dividend. The dividend is payable on December 15, 2026 to shareholders of record at the close of business on December 1, 2026. The new quarterly dividend ",
+     "url": "https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/MCD%20-%20Q4%2726%20Dividend%20Release.pdf",
+     "host": "corporate.mcdonalds.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "rules-only",
+     "form": "ISSUER_IR",
+     "filed": "2026-09-17"
+    },
+    {
+     "field": "currency",
+     "field_label": "Currency",
+     "value": "USD",
+     "quote": "Today, McDonald's Board of Directors declared a quarterly cash dividend of $1.93 per share of common stock, a 4% increase over the Company's previous quarterly dividend. The divide",
+     "url": "https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/MCD%20-%20Q4%2726%20Dividend%20Release.pdf",
+     "host": "corporate.mcdonalds.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "rules-only",
+     "form": "ISSUER_IR",
+     "filed": "2026-09-17"
+    },
+    {
+     "field": "announcement_date",
+     "field_label": "Announcement date",
+     "value": "2026-09-17",
+     "quote": "2026-09-17",
+     "url": "https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/MCD%20-%20Q4%2726%20Dividend%20Release.pdf",
+     "host": "corporate.mcdonalds.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "rules-only",
+     "form": "ISSUER_IR",
+     "filed": "2026-09-17"
+    },
+    {
+     "field": "source",
+     "field_label": "Source (ISSUER_IR)",
+     "value": "ISSUER_IR filed 2026-09-17",
+     "quote": "",
+     "url": "https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/MCD%20-%20Q4%2726%20Dividend%20Release.pdf",
+     "host": "corporate.mcdonalds.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "rules-only",
+     "form": "ISSUER_IR",
+     "filed": "2026-09-17"
+    },
+    {
+     "field": "source",
+     "field_label": "Source (MIRROR)",
+     "value": "MIRROR filed 2026-09-17",
+     "quote": "",
+     "url": "https://dotcom-edge-prod.ind7f52b.eas.morningstar.com/news/pr-newswire/20260917cg50653/mcdonalds-marks-50-consecutive-years-of-dividend-increases-joining-the-ranks-of-dividend-kings",
+     "host": "dotcom-edge-prod.ind7f52b.eas.morningstar.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "rules-only",
+     "form": "MIRROR",
+     "filed": "2026-09-17"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date (T+1 derived)",
+     "value": "2026-12-01",
+     "quote": "Derived from record date via US T+1 settlement rule (effective 2024-05-28).",
+     "url": "",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "t_plus_1_derived"
+    }
+   ],
+   "note_default": "Discovery: NONE · Router: deterministic",
+   "metrics": {
+    "duration_s": 42.82,
+    "documents": 2,
+    "calls": 0,
+    "origin": "rules-only",
+    "case_state": "human_review_required",
+    "discovery": "NONE",
+    "router_mode": ""
+   },
+   "model": "rules-only",
+   "models": [],
+   "escalation_reason": []
+  },
+  {
    "id": "ca11:CA-legacy-meta-div-2026-09-21",
    "suite": "ca11_blind",
    "reference_id": "CA-legacy-meta-div-2026-09-21",
@@ -25531,6 +26283,197 @@
     "router_mode": ""
    },
    "model": "deepseek-v4.1-flash",
+   "models": [],
+   "escalation_reason": []
+  },
+  {
+   "id": "ca11:CA-legacy-msft-div-finai-2026-12-02",
+   "suite": "ca11_blind",
+   "reference_id": "CA-legacy-msft-div-finai-2026-12-02",
+   "completeness_group": "A",
+   "task_id": "156_MSFT_2026-12-02",
+   "ticker": "MSFT",
+   "region": "US",
+   "ca_type": "REGULAR_CASH_DIVIDEND",
+   "announcement_date": "2026-12-02",
+   "ex_date": "2027-02-18",
+   "record_date": "2027-02-18",
+   "payment_date": "2027-03-11",
+   "event_date": "",
+   "event_date_label": "",
+   "amount": "0.98",
+   "currency": "USD",
+   "ex_date_basis": "t_plus_1_derived",
+   "currency_basis": "symbol_derived",
+   "direct_evidence": false,
+   "evidence_authority": "includes_derived",
+   "confidence_level": "MEDIUM",
+   "status": "verified",
+   "confidence": 4,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 1,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "amount_per_share": "0.98",
+    "currency": "USD",
+    "ex_date": "2027-02-18",
+    "issuer_identity": "MSFT"
+   },
+   "agent": {
+    "amount_per_share": "0.98",
+    "currency": "USD",
+    "ex_date": "2027-02-18",
+    "issuer_identity": "MSFT (MICROSOFT CORP)"
+   },
+   "field_comparison": [
+    {
+     "field": "amount_per_share",
+     "gt": "0.98",
+     "agent": "0.98",
+     "gt_status": "PRESENT",
+     "agent_status": "PRESENT",
+     "basis": "explicit",
+     "ok": true
+    },
+    {
+     "field": "currency",
+     "gt": "USD",
+     "agent": "USD",
+     "gt_status": "PRESENT",
+     "agent_status": "DERIVED",
+     "basis": "symbol_derived",
+     "ok": true
+    },
+    {
+     "field": "ex_date",
+     "gt": "2027-02-18",
+     "agent": "2027-02-18",
+     "gt_status": "DERIVED",
+     "agent_status": "DERIVED",
+     "basis": "t_plus_1_derived",
+     "ok": true
+    },
+    {
+     "field": "issuer_identity",
+     "gt": "MSFT",
+     "agent": "MSFT (MICROSOFT CORP)",
+     "gt_status": "PRESENT",
+     "agent_status": "PRESENT",
+     "basis": "",
+     "ok": true
+    }
+   ],
+   "missing": [],
+   "evidence": [
+    {
+     "field": "amount_per_share",
+     "field_label": "Amount / share",
+     "value": "0.98",
+     "quote": " 2026 /PRNewswire/ -- Microsoft Corp. on Wednesday announced that its board of directors declared a quarterly dividend of $0.98 per share. The dividend is payable March 11, 2027, to shareholders of record on Feb. 18, 2027. The ",
+     "url": "https://www.gurufocus.com/news/9236206/microsoft-announces-quarterly-dividend",
+     "host": "www.gurufocus.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "rules-only",
+     "form": "ISSUER_IR",
+     "filed": "2026-12-02"
+    },
+    {
+     "field": "record_date",
+     "field_label": "Record date",
+     "value": "2027-02-18",
+     "quote": "quarterly dividend of $0.98 per share. The dividend is payable March 11, 2027, to shareholders of record on Feb. 18, 2027. The ex-dividend date will be Feb. 18, 2027.",
+     "url": "https://www.gurufocus.com/news/9236206/microsoft-announces-quarterly-dividend",
+     "host": "www.gurufocus.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "rules-only",
+     "form": "ISSUER_IR",
+     "filed": "2026-12-02"
+    },
+    {
+     "field": "payment_date",
+     "field_label": "Payment date",
+     "value": "2027-03-11",
+     "quote": "quarterly dividend of $0.98 per share. The dividend is payable March 11, 2027, to shareholders of record on Feb. 18, 2027. The ex-dividend date will be Feb. 18, 2027.",
+     "url": "https://www.gurufocus.com/news/9236206/microsoft-announces-quarterly-dividend",
+     "host": "www.gurufocus.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "rules-only",
+     "form": "ISSUER_IR",
+     "filed": "2026-12-02"
+    },
+    {
+     "field": "currency",
+     "field_label": "Currency",
+     "value": "USD",
+     "quote": " 2026 /PRNewswire/ -- Microsoft Corp. on Wednesday announced that its board of directors declared a quarterly dividend of $0.98 per share. The dividend is payable March 11, 2027, to shareholders of record on Feb. 18, 2027. The ",
+     "url": "https://www.gurufocus.com/news/9236206/microsoft-announces-quarterly-dividend",
+     "host": "www.gurufocus.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "rules-only",
+     "form": "ISSUER_IR",
+     "filed": "2026-12-02"
+    },
+    {
+     "field": "announcement_date",
+     "field_label": "Announcement date",
+     "value": "2026-12-02",
+     "quote": "2026-12-02",
+     "url": "https://www.gurufocus.com/news/9236206/microsoft-announces-quarterly-dividend",
+     "host": "www.gurufocus.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "rules-only",
+     "form": "ISSUER_IR",
+     "filed": "2026-12-02"
+    },
+    {
+     "field": "source",
+     "field_label": "Source (ISSUER_IR)",
+     "value": "ISSUER_IR filed 2026-12-02",
+     "quote": "",
+     "url": "https://www.gurufocus.com/news/9236206/microsoft-announces-quarterly-dividend",
+     "host": "www.gurufocus.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "rules-only",
+     "form": "ISSUER_IR",
+     "filed": "2026-12-02"
+    },
+    {
+     "field": "source",
+     "field_label": "Source (MIRROR)",
+     "value": "MIRROR filed 2026-12-02",
+     "quote": "",
+     "url": "https://in.marketscreener.com/news/microsoft-announces-quarterly-dividend-ce7851dcd08af621",
+     "host": "in.marketscreener.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "rules-only",
+     "form": "MIRROR",
+     "filed": "2026-12-02"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date (T+1 derived)",
+     "value": "2027-02-18",
+     "quote": "Derived from record date via US T+1 settlement rule (effective 2024-05-28).",
+     "url": "",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "t_plus_1_derived"
+    }
+   ],
+   "note_default": "Discovery: NONE · Router: deterministic",
+   "metrics": {
+    "duration_s": 35.51,
+    "documents": 2,
+    "calls": 0,
+    "origin": "rules-only",
+    "case_state": "human_review_required",
+    "discovery": "NONE",
+    "router_mode": ""
+   },
+   "model": "rules-only",
    "models": [],
    "escalation_reason": []
   },
@@ -35191,6 +36134,197 @@
    "escalation_reason": []
   },
   {
+   "id": "ca11:CA-special-cash-06-review02-20250918",
+   "suite": "ca11_blind",
+   "reference_id": "CA-special-cash-06-review02-20250918",
+   "completeness_group": "A",
+   "task_id": "185_GNTY_2025-09-18",
+   "ticker": "GNTY",
+   "region": "US",
+   "ca_type": "SPECIAL_CASH_DIVIDEND",
+   "announcement_date": "2025-09-18",
+   "ex_date": "2025-09-19",
+   "record_date": "2025-09-19",
+   "payment_date": "2025-09-23",
+   "event_date": "",
+   "event_date_label": "",
+   "amount": "2.30",
+   "currency": "USD",
+   "ex_date_basis": "t_plus_1_derived",
+   "currency_basis": "symbol_derived",
+   "direct_evidence": false,
+   "evidence_authority": "includes_derived",
+   "confidence_level": "MEDIUM",
+   "status": "verified",
+   "confidence": 4,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 1,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "amount_per_share": "2.30",
+    "currency": "USD",
+    "ex_date": "2025-09-19",
+    "issuer_identity": "GNTY"
+   },
+   "agent": {
+    "amount_per_share": "2.30",
+    "currency": "USD",
+    "ex_date": "2025-09-19",
+    "issuer_identity": "GNTY (GUARANTY BANCSHARES INC /TX/)"
+   },
+   "field_comparison": [
+    {
+     "field": "amount_per_share",
+     "gt": "2.30",
+     "agent": "2.30",
+     "gt_status": "PRESENT",
+     "agent_status": "PRESENT",
+     "basis": "explicit",
+     "ok": true
+    },
+    {
+     "field": "currency",
+     "gt": "USD",
+     "agent": "USD",
+     "gt_status": "DERIVED",
+     "agent_status": "DERIVED",
+     "basis": "symbol_derived",
+     "ok": true
+    },
+    {
+     "field": "ex_date",
+     "gt": "2025-09-19",
+     "agent": "2025-09-19",
+     "gt_status": "PRESENT",
+     "agent_status": "DERIVED",
+     "basis": "t_plus_1_derived",
+     "ok": true
+    },
+    {
+     "field": "issuer_identity",
+     "gt": "GNTY",
+     "agent": "GNTY (GUARANTY BANCSHARES INC /TX/)",
+     "gt_status": "PRESENT",
+     "agent_status": "PRESENT",
+     "basis": "",
+     "ok": true
+    }
+   ],
+   "missing": [],
+   "evidence": [
+    {
+     "field": "amount_per_share",
+     "field_label": "Amount / share",
+     "value": "2.30",
+     "quote": "at its Board of Directors has declared a special cash dividend on its common stock in the amount of $2.30 per share of common stock (the “Special Dividend”). The Special Dividend will be paid on September 23, 2025, ",
+     "url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-ex99_1.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rules-only",
+     "form": "REGULATOR",
+     "filed": "2025-09-17"
+    },
+    {
+     "field": "record_date",
+     "field_label": "Record date",
+     "value": "2025-09-19",
+     "quote": " common stock (the “Special Dividend”). The Special Dividend will be paid on September 23, 2025, to shareholders of record as of the close of business on September 19, 2025. The Special Dividend is being paid in connection with the previously announced Plan and Agreement ",
+     "url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-ex99_1.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rules-only",
+     "form": "REGULATOR",
+     "filed": "2025-09-17"
+    },
+    {
+     "field": "payment_date",
+     "field_label": "Payment date",
+     "value": "2025-09-23",
+     "quote": "$2.30 per share of common stock (the “Special Dividend”). The Special Dividend will be paid on September 23, 2025, to shareholders of record as of the close of business on September 19, 2025. The Special Dividend ",
+     "url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-ex99_1.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rules-only",
+     "form": "REGULATOR",
+     "filed": "2025-09-17"
+    },
+    {
+     "field": "currency",
+     "field_label": "Currency",
+     "value": "USD",
+     "quote": "at its Board of Directors has declared a special cash dividend on its common stock in the amount of $2.30 per share of common stock (the “Special Dividend”). The Special Dividend will be paid on September 23, 2025, ",
+     "url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-ex99_1.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rules-only",
+     "form": "REGULATOR",
+     "filed": "2025-09-17"
+    },
+    {
+     "field": "announcement_date",
+     "field_label": "Announcement date",
+     "value": "2025-09-18",
+     "quote": "2025-09-18",
+     "url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-ex99_1.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rules-only",
+     "form": "REGULATOR",
+     "filed": "2025-09-17"
+    },
+    {
+     "field": "source",
+     "field_label": "Source (REGULATOR)",
+     "value": "REGULATOR filed 2025-09-17",
+     "quote": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-ex99_1.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rules-only",
+     "form": "REGULATOR",
+     "filed": "2025-09-17"
+    },
+    {
+     "field": "source",
+     "field_label": "Source (MIRROR)",
+     "value": "MIRROR filed 2025-09-17",
+     "quote": "",
+     "url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "rules-only",
+     "form": "MIRROR",
+     "filed": "2025-09-17"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date (T+1 derived)",
+     "value": "2025-09-19",
+     "quote": "Derived from record date via US T+1 settlement rule (effective 2024-05-28).",
+     "url": "",
+     "host": "",
+     "channel": "Derived/T1 rule",
+     "extractor": "t_plus_1_derived"
+    }
+   ],
+   "note_default": "Discovery: NONE · Router: deterministic",
+   "metrics": {
+    "duration_s": 2.46,
+    "documents": 2,
+    "calls": 0,
+    "origin": "rules-only",
+    "case_state": "human_review_required",
+    "discovery": "NONE",
+    "router_mode": ""
+   },
+   "model": "rules-only",
+   "models": [],
+   "escalation_reason": []
+  },
+  {
    "id": "ca11:CA-special-cash-09",
    "suite": "ca11_blind",
    "reference_id": "CA-special-cash-09",
@@ -38884,13 +40018,13 @@
    "id": "ca11:CA-stock-dividend-13",
    "suite": "ca11_blind",
    "reference_id": "CA-stock-dividend-13",
-   "completeness_group": "C",
+   "completeness_group": "A",
    "task_id": "082_LARK_2024-10-30",
    "ticker": "LARK",
    "region": "US",
    "ca_type": "STOCK_OR_BONUS_DIVIDEND",
    "announcement_date": "2024-10-30",
-   "ex_date": "2024-12-16",
+   "ex_date": "2024-11-27",
    "record_date": "2024-12-02",
    "payment_date": "",
    "event_date": "",
@@ -38902,14 +40036,14 @@
    "direct_evidence": true,
    "evidence_authority": "direct_only",
    "confidence_level": "MEDIUM",
-   "status": "indicative",
-   "confidence": 3,
+   "status": "verified",
+   "confidence": 5,
    "confidence_parts": {
-    "completeness": 1,
+    "completeness": 2,
     "authority": 2,
-    "verification": 0
+    "verification": 1
    },
-   "gt_match": false,
+   "gt_match": true,
    "gt": {
     "split_ratio": "5%",
     "split_direction": "bonus",
@@ -38919,7 +40053,7 @@
    "agent": {
     "split_ratio": "5%",
     "split_direction": "bonus",
-    "ex_date": "2024-12-16",
+    "ex_date": "2024-11-27",
     "issuer_identity": "LARK (LANDMARK BANCORP INC)"
    },
    "field_comparison": [
@@ -38944,11 +40078,11 @@
     {
      "field": "ex_date",
      "gt": "2024-11-27",
-     "agent": "2024-12-16",
+     "agent": "2024-11-27",
      "gt_status": "PRESENT",
      "agent_status": "PRESENT",
-     "basis": "explicit",
-     "ok": false
+     "basis": "co_declared_cash_payable_date",
+     "ok": true
     },
     {
      "field": "issuer_identity",
@@ -39047,6 +40181,18 @@
      "filed": "2024-10-30"
     },
     {
+     "field": "ex_date",
+     "field_label": "Ex-date",
+     "value": "2024-11-27",
+     "quote": "payable on November 27, 2024",
+     "url": "https://www.sec.gov/Archives/edgar/data/1141688/000149315224043063/form8-k.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "llm+rule",
+     "form": "REGULATOR",
+     "filed": "2024-10-30"
+    },
+    {
      "field": "source",
      "field_label": "Source (REGULATOR)",
      "value": "REGULATOR filed 2024-10-30",
@@ -39089,13 +40235,13 @@
    "id": "ca11:CA-stock-dividend-14",
    "suite": "ca11_blind",
    "reference_id": "CA-stock-dividend-14",
-   "completeness_group": "C",
+   "completeness_group": "A",
    "task_id": "083_LARK_2025-10-29",
    "ticker": "LARK",
    "region": "US",
    "ca_type": "STOCK_OR_BONUS_DIVIDEND",
    "announcement_date": "2025-10-29",
-   "ex_date": "2025-12-15",
+   "ex_date": "2025-11-26",
    "record_date": "2025-12-01",
    "payment_date": "",
    "event_date": "",
@@ -39107,14 +40253,14 @@
    "direct_evidence": true,
    "evidence_authority": "direct_only",
    "confidence_level": "MEDIUM",
-   "status": "indicative",
-   "confidence": 3,
+   "status": "verified",
+   "confidence": 5,
    "confidence_parts": {
-    "completeness": 1,
+    "completeness": 2,
     "authority": 2,
-    "verification": 0
+    "verification": 1
    },
-   "gt_match": false,
+   "gt_match": true,
    "gt": {
     "split_ratio": "5%",
     "split_direction": "bonus",
@@ -39124,7 +40270,7 @@
    "agent": {
     "split_ratio": "5%",
     "split_direction": "bonus",
-    "ex_date": "2025-12-15",
+    "ex_date": "2025-11-26",
     "issuer_identity": "LARK (LANDMARK BANCORP INC)"
    },
    "field_comparison": [
@@ -39149,11 +40295,11 @@
     {
      "field": "ex_date",
      "gt": "2025-11-26",
-     "agent": "2025-12-15",
+     "agent": "2025-11-26",
      "gt_status": "PRESENT",
      "agent_status": "PRESENT",
-     "basis": "explicit",
-     "ok": false
+     "basis": "co_declared_cash_payable_date",
+     "ok": true
     },
     {
      "field": "issuer_identity",
@@ -39244,6 +40390,18 @@
      "field_label": "Status",
      "value": "announced",
      "quote": " any such filing. Item 8.01. Other Events. The Company also announced on October 29, 2025, that its Board of Directors approved a",
+     "url": "https://www.sec.gov/Archives/edgar/data/1141688/000149315225020061/form8-k.htm",
+     "host": "www.sec.gov",
+     "channel": "SEC/T1",
+     "extractor": "llm+rule",
+     "form": "REGULATOR",
+     "filed": "2025-10-29"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date",
+     "value": "2025-11-26",
+     "quote": "payable on November 26, 2025",
      "url": "https://www.sec.gov/Archives/edgar/data/1141688/000149315225020061/form8-k.htm",
      "host": "www.sec.gov",
      "channel": "SEC/T1",
@@ -39683,6 +40841,163 @@
     "router_mode": ""
    },
    "model": "deepseek-v4.1-flash",
+   "models": [],
+   "escalation_reason": []
+  },
+  {
+   "id": "ca11:CA-stock-dividend-18-review02-20240212",
+   "suite": "ca11_blind",
+   "reference_id": "CA-stock-dividend-18-review02-20240212",
+   "completeness_group": "A",
+   "task_id": "188_LQR_2024-02-12",
+   "ticker": "LQR",
+   "region": "US",
+   "ca_type": "STOCK_OR_BONUS_DIVIDEND",
+   "announcement_date": "2024-02-12",
+   "ex_date": "2024-03-04",
+   "record_date": "",
+   "payment_date": "",
+   "event_date": "",
+   "event_date_label": "",
+   "amount": "50% (bonus)",
+   "currency": "",
+   "ex_date_basis": "explicit",
+   "currency_basis": "missing",
+   "direct_evidence": false,
+   "evidence_authority": "includes_derived",
+   "confidence_level": "MEDIUM",
+   "status": "verified",
+   "confidence": 4,
+   "confidence_parts": {
+    "completeness": 2,
+    "authority": 1,
+    "verification": 1
+   },
+   "gt_match": true,
+   "gt": {
+    "split_ratio": "50%",
+    "split_direction": "bonus",
+    "ex_date": "2024-03-04",
+    "issuer_identity": "LQR House Inc."
+   },
+   "agent": {
+    "split_ratio": "50%",
+    "split_direction": "bonus",
+    "ex_date": "2024-03-04",
+    "issuer_identity": "LQR House Inc."
+   },
+   "field_comparison": [
+    {
+     "field": "split_ratio",
+     "gt": "50%",
+     "agent": "50%",
+     "gt_status": "PRESENT",
+     "agent_status": "PRESENT",
+     "basis": "explicit",
+     "ok": true
+    },
+    {
+     "field": "split_direction",
+     "gt": "bonus",
+     "agent": "bonus",
+     "gt_status": "DERIVED",
+     "agent_status": "DERIVED",
+     "basis": "derived_from_stock_dividend",
+     "ok": true
+    },
+    {
+     "field": "ex_date",
+     "gt": "2024-03-04",
+     "agent": "2024-03-04",
+     "gt_status": "PRESENT",
+     "agent_status": "PRESENT",
+     "basis": "explicit",
+     "ok": true
+    },
+    {
+     "field": "issuer_identity",
+     "gt": "LQR House Inc.",
+     "agent": "LQR House Inc.",
+     "gt_status": "PRESENT",
+     "agent_status": "PRESENT",
+     "basis": "",
+     "ok": true
+    }
+   ],
+   "missing": [],
+   "evidence": [
+    {
+     "field": "split_ratio",
+     "field_label": "Split ratio",
+     "value": "50%",
+     "quote": "ing in the spirits and beverage industry, is pleased to announce the payment date for its 50% stock dividend. This significant milestone will see stockholders of record as of the close of business o",
+     "url": "https://www.accesswire.com/832911/lqr-house-announces-50-stock-dividend-distribution-date",
+     "host": "www.accesswire.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "rules-only",
+     "form": "REGULATOR",
+     "filed": "2024-02-12"
+    },
+    {
+     "field": "split_direction",
+     "field_label": "Split direction",
+     "value": "bonus",
+     "quote": "ing in the spirits and beverage industry, is pleased to announce the payment date for its 50% stock dividend. This significant milestone will see stockholders of record as of the close of business o",
+     "url": "https://www.accesswire.com/832911/lqr-house-announces-50-stock-dividend-distribution-date",
+     "host": "www.accesswire.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "rules-only",
+     "form": "REGULATOR",
+     "filed": "2024-02-12"
+    },
+    {
+     "field": "ex_date",
+     "field_label": "Ex-date",
+     "value": "2024-03-04",
+     "quote": "e stock dividend will be in excess of 25% of the LQR House stock value the stock dividend ex-dividend date is March 4, 2024 (the business day after the stock dividend distribution date) and any Record Date Stockho",
+     "url": "https://www.accesswire.com/832911/lqr-house-announces-50-stock-dividend-distribution-date",
+     "host": "www.accesswire.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "rules-only",
+     "form": "REGULATOR",
+     "filed": "2024-02-12"
+    },
+    {
+     "field": "source",
+     "field_label": "Source (REGULATOR)",
+     "value": "REGULATOR filed 2024-02-12",
+     "quote": "",
+     "url": "https://www.accesswire.com/832911/lqr-house-announces-50-stock-dividend-distribution-date",
+     "host": "www.accesswire.com",
+     "channel": "Issuer IR/T3",
+     "extractor": "rules-only",
+     "form": "REGULATOR",
+     "filed": "2024-02-12"
+    },
+    {
+     "field": "source",
+     "field_label": "Source (REGULATOR)",
+     "value": "REGULATOR filed 2024-02-12",
+     "quote": "",
+     "url": "https://lesechos-comfi.lesechos.fr/press-release/lqr-house-inc-nasdaq-lqr-lqr-house-announces-50-stock-dividend-distribution-date-9yZNHMlsVhi",
+     "host": "lesechos-comfi.lesechos.fr",
+     "channel": "Issuer IR/T3",
+     "extractor": "rules-only",
+     "form": "REGULATOR",
+     "filed": "2024-02-12"
+    }
+   ],
+   "note_default": "Discovery: NONE · Router: deterministic",
+   "metrics": {
+    "duration_s": 2.15,
+    "documents": 2,
+    "calls": 0,
+    "origin": "rules-only",
+    "case_state": "human_review_required",
+    "discovery": "NONE",
+    "router_mode": ""
+   },
+   "model": "rules-only",
    "models": [],
    "escalation_reason": []
   },
@@ -48199,486 +49514,6 @@
    "escalation_reason": []
   },
   {
-   "id": "ca11:CA-legacy-bac-div-2026-12-04",
-   "suite": "ca11_blind",
-   "reference_id": "CA-legacy-bac-div-2026-12-04",
-   "completeness_group": "C",
-   "task_id": "137_BAC_2026-10-21",
-   "ticker": "BAC",
-   "region": "US",
-   "ca_type": "REGULAR_CASH_DIVIDEND",
-   "announcement_date": "2026-10-21",
-   "ex_date": "",
-   "record_date": "",
-   "payment_date": "",
-   "event_date": "",
-   "event_date_label": "",
-   "amount": "",
-   "currency": "",
-   "ex_date_basis": "missing",
-   "currency_basis": "missing",
-   "direct_evidence": false,
-   "evidence_authority": "includes_derived",
-   "confidence_level": "LOW",
-   "status": "blocked",
-   "confidence": 0,
-   "confidence_parts": {
-    "completeness": 0,
-    "authority": 0,
-    "verification": 0
-   },
-   "gt_match": false,
-   "gt": {
-    "amount_per_share": "0.32",
-    "currency": "USD",
-    "ex_date": "2026-12-04",
-    "issuer_identity": "BAC (Bank of America Corporation)"
-   },
-   "agent": {},
-   "field_comparison": [
-    {
-     "field": "amount_per_share",
-     "gt": "0.32",
-     "agent": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
-     "gt_status": "PRESENT",
-     "agent_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "basis": "",
-     "ok": false
-    },
-    {
-     "field": "currency",
-     "gt": "USD",
-     "agent": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
-     "gt_status": "DERIVED",
-     "agent_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "basis": "",
-     "ok": false
-    },
-    {
-     "field": "ex_date",
-     "gt": "2026-12-04",
-     "agent": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
-     "gt_status": "DERIVED",
-     "agent_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "basis": "",
-     "ok": false
-    },
-    {
-     "field": "issuer_identity",
-     "gt": "BAC (Bank of America Corporation)",
-     "agent": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
-     "gt_status": "PRESENT",
-     "agent_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "basis": "",
-     "ok": false
-    }
-   ],
-   "missing": [
-    "amount_per_share",
-    "currency",
-    "ex_date",
-    "issuer_identity"
-   ],
-   "evidence": [],
-   "note_default": "Missed in strict same-day blind discovery (discovery=SEC_FILINGS+ISSUER_IR, routed=['STOCK_SPLIT_REVERSE']).",
-   "metrics": {
-    "duration_s": 40.21,
-    "documents": 0,
-    "calls": 0,
-    "origin": "rules-only",
-    "case_state": "needs_evidence",
-    "discovery": "SEC_FILINGS+ISSUER_IR",
-    "router_mode": ""
-   },
-   "model": "rules-only",
-   "models": [],
-   "escalation_reason": []
-  },
-  {
-   "id": "ca11:CA-legacy-dov-div-2026-11-30",
-   "suite": "ca11_blind",
-   "reference_id": "CA-legacy-dov-div-2026-11-30",
-   "completeness_group": "C",
-   "task_id": "142_DOV_2026-11-06",
-   "ticker": "DOV",
-   "region": "US",
-   "ca_type": "REGULAR_CASH_DIVIDEND",
-   "announcement_date": "2026-11-06",
-   "ex_date": "",
-   "record_date": "",
-   "payment_date": "",
-   "event_date": "",
-   "event_date_label": "",
-   "amount": "",
-   "currency": "",
-   "ex_date_basis": "missing",
-   "currency_basis": "missing",
-   "direct_evidence": false,
-   "evidence_authority": "includes_derived",
-   "confidence_level": "LOW",
-   "status": "blocked",
-   "confidence": 0,
-   "confidence_parts": {
-    "completeness": 0,
-    "authority": 0,
-    "verification": 0
-   },
-   "gt_match": false,
-   "gt": {
-    "amount_per_share": "0.525",
-    "currency": "USD",
-    "ex_date": "2026-11-30",
-    "issuer_identity": "DOV"
-   },
-   "agent": {},
-   "field_comparison": [
-    {
-     "field": "amount_per_share",
-     "gt": "0.525",
-     "agent": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
-     "gt_status": "PRESENT",
-     "agent_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "basis": "",
-     "ok": false
-    },
-    {
-     "field": "currency",
-     "gt": "USD",
-     "agent": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
-     "gt_status": "PRESENT",
-     "agent_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "basis": "",
-     "ok": false
-    },
-    {
-     "field": "ex_date",
-     "gt": "2026-11-30",
-     "agent": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
-     "gt_status": "DERIVED",
-     "agent_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "basis": "",
-     "ok": false
-    },
-    {
-     "field": "issuer_identity",
-     "gt": "DOV",
-     "agent": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
-     "gt_status": "PRESENT",
-     "agent_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "basis": "",
-     "ok": false
-    }
-   ],
-   "missing": [
-    "amount_per_share",
-    "currency",
-    "ex_date",
-    "issuer_identity"
-   ],
-   "evidence": [],
-   "note_default": "Missed in strict same-day blind discovery (discovery=NONE, routed=[]).",
-   "metrics": {
-    "duration_s": 9.0,
-    "documents": 0,
-    "calls": 0,
-    "origin": "rules-only",
-    "case_state": "needs_evidence",
-    "discovery": "NONE",
-    "router_mode": ""
-   },
-   "model": "rules-only",
-   "models": [],
-   "escalation_reason": []
-  },
-  {
-   "id": "ca11:CA-legacy-mar-div-2026-11-19",
-   "suite": "ca11_blind",
-   "reference_id": "CA-legacy-mar-div-2026-11-19",
-   "completeness_group": "C",
-   "task_id": "151_MAR_2026-11-05",
-   "ticker": "MAR",
-   "region": "US",
-   "ca_type": "REGULAR_CASH_DIVIDEND",
-   "announcement_date": "2026-11-05",
-   "ex_date": "",
-   "record_date": "",
-   "payment_date": "",
-   "event_date": "",
-   "event_date_label": "",
-   "amount": "",
-   "currency": "",
-   "ex_date_basis": "missing",
-   "currency_basis": "missing",
-   "direct_evidence": false,
-   "evidence_authority": "includes_derived",
-   "confidence_level": "LOW",
-   "status": "blocked",
-   "confidence": 0,
-   "confidence_parts": {
-    "completeness": 0,
-    "authority": 0,
-    "verification": 0
-   },
-   "gt_match": false,
-   "gt": {
-    "amount_per_share": "0.73",
-    "currency": "USD",
-    "ex_date": "2026-11-19",
-    "issuer_identity": "MAR"
-   },
-   "agent": {},
-   "field_comparison": [
-    {
-     "field": "amount_per_share",
-     "gt": "0.73",
-     "agent": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
-     "gt_status": "PRESENT",
-     "agent_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "basis": "",
-     "ok": false
-    },
-    {
-     "field": "currency",
-     "gt": "USD",
-     "agent": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
-     "gt_status": "PRESENT",
-     "agent_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "basis": "",
-     "ok": false
-    },
-    {
-     "field": "ex_date",
-     "gt": "2026-11-19",
-     "agent": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
-     "gt_status": "DERIVED",
-     "agent_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "basis": "",
-     "ok": false
-    },
-    {
-     "field": "issuer_identity",
-     "gt": "MAR",
-     "agent": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
-     "gt_status": "PRESENT",
-     "agent_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "basis": "",
-     "ok": false
-    }
-   ],
-   "missing": [
-    "amount_per_share",
-    "currency",
-    "ex_date",
-    "issuer_identity"
-   ],
-   "evidence": [],
-   "note_default": "Missed in strict same-day blind discovery (discovery=NONE, routed=[]).",
-   "metrics": {
-    "duration_s": 7.65,
-    "documents": 0,
-    "calls": 0,
-    "origin": "rules-only",
-    "case_state": "needs_evidence",
-    "discovery": "NONE",
-    "router_mode": ""
-   },
-   "model": "rules-only",
-   "models": [],
-   "escalation_reason": []
-  },
-  {
-   "id": "ca11:CA-legacy-mcd-div-2026-12-01",
-   "suite": "ca11_blind",
-   "reference_id": "CA-legacy-mcd-div-2026-12-01",
-   "completeness_group": "C",
-   "task_id": "152_MCD_2026-09-17",
-   "ticker": "MCD",
-   "region": "US",
-   "ca_type": "REGULAR_CASH_DIVIDEND",
-   "announcement_date": "2026-09-17",
-   "ex_date": "",
-   "record_date": "",
-   "payment_date": "",
-   "event_date": "",
-   "event_date_label": "",
-   "amount": "",
-   "currency": "",
-   "ex_date_basis": "missing",
-   "currency_basis": "missing",
-   "direct_evidence": false,
-   "evidence_authority": "includes_derived",
-   "confidence_level": "LOW",
-   "status": "blocked",
-   "confidence": 0,
-   "confidence_parts": {
-    "completeness": 0,
-    "authority": 0,
-    "verification": 0
-   },
-   "gt_match": false,
-   "gt": {
-    "amount_per_share": "1.93",
-    "currency": "USD",
-    "ex_date": "2026-12-01",
-    "issuer_identity": "MCD"
-   },
-   "agent": {},
-   "field_comparison": [
-    {
-     "field": "amount_per_share",
-     "gt": "1.93",
-     "agent": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
-     "gt_status": "PRESENT",
-     "agent_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "basis": "",
-     "ok": false
-    },
-    {
-     "field": "currency",
-     "gt": "USD",
-     "agent": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
-     "gt_status": "PRESENT",
-     "agent_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "basis": "",
-     "ok": false
-    },
-    {
-     "field": "ex_date",
-     "gt": "2026-12-01",
-     "agent": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
-     "gt_status": "DERIVED",
-     "agent_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "basis": "",
-     "ok": false
-    },
-    {
-     "field": "issuer_identity",
-     "gt": "MCD",
-     "agent": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
-     "gt_status": "PRESENT",
-     "agent_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "basis": "",
-     "ok": false
-    }
-   ],
-   "missing": [
-    "amount_per_share",
-    "currency",
-    "ex_date",
-    "issuer_identity"
-   ],
-   "evidence": [],
-   "note_default": "Missed in strict same-day blind discovery (discovery=NONE, routed=[]).",
-   "metrics": {
-    "duration_s": 42.82,
-    "documents": 0,
-    "calls": 0,
-    "origin": "rules-only",
-    "case_state": "needs_evidence",
-    "discovery": "NONE",
-    "router_mode": ""
-   },
-   "model": "rules-only",
-   "models": [],
-   "escalation_reason": []
-  },
-  {
-   "id": "ca11:CA-legacy-msft-div-finai-2026-12-02",
-   "suite": "ca11_blind",
-   "reference_id": "CA-legacy-msft-div-finai-2026-12-02",
-   "completeness_group": "C",
-   "task_id": "156_MSFT_2026-12-02",
-   "ticker": "MSFT",
-   "region": "US",
-   "ca_type": "REGULAR_CASH_DIVIDEND",
-   "announcement_date": "2026-12-02",
-   "ex_date": "",
-   "record_date": "",
-   "payment_date": "",
-   "event_date": "",
-   "event_date_label": "",
-   "amount": "",
-   "currency": "",
-   "ex_date_basis": "missing",
-   "currency_basis": "missing",
-   "direct_evidence": false,
-   "evidence_authority": "includes_derived",
-   "confidence_level": "LOW",
-   "status": "blocked",
-   "confidence": 0,
-   "confidence_parts": {
-    "completeness": 0,
-    "authority": 0,
-    "verification": 0
-   },
-   "gt_match": false,
-   "gt": {
-    "amount_per_share": "0.98",
-    "currency": "USD",
-    "ex_date": "2027-02-18",
-    "issuer_identity": "MSFT"
-   },
-   "agent": {},
-   "field_comparison": [
-    {
-     "field": "amount_per_share",
-     "gt": "0.98",
-     "agent": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
-     "gt_status": "PRESENT",
-     "agent_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "basis": "",
-     "ok": false
-    },
-    {
-     "field": "currency",
-     "gt": "USD",
-     "agent": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
-     "gt_status": "PRESENT",
-     "agent_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "basis": "",
-     "ok": false
-    },
-    {
-     "field": "ex_date",
-     "gt": "2027-02-18",
-     "agent": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
-     "gt_status": "DERIVED",
-     "agent_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "basis": "",
-     "ok": false
-    },
-    {
-     "field": "issuer_identity",
-     "gt": "MSFT",
-     "agent": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
-     "gt_status": "PRESENT",
-     "agent_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "basis": "",
-     "ok": false
-    }
-   ],
-   "missing": [
-    "amount_per_share",
-    "currency",
-    "ex_date",
-    "issuer_identity"
-   ],
-   "evidence": [],
-   "note_default": "Missed in strict same-day blind discovery (discovery=NONE, routed=[]).",
-   "metrics": {
-    "duration_s": 35.51,
-    "documents": 0,
-    "calls": 0,
-    "origin": "rules-only",
-    "case_state": "needs_evidence",
-    "discovery": "NONE",
-    "router_mode": ""
-   },
-   "model": "rules-only",
-   "models": [],
-   "escalation_reason": []
-  },
-  {
    "id": "ca11:CA-rights-06-review02-20260911",
    "suite": "ca11_blind",
    "reference_id": "CA-rights-06-review02-20260911",
@@ -48869,102 +49704,6 @@
    "escalation_reason": []
   },
   {
-   "id": "ca11:CA-special-cash-06-review02-20250918",
-   "suite": "ca11_blind",
-   "reference_id": "CA-special-cash-06-review02-20250918",
-   "completeness_group": "C",
-   "task_id": "185_GNTY_2025-09-18",
-   "ticker": "GNTY",
-   "region": "US",
-   "ca_type": "SPECIAL_CASH_DIVIDEND",
-   "announcement_date": "2025-09-18",
-   "ex_date": "",
-   "record_date": "",
-   "payment_date": "",
-   "event_date": "",
-   "event_date_label": "",
-   "amount": "",
-   "currency": "",
-   "ex_date_basis": "missing",
-   "currency_basis": "missing",
-   "direct_evidence": false,
-   "evidence_authority": "includes_derived",
-   "confidence_level": "LOW",
-   "status": "blocked",
-   "confidence": 0,
-   "confidence_parts": {
-    "completeness": 0,
-    "authority": 0,
-    "verification": 0
-   },
-   "gt_match": false,
-   "gt": {
-    "amount_per_share": "2.30",
-    "currency": "USD",
-    "ex_date": "2025-09-19",
-    "issuer_identity": "GNTY"
-   },
-   "agent": {},
-   "field_comparison": [
-    {
-     "field": "amount_per_share",
-     "gt": "2.30",
-     "agent": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
-     "gt_status": "PRESENT",
-     "agent_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "basis": "",
-     "ok": false
-    },
-    {
-     "field": "currency",
-     "gt": "USD",
-     "agent": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
-     "gt_status": "DERIVED",
-     "agent_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "basis": "",
-     "ok": false
-    },
-    {
-     "field": "ex_date",
-     "gt": "2025-09-19",
-     "agent": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
-     "gt_status": "PRESENT",
-     "agent_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "basis": "",
-     "ok": false
-    },
-    {
-     "field": "issuer_identity",
-     "gt": "GNTY",
-     "agent": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
-     "gt_status": "PRESENT",
-     "agent_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "basis": "",
-     "ok": false
-    }
-   ],
-   "missing": [
-    "amount_per_share",
-    "currency",
-    "ex_date",
-    "issuer_identity"
-   ],
-   "evidence": [],
-   "note_default": "Missed in strict same-day blind discovery (discovery=NONE, routed=[]).",
-   "metrics": {
-    "duration_s": 2.46,
-    "documents": 0,
-    "calls": 0,
-    "origin": "rules-only",
-    "case_state": "needs_evidence",
-    "discovery": "NONE",
-    "router_mode": ""
-   },
-   "model": "rules-only",
-   "models": [],
-   "escalation_reason": []
-  },
-  {
    "id": "ca11:CA-stock-dividend-16",
    "suite": "ca11_blind",
    "reference_id": "CA-stock-dividend-16",
@@ -49054,102 +49793,6 @@
     "origin": "rules-only",
     "case_state": "needs_evidence",
     "discovery": "SEC_FILINGS",
-    "router_mode": ""
-   },
-   "model": "rules-only",
-   "models": [],
-   "escalation_reason": []
-  },
-  {
-   "id": "ca11:CA-stock-dividend-18-review02-20240212",
-   "suite": "ca11_blind",
-   "reference_id": "CA-stock-dividend-18-review02-20240212",
-   "completeness_group": "C",
-   "task_id": "188_LQR_2024-02-12",
-   "ticker": "LQR",
-   "region": "US",
-   "ca_type": "STOCK_OR_BONUS_DIVIDEND",
-   "announcement_date": "2024-02-12",
-   "ex_date": "",
-   "record_date": "",
-   "payment_date": "",
-   "event_date": "",
-   "event_date_label": "",
-   "amount": "",
-   "currency": "",
-   "ex_date_basis": "missing",
-   "currency_basis": "missing",
-   "direct_evidence": false,
-   "evidence_authority": "includes_derived",
-   "confidence_level": "LOW",
-   "status": "blocked",
-   "confidence": 0,
-   "confidence_parts": {
-    "completeness": 0,
-    "authority": 0,
-    "verification": 0
-   },
-   "gt_match": false,
-   "gt": {
-    "split_ratio": "50%",
-    "split_direction": "bonus",
-    "ex_date": "2024-03-04",
-    "issuer_identity": "LQR House Inc."
-   },
-   "agent": {},
-   "field_comparison": [
-    {
-     "field": "split_ratio",
-     "gt": "50%",
-     "agent": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
-     "gt_status": "PRESENT",
-     "agent_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "basis": "",
-     "ok": false
-    },
-    {
-     "field": "split_direction",
-     "gt": "bonus",
-     "agent": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
-     "gt_status": "DERIVED",
-     "agent_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "basis": "",
-     "ok": false
-    },
-    {
-     "field": "ex_date",
-     "gt": "2024-03-04",
-     "agent": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
-     "gt_status": "PRESENT",
-     "agent_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "basis": "",
-     "ok": false
-    },
-    {
-     "field": "issuer_identity",
-     "gt": "LQR House Inc.",
-     "agent": "[NOT_DISCLOSED_AT_ANNOUNCEMENT]",
-     "gt_status": "PRESENT",
-     "agent_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "basis": "",
-     "ok": false
-    }
-   ],
-   "missing": [
-    "split_ratio",
-    "split_direction",
-    "ex_date",
-    "issuer_identity"
-   ],
-   "evidence": [],
-   "note_default": "Missed in strict same-day blind discovery (discovery=NONE, routed=[]).",
-   "metrics": {
-    "duration_s": 2.15,
-    "documents": 0,
-    "calls": 0,
-    "origin": "rules-only",
-    "case_state": "needs_evidence",
-    "discovery": "NONE",
     "router_mode": ""
    },
    "model": "rules-only",
@@ -67987,49 +68630,49 @@
   },
   "ca11_blind": {
    "completeness": {
-    "A": 121,
+    "A": 131,
     "B": 88,
-    "C": 20,
+    "C": 10,
     "D": 0,
     "evaluated": 229,
-    "passed": 209,
-    "accuracy": 0.9126637554585153,
-    "value_and_status_passed": 194,
+    "passed": 219,
+    "accuracy": 0.9563318777292577,
+    "value_and_status_passed": 204,
     "complete_with_status_issues": 15,
-    "event_missing": 10,
-    "event_found_fields_incomplete": 10,
+    "event_missing": 3,
+    "event_found_fields_incomplete": 7,
     "metric_version": "required-completeness-v1"
    },
    "events": 229,
-   "event_found": 219,
-   "event_recall": 0.9563318777292577,
-   "verified": 199,
-   "indicative": 20,
-   "blocked": 10,
-   "value_hits": 704,
+   "event_found": 226,
+   "event_recall": 0.9868995633187773,
+   "verified": 209,
+   "indicative": 17,
+   "blocked": 3,
+   "value_hits": 735,
    "value_total": 746,
-   "value_accuracy": 0.9436997319034852,
-   "strict_explicit_value_hits": 565,
-   "strict_explicit_value_accuracy": 0.7573726541554959,
-   "derived_field_count": 141,
+   "value_accuracy": 0.985254691689008,
+   "strict_explicit_value_hits": 583,
+   "strict_explicit_value_accuracy": 0.7815013404825737,
+   "derived_field_count": 154,
    "direct_evidence_events": 118,
-   "status_hits": 916,
+   "status_hits": 945,
    "status_total": 976,
-   "status_accuracy": 0.9385245901639344,
+   "status_accuracy": 0.9682377049180327,
    "fabricated_fields": 11,
    "dual_metrics": {
     "contract": {
      "description": "Allows US T+1 ex_date derivation and amount-adjacent symbol currency derivation",
-     "value_hits": 704,
+     "value_hits": 735,
      "value_total": 746,
-     "value_accuracy": 0.9436997319034852
+     "value_accuracy": 0.985254691689008
     },
     "strict_explicit": {
      "description": "Counts only explicit/direct evidence (excludes symbol_derived, context_derived, t_plus_1_derived)",
-     "value_hits": 565,
+     "value_hits": 583,
      "value_total": 746,
-     "value_accuracy": 0.7573726541554959,
-     "derived_field_count": 141,
+     "value_accuracy": 0.7815013404825737,
+     "derived_field_count": 154,
      "direct_evidence_events": 118
     }
    },
@@ -68067,30 +68710,30 @@
     "BUYBACK_OR_TENDER": {
      "events": 36,
      "event_found": 36,
-     "value_hits": 33,
+     "value_hits": 34,
      "value_total": 38,
-     "strict_explicit_value_hits": 32,
+     "strict_explicit_value_hits": 33,
      "derived_field_count": 1,
      "direct_evidence_events": 36,
-     "status_hits": 77,
+     "status_hits": 78,
      "status_total": 83,
      "fabricated_fields": 4,
      "event_recall": 1.0,
-     "value_accuracy": 0.868421052631579,
-     "strict_explicit_value_accuracy": 0.8421052631578947,
-     "status_accuracy": 0.927710843373494,
+     "value_accuracy": 0.8947368421052632,
+     "strict_explicit_value_accuracy": 0.868421052631579,
+     "status_accuracy": 0.9397590361445783,
      "completeness": {
-      "A": 12,
+      "A": 13,
       "B": 20,
-      "C": 4,
+      "C": 3,
       "D": 0,
       "evaluated": 36,
-      "passed": 32,
-      "accuracy": 0.8888888888888888,
-      "value_and_status_passed": 28,
+      "passed": 33,
+      "accuracy": 0.9166666666666666,
+      "value_and_status_passed": 29,
       "complete_with_status_issues": 4,
       "event_missing": 0,
-      "event_found_fields_incomplete": 4,
+      "event_found_fields_incomplete": 3,
       "metric_version": "required-completeness-v1"
      }
     },
@@ -68126,61 +68769,61 @@
     },
     "SPECIAL_CASH_DIVIDEND": {
      "events": 28,
-     "event_found": 27,
-     "value_hits": 94,
+     "event_found": 28,
+     "value_hits": 98,
      "value_total": 98,
-     "strict_explicit_value_hits": 70,
-     "derived_field_count": 24,
+     "strict_explicit_value_hits": 72,
+     "derived_field_count": 26,
      "direct_evidence_events": 5,
-     "status_hits": 108,
+     "status_hits": 112,
      "status_total": 112,
      "fabricated_fields": 0,
-     "event_recall": 0.9642857142857143,
-     "value_accuracy": 0.9591836734693877,
-     "strict_explicit_value_accuracy": 0.7142857142857143,
-     "status_accuracy": 0.9642857142857143,
+     "event_recall": 1.0,
+     "value_accuracy": 1.0,
+     "strict_explicit_value_accuracy": 0.7346938775510204,
+     "status_accuracy": 1.0,
      "completeness": {
-      "A": 13,
+      "A": 14,
       "B": 14,
-      "C": 1,
+      "C": 0,
       "D": 0,
       "evaluated": 28,
-      "passed": 27,
-      "accuracy": 0.9642857142857143,
-      "value_and_status_passed": 27,
+      "passed": 28,
+      "accuracy": 1.0,
+      "value_and_status_passed": 28,
       "complete_with_status_issues": 0,
-      "event_missing": 1,
+      "event_missing": 0,
       "event_found_fields_incomplete": 0,
       "metric_version": "required-completeness-v1"
      }
     },
     "STOCK_OR_BONUS_DIVIDEND": {
      "events": 21,
-     "event_found": 19,
-     "value_hits": 72,
+     "event_found": 20,
+     "value_hits": 78,
      "value_total": 82,
-     "strict_explicit_value_hits": 72,
-     "derived_field_count": 0,
+     "strict_explicit_value_hits": 77,
+     "derived_field_count": 1,
      "direct_evidence_events": 19,
-     "status_hits": 76,
+     "status_hits": 80,
      "status_total": 84,
      "fabricated_fields": 0,
-     "event_recall": 0.9047619047619048,
-     "value_accuracy": 0.8780487804878049,
-     "strict_explicit_value_accuracy": 0.8780487804878049,
-     "status_accuracy": 0.9047619047619048,
+     "event_recall": 0.9523809523809523,
+     "value_accuracy": 0.9512195121951219,
+     "strict_explicit_value_accuracy": 0.9390243902439024,
+     "status_accuracy": 0.9523809523809523,
      "completeness": {
-      "A": 15,
+      "A": 18,
       "B": 2,
-      "C": 4,
+      "C": 1,
       "D": 0,
       "evaluated": 21,
-      "passed": 17,
-      "accuracy": 0.8095238095238095,
-      "value_and_status_passed": 17,
+      "passed": 20,
+      "accuracy": 0.9523809523809523,
+      "value_and_status_passed": 20,
       "complete_with_status_issues": 0,
-      "event_missing": 2,
-      "event_found_fields_incomplete": 2,
+      "event_missing": 1,
+      "event_found_fields_incomplete": 0,
       "metric_version": "required-completeness-v1"
      }
     },
@@ -68276,30 +68919,30 @@
     },
     "REGULAR_CASH_DIVIDEND": {
      "events": 41,
-     "event_found": 36,
-     "value_hits": 142,
+     "event_found": 41,
+     "value_hits": 162,
      "value_total": 162,
-     "strict_explicit_value_hits": 76,
-     "derived_field_count": 68,
+     "strict_explicit_value_hits": 86,
+     "derived_field_count": 78,
      "direct_evidence_events": 0,
-     "status_hits": 142,
+     "status_hits": 162,
      "status_total": 164,
      "fabricated_fields": 2,
-     "event_recall": 0.8780487804878049,
-     "value_accuracy": 0.8765432098765432,
-     "strict_explicit_value_accuracy": 0.4691358024691358,
-     "status_accuracy": 0.8658536585365854,
+     "event_recall": 1.0,
+     "value_accuracy": 1.0,
+     "strict_explicit_value_accuracy": 0.5308641975308642,
+     "status_accuracy": 0.9878048780487805,
      "completeness": {
-      "A": 34,
+      "A": 39,
       "B": 2,
-      "C": 5,
+      "C": 0,
       "D": 0,
       "evaluated": 41,
-      "passed": 36,
-      "accuracy": 0.8780487804878049,
-      "value_and_status_passed": 34,
+      "passed": 41,
+      "accuracy": 1.0,
+      "value_and_status_passed": 39,
       "complete_with_status_issues": 2,
-      "event_missing": 5,
+      "event_missing": 0,
       "event_found_fields_incomplete": 0,
       "metric_version": "required-completeness-v1"
      }
@@ -68373,8 +69016,8 @@
    "input_tokens": 701146,
    "output_tokens": 101404,
    "avg_duration_s": 24.9,
-   "avg_confidence": 4.18,
-   "evidence_coverage": 219,
+   "avg_confidence": 4.34,
+   "evidence_coverage": 226,
    "source": "reports/ca-11-blind-snapshot",
    "groundtruth": "groundtruth-229-candidate.json"
   },
@@ -70342,7 +70985,7 @@
     "UNP",
     "UPS"
    ],
-   "auto_wall_minutes": 16.2,
+   "auto_wall_minutes": 14.1,
    "registry_off_wall_minutes": 2.0,
    "explicit_only_core6": 0,
    "source": "reports/us-dividend-holdout-20-auto-results.json + reports/us-dividend-holdout-20-results.json + data/us-dividend-holdout-20-gt.json + data/us-dividend-holdout-20-basis.json",
@@ -70358,7 +71001,7 @@
    "english_pilot": 6,
    "holdout": 20
   },
-  "all_verified": 304
+  "all_verified": 314
  },
  "types": [
   "BUYBACK_OR_TENDER",

@@ -9,7 +9,7 @@
 - All 47 checks remain source **PARTIAL** (SEC captured; configured `issuer_official` coverage incomplete). No check was `UNAVAILABLE`.
 - Model health: 22 checks `HEALTHY`, 25 `NOT_REQUESTED`; 82 model calls, 61,855 input tokens, 10,597 output tokens.
 - **GT is still a review candidate, not frozen**: `data/ca-lifecycle-groundtruth-v1.4-daily-support-01.json`.
-- CA11 benchmark now **209/229 = 91.27%** (A/B/C/D = 121/88/20/0).
+- CA11 benchmark at this SEC T+1 layer: **209/229 = 91.27%** (A/B/C/D = 121/88/20/0); the later 2026-12-24 residual repair layer now puts the snapshot at **219/229 = 95.63%** (131/88/10/0), see `reports/ca-229-residual-repair-20261224/README.md`.
 
 The prior strict-T daily result (5/9) is preserved at `reports/ca-daily-shadow-20261224/`.
 

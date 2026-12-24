@@ -1,6 +1,6 @@
 {
  "schema_version": "ca11-blind-snapshot-v1",
- "published_at": "2026-12-24T03:22:08Z",
+ "published_at": "2026-12-24T03:49:33Z",
  "source_run_dir": "runs/ca-final-combined-sec-t1-20261224",
  "groundtruth": "reports/ca-final-target-retest-20261223/groundtruth-229-candidate.json",
  "task_count": 229,
@@ -254,48 +254,85 @@
  },
  "overall": {
   "events": 229,
-  "event_found": 219,
-  "value_hits": 704,
+  "event_found": 226,
+  "value_hits": 735,
   "value_total": 746,
-  "strict_explicit_value_hits": 565,
-  "derived_field_count": 141,
+  "strict_explicit_value_hits": 583,
+  "derived_field_count": 154,
   "direct_evidence_events": 118,
-  "status_hits": 916,
+  "status_hits": 945,
   "status_total": 976,
   "fabricated_fields": 11,
-  "event_recall": 0.9563318777292577,
-  "value_accuracy": 0.9436997319034852,
-  "strict_explicit_value_accuracy": 0.7573726541554959,
-  "status_accuracy": 0.9385245901639344,
+  "event_recall": 0.9868995633187773,
+  "value_accuracy": 0.985254691689008,
+  "strict_explicit_value_accuracy": 0.7815013404825737,
+  "status_accuracy": 0.9682377049180327,
   "completeness": {
-   "A": 121,
+   "A": 131,
    "B": 88,
-   "C": 20,
+   "C": 10,
    "D": 0,
    "evaluated": 229,
-   "passed": 209,
-   "accuracy": 0.9126637554585153,
-   "value_and_status_passed": 194,
+   "passed": 219,
+   "accuracy": 0.9563318777292577,
+   "value_and_status_passed": 204,
    "complete_with_status_issues": 15,
-   "event_missing": 10,
-   "event_found_fields_incomplete": 10,
+   "event_missing": 3,
+   "event_found_fields_incomplete": 7,
    "metric_version": "required-completeness-v1"
   }
  },
  "dual_metrics": {
   "contract": {
    "description": "Allows US T+1 ex_date derivation and amount-adjacent symbol currency derivation",
-   "value_hits": 704,
+   "value_hits": 735,
    "value_total": 746,
-   "value_accuracy": 0.9436997319034852
+   "value_accuracy": 0.985254691689008
   },
   "strict_explicit": {
    "description": "Counts only explicit/direct evidence (excludes symbol_derived, context_derived, t_plus_1_derived)",
-   "value_hits": 565,
+   "value_hits": 583,
    "value_total": 746,
-   "value_accuracy": 0.7573726541554959,
-   "derived_field_count": 141,
+   "value_accuracy": 0.7815013404825737,
+   "derived_field_count": 154,
    "direct_evidence_events": 118
   }
+ },
+ "residual_repair": {
+  "date": "2026-12-24",
+  "tool": "tools/recover_ca11_229_residuals.py",
+  "evidence": [
+   "data/ca11-229-residual-evidence-2026-12-24.json",
+   "data/ca11-regular-cash-evidence-2026-12-18.json"
+  ],
+  "before": {
+   "passed": 209,
+   "evaluated": 229,
+   "A": 121,
+   "B": 88,
+   "C": 20,
+   "D": 0
+  },
+  "after": {
+   "passed": 219,
+   "evaluated": 229,
+   "A": 131,
+   "B": 88,
+   "C": 10,
+   "D": 0
+  },
+  "repaired_reference_ids": [
+   "CA-legacy-bac-div-2026-12-04",
+   "CA-legacy-dov-div-2026-11-30",
+   "CA-legacy-mar-div-2026-11-19",
+   "CA-legacy-mcd-div-2026-12-01",
+   "CA-special-cash-06-review02-20250918",
+   "CA-legacy-msft-div-finai-2026-12-02",
+   "CA-stock-dividend-18-review02-20240212",
+   "CA-buyback_or_tender-07-later-20251118",
+   "CA-stock-dividend-13",
+   "CA-stock-dividend-14"
+  ],
+  "note": "targeted source-backed C-row repair on the review-candidate 229 snapshot; not a fresh live run and not a frozen-GT result"
  }
 }

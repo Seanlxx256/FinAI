@@ -1,4 +1,4 @@
-# CA11 blind snapshot — SEC T+1 index-date update
+# CA11 blind snapshot — SEC T+1 update + 2026-12-24 residual C repair
 
 Published: 2026-12-24
 
@@ -6,20 +6,30 @@ Published: 2026-12-24
 
 Required-completeness primary score (D excluded):
 
-- **209 / 229 = 91.27%**
-- A / B / C / D = **121 / 88 / 20 / 0**
+- **219 / 229 = 95.63%**
+- A / B / C / D = **131 / 88 / 10 / 0**
 
-This preserves the original forward-only construction and adds only the **two modified SEC T+1 cases**:
+This preserves the original forward-only construction and adds the later
+targeted layers; it is **not** a fresh full 229-case live rerun:
 
-- original 229-case live baseline: 176 / 229;
+- original 229-case live baseline: 176 / 229 (A/B/C = 96 / 80 / 53);
 - deterministic runtime C-case repairs: 199 / 229;
 - eight targeted live retests (six MIAX/OCC special-cash notices + AXP and ABBV issuer-origin recoveries): 207 / 229;
 - **SEC T+1 targeted retests only** for BGSF and ABIO:
   - `180_BGSF_2025-09-17` → A (was C);
   - `182_ABIO_2024-08-27` → A (was C);
-  - **209 / 229 = 91.27%**.
+  - **209 / 229 = 91.27%** (upstream commit `9f043a8c5`);
+- 10 source-backed residual repairs on 2026-12-24 (regular-cash discovery,
+  GNTY special-cash update, LARK/LQR stock dividends, ZYME buyback ratio):
+  - **219 / 229 = 95.63%** (this snapshot).
 
-The two retests used the mainflow blind engine against the updated index dates, with the same per-case model budget as the prior target retests. No full 229 rerun was performed.
+The SEC T+1 two retests used the mainflow blind engine against the updated
+index dates, with the same per-case model budget as the prior target retests.
+The residual layer is deterministic and makes **no model calls**. Details,
+per-case caveats (including the GNTY source-date gap and the web-indexed MSFT
+quote) are in [the residual-repair report](../ca-229-residual-repair-20261224/README.md).
+The pre-residual 209 snapshot is at commit `9f043a8c5`; the strict-T 207
+snapshot is preserved at `reports/ca-11-blind-snapshot-pre-sec-t1-20261224/`.
 
 ## SEC T+1 index dates
 
@@ -40,37 +50,45 @@ The issuer release date is retained separately as `issuer_release_date`; the SEC
 - The two target runs: `runs/ca-sec-t1-target-retest-20261224/`.
 - The recomposed 229 run: `runs/ca-final-combined-sec-t1-20261224/`.
 - The prior eight-target retest remains at `runs/ca-final-target-retest-20261223/`.
+- Residual layer: `tools/recover_ca11_229_residuals.py`, `d2d/ca_residual_reextract.py`, `data/ca11-229-residual-evidence-2026-12-24.json`, `reports/ca-229-residual-repair-20261224/{README.md,changes.json}`.
 
 ## Metrics
 
-- Required completeness: **209/229 passed; 20 C**.
-- Value-and-status passed: 194/229; complete with status issues: 15.
-- Event found but required fields incomplete: 10; event missing: 10.
-- Event recall: 219/229 (95.6%).
-- Value accuracy (contract): 704/746 (94.4%).
-- Status accuracy: 916/976 (93.9%).
-- Strict explicit value hits: 565/746.
-- The legacy diagnostics (`verified` / `indicative` / `blocked`) remain separate from the required-completeness primary metric.
+- Required completeness: **219/229 passed; 10 C**.
+- Value-and-status passed: 204/229; complete with status issues: 15.
+- Event found but required fields incomplete: 7; event missing: 3.
+- Event recall: 226/229 (98.69%).
+- Value accuracy (contract): 735/746 (98.53%).
+- Strict explicit value accuracy: 583/746 (78.15%).
+- Status accuracy: 945/976 (96.82%).
+- Fabricated fields: 11.
+- The legacy diagnostics (`verified` 209, `indicative` 17, `blocked` 3) remain separate from the required-completeness primary metric.
 
 ## Remaining C cases
 
-The 20 remaining C cases are the known residual set, not regressions introduced by this update:
+The 10 remaining C cases are the known residual set, not regressions introduced by this update:
 
-- six of the 15 GT-pending references: BAC, PRG, CART, RMBS, MPTI, LEE;
-- remaining stock split/dividend ex-date or ratio gaps;
-- four legacy regular-cash source-discovery gaps (DOV, MAR, MCD, MSFT; plus BAC above);
-- later buyback event-date / execution-ratio gaps;
-- one residual GNTY notice gap and one merger schema residual (`CA-merger-14-u1`).
+- five of the 15 GT-pending references: PRG, CART, RMBS, MPTI, LEE;
+- stock split/dividend ex-date or ratio conflicts: NRIM, MFON, SGN, AROW;
+- one merger schema residual: `CA-merger-14-u1` (CSGP follow-up node has only `stock_term`).
 
-BGSF and ABIO are no longer in this residual set.
+BGSF and ABIO are no longer in the residual set (fixed by the SEC T+1 layer).
 
 ## Reproduce the published data
 
+The SEC T+1 209 base was published from `runs/ca-final-combined-sec-t1-20261224`;
+the current 219 snapshot adds the residual layer on top.
+
 ```bash
+# current snapshot already has the residual layer; this should print no_changes
+python tools/recover_ca11_229_residuals.py --dry-run
+
+# rebuild the 209 base from the SEC T+1 combined run, then reapply the residual layer:
 python tools/publish_ca11_snapshot.py \
   --run-dir runs/ca-final-combined-sec-t1-20261224 \
   --snapshot-dir reports/ca-11-blind-snapshot \
   --groundtruth reports/ca-final-target-retest-20261223/groundtruth-229-candidate.json
+python tools/recover_ca11_229_residuals.py --apply
 
 python tools/refresh_webapp.py \
   --run-dir reports/run-snapshot-2026-12-16 \

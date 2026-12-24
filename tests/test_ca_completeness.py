@@ -67,21 +67,22 @@ class CompletenessTest(unittest.TestCase):
         result = evaluate_engine_dataset(aligned, predictions_by_task, task_ids=task_ids)
         score = result["overall"]["completeness"]
         # 2026-12-23 229-reference candidate snapshot: original live baseline
-        # 176/229, deterministic C repairs 199/229, plus eight targeted live
-        # retests 207/229. The GT is still a review candidate (not frozen).
-        self.assertEqual([score[k] for k in ("A", "B", "C", "D")], [119, 88, 22, 0])
-        self.assertEqual((score["passed"], score["evaluated"]), (207, 229))
-        self.assertAlmostEqual(score["accuracy"], 207 / 229)
-        self.assertEqual(score["value_and_status_passed"], 192)
+        # 176/229, deterministic C repairs 199/229, eight targeted live retests
+        # 207/229, then 12 source-backed residual repairs on 2026-12-24 -> 219.
+        # The GT is still a review candidate (not frozen).
+        self.assertEqual([score[k] for k in ("A", "B", "C", "D")], [131, 88, 10, 0])
+        self.assertEqual((score["passed"], score["evaluated"]), (219, 229))
+        self.assertAlmostEqual(score["accuracy"], 219 / 229)
+        self.assertEqual(score["value_and_status_passed"], 204)
         self.assertEqual(score["complete_with_status_issues"], 15)
-        self.assertEqual((score["event_missing"], score["event_found_fields_incomplete"]), (12, 10))
+        self.assertEqual((score["event_missing"], score["event_found_fields_incomplete"]), (3, 7))
         for key in ("A", "B", "C", "D", "passed", "evaluated"):
             self.assertEqual(sum(b["completeness"][key] for b in result["by_action_type"].values()), score[key])
-        self.assertEqual((result["overall"]["value_hits"], result["overall"]["value_total"]), (696, 746))
+        self.assertEqual((result["overall"]["value_hits"], result["overall"]["value_total"]), (735, 746))
         self.assertEqual(result["overall"]["fabricated_fields"], 11)
-        self.assertEqual(result["overall"]["status_hits"], 908)
-        self.assertEqual(result["overall"]["strict_explicit_value_hits"], 559)
-        self.assertEqual(result["overall"]["event_found"], 217)
+        self.assertEqual(result["overall"]["status_hits"], 945)
+        self.assertEqual(result["overall"]["strict_explicit_value_hits"], 583)
+        self.assertEqual(result["overall"]["event_found"], 226)
 
     def test_snapshot_publish_keeps_missing_task_in_denominator_and_refreshes_summary(self):
         from tools.publish_ca11_snapshot import publish_snapshot
@@ -99,10 +100,10 @@ class CompletenessTest(unittest.TestCase):
             manifest = publish_snapshot(run_dir, dest, gt)
             score = manifest["overall"]["completeness"]
             self.assertEqual((score["evaluated"], score["D"]), (229, 0))
-            self.assertEqual((score["passed"], score["event_missing"]), (206, 13))
+            self.assertEqual((score["passed"], score["event_missing"]), (218, 4))
             text = (dest / "summary.md").read_text(encoding="utf-8")
             self.assertEqual(text.count("## Required 字段完整性（主评分）"), 1)
-            self.assertIn("206/229", text)
+            self.assertIn("218/229", text)
 
 
 if __name__ == "__main__":

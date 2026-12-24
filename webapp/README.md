@@ -2,14 +2,17 @@
 
 静态单页应用：公司行动证据工作台（红 / 黑 / 白，UBS 风格，白色为主）。
 
-## 11-CA 主正确率（2026-12-18）
+## 11-CA 主正确率（2026-12-24，229 条 review-candidate GT）
 
-页面主正确率为 **(A+B)/(A+B+C)**，当前 **177/180 = 98.3%**（2026-12-18 后处理 + Rights / 非 Rights / Split / M&A 源文档重抽取 + Regular Cash 证据恢复 + follow-up 证据恢复后；原 121/180 = 67.2%）。A=全部适用required正确有值，B=当日可得required全部找对但部分未披露，C=未找全/取错；D为不参与引擎字段评分的20条退市/停牌，单列排除。当前 A/B/C/D = **108/69/3/20**。页面按类型显示A/B/C/D，行详情显示分组。原有事件召回、字段值/状态准确率、误填和显式证据指标仍作诊断，A/B不代表无误填或自动READY。完整规范见 [设计文档](../docs/ca-required-completeness-scoring-20261218.md)。
+页面主正确率为 **(A+B)/(A+B+C)**，当前 **219/229 = 95.6%**，A/B/C/D = **131/88/10/0**。A=全部适用required正确有值，B=当日可得required全部找对但部分未披露，C=未找全/取错；D为不参与引擎字段评分的记录，单列排除。页面按类型显示A/B/C/D，行详情显示分组。原有事件召回、字段值/状态准确率、误填和显式证据指标仍作诊断，A/B不代表无误填或自动READY。
+
+**口径**：这是 229 条 review-candidate GT 上的**组合修复成绩**，不是重跑一轮 229 全量 live：原始 229 live 176/229 → 确定性 C 修复 199/229 → 8 条目标 live 复测 207/229 → SEC T+1 定向复测 209/229 → 2026-12-24 确定性 residual repair 219/229。GT 仍为 `REVIEW_CANDIDATE_NOT_FROZEN`，冻结指针未改。详情见 [229 快照说明](../reports/ca-11-blind-snapshot/README.md) 与 [residual repair 报告](../reports/ca-229-residual-repair-20261224/README.md)。本文件下方 2026-12-18 及更早的历史段落保留原貌，当前数字以本段和 `webapp/data.json` 为准。完整评分规范见 [设计文档](../docs/ca-required-completeness-scoring-20261218.md)。
 
 ## 数据来源（均可复现）
 
 | 数据 | 来源 |
 |---|---|
+| CA11 229 review-candidate | `reports/ca-11-blind-snapshot/`（GT：`reports/ca-final-target-retest-20261223/groundtruth-229-candidate.json`，**review candidate not frozen**）；当前 219/229 |
 | 40 笔股息权威跑 | `reports/run-snapshot-2026-12-16/`（**core6 rules-only run，2026-12-16，36/40**；announcement/amount/ex-date/record/pay/currency 六个核心字段；旧 4-core LLM agent run 保存在 git 历史与 `reports/full40-auto-results.json`）|
 | 证据 URL | discovery 候选的 accession（SEC 归档目录）/ 发行人 Q4 feed |
 | 置信度 | 完整性 2 + 权威性 2 + 一致性 1（满分 5）|

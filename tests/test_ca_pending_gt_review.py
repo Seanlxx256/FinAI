@@ -10,6 +10,12 @@ PARENT = ROOT / "data/ca-gt-freezes/ca-gt-freeze-20261221-v3.3/announcement.json
 CANDIDATE = ROOT / "data/ca-announcement-groundtruth-v3.5-pending-adjudicated-01.json"
 DECISIONS = ROOT / "reports/ca-gt-pending-review-20261223/decisions.json"
 PARENT_SHA = "9d99f8e1d7f13c46dc59d9ae8460b0e0d3581208ba0766273354d893216c5cf3"
+# 2026-12-24 SEC T+1 addendum: the two update references keep their stable IDs
+# but move their announcement/index date to the SEC filing date (T+1).
+SEC_T1_UPDATED = {
+    "CA-special-cash-01-update-20250916": ("2025-09-17", "2025-09-16"),
+    "CA-special-cash-11-update-20240826": ("2024-08-27", "2024-08-26"),
+}
 
 
 class PendingGTReviewTests(unittest.TestCase):
@@ -36,10 +42,18 @@ class PendingGTReviewTests(unittest.TestCase):
         targets = set(self.decisions)
         self.assertEqual(len(targets), 15)
         for rid, ref in self.refs.items():
-            if rid in targets:
+            if rid in targets or rid in SEC_T1_UPDATED:
                 continue
             self.assertEqual(ref, parent[rid], rid)
         self.assertEqual(len(parent), len(self.refs))
+
+    def test_sec_t1_index_dates_are_explicit(self):
+        for rid, (announcement, release) in SEC_T1_UPDATED.items():
+            ref = self.refs[rid]
+            self.assertEqual(ref["announcement_date"], announcement)
+            self.assertEqual(ref["issuer_release_date"], release)
+            self.assertEqual(ref["sec_filing_date"], announcement)
+            self.assertEqual(ref["index_date"], announcement)
 
     def test_resolved_fields_are_explicit(self):
         self.assertEqual(self.field("CA-legacy-bac-div-2026-12-04", "ex_date")["value"], "2026-12-04")

@@ -1,5 +1,13 @@
 # CA Evidence Corporate Actions Research and Verification
 
+> **2026-12-24 status note.** The current 11-CA snapshot is the 229-reference
+> review-candidate benchmark in [`reports/ca-11-blind-snapshot/README.md`](reports/ca-11-blind-snapshot/README.md):
+> **219/229 = 95.63%** required completeness (A/B/C/D = 131/88/10/0),
+> built by targeted repairs on a fixed live baseline rather than a fresh full
+> live run; GT is **not frozen**. See also
+> [`reports/ca-229-residual-repair-20261224/README.md`](reports/ca-229-residual-repair-20261224/README.md).
+> Sections below retain the 2026-11-30 / earlier state; §0 is historical.
+
 CA Evidence is an independent Python project for finding, extracting, and verifying
 corporate actions from documentary evidence. The implemented verification
 scope is **US-DIST**, cash distributions on US-listed securities. The core
