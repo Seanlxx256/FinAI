@@ -60,6 +60,39 @@ def latest_events(db, ticker=None):
     return [dict(json.loads(r["payload"]), event_id=r["id"], version=r["latest_version"]) for r in db.execute(query, params)]
 
 
+def _evidence_available_date(evidence: dict) -> str | None:
+    if not isinstance(evidence, dict):
+        return None
+    for key in ("source_published_at", "published_at", "source_date"):
+        value = str(evidence.get(key) or "")[:10]
+        if value:
+            return value
+    return None
+
+
+def _is_later_official_revision(old_event: dict | None, field: str, new_evidence: dict) -> bool:
+    """Accept a changed value only when the cited official evidence is later.
+
+    This is a controlled revision, not a generic overwrite. The new evidence has
+    already passed ``field_issues``; the old event must have its own evidence
+    with a strictly earlier available date. Missing/ambiguous evidence and
+    semantic conflicts remain pending review.
+    """
+    if not old_event or not isinstance(new_evidence, dict) or not new_evidence.get("document_id"):
+        return False
+    old_evidence = (old_event.get("field_evidence") or {}).get(field)
+    old_date = _evidence_available_date(old_evidence or {})
+    new_date = _evidence_available_date(new_evidence)
+    if not old_date or not new_date or new_date <= old_date:
+        return False
+    # Never auto-replace an association anchor that would identify a different
+    # event; link_event would already have rejected a conflicting anchor, but
+    # keep the guard explicit here.
+    if field in {"record_date", "payment_date", "transaction_id", "election_deadline", "halt_start_at"}:
+        return False
+    return True
+
+
 def link_event(events: list[dict], prediction: dict) -> tuple[str | None, bool]:
     """Link on business keys, never amount alone or GT reference IDs."""
     fields = prediction.get("fields", {})
@@ -194,19 +227,40 @@ def run_sweep(db, *, ticker: str, cutoff: str, documents: list[dict], checks: li
                     merged['review_status']='PENDING_REVIEW'
                     merged['semantic_conflicts']=proposal['semantic_conflicts']
                 conflicts = []
+                auto_revisions = []
                 for field, value in fields.items():
                     old_value = merged["fields"].get(field)
                     allowed_transition = (field == "status" and old_value in {"announced","declared","pending","approved"}
                                           and value in {"effective","completed","paid","cancelled","withdrawn"})
                     if old_value is not None and old_value != value and not allowed_transition:
-                        conflicts.append(field)
-                        continue
+                        if not _is_later_official_revision(old_event, field, evidence.get(field) or {}):
+                            conflicts.append(field)
+                            continue
+                        previous_evidence = ((old_event or {}).get("field_evidence") or {}).get(field)
+                        merged.setdefault("field_revisions", {})[field] = {
+                            "previous": old_value,
+                            "new": value,
+                            "previous_evidence": copy.deepcopy(previous_evidence),
+                            "evidence": copy.deepcopy(evidence[field]),
+                            "known_at": cutoff,
+                            "reason": "later_official_evidence",
+                        }
+                        auto_revisions.append({"field": field, "previous": old_value, "new": value,
+                                               "new_source_date": _evidence_available_date(evidence[field])})
+                        pending_revisions = merged.get("pending_revisions") or {}
+                        pending_revisions.pop(field, None)
+                        if pending_revisions:
+                            merged["pending_revisions"] = pending_revisions
+                        else:
+                            merged.pop("pending_revisions", None)
                     merged["fields"][field] = value
                     merged["field_status"][field] = statuses[field]
                     merged["field_evidence"][field] = evidence[field]
                 for field, status in statuses.items():
                     if field not in merged["fields"]:
                         merged["field_status"][field] = status
+                if auto_revisions:
+                    observation["auto_revisions"] = auto_revisions
                 if conflicts:
                     pending += 1
                     db.execute("INSERT OR REPLACE INTO announcement VALUES (?,?,?,?,?,?,?)",
@@ -220,7 +274,12 @@ def run_sweep(db, *, ticker: str, cutoff: str, documents: list[dict], checks: li
                 merged.update(ticker=ticker, followup_status="CLOSED_TERMINAL" if terminal else "OPEN_REVIEW" if needs_review else "OPEN" if missing else "COMPLETE",
                               missing_required=missing, known_at=cutoff, last_announcement_id=ann_id,
                               downstream_ready=not missing and merged.get("review_status") != "PENDING_REVIEW")
-                changed = old_event is None or merged["fields"] != old_event["fields"] or merged["field_status"] != old_event["field_status"]
+                review_changed = old_event is not None and any(
+                    merged.get(key) != old_event.get(key)
+                    for key in ("review_status", "semantic_conflicts", "pending_revisions", "field_revisions")
+                )
+                changed = (old_event is None or merged["fields"] != old_event["fields"]
+                           or merged["field_status"] != old_event["field_status"] or review_changed)
                 version = (old_event["version"] if old_event else 0) + (1 if changed else 0)
                 if changed:
                     db.execute("INSERT OR REPLACE INTO event VALUES (?,?,?,?)", (event_id,ticker,action,version))

@@ -32,7 +32,7 @@ SNAPSHOT_DIV_ROWS = SNAPSHOT_DIR / "dividend-webapp-rows.json"
 SNAPSHOT_DIV_SUMMARY = SNAPSHOT_DIR / "dividend-summary.json"
 CA11_SNAPSHOT_DIR = ROOT / "reports/ca-11-blind-snapshot"
 CA11_DEFAULT_GT = ROOT / "data/ca-engine-groundtruth-v2.2-sameday.json"
-DAILY_SHADOW_REPORT = ROOT / "reports/ca-daily-shadow-20261224/result.json"
+DAILY_SHADOW_REPORT = ROOT / "reports/ca-daily-shadow-sec-t1-20261224/result.json"
 RUN = Path(os.environ.get("CA_RUN_DIR") or (
     "/tmp/full40_auto" if Path("/tmp/full40_auto/results.json").exists() else
     "/tmp/full40final" if Path("/tmp/full40final/results.json").exists() else

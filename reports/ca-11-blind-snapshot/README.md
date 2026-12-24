@@ -1,62 +1,74 @@
-# CA11 blind snapshot — 229-reference targeted C repair
+# CA11 blind snapshot — SEC T+1 index-date update
 
-Published: 2026-12-23
+Published: 2026-12-24
 
 ## Headline
 
 Required-completeness primary score (D excluded):
 
-- **207 / 229 = 90.39%**
-- A / B / C / D = **119 / 88 / 22 / 0**
+- **209 / 229 = 91.27%**
+- A / B / C / D = **121 / 88 / 20 / 0**
 
-This is the **combined targeted-repair result**, not a fresh full 229-case live rerun:
+This preserves the original forward-only construction and adds only the **two modified SEC T+1 cases**:
 
-- original 229-case live baseline: **176 / 229 = 76.86%** (A/B/C = 96 / 80 / 53);
-- current-code deterministic C-case repairs applied to that baseline: **199 / 229**;
-- eight targeted live retests (six MIAX/OCC special-cash notices + AXP and ABBV issuer-origin recoveries): **8 / 8 A** → **207 / 229**.
+- original 229-case live baseline: 176 / 229;
+- deterministic runtime C-case repairs: 199 / 229;
+- eight targeted live retests (six MIAX/OCC special-cash notices + AXP and ABBV issuer-origin recoveries): 207 / 229;
+- **SEC T+1 targeted retests only** for BGSF and ABIO:
+  - `180_BGSF_2025-09-17` → A (was C);
+  - `182_ABIO_2024-08-27` → A (was C);
+  - **209 / 229 = 91.27%**.
 
-The eight retest predictions were produced from a fresh empty source cache with the same per-case model budget as the pending-GT retest (8 calls, 20,000 tokens, four research actions, two plans, 30 seconds, 240-second process timeout). The six MIAX cases used the opt-in `--exchange-notices` path and verified the OCC memo's printed date, not the later MIAX alert-page date.
+The two retests used the mainflow blind engine against the updated index dates, with the same per-case model budget as the prior target retests. No full 229 rerun was performed.
 
-## Ground truth status
+## SEC T+1 index dates
+
+The two update references keep their stable event IDs but use the SEC public filing/availability date as the search/index date:
+
+| Reference | Issuer release | SEC filing/index date | Task |
+|---|---|---|---|
+| `CA-special-cash-01-update-20250916` | 2025-09-16 | **2025-09-17** | `180_BGSF_2025-09-17` |
+| `CA-special-cash-11-update-20240826` | 2024-08-26 | **2024-08-27** | `182_ABIO_2024-08-27` |
+
+The issuer release date is retained separately as `issuer_release_date`; the SEC dates are recorded as `sec_filing_date` / `index_date`. This is the source-availability correction described in `docs/ca-sec-tplus1-intake-policy-20261222.md`, not a sliding of unrelated dates.
+
+## Ground truth and audit status
 
 - GT file: `reports/ca-final-target-retest-20261223/groundtruth-229-candidate.json`
-- It is a **REVIEW_CANDIDATE_NOT_FROZEN** 229-reference snapshot: the 15 references adjudicated in `reports/ca-gt-pending-review-20261223` replace their frozen rows; `CA-delisting-06` is excluded to retain the 229-case executable universe.
-- The frozen pointer `data/ca-gt-frozen-current.json` was **not** changed.
-- The older 200-reference webapp snapshot was backed up to `reports/ca-11-blind-snapshot-pre-229-20261223/`.
-
-## Source and audit files
-
-- Combined predictions and evaluation: `runs/ca-final-combined-20261223/`
-- Final eight-case live retest: `runs/ca-final-target-retest-20261223/`
-- 15-case pending-GT retest (final, full229 capture caps; 9/15 passed, 3 A + 6 B, 6 C): `runs/ca-pending-gt-retest-final-matched-20261223/`
-- Method, per-case evidence and remaining-C discussion: `reports/ca-final-target-retest-20261223/README.md`
+- The 229-reference candidate remains **REVIEW_CANDIDATE_NOT_FROZEN**. The frozen pointer `data/ca-gt-frozen-current.json` was **not** changed.
+- The strict-T 207 snapshot is preserved at `reports/ca-11-blind-snapshot-pre-sec-t1-20261224/`.
+- The two target runs: `runs/ca-sec-t1-target-retest-20261224/`.
+- The recomposed 229 run: `runs/ca-final-combined-sec-t1-20261224/`.
+- The prior eight-target retest remains at `runs/ca-final-target-retest-20261223/`.
 
 ## Metrics
 
-- Required completeness: 207/229 passed; 22 C.
-- Value-and-status passed: 192/229; complete with status issues: 15.
-- Event found but required fields incomplete: 10; event missing: 12.
-- Event recall: 217/229 (94.8%).
-- Value accuracy (contract): 696/746 (93.3%).
-- Status accuracy: 908/976 (93.0%).
-- Existing diagnostics that are not the primary metric (`verified` 197, `indicative` 20, `blocked` 12) remain separate from the required-completeness groups.
+- Required completeness: **209/229 passed; 20 C**.
+- Value-and-status passed: 194/229; complete with status issues: 15.
+- Event found but required fields incomplete: 10; event missing: 10.
+- Event recall: 219/229 (95.6%).
+- Value accuracy (contract): 704/746 (94.4%).
+- Status accuracy: 916/976 (93.9%).
+- Strict explicit value hits: 565/746.
+- The legacy diagnostics (`verified` / `indicative` / `blocked`) remain separate from the required-completeness primary metric.
 
 ## Remaining C cases
 
-The 22 remaining C cases are the known residual set, not regressions introduced by this repair. They include:
+The 20 remaining C cases are the known residual set, not regressions introduced by this update:
 
 - six of the 15 GT-pending references: BAC, PRG, CART, RMBS, MPTI, LEE;
 - remaining stock split/dividend ex-date or ratio gaps;
 - four legacy regular-cash source-discovery gaps (DOV, MAR, MCD, MSFT; plus BAC above);
-- later buyback event-date / execution-ratio gaps (ZYME and the reviewed PRG/CART/RMBS dates);
-- two BGSF/ABIO-related special-cash update gaps and one residual GNTY notice gap;
-- one merger schema residual (`CA-merger-14-u1`).
+- later buyback event-date / execution-ratio gaps;
+- one residual GNTY notice gap and one merger schema residual (`CA-merger-14-u1`).
+
+BGSF and ABIO are no longer in this residual set.
 
 ## Reproduce the published data
 
 ```bash
 python tools/publish_ca11_snapshot.py \
-  --run-dir runs/ca-final-combined-20261223 \
+  --run-dir runs/ca-final-combined-sec-t1-20261224 \
   --snapshot-dir reports/ca-11-blind-snapshot \
   --groundtruth reports/ca-final-target-retest-20261223/groundtruth-229-candidate.json
 

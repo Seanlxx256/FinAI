@@ -23,6 +23,13 @@ def _occ_memo_number(follow_url):
     m=re.search(r'[?&]number=(\d+)',str(follow_url or ''))
     return m.group(1) if m and 'infomemo.theocc.com' in str(follow_url).lower() else None
 
+def _sec_document_basename(url):
+    from urllib.parse import urlsplit
+    parsed=urlsplit(str(url or ''))
+    if parsed.scheme!='https' or (parsed.hostname or '').lower() not in {'www.sec.gov','sec.gov'}:
+        return None
+    return (parsed.path.rsplit('/',1)[-1] or '').lower() or None
+
 def followup_document_matches(doc,follow):
     """Match an official exchange/OCC mirror to the lifecycle GT source.
 
@@ -31,6 +38,11 @@ def followup_document_matches(doc,follow):
     equivalence in the offline evaluator only; the runtime receives no GT URL.
     """
     if str(doc.get('url') or '')==str(follow.get('source_url') or ''):
+        return True
+    # The same SEC exhibit can be filed under a later accession/form (for
+    # example a Rule 425 communication carrying the same press release
+    # exhibit). Match by exact SEC document basename, never by a generic host.
+    if _sec_document_basename(doc.get('url')) and _sec_document_basename(doc.get('url')) == _sec_document_basename(follow.get('source_url')):
         return True
     number=_occ_memo_number(follow.get('source_url'))
     if not number:
@@ -107,18 +119,23 @@ def evaluate(run_dir, *, lifecycle_gt=None, all_source_reviewed=False):
             documents=[read_json[0] for read_json in db.execute('SELECT payload FROM document')]
             documents=[json.loads(d) for d in documents]
             for follow in gt['followup_disclosures']:
-                hits=[]
+                hits=[];exact_found=False
                 for s in sweeps:
                     trace=folder/'checks'/s['cutoff'][:10]/'core-search.json'
                     if not trace.exists():continue
                     original=read(trace)['original_chain']
                     candidates=list(original.get('documents',[]))
                     candidates += [d for c in original.get('cases',[]) for d in c.get('documents',[])]
-                    if any(followup_document_matches(d,follow) and str(d.get('filed') or d.get('publication_date') or '9999')[:10]<=s['cutoff'][:10] for d in candidates):
+                    matched=[d for d in candidates
+                             if followup_document_matches(d,follow)
+                             and str(d.get('filed') or d.get('publication_date') or '9999')[:10]<=s['cutoff'][:10]]
+                    if matched:
                         hits.append({'first_seen_at':s['cutoff']})
+                        if any(str(d.get('url') or '')==str(follow.get('source_url') or '') for d in matched):
+                            exact_found=True
                 found=bool(hits)
                 disclosures.append({'published_date':follow['published_date'],'source_url':follow['source_url'],
-                    'document_found_within_window':found,'source_equivalence':bool(found and _occ_memo_number(follow.get('source_url'))),
+                    'document_found_within_window':found,'source_equivalence':bool(found and not exact_found),
                     'first_discovered':min((h['first_seen_at'][:10] for h in hits),default=None)})
                 for field,value in follow['fields'].items():
                     first_observed=None;first_applied=None

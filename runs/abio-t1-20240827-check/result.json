@@ -1,0 +1,1809 @@
+{
+  "run_id": "ecf6a6bc-d8c0-4405-8d99-d4021c968cdf",
+  "model_id": "deepseek-v4.1-flash",
+  "mode": "daily",
+  "ticker": "ABIO",
+  "start": "2024-08-27",
+  "end": "2024-08-27",
+  "policy": {
+    "version": "daily-shadow-v2",
+    "required_sources": [
+      "sec",
+      "issuer_official"
+    ],
+    "source_scope": "Shadow daily validation from official SEC, verified issuer and approved exchange/OCC sources. No answer URLs or future disclosure schedule.",
+    "daily": {
+      "overlap_days": 1,
+      "followup_interval_days": 1,
+      "source_transport": "windows_curl",
+      "exchange_notices": true
+    },
+    "allowed_sources": [
+      "exchange_official"
+    ],
+    "exchange_hosts": [
+      "www.miaxglobal.com"
+    ],
+    "issuers": {
+      "LQR": {
+        "name": "LQR House Inc.",
+        "cik": "0001843165",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "SIGA": {
+        "name": "SIGA Technologies, Inc.",
+        "cik": "0001010086",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "FF": {
+        "name": "FutureFuel Corp.",
+        "cik": "0001337298",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "ETD": {
+        "name": "Ethan Allen Interiors Inc.",
+        "cik": "0000896156",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "ABIO": {
+        "name": "ARCA biopharma, Inc.",
+        "cik": "0000907654",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "BGSF": {
+        "name": "BGSF, Inc.",
+        "cik": "0001474903",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "GNTY": {
+        "name": "Guaranty Bancshares, Inc.",
+        "cik": "0001058867",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "ORI": {
+        "name": "Old Republic International Corporation",
+        "cik": "0000074260",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "COST": {
+        "name": "Costco Wholesale Corporation",
+        "cik": "0000909832",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      }
+    }
+  },
+  "run_mode": "live_original_full_chain",
+  "implementation_sha256": "faf9128bf5c96109c77f5da997bb2f0f05e305374231ecc811d5bd4e41d3da26",
+  "model_mode": "required",
+  "max_requests": 80,
+  "max_model_calls": 8,
+  "max_model_tokens": 20000,
+  "max_research_actions": 4,
+  "max_research_plans": 2,
+  "max_research_seconds": 30.0,
+  "experimental_v4": false,
+  "model_transport": "windows_curl",
+  "sweeps": [
+    {
+      "sweep_id": "ecf6a6bc-d8c0-4405-8d99-d4021c968cdf:ABIO:2024-08-27",
+      "ticker": "ABIO",
+      "cutoff": "2024-08-27",
+      "policy_version": "daily-shadow-v2",
+      "events_as_of": [
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "fields": {
+            "target_identity": "ARCA",
+            "acquirer_identity": "Oruka Therapeutics, Inc.",
+            "cash_ccy": "USD",
+            "event_dates": {
+              "announcement_date": "2024-08-28",
+              "completion_date": "2024-08-22"
+            },
+            "receiving_security": "ARCA common stock",
+            "completion_date": "2024-08-22",
+            "transaction_structure": "merger",
+            "status": "announced",
+            "receiving_currency": "USD",
+            "target": "Oruka Therapeutics Westminster, CO"
+          },
+          "field_status": {
+            "target_identity": "PRESENT",
+            "acquirer_identity": "PRESENT",
+            "cash_ccy": "PRESENT",
+            "event_dates": "PRESENT",
+            "receiving_security": "PRESENT",
+            "completion_date": "PRESENT",
+            "transaction_structure": "PRESENT",
+            "status": "PRESENT",
+            "receiving_currency": "PRESENT",
+            "target": "PRESENT",
+            "option_election": "UNRESOLVED",
+            "cash_term": "UNRESOLVED",
+            "stock_term": "UNRESOLVED"
+          },
+          "field_evidence": {
+            "target_identity": {
+              "document_id": "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662",
+              "quote": "ARCA’s common stock",
+              "span": [
+                2395,
+                2414
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+              "source_published_at": "2024-08-27",
+              "text_sha256": "dc59b5bc03ea77197e360be868a1037b55ee6acd1e57b535715757cd57c931a9",
+              "status": "PRESENT"
+            },
+            "acquirer_identity": {
+              "document_id": "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662",
+              "quote": "Oruka Therapeutics, Inc.",
+              "span": [
+                2316,
+                2340
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+              "source_published_at": "2024-08-27",
+              "text_sha256": "dc59b5bc03ea77197e360be868a1037b55ee6acd1e57b535715757cd57c931a9",
+              "status": "PRESENT"
+            },
+            "cash_ccy": {
+              "document_id": "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662",
+              "quote": "$1.613",
+              "span": [
+                2375,
+                2381
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+              "source_published_at": "2024-08-27",
+              "text_sha256": "dc59b5bc03ea77197e360be868a1037b55ee6acd1e57b535715757cd57c931a9",
+              "status": "PRESENT"
+            },
+            "event_dates": {
+              "document_id": "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662",
+              "quote": "August 28, 2024",
+              "span": [
+                2474,
+                2489
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+              "source_published_at": "2024-08-27",
+              "text_sha256": "dc59b5bc03ea77197e360be868a1037b55ee6acd1e57b535715757cd57c931a9",
+              "status": "PRESENT"
+            },
+            "receiving_security": {
+              "document_id": "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662",
+              "quote": "ARCA’s common stock",
+              "span": [
+                2395,
+                2414
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+              "source_published_at": "2024-08-27",
+              "text_sha256": "dc59b5bc03ea77197e360be868a1037b55ee6acd1e57b535715757cd57c931a9",
+              "status": "PRESENT"
+            },
+            "completion_date": {
+              "document_id": "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662",
+              "quote": "f record as of August 26, 2024. As previously disclosed, on August 22, 2024, the ARCA Board of Directors approved a reverse stock split",
+              "span": [
+                2514,
+                2649
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+              "source_published_at": "2024-08-27",
+              "text_sha256": "dc59b5bc03ea77197e360be868a1037b55ee6acd1e57b535715757cd57c931a9",
+              "status": "PRESENT"
+            },
+            "transaction_structure": {
+              "document_id": "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662",
+              "quote": "pecial cash dividend amount in connection with the proposed merger (the “ Merger ”) with Oruka Therapeutics, Inc. (“ Oruka ”),",
+              "span": [
+                2227,
+                2353
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+              "source_published_at": "2024-08-27",
+              "text_sha256": "dc59b5bc03ea77197e360be868a1037b55ee6acd1e57b535715757cd57c931a9",
+              "status": "PRESENT"
+            },
+            "status": {
+              "document_id": "57524a479b6b42fa59b33f17f9d81dd9576109cc5babe4e79b92e49d751137e6",
+              "quote": ", 2024 – ARCA biopharma, Inc. (NASDAQ: ABIO) (“ARCA”) today announced an update to the previously announced final amount of the s",
+              "span": [
+                249,
+                378
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea021246201ex99-1_arcabio.htm",
+              "source_published_at": "2024-08-27",
+              "text_sha256": "a48a40e05f7a7a9e1c4edf093e6c9ec092db721f2d90c269fc586530ad4c02ec",
+              "status": "PRESENT"
+            },
+            "receiving_currency": {
+              "document_id": "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662",
+              "quote": "$1.613",
+              "span": [
+                2375,
+                2381
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+              "source_published_at": "2024-08-27",
+              "text_sha256": "dc59b5bc03ea77197e360be868a1037b55ee6acd1e57b535715757cd57c931a9",
+              "status": "PRESENT"
+            },
+            "target": {
+              "document_id": "57524a479b6b42fa59b33f17f9d81dd9576109cc5babe4e79b92e49d751137e6",
+              "quote": "Dividend Amount in Connection with the Proposed Merger with Oruka Therapeutics Westminster, CO , August 26, 2024 – ARCA biopharma, Inc. (NASDAQ: ABIO) (“A",
+              "span": [
+                143,
+                297
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea021246201ex99-1_arcabio.htm",
+              "source_published_at": "2024-08-27",
+              "text_sha256": "a48a40e05f7a7a9e1c4edf093e6c9ec092db721f2d90c269fc586530ad4c02ec",
+              "status": "PRESENT"
+            }
+          },
+          "review_status": "PENDING_REVIEW",
+          "semantic_conflicts": [
+            "model_grounding_incomplete",
+            "official_terms_conflict",
+            "rule_model_conflict"
+          ],
+          "ticker": "ABIO",
+          "followup_status": "OPEN_REVIEW",
+          "missing_required": [
+            "option_election",
+            "cash_term",
+            "stock_term"
+          ],
+          "known_at": "2024-08-27",
+          "last_announcement_id": "53ce408665e1125d1db845eaf8c941d19fdd0c5f93651f504fc80c7abbae89f0",
+          "downstream_ready": false,
+          "event_id": "fe73c20a-cdb4-4beb-b4f9-f57f17cf88d4",
+          "version": 1
+        },
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "fields": {
+            "amount_per_share": "1.613",
+            "record_date": "2024-08-26",
+            "payment_date": "2024-08-28",
+            "currency": "USD",
+            "status": "announced",
+            "issuer_identity": {
+              "ticker": "ABIO",
+              "cik": "0000907654",
+              "name": "Oruka Therapeutics, Inc."
+            },
+            "ex_date": "2024-08-29"
+          },
+          "field_status": {
+            "amount_per_share": "PRESENT",
+            "record_date": "PRESENT",
+            "payment_date": "PRESENT",
+            "currency": "DERIVED",
+            "status": "PRESENT",
+            "issuer_identity": "PRESENT",
+            "ex_date": "PRESENT"
+          },
+          "field_evidence": {
+            "amount_per_share": {
+              "document_id": "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662",
+              "quote": "$1.613 per share",
+              "span": [
+                2375,
+                2391
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+              "source_published_at": "2024-08-27",
+              "text_sha256": "dc59b5bc03ea77197e360be868a1037b55ee6acd1e57b535715757cd57c931a9",
+              "status": "PRESENT"
+            },
+            "record_date": {
+              "document_id": "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662",
+              "quote": "(“ Oruka ”), which will now equal $1.613 per share of ARCA’s common stock, par value $0.001 per share (“ Common Stock ”), payable on August 28, 2024 to ARCA’s stockholders of record as of August 26, 2024.",
+              "span": [
+                2341,
+                2545
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+              "source_published_at": "2024-08-27",
+              "text_sha256": "dc59b5bc03ea77197e360be868a1037b55ee6acd1e57b535715757cd57c931a9",
+              "status": "PRESENT"
+            },
+            "payment_date": {
+              "document_id": "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662",
+              "quote": "(“ Oruka ”), which will now equal $1.613 per share of ARCA’s common stock, par value $0.001 per share (“ Common Stock ”), payable on August 28, 2024 to ARCA’s stockholders of record as of August 26, 2024.",
+              "span": [
+                2341,
+                2545
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+              "source_published_at": "2024-08-27",
+              "text_sha256": "dc59b5bc03ea77197e360be868a1037b55ee6acd1e57b535715757cd57c931a9",
+              "status": "PRESENT"
+            },
+            "currency": {
+              "document_id": "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662",
+              "quote": "$1.613 per share",
+              "span": [
+                2375,
+                2391
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+              "source_published_at": "2024-08-27",
+              "text_sha256": "dc59b5bc03ea77197e360be868a1037b55ee6acd1e57b535715757cd57c931a9",
+              "status": "DERIVED",
+              "derivation": {
+                "rule_id": "us_symbol_currency_v1",
+                "inputs": [
+                  "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662"
+                ]
+              }
+            },
+            "status": {
+              "document_id": "57524a479b6b42fa59b33f17f9d81dd9576109cc5babe4e79b92e49d751137e6",
+              "quote": ", 2024 – ARCA biopharma, Inc. (NASDAQ: ABIO) (“ARCA”) today announced an update to the previously announced final amount of the s",
+              "span": [
+                249,
+                378
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea021246201ex99-1_arcabio.htm",
+              "source_published_at": "2024-08-27",
+              "text_sha256": "a48a40e05f7a7a9e1c4edf093e6c9ec092db721f2d90c269fc586530ad4c02ec",
+              "status": "PRESENT"
+            },
+            "issuer_identity": {
+              "document_id": "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662",
+              "quote": "ABIO",
+              "span": [
+                1445,
+                1449
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+              "source_published_at": "2024-08-27",
+              "text_sha256": "dc59b5bc03ea77197e360be868a1037b55ee6acd1e57b535715757cd57c931a9",
+              "status": "PRESENT"
+            },
+            "ex_date": {
+              "document_id": "57524a479b6b42fa59b33f17f9d81dd9576109cc5babe4e79b92e49d751137e6",
+              "quote": "pursuant to the rules of The Nasdaq Stock Market LLC (“Nasdaq”). Accordingly, Nasdaq has set August 29, 2024 as the ex-dividend date for the Special Dividend. In addition, ARCA understands that trades of ARCA’s common stoc",
+              "span": [
+                1307,
+                1529
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea021246201ex99-1_arcabio.htm",
+              "source_published_at": "2024-08-27",
+              "text_sha256": "a48a40e05f7a7a9e1c4edf093e6c9ec092db721f2d90c269fc586530ad4c02ec",
+              "status": "PRESENT"
+            }
+          },
+          "ticker": "ABIO",
+          "followup_status": "COMPLETE",
+          "missing_required": [],
+          "known_at": "2024-08-27",
+          "last_announcement_id": "a795d2fe9c7937df509ee0aa4758656386a7a080585bf6aaabcdd6564436826d",
+          "downstream_ready": true,
+          "event_id": "92cfccb1-07f6-4228-8fb2-f88ebd3982e1",
+          "version": 1
+        }
+      ],
+      "coverage_state": "PARTIAL",
+      "disclosure_result": "PENDING_REVIEW",
+      "missing_sources": [
+        "issuer_official"
+      ],
+      "pending_candidates": 1,
+      "message": "Pending review; coverage incomplete.",
+      "documents_checked": 2,
+      "new_announcements": 2,
+      "event_updates": 2,
+      "raw_predictions": [
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "fields": {
+            "target_identity": "ARCA",
+            "acquirer_identity": "Oruka Therapeutics, Inc.",
+            "cash_ccy": "USD",
+            "event_dates": {
+              "announcement_date": "2024-08-28",
+              "completion_date": "2024-08-22"
+            },
+            "receiving_security": "ARCA common stock",
+            "completion_date": "2024-08-22",
+            "transaction_structure": "merger",
+            "status": "announced",
+            "receiving_currency": "USD",
+            "target": "Oruka Therapeutics Westminster, CO"
+          },
+          "field_status": {
+            "target_identity": "PRESENT",
+            "acquirer_identity": "PRESENT",
+            "option_election": "UNRESOLVED",
+            "cash_term": "UNRESOLVED",
+            "cash_ccy": "PRESENT",
+            "stock_term": "UNRESOLVED",
+            "event_dates": "PRESENT",
+            "receiving_security": "PRESENT",
+            "receiving_currency": "PRESENT",
+            "completion_date": "PRESENT",
+            "transaction_structure": "PRESENT",
+            "status": "PRESENT",
+            "target": "PRESENT"
+          },
+          "field_evidence": {
+            "target_identity": {
+              "document_id": "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662",
+              "quote": "ARCA’s common stock",
+              "span": [
+                2395,
+                2414
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+              "source_published_at": "2024-08-27",
+              "text_sha256": "dc59b5bc03ea77197e360be868a1037b55ee6acd1e57b535715757cd57c931a9",
+              "status": "PRESENT"
+            },
+            "acquirer_identity": {
+              "document_id": "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662",
+              "quote": "Oruka Therapeutics, Inc.",
+              "span": [
+                2316,
+                2340
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+              "source_published_at": "2024-08-27",
+              "text_sha256": "dc59b5bc03ea77197e360be868a1037b55ee6acd1e57b535715757cd57c931a9",
+              "status": "PRESENT"
+            },
+            "cash_ccy": {
+              "document_id": "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662",
+              "quote": "$1.613",
+              "span": [
+                2375,
+                2381
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+              "source_published_at": "2024-08-27",
+              "text_sha256": "dc59b5bc03ea77197e360be868a1037b55ee6acd1e57b535715757cd57c931a9",
+              "status": "PRESENT"
+            },
+            "event_dates": {
+              "document_id": "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662",
+              "quote": "August 28, 2024",
+              "span": [
+                2474,
+                2489
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+              "source_published_at": "2024-08-27",
+              "text_sha256": "dc59b5bc03ea77197e360be868a1037b55ee6acd1e57b535715757cd57c931a9",
+              "status": "PRESENT"
+            },
+            "receiving_security": {
+              "document_id": "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662",
+              "quote": "ARCA’s common stock",
+              "span": [
+                2395,
+                2414
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+              "source_published_at": "2024-08-27",
+              "text_sha256": "dc59b5bc03ea77197e360be868a1037b55ee6acd1e57b535715757cd57c931a9",
+              "status": "PRESENT"
+            },
+            "completion_date": {
+              "document_id": "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662",
+              "quote": "f record as of August 26, 2024. As previously disclosed, on August 22, 2024, the ARCA Board of Directors approved a reverse stock split",
+              "span": [
+                2514,
+                2649
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+              "source_published_at": "2024-08-27",
+              "text_sha256": "dc59b5bc03ea77197e360be868a1037b55ee6acd1e57b535715757cd57c931a9",
+              "status": "PRESENT"
+            },
+            "transaction_structure": {
+              "document_id": "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662",
+              "quote": "pecial cash dividend amount in connection with the proposed merger (the “ Merger ”) with Oruka Therapeutics, Inc. (“ Oruka ”),",
+              "span": [
+                2227,
+                2353
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+              "source_published_at": "2024-08-27",
+              "text_sha256": "dc59b5bc03ea77197e360be868a1037b55ee6acd1e57b535715757cd57c931a9",
+              "status": "PRESENT"
+            },
+            "status": {
+              "document_id": "57524a479b6b42fa59b33f17f9d81dd9576109cc5babe4e79b92e49d751137e6",
+              "quote": ", 2024 – ARCA biopharma, Inc. (NASDAQ: ABIO) (“ARCA”) today announced an update to the previously announced final amount of the s",
+              "span": [
+                249,
+                378
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea021246201ex99-1_arcabio.htm",
+              "source_published_at": "2024-08-27",
+              "text_sha256": "a48a40e05f7a7a9e1c4edf093e6c9ec092db721f2d90c269fc586530ad4c02ec",
+              "status": "PRESENT"
+            },
+            "receiving_currency": {
+              "document_id": "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662",
+              "quote": "$1.613",
+              "span": [
+                2375,
+                2381
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+              "source_published_at": "2024-08-27",
+              "text_sha256": "dc59b5bc03ea77197e360be868a1037b55ee6acd1e57b535715757cd57c931a9",
+              "status": "PRESENT"
+            },
+            "target": {
+              "document_id": "57524a479b6b42fa59b33f17f9d81dd9576109cc5babe4e79b92e49d751137e6",
+              "quote": "Dividend Amount in Connection with the Proposed Merger with Oruka Therapeutics Westminster, CO , August 26, 2024 – ARCA biopharma, Inc. (NASDAQ: ABIO) (“A",
+              "span": [
+                143,
+                297
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea021246201ex99-1_arcabio.htm",
+              "source_published_at": "2024-08-27",
+              "text_sha256": "a48a40e05f7a7a9e1c4edf093e6c9ec092db721f2d90c269fc586530ad4c02ec",
+              "status": "PRESENT"
+            }
+          },
+          "origin": "original_full_chain_with_v3_gate",
+          "component_key": "|||",
+          "reviewed_absences": {},
+          "legacy_case_state": "human_review_required",
+          "raw_prediction": {
+            "action_type": "MERGER_AND_ACQUISITION",
+            "fields": {
+              "target_identity": "ARCA",
+              "acquirer_identity": "Oruka Therapeutics, Inc.",
+              "cash_ccy": "USD",
+              "event_dates": {
+                "announcement_date": "2024-08-28",
+                "completion_date": "2024-08-22"
+              },
+              "receiving_security": "ARCA common stock",
+              "completion_date": "2024-08-22",
+              "transaction_structure": "merger",
+              "status": "announced",
+              "receiving_currency": "USD",
+              "target": "Oruka Therapeutics Westminster, CO",
+              "option_election": null,
+              "cash_term": null,
+              "stock_term": null
+            },
+            "field_status": {
+              "target_identity": "PRESENT",
+              "acquirer_identity": "PRESENT",
+              "option_election": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "cash_term": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "cash_ccy": "PRESENT",
+              "stock_term": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "event_dates": "PRESENT",
+              "receiving_security": "PRESENT",
+              "receiving_currency": "PRESENT",
+              "completion_date": "PRESENT",
+              "transaction_structure": "PRESENT",
+              "status": "PRESENT",
+              "target": "PRESENT"
+            },
+            "field_basis": {},
+            "currency_basis": null,
+            "ex_date_basis": null,
+            "direct_evidence": true,
+            "evidence_authority": "direct_only",
+            "confidence": {
+              "level": "MEDIUM",
+              "direct_evidence": true,
+              "evidence_authority": "direct_only",
+              "derived_fields": []
+            },
+            "quotes": {
+              "target_identity": "ARCA’s common stock",
+              "acquirer_identity": "Oruka Therapeutics, Inc.",
+              "cash_ccy": "$1.613",
+              "event_dates": "August 28, 2024",
+              "receiving_security": "ARCA’s common stock",
+              "completion_date": "f record as of August 26, 2024. As previously disclosed, on August 22, 2024, the ARCA Board of Directors approved a reverse stock split",
+              "transaction_structure": "pecial cash dividend amount in connection with the proposed merger (the “ Merger ”) with Oruka Therapeutics, Inc. (“ Oruka ”),",
+              "receiving_currency": "$1.613",
+              "target": "Dividend Amount in Connection with the Proposed Merger with Oruka Therapeutics Westminster, CO , August 26, 2024 – ARCA biopharma, Inc. (NASDAQ: ABIO) (“A",
+              "status": ", 2024 – ARCA biopharma, Inc. (NASDAQ: ABIO) (“ARCA”) today announced an update to the previously announced final amount of the s"
+            },
+            "sources": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+                "form": "REGULATOR",
+                "filed": "2024-08-27",
+                "sha256": "d6b4835b5e66cff50136483ec32405b4d417573483b4680ae21398344ecf8b91"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea021246201ex99-1_arcabio.htm",
+                "form": "REGULATOR",
+                "filed": "2024-08-27",
+                "sha256": "f342927b6b242f89c8cc759e5f5f7f49547498a3d2156fedd1ba0b268d5e85db"
+              }
+            ],
+            "origin": "llm+rule",
+            "case_state": "human_review_required",
+            "issues": [
+              "model_grounding_incomplete",
+              "official_terms_conflict",
+              "rule_model_conflict",
+              "terms_incomplete"
+            ],
+            "verdict_log": {
+              "target_identity": "corrected",
+              "acquirer_identity": "added",
+              "cash_ccy": "added",
+              "event_dates": "added",
+              "receiving_security": "added",
+              "receiving_currency": "added"
+            }
+          },
+          "semantic_conflicts": [
+            "model_grounding_incomplete",
+            "official_terms_conflict",
+            "rule_model_conflict"
+          ],
+          "primary_document_id": "57524a479b6b42fa59b33f17f9d81dd9576109cc5babe4e79b92e49d751137e6"
+        },
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "fields": {
+            "amount_per_share": "1.613",
+            "record_date": "2024-08-26",
+            "payment_date": "2024-08-28",
+            "currency": "USD",
+            "status": "announced",
+            "issuer_identity": {
+              "ticker": "ABIO",
+              "cik": "0000907654",
+              "name": "Oruka Therapeutics, Inc."
+            },
+            "ex_date": "2024-08-29"
+          },
+          "field_status": {
+            "amount_per_share": "PRESENT",
+            "currency": "DERIVED",
+            "ex_date": "PRESENT",
+            "issuer_identity": "PRESENT",
+            "record_date": "PRESENT",
+            "payment_date": "PRESENT",
+            "status": "PRESENT"
+          },
+          "field_evidence": {
+            "amount_per_share": {
+              "document_id": "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662",
+              "quote": "$1.613 per share",
+              "span": [
+                2375,
+                2391
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+              "source_published_at": "2024-08-27",
+              "text_sha256": "dc59b5bc03ea77197e360be868a1037b55ee6acd1e57b535715757cd57c931a9",
+              "status": "PRESENT"
+            },
+            "record_date": {
+              "document_id": "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662",
+              "quote": "(“ Oruka ”), which will now equal $1.613 per share of ARCA’s common stock, par value $0.001 per share (“ Common Stock ”), payable on August 28, 2024 to ARCA’s stockholders of record as of August 26, 2024.",
+              "span": [
+                2341,
+                2545
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+              "source_published_at": "2024-08-27",
+              "text_sha256": "dc59b5bc03ea77197e360be868a1037b55ee6acd1e57b535715757cd57c931a9",
+              "status": "PRESENT"
+            },
+            "payment_date": {
+              "document_id": "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662",
+              "quote": "(“ Oruka ”), which will now equal $1.613 per share of ARCA’s common stock, par value $0.001 per share (“ Common Stock ”), payable on August 28, 2024 to ARCA’s stockholders of record as of August 26, 2024.",
+              "span": [
+                2341,
+                2545
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+              "source_published_at": "2024-08-27",
+              "text_sha256": "dc59b5bc03ea77197e360be868a1037b55ee6acd1e57b535715757cd57c931a9",
+              "status": "PRESENT"
+            },
+            "currency": {
+              "document_id": "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662",
+              "quote": "$1.613 per share",
+              "span": [
+                2375,
+                2391
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+              "source_published_at": "2024-08-27",
+              "text_sha256": "dc59b5bc03ea77197e360be868a1037b55ee6acd1e57b535715757cd57c931a9",
+              "status": "DERIVED",
+              "derivation": {
+                "rule_id": "us_symbol_currency_v1",
+                "inputs": [
+                  "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662"
+                ]
+              }
+            },
+            "status": {
+              "document_id": "57524a479b6b42fa59b33f17f9d81dd9576109cc5babe4e79b92e49d751137e6",
+              "quote": ", 2024 – ARCA biopharma, Inc. (NASDAQ: ABIO) (“ARCA”) today announced an update to the previously announced final amount of the s",
+              "span": [
+                249,
+                378
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea021246201ex99-1_arcabio.htm",
+              "source_published_at": "2024-08-27",
+              "text_sha256": "a48a40e05f7a7a9e1c4edf093e6c9ec092db721f2d90c269fc586530ad4c02ec",
+              "status": "PRESENT"
+            },
+            "issuer_identity": {
+              "document_id": "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662",
+              "quote": "ABIO",
+              "span": [
+                1445,
+                1449
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+              "source_published_at": "2024-08-27",
+              "text_sha256": "dc59b5bc03ea77197e360be868a1037b55ee6acd1e57b535715757cd57c931a9",
+              "status": "PRESENT"
+            },
+            "ex_date": {
+              "document_id": "57524a479b6b42fa59b33f17f9d81dd9576109cc5babe4e79b92e49d751137e6",
+              "quote": "pursuant to the rules of The Nasdaq Stock Market LLC (“Nasdaq”). Accordingly, Nasdaq has set August 29, 2024 as the ex-dividend date for the Special Dividend. In addition, ARCA understands that trades of ARCA’s common stoc",
+              "span": [
+                1307,
+                1529
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea021246201ex99-1_arcabio.htm",
+              "source_published_at": "2024-08-27",
+              "text_sha256": "a48a40e05f7a7a9e1c4edf093e6c9ec092db721f2d90c269fc586530ad4c02ec",
+              "status": "PRESENT"
+            }
+          },
+          "origin": "original_full_chain_with_v3_gate",
+          "component_key": "2024-08-26|2024-08-28||",
+          "reviewed_absences": {},
+          "legacy_case_state": "awaiting_event_signoff",
+          "raw_prediction": {
+            "action_type": "SPECIAL_CASH_DIVIDEND",
+            "fields": {
+              "amount_per_share": "1.613",
+              "record_date": "2024-08-26",
+              "payment_date": "2024-08-28",
+              "currency": "USD",
+              "is_special": true,
+              "status": "announced",
+              "share_class": "COMMON",
+              "issuer_identity": {
+                "ticker": "ABIO",
+                "cik": "0000907654",
+                "name": "Oruka Therapeutics, Inc."
+              },
+              "ex_date": "2024-08-29"
+            },
+            "field_status": {
+              "amount_per_share": "PRESENT",
+              "currency": "DERIVED",
+              "ex_date": "PRESENT",
+              "issuer_identity": "PRESENT",
+              "record_date": "PRESENT",
+              "payment_date": "PRESENT",
+              "is_special": "PRESENT",
+              "status": "PRESENT",
+              "share_class": "PRESENT"
+            },
+            "field_basis": {
+              "currency": "symbol_derived",
+              "ex_date": "explicit",
+              "record_date": "explicit",
+              "payment_date": "explicit"
+            },
+            "currency_basis": "symbol_derived",
+            "ex_date_basis": null,
+            "direct_evidence": false,
+            "evidence_authority": "includes_derived",
+            "confidence": {
+              "level": "MEDIUM",
+              "direct_evidence": false,
+              "evidence_authority": "includes_derived",
+              "derived_fields": [
+                "currency"
+              ]
+            },
+            "quotes": {
+              "amount_per_share": "$1.613 per share",
+              "record_date": "$1.613 per share of ARCA’s common stock, payable on August 28, 2024, to ARCA’s stockholders of record as of August 26, 2024. The Special Dividend was declared by ARCA’s Board of Directors on August 16, 2024, in connection w",
+              "payment_date": "$1.613 per share of ARCA’s common stock, payable on August 28, 2024, to ARCA’s stockholders of record as of August 26, 2024. The Special Dividend was declared by ARCA’",
+              "currency": "$1.613 per share",
+              "status": ", 2024 – ARCA biopharma, Inc. (NASDAQ: ABIO) (“ARCA”) today announced an update to the previously announced final amount of the s",
+              "ex_date": " pursuant to the rules of The Nasdaq Stock Market LLC (“Nasdaq”). Accordingly, Nasdaq has set August 29, 2024 as the ex-dividend date for the Special Dividend. In addition, ARCA understands that trades of ARCA’s common stoc"
+            },
+            "sources": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+                "form": "REGULATOR",
+                "filed": "2024-08-27",
+                "sha256": "d6b4835b5e66cff50136483ec32405b4d417573483b4680ae21398344ecf8b91"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea021246201ex99-1_arcabio.htm",
+                "form": "REGULATOR",
+                "filed": "2024-08-27",
+                "sha256": "f342927b6b242f89c8cc759e5f5f7f49547498a3d2156fedd1ba0b268d5e85db"
+              }
+            ],
+            "origin": "llm+rule",
+            "case_state": "awaiting_event_signoff",
+            "issues": [],
+            "verdict_log": {
+              "amount_per_share": "added",
+              "record_date": "confirmed",
+              "payment_date": "confirmed",
+              "currency": "added"
+            },
+            "followup_reextract": {
+              "version": "followup-exdate-v1",
+              "fields": [
+                "ex_date"
+              ]
+            },
+            "daily_anchor_extraction": [
+              "record_date",
+              "payment_date"
+            ]
+          },
+          "primary_document_id": "57524a479b6b42fa59b33f17f9d81dd9576109cc5babe4e79b92e49d751137e6"
+        }
+      ],
+      "accepted_predictions": [
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "fields": {
+            "target_identity": "ARCA",
+            "acquirer_identity": "Oruka Therapeutics, Inc.",
+            "cash_ccy": "USD",
+            "event_dates": {
+              "announcement_date": "2024-08-28",
+              "completion_date": "2024-08-22"
+            },
+            "receiving_security": "ARCA common stock",
+            "completion_date": "2024-08-22",
+            "transaction_structure": "merger",
+            "status": "announced",
+            "receiving_currency": "USD",
+            "target": "Oruka Therapeutics Westminster, CO"
+          },
+          "field_status": {
+            "target_identity": "PRESENT",
+            "acquirer_identity": "PRESENT",
+            "cash_ccy": "PRESENT",
+            "event_dates": "PRESENT",
+            "receiving_security": "PRESENT",
+            "completion_date": "PRESENT",
+            "transaction_structure": "PRESENT",
+            "status": "PRESENT",
+            "receiving_currency": "PRESENT",
+            "target": "PRESENT",
+            "option_election": "UNRESOLVED",
+            "cash_term": "UNRESOLVED",
+            "stock_term": "UNRESOLVED"
+          },
+          "field_evidence": {
+            "target_identity": {
+              "document_id": "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662",
+              "quote": "ARCA’s common stock",
+              "span": [
+                2395,
+                2414
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+              "source_published_at": "2024-08-27",
+              "text_sha256": "dc59b5bc03ea77197e360be868a1037b55ee6acd1e57b535715757cd57c931a9",
+              "status": "PRESENT"
+            },
+            "acquirer_identity": {
+              "document_id": "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662",
+              "quote": "Oruka Therapeutics, Inc.",
+              "span": [
+                2316,
+                2340
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+              "source_published_at": "2024-08-27",
+              "text_sha256": "dc59b5bc03ea77197e360be868a1037b55ee6acd1e57b535715757cd57c931a9",
+              "status": "PRESENT"
+            },
+            "cash_ccy": {
+              "document_id": "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662",
+              "quote": "$1.613",
+              "span": [
+                2375,
+                2381
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+              "source_published_at": "2024-08-27",
+              "text_sha256": "dc59b5bc03ea77197e360be868a1037b55ee6acd1e57b535715757cd57c931a9",
+              "status": "PRESENT"
+            },
+            "event_dates": {
+              "document_id": "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662",
+              "quote": "August 28, 2024",
+              "span": [
+                2474,
+                2489
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+              "source_published_at": "2024-08-27",
+              "text_sha256": "dc59b5bc03ea77197e360be868a1037b55ee6acd1e57b535715757cd57c931a9",
+              "status": "PRESENT"
+            },
+            "receiving_security": {
+              "document_id": "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662",
+              "quote": "ARCA’s common stock",
+              "span": [
+                2395,
+                2414
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+              "source_published_at": "2024-08-27",
+              "text_sha256": "dc59b5bc03ea77197e360be868a1037b55ee6acd1e57b535715757cd57c931a9",
+              "status": "PRESENT"
+            },
+            "completion_date": {
+              "document_id": "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662",
+              "quote": "f record as of August 26, 2024. As previously disclosed, on August 22, 2024, the ARCA Board of Directors approved a reverse stock split",
+              "span": [
+                2514,
+                2649
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+              "source_published_at": "2024-08-27",
+              "text_sha256": "dc59b5bc03ea77197e360be868a1037b55ee6acd1e57b535715757cd57c931a9",
+              "status": "PRESENT"
+            },
+            "transaction_structure": {
+              "document_id": "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662",
+              "quote": "pecial cash dividend amount in connection with the proposed merger (the “ Merger ”) with Oruka Therapeutics, Inc. (“ Oruka ”),",
+              "span": [
+                2227,
+                2353
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+              "source_published_at": "2024-08-27",
+              "text_sha256": "dc59b5bc03ea77197e360be868a1037b55ee6acd1e57b535715757cd57c931a9",
+              "status": "PRESENT"
+            },
+            "status": {
+              "document_id": "57524a479b6b42fa59b33f17f9d81dd9576109cc5babe4e79b92e49d751137e6",
+              "quote": ", 2024 – ARCA biopharma, Inc. (NASDAQ: ABIO) (“ARCA”) today announced an update to the previously announced final amount of the s",
+              "span": [
+                249,
+                378
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea021246201ex99-1_arcabio.htm",
+              "source_published_at": "2024-08-27",
+              "text_sha256": "a48a40e05f7a7a9e1c4edf093e6c9ec092db721f2d90c269fc586530ad4c02ec",
+              "status": "PRESENT"
+            },
+            "receiving_currency": {
+              "document_id": "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662",
+              "quote": "$1.613",
+              "span": [
+                2375,
+                2381
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+              "source_published_at": "2024-08-27",
+              "text_sha256": "dc59b5bc03ea77197e360be868a1037b55ee6acd1e57b535715757cd57c931a9",
+              "status": "PRESENT"
+            },
+            "target": {
+              "document_id": "57524a479b6b42fa59b33f17f9d81dd9576109cc5babe4e79b92e49d751137e6",
+              "quote": "Dividend Amount in Connection with the Proposed Merger with Oruka Therapeutics Westminster, CO , August 26, 2024 – ARCA biopharma, Inc. (NASDAQ: ABIO) (“A",
+              "span": [
+                143,
+                297
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea021246201ex99-1_arcabio.htm",
+              "source_published_at": "2024-08-27",
+              "text_sha256": "a48a40e05f7a7a9e1c4edf093e6c9ec092db721f2d90c269fc586530ad4c02ec",
+              "status": "PRESENT"
+            }
+          },
+          "origin": "original_full_chain_with_v3_gate",
+          "component_key": "|||",
+          "reviewed_absences": {},
+          "legacy_case_state": "human_review_required",
+          "raw_prediction": {
+            "action_type": "MERGER_AND_ACQUISITION",
+            "fields": {
+              "target_identity": "ARCA",
+              "acquirer_identity": "Oruka Therapeutics, Inc.",
+              "cash_ccy": "USD",
+              "event_dates": {
+                "announcement_date": "2024-08-28",
+                "completion_date": "2024-08-22"
+              },
+              "receiving_security": "ARCA common stock",
+              "completion_date": "2024-08-22",
+              "transaction_structure": "merger",
+              "status": "announced",
+              "receiving_currency": "USD",
+              "target": "Oruka Therapeutics Westminster, CO",
+              "option_election": null,
+              "cash_term": null,
+              "stock_term": null
+            },
+            "field_status": {
+              "target_identity": "PRESENT",
+              "acquirer_identity": "PRESENT",
+              "option_election": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "cash_term": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "cash_ccy": "PRESENT",
+              "stock_term": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "event_dates": "PRESENT",
+              "receiving_security": "PRESENT",
+              "receiving_currency": "PRESENT",
+              "completion_date": "PRESENT",
+              "transaction_structure": "PRESENT",
+              "status": "PRESENT",
+              "target": "PRESENT"
+            },
+            "field_basis": {},
+            "currency_basis": null,
+            "ex_date_basis": null,
+            "direct_evidence": true,
+            "evidence_authority": "direct_only",
+            "confidence": {
+              "level": "MEDIUM",
+              "direct_evidence": true,
+              "evidence_authority": "direct_only",
+              "derived_fields": []
+            },
+            "quotes": {
+              "target_identity": "ARCA’s common stock",
+              "acquirer_identity": "Oruka Therapeutics, Inc.",
+              "cash_ccy": "$1.613",
+              "event_dates": "August 28, 2024",
+              "receiving_security": "ARCA’s common stock",
+              "completion_date": "f record as of August 26, 2024. As previously disclosed, on August 22, 2024, the ARCA Board of Directors approved a reverse stock split",
+              "transaction_structure": "pecial cash dividend amount in connection with the proposed merger (the “ Merger ”) with Oruka Therapeutics, Inc. (“ Oruka ”),",
+              "receiving_currency": "$1.613",
+              "target": "Dividend Amount in Connection with the Proposed Merger with Oruka Therapeutics Westminster, CO , August 26, 2024 – ARCA biopharma, Inc. (NASDAQ: ABIO) (“A",
+              "status": ", 2024 – ARCA biopharma, Inc. (NASDAQ: ABIO) (“ARCA”) today announced an update to the previously announced final amount of the s"
+            },
+            "sources": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+                "form": "REGULATOR",
+                "filed": "2024-08-27",
+                "sha256": "d6b4835b5e66cff50136483ec32405b4d417573483b4680ae21398344ecf8b91"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea021246201ex99-1_arcabio.htm",
+                "form": "REGULATOR",
+                "filed": "2024-08-27",
+                "sha256": "f342927b6b242f89c8cc759e5f5f7f49547498a3d2156fedd1ba0b268d5e85db"
+              }
+            ],
+            "origin": "llm+rule",
+            "case_state": "human_review_required",
+            "issues": [
+              "model_grounding_incomplete",
+              "official_terms_conflict",
+              "rule_model_conflict",
+              "terms_incomplete"
+            ],
+            "verdict_log": {
+              "target_identity": "corrected",
+              "acquirer_identity": "added",
+              "cash_ccy": "added",
+              "event_dates": "added",
+              "receiving_security": "added",
+              "receiving_currency": "added"
+            }
+          },
+          "semantic_conflicts": [
+            "model_grounding_incomplete",
+            "official_terms_conflict",
+            "rule_model_conflict"
+          ],
+          "primary_document_id": "57524a479b6b42fa59b33f17f9d81dd9576109cc5babe4e79b92e49d751137e6",
+          "rejected_fields": []
+        },
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "fields": {
+            "amount_per_share": "1.613",
+            "record_date": "2024-08-26",
+            "payment_date": "2024-08-28",
+            "currency": "USD",
+            "status": "announced",
+            "issuer_identity": {
+              "ticker": "ABIO",
+              "cik": "0000907654",
+              "name": "Oruka Therapeutics, Inc."
+            },
+            "ex_date": "2024-08-29"
+          },
+          "field_status": {
+            "amount_per_share": "PRESENT",
+            "record_date": "PRESENT",
+            "payment_date": "PRESENT",
+            "currency": "DERIVED",
+            "status": "PRESENT",
+            "issuer_identity": "PRESENT",
+            "ex_date": "PRESENT"
+          },
+          "field_evidence": {
+            "amount_per_share": {
+              "document_id": "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662",
+              "quote": "$1.613 per share",
+              "span": [
+                2375,
+                2391
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+              "source_published_at": "2024-08-27",
+              "text_sha256": "dc59b5bc03ea77197e360be868a1037b55ee6acd1e57b535715757cd57c931a9",
+              "status": "PRESENT"
+            },
+            "record_date": {
+              "document_id": "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662",
+              "quote": "(“ Oruka ”), which will now equal $1.613 per share of ARCA’s common stock, par value $0.001 per share (“ Common Stock ”), payable on August 28, 2024 to ARCA’s stockholders of record as of August 26, 2024.",
+              "span": [
+                2341,
+                2545
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+              "source_published_at": "2024-08-27",
+              "text_sha256": "dc59b5bc03ea77197e360be868a1037b55ee6acd1e57b535715757cd57c931a9",
+              "status": "PRESENT"
+            },
+            "payment_date": {
+              "document_id": "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662",
+              "quote": "(“ Oruka ”), which will now equal $1.613 per share of ARCA’s common stock, par value $0.001 per share (“ Common Stock ”), payable on August 28, 2024 to ARCA’s stockholders of record as of August 26, 2024.",
+              "span": [
+                2341,
+                2545
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+              "source_published_at": "2024-08-27",
+              "text_sha256": "dc59b5bc03ea77197e360be868a1037b55ee6acd1e57b535715757cd57c931a9",
+              "status": "PRESENT"
+            },
+            "currency": {
+              "document_id": "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662",
+              "quote": "$1.613 per share",
+              "span": [
+                2375,
+                2391
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+              "source_published_at": "2024-08-27",
+              "text_sha256": "dc59b5bc03ea77197e360be868a1037b55ee6acd1e57b535715757cd57c931a9",
+              "status": "DERIVED",
+              "derivation": {
+                "rule_id": "us_symbol_currency_v1",
+                "inputs": [
+                  "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662"
+                ]
+              }
+            },
+            "status": {
+              "document_id": "57524a479b6b42fa59b33f17f9d81dd9576109cc5babe4e79b92e49d751137e6",
+              "quote": ", 2024 – ARCA biopharma, Inc. (NASDAQ: ABIO) (“ARCA”) today announced an update to the previously announced final amount of the s",
+              "span": [
+                249,
+                378
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea021246201ex99-1_arcabio.htm",
+              "source_published_at": "2024-08-27",
+              "text_sha256": "a48a40e05f7a7a9e1c4edf093e6c9ec092db721f2d90c269fc586530ad4c02ec",
+              "status": "PRESENT"
+            },
+            "issuer_identity": {
+              "document_id": "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662",
+              "quote": "ABIO",
+              "span": [
+                1445,
+                1449
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+              "source_published_at": "2024-08-27",
+              "text_sha256": "dc59b5bc03ea77197e360be868a1037b55ee6acd1e57b535715757cd57c931a9",
+              "status": "PRESENT"
+            },
+            "ex_date": {
+              "document_id": "57524a479b6b42fa59b33f17f9d81dd9576109cc5babe4e79b92e49d751137e6",
+              "quote": "pursuant to the rules of The Nasdaq Stock Market LLC (“Nasdaq”). Accordingly, Nasdaq has set August 29, 2024 as the ex-dividend date for the Special Dividend. In addition, ARCA understands that trades of ARCA’s common stoc",
+              "span": [
+                1307,
+                1529
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea021246201ex99-1_arcabio.htm",
+              "source_published_at": "2024-08-27",
+              "text_sha256": "a48a40e05f7a7a9e1c4edf093e6c9ec092db721f2d90c269fc586530ad4c02ec",
+              "status": "PRESENT"
+            }
+          },
+          "origin": "original_full_chain_with_v3_gate",
+          "component_key": "2024-08-26|2024-08-28||",
+          "reviewed_absences": {},
+          "legacy_case_state": "awaiting_event_signoff",
+          "raw_prediction": {
+            "action_type": "SPECIAL_CASH_DIVIDEND",
+            "fields": {
+              "amount_per_share": "1.613",
+              "record_date": "2024-08-26",
+              "payment_date": "2024-08-28",
+              "currency": "USD",
+              "is_special": true,
+              "status": "announced",
+              "share_class": "COMMON",
+              "issuer_identity": {
+                "ticker": "ABIO",
+                "cik": "0000907654",
+                "name": "Oruka Therapeutics, Inc."
+              },
+              "ex_date": "2024-08-29"
+            },
+            "field_status": {
+              "amount_per_share": "PRESENT",
+              "currency": "DERIVED",
+              "ex_date": "PRESENT",
+              "issuer_identity": "PRESENT",
+              "record_date": "PRESENT",
+              "payment_date": "PRESENT",
+              "is_special": "PRESENT",
+              "status": "PRESENT",
+              "share_class": "PRESENT"
+            },
+            "field_basis": {
+              "currency": "symbol_derived",
+              "ex_date": "explicit",
+              "record_date": "explicit",
+              "payment_date": "explicit"
+            },
+            "currency_basis": "symbol_derived",
+            "ex_date_basis": null,
+            "direct_evidence": false,
+            "evidence_authority": "includes_derived",
+            "confidence": {
+              "level": "MEDIUM",
+              "direct_evidence": false,
+              "evidence_authority": "includes_derived",
+              "derived_fields": [
+                "currency"
+              ]
+            },
+            "quotes": {
+              "amount_per_share": "$1.613 per share",
+              "record_date": "$1.613 per share of ARCA’s common stock, payable on August 28, 2024, to ARCA’s stockholders of record as of August 26, 2024. The Special Dividend was declared by ARCA’s Board of Directors on August 16, 2024, in connection w",
+              "payment_date": "$1.613 per share of ARCA’s common stock, payable on August 28, 2024, to ARCA’s stockholders of record as of August 26, 2024. The Special Dividend was declared by ARCA’",
+              "currency": "$1.613 per share",
+              "status": ", 2024 – ARCA biopharma, Inc. (NASDAQ: ABIO) (“ARCA”) today announced an update to the previously announced final amount of the s",
+              "ex_date": " pursuant to the rules of The Nasdaq Stock Market LLC (“Nasdaq”). Accordingly, Nasdaq has set August 29, 2024 as the ex-dividend date for the Special Dividend. In addition, ARCA understands that trades of ARCA’s common stoc"
+            },
+            "sources": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+                "form": "REGULATOR",
+                "filed": "2024-08-27",
+                "sha256": "d6b4835b5e66cff50136483ec32405b4d417573483b4680ae21398344ecf8b91"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea021246201ex99-1_arcabio.htm",
+                "form": "REGULATOR",
+                "filed": "2024-08-27",
+                "sha256": "f342927b6b242f89c8cc759e5f5f7f49547498a3d2156fedd1ba0b268d5e85db"
+              }
+            ],
+            "origin": "llm+rule",
+            "case_state": "awaiting_event_signoff",
+            "issues": [],
+            "verdict_log": {
+              "amount_per_share": "added",
+              "record_date": "confirmed",
+              "payment_date": "confirmed",
+              "currency": "added"
+            },
+            "followup_reextract": {
+              "version": "followup-exdate-v1",
+              "fields": [
+                "ex_date"
+              ]
+            },
+            "daily_anchor_extraction": [
+              "record_date",
+              "payment_date"
+            ]
+          },
+          "primary_document_id": "57524a479b6b42fa59b33f17f9d81dd9576109cc5babe4e79b92e49d751137e6",
+          "rejected_fields": []
+        }
+      ],
+      "rejected_documents": [],
+      "source_checks": [
+        {
+          "source_id": "sec",
+          "success": true,
+          "window_complete": true,
+          "pagination_complete": true,
+          "parse_complete": true,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": false,
+          "details": {
+            "scope": "EDGAR blind multi-CA filings and exhibits",
+            "complete": false,
+            "identity_source": "registered_cohort",
+            "cik": "907654",
+            "identity_sha256": "e1ee87b02ca085b10543068fac093592d740a4919ca8c7eec03ce10f77974f73",
+            "status": "examined",
+            "matching_filings": 2,
+            "filings_attempted": 2,
+            "recent_list_oldest": "2010-01-11",
+            "older_index_not_examined": true,
+            "start_precedes_recent": false,
+            "budget_limited": false,
+            "max_documents_per_filing": 12,
+            "filings": [
+              {
+                "filed": "2024-08-27",
+                "form": "425",
+                "items": "",
+                "accession": "0001213900-24-072685",
+                "primary_document": "ea0212462-8k425_arcabio.htm",
+                "selected": true
+              },
+              {
+                "filed": "2024-08-27",
+                "form": "8-K",
+                "items": "8.01,9.01",
+                "accession": "0001213900-24-072683",
+                "primary_document": "ea0212462-8k425_arcabio.htm",
+                "selected": true
+              }
+            ],
+            "window_start": "2024-08-27",
+            "window_end": "2024-08-27",
+            "window_complete": true,
+            "pagination_complete": true,
+            "coverage_note": "Certified from actual submission/archive/index reads and document caps",
+            "parse_complete": false,
+            "expected_documents": 4,
+            "coverage_scope": "Configured EDGAR CA form set; all qualified documents in selected filings"
+          }
+        },
+        {
+          "source_id": "issuer_official",
+          "success": false,
+          "window_complete": false,
+          "pagination_complete": false,
+          "parse_complete": false,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": true,
+          "details": {
+            "status": "not_examined",
+            "dated_articles": [],
+            "archive_pages": []
+          }
+        }
+      ],
+      "run_mode": "live_original_full_chain",
+      "search_stop_reason": "PENDING_REVIEW",
+      "search_missing_fields": [
+        "cash_term",
+        "option_election",
+        "stock_term"
+      ],
+      "requests_used": 7,
+      "request_budget": 80,
+      "core_field_rejections": [
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "field": "is_special",
+          "value": true,
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "field": "share_class",
+          "value": "COMMON",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        }
+      ],
+      "core_rejected_documents": [],
+      "planning_contract": "original-profile-contract",
+      "source_retry_attempts": 0,
+      "source_retry_robots_reset": [],
+      "daily_exchange_followup": {
+        "enabled": true,
+        "open_special_cash_events": 0,
+        "cutoff": "2024-08-27"
+      },
+      "window_start": "2024-08-27",
+      "model_health": {
+        "status": "HEALTHY",
+        "succeeded": 5,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    }
+  ],
+  "events": [
+    {
+      "action_type": "MERGER_AND_ACQUISITION",
+      "fields": {
+        "target_identity": "ARCA",
+        "acquirer_identity": "Oruka Therapeutics, Inc.",
+        "cash_ccy": "USD",
+        "event_dates": {
+          "announcement_date": "2024-08-28",
+          "completion_date": "2024-08-22"
+        },
+        "receiving_security": "ARCA common stock",
+        "completion_date": "2024-08-22",
+        "transaction_structure": "merger",
+        "status": "announced",
+        "receiving_currency": "USD",
+        "target": "Oruka Therapeutics Westminster, CO"
+      },
+      "field_status": {
+        "target_identity": "PRESENT",
+        "acquirer_identity": "PRESENT",
+        "cash_ccy": "PRESENT",
+        "event_dates": "PRESENT",
+        "receiving_security": "PRESENT",
+        "completion_date": "PRESENT",
+        "transaction_structure": "PRESENT",
+        "status": "PRESENT",
+        "receiving_currency": "PRESENT",
+        "target": "PRESENT",
+        "option_election": "UNRESOLVED",
+        "cash_term": "UNRESOLVED",
+        "stock_term": "UNRESOLVED"
+      },
+      "field_evidence": {
+        "target_identity": {
+          "document_id": "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662",
+          "quote": "ARCA’s common stock",
+          "span": [
+            2395,
+            2414
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+          "source_published_at": "2024-08-27",
+          "text_sha256": "dc59b5bc03ea77197e360be868a1037b55ee6acd1e57b535715757cd57c931a9",
+          "status": "PRESENT"
+        },
+        "acquirer_identity": {
+          "document_id": "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662",
+          "quote": "Oruka Therapeutics, Inc.",
+          "span": [
+            2316,
+            2340
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+          "source_published_at": "2024-08-27",
+          "text_sha256": "dc59b5bc03ea77197e360be868a1037b55ee6acd1e57b535715757cd57c931a9",
+          "status": "PRESENT"
+        },
+        "cash_ccy": {
+          "document_id": "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662",
+          "quote": "$1.613",
+          "span": [
+            2375,
+            2381
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+          "source_published_at": "2024-08-27",
+          "text_sha256": "dc59b5bc03ea77197e360be868a1037b55ee6acd1e57b535715757cd57c931a9",
+          "status": "PRESENT"
+        },
+        "event_dates": {
+          "document_id": "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662",
+          "quote": "August 28, 2024",
+          "span": [
+            2474,
+            2489
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+          "source_published_at": "2024-08-27",
+          "text_sha256": "dc59b5bc03ea77197e360be868a1037b55ee6acd1e57b535715757cd57c931a9",
+          "status": "PRESENT"
+        },
+        "receiving_security": {
+          "document_id": "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662",
+          "quote": "ARCA’s common stock",
+          "span": [
+            2395,
+            2414
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+          "source_published_at": "2024-08-27",
+          "text_sha256": "dc59b5bc03ea77197e360be868a1037b55ee6acd1e57b535715757cd57c931a9",
+          "status": "PRESENT"
+        },
+        "completion_date": {
+          "document_id": "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662",
+          "quote": "f record as of August 26, 2024. As previously disclosed, on August 22, 2024, the ARCA Board of Directors approved a reverse stock split",
+          "span": [
+            2514,
+            2649
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+          "source_published_at": "2024-08-27",
+          "text_sha256": "dc59b5bc03ea77197e360be868a1037b55ee6acd1e57b535715757cd57c931a9",
+          "status": "PRESENT"
+        },
+        "transaction_structure": {
+          "document_id": "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662",
+          "quote": "pecial cash dividend amount in connection with the proposed merger (the “ Merger ”) with Oruka Therapeutics, Inc. (“ Oruka ”),",
+          "span": [
+            2227,
+            2353
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+          "source_published_at": "2024-08-27",
+          "text_sha256": "dc59b5bc03ea77197e360be868a1037b55ee6acd1e57b535715757cd57c931a9",
+          "status": "PRESENT"
+        },
+        "status": {
+          "document_id": "57524a479b6b42fa59b33f17f9d81dd9576109cc5babe4e79b92e49d751137e6",
+          "quote": ", 2024 – ARCA biopharma, Inc. (NASDAQ: ABIO) (“ARCA”) today announced an update to the previously announced final amount of the s",
+          "span": [
+            249,
+            378
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea021246201ex99-1_arcabio.htm",
+          "source_published_at": "2024-08-27",
+          "text_sha256": "a48a40e05f7a7a9e1c4edf093e6c9ec092db721f2d90c269fc586530ad4c02ec",
+          "status": "PRESENT"
+        },
+        "receiving_currency": {
+          "document_id": "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662",
+          "quote": "$1.613",
+          "span": [
+            2375,
+            2381
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+          "source_published_at": "2024-08-27",
+          "text_sha256": "dc59b5bc03ea77197e360be868a1037b55ee6acd1e57b535715757cd57c931a9",
+          "status": "PRESENT"
+        },
+        "target": {
+          "document_id": "57524a479b6b42fa59b33f17f9d81dd9576109cc5babe4e79b92e49d751137e6",
+          "quote": "Dividend Amount in Connection with the Proposed Merger with Oruka Therapeutics Westminster, CO , August 26, 2024 – ARCA biopharma, Inc. (NASDAQ: ABIO) (“A",
+          "span": [
+            143,
+            297
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea021246201ex99-1_arcabio.htm",
+          "source_published_at": "2024-08-27",
+          "text_sha256": "a48a40e05f7a7a9e1c4edf093e6c9ec092db721f2d90c269fc586530ad4c02ec",
+          "status": "PRESENT"
+        }
+      },
+      "review_status": "PENDING_REVIEW",
+      "semantic_conflicts": [
+        "model_grounding_incomplete",
+        "official_terms_conflict",
+        "rule_model_conflict"
+      ],
+      "ticker": "ABIO",
+      "followup_status": "OPEN_REVIEW",
+      "missing_required": [
+        "option_election",
+        "cash_term",
+        "stock_term"
+      ],
+      "known_at": "2024-08-27",
+      "last_announcement_id": "53ce408665e1125d1db845eaf8c941d19fdd0c5f93651f504fc80c7abbae89f0",
+      "downstream_ready": false,
+      "event_id": "fe73c20a-cdb4-4beb-b4f9-f57f17cf88d4",
+      "version": 1
+    },
+    {
+      "action_type": "SPECIAL_CASH_DIVIDEND",
+      "fields": {
+        "amount_per_share": "1.613",
+        "record_date": "2024-08-26",
+        "payment_date": "2024-08-28",
+        "currency": "USD",
+        "status": "announced",
+        "issuer_identity": {
+          "ticker": "ABIO",
+          "cik": "0000907654",
+          "name": "Oruka Therapeutics, Inc."
+        },
+        "ex_date": "2024-08-29"
+      },
+      "field_status": {
+        "amount_per_share": "PRESENT",
+        "record_date": "PRESENT",
+        "payment_date": "PRESENT",
+        "currency": "DERIVED",
+        "status": "PRESENT",
+        "issuer_identity": "PRESENT",
+        "ex_date": "PRESENT"
+      },
+      "field_evidence": {
+        "amount_per_share": {
+          "document_id": "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662",
+          "quote": "$1.613 per share",
+          "span": [
+            2375,
+            2391
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+          "source_published_at": "2024-08-27",
+          "text_sha256": "dc59b5bc03ea77197e360be868a1037b55ee6acd1e57b535715757cd57c931a9",
+          "status": "PRESENT"
+        },
+        "record_date": {
+          "document_id": "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662",
+          "quote": "(“ Oruka ”), which will now equal $1.613 per share of ARCA’s common stock, par value $0.001 per share (“ Common Stock ”), payable on August 28, 2024 to ARCA’s stockholders of record as of August 26, 2024.",
+          "span": [
+            2341,
+            2545
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+          "source_published_at": "2024-08-27",
+          "text_sha256": "dc59b5bc03ea77197e360be868a1037b55ee6acd1e57b535715757cd57c931a9",
+          "status": "PRESENT"
+        },
+        "payment_date": {
+          "document_id": "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662",
+          "quote": "(“ Oruka ”), which will now equal $1.613 per share of ARCA’s common stock, par value $0.001 per share (“ Common Stock ”), payable on August 28, 2024 to ARCA’s stockholders of record as of August 26, 2024.",
+          "span": [
+            2341,
+            2545
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+          "source_published_at": "2024-08-27",
+          "text_sha256": "dc59b5bc03ea77197e360be868a1037b55ee6acd1e57b535715757cd57c931a9",
+          "status": "PRESENT"
+        },
+        "currency": {
+          "document_id": "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662",
+          "quote": "$1.613 per share",
+          "span": [
+            2375,
+            2391
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+          "source_published_at": "2024-08-27",
+          "text_sha256": "dc59b5bc03ea77197e360be868a1037b55ee6acd1e57b535715757cd57c931a9",
+          "status": "DERIVED",
+          "derivation": {
+            "rule_id": "us_symbol_currency_v1",
+            "inputs": [
+              "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662"
+            ]
+          }
+        },
+        "status": {
+          "document_id": "57524a479b6b42fa59b33f17f9d81dd9576109cc5babe4e79b92e49d751137e6",
+          "quote": ", 2024 – ARCA biopharma, Inc. (NASDAQ: ABIO) (“ARCA”) today announced an update to the previously announced final amount of the s",
+          "span": [
+            249,
+            378
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea021246201ex99-1_arcabio.htm",
+          "source_published_at": "2024-08-27",
+          "text_sha256": "a48a40e05f7a7a9e1c4edf093e6c9ec092db721f2d90c269fc586530ad4c02ec",
+          "status": "PRESENT"
+        },
+        "issuer_identity": {
+          "document_id": "05f230a9168e7a76535440241da8ebe7b6752607e9f387730cf329e2569ab662",
+          "quote": "ABIO",
+          "span": [
+            1445,
+            1449
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea0212462-8k425_arcabio.htm",
+          "source_published_at": "2024-08-27",
+          "text_sha256": "dc59b5bc03ea77197e360be868a1037b55ee6acd1e57b535715757cd57c931a9",
+          "status": "PRESENT"
+        },
+        "ex_date": {
+          "document_id": "57524a479b6b42fa59b33f17f9d81dd9576109cc5babe4e79b92e49d751137e6",
+          "quote": "pursuant to the rules of The Nasdaq Stock Market LLC (“Nasdaq”). Accordingly, Nasdaq has set August 29, 2024 as the ex-dividend date for the Special Dividend. In addition, ARCA understands that trades of ARCA’s common stoc",
+          "span": [
+            1307,
+            1529
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072685/ea021246201ex99-1_arcabio.htm",
+          "source_published_at": "2024-08-27",
+          "text_sha256": "a48a40e05f7a7a9e1c4edf093e6c9ec092db721f2d90c269fc586530ad4c02ec",
+          "status": "PRESENT"
+        }
+      },
+      "ticker": "ABIO",
+      "followup_status": "COMPLETE",
+      "missing_required": [],
+      "known_at": "2024-08-27",
+      "last_announcement_id": "a795d2fe9c7937df509ee0aa4758656386a7a080585bf6aaabcdd6564436826d",
+      "downstream_ready": true,
+      "event_id": "92cfccb1-07f6-4228-8fb2-f88ebd3982e1",
+      "version": 1
+    }
+  ],
+  "model_enabled": true,
+  "usage": {
+    "calls": 5,
+    "cached_calls": 0,
+    "input_tokens": 3795,
+    "output_tokens": 892
+  },
+  "usage_per_check": [
+    {
+      "cutoff": "2024-08-27",
+      "calls": 5,
+      "cached_calls": 0,
+      "input_tokens": 3795,
+      "output_tokens": 892,
+      "by_operation": {
+        "route_ca_families": {
+          "calls": 1,
+          "cached": 0,
+          "skipped": 0,
+          "input_tokens": 844,
+          "output_tokens": 67
+        },
+        "inspect_merger_context": {
+          "calls": 2,
+          "cached": 0,
+          "skipped": 0,
+          "input_tokens": 1534,
+          "output_tokens": 457
+        },
+        "inspect_special_dividend_context": {
+          "calls": 2,
+          "cached": 0,
+          "skipped": 0,
+          "input_tokens": 1417,
+          "output_tokens": 368
+        }
+      },
+      "health": {
+        "status": "HEALTHY",
+        "succeeded": 5,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    }
+  ]
+}

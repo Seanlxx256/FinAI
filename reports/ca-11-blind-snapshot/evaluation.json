@@ -1,30 +1,30 @@
 {
  "overall": {
   "events": 229,
-  "event_found": 217,
-  "value_hits": 696,
+  "event_found": 219,
+  "value_hits": 704,
   "value_total": 746,
-  "strict_explicit_value_hits": 559,
-  "derived_field_count": 139,
+  "strict_explicit_value_hits": 565,
+  "derived_field_count": 141,
   "direct_evidence_events": 118,
-  "status_hits": 908,
+  "status_hits": 916,
   "status_total": 976,
   "fabricated_fields": 11,
-  "event_recall": 0.9475982532751092,
-  "value_accuracy": 0.9329758713136729,
-  "strict_explicit_value_accuracy": 0.7493297587131368,
-  "status_accuracy": 0.930327868852459,
+  "event_recall": 0.9563318777292577,
+  "value_accuracy": 0.9436997319034852,
+  "strict_explicit_value_accuracy": 0.7573726541554959,
+  "status_accuracy": 0.9385245901639344,
   "completeness": {
-   "A": 119,
+   "A": 121,
    "B": 88,
-   "C": 22,
+   "C": 20,
    "D": 0,
    "evaluated": 229,
-   "passed": 207,
-   "accuracy": 0.9039301310043668,
-   "value_and_status_passed": 192,
+   "passed": 209,
+   "accuracy": 0.9126637554585153,
+   "value_and_status_passed": 194,
    "complete_with_status_issues": 15,
-   "event_missing": 12,
+   "event_missing": 10,
    "event_found_fields_incomplete": 10,
    "metric_version": "required-completeness-v1"
   }
@@ -32,16 +32,16 @@
  "dual_metrics": {
   "contract": {
    "description": "Allows US T+1 ex_date derivation and amount-adjacent symbol currency derivation",
-   "value_hits": 696,
+   "value_hits": 704,
    "value_total": 746,
-   "value_accuracy": 0.9329758713136729
+   "value_accuracy": 0.9436997319034852
   },
   "strict_explicit": {
    "description": "Counts only explicit/direct evidence (excludes symbol_derived, context_derived, t_plus_1_derived)",
-   "value_hits": 559,
+   "value_hits": 565,
    "value_total": 746,
-   "value_accuracy": 0.7493297587131368,
-   "derived_field_count": 139,
+   "value_accuracy": 0.7573726541554959,
+   "derived_field_count": 141,
    "direct_evidence_events": 118
   }
  },
@@ -138,30 +138,30 @@
   },
   "SPECIAL_CASH_DIVIDEND": {
    "events": 28,
-   "event_found": 25,
-   "value_hits": 86,
+   "event_found": 27,
+   "value_hits": 94,
    "value_total": 98,
-   "strict_explicit_value_hits": 64,
-   "derived_field_count": 22,
+   "strict_explicit_value_hits": 70,
+   "derived_field_count": 24,
    "direct_evidence_events": 5,
-   "status_hits": 100,
+   "status_hits": 108,
    "status_total": 112,
    "fabricated_fields": 0,
-   "event_recall": 0.8928571428571429,
-   "value_accuracy": 0.8775510204081632,
-   "strict_explicit_value_accuracy": 0.6530612244897959,
-   "status_accuracy": 0.8928571428571429,
+   "event_recall": 0.9642857142857143,
+   "value_accuracy": 0.9591836734693877,
+   "strict_explicit_value_accuracy": 0.7142857142857143,
+   "status_accuracy": 0.9642857142857143,
    "completeness": {
-    "A": 11,
+    "A": 13,
     "B": 14,
-    "C": 3,
+    "C": 1,
     "D": 0,
     "evaluated": 28,
-    "passed": 25,
-    "accuracy": 0.8928571428571429,
-    "value_and_status_passed": 25,
+    "passed": 27,
+    "accuracy": 0.9642857142857143,
+    "value_and_status_passed": 27,
     "complete_with_status_issues": 0,
-    "event_missing": 3,
+    "event_missing": 1,
     "event_found_fields_incomplete": 0,
     "metric_version": "required-completeness-v1"
    }
@@ -14104,40 +14104,40 @@
    "reference_id": "CA-special-cash-01-update-20250916",
    "action_type": "SPECIAL_CASH_DIVIDEND",
    "engine_action_type": "SPECIAL_CASH",
-   "event_found": false,
-   "prediction_count": 3,
+   "event_found": true,
+   "prediction_count": 1,
    "direct_evidence": false,
-   "derived_field_count": 0,
+   "derived_field_count": 1,
    "fields": {
     "amount_per_share": {
      "gt_value": "2.00",
      "gt_status": "PRESENT",
-     "predicted_value": null,
-     "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+     "predicted_value": "2",
+     "predicted_status": "PRESENT",
      "predicted_basis": null,
-     "value_ok": false,
-     "strict_explicit_ok": false,
-     "status_ok": false
+     "value_ok": true,
+     "strict_explicit_ok": true,
+     "status_ok": true
     },
     "currency": {
      "gt_value": "USD",
      "gt_status": "DERIVED",
-     "predicted_value": null,
-     "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "predicted_basis": null,
-     "value_ok": false,
+     "predicted_value": "USD",
+     "predicted_status": "DERIVED",
+     "predicted_basis": "symbol_derived",
+     "value_ok": true,
      "strict_explicit_ok": false,
-     "status_ok": false
+     "status_ok": true
     },
     "ex_date": {
      "gt_value": "2025-10-01",
      "gt_status": "PRESENT",
-     "predicted_value": null,
-     "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "predicted_basis": null,
-     "value_ok": false,
-     "strict_explicit_ok": false,
-     "status_ok": false
+     "predicted_value": "2025-10-01",
+     "predicted_status": "PRESENT",
+     "predicted_basis": "explicit",
+     "value_ok": true,
+     "strict_explicit_ok": true,
+     "status_ok": true
     },
     "issuer_identity": {
      "gt_value": {
@@ -14146,27 +14146,31 @@
       "cik": "0001474903"
      },
      "gt_status": "PRESENT",
-     "predicted_value": null,
-     "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+     "predicted_value": {
+      "ticker": "BGSF",
+      "cik": "0001474903",
+      "name": "BGSF, INC."
+     },
+     "predicted_status": "PRESENT",
      "predicted_basis": null,
-     "value_ok": false,
-     "strict_explicit_ok": false,
-     "status_ok": false
+     "value_ok": true,
+     "strict_explicit_ok": true,
+     "status_ok": true
     }
    },
-   "value_hits": 0,
+   "value_hits": 4,
    "value_total": 4,
-   "value_accuracy": 0.0,
-   "strict_explicit_value_hits": 0,
-   "strict_explicit_value_accuracy": 0.0,
-   "status_hits": 0,
+   "value_accuracy": 1.0,
+   "strict_explicit_value_hits": 3,
+   "strict_explicit_value_accuracy": 0.75,
+   "status_hits": 4,
    "status_total": 4,
-   "status_accuracy": 0.0,
+   "status_accuracy": 1.0,
    "fabricated_fields": 0,
    "engine_scorable": true,
    "schema_issues": [],
    "same_day_subset": false,
-   "completeness_group": "C"
+   "completeness_group": "A"
   },
   {
    "reference_id": "CA-special-cash-10-update-20240315",
@@ -14244,40 +14248,40 @@
    "reference_id": "CA-special-cash-11-update-20240826",
    "action_type": "SPECIAL_CASH_DIVIDEND",
    "engine_action_type": "SPECIAL_CASH",
-   "event_found": false,
-   "prediction_count": 0,
+   "event_found": true,
+   "prediction_count": 3,
    "direct_evidence": false,
-   "derived_field_count": 0,
+   "derived_field_count": 1,
    "fields": {
     "amount_per_share": {
      "gt_value": "1.613",
      "gt_status": "PRESENT",
-     "predicted_value": null,
-     "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+     "predicted_value": "1.613",
+     "predicted_status": "PRESENT",
      "predicted_basis": null,
-     "value_ok": false,
-     "strict_explicit_ok": false,
-     "status_ok": false
+     "value_ok": true,
+     "strict_explicit_ok": true,
+     "status_ok": true
     },
     "currency": {
      "gt_value": "USD",
      "gt_status": "DERIVED",
-     "predicted_value": null,
-     "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "predicted_basis": null,
-     "value_ok": false,
+     "predicted_value": "USD",
+     "predicted_status": "DERIVED",
+     "predicted_basis": "symbol_derived",
+     "value_ok": true,
      "strict_explicit_ok": false,
-     "status_ok": false
+     "status_ok": true
     },
     "ex_date": {
      "gt_value": "2024-08-29",
      "gt_status": "PRESENT",
-     "predicted_value": null,
-     "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
-     "predicted_basis": null,
-     "value_ok": false,
-     "strict_explicit_ok": false,
-     "status_ok": false
+     "predicted_value": "2024-08-29",
+     "predicted_status": "PRESENT",
+     "predicted_basis": "explicit",
+     "value_ok": true,
+     "strict_explicit_ok": true,
+     "status_ok": true
     },
     "issuer_identity": {
      "gt_value": {
@@ -14286,27 +14290,31 @@
       "name": "ARCA biopharma, Inc."
      },
      "gt_status": "PRESENT",
-     "predicted_value": null,
-     "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+     "predicted_value": {
+      "ticker": "ABIO",
+      "cik": "0000907654",
+      "name": "Oruka Therapeutics, Inc."
+     },
+     "predicted_status": "PRESENT",
      "predicted_basis": null,
-     "value_ok": false,
-     "strict_explicit_ok": false,
-     "status_ok": false
+     "value_ok": true,
+     "strict_explicit_ok": true,
+     "status_ok": true
     }
    },
-   "value_hits": 0,
+   "value_hits": 4,
    "value_total": 4,
-   "value_accuracy": 0.0,
-   "strict_explicit_value_hits": 0,
-   "strict_explicit_value_accuracy": 0.0,
-   "status_hits": 0,
+   "value_accuracy": 1.0,
+   "strict_explicit_value_hits": 3,
+   "strict_explicit_value_accuracy": 0.75,
+   "status_hits": 4,
    "status_total": 4,
-   "status_accuracy": 0.0,
+   "status_accuracy": 1.0,
    "fabricated_fields": 0,
    "engine_scorable": true,
    "schema_issues": [],
    "same_day_subset": false,
-   "completeness_group": "C"
+   "completeness_group": "A"
   },
   {
    "reference_id": "CA-special-cash-18-review02-20240313",
@@ -17062,9 +17070,9 @@
   ]
  },
  "usage": {
-  "calls": 832,
-  "input_tokens": 693596,
-  "output_tokens": 99698,
+  "calls": 842,
+  "input_tokens": 701146,
+  "output_tokens": 101404,
   "targeted_retest": {
    "calls": 10,
    "input_tokens": 6523,
@@ -17119,7 +17127,8 @@
      320
     ]
    ]
-  }
+  },
+  "cached_calls": 5
  },
  "model_config": {
   "configuration": "ready",

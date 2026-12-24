@@ -1,5 +1,7 @@
 # 229 条 GT 全量：C 类失败专项修复与最终复测
 
+> **SEC T+1 addendum (2026-12-24).** Only the two modified follow-up index dates were retested: BGSF 2025-09-17 and ABIO 2024-08-27. Both became A, taking the 229 result from 207/229 to **209/229 = 91.27%** (A/B/C/D = 121/88/20/0). No full 229 rerun was performed. See `reports/ca-11-blind-snapshot/README.md`; the strict-T 207 snapshot is preserved at `reports/ca-11-blind-snapshot-pre-sec-t1-20261224/`.
+
 日期：2026-12-23  
 对象：`E:\work\_UBS\combined-ca-1218`  
 GT 口径：229 条可执行参考记录；主指标 `(A+B)/(A+B+C)`，D 不计分母。

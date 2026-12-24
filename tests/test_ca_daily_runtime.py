@@ -135,7 +135,7 @@ class DailyRuntimeTests(unittest.TestCase):
         self.assertEqual(result['documents'],[])
 
 
-    def test_conflicting_revision_does_not_discard_other_new_fields(self):
+    def test_later_official_revision_is_auto_accepted_with_audit(self):
         db=connect(':memory:')
         try:
             histories=[]
@@ -147,11 +147,29 @@ class DailyRuntimeTests(unittest.TestCase):
                 proposals,_=bind_predictions([{'action_type':'SPECIAL_CASH_DIVIDEND','fields':fields,'quotes':{k:text for k in fields}}],[doc],POLICY,'TEST',day)
                 histories.append(run_sweep(db,ticker='TEST',cutoff=day,documents=[doc],checks=[receipt('sec')],policy=POLICY,extractor=lambda **kw:proposals))
             event=histories[-1]['events_as_of'][0]
-            self.assertEqual(event['fields']['amount_per_share'],'2.00')
+            self.assertEqual(event['fields']['amount_per_share'],'2.10')
             self.assertEqual(event['fields']['ex_date'],'2025-10-01')
+            self.assertFalse(event.get('pending_revisions'))
+            revision=event['field_revisions']['amount_per_share']
+            self.assertEqual(revision['previous'],'2.00')
+            self.assertEqual(revision['new'],'2.10')
+            self.assertEqual(revision['reason'],'later_official_evidence')
+            self.assertNotIn('ex_date',histories[0]['events_as_of'][0]['fields'])
+        finally:db.close()
+
+    def test_same_day_conflicting_revision_remains_pending(self):
+        db=connect(':memory:')
+        try:
+            event=None
+            for amount in ('2.00','2.10'):
+                text=f'Test declares special dividend of ${amount} per share. Record date September 23, 2025. Payable September 30, 2025.'
+                doc=make_document(ticker='TEST',url='https://www.sec.gov/same-'+amount,raw=text.encode(),published_at='2025-09-11')
+                fields={'amount_per_share':amount,'record_date':'2025-09-23','payment_date':'2025-09-30'}
+                proposals,_=bind_predictions([{'action_type':'SPECIAL_CASH_DIVIDEND','fields':fields,'quotes':{k:text for k in fields}}],[doc],POLICY,'TEST','2025-09-11')
+                event=run_sweep(db,ticker='TEST',cutoff='2025-09-11',documents=[doc],checks=[receipt('sec')],policy=POLICY,extractor=lambda **kw:proposals)['events_as_of'][0]
+            self.assertEqual(event['fields']['amount_per_share'],'2.00')
             self.assertEqual(event['pending_revisions']['amount_per_share']['candidate'],'2.10')
             self.assertFalse(event['downstream_ready'])
-            self.assertNotIn('ex_date',histories[0]['events_as_of'][0]['fields'])
         finally:db.close()
 
     def test_daily_can_extend_end_without_repeating_completed_days(self):

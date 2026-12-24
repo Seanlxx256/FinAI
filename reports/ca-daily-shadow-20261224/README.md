@@ -1,5 +1,7 @@
 # Daily Follow-Up Shadow Validation — 2026-12-24
 
+> **Strict-T baseline (preserved).** The SEC T+1 update has now been retested for BGSF and ABIO only and supersedes this 5/9 result with 7/9. See `reports/ca-daily-shadow-sec-t1-20261224/README.md`. This file remains the strict-T record.
+
 ## Bottom line
 
 - **9 source-reviewed lifecycle events**, **45 daily checks** (2024-02-02 → 2026-11-11).
