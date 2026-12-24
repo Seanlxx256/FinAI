@@ -725,9 +725,11 @@ def main() -> None:
                          "the gate only runs for empty/special-cash-incomplete captures.")
     ap.add_argument("--no-exchange-notices", dest="exchange_notices", action="store_false",
                     help="Disable exchange-notice recovery for a controlled comparison.")
-    ap.add_argument("--web-search", action="store_true",
-                    help="Enable the OpenAI Responses web-search fallback for empty captures "
-                         "(off by default while being validated)")
+    ap.add_argument("--web-search", dest="web_search", action="store_true", default=True,
+                    help="OpenAI Responses web-search fallback for empty captures (default ON; "
+                         "three targeted queries and a 60k per-case token cap for web-search runs)")
+    ap.add_argument("--no-web-search", dest="web_search", action="store_false",
+                    help="Disable the web-search fallback for a controlled comparison")
     ap.add_argument("--max-sec-requests", type=int, default=500)
     ap.add_argument("--ledger-db", type=Path, default=None,
                     help="Optional SQLite path to append 11-CA predictions into d2d.ledger")

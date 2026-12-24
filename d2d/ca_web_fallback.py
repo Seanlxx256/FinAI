@@ -75,7 +75,9 @@ def _host_is_official(host: str, ticker: str, company_name: str) -> bool:
     if h in ("www.sec.gov", "sec.gov", "data.sec.gov"):
         return True
     t = ticker.lower()
-    if len(t) >= 3 and t in h:
+    # A ticker must be a domain label, not a substring: otherwise "MAR" would
+    # make marketchameleon.com / markets.ft... look like issuer hosts.
+    if len(t) >= 3 and t in set(re.split(r"[.\-]", h)):
         return True
     tokens = [w for w in re.findall(r"[a-z0-9]+", company_name.lower()) if len(w) >= 5 and w not in _GENERIC]
     return any(tok in h.replace("-", "") for tok in tokens)
@@ -168,25 +170,21 @@ def _page_form(text: str) -> str:
     return (m.group(1).upper() if m else "ISSUER_IR")
 
 
-def discover_web_documents(ticker: str, company_name: str, ann_date: str, web_model, fetch_url,
-                           *, cik: str | None = None, timeout: int = 45, max_results: int = 5):
-    """Return (documents, audit) for an empty capture; never calls GT."""
-    query = (f"{ticker} ({company_name or ticker}) corporate action announcement dated "
-             f"{ann_date}; original issuer press release, SEC filing, or exchange notice")
-    audit = {"query": query, "search": None, "attempts": [], "selected": []}
-    try:
-        reply = web_model.complete(system=_SEARCH_SYSTEM, user=query, max_output_tokens=500, timeout=timeout)
-    except Exception as exc:  # a search failure must not break the task
-        audit["error"] = f"{type(exc).__name__}: {exc}"
-        return [], audit
-    audit["search"] = {
-        "ok": bool(getattr(reply, "ok", False)), "error": getattr(reply, "error", ""),
-        "error_kind": getattr(reply, "error_kind", ""), "input_tokens": getattr(reply, "input_tokens", 0),
-        "output_tokens": getattr(reply, "output_tokens", 0),
-        "web_search_calls": getattr(reply, "web_search_calls", 0), "cached": getattr(reply, "cached", False),
-    }
-    results = _parse_json_results(getattr(reply, "text", "") or "")
-    seen, candidates = set(), []
+def _page_mentions_issuer(text: str, ticker: str, company_name: str) -> bool:
+    """Reject unrelated pages (e.g. another company's wire release or PDF)."""
+    head = (text or "")[:16000].lower()
+    if re.search(rf"\b{re.escape(ticker.lower())}\b", head):
+        return True
+    tokens = [w for w in re.findall(r"[a-z0-9]+", (company_name or "").lower())
+              if len(w) >= 3 and w not in _GENERIC]
+    # Require every distinctive company-name token (e.g. "LQR" + "House"),
+    # not one common word such as "house" in an unrelated story.
+    return bool(tokens) and all(tok in head for tok in tokens)
+
+
+def _candidate_urls(results, ticker: str, company_name: str, ann_date: str,
+                    cik: str | None, seen: set[str]) -> list[tuple[int, int, str, str, str]]:
+    candidates = []
     for item in results:
         url = item["url"].rstrip(".,;")
         if url in seen:
@@ -211,58 +209,115 @@ def discover_web_documents(ticker: str, company_name: str, ann_date: str, web_mo
             continue
         candidates.append((0 if official else 1, 0 if _url_has_date(url, ann_date) else 1,
                            url, host, str(item.get("title") or "").strip()))
-    candidates.sort(key=lambda x: x[0])
     candidates.sort(key=lambda x: (x[0], x[1]))
-    audit["candidate_count"] = len(candidates)
-    audit["candidate_urls"] = [c[2] for c in candidates[:12]]
+    return candidates
+
+
+def _search_queries(ticker: str, company_name: str, ann_date: str) -> list[str]:
+    name = company_name or ticker
+    return [
+        (f"{ticker} ({name}) corporate action announcement dated {ann_date}; "
+         f"original issuer press release, SEC filing, or exchange notice"),
+        (f"site:prnewswire.com {ticker} {name} declares dividend corporate action {ann_date}"),
+        (f"site:prnewswire.com {name} declares quarterly cash dividend {ann_date}"),
+    ]
+
+
+def discover_web_documents(ticker: str, company_name: str, ann_date: str, web_model, fetch_url,
+                           *, cik: str | None = None, timeout: int = 45, max_results: int = 5,
+                           max_searches: int = 3):
+    """Return (documents, audit); retry one narrower query if the first yields no doc.
+
+    A single web-search result set is not stable enough (e.g. one run may return
+    only robots-blocked issuer pages while another includes the press-release
+    wire copy).  The second query asks for the wire/SEC mirror explicitly and is
+    only sent when no document passed the gates in the first query.
+    """
+    queries = _search_queries(ticker, company_name, ann_date)[:max(1, max_searches)]
+    audit = {"queries": queries, "searches": [], "attempts": [], "selected": [],
+             "candidate_count": 0, "candidate_urls": []}
+    seen: set[str] = set()
+    host_attempts: dict[str, int] = {}
     docs = []
-    host_attempts = {}
-    for _, _, url, host, title in candidates:
-        if len(audit["attempts"]) >= max_results:
-            break
-        limit = 2 if host in ("www.sec.gov", "sec.gov", "data.sec.gov") else 1
-        if host_attempts.get(host, 0) >= limit:
-            continue
-        host_attempts[host] = host_attempts.get(host, 0) + 1
-        audit["attempts"].append({"url": url, "host": host, "official_host": _host_is_official(host, ticker, company_name)})
+    for query in queries:
+        search_audit = {"query": query}
+        audit["searches"].append(search_audit)
         try:
-            doc = fetch_url(url, host)
-        except Exception as exc:
-            audit["attempts"][-1]["error"] = f"{type(exc).__name__}: {exc}"
+            reply = web_model.complete(system=_SEARCH_SYSTEM, user=query, max_output_tokens=500, timeout=timeout)
+        except Exception as exc:  # a search failure must not break the task
+            search_audit["error"] = f"{type(exc).__name__}: {exc}"
             continue
-        text = getattr(doc, "text", "") or ""
-        audit["attempts"][-1].update({"ok": bool(getattr(doc, "ok", False)),
-                                      "http_status": getattr(doc, "http_status", None),
-                                      "error": getattr(doc, "error", "")})
-        if not getattr(doc, "ok", False) or not text.strip():
+        search_audit.update({
+            "ok": bool(getattr(reply, "ok", False)), "error": getattr(reply, "error", ""),
+            "error_kind": getattr(reply, "error_kind", ""), "input_tokens": getattr(reply, "input_tokens", 0),
+            "output_tokens": getattr(reply, "output_tokens", 0),
+            "web_search_calls": getattr(reply, "web_search_calls", 0), "cached": getattr(reply, "cached", False),
+        })
+        if not getattr(reply, "ok", False):
             continue
-        is_sec = host in ("www.sec.gov", "sec.gov", "data.sec.gov")
-        form = _page_form(text)
-        if form in {"10-K", "10-Q", "20-F", "40-F"} and not _url_has_date(url, ann_date):
-            audit["attempts"][-1]["date_check"] = "periodic filing without an event-date URL"
-            continue
-        metadata_ok = _published_metadata_matches(doc, ann_date)
-        wire_page = _host_is_wire(host) and is_sec is False
-        date_ok = (_url_has_date(url, ann_date) or metadata_ok or _mentions_date(text, ann_date)
-                   or (wire_page and _mentions_date_anywhere(text, ann_date)))
-        if not date_ok:
-            audit["attempts"][-1]["date_check"] = "announcement date not found in page text"
-            continue
-        sha = getattr(doc, "sha256", "") or ""
-        item = {
-            "doc_id": getattr(doc, "doc_id", None) or f"web-{(sha or 'unknown')[:12]}",
-            "url": getattr(doc, "url", None) or url,
-            "sha256": sha,
-            "form": form if is_sec else "ISSUER_IR",
-            "items": "",
-            "filed": ann_date,
-            "source_type": (SourceType.REGULATOR if is_sec else SourceType.ISSUER).value,
-            "accession": "",
-            "fetched_at": getattr(doc, "fetched_at", "") or "",
-            "text": text,
-            "title": title or getattr(doc, "title", "") or "Web-search official announcement",
-            "publication_basis": "web_search_result_date_verified_in_page_text",
-        }
-        docs.append(item)
-        audit["selected"].append({"url": item["url"], "form": item["form"], "chars": len(text)})
+        results = _parse_json_results(getattr(reply, "text", "") or "")
+        candidates = _candidate_urls(results, ticker, company_name, ann_date, cik, seen)
+        search_audit["candidate_count"] = len(candidates)
+        search_audit["candidate_urls"] = [c[2] for c in candidates[:12]]
+        audit["candidate_count"] += len(candidates)
+        audit["candidate_urls"].extend(c[2] for c in candidates[:12])
+        attempts_this = 0
+        for _, _, url, host, title in candidates:
+            if attempts_this >= max_results:
+                break
+            limit = 2 if host in ("www.sec.gov", "sec.gov", "data.sec.gov") else 1
+            if host_attempts.get(host, 0) >= limit:
+                continue
+            host_attempts[host] = host_attempts.get(host, 0) + 1
+            attempts_this += 1
+            audit["attempts"].append({"url": url, "host": host, "search_query": len(audit["searches"]),
+                                      "official_host": _host_is_official(host, ticker, company_name)})
+            try:
+                doc = fetch_url(url, host)
+            except Exception as exc:
+                audit["attempts"][-1]["error"] = f"{type(exc).__name__}: {exc}"
+                continue
+            text = getattr(doc, "text", "") or ""
+            audit["attempts"][-1].update({"ok": bool(getattr(doc, "ok", False)),
+                                          "http_status": getattr(doc, "http_status", None),
+                                          "error": getattr(doc, "error", "")})
+            if not getattr(doc, "ok", False) or not text.strip():
+                continue
+            if not _page_mentions_issuer(text, ticker, company_name):
+                audit["attempts"][-1]["date_check"] = "issuer name/ticker not found in page"
+                continue
+            is_sec = host in ("www.sec.gov", "sec.gov", "data.sec.gov")
+            form = _page_form(text)
+            if form in {"10-K", "10-Q", "20-F", "40-F"} and not _url_has_date(url, ann_date):
+                audit["attempts"][-1]["date_check"] = "periodic filing without an event-date URL"
+                continue
+            metadata_ok = _published_metadata_matches(doc, ann_date)
+            wire_page = _host_is_wire(host) and is_sec is False
+            date_ok = (_url_has_date(url, ann_date) or metadata_ok or _mentions_date(text, ann_date)
+                       or (wire_page and _mentions_date_anywhere(text, ann_date)))
+            if not date_ok:
+                audit["attempts"][-1]["date_check"] = "announcement date not found in page text"
+                continue
+            sha = getattr(doc, "sha256", "") or ""
+            item = {
+                "doc_id": getattr(doc, "doc_id", None) or f"web-{(sha or 'unknown')[:12]}",
+                "url": getattr(doc, "url", None) or url,
+                "sha256": sha,
+                "form": form if is_sec else "ISSUER_IR",
+                "items": "",
+                "filed": ann_date,
+                "source_type": (SourceType.REGULATOR if is_sec else SourceType.ISSUER).value,
+                "accession": "",
+                "fetched_at": getattr(doc, "fetched_at", "") or "",
+                "text": text,
+                "title": title or getattr(doc, "title", "") or "Web-search official announcement",
+                "publication_basis": "web_search_result_date_verified_in_page_text",
+            }
+            docs.append(item)
+            audit["selected"].append({"url": item["url"], "form": item["form"], "chars": len(text),
+                                      "search_query": len(audit["searches"])})
+        if docs:
+            break
+    audit["search"] = audit["searches"][0] if audit["searches"] else None
+    audit["searches_run"] = len(audit["searches"])
     return docs, audit

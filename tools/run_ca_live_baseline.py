@@ -48,7 +48,7 @@ RUNNER = ROOT / "tools/run_ca_blind_agent.py"
 
 DEFAULT_BUDGETS = {
     "model_calls_per_case": 8,
-    "model_tokens_per_case": 20000,
+    "model_tokens_per_case": 60000,
     "research_actions": 4,
     "research_plans": 2,
     "research_seconds": 30,
@@ -67,6 +67,7 @@ CODE_FILES = [
     "d2d/research_tools.py",
     "d2d/ca_engine_benchmark.py",
     "d2d/ca_completeness.py",
+    "d2d/ca_web_fallback.py",
 ]
 
 
@@ -374,8 +375,10 @@ def main():
                     help="MIAX/OCC exchange-notice recovery (default ON, matching current live loop)")
     ap.add_argument("--no-exchange-notices", dest="exchange_notices", action="store_false",
                     help="Disable exchange-notice recovery for a controlled comparison")
-    ap.add_argument("--web-search", action="store_true",
-                    help="Enable the OpenAI web-search fallback for empty captures (pilot)")
+    ap.add_argument("--web-search", dest="web_search", action="store_true", default=True,
+                    help="OpenAI web-search fallback for empty captures (default ON; validated 2026-12-25)")
+    ap.add_argument("--no-web-search", dest="web_search", action="store_false",
+                    help="Disable web-search fallback for a controlled comparison")
     ap.add_argument("--skip-eval", action="store_true")
     ap.add_argument("--max-model-calls", type=int, default=DEFAULT_BUDGETS["model_calls_per_case"])
     ap.add_argument("--max-model-tokens", type=int, default=DEFAULT_BUDGETS["model_tokens_per_case"])

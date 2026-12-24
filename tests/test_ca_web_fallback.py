@@ -6,6 +6,7 @@ from types import SimpleNamespace
 from d2d.ca_web_fallback import (
     _is_listing_page,
     _mentions_date,
+    _page_mentions_issuer,
     _published_metadata_matches,
     _url_has_date,
 )
@@ -34,6 +35,11 @@ class WebFallbackGateTests(unittest.TestCase):
             doc = SimpleNamespace(snapshot_path=str(p))
             self.assertTrue(_published_metadata_matches(doc, "2026-11-05"))
             self.assertFalse(_published_metadata_matches(doc, "2026-11-06"))
+
+    def test_unrelated_issuer_pages_are_rejected(self):
+        self.assertTrue(_page_mentions_issuer("Dover declares a quarterly dividend", "DOV", "Dover Corporation"))
+        self.assertFalse(_page_mentions_issuer("Laboratoires Pierre Fabre third quarter results", "DOV", "Dover Corporation"))
+        self.assertFalse(_page_mentions_issuer("Bank of Botetourt moves its house dividend", "LQR", "LQR House Inc."))
 
 
 if __name__ == "__main__":

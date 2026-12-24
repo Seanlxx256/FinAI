@@ -35,7 +35,7 @@ class LiveBaselinePlanTests(unittest.TestCase):
 
     def test_default_budgets_match_full_229_retest(self):
         self.assertEqual(DEFAULT_BUDGETS["model_calls_per_case"], 8)
-        self.assertEqual(DEFAULT_BUDGETS["model_tokens_per_case"], 20000)
+        self.assertEqual(DEFAULT_BUDGETS["model_tokens_per_case"], 60000)
         self.assertEqual(DEFAULT_BUDGETS["research_actions"], 4)
         self.assertEqual(DEFAULT_BUDGETS["research_plans"], 2)
         self.assertEqual(DEFAULT_BUDGETS["research_seconds"], 30)
