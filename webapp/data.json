@@ -69019,7 +69019,15 @@
    "avg_confidence": 4.34,
    "evidence_coverage": 226,
    "source": "reports/ca-11-blind-snapshot",
-   "groundtruth": "groundtruth-229-candidate.json"
+   "groundtruth": "groundtruth-229-candidate.json",
+   "review_queue": {
+    "count": 12,
+    "completeness_c_count": 10,
+    "low_confidence_count": 2,
+    "gt_pending_count": 5,
+    "policy": "Human review queue = completeness C plus A/B predictions with confidence LOW. A/B semantic/signoff flags alone are not a human-queue item.",
+    "path": "reports/ca-11-blind-snapshot/review-queue.json"
+   }
   },
   "workflow_validation": {
    "schema_version": "ca-two-part-validation-v1",
@@ -69525,7 +69533,7 @@
    "future_evidence_violations": [],
    "duplicate_target_events": 0,
    "historical_snapshots_preserved": true,
-   "downstream_ready": 3,
+   "downstream_ready": 7,
    "freeze_id": "review_candidate_not_frozen",
    "rows": [
     {
@@ -69545,6 +69553,7 @@
      "coverage": {
       "PARTIAL": 11
      },
+     "review_status": "PENDING_REVIEW",
      "downstream_ready": false,
      "run_missing": false
     },
@@ -69565,7 +69574,8 @@
      "coverage": {
       "PARTIAL": 2
      },
-     "downstream_ready": false,
+     "review_status": null,
+     "downstream_ready": true,
      "run_missing": false
     },
     {
@@ -69585,7 +69595,8 @@
      "coverage": {
       "PARTIAL": 2
      },
-     "downstream_ready": false,
+     "review_status": null,
+     "downstream_ready": true,
      "run_missing": false
     },
     {
@@ -69605,7 +69616,8 @@
      "coverage": {
       "PARTIAL": 3
      },
-     "downstream_ready": false,
+     "review_status": null,
+     "downstream_ready": true,
      "run_missing": false
     },
     {
@@ -69625,7 +69637,8 @@
      "coverage": {
       "PARTIAL": 12
      },
-     "downstream_ready": false,
+     "review_status": null,
+     "downstream_ready": true,
      "run_missing": false
     },
     {
@@ -69645,6 +69658,7 @@
      "coverage": {
       "PARTIAL": 7
      },
+     "review_status": null,
      "downstream_ready": true,
      "run_missing": false
     },
@@ -69665,6 +69679,7 @@
      "coverage": {
       "PARTIAL": 2
      },
+     "review_status": "PENDING_REVIEW",
      "downstream_ready": false,
      "run_missing": false
     },
@@ -69685,6 +69700,7 @@
      "coverage": {
       "PARTIAL": 6
      },
+     "review_status": null,
      "downstream_ready": true,
      "run_missing": false
     },
@@ -69705,6 +69721,7 @@
      "coverage": {
       "PARTIAL": 2
      },
+     "review_status": null,
      "downstream_ready": true,
      "run_missing": false
     }
@@ -70985,7 +71002,7 @@
     "UNP",
     "UPS"
    ],
-   "auto_wall_minutes": 14.1,
+   "auto_wall_minutes": 16.2,
    "registry_off_wall_minutes": 2.0,
    "explicit_only_core6": 0,
    "source": "reports/us-dividend-holdout-20-auto-results.json + reports/us-dividend-holdout-20-results.json + data/us-dividend-holdout-20-gt.json + data/us-dividend-holdout-20-basis.json",

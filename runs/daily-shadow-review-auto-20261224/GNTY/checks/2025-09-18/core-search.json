@@ -1,0 +1,319 @@
+{
+  "proposals": [],
+  "policy": {
+    "version": "daily-shadow-v2",
+    "required_sources": [
+      "sec",
+      "issuer_official"
+    ],
+    "source_scope": "Shadow daily validation from official SEC, verified issuer and approved exchange/OCC sources. No answer URLs or future disclosure schedule.",
+    "daily": {
+      "overlap_days": 1,
+      "followup_interval_days": 1,
+      "source_transport": "windows_curl",
+      "exchange_notices": true
+    },
+    "allowed_sources": [
+      "exchange_official"
+    ],
+    "exchange_hosts": [
+      "www.miaxglobal.com"
+    ],
+    "issuers": {
+      "LQR": {
+        "name": "LQR House Inc.",
+        "cik": "0001843165",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "SIGA": {
+        "name": "SIGA Technologies, Inc.",
+        "cik": "0001010086",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "FF": {
+        "name": "FutureFuel Corp.",
+        "cik": "0001337298",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "ETD": {
+        "name": "Ethan Allen Interiors Inc.",
+        "cik": "0000896156",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "ABIO": {
+        "name": "ARCA biopharma, Inc.",
+        "cik": "0000907654",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "BGSF": {
+        "name": "BGSF, Inc.",
+        "cik": "0001474903",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "GNTY": {
+        "name": "GUARANTY BANCSHARES INC /TX/",
+        "cik": "0001058867",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "ORI": {
+        "name": "Old Republic International Corporation",
+        "cik": "0000074260",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "COST": {
+        "name": "Costco Wholesale Corporation",
+        "cik": "0000909832",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      }
+    },
+    "workflow_mode": "daily"
+  },
+  "source_checks": [
+    {
+      "source_id": "sec",
+      "success": true,
+      "window_complete": true,
+      "pagination_complete": true,
+      "parse_complete": true,
+      "budget_exhausted": false,
+      "scope_basis": "original_full_chain_bounded_capture",
+      "missing_origin": false,
+      "details": {
+        "scope": "EDGAR blind multi-CA filings and exhibits",
+        "complete": false,
+        "identity_source": "registered_cohort",
+        "cik": "1058867",
+        "identity_sha256": "03246a8cb0fc14341dbade7f37319e7c27ce78374d22b4a7405108a1df7900b7",
+        "status": "examined",
+        "matching_filings": 1,
+        "filings_attempted": 1,
+        "recent_list_oldest": "1998-03-31",
+        "older_index_not_examined": false,
+        "start_precedes_recent": false,
+        "budget_limited": false,
+        "max_documents_per_filing": 12,
+        "filings": [
+          {
+            "filed": "2025-09-17",
+            "form": "8-K",
+            "items": "5.07,8.01,9.01",
+            "accession": "0001193125-25-206250",
+            "primary_document": "gnty-20250917.htm",
+            "selected": true
+          }
+        ],
+        "window_start": "2025-09-17",
+        "window_end": "2025-09-18",
+        "window_complete": true,
+        "pagination_complete": true,
+        "coverage_note": "Certified from actual submission/archive/index reads and document caps",
+        "parse_complete": true,
+        "expected_documents": 2,
+        "coverage_scope": "Configured EDGAR CA form set; all qualified documents in selected filings"
+      }
+    },
+    {
+      "source_id": "issuer_official",
+      "success": false,
+      "window_complete": false,
+      "pagination_complete": false,
+      "parse_complete": false,
+      "budget_exhausted": false,
+      "scope_basis": "original_full_chain_bounded_capture",
+      "missing_origin": true,
+      "details": {
+        "status": "not_examined",
+        "dated_articles": [],
+        "archive_pages": []
+      }
+    }
+  ],
+  "stop_reason": "SOURCE_BLOCKED",
+  "missing_fields": [],
+  "requests_used": 4,
+  "request_budget": 80,
+  "field_rejections": [],
+  "rejected_documents": [],
+  "original_chain": {
+    "task_id": "GNTY-2025-09-17-2025-09-18",
+    "input": {
+      "ticker": "GNTY",
+      "window_start": "2025-09-17",
+      "cutoff": "2025-09-18"
+    },
+    "cohort": "shared-core-runtime",
+    "completed_at": "2026-12-24T07:23:11Z",
+    "duration_s": 0.21,
+    "discovery": "SEC_FILINGS",
+    "company_name": "GUARANTY BANCSHARES INC /TX/",
+    "window": [
+      "2025-09-17",
+      "2025-09-18"
+    ],
+    "core_source_row": {
+      "ticker": "GNTY",
+      "sec": {
+        "scope": "EDGAR blind multi-CA filings and exhibits",
+        "complete": false,
+        "identity_source": "registered_cohort",
+        "cik": "1058867",
+        "identity_sha256": "03246a8cb0fc14341dbade7f37319e7c27ce78374d22b4a7405108a1df7900b7",
+        "status": "examined",
+        "matching_filings": 1,
+        "filings_attempted": 1,
+        "recent_list_oldest": "1998-03-31",
+        "older_index_not_examined": false,
+        "start_precedes_recent": false,
+        "budget_limited": false,
+        "max_documents_per_filing": 12,
+        "filings": [
+          {
+            "filed": "2025-09-17",
+            "form": "8-K",
+            "items": "5.07,8.01,9.01",
+            "accession": "0001193125-25-206250",
+            "primary_document": "gnty-20250917.htm",
+            "selected": true
+          }
+        ],
+        "window_start": "2025-09-17",
+        "window_end": "2025-09-18",
+        "window_complete": true,
+        "pagination_complete": true,
+        "coverage_note": "Certified from actual submission/archive/index reads and document caps",
+        "parse_complete": true,
+        "expected_documents": 2,
+        "coverage_scope": "Configured EDGAR CA form set; all qualified documents in selected filings"
+      },
+      "ir": {
+        "status": "not_examined",
+        "dated_articles": [],
+        "archive_pages": []
+      },
+      "candidates": [],
+      "review_leads": [],
+      "candidate_checks": [],
+      "documents_available": 2,
+      "attempt_counts": {
+        "CACHED": 4
+      },
+      "attempts": [
+        {
+          "seq": 1,
+          "route_version": "shared-ca-sec",
+          "step": "sec_submissions",
+          "source_type": "REGULATOR",
+          "url": "https://data.sec.gov/submissions/CIK0001058867.json",
+          "outcome": "CACHED",
+          "elapsed_ms": 2,
+          "http_status": 200,
+          "detail": "snapshot age 0.0h",
+          "from_cache": true,
+          "document": {
+            "doc_id": "8a131a6e99620eca",
+            "sha256": "03246a8cb0fc14341dbade7f37319e7c27ce78374d22b4a7405108a1df7900b7",
+            "published": null,
+            "fetched_at": "2026-12-24T07:21:44+00:00",
+            "accession": "",
+            "content_quality": "ok"
+          }
+        },
+        {
+          "seq": 2,
+          "route_version": "shared-ca-sec",
+          "step": "sec_filing_index",
+          "source_type": "REGULATOR",
+          "url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/index.json",
+          "outcome": "CACHED",
+          "elapsed_ms": 1,
+          "http_status": 200,
+          "detail": "snapshot age 0.0h",
+          "from_cache": true,
+          "document": {
+            "doc_id": "674a8bf4e46c047d",
+            "sha256": "481527ec40722fae053fb3fb3eb1a3b80e6606b36695149b57e3f5a54f187445",
+            "published": null,
+            "fetched_at": "2026-12-24T07:21:46+00:00",
+            "accession": "",
+            "content_quality": "ok"
+          }
+        },
+        {
+          "seq": 3,
+          "route_version": "shared-ca-sec",
+          "step": "sec_exhibit_document",
+          "source_type": "REGULATOR",
+          "url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+          "outcome": "CACHED",
+          "elapsed_ms": 2,
+          "http_status": 200,
+          "detail": "snapshot age 0.0h",
+          "from_cache": true,
+          "document": {
+            "doc_id": "6289dd7c2155287b",
+            "sha256": "3cbff4b7c0bba5f005ac775efce7e71f01564bf805a706bd2a9e20e0f718926b",
+            "published": "2025-09-17",
+            "fetched_at": "2026-12-24T07:21:47+00:00",
+            "accession": "0001193125-25-206250",
+            "content_quality": "ok"
+          }
+        },
+        {
+          "seq": 4,
+          "route_version": "shared-ca-sec",
+          "step": "sec_exhibit_document",
+          "source_type": "REGULATOR",
+          "url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-ex99_1.htm",
+          "outcome": "CACHED",
+          "elapsed_ms": 2,
+          "http_status": 200,
+          "detail": "snapshot age 0.0h",
+          "from_cache": true,
+          "document": {
+            "doc_id": "7b682e361d53a8f0",
+            "sha256": "8f3c0e53d5cab2f4555fbe2fa8e79156cc48d61d0bcf878c6535ce73558c43b4",
+            "published": "2025-09-17",
+            "fetched_at": "2026-12-24T07:21:48+00:00",
+            "accession": "0001193125-25-206250",
+            "content_quality": "ok"
+          }
+        }
+      ]
+    },
+    "core_origin_proofs": {},
+    "core_source_confirmations": [],
+    "documents": [],
+    "routing": {
+      "families": [],
+      "scores": {},
+      "router_mode": "none",
+      "router_receipt": {},
+      "reasons": [
+        "no_corporate_action_detected"
+      ]
+    },
+    "family_runs": [],
+    "predictions": [],
+    "cases": []
+  },
+  "model_planning_contract": "original-profile-contract",
+  "run_mode": "live_original_full_chain"
+}

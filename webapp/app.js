@@ -180,7 +180,7 @@
             + `<td>${r.initial_complete ? "yes" : "no"}</td><td>${r.final_required_complete ? "yes" : "no"}</td>`
             + `<td>${r.association_confirmed ? "yes" : "no"}</td>`
             + `<td>${r.followup_detected}/${r.followup_expected}</td>`
-            + `<td>${r.fields_applied}/${r.fields_expected}</td><td>${esc(coverage)}</td></tr>`;
+            + `<td>${r.fields_applied}/${r.fields_expected}</td><td>${esc(r.review_status || "clean")}</td><td>${esc(coverage)}</td></tr>`;
         }).join("");
       }
     }
@@ -200,6 +200,7 @@
         ["Value acc (Contract)", pct(CA11.value_accuracy || 0), (CA11.value_hits || 0) + " / " + (CA11.value_total || 0) + " · allows US T+1 ex-date & amount-adjacent '$'"],
         ["Value acc (Explicit)", pct(CA11.strict_explicit_value_accuracy || 0), (CA11.strict_explicit_value_hits || 0) + " / " + (CA11.value_total || 0) + " · direct quotes/ISO/XBRL only · " + (CA11.derived_field_count || 0) + " derived fields"],
         ["Status accuracy", pct(CA11.status_accuracy || 0), (CA11.status_hits || 0) + " / " + (CA11.status_total || 0) + " · fabricated fields: " + (CA11.fabricated_fields || 0)],
+        ["Search review queue", num(CA11.review_queue?.count || 0), "C completeness plus A/B confidence LOW; A/B semantic/signoff flags are informational"],
         ["Model & tokens", num(CA11.total_calls || 0) + " calls", (CA11.model || "deepseek-v4.1-flash") + " · " + Math.round((CA11.input_tokens || 0) / 1000) + "K in / " + Math.round((CA11.output_tokens || 0) / 1000) + "K out · avg " + (CA11.avg_duration_s || 0) + "s/task"],
       ];
       if (DAILY && DAILY.events) {

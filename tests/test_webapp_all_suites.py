@@ -34,7 +34,7 @@ class AllSuitesWebappTests(unittest.TestCase):
         self.assertEqual(self.s["holdout"]["recovered"], ["CAT", "GIS", "LMT", "MDT", "MO", "PCAR", "QCOM", "UNP", "UPS"])
         self.assertEqual(self.s["holdout"]["field_accuracy_auto"]["record_date"], 14)
         self.assertEqual(self.s["holdout"]["field_accuracy_registry_off"]["record_date"], 5)
-        self.assertEqual(self.s["holdout"]["auto_wall_minutes"], 14.1)
+        self.assertEqual(self.s["holdout"]["auto_wall_minutes"], 16.2)
 
     def test_canada_expanded_and_english(self):
         cx = [r for r in self.rows if r.get("suite") == "canada_expanded"]

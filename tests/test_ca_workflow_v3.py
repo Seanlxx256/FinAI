@@ -26,6 +26,12 @@ def proposal(document,fields):
                 field_evidence={k:dict(document_id=document["document_id"],quote=text,span=[0,len(text)],status="PRESENT") for k in fields})
 
 
+def complete_proposal(document,fields):
+    p=proposal(document,fields)
+    p["field_evidence"]["currency"].update(status="DERIVED",derivation={"rule_id":"us_symbol_currency_v1"})
+    return p
+
+
 class PolicyTests(unittest.TestCase):
     def test_error_pages_and_pdf_are_not_parsed_as_disclosures(self):
         for raw in (b"%PDF"+b" abc"*40,b"SEC information "*15+b"Your Request Originates from an Undeclared Automated Tool"):
@@ -99,11 +105,76 @@ class DailyTests(unittest.TestCase):
         event=latest_events(self.db)[0]
         empty=self.run_one("2025-09-12")
         self.assertEqual(latest_events(self.db)[0]["version"],event["version"])
-        self.assertEqual(latest_events(self.db)[0]["followup_status"],"OPEN")
+        self.assertEqual(latest_events(self.db)[0]["followup_status"],"OPEN_REVIEW")
         same=doc(published="2025-09-13",suffix="b")
         r=self.run_one("2025-09-13",[same],extract)
         self.assertEqual(r["disclosure_result"],"NEW_DISCLOSURE_NO_FIELD_CHANGE")
         self.assertEqual(latest_events(self.db)[0]["version"],1)
+
+    def test_complete_semantic_conflict_is_warning_not_review(self):
+        text=("Test Company declares a special cash dividend of $2.00 per share. "
+              "Holders of record September 23, 2025 will be paid September 30, 2025. "
+              "The ex-dividend date is October 1, 2025.")
+        d=doc(text=text)
+        fields={"amount_per_share":"2.00","currency":"USD","ex_date":"2025-10-01",
+                "record_date":"2025-09-23","payment_date":"2025-09-30",
+                "issuer_identity":{"ticker":"TEST","cik":"0000000001","name":"Test Company"}}
+        def extract(**kw):
+            p=complete_proposal(kw["documents"][0],fields)
+            p["semantic_conflicts"]=["rule_model_conflict"]
+            p["raw_prediction"]={"confidence":{"level":"MEDIUM"}}
+            return [p]
+        self.run_one("2025-09-11",[d],extract)
+        event=latest_events(self.db)[0]
+        self.assertIsNone(event.get("review_status"))
+        self.assertNotIn("review_reasons",event)
+        self.assertIn("rule_model_conflict",event.get("review_warnings",[]))
+        self.assertTrue(event["downstream_ready"])
+
+    def test_low_confidence_complete_event_stays_in_review(self):
+        text=("Test Company declares a special cash dividend of $2.00 per share. "
+              "Holders of record September 23, 2025 will be paid September 30, 2025. "
+              "The ex-dividend date is October 1, 2025.")
+        d=doc(text=text)
+        fields={"amount_per_share":"2.00","currency":"USD","ex_date":"2025-10-01",
+                "record_date":"2025-09-23","payment_date":"2025-09-30",
+                "issuer_identity":{"ticker":"TEST","cik":"0000000001","name":"Test Company"}}
+        def extract(**kw):
+            p=complete_proposal(kw["documents"][0],fields)
+            p["semantic_conflicts"]=["rule_model_conflict"]
+            p["raw_prediction"]={"confidence":{"level":"LOW"}}
+            return [p]
+        self.run_one("2025-09-11",[d],extract)
+        event=latest_events(self.db)[0]
+        self.assertEqual(event["review_status"],"PENDING_REVIEW")
+        self.assertIn("low_confidence",event["review_reasons"])
+        self.assertFalse(event["downstream_ready"])
+
+    def test_resolved_semantic_review_clears_when_field_arrives(self):
+        base=("Test Company declares a special cash dividend of $2.00 per share. "
+              "Holders of record September 23, 2025 will be paid September 30, 2025.")
+        first=doc(text=base,published="2025-09-11",suffix="first")
+        second=doc(text=base+" The ex-dividend date is October 1, 2025.",
+                   published="2025-09-16",suffix="second")
+        fields={"amount_per_share":"2.00","currency":"USD",
+                "record_date":"2025-09-23","payment_date":"2025-09-30",
+                "issuer_identity":{"ticker":"TEST","cik":"0000000001","name":"Test Company"}}
+        def extract_first(**kw):
+            p=complete_proposal(kw["documents"][0],fields)
+            p["semantic_conflicts"]=["rule_model_conflict"]
+            return [p]
+        def extract_second(**kw):
+            return [complete_proposal(kw["documents"][0],{**fields,"ex_date":"2025-10-01"})]
+        self.run_one("2025-09-11",[first],extract_first)
+        before=latest_events(self.db)[0]
+        self.assertEqual(before["review_status"],"PENDING_REVIEW")
+        self.assertIn("missing_required_fields",before["review_reasons"])
+        self.run_one("2025-09-16",[second],extract_second)
+        after=latest_events(self.db)[0]
+        self.assertIsNone(after.get("review_status"))
+        self.assertNotIn("missing_required_fields",after.get("review_reasons",[]))
+        self.assertIn("rule_model_conflict",after.get("review_warnings",[]))
+        self.assertTrue(after["downstream_ready"])
 
     def test_overlap_idempotence_and_late_observation_separate(self):
         d=doc();fields={"record_date":"2025-09-23","payment_date":"2025-09-30"}
@@ -157,7 +228,7 @@ class BGSFIntegrationTests(unittest.TestCase):
             if number<16:
                 event=latest_events(db)[0]
                 self.assertNotIn("ex_date",event["fields"])
-                self.assertEqual(event["followup_status"],"OPEN")
+                self.assertEqual(event["followup_status"],"OPEN_REVIEW")
         events=latest_events(db);self.assertEqual(len(events),1)
         self.assertEqual(events[0]["version"],2)
         self.assertEqual(events[0]["fields"]["ex_date"],"2025-10-01")

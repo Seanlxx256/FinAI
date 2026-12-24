@@ -93,6 +93,13 @@ def _is_later_official_revision(old_event: dict | None, field: str, new_evidence
     return True
 
 
+def _proposal_confidence_level(proposal: dict) -> str:
+    confidence = proposal.get("confidence")
+    if not isinstance(confidence, dict):
+        confidence = (proposal.get("raw_prediction") or {}).get("confidence")
+    return str((confidence or {}).get("level") or "").upper()
+
+
 def link_event(events: list[dict], prediction: dict) -> tuple[str | None, bool]:
     """Link on business keys, never amount alone or GT reference IDs."""
     fields = prediction.get("fields", {})
@@ -222,10 +229,6 @@ def run_sweep(db, *, ticker: str, cutoff: str, documents: list[dict], checks: li
                 event_id = event_id or str(uuid.uuid4())
                 old_event = next((e for e in latest_events(db, ticker) if e["event_id"] == event_id), None)
                 merged = copy.deepcopy(old_event or dict(action_type=action, fields={}, field_status={}, field_evidence={}))
-                if proposal.get('semantic_conflicts'):
-                    pending += 1
-                    merged['review_status']='PENDING_REVIEW'
-                    merged['semantic_conflicts']=proposal['semantic_conflicts']
                 conflicts = []
                 auto_revisions = []
                 for field, value in fields.items():
@@ -265,10 +268,51 @@ def run_sweep(db, *, ticker: str, cutoff: str, documents: list[dict], checks: li
                     pending += 1
                     db.execute("INSERT OR REPLACE INTO announcement VALUES (?,?,?,?,?,?,?)",
                                (ann_id, event_id, ticker, doc_id, cutoff, "PENDING_REVIEW", json.dumps(dict(observation, conflicts=conflicts))))
-                    merged['review_status']='PENDING_REVIEW'
                     merged['pending_revisions']={field:{'current':(old_event or {}).get('fields',{}).get(field),
                         'candidate':fields[field],'evidence':evidence[field]} for field in conflicts}
+                else:
+                    # Pending revisions are current-state bookkeeping, not a
+                    # permanent review latch. A clean later sweep clears them.
+                    merged.pop('pending_revisions', None)
                 missing = missing_terms(merged)
+                semantic = list(proposal.get('semantic_conflicts') or [])
+                previous_semantic = list(merged.get('semantic_conflicts') or [])
+                warnings = list(merged.get('review_warnings') or [])
+                low_confidence = _proposal_confidence_level(proposal) == 'LOW'
+                unresolved_semantic = list(semantic) if (semantic and (missing or conflicts or low_confidence)) else []
+                if semantic and not unresolved_semantic:
+                    warnings.extend(semantic)
+                if not semantic and previous_semantic:
+                    # The earlier semantic objection is no longer present in
+                    # the current evidence; keep it as an audit warning, not a
+                    # blocking review.
+                    warnings.extend(previous_semantic)
+                review_reasons = []
+                if missing:
+                    review_reasons.append('missing_required_fields')
+                if conflicts:
+                    review_reasons.append('field_conflict')
+                if unresolved_semantic:
+                    review_reasons.append('semantic_conflict')
+                if low_confidence:
+                    review_reasons.append('low_confidence')
+                if unresolved_semantic:
+                    pending += 1
+                    merged['semantic_conflicts'] = unresolved_semantic
+                else:
+                    merged.pop('semantic_conflicts', None)
+                if warnings:
+                    merged['review_warnings'] = sorted(set(warnings))
+                else:
+                    merged.pop('review_warnings', None)
+                if review_reasons:
+                    merged['review_status'] = 'PENDING_REVIEW'
+                    merged['review_reasons'] = review_reasons
+                    merged['review_confidence'] = _proposal_confidence_level(proposal) or None
+                else:
+                    merged.pop('review_status', None)
+                    merged.pop('review_reasons', None)
+                    merged.pop('review_confidence', None)
                 terminal = merged["fields"].get("status") in {"cancelled", "withdrawn"}
                 needs_review = merged.get('review_status') == 'PENDING_REVIEW'
                 merged.update(ticker=ticker, followup_status="CLOSED_TERMINAL" if terminal else "OPEN_REVIEW" if needs_review else "OPEN" if missing else "COMPLETE",
@@ -276,7 +320,8 @@ def run_sweep(db, *, ticker: str, cutoff: str, documents: list[dict], checks: li
                               downstream_ready=not missing and merged.get("review_status") != "PENDING_REVIEW")
                 review_changed = old_event is not None and any(
                     merged.get(key) != old_event.get(key)
-                    for key in ("review_status", "semantic_conflicts", "pending_revisions", "field_revisions")
+                    for key in ("review_status", "semantic_conflicts", "pending_revisions", "field_revisions",
+                                "review_reasons", "review_warnings", "review_confidence")
                 )
                 changed = (old_event is None or merged["fields"] != old_event["fields"]
                            or merged["field_status"] != old_event["field_status"] or review_changed)

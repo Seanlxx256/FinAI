@@ -64,6 +64,17 @@ The issuer release date is retained separately as `issuer_release_date`; the SEC
 - Fabricated fields: 11.
 - The legacy diagnostics (`verified` 209, `indicative` 17, `blocked` 3) remain separate from the required-completeness primary metric.
 
+## Search review queue
+
+The offline human-review queue is `reports/ca-11-blind-snapshot/review-queue.json`:
+
+- **12 items**:
+  - **10 C completeness failures**;
+  - **2 A/B low-confidence rows**: VATE 2024-02-26, TCON 2024-06-12.
+- **5 GT-pending C cases**: PRG, CART, RMBS, MPTI, LEE.
+- Policy: human queue = C completeness failures plus A/B predictions with `confidence.level=LOW`.
+- The search extraction and runtime `case_state` logic were not changed. The A/B `human_review_required` / `awaiting_event_signoff` flags remain informational and do not by themselves enter this filtered human queue.
+
 ## Remaining C cases
 
 The 10 remaining C cases are the known residual set, not regressions introduced by this update:

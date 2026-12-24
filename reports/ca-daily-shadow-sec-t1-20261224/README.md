@@ -15,7 +15,7 @@ The prior strict-T daily result (5/9) is preserved at `reports/ca-daily-shadow-2
 
 ## What changed
 
-Only the two modified events were retested; the other seven daily events were carried from the prior completed run.
+For SEC T+1, only BGSF and ABIO were retested. For the review-automation change, FF, SIGA, ETD, ABIO, GNTY and LQR were reevaluated; BGSF, ORI and COST were carried forward from the prior completed run.
 
 | Event | Strict-T end | New SEC T+1 end | Checks | Result |
 |---|---:|---:|---:|---|
@@ -24,7 +24,7 @@ Only the two modified events were retested; the other seven daily events were ca
 
 The queue window is derived from the lifecycle GT `start`/`end`. After updating the index dates, re-running `tools/build_ca_daily_queue.py` produced `runtime-jobs` with the extended ends automatically; the daily runner then searched the added day.
 
-Only BGSF and ABIO were rerun. The combined 9-event run is at `runs/daily-shadow-sec-t1-20261224/`, and the two fresh event runs are at `runs/daily-sec-t1-20261224/`.
+The final combined 9-event run is at `runs/daily-shadow-review-auto-20261224/`; the six review-policy reruns are at `runs/daily-review-auto-20261224/`, and the two fresh T+1 event runs are at `runs/daily-sec-t1-20261224/`.
 
 ## Evidence and field revisions
 
@@ -34,7 +34,7 @@ Only BGSF and ABIO were rerun. The combined 9-event run is at `runs/daily-shadow
   - `new = 1.613`
   - `reason = later_official_evidence`
   - no `pending_revisions` remains for that amount.
-- The ABIO event still retains the pre-existing `review_status=PENDING_REVIEW` from its 2024-08-16 semantic `rule_model_conflict`; the field revision itself is not pending. The success metric requires final required fields + association, and does not gate on `review_status`.
+- Under the review-automation policy, ABIO's pre-existing semantic `rule_model_conflict` was downgraded to a warning because its required fields are complete and the field evidence is attached. ABIO is no longer `PENDING_REVIEW`; its amount revision audit is unchanged. The success metric requires final required fields + association, and does not gate on `review_status`.
 - The ABIO source match is the same SEC exhibit `ea021246201ex99-1_arcabio.htm`, filed under a Rule 425 accession rather than the GT 8-K accession. The evaluator now accepts the same SEC document basename as source-equivalent; the original GT source URL is unchanged.
 
 The auto revision is controlled, not a generic overwrite:
@@ -43,7 +43,22 @@ The auto revision is controlled, not a generic overwrite:
 2. the previous event already has its own evidence with a strictly earlier available date;
 3. the event is uniquely linked;
 4. the new binding is official and later;
-5. association anchors and semantic/ambiguous/missing-evidence cases remain pending review.
+5. association anchors, field conflicts, missing required fields, ambiguous links, low confidence and missing evidence remain pending review; a semantic flag on an otherwise complete, directly evidenced event is retained as a warning only.
+
+## Review automation policy
+
+The daily review gate now treats missing fields, real field conflicts/ambiguity, low confidence and unresolved semantic conflicts as human-review conditions. A semantic `rule_model_conflict` / `model_grounding_incomplete` is downgraded to `review_warnings` when required fields are complete and the event is uniquely linked; it no longer keeps the case in `PENDING_REVIEW`. Resolved review state and pending revisions are recomputed on each sweep instead of remaining permanently sticky.
+
+Final 9-event state:
+
+- **Human review (2)**: GNTY (missing ex-date; OCC/MIAX memo not found), LQR (missing ex-date; issuer origin HTTP 302).
+- **Complete, review cleared (4)**: FF, ABIO, SIGA, ETD. Their semantic flags remain as `review_warnings`.
+- **Clean (3)**: BGSF, ORI, COST.
+- `downstream_ready` is now **7/9** (previously 3/9); event success remains **7/9**.
+- The review queue is reduced from 5/9 cases to 2/9 cases (60% fewer), without changing the event-success metric.
+- All 47 source checks remain `PARTIAL` because configured `issuer_official` coverage is incomplete; this is a source-coverage issue separate from per-event review.
+
+The filtered search review queue is now `reports/ca-11-blind-snapshot/review-queue.json`: 10 C + 2 low-confidence A/B; 5 GT-pending. The runtime search extraction and `case_state` logic were not changed.
 
 ## Passing events
 
@@ -58,8 +73,11 @@ FF, SIGA, ORI, COST, ETD, **BGSF**, **ABIO**.
 
 ## Source/audit files
 
-- Final 9-event daily run: `runs/daily-shadow-sec-t1-20261224/`
-- Fresh BGSF/ABIO event runs: `runs/daily-sec-t1-20261224/`
+- Final 9-event daily run: `runs/daily-shadow-review-auto-20261224/`
+- Six review-policy reruns: `runs/daily-review-auto-20261224/`
+- Fresh BGSF/ABIO T+1 event runs: `runs/daily-sec-t1-20261224/`
 - Final result: `reports/ca-daily-shadow-sec-t1-20261224/result.json`
+- Previous review-state snapshot: `reports/ca-daily-shadow-sec-t1-20261224-pre-review-auto/`
 - Strict-T daily baseline: `reports/ca-daily-shadow-20261224/`
 - 229 T+1 snapshot: `reports/ca-11-blind-snapshot/` (209/229; strict-T 207 snapshot preserved)
+- Search review queue: `reports/ca-11-blind-snapshot/review-queue.json` (20 C + 2 low-confidence; 6 GT-pending)

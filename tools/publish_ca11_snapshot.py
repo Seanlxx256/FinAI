@@ -30,6 +30,54 @@ DEFAULT_GT = ROOT / "data/ca-engine-groundtruth-v2.2-sameday.json"
 DEFAULT_SNAPSHOT_DIR = ROOT / "reports/ca-11-blind-snapshot"
 
 
+def build_review_queue(evaluation: dict, references_by_id: dict, reference_task_ids: dict,
+                       predictions_by_task: dict) -> list[dict]:
+    """Filter the offline search review queue.
+
+    The search extraction/case-state machinery is intentionally unchanged.
+    The human queue is the C completeness failures plus A/B rows whose
+    prediction confidence is LOW. A/B rows with only semantic or signoff flags
+    stay out of the human queue.
+    """
+    queue = []
+    for row in evaluation.get("rows", []):
+        rid = str(row.get("reference_id") or "")
+        ref = references_by_id.get(rid) or {}
+        tid = str(reference_task_ids.get(rid) or "")
+        preds = predictions_by_task.get(tid) or []
+        group = str(row.get("completeness_group") or "")
+        levels = [str((p.get("confidence") or {}).get("level") or "").upper() for p in preds]
+        low = "LOW" in levels
+        if group != "C" and not low:
+            continue
+        reasons = []
+        if group == "C":
+            reasons.append("completeness_C")
+        if low:
+            reasons.append("low_confidence")
+        pending = ref.get("pending_field_review") if isinstance(ref.get("pending_field_review"), dict) else None
+        if pending:
+            reasons.append("gt_pending_review")
+        source = ref.get("source") if isinstance(ref.get("source"), dict) else {}
+        queue.append({
+            "reference_id": rid,
+            "task_id": tid,
+            "ticker": ref.get("ticker") or (preds[0].get("input", {}).get("ticker") if preds else None),
+            "announcement_date": ref.get("announcement_date"),
+            "completeness_group": group,
+            "event_found": row.get("event_found"),
+            "review_reasons": reasons,
+            "gt_pending": bool(pending),
+            "gt_pending_outcome": (pending or {}).get("outcome"),
+            "case_states": sorted({str(p.get("case_state") or "") for p in preds if p.get("case_state")}),
+            "confidence_levels": sorted({level for level in levels if level}),
+            "source_url": source.get("url"),
+            "priority": 1 if pending else 2 if low else 3,
+        })
+    queue.sort(key=lambda item: (item["priority"], item.get("ticker") or "", item.get("task_id") or ""))
+    return queue
+
+
 def _enrich_prediction_provenance(pred: dict) -> dict:
     """Backfill currency_basis / ex_date_basis / direct_evidence / confidence on older runs."""
     out = dict(pred)
@@ -201,6 +249,8 @@ def publish_snapshot(run_dir: Path, snapshot_dir: Path = DEFAULT_SNAPSHOT_DIR,
     evaluation["usage"] = usage
     evaluation["model_config"] = model_config
 
+    review_queue = build_review_queue(evaluation, refs_by_id, reference_task_ids, predictions_by_task)
+
     snapshot_dir.mkdir(parents=True, exist_ok=True)
     (snapshot_dir / "predictions.jsonl").write_text(
         "\n".join(json.dumps(r, ensure_ascii=False, default=str) for r in pred_rows) + "\n",
@@ -212,6 +262,18 @@ def publish_snapshot(run_dir: Path, snapshot_dir: Path = DEFAULT_SNAPSHOT_DIR,
     )
     (snapshot_dir / "task-meta.json").write_text(
         json.dumps(task_meta, ensure_ascii=False, indent=1, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    (snapshot_dir / "review-queue.json").write_text(
+        json.dumps({
+            "schema_version": "ca11-search-review-queue-v1",
+            "policy": "Human review queue = completeness C plus A/B predictions with confidence LOW. A/B semantic/signoff flags alone are not a human-queue item.",
+            "count": len(review_queue),
+            "completeness_c_count": sum(1 for item in review_queue if "completeness_C" in item["review_reasons"]),
+            "low_confidence_count": sum(1 for item in review_queue if "low_confidence" in item["review_reasons"]),
+            "gt_pending_count": sum(1 for item in review_queue if item["gt_pending"]),
+            "items": review_queue,
+        }, ensure_ascii=False, indent=1) + "\n",
         encoding="utf-8",
     )
     summary_src = run_dir / "summary.md"
@@ -232,6 +294,10 @@ def publish_snapshot(run_dir: Path, snapshot_dir: Path = DEFAULT_SNAPSHOT_DIR,
         rel_run = str(run_dir.resolve().relative_to(ROOT.resolve())).replace("\\", "/")
     except ValueError:
         rel_run = str(run_dir)
+    try:
+        rel_snapshot = str(snapshot_dir.resolve().relative_to(ROOT.resolve())).replace("\\", "/")
+    except ValueError:
+        rel_snapshot = str(snapshot_dir)
 
     manifest = {
         "schema_version": "ca11-blind-snapshot-v1",
@@ -250,6 +316,14 @@ def publish_snapshot(run_dir: Path, snapshot_dir: Path = DEFAULT_SNAPSHOT_DIR,
         },
         "overall": evaluation.get("overall"),
         "dual_metrics": evaluation.get("dual_metrics"),
+        "review_queue": {
+            "path": rel_snapshot + "/review-queue.json",
+            "policy": "C completeness failures plus A/B confidence LOW; semantic/signoff flags alone are not a human queue.",
+            "count": len(review_queue),
+            "completeness_c_count": sum(1 for item in review_queue if "completeness_C" in item["review_reasons"]),
+            "low_confidence_count": sum(1 for item in review_queue if "low_confidence" in item["review_reasons"]),
+            "gt_pending_count": sum(1 for item in review_queue if item["gt_pending"]),
+        },
     }
     (snapshot_dir / "manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=1) + "\n",

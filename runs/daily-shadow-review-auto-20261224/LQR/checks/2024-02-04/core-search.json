@@ -1,0 +1,765 @@
+{
+  "proposals": [],
+  "policy": {
+    "version": "daily-shadow-v2",
+    "required_sources": [
+      "sec",
+      "issuer_official"
+    ],
+    "source_scope": "Shadow daily validation from official SEC, verified issuer and approved exchange/OCC sources. No answer URLs or future disclosure schedule.",
+    "daily": {
+      "overlap_days": 1,
+      "followup_interval_days": 1,
+      "source_transport": "windows_curl",
+      "exchange_notices": true
+    },
+    "allowed_sources": [
+      "exchange_official"
+    ],
+    "exchange_hosts": [
+      "www.miaxglobal.com"
+    ],
+    "issuers": {
+      "LQR": {
+        "name": "LQR House Inc.",
+        "cik": "0001843165",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": [
+          "invest.lqrhouse.com"
+        ]
+      },
+      "SIGA": {
+        "name": "SIGA Technologies, Inc.",
+        "cik": "0001010086",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "FF": {
+        "name": "FutureFuel Corp.",
+        "cik": "0001337298",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "ETD": {
+        "name": "Ethan Allen Interiors Inc.",
+        "cik": "0000896156",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "ABIO": {
+        "name": "ARCA biopharma, Inc.",
+        "cik": "0000907654",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "BGSF": {
+        "name": "BGSF, Inc.",
+        "cik": "0001474903",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "GNTY": {
+        "name": "Guaranty Bancshares, Inc.",
+        "cik": "0001058867",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "ORI": {
+        "name": "Old Republic International Corporation",
+        "cik": "0000074260",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "COST": {
+        "name": "Costco Wholesale Corporation",
+        "cik": "0000909832",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      }
+    },
+    "workflow_mode": "daily"
+  },
+  "source_checks": [
+    {
+      "source_id": "sec",
+      "success": true,
+      "window_complete": true,
+      "pagination_complete": true,
+      "parse_complete": true,
+      "budget_exhausted": false,
+      "scope_basis": "original_full_chain_bounded_capture",
+      "missing_origin": false,
+      "details": {
+        "scope": "EDGAR blind multi-CA filings and exhibits",
+        "complete": false,
+        "identity_source": "registered_cohort",
+        "cik": "1843165",
+        "identity_sha256": "715b627af5fba6dccab56fce1febe9436ed35913d3d6633cecf139a035eab73c",
+        "status": "examined",
+        "matching_filings": 1,
+        "filings_attempted": 1,
+        "recent_list_oldest": "2021-01-29",
+        "older_index_not_examined": false,
+        "start_precedes_recent": false,
+        "budget_limited": false,
+        "max_documents_per_filing": 12,
+        "filings": [
+          {
+            "filed": "2024-02-02",
+            "form": "8-K",
+            "items": "7.01,9.01",
+            "accession": "0001213900-24-009212",
+            "primary_document": "ea192685-8k_lqrhouse.htm",
+            "selected": true
+          }
+        ],
+        "window_start": "2024-02-02",
+        "window_end": "2024-02-04",
+        "window_complete": true,
+        "pagination_complete": true,
+        "coverage_note": "Certified from actual submission/archive/index reads and document caps",
+        "parse_complete": true,
+        "expected_documents": 2,
+        "coverage_scope": "Configured EDGAR CA form set; all qualified documents in selected filings"
+      }
+    },
+    {
+      "source_id": "issuer_official",
+      "success": true,
+      "window_complete": false,
+      "pagination_complete": false,
+      "parse_complete": true,
+      "budget_exhausted": false,
+      "scope_basis": "original_full_chain_bounded_capture",
+      "missing_origin": false,
+      "details": {
+        "scope": "configured issuer archive and same-host articles",
+        "complete": false,
+        "archive_pages": [
+          {
+            "url": "https://invest.lqrhouse.com/",
+            "sha256": "f03394c061471692a8248a22967a701662d51ec77fcecd2e40942f0361692aa8"
+          }
+        ],
+        "archive_stop": "page_unavailable",
+        "cdx_urls": [],
+        "unavailable_reason": "http 302",
+        "unavailable_page": "https://invest.lqrhouse.com/news",
+        "home_archived": true,
+        "unresolved_articles": [
+          {
+            "url": "https://invest.lqrhouse.com/news/",
+            "sha256": "",
+            "reason": "http 302"
+          },
+          {
+            "url": "https://invest.lqrhouse.com/LQR House Deck.pdf",
+            "sha256": "867de4eb60ccf608da3d8bc8c7342b3803d13614f5d9e803cc8b954741cdf5e0",
+            "reason": "archived_page_date"
+          },
+          {
+            "url": "https://invest.lqrhouse.com/analyst-reports/",
+            "sha256": "0b20c92e7a4078a650503da6a97cc0415a104363f12a59532f208ac03c94b985",
+            "reason": "archived_page_date"
+          },
+          {
+            "url": "https://invest.lqrhouse.com/annual-reports/",
+            "sha256": "a54d15d5c2c7820c1ce6620c91a54111a7257edda5565134bce5bfc86c0a2bc0",
+            "reason": "archived_page_date"
+          },
+          {
+            "url": "https://invest.lqrhouse.com/board-committees/",
+            "sha256": "aebf9669765b191b8d50eb8fe799ca50cb53a592424fa128a6fdbb88fdd8a502",
+            "reason": "archived_page_date"
+          },
+          {
+            "url": "https://invest.lqrhouse.com/board-of-directors/",
+            "sha256": "c98fb87ee1fff5b08240793d67cd9275a4512a350d0de1a4a708b996e222954e",
+            "reason": "archived_page_date"
+          },
+          {
+            "url": "https://invest.lqrhouse.com/email-alerts/",
+            "sha256": "",
+            "reason": "http 302"
+          },
+          {
+            "url": "https://invest.lqrhouse.com/governance-documents/",
+            "sha256": "ab154d19e7202201de576eb7d15ed4cbf3c101b040c15f2a5c38ad70d6924df4",
+            "reason": "archived_page_date"
+          },
+          {
+            "url": "https://invest.lqrhouse.com/ir-contacts/",
+            "sha256": "fe9b24f19a34ba143498990d0eb5f30b1368bac36b1bb3c3adfccd7f48a2a8b4",
+            "reason": "archived_page_date"
+          },
+          {
+            "url": "https://invest.lqrhouse.com/news/beverage-marketing-leader-shares-what-it-takes-to-make-a-product-and-brand-stand-out-in-a-crowded-market/",
+            "sha256": "d1c446bc9540fa17566c0d2c6401d84e41c83cc2bb6d5fe8dba8bedeb5c72506",
+            "reason": "archived_page_date"
+          },
+          {
+            "url": "https://invest.lqrhouse.com/news/lqr-house-lqr-price-target-increased-by-5900-00-to-306-00/",
+            "sha256": "777a87806b5ad2dcd18bb352ff4d387a9b637d25e8589121fdd7fb37f0fcd394",
+            "reason": "archived_page_date"
+          },
+          {
+            "url": "https://invest.lqrhouse.com/news/revolutionary-strategies-in-the-competitive-beverage-market/",
+            "sha256": "",
+            "reason": "http 302"
+          }
+        ],
+        "archived_articles": [
+          {
+            "url": "https://invest.lqrhouse.com/LQR House Deck.pdf",
+            "sha256": "867de4eb60ccf608da3d8bc8c7342b3803d13614f5d9e803cc8b954741cdf5e0"
+          },
+          {
+            "url": "https://invest.lqrhouse.com/analyst-reports/",
+            "sha256": "0b20c92e7a4078a650503da6a97cc0415a104363f12a59532f208ac03c94b985"
+          },
+          {
+            "url": "https://invest.lqrhouse.com/annual-reports/",
+            "sha256": "a54d15d5c2c7820c1ce6620c91a54111a7257edda5565134bce5bfc86c0a2bc0"
+          },
+          {
+            "url": "https://invest.lqrhouse.com/board-committees/",
+            "sha256": "aebf9669765b191b8d50eb8fe799ca50cb53a592424fa128a6fdbb88fdd8a502"
+          },
+          {
+            "url": "https://invest.lqrhouse.com/board-of-directors/",
+            "sha256": "c98fb87ee1fff5b08240793d67cd9275a4512a350d0de1a4a708b996e222954e"
+          },
+          {
+            "url": "https://invest.lqrhouse.com/governance-documents/",
+            "sha256": "ab154d19e7202201de576eb7d15ed4cbf3c101b040c15f2a5c38ad70d6924df4"
+          },
+          {
+            "url": "https://invest.lqrhouse.com/ir-contacts/",
+            "sha256": "fe9b24f19a34ba143498990d0eb5f30b1368bac36b1bb3c3adfccd7f48a2a8b4"
+          },
+          {
+            "url": "https://invest.lqrhouse.com/news/beverage-marketing-leader-shares-what-it-takes-to-make-a-product-and-brand-stand-out-in-a-crowded-market/",
+            "sha256": "d1c446bc9540fa17566c0d2c6401d84e41c83cc2bb6d5fe8dba8bedeb5c72506"
+          },
+          {
+            "url": "https://invest.lqrhouse.com/news/lqr-house-lqr-price-target-increased-by-5900-00-to-306-00/",
+            "sha256": "777a87806b5ad2dcd18bb352ff4d387a9b637d25e8589121fdd7fb37f0fcd394"
+          }
+        ],
+        "status": "examined",
+        "ranked_links": 30,
+        "same_host_links": 19,
+        "candidate_links": 19,
+        "links_attempted": 12,
+        "dated_articles": [],
+        "budget_limited": true,
+        "q4_checked": true,
+        "q4_documents": 0,
+        "window_start": "2024-02-02",
+        "window_end": "2024-02-04",
+        "window_complete": false,
+        "pagination_complete": false,
+        "coverage_note": "Bounded official page/Q4 scan; exhaustive archive completion not certified"
+      }
+    }
+  ],
+  "stop_reason": "PENDING_REVIEW",
+  "missing_fields": [],
+  "requests_used": 19,
+  "request_budget": 80,
+  "field_rejections": [],
+  "rejected_documents": [],
+  "original_chain": {
+    "task_id": "LQR-2024-02-02-2024-02-04",
+    "input": {
+      "ticker": "LQR",
+      "window_start": "2024-02-02",
+      "cutoff": "2024-02-04"
+    },
+    "cohort": "shared-core-runtime",
+    "completed_at": "2026-12-24T07:27:46Z",
+    "duration_s": 49.42,
+    "discovery": "SEC_FILINGS",
+    "company_name": "LQR House Inc.",
+    "window": [
+      "2024-02-02",
+      "2024-02-04"
+    ],
+    "core_source_row": {
+      "ticker": "LQR",
+      "sec": {
+        "scope": "EDGAR blind multi-CA filings and exhibits",
+        "complete": false,
+        "identity_source": "registered_cohort",
+        "cik": "1843165",
+        "identity_sha256": "715b627af5fba6dccab56fce1febe9436ed35913d3d6633cecf139a035eab73c",
+        "status": "examined",
+        "matching_filings": 1,
+        "filings_attempted": 1,
+        "recent_list_oldest": "2021-01-29",
+        "older_index_not_examined": false,
+        "start_precedes_recent": false,
+        "budget_limited": false,
+        "max_documents_per_filing": 12,
+        "filings": [
+          {
+            "filed": "2024-02-02",
+            "form": "8-K",
+            "items": "7.01,9.01",
+            "accession": "0001213900-24-009212",
+            "primary_document": "ea192685-8k_lqrhouse.htm",
+            "selected": true
+          }
+        ],
+        "window_start": "2024-02-02",
+        "window_end": "2024-02-04",
+        "window_complete": true,
+        "pagination_complete": true,
+        "coverage_note": "Certified from actual submission/archive/index reads and document caps",
+        "parse_complete": true,
+        "expected_documents": 2,
+        "coverage_scope": "Configured EDGAR CA form set; all qualified documents in selected filings"
+      },
+      "ir": {
+        "scope": "configured issuer archive and same-host articles",
+        "complete": false,
+        "archive_pages": [
+          {
+            "url": "https://invest.lqrhouse.com/",
+            "sha256": "f03394c061471692a8248a22967a701662d51ec77fcecd2e40942f0361692aa8"
+          }
+        ],
+        "archive_stop": "page_unavailable",
+        "cdx_urls": [],
+        "unavailable_reason": "http 302",
+        "unavailable_page": "https://invest.lqrhouse.com/news",
+        "home_archived": true,
+        "unresolved_articles": [
+          {
+            "url": "https://invest.lqrhouse.com/news/",
+            "sha256": "",
+            "reason": "http 302"
+          },
+          {
+            "url": "https://invest.lqrhouse.com/LQR House Deck.pdf",
+            "sha256": "867de4eb60ccf608da3d8bc8c7342b3803d13614f5d9e803cc8b954741cdf5e0",
+            "reason": "archived_page_date"
+          },
+          {
+            "url": "https://invest.lqrhouse.com/analyst-reports/",
+            "sha256": "0b20c92e7a4078a650503da6a97cc0415a104363f12a59532f208ac03c94b985",
+            "reason": "archived_page_date"
+          },
+          {
+            "url": "https://invest.lqrhouse.com/annual-reports/",
+            "sha256": "a54d15d5c2c7820c1ce6620c91a54111a7257edda5565134bce5bfc86c0a2bc0",
+            "reason": "archived_page_date"
+          },
+          {
+            "url": "https://invest.lqrhouse.com/board-committees/",
+            "sha256": "aebf9669765b191b8d50eb8fe799ca50cb53a592424fa128a6fdbb88fdd8a502",
+            "reason": "archived_page_date"
+          },
+          {
+            "url": "https://invest.lqrhouse.com/board-of-directors/",
+            "sha256": "c98fb87ee1fff5b08240793d67cd9275a4512a350d0de1a4a708b996e222954e",
+            "reason": "archived_page_date"
+          },
+          {
+            "url": "https://invest.lqrhouse.com/email-alerts/",
+            "sha256": "",
+            "reason": "http 302"
+          },
+          {
+            "url": "https://invest.lqrhouse.com/governance-documents/",
+            "sha256": "ab154d19e7202201de576eb7d15ed4cbf3c101b040c15f2a5c38ad70d6924df4",
+            "reason": "archived_page_date"
+          },
+          {
+            "url": "https://invest.lqrhouse.com/ir-contacts/",
+            "sha256": "fe9b24f19a34ba143498990d0eb5f30b1368bac36b1bb3c3adfccd7f48a2a8b4",
+            "reason": "archived_page_date"
+          },
+          {
+            "url": "https://invest.lqrhouse.com/news/beverage-marketing-leader-shares-what-it-takes-to-make-a-product-and-brand-stand-out-in-a-crowded-market/",
+            "sha256": "d1c446bc9540fa17566c0d2c6401d84e41c83cc2bb6d5fe8dba8bedeb5c72506",
+            "reason": "archived_page_date"
+          },
+          {
+            "url": "https://invest.lqrhouse.com/news/lqr-house-lqr-price-target-increased-by-5900-00-to-306-00/",
+            "sha256": "777a87806b5ad2dcd18bb352ff4d387a9b637d25e8589121fdd7fb37f0fcd394",
+            "reason": "archived_page_date"
+          },
+          {
+            "url": "https://invest.lqrhouse.com/news/revolutionary-strategies-in-the-competitive-beverage-market/",
+            "sha256": "",
+            "reason": "http 302"
+          }
+        ],
+        "archived_articles": [
+          {
+            "url": "https://invest.lqrhouse.com/LQR House Deck.pdf",
+            "sha256": "867de4eb60ccf608da3d8bc8c7342b3803d13614f5d9e803cc8b954741cdf5e0"
+          },
+          {
+            "url": "https://invest.lqrhouse.com/analyst-reports/",
+            "sha256": "0b20c92e7a4078a650503da6a97cc0415a104363f12a59532f208ac03c94b985"
+          },
+          {
+            "url": "https://invest.lqrhouse.com/annual-reports/",
+            "sha256": "a54d15d5c2c7820c1ce6620c91a54111a7257edda5565134bce5bfc86c0a2bc0"
+          },
+          {
+            "url": "https://invest.lqrhouse.com/board-committees/",
+            "sha256": "aebf9669765b191b8d50eb8fe799ca50cb53a592424fa128a6fdbb88fdd8a502"
+          },
+          {
+            "url": "https://invest.lqrhouse.com/board-of-directors/",
+            "sha256": "c98fb87ee1fff5b08240793d67cd9275a4512a350d0de1a4a708b996e222954e"
+          },
+          {
+            "url": "https://invest.lqrhouse.com/governance-documents/",
+            "sha256": "ab154d19e7202201de576eb7d15ed4cbf3c101b040c15f2a5c38ad70d6924df4"
+          },
+          {
+            "url": "https://invest.lqrhouse.com/ir-contacts/",
+            "sha256": "fe9b24f19a34ba143498990d0eb5f30b1368bac36b1bb3c3adfccd7f48a2a8b4"
+          },
+          {
+            "url": "https://invest.lqrhouse.com/news/beverage-marketing-leader-shares-what-it-takes-to-make-a-product-and-brand-stand-out-in-a-crowded-market/",
+            "sha256": "d1c446bc9540fa17566c0d2c6401d84e41c83cc2bb6d5fe8dba8bedeb5c72506"
+          },
+          {
+            "url": "https://invest.lqrhouse.com/news/lqr-house-lqr-price-target-increased-by-5900-00-to-306-00/",
+            "sha256": "777a87806b5ad2dcd18bb352ff4d387a9b637d25e8589121fdd7fb37f0fcd394"
+          }
+        ],
+        "status": "examined",
+        "ranked_links": 30,
+        "same_host_links": 19,
+        "candidate_links": 19,
+        "links_attempted": 12,
+        "dated_articles": [],
+        "budget_limited": true,
+        "q4_checked": true,
+        "q4_documents": 0,
+        "window_start": "2024-02-02",
+        "window_end": "2024-02-04",
+        "window_complete": false,
+        "pagination_complete": false,
+        "coverage_note": "Bounded official page/Q4 scan; exhaustive archive completion not certified"
+      },
+      "candidates": [],
+      "review_leads": [],
+      "candidate_checks": [],
+      "documents_available": 2,
+      "attempt_counts": {
+        "CACHED": 4,
+        "HTTP_ERROR": 15
+      },
+      "attempts": [
+        {
+          "seq": 1,
+          "route_version": "shared-ca-sec",
+          "step": "sec_submissions",
+          "source_type": "REGULATOR",
+          "url": "https://data.sec.gov/submissions/CIK0001843165.json",
+          "outcome": "CACHED",
+          "elapsed_ms": 2,
+          "http_status": 200,
+          "detail": "snapshot age 0.1h",
+          "from_cache": true,
+          "document": {
+            "doc_id": "7669d0c3ffc24982",
+            "sha256": "715b627af5fba6dccab56fce1febe9436ed35913d3d6633cecf139a035eab73c",
+            "published": null,
+            "fetched_at": "2026-12-24T07:22:00+00:00",
+            "accession": "",
+            "content_quality": "ok"
+          }
+        },
+        {
+          "seq": 2,
+          "route_version": "shared-ca-sec",
+          "step": "sec_filing_index",
+          "source_type": "REGULATOR",
+          "url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/index.json",
+          "outcome": "CACHED",
+          "elapsed_ms": 2,
+          "http_status": 200,
+          "detail": "snapshot age 0.1h",
+          "from_cache": true,
+          "document": {
+            "doc_id": "446e48b5d031ee63",
+            "sha256": "c9377780e8f5204d7e9fa947dba294166fe3d55abcee68c7bbf10fa0a24c206c",
+            "published": null,
+            "fetched_at": "2026-12-24T07:22:03+00:00",
+            "accession": "",
+            "content_quality": "ok"
+          }
+        },
+        {
+          "seq": 3,
+          "route_version": "shared-ca-sec",
+          "step": "sec_exhibit_document",
+          "source_type": "REGULATOR",
+          "url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+          "outcome": "CACHED",
+          "elapsed_ms": 3,
+          "http_status": 200,
+          "detail": "snapshot age 0.1h",
+          "from_cache": true,
+          "document": {
+            "doc_id": "0ea0f832a3ee28fd",
+            "sha256": "d95407b7ca51cb4005714e0df7c4818da402645c628d12cce7fd414c0fbf495d",
+            "published": "2024-02-02",
+            "fetched_at": "2026-12-24T07:22:03+00:00",
+            "accession": "0001213900-24-009212",
+            "content_quality": "ok"
+          }
+        },
+        {
+          "seq": 4,
+          "route_version": "shared-ca-sec",
+          "step": "sec_exhibit_document",
+          "source_type": "REGULATOR",
+          "url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685ex99-1_lqrhouse.htm",
+          "outcome": "CACHED",
+          "elapsed_ms": 1,
+          "http_status": 200,
+          "detail": "snapshot age 0.1h",
+          "from_cache": true,
+          "document": {
+            "doc_id": "441efb5979b3449b",
+            "sha256": "280cb4d02434c3ca160883308039472069c550925dcdb5b92f79e1034a468fd5",
+            "published": "2024-02-02",
+            "fetched_at": "2026-12-24T07:22:04+00:00",
+            "accession": "0001213900-24-009212",
+            "content_quality": "ok"
+          }
+        },
+        {
+          "seq": 1,
+          "route_version": "ca-blind-issuer",
+          "step": "issuer_q4_releases",
+          "source_type": "ISSUER",
+          "url": "https://invest.lqrhouse.com/feed/PressRelease.svc/GetPressReleaseList?LanguageId=1&bodyType=1&pressReleaseDateFilter=3&categoryId=00000000-0000-0000-0000-000000000000&pageSize=-1&pageNumber=0&tagList=&includeTags=true&excludeTags=false&year=2024",
+          "outcome": "HTTP_ERROR",
+          "elapsed_ms": 1290,
+          "http_status": 302,
+          "detail": "http 302",
+          "from_cache": false,
+          "document": {}
+        },
+        {
+          "seq": 2,
+          "route_version": "ca-blind-issuer",
+          "step": "official_ir_home",
+          "source_type": "ISSUER",
+          "url": "https://invest.lqrhouse.com/",
+          "outcome": "HTTP_ERROR",
+          "elapsed_ms": 1228,
+          "http_status": 302,
+          "detail": "http 302",
+          "from_cache": false,
+          "document": {}
+        },
+        {
+          "seq": 3,
+          "route_version": "ca-blind-issuer",
+          "step": "official_ir_archive_page",
+          "source_type": "ISSUER",
+          "url": "https://invest.lqrhouse.com/news",
+          "outcome": "HTTP_ERROR",
+          "elapsed_ms": 1150,
+          "http_status": 302,
+          "detail": "http 302",
+          "from_cache": false,
+          "document": {}
+        },
+        {
+          "seq": 4,
+          "route_version": "ca-blind-issuer",
+          "step": "official_ir_announcement",
+          "source_type": "ISSUER",
+          "url": "https://invest.lqrhouse.com/news/",
+          "outcome": "HTTP_ERROR",
+          "elapsed_ms": 1157,
+          "http_status": 302,
+          "detail": "http 302",
+          "from_cache": false,
+          "document": {}
+        },
+        {
+          "seq": 5,
+          "route_version": "ca-blind-issuer",
+          "step": "official_ir_announcement",
+          "source_type": "ISSUER",
+          "url": "https://invest.lqrhouse.com/LQR%20House%20Deck.pdf",
+          "outcome": "HTTP_ERROR",
+          "elapsed_ms": 1891,
+          "http_status": 302,
+          "detail": "http 302",
+          "from_cache": false,
+          "document": {}
+        },
+        {
+          "seq": 6,
+          "route_version": "ca-blind-issuer",
+          "step": "official_ir_announcement",
+          "source_type": "ISSUER",
+          "url": "https://invest.lqrhouse.com/analyst-reports/",
+          "outcome": "HTTP_ERROR",
+          "elapsed_ms": 1361,
+          "http_status": 302,
+          "detail": "http 302",
+          "from_cache": false,
+          "document": {}
+        },
+        {
+          "seq": 7,
+          "route_version": "ca-blind-issuer",
+          "step": "official_ir_announcement",
+          "source_type": "ISSUER",
+          "url": "https://invest.lqrhouse.com/annual-reports/",
+          "outcome": "HTTP_ERROR",
+          "elapsed_ms": 1222,
+          "http_status": 302,
+          "detail": "http 302",
+          "from_cache": false,
+          "document": {}
+        },
+        {
+          "seq": 8,
+          "route_version": "ca-blind-issuer",
+          "step": "official_ir_announcement",
+          "source_type": "ISSUER",
+          "url": "https://invest.lqrhouse.com/board-committees/",
+          "outcome": "HTTP_ERROR",
+          "elapsed_ms": 1049,
+          "http_status": 302,
+          "detail": "http 302",
+          "from_cache": false,
+          "document": {}
+        },
+        {
+          "seq": 9,
+          "route_version": "ca-blind-issuer",
+          "step": "official_ir_announcement",
+          "source_type": "ISSUER",
+          "url": "https://invest.lqrhouse.com/board-of-directors/",
+          "outcome": "HTTP_ERROR",
+          "elapsed_ms": 1300,
+          "http_status": 302,
+          "detail": "http 302",
+          "from_cache": false,
+          "document": {}
+        },
+        {
+          "seq": 10,
+          "route_version": "ca-blind-issuer",
+          "step": "official_ir_announcement",
+          "source_type": "ISSUER",
+          "url": "https://invest.lqrhouse.com/email-alerts/",
+          "outcome": "HTTP_ERROR",
+          "elapsed_ms": 1205,
+          "http_status": 302,
+          "detail": "http 302",
+          "from_cache": false,
+          "document": {}
+        },
+        {
+          "seq": 11,
+          "route_version": "ca-blind-issuer",
+          "step": "official_ir_announcement",
+          "source_type": "ISSUER",
+          "url": "https://invest.lqrhouse.com/governance-documents/",
+          "outcome": "HTTP_ERROR",
+          "elapsed_ms": 1060,
+          "http_status": 302,
+          "detail": "http 302",
+          "from_cache": false,
+          "document": {}
+        },
+        {
+          "seq": 12,
+          "route_version": "ca-blind-issuer",
+          "step": "official_ir_announcement",
+          "source_type": "ISSUER",
+          "url": "https://invest.lqrhouse.com/ir-contacts/",
+          "outcome": "HTTP_ERROR",
+          "elapsed_ms": 1147,
+          "http_status": 302,
+          "detail": "http 302",
+          "from_cache": false,
+          "document": {}
+        },
+        {
+          "seq": 13,
+          "route_version": "ca-blind-issuer",
+          "step": "official_ir_announcement",
+          "source_type": "ISSUER",
+          "url": "https://invest.lqrhouse.com/news/beverage-marketing-leader-shares-what-it-takes-to-make-a-product-and-brand-stand-out-in-a-crowded-market/",
+          "outcome": "HTTP_ERROR",
+          "elapsed_ms": 1103,
+          "http_status": 302,
+          "detail": "http 302",
+          "from_cache": false,
+          "document": {}
+        },
+        {
+          "seq": 14,
+          "route_version": "ca-blind-issuer",
+          "step": "official_ir_announcement",
+          "source_type": "ISSUER",
+          "url": "https://invest.lqrhouse.com/news/lqr-house-lqr-price-target-increased-by-5900-00-to-306-00/",
+          "outcome": "HTTP_ERROR",
+          "elapsed_ms": 1218,
+          "http_status": 302,
+          "detail": "http 302",
+          "from_cache": false,
+          "document": {}
+        },
+        {
+          "seq": 15,
+          "route_version": "ca-blind-issuer",
+          "step": "official_ir_announcement",
+          "source_type": "ISSUER",
+          "url": "https://invest.lqrhouse.com/news/revolutionary-strategies-in-the-competitive-beverage-market/",
+          "outcome": "HTTP_ERROR",
+          "elapsed_ms": 1131,
+          "http_status": 302,
+          "detail": "http 302",
+          "from_cache": false,
+          "document": {}
+        }
+      ]
+    },
+    "core_origin_proofs": {},
+    "core_source_confirmations": [],
+    "documents": [],
+    "routing": {
+      "families": [],
+      "scores": {},
+      "router_mode": "none",
+      "router_receipt": {},
+      "reasons": [
+        "no_corporate_action_detected"
+      ]
+    },
+    "family_runs": [],
+    "predictions": [],
+    "cases": []
+  },
+  "model_planning_contract": "original-profile-contract",
+  "run_mode": "live_original_full_chain"
+}

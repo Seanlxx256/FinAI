@@ -61,6 +61,7 @@ def build_daily_validation(path: Path) -> dict | None:
             "fields_observed": sum(1 for u in updates if u.get("observed_at") is not None),
             "fields_applied": sum(1 for u in updates if u.get("applied_at") is not None),
             "coverage": r.get("coverage") or {},
+            "review_status": r.get("review_status"),
             "downstream_ready": bool(r.get("downstream_ready")),
             "run_missing": bool(r.get("run_missing")),
         })
@@ -1242,6 +1243,20 @@ def build_ca11_blind(blind_dir: Path | None = None, gt_path: Path | None = None)
         src_rel = str(src_dir.resolve().relative_to(ROOT.resolve())).replace("\\", "/")
     except ValueError:
         src_rel = str(src_dir)
+    review_queue = {}
+    if (src_dir / "review-queue.json").exists():
+        try:
+            rq = json.loads((src_dir / "review-queue.json").read_text(encoding="utf-8"))
+            review_queue = {
+                "count": rq.get("count", 0),
+                "completeness_c_count": rq.get("completeness_c_count", 0),
+                "low_confidence_count": rq.get("low_confidence_count", 0),
+                "gt_pending_count": rq.get("gt_pending_count", 0),
+                "policy": rq.get("policy"),
+                "path": "reports/ca-11-blind-snapshot/review-queue.json",
+            }
+        except (OSError, ValueError):
+            review_queue = {}
     ca11_summary = {
         "completeness": ov["completeness"],
         "events": ov.get("events", len(rows)),
@@ -1275,6 +1290,7 @@ def build_ca11_blind(blind_dir: Path | None = None, gt_path: Path | None = None)
         "evidence_coverage": sum(1 for r in rows if r["evidence"]),
         "source": src_rel,
         "groundtruth": str(gt_file.name),
+        "review_queue": review_queue,
     }
     return rows, ca11_summary
 
