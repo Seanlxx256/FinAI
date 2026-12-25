@@ -2,7 +2,7 @@
 
 - Pool: `us-daily-watch-v1`, 218 US tickers; all 218 completed, 0 failed/timeout.
 - Input: only `(ticker, 2026-12-24)`; GT-free; same-day window; strict daily capture.
-- Default config: no web search (opt-in), exchange notices on, pypdf available.
+- Snapshot config: no web search (then default; web search default was restored ON on 2026-12-25), exchange notices on, pypdf available.
 - **Result: 0 primary events** after gates.
   - 1 raw prediction suppressed (`no_substantive_action_field`).
   - Strict capture dropped undated `ISSUER_IR` landing pages, generic IR tool

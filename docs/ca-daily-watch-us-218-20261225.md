@@ -41,7 +41,7 @@ the current blind CA loop, and publish a Daily Watch view in the static webapp
    `ticker`, `announcement_date=as_of`, `window=[as_of, as_of]`.
    - current loop settings: pypdf, exchange-notice recovery, 8 model calls /
      60k tokens / 4 actions / 2 plans / 30s per ticker. Web-search fallback is
-     **opt-in** (`--web-search`) after the measured full-pool cost below.
+     **on by default** for empty captures; use `--no-web-search` for ablation.
    - no GT manifest or reference IDs are involved.
 4. Reduce predictions into a daily snapshot:
    - primary `events`: predictions with at least one action-specific
@@ -107,11 +107,15 @@ python3 tools/build_daily_webapp.py
   triggered in 172 of 218 tickers (157 did all three queries and selected 0
   docs), 963 web_search tool calls, 748 model calls and **6,367,885 charged
   tokens** for a 65.6-minute wall. Most of this is empty-capture web search.
-  After a strict-capture + date-fix iteration, the clean default run without
-  web search cost **2 model calls / 1,508 tokens, 0 web-search calls, ~42.7 min
-  wall** (218/218 completed, 0 primary events). The batch CLI and scheduler
-  wrapper now default to **no web search**; pass `--web-search` for
-  targeted/gated runs.
+  After a strict-capture + date-fix iteration, the clean run without web search
+  cost **2 model calls / 1,508 tokens, 0 web-search calls, ~42.7 min wall**
+  (218/218 completed, 0 primary events).
+  The batch CLI and scheduler wrapper briefly defaulted to no web search after
+  this measurement. On 2026-12-25 the default was **restored to web search ON**
+  after review (a no-web 3-case smoke got 2/3 vs 3/3 with web search; 209
+  baseline 206→209). `--no-web-search` remains for controlled ablation. The
+  2026-12-24 snapshot was produced under the earlier off default; without a
+  candidate/budget gate a full pool run still has the measured cost above.
 
 ## GitHub Pages
 
@@ -168,8 +172,10 @@ python3 tools/build_daily_webapp.py
   operational on this host; the per-session model run begins at the next
   scheduled time (2026-12-26 09:30 Asia/Shanghai resolves the Christmas holiday
   to the 2026-12-24 session).
-- **Known operational limits:** web search is opt-in (full-pool web search
-  measured 6.37M tokens); the scheduler reruns the same cached session if
+- **Known operational limits:** web search is default-on (--no-web-search
+  opt-out); full-pool web search was measured at 6.37M tokens, so a
+  candidate/budget gate is still needed; the scheduler reruns the same cached
+  session if
   kickstarted again; cross-day event ledger is still snapshot-comparison only;
   the old Desktop worktree was deleted on 2026-12-25 after verifying the new
   repo, scheduler, auto-publish and live Pages page. The parent Desktop `QIS`

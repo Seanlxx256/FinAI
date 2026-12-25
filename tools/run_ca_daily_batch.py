@@ -478,8 +478,8 @@ def worker_main(argv: list[str]) -> int:
     ap.add_argument("--runtime", type=Path, required=True)
     ap.add_argument("--model", choices=("required", "auto", "off"), default="required")
     ap.add_argument("--model-env", default=str(ROOT / ".env.ca-evidence"))
-    ap.add_argument("--web-search", dest="web_search", action="store_true", default=False,
-                    help="opt-in: web-search enrichment for empty captures (measured expensive on full pool)")
+    ap.add_argument("--web-search", dest="web_search", action="store_true", default=True,
+                    help="web-search enrichment for empty captures (default ON; use --no-web-search for ablation)")
     ap.add_argument("--no-web-search", dest="web_search", action="store_false")
     args = ap.parse_args(argv)
 
@@ -570,8 +570,8 @@ def coord_main(argv: list[str]) -> int:
     ap.add_argument("--run-root", type=Path, default=DEFAULT_RUN_ROOT)
     ap.add_argument("--model", choices=("required", "auto", "off"), default="required")
     ap.add_argument("--model-env", default=str(ROOT / ".env.ca-evidence"))
-    ap.add_argument("--web-search", dest="web_search", action="store_true", default=False,
-                    help="opt-in: web-search enrichment for empty captures (measured expensive on full pool)")
+    ap.add_argument("--web-search", dest="web_search", action="store_true", default=True,
+                    help="web-search enrichment for empty captures (default ON; use --no-web-search for ablation)")
     ap.add_argument("--no-web-search", dest="web_search", action="store_false")
     ap.add_argument("--force", action="store_true", help="rerun tickers even when result.json exists")
     ap.add_argument("--dry-run", action="store_true")
