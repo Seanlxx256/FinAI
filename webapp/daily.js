@@ -138,7 +138,6 @@
   }
 
   function render() {
-    pickDate();
     snap = (DATA.snapshots || {})[currentDate] || null;
     if (!snap) {
       $("#d-hero-date").textContent = "—";
@@ -201,5 +200,6 @@
     render();
     const u = new URL(window.location.href); u.searchParams.set("date", currentDate || ""); window.history.replaceState({}, "", u);
   });
+  pickDate();
   render();
 })();

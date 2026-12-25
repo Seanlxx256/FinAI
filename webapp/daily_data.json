@@ -2,8 +2,3201 @@
  "schema_version": "ca-daily-webapp-v1",
  "generated_from": "reports/ca-daily/*/summary.json",
  "basket_id": "us-daily-watch-v1",
- "latest_session": null,
- "history": [],
- "snapshots": {},
+ "latest_session": "2026-12-24",
+ "history": [
+  {
+   "us_session_date": "2026-12-24",
+   "status": "COMPLETE",
+   "generated_at": "2026-12-25T03:34:12Z",
+   "summary": {
+    "pool": 218,
+    "attempted": 218,
+    "completed": 218,
+    "failed": 0,
+    "events": 2,
+    "raw_predictions": 86,
+    "suppressed_events": 84,
+    "new_events": 2,
+    "updated_events": 0,
+    "tickers_with_events": 2,
+    "by_action_type": {
+     "REGULAR_CASH_DIVIDEND": 1,
+     "DELISTING": 1
+    },
+    "by_change": {
+     "NEW": 2
+    },
+    "suppressed_by_reason": {
+     "no_substantive_action_field": 55,
+     "untrusted_or_generic_source": 29
+    }
+   }
+  }
+ ],
+ "snapshots": {
+  "2026-12-24": {
+   "schema_version": "ca-daily-watch-v1",
+   "basket_id": "us-daily-watch-v1",
+   "us_session_date": "2026-12-24",
+   "generated_at": "2026-12-25T03:34:12Z",
+   "started_at": "2026-12-25T03:34:12Z",
+   "window": [
+    "2026-12-24",
+    "2026-12-24"
+   ],
+   "status": "COMPLETE",
+   "summary": {
+    "pool": 218,
+    "attempted": 218,
+    "completed": 218,
+    "failed": 0,
+    "events": 2,
+    "raw_predictions": 86,
+    "suppressed_events": 84,
+    "new_events": 2,
+    "updated_events": 0,
+    "tickers_with_events": 2,
+    "by_action_type": {
+     "REGULAR_CASH_DIVIDEND": 1,
+     "DELISTING": 1
+    },
+    "by_change": {
+     "NEW": 2
+    },
+    "suppressed_by_reason": {
+     "no_substantive_action_field": 55,
+     "untrusted_or_generic_source": 29
+    }
+   },
+   "events": [
+    {
+     "event_key": "RWT|REGULAR_CASH_DIVIDEND|2026-12-24",
+     "ticker": "RWT",
+     "action_type": "REGULAR_CASH_DIVIDEND",
+     "announcement_date": "2026-12-24",
+     "observed_session": "2026-12-24",
+     "status": "REVIEW",
+     "case_state": "human_review_required",
+     "confidence": "MEDIUM",
+     "direct_evidence": false,
+     "fields": {
+      "record_date": "2026-12-24",
+      "pay_date": "2026-12-31",
+      "amount_per_share": "0.02",
+      "payment_date": "2026-12-31",
+      "frequency": "regular",
+      "status": "announced",
+      "share_class": "COMMON",
+      "currency": "USD",
+      "ex_date": "2026-12-24",
+      "issuer_identity": {
+       "ticker": "RWT",
+       "cik": "0000930236",
+       "name": "REDWOOD TRUST INC"
+      }
+     },
+     "field_status": {
+      "amount_per_share": "PRESENT",
+      "currency": "DERIVED",
+      "ex_date": "DERIVED",
+      "issuer_identity": "PRESENT",
+      "record_date": "PRESENT",
+      "pay_date": "PRESENT",
+      "payment_date": "PRESENT",
+      "frequency": "PRESENT",
+      "status": "PRESENT",
+      "share_class": "PRESENT",
+      "distribution_amount": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+     },
+     "quotes": {
+      "record_date": "December 24, 2026",
+      "pay_date": "December 31, 2026",
+      "amount_per_share": "$0.02 per share",
+      "payment_date": "egular common stock dividend of $0.02 per share, payable on December 31, 2026 to stockholders of record on December 24, 2026. In accordan",
+      "frequency": "d stock dividends. The Board declared a fourth quarter 2026 regular common stock dividend of $0.02 per share, payable on Decemb"
+     },
+     "sources": [
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/930236/000110465926134335/tm2631057d1_8k.htm",
+       "form": "REGULATOR",
+       "filed": "2026-12-24",
+       "sha256": "d83eb21a7db5293940f9fe70c8dff51be80ebce1a591afc101863d4ec21fb2d8"
+      }
+     ],
+     "issues": [
+      "model_grounding_incomplete",
+      "terms_incomplete"
+     ],
+     "upcoming": [
+      {
+       "field": "ex_date",
+       "date": "2026-12-24",
+       "days_from_session": 0
+      },
+      {
+       "field": "record_date",
+       "date": "2026-12-24",
+       "days_from_session": 0
+      },
+      {
+       "field": "pay_date",
+       "date": "2026-12-31",
+       "days_from_session": 7
+      },
+      {
+       "field": "payment_date",
+       "date": "2026-12-31",
+       "days_from_session": 7
+      }
+     ],
+     "change": "NEW",
+     "first_seen": "2026-12-24",
+     "is_primary": true
+    },
+    {
+     "event_key": "UPLD|DELISTING|2026-12-24",
+     "ticker": "UPLD",
+     "action_type": "DELISTING",
+     "announcement_date": "2026-12-24",
+     "observed_session": "2026-12-24",
+     "status": "AWAITING_SIGNOFF",
+     "case_state": "awaiting_event_signoff",
+     "confidence": "HIGH",
+     "direct_evidence": true,
+     "fields": {
+      "status": "announced",
+      "security": "common stock",
+      "voluntary": false,
+      "reason": "provisions (see General Instruction A",
+      "last_trading_date": "2026-12-24",
+      "effective_date": "2026-12-28",
+      "exchange": "Nasdaq",
+      "delisting_effective_date": "2026-12-28",
+      "affected_exchange": "Nasdaq"
+     },
+     "field_status": {
+      "delisting_effective_date": "PRESENT",
+      "status": "PRESENT",
+      "security": "PRESENT",
+      "voluntary": "PRESENT",
+      "reason": "PRESENT",
+      "last_trading_date": "PRESENT",
+      "effective_date": "PRESENT",
+      "exchange": "PRESENT",
+      "affected_exchange": "PRESENT"
+     },
+     "quotes": {
+      "security": "xchange Act”), of its intention to voluntarily withdraw its common stock, par value $0.0001 per share (the “Common Stock”), and the ",
+      "reason": "ing obligation of the registrant under any of the following provisions (see General Instruction A.2. below): ☐ Written communications pursuant to Rule 425 un",
+      "last_trading_date": "of the Common Stock on Nasdaq is expected to be on or about December 24, 2026. Until then, the Common Stock will continue to trade on Nas",
+      "effective_date": "delisting is expected to become effective ten days after the Form 25 is filed, on or about December 28, 2026",
+      "exchange": "gistered Common Stock, par value $0.0001 per share UPLD The Nasdaq Global Market Preferred Stock Purchase Rights - The Nasdaq ",
+      "delisting_effective_date": "delisting is expected to become effective ten days after the Form 25 is filed, on or about December 28, 2026",
+      "affected_exchange": "gistered Common Stock, par value $0.0001 per share UPLD The Nasdaq Global Market Preferred Stock Purchase Rights - The Nasdaq "
+     },
+     "sources": [
+      {
+       "url": "https://www.sec.gov/Archives/edgar/data/1505155/000150515526000089/upld-20261208.htm",
+       "form": "REGULATOR",
+       "filed": "2026-12-24",
+       "sha256": "326b9301a85def1622a74ee66cc2aa7eea3a593854dac949528a4ade20076aa5"
+      }
+     ],
+     "issues": [],
+     "upcoming": [
+      {
+       "field": "last_trading_date",
+       "date": "2026-12-24",
+       "days_from_session": 0
+      },
+      {
+       "field": "delisting_effective_date",
+       "date": "2026-12-28",
+       "days_from_session": 4
+      },
+      {
+       "field": "effective_date",
+       "date": "2026-12-28",
+       "days_from_session": 4
+      }
+     ],
+     "change": "NEW",
+     "first_seen": "2026-12-24",
+     "is_primary": true
+    }
+   ],
+   "suppressed_events": [
+    {
+     "ticker": "ABT",
+     "action_type": "MERGER_AND_ACQUISITION",
+     "case_state": "human_review_required",
+     "issues": [
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "ADP",
+     "action_type": "REGULAR_CASH_DIVIDEND",
+     "case_state": "human_review_required",
+     "issues": [
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "AFL",
+     "action_type": "STOCK_OR_BONUS_DIVIDEND",
+     "case_state": "human_review_required",
+     "issues": [
+      "rule_model_conflict",
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "AFL",
+     "action_type": "REGULAR_CASH_DIVIDEND",
+     "case_state": "human_review_required",
+     "issues": [
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "AMD",
+     "action_type": "MERGER_AND_ACQUISITION",
+     "case_state": "human_review_required",
+     "issues": [
+      "rule_model_conflict"
+     ],
+     "reason": "untrusted_or_generic_source"
+    },
+    {
+     "ticker": "AMD",
+     "action_type": "STOCK_SPLIT_REVERSE",
+     "case_state": "human_review_required",
+     "issues": [
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "APH",
+     "action_type": "STOCK_SPLIT_REVERSE",
+     "case_state": "human_review_required",
+     "issues": [
+      "terms_incomplete"
+     ],
+     "reason": "untrusted_or_generic_source"
+    },
+    {
+     "ticker": "BAC",
+     "action_type": "STOCK_SPLIT_REVERSE",
+     "case_state": "human_review_required",
+     "issues": [
+      "rule_model_conflict",
+      "terms_incomplete"
+     ],
+     "reason": "untrusted_or_generic_source"
+    },
+    {
+     "ticker": "BKR",
+     "action_type": "REGULAR_CASH_DIVIDEND",
+     "case_state": "human_review_required",
+     "issues": [
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "BRK-B",
+     "action_type": "MERGER_AND_ACQUISITION",
+     "case_state": "human_review_required",
+     "issues": [
+      "rule_model_conflict",
+      "terms_incomplete"
+     ],
+     "reason": "untrusted_or_generic_source"
+    },
+    {
+     "ticker": "CAT",
+     "action_type": "STOCK_SPLIT_REVERSE",
+     "case_state": "human_review_required",
+     "issues": [
+      "rule_model_conflict",
+      "terms_incomplete"
+     ],
+     "reason": "untrusted_or_generic_source"
+    },
+    {
+     "ticker": "COLB",
+     "action_type": "MERGER_AND_ACQUISITION",
+     "case_state": "human_review_required",
+     "issues": [
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "COLB",
+     "action_type": "REGULAR_CASH_DIVIDEND",
+     "case_state": "human_review_required",
+     "issues": [
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "CSCO",
+     "action_type": "REGULAR_CASH_DIVIDEND",
+     "case_state": "human_review_required",
+     "issues": [
+      "rule_model_conflict",
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "DUK",
+     "action_type": "STOCK_SPLIT_REVERSE",
+     "case_state": "human_review_required",
+     "issues": [
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "ECL",
+     "action_type": "STOCK_SPLIT_REVERSE",
+     "case_state": "human_review_required",
+     "issues": [
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "ETD",
+     "action_type": "REGULAR_CASH_DIVIDEND",
+     "case_state": "human_review_required",
+     "issues": [
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "FDX",
+     "action_type": "DEMERGER_OR_SPIN_OFF",
+     "case_state": "human_review_required",
+     "issues": [
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "FDX",
+     "action_type": "MERGER_AND_ACQUISITION",
+     "case_state": "human_review_required",
+     "issues": [
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "GIS",
+     "action_type": "REGULAR_CASH_DIVIDEND",
+     "case_state": "human_review_required",
+     "issues": [
+      "rule_model_conflict",
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "GIS",
+     "action_type": "STOCK_SPLIT_REVERSE",
+     "case_state": "human_review_required",
+     "issues": [
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "HPE",
+     "action_type": "MERGER_AND_ACQUISITION",
+     "case_state": "human_review_required",
+     "issues": [
+      "context_review_incomplete",
+      "official_terms_conflict",
+      "rule_model_conflict",
+      "terms_incomplete"
+     ],
+     "reason": "untrusted_or_generic_source"
+    },
+    {
+     "ticker": "HPE",
+     "action_type": "DEMERGER_OR_SPIN_OFF",
+     "case_state": "human_review_required",
+     "issues": [
+      "terms_incomplete"
+     ],
+     "reason": "untrusted_or_generic_source"
+    },
+    {
+     "ticker": "HPE",
+     "action_type": "BUYBACK_OR_TENDER",
+     "case_state": "human_review_required",
+     "issues": [
+      "official_terms_conflict",
+      "terms_incomplete"
+     ],
+     "reason": "untrusted_or_generic_source"
+    },
+    {
+     "ticker": "HPE",
+     "action_type": "REGULAR_CASH_DIVIDEND",
+     "case_state": "human_review_required",
+     "issues": [
+      "official_terms_conflict"
+     ],
+     "reason": "untrusted_or_generic_source"
+    },
+    {
+     "ticker": "HPE",
+     "action_type": "RETURN_OF_CAPITAL",
+     "case_state": "human_review_required",
+     "issues": [
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "HPE",
+     "action_type": "STOCK_OR_BONUS_DIVIDEND",
+     "case_state": "human_review_required",
+     "issues": [
+      "official_terms_conflict",
+      "terms_incomplete"
+     ],
+     "reason": "untrusted_or_generic_source"
+    },
+    {
+     "ticker": "HPE",
+     "action_type": "STOCK_SPLIT_REVERSE",
+     "case_state": "human_review_required",
+     "issues": [
+      "terms_incomplete"
+     ],
+     "reason": "untrusted_or_generic_source"
+    },
+    {
+     "ticker": "HSY",
+     "action_type": "STOCK_SPLIT_REVERSE",
+     "case_state": "human_review_required",
+     "issues": [
+      "rule_model_conflict",
+      "terms_incomplete"
+     ],
+     "reason": "untrusted_or_generic_source"
+    },
+    {
+     "ticker": "HSY",
+     "action_type": "STOCK_OR_BONUS_DIVIDEND",
+     "case_state": "human_review_required",
+     "issues": [
+      "rule_model_conflict",
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "INTC",
+     "action_type": "MERGER_AND_ACQUISITION",
+     "case_state": "human_review_required",
+     "issues": [
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "INTC",
+     "action_type": "REGULAR_CASH_DIVIDEND",
+     "case_state": "human_review_required",
+     "issues": [
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "INTC",
+     "action_type": "BUYBACK_OR_TENDER",
+     "case_state": "human_review_required",
+     "issues": [
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "INTC",
+     "action_type": "STOCK_SPLIT_REVERSE",
+     "case_state": "human_review_required",
+     "issues": [
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "JNJ",
+     "action_type": "STOCK_SPLIT_REVERSE",
+     "case_state": "human_review_required",
+     "issues": [
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "KO",
+     "action_type": "REGULAR_CASH_DIVIDEND",
+     "case_state": "human_review_required",
+     "issues": [
+      "rule_model_conflict",
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "KO",
+     "action_type": "MERGER_AND_ACQUISITION",
+     "case_state": "human_review_required",
+     "issues": [
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "LMT",
+     "action_type": "MERGER_AND_ACQUISITION",
+     "case_state": "human_review_required",
+     "issues": [
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "LMT",
+     "action_type": "REGULAR_CASH_DIVIDEND",
+     "case_state": "human_review_required",
+     "issues": [
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "LOW",
+     "action_type": "REGULAR_CASH_DIVIDEND",
+     "case_state": "human_review_required",
+     "issues": [
+      "rule_model_conflict",
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "LOW",
+     "action_type": "BUYBACK_OR_TENDER",
+     "case_state": "human_review_required",
+     "issues": [
+      "terms_incomplete"
+     ],
+     "reason": "untrusted_or_generic_source"
+    },
+    {
+     "ticker": "LOW",
+     "action_type": "MERGER_AND_ACQUISITION",
+     "case_state": "human_review_required",
+     "issues": [
+      "official_terms_conflict",
+      "terms_incomplete"
+     ],
+     "reason": "untrusted_or_generic_source"
+    },
+    {
+     "ticker": "MA",
+     "action_type": "MERGER_AND_ACQUISITION",
+     "case_state": "human_review_required",
+     "issues": [
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "MA",
+     "action_type": "REGULAR_CASH_DIVIDEND",
+     "case_state": "human_review_required",
+     "issues": [
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "MA",
+     "action_type": "STOCK_SPLIT_REVERSE",
+     "case_state": "human_review_required",
+     "issues": [
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "MDT",
+     "action_type": "REGULAR_CASH_DIVIDEND",
+     "case_state": "human_review_required",
+     "issues": [
+      "model_grounding_incomplete"
+     ],
+     "reason": "untrusted_or_generic_source"
+    },
+    {
+     "ticker": "MDT",
+     "action_type": "MERGER_AND_ACQUISITION",
+     "case_state": "awaiting_event_signoff",
+     "issues": [],
+     "reason": "untrusted_or_generic_source"
+    },
+    {
+     "ticker": "MMM",
+     "action_type": "DEMERGER_OR_SPIN_OFF",
+     "case_state": "human_review_required",
+     "issues": [
+      "terms_incomplete"
+     ],
+     "reason": "untrusted_or_generic_source"
+    },
+    {
+     "ticker": "MMM",
+     "action_type": "STOCK_SPLIT_REVERSE",
+     "case_state": "human_review_required",
+     "issues": [
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "MO",
+     "action_type": "MERGER_AND_ACQUISITION",
+     "case_state": "human_review_required",
+     "issues": [
+      "rule_model_conflict",
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "MS",
+     "action_type": "DEMERGER_OR_SPIN_OFF",
+     "case_state": "human_review_required",
+     "issues": [
+      "rule_model_conflict",
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "MS",
+     "action_type": "RIGHTS_ISSUE",
+     "case_state": "human_review_required",
+     "issues": [
+      "rule_model_conflict",
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "MS",
+     "action_type": "STOCK_OR_BONUS_DIVIDEND",
+     "case_state": "human_review_required",
+     "issues": [
+      "rule_model_conflict",
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "MSFT",
+     "action_type": "BUYBACK_OR_TENDER",
+     "case_state": "human_review_required",
+     "issues": [
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "MSFT",
+     "action_type": "MERGER_AND_ACQUISITION",
+     "case_state": "human_review_required",
+     "issues": [
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "MSFT",
+     "action_type": "REGULAR_CASH_DIVIDEND",
+     "case_state": "human_review_required",
+     "issues": [
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "PAYX",
+     "action_type": "STOCK_SPLIT_REVERSE",
+     "case_state": "human_review_required",
+     "issues": [
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "PCAR",
+     "action_type": "REGULAR_CASH_DIVIDEND",
+     "case_state": "human_review_required",
+     "issues": [
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "QCOM",
+     "action_type": "REGULAR_CASH_DIVIDEND",
+     "case_state": "awaiting_event_signoff",
+     "issues": [],
+     "reason": "untrusted_or_generic_source"
+    },
+    {
+     "ticker": "QCOM",
+     "action_type": "BUYBACK_OR_TENDER",
+     "case_state": "human_review_required",
+     "issues": [
+      "rule_model_conflict",
+      "terms_incomplete"
+     ],
+     "reason": "untrusted_or_generic_source"
+    },
+    {
+     "ticker": "QCOM",
+     "action_type": "MERGER_AND_ACQUISITION",
+     "case_state": "human_review_required",
+     "issues": [
+      "terms_incomplete"
+     ],
+     "reason": "untrusted_or_generic_source"
+    },
+    {
+     "ticker": "QCOM",
+     "action_type": "STOCK_SPLIT_REVERSE",
+     "case_state": "human_review_required",
+     "issues": [
+      "terms_incomplete"
+     ],
+     "reason": "untrusted_or_generic_source"
+    },
+    {
+     "ticker": "QCOM",
+     "action_type": "RETURN_OF_CAPITAL",
+     "case_state": "human_review_required",
+     "issues": [
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "RMBS",
+     "action_type": "STOCK_SPLIT_REVERSE",
+     "case_state": "human_review_required",
+     "issues": [
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "SYK",
+     "action_type": "REGULAR_CASH_DIVIDEND",
+     "case_state": "human_review_required",
+     "issues": [
+      "rule_model_conflict",
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "TCPC",
+     "action_type": "REGULAR_CASH_DIVIDEND",
+     "case_state": "human_review_required",
+     "issues": [
+      "model_grounding_incomplete"
+     ],
+     "reason": "untrusted_or_generic_source"
+    },
+    {
+     "ticker": "TGT",
+     "action_type": "REGULAR_CASH_DIVIDEND",
+     "case_state": "human_review_required",
+     "issues": [
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "TJX",
+     "action_type": "MERGER_AND_ACQUISITION",
+     "case_state": "human_review_required",
+     "issues": [
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "TJX",
+     "action_type": "REGULAR_CASH_DIVIDEND",
+     "case_state": "human_review_required",
+     "issues": [
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "TW",
+     "action_type": "REGULAR_CASH_DIVIDEND",
+     "case_state": "human_review_required",
+     "issues": [
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "UNH",
+     "action_type": "REGULAR_CASH_DIVIDEND",
+     "case_state": "human_review_required",
+     "issues": [
+      "rule_model_conflict",
+      "terms_incomplete"
+     ],
+     "reason": "untrusted_or_generic_source"
+    },
+    {
+     "ticker": "UNH",
+     "action_type": "MERGER_AND_ACQUISITION",
+     "case_state": "human_review_required",
+     "issues": [
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "UNP",
+     "action_type": "DEMERGER_OR_SPIN_OFF",
+     "case_state": "human_review_required",
+     "issues": [
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "UNP",
+     "action_type": "REGULAR_CASH_DIVIDEND",
+     "case_state": "human_review_required",
+     "issues": [
+      "model_grounding_incomplete"
+     ],
+     "reason": "untrusted_or_generic_source"
+    },
+    {
+     "ticker": "UNP",
+     "action_type": "MERGER_AND_ACQUISITION",
+     "case_state": "human_review_required",
+     "issues": [
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "UPS",
+     "action_type": "MERGER_AND_ACQUISITION",
+     "case_state": "human_review_required",
+     "issues": [
+      "context_review_incomplete",
+      "terms_incomplete"
+     ],
+     "reason": "untrusted_or_generic_source"
+    },
+    {
+     "ticker": "UPS",
+     "action_type": "REGULAR_CASH_DIVIDEND",
+     "case_state": "human_review_required",
+     "issues": [
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "URI",
+     "action_type": "REGULAR_CASH_DIVIDEND",
+     "case_state": "human_review_required",
+     "issues": [
+      "rule_model_conflict",
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "USB",
+     "action_type": "MERGER_AND_ACQUISITION",
+     "case_state": "human_review_required",
+     "issues": [
+      "context_review_incomplete",
+      "terms_incomplete"
+     ],
+     "reason": "untrusted_or_generic_source"
+    },
+    {
+     "ticker": "USB",
+     "action_type": "REGULAR_CASH_DIVIDEND",
+     "case_state": "human_review_required",
+     "issues": [
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "USB",
+     "action_type": "DEMERGER_OR_SPIN_OFF",
+     "case_state": "human_review_required",
+     "issues": [
+      "terms_incomplete"
+     ],
+     "reason": "untrusted_or_generic_source"
+    },
+    {
+     "ticker": "VTR",
+     "action_type": "MERGER_AND_ACQUISITION",
+     "case_state": "human_review_required",
+     "issues": [
+      "rule_model_conflict",
+      "terms_incomplete"
+     ],
+     "reason": "untrusted_or_generic_source"
+    },
+    {
+     "ticker": "VTR",
+     "action_type": "RETURN_OF_CAPITAL",
+     "case_state": "human_review_required",
+     "issues": [
+      "rule_model_conflict",
+      "terms_incomplete"
+     ],
+     "reason": "no_substantive_action_field"
+    },
+    {
+     "ticker": "WSM",
+     "action_type": "STOCK_SPLIT_REVERSE",
+     "case_state": "human_review_required",
+     "issues": [
+      "rule_model_conflict",
+      "terms_incomplete"
+     ],
+     "reason": "untrusted_or_generic_source"
+    }
+   ],
+   "per_ticker": [
+    {
+     "ticker": "AAPL",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "WEB_SEARCH",
+     "error": ""
+    },
+    {
+     "ticker": "ABBV",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "ISSUER_IR",
+     "error": ""
+    },
+    {
+     "ticker": "ABIO",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "ABT",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 1,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "ISSUER_IR",
+     "error": ""
+    },
+    {
+     "ticker": "ADP",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 1,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "ISSUER_IR",
+     "error": ""
+    },
+    {
+     "ticker": "AEMD",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "AFBI",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "AFIB",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "AFL",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 2,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "ISSUER_IR",
+     "error": ""
+    },
+    {
+     "ticker": "AHT",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "ALLY",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "AMD",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 2,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "ISSUER_IR",
+     "error": ""
+    },
+    {
+     "ticker": "AMZN",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "ANET",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "APH",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 1,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "ISSUER_IR",
+     "error": ""
+    },
+    {
+     "ticker": "AREB",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "AROW",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "AVGO",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "AXP",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "AZO",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "BAC",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 1,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "ISSUER_IR",
+     "error": ""
+    },
+    {
+     "ticker": "BAX",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "BBY",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "BDPT",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "BGSF",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "BHR",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "BHRB",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "BKE",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "BKR",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 1,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "ISSUER_IR",
+     "error": ""
+    },
+    {
+     "ticker": "BLK",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "BMY",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "BOC",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "BOXL",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "BRK-B",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 1,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "ISSUER_IR",
+     "error": ""
+    },
+    {
+     "ticker": "BUR",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "BURL",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "BY",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "CART",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "CAT",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 1,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "ISSUER_IR",
+     "error": ""
+    },
+    {
+     "ticker": "CBSH",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "WEB_SEARCH",
+     "error": ""
+    },
+    {
+     "ticker": "CLRO",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "CME",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "COKE",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "COLB",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 2,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "WEB_SEARCH",
+     "error": ""
+    },
+    {
+     "ticker": "COST",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "CPB",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "CRWD",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "CSCO",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 1,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "ISSUER_IR",
+     "error": ""
+    },
+    {
+     "ticker": "CSGP",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "CSPI",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "CVX",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "CWT",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "DD",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "DECK",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "DFLI",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "DINO",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "DIS",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "DIT",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "DOV",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "DRI",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "DUK",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 1,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "ISSUER_IR",
+     "error": ""
+    },
+    {
+     "ticker": "EBC",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "ECL",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 1,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "ISSUER_IR",
+     "error": ""
+    },
+    {
+     "ticker": "EMR",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "EOSE",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "EP",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "EQT",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "ETD",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 1,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "ISSUER_IR",
+     "error": ""
+    },
+    {
+     "ticker": "ETN",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "EVI",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "EW",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "FDX",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 2,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "WEB_SEARCH",
+     "error": ""
+    },
+    {
+     "ticker": "FF",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "FGNX",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "FIZZ",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "FLEX",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "FNRN",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "FTLF",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "FULT",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "GE",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "GIS",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 2,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "ISSUER_IR",
+     "error": ""
+    },
+    {
+     "ticker": "GLAI",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "GLBZ",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "GNL",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "GNTY",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "GO",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "GOOGL",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "GREH",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "GS",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "HBIA",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "HCHL",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "HLT",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "HON",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "HPE",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 7,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "ISSUER_IR",
+     "error": ""
+    },
+    {
+     "ticker": "HSY",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 2,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "ISSUER_IR",
+     "error": ""
+    },
+    {
+     "ticker": "HYZN",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "IBCP",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "IBTA",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "ILMN",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "IMNN",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "INDV",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "INTC",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 4,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "ISSUER_IR",
+     "error": ""
+    },
+    {
+     "ticker": "IR",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "JMG",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "JNJ",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 1,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "ISSUER_IR",
+     "error": ""
+    },
+    {
+     "ticker": "KLXE",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "KO",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 2,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "ISSUER_IR",
+     "error": ""
+    },
+    {
+     "ticker": "KTB",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "LARK",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "WEB_SEARCH",
+     "error": ""
+    },
+    {
+     "ticker": "LAWR",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "LBTYA",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "LEE",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "WEB_SEARCH",
+     "error": ""
+    },
+    {
+     "ticker": "LMED",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "LMT",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 2,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "ISSUER_IR",
+     "error": ""
+    },
+    {
+     "ticker": "LOW",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 3,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "ISSUER_IR",
+     "error": ""
+    },
+    {
+     "ticker": "LQR",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "LRCX",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "MA",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 3,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "ISSUER_IR",
+     "error": ""
+    },
+    {
+     "ticker": "MAGH",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "MAMK",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "MAR",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "MBWM",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "MCD",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "MCTA",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "MDT",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 2,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "ISSUER_IR",
+     "error": ""
+    },
+    {
+     "ticker": "META",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "METC",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "MFON",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "MGN",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "MMM",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 2,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "ISSUER_IR",
+     "error": ""
+    },
+    {
+     "ticker": "MO",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 1,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "ISSUER_Q4",
+     "error": ""
+    },
+    {
+     "ticker": "MPTI",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "MQ",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "MS",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 3,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "WEB_SEARCH",
+     "error": ""
+    },
+    {
+     "ticker": "MSFT",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 3,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "ISSUER_IR",
+     "error": ""
+    },
+    {
+     "ticker": "MU",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "NBBK",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "NBY",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "NEE",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "NRIM",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "NVDA",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "ISSUER_IR",
+     "error": ""
+    },
+    {
+     "ticker": "OGEN",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "ONB",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "ONIT",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "OPY",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "ORI",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "ORLY",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "PAYX",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 1,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "ISSUER_IR",
+     "error": ""
+    },
+    {
+     "ticker": "PC",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "PCAR",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 1,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "ISSUER_IR",
+     "error": ""
+    },
+    {
+     "ticker": "PD",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "PLOW",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "PLSE",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "WEB_SEARCH",
+     "error": ""
+    },
+    {
+     "ticker": "PLTR",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "PRG",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "QCOM",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 5,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "ISSUER_IR",
+     "error": ""
+    },
+    {
+     "ticker": "QXO",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "REEMF",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "RELI",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "RMBL",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "RMBS",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 1,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "WEB_SEARCH",
+     "error": ""
+    },
+    {
+     "ticker": "RSG",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "RWT",
+     "status": "COMPLETED",
+     "events": 1,
+     "raw_predictions": 1,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "WEB_SEARCH",
+     "error": ""
+    },
+    {
+     "ticker": "SANW",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "SCCO",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "SCHW",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "ISSUER_IR",
+     "error": ""
+    },
+    {
+     "ticker": "SEG",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "SFIX",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "ISSUER_IR",
+     "error": ""
+    },
+    {
+     "ticker": "SGN",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "SIGA",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "SITC",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "SNFCA",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "SO",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "SPR",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "SPRU",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "SSRM",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "SSY",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "SWI",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "SYK",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 1,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "ISSUER_IR",
+     "error": ""
+    },
+    {
+     "ticker": "SYRS",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "TCBX",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "TCGL",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "TCON",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "TCPC",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 1,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "ISSUER_IR",
+     "error": ""
+    },
+    {
+     "ticker": "TDG",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "TGT",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 1,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "ISSUER_IR",
+     "error": ""
+    },
+    {
+     "ticker": "TJGC",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "TJX",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 2,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "ISSUER_IR",
+     "error": ""
+    },
+    {
+     "ticker": "TNFA",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "TROW",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "TSLA",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "TTMI",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "TW",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 1,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "WEB_SEARCH",
+     "error": ""
+    },
+    {
+     "ticker": "TXN",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "UNH",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 2,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "ISSUER_IR",
+     "error": ""
+    },
+    {
+     "ticker": "UNP",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 3,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "ISSUER_IR",
+     "error": ""
+    },
+    {
+     "ticker": "UPLD",
+     "status": "COMPLETED",
+     "events": 1,
+     "raw_predictions": 1,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "WEB_SEARCH",
+     "error": ""
+    },
+    {
+     "ticker": "UPS",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 2,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "ISSUER_IR",
+     "error": ""
+    },
+    {
+     "ticker": "URI",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 1,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "ISSUER_IR",
+     "error": ""
+    },
+    {
+     "ticker": "USB",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 3,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "ISSUER_IR",
+     "error": ""
+    },
+    {
+     "ticker": "UUU",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "WEB_SEARCH",
+     "error": ""
+    },
+    {
+     "ticker": "UWHR",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "VABK",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "VATE",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "VGAS",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "VINO",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "VTR",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 2,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "ISSUER_IR",
+     "error": ""
+    },
+    {
+     "ticker": "WAFD",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "WBA",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "WDC",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "WFC",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "ISSUER_IR",
+     "error": ""
+    },
+    {
+     "ticker": "WMT",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "WEB_SEARCH",
+     "error": ""
+    },
+    {
+     "ticker": "WSM",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 1,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "WEB_SEARCH",
+     "error": ""
+    },
+    {
+     "ticker": "XOM",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "ISSUER_IR",
+     "error": ""
+    },
+    {
+     "ticker": "YOSH",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "YUM",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "ISSUER_Q4",
+     "error": ""
+    },
+    {
+     "ticker": "YUMC",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    },
+    {
+     "ticker": "ZYME",
+     "status": "COMPLETED",
+     "events": 0,
+     "raw_predictions": 0,
+     "duration_s": 0.0,
+     "cached": true,
+     "discovery": "NONE",
+     "error": ""
+    }
+   ],
+   "model": {
+    "model_id": "gpt-6.1-sol",
+    "web_search": true,
+    "model_mode": "required"
+   },
+   "coverage_note": "One US session, blind ticker+date tasks; primary = announcements observed in the session; secondary = ex/record/pay/effective dates in the next 30 days. GT-free runtime; no offline repairs."
+  }
+ },
  "note": "GT-free US daily watch. Primary view = announcements observed in the US session; secondary = ex/record/payment/effective dates in the next 45 days. No benchmark/offline-repair numbers are mixed in."
 }

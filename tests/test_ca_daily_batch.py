@@ -83,5 +83,18 @@ class DailySessionTests(unittest.TestCase):
             self.assertIn("2026-10-22", data["snapshots"])
 
 
+    def test_daily_webapp_assets_consistent(self):
+        root = Path(__file__).resolve().parents[1]
+        data = json.loads((root / "webapp/daily_data.json").read_text(encoding="utf-8"))
+        raw = (root / "webapp/daily_data.js").read_text(encoding="utf-8").strip()
+        payload = json.loads(raw.split("=", 1)[1].rstrip(";"))
+        self.assertEqual(payload, data)
+        index = (root / "webapp/index.html").read_text(encoding="utf-8")
+        self.assertIn("daily.html", index)
+        page = (root / "webapp/daily.html").read_text(encoding="utf-8")
+        self.assertIn("daily_data.js", page)
+        self.assertIn("daily.js", page)
+
+
 if __name__ == "__main__":
     unittest.main()

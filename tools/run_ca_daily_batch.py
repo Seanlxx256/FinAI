@@ -147,6 +147,91 @@ def _is_substantive_prediction(p: dict) -> bool:
         return True
     return False
 
+
+_GENERIC_IR_SEGMENTS = {
+    "stock-information", "stock-info", "stock-quote", "stock-quote-and-chart",
+    "dividend-history", "dividends", "shareholder-information", "events-and-presentations",
+    "events-presentations", "corporate-governance", "financial-information",
+    "annual-reports", "annual-report", "sec-filings", "sec-filings-and-reports",
+    "investor-information", "news-events", "media-resources", "email-alerts",
+}
+
+
+def _is_generic_ir_page(url: str) -> bool:
+    """IR tool/index pages are not announcements even when fetched on as_of."""
+    from urllib.parse import urlsplit
+    try:
+        parts = urlsplit(url)
+    except ValueError:
+        return True
+    segs = [x.lower() for x in (parts.path or "").split("/") if x]
+    if any(x in _GENERIC_IR_SEGMENTS for x in segs):
+        return True
+    return (parts.path or "").lower().endswith(
+        ("/dividends", "/dividend-history", "/stock-information", "/stock-info"))
+
+
+def _sec_accession_year(url: str) -> int | None:
+    m = re.search(r"/(\d{18})/", url) or re.search(r"/(\d{10}-\d{2}-\d{6})/", url)
+    if not m:
+        return None
+    acc = m.group(1).replace("-", "")
+    try:
+        return 2000 + int(acc[10:12])
+    except ValueError:
+        return None
+
+
+def _trusted_source_urls(out_dir: Path) -> set[str]:
+    """URLs whose publication date was actually verified by capture diagnostics."""
+    trusted: set[str] = set()
+    diag_dir = out_dir / "source-diagnostics"
+    if not diag_dir.exists():
+        return trusted
+    for fp in diag_dir.glob("*.json"):
+        try:
+            d = json.loads(fp.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if fp.name.endswith(".web-search.json"):
+            for x in d.get("selected") or []:
+                if x.get("url"):
+                    trusted.add(x["url"])
+        elif fp.name.endswith(".exchange-notice.json"):
+            a = d.get("audit") or {}
+            if a.get("created_prediction") or a.get("changed_fields"):
+                if a.get("url"):
+                    trusted.add(a["url"])
+        else:
+            for sec in d.get("securities") or []:
+                for x in (sec.get("ir") or {}).get("dated_articles") or []:
+                    if x.get("url"):
+                        trusted.add(x["url"])
+    return trusted
+
+
+def _has_trusted_daily_source(p: dict, trusted: set[str], as_of: str) -> bool:
+    """Daily primary requires a dated announcement source, not a generic IR page.
+
+    SEC/Q4/dated-IR/web-search-selected URLs qualify; old SEC accessions (more
+    than one calendar year before as_of) and IR tool/landing pages do not.
+    """
+    from urllib.parse import urlsplit
+    for src in p.get("sources") or []:
+        url = str(src.get("url") or "")
+        if not url or _is_generic_ir_page(url):
+            continue
+        host = (urlsplit(url).hostname or "").lower()
+        if host in ("www.sec.gov", "sec.gov", "data.sec.gov"):
+            year = _sec_accession_year(url)
+            if year is not None and year < int(as_of[:4]) - 1:
+                continue
+            return True
+        if url in trusted:
+            return True
+    return False
+
+
 def _status_for_prediction(p: dict) -> str:
     state = str(p.get("case_state") or "")
     if state == "awaiting_event_signoff":
@@ -266,11 +351,16 @@ def build_snapshot(as_of: str, pool: list[str], per_ticker: list[dict], events: 
 def _summary_counts(snapshot: dict) -> None:
     by_type: dict[str, int] = {}
     by_change: dict[str, int] = {}
+    by_suppressed: dict[str, int] = {}
     for e in snapshot.get("events") or []:
         by_type[e.get("action_type")] = by_type.get(e.get("action_type"), 0) + 1
         by_change[e.get("change")] = by_change.get(e.get("change"), 0) + 1
     snapshot["summary"]["by_action_type"] = by_type
     snapshot["summary"]["by_change"] = by_change
+    for x in snapshot.get("suppressed_events") or []:
+        reason = str(x.get("reason") or "unknown")
+        by_suppressed[reason] = by_suppressed.get(reason, 0) + 1
+    snapshot["summary"]["suppressed_by_reason"] = by_suppressed
 
 
 # ---------------------------------------------------------------------------
@@ -512,12 +602,19 @@ def coord_main(argv: list[str]) -> int:
             raw = d.get("predictions") or []
             raw_events += len(raw)
             kept = 0
+            trusted_sources = _trusted_source_urls(Path(r["out_dir"]))
             for pred in raw:
                 if not _is_substantive_prediction(pred):
                     suppressed.append({"ticker": r["ticker"], "action_type": pred.get("action_type"),
                                        "case_state": pred.get("case_state"),
                                        "issues": pred.get("issues") or [],
                                        "reason": "no_substantive_action_field"})
+                    continue
+                if not _has_trusted_daily_source(pred, trusted_sources, as_of):
+                    suppressed.append({"ticker": r["ticker"], "action_type": pred.get("action_type"),
+                                       "case_state": pred.get("case_state"),
+                                       "issues": pred.get("issues") or [],
+                                       "reason": "untrusted_or_generic_source"})
                     continue
                 events.append(_event_record(pred, r["ticker"], as_of))
                 kept += 1

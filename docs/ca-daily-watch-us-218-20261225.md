@@ -92,8 +92,14 @@ python3 tools/build_daily_webapp.py
 - **Known MVP gaps:** US exchange holidays are not in the calendar yet (weekday
   only; holiday runs simply find no new session data — add an explicit holiday
   calendar later); no cross-day event ledger is merged yet (snapshots compare
-  event keys/fields; follow-up updates need the shared ledger later); full-pool
-  web-search cost/latency has not yet been measured end-to-end.
+  event keys/fields; follow-up updates need the shared ledger later).
+- **Measured cost gate (2026-12-24 full run):** web-search fallback triggered in
+  172 of 218 tickers (157 did all three queries and selected 0 docs), 963
+  web_search tool calls, 748 model calls and **6,367,885 charged tokens** for a
+  65.6-minute wall. Most of this is empty-capture web search; do not load the
+  daily schedule with web search on until a budget/candidate gate is added.
+  The 2026-12-24 snapshot was produced with web search on; keep it as the
+  measured baseline for that configuration.
 
 ## GitHub Pages
 
@@ -119,5 +125,14 @@ python3 tools/build_daily_webapp.py
   substantive events; 3 raw low-evidence predictions (JNJ split, KO cash,
   KO merger) were suppressed by the substantive gate. Wall 168s (max worker),
   web-search fallback ran for AAPL/XOM.
+- **Full 218-ticker run (2026-12-24):** 218/218 completed, 0 failed/timeout;
+  86 raw predictions → **2 events** after the substantive + trustworthy-source
+  gates (84 suppressed: 55 no substantive action field, 29 untrusted/generic
+  source): **RWT REGULAR_CASH_DIVIDEND** (SEC 8-K; $0.02, record 12/24, pay
+  12/31) and **UPLD DELISTING** (SEC 8-K; Nasdaq, effective 12/28).
+  Worker-time sum 262.3 min → ~65.6 min wall at 4 workers; mean 72.2s/ticker.
+  The full run wrote `reports/ca-daily/2026-12-24/summary.json`,
+  `webapp/daily_data.*`, and the Daily Watch page reads it. The raw loop on a
+  no-event day is noisy; the two gates are essential.
 - Tests: `python3 -m unittest tests.test_ca_daily_batch tests.test_ca_web_fallback`
   and the full suite must stay green.

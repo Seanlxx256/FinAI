@@ -52,6 +52,11 @@ def main() -> None:
         if ptr_blind and blind.resolve() != ptr_blind.resolve():
             stale.append(f"webapp blind suite built from {ptr.get('blind_run_dir')}, latest blind source is {portable_path(blind)}")
 
+    daily_latest = ROOT / "reports/ca-daily/latest.json"
+    daily_data = ROOT / "webapp/daily_data.json"
+    if daily_latest.exists() and (not daily_data.exists() or daily_data.stat().st_mtime + 2 < daily_latest.stat().st_mtime):
+        stale.append("US daily watch snapshot newer than webapp/daily_data.json; run tools/build_daily_webapp.py")
+
     for rel in (
         "reports/ca-11-blind-snapshot/evaluation.json",
         "reports/ca-11-blind-snapshot/predictions.jsonl",
