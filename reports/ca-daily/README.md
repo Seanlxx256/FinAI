@@ -21,3 +21,5 @@ the frozen 218-ticker pool (`data/watchlists/us-daily-watch-v1`).
   Form 25 2026-12-18) resurfacing because their text mentioned 12/24 as a future
   record/last-trading date. This is why daily now rejects web-selected SEC URLs
   unless their date is independently proven, and why web search is opt-in.
+
+Canonical operational repo: `~/Projects/FinAI` (relocated out of Desktop on 2026-12-25 for launchd TCC access).

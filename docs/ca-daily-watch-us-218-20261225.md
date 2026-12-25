@@ -90,12 +90,15 @@ python3 tools/build_daily_webapp.py
 - macOS: `bash tools/install_ca_daily_launchd.sh --load` installs
   `~/Library/LaunchAgents/com.finai.ca-daily.plist`; logs go under
   `runs/ca-daily/us-daily-watch-v1/logs/`.
-- **Current host status:** the LaunchAgent is installed/loaded, but a kickstart
-  exited 126: macOS TCC denied the launchd shell access to the repo under
-  `~/Desktop/...` (`getcwd: Operation not permitted` / script Operation not
-  permitted). Grant `/bin/bash` (or the configured Python) **Full Disk Access**,
-  or move the repo to a non-Desktop path and reinstall. Until then unattended
-  launchd execution is blocked; manual `bash tools/run_ca_daily_batch.sh` works.
+- **Current host status (2026-12-25):** the repo was relocated from
+  `~/Desktop/QIS/runs/model-local/combined-ca` to **`~/Projects/FinAI`** and the
+  LaunchAgent was reinstalled for the new path. A kickstart now succeeds
+  (`last exit code = 0`; cached 2026-12-24 run rebuilt 218/218, 0 events). The
+  agent runs `/Library/Frameworks/Python.framework/Versions/3.14/bin/python3
+  /Users/slxx256/Projects/FinAI/tools/run_ca_daily_batch.py --workers 4` with
+  `WorkingDirectory=/tmp` and a daily 09:30 schedule; no Full Disk Access grant
+  is needed once the repo is outside Desktop. The old Desktop copy remains as
+  a historical archive with the older large run caches.
 - Cron alternative: `30 9 * * 2-6 cd <repo> && bash tools/run_ca_daily_batch.sh`.
 - **Known MVP gaps:** no cross-day event ledger is merged yet (snapshots compare
   event keys/fields; follow-up updates need the shared ledger later).
@@ -154,7 +157,8 @@ python3 tools/build_daily_webapp.py
 - Added an NYSE-style regular-holiday calendar (MLK/Presidents/Good Friday/
   Memorial/Juneteenth/Independence/Labor/Thanksgiving/Christmas, observed
   dates) so a 09:30 run on a holiday resolves to the previous US session.
-- The LaunchAgent install was validated by `launchctl print` (loaded, calendar
-  09:30) but its kickstart hit the macOS TCC Desktop-access block above; this
-  must be resolved (or use a non-Desktop runner) before calling it
-  unattended production.
+- After relocating the repo to `~/Projects/FinAI`, the LaunchAgent kickstart
+  succeeded end-to-end (`last exit code = 0`, snapshot rebuilt, webapp data
+  rebuilt). Daily 09:30 launchd execution is now operational on this host; the
+  per-session model run begins at the next scheduled time (2026-12-26 09:30
+  Asia/Shanghai resolves the Christmas holiday to the 2026-12-24 session).
