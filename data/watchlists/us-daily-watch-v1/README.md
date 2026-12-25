@@ -1,16 +1,18 @@
-# US Daily Watch Pool v1 — 198 US tickers
+# US Daily Watch Pool v1 — 218 US tickers
 
-This frozen pool is the union of all **completed US evaluation datasets** already produced in this repo:
+Frozen pool of **all US names with completed US work** in this repo. It supersedes the narrower 198-ticker main-evaluation union by adding the 20 US names from older research/acceptance/feedback watchlists.
 
-- CA11 candidate benchmark: 170 unique tickers (229 rows)
-- Legacy US dividend benchmark: 45 unique tickers (+9)
-- US dividend holdout: 20 unique tickers (+19)
-- Non-dividend PIT: 17 unique tickers (+0)
-- JGLO US-46 watchlist: 46 tickers, fully covered by the union (no additions)
+- Main US evaluation datasets union: **198** unique tickers (CA229: 170, legacy US dividend: 45, US holdout: 20, non-dividend PIT: 17)
+- JGLO US-46: fully covered by the base union
+- Auxiliary US research/acceptance/feedback watchlists: **20** additional tickers:
+  - `research50-transfer`: 2 (2 new)
+  - `us-dividend-acceptance-01`: 6 (6 new)
+  - `us-dividend-feedback-holdout`: 4 (3 new)
+  - `us-dividend-origin-holdout`: 5 (5 new)
+  - `us-evidence-binding-check`: 4 (4 new)
 
-**Total: 198 unique US tickers.**
+**Total: 218 unique US tickers.**
 
-Excluded from v1: 20 tickers that only appear in auxiliary watchlists without completed evaluation results:
-ADP, AFL, BBY, BKE, BRK-B, CME, CSCO, CVX, DECK, DRI, DUK, EMR, HSY, KO, KTB, ORLY, PLOW, RSG, TROW, WSM
+Excluded: Canada/expanded Canada and AU/HK English-pilot tickers; LASE (only an invalid operational candidate, not a valid CA positive).
 
-CA and other-market suites are excluded. See `manifest.json` for counts and source files.
+See `manifest.json` for source lists and counts. This is the frozen universe only; CIK/issuer/host policy is the next step.

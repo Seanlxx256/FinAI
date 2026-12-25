@@ -1,83 +1,116 @@
 {
   "id": "us-daily-watch-v1",
   "region": "US",
-  "count": 198,
+  "count": 218,
   "created": "2026-12-25",
-  "basis": "Union of all completed US evaluation datasets and the JGLO US-46 universe in this repo; excludes CA/English/other-market suites and auxiliary unrun watchlists.",
+  "updated": "2026-12-25",
+  "basis": "Union of all US names with completed US work in this repo: main US evaluation datasets, JGLO US-46, and auxiliary US research/acceptance/feedback watchlists. Canada/English/other-market suites are excluded. LASE (invalid operational candidate) is excluded.",
+  "base_evaluated_us_union": 198,
   "contributions": {
-    "ca11_candidate_229_unique_tickers": 170,
-    "legacy_us_dividend_unique_tickers": 45,
-    "us_dividend_holdout_unique_tickers": 20,
-    "non_dividend_pit_unique_tickers": 17,
-    "jglo_us_46": 46,
-    "jglo_included": 46,
-    "new_from_legacy_us": [
-      "AMD",
-      "AMZN",
-      "ANET",
-      "AZO",
-      "BURL",
-      "CRWD",
-      "EW",
-      "PLTR",
-      "TSLA"
+    "ca11_candidate_229": 170,
+    "legacy_us_dividend": 45,
+    "us_dividend_holdout_20": 20,
+    "non_dividend_pit": 17,
+    "jglo_us_46": 46
+  },
+  "auxiliary_us_watchlists": {
+    "research50-transfer": {
+      "count": 2,
+      "new_vs_base": 2,
+      "tickers": [
+        "ADP",
+        "AFL"
+      ]
+    },
+    "us-dividend-acceptance-01": {
+      "count": 6,
+      "new_vs_base": 6,
+      "tickers": [
+        "BKE",
+        "CME",
+        "DECK",
+        "KTB",
+        "ORLY",
+        "PLOW"
+      ]
+    },
+    "us-dividend-feedback-holdout": {
+      "count": 4,
+      "new_vs_base": 3,
+      "tickers": [
+        "EMR",
+        "HSY",
+        "KO",
+        "MSFT"
+      ]
+    },
+    "us-dividend-origin-holdout": {
+      "count": 5,
+      "new_vs_base": 5,
+      "tickers": [
+        "BBY",
+        "DRI",
+        "RSG",
+        "TROW",
+        "WSM"
+      ]
+    },
+    "us-evidence-binding-check": {
+      "count": 4,
+      "new_vs_base": 4,
+      "tickers": [
+        "BRK-B",
+        "CSCO",
+        "CVX",
+        "DUK"
+      ]
+    }
+  },
+  "auxiliary_new_tickers": [
+    "ADP",
+    "AFL",
+    "BBY",
+    "BKE",
+    "BRK-B",
+    "CME",
+    "CSCO",
+    "CVX",
+    "DECK",
+    "DRI",
+    "DUK",
+    "EMR",
+    "HSY",
+    "KO",
+    "KTB",
+    "ORLY",
+    "PLOW",
+    "RSG",
+    "TROW",
+    "WSM"
+  ],
+  "excluded": {
+    "other_markets": [
+      "canada legacy/expanded",
+      "AU/HK english pilot"
     ],
-    "new_from_holdout": [
-      "ABT",
-      "BAX",
-      "BLK",
-      "CAT",
-      "CPB",
-      "ETN",
-      "GIS",
-      "GS",
-      "HLT",
-      "LMT",
-      "MDT",
-      "MO",
-      "PCAR",
-      "QCOM",
-      "SO",
-      "TGT",
-      "TJX",
-      "TXN",
-      "UPS"
-    ],
-    "new_from_pit": [],
-    "new_from_jglo": [],
-    "auxiliary_watchlists_not_included": [
-      "ADP",
-      "AFL",
-      "BBY",
-      "BKE",
-      "BRK-B",
-      "CME",
-      "CSCO",
-      "CVX",
-      "DECK",
-      "DRI",
-      "DUK",
-      "EMR",
-      "HSY",
-      "KO",
-      "KTB",
-      "ORLY",
-      "PLOW",
-      "RSG",
-      "TROW",
-      "WSM"
+    "invalid_operational_candidate": [
+      "LASE"
     ]
   },
   "notes": [
     "CA229 has 229 reference rows but 170 unique tickers.",
-    "JGLO-46 is fully covered by the union (37 in CA229, 9 via legacy US).",
-    "The 20 auxiliary-watchlist US tickers are not in any completed evaluation result and are left out of v1 pending an explicit decision/run.",
-    "This is a frozen universe only; CIK/issuer/host policy will be generated in the daily policy step."
+    "JGLO-46 is fully included.",
+    "LASE appeared only in a discarded operational candidate and is not a valid positive CA case."
   ],
   "source_files": [
     "reports/ca-live-baseline-snapshot-20261225/task-meta.json",
     "webapp/data.json",
     "reports/non-dividend-pit-results.jsonl",
-    "data/watchlists/jglo-us-46/universe.txt"
+    "data/watchlists/jglo-us-46/universe.txt",
+    "data/watchlists/research50-transfer/universe.txt",
+    "data/watchlists/us-dividend-acceptance-01/universe.txt",
+    "data/watchlists/us-dividend-feedback-holdout/universe.txt",
+    "data/watchlists/us-dividend-origin-holdout/universe.txt",
+    "data/watchlists/us-evidence-binding-check/universe.txt"
   ]
 }
