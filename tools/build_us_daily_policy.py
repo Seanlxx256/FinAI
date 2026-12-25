@@ -115,7 +115,7 @@ def build(universe: Path, runtime: bool = True) -> dict:
             "workers": 4,
             "model_mode": "required",
             "model_env": ".env.ca-evidence",
-            "web_search_default": True,
+            "web_search_default": False,
             "budgets": {
                 "max_model_calls": 8,
                 "max_model_tokens": 60000,
@@ -127,7 +127,7 @@ def build(universe: Path, runtime: bool = True) -> dict:
             "notes": [
                 "GT-free inputs only: ticker + as_of date; no announcement date, family, answer URL or GT fields.",
                 "Daily primary rows require at least one substantive action-specific field; low-evidence predictions are retained in suppressed_events for audit, not shown as primary events.",
-                "Web-search fallback and exchange-notice recovery are on by default; full-pool web-search cost/latency still needs a measured budget gate.",
+                "Exchange-notice recovery is on; full-pool web search is opt-in (--web-search) because the measured 2026-12-24 full run spent 6.37M tokens on it before a candidate/budget gate exists.",
                 "MVP calendar is weekday-based; US exchange holidays are not yet excluded.",
             ],
         }

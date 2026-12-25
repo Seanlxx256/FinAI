@@ -51,20 +51,77 @@ def _now_iso() -> str:
     return dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
 
+def _easter_sunday(year: int) -> dt.date:
+    """Anonymous Gregorian Easter algorithm (for Good Friday)."""
+    a, b, c = year % 19, year // 100, year % 100
+    d, e = b // 4, b % 4
+    f = (b + 8) // 25
+    g = (b - f + 1) // 3
+    h = (19 * a + b - d - g + 15) % 30
+    i, k = c // 4, c % 4
+    l = (32 + 2 * e + 2 * i - h - k) % 7
+    m = (a + 11 * h + 22 * l) // 451
+    month = (h + l - 7 * m + 114) // 31
+    day = (h + l - 7 * m + 114) % 31 + 1
+    return dt.date(year, month, day)
+
+
+def _nth_weekday(year: int, month: int, weekday: int, n: int) -> dt.date:
+    d = dt.date(year, month, 1)
+    d += dt.timedelta(days=(weekday - d.weekday()) % 7)
+    return d + dt.timedelta(days=7 * (n - 1))
+
+
+def _last_weekday(year: int, month: int, weekday: int) -> dt.date:
+    d = dt.date(year, month + 1, 1) - dt.timedelta(days=1) if month < 12 else dt.date(year, 12, 31)
+    d -= dt.timedelta(days=(d.weekday() - weekday) % 7)
+    return d
+
+
+def _observed(d: dt.date) -> dt.date:
+    if d.weekday() == 5:
+        return d - dt.timedelta(days=1)
+    if d.weekday() == 6:
+        return d + dt.timedelta(days=1)
+    return d
+
+
+def us_market_holidays(year: int) -> set[dt.date]:
+    """NYSE-style regular US equity holidays (observed dates included)."""
+    easter = _easter_sunday(year)
+    days = {
+        _observed(dt.date(year, 1, 1)),
+        _nth_weekday(year, 1, 0, 3),          # MLK
+        _nth_weekday(year, 2, 0, 3),          # Presidents
+        easter - dt.timedelta(days=2),        # Good Friday
+        _last_weekday(year, 5, 0),            # Memorial
+        _observed(dt.date(year, 6, 19)),      # Juneteenth
+        _observed(dt.date(year, 7, 4)),       # Independence
+        _nth_weekday(year, 9, 0, 1),          # Labor
+        _nth_weekday(year, 11, 3, 4),         # Thanksgiving
+        _observed(dt.date(year, 12, 25)),     # Christmas
+    }
+    return days
+
+
+def is_us_market_holiday(day: dt.date) -> bool:
+    return day in us_market_holidays(day.year)
+
+
 def latest_us_session(now: dt.datetime | None = None) -> dt.date:
     """Last completed US weekday session at ``now`` (US/Eastern).
 
-    MVP calendar is weekday-based; exchange holidays are not treated specially
-    here.  A 09:30 Asia/Shanghai run maps to the previous US evening and thus
-    returns that US session date.  Pass --as-of to override explicitly.
+    A 09:30 Asia/Shanghai run maps to the previous US evening and thus returns
+    that US session date.  Regular NYSE-style holidays are skipped.  Pass
+    --as-of to override explicitly.
     """
     from zoneinfo import ZoneInfo
     now_et = (now or dt.datetime.now(dt.timezone.utc)).astimezone(ZoneInfo("America/New_York"))
     day = now_et.date()
-    if now_et.weekday() < 5 and (now_et.hour, now_et.minute) >= (16, 0):
+    if now_et.weekday() < 5 and (now_et.hour, now_et.minute) >= (16, 0) and not is_us_market_holiday(day):
         return day
     day -= dt.timedelta(days=1)
-    while day.weekday() >= 5:
+    while day.weekday() >= 5 or is_us_market_holiday(day):
         day -= dt.timedelta(days=1)
     return day
 
@@ -409,7 +466,8 @@ def worker_main(argv: list[str]) -> int:
     ap.add_argument("--runtime", type=Path, required=True)
     ap.add_argument("--model", choices=("required", "auto", "off"), default="required")
     ap.add_argument("--model-env", default=str(ROOT / ".env.ca-evidence"))
-    ap.add_argument("--web-search", dest="web_search", action="store_true", default=True)
+    ap.add_argument("--web-search", dest="web_search", action="store_true", default=False,
+                    help="opt-in: web-search enrichment for empty captures (measured expensive on full pool)")
     ap.add_argument("--no-web-search", dest="web_search", action="store_false")
     args = ap.parse_args(argv)
 
@@ -500,7 +558,8 @@ def coord_main(argv: list[str]) -> int:
     ap.add_argument("--run-root", type=Path, default=DEFAULT_RUN_ROOT)
     ap.add_argument("--model", choices=("required", "auto", "off"), default="required")
     ap.add_argument("--model-env", default=str(ROOT / ".env.ca-evidence"))
-    ap.add_argument("--web-search", dest="web_search", action="store_true", default=True)
+    ap.add_argument("--web-search", dest="web_search", action="store_true", default=False,
+                    help="opt-in: web-search enrichment for empty captures (measured expensive on full pool)")
     ap.add_argument("--no-web-search", dest="web_search", action="store_false")
     ap.add_argument("--force", action="store_true", help="rerun tickers even when result.json exists")
     ap.add_argument("--dry-run", action="store_true")

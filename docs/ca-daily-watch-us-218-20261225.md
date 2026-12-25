@@ -39,8 +39,9 @@ the current blind CA loop, and publish a Daily Watch view in the static webapp
 3. Spawn up to 4 isolated worker subprocesses (shared source cache, per-ticker
    output/logs) calling the current `_run_one_task` with a one-day task:
    `ticker`, `announcement_date=as_of`, `window=[as_of, as_of]`.
-   - current loop settings: pypdf, exchange-notice recovery, web-search fallback,
-     8 model calls / 60k tokens / 4 actions / 2 plans / 30s per ticker.
+   - current loop settings: pypdf, exchange-notice recovery, 8 model calls /
+     60k tokens / 4 actions / 2 plans / 30s per ticker. Web-search fallback is
+     **opt-in** (`--web-search`) after the measured full-pool cost below.
    - no GT manifest or reference IDs are involved.
 4. Reduce predictions into a daily snapshot:
    - primary `events`: predictions with at least one action-specific
@@ -83,15 +84,20 @@ python3 tools/build_daily_webapp.py
 
 - Intended schedule: **Tuesday–Saturday 09:30 Asia/Shanghai** = Monday–Friday
   US sessions at ~21:30 ET (EDT) / 20:30 ET (EST), after US close and after-hours
-  releases. `--as-of` is computed in `America/New_York`.
+  releases. `--as-of` is computed in `America/New_York`, with NYSE-style US
+  holidays skipped (`us_market_holidays`).
 - `tools/run_ca_daily_batch.sh` guards Tue–Sat (override with `CA_DAILY_FORCE=1`).
 - macOS: `bash tools/install_ca_daily_launchd.sh --load` installs
   `~/Library/LaunchAgents/com.finai.ca-daily.plist`; logs go under
   `runs/ca-daily/us-daily-watch-v1/logs/`.
+- **Current host status:** the LaunchAgent is installed/loaded, but a kickstart
+  exited 126: macOS TCC denied the launchd shell access to the repo under
+  `~/Desktop/...` (`getcwd: Operation not permitted` / script Operation not
+  permitted). Grant `/bin/bash` (or the configured Python) **Full Disk Access**,
+  or move the repo to a non-Desktop path and reinstall. Until then unattended
+  launchd execution is blocked; manual `bash tools/run_ca_daily_batch.sh` works.
 - Cron alternative: `30 9 * * 2-6 cd <repo> && bash tools/run_ca_daily_batch.sh`.
-- **Known MVP gaps:** US exchange holidays are not in the calendar yet (weekday
-  only; holiday runs simply find no new session data — add an explicit holiday
-  calendar later); no cross-day event ledger is merged yet (snapshots compare
+- **Known MVP gaps:** no cross-day event ledger is merged yet (snapshots compare
   event keys/fields; follow-up updates need the shared ledger later).
 - **Measured cost gate (2026-12-24 full run):** web-search fallback triggered in
   172 of 218 tickers (157 did all three queries and selected 0 docs), 963
@@ -99,7 +105,8 @@ python3 tools/build_daily_webapp.py
   65.6-minute wall. Most of this is empty-capture web search; do not load the
   daily schedule with web search on until a budget/candidate gate is added.
   The 2026-12-24 snapshot was produced with web search on; keep it as the
-  measured baseline for that configuration.
+  measured baseline for that configuration. The batch CLI and scheduler wrapper
+  now default to **no web search**; pass `--web-search` for targeted/gated runs.
 
 ## GitHub Pages
 
@@ -136,3 +143,10 @@ python3 tools/build_daily_webapp.py
   no-event day is noisy; the two gates are essential.
 - Tests: `python3 -m unittest tests.test_ca_daily_batch tests.test_ca_web_fallback`
   and the full suite must stay green.
+- Added an NYSE-style regular-holiday calendar (MLK/Presidents/Good Friday/
+  Memorial/Juneteenth/Independence/Labor/Thanksgiving/Christmas, observed
+  dates) so a 09:30 run on a holiday resolves to the previous US session.
+- The LaunchAgent install was validated by `launchctl print` (loaded, calendar
+  09:30) but its kickstart hit the macOS TCC Desktop-access block above; this
+  must be resolved (or use a non-Desktop runner) before calling it
+  unattended production.

@@ -16,4 +16,6 @@ if [ -f .env.ca-evidence ]; then
   set -a; . ./.env.ca-evidence; set +a
 fi
 mkdir -p runs/ca-daily/us-daily-watch-v1/logs
-exec python3 -u tools/run_ca_daily_batch.py "$@"
+PYTHON_BIN="${CA_DAILY_PYTHON:-/Library/Frameworks/Python.framework/Versions/3.14/bin/python3}"
+if [ ! -x "$PYTHON_BIN" ]; then PYTHON_BIN="$(command -v python3 || true)"; fi
+exec "$PYTHON_BIN" -u tools/run_ca_daily_batch.py "$@"

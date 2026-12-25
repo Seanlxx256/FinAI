@@ -11,6 +11,7 @@ from tools.run_ca_daily_batch import (
     _is_substantive_prediction,
     _upcoming_dates,
     build_snapshot,
+    is_us_market_holiday,
     latest_us_session,
 )
 
@@ -37,7 +38,14 @@ class DailySessionTests(unittest.TestCase):
         before = datetime(2026, 12, 24, 15, 30, tzinfo=et)
         self.assertEqual(latest_us_session(before).isoformat(), "2026-12-23")
         sunday = datetime(2026, 12, 27, 12, 0, tzinfo=et)
-        self.assertEqual(latest_us_session(sunday).isoformat(), "2026-12-25")
+        # 2026-12-25 is a US market holiday (Christmas) and the 26th is a weekend.
+        self.assertEqual(latest_us_session(sunday).isoformat(), "2026-12-24")
+
+    def test_us_market_holidays(self):
+        for iso in ("2026-01-01", "2026-01-19", "2026-02-16", "2026-04-03", "2026-05-25",
+                    "2026-06-19", "2026-07-03", "2026-09-07", "2026-11-26", "2026-12-25"):
+            self.assertTrue(is_us_market_holiday(__import__("datetime").date.fromisoformat(iso)), iso)
+        self.assertFalse(is_us_market_holiday(__import__("datetime").date(2026, 12, 24)))
 
     def test_event_record_primary_and_upcoming(self):
         e = _event_record(_pred(), "TEST", "2026-10-22")
