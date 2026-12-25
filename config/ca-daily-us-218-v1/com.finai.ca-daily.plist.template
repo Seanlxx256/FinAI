@@ -5,10 +5,12 @@
   <key>Label</key><string>com.finai.ca-daily</string>
   <key>ProgramArguments</key>
   <array>
-    <string>/bin/bash</string>
-    <string>__REPO__/tools/run_ca_daily_batch.sh</string>
+    <string>__PYTHON__</string>
+    <string>__REPO__/tools/run_ca_daily_batch.py</string>
+    <string>--workers</string>
+    <string>4</string>
   </array>
-  <key>WorkingDirectory</key><string>__REPO__</string>
+  <key>WorkingDirectory</key><string>/tmp</string>
   <key>StartCalendarInterval</key>
   <array>
     <dict><key>Hour</key><integer>9</integer><key>Minute</key><integer>30</integer></dict>
