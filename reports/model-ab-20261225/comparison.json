@@ -1,0 +1,177 @@
+{
+  "date": "2026-12-25",
+  "sample_task_count": 30,
+  "sample_reference_ids": [
+    "CA-stock_split_reverse-01",
+    "CA-stock_split_reverse-05",
+    "CA-stock_split_reverse-08",
+    "CA-buyback_or_tender-01",
+    "CA-demerger_or_spin_off-02",
+    "CA-demerger_or_spin_off-08",
+    "CA-special-cash-01",
+    "CA-special-cash-04",
+    "CA-stock-dividend-01",
+    "CA-stock-dividend-16",
+    "CA-stock-dividend-18",
+    "CA-merger-01",
+    "CA-merger-02",
+    "CA-merger-04",
+    "CA-rights-01",
+    "CA-roc-01",
+    "CA-legacy-dov-div-2026-11-30",
+    "CA-legacy-mar-div-2026-11-19",
+    "CA-legacy-mcd-div-2026-12-01",
+    "CA-legacy-msft-div-finai-2026-12-02",
+    "CA-legacy-nee-div-2026-11-27",
+    "CA-buyback_or_tender-07-later-20241031",
+    "CA-buyback_or_tender-07-later-20251118",
+    "CA-demerger_or_spin_off-05-u1",
+    "CA-rights-01-later-20240306",
+    "CA-special-cash-06-review02-20250918",
+    "CA-rights-07-review02-20250227",
+    "CA-delisting-01",
+    "CA-delisting-03",
+    "CA-suspension-01"
+  ],
+  "sample_groups_detail": {
+    "gpt41mini": {
+      "A": 10,
+      "B": 11,
+      "C": 9
+    },
+    "gpt61sol": {
+      "A": 10,
+      "B": 11,
+      "C": 9
+    },
+    "baseline209_subset": {
+      "A": 13,
+      "B": 10,
+      "C": 7
+    }
+  },
+  "metrics": {
+    "mini": {
+      "event_found": 26,
+      "value_hits": 75,
+      "value_total": 92,
+      "strict_explicit_value_hits": 62,
+      "status_hits": 98,
+      "status_total": 124,
+      "fabricated_fields": 4
+    },
+    "sol": {
+      "event_found": 26,
+      "value_hits": 70,
+      "value_total": 92,
+      "strict_explicit_value_hits": 59,
+      "status_hits": 99,
+      "status_total": 124,
+      "fabricated_fields": 2
+    },
+    "baseline209_subset": {
+      "event_found": 27,
+      "value_hits": 80,
+      "value_total": 92,
+      "strict_explicit_value_hits": 64,
+      "status_hits": 107,
+      "status_total": 124,
+      "fabricated_fields": 2
+    }
+  },
+  "overall": {
+    "mini": {
+      "events": 30,
+      "event_found": 26,
+      "value_hits": 75,
+      "value_total": 92,
+      "strict_explicit_value_hits": 62,
+      "derived_field_count": 13,
+      "direct_evidence_events": 16,
+      "status_hits": 98,
+      "status_total": 124,
+      "fabricated_fields": 4,
+      "event_recall": 0.8666666666666667,
+      "value_accuracy": 0.8152173913043478,
+      "strict_explicit_value_accuracy": 0.6739130434782609,
+      "status_accuracy": 0.7903225806451613,
+      "completeness": {
+        "A": 10,
+        "B": 11,
+        "C": 9,
+        "D": 0,
+        "evaluated": 30,
+        "passed": 21,
+        "accuracy": 0.7,
+        "value_and_status_passed": 16,
+        "complete_with_status_issues": 5,
+        "event_missing": 4,
+        "event_found_fields_incomplete": 5,
+        "metric_version": "required-completeness-v1"
+      }
+    },
+    "sol": {
+      "events": 30,
+      "event_found": 26,
+      "value_hits": 70,
+      "value_total": 92,
+      "strict_explicit_value_hits": 59,
+      "derived_field_count": 12,
+      "direct_evidence_events": 17,
+      "status_hits": 99,
+      "status_total": 124,
+      "fabricated_fields": 2,
+      "event_recall": 0.8666666666666667,
+      "value_accuracy": 0.7608695652173914,
+      "strict_explicit_value_accuracy": 0.6413043478260869,
+      "status_accuracy": 0.7983870967741935,
+      "completeness": {
+        "A": 10,
+        "B": 11,
+        "C": 9,
+        "D": 0,
+        "evaluated": 30,
+        "passed": 21,
+        "accuracy": 0.7,
+        "value_and_status_passed": 18,
+        "complete_with_status_issues": 3,
+        "event_missing": 4,
+        "event_found_fields_incomplete": 5,
+        "metric_version": "required-completeness-v1"
+      }
+    }
+  },
+  "usage": {
+    "mini": {
+      "calls": 113,
+      "cached_calls": 3,
+      "input_tokens": 188714,
+      "output_tokens": 19544
+    },
+    "sol": {
+      "calls": 103,
+      "cached_calls": 2,
+      "input_tokens": 236003,
+      "output_tokens": 18368
+    }
+  },
+  "wall_seconds": {
+    "mini": 283.04,
+    "sol": 356.97
+  },
+  "smoke_daily": {
+    "mini": {
+      "tickers": [
+        "NEE",
+        "SCHW",
+        "WDC"
+      ],
+      "events": 3,
+      "completed": 3,
+      "raw_predictions": 3,
+      "suppressed": 0,
+      "wall_seconds": 120.5
+    },
+    "sol_reference": "3/3 earlier on same as_of 2026-10-22"
+  }
+}
