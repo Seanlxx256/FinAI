@@ -24,7 +24,7 @@ the current blind CA loop, and publish a Daily Watch view in the static webapp
 | `config/ca-daily-us-218-v1/policy.json` | frozen issuer CIK/name/hosts + official source policy |
 | `config/ca-daily-us-218-v1/runtime.json` | budgets, schedule definition, notes |
 | `tools/run_ca_daily_batch.py` | coordinator + per-ticker worker (GT-free daily run) |
-| `tools/run_ca_daily_batch.sh` | Tue–Sat cron/launchd wrapper |
+| `tools/run_ca_daily_batch.sh` | manual wrapper (also usable by optional launchd) |
 | `tools/build_daily_webapp.py` | builds `webapp/daily_data.{json,js}` from `reports/ca-daily/*/summary.json` |
 | `webapp/daily.html`, `webapp/daily.js` | Daily Watch page (separate from benchmark view) |
 | `config/ca-daily-us-218-v1/com.finai.ca-daily.plist.template` | launchd template |
@@ -82,40 +82,38 @@ python3 tools/build_daily_webapp.py
 
 ## Scheduling
 
-- Intended schedule: **Tuesday–Saturday 09:30 Asia/Shanghai** = Monday–Friday
-  US sessions at ~21:30 ET (EDT) / 20:30 ET (EST), after US close and after-hours
-  releases. `--as-of` is computed in `America/New_York`, with NYSE-style US
-  holidays skipped (`us_market_holidays`).
-- `tools/run_ca_daily_batch.sh` guards Tue–Sat (override with `CA_DAILY_FORCE=1`).
-- macOS: `bash tools/install_ca_daily_launchd.sh --load` installs
-  `~/Library/LaunchAgents/com.finai.ca-daily.plist`; logs go under
-  `runs/ca-daily/us-daily-watch-v1/logs/`.
-- **Current host status (2026-12-25):** the repo was relocated from
-  `~/Desktop/QIS/runs/model-local/combined-ca` to **`~/Projects/FinAI`** and the
-  LaunchAgent was reinstalled for the new path. A kickstart now succeeds
-  (`last exit code = 0`; cached 2026-12-24 run rebuilt 218/218, 0 events). The
-  agent runs `/Library/Frameworks/Python.framework/Versions/3.14/bin/python3
-  /Users/slxx256/Projects/FinAI/tools/run_ca_daily_batch.py --workers 4` with
-  `WorkingDirectory=/tmp` and a daily 09:30 schedule; no Full Disk Access grant
-  is needed once the repo is outside Desktop. The old Desktop worktree and its
-  older 16G run cache were deleted after verification; only its tracked
-  history remains in the new repo and on GitHub.
-- Cron alternative: `30 9 * * 2-6 cd <repo> && bash tools/run_ca_daily_batch.sh`.
+- **Automatic scheduling is DISABLED (2026-12-25, user request).** The
+  LaunchAgent `com.finai.ca-daily` was booted out and its plist renamed to
+  `~/Library/LaunchAgents/com.finai.ca-daily.plist.disabled`; no com.finai job
+  is loaded or scheduled.
+- **Manual daily run (current operating mode):**
+  ```bash
+  cd /Users/slxx256/Projects/FinAI
+  bash tools/run_ca_daily_batch.sh --workers 4 --publish
+  ```
+  This uses the last completed US session (computed in `America/New_York`),
+  runs the full 218 pool, rebuilds `reports/ca-daily` + `webapp/daily_data.*`,
+  commits and pushes; the GitHub Pages workflow deploys. `--publish` is needed
+  for the online update; omit it for a local-only run. Web search is default
+  ON; add `--no-web-search` for ablation.
+- The wrapper guards Tue–Sat (override with `CA_DAILY_FORCE=1`); pass
+  `--as-of YYYY-MM-DD` to override the session date. Use `CA_DAILY_FORCE=1` to
+  bypass the guard on other days.
+- The 09:30 schedule semantics: Tuesday–Saturday 09:30 Asia/Shanghai covers
+  Monday–Friday US sessions after close; US holidays skip to the previous
+  session.
+- **Re-enable automation only if desired:**
+  `bash tools/install_ca_daily_launchd.sh --load` recreates the plist from
+  `config/ca-daily-us-218-v1/com.finai.ca-daily.plist.template` and loads the
+  daily 09:30 job; logs go under `runs/ca-daily/us-daily-watch-v1/logs/`.
+  No cron or GitHub Actions schedule is active.
+- The repo was relocated from `~/Desktop/QIS/runs/model-local/combined-ca` to
+  `~/Projects/FinAI`; before being disabled, a LaunchAgent kickstart succeeded
+  end-to-end (`last exit code = 0`; snapshot/webapp rebuilt; pushed commit;
+  Pages deploy success) with no Full Disk Access needed. The old Desktop
+  worktree and its older 16G run cache were deleted after verification.
 - **Known MVP gaps:** no cross-day event ledger is merged yet (snapshots compare
   event keys/fields; follow-up updates need the shared ledger later).
-- **Measured cost gate (2026-12-24 web-search ablation):** web-search fallback
-  triggered in 172 of 218 tickers (157 did all three queries and selected 0
-  docs), 963 web_search tool calls, 748 model calls and **6,367,885 charged
-  tokens** for a 65.6-minute wall. Most of this is empty-capture web search.
-  After a strict-capture + date-fix iteration, the clean run without web search
-  cost **2 model calls / 1,508 tokens, 0 web-search calls, ~42.7 min wall**
-  (218/218 completed, 0 primary events).
-  The batch CLI and scheduler wrapper briefly defaulted to no web search after
-  this measurement. On 2026-12-25 the default was **restored to web search ON**
-  after review (a no-web 3-case smoke got 2/3 vs 3/3 with web search; 209
-  baseline 206→209). `--no-web-search` remains for controlled ablation. The
-  2026-12-24 snapshot was produced under the earlier off default; without a
-  candidate/budget gate a full pool run still has the measured cost above.
 
 ## GitHub Pages
 
@@ -165,18 +163,17 @@ python3 tools/build_daily_webapp.py
 - Added an NYSE-style regular-holiday calendar (MLK/Presidents/Good Friday/
   Memorial/Juneteenth/Independence/Labor/Thanksgiving/Christmas, observed
   dates) so a 09:30 run on a holiday resolves to the previous US session.
-- After relocating the repo to `~/Projects/FinAI`, the LaunchAgent kickstart
+- Before being disabled on user request, the relocated LaunchAgent kickstart
   succeeded end-to-end with `--publish` (`last exit code = 0`; snapshot +
   webapp data rebuilt; commit `893b2fdeb` pushed; GitHub Actions deploy
-  succeeded; live `/daily.html` HTTP 200). Daily 09:30 launchd execution is now
-  operational on this host; the per-session model run begins at the next
-  scheduled time (2026-12-26 09:30 Asia/Shanghai resolves the Christmas holiday
-  to the 2026-12-24 session).
+  succeeded; live `/daily.html` HTTP 200). The 09:30 automation is now disabled
+  (bootout + plist moved to `.disabled`); only manual runs remain, using the
+  command in Scheduling above.
 - **Known operational limits:** web search is default-on (--no-web-search
   opt-out); full-pool web search was measured at 6.37M tokens, so a
-  candidate/budget gate is still needed; the scheduler reruns the same cached
-  session if
-  kickstarted again; cross-day event ledger is still snapshot-comparison only;
+  candidate/budget gate is still needed; manual reruns reuse the same cached
+  session; no automatic schedule is active; cross-day event ledger is still
+  snapshot-comparison only;
   the old Desktop worktree was deleted on 2026-12-25 after verifying the new
   repo, scheduler, auto-publish and live Pages page. The parent Desktop `QIS`
   main worktree (with unrelated uncommitted main changes/stashes) was left

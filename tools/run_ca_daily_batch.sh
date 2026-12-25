@@ -1,6 +1,6 @@
 #!/bin/bash
-# US Daily Watch batch wrapper.
-# Runs Tuesday-Saturday 09:30 Asia/Shanghai by default (covers Mon-Fri US sessions).
+# US Daily Watch batch wrapper (manual only since 2026-12-25; LaunchAgent disabled).
+# The Tue-Sat guard covers Mon-Fri US sessions; override with CA_DAILY_FORCE=1.
 # Manual: bash tools/run_ca_daily_batch.sh --as-of 2026-12-24
 set -euo pipefail
 cd "$(dirname "$0")/.."
