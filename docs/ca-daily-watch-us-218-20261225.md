@@ -1,0 +1,123 @@
+# US Daily Watch — frozen 218-ticker pool (2026-12-25)
+
+## Goal and scope
+
+Once per US session, monitor the frozen **218 US tickers** with completed US
+work in this repo, discover that session's corporate actions, verify them with
+the current blind CA loop, and publish a Daily Watch view in the static webapp
+(GitHub Pages).
+
+- **Universe:** `data/watchlists/us-daily-watch-v1/universe.txt` (218 unique US
+  tickers; includes JGLO-46 and the 20 auxiliary US names). Not just 46.
+- **Input per ticker:** `(ticker, US session date)` only. No GT, family,
+  announcement-date hint, answer URL, or offline repair.
+- **Primary view:** new announcements observed in the US session.
+- **Secondary view:** ex-date / record / payment / effective dates in the next 45 days.
+- **Not in scope here:** Canada, AU/HK, benchmark accuracy claims.
+
+## Files
+
+| File | Purpose |
+|---|---|
+| `data/watchlists/us-daily-watch-v1/` | frozen pool + provenance manifest |
+| `tools/build_us_daily_policy.py` | builds the GT-free 218-issuer policy/runtime |
+| `config/ca-daily-us-218-v1/policy.json` | frozen issuer CIK/name/hosts + official source policy |
+| `config/ca-daily-us-218-v1/runtime.json` | budgets, schedule definition, notes |
+| `tools/run_ca_daily_batch.py` | coordinator + per-ticker worker (GT-free daily run) |
+| `tools/run_ca_daily_batch.sh` | Tue–Sat cron/launchd wrapper |
+| `tools/build_daily_webapp.py` | builds `webapp/daily_data.{json,js}` from `reports/ca-daily/*/summary.json` |
+| `webapp/daily.html`, `webapp/daily.js` | Daily Watch page (separate from benchmark view) |
+| `config/ca-daily-us-218-v1/com.finai.ca-daily.plist.template` | launchd template |
+| `tools/install_ca_daily_launchd.sh` | renders/install the LaunchAgent (optional `--load`) |
+| `reports/ca-daily/<YYYY-MM-DD>/summary.json` | daily snapshot (written by batch) |
+
+## How a daily run works
+
+1. Determine `as_of`: last completed US/Eastern weekday session at run time
+   (`latest_us_session`); override with `--as-of`.
+2. Load the frozen 218-ticker pool and policy.
+3. Spawn up to 4 isolated worker subprocesses (shared source cache, per-ticker
+   output/logs) calling the current `_run_one_task` with a one-day task:
+   `ticker`, `announcement_date=as_of`, `window=[as_of, as_of]`.
+   - current loop settings: pypdf, exchange-notice recovery, web-search fallback,
+     8 model calls / 60k tokens / 4 actions / 2 plans / 30s per ticker.
+   - no GT manifest or reference IDs are involved.
+4. Reduce predictions into a daily snapshot:
+   - primary `events`: predictions with at least one action-specific
+     substantive field (e.g. dividend amount/date, split ratio, merger target or
+     terms); predictions without such a field are kept in `suppressed_events`
+     for audit, not shown as primary rows.
+   - `change`: `NEW` / `UPDATED` / `UNCHANGED` by comparing event_key & fields
+     to the latest previous snapshot; `first_seen` is preserved.
+   - `upcoming`: dates in fields lying in `[as_of, as_of+45d]` → secondary view.
+   - `per_ticker`: COMPLETED / FAILED / TIMEOUT; `status` is `COMPLETE` only
+     when the full 218 pool was attempted and all workers completed; subsets are
+     labelled `SAMPLE`, failures `PARTIAL`.
+5. Write `reports/ca-daily/<as_of>/summary.json` and `reports/ca-daily/latest.json`;
+   rebuild `webapp/daily_data.js/json` unless `--no-webapp`.
+6. Snapshot history is kept under `reports/ca-daily/` and the Daily Watch page
+   can select dates.
+
+## Commands
+
+```bash
+cd /Users/slxx256/Desktop/QIS/runs/model-local/combined-ca
+
+# dry-run
+python3 tools/run_ca_daily_batch.py --dry-run
+
+# targeted smoke (3 known events on 2026-10-22)
+python3 tools/run_ca_daily_batch.py --as-of 2026-10-22 \
+  --tickers NEE,SCHW,WDC --workers 3 \
+  --run-root runs/ca-daily-smoke/us-daily-watch-v1 \
+  --snapshot-dir /tmp/ca-daily-smoke --no-webapp
+
+# full 218 run (example date; writes reports/ca-daily + webapp daily data)
+python3 tools/run_ca_daily_batch.py --as-of 2026-12-24 --workers 4
+
+# rebuild Daily Watch data from existing snapshots
+python3 tools/build_daily_webapp.py
+```
+
+## Scheduling
+
+- Intended schedule: **Tuesday–Saturday 09:30 Asia/Shanghai** = Monday–Friday
+  US sessions at ~21:30 ET (EDT) / 20:30 ET (EST), after US close and after-hours
+  releases. `--as-of` is computed in `America/New_York`.
+- `tools/run_ca_daily_batch.sh` guards Tue–Sat (override with `CA_DAILY_FORCE=1`).
+- macOS: `bash tools/install_ca_daily_launchd.sh --load` installs
+  `~/Library/LaunchAgents/com.finai.ca-daily.plist`; logs go under
+  `runs/ca-daily/us-daily-watch-v1/logs/`.
+- Cron alternative: `30 9 * * 2-6 cd <repo> && bash tools/run_ca_daily_batch.sh`.
+- **Known MVP gaps:** US exchange holidays are not in the calendar yet (weekday
+  only; holiday runs simply find no new session data — add an explicit holiday
+  calendar later); no cross-day event ledger is merged yet (snapshots compare
+  event keys/fields; follow-up updates need the shared ledger later); full-pool
+  web-search cost/latency has not yet been measured end-to-end.
+
+## GitHub Pages
+
+- Daily data must be in `webapp/` (`webapp/daily_data.js/json`, page/JS) because
+  `.github/workflows/deploy-webapp.yml` triggers only on `webapp/**` changes.
+- After a daily run, commit `reports/ca-daily/<date>/summary.json`,
+  `webapp/daily_data.*`, `webapp/daily.html`, `webapp/daily.js` (and pointer if
+  needed) and push `codex/combined-ca`; Pages deploys automatically.
+- **Blocker:** local `git push` currently fails because no GitHub username /
+  credential is configured. Configure a PAT/credential helper or SSH deploy key
+  before expecting unattended publication. Until then, use
+  `cd webapp && python3 -m http.server 8899` for local display.
+- The Daily Watch page is separate from `webapp/data.json` (209/229 benchmark)
+  and does not alter benchmark rows or tests.
+
+## Validation so far (2026-12-25)
+
+- Pool: **218** unique US tickers; policy has CIK for 215 (3 missing:
+  JMG, MAMK, TCGL), approved hosts for 86; runtime may resolve identities.
+- 3-ticker known-event smoke (2026-10-22, NEE/SCHW/WDC): **3/3 events** found in
+  44.9s with 3 workers (all REGULAR_CASH_DIVIDEND; sample snapshot).
+- 4-ticker no-event smoke (2026-12-24, AAPL/JNJ/KO/XOM): 4/4 completed, 0
+  substantive events; 3 raw low-evidence predictions (JNJ split, KO cash,
+  KO merger) were suppressed by the substantive gate. Wall 168s (max worker),
+  web-search fallback ran for AAPL/XOM.
+- Tests: `python3 -m unittest tests.test_ca_daily_batch tests.test_ca_web_fallback`
+  and the full suite must stay green.

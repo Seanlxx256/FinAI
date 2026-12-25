@@ -295,7 +295,7 @@ def _run_one_task(
             entry={**entry,"ir_home":recovered_home}
             ir_host=urlsplit(recovered_home).netloc
             ir_fetcher=issuer_factory(ir_host)
-    if not daily_runtime and not capture["docs"] and web_model is not None:
+    if not capture["docs"] and web_model is not None:
         from d2d.ca_web_fallback import discover_web_documents
         from d2d.model import SourceType
 

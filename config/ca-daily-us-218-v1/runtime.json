@@ -1,0 +1,29 @@
+{
+  "id": "ca-daily-us-218-v1",
+  "basket_id": "us-daily-watch-v1",
+  "timezone": "America/New_York",
+  "schedule_timezone": "Asia/Shanghai",
+  "schedule": "Tue-Sat 09:30 Asia/Shanghai (after US close)",
+  "primary_view": "new announcements observed in the US session",
+  "secondary_view": "ex/record/payment/effective dates today or upcoming",
+  "as_of": "last completed US session at cutoff",
+  "initial_lookback_days": 1,
+  "workers": 4,
+  "model_mode": "required",
+  "model_env": ".env.ca-evidence",
+  "web_search_default": true,
+  "budgets": {
+    "max_model_calls": 8,
+    "max_model_tokens": 60000,
+    "max_research_actions": 4,
+    "max_research_plans": 2,
+    "max_research_seconds": 30,
+    "max_requests": 80
+  },
+  "notes": [
+    "GT-free inputs only: ticker + as_of date; no announcement date, family, answer URL or GT fields.",
+    "Daily primary rows require at least one substantive action-specific field; low-evidence predictions are retained in suppressed_events for audit, not shown as primary events.",
+    "Web-search fallback and exchange-notice recovery are on by default; full-pool web-search cost/latency still needs a measured budget gate.",
+    "MVP calendar is weekday-based; US exchange holidays are not yet excluded."
+  ]
+}

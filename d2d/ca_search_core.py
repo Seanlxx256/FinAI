@@ -202,8 +202,17 @@ class SharedSearchCore:
         task=SearchTask(ticker,cutoff,start,f'{ticker}-{start}-{cutoff}')
         from tools import run_ca_blind_agent as original
         backend=self.backend or original._run_one_task
+        web_model=None
+        if self.model is not None and self.policy.get('daily',{}).get('web_search'):
+            factory=getattr(getattr(self.model,'client',None),'web_search_client',None)
+            if callable(factory):
+                from .ai.shared_client import SharedClient
+                try:
+                    web_model=SharedClient(self.model.path,factory(),self.model.calls,self.model.tokens)
+                except Exception:
+                    web_model=None
         try:
-            raw=backend(task,sec_fetcher=fetcher,sec_adapter=SecAdapter(fetcher),titles={},builtin_ciks=ids,builtin_homes=homes,shared_model=self.model,cache_dir=self.cache,out_dir=Path(out_dir),access_batch=batch,args=args)
+            raw=backend(task,sec_fetcher=fetcher,sec_adapter=SecAdapter(fetcher),titles={},builtin_ciks=ids,builtin_homes=homes,shared_model=self.model,web_model=web_model,cache_dir=self.cache,out_dir=Path(out_dir),access_batch=batch,args=args)
         except RuntimeError as exc:
             if not budget.exhausted:raise
             raw=dict(documents=[],cases=[],predictions=[],family_runs=[],core_source_row={},core_error=str(exc))

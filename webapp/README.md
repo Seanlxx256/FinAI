@@ -8,6 +8,15 @@
 
 **口径**：这不是离线修补后的 219/229 诊断快照；219 快照仍保留在 [ca-11-blind-snapshot](../reports/ca-11-blind-snapshot/README.md) 供对比。页面数据来自 [ca-live-baseline-snapshot-20261225](../reports/ca-live-baseline-snapshot-20261225/README.md)；GT 仍为 `REVIEW_CANDIDATE_NOT_FROZEN`，冻结指针未改。协议见 [ca-live-baseline-protocol-20261224](../docs/ca-live-baseline-protocol-20261224.md)，详细报告见 [ca-live-baseline-20261225](../reports/ca-live-baseline-20261225/README.md)。本文件下方 2026-12-18 及更早的历史段落保留原貌，当前数字以本段和 `webapp/data.json` 为准。完整评分规范见 [设计文档](../docs/ca-required-completeness-scoring-20261218.md)。
 
+## Daily Watch（US 每日监控）
+
+独立页面：[`daily.html`](daily.html)（从主页右上角 “US Daily Watch →” 进入）。它展示 218 只固定美股池的每日 CA 观察结果，不复用/不改变 209/229 benchmark 分数：
+
+- 主视图：美东某 session 观察到的**新公告**（只展示有 action-specific substantive field 的事件；低证据预测保留在 `suppressed_events` 审计）。
+- 辅视图：`ex_date` / `record_date` / `payment_date` / `effective_date` 在未来 45 天内的事件。
+- 数据来自 `reports/ca-daily/<date>/summary.json`，由 `tools/build_daily_webapp.py` 生成 `webapp/daily_data.{json,js}`。
+- 运行与调度说明见 [docs/ca-daily-watch-us-218-20261225.md](../docs/ca-daily-watch-us-218-20261225.md)。
+
 ## 数据来源（均可复现）
 
 | 数据 | 来源 |

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinAI · US Daily Watch</title>
+<link rel="stylesheet" href="styles.css?v=0f95c60219">
+<style>
+.daily-hero .hero-side{align-items:flex-end}
+.daily-status{display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border:1px solid var(--ink);margin-left:8px}
+.daily-status.COMPLETE{background:var(--ink);color:#fff}
+.daily-status.PARTIAL{background:var(--amber);border-color:var(--amber);color:#111}
+.daily-status.SAMPLE{background:var(--wash);color:var(--ink-2)}
+.daily-status.FAILED{background:var(--red);border-color:var(--red);color:#fff}
+.daily-controls{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap;padding:22px 0 12px;border-bottom:1px solid var(--line)}
+.daily-controls label{display:flex;flex-direction:column;gap:5px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.daily-controls select{min-width:170px}
+.daily-controls .spacer{flex:1}
+.daily-note{font-size:12px;color:var(--muted);padding:12px 0}
+.daily-section{padding:26px 0 8px}
+.daily-section h2{font-size:16px;letter-spacing:.04em;margin:0 0 4px}
+.daily-section h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:22px 0 8px}
+.daily-table{min-width:1180px}
+.daily-table thead th{cursor:default}
+.daily-table tbody tr[data-expand]{cursor:pointer}
+.daily-table tbody tr[data-expand]:hover{background:var(--wash)}
+.daily-table tbody tr.detail-row:hover{background:var(--white)}
+.daily-table tbody tr.detail-row td{padding:0 12px 18px 12px;background:var(--white)}
+.status-pill,.change-pill{display:inline-block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border:1px solid var(--line-strong);white-space:nowrap}
+.status-pill.REVIEW{border-color:var(--red);color:var(--red)}
+.status-pill.AWAITING_SIGNOFF{border-color:var(--ink);color:var(--ink)}
+.change-pill.NEW{background:var(--ink);color:#fff;border-color:var(--ink)}
+.change-pill.UPDATED{background:var(--amber);border-color:var(--amber)}
+.change-pill.UNCHANGED{color:var(--muted)}
+.detail-box{display:grid;grid-template-columns:1.32fr .68fr;gap:24px;padding:14px 0 6px;border-top:1px solid var(--line)}
+.detail-box h4{margin:0 0 8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.kv{width:100%;border-collapse:collapse;min-width:0}
+.kv td{border:0;padding:5px 8px 5px 0;font-size:12px;vertical-align:top}
+.kv td:first-child{color:var(--muted);width:178px;white-space:nowrap}
+.quote{color:var(--ink-2);font-size:11px;margin-left:6px}
+.src-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.src-list a{font-size:12px;word-break:break-all}
+.upcoming{display:flex;gap:4px;flex-wrap:wrap}
+.upcoming .chip{font-size:10px}
+.empty{padding:26px;border:1px dashed var(--line-strong);color:var(--muted);text-align:center;margin:16px 0}
+.coverage-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.coverage-grid div{background:#fff;padding:10px 14px;font-size:12px}
+.coverage-grid b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+details.raw{margin-top:10px}
+details.raw pre{white-space:pre-wrap;font-size:11px;background:var(--wash);padding:12px;border:1px solid var(--line);max-height:360px;overflow:auto}
+.footer-note{padding:30px 0 50px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);margin-top:30px}
+@media(max-width:900px){.detail-box{grid-template-columns:1fr}.coverage-grid{grid-template-columns:repeat(2,1fr)}.hero{flex-direction:column}.daily-hero .hero-side{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand">
+      <span class="brand-mark"></span>
+      <span class="brand-name">FinAI</span>
+      <span class="brand-divider"></span>
+      <span class="brand-sub">US Daily Watch</span>
+    </div>
+    <div class="topbar-meta">
+      <a href="index.html">Benchmark overview</a>
+      <a class="source-badge" href="daily.html">Daily Watch</a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero daily-hero">
+    <div>
+      <p class="eyebrow">GT-FREE · US SESSION · FIRST-PARTY EVIDENCE</p>
+      <h1>US Daily Watch</h1>
+      <p class="lede">Daily corporate-action observation for the frozen US pool. Primary view: new announcements observed in the latest US session. Secondary view: ex-date, record, payment and effective dates coming up. No benchmark GT, no offline repairs.</p>
+    </div>
+    <div class="hero-side">
+      <div class="hero-stat"><span id="d-hero-date">—</span><small>US SESSION DATE</small></div>
+      <div class="hero-stat red"><span id="d-hero-events">—</span><small>EVENTS OBSERVED</small></div>
+    </div>
+  </section>
+
+  <div class="daily-controls">
+    <label>US session
+      <select id="d-date"></select>
+    </label>
+    <label>Status
+      <span id="d-status" class="daily-status">—</span>
+    </label>
+    <label>Basket
+      <span id="d-basket" class="muted" style="padding:8px 0">—</span>
+    </label>
+    <span class="spacer"></span>
+    <span id="d-generated" class="muted"></span>
+  </div>
+  <p class="daily-note" id="d-note"></p>
+
+  <section class="kpis" id="d-kpis"></section>
+
+  <section class="daily-section">
+    <h2>Primary · New announcements observed</h2>
+    <p class="muted">Rows are events observed in this US session from the blind ticker+date loop. All values are evidence-bound predictions and require the normal signoff/review state; this is not a benchmark accuracy score.</p>
+    <div class="toolbar" style="position:static;padding:14px 0 10px">
+      <div class="filters">
+        <label>Ticker<input id="d-f-ticker" type="search" placeholder="e.g. MSFT"></label>
+        <label>CA type<select id="d-f-type"><option value="">All</option></select></label>
+        <label>Status<select id="d-f-status"><option value="">All</option></select></label>
+        <label>Change<select id="d-f-change"><option value="">All</option></select></label>
+        <button id="d-reset" class="btn ghost" type="button">Reset</button>
+      </div>
+      <div class="toolbar-side"><span id="d-row-count" class="muted"></span></div>
+    </div>
+    <div class="table-wrap">
+      <table class="daily-table" aria-label="Daily corporate actions">
+        <thead><tr>
+          <th>Ticker</th><th>CA type</th><th>Announcement</th><th>Key fields</th><th>Confidence</th><th>State</th><th>Change</th><th>Details</th>
+        </tr></thead>
+        <tbody id="d-rows"></tbody>
+      </table>
+      <div id="d-empty" class="empty" hidden>No events match this session/filter.</div>
+    </div>
+  </section>
+
+  <section class="daily-section">
+    <h2>Secondary · Upcoming / effective dates</h2>
+    <p class="muted">Known ex-date, record, payment and effective dates in the next 45 days from events already observed. This is a lifecycle view, not new announcements.</p>
+    <div class="table-wrap">
+      <table style="min-width:820px">
+        <thead><tr><th>Ticker</th><th>CA type</th><th>Date field</th><th>Date</th><th>Days from session</th></tr></thead>
+        <tbody id="d-upcoming"></tbody>
+      </table>
+      <div id="d-upcoming-empty" class="empty" hidden>No upcoming dates in the 45-day window.</div>
+    </div>
+  </section>
+
+  <section class="daily-section">
+    <h2>Coverage &amp; failures</h2>
+    <p class="muted">Coverage is configured-source coverage, not a claim of exhaustive market discovery. Only COMPLETE means every pool ticker was attempted and every worker completed.</p>
+    <div class="coverage-grid" id="d-coverage"></div>
+    <details class="raw" style="margin-top:16px"><summary>All ticker statuses for this session</summary><div id="d-tickers" class="muted" style="padding:10px 0"></div></details>
+  </section>
+
+  <section class="daily-section">
+    <h2>Method</h2>
+    <p class="muted">Each ticker is run independently with only <code>(ticker, US session date)</code> as input through the current blind CA loop: official SEC/issuer capture, routing, research, extraction and evidence gates; exchange/OCC notice recovery and web-search fallback are available for gaps. No announcement date, family, GT value or answer URL is passed. Primary rows are observations from that session; the secondary table only projects already-observed dates. A partial/sample run is labelled as such and must not be read as full-pool coverage.</p>
+  </section>
+
+  <div class="footer-note">US Daily Watch · frozen basket <span id="d-basket-foot">—</span> · data is rebuilt by the daily batch runner and published with the static webapp on GitHub Pages.</div>
+</main>
+<script src="daily_data.js"></script>
+<script src="daily.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+import json
+import tempfile
+import unittest
+from datetime import datetime, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from tools import build_daily_webapp
+from tools.run_ca_daily_batch import (
+    _event_record,
+    _is_substantive_prediction,
+    _upcoming_dates,
+    build_snapshot,
+    latest_us_session,
+)
+
+
+def _pred(amount="0.50", ex="2026-10-29", status="PRESENT", action="REGULAR_CASH_DIVIDEND"):
+    return {
+        "action_type": action,
+        "case_state": "awaiting_event_signoff",
+        "confidence": {"level": "HIGH"},
+        "direct_evidence": True,
+        "fields": {"amount_per_share": amount, "ex_date": ex, "currency": "USD", "status": "announced"},
+        "field_status": {k: status for k in ("amount_per_share", "ex_date", "currency", "status")},
+        "quotes": {"amount_per_share": "$0.50 per share"},
+        "sources": [{"url": "https://www.sec.gov/example", "form": "8-K", "filed": "2026-10-22"}],
+        "issues": [],
+    }
+
+
+class DailySessionTests(unittest.TestCase):
+    def test_latest_us_session_after_close_and_before_close(self):
+        et = ZoneInfo("America/New_York")
+        after = datetime(2026, 12, 24, 16, 30, tzinfo=et)
+        self.assertEqual(latest_us_session(after).isoformat(), "2026-12-24")
+        before = datetime(2026, 12, 24, 15, 30, tzinfo=et)
+        self.assertEqual(latest_us_session(before).isoformat(), "2026-12-23")
+        sunday = datetime(2026, 12, 27, 12, 0, tzinfo=et)
+        self.assertEqual(latest_us_session(sunday).isoformat(), "2026-12-25")
+
+    def test_event_record_primary_and_upcoming(self):
+        e = _event_record(_pred(), "TEST", "2026-10-22")
+        self.assertEqual(e["event_key"], "TEST|REGULAR_CASH_DIVIDEND|2026-10-22")
+        self.assertEqual(e["announcement_date"], "2026-10-22")
+        self.assertEqual(e["status"], "AWAITING_SIGNOFF")
+        self.assertEqual(e["confidence"], "HIGH")
+        self.assertEqual(e["upcoming"][0]["field"], "ex_date")
+        self.assertEqual(e["upcoming"][0]["days_from_session"], 7)
+        self.assertEqual(_upcoming_dates({"ex_date": "2027-05-01"}, "2026-10-22"), [])
+
+    def test_substantive_gate_suppresses_navigation_page_predictions(self):
+        self.assertTrue(_is_substantive_prediction(_pred()))
+        nav = {"action_type": "STOCK_SPLIT_REVERSE", "fields": {"split_ratio": "None", "ex_date": "None"},
+               "field_status": {"split_ratio": "NOT_DISCLOSED_AT_ANNOUNCEMENT", "ex_date": "NOT_DISCLOSED_AT_ANNOUNCEMENT"}}
+        self.assertFalse(_is_substantive_prediction(nav))
+        sparse_merger = {"action_type": "MERGER_AND_ACQUISITION",
+                         "fields": {"target_identity": "Target Inc.", "event_dates": {"announcement_date": "2026-12-24"}},
+                         "field_status": {"target_identity": "PRESENT"}}
+        self.assertTrue(_is_substantive_prediction(sparse_merger))
+
+    def test_snapshot_sample_and_changes(self):
+        e = _event_record(_pred(), "TEST", "2026-10-22")
+        prev = {"events": [dict(e, fields=dict(e["fields"], amount_per_share="0.40"), field_status=dict(e["field_status"]), change="NEW", first_seen="2026-10-21")]}
+        prev["events"][0]["fields"]["amount_per_share"] = "0.40"
+        snap = build_snapshot("2026-10-22", ["TEST"], [{"ticker": "TEST", "status": "COMPLETED"}],
+                              [e], prev, basket_id="b", started_at="x", selected_count=1, pool_count=218)
+        self.assertEqual(snap["status"], "SAMPLE")
+        self.assertEqual(snap["summary"]["pool"], 218)
+        self.assertEqual(e["change"], "UPDATED")
+
+    def test_build_daily_webapp_history(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td) / "ca-daily"
+            for day in ("2026-10-21", "2026-10-22"):
+                d = build_snapshot(day, ["TEST"], [{"ticker": "TEST", "status": "COMPLETED"}], [],
+                                   None, basket_id="b", started_at="x", selected_count=1, pool_count=1)
+                (root / day).mkdir(parents=True)
+                (root / day / "summary.json").write_text(json.dumps(d), encoding="utf-8")
+            data = build_daily_webapp.build(root)
+            self.assertEqual(data["latest_session"], "2026-10-22")
+            self.assertEqual([h["us_session_date"] for h in data["history"]], ["2026-10-22", "2026-10-21"])
+            self.assertIn("2026-10-22", data["snapshots"])
+
+
+if __name__ == "__main__":
+    unittest.main()

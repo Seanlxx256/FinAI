@@ -22,7 +22,10 @@ class Holdout20Tests(unittest.TestCase):
         self.assertEqual(len(set(tickers)), 20)
         known = set((ROOT / "data/watchlists/jglo-us-46/universe.txt").read_text().split())
         for path in (ROOT / "data/watchlists").glob("*/universe.txt"):
-            if "holdout-20" in str(path):
+            # Holdout itself and the aggregate US daily-watch pool (which
+            # deliberately includes every evaluated name, holdouts included)
+            # are not independent selection universes.
+            if "holdout-20" in str(path) or "us-daily-watch" in str(path):
                 continue
             known |= set(path.read_text().split())
         self.assertFalse(set(tickers) & known)
