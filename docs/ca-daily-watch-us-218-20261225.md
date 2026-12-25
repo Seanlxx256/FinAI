@@ -62,7 +62,7 @@ the current blind CA loop, and publish a Daily Watch view in the static webapp
 ## Commands
 
 ```bash
-cd /Users/slxx256/Desktop/QIS/runs/model-local/combined-ca
+cd /Users/slxx256/Projects/FinAI
 
 # dry-run
 python3 tools/run_ca_daily_batch.py --dry-run
@@ -97,8 +97,9 @@ python3 tools/build_daily_webapp.py
   agent runs `/Library/Frameworks/Python.framework/Versions/3.14/bin/python3
   /Users/slxx256/Projects/FinAI/tools/run_ca_daily_batch.py --workers 4` with
   `WorkingDirectory=/tmp` and a daily 09:30 schedule; no Full Disk Access grant
-  is needed once the repo is outside Desktop. The old Desktop copy remains as
-  a historical archive with the older large run caches.
+  is needed once the repo is outside Desktop. The old Desktop worktree and its
+  older 16G run cache were deleted after verification; only its tracked
+  history remains in the new repo and on GitHub.
 - Cron alternative: `30 9 * * 2-6 cd <repo> && bash tools/run_ca_daily_batch.sh`.
 - **Known MVP gaps:** no cross-day event ledger is merged yet (snapshots compare
   event keys/fields; follow-up updates need the shared ledger later).
@@ -170,4 +171,7 @@ python3 tools/build_daily_webapp.py
 - **Known operational limits:** web search is opt-in (full-pool web search
   measured 6.37M tokens); the scheduler reruns the same cached session if
   kickstarted again; cross-day event ledger is still snapshot-comparison only;
-  the old Desktop copy is an archive and not auto-synced.
+  the old Desktop worktree was deleted on 2026-12-25 after verifying the new
+  repo, scheduler, auto-publish and live Pages page. The parent Desktop `QIS`
+  main worktree (with unrelated uncommitted main changes/stashes) was left
+  untouched.
