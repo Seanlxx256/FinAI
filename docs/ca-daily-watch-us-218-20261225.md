@@ -119,10 +119,13 @@ python3 tools/build_daily_webapp.py
 - After a daily run, commit `reports/ca-daily/<date>/summary.json`,
   `webapp/daily_data.*`, `webapp/daily.html`, `webapp/daily.js` (and pointer if
   needed) and push `codex/combined-ca`; Pages deploys automatically.
-- **Blocker:** local `git push` currently fails because no GitHub username /
-  credential is configured. Configure a PAT/credential helper or SSH deploy key
-  before expecting unattended publication. Until then, use
-  `cd webapp && python3 -m http.server 8899` for local display.
+- **Live URL:** <https://seanlxx256.github.io/FinAI/daily.html> (also linked from
+  the benchmark page header). Verified HTTP 200 and `daily_data.json` latest
+  session 2026-12-24 after the `893b2fdeb` deploy.
+- `git push` succeeds from the launchd/escalated context using the configured
+  keychain credential (normal sandboxed workspace shell may still lack
+  keychain access). The LaunchAgent's `--publish` path was verified end-to-end;
+  no manual push is needed for daily snapshots.
 - The Daily Watch page is separate from `webapp/data.json` (209/229 benchmark)
   and does not alter benchmark rows or tests.
 
@@ -158,7 +161,13 @@ python3 tools/build_daily_webapp.py
   Memorial/Juneteenth/Independence/Labor/Thanksgiving/Christmas, observed
   dates) so a 09:30 run on a holiday resolves to the previous US session.
 - After relocating the repo to `~/Projects/FinAI`, the LaunchAgent kickstart
-  succeeded end-to-end (`last exit code = 0`, snapshot rebuilt, webapp data
-  rebuilt). Daily 09:30 launchd execution is now operational on this host; the
-  per-session model run begins at the next scheduled time (2026-12-26 09:30
-  Asia/Shanghai resolves the Christmas holiday to the 2026-12-24 session).
+  succeeded end-to-end with `--publish` (`last exit code = 0`; snapshot +
+  webapp data rebuilt; commit `893b2fdeb` pushed; GitHub Actions deploy
+  succeeded; live `/daily.html` HTTP 200). Daily 09:30 launchd execution is now
+  operational on this host; the per-session model run begins at the next
+  scheduled time (2026-12-26 09:30 Asia/Shanghai resolves the Christmas holiday
+  to the 2026-12-24 session).
+- **Known operational limits:** web search is opt-in (full-pool web search
+  measured 6.37M tokens); the scheduler reruns the same cached session if
+  kickstarted again; cross-day event ledger is still snapshot-comparison only;
+  the old Desktop copy is an archive and not auto-synced.
