@@ -576,6 +576,8 @@ def coord_main(argv: list[str]) -> int:
     ap.add_argument("--force", action="store_true", help="rerun tickers even when result.json exists")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--no-webapp", action="store_true")
+    ap.add_argument("--publish", action="store_true",
+                    help="after building the snapshot/webapp data, commit and push the daily files")
     ap.add_argument("--process-timeout", type=int, default=0)
     args = ap.parse_args(argv)
 
@@ -725,11 +727,19 @@ def coord_main(argv: list[str]) -> int:
                                               "finished_at": _now_iso(), "results": results})
     print(json.dumps({"as_of": as_of, "status": snapshot["status"], "summary": snapshot["summary"],
                       "snapshot": str(snap_path)}, ensure_ascii=False), flush=True)
+    builder_rc = 0
     if not args.no_webapp:
         builder = ROOT / "tools/build_daily_webapp.py"
         if builder.exists():
-            rc = subprocess.run([sys.executable, str(builder), "--snapshot-dir", str(args.snapshot_dir)]).returncode
-            print(f"[daily] webapp builder exit={rc}", flush=True)
+            builder_rc = subprocess.run([sys.executable, str(builder), "--snapshot-dir", str(args.snapshot_dir)]).returncode
+            print(f"[daily] webapp builder exit={builder_rc}", flush=True)
+    if args.publish and builder_rc == 0:
+        pub_env = dict(os.environ, CA_DAILY_PYTHON=sys.executable)
+        pub = subprocess.run(["/bin/bash", str(ROOT / "tools/publish_daily_webapp.sh")],
+                             cwd=str(ROOT), env=pub_env)
+        print(f"[daily] publish exit={pub.returncode}", flush=True)
+        if pub.returncode != 0:
+            return pub.returncode
     return 0
 
 
