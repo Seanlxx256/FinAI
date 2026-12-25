@@ -201,6 +201,31 @@ def _sec_titles_map(sec_adapter: SecAdapter) -> dict[str, str]:
     return out
 
 
+
+_DAILY_GENERIC_IR_SEGMENTS = {
+    "stock-information", "stock-info", "stock-quote", "stock-quote-and-chart",
+    "dividend-history", "dividends", "shareholder-information", "events-and-presentations",
+    "events-presentations", "corporate-governance", "financial-information",
+    "annual-reports", "annual-report", "sec-filings", "sec-filings-and-reports",
+    "investor-information", "news-events", "media-resources", "email-alerts",
+}
+
+
+def _daily_capture_doc_trusted(doc: dict) -> bool:
+    """Strict daily capture: keep only dated announcements, not IR landing pages."""
+    if doc.get("filed_basis") == "anchor_fallback":
+        return False
+    if doc.get("form") == "ISSUER_IR" and doc.get("filed_basis") not in ("document_date", "web_search_date_verified"):
+        return False
+    try:
+        path = urlsplit(str(doc.get("url") or "")).path.lower()
+    except ValueError:
+        return False
+    segs = [x for x in path.split("/") if x]
+    if any(x in _DAILY_GENERIC_IR_SEGMENTS for x in segs):
+        return False
+    return not path.endswith(("/dividends", "/dividend-history", "/stock-information", "/stock-info"))
+
 def _run_one_task(
     task,
     *,
@@ -295,6 +320,10 @@ def _run_one_task(
             entry={**entry,"ir_home":recovered_home}
             ir_host=urlsplit(recovered_home).netloc
             ir_fetcher=issuer_factory(ir_host)
+    if getattr(args, "daily_watch", False) and capture["docs"]:
+        before_daily = len(capture["docs"])
+        capture["docs"] = [d for d in capture["docs"] if _daily_capture_doc_trusted(d)]
+        capture["daily_dropped_docs"] = before_daily - len(capture["docs"])
     if not capture["docs"] and web_model is not None:
         from d2d.ca_web_fallback import discover_web_documents
         from d2d.model import SourceType
@@ -310,7 +339,8 @@ def _run_one_task(
                    .get("sec", {}).get("cik"))
         web_docs, web_audit = discover_web_documents(
             ticker, capture.get("company_name") or entry.get("name") or ticker,
-            ann_date, web_model, _fetch_web_result, cik=web_cik)
+            ann_date, web_model, _fetch_web_result, cik=web_cik,
+            strict_daily=bool(getattr(args, "daily_watch", False)))
         _save_json(out_dir / "source-diagnostics" / (task.task_id + ".web-search.json"), web_audit)
         if web_docs:
             capture["docs"].extend(web_docs)

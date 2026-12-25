@@ -225,7 +225,7 @@ def _search_queries(ticker: str, company_name: str, ann_date: str) -> list[str]:
 
 def discover_web_documents(ticker: str, company_name: str, ann_date: str, web_model, fetch_url,
                            *, cik: str | None = None, timeout: int = 45, max_results: int = 5,
-                           max_searches: int = 3):
+                           max_searches: int = 3, strict_daily: bool = False):
     """Return (documents, audit); retry one narrower query if the first yields no doc.
 
     A single web-search result set is not stable enough (e.g. one run may return
@@ -293,8 +293,15 @@ def discover_web_documents(ticker: str, company_name: str, ann_date: str, web_mo
                 continue
             metadata_ok = _published_metadata_matches(doc, ann_date)
             wire_page = _host_is_wire(host) and is_sec is False
-            date_ok = (_url_has_date(url, ann_date) or metadata_ok or _mentions_date(text, ann_date)
-                       or (wire_page and _mentions_date_anywhere(text, ann_date)))
+            if strict_daily:
+                # Daily primary needs a publication date, not merely the as_of
+                # date appearing somewhere in old filing text (e.g. a future
+                # record date). SEC URLs are not accepted here because we
+                # cannot prove their filing date from the URL alone.
+                date_ok = (not is_sec) and (_url_has_date(url, ann_date) or metadata_ok)
+            else:
+                date_ok = (_url_has_date(url, ann_date) or metadata_ok or _mentions_date(text, ann_date)
+                           or (wire_page and _mentions_date_anywhere(text, ann_date)))
             if not date_ok:
                 audit["attempts"][-1]["date_check"] = "announcement date not found in page text"
                 continue
@@ -306,6 +313,7 @@ def discover_web_documents(ticker: str, company_name: str, ann_date: str, web_mo
                 "form": form if is_sec else "ISSUER_IR",
                 "items": "",
                 "filed": ann_date,
+                "filed_basis": "web_search_date_verified",
                 "source_type": (SourceType.REGULATOR if is_sec else SourceType.ISSUER).value,
                 "accession": "",
                 "fetched_at": getattr(doc, "fetched_at", "") or "",

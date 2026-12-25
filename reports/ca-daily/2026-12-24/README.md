@@ -1,19 +1,24 @@
-# US Daily Watch — 2026-12-24 (first full 218-ticker run)
+# US Daily Watch — 2026-12-24 (clean strict default run)
 
 - Pool: `us-daily-watch-v1`, 218 US tickers; all 218 completed, 0 failed/timeout.
-- Input: only `(ticker, 2026-12-24)`; GT-free; same-day window.
-- Raw predictions: 86 across 20 tickers.
-- After gates: **2 primary events**
-  - RWT — REGULAR_CASH_DIVIDEND — SEC 8-K (via web search); $0.02, record
-    2026-12-24, payable 2026-12-31, ex-date 2026-12-24 (T+1 derived).
-  - UPLD — DELISTING — SEC 8-K (via web search); Nasdaq, last trading
-    2026-12-24, effective 2026-12-28.
-  - 84 suppressed: 55 no substantive action-specific field; 29
-    untrusted/generic source (IR tool/landing pages, old SEC accessions, etc.).
-- Cost: 748 model calls, 6,367,885 charged tokens (963 web_search tool calls),
-  worker-time sum 262.3 min → ~65.6 min wall at 4 workers, mean 72.2s/ticker.
-  172/218 tickers triggered web search (157 did all 3 queries with 0 selected
-  docs). This is why web search is now opt-in for full-pool daily runs and a
-  candidate/budget gate is the next loop task.
-- Snapshot: `summary.json`; webapp: `webapp/daily_data.*`; report:
-  `docs/ca-daily-watch-us-218-20261225.md`.
+- Input: only `(ticker, 2026-12-24)`; GT-free; same-day window; strict daily capture.
+- Default config: no web search (opt-in), exchange notices on, pypdf available.
+- **Result: 0 primary events** after gates.
+  - 1 raw prediction suppressed (`no_substantive_action_field`).
+  - Strict capture dropped undated `ISSUER_IR` landing pages, generic IR tool
+    pages, and SEC URLs whose filing date could not be proven from same-day
+    deterministic capture.
+- Cost: **2 model calls, 1,508 charged tokens, 0 web_search calls**; worker-time
+  sum 170.9 min → **~42.7 min wall** at 4 workers; mean 47.0s/ticker,
+  median 28.6s, max 256.5s.
+- Webapp: `webapp/daily_data.js/json`; snapshot `summary.json`.
+
+## Earlier web-search ablation (not primary)
+
+The first 2026-12-24 run with web search on spent 6.37M tokens / 65.6 min and
+left 86 raw predictions → 2 apparent events (RWT regular cash, UPLD delisting)
+after a weak text-date trust filter. Those were old filings: RWT 8-K
+`0001104659-26-134335` was filed **2026-12-03**; UPLD 8-K
+`0001505155-26-000089` was filed **2026-12-09**, Form 25 on **2026-12-18**.
+Their pages mention 12/24 as a future record date / last trading date. They
+are now rejected; the clean strict run above is the supported snapshot.

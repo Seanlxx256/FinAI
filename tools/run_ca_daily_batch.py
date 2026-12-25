@@ -267,7 +267,12 @@ def _trusted_source_urls(out_dir: Path) -> set[str]:
     return trusted
 
 
-def _has_trusted_daily_source(p: dict, trusted: set[str], as_of: str) -> bool:
+def _url_has_date_token(url: str, as_of: str) -> bool:
+    y, m, d = as_of[:4], str(int(as_of[5:7])), str(int(as_of[8:10]))
+    return any(t in (url or "") for t in (as_of, f"{y}/{m.zfill(2)}/{d.zfill(2)}", f"{y}{m.zfill(2)}{d.zfill(2)}"))
+
+
+def _has_trusted_daily_source(p: dict, trusted: set[str], as_of: str, discovery: str = "") -> bool:
     """Daily primary requires a dated announcement source, not a generic IR page.
 
     SEC/Q4/dated-IR/web-search-selected URLs qualify; old SEC accessions (more
@@ -280,6 +285,12 @@ def _has_trusted_daily_source(p: dict, trusted: set[str], as_of: str) -> bool:
             continue
         host = (urlsplit(url).hostname or "").lower()
         if host in ("www.sec.gov", "sec.gov", "data.sec.gov"):
+            # Web-selected SEC URLs cannot prove their filing date; RWT/UPLD
+            # showed old 8-Ks being accepted because they mention as_of as a
+            # future record/last-trading date. Accept SEC only from deterministic
+            # same-day capture unless the URL itself carries the date.
+            if "SEC" not in discovery.upper() and not _url_has_date_token(url, as_of):
+                continue
             year = _sec_accession_year(url)
             if year is not None and year < int(as_of[:4]) - 1:
                 continue
@@ -450,6 +461,7 @@ def _worker_namespace(model_dir: Path, args, runtime: dict, web_search: bool) ->
         web_search=bool(web_search),
         max_sec_requests=budgets.get("max_requests", 80),
         daily_runtime=False,
+        daily_watch=True,
         daily_prepared_capture=None,
         daily_known_versions=set(),
         observed_url_updates=[],
@@ -662,6 +674,7 @@ def coord_main(argv: list[str]) -> int:
             raw_events += len(raw)
             kept = 0
             trusted_sources = _trusted_source_urls(Path(r["out_dir"]))
+            discovery = str(d.get("discovery") or "")
             for pred in raw:
                 if not _is_substantive_prediction(pred):
                     suppressed.append({"ticker": r["ticker"], "action_type": pred.get("action_type"),
@@ -669,7 +682,7 @@ def coord_main(argv: list[str]) -> int:
                                        "issues": pred.get("issues") or [],
                                        "reason": "no_substantive_action_field"})
                     continue
-                if not _has_trusted_daily_source(pred, trusted_sources, as_of):
+                if not _has_trusted_daily_source(pred, trusted_sources, as_of, discovery):
                     suppressed.append({"ticker": r["ticker"], "action_type": pred.get("action_type"),
                                        "case_state": pred.get("case_state"),
                                        "issues": pred.get("issues") or [],

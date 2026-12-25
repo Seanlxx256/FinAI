@@ -8,12 +8,14 @@ from zoneinfo import ZoneInfo
 from tools import build_daily_webapp
 from tools.run_ca_daily_batch import (
     _event_record,
+    _has_trusted_daily_source,
     _is_substantive_prediction,
     _upcoming_dates,
     build_snapshot,
     is_us_market_holiday,
     latest_us_session,
 )
+from tools.run_ca_blind_agent import _daily_capture_doc_trusted
 
 
 def _pred(amount="0.50", ex="2026-10-29", status="PRESENT", action="REGULAR_CASH_DIVIDEND"):
@@ -102,6 +104,22 @@ class DailySessionTests(unittest.TestCase):
         page = (root / "webapp/daily.html").read_text(encoding="utf-8")
         self.assertIn("daily_data.js", page)
         self.assertIn("daily.js", page)
+
+
+    def test_daily_source_trust_rejects_web_selected_old_sec(self):
+        p = {"sources": [{"url": "https://www.sec.gov/Archives/edgar/data/1/000110465926134335/x.htm"}]}
+        self.assertFalse(_has_trusted_daily_source(p, set(), "2026-12-24", "WEB_SEARCH"))
+        self.assertTrue(_has_trusted_daily_source(p, set(), "2026-12-24", "SEC_FILINGS"))
+        generic = {"sources": [{"url": "https://investor.x.com/shareholder-information/dividends"}]}
+        self.assertFalse(_has_trusted_daily_source(generic, {"https://investor.x.com/shareholder-information/dividends"}, "2026-12-24", "ISSUER_IR"))
+        press = {"sources": [{"url": "https://www.prnewswire.com/news-releases/x-123.html"}]}
+        self.assertTrue(_has_trusted_daily_source(press, {"https://www.prnewswire.com/news-releases/x-123.html"}, "2026-12-24", "WEB_SEARCH"))
+
+    def test_daily_capture_doc_trust(self):
+        self.assertFalse(_daily_capture_doc_trusted({"form": "ISSUER_IR", "filed_basis": "anchor_fallback", "url": "https://x.com/news"}))
+        self.assertFalse(_daily_capture_doc_trusted({"form": "ISSUER_IR", "filed_basis": "document_date", "url": "https://investor.x.com/shareholder-information/dividends"}))
+        self.assertTrue(_daily_capture_doc_trusted({"form": "ISSUER_IR", "filed_basis": "document_date", "url": "https://x.com/news/2026-10-22-release"}))
+        self.assertTrue(_daily_capture_doc_trusted({"form": "ISSUER_Q4", "filed_basis": "document_date", "url": "https://x.com/news/release"}))
 
 
 if __name__ == "__main__":
