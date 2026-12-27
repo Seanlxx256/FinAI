@@ -50,6 +50,16 @@ details.raw{margin-top:10px}
 details.raw pre{white-space:pre-wrap;font-size:11px;background:var(--wash);padding:12px;border:1px solid var(--line);max-height:360px;overflow:auto}
 .footer-note{padding:30px 0 50px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);margin-top:30px}
 @media(max-width:900px){.detail-box{grid-template-columns:1fr}.coverage-grid{grid-template-columns:repeat(2,1fr)}.hero{flex-direction:column}.daily-hero .hero-side{align-items:flex-start}}
+.review-item{padding:12px 0;border-bottom:1px solid var(--line)}
+.review-item summary{cursor:pointer;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.review-item summary b{min-width:72px}
+.review-item summary::before{content:"+"}
+.review-item[open]>summary::before{content:"−"}
+.review-item input[type=checkbox]{width:auto;height:auto}
+.review-item .detail-box{overflow-wrap:anywhere}
+.review-item .kv td:first-child{white-space:normal}
+.review-item form label{display:block;margin:10px 0}
+.review-item .alert{color:var(--red)}
 </style>
 </head>
 <body>
@@ -72,7 +82,7 @@ details.raw pre{white-space:pre-wrap;font-size:11px;background:var(--wash);paddi
     <div>
       <p class="eyebrow">GT-FREE · US SESSION · FIRST-PARTY EVIDENCE</p>
       <h1>US Daily Watch</h1>
-      <p class="lede">Daily corporate-action observation for the frozen US pool. Primary view: new announcements observed in the latest US session. Secondary view: ex-date, record, payment and effective dates coming up. No benchmark GT, no offline repairs.</p>
+      <p class="lede">Daily corporate-action observation for the frozen US pool. Primary view: new announcements observed in the selected US session. Secondary view: ex-date, record, payment and effective dates coming up. No benchmark GT, no offline repairs.</p>
     </div>
     <div class="hero-side">
       <div class="hero-stat"><span id="d-hero-date">—</span><small>US SESSION DATE</small></div>
@@ -84,6 +94,11 @@ details.raw pre{white-space:pre-wrap;font-size:11px;background:var(--wash);paddi
     <label>US session
       <select id="d-date"></select>
     </label>
+    <label>Query date<input type="text" inputmode="numeric" placeholder="YYYY-MM-DD" maxlength="10" pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}" autocomplete="off" lang="en" id="d-query"></label>
+    <button class="btn ghost" id="d-latest">Latest snapshot</button>
+    <a href="#lookforward">Lookforward ↓</a>
+    <a href="#desk">Desk review ↓</a>
+    <a href="#pool">Ticker pool ↓</a>
     <label>Status
       <span id="d-status" class="daily-status">—</span>
     </label>
@@ -95,6 +110,7 @@ details.raw pre{white-space:pre-wrap;font-size:11px;background:var(--wash);paddi
   </div>
   <p class="daily-note" id="d-note"></p>
 
+  <div id="d-run" hidden><label>Optional ticker <input id="d-single" placeholder="Blank = full pool" maxlength="15"></label> <button id="d-fetch" class="btn ghost">Collect selected date</button> <span role="status" id="d-progress"></span><div id="d-preview"></div></div>
   <section class="kpis" id="d-kpis"></section>
 
   <section class="daily-section">
@@ -122,17 +138,47 @@ details.raw pre{white-space:pre-wrap;font-size:11px;background:var(--wash);paddi
   </section>
 
   <section class="daily-section">
-    <h2>Secondary · Upcoming / effective dates</h2>
-    <p class="muted">Known ex-date, record, payment and effective dates in the next 45 days from events already observed. This is a lifecycle view, not new announcements.</p>
+    <h2 id="lookforward">Lookforward · Announced corporate actions</h2>
+    <p class="muted" id="lf-coverage"></p>
+    <div class="daily-controls">
+      <label>Window<select id="lf-days"><option value="7">7 days</option><option value="30">30 days</option><option value="45">45 days</option><option value="90">90 days</option><option value="all" selected>All known dates</option></select></label>
+      <label>Exact event date<input id="lf-date" type="text" inputmode="numeric" placeholder="YYYY-MM-DD" maxlength="10" pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}" autocomplete="off" lang="en"></label>
+      <label>Ticker<input id="lf-ticker" type="search" placeholder="All tickers"></label>
+      <label>CA type<select id="lf-type"></select></label>
+      <button id="lf-reset" class="btn ghost">Reset</button>
+    </div>
+    <p id="lf-summary" aria-live="polite"></p>
     <div class="table-wrap">
       <table style="min-width:820px">
-        <thead><tr><th>Ticker</th><th>CA type</th><th>Date field</th><th>Date</th><th>Days from session</th></tr></thead>
+        <thead><tr><th>Date</th><th>Days ahead</th><th>Ticker</th><th>CA type</th><th>Milestone</th><th>Observed</th><th>Review state</th></tr></thead>
         <tbody id="d-upcoming"></tbody>
       </table>
-      <div id="d-upcoming-empty" class="empty" hidden>No upcoming dates in the 45-day window.</div>
+      <div id="d-upcoming-empty" class="empty" hidden>No matching dates in the available observations.</div>
     </div>
   </section>
 
+  <section class="daily-section">
+    <h2 id="desk">Trading desk · Adjustment review</h2>
+    <p class="muted">Use ex-date or market effective date, with split effective date as a fallback. Payment, record and announcement dates alone do not establish an adjustment. Check required terms and evidence before review export. Decisions stay in this browser and apply only to the reviewed version. No trading instructions are sent.</p>
+    <div class="daily-controls">
+      <label>Adjustment date<input type="text" inputmode="numeric" placeholder="YYYY-MM-DD" maxlength="10" pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}" autocomplete="off" lang="en" id="desk-day"></label>
+      <label>Ticker<input type="search" id="desk-ticker" placeholder="All tickers"></label>
+      <label>Queue<select id="desk-state"><option value="">All observations</option><option value="pending">Needs review</option><option value="blocked">Missing terms / date</option><option value="verified">Manually checked</option></select></label>
+      <button class="btn ghost" id="desk-clear">Reset</button>
+      <button class="btn" id="desk-save" disabled>Export checked rows</button>
+    </div>
+    <p id="desk-count" aria-live="polite"></p>
+    <div id="desk-list"></div>
+  </section>
+  <section class="daily-section">
+    <h2 id="pool">Ticker pool · Published terms</h2>
+    <p class="muted">Includes tickers with no observed schedule. Expand a ticker to see the latest disclosed fields and prior observations. Counts cover collected complete snapshots only.</p>
+    <div class="daily-controls">
+      <label>Ticker<input id="pool-q" type="search" placeholder="All tickers"></label>
+      <label>Schedule<select id="pool-filter"><option value="">Entire pool</option><option value="future">Upcoming</option><option value="none">No known future date</option></select></label>
+    </div>
+    <p id="pool-count"></p><div id="pool-list"></div>
+  </section>
   <section class="daily-section">
     <h2>Coverage &amp; failures</h2>
     <p class="muted">Coverage is configured-source coverage, not a claim of exhaustive market discovery. Only COMPLETE means every pool ticker was attempted and every worker completed.</p>
@@ -142,12 +188,13 @@ details.raw pre{white-space:pre-wrap;font-size:11px;background:var(--wash);paddi
 
   <section class="daily-section">
     <h2>Method</h2>
-    <p class="muted">Each ticker is run independently with only <code>(ticker, US session date)</code> as input through the current blind CA loop: official SEC/issuer capture, routing, research, extraction and evidence gates; exchange/OCC notice recovery and web-search fallback are available for gaps. No announcement date, family, GT value or answer URL is passed. Primary rows are observations from that session; the secondary table only projects already-observed dates. A partial/sample run is labelled as such and must not be read as full-pool coverage.</p>
+    <p class="muted">Each ticker is run independently with only <code>(ticker, US session date)</code> as input through the current blind CA loop: official SEC/issuer capture, routing, research, extraction and evidence gates; exchange/OCC notice recovery and web-search fallback are available for gaps. No announcement date, family, GT value or answer URL is passed. Primary rows are observations from that session; Lookforward combines available observations through the query date. Later versions replace earlier ones by event key. Changes announced under a different key require review. A partial/sample run is labelled as such and must not be read as full-pool coverage.</p>
   </section>
 
   <div class="footer-note">US Daily Watch · frozen basket <span id="d-basket-foot">—</span> · data is rebuilt by the daily batch runner and published with the static webapp on GitHub Pages.</div>
 </main>
 <script src="daily_data.js"></script>
-<script src="daily.js"></script>
+<script src="daily_calendar.js"></script>
+<script src="daily.js?v=en-date3"></script>
 </body>
 </html>

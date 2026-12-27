@@ -52,7 +52,19 @@
   const WORKFLOW = S.workflow_validation || null;
   const DAILY = S.daily_validation || null;
   const GT74 = S.gt74_review || null;
-  const rows = D.rows;
+  // Localize legacy summaries for display and export without modifying the source bundle.
+  const summaries = new Map([["\u83b7\u6388\u6743\u56de\u8d2d\u989d\u5ea6 $750,000,000", "Authorized share repurchases of up to $750,000,000"], ["\u62ab\u9732\u56de\u8d2d\u8ba1\u5212\u4e8e 2026-01 \u7ec8\u6b62", "The company disclosed that its share repurchase program ended in January 2026."]]);
+  const rows = D.rows.map(r => {
+    if (!summaries.has(r.amount)) return r;
+    return {...r, amount: summaries.get(r.amount),
+      gt: {...r.gt, description: summaries.get(r.gt?.description) ?? r.gt?.description},
+      field_comparison: r.field_comparison?.map(c => ({...c, gt: summaries.get(c.gt) ?? c.gt}))};
+  });
+  function sourceQuote(text) {
+    if (text !== "UPS\uff08NYSE:UPS\uff09\u4eca\u5929\u5ba3\u5e03\u6240\u6709\u53d1\u884c\u5728\u5916\u7684 A \u80a1\u548c B \u80a1\u914d\u53d1\u6bcf\u80a1 1.64 \u7f8e\u5143\u7684\u5b9a\u671f\u5b63\u80a1\u5229\u3002\u80a1\u5229\u5e94\u4e8e 2026 \u5e74 12 \u6708 3 \u65e5\u652f\u4ed8\u7ed9 2026 \u5e74 11 \u6708 16 \u65e5\u5f53\u5929\u767b\u8bb0\u7684\u80a1\u4e1c\u3002") return esc(text);
+    return 'English translation · UPS (NYSE: UPS) announced a regular quarterly dividend of $1.64 per share on all outstanding Class A and Class B shares. The dividend is payable on December 3, 2026, to shareholders of record on November 16, 2026.' +
+      '<details><summary>Original disclosure (Chinese)</summary><span lang="zh">' + esc(text) + '</span></details>';
+  }
   let STATIC_MODE = false;
   let LOCAL_HELPER = "";
   async function detectHelper() {
@@ -67,8 +79,9 @@
       } catch (e) { /* helper not running */ }
     }
   }
-  fetch("/api/email/config").then((r) => { if (!r.ok) STATIC_MODE = true; }).catch(() => { STATIC_MODE = true; });
-  detectHelper();
+  if (document.querySelector('meta[name="daily-local"]')) STATIC_MODE = true;
+  else fetch("/api/email/config").then((r) => { if (!r.ok) STATIC_MODE = true; }).catch(() => { STATIC_MODE = true; });
+  if (!STATIC_MODE) detectHelper();
 
   /* ---------- suite selector + dynamic KPIs / distributions ---------- */
   const suiteSelect = $("#f-suite");
@@ -319,6 +332,9 @@
   function filtered() {
     const q = state.q.trim().toLowerCase();
     return activeSuiteRows().filter(r => {
+      const adjustment = $("#f-adjust").value;
+      const fields = r.agent || {};
+      if (adjustment && adjustment !== (fields.ex_date || fields.market_effective_date || r.ex_date)) return false;
       if (state.region && r.region !== state.region) return false;
       if (state.type && r.ca_type !== state.type) return false;
       if (state.status && r.status !== state.status) return false;
@@ -462,7 +478,7 @@
     const uniq = [...new Map(r.evidence.map(e => [e.field + e.url + e.value, e])).values()];
     const evItems = uniq.slice(0, 16).map(e => `<li>
         <div class="meta">${esc(e.field_label)} · ${esc(e.channel)}${e.extractor ? " · " + esc(e.extractor) : ""}${e.form ? " · " + esc(e.form) + " " + esc(e.filed || "") : ""}</div>
-        ${e.value ? `<div class="q"><b>${esc(e.value)}</b>${e.quote ? " — " + esc(e.quote) : ""}</div>` : ""}
+        ${e.value ? `<div class="q"><b>${esc(e.value)}</b>${e.quote ? " — " + sourceQuote(e.quote) : ""}</div>` : ""}
         ${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.url.slice(0, 110))}</a>` : `<span class="muted">contract-allowed derivation (no URL)</span>`}</li>`).join("") ||
       `<li class="muted">No first-party evidence: ${esc(r.note_default || "source unreachable")}</li>`;
     const m = r.metrics || {};
@@ -760,9 +776,11 @@
   ["region", "type", "status", "conf", "channel"].forEach(key => {
     $(`#f-${key}`).addEventListener("change", (e) => { state[key] = e.target.value; render(); });
   });
+  $("#f-adjust").addEventListener("input", () => render());
   $("#f-q").addEventListener("input", (e) => { state.q = e.target.value; render(); });
   $("#reset").addEventListener("click", () => {
     state.region = state.type = state.status = state.channel = state.q = ""; state.conf = "0";
+    $("#f-adjust").value = "";
     $("#f-region").value = ""; $("#f-type").value = ""; $("#f-status").value = ""; $("#f-conf").value = "0"; $("#f-channel").value = ""; $("#f-q").value = "";
     render();
   });

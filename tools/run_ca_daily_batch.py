@@ -239,7 +239,7 @@ def _sec_accession_year(url: str) -> int | None:
         return None
 
 
-def _trusted_source_urls(out_dir: Path) -> set[str]:
+def _trusted_source_urls(out_dir: Path, as_of: str = "") -> set[str]:
     """URLs whose publication date was actually verified by capture diagnostics."""
     trusted: set[str] = set()
     diag_dir = out_dir / "source-diagnostics"
@@ -261,6 +261,12 @@ def _trusted_source_urls(out_dir: Path) -> set[str]:
                     trusted.add(a["url"])
         else:
             for sec in d.get("securities") or []:
+                recovery = sec.get("origin_recovery") or {}
+                if as_of and recovery.get("status") == "FOUND" and recovery.get("origin_proof"):
+                    receipt = recovery.get("source_receipt") or {}
+                    for item in receipt.get("dated_articles") or []:
+                        if item.get("url") and str(item.get("published") or "")[:10] == as_of:
+                            trusted.add(item["url"])
                 for x in (sec.get("ir") or {}).get("dated_articles") or []:
                     if x.get("url"):
                         trusted.add(x["url"])
@@ -337,18 +343,25 @@ def _event_record(p: dict, ticker: str, as_of: str) -> dict:
 
 
 def _previous_snapshot(snapshot_dir: Path, as_of: str) -> dict | None:
-    """Find the most recent completed snapshot before as_of (not the same date)."""
+    """Get latest known events, including keys absent from intervening sessions."""
     candidates = []
     if snapshot_dir.exists():
         for p in snapshot_dir.glob("*/summary.json"):
             try:
                 d = json.loads(p.read_text(encoding="utf-8"))
                 day = str(d.get("us_session_date") or "")
-                if day and day < as_of:
+                if day and day < as_of and d.get("status") == "COMPLETE":
                     candidates.append((day, d))
             except (OSError, ValueError):
                 continue
-    return max(candidates, key=lambda x: x[0])[1] if candidates else None
+    if not candidates:
+        return None
+    prior = {}
+    for _, snapshot in sorted(candidates, key=lambda item: item[0]):
+        for event in snapshot.get("events") or []:
+            if event.get("event_key"):
+                prior[event["event_key"]] = event
+    return {"events": list(prior.values())}
 
 
 def _apply_changes(events: list[dict], previous: dict | None, as_of: str) -> None:
@@ -410,7 +423,7 @@ def build_snapshot(as_of: str, pool: list[str], per_ticker: list[dict], events: 
         "per_ticker": per_ticker,
         "model": model_info or {},
         "coverage_note": ("One US session, blind ticker+date tasks; primary = announcements observed in the session; "
-                          "secondary = ex/record/pay/effective dates in the next 30 days. "
+                          "secondary = ex/record/pay/effective dates in the next 45 days. "
                           "GT-free runtime; no offline repairs." if overall != "SAMPLE"
                           else "SAMPLE run (subset of pool); not a full daily coverage claim."),
     }
@@ -540,6 +553,8 @@ def worker_main(argv: list[str]) -> int:
     result["_daily"] = {
         "ticker": ticker, "as_of": as_of, "worker_seconds": round(time.monotonic() - started, 2),
         "model_id": model_cfg.get("model_id"), "web_search": bool(args.web_search),
+        "web_search_available": web_model is not None,
+        "model_mode": args.model,
         "policy_version": policy.get("version"),
     }
     (out_dir / "result.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -593,7 +608,10 @@ def coord_main(argv: list[str]) -> int:
     if args.limit > 0:
         pool = pool[:args.limit]
     as_of = args.as_of or latest_us_session().isoformat()
-    dt.date.fromisoformat(as_of)
+    if dt.date.fromisoformat(as_of).isoformat() != as_of:
+        ap.error("Use YYYY-MM-DD")
+    if not pool:
+        ap.error("Select at least one ticker")
     run_dir = args.run_root / "runs" / as_of
     log_dir = run_dir / "logs"
     if args.dry_run:
@@ -602,13 +620,19 @@ def coord_main(argv: list[str]) -> int:
                           "web_search": args.web_search, "status": "DRY_RUN"}, ensure_ascii=False))
         return 0
     log_dir.mkdir(parents=True, exist_ok=True)
-    import fcntl
+    if os.name == "nt":
+        import msvcrt
+    else:
+        import fcntl
     lock_file = open(args.run_root / "daily.lock", "w")
     try:
-        fcntl.flock(lock_file, fcntl.LOCK_EX | fcntl.LOCK_NB)
-    except BlockingIOError:
+        if os.name == "nt":
+            msvcrt.locking(lock_file.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            fcntl.flock(lock_file, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except (BlockingIOError, PermissionError):
         print("[daily] another daily run holds the lock; exiting", flush=True)
-        return 0
+        return 2
     budgets = {**DEFAULT_BUDGETS, **(runtime.get("budgets") or {})}
     process_timeout = args.process_timeout or budgets.get("process_timeout", 420)
     started_at = _now_iso()
@@ -621,6 +645,10 @@ def coord_main(argv: list[str]) -> int:
         if existing.exists() and not args.force:
             try:
                 d = json.loads(existing.read_text(encoding="utf-8"))
+                prior = d.get("_daily") or {}
+                if (prior.get("web_search") != args.web_search or prior.get("model_mode") != args.model
+                        or prior.get("as_of") != as_of or prior.get("ticker") != ticker):
+                    raise ValueError("Incompatible cached task")
                 return {"ticker": ticker, "status": "COMPLETED", "cached": True,
                         "seconds": round(time.monotonic() - t0, 2), "out_dir": str(out_dir),
                         "predictions": len(d.get("predictions") or []), "error": ""}
@@ -632,8 +660,8 @@ def coord_main(argv: list[str]) -> int:
                "--model", args.model, "--model-env", args.model_env]
         cmd += ["--web-search"] if args.web_search else ["--no-web-search"]
         try:
-            proc = subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True,
-                                  timeout=process_timeout)
+            proc = subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace",
+                                  env=dict(os.environ, PYTHONIOENCODING="utf-8"), timeout=process_timeout)
             (log_dir / f"{ticker}.log").write_text(
                 f"$ {' '.join(cmd)}\n--- stdout ---\n{proc.stdout}\n--- stderr ---\n{proc.stderr}\n",
                 encoding="utf-8")
@@ -672,10 +700,11 @@ def coord_main(argv: list[str]) -> int:
         p = Path(r["out_dir"]) / "result.json"
         if r["status"] == "COMPLETED" and p.exists():
             d = json.loads(p.read_text(encoding="utf-8"))
+            r["web_search_available"] = (d.get("_daily") or {}).get("web_search_available")
             raw = d.get("predictions") or []
             raw_events += len(raw)
             kept = 0
-            trusted_sources = _trusted_source_urls(Path(r["out_dir"]))
+            trusted_sources = _trusted_source_urls(Path(r["out_dir"]), as_of)
             discovery = str(d.get("discovery") or "")
             for pred in raw:
                 if not _is_substantive_prediction(pred):
@@ -693,6 +722,7 @@ def coord_main(argv: list[str]) -> int:
                 events.append(_event_record(pred, r["ticker"], as_of))
                 kept += 1
             per_ticker_partial.append({"ticker": r["ticker"], "status": "COMPLETED",
+                                       "web_search_available": r["web_search_available"],
                                        "events": kept, "raw_predictions": len(raw),
                                        "duration_s": r["seconds"], "cached": r.get("cached", False),
                                        "discovery": d.get("discovery"), "error": ""})
@@ -720,9 +750,17 @@ def coord_main(argv: list[str]) -> int:
                                           "model_mode": args.model},
                               suppressed_events=suppressed, raw_events=raw_events)
     _summary_counts(snapshot)
+    # A backfill must never move the latest pointer backwards. Keep failed
+    # and sample runs outside the production snapshot glob.
+    if snapshot["status"] != "COMPLETE" and (args.publish or args.snapshot_dir.resolve() == DEFAULT_SNAPSHOT.resolve()):
+        _atomic_json(run_dir / "preview.json", snapshot)
+        _atomic_json(run_dir / "execution.json", {"as_of": as_of, "results": results})
+        print(f"[daily] {snapshot['status']} preview only: {run_dir / 'preview.json'}")
+        return 1 if args.publish or snapshot["summary"]["failed"] else 0
     snap_path = args.snapshot_dir / as_of / "summary.json"
     _atomic_json(snap_path, snapshot)
-    _atomic_json(args.snapshot_dir / "latest.json", snapshot)
+    latest = max(args.snapshot_dir.glob("????-??-??/summary.json"))
+    _atomic_json(args.snapshot_dir / "latest.json", json.loads(latest.read_text(encoding="utf-8")))
     _atomic_json(run_dir / "execution.json", {"as_of": as_of, "started_at": started_at,
                                               "finished_at": _now_iso(), "results": results})
     print(json.dumps({"as_of": as_of, "status": snapshot["status"], "summary": snapshot["summary"],
@@ -733,7 +771,9 @@ def coord_main(argv: list[str]) -> int:
         if builder.exists():
             builder_rc = subprocess.run([sys.executable, str(builder), "--snapshot-dir", str(args.snapshot_dir)]).returncode
             print(f"[daily] webapp builder exit={builder_rc}", flush=True)
-    if args.publish and builder_rc == 0:
+    if builder_rc:
+        return builder_rc
+    if args.publish:
         pub_env = dict(os.environ, CA_DAILY_PYTHON=sys.executable)
         pub = subprocess.run(["/bin/bash", str(ROOT / "tools/publish_daily_webapp.sh")],
                              cwd=str(ROOT), env=pub_env)

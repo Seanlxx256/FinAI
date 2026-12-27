@@ -8,10 +8,10 @@ PYTHON_BIN="${CA_DAILY_PYTHON:-$(command -v python3)}"
 "$PYTHON_BIN" tools/check_webapp_fresh.py
 if [ "${1:-}" = "--dry-run" ]; then
   echo "dry-run: not committing"
-  /usr/bin/git status --short -- reports/ca-daily webapp/daily.html webapp/daily.js webapp/daily_data.json webapp/daily_data.js
+  /usr/bin/git status --short -- reports/ca-daily webapp/daily.html webapp/daily.js webapp/daily_calendar.js webapp/daily_data.json webapp/daily_data.js
   exit 0
 fi
-/usr/bin/git add reports/ca-daily webapp/daily.html webapp/daily.js webapp/daily_data.json webapp/daily_data.js
+/usr/bin/git add reports/ca-daily webapp/daily.html webapp/daily.js webapp/daily_calendar.js webapp/daily_data.json webapp/daily_data.js
 if /usr/bin/git diff --cached --quiet; then
   echo "daily webapp data already up to date"
   exit 0

@@ -5,7 +5,11 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 # Guard: Tue-Sat only (date +%u: Mon=1 ... Sun=7). CA_DAILY_FORCE=1 bypasses.
-if [ "${CA_DAILY_FORCE:-0}" != "1" ]; then
+explicit_date=0
+for arg in "$@"; do
+  case "$arg" in --as-of|--as-of=*) explicit_date=1 ;; esac
+done
+if [ "${CA_DAILY_FORCE:-0}" != "1" ] && [ "$explicit_date" = 0 ]; then
   dow=$(date +%u)
   if [ "$dow" -lt 2 ] || [ "$dow" -gt 6 ]; then
     echo "[daily] skipped on weekday $dow (US session off); set CA_DAILY_FORCE=1 to force"

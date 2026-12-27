@@ -3,6 +3,79 @@
  "generated_from": "reports/ca-daily/*/summary.json",
  "basket_id": "us-daily-watch-v1",
  "latest_session": "2026-12-24",
+ "required_fields": {
+  "REGULAR_CASH_DIVIDEND": [
+   "amount_per_share",
+   "currency",
+   "ex_date",
+   "issuer_identity"
+  ],
+  "SPECIAL_CASH_DIVIDEND": [
+   "amount_per_share",
+   "currency",
+   "ex_date",
+   "issuer_identity"
+  ],
+  "RETURN_OF_CAPITAL": [
+   "amount_per_share",
+   "currency",
+   "ex_date",
+   "official_capital_return_classification",
+   "issuer_identity"
+  ],
+  "STOCK_SPLIT_REVERSE": [
+   "split_ratio",
+   "split_direction",
+   "ex_date",
+   "issuer_identity"
+  ],
+  "STOCK_OR_BONUS_DIVIDEND": [
+   "split_ratio",
+   "split_direction",
+   "ex_date",
+   "issuer_identity"
+  ],
+  "DEMERGER_OR_SPIN_OFF": [
+   "stock_rate",
+   "child_ticker",
+   "child_ccy",
+   "child_issuance",
+   "ex_date",
+   "parent_identity"
+  ],
+  "RIGHTS_ISSUE": [
+   "subscription_price",
+   "subscription_ratio",
+   "currency",
+   "ex_date",
+   "issuer_identity"
+  ],
+  "MERGER_AND_ACQUISITION": [
+   "target_identity",
+   "acquirer_identity",
+   "option_election",
+   "cash_term",
+   "cash_ccy",
+   "stock_term",
+   "event_dates",
+   "receiving_security",
+   "receiving_currency"
+  ],
+  "BUYBACK_OR_TENDER": [
+   "buyback_price",
+   "buyback_ratio",
+   "event_date"
+  ],
+  "DELISTING": [
+   "delisting_effective_date"
+  ],
+  "TRADING_SUSPENSION": [
+   "halt_start_at",
+   "trading_resumption_at",
+   "affected_market",
+   "issuer_identity"
+  ]
+ },
  "history": [
   {
    "us_session_date": "2026-12-24",
@@ -2259,5 +2332,5 @@
    "coverage_note": "One US session, blind ticker+date tasks; primary = announcements observed in the session; secondary = ex/record/pay/effective dates in the next 30 days. GT-free runtime; no offline repairs."
   }
  },
- "note": "GT-free US daily watch. Primary view = announcements observed in the US session; secondary = ex/record/payment/effective dates in the next 45 days. No benchmark/offline-repair numbers are mixed in."
+ "note": "GT-free US daily watch. Primary view = announcements observed in the US session; Lookforward uses announcements observed through the selected date. No benchmark/offline-repair numbers are mixed in."
 }
