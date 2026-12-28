@@ -378,8 +378,56 @@
     window.history.replaceState({}, "", url);
     render();
   };
+
+  // Wide tables need horizontal controls that are visible before the reader
+  // reaches the bottom scrollbar. Add a compact toolbar above every table and
+  // keep the native bottom scrollbar; Shift+wheel and arrow keys also work.
+  function wireTableScroll() {
+    document.querySelectorAll(".table-wrap").forEach((wrap) => {
+      if (wrap.dataset.scrollWired) return;
+      wrap.dataset.scrollWired = "1";
+      wrap.tabIndex = 0;
+      wrap.setAttribute("role", "region");
+      wrap.setAttribute("aria-label", "Scrollable table. Use the arrow buttons, Shift + wheel, or left/right arrow keys to see hidden columns; the ticker column stays pinned.");
+      const bar = document.createElement("div");
+      bar.className = "daily-scroll-tools";
+      bar.hidden = true;
+      bar.innerHTML = '<span class="muted">More columns: use the arrow buttons, Shift + wheel, or ← → keys. Ticker stays pinned.</span><span class="scroll-tools"><button class="btn ghost" type="button" data-table-scroll="left" aria-label="Scroll table left" title="Scroll table left">←</button><button class="btn ghost" type="button" data-table-scroll="right" aria-label="Scroll table right" title="Scroll table right">→</button></span>';
+      wrap.parentNode.insertBefore(bar, wrap);
+      const left = bar.querySelector('[data-table-scroll="left"]');
+      const right = bar.querySelector('[data-table-scroll="right"]');
+      const step = () => Math.max(240, Math.round(wrap.clientWidth * 0.7));
+      const update = () => {
+        const overflow = wrap.scrollWidth > wrap.clientWidth + 4;
+        bar.hidden = !overflow;
+        if (!overflow) return;
+        left.disabled = wrap.scrollLeft <= 2;
+        right.disabled = wrap.scrollLeft + wrap.clientWidth >= wrap.scrollWidth - 2;
+      };
+      left.addEventListener("click", () => wrap.scrollBy({ left: -step(), behavior: "smooth" }));
+      right.addEventListener("click", () => wrap.scrollBy({ left: step(), behavior: "smooth" }));
+      wrap.addEventListener("scroll", update, { passive: true });
+      wrap.addEventListener("wheel", (event) => {
+        if (event.shiftKey && Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
+          wrap.scrollLeft += event.deltaY;
+          event.preventDefault();
+        }
+      }, { passive: false });
+      wrap.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+          wrap.scrollBy({ left: event.key === "ArrowRight" ? step() : -step(), behavior: "smooth" });
+          event.preventDefault();
+        }
+      });
+      if (window.ResizeObserver) new ResizeObserver(update).observe(wrap);
+      if (window.MutationObserver) new MutationObserver(update).observe(wrap, { childList: true, subtree: true });
+      window.addEventListener("resize", update);
+      update();
+    });
+  }
   pickDate();
   render();
+  wireTableScroll();
 
   // Only the optional loopback service can start a model-backed collection.
   if (location.hostname === "127.0.0.1" && document.querySelector('meta[name="daily-local"]')) {

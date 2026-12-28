@@ -104,6 +104,11 @@ class DailySessionTests(unittest.TestCase):
         page = (root / "webapp/daily.html").read_text(encoding="utf-8")
         self.assertIn("daily_data.js", page)
         self.assertIn("daily.js", page)
+        self.assertIn("daily-scroll-tools", page)
+        self.assertIn("daily.js?v=agent1223-scroll1", page)
+        js = (root / "webapp/daily.js").read_text(encoding="utf-8")
+        self.assertIn("wireTableScroll", js)
+        self.assertIn("event.shiftKey", js)
 
 
     def test_daily_source_trust_rejects_web_selected_old_sec(self):
