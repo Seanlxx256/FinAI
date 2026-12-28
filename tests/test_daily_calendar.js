@@ -36,3 +36,16 @@ assert.equal(next.event.fields.currency,"USD");
 assert.equal(next.event.carried.currency,"2025-09-11");
 assert.equal(next.versions.length,2);
 assert.deepEqual(project(history,"2025-09-17").records[0].event.changes,["amount_per_share"]);
+
+// Imported archives must preserve historical cutoffs and pool coverage counts.
+const archived = [
+ {event_key:"old|A",ticker:"ABC",version:1,observed_session:"2026-01-01",fields:{payment_date:"2026-02-01"}},
+ {event_key:"old|A",ticker:"ABC",version:2,observed_session:"2026-01-01",fields:{payment_date:"2026-02-02"}},
+ {event_key:"old|A",ticker:"ABC",version:3,observed_session:"2026-01-05",fields:{payment_date:"2026-02-03"}}
+];
+assert.equal(project({}, "2025-12-31", null, archived).records.length, 0);
+const historyView = project({}, "2026-01-03", null, archived);
+assert.equal(historyView.records.length, 1);
+assert.equal(historyView.rows[0].date, "2026-02-02");
+assert.equal(historyView.sessions.length, 0);
+assert.equal(project({}, "2026-01-06", null, archived).rows[0].date,"2026-02-03");

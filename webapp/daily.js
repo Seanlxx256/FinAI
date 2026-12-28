@@ -21,12 +21,32 @@
   }
   const countLabel = (n, noun) => n + " " + noun + (n === 1 ? "" : "s");
 
+  let imported = [];
   let snap = null;
+  const ARCHIVE = DATA.archive || {datasets:[],records:[],checks:[]};
+  function archiveSelection() {
+    const scope = $("#data-scope").value;
+    const allowed = new Set(ARCHIVE.datasets.filter(d =>
+      scope === "all" || scope === "daily" && d.id === "legacy_daily" ||
+      scope === "lifecycle" && d.kind === "lifecycle_validation").map(d=>d.id));
+    return ARCHIVE.records.filter(r=>allowed.has(r.dataset));
+  }
+  function renderArchive() {
+    const available = imported.filter(r=>r.observed_session <= currentDate);
+    $("#archive-summary").textContent = `${ARCHIVE.datasets.length} archived datasets · ${new Set(ARCHIVE.records.map(r=>r.ticker)).size} unique tickers · ${ARCHIVE.records.length} saved event versions. Selected scope: ${available.length} versions through ${currentDate}. Full-pool coverage remains ${calendar.sessions.length} session(s).`;
+    $("#archive-coverage").innerHTML = ARCHIVE.datasets.map(d=>`<tr><td>${esc(d.label)}<span class="event-sub">${esc(d.path)}</span></td><td>${esc(labelFor(d.kind))}</td><td>${esc(d.tickers.join(", "))}</td><td>${d.events}</td><td>${d.versions}</td><td>${d.checks}</td><td>${esc(d.cutoffs.join(", "))}</td></tr>`).join("");
+    $("#archive-checks").innerHTML = ARCHIVE.checks.filter(c=>c.cutoff <= currentDate).map(c=>
+      `<tr><td>${esc(c.dataset)}</td><td>${esc(c.ticker || (c.tickers || []).join(", "))}</td><td>${esc(c.window_start || c.cutoff)}</td><td>${esc(c.cutoff)}</td><td>${esc(c.coverage)}</td></tr>`).join("");
+    $("#archive-records").innerHTML = calendar.records.filter(r=>r.event.legacy).map(r=>
+      `<details class="review-item"><summary><b>${esc(r.event.ticker)}</b><span>${esc(labelFor(r.event.action_type))}</span><span>${esc(r.day)} · ${esc(r.event.dataset)}</span></summary>${detailHtml(r.event)}${historyHtml(r)}</details>`).join("") || "No imported observations in this scope through the query date.";
+  }
   let currentDate = null;
   let selected = new Set();
 
   const history = (DATA.history || []).slice().sort((a, b) => String(b.us_session_date).localeCompare(String(a.us_session_date)));
   const dateSel = $("#d-date");
+  const requestedScope = new URLSearchParams(location.search).get("scope");
+  if (["daily","production","lifecycle","all"].includes(requestedScope)) $("#data-scope").value = requestedScope;
   if (!history.length) {
     dateSel.innerHTML = '<option value="">No daily session yet</option>';
   } else {
@@ -76,7 +96,7 @@
       return `<tr><td>${esc(labelFor(k))}${carried}${changed}</td><td><b>${esc(fmt(f[k]))}</b> ${quote}</td><td>${esc(labelFor(st[k] || ""))}</td></tr>`;
     }).join("");
     const srcHtml = src.length ? src.map((s) => `<li><a href="${esc(s.url || "#")}" target="_blank" rel="noopener">${esc(s.url || "source")}</a><span class="event-sub">${esc(s.form || "")} ${esc(s.filed || "")} ${esc((s.sha256 || "").slice(0, 12))}</span></li>`).join("") : '<li class="muted">No source URL recorded</li>';
-    return `<div class="detail-box"><div><h4>Fields &amp; evidence quotes</h4><table class="kv">${rows}</table></div><div><h4>Sources</h4><ul class="src-list">${srcHtml}</ul><h4 style="margin-top:16px">Upcoming dates</h4>${upcomingChips(e)}<h4 style="margin-top:16px">State</h4><div class="muted">state: ${esc(e.case_state || "—")} · change: ${esc(e.change || "—")} · first seen: ${esc(e.first_seen || "—")}</div>${e.issues && e.issues.length ? `<h4 style="margin-top:16px">Issues</h4><div class="muted">${esc(JSON.stringify(e.issues))}</div>` : ""}</div></div>`;
+    return `<div class="detail-box"><div><h4>Fields &amp; evidence quotes</h4><table class="kv">${rows}</table></div><div><h4>Sources</h4>${e.dataset ? `<p>Dataset: ${esc(e.dataset)} · ${esc(labelFor(e.time_basis))} · version ${esc(e.version)} · review required</p>` : ""}<ul class="src-list">${srcHtml}</ul><h4 style="margin-top:16px">Upcoming dates</h4>${upcomingChips(e)}<h4 style="margin-top:16px">State</h4><div class="muted">state: ${esc(e.case_state || "—")} · change: ${esc(e.change || "—")} · first seen: ${esc(e.first_seen || "—")}</div>${e.issues && e.issues.length ? `<h4 style="margin-top:16px">Issues</h4><div class="muted">${esc(JSON.stringify(e.issues))}</div>` : ""}</div></div>`;
   }
 
   function filterEvents(events) {
@@ -135,11 +155,12 @@
     $("#lf-days").disabled = !!date;
     $("#lf-coverage").textContent = sessions.length
       ? `As of ${currentDate} · ${countLabel(sessions.length, "complete snapshot")}, ${sessions[0]} to ${sessions.at(-1)}. Only collected days are covered. Windows include the query date. Select a milestone date to override the window.`
-      : "No complete snapshots available through this date. Coverage unknown.";
+      : "No complete pool snapshots through this date. Imported records provide targeted coverage only.";
+    $("#lf-coverage").textContent += ` Imported calendar records: ${calendar.records.filter(r=>r.event.legacy).length}. Dataset namespaces remain separate; matching across datasets requires review.`;
     $("#lf-summary").textContent = `${countLabel(new Set(visible.map(r=>r.event.ticker)).size, "ticker")} · ${countLabel(new Set(visible.map(r=>r.event)).size, "corporate action")} · ${countLabel(visible.length, "milestone")} · ${countLabel(undated, "undated observation")} across the pool`;
     $("#d-upcoming-empty").hidden = visible.length > 0;
     $("#d-upcoming").innerHTML = visible.map(({event:e, date, days, day, field}) =>
-      `<tr><td><b>${esc(date)}</b></td><td>+${days}</td><td class="ticker">${esc(e.ticker)}</td><td>${esc(labelFor(e.action_type))}</td><td>${esc(labelFor(field))}</td><td><a href="?date=${esc(day)}">${esc(day)}</a></td><td>${esc(statusLabel(e.status))}</td></tr>`).join("");
+      `<tr><td><b>${esc(date)}</b></td><td>+${days}</td><td class="ticker">${esc(e.ticker)}</td><td>${esc(labelFor(e.action_type))}</td><td>${esc(labelFor(field))}</td><td><a href="?date=${esc(day)}&amp;scope=${esc($("#data-scope").value)}">${esc(day)}</a></td><td>${esc(statusLabel(e.status))}</td></tr>`).join("");
   }
 
   function reviewInfo(record) {
@@ -153,6 +174,7 @@
         || /^\[(NOT_|UNRESOLVED|UNKNOWN|MISSING)/.test(String(v)) || (typeof v === "object" && !Object.keys(v).length);
     });
     if (!required.length) missing.push("field contract");
+    if (e.legacy) missing.push("archived reference; current verification needed");
     if (e.changes?.length) missing.push("conflicting terms: " + e.changes.join(", "));
     if (!adjustment) missing.push("adjustment date");
     if (!e.sources?.some(s => /^https?:\/\//.test(s.url))) missing.push("source");
@@ -221,7 +243,9 @@
   }
 
   function renderPool() {
-    const roster = DATA.snapshots?.[calendar.sessions.at(-1)]?.per_ticker || [];
+    const baseRoster = DATA.snapshots?.[calendar.sessions.at(-1)]?.per_ticker ||
+      DATA.snapshots?.[DATA.latest_session]?.per_ticker || [];
+    const roster = [...new Set([...baseRoster.map(r=>r.ticker), ...calendar.records.map(r=>r.event.ticker)])].map(ticker=>({ticker}));
     const q = $("#pool-q").value.trim().toUpperCase(), filter = $("#pool-filter").value;
     const pool = roster.map(({ticker}) => {
       const items = calendar.records.filter(r => r.event.ticker === ticker);
@@ -257,7 +281,10 @@
 
   function render() {
     $("#d-query").value = currentDate;
-    calendar = dailyCalendar(DATA.snapshots || {}, currentDate, DATA.basket_id);
+        imported = archiveSelection();
+    const snapshots = $("#data-scope").value === "lifecycle" ? {} : DATA.snapshots || {};
+    calendar = dailyCalendar(snapshots, currentDate, DATA.basket_id, imported);
+    renderArchive();
     renderUpcoming();
     renderDesk(); renderPool();
     snap = (DATA.snapshots || {})[currentDate] || null;
@@ -342,6 +369,12 @@
   $("#desk-clear").onclick = () => {
     for (const sel of ["#desk-day", "#desk-ticker", "#desk-state"]) $(sel).value = "";
     renderDesk();
+  };
+  $("#data-scope").onchange = () => {
+    const url = new URL(location.href);
+    url.searchParams.set("scope", $("#data-scope").value);
+    window.history.replaceState({}, "", url);
+    render();
   };
   pickDate();
   render();

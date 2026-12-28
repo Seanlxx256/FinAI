@@ -99,6 +99,13 @@ details.raw pre{white-space:pre-wrap;font-size:11px;background:var(--wash);paddi
     <a href="#lookforward">Lookforward ↓</a>
     <a href="#desk">Desk review ↓</a>
     <a href="#pool">Ticker pool ↓</a>
+    <label>Data scope<select id="data-scope">
+      <option value="daily">Full-pool snapshots + legacy daily</option>
+      <option value="production">Full-pool snapshots only</option>
+      <option value="lifecycle">Lifecycle validation archive</option>
+      <option value="all">All archives, including historical benchmarks</option>
+    </select></label>
+    <a href="#archive">Coverage &amp; archive ↓</a>
     <label>Status
       <span id="d-status" class="daily-status">—</span>
     </label>
@@ -180,6 +187,15 @@ details.raw pre{white-space:pre-wrap;font-size:11px;background:var(--wash);paddi
     <p id="pool-count"></p><div id="pool-list"></div>
   </section>
   <section class="daily-section">
+    <h2 id="archive">Historical data coverage</h2>
+    <p class="muted">Archived observations come from targeted runs and historical replays. Date ranges are not continuous full-pool coverage. Benchmark and lifecycle records are labelled and require review.</p>
+    <div id="archive-summary"></div>
+    <div class="table-wrap"><table><thead><tr><th>Dataset</th><th>Scope</th><th>Tickers</th><th>Events</th><th>Versions</th><th>Checks</th><th>Available cutoffs</th></tr></thead><tbody id="archive-coverage"></tbody></table></div>
+    <details><summary>Historical check windows through query date</summary><div class="table-wrap"><table><thead><tr><th>Dataset</th><th>Ticker</th><th>Window start</th><th>Cutoff</th><th>Coverage</th></tr></thead><tbody id="archive-checks"></tbody></table></div></details>
+    <h3>Imported observations through query date</h3>
+    <div id="archive-records"></div>
+  </section>
+  <section class="daily-section">
     <h2>Coverage &amp; failures</h2>
     <p class="muted">Coverage is configured-source coverage, not a claim of exhaustive market discovery. Only COMPLETE means every pool ticker was attempted and every worker completed.</p>
     <div class="coverage-grid" id="d-coverage"></div>
@@ -194,7 +210,7 @@ details.raw pre{white-space:pre-wrap;font-size:11px;background:var(--wash);paddi
   <div class="footer-note">US Daily Watch · frozen basket <span id="d-basket-foot">—</span> · data is rebuilt by the daily batch runner and published with the static webapp on GitHub Pages.</div>
 </main>
 <script src="daily_data.js"></script>
-<script src="daily_calendar.js"></script>
-<script src="daily.js?v=en-date3"></script>
+<script src="daily_calendar.js?v=archive1"></script>
+<script src="daily.js?v=archive1"></script>
 </body>
 </html>

@@ -35,7 +35,10 @@ def build(snapshot_dir: Path, limit: int = 0) -> dict:
         "generated_at": d.get("generated_at"),
         "summary": d.get("summary") or {},
     } for d in snaps]
+    archive_path = ROOT / "reports/ca-legacy-import/archive.json"
+    archive = json.loads(archive_path.read_text(encoding="utf-8")) if archive_path.exists() and snapshot_dir.resolve() == DEFAULT_SNAPSHOT_DIR.resolve() else {}
     return {
+        "archive": archive,
         "schema_version": "ca-daily-webapp-v1",
         "generated_from": "reports/ca-daily/*/summary.json",
         "basket_id": snaps[0].get("basket_id") if snaps else "us-daily-watch-v1",
@@ -43,9 +46,9 @@ def build(snapshot_dir: Path, limit: int = 0) -> dict:
         "required_fields": ENGINE_REQUIRED_FIELDS,
         "history": history,
         "snapshots": {d["us_session_date"]: d for d in snaps},
-        "note": ("GT-free US daily watch. Primary view = announcements observed in the US session; "
+        "note": ("Production snapshots use the blind ticker/date workflow. Primary rows are session observations; "
                  "Lookforward uses announcements observed through the selected date. "
-                 "No benchmark/offline-repair numbers are mixed in."),
+                 "Imported replay and benchmark records are labelled in archive scopes and do not establish full-pool coverage."),
     }
 
 

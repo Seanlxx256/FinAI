@@ -1,12 +1,23 @@
 "use strict";
 
 // Retain all contemporaneous legs, replacing a key's previous version as a unit.
-function dailyCalendar(snapshots, asOf, basket) {
+function dailyCalendar(snapshots, asOf, basket, imported = []) {
   const ledger = new Map(), history = new Map(), sessions = [];
-  for (const day of Object.keys(snapshots).sort()) {
-    const snap = snapshots[day];
-    if (day > asOf || (basket && snap.basket_id !== basket) || snap.status !== "COMPLETE") continue;
-    sessions.push(day);
+  const timeline = Object.entries(snapshots).filter(([day,s]) =>
+    day <= asOf && (!basket || s.basket_id === basket) && s.status === "COMPLETE")
+    .map(([day,snap]) => ({day,snap,full:true}));
+  const byDay = new Map();
+  for (const e of imported) {
+    const day = e.observed_session;
+    if (day > asOf) continue;
+    if (!byDay.has(day)) byDay.set(day, new Map());
+    const existing = byDay.get(day).get(e.event_key);
+    if (!existing || (e.version || 0) >= (existing.version || 0)) byDay.get(day).set(e.event_key, e);
+  }
+  for (const [day,group] of byDay) timeline.push({day,snap:{events:[...group.values()]},full:false});
+  timeline.sort((a,b) => a.day.localeCompare(b.day) || Number(a.full)-Number(b.full));
+  for (const {day,snap,full} of timeline) {
+    if (full) sessions.push(day);
     const batch = new Map();
     for (const event of snap.events || []) {
       if (event.observed_session > asOf || event.announcement_date > asOf) continue;
