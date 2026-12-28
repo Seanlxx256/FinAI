@@ -51,7 +51,6 @@
   const COMPLETENESS = CA11.completeness || {};
   const WORKFLOW = S.workflow_validation || null;
   const DAILY = S.daily_validation || null;
-  const GT74 = S.gt74_review || null;
   // Localize legacy summaries for display and export without modifying the source bundle.
   const summaries = new Map([["\u83b7\u6388\u6743\u56de\u8d2d\u989d\u5ea6 $750,000,000", "Authorized share repurchases of up to $750,000,000"], ["\u62ab\u9732\u56de\u8d2d\u8ba1\u5212\u4e8e 2026-01 \u7ec8\u6b62", "The company disclosed that its share repurchase program ended in January 2026."]]);
   const rows = D.rows.map(r => {
@@ -123,30 +122,6 @@
 
   function renderDashboard() {
     const list = activeSuiteRows();
-    const gt74Panel = $("#gt74-review");
-    if (gt74Panel) {
-      gt74Panel.hidden = !GT74 || !["all", "ca11_blind"].includes(state.suite);
-      if (GT74) {
-        const counts = GT74.counts || {};
-        const currentSchema = GT74.schema_version === "ca-gt44-supplement-report-v1";
-        const version = GT74.gt_version || GT74.version || "Unspecified";
-        const referenceCount = GT74.reference_count ?? counts.new_references ?? "—";
-        const targets = GT74.target_roots ?? counts.target_events ?? "—";
-        const heading = gt74Panel.querySelector("h2");
-        if (heading) heading.textContent = "GT Follow-Up Review · " + targets + " Target Events";
-        $("#gt74-summary").textContent = "GT: " + version + " · " + referenceCount + " announcement records. "
-          + (currentSchema
-            ? targets + " target events; " + (counts.new_nodes || 0) + " new announcement records; " + (counts.pending_required_fields ?? "—") + " pending required fields. "
-            : targets + " original incomplete roots: " + (counts.RESOLVED_ORIGINAL_GAPS || 0) + " original gaps resolved; " + (counts.OPEN_REVIEW || 0) + " still open. ")
-          + "This is GT maintenance, not agent accuracy. See the full-suite results below for the latest agent test.";
-        $("#gt74-rows").innerHTML = (Array.isArray(GT74.rows) ? GT74.rows : []).map(r => {
-          const pending = r.gap_outcome === "RESOLVED_ORIGINAL_GAPS" ? [] : (r.pending_required_fields || r.remaining_required || r.original_missing || []);
-          const outcome = String(r.result || r.research_status || "Pending").replaceAll("_", " ");
-          const reviewed = Array.isArray(r.reviewed_fields) ? r.reviewed_fields : [];
-          return `<tr><td>${esc(r.ticker)}</td><td>${esc(r.start || r.anchor_date || "—")}</td><td>${esc(outcome)}</td><td>${esc(reviewed.join(", ") || "—")}</td><td>${esc(pending.join(", ") || "—")}</td><td>${esc(r.evidence_published_date || "Unverified")}</td><td>${r.evidence_url ? `<a href="${esc(r.evidence_url)}" target="_blank" rel="noopener noreferrer">Official evidence</a>` : "Pending"}</td><td>${esc(r.basis || r.stop_reason || "—")}</td></tr>`;
-        }).join("");
-      }
-    }
     const pitComposed = ((ND && ND.provenance) || "").toLowerCase().includes("composed");
     let kpis = [];
     const workflowPanel = $("#workflow-validation");
