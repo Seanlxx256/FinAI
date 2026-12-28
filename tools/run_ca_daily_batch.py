@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import concurrent.futures
 import datetime as dt
+import hashlib
 import json
 import os
 import re
@@ -31,6 +32,10 @@ from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+
+from d2d.ca_field_registry import SCHEMA_VERSION as CA_SCHEMA_VERSION
+from d2d.ca_field_registry import SUBSTANTIVE_FIELDS  # canonical daily substantive gate
+from d2d.ca_field_registry import required_fields_by_region
 
 DEFAULT_POOL = ROOT / "data/watchlists/us-daily-watch-v1/universe.txt"
 DEFAULT_CONFIG = ROOT / "config/ca-daily-us-218-v1"
@@ -172,24 +177,7 @@ def _upcoming_dates(fields: dict, as_of: str, horizon_days: int = 45) -> list[di
 
 
 
-# A daily primary row must have at least one action-specific substantive field.
-# This suppresses navigation-page / generic-boilerplate false positives (e.g.
-# a stock-split page with no ratio, or a "mergers" boilerplate paragraph with
-# no target/terms) while keeping sparse genuine announcements (e.g. a merger
-# with target disclosed but no consideration terms yet).
-SUBSTANTIVE_FIELDS = {
-    "REGULAR_CASH_DIVIDEND": ("amount_per_share", "distribution_amount", "record_date", "payment_date", "ex_date"),
-    "SPECIAL_CASH_DIVIDEND": ("amount_per_share", "distribution_amount", "record_date", "payment_date", "ex_date"),
-    "STOCK_OR_BONUS_DIVIDEND": ("split_ratio", "ratio", "ex_date", "distribution_date"),
-    "STOCK_SPLIT_REVERSE": ("split_ratio", "ex_date", "effective_date", "market_effective_date"),
-    "BUYBACK_OR_TENDER": ("authorization_amount", "buyback_price", "buyback_ratio", "buyback_method"),
-    "MERGER_AND_ACQUISITION": ("target_identity", "cash_term", "stock_term", "cash_ccy", "receiving_security", "receiving_currency"),
-    "DEMERGER_OR_SPIN_OFF": ("child_ticker", "child_name", "stock_rate", "child_issuance", "child_ccy"),
-    "RIGHTS_ISSUE": ("subscription_price", "subscription_ratio", "ex_date", "expiration_date"),
-    "RETURN_OF_CAPITAL": ("amount_per_share", "distribution_amount", "ex_date"),
-    "DELISTING": ("exchange", "voluntary", "effective_date"),
-    "TRADING_SUSPENSION": ("status", "event_date"),
-}
+# SUBSTANTIVE_FIELDS is imported from d2d.ca_field_registry (single source of truth).
 
 
 def _is_substantive_prediction(p: dict) -> bool:
@@ -379,11 +367,18 @@ def _apply_changes(events: list[dict], previous: dict | None, as_of: str) -> Non
             e["first_seen"] = old.get("first_seen") or as_of
 
 
+def _config_hash(policy: dict, runtime: dict) -> str:
+    """Stable fingerprint of the daily contract; changes mean results are not directly comparable."""
+    payload = {"schema_version": CA_SCHEMA_VERSION, "policy": policy, "runtime": runtime}
+    raw = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    return hashlib.sha256(raw).hexdigest()
+
+
 def build_snapshot(as_of: str, pool: list[str], per_ticker: list[dict], events: list[dict],
                    previous: dict | None, *, basket_id: str, started_at: str,
                    selected_count: int, pool_count: int | None = None,
                    model_info: dict | None = None, suppressed_events: list[dict] | None = None,
-                   raw_events: int | None = None) -> dict:
+                   raw_events: int | None = None, provenance: dict | None = None) -> dict:
     _apply_changes(events, previous, as_of)
     for e in events:
         e["is_primary"] = (e.get("announcement_date") == as_of or e.get("observed_session") == as_of)
@@ -422,6 +417,7 @@ def build_snapshot(as_of: str, pool: list[str], per_ticker: list[dict], events: 
         "suppressed_events": suppressed_events or [],
         "per_ticker": per_ticker,
         "model": model_info or {},
+        "provenance": {"schema_version": CA_SCHEMA_VERSION, **(provenance or {})},
         "coverage_note": ("One US session, blind ticker+date tasks; primary = announcements observed in the session; "
                           "secondary = ex/record/pay/effective dates in the next 45 days. "
                           "GT-free runtime; no offline repairs." if overall != "SAMPLE"
@@ -748,13 +744,25 @@ def coord_main(argv: list[str]) -> int:
                 pass
             if model_id:
                 break
+    model_info = {"model_id": model_id, "web_search": args.web_search, "model_mode": args.model}
+    provenance = {
+        "schema_version": CA_SCHEMA_VERSION,
+        "config_hash": _config_hash(policy, runtime),
+        "pipeline_version": "ca-daily-watch-v1",
+        "model": model_info,
+        "budgets": runtime.get("budgets") or {},
+        "web_search": bool(args.web_search),
+        "required_fields_by_region": {
+            region: len(fields) for region, fields in required_fields_by_region().items()
+        },
+    }
     snapshot = build_snapshot(as_of, pool, per_ticker_partial, events, previous,
                               basket_id=runtime.get("basket_id", "us-daily-watch-v1"),
                               started_at=started_at, selected_count=len(pool),
                               pool_count=len(full_pool),
-                              model_info={"model_id": model_id, "web_search": args.web_search,
-                                          "model_mode": args.model},
-                              suppressed_events=suppressed, raw_events=raw_events)
+                              model_info=model_info,
+                              suppressed_events=suppressed, raw_events=raw_events,
+                              provenance=provenance)
     _summary_counts(snapshot)
     # A backfill must never move the latest pointer backwards. Keep failed
     # and sample runs outside the production snapshot glob.

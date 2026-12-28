@@ -6,7 +6,9 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from tools import build_daily_webapp
+from d2d.ca_field_registry import SCHEMA_VERSION as CA_SCHEMA_VERSION
 from tools.run_ca_daily_batch import (
+    _config_hash,
     _event_record,
     _has_trusted_daily_source,
     _is_substantive_prediction,
@@ -92,6 +94,21 @@ class DailySessionTests(unittest.TestCase):
             self.assertEqual([h["us_session_date"] for h in data["history"]], ["2026-10-22", "2026-10-21"])
             self.assertIn("2026-10-22", data["snapshots"])
 
+
+    def test_snapshot_provenance_and_config_hash(self):
+        snapshot = build_snapshot(
+            "2026-10-22", ["AAA"], [], [], None, basket_id="x",
+            started_at="2026-10-22T00:00:00Z", selected_count=1, pool_count=1,
+            provenance={"config_hash": "abc", "pipeline_version": "ca-daily-watch-v1"},
+        )
+        self.assertEqual(snapshot["provenance"]["schema_version"], CA_SCHEMA_VERSION)
+        self.assertEqual(snapshot["provenance"]["config_hash"], "abc")
+        self.assertEqual(snapshot["provenance"]["pipeline_version"], "ca-daily-watch-v1")
+        policy = {"issuers": {"AAA": {"cik": "1"}}}
+        runtime = {"budgets": {"max_model_calls": 8}, "web_search_default": True}
+        h1 = _config_hash(policy, runtime)
+        self.assertEqual(h1, _config_hash(policy, dict(runtime)))
+        self.assertNotEqual(h1, _config_hash(policy, {**runtime, "web_search_default": False}))
 
     def test_daily_webapp_assets_consistent(self):
         root = Path(__file__).resolve().parents[1]

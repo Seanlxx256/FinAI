@@ -12,6 +12,7 @@ import re
 from .ai import task_profiles
 from .ca_action_spec import ACTION_TYPES, spec as action_spec
 from .ca_engine_spec import ENGINE_REQUIRED_FIELDS
+from .ca_field_registry import ACTIONS, field_kinds_for, required_field_aliases
 
 
 @dataclass(frozen=True)
@@ -135,15 +136,7 @@ PROFILES_BY_ACTION: dict[str, CAProfile] = {
             (r"\b(?:payable|payment\s+date|pay\s+date)\b", 3),
             (r"(?:US\$|USD|C\$|CAD|\$)\s*\d+(?:\.\d+)?", 3),
         ),
-        field_kinds={
-            "distribution_amount": "decimal",
-            "amount_per_share": "decimal",
-            "currency": "currency",
-            "record_date": "date",
-            "pay_date": "date",
-            "payment_date": "date",
-            "ex_date": "date",
-        },
+        field_kinds=field_kinds_for('REGULAR_CASH_DIVIDEND'),
         date_order_pairs=(("record_date", "pay_date"), ("record_date", "payment_date")),
         extra_sources=("dividend_registry",),
         context_guidance="Prefer the new declared rate when an increase 'from $X to $Y' is described.",
@@ -167,14 +160,7 @@ PROFILES_BY_ACTION: dict[str, CAProfile] = {
             (r"\b(?:payable|payment\s+date|pay\s+date|ex-dividend|ex-date)\b", 3),
             (r"(?:US\$|USD|C\$|CAD|\$)\s*\d+(?:\.\d+)?", 3),
         ),
-        field_kinds={
-            "amount_per_share": "decimal",
-            "currency": "currency",
-            "record_date": "date",
-            "payment_date": "date",
-            "ex_date": "date",
-            "is_special": "bool",
-        },
+        field_kinds=field_kinds_for('SPECIAL_CASH_DIVIDEND'),
         date_order_pairs=(("record_date", "payment_date"),),
         context_guidance="Separate the special dividend amount/dates from any concurrent regular quarterly dividend; never sum them.",
     ),
@@ -197,16 +183,7 @@ PROFILES_BY_ACTION: dict[str, CAProfile] = {
             (r"\b(?:record\s+date|payable|ex-date|ex-dividend)\b", 3),
             (r"(?:US\$|USD|\$)\s*\d+(?:\.\d+)?", 3),
         ),
-        field_kinds={
-            "distribution_nature": "text",
-            "official_capital_return_classification": "text",
-            "amount_per_share": "decimal",
-            "currency": "currency",
-            "record_date": "date",
-            "ex_date": "date",
-            "distribution_date": "date",
-            "tax_year": "text",
-        },
+        field_kinds=field_kinds_for('RETURN_OF_CAPITAL'),
         date_order_pairs=(("record_date", "distribution_date"),),
         context_guidance=(
             "Distinguish a newly declared return-of-capital distribution from a retrospective annual "
@@ -237,15 +214,7 @@ PROFILES_BY_ACTION: dict[str, CAProfile] = {
             (r"\b(?:record\s+date|holders?\s+of\s+record|certificate\s+of\s+amendment)\b", 3),
             (r"\b(?:reverse|forward)\b", 3),
         ),
-        field_kinds={
-            "split_ratio": "ratio",
-            "split_direction": "enum",
-            "direction": "enum",
-            "effective_date": "date",
-            "market_effective_date": "date",
-            "ex_date": "date",
-            "record_date": "date",
-        },
+        field_kinds=field_kinds_for('STOCK_SPLIT_REVERSE'),
         date_order_pairs=(("record_date", "effective_date"),),
         context_guidance="Use canonical split_ratio like '10-for-1' (forward) or '1-for-20' (reverse) and split_direction 'forward' or 'reverse'. Do not copy historical splits.",
     ),
@@ -268,15 +237,7 @@ PROFILES_BY_ACTION: dict[str, CAProfile] = {
             (r"\b(?:payable|distributed|distribution\s+date|ex-dividend|ex-date)\b", 4),
             (r"\b(?:common\s+stock|common\s+shares|fractional\s+shares)\b", 2),
         ),
-        field_kinds={
-            "split_ratio": "ratio",
-            "ratio": "ratio",
-            "split_direction": "enum",
-            "record_date": "date",
-            "distribution_date": "date",
-            "ex_date": "date",
-            "security_issued": "text",
-        },
+        field_kinds=field_kinds_for('STOCK_OR_BONUS_DIVIDEND'),
         date_order_pairs=(("record_date", "distribution_date"),),
         context_guidance="Extract percentage (e.g. '5%') or share ratio verbatim; set split_direction='forward'.",
     ),
@@ -298,16 +259,7 @@ PROFILES_BY_ACTION: dict[str, CAProfile] = {
             (r"\b(?:authori[sz]\w+|board\s+of\s+directors|approv\w+|commenc\w+)\b", 4),
             (r"\b(?:expir\w+|price\s+range|dutch\s+auction|shares\s+of\s+common)\b", 4),
         ),
-        field_kinds={
-            "event_stage": "enum",
-            "authorization_amount": "decimal",
-            "buyback_price": "decimal",
-            "buyback_ratio": "ratio",
-            "currency": "currency",
-            "event_date": "date",
-            "expiration_date": "date",
-            "price_range": "price_range",
-        },
+        field_kinds=field_kinds_for('BUYBACK_OR_TENDER'),
         context_guidance=(
             "Keep authorization_amount separate from per-share buyback_price or shares already repurchased. "
             "Extract buyback_price when a specific or average per-share repurchase/tender price is disclosed (e.g. '$11.79 per share'), "
@@ -334,18 +286,7 @@ PROFILES_BY_ACTION: dict[str, CAProfile] = {
             (r"\b(?:exchange\s+ratio|shares?\s+of\s+.{0,40}\s+for\s+each|in\s+cash|election)\b", 5),
             (r"\b(?:closing|completion|effective\s+time|expected\s+to\s+close)\b", 3),
         ),
-        field_kinds={
-            "target_identity": "text",
-            "acquirer_identity": "text",
-            "option_election": "text",
-            "cash_term": "decimal",
-            "cash_ccy": "currency",
-            "stock_term": "ratio",
-            "receiving_security": "text",
-            "receiving_currency": "currency",
-            "completion_date": "date",
-            "event_dates": "date",
-        },
+        field_kinds=field_kinds_for('MERGER_AND_ACQUISITION'),
         lookback_days=14,
         lookahead_days=14,
         context_guidance=(
@@ -375,16 +316,7 @@ PROFILES_BY_ACTION: dict[str, CAProfile] = {
             (r"\b(?:NYSE|Nasdaq|NASDAQ|ticker|symbol)\b", 5),
             (r"\b(?:record\s+date|distribution\s+date|when[- ]issued|ex-distribution|ex-date)\b", 4),
         ),
-        field_kinds={
-            "stock_rate": "ratio",
-            "child_ticker": "ticker",
-            "child_ccy": "currency",
-            "child_issuance": "text",
-            "record_date": "date",
-            "distribution_date": "date",
-            "ex_date": "date",
-            "completion_date": "date",
-        },
+        field_kinds=field_kinds_for('DEMERGER_OR_SPIN_OFF'),
         date_order_pairs=(("record_date", "distribution_date"),),
         lookback_days=14,
         lookahead_days=14,
@@ -408,15 +340,7 @@ PROFILES_BY_ACTION: dict[str, CAProfile] = {
             (r"\b(?:right\s+(?:for|per)\s+|basic\s+subscription|over-?subscription)\b", 5),
             (r"\b(?:record\s+date|subscription\s+period|expir\w+|transferable|non-transferable)\b", 4),
         ),
-        field_kinds={
-            "subscription_ratio": "ratio",
-            "subscription_price": "decimal",
-            "currency": "currency",
-            "record_date": "date",
-            "ex_date": "date",
-            "subscription_period": "period",
-            "transferable": "bool",
-        },
+        field_kinds=field_kinds_for('RIGHTS_ISSUE'),
         context_guidance="Do not confuse a private placement, ATM offering, or shelf registration with a shareholder rights offering.",
     ),
     "DELISTING": CAProfile(
@@ -437,16 +361,7 @@ PROFILES_BY_ACTION: dict[str, CAProfile] = {
             (r"\b(?:last\s+(?:day\s+of\s+)?trading|last\s+trading\s+date|effective\s+date|ten\s+days)\b", 5),
             (r"\b(?:voluntary|non-compliance|deficiency|minimum\s+bid|deregister)\b", 3),
         ),
-        field_kinds={
-            "exchange": "text",
-            "security": "text",
-            "reason": "text",
-            "voluntary": "bool",
-            "last_trading_date": "date",
-            "effective_date": "date",
-            "delisting_effective_date": "date",
-            "affected_exchange": "text",
-        },
+        field_kinds=field_kinds_for('DELISTING'),
         date_order_pairs=(("last_trading_date", "effective_date"),),
         context_guidance="State the exact affected exchange explicitly; distinguish a voluntary transfer/delisting from an involuntary deficiency delisting.",
     ),
@@ -468,17 +383,7 @@ PROFILES_BY_ACTION: dict[str, CAProfile] = {
             (r"\b(?:public\s+interest|questions\s+regarding|adequacy\s+and\s+accuracy|delinquent)\b", 4),
             (r"\b(?:securities\s+exchange\s+act|commission)\b", 3),
         ),
-        field_kinds={
-            "security": "text",
-            "market": "text",
-            "reason": "text",
-            "suspension_start": "date",
-            "suspension_end": "date",
-            "halt_start_at": "date",
-            "trading_resumption_at": "date",
-            "regulatory_suspension_end_at": "date",
-            "affected_market": "text",
-        },
+        field_kinds=field_kinds_for('TRADING_SUSPENSION'),
         date_order_pairs=(("suspension_start", "suspension_end"),),
         extra_sources=("sec_12k_order",),
         context_guidance="Extract start and order-end strictly from the regulator/exchange order. regulatory_suspension_end_at is NOT trading_resumption_at. Only an explicit trading resumption disclosure can supply trading_resumption_at. Date-only evidence must remain date-only.",
@@ -610,65 +515,9 @@ def rule_field_suggestions(profile: CAProfile, text: str, ticker: str,
     return suggestions
 
 
+# Backward-compatible view; canonical alias data is in ca_field_registry.
 _REQUIRED_FIELD_ALIASES: dict[str, dict[str, tuple[str, ...]]] = {
-    "REGULAR_CASH_DIVIDEND": {
-        "amount_per_share": ("amount_per_share", "distribution_amount"),
-        "currency": ("currency",),
-        "ex_date": ("ex_date",),
-    },
-    "SPECIAL_CASH_DIVIDEND": {
-        "amount_per_share": ("amount_per_share", "distribution_amount"),
-        "currency": ("currency",),
-        "ex_date": ("ex_date",),
-    },
-    "RETURN_OF_CAPITAL": {
-        "amount_per_share": ("amount_per_share", "distribution_amount"),
-        "currency": ("currency",),
-        "ex_date": ("ex_date",),
-        "official_capital_return_classification": (
-            "official_capital_return_classification",
-            "distribution_nature",
-        ),
-    },
-    "STOCK_SPLIT_REVERSE": {
-        "split_ratio": ("split_ratio",),
-        "split_direction": ("split_direction", "direction"),
-        "ex_date": ("ex_date", "market_effective_date", "effective_date"),
-    },
-    "STOCK_OR_BONUS_DIVIDEND": {
-        "split_ratio": ("split_ratio", "ratio"),
-        "split_direction": ("split_direction", "direction"),
-        "ex_date": ("ex_date", "distribution_date"),
-    },
-    "DEMERGER_OR_SPIN_OFF": {
-        "stock_rate": ("stock_rate", "distribution_ratio"),
-        "child_ticker": ("child_ticker",),
-        "child_ccy": ("child_ccy",),
-        "child_issuance": ("child_issuance",),
-        "ex_date": ("ex_date",),
-    },
-    "RIGHTS_ISSUE": {
-        "subscription_price": ("subscription_price",),
-        "subscription_ratio": ("subscription_ratio",),
-        "currency": ("currency",),
-        "ex_date": ("ex_date",),
-    },
-    "MERGER_AND_ACQUISITION": {
-        "target_identity": ("target_identity", "target"),
-        "acquirer_identity": ("acquirer_identity", "acquirer"),
-        "option_election": ("option_election",),
-        "cash_term": ("cash_term", "cash_per_share"),
-        "cash_ccy": ("cash_ccy",),
-        "stock_term": ("stock_term", "exchange_ratio"),
-        "event_dates": ("event_dates", "completion_date", "effective_date", "announcement_date"),
-        "receiving_security": ("receiving_security",),
-        "receiving_currency": ("receiving_currency",),
-    },
-    "BUYBACK_OR_TENDER": {
-        "buyback_price": ("buyback_price",),
-        "buyback_ratio": ("buyback_ratio",),
-        "event_date": ("event_date",),
-    },
+    a: dict(schema.aliases) for a, schema in ACTIONS.items()
 }
 
 
@@ -677,10 +526,8 @@ def _non_empty(val: object) -> bool:
 
 
 def field_aliases_for(profile: CAProfile, required_field: str) -> tuple[str, ...]:
-    """Return candidate field keys that satisfy a canonical runtime required field."""
-    return _REQUIRED_FIELD_ALIASES.get(profile.action_type, {}).get(
-        required_field, (required_field,)
-    )
+    """Return candidate field keys from the single CA field registry."""
+    return required_field_aliases(profile.action_type, required_field)
 
 
 def _field_satisfied(profile: CAProfile, req_field: str, fields: dict) -> bool:
