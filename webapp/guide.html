@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UBS · How to use US Daily Watch</title>
+<link rel="stylesheet" href="styles.css?v=dac4ae49b5">
+<style>
+.guide-hero{padding:40px 0 26px;border-bottom:1px solid var(--line)}
+.guide-hero .eyebrow{margin:0 0 10px;font-size:11px;letter-spacing:.18em;color:var(--red);font-weight:700}
+.guide-hero h1{margin:0 0 10px;font-size:36px;line-height:1.15}
+.guide-hero .lede{max-width:720px;font-size:16px;color:var(--ink-2)}
+.guide-section{padding:30px 0 14px;border-bottom:1px solid var(--line)}
+.guide-section:last-of-type{border-bottom:0}
+.guide-section h2{font-size:21px;margin:0 0 10px;letter-spacing:-.01em}
+.guide-section h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:22px 0 8px}
+.guide-section p{max-width:880px;color:var(--ink-2);font-size:14px;margin:0 0 12px}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:18px 0 6px}
+.flow>div{background:var(--white);padding:18px 20px}
+.flow .label{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:6px}
+.flow b{display:block;font-size:15px;margin-bottom:4px}
+.flow span{display:block;font-size:12px;color:var(--muted);line-height:1.5}
+.guide-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:16px 0}
+.guide-facts>div{background:var(--white);padding:16px 18px}
+.guide-facts .label{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:6px}
+.guide-facts b{display:block;font-size:15px;line-height:1.3}
+.guide-facts span{display:block;font-size:12px;color:var(--muted);margin-top:4px;line-height:1.45}
+.guide-table{width:100%;border-collapse:collapse;min-width:0!important;margin:14px 0 4px}
+.guide-table th,.guide-table td{text-align:left;padding:10px 10px 10px 0;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top}
+.guide-table td{white-space:normal!important}
+.guide-table th{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.guide-table td:first-child{width:170px;white-space:nowrap}
+.guide-table td:last-child{color:var(--ink-2)}
+.field-status{display:inline-block;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border:1px solid transparent;white-space:nowrap}
+.field-status.present{background:var(--green);border-color:var(--green);color:#fff}
+.field-status.derived{background:var(--amber);border-color:var(--amber);color:#3a2a00}
+.field-status.missing{background:var(--red);border-color:var(--red);color:#fff}
+.field-status.neutral{background:var(--wash);border-color:var(--line-strong);color:var(--muted)}
+.steps{counter-reset:step;margin:14px 0 4px;padding:0;list-style:none;max-width:900px}
+.steps li{counter-increment:step;position:relative;padding:0 0 12px 36px;color:var(--ink-2);font-size:14px}
+.steps li::before{content:counter(step);position:absolute;left:0;top:0;width:22px;height:22px;border:1px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--ink)}
+.guide-note{max-width:900px;border-left:4px solid var(--amber);background:#fffdf5;padding:12px 16px;font-size:13px;color:var(--ink-2);margin:16px 0}
+.guide-note b{color:var(--ink)}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;padding:24px 0 8px}
+.cta{padding:11px 16px!important;font-size:11px!important}
+.guide-footer{padding:26px 0 40px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);margin-top:30px}
+@media(max-width:900px){.flow,.guide-facts{grid-template-columns:1fr}.guide-hero h1{font-size:29px}.guide-table td:first-child{width:130px;white-space:normal}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand">
+      <img class="brand-logo" src="ubs-logo.svg" alt="UBS">
+      <span class="brand-divider"></span>
+      <span class="brand-sub">How to use</span>
+    </div>
+    <div class="topbar-meta">
+      <a href="daily.html">US Daily Watch</a>
+      <a href="index.html">Benchmark overview</a>
+      <a class="source-badge" href="guide.html">Guide</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="guide-hero">
+    <p class="eyebrow">QUICK GUIDE</p>
+    <h1>How to read US Daily Watch</h1>
+    <p class="lede">US Daily Watch gives you a simple daily view of corporate actions across a fixed basket of 218 US stocks. You do not need to know how the system works underneath to read or use the page.</p>
+  </section>
+
+  <section class="guide-section">
+    <h2>1. What this tool does</h2>
+    <p>An AI agent reads public filings and announcements after each US trading session. It finds corporate actions — dividends, stock splits, mergers, buybacks, spin-offs, rights issues and delistings — and extracts the key dates and terms, with a quote and a source link for every important value.</p>
+    <div class="flow">
+      <div><span class="label">Input</span><b>Ticker + US session date</b><span>For each of the 218 US stocks, only the ticker and the trading day are given. The agent is not given the answer, the corporate-action type, or a known announcement date.</span></div>
+      <div><span class="label">Agent</span><b>Reads and extracts</b><span>It finds the relevant company filings and announcements, identifies the action, and extracts the dates, amounts or ratios and required terms with supporting evidence.</span></div>
+      <div><span class="label">Output</span><b>Detected events</b><span>A daily list of corporate-action candidates, upcoming reminders, the latest action per stock, and a review status for each event.</span></div>
+    </div>
+  </section>
+
+  <section class="guide-section">
+    <h2>2. The page in 30 seconds</h2>
+    <p>The top of Daily Watch is designed to answer four questions at a glance.</p>
+    <div class="guide-facts">
+      <div><span class="label">US session</span><b>The day</b><span>The US trading session being viewed.</span></div>
+      <div><span class="label">Basket</span><b>218 stocks</b><span>The fixed US stock universe screened for that session.</span></div>
+      <div><span class="label">CA events detected</span><b>The count</b><span>How many corporate-action candidates were found for that session.</span></div>
+      <div><span class="label">Result</span><b>What happens next</b><span>Whether the events are ready, need review, or there were no events detected.</span></div>
+    </div>
+    <table class="guide-table">
+      <thead><tr><th>Result</th><th>What it means</th></tr></thead>
+      <tbody>
+        <tr><td><span class="badge indicative">Review required</span></td><td>One or more detected events still need a person to check them and sign them off.</td></tr>
+        <tr><td><span class="badge verified">Reviewed</span></td><td>All relevant events have been reviewed and signed off in this browser.</td></tr>
+        <tr><td><span class="badge verified">No events</span></td><td>No corporate actions were detected for that session.</td></tr>
+        <tr><td><span class="badge blocked">Incomplete</span></td><td>The session did not finish processing every stock in the basket.</td></tr>
+      </tbody>
+    </table>
+    <h3>Three sections below</h3>
+    <table class="guide-table">
+      <thead><tr><th>Section</th><th>What you will find</th></tr></thead>
+      <tbody>
+        <tr><td><b>Detected events</b></td><td>Every event detected for the session. Click a row or the <b>+</b> button to see fields, evidence quotes, sources and the review panel.</td></tr>
+        <tr><td><b>Upcoming reminders</b></td><td>Future dates from detected events — ex-date, record date, payment date, effective date and others. The default view shows the next 45 days. The nearest date is highlighted in red.</td></tr>
+        <tr><td><b>Ticker pool</b></td><td>All 218 stocks. Each row shows the latest detected corporate action for that stock, or “No CA detected”. Stocks with a detected action appear first.</td></tr>
+      </tbody>
+    </table>
+    <p>Audit details, coverage history and data controls are kept out of the main view in the collapsed <b>Data details &amp; coverage</b> section at the bottom of Daily Watch.</p>
+  </section>
+
+  <section class="guide-section">
+    <h2>3. How to review an event</h2>
+    <ol class="steps">
+      <li>In <b>Detected events</b>, click a row or its <b>+</b> button.</li>
+      <li>In the <b>Review</b> panel, check the required fields listed with values and evidence.</li>
+      <li>Enter your name and a short note, then click <b>Mark reviewed</b>.</li>
+      <li>The status badge turns green <b>Reviewed</b>. You can click <b>Reopen</b> to undo it.</li>
+    </ol>
+    <div class="guide-note"><b>Missing details cannot be signed off.</b> If a required field is missing, the event shows <b>Missing details</b> with the missing items listed. The review button stays disabled until those details are available.</div>
+    <p>Review decisions are stored in this browser only. They are not shared with other users or sent to any downstream system. <b>Export reviewed</b> downloads the events you have signed off as a JSON file.</p>
+  </section>
+
+  <section class="guide-section">
+    <h2>4. Colours and labels</h2>
+    <table class="guide-table">
+      <thead><tr><th>Label</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><span class="field-status present">Present</span></td><td>The value was found directly in the source document.</td></tr>
+        <tr><td><span class="field-status derived">Derived</span></td><td>The value was calculated from the source or a rule (for example, an ex-date rule). It is not a direct quote, so check it.</td></tr>
+        <tr><td><span class="field-status neutral">Not disclosed</span></td><td>The field was not disclosed at the time of the announcement.</td></tr>
+        <tr><td><span class="field-status neutral">Not applicable</span></td><td>The field does not apply to this corporate action.</td></tr>
+        <tr><td><span class="field-status missing">Missing</span></td><td>A required field is not available. Review is blocked.</td></tr>
+        <tr><td><span class="badge indicative">Review</span></td><td>The event is a candidate and needs a person to review and sign it off.</td></tr>
+        <tr><td><span class="badge verified">Reviewed</span></td><td>A reviewer has signed off the event in this browser.</td></tr>
+        <tr><td><b>HIGH / MEDIUM / LOW</b></td><td>Confidence: how complete and direct the evidence is. Hover over the value to see the explanation.</td></tr>
+      </tbody>
+    </table>
+    <p>Status labels are green for <b>Present</b> and amber for <b>Derived</b>. Derived field values are also shown in amber, so they are easy to spot in the expanded detail.</p>
+  </section>
+
+  <section class="guide-section">
+    <h2>5. Good to know</h2>
+    <table class="guide-table">
+      <tbody>
+        <tr><td><b>What “detected” means</b></td><td>Detected events are candidates produced by an AI agent from public filings and announcements. They are not confirmed accuracy, investment advice, or approved for price adjustment until a person reviews them.</td></tr>
+        <tr><td><b>Coverage</b></td><td>Daily Watch only knows what has been collected. A date with no stored session is unknown coverage, not proof that no corporate actions happened.</td></tr>
+        <tr><td><b>Upcoming reminders</b></td><td>Reminders come from detected events through the selected session. They show the next 45 days by default; use <b>More filters</b> to change the window or search by ticker.</td></tr>
+        <tr><td><b>Ticker pool</b></td><td>Each stock shows its latest detected action through the selected session. A stock with “No CA detected” simply has no retained event in the collected sessions.</td></tr>
+        <tr><td><b>Data details</b></td><td>Historical coverage, processing counts, data scope and the raw note are available in the collapsed <b>Data details &amp; coverage</b> section for audit and troubleshooting.</td></tr>
+      </tbody>
+    </table>
+    <div class="cta-row">
+      <a class="btn cta" href="daily.html">Open US Daily Watch →</a>
+      <a class="btn ghost cta" href="index.html">Benchmark overview</a>
+    </div>
+  </section>
+
+  <div class="guide-footer">US Daily Watch · A quick guide for new users · <a href="daily.html">Back to Daily Watch</a></div>
+</main>
+</body>
+</html>

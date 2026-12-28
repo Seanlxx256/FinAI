@@ -146,15 +146,20 @@ class DailySessionTests(unittest.TestCase):
         self.assertIn("daily_data.js", page)
         self.assertIn("daily.js", page)
         self.assertIn("daily-scroll-tools", page)
-        self.assertIn("daily.js?v=simplicity1", page)
+        self.assertIn("daily.js?v=simplicity2", page)
         for header in ("Ticker", "CA type", "Announcement", "Ex-date / Event", "Record", "Pay",
                        "Amount / Term", "Currency", "Status", "Conf.", "Details"):
             self.assertIn(header, page)
-        for label in ("CA events detected", "Basket", "Result", "Detected events", "Upcoming dates", "Review"):
+        for label in ("CA events detected", "Basket", "Result", "Detected events", "Upcoming reminders", "Ticker pool", "Latest CA"):
             self.assertIn(label, page)
         self.assertNotIn("GT-FREE", page)
         self.assertNotIn("evidence-bound", page)
         self.assertNotIn("Primary ·", page)
+        self.assertNotIn("Trading desk", page)
+        self.assertNotIn("Lookforward", page)
+        self.assertNotIn(">Method<", page)
+        self.assertIn("guide.html", page)
+        self.assertIn("guide.html", index)
         self.assertIn('src="ubs-logo.svg"', page)
         self.assertIn('alt="UBS"', page)
         self.assertIn("<title>UBS · US Daily Watch</title>", page)
@@ -162,12 +167,23 @@ class DailySessionTests(unittest.TestCase):
         self.assertIn("<title>UBS · Corporate Actions Evidence</title>", index)
         self.assertTrue((root / "webapp/ubs-logo.svg").exists())
         self.assertIn(".brand-logo", (root / "webapp/styles.css").read_text(encoding="utf-8"))
+        guide = (root / "webapp/guide.html").read_text(encoding="utf-8")
+        self.assertIn("How to read US Daily Watch", guide)
+        self.assertIn("What this tool does", guide)
+        self.assertIn("Ticker + US session date", guide)
+        self.assertIn("How to review an event", guide)
+        self.assertIn("Present", guide)
+        self.assertIn("Derived", guide)
+        self.assertIn("ubs-logo.svg", guide)
         js = (root / "webapp/daily.js").read_text(encoding="utf-8")
         self.assertIn("wireTableScroll", js)
         self.assertIn("event.shiftKey", js)
-        for token in ("date-cell", 'class="expand"', "function amountTerm", "function eventDate", "function renderSummary"):
+        for token in ("date-cell", 'class="expand"', "function amountTerm", "function eventDate", "function renderSummary",
+                      "function eventReview", "function reviewPanelHtml", "function wireReviewForms",
+                      "function renderPool", "reminder-day", "data-review", "data-reopen"):
             self.assertIn(token, js)
         self.assertNotIn("keyFields", js)
+        self.assertNotIn("renderDesk", js)
 
 
     def test_daily_source_trust_rejects_web_selected_old_sec(self):

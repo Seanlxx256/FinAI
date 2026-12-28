@@ -14,7 +14,10 @@
 
 - 主视图：美东某 session 观察到的**新公告**（只展示有 action-specific substantive field 的事件；低证据预测保留在 `suppressed_events` 审计）。
 - 对外展示版首屏只保留四个信息块：`US session / Basket / CA events detected / Result`；主表采用与 benchmark overview 相同的逐股票呈现：`Ticker / CA type / Announcement / Ex-date·Event / Record / Pay / Amount·Term / Currency / Status / Conf. / Details`；行内 `+` 展开字段、原文引用和来源。口径说明、数据范围、覆盖率与归档收在页面底部默认折叠的 `Data details & coverage`。
-- 辅视图：`ex_date` / `record_date` / `payment_date` / `effective_date` 在未来 45 天内的事件。
+- 人工复核内嵌在 Detected events：行内 Review 面板检查 required fields、填写 reviewer/notes 后 `Mark reviewed`，状态变绿；缺 required fields 时禁用签核；`Export reviewed` 导出当前浏览器已签核事件。
+- `Upcoming reminders`：未来日期按日期分组为提醒卡片，默认 production full-pool + Next 45 days + 同日同 ticker 合并；高级过滤器折叠在 More filters。
+- `Ticker pool`：218 只股票逐行表格，显示每只股票最近一次检出的 CA（按 observed session 最新、confidence 高者优先）；有事件的股票置前，无事件显示 `No CA detected`。
+- 新用户指南：[`guide.html`](guide.html)（项目/agent 输入输出、页面读法、复核步骤、颜色/标签含义）。
 - 数据来自 `reports/ca-daily/<date>/summary.json`，由 `tools/build_daily_webapp.py` 生成 `webapp/daily_data.{json,js}`。
 - 运行与调度说明见 [docs/ca-daily-watch-us-218-20261225.md](../docs/ca-daily-watch-us-218-20261225.md)。
 

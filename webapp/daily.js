@@ -16,6 +16,21 @@
     MEDIUM: "Medium confidence|Some applicable required fields are missing or derived.|See expanded fields and evidence before signoff.",
     LOW: "Low confidence|Most applicable required fields are missing or unresolved.|See expanded fields and evidence before signoff.",
   };
+  const FIELD_STATUS = {
+    PRESENT: ["Present", "present"],
+    DERIVED: ["Derived", "derived"],
+    NOT_DISCLOSED_AT_ANNOUNCEMENT: ["Not disclosed", "neutral"],
+    NOT_APPLICABLE: ["Not applicable", "neutral"],
+    UNRESOLVED: ["Missing", "missing"],
+    MISSING: ["Missing", "missing"],
+    UNKNOWN: ["Unknown", "neutral"],
+  };
+  const ISSUE_LABEL = {
+    context_review_incomplete: "Context review incomplete",
+    publication_quality_review_required: "Review required",
+    terms_incomplete: "Terms incomplete",
+  };
+  const FIELD_ORDER = ["Ex-date", "Effective date", "Record date", "Payment date", "Completion date", "Distribution date", "Event date", "Delisting date", "Suspension start"];
   function labelFor(key) {
     if (!key) return "—";
     const names = {ex_date:"Ex-date", pay_date:"Payment date", issuer_identity:"Issuer",
@@ -174,19 +189,172 @@
   function upcomingChips(e) {
     const up = e.upcoming || [];
     if (!up.length) return "—";
-    return '<div class="upcoming">' + up.slice(0, 4).map((u) => `<span class="chip">${esc(labelFor(u.field))} ${esc(u.date)}</span>`).join("") + "</div>";
+    const seen = new Set();
+    const chips = [];
+    for (const u of up) {
+      const label = reminderLabel(u.field);
+      const key = `${label}|${u.date}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      chips.push(`<span class="chip">${esc(label)} ${esc(u.date)}</span>`);
+      if (chips.length >= 6) break;
+    }
+    return '<div class="upcoming">' + chips.join("") + "</div>";
   }
 
-  function detailHtml(e) {
-    const f = e.fields || {}, st = e.field_status || {}, q = e.quotes || {}, src = (e.sources || []).filter(s => /^https?:\/\//i.test(s.url));
-    const rows = Object.keys(f).sort().map((k) => {
-      const quote = q[k] ? `<span class="quote">“${esc(fmt(q[k]))}”</span>` : "";
-      const carried = e.carried?.[k] ? ` · from ${esc(e.carried[k])}` : "";
-      const changed = e.changes?.includes(k) ? " · revised, check history" : "";
-      return `<tr><td>${esc(labelFor(k))}${carried}${changed}</td><td><b>${esc(fmt(f[k]))}</b> ${quote}</td><td>${esc(labelFor(st[k] || ""))}</td></tr>`;
+  function fieldStatus(value) {
+    const key = String(value || "").toUpperCase();
+    if (FIELD_STATUS[key]) return FIELD_STATUS[key];
+    if (key.includes("NOT_DISCLOSED")) return ["Not disclosed", "neutral"];
+    if (key.includes("NOT_APPLICABLE")) return ["Not applicable", "neutral"];
+    if (key.includes("DERIVED")) return ["Derived", "derived"];
+    if (key.includes("PRESENT")) return ["Present", "present"];
+    if (key.includes("UNRESOLVED") || key.includes("MISSING")) return ["Missing", "missing"];
+    return [labelFor(value || ""), "neutral"];
+  }
+  function displayValue(v) {
+    if (v == null) return "—";
+    if (Array.isArray(v)) return v.map((x) => (typeof x === "object" ? fmt(x) : String(x))).join(", ");
+    if (typeof v === "object") {
+      if (v.name || v.ticker) return [v.name, v.ticker ? `(${v.ticker})` : ""].filter(Boolean).join(" ");
+      const parts = Object.entries(v)
+        .filter(([, val]) => val != null && val !== "")
+        .map(([k, val]) => `${labelFor(k)}: ${typeof val === "object" ? fmt(val) : val}`);
+      return parts.length ? parts.join(" · ") : "—";
+    }
+    return fmt(v);
+  }
+  function issueLabel(value) {
+    const key = String(value || "");
+    return ISSUE_LABEL[key] || key.replaceAll("_", " ").toLowerCase().replace(/^./, (c) => c.toUpperCase());
+  }
+  function eventAdjustment(e) {
+    const f = e.fields || {};
+    return str(f.ex_date) || str(f.market_effective_date)
+      || (e.action_type === "STOCK_SPLIT_REVERSE" ? str(f.effective_date) : "") || "";
+  }
+  function eventReview(e, day = e.observed_session || currentDate) {
+    const required = DATA.required_fields?.[e.action_type] || [];
+    const missing = required.filter((k) => {
+      const st = e.field_status?.[k];
+      if (st === "NOT_APPLICABLE") return false;
+      const v = e.fields?.[k];
+      return v == null || !String(v).trim() || /^(UNRESOLVED|UNKNOWN|MISSING|NOT_DISCLOSED|CONFLICT)/.test(st || "")
+        || /^\[(NOT_|UNRESOLVED|UNKNOWN|MISSING)/.test(String(v)) || (typeof v === "object" && !Object.keys(v).length);
+    });
+    if (!required.length) missing.push("required fields unknown");
+    if (e.changes?.length) missing.push("conflicting values: " + e.changes.join(", "));
+    if (!eventAdjustment(e)) missing.push("ex-date / effective date");
+    if (!e.sources?.some((s) => /^https?:\/\//.test(s.url))) missing.push("source");
+    const key = "daily-review-v1:" + JSON.stringify([DATA.basket_id, day, e.event_key, e.fields, e.field_status, e.sources, e.issues, e.status, e.changes, e.carried]);
+    let decision;
+    try { decision = JSON.parse(localStorage.getItem(key)); } catch { decision = null; }
+    const checked = !missing.length && decision?.checked === true;
+    return {event: e, day, required, missing, key, decision, checked};
+  }
+  function reviewState(e) {
+    const review = eventReview(e);
+    if (review.checked) return "REVIEWED";
+    if (e.status === "READY") return "READY";
+    return "REVIEW";
+  }
+  function reviewBadge(e, review) {
+    if (review?.checked) return `<span class="badge verified" title="Manually reviewed in this browser">Reviewed</span>`;
+    if (e.status === "READY") return `<span class="badge verified">Ready</span>`;
+    const title = review?.missing?.length ? "Missing required details" : "Needs manual review";
+    return `<span class="badge indicative" title="${esc(title)}">Review</span>`;
+  }
+  function reviewPanelHtml(e, review, key) {
+    if (!review) return "";
+    if (e.status === "READY" && !review.checked && !review.missing.length) return "";
+    if (review.checked) {
+      const decision = review.decision || {};
+      const parts = [decision.by, decision.at, decision.note].filter(Boolean).map(esc).join(" · ");
+      return `<div class="review-panel is-reviewed">
+        <div class="review-panel-head"><h4>Review</h4><span class="badge verified">Reviewed</span><span class="review-hint">Signed off locally in this browser</span></div>
+        <div class="review-done"><span>${parts}</span><button class="btn ghost" type="button" data-reopen="${esc(key)}">Reopen</button></div>
+      </div>`;
+    }
+    const tone = review.missing.length ? "is-blocked" : "";
+    const badge = review.missing.length
+      ? '<span class="badge blocked">Missing details</span>'
+      : '<span class="badge indicative">Needs review</span>';
+    const missing = review.missing.length
+      ? `<div class="review-missing">Missing: ${esc(review.missing.map(labelFor).join(" · "))}</div>` : "";
+    const checks = review.required.map((field) => {
+      const [statusText, statusTone] = fieldStatus((e.field_status || {})[field]);
+      return `<label class="review-check"><input type="checkbox" required><span><b>${esc(labelFor(field))}</b> ${esc(displayValue((e.fields || {})[field]))} <em class="${statusTone}">${esc(statusText)}</em></span></label>`;
     }).join("");
-    const srcHtml = src.length ? src.map((s) => `<li><a href="${esc(s.url || "#")}" target="_blank" rel="noopener">${esc(s.url || "source")}</a><span class="event-sub">${esc(s.form || "")} ${esc(s.filed || "")} ${esc((s.sha256 || "").slice(0, 12))}</span></li>`).join("") : '<li class="muted">No source URL recorded</li>';
-    return `<div class="detail-box"><div><h4>Fields &amp; evidence quotes</h4>${e.quality_note ? `<p class="alert">${esc(e.quality_note)}</p>` : ""}<table class="kv">${rows}</table></div><div><h4>Sources</h4>${e.dataset ? `<p>Dataset: ${esc(e.dataset)} · ${esc(labelFor(e.time_basis))} · version ${esc(e.version)} · review required</p>` : ""}<ul class="src-list">${srcHtml}</ul><h4 style="margin-top:16px">Upcoming dates</h4>${upcomingChips(e)}<h4 style="margin-top:16px">State</h4><div class="muted">state: ${esc(e.case_state || "—")} · change: ${esc(e.change || "—")} · observed: ${esc(e.observed_session || "—")} · first seen: ${esc(e.first_seen || "—")}</div>${e.issues && e.issues.length ? `<h4 style="margin-top:16px">Issues</h4><div class="muted">${esc(JSON.stringify(e.issues))}</div>` : ""}</div></div>`;
+    return `<div class="review-panel ${tone}">
+      <div class="review-panel-head"><h4>Review</h4>${badge}<span class="review-hint">Check the required fields, add your name and a note, then mark reviewed.</span></div>
+      ${missing}
+      <form data-review="${esc(key)}">
+        <div class="review-checks">${checks}</div>
+        <div class="review-fields">
+          <label>Reviewer<input name="reviewer" required maxlength="80" pattern=".*\\S.*"></label>
+          <label>Notes<input name="note" required maxlength="500" pattern=".*\\S.*"></label>
+          <button class="btn" type="submit" ${review.missing.length ? "disabled" : ""}>Mark reviewed</button>
+          <span role="status"></span>
+        </div>
+      </form>
+    </div>`;
+  }
+  function detailHtml(e, review = null, key = null) {
+    const f = e.fields || {}, st = e.field_status || {}, q = e.quotes || {}, src = (e.sources || []).filter(s => /^https?:\/\//i.test(s.url));
+    const seen = new Set();
+    const rows = Object.keys(f).sort().map((k) => {
+      const [statusText, statusTone] = fieldStatus(st[k]);
+      const dedupeKey = `${labelFor(k)}|${JSON.stringify(f[k])}`;
+      if (seen.has(dedupeKey)) return "";
+      seen.add(dedupeKey);
+      const quote = q[k] ? `<span class="quote">“${esc(fmt(q[k]))}”</span>` : "";
+      const carried = e.carried?.[k] ? `<span class="field-note">from ${esc(e.carried[k])}</span>` : "";
+      const changed = e.changes?.includes(k) ? `<span class="field-note alert">revised — check history</span>` : "";
+      return `<tr><td>${esc(labelFor(k))}</td><td><b class="field-value ${statusTone}">${esc(displayValue(f[k]))}</b>${quote}${carried}${changed}</td><td class="field-status-cell"><span class="field-status ${statusTone}">${esc(statusText)}</span></td></tr>`;
+    }).join("");
+    const srcHtml = src.length ? src.map((s) => `<li><a href="${esc(s.url || "#")}" target="_blank" rel="noopener">${esc(s.url || "source")}</a><span class="event-sub">${esc(s.form || "")}${s.filed ? " · " + esc(s.filed) : ""}${s.sha256 ? " · " + esc(String(s.sha256).slice(0, 12)) : ""}</span></li>`).join("") : '<li class="muted">No source URL recorded</li>';
+    const issueHtml = e.issues && e.issues.length
+      ? `<div class="issue-list">${e.issues.map((i) => `<span class="issue-item">${esc(issueLabel(i))}</span>`).join("")}</div>`
+      : '<span class="muted">None</span>';
+    const stateHtml = `<div class="state-grid">
+      <div><span>Observed</span><b>${esc(e.observed_session || "—")}</b></div>
+      <div><span>First seen</span><b>${esc(e.first_seen || "—")}</b></div>
+      <div><span>Change</span><b>${esc(e.change || "—")}</b></div>
+      <div><span>Status</span><b>${esc(labelFor(e.status || ""))}</b></div>
+    </div>`;
+    return `${review ? reviewPanelHtml(e, review, key) : ""}<div class="detail-box"><div><h4>Fields &amp; evidence quotes</h4>${e.quality_note ? `<p class="alert">${esc(e.quality_note)}</p>` : ""}<table class="kv">${rows}</table></div><div><h4>Sources</h4>${e.dataset ? `<p>Dataset: ${esc(e.dataset)} · ${esc(labelFor(e.time_basis))} · version ${esc(e.version)} · review required</p>` : ""}<ul class="src-list">${srcHtml}</ul><h4 style="margin-top:18px">Upcoming dates</h4>${upcomingChips(e)}<h4 style="margin-top:18px">Details</h4>${stateHtml}<h4 style="margin-top:18px">Issues</h4>${issueHtml}</div></div>`;
+  }
+
+  function eventRowHtml(e, key, isOpen, review, opts = {}) {
+    const f = e.fields || {};
+    const ev = eventDate(e);
+    const amount = amountTerm(e);
+    const rec = dateStr(f.record_date);
+    const pay = payDate(e);
+    const type = labelFor(e.action_type);
+    const badge = review ? reviewBadge(e, review) : statusBadge(e);
+    const typeExtra = opts.typeSub ? `<span class="event-sub">${esc(opts.typeSub)}</span>` : "";
+    const detail = isOpen ? `<tr class="detail-row"><td colspan="11">${detailHtml(e, opts.reviewInDetail ? review : null, opts.reviewInDetail ? key : null)}</td></tr>` : "";
+    return `<tr data-expand="${esc(key)}"><td class="ticker">${esc(e.ticker)}</td><td>${esc(type)}${typeExtra}</td><td class="date-cell">${dateStr(e.announcement_date) ? esc(dateStr(e.announcement_date)) : "—"}</td><td class="date-cell">${ev.date ? esc(ev.date) : "—"}${ev.date && ev.label ? `<span class="event-sub">${esc(ev.label)}</span>` : ""}</td><td class="date-cell">${rec ? esc(rec) : "—"}</td><td class="date-cell">${pay ? esc(pay) : "—"}</td><td class="num">${amount ? esc(amount) : "—"}</td><td>${esc(currencyOf(e))}</td><td>${badge}</td><td>${confidenceCell(e)}</td><td class="details-col"><button class="expand" type="button" data-toggle="${esc(key)}" aria-label="Toggle details" title="${isOpen ? "Hide" : "Show"} fields, evidence and sources">${isOpen ? "−" : "+"}</button></td></tr>${detail}`;
+  }
+
+  function wireRowToggles(container, rerender) {
+    container.querySelectorAll("[data-toggle]").forEach((btn) => {
+      btn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        const k = btn.getAttribute("data-toggle");
+        if (selected.has(k)) selected.delete(k); else selected.add(k);
+        rerender();
+      });
+    });
+    container.querySelectorAll("tr[data-expand]").forEach((tr) => {
+      tr.addEventListener("click", (ev) => {
+        if (ev.target.closest("button,input,form,a,label")) return;
+        const k = tr.getAttribute("data-expand");
+        if (selected.has(k)) selected.delete(k); else selected.add(k);
+        rerender();
+      });
+    });
   }
 
   function filterEvents(events) {
@@ -195,9 +363,78 @@
     return events.filter((e) => {
       if (ticker && !String(e.ticker || "").toUpperCase().includes(ticker)) return false;
       if (type && e.action_type !== type) return false;
-      if (status && e.status !== status) return false;
+      if (status && reviewState(e) !== status) return false;
       return true;
     });
+  }
+
+  function reviewStats(events) {
+    let reviewed = 0, pending = 0, ready = 0;
+    for (const e of events) {
+      const r = eventReview(e);
+      if (r.checked) reviewed++;
+      else if (e.status === "READY" && !r.missing.length) ready++;
+      else pending++;
+    }
+    return {reviewed, pending, ready};
+  }
+  function updateReviewSummary(events) {
+    const {reviewed, pending, ready} = reviewStats(events);
+    const el = $("#d-review-summary");
+    if (el) el.textContent = events.length
+      ? `${reviewed} of ${events.length} reviewed · ${pending} pending${ready ? ` · ${ready} ready` : ""}`
+      : "";
+    const btn = $("#d-export-reviewed");
+    if (btn) btn.disabled = !reviewed;
+  }
+  function keyForEvent(e, events) {
+    return `${e.event_key || "event"}-${events.indexOf(e)}`;
+  }
+  function wireReviewForms(container, events, onDone) {
+    container.querySelectorAll("form[data-review]").forEach((form) => {
+      form.onsubmit = (ev) => {
+        ev.preventDefault();
+        const event = events.find((e) => keyForEvent(e, events) === form.getAttribute("data-review"));
+        if (!event) return;
+        const review = eventReview(event);
+        if (review.missing.length || !form.reportValidity()) return;
+        const data = new FormData(form);
+        const entry = {by: String(data.get("reviewer") || "").trim(), note: String(data.get("note") || "").trim(), checked: true, at: new Date().toISOString()};
+        if (!entry.by || !entry.note) return;
+        try { localStorage.setItem(review.key, JSON.stringify(entry)); }
+        catch { const status = form.querySelector('[role="status"]'); if (status) status.textContent = "Browser storage unavailable. Decision not saved."; return; }
+        onDone();
+      };
+    });
+    container.querySelectorAll("[data-reopen]").forEach((btn) => {
+      btn.onclick = (ev) => {
+        ev.stopPropagation();
+        const event = events.find((e) => keyForEvent(e, events) === btn.getAttribute("data-reopen"));
+        if (!event) return;
+        const review = eventReview(event);
+        try { localStorage.setItem(review.key, JSON.stringify({...review.decision, checked: false, at: new Date().toISOString()})); } catch { return; }
+        onDone();
+      };
+    });
+  }
+  function refreshAfterReview() {
+    renderRows();
+    renderSummary(snap);
+    renderPool();
+  }
+  function exportReviewed() {
+    if (!snap) return;
+    const events = snap.events || [];
+    const rows = events.map((e) => ({e, r: eventReview(e)})).filter((x) => x.r.checked).map(({e, r}) => ({
+      ticker: e.ticker, action_type: e.action_type, announcement_date: e.announcement_date || null,
+      adjustment_date: eventAdjustment(e) || null, observed: r.day, observation: e, local_review: r.decision,
+    }));
+    if (!rows.length) return;
+    const a = document.createElement("a");
+    a.download = "reviewed-" + currentDate + ".json";
+    a.href = URL.createObjectURL(new Blob([JSON.stringify({as_of: currentDate, rows}, null, 2)], {type: "application/json"}));
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
 
   function renderRows() {
@@ -210,76 +447,88 @@
     $("#d-empty").hidden = rows.length > 0;
     $("#d-empty").textContent = events.length ? "No events match the current filters." : "No events detected in this session.";
     $("#d-rows").innerHTML = rows.map((e) => {
-      const k = `${e.event_key || "event"}-${events.indexOf(e)}`;
-      const isOpen = selected.has(k);
-      const f = e.fields || {};
-      const ev = eventDate(e);
-      const amount = amountTerm(e);
-      const type = labelFor(e.action_type);
-      const rec = dateStr(f.record_date);
-      const pay = payDate(e);
-      return `<tr data-expand="${esc(k)}"><td class="ticker">${esc(e.ticker)}</td><td>${esc(type)}</td><td class="date-cell">${dateStr(e.announcement_date) ? esc(dateStr(e.announcement_date)) : "—"}</td><td class="date-cell">${ev.date ? esc(ev.date) : "—"}${ev.date && ev.label ? `<span class="event-sub">${esc(ev.label)}</span>` : ""}</td><td class="date-cell">${rec ? esc(rec) : "—"}</td><td class="date-cell">${pay ? esc(pay) : "—"}</td><td class="num">${amount ? esc(amount) : "—"}</td><td>${esc(currencyOf(e))}</td><td>${statusBadge(e)}</td><td>${confidenceCell(e)}</td><td class="details-col"><button class="expand" type="button" data-toggle="${esc(k)}" aria-label="Toggle details" title="${isOpen ? "Hide" : "Show"} fields, evidence and sources">${isOpen ? "−" : "+"}</button></td></tr>${isOpen ? `<tr class="detail-row"><td colspan="11">${detailHtml(e)}</td></tr>` : ""}`;
+      const k = keyForEvent(e, events);
+      const review = eventReview(e);
+      return eventRowHtml(e, k, selected.has(k), review, {reviewInDetail: true});
     }).join("");
-    document.querySelectorAll("[data-toggle]").forEach((btn) => {
-      btn.addEventListener("click", (ev) => {
-        ev.stopPropagation();
-        const k = btn.getAttribute("data-toggle");
-        if (selected.has(k)) selected.delete(k); else selected.add(k);
-        renderRows();
-      });
-    });
-    document.querySelectorAll("tr[data-expand]").forEach((tr) => {
-      tr.addEventListener("click", (ev) => {
-        if (ev.target.closest("button")) return;
-        const k = tr.getAttribute("data-expand");
-        if (selected.has(k)) selected.delete(k); else selected.add(k);
-        renderRows();
-      });
-    });
+    const container = $("#d-rows");
+    wireRowToggles(container, renderRows);
+    wireReviewForms(container, events, refreshAfterReview);
+    updateReviewSummary(events);
   }
 
   let calendar;
+  function reminderLabel(field) {
+    const names = {
+      ex_date: "Ex-date", effective_date: "Effective date", market_effective_date: "Effective date",
+      record_date: "Record date", payment_date: "Payment date", pay_date: "Payment date",
+      completion_date: "Completion date", distribution_date: "Distribution date", event_date: "Event date",
+      delisting_effective_date: "Delisting date", last_trading_date: "Last trading date",
+      suspension_start_at: "Suspension start", expiration_date: "Expiration date",
+    };
+    return names[field] || labelFor(field);
+  }
+  function reminderLabels(fields) {
+    const labels = [...new Set(fields.map(reminderLabel))];
+    labels.sort((a, b) => {
+      const ia = FIELD_ORDER.indexOf(a), ib = FIELD_ORDER.indexOf(b);
+      return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b);
+    });
+    return labels;
+  }
+  function reminderDateParts(date) {
+    const d = new Date(date + "T00:00:00Z");
+    if (Number.isNaN(d.getTime())) return {day: date, month: ""};
+    return {
+      day: d.toLocaleDateString("en-GB", {day: "2-digit", timeZone: "UTC"}),
+      month: d.toLocaleDateString("en-GB", {month: "short", year: "numeric", timeZone: "UTC"}).toUpperCase(),
+    };
+  }
+  function inDaysLabel(days) {
+    return days === 1 ? "in 1 day" : `in ${days} days`;
+  }
   function renderUpcoming() {
-    const {rows, sessions, undated} = calendar;
+    const {rows, sessions} = calendar;
     const types = [...new Set(rows.map(r => r.event.action_type))].sort();
     const type = $("#lf-type"), last = type.value;
     type.innerHTML = '<option value="">All</option>' + types.map(t => `<option value="${esc(t)}">${esc(labelFor(t))}</option>`).join("");
     type.value = types.includes(last) ? last : "";
     const date = $("#lf-date").value, ticker = $("#lf-ticker").value.trim().toUpperCase();
     const days = $("#lf-days").value;
-    const visible = rows.filter(r => (date ? date === r.date : days === "all" || r.days < Number(days))
+    const visible = rows.filter(r => r.days > 0 && (date ? date === r.date : days === "all" || r.days <= Number(days))
       && r.event.ticker.toUpperCase().includes(ticker) && (!type.value || type.value === r.event.action_type));
     $("#lf-days").disabled = !!date;
     $("#lf-coverage").textContent = sessions.length
       ? `As of ${currentDate} · ${countLabel(sessions.length, "session")} collected`
       : "No sessions collected yet.";
-    $("#lf-summary").textContent = `${countLabel(new Set(visible.map(r => r.event)).size, "event")} · ${countLabel(visible.length, "date")}`;
-    $("#d-upcoming-empty").hidden = visible.length > 0;
-    $("#d-upcoming").innerHTML = visible.map(({event:e, date, days, day, field}) =>
-      `<tr><td><b>${esc(date)}</b></td><td>+${days}</td><td class="ticker">${esc(e.ticker)}</td><td>${esc(labelFor(e.action_type))}</td><td>${esc(labelFor(field))}</td><td><a href="?date=${esc(day)}&amp;scope=${esc($("#data-scope").value)}">${esc(day)}</a></td><td>${esc(statusLabel(e.status))}</td></tr>`).join("");
-  }
-
-  function reviewInfo(record) {
-    const {event:e, day, adjustment} = record;
-    const required = DATA.required_fields?.[e.action_type] || [];
-    const missing = required.filter(k => {
-      const st = e.field_status?.[k];
-      if (st === "NOT_APPLICABLE") return false;
-      const v = e.fields?.[k];
-      return v == null || !String(v).trim() || /^(UNRESOLVED|UNKNOWN|MISSING|NOT_DISCLOSED|CONFLICT)/.test(st || "")
-        || /^\[(NOT_|UNRESOLVED|UNKNOWN|MISSING)/.test(String(v)) || (typeof v === "object" && !Object.keys(v).length);
-    });
-    if (!required.length) missing.push("required fields unknown");
-    if (e.legacy) missing.push("archived record");
-    if (e.publication_review_required) missing.push("needs review");
-    if (e.changes?.length) missing.push("conflicting values: " + e.changes.join(", "));
-    if (!adjustment) missing.push("ex-date / effective date");
-    if (!e.sources?.some(s => /^https?:\/\//.test(s.url))) missing.push("source");
-    const key = "daily-review-v1:" + JSON.stringify([DATA.basket_id, day, e.event_key, e.fields, e.field_status, e.sources, e.issues, e.status, e.changes, e.carried]);
-    let decision;
-    try { decision = JSON.parse(localStorage.getItem(key)); } catch { decision = null; }
-    const checked = !missing.length && decision?.checked === true;
-    return {...record, required, missing, key, decision, checked};
+    const groups = new Map();
+    for (const r of visible) {
+      const gk = `${r.date}|${r.event.ticker}|${r.event.action_type}`;
+      if (!groups.has(gk)) groups.set(gk, {date: r.date, days: r.days, event: r.event, fields: []});
+      groups.get(gk).fields.push(r.field);
+    }
+    const byDate = new Map();
+    for (const g of groups.values()) {
+      if (!byDate.has(g.date)) byDate.set(g.date, {date: g.date, days: g.days, items: []});
+      byDate.get(g.date).items.push(g);
+    }
+    const dayGroups = [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date));
+    for (const d of dayGroups) d.items.sort((a, b) => a.event.ticker.localeCompare(b.event.ticker) || labelFor(a.event.action_type).localeCompare(labelFor(b.event.action_type)));
+    $("#lf-summary").textContent = groups.size
+      ? `${countLabel(groups.size, "reminder")} · ${countLabel(dayGroups.length, "date")}`
+      : "";
+    $("#d-upcoming-empty").hidden = groups.size > 0;
+    $("#d-upcoming").innerHTML = dayGroups.map((d) => {
+      const {day, month} = reminderDateParts(d.date);
+      const items = d.items.map((g) => {
+        const labels = reminderLabels(g.fields);
+        const amount = amountTerm(g.event);
+        const ccy = currencyOf(g.event);
+        const term = amount ? `${amount}${ccy && ccy !== "—" ? " " + ccy : ""}` : "";
+        return `<div class="reminder-item"><div class="reminder-main"><b class="ticker">${esc(g.event.ticker)}</b><span class="reminder-type">${esc(labelFor(g.event.action_type))}</span>${term ? `<span class="reminder-term">${esc(term)}</span>` : ""}</div><div class="reminder-meta">${esc(labels.join(" · "))}</div></div>`;
+      }).join("");
+      return `<div class="reminder-day"><div class="reminder-date"><b>${esc(day)}</b><span>${esc(month)}</span><small>${esc(inDaysLabel(d.days))}</small></div><div class="reminder-items">${items}</div></div>`;
+    }).join("");
   }
 
   function historyHtml(r) {
@@ -287,78 +536,57 @@
       r.versions.map(v=>`<h3>${esc(v.day)}</h3>${detailHtml(v.event)}`).join("") + "</details>";
   }
 
-  function renderDesk() {
-    const date = $("#desk-day").value, ticker = $("#desk-ticker").value.trim().toUpperCase();
-    const state = $("#desk-state").value;
-    const scope = $("#desk-scope") ? $("#desk-scope").value : "current";
-    const records = calendar.records.filter(r => scope === "all" || r.day === currentDate).map(reviewInfo);
-    const visible = records.filter(r => (!date || r.adjustment === date) && r.event.ticker.includes(ticker)
-      && (!state || (state === "verified" ? r.checked : state === "blocked" ? r.missing.length : !r.checked)))
-      .sort((a,b) => (a.adjustment || "z").localeCompare(b.adjustment || "z"));
-    const approved = visible.filter(r=>r.checked);
-    const pending = records.filter(r=>!r.checked);
-    $("#desk-count").textContent = `${visible.length} ${visible.length === 1 ? "event" : "events"} shown · ${approved.length} reviewed · ${pending.length} pending`;
-    $("#desk-list").innerHTML = visible.length ? visible.map((r,i) => {
-      const {event:e, missing, checked, decision, adjustment} = r;
-      const label = checked ? "Reviewed"
-        : missing.length === 1 && missing[0] === "needs review" ? "Needs review"
-        : missing.length ? "Missing: " + missing.map(labelFor).join(", ")
-        : "Ready to review";
-      return `<details class="review-item"><summary><b>${esc(e.ticker)}</b><strong>${esc(adjustment || "Undated")}</strong>
-        <span>${esc(labelFor(e.action_type))}</span><span class="${checked ? "" : "alert"}">${esc(label)}</span></summary>
-        ${detailHtml(e)}${historyHtml(r)}
-        ${decision ? `<p>Last review · ${esc(decision.by)} · ${esc(decision.at)} · ${esc(decision.note)}</p>` : ""}
-        <form data-review="${i}">
-          ${!checked ? r.required.map(k=>`<label><input type="checkbox" required> ${esc(labelFor(k))} · ${esc(fmt(e.fields?.[k]))} (${esc(labelFor(e.field_status?.[k] || "unknown"))})</label>`).join("") : ""}
-          <label>Reviewer <input name="reviewer" required maxlength="80" pattern=".*\\S.*"></label>
-          <label>Notes <input name="note" required maxlength="500" pattern=".*\\S.*"></label>
-          <button class="btn ghost" ${missing.length ? "disabled" : ""}>${checked ? "Reopen" : "Mark reviewed"}</button>
-          <span role="status"></span>
-        </form></details>`;
-    }).join("") : `<div class="empty">No events to review${scope === "current" ? " in this session" : ""}.</div>`;
-    document.querySelectorAll("form[data-review]").forEach(form => {
-      form.onsubmit = ev => {
-        ev.preventDefault();
-        const r = visible[Number(form.dataset.review)];
-        if (r.missing.length || !form.reportValidity()) return;
-        const data = new FormData(form);
-        const entry = {by:data.get("reviewer").trim(), note:data.get("note").trim(), checked:!r.checked, at:new Date().toISOString()};
-        if (!entry.by || !entry.note) return;
-        try { localStorage.setItem(r.key, JSON.stringify(entry)); }
-        catch { form.querySelector('[role="status"]').textContent = "Browser storage unavailable. Decision not saved."; return; }
-        renderDesk();
-      };
-    });
-    $("#desk-save").disabled = !approved.length;
-    $("#desk-save").onclick = () => {
-      const rows = approved.map(reviewInfo).filter(r=>r.checked).map(r=>({
-        adjustment_date:r.adjustment, observed:r.day, observation:r.event, local_review:r.decision
-      }));
-      if (!rows.length) return renderDesk();
-      const a = document.createElement("a");
-      a.download = "reviewed-" + currentDate + ".json";
-      a.href = URL.createObjectURL(new Blob([JSON.stringify({as_of:currentDate, rows},null,2)],{type:"application/json"}));
-      a.click();
-      setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-    };
-  }
-
   function renderPool() {
+    if (!calendar) return;
     const baseRoster = DATA.snapshots?.[calendar.sessions.at(-1)]?.per_ticker ||
       DATA.snapshots?.[DATA.latest_session]?.per_ticker || [];
-    const roster = [...new Set([...baseRoster.map(r=>r.ticker), ...calendar.records.map(r=>r.event.ticker)])].map(ticker=>({ticker}));
-    const q = $("#pool-q").value.trim().toUpperCase(), filter = $("#pool-filter").value;
-    const pool = roster.map(({ticker}) => {
-      const items = calendar.records.filter(r => r.event.ticker === ticker);
-      const dates = calendar.rows.filter(r=>r.event.ticker === ticker);
-      return {ticker, items, dates};
-    }).filter(r => r.ticker.includes(q) && (!filter || (filter === "future") === !!r.dates.length));
-    pool.sort((a,b) => (a.dates[0]?.date || "z").localeCompare(b.dates[0]?.date || "z") || a.ticker.localeCompare(b.ticker));
-    $("#pool-count").textContent = roster.length ? `${pool.length} / ${roster.length} tickers · ${pool.filter(r=>r.dates.length).length} with upcoming dates in view` : "No complete pool coverage through this date.";
-    $("#pool-list").innerHTML = pool.map(({ticker,items,dates}) => `<details class="review-item"><summary><b>${esc(ticker)}</b>
-      <span>${dates.length ? esc(dates[0].date + " · " + labelFor(dates[0].event.action_type) + " · " + labelFor(dates[0].field)) : "No known schedule"}</span>
-      <span class="muted">${countLabel(items.length, "observation")} · ${countLabel(dates.length, "milestone")}</span></summary>
-      ${items.map(r=>`<h3>${esc(r.day)} · ${esc(labelFor(r.event.action_type))}</h3>${detailHtml(r.event)}${historyHtml(r)}`).join("") || "No retained events in collected sessions."}</details>`).join("");
+    const roster = [...new Set([...baseRoster.map(r=>r.ticker), ...calendar.records.map(r=>r.event.ticker)])].sort();
+    const q = ($("#pool-q").value || "").trim().toUpperCase();
+    const filter = $("#pool-filter").value;
+    const byTicker = new Map();
+    for (const r of calendar.records) {
+      if (!byTicker.has(r.event.ticker)) byTicker.set(r.event.ticker, []);
+      byTicker.get(r.event.ticker).push(r);
+    }
+    const rank = {HIGH: 3, MEDIUM: 2, LOW: 1};
+    const pool = roster.map((ticker) => {
+      const records = (byTicker.get(ticker) || []).slice().sort((a, b) =>
+        String(b.day || "").localeCompare(String(a.day || "")) ||
+        (rank[b.event.confidence] || 0) - (rank[a.event.confidence] || 0) ||
+        String(a.event.event_key || "").localeCompare(String(b.event.event_key || "")));
+      return {ticker, records, latest: records[0] || null};
+    }).filter((r) => r.ticker.includes(q) && (!filter || (filter === "event") === !!r.latest));
+    pool.sort((a, b) => {
+      if (filter === "none") return a.ticker.localeCompare(b.ticker);
+      if (!!a.latest !== !!b.latest) return a.latest ? -1 : 1;
+      if (a.latest && b.latest) {
+        const byDay = String(b.latest.day || "").localeCompare(String(a.latest.day || ""));
+        if (byDay) return byDay;
+      }
+      return a.ticker.localeCompare(b.ticker);
+    });
+    const withEvents = pool.filter((r) => r.latest).length;
+    $("#pool-count").textContent = roster.length
+      ? `${pool.length} / ${roster.length} stocks · ${withEvents} with a detected CA`
+      : "No complete pool coverage through this date.";
+    $("#pool-empty").hidden = pool.length > 0;
+    const rows = [];
+    for (const {ticker, records, latest} of pool) {
+      if (!latest) {
+        rows.push(`<tr><td class="ticker">${esc(ticker)}</td><td class="muted">No CA detected</td><td class="date-cell">—</td><td class="date-cell">—</td><td class="date-cell">—</td><td class="date-cell">—</td><td class="num">—</td><td>—</td><td><span class="muted">—</span></td><td>—</td><td></td></tr>`);
+        continue;
+      }
+      const e = latest.event;
+      const key = `pool:${ticker}`;
+      const review = eventReview(e);
+      rows.push(eventRowHtml(e, key, selected.has(key), review, {
+        reviewInDetail: false,
+        typeSub: records.length > 1 ? `latest of ${records.length} events` : "",
+      }));
+    }
+    const tbody = $("#pool-rows");
+    tbody.innerHTML = rows.join("");
+    wireRowToggles(tbody, renderPool);
   }
 
   function renderCoverage() {
@@ -396,7 +624,7 @@
     const s = snap.summary || {};
     const events = snap.events || [];
     const eventCount = s.events != null ? s.events : events.length;
-    const reviewCount = events.filter((e) => e.status !== "READY").length;
+    const stats = reviewStats(events);
     const pool = s.pool != null ? s.pool : (snap.per_ticker || []).length;
     const status = snap.status || "";
     const attempted = s.attempted != null ? s.attempted : pool;
@@ -407,10 +635,18 @@
       result = {label: "Incomplete", sub: failed ? `${failed} ${failed === 1 ? "stock" : "stocks"} not processed` : "Run not complete", tone: "alert"};
     } else if (!eventCount) {
       result = {label: "No events", sub: "Nothing to review", tone: "ok"};
-    } else if (!reviewCount) {
-      result = {label: "Ready", sub: `${eventCount} ${eventCount === 1 ? "event" : "events"} ready`, tone: "ok"};
+    } else if (!stats.pending) {
+      result = stats.reviewed
+        ? {label: "Reviewed", sub: `${stats.reviewed} ${stats.reviewed === 1 ? "event" : "events"} reviewed`, tone: "ok"}
+        : {label: "Ready", sub: `${eventCount} ${eventCount === 1 ? "event" : "events"} ready`, tone: "ok"};
     } else {
-      result = {label: "Review required", sub: `${reviewCount} ${reviewCount === 1 ? "event" : "events"} pending review`, tone: "alert"};
+      result = {
+        label: "Review required",
+        sub: stats.reviewed
+          ? `${stats.pending} pending · ${stats.reviewed} reviewed`
+          : `${stats.pending} ${stats.pending === 1 ? "event" : "events"} pending review`,
+        tone: "alert",
+      };
     }
     $("#d-summary-status").textContent = RUN_STATUS[status] || status || "—";
     $("#d-summary-basket").textContent = pool != null ? pool : "—";
@@ -430,7 +666,7 @@
     calendar = dailyCalendar(snapshots, currentDate, DATA.basket_id, imported, $("#lf-candidates").checked);
     renderArchive();
     renderUpcoming();
-    renderDesk(); renderPool();
+    renderPool();
     snap = (DATA.snapshots || {})[currentDate] || null;
     renderSummary(snap);
     if (!snap) {
@@ -447,6 +683,8 @@
       $("#d-row-count").textContent = "No data";
       $("#d-coverage").innerHTML = "";
       $("#d-tickers").textContent = "";
+      $("#d-review-summary").textContent = "";
+      $("#d-export-reviewed").disabled = true;
       return;
     }
     const s = snap.summary || {};
@@ -460,7 +698,7 @@
     $("#d-note").textContent = note;
     const events = snap.events || [];
     const types = Array.from(new Set(events.map((e) => e.action_type))).sort();
-    const states = Array.from(new Set(events.map((e) => e.status))).sort();
+    const states = ["REVIEW", "REVIEWED", "READY"];
     const fill = (sel, vals) => { const el = $(sel); const cur = el.value; el.innerHTML = '<option value="">All</option>' + vals.map((v) => `<option value="${esc(v)}">${esc(labelFor(v))}</option>`).join(""); el.value = vals.includes(cur) ? cur : ""; };
     fill("#d-f-type", types); fill("#d-f-status", states);
     $("#d-empty").textContent = events.length ? "No events match the current filters." : "No events detected in this session.";
@@ -474,9 +712,9 @@
     ["d-f-ticker", "d-f-type", "d-f-status"].forEach((id) => { $("#" + id).value = ""; });
     renderRows();
   });
-  document.querySelectorAll(".daily-nav a").forEach((link) => {
+  document.querySelectorAll('.daily-nav a[href^="#"]').forEach((link) => {
     link.addEventListener("click", () => {
-      document.querySelectorAll(".daily-nav a").forEach((x) => x.classList.remove("active"));
+      document.querySelectorAll('.daily-nav a[href^="#"]').forEach((x) => x.classList.remove("active"));
       link.classList.add("active");
     });
   });
@@ -498,17 +736,14 @@
   for (const id of ["#lf-ticker","#lf-days","#lf-type","#lf-date"]) $(id).oninput = renderUpcoming;
   $("#lf-reset").onclick = () => {
     for (const id of ["#lf-ticker","#lf-type","#lf-date"]) $(id).value = "";
-    $("#lf-days").value = "all";
+    $("#lf-days").value = "45";
+    if ($("#lf-candidates")) $("#lf-candidates").checked = true;
     renderUpcoming();
   };
-  for (const sel of ["#desk-day", "#desk-ticker", "#desk-state", "#desk-scope"]) $(sel).oninput = renderDesk;
   for (const sel of ["#pool-q","#pool-filter"]) $(sel).oninput = renderPool;
-  $("#desk-clear").onclick = () => {
-    for (const sel of ["#desk-day", "#desk-ticker", "#desk-state"]) $(sel).value = "";
-    if ($("#desk-scope")) $("#desk-scope").value = "current";
-    renderDesk();
-  };
   $("#lf-candidates").onchange = render;
+  const exportButton = $("#d-export-reviewed");
+  if (exportButton) exportButton.addEventListener("click", exportReviewed);
   $("#data-scope").onchange = () => {
     const url = new URL(location.href);
     url.searchParams.set("scope", $("#data-scope").value);
