@@ -22,6 +22,6 @@ The lifecycle archive contains 9 target scenarios, 18 stored event identifiers (
 
 The legacy daily archive contains 3 tickers (AXP, BMY, CRWD), 4 event identifiers and 6 runs across 4 cutoff dates. Each run uses a 7-day lookback. The old evidence ledger contains 16 tickers, 20 event identifiers, 24 versions and 272 documents from historical benchmark runs. Its availability date is the recorded day, 2026-12-15; it is not backdated to original announcement dates.
 
-Production coverage remains one complete 218-ticker session on 2026-12-24. A query with no stored observation is unknown coverage, not a verified absence of corporate actions.
+Daily execution coverage contains two completed 218-ticker sessions on 2026-12-23 and 2026-12-24. The 2026-12-23 DeepSeek run contains unreviewed candidates and is not a confirmed-event accuracy result. A query with no stored observation is unknown coverage, not a verified absence of corporate actions.
 
 Earlier repetitions and obsolete experiment directories are excluded. Sources are selected explicitly in tools/import_ca_legacy.py. GT files are not imported as observations.

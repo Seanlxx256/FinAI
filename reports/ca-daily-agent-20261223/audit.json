@@ -1,0 +1,81 @@
+{
+ "session": "2026-12-23",
+ "summary": {
+  "pool": 218,
+  "attempted": 218,
+  "completed": 218,
+  "failed": 0,
+  "events": 17,
+  "raw_predictions": 22,
+  "suppressed_events": 5,
+  "new_events": 17,
+  "updated_events": 0,
+  "tickers_with_events": 9,
+  "by_action_type": {
+   "REGULAR_CASH_DIVIDEND": 2,
+   "STOCK_SPLIT_REVERSE": 2,
+   "DELISTING": 4,
+   "BUYBACK_OR_TENDER": 1,
+   "MERGER_AND_ACQUISITION": 5,
+   "RIGHTS_ISSUE": 1,
+   "STOCK_OR_BONUS_DIVIDEND": 1,
+   "DEMERGER_OR_SPIN_OFF": 1
+  },
+  "by_change": {
+   "NEW": 17
+  },
+  "suppressed_by_reason": {
+   "no_substantive_action_field": 5
+  }
+ },
+ "model": {
+  "model_id": "deepseek-v4.1-flash",
+  "web_search": true,
+  "model_mode": "required",
+  "sec_transports": {
+   "python": 45,
+   "windows_curl": 173
+  },
+  "web_search_available_tickers": 0
+ },
+ "generated_at": "2026-12-28T04:10:56Z",
+ "discovery_counts": {
+  "NONE": 157,
+  "ISSUER_IR": 47,
+  "SEC_FILINGS": 12,
+  "SEC_FILINGS+ISSUER_IR": 1,
+  "ISSUER_Q4": 1
+ },
+ "source_attempt_counts": {
+  "REGULATOR:OK": 259,
+  "ISSUER:OK": 293,
+  "ISSUER:HTTP_ERROR": 16,
+  "ISSUER:NOT_FOUND": 50,
+  "ISSUER:ROBOTS_DISALLOWED": 143,
+  "ISSUER:CACHED": 114,
+  "ISSUER:ACCESS_DENIED": 2,
+  "REGULATOR:CACHED": 2,
+  "ISSUER:TIMEOUT": 1,
+  "ISSUER:SKIPPED_COOLDOWN": 2
+ },
+ "source_error_details": {
+  "http 302": 5,
+  "not found": 50,
+  "robots.txt returned 401/403; whole host off limits": 11,
+  "shared host failure: robots.txt returned 401/403; whole host off limits": 116,
+  "http 301": 11,
+  "denied": 2,
+  "robots.txt unreachable; not assuming permission (RemoteDisconnected)": 1,
+  "shared host failure: robots.txt unreachable; not assuming permission (RemoteDisconnected)": 15,
+  "timeout: waiting for headers": 1,
+  "cooldown: shared host failure: timeout: waiting for headers": 2
+ },
+ "log_warning_counts": {
+  "web search unavailable": 218
+ },
+ "limitations": [
+  "OpenAI web-search fallback was requested but unavailable with the configured DeepSeek endpoint.",
+  "COMPLETE means all 218 ticker workers completed. It does not certify all external sources were accessible.",
+  "No events means none retained under the configured official-source/date gates, not an exhaustive absence claim."
+ ]
+}

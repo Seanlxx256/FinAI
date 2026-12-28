@@ -537,8 +537,13 @@ def worker_main(argv: list[str]) -> int:
             homes[t] = {"ir_home": "https://" + sorted(info["approved_hosts"])[0].strip("/") + "/"}
 
     access_batch = SourceAccessBatch()
+    sec_transport = "windows_curl" if os.name == "nt" else "python"
+    sec_opener = None
+    if sec_transport == "windows_curl":
+        from d2d.ca_daily_runtime import NativeHTTPSReader
+        sec_opener = NativeHTTPSReader(cache_dir, {"www.sec.gov", "data.sec.gov"})
     sec_fetcher = Fetcher(cache_dir, Recorder("ca-daily-sec"),
-                          allowed_hosts={"www.sec.gov", "data.sec.gov"},
+                          allowed_hosts={"www.sec.gov", "data.sec.gov"}, opener=sec_opener,
                           content_parse=True, access_batch=access_batch)
     sec_adapter = SecAdapter(sec_fetcher)
     titles = R._sec_titles_map(sec_adapter)
@@ -554,6 +559,7 @@ def worker_main(argv: list[str]) -> int:
         "ticker": ticker, "as_of": as_of, "worker_seconds": round(time.monotonic() - started, 2),
         "model_id": model_cfg.get("model_id"), "web_search": bool(args.web_search),
         "web_search_available": web_model is not None,
+        "sec_transport": sec_transport,
         "model_mode": args.model,
         "policy_version": policy.get("version"),
     }

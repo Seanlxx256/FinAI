@@ -49,3 +49,11 @@ assert.equal(historyView.records.length, 1);
 assert.equal(historyView.rows[0].date, "2026-02-02");
 assert.equal(historyView.sessions.length, 0);
 assert.equal(project({}, "2026-01-06", null, archived).rows[0].date,"2026-02-03");
+
+const pendingDay = {"2026-12-23":{status:"COMPLETE",events:[
+ {...event({ex_date:"2027-01-04"}), calendar_excluded:true, publication_review_required:true}
+]}};
+assert.equal(project(pendingDay,"2026-12-23").rows.length,0);
+assert.equal(project(pendingDay,"2026-12-23").sessions.length,1);
+
+assert.equal(project(pendingDay,"2026-12-23",null,[],true).rows.length,1);

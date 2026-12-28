@@ -1,7 +1,7 @@
 "use strict";
 
 // Retain all contemporaneous legs, replacing a key's previous version as a unit.
-function dailyCalendar(snapshots, asOf, basket, imported = []) {
+function dailyCalendar(snapshots, asOf, basket, imported = [], includeCandidates = false) {
   const ledger = new Map(), history = new Map(), sessions = [];
   const timeline = Object.entries(snapshots).filter(([day,s]) =>
     day <= asOf && (!basket || s.basket_id === basket) && s.status === "COMPLETE")
@@ -20,6 +20,7 @@ function dailyCalendar(snapshots, asOf, basket, imported = []) {
     if (full) sessions.push(day);
     const batch = new Map();
     for (const event of snap.events || []) {
+      if ((event.calendar_excluded || event.publication_review_required) && !includeCandidates) continue;
       if (event.observed_session > asOf || event.announcement_date > asOf) continue;
       const key = event.event_key || [event.ticker, event.action_type, event.announcement_date || day].join("|");
       if (!batch.has(key)) batch.set(key, new Map());

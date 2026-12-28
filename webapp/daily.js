@@ -96,7 +96,7 @@
       return `<tr><td>${esc(labelFor(k))}${carried}${changed}</td><td><b>${esc(fmt(f[k]))}</b> ${quote}</td><td>${esc(labelFor(st[k] || ""))}</td></tr>`;
     }).join("");
     const srcHtml = src.length ? src.map((s) => `<li><a href="${esc(s.url || "#")}" target="_blank" rel="noopener">${esc(s.url || "source")}</a><span class="event-sub">${esc(s.form || "")} ${esc(s.filed || "")} ${esc((s.sha256 || "").slice(0, 12))}</span></li>`).join("") : '<li class="muted">No source URL recorded</li>';
-    return `<div class="detail-box"><div><h4>Fields &amp; evidence quotes</h4><table class="kv">${rows}</table></div><div><h4>Sources</h4>${e.dataset ? `<p>Dataset: ${esc(e.dataset)} · ${esc(labelFor(e.time_basis))} · version ${esc(e.version)} · review required</p>` : ""}<ul class="src-list">${srcHtml}</ul><h4 style="margin-top:16px">Upcoming dates</h4>${upcomingChips(e)}<h4 style="margin-top:16px">State</h4><div class="muted">state: ${esc(e.case_state || "—")} · change: ${esc(e.change || "—")} · first seen: ${esc(e.first_seen || "—")}</div>${e.issues && e.issues.length ? `<h4 style="margin-top:16px">Issues</h4><div class="muted">${esc(JSON.stringify(e.issues))}</div>` : ""}</div></div>`;
+    return `<div class="detail-box"><div><h4>Fields &amp; evidence quotes</h4>${e.quality_note ? `<p class="alert">${esc(e.quality_note)}</p>` : ""}<table class="kv">${rows}</table></div><div><h4>Sources</h4>${e.dataset ? `<p>Dataset: ${esc(e.dataset)} · ${esc(labelFor(e.time_basis))} · version ${esc(e.version)} · review required</p>` : ""}<ul class="src-list">${srcHtml}</ul><h4 style="margin-top:16px">Upcoming dates</h4>${upcomingChips(e)}<h4 style="margin-top:16px">State</h4><div class="muted">state: ${esc(e.case_state || "—")} · change: ${esc(e.change || "—")} · first seen: ${esc(e.first_seen || "—")}</div>${e.issues && e.issues.length ? `<h4 style="margin-top:16px">Issues</h4><div class="muted">${esc(JSON.stringify(e.issues))}</div>` : ""}</div></div>`;
   }
 
   function filterEvents(events) {
@@ -156,7 +156,7 @@
     $("#lf-coverage").textContent = sessions.length
       ? `As of ${currentDate} · ${countLabel(sessions.length, "complete snapshot")}, ${sessions[0]} to ${sessions.at(-1)}. Only collected days are covered. Windows include the query date. Select a milestone date to override the window.`
       : "No complete pool snapshots through this date. Imported records provide targeted coverage only.";
-    $("#lf-coverage").textContent += ` Imported calendar records: ${calendar.records.filter(r=>r.event.legacy).length}. Dataset namespaces remain separate; matching across datasets requires review.`;
+    $("#lf-coverage").textContent += ` Imported calendar records: ${calendar.records.filter(r=>r.event.legacy).length}. Dataset namespaces remain separate; matching across datasets requires review. Unreviewed agent candidates are shown only when enabled and are not approved for price adjustment.`;
     $("#lf-summary").textContent = `${countLabel(new Set(visible.map(r=>r.event.ticker)).size, "ticker")} · ${countLabel(new Set(visible.map(r=>r.event)).size, "corporate action")} · ${countLabel(visible.length, "milestone")} · ${countLabel(undated, "undated observation")} across the pool`;
     $("#d-upcoming-empty").hidden = visible.length > 0;
     $("#d-upcoming").innerHTML = visible.map(({event:e, date, days, day, field}) =>
@@ -175,6 +175,7 @@
     });
     if (!required.length) missing.push("field contract");
     if (e.legacy) missing.push("archived reference; current verification needed");
+    if (e.publication_review_required) missing.push("agent candidate; quality review required");
     if (e.changes?.length) missing.push("conflicting terms: " + e.changes.join(", "));
     if (!adjustment) missing.push("adjustment date");
     if (!e.sources?.some(s => /^https?:\/\//.test(s.url))) missing.push("source");
@@ -283,7 +284,7 @@
     $("#d-query").value = currentDate;
         imported = archiveSelection();
     const snapshots = $("#data-scope").value === "lifecycle" ? {} : DATA.snapshots || {};
-    calendar = dailyCalendar(snapshots, currentDate, DATA.basket_id, imported);
+    calendar = dailyCalendar(snapshots, currentDate, DATA.basket_id, imported, $("#lf-candidates").checked);
     renderArchive();
     renderUpcoming();
     renderDesk(); renderPool();
@@ -316,7 +317,7 @@
     $("#d-basket").textContent = `${snap.basket_id || DATA.basket_id || ""} · ${s.pool != null ? s.pool : "?"} tickers`;
     $("#d-basket-foot").textContent = `${snap.basket_id || DATA.basket_id || ""} · ${s.pool != null ? s.pool : "?"} US tickers`;
     $("#d-generated").textContent = snap.generated_at ? `generated ${snap.generated_at}` : "";
-    const note = DATA.note || "";
+    const note = (DATA.note || "") + (snap.quality_note ? " Quality review: " + snap.quality_note : "");
     $("#d-note").textContent = note;
     const kpis = [
       ["attempted", `${s.attempted != null ? s.attempted : "—"}${s.pool ? " / " + s.pool : ""}`, "tickers"],
@@ -370,6 +371,7 @@
     for (const sel of ["#desk-day", "#desk-ticker", "#desk-state"]) $(sel).value = "";
     renderDesk();
   };
+  $("#lf-candidates").onchange = render;
   $("#data-scope").onchange = () => {
     const url = new URL(location.href);
     url.searchParams.set("scope", $("#data-scope").value);
