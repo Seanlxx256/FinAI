@@ -116,6 +116,12 @@ def build(universe: Path, runtime: bool = True) -> dict:
             "model_mode": "required",
             "model_env": ".env.ca-evidence",
             "web_search_default": True,
+            "web_search_budget": {
+                "max_tickers_per_run": 24,
+                "max_tokens_per_run": 1440000,
+                "max_searches_per_ticker": 3,
+                "rotation": "session_ordinal",
+            },
             "budgets": {
                 "max_model_calls": 8,
                 "max_model_tokens": 60000,
@@ -127,7 +133,7 @@ def build(universe: Path, runtime: bool = True) -> dict:
             "notes": [
                 "GT-free inputs only: ticker + as_of date; no announcement date, family, answer URL or GT fields.",
                 "Daily primary rows require at least one substantive action-specific field; low-evidence predictions are retained in suppressed_events for audit, not shown as primary events.",
-                "Exchange-notice recovery is on; web-search fallback is ON by default for empty captures (--no-web-search for ablation). The 2026-12-24 full-pool web-search run spent 6.37M tokens; a candidate/budget gate remains a TODO.",
+                "Exchange-notice recovery is on; web-search fallback is ON by default for empty captures. Web search is budgeted per run: default max 24 tickers (prior-event priority + session-ordinal rotation), max 3 queries/ticker, within the per-ticker 60k-token cap. Use --web-search-limit 0 for unlimited; --no-web-search to disable.",
                 "US regular exchange holidays are excluded by the US session calendar.",
             ],
         }

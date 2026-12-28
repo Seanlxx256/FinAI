@@ -43,7 +43,10 @@ the current blind CA loop, and publish a Daily Watch view in the static webapp
    `ticker`, `announcement_date=as_of`, `window=[as_of, as_of]`.
    - current loop settings: pypdf, exchange-notice recovery, 8 model calls /
      60k tokens / 4 actions / 2 plans / 30s per ticker. Web-search fallback is
-     **on by default** for empty captures; use `--no-web-search` for ablation.
+     **on by default** for empty captures; run-level budget gate default:
+     max 24 tickers (prior-event priority + session rotation), max 3 queries
+     per ticker, 1.44M worst-case tokens; `--web-search-limit 0` unlimited,
+     `--no-web-search` disables.
    - no GT manifest or reference IDs are involved.
 4. Reduce predictions into a daily snapshot:
    - primary `events`: predictions with at least one action-specific
@@ -176,10 +179,12 @@ python3 tools/build_daily_webapp.py
   (bootout + plist moved to `.disabled`); only manual runs remain, using the
   command in Scheduling above.
 - **Known operational limits:** web search is default-on (--no-web-search
-  opt-out); full-pool web search was measured at 6.37M tokens, so a
-  candidate/budget gate is still needed; manual reruns reuse the same cached
-  session; no automatic schedule is active; cross-day event ledger is still
-  snapshot-comparison only;
+  opt-out) with a run-level gate: default max 24 tickers, 3 queries/ticker and a
+  1.44M token worst-case bound (`--web-search-limit 0` for the old full-pool
+  behavior, which measured 6.37M tokens); actual cross-worker token usage is not
+  yet metered into the ledger; manual reruns reuse the same cached session; no
+  automatic schedule is active; the ledger exists but is not yet the UI source
+  of truth;
   the old Desktop worktree was deleted on 2026-12-25 after verifying the new
   repo, scheduler, auto-publish and live Pages page. The parent Desktop `QIS`
   main worktree (with unrelated uncommitted main changes/stashes) was left

@@ -375,6 +375,37 @@ def _config_hash(policy: dict, runtime: dict) -> str:
     return hashlib.sha256(raw).hexdigest()
 
 
+def select_web_search_tickers(pool: list[str], as_of: str, limit: int,
+                                priority: list[str] | tuple[str, ...] = ()) -> list[str]:
+    """Choose the bounded web-search candidate set for one daily run.
+
+    ``limit == 0`` means unlimited (all pool tickers).  Otherwise prior-event
+    tickers are prioritised first, then the rest are chosen in a deterministic
+    session-ordinal rotation so every ticker gets web-search coverage over a
+    small number of sessions.  The old behaviour (search every empty capture on
+    every run) is available explicitly with ``--web-search-limit 0``.
+    """
+    if limit is None or int(limit) <= 0 or int(limit) >= len(pool):
+        return list(pool)
+    n = int(limit)
+    ordered: list[str] = []
+    seen: set[str] = set()
+    for t in priority:
+        t = str(t).upper()
+        if t in pool and t not in seen and len(ordered) < n:
+            ordered.append(t)
+            seen.add(t)
+    if len(ordered) < n:
+        remaining = [t for t in pool if t not in seen]
+        offset = dt.date.fromisoformat(as_of).toordinal() % len(remaining) if remaining else 0
+        for i in range(n - len(ordered)):
+            t = remaining[(offset + i) % len(remaining)]
+            if t not in seen:
+                ordered.append(t)
+                seen.add(t)
+    return ordered
+
+
 def build_snapshot(as_of: str, pool: list[str], per_ticker: list[dict], events: list[dict],
                    previous: dict | None, *, basket_id: str, started_at: str,
                    selected_count: int, pool_count: int | None = None,
@@ -469,6 +500,7 @@ def _worker_namespace(model_dir: Path, args, runtime: dict, web_search: bool) ->
         no_issuer_q4=False,
         exchange_notices=True,
         web_search=bool(web_search),
+        web_search_max_searches=int(getattr(args, "web_search_max_searches", 3) or 3),
         max_sec_requests=budgets.get("max_requests", 80),
         daily_runtime=False,
         daily_watch=True,
@@ -491,6 +523,7 @@ def worker_main(argv: list[str]) -> int:
     ap.add_argument("--web-search", dest="web_search", action="store_true", default=True,
                     help="web-search enrichment for empty captures (default ON; use --no-web-search for ablation)")
     ap.add_argument("--no-web-search", dest="web_search", action="store_false")
+    ap.add_argument("--web-search-max-searches", type=int, default=3)
     args = ap.parse_args(argv)
 
     from tools import run_ca_blind_agent as R
@@ -555,6 +588,7 @@ def worker_main(argv: list[str]) -> int:
     result["_daily"] = {
         "ticker": ticker, "as_of": as_of, "worker_seconds": round(time.monotonic() - started, 2),
         "model_id": model_cfg.get("model_id"), "web_search": bool(args.web_search),
+        "web_search_max_searches": int(getattr(args, "web_search_max_searches", 3) or 3),
         "web_search_available": web_model is not None,
         "sec_transport": sec_transport,
         "model_mode": args.model,
@@ -591,6 +625,10 @@ def coord_main(argv: list[str]) -> int:
     ap.add_argument("--web-search", dest="web_search", action="store_true", default=True,
                     help="web-search enrichment for empty captures (default ON; use --no-web-search for ablation)")
     ap.add_argument("--no-web-search", dest="web_search", action="store_false")
+    ap.add_argument("--web-search-limit", type=int, default=None,
+                    help="max tickers allowed to use web-search fallback per run; 0 = unlimited; default from runtime web_search_budget")
+    ap.add_argument("--web-search-max-searches", type=int, default=None,
+                    help="max web-search queries per ticker; default from runtime web_search_budget")
     ap.add_argument("--force", action="store_true", help="rerun tickers even when result.json exists")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--no-webapp", action="store_true")
@@ -615,12 +653,44 @@ def coord_main(argv: list[str]) -> int:
         ap.error("Use YYYY-MM-DD")
     if not pool:
         ap.error("Select at least one ticker")
+    ws_budget = runtime.get("web_search_budget") or {}
+    if args.web_search_limit is None:
+        args.web_search_limit = int(ws_budget.get("max_tickers_per_run", 24) or 0)
+    if args.web_search_max_searches is None:
+        args.web_search_max_searches = int(ws_budget.get("max_searches_per_ticker", 3) or 3)
+    args.web_search_max_searches = max(1, int(args.web_search_max_searches))
+    per_ticker_token_cap = int((runtime.get("budgets") or {}).get("max_model_tokens", 60000) or 60000)
+    run_token_budget = int(ws_budget.get("max_tokens_per_run", 0) or 0)
+    if args.web_search_limit > 0 and run_token_budget > 0:
+        max_by_tokens = max(1, run_token_budget // per_ticker_token_cap)
+        if args.web_search_limit > max_by_tokens:
+            print(f"[daily] web-search limit reduced {args.web_search_limit} -> {max_by_tokens} "
+                  f"to fit run token budget {run_token_budget}", flush=True)
+            args.web_search_limit = max_by_tokens
+    previous_for_gate = _previous_snapshot(args.snapshot_dir, as_of)
+    prior_event_tickers = sorted({
+        str(e.get("ticker") or "").upper()
+        for e in (previous_for_gate or {}).get("events", [])
+        if e.get("ticker")
+    })
+    if args.web_search:
+        selected_web_search = select_web_search_tickers(
+            pool, as_of, args.web_search_limit, priority=prior_event_tickers)
+    else:
+        selected_web_search = []
+    web_search_set = set(selected_web_search)
     run_dir = args.run_root / "runs" / as_of
     log_dir = run_dir / "logs"
     if args.dry_run:
         print(json.dumps({"as_of": as_of, "pool_selected": len(pool), "workers": args.workers,
                           "run_dir": str(run_dir), "snapshot_dir": str(args.snapshot_dir),
-                          "web_search": args.web_search, "status": "DRY_RUN"}, ensure_ascii=False))
+                          "web_search": args.web_search,
+                          "web_search_limit": args.web_search_limit,
+                          "web_search_max_searches": args.web_search_max_searches,
+                          "web_search_selected_count": len(selected_web_search),
+                          "web_search_selected": selected_web_search,
+                          "web_search_priority": prior_event_tickers,
+                          "status": "DRY_RUN"}, ensure_ascii=False))
         return 0
     log_dir.mkdir(parents=True, exist_ok=True)
     if os.name == "nt":
@@ -644,14 +714,18 @@ def coord_main(argv: list[str]) -> int:
     def run_one(ticker: str) -> dict:
         out_dir = run_dir / "o" / f"{ticker}-{as_of}"
         existing = out_dir / "result.json"
+        web_enabled = bool(args.web_search and ticker in web_search_set)
         t0 = time.monotonic()
         if existing.exists() and not args.force:
             try:
                 d = json.loads(existing.read_text(encoding="utf-8"))
                 prior = d.get("_daily") or {}
-                if (prior.get("web_search") != args.web_search or prior.get("model_mode") != args.model
+                if (prior.get("web_search") != web_enabled or prior.get("model_mode") != args.model
                         or prior.get("as_of") != as_of or prior.get("ticker") != ticker):
                     raise ValueError("Incompatible cached task")
+                if ("web_search_max_searches" in prior
+                        and int(prior.get("web_search_max_searches") or 0) != args.web_search_max_searches):
+                    raise ValueError("Incompatible cached web-search query budget")
                 return {"ticker": ticker, "status": "COMPLETED", "cached": True,
                         "seconds": round(time.monotonic() - t0, 2), "out_dir": str(out_dir),
                         "predictions": len(d.get("predictions") or []), "error": ""}
@@ -661,7 +735,8 @@ def coord_main(argv: list[str]) -> int:
                "--out-dir", str(out_dir), "--policy", str(args.config_dir / "policy.json"),
                "--runtime", str(args.config_dir / "runtime.json"),
                "--model", args.model, "--model-env", args.model_env]
-        cmd += ["--web-search"] if args.web_search else ["--no-web-search"]
+        cmd += ["--web-search"] if web_enabled else ["--no-web-search"]
+        cmd += ["--web-search-max-searches", str(args.web_search_max_searches)]
         try:
             proc = subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace",
                                   env=dict(os.environ, PYTHONIOENCODING="utf-8"), timeout=process_timeout)
@@ -686,7 +761,9 @@ def coord_main(argv: list[str]) -> int:
                     "predictions": 0, "error": f"{type(exc).__name__}: {exc}"}
 
     results: list[dict] = []
-    print(f"[daily] as_of={as_of} tickers={len(pool)} workers={args.workers} web_search={args.web_search}", flush=True)
+    print(f"[daily] as_of={as_of} tickers={len(pool)} workers={args.workers} "
+          f"web_search={args.web_search} limit={args.web_search_limit} "
+          f"selected={len(web_search_set)} max_searches={args.web_search_max_searches}", flush=True)
     with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, args.workers)) as ex:
         futs = {ex.submit(run_one, t): t for t in pool}
         for fut in concurrent.futures.as_completed(futs):
@@ -732,6 +809,7 @@ def coord_main(argv: list[str]) -> int:
         else:
             per_ticker_partial.append({"ticker": r["ticker"], "status": r["status"],
                                        "events": 0, "duration_s": r["seconds"],
+                                       "web_search_enabled": r["ticker"] in web_search_set,
                                        "cached": r.get("cached", False), "discovery": None,
                                        "error": r.get("error", "")})
     previous = _previous_snapshot(args.snapshot_dir, as_of)
@@ -753,6 +831,19 @@ def coord_main(argv: list[str]) -> int:
         "model": model_info,
         "budgets": runtime.get("budgets") or {},
         "web_search": bool(args.web_search),
+        "web_search_gate": {
+            "enabled": bool(args.web_search),
+            "limit": args.web_search_limit,
+            "max_tokens_per_run": run_token_budget,
+            "per_ticker_token_cap": per_ticker_token_cap,
+            "worst_case_tokens": (args.web_search_limit * per_ticker_token_cap
+                                  if args.web_search_limit > 0 else None),
+            "max_searches_per_ticker": args.web_search_max_searches,
+            "rotation": ws_budget.get("rotation", "session_ordinal"),
+            "priority_event_tickers": prior_event_tickers,
+            "selected_count": len(web_search_set),
+            "selected": sorted(web_search_set),
+        },
         "required_fields_by_region": {
             region: len(fields) for region, fields in required_fields_by_region().items()
         },

@@ -76,10 +76,43 @@ ledger over 2026-12-23 + 2026-12-24:
   **Cross-day comparisons are now explicitly flagged as non-comparable unless
   reviewed**, instead of silently mixing model/config narratives.
 
+## Web-search run budget / candidate gate (phase 2)
+
+`runtime.json` now carries `web_search_budget`:
+
+- `max_tickers_per_run: 24`;
+- `max_tokens_per_run: 1,440,000` (= 24 × per-ticker 60k-token cap; an
+  oversized `--web-search-limit` is clamped to the token bound);
+- `max_searches_per_ticker: 3`;
+- `rotation: session_ordinal`.
+
+Coordinator behaviour (`tools/run_ca_daily_batch.py`):
+
+- web search is still default ON for empty captures; the budget gate limits
+  which tickers may use it;
+- prior-event tickers (from the last complete snapshot) are prioritised, then
+  the remaining pool is selected by a deterministic `as_of` ordinal rotation so
+  every ticker gets search coverage across sessions;
+- `--web-search-limit 0` = unlimited; `--no-web-search` disables entirely;
+  `--web-search-max-searches N` caps queries per ticker (worker passes it to
+  `discover_web_documents`);
+- per-ticker cache validation now includes the effective web-search flag and
+  query cap;
+- `provenance.web_search_gate` records enabled/limit/token cap/query cap/
+  selected tickers/priority list; `per_ticker[*].web_search_enabled` records
+  whether a ticker was allowed;
+- ledger run fingerprints include the gate limit and query cap; changing gate
+  policy yields a `run_config_changed` warning.
+
+Verified: default dry-run selects 24 of 218 (9 prior-event tickers + rotation);
+`--web-search-limit 100` is clamped to 24 by the 1.44M token budget. This is a
+deterministic worst-case bound, not yet a cross-worker actual-token meter.
+
 ## Still pending (next phases)
 
-1. **Global web-search budget/candidate gate**: per-ticker caps exist, but no
-   run-level budget, priority or cost observability.
+1. **Cost observability**: record actual web-search/model token usage per run
+   from the worker budget DBs in the snapshot/ledger; candidate priority is
+   still heuristic (prior events + rotation), not a learned/quality score.
 2. **Canonical ledger as the UI/source of truth**: snapshots remain the source;
    the ledger is built but still not used for Lookforward/cross-day UI queries;
    add provenance/version filters and ledger-derived history.

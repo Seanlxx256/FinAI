@@ -42,12 +42,15 @@ def _content_hash(event: dict) -> str:
 def _run_fingerprint(snapshot: dict) -> dict:
     model = snapshot.get("model") if isinstance(snapshot.get("model"), dict) else {}
     prov = snapshot.get("provenance") if isinstance(snapshot.get("provenance"), dict) else {}
+    gate = prov.get("web_search_gate") if isinstance(prov.get("web_search_gate"), dict) else {}
     return {
         "model_id": model.get("model_id") or "",
         "model_mode": model.get("model_mode") or "",
         "web_search": bool(model.get("web_search")),
         "config_hash": prov.get("config_hash") or "",
         "schema_version": prov.get("schema_version") or "",
+        "web_search_limit": gate.get("limit"),
+        "web_search_max_searches": gate.get("max_searches_per_ticker"),
     }
 
 
@@ -56,7 +59,9 @@ def _same_run_config(a: dict, b: dict) -> bool:
         return (a["config_hash"] == b["config_hash"] and a["model_id"] == b["model_id"]
                 and a["web_search"] == b["web_search"])
     return (a["model_id"] == b["model_id"] and a["model_mode"] == b["model_mode"]
-            and a["web_search"] == b["web_search"])
+            and a["web_search"] == b["web_search"]
+            and a.get("web_search_limit") == b.get("web_search_limit")
+            and a.get("web_search_max_searches") == b.get("web_search_max_searches"))
 
 
 def _load_snapshots(snapshot_dir: Path) -> list[dict]:

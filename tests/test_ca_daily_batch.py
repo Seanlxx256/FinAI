@@ -10,6 +10,7 @@ from d2d.ca_field_registry import SCHEMA_VERSION as CA_SCHEMA_VERSION
 from tools.run_ca_daily_batch import (
     _config_hash,
     _event_record,
+    select_web_search_tickers,
     _has_trusted_daily_source,
     _is_substantive_prediction,
     _upcoming_dates,
@@ -94,6 +95,29 @@ class DailySessionTests(unittest.TestCase):
             self.assertEqual([h["us_session_date"] for h in data["history"]], ["2026-10-22", "2026-10-21"])
             self.assertIn("2026-10-22", data["snapshots"])
 
+
+    def test_web_search_candidate_gate_rotation_and_priority(self):
+        pool = [f"T{i:02d}" for i in range(10)]
+        chosen = select_web_search_tickers(pool, "2026-12-01", 3, priority=["T05", "T07"])
+        self.assertEqual(chosen[:2], ["T05", "T07"])
+        self.assertEqual(len(chosen), 3)
+        self.assertEqual(len(set(chosen)), 3)
+        self.assertEqual(select_web_search_tickers(pool, "2026-12-01", 0), pool)
+        self.assertEqual(select_web_search_tickers(pool, "2026-12-01", 999), pool)
+        seen = set()
+        from datetime import date, timedelta
+        for i in range(10):
+            seen.update(select_web_search_tickers(pool, (date(2026, 12, 1) + timedelta(days=i)).isoformat(), 3))
+        self.assertEqual(seen, set(pool))
+
+    def test_runtime_web_search_budget_defaults(self):
+        root = Path(__file__).resolve().parents[1]
+        runtime = json.loads((root / "config/ca-daily-us-218-v1/runtime.json").read_text(encoding="utf-8"))
+        budget = runtime["web_search_budget"]
+        self.assertEqual(budget["max_tickers_per_run"], 24)
+        self.assertEqual(budget["max_tokens_per_run"], 1440000)
+        self.assertEqual(budget["max_searches_per_ticker"], 3)
+        self.assertEqual(budget["rotation"], "session_ordinal")
 
     def test_snapshot_provenance_and_config_hash(self):
         snapshot = build_snapshot(

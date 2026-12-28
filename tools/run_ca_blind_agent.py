@@ -340,6 +340,7 @@ def _run_one_task(
         web_docs, web_audit = discover_web_documents(
             ticker, capture.get("company_name") or entry.get("name") or ticker,
             ann_date, web_model, _fetch_web_result, cik=web_cik,
+            max_searches=int(getattr(args, "web_search_max_searches", 3) or 3),
             strict_daily=bool(getattr(args, "daily_watch", False)))
         _save_json(out_dir / "source-diagnostics" / (task.task_id + ".web-search.json"), web_audit)
         if web_docs:
