@@ -15,6 +15,25 @@ DEFAULT_SNAPSHOT_DIR = ROOT / "reports/ca-daily"
 DEFAULT_OUT_DIR = ROOT / "webapp"
 
 
+
+def _ledger_summary(snapshot_dir: Path) -> dict:
+    """Expose a small read-model summary without loading the full ledger into the page."""
+    path = snapshot_dir / "ledger.json"
+    if not path.exists():
+        return {}
+    try:
+        ledger = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    warnings = ledger.get("warnings") or []
+    return {
+        "schema_version": ledger.get("schema_version"),
+        "field_schema_version": ledger.get("field_schema_version"),
+        "coverage": ledger.get("coverage") or {},
+        "warning_count": len(warnings),
+        "warning_types": sorted({str(w.get("type")) for w in warnings}),
+    }
+
 def build(snapshot_dir: Path, limit: int = 0) -> dict:
     snaps = []
     if snapshot_dir.exists():
@@ -39,6 +58,7 @@ def build(snapshot_dir: Path, limit: int = 0) -> dict:
     archive = json.loads(archive_path.read_text(encoding="utf-8")) if archive_path.exists() and snapshot_dir.resolve() == DEFAULT_SNAPSHOT_DIR.resolve() else {}
     return {
         "archive": archive,
+        "ledger_summary": _ledger_summary(snapshot_dir),
         "schema_version": "ca-daily-webapp-v1",
         "generated_from": "reports/ca-daily/*/summary.json",
         "basket_id": snaps[0].get("basket_id") if snaps else "us-daily-watch-v1",

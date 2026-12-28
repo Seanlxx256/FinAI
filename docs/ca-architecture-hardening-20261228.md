@@ -50,18 +50,45 @@ This does **not** retroactively rewrite the 2026-12-23 and 2026-12-24 historical
 snapshots; they keep their original model/config (and lack the new provenance
 block). Future runs carry it automatically.
 
+## Canonical event ledger (phase 1b)
+
+`tools/build_ca_daily_ledger.py` now builds `reports/ca-daily/ledger.json`
+(and can be run standalone). It is a derived read model over the snapshots:
+
+- immutable **observations** keyed by `(observed_session, event_key)`;
+- per-event **version chains** with content hashes and derived
+  `NEW` / `UPDATED` / `UNCHANGED`;
+- event `first_observed_session`, `last_observed_session`, latest version;
+- session run fingerprints (`model_id`, `model_mode`, `web_search`,
+  `config_hash`, `schema_version`);
+- warnings for incomplete provenance, consecutive-session run-config changes,
+  and same-key re-observations under a changed run config.
+
+The daily coordinator writes the ledger after each complete snapshot; the
+webapp data carries a compact `ledger_summary` (coverage + warning counts), and
+`tools/build_daily_webapp.py` rebuilds from the snapshot directory. Current
+ledger over 2026-12-23 + 2026-12-24:
+
+- 2 sessions, 17 observations, 17 events, 0 multi-version events;
+- models observed: `deepseek-v4.1-flash` and `gpt-6.1-sol`;
+- 3 warnings: 2 × `incomplete_provenance` (legacy snapshots lack the new
+  field-registry/config hash), 1 × `run_config_changed` between the two days.
+  **Cross-day comparisons are now explicitly flagged as non-comparable unless
+  reviewed**, instead of silently mixing model/config narratives.
+
 ## Still pending (next phases)
 
-1. **Canonical event ledger**: immutable observation/version records, snapshots
-   as materialised views; cross-day changes must be comparable only when
-   provenance/config hash is known (currently 12/23 is DeepSeek, 12/24 is sol,
-   default is now mini).
-2. **Global web-search budget/candidate gate**: per-ticker caps exist, but no
+1. **Global web-search budget/candidate gate**: per-ticker caps exist, but no
    run-level budget, priority or cost observability.
+2. **Canonical ledger as the UI/source of truth**: snapshots remain the source;
+   the ledger is built but still not used for Lookforward/cross-day UI queries;
+   add provenance/version filters and ledger-derived history.
 3. Migrate remaining legacy schema material (`ca_action_spec.py` minimal fields,
    `data/ca-field-schema.json`, older docs) or mark it explicitly deprecated.
 4. Region-aware extraction profiles + AU GT/live pipeline (franking is currently
    schema/evaluator-ready only).
+5. Backfill/migration of provenance for old snapshots where evidence exists;
+   never invent config hashes for legacy runs.
 
 ## Verification
 

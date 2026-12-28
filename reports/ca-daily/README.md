@@ -26,3 +26,5 @@ the frozen 218-ticker pool (`data/watchlists/us-daily-watch-v1`).
   earlier off-default run.
 
 Canonical operational repo: `/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca` (moved back from `~/Projects/FinAI` on 2026-12-28; LaunchAgent disabled, manual runs only).
+
+- `ledger.json` — canonical derived event ledger: immutable observations, per-event version chains, run/model/config comparability warnings. Built by `tools/build_ca_daily_ledger.py` after each complete snapshot.

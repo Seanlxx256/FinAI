@@ -3064,6 +3064,27 @@
    "No GT answer files are used to construct imported records."
   ]
  },
+ "ledger_summary": {
+  "schema_version": "ca-daily-ledger-v1",
+  "field_schema_version": "ca-field-registry-v1",
+  "coverage": {
+   "session_count": 2,
+   "observation_count": 17,
+   "event_count": 17,
+   "versioned_event_count": 0,
+   "first_session": "2026-12-23",
+   "last_session": "2026-12-24",
+   "models": [
+    "deepseek-v4.1-flash",
+    "gpt-6.1-sol"
+   ]
+  },
+  "warning_count": 3,
+  "warning_types": [
+   "incomplete_provenance",
+   "run_config_changed"
+  ]
+ },
  "schema_version": "ca-daily-webapp-v1",
  "generated_from": "reports/ca-daily/*/summary.json",
  "basket_id": "us-daily-watch-v1",
@@ -3088,30 +3109,15 @@
    "official_capital_return_classification",
    "issuer_identity"
   ],
-  "STOCK_SPLIT_REVERSE": [
-   "split_ratio",
-   "split_direction",
-   "ex_date",
-   "issuer_identity"
-  ],
   "STOCK_OR_BONUS_DIVIDEND": [
    "split_ratio",
    "split_direction",
    "ex_date",
    "issuer_identity"
   ],
-  "DEMERGER_OR_SPIN_OFF": [
-   "stock_rate",
-   "child_ticker",
-   "child_ccy",
-   "child_issuance",
-   "ex_date",
-   "parent_identity"
-  ],
-  "RIGHTS_ISSUE": [
-   "subscription_price",
-   "subscription_ratio",
-   "currency",
+  "STOCK_SPLIT_REVERSE": [
+   "split_ratio",
+   "split_direction",
    "ex_date",
    "issuer_identity"
   ],
@@ -3126,10 +3132,13 @@
    "receiving_security",
    "receiving_currency"
   ],
-  "BUYBACK_OR_TENDER": [
-   "buyback_price",
-   "buyback_ratio",
-   "event_date"
+  "DEMERGER_OR_SPIN_OFF": [
+   "stock_rate",
+   "child_ticker",
+   "child_ccy",
+   "child_issuance",
+   "ex_date",
+   "parent_identity"
   ],
   "DELISTING": [
    "delisting_effective_date"
@@ -3138,6 +3147,18 @@
    "halt_start_at",
    "trading_resumption_at",
    "affected_market",
+   "issuer_identity"
+  ],
+  "BUYBACK_OR_TENDER": [
+   "buyback_price",
+   "buyback_ratio",
+   "event_date"
+  ],
+  "RIGHTS_ISSUE": [
+   "subscription_price",
+   "subscription_ratio",
+   "currency",
+   "ex_date",
    "issuer_identity"
   ]
  },

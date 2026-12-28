@@ -36,6 +36,7 @@ sys.path.insert(0, str(ROOT))
 from d2d.ca_field_registry import SCHEMA_VERSION as CA_SCHEMA_VERSION
 from d2d.ca_field_registry import SUBSTANTIVE_FIELDS  # canonical daily substantive gate
 from d2d.ca_field_registry import required_fields_by_region
+from tools.build_ca_daily_ledger import write_ledger
 
 DEFAULT_POOL = ROOT / "data/watchlists/us-daily-watch-v1/universe.txt"
 DEFAULT_CONFIG = ROOT / "config/ca-daily-us-218-v1"
@@ -777,6 +778,12 @@ def coord_main(argv: list[str]) -> int:
     _atomic_json(args.snapshot_dir / "latest.json", json.loads(latest.read_text(encoding="utf-8")))
     _atomic_json(run_dir / "execution.json", {"as_of": as_of, "started_at": started_at,
                                               "finished_at": _now_iso(), "results": results})
+    try:
+        ledger = write_ledger(args.snapshot_dir)
+        print(f"[daily] ledger sessions={ledger['coverage']['session_count']} "
+              f"events={ledger['coverage']['event_count']} warnings={len(ledger['warnings'])}", flush=True)
+    except Exception as exc:
+        print(f"[daily][WARN] ledger build failed: {type(exc).__name__}: {exc}", flush=True)
     print(json.dumps({"as_of": as_of, "status": snapshot["status"], "summary": snapshot["summary"],
                       "snapshot": str(snap_path)}, ensure_ascii=False), flush=True)
     builder_rc = 0
