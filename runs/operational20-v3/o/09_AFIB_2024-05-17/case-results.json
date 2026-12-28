@@ -1,0 +1,168 @@
+{
+  "cases": [
+    {
+      "action_type": "DELISTING",
+      "case_id": "39094acf4a9e95b510266b53b070d7200835cd793588b49acc8c4cd3d9ca68ed",
+      "documents": [
+        {
+          "action_type": "DELISTING",
+          "context_assessment": {
+            "action_type": "DELISTING",
+            "cached": false,
+            "called": true,
+            "document_sha256": "63ac819f41c213a7c2860aa728b34ba3af380a487bb276eeb382c1f299229ea0",
+            "field_rejections": {
+              "effective_date": [
+                "quote_must_contain_one_date"
+              ]
+            },
+            "input_tokens": 645,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "delisting_effective_date",
+              "last_trading_date"
+            ],
+            "output_tokens": 144,
+            "prompt_sha256": "2cac4d14268913fbb46174054c1e903db0082e794d847a28034f12265aac8a3f",
+            "proposed_terms": {
+              "affected_exchange": {
+                "alignment": "model_field_quote",
+                "quote": "Nasdaq",
+                "span": [
+                  1976,
+                  1982
+                ],
+                "value": "Nasdaq"
+              },
+              "exchange": {
+                "alignment": "model_field_quote",
+                "quote": "Nasdaq",
+                "span": [
+                  1976,
+                  1982
+                ],
+                "value": "Nasdaq"
+              }
+            },
+            "quote": "On May 16, 2024, Nasdaq filed a Form 25 to delist our common stock and remove such securities from registration under Section 12(b) of the Securities Exchange Act of 1934 (the “Exchange Act”). The delisting will become effective 10 days after the filing of the Form 25",
+            "rejected_terms": [
+              "effective_date:quote_must_contain_one_date"
+            ],
+            "span": [
+              1959,
+              2227
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "ca5fcec6e509455b9b0594e7ab0c096b"
+          },
+          "document_review": {
+            "receipt_id": "ca5fcec6e509455b9b0594e7ab0c096b",
+            "route": "DELISTING",
+            "status": "completed"
+          },
+          "issues": [
+            "model_grounding_incomplete"
+          ],
+          "missing_terms": [],
+          "model_events": [
+            {
+              "component": "delisting",
+              "fields": {
+                "affected_exchange": {
+                  "value": "Nasdaq"
+                },
+                "exchange": {
+                  "value": "Nasdaq"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "publication_date": "2024-05-17",
+          "rule_events": [
+            {
+              "component": "delisting",
+              "fields": {
+                "affected_exchange": {
+                  "value": "Nasdaq"
+                },
+                "delisting_effective_date": {
+                  "value": "2024-05-09"
+                },
+                "effective_date": {
+                  "value": "2024-05-09"
+                },
+                "exchange": {
+                  "value": "Nasdaq"
+                },
+                "reason": {
+                  "value": "provisions (see General Instruction A"
+                },
+                "security": {
+                  "value": "common stock"
+                },
+                "status": {
+                  "value": "announced"
+                },
+                "voluntary": {
+                  "value": false
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "63ac819f41c213a7c2860aa728b34ba3af380a487bb276eeb382c1f299229ea0",
+          "url": "https://www.sec.gov/Archives/edgar/data/1522860/000162828024024029/afib-20240517.htm"
+        }
+      ],
+      "issues": [
+        {
+          "reason": "model_grounding_incomplete",
+          "sha256": "63ac819f41c213a7c2860aa728b34ba3af380a487bb276eeb382c1f299229ea0",
+          "url": "https://www.sec.gov/Archives/edgar/data/1522860/000162828024024029/afib-20240517.htm"
+        }
+      ],
+      "latest_known_candidate_publication": "2024-05-17",
+      "official_verdict": null,
+      "open_review_ids": [
+        "6ad0395301e519ba993adf0ea25fe3c5b9dc8d7b014b8e6d1fb3de8715c197cc"
+      ],
+      "research_audit_head": "7b8e876c5c9428669a1dfb8f5c73fa691bbf4c7eaaac0adcfc7ffd7f6d9a2d89",
+      "research_followup": {
+        "action": "find_corroborating_official_terms",
+        "document": "63ac819f41c213a7c2860aa728b34ba3af380a487bb276eeb382c1f299229ea0",
+        "event_key": "a11ef51d51ddeb6a9fa8a5e958893a4591e540977c0586da12821d81a3af5009",
+        "fields": {
+          "affected_exchange": "Nasdaq",
+          "delisting_effective_date": "2024-05-09",
+          "effective_date": "2024-05-09",
+          "exchange": "Nasdaq",
+          "reason": "provisions (see General Instruction A",
+          "security": "common stock",
+          "status": "announced",
+          "voluntary": false
+        },
+        "missing": [
+          "last_trading_date"
+        ],
+        "published": "2024-05-17"
+      },
+      "revision": "832b6c63a372197b2114efe04202cec5e7a460e1e47bcff346710a0b799933aa",
+      "scope_complete": false,
+      "search_continuation": {
+        "blocked_hosts": [],
+        "frontier": [],
+        "state": "waiting_sources"
+      },
+      "search_stop": "no_new_permitted_leads",
+      "state": "human_review_required",
+      "ticker": "AFIB",
+      "window": [
+        "2024-05-17",
+        "2024-05-17"
+      ]
+    }
+  ],
+  "task_count": 1
+}

@@ -1,0 +1,782 @@
+{
+  "cases": [
+    {
+      "action_type": "REGULAR_CASH_DIVIDEND",
+      "case_id": "2212664c98bb62394d5d97f35cc03c621632dbece6e0261ea22a5494a5431c46",
+      "documents": [
+        {
+          "action_type": "REGULAR_CASH_DIVIDEND",
+          "context_assessment": {
+            "action_type": "REGULAR_CASH_DIVIDEND",
+            "cached": false,
+            "called": true,
+            "document_sha256": "573df00a8df3930cb237254028056adeeed1ad3f03b963c7b53c1f15a8ef656d",
+            "field_rejections": {},
+            "input_tokens": 871,
+            "kind": "unclear",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "amount_per_share",
+              "currency",
+              "distribution_amount",
+              "ex_date",
+              "pay_date",
+              "record_date"
+            ],
+            "output_tokens": 93,
+            "prompt_sha256": "6406aa5f778e2e9b61041d82b697741831db117f0cef791edb426a9de3a3c0b5",
+            "proposed_terms": {},
+            "quote": "nt operations and major revenue and expense categories for each segment are as follows: Entertainment • Significant activities include the following: ◦ SVOD services ▪ Disney+: a global direct-to-consumer (DTC) service that primarily offers general entertainment and family programming",
+            "rejected_terms": [],
+            "span": [
+              2741,
+              3026
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "5dd90ca15e3e45119d39e5796aa2e18b"
+          },
+          "document_review": {
+            "receipt_id": "5dd90ca15e3e45119d39e5796aa2e18b",
+            "route": "REGULAR_CASH_DIVIDEND",
+            "status": "completed"
+          },
+          "issues": [],
+          "missing_terms": [],
+          "model_events": [],
+          "publication_date": "2026-11-17",
+          "rule_events": [
+            {
+              "component": "dividend",
+              "fields": {
+                "frequency": {
+                  "value": "regular"
+                },
+                "share_class": {
+                  "value": "COMMON"
+                },
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "573df00a8df3930cb237254028056adeeed1ad3f03b963c7b53c1f15a8ef656d",
+          "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000067/fy2027_q1xreportingxchange.htm"
+        },
+        {
+          "action_type": "REGULAR_CASH_DIVIDEND",
+          "context_assessment": {
+            "action_type": "REGULAR_CASH_DIVIDEND",
+            "cached": false,
+            "called": true,
+            "document_sha256": "eddeb5ad5ffe7709d575a277d54aa91061ff3e900689fa9f2abf355a5caca0e2",
+            "field_rejections": {
+              "currency": [
+                "quote_not_unique_in_passage"
+              ],
+              "distribution_amount": [
+                "invalid_decimal"
+              ]
+            },
+            "input_tokens": 635,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "ex_date"
+            ],
+            "output_tokens": 184,
+            "prompt_sha256": "a7571e590712f10e9bd8517c2b6ae8240a5b89e58fcd4742a6193689058d28e4",
+            "proposed_terms": {
+              "amount_per_share": {
+                "alignment": "model_field_quote",
+                "quote": "$1.00 per share",
+                "span": [
+                  13492,
+                  13507
+                ],
+                "value": "1"
+              },
+              "pay_date": {
+                "alignment": "model_field_quote",
+                "quote": "January 22, 2027",
+                "span": [
+                  13511,
+                  13527
+                ],
+                "value": "2027-01-22"
+              },
+              "record_date": {
+                "alignment": "model_field_quote",
+                "quote": "record date December 16, 2026",
+                "span": [
+                  13529,
+                  13558
+                ],
+                "value": "2026-12-16"
+              }
+            },
+            "quote": "our Board of Directors has declared a dividend of $2.00 per share, payable in two installments of $1.00 per share on January 22, 2027 (record date December 16, 2026) and on July 13, 2027 (record date June 11, 2027).",
+            "rejected_terms": [
+              "currency:quote_not_unique_in_passage",
+              "distribution_amount:invalid_decimal"
+            ],
+            "span": [
+              13394,
+              13609
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "56de408329ef4f1caeb1f45aba095206"
+          },
+          "document_review": {
+            "receipt_id": "56de408329ef4f1caeb1f45aba095206",
+            "route": "REGULAR_CASH_DIVIDEND",
+            "status": "completed"
+          },
+          "issues": [
+            "model_grounding_incomplete",
+            "rule_model_conflict"
+          ],
+          "missing_terms": [],
+          "model_events": [
+            {
+              "component": "dividend",
+              "fields": {
+                "amount_per_share": {
+                  "value": "1"
+                },
+                "pay_date": {
+                  "value": "2027-01-22"
+                },
+                "record_date": {
+                  "value": "2026-12-16"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "publication_date": "2026-11-17",
+          "rule_events": [
+            {
+              "component": "dividend",
+              "fields": {
+                "amount_per_share": {
+                  "value": "2.00"
+                },
+                "currency": {
+                  "value": "USD"
+                },
+                "currency_basis": {
+                  "value": "symbol_derived"
+                },
+                "distribution_amount": {
+                  "value": "2.00"
+                },
+                "frequency": {
+                  "value": "regular"
+                },
+                "record_date": {
+                  "value": "2026-12-16"
+                },
+                "share_class": {
+                  "value": "COMMON"
+                },
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "eddeb5ad5ffe7709d575a277d54aa91061ff3e900689fa9f2abf355a5caca0e2",
+          "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000065/fy2026_q4xerxex991.htm"
+        },
+        {
+          "action_type": "REGULAR_CASH_DIVIDEND",
+          "context_assessment": {
+            "action_type": "REGULAR_CASH_DIVIDEND",
+            "cached": false,
+            "called": true,
+            "document_sha256": "e640ee4d30e436050df389bf835ece91c3de4c17fba49a48e250957c14a6e064",
+            "field_rejections": {
+              "amount_per_share": [
+                "invalid_decimal"
+              ],
+              "currency": [
+                "quote_not_unique_in_passage"
+              ]
+            },
+            "input_tokens": 1523,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "ex_date",
+              "record_date"
+            ],
+            "output_tokens": 155,
+            "prompt_sha256": "299b749dec4257f3a6bd08d1b1564892d25781d522bdb776552cd767220984cc",
+            "proposed_terms": {
+              "distribution_amount": {
+                "alignment": "model_field_quote",
+                "quote": "approximately $3.4 billion",
+                "span": [
+                  251859,
+                  251885
+                ],
+                "value": "3400000000"
+              },
+              "pay_date": {
+                "alignment": "model_field_quote",
+                "quote": "January 22, 2027",
+                "span": [
+                  251938,
+                  251954
+                ],
+                "value": "2027-01-22"
+              }
+            },
+            "quote": "On November 17, 2026, the Company declared a dividend of $2.00 per share (or approximately $3.4 billion), payable in two installments of $1.00 per share on January 22, 2027 and July 13, 2027.",
+            "rejected_terms": [
+              "amount_per_share:invalid_decimal",
+              "currency:quote_not_unique_in_passage"
+            ],
+            "span": [
+              251782,
+              251973
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "d597c1093c5f43338b7b66261f7db256"
+          },
+          "document_review": {
+            "receipt_id": "d597c1093c5f43338b7b66261f7db256",
+            "route": "REGULAR_CASH_DIVIDEND",
+            "status": "completed"
+          },
+          "issues": [
+            "model_grounding_incomplete",
+            "rule_model_conflict"
+          ],
+          "missing_terms": [],
+          "model_events": [
+            {
+              "component": "dividend",
+              "fields": {
+                "distribution_amount": {
+                  "value": "3400000000"
+                },
+                "pay_date": {
+                  "value": "2027-01-22"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "publication_date": "2026-11-17",
+          "rule_events": [
+            {
+              "component": "dividend",
+              "fields": {
+                "amount_per_share": {
+                  "value": "2.00"
+                },
+                "currency": {
+                  "value": "USD"
+                },
+                "currency_basis": {
+                  "value": "symbol_derived"
+                },
+                "distribution_amount": {
+                  "value": "2.00"
+                },
+                "frequency": {
+                  "value": "regular"
+                },
+                "pay_date": {
+                  "value": "2027-01-22"
+                },
+                "payment_date": {
+                  "value": "2027-01-22"
+                },
+                "share_class": {
+                  "value": "COMMON"
+                },
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "e640ee4d30e436050df389bf835ece91c3de4c17fba49a48e250957c14a6e064",
+          "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000066/dis-20261003.htm"
+        },
+        {
+          "action_type": "REGULAR_CASH_DIVIDEND",
+          "context_assessment": {
+            "action_type": "REGULAR_CASH_DIVIDEND",
+            "cached": false,
+            "called": true,
+            "document_sha256": "662e2a3300cbf3b0e632d570dd9a6a8c5e9efe11f322b4eeaf30bb35ee634ef9",
+            "field_rejections": {},
+            "input_tokens": 909,
+            "kind": "unclear",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "amount_per_share",
+              "currency",
+              "distribution_amount",
+              "ex_date",
+              "pay_date",
+              "record_date"
+            ],
+            "output_tokens": 104,
+            "prompt_sha256": "56b816e090617f30af5a45c341ddeae434d80100738790c60511b04c7026e74d",
+            "proposed_terms": {},
+            "quote": " Affiliate (exclusive of benefits attributable to contributions or salary deferrals of the Participant)), but in all events such benefits payable shall not be taken into account to the extent benefits payable hereunder would be less than the amount payable taking into account only Years of -4- Benefit Service with Participating Employers.",
+            "rejected_terms": [],
+            "span": [
+              7557,
+              7897
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "817e09acfa8945fa8abd90c2dace51bf"
+          },
+          "document_review": {
+            "receipt_id": "817e09acfa8945fa8abd90c2dace51bf",
+            "route": "REGULAR_CASH_DIVIDEND",
+            "status": "completed"
+          },
+          "issues": [],
+          "missing_terms": [],
+          "model_events": [],
+          "publication_date": "2026-11-17",
+          "rule_events": [
+            {
+              "component": "dividend",
+              "fields": {
+                "frequency": {
+                  "value": "regular"
+                },
+                "share_class": {
+                  "value": "COMMON"
+                },
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "662e2a3300cbf3b0e632d570dd9a6a8c5e9efe11f322b4eeaf30bb35ee634ef9",
+          "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000066/fy2026_q4x10kxex1043.htm"
+        },
+        {
+          "action_type": "REGULAR_CASH_DIVIDEND",
+          "context_assessment": null,
+          "document_review": {
+            "receipt_id": null,
+            "route": "REGULAR_CASH_DIVIDEND",
+            "status": "not_required"
+          },
+          "issues": [],
+          "missing_terms": [],
+          "model_events": [],
+          "publication_date": "2026-11-17",
+          "rule_events": [
+            {
+              "component": "dividend",
+              "fields": {
+                "frequency": {
+                  "value": "regular"
+                },
+                "share_class": {
+                  "value": "COMMON"
+                },
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "afab60bbda90a75b349a0f453f145713389a1f2ef5a9a64b0141294d4d07319c",
+          "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000066/fy2026_q4x10kxex1065a.htm"
+        },
+        {
+          "action_type": "REGULAR_CASH_DIVIDEND",
+          "context_assessment": null,
+          "document_review": {
+            "receipt_id": null,
+            "route": "REGULAR_CASH_DIVIDEND",
+            "status": "not_required"
+          },
+          "issues": [],
+          "missing_terms": [],
+          "model_events": [],
+          "publication_date": "2026-11-17",
+          "rule_events": [
+            {
+              "component": "dividend",
+              "fields": {
+                "frequency": {
+                  "value": "regular"
+                },
+                "share_class": {
+                  "value": "COMMON"
+                },
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "7582be972646bfe11c9c239cd2294c69d8878bdcfccdd4278019034eae94449e",
+          "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000066/fy2026_q4x10kxex1066.htm"
+        },
+        {
+          "action_type": "REGULAR_CASH_DIVIDEND",
+          "context_assessment": null,
+          "document_review": {
+            "receipt_id": null,
+            "route": "REGULAR_CASH_DIVIDEND",
+            "status": "not_required"
+          },
+          "issues": [],
+          "missing_terms": [],
+          "model_events": [],
+          "publication_date": "2026-11-17",
+          "rule_events": [
+            {
+              "component": "dividend",
+              "fields": {
+                "frequency": {
+                  "value": "regular"
+                },
+                "share_class": {
+                  "value": "COMMON"
+                },
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "804d9f75d96deeb31660083b1309f3f1d4471a629a5e7ce4c195aa383c5995ad",
+          "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000066/fy2026_q4x10kxex1067.htm"
+        },
+        {
+          "action_type": "REGULAR_CASH_DIVIDEND",
+          "context_assessment": null,
+          "document_review": {
+            "receipt_id": null,
+            "route": "REGULAR_CASH_DIVIDEND",
+            "status": "not_required"
+          },
+          "issues": [],
+          "missing_terms": [],
+          "model_events": [],
+          "publication_date": "2026-11-17",
+          "rule_events": [
+            {
+              "component": "dividend",
+              "fields": {
+                "frequency": {
+                  "value": "regular"
+                },
+                "share_class": {
+                  "value": "COMMON"
+                },
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "183c1dfdb6e82f839446d690bb63f571e57c822e232f74471c9c3247b07154a4",
+          "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000066/fy2026_q4x10kxex1068.htm"
+        },
+        {
+          "action_type": "REGULAR_CASH_DIVIDEND",
+          "context_assessment": null,
+          "document_review": {
+            "receipt_id": null,
+            "route": "REGULAR_CASH_DIVIDEND",
+            "status": "not_required"
+          },
+          "issues": [],
+          "missing_terms": [],
+          "model_events": [],
+          "publication_date": "2026-11-17",
+          "rule_events": [
+            {
+              "component": "dividend",
+              "fields": {
+                "frequency": {
+                  "value": "regular"
+                },
+                "share_class": {
+                  "value": "COMMON"
+                },
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "231cd100da9a1dda0ad6f5b2a681a80f05dd8cf310aafa793d85bf0fa1422525",
+          "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000066/fy2026_q4x10kxex1069.htm"
+        },
+        {
+          "action_type": "REGULAR_CASH_DIVIDEND",
+          "context_assessment": null,
+          "document_review": {
+            "receipt_id": null,
+            "route": "REGULAR_CASH_DIVIDEND",
+            "status": "not_required"
+          },
+          "issues": [],
+          "missing_terms": [],
+          "model_events": [],
+          "publication_date": "2026-11-17",
+          "rule_events": [
+            {
+              "component": "dividend",
+              "fields": {
+                "frequency": {
+                  "value": "regular"
+                },
+                "share_class": {
+                  "value": "COMMON"
+                },
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "a12bb6488b5259a9425a6a97159c095e84779323872bda69cbb4cf7f0973e781",
+          "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000067/dis-20261117.htm"
+        },
+        {
+          "action_type": "REGULAR_CASH_DIVIDEND",
+          "context_assessment": null,
+          "document_review": {
+            "receipt_id": null,
+            "route": "REGULAR_CASH_DIVIDEND",
+            "status": "not_required"
+          },
+          "issues": [],
+          "missing_terms": [],
+          "model_events": [],
+          "publication_date": "2026-11-17",
+          "rule_events": [
+            {
+              "component": "dividend",
+              "fields": {
+                "frequency": {
+                  "value": "regular"
+                },
+                "share_class": {
+                  "value": "COMMON"
+                },
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "5406e68e69dd0c20fb33127d1e931d9776e319459a4a7dd62241932349d116c8",
+          "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000065/dis-20261117.htm"
+        },
+        {
+          "action_type": "REGULAR_CASH_DIVIDEND",
+          "context_assessment": null,
+          "document_review": {
+            "receipt_id": null,
+            "route": "REGULAR_CASH_DIVIDEND",
+            "status": "not_required"
+          },
+          "issues": [],
+          "missing_terms": [],
+          "model_events": [],
+          "publication_date": "2026-11-17",
+          "rule_events": [
+            {
+              "component": "dividend",
+              "fields": {
+                "frequency": {
+                  "value": "regular"
+                },
+                "share_class": {
+                  "value": "COMMON"
+                },
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "e74e0ceda02a99fe666170fbf91c45fef27a5e54ec4857d39cc91d4e8d1188d5",
+          "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000066/fy2026_q4x10kxex21.htm"
+        },
+        {
+          "action_type": "REGULAR_CASH_DIVIDEND",
+          "context_assessment": null,
+          "document_review": {
+            "receipt_id": null,
+            "route": "REGULAR_CASH_DIVIDEND",
+            "status": "not_required"
+          },
+          "issues": [],
+          "missing_terms": [],
+          "model_events": [],
+          "publication_date": "2026-11-17",
+          "rule_events": [
+            {
+              "component": "dividend",
+              "fields": {
+                "frequency": {
+                  "value": "regular"
+                },
+                "share_class": {
+                  "value": "COMMON"
+                },
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "52b07f4129ff2148f07cf734ebc15ae26ff89ce5772a36ef20e1df16f49f57a6",
+          "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000066/fy2026_q4x10kxex22.htm"
+        }
+      ],
+      "issues": [
+        {
+          "documents": [
+            "e640ee4d30e436050df389bf835ece91c3de4c17fba49a48e250957c14a6e064",
+            "eddeb5ad5ffe7709d575a277d54aa91061ff3e900689fa9f2abf355a5caca0e2"
+          ],
+          "field": "amount_per_share",
+          "reason": "official_terms_conflict"
+        },
+        {
+          "documents": [
+            "e640ee4d30e436050df389bf835ece91c3de4c17fba49a48e250957c14a6e064",
+            "eddeb5ad5ffe7709d575a277d54aa91061ff3e900689fa9f2abf355a5caca0e2"
+          ],
+          "field": "distribution_amount",
+          "reason": "official_terms_conflict"
+        },
+        {
+          "reason": "model_grounding_incomplete",
+          "sha256": "eddeb5ad5ffe7709d575a277d54aa91061ff3e900689fa9f2abf355a5caca0e2",
+          "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000065/fy2026_q4xerxex991.htm"
+        },
+        {
+          "reason": "rule_model_conflict",
+          "sha256": "eddeb5ad5ffe7709d575a277d54aa91061ff3e900689fa9f2abf355a5caca0e2",
+          "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000065/fy2026_q4xerxex991.htm"
+        },
+        {
+          "reason": "model_grounding_incomplete",
+          "sha256": "e640ee4d30e436050df389bf835ece91c3de4c17fba49a48e250957c14a6e064",
+          "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000066/dis-20261003.htm"
+        },
+        {
+          "reason": "rule_model_conflict",
+          "sha256": "e640ee4d30e436050df389bf835ece91c3de4c17fba49a48e250957c14a6e064",
+          "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000066/dis-20261003.htm"
+        }
+      ],
+      "latest_known_candidate_publication": "2026-11-17",
+      "official_verdict": null,
+      "open_review_ids": [
+        "1c8b015b0b07b81fe2324f565576bb608dec6b4e37661a1cfba3aec10ac6a6c0",
+        "2975a8c2afa4baf898bf2be87eb39416d3c8dcbc68db46e86113e703ccffb2e1",
+        "628f201b61b0fa97abc0383df77f78829981cefc878b0b839e4734b1c56e6d63",
+        "83c9ed5127a7ca828d7d28199848c97d80352a20bcd77c6a93c9a0994b3d27f3",
+        "9a74bd63c7ee007abd5460d38f6fef0a68f9cb8ed3cadb8adc95a2ebe6596b28",
+        "ae6adaabc62bab2067143e9c91dcce06b08312a6f05191fe4a66f7bf45e54efd"
+      ],
+      "research_audit_head": null,
+      "research_followup": null,
+      "revision": "084f441b66cd0bfe1b7868f81276f9f952f6e7ab76a56bf750fca0aa5f78357d",
+      "runtime_source_reextract": [
+        {
+          "changes": {
+            "amount_per_share": {
+              "new": "1.00",
+              "old": "1"
+            }
+          },
+          "fields": [
+            "amount_per_share"
+          ],
+          "function": "apply_regular_cash_installments",
+          "source_published_at": "2026-11-17",
+          "source_sha256": "eddeb5ad5ffe7709d575a277d54aa91061ff3e900689fa9f2abf355a5caca0e2",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000065/fy2026_q4xerxex991.htm",
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000065/fy2026_q4xerxex991.htm"
+          ]
+        },
+        {
+          "changes": {
+            "amount_per_share": {
+              "new": "1.00",
+              "old": "1"
+            },
+            "ex_date": {
+              "new": "2027-06-11",
+              "old": "2026-12-16"
+            },
+            "pay_date": {
+              "new": "2027-07-13",
+              "old": "2027-01-22"
+            },
+            "payment_date": {
+              "new": "2027-07-13",
+              "old": "2027-01-22"
+            },
+            "record_date": {
+              "new": "2027-06-11",
+              "old": "2026-12-16"
+            }
+          },
+          "fields": [
+            "installment",
+            "record_date",
+            "payment_date",
+            "ex_date"
+          ],
+          "function": "build_dis_second_installment",
+          "source_published_at": "2026-11-17",
+          "source_sha256": "eddeb5ad5ffe7709d575a277d54aa91061ff3e900689fa9f2abf355a5caca0e2",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000065/fy2026_q4xerxex991.htm",
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000065/fy2026_q4xerxex991.htm"
+          ]
+        }
+      ],
+      "scope_complete": false,
+      "search_continuation": null,
+      "search_stop": "baseline",
+      "state": "human_review_required",
+      "ticker": "DIS",
+      "window": [
+        "2026-11-17",
+        "2026-11-17"
+      ]
+    }
+  ],
+  "task_count": 1
+}

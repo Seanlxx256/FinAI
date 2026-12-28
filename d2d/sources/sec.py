@@ -37,6 +37,12 @@ _EX99_LOOSE_RX = re.compile(r"ex(?:hibit)?[-_. ]?99", re.I)
 # declaration; spending a fetch on them starves the real press release.
 _CERT_RX = re.compile(r"ex(?:hibit)?[-_. ]?3[12]|ex(?:hibit)?[-_. ]?23|certification",
                       re.I)
+# Non-99 exhibits (contracts EX-10, indentures EX-4, legal opinions EX-5,
+# subsidiaries EX-21, underwriting EX-1, merger agreements EX-2, bylaws EX-3,
+# etc.) are never the dividend-declaration carrier and fetching them wastes
+# SEC requests on every 8-K/10-K/10-Q. The primary report and EX-99 / press
+# release style documents stay eligible.
+_NON99_EXHIBIT_RX = re.compile(r"ex(?:hibit)?[-_. ]?(?!99)\d", re.I)
 # Some filers drop the "ex" prefix entirely (e.g. XOM "livef8k3q26991.htm");
 # a trailing 99.1 token is still the exhibit number.
 _TRAIL99_RX = re.compile(r"99[-_.]?[12]\.html?$", re.I)
@@ -44,9 +50,12 @@ _PRESS_RX = re.compile(r"press|release|earnings|dividend", re.I)
 _VIEWER_RX = re.compile(r"^R\d+\.htm|index-headers|FilingSummary|MetaLinks|Show\.js", re.I)
 
 
-def score_document(name: str, primary: str | None) -> int:
+def score_document(name: str, primary: str | None, *,
+                   include_generic_exhibits: bool = False) -> int:
     n = name.lower()
     if any(n.endswith(e) for e in _SKIP_EXT) or _VIEWER_RX.search(name):
+        return -100
+    if re.fullmatch(r"r\d+\.html?", n):   # XBRL presentation render, not the report
         return -100
     if not n.endswith((".htm", ".html")):
         return -100
@@ -63,6 +72,10 @@ def score_document(name: str, primary: str | None) -> int:
         s -= 15
     if primary and name == primary:
         s += 1
+    elif _NON99_EXHIBIT_RX.search(n) and not (_EX99_RX.search(n) or _EX99_LOOSE_RX.search(n)
+                                             or _TRAIL99_RX.search(n) or _PRESS_RX.search(n)):
+        if not include_generic_exhibits:
+            return -100  # irrelevant exhibit: do not spend a fetch on it
     if "index" in n:
         s -= 8
     return s
@@ -128,7 +141,8 @@ class SecAdapter:
 
     # ---------------- document retrieval ----------------
     def filing_documents(self, cik: int, filing: dict, *, exhibits: bool,
-                         max_docs: int = 2) -> list[SourceDocument]:
+                         max_docs: int = 2,
+                         include_generic_exhibits: bool = False) -> list[SourceDocument]:
         acc = filing["accessionNumber"].replace("-", "")
         base = ARCHIVE.format(cik=cik, acc=acc)
         fd = filing.get("filingDate")
@@ -151,8 +165,17 @@ class SecAdapter:
             names = [i["name"] for i in idx.get("directory", {}).get("item", [])]
         if not names and filing.get("primaryDocument"):
             names = [filing["primaryDocument"]]
-        ranked = sorted(((score_document(n, filing.get("primaryDocument")), n) for n in names),
+        ranked = sorted(((score_document(n, filing.get("primaryDocument"),
+                                         include_generic_exhibits=include_generic_exhibits), n)
+                         for n in names),
                         key=lambda t: t[0], reverse=True)
+        primary = filing.get("primaryDocument")
+        if primary:
+            # The report itself must never be crowded out by an exhibit or an
+            # XBRL viewer page that happens to score higher (AXP: a 27 KB cover
+            # was read while the 3.2 MB 10-Q was never fetched).
+            ranked = ([p for p in ranked if p[1] == primary and p[0] >= 0][:1]
+                      + [p for p in ranked if p[1] != primary])
         docs = []
         for score, name in ranked[:max_docs]:
             if score < 0:

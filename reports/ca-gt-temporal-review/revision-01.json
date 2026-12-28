@@ -1,0 +1,780 @@
+{
+ "revision_id": "temporal-followup-01",
+ "input_sha256": "deade76b24881000bd9a0d187b3c5c93c99926c14cf94030732f6328944ea956",
+ "review_manifest": "data/ca-workflow-v3/gt-review-temporal-01.json",
+ "original_gt_sha256": "b34b26214ca2864a8fc92ee73cc8a9c27269bcd406dee578bd63ee1452a5d8a4",
+ "reference_count": 203,
+ "source_reviewed": 8,
+ "pending_review": 175,
+ "excluded": 20,
+ "extension_counts": {
+  "NO_EXTENSION_REQUIRED": 94,
+  "OPEN_FOLLOWUP": 74,
+  "STOP_COMPLETE_REVIEWED_SOURCES": 3,
+  "OPERATIONAL_EXCLUDED": 20
+ },
+ "lifecycle_events": 3,
+ "changes": [
+  {
+   "reference_id": "CA-stock_split_reverse-05",
+   "change": "field_correction",
+   "field": "ex_date",
+   "old": {
+    "value": "2026-05-15",
+    "status": "PRESENT",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/732417/000073241726000044/a2026-04x20xlettertoshar.htm",
+    "source_date": "2026-04-24",
+    "source_basis": "v1_reference_projection",
+    "evidence": []
+   },
+   "new": {
+    "value": null,
+    "status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/732417/000073241726000044/a2026-04x20xlettertoshar.htm",
+    "source_date": "2026-04-24",
+    "source_basis": "official_document_review",
+    "review_basis": "The initial shareholder letter states the ratio, June 1 record date and June 8 distribution date, but no trading ex-date. May 15 in the subsequent 8-K is the articles-of-amendment legal effective date. Its May 20 signature is not proof of publication. Current OTC Markets security notes show June 9 as ex-date but lack a publication timestamp; retain as an undated lead, not a dated completion node.",
+    "absence_scope": "this_announcement_only"
+   }
+  },
+  {
+   "reference_id": "CA-special-cash-10",
+   "change": "field_correction",
+   "field": "amount_per_share",
+   "old": {
+    "value": "2.50",
+    "status": "PRESENT",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ex_623201.htm",
+    "source_date": "2024-03-14",
+    "source_basis": "v1_reference_projection",
+    "evidence": [
+     {
+      "field": "amount_per_share",
+      "value": "2.50",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ex_623201.htm"
+     }
+    ]
+   },
+   "new": {
+    "value": "2.50",
+    "status": "PRESENT",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ex_623201.htm",
+    "source_date": "2024-03-14",
+    "source_basis": "official_document_review",
+    "value_qualifier": "declared",
+    "evidence": [
+     {
+      "quote": "special cash dividend of $2.50 per share",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ex_623201.htm",
+      "source_date": "2024-03-14"
+     }
+    ]
+   }
+  },
+  {
+   "reference_id": "CA-special-cash-10",
+   "change": "field_correction",
+   "field": "currency",
+   "old": {
+    "value": "USD",
+    "status": "PRESENT",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ex_623201.htm",
+    "source_date": "2024-03-14",
+    "source_basis": "v1_reference_projection",
+    "evidence": []
+   },
+   "new": {
+    "value": "USD",
+    "status": "DERIVED",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ex_623201.htm",
+    "source_date": "2024-03-14",
+    "source_basis": "us_symbol_currency_v1",
+    "derivation_basis": "US listed issuer and dollar-denominated common-share dividend; registered currency rule, not an explicit ISO quote."
+   }
+  },
+  {
+   "reference_id": "CA-special-cash-10",
+   "change": "field_correction",
+   "field": "ex_date",
+   "old": {
+    "value": "2024-04-10",
+    "status": "PRESENT",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ex_623201.htm",
+    "source_date": "2024-03-14",
+    "source_basis": "v1_reference_projection",
+    "evidence": []
+   },
+   "new": {
+    "value": null,
+    "status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ex_623201.htm",
+    "source_date": "2024-03-14",
+    "source_basis": "official_document_review",
+    "review_basis": "Reviewed the complete earnings release, including the special dividend terms. Record and payment dates are stated, but an ex-dividend date is not stated.",
+    "absence_scope": "this_announcement_only"
+   }
+  },
+  {
+   "reference_id": "CA-special-cash-10",
+   "change": "field_correction",
+   "field": "issuer_identity",
+   "old": {
+    "value": {
+     "ticker": "FF",
+     "name": "FutureFuel Corp.",
+     "cik": "0001337298"
+    },
+    "status": "PRESENT",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ex_623201.htm",
+    "source_date": "2024-03-14",
+    "source_basis": "v1_reference_projection"
+   },
+   "new": {
+    "value": {
+     "ticker": "FF",
+     "cik": "0001337298",
+     "name": "FutureFuel Corp."
+    },
+    "status": "PRESENT",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ex_623201.htm",
+    "source_date": "2024-03-14",
+    "source_basis": "official_issuer_heading"
+   }
+  },
+  {
+   "reference_id": "CA-special-cash-11",
+   "change": "field_correction",
+   "field": "amount_per_share",
+   "old": {
+    "value": "1.59",
+    "status": "PRESENT",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024070263/ea021161701ex99-1_arcabio.htm",
+    "source_date": "2024-08-16",
+    "source_basis": "v1_reference_projection",
+    "evidence": [
+     {
+      "field": "amount_per_share",
+      "value": "1.59",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024070263/ea021161701ex99-1_arcabio.htm"
+     }
+    ]
+   },
+   "new": {
+    "value": "1.59",
+    "status": "PRESENT",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024070263/ea021161701ex99-1_arcabio.htm",
+    "source_date": "2024-08-16",
+    "source_basis": "official_document_review",
+    "value_qualifier": "estimated",
+    "evidence": [
+     {
+      "quote": "Special dividend estimated to be $1.59 per share",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024070263/ea021161701ex99-1_arcabio.htm",
+      "source_date": "2024-08-16"
+     }
+    ]
+   }
+  },
+  {
+   "reference_id": "CA-special-cash-11",
+   "change": "field_correction",
+   "field": "currency",
+   "old": {
+    "value": "USD",
+    "status": "PRESENT",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024070263/ea021161701ex99-1_arcabio.htm",
+    "source_date": "2024-08-16",
+    "source_basis": "v1_reference_projection",
+    "evidence": []
+   },
+   "new": {
+    "value": "USD",
+    "status": "DERIVED",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024070263/ea021161701ex99-1_arcabio.htm",
+    "source_date": "2024-08-16",
+    "source_basis": "us_symbol_currency_v1",
+    "derivation_basis": "US listed issuer and dollar-denominated common-share dividend; registered currency rule, not an explicit ISO quote."
+   }
+  },
+  {
+   "reference_id": "CA-special-cash-11",
+   "change": "field_correction",
+   "field": "ex_date",
+   "old": {
+    "value": "2024-08-29",
+    "status": "PRESENT",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024070263/ea021161701ex99-1_arcabio.htm",
+    "source_date": "2024-08-16",
+    "source_basis": "v1_reference_projection",
+    "evidence": []
+   },
+   "new": {
+    "value": null,
+    "status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024070263/ea021161701ex99-1_arcabio.htm",
+    "source_date": "2024-08-16",
+    "source_basis": "official_document_review",
+    "review_basis": "Reviewed the complete initial release. August 29 is an expected merger closing date, not an announced ex-dividend date.",
+    "absence_scope": "this_announcement_only"
+   }
+  },
+  {
+   "reference_id": "CA-special-cash-11",
+   "change": "field_correction",
+   "field": "issuer_identity",
+   "old": {
+    "value": {
+     "ticker": "ABIO",
+     "name": "ARCA biopharma, Inc.",
+     "cik": "0000907654"
+    },
+    "status": "PRESENT",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024070263/ea021161701ex99-1_arcabio.htm",
+    "source_date": "2024-08-16",
+    "source_basis": "v1_reference_projection"
+   },
+   "new": {
+    "value": {
+     "ticker": "ABIO",
+     "cik": "0000907654",
+     "name": "ARCA biopharma, Inc."
+    },
+    "status": "PRESENT",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024070263/ea021161701ex99-1_arcabio.htm",
+    "source_date": "2024-08-16",
+    "source_basis": "official_issuer_heading"
+   }
+  },
+  {
+   "reference_id": "CA-merger-02",
+   "change": "field_correction",
+   "field": "cash_term",
+   "old": {
+    "value": null,
+    "status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1699150/000162828024012806/ir20230325ex991.htm",
+    "source_date": "2024-03-25",
+    "source_basis": "v1_reference_projection",
+    "evidence": []
+   },
+   "new": {
+    "value": null,
+    "status": "UNRESOLVED",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1699150/000162828024012806/ir20230325ex991.htm",
+    "source_date": "2024-03-25",
+    "source_basis": "official_document_review",
+    "disclosed_terms": {
+     "kind": "aggregate_upfront_plus_contingent_earnout",
+     "upfront_usd": "2325000000",
+     "unit": "transaction_total_not_per_share"
+    },
+    "reviewed_document_date": "2024-03-25",
+    "review_basis": "Terms are disclosed; normalize the field contract/unit or resolve formula inputs before scalar scoring. Do not label as announcement not-disclosed.",
+    "evidence": [
+     {
+      "quote": "upfront cash purchase price of approximately $2.325 billion",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1699150/000162828024012806/ir20230325ex991.htm",
+      "source_date": "2024-03-25"
+     }
+    ]
+   }
+  },
+  {
+   "reference_id": "CA-merger-03",
+   "change": "field_correction",
+   "field": "cash_term",
+   "old": {
+    "value": null,
+    "status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1702750/000095017024110474/by-ex99_1.htm",
+    "source_date": "2024-10-01",
+    "source_basis": "v1_reference_projection",
+    "evidence": []
+   },
+   "new": {
+    "value": null,
+    "status": "NOT_APPLICABLE",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1702750/000095017024110474/by-ex99_1.htm",
+    "source_date": "2024-10-01",
+    "source_basis": "official_document_review",
+    "review_basis": "Common-stock consideration is stock-only. The separate cash redemption is for preferred shares, not cash consideration for these common shares.",
+    "reviewed_document_date": "2024-09-30",
+    "security_scope": "target_common_stock",
+    "evidence": [
+     {
+      "quote": "2.1794 shares of its common stock for each outstanding share",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1702750/000095017024110474/by-ex99_1.htm",
+      "source_date": "2024-10-01"
+     }
+    ]
+   }
+  },
+  {
+   "reference_id": "CA-merger-03",
+   "change": "field_correction",
+   "field": "cash_ccy",
+   "old": {
+    "value": "USD",
+    "status": "PRESENT",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1702750/000095017024110474/by-ex99_1.htm",
+    "source_date": "2024-10-01",
+    "source_basis": "v1_reference_projection",
+    "evidence": []
+   },
+   "new": {
+    "value": null,
+    "status": "NOT_APPLICABLE",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1702750/000095017024110474/by-ex99_1.htm",
+    "source_date": "2024-10-01",
+    "source_basis": "official_document_review",
+    "review_basis": "Common-stock consideration is stock-only. The separate cash redemption is for preferred shares, not cash consideration for these common shares.",
+    "reviewed_document_date": "2024-09-30",
+    "security_scope": "target_common_stock",
+    "evidence": [
+     {
+      "quote": "2.1794 shares of its common stock for each outstanding share",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1702750/000095017024110474/by-ex99_1.htm",
+      "source_date": "2024-10-01"
+     }
+    ]
+   }
+  },
+  {
+   "reference_id": "CA-merger-06",
+   "change": "field_correction",
+   "field": "cash_term",
+   "old": {
+    "value": null,
+    "status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1781730/000119312525246982/tcbx-ex99_1.htm",
+    "source_date": "2025-10-22",
+    "source_basis": "v1_reference_projection",
+    "evidence": []
+   },
+   "new": {
+    "value": null,
+    "status": "UNRESOLVED",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1781730/000119312525246982/tcbx-ex99_1.htm",
+    "source_date": "2025-10-22",
+    "source_basis": "official_document_review",
+    "disclosed_terms": {
+     "kind": "formula",
+     "multiplier": "0.45925",
+     "input": "TCBX_20_trading_day_VWAP",
+     "unit": "cash_per_target_common_share"
+    },
+    "reviewed_document_date": "2025-10-22",
+    "review_basis": "Terms are disclosed; normalize the field contract/unit or resolve formula inputs before scalar scoring. Do not label as announcement not-disclosed.",
+    "evidence": [
+     {
+      "quote": "an amount of cash equal to 0.45925 multiplied by the volume-weighted average price",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1781730/000119312525246982/tcbx-ex99_1.htm",
+      "source_date": "2025-10-22"
+     }
+    ]
+   }
+  },
+  {
+   "reference_id": "CA-merger-14",
+   "change": "field_correction",
+   "field": "stock_term",
+   "old": {
+    "value": null,
+    "status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1057352/000119312524103937/d828310dex991.htm",
+    "source_date": "2024-04-22",
+    "source_basis": "v1_reference_projection",
+    "evidence": []
+   },
+   "new": {
+    "value": null,
+    "status": "UNRESOLVED",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1057352/000119312524103937/d828310dex991.htm",
+    "source_date": "2024-04-22",
+    "source_basis": "official_document_review",
+    "disclosed_terms": {
+     "kind": "dollar_value_of_stock",
+     "usd_per_target_share": "2.75",
+     "receiving_security": "CoStar common stock"
+    },
+    "reviewed_document_date": "2024-04-22",
+    "review_basis": "Terms are disclosed; normalize the field contract/unit or resolve formula inputs before scalar scoring. Do not label as announcement not-disclosed.",
+    "evidence": [
+     {
+      "quote": "$2.75 in cash and $2.75 in shares of CoStar Group common stock",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1057352/000119312524103937/d828310dex991.htm",
+      "source_date": "2024-04-22"
+     }
+    ]
+   }
+  },
+  {
+   "reference_id": "CA-legacy-bac-div-2026-12-04",
+   "change": "field_correction",
+   "field": "amount_per_share",
+   "old": {
+    "value": "0.32",
+    "status": "PRESENT",
+    "source_url": null,
+    "source_date": "2026-10-21",
+    "source_basis": "v1_reference_projection",
+    "evidence": []
+   },
+   "new": {
+    "value": "0.32",
+    "status": "PRESENT",
+    "source_url": "https://newsroom.bankofamerica.com/content/newsroom/press-releases/2026/10/bank-of-america-declares-fourth-quarter-2026-stock-dividends",
+    "source_date": "2026-10-21",
+    "source_basis": "official_document_review",
+    "evidence": [
+     {
+      "quote": "$0.32 per share",
+      "source_url": "https://newsroom.bankofamerica.com/content/newsroom/press-releases/2026/10/bank-of-america-declares-fourth-quarter-2026-stock-dividends",
+      "source_date": "2026-10-21"
+     }
+    ]
+   }
+  },
+  {
+   "reference_id": "CA-legacy-bac-div-2026-12-04",
+   "change": "field_correction",
+   "field": "currency",
+   "old": {
+    "value": "USD",
+    "status": "PRESENT",
+    "source_url": null,
+    "source_date": "2026-10-21",
+    "source_basis": "v1_reference_projection",
+    "evidence": []
+   },
+   "new": {
+    "value": "USD",
+    "status": "DERIVED",
+    "source_url": "https://newsroom.bankofamerica.com/content/newsroom/press-releases/2026/10/bank-of-america-declares-fourth-quarter-2026-stock-dividends",
+    "source_date": "2026-10-21",
+    "source_basis": "us_symbol_currency_v1"
+   }
+  },
+  {
+   "reference_id": "CA-legacy-bac-div-2026-12-04",
+   "change": "field_correction",
+   "field": "ex_date",
+   "old": {
+    "value": "2026-12-04",
+    "status": "DERIVED",
+    "source_url": null,
+    "source_date": "2026-10-21",
+    "source_basis": "v1_reference_projection",
+    "evidence": [],
+    "derivation_basis": "US T+1 settlement (effective 2024-05-28): ex-date equals the record date, which is an exchange business day. Derived, not quoted."
+   },
+   "new": {
+    "value": null,
+    "status": "UNRESOLVED",
+    "source_url": "https://newsroom.bankofamerica.com/content/newsroom/press-releases/2026/10/bank-of-america-declares-fourth-quarter-2026-stock-dividends",
+    "source_date": "2026-10-21",
+    "source_basis": "official_document_review",
+    "review_basis": "The indexed official release is timestamped October 21 at 4:15 PM Eastern and supports amount/record/payment. Direct page rendering returned only a JavaScript shell, so full-document absence is not certified. Do not infer an ex-date or create a duplicate October 30 dividend from the later 10-Q.",
+    "absence_scope": "this_announcement_only"
+   }
+  },
+  {
+   "reference_id": "CA-legacy-bac-div-2026-12-04",
+   "change": "field_correction",
+   "field": "issuer_identity",
+   "old": {
+    "value": {
+     "ticker": "BAC",
+     "name": null,
+     "cik": "0000070858"
+    },
+    "status": "PRESENT",
+    "source_url": null,
+    "source_date": "2026-10-21",
+    "source_basis": "v1_reference_projection"
+   },
+   "new": {
+    "value": {
+     "ticker": "BAC",
+     "cik": null,
+     "name": "Bank of America Corporation"
+    },
+    "status": "PRESENT",
+    "source_url": "https://newsroom.bankofamerica.com/content/newsroom/press-releases/2026/10/bank-of-america-declares-fourth-quarter-2026-stock-dividends",
+    "source_date": "2026-10-21",
+    "source_basis": "official_issuer_heading"
+   }
+  },
+  {
+   "reference_id": "CA-legacy-wdc-div-2026-12-04",
+   "change": "field_correction",
+   "field": "amount_per_share",
+   "old": {
+    "value": "0.175",
+    "status": "PRESENT",
+    "source_url": null,
+    "source_date": "2026-10-23",
+    "source_basis": "v1_reference_projection",
+    "evidence": []
+   },
+   "new": {
+    "value": "0.175",
+    "status": "PRESENT",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/a4ex991-pressreleaseq127.htm",
+    "source_date": "2026-10-22",
+    "source_basis": "official_document_review",
+    "evidence": [
+     {
+      "quote": "cash dividend of $0.175 per share",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/a4ex991-pressreleaseq127.htm",
+      "source_date": "2026-10-22"
+     }
+    ]
+   }
+  },
+  {
+   "reference_id": "CA-legacy-wdc-div-2026-12-04",
+   "change": "field_correction",
+   "field": "currency",
+   "old": {
+    "value": "USD",
+    "status": "PRESENT",
+    "source_url": null,
+    "source_date": "2026-10-23",
+    "source_basis": "v1_reference_projection",
+    "evidence": []
+   },
+   "new": {
+    "value": "USD",
+    "status": "DERIVED",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/a4ex991-pressreleaseq127.htm",
+    "source_date": "2026-10-22",
+    "source_basis": "us_symbol_currency_v1"
+   }
+  },
+  {
+   "reference_id": "CA-legacy-wdc-div-2026-12-04",
+   "change": "field_correction",
+   "field": "ex_date",
+   "old": {
+    "value": "2026-12-04",
+    "status": "DERIVED",
+    "source_url": null,
+    "source_date": "2026-10-23",
+    "source_basis": "v1_reference_projection",
+    "evidence": [],
+    "derivation_basis": "US T+1 settlement (effective 2024-05-28): ex-date equals the record date, which is an exchange business day. Derived, not quoted."
+   },
+   "new": {
+    "value": null,
+    "status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/a4ex991-pressreleaseq127.htm",
+    "source_date": "2026-10-22",
+    "source_basis": "official_document_review",
+    "review_basis": "The same-day earnings release states amount, record and payment terms. The next-day 10-Q is unnecessary evidence for those fields. The release does not state an ex-dividend date. The current dividend-history page is rounded to 0.18 and has no historical publication timestamp.",
+    "absence_scope": "this_announcement_only"
+   }
+  },
+  {
+   "reference_id": "CA-legacy-wdc-div-2026-12-04",
+   "change": "field_correction",
+   "field": "issuer_identity",
+   "old": {
+    "value": {
+     "ticker": "WDC",
+     "name": null,
+     "cik": "0000106040"
+    },
+    "status": "PRESENT",
+    "source_url": null,
+    "source_date": "2026-10-23",
+    "source_basis": "v1_reference_projection"
+   },
+   "new": {
+    "value": {
+     "ticker": "WDC",
+     "cik": null,
+     "name": "Western Digital Corporation"
+    },
+    "status": "PRESENT",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/a4ex991-pressreleaseq127.htm",
+    "source_date": "2026-10-22",
+    "source_basis": "official_issuer_heading"
+   }
+  },
+  {
+   "reference_id": "CA-legacy-yumc-div-2026-12-01",
+   "change": "field_correction",
+   "field": "amount_per_share",
+   "old": {
+    "value": "0.29",
+    "status": "PRESENT",
+    "source_url": null,
+    "source_date": "2026-11-05",
+    "source_basis": "v1_reference_projection",
+    "evidence": []
+   },
+   "new": {
+    "value": "0.29",
+    "status": "PRESENT",
+    "source_url": "https://ir.yumchina.com/news-releases/news-release-details/yum-china-reports-third-quarter-2026-results",
+    "source_date": "2026-11-03",
+    "source_basis": "official_document_review",
+    "evidence": [
+     {
+      "quote": "cash dividend of $0.29 per share",
+      "source_url": "https://ir.yumchina.com/news-releases/news-release-details/yum-china-reports-third-quarter-2026-results",
+      "source_date": "2026-11-03"
+     }
+    ]
+   }
+  },
+  {
+   "reference_id": "CA-legacy-yumc-div-2026-12-01",
+   "change": "field_correction",
+   "field": "currency",
+   "old": {
+    "value": "USD",
+    "status": "PRESENT",
+    "source_url": null,
+    "source_date": "2026-11-05",
+    "source_basis": "v1_reference_projection",
+    "evidence": []
+   },
+   "new": {
+    "value": "USD",
+    "status": "DERIVED",
+    "source_url": "https://ir.yumchina.com/news-releases/news-release-details/yum-china-reports-third-quarter-2026-results",
+    "source_date": "2026-11-03",
+    "source_basis": "us_symbol_currency_v1"
+   }
+  },
+  {
+   "reference_id": "CA-legacy-yumc-div-2026-12-01",
+   "change": "field_correction",
+   "field": "ex_date",
+   "old": {
+    "value": "2026-12-01",
+    "status": "DERIVED",
+    "source_url": null,
+    "source_date": "2026-11-05",
+    "source_basis": "v1_reference_projection",
+    "evidence": [],
+    "derivation_basis": "US T+1 settlement (effective 2024-05-28): ex-date equals the record date, which is an exchange business day. Derived, not quoted."
+   },
+   "new": {
+    "value": null,
+    "status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+    "source_url": "https://ir.yumchina.com/news-releases/news-release-details/yum-china-reports-third-quarter-2026-results",
+    "source_date": "2026-11-03",
+    "source_basis": "official_document_review",
+    "review_basis": "The same-day issuer release supports the dividend terms; the November 5 10-Q is not required. A Hong Kong register ex-date must not be used as the US common-share ex-date. The reviewed earnings release does not state a US ex-dividend date.",
+    "absence_scope": "this_announcement_only"
+   }
+  },
+  {
+   "reference_id": "CA-legacy-yumc-div-2026-12-01",
+   "change": "field_correction",
+   "field": "issuer_identity",
+   "old": {
+    "value": {
+     "ticker": "YUMC",
+     "name": null,
+     "cik": "0001673358"
+    },
+    "status": "PRESENT",
+    "source_url": null,
+    "source_date": "2026-11-05",
+    "source_basis": "v1_reference_projection"
+   },
+   "new": {
+    "value": {
+     "ticker": "YUMC",
+     "cik": null,
+     "name": "Yum China Holdings, Inc."
+    },
+    "status": "PRESENT",
+    "source_url": "https://ir.yumchina.com/news-releases/news-release-details/yum-china-reports-third-quarter-2026-results",
+    "source_date": "2026-11-03",
+    "source_basis": "official_issuer_heading"
+   }
+  },
+  {
+   "reference_id": "CA-special-cash-01-update-20250916",
+   "change": "field_correction",
+   "field": "amount_per_share",
+   "old": {
+    "value": "2.00",
+    "status": "PRESENT",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000134/ex991pressreleasedividendu.htm",
+    "source_date": "2025-09-16",
+    "source_basis": "v1_reference_projection",
+    "evidence": [
+     {
+      "field": "amount_per_share",
+      "value": "2.00",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/ex991pressreleasespecialdi.htm"
+     }
+    ]
+   },
+   "new": {
+    "value": "2.00",
+    "status": "PRESENT",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000134/ex991pressreleasedividendu.htm",
+    "source_date": "2025-09-16",
+    "source_basis": "v1_reference_projection",
+    "evidence": [
+     {
+      "field": "amount_per_share",
+      "value": "2.00",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000134/ex991pressreleasedividendu.htm",
+      "source_date": "2025-09-16"
+     }
+    ]
+   }
+  },
+  {
+   "reference_id": "CA-special-cash-01-update-20250916",
+   "change": "field_correction",
+   "field": "ex_date",
+   "old": {
+    "value": "2025-10-01",
+    "status": "PRESENT",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000134/ex991pressreleasedividendu.htm",
+    "source_date": "2025-09-16",
+    "evidence": [
+     {
+      "quote": "October 1, 2025 ex-dividend date",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000134/ex991pressreleasedividendu.htm"
+     }
+    ]
+   },
+   "new": {
+    "value": "2025-10-01",
+    "status": "PRESENT",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000134/ex991pressreleasedividendu.htm",
+    "source_date": "2025-09-16",
+    "evidence": [
+     {
+      "quote": "October 1, 2025 ex-dividend date",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000134/ex991pressreleasedividendu.htm",
+      "source_date": "2025-09-16"
+     }
+    ]
+   }
+  },
+  {
+   "reference_id": "CA-special-cash-10-update-20240315",
+   "change": "add_completion_announcement",
+   "date": "2024-03-15",
+   "economic_event_id": "CA-special-cash-10"
+  },
+  {
+   "reference_id": "CA-special-cash-11-update-20240826",
+   "change": "add_completion_announcement",
+   "date": "2024-08-26",
+   "economic_event_id": "CA-special-cash-11"
+  }
+ ],
+ "statement": "GT corrections only. No agent accuracy improvement claimed; targeted search does not prove no later disclosure exists."
+}

@@ -1,0 +1,10 @@
+#!/bin/sh
+# Block pushes when webapp data lags behind the latest run/notes.
+[ "${SKIP_WEBAPP_CHECK:-0}" = "1" ] && exit 0
+cd "$(git rev-parse --show-toplevel)" 2>/dev/null || exit 0
+if ! python3 tools/check_webapp_fresh.py; then
+  echo "Push blocked: webapp bundle is stale." >&2
+  echo "Run: bash tools/push_webapp.sh   (or refresh + commit + push)" >&2
+  echo "Override: SKIP_WEBAPP_CHECK=1 git push" >&2
+  exit 1
+fi

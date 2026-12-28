@@ -4,7 +4,10 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import pwd
+try:
+    import pwd
+except ImportError:  # Windows: reviewer authorization is Unix-only; import remains usable.
+    pwd = None
 import sqlite3
 
 from .coordinator import REVIEW_REQUIRED, _SCHEMA, _canonical, _digest

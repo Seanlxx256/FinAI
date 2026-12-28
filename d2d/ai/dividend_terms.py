@@ -3,7 +3,8 @@
 import re
 from decimal import Decimal
 
-from ..extract import AMOUNT_RX, DATE_FRAG, INCREASE_RX, STOCK_QUALIFIED_RX
+from ..extract import (AMOUNT_RX, DATE_FRAG, INCREASE_RX, PREPOSED_DIVIDEND_AMOUNT_RX,
+                       STOCK_QUALIFIED_RX)
 
 
 BOARD_AUTHORIZATION = re.compile(
@@ -110,7 +111,8 @@ def _written_dollars(words):
 def scan_rates(text):
     """Identify new and prior rates without removing any original text."""
     rates = {(m.start(), m.end()): m
-             for pattern in (AMOUNT_RX, INCREASE_RX, STOCK_QUALIFIED_RX, _DUAL_RATE, RAISED_RATE, _DENOMINATED_RATE)
+             for pattern in (AMOUNT_RX, INCREASE_RX, STOCK_QUALIFIED_RX, _DUAL_RATE, RAISED_RATE,
+                             _DENOMINATED_RATE, PREPOSED_DIVIDEND_AMOUNT_RX)
              for m in pattern.finditer(text)}
     old_spans = []
     if prior:=prior_dividend_comparison(text):
@@ -135,5 +137,6 @@ def scan_rates(text):
                 old_spans.append(old.span())
     observed = {hit.start() for hit in _RATE.finditer(text)}
     observed.update(match.start("amt") for match in _DENOMINATED_RATE.finditer(text))
+    observed.update(match.start("amt") for match in PREPOSED_DIVIDEND_AMOUNT_RX.finditer(text))
     count = sum(not any(a <= start < b for a, b in old_spans) for start in observed)
     return list(rates.values()), count, errors

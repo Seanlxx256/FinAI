@@ -1,0 +1,218 @@
+{
+  "by_action_type": {
+    "DEMERGER_OR_SPIN_OFF": {
+      "completeness": {
+        "A": 0,
+        "B": 0,
+        "C": 1,
+        "D": 0,
+        "accuracy": 0.0,
+        "complete_with_status_issues": 0,
+        "evaluated": 1,
+        "event_found_fields_incomplete": 1,
+        "event_missing": 0,
+        "metric_version": "required-completeness-v1",
+        "passed": 0,
+        "value_and_status_passed": 0
+      },
+      "derived_field_count": 0,
+      "direct_evidence_events": 1,
+      "event_found": 1,
+      "event_recall": 1.0,
+      "events": 1,
+      "fabricated_fields": 0,
+      "status_accuracy": 1.0,
+      "status_hits": 6,
+      "status_total": 6,
+      "strict_explicit_value_accuracy": 0.8,
+      "strict_explicit_value_hits": 4,
+      "value_accuracy": 0.8,
+      "value_hits": 4,
+      "value_total": 5
+    }
+  },
+  "dual_metrics": {
+    "contract": {
+      "description": "Allows US T+1 ex_date derivation and amount-adjacent symbol currency derivation",
+      "value_accuracy": 0.8,
+      "value_hits": 4,
+      "value_total": 5
+    },
+    "strict_explicit": {
+      "derived_field_count": 0,
+      "description": "Counts only explicit/direct evidence (excludes symbol_derived, context_derived, t_plus_1_derived)",
+      "direct_evidence_events": 1,
+      "value_accuracy": 0.8,
+      "value_hits": 4,
+      "value_total": 5
+    }
+  },
+  "model_config": {
+    "configuration": "ready",
+    "endpoint_host": "dashscope.aliyuncs.com",
+    "model_id": "deepseek-v4.1-flash",
+    "network_requests": 0,
+    "request_profile": "chat",
+    "tls_ca_count": 38,
+    "tls_trust_store": "python_default",
+    "transport": "windows_curl"
+  },
+  "overall": {
+    "completeness": {
+      "A": 0,
+      "B": 0,
+      "C": 1,
+      "D": 0,
+      "accuracy": 0.0,
+      "complete_with_status_issues": 0,
+      "evaluated": 1,
+      "event_found_fields_incomplete": 1,
+      "event_missing": 0,
+      "metric_version": "required-completeness-v1",
+      "passed": 0,
+      "value_and_status_passed": 0
+    },
+    "derived_field_count": 0,
+    "direct_evidence_events": 1,
+    "event_found": 1,
+    "event_recall": 1.0,
+    "events": 1,
+    "fabricated_fields": 0,
+    "status_accuracy": 1.0,
+    "status_hits": 6,
+    "status_total": 6,
+    "strict_explicit_value_accuracy": 0.8,
+    "strict_explicit_value_hits": 4,
+    "value_accuracy": 0.8,
+    "value_hits": 4,
+    "value_total": 5
+  },
+  "rows": [
+    {
+      "action_type": "DEMERGER_OR_SPIN_OFF",
+      "completeness_group": "C",
+      "derived_field_count": 0,
+      "direct_evidence": true,
+      "engine_action_type": "SPIN_OFF",
+      "engine_scorable": true,
+      "event_found": true,
+      "fabricated_fields": 0,
+      "fields": {
+        "child_ccy": {
+          "gt_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "gt_value": null,
+          "predicted_basis": null,
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_value": null,
+          "status_ok": true,
+          "strict_explicit_ok": null,
+          "value_ok": null
+        },
+        "child_issuance": {
+          "gt_status": "PRESENT",
+          "gt_value": "119,273,833",
+          "predicted_basis": "explicit",
+          "predicted_status": "PRESENT",
+          "predicted_value": "119,273,833",
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        },
+        "child_ticker": {
+          "gt_status": "PRESENT",
+          "gt_value": "FDXF",
+          "predicted_basis": "explicit",
+          "predicted_status": "PRESENT",
+          "predicted_value": "FDXF",
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        },
+        "ex_date": {
+          "gt_status": "PRESENT",
+          "gt_value": "2026-05-27",
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": "2026-05-15",
+          "status_ok": true,
+          "strict_explicit_ok": false,
+          "value_ok": false
+        },
+        "parent_identity": {
+          "gt_status": "PRESENT",
+          "gt_value": {
+            "cik": "0001048911",
+            "name": "FedEx Corp.",
+            "ticker": "FDX"
+          },
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": {
+            "cik": "0001048911",
+            "name": "FEDEX CORP",
+            "ticker": "FDX"
+          },
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        },
+        "stock_rate": {
+          "gt_status": "PRESENT",
+          "gt_value": {
+            "new": 1,
+            "old": 2
+          },
+          "predicted_basis": "explicit",
+          "predicted_status": "PRESENT",
+          "predicted_value": {
+            "child": 1,
+            "parent": 2
+          },
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        }
+      },
+      "prediction_count": 1,
+      "reference_id": "CA-demerger_or_spin_off-07-review02-20260513",
+      "same_day_subset": false,
+      "schema_issues": [],
+      "status_accuracy": 1.0,
+      "status_hits": 6,
+      "status_total": 6,
+      "strict_explicit_value_accuracy": 0.8,
+      "strict_explicit_value_hits": 4,
+      "value_accuracy": 0.8,
+      "value_hits": 4,
+      "value_total": 5
+    }
+  ],
+  "schema_validation": {
+    "issue_rows": 0,
+    "issues": [],
+    "same_day_subset_rows": 0,
+    "valid": true
+  },
+  "usage": {
+    "by_operation": {
+      "inspect_spin_off_context": {
+        "cached": 0,
+        "calls": 4,
+        "input_tokens": 2427,
+        "output_tokens": 559,
+        "skipped": 0
+      },
+      "route_ca_families": {
+        "cached": 0,
+        "calls": 1,
+        "input_tokens": 1189,
+        "output_tokens": 58,
+        "skipped": 0
+      }
+    },
+    "cached_calls": 0,
+    "calls": 5,
+    "input_tokens": 3616,
+    "output_tokens": 617
+  }
+}

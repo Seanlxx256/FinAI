@@ -1,0 +1,294 @@
+{
+  "cases": [
+    {
+      "action_type": "BUYBACK_OR_TENDER",
+      "case_id": "d115be0ebdd9746183e5a1cecb9c957ea65e7f78e1a7864615d42ee98725663d",
+      "documents": [
+        {
+          "action_type": "BUYBACK_OR_TENDER",
+          "context_assessment": {
+            "action_type": "BUYBACK_OR_TENDER",
+            "cached": false,
+            "called": true,
+            "document_sha256": "9503987b6e60fa3497029768311ae9c94f37e370466fbf683942cb7925d67f92",
+            "field_rejections": {
+              "event_date": [
+                "date_mismatch_with_phrase"
+              ]
+            },
+            "input_tokens": 675,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "buyback_price",
+              "buyback_ratio"
+            ],
+            "output_tokens": 171,
+            "prompt_sha256": "d20547008a406374b4c70bb098fbe99a6b093f66b9261623804aad82372c342b",
+            "proposed_terms": {
+              "authorization_amount": {
+                "alignment": "model_field_quote",
+                "quote": "up to $200,000,000",
+                "span": [
+                  2696,
+                  2714
+                ],
+                "value": "200000000"
+              },
+              "event_stage": {
+                "alignment": "model_field_quote",
+                "quote": "approved by unanimous written consent",
+                "span": [
+                  2446,
+                  2483
+                ],
+                "value": "approved"
+              }
+            },
+            "quote": "On September 5, 2025, the Board of Directors of FG Nexus Inc. (the “Company”) approved by unanimous written consent the implementation of a share repurchase program whereby the Company may from time to time, use a portion of its surplus of capital to repurchase on the open market, in private-negotiated purchases or otherwise, up to $200,000,000 of its common stock",
+            "rejected_terms": [
+              "event_date:date_mismatch_with_phrase"
+            ],
+            "span": [
+              2368,
+              2734
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "1e02647742dd428688f7873d244ef6e2"
+          },
+          "document_review": {
+            "receipt_id": "1e02647742dd428688f7873d244ef6e2",
+            "route": "BUYBACK_OR_TENDER",
+            "status": "completed"
+          },
+          "issues": [
+            "model_grounding_incomplete",
+            "rule_model_conflict",
+            "terms_incomplete"
+          ],
+          "missing_terms": [
+            "event_date"
+          ],
+          "model_events": [
+            {
+              "component": "buyback",
+              "fields": {
+                "authorization_amount": {
+                  "value": "200000000"
+                },
+                "event_stage": {
+                  "value": "approved"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "publication_date": "2025-09-09",
+          "rule_events": [
+            {
+              "component": "buyback",
+              "fields": {
+                "authorization_amount": {
+                  "value": "200000000"
+                },
+                "buyback_method": {
+                  "value": "asr"
+                },
+                "currency": {
+                  "value": "USD"
+                },
+                "currency_basis": {
+                  "value": "symbol_derived"
+                },
+                "event_stage": {
+                  "value": "program"
+                },
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "9503987b6e60fa3497029768311ae9c94f37e370466fbf683942cb7925d67f92",
+          "url": "https://www.sec.gov/Archives/edgar/data/1591890/000164117225026911/form8-k.htm"
+        }
+      ],
+      "issues": [
+        {
+          "reason": "model_grounding_incomplete",
+          "sha256": "9503987b6e60fa3497029768311ae9c94f37e370466fbf683942cb7925d67f92",
+          "url": "https://www.sec.gov/Archives/edgar/data/1591890/000164117225026911/form8-k.htm"
+        },
+        {
+          "reason": "rule_model_conflict",
+          "sha256": "9503987b6e60fa3497029768311ae9c94f37e370466fbf683942cb7925d67f92",
+          "url": "https://www.sec.gov/Archives/edgar/data/1591890/000164117225026911/form8-k.htm"
+        },
+        {
+          "reason": "terms_incomplete",
+          "sha256": "9503987b6e60fa3497029768311ae9c94f37e370466fbf683942cb7925d67f92",
+          "url": "https://www.sec.gov/Archives/edgar/data/1591890/000164117225026911/form8-k.htm"
+        }
+      ],
+      "latest_known_candidate_publication": "2025-09-09",
+      "official_verdict": null,
+      "research_audit_head": "43620a4ddf959c293df9ff3f5a6f5cb36b595dd893699ad8a15c58625c83a6c8",
+      "research_followup": {
+        "action": "find_corroborating_official_terms",
+        "document": "9503987b6e60fa3497029768311ae9c94f37e370466fbf683942cb7925d67f92",
+        "event_key": "d2148f907432fa18d77d895030983dda5e8aef0f116d8b71f84a3596e26a3be9",
+        "fields": {
+          "authorization_amount": "200000000",
+          "buyback_method": "asr",
+          "currency": "USD",
+          "currency_basis": "symbol_derived",
+          "event_stage": "program",
+          "status": "announced"
+        },
+        "missing": [
+          "buyback_price",
+          "buyback_ratio",
+          "event_date"
+        ],
+        "published": "2025-09-09"
+      },
+      "scope_complete": false,
+      "search_continuation": {
+        "blocked_hosts": [],
+        "frontier": [],
+        "state": "waiting_sources"
+      },
+      "search_stop": "no_new_permitted_leads",
+      "state": "human_review_required",
+      "ticker": "FGNX",
+      "window": [
+        "2025-09-09",
+        "2025-09-09"
+      ]
+    }
+  ],
+  "cohort": "source_backed",
+  "company_name": "FG Communities Holdings Inc.",
+  "completed_at": "2026-12-22T03:53:53Z",
+  "discovery": "SEC_FILINGS",
+  "documents": [
+    {
+      "filed": "2025-09-09",
+      "form": "8-K",
+      "sha256": "9503987b6e60fa3497029768311ae9c94f37e370466fbf683942cb7925d67f92",
+      "url": "https://www.sec.gov/Archives/edgar/data/1591890/000164117225026911/form8-k.htm"
+    }
+  ],
+  "duration_s": 7.41,
+  "family_runs": [
+    {
+      "action_type": "BUYBACK_OR_TENDER",
+      "case_state": "human_review_required",
+      "fields_found": [
+        "authorization_amount",
+        "buyback_method",
+        "currency",
+        "event_date",
+        "event_stage",
+        "status"
+      ],
+      "final_candidates": 1,
+      "issues": [
+        "model_grounding_incomplete",
+        "rule_model_conflict",
+        "terms_incomplete"
+      ],
+      "research_actions": 0,
+      "research_error": "",
+      "research_status": "ran",
+      "research_stop": "no_new_permitted_leads",
+      "seeded_candidates": 1
+    }
+  ],
+  "input": {
+    "announcement_date": "2025-09-09",
+    "task_id": "ca-0000",
+    "ticker": "FGNX"
+  },
+  "predictions": [
+    {
+      "action_type": "BUYBACK_OR_TENDER",
+      "case_state": "human_review_required",
+      "confidence": {
+        "derived_fields": [],
+        "direct_evidence": true,
+        "evidence_authority": "direct_only",
+        "level": "MEDIUM"
+      },
+      "currency_basis": "explicit",
+      "direct_evidence": true,
+      "evidence_authority": "direct_only",
+      "ex_date_basis": null,
+      "field_basis": {
+        "currency": "explicit"
+      },
+      "field_status": {
+        "authorization_amount": "PRESENT",
+        "buyback_method": "PRESENT",
+        "buyback_price": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+        "buyback_ratio": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+        "currency": "PRESENT",
+        "event_date": "PRESENT",
+        "event_stage": "PRESENT",
+        "status": "PRESENT"
+      },
+      "fields": {
+        "authorization_amount": "200000000",
+        "buyback_method": "asr",
+        "buyback_price": null,
+        "buyback_ratio": null,
+        "currency": "USD",
+        "event_date": "2025-09-09",
+        "event_stage": "approved",
+        "status": "announced"
+      },
+      "issues": [
+        "model_grounding_incomplete",
+        "rule_model_conflict",
+        "terms_incomplete"
+      ],
+      "origin": "llm+rule",
+      "quotes": {
+        "authorization_amount": "up to $200,000,000",
+        "currency": "es25.00ParValuePerShareMember 2025-09-05 2025-09-05 iso4217:USD xbrli:shares iso4217:USD xbrli:shares UNITED STATES SECURIT",
+        "event_stage": "approved by unanimous written consent"
+      },
+      "sources": [
+        {
+          "filed": "2025-09-09",
+          "form": "REGULATOR",
+          "sha256": "9503987b6e60fa3497029768311ae9c94f37e370466fbf683942cb7925d67f92",
+          "url": "https://www.sec.gov/Archives/edgar/data/1591890/000164117225026911/form8-k.htm"
+        }
+      ],
+      "verdict_log": {
+        "authorization_amount": "confirmed",
+        "event_stage": "corrected"
+      }
+    }
+  ],
+  "routing": {
+    "families": [
+      "BUYBACK_OR_TENDER"
+    ],
+    "reasons": [
+      "routed:BUYBACK_OR_TENDER"
+    ],
+    "router_mode": "deterministic",
+    "router_receipt": {},
+    "scores": {
+      "BUYBACK_OR_TENDER": 5.5
+    }
+  },
+  "task_id": "ca-0000",
+  "window": [
+    "2025-09-09",
+    "2025-09-09"
+  ]
+}

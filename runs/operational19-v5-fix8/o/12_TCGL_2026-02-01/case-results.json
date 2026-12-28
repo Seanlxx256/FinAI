@@ -1,0 +1,157 @@
+{
+  "cases": [
+    {
+      "action_type": "TRADING_SUSPENSION",
+      "case_id": "6df5f180f1601693895a73007146c21963b9400a265fc7cf4b2223210b9c767f",
+      "documents": [
+        {
+          "action_type": "TRADING_SUSPENSION",
+          "context_assessment": {
+            "action_type": "TRADING_SUSPENSION",
+            "cached": false,
+            "called": true,
+            "document_sha256": "5eb812b19776b5cd8f4e953e3cff15031d22ed3e316d71c151ee08c5fec3f45a",
+            "field_rejections": {},
+            "input_tokens": 559,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "affected_market",
+              "halt_start_at",
+              "suspension_end",
+              "suspension_start",
+              "trading_resumption_at"
+            ],
+            "output_tokens": 117,
+            "prompt_sha256": "e6062749e68a272a27180113682029bf8af6ea6484774a2e6e00d07adfcbb2ec",
+            "proposed_terms": {
+              "market": {
+                "alignment": "model_field_quote",
+                "quote": "securities of TechCreate Group \nLtd.",
+                "span": [
+                  457,
+                  493
+                ],
+                "value": "securities"
+              }
+            },
+            "quote": "It appears to the Securities and Exchange Commission that the public interest and the \nprotection of investors require a suspension in the trading of the securities of TechCreate Group \nLtd. (“TCGL”) (CIK No. 0002047190)",
+            "rejected_terms": [],
+            "span": [
+              303,
+              523
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "ab0cfb9fe3f644df8e6482a3d2b1f289"
+          },
+          "document_review": {
+            "receipt_id": "ab0cfb9fe3f644df8e6482a3d2b1f289",
+            "route": "TRADING_SUSPENSION",
+            "status": "completed"
+          },
+          "issues": [
+            "rule_model_conflict"
+          ],
+          "missing_terms": [],
+          "model_events": [
+            {
+              "component": "trading_suspension",
+              "fields": {
+                "market": {
+                  "value": "securities"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "publication_date": "2026-02-01",
+          "rule_events": [
+            {
+              "component": "trading_suspension",
+              "fields": {
+                "affected_market": {
+                  "value": "US securities markets"
+                },
+                "halt_start_at": {
+                  "value": "2026-02-02"
+                },
+                "market": {
+                  "value": "US securities markets"
+                },
+                "reason": {
+                  "value": "potential manipulation in the securities of TCGL \neffectuated through recommendations made to investors by unknown persons via social media to \npurchase, hold, and/or sell the securities of TCGL, and to send screenshots documenting their \ntransaction, which appear to be designed to artificially infl"
+                },
+                "regulatory_suspension_end_at": {
+                  "value": "2026-02-02"
+                },
+                "security": {
+                  "value": "the issuer's securities"
+                },
+                "status": {
+                  "value": "suspended"
+                },
+                "suspension_end": {
+                  "value": "2026-02-02"
+                },
+                "suspension_start": {
+                  "value": "2026-02-02"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "5eb812b19776b5cd8f4e953e3cff15031d22ed3e316d71c151ee08c5fec3f45a",
+          "url": "https://www.sec.gov/files/litigation/suspensions/2026/34-104763.pdf"
+        }
+      ],
+      "issues": [
+        {
+          "reason": "rule_model_conflict",
+          "sha256": "5eb812b19776b5cd8f4e953e3cff15031d22ed3e316d71c151ee08c5fec3f45a",
+          "url": "https://www.sec.gov/files/litigation/suspensions/2026/34-104763.pdf"
+        }
+      ],
+      "latest_known_candidate_publication": "2026-02-01",
+      "official_verdict": null,
+      "open_review_ids": [
+        "d7ce0319c6bd24bfe829c136328892c37f3c9920a9f101b1687467a97be2ba39"
+      ],
+      "research_audit_head": "8395bb06054443939d309c31b73a84d133903f766c93a243de76486e00854e8e",
+      "research_followup": {
+        "action": "find_corroborating_official_terms",
+        "document": "5eb812b19776b5cd8f4e953e3cff15031d22ed3e316d71c151ee08c5fec3f45a",
+        "event_key": "06c01a68078a083de12bf1eb8944c2d5fe9d2f50332d1d3f91c8e2f590f9d611",
+        "fields": {
+          "affected_market": "US securities markets",
+          "halt_start_at": "2026-02-02",
+          "market": "US securities markets",
+          "reason": "potential manipulation in the securities of TCGL \neffectuated through recommendations made to investors by unknown persons via social media to \npurchase, hold, and/or sell the securities of TCGL, and to send screenshots documenting their \ntransaction, which appear to be designed to artificially infl",
+          "regulatory_suspension_end_at": "2026-02-02",
+          "security": "the issuer's securities",
+          "status": "suspended",
+          "suspension_end": "2026-02-02",
+          "suspension_start": "2026-02-02"
+        },
+        "missing": [
+          "trading_resumption_at"
+        ],
+        "published": "2026-02-01"
+      },
+      "revision": "342c6e8a1ee4b72a17e99e52f2284d2132334a602581d4ca27c8312da5673824",
+      "scope_complete": false,
+      "search_continuation": {
+        "blocked_hosts": [],
+        "frontier": [],
+        "state": "waiting_sources"
+      },
+      "search_stop": "no_new_permitted_leads",
+      "state": "human_review_required",
+      "ticker": "TCGL",
+      "window": [
+        "2026-02-01",
+        "2026-02-01"
+      ]
+    }
+  ],
+  "task_count": 1
+}

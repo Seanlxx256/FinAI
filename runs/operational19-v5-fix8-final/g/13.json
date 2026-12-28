@@ -1,0 +1,285 @@
+{
+  "references": [
+    {
+      "reference_id": "CA-suspension-05",
+      "source_reference_id": "CA-suspension-05",
+      "ticker": "JMG",
+      "company": "JM Group Limited",
+      "cik": "0002049717",
+      "announcement_date": "2026-01-14",
+      "action_type": "TRADING_SUSPENSION",
+      "economic_event_id": "CA-suspension-05",
+      "chain_id": "CA-suspension-05",
+      "root_reference_id": "CA-suspension-05",
+      "sequence": 1,
+      "source": {
+        "url": "https://www.sec.gov/files/litigation/suspensions/2026/34-104613-ts.pdf",
+        "form": null,
+        "accession": null,
+        "source_type": "SEC administrative order",
+        "source_tier": 1
+      },
+      "engine_action_type": "TRADING_STATUS",
+      "engine_applicable": true,
+      "review_status": "source_reviewed",
+      "evaluation_eligibility": "ELIGIBLE",
+      "review_scope": "original announcement and same-accession companion only",
+      "payload_semantics": "independent_original_announcement_fields",
+      "parent_record_id": "CA-suspension-05",
+      "engine_required_fields": [
+        "halt_start_at",
+        "trading_resumption_at",
+        "affected_market",
+        "issuer_identity"
+      ],
+      "operational_auxiliary_fields": {
+        "regulatory_suspension_end_at": {
+          "value": "2026-01-29T23:59:00-05:00",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-104613.pdf",
+              "quote": null,
+              "locator": "Operative suspension period, final page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "precision": "minute",
+          "date_value": "2026-01-29",
+          "source_time": "23:59",
+          "source_timezone": "ET",
+          "timezone": "America/New_York"
+        },
+        "listing_exchange": {
+          "value": "NYSE American",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-104613.pdf",
+              "quote": null,
+              "locator": "Listing venue in first-page factual background",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        }
+      },
+      "field_review_notes": {},
+      "reviewed_sources": [
+        "https://www.sec.gov/files/litigation/suspensions/2026/34-104613.pdf",
+        "https://www.sec.gov/files/litigation/suspensions/2026/34-104613-ts.pdf"
+      ],
+      "review_note": "原始命令与同期SEC摘要均已实读：补足开始/到期时刻及CIK；未披露实际复牌日，不能把命令到期自动解释为恢复交易。",
+      "engine_fields": {
+        "halt_start_at": {
+          "value": "2026-01-15",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-104613.pdf",
+              "quote": null,
+              "locator": "Operative suspension period, final page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "precision": "day",
+          "date_value": "2026-01-15",
+          "source_time": "04:00",
+          "source_timezone": "ET",
+          "timezone": "America/New_York",
+          "source_timestamp": "2026-01-15T04:00:00-05:00",
+          "source_precision": "minute"
+        },
+        "trading_resumption_at": {
+          "value": null,
+          "status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "basis": null,
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-104613.pdf",
+              "quote": null,
+              "locator": "Both complete original order and contemporaneous SEC suspension release",
+              "method": "complete_original_document_review_for_field_role",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "absence_scope": "Neither original document announces an actual trading resumption time.",
+          "absence_review": {
+            "method": "manual_complete_order_and_release_review",
+            "reviewed_urls": [
+              "https://www.sec.gov/files/litigation/suspensions/2026/34-104613.pdf",
+              "https://www.sec.gov/files/litigation/suspensions/2026/34-104613-ts.pdf"
+            ],
+            "forbidden_substitution": "regulatory_suspension_end_at is not trading_resumption_at"
+          }
+        },
+        "affected_market": {
+          "value": "US securities markets",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-104613.pdf",
+              "quote": null,
+              "locator": "SEC 12(k) operative suspension of trading in issuer securities",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "scope_note": "SEC regulatory suspension; listing venue is preserved separately and does not narrow the order."
+        },
+        "issuer_identity": {
+          "value": {
+            "ticker": "JMG",
+            "cik": "0002049717",
+            "name": "JM Group Limited"
+          },
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-104613.pdf",
+              "quote": null,
+              "locator": "Named issuer, ticker and CIK on first page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        }
+      },
+      "same_day_fields": {
+        "halt_start_at": {
+          "value": "2026-01-15",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-104613.pdf",
+              "quote": null,
+              "locator": "Operative suspension period, final page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "precision": "day",
+          "date_value": "2026-01-15",
+          "source_time": "04:00",
+          "source_timezone": "ET",
+          "timezone": "America/New_York",
+          "source_timestamp": "2026-01-15T04:00:00-05:00",
+          "source_precision": "minute"
+        },
+        "trading_resumption_at": {
+          "value": null,
+          "status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "basis": null,
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-104613.pdf",
+              "quote": null,
+              "locator": "Both complete original order and contemporaneous SEC suspension release",
+              "method": "complete_original_document_review_for_field_role",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "absence_scope": "Neither original document announces an actual trading resumption time.",
+          "absence_review": {
+            "method": "manual_complete_order_and_release_review",
+            "reviewed_urls": [
+              "https://www.sec.gov/files/litigation/suspensions/2026/34-104613.pdf",
+              "https://www.sec.gov/files/litigation/suspensions/2026/34-104613-ts.pdf"
+            ],
+            "forbidden_substitution": "regulatory_suspension_end_at is not trading_resumption_at"
+          }
+        },
+        "affected_market": {
+          "value": "US securities markets",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-104613.pdf",
+              "quote": null,
+              "locator": "SEC 12(k) operative suspension of trading in issuer securities",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "scope_note": "SEC regulatory suspension; listing venue is preserved separately and does not narrow the order."
+        },
+        "issuer_identity": {
+          "value": {
+            "ticker": "JMG",
+            "cik": "0002049717",
+            "name": "JM Group Limited"
+          },
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-104613.pdf",
+              "quote": null,
+              "locator": "Named issuer, ticker and CIK on first page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        }
+      },
+      "missing_required_fields": [
+        "trading_resumption_at"
+      ],
+      "required_values_complete": false,
+      "task_date": "2026-01-14",
+      "asof_review": {
+        "cutoff_date": "2026-01-14",
+        "granularity": "day",
+        "source_scope": "Original cited SEC accession plus its exhibits, or original SEC suspension order and its contemporaneous summary.",
+        "later_announcement_fields_used": false,
+        "intraday_publication_time_verified": false
+      },
+      "announcement_scoring_expectation": {
+        "status": "SCORABLE_AFTER_AGENT_RUN",
+        "success_group": "B",
+        "agent_grade": null,
+        "condition": "Event found and all disclosed required values correct; no fabricated value for any undisclosed required field."
+      },
+      "followup_policy_note": "Keep actual resumption pending in lifecycle tracking. A successful B announcement score does not close the event or substitute regulatory order expiry for resumption."
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "by_action_type": {
+    "SPECIAL_CASH_DIVIDEND": {
+      "completeness": {
+        "A": 1,
+        "B": 0,
+        "C": 0,
+        "D": 0,
+        "accuracy": 1.0,
+        "complete_with_status_issues": 0,
+        "evaluated": 1,
+        "event_found_fields_incomplete": 0,
+        "event_missing": 0,
+        "metric_version": "required-completeness-v1",
+        "passed": 1,
+        "value_and_status_passed": 1
+      },
+      "derived_field_count": 1,
+      "direct_evidence_events": 0,
+      "event_found": 1,
+      "event_recall": 1.0,
+      "events": 1,
+      "fabricated_fields": 0,
+      "status_accuracy": 1.0,
+      "status_hits": 4,
+      "status_total": 4,
+      "strict_explicit_value_accuracy": 0.75,
+      "strict_explicit_value_hits": 3,
+      "value_accuracy": 1.0,
+      "value_hits": 4,
+      "value_total": 4
+    }
+  },
+  "dual_metrics": {
+    "contract": {
+      "description": "Allows US T+1 ex_date derivation and amount-adjacent symbol currency derivation",
+      "value_accuracy": 1.0,
+      "value_hits": 4,
+      "value_total": 4
+    },
+    "strict_explicit": {
+      "derived_field_count": 1,
+      "description": "Counts only explicit/direct evidence (excludes symbol_derived, context_derived, t_plus_1_derived)",
+      "direct_evidence_events": 0,
+      "value_accuracy": 0.75,
+      "value_hits": 3,
+      "value_total": 4
+    }
+  },
+  "model_config": {
+    "configuration": "ready",
+    "endpoint_host": "dashscope.aliyuncs.com",
+    "model_id": "deepseek-v4.1-flash",
+    "network_requests": 0,
+    "request_profile": "chat",
+    "tls_ca_count": 38,
+    "tls_trust_store": "python_default",
+    "transport": "windows_curl"
+  },
+  "overall": {
+    "completeness": {
+      "A": 1,
+      "B": 0,
+      "C": 0,
+      "D": 0,
+      "accuracy": 1.0,
+      "complete_with_status_issues": 0,
+      "evaluated": 1,
+      "event_found_fields_incomplete": 0,
+      "event_missing": 0,
+      "metric_version": "required-completeness-v1",
+      "passed": 1,
+      "value_and_status_passed": 1
+    },
+    "derived_field_count": 1,
+    "direct_evidence_events": 0,
+    "event_found": 1,
+    "event_recall": 1.0,
+    "events": 1,
+    "fabricated_fields": 0,
+    "status_accuracy": 1.0,
+    "status_hits": 4,
+    "status_total": 4,
+    "strict_explicit_value_accuracy": 0.75,
+    "strict_explicit_value_hits": 3,
+    "value_accuracy": 1.0,
+    "value_hits": 4,
+    "value_total": 4
+  },
+  "rows": [
+    {
+      "action_type": "SPECIAL_CASH_DIVIDEND",
+      "completeness_group": "A",
+      "derived_field_count": 1,
+      "direct_evidence": false,
+      "engine_action_type": "SPECIAL_CASH",
+      "engine_scorable": true,
+      "event_found": true,
+      "fabricated_fields": 0,
+      "fields": {
+        "amount_per_share": {
+          "gt_status": "PRESENT",
+          "gt_value": "2.00",
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": "2",
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        },
+        "currency": {
+          "gt_status": "DERIVED",
+          "gt_value": "USD",
+          "predicted_basis": "symbol_derived",
+          "predicted_status": "DERIVED",
+          "predicted_value": "USD",
+          "status_ok": true,
+          "strict_explicit_ok": false,
+          "value_ok": true
+        },
+        "ex_date": {
+          "gt_status": "PRESENT",
+          "gt_value": "2025-10-01",
+          "predicted_basis": "explicit",
+          "predicted_status": "PRESENT",
+          "predicted_value": "2025-10-01",
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        },
+        "issuer_identity": {
+          "gt_status": "PRESENT",
+          "gt_value": {
+            "cik": "0001474903",
+            "name": "BGSF, Inc.",
+            "ticker": "BGSF"
+          },
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": {
+            "cik": "0001474903",
+            "name": "BGSF, INC.",
+            "ticker": "BGSF"
+          },
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        }
+      },
+      "prediction_count": 1,
+      "reference_id": "CA-special-cash-01-update-20250916",
+      "same_day_subset": false,
+      "schema_issues": [],
+      "status_accuracy": 1.0,
+      "status_hits": 4,
+      "status_total": 4,
+      "strict_explicit_value_accuracy": 0.75,
+      "strict_explicit_value_hits": 3,
+      "value_accuracy": 1.0,
+      "value_hits": 4,
+      "value_total": 4
+    }
+  ],
+  "schema_validation": {
+    "issue_rows": 0,
+    "issues": [],
+    "same_day_subset_rows": 0,
+    "valid": true
+  },
+  "usage": {
+    "by_operation": {
+      "inspect_special_dividend_context": {
+        "cached": 0,
+        "calls": 2,
+        "input_tokens": 1290,
+        "output_tokens": 389,
+        "skipped": 0
+      }
+    },
+    "cached_calls": 0,
+    "calls": 2,
+    "input_tokens": 1290,
+    "output_tokens": 389
+  }
+}

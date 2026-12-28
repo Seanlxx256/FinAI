@@ -1,0 +1,181 @@
+{
+  "schema_version": "ca-fresh-retest18-v1",
+  "prepared_at": "2026-12-22T05:42:47.042144+00:00",
+  "freeze_id": "ca-gt-freeze-20261221-v3.3",
+  "model_config": {
+    "configuration": "ready",
+    "endpoint_host": "dashscope.aliyuncs.com",
+    "model_id": "deepseek-v4.1-flash",
+    "request_profile": "chat",
+    "network_requests": 0,
+    "transport": "python",
+    "tls_trust_store": "python_default",
+    "tls_ca_count": 37
+  },
+  "rule": "Two eligible distinct economic events per CA, hash-ranked with fresh-retest-v1; development only; excludes previous 9, full prior regression subset and all holdout. One original/earliest eligible announcement per event. No replacement after results.",
+  "code_sha256": {
+    "tools/run_ca_blind_agent.py": "80ae1cbee98b3739f7339c2b2a852c8d303d71efff78acd30a517fdfd3690cd7",
+    "d2d/ca_runtime_reextract.py": "6ebd929939d21c7657e6cf5db1ef41c4b0c1f2c15debcf19566aed97458d5796",
+    "d2d/ca_profiles.py": "1d73742e15ce6fcb4fbb320866b9327d5bdf96a8cb455cb7038ea18d7a45e3bd",
+    "d2d/research_agent.py": "cd33d762c5fc2c671922554f5f62e56d28d807a3cf9dcc6782ea4674fb25af22",
+    "d2d/research_tools.py": "3363671c00ce2078ce971814f0a0f7f81e34d524adabe8a72b5f9fb47c5b17d4",
+    "d2d/ca_blind_router.py": "44ace6062b89a606f79e0e0f228c8ebde881a172d8bace12013f7872a49624ed",
+    "d2d/ca_resolution.py": "6b6c156790c2fa959c529440d5d45dd42ab26d397287e4cb18c803106610de0c",
+    "d2d/ca_engine_benchmark.py": "49ce0ed7ad49aaf7f1a7e740d2340d380259b3d608817d93a00fb57d2efc3446",
+    "d2d/ca_completeness.py": "1a1c526df56c6c2aa844f13b5afc6ad69313b75b2fd2afcc88bce0cb5cd19107"
+  },
+  "excluded_previous_events": [
+    "CA-buyback_or_tender-02",
+    "CA-demerger_or_spin_off-02",
+    "CA-legacy-wdc-div-2026-12-04",
+    "CA-merger-15",
+    "CA-rights-04",
+    "CA-roc-10",
+    "CA-special-cash-07",
+    "CA-stock-dividend-03",
+    "CA-stock_split_reverse-01"
+  ],
+  "excluded_regression_events": 27,
+  "holdout_untouched": true,
+  "budgets": {
+    "model_calls_per_case": 8,
+    "model_tokens_per_case": 20000,
+    "research_actions": 4,
+    "research_plans": 2,
+    "research_seconds": 30,
+    "max_filings": 8,
+    "max_docs": 12,
+    "max_families": 11,
+    "max_sec_requests": 35,
+    "process_timeout": 240,
+    "workers": 2
+  },
+  "selections": [
+    {
+      "reference_id": "CA-buyback_or_tender-19",
+      "economic_event_id": "CA-buyback_or_tender-19",
+      "ticker": "OPY",
+      "announcement_date": "2024-03-04",
+      "action_type": "BUYBACK_OR_TENDER"
+    },
+    {
+      "reference_id": "CA-buyback_or_tender-06",
+      "economic_event_id": "CA-buyback_or_tender-06",
+      "ticker": "BUR",
+      "announcement_date": "2025-03-17",
+      "action_type": "BUYBACK_OR_TENDER"
+    },
+    {
+      "reference_id": "CA-demerger-ge-healthcare-2021-11-09",
+      "economic_event_id": "CA-demerger-ge-healthcare-2021-11-09",
+      "ticker": "GE",
+      "announcement_date": "2021-11-09",
+      "action_type": "DEMERGER_OR_SPIN_OFF"
+    },
+    {
+      "reference_id": "CA-demerger-hon-solstice-2024-10-08",
+      "economic_event_id": "CA-demerger-hon-solstice-2024-10-08",
+      "ticker": "HON",
+      "announcement_date": "2024-10-08",
+      "action_type": "DEMERGER_OR_SPIN_OFF"
+    },
+    {
+      "reference_id": "CA-merger-20",
+      "economic_event_id": "CA-merger-20",
+      "ticker": "QXO",
+      "announcement_date": "2025-03-20",
+      "action_type": "MERGER_AND_ACQUISITION"
+    },
+    {
+      "reference_id": "CA-merger-07",
+      "economic_event_id": "CA-merger-07",
+      "ticker": "COLB",
+      "announcement_date": "2025-04-23",
+      "action_type": "MERGER_AND_ACQUISITION"
+    },
+    {
+      "reference_id": "CA-legacy-bmy-div-2026-10-02",
+      "economic_event_id": "CA-legacy-bmy-div-2026-10-02",
+      "ticker": "BMY",
+      "announcement_date": "2026-09-16",
+      "action_type": "REGULAR_CASH_DIVIDEND"
+    },
+    {
+      "reference_id": "CA-legacy-nee-div-2026-11-27",
+      "economic_event_id": "CA-legacy-nee-div-2026-11-27",
+      "ticker": "NEE",
+      "announcement_date": "2026-10-22",
+      "action_type": "REGULAR_CASH_DIVIDEND"
+    },
+    {
+      "reference_id": "CA-roc-03",
+      "economic_event_id": "CA-roc-03",
+      "ticker": "AHT",
+      "announcement_date": "2026-01-27",
+      "action_type": "RETURN_OF_CAPITAL"
+    },
+    {
+      "reference_id": "CA-roc-05",
+      "economic_event_id": "CA-roc-05",
+      "ticker": "BHR",
+      "announcement_date": "2025-01-27",
+      "action_type": "RETURN_OF_CAPITAL"
+    },
+    {
+      "reference_id": "CA-rights-06",
+      "economic_event_id": "CA-rights-06",
+      "ticker": "LEE",
+      "announcement_date": "2025-11-10",
+      "action_type": "RIGHTS_ISSUE"
+    },
+    {
+      "reference_id": "CA-rights-01",
+      "economic_event_id": "CA-rights-01",
+      "ticker": "VATE",
+      "announcement_date": "2024-02-26",
+      "action_type": "RIGHTS_ISSUE"
+    },
+    {
+      "reference_id": "CA-special-cash-12",
+      "economic_event_id": "CA-special-cash-12",
+      "ticker": "TCPC",
+      "announcement_date": "2025-02-27",
+      "action_type": "SPECIAL_CASH_DIVIDEND"
+    },
+    {
+      "reference_id": "CA-special-cash-14",
+      "economic_event_id": "CA-special-cash-14",
+      "ticker": "FIZZ",
+      "announcement_date": "2024-06-13",
+      "action_type": "SPECIAL_CASH_DIVIDEND"
+    },
+    {
+      "reference_id": "CA-stock-dividend-10",
+      "economic_event_id": "CA-stock-dividend-10",
+      "ticker": "FNRN",
+      "announcement_date": "2026-01-30",
+      "action_type": "STOCK_OR_BONUS_DIVIDEND"
+    },
+    {
+      "reference_id": "CA-stock-dividend-20",
+      "economic_event_id": "CA-stock-dividend-20",
+      "ticker": "GREH",
+      "announcement_date": "2025-10-01",
+      "action_type": "STOCK_OR_BONUS_DIVIDEND"
+    },
+    {
+      "reference_id": "CA-stock_split_reverse-14",
+      "economic_event_id": "CA-stock_split_reverse-14",
+      "ticker": "AREB",
+      "announcement_date": "2026-01-22",
+      "action_type": "STOCK_SPLIT_REVERSE"
+    },
+    {
+      "reference_id": "CA-stock_split_reverse-20",
+      "economic_event_id": "CA-stock_split_reverse-20",
+      "ticker": "OGEN",
+      "announcement_date": "2025-05-28",
+      "action_type": "STOCK_SPLIT_REVERSE"
+    }
+  ]
+}

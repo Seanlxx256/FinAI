@@ -447,6 +447,21 @@ cross-window evidence reuse, and provider-wide budgets require their own
 versioned state and coverage measurements before connecting the research queue
 to real model calls.
 
+## Historical disclosures for the same dividend
+
+Reuse the same established official source and source event ID for each disclosure of a dividend installment. A later quarterly filing that reports the same published distribution can carry `disclosure_kind: report`. Include its real publication time and its own source document. Terms that agree attach as corroboration. A report may fill in previously unknown terms as supplemental evidence. A reported conflict over populated terms creates a review item against the applicable version. The original signed version and evidence remain in history. A report without a field does not remove that field.
+
+Use `disclosure_kind: amendment` for a documented correction or cancellation. A newer material amendment creates a version and keeps previously known date roles when omitted. Formal release still requires valid evidence and signoff for all fields of that version. An authenticated batch that already issues explicit event revisions can keep using the existing intake contract. Identical documented official terms for the same event are recognized as corroboration even without the optional classification. For an unverified difference in a repeated disclosure, submit it as a report to retain the conflict for review.
+
+Assign each installment or ordinary and special component its own source event ID. When cross-source identity is uncertain, retain separate candidates for review. In the BAC pattern, the first release and a later quarterly filing with identical terms should use the same confirmed event ID.
+
+```bash
+python3 cli.py us-dividends --db events.sqlite event-history --source official --event dividend-2026-12
+python3 cli.py us-dividends --db events.sqlite event-history --source official --event dividend-2026-12 --as-of 2026-12-01T15:00:00Z
+```
+
+The view includes first documented public disclosure, evidence URLs and hashes, changes per version, and historical disagreements. The cutoff applies to both publication and observation timestamps. Reviewed corroborating documents have a separate review record. The release system continues to check the signature and proof of the selected formal version.
+
 ## Independent review of a vendor claim revision
 
 Freeze the exact versions and store the blind file where the independent reviewer can read it. The freeze derives issuer CIKs from a pinned SEC identity map. Supply the approved issuer IR registry for the pilot. The command prints a semantic scope digest that the reviewer must return.

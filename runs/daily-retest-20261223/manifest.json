@@ -1,0 +1,47 @@
+{
+  "kind": "LIVE_DAILY_CONTINUOUS_SEARCH",
+  "started_at": "2026-12-23T02:17:14.440389+00:00",
+  "selection": "Three fully source-reviewed lifecycle cases; preselected before live execution. No holdout performance claim.",
+  "runtime_jobs": [
+    {
+      "ticker": "BGSF",
+      "start": "2025-09-11",
+      "end": "2025-09-16"
+    },
+    {
+      "ticker": "FF",
+      "start": "2024-03-14",
+      "end": "2024-03-15"
+    },
+    {
+      "ticker": "ABIO",
+      "start": "2024-08-16",
+      "end": "2024-08-26"
+    }
+  ],
+  "runtime_inputs_contain_gt": false,
+  "code_sha256": {
+    "tools/run_ca_workflow.py": "6e7608512731df3e8747dadc4d6303cf94aaf011e6651f1a8bdf001eb706d18a",
+    "tools/run_ca_blind_agent.py": "4294f03c3fc75438565fbe339152e90ac1092adb3c4e7d44e33e1b2d51bfb3c9",
+    "d2d/ca_daily_runtime.py": "8968331649c0a43eada16015adf9809a6f7d703929b96784fedb0aca7ef0333c",
+    "d2d/ca_search_core.py": "88aab87c743d204192f8e7b937762ad40abbb4e573ca12ff04449037d1463f43",
+    "d2d/ca_blind_router.py": "3f8830566d32625a3e2cb2b8b198b1096514326dff0fc379a062cf30dfc65583",
+    "d2d/ca_workflow.py": "736642349a51d252ae184ace80a6b3ee66a8fe49bf8bd686ea19a3383ccbffce",
+    "d2d/ca_official_policy.py": "2b6af3da4fd60070ccfb3d32d79b5c02871b9d4f55b62059bcb37ef701f03caa",
+    "d2d/ca_profiles.py": "15ae089bccc83b767c0f98f08f74a87589cf5542e5a5cc6f5210a392b5fb21c3",
+    "d2d/research_agent.py": "cd33d762c5fc2c671922554f5f62e56d28d807a3cf9dcc6782ea4674fb25af22",
+    "d2d/research_tools.py": "3363671c00ce2078ce971814f0a0f7f81e34d524adabe8a72b5f9fb47c5b17d4",
+    "d2d/ca_runtime_reextract.py": "887d57ffdc2599f1d3e0bc6b35eefaf5da43255341aec8a9c1b3878168021521"
+  },
+  "model": "deepseek-v4.1-flash",
+  "model_transport": "windows_curl",
+  "budgets_per_check": {
+    "model_calls": 8,
+    "model_tokens": 20000,
+    "research_actions": 4,
+    "research_plans": 2,
+    "research_seconds": 30,
+    "requests": 80
+  },
+  "workers": 2
+}

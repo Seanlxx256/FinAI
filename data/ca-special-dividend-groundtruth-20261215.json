@@ -1,0 +1,1240 @@
+{
+  "schema_version": "ca-special-cash-groundtruth-v1",
+  "dataset_status": "frozen",
+  "frozen_at": "2026-12-15",
+  "reference_count": 20,
+  "content_sha256": "ea2f70c1523cb572ddc21692aae62539a7c23eec9c39577b85baa780d52b4ddd",
+  "freeze_notes": "First-announcement snapshot; later official dates marked in field_sources/field_as_of. All 20 events are issuer special cash dividends.",
+  "references": [
+    {
+      "reference_id": "CA-special-cash-01",
+      "action_type": "SPECIAL_CASH_DIVIDEND",
+      "ticker": "BGSF",
+      "company": "BGSF, Inc.",
+      "cik": "0001474903",
+      "announcement_date": "2025-09-11",
+      "sec_filing_date": "2025-09-11",
+      "issuer_release_date": "2025-09-11",
+      "date_relation": "SAME_DAY",
+      "required_fields": {
+        "amount_per_share": "2.00",
+        "currency": "USD",
+        "is_special": true,
+        "share_class": "COMMON",
+        "record_date": "2025-09-23",
+        "payment_date": "2025-09-30",
+        "status": "announced",
+        "ex_date": "2025-10-01"
+      },
+      "missing_required_fields": [],
+      "field_status": {
+        "amount_per_share": "present",
+        "currency": "present",
+        "share_class": "present",
+        "record_date": "present",
+        "payment_date": "present",
+        "ex_date": "present"
+      },
+      "field_sources": [
+        {
+          "fields": [
+            "ex_date"
+          ],
+          "url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000134/ex991pressreleasedividendu.htm",
+          "field_as_of": "2025-09-16"
+        }
+      ],
+      "note": "",
+      "evidence": [
+        {
+          "field": "amount_per_share",
+          "value": "2.00",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/ex991pressreleasespecialdi.htm"
+        },
+        {
+          "field": "record_date",
+          "value": "2025-09-23",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/ex991pressreleasespecialdi.htm"
+        },
+        {
+          "field": "payment_date",
+          "value": "2025-09-30",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/ex991pressreleasespecialdi.htm"
+        }
+      ],
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/ex991pressreleasespecialdi.htm",
+        "form": "8-K",
+        "accession": "0001474903-25-000122",
+        "source_type": "SEC",
+        "source_tier": 1
+      },
+      "source_policy": "SEC official filing only; no agent outputs",
+      "groundtruth_status": "frozen",
+      "freeze_version": "ca-special-cash-20261215-v1"
+    },
+    {
+      "reference_id": "CA-special-cash-02",
+      "action_type": "SPECIAL_CASH_DIVIDEND",
+      "ticker": "RELI",
+      "company": "Reliance Global Group, Inc.",
+      "cik": "0001812727",
+      "announcement_date": "2025-09-29",
+      "sec_filing_date": "2025-10-01",
+      "issuer_release_date": "2025-09-29",
+      "date_relation": "ISSUER_FIRST",
+      "required_fields": {
+        "amount_per_share": "0.03",
+        "currency": "USD",
+        "is_special": true,
+        "share_class": "COMMON",
+        "record_date": "2025-10-30",
+        "payment_date": "2025-12-02",
+        "status": "announced"
+      },
+      "missing_required_fields": [
+        "ex_date"
+      ],
+      "field_status": {
+        "amount_per_share": "present",
+        "currency": "present",
+        "share_class": "present",
+        "record_date": "present",
+        "payment_date": "present",
+        "ex_date": "not_disclosed_at_announcement"
+      },
+      "field_sources": [],
+      "note": "",
+      "evidence": [
+        {
+          "field": "amount_per_share",
+          "value": "0.03",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1812727/000149315225016453/ex99-1.htm"
+        },
+        {
+          "field": "record_date",
+          "value": "2025-10-30",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1812727/000149315225016453/ex99-1.htm"
+        },
+        {
+          "field": "payment_date",
+          "value": "2025-12-02",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1812727/000149315225016453/ex99-1.htm"
+        }
+      ],
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1812727/000149315225016453/ex99-1.htm",
+        "form": "8-K",
+        "accession": "0001493152-25-016453",
+        "source_type": "SEC",
+        "source_tier": 1
+      },
+      "source_policy": "SEC official filing only; no agent outputs",
+      "groundtruth_status": "partial_not_disclosed",
+      "freeze_version": "ca-special-cash-20261215-v1"
+    },
+    {
+      "reference_id": "CA-special-cash-03",
+      "action_type": "SPECIAL_CASH_DIVIDEND",
+      "ticker": "SSY",
+      "company": "SunLink Health Systems, Inc.",
+      "cik": "0000096793",
+      "announcement_date": "2025-07-18",
+      "sec_filing_date": "2025-07-18",
+      "issuer_release_date": "2025-07-18",
+      "date_relation": "SAME_DAY",
+      "required_fields": {
+        "amount_per_share": "0.10",
+        "currency": "USD",
+        "is_special": true,
+        "share_class": "COMMON",
+        "record_date": "2025-07-29",
+        "payment_date": "2025-07-30",
+        "status": "announced"
+      },
+      "missing_required_fields": [
+        "ex_date"
+      ],
+      "field_status": {
+        "amount_per_share": "present",
+        "currency": "present",
+        "share_class": "present",
+        "record_date": "present",
+        "payment_date": "present",
+        "ex_date": "not_disclosed_at_announcement"
+      },
+      "field_sources": [],
+      "note": "",
+      "evidence": [
+        {
+          "field": "amount_per_share",
+          "value": "0.10",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/96793/000095017025096883/ssy-20250718.htm"
+        },
+        {
+          "field": "record_date",
+          "value": "2025-07-29",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/96793/000095017025096883/ssy-20250718.htm"
+        },
+        {
+          "field": "payment_date",
+          "value": "2025-07-30",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/96793/000095017025096883/ssy-20250718.htm"
+        }
+      ],
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/96793/000095017025096883/ssy-20250718.htm",
+        "form": "8-K",
+        "accession": "0000950170-25-096883",
+        "source_type": "SEC",
+        "source_tier": 1
+      },
+      "source_policy": "SEC official filing only; no agent outputs",
+      "groundtruth_status": "partial_not_disclosed",
+      "freeze_version": "ca-special-cash-20261215-v1"
+    },
+    {
+      "reference_id": "CA-special-cash-04",
+      "action_type": "SPECIAL_CASH_DIVIDEND",
+      "ticker": "NBY",
+      "company": "NovaBay Pharmaceuticals, Inc.",
+      "cik": "0001389545",
+      "announcement_date": "2025-08-26",
+      "sec_filing_date": "2025-08-26",
+      "issuer_release_date": "2025-08-26",
+      "date_relation": "SAME_DAY",
+      "required_fields": {
+        "amount_per_share": "0.80",
+        "currency": "USD",
+        "is_special": true,
+        "share_class": "COMMON",
+        "record_date": "2025-09-15",
+        "payment_date": "2025-09-29",
+        "status": "announced",
+        "ex_date": "2025-09-30"
+      },
+      "missing_required_fields": [],
+      "field_status": {
+        "amount_per_share": "present",
+        "currency": "present",
+        "share_class": "present",
+        "record_date": "present",
+        "payment_date": "present",
+        "ex_date": "present"
+      },
+      "field_sources": [],
+      "note": "",
+      "evidence": [
+        {
+          "field": "amount_per_share",
+          "value": "0.80",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1389545/000182912625006735/novabay_ex99-1.htm"
+        },
+        {
+          "field": "record_date",
+          "value": "2025-09-15",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1389545/000182912625006735/novabay_ex99-1.htm"
+        },
+        {
+          "field": "payment_date",
+          "value": "2025-09-29",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1389545/000182912625006735/novabay_ex99-1.htm"
+        }
+      ],
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1389545/000182912625006735/novabay_ex99-1.htm",
+        "form": "8-K",
+        "accession": "0001829126-25-006735",
+        "source_type": "SEC",
+        "source_tier": 1
+      },
+      "source_policy": "SEC official filing only; no agent outputs",
+      "groundtruth_status": "frozen",
+      "freeze_version": "ca-special-cash-20261215-v1"
+    },
+    {
+      "reference_id": "CA-special-cash-05",
+      "action_type": "SPECIAL_CASH_DIVIDEND",
+      "ticker": "VGAS",
+      "company": "Verde Clean Fuels, Inc.",
+      "cik": "0001841425",
+      "announcement_date": "2026-12-01",
+      "sec_filing_date": "2026-12-01",
+      "issuer_release_date": "2026-12-01",
+      "date_relation": "SAME_DAY",
+      "required_fields": {
+        "amount_per_share": "0.54",
+        "currency": "USD",
+        "is_special": true,
+        "share_class": "COMMON",
+        "record_date": "2026-12-14",
+        "payment_date": "2026-12-18",
+        "status": "announced",
+        "ex_date": "2026-12-21"
+      },
+      "missing_required_fields": [],
+      "field_status": {
+        "amount_per_share": "present",
+        "currency": "present",
+        "share_class": "present",
+        "record_date": "present",
+        "payment_date": "present",
+        "ex_date": "present"
+      },
+      "field_sources": [],
+      "note": "",
+      "evidence": [
+        {
+          "field": "amount_per_share",
+          "value": "0.54",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1841425/000162828026076490/verde1201268kexhibit991.htm"
+        },
+        {
+          "field": "record_date",
+          "value": "2026-12-14",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1841425/000162828026076490/verde1201268kexhibit991.htm"
+        },
+        {
+          "field": "payment_date",
+          "value": "2026-12-18",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1841425/000162828026076490/verde1201268kexhibit991.htm"
+        }
+      ],
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1841425/000162828026076490/verde1201268kexhibit991.htm",
+        "form": "8-K",
+        "accession": "0001628280-26-076490",
+        "source_type": "SEC",
+        "source_tier": 1
+      },
+      "source_policy": "SEC official filing only; no agent outputs",
+      "groundtruth_status": "frozen",
+      "freeze_version": "ca-special-cash-20261215-v1"
+    },
+    {
+      "reference_id": "CA-special-cash-06",
+      "action_type": "SPECIAL_CASH_DIVIDEND",
+      "ticker": "GNTY",
+      "company": "Guaranty Bancshares, Inc.",
+      "cik": "0001058867",
+      "announcement_date": "2025-09-17",
+      "sec_filing_date": "2025-09-17",
+      "issuer_release_date": "2025-09-17",
+      "date_relation": "SAME_DAY",
+      "required_fields": {
+        "amount_per_share": "2.30",
+        "currency": "USD",
+        "is_special": true,
+        "share_class": "COMMON",
+        "record_date": "2025-09-19",
+        "payment_date": "2025-09-23",
+        "status": "announced"
+      },
+      "missing_required_fields": [
+        "ex_date"
+      ],
+      "field_status": {
+        "amount_per_share": "present",
+        "currency": "present",
+        "share_class": "present",
+        "record_date": "present",
+        "payment_date": "present",
+        "ex_date": "not_disclosed_at_announcement"
+      },
+      "field_sources": [],
+      "note": "",
+      "evidence": [
+        {
+          "field": "amount_per_share",
+          "value": "2.30",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm"
+        },
+        {
+          "field": "record_date",
+          "value": "2025-09-19",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm"
+        },
+        {
+          "field": "payment_date",
+          "value": "2025-09-23",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm"
+        }
+      ],
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+        "form": "8-K",
+        "accession": "0001193125-25-206250",
+        "source_type": "SEC",
+        "source_tier": 1
+      },
+      "source_policy": "SEC official filing only; no agent outputs",
+      "groundtruth_status": "partial_not_disclosed",
+      "freeze_version": "ca-special-cash-20261215-v1"
+    },
+    {
+      "reference_id": "CA-special-cash-07",
+      "action_type": "SPECIAL_CASH_DIVIDEND",
+      "ticker": "UUU",
+      "company": "Universal Safety Products, Inc.",
+      "cik": "0000102109",
+      "announcement_date": "2025-09-02",
+      "sec_filing_date": "2025-09-02",
+      "issuer_release_date": "2025-09-02",
+      "date_relation": "SAME_DAY",
+      "required_fields": {
+        "amount_per_share": "1.00",
+        "currency": "USD",
+        "is_special": true,
+        "share_class": "COMMON",
+        "record_date": "2025-09-18",
+        "payment_date": "2025-09-25",
+        "status": "announced",
+        "ex_date": "2025-09-26"
+      },
+      "missing_required_fields": [],
+      "field_status": {
+        "amount_per_share": "present",
+        "currency": "present",
+        "share_class": "present",
+        "record_date": "present",
+        "payment_date": "present",
+        "ex_date": "present"
+      },
+      "field_sources": [],
+      "note": "",
+      "evidence": [
+        {
+          "field": "amount_per_share",
+          "value": "1.00",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/102109/000110465925085972/tm2524812d1_ex99-1.htm"
+        },
+        {
+          "field": "record_date",
+          "value": "2025-09-18",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/102109/000110465925085972/tm2524812d1_ex99-1.htm"
+        },
+        {
+          "field": "payment_date",
+          "value": "2025-09-25",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/102109/000110465925085972/tm2524812d1_ex99-1.htm"
+        }
+      ],
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/102109/000110465925085972/tm2524812d1_ex99-1.htm",
+        "form": "8-K",
+        "accession": "0001104659-25-085972",
+        "source_type": "SEC",
+        "source_tier": 1
+      },
+      "source_policy": "SEC official filing only; no agent outputs",
+      "groundtruth_status": "frozen",
+      "freeze_version": "ca-special-cash-20261215-v1"
+    },
+    {
+      "reference_id": "CA-special-cash-08",
+      "action_type": "SPECIAL_CASH_DIVIDEND",
+      "ticker": "TDG",
+      "company": "TransDigm Group Incorporated",
+      "cik": "0001260221",
+      "announcement_date": "2025-08-20",
+      "sec_filing_date": "2025-08-20",
+      "issuer_release_date": "2025-08-20",
+      "date_relation": "SAME_DAY",
+      "required_fields": {
+        "amount_per_share": "90.00",
+        "currency": "USD",
+        "is_special": true,
+        "share_class": "COMMON",
+        "record_date": "2025-09-02",
+        "payment_date": "2025-09-12",
+        "status": "announced"
+      },
+      "missing_required_fields": [
+        "ex_date"
+      ],
+      "field_status": {
+        "amount_per_share": "present",
+        "currency": "present",
+        "share_class": "present",
+        "record_date": "present",
+        "payment_date": "present",
+        "ex_date": "not_disclosed_at_announcement"
+      },
+      "field_sources": [],
+      "note": "",
+      "evidence": [
+        {
+          "field": "amount_per_share",
+          "value": "90.00",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1260221/000119312525183753/d49796dex991.htm"
+        },
+        {
+          "field": "record_date",
+          "value": "2025-09-02",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1260221/000119312525183753/d49796dex991.htm"
+        },
+        {
+          "field": "payment_date",
+          "value": "2025-09-12",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1260221/000119312525183753/d49796dex991.htm"
+        }
+      ],
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1260221/000119312525183753/d49796dex991.htm",
+        "form": "8-K",
+        "accession": "0001193125-25-183753",
+        "source_type": "SEC",
+        "source_tier": 1
+      },
+      "source_policy": "SEC official filing only; no agent outputs",
+      "groundtruth_status": "partial_not_disclosed",
+      "freeze_version": "ca-special-cash-20261215-v1"
+    },
+    {
+      "reference_id": "CA-special-cash-09",
+      "action_type": "SPECIAL_CASH_DIVIDEND",
+      "ticker": "INDV",
+      "company": "Indivior Pharmaceuticals, Inc.",
+      "cik": "0001625297",
+      "announcement_date": "2026-09-17",
+      "sec_filing_date": "2026-09-17",
+      "issuer_release_date": "2026-09-17",
+      "date_relation": "SAME_DAY",
+      "required_fields": {
+        "amount_per_share": "8.13",
+        "currency": "USD",
+        "is_special": true,
+        "share_class": "COMMON",
+        "record_date": "2026-10-30",
+        "payment_date": "2026-11-06",
+        "status": "announced",
+        "payment_date_status": "anticipated"
+      },
+      "missing_required_fields": [
+        "ex_date"
+      ],
+      "field_status": {
+        "amount_per_share": "present",
+        "currency": "present",
+        "share_class": "present",
+        "record_date": "present",
+        "payment_date": "present",
+        "ex_date": "not_disclosed_at_announcement"
+      },
+      "field_sources": [],
+      "note": "Payment contingent on merger closing; anticipated on or about 2026-11-06",
+      "evidence": [
+        {
+          "field": "amount_per_share",
+          "value": "8.13",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1625297/000110465926108417/tm2623753d7_ex99-1.htm"
+        },
+        {
+          "field": "record_date",
+          "value": "2026-10-30",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1625297/000110465926108417/tm2623753d7_ex99-1.htm"
+        },
+        {
+          "field": "payment_date",
+          "value": "2026-11-06",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1625297/000110465926108417/tm2623753d7_ex99-1.htm"
+        }
+      ],
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1625297/000110465926108417/tm2623753d7_ex99-1.htm",
+        "form": "8-K",
+        "accession": "0001104659-26-108417",
+        "source_type": "SEC",
+        "source_tier": 1
+      },
+      "source_policy": "SEC official filing only; no agent outputs",
+      "groundtruth_status": "partial_not_disclosed",
+      "freeze_version": "ca-special-cash-20261215-v1"
+    },
+    {
+      "reference_id": "CA-special-cash-10",
+      "action_type": "SPECIAL_CASH_DIVIDEND",
+      "ticker": "FF",
+      "company": "FutureFuel Corp.",
+      "cik": "0001337298",
+      "announcement_date": "2024-03-14",
+      "sec_filing_date": "2024-03-14",
+      "issuer_release_date": "2024-03-14",
+      "date_relation": "SAME_DAY",
+      "required_fields": {
+        "amount_per_share": "2.50",
+        "currency": "USD",
+        "is_special": true,
+        "share_class": "COMMON",
+        "record_date": "2024-03-26",
+        "payment_date": "2024-04-09",
+        "status": "announced",
+        "ex_date": "2024-04-10"
+      },
+      "missing_required_fields": [],
+      "field_status": {
+        "amount_per_share": "present",
+        "currency": "present",
+        "share_class": "present",
+        "record_date": "present",
+        "payment_date": "present",
+        "ex_date": "present"
+      },
+      "field_sources": [
+        {
+          "fields": [
+            "ex_date"
+          ],
+          "url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924008091/ex_640145.htm",
+          "field_as_of": "2024-03-15"
+        }
+      ],
+      "note": "",
+      "evidence": [
+        {
+          "field": "amount_per_share",
+          "value": "2.50",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ex_623201.htm"
+        },
+        {
+          "field": "record_date",
+          "value": "2024-03-26",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ex_623201.htm"
+        },
+        {
+          "field": "payment_date",
+          "value": "2024-04-09",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ex_623201.htm"
+        }
+      ],
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ex_623201.htm",
+        "form": "8-K",
+        "accession": "0001437749-24-007794",
+        "source_type": "SEC",
+        "source_tier": 1
+      },
+      "source_policy": "SEC official filing only; no agent outputs",
+      "groundtruth_status": "frozen",
+      "freeze_version": "ca-special-cash-20261215-v1"
+    },
+    {
+      "reference_id": "CA-special-cash-11",
+      "action_type": "SPECIAL_CASH_DIVIDEND",
+      "ticker": "ABIO",
+      "company": "ARCA biopharma, Inc.",
+      "cik": "0000907654",
+      "announcement_date": "2024-08-16",
+      "sec_filing_date": "2024-08-16",
+      "issuer_release_date": "2024-08-16",
+      "date_relation": "SAME_DAY",
+      "required_fields": {
+        "amount_per_share": "1.59",
+        "currency": "USD",
+        "is_special": true,
+        "share_class": "COMMON",
+        "record_date": "2024-08-26",
+        "payment_date": "2024-08-28",
+        "status": "announced",
+        "ex_date": "2024-08-29",
+        "amount_status": "estimated",
+        "final_amount_per_share": "1.613"
+      },
+      "missing_required_fields": [],
+      "field_status": {
+        "amount_per_share": "present",
+        "currency": "present",
+        "share_class": "present",
+        "record_date": "present",
+        "payment_date": "present",
+        "ex_date": "present"
+      },
+      "field_sources": [
+        {
+          "fields": [
+            "ex_date"
+          ],
+          "url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072683/ea021246201ex99-1_arcabio.htm",
+          "field_as_of": "2024-08-26"
+        }
+      ],
+      "note": "",
+      "evidence": [
+        {
+          "field": "amount_per_share",
+          "value": "1.59",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024070263/ea021161701ex99-1_arcabio.htm"
+        },
+        {
+          "field": "record_date",
+          "value": "2024-08-26",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024070263/ea021161701ex99-1_arcabio.htm"
+        },
+        {
+          "field": "payment_date",
+          "value": "2024-08-28",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024070263/ea021161701ex99-1_arcabio.htm"
+        }
+      ],
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024070263/ea021161701ex99-1_arcabio.htm",
+        "form": "8-K",
+        "accession": "0001213900-24-070263",
+        "source_type": "SEC",
+        "source_tier": 1
+      },
+      "source_policy": "SEC official filing only; no agent outputs",
+      "groundtruth_status": "frozen",
+      "freeze_version": "ca-special-cash-20261215-v1"
+    },
+    {
+      "reference_id": "CA-special-cash-12",
+      "action_type": "SPECIAL_CASH_DIVIDEND",
+      "ticker": "TCPC",
+      "company": "BlackRock TCP Capital Corp.",
+      "cik": "0001370755",
+      "announcement_date": "2025-02-27",
+      "sec_filing_date": "2025-02-27",
+      "issuer_release_date": "2025-02-27",
+      "date_relation": "SAME_DAY",
+      "required_fields": {
+        "amount_per_share": "0.04",
+        "currency": "USD",
+        "is_special": true,
+        "share_class": "COMMON",
+        "record_date": "2025-03-17",
+        "payment_date": "2025-03-31",
+        "status": "announced"
+      },
+      "missing_required_fields": [
+        "ex_date"
+      ],
+      "field_status": {
+        "amount_per_share": "present",
+        "currency": "present",
+        "share_class": "present",
+        "record_date": "present",
+        "payment_date": "present",
+        "ex_date": "not_disclosed_at_announcement"
+      },
+      "field_sources": [],
+      "note": "",
+      "evidence": [
+        {
+          "field": "amount_per_share",
+          "value": "0.04",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1370755/000113322825001616/brtc-efp14829_ex991.htm"
+        },
+        {
+          "field": "record_date",
+          "value": "2025-03-17",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1370755/000113322825001616/brtc-efp14829_ex991.htm"
+        },
+        {
+          "field": "payment_date",
+          "value": "2025-03-31",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1370755/000113322825001616/brtc-efp14829_ex991.htm"
+        }
+      ],
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1370755/000113322825001616/brtc-efp14829_ex991.htm",
+        "form": "8-K",
+        "accession": "0001133228-25-001616",
+        "source_type": "SEC",
+        "source_tier": 1
+      },
+      "source_policy": "SEC official filing only; no agent outputs",
+      "groundtruth_status": "partial_not_disclosed",
+      "freeze_version": "ca-special-cash-20261215-v1"
+    },
+    {
+      "reference_id": "CA-special-cash-13",
+      "action_type": "SPECIAL_CASH_DIVIDEND",
+      "ticker": "COST",
+      "company": "Costco Wholesale Corporation",
+      "cik": "0000909832",
+      "announcement_date": "2026-11-10",
+      "sec_filing_date": "2026-11-10",
+      "issuer_release_date": "2026-11-10",
+      "date_relation": "SAME_DAY",
+      "required_fields": {
+        "amount_per_share": "30",
+        "currency": "USD",
+        "is_special": true,
+        "share_class": "COMMON",
+        "record_date": "2026-11-24",
+        "payment_date": "2026-12-04",
+        "status": "announced"
+      },
+      "missing_required_fields": [
+        "ex_date"
+      ],
+      "field_status": {
+        "amount_per_share": "present",
+        "currency": "present",
+        "share_class": "present",
+        "record_date": "present",
+        "payment_date": "present",
+        "ex_date": "not_disclosed_at_announcement"
+      },
+      "field_sources": [],
+      "note": "",
+      "evidence": [
+        {
+          "field": "amount_per_share",
+          "value": "30",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/costex9918-k111026.htm"
+        },
+        {
+          "field": "record_date",
+          "value": "2026-11-24",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/costex9918-k111026.htm"
+        },
+        {
+          "field": "payment_date",
+          "value": "2026-12-04",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/costex9918-k111026.htm"
+        }
+      ],
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/costex9918-k111026.htm",
+        "form": "8-K",
+        "accession": "0000909832-26-000134",
+        "source_type": "SEC",
+        "source_tier": 1
+      },
+      "source_policy": "SEC official filing only; no agent outputs",
+      "groundtruth_status": "partial_not_disclosed",
+      "freeze_version": "ca-special-cash-20261215-v1"
+    },
+    {
+      "reference_id": "CA-special-cash-14",
+      "action_type": "SPECIAL_CASH_DIVIDEND",
+      "ticker": "FIZZ",
+      "company": "National Beverage Corp.",
+      "cik": "0000069891",
+      "announcement_date": "2024-06-12",
+      "sec_filing_date": "2024-06-13",
+      "issuer_release_date": "2024-06-12",
+      "date_relation": "ISSUER_FIRST",
+      "required_fields": {
+        "amount_per_share": "3.25",
+        "currency": "USD",
+        "is_special": true,
+        "share_class": "COMMON",
+        "record_date": "2024-06-24",
+        "payment_date": "2024-07-24",
+        "status": "announced",
+        "ex_date": "2024-06-24",
+        "payment_date_status": "on_or_before"
+      },
+      "missing_required_fields": [],
+      "field_status": {
+        "amount_per_share": "present",
+        "currency": "present",
+        "share_class": "present",
+        "record_date": "present",
+        "payment_date": "present",
+        "ex_date": "present"
+      },
+      "field_sources": [],
+      "note": "Press release says payment on or before 2024-07-24",
+      "evidence": [
+        {
+          "field": "amount_per_share",
+          "value": "3.25",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/69891/000143774924020137/ex_687213.htm"
+        },
+        {
+          "field": "record_date",
+          "value": "2024-06-24",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/69891/000143774924020137/ex_687213.htm"
+        },
+        {
+          "field": "payment_date",
+          "value": "2024-07-24",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/69891/000143774924020137/ex_687213.htm"
+        }
+      ],
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/69891/000143774924020137/ex_687213.htm",
+        "form": "8-K",
+        "accession": "0001437749-24-020137",
+        "source_type": "SEC",
+        "source_tier": 1
+      },
+      "source_policy": "SEC official filing only; no agent outputs",
+      "groundtruth_status": "frozen",
+      "freeze_version": "ca-special-cash-20261215-v1"
+    },
+    {
+      "reference_id": "CA-special-cash-15",
+      "action_type": "SPECIAL_CASH_DIVIDEND",
+      "ticker": "CWT",
+      "company": "California Water Service Group",
+      "cik": "0001035201",
+      "announcement_date": "2025-01-29",
+      "sec_filing_date": "2025-01-29",
+      "issuer_release_date": "2025-01-29",
+      "date_relation": "SAME_DAY",
+      "required_fields": {
+        "amount_per_share": "0.04",
+        "currency": "USD",
+        "is_special": true,
+        "share_class": "COMMON",
+        "record_date": "2025-02-10",
+        "payment_date": "2025-02-21",
+        "status": "announced"
+      },
+      "missing_required_fields": [
+        "ex_date"
+      ],
+      "field_status": {
+        "amount_per_share": "present",
+        "currency": "present",
+        "share_class": "present",
+        "record_date": "present",
+        "payment_date": "present",
+        "ex_date": "not_disclosed_at_announcement"
+      },
+      "field_sources": [],
+      "note": "",
+      "evidence": [
+        {
+          "field": "amount_per_share",
+          "value": "0.04",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1035201/000110465925007222/tm254826d1_ex99-1.htm"
+        },
+        {
+          "field": "record_date",
+          "value": "2025-02-10",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1035201/000110465925007222/tm254826d1_ex99-1.htm"
+        },
+        {
+          "field": "payment_date",
+          "value": "2025-02-21",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1035201/000110465925007222/tm254826d1_ex99-1.htm"
+        }
+      ],
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1035201/000110465925007222/tm254826d1_ex99-1.htm",
+        "form": "8-K",
+        "accession": "0001104659-25-007222",
+        "source_type": "SEC",
+        "source_tier": 1
+      },
+      "source_policy": "SEC official filing only; no agent outputs",
+      "groundtruth_status": "partial_not_disclosed",
+      "freeze_version": "ca-special-cash-20261215-v1"
+    },
+    {
+      "reference_id": "CA-special-cash-16",
+      "action_type": "SPECIAL_CASH_DIVIDEND",
+      "ticker": "EVI",
+      "company": "EVI Industries, Inc.",
+      "cik": "0000065312",
+      "announcement_date": "2024-09-12",
+      "sec_filing_date": "2024-09-12",
+      "issuer_release_date": "2024-09-12",
+      "date_relation": "SAME_DAY",
+      "required_fields": {
+        "amount_per_share": "0.31",
+        "currency": "USD",
+        "is_special": true,
+        "share_class": "COMMON",
+        "record_date": "2024-09-26",
+        "payment_date": "2024-10-07",
+        "status": "announced"
+      },
+      "missing_required_fields": [
+        "ex_date"
+      ],
+      "field_status": {
+        "amount_per_share": "present",
+        "currency": "present",
+        "share_class": "present",
+        "record_date": "present",
+        "payment_date": "present",
+        "ex_date": "not_disclosed_at_announcement"
+      },
+      "field_sources": [],
+      "note": "",
+      "evidence": [
+        {
+          "field": "amount_per_share",
+          "value": "0.31",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/65312/000117494724001057/ex99-1.htm"
+        },
+        {
+          "field": "record_date",
+          "value": "2024-09-26",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/65312/000117494724001057/ex99-1.htm"
+        },
+        {
+          "field": "payment_date",
+          "value": "2024-10-07",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/65312/000117494724001057/ex99-1.htm"
+        }
+      ],
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/65312/000117494724001057/ex99-1.htm",
+        "form": "8-K",
+        "accession": "0001174947-24-001057",
+        "source_type": "SEC",
+        "source_tier": 1
+      },
+      "source_policy": "SEC official filing only; no agent outputs",
+      "groundtruth_status": "partial_not_disclosed",
+      "freeze_version": "ca-special-cash-20261215-v1"
+    },
+    {
+      "reference_id": "CA-special-cash-17",
+      "action_type": "SPECIAL_CASH_DIVIDEND",
+      "ticker": "SWI",
+      "company": "SolarWinds Corporation",
+      "cik": "0001739942",
+      "announcement_date": "2024-03-15",
+      "sec_filing_date": "2024-03-15",
+      "issuer_release_date": "2024-03-15",
+      "date_relation": "SAME_DAY",
+      "required_fields": {
+        "amount_per_share": "1.00",
+        "currency": "USD",
+        "is_special": true,
+        "share_class": "COMMON",
+        "record_date": "2024-04-03",
+        "payment_date": "2024-04-15",
+        "status": "announced"
+      },
+      "missing_required_fields": [
+        "ex_date"
+      ],
+      "field_status": {
+        "amount_per_share": "present",
+        "currency": "present",
+        "share_class": "present",
+        "record_date": "present",
+        "payment_date": "present",
+        "ex_date": "not_disclosed_at_announcement"
+      },
+      "field_sources": [],
+      "note": "",
+      "evidence": [
+        {
+          "field": "amount_per_share",
+          "value": "1.00",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1739942/000173994224000031/swi-20240315xex991.htm"
+        },
+        {
+          "field": "record_date",
+          "value": "2024-04-03",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1739942/000173994224000031/swi-20240315xex991.htm"
+        },
+        {
+          "field": "payment_date",
+          "value": "2024-04-15",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1739942/000173994224000031/swi-20240315xex991.htm"
+        }
+      ],
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1739942/000173994224000031/swi-20240315xex991.htm",
+        "form": "8-K",
+        "accession": "0001739942-24-000031",
+        "source_type": "SEC",
+        "source_tier": 1
+      },
+      "source_policy": "SEC official filing only; no agent outputs",
+      "groundtruth_status": "partial_not_disclosed",
+      "freeze_version": "ca-special-cash-20261215-v1"
+    },
+    {
+      "reference_id": "CA-special-cash-18",
+      "action_type": "SPECIAL_CASH_DIVIDEND",
+      "ticker": "SIGA",
+      "company": "SIGA Technologies, Inc.",
+      "cik": "0001010086",
+      "announcement_date": "2024-03-12",
+      "sec_filing_date": "2024-03-12",
+      "issuer_release_date": "2024-03-12",
+      "date_relation": "SAME_DAY",
+      "required_fields": {
+        "amount_per_share": "0.60",
+        "currency": "USD",
+        "is_special": true,
+        "share_class": "COMMON",
+        "record_date": "2024-03-26",
+        "payment_date": "2024-04-11",
+        "status": "announced"
+      },
+      "missing_required_fields": [
+        "ex_date"
+      ],
+      "field_status": {
+        "amount_per_share": "present",
+        "currency": "present",
+        "share_class": "present",
+        "record_date": "present",
+        "payment_date": "present",
+        "ex_date": "not_disclosed_at_announcement"
+      },
+      "field_sources": [
+        {
+          "fields": [
+            "record_date",
+            "payment_date"
+          ],
+          "url": "https://www.sec.gov/Archives/edgar/data/1010086/000143774924015124/siga20240331_10q.htm",
+          "field_as_of": "2024-05-07"
+        }
+      ],
+      "note": "",
+      "evidence": [
+        {
+          "field": "amount_per_share",
+          "value": "0.60",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1010086/000114036124012801/ef20023953_ex99-1.htm"
+        },
+        {
+          "field": "record_date",
+          "value": "2024-03-26",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1010086/000114036124012801/ef20023953_ex99-1.htm"
+        },
+        {
+          "field": "payment_date",
+          "value": "2024-04-11",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1010086/000114036124012801/ef20023953_ex99-1.htm"
+        }
+      ],
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1010086/000114036124012801/ef20023953_ex99-1.htm",
+        "form": "8-K",
+        "accession": "0001140361-24-012801",
+        "source_type": "SEC",
+        "source_tier": 1
+      },
+      "source_policy": "SEC official filing only; no agent outputs",
+      "groundtruth_status": "partial_not_disclosed",
+      "freeze_version": "ca-special-cash-20261215-v1"
+    },
+    {
+      "reference_id": "CA-special-cash-19",
+      "action_type": "SPECIAL_CASH_DIVIDEND",
+      "ticker": "ETD",
+      "company": "Ethan Allen Interiors Inc.",
+      "cik": "0000896156",
+      "announcement_date": "2024-07-31",
+      "sec_filing_date": "2024-07-31",
+      "issuer_release_date": "2024-07-31",
+      "date_relation": "SAME_DAY",
+      "required_fields": {
+        "amount_per_share": "0.40",
+        "currency": "USD",
+        "is_special": true,
+        "share_class": "COMMON",
+        "record_date": "2024-08-13",
+        "payment_date": "2024-08-29",
+        "status": "announced"
+      },
+      "missing_required_fields": [
+        "ex_date"
+      ],
+      "field_status": {
+        "amount_per_share": "present",
+        "currency": "present",
+        "share_class": "present",
+        "record_date": "present",
+        "payment_date": "present",
+        "ex_date": "not_disclosed_at_announcement"
+      },
+      "field_sources": [],
+      "note": "",
+      "evidence": [
+        {
+          "field": "amount_per_share",
+          "value": "0.40",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/896156/000143774924024107/ex_705863.htm"
+        },
+        {
+          "field": "record_date",
+          "value": "2024-08-13",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/896156/000143774924024107/ex_705863.htm"
+        },
+        {
+          "field": "payment_date",
+          "value": "2024-08-29",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/896156/000143774924024107/ex_705863.htm"
+        }
+      ],
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/896156/000143774924024107/ex_705863.htm",
+        "form": "8-K",
+        "accession": "0001437749-24-024107",
+        "source_type": "SEC",
+        "source_tier": 1
+      },
+      "source_policy": "SEC official filing only; no agent outputs",
+      "groundtruth_status": "partial_not_disclosed",
+      "freeze_version": "ca-special-cash-20261215-v1"
+    },
+    {
+      "reference_id": "CA-special-cash-20",
+      "action_type": "SPECIAL_CASH_DIVIDEND",
+      "ticker": "ORI",
+      "company": "Old Republic International Corporation",
+      "cik": "0000074260",
+      "announcement_date": "2025-12-12",
+      "sec_filing_date": "2025-12-12",
+      "issuer_release_date": "2025-12-12",
+      "date_relation": "SAME_DAY",
+      "required_fields": {
+        "amount_per_share": "2.50",
+        "currency": "USD",
+        "is_special": true,
+        "share_class": "COMMON",
+        "record_date": "2026-01-02",
+        "payment_date": "2026-01-14",
+        "status": "announced"
+      },
+      "missing_required_fields": [
+        "ex_date"
+      ],
+      "field_status": {
+        "amount_per_share": "present",
+        "currency": "present",
+        "share_class": "present",
+        "record_date": "present",
+        "payment_date": "present",
+        "ex_date": "not_disclosed_at_announcement"
+      },
+      "field_sources": [],
+      "note": "",
+      "evidence": [
+        {
+          "field": "amount_per_share",
+          "value": "2.50",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/74260/000007426025000166/pressrelease-specialdivi.htm"
+        },
+        {
+          "field": "record_date",
+          "value": "2026-01-02",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/74260/000007426025000166/pressrelease-specialdivi.htm"
+        },
+        {
+          "field": "payment_date",
+          "value": "2026-01-14",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/74260/000007426025000166/pressrelease-specialdivi.htm"
+        }
+      ],
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/74260/000007426025000166/pressrelease-specialdivi.htm",
+        "form": "8-K",
+        "accession": "0000074260-25-000166",
+        "source_type": "SEC",
+        "source_tier": 1
+      },
+      "source_policy": "SEC official filing only; no agent outputs",
+      "groundtruth_status": "partial_not_disclosed",
+      "freeze_version": "ca-special-cash-20261215-v1"
+    }
+  ]
+}

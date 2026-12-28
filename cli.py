@@ -1134,6 +1134,8 @@ def cmd_us_dividends(args):
                 result = us_store.reconcile(db, args.vendor, args.official, as_of=args.as_of)
             elif args.action == "status":
                 result = us_store.sync_status(db)
+            elif args.action == "event-history":
+                result = us_store.event_history(db, args.source, args.event, as_of=args.as_of)
             elif args.action == "revision-conflicts":
                 result = us_store.revision_conflicts(db)
             elif args.action == "queue-discovery":
@@ -1521,6 +1523,10 @@ def main():
     purge.add_argument("--audit-cache",type=Path,action="append",default=[],help="locate expired URL and version copies")
     purge.add_argument("--audit-parsed",type=Path,action="append",default=[],help="also locate current-parser artifacts")
     actions.add_parser("status", help="show committed feed cursors and last successful import")
+    action = actions.add_parser("event-history", help="list disclosures, versions and conflicts for one official event")
+    action.add_argument("--source", required=True)
+    action.add_argument("--event", required=True)
+    action.add_argument("--as-of", help="ISO timestamp with timezone")
     actions.add_parser("revision-conflicts", help="list revisions held for review")
     actions.add_parser("queue-discovery", help="enqueue official disclosure candidates").add_argument("report", type=Path)
     actions.add_parser("review-candidates", help="list pending or signed discovery candidates").add_argument("--all", action="store_true")
@@ -1557,13 +1563,19 @@ def main():
     p.add_argument("--max-ir-links", type=int, default=5)
     p.set_defaults(fn=cmd_discover_us_dividends)
 
-    from d2d.experience import command as experience_command
+    from d2d.experience import command as experience_command, release_command
     p = sub.add_parser("experience-candidates",help="identify repeated pinned field reads on calibration documents")
     p.add_argument("--trace",type=Path,required=True)
     p.add_argument("--cache",type=Path,action="append",required=True)
     p.add_argument("--minimum",type=int,default=2)
     p.add_argument("--out",type=Path,help="persist proposals with provenance")
     p.set_defaults(fn=experience_command)
+    p = sub.add_parser("experience-release", help="publish a reviewed and holdout-tested pattern release")
+    p.add_argument("--proposals", type=Path, required=True)
+    p.add_argument("--approval", type=Path, required=True)
+    p.add_argument("--holdout", type=Path, required=True)
+    p.add_argument("--out", type=Path, required=True)
+    p.set_defaults(fn=release_command)
     from d2d.review_policy import transition
     p = sub.add_parser("review-policy",help="propose, activate or retire a scoped AI review rule")
     p.add_argument("--db",type=Path,required=True)

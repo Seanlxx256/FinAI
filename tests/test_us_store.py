@@ -63,6 +63,50 @@ class USStoreTest(unittest.TestCase):
         self.assertEqual(final["findings"][0]["official"]["state"], "cancelled")
         self.assertIn("state", final["findings"][0]["differences"])
 
+    def test_official_disclosures_preserve_evidence_conflicts_and_amendments(self):
+        def doc(name):
+            return {"url": f"https://issuer.test/{name}", "text": name,
+                    "retain_until": "2099-01-01T00:00:00Z"}
+
+        with patch.object(us_store, "_now", return_value="2026-11-11T00:00:00.000000+00:00"):
+            self.ingest("official", [event("b", published_at="2026-11-10T13:00:00Z",
+                                           document=doc("quarterly-report"))])
+        with patch.object(us_store, "_now", return_value="2026-11-12T00:00:00.000000+00:00"):
+            original = event("b", amount="0.27", document=doc("original-release"))
+            later_report = event("b", disclosure_kind="report", pay_date=None,
+                                 published_at="2026-11-11T13:00:00Z", document=doc("brief"))
+            self.assertEqual(self.ingest("official", [original], "1", "2")["versions_added"], 0)
+            self.assertEqual(self.ingest("official", [later_report], "2", "3")["versions_added"], 0)
+
+        past = us_store.event_history(self.db, "official", "b", as_of="2026-11-11T12:00:00Z")
+        self.assertEqual(len(past["disclosures"]), 1)
+        history = us_store.event_history(self.db, "official", "b", as_of="2026-11-13T00:00:00Z")
+        self.assertEqual(history["current_version"], 1)
+        self.assertTrue(history["first_public_disclosure_at"].startswith("2026-11-01"))
+        self.assertEqual(history["versions"][0]["terms"]["pay_date"], "2026-11-16")
+        self.assertEqual([d["kind"] for d in history["disclosures"]],
+                         ["corroboration", "initial", "corroboration"])
+
+        proposed = event("b", disclosure_kind="report", pay_date="2026-11-18",
+                         published_at="2026-11-13T13:00:00Z", document=doc("inconsistent-report"))
+        with patch.object(us_store, "_now", return_value="2026-11-14T00:00:00.000000+00:00"):
+            self.assertEqual(self.ingest("official", [proposed], "3", "4")["revision_conflicts_added"], 1)
+            self.assertEqual(self.ingest("official", [proposed], "4", "5")["revision_conflicts_added"], 0)
+        conflicted = us_store.event_history(self.db, "official", "b", as_of="2026-11-14T12:00:00Z")
+        self.assertTrue(conflicted["needs_review"])
+        self.assertEqual(conflicted["current_version"], 1)
+
+        with patch.object(us_store, "_now", return_value="2026-11-16T00:00:00.000000+00:00"):
+            amendment = dict(proposed, disclosure_kind="amendment", document=doc("amendment"),
+                             published_at="2026-11-15T13:00:00Z")
+            self.assertEqual(self.ingest("official", [amendment], "5", "6")["versions_added"], 1)
+        current = us_store.event_history(self.db, "official", "b", as_of="2026-11-17T00:00:00Z")
+        self.assertEqual(current["current_version"], 2)
+        self.assertFalse(current["needs_review"])
+        self.assertEqual(current["versions"][1]["changes"],
+                         {"pay_date": {"before": "2026-11-16", "after": "2026-11-18"}})
+        self.assertEqual(len(current["conflicts"]), 1)
+
     def test_same_day_special_and_other_share_class_remain_unpaired(self):
         self.ingest("vendor", [event("a"), event("v-only", security_id="OTHER")])
         self.ingest("official", [event("b", amount="0.30"), event("special", component="special"),

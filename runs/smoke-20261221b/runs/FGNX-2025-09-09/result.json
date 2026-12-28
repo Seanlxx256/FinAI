@@ -1,0 +1,285 @@
+{
+  "run_id": "529e8f01-d90c-419d-a6bf-7a4d7911cfcb",
+  "model_id": "deepseek-v4.1-flash",
+  "mode": "announcement",
+  "ticker": "FGNX",
+  "start": "2025-09-09",
+  "end": "2025-09-09",
+  "policy": {
+    "version": "sample-shared-core-v1",
+    "required_sources": [
+      "sec"
+    ],
+    "issuers": {
+      "FGNX": {}
+    }
+  },
+  "run_mode": "live_original_full_chain",
+  "implementation_sha256": "f9b2a9139d042ad6c84ece0b1c13aaab9fcb3f3c01810fa27b52156c71cd0160",
+  "model_mode": "required",
+  "max_requests": 35,
+  "max_model_calls": 8,
+  "max_model_tokens": 20000,
+  "max_research_actions": 4,
+  "max_research_plans": 2,
+  "max_research_seconds": 30.0,
+  "sweeps": [
+    {
+      "sweep_id": "529e8f01-d90c-419d-a6bf-7a4d7911cfcb:FGNX:2025-09-09",
+      "ticker": "FGNX",
+      "cutoff": "2025-09-09",
+      "policy_version": "sample-shared-core-v1",
+      "events_as_of": [],
+      "coverage_state": "PARTIAL",
+      "disclosure_result": "PENDING_REVIEW",
+      "missing_sources": [
+        "sec",
+        "issuer_official"
+      ],
+      "pending_candidates": 1,
+      "message": "Pending review; coverage incomplete.",
+      "documents_checked": 1,
+      "new_announcements": 0,
+      "event_updates": 0,
+      "raw_predictions": [
+        {
+          "action_type": "BUYBACK_OR_TENDER",
+          "fields": {
+            "event_stage": "approved",
+            "authorization_amount": "200000000",
+            "currency": "USD"
+          },
+          "field_status": {
+            "buyback_price": "UNRESOLVED",
+            "buyback_ratio": "UNRESOLVED",
+            "event_date": "UNRESOLVED",
+            "event_stage": "PRESENT",
+            "authorization_amount": "PRESENT",
+            "currency": "PRESENT"
+          },
+          "field_evidence": {
+            "event_stage": {
+              "document_id": "759356779a7d54870c594f4a1807a2f27fe6880daeea93ae892bd1e3d06c2f7e",
+              "quote": "approved by unanimous written consent",
+              "span": [
+                2446,
+                2483
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1591890/000164117225026911/form8-k.htm",
+              "source_published_at": "2025-09-09",
+              "text_sha256": "702532070278cc1097f2e01497a45e9d308a1e2798bc248f1a20555a0747efed",
+              "status": "PRESENT"
+            },
+            "authorization_amount": {
+              "document_id": "759356779a7d54870c594f4a1807a2f27fe6880daeea93ae892bd1e3d06c2f7e",
+              "quote": "up to $200,000,000",
+              "span": [
+                2696,
+                2714
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1591890/000164117225026911/form8-k.htm",
+              "source_published_at": "2025-09-09",
+              "text_sha256": "702532070278cc1097f2e01497a45e9d308a1e2798bc248f1a20555a0747efed",
+              "status": "PRESENT"
+            },
+            "currency": {
+              "document_id": "759356779a7d54870c594f4a1807a2f27fe6880daeea93ae892bd1e3d06c2f7e",
+              "quote": "es25.00ParValuePerShareMember 2025-09-05 2025-09-05 iso4217:USD xbrli:shares iso4217:USD xbrli:shares UNITED STATES SECURIT",
+              "span": [
+                178,
+                301
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1591890/000164117225026911/form8-k.htm",
+              "source_published_at": "2025-09-09",
+              "text_sha256": "702532070278cc1097f2e01497a45e9d308a1e2798bc248f1a20555a0747efed",
+              "status": "PRESENT"
+            }
+          },
+          "origin": "original_full_chain_with_v3_gate",
+          "component_key": "|||",
+          "reviewed_absences": {},
+          "legacy_case_state": "human_review_required",
+          "semantic_conflicts": [
+            "model_grounding_incomplete",
+            "rule_model_conflict"
+          ],
+          "primary_document_id": "759356779a7d54870c594f4a1807a2f27fe6880daeea93ae892bd1e3d06c2f7e"
+        }
+      ],
+      "accepted_predictions": [
+        {
+          "action_type": "BUYBACK_OR_TENDER",
+          "fields": {
+            "event_stage": "approved",
+            "authorization_amount": "200000000",
+            "currency": "USD"
+          },
+          "field_status": {
+            "event_stage": "PRESENT",
+            "authorization_amount": "PRESENT",
+            "currency": "PRESENT",
+            "buyback_price": "UNRESOLVED",
+            "buyback_ratio": "UNRESOLVED",
+            "event_date": "UNRESOLVED"
+          },
+          "field_evidence": {
+            "event_stage": {
+              "document_id": "759356779a7d54870c594f4a1807a2f27fe6880daeea93ae892bd1e3d06c2f7e",
+              "quote": "approved by unanimous written consent",
+              "span": [
+                2446,
+                2483
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1591890/000164117225026911/form8-k.htm",
+              "source_published_at": "2025-09-09",
+              "text_sha256": "702532070278cc1097f2e01497a45e9d308a1e2798bc248f1a20555a0747efed",
+              "status": "PRESENT"
+            },
+            "authorization_amount": {
+              "document_id": "759356779a7d54870c594f4a1807a2f27fe6880daeea93ae892bd1e3d06c2f7e",
+              "quote": "up to $200,000,000",
+              "span": [
+                2696,
+                2714
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1591890/000164117225026911/form8-k.htm",
+              "source_published_at": "2025-09-09",
+              "text_sha256": "702532070278cc1097f2e01497a45e9d308a1e2798bc248f1a20555a0747efed",
+              "status": "PRESENT"
+            },
+            "currency": {
+              "document_id": "759356779a7d54870c594f4a1807a2f27fe6880daeea93ae892bd1e3d06c2f7e",
+              "quote": "es25.00ParValuePerShareMember 2025-09-05 2025-09-05 iso4217:USD xbrli:shares iso4217:USD xbrli:shares UNITED STATES SECURIT",
+              "span": [
+                178,
+                301
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1591890/000164117225026911/form8-k.htm",
+              "source_published_at": "2025-09-09",
+              "text_sha256": "702532070278cc1097f2e01497a45e9d308a1e2798bc248f1a20555a0747efed",
+              "status": "PRESENT"
+            }
+          },
+          "origin": "original_full_chain_with_v3_gate",
+          "component_key": "|||",
+          "reviewed_absences": {},
+          "legacy_case_state": "human_review_required",
+          "semantic_conflicts": [
+            "model_grounding_incomplete",
+            "rule_model_conflict"
+          ],
+          "primary_document_id": "759356779a7d54870c594f4a1807a2f27fe6880daeea93ae892bd1e3d06c2f7e",
+          "rejected_fields": []
+        }
+      ],
+      "rejected_documents": [],
+      "source_checks": [
+        {
+          "source_id": "sec",
+          "success": true,
+          "window_complete": false,
+          "pagination_complete": false,
+          "parse_complete": true,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": false,
+          "details": {
+            "scope": "EDGAR blind multi-CA filings and exhibits",
+            "complete": false,
+            "identity_source": "registered_cohort",
+            "cik": "1591890",
+            "identity_sha256": "78250bb8833d9dcd7dba15a8bcb11cae88a6d2757c676d41e29f37d84152d248",
+            "status": "examined",
+            "matching_filings": 1,
+            "filings_attempted": 1,
+            "recent_list_oldest": "2013-12-06",
+            "older_index_not_examined": false,
+            "start_precedes_recent": false,
+            "budget_limited": false,
+            "max_documents_per_filing": 12,
+            "filings": [
+              {
+                "filed": "2025-09-09",
+                "form": "8-K",
+                "items": "7.01,8.01,9.01",
+                "accession": "0001641172-25-026911",
+                "primary_document": "form8-k.htm",
+                "selected": true
+              }
+            ]
+          }
+        },
+        {
+          "source_id": "issuer_official",
+          "success": false,
+          "window_complete": false,
+          "pagination_complete": false,
+          "parse_complete": false,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": true,
+          "details": {
+            "status": "not_examined",
+            "dated_articles": [],
+            "archive_pages": []
+          }
+        }
+      ],
+      "run_mode": "live_original_full_chain",
+      "search_stop_reason": "PENDING_REVIEW",
+      "search_missing_fields": [
+        "buyback_price",
+        "buyback_ratio",
+        "event_date"
+      ],
+      "requests_used": 3,
+      "request_budget": 35,
+      "core_field_rejections": [
+        {
+          "action_type": "BUYBACK_OR_TENDER",
+          "field": "buyback_method",
+          "value": "asr",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "BUYBACK_OR_TENDER",
+          "field": "status",
+          "value": "announced",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "BUYBACK_OR_TENDER",
+          "field": "event_date",
+          "value": "2025-09-09",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        }
+      ],
+      "core_rejected_documents": [],
+      "planning_contract": "strict-required-v1"
+    }
+  ],
+  "events": [],
+  "model_enabled": true,
+  "usage": {
+    "calls": 2,
+    "cached_calls": 0,
+    "input_tokens": 857,
+    "output_tokens": 705,
+    "by_operation": {
+      "find_official_disclosures": {
+        "calls": 1,
+        "cached": 0,
+        "skipped": 0,
+        "input_tokens": 182,
+        "output_tokens": 534
+      },
+      "inspect_buyback_context": {
+        "calls": 1,
+        "cached": 0,
+        "skipped": 0,
+        "input_tokens": 675,
+        "output_tokens": 171
+      }
+    }
+  }
+}

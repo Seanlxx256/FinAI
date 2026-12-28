@@ -1,0 +1,195 @@
+{
+  "by_action_type": {
+    "STOCK_SPLIT_REVERSE": {
+      "completeness": {
+        "A": 1,
+        "B": 0,
+        "C": 0,
+        "D": 0,
+        "accuracy": 1.0,
+        "complete_with_status_issues": 0,
+        "evaluated": 1,
+        "event_found_fields_incomplete": 0,
+        "event_missing": 0,
+        "metric_version": "required-completeness-v1",
+        "passed": 1,
+        "value_and_status_passed": 1
+      },
+      "derived_field_count": 0,
+      "direct_evidence_events": 1,
+      "event_found": 1,
+      "event_recall": 1.0,
+      "events": 1,
+      "fabricated_fields": 0,
+      "status_accuracy": 1.0,
+      "status_hits": 4,
+      "status_total": 4,
+      "strict_explicit_value_accuracy": 1.0,
+      "strict_explicit_value_hits": 4,
+      "value_accuracy": 1.0,
+      "value_hits": 4,
+      "value_total": 4
+    }
+  },
+  "dual_metrics": {
+    "contract": {
+      "description": "Allows US T+1 ex_date derivation and amount-adjacent symbol currency derivation",
+      "value_accuracy": 1.0,
+      "value_hits": 4,
+      "value_total": 4
+    },
+    "strict_explicit": {
+      "derived_field_count": 0,
+      "description": "Counts only explicit/direct evidence (excludes symbol_derived, context_derived, t_plus_1_derived)",
+      "direct_evidence_events": 1,
+      "value_accuracy": 1.0,
+      "value_hits": 4,
+      "value_total": 4
+    }
+  },
+  "model_config": {
+    "configuration": "ready",
+    "endpoint_host": "dashscope.aliyuncs.com",
+    "model_id": "deepseek-v4.1-flash",
+    "network_requests": 0,
+    "request_profile": "chat",
+    "tls_ca_count": 37,
+    "tls_trust_store": "python_default",
+    "transport": "python"
+  },
+  "overall": {
+    "completeness": {
+      "A": 1,
+      "B": 0,
+      "C": 0,
+      "D": 0,
+      "accuracy": 1.0,
+      "complete_with_status_issues": 0,
+      "evaluated": 1,
+      "event_found_fields_incomplete": 0,
+      "event_missing": 0,
+      "metric_version": "required-completeness-v1",
+      "passed": 1,
+      "value_and_status_passed": 1
+    },
+    "derived_field_count": 0,
+    "direct_evidence_events": 1,
+    "event_found": 1,
+    "event_recall": 1.0,
+    "events": 1,
+    "fabricated_fields": 0,
+    "status_accuracy": 1.0,
+    "status_hits": 4,
+    "status_total": 4,
+    "strict_explicit_value_accuracy": 1.0,
+    "strict_explicit_value_hits": 4,
+    "value_accuracy": 1.0,
+    "value_hits": 4,
+    "value_total": 4
+  },
+  "rows": [
+    {
+      "action_type": "STOCK_SPLIT_REVERSE",
+      "completeness_group": "A",
+      "derived_field_count": 0,
+      "direct_evidence": true,
+      "engine_action_type": "STOCK_SPLIT_STOCK_BONUS",
+      "engine_scorable": true,
+      "event_found": true,
+      "fabricated_fields": 0,
+      "fields": {
+        "ex_date": {
+          "gt_status": "PRESENT",
+          "gt_value": "2025-07-28",
+          "predicted_basis": "explicit",
+          "predicted_status": "PRESENT",
+          "predicted_value": "2025-07-28",
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        },
+        "issuer_identity": {
+          "gt_status": "PRESENT",
+          "gt_value": {
+            "cik": "0001898604",
+            "name": "Yoshiharu Global Co.  (YOSH)  (CIK 0001898604)",
+            "ticker": "YOSH"
+          },
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": {
+            "cik": "0001898604",
+            "name": "Vestand Inc.",
+            "ticker": "YOSH"
+          },
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        },
+        "split_direction": {
+          "gt_status": "PRESENT",
+          "gt_value": "forward",
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": "forward",
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        },
+        "split_ratio": {
+          "gt_status": "PRESENT",
+          "gt_value": {
+            "new": 4,
+            "old": 1
+          },
+          "predicted_basis": null,
+          "predicted_status": "PRESENT",
+          "predicted_value": "4-for-1",
+          "status_ok": true,
+          "strict_explicit_ok": true,
+          "value_ok": true
+        }
+      },
+      "prediction_count": 1,
+      "reference_id": "CA-stock_split_reverse-02",
+      "same_day_subset": false,
+      "schema_issues": [],
+      "status_accuracy": 1.0,
+      "status_hits": 4,
+      "status_total": 4,
+      "strict_explicit_value_accuracy": 1.0,
+      "strict_explicit_value_hits": 4,
+      "value_accuracy": 1.0,
+      "value_hits": 4,
+      "value_total": 4
+    }
+  ],
+  "schema_validation": {
+    "issue_rows": 0,
+    "issues": [],
+    "same_day_subset_rows": 0,
+    "valid": true
+  },
+  "usage": {
+    "by_operation": {
+      "inspect_split_context": {
+        "cached": 0,
+        "calls": 1,
+        "input_tokens": 660,
+        "output_tokens": 170,
+        "skipped": 0
+      },
+      "route_ca_families": {
+        "cached": 0,
+        "calls": 1,
+        "input_tokens": 821,
+        "output_tokens": 41,
+        "skipped": 0
+      }
+    },
+    "cached_calls": 0,
+    "calls": 2,
+    "input_tokens": 1481,
+    "output_tokens": 211
+  }
+}

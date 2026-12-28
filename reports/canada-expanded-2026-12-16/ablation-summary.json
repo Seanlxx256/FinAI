@@ -1,0 +1,79 @@
+{
+ "generated_at": "2026-12-16T11:15:00+08:00",
+ "runner_mode": "rules-only (LLM provider 429)",
+ "task_anchor_default": "GT announcement date; blind anchor mode uses TMX pay date -35d window (back 60/fwd 21)",
+ "sets": {
+  "existing19": {
+   "rows": 19,
+   "gt": "data/canada-gt-draft.json"
+  },
+  "expanded18": {
+   "rows": 18,
+   "gt": "data/canada-expanded-gt.json"
+  }
+ },
+ "ablations": {
+  "existing19_rules_only": {
+   "n": 19,
+   "core_pass": 19,
+   "all_pass": 19,
+   "ann_match": 19,
+   "avg_duration_s": 4.0,
+   "fail_tickers": []
+  },
+  "existing19_no_tmx_hint": {
+   "n": 19,
+   "core_pass": 12,
+   "all_pass": 12,
+   "ann_match": 19,
+   "avg_duration_s": 4.8,
+   "fail_tickers": [
+    "BCE",
+    "BMO",
+    "BNS",
+    "CVE",
+    "ENB",
+    "FTS",
+    "TRP"
+   ]
+  },
+  "existing19_blind_anchor_tmx_pay": {
+   "n": 19,
+   "core_pass": 19,
+   "all_pass": 19,
+   "ann_match": 19,
+   "avg_duration_s": 3.8,
+   "fail_tickers": []
+  },
+  "expanded18_rules_only": {
+   "n": 18,
+   "core_pass": 18,
+   "all_pass": 18,
+   "ann_match": 18,
+   "avg_duration_s": 3.1,
+   "fail_tickers": []
+  },
+  "expanded18_no_tmx_hint": {
+   "n": 18,
+   "core_pass": 13,
+   "all_pass": 13,
+   "ann_match": 18,
+   "avg_duration_s": 3.4,
+   "fail_tickers": [
+    "ABX",
+    "AEM",
+    "BAM",
+    "GIB.A",
+    "TRI"
+   ]
+  },
+  "expanded18_blind_anchor_tmx_pay": {
+   "n": 18,
+   "core_pass": 18,
+   "all_pass": 18,
+   "ann_match": 18,
+   "avg_duration_s": 3.1,
+   "fail_tickers": []
+  }
+ }
+}

@@ -1,10 +1,12 @@
 """Mine repeated, source-grounded work from calibration traces for rule engineering."""
 from collections import defaultdict
+from hashlib import sha256
 import json
 from pathlib import Path
 import re
 
 from .batch_audit import digest
+from .snapshots import atomic_write
 from .textutil import date_window
 from .us_review import _read_snapshot
 
@@ -124,36 +126,70 @@ def compile_pattern(field, text_pattern):
     return re.compile(body, re.I)
 
 
-def activate(path, proposals):
-    """Persist mined patterns as active extractor rules, returning the count written.
+_RELEASE_POLICY = "us-dividend-learned-patterns-2"
 
-    The activation is reversible: rules live in a plain JSON file next to the
-    mined trace, so an operator can inspect or clear them. ``minimum`` has
-    already enforced that a pattern repeats across distinct sources.
-    """
-    from pathlib import Path
-    path = Path(path)
+
+def _reviewed_ids(approval):
+    """Read the reviewer decision without executing anything from the artifact."""
+    ids = approval.get("proposal_ids")
+    if (not isinstance(ids, list) or not ids
+            or not all(isinstance(x, str) and re.fullmatch(r"[0-9a-f]{64}", x) for x in ids)
+            or len(set(ids)) != len(ids)
+            or approval.get("decision") != "approved"
+            or not isinstance(approval.get("reviewer"), str) or not approval["reviewer"].strip()
+            or not isinstance(approval.get("reason"), str) or not approval["reason"].strip()
+            or not isinstance(approval.get("holdout_sha256"), str)
+            or not re.fullmatch(r"[0-9a-f]{64}", approval["holdout_sha256"])):
+        raise ValueError("requires a reviewed proposal list and a pinned holdout report")
+    return set(ids)
+
+
+def activate(path, proposals, *, approval, holdout):
+    """Publish only explicitly approved proposals bound to a frozen holdout report."""
+    ids = _reviewed_ids(approval)
+    if sha256(Path(holdout).read_bytes()).hexdigest() != approval["holdout_sha256"]:
+        raise ValueError("holdout report digest mismatch")
     active = []
     for proposal in proposals:
-        rx = compile_pattern(proposal["field"], proposal["text_pattern"])
-        if rx is None:
+        if proposal.get("id") not in ids:
             continue
-        active.append({"field": proposal["field"], "text_pattern": proposal["text_pattern"],
-                       "pattern": rx.pattern, "source_versions": proposal["source_versions"],
-                       "issuers": proposal["issuers"], "id": proposal["id"]})
-    path.write_text(json.dumps({"policy": "us-dividend-learned-patterns-1", "patterns": active},
-                               ensure_ascii=False, indent=2))
+        field, template = proposal["field"], proposal["text_pattern"]
+        if (proposal["id"] != digest([field, template]) or proposal.get("state") != "proposed"
+                or proposal.get("source_versions", 0) < 2 or compile_pattern(field, template) is None):
+            raise ValueError("approved item is not a valid mined proposal")
+        active.append({key: proposal[key] for key in
+                       ("id", "field", "text_pattern", "source_versions", "issuers")})
+    if len(active) != len(ids) or {r["id"] for r in active} != ids:
+        raise ValueError("approval references missing or duplicate proposals")
+    payload = {"policy": _RELEASE_POLICY, "approval": approval, "patterns": active}
+    atomic_write(Path(path), (json.dumps(payload, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
     return len(active)
 
 
+def release_command(args):
+    proposals = json.loads(args.proposals.read_bytes())["proposals"]
+    approval = json.loads(args.approval.read_bytes())
+    count = activate(args.out, proposals, approval=approval, holdout=args.holdout)
+    print(json.dumps({"activated_rules": count, "out": str(args.out)}))
+
+
 def load_activated(path):
-    """Return compiled regexes for every active learned pattern, grouped by field."""
-    from pathlib import Path
+    """Load a reviewed release and compile literal templates at runtime."""
     path = Path(path)
     if not path.is_file():
         return {}
-    data = json.loads(path.read_text())
-    out = {}
-    for item in data.get("patterns", []):
-        out.setdefault(item["field"], []).append(re.compile(item["pattern"], re.I))
-    return out
+    data = json.loads(path.read_bytes())
+    if data.get("policy") != _RELEASE_POLICY:
+        return {}
+    ids = _reviewed_ids(data["approval"])
+    patterns = data["patterns"]
+    if len(patterns) != len(ids) or {r["id"] for r in patterns} != ids:
+        raise ValueError("learned rule release does not match approved IDs")
+    out = defaultdict(list)
+    for item in patterns:
+        field, template = item["field"], item["text_pattern"]
+        regex = compile_pattern(field, template)
+        if item["id"] != digest([field, template]) or regex is None:
+            raise ValueError("learned rule does not match its approved template")
+        out[field].append(regex)
+    return dict(out)

@@ -1,0 +1,525 @@
+{
+  "schema_version": "ca-daily-gt-initial-review-evidence-v1",
+  "review_id": "ca-daily-gt-support-20261223-01",
+  "created_at": "2026-12-23T10:54:45+08:00",
+  "base_freeze_id": "ca-gt-freeze-20261221-v3.3",
+  "base_announcement": "data/ca-gt-freezes/ca-gt-freeze-20261221-v3.3/announcement.json",
+  "base_lifecycle": "data/ca-gt-freezes/ca-gt-freeze-20261221-v3.3/lifecycle.json",
+  "scope": "Initial announcement chain review for six gap_fields_reviewed lifecycle events whose reviewed follow-up already closes the missing ex_date gap. No runtime/discovery changes.",
+  "source_documents": [
+    {
+      "ticker": "SIGA",
+      "role": "initial_announcement",
+      "url": "https://www.sec.gov/Archives/edgar/data/1010086/000114036124012801/ef20023953_ex99-1.htm",
+      "file": "outputs/daily-gt-review-20261223/sources/SIGA.htm",
+      "sha256": "402c94b9c049e3477762d8a1fdc2e8c858d85d5b141c9abc7153d6693090f368"
+    },
+    {
+      "ticker": "SIGA",
+      "role": "business_key_official_source",
+      "url": "https://www.sec.gov/Archives/edgar/data/1010086/000143774924015124/siga20240331_10q.htm",
+      "file": "outputs/daily-gt-review-20261223/sources/SIGA_10Q_20240331.htm",
+      "sha256": "f4f9d7513157e01c55dd93ce0042ceae9696f2c92b38925238e7dac8f4bb2b9f",
+      "source_date": "2024-05-07"
+    },
+    {
+      "ticker": "ORI",
+      "role": "initial_announcement",
+      "url": "https://www.sec.gov/Archives/edgar/data/74260/000007426025000166/pressrelease-specialdivi.htm",
+      "file": "outputs/daily-gt-review-20261223/sources/ORI.htm",
+      "sha256": "3cb288ffac6bf61f0f59b6ba2352ad66462b76d953168aa960a2d61d9c72bb67"
+    },
+    {
+      "ticker": "GNTY",
+      "role": "initial_announcement",
+      "url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+      "file": "outputs/daily-gt-review-20261223/sources/GNTY.htm",
+      "sha256": "9564287e9de4040be3ba3a74fd385b2af8d3cc27f6d0624aa5b3288cb578da46"
+    },
+    {
+      "ticker": "COST",
+      "role": "initial_announcement",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/costex9918-k111026.htm",
+      "file": "outputs/daily-gt-review-20261223/sources/COST.htm",
+      "sha256": "c22241a73b2e97fc4d6c174a7b325a9aec745b7bd705d857d5239bfacf42c252"
+    },
+    {
+      "ticker": "ETD",
+      "role": "initial_announcement",
+      "url": "https://www.sec.gov/Archives/edgar/data/896156/000143774924024107/ex_705863.htm",
+      "file": "outputs/daily-gt-review-20261223/sources/ETD.htm",
+      "sha256": "3ffe4aaa9eb7725a0ca98a38cf46f4dea64aba8f2d4c5ea40d175ec797b6234b"
+    },
+    {
+      "ticker": "LQR",
+      "role": "initial_announcement",
+      "url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685ex99-1_lqrhouse.htm",
+      "file": "outputs/daily-gt-review-20261223/sources/LQR.htm",
+      "sha256": "ffa3652455ea31a3690474bc40bb3f91ecb6c403a2701d26faf61913efabe684"
+    }
+  ],
+  "events": [
+    {
+      "event_key": "CA-special-cash-18",
+      "ticker": "SIGA",
+      "action_type": "SPECIAL_CASH_DIVIDEND",
+      "initial_reference_id": "CA-special-cash-18",
+      "followup_reference_id": "CA-special-cash-18-review02-20240313",
+      "initial_source_url": "https://www.sec.gov/Archives/edgar/data/1010086/000114036124012801/ef20023953_ex99-1.htm",
+      "initial_source_date": "2024-03-12",
+      "initial_required_fields": {
+        "amount_per_share": {
+          "value": "0.60",
+          "status": "PRESENT",
+          "quote": "Declared Today a Special Cash Dividend of $0.60 per Share"
+        },
+        "currency": {
+          "value": "USD",
+          "status": "DERIVED",
+          "derivation_basis": "us_symbol_currency_v1"
+        },
+        "ex_date": {
+          "value": null,
+          "status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "absence_basis": "The 2024-03-12 earnings release contains no ex-dividend/ex-date statement; the later 2024-03-13 OCC notice supplies the ex-date."
+        },
+        "issuer_identity": {
+          "value": {
+            "ticker": "SIGA",
+            "cik": "0001010086",
+            "name": "SIGA Technologies, Inc."
+          },
+          "status": "PRESENT",
+          "quote": "SIGA Technologies, Inc. (SIGA)"
+        }
+      },
+      "business_key": {
+        "record_date": "2024-03-26",
+        "payment_date": "2024-04-11"
+      },
+      "business_key_evidence": [
+        {
+          "field": "record_date",
+          "value": "2024-03-26",
+          "quote": "The special dividend was paid on April 11, 2024 to shareholders of record at the close of business on March 26, 2024.",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1010086/000143774924015124/siga20240331_10q.htm",
+          "source_date": "2024-05-07",
+          "source_kind": "later_official_filing",
+          "note": "Later 10-Q used only to establish event identity/business key; not an announcement-day required field."
+        },
+        {
+          "field": "payment_date",
+          "value": "2024-04-11",
+          "quote": "The special dividend was paid on April 11, 2024 to shareholders of record at the close of business on March 26, 2024.",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1010086/000143774924015124/siga20240331_10q.htm",
+          "source_date": "2024-05-07",
+          "source_kind": "later_official_filing",
+          "note": "Later 10-Q used only to establish event identity/business key; not an announcement-day required field."
+        }
+      ],
+      "followup": {
+        "published_date": "2024-03-13",
+        "source_url": "https://infomemo.theocc.com/infomemos?number=54300",
+        "fields": {
+          "ex_date": "2024-03-25"
+        },
+        "field_roles": {
+          "ex_date": "newly_disclosed"
+        },
+        "existing_review_status": "source_reviewed"
+      },
+      "final_required_fields": {
+        "amount_per_share": "0.60",
+        "currency": "USD",
+        "ex_date": "2024-03-25",
+        "issuer_identity": {
+          "ticker": "SIGA",
+          "cik": "0001010086",
+          "name": "SIGA Technologies, Inc."
+        }
+      }
+    },
+    {
+      "event_key": "CA-special-cash-20",
+      "ticker": "ORI",
+      "action_type": "SPECIAL_CASH_DIVIDEND",
+      "initial_reference_id": "CA-special-cash-20",
+      "followup_reference_id": "CA-special-cash-20-review02-20251217",
+      "initial_source_url": "https://www.sec.gov/Archives/edgar/data/74260/000007426025000166/pressrelease-specialdivi.htm",
+      "initial_source_date": "2025-12-12",
+      "initial_required_fields": {
+        "amount_per_share": {
+          "value": "2.50",
+          "status": "PRESENT",
+          "quote": "declared a special cash dividend of $2.50 per share"
+        },
+        "currency": {
+          "value": "USD",
+          "status": "DERIVED",
+          "derivation_basis": "us_symbol_currency_v1"
+        },
+        "ex_date": {
+          "value": null,
+          "status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "absence_basis": "The 2025-12-12 release states the payable and record dates but contains no ex-dividend/ex-date statement; the later OCC notice supplies the ex-date."
+        },
+        "issuer_identity": {
+          "value": {
+            "ticker": "ORI",
+            "cik": "0000074260",
+            "name": "Old Republic International Corporation"
+          },
+          "status": "PRESENT",
+          "quote": "Old Republic International Corporation (NYSE: ORI)"
+        }
+      },
+      "business_key": {
+        "record_date": "2026-01-02",
+        "payment_date": "2026-01-14"
+      },
+      "business_key_evidence": [
+        {
+          "field": "record_date",
+          "value": "2026-01-02",
+          "quote": "This special dividend is payable on January 14, 2026 to shareholders of record on January 2, 2026",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/74260/000007426025000166/pressrelease-specialdivi.htm",
+          "source_date": "2025-12-12",
+          "source_kind": "initial_announcement"
+        },
+        {
+          "field": "payment_date",
+          "value": "2026-01-14",
+          "quote": "This special dividend is payable on January 14, 2026 to shareholders of record on January 2, 2026",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/74260/000007426025000166/pressrelease-specialdivi.htm",
+          "source_date": "2025-12-12",
+          "source_kind": "initial_announcement"
+        }
+      ],
+      "followup": {
+        "published_date": "2025-12-17",
+        "source_url": "https://infomemo.theocc.com/infomemos?number=57941",
+        "fields": {
+          "ex_date": "2026-01-02"
+        },
+        "field_roles": {
+          "ex_date": "newly_disclosed"
+        },
+        "existing_review_status": "source_reviewed"
+      },
+      "final_required_fields": {
+        "amount_per_share": "2.50",
+        "currency": "USD",
+        "ex_date": "2026-01-02",
+        "issuer_identity": {
+          "ticker": "ORI",
+          "cik": "0000074260",
+          "name": "Old Republic International Corporation"
+        }
+      }
+    },
+    {
+      "event_key": "CA-special-cash-06",
+      "ticker": "GNTY",
+      "action_type": "SPECIAL_CASH_DIVIDEND",
+      "initial_reference_id": "CA-special-cash-06",
+      "followup_reference_id": "CA-special-cash-06-review02-20250918",
+      "initial_source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+      "initial_source_date": "2025-09-17",
+      "initial_required_fields": {
+        "amount_per_share": {
+          "value": "2.30",
+          "status": "PRESENT",
+          "quote": "the declaration of the Special Dividend in the amount of $2.30 per share of Common Stock"
+        },
+        "currency": {
+          "value": "USD",
+          "status": "DERIVED",
+          "derivation_basis": "us_symbol_currency_v1"
+        },
+        "ex_date": {
+          "value": null,
+          "status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "absence_basis": "The 2025-09-17 8-K states the record date and payment date but contains no ex-dividend/ex-date statement; the later OCC notice supplies the ex-date."
+        },
+        "issuer_identity": {
+          "value": {
+            "ticker": "GNTY",
+            "cik": "0001058867",
+            "name": "Guaranty Bancshares, Inc."
+          },
+          "status": "PRESENT",
+          "quote": "GUARANTY BANCSHARES, INC."
+        }
+      },
+      "business_key": {
+        "record_date": "2025-09-19",
+        "payment_date": "2025-09-23"
+      },
+      "business_key_evidence": [
+        {
+          "field": "record_date",
+          "value": "2025-09-19",
+          "quote": "fixed September 19, 2025 (the “Record Date”)",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+          "source_date": "2025-09-17",
+          "source_kind": "initial_announcement"
+        },
+        {
+          "field": "payment_date",
+          "value": "2025-09-23",
+          "quote": "The Special Dividend will be paid on September 23, 2025, to shareholders of record as of the close of business on the Record Date.",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1058867/000119312525206250/gnty-20250917.htm",
+          "source_date": "2025-09-17",
+          "source_kind": "initial_announcement"
+        }
+      ],
+      "followup": {
+        "published_date": "2025-09-18",
+        "source_url": "https://infomemo.theocc.com/infomemos?number=57278",
+        "fields": {
+          "ex_date": "2025-09-19"
+        },
+        "field_roles": {
+          "ex_date": "newly_disclosed"
+        },
+        "existing_review_status": "source_reviewed"
+      },
+      "final_required_fields": {
+        "amount_per_share": "2.30",
+        "currency": "USD",
+        "ex_date": "2025-09-19",
+        "issuer_identity": {
+          "ticker": "GNTY",
+          "cik": "0001058867",
+          "name": "Guaranty Bancshares, Inc."
+        }
+      }
+    },
+    {
+      "event_key": "CA-special-cash-13",
+      "ticker": "COST",
+      "action_type": "SPECIAL_CASH_DIVIDEND",
+      "initial_reference_id": "CA-special-cash-13",
+      "followup_reference_id": "CA-special-cash-13-review02-20261111",
+      "initial_source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/costex9918-k111026.htm",
+      "initial_source_date": "2026-11-10",
+      "initial_required_fields": {
+        "amount_per_share": {
+          "value": "30",
+          "status": "PRESENT",
+          "quote": "declared a special cash dividend of $30 per share on Costco common stock"
+        },
+        "currency": {
+          "value": "USD",
+          "status": "DERIVED",
+          "derivation_basis": "us_symbol_currency_v1"
+        },
+        "ex_date": {
+          "value": null,
+          "status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "absence_basis": "The 2026-11-10 release states the record date and payment date but contains no ex-dividend/ex-date statement; the later OCC notice supplies the ex-date."
+        },
+        "issuer_identity": {
+          "value": {
+            "ticker": "COST",
+            "cik": "0000909832",
+            "name": "Costco Wholesale Corporation"
+          },
+          "status": "PRESENT",
+          "quote": "Costco Wholesale Corporation"
+        }
+      },
+      "business_key": {
+        "record_date": "2026-11-24",
+        "payment_date": "2026-12-04"
+      },
+      "business_key_evidence": [
+        {
+          "field": "record_date",
+          "value": "2026-11-24",
+          "quote": "It is payable December 4, 2026, to shareholders of record as of the close of business on November 24, 2026.",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/costex9918-k111026.htm",
+          "source_date": "2026-11-10",
+          "source_kind": "initial_announcement"
+        },
+        {
+          "field": "payment_date",
+          "value": "2026-12-04",
+          "quote": "It is payable December 4, 2026, to shareholders of record as of the close of business on November 24, 2026.",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000134/costex9918-k111026.htm",
+          "source_date": "2026-11-10",
+          "source_kind": "initial_announcement"
+        }
+      ],
+      "followup": {
+        "published_date": "2026-11-11",
+        "source_url": "https://infomemo.theocc.com/infomemos?number=60200",
+        "fields": {
+          "ex_date": "2026-11-24"
+        },
+        "field_roles": {
+          "ex_date": "newly_disclosed"
+        },
+        "existing_review_status": "source_reviewed"
+      },
+      "final_required_fields": {
+        "amount_per_share": "30.00",
+        "currency": "USD",
+        "ex_date": "2026-11-24",
+        "issuer_identity": {
+          "ticker": "COST",
+          "cik": "0000909832",
+          "name": "Costco Wholesale Corporation"
+        }
+      }
+    },
+    {
+      "event_key": "CA-special-cash-19",
+      "ticker": "ETD",
+      "action_type": "SPECIAL_CASH_DIVIDEND",
+      "initial_reference_id": "CA-special-cash-19",
+      "followup_reference_id": "CA-special-cash-19-review02-20240802",
+      "initial_source_url": "https://www.sec.gov/Archives/edgar/data/896156/000143774924024107/ex_705863.htm",
+      "initial_source_date": "2024-07-31",
+      "initial_required_fields": {
+        "amount_per_share": {
+          "value": "0.40",
+          "status": "PRESENT",
+          "quote": "declared a $0.40 per share special cash dividend to shareholders of record on August 13, 2024, payable on August 29, 2024."
+        },
+        "currency": {
+          "value": "USD",
+          "status": "DERIVED",
+          "derivation_basis": "us_symbol_currency_v1"
+        },
+        "ex_date": {
+          "value": null,
+          "status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "absence_basis": "The 2024-07-31 release states the record date and payment date but contains no ex-dividend/ex-date statement; the later MIAX notice supplies the ex-date."
+        },
+        "issuer_identity": {
+          "value": {
+            "ticker": "ETD",
+            "cik": "0000896156",
+            "name": "Ethan Allen Interiors Inc."
+          },
+          "status": "PRESENT",
+          "quote": "Ethan Allen Interiors Inc."
+        }
+      },
+      "business_key": {
+        "record_date": "2024-08-13",
+        "payment_date": "2024-08-29"
+      },
+      "business_key_evidence": [
+        {
+          "field": "record_date",
+          "value": "2024-08-13",
+          "quote": "declared a $0.40 per share special cash dividend to shareholders of record on August 13, 2024, payable on August 29, 2024.",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/896156/000143774924024107/ex_705863.htm",
+          "source_date": "2024-07-31",
+          "source_kind": "initial_announcement"
+        },
+        {
+          "field": "payment_date",
+          "value": "2024-08-29",
+          "quote": "declared a $0.40 per share special cash dividend to shareholders of record on August 13, 2024, payable on August 29, 2024.",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/896156/000143774924024107/ex_705863.htm",
+          "source_date": "2024-07-31",
+          "source_kind": "initial_announcement"
+        }
+      ],
+      "followup": {
+        "published_date": "2024-08-02",
+        "source_url": "https://www.miaxglobal.com/sites/default/files/alert-files/ETD_Distribution__54980.pdf",
+        "fields": {
+          "ex_date": "2024-08-13"
+        },
+        "field_roles": {
+          "ex_date": "newly_disclosed"
+        },
+        "existing_review_status": "source_reviewed"
+      },
+      "final_required_fields": {
+        "amount_per_share": "0.40",
+        "currency": "USD",
+        "ex_date": "2024-08-13",
+        "issuer_identity": {
+          "ticker": "ETD",
+          "cik": "0000896156",
+          "name": "Ethan Allen Interiors Inc."
+        }
+      }
+    },
+    {
+      "event_key": "CA-stock-dividend-18",
+      "ticker": "LQR",
+      "action_type": "STOCK_OR_BONUS_DIVIDEND",
+      "initial_reference_id": "CA-stock-dividend-18",
+      "followup_reference_id": "CA-stock-dividend-18-review02-20240212",
+      "initial_source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685ex99-1_lqrhouse.htm",
+      "initial_source_date": "2024-02-02",
+      "initial_required_fields": {
+        "split_ratio": {
+          "value": "50%",
+          "status": "PRESENT",
+          "quote": "announces the declaration by its Board of Directors of a 50% stock dividend"
+        },
+        "split_direction": {
+          "value": "bonus",
+          "status": "DERIVED",
+          "derivation_basis": "stock_dividend_action_subtype",
+          "quote": "50% stock dividend"
+        },
+        "ex_date": {
+          "value": null,
+          "status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "absence_basis": "The 2024-02-01 press release (filed 2024-02-02) states the record date but contains no ex-dividend/ex-date statement; the later issuer release supplies the ex-date."
+        },
+        "issuer_identity": {
+          "value": {
+            "ticker": "LQR",
+            "cik": "0001843165",
+            "name": "LQR House Inc."
+          },
+          "status": "PRESENT",
+          "quote": "LQR House Inc."
+        }
+      },
+      "business_key": {
+        "record_date": "2024-02-12"
+      },
+      "business_key_evidence": [
+        {
+          "field": "record_date",
+          "value": "2024-02-12",
+          "quote": "for distribution to all of the Company’s shareholders of record at the close of business on February 12, 2024",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685ex99-1_lqrhouse.htm",
+          "source_date": "2024-02-02",
+          "source_kind": "initial_announcement"
+        }
+      ],
+      "followup": {
+        "published_date": "2024-02-12",
+        "source_url": "https://invest.lqrhouse.com/press/lqr-house-announces-50-stock-dividend-distribution-date/",
+        "fields": {
+          "ex_date": "2024-03-04"
+        },
+        "field_roles": {
+          "ex_date": "newly_disclosed"
+        },
+        "existing_review_status": "source_reviewed"
+      },
+      "final_required_fields": {
+        "split_ratio": "50%",
+        "split_direction": "bonus",
+        "ex_date": "2024-03-04",
+        "issuer_identity": {
+          "ticker": "LQR",
+          "cik": "0001843165",
+          "name": "LQR House Inc."
+        }
+      }
+    }
+  ]
+}

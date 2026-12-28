@@ -1,0 +1,358 @@
+{
+  "cases": [
+    {
+      "action_type": "TRADING_SUSPENSION",
+      "case_id": "599464d89dd6cf98de75b24757bf32d1b0a6a945665bfe2dbba3468abfc22786",
+      "documents": [
+        {
+          "action_type": "TRADING_SUSPENSION",
+          "context_assessment": {
+            "action_type": "TRADING_SUSPENSION",
+            "cached": false,
+            "called": true,
+            "document_sha256": "7de638050e1b5c9d71ccd2f0a0aa1d2141b10899f89f196f3aed602b1848b4b8",
+            "field_rejections": {},
+            "input_tokens": 554,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "affected_market",
+              "halt_start_at",
+              "market",
+              "suspension_end",
+              "trading_resumption_at"
+            ],
+            "output_tokens": 126,
+            "prompt_sha256": "c7d6dff42f8f650a4b8fff75a4bb2fab73c0ffa69f6c3b7f25742551617b62fc",
+            "proposed_terms": {
+              "suspension_start": {
+                "alignment": "model_field_quote",
+                "quote": "November 11, 2025",
+                "span": [
+                  128,
+                  145
+                ],
+                "value": "2025-11-11"
+              }
+            },
+            "quote": "SECURITIES EXCHANGE ACT OF 1934 \nRelease No. 104176 / November 11, 2025 \n____________________________________ \nIN THE MATTER OF : \n CHARMING MEDICAL : ORDER OF SUSPENSION \n LIMITED : OF TRADING",
+            "rejected_terms": [],
+            "span": [
+              74,
+              267
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "2fe40d6ac9e04a079855826b7d6113c7"
+          },
+          "document_review": {
+            "receipt_id": "2fe40d6ac9e04a079855826b7d6113c7",
+            "route": "TRADING_SUSPENSION",
+            "status": "completed"
+          },
+          "issues": [
+            "rule_model_conflict"
+          ],
+          "missing_terms": [],
+          "model_events": [
+            {
+              "component": "trading_suspension",
+              "fields": {
+                "suspension_start": {
+                  "value": "2025-11-11"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "publication_date": "2025-11-11",
+          "rule_events": [
+            {
+              "component": "trading_suspension",
+              "fields": {
+                "affected_market": {
+                  "value": "US securities markets"
+                },
+                "halt_start_at": {
+                  "value": "2025-11-12"
+                },
+                "market": {
+                  "value": "US securities markets"
+                },
+                "reason": {
+                  "value": "potential manipulation in the \nsecurities of MCTA effectuated through recommendations made to investors by unknown \npersons via social media to purchase, hold, and/or sell the securities of MCTA and to send \nscreenshots documenting their transaction, which appear to be designed to artificially infla"
+                },
+                "regulatory_suspension_end_at": {
+                  "value": "2025-11-25"
+                },
+                "security": {
+                  "value": "the issuer's securities"
+                },
+                "status": {
+                  "value": "suspended"
+                },
+                "suspension_end": {
+                  "value": "2025-11-25"
+                },
+                "suspension_start": {
+                  "value": "2025-11-12"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "7de638050e1b5c9d71ccd2f0a0aa1d2141b10899f89f196f3aed602b1848b4b8",
+          "url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104176.pdf"
+        }
+      ],
+      "issues": [
+        {
+          "reason": "rule_model_conflict",
+          "sha256": "7de638050e1b5c9d71ccd2f0a0aa1d2141b10899f89f196f3aed602b1848b4b8",
+          "url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104176.pdf"
+        }
+      ],
+      "latest_known_candidate_publication": "2025-11-11",
+      "official_verdict": null,
+      "research_audit_head": "9e8f33d76944b449c850b28938ec692a7ea5bedccd217d06cb981b3ef0dfed44",
+      "research_followup": {
+        "action": "find_corroborating_official_terms",
+        "document": "7de638050e1b5c9d71ccd2f0a0aa1d2141b10899f89f196f3aed602b1848b4b8",
+        "event_key": "9a6ecc8d698b42f389e0f62a8cd32a85bce17fb28605e3bb2e9a072328413a50",
+        "fields": {
+          "affected_market": "US securities markets",
+          "halt_start_at": "2025-11-12",
+          "market": "US securities markets",
+          "reason": "potential manipulation in the \nsecurities of MCTA effectuated through recommendations made to investors by unknown \npersons via social media to purchase, hold, and/or sell the securities of MCTA and to send \nscreenshots documenting their transaction, which appear to be designed to artificially infla",
+          "regulatory_suspension_end_at": "2025-11-25",
+          "security": "the issuer's securities",
+          "status": "suspended",
+          "suspension_end": "2025-11-25",
+          "suspension_start": "2025-11-12"
+        },
+        "missing": [
+          "trading_resumption_at"
+        ],
+        "published": "2025-11-11"
+      },
+      "scope_complete": false,
+      "search_continuation": {
+        "blocked_hosts": [],
+        "frontier": [],
+        "state": "waiting_sources"
+      },
+      "search_stop": "no_new_permitted_leads",
+      "state": "human_review_required",
+      "ticker": "MCTA",
+      "window": [
+        "2025-11-11",
+        "2025-11-11"
+      ]
+    }
+  ],
+  "cohort": "source_backed",
+  "company_name": "Charming Medical Ltd",
+  "completed_at": "2026-12-22T17:00:00Z",
+  "discovery": "SEC_12K_ORDER",
+  "documents": [
+    {
+      "filed": "2025-11-11",
+      "form": "SEC 12(k) order",
+      "sha256": "7de638050e1b5c9d71ccd2f0a0aa1d2141b10899f89f196f3aed602b1848b4b8",
+      "url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104176.pdf"
+    }
+  ],
+  "duration_s": 3.56,
+  "family_runs": [
+    {
+      "action_type": "TRADING_SUSPENSION",
+      "case_state": "human_review_required",
+      "fields_found": [
+        "affected_market",
+        "halt_start_at",
+        "issuer_identity",
+        "market",
+        "reason",
+        "regulatory_suspension_end_at",
+        "security",
+        "status",
+        "suspension_end",
+        "suspension_start"
+      ],
+      "final_candidates": 1,
+      "issues": [
+        "rule_model_conflict"
+      ],
+      "research_actions": 0,
+      "research_error": "",
+      "research_status": "ran",
+      "research_stop": "no_new_permitted_leads",
+      "seeded_candidates": 1
+    }
+  ],
+  "input": {
+    "announcement_date": "2025-11-11",
+    "task_id": "ca-0000",
+    "ticker": "MCTA"
+  },
+  "predictions": [
+    {
+      "action_type": "TRADING_SUSPENSION",
+      "case_state": "human_review_required",
+      "confidence": {
+        "derived_fields": [],
+        "direct_evidence": true,
+        "evidence_authority": "direct_only",
+        "level": "MEDIUM"
+      },
+      "currency_basis": null,
+      "date_precision": {
+        "halt_start_at": "day",
+        "regulatory_suspension_end_at": "day"
+      },
+      "direct_evidence": true,
+      "evidence_authority": "direct_only",
+      "ex_date_basis": null,
+      "field_basis": {
+        "affected_market": "regulatory_scope_normalized",
+        "market": "regulatory_scope_normalized"
+      },
+      "field_evidence": {
+        "affected_market": {
+          "document_id": "7de638050e1b5c9d71ccd2f0a0aa1d2141b10899f89f196f3aed602b1848b4b8",
+          "quote": "trading in the securities of the above-listed company is suspended for the period from 4:00 AM \nET on November 12, 2025, through 11:59 PM ET on November 25, 2025. \nBy the Commission. \n \nVanessa A. Countryman \nSecretary",
+          "source_published_at": "2025-11-11",
+          "source_sha256": "7de638050e1b5c9d71ccd2f0a0aa1d2141b10899f89f196f3aed602b1848b4b8",
+          "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104176.pdf",
+          "span": [
+            1372,
+            1590
+          ]
+        },
+        "market": {
+          "document_id": "7de638050e1b5c9d71ccd2f0a0aa1d2141b10899f89f196f3aed602b1848b4b8",
+          "quote": "trading in the securities of the above-listed company is suspended for the period from 4:00 AM \nET on November 12, 2025, through 11:59 PM ET on November 25, 2025. \nBy the Commission. \n \nVanessa A. Countryman \nSecretary",
+          "source_published_at": "2025-11-11",
+          "source_sha256": "7de638050e1b5c9d71ccd2f0a0aa1d2141b10899f89f196f3aed602b1848b4b8",
+          "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104176.pdf",
+          "span": [
+            1372,
+            1590
+          ]
+        }
+      },
+      "field_normalizations": {
+        "affected_market": "sec12k_trading_scope_v1"
+      },
+      "field_status": {
+        "affected_market": "PRESENT",
+        "halt_start_at": "PRESENT",
+        "issuer_identity": "PRESENT",
+        "market": "PRESENT",
+        "reason": "PRESENT",
+        "regulatory_suspension_end_at": "PRESENT",
+        "security": "PRESENT",
+        "status": "PRESENT",
+        "suspension_end": "PRESENT",
+        "suspension_start": "PRESENT",
+        "trading_resumption_at": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+      },
+      "fields": {
+        "affected_market": "US securities markets",
+        "halt_start_at": "2025-11-12",
+        "issuer_identity": {
+          "cik": "0002035992",
+          "name": "Charming Medical Ltd",
+          "ticker": "MCTA"
+        },
+        "market": "US securities markets",
+        "reason": "potential manipulation in the \nsecurities of MCTA effectuated through recommendations made to investors by unknown \npersons via social media to purchase, hold, and/or sell the securities of MCTA and to send \nscreenshots documenting their transaction, which appear to be designed to artificially infla",
+        "regulatory_suspension_end_at": "2025-11-25",
+        "security": "the issuer's securities",
+        "status": "suspended",
+        "suspension_end": "2025-11-25",
+        "suspension_start": "2025-11-11",
+        "trading_resumption_at": null
+      },
+      "issues": [
+        "rule_model_conflict"
+      ],
+      "operational_repair_evidence": [
+        {
+          "basis": "regulatory_scope_normalized",
+          "changes": {
+            "affected_market": {
+              "new": "US securities markets",
+              "old": "US securities markets"
+            }
+          },
+          "derivation": null,
+          "field": "affected_market",
+          "fields": [
+            "affected_market"
+          ],
+          "function": "operational_source_reextract_v5",
+          "new": "US securities markets",
+          "new_status": "PRESENT",
+          "old": "US securities markets",
+          "old_status": "PRESENT",
+          "reason": "SEC 12(k) market scope; issuer security name is not a market",
+          "source": {
+            "document_id": "7de638050e1b5c9d71ccd2f0a0aa1d2141b10899f89f196f3aed602b1848b4b8",
+            "quote": "trading in the securities of the above-listed company is suspended for the period from 4:00 AM \nET on November 12, 2025, through 11:59 PM ET on November 25, 2025. \nBy the Commission. \n \nVanessa A. Countryman \nSecretary",
+            "source_published_at": "2025-11-11",
+            "source_sha256": "7de638050e1b5c9d71ccd2f0a0aa1d2141b10899f89f196f3aed602b1848b4b8",
+            "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104176.pdf",
+            "span": [
+              1372,
+              1590
+            ]
+          },
+          "source_published_at": "2025-11-11",
+          "source_sha256": "7de638050e1b5c9d71ccd2f0a0aa1d2141b10899f89f196f3aed602b1848b4b8",
+          "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104176.pdf"
+        }
+      ],
+      "origin": "llm+rule",
+      "price_adjustment_effect": "TRADING_STATUS_ONLY",
+      "quotes": {
+        "affected_market": "trading in the securities of the above-listed company is suspended for the period from 4:00 AM \nET on November 12, 2025, through 11:59 PM ET on November 25, 2025. \nBy the Commission. \n \nVanessa A. Countryman \nSecretary",
+        "halt_start_at": "ted company is suspended for the period from 4:00 AM \nET on November 12, 2025, through 11:59 PM ET on November 25, 2025. \nBy the Commissi",
+        "market": "trading in the securities of the above-listed company is suspended for the period from 4:00 AM \nET on November 12, 2025, through 11:59 PM ET on November 25, 2025. \nBy the Commission. \n \nVanessa A. Countryman \nSecretary",
+        "reason": " \nVirgin Islands and headquartered in Hong Kong, because of potential manipulation in the \nsecurities of MCTA effectuated through recommendations made to investors by unknown \npersons via social media to purchase, hold, and/or sell the securities of MCTA and to send \nscreenshots documenting their transaction, which appear to be designed to artificially inflate the \nprice and trading volume of the securities of MCTA. ",
+        "regulatory_suspension_end_at": "om 4:00 AM \nET on November 12, 2025, through 11:59 PM ET on November 25, 2025. \nBy the Commission. \n \nVanessa A. Countryman \nSecretary \n ",
+        "status": "t \ntrading in the securities of the above-listed company is suspended for the period from 4:00 AM \nET on November 12, 2025, throu",
+        "suspension_end": "om 4:00 AM \nET on November 12, 2025, through 11:59 PM ET on November 25, 2025. \nBy the Commission. \n \nVanessa A. Countryman \nSecretary \n ",
+        "suspension_start": "November 11, 2025"
+      },
+      "sources": [
+        {
+          "filed": "2025-11-11",
+          "form": "REGULATOR",
+          "sha256": "7de638050e1b5c9d71ccd2f0a0aa1d2141b10899f89f196f3aed602b1848b4b8",
+          "url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104176.pdf"
+        }
+      ],
+      "verdict_log": {
+        "suspension_start": "corrected"
+      }
+    }
+  ],
+  "routing": {
+    "families": [
+      "TRADING_SUSPENSION"
+    ],
+    "reasons": [
+      "routed:TRADING_SUSPENSION"
+    ],
+    "router_mode": "deterministic",
+    "router_receipt": {},
+    "scores": {
+      "TRADING_SUSPENSION": 10.5
+    }
+  },
+  "task_id": "ca-0000",
+  "window": [
+    "2025-11-11",
+    "2025-11-11"
+  ]
+}

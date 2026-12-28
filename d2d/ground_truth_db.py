@@ -268,8 +268,12 @@ def refresh_unsigned_candidates(db, records):
         for record in records:
             event_id = record["event_id"]
             current = db.execute(
-                """SELECT e.*, v.version, v.dates, v.terms, v.status, v.published_at
+                """SELECT e.*, v.version, v.dates, v.terms, v.status, v.published_at,
+                          COALESCE(version_doc.url, initial_doc.url) AS source_url
                    FROM events e JOIN event_versions v ON v.event_id=e.id
+                   LEFT JOIN documents version_doc ON version_doc.id='doc:'||e.id||':v'||v.version
+                   LEFT JOIN documents initial_doc ON initial_doc.id='doc:'||e.id
+                                               AND initial_doc.published_at IS v.published_at
                    WHERE e.id=? AND e.state='candidate'
                      AND NOT EXISTS(SELECT 1 FROM reviews r WHERE r.target_type='event' AND r.target_id=e.id)
                      AND NOT EXISTS(SELECT 1 FROM field_evidence f WHERE f.event_id=e.id)
@@ -283,9 +287,11 @@ def refresh_unsigned_candidates(db, records):
             source = record.get("source") or {}
             published = source.get("public_date")
             declaration, parent = record.get("declaration_id"), record.get("parent_event_id")
-            if (dates, terms, status, component, declaration, parent) == (
+            url = source.get("source_url")
+            if (dates, terms, status, component, declaration, parent, published, url) == (
                     json.loads(current["dates"]), json.loads(current["terms"]), current["status"],
-                    current["component"], current["declaration_id"], current["parent_event_id"]):
+                    current["component"], current["declaration_id"], current["parent_event_id"],
+                    current["published_at"], current["source_url"]):
                 continue
             db.execute(
                 """INSERT INTO event_versions
@@ -295,11 +301,10 @@ def refresh_unsigned_candidates(db, records):
                  _json_object(dates), _json_object(terms)))
             db.execute("UPDATE events SET component=?, declaration_id=?, parent_event_id=? WHERE id=?",
                        (component, declaration, parent, event_id))
-            if url := source.get("source_url"):
+            if url:
                 db.execute("""INSERT INTO documents (id, url, source_type, published_at)
-                              SELECT ?, ?, 'ISSUER', ?
-                              WHERE NOT EXISTS(SELECT 1 FROM documents WHERE url=? AND published_at IS ?)""",
-                           (f"doc:{event_id}:v{current['version'] + 1}", url, published, url, published))
+                              VALUES (?, ?, 'ISSUER', ?)""",
+                           (f"doc:{event_id}:v{current['version'] + 1}", url, published))
             refreshed += 1
     return refreshed
 

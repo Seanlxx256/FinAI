@@ -1,0 +1,608 @@
+{
+  "schema_version": "ca-delisting-groundtruth-v1",
+  "dataset_status": "frozen",
+  "frozen_at": "2026-12-15",
+  "reference_count": 10,
+  "content_sha256": "fcf31fafe2f4e679a41a5951697b2ef5beea19b3bb1c6d7a68c4f999236f266d",
+  "freeze_notes": "10 exchange delisting events; primary listing can remain on another exchange. Exchange, voluntary status, dates and status are recorded; undetermined dates remain null.",
+  "references": [
+    {
+      "reference_id": "CA-delisting-01",
+      "action_type": "DELISTING",
+      "ticker": "SSRM",
+      "company": "SSR Mining Inc.",
+      "cik": "0000921638",
+      "announcement_date": "2025-03-03",
+      "sec_filing_date": "2025-03-03",
+      "issuer_release_date": "2025-03-03",
+      "date_relation": "SAME_DAY",
+      "required_fields": {
+        "exchange": "ASX",
+        "security": "CHESS depositary interests (CDIs)",
+        "reason": "infrequent and low trading volume on ASX",
+        "voluntary": true,
+        "last_trading_date": "2025-04-04",
+        "effective_date": "2025-04-08",
+        "status": "announced"
+      },
+      "missing_required_fields": [],
+      "field_status": {
+        "exchange": "present",
+        "security": "present",
+        "reason": "present",
+        "voluntary": "present",
+        "last_trading_date": "present",
+        "effective_date": "present",
+        "status": "present"
+      },
+      "note": "Common shares remain listed on Nasdaq and TSX",
+      "evidence": [
+        {
+          "field": "exchange",
+          "value": "ASX",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/921638/000092163825000049/ssrminingtovoluntarilydeli.htm"
+        },
+        {
+          "field": "reason",
+          "value": "infrequent and low trading volume on ASX",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/921638/000092163825000049/ssrminingtovoluntarilydeli.htm"
+        },
+        {
+          "field": "effective_date",
+          "value": "2025-04-08",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/921638/000092163825000049/ssrminingtovoluntarilydeli.htm"
+        }
+      ],
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/921638/000092163825000049/ssrminingtovoluntarilydeli.htm",
+        "form": "8-K",
+        "accession": "0000921638-25-000049",
+        "source_type": "SEC",
+        "source_tier": 1
+      },
+      "source_policy": "SEC official filing only; no agent outputs",
+      "groundtruth_status": "frozen",
+      "freeze_version": "ca-delisting-20261215-v1"
+    },
+    {
+      "reference_id": "CA-delisting-02",
+      "action_type": "DELISTING",
+      "ticker": "INDV",
+      "company": "Indivior PLC",
+      "cik": "0001625297",
+      "announcement_date": "2025-06-02",
+      "sec_filing_date": "2025-06-02",
+      "issuer_release_date": "2025-06-02",
+      "date_relation": "SAME_DAY",
+      "required_fields": {
+        "exchange": "London Stock Exchange",
+        "security": "ordinary shares",
+        "reason": "secondary listing cancellation; U.S. focus and cost reduction",
+        "voluntary": true,
+        "last_trading_date": null,
+        "effective_date": null,
+        "status": "intended"
+      },
+      "missing_required_fields": [
+        "last_trading_date",
+        "effective_date"
+      ],
+      "field_status": {
+        "exchange": "present",
+        "security": "present",
+        "reason": "present",
+        "voluntary": "present",
+        "last_trading_date": "not_disclosed_at_announcement",
+        "effective_date": "not_disclosed_at_announcement",
+        "status": "present"
+      },
+      "note": "Primary listing on Nasdaq to be maintained",
+      "evidence": [
+        {
+          "field": "exchange",
+          "value": "London Stock Exchange",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1625297/000162529725000035/ex991pressreleaseintention.htm"
+        },
+        {
+          "field": "reason",
+          "value": "secondary listing cancellation; U.S. focus and cost reduction",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1625297/000162529725000035/ex991pressreleaseintention.htm"
+        },
+        {
+          "field": "effective_date",
+          "value": null,
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1625297/000162529725000035/ex991pressreleaseintention.htm"
+        }
+      ],
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1625297/000162529725000035/ex991pressreleaseintention.htm",
+        "form": "8-K",
+        "accession": "0001625297-25-000035",
+        "source_type": "SEC",
+        "source_tier": 1
+      },
+      "source_policy": "SEC official filing only; no agent outputs",
+      "groundtruth_status": "partial_not_disclosed",
+      "freeze_version": "ca-delisting-20261215-v1"
+    },
+    {
+      "reference_id": "CA-delisting-03",
+      "action_type": "DELISTING",
+      "ticker": "TCON",
+      "company": "Tracon Pharmaceuticals, Inc.",
+      "cik": "0001394319",
+      "announcement_date": "2024-06-12",
+      "sec_filing_date": "2024-06-12",
+      "issuer_release_date": "2024-06-12",
+      "date_relation": "SAME_DAY",
+      "required_fields": {
+        "exchange": "Nasdaq",
+        "security": "common stock",
+        "reason": "failure to demonstrate compliance with continued listing requirements",
+        "voluntary": false,
+        "last_trading_date": "2024-06-12",
+        "effective_date": null,
+        "status": "notified"
+      },
+      "missing_required_fields": [
+        "effective_date"
+      ],
+      "field_status": {
+        "exchange": "present",
+        "security": "present",
+        "reason": "present",
+        "voluntary": "present",
+        "last_trading_date": "present",
+        "effective_date": "not_disclosed_at_announcement",
+        "status": "present"
+      },
+      "note": "Nasdaq determined to delist; appeal/review requested",
+      "evidence": [
+        {
+          "field": "exchange",
+          "value": "Nasdaq",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1394319/000095017024072265/tcon-20240611.htm"
+        },
+        {
+          "field": "reason",
+          "value": "failure to demonstrate compliance with continued listing requirements",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1394319/000095017024072265/tcon-20240611.htm"
+        },
+        {
+          "field": "effective_date",
+          "value": null,
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1394319/000095017024072265/tcon-20240611.htm"
+        }
+      ],
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1394319/000095017024072265/tcon-20240611.htm",
+        "form": "8-K",
+        "accession": "0000950170-24-072265",
+        "source_type": "SEC",
+        "source_tier": 1
+      },
+      "source_policy": "SEC official filing only; no agent outputs",
+      "groundtruth_status": "partial_not_disclosed",
+      "freeze_version": "ca-delisting-20261215-v1"
+    },
+    {
+      "reference_id": "CA-delisting-04",
+      "action_type": "DELISTING",
+      "ticker": "SYRS",
+      "company": "Syros Pharmaceuticals, Inc.",
+      "cik": "0001556263",
+      "announcement_date": "2025-02-28",
+      "sec_filing_date": "2025-02-28",
+      "issuer_release_date": "2025-02-28",
+      "date_relation": "SAME_DAY",
+      "required_fields": {
+        "exchange": "Nasdaq Global Select Market",
+        "security": "common stock",
+        "reason": "costs of Nasdaq reporting and likely future non-compliance",
+        "voluntary": true,
+        "last_trading_date": null,
+        "effective_date": "2025-03-20",
+        "status": "announced"
+      },
+      "missing_required_fields": [
+        "last_trading_date"
+      ],
+      "field_status": {
+        "exchange": "present",
+        "security": "present",
+        "reason": "present",
+        "voluntary": "present",
+        "last_trading_date": "not_disclosed_at_announcement",
+        "effective_date": "present",
+        "status": "present"
+      },
+      "note": "Form 25 expected 2025-03-10; delisting effective on or about 2025-03-20",
+      "evidence": [
+        {
+          "field": "exchange",
+          "value": "Nasdaq Global Select Market",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1556263/000119312525042498/d926755dex991.htm"
+        },
+        {
+          "field": "reason",
+          "value": "costs of Nasdaq reporting and likely future non-compliance",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1556263/000119312525042498/d926755dex991.htm"
+        },
+        {
+          "field": "effective_date",
+          "value": "2025-03-20",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1556263/000119312525042498/d926755dex991.htm"
+        }
+      ],
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1556263/000119312525042498/d926755dex991.htm",
+        "form": "8-K",
+        "accession": "0001193125-25-042498",
+        "source_type": "SEC",
+        "source_tier": 1
+      },
+      "source_policy": "SEC official filing only; no agent outputs",
+      "groundtruth_status": "partial_not_disclosed",
+      "freeze_version": "ca-delisting-20261215-v1"
+    },
+    {
+      "reference_id": "CA-delisting-05",
+      "action_type": "DELISTING",
+      "ticker": "HYZN",
+      "company": "Hyzon Motors Inc.",
+      "cik": "0001716583",
+      "announcement_date": "2025-02-20",
+      "sec_filing_date": "2025-02-20",
+      "issuer_release_date": "2025-02-20",
+      "date_relation": "SAME_DAY",
+      "required_fields": {
+        "exchange": "Nasdaq Capital Market",
+        "security": "Class A common stock and warrants",
+        "reason": "Nasdaq delisting determination; plan of dissolution",
+        "voluntary": false,
+        "last_trading_date": null,
+        "effective_date": "2025-03-14",
+        "status": "announced"
+      },
+      "missing_required_fields": [
+        "last_trading_date"
+      ],
+      "field_status": {
+        "exchange": "present",
+        "security": "present",
+        "reason": "present",
+        "voluntary": "present",
+        "last_trading_date": "not_disclosed_at_announcement",
+        "effective_date": "present",
+        "status": "present"
+      },
+      "note": "Form 25 expected on or about 2025-03-04",
+      "evidence": [
+        {
+          "field": "exchange",
+          "value": "Nasdaq Capital Market",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1716583/000171658325000026/a02_20x2025xexhibit991.htm"
+        },
+        {
+          "field": "reason",
+          "value": "Nasdaq delisting determination; plan of dissolution",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1716583/000171658325000026/a02_20x2025xexhibit991.htm"
+        },
+        {
+          "field": "effective_date",
+          "value": "2025-03-14",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1716583/000171658325000026/a02_20x2025xexhibit991.htm"
+        }
+      ],
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1716583/000171658325000026/a02_20x2025xexhibit991.htm",
+        "form": "8-K",
+        "accession": "0001716583-25-000026",
+        "source_type": "SEC",
+        "source_tier": 1
+      },
+      "source_policy": "SEC official filing only; no agent outputs",
+      "groundtruth_status": "partial_not_disclosed",
+      "freeze_version": "ca-delisting-20261215-v1"
+    },
+    {
+      "reference_id": "CA-delisting-06",
+      "action_type": "DELISTING",
+      "ticker": "LASE",
+      "company": "Laser Photonics Corporation",
+      "cik": "0001807887",
+      "announcement_date": "2024-08-20",
+      "sec_filing_date": "2024-08-20",
+      "issuer_release_date": "2024-08-20",
+      "date_relation": "SAME_DAY",
+      "required_fields": {
+        "exchange": "Nasdaq",
+        "security": "common stock",
+        "reason": null,
+        "voluntary": null,
+        "last_trading_date": null,
+        "effective_date": null,
+        "status": "announced"
+      },
+      "missing_required_fields": [
+        "reason",
+        "voluntary",
+        "last_trading_date",
+        "effective_date"
+      ],
+      "field_status": {
+        "exchange": "present",
+        "security": "present",
+        "reason": "not_disclosed_at_announcement",
+        "voluntary": "not_disclosed_at_announcement",
+        "last_trading_date": "not_disclosed_at_announcement",
+        "effective_date": "not_disclosed_at_announcement",
+        "status": "present"
+      },
+      "note": "Item 3.01 notice; details not specified in reviewed excerpt",
+      "evidence": [
+        {
+          "field": "exchange",
+          "value": "Nasdaq",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1807887/000149315224033913/form8-k.htm"
+        },
+        {
+          "field": "reason",
+          "value": null,
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1807887/000149315224033913/form8-k.htm"
+        },
+        {
+          "field": "effective_date",
+          "value": null,
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1807887/000149315224033913/form8-k.htm"
+        }
+      ],
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1807887/000149315224033913/form8-k.htm",
+        "form": "8-K",
+        "accession": "0001493152-24-033913",
+        "source_type": "SEC",
+        "source_tier": 1
+      },
+      "source_policy": "SEC official filing only; no agent outputs",
+      "groundtruth_status": "partial_not_disclosed",
+      "freeze_version": "ca-delisting-20261215-v1"
+    },
+    {
+      "reference_id": "CA-delisting-07",
+      "action_type": "DELISTING",
+      "ticker": "UPLD",
+      "company": "Upland Software, Inc.",
+      "cik": "0001505155",
+      "announcement_date": "2026-12-08",
+      "sec_filing_date": "2026-12-09",
+      "issuer_release_date": "2026-12-08",
+      "date_relation": "ISSUER_FIRST",
+      "required_fields": {
+        "exchange": "Nasdaq Global Market",
+        "security": "common stock and preferred stock purchase rights",
+        "reason": "costs and management time of Nasdaq listing",
+        "voluntary": true,
+        "last_trading_date": "2026-12-24",
+        "effective_date": "2026-12-28",
+        "status": "intended"
+      },
+      "missing_required_fields": [],
+      "field_status": {
+        "exchange": "present",
+        "security": "present",
+        "reason": "present",
+        "voluntary": "present",
+        "last_trading_date": "present",
+        "effective_date": "present",
+        "status": "present"
+      },
+      "note": "Form 25 expected on or about 2026-12-18",
+      "evidence": [
+        {
+          "field": "exchange",
+          "value": "Nasdaq Global Market",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1505155/000150515526000089/pressreleasedecember82026-.htm"
+        },
+        {
+          "field": "reason",
+          "value": "costs and management time of Nasdaq listing",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1505155/000150515526000089/pressreleasedecember82026-.htm"
+        },
+        {
+          "field": "effective_date",
+          "value": "2026-12-28",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1505155/000150515526000089/pressreleasedecember82026-.htm"
+        }
+      ],
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1505155/000150515526000089/pressreleasedecember82026-.htm",
+        "form": "8-K",
+        "accession": "0001505155-26-000089",
+        "source_type": "SEC",
+        "source_tier": 1
+      },
+      "source_policy": "SEC official filing only; no agent outputs",
+      "groundtruth_status": "frozen",
+      "freeze_version": "ca-delisting-20261215-v1"
+    },
+    {
+      "reference_id": "CA-delisting-08",
+      "action_type": "DELISTING",
+      "ticker": "GLBZ",
+      "company": "Glen Burnie Bancorp",
+      "cik": "0000890066",
+      "announcement_date": "2025-12-12",
+      "sec_filing_date": "2025-12-12",
+      "issuer_release_date": "2025-12-12",
+      "date_relation": "SAME_DAY",
+      "required_fields": {
+        "exchange": "Nasdaq Capital Market",
+        "security": "common stock and common stock purchase rights",
+        "reason": "future non-compliance, lack of coverage, costs",
+        "voluntary": true,
+        "last_trading_date": "2025-12-22",
+        "effective_date": "2026-01-01",
+        "status": "intended"
+      },
+      "missing_required_fields": [],
+      "field_status": {
+        "exchange": "present",
+        "security": "present",
+        "reason": "present",
+        "voluntary": "present",
+        "last_trading_date": "present",
+        "effective_date": "present",
+        "status": "present"
+      },
+      "note": "Form 25 expected on or about 2025-12-22",
+      "evidence": [
+        {
+          "field": "exchange",
+          "value": "Nasdaq Capital Market",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/890066/000155278125000461/e25456_ex99-1.htm"
+        },
+        {
+          "field": "reason",
+          "value": "future non-compliance, lack of coverage, costs",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/890066/000155278125000461/e25456_ex99-1.htm"
+        },
+        {
+          "field": "effective_date",
+          "value": "2026-01-01",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/890066/000155278125000461/e25456_ex99-1.htm"
+        }
+      ],
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/890066/000155278125000461/e25456_ex99-1.htm",
+        "form": "8-K",
+        "accession": "0001552781-25-000461",
+        "source_type": "SEC",
+        "source_tier": 1
+      },
+      "source_policy": "SEC official filing only; no agent outputs",
+      "groundtruth_status": "frozen",
+      "freeze_version": "ca-delisting-20261215-v1"
+    },
+    {
+      "reference_id": "CA-delisting-09",
+      "action_type": "DELISTING",
+      "ticker": "SANW",
+      "company": "S&W Seed Company",
+      "cik": "0001477246",
+      "announcement_date": "2025-07-14",
+      "sec_filing_date": "2025-07-14",
+      "issuer_release_date": "2025-07-14",
+      "date_relation": "SAME_DAY",
+      "required_fields": {
+        "exchange": "Nasdaq Capital Market",
+        "security": "common stock",
+        "reason": "likely future non-compliance, costs, credit defaults",
+        "voluntary": true,
+        "last_trading_date": null,
+        "effective_date": "2025-08-04",
+        "status": "announced"
+      },
+      "missing_required_fields": [
+        "last_trading_date"
+      ],
+      "field_status": {
+        "exchange": "present",
+        "security": "present",
+        "reason": "present",
+        "voluntary": "present",
+        "last_trading_date": "not_disclosed_at_announcement",
+        "effective_date": "present",
+        "status": "present"
+      },
+      "note": "Form 25 expected on or about 2025-07-24",
+      "evidence": [
+        {
+          "field": "exchange",
+          "value": "Nasdaq Capital Market",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1477246/000164117225019525/ex99-1.htm"
+        },
+        {
+          "field": "reason",
+          "value": "likely future non-compliance, costs, credit defaults",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1477246/000164117225019525/ex99-1.htm"
+        },
+        {
+          "field": "effective_date",
+          "value": "2025-08-04",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1477246/000164117225019525/ex99-1.htm"
+        }
+      ],
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1477246/000164117225019525/ex99-1.htm",
+        "form": "8-K",
+        "accession": "0001641172-25-019525",
+        "source_type": "SEC",
+        "source_tier": 1
+      },
+      "source_policy": "SEC official filing only; no agent outputs",
+      "groundtruth_status": "partial_not_disclosed",
+      "freeze_version": "ca-delisting-20261215-v1"
+    },
+    {
+      "reference_id": "CA-delisting-10",
+      "action_type": "DELISTING",
+      "ticker": "AFIB",
+      "company": "Acutus Medical, Inc.",
+      "cik": "0001522860",
+      "announcement_date": "2024-05-17",
+      "sec_filing_date": "2024-05-17",
+      "issuer_release_date": "2024-05-17",
+      "date_relation": "SAME_DAY",
+      "required_fields": {
+        "exchange": "Nasdaq",
+        "security": "common stock",
+        "reason": "Nasdaq delisting proceedings after notice",
+        "voluntary": false,
+        "last_trading_date": "2024-05-09",
+        "effective_date": null,
+        "status": "notified"
+      },
+      "missing_required_fields": [
+        "effective_date"
+      ],
+      "field_status": {
+        "exchange": "present",
+        "security": "present",
+        "reason": "present",
+        "voluntary": "present",
+        "last_trading_date": "present",
+        "effective_date": "not_disclosed_at_announcement",
+        "status": "present"
+      },
+      "note": "Suspended 2024-05-09; Form 25 filed 2024-05-16",
+      "evidence": [
+        {
+          "field": "exchange",
+          "value": "Nasdaq",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1522860/000162828024024029/afib-20240517.htm"
+        },
+        {
+          "field": "reason",
+          "value": "Nasdaq delisting proceedings after notice",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1522860/000162828024024029/afib-20240517.htm"
+        },
+        {
+          "field": "effective_date",
+          "value": null,
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1522860/000162828024024029/afib-20240517.htm"
+        }
+      ],
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1522860/000162828024024029/afib-20240517.htm",
+        "form": "8-K",
+        "accession": "0001628280-24-024029",
+        "source_type": "SEC",
+        "source_tier": 1
+      },
+      "source_policy": "SEC official filing only; no agent outputs",
+      "groundtruth_status": "partial_not_disclosed",
+      "freeze_version": "ca-delisting-20261215-v1"
+    }
+  ]
+}

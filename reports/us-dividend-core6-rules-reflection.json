@@ -1,0 +1,23 @@
+{
+  "failures": 4,
+  "buckets": {
+    "extract:multiple_fields:record_date,payment_date,ex_date": 2,
+    "extract:multiple_fields:amount_per_share,record_date,payment_date,ex_date": 1,
+    "extract:multiple_fields:record_date,ex_date": 1
+  },
+  "examples": {
+    "extract:multiple_fields:record_date,payment_date,ex_date": [
+      "DOV-2026-11-06",
+      "MAR-2026-11-05"
+    ],
+    "extract:multiple_fields:amount_per_share,record_date,payment_date,ex_date": [
+      "LOW-2026-08-28"
+    ],
+    "extract:multiple_fields:record_date,ex_date": [
+      "MCD-2026-09-17"
+    ]
+  },
+  "advice": [
+    "2 incidents are missing several extraction fields: check the document selection before the per-field patterns."
+  ]
+}

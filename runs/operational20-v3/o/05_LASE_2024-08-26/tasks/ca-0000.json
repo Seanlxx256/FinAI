@@ -1,0 +1,242 @@
+{
+  "cases": [
+    {
+      "action_type": "DELISTING",
+      "case_id": "2fd215df72c87c35289a9754303d44d2f15196fd5f0f5b6f6e2bec8c92d23b81",
+      "documents": [
+        {
+          "action_type": "DELISTING",
+          "context_assessment": {
+            "action_type": "DELISTING",
+            "cached": false,
+            "called": true,
+            "document_sha256": "befd636a9823e0e0f3f764fc7a462300ec062fa6ed2610adc3daa70abb3b0389",
+            "field_rejections": {},
+            "input_tokens": 535,
+            "kind": "conditional",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "affected_exchange",
+              "delisting_effective_date",
+              "effective_date",
+              "exchange",
+              "last_trading_date"
+            ],
+            "output_tokens": 126,
+            "prompt_sha256": "c215762ffc6f60dbc39cf6a6f053fa8994dae273c58699903324b3487ed530ad",
+            "proposed_terms": {},
+            "quote": "On August 20, 2024, Laser Photonics” or the “Company”) received a notice from Nasdaq Listing Qualifications department of the Nasdaq Stock Market LLC (“Nasdaq”) stating that the Company no longer complies with Nasdaq’s Listing Rules for continued listing since it failed to file its Form 10-Q for the period ended June 30, 2024(the “Filing”) by that date.",
+            "rejected_terms": [],
+            "span": [
+              1892,
+              2247
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "f283d521f6044fd1a00890683696714a"
+          },
+          "document_review": {
+            "receipt_id": "f283d521f6044fd1a00890683696714a",
+            "route": "DELISTING",
+            "status": "completed"
+          },
+          "issues": [
+            "rule_model_conflict",
+            "terms_incomplete"
+          ],
+          "missing_terms": [
+            "last_trading_date",
+            "delisting_effective_date",
+            "affected_exchange"
+          ],
+          "model_events": [],
+          "publication_date": "2024-08-26",
+          "rule_events": [
+            {
+              "component": "delisting",
+              "fields": {
+                "reason": {
+                  "value": "provisions (see General Instruction A"
+                },
+                "security": {
+                  "value": "common stock"
+                },
+                "status": {
+                  "value": "announced"
+                },
+                "voluntary": {
+                  "value": false
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "befd636a9823e0e0f3f764fc7a462300ec062fa6ed2610adc3daa70abb3b0389",
+          "url": "https://www.sec.gov/Archives/edgar/data/1807887/000149315224033913/form8-k.htm"
+        }
+      ],
+      "issues": [
+        {
+          "reason": "rule_model_conflict",
+          "sha256": "befd636a9823e0e0f3f764fc7a462300ec062fa6ed2610adc3daa70abb3b0389",
+          "url": "https://www.sec.gov/Archives/edgar/data/1807887/000149315224033913/form8-k.htm"
+        },
+        {
+          "reason": "terms_incomplete",
+          "sha256": "befd636a9823e0e0f3f764fc7a462300ec062fa6ed2610adc3daa70abb3b0389",
+          "url": "https://www.sec.gov/Archives/edgar/data/1807887/000149315224033913/form8-k.htm"
+        }
+      ],
+      "latest_known_candidate_publication": "2024-08-26",
+      "official_verdict": null,
+      "research_audit_head": "1873be74e1f1f9947a4ba94305f2442de32ba2a4eac4e7801013f9e4492281a7",
+      "research_followup": {
+        "action": "find_corroborating_official_terms",
+        "document": "befd636a9823e0e0f3f764fc7a462300ec062fa6ed2610adc3daa70abb3b0389",
+        "event_key": "cf4f7925801b441689551f590fc911e810b17d2307dce40f792db7a2c4b09935",
+        "fields": {
+          "reason": "provisions (see General Instruction A",
+          "security": "common stock",
+          "status": "announced",
+          "voluntary": false
+        },
+        "missing": [
+          "affected_exchange",
+          "delisting_effective_date",
+          "last_trading_date"
+        ],
+        "published": "2024-08-26"
+      },
+      "scope_complete": false,
+      "search_continuation": {
+        "blocked_hosts": [],
+        "frontier": [],
+        "state": "waiting_sources"
+      },
+      "search_stop": "no_new_permitted_leads",
+      "state": "human_review_required",
+      "ticker": "LASE",
+      "window": [
+        "2024-08-26",
+        "2024-08-26"
+      ]
+    }
+  ],
+  "cohort": "source_backed",
+  "company_name": "LASE Corp.",
+  "completed_at": "2026-12-22T14:52:08Z",
+  "discovery": "SEC_FILINGS",
+  "documents": [
+    {
+      "filed": "2024-08-26",
+      "form": "8-K",
+      "sha256": "befd636a9823e0e0f3f764fc7a462300ec062fa6ed2610adc3daa70abb3b0389",
+      "url": "https://www.sec.gov/Archives/edgar/data/1807887/000149315224033913/form8-k.htm"
+    }
+  ],
+  "duration_s": 2.97,
+  "family_runs": [
+    {
+      "action_type": "DELISTING",
+      "case_state": "human_review_required",
+      "fields_found": [
+        "issuer_identity",
+        "reason",
+        "security",
+        "status",
+        "voluntary"
+      ],
+      "final_candidates": 1,
+      "issues": [
+        "rule_model_conflict",
+        "terms_incomplete"
+      ],
+      "research_actions": 0,
+      "research_error": "",
+      "research_status": "ran",
+      "research_stop": "no_new_permitted_leads",
+      "seeded_candidates": 1
+    }
+  ],
+  "input": {
+    "announcement_date": "2024-08-26",
+    "task_id": "ca-0000",
+    "ticker": "LASE"
+  },
+  "predictions": [
+    {
+      "action_type": "DELISTING",
+      "case_state": "human_review_required",
+      "confidence": {
+        "derived_fields": [],
+        "direct_evidence": true,
+        "evidence_authority": "direct_only",
+        "level": "MEDIUM"
+      },
+      "currency_basis": null,
+      "date_precision": {},
+      "direct_evidence": true,
+      "evidence_authority": "direct_only",
+      "ex_date_basis": null,
+      "field_basis": {},
+      "field_status": {
+        "affected_exchange": "UNRESOLVED",
+        "delisting_effective_date": "UNRESOLVED",
+        "issuer_identity": "PRESENT",
+        "last_trading_date": "UNRESOLVED",
+        "reason": "PRESENT",
+        "security": "PRESENT",
+        "status": "PRESENT",
+        "voluntary": "PRESENT"
+      },
+      "fields": {
+        "affected_exchange": null,
+        "delisting_effective_date": null,
+        "issuer_identity": {
+          "cik": "0001807887",
+          "name": "LASE Corp.",
+          "ticker": "LASE"
+        },
+        "last_trading_date": null,
+        "reason": "provisions (see General Instruction A",
+        "security": "common stock",
+        "status": "announced",
+        "voluntary": false
+      },
+      "issues": [
+        "rule_model_conflict",
+        "terms_incomplete"
+      ],
+      "origin": "rule",
+      "price_adjustment_effect": "TRADING_STATUS_ONLY",
+      "quotes": {
+        "reason": "ing obligation of the registrant under any of the following provisions (see General Instruction A.2. below): ☐ Written communications pursuant to Rule 425 un"
+      },
+      "sources": [
+        {
+          "filed": "2024-08-26",
+          "form": "REGULATOR",
+          "sha256": "befd636a9823e0e0f3f764fc7a462300ec062fa6ed2610adc3daa70abb3b0389",
+          "url": "https://www.sec.gov/Archives/edgar/data/1807887/000149315224033913/form8-k.htm"
+        }
+      ]
+    }
+  ],
+  "routing": {
+    "families": [
+      "DELISTING"
+    ],
+    "reasons": [
+      "routed:DELISTING"
+    ],
+    "router_mode": "deterministic",
+    "router_receipt": {},
+    "scores": {
+      "DELISTING": 5.5
+    }
+  },
+  "task_id": "ca-0000",
+  "window": [
+    "2024-08-26",
+    "2024-08-26"
+  ]
+}

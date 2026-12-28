@@ -1,0 +1,267 @@
+{
+  "generated_at": "2026-12-22T07:38:02.757907+00:00",
+  "kind": "LIVE_INDEPENDENT_SEARCH_RETEST_NOT_DAILY",
+  "freeze_id": "ca-gt-freeze-20261221-v3.3",
+  "frozen_files_verified": 101,
+  "model": "deepseek-v4.1-flash",
+  "model_prompts_and_research_unchanged": {
+    "d2d/ca_profiles.py": true,
+    "d2d/research_agent.py": true,
+    "d2d/research_tools.py": true
+  },
+  "raw": {
+    "groups": {
+      "A": 22,
+      "B": 25,
+      "C": 4
+    },
+    "passed": 47,
+    "total": 51,
+    "accuracy": 0.9215686274509803
+  },
+  "eligible": {
+    "groups": {
+      "A": 22,
+      "B": 25,
+      "C": 2
+    },
+    "passed": 47,
+    "total": 49,
+    "accuracy": 0.9591836734693877
+  },
+  "gt_pending": [
+    {
+      "reference_id": "CA-demerger_or_spin_off-02-review02-20261211",
+      "ticker": "FLEX",
+      "announcement_date": "2026-12-11",
+      "group": "C",
+      "event_found": true,
+      "unresolved_gt_fields": [
+        "child_ccy",
+        "child_issuance",
+        "ex_date",
+        "parent_identity"
+      ],
+      "mismatches": {
+        "stock_rate": {
+          "gt_status": "PRESENT",
+          "gt_value": {
+            "new": 1,
+            "old": 1
+          },
+          "predicted_basis": null,
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_value": null,
+          "status_ok": false,
+          "strict_explicit_ok": false,
+          "value_ok": false
+        }
+      }
+    },
+    {
+      "reference_id": "CA-buyback_or_tender-16-review02-20260226",
+      "ticker": "CART",
+      "announcement_date": "2026-02-26",
+      "group": "C",
+      "event_found": true,
+      "unresolved_gt_fields": [
+        "buyback_price",
+        "buyback_ratio",
+        "event_date"
+      ],
+      "mismatches": {}
+    }
+  ],
+  "comparison_to_round2": {
+    "r33v4": {
+      "before": {
+        "A": 12,
+        "B": 15,
+        "C": 6,
+        "D": 0,
+        "evaluated": 33,
+        "passed": 27,
+        "accuracy": 0.818182
+      },
+      "after": {
+        "A": 14,
+        "B": 15,
+        "C": 4,
+        "D": 0,
+        "evaluated": 33,
+        "passed": 29,
+        "accuracy": 0.878788
+      },
+      "fixed": [
+        "CA-buyback_or_tender-02-later-20251121",
+        "CA-demerger-dd-11-followup-20251015-qnity"
+      ],
+      "regressed": []
+    },
+    "r18v4": {
+      "before": {
+        "A": 8,
+        "B": 10,
+        "C": 0,
+        "D": 0,
+        "evaluated": 18,
+        "passed": 18,
+        "accuracy": 1.0
+      },
+      "after": {
+        "A": 8,
+        "B": 10,
+        "C": 0,
+        "D": 0,
+        "evaluated": 18,
+        "passed": 18,
+        "accuracy": 1.0
+      },
+      "fixed": [],
+      "regressed": []
+    }
+  },
+  "remaining_C": [
+    {
+      "reference_id": "CA-rights-05",
+      "ticker": "KLXE",
+      "announcement_date": "2026-08-10",
+      "group": "C",
+      "event_found": true,
+      "unresolved_gt_fields": [],
+      "mismatches": {
+        "subscription_ratio": {
+          "gt_status": "PRESENT",
+          "gt_value": "pro rata",
+          "predicted_basis": "explicit",
+          "predicted_status": "PRESENT",
+          "predicted_value": "1 right per 1 share; 3.885 shares per right",
+          "status_ok": true,
+          "strict_explicit_ok": false,
+          "value_ok": false
+        }
+      }
+    },
+    {
+      "reference_id": "CA-special-cash-20-review02-20251217",
+      "ticker": "ORI",
+      "announcement_date": "2025-12-17",
+      "group": "C",
+      "event_found": false,
+      "unresolved_gt_fields": [],
+      "mismatches": {
+        "amount_per_share": {
+          "gt_status": "PRESENT",
+          "gt_value": "2.50",
+          "predicted_basis": null,
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_value": null,
+          "status_ok": false,
+          "strict_explicit_ok": false,
+          "value_ok": false
+        },
+        "currency": {
+          "gt_status": "DERIVED",
+          "gt_value": "USD",
+          "predicted_basis": null,
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_value": null,
+          "status_ok": false,
+          "strict_explicit_ok": false,
+          "value_ok": false
+        },
+        "ex_date": {
+          "gt_status": "PRESENT",
+          "gt_value": "2026-01-02",
+          "predicted_basis": null,
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_value": null,
+          "status_ok": false,
+          "strict_explicit_ok": false,
+          "value_ok": false
+        },
+        "issuer_identity": {
+          "gt_status": "PRESENT",
+          "gt_value": {
+            "ticker": "ORI"
+          },
+          "predicted_basis": null,
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_value": null,
+          "status_ok": false,
+          "strict_explicit_ok": false,
+          "value_ok": false
+        }
+      }
+    },
+    {
+      "reference_id": "CA-demerger_or_spin_off-02-review02-20261211",
+      "ticker": "FLEX",
+      "announcement_date": "2026-12-11",
+      "group": "C",
+      "event_found": true,
+      "unresolved_gt_fields": [
+        "child_ccy",
+        "child_issuance",
+        "ex_date",
+        "parent_identity"
+      ],
+      "mismatches": {
+        "stock_rate": {
+          "gt_status": "PRESENT",
+          "gt_value": {
+            "new": 1,
+            "old": 1
+          },
+          "predicted_basis": null,
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_value": null,
+          "status_ok": false,
+          "strict_explicit_ok": false,
+          "value_ok": false
+        }
+      }
+    },
+    {
+      "reference_id": "CA-buyback_or_tender-16-review02-20260226",
+      "ticker": "CART",
+      "announcement_date": "2026-02-26",
+      "group": "C",
+      "event_found": true,
+      "unresolved_gt_fields": [
+        "buyback_price",
+        "buyback_ratio",
+        "event_date"
+      ],
+      "mismatches": {}
+    }
+  ],
+  "publication_date_audit": {
+    "document_count": 305,
+    "runtime_audit_count": 19,
+    "violations": []
+  },
+  "code_sha256": {
+    "tools/run_ca_blind_agent.py": "0120202eccd2b63cd45aa6c9a692310645f988ad7a48d2ab08d68ca07034b070",
+    "d2d/ca_runtime_reextract.py": "887d57ffdc2599f1d3e0bc6b35eefaf5da43255341aec8a9c1b3878168021521",
+    "d2d/ca_profiles.py": "1d73742e15ce6fcb4fbb320866b9327d5bdf96a8cb455cb7038ea18d7a45e3bd",
+    "d2d/research_agent.py": "cd33d762c5fc2c671922554f5f62e56d28d807a3cf9dcc6782ea4674fb25af22",
+    "d2d/research_tools.py": "3363671c00ce2078ce971814f0a0f7f81e34d524adabe8a72b5f9fb47c5b17d4",
+    "d2d/ca_blind_router.py": "93c36f8948f3d6bf583296d3af48dc2411d598a911ac7dcde50caca22043b5c4",
+    "d2d/ca_resolution.py": "6b6c156790c2fa959c529440d5d45dd42ab26d397287e4cb18c803106610de0c",
+    "d2d/ca_engine_benchmark.py": "49ce0ed7ad49aaf7f1a7e740d2340d380259b3d608817d93a00fb57d2efc3446",
+    "d2d/ca_completeness.py": "1a1c526df56c6c2aa844f13b5afc6ad69313b75b2fd2afcc88bce0cb5cd19107",
+    "d2d/ca_regular_cash_reextract.py": "7a26e3599a9002bccd9a63613aff46591a6bfb9ef92d005adc8f8571afcdc35a",
+    "d2d/ca_prediction_repair.py": "a1b7e06e678f1939431307035d42766a5cbb5cec6ac0425c8a5e0a3109eff1a7",
+    "d2d/ca_rights_reextract.py": "cfb4cefa469cbe8a45d03374ba1d985e855f6b1beb63e4456fd245466e04f71a",
+    "d2d/ca_source_reextract.py": "57dc7ef93ec6260d85f042774e34be272fe7dbd5efadb8a8831e39dd2ef0eef5",
+    "d2d/ca_split_reextract.py": "2821170c3e6ad758691ab8039add2aa196b334c14e35a3e2fd8fa98f3cd979a4",
+    "d2d/ca_merger_reextract.py": "2eae9d2a25a2c95a2e3939e8d5c234dea5477dee75d3a0b9b54a8a6e2036fb16",
+    "d2d/ca_followup_reextract.py": "7b3ec5b1ad615aa2551c7b46de3517fbf81a37376e5163a27564d972fc1f7d68",
+    "d2d/sources/sec.py": "399a18cca78485bb036b280e7bd55466acc035098eb99bf4856859ce604b4e71"
+  },
+  "interrupted_attempts": [
+    "runs/r33v3/INTERRUPTED.json",
+    "runs/r18v3/INTERRUPTED.json"
+  ]
+}

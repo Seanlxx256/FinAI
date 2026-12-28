@@ -1,5 +1,24 @@
 # CA Evidence Corporate Actions Research and Verification
 
+> **2026-12-24 status note.** The current 11-CA snapshot is the 229-reference
+> review-candidate benchmark in [`reports/ca-11-blind-snapshot/README.md`](reports/ca-11-blind-snapshot/README.md):
+> **219/229 = 95.63%** required completeness (A/B/C/D = 131/88/10/0),
+> built by targeted repairs on a fixed live baseline rather than a fresh full
+> live run; GT is **not frozen**. See also
+> [`reports/ca-229-residual-repair-20261224/README.md`](reports/ca-229-residual-repair-20261224/README.md).
+> Sections below retain the 2026-11-30 / earlier state; §0 is historical.
+>
+> **KPI policy (2026-12-24):** 219/229 is a combined **diagnostic upper bound**,
+> not the agent's primary score. The primary KPI is the no-postprocessing live
+> baseline from `tools/run_ca_live_baseline.py`; protocol in
+> [`docs/ca-live-baseline-protocol-20261224.md`](docs/ca-live-baseline-protocol-20261224.md).
+> The current clean no-postprocessing live baseline on `gpt-6.1-sol` is
+> **209/229 = 91.27%** (A123/B86/C20/D0, 4 workers, pypdf + exchange-notice
+> recovery + web-search fallback default-on; see
+> [`reports/ca-live-baseline-20261225/README.md`](reports/ca-live-baseline-20261225/README.md)).
+> The previous clean baseline was 206/229; historical `deepseek-v4.1-flash`
+> raw live was 176/229.
+
 CA Evidence is an independent Python project for finding, extracting, and verifying
 corporate actions from documentary evidence. The implemented verification
 scope is **US-DIST**, cash distributions on US-listed securities. The core
@@ -15,9 +34,9 @@ supports offline replay without third-party packages.
 
 ## 0. Current State (the only authoritative summary)
 
-**v3.2 · 2026-11-30 · 91 cases / 841 snapshots / 342 unit tests / sentinel PASS**
+**v3.2 · 2026-11-30 · 91 cases / 841 snapshots / 636 unit tests / sentinel PASS**
 
-The 342 tests include regression coverage for US event discovery, paired signed pilot evaluation, model setup, quote grounding, source references, merged table cells and version conflicts.
+The 636 tests include regression coverage for US event discovery, paired signed pilot evaluation, model setup, quote grounding, source references, merged table cells and version conflicts.
 The figures below are from the frozen evaluation. See `implementation_handoff/04_IMPLEMENTATION_LOG.md`.
 
 The US verifier blocks a matched announcement when the declaration prose exposes
@@ -500,7 +519,7 @@ python3 cli.py sentinel-check                        # mandatory after any patte
 python3 cli.py robots                                # per-host policy state and allow/deny
 python3 cli.py consistency                           # verify README §0 against the report
 python3 cli.py freeze --tag v3.2                     # pin code/data/metric hashes
-python3 -m unittest discover -s tests -q             # 342 unit tests; pypdf comparison skips if absent
+python3 -m unittest discover -s tests -q             # 636 unit tests; pypdf comparison skips if absent
 python3 cli.py hybrid-baseline --run-id r0-20261201  # P0 baseline, taxonomy, review packets
 python3 cli.py hybrid-eval --run-id <new-run-id>     # document and model offline; add --live-model for provider calls
 python3 cli.py optimize-shadow runs/hybrid/r0-20261201/H1/ai_shadow.json

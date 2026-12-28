@@ -1,0 +1,980 @@
+{
+  "cases": [
+    {
+      "action_type": "REGULAR_CASH_DIVIDEND",
+      "case_id": "003989f863c95b01acd5cd58c8c426ee8d9c181010c85340c94fbc96ef6626b1",
+      "documents": [
+        {
+          "action_type": "REGULAR_CASH_DIVIDEND",
+          "context_assessment": {
+            "action_type": "REGULAR_CASH_DIVIDEND",
+            "cached": false,
+            "called": true,
+            "document_sha256": "2d20e7fee528c4efbb5626aa73e76240a2735a227f53e4c10fb29bba641741d0",
+            "field_rejections": {},
+            "input_tokens": 1099,
+            "kind": "unclear",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "amount_per_share",
+              "currency",
+              "distribution_amount",
+              "ex_date",
+              "pay_date",
+              "record_date"
+            ],
+            "output_tokens": 135,
+            "prompt_sha256": "6c45d37c1b1c63d22c081c3a7f9de886626be2bbc0ca0f3666d2f9f80429d2e7",
+            "proposed_terms": {},
+            "quote": " 302,114,035 Notes receivable 61,902,360 Deposits on equipment for future leases 20,055,747 Allowance for credit losses (5,171,196 ) Prepaid expenses and other current assets 834,095 Deferred financing costs, net 1,531,980 Operating lease right-of-use asset 162,987 Property and equipment, net 33,171 TOTAL ASSETS $ 383,177,360",
+            "rejected_terms": [],
+            "span": [
+              6274,
+              6601
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "403754723cb549bd80ec383bb9244232"
+          },
+          "document_review": {
+            "receipt_id": "403754723cb549bd80ec383bb9244232",
+            "route": "REGULAR_CASH_DIVIDEND",
+            "status": "completed"
+          },
+          "issues": [
+            "terms_incomplete"
+          ],
+          "missing_terms": [
+            "amount_per_share",
+            "currency",
+            "ex_date"
+          ],
+          "model_events": [],
+          "publication_date": "2025-02-27",
+          "rule_events": [
+            {
+              "component": "dividend",
+              "fields": {
+                "frequency": {
+                  "value": "regular"
+                },
+                "share_class": {
+                  "value": "COMMON"
+                },
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "2d20e7fee528c4efbb5626aa73e76240a2735a227f53e4c10fb29bba641741d0",
+          "url": "https://www.sec.gov/Archives/edgar/data/1370755/000095017025028389/tcpc-ex99_1.htm"
+        },
+        {
+          "action_type": "REGULAR_CASH_DIVIDEND",
+          "context_assessment": {
+            "action_type": "REGULAR_CASH_DIVIDEND",
+            "cached": false,
+            "called": true,
+            "document_sha256": "b145285a90c65d2fccfc2c0d246a889d5317ad26873b314ef3b3e5a689c9430c",
+            "field_rejections": {},
+            "input_tokens": 1205,
+            "kind": "other_security",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "amount_per_share",
+              "currency",
+              "distribution_amount",
+              "ex_date",
+              "pay_date",
+              "record_date"
+            ],
+            "output_tokens": 73,
+            "prompt_sha256": "ef096d6e9607262846c2d99049c225bf648f20e5389f2ac52fcb88408293ff93",
+            "proposed_terms": {},
+            "quote": "Distributions to members (6,482,236 ) MEMBERS' EQUITY, END OF YEAR $ 72,409,422",
+            "rejected_terms": [],
+            "span": [
+              2202,
+              2281
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "c190e68bae0c4b9eaf519018bdc5abe8"
+          },
+          "document_review": {
+            "receipt_id": "c190e68bae0c4b9eaf519018bdc5abe8",
+            "route": "REGULAR_CASH_DIVIDEND",
+            "status": "completed"
+          },
+          "issues": [
+            "rule_model_conflict",
+            "terms_incomplete"
+          ],
+          "missing_terms": [
+            "amount_per_share",
+            "currency",
+            "ex_date"
+          ],
+          "model_events": [],
+          "publication_date": "2025-02-27",
+          "rule_events": [
+            {
+              "component": "dividend",
+              "fields": {
+                "frequency": {
+                  "value": "regular"
+                },
+                "share_class": {
+                  "value": "COMMON"
+                },
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "b145285a90c65d2fccfc2c0d246a889d5317ad26873b314ef3b3e5a689c9430c",
+          "url": "https://www.sec.gov/Archives/edgar/data/1370755/000095017025028389/tcpc-ex99_2.htm"
+        },
+        {
+          "action_type": "REGULAR_CASH_DIVIDEND",
+          "context_assessment": {
+            "cached": false,
+            "called": true,
+            "input_tokens": 1082,
+            "model_id": "deepseek-v4.1-flash",
+            "output_tokens": 359,
+            "prompt_sha256": "33425e9a74d0c36a213728d52ba0aef63c7e0964e744305fb8e3217fe9f43700",
+            "reason": "invalid_or_unanchored_context",
+            "status": "unusable",
+            "usage_event_id": "70964401dcd446939060aa78a508c842"
+          },
+          "document_review": {
+            "receipt_id": "70964401dcd446939060aa78a508c842",
+            "route": "REGULAR_CASH_DIVIDEND",
+            "status": "not_required"
+          },
+          "issues": [
+            "context_review_incomplete",
+            "terms_incomplete"
+          ],
+          "missing_terms": [
+            "amount_per_share",
+            "currency",
+            "ex_date"
+          ],
+          "model_events": [],
+          "publication_date": "2025-02-27",
+          "rule_events": [
+            {
+              "component": "dividend",
+              "fields": {
+                "frequency": {
+                  "value": "regular"
+                },
+                "share_class": {
+                  "value": "COMMON"
+                },
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "f79698747e66397154377881e3758156cd19a29da7dd4ce22db237ff80ff6f94",
+          "url": "https://www.sec.gov/Archives/edgar/data/1370755/000095017025028389/tcpc-ex99_3.htm"
+        },
+        {
+          "action_type": "REGULAR_CASH_DIVIDEND",
+          "context_assessment": {
+            "action_type": "REGULAR_CASH_DIVIDEND",
+            "cached": false,
+            "called": true,
+            "document_sha256": "d536c12e1f9c9e3d415d96757b0a7dcea89910ab18f43b9ae59ed49caf82df45",
+            "field_rejections": {},
+            "input_tokens": 625,
+            "kind": "unclear",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "amount_per_share",
+              "currency",
+              "distribution_amount",
+              "ex_date",
+              "pay_date",
+              "record_date"
+            ],
+            "output_tokens": 109,
+            "prompt_sha256": "dad0608bcaf2fd1f877a76b8a07bfc47e66685ca641b74a2c1fd3cf37fba1797",
+            "proposed_terms": {},
+            "quote": "EX-19.1 2 tcpc-ex19_1.htm EX-19.1 EX-19.1 Exhibit 19.1 Global Insider Trading Policy October 7, 2021 Global Insider Trading Policy Effective Date: October 7, 2021 Last Review Date: December 21, 2023",
+            "rejected_terms": [],
+            "span": [
+              0,
+              198
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "9eddea570d224a5bafe71d9030db320f"
+          },
+          "document_review": {
+            "receipt_id": "9eddea570d224a5bafe71d9030db320f",
+            "route": "REGULAR_CASH_DIVIDEND",
+            "status": "completed"
+          },
+          "issues": [
+            "terms_incomplete"
+          ],
+          "missing_terms": [
+            "amount_per_share",
+            "currency",
+            "ex_date"
+          ],
+          "model_events": [],
+          "publication_date": "2025-02-27",
+          "rule_events": [
+            {
+              "component": "dividend",
+              "fields": {
+                "frequency": {
+                  "value": "regular"
+                },
+                "share_class": {
+                  "value": "COMMON"
+                },
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "d536c12e1f9c9e3d415d96757b0a7dcea89910ab18f43b9ae59ed49caf82df45",
+          "url": "https://www.sec.gov/Archives/edgar/data/1370755/000095017025028389/tcpc-ex19_1.htm"
+        },
+        {
+          "action_type": "REGULAR_CASH_DIVIDEND",
+          "context_assessment": null,
+          "document_review": {
+            "receipt_id": null,
+            "route": "REGULAR_CASH_DIVIDEND",
+            "status": "not_required"
+          },
+          "issues": [
+            "terms_incomplete"
+          ],
+          "missing_terms": [
+            "amount_per_share",
+            "currency",
+            "ex_date"
+          ],
+          "model_events": [],
+          "publication_date": "2025-02-27",
+          "rule_events": [
+            {
+              "component": "dividend",
+              "fields": {
+                "frequency": {
+                  "value": "regular"
+                },
+                "share_class": {
+                  "value": "COMMON"
+                },
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "19ebbe91d42e53d872d84728224bff1e60788a2e36147a22154413e707a70b8e",
+          "url": "https://www.sec.gov/Archives/edgar/data/1370755/000095017025028389/tcpc-ex21_1.htm"
+        },
+        {
+          "action_type": "REGULAR_CASH_DIVIDEND",
+          "context_assessment": null,
+          "document_review": {
+            "receipt_id": null,
+            "route": "REGULAR_CASH_DIVIDEND",
+            "status": "not_required"
+          },
+          "issues": [
+            "terms_incomplete"
+          ],
+          "missing_terms": [
+            "amount_per_share",
+            "currency",
+            "ex_date"
+          ],
+          "model_events": [],
+          "publication_date": "2025-02-27",
+          "rule_events": [
+            {
+              "component": "dividend",
+              "fields": {
+                "frequency": {
+                  "value": "regular"
+                },
+                "share_class": {
+                  "value": "COMMON"
+                },
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "006188ec47db5529c5596a605f7243cf567a31d7d81f2412090c4fdd4638e5c2",
+          "url": "https://www.sec.gov/Archives/edgar/data/1370755/000095017025028389/tcpc-ex97.htm"
+        }
+      ],
+      "issues": [
+        {
+          "reason": "terms_incomplete",
+          "sha256": "2d20e7fee528c4efbb5626aa73e76240a2735a227f53e4c10fb29bba641741d0",
+          "url": "https://www.sec.gov/Archives/edgar/data/1370755/000095017025028389/tcpc-ex99_1.htm"
+        },
+        {
+          "reason": "rule_model_conflict",
+          "sha256": "b145285a90c65d2fccfc2c0d246a889d5317ad26873b314ef3b3e5a689c9430c",
+          "url": "https://www.sec.gov/Archives/edgar/data/1370755/000095017025028389/tcpc-ex99_2.htm"
+        },
+        {
+          "reason": "terms_incomplete",
+          "sha256": "b145285a90c65d2fccfc2c0d246a889d5317ad26873b314ef3b3e5a689c9430c",
+          "url": "https://www.sec.gov/Archives/edgar/data/1370755/000095017025028389/tcpc-ex99_2.htm"
+        },
+        {
+          "reason": "context_review_incomplete",
+          "sha256": "f79698747e66397154377881e3758156cd19a29da7dd4ce22db237ff80ff6f94",
+          "url": "https://www.sec.gov/Archives/edgar/data/1370755/000095017025028389/tcpc-ex99_3.htm"
+        },
+        {
+          "reason": "terms_incomplete",
+          "sha256": "f79698747e66397154377881e3758156cd19a29da7dd4ce22db237ff80ff6f94",
+          "url": "https://www.sec.gov/Archives/edgar/data/1370755/000095017025028389/tcpc-ex99_3.htm"
+        },
+        {
+          "reason": "terms_incomplete",
+          "sha256": "d536c12e1f9c9e3d415d96757b0a7dcea89910ab18f43b9ae59ed49caf82df45",
+          "url": "https://www.sec.gov/Archives/edgar/data/1370755/000095017025028389/tcpc-ex19_1.htm"
+        },
+        {
+          "reason": "terms_incomplete",
+          "sha256": "19ebbe91d42e53d872d84728224bff1e60788a2e36147a22154413e707a70b8e",
+          "url": "https://www.sec.gov/Archives/edgar/data/1370755/000095017025028389/tcpc-ex21_1.htm"
+        },
+        {
+          "reason": "terms_incomplete",
+          "sha256": "006188ec47db5529c5596a605f7243cf567a31d7d81f2412090c4fdd4638e5c2",
+          "url": "https://www.sec.gov/Archives/edgar/data/1370755/000095017025028389/tcpc-ex97.htm"
+        }
+      ],
+      "latest_known_candidate_publication": "2025-02-27",
+      "official_verdict": null,
+      "open_review_ids": [
+        "0662b78777cde2425e344e770d5e480de5ed7eb8e33685a0a0ff2f6d9931efd1",
+        "1281c7124c548178077d9e8c9ef53fc1e9f21ee2cb141d9121afed9d981662b0",
+        "1349f0c971dd7abe342e9fc72bcae8d60652dc92463091573bd25b7314b4145f",
+        "21c95a9facda39b512754f75b7829f298016b89c867731dc95b68dde32eb246e",
+        "42bdd146d1315a6ff1ed7bff4523b086e153c00c8e9596451be49e189a7bc3cd",
+        "a93f0bb1fef1e5d233c04cb5037d82bd6ae58c60ed4958143b7084f4fecf5890",
+        "d10151647b600a8b7af60eb4c9d4b56987237b22f56348df4021ca96c4884936",
+        "fabec7d5cbff195411decbc8432fe1b801fdb796d1977169ab33306e0ac5c6df"
+      ],
+      "research_audit_head": "d34278b4c50e6771e7bf6255f2491e553bc4b4bfa0284566cf4fa5e711dbdf8b",
+      "research_followup": {
+        "action": "find_corroborating_official_terms",
+        "document": "2d20e7fee528c4efbb5626aa73e76240a2735a227f53e4c10fb29bba641741d0",
+        "missing": [
+          "currency",
+          "distribution_amount",
+          "pay_date",
+          "record_date"
+        ],
+        "published": "2025-02-27"
+      },
+      "revision": "1baeee5f2bc46c4e8bc1b193d792eb004173765def63982872cbe757569e73da",
+      "scope_complete": false,
+      "search_continuation": {
+        "blocked_hosts": [],
+        "frontier": [],
+        "state": "waiting_sources"
+      },
+      "search_stop": "no_new_permitted_leads",
+      "state": "human_review_required",
+      "ticker": "TCPC",
+      "window": [
+        "2025-02-27",
+        "2025-02-27"
+      ]
+    },
+    {
+      "action_type": "SPECIAL_CASH_DIVIDEND",
+      "case_id": "1a22cab40057cb2e8f8a8d05bd6a299ac79d7b3bf44a67ef99b68f7a89538f86",
+      "documents": [
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "context_assessment": {
+            "action_type": "SPECIAL_CASH_DIVIDEND",
+            "cached": false,
+            "called": true,
+            "document_sha256": "8b2859647ef7823193de319220c52b447b54b10a05239d3bc3973e91de4cc0cc",
+            "field_rejections": {},
+            "input_tokens": 616,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "currency",
+              "ex_date"
+            ],
+            "output_tokens": 146,
+            "prompt_sha256": "a8197b34ec39764a296aa5df251d8112e0bb9f497a351d72960e4326518e178e",
+            "proposed_terms": {
+              "amount_per_share": {
+                "alignment": "model_field_quote",
+                "quote": "special dividend of $0.04 per share",
+                "span": [
+                  2930,
+                  2965
+                ],
+                "value": "0.04"
+              },
+              "payment_date": {
+                "alignment": "model_field_quote",
+                "quote": "March 31, 2025",
+                "span": [
+                  2983,
+                  2997
+                ],
+                "value": "2025-03-31"
+              },
+              "record_date": {
+                "alignment": "model_field_quote",
+                "quote": "March 17, 2025",
+                "span": [
+                  3055,
+                  3069
+                ],
+                "value": "2025-03-17"
+              }
+            },
+            "quote": "announcing the declaration of a first quarter regular dividend of $0.25 per share and a special dividend of $0.04 per share, both payable on March 31, 2025 to stockholders of record as of the close of business on March 17, 2025",
+            "rejected_terms": [],
+            "span": [
+              2842,
+              3069
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "925e5bdb73f34bf09ddff660bb5c2351"
+          },
+          "document_review": {
+            "receipt_id": "925e5bdb73f34bf09ddff660bb5c2351",
+            "route": "SPECIAL_CASH_DIVIDEND",
+            "status": "completed"
+          },
+          "issues": [
+            "rule_model_conflict"
+          ],
+          "missing_terms": [],
+          "model_events": [
+            {
+              "component": "special_dividend",
+              "fields": {
+                "amount_per_share": {
+                  "value": "0.04"
+                },
+                "payment_date": {
+                  "value": "2025-03-31"
+                },
+                "record_date": {
+                  "value": "2025-03-17"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "publication_date": "2025-02-27",
+          "rule_events": [
+            {
+              "component": "special_dividend",
+              "fields": {
+                "amount_per_share": {
+                  "value": "0.25"
+                },
+                "is_special": {
+                  "value": true
+                },
+                "payment_date": {
+                  "value": "2025-03-31"
+                },
+                "record_date": {
+                  "value": "2025-03-17"
+                },
+                "share_class": {
+                  "value": "COMMON"
+                },
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "8b2859647ef7823193de319220c52b447b54b10a05239d3bc3973e91de4cc0cc",
+          "url": "https://www.sec.gov/Archives/edgar/data/1370755/000095017025028392/tcpc-20250227.htm"
+        },
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "context_assessment": {
+            "action_type": "SPECIAL_CASH_DIVIDEND",
+            "cached": false,
+            "called": true,
+            "document_sha256": "de5824a4adf2f6420faa684827da6aff703367f3eefbcef7992b01da3e953f6e",
+            "field_rejections": {
+              "currency": [
+                "quote_not_unique_in_passage"
+              ]
+            },
+            "input_tokens": 900,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "ex_date"
+            ],
+            "output_tokens": 172,
+            "prompt_sha256": "2250cd29fc6933f3c72712037ced6a40053697993a98057068853cbc60052eef",
+            "proposed_terms": {
+              "amount_per_share": {
+                "alignment": "model_field_quote",
+                "quote": "special dividend of $0.04 per share",
+                "span": [
+                  2425,
+                  2460
+                ],
+                "value": "0.04"
+              },
+              "payment_date": {
+                "alignment": "model_field_quote",
+                "quote": "payable on March 31, 2025",
+                "span": [
+                  2467,
+                  2492
+                ],
+                "value": "2025-03-31"
+              },
+              "record_date": {
+                "alignment": "model_field_quote",
+                "quote": "record as of the close of business on March 17, 2025",
+                "span": [
+                  2512,
+                  2564
+                ],
+                "value": "2025-03-17"
+              }
+            },
+            "quote": "On February 27, 2025, our Board of Directors declared a first quarter dividend of $0.25 per share and a special dividend of $0.04 per share, both payable on March 31, 2025 to stockholders of record as of the close of business on March 17, 2025.",
+            "rejected_terms": [
+              "currency:quote_not_unique_in_passage"
+            ],
+            "span": [
+              2321,
+              2565
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "b387c25985c848d3a03e65a249590bd0"
+          },
+          "document_review": {
+            "receipt_id": "b387c25985c848d3a03e65a249590bd0",
+            "route": "SPECIAL_CASH_DIVIDEND",
+            "status": "completed"
+          },
+          "issues": [
+            "model_grounding_incomplete",
+            "rule_model_conflict"
+          ],
+          "missing_terms": [],
+          "model_events": [
+            {
+              "component": "special_dividend",
+              "fields": {
+                "amount_per_share": {
+                  "value": "0.04"
+                },
+                "payment_date": {
+                  "value": "2025-03-31"
+                },
+                "record_date": {
+                  "value": "2025-03-17"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "publication_date": "2025-02-27",
+          "rule_events": [
+            {
+              "component": "special_dividend",
+              "fields": {
+                "amount_per_share": {
+                  "value": "0.25"
+                },
+                "is_special": {
+                  "value": true
+                },
+                "payment_date": {
+                  "value": "2024-12-31"
+                },
+                "record_date": {
+                  "value": "2025-03-17"
+                },
+                "share_class": {
+                  "value": "COMMON"
+                },
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "de5824a4adf2f6420faa684827da6aff703367f3eefbcef7992b01da3e953f6e",
+          "url": "https://www.sec.gov/Archives/edgar/data/1370755/000095017025028392/tcpc-ex99_1.htm"
+        },
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "context_assessment": {
+            "action_type": "SPECIAL_CASH_DIVIDEND",
+            "cached": false,
+            "called": true,
+            "document_sha256": "333cfd856a835690a778c234c8b755543ceb5b103dd9bc3f52412c77982460de",
+            "field_rejections": {
+              "currency": [
+                "quote_not_unique_in_passage"
+              ],
+              "record_date": [
+                "quote_must_contain_one_date"
+              ]
+            },
+            "input_tokens": 598,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "ex_date"
+            ],
+            "output_tokens": 152,
+            "prompt_sha256": "391dc5cb1cb4255a57941f6edf85a117a76ec8e285d65c69c153a683d755767d",
+            "proposed_terms": {
+              "amount_per_share": {
+                "alignment": "model_field_quote",
+                "quote": "special dividend of $0.04 per share",
+                "span": [
+                  4118,
+                  4153
+                ],
+                "value": "0.04"
+              },
+              "payment_date": {
+                "alignment": "model_field_quote",
+                "quote": "March 31, 2025",
+                "span": [
+                  4171,
+                  4185
+                ],
+                "value": "2025-03-31"
+              }
+            },
+            "quote": "announcing the declaration of a first quarter regular dividend of $0.25 per share and a special dividend of $0.04 per share, both payable on March 31, 2025 to stockholders of record as of the close of business on March 17 , 2025",
+            "rejected_terms": [
+              "currency:quote_not_unique_in_passage",
+              "record_date:quote_must_contain_one_date"
+            ],
+            "span": [
+              4030,
+              4258
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "0593a94189744a699e04848cb258922b"
+          },
+          "document_review": {
+            "receipt_id": "0593a94189744a699e04848cb258922b",
+            "route": "SPECIAL_CASH_DIVIDEND",
+            "status": "completed"
+          },
+          "issues": [
+            "model_grounding_incomplete",
+            "rule_model_conflict"
+          ],
+          "missing_terms": [],
+          "model_events": [
+            {
+              "component": "special_dividend",
+              "fields": {
+                "amount_per_share": {
+                  "value": "0.04"
+                },
+                "payment_date": {
+                  "value": "2025-03-31"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "publication_date": "2025-02-27",
+          "rule_events": [
+            {
+              "component": "special_dividend",
+              "fields": {
+                "amount_per_share": {
+                  "value": "0.25"
+                },
+                "is_special": {
+                  "value": true
+                },
+                "payment_date": {
+                  "value": "2025-03-31"
+                },
+                "share_class": {
+                  "value": "COMMON"
+                },
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "333cfd856a835690a778c234c8b755543ceb5b103dd9bc3f52412c77982460de",
+          "url": "https://www.sec.gov/Archives/edgar/data/1370755/000113322825001616/brtc-efp14829_8k.htm"
+        },
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "context_assessment": {
+            "cached": false,
+            "called": false,
+            "input_tokens": null,
+            "model_id": "deepseek-v4.1-flash",
+            "output_tokens": null,
+            "prompt_sha256": "1c10fc65cc61791fb5f07b843e5089d7f9db7f9823037ff9f1b18d7d8d78ca46",
+            "reason": "shared_budget_exhausted",
+            "status": "unavailable",
+            "usage_event_id": "f74b6460d17148119e1e4fe0581a7b62"
+          },
+          "document_review": {
+            "receipt_id": "f74b6460d17148119e1e4fe0581a7b62",
+            "route": "SPECIAL_CASH_DIVIDEND",
+            "status": "not_required"
+          },
+          "issues": [],
+          "missing_terms": [],
+          "model_events": [],
+          "publication_date": "2025-02-27",
+          "rule_events": [
+            {
+              "component": "special_dividend",
+              "fields": {
+                "amount_per_share": {
+                  "value": "0.25"
+                },
+                "is_special": {
+                  "value": true
+                },
+                "payment_date": {
+                  "value": "2024-12-31"
+                },
+                "share_class": {
+                  "value": "COMMON"
+                },
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "9063b36c070fb2c001aaa74d36333961bb65090e060cdc06b84bfd92fc744989",
+          "url": "https://www.sec.gov/Archives/edgar/data/1370755/000113322825001616/brtc-efp14829_ex991.htm"
+        },
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "context_assessment": null,
+          "document_review": {
+            "receipt_id": null,
+            "route": "SPECIAL_CASH_DIVIDEND",
+            "status": "not_required"
+          },
+          "issues": [],
+          "missing_terms": [],
+          "model_events": [],
+          "publication_date": "2025-02-27",
+          "rule_events": [
+            {
+              "component": "special_dividend",
+              "fields": {
+                "amount_per_share": {
+                  "value": "0.25"
+                },
+                "is_special": {
+                  "value": true
+                },
+                "payment_date": {
+                  "value": "2024-12-31"
+                },
+                "record_date": {
+                  "value": "2025-03-17"
+                },
+                "share_class": {
+                  "value": "COMMON"
+                },
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "511e80bada5154099f73d62cdfcb510649d10652637054b75306ba1ab1172a1b",
+          "url": "https://investors.tcpcapital.com/investor-relations/press-releases/press-release-details/2025/CORRECTING-and-REPLACING-BlackRock-TCP-Capital-Corp.-Announces-2024-Financial-Results-Including-Fourth-Quarter-Net-Investment-Income-of-0.40-Per-Share-Declares-First-Quarter-Dividend-of-0.25-Per-Share-and-a-Special-Dividend-of-0.04-Per-Share/default.aspx"
+        },
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "context_assessment": null,
+          "document_review": {
+            "receipt_id": null,
+            "route": "SPECIAL_CASH_DIVIDEND",
+            "status": "not_required"
+          },
+          "issues": [],
+          "missing_terms": [],
+          "model_events": [],
+          "publication_date": "2025-02-27",
+          "rule_events": [
+            {
+              "component": "special_dividend",
+              "fields": {
+                "amount_per_share": {
+                  "value": "0.34"
+                },
+                "is_special": {
+                  "value": true
+                },
+                "payment_date": {
+                  "value": "2024-12-31"
+                },
+                "record_date": {
+                  "value": "2025-03-17"
+                },
+                "share_class": {
+                  "value": "COMMON"
+                },
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "122e15340d259789b2bd56c32796a40bb4e56e72e9026307273fc9a7c68030c2",
+          "url": "https://investors.tcpcapital.com/investor-relations/press-releases/press-release-details/2025/BlackRock-TCP-Capital-Corp.-Announces-2024-Financial-Results-Including-Fourth-Quarter-Net-Investment-Income-of-0.40-Per-Share-Declares-First-Quarter-Dividend-of-0.25-Per-Share-and-a-Special-Dividend-of-0.04-Per-Share/default.aspx"
+        }
+      ],
+      "issues": [
+        {
+          "documents": [
+            "122e15340d259789b2bd56c32796a40bb4e56e72e9026307273fc9a7c68030c2",
+            "333cfd856a835690a778c234c8b755543ceb5b103dd9bc3f52412c77982460de",
+            "511e80bada5154099f73d62cdfcb510649d10652637054b75306ba1ab1172a1b",
+            "8b2859647ef7823193de319220c52b447b54b10a05239d3bc3973e91de4cc0cc",
+            "9063b36c070fb2c001aaa74d36333961bb65090e060cdc06b84bfd92fc744989",
+            "de5824a4adf2f6420faa684827da6aff703367f3eefbcef7992b01da3e953f6e"
+          ],
+          "field": "amount_per_share",
+          "reason": "official_terms_conflict"
+        },
+        {
+          "documents": [
+            "122e15340d259789b2bd56c32796a40bb4e56e72e9026307273fc9a7c68030c2",
+            "333cfd856a835690a778c234c8b755543ceb5b103dd9bc3f52412c77982460de",
+            "511e80bada5154099f73d62cdfcb510649d10652637054b75306ba1ab1172a1b",
+            "8b2859647ef7823193de319220c52b447b54b10a05239d3bc3973e91de4cc0cc",
+            "9063b36c070fb2c001aaa74d36333961bb65090e060cdc06b84bfd92fc744989",
+            "de5824a4adf2f6420faa684827da6aff703367f3eefbcef7992b01da3e953f6e"
+          ],
+          "field": "payment_date",
+          "reason": "official_terms_conflict"
+        },
+        {
+          "reason": "rule_model_conflict",
+          "sha256": "8b2859647ef7823193de319220c52b447b54b10a05239d3bc3973e91de4cc0cc",
+          "url": "https://www.sec.gov/Archives/edgar/data/1370755/000095017025028392/tcpc-20250227.htm"
+        },
+        {
+          "reason": "model_grounding_incomplete",
+          "sha256": "de5824a4adf2f6420faa684827da6aff703367f3eefbcef7992b01da3e953f6e",
+          "url": "https://www.sec.gov/Archives/edgar/data/1370755/000095017025028392/tcpc-ex99_1.htm"
+        },
+        {
+          "reason": "rule_model_conflict",
+          "sha256": "de5824a4adf2f6420faa684827da6aff703367f3eefbcef7992b01da3e953f6e",
+          "url": "https://www.sec.gov/Archives/edgar/data/1370755/000095017025028392/tcpc-ex99_1.htm"
+        },
+        {
+          "reason": "model_grounding_incomplete",
+          "sha256": "333cfd856a835690a778c234c8b755543ceb5b103dd9bc3f52412c77982460de",
+          "url": "https://www.sec.gov/Archives/edgar/data/1370755/000113322825001616/brtc-efp14829_8k.htm"
+        },
+        {
+          "reason": "rule_model_conflict",
+          "sha256": "333cfd856a835690a778c234c8b755543ceb5b103dd9bc3f52412c77982460de",
+          "url": "https://www.sec.gov/Archives/edgar/data/1370755/000113322825001616/brtc-efp14829_8k.htm"
+        }
+      ],
+      "latest_known_candidate_publication": "2025-02-27",
+      "official_verdict": null,
+      "open_review_ids": [
+        "019898958081c4e5c0a5f43de752bb692a111f9424ddf9ece9c6ce935a3a7fac",
+        "39bff444351a1f5f37c3d434958080bf2d0d7b63ff46e54dc9a3b9a6c5a167d9",
+        "734787f06f776ec74b060463b8caacd7132729121c0722ecf20836f6175a1853",
+        "89ea03d3fdb0fef2537a6696a417a769eb2a676d0cc15315da5c7f6a737c6a6e",
+        "cc3ecb8b657aa46667d47fcd8535456a7f483955897d67b114084e9653228492",
+        "d11ccf3e5307147cb89862daf22249a1e9a77d8cb0dd351227c8fd92c54011e9",
+        "e36e9e3b8430e6e0a0fa8204d3089e31d52c27db62430ed1962390dca345d722"
+      ],
+      "research_audit_head": "2a5c64c63a7160ca7f2154640044f7974085a98481fe5a84b49c6c43fbb22887",
+      "research_followup": {
+        "action": "resolve_evidence_conflict",
+        "document": "8b2859647ef7823193de319220c52b447b54b10a05239d3bc3973e91de4cc0cc",
+        "event_key": "4e8e2f63f2f4aab4e8545c51f8a78cbbd619ca703ddcea9d2bdd40faba28fa12",
+        "fields": {
+          "amount_per_share": "0.25",
+          "is_special": true,
+          "payment_date": "2025-03-31",
+          "record_date": "2025-03-17",
+          "share_class": "COMMON",
+          "status": "announced"
+        },
+        "missing": [
+          "currency",
+          "ex_date"
+        ],
+        "published": "2025-02-27"
+      },
+      "revision": "13db6fd62054afbba65cd8d676ec3c3c489e16b4d8e785a1bfe80f60a5c313a2",
+      "scope_complete": false,
+      "search_continuation": {
+        "blocked_hosts": [],
+        "frontier": [],
+        "state": "waiting_sources"
+      },
+      "search_stop": "no_new_permitted_leads",
+      "state": "human_review_required",
+      "ticker": "TCPC",
+      "window": [
+        "2025-02-27",
+        "2025-02-27"
+      ]
+    }
+  ],
+  "task_count": 1
+}

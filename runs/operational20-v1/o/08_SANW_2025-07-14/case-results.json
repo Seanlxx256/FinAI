@@ -1,0 +1,212 @@
+{
+  "cases": [
+    {
+      "action_type": "DELISTING",
+      "case_id": "01341d9c7f879079f3fd15136749c9dfbec525e00cac5331a0fffaf682d66dc5",
+      "documents": [
+        {
+          "action_type": "DELISTING",
+          "context_assessment": {
+            "action_type": "DELISTING",
+            "cached": false,
+            "called": true,
+            "document_sha256": "a82368f4711ccea937da8ae6a636c548e310b3cb0b02f6639a5d7c64a3e8530a",
+            "field_rejections": {},
+            "input_tokens": 599,
+            "kind": "unclear",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "affected_exchange",
+              "delisting_effective_date",
+              "effective_date",
+              "exchange",
+              "last_trading_date"
+            ],
+            "output_tokens": 91,
+            "prompt_sha256": "8b52a68c2956d7a896becfe497c8face98bfea57734a354a4aaabaf49b434974",
+            "proposed_terms": {},
+            "quote": "Securities registered pursuant to Section 12(b) of the Act: Title of each class Trading Symbol(s) Name of each exchange on which registered Common Stock, par value $0.001 per share SANW The Nasdaq Capital Market",
+            "rejected_terms": [],
+            "span": [
+              1345,
+              1556
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "f8535f3278e749249d41a39186c000a7"
+          },
+          "document_review": {
+            "receipt_id": "f8535f3278e749249d41a39186c000a7",
+            "route": "DELISTING",
+            "status": "completed"
+          },
+          "issues": [],
+          "missing_terms": [],
+          "model_events": [],
+          "publication_date": "2025-07-14",
+          "rule_events": [
+            {
+              "component": "delisting",
+              "fields": {
+                "exchange": {
+                  "value": "Nasdaq"
+                },
+                "reason": {
+                  "value": "provisions: ☐ Written communications pursuant to Rule 425 under the Securities Act (17 CFR 230"
+                },
+                "security": {
+                  "value": "common stock"
+                },
+                "status": {
+                  "value": "announced"
+                },
+                "voluntary": {
+                  "value": true
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "a82368f4711ccea937da8ae6a636c548e310b3cb0b02f6639a5d7c64a3e8530a",
+          "url": "https://www.sec.gov/Archives/edgar/data/1477246/000164117225019525/form8-k.htm"
+        },
+        {
+          "action_type": "DELISTING",
+          "context_assessment": {
+            "action_type": "DELISTING",
+            "cached": false,
+            "called": true,
+            "document_sha256": "417b7f0bde746b87ea1e4f1dd48b92ea6067773e99deb37f7d0f999989b985c7",
+            "field_rejections": {
+              "exchange": [
+                "quote_not_unique_in_passage"
+              ]
+            },
+            "input_tokens": 480,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "delisting_effective_date",
+              "effective_date",
+              "last_trading_date"
+            ],
+            "output_tokens": 140,
+            "prompt_sha256": "282af6e97bd7bb4bb7b0bb7d863e2fc39d7d06798ef141b4953a2cb1cc61ffd1",
+            "proposed_terms": {
+              "affected_exchange": {
+                "alignment": "model_field_quote",
+                "quote": "The Nasdaq Capital Market",
+                "span": [
+                  332,
+                  357
+                ],
+                "value": "The Nasdaq Capital Market"
+              }
+            },
+            "quote": "S&W Announces Voluntary Delisting from Nasdaq and SEC Deregistration Longmont, Colorado – July 14, 2025 – S&W Seed Company (Nasdaq: SANW) (“S&W or the “Company”) today announced that its board of directors (the “Board”) approved the voluntarily delisting of the Company’s common stock from The Nasdaq Capital Market",
+            "rejected_terms": [
+              "exchange:quote_not_unique_in_passage"
+            ],
+            "span": [
+              42,
+              357
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "4527bead063944d2ae2df5f20d09d965"
+          },
+          "document_review": {
+            "receipt_id": "4527bead063944d2ae2df5f20d09d965",
+            "route": "DELISTING",
+            "status": "completed"
+          },
+          "issues": [
+            "model_grounding_incomplete"
+          ],
+          "missing_terms": [],
+          "model_events": [
+            {
+              "component": "delisting",
+              "fields": {
+                "affected_exchange": {
+                  "value": "The Nasdaq Capital Market"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "publication_date": "2025-07-14",
+          "rule_events": [
+            {
+              "component": "delisting",
+              "fields": {
+                "exchange": {
+                  "value": "Nasdaq"
+                },
+                "reason": {
+                  "value": "the delisting of the Company’s common stock from The Nasdaq Capital Market, the Company intends to file a Form 15 with the SEC on or about August 4, 2025 to suspend its reporting obligations under the Exchange Act"
+                },
+                "security": {
+                  "value": "common stock"
+                },
+                "status": {
+                  "value": "announced"
+                },
+                "voluntary": {
+                  "value": true
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "417b7f0bde746b87ea1e4f1dd48b92ea6067773e99deb37f7d0f999989b985c7",
+          "url": "https://www.sec.gov/Archives/edgar/data/1477246/000164117225019525/ex99-1.htm"
+        }
+      ],
+      "issues": [
+        {
+          "reason": "model_grounding_incomplete",
+          "sha256": "417b7f0bde746b87ea1e4f1dd48b92ea6067773e99deb37f7d0f999989b985c7",
+          "url": "https://www.sec.gov/Archives/edgar/data/1477246/000164117225019525/ex99-1.htm"
+        }
+      ],
+      "latest_known_candidate_publication": "2025-07-14",
+      "official_verdict": null,
+      "open_review_ids": [
+        "26acb6fc0b2223d2d4a490af92b5453fec274da6ba2811850b3ba0118ad4dbb8"
+      ],
+      "research_audit_head": "848ec0d199023f8e27687852d59d3c50c51504073c91762bc84063d66bef3e42",
+      "research_followup": {
+        "action": "find_corroborating_official_terms",
+        "document": "a82368f4711ccea937da8ae6a636c548e310b3cb0b02f6639a5d7c64a3e8530a",
+        "event_key": "2270fcc17de93060c07f8a2537e35971e45d5affc7a9432c17603725c8d49737",
+        "fields": {
+          "exchange": "Nasdaq",
+          "reason": "provisions: ☐ Written communications pursuant to Rule 425 under the Securities Act (17 CFR 230",
+          "security": "common stock",
+          "status": "announced",
+          "voluntary": true
+        },
+        "missing": [
+          "affected_exchange",
+          "delisting_effective_date",
+          "last_trading_date"
+        ],
+        "published": "2025-07-14"
+      },
+      "revision": "76cb474384bf60bcb12b5af4cd1713a31a2fea31017650dcd34f1ed76fb83930",
+      "scope_complete": false,
+      "search_continuation": {
+        "blocked_hosts": [],
+        "frontier": [],
+        "state": "waiting_sources"
+      },
+      "search_stop": "no_new_permitted_leads",
+      "state": "human_review_required",
+      "ticker": "SANW",
+      "window": [
+        "2025-07-14",
+        "2025-07-14"
+      ]
+    }
+  ],
+  "task_count": 1
+}

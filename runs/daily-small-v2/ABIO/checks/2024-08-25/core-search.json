@@ -1,0 +1,419 @@
+{
+  "proposals": [],
+  "policy": {
+    "version": "daily-original-chain-v1",
+    "required_sources": [
+      "sec",
+      "issuer_official"
+    ],
+    "source_scope": "Original SEC and verified issuer official sources. No answer URLs or future disclosure schedule.",
+    "daily": {
+      "overlap_days": 1,
+      "followup_interval_days": 1
+    },
+    "issuers": {
+      "BGSF": {
+        "cik": "0001474903",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "FF": {
+        "cik": "0001337298",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "ABIO": {
+        "cik": "0000907654",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": [],
+        "name": "Oruka Therapeutics, Inc."
+      }
+    },
+    "workflow_mode": "daily"
+  },
+  "source_checks": [
+    {
+      "source_id": "sec",
+      "success": true,
+      "window_complete": true,
+      "pagination_complete": true,
+      "parse_complete": true,
+      "budget_exhausted": false,
+      "scope_basis": "original_full_chain_bounded_capture",
+      "missing_origin": false,
+      "details": {
+        "scope": "EDGAR blind multi-CA filings and exhibits",
+        "complete": false,
+        "identity_source": "registered_cohort",
+        "cik": "907654",
+        "identity_sha256": "e1ee87b02ca085b10543068fac093592d740a4919ca8c7eec03ce10f77974f73",
+        "status": "examined",
+        "matching_filings": 3,
+        "filings_attempted": 3,
+        "recent_list_oldest": "2010-01-11",
+        "older_index_not_examined": true,
+        "start_precedes_recent": false,
+        "budget_limited": false,
+        "max_documents_per_filing": 12,
+        "filings": [
+          {
+            "filed": "2024-08-23",
+            "form": "8-K",
+            "items": "5.07,8.01,9.01",
+            "accession": "0001213900-24-072251",
+            "primary_document": "ea021219701-8k_arcabio.htm",
+            "selected": true
+          },
+          {
+            "filed": "2024-08-16",
+            "form": "425",
+            "items": "",
+            "accession": "0001213900-24-070266",
+            "primary_document": "ea0211617-8k425_arcabio.htm",
+            "selected": true
+          },
+          {
+            "filed": "2024-08-16",
+            "form": "8-K",
+            "items": "8.01,9.01",
+            "accession": "0001213900-24-070263",
+            "primary_document": "ea0211617-8k425_arcabio.htm",
+            "selected": true
+          }
+        ],
+        "window_start": "2024-08-16",
+        "window_end": "2024-08-25",
+        "window_complete": true,
+        "pagination_complete": true,
+        "coverage_note": "Certified from actual submission/archive/index reads and document caps",
+        "parse_complete": true,
+        "expected_documents": 6,
+        "coverage_scope": "Configured EDGAR CA form set; all qualified documents in selected filings"
+      }
+    },
+    {
+      "source_id": "issuer_official",
+      "success": false,
+      "window_complete": false,
+      "pagination_complete": false,
+      "parse_complete": false,
+      "budget_exhausted": false,
+      "scope_basis": "original_full_chain_bounded_capture",
+      "missing_origin": true,
+      "details": {
+        "status": "not_examined",
+        "dated_articles": [],
+        "archive_pages": []
+      }
+    }
+  ],
+  "stop_reason": "SOURCE_BLOCKED",
+  "missing_fields": [],
+  "requests_used": 10,
+  "request_budget": 80,
+  "field_rejections": [],
+  "rejected_documents": [],
+  "original_chain": {
+    "task_id": "ABIO-2024-08-16-2024-08-25",
+    "input": {
+      "ticker": "ABIO",
+      "window_start": "2024-08-16",
+      "cutoff": "2024-08-25"
+    },
+    "cohort": "shared-core-runtime",
+    "completed_at": "2026-12-22T08:20:43Z",
+    "duration_s": 0.1,
+    "discovery": "SEC_FILINGS",
+    "company_name": "Oruka Therapeutics, Inc.",
+    "window": [
+      "2024-08-16",
+      "2024-08-25"
+    ],
+    "core_source_row": {
+      "ticker": "ABIO",
+      "sec": {
+        "scope": "EDGAR blind multi-CA filings and exhibits",
+        "complete": false,
+        "identity_source": "registered_cohort",
+        "cik": "907654",
+        "identity_sha256": "e1ee87b02ca085b10543068fac093592d740a4919ca8c7eec03ce10f77974f73",
+        "status": "examined",
+        "matching_filings": 3,
+        "filings_attempted": 3,
+        "recent_list_oldest": "2010-01-11",
+        "older_index_not_examined": true,
+        "start_precedes_recent": false,
+        "budget_limited": false,
+        "max_documents_per_filing": 12,
+        "filings": [
+          {
+            "filed": "2024-08-23",
+            "form": "8-K",
+            "items": "5.07,8.01,9.01",
+            "accession": "0001213900-24-072251",
+            "primary_document": "ea021219701-8k_arcabio.htm",
+            "selected": true
+          },
+          {
+            "filed": "2024-08-16",
+            "form": "425",
+            "items": "",
+            "accession": "0001213900-24-070266",
+            "primary_document": "ea0211617-8k425_arcabio.htm",
+            "selected": true
+          },
+          {
+            "filed": "2024-08-16",
+            "form": "8-K",
+            "items": "8.01,9.01",
+            "accession": "0001213900-24-070263",
+            "primary_document": "ea0211617-8k425_arcabio.htm",
+            "selected": true
+          }
+        ],
+        "window_start": "2024-08-16",
+        "window_end": "2024-08-25",
+        "window_complete": true,
+        "pagination_complete": true,
+        "coverage_note": "Certified from actual submission/archive/index reads and document caps",
+        "parse_complete": true,
+        "expected_documents": 6,
+        "coverage_scope": "Configured EDGAR CA form set; all qualified documents in selected filings"
+      },
+      "ir": {
+        "status": "not_examined",
+        "dated_articles": [],
+        "archive_pages": []
+      },
+      "candidates": [],
+      "review_leads": [],
+      "candidate_checks": [],
+      "documents_available": 6,
+      "attempt_counts": {
+        "CACHED": 10
+      },
+      "attempts": [
+        {
+          "seq": 1,
+          "route_version": "shared-ca-sec",
+          "step": "sec_submissions",
+          "source_type": "REGULATOR",
+          "url": "https://data.sec.gov/submissions/CIK0000907654.json",
+          "outcome": "CACHED",
+          "elapsed_ms": 2,
+          "http_status": 200,
+          "detail": "snapshot age 0.0h",
+          "from_cache": true,
+          "document": {
+            "doc_id": "948a3fba7d3b9166",
+            "sha256": "e1ee87b02ca085b10543068fac093592d740a4919ca8c7eec03ce10f77974f73",
+            "published": null,
+            "fetched_at": "2026-12-22T08:20:16+00:00",
+            "accession": "",
+            "content_quality": "ok"
+          }
+        },
+        {
+          "seq": 2,
+          "route_version": "shared-ca-sec",
+          "step": "sec_filing_index",
+          "source_type": "REGULATOR",
+          "url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072251/index.json",
+          "outcome": "CACHED",
+          "elapsed_ms": 1,
+          "http_status": 200,
+          "detail": "snapshot age 0.0h",
+          "from_cache": true,
+          "document": {
+            "doc_id": "c54699aea4032f1e",
+            "sha256": "8f2249a79ecdffb67e70df78d2f889d8b1a68b1e801d7271f8d6556f65b0eb49",
+            "published": null,
+            "fetched_at": "2026-12-22T08:20:36+00:00",
+            "accession": "",
+            "content_quality": "ok"
+          }
+        },
+        {
+          "seq": 3,
+          "route_version": "shared-ca-sec",
+          "step": "sec_exhibit_document",
+          "source_type": "REGULATOR",
+          "url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072251/ea021219701-8k_arcabio.htm",
+          "outcome": "CACHED",
+          "elapsed_ms": 3,
+          "http_status": 200,
+          "detail": "snapshot age 0.0h",
+          "from_cache": true,
+          "document": {
+            "doc_id": "b32e63f1f45cb57e",
+            "sha256": "ab5eba31325287f8432023becb0d8cfd6c0fb5928f1ff05ea70fcdeae9b2c807",
+            "published": "2024-08-23",
+            "fetched_at": "2026-12-22T08:20:37+00:00",
+            "accession": "0001213900-24-072251",
+            "content_quality": "ok"
+          }
+        },
+        {
+          "seq": 4,
+          "route_version": "shared-ca-sec",
+          "step": "sec_exhibit_document",
+          "source_type": "REGULATOR",
+          "url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024072251/ea021219701ex99-1_arcabio.htm",
+          "outcome": "CACHED",
+          "elapsed_ms": 3,
+          "http_status": 200,
+          "detail": "snapshot age 0.0h",
+          "from_cache": true,
+          "document": {
+            "doc_id": "a6db5c182a64d357",
+            "sha256": "28fd04f392031440efc95d1cd462f6198f1a0a4c7851f126d1e6a4666847f55b",
+            "published": "2024-08-23",
+            "fetched_at": "2026-12-22T08:20:39+00:00",
+            "accession": "0001213900-24-072251",
+            "content_quality": "ok"
+          }
+        },
+        {
+          "seq": 5,
+          "route_version": "shared-ca-sec",
+          "step": "sec_filing_index",
+          "source_type": "REGULATOR",
+          "url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024070266/index.json",
+          "outcome": "CACHED",
+          "elapsed_ms": 1,
+          "http_status": 200,
+          "detail": "snapshot age 0.0h",
+          "from_cache": true,
+          "document": {
+            "doc_id": "91927fd3024b72eb",
+            "sha256": "987ea2006eb6912cfb509f9d0b8bea06b0ad60bdbeaa4918ba61159373121ad7",
+            "published": null,
+            "fetched_at": "2026-12-22T08:20:20+00:00",
+            "accession": "",
+            "content_quality": "ok"
+          }
+        },
+        {
+          "seq": 6,
+          "route_version": "shared-ca-sec",
+          "step": "sec_exhibit_document",
+          "source_type": "REGULATOR",
+          "url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024070266/ea0211617-8k425_arcabio.htm",
+          "outcome": "CACHED",
+          "elapsed_ms": 3,
+          "http_status": 200,
+          "detail": "snapshot age 0.0h",
+          "from_cache": true,
+          "document": {
+            "doc_id": "95e72ac31b69df92",
+            "sha256": "4a2bb96c412e1bb8926db96659546b8ed9305002d8f9d81e7a4d6f2b566f08cd",
+            "published": "2024-08-16",
+            "fetched_at": "2026-12-22T08:20:21+00:00",
+            "accession": "0001213900-24-070266",
+            "content_quality": "ok"
+          }
+        },
+        {
+          "seq": 7,
+          "route_version": "shared-ca-sec",
+          "step": "sec_exhibit_document",
+          "source_type": "REGULATOR",
+          "url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024070266/ea021161701ex99-1_arcabio.htm",
+          "outcome": "CACHED",
+          "elapsed_ms": 2,
+          "http_status": 200,
+          "detail": "snapshot age 0.0h",
+          "from_cache": true,
+          "document": {
+            "doc_id": "7d69540d2e3fbdb8",
+            "sha256": "1025235a43f8bbd2fe25ce01756f297f9ea5445eccce15bf4cc001f0abfcd484",
+            "published": "2024-08-16",
+            "fetched_at": "2026-12-22T08:20:23+00:00",
+            "accession": "0001213900-24-070266",
+            "content_quality": "ok"
+          }
+        },
+        {
+          "seq": 8,
+          "route_version": "shared-ca-sec",
+          "step": "sec_filing_index",
+          "source_type": "REGULATOR",
+          "url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024070263/index.json",
+          "outcome": "CACHED",
+          "elapsed_ms": 1,
+          "http_status": 200,
+          "detail": "snapshot age 0.0h",
+          "from_cache": true,
+          "document": {
+            "doc_id": "f8f647530085f11f",
+            "sha256": "8ba02c26d19ab13c1fd99f6f94f7adb0ebf973d9c77c87846fab920271606cdc",
+            "published": null,
+            "fetched_at": "2026-12-22T08:20:25+00:00",
+            "accession": "",
+            "content_quality": "ok"
+          }
+        },
+        {
+          "seq": 9,
+          "route_version": "shared-ca-sec",
+          "step": "sec_exhibit_document",
+          "source_type": "REGULATOR",
+          "url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024070263/ea0211617-8k425_arcabio.htm",
+          "outcome": "CACHED",
+          "elapsed_ms": 2,
+          "http_status": 200,
+          "detail": "snapshot age 0.0h",
+          "from_cache": true,
+          "document": {
+            "doc_id": "0e76fedd26fecee5",
+            "sha256": "1225af52140093ef4c4cc998ac13ebd7f60e338e2d2e43ce4271ebda3ba51600",
+            "published": "2024-08-16",
+            "fetched_at": "2026-12-22T08:20:26+00:00",
+            "accession": "0001213900-24-070263",
+            "content_quality": "ok"
+          }
+        },
+        {
+          "seq": 10,
+          "route_version": "shared-ca-sec",
+          "step": "sec_exhibit_document",
+          "source_type": "REGULATOR",
+          "url": "https://www.sec.gov/Archives/edgar/data/907654/000121390024070263/ea021161701ex99-1_arcabio.htm",
+          "outcome": "CACHED",
+          "elapsed_ms": 2,
+          "http_status": 200,
+          "detail": "snapshot age 0.0h",
+          "from_cache": true,
+          "document": {
+            "doc_id": "6cd6d87065e63d1c",
+            "sha256": "1025235a43f8bbd2fe25ce01756f297f9ea5445eccce15bf4cc001f0abfcd484",
+            "published": "2024-08-16",
+            "fetched_at": "2026-12-22T08:20:28+00:00",
+            "accession": "0001213900-24-070263",
+            "content_quality": "ok"
+          }
+        }
+      ]
+    },
+    "core_origin_proofs": {},
+    "core_source_confirmations": [],
+    "documents": [],
+    "routing": {
+      "families": [],
+      "scores": {},
+      "router_mode": "none",
+      "router_receipt": {},
+      "reasons": [
+        "no_corporate_action_detected"
+      ]
+    },
+    "family_runs": [],
+    "predictions": [],
+    "cases": []
+  },
+  "model_planning_contract": "original-profile-contract",
+  "run_mode": "live_original_full_chain"
+}

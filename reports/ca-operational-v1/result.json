@@ -1,0 +1,652 @@
+{
+  "status": "CONFIGURED_FUNCTIONAL_TESTS_PASS_SEARCH_ACCEPTANCE_NOT_PASSED",
+  "functional_tests": {
+    "passed": 81,
+    "failed": 0,
+    "skipped": 2,
+    "skip_reason": "Two existing experimental strict-contract tests were disabled before this task; no new skips."
+  },
+  "frozen_files_verified": 101,
+  "gt": {
+    "records": 20,
+    "delisting": {
+      "records": 10,
+      "required_complete": 3,
+      "required_incomplete": 7
+    },
+    "suspension": {
+      "records": 10,
+      "start_and_order_end_saved": 10,
+      "actual_resumption_unresolved": 10
+    },
+    "unmodified_other_announcements": 210,
+    "parent_frozen_unchanged": true
+  },
+  "runs": {
+    "operational20-v1": {
+      "mode": "initial_or_cold_retrieval",
+      "code_version": "operational20-v1",
+      "runtime_input": "ticker and date only",
+      "groups": {
+        "DELISTING": {
+          "executed": 10,
+          "event_found": 10,
+          "raw_groups": {
+            "C": 8,
+            "B": 1,
+            "A": 1
+          },
+          "full_score_publishable": true,
+          "gt_review_pending": 0
+        },
+        "TRADING_SUSPENSION": {
+          "executed": 10,
+          "event_found": 0,
+          "raw_groups": {
+            "C": 10
+          },
+          "full_score_publishable": false,
+          "gt_review_pending": 10
+        }
+      }
+    },
+    "operational20-v2": {
+      "mode": "initial_or_cold_retrieval",
+      "code_version": "operational20-v2",
+      "runtime_input": "ticker and date only",
+      "groups": {
+        "DELISTING": {
+          "executed": 10,
+          "event_found": 0,
+          "raw_groups": {
+            "C": 10
+          },
+          "full_score_publishable": true,
+          "gt_review_pending": 0
+        },
+        "TRADING_SUSPENSION": {
+          "executed": 10,
+          "event_found": 0,
+          "raw_groups": {
+            "C": 10
+          },
+          "full_score_publishable": false,
+          "gt_review_pending": 10
+        }
+      }
+    },
+    "operational20-v3": {
+      "mode": "warm_cache_retrieval",
+      "code_version": "operational20-v3",
+      "runtime_input": "ticker and date only",
+      "groups": {
+        "DELISTING": {
+          "executed": 10,
+          "event_found": 10,
+          "raw_groups": {
+            "C": 8,
+            "A": 2
+          },
+          "full_score_publishable": true,
+          "gt_review_pending": 0
+        },
+        "TRADING_SUSPENSION": {
+          "executed": 10,
+          "event_found": 0,
+          "raw_groups": {
+            "C": 10
+          },
+          "full_score_publishable": false,
+          "gt_review_pending": 10
+        }
+      }
+    }
+  },
+  "remaining_issues": [
+    {
+      "ticker": "INDV",
+      "action_type": "DELISTING",
+      "event_found": true,
+      "provisional_group": "C",
+      "mismatches": {
+        "affected_exchange": {
+          "gt": "London Stock Exchange",
+          "prediction": "LSE",
+          "gt_status": "PRESENT",
+          "predicted_status": "PRESENT"
+        },
+        "delisting_effective_date": {
+          "gt": null,
+          "prediction": "2025-07-25",
+          "gt_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_status": "PRESENT"
+        },
+        "last_trading_date": {
+          "gt": null,
+          "prediction": "2025-07-24",
+          "gt_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_status": "PRESENT"
+        }
+      }
+    },
+    {
+      "ticker": "TCON",
+      "action_type": "DELISTING",
+      "event_found": true,
+      "provisional_group": "C",
+      "mismatches": {
+        "delisting_effective_date": {
+          "gt": null,
+          "prediction": null,
+          "gt_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_status": "UNRESOLVED"
+        },
+        "last_trading_date": {
+          "gt": "2024-06-12",
+          "prediction": null,
+          "gt_status": "PRESENT",
+          "predicted_status": "UNRESOLVED"
+        }
+      }
+    },
+    {
+      "ticker": "SYRS",
+      "action_type": "DELISTING",
+      "event_found": true,
+      "provisional_group": "C",
+      "mismatches": {
+        "delisting_effective_date": {
+          "gt": "2025-03-20",
+          "prediction": "2025-01-06",
+          "gt_status": "PRESENT",
+          "predicted_status": "PRESENT"
+        },
+        "last_trading_date": {
+          "gt": null,
+          "prediction": null,
+          "gt_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+        }
+      }
+    },
+    {
+      "ticker": "SSRM",
+      "action_type": "DELISTING",
+      "event_found": true,
+      "provisional_group": "A",
+      "mismatches": {}
+    },
+    {
+      "ticker": "LASE",
+      "action_type": "DELISTING",
+      "event_found": true,
+      "provisional_group": "C",
+      "mismatches": {
+        "affected_exchange": {
+          "gt": "Nasdaq",
+          "prediction": null,
+          "gt_status": "PRESENT",
+          "predicted_status": "UNRESOLVED"
+        },
+        "delisting_effective_date": {
+          "gt": null,
+          "prediction": null,
+          "gt_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_status": "UNRESOLVED"
+        },
+        "last_trading_date": {
+          "gt": null,
+          "prediction": null,
+          "gt_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_status": "UNRESOLVED"
+        }
+      }
+    },
+    {
+      "ticker": "HYZN",
+      "action_type": "DELISTING",
+      "event_found": true,
+      "provisional_group": "C",
+      "mismatches": {
+        "delisting_effective_date": {
+          "gt": "2025-03-14",
+          "prediction": null,
+          "gt_status": "PRESENT",
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+        },
+        "last_trading_date": {
+          "gt": null,
+          "prediction": null,
+          "gt_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+        }
+      }
+    },
+    {
+      "ticker": "UPLD",
+      "action_type": "DELISTING",
+      "event_found": true,
+      "provisional_group": "A",
+      "mismatches": {}
+    },
+    {
+      "ticker": "GLBZ",
+      "action_type": "DELISTING",
+      "event_found": true,
+      "provisional_group": "C",
+      "mismatches": {
+        "last_trading_date": {
+          "gt": "2025-12-22",
+          "prediction": null,
+          "gt_status": "PRESENT",
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+        }
+      }
+    },
+    {
+      "ticker": "SANW",
+      "action_type": "DELISTING",
+      "event_found": true,
+      "provisional_group": "C",
+      "mismatches": {
+        "delisting_effective_date": {
+          "gt": "2025-08-04",
+          "prediction": null,
+          "gt_status": "PRESENT",
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+        },
+        "last_trading_date": {
+          "gt": null,
+          "prediction": null,
+          "gt_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+        }
+      }
+    },
+    {
+      "ticker": "AFIB",
+      "action_type": "DELISTING",
+      "event_found": true,
+      "provisional_group": "C",
+      "mismatches": {
+        "delisting_effective_date": {
+          "gt": null,
+          "prediction": "2024-05-09",
+          "gt_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "predicted_status": "PRESENT"
+        },
+        "last_trading_date": {
+          "gt": "2024-05-09",
+          "prediction": null,
+          "gt_status": "PRESENT",
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+        }
+      }
+    },
+    {
+      "ticker": "MGN",
+      "action_type": "TRADING_SUSPENSION",
+      "event_found": false,
+      "provisional_group": "GT_PENDING",
+      "mismatches": {
+        "affected_market": {
+          "gt": "US securities markets",
+          "prediction": null,
+          "gt_status": "PRESENT",
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+        },
+        "halt_start_at": {
+          "gt": "2026-12-14",
+          "prediction": null,
+          "gt_status": "PRESENT",
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+        },
+        "issuer_identity": {
+          "gt": {
+            "ticker": "MGN"
+          },
+          "prediction": null,
+          "gt_status": "PRESENT",
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+        },
+        "trading_resumption_at": {
+          "gt": null,
+          "prediction": null,
+          "gt_status": "UNRESOLVED",
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+        }
+      }
+    },
+    {
+      "ticker": "TJGC",
+      "action_type": "TRADING_SUSPENSION",
+      "event_found": false,
+      "provisional_group": "GT_PENDING",
+      "mismatches": {
+        "affected_market": {
+          "gt": "US securities markets",
+          "prediction": null,
+          "gt_status": "PRESENT",
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+        },
+        "halt_start_at": {
+          "gt": "2026-10-15",
+          "prediction": null,
+          "gt_status": "PRESENT",
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+        },
+        "issuer_identity": {
+          "gt": {
+            "ticker": "TJGC"
+          },
+          "prediction": null,
+          "gt_status": "PRESENT",
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+        },
+        "trading_resumption_at": {
+          "gt": null,
+          "prediction": null,
+          "gt_status": "UNRESOLVED",
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+        }
+      }
+    },
+    {
+      "ticker": "HCHL",
+      "action_type": "TRADING_SUSPENSION",
+      "event_found": false,
+      "provisional_group": "GT_PENDING",
+      "mismatches": {
+        "affected_market": {
+          "gt": "US securities markets",
+          "prediction": null,
+          "gt_status": "PRESENT",
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+        },
+        "halt_start_at": {
+          "gt": "2026-06-12",
+          "prediction": null,
+          "gt_status": "PRESENT",
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+        },
+        "issuer_identity": {
+          "gt": {
+            "ticker": "HCHL"
+          },
+          "prediction": null,
+          "gt_status": "PRESENT",
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+        },
+        "trading_resumption_at": {
+          "gt": null,
+          "prediction": null,
+          "gt_status": "UNRESOLVED",
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+        }
+      }
+    },
+    {
+      "ticker": "JMG",
+      "action_type": "TRADING_SUSPENSION",
+      "event_found": false,
+      "provisional_group": "GT_PENDING",
+      "mismatches": {
+        "affected_market": {
+          "gt": "US securities markets",
+          "prediction": null,
+          "gt_status": "PRESENT",
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+        },
+        "halt_start_at": {
+          "gt": "2026-01-15",
+          "prediction": null,
+          "gt_status": "PRESENT",
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+        },
+        "issuer_identity": {
+          "gt": {
+            "ticker": "JMG"
+          },
+          "prediction": null,
+          "gt_status": "PRESENT",
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+        },
+        "trading_resumption_at": {
+          "gt": null,
+          "prediction": null,
+          "gt_status": "UNRESOLVED",
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+        }
+      }
+    },
+    {
+      "ticker": "TCGL",
+      "action_type": "TRADING_SUSPENSION",
+      "event_found": false,
+      "provisional_group": "GT_PENDING",
+      "mismatches": {
+        "affected_market": {
+          "gt": "US securities markets",
+          "prediction": null,
+          "gt_status": "PRESENT",
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+        },
+        "halt_start_at": {
+          "gt": "2026-02-02",
+          "prediction": null,
+          "gt_status": "PRESENT",
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+        },
+        "issuer_identity": {
+          "gt": {
+            "ticker": "TCGL"
+          },
+          "prediction": null,
+          "gt_status": "PRESENT",
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+        },
+        "trading_resumption_at": {
+          "gt": null,
+          "prediction": null,
+          "gt_status": "UNRESOLVED",
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+        }
+      }
+    },
+    {
+      "ticker": "MAGH",
+      "action_type": "TRADING_SUSPENSION",
+      "event_found": false,
+      "provisional_group": "GT_PENDING",
+      "mismatches": {
+        "affected_market": {
+          "gt": "US securities markets",
+          "prediction": null,
+          "gt_status": "PRESENT",
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+        },
+        "halt_start_at": {
+          "gt": "2025-12-05",
+          "prediction": null,
+          "gt_status": "PRESENT",
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+        },
+        "issuer_identity": {
+          "gt": {
+            "ticker": "MAGH"
+          },
+          "prediction": null,
+          "gt_status": "PRESENT",
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+        },
+        "trading_resumption_at": {
+          "gt": null,
+          "prediction": null,
+          "gt_status": "UNRESOLVED",
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+        }
+      }
+    },
+    {
+      "ticker": "MAMK",
+      "action_type": "TRADING_SUSPENSION",
+      "event_found": false,
+      "provisional_group": "GT_PENDING",
+      "mismatches": {
+        "affected_market": {
+          "gt": "US securities markets",
+          "prediction": null,
+          "gt_status": "PRESENT",
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+        },
+        "halt_start_at": {
+          "gt": "2025-11-17",
+          "prediction": null,
+          "gt_status": "PRESENT",
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+        },
+        "issuer_identity": {
+          "gt": {
+            "ticker": "MAMK"
+          },
+          "prediction": null,
+          "gt_status": "PRESENT",
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+        },
+        "trading_resumption_at": {
+          "gt": null,
+          "prediction": null,
+          "gt_status": "UNRESOLVED",
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+        }
+      }
+    },
+    {
+      "ticker": "MCTA",
+      "action_type": "TRADING_SUSPENSION",
+      "event_found": false,
+      "provisional_group": "GT_PENDING",
+      "mismatches": {
+        "affected_market": {
+          "gt": "US securities markets",
+          "prediction": null,
+          "gt_status": "PRESENT",
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+        },
+        "halt_start_at": {
+          "gt": "2025-11-12",
+          "prediction": null,
+          "gt_status": "PRESENT",
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+        },
+        "issuer_identity": {
+          "gt": {
+            "ticker": "MCTA"
+          },
+          "prediction": null,
+          "gt_status": "PRESENT",
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+        },
+        "trading_resumption_at": {
+          "gt": null,
+          "prediction": null,
+          "gt_status": "UNRESOLVED",
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+        }
+      }
+    },
+    {
+      "ticker": "LAWR",
+      "action_type": "TRADING_SUSPENSION",
+      "event_found": false,
+      "provisional_group": "GT_PENDING",
+      "mismatches": {
+        "affected_market": {
+          "gt": "US securities markets",
+          "prediction": null,
+          "gt_status": "PRESENT",
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+        },
+        "halt_start_at": {
+          "gt": "2025-10-23",
+          "prediction": null,
+          "gt_status": "PRESENT",
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+        },
+        "issuer_identity": {
+          "gt": {
+            "ticker": "LAWR"
+          },
+          "prediction": null,
+          "gt_status": "PRESENT",
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+        },
+        "trading_resumption_at": {
+          "gt": null,
+          "prediction": null,
+          "gt_status": "UNRESOLVED",
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+        }
+      }
+    },
+    {
+      "ticker": "PC",
+      "action_type": "TRADING_SUSPENSION",
+      "event_found": false,
+      "provisional_group": "GT_PENDING",
+      "mismatches": {
+        "affected_market": {
+          "gt": "US securities markets",
+          "prediction": null,
+          "gt_status": "PRESENT",
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+        },
+        "halt_start_at": {
+          "gt": "2025-10-17",
+          "prediction": null,
+          "gt_status": "PRESENT",
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+        },
+        "issuer_identity": {
+          "gt": {
+            "ticker": "PC"
+          },
+          "prediction": null,
+          "gt_status": "PRESENT",
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+        },
+        "trading_resumption_at": {
+          "gt": null,
+          "prediction": null,
+          "gt_status": "UNRESOLVED",
+          "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+        }
+      }
+    }
+  ],
+  "current_sha256": {
+    "d2d/ca_operational.py": "074fccb55f4a9cbaeaa8a29c732dd5a0170a588cb099ea6207d9886e18dfbb83",
+    "tools/run_ca_blind_agent.py": "4294f03c3fc75438565fbe339152e90ac1092adb3c4e7d44e33e1b2d51bfb3c9",
+    "data/ca-announcement-operational-required-v1.json": "f7c30b2563f3e743cc3fd6587a0222332913a92ca5a64f125ab1a98644b1f1d8"
+  },
+  "source_diagnostic": {
+    "source": "SEC trading-suspension year index",
+    "result": "URLError: timeout after 12s",
+    "note": "Adapter previously swallowed this failure into an empty candidate list. Empty retrieval is not evidence of non-disclosure."
+  },
+  "acceptance_score_caveat": "Delisting scores compare inherited archive fields without fresh GT source review; provisional, not production acceptance.",
+  "tested_code_sha256": {
+    "d2d/ca_engine_spec.py": "4bb6a8ebc972d721cad5d75b3d4dfbf482b1da1f0fa6478ce70729fcd79cea3b",
+    "d2d/ca_operational.py": "074fccb55f4a9cbaeaa8a29c732dd5a0170a588cb099ea6207d9886e18dfbb83",
+    "d2d/ca_profiles.py": "15ae089bccc83b767c0f98f08f74a87589cf5542e5a5cc6f5210a392b5fb21c3",
+    "d2d/ca_resolution.py": "758355ed32d46424036e80d5681d1002e51455c6cec77a9e579d7babb491eae4",
+    "d2d/ca_engine_benchmark.py": "038196d38b19ee4e57a5566946c0e3682791ff1e8141cf723a64b956f754fe6a",
+    "d2d/ca_search_core.py": "88aab87c743d204192f8e7b937762ad40abbb4e573ca12ff04449037d1463f43",
+    "d2d/ca_workflow.py": "736642349a51d252ae184ace80a6b3ee66a8fe49bf8bd686ea19a3383ccbffce",
+    "d2d/ca_workflow_extract.py": "26678863568c35ec1c8c93e71f125f7a605822471390f008d1ac2150ca53cef8",
+    "d2d/ca_official_policy.py": "2b6af3da4fd60070ccfb3d32d79b5c02871b9d4f55b62059bcb37ef701f03caa",
+    "d2d/ca_validation_v4.py": "53b09f2e4c7067fa2b8d33a766cc56c95781cb6499a456f89d0ee5f4cef10aac",
+    "tools/run_ca_blind_agent.py": "4294f03c3fc75438565fbe339152e90ac1092adb3c4e7d44e33e1b2d51bfb3c9",
+    "tests/test_ca_operational_contract.py": "a7c77450c492a0b9f092eb96b64f744ab8227502dd8bbe548cf3af6a1432a6ba"
+  }
+}

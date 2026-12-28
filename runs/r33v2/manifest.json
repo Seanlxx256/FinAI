@@ -1,0 +1,306 @@
+{
+  "schema_version": "ca-regression33-v1",
+  "prepared_at": "2026-12-22T06:54:12.639889+00:00",
+  "freeze_id": "ca-gt-freeze-20261221-v3.3",
+  "split_manifest": "data/ca-test-splits/frozen-v1/manifest.json",
+  "split": "regression",
+  "rule": "The 27-event/33-announcement frozen regression split; one case per announcement reference.",
+  "code_sha256": {
+    "tools/run_ca_blind_agent.py": "d08542eb0a09ca8a20e8bf67361be3240608ff12c3e7e9f3c80782f61d68b752",
+    "d2d/ca_runtime_reextract.py": "c7d68f660cf6865f5c3394812ac1fbbb54b83e2ae527eb8631db8462376bb488",
+    "d2d/ca_profiles.py": "1d73742e15ce6fcb4fbb320866b9327d5bdf96a8cb455cb7038ea18d7a45e3bd",
+    "d2d/research_agent.py": "cd33d762c5fc2c671922554f5f62e56d28d807a3cf9dcc6782ea4674fb25af22",
+    "d2d/research_tools.py": "3363671c00ce2078ce971814f0a0f7f81e34d524adabe8a72b5f9fb47c5b17d4",
+    "d2d/ca_blind_router.py": "93c36f8948f3d6bf583296d3af48dc2411d598a911ac7dcde50caca22043b5c4",
+    "d2d/ca_resolution.py": "6b6c156790c2fa959c529440d5d45dd42ab26d397287e4cb18c803106610de0c",
+    "d2d/ca_engine_benchmark.py": "49ce0ed7ad49aaf7f1a7e740d2340d380259b3d608817d93a00fb57d2efc3446",
+    "d2d/ca_completeness.py": "1a1c526df56c6c2aa844f13b5afc6ad69313b75b2fd2afcc88bce0cb5cd19107",
+    "d2d/ca_regular_cash_reextract.py": "7a26e3599a9002bccd9a63613aff46591a6bfb9ef92d005adc8f8571afcdc35a",
+    "d2d/ca_prediction_repair.py": "a1b7e06e678f1939431307035d42766a5cbb5cec6ac0425c8a5e0a3109eff1a7",
+    "d2d/ca_rights_reextract.py": "cfb4cefa469cbe8a45d03374ba1d985e855f6b1beb63e4456fd245466e04f71a",
+    "d2d/ca_source_reextract.py": "7a63aee2cb0e4cf827c9a38069edb9863ba1e0571ce0952cbad0a678903ae51e",
+    "d2d/ca_split_reextract.py": "2821170c3e6ad758691ab8039add2aa196b334c14e35a3e2fd8fa98f3cd979a4",
+    "d2d/ca_merger_reextract.py": "2eae9d2a25a2c95a2e3939e8d5c234dea5477dee75d3a0b9b54a8a6e2036fb16",
+    "d2d/ca_followup_reextract.py": "7b3ec5b1ad615aa2551c7b46de3517fbf81a37376e5163a27564d972fc1f7d68",
+    "d2d/sources/sec.py": "399a18cca78485bb036b280e7bd55466acc035098eb99bf4856859ce604b4e71"
+  },
+  "budgets": {
+    "model_calls_per_case": 8,
+    "model_tokens_per_case": 20000,
+    "research_actions": 4,
+    "research_plans": 2,
+    "research_seconds": 30,
+    "max_filings": 8,
+    "max_docs": 12,
+    "max_families": 11,
+    "max_sec_requests": 35,
+    "process_timeout": 240,
+    "workers": 2
+  },
+  "selections": [
+    {
+      "case": "00_FTLF_2025-02-05",
+      "reference_id": "CA-stock_split_reverse-01",
+      "economic_event_id": "CA-stock_split_reverse-01",
+      "ticker": "FTLF",
+      "announcement_date": "2025-02-05",
+      "action_type": "STOCK_SPLIT_REVERSE"
+    },
+    {
+      "case": "01_YOSH_2025-07-18",
+      "reference_id": "CA-stock_split_reverse-02",
+      "economic_event_id": "CA-stock_split_reverse-02",
+      "ticker": "YOSH",
+      "announcement_date": "2025-07-18",
+      "action_type": "STOCK_SPLIT_REVERSE"
+    },
+    {
+      "case": "02_HBIA_2026-04-24",
+      "reference_id": "CA-stock_split_reverse-05",
+      "economic_event_id": "CA-stock_split_reverse-05",
+      "ticker": "HBIA",
+      "announcement_date": "2026-04-24",
+      "action_type": "STOCK_SPLIT_REVERSE"
+    },
+    {
+      "case": "03_FGNX_2025-09-09",
+      "reference_id": "CA-buyback_or_tender-02",
+      "economic_event_id": "CA-buyback_or_tender-02",
+      "ticker": "FGNX",
+      "announcement_date": "2025-09-09",
+      "action_type": "BUYBACK_OR_TENDER"
+    },
+    {
+      "case": "04_CART_2025-11-10",
+      "reference_id": "CA-buyback_or_tender-16",
+      "economic_event_id": "CA-buyback_or_tender-16",
+      "ticker": "CART",
+      "announcement_date": "2025-11-10",
+      "action_type": "BUYBACK_OR_TENDER"
+    },
+    {
+      "case": "05_SPRU_2025-05-14",
+      "reference_id": "CA-buyback_or_tender-18",
+      "economic_event_id": "CA-buyback_or_tender-18",
+      "ticker": "SPRU",
+      "announcement_date": "2025-05-14",
+      "action_type": "BUYBACK_OR_TENDER"
+    },
+    {
+      "case": "06_FLEX_2026-05-05",
+      "reference_id": "CA-demerger_or_spin_off-02",
+      "economic_event_id": "CA-demerger_or_spin_off-02",
+      "ticker": "FLEX",
+      "announcement_date": "2026-05-05",
+      "action_type": "DEMERGER_OR_SPIN_OFF"
+    },
+    {
+      "case": "07_LBTYA_2024-09-09",
+      "reference_id": "CA-demerger_or_spin_off-10",
+      "economic_event_id": "CA-demerger_or_spin_off-10",
+      "ticker": "LBTYA",
+      "announcement_date": "2024-09-09",
+      "action_type": "DEMERGER_OR_SPIN_OFF"
+    },
+    {
+      "case": "08_DD_2024-05-22",
+      "reference_id": "CA-demerger-dd-11",
+      "economic_event_id": "CA-demerger-dd-11",
+      "ticker": "DD",
+      "announcement_date": "2024-05-22",
+      "action_type": "DEMERGER_OR_SPIN_OFF"
+    },
+    {
+      "case": "09_UUU_2025-09-02",
+      "reference_id": "CA-special-cash-07",
+      "economic_event_id": "CA-special-cash-07",
+      "ticker": "UUU",
+      "announcement_date": "2025-09-02",
+      "action_type": "SPECIAL_CASH_DIVIDEND"
+    },
+    {
+      "case": "10_CWT_2025-01-29",
+      "reference_id": "CA-special-cash-15",
+      "economic_event_id": "CA-special-cash-15",
+      "ticker": "CWT",
+      "announcement_date": "2025-01-29",
+      "action_type": "SPECIAL_CASH_DIVIDEND"
+    },
+    {
+      "case": "11_ORI_2025-12-12",
+      "reference_id": "CA-special-cash-20",
+      "economic_event_id": "CA-special-cash-20",
+      "ticker": "ORI",
+      "announcement_date": "2025-12-12",
+      "action_type": "SPECIAL_CASH_DIVIDEND"
+    },
+    {
+      "case": "12_CLRO_2025-06-30",
+      "reference_id": "CA-stock-dividend-03",
+      "economic_event_id": "CA-stock-dividend-03",
+      "ticker": "CLRO",
+      "announcement_date": "2025-06-30",
+      "action_type": "STOCK_OR_BONUS_DIVIDEND"
+    },
+    {
+      "case": "13_UWHR_2025-10-29",
+      "reference_id": "CA-stock-dividend-11",
+      "economic_event_id": "CA-stock-dividend-11",
+      "ticker": "UWHR",
+      "announcement_date": "2025-10-29",
+      "action_type": "STOCK_OR_BONUS_DIVIDEND"
+    },
+    {
+      "case": "14_SCCO_2024-07-19",
+      "reference_id": "CA-stock-dividend-17",
+      "economic_event_id": "CA-stock-dividend-17",
+      "ticker": "SCCO",
+      "announcement_date": "2024-07-19",
+      "action_type": "STOCK_OR_BONUS_DIVIDEND"
+    },
+    {
+      "case": "15_PAYX_2025-01-07",
+      "reference_id": "CA-merger-13",
+      "economic_event_id": "CA-merger-13",
+      "ticker": "PAYX",
+      "announcement_date": "2025-01-07",
+      "action_type": "MERGER_AND_ACQUISITION"
+    },
+    {
+      "case": "16_UNP_2025-07-29",
+      "reference_id": "CA-merger-15",
+      "economic_event_id": "CA-merger-15",
+      "ticker": "UNP",
+      "announcement_date": "2025-07-29",
+      "action_type": "MERGER_AND_ACQUISITION"
+    },
+    {
+      "case": "17_AFBI_2026-03-31",
+      "reference_id": "CA-merger-19",
+      "economic_event_id": "CA-merger-19",
+      "ticker": "AFBI",
+      "announcement_date": "2026-03-31",
+      "action_type": "MERGER_AND_ACQUISITION"
+    },
+    {
+      "case": "18_RMBL_2024-11-12",
+      "reference_id": "CA-rights-02",
+      "economic_event_id": "CA-rights-02",
+      "ticker": "RMBL",
+      "announcement_date": "2024-11-12",
+      "action_type": "RIGHTS_ISSUE"
+    },
+    {
+      "case": "19_PLSE_2024-03-28",
+      "reference_id": "CA-rights-04",
+      "economic_event_id": "CA-rights-04",
+      "ticker": "PLSE",
+      "announcement_date": "2024-03-28",
+      "action_type": "RIGHTS_ISSUE"
+    },
+    {
+      "case": "20_KLXE_2026-08-10",
+      "reference_id": "CA-rights-05",
+      "economic_event_id": "CA-rights-05",
+      "ticker": "KLXE",
+      "announcement_date": "2026-08-10",
+      "action_type": "RIGHTS_ISSUE"
+    },
+    {
+      "case": "21_BHR_2024-01-25",
+      "reference_id": "CA-roc-04",
+      "economic_event_id": "CA-roc-04",
+      "ticker": "BHR",
+      "announcement_date": "2024-01-25",
+      "action_type": "RETURN_OF_CAPITAL"
+    },
+    {
+      "case": "22_RWT_2024-01-30",
+      "reference_id": "CA-roc-07",
+      "economic_event_id": "CA-roc-07",
+      "ticker": "RWT",
+      "announcement_date": "2024-01-30",
+      "action_type": "RETURN_OF_CAPITAL"
+    },
+    {
+      "case": "23_GNL_2026-02-02",
+      "reference_id": "CA-roc-10",
+      "economic_event_id": "CA-roc-10",
+      "ticker": "GNL",
+      "announcement_date": "2026-02-02",
+      "action_type": "RETURN_OF_CAPITAL"
+    },
+    {
+      "case": "24_DIS_2026-11-17",
+      "reference_id": "CA-legacy-dis-div-2026-12-16",
+      "economic_event_id": "CA-legacy-dis-div-2026-12-16",
+      "ticker": "DIS",
+      "announcement_date": "2026-11-17",
+      "action_type": "REGULAR_CASH_DIVIDEND"
+    },
+    {
+      "case": "25_URI_2026-10-21",
+      "reference_id": "CA-legacy-uri-div-2026-11-11",
+      "economic_event_id": "CA-legacy-uri-div-2026-11-11",
+      "ticker": "URI",
+      "announcement_date": "2026-10-21",
+      "action_type": "REGULAR_CASH_DIVIDEND"
+    },
+    {
+      "case": "26_WDC_2026-10-22",
+      "reference_id": "CA-legacy-wdc-div-2026-12-04",
+      "economic_event_id": "CA-legacy-wdc-div-2026-12-04",
+      "ticker": "WDC",
+      "announcement_date": "2026-10-22",
+      "action_type": "REGULAR_CASH_DIVIDEND"
+    },
+    {
+      "case": "27_SPRU_2025-05-15",
+      "reference_id": "CA-buyback_or_tender-18-later-20250515",
+      "economic_event_id": "CA-buyback_or_tender-18",
+      "ticker": "SPRU",
+      "announcement_date": "2025-05-15",
+      "action_type": "BUYBACK_OR_TENDER"
+    },
+    {
+      "case": "28_ORI_2025-12-17",
+      "reference_id": "CA-special-cash-20-review02-20251217",
+      "economic_event_id": "CA-special-cash-20",
+      "ticker": "ORI",
+      "announcement_date": "2025-12-17",
+      "action_type": "SPECIAL_CASH_DIVIDEND"
+    },
+    {
+      "case": "29_CART_2026-02-26",
+      "reference_id": "CA-buyback_or_tender-16-review02-20260226",
+      "economic_event_id": "CA-buyback_or_tender-16",
+      "ticker": "CART",
+      "announcement_date": "2026-02-26",
+      "action_type": "BUYBACK_OR_TENDER"
+    },
+    {
+      "case": "30_FLEX_2026-12-11",
+      "reference_id": "CA-demerger_or_spin_off-02-review02-20261211",
+      "economic_event_id": "CA-demerger_or_spin_off-02",
+      "ticker": "FLEX",
+      "announcement_date": "2026-12-11",
+      "action_type": "DEMERGER_OR_SPIN_OFF"
+    },
+    {
+      "case": "31_FGNX_2025-11-21",
+      "reference_id": "CA-buyback_or_tender-02-later-20251121",
+      "economic_event_id": "CA-buyback_or_tender-02",
+      "ticker": "FGNX",
+      "announcement_date": "2025-11-21",
+      "action_type": "BUYBACK_OR_TENDER"
+    },
+    {
+      "case": "32_DD_2025-10-15",
+      "reference_id": "CA-demerger-dd-11-followup-20251015-qnity",
+      "economic_event_id": "CA-demerger-dd-11",
+      "ticker": "DD",
+      "announcement_date": "2025-10-15",
+      "action_type": "DEMERGER_OR_SPIN_OFF"
+    }
+  ]
+}

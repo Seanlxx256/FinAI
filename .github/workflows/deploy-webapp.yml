@@ -1,0 +1,45 @@
+name: Deploy CA evidence webapp
+on:
+  push:
+    branches: ["codex/combined-ca", "1217"]
+    paths: ["webapp/**", ".github/workflows/deploy-webapp.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      # Node 24-native action majors: GitHub forced Node 20 actions onto Node 24,
+      # which broke upload-pages-artifact@v3 (deploy-pages then found no
+      # "github-pages" artifact). v6/v6/v5/v5 all declare node24 natively.
+      - uses: actions/checkout@v6
+      # enablement: true allows the workflow itself to create/enable the Pages
+      # site (first run used to fail with "Get Pages site failed: Not Found").
+      - uses: actions/configure-pages@v6
+        with:
+          enablement: true
+      - name: Verify committed webapp data bundle
+        run: |
+          python3 - <<'PY'
+          import json
+          data = json.load(open('webapp/data.json'))
+          raw = open('webapp/data.js').read().strip()
+          payload = json.loads(raw.split('=', 1)[1].rstrip(';'))
+          assert payload == data, 'data.js does not match data.json'
+          assert data.get('rows'), 'empty rows'
+          print('webapp bundle OK:', len(data['rows']), 'rows;', data.get('generated_from'))
+          PY
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: webapp
+      - id: deployment
+        uses: actions/deploy-pages@v5

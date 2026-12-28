@@ -1,0 +1,549 @@
+{
+  "cases": [
+    {
+      "action_type": "DELISTING",
+      "case_id": "01341d9c7f879079f3fd15136749c9dfbec525e00cac5331a0fffaf682d66dc5",
+      "documents": [
+        {
+          "action_type": "DELISTING",
+          "context_assessment": {
+            "action_type": "DELISTING",
+            "cached": false,
+            "called": true,
+            "document_sha256": "a82368f4711ccea937da8ae6a636c548e310b3cb0b02f6639a5d7c64a3e8530a",
+            "field_rejections": {},
+            "input_tokens": 584,
+            "kind": "unclear",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "delisting_effective_date",
+              "effective_date",
+              "exchange",
+              "last_trading_date"
+            ],
+            "output_tokens": 87,
+            "prompt_sha256": "694006325d634d133d1a6a6dbf3a7d628816cfa70ce7b739086fa721972b4044",
+            "proposed_terms": {},
+            "quote": "Securities registered pursuant to Section 12(b) of the Act: Title of each class Trading Symbol(s) Name of each exchange on which registered Common Stock, par value $0.001 per share SANW The Nasdaq Capital Market",
+            "rejected_terms": [],
+            "span": [
+              1345,
+              1556
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "9cd1035b783842f6928ffe2b8d15d724"
+          },
+          "document_review": {
+            "receipt_id": "9cd1035b783842f6928ffe2b8d15d724",
+            "route": "DELISTING",
+            "status": "completed"
+          },
+          "issues": [],
+          "missing_terms": [],
+          "model_events": [],
+          "publication_date": "2025-07-14",
+          "rule_events": [
+            {
+              "component": "delisting",
+              "fields": {
+                "affected_exchange": {
+                  "value": "Nasdaq"
+                },
+                "exchange": {
+                  "value": "Nasdaq"
+                },
+                "reason": {
+                  "value": "provisions: ☐ Written communications pursuant to Rule 425 under the Securities Act (17 CFR 230"
+                },
+                "security": {
+                  "value": "common stock"
+                },
+                "status": {
+                  "value": "announced"
+                },
+                "voluntary": {
+                  "value": true
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "a82368f4711ccea937da8ae6a636c548e310b3cb0b02f6639a5d7c64a3e8530a",
+          "url": "https://www.sec.gov/Archives/edgar/data/1477246/000164117225019525/form8-k.htm"
+        },
+        {
+          "action_type": "DELISTING",
+          "context_assessment": {
+            "action_type": "DELISTING",
+            "cached": false,
+            "called": true,
+            "document_sha256": "417b7f0bde746b87ea1e4f1dd48b92ea6067773e99deb37f7d0f999989b985c7",
+            "field_rejections": {},
+            "input_tokens": 465,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "delisting_effective_date",
+              "effective_date",
+              "last_trading_date"
+            ],
+            "output_tokens": 128,
+            "prompt_sha256": "f9c0a2655d94da2c1b8db0ad7341559d29f625ec4fabd44b9bb73a6679bd338b",
+            "proposed_terms": {
+              "exchange": {
+                "alignment": "model_field_quote",
+                "quote": "The Nasdaq Capital Market",
+                "span": [
+                  332,
+                  357
+                ],
+                "value": "Nasdaq Capital Market"
+              }
+            },
+            "quote": "S&W Announces Voluntary Delisting from Nasdaq and SEC Deregistration Longmont, Colorado – July 14, 2025 – S&W Seed Company (Nasdaq: SANW) (“S&W or the “Company”) today announced that its board of directors (the “Board”) approved the voluntarily delisting of the Company’s common stock from The Nasdaq Capital Market",
+            "rejected_terms": [],
+            "span": [
+              42,
+              357
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "ca8b19bc97a246338ebb02049a25711f"
+          },
+          "document_review": {
+            "receipt_id": "ca8b19bc97a246338ebb02049a25711f",
+            "route": "DELISTING",
+            "status": "completed"
+          },
+          "issues": [
+            "rule_model_conflict"
+          ],
+          "missing_terms": [],
+          "model_events": [
+            {
+              "component": "delisting",
+              "fields": {
+                "exchange": {
+                  "value": "Nasdaq Capital Market"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "publication_date": "2025-07-14",
+          "rule_events": [
+            {
+              "component": "delisting",
+              "fields": {
+                "affected_exchange": {
+                  "value": "Nasdaq"
+                },
+                "exchange": {
+                  "value": "Nasdaq"
+                },
+                "reason": {
+                  "value": "the delisting of the Company’s common stock from The Nasdaq Capital Market, the Company intends to file a Form 15 with the SEC on or about August 4, 2025 to suspend its reporting obligations under the Exchange Act"
+                },
+                "security": {
+                  "value": "common stock"
+                },
+                "status": {
+                  "value": "announced"
+                },
+                "voluntary": {
+                  "value": true
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "417b7f0bde746b87ea1e4f1dd48b92ea6067773e99deb37f7d0f999989b985c7",
+          "url": "https://www.sec.gov/Archives/edgar/data/1477246/000164117225019525/ex99-1.htm"
+        }
+      ],
+      "issues": [
+        {
+          "documents": [
+            "417b7f0bde746b87ea1e4f1dd48b92ea6067773e99deb37f7d0f999989b985c7",
+            "a82368f4711ccea937da8ae6a636c548e310b3cb0b02f6639a5d7c64a3e8530a"
+          ],
+          "field": "exchange",
+          "reason": "official_terms_conflict"
+        },
+        {
+          "reason": "rule_model_conflict",
+          "sha256": "417b7f0bde746b87ea1e4f1dd48b92ea6067773e99deb37f7d0f999989b985c7",
+          "url": "https://www.sec.gov/Archives/edgar/data/1477246/000164117225019525/ex99-1.htm"
+        }
+      ],
+      "latest_known_candidate_publication": "2025-07-14",
+      "official_verdict": null,
+      "research_audit_head": "6d0c0048e45482e6639d7829c6a036c90b3b759ba50704d1936577d4a2a0e7fe",
+      "research_followup": {
+        "action": "find_corroborating_official_terms",
+        "document": "a82368f4711ccea937da8ae6a636c548e310b3cb0b02f6639a5d7c64a3e8530a",
+        "event_key": "fcee3b149ee8c2377d3542503c501406bfd9b49ba7b135bebd3dcf197b517177",
+        "fields": {
+          "affected_exchange": "Nasdaq",
+          "exchange": "Nasdaq",
+          "reason": "provisions: ☐ Written communications pursuant to Rule 425 under the Securities Act (17 CFR 230",
+          "security": "common stock",
+          "status": "announced",
+          "voluntary": true
+        },
+        "missing": [
+          "delisting_effective_date"
+        ],
+        "published": "2025-07-14"
+      },
+      "runtime_source_reextract": [
+        {
+          "basis": "calendar_derived",
+          "changes": {
+            "delisting_effective_date": {
+              "new": "2025-08-03",
+              "old": null
+            }
+          },
+          "derivation": {
+            "anchor_is_planned": true,
+            "business_day_roll": false,
+            "calendar_days_after": 10,
+            "form_25_filing_date": "2025-07-24",
+            "inputs": [
+              {
+                "document_id": "a82368f4711ccea937da8ae6a636c548e310b3cb0b02f6639a5d7c64a3e8530a",
+                "quote": " Accordingly, on July 14, 2025, the Company notified The Nasdaq Stock Market LLC (“Nasdaq”) of its intent to file a Form 25 with the SEC relating to the delisting of the Company’s common stock on or about July 24, 2025, and anticipates that the delisting of its common stock will become effective 10 days after the Form 25 filing.",
+                "source_published_at": "2025-07-14",
+                "source_sha256": "a82368f4711ccea937da8ae6a636c548e310b3cb0b02f6639a5d7c64a3e8530a",
+                "source_url": "https://www.sec.gov/Archives/edgar/data/1477246/000164117225019525/form8-k.htm",
+                "span": [
+                  2994,
+                  3324
+                ]
+              },
+              {
+                "document_id": "a82368f4711ccea937da8ae6a636c548e310b3cb0b02f6639a5d7c64a3e8530a",
+                "quote": "delisting of the Company’s common stock on or about July 24, 2025, and anticipates that the delisting of its common stock will become effective 10 days after the Form 25",
+                "source_published_at": "2025-07-14",
+                "source_sha256": "a82368f4711ccea937da8ae6a636c548e310b3cb0b02f6639a5d7c64a3e8530a",
+                "source_url": "https://www.sec.gov/Archives/edgar/data/1477246/000164117225019525/form8-k.htm",
+                "span": [
+                  3147,
+                  3316
+                ]
+              }
+            ],
+            "rule_id": "form25_calendar_days_after_v1"
+          },
+          "field": "delisting_effective_date",
+          "fields": [
+            "delisting_effective_date"
+          ],
+          "function": "operational_source_reextract_v5",
+          "new": "2025-08-03",
+          "new_status": "DERIVED",
+          "old": null,
+          "old_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "reason": "Bind date to delisting role and disclosed Form-25 rule",
+          "source": {
+            "document_id": "a82368f4711ccea937da8ae6a636c548e310b3cb0b02f6639a5d7c64a3e8530a",
+            "quote": " Accordingly, on July 14, 2025, the Company notified The Nasdaq Stock Market LLC (“Nasdaq”) of its intent to file a Form 25 with the SEC relating to the delisting of the Company’s common stock on or about July 24, 2025, and anticipates that the delisting of its common stock will become effective 10 days after the Form 25 filing.",
+            "source_published_at": "2025-07-14",
+            "source_sha256": "a82368f4711ccea937da8ae6a636c548e310b3cb0b02f6639a5d7c64a3e8530a",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1477246/000164117225019525/form8-k.htm",
+            "span": [
+              2994,
+              3324
+            ]
+          },
+          "source_published_at": "2025-07-14",
+          "source_sha256": "a82368f4711ccea937da8ae6a636c548e310b3cb0b02f6639a5d7c64a3e8530a",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1477246/000164117225019525/form8-k.htm"
+        }
+      ],
+      "scope_complete": false,
+      "search_continuation": {
+        "blocked_hosts": [],
+        "frontier": [],
+        "state": "waiting_sources"
+      },
+      "search_stop": "no_new_permitted_leads",
+      "state": "human_review_required",
+      "ticker": "SANW",
+      "window": [
+        "2025-07-14",
+        "2025-07-14"
+      ]
+    }
+  ],
+  "cohort": "source_backed",
+  "company_name": "S&W Seed Co",
+  "completed_at": "2026-12-22T16:52:49Z",
+  "discovery": "SEC_FILINGS",
+  "documents": [
+    {
+      "filed": "2025-07-14",
+      "form": "8-K",
+      "sha256": "a82368f4711ccea937da8ae6a636c548e310b3cb0b02f6639a5d7c64a3e8530a",
+      "url": "https://www.sec.gov/Archives/edgar/data/1477246/000164117225019525/form8-k.htm"
+    },
+    {
+      "filed": "2025-07-14",
+      "form": "8-K",
+      "sha256": "417b7f0bde746b87ea1e4f1dd48b92ea6067773e99deb37f7d0f999989b985c7",
+      "url": "https://www.sec.gov/Archives/edgar/data/1477246/000164117225019525/ex99-1.htm"
+    }
+  ],
+  "duration_s": 3.57,
+  "family_runs": [
+    {
+      "action_type": "DELISTING",
+      "case_state": "human_review_required",
+      "fields_found": [
+        "affected_exchange",
+        "delisting_effective_date",
+        "effective_date",
+        "exchange",
+        "reason",
+        "security",
+        "status",
+        "voluntary"
+      ],
+      "final_candidates": 2,
+      "issues": [
+        "official_terms_conflict",
+        "rule_model_conflict"
+      ],
+      "research_actions": 0,
+      "research_error": "",
+      "research_status": "ran",
+      "research_stop": "no_new_permitted_leads",
+      "seeded_candidates": 2
+    }
+  ],
+  "input": {
+    "announcement_date": "2025-07-14",
+    "task_id": "ca-0000",
+    "ticker": "SANW"
+  },
+  "predictions": [
+    {
+      "action_type": "DELISTING",
+      "case_state": "human_review_required",
+      "confidence": {
+        "derived_fields": [
+          "delisting_effective_date"
+        ],
+        "direct_evidence": false,
+        "evidence_authority": "includes_derived",
+        "level": "MEDIUM"
+      },
+      "currency_basis": null,
+      "date_precision": {},
+      "direct_evidence": false,
+      "evidence_authority": "includes_derived",
+      "ex_date_basis": null,
+      "field_basis": {
+        "delisting_effective_date": "calendar_derived",
+        "effective_date": "calendar_derived"
+      },
+      "field_derivations": {
+        "delisting_effective_date": {
+          "anchor_is_planned": true,
+          "business_day_roll": false,
+          "calendar_days_after": 10,
+          "form_25_filing_date": "2025-07-24",
+          "inputs": [
+            {
+              "document_id": "a82368f4711ccea937da8ae6a636c548e310b3cb0b02f6639a5d7c64a3e8530a",
+              "quote": " Accordingly, on July 14, 2025, the Company notified The Nasdaq Stock Market LLC (“Nasdaq”) of its intent to file a Form 25 with the SEC relating to the delisting of the Company’s common stock on or about July 24, 2025, and anticipates that the delisting of its common stock will become effective 10 days after the Form 25 filing.",
+              "source_published_at": "2025-07-14",
+              "source_sha256": "a82368f4711ccea937da8ae6a636c548e310b3cb0b02f6639a5d7c64a3e8530a",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1477246/000164117225019525/form8-k.htm",
+              "span": [
+                2994,
+                3324
+              ]
+            },
+            {
+              "document_id": "a82368f4711ccea937da8ae6a636c548e310b3cb0b02f6639a5d7c64a3e8530a",
+              "quote": "delisting of the Company’s common stock on or about July 24, 2025, and anticipates that the delisting of its common stock will become effective 10 days after the Form 25",
+              "source_published_at": "2025-07-14",
+              "source_sha256": "a82368f4711ccea937da8ae6a636c548e310b3cb0b02f6639a5d7c64a3e8530a",
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1477246/000164117225019525/form8-k.htm",
+              "span": [
+                3147,
+                3316
+              ]
+            }
+          ],
+          "rule_id": "form25_calendar_days_after_v1"
+        }
+      },
+      "field_disclosure_qualifiers": {
+        "delisting_effective_date": "EXPECTED_CONDITIONAL_ON_PLANNED_FILING"
+      },
+      "field_evidence": {
+        "delisting_effective_date": {
+          "document_id": "a82368f4711ccea937da8ae6a636c548e310b3cb0b02f6639a5d7c64a3e8530a",
+          "quote": " Accordingly, on July 14, 2025, the Company notified The Nasdaq Stock Market LLC (“Nasdaq”) of its intent to file a Form 25 with the SEC relating to the delisting of the Company’s common stock on or about July 24, 2025, and anticipates that the delisting of its common stock will become effective 10 days after the Form 25 filing.",
+          "source_published_at": "2025-07-14",
+          "source_sha256": "a82368f4711ccea937da8ae6a636c548e310b3cb0b02f6639a5d7c64a3e8530a",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1477246/000164117225019525/form8-k.htm",
+          "span": [
+            2994,
+            3324
+          ]
+        },
+        "effective_date": {
+          "document_id": "a82368f4711ccea937da8ae6a636c548e310b3cb0b02f6639a5d7c64a3e8530a",
+          "quote": " Accordingly, on July 14, 2025, the Company notified The Nasdaq Stock Market LLC (“Nasdaq”) of its intent to file a Form 25 with the SEC relating to the delisting of the Company’s common stock on or about July 24, 2025, and anticipates that the delisting of its common stock will become effective 10 days after the Form 25 filing.",
+          "source_published_at": "2025-07-14",
+          "source_sha256": "a82368f4711ccea937da8ae6a636c548e310b3cb0b02f6639a5d7c64a3e8530a",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1477246/000164117225019525/form8-k.htm",
+          "span": [
+            2994,
+            3324
+          ]
+        }
+      },
+      "field_status": {
+        "affected_exchange": "PRESENT",
+        "delisting_effective_date": "DERIVED",
+        "effective_date": "DERIVED",
+        "exchange": "PRESENT",
+        "last_trading_date": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+        "reason": "PRESENT",
+        "security": "PRESENT",
+        "status": "PRESENT",
+        "voluntary": "PRESENT"
+      },
+      "fields": {
+        "affected_exchange": "Nasdaq",
+        "delisting_effective_date": "2025-08-03",
+        "effective_date": "2025-08-03",
+        "exchange": "Nasdaq",
+        "reason": "provisions: ☐ Written communications pursuant to Rule 425 under the Securities Act (17 CFR 230",
+        "security": "common stock",
+        "status": "announced",
+        "voluntary": true
+      },
+      "issues": [
+        "official_terms_conflict",
+        "rule_model_conflict"
+      ],
+      "operational_repair_evidence": [
+        {
+          "basis": "calendar_derived",
+          "changes": {
+            "delisting_effective_date": {
+              "new": "2025-08-03",
+              "old": null
+            }
+          },
+          "derivation": {
+            "anchor_is_planned": true,
+            "business_day_roll": false,
+            "calendar_days_after": 10,
+            "form_25_filing_date": "2025-07-24",
+            "inputs": [
+              {
+                "document_id": "a82368f4711ccea937da8ae6a636c548e310b3cb0b02f6639a5d7c64a3e8530a",
+                "quote": " Accordingly, on July 14, 2025, the Company notified The Nasdaq Stock Market LLC (“Nasdaq”) of its intent to file a Form 25 with the SEC relating to the delisting of the Company’s common stock on or about July 24, 2025, and anticipates that the delisting of its common stock will become effective 10 days after the Form 25 filing.",
+                "source_published_at": "2025-07-14",
+                "source_sha256": "a82368f4711ccea937da8ae6a636c548e310b3cb0b02f6639a5d7c64a3e8530a",
+                "source_url": "https://www.sec.gov/Archives/edgar/data/1477246/000164117225019525/form8-k.htm",
+                "span": [
+                  2994,
+                  3324
+                ]
+              },
+              {
+                "document_id": "a82368f4711ccea937da8ae6a636c548e310b3cb0b02f6639a5d7c64a3e8530a",
+                "quote": "delisting of the Company’s common stock on or about July 24, 2025, and anticipates that the delisting of its common stock will become effective 10 days after the Form 25",
+                "source_published_at": "2025-07-14",
+                "source_sha256": "a82368f4711ccea937da8ae6a636c548e310b3cb0b02f6639a5d7c64a3e8530a",
+                "source_url": "https://www.sec.gov/Archives/edgar/data/1477246/000164117225019525/form8-k.htm",
+                "span": [
+                  3147,
+                  3316
+                ]
+              }
+            ],
+            "rule_id": "form25_calendar_days_after_v1"
+          },
+          "field": "delisting_effective_date",
+          "fields": [
+            "delisting_effective_date"
+          ],
+          "function": "operational_source_reextract_v5",
+          "new": "2025-08-03",
+          "new_status": "DERIVED",
+          "old": null,
+          "old_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "reason": "Bind date to delisting role and disclosed Form-25 rule",
+          "source": {
+            "document_id": "a82368f4711ccea937da8ae6a636c548e310b3cb0b02f6639a5d7c64a3e8530a",
+            "quote": " Accordingly, on July 14, 2025, the Company notified The Nasdaq Stock Market LLC (“Nasdaq”) of its intent to file a Form 25 with the SEC relating to the delisting of the Company’s common stock on or about July 24, 2025, and anticipates that the delisting of its common stock will become effective 10 days after the Form 25 filing.",
+            "source_published_at": "2025-07-14",
+            "source_sha256": "a82368f4711ccea937da8ae6a636c548e310b3cb0b02f6639a5d7c64a3e8530a",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1477246/000164117225019525/form8-k.htm",
+            "span": [
+              2994,
+              3324
+            ]
+          },
+          "source_published_at": "2025-07-14",
+          "source_sha256": "a82368f4711ccea937da8ae6a636c548e310b3cb0b02f6639a5d7c64a3e8530a",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1477246/000164117225019525/form8-k.htm"
+        }
+      ],
+      "origin": "llm+rule",
+      "price_adjustment_effect": "TRADING_STATUS_ONLY",
+      "quotes": {
+        "affected_exchange": "egistered Common Stock, par value $0.001 per share SANW The Nasdaq Capital Market Indicate by check mark whether the registran",
+        "delisting_effective_date": " Accordingly, on July 14, 2025, the Company notified The Nasdaq Stock Market LLC (“Nasdaq”) of its intent to file a Form 25 with the SEC relating to the delisting of the Company’s common stock on or about July 24, 2025, and anticipates that the delisting of its common stock will become effective 10 days after the Form 25 filing.",
+        "effective_date": " Accordingly, on July 14, 2025, the Company notified The Nasdaq Stock Market LLC (“Nasdaq”) of its intent to file a Form 25 with the SEC relating to the delisting of the Company’s common stock on or about July 24, 2025, and anticipates that the delisting of its common stock will become effective 10 days after the Form 25 filing.",
+        "exchange": "egistered Common Stock, par value $0.001 per share SANW The Nasdaq Capital Market Indicate by check mark whether the registran",
+        "reason": "ing obligation of the registrant under any of the following provisions: ☐ Written communications pursuant to Rule 425 under the Securities Act (17 CFR 230.425) ☐ Soliciting material pursuant to Rule 14a-12 under th",
+        "security": "Company”) approved the voluntary delisting of the Company’s common stock from The Nasdaq Capital Market and the subsequent voluntary",
+        "status": "W Seed Company (Nasdaq: SANW) (“S&W or the “Company”) today announced that its board of directors (the “Board”) approved the volu"
+      },
+      "sources": [
+        {
+          "filed": "2025-07-14",
+          "form": "REGULATOR",
+          "sha256": "a82368f4711ccea937da8ae6a636c548e310b3cb0b02f6639a5d7c64a3e8530a",
+          "url": "https://www.sec.gov/Archives/edgar/data/1477246/000164117225019525/form8-k.htm"
+        },
+        {
+          "filed": "2025-07-14",
+          "form": "REGULATOR",
+          "sha256": "417b7f0bde746b87ea1e4f1dd48b92ea6067773e99deb37f7d0f999989b985c7",
+          "url": "https://www.sec.gov/Archives/edgar/data/1477246/000164117225019525/ex99-1.htm"
+        }
+      ],
+      "verdict_log": {
+        "exchange": "corrected"
+      }
+    }
+  ],
+  "routing": {
+    "families": [
+      "DELISTING"
+    ],
+    "reasons": [
+      "routed:DELISTING"
+    ],
+    "router_mode": "deterministic",
+    "router_receipt": {},
+    "scores": {
+      "DELISTING": 11.0
+    }
+  },
+  "task_id": "ca-0000",
+  "window": [
+    "2025-07-14",
+    "2025-07-14"
+  ]
+}

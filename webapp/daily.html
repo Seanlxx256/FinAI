@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinAI · US Daily Watch</title>
+<link rel="stylesheet" href="styles.css?v=0f95c60219">
+<style>
+.daily-hero .hero-side{align-items:flex-end}
+.daily-status{display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border:1px solid var(--ink);margin-left:8px}
+.daily-status.COMPLETE{background:var(--ink);color:#fff}
+.daily-status.PARTIAL{background:var(--amber);border-color:var(--amber);color:#111}
+.daily-status.SAMPLE{background:var(--wash);color:var(--ink-2)}
+.daily-status.FAILED{background:var(--red);border-color:var(--red);color:#fff}
+.daily-controls{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap;padding:22px 0 12px;border-bottom:1px solid var(--line)}
+.daily-controls label{display:flex;flex-direction:column;gap:5px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.daily-controls select{min-width:170px}
+.daily-controls .spacer{flex:1}
+.daily-note{font-size:12px;color:var(--muted);padding:12px 0}
+.daily-section{padding:26px 0 8px}
+.daily-section h2{font-size:16px;letter-spacing:.04em;margin:0 0 4px}
+.daily-section h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:22px 0 8px}
+.daily-table{min-width:1180px}
+.daily-table thead th{cursor:default}
+.daily-table tbody tr[data-expand]{cursor:pointer}
+.daily-table tbody tr[data-expand]:hover{background:var(--wash)}
+.daily-table tbody tr.detail-row:hover{background:var(--white)}
+.daily-table tbody tr.detail-row td{padding:0 12px 18px 12px;background:var(--white)}
+.status-pill,.change-pill{display:inline-block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border:1px solid var(--line-strong);white-space:nowrap}
+.status-pill.REVIEW{border-color:var(--red);color:var(--red)}
+.status-pill.AWAITING_SIGNOFF{border-color:var(--ink);color:var(--ink)}
+.change-pill.NEW{background:var(--ink);color:#fff;border-color:var(--ink)}
+.change-pill.UPDATED{background:var(--amber);border-color:var(--amber)}
+.change-pill.UNCHANGED{color:var(--muted)}
+.detail-box{display:grid;grid-template-columns:1.32fr .68fr;gap:24px;padding:14px 0 6px;border-top:1px solid var(--line)}
+.detail-box h4{margin:0 0 8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.kv{width:100%;border-collapse:collapse;min-width:0}
+.kv td{border:0;padding:5px 8px 5px 0;font-size:12px;vertical-align:top}
+.kv td:first-child{color:var(--muted);width:178px;white-space:nowrap}
+.quote{color:var(--ink-2);font-size:11px;margin-left:6px}
+.src-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.src-list a{font-size:12px;word-break:break-all}
+.upcoming{display:flex;gap:4px;flex-wrap:wrap}
+.upcoming .chip{font-size:10px}
+.empty{padding:26px;border:1px dashed var(--line-strong);color:var(--muted);text-align:center;margin:16px 0}
+.coverage-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.coverage-grid div{background:#fff;padding:10px 14px;font-size:12px}
+.coverage-grid b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+details.raw{margin-top:10px}
+details.raw pre{white-space:pre-wrap;font-size:11px;background:var(--wash);padding:12px;border:1px solid var(--line);max-height:360px;overflow:auto}
+.footer-note{padding:30px 0 50px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);margin-top:30px}
+@media(max-width:900px){.detail-box{grid-template-columns:1fr}.coverage-grid{grid-template-columns:repeat(2,1fr)}.hero{flex-direction:column}.daily-hero .hero-side{align-items:flex-start}}
+.review-item{padding:12px 0;border-bottom:1px solid var(--line)}
+.review-item summary{cursor:pointer;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.review-item summary b{min-width:72px}
+.review-item summary::before{content:"+"}
+.review-item[open]>summary::before{content:"−"}
+.review-item input[type=checkbox]{width:auto;height:auto}
+.review-item .detail-box{overflow-wrap:anywhere}
+.review-item .kv td:first-child{white-space:normal}
+.review-item form label{display:block;margin:10px 0}
+.review-item .alert{color:var(--red)}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand">
+      <span class="brand-mark"></span>
+      <span class="brand-name">FinAI</span>
+      <span class="brand-divider"></span>
+      <span class="brand-sub">US Daily Watch</span>
+    </div>
+    <div class="topbar-meta">
+      <a href="index.html">Benchmark overview</a>
+      <a class="source-badge" href="daily.html">Daily Watch</a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero daily-hero">
+    <div>
+      <p class="eyebrow">GT-FREE · US SESSION · FIRST-PARTY EVIDENCE</p>
+      <h1>US Daily Watch</h1>
+      <p class="lede">Daily corporate-action observation for the frozen US pool. Primary view: new announcements observed in the selected US session. Secondary view: ex-date, record, payment and effective dates coming up. No benchmark GT, no offline repairs.</p>
+    </div>
+    <div class="hero-side">
+      <div class="hero-stat"><span id="d-hero-date">—</span><small>US SESSION DATE</small></div>
+      <div class="hero-stat red"><span id="d-hero-events">—</span><small>EVENTS OBSERVED</small></div>
+    </div>
+  </section>
+
+  <div class="daily-controls">
+    <label>US session
+      <select id="d-date"></select>
+    </label>
+    <label>Query date<input type="text" inputmode="numeric" placeholder="YYYY-MM-DD" maxlength="10" pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}" autocomplete="off" lang="en" id="d-query"></label>
+    <button class="btn ghost" id="d-latest">Latest snapshot</button>
+    <a href="#lookforward">Lookforward ↓</a>
+    <a href="#desk">Desk review ↓</a>
+    <a href="#pool">Ticker pool ↓</a>
+    <label>Data scope<select id="data-scope">
+      <option value="daily">Full-pool snapshots + legacy daily</option>
+      <option value="production">Full-pool snapshots only</option>
+      <option value="lifecycle">Lifecycle validation archive</option>
+      <option value="all">All archives, including historical benchmarks</option>
+    </select></label>
+    <a href="#archive">Coverage &amp; archive ↓</a>
+    <label>Status
+      <span id="d-status" class="daily-status">—</span>
+    </label>
+    <label>Basket
+      <span id="d-basket" class="muted" style="padding:8px 0">—</span>
+    </label>
+    <span class="spacer"></span>
+    <span id="d-generated" class="muted"></span>
+  </div>
+  <p class="daily-note" id="d-note"></p>
+
+  <div id="d-run" hidden><label>Optional ticker <input id="d-single" placeholder="Blank = full pool" maxlength="15"></label> <button id="d-fetch" class="btn ghost">Collect selected date</button> <span role="status" id="d-progress"></span><div id="d-preview"></div></div>
+  <section class="kpis" id="d-kpis"></section>
+
+  <section class="daily-section">
+    <h2>Primary · New announcements observed</h2>
+    <p class="muted">Rows are events observed in this US session from the blind ticker+date loop. All values are evidence-bound predictions and require the normal signoff/review state; this is not a benchmark accuracy score.</p>
+    <div class="toolbar" style="position:static;padding:14px 0 10px">
+      <div class="filters">
+        <label>Ticker<input id="d-f-ticker" type="search" placeholder="e.g. MSFT"></label>
+        <label>CA type<select id="d-f-type"><option value="">All</option></select></label>
+        <label>Status<select id="d-f-status"><option value="">All</option></select></label>
+        <label>Change<select id="d-f-change"><option value="">All</option></select></label>
+        <button id="d-reset" class="btn ghost" type="button">Reset</button>
+      </div>
+      <div class="toolbar-side"><span id="d-row-count" class="muted"></span></div>
+    </div>
+    <div class="table-wrap">
+      <table class="daily-table" aria-label="Daily corporate actions">
+        <thead><tr>
+          <th>Ticker</th><th>CA type</th><th>Announcement</th><th>Key fields</th><th>Confidence</th><th>State</th><th>Change</th><th>Details</th>
+        </tr></thead>
+        <tbody id="d-rows"></tbody>
+      </table>
+      <div id="d-empty" class="empty" hidden>No events match this session/filter.</div>
+    </div>
+  </section>
+
+  <section class="daily-section">
+    <h2 id="lookforward">Lookforward · Announced corporate actions</h2>
+    <p class="muted" id="lf-coverage"></p>
+    <div class="daily-controls">
+      <label>Window<select id="lf-days"><option value="7">7 days</option><option value="30">30 days</option><option value="45">45 days</option><option value="90">90 days</option><option value="all" selected>All known dates</option></select></label>
+      <label>Exact event date<input id="lf-date" type="text" inputmode="numeric" placeholder="YYYY-MM-DD" maxlength="10" pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}" autocomplete="off" lang="en"></label>
+      <label>Ticker<input id="lf-ticker" type="search" placeholder="All tickers"></label>
+      <label>CA type<select id="lf-type"></select></label>
+      <button id="lf-reset" class="btn ghost">Reset</button>
+    </div>
+    <p id="lf-summary" aria-live="polite"></p>
+    <div class="table-wrap">
+      <table style="min-width:820px">
+        <thead><tr><th>Date</th><th>Days ahead</th><th>Ticker</th><th>CA type</th><th>Milestone</th><th>Observed</th><th>Review state</th></tr></thead>
+        <tbody id="d-upcoming"></tbody>
+      </table>
+      <div id="d-upcoming-empty" class="empty" hidden>No matching dates in the available observations.</div>
+    </div>
+  </section>
+
+  <section class="daily-section">
+    <h2 id="desk">Trading desk · Adjustment review</h2>
+    <p class="muted">Use ex-date or market effective date, with split effective date as a fallback. Payment, record and announcement dates alone do not establish an adjustment. Check required terms and evidence before review export. Decisions stay in this browser and apply only to the reviewed version. No trading instructions are sent.</p>
+    <div class="daily-controls">
+      <label>Adjustment date<input type="text" inputmode="numeric" placeholder="YYYY-MM-DD" maxlength="10" pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}" autocomplete="off" lang="en" id="desk-day"></label>
+      <label>Ticker<input type="search" id="desk-ticker" placeholder="All tickers"></label>
+      <label>Queue<select id="desk-state"><option value="">All observations</option><option value="pending">Needs review</option><option value="blocked">Missing terms / date</option><option value="verified">Manually checked</option></select></label>
+      <button class="btn ghost" id="desk-clear">Reset</button>
+      <button class="btn" id="desk-save" disabled>Export checked rows</button>
+    </div>
+    <p id="desk-count" aria-live="polite"></p>
+    <div id="desk-list"></div>
+  </section>
+  <section class="daily-section">
+    <h2 id="pool">Ticker pool · Published terms</h2>
+    <p class="muted">Includes tickers with no observed schedule. Expand a ticker to see the latest disclosed fields and prior observations. Counts cover collected complete snapshots only.</p>
+    <div class="daily-controls">
+      <label>Ticker<input id="pool-q" type="search" placeholder="All tickers"></label>
+      <label>Schedule<select id="pool-filter"><option value="">Entire pool</option><option value="future">Upcoming</option><option value="none">No known future date</option></select></label>
+    </div>
+    <p id="pool-count"></p><div id="pool-list"></div>
+  </section>
+  <section class="daily-section">
+    <h2 id="archive">Historical data coverage</h2>
+    <p class="muted">Archived observations come from targeted runs and historical replays. Date ranges are not continuous full-pool coverage. Benchmark and lifecycle records are labelled and require review.</p>
+    <div id="archive-summary"></div>
+    <div class="table-wrap"><table><thead><tr><th>Dataset</th><th>Scope</th><th>Tickers</th><th>Events</th><th>Versions</th><th>Checks</th><th>Available cutoffs</th></tr></thead><tbody id="archive-coverage"></tbody></table></div>
+    <details><summary>Historical check windows through query date</summary><div class="table-wrap"><table><thead><tr><th>Dataset</th><th>Ticker</th><th>Window start</th><th>Cutoff</th><th>Coverage</th></tr></thead><tbody id="archive-checks"></tbody></table></div></details>
+    <h3>Imported observations through query date</h3>
+    <div id="archive-records"></div>
+  </section>
+  <section class="daily-section">
+    <h2>Coverage &amp; failures</h2>
+    <p class="muted">Coverage is configured-source coverage, not a claim of exhaustive market discovery. Only COMPLETE means every pool ticker was attempted and every worker completed.</p>
+    <div class="coverage-grid" id="d-coverage"></div>
+    <details class="raw" style="margin-top:16px"><summary>All ticker statuses for this session</summary><div id="d-tickers" class="muted" style="padding:10px 0"></div></details>
+  </section>
+
+  <section class="daily-section">
+    <h2>Method</h2>
+    <p class="muted">Each ticker is run independently with only <code>(ticker, US session date)</code> as input through the current blind CA loop: official SEC/issuer capture, routing, research, extraction and evidence gates; exchange/OCC notice recovery and web-search fallback are available for gaps. No announcement date, family, GT value or answer URL is passed. Primary rows are observations from that session; Lookforward combines available observations through the query date. Later versions replace earlier ones by event key. Changes announced under a different key require review. A partial/sample run is labelled as such and must not be read as full-pool coverage.</p>
+  </section>
+
+  <div class="footer-note">US Daily Watch · frozen basket <span id="d-basket-foot">—</span> · data is rebuilt by the daily batch runner and published with the static webapp on GitHub Pages.</div>
+</main>
+<script src="daily_data.js"></script>
+<script src="daily_calendar.js?v=archive1"></script>
+<script src="daily.js?v=archive1"></script>
+</body>
+</html>

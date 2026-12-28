@@ -1,0 +1,191 @@
+{
+  "schema_version": "ca-fresh-retest18-v1-rerun",
+  "prepared_at": "2026-12-22T08:20:04.384035+00:00",
+  "freeze_id": "ca-gt-freeze-20261221-v3.3",
+  "model_config": {
+    "configuration": "ready",
+    "endpoint_host": "dashscope.aliyuncs.com",
+    "model_id": "deepseek-v4.1-flash",
+    "request_profile": "chat",
+    "network_requests": 0,
+    "transport": "python",
+    "tls_trust_store": "python_default",
+    "tls_ca_count": 37
+  },
+  "rule": "Two eligible distinct economic events per CA, hash-ranked with fresh-retest-v1; development only; excludes previous 9, full prior regression subset and all holdout. One original/earliest eligible announcement per event. No replacement after results.",
+  "code_sha256": {
+    "tools/run_ca_blind_agent.py": "07d0c0ceac8c7fbeb00310251fd98fe870657b48a47e005c51901a4fa89ed1f8",
+    "d2d/ca_runtime_reextract.py": "887d57ffdc2599f1d3e0bc6b35eefaf5da43255341aec8a9c1b3878168021521",
+    "d2d/ca_profiles.py": "1d73742e15ce6fcb4fbb320866b9327d5bdf96a8cb455cb7038ea18d7a45e3bd",
+    "d2d/research_agent.py": "cd33d762c5fc2c671922554f5f62e56d28d807a3cf9dcc6782ea4674fb25af22",
+    "d2d/research_tools.py": "3363671c00ce2078ce971814f0a0f7f81e34d524adabe8a72b5f9fb47c5b17d4",
+    "d2d/ca_blind_router.py": "7798af30560b614f81a9a573f8b156bb09f760ac0b63fb9d4e2bd9153f151b60",
+    "d2d/ca_resolution.py": "6b6c156790c2fa959c529440d5d45dd42ab26d397287e4cb18c803106610de0c",
+    "d2d/ca_engine_benchmark.py": "49ce0ed7ad49aaf7f1a7e740d2340d380259b3d608817d93a00fb57d2efc3446",
+    "d2d/ca_completeness.py": "1a1c526df56c6c2aa844f13b5afc6ad69313b75b2fd2afcc88bce0cb5cd19107",
+    "d2d/ca_regular_cash_reextract.py": "7a26e3599a9002bccd9a63613aff46591a6bfb9ef92d005adc8f8571afcdc35a",
+    "d2d/ca_prediction_repair.py": "a1b7e06e678f1939431307035d42766a5cbb5cec6ac0425c8a5e0a3109eff1a7",
+    "d2d/ca_rights_reextract.py": "cfb4cefa469cbe8a45d03374ba1d985e855f6b1beb63e4456fd245466e04f71a",
+    "d2d/ca_source_reextract.py": "57dc7ef93ec6260d85f042774e34be272fe7dbd5efadb8a8831e39dd2ef0eef5",
+    "d2d/ca_split_reextract.py": "2821170c3e6ad758691ab8039add2aa196b334c14e35a3e2fd8fa98f3cd979a4",
+    "d2d/ca_merger_reextract.py": "2eae9d2a25a2c95a2e3939e8d5c234dea5477dee75d3a0b9b54a8a6e2036fb16",
+    "d2d/ca_followup_reextract.py": "7b3ec5b1ad615aa2551c7b46de3517fbf81a37376e5163a27564d972fc1f7d68",
+    "d2d/sources/sec.py": "399a18cca78485bb036b280e7bd55466acc035098eb99bf4856859ce604b4e71"
+  },
+  "excluded_previous_events": [
+    "CA-buyback_or_tender-02",
+    "CA-demerger_or_spin_off-02",
+    "CA-legacy-wdc-div-2026-12-04",
+    "CA-merger-15",
+    "CA-rights-04",
+    "CA-roc-10",
+    "CA-special-cash-07",
+    "CA-stock-dividend-03",
+    "CA-stock_split_reverse-01"
+  ],
+  "excluded_regression_events": 27,
+  "holdout_untouched": true,
+  "budgets": {
+    "model_calls_per_case": 8,
+    "model_tokens_per_case": 20000,
+    "research_actions": 4,
+    "research_plans": 2,
+    "research_seconds": 30,
+    "max_filings": 8,
+    "max_docs": 12,
+    "max_families": 11,
+    "max_sec_requests": 35,
+    "process_timeout": 240,
+    "workers": 2
+  },
+  "selections": [
+    {
+      "reference_id": "CA-buyback_or_tender-19",
+      "economic_event_id": "CA-buyback_or_tender-19",
+      "ticker": "OPY",
+      "announcement_date": "2024-03-04",
+      "action_type": "BUYBACK_OR_TENDER"
+    },
+    {
+      "reference_id": "CA-buyback_or_tender-06",
+      "economic_event_id": "CA-buyback_or_tender-06",
+      "ticker": "BUR",
+      "announcement_date": "2025-03-17",
+      "action_type": "BUYBACK_OR_TENDER"
+    },
+    {
+      "reference_id": "CA-demerger-ge-healthcare-2021-11-09",
+      "economic_event_id": "CA-demerger-ge-healthcare-2021-11-09",
+      "ticker": "GE",
+      "announcement_date": "2021-11-09",
+      "action_type": "DEMERGER_OR_SPIN_OFF"
+    },
+    {
+      "reference_id": "CA-demerger-hon-solstice-2024-10-08",
+      "economic_event_id": "CA-demerger-hon-solstice-2024-10-08",
+      "ticker": "HON",
+      "announcement_date": "2024-10-08",
+      "action_type": "DEMERGER_OR_SPIN_OFF"
+    },
+    {
+      "reference_id": "CA-merger-20",
+      "economic_event_id": "CA-merger-20",
+      "ticker": "QXO",
+      "announcement_date": "2025-03-20",
+      "action_type": "MERGER_AND_ACQUISITION"
+    },
+    {
+      "reference_id": "CA-merger-07",
+      "economic_event_id": "CA-merger-07",
+      "ticker": "COLB",
+      "announcement_date": "2025-04-23",
+      "action_type": "MERGER_AND_ACQUISITION"
+    },
+    {
+      "reference_id": "CA-legacy-bmy-div-2026-10-02",
+      "economic_event_id": "CA-legacy-bmy-div-2026-10-02",
+      "ticker": "BMY",
+      "announcement_date": "2026-09-16",
+      "action_type": "REGULAR_CASH_DIVIDEND"
+    },
+    {
+      "reference_id": "CA-legacy-nee-div-2026-11-27",
+      "economic_event_id": "CA-legacy-nee-div-2026-11-27",
+      "ticker": "NEE",
+      "announcement_date": "2026-10-22",
+      "action_type": "REGULAR_CASH_DIVIDEND"
+    },
+    {
+      "reference_id": "CA-roc-03",
+      "economic_event_id": "CA-roc-03",
+      "ticker": "AHT",
+      "announcement_date": "2026-01-27",
+      "action_type": "RETURN_OF_CAPITAL"
+    },
+    {
+      "reference_id": "CA-roc-05",
+      "economic_event_id": "CA-roc-05",
+      "ticker": "BHR",
+      "announcement_date": "2025-01-27",
+      "action_type": "RETURN_OF_CAPITAL"
+    },
+    {
+      "reference_id": "CA-rights-06",
+      "economic_event_id": "CA-rights-06",
+      "ticker": "LEE",
+      "announcement_date": "2025-11-10",
+      "action_type": "RIGHTS_ISSUE"
+    },
+    {
+      "reference_id": "CA-rights-01",
+      "economic_event_id": "CA-rights-01",
+      "ticker": "VATE",
+      "announcement_date": "2024-02-26",
+      "action_type": "RIGHTS_ISSUE"
+    },
+    {
+      "reference_id": "CA-special-cash-12",
+      "economic_event_id": "CA-special-cash-12",
+      "ticker": "TCPC",
+      "announcement_date": "2025-02-27",
+      "action_type": "SPECIAL_CASH_DIVIDEND"
+    },
+    {
+      "reference_id": "CA-special-cash-14",
+      "economic_event_id": "CA-special-cash-14",
+      "ticker": "FIZZ",
+      "announcement_date": "2024-06-13",
+      "action_type": "SPECIAL_CASH_DIVIDEND"
+    },
+    {
+      "reference_id": "CA-stock-dividend-10",
+      "economic_event_id": "CA-stock-dividend-10",
+      "ticker": "FNRN",
+      "announcement_date": "2026-01-30",
+      "action_type": "STOCK_OR_BONUS_DIVIDEND"
+    },
+    {
+      "reference_id": "CA-stock-dividend-20",
+      "economic_event_id": "CA-stock-dividend-20",
+      "ticker": "GREH",
+      "announcement_date": "2025-10-01",
+      "action_type": "STOCK_OR_BONUS_DIVIDEND"
+    },
+    {
+      "reference_id": "CA-stock_split_reverse-14",
+      "economic_event_id": "CA-stock_split_reverse-14",
+      "ticker": "AREB",
+      "announcement_date": "2026-01-22",
+      "action_type": "STOCK_SPLIT_REVERSE"
+    },
+    {
+      "reference_id": "CA-stock_split_reverse-20",
+      "economic_event_id": "CA-stock_split_reverse-20",
+      "ticker": "OGEN",
+      "announcement_date": "2025-05-28",
+      "action_type": "STOCK_SPLIT_REVERSE"
+    }
+  ],
+  "source_selector_manifest": "runs/r18v1/manifest.json",
+  "source_selector_sha256": "497ed2e0cf5acd3724528932c765d3c143f94c4da2b63d7033c1bd81bfc903a0"
+}

@@ -1,0 +1,498 @@
+{
+  "cases": [
+    {
+      "action_type": "DEMERGER_OR_SPIN_OFF",
+      "case_id": "21c9343191f13208057877d4459a09fc43ad6764d7774f0cf06137a5c5ffa1e5",
+      "documents": [
+        {
+          "action_type": "DEMERGER_OR_SPIN_OFF",
+          "context_assessment": {
+            "action_type": "DEMERGER_OR_SPIN_OFF",
+            "cached": false,
+            "called": true,
+            "document_sha256": "7bbb519ada86af6662fa65c49b3caa47c68e5d86754a4151cd8cb38af730103b",
+            "field_rejections": {
+              "child_issuance": [
+                "quote_not_unique_in_passage"
+              ],
+              "child_ticker": [
+                "quote_missing_from_passage"
+              ],
+              "distribution_date": [
+                "quote_not_unique_in_passage"
+              ]
+            },
+            "input_tokens": 754,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "child_ccy",
+              "ex_date"
+            ],
+            "output_tokens": 226,
+            "prompt_sha256": "6dfe2f613ee164a6584fae0617abfdb7cf044640e2bda89f5511beffd6e2cbc4",
+            "proposed_terms": {
+              "stock_rate": {
+                "alignment": "model_field_quote",
+                "quote": "one share of GE Vernova Common Stock for every four shares of GE common stock",
+                "span": [
+                  3693,
+                  3770
+                ],
+                "value": "1 share of GE Vernova Common Stock for every four shares of GE common stock"
+              }
+            },
+            "quote": "The distribution is expected to occur before the U.S. market open on April 2, 2024, and the GE Vernova Common Stock is expected to begin trading on the New York Stock Exchange on April 2, 2024 under the ticker “GEV.” Holders of GE common stock will be entitled to receive one share of GE Vernova Common Stock for every four shares of GE common stock held on March 19, 2024, the record date for the distribution.",
+            "rejected_terms": [
+              "child_issuance:quote_not_unique_in_passage",
+              "child_ticker:quote_missing_from_passage",
+              "distribution_date:quote_not_unique_in_passage"
+            ],
+            "span": [
+              3421,
+              3832
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "71f53f9fd7a24bc4b60ad74a48f64430"
+          },
+          "document_review": {
+            "receipt_id": "71f53f9fd7a24bc4b60ad74a48f64430",
+            "route": "DEMERGER_OR_SPIN_OFF",
+            "status": "completed"
+          },
+          "issues": [
+            "model_grounding_incomplete"
+          ],
+          "missing_terms": [],
+          "model_events": [
+            {
+              "component": "spin_off",
+              "fields": {
+                "stock_rate": {
+                  "value": "1 share of GE Vernova Common Stock for every four shares of GE common stock"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "publication_date": "2024-02-29",
+          "rule_events": [
+            {
+              "component": "spin_off",
+              "fields": {
+                "child_name": {
+                  "value": "GE Vernova LLC"
+                },
+                "children": {
+                  "value": "['GE Vernova Inc']"
+                },
+                "parent": {
+                  "value": "GE"
+                },
+                "record_date": {
+                  "value": "2024-03-19"
+                },
+                "status": {
+                  "value": "announced"
+                },
+                "subsidiary": {
+                  "value": "GE Vernova LLC"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "7bbb519ada86af6662fa65c49b3caa47c68e5d86754a4151cd8cb38af730103b",
+          "url": "https://www.sec.gov/Archives/edgar/data/40545/000004054524000040/ge-20240229.htm"
+        },
+        {
+          "action_type": "DEMERGER_OR_SPIN_OFF",
+          "context_assessment": {
+            "action_type": "DEMERGER_OR_SPIN_OFF",
+            "cached": false,
+            "called": true,
+            "document_sha256": "70f8fd1b56bf35eb43ff2198e5136243068dce3eb40ed828ad019857e19e80ff",
+            "field_rejections": {
+              "distribution_date": [
+                "quote_not_unique_in_passage"
+              ]
+            },
+            "input_tokens": 540,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "child_ccy",
+              "child_issuance"
+            ],
+            "output_tokens": 200,
+            "prompt_sha256": "925b924c1a1d88f3d631072bf3c72dd3016c279ae5eef73338b7b9683a3ba492",
+            "proposed_terms": {
+              "child_ticker": {
+                "alignment": "model_field_quote",
+                "quote": "GE Vernova (NYSE: GEV)",
+                "span": [
+                  209,
+                  231
+                ],
+                "value": "GEV"
+              },
+              "ex_date": {
+                "alignment": "model_field_quote",
+                "quote": "March 19, 2024",
+                "span": [
+                  289,
+                  303
+                ],
+                "value": "2024-03-19"
+              },
+              "stock_rate": {
+                "alignment": "model_field_quote",
+                "quote": "one share of GE Vernova for every four shares of GE owned",
+                "span": [
+                  318,
+                  375
+                ],
+                "value": "1:4"
+              }
+            },
+            "quote": "GE Board of Directors Approves Spin-Off of GE Vernova; GE Vernova and GE Aerospace to Launch April 2, 2024 • Board sets spin-off date for GE Vernova (NYSE: GEV) of April 2, 2024, pre-market • Shareholders of record on March 19, 2024, will receive one share of GE Vernova for every four shares of GE owned",
+            "rejected_terms": [
+              "distribution_date:quote_not_unique_in_passage"
+            ],
+            "span": [
+              71,
+              375
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "3c11a10607f14e29be910502743e0cc3"
+          },
+          "document_review": {
+            "receipt_id": "3c11a10607f14e29be910502743e0cc3",
+            "route": "DEMERGER_OR_SPIN_OFF",
+            "status": "completed"
+          },
+          "issues": [
+            "model_grounding_incomplete"
+          ],
+          "missing_terms": [],
+          "model_events": [
+            {
+              "component": "spin_off",
+              "fields": {
+                "child_ticker": {
+                  "value": "GEV"
+                },
+                "ex_date": {
+                  "value": "2024-03-19"
+                },
+                "stock_rate": {
+                  "value": "1:4"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "publication_date": "2024-02-29",
+          "rule_events": [
+            {
+              "component": "spin_off",
+              "fields": {
+                "child_name": {
+                  "value": "General Electric Company"
+                },
+                "children": {
+                  "value": "['GE Vernova Inc', 'General Electric Company']"
+                },
+                "completion_date": {
+                  "value": "2024-04-02"
+                },
+                "distribution_date": {
+                  "value": "2024-04-02"
+                },
+                "parent": {
+                  "value": "GE"
+                },
+                "record_date": {
+                  "value": "2024-03-19"
+                },
+                "status": {
+                  "value": "announced"
+                },
+                "subsidiary": {
+                  "value": "General Electric Company"
+                },
+                "tickers": {
+                  "value": "['GE']"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "70f8fd1b56bf35eb43ff2198e5136243068dce3eb40ed828ad019857e19e80ff",
+          "url": "https://www.sec.gov/Archives/edgar/data/40545/000004054524000040/ex991spinapprovalpressrele.htm"
+        },
+        {
+          "action_type": "DEMERGER_OR_SPIN_OFF",
+          "context_assessment": {
+            "cached": false,
+            "called": true,
+            "input_tokens": 933,
+            "model_id": "deepseek-v4.1-flash",
+            "output_tokens": 158,
+            "prompt_sha256": "e221afd4b00a2f6e995e6076e02868b15d91c0840e649b9e9613beea05ccd47c",
+            "reason": "invalid_or_unanchored_context",
+            "status": "unusable",
+            "usage_event_id": "34a3e3c3cc114993bed4ac441530f0b7"
+          },
+          "document_review": {
+            "receipt_id": "34a3e3c3cc114993bed4ac441530f0b7",
+            "route": "DEMERGER_OR_SPIN_OFF",
+            "status": "not_required"
+          },
+          "issues": [
+            "context_review_incomplete"
+          ],
+          "missing_terms": [],
+          "model_events": [],
+          "publication_date": "2024-02-29",
+          "rule_events": [
+            {
+              "component": "spin_off",
+              "fields": {
+                "child_name": {
+                  "value": "General Electric Company"
+                },
+                "children": {
+                  "value": "['GE at General Electric Company']"
+                },
+                "parent": {
+                  "value": "GE"
+                },
+                "status": {
+                  "value": "announced"
+                },
+                "subsidiary": {
+                  "value": "General Electric Company"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "ca76fe874b83a87ce28f84253240c293bfbdf14a699d628b799910c31f87fb58",
+          "url": "https://www.sec.gov/Archives/edgar/data/40545/000004054524000041/ge-20240226.htm"
+        },
+        {
+          "action_type": "DEMERGER_OR_SPIN_OFF",
+          "context_assessment": {
+            "action_type": "DEMERGER_OR_SPIN_OFF",
+            "cached": false,
+            "called": true,
+            "document_sha256": "eed661fc360a0ad72774b2256b90b0d2fbc8fc1348699276db56144b3fe76e06",
+            "field_rejections": {},
+            "input_tokens": 933,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "child_ccy",
+              "child_ticker",
+              "distribution_date",
+              "ex_date",
+              "stock_rate"
+            ],
+            "output_tokens": 160,
+            "prompt_sha256": "53ffc3223ee9e71eab1687ed47534ea9e9e0ae5ee3bbe7ba12dcaf8c27444ad3",
+            "proposed_terms": {
+              "child_issuance": {
+                "alignment": "model_field_quote",
+                "quote": "all of the outstanding shares of GE Vernova LLC",
+                "span": [
+                  858,
+                  905
+                ],
+                "value": "all of the outstanding shares of GE Vernova LLC"
+              }
+            },
+            "quote": "To effectuate GE’s previously announced plan for a spin-off (the “ Spin-Off” ) of its renewable energy, power and digital businesses, GE anticipates making a pro rata distribution to GE shareholders of all of the outstanding shares of GE Vernova LLC (“ GE Vernova ”), a wholly-owned subsidiary of GE that will be converted into a corporation and renamed GE Vernova Inc. prior to the consummation of the Spin-Off",
+            "rejected_terms": [],
+            "span": [
+              656,
+              1067
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "7dd8f8b359d84aaa8066827b8814295f"
+          },
+          "document_review": {
+            "receipt_id": "7dd8f8b359d84aaa8066827b8814295f",
+            "route": "DEMERGER_OR_SPIN_OFF",
+            "status": "completed"
+          },
+          "issues": [],
+          "missing_terms": [],
+          "model_events": [
+            {
+              "component": "spin_off",
+              "fields": {
+                "child_issuance": {
+                  "value": "all of the outstanding shares of GE Vernova LLC"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "publication_date": "2024-02-29",
+          "rule_events": [
+            {
+              "component": "spin_off",
+              "fields": {
+                "child_name": {
+                  "value": "GE Vernova Inc"
+                },
+                "children": {
+                  "value": "['GE Vernova Inc', 'GE Vernova LLC']"
+                },
+                "parent": {
+                  "value": "GE"
+                },
+                "status": {
+                  "value": "announced"
+                },
+                "subsidiary": {
+                  "value": "GE Vernova Inc"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "eed661fc360a0ad72774b2256b90b0d2fbc8fc1348699276db56144b3fe76e06",
+          "url": "https://www.sec.gov/Archives/edgar/data/40545/000004054524000041/ex991ge401kblackoutnotice.htm"
+        },
+        {
+          "action_type": "DEMERGER_OR_SPIN_OFF",
+          "context_assessment": null,
+          "document_review": {
+            "receipt_id": null,
+            "route": "DEMERGER_OR_SPIN_OFF",
+            "status": "not_required"
+          },
+          "issues": [],
+          "missing_terms": [],
+          "model_events": [],
+          "publication_date": "2024-02-29",
+          "rule_events": [
+            {
+              "component": "spin_off",
+              "fields": {
+                "parent": {
+                  "value": "GE"
+                },
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "44d8b8cadb56f4884857df84478802ed9a20877082ae6160b676a77a965ed4ef",
+          "url": "https://www.sec.gov/Archives/edgar/data/40545/000004054524000042/ge-20231113.htm"
+        }
+      ],
+      "issues": [
+        {
+          "documents": [
+            "70f8fd1b56bf35eb43ff2198e5136243068dce3eb40ed828ad019857e19e80ff",
+            "7bbb519ada86af6662fa65c49b3caa47c68e5d86754a4151cd8cb38af730103b"
+          ],
+          "field": "stock_rate",
+          "reason": "official_terms_conflict"
+        },
+        {
+          "reason": "model_grounding_incomplete",
+          "sha256": "7bbb519ada86af6662fa65c49b3caa47c68e5d86754a4151cd8cb38af730103b",
+          "url": "https://www.sec.gov/Archives/edgar/data/40545/000004054524000040/ge-20240229.htm"
+        },
+        {
+          "reason": "model_grounding_incomplete",
+          "sha256": "70f8fd1b56bf35eb43ff2198e5136243068dce3eb40ed828ad019857e19e80ff",
+          "url": "https://www.sec.gov/Archives/edgar/data/40545/000004054524000040/ex991spinapprovalpressrele.htm"
+        },
+        {
+          "reason": "context_review_incomplete",
+          "sha256": "ca76fe874b83a87ce28f84253240c293bfbdf14a699d628b799910c31f87fb58",
+          "url": "https://www.sec.gov/Archives/edgar/data/40545/000004054524000041/ge-20240226.htm"
+        }
+      ],
+      "latest_known_candidate_publication": "2024-02-29",
+      "official_verdict": null,
+      "open_review_ids": [
+        "1123ed6baa5baa358ab74bdc5d96be0138cbc67fa12fbe3ce423fd31fa463f8d",
+        "b5104bd6f3223ed8159dd672b33f90df08364b0c11ba95e8e3c059b75450e21c",
+        "cfdad82adea7a4c45af2bbce61840825de026763985eac775779cfff155c68e7",
+        "f78f2483c530fd9c863e0b3bbb40eb600aa69a2ad0d28f8306cbf73d0b0fbeb2"
+      ],
+      "research_audit_head": "32584fb25a0254cf3286cf54944d7020fe1913d275d3b6fa2cabf2489fe4e6bd",
+      "research_followup": {
+        "action": "find_corroborating_official_terms",
+        "document": "7bbb519ada86af6662fa65c49b3caa47c68e5d86754a4151cd8cb38af730103b",
+        "event_key": "560af8dcc57c3b753f36f7995cfc9abfd89839b091c24cb8e3e1e670471968e2",
+        "fields": {
+          "child_name": "GE Vernova LLC",
+          "children": "['GE Vernova Inc']",
+          "completion_date": "2024-04-02",
+          "distribution_date": "2024-04-02",
+          "parent": "GE",
+          "record_date": "2024-03-19",
+          "status": "announced",
+          "subsidiary": "GE Vernova LLC",
+          "tickers": "['GE']"
+        },
+        "missing": [
+          "child_ccy",
+          "child_issuance",
+          "child_ticker",
+          "ex_date",
+          "stock_rate"
+        ],
+        "published": "2024-02-29"
+      },
+      "revision": "c48c17e02c78a495e51cd363358dbdc1e9c711591df0a02ce5149d358c9e54bf",
+      "runtime_source_reextract": [
+        {
+          "changes": {
+            "ex_date": {
+              "new": "2024-03-27",
+              "old": "2024-03-19"
+            }
+          },
+          "fields": [
+            "ex_date"
+          ],
+          "function": "apply_source_reextract",
+          "source_published_at": "2024-02-29",
+          "source_sha256": "70f8fd1b56bf35eb43ff2198e5136243068dce3eb40ed828ad019857e19e80ff",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/40545/000004054524000040/ex991spinapprovalpressrele.htm",
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/40545/000004054524000040/ex991spinapprovalpressrele.htm",
+            "https://www.sec.gov/Archives/edgar/data/40545/000004054524000041/ex991ge401kblackoutnotice.htm",
+            "https://www.sec.gov/Archives/edgar/data/40545/000004054524000040/ge-20240229.htm",
+            "https://www.sec.gov/Archives/edgar/data/40545/000004054524000041/ge-20240226.htm",
+            "https://www.sec.gov/Archives/edgar/data/40545/000004054524000042/ge-20231113.htm"
+          ]
+        }
+      ],
+      "scope_complete": false,
+      "search_continuation": {
+        "blocked_hosts": [],
+        "frontier": [],
+        "state": "waiting_sources"
+      },
+      "search_stop": "no_new_permitted_leads",
+      "state": "human_review_required",
+      "ticker": "GE",
+      "window": [
+        "2024-02-29",
+        "2024-02-29"
+      ]
+    }
+  ],
+  "task_count": 1
+}

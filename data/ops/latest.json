@@ -1,0 +1,304 @@
+{
+ "generated_at": "2026-12-18T09:38:09Z",
+ "local_date": "2026-12-18",
+ "metrics": {
+  "dividend": {
+   "cases": 40,
+   "pass": 36,
+   "avg_duration_s": 0.0,
+   "total_calls": 0,
+   "total_tokens": 0,
+   "total_cost_usd": 0,
+   "failures": [],
+   "run_dir": "reports/run-snapshot-2026-12-16"
+  },
+  "non_dividend": {
+   "cases": 20,
+   "full_pass": 12,
+   "pit_pass": 18,
+   "provenance": "composed R11 full run (LLM available) + R12 deterministic EW targeted rule-based run + NVDA field-alias re-score; see reports/non-dividend-pit-composed-manifest.json",
+   "pit_cases": 18,
+   "family_ok": 20,
+   "clean_cases": 8,
+   "clean_pass": 8,
+   "overlay_cases": 12,
+   "avg_duration_s": 21.1,
+   "total_calls": 48,
+   "total_tokens": 231786,
+   "total_cost_usd": 0.2723
+  },
+  "canada": {
+   "cases": 20,
+   "evaluated": 19,
+   "pass": 19,
+   "blocked": 1,
+   "avg_duration_s": 10.8,
+   "total_calls": 19,
+   "total_tokens": 65807,
+   "total_cost_usd": 0.0361
+  }
+ },
+ "ir": {
+  "health": {
+   "ok": 32,
+   "robots_blocked": 12,
+   "http_error": 1,
+   "unreachable": 1
+  },
+  "platforms": {
+   "Q4": 21,
+   "other": 22,
+   "unknown": 1,
+   "gcs-web": 2
+  },
+  "review": [
+   "MCD",
+   "AZO",
+   "MS",
+   "DOV",
+   "MAR",
+   "BURL",
+   "TSLA",
+   "WDC"
+  ],
+  "last_verified_coverage": "46/46",
+  "lead_verified": [
+   "WFC",
+   "USB"
+  ]
+ },
+ "ledger": {
+  "path": "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/data/ca_ledger/ledger.sqlite",
+  "exists": true,
+  "documents": 272,
+  "observations": 139,
+  "events": 20,
+  "event_versions": 24,
+  "changes": 30,
+  "conflicts": 0,
+  "checkpoints": 0,
+  "runs": 2,
+  "daily_watch_checkpoints": 0,
+  "pipeline_versions": [
+   "pit-2026-12-15"
+  ]
+ },
+ "daily_watch_demo": {
+  "path": "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/reports/daily-watch-demo-2026-12-16/ledger.sqlite",
+  "exists": true,
+  "documents": 7,
+  "observations": 21,
+  "events": 4,
+  "event_versions": 4,
+  "changes": 4,
+  "conflicts": 0,
+  "checkpoints": 3,
+  "runs": 6,
+  "daily_watch_checkpoints": 3,
+  "pipeline_versions": [
+   "daily-watch-v1"
+  ]
+ },
+ "alerts": [
+  {
+   "level": "warn",
+   "area": "ir_registry",
+   "message": "8 IR entries remain in review: MCD, AZO, MS, DOV, MAR, BURL, TSLA, WDC",
+   "action": "robots_blocked/HTTP403; do not bypass. Retry via leads only if an official path becomes allowed."
+  },
+  {
+   "level": "warn",
+   "area": "canada",
+   "message": "Canada blocked: 1 (RY PDF exhibit; ATD no SEC CIK; TMX-only amount/pay)",
+   "action": "Add PDF extractor for RY and SEDAR+/IR page for ATD in a future round."
+  },
+  {
+   "level": "warn",
+   "area": "non_dividend_pit",
+   "message": "PIT 20-event results are composed (R11 LLM run + R12 deterministic EW/NVDA); full 20-event LLM rerun pending provider HTTP 429 (04:35–05:10).",
+   "action": "Re-run tools/run_ca_pit.py when the API quota recovers, replace reports/non-dividend-pit-results.jsonl and regenerate snapshot/webapp/ops."
+  },
+  {
+   "level": "warn",
+   "area": "non_dividend_pit",
+   "message": "12 PIT announcement dates come from curated overlay; full 12/20 vs PIT 18/18",
+   "action": "GT look-ahead (completion/child fields) excluded from PIT; treat full as reference only."
+  },
+  {
+   "level": "info",
+   "area": "non_dividend_pit",
+   "message": "CLEAN (GT-provided announcement date) 8/8; no untouched holdout yet (frozen dev set; new GT events become holdout).",
+   "action": "Evaluate any newly added GT event before tuning."
+  },
+  {
+   "level": "warn",
+   "area": "daily_watch",
+   "message": "main ledger has 0 daily_watch checkpoints (demo ledger has 3)",
+   "action": "Point daily watcher --ledger at data/ca_ledger/ledger.sqlite in cron."
+  },
+  {
+   "level": "info",
+   "area": "ledger",
+   "message": "0 ledger conflicts; observations/versions append-only.",
+   "action": "None."
+  },
+  {
+   "level": "info",
+   "area": "webapp",
+   "message": "CSV/HTML email/XLSX and auto-refresh verified in R7/R6; snapshot in repo.",
+   "action": "Use bash tools/push_webapp.sh to publish."
+  }
+ ],
+ "versions": {
+  "git_head": "9fd4591a8",
+  "git_branch": "codex/combined-ca",
+  "git_dirty": true,
+  "pit_contract": "pit-2026-12-15",
+  "benchmark_freeze": "pit-2026-12-15",
+  "snapshot_total_bytes": 599955,
+  "snapshot_files": {
+   "canada-runner-results.jsonl": "b39dc8e230006f80",
+   "dividend-results.json": "597e5c73603280f0",
+   "dividend-summary.json": "5014a9c02032945d",
+   "dividend-webapp-rows.json": "23d66647eef3803a",
+   "non-dividend-pit-results.jsonl": "6393023e201c6ee9"
+  },
+  "model_prices_sha": "1e1391d231bafdf7",
+  "webapp_generated_from": "reports/ca-11-blind-snapshot + reports/run-snapshot-2026-12-16 [committed dividend snapshot rows] + reports/non-dividend-pit-results.jsonl + reports/canada-runner-results.jsonl + reports/canada-expanded-runner-results.jsonl + data/markets/english-pilot-gt.json + reports/english-pilot-runner-results.jsonl + reports/us-dividend-holdout-20-auto-results.json + reports/us-dividend-holdout-20-results.json",
+  "webapp_pointer": {
+   "run_dir": "reports/run-snapshot-2026-12-16",
+   "results_mtime": 1797489127.7396455,
+   "blind_run_dir": "reports/ca-11-blind-snapshot",
+   "blind_mtime": 1797586154.681452,
+   "refreshed_at": "2026-12-18T09:30:23Z",
+   "generated_from": "reports/ca-11-blind-snapshot + reports/run-snapshot-2026-12-16 [committed dividend snapshot rows] + reports/non-dividend-pit-results.jsonl + reports/canada-runner-results.jsonl + reports/canada-expanded-runner-results.jsonl + data/markets/english-pilot-gt.json + reports/english-pilot-runner-results.jsonl + reports/us-dividend-holdout-20-auto-results.json + reports/us-dividend-holdout-20-results.json",
+   "rows": 324,
+   "summary": {
+    "benchmark_cases": 40,
+    "pass": 36,
+    "avg_duration_s": 0.0,
+    "avg_calls": 0.0,
+    "total_calls": 0,
+    "total_tokens": 0,
+    "total_cost_usd": 0,
+    "avg_cost_usd": 0.0,
+    "avg_confidence": 3.75
+   },
+   "ca11_blind": {
+    "events": 200,
+    "event_found": 198,
+    "event_recall": 0.99,
+    "value_hits": 621,
+    "value_total": 633,
+    "value_accuracy": 0.981042654028436,
+    "strict_explicit_value_hits": 570,
+    "strict_explicit_value_total": null,
+    "strict_explicit_value_accuracy": 0.9004739336492891,
+    "status_hits": 798,
+    "status_total": 816,
+    "status_accuracy": 0.9779411764705882,
+    "fabricated_fields": 5,
+    "total_calls": 759,
+    "total_tokens": null
+   }
+  },
+  "ledger_pipeline_versions": [
+   "pit-2026-12-15"
+  ],
+  "models_in_webapp": {
+   "deepseek-v4.1-flash": 134,
+   "rules-only": 151,
+   "gpt-4.1-mini+gpt-6.1-sol": 8,
+   "gpt-4.1-mini": 31
+  }
+ },
+ "snapshot": {
+  "generated_at": "2026-12-17T06:32:07Z",
+  "purpose": "compact (<2MB) run snapshot for webapp reproducibility without /tmp artifacts",
+  "sources": {
+   "dividend": "reports/us-dividend-core6-rules-results.json (fresh rules-only 40-case run, 2026-12-16; LLM provider 429)",
+   "non_dividend": "reports/non-dividend-pit-results.jsonl (ticker+announcement only)",
+   "canada": "reports/canada-runner-results.jsonl"
+  },
+  "metrics": {
+   "dividend": "36/40 core6 (announcement/amount/ex-date/record/pay/currency; 4 failures DOV/LOW-2026-08-28/MAR/MCD)",
+   "non_dividend": {
+    "cases": 20,
+    "full_pass": 12,
+    "pit_pass": 18,
+    "pit_cases": 18,
+    "pit_na": 2,
+    "family_ok": 20,
+    "clean_cases": 8,
+    "clean_pass": 8,
+    "overlay_cases": 12,
+    "late_disclosed_fields": {
+     "amzn-onem-20230222": [
+      "cash_consideration"
+     ],
+     "azo-imc-20140927": [
+      "cash_consideration"
+     ]
+    },
+    "field_aliases": {
+     "nvda-split-20240610": {
+      "effective_date": "market_effective_date"
+     }
+    },
+    "provenance": "composed R11 full run (LLM available) + R12 deterministic EW/NVDA; full 20-event LLM rerun pending provider 429",
+    "note": "EW announcement=2026-05-06 first-disclosure 10-Q; NVDA alias; AMZN/AZO cash late-disclosed. Source manifest: reports/non-dividend-pit-composed-manifest.json"
+   },
+   "canada": {
+    "evaluated": 19,
+    "pass": 19,
+    "blocked": [
+     "ATD"
+    ],
+    "note": "RY resolved via official RBC IR lead (T3_issuer_lead)"
+   },
+   "dividend_note": "ex_date derived via US T+1 rule; currency explicit or evidence-derived; old 4-core agent run (36/40) preserved in git history and reports/full40-auto-results.json",
+   "dividend_confidence": "5/5 only BAC/NEE (explicit ex-date + explicit currency); 34 passes capped at 4/5; explicit-only core6 2/40 vs contract-allowed 36/40"
+  },
+  "files": {
+   "canada-runner-results.jsonl": {
+    "bytes": 133722,
+    "sha256": "b39dc8e230006f80"
+   },
+   "dividend-results.json": {
+    "bytes": 156493,
+    "sha256": "597e5c73603280f0"
+   },
+   "dividend-summary.json": {
+    "bytes": 797,
+    "sha256": "5014a9c02032945d"
+   },
+   "dividend-webapp-rows.json": {
+    "bytes": 215169,
+    "sha256": "23d66647eef3803a"
+   },
+   "non-dividend-pit-results.jsonl": {
+    "bytes": 93774,
+    "sha256": "6393023e201c6ee9"
+   }
+  },
+  "total_bytes": 599955,
+  "durable_fallback": {
+   "dividend_webapp_rows": "dividend-webapp-rows.json",
+   "dividend_summary": "dividend-summary.json",
+   "note": "used by webapp/build_data.py + tools/refresh_webapp.py; US dividend rows are now the core6 rules-only run (2026-12-16)"
+  }
+ },
+ "source_counts": {
+  "pit_rows": 20,
+  "canada_runner_rows": 19,
+  "canada_evidence_rows": 20
+ },
+ "counts": {
+  "overall_cases": 80,
+  "overall_pass": 67,
+  "rows": 324,
+  "verified": 297,
+  "indicative": 21,
+  "blocked": 6
+ }
+}

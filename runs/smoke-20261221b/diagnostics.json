@@ -1,0 +1,775 @@
+{
+  "schema_version": "ca-sample-diagnostics-v1",
+  "freeze_id": "ca-gt-freeze-20261221-v3.3",
+  "sample_count": 9,
+  "score": {
+    "A": 0,
+    "B": 1,
+    "C": 8,
+    "D": 0,
+    "evaluated": 9,
+    "passed": 1,
+    "accuracy": 0.1111111111111111,
+    "value_and_status_passed": 0,
+    "complete_with_status_issues": 1,
+    "event_missing": 0,
+    "event_found_fields_incomplete": 8,
+    "metric_version": "required-completeness-v1"
+  },
+  "gate_loss_cases": 6,
+  "gate_loss_fields": 8,
+  "raw_missing_or_wrong_cases": 4,
+  "applied_event_cases": 3,
+  "all_cases_coverage_partial": true,
+  "usage": {
+    "model_calls": 32,
+    "input_tokens": 23435,
+    "output_tokens": 6481
+  },
+  "wall_seconds": 179.94,
+  "model_ids": [
+    "deepseek-v4.1-flash"
+  ],
+  "selection_rule": "One eligible reference per CA from fixed regression subset; deterministic hash rank; no performance-based selection.",
+  "limitations": [
+    "9-case bounded live smoke sample, not a population accuracy estimate.",
+    "A/B metric measures required-value completeness; evidence/status issues and applied-event state are separate.",
+    "All runs had PARTIAL source coverage; no claim of exhaustive discovery.",
+    "Raw pre-gate correctness is diagnostic, not an accepted accuracy score.",
+    "A prior launch failed because of Windows long paths and had zero evaluated cases; preserved separately."
+  ],
+  "rows": [
+    {
+      "reference_id": "CA-buyback_or_tender-02",
+      "economic_event_id": "CA-buyback_or_tender-02",
+      "ticker": "FGNX",
+      "announcement_date": "2025-09-09",
+      "action_type": "BUYBACK_OR_TENDER",
+      "group": "C",
+      "failure_reason": "REQUIRED_FIELD_MISSING",
+      "value_hits": 0,
+      "value_total": 1,
+      "raw_correct_values_lost_at_gate": [
+        "event_date"
+      ],
+      "raw_missing_or_wrong": [],
+      "field_failures": [
+        {
+          "field": "event_date",
+          "expected": "2025-09-09",
+          "raw_candidate": "2025-09-09",
+          "final_value": null,
+          "raw_value_matches_gt": true
+        }
+      ],
+      "coverage": "PARTIAL",
+      "stop": "PENDING_REVIEW",
+      "documents_checked": 1,
+      "applied_event_count": 0,
+      "pending_candidates": 1,
+      "duration_seconds": 21.36,
+      "model_calls": 2,
+      "input_tokens": 857,
+      "output_tokens": 705,
+      "gate_rejections": [
+        {
+          "action_type": "BUYBACK_OR_TENDER",
+          "field": "buyback_method",
+          "value": "asr",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "BUYBACK_OR_TENDER",
+          "field": "status",
+          "value": "announced",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "BUYBACK_OR_TENDER",
+          "field": "event_date",
+          "value": "2025-09-09",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        }
+      ],
+      "original_case_issues": [
+        [
+          {
+            "reason": "model_grounding_incomplete",
+            "sha256": "9503987b6e60fa3497029768311ae9c94f37e370466fbf683942cb7925d67f92",
+            "url": "https://www.sec.gov/Archives/edgar/data/1591890/000164117225026911/form8-k.htm"
+          },
+          {
+            "reason": "rule_model_conflict",
+            "sha256": "9503987b6e60fa3497029768311ae9c94f37e370466fbf683942cb7925d67f92",
+            "url": "https://www.sec.gov/Archives/edgar/data/1591890/000164117225026911/form8-k.htm"
+          },
+          {
+            "reason": "terms_incomplete",
+            "sha256": "9503987b6e60fa3497029768311ae9c94f37e370466fbf683942cb7925d67f92",
+            "url": "https://www.sec.gov/Archives/edgar/data/1591890/000164117225026911/form8-k.htm"
+          }
+        ]
+      ]
+    },
+    {
+      "reference_id": "CA-demerger_or_spin_off-02",
+      "economic_event_id": "CA-demerger_or_spin_off-02",
+      "ticker": "FLEX",
+      "announcement_date": "2026-05-05",
+      "action_type": "DEMERGER_OR_SPIN_OFF",
+      "group": "B",
+      "failure_reason": null,
+      "value_hits": 1,
+      "value_total": 1,
+      "raw_correct_values_lost_at_gate": [],
+      "raw_missing_or_wrong": [],
+      "field_failures": [],
+      "coverage": "PARTIAL",
+      "stop": "PENDING_REVIEW",
+      "documents_checked": 3,
+      "applied_event_count": 1,
+      "pending_candidates": 0,
+      "duration_seconds": 26.26,
+      "model_calls": 5,
+      "input_tokens": 3255,
+      "output_tokens": 768,
+      "gate_rejections": [
+        {
+          "action_type": "DEMERGER_OR_SPIN_OFF",
+          "field": "children",
+          "value": "['Item 7.01 Regulation FD Disclosure. On May 5, 2026, the Company']",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        }
+      ],
+      "original_case_issues": [
+        [
+          {
+            "reason": "terms_incomplete",
+            "sha256": "79be182c81e8d07e7fab6bbfc2c7a0df508dfffa65b3af3c15da004f89bb2d4a",
+            "url": "https://www.sec.gov/Archives/edgar/data/866374/000086637426000009/flex-20260505.htm"
+          },
+          {
+            "reason": "terms_incomplete",
+            "sha256": "ce162abb0bcc8b810453ea80e0363bf77329c8a3f8e54fa1456847c01d19fde8",
+            "url": "https://www.sec.gov/Archives/edgar/data/866374/000086637426000009/flexex991-3312026.htm"
+          },
+          {
+            "reason": "terms_incomplete",
+            "sha256": "c83b86f79e7bdf3e81e97ccc9c24179c0081bda95088da8d820334c5393f8dee",
+            "url": "https://www.sec.gov/Archives/edgar/data/866374/000086637426000009/flexex992-3312026.htm"
+          }
+        ]
+      ]
+    },
+    {
+      "reference_id": "CA-merger-15",
+      "economic_event_id": "CA-merger-15",
+      "ticker": "UNP",
+      "announcement_date": "2025-07-29",
+      "action_type": "MERGER_AND_ACQUISITION",
+      "group": "C",
+      "failure_reason": "REQUIRED_FIELD_MISSING",
+      "value_hits": 3,
+      "value_total": 8,
+      "raw_correct_values_lost_at_gate": [
+        "cash_ccy",
+        "receiving_security",
+        "receiving_currency"
+      ],
+      "raw_missing_or_wrong": [
+        "stock_term",
+        "event_dates"
+      ],
+      "field_failures": [
+        {
+          "field": "cash_ccy",
+          "expected": "USD",
+          "raw_candidate": "USD",
+          "final_value": null,
+          "raw_value_matches_gt": true
+        },
+        {
+          "field": "stock_term",
+          "expected": "1.0",
+          "raw_candidate": null,
+          "final_value": null,
+          "raw_value_matches_gt": false
+        },
+        {
+          "field": "event_dates",
+          "expected": {
+            "announcement_date": "2025-07-28"
+          },
+          "raw_candidate": {
+            "announcement_date": "2025-07-29"
+          },
+          "final_value": null,
+          "raw_value_matches_gt": false
+        },
+        {
+          "field": "receiving_security",
+          "expected": "Union Pacific Corporation",
+          "raw_candidate": "Union Pacific",
+          "final_value": null,
+          "raw_value_matches_gt": true
+        },
+        {
+          "field": "receiving_currency",
+          "expected": "USD",
+          "raw_candidate": "USD",
+          "final_value": null,
+          "raw_value_matches_gt": true
+        }
+      ],
+      "coverage": "PARTIAL",
+      "stop": "BUDGET_EXHAUSTED",
+      "documents_checked": 8,
+      "applied_event_count": 0,
+      "pending_candidates": 1,
+      "duration_seconds": 110.61,
+      "model_calls": 8,
+      "input_tokens": 8489,
+      "output_tokens": 1360,
+      "gate_rejections": [
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "field": "consideration_type",
+          "value": "mixed",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "field": "currency",
+          "value": "USD",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "field": "cash_ccy",
+          "value": "USD",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "field": "receiving_security",
+          "value": "Union Pacific",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "field": "receiving_currency",
+          "value": "USD",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "field": "event_dates",
+          "value": {
+            "announcement_date": "2025-07-29"
+          },
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        }
+      ],
+      "original_case_issues": [
+        [
+          {
+            "reason": "official_terms_conflict",
+            "field": "target_identity",
+            "documents": [
+              "05721c44c892b637461fa42b1c9f21fa67011c5d048e902fdb6f3eeb459a6e8d",
+              "1c781282d1979016d4b1f5528b2b79c349ef397976fbc694be38b950d8c040f5",
+              "3342325028a2bb67f050e80796e459fcb089b2ae282b79b5fee2ef190951ea1f",
+              "524e909df8ab2c5c36eb8ef1ce6473bb0a72a00d4f62f0853ab4288481d9ba60",
+              "6d3c35ef72c54b99fb2c88508a8af0ee70fb8448bf9fb2a43e1af5716f9565d5",
+              "6d952aa63f99a594000a2ad52d3d70e3ad8a590b63759650f0c68c585cff8095",
+              "a93b21f0ca6f7f7d3f3b4e330b372e4d64e7b64fcfc4df80095389b99aae340d",
+              "dae77c5464c118028cadeb9c22b9cbff7b42d3d97fc6d9db28856337be0a1889"
+            ]
+          },
+          {
+            "reason": "terms_incomplete",
+            "sha256": "05721c44c892b637461fa42b1c9f21fa67011c5d048e902fdb6f3eeb459a6e8d",
+            "url": "https://www.sec.gov/Archives/edgar/data/100885/000119312525167158/d64537d425.htm"
+          },
+          {
+            "reason": "context_review_incomplete",
+            "sha256": "6d3c35ef72c54b99fb2c88508a8af0ee70fb8448bf9fb2a43e1af5716f9565d5",
+            "url": "https://www.sec.gov/Archives/edgar/data/100885/000119312525167165/d936589d425.htm"
+          },
+          {
+            "reason": "terms_incomplete",
+            "sha256": "6d3c35ef72c54b99fb2c88508a8af0ee70fb8448bf9fb2a43e1af5716f9565d5",
+            "url": "https://www.sec.gov/Archives/edgar/data/100885/000119312525167165/d936589d425.htm"
+          },
+          {
+            "reason": "terms_incomplete",
+            "sha256": "1c781282d1979016d4b1f5528b2b79c349ef397976fbc694be38b950d8c040f5",
+            "url": "https://www.sec.gov/Archives/edgar/data/100885/000119312525168121/d24758d425.htm"
+          },
+          {
+            "reason": "context_review_incomplete",
+            "sha256": "6d952aa63f99a594000a2ad52d3d70e3ad8a590b63759650f0c68c585cff8095",
+            "url": "https://www.sec.gov/Archives/edgar/data/100885/000119312525168130/d905940d425.htm"
+          },
+          {
+            "reason": "terms_incomplete",
+            "sha256": "6d952aa63f99a594000a2ad52d3d70e3ad8a590b63759650f0c68c585cff8095",
+            "url": "https://www.sec.gov/Archives/edgar/data/100885/000119312525168130/d905940d425.htm"
+          },
+          {
+            "reason": "terms_incomplete",
+            "sha256": "a93b21f0ca6f7f7d3f3b4e330b372e4d64e7b64fcfc4df80095389b99aae340d",
+            "url": "https://www.sec.gov/Archives/edgar/data/100885/000119312525168133/d81038d425.htm"
+          },
+          {
+            "reason": "terms_incomplete",
+            "sha256": "dae77c5464c118028cadeb9c22b9cbff7b42d3d97fc6d9db28856337be0a1889",
+            "url": "https://www.sec.gov/Archives/edgar/data/100885/000119312525168137/d794972d425.htm"
+          },
+          {
+            "reason": "terms_incomplete",
+            "sha256": "3342325028a2bb67f050e80796e459fcb089b2ae282b79b5fee2ef190951ea1f",
+            "url": "https://www.sec.gov/Archives/edgar/data/100885/000119312525168142/d173451d425.htm"
+          },
+          {
+            "reason": "terms_incomplete",
+            "sha256": "524e909df8ab2c5c36eb8ef1ce6473bb0a72a00d4f62f0853ab4288481d9ba60",
+            "url": "https://www.sec.gov/Archives/edgar/data/100885/000119312525168145/d46770d425.htm"
+          }
+        ]
+      ]
+    },
+    {
+      "reference_id": "CA-legacy-wdc-div-2026-12-04",
+      "economic_event_id": "CA-legacy-wdc-div-2026-12-04",
+      "ticker": "WDC",
+      "announcement_date": "2026-10-22",
+      "action_type": "REGULAR_CASH_DIVIDEND",
+      "group": "C",
+      "failure_reason": "REQUIRED_FIELD_MISSING",
+      "value_hits": 2,
+      "value_total": 3,
+      "raw_correct_values_lost_at_gate": [
+        "currency"
+      ],
+      "raw_missing_or_wrong": [],
+      "field_failures": [
+        {
+          "field": "currency",
+          "expected": "USD",
+          "raw_candidate": "USD",
+          "final_value": null,
+          "raw_value_matches_gt": true
+        }
+      ],
+      "coverage": "PARTIAL",
+      "stop": "PENDING_REVIEW",
+      "documents_checked": 2,
+      "applied_event_count": 1,
+      "pending_candidates": 0,
+      "duration_seconds": 25.11,
+      "model_calls": 4,
+      "input_tokens": 2597,
+      "output_tokens": 796,
+      "gate_rejections": [
+        {
+          "action_type": "REGULAR_CASH_DIVIDEND",
+          "field": "record_date",
+          "value": "2026-12-04",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "REGULAR_CASH_DIVIDEND",
+          "field": "currency",
+          "value": "USD",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "REGULAR_CASH_DIVIDEND",
+          "field": "frequency",
+          "value": "regular",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "REGULAR_CASH_DIVIDEND",
+          "field": "share_class",
+          "value": "COMMON",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "REGULAR_CASH_DIVIDEND",
+          "field": "ex_date",
+          "value": "2026-12-04",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        }
+      ],
+      "original_case_issues": [
+        [
+          {
+            "reason": "terms_incomplete",
+            "sha256": "da3967c9cfe01a868ee7c3acd63b2b3817a697fefa56f9c81400d9c61c2a0e3e",
+            "url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/a4ex991-pressreleaseq127.htm"
+          },
+          {
+            "reason": "terms_incomplete",
+            "sha256": "2a9f41b80b40817f8b287b99f2b7b2b2df3c0c562ed816ca6e035f25c435dabd",
+            "url": "https://www.sec.gov/Archives/edgar/data/106040/000162828026066882/wdc-20261022.htm"
+          }
+        ]
+      ]
+    },
+    {
+      "reference_id": "CA-roc-10",
+      "economic_event_id": "CA-roc-10",
+      "ticker": "GNL",
+      "announcement_date": "2026-02-02",
+      "action_type": "RETURN_OF_CAPITAL",
+      "group": "C",
+      "failure_reason": "REQUIRED_FIELD_MISSING",
+      "value_hits": 2,
+      "value_total": 3,
+      "raw_correct_values_lost_at_gate": [
+        "official_capital_return_classification"
+      ],
+      "raw_missing_or_wrong": [],
+      "field_failures": [
+        {
+          "field": "official_capital_return_classification",
+          "expected": "return_of_capital_tax_character",
+          "raw_candidate": "return_of_capital_tax_character",
+          "final_value": null,
+          "raw_value_matches_gt": true
+        }
+      ],
+      "coverage": "PARTIAL",
+      "stop": "PENDING_REVIEW",
+      "documents_checked": 2,
+      "applied_event_count": 0,
+      "pending_candidates": 1,
+      "duration_seconds": 29.94,
+      "model_calls": 4,
+      "input_tokens": 2496,
+      "output_tokens": 905,
+      "gate_rejections": [
+        {
+          "action_type": "RETURN_OF_CAPITAL",
+          "field": "distribution_nature",
+          "value": "return_of_capital_tax_character",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "RETURN_OF_CAPITAL",
+          "field": "share_class",
+          "value": "COMMON",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "RETURN_OF_CAPITAL",
+          "field": "official_capital_return_classification",
+          "value": "return_of_capital_tax_character",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        }
+      ],
+      "original_case_issues": [
+        [
+          {
+            "reason": "terms_incomplete",
+            "sha256": "44b0b516f63a1fb296380544bd5e4583d1af258a7a2e3b5a7056f189c71deeee",
+            "url": "https://www.sec.gov/Archives/edgar/data/1526113/000110465926008874/tm264611d1_8k.htm"
+          },
+          {
+            "reason": "rule_model_conflict",
+            "sha256": "67e3948eb0aa135c16aa2835dbe6ba637da2f35f6a19a033c97d5f0ebcecd803",
+            "url": "https://www.sec.gov/Archives/edgar/data/1526113/000110465926008874/tm264611d1_ex99-1.htm"
+          },
+          {
+            "reason": "terms_incomplete",
+            "sha256": "67e3948eb0aa135c16aa2835dbe6ba637da2f35f6a19a033c97d5f0ebcecd803",
+            "url": "https://www.sec.gov/Archives/edgar/data/1526113/000110465926008874/tm264611d1_ex99-1.htm"
+          }
+        ]
+      ]
+    },
+    {
+      "reference_id": "CA-rights-04",
+      "economic_event_id": "CA-rights-04",
+      "ticker": "PLSE",
+      "announcement_date": "2024-03-28",
+      "action_type": "RIGHTS_ISSUE",
+      "group": "C",
+      "failure_reason": "REQUIRED_FIELD_MISSING",
+      "value_hits": 2,
+      "value_total": 4,
+      "raw_correct_values_lost_at_gate": [],
+      "raw_missing_or_wrong": [
+        "subscription_price",
+        "subscription_ratio"
+      ],
+      "field_failures": [
+        {
+          "field": "subscription_price",
+          "expected": "lesser of $10.00/unit or 10-day VWAP",
+          "raw_candidate": "$2.05",
+          "final_value": null,
+          "raw_value_matches_gt": false
+        },
+        {
+          "field": "subscription_ratio",
+          "expected": "up to $60 million of units",
+          "raw_candidate": "pro rata",
+          "final_value": "pro rata",
+          "raw_value_matches_gt": false
+        }
+      ],
+      "coverage": "PARTIAL",
+      "stop": "PENDING_REVIEW",
+      "documents_checked": 3,
+      "applied_event_count": 0,
+      "pending_candidates": 1,
+      "duration_seconds": 79.2,
+      "model_calls": 5,
+      "input_tokens": 3499,
+      "output_tokens": 1052,
+      "gate_rejections": [
+        {
+          "action_type": "RIGHTS_ISSUE",
+          "field": "transferable",
+          "value": false,
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "RIGHTS_ISSUE",
+          "field": "subscription_price",
+          "value": "$2.05",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "RIGHTS_ISSUE",
+          "field": "record_date",
+          "value": "2024-03-20",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        }
+      ],
+      "original_case_issues": [
+        [
+          {
+            "reason": "model_grounding_incomplete",
+            "sha256": "076c67b9c4b78b9a0c382ff3bfc6f02c32e355cf57aa96fa90d785ddc7296278",
+            "url": "https://www.sec.gov/Archives/edgar/data/1625101/000143774924009831/plse20240327_8k.htm"
+          },
+          {
+            "reason": "terms_incomplete",
+            "sha256": "076c67b9c4b78b9a0c382ff3bfc6f02c32e355cf57aa96fa90d785ddc7296278",
+            "url": "https://www.sec.gov/Archives/edgar/data/1625101/000143774924009831/plse20240327_8k.htm"
+          },
+          {
+            "reason": "rule_model_conflict",
+            "sha256": "e4ac666bbe5714dc5c7d086cac83cf9696b2d1fbda5d8528684559e4f37fbc76",
+            "url": "https://www.sec.gov/Archives/edgar/data/1625101/000143774924009823/plse20240327_s3.htm"
+          },
+          {
+            "reason": "terms_incomplete",
+            "sha256": "e4ac666bbe5714dc5c7d086cac83cf9696b2d1fbda5d8528684559e4f37fbc76",
+            "url": "https://www.sec.gov/Archives/edgar/data/1625101/000143774924009823/plse20240327_s3.htm"
+          },
+          {
+            "reason": "rule_model_conflict",
+            "sha256": "8719500ac44fbe6983d849948e589616f802bcc8c33985fb172b621e5c3b346e",
+            "url": "https://www.sec.gov/Archives/edgar/data/1625101/000143774924009815/plse20231231_10k.htm"
+          },
+          {
+            "reason": "terms_incomplete",
+            "sha256": "8719500ac44fbe6983d849948e589616f802bcc8c33985fb172b621e5c3b346e",
+            "url": "https://www.sec.gov/Archives/edgar/data/1625101/000143774924009815/plse20231231_10k.htm"
+          }
+        ]
+      ]
+    },
+    {
+      "reference_id": "CA-special-cash-07",
+      "economic_event_id": "CA-special-cash-07",
+      "ticker": "UUU",
+      "announcement_date": "2025-09-02",
+      "action_type": "SPECIAL_CASH_DIVIDEND",
+      "group": "C",
+      "failure_reason": "FIELD_VALUE_OR_NORMALIZATION_WRONG",
+      "value_hits": 3,
+      "value_total": 4,
+      "raw_correct_values_lost_at_gate": [],
+      "raw_missing_or_wrong": [
+        "amount_per_share"
+      ],
+      "field_failures": [
+        {
+          "field": "amount_per_share",
+          "expected": "1.00",
+          "raw_candidate": "0.01",
+          "final_value": "0.01",
+          "raw_value_matches_gt": false
+        }
+      ],
+      "coverage": "PARTIAL",
+      "stop": "PENDING_REVIEW",
+      "documents_checked": 2,
+      "applied_event_count": 0,
+      "pending_candidates": 1,
+      "duration_seconds": 9.61,
+      "model_calls": 1,
+      "input_tokens": 835,
+      "output_tokens": 145,
+      "gate_rejections": [
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "field": "is_special",
+          "value": true,
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "field": "share_class",
+          "value": "COMMON",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        }
+      ],
+      "original_case_issues": [
+        [
+          {
+            "reason": "official_terms_conflict",
+            "field": "amount_per_share",
+            "documents": [
+              "92ae8c3fea868f4a2950216d6630a40107fcda2a74d99a7d9c9c008e845a9565",
+              "d1a59d93140bc922e5753c67de9682be1915f4c8aef0ea58e161830a82ae8bd9"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "reference_id": "CA-stock-dividend-03",
+      "economic_event_id": "CA-stock-dividend-03",
+      "ticker": "CLRO",
+      "announcement_date": "2025-06-30",
+      "action_type": "STOCK_OR_BONUS_DIVIDEND",
+      "group": "C",
+      "failure_reason": "REQUIRED_FIELD_MISSING",
+      "value_hits": 2,
+      "value_total": 4,
+      "raw_correct_values_lost_at_gate": [
+        "ex_date"
+      ],
+      "raw_missing_or_wrong": [
+        "split_ratio"
+      ],
+      "field_failures": [
+        {
+          "field": "split_ratio",
+          "expected": "1 preferred share per 1 common share",
+          "raw_candidate": "25%",
+          "final_value": "25%",
+          "raw_value_matches_gt": false
+        },
+        {
+          "field": "ex_date",
+          "expected": "2025-07-18",
+          "raw_candidate": "2025-07-18",
+          "final_value": null,
+          "raw_value_matches_gt": true
+        }
+      ],
+      "coverage": "PARTIAL",
+      "stop": "PENDING_REVIEW",
+      "documents_checked": 2,
+      "applied_event_count": 0,
+      "pending_candidates": 1,
+      "duration_seconds": 18.64,
+      "model_calls": 1,
+      "input_tokens": 604,
+      "output_tokens": 129,
+      "gate_rejections": [
+        {
+          "action_type": "STOCK_OR_BONUS_DIVIDEND",
+          "field": "record_date",
+          "value": "2025-07-11",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "STOCK_OR_BONUS_DIVIDEND",
+          "field": "ratio_basis",
+          "value": "percent_of_existing_shares",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "STOCK_OR_BONUS_DIVIDEND",
+          "field": "ex_date",
+          "value": "2025-07-18",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        }
+      ],
+      "original_case_issues": [
+        [
+          {
+            "reason": "rule_model_conflict",
+            "sha256": "11d7bab0ce70b3a3236abcd1c5c639b957764c3358fb9d26adec2ba6eb94c726",
+            "url": "https://www.sec.gov/Archives/edgar/data/840715/000175392625001044/clro-20250630.htm"
+          }
+        ]
+      ]
+    },
+    {
+      "reference_id": "CA-stock_split_reverse-01",
+      "economic_event_id": "CA-stock_split_reverse-01",
+      "ticker": "FTLF",
+      "announcement_date": "2025-02-05",
+      "action_type": "STOCK_SPLIT_REVERSE",
+      "group": "C",
+      "failure_reason": "REQUIRED_FIELD_MISSING",
+      "value_hits": 3,
+      "value_total": 4,
+      "raw_correct_values_lost_at_gate": [
+        "ex_date"
+      ],
+      "raw_missing_or_wrong": [],
+      "field_failures": [
+        {
+          "field": "ex_date",
+          "expected": "2025-02-07",
+          "raw_candidate": "2025-02-07",
+          "final_value": null,
+          "raw_value_matches_gt": true
+        }
+      ],
+      "coverage": "PARTIAL",
+      "stop": "PENDING_REVIEW",
+      "documents_checked": 1,
+      "applied_event_count": 1,
+      "pending_candidates": 0,
+      "duration_seconds": 18.02,
+      "model_calls": 2,
+      "input_tokens": 803,
+      "output_tokens": 621,
+      "gate_rejections": [
+        {
+          "action_type": "STOCK_SPLIT_REVERSE",
+          "field": "announcement_date",
+          "value": "2025-02-05",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "STOCK_SPLIT_REVERSE",
+          "field": "share_class",
+          "value": "COMMON",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "STOCK_SPLIT_REVERSE",
+          "field": "ex_date",
+          "value": "2025-02-07",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        }
+      ],
+      "original_case_issues": [
+        []
+      ]
+    }
+  ]
+}

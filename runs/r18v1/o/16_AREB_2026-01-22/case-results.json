@@ -1,0 +1,208 @@
+{
+  "cases": [
+    {
+      "action_type": "STOCK_SPLIT_REVERSE",
+      "case_id": "e189ccc9f49fb2be3ff5047a8bd409ca6bbf524e4aa433c6b5bff5ee52c23ca5",
+      "documents": [
+        {
+          "action_type": "STOCK_SPLIT_REVERSE",
+          "context_assessment": {
+            "action_type": "STOCK_SPLIT_REVERSE",
+            "cached": false,
+            "called": true,
+            "document_sha256": "8acf7b77e9da4fef42d78e85151d494b205779190f481860b031f03a6ec206e0",
+            "field_rejections": {},
+            "input_tokens": 577,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "ex_date"
+            ],
+            "output_tokens": 142,
+            "prompt_sha256": "7e57d7b305b4d6183061a1ebd0088bb6a66d950af5c5c04dcdac229d6124fffe",
+            "proposed_terms": {
+              "effective_date": {
+                "alignment": "model_field_quote",
+                "quote": "February 2, 2026",
+                "span": [
+                  10191,
+                  10207
+                ],
+                "value": "2026-02-02"
+              },
+              "split_direction": {
+                "alignment": "model_field_quote",
+                "quote": "Reverse Stock Split",
+                "span": [
+                  9972,
+                  9991
+                ],
+                "value": "reverse"
+              },
+              "split_ratio": {
+                "alignment": "model_field_quote",
+                "quote": "1-for-20",
+                "span": [
+                  10001,
+                  10009
+                ],
+                "value": "1-for-20"
+              }
+            },
+            "quote": "The Board set the Reverse Stock Split ratio at 1-for-20 and approved and authorized the filing of the Certificate of Amendment on January 13, 2026, with the Certificate of Amendment to become effective as of 12:00 a.m., Eastern Time, on February 2, 2026 (the “Effective Time”).",
+            "rejected_terms": [],
+            "span": [
+              9954,
+              10231
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "707a3abc2b1e4e11b006af7974eb3f6d"
+          },
+          "document_review": {
+            "receipt_id": "707a3abc2b1e4e11b006af7974eb3f6d",
+            "route": "STOCK_SPLIT_REVERSE",
+            "status": "completed"
+          },
+          "issues": [],
+          "missing_terms": [],
+          "model_events": [
+            {
+              "component": "split",
+              "fields": {
+                "effective_date": {
+                  "value": "2026-02-02"
+                },
+                "split_direction": {
+                  "value": "reverse"
+                },
+                "split_ratio": {
+                  "value": "1-for-20"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "publication_date": "2026-01-22",
+          "rule_events": [
+            {
+              "component": "split",
+              "fields": {
+                "announcement_date": {
+                  "value": "2026-01-13"
+                },
+                "effective_date": {
+                  "value": "2026-02-02"
+                },
+                "ex_date": {
+                  "value": "2026-02-02"
+                },
+                "market_effective_date": {
+                  "value": "2026-02-02"
+                },
+                "share_class": {
+                  "value": "COMMON"
+                },
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "8acf7b77e9da4fef42d78e85151d494b205779190f481860b031f03a6ec206e0",
+          "url": "https://www.sec.gov/Archives/edgar/data/1648087/000149315226003143/form8-k.htm"
+        },
+        {
+          "action_type": "STOCK_SPLIT_REVERSE",
+          "context_assessment": null,
+          "document_review": {
+            "receipt_id": null,
+            "route": "STOCK_SPLIT_REVERSE",
+            "status": "not_required"
+          },
+          "issues": [],
+          "missing_terms": [],
+          "model_events": [],
+          "publication_date": "2026-01-22",
+          "rule_events": [
+            {
+              "component": "split",
+              "fields": {
+                "direction": {
+                  "value": "reverse"
+                },
+                "effective_date": {
+                  "value": "2026-02-02"
+                },
+                "ex_date": {
+                  "value": "2026-02-02"
+                },
+                "market_effective_date": {
+                  "value": "2026-02-02"
+                },
+                "new_per_old": {
+                  "value": "1-for-20"
+                },
+                "record_date": {
+                  "value": "2026-01-30"
+                },
+                "share_class": {
+                  "value": "COMMON"
+                },
+                "split_direction": {
+                  "value": "reverse"
+                },
+                "split_ratio": {
+                  "value": "1-for-20"
+                },
+                "split_ratio_direction": {
+                  "value": "1-for-20"
+                },
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "9b01ff29e31def82de7252e53f973a12904a28d53d984af84b0fe0578b02d7ff",
+          "url": "https://www.sec.gov/Archives/edgar/data/1648087/000149315226003143/ex99-1.htm"
+        }
+      ],
+      "issues": [],
+      "latest_known_candidate_publication": "2026-01-22",
+      "official_verdict": null,
+      "open_review_ids": [],
+      "research_audit_head": null,
+      "research_followup": null,
+      "revision": "d58e4f16fded0de4e8aeea2de52adebd777a50b33b28b995cd8010b448a78cc1",
+      "runtime_source_reextract": [
+        {
+          "changes": {
+            "ex_date": {
+              "new": "2025-01-05",
+              "old": "2026-02-02"
+            }
+          },
+          "fields": [
+            "ex_date"
+          ],
+          "function": "apply_split_reextract",
+          "source_published_at": "2026-01-22",
+          "source_sha256": "9b01ff29e31def82de7252e53f973a12904a28d53d984af84b0fe0578b02d7ff",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1648087/000149315226003143/ex99-1.htm"
+        }
+      ],
+      "scope_complete": false,
+      "search_continuation": null,
+      "search_stop": "baseline",
+      "state": "awaiting_event_signoff",
+      "ticker": "AREB",
+      "window": [
+        "2026-01-22",
+        "2026-01-22"
+      ]
+    }
+  ],
+  "task_count": 1
+}

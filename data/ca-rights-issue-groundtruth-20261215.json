@@ -1,0 +1,612 @@
+{
+  "schema_version": "ca-rights-issue-groundtruth-v1",
+  "dataset_status": "frozen",
+  "frozen_at": "2026-12-15",
+  "reference_count": 10,
+  "content_sha256": "37e3f90189805b99df5191c20ae2097dbb624a207190c79e99a2788f8db25bed",
+  "freeze_notes": "10 rights-issue events; first announcement vs later closing/expiration documents distinguished; fields not announced remain null with explicit status.",
+  "references": [
+    {
+      "reference_id": "CA-rights-01",
+      "action_type": "RIGHTS_ISSUE",
+      "ticker": "VATE",
+      "company": "INNOVATE Corp.",
+      "cik": "0001006837",
+      "announcement_date": "2024-02-26",
+      "sec_filing_date": "2024-02-26",
+      "issuer_release_date": "2024-02-26",
+      "date_relation": "SAME_DAY",
+      "required_fields": {
+        "subscription_ratio": "1 right per 1 common share",
+        "subscription_price": null,
+        "currency": "USD",
+        "record_date": "2024-03-06",
+        "subscription_period": null,
+        "transferable": true,
+        "status": "announced"
+      },
+      "missing_required_fields": [
+        "subscription_price",
+        "subscription_period"
+      ],
+      "field_status": {
+        "subscription_ratio": "present",
+        "subscription_price": "not_disclosed_at_announcement",
+        "currency": "present",
+        "record_date": "present",
+        "subscription_period": "not_disclosed_at_announcement",
+        "transferable": "present",
+        "status": "present"
+      },
+      "note": "price to be determined before commencement",
+      "evidence": [
+        {
+          "field": "subscription_ratio",
+          "value": "1 right per 1 common share",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1006837/000100683724000006/a202402268-kxexh991.htm"
+        },
+        {
+          "field": "subscription_price",
+          "value": null,
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1006837/000100683724000006/a202402268-kxexh991.htm"
+        },
+        {
+          "field": "record_date",
+          "value": "2024-03-06",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1006837/000100683724000006/a202402268-kxexh991.htm"
+        }
+      ],
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1006837/000100683724000006/a202402268-kxexh991.htm",
+        "form": "8-K",
+        "accession": "0001006837-24-000006",
+        "source_type": "SEC",
+        "source_tier": 1
+      },
+      "source_policy": "SEC official filing only; no agent outputs",
+      "groundtruth_status": "partial_not_disclosed",
+      "freeze_version": "ca-rights-issue-20261215-v1"
+    },
+    {
+      "reference_id": "CA-rights-02",
+      "action_type": "RIGHTS_ISSUE",
+      "ticker": "RMBL",
+      "company": "RumbleOn, Inc.",
+      "cik": "0001596961",
+      "announcement_date": "2024-11-12",
+      "sec_filing_date": "2024-11-12",
+      "issuer_release_date": "2024-11-12",
+      "date_relation": "SAME_DAY",
+      "required_fields": {
+        "subscription_ratio": "pro rata",
+        "subscription_price": "20% discount to 30-day or 10-day VWAP",
+        "currency": "USD",
+        "record_date": null,
+        "subscription_period": null,
+        "transferable": null,
+        "status": "announced"
+      },
+      "missing_required_fields": [
+        "record_date",
+        "subscription_period",
+        "transferable"
+      ],
+      "field_status": {
+        "subscription_ratio": "present",
+        "subscription_price": "present",
+        "currency": "present",
+        "record_date": "not_disclosed_at_announcement",
+        "subscription_period": "not_disclosed_at_announcement",
+        "transferable": "not_disclosed_at_announcement",
+        "status": "present"
+      },
+      "note": "binding term sheet; expected to launch no later than 2024-12-01",
+      "evidence": [
+        {
+          "field": "subscription_ratio",
+          "value": "pro rata",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1596961/000159696124000101/rmbl-20241111.htm"
+        },
+        {
+          "field": "subscription_price",
+          "value": "20% discount to 30-day or 10-day VWAP",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1596961/000159696124000101/rmbl-20241111.htm"
+        },
+        {
+          "field": "record_date",
+          "value": null,
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1596961/000159696124000101/rmbl-20241111.htm"
+        }
+      ],
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1596961/000159696124000101/rmbl-20241111.htm",
+        "form": "8-K",
+        "accession": "0001596961-24-000101",
+        "source_type": "SEC",
+        "source_tier": 1
+      },
+      "source_policy": "SEC official filing only; no agent outputs",
+      "groundtruth_status": "partial_not_disclosed",
+      "freeze_version": "ca-rights-issue-20261215-v1"
+    },
+    {
+      "reference_id": "CA-rights-03",
+      "action_type": "RIGHTS_ISSUE",
+      "ticker": "SEG",
+      "company": "Seaport Entertainment Group Inc.",
+      "cik": "0002009684",
+      "announcement_date": "2024-09-10",
+      "sec_filing_date": "2024-09-10",
+      "issuer_release_date": "2024-09-10",
+      "date_relation": "SAME_DAY",
+      "required_fields": {
+        "subscription_ratio": "1 right per 1 common share; aggregate 7,000,000 shares",
+        "subscription_price": "25.00",
+        "currency": "USD",
+        "record_date": "2024-09-20",
+        "subscription_period": "2024-09-24 to 2024-10-10",
+        "transferable": true,
+        "status": "launched"
+      },
+      "missing_required_fields": [],
+      "field_status": {
+        "subscription_ratio": "present",
+        "subscription_price": "present",
+        "currency": "present",
+        "record_date": "present",
+        "subscription_period": "present",
+        "transferable": "present",
+        "status": "present"
+      },
+      "note": "",
+      "evidence": [
+        {
+          "field": "subscription_ratio",
+          "value": "1 right per 1 common share; aggregate 7,000,000 shares",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2009684/000162828024039945/exhibit991-8xk.htm"
+        },
+        {
+          "field": "subscription_price",
+          "value": "25.00",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2009684/000162828024039945/exhibit991-8xk.htm"
+        },
+        {
+          "field": "record_date",
+          "value": "2024-09-20",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2009684/000162828024039945/exhibit991-8xk.htm"
+        }
+      ],
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/2009684/000162828024039945/exhibit991-8xk.htm",
+        "form": "8-K",
+        "accession": "0001628280-24-039945",
+        "source_type": "SEC",
+        "source_tier": 1
+      },
+      "source_policy": "SEC official filing only; no agent outputs",
+      "groundtruth_status": "frozen",
+      "freeze_version": "ca-rights-issue-20261215-v1"
+    },
+    {
+      "reference_id": "CA-rights-04",
+      "action_type": "RIGHTS_ISSUE",
+      "ticker": "PLSE",
+      "company": "Pulse Biosciences, Inc.",
+      "cik": "0001625101",
+      "announcement_date": "2024-03-28",
+      "sec_filing_date": "2024-03-28",
+      "issuer_release_date": "2024-03-28",
+      "date_relation": "SAME_DAY",
+      "required_fields": {
+        "subscription_ratio": "up to $60 million of units",
+        "subscription_price": "lesser of $10.00/unit or 10-day VWAP",
+        "currency": "USD",
+        "record_date": null,
+        "subscription_period": null,
+        "transferable": false,
+        "status": "announced"
+      },
+      "missing_required_fields": [
+        "record_date",
+        "subscription_period"
+      ],
+      "field_status": {
+        "subscription_ratio": "present",
+        "subscription_price": "present",
+        "currency": "present",
+        "record_date": "not_disclosed_at_announcement",
+        "subscription_period": "not_disclosed_at_announcement",
+        "transferable": "present",
+        "status": "present"
+      },
+      "note": "record date and subscription period not yet set",
+      "evidence": [
+        {
+          "field": "subscription_ratio",
+          "value": "up to $60 million of units",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1625101/000143774924009831/ex_646625.htm"
+        },
+        {
+          "field": "subscription_price",
+          "value": "lesser of $10.00/unit or 10-day VWAP",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1625101/000143774924009831/ex_646625.htm"
+        },
+        {
+          "field": "record_date",
+          "value": null,
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1625101/000143774924009831/ex_646625.htm"
+        }
+      ],
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1625101/000143774924009831/ex_646625.htm",
+        "form": "8-K",
+        "accession": "0001437749-24-009831",
+        "source_type": "SEC",
+        "source_tier": 1
+      },
+      "source_policy": "SEC official filing only; no agent outputs",
+      "groundtruth_status": "partial_not_disclosed",
+      "freeze_version": "ca-rights-issue-20261215-v1"
+    },
+    {
+      "reference_id": "CA-rights-05",
+      "action_type": "RIGHTS_ISSUE",
+      "ticker": "KLXE",
+      "company": "KLX Energy Services Holdings, Inc.",
+      "cik": "0001738827",
+      "announcement_date": "2026-08-06",
+      "sec_filing_date": "2026-08-10",
+      "issuer_release_date": "2026-08-06",
+      "date_relation": "ISSUER_FIRST",
+      "required_fields": {
+        "subscription_ratio": "pro rata",
+        "subscription_price": "1.49",
+        "currency": "USD",
+        "record_date": "2026-08-21",
+        "subscription_period": null,
+        "transferable": true,
+        "status": "announced"
+      },
+      "missing_required_fields": [
+        "subscription_period"
+      ],
+      "field_status": {
+        "subscription_ratio": "present",
+        "subscription_price": "present",
+        "currency": "present",
+        "record_date": "present",
+        "subscription_period": "not_disclosed_at_announcement",
+        "transferable": "present",
+        "status": "present"
+      },
+      "note": "$125 million rights offering; backstop agreement dated 2026-08-06",
+      "evidence": [
+        {
+          "field": "subscription_ratio",
+          "value": "pro rata",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1738827/000119312526342539/d286592d8k.htm"
+        },
+        {
+          "field": "subscription_price",
+          "value": "1.49",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1738827/000119312526342539/d286592d8k.htm"
+        },
+        {
+          "field": "record_date",
+          "value": "2026-08-21",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1738827/000119312526342539/d286592d8k.htm"
+        }
+      ],
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1738827/000119312526342539/d286592d8k.htm",
+        "form": "8-K",
+        "accession": "0001193125-26-342539",
+        "source_type": "SEC",
+        "source_tier": 1
+      },
+      "source_policy": "SEC official filing only; no agent outputs",
+      "groundtruth_status": "partial_not_disclosed",
+      "freeze_version": "ca-rights-issue-20261215-v1"
+    },
+    {
+      "reference_id": "CA-rights-06",
+      "action_type": "RIGHTS_ISSUE",
+      "ticker": "LEE",
+      "company": "Lee Enterprises, Inc.",
+      "cik": "0000058361",
+      "announcement_date": "2025-11-10",
+      "sec_filing_date": "2025-11-10",
+      "issuer_release_date": "2025-11-10",
+      "date_relation": "SAME_DAY",
+      "required_fields": {
+        "subscription_ratio": "one basic right plus over-subscription",
+        "subscription_price": null,
+        "currency": "USD",
+        "record_date": null,
+        "subscription_period": null,
+        "transferable": null,
+        "status": "proposed"
+      },
+      "missing_required_fields": [
+        "subscription_price",
+        "record_date",
+        "subscription_period",
+        "transferable"
+      ],
+      "field_status": {
+        "subscription_ratio": "present",
+        "subscription_price": "not_disclosed_at_announcement",
+        "currency": "present",
+        "record_date": "not_disclosed_at_announcement",
+        "subscription_period": "not_disclosed_at_announcement",
+        "transferable": "not_disclosed_at_announcement",
+        "status": "present"
+      },
+      "note": "intent to pursue up to $50 million rights offering; price/ratio TBD",
+      "evidence": [
+        {
+          "field": "subscription_ratio",
+          "value": "one basic right plus over-subscription",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/58361/000005836125000017/exhibit991111025pressrelea.htm"
+        },
+        {
+          "field": "subscription_price",
+          "value": null,
+          "source_url": "https://www.sec.gov/Archives/edgar/data/58361/000005836125000017/exhibit991111025pressrelea.htm"
+        },
+        {
+          "field": "record_date",
+          "value": null,
+          "source_url": "https://www.sec.gov/Archives/edgar/data/58361/000005836125000017/exhibit991111025pressrelea.htm"
+        }
+      ],
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/58361/000005836125000017/exhibit991111025pressrelea.htm",
+        "form": "8-K",
+        "accession": "0000058361-25-000017",
+        "source_type": "SEC",
+        "source_tier": 1
+      },
+      "source_policy": "SEC official filing only; no agent outputs",
+      "groundtruth_status": "partial_not_disclosed",
+      "freeze_version": "ca-rights-issue-20261215-v1"
+    },
+    {
+      "reference_id": "CA-rights-07",
+      "action_type": "RIGHTS_ISSUE",
+      "ticker": "MPTI",
+      "company": "M-tron Industries, Inc.",
+      "cik": "0001902314",
+      "announcement_date": "2025-02-20",
+      "sec_filing_date": "2025-02-20",
+      "issuer_release_date": "2025-02-20",
+      "date_relation": "SAME_DAY",
+      "required_fields": {
+        "subscription_ratio": "5 rights per 1 common share",
+        "subscription_price": null,
+        "currency": "USD",
+        "record_date": "2025-03-03",
+        "subscription_period": null,
+        "transferable": true,
+        "status": "announced"
+      },
+      "missing_required_fields": [
+        "subscription_price",
+        "subscription_period"
+      ],
+      "field_status": {
+        "subscription_ratio": "present",
+        "subscription_price": "not_disclosed_at_announcement",
+        "currency": "present",
+        "record_date": "present",
+        "subscription_period": "not_disclosed_at_announcement",
+        "transferable": "present",
+        "status": "present"
+      },
+      "note": "price yet to be determined",
+      "evidence": [
+        {
+          "field": "subscription_ratio",
+          "value": "5 rights per 1 common share",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1902314/000143774925004617/ex_780614.htm"
+        },
+        {
+          "field": "subscription_price",
+          "value": null,
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1902314/000143774925004617/ex_780614.htm"
+        },
+        {
+          "field": "record_date",
+          "value": "2025-03-03",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1902314/000143774925004617/ex_780614.htm"
+        }
+      ],
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1902314/000143774925004617/ex_780614.htm",
+        "form": "8-K",
+        "accession": "0001437749-25-004617",
+        "source_type": "SEC",
+        "source_tier": 1
+      },
+      "source_policy": "SEC official filing only; no agent outputs",
+      "groundtruth_status": "partial_not_disclosed",
+      "freeze_version": "ca-rights-issue-20261215-v1"
+    },
+    {
+      "reference_id": "CA-rights-08",
+      "action_type": "RIGHTS_ISSUE",
+      "ticker": "EOSE",
+      "company": "Eos Energy Enterprises, Inc.",
+      "cik": "0001805077",
+      "announcement_date": "2026-07-02",
+      "sec_filing_date": "2026-07-02",
+      "issuer_release_date": "2026-07-02",
+      "date_relation": "SAME_DAY",
+      "required_fields": {
+        "subscription_ratio": "1 right per 1 share or participating warrant; 1 right = 0.071193 unit",
+        "subscription_price": "5.481 per unit",
+        "currency": "USD",
+        "record_date": "2026-07-01",
+        "subscription_period": "expires 2026-07-21",
+        "transferable": true,
+        "status": "launched"
+      },
+      "missing_required_fields": [],
+      "field_status": {
+        "subscription_ratio": "present",
+        "subscription_price": "present",
+        "currency": "present",
+        "record_date": "present",
+        "subscription_period": "present",
+        "transferable": "present",
+        "status": "present"
+      },
+      "note": "rights expected to trade as EOSER",
+      "evidence": [
+        {
+          "field": "subscription_ratio",
+          "value": "1 right per 1 share or participating warrant; 1 right = 0.071193 unit",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1805077/000095010326010023/dp249395_ex9907.htm"
+        },
+        {
+          "field": "subscription_price",
+          "value": "5.481 per unit",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1805077/000095010326010023/dp249395_ex9907.htm"
+        },
+        {
+          "field": "record_date",
+          "value": "2026-07-01",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1805077/000095010326010023/dp249395_ex9907.htm"
+        }
+      ],
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1805077/000095010326010023/dp249395_ex9907.htm",
+        "form": "8-K",
+        "accession": "0000950103-26-010023",
+        "source_type": "SEC",
+        "source_tier": 1
+      },
+      "source_policy": "SEC official filing only; no agent outputs",
+      "groundtruth_status": "frozen",
+      "freeze_version": "ca-rights-issue-20261215-v1"
+    },
+    {
+      "reference_id": "CA-rights-09",
+      "action_type": "RIGHTS_ISSUE",
+      "ticker": "EP",
+      "company": "Empire Petroleum Corporation",
+      "cik": "0000887396",
+      "announcement_date": "2024-10-01",
+      "sec_filing_date": "2024-10-01",
+      "issuer_release_date": "2024-10-01",
+      "date_relation": "SAME_DAY",
+      "required_fields": {
+        "subscription_ratio": "1 right per 1 share; 0.063 shares per right",
+        "subscription_price": "5.05",
+        "currency": "USD",
+        "record_date": "2024-09-30",
+        "subscription_period": "expires 2024-10-16",
+        "transferable": false,
+        "status": "launched"
+      },
+      "missing_required_fields": [],
+      "field_status": {
+        "subscription_ratio": "present",
+        "subscription_price": "present",
+        "currency": "present",
+        "record_date": "present",
+        "subscription_period": "present",
+        "transferable": "present",
+        "status": "present"
+      },
+      "note": "",
+      "evidence": [
+        {
+          "field": "subscription_ratio",
+          "value": "1 right per 1 share; 0.063 shares per right",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/887396/000107261324000744/exh_99-1.htm"
+        },
+        {
+          "field": "subscription_price",
+          "value": "5.05",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/887396/000107261324000744/exh_99-1.htm"
+        },
+        {
+          "field": "record_date",
+          "value": "2024-09-30",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/887396/000107261324000744/exh_99-1.htm"
+        }
+      ],
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/887396/000107261324000744/exh_99-1.htm",
+        "form": "8-K",
+        "accession": "0001072613-24-000744",
+        "source_type": "SEC",
+        "source_tier": 1
+      },
+      "source_policy": "SEC official filing only; no agent outputs",
+      "groundtruth_status": "frozen",
+      "freeze_version": "ca-rights-issue-20261215-v1"
+    },
+    {
+      "reference_id": "CA-rights-10",
+      "action_type": "RIGHTS_ISSUE",
+      "ticker": "REEMF",
+      "company": "Rare Element Resources Ltd.",
+      "cik": "0001419806",
+      "announcement_date": "2026-01-06",
+      "sec_filing_date": "2026-01-06",
+      "issuer_release_date": "2026-01-06",
+      "date_relation": "SAME_DAY",
+      "required_fields": {
+        "subscription_ratio": "0.25 right per 1 share; 1 whole right = 1 share",
+        "subscription_price": "0.24",
+        "currency": "USD",
+        "record_date": "2026-01-30",
+        "subscription_period": null,
+        "transferable": false,
+        "status": "proposed"
+      },
+      "missing_required_fields": [
+        "subscription_period"
+      ],
+      "field_status": {
+        "subscription_ratio": "present",
+        "subscription_price": "present",
+        "currency": "present",
+        "record_date": "present",
+        "subscription_period": "not_disclosed_at_announcement",
+        "transferable": "present",
+        "status": "present"
+      },
+      "note": "intent to launch approximately US$30.9 million rights offering; subscription period TBD",
+      "evidence": [
+        {
+          "field": "subscription_ratio",
+          "value": "0.25 right per 1 share; 1 whole right = 1 share",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1419806/000110465926001387/tm262315d1_ex99-1.htm"
+        },
+        {
+          "field": "subscription_price",
+          "value": "0.24",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1419806/000110465926001387/tm262315d1_ex99-1.htm"
+        },
+        {
+          "field": "record_date",
+          "value": "2026-01-30",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1419806/000110465926001387/tm262315d1_ex99-1.htm"
+        }
+      ],
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1419806/000110465926001387/tm262315d1_ex99-1.htm",
+        "form": "8-K",
+        "accession": "0001104659-26-001387",
+        "source_type": "SEC",
+        "source_tier": 1
+      },
+      "source_policy": "SEC official filing only; no agent outputs",
+      "groundtruth_status": "partial_not_disclosed",
+      "freeze_version": "ca-rights-issue-20261215-v1"
+    }
+  ]
+}

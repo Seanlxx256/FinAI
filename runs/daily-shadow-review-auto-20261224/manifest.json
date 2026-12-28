@@ -1,0 +1,82 @@
+{
+  "kind": "LIVE_DAILY_CONTINUOUS_SEARCH",
+  "started_at": "2026-12-24T07:28:51.828157+00:00",
+  "selection": "9 source-reviewed lifecycle cases; automated review policy applied to the six events needing review-state reevaluation, BGSF/ORI/COST carried forward.",
+  "queue_config": "config/ca-daily-shadow-v2",
+  "runtime_jobs": [
+    {
+      "ticker": "LQR",
+      "start": "2024-02-02",
+      "end": "2024-02-12"
+    },
+    {
+      "ticker": "SIGA",
+      "start": "2024-03-12",
+      "end": "2024-03-13"
+    },
+    {
+      "ticker": "FF",
+      "start": "2024-03-14",
+      "end": "2024-03-15"
+    },
+    {
+      "ticker": "ETD",
+      "start": "2024-07-31",
+      "end": "2024-08-02"
+    },
+    {
+      "ticker": "ABIO",
+      "start": "2024-08-16",
+      "end": "2024-08-27"
+    },
+    {
+      "ticker": "BGSF",
+      "start": "2025-09-11",
+      "end": "2025-09-17"
+    },
+    {
+      "ticker": "GNTY",
+      "start": "2025-09-17",
+      "end": "2025-09-18"
+    },
+    {
+      "ticker": "ORI",
+      "start": "2025-12-12",
+      "end": "2025-12-17"
+    },
+    {
+      "ticker": "COST",
+      "start": "2026-11-10",
+      "end": "2026-11-11"
+    }
+  ],
+  "runtime_inputs_contain_gt": false,
+  "code_sha256": {
+    "tools/run_ca_workflow.py": "8a3af89fd97e3a11a7c87a5ca0e8490cc2358a0fa1258f4cae8b721e280acb8a",
+    "tools/run_ca_blind_agent.py": "eb4deb79787db1ebf5a3742e254658512fa4fad661d2a9e8220ca1ae84057c18",
+    "d2d/ca_daily_runtime.py": "8968331649c0a43eada16015adf9809a6f7d703929b96784fedb0aca7ef0333c",
+    "d2d/ca_search_core.py": "230b0c0d879dbbf175b9a31c2676e0be1a41daa6d8cef7ca309d2b1331674940",
+    "d2d/ca_blind_router.py": "3f8830566d32625a3e2cb2b8b198b1096514326dff0fc379a062cf30dfc65583",
+    "d2d/ca_workflow.py": "c0a024144d17c0afbe933cb7681c520ab64b33184a53e0ea43c9b8c2ae9e58b8",
+    "d2d/ca_official_policy.py": "ce1545bcd5863c100b813e8577a198efb5b89a5a80d95bee96c65c5db85dac9b",
+    "d2d/ca_profiles.py": "15ae089bccc83b767c0f98f08f74a87589cf5542e5a5cc6f5210a392b5fb21c3",
+    "d2d/research_agent.py": "cd33d762c5fc2c671922554f5f62e56d28d807a3cf9dcc6782ea4674fb25af22",
+    "d2d/research_tools.py": "3363671c00ce2078ce971814f0a0f7f81e34d524adabe8a72b5f9fb47c5b17d4",
+    "d2d/ca_runtime_reextract.py": "686ffc5a9abe2979941053aca3ca8c27c6947aa45365fb9c54298d069a72a3c8",
+    "d2d/ca_source_reextract.py": "86b5987efbc4b2b30e405b6ed6ec04c69a6ba82de6d03753fbb8301997580cbc",
+    "d2d/ca_merger_context_reextract.py": "61061924e059fc2383eef283a29a8eafde4e8972c14344457c78295faffae7f1",
+    "d2d/ca_exchange_notices.py": "af462f29e350755b546271d7b04421d8a4c16760910ab2ee5dfa6847f8e624fd",
+    "d2d/ca_prediction_repair.py": "2846ab1ba79ef6a90e2a73c7aa08ddfc78d00aa4bac4e8804095cd6973225df3"
+  },
+  "model": "deepseek-v4.1-flash",
+  "model_transport": "windows_curl",
+  "budgets_per_check": {
+    "model_calls": 8,
+    "model_tokens": 20000,
+    "research_actions": 4,
+    "research_plans": 2,
+    "research_seconds": 30,
+    "requests": 80
+  },
+  "workers": 2
+}

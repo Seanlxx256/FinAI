@@ -1,0 +1,759 @@
+{
+  "cases": [
+    {
+      "action_type": "MERGER_AND_ACQUISITION",
+      "case_id": "ddf8870580bc7c491dca9785844eaf5cd28fadd79bc3409b2d58a5ab592dab16",
+      "documents": [
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "context_assessment": {
+            "action_type": "MERGER_AND_ACQUISITION",
+            "cached": false,
+            "called": true,
+            "document_sha256": "8f4933ecf29c0d86e581f1ded54e98874b5f24cffe5052742c1027bb43be16b2",
+            "field_rejections": {
+              "cash_ccy": [
+                "currency_not_in_phrase"
+              ],
+              "event_dates": [
+                "quote_missing_from_passage"
+              ],
+              "target_identity": [
+                "quote_missing_from_passage"
+              ]
+            },
+            "input_tokens": 1121,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "acquirer_identity",
+              "option_election",
+              "receiving_currency",
+              "receiving_security",
+              "stock_term"
+            ],
+            "output_tokens": 130,
+            "prompt_sha256": "b7bd6a5f44a4c457d9e4024b48bdf2d2c8f060f89fa617416286c6cbdd1fc517",
+            "proposed_terms": {
+              "cash_term": {
+                "alignment": "model_field_quote",
+                "quote": "$22.50",
+                "span": [
+                  3875,
+                  3881
+                ],
+                "value": "22.50"
+              }
+            },
+            "quote": "will be converted into the right to receive $22.50 in cash, without interest (the “ Merger Consideration ”)",
+            "rejected_terms": [
+              "cash_ccy:currency_not_in_phrase",
+              "event_dates:quote_missing_from_passage",
+              "target_identity:quote_missing_from_passage"
+            ],
+            "span": [
+              3831,
+              3938
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "e00180edf9b64ee89ada487fb31093c1"
+          },
+          "document_review": {
+            "receipt_id": "e00180edf9b64ee89ada487fb31093c1",
+            "route": "MERGER_AND_ACQUISITION",
+            "status": "completed"
+          },
+          "issues": [
+            "model_grounding_incomplete"
+          ],
+          "missing_terms": [],
+          "model_events": [
+            {
+              "component": "merger",
+              "fields": {
+                "cash_term": {
+                  "value": "22.50"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "publication_date": "2025-01-07",
+          "rule_events": [
+            {
+              "component": "merger",
+              "fields": {
+                "cash_ccy": {
+                  "value": "USD"
+                },
+                "cash_per_share": {
+                  "value": "$22.50"
+                },
+                "cash_term": {
+                  "value": "22.50"
+                },
+                "completion_date": {
+                  "value": "2025-10-07"
+                },
+                "consideration_type": {
+                  "value": "cash"
+                },
+                "currency": {
+                  "value": "USD"
+                },
+                "currency_basis": {
+                  "value": "explicit"
+                },
+                "status": {
+                  "value": "announced"
+                },
+                "transaction_structure": {
+                  "value": "merger"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "8f4933ecf29c0d86e581f1ded54e98874b5f24cffe5052742c1027bb43be16b2",
+          "url": "https://www.sec.gov/Archives/edgar/data/723531/000095010325000267/dp223210_8k.htm"
+        },
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "context_assessment": {
+            "action_type": "MERGER_AND_ACQUISITION",
+            "cached": false,
+            "called": true,
+            "document_sha256": "90384155c8f0dd5cb19320df3d1b0ce2055c20da3df7a665664ba9b1a8709a3e",
+            "field_rejections": {
+              "cash_ccy": [
+                "currency_not_in_phrase"
+              ],
+              "cash_term": [
+                "invalid_decimal"
+              ],
+              "event_dates": [
+                "quote_missing_from_passage"
+              ]
+            },
+            "input_tokens": 852,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "option_election",
+              "receiving_currency",
+              "receiving_security",
+              "stock_term"
+            ],
+            "output_tokens": 235,
+            "prompt_sha256": "de90f1c67bbbc786b3c2e863182fe69922f55ce948321b1ff3d825c1e0ab0cb1",
+            "proposed_terms": {
+              "acquirer_identity": {
+                "alignment": "model_field_quote",
+                "quote": "Paychex, Inc.",
+                "span": [
+                  549,
+                  562
+                ],
+                "value": "Paychex, Inc."
+              },
+              "target_identity": {
+                "alignment": "model_field_quote",
+                "quote": "Paycor HCM, Inc.",
+                "span": [
+                  852,
+                  868
+                ],
+                "value": "Paycor HCM, Inc."
+              }
+            },
+            "quote": "Paychex, Inc. (Nasdaq: PAYX) (“Paychex”), an industry-leading human capital management (HCM) company delivering a full suite of technology and advisory solutions in human resources, employee benefit solutions, insurance, and payroll today announced it has entered into a definitive agreement to acquire Paycor HCM, Inc. (Nasdaq: PYCR) (“Paycor”), a leading provider of HCM, payroll and talent software in an all-cash transaction for $22.50 per share",
+            "rejected_terms": [
+              "cash_ccy:currency_not_in_phrase",
+              "cash_term:invalid_decimal",
+              "event_dates:quote_missing_from_passage"
+            ],
+            "span": [
+              549,
+              998
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "d2ce300b289c42df88643e193c4f44e7"
+          },
+          "document_review": {
+            "receipt_id": "d2ce300b289c42df88643e193c4f44e7",
+            "route": "MERGER_AND_ACQUISITION",
+            "status": "completed"
+          },
+          "issues": [
+            "model_grounding_incomplete",
+            "rule_model_conflict"
+          ],
+          "missing_terms": [],
+          "model_events": [
+            {
+              "component": "merger",
+              "fields": {
+                "acquirer_identity": {
+                  "value": "Paychex, Inc."
+                },
+                "target_identity": {
+                  "value": "Paycor HCM, Inc."
+                }
+              },
+              "issues": []
+            }
+          ],
+          "publication_date": "2025-01-07",
+          "rule_events": [
+            {
+              "component": "merger",
+              "fields": {
+                "cash_ccy": {
+                  "value": "USD"
+                },
+                "cash_per_share": {
+                  "value": "$22.50"
+                },
+                "cash_term": {
+                  "value": "22.50"
+                },
+                "consideration_type": {
+                  "value": "cash"
+                },
+                "currency": {
+                  "value": "USD"
+                },
+                "currency_basis": {
+                  "value": "symbol_derived"
+                },
+                "status": {
+                  "value": "announced"
+                },
+                "target": {
+                  "value": "Paycor Creates"
+                },
+                "target_identity": {
+                  "value": "Paycor Creates"
+                },
+                "transaction_structure": {
+                  "value": "merger"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "90384155c8f0dd5cb19320df3d1b0ce2055c20da3df7a665664ba9b1a8709a3e",
+          "url": "https://www.sec.gov/Archives/edgar/data/723531/000095010325000267/dp223210_ex9901.htm"
+        },
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "context_assessment": {
+            "action_type": "MERGER_AND_ACQUISITION",
+            "cached": false,
+            "called": true,
+            "document_sha256": "d42413e571475b0b5afdee4ec3e64454b6c6a9ea171794917f0b40d5bab381c2",
+            "field_rejections": {},
+            "input_tokens": 713,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "cash_ccy",
+              "cash_term",
+              "option_election",
+              "receiving_currency",
+              "receiving_security",
+              "stock_term"
+            ],
+            "output_tokens": 110,
+            "prompt_sha256": "a1488b9532c895fe817aa101b0a009d480caeb717789751bf430f6356bbc2b9b",
+            "proposed_terms": {
+              "acquirer_identity": {
+                "alignment": "model_field_quote",
+                "quote": "Paychex",
+                "span": [
+                  116,
+                  123
+                ],
+                "value": "Paychex"
+              },
+              "event_dates": {
+                "alignment": "model_field_quote",
+                "quote": "January 7, 2025",
+                "span": [
+                  142,
+                  157
+                ],
+                "value": "2025-01-07"
+              },
+              "target_identity": {
+                "alignment": "model_field_quote",
+                "quote": "Paycor",
+                "span": [
+                  135,
+                  141
+                ],
+                "value": "Paycor"
+              }
+            },
+            "quote": "Paychex to acquire Paycor January 7, 2025",
+            "rejected_terms": [],
+            "span": [
+              116,
+              157
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "fb45fa321a244cd690661b4d0212bc62"
+          },
+          "document_review": {
+            "receipt_id": "fb45fa321a244cd690661b4d0212bc62",
+            "route": "MERGER_AND_ACQUISITION",
+            "status": "completed"
+          },
+          "issues": [
+            "rule_model_conflict"
+          ],
+          "missing_terms": [],
+          "model_events": [
+            {
+              "component": "merger",
+              "fields": {
+                "acquirer_identity": {
+                  "value": "Paychex"
+                },
+                "event_dates": {
+                  "value": "2025-01-07"
+                },
+                "target_identity": {
+                  "value": "Paycor"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "publication_date": "2025-01-07",
+          "rule_events": [
+            {
+              "component": "merger",
+              "fields": {
+                "status": {
+                  "value": "announced"
+                },
+                "target": {
+                  "value": "Paycor January"
+                },
+                "target_identity": {
+                  "value": "Paycor January"
+                },
+                "transaction_structure": {
+                  "value": "merger"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "d42413e571475b0b5afdee4ec3e64454b6c6a9ea171794917f0b40d5bab381c2",
+          "url": "https://www.sec.gov/Archives/edgar/data/723531/000095010325000267/dp223210_ex9902.htm"
+        },
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "context_assessment": {
+            "cached": false,
+            "called": true,
+            "input_tokens": 754,
+            "model_id": "deepseek-v4.1-flash",
+            "output_tokens": 283,
+            "prompt_sha256": "f504eec5c639dff4ac169f0ce90f105fa824f5f6065a205ae2796045f03d846d",
+            "reason": "invalid_or_unanchored_context",
+            "status": "unusable",
+            "usage_event_id": "ed4ef87448ba4c48ae6ae2fc84a0450c"
+          },
+          "document_review": {
+            "receipt_id": "ed4ef87448ba4c48ae6ae2fc84a0450c",
+            "route": "MERGER_AND_ACQUISITION",
+            "status": "not_required"
+          },
+          "issues": [
+            "context_review_incomplete"
+          ],
+          "missing_terms": [],
+          "model_events": [],
+          "publication_date": "2025-01-07",
+          "rule_events": [
+            {
+              "component": "merger",
+              "fields": {
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "9ea6e9ea418607d53bd8e0afd5ae853d6769fccc383a3b5a2de76ca12cedff5d",
+          "url": "https://investor.paychex.com/stock-data/dividend-history"
+        },
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "context_assessment": null,
+          "document_review": {
+            "receipt_id": null,
+            "route": "MERGER_AND_ACQUISITION",
+            "status": "not_required"
+          },
+          "issues": [],
+          "missing_terms": [],
+          "model_events": [],
+          "publication_date": "2025-01-07",
+          "rule_events": [
+            {
+              "component": "merger",
+              "fields": {
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "65fcf00146aaa5287bb2dbf1d7c959030285bf8c3a6365a0b431ab2d28227940",
+          "url": "https://investor.paychex.com/news-events/annual-meeting-2026"
+        },
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "context_assessment": null,
+          "document_review": {
+            "receipt_id": null,
+            "route": "MERGER_AND_ACQUISITION",
+            "status": "not_required"
+          },
+          "issues": [],
+          "missing_terms": [],
+          "model_events": [],
+          "publication_date": "2025-01-07",
+          "rule_events": [
+            {
+              "component": "merger",
+              "fields": {
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "bf8c6fc9167706bbdbe45a6119eb3554dd01f8974c1ed109238b85b0a81d5dda",
+          "url": "https://investor.paychex.com/news-events"
+        },
+        {
+          "action_type": "MERGER_AND_ACQUISITION",
+          "context_assessment": null,
+          "document_review": {
+            "receipt_id": null,
+            "route": "MERGER_AND_ACQUISITION",
+            "status": "not_required"
+          },
+          "issues": [],
+          "missing_terms": [],
+          "model_events": [],
+          "publication_date": "2025-01-07",
+          "rule_events": [
+            {
+              "component": "merger",
+              "fields": {
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "5b840d494635ca59c7dc812e73ae80bb12dc1ed8134aaffeb697dec7f3aff697",
+          "url": "https://investor.paychex.com/news-events/email-alerts"
+        }
+      ],
+      "issues": [
+        {
+          "documents": [
+            "90384155c8f0dd5cb19320df3d1b0ce2055c20da3df7a665664ba9b1a8709a3e",
+            "d42413e571475b0b5afdee4ec3e64454b6c6a9ea171794917f0b40d5bab381c2"
+          ],
+          "field": "target_identity",
+          "reason": "official_terms_conflict"
+        },
+        {
+          "documents": [
+            "90384155c8f0dd5cb19320df3d1b0ce2055c20da3df7a665664ba9b1a8709a3e",
+            "d42413e571475b0b5afdee4ec3e64454b6c6a9ea171794917f0b40d5bab381c2"
+          ],
+          "field": "acquirer_identity",
+          "reason": "official_terms_conflict"
+        },
+        {
+          "reason": "model_grounding_incomplete",
+          "sha256": "8f4933ecf29c0d86e581f1ded54e98874b5f24cffe5052742c1027bb43be16b2",
+          "url": "https://www.sec.gov/Archives/edgar/data/723531/000095010325000267/dp223210_8k.htm"
+        },
+        {
+          "reason": "model_grounding_incomplete",
+          "sha256": "90384155c8f0dd5cb19320df3d1b0ce2055c20da3df7a665664ba9b1a8709a3e",
+          "url": "https://www.sec.gov/Archives/edgar/data/723531/000095010325000267/dp223210_ex9901.htm"
+        },
+        {
+          "reason": "rule_model_conflict",
+          "sha256": "90384155c8f0dd5cb19320df3d1b0ce2055c20da3df7a665664ba9b1a8709a3e",
+          "url": "https://www.sec.gov/Archives/edgar/data/723531/000095010325000267/dp223210_ex9901.htm"
+        },
+        {
+          "reason": "rule_model_conflict",
+          "sha256": "d42413e571475b0b5afdee4ec3e64454b6c6a9ea171794917f0b40d5bab381c2",
+          "url": "https://www.sec.gov/Archives/edgar/data/723531/000095010325000267/dp223210_ex9902.htm"
+        },
+        {
+          "reason": "context_review_incomplete",
+          "sha256": "9ea6e9ea418607d53bd8e0afd5ae853d6769fccc383a3b5a2de76ca12cedff5d",
+          "url": "https://investor.paychex.com/stock-data/dividend-history"
+        }
+      ],
+      "latest_known_candidate_publication": "2025-01-07",
+      "official_verdict": null,
+      "open_review_ids": [
+        "1288be5a8a65f8bdd473f125652afb937f808af8449000f02162e82529d4527d",
+        "1f728e9b443d860e22ceb8387a67c03da75297336dd5c3877d645a0d2dc3590b",
+        "3e83ac27473b5e859ac88efe55e0717e912e81f401811cfac89cb2299f51644b",
+        "5c621e7121307ff12f690d3cc6cbbbb2ea019fe8db72ca983d6f1c7769a39cf8",
+        "65b05a543573ee1d0483eb566b9e2c1a5b54760bc94cebf931f566a3eec5f147",
+        "ca5819dd65101037968df791adc3ed7b608076e421f2061ead2a6dae0f12cf4d",
+        "dba36e0b80fd4c12eb0bac60f95b56877d6e23b0e8a459cd68f9669982f333f6"
+      ],
+      "research_audit_head": "86fed73fa3f55d78111c7262ee1f9faabb2da1b6a14af3b9b90b22d545041241",
+      "research_followup": {
+        "action": "resolve_evidence_conflict",
+        "document": "8f4933ecf29c0d86e581f1ded54e98874b5f24cffe5052742c1027bb43be16b2",
+        "event_key": "a02a999481b46a7abddef6c4aaf4882bf449623127ff857160a2b6d57e8127e7",
+        "fields": {
+          "cash_ccy": "USD",
+          "cash_per_share": "$22.50",
+          "cash_term": "22.50",
+          "completion_date": "2025-10-07",
+          "consideration_type": "cash",
+          "currency": "USD",
+          "currency_basis": "explicit",
+          "status": "announced",
+          "target": "Paycor Creates",
+          "target_identity": "Paycor Creates",
+          "transaction_structure": "merger"
+        },
+        "missing": [
+          "acquirer_identity"
+        ],
+        "published": "2025-01-07"
+      },
+      "revision": "010a0bce1495663c76c2cbe05c88e77ceb6e64bda3b72ecb07f639ebf34beece",
+      "scope_complete": false,
+      "search_continuation": {
+        "blocked_hosts": [],
+        "frontier": [
+          {
+            "id": "1e99730270a99ba0",
+            "kind_hint": null,
+            "label": "Paychex Declares Quarterly Dividend",
+            "origin": "7b0d3792dfe93fa5678b05209aa3b1dc2d8bf62111271feba24fbbdb843fa2fb",
+            "published": null,
+            "rank": 69,
+            "tool": "read_release",
+            "url": "https://investor.paychex.com/news-events/press-releases/detail/840/paychex-declares-quarterly-dividend"
+          },
+          {
+            "id": "5dcc02be3ff9dfc2",
+            "kind_hint": null,
+            "label": "Paychex Reports First Quarter Fiscal 2027 Results",
+            "origin": "2c12c234453485877e533c86fb0372b98ea973abf0c70917277bb06ee22cebfe",
+            "published": null,
+            "rank": 69,
+            "tool": "read_release",
+            "url": "https://investor.paychex.com/news-events/press-releases/detail/850/paychex-reports-first-quarter-fiscal-2027-results"
+          },
+          {
+            "id": "01316e1d571e7b16",
+            "kind_hint": null,
+            "label": "Paychex Declares Quarterly Dividend",
+            "origin": "2c12c234453485877e533c86fb0372b98ea973abf0c70917277bb06ee22cebfe",
+            "published": null,
+            "rank": 69,
+            "tool": "read_release",
+            "url": "https://investor.paychex.com/news-events/press-releases/detail/855/paychex-declares-quarterly-dividend"
+          },
+          {
+            "id": "e7613fddef573888",
+            "kind_hint": null,
+            "label": "Read Press Release",
+            "origin": "2c12c234453485877e533c86fb0372b98ea973abf0c70917277bb06ee22cebfe",
+            "published": null,
+            "rank": 69,
+            "tool": "read_release",
+            "url": "https://investor.paychex.com/news-events/press-releases/detail/862/paychex-schedules-second-quarter-fiscal-2027-earnings"
+          },
+          {
+            "id": "71168fd015a9d224",
+            "kind_hint": null,
+            "label": "Financial Results",
+            "origin": "2c12c234453485877e533c86fb0372b98ea973abf0c70917277bb06ee22cebfe",
+            "published": null,
+            "rank": 59,
+            "tool": "search_archive",
+            "url": "https://investor.paychex.com/financial-information/financial-results"
+          },
+          {
+            "id": "9f96e4312e399c0a",
+            "kind_hint": null,
+            "label": "IR Calendar",
+            "origin": "2c12c234453485877e533c86fb0372b98ea973abf0c70917277bb06ee22cebfe",
+            "published": null,
+            "rank": 59,
+            "tool": "search_archive",
+            "url": "https://investor.paychex.com/news-events/ir-calendar"
+          },
+          {
+            "id": "bca8b9ae2dad4d58",
+            "kind_hint": null,
+            "label": "Presentations",
+            "origin": "2c12c234453485877e533c86fb0372b98ea973abf0c70917277bb06ee22cebfe",
+            "published": null,
+            "rank": 59,
+            "tool": "search_archive",
+            "url": "https://investor.paychex.com/news-events/presentations"
+          },
+          {
+            "id": "0833fcad80f93d45",
+            "kind_hint": null,
+            "label": "1",
+            "origin": "7b0d3792dfe93fa5678b05209aa3b1dc2d8bf62111271feba24fbbdb843fa2fb",
+            "published": null,
+            "rank": 59,
+            "tool": "search_archive",
+            "url": "https://investor.paychex.com/news-events/press-releases?page=1"
+          },
+          {
+            "id": "4fe9a584d4f71422",
+            "kind_hint": null,
+            "label": "10",
+            "origin": "7b0d3792dfe93fa5678b05209aa3b1dc2d8bf62111271feba24fbbdb843fa2fb",
+            "published": null,
+            "rank": 59,
+            "tool": "search_archive",
+            "url": "https://investor.paychex.com/news-events/press-releases?page=10"
+          },
+          {
+            "id": "6605c2853441ba0d",
+            "kind_hint": null,
+            "label": "2",
+            "origin": "7b0d3792dfe93fa5678b05209aa3b1dc2d8bf62111271feba24fbbdb843fa2fb",
+            "published": null,
+            "rank": 59,
+            "tool": "search_archive",
+            "url": "https://investor.paychex.com/news-events/press-releases?page=2"
+          },
+          {
+            "id": "db259b58caea61ea",
+            "kind_hint": null,
+            "label": "3",
+            "origin": "7b0d3792dfe93fa5678b05209aa3b1dc2d8bf62111271feba24fbbdb843fa2fb",
+            "published": null,
+            "rank": 59,
+            "tool": "search_archive",
+            "url": "https://investor.paychex.com/news-events/press-releases?page=3"
+          },
+          {
+            "id": "010dc9feba54fb61",
+            "kind_hint": null,
+            "label": "4",
+            "origin": "7b0d3792dfe93fa5678b05209aa3b1dc2d8bf62111271feba24fbbdb843fa2fb",
+            "published": null,
+            "rank": 59,
+            "tool": "search_archive",
+            "url": "https://investor.paychex.com/news-events/press-releases?page=4"
+          },
+          {
+            "id": "a4219caa74ec58e2",
+            "kind_hint": null,
+            "label": "5",
+            "origin": "7b0d3792dfe93fa5678b05209aa3b1dc2d8bf62111271feba24fbbdb843fa2fb",
+            "published": null,
+            "rank": 59,
+            "tool": "search_archive",
+            "url": "https://investor.paychex.com/news-events/press-releases?page=5"
+          },
+          {
+            "id": "416e8bc6179061d9",
+            "kind_hint": null,
+            "label": "…55",
+            "origin": "7b0d3792dfe93fa5678b05209aa3b1dc2d8bf62111271feba24fbbdb843fa2fb",
+            "published": null,
+            "rank": 59,
+            "tool": "search_archive",
+            "url": "https://investor.paychex.com/news-events/press-releases?page=55"
+          },
+          {
+            "id": "1ebcb19afc7de504",
+            "kind_hint": null,
+            "label": "6",
+            "origin": "7b0d3792dfe93fa5678b05209aa3b1dc2d8bf62111271feba24fbbdb843fa2fb",
+            "published": null,
+            "rank": 59,
+            "tool": "search_archive",
+            "url": "https://investor.paychex.com/news-events/press-releases?page=6"
+          },
+          {
+            "id": "b2124e22847306ca",
+            "kind_hint": null,
+            "label": "7",
+            "origin": "7b0d3792dfe93fa5678b05209aa3b1dc2d8bf62111271feba24fbbdb843fa2fb",
+            "published": null,
+            "rank": 59,
+            "tool": "search_archive",
+            "url": "https://investor.paychex.com/news-events/press-releases?page=7"
+          },
+          {
+            "id": "1939b3c3f30b8f90",
+            "kind_hint": null,
+            "label": "8",
+            "origin": "7b0d3792dfe93fa5678b05209aa3b1dc2d8bf62111271feba24fbbdb843fa2fb",
+            "published": null,
+            "rank": 59,
+            "tool": "search_archive",
+            "url": "https://investor.paychex.com/news-events/press-releases?page=8"
+          },
+          {
+            "id": "3f59523eda756c02",
+            "kind_hint": null,
+            "label": "9",
+            "origin": "7b0d3792dfe93fa5678b05209aa3b1dc2d8bf62111271feba24fbbdb843fa2fb",
+            "published": null,
+            "rank": 59,
+            "tool": "search_archive",
+            "url": "https://investor.paychex.com/news-events/press-releases?page=9"
+          },
+          {
+            "id": "05d40b09ba084a6c",
+            "kind_hint": null,
+            "label": "Find publisher sitemap",
+            "origin": "standard publisher index",
+            "published": null,
+            "rank": 46,
+            "tool": "search_sitemap",
+            "url": "https://investor.paychex.com/sitemap.xml"
+          }
+        ],
+        "state": "ready"
+      },
+      "search_stop": "action_budget",
+      "state": "human_review_required",
+      "ticker": "PAYX",
+      "window": [
+        "2025-01-07",
+        "2025-01-07"
+      ]
+    }
+  ],
+  "task_count": 1
+}

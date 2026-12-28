@@ -1,0 +1,143 @@
+{
+  "cases": [
+    {
+      "action_type": "TRADING_SUSPENSION",
+      "case_id": "599464d89dd6cf98de75b24757bf32d1b0a6a945665bfe2dbba3468abfc22786",
+      "documents": [
+        {
+          "action_type": "TRADING_SUSPENSION",
+          "context_assessment": {
+            "action_type": "TRADING_SUSPENSION",
+            "cached": false,
+            "called": true,
+            "document_sha256": "7de638050e1b5c9d71ccd2f0a0aa1d2141b10899f89f196f3aed602b1848b4b8",
+            "field_rejections": {
+              "market": [
+                "quote_missing_from_passage"
+              ]
+            },
+            "input_tokens": 554,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "affected_market",
+              "halt_start_at",
+              "suspension_end",
+              "suspension_start",
+              "trading_resumption_at"
+            ],
+            "output_tokens": 128,
+            "prompt_sha256": "c7d6dff42f8f650a4b8fff75a4bb2fab73c0ffa69f6c3b7f25742551617b62fc",
+            "proposed_terms": {},
+            "quote": "SECURITIES EXCHANGE ACT OF 1934 \nRelease No. 104176 / November 11, 2025 \n____________________________________ \nIN THE MATTER OF : \n CHARMING MEDICAL : ORDER OF SUSPENSION \n LIMITED : OF TRADING",
+            "rejected_terms": [
+              "market:quote_missing_from_passage"
+            ],
+            "span": [
+              74,
+              267
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "028345d9b3f641d6a0a4f3265309ce19"
+          },
+          "document_review": {
+            "receipt_id": "028345d9b3f641d6a0a4f3265309ce19",
+            "route": "TRADING_SUSPENSION",
+            "status": "completed"
+          },
+          "issues": [
+            "model_grounding_incomplete"
+          ],
+          "missing_terms": [],
+          "model_events": [],
+          "publication_date": "2025-11-11",
+          "rule_events": [
+            {
+              "component": "trading_suspension",
+              "fields": {
+                "affected_market": {
+                  "value": "US securities markets"
+                },
+                "halt_start_at": {
+                  "value": "2025-11-12"
+                },
+                "market": {
+                  "value": "US securities markets"
+                },
+                "reason": {
+                  "value": "potential manipulation in the \nsecurities of MCTA effectuated through recommendations made to investors by unknown \npersons via social media to purchase, hold, and/or sell the securities of MCTA and to send \nscreenshots documenting their transaction, which appear to be designed to artificially infla"
+                },
+                "regulatory_suspension_end_at": {
+                  "value": "2025-11-25"
+                },
+                "security": {
+                  "value": "the issuer's securities"
+                },
+                "status": {
+                  "value": "suspended"
+                },
+                "suspension_end": {
+                  "value": "2025-11-25"
+                },
+                "suspension_start": {
+                  "value": "2025-11-12"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "7de638050e1b5c9d71ccd2f0a0aa1d2141b10899f89f196f3aed602b1848b4b8",
+          "url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104176.pdf"
+        }
+      ],
+      "issues": [
+        {
+          "reason": "model_grounding_incomplete",
+          "sha256": "7de638050e1b5c9d71ccd2f0a0aa1d2141b10899f89f196f3aed602b1848b4b8",
+          "url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104176.pdf"
+        }
+      ],
+      "latest_known_candidate_publication": "2025-11-11",
+      "official_verdict": null,
+      "open_review_ids": [
+        "4db83ff83b0337b4f3e27cc68c1436048c9f3bfc653d4a0d2d3806b031225b01"
+      ],
+      "research_audit_head": "27e66f2fed3b526a4a0283dd91bef56e0b1467c143c58ffc00490d39e3929a30",
+      "research_followup": {
+        "action": "find_corroborating_official_terms",
+        "document": "7de638050e1b5c9d71ccd2f0a0aa1d2141b10899f89f196f3aed602b1848b4b8",
+        "event_key": "9a6ecc8d698b42f389e0f62a8cd32a85bce17fb28605e3bb2e9a072328413a50",
+        "fields": {
+          "affected_market": "US securities markets",
+          "halt_start_at": "2025-11-12",
+          "market": "US securities markets",
+          "reason": "potential manipulation in the \nsecurities of MCTA effectuated through recommendations made to investors by unknown \npersons via social media to purchase, hold, and/or sell the securities of MCTA and to send \nscreenshots documenting their transaction, which appear to be designed to artificially infla",
+          "regulatory_suspension_end_at": "2025-11-25",
+          "security": "the issuer's securities",
+          "status": "suspended",
+          "suspension_end": "2025-11-25",
+          "suspension_start": "2025-11-12"
+        },
+        "missing": [
+          "trading_resumption_at"
+        ],
+        "published": "2025-11-11"
+      },
+      "revision": "0854d6f40364cbdfc1795800ae45101e438c4efbc77a78adfcded59d171cbc26",
+      "scope_complete": false,
+      "search_continuation": {
+        "blocked_hosts": [],
+        "frontier": [],
+        "state": "waiting_sources"
+      },
+      "search_stop": "no_new_permitted_leads",
+      "state": "human_review_required",
+      "ticker": "MCTA",
+      "window": [
+        "2025-11-11",
+        "2025-11-11"
+      ]
+    }
+  ],
+  "task_count": 1
+}

@@ -1,0 +1,164 @@
+{
+  "cases": [
+    {
+      "action_type": "SPECIAL_CASH_DIVIDEND",
+      "case_id": "ca52a7d61e3df07cf2c32b2eddbecf531be1d7449ca84ff2ae0a4d64aec5b4f4",
+      "documents": [
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "context_assessment": {
+            "action_type": "SPECIAL_CASH_DIVIDEND",
+            "cached": false,
+            "called": true,
+            "document_sha256": "29ffb0a6d81fb382812469546a5e8835455aaa968ef7744806544f5464726f09",
+            "field_rejections": {},
+            "input_tokens": 617,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "currency",
+              "ex_date"
+            ],
+            "output_tokens": 138,
+            "prompt_sha256": "34eb622d7e2242dbbf75c35c0e6e6a1d72657e5d0090a93d537c168d934f730d",
+            "proposed_terms": {
+              "amount_per_share": {
+                "alignment": "model_field_quote",
+                "quote": "$3.25 per share",
+                "span": [
+                  2115,
+                  2130
+                ],
+                "value": "3.25"
+              },
+              "payment_date": {
+                "alignment": "model_field_quote",
+                "quote": "July 24, 2024",
+                "span": [
+                  2198,
+                  2211
+                ],
+                "value": "2024-07-24"
+              },
+              "record_date": {
+                "alignment": "model_field_quote",
+                "quote": "June 24, 2024",
+                "span": [
+                  2160,
+                  2173
+                ],
+                "value": "2024-06-24"
+              }
+            },
+            "quote": "On June 12, 2024, National Beverage Corp. announced a special cash dividend of $3.25 per share to shareholders of record on June 24, 2024 to be paid on or before July 24, 2024.",
+            "rejected_terms": [],
+            "span": [
+              2036,
+              2212
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "de0b439338e74cee9e60a259876057b4"
+          },
+          "document_review": {
+            "receipt_id": "de0b439338e74cee9e60a259876057b4",
+            "route": "SPECIAL_CASH_DIVIDEND",
+            "status": "completed"
+          },
+          "issues": [],
+          "missing_terms": [],
+          "model_events": [
+            {
+              "component": "special_dividend",
+              "fields": {
+                "amount_per_share": {
+                  "value": "3.25"
+                },
+                "payment_date": {
+                  "value": "2024-07-24"
+                },
+                "record_date": {
+                  "value": "2024-06-24"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "publication_date": "2024-06-13",
+          "rule_events": [
+            {
+              "component": "special_dividend",
+              "fields": {
+                "amount_per_share": {
+                  "value": "3.25"
+                },
+                "currency": {
+                  "value": "USD"
+                },
+                "currency_basis": {
+                  "value": "symbol_derived"
+                },
+                "is_special": {
+                  "value": true
+                },
+                "payment_date": {
+                  "value": "2024-07-24"
+                },
+                "record_date": {
+                  "value": "2024-06-24"
+                },
+                "share_class": {
+                  "value": "COMMON"
+                },
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "29ffb0a6d81fb382812469546a5e8835455aaa968ef7744806544f5464726f09",
+          "url": "https://www.sec.gov/Archives/edgar/data/69891/000143774924020137/fizz20240612_8k.htm"
+        }
+      ],
+      "issues": [],
+      "latest_known_candidate_publication": "2024-06-13",
+      "official_verdict": null,
+      "open_review_ids": [],
+      "research_audit_head": "a837b7a131aaff21e39f697d7c56e20960a88b9b3527616795f6538015f3f2ab",
+      "research_followup": {
+        "action": "find_corroborating_official_terms",
+        "document": "29ffb0a6d81fb382812469546a5e8835455aaa968ef7744806544f5464726f09",
+        "event_key": "f7acaaf2f3f95f9c0af4d13bcd549ad06fe51be482afb41d6c8cc05f5862df97",
+        "fields": {
+          "amount_per_share": "3.25",
+          "currency": "USD",
+          "currency_basis": "symbol_derived",
+          "is_special": true,
+          "payment_date": "2024-07-24",
+          "record_date": "2024-06-24",
+          "share_class": "COMMON",
+          "status": "announced"
+        },
+        "missing": [
+          "ex_date"
+        ],
+        "published": "2024-06-13"
+      },
+      "revision": "5cb970f51f6030b0330736dae4fc31c80a568d46d8519f31333d50c163dbcc72",
+      "scope_complete": false,
+      "search_continuation": {
+        "blocked_hosts": [],
+        "frontier": [],
+        "state": "waiting_sources"
+      },
+      "search_stop": "no_new_permitted_leads",
+      "state": "awaiting_event_signoff",
+      "ticker": "FIZZ",
+      "window": [
+        "2024-06-13",
+        "2024-06-13"
+      ]
+    }
+  ],
+  "task_count": 1
+}

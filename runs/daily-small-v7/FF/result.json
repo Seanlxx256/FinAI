@@ -1,0 +1,2419 @@
+{
+  "run_id": "24778a6d-9af9-4df0-aef5-b8b798be223a",
+  "model_id": "deepseek-v4.1-flash",
+  "mode": "daily",
+  "ticker": "FF",
+  "start": "2024-03-14",
+  "end": "2024-03-15",
+  "policy": {
+    "version": "daily-original-chain-v1",
+    "required_sources": [
+      "sec",
+      "issuer_official"
+    ],
+    "source_scope": "Original SEC and verified issuer official sources. No answer URLs or future disclosure schedule.",
+    "daily": {
+      "overlap_days": 1,
+      "followup_interval_days": 1
+    },
+    "issuers": {
+      "BGSF": {
+        "cik": "0001474903",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "FF": {
+        "cik": "0001337298",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "ABIO": {
+        "cik": "0000907654",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      }
+    }
+  },
+  "run_mode": "live_original_full_chain",
+  "implementation_sha256": "ad70b8a960ec0b98964b152c3602c8a09c6c534005c3218c51e69905c105eb36",
+  "model_mode": "required",
+  "max_requests": 80,
+  "max_model_calls": 8,
+  "max_model_tokens": 20000,
+  "max_research_actions": 4,
+  "max_research_plans": 2,
+  "max_research_seconds": 30.0,
+  "experimental_v4": false,
+  "model_transport": "windows_curl",
+  "sweeps": [
+    {
+      "sweep_id": "24778a6d-9af9-4df0-aef5-b8b798be223a:FF:2024-03-14",
+      "ticker": "FF",
+      "cutoff": "2024-03-14",
+      "policy_version": "daily-original-chain-v1",
+      "events_as_of": [
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "fields": {
+            "amount_per_share": "2.50",
+            "record_date": "2024-03-26",
+            "payment_date": "2024-04-09",
+            "currency": "USD",
+            "status": "announced",
+            "issuer_identity": {
+              "ticker": "FF",
+              "cik": "0001337298",
+              "name": "FutureFuel Corp."
+            }
+          },
+          "field_status": {
+            "amount_per_share": "PRESENT",
+            "record_date": "PRESENT",
+            "payment_date": "PRESENT",
+            "currency": "DERIVED",
+            "status": "PRESENT",
+            "issuer_identity": "PRESENT",
+            "ex_date": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+          },
+          "field_evidence": {
+            "amount_per_share": {
+              "document_id": "efe2c2b6a11716e7b49af53a9d1376dea42734eccd88073be42d693e9eaf5deb",
+              "quote": "$2.50 per share",
+              "span": [
+                2029,
+                2044
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ff20240206c_8k.htm",
+              "source_published_at": "2024-03-14",
+              "text_sha256": "c98206b0b1d34dc915e646f0ee2fc66df1c2e01cd9e00a7016183bdf84df86a8",
+              "status": "PRESENT"
+            },
+            "record_date": {
+              "document_id": "efe2c2b6a11716e7b49af53a9d1376dea42734eccd88073be42d693e9eaf5deb",
+              "quote": "record date of March 26, 2024",
+              "span": [
+                2052,
+                2081
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ff20240206c_8k.htm",
+              "source_published_at": "2024-03-14",
+              "text_sha256": "c98206b0b1d34dc915e646f0ee2fc66df1c2e01cd9e00a7016183bdf84df86a8",
+              "status": "PRESENT"
+            },
+            "payment_date": {
+              "document_id": "efe2c2b6a11716e7b49af53a9d1376dea42734eccd88073be42d693e9eaf5deb",
+              "quote": "payment date of April 9, 2024",
+              "span": [
+                2088,
+                2117
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ff20240206c_8k.htm",
+              "source_published_at": "2024-03-14",
+              "text_sha256": "c98206b0b1d34dc915e646f0ee2fc66df1c2e01cd9e00a7016183bdf84df86a8",
+              "status": "PRESENT"
+            },
+            "currency": {
+              "document_id": "efe2c2b6a11716e7b49af53a9d1376dea42734eccd88073be42d693e9eaf5deb",
+              "quote": "$2.50 per share",
+              "span": [
+                2029,
+                2044
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ff20240206c_8k.htm",
+              "source_published_at": "2024-03-14",
+              "text_sha256": "c98206b0b1d34dc915e646f0ee2fc66df1c2e01cd9e00a7016183bdf84df86a8",
+              "status": "DERIVED",
+              "derivation": {
+                "rule_id": "us_symbol_currency_v1",
+                "inputs": [
+                  "efe2c2b6a11716e7b49af53a9d1376dea42734eccd88073be42d693e9eaf5deb"
+                ]
+              }
+            },
+            "status": {
+              "document_id": "522eaacf669ce013ab015995d7476be1c8d105f0f41fa078194dd3963f083cc8",
+              "quote": "rer of custom and performance chemicals and biofuels, today announced financial results for the fourth quarter and year ended Dec",
+              "span": [
+                488,
+                617
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ex_623201.htm",
+              "source_published_at": "2024-03-14",
+              "text_sha256": "22e1f4d8d90da7b6e7c2ec4766c41c16a42b8182d75ec71b20a7f35f7208ea4a",
+              "status": "PRESENT"
+            },
+            "issuer_identity": {
+              "document_id": "efe2c2b6a11716e7b49af53a9d1376dea42734eccd88073be42d693e9eaf5deb",
+              "quote": "FF",
+              "span": [
+                1286,
+                1288
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ff20240206c_8k.htm",
+              "source_published_at": "2024-03-14",
+              "text_sha256": "c98206b0b1d34dc915e646f0ee2fc66df1c2e01cd9e00a7016183bdf84df86a8",
+              "status": "PRESENT"
+            }
+          },
+          "review_status": "PENDING_REVIEW",
+          "semantic_conflicts": [
+            "model_grounding_incomplete",
+            "rule_model_conflict"
+          ],
+          "ticker": "FF",
+          "followup_status": "OPEN_REVIEW",
+          "missing_required": [
+            "ex_date"
+          ],
+          "known_at": "2024-03-14",
+          "last_announcement_id": "94e96e5a58d7ee43a5b823dc7297c5892a3dba375292e1d43c32b83a78bf036f",
+          "downstream_ready": false,
+          "event_id": "712ecefe-e4fd-4662-b527-6e8d01382460",
+          "version": 1
+        },
+        {
+          "action_type": "BUYBACK_OR_TENDER",
+          "fields": {
+            "event_stage": "announcing",
+            "authorization_amount": "25000000",
+            "currency": "USD",
+            "status": "announced",
+            "expiration_date": "2026-03-12",
+            "buyback_method": "open_market",
+            "program_term": "20 years"
+          },
+          "field_status": {
+            "event_stage": "PRESENT",
+            "authorization_amount": "PRESENT",
+            "currency": "PRESENT",
+            "status": "PRESENT",
+            "expiration_date": "PRESENT",
+            "buyback_method": "PRESENT",
+            "program_term": "PRESENT",
+            "buyback_price": "UNRESOLVED",
+            "buyback_ratio": "UNRESOLVED",
+            "event_date": "UNRESOLVED"
+          },
+          "field_evidence": {
+            "event_stage": {
+              "document_id": "efe2c2b6a11716e7b49af53a9d1376dea42734eccd88073be42d693e9eaf5deb",
+              "quote": "announcing",
+              "span": [
+                1867,
+                1877
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ff20240206c_8k.htm",
+              "source_published_at": "2024-03-14",
+              "text_sha256": "c98206b0b1d34dc915e646f0ee2fc66df1c2e01cd9e00a7016183bdf84df86a8",
+              "status": "PRESENT"
+            },
+            "authorization_amount": {
+              "document_id": "efe2c2b6a11716e7b49af53a9d1376dea42734eccd88073be42d693e9eaf5deb",
+              "quote": "up to $25 million",
+              "span": [
+                2153,
+                2170
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ff20240206c_8k.htm",
+              "source_published_at": "2024-03-14",
+              "text_sha256": "c98206b0b1d34dc915e646f0ee2fc66df1c2e01cd9e00a7016183bdf84df86a8",
+              "status": "PRESENT"
+            },
+            "currency": {
+              "document_id": "d912cf693341c7aa661c609a657b5fca5c0b947dab956271d16e83f918e8abc7",
+              "quote": "ther information). 0001337298 2023-01-01 2023-12-31 iso4217:USD 0001337298 2023-06-30 xbrli:shares 0001337298 2024-03-14 th",
+              "span": [
+                625,
+                748
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007873/ff20231231_10k.htm",
+              "source_published_at": "2024-03-14",
+              "text_sha256": "a07a5dc2c79b561b4e2b6c5b634276cebaac7fa60f985ec2d205850b5150f0a3",
+              "status": "PRESENT"
+            },
+            "status": {
+              "document_id": "522eaacf669ce013ab015995d7476be1c8d105f0f41fa078194dd3963f083cc8",
+              "quote": "rer of custom and performance chemicals and biofuels, today announced financial results for the fourth quarter and year ended Dec",
+              "span": [
+                488,
+                617
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ex_623201.htm",
+              "source_published_at": "2024-03-14",
+              "text_sha256": "22e1f4d8d90da7b6e7c2ec4766c41c16a42b8182d75ec71b20a7f35f7208ea4a",
+              "status": "PRESENT"
+            },
+            "expiration_date": {
+              "document_id": "522eaacf669ce013ab015995d7476be1c8d105f0f41fa078194dd3963f083cc8",
+              "quote": "ase program of up to $25.0 million of common stock expiring March 12, 2026. The program could be suspended or discontinued at any time",
+              "span": [
+                8346,
+                8480
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ex_623201.htm",
+              "source_published_at": "2024-03-14",
+              "text_sha256": "22e1f4d8d90da7b6e7c2ec4766c41c16a42b8182d75ec71b20a7f35f7208ea4a",
+              "status": "PRESENT"
+            },
+            "buyback_method": {
+              "document_id": "ddebb82387f112cfb280464c0124e002c39ac7fc9a9cbde0c57eba14592b9209",
+              "quote": "pectations; ● A pending or proposed merger, acquisition, or tender offer; ● A pending or proposed acquisition or disposition o",
+              "span": [
+                4655,
+                4781
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007873/ex_629905.htm",
+              "source_published_at": "2024-03-14",
+              "text_sha256": "08b8326ff25db32ed285df60c139a1359db73997901e9337ff3fc09ea132474b",
+              "status": "PRESENT"
+            },
+            "program_term": {
+              "document_id": "d912cf693341c7aa661c609a657b5fca5c0b947dab956271d16e83f918e8abc7",
+              "quote": "ing and implementing our cybersecurity program and has over 20 years of cybersecurity experience in various roles involving info",
+              "span": [
+                134736,
+                134864
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007873/ff20231231_10k.htm",
+              "source_published_at": "2024-03-14",
+              "text_sha256": "a07a5dc2c79b561b4e2b6c5b634276cebaac7fa60f985ec2d205850b5150f0a3",
+              "status": "PRESENT"
+            }
+          },
+          "review_status": "PENDING_REVIEW",
+          "semantic_conflicts": [
+            "model_grounding_incomplete",
+            "official_terms_conflict",
+            "rule_model_conflict"
+          ],
+          "ticker": "FF",
+          "followup_status": "OPEN_REVIEW",
+          "missing_required": [
+            "buyback_price",
+            "buyback_ratio",
+            "event_date"
+          ],
+          "known_at": "2024-03-14",
+          "last_announcement_id": "30cb1ba236f3370a2c13197ee7be64b7281c42006206fef46b4e658ef9185f7a",
+          "downstream_ready": false,
+          "event_id": "c7bda54f-44ce-4a26-a9af-9628f261c746",
+          "version": 1
+        }
+      ],
+      "coverage_state": "PARTIAL",
+      "disclosure_result": "PENDING_REVIEW",
+      "missing_sources": [
+        "issuer_official"
+      ],
+      "pending_candidates": 2,
+      "message": "Pending review; coverage incomplete.",
+      "documents_checked": 10,
+      "new_announcements": 2,
+      "event_updates": 2,
+      "raw_predictions": [
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "fields": {
+            "amount_per_share": "2.50",
+            "record_date": "2024-03-26",
+            "payment_date": "2024-04-09",
+            "currency": "USD",
+            "status": "announced",
+            "issuer_identity": {
+              "ticker": "FF",
+              "cik": "0001337298",
+              "name": "FutureFuel Corp."
+            }
+          },
+          "field_status": {
+            "amount_per_share": "PRESENT",
+            "currency": "DERIVED",
+            "ex_date": "UNRESOLVED",
+            "issuer_identity": "PRESENT",
+            "record_date": "PRESENT",
+            "payment_date": "PRESENT",
+            "status": "PRESENT"
+          },
+          "field_evidence": {
+            "amount_per_share": {
+              "document_id": "efe2c2b6a11716e7b49af53a9d1376dea42734eccd88073be42d693e9eaf5deb",
+              "quote": "$2.50 per share",
+              "span": [
+                2029,
+                2044
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ff20240206c_8k.htm",
+              "source_published_at": "2024-03-14",
+              "text_sha256": "c98206b0b1d34dc915e646f0ee2fc66df1c2e01cd9e00a7016183bdf84df86a8",
+              "status": "PRESENT"
+            },
+            "record_date": {
+              "document_id": "efe2c2b6a11716e7b49af53a9d1376dea42734eccd88073be42d693e9eaf5deb",
+              "quote": "record date of March 26, 2024",
+              "span": [
+                2052,
+                2081
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ff20240206c_8k.htm",
+              "source_published_at": "2024-03-14",
+              "text_sha256": "c98206b0b1d34dc915e646f0ee2fc66df1c2e01cd9e00a7016183bdf84df86a8",
+              "status": "PRESENT"
+            },
+            "payment_date": {
+              "document_id": "efe2c2b6a11716e7b49af53a9d1376dea42734eccd88073be42d693e9eaf5deb",
+              "quote": "payment date of April 9, 2024",
+              "span": [
+                2088,
+                2117
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ff20240206c_8k.htm",
+              "source_published_at": "2024-03-14",
+              "text_sha256": "c98206b0b1d34dc915e646f0ee2fc66df1c2e01cd9e00a7016183bdf84df86a8",
+              "status": "PRESENT"
+            },
+            "currency": {
+              "document_id": "efe2c2b6a11716e7b49af53a9d1376dea42734eccd88073be42d693e9eaf5deb",
+              "quote": "$2.50 per share",
+              "span": [
+                2029,
+                2044
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ff20240206c_8k.htm",
+              "source_published_at": "2024-03-14",
+              "text_sha256": "c98206b0b1d34dc915e646f0ee2fc66df1c2e01cd9e00a7016183bdf84df86a8",
+              "status": "DERIVED",
+              "derivation": {
+                "rule_id": "us_symbol_currency_v1",
+                "inputs": [
+                  "efe2c2b6a11716e7b49af53a9d1376dea42734eccd88073be42d693e9eaf5deb"
+                ]
+              }
+            },
+            "status": {
+              "document_id": "522eaacf669ce013ab015995d7476be1c8d105f0f41fa078194dd3963f083cc8",
+              "quote": "rer of custom and performance chemicals and biofuels, today announced financial results for the fourth quarter and year ended Dec",
+              "span": [
+                488,
+                617
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ex_623201.htm",
+              "source_published_at": "2024-03-14",
+              "text_sha256": "22e1f4d8d90da7b6e7c2ec4766c41c16a42b8182d75ec71b20a7f35f7208ea4a",
+              "status": "PRESENT"
+            },
+            "issuer_identity": {
+              "document_id": "efe2c2b6a11716e7b49af53a9d1376dea42734eccd88073be42d693e9eaf5deb",
+              "quote": "FF",
+              "span": [
+                1286,
+                1288
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ff20240206c_8k.htm",
+              "source_published_at": "2024-03-14",
+              "text_sha256": "c98206b0b1d34dc915e646f0ee2fc66df1c2e01cd9e00a7016183bdf84df86a8",
+              "status": "PRESENT"
+            }
+          },
+          "origin": "original_full_chain_with_v3_gate",
+          "component_key": "2024-03-26|2024-04-09||",
+          "reviewed_absences": {
+            "ex_date": {
+              "document_id": "efe2c2b6a11716e7b49af53a9d1376dea42734eccd88073be42d693e9eaf5deb",
+              "method": "full_document_no_ex_date_role_expression",
+              "scope": "this_announcement_only"
+            }
+          },
+          "legacy_case_state": "human_review_required",
+          "raw_prediction": {
+            "action_type": "SPECIAL_CASH_DIVIDEND",
+            "fields": {
+              "amount_per_share": "2.50",
+              "record_date": "2024-03-26",
+              "payment_date": "2024-04-09",
+              "currency": "USD",
+              "is_special": true,
+              "status": "announced",
+              "share_class": "COMMON",
+              "issuer_identity": {
+                "ticker": "FF",
+                "cik": "0001337298",
+                "name": "FutureFuel Corp."
+              },
+              "ex_date": null
+            },
+            "field_status": {
+              "amount_per_share": "PRESENT",
+              "currency": "DERIVED",
+              "ex_date": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "issuer_identity": "PRESENT",
+              "record_date": "PRESENT",
+              "payment_date": "PRESENT",
+              "is_special": "PRESENT",
+              "status": "PRESENT",
+              "share_class": "PRESENT"
+            },
+            "field_basis": {
+              "currency": "symbol_derived"
+            },
+            "currency_basis": "symbol_derived",
+            "ex_date_basis": null,
+            "direct_evidence": false,
+            "evidence_authority": "includes_derived",
+            "confidence": {
+              "level": "MEDIUM",
+              "direct_evidence": false,
+              "evidence_authority": "includes_derived",
+              "derived_fields": [
+                "currency"
+              ]
+            },
+            "quotes": {
+              "amount_per_share": "$2.50 per share",
+              "record_date": "record date of March 26, 2024",
+              "payment_date": "payment date of April 9, 2024",
+              "currency": "$2.50 per share",
+              "status": "rer of custom and performance chemicals and biofuels, today announced financial results for the fourth quarter and year ended Dec"
+            },
+            "sources": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ff20240206c_8k.htm",
+                "form": "REGULATOR",
+                "filed": "2024-03-14",
+                "sha256": "66c383e3b9f99bcf73934c48d649e7e458d8ce9e830d1be98c39b2fff91f8846"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ex_623201.htm",
+                "form": "REGULATOR",
+                "filed": "2024-03-14",
+                "sha256": "dd5830478aacc5e718d2c6793e3bac62e54cf8d6f03c6dcee32e047356717e88"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007873/ff20231231_10k.htm",
+                "form": "REGULATOR",
+                "filed": "2024-03-14",
+                "sha256": "c56eeb5a4d82bf10d6c9bf71a89636c18e9d2c7d5a7dc48d001ebe4586da81c8"
+              }
+            ],
+            "origin": "llm+rule",
+            "case_state": "human_review_required",
+            "issues": [
+              "model_grounding_incomplete",
+              "rule_model_conflict"
+            ],
+            "verdict_log": {
+              "amount_per_share": "corrected",
+              "record_date": "corrected",
+              "payment_date": "confirmed",
+              "currency": "confirmed"
+            }
+          },
+          "semantic_conflicts": [
+            "model_grounding_incomplete",
+            "rule_model_conflict"
+          ],
+          "primary_document_id": "efe2c2b6a11716e7b49af53a9d1376dea42734eccd88073be42d693e9eaf5deb"
+        },
+        {
+          "action_type": "BUYBACK_OR_TENDER",
+          "fields": {
+            "event_stage": "announcing",
+            "authorization_amount": "25000000",
+            "currency": "USD",
+            "status": "announced",
+            "expiration_date": "2026-03-12",
+            "buyback_method": "open_market",
+            "program_term": "20 years"
+          },
+          "field_status": {
+            "buyback_price": "UNRESOLVED",
+            "buyback_ratio": "UNRESOLVED",
+            "event_date": "UNRESOLVED",
+            "event_stage": "PRESENT",
+            "authorization_amount": "PRESENT",
+            "currency": "PRESENT",
+            "status": "PRESENT",
+            "expiration_date": "PRESENT",
+            "buyback_method": "PRESENT",
+            "program_term": "PRESENT"
+          },
+          "field_evidence": {
+            "event_stage": {
+              "document_id": "efe2c2b6a11716e7b49af53a9d1376dea42734eccd88073be42d693e9eaf5deb",
+              "quote": "announcing",
+              "span": [
+                1867,
+                1877
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ff20240206c_8k.htm",
+              "source_published_at": "2024-03-14",
+              "text_sha256": "c98206b0b1d34dc915e646f0ee2fc66df1c2e01cd9e00a7016183bdf84df86a8",
+              "status": "PRESENT"
+            },
+            "authorization_amount": {
+              "document_id": "efe2c2b6a11716e7b49af53a9d1376dea42734eccd88073be42d693e9eaf5deb",
+              "quote": "up to $25 million",
+              "span": [
+                2153,
+                2170
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ff20240206c_8k.htm",
+              "source_published_at": "2024-03-14",
+              "text_sha256": "c98206b0b1d34dc915e646f0ee2fc66df1c2e01cd9e00a7016183bdf84df86a8",
+              "status": "PRESENT"
+            },
+            "currency": {
+              "document_id": "d912cf693341c7aa661c609a657b5fca5c0b947dab956271d16e83f918e8abc7",
+              "quote": "ther information). 0001337298 2023-01-01 2023-12-31 iso4217:USD 0001337298 2023-06-30 xbrli:shares 0001337298 2024-03-14 th",
+              "span": [
+                625,
+                748
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007873/ff20231231_10k.htm",
+              "source_published_at": "2024-03-14",
+              "text_sha256": "a07a5dc2c79b561b4e2b6c5b634276cebaac7fa60f985ec2d205850b5150f0a3",
+              "status": "PRESENT"
+            },
+            "status": {
+              "document_id": "522eaacf669ce013ab015995d7476be1c8d105f0f41fa078194dd3963f083cc8",
+              "quote": "rer of custom and performance chemicals and biofuels, today announced financial results for the fourth quarter and year ended Dec",
+              "span": [
+                488,
+                617
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ex_623201.htm",
+              "source_published_at": "2024-03-14",
+              "text_sha256": "22e1f4d8d90da7b6e7c2ec4766c41c16a42b8182d75ec71b20a7f35f7208ea4a",
+              "status": "PRESENT"
+            },
+            "expiration_date": {
+              "document_id": "522eaacf669ce013ab015995d7476be1c8d105f0f41fa078194dd3963f083cc8",
+              "quote": "ase program of up to $25.0 million of common stock expiring March 12, 2026. The program could be suspended or discontinued at any time",
+              "span": [
+                8346,
+                8480
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ex_623201.htm",
+              "source_published_at": "2024-03-14",
+              "text_sha256": "22e1f4d8d90da7b6e7c2ec4766c41c16a42b8182d75ec71b20a7f35f7208ea4a",
+              "status": "PRESENT"
+            },
+            "buyback_method": {
+              "document_id": "ddebb82387f112cfb280464c0124e002c39ac7fc9a9cbde0c57eba14592b9209",
+              "quote": "pectations; ● A pending or proposed merger, acquisition, or tender offer; ● A pending or proposed acquisition or disposition o",
+              "span": [
+                4655,
+                4781
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007873/ex_629905.htm",
+              "source_published_at": "2024-03-14",
+              "text_sha256": "08b8326ff25db32ed285df60c139a1359db73997901e9337ff3fc09ea132474b",
+              "status": "PRESENT"
+            },
+            "program_term": {
+              "document_id": "d912cf693341c7aa661c609a657b5fca5c0b947dab956271d16e83f918e8abc7",
+              "quote": "ing and implementing our cybersecurity program and has over 20 years of cybersecurity experience in various roles involving info",
+              "span": [
+                134736,
+                134864
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007873/ff20231231_10k.htm",
+              "source_published_at": "2024-03-14",
+              "text_sha256": "a07a5dc2c79b561b4e2b6c5b634276cebaac7fa60f985ec2d205850b5150f0a3",
+              "status": "PRESENT"
+            }
+          },
+          "origin": "original_full_chain_with_v3_gate",
+          "component_key": "|||",
+          "reviewed_absences": {},
+          "legacy_case_state": "human_review_required",
+          "raw_prediction": {
+            "action_type": "BUYBACK_OR_TENDER",
+            "fields": {
+              "event_stage": "announcing",
+              "authorization_amount": "25000000",
+              "currency": "USD",
+              "status": "announced",
+              "price_range": "{'min': '55', 'max': '48'}",
+              "expiration_date": "2026-03-12",
+              "buyback_method": "open_market",
+              "program_term": "20 years",
+              "event_date": "2024-03-14",
+              "buyback_price": null,
+              "buyback_ratio": null
+            },
+            "field_status": {
+              "buyback_price": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "buyback_ratio": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "event_date": "PRESENT",
+              "event_stage": "PRESENT",
+              "authorization_amount": "PRESENT",
+              "currency": "PRESENT",
+              "status": "PRESENT",
+              "price_range": "PRESENT",
+              "expiration_date": "PRESENT",
+              "buyback_method": "PRESENT",
+              "program_term": "PRESENT"
+            },
+            "field_basis": {
+              "currency": "explicit"
+            },
+            "currency_basis": "explicit",
+            "ex_date_basis": null,
+            "direct_evidence": true,
+            "evidence_authority": "direct_only",
+            "confidence": {
+              "level": "MEDIUM",
+              "direct_evidence": true,
+              "evidence_authority": "direct_only",
+              "derived_fields": []
+            },
+            "quotes": {
+              "event_stage": "announcing",
+              "authorization_amount": "up to $25 million",
+              "expiration_date": "ase program of up to $25.0 million of common stock expiring March 12, 2026. The program could be suspended or discontinued at any time",
+              "status": "rer of custom and performance chemicals and biofuels, today announced financial results for the fourth quarter and year ended Dec",
+              "currency": "ther information). 0001337298 2023-01-01 2023-12-31 iso4217:USD 0001337298 2023-06-30 xbrli:shares 0001337298 2024-03-14 th",
+              "program_term": "ing and implementing our cybersecurity program and has over 20 years of cybersecurity experience in various roles involving info",
+              "buyback_method": "pectations; ● A pending or proposed merger, acquisition, or tender offer; ● A pending or proposed acquisition or disposition o"
+            },
+            "sources": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ff20240206c_8k.htm",
+                "form": "REGULATOR",
+                "filed": "2024-03-14",
+                "sha256": "66c383e3b9f99bcf73934c48d649e7e458d8ce9e830d1be98c39b2fff91f8846"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ex_623201.htm",
+                "form": "REGULATOR",
+                "filed": "2024-03-14",
+                "sha256": "dd5830478aacc5e718d2c6793e3bac62e54cf8d6f03c6dcee32e047356717e88"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007873/ff20231231_10k.htm",
+                "form": "REGULATOR",
+                "filed": "2024-03-14",
+                "sha256": "c56eeb5a4d82bf10d6c9bf71a89636c18e9d2c7d5a7dc48d001ebe4586da81c8"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007873/ex_629905.htm",
+                "form": "REGULATOR",
+                "filed": "2024-03-14",
+                "sha256": "ce5b9b37ae40a675037c75f02d627e94bc1ff60d42ec2d1609470db30e42ce5d"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007873/ex_567605.htm",
+                "form": "REGULATOR",
+                "filed": "2024-03-14",
+                "sha256": "aa7568cd53b337716aef79d97a8a960a8f8f156f46a5b5707642f7ab41f0fa2f"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007873/ex_567606.htm",
+                "form": "REGULATOR",
+                "filed": "2024-03-14",
+                "sha256": "4d581090d8f9588dc25a6d7b29475afd63541b22629fcbe23c91692c4934517a"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007873/ex_567607.htm",
+                "form": "REGULATOR",
+                "filed": "2024-03-14",
+                "sha256": "01bbf0c722bf7ecb3880efe74e3bbb45ca93c76d86e08ba2b6862330191e9011"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007873/ex_567608.htm",
+                "form": "REGULATOR",
+                "filed": "2024-03-14",
+                "sha256": "f514ef1e9890404e3acc62e36a1ac73aea031d1788e99a2682e724aea0338d08"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007873/ex_567609.htm",
+                "form": "REGULATOR",
+                "filed": "2024-03-14",
+                "sha256": "9e35c72e010e48b57d309c4a5d66e5e7f887aeb7e0382b7ceab8a171d2c9933f"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007873/ex_629906.htm",
+                "form": "REGULATOR",
+                "filed": "2024-03-14",
+                "sha256": "204d6b4395aeff671c03ce91d0bfffc4db7c5236a5faa696f9b5f49af4e5b050"
+              }
+            ],
+            "origin": "llm+rule",
+            "case_state": "human_review_required",
+            "issues": [
+              "model_grounding_incomplete",
+              "official_terms_conflict",
+              "rule_model_conflict"
+            ],
+            "verdict_log": {
+              "event_stage": "corrected",
+              "authorization_amount": "confirmed"
+            }
+          },
+          "semantic_conflicts": [
+            "model_grounding_incomplete",
+            "official_terms_conflict",
+            "rule_model_conflict"
+          ],
+          "primary_document_id": "efe2c2b6a11716e7b49af53a9d1376dea42734eccd88073be42d693e9eaf5deb"
+        }
+      ],
+      "accepted_predictions": [
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "fields": {
+            "amount_per_share": "2.50",
+            "record_date": "2024-03-26",
+            "payment_date": "2024-04-09",
+            "currency": "USD",
+            "status": "announced",
+            "issuer_identity": {
+              "ticker": "FF",
+              "cik": "0001337298",
+              "name": "FutureFuel Corp."
+            }
+          },
+          "field_status": {
+            "amount_per_share": "PRESENT",
+            "record_date": "PRESENT",
+            "payment_date": "PRESENT",
+            "currency": "DERIVED",
+            "status": "PRESENT",
+            "issuer_identity": "PRESENT",
+            "ex_date": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+          },
+          "field_evidence": {
+            "amount_per_share": {
+              "document_id": "efe2c2b6a11716e7b49af53a9d1376dea42734eccd88073be42d693e9eaf5deb",
+              "quote": "$2.50 per share",
+              "span": [
+                2029,
+                2044
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ff20240206c_8k.htm",
+              "source_published_at": "2024-03-14",
+              "text_sha256": "c98206b0b1d34dc915e646f0ee2fc66df1c2e01cd9e00a7016183bdf84df86a8",
+              "status": "PRESENT"
+            },
+            "record_date": {
+              "document_id": "efe2c2b6a11716e7b49af53a9d1376dea42734eccd88073be42d693e9eaf5deb",
+              "quote": "record date of March 26, 2024",
+              "span": [
+                2052,
+                2081
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ff20240206c_8k.htm",
+              "source_published_at": "2024-03-14",
+              "text_sha256": "c98206b0b1d34dc915e646f0ee2fc66df1c2e01cd9e00a7016183bdf84df86a8",
+              "status": "PRESENT"
+            },
+            "payment_date": {
+              "document_id": "efe2c2b6a11716e7b49af53a9d1376dea42734eccd88073be42d693e9eaf5deb",
+              "quote": "payment date of April 9, 2024",
+              "span": [
+                2088,
+                2117
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ff20240206c_8k.htm",
+              "source_published_at": "2024-03-14",
+              "text_sha256": "c98206b0b1d34dc915e646f0ee2fc66df1c2e01cd9e00a7016183bdf84df86a8",
+              "status": "PRESENT"
+            },
+            "currency": {
+              "document_id": "efe2c2b6a11716e7b49af53a9d1376dea42734eccd88073be42d693e9eaf5deb",
+              "quote": "$2.50 per share",
+              "span": [
+                2029,
+                2044
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ff20240206c_8k.htm",
+              "source_published_at": "2024-03-14",
+              "text_sha256": "c98206b0b1d34dc915e646f0ee2fc66df1c2e01cd9e00a7016183bdf84df86a8",
+              "status": "DERIVED",
+              "derivation": {
+                "rule_id": "us_symbol_currency_v1",
+                "inputs": [
+                  "efe2c2b6a11716e7b49af53a9d1376dea42734eccd88073be42d693e9eaf5deb"
+                ]
+              }
+            },
+            "status": {
+              "document_id": "522eaacf669ce013ab015995d7476be1c8d105f0f41fa078194dd3963f083cc8",
+              "quote": "rer of custom and performance chemicals and biofuels, today announced financial results for the fourth quarter and year ended Dec",
+              "span": [
+                488,
+                617
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ex_623201.htm",
+              "source_published_at": "2024-03-14",
+              "text_sha256": "22e1f4d8d90da7b6e7c2ec4766c41c16a42b8182d75ec71b20a7f35f7208ea4a",
+              "status": "PRESENT"
+            },
+            "issuer_identity": {
+              "document_id": "efe2c2b6a11716e7b49af53a9d1376dea42734eccd88073be42d693e9eaf5deb",
+              "quote": "FF",
+              "span": [
+                1286,
+                1288
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ff20240206c_8k.htm",
+              "source_published_at": "2024-03-14",
+              "text_sha256": "c98206b0b1d34dc915e646f0ee2fc66df1c2e01cd9e00a7016183bdf84df86a8",
+              "status": "PRESENT"
+            }
+          },
+          "origin": "original_full_chain_with_v3_gate",
+          "component_key": "2024-03-26|2024-04-09||",
+          "reviewed_absences": {
+            "ex_date": {
+              "document_id": "efe2c2b6a11716e7b49af53a9d1376dea42734eccd88073be42d693e9eaf5deb",
+              "method": "full_document_no_ex_date_role_expression",
+              "scope": "this_announcement_only"
+            }
+          },
+          "legacy_case_state": "human_review_required",
+          "raw_prediction": {
+            "action_type": "SPECIAL_CASH_DIVIDEND",
+            "fields": {
+              "amount_per_share": "2.50",
+              "record_date": "2024-03-26",
+              "payment_date": "2024-04-09",
+              "currency": "USD",
+              "is_special": true,
+              "status": "announced",
+              "share_class": "COMMON",
+              "issuer_identity": {
+                "ticker": "FF",
+                "cik": "0001337298",
+                "name": "FutureFuel Corp."
+              },
+              "ex_date": null
+            },
+            "field_status": {
+              "amount_per_share": "PRESENT",
+              "currency": "DERIVED",
+              "ex_date": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "issuer_identity": "PRESENT",
+              "record_date": "PRESENT",
+              "payment_date": "PRESENT",
+              "is_special": "PRESENT",
+              "status": "PRESENT",
+              "share_class": "PRESENT"
+            },
+            "field_basis": {
+              "currency": "symbol_derived"
+            },
+            "currency_basis": "symbol_derived",
+            "ex_date_basis": null,
+            "direct_evidence": false,
+            "evidence_authority": "includes_derived",
+            "confidence": {
+              "level": "MEDIUM",
+              "direct_evidence": false,
+              "evidence_authority": "includes_derived",
+              "derived_fields": [
+                "currency"
+              ]
+            },
+            "quotes": {
+              "amount_per_share": "$2.50 per share",
+              "record_date": "record date of March 26, 2024",
+              "payment_date": "payment date of April 9, 2024",
+              "currency": "$2.50 per share",
+              "status": "rer of custom and performance chemicals and biofuels, today announced financial results for the fourth quarter and year ended Dec"
+            },
+            "sources": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ff20240206c_8k.htm",
+                "form": "REGULATOR",
+                "filed": "2024-03-14",
+                "sha256": "66c383e3b9f99bcf73934c48d649e7e458d8ce9e830d1be98c39b2fff91f8846"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ex_623201.htm",
+                "form": "REGULATOR",
+                "filed": "2024-03-14",
+                "sha256": "dd5830478aacc5e718d2c6793e3bac62e54cf8d6f03c6dcee32e047356717e88"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007873/ff20231231_10k.htm",
+                "form": "REGULATOR",
+                "filed": "2024-03-14",
+                "sha256": "c56eeb5a4d82bf10d6c9bf71a89636c18e9d2c7d5a7dc48d001ebe4586da81c8"
+              }
+            ],
+            "origin": "llm+rule",
+            "case_state": "human_review_required",
+            "issues": [
+              "model_grounding_incomplete",
+              "rule_model_conflict"
+            ],
+            "verdict_log": {
+              "amount_per_share": "corrected",
+              "record_date": "corrected",
+              "payment_date": "confirmed",
+              "currency": "confirmed"
+            }
+          },
+          "semantic_conflicts": [
+            "model_grounding_incomplete",
+            "rule_model_conflict"
+          ],
+          "primary_document_id": "efe2c2b6a11716e7b49af53a9d1376dea42734eccd88073be42d693e9eaf5deb",
+          "rejected_fields": []
+        },
+        {
+          "action_type": "BUYBACK_OR_TENDER",
+          "fields": {
+            "event_stage": "announcing",
+            "authorization_amount": "25000000",
+            "currency": "USD",
+            "status": "announced",
+            "expiration_date": "2026-03-12",
+            "buyback_method": "open_market",
+            "program_term": "20 years"
+          },
+          "field_status": {
+            "event_stage": "PRESENT",
+            "authorization_amount": "PRESENT",
+            "currency": "PRESENT",
+            "status": "PRESENT",
+            "expiration_date": "PRESENT",
+            "buyback_method": "PRESENT",
+            "program_term": "PRESENT",
+            "buyback_price": "UNRESOLVED",
+            "buyback_ratio": "UNRESOLVED",
+            "event_date": "UNRESOLVED"
+          },
+          "field_evidence": {
+            "event_stage": {
+              "document_id": "efe2c2b6a11716e7b49af53a9d1376dea42734eccd88073be42d693e9eaf5deb",
+              "quote": "announcing",
+              "span": [
+                1867,
+                1877
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ff20240206c_8k.htm",
+              "source_published_at": "2024-03-14",
+              "text_sha256": "c98206b0b1d34dc915e646f0ee2fc66df1c2e01cd9e00a7016183bdf84df86a8",
+              "status": "PRESENT"
+            },
+            "authorization_amount": {
+              "document_id": "efe2c2b6a11716e7b49af53a9d1376dea42734eccd88073be42d693e9eaf5deb",
+              "quote": "up to $25 million",
+              "span": [
+                2153,
+                2170
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ff20240206c_8k.htm",
+              "source_published_at": "2024-03-14",
+              "text_sha256": "c98206b0b1d34dc915e646f0ee2fc66df1c2e01cd9e00a7016183bdf84df86a8",
+              "status": "PRESENT"
+            },
+            "currency": {
+              "document_id": "d912cf693341c7aa661c609a657b5fca5c0b947dab956271d16e83f918e8abc7",
+              "quote": "ther information). 0001337298 2023-01-01 2023-12-31 iso4217:USD 0001337298 2023-06-30 xbrli:shares 0001337298 2024-03-14 th",
+              "span": [
+                625,
+                748
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007873/ff20231231_10k.htm",
+              "source_published_at": "2024-03-14",
+              "text_sha256": "a07a5dc2c79b561b4e2b6c5b634276cebaac7fa60f985ec2d205850b5150f0a3",
+              "status": "PRESENT"
+            },
+            "status": {
+              "document_id": "522eaacf669ce013ab015995d7476be1c8d105f0f41fa078194dd3963f083cc8",
+              "quote": "rer of custom and performance chemicals and biofuels, today announced financial results for the fourth quarter and year ended Dec",
+              "span": [
+                488,
+                617
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ex_623201.htm",
+              "source_published_at": "2024-03-14",
+              "text_sha256": "22e1f4d8d90da7b6e7c2ec4766c41c16a42b8182d75ec71b20a7f35f7208ea4a",
+              "status": "PRESENT"
+            },
+            "expiration_date": {
+              "document_id": "522eaacf669ce013ab015995d7476be1c8d105f0f41fa078194dd3963f083cc8",
+              "quote": "ase program of up to $25.0 million of common stock expiring March 12, 2026. The program could be suspended or discontinued at any time",
+              "span": [
+                8346,
+                8480
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ex_623201.htm",
+              "source_published_at": "2024-03-14",
+              "text_sha256": "22e1f4d8d90da7b6e7c2ec4766c41c16a42b8182d75ec71b20a7f35f7208ea4a",
+              "status": "PRESENT"
+            },
+            "buyback_method": {
+              "document_id": "ddebb82387f112cfb280464c0124e002c39ac7fc9a9cbde0c57eba14592b9209",
+              "quote": "pectations; ● A pending or proposed merger, acquisition, or tender offer; ● A pending or proposed acquisition or disposition o",
+              "span": [
+                4655,
+                4781
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007873/ex_629905.htm",
+              "source_published_at": "2024-03-14",
+              "text_sha256": "08b8326ff25db32ed285df60c139a1359db73997901e9337ff3fc09ea132474b",
+              "status": "PRESENT"
+            },
+            "program_term": {
+              "document_id": "d912cf693341c7aa661c609a657b5fca5c0b947dab956271d16e83f918e8abc7",
+              "quote": "ing and implementing our cybersecurity program and has over 20 years of cybersecurity experience in various roles involving info",
+              "span": [
+                134736,
+                134864
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007873/ff20231231_10k.htm",
+              "source_published_at": "2024-03-14",
+              "text_sha256": "a07a5dc2c79b561b4e2b6c5b634276cebaac7fa60f985ec2d205850b5150f0a3",
+              "status": "PRESENT"
+            }
+          },
+          "origin": "original_full_chain_with_v3_gate",
+          "component_key": "|||",
+          "reviewed_absences": {},
+          "legacy_case_state": "human_review_required",
+          "raw_prediction": {
+            "action_type": "BUYBACK_OR_TENDER",
+            "fields": {
+              "event_stage": "announcing",
+              "authorization_amount": "25000000",
+              "currency": "USD",
+              "status": "announced",
+              "price_range": "{'min': '55', 'max': '48'}",
+              "expiration_date": "2026-03-12",
+              "buyback_method": "open_market",
+              "program_term": "20 years",
+              "event_date": "2024-03-14",
+              "buyback_price": null,
+              "buyback_ratio": null
+            },
+            "field_status": {
+              "buyback_price": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "buyback_ratio": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+              "event_date": "PRESENT",
+              "event_stage": "PRESENT",
+              "authorization_amount": "PRESENT",
+              "currency": "PRESENT",
+              "status": "PRESENT",
+              "price_range": "PRESENT",
+              "expiration_date": "PRESENT",
+              "buyback_method": "PRESENT",
+              "program_term": "PRESENT"
+            },
+            "field_basis": {
+              "currency": "explicit"
+            },
+            "currency_basis": "explicit",
+            "ex_date_basis": null,
+            "direct_evidence": true,
+            "evidence_authority": "direct_only",
+            "confidence": {
+              "level": "MEDIUM",
+              "direct_evidence": true,
+              "evidence_authority": "direct_only",
+              "derived_fields": []
+            },
+            "quotes": {
+              "event_stage": "announcing",
+              "authorization_amount": "up to $25 million",
+              "expiration_date": "ase program of up to $25.0 million of common stock expiring March 12, 2026. The program could be suspended or discontinued at any time",
+              "status": "rer of custom and performance chemicals and biofuels, today announced financial results for the fourth quarter and year ended Dec",
+              "currency": "ther information). 0001337298 2023-01-01 2023-12-31 iso4217:USD 0001337298 2023-06-30 xbrli:shares 0001337298 2024-03-14 th",
+              "program_term": "ing and implementing our cybersecurity program and has over 20 years of cybersecurity experience in various roles involving info",
+              "buyback_method": "pectations; ● A pending or proposed merger, acquisition, or tender offer; ● A pending or proposed acquisition or disposition o"
+            },
+            "sources": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ff20240206c_8k.htm",
+                "form": "REGULATOR",
+                "filed": "2024-03-14",
+                "sha256": "66c383e3b9f99bcf73934c48d649e7e458d8ce9e830d1be98c39b2fff91f8846"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ex_623201.htm",
+                "form": "REGULATOR",
+                "filed": "2024-03-14",
+                "sha256": "dd5830478aacc5e718d2c6793e3bac62e54cf8d6f03c6dcee32e047356717e88"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007873/ff20231231_10k.htm",
+                "form": "REGULATOR",
+                "filed": "2024-03-14",
+                "sha256": "c56eeb5a4d82bf10d6c9bf71a89636c18e9d2c7d5a7dc48d001ebe4586da81c8"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007873/ex_629905.htm",
+                "form": "REGULATOR",
+                "filed": "2024-03-14",
+                "sha256": "ce5b9b37ae40a675037c75f02d627e94bc1ff60d42ec2d1609470db30e42ce5d"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007873/ex_567605.htm",
+                "form": "REGULATOR",
+                "filed": "2024-03-14",
+                "sha256": "aa7568cd53b337716aef79d97a8a960a8f8f156f46a5b5707642f7ab41f0fa2f"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007873/ex_567606.htm",
+                "form": "REGULATOR",
+                "filed": "2024-03-14",
+                "sha256": "4d581090d8f9588dc25a6d7b29475afd63541b22629fcbe23c91692c4934517a"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007873/ex_567607.htm",
+                "form": "REGULATOR",
+                "filed": "2024-03-14",
+                "sha256": "01bbf0c722bf7ecb3880efe74e3bbb45ca93c76d86e08ba2b6862330191e9011"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007873/ex_567608.htm",
+                "form": "REGULATOR",
+                "filed": "2024-03-14",
+                "sha256": "f514ef1e9890404e3acc62e36a1ac73aea031d1788e99a2682e724aea0338d08"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007873/ex_567609.htm",
+                "form": "REGULATOR",
+                "filed": "2024-03-14",
+                "sha256": "9e35c72e010e48b57d309c4a5d66e5e7f887aeb7e0382b7ceab8a171d2c9933f"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007873/ex_629906.htm",
+                "form": "REGULATOR",
+                "filed": "2024-03-14",
+                "sha256": "204d6b4395aeff671c03ce91d0bfffc4db7c5236a5faa696f9b5f49af4e5b050"
+              }
+            ],
+            "origin": "llm+rule",
+            "case_state": "human_review_required",
+            "issues": [
+              "model_grounding_incomplete",
+              "official_terms_conflict",
+              "rule_model_conflict"
+            ],
+            "verdict_log": {
+              "event_stage": "corrected",
+              "authorization_amount": "confirmed"
+            }
+          },
+          "semantic_conflicts": [
+            "model_grounding_incomplete",
+            "official_terms_conflict",
+            "rule_model_conflict"
+          ],
+          "primary_document_id": "efe2c2b6a11716e7b49af53a9d1376dea42734eccd88073be42d693e9eaf5deb",
+          "rejected_fields": []
+        }
+      ],
+      "rejected_documents": [],
+      "source_checks": [
+        {
+          "source_id": "sec",
+          "success": true,
+          "window_complete": true,
+          "pagination_complete": true,
+          "parse_complete": true,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": false,
+          "details": {
+            "scope": "EDGAR blind multi-CA filings and exhibits",
+            "complete": false,
+            "identity_source": "registered_cohort",
+            "cik": "1337298",
+            "identity_sha256": "4b7870f64046b3de4509ca916fa0bcabc10de4038d761725e07b98b7f2c410e8",
+            "status": "examined",
+            "matching_filings": 2,
+            "filings_attempted": 2,
+            "recent_list_oldest": "2005-09-02",
+            "older_index_not_examined": false,
+            "start_precedes_recent": false,
+            "budget_limited": false,
+            "max_documents_per_filing": 12,
+            "filings": [
+              {
+                "filed": "2024-03-14",
+                "form": "8-K",
+                "items": "8.01,9.01",
+                "accession": "0001437749-24-007794",
+                "primary_document": "ff20240206c_8k.htm",
+                "selected": true
+              },
+              {
+                "filed": "2024-03-14",
+                "form": "10-K",
+                "items": "",
+                "accession": "0001437749-24-007873",
+                "primary_document": "ff20231231_10k.htm",
+                "selected": true
+              }
+            ],
+            "window_start": "2024-03-14",
+            "window_end": "2024-03-14",
+            "window_complete": true,
+            "pagination_complete": true,
+            "coverage_note": "Certified from actual submission/archive/index reads and document caps",
+            "parse_complete": true,
+            "expected_documents": 10,
+            "coverage_scope": "Configured EDGAR CA form set; all qualified documents in selected filings"
+          }
+        },
+        {
+          "source_id": "issuer_official",
+          "success": false,
+          "window_complete": false,
+          "pagination_complete": false,
+          "parse_complete": false,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": true,
+          "details": {
+            "status": "not_examined",
+            "dated_articles": [],
+            "archive_pages": []
+          }
+        }
+      ],
+      "run_mode": "live_original_full_chain",
+      "search_stop_reason": "PENDING_REVIEW",
+      "search_missing_fields": [
+        "buyback_price",
+        "buyback_ratio",
+        "event_date",
+        "ex_date"
+      ],
+      "requests_used": 14,
+      "request_budget": 80,
+      "core_field_rejections": [
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "field": "is_special",
+          "value": true,
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "field": "share_class",
+          "value": "COMMON",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "BUYBACK_OR_TENDER",
+          "field": "price_range",
+          "value": "{'min': '55', 'max': '48'}",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "BUYBACK_OR_TENDER",
+          "field": "event_date",
+          "value": "2024-03-14",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        }
+      ],
+      "core_rejected_documents": [],
+      "planning_contract": "original-profile-contract",
+      "window_start": "2024-03-14",
+      "model_health": {
+        "status": "HEALTHY",
+        "succeeded": 8,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    },
+    {
+      "sweep_id": "24778a6d-9af9-4df0-aef5-b8b798be223a:FF:2024-03-15",
+      "ticker": "FF",
+      "cutoff": "2024-03-15",
+      "policy_version": "daily-original-chain-v1",
+      "events_as_of": [
+        {
+          "action_type": "BUYBACK_OR_TENDER",
+          "fields": {
+            "event_stage": "announcing",
+            "authorization_amount": "25000000",
+            "currency": "USD",
+            "status": "announced",
+            "expiration_date": "2026-03-12",
+            "buyback_method": "open_market",
+            "program_term": "20 years"
+          },
+          "field_status": {
+            "event_stage": "PRESENT",
+            "authorization_amount": "PRESENT",
+            "currency": "PRESENT",
+            "status": "PRESENT",
+            "expiration_date": "PRESENT",
+            "buyback_method": "PRESENT",
+            "program_term": "PRESENT",
+            "buyback_price": "UNRESOLVED",
+            "buyback_ratio": "UNRESOLVED",
+            "event_date": "UNRESOLVED"
+          },
+          "field_evidence": {
+            "event_stage": {
+              "document_id": "efe2c2b6a11716e7b49af53a9d1376dea42734eccd88073be42d693e9eaf5deb",
+              "quote": "announcing",
+              "span": [
+                1867,
+                1877
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ff20240206c_8k.htm",
+              "source_published_at": "2024-03-14",
+              "text_sha256": "c98206b0b1d34dc915e646f0ee2fc66df1c2e01cd9e00a7016183bdf84df86a8",
+              "status": "PRESENT"
+            },
+            "authorization_amount": {
+              "document_id": "efe2c2b6a11716e7b49af53a9d1376dea42734eccd88073be42d693e9eaf5deb",
+              "quote": "up to $25 million",
+              "span": [
+                2153,
+                2170
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ff20240206c_8k.htm",
+              "source_published_at": "2024-03-14",
+              "text_sha256": "c98206b0b1d34dc915e646f0ee2fc66df1c2e01cd9e00a7016183bdf84df86a8",
+              "status": "PRESENT"
+            },
+            "currency": {
+              "document_id": "d912cf693341c7aa661c609a657b5fca5c0b947dab956271d16e83f918e8abc7",
+              "quote": "ther information). 0001337298 2023-01-01 2023-12-31 iso4217:USD 0001337298 2023-06-30 xbrli:shares 0001337298 2024-03-14 th",
+              "span": [
+                625,
+                748
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007873/ff20231231_10k.htm",
+              "source_published_at": "2024-03-14",
+              "text_sha256": "a07a5dc2c79b561b4e2b6c5b634276cebaac7fa60f985ec2d205850b5150f0a3",
+              "status": "PRESENT"
+            },
+            "status": {
+              "document_id": "522eaacf669ce013ab015995d7476be1c8d105f0f41fa078194dd3963f083cc8",
+              "quote": "rer of custom and performance chemicals and biofuels, today announced financial results for the fourth quarter and year ended Dec",
+              "span": [
+                488,
+                617
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ex_623201.htm",
+              "source_published_at": "2024-03-14",
+              "text_sha256": "22e1f4d8d90da7b6e7c2ec4766c41c16a42b8182d75ec71b20a7f35f7208ea4a",
+              "status": "PRESENT"
+            },
+            "expiration_date": {
+              "document_id": "522eaacf669ce013ab015995d7476be1c8d105f0f41fa078194dd3963f083cc8",
+              "quote": "ase program of up to $25.0 million of common stock expiring March 12, 2026. The program could be suspended or discontinued at any time",
+              "span": [
+                8346,
+                8480
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ex_623201.htm",
+              "source_published_at": "2024-03-14",
+              "text_sha256": "22e1f4d8d90da7b6e7c2ec4766c41c16a42b8182d75ec71b20a7f35f7208ea4a",
+              "status": "PRESENT"
+            },
+            "buyback_method": {
+              "document_id": "ddebb82387f112cfb280464c0124e002c39ac7fc9a9cbde0c57eba14592b9209",
+              "quote": "pectations; ● A pending or proposed merger, acquisition, or tender offer; ● A pending or proposed acquisition or disposition o",
+              "span": [
+                4655,
+                4781
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007873/ex_629905.htm",
+              "source_published_at": "2024-03-14",
+              "text_sha256": "08b8326ff25db32ed285df60c139a1359db73997901e9337ff3fc09ea132474b",
+              "status": "PRESENT"
+            },
+            "program_term": {
+              "document_id": "d912cf693341c7aa661c609a657b5fca5c0b947dab956271d16e83f918e8abc7",
+              "quote": "ing and implementing our cybersecurity program and has over 20 years of cybersecurity experience in various roles involving info",
+              "span": [
+                134736,
+                134864
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007873/ff20231231_10k.htm",
+              "source_published_at": "2024-03-14",
+              "text_sha256": "a07a5dc2c79b561b4e2b6c5b634276cebaac7fa60f985ec2d205850b5150f0a3",
+              "status": "PRESENT"
+            }
+          },
+          "review_status": "PENDING_REVIEW",
+          "semantic_conflicts": [
+            "model_grounding_incomplete",
+            "official_terms_conflict",
+            "rule_model_conflict"
+          ],
+          "ticker": "FF",
+          "followup_status": "OPEN_REVIEW",
+          "missing_required": [
+            "buyback_price",
+            "buyback_ratio",
+            "event_date"
+          ],
+          "known_at": "2024-03-14",
+          "last_announcement_id": "30cb1ba236f3370a2c13197ee7be64b7281c42006206fef46b4e658ef9185f7a",
+          "downstream_ready": false,
+          "event_id": "c7bda54f-44ce-4a26-a9af-9628f261c746",
+          "version": 1
+        },
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "fields": {
+            "amount_per_share": "2.50",
+            "record_date": "2024-03-26",
+            "payment_date": "2024-04-09",
+            "currency": "USD",
+            "status": "announced",
+            "issuer_identity": {
+              "ticker": "FF",
+              "cik": "0001337298",
+              "name": "FutureFuel Corp."
+            },
+            "ex_date": "2024-04-10"
+          },
+          "field_status": {
+            "amount_per_share": "PRESENT",
+            "record_date": "PRESENT",
+            "payment_date": "PRESENT",
+            "currency": "DERIVED",
+            "status": "PRESENT",
+            "issuer_identity": "PRESENT",
+            "ex_date": "PRESENT"
+          },
+          "field_evidence": {
+            "amount_per_share": {
+              "document_id": "4d5bc29496d81fa8eca84bc6907fa61fc8c232cce3ef1cafbaf38a3d887d80e2",
+              "quote": "$2.50 per share",
+              "span": [
+                1926,
+                1941
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924008091/ff20240315_8k.htm",
+              "source_published_at": "2024-03-15",
+              "text_sha256": "1a5d6e36a71fc59dccf3dde2044f023612d8a6867448b438234d7c639b31b208",
+              "status": "PRESENT"
+            },
+            "record_date": {
+              "document_id": "efe2c2b6a11716e7b49af53a9d1376dea42734eccd88073be42d693e9eaf5deb",
+              "quote": "record date of March 26, 2024",
+              "span": [
+                2052,
+                2081
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ff20240206c_8k.htm",
+              "source_published_at": "2024-03-14",
+              "text_sha256": "c98206b0b1d34dc915e646f0ee2fc66df1c2e01cd9e00a7016183bdf84df86a8",
+              "status": "PRESENT"
+            },
+            "payment_date": {
+              "document_id": "f04e6295638cc34dfc96a2abe73df2810a6161ed31aec3347e0ef9a697720394",
+              "quote": "ccordingly, as the payment date for the Special Dividend is April 9, 2024, the NYSE has set the ex-dividend date for the Special Divi",
+              "span": [
+                831,
+                964
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924008091/ex_640145.htm",
+              "source_published_at": "2024-03-15",
+              "text_sha256": "8a35b0f94de2aa669808c0c7bb03f26873cbb36adcd2a9723a3427d8fadc240b",
+              "status": "PRESENT"
+            },
+            "currency": {
+              "document_id": "4d5bc29496d81fa8eca84bc6907fa61fc8c232cce3ef1cafbaf38a3d887d80e2",
+              "quote": "$2.50 per share",
+              "span": [
+                1926,
+                1941
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924008091/ff20240315_8k.htm",
+              "source_published_at": "2024-03-15",
+              "text_sha256": "1a5d6e36a71fc59dccf3dde2044f023612d8a6867448b438234d7c639b31b208",
+              "status": "DERIVED",
+              "derivation": {
+                "rule_id": "us_symbol_currency_v1",
+                "inputs": [
+                  "4d5bc29496d81fa8eca84bc6907fa61fc8c232cce3ef1cafbaf38a3d887d80e2"
+                ]
+              }
+            },
+            "status": {
+              "document_id": "4d5bc29496d81fa8eca84bc6907fa61fc8c232cce3ef1cafbaf38a3d887d80e2",
+              "quote": "release providing an update with respect to its previously-announced $2.50 per share special cash dividend. A copy of the press",
+              "span": [
+                1857,
+                1984
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924008091/ff20240315_8k.htm",
+              "source_published_at": "2024-03-15",
+              "text_sha256": "1a5d6e36a71fc59dccf3dde2044f023612d8a6867448b438234d7c639b31b208",
+              "status": "PRESENT"
+            },
+            "issuer_identity": {
+              "document_id": "4d5bc29496d81fa8eca84bc6907fa61fc8c232cce3ef1cafbaf38a3d887d80e2",
+              "quote": "FF",
+              "span": [
+                1284,
+                1286
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924008091/ff20240315_8k.htm",
+              "source_published_at": "2024-03-15",
+              "text_sha256": "1a5d6e36a71fc59dccf3dde2044f023612d8a6867448b438234d7c639b31b208",
+              "status": "PRESENT"
+            },
+            "ex_date": {
+              "document_id": "f04e6295638cc34dfc96a2abe73df2810a6161ed31aec3347e0ef9a697720394",
+              "quote": "ngly, as the payment date for the Special Dividend is April 9, 2024, the NYSE has set the ex-dividend date for the Special Dividend to be April 10, 2024. In addition, FutureFuel understands that trades of FutureFuel’s common stock entered int",
+              "span": [
+                837,
+                1079
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924008091/ex_640145.htm",
+              "source_published_at": "2024-03-15",
+              "text_sha256": "8a35b0f94de2aa669808c0c7bb03f26873cbb36adcd2a9723a3427d8fadc240b",
+              "status": "PRESENT"
+            }
+          },
+          "review_status": "PENDING_REVIEW",
+          "semantic_conflicts": [
+            "rule_model_conflict"
+          ],
+          "ticker": "FF",
+          "followup_status": "OPEN_REVIEW",
+          "missing_required": [],
+          "known_at": "2024-03-15",
+          "last_announcement_id": "79f9bacaef7c45f075f6bfbfcbdeb7bf198fb49d384d7e432c38a0c0ec5ff620",
+          "downstream_ready": false,
+          "event_id": "712ecefe-e4fd-4662-b527-6e8d01382460",
+          "version": 2
+        }
+      ],
+      "coverage_state": "PARTIAL",
+      "disclosure_result": "PENDING_REVIEW",
+      "missing_sources": [
+        "issuer_official"
+      ],
+      "pending_candidates": 1,
+      "message": "Pending review; coverage incomplete.",
+      "documents_checked": 2,
+      "new_announcements": 1,
+      "event_updates": 1,
+      "raw_predictions": [
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "fields": {
+            "status": "announced",
+            "amount_per_share": "2.50",
+            "payment_date": "2024-04-09",
+            "currency": "USD",
+            "issuer_identity": {
+              "ticker": "FF",
+              "cik": "0001337298",
+              "name": "FutureFuel Corp."
+            },
+            "ex_date": "2024-04-10"
+          },
+          "field_status": {
+            "amount_per_share": "PRESENT",
+            "currency": "DERIVED",
+            "ex_date": "PRESENT",
+            "issuer_identity": "PRESENT",
+            "status": "PRESENT",
+            "payment_date": "PRESENT"
+          },
+          "field_evidence": {
+            "status": {
+              "document_id": "4d5bc29496d81fa8eca84bc6907fa61fc8c232cce3ef1cafbaf38a3d887d80e2",
+              "quote": "release providing an update with respect to its previously-announced $2.50 per share special cash dividend. A copy of the press",
+              "span": [
+                1857,
+                1984
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924008091/ff20240315_8k.htm",
+              "source_published_at": "2024-03-15",
+              "text_sha256": "1a5d6e36a71fc59dccf3dde2044f023612d8a6867448b438234d7c639b31b208",
+              "status": "PRESENT"
+            },
+            "amount_per_share": {
+              "document_id": "4d5bc29496d81fa8eca84bc6907fa61fc8c232cce3ef1cafbaf38a3d887d80e2",
+              "quote": "$2.50 per share",
+              "span": [
+                1926,
+                1941
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924008091/ff20240315_8k.htm",
+              "source_published_at": "2024-03-15",
+              "text_sha256": "1a5d6e36a71fc59dccf3dde2044f023612d8a6867448b438234d7c639b31b208",
+              "status": "PRESENT"
+            },
+            "payment_date": {
+              "document_id": "f04e6295638cc34dfc96a2abe73df2810a6161ed31aec3347e0ef9a697720394",
+              "quote": "ccordingly, as the payment date for the Special Dividend is April 9, 2024, the NYSE has set the ex-dividend date for the Special Divi",
+              "span": [
+                831,
+                964
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924008091/ex_640145.htm",
+              "source_published_at": "2024-03-15",
+              "text_sha256": "8a35b0f94de2aa669808c0c7bb03f26873cbb36adcd2a9723a3427d8fadc240b",
+              "status": "PRESENT"
+            },
+            "currency": {
+              "document_id": "4d5bc29496d81fa8eca84bc6907fa61fc8c232cce3ef1cafbaf38a3d887d80e2",
+              "quote": "$2.50 per share",
+              "span": [
+                1926,
+                1941
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924008091/ff20240315_8k.htm",
+              "source_published_at": "2024-03-15",
+              "text_sha256": "1a5d6e36a71fc59dccf3dde2044f023612d8a6867448b438234d7c639b31b208",
+              "status": "DERIVED",
+              "derivation": {
+                "rule_id": "us_symbol_currency_v1",
+                "inputs": [
+                  "4d5bc29496d81fa8eca84bc6907fa61fc8c232cce3ef1cafbaf38a3d887d80e2"
+                ]
+              }
+            },
+            "issuer_identity": {
+              "document_id": "4d5bc29496d81fa8eca84bc6907fa61fc8c232cce3ef1cafbaf38a3d887d80e2",
+              "quote": "FF",
+              "span": [
+                1284,
+                1286
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924008091/ff20240315_8k.htm",
+              "source_published_at": "2024-03-15",
+              "text_sha256": "1a5d6e36a71fc59dccf3dde2044f023612d8a6867448b438234d7c639b31b208",
+              "status": "PRESENT"
+            },
+            "ex_date": {
+              "document_id": "f04e6295638cc34dfc96a2abe73df2810a6161ed31aec3347e0ef9a697720394",
+              "quote": "ngly, as the payment date for the Special Dividend is April 9, 2024, the NYSE has set the ex-dividend date for the Special Dividend to be April 10, 2024. In addition, FutureFuel understands that trades of FutureFuel’s common stock entered int",
+              "span": [
+                837,
+                1079
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924008091/ex_640145.htm",
+              "source_published_at": "2024-03-15",
+              "text_sha256": "8a35b0f94de2aa669808c0c7bb03f26873cbb36adcd2a9723a3427d8fadc240b",
+              "status": "PRESENT"
+            }
+          },
+          "origin": "original_full_chain_with_v3_gate",
+          "component_key": "|2024-04-09||",
+          "reviewed_absences": {},
+          "legacy_case_state": "human_review_required",
+          "raw_prediction": {
+            "action_type": "SPECIAL_CASH_DIVIDEND",
+            "fields": {
+              "is_special": true,
+              "status": "announced",
+              "share_class": "COMMON",
+              "amount_per_share": "2.50",
+              "payment_date": "2024-04-09",
+              "currency": "USD",
+              "issuer_identity": {
+                "ticker": "FF",
+                "cik": "0001337298",
+                "name": "FutureFuel Corp."
+              },
+              "ex_date": "2024-04-10"
+            },
+            "field_status": {
+              "amount_per_share": "PRESENT",
+              "currency": "DERIVED",
+              "ex_date": "PRESENT",
+              "issuer_identity": "PRESENT",
+              "is_special": "PRESENT",
+              "status": "PRESENT",
+              "share_class": "PRESENT",
+              "payment_date": "PRESENT",
+              "record_date": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+            },
+            "field_basis": {
+              "currency": "symbol_derived",
+              "ex_date": "explicit"
+            },
+            "currency_basis": "symbol_derived",
+            "ex_date_basis": null,
+            "direct_evidence": false,
+            "evidence_authority": "includes_derived",
+            "confidence": {
+              "level": "MEDIUM",
+              "direct_evidence": false,
+              "evidence_authority": "includes_derived",
+              "derived_fields": [
+                "currency"
+              ]
+            },
+            "quotes": {
+              "status": " release providing an update with respect to its previously-announced $2.50 per share special cash dividend. A copy of the press ",
+              "amount_per_share": "$2.50 per share",
+              "payment_date": "ccordingly, as the payment date for the Special Dividend is April 9, 2024, the NYSE has set the ex-dividend date for the Special Divi",
+              "ex_date": "ngly, as the payment date for the Special Dividend is April 9, 2024, the NYSE has set the ex-dividend date for the Special Dividend to be April 10, 2024. In addition, FutureFuel understands that trades of FutureFuel’s common stock entered int"
+            },
+            "sources": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924008091/ff20240315_8k.htm",
+                "form": "REGULATOR",
+                "filed": "2024-03-15",
+                "sha256": "6e2b3d36f1b8764b6ea827b8e5569b12c2f4e1e37faac3f082d5d957dd182dbd"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924008091/ex_640145.htm",
+                "form": "REGULATOR",
+                "filed": "2024-03-15",
+                "sha256": "7b9936f4b4a70d83348c5e6cd0848a70f4aef619414b0a753a72d050d24ee928"
+              }
+            ],
+            "origin": "llm+rule",
+            "case_state": "human_review_required",
+            "issues": [
+              "rule_model_conflict"
+            ],
+            "verdict_log": {
+              "amount_per_share": "added"
+            },
+            "source_reextract": {
+              "version": "source-reextract-v1",
+              "fields": [
+                "ex_date"
+              ]
+            }
+          },
+          "semantic_conflicts": [
+            "rule_model_conflict"
+          ],
+          "primary_document_id": "f04e6295638cc34dfc96a2abe73df2810a6161ed31aec3347e0ef9a697720394"
+        }
+      ],
+      "accepted_predictions": [
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "fields": {
+            "status": "announced",
+            "amount_per_share": "2.50",
+            "payment_date": "2024-04-09",
+            "currency": "USD",
+            "issuer_identity": {
+              "ticker": "FF",
+              "cik": "0001337298",
+              "name": "FutureFuel Corp."
+            },
+            "ex_date": "2024-04-10"
+          },
+          "field_status": {
+            "status": "PRESENT",
+            "amount_per_share": "PRESENT",
+            "payment_date": "PRESENT",
+            "currency": "DERIVED",
+            "issuer_identity": "PRESENT",
+            "ex_date": "PRESENT"
+          },
+          "field_evidence": {
+            "status": {
+              "document_id": "4d5bc29496d81fa8eca84bc6907fa61fc8c232cce3ef1cafbaf38a3d887d80e2",
+              "quote": "release providing an update with respect to its previously-announced $2.50 per share special cash dividend. A copy of the press",
+              "span": [
+                1857,
+                1984
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924008091/ff20240315_8k.htm",
+              "source_published_at": "2024-03-15",
+              "text_sha256": "1a5d6e36a71fc59dccf3dde2044f023612d8a6867448b438234d7c639b31b208",
+              "status": "PRESENT"
+            },
+            "amount_per_share": {
+              "document_id": "4d5bc29496d81fa8eca84bc6907fa61fc8c232cce3ef1cafbaf38a3d887d80e2",
+              "quote": "$2.50 per share",
+              "span": [
+                1926,
+                1941
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924008091/ff20240315_8k.htm",
+              "source_published_at": "2024-03-15",
+              "text_sha256": "1a5d6e36a71fc59dccf3dde2044f023612d8a6867448b438234d7c639b31b208",
+              "status": "PRESENT"
+            },
+            "payment_date": {
+              "document_id": "f04e6295638cc34dfc96a2abe73df2810a6161ed31aec3347e0ef9a697720394",
+              "quote": "ccordingly, as the payment date for the Special Dividend is April 9, 2024, the NYSE has set the ex-dividend date for the Special Divi",
+              "span": [
+                831,
+                964
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924008091/ex_640145.htm",
+              "source_published_at": "2024-03-15",
+              "text_sha256": "8a35b0f94de2aa669808c0c7bb03f26873cbb36adcd2a9723a3427d8fadc240b",
+              "status": "PRESENT"
+            },
+            "currency": {
+              "document_id": "4d5bc29496d81fa8eca84bc6907fa61fc8c232cce3ef1cafbaf38a3d887d80e2",
+              "quote": "$2.50 per share",
+              "span": [
+                1926,
+                1941
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924008091/ff20240315_8k.htm",
+              "source_published_at": "2024-03-15",
+              "text_sha256": "1a5d6e36a71fc59dccf3dde2044f023612d8a6867448b438234d7c639b31b208",
+              "status": "DERIVED",
+              "derivation": {
+                "rule_id": "us_symbol_currency_v1",
+                "inputs": [
+                  "4d5bc29496d81fa8eca84bc6907fa61fc8c232cce3ef1cafbaf38a3d887d80e2"
+                ]
+              }
+            },
+            "issuer_identity": {
+              "document_id": "4d5bc29496d81fa8eca84bc6907fa61fc8c232cce3ef1cafbaf38a3d887d80e2",
+              "quote": "FF",
+              "span": [
+                1284,
+                1286
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924008091/ff20240315_8k.htm",
+              "source_published_at": "2024-03-15",
+              "text_sha256": "1a5d6e36a71fc59dccf3dde2044f023612d8a6867448b438234d7c639b31b208",
+              "status": "PRESENT"
+            },
+            "ex_date": {
+              "document_id": "f04e6295638cc34dfc96a2abe73df2810a6161ed31aec3347e0ef9a697720394",
+              "quote": "ngly, as the payment date for the Special Dividend is April 9, 2024, the NYSE has set the ex-dividend date for the Special Dividend to be April 10, 2024. In addition, FutureFuel understands that trades of FutureFuel’s common stock entered int",
+              "span": [
+                837,
+                1079
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924008091/ex_640145.htm",
+              "source_published_at": "2024-03-15",
+              "text_sha256": "8a35b0f94de2aa669808c0c7bb03f26873cbb36adcd2a9723a3427d8fadc240b",
+              "status": "PRESENT"
+            }
+          },
+          "origin": "original_full_chain_with_v3_gate",
+          "component_key": "|2024-04-09||",
+          "reviewed_absences": {},
+          "legacy_case_state": "human_review_required",
+          "raw_prediction": {
+            "action_type": "SPECIAL_CASH_DIVIDEND",
+            "fields": {
+              "is_special": true,
+              "status": "announced",
+              "share_class": "COMMON",
+              "amount_per_share": "2.50",
+              "payment_date": "2024-04-09",
+              "currency": "USD",
+              "issuer_identity": {
+                "ticker": "FF",
+                "cik": "0001337298",
+                "name": "FutureFuel Corp."
+              },
+              "ex_date": "2024-04-10"
+            },
+            "field_status": {
+              "amount_per_share": "PRESENT",
+              "currency": "DERIVED",
+              "ex_date": "PRESENT",
+              "issuer_identity": "PRESENT",
+              "is_special": "PRESENT",
+              "status": "PRESENT",
+              "share_class": "PRESENT",
+              "payment_date": "PRESENT",
+              "record_date": "NOT_DISCLOSED_AT_ANNOUNCEMENT"
+            },
+            "field_basis": {
+              "currency": "symbol_derived",
+              "ex_date": "explicit"
+            },
+            "currency_basis": "symbol_derived",
+            "ex_date_basis": null,
+            "direct_evidence": false,
+            "evidence_authority": "includes_derived",
+            "confidence": {
+              "level": "MEDIUM",
+              "direct_evidence": false,
+              "evidence_authority": "includes_derived",
+              "derived_fields": [
+                "currency"
+              ]
+            },
+            "quotes": {
+              "status": " release providing an update with respect to its previously-announced $2.50 per share special cash dividend. A copy of the press ",
+              "amount_per_share": "$2.50 per share",
+              "payment_date": "ccordingly, as the payment date for the Special Dividend is April 9, 2024, the NYSE has set the ex-dividend date for the Special Divi",
+              "ex_date": "ngly, as the payment date for the Special Dividend is April 9, 2024, the NYSE has set the ex-dividend date for the Special Dividend to be April 10, 2024. In addition, FutureFuel understands that trades of FutureFuel’s common stock entered int"
+            },
+            "sources": [
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924008091/ff20240315_8k.htm",
+                "form": "REGULATOR",
+                "filed": "2024-03-15",
+                "sha256": "6e2b3d36f1b8764b6ea827b8e5569b12c2f4e1e37faac3f082d5d957dd182dbd"
+              },
+              {
+                "url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924008091/ex_640145.htm",
+                "form": "REGULATOR",
+                "filed": "2024-03-15",
+                "sha256": "7b9936f4b4a70d83348c5e6cd0848a70f4aef619414b0a753a72d050d24ee928"
+              }
+            ],
+            "origin": "llm+rule",
+            "case_state": "human_review_required",
+            "issues": [
+              "rule_model_conflict"
+            ],
+            "verdict_log": {
+              "amount_per_share": "added"
+            },
+            "source_reextract": {
+              "version": "source-reextract-v1",
+              "fields": [
+                "ex_date"
+              ]
+            }
+          },
+          "semantic_conflicts": [
+            "rule_model_conflict"
+          ],
+          "primary_document_id": "f04e6295638cc34dfc96a2abe73df2810a6161ed31aec3347e0ef9a697720394",
+          "rejected_fields": []
+        }
+      ],
+      "rejected_documents": [],
+      "source_checks": [
+        {
+          "source_id": "sec",
+          "success": true,
+          "window_complete": true,
+          "pagination_complete": true,
+          "parse_complete": true,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": false,
+          "details": {
+            "scope": "EDGAR blind multi-CA filings and exhibits",
+            "complete": false,
+            "identity_source": "registered_cohort",
+            "cik": "1337298",
+            "identity_sha256": "4b7870f64046b3de4509ca916fa0bcabc10de4038d761725e07b98b7f2c410e8",
+            "status": "examined",
+            "matching_filings": 3,
+            "filings_attempted": 3,
+            "recent_list_oldest": "2005-09-02",
+            "older_index_not_examined": false,
+            "start_precedes_recent": false,
+            "budget_limited": false,
+            "max_documents_per_filing": 12,
+            "filings": [
+              {
+                "filed": "2024-03-15",
+                "form": "8-K",
+                "items": "8.01,9.01",
+                "accession": "0001437749-24-008091",
+                "primary_document": "ff20240315_8k.htm",
+                "selected": true
+              },
+              {
+                "filed": "2024-03-14",
+                "form": "8-K",
+                "items": "8.01,9.01",
+                "accession": "0001437749-24-007794",
+                "primary_document": "ff20240206c_8k.htm",
+                "selected": true
+              },
+              {
+                "filed": "2024-03-14",
+                "form": "10-K",
+                "items": "",
+                "accession": "0001437749-24-007873",
+                "primary_document": "ff20231231_10k.htm",
+                "selected": true
+              }
+            ],
+            "window_start": "2024-03-14",
+            "window_end": "2024-03-15",
+            "window_complete": true,
+            "pagination_complete": true,
+            "coverage_note": "Certified from actual submission/archive/index reads and document caps",
+            "parse_complete": true,
+            "expected_documents": 12,
+            "coverage_scope": "Configured EDGAR CA form set; all qualified documents in selected filings"
+          }
+        },
+        {
+          "source_id": "issuer_official",
+          "success": false,
+          "window_complete": false,
+          "pagination_complete": false,
+          "parse_complete": false,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": true,
+          "details": {
+            "status": "not_examined",
+            "dated_articles": [],
+            "archive_pages": []
+          }
+        }
+      ],
+      "run_mode": "live_original_full_chain",
+      "search_stop_reason": "PENDING_REVIEW",
+      "search_missing_fields": [],
+      "requests_used": 17,
+      "request_budget": 80,
+      "core_field_rejections": [
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "field": "is_special",
+          "value": true,
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "field": "share_class",
+          "value": "COMMON",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        }
+      ],
+      "core_rejected_documents": [],
+      "planning_contract": "original-profile-contract",
+      "window_start": "2024-03-14",
+      "model_health": {
+        "status": "HEALTHY",
+        "succeeded": 2,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    }
+  ],
+  "events": [
+    {
+      "action_type": "BUYBACK_OR_TENDER",
+      "fields": {
+        "event_stage": "announcing",
+        "authorization_amount": "25000000",
+        "currency": "USD",
+        "status": "announced",
+        "expiration_date": "2026-03-12",
+        "buyback_method": "open_market",
+        "program_term": "20 years"
+      },
+      "field_status": {
+        "event_stage": "PRESENT",
+        "authorization_amount": "PRESENT",
+        "currency": "PRESENT",
+        "status": "PRESENT",
+        "expiration_date": "PRESENT",
+        "buyback_method": "PRESENT",
+        "program_term": "PRESENT",
+        "buyback_price": "UNRESOLVED",
+        "buyback_ratio": "UNRESOLVED",
+        "event_date": "UNRESOLVED"
+      },
+      "field_evidence": {
+        "event_stage": {
+          "document_id": "efe2c2b6a11716e7b49af53a9d1376dea42734eccd88073be42d693e9eaf5deb",
+          "quote": "announcing",
+          "span": [
+            1867,
+            1877
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ff20240206c_8k.htm",
+          "source_published_at": "2024-03-14",
+          "text_sha256": "c98206b0b1d34dc915e646f0ee2fc66df1c2e01cd9e00a7016183bdf84df86a8",
+          "status": "PRESENT"
+        },
+        "authorization_amount": {
+          "document_id": "efe2c2b6a11716e7b49af53a9d1376dea42734eccd88073be42d693e9eaf5deb",
+          "quote": "up to $25 million",
+          "span": [
+            2153,
+            2170
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ff20240206c_8k.htm",
+          "source_published_at": "2024-03-14",
+          "text_sha256": "c98206b0b1d34dc915e646f0ee2fc66df1c2e01cd9e00a7016183bdf84df86a8",
+          "status": "PRESENT"
+        },
+        "currency": {
+          "document_id": "d912cf693341c7aa661c609a657b5fca5c0b947dab956271d16e83f918e8abc7",
+          "quote": "ther information). 0001337298 2023-01-01 2023-12-31 iso4217:USD 0001337298 2023-06-30 xbrli:shares 0001337298 2024-03-14 th",
+          "span": [
+            625,
+            748
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007873/ff20231231_10k.htm",
+          "source_published_at": "2024-03-14",
+          "text_sha256": "a07a5dc2c79b561b4e2b6c5b634276cebaac7fa60f985ec2d205850b5150f0a3",
+          "status": "PRESENT"
+        },
+        "status": {
+          "document_id": "522eaacf669ce013ab015995d7476be1c8d105f0f41fa078194dd3963f083cc8",
+          "quote": "rer of custom and performance chemicals and biofuels, today announced financial results for the fourth quarter and year ended Dec",
+          "span": [
+            488,
+            617
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ex_623201.htm",
+          "source_published_at": "2024-03-14",
+          "text_sha256": "22e1f4d8d90da7b6e7c2ec4766c41c16a42b8182d75ec71b20a7f35f7208ea4a",
+          "status": "PRESENT"
+        },
+        "expiration_date": {
+          "document_id": "522eaacf669ce013ab015995d7476be1c8d105f0f41fa078194dd3963f083cc8",
+          "quote": "ase program of up to $25.0 million of common stock expiring March 12, 2026. The program could be suspended or discontinued at any time",
+          "span": [
+            8346,
+            8480
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ex_623201.htm",
+          "source_published_at": "2024-03-14",
+          "text_sha256": "22e1f4d8d90da7b6e7c2ec4766c41c16a42b8182d75ec71b20a7f35f7208ea4a",
+          "status": "PRESENT"
+        },
+        "buyback_method": {
+          "document_id": "ddebb82387f112cfb280464c0124e002c39ac7fc9a9cbde0c57eba14592b9209",
+          "quote": "pectations; ● A pending or proposed merger, acquisition, or tender offer; ● A pending or proposed acquisition or disposition o",
+          "span": [
+            4655,
+            4781
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007873/ex_629905.htm",
+          "source_published_at": "2024-03-14",
+          "text_sha256": "08b8326ff25db32ed285df60c139a1359db73997901e9337ff3fc09ea132474b",
+          "status": "PRESENT"
+        },
+        "program_term": {
+          "document_id": "d912cf693341c7aa661c609a657b5fca5c0b947dab956271d16e83f918e8abc7",
+          "quote": "ing and implementing our cybersecurity program and has over 20 years of cybersecurity experience in various roles involving info",
+          "span": [
+            134736,
+            134864
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007873/ff20231231_10k.htm",
+          "source_published_at": "2024-03-14",
+          "text_sha256": "a07a5dc2c79b561b4e2b6c5b634276cebaac7fa60f985ec2d205850b5150f0a3",
+          "status": "PRESENT"
+        }
+      },
+      "review_status": "PENDING_REVIEW",
+      "semantic_conflicts": [
+        "model_grounding_incomplete",
+        "official_terms_conflict",
+        "rule_model_conflict"
+      ],
+      "ticker": "FF",
+      "followup_status": "OPEN_REVIEW",
+      "missing_required": [
+        "buyback_price",
+        "buyback_ratio",
+        "event_date"
+      ],
+      "known_at": "2024-03-14",
+      "last_announcement_id": "30cb1ba236f3370a2c13197ee7be64b7281c42006206fef46b4e658ef9185f7a",
+      "downstream_ready": false,
+      "event_id": "c7bda54f-44ce-4a26-a9af-9628f261c746",
+      "version": 1
+    },
+    {
+      "action_type": "SPECIAL_CASH_DIVIDEND",
+      "fields": {
+        "amount_per_share": "2.50",
+        "record_date": "2024-03-26",
+        "payment_date": "2024-04-09",
+        "currency": "USD",
+        "status": "announced",
+        "issuer_identity": {
+          "ticker": "FF",
+          "cik": "0001337298",
+          "name": "FutureFuel Corp."
+        },
+        "ex_date": "2024-04-10"
+      },
+      "field_status": {
+        "amount_per_share": "PRESENT",
+        "record_date": "PRESENT",
+        "payment_date": "PRESENT",
+        "currency": "DERIVED",
+        "status": "PRESENT",
+        "issuer_identity": "PRESENT",
+        "ex_date": "PRESENT"
+      },
+      "field_evidence": {
+        "amount_per_share": {
+          "document_id": "4d5bc29496d81fa8eca84bc6907fa61fc8c232cce3ef1cafbaf38a3d887d80e2",
+          "quote": "$2.50 per share",
+          "span": [
+            1926,
+            1941
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924008091/ff20240315_8k.htm",
+          "source_published_at": "2024-03-15",
+          "text_sha256": "1a5d6e36a71fc59dccf3dde2044f023612d8a6867448b438234d7c639b31b208",
+          "status": "PRESENT"
+        },
+        "record_date": {
+          "document_id": "efe2c2b6a11716e7b49af53a9d1376dea42734eccd88073be42d693e9eaf5deb",
+          "quote": "record date of March 26, 2024",
+          "span": [
+            2052,
+            2081
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924007794/ff20240206c_8k.htm",
+          "source_published_at": "2024-03-14",
+          "text_sha256": "c98206b0b1d34dc915e646f0ee2fc66df1c2e01cd9e00a7016183bdf84df86a8",
+          "status": "PRESENT"
+        },
+        "payment_date": {
+          "document_id": "f04e6295638cc34dfc96a2abe73df2810a6161ed31aec3347e0ef9a697720394",
+          "quote": "ccordingly, as the payment date for the Special Dividend is April 9, 2024, the NYSE has set the ex-dividend date for the Special Divi",
+          "span": [
+            831,
+            964
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924008091/ex_640145.htm",
+          "source_published_at": "2024-03-15",
+          "text_sha256": "8a35b0f94de2aa669808c0c7bb03f26873cbb36adcd2a9723a3427d8fadc240b",
+          "status": "PRESENT"
+        },
+        "currency": {
+          "document_id": "4d5bc29496d81fa8eca84bc6907fa61fc8c232cce3ef1cafbaf38a3d887d80e2",
+          "quote": "$2.50 per share",
+          "span": [
+            1926,
+            1941
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924008091/ff20240315_8k.htm",
+          "source_published_at": "2024-03-15",
+          "text_sha256": "1a5d6e36a71fc59dccf3dde2044f023612d8a6867448b438234d7c639b31b208",
+          "status": "DERIVED",
+          "derivation": {
+            "rule_id": "us_symbol_currency_v1",
+            "inputs": [
+              "4d5bc29496d81fa8eca84bc6907fa61fc8c232cce3ef1cafbaf38a3d887d80e2"
+            ]
+          }
+        },
+        "status": {
+          "document_id": "4d5bc29496d81fa8eca84bc6907fa61fc8c232cce3ef1cafbaf38a3d887d80e2",
+          "quote": "release providing an update with respect to its previously-announced $2.50 per share special cash dividend. A copy of the press",
+          "span": [
+            1857,
+            1984
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924008091/ff20240315_8k.htm",
+          "source_published_at": "2024-03-15",
+          "text_sha256": "1a5d6e36a71fc59dccf3dde2044f023612d8a6867448b438234d7c639b31b208",
+          "status": "PRESENT"
+        },
+        "issuer_identity": {
+          "document_id": "4d5bc29496d81fa8eca84bc6907fa61fc8c232cce3ef1cafbaf38a3d887d80e2",
+          "quote": "FF",
+          "span": [
+            1284,
+            1286
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924008091/ff20240315_8k.htm",
+          "source_published_at": "2024-03-15",
+          "text_sha256": "1a5d6e36a71fc59dccf3dde2044f023612d8a6867448b438234d7c639b31b208",
+          "status": "PRESENT"
+        },
+        "ex_date": {
+          "document_id": "f04e6295638cc34dfc96a2abe73df2810a6161ed31aec3347e0ef9a697720394",
+          "quote": "ngly, as the payment date for the Special Dividend is April 9, 2024, the NYSE has set the ex-dividend date for the Special Dividend to be April 10, 2024. In addition, FutureFuel understands that trades of FutureFuel’s common stock entered int",
+          "span": [
+            837,
+            1079
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924008091/ex_640145.htm",
+          "source_published_at": "2024-03-15",
+          "text_sha256": "8a35b0f94de2aa669808c0c7bb03f26873cbb36adcd2a9723a3427d8fadc240b",
+          "status": "PRESENT"
+        }
+      },
+      "review_status": "PENDING_REVIEW",
+      "semantic_conflicts": [
+        "rule_model_conflict"
+      ],
+      "ticker": "FF",
+      "followup_status": "OPEN_REVIEW",
+      "missing_required": [],
+      "known_at": "2024-03-15",
+      "last_announcement_id": "79f9bacaef7c45f075f6bfbfcbdeb7bf198fb49d384d7e432c38a0c0ec5ff620",
+      "downstream_ready": false,
+      "event_id": "712ecefe-e4fd-4662-b527-6e8d01382460",
+      "version": 2
+    }
+  ],
+  "model_enabled": true,
+  "usage": {
+    "calls": 10,
+    "cached_calls": 0,
+    "input_tokens": 8132,
+    "output_tokens": 1131
+  },
+  "usage_per_check": [
+    {
+      "cutoff": "2024-03-14",
+      "calls": 8,
+      "cached_calls": 0,
+      "input_tokens": 7016,
+      "output_tokens": 955,
+      "by_operation": {
+        "route_ca_families": {
+          "calls": 1,
+          "cached": 0,
+          "skipped": 0,
+          "input_tokens": 1370,
+          "output_tokens": 53
+        },
+        "inspect_special_dividend_context": {
+          "calls": 3,
+          "cached": 0,
+          "skipped": 0,
+          "input_tokens": 2570,
+          "output_tokens": 469
+        },
+        "inspect_buyback_context": {
+          "calls": 4,
+          "cached": 0,
+          "skipped": 0,
+          "input_tokens": 3076,
+          "output_tokens": 433
+        }
+      },
+      "health": {
+        "status": "HEALTHY",
+        "succeeded": 8,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    },
+    {
+      "cutoff": "2024-03-15",
+      "calls": 2,
+      "cached_calls": 0,
+      "input_tokens": 1116,
+      "output_tokens": 176,
+      "by_operation": {
+        "inspect_special_dividend_context": {
+          "calls": 2,
+          "cached": 0,
+          "skipped": 0,
+          "input_tokens": 1116,
+          "output_tokens": 176
+        }
+      },
+      "health": {
+        "status": "HEALTHY",
+        "succeeded": 2,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    }
+  ]
+}

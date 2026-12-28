@@ -1,0 +1,1193 @@
+{
+  "schema_version": "ca-retest-batch-summary-v1",
+  "batch": "ca-fresh-retest18-v1-rerun",
+  "freeze_id": "ca-gt-freeze-20261221-v3.3",
+  "model": "deepseek-v4.1-flash",
+  "model_env": "E:\\work\\_UBS\\combined-ca-1215\\.env.ca-evidence",
+  "started_at": "2026-12-22T08:20:04.408644+00:00",
+  "finished_at": "2026-12-22T08:23:58.752889+00:00",
+  "wall_seconds": 234.34,
+  "budgets": {
+    "model_calls_per_case": 8,
+    "model_tokens_per_case": 20000,
+    "research_actions": 4,
+    "research_plans": 2,
+    "research_seconds": 30,
+    "max_filings": 8,
+    "max_docs": 12,
+    "max_families": 11,
+    "max_sec_requests": 35,
+    "process_timeout": 240,
+    "workers": 2
+  },
+  "code_sha256": {
+    "tools/run_ca_blind_agent.py": "07d0c0ceac8c7fbeb00310251fd98fe870657b48a47e005c51901a4fa89ed1f8",
+    "d2d/ca_runtime_reextract.py": "887d57ffdc2599f1d3e0bc6b35eefaf5da43255341aec8a9c1b3878168021521",
+    "d2d/ca_profiles.py": "1d73742e15ce6fcb4fbb320866b9327d5bdf96a8cb455cb7038ea18d7a45e3bd",
+    "d2d/research_agent.py": "cd33d762c5fc2c671922554f5f62e56d28d807a3cf9dcc6782ea4674fb25af22",
+    "d2d/research_tools.py": "3363671c00ce2078ce971814f0a0f7f81e34d524adabe8a72b5f9fb47c5b17d4",
+    "d2d/ca_blind_router.py": "7798af30560b614f81a9a573f8b156bb09f760ac0b63fb9d4e2bd9153f151b60",
+    "d2d/ca_resolution.py": "6b6c156790c2fa959c529440d5d45dd42ab26d397287e4cb18c803106610de0c",
+    "d2d/ca_engine_benchmark.py": "49ce0ed7ad49aaf7f1a7e740d2340d380259b3d608817d93a00fb57d2efc3446",
+    "d2d/ca_completeness.py": "1a1c526df56c6c2aa844f13b5afc6ad69313b75b2fd2afcc88bce0cb5cd19107",
+    "d2d/ca_regular_cash_reextract.py": "7a26e3599a9002bccd9a63613aff46591a6bfb9ef92d005adc8f8571afcdc35a",
+    "d2d/ca_prediction_repair.py": "a1b7e06e678f1939431307035d42766a5cbb5cec6ac0425c8a5e0a3109eff1a7",
+    "d2d/ca_rights_reextract.py": "cfb4cefa469cbe8a45d03374ba1d985e855f6b1beb63e4456fd245466e04f71a",
+    "d2d/ca_source_reextract.py": "57dc7ef93ec6260d85f042774e34be272fe7dbd5efadb8a8831e39dd2ef0eef5",
+    "d2d/ca_split_reextract.py": "2821170c3e6ad758691ab8039add2aa196b334c14e35a3e2fd8fa98f3cd979a4",
+    "d2d/ca_merger_reextract.py": "2eae9d2a25a2c95a2e3939e8d5c234dea5477dee75d3a0b9b54a8a6e2036fb16",
+    "d2d/ca_followup_reextract.py": "7b3ec5b1ad615aa2551c7b46de3517fbf81a37376e5163a27564d972fc1f7d68",
+    "d2d/sources/sec.py": "399a18cca78485bb036b280e7bd55466acc035098eb99bf4856859ce604b4e71"
+  },
+  "case_count": 18,
+  "score": {
+    "A": 7,
+    "B": 10,
+    "C": 1,
+    "D": 0,
+    "evaluated": 18,
+    "passed": 17,
+    "accuracy": 0.944444
+  },
+  "by_action_type": {
+    "BUYBACK_OR_TENDER": {
+      "A": 0,
+      "B": 2,
+      "C": 0,
+      "D": 0,
+      "evaluated": 2,
+      "passed": 2
+    },
+    "DEMERGER_OR_SPIN_OFF": {
+      "A": 0,
+      "B": 2,
+      "C": 0,
+      "D": 0,
+      "evaluated": 2,
+      "passed": 2
+    },
+    "MERGER_AND_ACQUISITION": {
+      "A": 2,
+      "B": 0,
+      "C": 0,
+      "D": 0,
+      "evaluated": 2,
+      "passed": 2
+    },
+    "REGULAR_CASH_DIVIDEND": {
+      "A": 2,
+      "B": 0,
+      "C": 0,
+      "D": 0,
+      "evaluated": 2,
+      "passed": 2
+    },
+    "RETURN_OF_CAPITAL": {
+      "A": 0,
+      "B": 2,
+      "C": 0,
+      "D": 0,
+      "evaluated": 2,
+      "passed": 2
+    },
+    "RIGHTS_ISSUE": {
+      "A": 0,
+      "B": 2,
+      "C": 0,
+      "D": 0,
+      "evaluated": 2,
+      "passed": 2
+    },
+    "SPECIAL_CASH_DIVIDEND": {
+      "A": 1,
+      "B": 1,
+      "C": 0,
+      "D": 0,
+      "evaluated": 2,
+      "passed": 2
+    },
+    "STOCK_OR_BONUS_DIVIDEND": {
+      "A": 0,
+      "B": 1,
+      "C": 1,
+      "D": 0,
+      "evaluated": 2,
+      "passed": 1
+    },
+    "STOCK_SPLIT_REVERSE": {
+      "A": 2,
+      "B": 0,
+      "C": 0,
+      "D": 0,
+      "evaluated": 2,
+      "passed": 2
+    }
+  },
+  "usage": {
+    "calls": 70,
+    "input_tokens": 0,
+    "output_tokens": 0
+  },
+  "executions": [
+    {
+      "case": "01_BUR_2025-03-17",
+      "ticker": "BUR",
+      "announcement_date": "2025-03-17",
+      "action_type": "BUYBACK_OR_TENDER",
+      "reference_id": "CA-buyback_or_tender-06",
+      "economic_event_id": "CA-buyback_or_tender-06",
+      "status": "COMPLETED",
+      "error": "",
+      "seconds": 20.92,
+      "score": {
+        "A": 0,
+        "B": 1,
+        "C": 0,
+        "D": 0,
+        "accuracy": 1.0,
+        "complete_with_status_issues": 0,
+        "evaluated": 1,
+        "event_found_fields_incomplete": 0,
+        "event_missing": 0,
+        "metric_version": "required-completeness-v1",
+        "passed": 1,
+        "value_and_status_passed": 1
+      },
+      "usage": {
+        "by_operation": {
+          "inspect_buyback_context": {
+            "cached": 0,
+            "calls": 3,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          },
+          "inspect_merger_context": {
+            "cached": 2,
+            "calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          },
+          "route_ca_families": {
+            "cached": 1,
+            "calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          }
+        },
+        "cached_calls": 3,
+        "calls": 5,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "out": "E:\\work\\_UBS\\combined-ca-1218\\runs\\r18-daily-isolation\\o\\01_BUR_2025-03-17"
+    },
+    {
+      "case": "02_GE_2021-11-09",
+      "ticker": "GE",
+      "announcement_date": "2021-11-09",
+      "action_type": "DEMERGER_OR_SPIN_OFF",
+      "reference_id": "CA-demerger-ge-healthcare-2021-11-09",
+      "economic_event_id": "CA-demerger-ge-healthcare-2021-11-09",
+      "status": "COMPLETED",
+      "error": "",
+      "seconds": 12.12,
+      "score": {
+        "A": 0,
+        "B": 1,
+        "C": 0,
+        "D": 0,
+        "accuracy": 1.0,
+        "complete_with_status_issues": 0,
+        "evaluated": 1,
+        "event_found_fields_incomplete": 0,
+        "event_missing": 0,
+        "metric_version": "required-completeness-v1",
+        "passed": 1,
+        "value_and_status_passed": 1
+      },
+      "usage": {
+        "by_operation": {
+          "inspect_spin_off_context": {
+            "cached": 0,
+            "calls": 2,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          }
+        },
+        "cached_calls": 0,
+        "calls": 2,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "out": "E:\\work\\_UBS\\combined-ca-1218\\runs\\r18-daily-isolation\\o\\02_GE_2021-11-09"
+    },
+    {
+      "case": "00_OPY_2024-03-04",
+      "ticker": "OPY",
+      "announcement_date": "2024-03-04",
+      "action_type": "BUYBACK_OR_TENDER",
+      "reference_id": "CA-buyback_or_tender-19",
+      "economic_event_id": "CA-buyback_or_tender-19",
+      "status": "COMPLETED",
+      "error": "",
+      "seconds": 37.27,
+      "score": {
+        "A": 0,
+        "B": 1,
+        "C": 0,
+        "D": 0,
+        "accuracy": 1.0,
+        "complete_with_status_issues": 0,
+        "evaluated": 1,
+        "event_found_fields_incomplete": 0,
+        "event_missing": 0,
+        "metric_version": "required-completeness-v1",
+        "passed": 1,
+        "value_and_status_passed": 1
+      },
+      "usage": {
+        "by_operation": {
+          "inspect_buyback_context": {
+            "cached": 0,
+            "calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          },
+          "inspect_merger_context": {
+            "cached": 0,
+            "calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          },
+          "route_ca_families": {
+            "cached": 1,
+            "calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          }
+        },
+        "cached_calls": 1,
+        "calls": 3,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "out": "E:\\work\\_UBS\\combined-ca-1218\\runs\\r18-daily-isolation\\o\\00_OPY_2024-03-04"
+    },
+    {
+      "case": "03_HON_2024-10-08",
+      "ticker": "HON",
+      "announcement_date": "2024-10-08",
+      "action_type": "DEMERGER_OR_SPIN_OFF",
+      "reference_id": "CA-demerger-hon-solstice-2024-10-08",
+      "economic_event_id": "CA-demerger-hon-solstice-2024-10-08",
+      "status": "COMPLETED",
+      "error": "",
+      "seconds": 16.46,
+      "score": {
+        "A": 0,
+        "B": 1,
+        "C": 0,
+        "D": 0,
+        "accuracy": 1.0,
+        "complete_with_status_issues": 0,
+        "evaluated": 1,
+        "event_found_fields_incomplete": 0,
+        "event_missing": 0,
+        "metric_version": "required-completeness-v1",
+        "passed": 1,
+        "value_and_status_passed": 1
+      },
+      "usage": {
+        "by_operation": {
+          "inspect_dividend_context": {
+            "cached": 1,
+            "calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          },
+          "inspect_merger_context": {
+            "cached": 0,
+            "calls": 2,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          },
+          "inspect_spin_off_context": {
+            "cached": 0,
+            "calls": 2,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          },
+          "route_ca_families": {
+            "cached": 1,
+            "calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          }
+        },
+        "cached_calls": 2,
+        "calls": 6,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "out": "E:\\work\\_UBS\\combined-ca-1218\\runs\\r18-daily-isolation\\o\\03_HON_2024-10-08"
+    },
+    {
+      "case": "04_QXO_2025-03-20",
+      "ticker": "QXO",
+      "announcement_date": "2025-03-20",
+      "action_type": "MERGER_AND_ACQUISITION",
+      "reference_id": "CA-merger-20",
+      "economic_event_id": "CA-merger-20",
+      "status": "COMPLETED",
+      "error": "",
+      "seconds": 25.72,
+      "score": {
+        "A": 1,
+        "B": 0,
+        "C": 0,
+        "D": 0,
+        "accuracy": 1.0,
+        "complete_with_status_issues": 0,
+        "evaluated": 1,
+        "event_found_fields_incomplete": 0,
+        "event_missing": 0,
+        "metric_version": "required-completeness-v1",
+        "passed": 1,
+        "value_and_status_passed": 1
+      },
+      "usage": {
+        "by_operation": {
+          "inspect_buyback_context": {
+            "cached": 1,
+            "calls": 3,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          },
+          "inspect_delisting_context": {
+            "cached": 4,
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          },
+          "inspect_dividend_context": {
+            "cached": 3,
+            "calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          },
+          "inspect_merger_context": {
+            "cached": 4,
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          },
+          "inspect_split_context": {
+            "cached": 4,
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          },
+          "inspect_stock_dividend_context": {
+            "cached": 4,
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          },
+          "route_ca_families": {
+            "cached": 1,
+            "calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          }
+        },
+        "cached_calls": 21,
+        "calls": 5,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "out": "E:\\work\\_UBS\\combined-ca-1218\\runs\\r18-daily-isolation\\o\\04_QXO_2025-03-20"
+    },
+    {
+      "case": "06_BMY_2026-09-16",
+      "ticker": "BMY",
+      "announcement_date": "2026-09-16",
+      "action_type": "REGULAR_CASH_DIVIDEND",
+      "reference_id": "CA-legacy-bmy-div-2026-10-02",
+      "economic_event_id": "CA-legacy-bmy-div-2026-10-02",
+      "status": "COMPLETED",
+      "error": "",
+      "seconds": 9.72,
+      "score": {
+        "A": 1,
+        "B": 0,
+        "C": 0,
+        "D": 0,
+        "accuracy": 1.0,
+        "complete_with_status_issues": 0,
+        "evaluated": 1,
+        "event_found_fields_incomplete": 0,
+        "event_missing": 0,
+        "metric_version": "required-completeness-v1",
+        "passed": 1,
+        "value_and_status_passed": 1
+      },
+      "usage": {
+        "by_operation": {
+          "inspect_dividend_context": {
+            "cached": 0,
+            "calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          }
+        },
+        "cached_calls": 0,
+        "calls": 1,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "out": "E:\\work\\_UBS\\combined-ca-1218\\runs\\r18-daily-isolation\\o\\06_BMY_2026-09-16"
+    },
+    {
+      "case": "05_COLB_2025-04-23",
+      "ticker": "COLB",
+      "announcement_date": "2025-04-23",
+      "action_type": "MERGER_AND_ACQUISITION",
+      "reference_id": "CA-merger-07",
+      "economic_event_id": "CA-merger-07",
+      "status": "COMPLETED",
+      "error": "",
+      "seconds": 25.78,
+      "score": {
+        "A": 1,
+        "B": 0,
+        "C": 0,
+        "D": 0,
+        "accuracy": 1.0,
+        "complete_with_status_issues": 0,
+        "evaluated": 1,
+        "event_found_fields_incomplete": 0,
+        "event_missing": 0,
+        "metric_version": "required-completeness-v1",
+        "passed": 1,
+        "value_and_status_passed": 1
+      },
+      "usage": {
+        "by_operation": {
+          "inspect_buyback_context": {
+            "cached": 4,
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          },
+          "inspect_dividend_context": {
+            "cached": 4,
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          },
+          "inspect_merger_context": {
+            "cached": 1,
+            "calls": 3,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          },
+          "route_ca_families": {
+            "cached": 1,
+            "calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          }
+        },
+        "cached_calls": 10,
+        "calls": 4,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "out": "E:\\work\\_UBS\\combined-ca-1218\\runs\\r18-daily-isolation\\o\\05_COLB_2025-04-23"
+    },
+    {
+      "case": "08_AHT_2026-01-27",
+      "ticker": "AHT",
+      "announcement_date": "2026-01-27",
+      "action_type": "RETURN_OF_CAPITAL",
+      "reference_id": "CA-roc-03",
+      "economic_event_id": "CA-roc-03",
+      "status": "COMPLETED",
+      "error": "",
+      "seconds": 9.48,
+      "score": {
+        "A": 0,
+        "B": 1,
+        "C": 0,
+        "D": 0,
+        "accuracy": 1.0,
+        "complete_with_status_issues": 0,
+        "evaluated": 1,
+        "event_found_fields_incomplete": 0,
+        "event_missing": 0,
+        "metric_version": "required-completeness-v1",
+        "passed": 1,
+        "value_and_status_passed": 1
+      },
+      "usage": {
+        "by_operation": {
+          "inspect_return_of_capital_context": {
+            "cached": 0,
+            "calls": 2,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          }
+        },
+        "cached_calls": 0,
+        "calls": 2,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "out": "E:\\work\\_UBS\\combined-ca-1218\\runs\\r18-daily-isolation\\o\\08_AHT_2026-01-27"
+    },
+    {
+      "case": "09_BHR_2025-01-27",
+      "ticker": "BHR",
+      "announcement_date": "2025-01-27",
+      "action_type": "RETURN_OF_CAPITAL",
+      "reference_id": "CA-roc-05",
+      "economic_event_id": "CA-roc-05",
+      "status": "COMPLETED",
+      "error": "",
+      "seconds": 8.76,
+      "score": {
+        "A": 0,
+        "B": 1,
+        "C": 0,
+        "D": 0,
+        "accuracy": 1.0,
+        "complete_with_status_issues": 0,
+        "evaluated": 1,
+        "event_found_fields_incomplete": 0,
+        "event_missing": 0,
+        "metric_version": "required-completeness-v1",
+        "passed": 1,
+        "value_and_status_passed": 1
+      },
+      "usage": {
+        "by_operation": {
+          "inspect_return_of_capital_context": {
+            "cached": 0,
+            "calls": 2,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          }
+        },
+        "cached_calls": 0,
+        "calls": 2,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "out": "E:\\work\\_UBS\\combined-ca-1218\\runs\\r18-daily-isolation\\o\\09_BHR_2025-01-27"
+    },
+    {
+      "case": "07_NEE_2026-10-22",
+      "ticker": "NEE",
+      "announcement_date": "2026-10-22",
+      "action_type": "REGULAR_CASH_DIVIDEND",
+      "reference_id": "CA-legacy-nee-div-2026-11-27",
+      "economic_event_id": "CA-legacy-nee-div-2026-11-27",
+      "status": "COMPLETED",
+      "error": "",
+      "seconds": 78.48,
+      "score": {
+        "A": 1,
+        "B": 0,
+        "C": 0,
+        "D": 0,
+        "accuracy": 1.0,
+        "complete_with_status_issues": 0,
+        "evaluated": 1,
+        "event_found_fields_incomplete": 0,
+        "event_missing": 0,
+        "metric_version": "required-completeness-v1",
+        "passed": 1,
+        "value_and_status_passed": 1
+      },
+      "usage": {
+        "by_operation": {
+          "choose_next_tool": {
+            "cached": 2,
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          },
+          "inspect_dividend_context": {
+            "cached": 0,
+            "calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          },
+          "inspect_merger_context": {
+            "cached": 4,
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          },
+          "inspect_split_context": {
+            "cached": 0,
+            "calls": 4,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          },
+          "route_ca_families": {
+            "cached": 1,
+            "calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          }
+        },
+        "cached_calls": 7,
+        "calls": 6,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "out": "E:\\work\\_UBS\\combined-ca-1218\\runs\\r18-daily-isolation\\o\\07_NEE_2026-10-22"
+    },
+    {
+      "case": "10_LEE_2025-11-10",
+      "ticker": "LEE",
+      "announcement_date": "2025-11-10",
+      "action_type": "RIGHTS_ISSUE",
+      "reference_id": "CA-rights-06",
+      "economic_event_id": "CA-rights-06",
+      "status": "COMPLETED",
+      "error": "",
+      "seconds": 57.86,
+      "score": {
+        "A": 0,
+        "B": 1,
+        "C": 0,
+        "D": 0,
+        "accuracy": 1.0,
+        "complete_with_status_issues": 0,
+        "evaluated": 1,
+        "event_found_fields_incomplete": 0,
+        "event_missing": 0,
+        "metric_version": "required-completeness-v1",
+        "passed": 1,
+        "value_and_status_passed": 1
+      },
+      "usage": {
+        "by_operation": {
+          "inspect_buyback_context": {
+            "cached": 3,
+            "calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          },
+          "inspect_merger_context": {
+            "cached": 4,
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          },
+          "inspect_return_of_capital_context": {
+            "cached": 1,
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          },
+          "inspect_rights_issue_context": {
+            "cached": 2,
+            "calls": 2,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          },
+          "inspect_split_context": {
+            "cached": 4,
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          },
+          "inspect_stock_dividend_context": {
+            "cached": 4,
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          },
+          "route_ca_families": {
+            "cached": 1,
+            "calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          }
+        },
+        "cached_calls": 19,
+        "calls": 4,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "out": "E:\\work\\_UBS\\combined-ca-1218\\runs\\r18-daily-isolation\\o\\10_LEE_2025-11-10"
+    },
+    {
+      "case": "11_VATE_2024-02-26",
+      "ticker": "VATE",
+      "announcement_date": "2024-02-26",
+      "action_type": "RIGHTS_ISSUE",
+      "reference_id": "CA-rights-01",
+      "economic_event_id": "CA-rights-01",
+      "status": "COMPLETED",
+      "error": "",
+      "seconds": 15.13,
+      "score": {
+        "A": 0,
+        "B": 1,
+        "C": 0,
+        "D": 0,
+        "accuracy": 1.0,
+        "complete_with_status_issues": 0,
+        "evaluated": 1,
+        "event_found_fields_incomplete": 0,
+        "event_missing": 0,
+        "metric_version": "required-completeness-v1",
+        "passed": 1,
+        "value_and_status_passed": 1
+      },
+      "usage": {
+        "by_operation": {
+          "inspect_delisting_context": {
+            "cached": 1,
+            "calls": 2,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          },
+          "inspect_dividend_context": {
+            "cached": 3,
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          },
+          "inspect_merger_context": {
+            "cached": 3,
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          },
+          "inspect_rights_issue_context": {
+            "cached": 0,
+            "calls": 3,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          },
+          "route_ca_families": {
+            "cached": 1,
+            "calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          }
+        },
+        "cached_calls": 8,
+        "calls": 6,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "out": "E:\\work\\_UBS\\combined-ca-1218\\runs\\r18-daily-isolation\\o\\11_VATE_2024-02-26"
+    },
+    {
+      "case": "13_FIZZ_2024-06-13",
+      "ticker": "FIZZ",
+      "announcement_date": "2024-06-13",
+      "action_type": "SPECIAL_CASH_DIVIDEND",
+      "reference_id": "CA-special-cash-14",
+      "economic_event_id": "CA-special-cash-14",
+      "status": "COMPLETED",
+      "error": "",
+      "seconds": 11.08,
+      "score": {
+        "A": 1,
+        "B": 0,
+        "C": 0,
+        "D": 0,
+        "accuracy": 1.0,
+        "complete_with_status_issues": 0,
+        "evaluated": 1,
+        "event_found_fields_incomplete": 0,
+        "event_missing": 0,
+        "metric_version": "required-completeness-v1",
+        "passed": 1,
+        "value_and_status_passed": 1
+      },
+      "usage": {
+        "by_operation": {
+          "inspect_special_dividend_context": {
+            "cached": 0,
+            "calls": 2,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          }
+        },
+        "cached_calls": 0,
+        "calls": 2,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "out": "E:\\work\\_UBS\\combined-ca-1218\\runs\\r18-daily-isolation\\o\\13_FIZZ_2024-06-13"
+    },
+    {
+      "case": "14_FNRN_2026-01-30",
+      "ticker": "FNRN",
+      "announcement_date": "2026-01-30",
+      "action_type": "STOCK_OR_BONUS_DIVIDEND",
+      "reference_id": "CA-stock-dividend-10",
+      "economic_event_id": "CA-stock-dividend-10",
+      "status": "COMPLETED",
+      "error": "",
+      "seconds": 8.39,
+      "score": {
+        "A": 0,
+        "B": 0,
+        "C": 1,
+        "D": 0,
+        "accuracy": 0.0,
+        "complete_with_status_issues": 0,
+        "evaluated": 1,
+        "event_found_fields_incomplete": 1,
+        "event_missing": 0,
+        "metric_version": "required-completeness-v1",
+        "passed": 0,
+        "value_and_status_passed": 0
+      },
+      "usage": {
+        "by_operation": {
+          "inspect_stock_dividend_context": {
+            "cached": 0,
+            "calls": 2,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          }
+        },
+        "cached_calls": 0,
+        "calls": 2,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "out": "E:\\work\\_UBS\\combined-ca-1218\\runs\\r18-daily-isolation\\o\\14_FNRN_2026-01-30"
+    },
+    {
+      "case": "15_GREH_2025-10-01",
+      "ticker": "GREH",
+      "announcement_date": "2025-10-01",
+      "action_type": "STOCK_OR_BONUS_DIVIDEND",
+      "reference_id": "CA-stock-dividend-20",
+      "economic_event_id": "CA-stock-dividend-20",
+      "status": "COMPLETED",
+      "error": "",
+      "seconds": 14.77,
+      "score": {
+        "A": 0,
+        "B": 1,
+        "C": 0,
+        "D": 0,
+        "accuracy": 1.0,
+        "complete_with_status_issues": 0,
+        "evaluated": 1,
+        "event_found_fields_incomplete": 0,
+        "event_missing": 0,
+        "metric_version": "required-completeness-v1",
+        "passed": 1,
+        "value_and_status_passed": 1
+      },
+      "usage": {
+        "by_operation": {
+          "inspect_dividend_context": {
+            "cached": 0,
+            "calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          },
+          "inspect_stock_dividend_context": {
+            "cached": 1,
+            "calls": 2,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          },
+          "route_ca_families": {
+            "cached": 1,
+            "calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          }
+        },
+        "cached_calls": 2,
+        "calls": 4,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "out": "E:\\work\\_UBS\\combined-ca-1218\\runs\\r18-daily-isolation\\o\\15_GREH_2025-10-01"
+    },
+    {
+      "case": "12_TCPC_2025-02-27",
+      "ticker": "TCPC",
+      "announcement_date": "2025-02-27",
+      "action_type": "SPECIAL_CASH_DIVIDEND",
+      "reference_id": "CA-special-cash-12",
+      "economic_event_id": "CA-special-cash-12",
+      "status": "COMPLETED",
+      "error": "",
+      "seconds": 66.5,
+      "score": {
+        "A": 0,
+        "B": 1,
+        "C": 0,
+        "D": 0,
+        "accuracy": 1.0,
+        "complete_with_status_issues": 0,
+        "evaluated": 1,
+        "event_found_fields_incomplete": 0,
+        "event_missing": 0,
+        "metric_version": "required-completeness-v1",
+        "passed": 1,
+        "value_and_status_passed": 1
+      },
+      "usage": {
+        "by_operation": {
+          "inspect_buyback_context": {
+            "cached": 4,
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          },
+          "inspect_merger_context": {
+            "cached": 4,
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          },
+          "inspect_special_dividend_context": {
+            "cached": 0,
+            "calls": 4,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          },
+          "route_ca_families": {
+            "cached": 1,
+            "calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          }
+        },
+        "cached_calls": 9,
+        "calls": 5,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "out": "E:\\work\\_UBS\\combined-ca-1218\\runs\\r18-daily-isolation\\o\\12_TCPC_2025-02-27"
+    },
+    {
+      "case": "16_AREB_2026-01-22",
+      "ticker": "AREB",
+      "announcement_date": "2026-01-22",
+      "action_type": "STOCK_SPLIT_REVERSE",
+      "reference_id": "CA-stock_split_reverse-14",
+      "economic_event_id": "CA-stock_split_reverse-14",
+      "status": "COMPLETED",
+      "error": "",
+      "seconds": 21.89,
+      "score": {
+        "A": 1,
+        "B": 0,
+        "C": 0,
+        "D": 0,
+        "accuracy": 1.0,
+        "complete_with_status_issues": 0,
+        "evaluated": 1,
+        "event_found_fields_incomplete": 0,
+        "event_missing": 0,
+        "metric_version": "required-completeness-v1",
+        "passed": 1,
+        "value_and_status_passed": 1
+      },
+      "usage": {
+        "by_operation": {
+          "inspect_buyback_context": {
+            "cached": 4,
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          },
+          "inspect_delisting_context": {
+            "cached": 4,
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          },
+          "inspect_dividend_context": {
+            "cached": 4,
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          },
+          "inspect_merger_context": {
+            "cached": 4,
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          },
+          "inspect_return_of_capital_context": {
+            "cached": 1,
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          },
+          "inspect_rights_issue_context": {
+            "cached": 4,
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          },
+          "inspect_spin_off_context": {
+            "cached": 4,
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          },
+          "inspect_split_context": {
+            "cached": 0,
+            "calls": 4,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          },
+          "inspect_stock_dividend_context": {
+            "cached": 4,
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          },
+          "route_ca_families": {
+            "cached": 1,
+            "calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          }
+        },
+        "cached_calls": 30,
+        "calls": 5,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "out": "E:\\work\\_UBS\\combined-ca-1218\\runs\\r18-daily-isolation\\o\\16_AREB_2026-01-22"
+    },
+    {
+      "case": "17_OGEN_2025-05-28",
+      "ticker": "OGEN",
+      "announcement_date": "2025-05-28",
+      "action_type": "STOCK_SPLIT_REVERSE",
+      "reference_id": "CA-stock_split_reverse-20",
+      "economic_event_id": "CA-stock_split_reverse-20",
+      "status": "COMPLETED",
+      "error": "",
+      "seconds": 16.45,
+      "score": {
+        "A": 1,
+        "B": 0,
+        "C": 0,
+        "D": 0,
+        "accuracy": 1.0,
+        "complete_with_status_issues": 0,
+        "evaluated": 1,
+        "event_found_fields_incomplete": 0,
+        "event_missing": 0,
+        "metric_version": "required-completeness-v1",
+        "passed": 1,
+        "value_and_status_passed": 1
+      },
+      "usage": {
+        "by_operation": {
+          "inspect_delisting_context": {
+            "cached": 1,
+            "calls": 2,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          },
+          "inspect_split_context": {
+            "cached": 0,
+            "calls": 3,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          },
+          "route_ca_families": {
+            "cached": 1,
+            "calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "skipped": 0
+          }
+        },
+        "cached_calls": 2,
+        "calls": 6,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "out": "E:\\work\\_UBS\\combined-ca-1218\\runs\\r18-daily-isolation\\o\\17_OGEN_2025-05-28"
+    }
+  ]
+}

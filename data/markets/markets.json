@@ -1,0 +1,1625 @@
+{
+ "schema_version": "1.0",
+ "generated_at": "2026-12-16T06:26:45Z",
+ "source": "User-provided market table (IMG_1592.HEIC): Country/market | Exchange/venue | RIC suffix",
+ "market_count": 25,
+ "ric_suffix_index": {
+  ".AX": "AU",
+  ".VI": "AT",
+  ".BR": "BE",
+  ".TO": "CA",
+  ".CO": "DK",
+  ".HE": "FI",
+  ".PA": "FR",
+  ".DE": "DE",
+  ".HK": "HK",
+  ".I": "IE",
+  ".MI": "IT",
+  ".T": "JP",
+  ".FU": "JP",
+  ".AS": "NL",
+  ".NZ": "NZ",
+  ".OL": "NO",
+  ".LS": "PT",
+  ".SI": "SG",
+  ".J": "ZA",
+  ".KS": "KR",
+  ".MC": "ES",
+  ".ST": "SE",
+  ".S": "CH",
+  ".TW": "TW",
+  ".L": "GB",
+  ".N": "US",
+  ".OQ": "US",
+  ".PK": "US"
+ },
+ "markets": [
+  {
+   "market_id": "AU",
+   "country": "Australia",
+   "iso3": "AUS",
+   "region": "Asia-Pacific",
+   "exchanges": [
+    {
+     "name": "ASX",
+     "ric_suffix": ".AX",
+     "mic": "XASX",
+     "primary": true
+    }
+   ],
+   "currency": "AUD",
+   "timezone": "Australia/Sydney",
+   "languages": [
+    "en"
+   ],
+   "regulator": "ASIC",
+   "sources": [
+    {
+     "name": "ASX announcements (legacy metadata endpoint)",
+     "url": "https://www.asx.com.au/asx/v2/statistics/announcements.do?by=asxCode&asxCode=BHP&timeframe=Y&year=2026",
+     "tier": "T1_EXCHANGE",
+     "role": "exchange_filing",
+     "notes": "metadata only; PDF resolver terms-gated"
+    },
+    {
+     "name": "ASX official dividends table",
+     "url": "https://www.asx.com.au/asx/v2/markets/dividends.do?asxCodes=bhp&by=asxCodes&view=all/1000",
+     "tier": "T1_EXCHANGE",
+     "role": "exchange_filing",
+     "notes": "ex/record/pay/type/franking; further info has declared currency/amount; BHP 99c is USD"
+    },
+    {
+     "name": "ASX Appendix 3A.1 PDF resolver",
+     "url": "https://www.asx.com.au/asx/v2/statistics/displayAnnouncement.do?display=pdf&idsId=03149953",
+     "tier": "T1_EXCHANGE",
+     "role": "exchange_filing",
+     "notes": "terms interstitial; commercial use needs ASX authority; not auto-accepted"
+    },
+    {
+     "name": "CBA dividend info + financial calendar + issuer-hosted 3A.1",
+     "url": "https://www.commbank.com.au/about-us/investors/dividend-information.html",
+     "tier": "T3_ISSUER_IR_LEAD",
+     "role": "issuer_ir",
+     "notes": "accessible; 21 Sep 3A.1 is update not declaration"
+    },
+    {
+     "name": "WBC dividend info + financial calendar + media release",
+     "url": "https://www.westpac.com.au/about-westpac/investor-centre/dividend-information/",
+     "tier": "T3_ISSUER_IR_LEAD",
+     "role": "issuer_ir",
+     "notes": "accessible; 3A.1 also at rns-pdf.londonstockexchange.com"
+    },
+    {
+     "name": "BHP IR dividends",
+     "url": "https://www.bhp.com/investor-hub/shareholder-information/dividends",
+     "tier": "T3_ISSUER_IR_LEAD",
+     "role": "issuer_ir",
+     "notes": "robots/Akamai 403; use SEC 6-K/20-F instead"
+    },
+    {
+     "name": "SEC EDGAR (BHP 6-K/20-F; CIK 811809)",
+     "url": "https://www.sec.gov/Archives/edgar/data/811809/000119312526355840/d54971d6k.htm",
+     "tier": "T1_SEC",
+     "role": "regulator_filing",
+     "notes": "BHP cross-listed; T1 amount/announcement/record"
+    }
+   ],
+   "coverage_status": "foundation",
+   "existing_assets": "",
+   "wave": 1,
+   "languages_primary": "en",
+   "ric_suffixes": [
+    ".AX"
+   ],
+   "exchanges_primary": [
+    "ASX"
+   ],
+   "settlement_cycle": "T+2",
+   "ex_record_offset_business_days": -1,
+   "approval_regime": "board (typically; verify)",
+   "typical_frequency": "semi-annual (some quarterly)",
+   "quote_unit_note": "AUD",
+   "key_traps": "ASX 3A.1 PDFs terms-gated (interstitial; not auto-accepted); use ASX official dividends table + announcement metadata (T1) and issuer IR (T3). BHP ASX 'Div Amount 99c' is USD declared, not AUD; dual-listing ex-dates differ (ASX 3 Sep, NYSE 4 Sep, JSE 1 Sep); BHP IR robots-blocked; CBA/WBC issuer pages + CBA-hosted 3A.1 update accessible.",
+   "adapter_strategy": "ASX announcements metadata + ASX official dividends table (T1_EXCHANGE) + issuer IR/issuer-hosted 3A.1 (T3) + SEC 6-K for BHP (T1_SEC); ex=record-1bd; no T2 needed",
+   "priority": "wave1"
+  },
+  {
+   "market_id": "AT",
+   "country": "Austria",
+   "iso3": "AUT",
+   "region": "Europe",
+   "exchanges": [
+    {
+     "name": "Vienna Stock Exchange",
+     "ric_suffix": ".VI",
+     "mic": "XWBO",
+     "primary": true
+    }
+   ],
+   "currency": "EUR",
+   "timezone": "Europe/Vienna",
+   "languages": [
+    "de"
+   ],
+   "regulator": "FMA",
+   "sources": [
+    {
+     "name": "Wiener Börse",
+     "url": "https://www.wienerborse.at/en/",
+     "tier": "T1",
+     "role": "exchange",
+     "notes": ""
+    },
+    {
+     "name": "Wiener Börse company disclosures",
+     "url": "https://www.wienerborse.at/en/company-disclosures/",
+     "tier": "T1",
+     "role": "exchange_filing",
+     "notes": ""
+    },
+    {
+     "name": "FMA",
+     "url": "https://www.fma.gv.at/",
+     "tier": "T1",
+     "role": "regulator",
+     "notes": ""
+    }
+   ],
+   "coverage_status": "foundation",
+   "existing_assets": "",
+   "wave": 2,
+   "languages_primary": "de",
+   "ric_suffixes": [
+    ".VI"
+   ],
+   "exchanges_primary": [
+    "Vienna Stock Exchange"
+   ],
+   "settlement_cycle": "T+2",
+   "ex_record_offset_business_days": -1,
+   "approval_regime": "AGM annual",
+   "typical_frequency": "annual",
+   "quote_unit_note": "EUR",
+   "key_traps": "exchange robots -> issuer IR; AGM; German formats; withholding 27.5%",
+   "adapter_strategy": "issuer IR + FMA; DE pack; AGM lifecycle",
+   "priority": "wave2"
+  },
+  {
+   "market_id": "BE",
+   "country": "Belgium",
+   "iso3": "BEL",
+   "region": "Europe",
+   "exchanges": [
+    {
+     "name": "Euronext Brussels",
+     "ric_suffix": ".BR",
+     "mic": "XBRU",
+     "primary": true
+    }
+   ],
+   "currency": "EUR",
+   "timezone": "Europe/Brussels",
+   "languages": [
+    "nl",
+    "fr",
+    "de"
+   ],
+   "regulator": "FSMA",
+   "sources": [
+    {
+     "name": "Euronext Brussels",
+     "url": "https://www.euronext.com/en/markets/brussels",
+     "tier": "T1",
+     "role": "exchange",
+     "notes": ""
+    },
+    {
+     "name": "FSMA",
+     "url": "https://www.fsma.be/en",
+     "tier": "T1",
+     "role": "regulator",
+     "notes": ""
+    }
+   ],
+   "coverage_status": "foundation",
+   "existing_assets": "",
+   "wave": 2,
+   "languages_primary": "nl",
+   "ric_suffixes": [
+    ".BR"
+   ],
+   "exchanges_primary": [
+    "Euronext Brussels"
+   ],
+   "settlement_cycle": "T+2",
+   "ex_record_offset_business_days": -1,
+   "approval_regime": "AGM annual / interim board",
+   "typical_frequency": "annual+interim",
+   "quote_unit_note": "EUR",
+   "key_traps": "AGM; coupon/ex-date; NL/FR/DE; withholding 30%; ex=record-1",
+   "adapter_strategy": "Euronext Brussels + issuer IR; NL/FR pack; AGM lifecycle",
+   "priority": "wave2"
+  },
+  {
+   "market_id": "CA",
+   "country": "Canada",
+   "iso3": "CAN",
+   "region": "North America",
+   "exchanges": [
+    {
+     "name": "Toronto Stock Exchange (TSX)",
+     "ric_suffix": ".TO",
+     "mic": "XTSE",
+     "primary": true
+    }
+   ],
+   "currency": "CAD",
+   "timezone": "America/Toronto",
+   "languages": [
+    "en",
+    "fr"
+   ],
+   "regulator": "CSA / SEC (cross-listed)",
+   "coverage_status": "pilot",
+   "existing_assets": "candidates: data/canada-gt-draft.json + data/canada-expanded-gt.json (37 verified); runner tools/run_canada_dividends.py; webapp CA 20 rows",
+   "sources": [
+    {
+     "name": "SEC EDGAR full-text/submissions",
+     "url": "https://www.sec.gov/edgar/search/",
+     "tier": "T1",
+     "role": "regulator_filing",
+     "notes": ""
+    },
+    {
+     "name": "SEDAR+",
+     "url": "https://www.sedarplus.ca/",
+     "tier": "T1",
+     "role": "regulator_filing",
+     "notes": "earlier probe: TLS/robots unreachable from this env"
+    },
+    {
+     "name": "TMX GraphQL quote",
+     "url": "https://money.tmx.com/graphql",
+     "tier": "T2",
+     "role": "exchange_quote",
+     "notes": "used as amount/pay cross-check; exDividendDate == record date in pilot",
+     "probe": "pilot_verified",
+     "probe_note": "T2 TMX GraphQL POST verified in Canada pilot (19/19 + 18/18 runner); GET probe not applicable"
+    },
+    {
+     "name": "Issuer IR/Q4 + official leads",
+     "url": "data/canada-ir-leads.json",
+     "tier": "T3",
+     "role": "issuer_ir",
+     "notes": "46/46 registry last_verified; Q4 + per-issuer leads",
+     "probe": "pilot_verified",
+     "probe_note": "local registry/leads artifact, not a URL"
+    }
+   ],
+   "wave": 0,
+   "languages_primary": "en",
+   "ric_suffixes": [
+    ".TO"
+   ],
+   "exchanges_primary": [
+    "Toronto Stock Exchange (TSX)"
+   ],
+   "settlement_cycle": "T+1",
+   "ex_record_offset_business_days": 0,
+   "approval_regime": "board",
+   "typical_frequency": "quarterly (REITs monthly)",
+   "quote_unit_note": "CAD",
+   "key_traps": "TMX ex=record due T+1; bilingual; USD-declaring issuers",
+   "adapter_strategy": "pilot existing; add currency/frequency; bilingual",
+   "priority": "pilot"
+  },
+  {
+   "market_id": "DK",
+   "country": "Denmark",
+   "iso3": "DNK",
+   "region": "Europe",
+   "exchanges": [
+    {
+     "name": "Nasdaq Copenhagen",
+     "ric_suffix": ".CO",
+     "mic": "XCSE",
+     "primary": true
+    }
+   ],
+   "currency": "DKK",
+   "timezone": "Europe/Copenhagen",
+   "languages": [
+    "da"
+   ],
+   "regulator": "Finanstilsynet",
+   "sources": [
+    {
+     "name": "Nasdaq Nordic",
+     "url": "https://www.nasdaqomxnordic.com/",
+     "tier": "T1",
+     "role": "exchange",
+     "notes": ""
+    },
+    {
+     "name": "Finanstilsynet",
+     "url": "https://www.finanstilsynet.dk/",
+     "tier": "T1",
+     "role": "regulator",
+     "notes": ""
+    }
+   ],
+   "coverage_status": "foundation",
+   "existing_assets": "",
+   "wave": 2,
+   "languages_primary": "da",
+   "ric_suffixes": [
+    ".CO"
+   ],
+   "exchanges_primary": [
+    "Nasdaq Copenhagen"
+   ],
+   "settlement_cycle": "T+2",
+   "ex_record_offset_business_days": -1,
+   "approval_regime": "AGM annual",
+   "typical_frequency": "annual/semi/quarterly (issuer-specific)",
+   "quote_unit_note": "DKK",
+   "key_traps": "AGM; ex-date; Danish formats; withholding 27/42%",
+   "adapter_strategy": "issuer IR/Q4 first; DA pack; AGM lifecycle",
+   "priority": "wave2"
+  },
+  {
+   "market_id": "FI",
+   "country": "Finland",
+   "iso3": "FIN",
+   "region": "Europe",
+   "exchanges": [
+    {
+     "name": "Nasdaq Helsinki",
+     "ric_suffix": ".HE",
+     "mic": "XHEL",
+     "primary": true
+    }
+   ],
+   "currency": "EUR",
+   "timezone": "Europe/Helsinki",
+   "languages": [
+    "fi",
+    "sv"
+   ],
+   "regulator": "FIN-FSA",
+   "sources": [
+    {
+     "name": "Nasdaq Nordic",
+     "url": "https://www.nasdaqomxnordic.com/",
+     "tier": "T1",
+     "role": "exchange",
+     "notes": ""
+    },
+    {
+     "name": "FIN-FSA",
+     "url": "https://www.finanssivalvonta.fi/en/",
+     "tier": "T1",
+     "role": "regulator",
+     "notes": ""
+    }
+   ],
+   "coverage_status": "foundation",
+   "existing_assets": "",
+   "wave": 2,
+   "languages_primary": "fi",
+   "ric_suffixes": [
+    ".HE"
+   ],
+   "exchanges_primary": [
+    "Nasdaq Helsinki"
+   ],
+   "settlement_cycle": "T+2",
+   "ex_record_offset_business_days": -1,
+   "approval_regime": "AGM annual",
+   "typical_frequency": "annual",
+   "quote_unit_note": "EUR",
+   "key_traps": "AGM; ex-date; FI/SV; withholding 25.5/30%",
+   "adapter_strategy": "issuer IR/Q4 first; FI/SV pack",
+   "priority": "wave2"
+  },
+  {
+   "market_id": "FR",
+   "country": "France",
+   "iso3": "FRA",
+   "region": "Europe",
+   "exchanges": [
+    {
+     "name": "Euronext Paris",
+     "ric_suffix": ".PA",
+     "mic": "XPAR",
+     "primary": true
+    }
+   ],
+   "currency": "EUR",
+   "timezone": "Europe/Paris",
+   "languages": [
+    "fr"
+   ],
+   "regulator": "AMF",
+   "sources": [
+    {
+     "name": "Euronext Paris",
+     "url": "https://www.euronext.com/en/markets/paris",
+     "tier": "T1",
+     "role": "exchange",
+     "notes": ""
+    },
+    {
+     "name": "AMF",
+     "url": "https://www.amf-france.org/en",
+     "tier": "T1",
+     "role": "regulator",
+     "notes": ""
+    }
+   ],
+   "coverage_status": "foundation",
+   "existing_assets": "",
+   "wave": 2,
+   "languages_primary": "fr",
+   "ric_suffixes": [
+    ".PA"
+   ],
+   "exchanges_primary": [
+    "Euronext Paris"
+   ],
+   "settlement_cycle": "T+2",
+   "ex_record_offset_business_days": -1,
+   "approval_regime": "AGM annual / board interim",
+   "typical_frequency": "annual+interim (some quarterly)",
+   "quote_unit_note": "EUR",
+   "key_traps": "AGM; ex after AGM; proposed vs approved; French formats; withholding",
+   "adapter_strategy": "Euronext/AMF + issuer IR; FR pack; AGM lifecycle",
+   "priority": "wave2"
+  },
+  {
+   "market_id": "DE",
+   "country": "Germany",
+   "iso3": "DEU",
+   "region": "Europe",
+   "exchanges": [
+    {
+     "name": "Xetra",
+     "ric_suffix": ".DE",
+     "mic": "XETR",
+     "primary": true
+    },
+    {
+     "name": "Börse Frankfurt",
+     "ric_suffix": ".DE",
+     "mic": "XFRA",
+     "primary": false
+    }
+   ],
+   "currency": "EUR",
+   "timezone": "Europe/Berlin",
+   "languages": [
+    "de"
+   ],
+   "regulator": "BaFin",
+   "sources": [
+    {
+     "name": "Deutsche Börse",
+     "url": "https://www.deutsche-boerse.com/",
+     "tier": "T1",
+     "role": "exchange",
+     "notes": ""
+    },
+    {
+     "name": "Börse Frankfurt",
+     "url": "https://www.boerse-frankfurt.de/",
+     "tier": "T1",
+     "role": "exchange",
+     "notes": ""
+    },
+    {
+     "name": "Bundesanzeiger",
+     "url": "https://www.bundesanzeiger.de/",
+     "tier": "T1",
+     "role": "regulator_filing",
+     "notes": ""
+    },
+    {
+     "name": "BaFin",
+     "url": "https://www.bafin.de/EN/",
+     "tier": "T1",
+     "role": "regulator",
+     "notes": ""
+    }
+   ],
+   "coverage_status": "foundation",
+   "existing_assets": "",
+   "wave": 2,
+   "languages_primary": "de",
+   "ric_suffixes": [
+    ".DE",
+    ".DE"
+   ],
+   "exchanges_primary": [
+    "Xetra"
+   ],
+   "settlement_cycle": "T+2",
+   "ex_record_offset_business_days": -1,
+   "approval_regime": "AGM annual",
+   "typical_frequency": "annual",
+   "quote_unit_note": "EUR",
+   "key_traps": "AGM technical record date != dividend record date; ex after AGM; German formats; withholding 26.375%",
+   "adapter_strategy": "issuer IR + exchange/regulator; DE pack; AGM lifecycle",
+   "priority": "wave2"
+  },
+  {
+   "market_id": "HK",
+   "country": "Hong Kong",
+   "iso3": "HKG",
+   "region": "Asia-Pacific",
+   "exchanges": [
+    {
+     "name": "HKEX",
+     "ric_suffix": ".HK",
+     "mic": "XHKG",
+     "primary": true
+    }
+   ],
+   "currency": "HKD",
+   "timezone": "Asia/Hong_Kong",
+   "languages": [
+    "zh",
+    "en"
+   ],
+   "regulator": "SFC",
+   "sources": [
+    {
+     "name": "HKEXnews title search API",
+     "url": "https://www1.hkexnews.hk/search/titleSearchServlet.do",
+     "tier": "T1_EXCHANGE",
+     "role": "exchange_filing",
+     "notes": "requires stockId from activestock_sehk_e.json; robots 404→allowed"
+    },
+    {
+     "name": "HKEXnews EF001/EF002 dividend announcement PDFs",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1027/2026102700176.pdf",
+     "tier": "T1_EXCHANGE",
+     "role": "exchange_filing",
+     "notes": "structured form: declared currency, ex/record/pay, approval, book close"
+    },
+    {
+     "name": "HSBC IR dividend timetable",
+     "url": "https://www.hsbc.com/investors/shareholder-and-dividend-information/dividend-information-and-timetable",
+     "tier": "T3_ISSUER_IR_LEAD",
+     "role": "issuer_ir",
+     "notes": "accessible; USD/HKD/GBP equivalents; HSBC dual-primary"
+    },
+    {
+     "name": "China Mobile IR dividend history",
+     "url": "https://www.chinamobileltd.com/en/ir/dividend.php",
+     "tier": "T3_ISSUER_IR_LEAD",
+     "role": "issuer_ir",
+     "notes": "accessible; RMB2.51 (HKD2.9003)"
+    },
+    {
+     "name": "SHKP IR dividend history",
+     "url": "https://www.shkp.com/en-US/investor-relations/stock-information/dividend-history",
+     "tier": "T3_ISSUER_IR_LEAD",
+     "role": "issuer_ir",
+     "notes": "accessible; FY2025/26 final HKD 2.93; AGM 5 Nov 2026"
+    },
+    {
+     "name": "HKEXnews annual results / AGM poll PDFs",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1105/2026110500744.pdf",
+     "tier": "T1_EXCHANGE",
+     "role": "exchange_filing",
+     "notes": "PDFKit fallback needed (no ToUnicode CMap)"
+    }
+   ],
+   "coverage_status": "foundation",
+   "existing_assets": "",
+   "wave": 1,
+   "languages_primary": "zh",
+   "ric_suffixes": [
+    ".HK"
+   ],
+   "exchanges_primary": [
+    "HKEX"
+   ],
+   "settlement_cycle": "T+2",
+   "ex_record_offset_business_days": -1,
+   "approval_regime": "final AGM / interim board",
+   "typical_frequency": "interim+final (semi-annual; some quarterly)",
+   "quote_unit_note": "HKD",
+   "key_traps": "ex-date is announced, not derived: book-close exceptions (CM ex 25 Aug/record 31 Aug 4bd; SHK ex 10 Nov/record 12 Nov 2bd); HSBC ex=record-1bd; AGM final (SHK approved 5 Nov) vs board-declared interim/quarterly (HSBC; China Mobile); declared currency differs from payment (HSBC USD→HKD 0.783194/GBP; China Mobile RMB 2.51→HKD 2.9003); 7 Dec rate update / 14 Aug updated form retain original announcement date; dual-primary HSBC 0005.HK vs HSBA.L; ADS ex-date differs.",
+   "adapter_strategy": "HKEXnews titleSearchServlet + EF001/EF002 structured dividend forms (T1_EXCHANGE) + issuer IR corroboration (HSBC/China Mobile/SHK); parse declared vs payment currency, approval date, book close; PDFKit fallback for results/AGM PDFs",
+   "priority": "wave1",
+   "ex_record_rule_note": "typical -1bd (T+2), but HK book close can put record 2–4bd after ex: China Mobile 2026 interim ex 25 Aug / record 31 Aug (4bd); SHK final ex 10 Nov / record 12 Nov (2bd); HSBC ex 5 Nov / record 6 Nov (-1bd). Always use announced ex-date; never derive from record."
+  },
+  {
+   "market_id": "IE",
+   "country": "Ireland",
+   "iso3": "IRL",
+   "region": "Europe",
+   "exchanges": [
+    {
+     "name": "Euronext Dublin",
+     "ric_suffix": ".I",
+     "mic": null,
+     "primary": true
+    }
+   ],
+   "mic_note": "verify ISO 10383 MIC (XDUB historical vs XMSM)",
+   "currency": "EUR",
+   "timezone": "Europe/Dublin",
+   "languages": [
+    "en",
+    "ga"
+   ],
+   "regulator": "Central Bank of Ireland",
+   "sources": [
+    {
+     "name": "Euronext Dublin",
+     "url": "https://www.euronext.com/en/markets/dublin",
+     "tier": "T1",
+     "role": "exchange",
+     "notes": ""
+    },
+    {
+     "name": "Central Bank of Ireland",
+     "url": "https://www.centralbank.ie/",
+     "tier": "T1",
+     "role": "regulator",
+     "notes": ""
+    }
+   ],
+   "coverage_status": "foundation",
+   "existing_assets": "",
+   "wave": 1,
+   "languages_primary": "en",
+   "ric_suffixes": [
+    ".I"
+   ],
+   "exchanges_primary": [
+    "Euronext Dublin"
+   ],
+   "settlement_cycle": "T+2",
+   "ex_record_offset_business_days": -1,
+   "approval_regime": "final AGM / interim board",
+   "typical_frequency": "semi-annual/annual",
+   "quote_unit_note": "EUR",
+   "key_traps": "MIC verify; ex=record-1; AGM final; few large payers",
+   "adapter_strategy": "Euronext Dublin notices + issuer IR",
+   "priority": "wave1"
+  },
+  {
+   "market_id": "IT",
+   "country": "Italy",
+   "iso3": "ITA",
+   "region": "Europe",
+   "exchanges": [
+    {
+     "name": "Borsa Italiana",
+     "ric_suffix": ".MI",
+     "mic": "XMIL",
+     "primary": true
+    }
+   ],
+   "currency": "EUR",
+   "timezone": "Europe/Rome",
+   "languages": [
+    "it"
+   ],
+   "regulator": "CONSOB",
+   "sources": [
+    {
+     "name": "Borsa Italiana",
+     "url": "https://www.borsaitaliana.it/",
+     "tier": "T1",
+     "role": "exchange",
+     "notes": ""
+    },
+    {
+     "name": "CONSOB",
+     "url": "https://www.consob.it/",
+     "tier": "T1",
+     "role": "regulator",
+     "notes": ""
+    },
+    {
+     "name": "1info regulated information",
+     "url": "https://www.1info.it/",
+     "tier": "T1",
+     "role": "regulator_filing",
+     "notes": ""
+    }
+   ],
+   "coverage_status": "foundation",
+   "existing_assets": "",
+   "wave": 2,
+   "languages_primary": "it",
+   "ric_suffixes": [
+    ".MI"
+   ],
+   "exchanges_primary": [
+    "Borsa Italiana"
+   ],
+   "settlement_cycle": "T+2",
+   "ex_record_offset_business_days": -1,
+   "approval_regime": "AGM annual / interim board",
+   "typical_frequency": "annual+interim",
+   "quote_unit_note": "EUR",
+   "key_traps": "AGM; ex=record-1; Italian formats; withholding 26%; savings shares",
+   "adapter_strategy": "Borsa/1info + issuer IR; IT pack; AGM lifecycle",
+   "priority": "wave2"
+  },
+  {
+   "market_id": "JP",
+   "country": "Japan",
+   "iso3": "JPN",
+   "region": "Asia-Pacific",
+   "exchanges": [
+    {
+     "name": "Tokyo Stock Exchange",
+     "ric_suffix": ".T",
+     "mic": "XTKS",
+     "primary": true
+    },
+    {
+     "name": "Fukuoka Stock Exchange",
+     "ric_suffix": ".FU",
+     "mic": "XFKA",
+     "primary": false
+    }
+   ],
+   "currency": "JPY",
+   "timezone": "Asia/Tokyo",
+   "languages": [
+    "ja"
+   ],
+   "regulator": "FSA / JPX",
+   "sources": [
+    {
+     "name": "JPX",
+     "url": "https://www.jpx.co.jp/english/",
+     "tier": "T1",
+     "role": "exchange",
+     "notes": ""
+    },
+    {
+     "name": "TDnet timely disclosures",
+     "url": "https://www.release.tdnet.info/inbs/I_main_00.html",
+     "tier": "T1",
+     "role": "exchange_filing",
+     "notes": ""
+    },
+    {
+     "name": "EDINET",
+     "url": "https://disclosure2.edinet-fsa.go.jp/",
+     "tier": "T1",
+     "role": "regulator_filing",
+     "notes": ""
+    },
+    {
+     "name": "FSA",
+     "url": "https://www.fsa.go.jp/en/",
+     "tier": "T1",
+     "role": "regulator",
+     "notes": ""
+    }
+   ],
+   "coverage_status": "foundation",
+   "existing_assets": "",
+   "wave": 3,
+   "languages_primary": "ja",
+   "ric_suffixes": [
+    ".T",
+    ".FU"
+   ],
+   "exchanges_primary": [
+    "Tokyo Stock Exchange"
+   ],
+   "settlement_cycle": "T+2",
+   "ex_record_offset_business_days": -1,
+   "approval_regime": "AGM final / board interim (varies)",
+   "typical_frequency": "annual+interim (some quarterly)",
+   "quote_unit_note": "JPY",
+   "key_traps": "record date fixed Mar31/Sep30 before amount; AGM; ex-rights=record-1, last cum=record-2; fiscal Mar",
+   "adapter_strategy": "issuer IR/TDnet alt/EDINET + JP date rules + AGM lifecycle",
+   "priority": "wave3"
+  },
+  {
+   "market_id": "NL",
+   "country": "Netherlands",
+   "iso3": "NLD",
+   "region": "Europe",
+   "exchanges": [
+    {
+     "name": "Euronext Amsterdam",
+     "ric_suffix": ".AS",
+     "mic": "XAMS",
+     "primary": true
+    }
+   ],
+   "currency": "EUR",
+   "timezone": "Europe/Amsterdam",
+   "languages": [
+    "nl",
+    "en"
+   ],
+   "regulator": "AFM",
+   "sources": [
+    {
+     "name": "Euronext Amsterdam",
+     "url": "https://www.euronext.com/en/markets/amsterdam",
+     "tier": "T1",
+     "role": "exchange",
+     "notes": ""
+    },
+    {
+     "name": "AFM",
+     "url": "https://www.afm.nl/en",
+     "tier": "T1",
+     "role": "regulator",
+     "notes": ""
+    }
+   ],
+   "coverage_status": "foundation",
+   "existing_assets": "",
+   "wave": 2,
+   "languages_primary": "nl",
+   "ric_suffixes": [
+    ".AS"
+   ],
+   "exchanges_primary": [
+    "Euronext Amsterdam"
+   ],
+   "settlement_cycle": "T+2",
+   "ex_record_offset_business_days": -1,
+   "approval_regime": "AGM annual / interim board",
+   "typical_frequency": "annual+interim (some quarterly)",
+   "quote_unit_note": "EUR",
+   "key_traps": "AGM; ex=record-1; EUR; withholding 15%; US-declaring issuers",
+   "adapter_strategy": "Euronext Amsterdam + issuer IR; NL/EN; AGM lifecycle",
+   "priority": "wave2"
+  },
+  {
+   "market_id": "NZ",
+   "country": "New Zealand",
+   "iso3": "NZL",
+   "region": "Asia-Pacific",
+   "exchanges": [
+    {
+     "name": "NZX",
+     "ric_suffix": ".NZ",
+     "mic": "XNZE",
+     "primary": true
+    }
+   ],
+   "currency": "NZD",
+   "timezone": "Pacific/Auckland",
+   "languages": [
+    "en",
+    "mi"
+   ],
+   "regulator": "FMA",
+   "sources": [
+    {
+     "name": "NZX",
+     "url": "https://www.nzx.com/",
+     "tier": "T1",
+     "role": "exchange",
+     "notes": ""
+    },
+    {
+     "name": "NZX announcements",
+     "url": "https://www.nzx.com/markets/NZSX/announcements",
+     "tier": "T1",
+     "role": "exchange_filing",
+     "notes": ""
+    },
+    {
+     "name": "FMA",
+     "url": "https://www.fma.govt.nz/",
+     "tier": "T1",
+     "role": "regulator",
+     "notes": ""
+    }
+   ],
+   "coverage_status": "foundation",
+   "existing_assets": "",
+   "wave": 1,
+   "languages_primary": "en",
+   "ric_suffixes": [
+    ".NZ"
+   ],
+   "exchanges_primary": [
+    "NZX"
+   ],
+   "settlement_cycle": "T+2",
+   "ex_record_offset_business_days": -1,
+   "approval_regime": "board",
+   "typical_frequency": "semi-annual (some quarterly)",
+   "quote_unit_note": "NZD",
+   "key_traps": "ex=record-1; imputation credits; small market",
+   "adapter_strategy": "NZX announcements adapter + issuer IR",
+   "priority": "wave1"
+  },
+  {
+   "market_id": "NO",
+   "country": "Norway",
+   "iso3": "NOR",
+   "region": "Europe",
+   "exchanges": [
+    {
+     "name": "Oslo Børs",
+     "ric_suffix": ".OL",
+     "mic": "XOSL",
+     "primary": true
+    }
+   ],
+   "currency": "NOK",
+   "timezone": "Europe/Oslo",
+   "languages": [
+    "no"
+   ],
+   "regulator": "Finanstilsynet",
+   "sources": [
+    {
+     "name": "Oslo Børs",
+     "url": "https://www.oslobors.no/",
+     "tier": "T1",
+     "role": "exchange",
+     "notes": ""
+    },
+    {
+     "name": "Euronext Oslo",
+     "url": "https://live.euronext.com/en/markets/oslo",
+     "tier": "T1",
+     "role": "exchange",
+     "notes": ""
+    },
+    {
+     "name": "Finanstilsynet",
+     "url": "https://www.finanstilsynet.no/",
+     "tier": "T1",
+     "role": "regulator",
+     "notes": ""
+    }
+   ],
+   "coverage_status": "foundation",
+   "existing_assets": "",
+   "wave": 2,
+   "languages_primary": "no",
+   "ric_suffixes": [
+    ".OL"
+   ],
+   "exchanges_primary": [
+    "Oslo Børs"
+   ],
+   "settlement_cycle": "T+2",
+   "ex_record_offset_business_days": -1,
+   "approval_regime": "AGM annual",
+   "typical_frequency": "quarterly/annual (issuer-specific)",
+   "quote_unit_note": "NOK",
+   "key_traps": "AGM; ex-date; Norwegian formats; withholding 25%",
+   "adapter_strategy": "Euronext Oslo + issuer IR; NO pack",
+   "priority": "wave2"
+  },
+  {
+   "market_id": "PT",
+   "country": "Portugal",
+   "iso3": "PRT",
+   "region": "Europe",
+   "exchanges": [
+    {
+     "name": "Euronext Lisbon",
+     "ric_suffix": ".LS",
+     "mic": "XLIS",
+     "primary": true
+    }
+   ],
+   "currency": "EUR",
+   "timezone": "Europe/Lisbon",
+   "languages": [
+    "pt"
+   ],
+   "regulator": "CMVM",
+   "sources": [
+    {
+     "name": "Euronext Lisbon",
+     "url": "https://www.euronext.com/en/markets/lisbon",
+     "tier": "T1",
+     "role": "exchange",
+     "notes": ""
+    },
+    {
+     "name": "CMVM",
+     "url": "https://www.cmvm.pt/",
+     "tier": "T1",
+     "role": "regulator",
+     "notes": ""
+    }
+   ],
+   "coverage_status": "foundation",
+   "existing_assets": "",
+   "wave": 2,
+   "languages_primary": "pt",
+   "ric_suffixes": [
+    ".LS"
+   ],
+   "exchanges_primary": [
+    "Euronext Lisbon"
+   ],
+   "settlement_cycle": "T+2",
+   "ex_record_offset_business_days": -1,
+   "approval_regime": "AGM annual",
+   "typical_frequency": "annual",
+   "quote_unit_note": "EUR",
+   "key_traps": "AGM; ex=record-1; Portuguese formats; withholding 28%",
+   "adapter_strategy": "Euronext/CMVM + issuer IR; PT pack",
+   "priority": "wave2"
+  },
+  {
+   "market_id": "SG",
+   "country": "Singapore",
+   "iso3": "SGP",
+   "region": "Asia-Pacific",
+   "exchanges": [
+    {
+     "name": "SGX",
+     "ric_suffix": ".SI",
+     "mic": "XSES",
+     "primary": true
+    }
+   ],
+   "currency": "SGD",
+   "timezone": "Asia/Singapore",
+   "languages": [
+    "en"
+   ],
+   "regulator": "MAS",
+   "sources": [
+    {
+     "name": "SGX",
+     "url": "https://www.sgx.com/",
+     "tier": "T1",
+     "role": "exchange",
+     "notes": ""
+    },
+    {
+     "name": "SGX company announcements",
+     "url": "https://www.sgx.com/securities/company-announcements",
+     "tier": "T1",
+     "role": "exchange_filing",
+     "notes": ""
+    },
+    {
+     "name": "MAS",
+     "url": "https://www.mas.gov.sg/",
+     "tier": "T1",
+     "role": "regulator",
+     "notes": ""
+    }
+   ],
+   "coverage_status": "foundation",
+   "existing_assets": "",
+   "wave": 1,
+   "languages_primary": "en",
+   "ric_suffixes": [
+    ".SI"
+   ],
+   "exchanges_primary": [
+    "SGX"
+   ],
+   "settlement_cycle": "T+2",
+   "ex_record_offset_business_days": -1,
+   "approval_regime": "final AGM / interim board",
+   "typical_frequency": "semi-annual/quarterly",
+   "quote_unit_note": "SGD",
+   "key_traps": "SGXNet blocked; ex=record-1; AGM final; CDP; no withholding",
+   "adapter_strategy": "issuer IR/Q4 + SGXNet alternative",
+   "priority": "wave1"
+  },
+  {
+   "market_id": "ZA",
+   "country": "South Africa",
+   "iso3": "ZAF",
+   "region": "Africa",
+   "exchanges": [
+    {
+     "name": "Johannesburg Stock Exchange (JSE)",
+     "ric_suffix": ".J",
+     "mic": "XJSE",
+     "primary": true
+    }
+   ],
+   "currency": "ZAR",
+   "timezone": "Africa/Johannesburg",
+   "languages": [
+    "en",
+    "af"
+   ],
+   "regulator": "FSCA",
+   "sources": [
+    {
+     "name": "JSE",
+     "url": "https://www.jse.co.za/",
+     "tier": "T1",
+     "role": "exchange",
+     "notes": ""
+    },
+    {
+     "name": "FSCA",
+     "url": "https://www.fsca.co.za/",
+     "tier": "T1",
+     "role": "regulator",
+     "notes": ""
+    }
+   ],
+   "coverage_status": "foundation",
+   "existing_assets": "",
+   "wave": 1,
+   "languages_primary": "en",
+   "ric_suffixes": [
+    ".J"
+   ],
+   "exchanges_primary": [
+    "Johannesburg Stock Exchange (JSE)"
+   ],
+   "settlement_cycle": "T+2 (JSE D-2 ex / D record)",
+   "ex_record_offset_business_days": -2,
+   "approval_regime": "board (verify)",
+   "typical_frequency": "annual/interim (some quarterly)",
+   "quote_unit_note": "ZAR",
+   "key_traps": "ex=record-2 (JSE timetable); SENS; NPN/ADR lines",
+   "adapter_strategy": "issuer IR/SENS + ex=record-2 rule",
+   "priority": "wave1"
+  },
+  {
+   "market_id": "KR",
+   "country": "South Korea",
+   "iso3": "KOR",
+   "region": "Asia-Pacific",
+   "exchanges": [
+    {
+     "name": "Korea Exchange (KRX)",
+     "ric_suffix": ".KS",
+     "mic": "XKRX",
+     "primary": true
+    }
+   ],
+   "currency": "KRW",
+   "timezone": "Asia/Seoul",
+   "languages": [
+    "ko"
+   ],
+   "regulator": "FSC / FSS",
+   "sources": [
+    {
+     "name": "KRX",
+     "url": "https://www.krx.co.kr/",
+     "tier": "T1",
+     "role": "exchange",
+     "notes": ""
+    },
+    {
+     "name": "DART",
+     "url": "https://dart.fss.or.kr/",
+     "tier": "T1",
+     "role": "regulator_filing",
+     "notes": ""
+    },
+    {
+     "name": "FSC",
+     "url": "https://www.fsc.go.kr/eng/",
+     "tier": "T1",
+     "role": "regulator",
+     "notes": ""
+    }
+   ],
+   "coverage_status": "foundation",
+   "existing_assets": "",
+   "wave": 3,
+   "languages_primary": "ko",
+   "ric_suffixes": [
+    ".KS"
+   ],
+   "exchanges_primary": [
+    "Korea Exchange (KRX)"
+   ],
+   "settlement_cycle": "T+2",
+   "ex_record_offset_business_days": -2,
+   "approval_regime": "AGM",
+   "typical_frequency": "annual+interim",
+   "quote_unit_note": "KRW",
+   "key_traps": "year-end record Dec 31, ex~Dec 29; AGM approval/payment Mar-Apr; preferred; ADRs; Korean DART",
+   "adapter_strategy": "DART adapter + issuer IR; ex=record-2 book-close; AGM lifecycle",
+   "priority": "wave3"
+  },
+  {
+   "market_id": "ES",
+   "country": "Spain",
+   "iso3": "ESP",
+   "region": "Europe",
+   "exchanges": [
+    {
+     "name": "BME Madrid",
+     "ric_suffix": ".MC",
+     "mic": "XMAD",
+     "primary": true
+    }
+   ],
+   "currency": "EUR",
+   "timezone": "Europe/Madrid",
+   "languages": [
+    "es"
+   ],
+   "regulator": "CNMV",
+   "sources": [
+    {
+     "name": "BME",
+     "url": "https://www.bolsasymercados.es/",
+     "tier": "T1",
+     "role": "exchange",
+     "notes": ""
+    },
+    {
+     "name": "CNMV",
+     "url": "https://www.cnmv.es/",
+     "tier": "T1",
+     "role": "regulator",
+     "notes": ""
+    }
+   ],
+   "coverage_status": "foundation",
+   "existing_assets": "",
+   "wave": 2,
+   "languages_primary": "es",
+   "ric_suffixes": [
+    ".MC"
+   ],
+   "exchanges_primary": [
+    "BME Madrid"
+   ],
+   "settlement_cycle": "T+2",
+   "ex_record_offset_business_days": -1,
+   "approval_regime": "AGM annual / interim board",
+   "typical_frequency": "annual+interim",
+   "quote_unit_note": "EUR",
+   "key_traps": "AGM; scrip dividends common in banks/utilities; withholding 19%; Spanish formats",
+   "adapter_strategy": "BME/issuer IR; ES pack; AGM+scrip",
+   "priority": "wave2"
+  },
+  {
+   "market_id": "SE",
+   "country": "Sweden",
+   "iso3": "SWE",
+   "region": "Europe",
+   "exchanges": [
+    {
+     "name": "Nasdaq Stockholm",
+     "ric_suffix": ".ST",
+     "mic": "XSTO",
+     "primary": true
+    }
+   ],
+   "currency": "SEK",
+   "timezone": "Europe/Stockholm",
+   "languages": [
+    "sv"
+   ],
+   "regulator": "Finansinspektionen",
+   "sources": [
+    {
+     "name": "Nasdaq Nordic",
+     "url": "https://www.nasdaqomxnordic.com/",
+     "tier": "T1",
+     "role": "exchange",
+     "notes": ""
+    },
+    {
+     "name": "Finansinspektionen",
+     "url": "https://www.fi.se/en/",
+     "tier": "T1",
+     "role": "regulator",
+     "notes": ""
+    }
+   ],
+   "coverage_status": "foundation",
+   "existing_assets": "",
+   "wave": 2,
+   "languages_primary": "sv",
+   "ric_suffixes": [
+    ".ST"
+   ],
+   "exchanges_primary": [
+    "Nasdaq Stockholm"
+   ],
+   "settlement_cycle": "T+2",
+   "ex_record_offset_business_days": -1,
+   "approval_regime": "AGM annual",
+   "typical_frequency": "annual (some quarterly)",
+   "quote_unit_note": "SEK",
+   "key_traps": "AGM; A/B class shares (VOLV-B.ST); Swedish formats; withholding 30%",
+   "adapter_strategy": "issuer IR + Nasdaq alt; SV pack; class mapping",
+   "priority": "wave2"
+  },
+  {
+   "market_id": "CH",
+   "country": "Switzerland",
+   "iso3": "CHE",
+   "region": "Europe",
+   "exchanges": [
+    {
+     "name": "SIX Swiss Exchange",
+     "ric_suffix": ".S",
+     "mic": "XSWX",
+     "primary": true
+    }
+   ],
+   "currency": "CHF",
+   "timezone": "Europe/Zurich",
+   "languages": [
+    "de",
+    "fr",
+    "it",
+    "en"
+   ],
+   "regulator": "FINMA",
+   "sources": [
+    {
+     "name": "SIX",
+     "url": "https://www.six-group.com/",
+     "tier": "T1",
+     "role": "exchange",
+     "notes": ""
+    },
+    {
+     "name": "FINMA",
+     "url": "https://www.finma.ch/en/",
+     "tier": "T1",
+     "role": "regulator",
+     "notes": ""
+    }
+   ],
+   "coverage_status": "foundation",
+   "existing_assets": "",
+   "wave": 2,
+   "languages_primary": "de",
+   "ric_suffixes": [
+    ".S"
+   ],
+   "exchanges_primary": [
+    "SIX Swiss Exchange"
+   ],
+   "settlement_cycle": "T+2",
+   "ex_record_offset_business_days": -1,
+   "approval_regime": "AGM annual",
+   "typical_frequency": "annual",
+   "quote_unit_note": "CHF",
+   "key_traps": "ex usually one trading day before record; AGM; CHF; withholding 35%; DE/FR/IT/EN",
+   "adapter_strategy": "SIX + issuer IR; multilingual; AGM lifecycle",
+   "priority": "wave2"
+  },
+  {
+   "market_id": "TW",
+   "country": "Taiwan",
+   "iso3": "TWN",
+   "region": "Asia-Pacific",
+   "exchanges": [
+    {
+     "name": "Taiwan Stock Exchange (TWSE)",
+     "ric_suffix": ".TW",
+     "mic": "XTAI",
+     "primary": true
+    }
+   ],
+   "currency": "TWD",
+   "timezone": "Asia/Taipei",
+   "languages": [
+    "zh"
+   ],
+   "regulator": "FSC",
+   "sources": [
+    {
+     "name": "TWSE",
+     "url": "https://www.twse.com.tw/en/",
+     "tier": "T1",
+     "role": "exchange",
+     "notes": ""
+    },
+    {
+     "name": "MOPS",
+     "url": "https://mops.twse.com.tw/mops/web/index",
+     "tier": "T1",
+     "role": "regulator_filing",
+     "notes": ""
+    },
+    {
+     "name": "FSC",
+     "url": "https://www.fsc.gov.tw/en/",
+     "tier": "T1",
+     "role": "regulator",
+     "notes": ""
+    }
+   ],
+   "coverage_status": "foundation",
+   "existing_assets": "",
+   "wave": 3,
+   "languages_primary": "zh",
+   "ric_suffixes": [
+    ".TW"
+   ],
+   "exchanges_primary": [
+    "Taiwan Stock Exchange (TWSE)"
+   ],
+   "settlement_cycle": "T+2",
+   "ex_record_offset_business_days": -2,
+   "approval_regime": "AGM",
+   "typical_frequency": "annual (some interim/semi)",
+   "quote_unit_note": "TWD",
+   "key_traps": "ex=record/book-close-2bd; AGM; cash+stock dividends bundled; Chinese; portals blocked",
+   "adapter_strategy": "issuer IR + alt APIs; zh extraction; ex=record-2; AGM lifecycle",
+   "priority": "wave3"
+  },
+  {
+   "market_id": "GB",
+   "country": "United Kingdom",
+   "iso3": "GBR",
+   "region": "Europe",
+   "exchanges": [
+    {
+     "name": "London Stock Exchange (LSE)",
+     "ric_suffix": ".L",
+     "mic": "XLON",
+     "primary": true
+    }
+   ],
+   "currency": "GBP",
+   "timezone": "Europe/London",
+   "languages": [
+    "en"
+   ],
+   "regulator": "FCA",
+   "sources": [
+    {
+     "name": "FCA National Storage Mechanism artefacts",
+     "url": "https://data.fca.org.uk/artefacts/NSM/RNS/c97c8495-94d5-4bdf-9821-dbc0621c54b6.html",
+     "tier": "T1_REGULATOR",
+     "role": "regulator_filing",
+     "notes": "robots allow (use=reference); static HTML/PDF; search UI/CSV only per FCA FAQ; API not permitted"
+    },
+    {
+     "name": "LSE RNS article pages",
+     "url": "https://www.londonstockexchange.com/en/news",
+     "tier": "T1_EXCHANGE",
+     "role": "exchange_filing",
+     "notes": "reachable with working CA bundle; terms review needed; apidata search robots 403"
+    },
+    {
+     "name": "HSBC IR dividend timetable",
+     "url": "https://www.hsbc.com/investors/shareholder-and-dividend-information/dividend-information-and-timetable",
+     "tier": "T3_ISSUER_IR_LEAD",
+     "role": "issuer_ir",
+     "notes": "accessible; best T3"
+    },
+    {
+     "name": "Shell IR dividend information model JSON",
+     "url": "https://www.shell.com/investors/dividend-information.model.json",
+     "tier": "T3_ISSUER_IR_LEAD",
+     "role": "issuer_ir",
+     "notes": "accessible; timetable fragment 503 intermittent"
+    },
+    {
+     "name": "Unilever IR",
+     "url": "https://www.unilever.com/investors/",
+     "tier": "T3_ISSUER_IR_LEAD",
+     "role": "issuer_ir",
+     "notes": "robots/Akamai 403; blocked; use NSM/LSE artefacts"
+    }
+   ],
+   "coverage_status": "foundation",
+   "existing_assets": "",
+   "wave": 1,
+   "languages_primary": "en",
+   "ric_suffixes": [
+    ".L"
+   ],
+   "exchanges_primary": [
+    "London Stock Exchange (LSE)"
+   ],
+   "settlement_cycle": "T+2 now; T+1 from 2027-10-11",
+   "ex_record_offset_business_days": -1,
+   "approval_regime": "final AGM / interim board",
+   "typical_frequency": "semi-annual (some quarterly)",
+   "quote_unit_note": "GBP/GBp (pence)",
+   "key_traps": "LSE/FCA earlier robots_blocked was TLS cert failure (Sectigo R46 missing), not robots: FCA NSM artefacts reachable (robots allow; use=reference); LSE RNS article pages reachable (terms/private-investor declaration to review; apidata search robots 403); FCA NSM search API not permitted programmatically per FAQ (UI/CSV only); Unilever IR 403 (Akamai); Shell/HSBC IR accessible. Final AGM / interim board; USD/EUR declarations (SHEL/HSBA USD; ULVR EUR with GBP equivalent); GBp/pence; T+2 until 2027-10-11 then T+1 ex=record.",
+   "adapter_strategy": "FCA NSM artefacts (T1_REGULATOR; operator-assisted UI/CSV discovery or pre-seeded URLs) + LSE RNS article pages/issuer IR (T3; terms review) + issuer IR for Shell/HSBC; do not automate FCA NSM search API without permission; fix TLS CA bundle before repo Fetcher use",
+   "priority": "wave1"
+  },
+  {
+   "market_id": "US",
+   "country": "United States",
+   "iso3": "USA",
+   "region": "North America",
+   "exchanges": [
+    {
+     "name": "NYSE",
+     "ric_suffix": ".N",
+     "mic": "XNYS",
+     "primary": true
+    },
+    {
+     "name": "Nasdaq",
+     "ric_suffix": ".OQ",
+     "mic": "XNAS",
+     "primary": true
+    },
+    {
+     "name": "OTC Pink",
+     "ric_suffix": ".PK",
+     "mic": null,
+     "primary": false
+    }
+   ],
+   "currency": "USD",
+   "timezone": "America/New_York",
+   "languages": [
+    "en"
+   ],
+   "regulator": "SEC",
+   "coverage_status": "pilot",
+   "existing_assets": "40 dividend benchmark (36/40) + 20 non-dividend PIT (family 20/20, PIT 18/18, full 12/20) + 80-row webapp; IR registry 46/46",
+   "sources": [
+    {
+     "name": "SEC EDGAR full-text/submissions",
+     "url": "https://www.sec.gov/edgar/search/",
+     "tier": "T1",
+     "role": "regulator_filing",
+     "notes": ""
+    },
+    {
+     "name": "NYSE",
+     "url": "https://www.nyse.com/",
+     "tier": "T1",
+     "role": "exchange",
+     "notes": ""
+    },
+    {
+     "name": "Nasdaq",
+     "url": "https://www.nasdaq.com/",
+     "tier": "T1",
+     "role": "exchange",
+     "notes": ""
+    },
+    {
+     "name": "OTC Markets",
+     "url": "https://www.otcmarkets.com/",
+     "tier": "T1",
+     "role": "exchange",
+     "notes": ""
+    }
+   ],
+   "wave": 0,
+   "languages_primary": "en",
+   "ric_suffixes": [
+    ".N",
+    ".OQ",
+    ".PK"
+   ],
+   "exchanges_primary": [
+    "NYSE",
+    "Nasdaq"
+   ],
+   "settlement_cycle": "T+1",
+   "ex_record_offset_business_days": 0,
+   "approval_regime": "board",
+   "typical_frequency": "quarterly (REITs monthly; specials)",
+   "quote_unit_note": "USD",
+   "key_traps": "ex=record (FINRA 11140); ADRs/OTC differ; special vs regular",
+   "adapter_strategy": "SEC adapter (existing)+IR+ADR mapping",
+   "priority": "pilot"
+  }
+ ],
+ "playbook": "data/markets/market-playbooks.csv"
+}

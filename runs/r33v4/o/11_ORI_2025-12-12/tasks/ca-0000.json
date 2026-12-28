@@ -1,0 +1,459 @@
+{
+  "cases": [
+    {
+      "action_type": "SPECIAL_CASH_DIVIDEND",
+      "case_id": "91f7101d08ff40e7b0f8e758304d1ea867414c89ddd253985d415584e589995c",
+      "documents": [
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "context_assessment": {
+            "action_type": "SPECIAL_CASH_DIVIDEND",
+            "cached": false,
+            "called": true,
+            "document_sha256": "0f4e7798c8a09761fdc55d53d503b20d210ef181585abd4dcec1ed2087ed17c4",
+            "field_rejections": {
+              "currency": [
+                "currency_not_in_phrase"
+              ]
+            },
+            "input_tokens": 595,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "ex_date"
+            ],
+            "output_tokens": 153,
+            "prompt_sha256": "fcd449591c1c367ea43c983e6e70691d9095f43a60604ddc13caf2b4ff0c05cd",
+            "proposed_terms": {
+              "amount_per_share": {
+                "alignment": "model_field_quote",
+                "quote": "$2.50 per common share",
+                "span": [
+                  2237,
+                  2259
+                ],
+                "value": "2.50"
+              },
+              "payment_date": {
+                "alignment": "model_field_quote",
+                "quote": "January 14, 2026",
+                "span": [
+                  2274,
+                  2290
+                ],
+                "value": "2026-01-14"
+              },
+              "record_date": {
+                "alignment": "model_field_quote",
+                "quote": "January 2, 2026",
+                "span": [
+                  2320,
+                  2335
+                ],
+                "value": "2026-01-02"
+              }
+            },
+            "quote": "On December 12, 2025, the Board of Directors of Old Republic International Corporation (the “Company”) declared a special cash dividend of $2.50 per common share to be paid on January 14, 2026 to shareholders of record on January 2, 2026.",
+            "rejected_terms": [
+              "currency:currency_not_in_phrase"
+            ],
+            "span": [
+              2098,
+              2336
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "df7e29b66771441f84409fef424c623b"
+          },
+          "document_review": {
+            "receipt_id": "df7e29b66771441f84409fef424c623b",
+            "route": "SPECIAL_CASH_DIVIDEND",
+            "status": "completed"
+          },
+          "issues": [
+            "model_grounding_incomplete"
+          ],
+          "missing_terms": [],
+          "model_events": [
+            {
+              "component": "special_dividend",
+              "fields": {
+                "amount_per_share": {
+                  "value": "2.50"
+                },
+                "payment_date": {
+                  "value": "2026-01-14"
+                },
+                "record_date": {
+                  "value": "2026-01-02"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "publication_date": "2025-12-12",
+          "rule_events": [
+            {
+              "component": "special_dividend",
+              "fields": {
+                "amount_per_share": {
+                  "value": "2.50"
+                },
+                "currency": {
+                  "value": "USD"
+                },
+                "currency_basis": {
+                  "value": "symbol_derived"
+                },
+                "is_special": {
+                  "value": true
+                },
+                "payment_date": {
+                  "value": "2026-01-14"
+                },
+                "record_date": {
+                  "value": "2026-01-02"
+                },
+                "share_class": {
+                  "value": "COMMON"
+                },
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "0f4e7798c8a09761fdc55d53d503b20d210ef181585abd4dcec1ed2087ed17c4",
+          "url": "https://www.sec.gov/Archives/edgar/data/74260/000007426025000166/ori-20251212.htm"
+        },
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "context_assessment": {
+            "action_type": "SPECIAL_CASH_DIVIDEND",
+            "cached": false,
+            "called": true,
+            "document_sha256": "f3b92d6009f44dad6c154b854ea97db613a0faa505bc577a79f8e5ad27f1f929",
+            "field_rejections": {},
+            "input_tokens": 529,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "ex_date"
+            ],
+            "output_tokens": 153,
+            "prompt_sha256": "d1d239c03296e236485df96724b92288c884b55a482d39d3a5ac31993828235e",
+            "proposed_terms": {
+              "amount_per_share": {
+                "alignment": "model_field_quote",
+                "quote": "special cash dividend of $2.50 per share",
+                "span": [
+                  267,
+                  307
+                ],
+                "value": "2.50"
+              },
+              "currency": {
+                "alignment": "model_field_quote",
+                "quote": "$2.50",
+                "span": [
+                  292,
+                  297
+                ],
+                "value": "USD"
+              },
+              "payment_date": {
+                "alignment": "model_field_quote",
+                "quote": "payable on January 14, 2026",
+                "span": [
+                  334,
+                  361
+                ],
+                "value": "2026-01-14"
+              },
+              "record_date": {
+                "alignment": "model_field_quote",
+                "quote": "shareholders of record on January 2, 2026",
+                "span": [
+                  365,
+                  406
+                ],
+                "value": "2026-01-02"
+              }
+            },
+            "quote": "today announced that its Board of Directors has declared a special cash dividend of $2.50 per share. This special dividend is payable on January 14, 2026 to shareholders of record on January 2, 2026",
+            "rejected_terms": [],
+            "span": [
+              208,
+              406
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "dee77e9955db41e886a6b034fca75802"
+          },
+          "document_review": {
+            "receipt_id": "dee77e9955db41e886a6b034fca75802",
+            "route": "SPECIAL_CASH_DIVIDEND",
+            "status": "completed"
+          },
+          "issues": [],
+          "missing_terms": [],
+          "model_events": [
+            {
+              "component": "special_dividend",
+              "fields": {
+                "amount_per_share": {
+                  "value": "2.50"
+                },
+                "currency": {
+                  "value": "USD"
+                },
+                "payment_date": {
+                  "value": "2026-01-14"
+                },
+                "record_date": {
+                  "value": "2026-01-02"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "publication_date": "2025-12-12",
+          "rule_events": [
+            {
+              "component": "special_dividend",
+              "fields": {
+                "amount_per_share": {
+                  "value": "2.50"
+                },
+                "currency": {
+                  "value": "USD"
+                },
+                "currency_basis": {
+                  "value": "symbol_derived"
+                },
+                "is_special": {
+                  "value": true
+                },
+                "payment_date": {
+                  "value": "2026-01-14"
+                },
+                "record_date": {
+                  "value": "2026-01-02"
+                },
+                "share_class": {
+                  "value": "COMMON"
+                },
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "f3b92d6009f44dad6c154b854ea97db613a0faa505bc577a79f8e5ad27f1f929",
+          "url": "https://www.sec.gov/Archives/edgar/data/74260/000007426025000166/pressrelease-specialdivi.htm"
+        }
+      ],
+      "issues": [
+        {
+          "reason": "model_grounding_incomplete",
+          "sha256": "0f4e7798c8a09761fdc55d53d503b20d210ef181585abd4dcec1ed2087ed17c4",
+          "url": "https://www.sec.gov/Archives/edgar/data/74260/000007426025000166/ori-20251212.htm"
+        }
+      ],
+      "latest_known_candidate_publication": "2025-12-12",
+      "official_verdict": null,
+      "research_audit_head": "67ac8efb7a977d5f630b02188a956c7be459dfc71502cd985b5f3328a0359182",
+      "research_followup": {
+        "action": "find_corroborating_official_terms",
+        "document": "0f4e7798c8a09761fdc55d53d503b20d210ef181585abd4dcec1ed2087ed17c4",
+        "event_key": "0a03468b6dae54b90bc0958dee3f71650769eca8f3842b73969a1be8c2588905",
+        "fields": {
+          "amount_per_share": "2.50",
+          "currency": "USD",
+          "currency_basis": "symbol_derived",
+          "is_special": true,
+          "payment_date": "2026-01-14",
+          "record_date": "2026-01-02",
+          "share_class": "COMMON",
+          "status": "announced"
+        },
+        "missing": [
+          "ex_date"
+        ],
+        "published": "2025-12-12"
+      },
+      "scope_complete": false,
+      "search_continuation": {
+        "blocked_hosts": [],
+        "frontier": [],
+        "state": "waiting_sources"
+      },
+      "search_stop": "no_new_permitted_leads",
+      "state": "human_review_required",
+      "ticker": "ORI",
+      "window": [
+        "2025-12-12",
+        "2025-12-12"
+      ]
+    }
+  ],
+  "cohort": "source_backed",
+  "company_name": "OLD REPUBLIC INTERNATIONAL CORP",
+  "completed_at": "2026-12-22T07:28:29Z",
+  "discovery": "SEC_FILINGS",
+  "documents": [
+    {
+      "filed": "2025-12-12",
+      "form": "8-K",
+      "sha256": "0f4e7798c8a09761fdc55d53d503b20d210ef181585abd4dcec1ed2087ed17c4",
+      "url": "https://www.sec.gov/Archives/edgar/data/74260/000007426025000166/ori-20251212.htm"
+    },
+    {
+      "filed": "2025-12-12",
+      "form": "8-K",
+      "sha256": "f3b92d6009f44dad6c154b854ea97db613a0faa505bc577a79f8e5ad27f1f929",
+      "url": "https://www.sec.gov/Archives/edgar/data/74260/000007426025000166/pressrelease-specialdivi.htm"
+    }
+  ],
+  "duration_s": 15.63,
+  "family_runs": [
+    {
+      "action_type": "SPECIAL_CASH_DIVIDEND",
+      "case_state": "human_review_required",
+      "fields_found": [
+        "amount_per_share",
+        "currency",
+        "is_special",
+        "issuer_identity",
+        "payment_date",
+        "record_date",
+        "share_class",
+        "status"
+      ],
+      "final_candidates": 2,
+      "issues": [
+        "model_grounding_incomplete"
+      ],
+      "research_actions": 0,
+      "research_error": "",
+      "research_status": "ran",
+      "research_stop": "no_new_permitted_leads",
+      "seeded_candidates": 2
+    }
+  ],
+  "input": {
+    "announcement_date": "2025-12-12",
+    "task_id": "ca-0000",
+    "ticker": "ORI"
+  },
+  "predictions": [
+    {
+      "action_type": "SPECIAL_CASH_DIVIDEND",
+      "case_state": "human_review_required",
+      "confidence": {
+        "derived_fields": [
+          "currency"
+        ],
+        "direct_evidence": false,
+        "evidence_authority": "includes_derived",
+        "level": "MEDIUM"
+      },
+      "currency_basis": "symbol_derived",
+      "direct_evidence": false,
+      "evidence_authority": "includes_derived",
+      "ex_date_basis": null,
+      "field_basis": {
+        "currency": "symbol_derived"
+      },
+      "field_status": {
+        "amount_per_share": "PRESENT",
+        "currency": "DERIVED",
+        "ex_date": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+        "is_special": "PRESENT",
+        "issuer_identity": "PRESENT",
+        "payment_date": "PRESENT",
+        "record_date": "PRESENT",
+        "share_class": "PRESENT",
+        "status": "PRESENT"
+      },
+      "fields": {
+        "amount_per_share": "2.50",
+        "currency": "USD",
+        "ex_date": null,
+        "is_special": true,
+        "issuer_identity": {
+          "cik": "0000074260",
+          "name": "OLD REPUBLIC INTERNATIONAL CORP",
+          "ticker": "ORI"
+        },
+        "payment_date": "2026-01-14",
+        "record_date": "2026-01-02",
+        "share_class": "COMMON",
+        "status": "announced"
+      },
+      "issues": [
+        "model_grounding_incomplete"
+      ],
+      "origin": "llm+rule",
+      "quotes": {
+        "amount_per_share": "$2.50 per common share",
+        "currency": "$2.50",
+        "payment_date": "January 14, 2026",
+        "record_date": "January 2, 2026",
+        "status": " Old Republic International Corporation (NYSE: ORI) – today announced that its Board of Directors has declared a special cash div"
+      },
+      "sources": [
+        {
+          "filed": "2025-12-12",
+          "form": "REGULATOR",
+          "sha256": "0f4e7798c8a09761fdc55d53d503b20d210ef181585abd4dcec1ed2087ed17c4",
+          "url": "https://www.sec.gov/Archives/edgar/data/74260/000007426025000166/ori-20251212.htm"
+        },
+        {
+          "filed": "2025-12-12",
+          "form": "REGULATOR",
+          "sha256": "f3b92d6009f44dad6c154b854ea97db613a0faa505bc577a79f8e5ad27f1f929",
+          "url": "https://www.sec.gov/Archives/edgar/data/74260/000007426025000166/pressrelease-specialdivi.htm"
+        }
+      ],
+      "verdict_log": {
+        "amount_per_share": "confirmed",
+        "currency": "confirmed",
+        "payment_date": "confirmed",
+        "record_date": "confirmed"
+      }
+    }
+  ],
+  "routing": {
+    "families": [
+      "SPECIAL_CASH_DIVIDEND"
+    ],
+    "reasons": [
+      "routed:SPECIAL_CASH_DIVIDEND"
+    ],
+    "router_mode": "deterministic+llm",
+    "router_receipt": {
+      "cached": false,
+      "called": true,
+      "families": [
+        "SPECIAL_CASH_DIVIDEND"
+      ],
+      "input_tokens": 839,
+      "model_id": "deepseek-v4.1-flash",
+      "output_tokens": 47,
+      "reason": "8-K announces a newly declared special cash dividend of $2.50 per share; no regular dividend or new buyback authorization disclosed.",
+      "status": "ok",
+      "usage_event_id": "3eca52b7a0f042958301a7df3ee6152d"
+    },
+    "scores": {
+      "BUYBACK_OR_TENDER": 5.5,
+      "MERGER_AND_ACQUISITION": 4.0,
+      "SPECIAL_CASH_DIVIDEND": 13.5
+    }
+  },
+  "task_id": "ca-0000",
+  "window": [
+    "2025-12-12",
+    "2025-12-12"
+  ]
+}

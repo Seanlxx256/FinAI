@@ -1,0 +1,212 @@
+{
+  "cases": [
+    {
+      "action_type": "RETURN_OF_CAPITAL",
+      "case_id": "1545773e41e57295830c592fd54f8b5ca9c92e7a685fd2ad07fb57280f3da05c",
+      "documents": [
+        {
+          "action_type": "RETURN_OF_CAPITAL",
+          "context_assessment": {
+            "action_type": "RETURN_OF_CAPITAL",
+            "cached": false,
+            "called": true,
+            "document_sha256": "bd393009f84139791149ccf323f0a063f151ee81aafbc210ee66311e2c62a994",
+            "field_rejections": {},
+            "input_tokens": 874,
+            "kind": "unclear",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "amount_per_share",
+              "currency",
+              "distribution_nature",
+              "ex_date",
+              "official_capital_return_classification",
+              "record_date"
+            ],
+            "output_tokens": 129,
+            "prompt_sha256": "8800e7b7ed7228dfa8ddc6dbf891dd41d069f2bef70aed9f2dd458ddb47ca53e",
+            "proposed_terms": {},
+            "quote": "UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM 8-K CURRENT REPORT PURSUANT TO SECTION 13 OR 15(D) OF THE SECURITIES EXCHANGE ACT OF 1934 Date of Report (date of earliest event reported): January 27, 2026 ASHFORD HOSPITALITY TRUST, INC.",
+            "rejected_terms": [],
+            "span": [
+              463,
+              728
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "2104ce75cf8e42a9a6456191c8100e99"
+          },
+          "document_review": {
+            "receipt_id": "2104ce75cf8e42a9a6456191c8100e99",
+            "route": "RETURN_OF_CAPITAL",
+            "status": "completed"
+          },
+          "issues": [
+            "terms_incomplete"
+          ],
+          "missing_terms": [
+            "amount_per_share",
+            "currency",
+            "ex_date"
+          ],
+          "model_events": [],
+          "publication_date": "2026-01-27",
+          "rule_events": [
+            {
+              "component": "return_of_capital",
+              "fields": {
+                "distribution_nature": {
+                  "value": "return_of_capital_tax_character"
+                },
+                "official_capital_return_classification": {
+                  "value": "return_of_capital_tax_character"
+                },
+                "share_class": {
+                  "value": "COMMON"
+                },
+                "status": {
+                  "value": "reported"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "bd393009f84139791149ccf323f0a063f151ee81aafbc210ee66311e2c62a994",
+          "url": "https://www.sec.gov/Archives/edgar/data/1232582/000123258226000008/aht-20260127.htm"
+        },
+        {
+          "action_type": "RETURN_OF_CAPITAL",
+          "context_assessment": {
+            "action_type": "RETURN_OF_CAPITAL",
+            "cached": false,
+            "called": true,
+            "document_sha256": "18f11d2d77490e7b86a0ddf50c3c55e082a7379526904f95c137682b440915e3",
+            "field_rejections": {},
+            "input_tokens": 941,
+            "kind": "historical",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "amount_per_share",
+              "currency",
+              "distribution_nature",
+              "ex_date",
+              "official_capital_return_classification",
+              "record_date"
+            ],
+            "output_tokens": 122,
+            "prompt_sha256": "b5a16a2e9c7e4c71c5c9d7dd5f7cfbd92590ec4d073c29798c619e9e2e2e9ac0",
+            "proposed_terms": {},
+            "quote": "mpany paid on January 15, 2025 to stockholders of record as of December 31, 2024 are reportable in 2025. The preferred distributions declared to stockholders of record as of December 31, 2025 remain unpaid, will be paid as soon as practicable, and we expect that they will be reported in the year of payment.",
+            "rejected_terms": [],
+            "span": [
+              761,
+              1069
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "4650192a6f8e4e52b562df265b5054b3"
+          },
+          "document_review": {
+            "receipt_id": "4650192a6f8e4e52b562df265b5054b3",
+            "route": "RETURN_OF_CAPITAL",
+            "status": "completed"
+          },
+          "issues": [
+            "rule_model_conflict",
+            "terms_incomplete"
+          ],
+          "missing_terms": [
+            "amount_per_share",
+            "ex_date"
+          ],
+          "model_events": [],
+          "publication_date": "2026-01-27",
+          "rule_events": [
+            {
+              "component": "return_of_capital",
+              "fields": {
+                "currency": {
+                  "value": "USD"
+                },
+                "currency_basis": {
+                  "value": "symbol_derived"
+                },
+                "distribution_nature": {
+                  "value": "return_of_capital_tax_character"
+                },
+                "official_capital_return_classification": {
+                  "value": "return_of_capital_tax_character"
+                },
+                "share_class": {
+                  "value": "PREFERRED"
+                },
+                "status": {
+                  "value": "reported"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "18f11d2d77490e7b86a0ddf50c3c55e082a7379526904f95c137682b440915e3",
+          "url": "https://www.sec.gov/Archives/edgar/data/1232582/000123258226000008/aht2025q4-dividendtaxrepor.htm"
+        }
+      ],
+      "issues": [
+        {
+          "reason": "terms_incomplete",
+          "sha256": "bd393009f84139791149ccf323f0a063f151ee81aafbc210ee66311e2c62a994",
+          "url": "https://www.sec.gov/Archives/edgar/data/1232582/000123258226000008/aht-20260127.htm"
+        },
+        {
+          "reason": "rule_model_conflict",
+          "sha256": "18f11d2d77490e7b86a0ddf50c3c55e082a7379526904f95c137682b440915e3",
+          "url": "https://www.sec.gov/Archives/edgar/data/1232582/000123258226000008/aht2025q4-dividendtaxrepor.htm"
+        },
+        {
+          "reason": "terms_incomplete",
+          "sha256": "18f11d2d77490e7b86a0ddf50c3c55e082a7379526904f95c137682b440915e3",
+          "url": "https://www.sec.gov/Archives/edgar/data/1232582/000123258226000008/aht2025q4-dividendtaxrepor.htm"
+        }
+      ],
+      "latest_known_candidate_publication": "2026-01-27",
+      "official_verdict": null,
+      "open_review_ids": [
+        "0e2c002d2f9147463583de8409e2d43cf3d876eca0e518a828013439ec1ddc29",
+        "a24d24b8f8e48e35aec26e1dcfbb0d49f42d1b6215068d119e9eafa0209ed5f8",
+        "ef797fd88392c6f8058f6e249f5fb14bdeaf190d3af46a641b721e976a93bfbb"
+      ],
+      "research_audit_head": "d7b4d5f803d49596b2de135f1b30b491c71c6150ccbdacf8d180ad051e4567ac",
+      "research_followup": {
+        "action": "find_corroborating_official_terms",
+        "document": "bd393009f84139791149ccf323f0a063f151ee81aafbc210ee66311e2c62a994",
+        "event_key": "c779aa17e63d43d628dfcfcbe8a5f5ed9d2777df3ff8c4f6f39a25360cdae20f",
+        "fields": {
+          "currency": "USD",
+          "currency_basis": "symbol_derived",
+          "distribution_nature": "return_of_capital_tax_character",
+          "official_capital_return_classification": "return_of_capital_tax_character",
+          "share_class": "COMMON",
+          "status": "reported"
+        },
+        "missing": [
+          "amount_per_share",
+          "ex_date"
+        ],
+        "published": "2026-01-27"
+      },
+      "revision": "cbdb2282dc14fbddbb4745bf2b33076afaca4897e49b7fe4ee236a180a2c81ff",
+      "scope_complete": false,
+      "search_continuation": {
+        "blocked_hosts": [],
+        "frontier": [],
+        "state": "waiting_sources"
+      },
+      "search_stop": "no_new_permitted_leads",
+      "state": "human_review_required",
+      "ticker": "AHT",
+      "window": [
+        "2026-01-27",
+        "2026-01-27"
+      ]
+    }
+  ],
+  "task_count": 1
+}

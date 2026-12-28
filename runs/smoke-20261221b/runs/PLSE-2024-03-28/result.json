@@ -1,0 +1,389 @@
+{
+  "run_id": "ef0c4985-e00b-41a7-a0ca-f78d21d1cdd4",
+  "model_id": "deepseek-v4.1-flash",
+  "mode": "announcement",
+  "ticker": "PLSE",
+  "start": "2024-03-28",
+  "end": "2024-03-28",
+  "policy": {
+    "version": "sample-shared-core-v1",
+    "required_sources": [
+      "sec"
+    ],
+    "issuers": {
+      "PLSE": {}
+    }
+  },
+  "run_mode": "live_original_full_chain",
+  "implementation_sha256": "f9b2a9139d042ad6c84ece0b1c13aaab9fcb3f3c01810fa27b52156c71cd0160",
+  "model_mode": "required",
+  "max_requests": 35,
+  "max_model_calls": 8,
+  "max_model_tokens": 20000,
+  "max_research_actions": 4,
+  "max_research_plans": 2,
+  "max_research_seconds": 30.0,
+  "sweeps": [
+    {
+      "sweep_id": "ef0c4985-e00b-41a7-a0ca-f78d21d1cdd4:PLSE:2024-03-28",
+      "ticker": "PLSE",
+      "cutoff": "2024-03-28",
+      "policy_version": "sample-shared-core-v1",
+      "events_as_of": [],
+      "coverage_state": "PARTIAL",
+      "disclosure_result": "PENDING_REVIEW",
+      "missing_sources": [
+        "sec",
+        "issuer_official"
+      ],
+      "pending_candidates": 1,
+      "message": "Pending review; coverage incomplete.",
+      "documents_checked": 3,
+      "new_announcements": 0,
+      "event_updates": 0,
+      "raw_predictions": [
+        {
+          "action_type": "RIGHTS_ISSUE",
+          "fields": {
+            "currency": "USD",
+            "status": "announced",
+            "subscription_ratio": "pro rata",
+            "issuer_identity": {
+              "ticker": "PLSE",
+              "cik": "0001625101",
+              "name": "PULSE BIOSCIENCES, INC."
+            }
+          },
+          "field_status": {
+            "subscription_price": "UNRESOLVED",
+            "subscription_ratio": "PRESENT",
+            "currency": "DERIVED",
+            "ex_date": "UNRESOLVED",
+            "issuer_identity": "PRESENT",
+            "status": "PRESENT"
+          },
+          "field_evidence": {
+            "currency": {
+              "document_id": "67ed8e7985d4a3a974e3c072d69fd29be8c253f55c3954b70e10aa872762c9d2",
+              "quote": "$10.00 per Unit",
+              "span": [
+                3703,
+                3718
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1625101/000143774924009831/plse20240327_8k.htm",
+              "source_published_at": "2024-03-28",
+              "text_sha256": "cd903e409f2f024a248c0a524b065f73a13f6e63f66590bd599da5692cdcee06",
+              "status": "DERIVED",
+              "derivation": {
+                "rule_id": "us_symbol_currency_v1",
+                "inputs": [
+                  "67ed8e7985d4a3a974e3c072d69fd29be8c253f55c3954b70e10aa872762c9d2"
+                ]
+              }
+            },
+            "status": {
+              "document_id": "67ed8e7985d4a3a974e3c072d69fd29be8c253f55c3954b70e10aa872762c9d2",
+              "quote": "On March 28, 2024, Pulse Biosciences, Inc. (the “Company”) announced its financial and operational results for the fiscal quarte",
+              "span": [
+                2144,
+                2272
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1625101/000143774924009831/plse20240327_8k.htm",
+              "source_published_at": "2024-03-28",
+              "text_sha256": "cd903e409f2f024a248c0a524b065f73a13f6e63f66590bd599da5692cdcee06",
+              "status": "PRESENT"
+            },
+            "subscription_ratio": {
+              "document_id": "67ed8e7985d4a3a974e3c072d69fd29be8c253f55c3954b70e10aa872762c9d2",
+              "quote": "ne the final number of Units issuable, and subsequently the pro rata number of Units to which stockholders can subscribe. Each w",
+              "span": [
+                3980,
+                4108
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1625101/000143774924009831/plse20240327_8k.htm",
+              "source_published_at": "2024-03-28",
+              "text_sha256": "cd903e409f2f024a248c0a524b065f73a13f6e63f66590bd599da5692cdcee06",
+              "status": "PRESENT"
+            },
+            "issuer_identity": {
+              "document_id": "67ed8e7985d4a3a974e3c072d69fd29be8c253f55c3954b70e10aa872762c9d2",
+              "quote": "PLSE",
+              "span": [
+                1540,
+                1544
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1625101/000143774924009831/plse20240327_8k.htm",
+              "source_published_at": "2024-03-28",
+              "text_sha256": "cd903e409f2f024a248c0a524b065f73a13f6e63f66590bd599da5692cdcee06",
+              "status": "PRESENT"
+            }
+          },
+          "origin": "original_full_chain_with_v3_gate",
+          "component_key": "|||",
+          "reviewed_absences": {},
+          "legacy_case_state": "human_review_required",
+          "semantic_conflicts": [
+            "model_grounding_incomplete",
+            "rule_model_conflict"
+          ],
+          "primary_document_id": "67ed8e7985d4a3a974e3c072d69fd29be8c253f55c3954b70e10aa872762c9d2"
+        }
+      ],
+      "accepted_predictions": [
+        {
+          "action_type": "RIGHTS_ISSUE",
+          "fields": {
+            "currency": "USD",
+            "status": "announced",
+            "subscription_ratio": "pro rata",
+            "issuer_identity": {
+              "ticker": "PLSE",
+              "cik": "0001625101",
+              "name": "PULSE BIOSCIENCES, INC."
+            }
+          },
+          "field_status": {
+            "currency": "DERIVED",
+            "status": "PRESENT",
+            "subscription_ratio": "PRESENT",
+            "issuer_identity": "PRESENT",
+            "subscription_price": "UNRESOLVED",
+            "ex_date": "UNRESOLVED"
+          },
+          "field_evidence": {
+            "currency": {
+              "document_id": "67ed8e7985d4a3a974e3c072d69fd29be8c253f55c3954b70e10aa872762c9d2",
+              "quote": "$10.00 per Unit",
+              "span": [
+                3703,
+                3718
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1625101/000143774924009831/plse20240327_8k.htm",
+              "source_published_at": "2024-03-28",
+              "text_sha256": "cd903e409f2f024a248c0a524b065f73a13f6e63f66590bd599da5692cdcee06",
+              "status": "DERIVED",
+              "derivation": {
+                "rule_id": "us_symbol_currency_v1",
+                "inputs": [
+                  "67ed8e7985d4a3a974e3c072d69fd29be8c253f55c3954b70e10aa872762c9d2"
+                ]
+              }
+            },
+            "status": {
+              "document_id": "67ed8e7985d4a3a974e3c072d69fd29be8c253f55c3954b70e10aa872762c9d2",
+              "quote": "On March 28, 2024, Pulse Biosciences, Inc. (the “Company”) announced its financial and operational results for the fiscal quarte",
+              "span": [
+                2144,
+                2272
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1625101/000143774924009831/plse20240327_8k.htm",
+              "source_published_at": "2024-03-28",
+              "text_sha256": "cd903e409f2f024a248c0a524b065f73a13f6e63f66590bd599da5692cdcee06",
+              "status": "PRESENT"
+            },
+            "subscription_ratio": {
+              "document_id": "67ed8e7985d4a3a974e3c072d69fd29be8c253f55c3954b70e10aa872762c9d2",
+              "quote": "ne the final number of Units issuable, and subsequently the pro rata number of Units to which stockholders can subscribe. Each w",
+              "span": [
+                3980,
+                4108
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1625101/000143774924009831/plse20240327_8k.htm",
+              "source_published_at": "2024-03-28",
+              "text_sha256": "cd903e409f2f024a248c0a524b065f73a13f6e63f66590bd599da5692cdcee06",
+              "status": "PRESENT"
+            },
+            "issuer_identity": {
+              "document_id": "67ed8e7985d4a3a974e3c072d69fd29be8c253f55c3954b70e10aa872762c9d2",
+              "quote": "PLSE",
+              "span": [
+                1540,
+                1544
+              ],
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1625101/000143774924009831/plse20240327_8k.htm",
+              "source_published_at": "2024-03-28",
+              "text_sha256": "cd903e409f2f024a248c0a524b065f73a13f6e63f66590bd599da5692cdcee06",
+              "status": "PRESENT"
+            }
+          },
+          "origin": "original_full_chain_with_v3_gate",
+          "component_key": "|||",
+          "reviewed_absences": {},
+          "legacy_case_state": "human_review_required",
+          "semantic_conflicts": [
+            "model_grounding_incomplete",
+            "rule_model_conflict"
+          ],
+          "primary_document_id": "67ed8e7985d4a3a974e3c072d69fd29be8c253f55c3954b70e10aa872762c9d2",
+          "rejected_fields": []
+        }
+      ],
+      "rejected_documents": [],
+      "source_checks": [
+        {
+          "source_id": "sec",
+          "success": true,
+          "window_complete": false,
+          "pagination_complete": false,
+          "parse_complete": true,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": false,
+          "details": {
+            "scope": "EDGAR blind multi-CA filings and exhibits",
+            "complete": false,
+            "identity_source": "registered_cohort",
+            "cik": "1625101",
+            "identity_sha256": "a2086e087c22461012274fcd73c4f45e72538c02e0ea01a651cf039decb22789",
+            "status": "examined",
+            "matching_filings": 3,
+            "filings_attempted": 3,
+            "recent_list_oldest": "2014-11-13",
+            "older_index_not_examined": false,
+            "start_precedes_recent": false,
+            "budget_limited": false,
+            "max_documents_per_filing": 12,
+            "filings": [
+              {
+                "filed": "2024-03-28",
+                "form": "8-K",
+                "items": "2.02,8.01,9.01",
+                "accession": "0001437749-24-009831",
+                "primary_document": "plse20240327_8k.htm",
+                "selected": true
+              },
+              {
+                "filed": "2024-03-28",
+                "form": "S-3",
+                "items": "",
+                "accession": "0001437749-24-009823",
+                "primary_document": "plse20240327_s3.htm",
+                "selected": true
+              },
+              {
+                "filed": "2024-03-28",
+                "form": "10-K",
+                "items": "",
+                "accession": "0001437749-24-009815",
+                "primary_document": "plse20231231_10k.htm",
+                "selected": true
+              }
+            ]
+          }
+        },
+        {
+          "source_id": "issuer_official",
+          "success": true,
+          "window_complete": false,
+          "pagination_complete": false,
+          "parse_complete": true,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": false,
+          "details": {
+            "scope": "configured issuer archive and same-host articles",
+            "complete": false,
+            "archive_pages": [
+              {
+                "url": "https://www.pulsebiosciences.com",
+                "sha256": "f105f1913408ab5f05b4dab2f880f7fa451ddd2307a60ccdeca2cbe8f71e4ac2"
+              }
+            ],
+            "archive_stop": "no_next_link",
+            "cdx_urls": [],
+            "unresolved_articles": [
+              {
+                "url": "https://www.pulsebiosciences.com/wp-content/uploads/2024/08/HRS_Poster-Kawamura_1-sm.png",
+                "sha256": "9d2076e0feee994374c8c7a9c63f72f0f585bd08f33fb1455ad37879a1a84771",
+                "reason": "binary_unhandled"
+              },
+              {
+                "url": "https://www.pulsebiosciences.com/wp-content/uploads/2024/08/HRS_Poster-Kawamura_2.jpg",
+                "sha256": "e8ccf00007f1e676d1b4150d7a4cc997afde3a1293f0b979ea5f0877ab766142",
+                "reason": "binary_unhandled"
+              },
+              {
+                "url": "https://www.pulsebiosciences.com/wp-content/uploads/2024/08/HRS_Poster-Koruth.jpg",
+                "sha256": "ac56e7499303b83b37bf62f324be1e5a3f31523b48b7a70ce640d3b4ac9ff990",
+                "reason": "binary_unhandled"
+              },
+              {
+                "url": "https://www.pulsebiosciences.com/wp-content/uploads/2026/02/MM0179-AF-Symposium-2026-Poster-small.png",
+                "sha256": "6f8310a97957d62432f9c248dfaefbe5d556fc479ae5ceef47ffaae71a88d343",
+                "reason": "binary_unhandled"
+              }
+            ],
+            "status": "examined",
+            "ranked_links": 8,
+            "same_host_links": 4,
+            "candidate_links": 4,
+            "links_attempted": 4,
+            "dated_articles": [],
+            "budget_limited": false
+          }
+        }
+      ],
+      "run_mode": "live_original_full_chain",
+      "search_stop_reason": "PENDING_REVIEW",
+      "search_missing_fields": [
+        "ex_date",
+        "subscription_price"
+      ],
+      "requests_used": 23,
+      "request_budget": 35,
+      "core_field_rejections": [
+        {
+          "action_type": "RIGHTS_ISSUE",
+          "field": "transferable",
+          "value": false,
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "RIGHTS_ISSUE",
+          "field": "subscription_price",
+          "value": "$2.05",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "RIGHTS_ISSUE",
+          "field": "record_date",
+          "value": "2024-03-20",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        }
+      ],
+      "core_rejected_documents": [],
+      "planning_contract": "strict-required-v1"
+    }
+  ],
+  "events": [],
+  "model_enabled": true,
+  "usage": {
+    "calls": 5,
+    "cached_calls": 0,
+    "input_tokens": 3499,
+    "output_tokens": 1052,
+    "by_operation": {
+      "route_ca_families": {
+        "calls": 1,
+        "cached": 0,
+        "skipped": 0,
+        "input_tokens": 965,
+        "output_tokens": 60
+      },
+      "find_official_disclosures": {
+        "calls": 1,
+        "cached": 0,
+        "skipped": 0,
+        "input_tokens": 182,
+        "output_tokens": 587
+      },
+      "inspect_rights_issue_context": {
+        "calls": 3,
+        "cached": 0,
+        "skipped": 0,
+        "input_tokens": 2352,
+        "output_tokens": 405
+      }
+    }
+  }
+}

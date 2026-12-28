@@ -1,0 +1,201 @@
+{
+  "score": {
+    "A": 24,
+    "B": 21,
+    "C": 11,
+    "D": 0,
+    "evaluated": 56,
+    "passed": 45,
+    "accuracy": 0.803571
+  },
+  "by_action": {
+    "BUYBACK_OR_TENDER": {
+      "A": 8,
+      "B": 20,
+      "C": 8,
+      "D": 0,
+      "evaluated": 36,
+      "passed": 28
+    },
+    "STOCK_SPLIT_REVERSE": {
+      "A": 16,
+      "B": 1,
+      "C": 3,
+      "D": 0,
+      "evaluated": 20,
+      "passed": 17
+    }
+  },
+  "improved": [
+    {
+      "reference_id": "CA-buyback_or_tender-12-later-20261105-10q",
+      "ticker": "ONIT",
+      "date": "2026-11-05"
+    },
+    {
+      "reference_id": "CA-buyback_or_tender-13-later-20261210",
+      "ticker": "SFIX",
+      "date": "2026-12-10"
+    },
+    {
+      "reference_id": "CA-buyback_or_tender-17-later-20261030",
+      "ticker": "DINO",
+      "date": "2026-10-30"
+    }
+  ],
+  "regressed": [],
+  "failures": [
+    {
+      "ticker": "NRIM",
+      "date": "2025-08-25",
+      "reference_id": "CA-stock_split_reverse-08",
+      "event_found": true,
+      "pending_gt": [],
+      "mismatches": [
+        "ex_date"
+      ]
+    },
+    {
+      "ticker": "MFON",
+      "date": "2025-08-05",
+      "reference_id": "CA-stock_split_reverse-11",
+      "event_found": true,
+      "pending_gt": [],
+      "mismatches": [
+        "split_ratio"
+      ]
+    },
+    {
+      "ticker": "SGN",
+      "date": "2024-11-18",
+      "reference_id": "CA-stock_split_reverse-15",
+      "event_found": true,
+      "pending_gt": [],
+      "mismatches": [
+        "ex_date"
+      ]
+    },
+    {
+      "ticker": "ZYME",
+      "date": "2025-11-18",
+      "reference_id": "CA-buyback_or_tender-07-later-20251118",
+      "event_found": true,
+      "pending_gt": [],
+      "mismatches": [
+        "buyback_ratio"
+      ]
+    },
+    {
+      "ticker": "PRG",
+      "date": "2026-11-02",
+      "reference_id": "CA-buyback_or_tender-01-review02-20261102",
+      "event_found": true,
+      "pending_gt": [
+        "buyback_price",
+        "buyback_ratio",
+        "event_date"
+      ],
+      "mismatches": []
+    },
+    {
+      "ticker": "CART",
+      "date": "2026-02-26",
+      "reference_id": "CA-buyback_or_tender-16-review02-20260226",
+      "event_found": true,
+      "pending_gt": [
+        "buyback_price",
+        "buyback_ratio",
+        "event_date"
+      ],
+      "mismatches": []
+    },
+    {
+      "ticker": "RMBS",
+      "date": "2024-05-02",
+      "reference_id": "CA-buyback_or_tender-20-review02-20240502",
+      "event_found": true,
+      "pending_gt": [
+        "buyback_ratio",
+        "event_date"
+      ],
+      "mismatches": [
+        "buyback_price"
+      ]
+    },
+    {
+      "ticker": "MQ",
+      "date": "2026-05-05",
+      "reference_id": "CA-buyback_or_tender-05-later-20260505",
+      "event_found": true,
+      "pending_gt": [],
+      "mismatches": [
+        "buyback_price"
+      ]
+    },
+    {
+      "ticker": "PD",
+      "date": "2026-08-27",
+      "reference_id": "CA-buyback_or_tender-08-later-20260827",
+      "event_found": true,
+      "pending_gt": [],
+      "mismatches": [
+        "buyback_price"
+      ]
+    },
+    {
+      "ticker": "TW",
+      "date": "2026-10-29",
+      "reference_id": "CA-buyback_or_tender-15-later-20261029",
+      "event_found": false,
+      "pending_gt": [],
+      "mismatches": [
+        "buyback_price"
+      ]
+    },
+    {
+      "ticker": "OPY",
+      "date": "2024-07-26",
+      "reference_id": "CA-buyback_or_tender-19-later-20240726",
+      "event_found": false,
+      "pending_gt": [],
+      "mismatches": [
+        "buyback_price"
+      ]
+    }
+  ],
+  "model_receipts": {
+    "succeeded": 222,
+    "suppressed": 27,
+    "cache_hit": 1
+  },
+  "model_errors": {
+    "none": 223,
+    "shared_budget_exhausted": 27
+  },
+  "internal_errors": 0,
+  "code_sha256": {
+    "tools/run_ca_blind_agent.py": "4294f03c3fc75438565fbe339152e90ac1092adb3c4e7d44e33e1b2d51bfb3c9",
+    "d2d/ca_runtime_reextract.py": "460caa7a26e9453624117ed44821c16d1df74164fce7836ebd003f6907b50ace",
+    "d2d/ca_profiles.py": "15ae089bccc83b767c0f98f08f74a87589cf5542e5a5cc6f5210a392b5fb21c3",
+    "d2d/research_agent.py": "cd33d762c5fc2c671922554f5f62e56d28d807a3cf9dcc6782ea4674fb25af22",
+    "d2d/research_tools.py": "3363671c00ce2078ce971814f0a0f7f81e34d524adabe8a72b5f9fb47c5b17d4",
+    "d2d/ca_blind_router.py": "3f8830566d32625a3e2cb2b8b198b1096514326dff0fc379a062cf30dfc65583",
+    "d2d/ca_resolution.py": "758355ed32d46424036e80d5681d1002e51455c6cec77a9e579d7babb491eae4",
+    "d2d/ca_engine_benchmark.py": "038196d38b19ee4e57a5566946c0e3682791ff1e8141cf723a64b956f754fe6a",
+    "d2d/ca_completeness.py": "8323bd716cbaaaa969d1627e71e4477b95c29f5f2dc92b49477ba2ebb149e672",
+    "d2d/ca_regular_cash_reextract.py": "7a26e3599a9002bccd9a63613aff46591a6bfb9ef92d005adc8f8571afcdc35a",
+    "d2d/ca_prediction_repair.py": "a1b7e06e678f1939431307035d42766a5cbb5cec6ac0425c8a5e0a3109eff1a7",
+    "d2d/ca_rights_reextract.py": "cfb4cefa469cbe8a45d03374ba1d985e855f6b1beb63e4456fd245466e04f71a",
+    "d2d/ca_source_reextract.py": "57dc7ef93ec6260d85f042774e34be272fe7dbd5efadb8a8831e39dd2ef0eef5",
+    "d2d/ca_split_reextract.py": "2821170c3e6ad758691ab8039add2aa196b334c14e35a3e2fd8fa98f3cd979a4",
+    "d2d/ca_merger_reextract.py": "2eae9d2a25a2c95a2e3939e8d5c234dea5477dee75d3a0b9b54a8a6e2036fb16",
+    "d2d/ca_followup_reextract.py": "7b3ec5b1ad615aa2551c7b46de3517fbf81a37376e5163a27564d972fc1f7d68",
+    "d2d/sources/sec.py": "399a18cca78485bb036b280e7bd55466acc035098eb99bf4856859ce604b4e71"
+  },
+  "usage": {
+    "calls": 222,
+    "input_tokens": 182024,
+    "output_tokens": 24082
+  },
+  "wall_seconds": 571.69
+}

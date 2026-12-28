@@ -1,0 +1,420 @@
+{
+  "cases": [
+    {
+      "action_type": "STOCK_OR_BONUS_DIVIDEND",
+      "case_id": "3b139e9ba2a8f2fae1f9ad08375a1d2fbb0f886ad14b217f13951568f52c09fd",
+      "documents": [
+        {
+          "action_type": "STOCK_OR_BONUS_DIVIDEND",
+          "context_assessment": {
+            "action_type": "STOCK_OR_BONUS_DIVIDEND",
+            "cached": false,
+            "called": true,
+            "document_sha256": "416412781aa277151b63474dfb28a78659d805d9a555b7b5dc91c88678715efa",
+            "field_rejections": {},
+            "input_tokens": 658,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "ex_date",
+              "record_date"
+            ],
+            "output_tokens": 116,
+            "prompt_sha256": "1c264db1999f1ca92cd9f9513b3c2bfb7179ece0c2aacb929123a5b3d1256c17",
+            "proposed_terms": {
+              "distribution_date": {
+                "alignment": "model_field_quote",
+                "quote": "December 1, 2025",
+                "span": [
+                  3307,
+                  3323
+                ],
+                "value": "2025-12-01"
+              },
+              "split_direction": {
+                "alignment": "model_field_quote",
+                "quote": "stock dividend",
+                "span": [
+                  3249,
+                  3263
+                ],
+                "value": "forward"
+              },
+              "split_ratio": {
+                "alignment": "model_field_quote",
+                "quote": "3% stock dividend",
+                "span": [
+                  3246,
+                  3263
+                ],
+                "value": "3%"
+              }
+            },
+            "quote": "On October 28, 2025, the Uwharrie Capital Corp Board of Directors declared a 3% stock dividend to be paid to common stock shareholders on December 1, 2025.",
+            "rejected_terms": [],
+            "span": [
+              3169,
+              3324
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "5902c5ed83ae49e0bfaa144407185528"
+          },
+          "document_review": {
+            "receipt_id": "5902c5ed83ae49e0bfaa144407185528",
+            "route": "STOCK_OR_BONUS_DIVIDEND",
+            "status": "completed"
+          },
+          "issues": [],
+          "missing_terms": [],
+          "model_events": [
+            {
+              "component": "stock_dividend",
+              "fields": {
+                "distribution_date": {
+                  "value": "2025-12-01"
+                },
+                "split_direction": {
+                  "value": "forward"
+                },
+                "split_ratio": {
+                  "value": "3%"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "publication_date": "2025-10-29",
+          "rule_events": [
+            {
+              "component": "stock_dividend",
+              "fields": {
+                "ratio": {
+                  "value": "3%"
+                },
+                "ratio_basis": {
+                  "value": "percent_of_existing_shares"
+                },
+                "security_issued": {
+                  "value": "common stock"
+                },
+                "split_direction": {
+                  "value": "forward"
+                },
+                "split_ratio": {
+                  "value": "3%"
+                },
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "416412781aa277151b63474dfb28a78659d805d9a555b7b5dc91c88678715efa",
+          "url": "https://www.sec.gov/Archives/edgar/data/898171/000119312525255527/uwhr-20251028.htm"
+        },
+        {
+          "action_type": "STOCK_OR_BONUS_DIVIDEND",
+          "context_assessment": {
+            "action_type": "STOCK_OR_BONUS_DIVIDEND",
+            "cached": false,
+            "called": true,
+            "document_sha256": "1e7661fdd6cae5545445ea2733c0f9aca0ea60dc0f3339e24acf8098cf6d39b0",
+            "field_rejections": {
+              "split_direction": [
+                "quote_not_unique_in_passage"
+              ],
+              "split_ratio": [
+                "quote_not_unique_in_passage"
+              ]
+            },
+            "input_tokens": 632,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "ex_date"
+            ],
+            "output_tokens": 172,
+            "prompt_sha256": "614e93d988f1f427fbc99277420d4670491f19d4f19dd26dd359fce88a8b37e8",
+            "proposed_terms": {
+              "distribution_date": {
+                "alignment": "model_field_quote",
+                "quote": "December 1, 2025",
+                "span": [
+                  1369,
+                  1385
+                ],
+                "value": "2025-12-01"
+              },
+              "record_date": {
+                "alignment": "model_field_quote",
+                "quote": "record date November 10, 2025",
+                "span": [
+                  1553,
+                  1582
+                ],
+                "value": "2025-11-10"
+              }
+            },
+            "quote": "Additionally, the Board of Directors has declared a 3% stock dividend to be paid to common stock shareholders on December 1, 2025. Current and prior year earnings per share reported above have been adjusted retroactively for the 3% stock dividend. Shareholders of Uwharrie Capital Corp, as of the record date November 10, 2025, will receive the dividend",
+            "rejected_terms": [
+              "split_direction:quote_not_unique_in_passage",
+              "split_ratio:quote_not_unique_in_passage"
+            ],
+            "span": [
+              1256,
+              1609
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "266887d0d94642a4934f1b45edc5142a"
+          },
+          "document_review": {
+            "receipt_id": "266887d0d94642a4934f1b45edc5142a",
+            "route": "STOCK_OR_BONUS_DIVIDEND",
+            "status": "completed"
+          },
+          "issues": [
+            "model_grounding_incomplete"
+          ],
+          "missing_terms": [],
+          "model_events": [
+            {
+              "component": "stock_dividend",
+              "fields": {
+                "distribution_date": {
+                  "value": "2025-12-01"
+                },
+                "record_date": {
+                  "value": "2025-11-10"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "publication_date": "2025-10-29",
+          "rule_events": [
+            {
+              "component": "stock_dividend",
+              "fields": {
+                "ratio": {
+                  "value": "3%"
+                },
+                "ratio_basis": {
+                  "value": "percent_of_existing_shares"
+                },
+                "record_date": {
+                  "value": "2025-11-10"
+                },
+                "security_issued": {
+                  "value": "common stock"
+                },
+                "split_direction": {
+                  "value": "forward"
+                },
+                "split_ratio": {
+                  "value": "3%"
+                },
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "1e7661fdd6cae5545445ea2733c0f9aca0ea60dc0f3339e24acf8098cf6d39b0",
+          "url": "https://www.sec.gov/Archives/edgar/data/898171/000119312525255527/uwhr-ex99_1.htm"
+        }
+      ],
+      "issues": [
+        {
+          "reason": "model_grounding_incomplete",
+          "sha256": "1e7661fdd6cae5545445ea2733c0f9aca0ea60dc0f3339e24acf8098cf6d39b0",
+          "url": "https://www.sec.gov/Archives/edgar/data/898171/000119312525255527/uwhr-ex99_1.htm"
+        }
+      ],
+      "latest_known_candidate_publication": "2025-10-29",
+      "official_verdict": null,
+      "research_audit_head": "62d479b0be1656c77958218d083b7cf45982bd6d0e675df37f943c8b2628d177",
+      "research_followup": {
+        "action": "find_corroborating_official_terms",
+        "document": "416412781aa277151b63474dfb28a78659d805d9a555b7b5dc91c88678715efa",
+        "event_key": "e6cf67c1e2ef5956e4042218bf02805fe3b9fc8ae2c11f3e6d4b8928862cc344",
+        "fields": {
+          "ratio": "3%",
+          "ratio_basis": "percent_of_existing_shares",
+          "record_date": "2025-11-10",
+          "security_issued": "common stock",
+          "split_direction": "forward",
+          "split_ratio": "3%",
+          "status": "announced"
+        },
+        "missing": [
+          "ex_date"
+        ],
+        "published": "2025-10-29"
+      },
+      "scope_complete": false,
+      "search_continuation": {
+        "blocked_hosts": [],
+        "frontier": [],
+        "state": "waiting_sources"
+      },
+      "search_stop": "no_new_permitted_leads",
+      "state": "human_review_required",
+      "ticker": "UWHR",
+      "window": [
+        "2025-10-29",
+        "2025-10-29"
+      ]
+    }
+  ],
+  "cohort": "source_backed",
+  "company_name": "UWHARRIE CAPITAL CORP",
+  "completed_at": "2026-12-22T06:01:32Z",
+  "discovery": "SEC_FILINGS",
+  "documents": [
+    {
+      "filed": "2025-10-29",
+      "form": "8-K",
+      "sha256": "416412781aa277151b63474dfb28a78659d805d9a555b7b5dc91c88678715efa",
+      "url": "https://www.sec.gov/Archives/edgar/data/898171/000119312525255527/uwhr-20251028.htm"
+    },
+    {
+      "filed": "2025-10-29",
+      "form": "8-K",
+      "sha256": "1e7661fdd6cae5545445ea2733c0f9aca0ea60dc0f3339e24acf8098cf6d39b0",
+      "url": "https://www.sec.gov/Archives/edgar/data/898171/000119312525255527/uwhr-ex99_1.htm"
+    }
+  ],
+  "duration_s": 17.25,
+  "family_runs": [
+    {
+      "action_type": "STOCK_OR_BONUS_DIVIDEND",
+      "case_state": "human_review_required",
+      "fields_found": [
+        "distribution_date",
+        "ex_date",
+        "issuer_identity",
+        "ratio",
+        "ratio_basis",
+        "record_date",
+        "security_issued",
+        "split_direction",
+        "split_ratio",
+        "status"
+      ],
+      "final_candidates": 2,
+      "issues": [
+        "model_grounding_incomplete"
+      ],
+      "research_actions": 0,
+      "research_error": "",
+      "research_status": "ran",
+      "research_stop": "no_new_permitted_leads",
+      "seeded_candidates": 2
+    }
+  ],
+  "input": {
+    "announcement_date": "2025-10-29",
+    "task_id": "ca-0000",
+    "ticker": "UWHR"
+  },
+  "predictions": [
+    {
+      "action_type": "STOCK_OR_BONUS_DIVIDEND",
+      "case_state": "human_review_required",
+      "confidence": {
+        "derived_fields": [],
+        "direct_evidence": true,
+        "evidence_authority": "direct_only",
+        "level": "MEDIUM"
+      },
+      "currency_basis": null,
+      "direct_evidence": true,
+      "evidence_authority": "direct_only",
+      "ex_date_basis": "explicit",
+      "field_basis": {
+        "ex_date": "explicit"
+      },
+      "field_status": {
+        "distribution_date": "PRESENT",
+        "ex_date": "PRESENT",
+        "issuer_identity": "PRESENT",
+        "ratio": "PRESENT",
+        "ratio_basis": "PRESENT",
+        "record_date": "PRESENT",
+        "security_issued": "PRESENT",
+        "split_direction": "PRESENT",
+        "split_ratio": "PRESENT",
+        "status": "PRESENT"
+      },
+      "fields": {
+        "distribution_date": "2025-12-01",
+        "ex_date": "2025-12-01",
+        "issuer_identity": {
+          "cik": "0000898171",
+          "name": "UWHARRIE CAPITAL CORP",
+          "ticker": "UWHR"
+        },
+        "ratio": "3%",
+        "ratio_basis": "percent_of_existing_shares",
+        "record_date": "2025-11-10",
+        "security_issued": "common stock",
+        "split_direction": "bonus",
+        "split_ratio": "3%",
+        "status": "announced"
+      },
+      "issues": [
+        "model_grounding_incomplete"
+      ],
+      "origin": "llm+rule",
+      "quotes": {
+        "distribution_date": "December 1, 2025",
+        "ratio": "25, the Uwharrie Capital Corp Board of Directors declared a 3% stock dividend to be paid to common stock shareholders on D",
+        "record_date": "record date November 10, 2025",
+        "security_issued": "ard of Directors declared a 3% stock dividend to be paid to common stock shareholders on December 1, 2025. Current and prior year ea",
+        "split_direction": "stock dividend",
+        "split_ratio": "3% stock dividend",
+        "status": " October 29, 2025, Uwharrie Capital Corp (the “Registrant”) announced financial results for the period ended September 30, 2025. "
+      },
+      "sources": [
+        {
+          "filed": "2025-10-29",
+          "form": "REGULATOR",
+          "sha256": "416412781aa277151b63474dfb28a78659d805d9a555b7b5dc91c88678715efa",
+          "url": "https://www.sec.gov/Archives/edgar/data/898171/000119312525255527/uwhr-20251028.htm"
+        },
+        {
+          "filed": "2025-10-29",
+          "form": "REGULATOR",
+          "sha256": "1e7661fdd6cae5545445ea2733c0f9aca0ea60dc0f3339e24acf8098cf6d39b0",
+          "url": "https://www.sec.gov/Archives/edgar/data/898171/000119312525255527/uwhr-ex99_1.htm"
+        }
+      ],
+      "verdict_log": {
+        "distribution_date": "added",
+        "record_date": "confirmed",
+        "split_direction": "confirmed",
+        "split_ratio": "confirmed"
+      }
+    }
+  ],
+  "routing": {
+    "families": [
+      "STOCK_OR_BONUS_DIVIDEND"
+    ],
+    "reasons": [
+      "routed:STOCK_OR_BONUS_DIVIDEND"
+    ],
+    "router_mode": "deterministic",
+    "router_receipt": {},
+    "scores": {
+      "STOCK_OR_BONUS_DIVIDEND": 10.25
+    }
+  },
+  "task_id": "ca-0000",
+  "window": [
+    "2025-10-29",
+    "2025-10-29"
+  ]
+}

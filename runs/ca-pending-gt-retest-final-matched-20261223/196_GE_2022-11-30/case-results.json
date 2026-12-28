@@ -1,0 +1,338 @@
+{
+  "cases": [
+    {
+      "action_type": "DEMERGER_OR_SPIN_OFF",
+      "case_id": "8f66099ee7c59832deb03d286936b0c8d314cc02d1ef372261acef6166dc60a0",
+      "documents": [
+        {
+          "action_type": "DEMERGER_OR_SPIN_OFF",
+          "context_assessment": {
+            "action_type": "DEMERGER_OR_SPIN_OFF",
+            "cached": false,
+            "called": true,
+            "document_sha256": "81a99ab00aa2303ec73e59c3ba72b15647b2cecb2a5b8df7175fc123235d77d1",
+            "field_rejections": {
+              "child_issuance": [
+                "quote_missing_from_passage"
+              ],
+              "child_ticker": [
+                "quote_missing_from_passage"
+              ]
+            },
+            "input_tokens": 958,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "child_ccy",
+              "distribution_date",
+              "ex_date",
+              "stock_rate"
+            ],
+            "output_tokens": 164,
+            "prompt_sha256": "b8fa46b18de9d42d8e800a9a7a22fba22d80f56dfe224b2029b1d4487f231534",
+            "proposed_terms": {},
+            "quote": "GE also announced the timing and details regarding GE’s distribution of at least 80.1% of the shares of common stock, par value $0.01 per share, of GE HealthCare (the “GE HealthCare Common Stock”), to holders of GE common stock (“GE shareholders”) as a pro rata dividend in the spin-off.",
+            "rejected_terms": [
+              "child_issuance:quote_missing_from_passage",
+              "child_ticker:quote_missing_from_passage"
+            ],
+            "span": [
+              3202,
+              3489
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "068106b641d645f683c169e5599ff5c1"
+          },
+          "document_review": {
+            "receipt_id": "068106b641d645f683c169e5599ff5c1",
+            "route": "DEMERGER_OR_SPIN_OFF",
+            "status": "completed"
+          },
+          "issues": [
+            "model_grounding_incomplete"
+          ],
+          "missing_terms": [],
+          "model_events": [],
+          "publication_date": "2022-11-30",
+          "rule_events": [
+            {
+              "component": "spin_off",
+              "fields": {
+                "child_name": {
+                  "value": "GE Healthcare Holding LLC"
+                },
+                "children": {
+                  "value": "['Baker Hughes Company']"
+                },
+                "parent": {
+                  "value": "GE"
+                },
+                "record_date": {
+                  "value": "2022-12-16"
+                },
+                "status": {
+                  "value": "announced"
+                },
+                "subsidiary": {
+                  "value": "GE Healthcare Holding LLC"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "81a99ab00aa2303ec73e59c3ba72b15647b2cecb2a5b8df7175fc123235d77d1",
+          "url": "https://www.sec.gov/Archives/edgar/data/40545/000119312522295436/d416221d8k.htm"
+        },
+        {
+          "action_type": "DEMERGER_OR_SPIN_OFF",
+          "context_assessment": {
+            "action_type": "DEMERGER_OR_SPIN_OFF",
+            "cached": false,
+            "called": true,
+            "document_sha256": "7c7fa1d9c785bafbb123afaf269c1dd7c613de0098f2ae55706586111ccd7fd1",
+            "field_rejections": {},
+            "input_tokens": 532,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "child_ccy",
+              "child_issuance",
+              "ex_date"
+            ],
+            "output_tokens": 176,
+            "prompt_sha256": "6687bbbc5a65ccc0be1d14d1ca47362a904d52a0da21113275a0529004d2282b",
+            "proposed_terms": {
+              "child_ticker": {
+                "alignment": "model_field_quote",
+                "quote": "ticker “GEHC”",
+                "span": [
+                  395,
+                  408
+                ],
+                "value": "GEHC"
+              },
+              "distribution_date": {
+                "alignment": "model_field_quote",
+                "quote": "distribution date of January 3, 2023",
+                "span": [
+                  157,
+                  193
+                ],
+                "value": "2023-01-03"
+              },
+              "stock_rate": {
+                "alignment": "model_field_quote",
+                "quote": "one share of GE HealthCare for every three shares owned",
+                "span": [
+                  245,
+                  300
+                ],
+                "value": "1 for 3"
+              }
+            },
+            "quote": "GE Board of Directors Approves Separation of GE HealthCare • Board sets GE HealthCare distribution date of January 3, 2023, after market close • GE shareholders will receive one share of GE HealthCare for every three shares owned • GE HealthCare to begin trading on The Nasdaq Market LLC (“Nasdaq”) on January 4, 2023 under ticker “GEHC”",
+            "rejected_terms": [],
+            "span": [
+              71,
+              408
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "e3e86726930749af8874f94e5e66255e"
+          },
+          "document_review": {
+            "receipt_id": "e3e86726930749af8874f94e5e66255e",
+            "route": "DEMERGER_OR_SPIN_OFF",
+            "status": "completed"
+          },
+          "issues": [],
+          "missing_terms": [],
+          "model_events": [
+            {
+              "component": "spin_off",
+              "fields": {
+                "child_ticker": {
+                  "value": "GEHC"
+                },
+                "distribution_date": {
+                  "value": "2023-01-03"
+                },
+                "stock_rate": {
+                  "value": "1 for 3"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "publication_date": "2022-11-30",
+          "rule_events": [
+            {
+              "component": "spin_off",
+              "fields": {
+                "child_name": {
+                  "value": "GE HealthCare to begin trading on The Nasdaq Market LLC"
+                },
+                "children": {
+                  "value": "['Services), and sales of our equity interests in Baker Hughes Company']"
+                },
+                "completion_date": {
+                  "value": "2023-01-03"
+                },
+                "distribution_date": {
+                  "value": "2023-01-03"
+                },
+                "parent": {
+                  "value": "GE"
+                },
+                "record_date": {
+                  "value": "2022-12-16"
+                },
+                "status": {
+                  "value": "announced"
+                },
+                "subsidiary": {
+                  "value": "GE HealthCare to begin trading on The Nasdaq Market LLC"
+                },
+                "tickers": {
+                  "value": "['GE']"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "7c7fa1d9c785bafbb123afaf269c1dd7c613de0098f2ae55706586111ccd7fd1",
+          "url": "https://www.sec.gov/Archives/edgar/data/40545/000119312522295436/d416221dex991.htm"
+        },
+        {
+          "action_type": "DEMERGER_OR_SPIN_OFF",
+          "context_assessment": {
+            "cached": false,
+            "called": true,
+            "input_tokens": 526,
+            "model_id": "deepseek-v4.1-flash",
+            "output_tokens": 164,
+            "prompt_sha256": "41c2860e1c0a7bcaaecb4beff95c5303dc57336fb28c3e5bfd56e89a038c0907",
+            "reason": "invalid_or_unanchored_context",
+            "status": "unusable",
+            "usage_event_id": "69f1fd77023640e49ad05214c2ba278d"
+          },
+          "document_review": {
+            "receipt_id": "69f1fd77023640e49ad05214c2ba278d",
+            "route": "DEMERGER_OR_SPIN_OFF",
+            "status": "not_required"
+          },
+          "issues": [
+            "context_review_incomplete"
+          ],
+          "missing_terms": [],
+          "model_events": [],
+          "publication_date": "2022-11-30",
+          "rule_events": [
+            {
+              "component": "spin_off",
+              "fields": {
+                "child_name": {
+                  "value": "Services), and sales of our equity interests in Baker Hughes Company"
+                },
+                "children": {
+                  "value": "['Services), and sales of our equity interests in Baker Hughes Company']"
+                },
+                "parent": {
+                  "value": "GE"
+                },
+                "status": {
+                  "value": "announced"
+                },
+                "subsidiary": {
+                  "value": "Services), and sales of our equity interests in Baker Hughes Company"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "3b5eff524efd8aaac47019ef2e66ee5dfdcea83e985132618f0a2fee640187ab",
+          "url": "https://www.sec.gov/Archives/edgar/data/40545/000119312522295436/d416221dex992.htm"
+        }
+      ],
+      "issues": [
+        {
+          "reason": "model_grounding_incomplete",
+          "sha256": "81a99ab00aa2303ec73e59c3ba72b15647b2cecb2a5b8df7175fc123235d77d1",
+          "url": "https://www.sec.gov/Archives/edgar/data/40545/000119312522295436/d416221d8k.htm"
+        },
+        {
+          "reason": "context_review_incomplete",
+          "sha256": "3b5eff524efd8aaac47019ef2e66ee5dfdcea83e985132618f0a2fee640187ab",
+          "url": "https://www.sec.gov/Archives/edgar/data/40545/000119312522295436/d416221dex992.htm"
+        }
+      ],
+      "latest_known_candidate_publication": "2022-11-30",
+      "official_verdict": null,
+      "open_review_ids": [
+        "660accba4f467f70d763e39824f76db706629055f7590d30d6191ba0fee364f0",
+        "aa5173e49b7b7b155b18f71861d069a2783d14834b48397a9a59573d99f96138"
+      ],
+      "research_audit_head": "eec2a41878987b83a2bc223a830ccbb0a585250a4b8c71249f4758006716eaad",
+      "research_followup": {
+        "action": "find_corroborating_official_terms",
+        "document": "81a99ab00aa2303ec73e59c3ba72b15647b2cecb2a5b8df7175fc123235d77d1",
+        "event_key": "ed961b0271200f2d6a632d1e1e9b30d8583f76a07a8cead43120d2547ee2ab8f",
+        "fields": {
+          "child_name": "GE Healthcare Holding LLC",
+          "children": "['Baker Hughes Company']",
+          "completion_date": "2023-01-03",
+          "distribution_date": "2023-01-03",
+          "parent": "GE",
+          "record_date": "2022-12-16",
+          "status": "announced",
+          "subsidiary": "GE Healthcare Holding LLC",
+          "tickers": "['GE']"
+        },
+        "missing": [
+          "child_ccy",
+          "child_issuance",
+          "child_ticker",
+          "ex_date",
+          "stock_rate"
+        ],
+        "published": "2022-11-30"
+      },
+      "revision": "f8df0be7c0da3ced7a6e9093a8dd42d5a782459b7223bd8fcebf5130856bd39c",
+      "runtime_source_reextract": [
+        {
+          "changes": {
+            "ex_date": {
+              "new": "2023-01-04",
+              "old": null
+            }
+          },
+          "fields": [
+            "ex_date"
+          ],
+          "function": "apply_source_reextract",
+          "source_published_at": "2022-11-30",
+          "source_sha256": "7c7fa1d9c785bafbb123afaf269c1dd7c613de0098f2ae55706586111ccd7fd1",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/40545/000119312522295436/d416221dex991.htm",
+          "source_urls": [
+            "https://www.sec.gov/Archives/edgar/data/40545/000119312522295436/d416221dex991.htm",
+            "https://www.sec.gov/Archives/edgar/data/40545/000119312522295436/d416221dex992.htm",
+            "https://www.sec.gov/Archives/edgar/data/40545/000119312522295436/d416221d8k.htm"
+          ]
+        }
+      ],
+      "scope_complete": false,
+      "search_continuation": {
+        "blocked_hosts": [],
+        "frontier": [],
+        "state": "waiting_sources"
+      },
+      "search_stop": "no_new_permitted_leads",
+      "state": "human_review_required",
+      "ticker": "GE",
+      "window": [
+        "2022-11-30",
+        "2022-11-30"
+      ]
+    }
+  ],
+  "task_count": 1
+}

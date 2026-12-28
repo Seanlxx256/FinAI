@@ -1,0 +1,4531 @@
+{
+  "schema_version": "ca-operational-original-announcement-review-v3",
+  "dataset_status": "SOURCE_REVIEWED_CANDIDATE_NOT_ACTIVATED",
+  "reference_count": 20,
+  "positive_event_count": 19,
+  "required_complete_positive_count": 5,
+  "source_parent": "reports\\ca-operational-original-announcement-review-20261222\\gt-reviewed-20.json",
+  "source_parent_sha256": "a44d1078265f7c6ff3259a754b2925d3d84478d88bb650ec5a8e4f6e11848d2b",
+  "source_freeze_id": "ca-gt-freeze-20261221-v3.3",
+  "rules": [
+    "No future announcement added",
+    "No last-trading-day calendar backfill from suspension date",
+    "No order-expiry-to-resumption substitution",
+    "Relative date rules preserved; no silent conversion into explicit calendar dates",
+    "Existing runtime and frozen pointer untouched"
+  ],
+  "references": [
+    {
+      "reference_id": "CA-delisting-01",
+      "source_reference_id": "CA-delisting-01",
+      "ticker": "SSRM",
+      "company": "SSR Mining Inc.",
+      "cik": "0000921638",
+      "announcement_date": "2025-03-03",
+      "action_type": "DELISTING",
+      "economic_event_id": "CA-delisting-01",
+      "chain_id": "CA-delisting-01",
+      "root_reference_id": "CA-delisting-01",
+      "sequence": 1,
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/921638/000092163825000049/ssrminingtovoluntarilydeli.htm",
+        "form": "8-K",
+        "accession": "0000921638-25-000049",
+        "source_type": "SEC",
+        "source_tier": 1
+      },
+      "engine_action_type": "DELISTING_STATUS",
+      "engine_applicable": true,
+      "review_status": "source_reviewed",
+      "evaluation_eligibility": "ELIGIBLE",
+      "review_scope": "original announcement and same-accession companion only",
+      "payload_semantics": "independent_original_announcement_fields",
+      "parent_record_id": "CA-delisting-01",
+      "engine_required_fields": [
+        "delisting_effective_date"
+      ],
+      "operational_auxiliary_fields": {
+        "affected_security": {
+          "value": "CHESS depositary interests (CDIs)",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/921638/000092163825000049/ssrminingtovoluntarilydeli.htm",
+              "quote": null,
+              "locator": null,
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        },
+        "last_trading_date": {
+          "value": "2025-04-04",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/921638/000092163825000049/ssrminingtovoluntarilydeli.htm",
+              "quote": "Last day of trading for CDIs on the ASX",
+              "locator": "Original trading timetable / Item 3.01 / complete-body absence review",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "precision": "day",
+          "disclosure_qualifier": "expected_or_announced_schedule"
+        },
+        "affected_exchange": {
+          "value": "ASX",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/921638/000092163825000049/ssrminingtovoluntarilydeli.htm",
+              "quote": "Australian Securities Exchange",
+              "locator": "Affected listing, not first exchange mentioned",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        },
+        "issuer_identity": {
+          "value": {
+            "ticker": "SSRM",
+            "cik": "0000921638",
+            "name": "SSR Mining Inc."
+          },
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/921638/000092163825000049/ssrminingtovoluntarilydeli.htm",
+              "quote": "SSR Mining Inc.",
+              "locator": "Issuer identity in original filing",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        }
+      },
+      "field_review_notes": {},
+      "review_note": "原文时间表明示最后交易日4月4日、生效日4月8日。About段的4月7日为维持上市至何时，不是另一个最后交易日；目标证券是ASX CDI，非美国普通股。",
+      "engine_fields": {
+        "delisting_effective_date": {
+          "value": "2025-04-08",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/921638/000092163825000049/ssrminingtovoluntarilydeli.htm",
+              "quote": "8 April, 2025(Delisting Date)",
+              "locator": "Original delisting paragraph / complete-body review",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "precision": "day",
+          "disclosure_qualifier": "expected_or_announced_schedule"
+        }
+      },
+      "same_day_fields": {
+        "delisting_effective_date": {
+          "value": "2025-04-08",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/921638/000092163825000049/ssrminingtovoluntarilydeli.htm",
+              "quote": "8 April, 2025(Delisting Date)",
+              "locator": "Original delisting paragraph / complete-body review",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "precision": "day",
+          "disclosure_qualifier": "expected_or_announced_schedule"
+        }
+      },
+      "missing_required_fields": [],
+      "required_values_complete": true,
+      "task_date": "2025-03-03",
+      "asof_review": {
+        "cutoff_date": "2025-03-03",
+        "granularity": "day",
+        "source_scope": "Original cited SEC accession plus its exhibits, or original SEC suspension order and its contemporaneous summary.",
+        "later_announcement_fields_used": false,
+        "intraday_publication_time_verified": false
+      },
+      "announcement_scoring_expectation": {
+        "status": "SCORABLE_AFTER_AGENT_RUN",
+        "success_group": "A",
+        "agent_grade": null,
+        "condition": "Event correctly found; all disclosed required values correct; undisclosed required fields remain empty without fabricated values. A GT absence alone never awards an Agent pass."
+      }
+    },
+    {
+      "reference_id": "CA-delisting-02",
+      "source_reference_id": "CA-delisting-02",
+      "ticker": "INDV",
+      "company": "Indivior PLC",
+      "cik": "0001625297",
+      "announcement_date": "2025-06-02",
+      "action_type": "DELISTING",
+      "economic_event_id": "CA-delisting-02",
+      "chain_id": "CA-delisting-02",
+      "root_reference_id": "CA-delisting-02",
+      "sequence": 1,
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1625297/000162529725000035/ex991pressreleaseintention.htm",
+        "form": "8-K",
+        "accession": "0001625297-25-000035",
+        "source_type": "SEC",
+        "source_tier": 1
+      },
+      "engine_action_type": "DELISTING_STATUS",
+      "engine_applicable": true,
+      "review_status": "source_reviewed",
+      "evaluation_eligibility": "ELIGIBLE",
+      "review_scope": "original announcement and same-accession companion only",
+      "payload_semantics": "independent_original_announcement_fields",
+      "parent_record_id": "CA-delisting-02",
+      "engine_required_fields": [
+        "delisting_effective_date"
+      ],
+      "operational_auxiliary_fields": {
+        "delisting_effective_time_local": {
+          "value": "2025-07-25T08:00:00+01:00",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "timezone": "Europe/London",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1625297/000162529725000035/ex991pressreleaseintention.htm",
+          "evidence_same_as": "delisting_effective_date"
+        },
+        "last_trading_date": {
+          "value": "2025-07-24",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1625297/000162529725000035/ex991pressreleaseintention.htm",
+              "quote": "LSE will be July 24, 2025",
+              "locator": "Original trading timetable / Item 3.01 / complete-body absence review",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "precision": "day",
+          "disclosure_qualifier": "expected_or_announced_schedule"
+        },
+        "affected_exchange": {
+          "value": "London Stock Exchange",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1625297/000162529725000035/ex991pressreleaseintention.htm",
+              "quote": "London Stock Exchange",
+              "locator": "Affected listing, not first exchange mentioned",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        },
+        "issuer_identity": {
+          "value": {
+            "ticker": "INDV",
+            "cik": "0001625297",
+            "name": "Indivior PLC"
+          },
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1625297/000162529725000035/ex991pressreleaseintention.htm",
+              "quote": "Indivior PLC",
+              "locator": "Issuer identity in original filing",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        }
+      },
+      "field_review_notes": {},
+      "review_note": "旧GT漏存两项：LSE最后交易日2025-07-24；退市预计2025-07-25 08:00英国时间生效。均在6月2日原公告，未使用后续材料。",
+      "engine_fields": {
+        "delisting_effective_date": {
+          "value": "2025-07-25",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1625297/000162529725000035/ex991pressreleaseintention.htm",
+              "quote": "effective from 8:00 a.m. U.K. time on July 25, 2025",
+              "locator": "Original delisting paragraph / complete-body review",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "precision": "day",
+          "disclosure_qualifier": "expected_or_announced_schedule"
+        }
+      },
+      "same_day_fields": {
+        "delisting_effective_date": {
+          "value": "2025-07-25",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1625297/000162529725000035/ex991pressreleaseintention.htm",
+              "quote": "effective from 8:00 a.m. U.K. time on July 25, 2025",
+              "locator": "Original delisting paragraph / complete-body review",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "precision": "day",
+          "disclosure_qualifier": "expected_or_announced_schedule"
+        }
+      },
+      "missing_required_fields": [],
+      "required_values_complete": true,
+      "task_date": "2025-06-02",
+      "asof_review": {
+        "cutoff_date": "2025-06-02",
+        "granularity": "day",
+        "source_scope": "Original cited SEC accession plus its exhibits, or original SEC suspension order and its contemporaneous summary.",
+        "later_announcement_fields_used": false,
+        "intraday_publication_time_verified": false
+      },
+      "announcement_scoring_expectation": {
+        "status": "SCORABLE_AFTER_AGENT_RUN",
+        "success_group": "A",
+        "agent_grade": null,
+        "condition": "Event correctly found; all disclosed required values correct; undisclosed required fields remain empty without fabricated values. A GT absence alone never awards an Agent pass."
+      }
+    },
+    {
+      "reference_id": "CA-delisting-03",
+      "source_reference_id": "CA-delisting-03",
+      "ticker": "TCON",
+      "company": "Tracon Pharmaceuticals, Inc.",
+      "cik": "0001394319",
+      "announcement_date": "2024-06-12",
+      "action_type": "DELISTING",
+      "economic_event_id": "CA-delisting-03",
+      "chain_id": "CA-delisting-03",
+      "root_reference_id": "CA-delisting-03",
+      "sequence": 1,
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1394319/000095017024072265/tcon-20240611.htm",
+        "form": "8-K",
+        "accession": "0000950170-24-072265",
+        "source_type": "SEC",
+        "source_tier": 1
+      },
+      "engine_action_type": "DELISTING_STATUS",
+      "engine_applicable": true,
+      "review_status": "source_reviewed",
+      "evaluation_eligibility": "ELIGIBLE",
+      "review_scope": "original announcement and same-accession companion only",
+      "payload_semantics": "independent_original_announcement_fields",
+      "parent_record_id": "CA-delisting-03",
+      "engine_required_fields": [
+        "delisting_effective_date"
+      ],
+      "operational_auxiliary_fields": {
+        "halt_start_at": {
+          "value": "2024-06-13",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1394319/000095017024072265/tcon-20240611.htm",
+              "quote": null,
+              "locator": "Explicit suspension clause, not last-trading-date role",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "precision": "day",
+          "disclosure_qualifier": "reported_or_announced_suspension"
+        },
+        "last_trading_date": {
+          "value": null,
+          "status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "basis": null,
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1394319/000095017024072265/tcon-20240611.htm",
+              "quote": null,
+              "locator": "Original trading timetable / Item 3.01 / complete-body absence review",
+              "method": "complete_original_document_review_for_field_role",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "absence_scope": "No explicit calendar date for this role in the original announcement; this does not assert permanent non-disclosure."
+        },
+        "affected_exchange": {
+          "value": "Nasdaq Capital Market",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1394319/000095017024072265/tcon-20240611.htm",
+              "quote": "The Nasdaq Capital Market",
+              "locator": "Affected listing, not first exchange mentioned",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        },
+        "issuer_identity": {
+          "value": {
+            "ticker": "TCON",
+            "cik": "0001394319",
+            "name": "Tracon Pharmaceuticals, Inc."
+          },
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1394319/000095017024072265/tcon-20240611.htm",
+              "quote": "Tracon Pharmaceuticals, Inc.",
+              "locator": "Issuer identity in original filing",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        }
+      },
+      "field_review_notes": {},
+      "review_note": "原文明确6月13日开盘停牌、其后Form 25完成退市；未明示最后交易日或法律退市生效日期。撤下旧GT的6月12日，保留其为未接受的旧值，不倒推实际最后交易日。",
+      "engine_fields": {
+        "delisting_effective_date": {
+          "value": null,
+          "status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "basis": null,
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1394319/000095017024072265/tcon-20240611.htm",
+              "quote": null,
+              "locator": "Original delisting paragraph / complete-body review",
+              "method": "complete_original_document_review_for_field_role",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "absence_scope": "No explicit calendar date for this role in the original announcement; this does not assert permanent non-disclosure."
+        }
+      },
+      "same_day_fields": {
+        "delisting_effective_date": {
+          "value": null,
+          "status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "basis": null,
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1394319/000095017024072265/tcon-20240611.htm",
+              "quote": null,
+              "locator": "Original delisting paragraph / complete-body review",
+              "method": "complete_original_document_review_for_field_role",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "absence_scope": "No explicit calendar date for this role in the original announcement; this does not assert permanent non-disclosure."
+        }
+      },
+      "missing_required_fields": [
+        "delisting_effective_date"
+      ],
+      "required_values_complete": false,
+      "task_date": "2024-06-12",
+      "asof_review": {
+        "cutoff_date": "2024-06-12",
+        "granularity": "day",
+        "source_scope": "Original cited SEC accession plus its exhibits, or original SEC suspension order and its contemporaneous summary.",
+        "later_announcement_fields_used": false,
+        "intraday_publication_time_verified": false
+      },
+      "announcement_scoring_expectation": {
+        "status": "SCORABLE_AFTER_AGENT_RUN",
+        "success_group": "B",
+        "agent_grade": null,
+        "condition": "Event correctly found; all disclosed required values correct; undisclosed required fields remain empty without fabricated values. A GT absence alone never awards an Agent pass."
+      }
+    },
+    {
+      "reference_id": "CA-delisting-04",
+      "source_reference_id": "CA-delisting-04",
+      "ticker": "SYRS",
+      "company": "Syros Pharmaceuticals, Inc.",
+      "cik": "0001556263",
+      "announcement_date": "2025-02-28",
+      "action_type": "DELISTING",
+      "economic_event_id": "CA-delisting-04",
+      "chain_id": "CA-delisting-04",
+      "root_reference_id": "CA-delisting-04",
+      "sequence": 1,
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1556263/000119312525042498/d926755dex991.htm",
+        "form": "8-K",
+        "accession": "0001193125-25-042498",
+        "source_type": "SEC",
+        "source_tier": 1
+      },
+      "engine_action_type": "DELISTING_STATUS",
+      "engine_applicable": true,
+      "review_status": "source_reviewed",
+      "evaluation_eligibility": "ELIGIBLE",
+      "review_scope": "original announcement and same-accession companion only",
+      "payload_semantics": "independent_original_announcement_fields",
+      "parent_record_id": "CA-delisting-04",
+      "engine_required_fields": [
+        "delisting_effective_date"
+      ],
+      "operational_auxiliary_fields": {
+        "last_trading_date": {
+          "value": null,
+          "status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "basis": null,
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1556263/000119312525042498/d926755dex991.htm",
+              "quote": null,
+              "locator": "Original trading timetable / Item 3.01 / complete-body absence review",
+              "method": "complete_original_document_review_for_field_role",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "absence_scope": "No explicit calendar date for this role in the original announcement; this does not assert permanent non-disclosure."
+        },
+        "affected_exchange": {
+          "value": "Nasdaq Global Select Market",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1556263/000119312525042498/d926755dex991.htm",
+              "quote": "Nasdaq Global Select Market",
+              "locator": "Affected listing, not first exchange mentioned",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        },
+        "issuer_identity": {
+          "value": {
+            "ticker": "SYRS",
+            "cik": "0001556263",
+            "name": "Syros Pharmaceuticals, Inc."
+          },
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1556263/000119312525042498/d926755dex991.htm",
+              "quote": "Syros Pharmaceuticals, Inc.",
+              "locator": "Issuer identity in original filing",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        }
+      },
+      "field_review_notes": {},
+      "review_note": "原文明确预计约2025-03-20退市；未披露最后交易日。1月6日是历史合规通知日期，不是退市生效日。",
+      "engine_fields": {
+        "delisting_effective_date": {
+          "value": "2025-03-20",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1556263/000119312525042498/d926755dex991.htm",
+              "quote": "delisting is expected to become effective on or about March 20, 2025",
+              "locator": "Original delisting paragraph / complete-body review",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "precision": "day",
+          "disclosure_qualifier": "expected_or_announced_schedule"
+        }
+      },
+      "same_day_fields": {
+        "delisting_effective_date": {
+          "value": "2025-03-20",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1556263/000119312525042498/d926755dex991.htm",
+              "quote": "delisting is expected to become effective on or about March 20, 2025",
+              "locator": "Original delisting paragraph / complete-body review",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "precision": "day",
+          "disclosure_qualifier": "expected_or_announced_schedule"
+        }
+      },
+      "missing_required_fields": [],
+      "required_values_complete": true,
+      "task_date": "2025-02-28",
+      "asof_review": {
+        "cutoff_date": "2025-02-28",
+        "granularity": "day",
+        "source_scope": "Original cited SEC accession plus its exhibits, or original SEC suspension order and its contemporaneous summary.",
+        "later_announcement_fields_used": false,
+        "intraday_publication_time_verified": false
+      },
+      "announcement_scoring_expectation": {
+        "status": "SCORABLE_AFTER_AGENT_RUN",
+        "success_group": "A",
+        "agent_grade": null,
+        "condition": "Event correctly found; all disclosed required values correct; undisclosed required fields remain empty without fabricated values. A GT absence alone never awards an Agent pass."
+      }
+    },
+    {
+      "reference_id": "CA-delisting-05",
+      "source_reference_id": "CA-delisting-05",
+      "ticker": "HYZN",
+      "company": "Hyzon Motors Inc.",
+      "cik": "0001716583",
+      "announcement_date": "2025-02-20",
+      "action_type": "DELISTING",
+      "economic_event_id": "CA-delisting-05",
+      "chain_id": "CA-delisting-05",
+      "root_reference_id": "CA-delisting-05",
+      "sequence": 1,
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1716583/000171658325000026/a02_20x2025xexhibit991.htm",
+        "form": "8-K",
+        "accession": "0001716583-25-000026",
+        "source_type": "SEC",
+        "source_tier": 1
+      },
+      "engine_action_type": "DELISTING_STATUS",
+      "engine_applicable": true,
+      "review_status": "source_reviewed",
+      "evaluation_eligibility": "ELIGIBLE",
+      "review_scope": "original announcement and same-accession companion only",
+      "payload_semantics": "independent_original_announcement_fields",
+      "parent_record_id": "CA-delisting-05",
+      "engine_required_fields": [
+        "delisting_effective_date"
+      ],
+      "operational_auxiliary_fields": {
+        "form_25_filing_date": {
+          "value": "2025-03-04",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1716583/000171658325000026/a02_20x2025xexhibit991.htm",
+              "quote": null,
+              "locator": "Form 25 paragraph",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "disclosure_qualifier": "expected_on_or_about"
+        },
+        "delisting_effective_rule": {
+          "value": {
+            "anchor_field": "form_25_filing_date",
+            "calendar_days_after": 10
+          },
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1716583/000171658325000026/a02_20x2025xexhibit991.htm",
+              "quote": null,
+              "locator": "Form 25 plus ten days paragraph",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        },
+        "halt_start_at": {
+          "value": "2025-01-30",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1716583/000171658325000026/a02_20x2025xexhibit991.htm",
+              "quote": null,
+              "locator": "Explicit suspension clause, not last-trading-date role",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "precision": "day",
+          "disclosure_qualifier": "reported_or_announced_suspension"
+        },
+        "last_trading_date": {
+          "value": null,
+          "status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "basis": null,
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1716583/000171658325000026/a02_20x2025xexhibit991.htm",
+              "quote": null,
+              "locator": "Original trading timetable / Item 3.01 / complete-body absence review",
+              "method": "complete_original_document_review_for_field_role",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "absence_scope": "No explicit calendar date for this role in the original announcement; this does not assert permanent non-disclosure."
+        },
+        "affected_exchange": {
+          "value": "Nasdaq Capital Market",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1716583/000171658325000026/a02_20x2025xexhibit991.htm",
+              "quote": "Nasdaq Capital Market",
+              "locator": "Affected listing, not first exchange mentioned",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        },
+        "issuer_identity": {
+          "value": {
+            "ticker": "HYZN",
+            "cik": "0001716583",
+            "name": "Hyzon Motors Inc."
+          },
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1716583/000171658325000026/a02_20x2025xexhibit991.htm",
+              "quote": "Hyzon Motors Inc.",
+              "locator": "Issuer identity in original filing",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        }
+      },
+      "field_review_notes": {},
+      "review_note": "原文只有预计约3月4日提交Form 25及提交10天后退市的规则，未直写3月14日；旧值不作为明示日期接受。1月30日为开盘停牌，不是最后交易日。",
+      "engine_fields": {
+        "delisting_effective_date": {
+          "value": null,
+          "status": "UNRESOLVED",
+          "basis": null,
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1716583/000171658325000026/a02_20x2025xexhibit991.htm",
+              "quote": null,
+              "locator": "Original delisting paragraph / complete-body review",
+              "method": "complete_original_document_review_for_field_role",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "absence_scope": null,
+          "unresolved_reason": "Relative rule disclosed; no accepted calendar date resolved in this strict original-explicit review.",
+          "disclosed_rule_field": "operational_auxiliary_fields.delisting_effective_rule"
+        }
+      },
+      "same_day_fields": {
+        "delisting_effective_date": {
+          "value": null,
+          "status": "UNRESOLVED",
+          "basis": null,
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1716583/000171658325000026/a02_20x2025xexhibit991.htm",
+              "quote": null,
+              "locator": "Original delisting paragraph / complete-body review",
+              "method": "complete_original_document_review_for_field_role",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "absence_scope": null,
+          "unresolved_reason": "Relative rule disclosed; no accepted calendar date resolved in this strict original-explicit review.",
+          "disclosed_rule_field": "operational_auxiliary_fields.delisting_effective_rule"
+        }
+      },
+      "missing_required_fields": [
+        "delisting_effective_date"
+      ],
+      "required_values_complete": false,
+      "task_date": "2025-02-20",
+      "asof_review": {
+        "cutoff_date": "2025-02-20",
+        "granularity": "day",
+        "source_scope": "Original cited SEC accession plus its exhibits, or original SEC suspension order and its contemporaneous summary.",
+        "later_announcement_fields_used": false,
+        "intraday_publication_time_verified": false
+      },
+      "announcement_scoring_expectation": {
+        "status": "PENDING_GT_DATE_RESOLUTION",
+        "agent_grade": null,
+        "reason": "Relative effective-date rule exists; do not silently treat an unresolved GT decision as non-disclosure or Agent failure."
+      }
+    },
+    {
+      "reference_id": "CA-delisting-06",
+      "source_reference_id": "CA-delisting-06",
+      "ticker": "LASE",
+      "company": "Laser Photonics Corporation",
+      "cik": "0001807887",
+      "announcement_date": "2024-08-26",
+      "action_type": "DELISTING",
+      "economic_event_id": "CA-delisting-06",
+      "chain_id": "CA-delisting-06",
+      "root_reference_id": "CA-delisting-06",
+      "sequence": 1,
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1807887/000149315224033913/form8-k.htm",
+        "form": "8-K",
+        "accession": "0001493152-24-033913",
+        "source_type": "SEC",
+        "source_tier": 1
+      },
+      "engine_action_type": "DELISTING_STATUS",
+      "engine_applicable": false,
+      "review_status": "requires_event_relabel",
+      "evaluation_eligibility": "EXCLUDE_FROM_POSITIVE_DELISTING_TEST",
+      "review_scope": "original announcement and same-accession companion only",
+      "payload_semantics": "independent_original_announcement_fields",
+      "parent_record_id": "CA-delisting-06",
+      "engine_required_fields": [
+        "delisting_effective_date"
+      ],
+      "operational_auxiliary_fields": {
+        "last_trading_date": {
+          "value": null,
+          "status": "UNRESOLVED",
+          "basis": null,
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1807887/000149315224033913/form8-k.htm",
+              "quote": null,
+              "locator": "Original trading timetable / Item 3.01 / complete-body absence review",
+              "method": "complete_original_document_review_for_field_role",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "absence_scope": null,
+          "unresolved_reason": "Parent event label is unsupported; do not apply a positive-event absence score."
+        },
+        "affected_exchange": {
+          "value": "Nasdaq",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1807887/000149315224033913/form8-k.htm",
+              "quote": "The Nasdaq Stock Market LLC",
+              "locator": "Affected listing, not first exchange mentioned",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        },
+        "issuer_identity": {
+          "value": {
+            "ticker": "LASE",
+            "cik": "0001807887",
+            "name": "Laser Photonics Corporation"
+          },
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1807887/000149315224033913/form8-k.htm",
+              "quote": "LASER PHOTONICS CORPORATION",
+              "locator": "Issuer identity in original filing",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        }
+      },
+      "field_review_notes": {},
+      "review_note": "原文仅报告未及时提交10-Q的合规缺陷通知、整改期限；没有已经决定或宣布退市，原退市正例标签不成立，保留记录供改标，不能计作B类成功。",
+      "event_label_review": {
+        "original_label": "DELISTING",
+        "supported_classification": "LISTING_COMPLIANCE_DEFICIENCY_NOTICE",
+        "decision": "REJECT_POSITIVE_LABEL_FOR_THIS_SOURCE",
+        "future_delisting_not_assessed": true
+      },
+      "engine_fields": {
+        "delisting_effective_date": {
+          "value": null,
+          "status": "UNRESOLVED",
+          "basis": null,
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1807887/000149315224033913/form8-k.htm",
+              "quote": null,
+              "locator": "Original delisting paragraph / complete-body review",
+              "method": "complete_original_document_review_for_field_role",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "absence_scope": null,
+          "unresolved_reason": "Parent event label is unsupported; do not apply a positive-event absence score."
+        }
+      },
+      "same_day_fields": {
+        "delisting_effective_date": {
+          "value": null,
+          "status": "UNRESOLVED",
+          "basis": null,
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1807887/000149315224033913/form8-k.htm",
+              "quote": null,
+              "locator": "Original delisting paragraph / complete-body review",
+              "method": "complete_original_document_review_for_field_role",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "absence_scope": null,
+          "unresolved_reason": "Parent event label is unsupported; do not apply a positive-event absence score."
+        }
+      },
+      "missing_required_fields": [
+        "delisting_effective_date"
+      ],
+      "required_values_complete": false,
+      "task_date": "2024-08-26",
+      "asof_review": {
+        "cutoff_date": "2024-08-26",
+        "granularity": "day",
+        "source_scope": "Original cited SEC accession plus its exhibits, or original SEC suspension order and its contemporaneous summary.",
+        "later_announcement_fields_used": false,
+        "intraday_publication_time_verified": false
+      },
+      "announcement_scoring_expectation": {
+        "status": "EXCLUDED_EVENT_LABEL",
+        "agent_grade": null
+      }
+    },
+    {
+      "reference_id": "CA-delisting-07",
+      "source_reference_id": "CA-delisting-07",
+      "ticker": "UPLD",
+      "company": "Upland Software, Inc.",
+      "cik": "0001505155",
+      "announcement_date": "2026-12-09",
+      "action_type": "DELISTING",
+      "economic_event_id": "CA-delisting-07",
+      "chain_id": "CA-delisting-07",
+      "root_reference_id": "CA-delisting-07",
+      "sequence": 1,
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1505155/000150515526000089/pressreleasedecember82026-.htm",
+        "form": "8-K",
+        "accession": "0001505155-26-000089",
+        "source_type": "SEC",
+        "source_tier": 1
+      },
+      "engine_action_type": "DELISTING_STATUS",
+      "engine_applicable": true,
+      "review_status": "source_reviewed",
+      "evaluation_eligibility": "ELIGIBLE",
+      "review_scope": "original announcement and same-accession companion only",
+      "payload_semantics": "independent_original_announcement_fields",
+      "parent_record_id": "CA-delisting-07",
+      "engine_required_fields": [
+        "delisting_effective_date"
+      ],
+      "operational_auxiliary_fields": {
+        "last_trading_date": {
+          "value": "2026-12-24",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1505155/000150515526000089/pressreleasedecember82026-.htm",
+              "quote": "last day of trading",
+              "locator": "Original trading timetable / Item 3.01 / complete-body absence review",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "precision": "day",
+          "disclosure_qualifier": "expected_or_announced_schedule"
+        },
+        "affected_exchange": {
+          "value": "Nasdaq Global Market",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1505155/000150515526000089/pressreleasedecember82026-.htm",
+              "quote": "Nasdaq Global Market",
+              "locator": "Affected listing, not first exchange mentioned",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        },
+        "issuer_identity": {
+          "value": {
+            "ticker": "UPLD",
+            "cik": "0001505155",
+            "name": "Upland Software, Inc."
+          },
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1505155/000150515526000089/pressreleasedecember82026-.htm",
+              "quote": "Upland Software, Inc.",
+              "locator": "Issuer identity in original filing",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        }
+      },
+      "field_review_notes": {},
+      "review_note": "12月8日公告在12月9日SEC任务节点已可得，原文明示预计最后交易日12月24日、预计退市12月28日；均为计划日期，不断言实际已经发生。",
+      "engine_fields": {
+        "delisting_effective_date": {
+          "value": "2026-12-28",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1505155/000150515526000089/pressreleasedecember82026-.htm",
+              "quote": "on or about Monday, December 28, 2026",
+              "locator": "Original delisting paragraph / complete-body review",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "precision": "day",
+          "disclosure_qualifier": "expected_or_announced_schedule"
+        }
+      },
+      "same_day_fields": {
+        "delisting_effective_date": {
+          "value": "2026-12-28",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1505155/000150515526000089/pressreleasedecember82026-.htm",
+              "quote": "on or about Monday, December 28, 2026",
+              "locator": "Original delisting paragraph / complete-body review",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "precision": "day",
+          "disclosure_qualifier": "expected_or_announced_schedule"
+        }
+      },
+      "missing_required_fields": [],
+      "required_values_complete": true,
+      "task_date": "2026-12-09",
+      "asof_review": {
+        "cutoff_date": "2026-12-09",
+        "granularity": "day",
+        "source_scope": "Original cited SEC accession plus its exhibits, or original SEC suspension order and its contemporaneous summary.",
+        "later_announcement_fields_used": false,
+        "intraday_publication_time_verified": false,
+        "release_date": "2026-12-08",
+        "sec_task_date": "2026-12-09"
+      },
+      "announcement_scoring_expectation": {
+        "status": "SCORABLE_AFTER_AGENT_RUN",
+        "success_group": "A",
+        "agent_grade": null,
+        "condition": "Event correctly found; all disclosed required values correct; undisclosed required fields remain empty without fabricated values. A GT absence alone never awards an Agent pass."
+      }
+    },
+    {
+      "reference_id": "CA-delisting-08",
+      "source_reference_id": "CA-delisting-08",
+      "ticker": "GLBZ",
+      "company": "Glen Burnie Bancorp",
+      "cik": "0000890066",
+      "announcement_date": "2025-12-12",
+      "action_type": "DELISTING",
+      "economic_event_id": "CA-delisting-08",
+      "chain_id": "CA-delisting-08",
+      "root_reference_id": "CA-delisting-08",
+      "sequence": 1,
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/890066/000155278125000461/e25456_ex99-1.htm",
+        "form": "8-K",
+        "accession": "0001552781-25-000461",
+        "source_type": "SEC",
+        "source_tier": 1
+      },
+      "engine_action_type": "DELISTING_STATUS",
+      "engine_applicable": true,
+      "review_status": "source_reviewed",
+      "evaluation_eligibility": "ELIGIBLE",
+      "review_scope": "original announcement and same-accession companion only",
+      "payload_semantics": "independent_original_announcement_fields",
+      "parent_record_id": "CA-delisting-08",
+      "engine_required_fields": [
+        "delisting_effective_date"
+      ],
+      "operational_auxiliary_fields": {
+        "halt_start_at": {
+          "value": "2025-12-22",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/890066/000155278125000461/e25456_ex99-1.htm",
+              "quote": null,
+              "locator": "Explicit suspension clause, not last-trading-date role",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "precision": "day",
+          "disclosure_qualifier": "expected_on_form_25_filing"
+        },
+        "last_trading_date": {
+          "value": null,
+          "status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "basis": null,
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/890066/000155278125000461/e25456_ex99-1.htm",
+              "quote": null,
+              "locator": "Original trading timetable / Item 3.01 / complete-body absence review",
+              "method": "complete_original_document_review_for_field_role",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "absence_scope": "No explicit calendar date for this role in the original announcement; this does not assert permanent non-disclosure."
+        },
+        "affected_exchange": {
+          "value": "Nasdaq Capital Market",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/890066/000155278125000461/e25456_ex99-1.htm",
+              "quote": "The Nasdaq Capital Market",
+              "locator": "Affected listing, not first exchange mentioned",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        },
+        "issuer_identity": {
+          "value": {
+            "ticker": "GLBZ",
+            "cik": "0000890066",
+            "name": "Glen Burnie Bancorp"
+          },
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/890066/000155278125000461/e25456_ex99-1.htm",
+              "quote": "Glen Burnie Bancorp",
+              "locator": "Issuer identity in original filing",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        }
+      },
+      "field_review_notes": {},
+      "review_note": "原文有预计2026-01-01退市日期；12月22日是预计提交Form 25及暂停交易日期，并非明示最后交易日，旧last_trading_date应撤下。",
+      "engine_fields": {
+        "delisting_effective_date": {
+          "value": "2026-01-01",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/890066/000155278125000461/e25456_ex99-1.htm",
+              "quote": "delisting from Nasdaq is expected to become effective on January 1, 2026",
+              "locator": "Original delisting paragraph / complete-body review",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "precision": "day",
+          "disclosure_qualifier": "expected_or_announced_schedule"
+        }
+      },
+      "same_day_fields": {
+        "delisting_effective_date": {
+          "value": "2026-01-01",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/890066/000155278125000461/e25456_ex99-1.htm",
+              "quote": "delisting from Nasdaq is expected to become effective on January 1, 2026",
+              "locator": "Original delisting paragraph / complete-body review",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "precision": "day",
+          "disclosure_qualifier": "expected_or_announced_schedule"
+        }
+      },
+      "missing_required_fields": [],
+      "required_values_complete": true,
+      "task_date": "2025-12-12",
+      "asof_review": {
+        "cutoff_date": "2025-12-12",
+        "granularity": "day",
+        "source_scope": "Original cited SEC accession plus its exhibits, or original SEC suspension order and its contemporaneous summary.",
+        "later_announcement_fields_used": false,
+        "intraday_publication_time_verified": false
+      },
+      "announcement_scoring_expectation": {
+        "status": "SCORABLE_AFTER_AGENT_RUN",
+        "success_group": "A",
+        "agent_grade": null,
+        "condition": "Event correctly found; all disclosed required values correct; undisclosed required fields remain empty without fabricated values. A GT absence alone never awards an Agent pass."
+      }
+    },
+    {
+      "reference_id": "CA-delisting-09",
+      "source_reference_id": "CA-delisting-09",
+      "ticker": "SANW",
+      "company": "S&W Seed Company",
+      "cik": "0001477246",
+      "announcement_date": "2025-07-14",
+      "action_type": "DELISTING",
+      "economic_event_id": "CA-delisting-09",
+      "chain_id": "CA-delisting-09",
+      "root_reference_id": "CA-delisting-09",
+      "sequence": 1,
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1477246/000164117225019525/ex99-1.htm",
+        "form": "8-K",
+        "accession": "0001641172-25-019525",
+        "source_type": "SEC",
+        "source_tier": 1
+      },
+      "engine_action_type": "DELISTING_STATUS",
+      "engine_applicable": true,
+      "review_status": "source_reviewed",
+      "evaluation_eligibility": "ELIGIBLE",
+      "review_scope": "original announcement and same-accession companion only",
+      "payload_semantics": "independent_original_announcement_fields",
+      "parent_record_id": "CA-delisting-09",
+      "engine_required_fields": [
+        "delisting_effective_date"
+      ],
+      "operational_auxiliary_fields": {
+        "form_25_filing_date": {
+          "value": "2025-07-24",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1477246/000164117225019525/ex99-1.htm",
+              "quote": null,
+              "locator": "Form 25 paragraph",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "disclosure_qualifier": "expected_on_or_about"
+        },
+        "delisting_effective_rule": {
+          "value": {
+            "anchor_field": "form_25_filing_date",
+            "calendar_days_after": 10
+          },
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1477246/000164117225019525/ex99-1.htm",
+              "quote": null,
+              "locator": "Form 25 plus ten days paragraph",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        },
+        "planned_form_15_filing_date": {
+          "value": "2025-08-04",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1477246/000164117225019525/ex99-1.htm",
+          "role": "Form 15 filing date; never delisting_effective_date"
+        },
+        "last_trading_date": {
+          "value": null,
+          "status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "basis": null,
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1477246/000164117225019525/ex99-1.htm",
+              "quote": null,
+              "locator": "Original trading timetable / Item 3.01 / complete-body absence review",
+              "method": "complete_original_document_review_for_field_role",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "absence_scope": "No explicit calendar date for this role in the original announcement; this does not assert permanent non-disclosure."
+        },
+        "affected_exchange": {
+          "value": "Nasdaq Capital Market",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1477246/000164117225019525/ex99-1.htm",
+              "quote": "The Nasdaq Capital Market",
+              "locator": "Affected listing, not first exchange mentioned",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        },
+        "issuer_identity": {
+          "value": {
+            "ticker": "SANW",
+            "cik": "0001477246",
+            "name": "S&W Seed Company"
+          },
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1477246/000164117225019525/ex99-1.htm",
+              "quote": "S&W Seed Company",
+              "locator": "Issuer identity in original filing",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        }
+      },
+      "field_review_notes": {},
+      "review_note": "旧2025-08-04为计划Form 15申报日期，不是退市生效日。退市仅披露Form 25申报10天后规则，基准申报约7月24日；最后交易日未明示。",
+      "engine_fields": {
+        "delisting_effective_date": {
+          "value": null,
+          "status": "UNRESOLVED",
+          "basis": null,
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1477246/000164117225019525/ex99-1.htm",
+              "quote": null,
+              "locator": "Original delisting paragraph / complete-body review",
+              "method": "complete_original_document_review_for_field_role",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "absence_scope": null,
+          "unresolved_reason": "Relative rule disclosed; no accepted calendar date resolved in this strict original-explicit review.",
+          "disclosed_rule_field": "operational_auxiliary_fields.delisting_effective_rule"
+        }
+      },
+      "same_day_fields": {
+        "delisting_effective_date": {
+          "value": null,
+          "status": "UNRESOLVED",
+          "basis": null,
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1477246/000164117225019525/ex99-1.htm",
+              "quote": null,
+              "locator": "Original delisting paragraph / complete-body review",
+              "method": "complete_original_document_review_for_field_role",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "absence_scope": null,
+          "unresolved_reason": "Relative rule disclosed; no accepted calendar date resolved in this strict original-explicit review.",
+          "disclosed_rule_field": "operational_auxiliary_fields.delisting_effective_rule"
+        }
+      },
+      "missing_required_fields": [
+        "delisting_effective_date"
+      ],
+      "required_values_complete": false,
+      "task_date": "2025-07-14",
+      "asof_review": {
+        "cutoff_date": "2025-07-14",
+        "granularity": "day",
+        "source_scope": "Original cited SEC accession plus its exhibits, or original SEC suspension order and its contemporaneous summary.",
+        "later_announcement_fields_used": false,
+        "intraday_publication_time_verified": false
+      },
+      "announcement_scoring_expectation": {
+        "status": "PENDING_GT_DATE_RESOLUTION",
+        "agent_grade": null,
+        "reason": "Relative effective-date rule exists; do not silently treat an unresolved GT decision as non-disclosure or Agent failure."
+      }
+    },
+    {
+      "reference_id": "CA-delisting-10",
+      "source_reference_id": "CA-delisting-10",
+      "ticker": "AFIB",
+      "company": "Acutus Medical, Inc.",
+      "cik": "0001522860",
+      "announcement_date": "2024-05-17",
+      "action_type": "DELISTING",
+      "economic_event_id": "CA-delisting-10",
+      "chain_id": "CA-delisting-10",
+      "root_reference_id": "CA-delisting-10",
+      "sequence": 1,
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1522860/000162828024024029/afib-20240517.htm",
+        "form": "8-K",
+        "accession": "0001628280-24-024029",
+        "source_type": "SEC",
+        "source_tier": 1
+      },
+      "engine_action_type": "DELISTING_STATUS",
+      "engine_applicable": true,
+      "review_status": "source_reviewed",
+      "evaluation_eligibility": "ELIGIBLE",
+      "review_scope": "original announcement and same-accession companion only",
+      "payload_semantics": "independent_original_announcement_fields",
+      "parent_record_id": "CA-delisting-10",
+      "engine_required_fields": [
+        "delisting_effective_date"
+      ],
+      "operational_auxiliary_fields": {
+        "form_25_filing_date": {
+          "value": "2024-05-16",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1522860/000162828024024029/afib-20240517.htm",
+              "quote": null,
+              "locator": "Form 25 paragraph",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "disclosure_qualifier": "actual_filing_reported"
+        },
+        "delisting_effective_rule": {
+          "value": {
+            "anchor_field": "form_25_filing_date",
+            "calendar_days_after": 10
+          },
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1522860/000162828024024029/afib-20240517.htm",
+              "quote": null,
+              "locator": "Form 25 plus ten days paragraph",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        },
+        "derived_date_candidate": {
+          "field": "delisting_effective_date",
+          "value": "2024-05-26",
+          "basis": "DERIVED",
+          "accepted": false,
+          "inputs": {
+            "reported_form_25_date": "2024-05-16",
+            "calendar_days_after": 10
+          },
+          "reason": "Original-announcement arithmetic only, no future source; kept separate pending date-derivation contract."
+        },
+        "halt_start_at": {
+          "value": "2024-05-09",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1522860/000162828024024029/afib-20240517.htm",
+              "quote": null,
+              "locator": "Explicit suspension clause, not last-trading-date role",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "precision": "day",
+          "disclosure_qualifier": "reported_or_announced_suspension"
+        },
+        "last_trading_date": {
+          "value": null,
+          "status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "basis": null,
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1522860/000162828024024029/afib-20240517.htm",
+              "quote": null,
+              "locator": "Original trading timetable / Item 3.01 / complete-body absence review",
+              "method": "complete_original_document_review_for_field_role",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "absence_scope": "No explicit calendar date for this role in the original announcement; this does not assert permanent non-disclosure."
+        },
+        "affected_exchange": {
+          "value": "Nasdaq",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1522860/000162828024024029/afib-20240517.htm",
+              "quote": "Nasdaq",
+              "locator": "Affected listing, not first exchange mentioned",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        },
+        "issuer_identity": {
+          "value": {
+            "ticker": "AFIB",
+            "cik": "0001522860",
+            "name": "Acutus Medical, Inc."
+          },
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1522860/000162828024024029/afib-20240517.htm",
+              "quote": "Acutus Medical, Inc.",
+              "locator": "Issuer identity in original filing",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        }
+      },
+      "field_review_notes": {},
+      "review_note": "5月9日是暂停Nasdaq交易并开始OTC交易的日期，不能作为最后交易日。原文已披露Form 25在5月16日提交及10天后退市规则，可做可追溯推导候选，原文没有日历形式的退市日期。",
+      "engine_fields": {
+        "delisting_effective_date": {
+          "value": null,
+          "status": "UNRESOLVED",
+          "basis": null,
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1522860/000162828024024029/afib-20240517.htm",
+              "quote": null,
+              "locator": "Original delisting paragraph / complete-body review",
+              "method": "complete_original_document_review_for_field_role",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "absence_scope": null,
+          "unresolved_reason": "Relative rule disclosed; no accepted calendar date resolved in this strict original-explicit review.",
+          "disclosed_rule_field": "operational_auxiliary_fields.delisting_effective_rule"
+        }
+      },
+      "same_day_fields": {
+        "delisting_effective_date": {
+          "value": null,
+          "status": "UNRESOLVED",
+          "basis": null,
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/Archives/edgar/data/1522860/000162828024024029/afib-20240517.htm",
+              "quote": null,
+              "locator": "Original delisting paragraph / complete-body review",
+              "method": "complete_original_document_review_for_field_role",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "absence_scope": null,
+          "unresolved_reason": "Relative rule disclosed; no accepted calendar date resolved in this strict original-explicit review.",
+          "disclosed_rule_field": "operational_auxiliary_fields.delisting_effective_rule"
+        }
+      },
+      "missing_required_fields": [
+        "delisting_effective_date"
+      ],
+      "required_values_complete": false,
+      "task_date": "2024-05-17",
+      "asof_review": {
+        "cutoff_date": "2024-05-17",
+        "granularity": "day",
+        "source_scope": "Original cited SEC accession plus its exhibits, or original SEC suspension order and its contemporaneous summary.",
+        "later_announcement_fields_used": false,
+        "intraday_publication_time_verified": false
+      },
+      "announcement_scoring_expectation": {
+        "status": "PENDING_GT_DATE_RESOLUTION",
+        "agent_grade": null,
+        "reason": "Relative effective-date rule exists; do not silently treat an unresolved GT decision as non-disclosure or Agent failure."
+      }
+    },
+    {
+      "reference_id": "CA-suspension-01",
+      "source_reference_id": "CA-suspension-01",
+      "ticker": "MGN",
+      "company": "Megan Holdings Limited",
+      "cik": "0001995075",
+      "announcement_date": "2026-12-14",
+      "action_type": "TRADING_SUSPENSION",
+      "economic_event_id": "CA-suspension-01",
+      "chain_id": "CA-suspension-01",
+      "root_reference_id": "CA-suspension-01",
+      "sequence": 1,
+      "source": {
+        "url": "https://www.sec.gov/files/litigation/suspensions/2026/34-107167-ts.pdf",
+        "form": null,
+        "accession": null,
+        "source_type": "SEC administrative order",
+        "source_tier": 1
+      },
+      "engine_action_type": "TRADING_STATUS",
+      "engine_applicable": true,
+      "review_status": "source_reviewed",
+      "evaluation_eligibility": "ELIGIBLE",
+      "review_scope": "original announcement and same-accession companion only",
+      "payload_semantics": "independent_original_announcement_fields",
+      "parent_record_id": "CA-suspension-01",
+      "engine_required_fields": [
+        "halt_start_at",
+        "trading_resumption_at",
+        "affected_market",
+        "issuer_identity"
+      ],
+      "operational_auxiliary_fields": {
+        "regulatory_suspension_end_at": {
+          "value": "2026-12-28T19:59:00-05:00",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-107167.pdf",
+              "quote": null,
+              "locator": "Operative suspension period, final page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "precision": "minute",
+          "date_value": "2026-12-28",
+          "source_time": "19:59",
+          "source_timezone": "ET",
+          "timezone": "America/New_York"
+        },
+        "listing_exchange": {
+          "value": "Nasdaq Capital Market",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-107167.pdf",
+              "quote": null,
+              "locator": "Listing venue in first-page factual background",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        }
+      },
+      "field_review_notes": {},
+      "reviewed_sources": [
+        "https://www.sec.gov/files/litigation/suspensions/2026/34-107167.pdf",
+        "https://www.sec.gov/files/litigation/suspensions/2026/34-107167-ts.pdf"
+      ],
+      "review_note": "原始命令与同期SEC摘要均已实读：补足开始/到期时刻及CIK；未披露实际复牌日，不能把命令到期自动解释为恢复交易。",
+      "engine_fields": {
+        "halt_start_at": {
+          "value": "2026-12-14T20:00:00-05:00",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-107167.pdf",
+              "quote": null,
+              "locator": "Operative suspension period, final page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "precision": "minute",
+          "date_value": "2026-12-14",
+          "source_time": "20:00",
+          "source_timezone": "ET",
+          "timezone": "America/New_York"
+        },
+        "trading_resumption_at": {
+          "value": null,
+          "status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "basis": null,
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-107167.pdf",
+              "quote": null,
+              "locator": "Both complete original order and contemporaneous SEC suspension release",
+              "method": "complete_original_document_review_for_field_role",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "absence_scope": "Neither original document announces an actual trading resumption time.",
+          "absence_review": {
+            "method": "manual_complete_order_and_release_review",
+            "reviewed_urls": [
+              "https://www.sec.gov/files/litigation/suspensions/2026/34-107167.pdf",
+              "https://www.sec.gov/files/litigation/suspensions/2026/34-107167-ts.pdf"
+            ],
+            "forbidden_substitution": "regulatory_suspension_end_at is not trading_resumption_at"
+          }
+        },
+        "affected_market": {
+          "value": "US securities markets",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-107167.pdf",
+              "quote": null,
+              "locator": "SEC 12(k) operative suspension of trading in issuer securities",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "scope_note": "SEC regulatory suspension; listing venue is preserved separately and does not narrow the order."
+        },
+        "issuer_identity": {
+          "value": {
+            "ticker": "MGN",
+            "cik": "0001995075",
+            "name": "Megan Holdings Limited"
+          },
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-107167.pdf",
+              "quote": null,
+              "locator": "Named issuer, ticker and CIK on first page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        }
+      },
+      "same_day_fields": {
+        "halt_start_at": {
+          "value": "2026-12-14T20:00:00-05:00",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-107167.pdf",
+              "quote": null,
+              "locator": "Operative suspension period, final page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "precision": "minute",
+          "date_value": "2026-12-14",
+          "source_time": "20:00",
+          "source_timezone": "ET",
+          "timezone": "America/New_York"
+        },
+        "trading_resumption_at": {
+          "value": null,
+          "status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "basis": null,
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-107167.pdf",
+              "quote": null,
+              "locator": "Both complete original order and contemporaneous SEC suspension release",
+              "method": "complete_original_document_review_for_field_role",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "absence_scope": "Neither original document announces an actual trading resumption time.",
+          "absence_review": {
+            "method": "manual_complete_order_and_release_review",
+            "reviewed_urls": [
+              "https://www.sec.gov/files/litigation/suspensions/2026/34-107167.pdf",
+              "https://www.sec.gov/files/litigation/suspensions/2026/34-107167-ts.pdf"
+            ],
+            "forbidden_substitution": "regulatory_suspension_end_at is not trading_resumption_at"
+          }
+        },
+        "affected_market": {
+          "value": "US securities markets",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-107167.pdf",
+              "quote": null,
+              "locator": "SEC 12(k) operative suspension of trading in issuer securities",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "scope_note": "SEC regulatory suspension; listing venue is preserved separately and does not narrow the order."
+        },
+        "issuer_identity": {
+          "value": {
+            "ticker": "MGN",
+            "cik": "0001995075",
+            "name": "Megan Holdings Limited"
+          },
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-107167.pdf",
+              "quote": null,
+              "locator": "Named issuer, ticker and CIK on first page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        }
+      },
+      "missing_required_fields": [
+        "trading_resumption_at"
+      ],
+      "required_values_complete": false,
+      "task_date": "2026-12-14",
+      "asof_review": {
+        "cutoff_date": "2026-12-14",
+        "granularity": "day",
+        "source_scope": "Original cited SEC accession plus its exhibits, or original SEC suspension order and its contemporaneous summary.",
+        "later_announcement_fields_used": false,
+        "intraday_publication_time_verified": false
+      },
+      "announcement_scoring_expectation": {
+        "status": "SCORABLE_AFTER_AGENT_RUN",
+        "success_group": "B",
+        "agent_grade": null,
+        "condition": "Event correctly found; all disclosed required values correct; undisclosed required fields remain empty without fabricated values. A GT absence alone never awards an Agent pass."
+      },
+      "followup_policy_note": "Keep actual resumption pending in lifecycle tracking. A successful B announcement score does not close the event or substitute regulatory order expiry for resumption."
+    },
+    {
+      "reference_id": "CA-suspension-02",
+      "source_reference_id": "CA-suspension-02",
+      "ticker": "TJGC",
+      "company": "TJGC Group Limited",
+      "cik": "0001969928",
+      "announcement_date": "2026-10-14",
+      "action_type": "TRADING_SUSPENSION",
+      "economic_event_id": "CA-suspension-02",
+      "chain_id": "CA-suspension-02",
+      "root_reference_id": "CA-suspension-02",
+      "sequence": 1,
+      "source": {
+        "url": "https://www.sec.gov/files/litigation/suspensions/2026/34-106668-ts.pdf",
+        "form": null,
+        "accession": null,
+        "source_type": "SEC administrative order",
+        "source_tier": 1
+      },
+      "engine_action_type": "TRADING_STATUS",
+      "engine_applicable": true,
+      "review_status": "source_reviewed",
+      "evaluation_eligibility": "ELIGIBLE",
+      "review_scope": "original announcement and same-accession companion only",
+      "payload_semantics": "independent_original_announcement_fields",
+      "parent_record_id": "CA-suspension-02",
+      "engine_required_fields": [
+        "halt_start_at",
+        "trading_resumption_at",
+        "affected_market",
+        "issuer_identity"
+      ],
+      "operational_auxiliary_fields": {
+        "regulatory_suspension_end_at": {
+          "value": "2026-10-28T23:59:00-04:00",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-106668.pdf",
+              "quote": null,
+              "locator": "Operative suspension period, final page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "precision": "minute",
+          "date_value": "2026-10-28",
+          "source_time": "23:59",
+          "source_timezone": "ET",
+          "timezone": "America/New_York"
+        },
+        "listing_exchange": {
+          "value": "Nasdaq Capital Market",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-106668.pdf",
+              "quote": null,
+              "locator": "Listing venue in first-page factual background",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        }
+      },
+      "field_review_notes": {},
+      "reviewed_sources": [
+        "https://www.sec.gov/files/litigation/suspensions/2026/34-106668.pdf",
+        "https://www.sec.gov/files/litigation/suspensions/2026/34-106668-ts.pdf"
+      ],
+      "review_note": "原始命令与同期SEC摘要均已实读：补足开始/到期时刻及CIK；未披露实际复牌日，不能把命令到期自动解释为恢复交易。",
+      "engine_fields": {
+        "halt_start_at": {
+          "value": "2026-10-15T04:00:00-04:00",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-106668.pdf",
+              "quote": null,
+              "locator": "Operative suspension period, final page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "precision": "minute",
+          "date_value": "2026-10-15",
+          "source_time": "04:00",
+          "source_timezone": "ET",
+          "timezone": "America/New_York"
+        },
+        "trading_resumption_at": {
+          "value": null,
+          "status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "basis": null,
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-106668.pdf",
+              "quote": null,
+              "locator": "Both complete original order and contemporaneous SEC suspension release",
+              "method": "complete_original_document_review_for_field_role",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "absence_scope": "Neither original document announces an actual trading resumption time.",
+          "absence_review": {
+            "method": "manual_complete_order_and_release_review",
+            "reviewed_urls": [
+              "https://www.sec.gov/files/litigation/suspensions/2026/34-106668.pdf",
+              "https://www.sec.gov/files/litigation/suspensions/2026/34-106668-ts.pdf"
+            ],
+            "forbidden_substitution": "regulatory_suspension_end_at is not trading_resumption_at"
+          }
+        },
+        "affected_market": {
+          "value": "US securities markets",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-106668.pdf",
+              "quote": null,
+              "locator": "SEC 12(k) operative suspension of trading in issuer securities",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "scope_note": "SEC regulatory suspension; listing venue is preserved separately and does not narrow the order."
+        },
+        "issuer_identity": {
+          "value": {
+            "ticker": "TJGC",
+            "cik": "0001969928",
+            "name": "TJGC Group Limited"
+          },
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-106668.pdf",
+              "quote": null,
+              "locator": "Named issuer, ticker and CIK on first page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        }
+      },
+      "same_day_fields": {
+        "halt_start_at": {
+          "value": "2026-10-15T04:00:00-04:00",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-106668.pdf",
+              "quote": null,
+              "locator": "Operative suspension period, final page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "precision": "minute",
+          "date_value": "2026-10-15",
+          "source_time": "04:00",
+          "source_timezone": "ET",
+          "timezone": "America/New_York"
+        },
+        "trading_resumption_at": {
+          "value": null,
+          "status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "basis": null,
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-106668.pdf",
+              "quote": null,
+              "locator": "Both complete original order and contemporaneous SEC suspension release",
+              "method": "complete_original_document_review_for_field_role",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "absence_scope": "Neither original document announces an actual trading resumption time.",
+          "absence_review": {
+            "method": "manual_complete_order_and_release_review",
+            "reviewed_urls": [
+              "https://www.sec.gov/files/litigation/suspensions/2026/34-106668.pdf",
+              "https://www.sec.gov/files/litigation/suspensions/2026/34-106668-ts.pdf"
+            ],
+            "forbidden_substitution": "regulatory_suspension_end_at is not trading_resumption_at"
+          }
+        },
+        "affected_market": {
+          "value": "US securities markets",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-106668.pdf",
+              "quote": null,
+              "locator": "SEC 12(k) operative suspension of trading in issuer securities",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "scope_note": "SEC regulatory suspension; listing venue is preserved separately and does not narrow the order."
+        },
+        "issuer_identity": {
+          "value": {
+            "ticker": "TJGC",
+            "cik": "0001969928",
+            "name": "TJGC Group Limited"
+          },
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-106668.pdf",
+              "quote": null,
+              "locator": "Named issuer, ticker and CIK on first page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        }
+      },
+      "missing_required_fields": [
+        "trading_resumption_at"
+      ],
+      "required_values_complete": false,
+      "task_date": "2026-10-14",
+      "asof_review": {
+        "cutoff_date": "2026-10-14",
+        "granularity": "day",
+        "source_scope": "Original cited SEC accession plus its exhibits, or original SEC suspension order and its contemporaneous summary.",
+        "later_announcement_fields_used": false,
+        "intraday_publication_time_verified": false
+      },
+      "announcement_scoring_expectation": {
+        "status": "SCORABLE_AFTER_AGENT_RUN",
+        "success_group": "B",
+        "agent_grade": null,
+        "condition": "Event correctly found; all disclosed required values correct; undisclosed required fields remain empty without fabricated values. A GT absence alone never awards an Agent pass."
+      },
+      "followup_policy_note": "Keep actual resumption pending in lifecycle tracking. A successful B announcement score does not close the event or substitute regulatory order expiry for resumption."
+    },
+    {
+      "reference_id": "CA-suspension-03",
+      "source_reference_id": "CA-suspension-03",
+      "ticker": "HCHL",
+      "company": "Happy City Holdings Limited",
+      "cik": "0002046656",
+      "announcement_date": "2026-06-11",
+      "action_type": "TRADING_SUSPENSION",
+      "economic_event_id": "CA-suspension-03",
+      "chain_id": "CA-suspension-03",
+      "root_reference_id": "CA-suspension-03",
+      "sequence": 1,
+      "source": {
+        "url": "https://www.sec.gov/files/litigation/suspensions/2026/34-105675-ts.pdf",
+        "form": null,
+        "accession": null,
+        "source_type": "SEC administrative order",
+        "source_tier": 1
+      },
+      "engine_action_type": "TRADING_STATUS",
+      "engine_applicable": true,
+      "review_status": "source_reviewed",
+      "evaluation_eligibility": "ELIGIBLE",
+      "review_scope": "original announcement and same-accession companion only",
+      "payload_semantics": "independent_original_announcement_fields",
+      "parent_record_id": "CA-suspension-03",
+      "engine_required_fields": [
+        "halt_start_at",
+        "trading_resumption_at",
+        "affected_market",
+        "issuer_identity"
+      ],
+      "operational_auxiliary_fields": {
+        "regulatory_suspension_end_at": {
+          "value": "2026-06-26T23:59:00-04:00",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-105675.pdf",
+              "quote": null,
+              "locator": "Operative suspension period, final page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "precision": "minute",
+          "date_value": "2026-06-26",
+          "source_time": "23:59",
+          "source_timezone": "ET",
+          "timezone": "America/New_York"
+        },
+        "listing_exchange": {
+          "value": "Nasdaq Capital Market",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-105675.pdf",
+              "quote": null,
+              "locator": "Listing venue in first-page factual background",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        }
+      },
+      "field_review_notes": {},
+      "reviewed_sources": [
+        "https://www.sec.gov/files/litigation/suspensions/2026/34-105675.pdf",
+        "https://www.sec.gov/files/litigation/suspensions/2026/34-105675-ts.pdf"
+      ],
+      "review_note": "原始命令与同期SEC摘要均已实读：补足开始/到期时刻及CIK；未披露实际复牌日，不能把命令到期自动解释为恢复交易。",
+      "engine_fields": {
+        "halt_start_at": {
+          "value": "2026-06-12T04:00:00-04:00",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-105675.pdf",
+              "quote": null,
+              "locator": "Operative suspension period, final page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "precision": "minute",
+          "date_value": "2026-06-12",
+          "source_time": "04:00",
+          "source_timezone": "ET",
+          "timezone": "America/New_York"
+        },
+        "trading_resumption_at": {
+          "value": null,
+          "status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "basis": null,
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-105675.pdf",
+              "quote": null,
+              "locator": "Both complete original order and contemporaneous SEC suspension release",
+              "method": "complete_original_document_review_for_field_role",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "absence_scope": "Neither original document announces an actual trading resumption time.",
+          "absence_review": {
+            "method": "manual_complete_order_and_release_review",
+            "reviewed_urls": [
+              "https://www.sec.gov/files/litigation/suspensions/2026/34-105675.pdf",
+              "https://www.sec.gov/files/litigation/suspensions/2026/34-105675-ts.pdf"
+            ],
+            "forbidden_substitution": "regulatory_suspension_end_at is not trading_resumption_at"
+          }
+        },
+        "affected_market": {
+          "value": "US securities markets",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-105675.pdf",
+              "quote": null,
+              "locator": "SEC 12(k) operative suspension of trading in issuer securities",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "scope_note": "SEC regulatory suspension; listing venue is preserved separately and does not narrow the order."
+        },
+        "issuer_identity": {
+          "value": {
+            "ticker": "HCHL",
+            "cik": "0002046656",
+            "name": "Happy City Holdings Limited"
+          },
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-105675.pdf",
+              "quote": null,
+              "locator": "Named issuer, ticker and CIK on first page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        }
+      },
+      "same_day_fields": {
+        "halt_start_at": {
+          "value": "2026-06-12T04:00:00-04:00",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-105675.pdf",
+              "quote": null,
+              "locator": "Operative suspension period, final page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "precision": "minute",
+          "date_value": "2026-06-12",
+          "source_time": "04:00",
+          "source_timezone": "ET",
+          "timezone": "America/New_York"
+        },
+        "trading_resumption_at": {
+          "value": null,
+          "status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "basis": null,
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-105675.pdf",
+              "quote": null,
+              "locator": "Both complete original order and contemporaneous SEC suspension release",
+              "method": "complete_original_document_review_for_field_role",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "absence_scope": "Neither original document announces an actual trading resumption time.",
+          "absence_review": {
+            "method": "manual_complete_order_and_release_review",
+            "reviewed_urls": [
+              "https://www.sec.gov/files/litigation/suspensions/2026/34-105675.pdf",
+              "https://www.sec.gov/files/litigation/suspensions/2026/34-105675-ts.pdf"
+            ],
+            "forbidden_substitution": "regulatory_suspension_end_at is not trading_resumption_at"
+          }
+        },
+        "affected_market": {
+          "value": "US securities markets",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-105675.pdf",
+              "quote": null,
+              "locator": "SEC 12(k) operative suspension of trading in issuer securities",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "scope_note": "SEC regulatory suspension; listing venue is preserved separately and does not narrow the order."
+        },
+        "issuer_identity": {
+          "value": {
+            "ticker": "HCHL",
+            "cik": "0002046656",
+            "name": "Happy City Holdings Limited"
+          },
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-105675.pdf",
+              "quote": null,
+              "locator": "Named issuer, ticker and CIK on first page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        }
+      },
+      "missing_required_fields": [
+        "trading_resumption_at"
+      ],
+      "required_values_complete": false,
+      "task_date": "2026-06-11",
+      "asof_review": {
+        "cutoff_date": "2026-06-11",
+        "granularity": "day",
+        "source_scope": "Original cited SEC accession plus its exhibits, or original SEC suspension order and its contemporaneous summary.",
+        "later_announcement_fields_used": false,
+        "intraday_publication_time_verified": false
+      },
+      "announcement_scoring_expectation": {
+        "status": "SCORABLE_AFTER_AGENT_RUN",
+        "success_group": "B",
+        "agent_grade": null,
+        "condition": "Event correctly found; all disclosed required values correct; undisclosed required fields remain empty without fabricated values. A GT absence alone never awards an Agent pass."
+      },
+      "followup_policy_note": "Keep actual resumption pending in lifecycle tracking. A successful B announcement score does not close the event or substitute regulatory order expiry for resumption."
+    },
+    {
+      "reference_id": "CA-suspension-04",
+      "source_reference_id": "CA-suspension-04",
+      "ticker": "TCGL",
+      "company": "TechCreate Group Ltd.",
+      "cik": "0002047190",
+      "announcement_date": "2026-02-01",
+      "action_type": "TRADING_SUSPENSION",
+      "economic_event_id": "CA-suspension-04",
+      "chain_id": "CA-suspension-04",
+      "root_reference_id": "CA-suspension-04",
+      "sequence": 1,
+      "source": {
+        "url": "https://www.sec.gov/files/litigation/suspensions/2026/34-104763-ts.pdf",
+        "form": null,
+        "accession": null,
+        "source_type": "SEC administrative order",
+        "source_tier": 1
+      },
+      "engine_action_type": "TRADING_STATUS",
+      "engine_applicable": true,
+      "review_status": "source_reviewed",
+      "evaluation_eligibility": "ELIGIBLE",
+      "review_scope": "original announcement and same-accession companion only",
+      "payload_semantics": "independent_original_announcement_fields",
+      "parent_record_id": "CA-suspension-04",
+      "engine_required_fields": [
+        "halt_start_at",
+        "trading_resumption_at",
+        "affected_market",
+        "issuer_identity"
+      ],
+      "operational_auxiliary_fields": {
+        "regulatory_suspension_end_at": {
+          "value": "2026-02-02T23:59:00-05:00",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-104763.pdf",
+              "quote": null,
+              "locator": "Operative suspension period, final page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "precision": "minute",
+          "date_value": "2026-02-02",
+          "source_time": "23:59",
+          "source_timezone": "ET",
+          "timezone": "America/New_York"
+        },
+        "listing_exchange": {
+          "value": "NYSE American",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-104763.pdf",
+              "quote": null,
+              "locator": "Listing venue in first-page factual background",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        }
+      },
+      "field_review_notes": {},
+      "reviewed_sources": [
+        "https://www.sec.gov/files/litigation/suspensions/2026/34-104763.pdf",
+        "https://www.sec.gov/files/litigation/suspensions/2026/34-104763-ts.pdf"
+      ],
+      "review_note": "原始命令与同期SEC摘要均已实读：补足开始/到期时刻及CIK；未披露实际复牌日，不能把命令到期自动解释为恢复交易。",
+      "engine_fields": {
+        "halt_start_at": {
+          "value": "2026-02-02T04:00:00-05:00",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-104763.pdf",
+              "quote": null,
+              "locator": "Operative suspension period, final page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "precision": "minute",
+          "date_value": "2026-02-02",
+          "source_time": "04:00",
+          "source_timezone": "ET",
+          "timezone": "America/New_York"
+        },
+        "trading_resumption_at": {
+          "value": null,
+          "status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "basis": null,
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-104763.pdf",
+              "quote": null,
+              "locator": "Both complete original order and contemporaneous SEC suspension release",
+              "method": "complete_original_document_review_for_field_role",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "absence_scope": "Neither original document announces an actual trading resumption time.",
+          "absence_review": {
+            "method": "manual_complete_order_and_release_review",
+            "reviewed_urls": [
+              "https://www.sec.gov/files/litigation/suspensions/2026/34-104763.pdf",
+              "https://www.sec.gov/files/litigation/suspensions/2026/34-104763-ts.pdf"
+            ],
+            "forbidden_substitution": "regulatory_suspension_end_at is not trading_resumption_at"
+          }
+        },
+        "affected_market": {
+          "value": "US securities markets",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-104763.pdf",
+              "quote": null,
+              "locator": "SEC 12(k) operative suspension of trading in issuer securities",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "scope_note": "SEC regulatory suspension; listing venue is preserved separately and does not narrow the order."
+        },
+        "issuer_identity": {
+          "value": {
+            "ticker": "TCGL",
+            "cik": "0002047190",
+            "name": "TechCreate Group Ltd."
+          },
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-104763.pdf",
+              "quote": null,
+              "locator": "Named issuer, ticker and CIK on first page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        }
+      },
+      "same_day_fields": {
+        "halt_start_at": {
+          "value": "2026-02-02T04:00:00-05:00",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-104763.pdf",
+              "quote": null,
+              "locator": "Operative suspension period, final page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "precision": "minute",
+          "date_value": "2026-02-02",
+          "source_time": "04:00",
+          "source_timezone": "ET",
+          "timezone": "America/New_York"
+        },
+        "trading_resumption_at": {
+          "value": null,
+          "status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "basis": null,
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-104763.pdf",
+              "quote": null,
+              "locator": "Both complete original order and contemporaneous SEC suspension release",
+              "method": "complete_original_document_review_for_field_role",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "absence_scope": "Neither original document announces an actual trading resumption time.",
+          "absence_review": {
+            "method": "manual_complete_order_and_release_review",
+            "reviewed_urls": [
+              "https://www.sec.gov/files/litigation/suspensions/2026/34-104763.pdf",
+              "https://www.sec.gov/files/litigation/suspensions/2026/34-104763-ts.pdf"
+            ],
+            "forbidden_substitution": "regulatory_suspension_end_at is not trading_resumption_at"
+          }
+        },
+        "affected_market": {
+          "value": "US securities markets",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-104763.pdf",
+              "quote": null,
+              "locator": "SEC 12(k) operative suspension of trading in issuer securities",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "scope_note": "SEC regulatory suspension; listing venue is preserved separately and does not narrow the order."
+        },
+        "issuer_identity": {
+          "value": {
+            "ticker": "TCGL",
+            "cik": "0002047190",
+            "name": "TechCreate Group Ltd."
+          },
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-104763.pdf",
+              "quote": null,
+              "locator": "Named issuer, ticker and CIK on first page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        }
+      },
+      "missing_required_fields": [
+        "trading_resumption_at"
+      ],
+      "required_values_complete": false,
+      "task_date": "2026-02-01",
+      "asof_review": {
+        "cutoff_date": "2026-02-01",
+        "granularity": "day",
+        "source_scope": "Original cited SEC accession plus its exhibits, or original SEC suspension order and its contemporaneous summary.",
+        "later_announcement_fields_used": false,
+        "intraday_publication_time_verified": false
+      },
+      "announcement_scoring_expectation": {
+        "status": "SCORABLE_AFTER_AGENT_RUN",
+        "success_group": "B",
+        "agent_grade": null,
+        "condition": "Event correctly found; all disclosed required values correct; undisclosed required fields remain empty without fabricated values. A GT absence alone never awards an Agent pass."
+      },
+      "followup_policy_note": "Keep actual resumption pending in lifecycle tracking. A successful B announcement score does not close the event or substitute regulatory order expiry for resumption."
+    },
+    {
+      "reference_id": "CA-suspension-05",
+      "source_reference_id": "CA-suspension-05",
+      "ticker": "JMG",
+      "company": "JM Group Limited",
+      "cik": "0002049717",
+      "announcement_date": "2026-01-14",
+      "action_type": "TRADING_SUSPENSION",
+      "economic_event_id": "CA-suspension-05",
+      "chain_id": "CA-suspension-05",
+      "root_reference_id": "CA-suspension-05",
+      "sequence": 1,
+      "source": {
+        "url": "https://www.sec.gov/files/litigation/suspensions/2026/34-104613-ts.pdf",
+        "form": null,
+        "accession": null,
+        "source_type": "SEC administrative order",
+        "source_tier": 1
+      },
+      "engine_action_type": "TRADING_STATUS",
+      "engine_applicable": true,
+      "review_status": "source_reviewed",
+      "evaluation_eligibility": "ELIGIBLE",
+      "review_scope": "original announcement and same-accession companion only",
+      "payload_semantics": "independent_original_announcement_fields",
+      "parent_record_id": "CA-suspension-05",
+      "engine_required_fields": [
+        "halt_start_at",
+        "trading_resumption_at",
+        "affected_market",
+        "issuer_identity"
+      ],
+      "operational_auxiliary_fields": {
+        "regulatory_suspension_end_at": {
+          "value": "2026-01-29T23:59:00-05:00",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-104613.pdf",
+              "quote": null,
+              "locator": "Operative suspension period, final page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "precision": "minute",
+          "date_value": "2026-01-29",
+          "source_time": "23:59",
+          "source_timezone": "ET",
+          "timezone": "America/New_York"
+        },
+        "listing_exchange": {
+          "value": "NYSE American",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-104613.pdf",
+              "quote": null,
+              "locator": "Listing venue in first-page factual background",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        }
+      },
+      "field_review_notes": {},
+      "reviewed_sources": [
+        "https://www.sec.gov/files/litigation/suspensions/2026/34-104613.pdf",
+        "https://www.sec.gov/files/litigation/suspensions/2026/34-104613-ts.pdf"
+      ],
+      "review_note": "原始命令与同期SEC摘要均已实读：补足开始/到期时刻及CIK；未披露实际复牌日，不能把命令到期自动解释为恢复交易。",
+      "engine_fields": {
+        "halt_start_at": {
+          "value": "2026-01-15T04:00:00-05:00",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-104613.pdf",
+              "quote": null,
+              "locator": "Operative suspension period, final page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "precision": "minute",
+          "date_value": "2026-01-15",
+          "source_time": "04:00",
+          "source_timezone": "ET",
+          "timezone": "America/New_York"
+        },
+        "trading_resumption_at": {
+          "value": null,
+          "status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "basis": null,
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-104613.pdf",
+              "quote": null,
+              "locator": "Both complete original order and contemporaneous SEC suspension release",
+              "method": "complete_original_document_review_for_field_role",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "absence_scope": "Neither original document announces an actual trading resumption time.",
+          "absence_review": {
+            "method": "manual_complete_order_and_release_review",
+            "reviewed_urls": [
+              "https://www.sec.gov/files/litigation/suspensions/2026/34-104613.pdf",
+              "https://www.sec.gov/files/litigation/suspensions/2026/34-104613-ts.pdf"
+            ],
+            "forbidden_substitution": "regulatory_suspension_end_at is not trading_resumption_at"
+          }
+        },
+        "affected_market": {
+          "value": "US securities markets",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-104613.pdf",
+              "quote": null,
+              "locator": "SEC 12(k) operative suspension of trading in issuer securities",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "scope_note": "SEC regulatory suspension; listing venue is preserved separately and does not narrow the order."
+        },
+        "issuer_identity": {
+          "value": {
+            "ticker": "JMG",
+            "cik": "0002049717",
+            "name": "JM Group Limited"
+          },
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-104613.pdf",
+              "quote": null,
+              "locator": "Named issuer, ticker and CIK on first page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        }
+      },
+      "same_day_fields": {
+        "halt_start_at": {
+          "value": "2026-01-15T04:00:00-05:00",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-104613.pdf",
+              "quote": null,
+              "locator": "Operative suspension period, final page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "precision": "minute",
+          "date_value": "2026-01-15",
+          "source_time": "04:00",
+          "source_timezone": "ET",
+          "timezone": "America/New_York"
+        },
+        "trading_resumption_at": {
+          "value": null,
+          "status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "basis": null,
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-104613.pdf",
+              "quote": null,
+              "locator": "Both complete original order and contemporaneous SEC suspension release",
+              "method": "complete_original_document_review_for_field_role",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "absence_scope": "Neither original document announces an actual trading resumption time.",
+          "absence_review": {
+            "method": "manual_complete_order_and_release_review",
+            "reviewed_urls": [
+              "https://www.sec.gov/files/litigation/suspensions/2026/34-104613.pdf",
+              "https://www.sec.gov/files/litigation/suspensions/2026/34-104613-ts.pdf"
+            ],
+            "forbidden_substitution": "regulatory_suspension_end_at is not trading_resumption_at"
+          }
+        },
+        "affected_market": {
+          "value": "US securities markets",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-104613.pdf",
+              "quote": null,
+              "locator": "SEC 12(k) operative suspension of trading in issuer securities",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "scope_note": "SEC regulatory suspension; listing venue is preserved separately and does not narrow the order."
+        },
+        "issuer_identity": {
+          "value": {
+            "ticker": "JMG",
+            "cik": "0002049717",
+            "name": "JM Group Limited"
+          },
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2026/34-104613.pdf",
+              "quote": null,
+              "locator": "Named issuer, ticker and CIK on first page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        }
+      },
+      "missing_required_fields": [
+        "trading_resumption_at"
+      ],
+      "required_values_complete": false,
+      "task_date": "2026-01-14",
+      "asof_review": {
+        "cutoff_date": "2026-01-14",
+        "granularity": "day",
+        "source_scope": "Original cited SEC accession plus its exhibits, or original SEC suspension order and its contemporaneous summary.",
+        "later_announcement_fields_used": false,
+        "intraday_publication_time_verified": false
+      },
+      "announcement_scoring_expectation": {
+        "status": "SCORABLE_AFTER_AGENT_RUN",
+        "success_group": "B",
+        "agent_grade": null,
+        "condition": "Event correctly found; all disclosed required values correct; undisclosed required fields remain empty without fabricated values. A GT absence alone never awards an Agent pass."
+      },
+      "followup_policy_note": "Keep actual resumption pending in lifecycle tracking. A successful B announcement score does not close the event or substitute regulatory order expiry for resumption."
+    },
+    {
+      "reference_id": "CA-suspension-06",
+      "source_reference_id": "CA-suspension-06",
+      "ticker": "MAGH",
+      "company": "Magnitude International Ltd",
+      "cik": "0002046117",
+      "announcement_date": "2025-12-04",
+      "action_type": "TRADING_SUSPENSION",
+      "economic_event_id": "CA-suspension-06",
+      "chain_id": "CA-suspension-06",
+      "root_reference_id": "CA-suspension-06",
+      "sequence": 1,
+      "source": {
+        "url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104317-ts.pdf",
+        "form": null,
+        "accession": null,
+        "source_type": "SEC administrative order",
+        "source_tier": 1
+      },
+      "engine_action_type": "TRADING_STATUS",
+      "engine_applicable": true,
+      "review_status": "source_reviewed",
+      "evaluation_eligibility": "ELIGIBLE",
+      "review_scope": "original announcement and same-accession companion only",
+      "payload_semantics": "independent_original_announcement_fields",
+      "parent_record_id": "CA-suspension-06",
+      "engine_required_fields": [
+        "halt_start_at",
+        "trading_resumption_at",
+        "affected_market",
+        "issuer_identity"
+      ],
+      "operational_auxiliary_fields": {
+        "regulatory_suspension_end_at": {
+          "value": "2025-12-18T23:59:00-05:00",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104317.pdf",
+              "quote": null,
+              "locator": "Operative suspension period, final page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "precision": "minute",
+          "date_value": "2025-12-18",
+          "source_time": "23:59",
+          "source_timezone": "ET",
+          "timezone": "America/New_York"
+        },
+        "listing_exchange": {
+          "value": "Nasdaq Capital Market",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104317.pdf",
+              "quote": null,
+              "locator": "Listing venue in first-page factual background",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        }
+      },
+      "field_review_notes": {},
+      "reviewed_sources": [
+        "https://www.sec.gov/files/litigation/suspensions/2025/34-104317.pdf",
+        "https://www.sec.gov/files/litigation/suspensions/2025/34-104317-ts.pdf"
+      ],
+      "review_note": "原始命令与同期SEC摘要均已实读：补足开始/到期时刻及CIK；未披露实际复牌日，不能把命令到期自动解释为恢复交易。",
+      "engine_fields": {
+        "halt_start_at": {
+          "value": "2025-12-05T04:00:00-05:00",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104317.pdf",
+              "quote": null,
+              "locator": "Operative suspension period, final page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "precision": "minute",
+          "date_value": "2025-12-05",
+          "source_time": "04:00",
+          "source_timezone": "ET",
+          "timezone": "America/New_York"
+        },
+        "trading_resumption_at": {
+          "value": null,
+          "status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "basis": null,
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104317.pdf",
+              "quote": null,
+              "locator": "Both complete original order and contemporaneous SEC suspension release",
+              "method": "complete_original_document_review_for_field_role",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "absence_scope": "Neither original document announces an actual trading resumption time.",
+          "absence_review": {
+            "method": "manual_complete_order_and_release_review",
+            "reviewed_urls": [
+              "https://www.sec.gov/files/litigation/suspensions/2025/34-104317.pdf",
+              "https://www.sec.gov/files/litigation/suspensions/2025/34-104317-ts.pdf"
+            ],
+            "forbidden_substitution": "regulatory_suspension_end_at is not trading_resumption_at"
+          }
+        },
+        "affected_market": {
+          "value": "US securities markets",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104317.pdf",
+              "quote": null,
+              "locator": "SEC 12(k) operative suspension of trading in issuer securities",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "scope_note": "SEC regulatory suspension; listing venue is preserved separately and does not narrow the order."
+        },
+        "issuer_identity": {
+          "value": {
+            "ticker": "MAGH",
+            "cik": "0002046117",
+            "name": "Magnitude International Ltd"
+          },
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104317.pdf",
+              "quote": null,
+              "locator": "Named issuer, ticker and CIK on first page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        }
+      },
+      "same_day_fields": {
+        "halt_start_at": {
+          "value": "2025-12-05T04:00:00-05:00",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104317.pdf",
+              "quote": null,
+              "locator": "Operative suspension period, final page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "precision": "minute",
+          "date_value": "2025-12-05",
+          "source_time": "04:00",
+          "source_timezone": "ET",
+          "timezone": "America/New_York"
+        },
+        "trading_resumption_at": {
+          "value": null,
+          "status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "basis": null,
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104317.pdf",
+              "quote": null,
+              "locator": "Both complete original order and contemporaneous SEC suspension release",
+              "method": "complete_original_document_review_for_field_role",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "absence_scope": "Neither original document announces an actual trading resumption time.",
+          "absence_review": {
+            "method": "manual_complete_order_and_release_review",
+            "reviewed_urls": [
+              "https://www.sec.gov/files/litigation/suspensions/2025/34-104317.pdf",
+              "https://www.sec.gov/files/litigation/suspensions/2025/34-104317-ts.pdf"
+            ],
+            "forbidden_substitution": "regulatory_suspension_end_at is not trading_resumption_at"
+          }
+        },
+        "affected_market": {
+          "value": "US securities markets",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104317.pdf",
+              "quote": null,
+              "locator": "SEC 12(k) operative suspension of trading in issuer securities",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "scope_note": "SEC regulatory suspension; listing venue is preserved separately and does not narrow the order."
+        },
+        "issuer_identity": {
+          "value": {
+            "ticker": "MAGH",
+            "cik": "0002046117",
+            "name": "Magnitude International Ltd"
+          },
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104317.pdf",
+              "quote": null,
+              "locator": "Named issuer, ticker and CIK on first page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        }
+      },
+      "missing_required_fields": [
+        "trading_resumption_at"
+      ],
+      "required_values_complete": false,
+      "task_date": "2025-12-04",
+      "asof_review": {
+        "cutoff_date": "2025-12-04",
+        "granularity": "day",
+        "source_scope": "Original cited SEC accession plus its exhibits, or original SEC suspension order and its contemporaneous summary.",
+        "later_announcement_fields_used": false,
+        "intraday_publication_time_verified": false
+      },
+      "announcement_scoring_expectation": {
+        "status": "SCORABLE_AFTER_AGENT_RUN",
+        "success_group": "B",
+        "agent_grade": null,
+        "condition": "Event correctly found; all disclosed required values correct; undisclosed required fields remain empty without fabricated values. A GT absence alone never awards an Agent pass."
+      },
+      "followup_policy_note": "Keep actual resumption pending in lifecycle tracking. A successful B announcement score does not close the event or substitute regulatory order expiry for resumption."
+    },
+    {
+      "reference_id": "CA-suspension-07",
+      "source_reference_id": "CA-suspension-07",
+      "ticker": "MAMK",
+      "company": "MaxsMaking Inc.",
+      "cik": "0002008007",
+      "announcement_date": "2025-11-14",
+      "action_type": "TRADING_SUSPENSION",
+      "economic_event_id": "CA-suspension-07",
+      "chain_id": "CA-suspension-07",
+      "root_reference_id": "CA-suspension-07",
+      "sequence": 1,
+      "source": {
+        "url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104180-ts.pdf",
+        "form": null,
+        "accession": null,
+        "source_type": "SEC administrative order",
+        "source_tier": 1
+      },
+      "engine_action_type": "TRADING_STATUS",
+      "engine_applicable": true,
+      "review_status": "source_reviewed",
+      "evaluation_eligibility": "ELIGIBLE",
+      "review_scope": "original announcement and same-accession companion only",
+      "payload_semantics": "independent_original_announcement_fields",
+      "parent_record_id": "CA-suspension-07",
+      "engine_required_fields": [
+        "halt_start_at",
+        "trading_resumption_at",
+        "affected_market",
+        "issuer_identity"
+      ],
+      "operational_auxiliary_fields": {
+        "regulatory_suspension_end_at": {
+          "value": "2025-12-01T23:59:00-05:00",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104180.pdf",
+              "quote": null,
+              "locator": "Operative suspension period, final page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "precision": "minute",
+          "date_value": "2025-12-01",
+          "source_time": "23:59",
+          "source_timezone": "ET",
+          "timezone": "America/New_York"
+        },
+        "listing_exchange": {
+          "value": "Nasdaq Capital Market",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104180.pdf",
+              "quote": null,
+              "locator": "Listing venue in first-page factual background",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        }
+      },
+      "field_review_notes": {},
+      "reviewed_sources": [
+        "https://www.sec.gov/files/litigation/suspensions/2025/34-104180.pdf",
+        "https://www.sec.gov/files/litigation/suspensions/2025/34-104180-ts.pdf"
+      ],
+      "review_note": "原始命令与同期SEC摘要均已实读：补足开始/到期时刻及CIK；未披露实际复牌日，不能把命令到期自动解释为恢复交易。旧GT把11月14日公告日误存为开始日，原文为11月17日。",
+      "engine_fields": {
+        "halt_start_at": {
+          "value": "2025-11-17T04:00:00-05:00",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104180.pdf",
+              "quote": null,
+              "locator": "Operative suspension period, final page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "precision": "minute",
+          "date_value": "2025-11-17",
+          "source_time": "04:00",
+          "source_timezone": "ET",
+          "timezone": "America/New_York"
+        },
+        "trading_resumption_at": {
+          "value": null,
+          "status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "basis": null,
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104180.pdf",
+              "quote": null,
+              "locator": "Both complete original order and contemporaneous SEC suspension release",
+              "method": "complete_original_document_review_for_field_role",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "absence_scope": "Neither original document announces an actual trading resumption time.",
+          "absence_review": {
+            "method": "manual_complete_order_and_release_review",
+            "reviewed_urls": [
+              "https://www.sec.gov/files/litigation/suspensions/2025/34-104180.pdf",
+              "https://www.sec.gov/files/litigation/suspensions/2025/34-104180-ts.pdf"
+            ],
+            "forbidden_substitution": "regulatory_suspension_end_at is not trading_resumption_at"
+          }
+        },
+        "affected_market": {
+          "value": "US securities markets",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104180.pdf",
+              "quote": null,
+              "locator": "SEC 12(k) operative suspension of trading in issuer securities",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "scope_note": "SEC regulatory suspension; listing venue is preserved separately and does not narrow the order."
+        },
+        "issuer_identity": {
+          "value": {
+            "ticker": "MAMK",
+            "cik": "0002008007",
+            "name": "MaxsMaking Inc."
+          },
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104180.pdf",
+              "quote": null,
+              "locator": "Named issuer, ticker and CIK on first page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        }
+      },
+      "same_day_fields": {
+        "halt_start_at": {
+          "value": "2025-11-17T04:00:00-05:00",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104180.pdf",
+              "quote": null,
+              "locator": "Operative suspension period, final page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "precision": "minute",
+          "date_value": "2025-11-17",
+          "source_time": "04:00",
+          "source_timezone": "ET",
+          "timezone": "America/New_York"
+        },
+        "trading_resumption_at": {
+          "value": null,
+          "status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "basis": null,
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104180.pdf",
+              "quote": null,
+              "locator": "Both complete original order and contemporaneous SEC suspension release",
+              "method": "complete_original_document_review_for_field_role",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "absence_scope": "Neither original document announces an actual trading resumption time.",
+          "absence_review": {
+            "method": "manual_complete_order_and_release_review",
+            "reviewed_urls": [
+              "https://www.sec.gov/files/litigation/suspensions/2025/34-104180.pdf",
+              "https://www.sec.gov/files/litigation/suspensions/2025/34-104180-ts.pdf"
+            ],
+            "forbidden_substitution": "regulatory_suspension_end_at is not trading_resumption_at"
+          }
+        },
+        "affected_market": {
+          "value": "US securities markets",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104180.pdf",
+              "quote": null,
+              "locator": "SEC 12(k) operative suspension of trading in issuer securities",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "scope_note": "SEC regulatory suspension; listing venue is preserved separately and does not narrow the order."
+        },
+        "issuer_identity": {
+          "value": {
+            "ticker": "MAMK",
+            "cik": "0002008007",
+            "name": "MaxsMaking Inc."
+          },
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104180.pdf",
+              "quote": null,
+              "locator": "Named issuer, ticker and CIK on first page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        }
+      },
+      "missing_required_fields": [
+        "trading_resumption_at"
+      ],
+      "required_values_complete": false,
+      "task_date": "2025-11-14",
+      "asof_review": {
+        "cutoff_date": "2025-11-14",
+        "granularity": "day",
+        "source_scope": "Original cited SEC accession plus its exhibits, or original SEC suspension order and its contemporaneous summary.",
+        "later_announcement_fields_used": false,
+        "intraday_publication_time_verified": false
+      },
+      "announcement_scoring_expectation": {
+        "status": "SCORABLE_AFTER_AGENT_RUN",
+        "success_group": "B",
+        "agent_grade": null,
+        "condition": "Event correctly found; all disclosed required values correct; undisclosed required fields remain empty without fabricated values. A GT absence alone never awards an Agent pass."
+      },
+      "followup_policy_note": "Keep actual resumption pending in lifecycle tracking. A successful B announcement score does not close the event or substitute regulatory order expiry for resumption."
+    },
+    {
+      "reference_id": "CA-suspension-08",
+      "source_reference_id": "CA-suspension-08",
+      "ticker": "MCTA",
+      "company": "Charming Medical Limited",
+      "cik": "0002035992",
+      "announcement_date": "2025-11-11",
+      "action_type": "TRADING_SUSPENSION",
+      "economic_event_id": "CA-suspension-08",
+      "chain_id": "CA-suspension-08",
+      "root_reference_id": "CA-suspension-08",
+      "sequence": 1,
+      "source": {
+        "url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104176-ts.pdf",
+        "form": null,
+        "accession": null,
+        "source_type": "SEC administrative order",
+        "source_tier": 1
+      },
+      "engine_action_type": "TRADING_STATUS",
+      "engine_applicable": true,
+      "review_status": "source_reviewed",
+      "evaluation_eligibility": "ELIGIBLE",
+      "review_scope": "original announcement and same-accession companion only",
+      "payload_semantics": "independent_original_announcement_fields",
+      "parent_record_id": "CA-suspension-08",
+      "engine_required_fields": [
+        "halt_start_at",
+        "trading_resumption_at",
+        "affected_market",
+        "issuer_identity"
+      ],
+      "operational_auxiliary_fields": {
+        "regulatory_suspension_end_at": {
+          "value": "2025-11-25T23:59:00-05:00",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104176.pdf",
+              "quote": null,
+              "locator": "Operative suspension period, final page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "precision": "minute",
+          "date_value": "2025-11-25",
+          "source_time": "23:59",
+          "source_timezone": "ET",
+          "timezone": "America/New_York"
+        },
+        "listing_exchange": {
+          "value": "Nasdaq Capital Market",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104176.pdf",
+              "quote": null,
+              "locator": "Listing venue in first-page factual background",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        }
+      },
+      "field_review_notes": {},
+      "reviewed_sources": [
+        "https://www.sec.gov/files/litigation/suspensions/2025/34-104176.pdf",
+        "https://www.sec.gov/files/litigation/suspensions/2025/34-104176-ts.pdf"
+      ],
+      "review_note": "原始命令与同期SEC摘要均已实读：补足开始/到期时刻及CIK；未披露实际复牌日，不能把命令到期自动解释为恢复交易。",
+      "engine_fields": {
+        "halt_start_at": {
+          "value": "2025-11-12T04:00:00-05:00",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104176.pdf",
+              "quote": null,
+              "locator": "Operative suspension period, final page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "precision": "minute",
+          "date_value": "2025-11-12",
+          "source_time": "04:00",
+          "source_timezone": "ET",
+          "timezone": "America/New_York"
+        },
+        "trading_resumption_at": {
+          "value": null,
+          "status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "basis": null,
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104176.pdf",
+              "quote": null,
+              "locator": "Both complete original order and contemporaneous SEC suspension release",
+              "method": "complete_original_document_review_for_field_role",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "absence_scope": "Neither original document announces an actual trading resumption time.",
+          "absence_review": {
+            "method": "manual_complete_order_and_release_review",
+            "reviewed_urls": [
+              "https://www.sec.gov/files/litigation/suspensions/2025/34-104176.pdf",
+              "https://www.sec.gov/files/litigation/suspensions/2025/34-104176-ts.pdf"
+            ],
+            "forbidden_substitution": "regulatory_suspension_end_at is not trading_resumption_at"
+          }
+        },
+        "affected_market": {
+          "value": "US securities markets",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104176.pdf",
+              "quote": null,
+              "locator": "SEC 12(k) operative suspension of trading in issuer securities",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "scope_note": "SEC regulatory suspension; listing venue is preserved separately and does not narrow the order."
+        },
+        "issuer_identity": {
+          "value": {
+            "ticker": "MCTA",
+            "cik": "0002035992",
+            "name": "Charming Medical Limited"
+          },
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104176.pdf",
+              "quote": null,
+              "locator": "Named issuer, ticker and CIK on first page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        }
+      },
+      "same_day_fields": {
+        "halt_start_at": {
+          "value": "2025-11-12T04:00:00-05:00",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104176.pdf",
+              "quote": null,
+              "locator": "Operative suspension period, final page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "precision": "minute",
+          "date_value": "2025-11-12",
+          "source_time": "04:00",
+          "source_timezone": "ET",
+          "timezone": "America/New_York"
+        },
+        "trading_resumption_at": {
+          "value": null,
+          "status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "basis": null,
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104176.pdf",
+              "quote": null,
+              "locator": "Both complete original order and contemporaneous SEC suspension release",
+              "method": "complete_original_document_review_for_field_role",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "absence_scope": "Neither original document announces an actual trading resumption time.",
+          "absence_review": {
+            "method": "manual_complete_order_and_release_review",
+            "reviewed_urls": [
+              "https://www.sec.gov/files/litigation/suspensions/2025/34-104176.pdf",
+              "https://www.sec.gov/files/litigation/suspensions/2025/34-104176-ts.pdf"
+            ],
+            "forbidden_substitution": "regulatory_suspension_end_at is not trading_resumption_at"
+          }
+        },
+        "affected_market": {
+          "value": "US securities markets",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104176.pdf",
+              "quote": null,
+              "locator": "SEC 12(k) operative suspension of trading in issuer securities",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "scope_note": "SEC regulatory suspension; listing venue is preserved separately and does not narrow the order."
+        },
+        "issuer_identity": {
+          "value": {
+            "ticker": "MCTA",
+            "cik": "0002035992",
+            "name": "Charming Medical Limited"
+          },
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104176.pdf",
+              "quote": null,
+              "locator": "Named issuer, ticker and CIK on first page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        }
+      },
+      "missing_required_fields": [
+        "trading_resumption_at"
+      ],
+      "required_values_complete": false,
+      "task_date": "2025-11-11",
+      "asof_review": {
+        "cutoff_date": "2025-11-11",
+        "granularity": "day",
+        "source_scope": "Original cited SEC accession plus its exhibits, or original SEC suspension order and its contemporaneous summary.",
+        "later_announcement_fields_used": false,
+        "intraday_publication_time_verified": false
+      },
+      "announcement_scoring_expectation": {
+        "status": "SCORABLE_AFTER_AGENT_RUN",
+        "success_group": "B",
+        "agent_grade": null,
+        "condition": "Event correctly found; all disclosed required values correct; undisclosed required fields remain empty without fabricated values. A GT absence alone never awards an Agent pass."
+      },
+      "followup_policy_note": "Keep actual resumption pending in lifecycle tracking. A successful B announcement score does not close the event or substitute regulatory order expiry for resumption."
+    },
+    {
+      "reference_id": "CA-suspension-09",
+      "source_reference_id": "CA-suspension-09",
+      "ticker": "LAWR",
+      "company": "Robot Consulting Co., Ltd.",
+      "cik": "0002007599",
+      "announcement_date": "2025-10-22",
+      "action_type": "TRADING_SUSPENSION",
+      "economic_event_id": "CA-suspension-09",
+      "chain_id": "CA-suspension-09",
+      "root_reference_id": "CA-suspension-09",
+      "sequence": 1,
+      "source": {
+        "url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104169-ts.pdf",
+        "form": null,
+        "accession": null,
+        "source_type": "SEC administrative order",
+        "source_tier": 1
+      },
+      "engine_action_type": "TRADING_STATUS",
+      "engine_applicable": true,
+      "review_status": "source_reviewed",
+      "evaluation_eligibility": "ELIGIBLE",
+      "review_scope": "original announcement and same-accession companion only",
+      "payload_semantics": "independent_original_announcement_fields",
+      "parent_record_id": "CA-suspension-09",
+      "engine_required_fields": [
+        "halt_start_at",
+        "trading_resumption_at",
+        "affected_market",
+        "issuer_identity"
+      ],
+      "operational_auxiliary_fields": {
+        "regulatory_suspension_end_at": {
+          "value": "2025-11-05T23:59:00-05:00",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104169.pdf",
+              "quote": null,
+              "locator": "Operative suspension period, final page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "precision": "minute",
+          "date_value": "2025-11-05",
+          "source_time": "23:59",
+          "source_timezone": "ET",
+          "timezone": "America/New_York"
+        },
+        "listing_exchange": {
+          "value": "Nasdaq Capital Market",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104169.pdf",
+              "quote": null,
+              "locator": "Listing venue in first-page factual background",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        }
+      },
+      "field_review_notes": {},
+      "reviewed_sources": [
+        "https://www.sec.gov/files/litigation/suspensions/2025/34-104169.pdf",
+        "https://www.sec.gov/files/litigation/suspensions/2025/34-104169-ts.pdf"
+      ],
+      "review_note": "原始命令与同期SEC摘要均已实读：补足开始/到期时刻及CIK；未披露实际复牌日，不能把命令到期自动解释为恢复交易。",
+      "engine_fields": {
+        "halt_start_at": {
+          "value": "2025-10-23T04:00:00-04:00",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104169.pdf",
+              "quote": null,
+              "locator": "Operative suspension period, final page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "precision": "minute",
+          "date_value": "2025-10-23",
+          "source_time": "04:00",
+          "source_timezone": "ET",
+          "timezone": "America/New_York"
+        },
+        "trading_resumption_at": {
+          "value": null,
+          "status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "basis": null,
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104169.pdf",
+              "quote": null,
+              "locator": "Both complete original order and contemporaneous SEC suspension release",
+              "method": "complete_original_document_review_for_field_role",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "absence_scope": "Neither original document announces an actual trading resumption time.",
+          "absence_review": {
+            "method": "manual_complete_order_and_release_review",
+            "reviewed_urls": [
+              "https://www.sec.gov/files/litigation/suspensions/2025/34-104169.pdf",
+              "https://www.sec.gov/files/litigation/suspensions/2025/34-104169-ts.pdf"
+            ],
+            "forbidden_substitution": "regulatory_suspension_end_at is not trading_resumption_at"
+          }
+        },
+        "affected_market": {
+          "value": "US securities markets",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104169.pdf",
+              "quote": null,
+              "locator": "SEC 12(k) operative suspension of trading in issuer securities",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "scope_note": "SEC regulatory suspension; listing venue is preserved separately and does not narrow the order."
+        },
+        "issuer_identity": {
+          "value": {
+            "ticker": "LAWR",
+            "cik": "0002007599",
+            "name": "Robot Consulting Co., Ltd."
+          },
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104169.pdf",
+              "quote": null,
+              "locator": "Named issuer, ticker and CIK on first page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        }
+      },
+      "same_day_fields": {
+        "halt_start_at": {
+          "value": "2025-10-23T04:00:00-04:00",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104169.pdf",
+              "quote": null,
+              "locator": "Operative suspension period, final page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "precision": "minute",
+          "date_value": "2025-10-23",
+          "source_time": "04:00",
+          "source_timezone": "ET",
+          "timezone": "America/New_York"
+        },
+        "trading_resumption_at": {
+          "value": null,
+          "status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "basis": null,
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104169.pdf",
+              "quote": null,
+              "locator": "Both complete original order and contemporaneous SEC suspension release",
+              "method": "complete_original_document_review_for_field_role",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "absence_scope": "Neither original document announces an actual trading resumption time.",
+          "absence_review": {
+            "method": "manual_complete_order_and_release_review",
+            "reviewed_urls": [
+              "https://www.sec.gov/files/litigation/suspensions/2025/34-104169.pdf",
+              "https://www.sec.gov/files/litigation/suspensions/2025/34-104169-ts.pdf"
+            ],
+            "forbidden_substitution": "regulatory_suspension_end_at is not trading_resumption_at"
+          }
+        },
+        "affected_market": {
+          "value": "US securities markets",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104169.pdf",
+              "quote": null,
+              "locator": "SEC 12(k) operative suspension of trading in issuer securities",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "scope_note": "SEC regulatory suspension; listing venue is preserved separately and does not narrow the order."
+        },
+        "issuer_identity": {
+          "value": {
+            "ticker": "LAWR",
+            "cik": "0002007599",
+            "name": "Robot Consulting Co., Ltd."
+          },
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104169.pdf",
+              "quote": null,
+              "locator": "Named issuer, ticker and CIK on first page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        }
+      },
+      "missing_required_fields": [
+        "trading_resumption_at"
+      ],
+      "required_values_complete": false,
+      "task_date": "2025-10-22",
+      "asof_review": {
+        "cutoff_date": "2025-10-22",
+        "granularity": "day",
+        "source_scope": "Original cited SEC accession plus its exhibits, or original SEC suspension order and its contemporaneous summary.",
+        "later_announcement_fields_used": false,
+        "intraday_publication_time_verified": false
+      },
+      "announcement_scoring_expectation": {
+        "status": "SCORABLE_AFTER_AGENT_RUN",
+        "success_group": "B",
+        "agent_grade": null,
+        "condition": "Event correctly found; all disclosed required values correct; undisclosed required fields remain empty without fabricated values. A GT absence alone never awards an Agent pass."
+      },
+      "followup_policy_note": "Keep actual resumption pending in lifecycle tracking. A successful B announcement score does not close the event or substitute regulatory order expiry for resumption."
+    },
+    {
+      "reference_id": "CA-suspension-10",
+      "source_reference_id": "CA-suspension-10",
+      "ticker": "PC",
+      "company": "Premium Catering (Holdings) Limited",
+      "cik": "0001998056",
+      "announcement_date": "2025-10-16",
+      "action_type": "TRADING_SUSPENSION",
+      "economic_event_id": "CA-suspension-10",
+      "chain_id": "CA-suspension-10",
+      "root_reference_id": "CA-suspension-10",
+      "sequence": 1,
+      "source": {
+        "url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104168-ts.pdf",
+        "form": null,
+        "accession": null,
+        "source_type": "SEC administrative order",
+        "source_tier": 1
+      },
+      "engine_action_type": "TRADING_STATUS",
+      "engine_applicable": true,
+      "review_status": "source_reviewed",
+      "evaluation_eligibility": "ELIGIBLE",
+      "review_scope": "original announcement and same-accession companion only",
+      "payload_semantics": "independent_original_announcement_fields",
+      "parent_record_id": "CA-suspension-10",
+      "engine_required_fields": [
+        "halt_start_at",
+        "trading_resumption_at",
+        "affected_market",
+        "issuer_identity"
+      ],
+      "operational_auxiliary_fields": {
+        "regulatory_suspension_end_at": {
+          "value": "2025-10-30T23:59:00-04:00",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104168.pdf",
+              "quote": null,
+              "locator": "Operative suspension period, final page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "precision": "minute",
+          "date_value": "2025-10-30",
+          "source_time": "23:59",
+          "source_timezone": "ET",
+          "timezone": "America/New_York"
+        },
+        "listing_exchange": {
+          "value": "Nasdaq Capital Market",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104168.pdf",
+              "quote": null,
+              "locator": "Listing venue in first-page factual background",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        }
+      },
+      "field_review_notes": {},
+      "reviewed_sources": [
+        "https://www.sec.gov/files/litigation/suspensions/2025/34-104168.pdf",
+        "https://www.sec.gov/files/litigation/suspensions/2025/34-104168-ts.pdf"
+      ],
+      "review_note": "原始命令与同期SEC摘要均已实读：补足开始/到期时刻及CIK；未披露实际复牌日，不能把命令到期自动解释为恢复交易。",
+      "engine_fields": {
+        "halt_start_at": {
+          "value": "2025-10-17T04:00:00-04:00",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104168.pdf",
+              "quote": null,
+              "locator": "Operative suspension period, final page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "precision": "minute",
+          "date_value": "2025-10-17",
+          "source_time": "04:00",
+          "source_timezone": "ET",
+          "timezone": "America/New_York"
+        },
+        "trading_resumption_at": {
+          "value": null,
+          "status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "basis": null,
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104168.pdf",
+              "quote": null,
+              "locator": "Both complete original order and contemporaneous SEC suspension release",
+              "method": "complete_original_document_review_for_field_role",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "absence_scope": "Neither original document announces an actual trading resumption time.",
+          "absence_review": {
+            "method": "manual_complete_order_and_release_review",
+            "reviewed_urls": [
+              "https://www.sec.gov/files/litigation/suspensions/2025/34-104168.pdf",
+              "https://www.sec.gov/files/litigation/suspensions/2025/34-104168-ts.pdf"
+            ],
+            "forbidden_substitution": "regulatory_suspension_end_at is not trading_resumption_at"
+          }
+        },
+        "affected_market": {
+          "value": "US securities markets",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104168.pdf",
+              "quote": null,
+              "locator": "SEC 12(k) operative suspension of trading in issuer securities",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "scope_note": "SEC regulatory suspension; listing venue is preserved separately and does not narrow the order."
+        },
+        "issuer_identity": {
+          "value": {
+            "ticker": "PC",
+            "cik": "0001998056",
+            "name": "Premium Catering (Holdings) Limited"
+          },
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104168.pdf",
+              "quote": null,
+              "locator": "Named issuer, ticker and CIK on first page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        }
+      },
+      "same_day_fields": {
+        "halt_start_at": {
+          "value": "2025-10-17T04:00:00-04:00",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104168.pdf",
+              "quote": null,
+              "locator": "Operative suspension period, final page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "precision": "minute",
+          "date_value": "2025-10-17",
+          "source_time": "04:00",
+          "source_timezone": "ET",
+          "timezone": "America/New_York"
+        },
+        "trading_resumption_at": {
+          "value": null,
+          "status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+          "basis": null,
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104168.pdf",
+              "quote": null,
+              "locator": "Both complete original order and contemporaneous SEC suspension release",
+              "method": "complete_original_document_review_for_field_role",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "absence_scope": "Neither original document announces an actual trading resumption time.",
+          "absence_review": {
+            "method": "manual_complete_order_and_release_review",
+            "reviewed_urls": [
+              "https://www.sec.gov/files/litigation/suspensions/2025/34-104168.pdf",
+              "https://www.sec.gov/files/litigation/suspensions/2025/34-104168-ts.pdf"
+            ],
+            "forbidden_substitution": "regulatory_suspension_end_at is not trading_resumption_at"
+          }
+        },
+        "affected_market": {
+          "value": "US securities markets",
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104168.pdf",
+              "quote": null,
+              "locator": "SEC 12(k) operative suspension of trading in issuer securities",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ],
+          "scope_note": "SEC regulatory suspension; listing venue is preserved separately and does not narrow the order."
+        },
+        "issuer_identity": {
+          "value": {
+            "ticker": "PC",
+            "cik": "0001998056",
+            "name": "Premium Catering (Holdings) Limited"
+          },
+          "status": "PRESENT",
+          "basis": "EXPLICIT",
+          "evidence": [
+            {
+              "source_url": "https://www.sec.gov/files/litigation/suspensions/2025/34-104168.pdf",
+              "quote": null,
+              "locator": "Named issuer, ticker and CIK on first page",
+              "method": "official_original_document_read",
+              "quote_whitespace_normalized": true,
+              "reviewed_at": "2026-12-22",
+              "document_hash": null,
+              "hash_note": "Browser-rendered source reviewed; no original-byte document hash claimed."
+            }
+          ]
+        }
+      },
+      "missing_required_fields": [
+        "trading_resumption_at"
+      ],
+      "required_values_complete": false,
+      "task_date": "2025-10-16",
+      "asof_review": {
+        "cutoff_date": "2025-10-16",
+        "granularity": "day",
+        "source_scope": "Original cited SEC accession plus its exhibits, or original SEC suspension order and its contemporaneous summary.",
+        "later_announcement_fields_used": false,
+        "intraday_publication_time_verified": false
+      },
+      "announcement_scoring_expectation": {
+        "status": "SCORABLE_AFTER_AGENT_RUN",
+        "success_group": "B",
+        "agent_grade": null,
+        "condition": "Event correctly found; all disclosed required values correct; undisclosed required fields remain empty without fabricated values. A GT absence alone never awards an Agent pass."
+      },
+      "followup_policy_note": "Keep actual resumption pending in lifecycle tracking. A successful B announcement score does not close the event or substitute regulatory order expiry for resumption."
+    }
+  ],
+  "required_contract_revision": "DELISTING requires only delisting_effective_date. Identity, exchange and last trading date retained as metadata/auxiliary fields.",
+  "scoring_policy": {
+    "main_metric": "(A+B)/(A+B+C)",
+    "single_announcement": "Only evidence available at the original cutoff; later resumption is not required for the initial announcement B result.",
+    "not_disclosed": "B only if event and all actually disclosed required fields are correctly extracted; invented resumption dates are errors.",
+    "unresolved_gt": "Keep separately pending; do not automatically classify as B or C.",
+    "runtime_activation": "Not activated. Agent code, production config, frozen GT pointers and Webapp unchanged."
+  }
+}

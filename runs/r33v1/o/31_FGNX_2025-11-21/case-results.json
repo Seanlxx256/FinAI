@@ -1,0 +1,185 @@
+{
+  "cases": [
+    {
+      "action_type": "BUYBACK_OR_TENDER",
+      "case_id": "b5905720515ec6908127c85474161d8da995c70a26c685bf7b2cdda5b160bd11",
+      "documents": [
+        {
+          "action_type": "BUYBACK_OR_TENDER",
+          "context_assessment": {
+            "action_type": "BUYBACK_OR_TENDER",
+            "cached": false,
+            "called": true,
+            "document_sha256": "5167eb5c019eec3b48c81c1d27d7d8401054a8fd87a9399e04b2f1dfb357155a",
+            "field_rejections": {},
+            "input_tokens": 874,
+            "kind": "current",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "authorization_amount",
+              "buyback_price",
+              "event_date",
+              "event_stage"
+            ],
+            "output_tokens": 90,
+            "prompt_sha256": "639e87689ee849c320ecf9d12a41f92bdd0ead95e0d506e97a92d38c787095a4",
+            "proposed_terms": {
+              "buyback_ratio": {
+                "alignment": "model_field_quote",
+                "quote": "8% of our shares outstanding",
+                "span": [
+                  2035,
+                  2063
+                ],
+                "value": "8%"
+              }
+            },
+            "quote": "Since commencing the buyback, we have repurchased 8% of our shares outstanding at a substantial discount to our net asset value while maintaining a strong ETH and cash balance",
+            "rejected_terms": [],
+            "span": [
+              1985,
+              2160
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "7f1182a5a62849428f9f4c00ebd28ce3"
+          },
+          "document_review": {
+            "receipt_id": "7f1182a5a62849428f9f4c00ebd28ce3",
+            "route": "BUYBACK_OR_TENDER",
+            "status": "completed"
+          },
+          "issues": [],
+          "missing_terms": [],
+          "model_events": [
+            {
+              "component": "buyback",
+              "fields": {
+                "buyback_ratio": {
+                  "value": "8%"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "publication_date": "2025-11-21",
+          "rule_events": [
+            {
+              "component": "buyback",
+              "fields": {
+                "authorization_amount": {
+                  "value": "7500000.0"
+                },
+                "currency": {
+                  "value": "USD"
+                },
+                "currency_basis": {
+                  "value": "symbol_derived"
+                },
+                "event_stage": {
+                  "value": "execution"
+                },
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "5167eb5c019eec3b48c81c1d27d7d8401054a8fd87a9399e04b2f1dfb357155a",
+          "url": "https://www.sec.gov/Archives/edgar/data/1591890/000149315225024549/ex99-1.htm"
+        },
+        {
+          "action_type": "BUYBACK_OR_TENDER",
+          "context_assessment": {
+            "action_type": "BUYBACK_OR_TENDER",
+            "cached": false,
+            "called": true,
+            "document_sha256": "3ae1e573246354f33290e1fb6db85215b5a1a5484e0d391bfd224982a15a3dd1",
+            "field_rejections": {},
+            "input_tokens": 843,
+            "kind": "unclear",
+            "model_id": "deepseek-v4.1-flash",
+            "not_disclosed": [
+              "authorization_amount",
+              "buyback_price",
+              "buyback_ratio",
+              "event_date",
+              "event_stage"
+            ],
+            "output_tokens": 114,
+            "prompt_sha256": "ffd3af512bbb2c25501b6139034600a161fbf388adeaf3a6ddd52950af0ccff1",
+            "proposed_terms": {},
+            "quote": "UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM 8-K CURRENT REPORT Pursuant to Section 13 or 15(d) of the Securities Exchange Act of 1934 Date of Report (Date of earliest event reported): November 20, 2025 FG NEXUS INC.",
+            "rejected_terms": [],
+            "span": [
+              280,
+              528
+            ],
+            "status": "grounded_proposal",
+            "usage_event_id": "2798123985bc4c259da8302d29fc8a84"
+          },
+          "document_review": {
+            "receipt_id": "2798123985bc4c259da8302d29fc8a84",
+            "route": "BUYBACK_OR_TENDER",
+            "status": "completed"
+          },
+          "issues": [],
+          "missing_terms": [],
+          "model_events": [],
+          "publication_date": "2025-11-21",
+          "rule_events": [
+            {
+              "component": "buyback",
+              "fields": {
+                "status": {
+                  "value": "announced"
+                }
+              },
+              "issues": []
+            }
+          ],
+          "sha256": "3ae1e573246354f33290e1fb6db85215b5a1a5484e0d391bfd224982a15a3dd1",
+          "url": "https://www.sec.gov/Archives/edgar/data/1591890/000149315225024549/form8-k.htm"
+        }
+      ],
+      "issues": [],
+      "latest_known_candidate_publication": "2025-11-21",
+      "official_verdict": null,
+      "open_review_ids": [],
+      "research_audit_head": "b9fef4266b0e60bf63fed997aa7ae45e1292385d55a26fcc9ee2e5f7cd7d52aa",
+      "research_followup": {
+        "action": "find_corroborating_official_terms",
+        "document": "5167eb5c019eec3b48c81c1d27d7d8401054a8fd87a9399e04b2f1dfb357155a",
+        "event_key": "b16b4aa9751f8903fca2af0b35079bc32608703fc2375d5cc4c2c4ab90863562",
+        "fields": {
+          "authorization_amount": "7500000.0",
+          "currency": "USD",
+          "currency_basis": "symbol_derived",
+          "event_stage": "execution",
+          "status": "announced"
+        },
+        "missing": [
+          "buyback_price",
+          "buyback_ratio",
+          "event_date"
+        ],
+        "published": "2025-11-21"
+      },
+      "revision": "ecfb05553e878251b0eee930674fef49b264056dc5b42bc120b50eee85b2f506",
+      "scope_complete": false,
+      "search_continuation": {
+        "blocked_hosts": [],
+        "frontier": [],
+        "state": "waiting_sources"
+      },
+      "search_stop": "no_new_permitted_leads",
+      "state": "awaiting_event_signoff",
+      "ticker": "FGNX",
+      "window": [
+        "2025-11-21",
+        "2025-11-21"
+      ]
+    }
+  ],
+  "task_count": 1
+}

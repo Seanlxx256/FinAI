@@ -1,0 +1,383 @@
+{
+  "proposals": [],
+  "policy": {
+    "version": "daily-original-chain-v1",
+    "required_sources": [
+      "sec",
+      "issuer_official"
+    ],
+    "source_scope": "Original SEC and verified issuer official sources. No answer URLs or future disclosure schedule.",
+    "daily": {
+      "overlap_days": 1,
+      "followup_interval_days": 1
+    },
+    "issuers": {
+      "BGSF": {
+        "cik": "0001474903",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": [],
+        "name": "BGSF, INC."
+      },
+      "FF": {
+        "cik": "0001337298",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "ABIO": {
+        "cik": "0000907654",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      }
+    },
+    "workflow_mode": "daily"
+  },
+  "source_checks": [
+    {
+      "source_id": "sec",
+      "success": true,
+      "window_complete": true,
+      "pagination_complete": true,
+      "parse_complete": true,
+      "budget_exhausted": false,
+      "scope_basis": "original_full_chain_bounded_capture",
+      "missing_origin": false,
+      "details": {
+        "scope": "EDGAR blind multi-CA filings and exhibits",
+        "complete": false,
+        "identity_source": "registered_cohort",
+        "cik": "1474903",
+        "identity_sha256": "d6a16cf3a02811fff1cee5b6d7ebb4598251eb7961db8886216639d1ad8141fe",
+        "status": "examined",
+        "matching_filings": 2,
+        "filings_attempted": 2,
+        "recent_list_oldest": "2009-10-21",
+        "older_index_not_examined": false,
+        "start_precedes_recent": false,
+        "budget_limited": false,
+        "max_documents_per_filing": 12,
+        "filings": [
+          {
+            "filed": "2025-09-12",
+            "form": "8-K",
+            "items": "1.02,2.01,7.01,9.01",
+            "accession": "0001474903-25-000125",
+            "primary_document": "bgsf-20250908.htm",
+            "selected": true
+          },
+          {
+            "filed": "2025-09-11",
+            "form": "8-K",
+            "items": "8.01,9.01",
+            "accession": "0001474903-25-000122",
+            "primary_document": "bgsf-20250911.htm",
+            "selected": true
+          }
+        ],
+        "window_start": "2025-09-11",
+        "window_end": "2025-09-13",
+        "window_complete": true,
+        "pagination_complete": true,
+        "coverage_note": "Certified from actual submission/archive/index reads and document caps",
+        "parse_complete": true,
+        "expected_documents": 5,
+        "coverage_scope": "Configured EDGAR CA form set; all qualified documents in selected filings"
+      }
+    },
+    {
+      "source_id": "issuer_official",
+      "success": false,
+      "window_complete": false,
+      "pagination_complete": false,
+      "parse_complete": false,
+      "budget_exhausted": false,
+      "scope_basis": "original_full_chain_bounded_capture",
+      "missing_origin": true,
+      "details": {
+        "status": "not_examined",
+        "dated_articles": [],
+        "archive_pages": []
+      }
+    }
+  ],
+  "stop_reason": "SOURCE_BLOCKED",
+  "missing_fields": [],
+  "requests_used": 9,
+  "request_budget": 80,
+  "field_rejections": [],
+  "rejected_documents": [],
+  "original_chain": {
+    "task_id": "BGSF-2025-09-11-2025-09-13",
+    "input": {
+      "ticker": "BGSF",
+      "window_start": "2025-09-11",
+      "cutoff": "2025-09-13"
+    },
+    "cohort": "shared-core-runtime",
+    "completed_at": "2026-12-22T09:04:26Z",
+    "duration_s": 2.53,
+    "discovery": "SEC_FILINGS",
+    "company_name": "BGSF, INC.",
+    "window": [
+      "2025-09-11",
+      "2025-09-13"
+    ],
+    "core_source_row": {
+      "ticker": "BGSF",
+      "sec": {
+        "scope": "EDGAR blind multi-CA filings and exhibits",
+        "complete": false,
+        "identity_source": "registered_cohort",
+        "cik": "1474903",
+        "identity_sha256": "d6a16cf3a02811fff1cee5b6d7ebb4598251eb7961db8886216639d1ad8141fe",
+        "status": "examined",
+        "matching_filings": 2,
+        "filings_attempted": 2,
+        "recent_list_oldest": "2009-10-21",
+        "older_index_not_examined": false,
+        "start_precedes_recent": false,
+        "budget_limited": false,
+        "max_documents_per_filing": 12,
+        "filings": [
+          {
+            "filed": "2025-09-12",
+            "form": "8-K",
+            "items": "1.02,2.01,7.01,9.01",
+            "accession": "0001474903-25-000125",
+            "primary_document": "bgsf-20250908.htm",
+            "selected": true
+          },
+          {
+            "filed": "2025-09-11",
+            "form": "8-K",
+            "items": "8.01,9.01",
+            "accession": "0001474903-25-000122",
+            "primary_document": "bgsf-20250911.htm",
+            "selected": true
+          }
+        ],
+        "window_start": "2025-09-11",
+        "window_end": "2025-09-13",
+        "window_complete": true,
+        "pagination_complete": true,
+        "coverage_note": "Certified from actual submission/archive/index reads and document caps",
+        "parse_complete": true,
+        "expected_documents": 5,
+        "coverage_scope": "Configured EDGAR CA form set; all qualified documents in selected filings"
+      },
+      "ir": {
+        "status": "not_examined",
+        "dated_articles": [],
+        "archive_pages": []
+      },
+      "candidates": [],
+      "review_leads": [],
+      "candidate_checks": [],
+      "documents_available": 5,
+      "attempt_counts": {
+        "CACHED": 9
+      },
+      "attempts": [
+        {
+          "seq": 1,
+          "route_version": "shared-ca-sec",
+          "step": "sec_submissions",
+          "source_type": "REGULATOR",
+          "url": "https://data.sec.gov/submissions/CIK0001474903.json",
+          "outcome": "CACHED",
+          "elapsed_ms": 6,
+          "http_status": 200,
+          "detail": "snapshot age 0.0h",
+          "from_cache": true,
+          "document": {
+            "doc_id": "65a3de618dc782d1",
+            "sha256": "d6a16cf3a02811fff1cee5b6d7ebb4598251eb7961db8886216639d1ad8141fe",
+            "published": null,
+            "fetched_at": "2026-12-22T09:03:58+00:00",
+            "accession": "",
+            "content_quality": "ok"
+          }
+        },
+        {
+          "seq": 2,
+          "route_version": "shared-ca-sec",
+          "step": "sec_filing_index",
+          "source_type": "REGULATOR",
+          "url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000125/index.json",
+          "outcome": "CACHED",
+          "elapsed_ms": 6,
+          "http_status": 200,
+          "detail": "snapshot age 0.0h",
+          "from_cache": true,
+          "document": {
+            "doc_id": "b6546b3fb51817c3",
+            "sha256": "2b7028a9ba84e850bf424a298bd5b058651f3b54604bc74e7904f437659a02b8",
+            "published": null,
+            "fetched_at": "2026-12-22T09:04:12+00:00",
+            "accession": "",
+            "content_quality": "ok"
+          }
+        },
+        {
+          "seq": 3,
+          "route_version": "shared-ca-sec",
+          "step": "sec_exhibit_document",
+          "source_type": "REGULATOR",
+          "url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000125/bgsf-20250908.htm",
+          "outcome": "CACHED",
+          "elapsed_ms": 7,
+          "http_status": 200,
+          "detail": "snapshot age 0.0h",
+          "from_cache": true,
+          "document": {
+            "doc_id": "53d3ea8390a361ce",
+            "sha256": "9cc711dbb1797a39c5bbae4de7200b982bb1b02fffbc03e7643ef905b8fa4d8d",
+            "published": "2025-09-12",
+            "fetched_at": "2026-12-22T09:04:13+00:00",
+            "accession": "0001474903-25-000125",
+            "content_quality": "ok"
+          }
+        },
+        {
+          "seq": 4,
+          "route_version": "shared-ca-sec",
+          "step": "sec_exhibit_document",
+          "source_type": "REGULATOR",
+          "url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000125/ex991pressreleaseinspyrclo.htm",
+          "outcome": "CACHED",
+          "elapsed_ms": 6,
+          "http_status": 200,
+          "detail": "snapshot age 0.0h",
+          "from_cache": true,
+          "document": {
+            "doc_id": "d9a0d55f32e78e82",
+            "sha256": "19a14368fda9337e2516a8aebf561a3742bbbe3decd070de082239527090bb58",
+            "published": "2025-09-12",
+            "fetched_at": "2026-12-22T09:04:14+00:00",
+            "accession": "0001474903-25-000125",
+            "content_quality": "ok"
+          }
+        },
+        {
+          "seq": 5,
+          "route_version": "shared-ca-sec",
+          "step": "sec_exhibit_document",
+          "source_type": "REGULATOR",
+          "url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000125/ex992unauditedproformafina.htm",
+          "outcome": "CACHED",
+          "elapsed_ms": 10,
+          "http_status": 200,
+          "detail": "snapshot age 0.0h",
+          "from_cache": true,
+          "document": {
+            "doc_id": "b35fbfd966191b28",
+            "sha256": "bf028872384c0aa9014764cdd5557b3166e7d864c2c5807ed5b26ae5657f15be",
+            "published": "2025-09-12",
+            "fetched_at": "2026-12-22T09:04:16+00:00",
+            "accession": "0001474903-25-000125",
+            "content_quality": "ok"
+          }
+        },
+        {
+          "seq": 6,
+          "route_version": "shared-ca-sec",
+          "step": "sec_filing_index",
+          "source_type": "REGULATOR",
+          "url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/index.json",
+          "outcome": "CACHED",
+          "elapsed_ms": 4,
+          "http_status": 200,
+          "detail": "snapshot age 0.0h",
+          "from_cache": true,
+          "document": {
+            "doc_id": "bf7bc188258766c8",
+            "sha256": "0573e9f81707ca022f0fcb19b343c77e8e6561c4a40177eb5266ce20653fec01",
+            "published": null,
+            "fetched_at": "2026-12-22T09:04:00+00:00",
+            "accession": "",
+            "content_quality": "ok"
+          }
+        },
+        {
+          "seq": 7,
+          "route_version": "shared-ca-sec",
+          "step": "sec_exhibit_document",
+          "source_type": "REGULATOR",
+          "url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/bgsf-20250911.htm",
+          "outcome": "CACHED",
+          "elapsed_ms": 6,
+          "http_status": 200,
+          "detail": "snapshot age 0.0h",
+          "from_cache": true,
+          "document": {
+            "doc_id": "5c358d7af55b14a6",
+            "sha256": "1c4b511d132932f9b1150a54bbc2e701e3c561d19a144357b8e578bb23981e67",
+            "published": "2025-09-11",
+            "fetched_at": "2026-12-22T09:04:01+00:00",
+            "accession": "0001474903-25-000122",
+            "content_quality": "ok"
+          }
+        },
+        {
+          "seq": 8,
+          "route_version": "shared-ca-sec",
+          "step": "sec_exhibit_document",
+          "source_type": "REGULATOR",
+          "url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000122/ex991pressreleasespecialdi.htm",
+          "outcome": "CACHED",
+          "elapsed_ms": 6,
+          "http_status": 200,
+          "detail": "snapshot age 0.0h",
+          "from_cache": true,
+          "document": {
+            "doc_id": "5c65a579c9112086",
+            "sha256": "ad34b8feac34f660f197377ac615a8d6dd01507f83e467ab4612deec72f30670",
+            "published": "2025-09-11",
+            "fetched_at": "2026-12-22T09:04:02+00:00",
+            "accession": "0001474903-25-000122",
+            "content_quality": "ok"
+          }
+        },
+        {
+          "seq": 9,
+          "route_version": "shared-ca-sec",
+          "step": "research_confirm_issuer_origin_from_filing",
+          "source_type": "REGULATOR",
+          "url": "https://www.sec.gov/Archives/edgar/data/1474903/000147490325000016/bgsf-20241229.htm",
+          "outcome": "CACHED",
+          "elapsed_ms": 93,
+          "http_status": 200,
+          "detail": "snapshot age 0.0h",
+          "from_cache": true,
+          "document": {
+            "doc_id": "754796b1be02757a",
+            "sha256": "d631d0b198f5301d57ac6f61b8690039ad8d9405b98312ac8fb682ea7dbdf374",
+            "published": null,
+            "fetched_at": "2026-12-22T09:04:05+00:00",
+            "accession": "",
+            "content_quality": "ok"
+          }
+        }
+      ]
+    },
+    "core_origin_proofs": {},
+    "core_source_confirmations": [],
+    "documents": [],
+    "routing": {
+      "families": [],
+      "scores": {},
+      "router_mode": "none",
+      "router_receipt": {},
+      "reasons": [
+        "no_corporate_action_detected"
+      ]
+    },
+    "family_runs": [],
+    "predictions": [],
+    "cases": []
+  },
+  "model_planning_contract": "original-profile-contract",
+  "run_mode": "live_original_full_chain"
+}

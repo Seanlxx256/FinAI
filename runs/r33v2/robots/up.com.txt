@@ -1,0 +1,39 @@
+# robots.txt for https://www.up.com/
+
+User-agent: *
+
+# Disallow internal AEM system paths
+Disallow: /libs/
+Disallow: /apps/
+Disallow: /conf/
+Disallow: /etc/
+Disallow: /bin/
+Disallow: /var/
+Disallow: /system/
+Disallow: /home/users/
+
+# Disallow DAM subpaths not intended for indexing
+Disallow: /content/dam/.*/renditions/
+Disallow: /content/dam/.*/jcr:content/
+
+# Disallow non-public or template content
+Disallow: /content/experience-fragments/
+
+# Disallow internal search and contact utilities
+Disallow: /search
+Disallow: /search/
+Disallow: /search.html
+Disallow: /content/up/en/search
+Disallow: /content/up/en/search.html
+Disallow: /messages/index.cfm
+Disallow: /about-us/privacy/inquiry
+Disallow: /about-us/privacy/inquiry/
+Disallow: /content/upcom/us/en/about-us/privacy/inquiry.html
+
+
+# Allow key public-facing content
+Allow: /content/up/en/
+Allow: /content/dam/
+
+# Sitemap reference
+Sitemap: https://www.up.com/sitemap.xml

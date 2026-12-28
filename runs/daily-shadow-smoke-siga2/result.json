@@ -1,0 +1,880 @@
+{
+  "run_id": "8673141b-db89-42fc-9008-e4eed8a0a7ad",
+  "model_id": "deepseek-v4.1-flash",
+  "mode": "daily",
+  "ticker": "SIGA",
+  "start": "2024-03-12",
+  "end": "2024-03-13",
+  "policy": {
+    "version": "daily-shadow-v2",
+    "required_sources": [
+      "sec",
+      "issuer_official"
+    ],
+    "source_scope": "Shadow daily validation from official SEC, verified issuer and approved exchange/OCC sources. No answer URLs or future disclosure schedule.",
+    "daily": {
+      "overlap_days": 1,
+      "followup_interval_days": 1,
+      "source_transport": "windows_curl",
+      "exchange_notices": true
+    },
+    "allowed_sources": [
+      "exchange_official"
+    ],
+    "exchange_hosts": [
+      "www.miaxglobal.com"
+    ],
+    "issuers": {
+      "LQR": {
+        "name": "LQR House Inc.",
+        "cik": "0001843165",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "SIGA": {
+        "name": "SIGA Technologies, Inc.",
+        "cik": "0001010086",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "FF": {
+        "name": "FutureFuel Corp.",
+        "cik": "0001337298",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "ETD": {
+        "name": "Ethan Allen Interiors Inc.",
+        "cik": "0000896156",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "ABIO": {
+        "name": "ARCA biopharma, Inc.",
+        "cik": "0000907654",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "BGSF": {
+        "name": "BGSF, Inc.",
+        "cik": "0001474903",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "GNTY": {
+        "name": "Guaranty Bancshares, Inc.",
+        "cik": "0001058867",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "ORI": {
+        "name": "Old Republic International Corporation",
+        "cik": "0000074260",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "COST": {
+        "name": "Costco Wholesale Corporation",
+        "cik": "0000909832",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      }
+    }
+  },
+  "run_mode": "live_original_full_chain",
+  "implementation_sha256": "44f43cd51f2aa602792ed9c45b186f7b7aa54f7d61c211839f629c78351a3482",
+  "model_mode": "required",
+  "max_requests": 80,
+  "max_model_calls": 8,
+  "max_model_tokens": 20000,
+  "max_research_actions": 4,
+  "max_research_plans": 2,
+  "max_research_seconds": 30.0,
+  "experimental_v4": false,
+  "model_transport": "windows_curl",
+  "sweeps": [
+    {
+      "sweep_id": "8673141b-db89-42fc-9008-e4eed8a0a7ad:SIGA:2024-03-12",
+      "ticker": "SIGA",
+      "cutoff": "2024-03-12",
+      "policy_version": "daily-shadow-v2",
+      "events_as_of": [],
+      "coverage_state": "UNAVAILABLE",
+      "disclosure_result": "CHECK_PARTIAL_NO_NEW_DISCLOSURE_IN_CHECKED_SOURCES",
+      "missing_sources": [
+        "sec",
+        "issuer_official"
+      ],
+      "pending_candidates": 0,
+      "message": "Checks partially completed; no new disclosure found in checked sources. Remaining sources require retry.",
+      "documents_checked": 0,
+      "new_announcements": 0,
+      "event_updates": 0,
+      "raw_predictions": [],
+      "accepted_predictions": [],
+      "rejected_documents": [],
+      "source_checks": [
+        {
+          "source_id": "sec",
+          "success": false,
+          "window_complete": false,
+          "pagination_complete": false,
+          "parse_complete": false,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": false,
+          "details": {
+            "scope": "EDGAR blind multi-CA filings and exhibits",
+            "complete": false,
+            "identity_source": "registered_cohort",
+            "cik": "1010086",
+            "status": "submissions_unavailable",
+            "window_start": "2024-03-12",
+            "window_end": "2024-03-12",
+            "window_complete": false,
+            "pagination_complete": false,
+            "coverage_note": "Certified from actual submission/archive/index reads and document caps",
+            "parse_complete": true,
+            "expected_documents": 0,
+            "coverage_scope": "Configured EDGAR CA form set; all qualified documents in selected filings"
+          }
+        },
+        {
+          "source_id": "issuer_official",
+          "success": false,
+          "window_complete": false,
+          "pagination_complete": false,
+          "parse_complete": false,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": true,
+          "details": {
+            "status": "not_examined",
+            "dated_articles": [],
+            "archive_pages": []
+          }
+        }
+      ],
+      "run_mode": "live_original_full_chain",
+      "search_stop_reason": "SOURCE_BLOCKED",
+      "search_missing_fields": [],
+      "requests_used": 1,
+      "request_budget": 80,
+      "core_field_rejections": [],
+      "core_rejected_documents": [],
+      "planning_contract": "original-profile-contract",
+      "window_start": "2024-03-12",
+      "model_health": {
+        "status": "NOT_REQUESTED",
+        "succeeded": 0,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    },
+    {
+      "sweep_id": "8673141b-db89-42fc-9008-e4eed8a0a7ad:SIGA:2024-03-13",
+      "ticker": "SIGA",
+      "cutoff": "2024-03-13",
+      "policy_version": "daily-shadow-v2",
+      "events_as_of": [
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "fields": {
+            "amount_per_share": "0.60",
+            "currency": "USD",
+            "ex_date": "2024-03-25",
+            "issuer_identity": {
+              "ticker": "SIGA",
+              "name": "SIGA",
+              "cik": "1010086"
+            },
+            "record_date": "2024-03-26",
+            "payment_date": "2024-04-11"
+          },
+          "field_status": {
+            "amount_per_share": "PRESENT",
+            "currency": "DERIVED",
+            "ex_date": "PRESENT",
+            "issuer_identity": "PRESENT",
+            "record_date": "PRESENT",
+            "payment_date": "PRESENT"
+          },
+          "field_evidence": {
+            "amount_per_share": {
+              "document_id": "66312696b27c4fd7981f31ab1d5766f0b9036ab5f879c6f8501be6d5765689e2",
+              "quote": "Special Cash Dividend of $0.60 per",
+              "span": [
+                165,
+                199
+              ],
+              "source_url": "https://www.miaxglobal.com/sites/default/files/alert-files/SIGA_Dividend__54300.pdf",
+              "source_published_at": "2024-03-13",
+              "text_sha256": "daf3cd4c2a88f2a8a60d6d16956c84130cb91e6d7d01ee5e3e2377aeae750313",
+              "status": "PRESENT"
+            },
+            "currency": {
+              "document_id": "66312696b27c4fd7981f31ab1d5766f0b9036ab5f879c6f8501be6d5765689e2",
+              "quote": "Special Cash Dividend of $0.60 per",
+              "span": [
+                165,
+                199
+              ],
+              "source_url": "https://www.miaxglobal.com/sites/default/files/alert-files/SIGA_Dividend__54300.pdf",
+              "source_published_at": "2024-03-13",
+              "text_sha256": "daf3cd4c2a88f2a8a60d6d16956c84130cb91e6d7d01ee5e3e2377aeae750313",
+              "status": "DERIVED",
+              "derivation": {
+                "rule_id": "us_symbol_currency_v1",
+                "inputs": [
+                  "66312696b27c4fd7981f31ab1d5766f0b9036ab5f879c6f8501be6d5765689e2"
+                ]
+              }
+            },
+            "ex_date": {
+              "document_id": "66312696b27c4fd7981f31ab1d5766f0b9036ab5f879c6f8501be6d5765689e2",
+              "quote": "ex-distribution date for this distribution will be March 25, 2024",
+              "span": [
+                294,
+                359
+              ],
+              "source_url": "https://www.miaxglobal.com/sites/default/files/alert-files/SIGA_Dividend__54300.pdf",
+              "source_published_at": "2024-03-13",
+              "text_sha256": "daf3cd4c2a88f2a8a60d6d16956c84130cb91e6d7d01ee5e3e2377aeae750313",
+              "status": "PRESENT"
+            },
+            "issuer_identity": {
+              "document_id": "66312696b27c4fd7981f31ab1d5766f0b9036ab5f879c6f8501be6d5765689e2",
+              "quote": "SIGA",
+              "span": [
+                37,
+                41
+              ],
+              "source_url": "https://www.miaxglobal.com/sites/default/files/alert-files/SIGA_Dividend__54300.pdf",
+              "source_published_at": "2024-03-13",
+              "text_sha256": "daf3cd4c2a88f2a8a60d6d16956c84130cb91e6d7d01ee5e3e2377aeae750313",
+              "status": "PRESENT"
+            },
+            "record_date": {
+              "document_id": "66312696b27c4fd7981f31ab1d5766f0b9036ab5f879c6f8501be6d5765689e2",
+              "quote": "Special Cash Dividend of $0.60 per SIGA Common Share. The record date is March 26, 2024; the payable date is April 11, 2024. The ex-distribution date for this distribution will be March 2",
+              "span": [
+                165,
+                352
+              ],
+              "source_url": "https://www.miaxglobal.com/sites/default/files/alert-files/SIGA_Dividend__54300.pdf",
+              "source_published_at": "2024-03-13",
+              "text_sha256": "daf3cd4c2a88f2a8a60d6d16956c84130cb91e6d7d01ee5e3e2377aeae750313",
+              "status": "PRESENT"
+            },
+            "payment_date": {
+              "document_id": "66312696b27c4fd7981f31ab1d5766f0b9036ab5f879c6f8501be6d5765689e2",
+              "quote": "payable date is April 11, 2024",
+              "span": [
+                258,
+                288
+              ],
+              "source_url": "https://www.miaxglobal.com/sites/default/files/alert-files/SIGA_Dividend__54300.pdf",
+              "source_published_at": "2024-03-13",
+              "text_sha256": "daf3cd4c2a88f2a8a60d6d16956c84130cb91e6d7d01ee5e3e2377aeae750313",
+              "status": "PRESENT"
+            }
+          },
+          "ticker": "SIGA",
+          "followup_status": "COMPLETE",
+          "missing_required": [],
+          "known_at": "2024-03-13",
+          "last_announcement_id": "9be7b0dfed999e13a00c3596d55251d5b7d9e72535126d2ecf7b59efb2f56f56",
+          "downstream_ready": true,
+          "event_id": "35e37062-fd28-4e37-b7ef-26d68c43b258",
+          "version": 1
+        }
+      ],
+      "coverage_state": "UNAVAILABLE",
+      "disclosure_result": "EVENT_UPDATED",
+      "missing_sources": [
+        "sec",
+        "issuer_official"
+      ],
+      "pending_candidates": 0,
+      "message": "Event updated; coverage incomplete.",
+      "documents_checked": 1,
+      "new_announcements": 1,
+      "event_updates": 1,
+      "raw_predictions": [
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "fields": {
+            "amount_per_share": "0.60",
+            "currency": "USD",
+            "ex_date": "2024-03-25",
+            "issuer_identity": {
+              "ticker": "SIGA",
+              "name": "SIGA",
+              "cik": "1010086"
+            },
+            "record_date": "2024-03-26",
+            "payment_date": "2024-04-11"
+          },
+          "field_status": {
+            "amount_per_share": "PRESENT",
+            "currency": "DERIVED",
+            "ex_date": "PRESENT",
+            "issuer_identity": "PRESENT",
+            "record_date": "PRESENT",
+            "payment_date": "PRESENT"
+          },
+          "field_evidence": {
+            "amount_per_share": {
+              "document_id": "66312696b27c4fd7981f31ab1d5766f0b9036ab5f879c6f8501be6d5765689e2",
+              "quote": "Special Cash Dividend of $0.60 per",
+              "span": [
+                165,
+                199
+              ],
+              "source_url": "https://www.miaxglobal.com/sites/default/files/alert-files/SIGA_Dividend__54300.pdf",
+              "source_published_at": "2024-03-13",
+              "text_sha256": "daf3cd4c2a88f2a8a60d6d16956c84130cb91e6d7d01ee5e3e2377aeae750313",
+              "status": "PRESENT"
+            },
+            "currency": {
+              "document_id": "66312696b27c4fd7981f31ab1d5766f0b9036ab5f879c6f8501be6d5765689e2",
+              "quote": "Special Cash Dividend of $0.60 per",
+              "span": [
+                165,
+                199
+              ],
+              "source_url": "https://www.miaxglobal.com/sites/default/files/alert-files/SIGA_Dividend__54300.pdf",
+              "source_published_at": "2024-03-13",
+              "text_sha256": "daf3cd4c2a88f2a8a60d6d16956c84130cb91e6d7d01ee5e3e2377aeae750313",
+              "status": "DERIVED",
+              "derivation": {
+                "rule_id": "us_symbol_currency_v1",
+                "inputs": [
+                  "66312696b27c4fd7981f31ab1d5766f0b9036ab5f879c6f8501be6d5765689e2"
+                ]
+              }
+            },
+            "ex_date": {
+              "document_id": "66312696b27c4fd7981f31ab1d5766f0b9036ab5f879c6f8501be6d5765689e2",
+              "quote": "ex-distribution date for this distribution will be March 25, 2024",
+              "span": [
+                294,
+                359
+              ],
+              "source_url": "https://www.miaxglobal.com/sites/default/files/alert-files/SIGA_Dividend__54300.pdf",
+              "source_published_at": "2024-03-13",
+              "text_sha256": "daf3cd4c2a88f2a8a60d6d16956c84130cb91e6d7d01ee5e3e2377aeae750313",
+              "status": "PRESENT"
+            },
+            "issuer_identity": {
+              "document_id": "66312696b27c4fd7981f31ab1d5766f0b9036ab5f879c6f8501be6d5765689e2",
+              "quote": "SIGA",
+              "span": [
+                37,
+                41
+              ],
+              "source_url": "https://www.miaxglobal.com/sites/default/files/alert-files/SIGA_Dividend__54300.pdf",
+              "source_published_at": "2024-03-13",
+              "text_sha256": "daf3cd4c2a88f2a8a60d6d16956c84130cb91e6d7d01ee5e3e2377aeae750313",
+              "status": "PRESENT"
+            },
+            "record_date": {
+              "document_id": "66312696b27c4fd7981f31ab1d5766f0b9036ab5f879c6f8501be6d5765689e2",
+              "quote": "Special Cash Dividend of $0.60 per SIGA Common Share. The record date is March 26, 2024; the payable date is April 11, 2024. The ex-distribution date for this distribution will be March 2",
+              "span": [
+                165,
+                352
+              ],
+              "source_url": "https://www.miaxglobal.com/sites/default/files/alert-files/SIGA_Dividend__54300.pdf",
+              "source_published_at": "2024-03-13",
+              "text_sha256": "daf3cd4c2a88f2a8a60d6d16956c84130cb91e6d7d01ee5e3e2377aeae750313",
+              "status": "PRESENT"
+            },
+            "payment_date": {
+              "document_id": "66312696b27c4fd7981f31ab1d5766f0b9036ab5f879c6f8501be6d5765689e2",
+              "quote": "payable date is April 11, 2024",
+              "span": [
+                258,
+                288
+              ],
+              "source_url": "https://www.miaxglobal.com/sites/default/files/alert-files/SIGA_Dividend__54300.pdf",
+              "source_published_at": "2024-03-13",
+              "text_sha256": "daf3cd4c2a88f2a8a60d6d16956c84130cb91e6d7d01ee5e3e2377aeae750313",
+              "status": "PRESENT"
+            }
+          },
+          "origin": "original_full_chain_with_v3_gate",
+          "component_key": "2024-03-26|2024-04-11||",
+          "reviewed_absences": {},
+          "legacy_case_state": "human_review_required",
+          "raw_prediction": {
+            "action_type": "SPECIAL_CASH_DIVIDEND",
+            "fields": {
+              "amount_per_share": "0.60",
+              "currency": "USD",
+              "ex_date": "2024-03-25",
+              "issuer_identity": {
+                "ticker": "SIGA",
+                "name": "SIGA",
+                "cik": "1010086"
+              },
+              "is_special": true,
+              "status": "announced",
+              "record_date": "2024-03-26",
+              "payment_date": "2024-04-11"
+            },
+            "field_status": {
+              "amount_per_share": "PRESENT",
+              "currency": "DERIVED",
+              "ex_date": "PRESENT",
+              "issuer_identity": "PRESENT",
+              "is_special": "PRESENT",
+              "status": "PRESENT",
+              "record_date": "PRESENT",
+              "payment_date": "PRESENT"
+            },
+            "field_basis": {
+              "amount_per_share": "explicit",
+              "currency": "symbol_derived",
+              "ex_date": "explicit",
+              "issuer_identity": "issuer_identity",
+              "record_date": "explicit"
+            },
+            "quotes": {
+              "amount_per_share": "Special Cash Dividend of $0.60 per",
+              "ex_date": "ex-distribution date for this distribution will be March 25, 2024",
+              "record_date": "Special Cash Dividend of $0.60 per SIGA Common Share. The record date is March 26, 2024; the payable date is April 11, 2024. The ex-distribution date for this distribution will be March 2",
+              "payment_date": "payable date is April 11, 2024"
+            },
+            "sources": [
+              {
+                "url": "https://www.miaxglobal.com/sites/default/files/alert-files/SIGA_Dividend__54300.pdf",
+                "sha256": "ea317acc06b216074244ffb32ae4685eea6937bf21544a0b10cc7b1d5a6c58a3",
+                "form": "EXCHANGE_NOTICE",
+                "filed": "2024-03-13",
+                "title": "OCC Information Memo #54300: SIGA special cash dividend",
+                "source_type": "EXCHANGE"
+              }
+            ],
+            "origin": "exchange_notice_recovery",
+            "case_state": "human_review_required",
+            "exchange_notice": {
+              "memo_number": "54300",
+              "memo_date": "2024-03-13",
+              "alert_url": "https://www.miaxglobal.com/alert/2024/03/22/miax-exchange-group-options-markets-corporate-action-alert-siga-1",
+              "alert_date": "2024-03-22",
+              "option_symbol": "SIGA"
+            },
+            "daily_anchor_extraction": [
+              "record_date"
+            ]
+          },
+          "primary_document_id": "66312696b27c4fd7981f31ab1d5766f0b9036ab5f879c6f8501be6d5765689e2"
+        }
+      ],
+      "accepted_predictions": [
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "fields": {
+            "amount_per_share": "0.60",
+            "currency": "USD",
+            "ex_date": "2024-03-25",
+            "issuer_identity": {
+              "ticker": "SIGA",
+              "name": "SIGA",
+              "cik": "1010086"
+            },
+            "record_date": "2024-03-26",
+            "payment_date": "2024-04-11"
+          },
+          "field_status": {
+            "amount_per_share": "PRESENT",
+            "currency": "DERIVED",
+            "ex_date": "PRESENT",
+            "issuer_identity": "PRESENT",
+            "record_date": "PRESENT",
+            "payment_date": "PRESENT"
+          },
+          "field_evidence": {
+            "amount_per_share": {
+              "document_id": "66312696b27c4fd7981f31ab1d5766f0b9036ab5f879c6f8501be6d5765689e2",
+              "quote": "Special Cash Dividend of $0.60 per",
+              "span": [
+                165,
+                199
+              ],
+              "source_url": "https://www.miaxglobal.com/sites/default/files/alert-files/SIGA_Dividend__54300.pdf",
+              "source_published_at": "2024-03-13",
+              "text_sha256": "daf3cd4c2a88f2a8a60d6d16956c84130cb91e6d7d01ee5e3e2377aeae750313",
+              "status": "PRESENT"
+            },
+            "currency": {
+              "document_id": "66312696b27c4fd7981f31ab1d5766f0b9036ab5f879c6f8501be6d5765689e2",
+              "quote": "Special Cash Dividend of $0.60 per",
+              "span": [
+                165,
+                199
+              ],
+              "source_url": "https://www.miaxglobal.com/sites/default/files/alert-files/SIGA_Dividend__54300.pdf",
+              "source_published_at": "2024-03-13",
+              "text_sha256": "daf3cd4c2a88f2a8a60d6d16956c84130cb91e6d7d01ee5e3e2377aeae750313",
+              "status": "DERIVED",
+              "derivation": {
+                "rule_id": "us_symbol_currency_v1",
+                "inputs": [
+                  "66312696b27c4fd7981f31ab1d5766f0b9036ab5f879c6f8501be6d5765689e2"
+                ]
+              }
+            },
+            "ex_date": {
+              "document_id": "66312696b27c4fd7981f31ab1d5766f0b9036ab5f879c6f8501be6d5765689e2",
+              "quote": "ex-distribution date for this distribution will be March 25, 2024",
+              "span": [
+                294,
+                359
+              ],
+              "source_url": "https://www.miaxglobal.com/sites/default/files/alert-files/SIGA_Dividend__54300.pdf",
+              "source_published_at": "2024-03-13",
+              "text_sha256": "daf3cd4c2a88f2a8a60d6d16956c84130cb91e6d7d01ee5e3e2377aeae750313",
+              "status": "PRESENT"
+            },
+            "issuer_identity": {
+              "document_id": "66312696b27c4fd7981f31ab1d5766f0b9036ab5f879c6f8501be6d5765689e2",
+              "quote": "SIGA",
+              "span": [
+                37,
+                41
+              ],
+              "source_url": "https://www.miaxglobal.com/sites/default/files/alert-files/SIGA_Dividend__54300.pdf",
+              "source_published_at": "2024-03-13",
+              "text_sha256": "daf3cd4c2a88f2a8a60d6d16956c84130cb91e6d7d01ee5e3e2377aeae750313",
+              "status": "PRESENT"
+            },
+            "record_date": {
+              "document_id": "66312696b27c4fd7981f31ab1d5766f0b9036ab5f879c6f8501be6d5765689e2",
+              "quote": "Special Cash Dividend of $0.60 per SIGA Common Share. The record date is March 26, 2024; the payable date is April 11, 2024. The ex-distribution date for this distribution will be March 2",
+              "span": [
+                165,
+                352
+              ],
+              "source_url": "https://www.miaxglobal.com/sites/default/files/alert-files/SIGA_Dividend__54300.pdf",
+              "source_published_at": "2024-03-13",
+              "text_sha256": "daf3cd4c2a88f2a8a60d6d16956c84130cb91e6d7d01ee5e3e2377aeae750313",
+              "status": "PRESENT"
+            },
+            "payment_date": {
+              "document_id": "66312696b27c4fd7981f31ab1d5766f0b9036ab5f879c6f8501be6d5765689e2",
+              "quote": "payable date is April 11, 2024",
+              "span": [
+                258,
+                288
+              ],
+              "source_url": "https://www.miaxglobal.com/sites/default/files/alert-files/SIGA_Dividend__54300.pdf",
+              "source_published_at": "2024-03-13",
+              "text_sha256": "daf3cd4c2a88f2a8a60d6d16956c84130cb91e6d7d01ee5e3e2377aeae750313",
+              "status": "PRESENT"
+            }
+          },
+          "origin": "original_full_chain_with_v3_gate",
+          "component_key": "2024-03-26|2024-04-11||",
+          "reviewed_absences": {},
+          "legacy_case_state": "human_review_required",
+          "raw_prediction": {
+            "action_type": "SPECIAL_CASH_DIVIDEND",
+            "fields": {
+              "amount_per_share": "0.60",
+              "currency": "USD",
+              "ex_date": "2024-03-25",
+              "issuer_identity": {
+                "ticker": "SIGA",
+                "name": "SIGA",
+                "cik": "1010086"
+              },
+              "is_special": true,
+              "status": "announced",
+              "record_date": "2024-03-26",
+              "payment_date": "2024-04-11"
+            },
+            "field_status": {
+              "amount_per_share": "PRESENT",
+              "currency": "DERIVED",
+              "ex_date": "PRESENT",
+              "issuer_identity": "PRESENT",
+              "is_special": "PRESENT",
+              "status": "PRESENT",
+              "record_date": "PRESENT",
+              "payment_date": "PRESENT"
+            },
+            "field_basis": {
+              "amount_per_share": "explicit",
+              "currency": "symbol_derived",
+              "ex_date": "explicit",
+              "issuer_identity": "issuer_identity",
+              "record_date": "explicit"
+            },
+            "quotes": {
+              "amount_per_share": "Special Cash Dividend of $0.60 per",
+              "ex_date": "ex-distribution date for this distribution will be March 25, 2024",
+              "record_date": "Special Cash Dividend of $0.60 per SIGA Common Share. The record date is March 26, 2024; the payable date is April 11, 2024. The ex-distribution date for this distribution will be March 2",
+              "payment_date": "payable date is April 11, 2024"
+            },
+            "sources": [
+              {
+                "url": "https://www.miaxglobal.com/sites/default/files/alert-files/SIGA_Dividend__54300.pdf",
+                "sha256": "ea317acc06b216074244ffb32ae4685eea6937bf21544a0b10cc7b1d5a6c58a3",
+                "form": "EXCHANGE_NOTICE",
+                "filed": "2024-03-13",
+                "title": "OCC Information Memo #54300: SIGA special cash dividend",
+                "source_type": "EXCHANGE"
+              }
+            ],
+            "origin": "exchange_notice_recovery",
+            "case_state": "human_review_required",
+            "exchange_notice": {
+              "memo_number": "54300",
+              "memo_date": "2024-03-13",
+              "alert_url": "https://www.miaxglobal.com/alert/2024/03/22/miax-exchange-group-options-markets-corporate-action-alert-siga-1",
+              "alert_date": "2024-03-22",
+              "option_symbol": "SIGA"
+            },
+            "daily_anchor_extraction": [
+              "record_date"
+            ]
+          },
+          "primary_document_id": "66312696b27c4fd7981f31ab1d5766f0b9036ab5f879c6f8501be6d5765689e2",
+          "rejected_fields": []
+        }
+      ],
+      "rejected_documents": [],
+      "source_checks": [
+        {
+          "source_id": "sec",
+          "success": false,
+          "window_complete": false,
+          "pagination_complete": false,
+          "parse_complete": false,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": false,
+          "details": {
+            "scope": "EDGAR blind multi-CA filings and exhibits",
+            "complete": false,
+            "identity_source": "registered_cohort",
+            "cik": "1010086",
+            "status": "submissions_unavailable",
+            "window_start": "2024-03-12",
+            "window_end": "2024-03-13",
+            "window_complete": false,
+            "pagination_complete": false,
+            "coverage_note": "Certified from actual submission/archive/index reads and document caps",
+            "parse_complete": true,
+            "expected_documents": 0,
+            "coverage_scope": "Configured EDGAR CA form set; all qualified documents in selected filings"
+          }
+        },
+        {
+          "source_id": "issuer_official",
+          "success": false,
+          "window_complete": false,
+          "pagination_complete": false,
+          "parse_complete": false,
+          "budget_exhausted": false,
+          "scope_basis": "original_full_chain_bounded_capture",
+          "missing_origin": true,
+          "details": {
+            "status": "not_examined",
+            "dated_articles": [],
+            "archive_pages": []
+          }
+        }
+      ],
+      "run_mode": "live_original_full_chain",
+      "search_stop_reason": "PENDING_REVIEW",
+      "search_missing_fields": [],
+      "requests_used": 1,
+      "request_budget": 80,
+      "core_field_rejections": [
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "field": "is_special",
+          "value": true,
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        },
+        {
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "field": "status",
+          "value": "announced",
+          "reason": "NO_QUALIFIED_DOCUMENT_BOUND_EVIDENCE"
+        }
+      ],
+      "core_rejected_documents": [],
+      "planning_contract": "original-profile-contract",
+      "window_start": "2024-03-12",
+      "model_health": {
+        "status": "NOT_REQUESTED",
+        "succeeded": 0,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    }
+  ],
+  "events": [
+    {
+      "action_type": "SPECIAL_CASH_DIVIDEND",
+      "fields": {
+        "amount_per_share": "0.60",
+        "currency": "USD",
+        "ex_date": "2024-03-25",
+        "issuer_identity": {
+          "ticker": "SIGA",
+          "name": "SIGA",
+          "cik": "1010086"
+        },
+        "record_date": "2024-03-26",
+        "payment_date": "2024-04-11"
+      },
+      "field_status": {
+        "amount_per_share": "PRESENT",
+        "currency": "DERIVED",
+        "ex_date": "PRESENT",
+        "issuer_identity": "PRESENT",
+        "record_date": "PRESENT",
+        "payment_date": "PRESENT"
+      },
+      "field_evidence": {
+        "amount_per_share": {
+          "document_id": "66312696b27c4fd7981f31ab1d5766f0b9036ab5f879c6f8501be6d5765689e2",
+          "quote": "Special Cash Dividend of $0.60 per",
+          "span": [
+            165,
+            199
+          ],
+          "source_url": "https://www.miaxglobal.com/sites/default/files/alert-files/SIGA_Dividend__54300.pdf",
+          "source_published_at": "2024-03-13",
+          "text_sha256": "daf3cd4c2a88f2a8a60d6d16956c84130cb91e6d7d01ee5e3e2377aeae750313",
+          "status": "PRESENT"
+        },
+        "currency": {
+          "document_id": "66312696b27c4fd7981f31ab1d5766f0b9036ab5f879c6f8501be6d5765689e2",
+          "quote": "Special Cash Dividend of $0.60 per",
+          "span": [
+            165,
+            199
+          ],
+          "source_url": "https://www.miaxglobal.com/sites/default/files/alert-files/SIGA_Dividend__54300.pdf",
+          "source_published_at": "2024-03-13",
+          "text_sha256": "daf3cd4c2a88f2a8a60d6d16956c84130cb91e6d7d01ee5e3e2377aeae750313",
+          "status": "DERIVED",
+          "derivation": {
+            "rule_id": "us_symbol_currency_v1",
+            "inputs": [
+              "66312696b27c4fd7981f31ab1d5766f0b9036ab5f879c6f8501be6d5765689e2"
+            ]
+          }
+        },
+        "ex_date": {
+          "document_id": "66312696b27c4fd7981f31ab1d5766f0b9036ab5f879c6f8501be6d5765689e2",
+          "quote": "ex-distribution date for this distribution will be March 25, 2024",
+          "span": [
+            294,
+            359
+          ],
+          "source_url": "https://www.miaxglobal.com/sites/default/files/alert-files/SIGA_Dividend__54300.pdf",
+          "source_published_at": "2024-03-13",
+          "text_sha256": "daf3cd4c2a88f2a8a60d6d16956c84130cb91e6d7d01ee5e3e2377aeae750313",
+          "status": "PRESENT"
+        },
+        "issuer_identity": {
+          "document_id": "66312696b27c4fd7981f31ab1d5766f0b9036ab5f879c6f8501be6d5765689e2",
+          "quote": "SIGA",
+          "span": [
+            37,
+            41
+          ],
+          "source_url": "https://www.miaxglobal.com/sites/default/files/alert-files/SIGA_Dividend__54300.pdf",
+          "source_published_at": "2024-03-13",
+          "text_sha256": "daf3cd4c2a88f2a8a60d6d16956c84130cb91e6d7d01ee5e3e2377aeae750313",
+          "status": "PRESENT"
+        },
+        "record_date": {
+          "document_id": "66312696b27c4fd7981f31ab1d5766f0b9036ab5f879c6f8501be6d5765689e2",
+          "quote": "Special Cash Dividend of $0.60 per SIGA Common Share. The record date is March 26, 2024; the payable date is April 11, 2024. The ex-distribution date for this distribution will be March 2",
+          "span": [
+            165,
+            352
+          ],
+          "source_url": "https://www.miaxglobal.com/sites/default/files/alert-files/SIGA_Dividend__54300.pdf",
+          "source_published_at": "2024-03-13",
+          "text_sha256": "daf3cd4c2a88f2a8a60d6d16956c84130cb91e6d7d01ee5e3e2377aeae750313",
+          "status": "PRESENT"
+        },
+        "payment_date": {
+          "document_id": "66312696b27c4fd7981f31ab1d5766f0b9036ab5f879c6f8501be6d5765689e2",
+          "quote": "payable date is April 11, 2024",
+          "span": [
+            258,
+            288
+          ],
+          "source_url": "https://www.miaxglobal.com/sites/default/files/alert-files/SIGA_Dividend__54300.pdf",
+          "source_published_at": "2024-03-13",
+          "text_sha256": "daf3cd4c2a88f2a8a60d6d16956c84130cb91e6d7d01ee5e3e2377aeae750313",
+          "status": "PRESENT"
+        }
+      },
+      "ticker": "SIGA",
+      "followup_status": "COMPLETE",
+      "missing_required": [],
+      "known_at": "2024-03-13",
+      "last_announcement_id": "9be7b0dfed999e13a00c3596d55251d5b7d9e72535126d2ecf7b59efb2f56f56",
+      "downstream_ready": true,
+      "event_id": "35e37062-fd28-4e37-b7ef-26d68c43b258",
+      "version": 1
+    }
+  ],
+  "model_enabled": true,
+  "usage": {
+    "calls": 0,
+    "cached_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+  },
+  "usage_per_check": [
+    {
+      "cutoff": "2024-03-12",
+      "calls": 0,
+      "cached_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "by_operation": {},
+      "health": {
+        "status": "NOT_REQUESTED",
+        "succeeded": 0,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    },
+    {
+      "cutoff": "2024-03-13",
+      "calls": 0,
+      "cached_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "by_operation": {},
+      "health": {
+        "status": "NOT_REQUESTED",
+        "succeeded": 0,
+        "failed": 0,
+        "error_kinds": {}
+      }
+    }
+  ]
+}

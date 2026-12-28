@@ -2,7 +2,10 @@
 from collections import Counter
 from contextlib import closing
 from datetime import datetime, timezone
-import fcntl
+try:
+    import fcntl
+except ImportError:
+    fcntl = None
 import json
 from pathlib import Path
 import sqlite3
@@ -107,7 +110,8 @@ def capture(directory, work, *, max_targets, per_host, seconds):
     deadline = time.monotonic() + seconds
     fingerprint = digest({"plan":work,"target_limit":max_targets,"per_host":per_host,"seconds":seconds})
     with (directory/"capture.lock").open("a") as lock, closing(sqlite3.connect(directory/"capture.sqlite")) as db:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        if fcntl is not None:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         db.executescript("""CREATE TABLE IF NOT EXISTS config(id INTEGER PRIMARY KEY, fingerprint TEXT);
             CREATE TABLE IF NOT EXISTS attempt(url TEXT PRIMARY KEY, host TEXT, started TEXT, outcome TEXT, result TEXT);""")
         with db:

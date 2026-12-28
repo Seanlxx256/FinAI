@@ -1,0 +1,372 @@
+{
+  "proposals": [],
+  "policy": {
+    "version": "daily-shadow-v2",
+    "required_sources": [
+      "sec",
+      "issuer_official"
+    ],
+    "source_scope": "Shadow daily validation from official SEC, verified issuer and approved exchange/OCC sources. No answer URLs or future disclosure schedule.",
+    "daily": {
+      "overlap_days": 1,
+      "followup_interval_days": 1,
+      "source_transport": "windows_curl",
+      "exchange_notices": true
+    },
+    "allowed_sources": [
+      "exchange_official"
+    ],
+    "exchange_hosts": [
+      "www.miaxglobal.com"
+    ],
+    "issuers": {
+      "LQR": {
+        "name": "LQR House Inc.",
+        "cik": "0001843165",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": [
+          "invest.lqrhouse.com"
+        ]
+      },
+      "SIGA": {
+        "name": "SIGA Technologies, Inc.",
+        "cik": "0001010086",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "FF": {
+        "name": "FutureFuel Corp.",
+        "cik": "0001337298",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "ETD": {
+        "name": "Ethan Allen Interiors Inc.",
+        "cik": "0000896156",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "ABIO": {
+        "name": "ARCA biopharma, Inc.",
+        "cik": "0000907654",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "BGSF": {
+        "name": "BGSF, Inc.",
+        "cik": "0001474903",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "GNTY": {
+        "name": "Guaranty Bancshares, Inc.",
+        "cik": "0001058867",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "ORI": {
+        "name": "Old Republic International Corporation",
+        "cik": "0000074260",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      },
+      "COST": {
+        "name": "Costco Wholesale Corporation",
+        "cik": "0000909832",
+        "market": "US",
+        "currency": "USD",
+        "approved_hosts": []
+      }
+    },
+    "workflow_mode": "daily"
+  },
+  "source_checks": [
+    {
+      "source_id": "sec",
+      "success": true,
+      "window_complete": true,
+      "pagination_complete": true,
+      "parse_complete": true,
+      "budget_exhausted": false,
+      "scope_basis": "original_full_chain_bounded_capture",
+      "missing_origin": false,
+      "details": {
+        "scope": "EDGAR blind multi-CA filings and exhibits",
+        "complete": false,
+        "identity_source": "registered_cohort",
+        "cik": "1843165",
+        "identity_sha256": "715b627af5fba6dccab56fce1febe9436ed35913d3d6633cecf139a035eab73c",
+        "status": "examined",
+        "matching_filings": 1,
+        "filings_attempted": 1,
+        "recent_list_oldest": "2021-01-29",
+        "older_index_not_examined": false,
+        "start_precedes_recent": false,
+        "budget_limited": false,
+        "max_documents_per_filing": 12,
+        "filings": [
+          {
+            "filed": "2024-02-02",
+            "form": "8-K",
+            "items": "7.01,9.01",
+            "accession": "0001213900-24-009212",
+            "primary_document": "ea192685-8k_lqrhouse.htm",
+            "selected": true
+          }
+        ],
+        "window_start": "2024-02-02",
+        "window_end": "2024-02-07",
+        "window_complete": true,
+        "pagination_complete": true,
+        "coverage_note": "Certified from actual submission/archive/index reads and document caps",
+        "parse_complete": true,
+        "expected_documents": 2,
+        "coverage_scope": "Configured EDGAR CA form set; all qualified documents in selected filings"
+      }
+    },
+    {
+      "source_id": "issuer_official",
+      "success": false,
+      "window_complete": false,
+      "pagination_complete": false,
+      "parse_complete": false,
+      "budget_exhausted": false,
+      "scope_basis": "original_full_chain_bounded_capture",
+      "missing_origin": false,
+      "details": {
+        "scope": "configured issuer archive and same-host articles",
+        "complete": false,
+        "archive_pages": [],
+        "archive_stop": "page_unavailable",
+        "cdx_urls": [],
+        "unavailable_reason": "http 302",
+        "unavailable_page": "https://invest.lqrhouse.com/",
+        "status": "home_unavailable",
+        "q4_checked": true,
+        "q4_documents": 0,
+        "window_start": "2024-02-02",
+        "window_end": "2024-02-07",
+        "window_complete": false,
+        "pagination_complete": false,
+        "coverage_note": "Bounded official page/Q4 scan; exhaustive archive completion not certified"
+      }
+    }
+  ],
+  "stop_reason": "SOURCE_BLOCKED",
+  "missing_fields": [],
+  "requests_used": 6,
+  "request_budget": 80,
+  "field_rejections": [],
+  "rejected_documents": [],
+  "original_chain": {
+    "task_id": "LQR-2024-02-02-2024-02-07",
+    "input": {
+      "ticker": "LQR",
+      "window_start": "2024-02-02",
+      "cutoff": "2024-02-07"
+    },
+    "cohort": "shared-core-runtime",
+    "completed_at": "2026-12-24T07:28:11Z",
+    "duration_s": 5.64,
+    "discovery": "SEC_FILINGS",
+    "company_name": "LQR House Inc.",
+    "window": [
+      "2024-02-02",
+      "2024-02-07"
+    ],
+    "core_source_row": {
+      "ticker": "LQR",
+      "sec": {
+        "scope": "EDGAR blind multi-CA filings and exhibits",
+        "complete": false,
+        "identity_source": "registered_cohort",
+        "cik": "1843165",
+        "identity_sha256": "715b627af5fba6dccab56fce1febe9436ed35913d3d6633cecf139a035eab73c",
+        "status": "examined",
+        "matching_filings": 1,
+        "filings_attempted": 1,
+        "recent_list_oldest": "2021-01-29",
+        "older_index_not_examined": false,
+        "start_precedes_recent": false,
+        "budget_limited": false,
+        "max_documents_per_filing": 12,
+        "filings": [
+          {
+            "filed": "2024-02-02",
+            "form": "8-K",
+            "items": "7.01,9.01",
+            "accession": "0001213900-24-009212",
+            "primary_document": "ea192685-8k_lqrhouse.htm",
+            "selected": true
+          }
+        ],
+        "window_start": "2024-02-02",
+        "window_end": "2024-02-07",
+        "window_complete": true,
+        "pagination_complete": true,
+        "coverage_note": "Certified from actual submission/archive/index reads and document caps",
+        "parse_complete": true,
+        "expected_documents": 2,
+        "coverage_scope": "Configured EDGAR CA form set; all qualified documents in selected filings"
+      },
+      "ir": {
+        "scope": "configured issuer archive and same-host articles",
+        "complete": false,
+        "archive_pages": [],
+        "archive_stop": "page_unavailable",
+        "cdx_urls": [],
+        "unavailable_reason": "http 302",
+        "unavailable_page": "https://invest.lqrhouse.com/",
+        "status": "home_unavailable",
+        "q4_checked": true,
+        "q4_documents": 0,
+        "window_start": "2024-02-02",
+        "window_end": "2024-02-07",
+        "window_complete": false,
+        "pagination_complete": false,
+        "coverage_note": "Bounded official page/Q4 scan; exhaustive archive completion not certified"
+      },
+      "candidates": [],
+      "review_leads": [],
+      "candidate_checks": [],
+      "documents_available": 2,
+      "attempt_counts": {
+        "CACHED": 4,
+        "HTTP_ERROR": 2
+      },
+      "attempts": [
+        {
+          "seq": 1,
+          "route_version": "shared-ca-sec",
+          "step": "sec_submissions",
+          "source_type": "REGULATOR",
+          "url": "https://data.sec.gov/submissions/CIK0001843165.json",
+          "outcome": "CACHED",
+          "elapsed_ms": 1,
+          "http_status": 200,
+          "detail": "snapshot age 0.1h",
+          "from_cache": true,
+          "document": {
+            "doc_id": "7669d0c3ffc24982",
+            "sha256": "715b627af5fba6dccab56fce1febe9436ed35913d3d6633cecf139a035eab73c",
+            "published": null,
+            "fetched_at": "2026-12-24T07:22:00+00:00",
+            "accession": "",
+            "content_quality": "ok"
+          }
+        },
+        {
+          "seq": 2,
+          "route_version": "shared-ca-sec",
+          "step": "sec_filing_index",
+          "source_type": "REGULATOR",
+          "url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/index.json",
+          "outcome": "CACHED",
+          "elapsed_ms": 1,
+          "http_status": 200,
+          "detail": "snapshot age 0.1h",
+          "from_cache": true,
+          "document": {
+            "doc_id": "446e48b5d031ee63",
+            "sha256": "c9377780e8f5204d7e9fa947dba294166fe3d55abcee68c7bbf10fa0a24c206c",
+            "published": null,
+            "fetched_at": "2026-12-24T07:22:03+00:00",
+            "accession": "",
+            "content_quality": "ok"
+          }
+        },
+        {
+          "seq": 3,
+          "route_version": "shared-ca-sec",
+          "step": "sec_exhibit_document",
+          "source_type": "REGULATOR",
+          "url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685-8k_lqrhouse.htm",
+          "outcome": "CACHED",
+          "elapsed_ms": 3,
+          "http_status": 200,
+          "detail": "snapshot age 0.1h",
+          "from_cache": true,
+          "document": {
+            "doc_id": "0ea0f832a3ee28fd",
+            "sha256": "d95407b7ca51cb4005714e0df7c4818da402645c628d12cce7fd414c0fbf495d",
+            "published": "2024-02-02",
+            "fetched_at": "2026-12-24T07:22:03+00:00",
+            "accession": "0001213900-24-009212",
+            "content_quality": "ok"
+          }
+        },
+        {
+          "seq": 4,
+          "route_version": "shared-ca-sec",
+          "step": "sec_exhibit_document",
+          "source_type": "REGULATOR",
+          "url": "https://www.sec.gov/Archives/edgar/data/1843165/000121390024009212/ea192685ex99-1_lqrhouse.htm",
+          "outcome": "CACHED",
+          "elapsed_ms": 2,
+          "http_status": 200,
+          "detail": "snapshot age 0.1h",
+          "from_cache": true,
+          "document": {
+            "doc_id": "441efb5979b3449b",
+            "sha256": "280cb4d02434c3ca160883308039472069c550925dcdb5b92f79e1034a468fd5",
+            "published": "2024-02-02",
+            "fetched_at": "2026-12-24T07:22:04+00:00",
+            "accession": "0001213900-24-009212",
+            "content_quality": "ok"
+          }
+        },
+        {
+          "seq": 1,
+          "route_version": "ca-blind-issuer",
+          "step": "issuer_q4_releases",
+          "source_type": "ISSUER",
+          "url": "https://invest.lqrhouse.com/feed/PressRelease.svc/GetPressReleaseList?LanguageId=1&bodyType=1&pressReleaseDateFilter=3&categoryId=00000000-0000-0000-0000-000000000000&pageSize=-1&pageNumber=0&tagList=&includeTags=true&excludeTags=false&year=2024",
+          "outcome": "HTTP_ERROR",
+          "elapsed_ms": 1248,
+          "http_status": 302,
+          "detail": "http 302",
+          "from_cache": false,
+          "document": {}
+        },
+        {
+          "seq": 2,
+          "route_version": "ca-blind-issuer",
+          "step": "official_ir_home",
+          "source_type": "ISSUER",
+          "url": "https://invest.lqrhouse.com/",
+          "outcome": "HTTP_ERROR",
+          "elapsed_ms": 1315,
+          "http_status": 302,
+          "detail": "http 302",
+          "from_cache": false,
+          "document": {}
+        }
+      ]
+    },
+    "core_origin_proofs": {},
+    "core_source_confirmations": [],
+    "documents": [],
+    "routing": {
+      "families": [],
+      "scores": {},
+      "router_mode": "none",
+      "router_receipt": {},
+      "reasons": [
+        "no_corporate_action_detected"
+      ]
+    },
+    "family_runs": [],
+    "predictions": [],
+    "cases": []
+  },
+  "model_planning_contract": "original-profile-contract",
+  "run_mode": "live_original_full_chain"
+}

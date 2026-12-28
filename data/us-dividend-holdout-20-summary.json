@@ -1,0 +1,529 @@
+{
+ "generated_at": "2026-12-16T10:43:29Z",
+ "cohort": "us-dividend-holdout-20-2026-12-16",
+ "kind": "entity holdout; unseen issuers; no JGLO IR registry / no IR leads; SEC EDGAR-only path",
+ "window": [
+  "2025-12-01",
+  "2026-12-07"
+ ],
+ "gt_core_fields": [
+  "announcement_date",
+  "amount_per_share",
+  "record_date",
+  "payment_date",
+  "ex_date",
+  "currency"
+ ],
+ "holdout": {
+  "n": 20,
+  "pass": 5,
+  "pass_rate": 0.25,
+  "field_accuracy": {
+   "announcement_date": 20,
+   "amount_per_share": 20,
+   "record_date": 5,
+   "payment_date": 5,
+   "ex_date": 5,
+   "currency": 20,
+   "core6_pass": 5,
+   "n": 20
+  },
+  "wall_minutes": 2.0,
+  "wall_start": "17:52:58",
+  "wall_end": "17:54:59",
+  "workers": 4,
+  "model_calls": 0,
+  "cost_usd": 0,
+  "passes": [
+   "ABT",
+   "BAX",
+   "CPB",
+   "GS",
+   "HLT"
+  ],
+  "failures": [
+   [
+    "BLK",
+    [
+     "record_date",
+     "payment_date",
+     "ex_date"
+    ]
+   ],
+   [
+    "CAT",
+    [
+     "record_date",
+     "payment_date",
+     "ex_date"
+    ]
+   ],
+   [
+    "ETN",
+    [
+     "record_date",
+     "payment_date",
+     "ex_date"
+    ]
+   ],
+   [
+    "GIS",
+    [
+     "record_date",
+     "payment_date",
+     "ex_date"
+    ]
+   ],
+   [
+    "LMT",
+    [
+     "record_date",
+     "payment_date",
+     "ex_date"
+    ]
+   ],
+   [
+    "MDT",
+    [
+     "record_date",
+     "payment_date",
+     "ex_date"
+    ]
+   ],
+   [
+    "MO",
+    [
+     "record_date",
+     "payment_date",
+     "ex_date"
+    ]
+   ],
+   [
+    "PCAR",
+    [
+     "record_date",
+     "payment_date",
+     "ex_date"
+    ]
+   ],
+   [
+    "QCOM",
+    [
+     "record_date",
+     "payment_date",
+     "ex_date"
+    ]
+   ],
+   [
+    "SO",
+    [
+     "record_date",
+     "payment_date",
+     "ex_date"
+    ]
+   ],
+   [
+    "TGT",
+    [
+     "record_date",
+     "payment_date",
+     "ex_date"
+    ]
+   ],
+   [
+    "TJX",
+    [
+     "record_date",
+     "payment_date",
+     "ex_date"
+    ]
+   ],
+   [
+    "TXN",
+    [
+     "record_date",
+     "payment_date",
+     "ex_date"
+    ]
+   ],
+   [
+    "UNP",
+    [
+     "record_date",
+     "payment_date",
+     "ex_date"
+    ]
+   ],
+   [
+    "UPS",
+    [
+     "record_date",
+     "payment_date",
+     "ex_date"
+    ]
+   ]
+  ],
+  "all_20_got_announcement_amount_currency": true,
+  "failure_doc_date_presence": {
+   "BLK": {
+    "record_in_docs": false,
+    "pay_in_docs": false,
+    "docs": 10
+   },
+   "CAT": {
+    "record_in_docs": true,
+    "pay_in_docs": false,
+    "docs": 26
+   },
+   "ETN": {
+    "record_in_docs": false,
+    "pay_in_docs": false,
+    "docs": 20
+   },
+   "GIS": {
+    "record_in_docs": false,
+    "pay_in_docs": false,
+    "docs": 8
+   },
+   "LMT": {
+    "record_in_docs": false,
+    "pay_in_docs": false,
+    "docs": 14
+   },
+   "MDT": {
+    "record_in_docs": false,
+    "pay_in_docs": false,
+    "docs": 14
+   },
+   "MO": {
+    "record_in_docs": false,
+    "pay_in_docs": true,
+    "docs": 22
+   },
+   "PCAR": {
+    "record_in_docs": false,
+    "pay_in_docs": true,
+    "docs": 14
+   },
+   "QCOM": {
+    "record_in_docs": false,
+    "pay_in_docs": false,
+    "docs": 26
+   },
+   "SO": {
+    "record_in_docs": false,
+    "pay_in_docs": false,
+    "docs": 54
+   },
+   "TGT": {
+    "record_in_docs": true,
+    "pay_in_docs": true,
+    "docs": 20
+   },
+   "TJX": {
+    "record_in_docs": false,
+    "pay_in_docs": false,
+    "docs": 16
+   },
+   "TXN": {
+    "record_in_docs": true,
+    "pay_in_docs": false,
+    "docs": 18
+   },
+   "UNP": {
+    "record_in_docs": false,
+    "pay_in_docs": false,
+    "docs": 20
+   },
+   "UPS": {
+    "record_in_docs": false,
+    "pay_in_docs": false,
+    "docs": 20
+   }
+  },
+  "evidence_channels": "SEC/T1 only (no IR/T3 configured; candidates event_flags no ISSUER_Q4)",
+  "wall_note": "2.0 min wall from case-dir mtime span (17:52:58–17:54:59) at 4 workers; per-case timing not recorded. SEC-only path (no IR/Q4/CDX crawling).",
+  "failure_diagnosis": "All 15 failures miss exactly record_date, payment_date and ex_date (derived from record_date); amount_per_share, announcement_date and currency matched on 20/20. In the fetched SEC documents, GT record/payment dates were not found in dividend context for these 15 cases; they appear in issuer IR releases that the no-registry run cannot route to (or in SEC documents not fetched). Passes (ABT, BAX, CPB, GS, HLT) had SEC filings containing the declaration dates.",
+  "note": "registry-off lower bound: no IR home/Q4/lead; SEC-only path; NOT the final unseen-issuer agent capability",
+  "provenance": {
+   "pass": 5,
+   "currency_basis": {
+    "symbol_derived": 3,
+    "explicit": 2
+   },
+   "ex_date_basis": {
+    "t_plus_1_derived": 5
+   },
+   "both_explicit": 0,
+   "currency_explicit_passes": 2,
+   "explicit_only_core6": 0
+  },
+  "currency_explicit_passes": 2,
+  "explicit_only_core6": 0
+ },
+ "benchmark_40": {
+  "n": 40,
+  "pass": 36,
+  "pass_rate": 0.9,
+  "field_accuracy": {
+   "announcement_date": 40,
+   "amount_per_share": 39,
+   "record_date": 36,
+   "payment_date": 37,
+   "ex_date": 36,
+   "currency": 40,
+   "core6_pass": 36,
+   "n": 40
+  },
+  "wall_minutes": 30.0,
+  "passes_with_ir_evidence": 13,
+  "passes_sec_only": 23,
+  "fails_sec_only": 4,
+  "wall_note": "Approx. 30 min wall (15:43–16:13 local, 4 workers) in the rules-only run that used the JGLO IR registry (IR pages/Q4 feeds/CDX); per-case timing not recorded.",
+  "sec_only_subset": "23/27 SEC-only rows passed; 13/36 passes carried IR/T3 evidence; all 4 failures were SEC-only."
+ },
+ "comparison": {
+  "core6_pass_rate_no_registry": 0.25,
+  "core6_pass_rate_auto_ir": 0.6,
+  "core6_pass_rate_40": 0.9,
+  "field_accuracy_no_registry": {
+   "announcement_date": 20,
+   "amount_per_share": 20,
+   "record_date": 5,
+   "payment_date": 5,
+   "ex_date": 5,
+   "currency": 20,
+   "core6_pass": 5,
+   "n": 20
+  },
+  "field_accuracy_auto_ir": {
+   "announcement_date": 20,
+   "amount_per_share": 20,
+   "record_date": 12,
+   "payment_date": 12,
+   "ex_date": 12,
+   "currency": 20,
+   "core6_pass": 12,
+   "n": 20
+  },
+  "field_accuracy_40": {
+   "announcement_date": 40,
+   "amount_per_share": 39,
+   "record_date": 36,
+   "payment_date": 37,
+   "ex_date": 36,
+   "currency": 40,
+   "core6_pass": 36,
+   "n": 40
+  },
+  "wall_minutes": {
+   "no_registry": 2.0,
+   "auto_ir": 16.2,
+   "benchmark_40_approx": 30.0
+  },
+  "interpretation": "IR/Q4 is part of research: auto-discovering IR/Q4 from SEC recovers 7/20 (5->12); remaining 8 failures are auto-registry quality/403/Q4-feed-integration gaps, not proof that unseen issuers are impossible."
+ },
+ "run_head": "34d7143009",
+ "commands": "python3 tools/run_incident_tasks.py --db data/us-dividend-holdout-20.sqlite --start 2025-12-01 --end 2026-12-07 --research-policy rules --model off --jobs 4 --no-retry --no-refresh-webapp --out runs/model-local/us-dividend-holdout20-rules-2026-12-16",
+ "caveats": [
+  "Entity holdout, n=20, one event per issuer; cohort screened for SEC-filed 2026 dividend disclosures so GT could be built from SEC/issuer first-party sources; biased toward SEC-disclosing issuers (not a random S&P sample).",
+  "Two conditions: (A) registry-off (no IR/Q4/lead; SEC-only) = 5/20 lower bound; (B) auto-IR (agent builds IR registry from SEC annual filings/probes/Q4 detection; no manual leads) = 12/20. Neither is a fully tuned agent with manual IR/Q4 review.",
+  "ex_date derived via US T+1 contract rule (all 20 record dates are business days -> ex=record); currency USD; no optional fields expected.",
+  "No-registry run at HEAD 34d714300; auto-IR run at HEAD 3e5fde323 (only CLI --registry option added; rules unchanged); LLM 429 so rules-only; not comparable to LLM-agent runs.",
+  "Auto builder found 18 verified / 9 Q4 / 1 failed (ETN), but several ir_home values were templated or wrong subdomains; a generic sanitization was applied (Q4 feed origin preferred; template/article rejected -> homepage/origin). Raw builder bugs documented.",
+  "GT source URLs sometimes returned 403 to automated fetch; quotes come from the official release indexed in search results or from SEC filings; each event records URL + quote + source_kind.",
+  "No oracle/manual IR run: cannot separate auto-registry mistakes from IR robots/WAF blocks; CAT Q4 feed exists but independent discovery does not yet consume Q4 feeds directly."
+ ],
+ "holdout_auto_ir": {
+  "n": 20,
+  "pass": 14,
+  "pass_rate": 0.7,
+  "previous_round_pass": 12,
+  "recovered_this_round": [
+   "CAT",
+   "LMT",
+   "MDT",
+   "UNP"
+  ],
+  "field_accuracy": {
+   "announcement_date": 20,
+   "amount_per_share": 20,
+   "record_date": 14,
+   "payment_date": 14,
+   "ex_date": 14,
+   "currency": 19,
+   "core6_pass": 14,
+   "n": 20
+  },
+  "wall_minutes": 14.1,
+  "wall_start": "14:49:07",
+  "wall_end": "15:03:10",
+  "workers": 4,
+  "model_calls": 0,
+  "cost_usd": 0,
+  "wall_note": "14.1 min wall from case-dir mtime span; 4 workers; includes auto-discovered IR/Q4 crawling; per-case timing not recorded.",
+  "passes": [
+   "ABT",
+   "BAX",
+   "CAT",
+   "CPB",
+   "GIS",
+   "GS",
+   "HLT",
+   "LMT",
+   "MDT",
+   "MO",
+   "PCAR",
+   "QCOM",
+   "UNP",
+   "UPS"
+  ],
+  "failures": [
+   [
+    "BLK",
+    [
+     "record_date",
+     "payment_date",
+     "ex_date",
+     "currency"
+    ]
+   ],
+   [
+    "ETN",
+    [
+     "record_date",
+     "payment_date",
+     "ex_date"
+    ]
+   ],
+   [
+    "SO",
+    [
+     "record_date",
+     "payment_date",
+     "ex_date"
+    ]
+   ],
+   [
+    "TGT",
+    [
+     "record_date",
+     "payment_date",
+     "ex_date"
+    ]
+   ],
+   [
+    "TJX",
+    [
+     "record_date",
+     "payment_date",
+     "ex_date"
+    ]
+   ],
+   [
+    "TXN",
+    [
+     "record_date",
+     "payment_date",
+     "ex_date"
+    ]
+   ]
+  ],
+  "recovered_vs_no_registry": [
+   "CAT",
+   "GIS",
+   "LMT",
+   "MDT",
+   "MO",
+   "PCAR",
+   "QCOM",
+   "UNP",
+   "UPS"
+  ],
+  "still_failing": [
+   "BLK",
+   "ETN",
+   "SO",
+   "TGT",
+   "TJX",
+   "TXN"
+  ],
+  "channel_attribution": {
+   "q4_passes": [
+    "CAT",
+    "GIS",
+    "MO",
+    "PCAR",
+    "QCOM"
+   ],
+   "ir_pass": [
+    "LMT",
+    "MDT",
+    "UNP",
+    "UPS"
+   ],
+   "sec_only_passes": [
+    "ABT",
+    "BAX",
+    "CPB",
+    "GS",
+    "HLT"
+   ]
+  },
+  "auto_registry": {
+   "builder": "tools/build_issuer_registry.py + tools/sanitize_auto_ir_registry.py",
+   "builder_note": "base auto discovery 2026-12-16 (1162s); MDT/LMT news hosts re-probed 2026-12-18 with generic news-subdomain filtering",
+   "builder_stats": {
+    "verified": 18,
+    "partial": 1,
+    "failed": 1,
+    "q4": 9,
+    "tickers": 20
+   },
+   "entries_after_sanitize": 19,
+   "q4_origins": 8,
+   "failed_ticker": "ETN",
+   "sanitize_rule": "generic: Q4 feed origin wins; reject templates/unrelated subdomains (sustainability/connect/...); prefer reachable news/newsroom host observed during discovery; article/PDF/annual-report/product pages fall back to news host or homepage",
+   "artifacts": [
+    "data/watchlists/us-dividend-holdout-20-2026-12-16/auto_sources.json",
+    "data/watchlists/us-dividend-holdout-20-2026-12-16/auto_ir.json",
+    "data/watchlists/us-dividend-holdout-20-2026-12-16/auto_registry_manifest.json",
+    "data/watchlists/us-dividend-holdout-20-2026-12-16/auto_registry/ir_merged.json",
+    "tools/sanitize_auto_ir_registry.py"
+   ]
+  },
+  "failure_notes": {
+   "ETN": "auto builder failed (large corporate site blocks automated probes/robots); no route, IR pages return 403.",
+   "TGT": "sanitized route corporate.target.com; archive page is JS-rendered and does not expose the Sep 23 release link (/press/release/2026/09/...); no Q4 feed (investors.target.com redirects to corporate/investors).",
+   "TJX": "investor.tjx.com returns robots 401/403 (live and archived copies blocked); tjx.com root has no press-release archive.",
+   "TXN": "ti.com root/newsroom index exposes only the latest releases (Oct 15 dividend not in fetched listing); investor.ti.com Q4 host returns 403."
+  },
+  "run_head": "47e274cb883dd3ed544619c1455783a72c99531e",
+  "command": "python3 tools/run_incident_tasks.py --db data/us-dividend-holdout-20.sqlite --registry data/watchlists/us-dividend-holdout-20-2026-12-16/auto_registry --start 2025-12-01 --end 2026-12-07 --research-policy rules --model off --jobs 4 --no-retry --no-refresh-webapp --out runs/model-local/us-dividend-holdout20-auto-rules-2026-12-18",
+  "provenance": {
+   "pass": 14,
+   "currency_basis": {
+    "symbol_derived": 9,
+    "explicit": 4,
+    "symbol_derived_amount_context": 1
+   },
+   "ex_date_basis": {
+    "t_plus_1_derived": 14
+   },
+   "both_explicit": 0,
+   "currency_explicit_passes": 4,
+   "explicit_only_core6": 0
+  },
+  "currency_explicit_passes": 4,
+  "explicit_only_core6": 0,
+  "improvements_2026_12_18": [
+   "Q4 release bodies with yearless record/pay dates resolved against announcement date",
+   "IR dividend-path links promoted ahead of other releases in bounded article budget",
+   "publisher date extraction fallback (date class, ITEMDATE/datePublished metadata, visible dateline)",
+   "canonical/og identity accepts one matching article canonical among multiple and bare/www host equivalence",
+   "ordinary-share wording accepted in amount regex and distribution-content detection",
+   "generic auto-IR sanitizer selects reachable news/newsroom hosts and rejects unrelated subdomains"
+  ]
+ },
+ "strictness_note": "Strict evaluator (2026-12-17) does not infer currency from bare $ without amount context or from explicit codes without amount context. Pass counts unchanged (5/20, 12/20; 36/40 known); some already-failing cases additionally list currency as missing. Only explicit currency+XBRL and explicit ex-date count as direct evidence; all other decoded USD is tagged symbol/context/table-derived."
+}
