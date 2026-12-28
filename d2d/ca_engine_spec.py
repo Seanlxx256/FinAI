@@ -1,7 +1,10 @@
-"""US-only engine required terms for the CA workflow.
+"""Base (US) engine required terms for the CA workflow.
 
 This layer maps internal canonical action types to the downstream price-engine
-terms.  It is deliberately US-only: franking is not part of the US schema.
+terms.  ``ENGINE_REQUIRED_FIELDS`` is the US base contract (franking is not a
+US field).  Region-specific extensions, including AU franking, live in
+:mod:`d2d.ca_region_spec`; use ``required_fields(action, region=...)`` for
+region-aware resolution.
 """
 from __future__ import annotations
 
@@ -39,11 +42,14 @@ ENGINE_REQUIRED_FIELDS = {
 }
 
 
-def required_fields(action_type: str) -> tuple[str, ...]:
-    try:
-        return ENGINE_REQUIRED_FIELDS[action_type.upper()]
-    except KeyError as exc:
-        raise ValueError(f"unknown CA action type for engine spec: {action_type!r}") from exc
+def required_fields(action_type: str, region: str = "US") -> tuple[str, ...]:
+    """Return required fields for this action and listing region.
+
+    Defaults to US for backward compatibility.  Region-specific rules (e.g.
+    AU franking) are resolved in ``d2d.ca_region_spec``.
+    """
+    from .ca_region_spec import required_fields_for_region
+    return required_fields_for_region(action_type, region)
 
 
 def engine_type(action_type: str) -> str | None:

@@ -5,26 +5,42 @@ Primary sources: `d2d/ca_engine_spec.py` (`ENGINE_REQUIRED_FIELDS`), `d2d/ca_pro
 
 ## Verdict
 
-- All 8 requested US families already have a required-field contract, extraction prompts, evaluator support and Daily Watch review gating, **except `franking`, which is not in the US schema at all**.
+- All 8 requested US families already have a required-field contract, extraction prompts, evaluator support and Daily Watch review gating. **`franking` is not a US-required field**, and as of 2026-12-28 it is added through a region-aware schema: **AU requires `franking`** for regular cash / special cash / ROC; US keeps it `NOT_APPLICABLE`.
 - The field-level baseline shows the contract is actually scored, not just declared: e.g. regular-cash amount/issuer/currency 40/41, split ratio 19/20 and 19/21, rights subscription price/ratio 8/8 and 10/10, ROC official classification 10/10, M&A identities 18–19/21 and receiving fields 15/16.
 - Naming in this repo is canonical US-engine naming: `amount_per_share`, `currency`, `split_ratio`, `stock_term`, `receiving_security`, `receiving_currency`, `buyback_price`, `buyback_ratio`, `event_date`. There is **no separate `amount` / `stockrate` / `acquirerCCY` adapter** in this repo.
 - Daily Watch shows `required_fields` from the same contract and **blocks desk verification** when a required field is missing (it exempts `NOT_APPLICABLE`). The primary snapshot itself is still admitted by the weaker `_is_substantive_prediction` gate: incomplete events are visible but marked `Blocked · ...` in review.
-- A previous 209 baseline (gpt-6.1-sol) passes 209/229 (A=123, B=86, C=20). `franking` is excluded from the evaluation contract, so it was never scored.
+- A previous 209 baseline (gpt-6.1-sol) passes 209/229 (A=123, B=86, C=20). `franking` is excluded from the US evaluation contract, so it was never scored there.
 
 ## Field-by-field contract comparison
 
 | User CA | Current `ENGINE_REQUIRED_FIELDS` | Status |
 |---|---|---|
-| Regular cash dividend | `amount_per_share`, `currency`, `ex_date`, `issuer_identity` | fields covered; **franking missing** |
-| Special cash dividend | `amount_per_share`, `currency`, `ex_date`, `issuer_identity` | fields covered; **franking missing** |
-| Return of capital | `amount_per_share`, `currency`, `ex_date`, `official_capital_return_classification`, `issuer_identity` | covered (issuer also required); **franking missing** |
+| Regular cash dividend | `amount_per_share`, `currency`, `ex_date`, `issuer_identity` | US covered; AU additionally requires `franking` (region resolver) |
+| Special cash dividend | `amount_per_share`, `currency`, `ex_date`, `issuer_identity` | US covered; AU additionally requires `franking` (region resolver) |
+| Return of capital | `amount_per_share`, `currency`, `ex_date`, `official_capital_return_classification`, `issuer_identity` | US covered (issuer also required); AU additionally requires `franking` |
 | Stock split / bonus | `split_ratio`, `split_direction`, `ex_date`, `issuer_identity` | covered; contract field is `split_ratio` (no `amount` field in repo) |
 | Spin-off / demerger | `stock_rate`, `child_ticker`, `child_ccy`, `child_issuance`, `ex_date`, `parent_identity` | fully covered |
 | Rights issue | `subscription_price`, `subscription_ratio`, `currency`, `ex_date`, `issuer_identity` | fully covered |
 | Merger / acquisition | `target_identity`, `acquirer_identity`, `option_election`, `cash_term`, `cash_ccy`, `stock_term`, `event_dates`, `receiving_security`, `receiving_currency` | covered; conditional applicability implemented (cash-only skips stock/receiving fields; stock-only skips cash; option_election may be skipped if absent); contract uses `stock_term`/`receiving_*`, not `stockrate`/`acquirerCCY` |
 | Buyback / tender | `buyback_price`, `buyback_ratio`, `event_date` | covered; a verification contract does exist here (`ENGINE_REQUIRED_FIELDS` + evaluator); many GT terms are NOT_DISCLOSED at announcement |
 
-`franking` exists nowhere in the 11-family engine schema. `tools/english_market_evidence.py` has an AU-only `franking_pct` parser (ASX pilot), but it is not connected to the Daily Watch required fields or the 11-family evaluator. If franking is required for AU/global CA coverage, this is not implemented.
+`franking` was previously absent from the 11-family engine schema. `tools/english_market_evidence.py` has an AU-only `franking_pct` parser (ASX pilot). On 2026-12-28 a region-aware schema layer was added (`d2d/ca_region_spec.py`): US base unchanged, AU adds `franking` for the three dividend-like actions. AU extraction prompts/profiles and AU GT are **not** wired yet; this is a schema/evaluator contract layer, not a completed AU live pipeline.
+
+## Required vs schema vs "same-day complete" (scoring semantics)
+
+- `ENGINE_REQUIRED_FIELDS` (US) lists the **required** engine terms. They are all scored: `status_ok` is evaluated for every required field (including GT `NOT_DISCLOSED_AT_ANNOUNCEMENT` / `NOT_APPLICABLE`); value accuracy is scored only for GT `PRESENT`/`DERIVED` values. "Not value-scored" is not the same as "not required".
+- Other extracted fields (record_date, payment_date, verification fields, or AU franking for US names) are optional/display-only for primary completeness; they do not enter the required-field denominator.
+- `A` = all applicable required terms have correct present values; `B` = all applicable required terms correct, but some are `NOT_DISCLOSED_AT_ANNOUNCEMENT` in GT; `C` = applicable required terms missing/wrong. So "schema coverage" means the contract includes the field; "same-day completeness" is the GT disclosure state of that field and determines A vs B.
+- Required is resolved by action type, deal structure (e.g. M&A cash/stock/option election), and now region. It is not a single global list.
+
+## Region-aware required fields (added 2026-12-28)
+
+- `d2d/ca_region_spec.py` adds `REGION_REQUIRED_FIELDS` and `required_fields_for_region(action, region)`. `US`, `CA`, `HK` use the base contract; **AU adds `franking` only for `REGULAR_CASH_DIVIDEND`, `SPECIAL_CASH_DIVIDEND`, `RETURN_OF_CAPITAL`**.
+- `franking` schema: `franking_status` (required component), optional `franking_percent` (0–100), `franking_credit_per_share`, `franking_currency` (typical AUD). US marks franking `NOT_APPLICABLE` and excludes it from the denominator.
+- `ca_engine_spec.required_fields(action, region="US")` delegates to the resolver. `ca_engine_benchmark` reads `region`/`market` from the reference (default US) and resolves required fields accordingly — AU references can carry `franking`; US strict-schema evaluation is unchanged.
+- Region means listing/trading venue, not the issuer's country of incorporation. Unknown regions raise `ValueError` rather than silently falling back to US.
+- Tests: `tests/test_ca_region_spec.py` (US unchanged, AU franking for the 3 actions only, other regions no franking, schema components, evaluator AU schema check).
+- Still open: AU extraction prompts/profiles (`ca_profiles.py` is US-based), AU GT dataset, and AU live Daily Watch. Franking is schema-ready but not yet extracted in a live AU run.
 
 ## 209 baseline field evidence (gpt-6.1-sol)
 

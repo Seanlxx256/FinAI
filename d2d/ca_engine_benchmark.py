@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from .ca_benchmark import field_matches, _name_match, _norm_ratio, _norm_text
 from .ca_engine_spec import ENGINE_REQUIRED_FIELDS, engine_type, required_fields
+from .ca_region_spec import region_for_reference, required_fields_for_region
 from .ca_completeness import classify_completeness, summarize_completeness
 
 IDENTITY_FIELDS = {"issuer_identity", "parent_identity", "target_identity", "acquirer_identity"}
@@ -40,10 +41,18 @@ def engine_value_matches(field: str, expected, predicted) -> bool:
     return field_matches(field, expected, predicted)
 
 
+
+def _required_for_ref(ref: dict) -> tuple[str, ...]:
+    """Region-aware required fields; unknown actions keep the legacy empty set."""
+    action = str(ref.get("action_type") or "").strip().upper()
+    if action not in ENGINE_REQUIRED_FIELDS:
+        return ()
+    return required_fields_for_region(action, region_for_reference(ref))
+
 def validate_reference_required_fields(ref: dict) -> dict:
     """Validate a GT reference's engine_fields / same_day_fields against ENGINE_REQUIRED_FIELDS."""
     action = str(ref.get("action_type") or "").strip().upper()
-    spec_req = ENGINE_REQUIRED_FIELDS.get(action, ())
+    spec_req = _required_for_ref(ref)
     if action in {"DELISTING", "TRADING_SUSPENSION"} and ref.get('engine_applicable') is False:
         spec_req = ()  # Frozen legacy D records retain their historical contract.
     spec_set = set(spec_req)
@@ -103,7 +112,7 @@ def _select_engine_prediction(ref: dict, predictions: list[dict]):
         same = [p for p in candidates
                 if str(p.get("subtype") or "").lower() == subtype]
         candidates = same or candidates
-    spec_req = ENGINE_REQUIRED_FIELDS.get(action, ())
+    spec_req = _required_for_ref(ref)
     expected_fields = _resolved_expected_fields(ref, spec_req)
     expected = {k: v["value"] for k, v in expected_fields.items()
                 if v.get("status") in {"PRESENT", "DERIVED"} and v.get("value") not in (None, "", [], {})}
