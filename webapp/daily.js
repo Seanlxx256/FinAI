@@ -11,6 +11,31 @@
   };
   const statusLabel = (s) => ({READY: "Ready", REVIEW: "Review", AWAITING_SIGNOFF: "Awaiting signoff", UNKNOWN: "Unknown"}[s] || s || "—");
   const changeLabel = (s) => ({NEW: "New", UPDATED: "Updated", UNCHANGED: "Unchanged"}[s] || s || "—");
+  // Same compact type labels / row taxonomy as the benchmark overview table.
+  const TYPE_LABEL = {
+    REGULAR_CASH_DIVIDEND: "Regular Cash Div",
+    SPECIAL_CASH_DIVIDEND: "Special Cash Div",
+    RETURN_OF_CAPITAL: "Return of Capital",
+    STOCK_SPLIT_REVERSE: "Stock Split / Rev",
+    STOCK_OR_BONUS_DIVIDEND: "Stock / Bonus Div",
+    BUYBACK_OR_TENDER: "Buyback / Tender",
+    MERGER_AND_ACQUISITION: "Merger & Acq",
+    DEMERGER_OR_SPIN_OFF: "Demerger / Spin-off",
+    RIGHTS_ISSUE: "Rights Issue",
+    DELISTING: "Delisting",
+    TRADING_SUSPENSION: "Trading Suspension",
+    CASH_DIVIDEND: "Cash Dividend",
+    STOCK_SPLIT: "Stock Split",
+    MERGER: "Merger",
+    SPIN_OFF: "Spin-off",
+    OTHER_CORPORATE_ACTION: "Other CA",
+  };
+  const STATUS_TONE = {READY: "verified", REVIEW: "indicative", AWAITING_SIGNOFF: "indicative", UNKNOWN: "blocked"};
+  const CONF_TIP = {
+    HIGH: "High confidence|All applicable required fields are present with direct evidence.|Still requires the normal review / signoff state.",
+    MEDIUM: "Medium confidence|Some applicable required fields are missing or derived.|See expanded fields and evidence before signoff.",
+    LOW: "Low confidence|Most applicable required fields are missing or unresolved.|See expanded fields and evidence before signoff.",
+  };
   function labelFor(key) {
     if (!key) return "—";
     const names = {ex_date:"Ex-date", pay_date:"Payment date", issuer_identity:"Issuer",
@@ -60,25 +85,102 @@
     if (dateSel) dateSel.value = currentDate;
   }
 
-  function keyFields(e) {
+  const str = (v) => (v == null || typeof v === "object") ? "" : String(v).trim();
+  const dateStr = (v) => {
+    const s = str(v);
+    return /^\d{4}-\d{2}-\d{2}/.test(s) ? s.slice(0, 10) : "";
+  };
+  function eventDate(e) {
     const f = e.fields || {};
-    const wanted = [
-      ["amount_per_share", "Amount"], ["distribution_amount", "Amount"], ["cash_term", "Cash term"],
-      ["buyback_price", "Buyback price"], ["buyback_ratio", "Buyback ratio"], ["split_ratio", "Ratio"],
-      ["stock_rate", "Stock rate"], ["subscription_price", "Sub price"], ["exchange_ratio", "Exchange ratio"],
-      ["record_date", "Record"], ["ex_date", "Ex"], ["payment_date", "Pay"], ["effective_date", "Effective"],
-      ["event_dates", "Event dates"], ["completion_date", "Completion"], ["target_identity", "Target"],
-      ["acquirer_identity", "Acquirer"], ["status", "Status"]
+    const ed = (f.event_dates && typeof f.event_dates === "object") ? f.event_dates : {};
+    const tries = [
+      [f.ex_date, "Ex-date"], [f.effective_date, "Effective date"], [f.market_effective_date, "Effective date"],
+      [f.completion_date, "Completion date"], [f.delisting_effective_date, "Effective date"],
+      [f.last_trading_date, "Last trading date"], [f.halt_start_at, "Suspension start"],
+      [f.event_date, "Event date"], [f.distribution_date, "Distribution date"],
+      [f.expiration_date, "Expiration date"], [f.record_date, "Record date"],
+      [ed.completion_date, "Completion date"], [ed.record_date, "Record date"], [ed.ex_date, "Ex-date"]
     ];
-    const used = new Set();
-    const out = [];
-    for (const [k, label] of wanted) {
-      if (used.has(label) || f[k] == null || f[k] === "") continue;
-      used.add(label);
-      out.push(`${label}: ${fmt(f[k])}`);
-      if (out.length >= 4) break;
+    for (const [v, label] of tries) {
+      const d = dateStr(v);
+      if (d) return {date: d, label};
     }
-    return out;
+    return {date: "", label: ""};
+  }
+  function payDate(e) {
+    const f = e.fields || {};
+    return dateStr(f.payment_date) || dateStr(f.pay_date);
+  }
+  function currencyOf(e) {
+    const f = e.fields || {};
+    return str(f.currency) || str(f.cash_ccy) || str(f.receiving_currency) || str(f.child_ccy) || "—";
+  }
+  function compactAmount(value, currency) {
+    const raw = str(value);
+    if (!raw) return "";
+    const n = Number(raw.replace(/[^0-9.-]/g, ""));
+    if (!Number.isFinite(n) || !/[0-9]/.test(raw)) return raw;
+    const ccy = str(currency).toUpperCase();
+    const sym = ccy && ccy !== "USD" ? ccy + " " : "$";
+    const abs = Math.abs(n);
+    if (abs >= 1e9) return sym + (n / 1e9).toFixed(2) + "B";
+    if (abs >= 1e6) return sym + (n / 1e6).toFixed(1) + "M";
+    if (abs >= 1e3) return sym + (n / 1e3).toFixed(1) + "K";
+    return sym + n;
+  }
+  function priceRange(v) {
+    if (!v) return "";
+    if (typeof v === "object") return [v.min, v.max].filter(x => x != null).map(x => Number(x).toFixed(2)).join("–");
+    const m = String(v).match(/([0-9]+(?:\.[0-9]+)?).*?([0-9]+(?:\.[0-9]+)?)/);
+    return m ? `${Number(m[1]).toFixed(2)}–${Number(m[2]).toFixed(2)}` : "";
+  }
+  function amountTerm(e) {
+    const f = e.fields || {}, t = e.action_type, ccy = currencyOf(e);
+    const cleanMoney = (v) => str(v).replace(/^\$/, "").replace(/,/g, "");
+    const append = (base, extra) => base && extra ? `${base} (${extra})` : (base || extra || "");
+    if (t === "DELISTING" || t === "TRADING_SUSPENSION") {
+      const vol = f.voluntary === true ? "voluntary" : f.voluntary === false ? "involuntary" : "";
+      return append(str(f.exchange) || str(f.affected_exchange), vol);
+    }
+    if (t === "STOCK_SPLIT_REVERSE") {
+      const ratio = str(f.new_per_old) || str(f.split_ratio);
+      const dir = str(f.direction) || str(f.split_direction);
+      return append(ratio, ratio && dir && !ratio.toLowerCase().includes(dir.toLowerCase()) ? dir : "");
+    }
+    if (t === "STOCK_OR_BONUS_DIVIDEND") {
+      return str(f.split_ratio) || str(f.stock_rate) || str(f.direction) || str(f.split_direction) || "";
+    }
+    if (t === "DEMERGER_OR_SPIN_OFF") {
+      return str(f.stock_rate) || str(f.exchange_ratio) || "";
+    }
+    if (t === "BUYBACK_OR_TENDER") {
+      const auth = f.authorization_amount != null && f.authorization_amount !== "" ? compactAmount(f.authorization_amount, ccy) : "";
+      if (auth) return auth;
+      const price = cleanMoney(f.buyback_price);
+      if (price) return "$" + price;
+      const range = priceRange(f.price_range);
+      return range ? "$" + range : "";
+    }
+    if (t === "RIGHTS_ISSUE") {
+      const price = cleanMoney(f.subscription_price);
+      const ratio = str(f.subscription_ratio);
+      if (price && ratio) return `${price} (${ratio})`;
+      return price || ratio || "";
+    }
+    if (t === "MERGER_AND_ACQUISITION") {
+      return cleanMoney(f.cash_per_share) || cleanMoney(f.cash_term) || str(f.stock_term) || str(f.exchange_ratio) || "";
+    }
+    return cleanMoney(f.amount_per_share) || cleanMoney(f.distribution_amount) || cleanMoney(f.cash_per_share)
+      || cleanMoney(f.cash_term) || cleanMoney(f.amount) || "";
+  }
+  function statusBadge(e) {
+    const s = e.status || "UNKNOWN";
+    return `<span class="badge ${STATUS_TONE[s] || "indicative"}">${esc(statusLabel(s))}</span>`;
+  }
+  function confidenceCell(e) {
+    const level = str(e.confidence).toUpperCase() || "—";
+    const tip = CONF_TIP[level] || `${level} confidence|Confidence level from required-field completeness and evidence.`;
+    return `<span class="conf${level === "LOW" ? " low" : ""}" data-tip="${esc(tip)}" tabindex="0"><b class="conf-num">${esc(level)}</b></span>`;
   }
 
   function upcomingChips(e) {
@@ -96,7 +198,7 @@
       return `<tr><td>${esc(labelFor(k))}${carried}${changed}</td><td><b>${esc(fmt(f[k]))}</b> ${quote}</td><td>${esc(labelFor(st[k] || ""))}</td></tr>`;
     }).join("");
     const srcHtml = src.length ? src.map((s) => `<li><a href="${esc(s.url || "#")}" target="_blank" rel="noopener">${esc(s.url || "source")}</a><span class="event-sub">${esc(s.form || "")} ${esc(s.filed || "")} ${esc((s.sha256 || "").slice(0, 12))}</span></li>`).join("") : '<li class="muted">No source URL recorded</li>';
-    return `<div class="detail-box"><div><h4>Fields &amp; evidence quotes</h4>${e.quality_note ? `<p class="alert">${esc(e.quality_note)}</p>` : ""}<table class="kv">${rows}</table></div><div><h4>Sources</h4>${e.dataset ? `<p>Dataset: ${esc(e.dataset)} · ${esc(labelFor(e.time_basis))} · version ${esc(e.version)} · review required</p>` : ""}<ul class="src-list">${srcHtml}</ul><h4 style="margin-top:16px">Upcoming dates</h4>${upcomingChips(e)}<h4 style="margin-top:16px">State</h4><div class="muted">state: ${esc(e.case_state || "—")} · change: ${esc(e.change || "—")} · first seen: ${esc(e.first_seen || "—")}</div>${e.issues && e.issues.length ? `<h4 style="margin-top:16px">Issues</h4><div class="muted">${esc(JSON.stringify(e.issues))}</div>` : ""}</div></div>`;
+    return `<div class="detail-box"><div><h4>Fields &amp; evidence quotes</h4>${e.quality_note ? `<p class="alert">${esc(e.quality_note)}</p>` : ""}<table class="kv">${rows}</table></div><div><h4>Sources</h4>${e.dataset ? `<p>Dataset: ${esc(e.dataset)} · ${esc(labelFor(e.time_basis))} · version ${esc(e.version)} · review required</p>` : ""}<ul class="src-list">${srcHtml}</ul><h4 style="margin-top:16px">Upcoming dates</h4>${upcomingChips(e)}<h4 style="margin-top:16px">State</h4><div class="muted">state: ${esc(e.case_state || "—")} · change: ${esc(e.change || "—")} · observed: ${esc(e.observed_session || "—")} · first seen: ${esc(e.first_seen || "—")}</div>${e.issues && e.issues.length ? `<h4 style="margin-top:16px">Issues</h4><div class="muted">${esc(JSON.stringify(e.issues))}</div>` : ""}</div></div>`;
   }
 
   function filterEvents(events) {
@@ -117,11 +219,16 @@
     const rows = filterEvents(events);
     $("#d-row-count").textContent = `${rows.length} / ${events.length} events`;
     $("#d-empty").hidden = rows.length > 0;
-    $("#d-rows").innerHTML = rows.map((e, i) => {
+    $("#d-rows").innerHTML = rows.map((e) => {
       const k = `${e.event_key || "event"}-${events.indexOf(e)}`;
       const isOpen = selected.has(k);
-      const conf = e.confidence || "—";
-      return `<tr data-expand="${esc(k)}"><td class="ticker">${esc(e.ticker)}</td><td>${esc(labelFor(e.action_type))}</td><td>${esc(e.announcement_date || "—")}<span class="event-sub">observed ${esc(e.observed_session || "—")}</span></td><td>${keyFields(e).map((x) => `<span class="chip" style="margin:2px">${esc(x)}</span>`).join(" ")}</td><td><span class="badge" style="border-color:${conf === "HIGH" ? "#0f7a3d" : conf === "MEDIUM" ? "#111" : "#e60000"}">${esc(conf)}</span></td><td><span class="status-pill ${esc(e.status)}">${esc(statusLabel(e.status))}</span></td><td><span class="change-pill ${esc(e.change)}">${esc(changeLabel(e.change))}</span></td><td><button class="btn ghost" type="button" data-toggle="${esc(k)}">${isOpen ? "Hide" : "Inspect"}</button></td></tr>${isOpen ? `<tr class="detail-row"><td colspan="8">${detailHtml(e)}</td></tr>` : ""}`;
+      const f = e.fields || {};
+      const ev = eventDate(e);
+      const amount = amountTerm(e);
+      const type = TYPE_LABEL[e.action_type] || labelFor(e.action_type);
+      const rec = dateStr(f.record_date);
+      const pay = payDate(e);
+      return `<tr data-expand="${esc(k)}"><td class="ticker">${esc(e.ticker)}</td><td class="market-type"><span class="mk">UNITED STATES</span><span class="event-sub">${esc(type)}</span></td><td class="date-cell">${dateStr(e.announcement_date) ? esc(dateStr(e.announcement_date)) : "—"}</td><td class="date-cell">${ev.date ? esc(ev.date) : "—"}${ev.date && ev.label ? `<span class="event-sub">${esc(ev.label)}</span>` : ""}</td><td class="date-cell">${rec ? esc(rec) : "—"}</td><td class="date-cell">${pay ? esc(pay) : "—"}</td><td class="num">${amount ? esc(amount) : "—"}</td><td>${esc(currencyOf(e))}</td><td>${statusBadge(e)}</td><td>${confidenceCell(e)}</td><td><span class="change-text ${esc(e.change || "")}">${esc(changeLabel(e.change))}</span></td><td class="details-col"><button class="expand" type="button" data-toggle="${esc(k)}" aria-label="Toggle details" title="${isOpen ? "Hide" : "Show"} fields, evidence and sources">${isOpen ? "−" : "+"}</button></td></tr>${isOpen ? `<tr class="detail-row"><td colspan="12">${detailHtml(e)}</td></tr>` : ""}`;
     }).join("");
     document.querySelectorAll("[data-toggle]").forEach((btn) => {
       btn.addEventListener("click", (ev) => {
@@ -425,6 +532,37 @@
       update();
     });
   }
+  // Same fixed confidence tooltip as the benchmark overview table.
+  const tipEl = document.createElement("div");
+  tipEl.className = "conf-tip-fixed";
+  document.body.appendChild(tipEl);
+  function showTip(target) {
+    const lines = (target.dataset.tip || "").split("|");
+    tipEl.innerHTML = lines.map((line, i) => i === 0 ? `<b>${esc(line)}</b>` : `<div>${esc(line)}</div>`).join("");
+    tipEl.style.display = "block";
+    const rect = target.getBoundingClientRect();
+    const width = Math.min(340, window.innerWidth - 16);
+    tipEl.style.width = width + "px";
+    const height = tipEl.offsetHeight;
+    let top = rect.top - height - 10;
+    if (top < 8) top = rect.bottom + 10;
+    let left = rect.left + rect.width / 2 - width / 2;
+    left = Math.max(8, Math.min(left, window.innerWidth - width - 8));
+    tipEl.style.top = top + "px";
+    tipEl.style.left = left + "px";
+  }
+  document.addEventListener("mouseover", (ev) => {
+    const c = ev.target.closest("[data-tip]");
+    if (c) showTip(c);
+  });
+  document.addEventListener("mouseout", (ev) => {
+    if (ev.target.closest("[data-tip]")) tipEl.style.display = "none";
+  });
+  document.addEventListener("focusin", (ev) => {
+    const c = ev.target.closest("[data-tip]");
+    if (c) showTip(c);
+  });
+  document.addEventListener("focusout", () => { tipEl.style.display = "none"; });
   pickDate();
   render();
   wireTableScroll();

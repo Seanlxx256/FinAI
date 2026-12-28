@@ -13,6 +13,7 @@
 独立页面：[`daily.html`](daily.html)（从主页右上角 “US Daily Watch →” 进入）。它展示 218 只固定美股池的每日 CA 观察结果，不复用/不改变 209/229 benchmark 分数：
 
 - 主视图：美东某 session 观察到的**新公告**（只展示有 action-specific substantive field 的事件；低证据预测保留在 `suppressed_events` 审计）。
+- 主表采用与 benchmark overview 相同的逐股票呈现：`Ticker / Market·Type / Announcement / Ex-date·Event / Record / Pay / Amount·Term / Currency / Status / Conf. / Change / Details`；行内 `+` 展开字段、原文引用和来源。
 - 辅视图：`ex_date` / `record_date` / `payment_date` / `effective_date` 在未来 45 天内的事件。
 - 数据来自 `reports/ca-daily/<date>/summary.json`，由 `tools/build_daily_webapp.py` 生成 `webapp/daily_data.{json,js}`。
 - 运行与调度说明见 [docs/ca-daily-watch-us-218-20261225.md](../docs/ca-daily-watch-us-218-20261225.md)。

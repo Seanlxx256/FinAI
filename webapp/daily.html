@@ -20,7 +20,7 @@
 .daily-section{padding:26px 0 8px}
 .daily-section h2{font-size:16px;letter-spacing:.04em;margin:0 0 4px}
 .daily-section h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:22px 0 8px}
-.daily-table{min-width:1180px}
+.daily-table{min-width:1100px!important}
 .daily-table thead th{cursor:default}
 .daily-scroll-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0 6px;position:sticky;top:64px;z-index:8;background:var(--white)}
 .daily-scroll-tools[hidden]{display:none}
@@ -30,12 +30,11 @@
 .daily-table tbody tr[data-expand]:hover{background:var(--wash)}
 .daily-table tbody tr.detail-row:hover{background:var(--white)}
 .daily-table tbody tr.detail-row td{padding:0 12px 18px 12px;background:var(--white)}
-.status-pill,.change-pill{display:inline-block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border:1px solid var(--line-strong);white-space:nowrap}
-.status-pill.REVIEW{border-color:var(--red);color:var(--red)}
-.status-pill.AWAITING_SIGNOFF{border-color:var(--ink);color:var(--ink)}
-.change-pill.NEW{background:var(--ink);color:#fff;border-color:var(--ink)}
-.change-pill.UPDATED{background:var(--amber);border-color:var(--amber)}
-.change-pill.UNCHANGED{color:var(--muted)}
+.daily-table .conf-num{font-size:13px;letter-spacing:.04em}
+.daily-table .change-text{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap}
+.daily-table .change-text.NEW{color:var(--ink);font-weight:700}
+.daily-table .change-text.UPDATED{color:var(--red)}
+.daily-table .change-text.UNCHANGED{color:var(--muted)}
 .detail-box{display:grid;grid-template-columns:1.32fr .68fr;gap:24px;padding:14px 0 6px;border-top:1px solid var(--line)}
 .detail-box h4{margin:0 0 8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .kv{width:100%;border-collapse:collapse;min-width:0}
@@ -139,7 +138,7 @@ details.raw pre{white-space:pre-wrap;font-size:11px;background:var(--wash);paddi
     <div class="table-wrap">
       <table class="daily-table" aria-label="Daily corporate actions">
         <thead><tr>
-          <th>Ticker</th><th>CA type</th><th>Announcement</th><th>Key fields</th><th>Confidence</th><th>State</th><th>Change</th><th>Details</th>
+          <th>Ticker</th><th>Market / Type</th><th>Announcement</th><th>Ex-date / Event</th><th>Record</th><th>Pay</th><th class="num">Amount / Term</th><th>Currency</th><th>Status</th><th>Conf.</th><th>Change</th><th class="details-col">Details</th>
         </tr></thead>
         <tbody id="d-rows"></tbody>
       </table>
@@ -215,6 +214,6 @@ details.raw pre{white-space:pre-wrap;font-size:11px;background:var(--wash);paddi
 </main>
 <script src="daily_data.js"></script>
 <script src="daily_calendar.js?v=agent1223"></script>
-<script src="daily.js?v=agent1223-scroll1"></script>
+<script src="daily.js?v=unified-table1"></script>
 </body>
 </html>

@@ -146,7 +146,10 @@ class DailySessionTests(unittest.TestCase):
         self.assertIn("daily_data.js", page)
         self.assertIn("daily.js", page)
         self.assertIn("daily-scroll-tools", page)
-        self.assertIn("daily.js?v=agent1223-scroll1", page)
+        self.assertIn("daily.js?v=unified-table1", page)
+        for header in ("Ticker", "Market / Type", "Announcement", "Ex-date / Event", "Record", "Pay",
+                       "Amount / Term", "Currency", "Status", "Conf.", "Change", "Details"):
+            self.assertIn(header, page)
         self.assertIn('src="ubs-logo.svg"', page)
         self.assertIn('alt="UBS"', page)
         self.assertIn('src="ubs-logo.svg"', index)
@@ -155,6 +158,9 @@ class DailySessionTests(unittest.TestCase):
         js = (root / "webapp/daily.js").read_text(encoding="utf-8")
         self.assertIn("wireTableScroll", js)
         self.assertIn("event.shiftKey", js)
+        for token in ("market-type", "date-cell", 'class="expand"', "function amountTerm", "function eventDate", "TYPE_LABEL"):
+            self.assertIn(token, js)
+        self.assertNotIn("keyFields", js)
 
 
     def test_daily_source_trust_rejects_web_selected_old_sec(self):
